@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 8.8.9 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 8.9.0 · Juni 2026**
 
 Sprachen A & B · Folios f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v
 
@@ -28,14 +28,12 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v8.8.9:**
+**Korrekturen in v8.9.0:**
 
-- Lexikon-Klammern-Migration: 107 Einträge restrukturiert (de_neu, relatedTo, context, uncertain).
-- LexiconSection: Filterleiste erweitert (Schicht, Regeln, Sterne), sticky Sidebar ab 1360 px, neue Felder sichtbar.
-- GibberishTest: R41-Klassifikation korrigiert (d- als REL-Klasse per R45, nicht PREP), v- zu Konj. ergänzt.
-- f49r–f56v als JSON-Folios hinzugefügt.
+- GibberishTest Neues Baseline-Protokoll (10 × 50 Wörter): 7,2 % Brutto-Mittelwert, LEX-TREFFER = 0, 10/10 Läufe im Zielkorridor — Brutto-Baseline von 16,4 % auf 7,2 % durch GPA-1-Corpus-Vorab-Filter verschoben.
+- R40-Evidenz: v8.9.0-Baseline-Wert dokumentiert (7,2 % Mittelwert, ±2,7 %, Min 2 %, Max 10 %).
 
-### Kernbefunde — Version 8.8.9
+### Kernbefunde — Version 8.9.0
 
 | Eigenschaft | Wert |
 | --- | --- |
@@ -6520,7 +6518,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.8.9)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.0)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -6815,7 +6813,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R40
 - **Name / Fokus:** **Kurzwurzel-Konfidenzdeckel v2**
 - **Formale Syntax und Bedingung:** Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★Ausnahmen (mind. 2 müssen erfüllt sein):(a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel)(b) Rückwärtstest-Anker (derzeit 23 Anker)(c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext**HARD CAP ★★** bei < 2 erfüllten Bedingungen**Klausel (d) — GibberishTest-Protokoll (GPA-1):** Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als _versehentlich echte Corpus-Tokens_ und werden vor Testauswertung verworfen — Ersatz-Token generieren, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (daiin, chor, or, shol u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.
-- **Empirische Evidenz:** or → ★★★★ bleibt (b ✓ + c ✓: 52×, 5 Folios); chor → ★★★★ bleibt (b ✓ + c ✓: 47×, 5 Folios); daiin → ★★★★ bleibt (b ✓ + c ✓: 38×, 5 Folios); shol → ★★★ bleibt (b ✓ + c ✓: 19×, 5 Folios); ky → ★★★ bleibt (a ✓ + b ✓); dy → ★★ (a nur 1/2 — zu lang für Grenzfall); v8.8.9 GibberishTest-Diagnose: 16,4 % ★★★+-Rate — davon 75,6 % (62/82 Treffer, 10 Läufe) LEX-Treffer auf echte Corpus-Tokens; nach GPA-1-Protokoll erwartete Residualrate: ~4,0 % (R40-Ausnahme-Pfad) → Zielkorridor ≤ 10 % ✓
+- **Empirische Evidenz:** or → ★★★★ bleibt (b ✓ + c ✓: 52×, 5 Folios); chor → ★★★★ bleibt (b ✓ + c ✓: 47×, 5 Folios); daiin → ★★★★ bleibt (b ✓ + c ✓: 38×, 5 Folios); shol → ★★★ bleibt (b ✓ + c ✓: 19×, 5 Folios); ky → ★★★ bleibt (a ✓ + b ✓); dy → ★★ (a nur 1/2 — zu lang für Grenzfall); v8.8.9 GibberishTest-Diagnose: 16,4 % ★★★+-Rate — davon 75,6 % (62/82 Treffer, 10 Läufe) LEX-Treffer auf echte Corpus-Tokens; nach GPA-1-Protokoll erwartete Residualrate: ~4,0 % (R40-Ausnahme-Pfad) → Zielkorridor ≤ 10 % ✓; v8.9.0 GibberishTest Neues Baseline-Protokoll (10 × 50 Wörter, 13. Juni 2026): 7,2 % Brutto-Mittelwert (±2,7 %, Min 2 %, Max 10 %), LEX-TREFFER = 0, 10/10 Läufe im Zielkorridor — offizieller Brutto-Baseline (Verschiebung 16,4 % → 7,2 % durch GPA-1-Corpus-Vorab-Filter)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
 ### Regel R41
@@ -8098,7 +8096,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 8.8.9 · Juni 2026
+Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.0 · Juni 2026
 Lexikon: 233 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

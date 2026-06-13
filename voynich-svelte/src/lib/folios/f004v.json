@@ -1,5 +1,28 @@
 {
   "folio": "f4v",
+  "registerType": "Herbal (Standard Kräuterbild) — {plant}-System aktiv",
+  "languageClass": "Sprache A (Currier)",
+  "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006083/full/full/0/default.jpg",
+  "iconographic": {
+    "rules": [
+      "R14"
+    ],
+    "illustrationType": "Herbal — Einzelpflanze (rechts), Zweiabsatz-Layout mit beidseitigem {plant}-Split (P.1–P.5) und einseitigem Split (P.6–P.14)",
+    "plantMorphology": {
+      "radix": "Knollig-runde Wurzel (Zwiebel-Typ), braun/ocker; mehrere fingerartige Rhizoiden nach unten. Überproportioniert für Quire-A-Standard.",
+      "caulis": "Einzelner aufrechter Stängel, ungleichmäßige Dicke (Stolfi: unnatural thickness); 3 sternförmige Knotenpunkte entlang des Stängels.",
+      "folia": "Zwei Typen: (1) sichelförmige/halbmondförmige Blätter (grün, alternierend, unterer Stängel); (2) strahlenförmige Blattrosetten (pompon-artig, grün) an allen 3 Knotenansätzen.",
+      "flosFructus": "Große glocken-/kelchförmige Blüte (blau, geschlossen) am Stängelende; darunter sternförmiger grüner Kelch (calyx). Dominante Blütenfarbe auf diesem Folio.",
+      "coloring": "Blau (Blüte), Grün (Blätter, Kelch, Knotenrosetten), Braun/Ocker (Wurzel, unterer Stängel)"
+    },
+    "botanicalIdentification": [
+      "Campanula sp. (Glockenblume) — Blütenform und -farbe",
+      "Fantasiepflanze (Stolfi: expandierte Fehlinterpretation von f101r1[1,5]; Sternobjekte dort als Blüten missverstanden → Phantasieblätter ergänzt)"
+    ],
+    "layoutStructure": "Einzelpflanze rechts (Oberhälfte, ca. 2/3 der Seitenhöhe); Absatz 1 (P.1–P.5) oben links, Blocksatz, {plant}-Marker mit Text auf beiden Seiten; Absatz 2 (P.7–P.14) Mitte links, Flattersatz (folgt Pflanzenprofil rechts), {plant}-Marker ohne Nachtext; P.6 Übergang (Kurzzeile, endet am {plant}); untere Seitenhälfte leer bis auf verblasste Blattformen (Dark Painter).",
+    "r60Status": "nicht anwendbar (Quire A, vor R60-Formalisierung analysiert)"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f004v_tr.txt",
     "date": "1998-12-11",

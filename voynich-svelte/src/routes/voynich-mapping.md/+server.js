@@ -1,6 +1,12 @@
-import { STATS } from '$lib';
-import { redirect } from '@sveltejs/kit';
+import { generateMarkdown } from '$lib/markdown-export.js';
 
 export function GET() {
-  redirect(302, `/voynich-mapping-${STATS.version}.md`);
+	const md = generateMarkdown();
+	return new Response(md, {
+		headers: {
+			'Content-Type': 'text/plain; charset=utf-8',
+			'Content-Disposition': 'inline; filename="voynich-mapping.md"',
+			'Access-Control-Allow-Origin': '*',
+		},
+	});
 }

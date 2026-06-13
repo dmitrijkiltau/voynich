@@ -1,8 +1,13 @@
-import { FOLIO_PAGES } from '$lib';
-import { error } from '@sveltejs/kit';
+import { FOLIO_PAGES } from './index.js';
 
-// Eager-import all folio JSON files at build time
-const folioModules = import.meta.glob('../../../lib/folios/*.json', { eager: true });
+// Eager-imported at build time so all routes share the same resolved modules
+const _folioModules = import.meta.glob('./folios/*.json', { eager: true });
+
+/** @param {string} slug e.g. "f001r" */
+export function getFolioData(slug) {
+	const key = Object.keys(_folioModules).find(k => k.endsWith(`/${slug}.json`));
+	return key ? /** @type {any} */ (_folioModules[key]) : null;
+}
 
 const MORPH_LABELS = /** @type {Record<string,string>} */ ({
 	radix:       'RADIX',
@@ -18,16 +23,15 @@ const ST_LABEL = /** @type {Record<string,string>} */ ({
 	partial:   'transkribiert',
 });
 
-/** Derive display status from JSON content (mirrors FolioRegister.svelte st()). */
-function deriveStatus(/** @type {any} */ data) {
+/** @param {any} data */
+function deriveStatus(data) {
 	if (!data) return null;
-	// TODO: lexicon coverage > 90% on transcription paragraphs → 'done' (Übersetzt)
 	if (data.iconographic) return 'confirmed';
 	return 'partial';
 }
 
 /** @param {string} slug e.g. "f001v" → "f1v" */
-function slugToFolioId(slug) {
+export function slugToFolioId(slug) {
 	const m = slug.match(/^f0*(\d+)(.*)$/);
 	return m ? `f${parseInt(m[1])}${m[2]}` : slug;
 }
@@ -48,7 +52,7 @@ function findQuire(folioId) {
 }
 
 /** @param {string} folioId @param {any} data */
-function generateMarkdown(folioId, data) {
+export function generateFolioMarkdown(folioId, data) {
 	const quire = findQuire(folioId);
 	const tr = quire ? trUrl(folioId, quire.q) : null;
 	const lines = [];
@@ -57,16 +61,14 @@ function generateMarkdown(folioId, data) {
 	lines.push('');
 
 	const status = deriveStatus(data);
-	if (status) lines.push(`**Status:** ${ST_LABEL[status]}`);
-	if (data?.registerType) lines.push(`**Register-Typ:** ${data.registerType}`);
-	if (data?.languageClass) lines.push(`**Sprach-Klasse:** ${data.languageClass}`);
-	if (data?.writerHand !== undefined) lines.push(`**Schreiber-Hand:** ${data.writerHand}`);
-
-	if (data?.scanUrl || tr) {
-		lines.push('');
-		if (data?.scanUrl) lines.push(`**Scan (Beinecke Digital Library):** ${data.scanUrl}`);
-		if (tr) lines.push(`**Transkription (Voynich.nu):** ${tr}`);
-	}
+	const meta = [];
+	if (status) meta.push(`**Status:** ${ST_LABEL[status]}`);
+	if (data?.registerType) meta.push(`**Register-Typ:** ${data.registerType}`);
+	if (data?.languageClass) meta.push(`**Sprach-Klasse:** ${data.languageClass}`);
+	if (data?.writerHand !== undefined) meta.push(`**Schreiber-Hand:** ${data.writerHand}`);
+	if (data?.scanUrl) meta.push(`**Scan:** [Beinecke Digital Library](${data.scanUrl})`);
+	if (tr) meta.push(`**Transkription:** [Voynich.nu](${tr})`);
+	for (const item of meta) lines.push(`- ${item}`);
 
 	const ico = data?.iconographic;
 	if (ico) {
@@ -78,7 +80,7 @@ function generateMarkdown(folioId, data) {
 		lines.push('');
 
 		if (ico.illustrationType) {
-			lines.push(`**Illustrationstyp:** ${ico.illustrationType}`);
+			lines.push(`- **Illustrationstyp:** ${ico.illustrationType}`);
 			lines.push('');
 		}
 
@@ -111,22 +113,4 @@ function generateMarkdown(folioId, data) {
 	}
 
 	return lines.join('\n');
-}
-
-/** @type {import('./$types').RequestHandler} */
-export function GET({ params }) {
-	const { slug } = params;
-	const key = Object.keys(folioModules).find(k => k.endsWith(`/${slug}.json`));
-
-	if (!key) error(404, `Folio ${slug} nicht gefunden`);
-
-	const data = /** @type {any} */ (folioModules[key]);
-	const md = generateMarkdown(slugToFolioId(slug), data);
-
-	return new Response(md, {
-		headers: {
-			'Content-Type': 'text/plain; charset=utf-8',
-			'Content-Disposition': `inline; filename="${slug}.md"`,
-		},
-	});
 }

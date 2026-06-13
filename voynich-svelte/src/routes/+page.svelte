@@ -121,7 +121,7 @@ import { STATS } from '$lib';
 	}
 
 	function exportMarkdown() {
-		window.open(`/voynich-mapping-${STATS.version}.md`, '_blank');
+		window.open('/voynich-mapping.md', '_blank');
 	}
 
 	/** @param {string} eva */
