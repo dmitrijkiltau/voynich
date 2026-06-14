@@ -1,5 +1,26 @@
 {
   "folio": "f5r",
+  "registerType": "Herbal (Standard-Kräuterbild, Scheol-Register) — kein {plant}-System aktiv",
+  "languageClass": "Sprache A (Currier)",
+  "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006084/full/full/0/default.jpg",
+  "iconographic": {
+    "illustrationType": "Eine zentrierte Pflanze, ca. ¾ Seitenhöhe; hellblauer Lichthof im Hintergrund. Text ausschließlich oberhalb der Pflanze in zwei Blöcken.",
+    "plantMorphology": {
+      "radix": "Fünf wurmartige, überwiegend horizontale Wurzeln; hell/ungefärbt mit dunkleren Punkten; Tuberkel-Verdickung ca. 4/5 der Länge zum Spitzenende; keine Dunkelbemalung → kein R60-Farbcode.",
+      "caulis": "Gerade, vertikal, leicht verjüngt, ungefärbt/hellgrün.",
+      "folia": "Ein einziger Kranz großer, lanzettlich-gerundeter Blätter, mittlere Stängelansatzposition (kein Stiel), schirmförmig nach unten gebogen bis fast zurück zum Stängel, Blattspitzen weiter eingerollt (Hakenform); dunkelgrün übermalt → textfrei (R60 Kor. 3).",
+      "flosFructus": "Eine endständige Blüte; Stiel ungefärbt (Stängelverlängerung); Kelch fingerhutförmig, partielle Dunkelbemalung; Petalen lang, haarförmig, herabhängend (»shaggy dog«); Kern halbkugelförmig, dunkelblau.",
+      "coloring": "Grün (Blätter), Blau (Blütenkern). Keine roten/orangen Strukturen → R60 Farbsystem (Ebene 1/2) inaktiv; nur Kor. 3 einschlägig."
+    },
+    "botanicalIdentification": [
+      "Petersen: Plant 8 — nicht explizit benannt in Stolfi-Metadaten.",
+      "Arbeitshypothese: *Cyclamen hederifolium* / *C. europaeum* — schirmförmige Blätter, reflexe Petalen, halbkugelförmiger Kern, Tuberkel-Muster kongruent. Konf. ★★★.",
+      "Pharmakologie: Cyclamen-Knollen als Drastikum und Augenmittel (Trübungsbehandlung) — stützt ophthalmologisches Register von Quire A."
+    ],
+    "layoutStructure": "7 Paragraphen (P.1–P.7) in zwei Textblöcken: oberer Block P.1–P.4 (~3,6 Zeilen, Kolophon P.4= chocthy=) + unterer Block P.5–P.7 (~2,5 Zeilen, Kolophon P.7= shody=). Kein {plant}-Marker in Transkription erkennbar. Layout Typ A (gesamter Text auf Apex/Blüten-Höhe; FOLIA und RADIX stumm).",
+    "rules": ["R60"]
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f005r_tr.txt",
     "date": "1998-12-06",

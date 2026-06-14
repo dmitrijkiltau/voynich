@@ -58,11 +58,11 @@ const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 const _gibberish = runProtocol(LEXICON);
 
 export const STATS = {
-  version: '8.9.0',
+  version: '8.9.1',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'GibberishTest Neues Baseline-Protokoll (10 × 50 Wörter): 7,2 % Brutto-Mittelwert, LEX-TREFFER = 0, 10/10 Läufe im Zielkorridor — Brutto-Baseline von 16,4 % auf 7,2 % durch GPA-1-Corpus-Vorab-Filter verschoben.',
-    'R40-Evidenz: v8.9.0-Baseline-Wert dokumentiert (7,2 % Mittelwert, ±2,7 %, Min 2 %, Max 10 %).',
+    'Analyse von f5r & Erweiterung der Folio-Metadaten',
+    'Neue Lexikon-Einträge: otol, sheody, kshody, chocthy',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

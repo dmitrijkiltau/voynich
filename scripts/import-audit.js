@@ -1,0 +1,677 @@
+#!/usr/bin/env node
+/**
+ * Imports audit analysis output (README_AUDIT.md format) into project data files.
+ *
+ * Handles:
+ *   Folio blocks   (Section B) → voynich-svelte/src/lib/folios/*.json
+ *   Lexicon blocks (Section C) → voynich-svelte/src/lib/lexicon-data.js
+ *   Rules blocks   (Section D) → voynich-svelte/src/lib/grammar-rules-data.js
+ *
+ * Input may be raw code-block text, or a Markdown file whose fenced code blocks
+ * are extracted automatically.
+ *
+ * Usage:
+ *   node scripts/import-audit.js audit.txt          # dry-run
+ *   node scripts/import-audit.js audit.txt --write  # apply changes
+ */
+
+import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const __dir = dirname(fileURLToPath(import.meta.url));
+const DRY   = !process.argv.includes('--write');
+
+const LEXICON_PATH = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
+const RULES_PATH   = resolve(__dir, '../voynich-svelte/src/lib/grammar-rules-data.js');
+const FOLIOS_DIR   = resolve(__dir, '../voynich-svelte/src/lib/folios');
+
+// ── Generic helpers ───────────────────────────────────────────────────────────
+
+/** Split on | but not inside (...) */
+function splitPipe(s) {
+  const parts = [];
+  let depth = 0, cur = '';
+  for (const c of s) {
+    if      (c === '(')               { depth++; cur += c; }
+    else if (c === ')')               { depth--; cur += c; }
+    else if (c === '|' && depth === 0) { parts.push(cur); cur = ''; }
+    else                              { cur += c; }
+  }
+  parts.push(cur);
+  return parts;
+}
+
+/** Parse a FIELDS header line into [{name, subFields|null}] */
+function parseFieldDefs(fieldsStr) {
+  return splitPipe(fieldsStr).map(f => {
+    const m = f.match(/^(\w+)\(([^)]+)\)$/);
+    if (m) return { name: m[1], subFields: m[2].split('|') };
+    return { name: f, subFields: null };
+  });
+}
+
+/** "f5v" → "f005v", "f72r1" → "f072r1" */
+function folioSlug(id) {
+  const m = id.match(/^([a-zA-Z]+)(\d+)(.*)/);
+  return m ? `${m[1]}${m[2].padStart(3, '0')}${m[3]}` : id;
+}
+
+/** Deep-merge b into a (one level; arrays replace entirely) */
+function deepMerge(a, b) {
+  const r = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    if (v !== null && typeof v === 'object' && !Array.isArray(v)
+        && a[k] !== null && typeof a[k] === 'object' && !Array.isArray(a[k])) {
+      r[k] = { ...a[k], ...v };
+    } else {
+      r[k] = v;
+    }
+  }
+  return r;
+}
+
+// ── Extract code blocks from Markdown (or pass through raw text) ──────────────
+
+function extractBlocks(text) {
+  const blocks = [];
+  const re = /^```[^\n]*\n([\s\S]*?)^```/gm;
+  let m;
+  while ((m = re.exec(text)) !== null) blocks.push(m[1].trim());
+  return blocks.length > 0 ? blocks : [text.trim()];
+}
+
+/**
+ * Split a block by `---` into individual TARGET segments, then group consecutive
+ * segments of the same type. Folio segments are never merged (one entry each).
+ */
+function splitIntoGroups(block) {
+  const segments = block.split(/^---\s*$/m).map(s => s.trim()).filter(Boolean);
+  const groups = [];
+  for (const seg of segments) {
+    const type = detectType(seg);
+    if (!type) continue;
+    const last = groups[groups.length - 1];
+    // Merge adjacent lexicon/rules segments; folio is always standalone
+    if (last && last.type === type && type !== 'folio') {
+      last.content += '\n---\n' + seg;
+    } else {
+      groups.push({ type, content: seg });
+    }
+  }
+  return groups;
+}
+
+// ── Auto-detect segment type ──────────────────────────────────────────────────
+
+function detectType(block) {
+  if (/^TARGET:\s*FOLIO\b/m.test(block)
+      || /^FIELDS:\s*folio\|/m.test(block)
+      || /^ICONOGRAPHIC_/m.test(block)) return 'folio';
+  const targets = [...block.matchAll(/^TARGET:\s*(\S+)/gm)].map(m => m[1]);
+  if (targets.some(t => t === 'NEW' || /^R\d+$/.test(t))) return 'rules';
+  if (targets.some(t => t === 'STEM_WORDS' || t === 'ALIAS'
+                     || /^PREF_/.test(t) || /^SYNTAX_/.test(t))) return 'lexicon';
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// FOLIO (Section B)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const ICO_KEY_MAP = {
+  RULES:                    'rules',
+  ILLUSTRATION_TYPE:        'illustrationType',
+  PLANT_MORPHOLOGY:         'plantMorphology',
+  BOTANICAL_IDENTIFICATION: 'botanicalIdentification',
+  LAYOUT_STRUCTURE:         'layoutStructure',
+  R60_STATUS:               'r60Status',
+};
+
+const PLANT_MORPH_MAP = {
+  RADIX: 'radix', CAULIS: 'caulis', FOLIA: 'folia',
+  FLOS_FRUCTUS: 'flosFructus', COLORING: 'coloring',
+};
+
+const FOLIO_FIELD_ORDER = [
+  'folio', 'registerType', 'languageClass', 'writerHand',
+  'scanUrl', 'iconographic', 'transcriptions',
+];
+
+function parseFolioBlock(block) {
+  const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+  const entry = {};
+  const iconographic = {};
+  let fieldDefs = [];
+  let collectingKey = null;
+
+  for (const line of lines) {
+    if (line.startsWith('FIELDS:')) {
+      fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim());
+      continue;
+    }
+    if (line.startsWith('VALUE:')) {
+      const vals = splitPipe(line.slice('VALUE:'.length).trim());
+      fieldDefs.forEach(({ name }, i) => {
+        const v = (vals[i] ?? '').trim();
+        if (!v || v === '.') return;
+        entry[name] = name === 'writerHand' ? parseInt(v, 10) : v;
+      });
+      collectingKey = null;
+      continue;
+    }
+
+    const icoMatch = line.match(/^ICONOGRAPHIC_([A-Z_]+):\s*(.*)/);
+    if (icoMatch) {
+      collectingKey = null;
+      const rawKey = icoMatch[1];
+      const val    = icoMatch[2].trim();
+      const icoKey = ICO_KEY_MAP[rawKey];
+      if (!icoKey) { console.warn(`⚠ Unknown ICONOGRAPHIC key: ${rawKey}`); continue; }
+
+      if (rawKey === 'RULES') {
+        iconographic.rules = val.split(',').map(r => r.trim()).filter(Boolean);
+      } else if (rawKey === 'PLANT_MORPHOLOGY') {
+        iconographic.plantMorphology = {};
+        collectingKey = 'plantMorphology';
+      } else if (rawKey === 'BOTANICAL_IDENTIFICATION') {
+        iconographic.botanicalIdentification = [];
+        collectingKey = 'botanicalIdentification';
+      } else {
+        iconographic[icoKey] = val || undefined;
+      }
+      continue;
+    }
+
+    if (line.startsWith('-') && collectingKey) {
+      const content = line.slice(1).trim();
+      if (collectingKey === 'plantMorphology') {
+        for (const [k, v] of Object.entries(PLANT_MORPH_MAP)) {
+          if (content.startsWith(k + ':')) {
+            iconographic.plantMorphology[v] = content.slice(k.length + 1).trim();
+            break;
+          }
+        }
+      } else if (collectingKey === 'botanicalIdentification') {
+        iconographic.botanicalIdentification.push(content);
+      }
+      continue;
+    }
+    // Any non-list, non-ICO line resets the collector
+    collectingKey = null;
+  }
+
+  if (Object.keys(iconographic).length) entry.iconographic = iconographic;
+  return entry;
+}
+
+function applyFolioEntry(raw) {
+  const errors = [];
+  if (!raw.folio) { errors.push('missing "folio" field'); return { errors }; }
+
+  const slug = folioSlug(raw.folio);
+  const path = resolve(FOLIOS_DIR, `${slug}.json`);
+  if (!existsSync(path)) {
+    errors.push(`"${slug}.json" not found in folios/`);
+    return { errors };
+  }
+
+  let existing;
+  try { existing = JSON.parse(readFileSync(path, 'utf-8')); }
+  catch (e) { errors.push(`could not read existing file: ${e.message}`); return { errors }; }
+
+  const { folio: _f, ...meta } = raw;
+  let merged = { ...existing };
+  for (const [k, v] of Object.entries(meta)) {
+    merged[k] = k === 'iconographic'
+      ? deepMerge(existing.iconographic ?? {}, v)
+      : v;
+  }
+
+  // Canonical key order
+  const reordered = {};
+  for (const k of FOLIO_FIELD_ORDER)       { if (k in merged) reordered[k] = merged[k]; }
+  for (const k of Object.keys(merged))     { if (!(k in reordered)) reordered[k] = merged[k]; }
+
+  return { errors: [], slug, path, result: reordered };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// LEXICON (Section C)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const LEX_FIELD_ORDER = [
+  'eva', 'morph', 'heb', 'de', 'layer',
+  'confidenceStars', 'context', 'relatedTo', 'uncertain', 'rulesApplied',
+];
+const LEX_NON_WRITABLE = new Set(['LEXICON', 'LEXICON_DERIVED', 'LEXICON_ALIASES']);
+
+function fmtLexVal(v) {
+  if (Array.isArray(v))               return `[${v.map(s => JSON.stringify(s)).join(', ')}]`;
+  if (typeof v === 'string')          return JSON.stringify(v);
+  if (typeof v === 'object' && v)     return `{ ${Object.entries(v).map(([k, vv]) => `${k}: ${JSON.stringify(vv)}`).join(', ')} }`;
+  return String(v);
+}
+
+function formatLexEntry(entry) {
+  const fields = LEX_FIELD_ORDER.filter(k => k in entry);
+  return '  { ' + fields.map(k => `${k}: ${fmtLexVal(entry[k])}`).join(', ') + ' },';
+}
+
+function parseLexiconValue(fieldDefs, valStr) {
+  const vals  = splitPipe(valStr);
+  const entry = {};
+  fieldDefs.forEach(({ name, subFields }, i) => {
+    const v = (vals[i] ?? '').trim();
+    if (!v || v === '.') return;
+    if (subFields) {
+      const inner = v.replace(/^\(|\)$/g, '');
+      const parts = inner.split('|');
+      const obj   = {};
+      subFields.forEach((sf, j) => { if (parts[j]) obj[sf] = parts[j]; });
+      entry[name] = obj;
+    } else if (name === 'rulesApplied') {
+      entry[name] = v.split(',').map(r => r.trim()).filter(Boolean);
+    } else if (name === 'uncertain') {
+      entry[name] = v === 'true';
+    } else {
+      entry[name] = v;
+    }
+  });
+  if (!('rulesApplied' in entry)) entry.rulesApplied = [];
+  return entry;
+}
+
+function parseLexiconBlock(block) {
+  const results = [];
+  for (const sub of block.split(/^---$/m)) {
+    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
+    let target = null, fieldDefs = [], isAlias = false;
+    const entries = [];
+    let collectingValues = false;
+
+    for (const line of lines) {
+      if (line.startsWith('TARGET:')) {
+        target = line.slice('TARGET:'.length).trim();
+        isAlias = target === 'ALIAS';
+        continue;
+      }
+      if (line.startsWith('FIELDS:')) {
+        fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim());
+        continue;
+      }
+      if (line === 'VALUES:') { collectingValues = true; continue; }
+      if (collectingValues && line.startsWith('-')) {
+        const valStr = line.slice(1).trim();
+        if (isAlias) {
+          const [eva, aliasFor] = valStr.split('|').map(s => s.trim());
+          if (eva && aliasFor) entries.push({ eva, aliasFor });
+        } else {
+          const entry = parseLexiconValue(fieldDefs, valStr);
+          if (entry.eva) entries.push(entry);
+        }
+      }
+    }
+    if (target && entries.length) results.push({ target, entries });
+  }
+  return results;
+}
+
+function discoverLexiconArrays(src) {
+  const result = new Map();
+  const lines  = src.split('\n');
+  let inArray = false, arrName = '', evaValues = new Set();
+  for (const line of lines) {
+    if (!inArray) {
+      if (line.trimEnd().endsWith('[')) {
+        const m = line.match(/export const (\w+)/);
+        if (m && !LEX_NON_WRITABLE.has(m[1])) {
+          inArray = true; arrName = m[1]; evaValues = new Set();
+        }
+      }
+    } else {
+      if (line.trim() === '];') { result.set(arrName, evaValues); inArray = false; }
+      else { const em = line.match(/\beva:\s*"([^"]+)"/); if (em) evaValues.add(em[1]); }
+    }
+  }
+  return result;
+}
+
+function discoverAliasKeys(src) {
+  const aliases = new Set();
+  // Match keys inside LEXICON_ALIASES object
+  const block = src.match(/export const LEXICON_ALIASES\s*=\s*\{([\s\S]*?)\};/)?.[1] ?? '';
+  for (const m of block.matchAll(/"([^"]+)":/g)) aliases.add(m[1]);
+  return aliases;
+}
+
+function applyLexiconBlocks(lexBlocks) {
+  let src = readFileSync(LEXICON_PATH, 'utf-8');
+  const arrays  = discoverLexiconArrays(src);
+  const aliases = discoverAliasKeys(src);
+  const byTarget    = new Map();
+  const aliasToAdd  = [];
+  const warnings    = [];
+
+  for (const { target, entries } of lexBlocks) {
+    if (target === 'ALIAS') {
+      for (const { eva, aliasFor } of entries) {
+        if (aliases.has(eva)) { warnings.push(`alias "${eva}" already exists — skipping`); continue; }
+        aliasToAdd.push({ eva, aliasFor });
+      }
+      continue;
+    }
+    if (!arrays.has(target)) { warnings.push(`unknown lexicon target "${target}" — skipping`); continue; }
+    const evaValues = arrays.get(target);
+    for (const entry of entries) {
+      if (evaValues.has(entry.eva)) {
+        warnings.push(`eva "${entry.eva}" already exists in ${target} — skipping`);
+        continue;
+      }
+      if (!byTarget.has(target)) byTarget.set(target, []);
+      byTarget.get(target).push(entry);
+    }
+  }
+
+  for (const w of warnings) console.warn(`⚠ ${w}`);
+
+  // Insert stem/prefix/syntax entries before closing `];` of each target array
+  const done = new Map();
+  if (byTarget.size) {
+    const lines = src.split('\n');
+    const out   = [];
+    let inArray = false, arrName = '';
+    for (const line of lines) {
+      if (!inArray) {
+        out.push(line);
+        if (line.trimEnd().endsWith('[')) {
+          const m = line.match(/export const (\w+)/);
+          if (m) { inArray = true; arrName = m[1]; }
+        }
+      } else {
+        if (line.trim() === '];') {
+          if (byTarget.has(arrName)) {
+            for (const entry of byTarget.get(arrName)) out.push(formatLexEntry(entry));
+            done.set(arrName, byTarget.get(arrName).length);
+          }
+          out.push(line); inArray = false; arrName = '';
+        } else {
+          out.push(line);
+        }
+      }
+    }
+    src = out.join('\n');
+  }
+
+  // Insert aliases before closing `};` of LEXICON_ALIASES
+  if (aliasToAdd.length) {
+    const newLines = aliasToAdd.map(({ eva, aliasFor }) => `  "${eva}": "${aliasFor}",`).join('\n');
+    src = src.replace(
+      /(export const LEXICON_ALIASES\s*=\s*\{[\s\S]*?)(};)/,
+      (_, body, close) => `${body}${newLines}\n${close}`,
+    );
+  }
+
+  return { src, done, byTarget, aliasToAdd, warnings };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// RULES (Section D)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function parseRulesBlock(block) {
+  const newRules = [];
+  const updates  = [];  // { id, fields: { field: value, … } }
+
+  for (const sub of block.split(/^---$/m)) {
+    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
+    let target = null, fieldDefs = [], collectingValues = false;
+
+    for (const line of lines) {
+      if (line.startsWith('TARGET:')) { target = line.slice('TARGET:'.length).trim(); continue; }
+      if (line.startsWith('FIELDS:')) {
+        fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim());
+        continue;
+      }
+      if (line === 'VALUES:') { collectingValues = true; continue; }
+
+      if (target === 'NEW' && collectingValues && line.startsWith('-')) {
+        const vals = splitPipe(line.slice(1).trim());
+        const entry = {};
+        fieldDefs.forEach(({ name }, i) => {
+          const v = (vals[i] ?? '').trim();
+          if (!v || v === '.') return;
+          const realName = name === 'name/focus' ? 'focus' : name;
+          entry[realName] = realName === 'confidenceStars' ? parseInt(v, 10) : v;
+        });
+        if (entry.id) newRules.push(entry);
+        continue;
+      }
+
+      if (target && /^R\d+$/.test(target) && line.startsWith('VALUE:')) {
+        const vals = splitPipe(line.slice('VALUE:'.length).trim());
+        const fields = {};
+        fieldDefs.forEach(({ name }, i) => {
+          const v = (vals[i] ?? '').trim();
+          if (!v || v === '.') return;
+          fields[name] = name === 'confidenceStars' ? parseInt(v, 10) : v;
+        });
+        if (Object.keys(fields).length) updates.push({ id: target, fields });
+        continue;
+      }
+    }
+  }
+  return { newRules, updates };
+}
+
+function fmtRuleVal(v) {
+  if (typeof v === 'number') return String(v);
+  return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+}
+
+const RULE_FIELD_ORDER = ['id', 'focus', 'syntax', 'evidence', 'confidenceStars'];
+
+function formatNewRule(entry) {
+  const parts = RULE_FIELD_ORDER.filter(k => k in entry)
+    .map(k => `    ${k}: ${fmtRuleVal(entry[k])},`);
+  return ['  {', ...parts, '  },'].join('\n');
+}
+
+function applyRulesBlocks(parsed) {
+  const { newRules, updates } = parsed;
+  let src = readFileSync(RULES_PATH, 'utf-8');
+
+  // Collect existing ids to skip duplicates
+  const existingIds = new Set([...src.matchAll(/\bid:\s*'([^']+)'/g)].map(m => m[1]));
+
+  const validNew = newRules.filter(r => {
+    if (!r.id) { console.warn(`⚠ New rule missing id — skipping`); return false; }
+    if (existingIds.has(r.id)) { console.warn(`⚠ Rule ${r.id} already exists — skipping`); return false; }
+    return true;
+  });
+
+  // Insert new rules before closing `];` of the RULES array
+  if (validNew.length) {
+    const lines = src.split('\n');
+    const out   = [];
+    let inRules = false, depth = 0;
+    for (const line of lines) {
+      if (!inRules) {
+        out.push(line);
+        if (/export const RULES\s*=\s*\[/.test(line)) { inRules = true; depth = 1; }
+      } else {
+        // Track depth so we find the correct closing `];`
+        if (line.trim() === '];' && depth === 1) {
+          for (const rule of validNew) out.push(formatNewRule(rule));
+          inRules = false;
+        }
+        out.push(line);
+      }
+    }
+    src = out.join('\n');
+  }
+
+  // Update existing rules: scan multi-line objects within the RULES array
+  const updatesMap = new Map(updates.map(u => [u.id, u.fields]));
+  const updateResults = [];
+
+  if (updatesMap.size) {
+    // Extract the RULES array range and process each rule object inside it
+    const lines = src.split('\n');
+    const out   = [];
+    let inRules = false, collectingObj = false;
+    let objLines = [], ruleId = null;
+
+    const flushObj = () => {
+      if (ruleId && updatesMap.has(ruleId)) {
+        const fields = updatesMap.get(ruleId);
+        const updated = objLines.map(l => {
+          for (const [field, value] of Object.entries(fields)) {
+            const rx = new RegExp(`(\\b${field}:\\s*)(?:'(?:[^'\\\\]|\\\\.)*'|\\d+)`);
+            if (rx.test(l)) return l.replace(rx, `$1${fmtRuleVal(value)}`);
+          }
+          return l;
+        });
+        updateResults.push({ id: ruleId, fields });
+        out.push(...updated);
+      } else {
+        out.push(...objLines);
+      }
+      objLines = []; ruleId = null; collectingObj = false;
+    };
+
+    for (const line of lines) {
+      if (!inRules) {
+        out.push(line);
+        if (/export const RULES\s*=\s*\[/.test(line)) inRules = true;
+        continue;
+      }
+      if (line.trim() === '];') { inRules = false; out.push(line); continue; }
+
+      // Detect start of a rule object: indented `{` on its own
+      if (!collectingObj && /^\s*\{\s*$/.test(line)) {
+        collectingObj = true; objLines = [line]; ruleId = null;
+        continue;
+      }
+      if (collectingObj) {
+        objLines.push(line);
+        const idMatch = line.match(/\bid:\s*'([^']+)'/);
+        if (idMatch) ruleId = idMatch[1];
+        // Detect end of object: indented `},` on its own
+        if (/^\s*\},\s*$/.test(line)) { flushObj(); }
+        continue;
+      }
+      out.push(line);
+    }
+
+    src = out.join('\n');
+  }
+
+  // Warn about updates that weren't applied
+  for (const { id } of updates) {
+    if (!updateResults.find(r => r.id === id)) {
+      console.warn(`⚠ Rule ${id} not found in source — skipping update`);
+    }
+  }
+
+  return { src, validNew, updateResults };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// MAIN
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const fileArg = process.argv.slice(2).find(a => !a.startsWith('--'));
+if (!fileArg) {
+  console.error('Usage: node scripts/import-audit.js <audit.txt> [--write]');
+  process.exit(1);
+}
+
+let text;
+try { text = readFileSync(resolve(process.cwd(), fileArg), 'utf-8'); }
+catch (e) { console.error(`Cannot read "${fileArg}": ${e.message}`); process.exit(1); }
+
+// Each extracted block may contain multiple TARGET sections separated by `---`.
+// Split and group them so each type is processed in one pass.
+const blocks  = extractBlocks(text);
+let   hasWork = false;
+
+for (const block of blocks) {
+  const groups = splitIntoGroups(block);
+
+  for (const { type, content } of groups) {
+    hasWork = true;
+
+    // ── Folio ──────────────────────────────────────────────────────────────
+    if (type === 'folio') {
+      const raw    = parseFolioBlock(content);
+      const result = applyFolioEntry(raw);
+      if (result.errors.length) {
+        for (const e of result.errors) console.warn(`⚠ folio ${raw.folio ?? '?'}: ${e}`);
+        continue;
+      }
+      if (DRY) {
+        console.log(`folio: would write ${result.slug}.json`);
+        console.log('  fields:', Object.keys(result.result).filter(k => k !== 'transcriptions').join(', '));
+      } else {
+        writeFileSync(result.path, JSON.stringify(result.result, null, 2) + '\n', 'utf-8');
+        console.log(`folio: wrote ${result.slug}.json`);
+      }
+    }
+
+    // ── Lexicon ────────────────────────────────────────────────────────────
+    if (type === 'lexicon') {
+      const lexBlocks = parseLexiconBlock(content);
+      const { src, done, byTarget, aliasToAdd } = applyLexiconBlocks(lexBlocks);
+
+      for (const [target, entries] of byTarget) {
+        const count = done.get(target) ?? 0;
+        if (DRY) {
+          console.log(`lexicon: would add ${count} entry/entries to ${target}:`);
+          for (const e of entries) console.log('  ' + formatLexEntry(e));
+        } else {
+          console.log(`lexicon: added ${count} entry/entries to ${target}`);
+        }
+      }
+      if (aliasToAdd.length) {
+        if (DRY) {
+          console.log(`lexicon: would add ${aliasToAdd.length} alias(es):`);
+          for (const { eva, aliasFor } of aliasToAdd) console.log(`  "${eva}" → "${aliasFor}"`);
+        } else {
+          console.log(`lexicon: added ${aliasToAdd.length} alias(es): ${aliasToAdd.map(a => a.eva).join(', ')}`);
+        }
+      }
+      if (!DRY) writeFileSync(LEXICON_PATH, src, 'utf-8');
+    }
+
+    // ── Rules ──────────────────────────────────────────────────────────────
+    if (type === 'rules') {
+      const parsed = parseRulesBlock(content);
+      const { src, validNew, updateResults } = applyRulesBlocks(parsed);
+
+      if (validNew.length) {
+        if (DRY) {
+          console.log(`rules: would add ${validNew.length} new rule(s):`);
+          for (const r of validNew) console.log('  ' + r.id + ' — ' + (r.focus ?? ''));
+        } else {
+          console.log(`rules: added ${validNew.length} new rule(s): ${validNew.map(r => r.id).join(', ')}`);
+        }
+      }
+      for (const { id, fields } of updateResults) {
+        const fieldList = Object.keys(fields).join(', ');
+        if (DRY) console.log(`rules: would update ${id} (${fieldList}): ${Object.values(fields).join(' | ')}`);
+        else      console.log(`rules: updated ${id} (${fieldList})`);
+      }
+
+      if (!DRY) writeFileSync(RULES_PATH, src, 'utf-8');
+    }
+  }
+}
+
+if (!hasWork) {
+  console.error('No recognizable audit blocks found. Expected TARGET: FOLIO/STEM_WORDS/PREF_*/R* blocks.');
+  process.exit(1);
+}
+
+if (DRY) console.log('\n=== DRY RUN — pass --write to apply ===');
+else      console.log('\nDone. Run "node scripts/sort-lexicon.js --write" to sort lexicon entries.');
