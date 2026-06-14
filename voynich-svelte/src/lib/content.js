@@ -67,7 +67,7 @@ export const CONTENT = {
     intro: 'EVA-Text in das Eingabefeld eingeben (Wörter durch Leerzeichen oder · getrennt; neue Zeile = neuer Paragraph). Das Tool durchsucht das bestätigte <a href="#lexicon">Lexikon</a>, erkennt Präfixe und zeigt Hebräisch, Wort-für-Wort-Analyse und deutsche Bedeutung an. Unbekannte Wörter werden als solche markiert.',
     methodNote: {
       title: 'Hinweis zur Methodik',
-      text: (/** @type {string} */ lexicon) => `Das Tool arbeitet auf dem bestätigten <a href="#lexicon">Lexikon</a> (${lexicon} Einträge, ★★★ oder höher). Komplexe Komposita und unbekannte Wörter werden als „unbekannt" markiert. Die Ausgabe ist eine <em>Hypothese</em> — keine abgeschlossene Übersetzung.`,
+      text: (/** @type {string} */ lexicon) => `Das Tool arbeitet auf dem bestätigten <a href="#lexicon">Lexikon</a> (${lexicon} Einträge, ★★★ oder höher). Komplexe Komposita und unbekannte Wörter werden als „unbekannt“ markiert. Die Ausgabe ist eine <em>Hypothese</em> — keine abgeschlossene Übersetzung.`,
     },
     inputPlaceholder: "z.B.  daiin · shedy · sar · al · dam\n→ neue Zeile = neuer Paragraph",
     panels: {
@@ -190,7 +190,7 @@ export const CONTENT = {
         prognosis: 'Prognose (Tod/Heilung)',
       },
     },
-    filterTitle: (/** @type {string} */ eva) => `Im Lexikon nach „${eva}" filtern`,
+    filterTitle: (/** @type {string} */ eva) => `Im Lexikon nach „${eva}“ filtern`,
     columns: {
       evaPrefix:  'EVA-Präfix',
       evaSuffix:  'EVA-Suffix',
@@ -280,7 +280,7 @@ export const CONTENT = {
     schemaTitle: 'Dreischritt-Schema (f103r)',
     schemaDescHtml: 'Die Sternsequenz folgt einem quasi-periodischen Trio <strong>Rot → Leer → Punkt</strong> (viermal vollständig), das einem klassischen medizinischen Dreischritt entspricht:',
     inclusioTitle: 'Strukturelle Inclusio: P.1 ↔ P.52 (f103r)',
-    inclusioParagraphHtml: 'P.1 öffnet mit <span class="eva">pchedal · dal · yshdal</span> (dreifach „der Schwache"). P.52 — markiert mit dem einzigen Sonderstern der Seite — beginnt ebenfalls mit <span class="eva">pchedal</span>. Diese bewusste literarische Rahmung ist ein Kompositionsmerkmal mittelalterlicher Medizintraktate.',
+    inclusioParagraphHtml: 'P.1 öffnet mit <span class="eva">pchedal · dal · yshdal</span> (dreifach „der Schwache“). P.52 — markiert mit dem einzigen Sonderstern der Seite — beginnt ebenfalls mit <span class="eva">pchedal</span>. Diese bewusste literarische Rahmung ist ein Kompositionsmerkmal mittelalterlicher Medizintraktate.',
     folioCompTitle: 'Folio-übergreifender Vergleich',
     schema: {
       red:   { icon: '★', label: '<strong>Rot</strong> — Falleröffnung<br>Anamnese' },

@@ -69,11 +69,11 @@ Der `TOKEN_INDEX` treibt die Berechnung von `R43`, `anchorFolio`, `evidence` und
 
 **Mapping ist normativ.** EVA → Hebräisch Mapping, Präfixsystem, Lexikon, Grammatikregeln, Konfidenzmodell, R40/R41/R43 und alle validierten Regeln gelten als Arbeitsgrundlage. Bestehende Regeln dürfen nur infrage gestellt werden bei: reproduzierbarem Gegenbeleg + mehreren unabhängigen Folios + besserer Erklärung.
 
-**Keine Halluzinationen.** Bei fehlender Evidenz: „unbekannt" oder „nicht ausreichend belegt". Keine erfundenen Wörter, Regeln oder Folio-Verweise.
+**Keine Halluzinationen.** Bei fehlender Evidenz: „unbekannt“ oder „nicht ausreichend belegt“. Keine erfundenen Wörter, Regeln oder Folio-Verweise.
 
 **Morphologische Analyse** für jedes neue Wort: (1) Präfixe prüfen, (2) Stamm isolieren, (3) bekannte Morpheme prüfen, (4) Regeln anwenden, (5) hebräische/aramäische Lesung erzeugen, (6) Kontext prüfen.
 
-Beispiel: `qokchedy` → `qo-` + `k-` + `chedy` → וְ + כְּ + כְּדֵי → „und wie/als ob"
+Beispiel: `qokchedy` → `qo-` + `k-` + `chedy` → וְ + כְּ + כְּדֵי → „und wie/als ob“
 
 **Regelstatus:** bestätigt · Kandidat · widerlegt · unklar — immer mit Beleg und Gegenbelegen.
 

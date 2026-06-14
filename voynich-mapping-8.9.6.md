@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 8.9.5 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 8.9.6 · Juni 2026**
 
 Sprachen A & B · Folios f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v
 
@@ -28,19 +28,19 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v8.9.5:**
+**Korrekturen in v8.9.6:**
 
-- Analyse von f7r & Erweiterung der Folio-Metadaten
-- Neue Lexikon-Einträge: chotchy, choty, qokcho
+- Analyse von f7v & Erweiterung der Folio-Metadaten
+- Neuer Backtest-Eintrag Typ II: tcheey
 
-### Kernbefunde — Version 8.9.5
+### Kernbefunde — Version 8.9.6
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v |
-| Bestätigte Wörter | 264 (★★★ oder höher) |
+| Bestätigte Wörter | 269 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10/10 (100%) · Typ II (interne Kohärenz): 29/32 (91%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 57 (40 validiert + 17 Kandidaten) |
@@ -301,7 +301,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (264 Einträge)
+## IV. Bestätigtes Lexikon (269 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -1010,6 +1010,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
+### Lexikoneintrag: sheod
+
+- **Wort (EVA-Transkription):** sheod
+- **Hebräische Entsprechung:** שֵׁאוֹד
+- **Typ:** Stammwort
+- **Bedeutung:** Scheol-Variante / Tod (Bedeutung offen)
+- **Linguistischer Kontext:** Standalone: f7v P.6, f66v P.1; Familienumfang 17 Folios als sheody/sheodaiin / Basisform: sheody
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f66r R.10 (H/F 2/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
 ### Lexikoneintrag: sheody
 
 - **Wort (EVA-Transkription):** sheody
@@ -1403,6 +1416,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
+### Lexikoneintrag: dchodaiin
+
+- **Wort (EVA-Transkription):** dchodaiin
+- **Hebräische Entsprechung:** דְּכֹּדִּין
+- **Typ:** Ableitung
+- **Morphologie:** d- + chodaiin
+- **Bedeutung:** dem Urteil gemäß
+- **Linguistischer Kontext:** f7v P.5 + f49r P.15 / Vollform: chodaiin
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f7v P.5 (H/F/U 3/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
 ### Lexikoneintrag: dchor
 
 - **Wort (EVA-Transkription):** dchor
@@ -1768,6 +1795,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f7v P.3 (H/C/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+
+### Lexikoneintrag: chochy
+
+- **Wort (EVA-Transkription):** chochy
+- **Hebräische Entsprechung:** כְּ[אוֹחִי]
+- **Typ:** Ableitung (R43 Kandidat)
+- **Morphologie:** k- + ochy
+- **Bedeutung:** wie mein Zeichen (?) ≈
+- **Linguistischer Kontext:** 4 Folios; Morphologie von ochy unsicher
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f7v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41
+- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
 ### Lexikoneintrag: chodaiin
 
@@ -3859,6 +3900,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
+### Lexikoneintrag: qopchy
+
+- **Wort (EVA-Transkription):** qopchy
+- **Hebräische Entsprechung:** וְפְּחַי
+- **Typ:** Ableitung
+- **Morphologie:** qo- + p- + chy
+- **Bedeutung:** und vom Leben
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f7v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
 ### Lexikoneintrag: qor
 
 - **Wort (EVA-Transkription):** qor
@@ -4308,6 +4363,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
+### Lexikoneintrag: tcheey
+
+- **Wort (EVA-Transkription):** tcheey
+- **Hebräische Entsprechung:** תְּחֵיי
+- **Typ:** Ableitung
+- **Morphologie:** t- + cheey
+- **Bedeutung:** und das Leben
+- **Linguistischer Kontext:** Schlusskolophon P.5: cheey.tcheey= / Vollform: cheey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f7v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
 ### Lexikoneintrag: tchey
 
 - **Wort (EVA-Transkription):** tchey
@@ -4321,6 +4390,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f1r P3.17 (H/F/U 3/5, Erstbeleg)
 - **Zugehörige Regeln:** R4, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+
+### Lexikoneintrag: tchody
+
+- **Wort (EVA-Transkription):** tchody
+- **Hebräische Entsprechung:** תְּכֹּדִי
+- **Typ:** Ableitung
+- **Morphologie:** t- + chody
+- **Bedeutung:** und wie von ihm
+- **Linguistischer Kontext:** Eröffnungsposition P.1; FLOS-Textblock / Vollform: chody
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f6v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
 ### Lexikoneintrag: tchor
 
@@ -6982,7 +7065,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.5)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.6)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -7093,7 +7176,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R14
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose**Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓_Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_**Farbcode (dreistufig ★★★★★):**Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege)Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege)Ebene 3: Grün = prescribiert (Text vorhanden)_Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
-- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: „interrupted by the plant's flower“ — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermale Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
+- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermale Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
 ### Regel R15
@@ -7429,7 +7512,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R60
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:****A** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit)**B** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe)**C** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS)**D** (Interweaved: jede Textzeile neben anderem Pflanzenteil)_Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_**Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig)**Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal**Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege)**Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** f6r RADIX cremefarbig/beige + textfrei → heller Farbcode (Subtyp B: unpigmentiert); ergänzt dunkelrot Subtyp A (f2r). 2-Subtyp-Schema nun belegt
+- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
 ### Regel R61
@@ -7442,12 +7525,12 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VII. Rückwärtstest-Statistik
 
-40 hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **10/10 = 100%** · **Typ II** (interne Kohärenz — post-hoc): **29/32 = 91%** · 0 Falsch-Positive in beiden Klassen.
+41 hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **10/10 = 100%** · **Typ II** (interne Kohärenz — post-hoc): **30/33 = 91%** · 0 Falsch-Positive in beiden Klassen.
 
 | Kategorie | Ergebnis |
 | --- | --- |
 | Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren) | 10 / 10 |
-| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 29 / 32 |
+| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 30 / 33 |
 | Bestätigt Spr. A (Anker, f1v–f15v) | 260 / 260 |
 | Falsch-positiv (gesamt) | 0 |
 
@@ -7536,7 +7619,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Kontext:** Anker: kaiim = gültig/beständig; R11-Schlussformel ★★★★★; f57r cphedom= (Parallelform)
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
 
-**Typ II — Interne Kohärenz (29/32 · 91%)**
+**Typ II — Interne Kohärenz (30/33 · 91%)**
 
 ### Rückwärtstest Typ II: chedy
 
@@ -7776,6 +7859,14 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Hebräisch:** כְּאוֹתכְּהִי
 - **Befund:** ✓ f7r P.7 (3/3 Transkr.); f21v P.3; f25r P.2; f27v P.5; f28r P.3+P.4 — 9 Folios
 - **Kontext:** Scheol-Block-Abschluss; Blässe-Termin bei Kältepflanze semantisch kohärent
+- **Klasse:** Typ II — Interne Kohärenz
+
+### Rückwärtstest Typ II: tcheey
+
+- **Vorhersage (EVA):** tcheey
+- **Hebräisch:** תְּחֵיי
+- **Befund:** ✓ f7v P.5 (H/F übereinstimmend, Schlusskolophon cheey.tcheey=)
+- **Kontext:** t-Präfix + cheey-Stamm; Folgebelege f35r/f35v/f56v bestätigen
 - **Klasse:** Typ II — Interne Kohärenz
 
 ## VIII. Verankerte Referenz-Sequenzen
@@ -8555,7 +8646,7 @@ _Arbeitshypothese: Theoretische Reflexion: Wenn FOLIUM-Textfreiheit ein Artefakt
 
 Quire E eröffnet mit zwei zoomorphen Wurzel-Darstellungen: f33r (Mandragora officinarum, humanoid) und f34v (Bryonia alba, quadruped — Hirsch/Hase). Dies markiert einen möglichen ikonographischen Subkodex für Pflanzen mit anthropo- oder zoomorphen Wurzeln. Offen: Setzt sich das Muster in f35r/f35v und weiteren Quire-E-Folios fort?
 
-_Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer Doppelfunktion, deren Wurzeln in menschliche oder tierische Formen wachsen (Mandragora, Bryonia). Im mittelalterlichen Kräuterbuch sind diese Pflanzen als „Kräfte-Pflanzen" mit besonderer pharmakologischer Potenz klassifiziert. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) könnte als Quire-E-spezifische Erweiterung formal werden. Prüfen: f35r/f35v auf zoomorphe Elemente._
+_Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer Doppelfunktion, deren Wurzeln in menschliche oder tierische Formen wachsen (Mandragora, Bryonia). Im mittelalterlichen Kräuterbuch sind diese Pflanzen als „Kräfte-Pflanzen“ mit besonderer pharmakologischer Potenz klassifiziert. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) könnte als Quire-E-spezifische Erweiterung formal werden. Prüfen: f35r/f35v auf zoomorphe Elemente._
 
 **Scheol-Verteilungsstatistik (v7.5 formalisiert):**
 
@@ -8568,7 +8659,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.5 · Juni 2026
-Lexikon: 264 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.6 · Juni 2026
+Lexikon: 269 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

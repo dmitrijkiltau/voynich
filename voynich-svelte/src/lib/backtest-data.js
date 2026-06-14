@@ -41,11 +41,12 @@ export const TESTED = [
   { type: 'II', pred: 'Gentiana f32v endet ol.sho.chy= — Gentiana als bitteres Diagnostikum (Scheol-Blässe-Formel)',  heb: 'עַל+שׁוֹ+כְּהִי', result: '✓ f32v P.11 ol.sho.chy= — reine Scheol-Diagnose ohne Heilungsformel', context: 'Enzian (Gentiana) gilt in der mittelalterlichen Pharmakologie als schweres Diagnostikum für lebensbedrohliche Zustände; Schlusskolophon spiegelt negative Prognose' },
   { type: 'II', pred: 'Bryonia f34v: Tier-Wurzel + oldar.qoldar = intensivierte Wurzelformeln (dreistufiges Präfix)', heb: 'עַל+דְּ+אַר / וְ+עַל+דְּ+אַר', result: '✓ f34v P.4 oldar.qoldar — tiefste Präfix-Schachtelung im Corpus', context: 'Bryonia-Wurzeln wurden zu Tierfiguren geschnitzt und als Mandragora-Ersatz verkauft; zoomorphe Wurzel-Ikonographie korrespondiert mit maximaler Wurzel-Textintensivierung (qoldar = dreistufig)' },
   { type: 'II', pred: 'chotchy',            heb: 'כְּאוֹתכְּהִי',        result: '✓ f7r P.7 (3/3 Transkr.); f21v P.3; f25r P.2; f27v P.5; f28r P.3+P.4 — 9 Folios', context: 'Scheol-Block-Abschluss; Blässe-Termin bei Kältepflanze semantisch kohärent' },
+  { type: 'II', pred: 'tcheey',             heb: 'תְּחֵיי',           result: '✓ f7v P.5 (H/F übereinstimmend, Schlusskolophon cheey.tcheey=)', context: 't-Präfix + cheey-Stamm; Folgebelege f35r/f35v/f56v bestätigen' },
 ];
 
 export const STATS = [
   { label: 'Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren)',  pct: 100,   num: '10 / 10',   color: 'var(--gold)' },
-  { label: 'Typ II — Interne Kohärenz (post-hoc-Entdeckungen)',             pct: 90.6,  num: '29 / 32',   color: 'var(--green)' },
+  { label: 'Typ II — Interne Kohärenz (post-hoc-Entdeckungen)',             pct: 90.9,  num: '30 / 33',   color: 'var(--green)' },
   { label: 'Bestätigt Spr. A (Anker, f1v–f15v)',                            pct: 100,   num: '260 / 260', color: 'var(--green)' },
   { label: 'Falsch-positiv (gesamt)',                                       pct: 0,     num: '0',         color: 'var(--gold)' },
 ];
