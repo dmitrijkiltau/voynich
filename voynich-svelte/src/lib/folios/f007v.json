@@ -1,5 +1,26 @@
 {
   "folio": "f7v",
+  "registerType": "Herbal (Lungenkraut-Register — {plant}-System aktiv, Scheol/Leben-Achse)",
+  "languageClass": "Sprache A (Currier)",
+  "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006089/full/2806,/0/default.jpg",
+  "iconographic": {
+    "rules": ["R14", "R16", "R38", "R60"],
+    "illustrationType": "Einzelpflanze ganzseitig; Grundrosette mit oval-gefleckten Blättern, aufsteigender Stängel mit rötlich-orangen Knospen/Kapseln (schwarze Punkte), faserige orange-tan Wurzel am unteren Rand.",
+    "plantMorphology": {
+      "radix": "Orange-tan, faserig, zweiteilig; am unteren Rand der Seite; textfrei → R60 Ebene 1, Beleg 14.",
+      "caulis": "Grün, aufrecht, einfach; trägt alternierend kleinere dunkle Blätter.",
+      "folia": "Zweischichtig — Basalrosette mit großen oval-gefleckten Blättern (Lungenflecken: weiße/hellgraue Oval-Muster auf dunkelgrün), kleinere Stängelblätter; FOLIUM textfrei (R60 Korollar 3).",
+      "flosFructus": "Rötlich-orange ovale Knospen/Kapseln mit je einem schwarzen Punkt (Samen sichtbar?); 3–4 Stück entlang des oberen Stängeldrittels; Kapsel-Zone unterbricht P.7–P.9 ({plant}-Marker).",
+      "coloring": "Grün + rötlich-orange (Knospen) + orange-tan (Wurzel). Reeds: red, green."
+    },
+    "botanicalIdentification": [
+      "Petersen: Plant 13, im Mapping als „Lungenkraut“ identifiziert.",
+      "Diagnose bestätigt: gefleckte ovale Blätter = Lungenflecken (Signaturlehre: Pflanze ähnelt dem Lungengewebe); rötliche Knospen vor Anthese typisch für Pulmonaria.",
+      "Pharmakologie: Husten-, Lungenerkrankungen (Signaturmedizin), Wunden; stützt Scheol-dominante Terminologie im P.6-Block."
+    ],
+    "layoutStructure": "9 Paragraphen (P.1–P.9); zwei Textblöcke: Oberer Block P.1–P.5 (Rosettenzone, keine {plant}-Unterbrechung; Schlusskolophon P.5 tcheey=) + Unterer Block P.6–P.9 (Kapselzone; P.6 ununterrbrochen, P.7–P.9 durch FLOS-{plant}-Marker unterbrochen; Schlusskolophon P.9 daiin=). Kein Pflanzentitel (L.1). Stolfi: “last three lines of the second paragraph are interrupted by the plant's flowers”."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f007v_tr.txt",
     "date": "1998-12-06",
