@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 8.9.6 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 8.9.7 · Juni 2026**
 
 Sprachen A & B · Folios f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v
 
@@ -28,19 +28,18 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v8.9.6:**
+**Korrekturen in v8.9.7:**
 
-- Analyse von f7v & Erweiterung der Folio-Metadaten
-- Neuer Backtest-Eintrag Typ II: tcheey
+- Analyse von f8r & Erweiterung der Folio-Metadaten
 
-### Kernbefunde — Version 8.9.6
+### Kernbefunde — Version 8.9.7
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v |
-| Bestätigte Wörter | 269 (★★★ oder höher) |
+| Bestätigte Wörter | 274 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10/10 (100%) · Typ II (interne Kohärenz): 29/32 (91%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 57 (40 validiert + 17 Kandidaten) |
@@ -301,7 +300,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (269 Einträge)
+## IV. Bestätigtes Lexikon (274 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -489,6 +488,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
+### Lexikoneintrag: chodar
+
+- **Wort (EVA-Transkription):** chodar
+- **Hebräische Entsprechung:** כֹּ+דּוֹר
+- **Typ:** Stammwort
+- **Bedeutung:** wie die Generation / wie der Kreislauf
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f1v P.10 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R42, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
 ### Lexikoneintrag: chok
 
 - **Wort (EVA-Transkription):** chok
@@ -564,6 +576,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f6r P.9 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R42, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+
+### Lexikoneintrag: chotol
+
+- **Wort (EVA-Transkription):** chotol
+- **Hebräische Entsprechung:** חֹתוּל
+- **Typ:** Stammwort
+- **Bedeutung:** Wickelverband / Umschlag
+- **Linguistischer Kontext:** Kolophon-Abschluss (therapeutisch)
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f8r P2.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
@@ -776,6 +801,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
+### Lexikoneintrag: ocho
+
+- **Wort (EVA-Transkription):** ocho
+- **Hebräische Entsprechung:** עוֹכֹ
+- **Typ:** Stammwort (R43 Kandidat)
+- **Bedeutung:** [unsicher: ebenfalls gleich / auch so]
+- **Linguistischer Kontext:** Kurztitel nach P1
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f8r T1.8 (H/C 2/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R42
+- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+
 ### Lexikoneintrag: ody
 
 - **Wort (EVA-Transkription):** ody
@@ -917,6 +955,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f9r P.3 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
+### Lexikoneintrag: sair
+
+- **Wort (EVA-Transkription):** sair
+- **Hebräische Entsprechung:** שְׂאֵר
+- **Typ:** Stammwort
+- **Bedeutung:** Fleisch / Leib / Körper
+- **Linguistischer Kontext:** T3 schol.sair= (Universalheilmittel für den Leib); P3.19 Diagnosekontext; pharmakologisch: Arum maculatum für Hauterkrankungen
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f26v P.7 (H/F/U 3/4, Erstbeleg)
+- **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
 ### Lexikoneintrag: sam
@@ -1113,6 +1164,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** —
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+
+### Lexikoneintrag: sol
+
+- **Wort (EVA-Transkription):** sol
+- **Hebräische Entsprechung:** שׂוֹל
+- **Typ:** Stammwort
+- **Bedeutung:** [unsicher: über/für alles; Stützwort]
+- **Linguistischer Kontext:** Zeilenabschluss P1.6; 74 Corpus-Treffer, hochfrequentes Funktionswort
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f8r P1.6 (C/F 2/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R42, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
 ### Lexikoneintrag: tal
 
@@ -1423,7 +1487,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung
 - **Morphologie:** d- + chodaiin
 - **Bedeutung:** dem Urteil gemäß
-- **Linguistischer Kontext:** f7v P.5 + f49r P.15 / Vollform: chodaiin
+- **Linguistischer Kontext:** Vollform: chodaiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f7v P.5 (H/F/U 3/4, Erstbeleg)
@@ -3578,6 +3642,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
+### Lexikoneintrag: pshol
+
+- **Wort (EVA-Transkription):** pshol
+- **Hebräische Entsprechung:** פְּ+שְׁאוֹל
+- **Typ:** Ableitung
+- **Morphologie:** p- + shol
+- **Bedeutung:** gemäß Scheol / für das Totenreich
+- **Linguistischer Kontext:** P1.1 Eröffnungsterm (Diagnose-Eingangssatz); R43 Kandidat (f1r + f8r) / Vollform: shol
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f1r P3.17 (H/F/U 3/5, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
 ### Lexikoneintrag: qoaiin
 
 - **Wort (EVA-Transkription):** qoaiin
@@ -3603,6 +3681,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f3r P.3 (H/F 2/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41
+- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+
+### Lexikoneintrag: qochodaiin
+
+- **Wort (EVA-Transkription):** qochodaiin
+- **Hebräische Entsprechung:** וְ+כֹּ+דִּין
+- **Typ:** Ableitung (R43 Kandidat)
+- **Morphologie:** qo- + chodaiin
+- **Bedeutung:** und wie das Urteil
+- **Linguistischer Kontext:** P2.12 Paragraphöffnung; 1 Folio (kein R43) / Vollform: chodaiin
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f8r P2.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -7065,7 +7157,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.6)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.7)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -7152,7 +7244,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R11
 - **Name / Fokus:** Paragraphen-Ende mit = = Abschlussformel
 - **Formale Syntax und Bedingung:** Token X= in Finalposition → Kolophon-Abschluss_Sektionsabschluss-Variante: odaiim= (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)_
-- **Empirische Evidenz:** kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar= — 6 neue Belege;f1r, f6r P.14 kaiim=, f8r kaiim= — 10+ Belege. _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._
+- **Empirische Evidenz:** kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar=; f8r P2.12 chotol=, P3.20 chal=, T1.8 daiin=, T2.13 okokchodm=, T3.21 sair= (5 f8r-Belege) — 10+ Belege. _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
 ### Regel R12
@@ -8659,7 +8751,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.6 · Juni 2026
-Lexikon: 269 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.7 · Juni 2026
+Lexikon: 274 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

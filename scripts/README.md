@@ -21,10 +21,17 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 | Folio (Section B) | `FIELDS: folio\|…` or `ICONOGRAPHIC_` prefix | `folios/*.json` |
 | Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `lexicon-data.js` |
 | Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules-data.js` |
+| Backtest (Section E) | `TARGET: BACKTEST` | `backtest-data.js` |
 
 **Rules blocks** support two modes:
 - `TARGET: NEW` + `VALUES:` lines — adds new rules.
 - `TARGET: R13` + `VALUE:` line — updates `evidence`/`confidenceStars` of an existing rule.
+
+**Lexicon and backtest blocks** support an optional `ACTION: UPDATE` line:
+- Without it: new entries are inserted; duplicates (matched by `eva` / `pred`) are skipped with a warning.
+- With `ACTION: UPDATE`: existing entries are updated in-place; only the specified fields are replaced. The key field (`eva` for lexicon, `pred` for backtest) identifies the entry and is never modified.
+
+**Folio blocks** enforce a strict schema: only the fields in `FOLIO_FIELD_ORDER` (`folio`, `registerType`, `languageClass`, `writerHand`, `scanUrl`, `iconographic`, `transcriptions`) are written. Any unrecognised fields in the existing JSON are dropped with a warning.
 
 ## Lexicon
 

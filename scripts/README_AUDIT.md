@@ -146,9 +146,21 @@ VALUES:
 ...
 ```
 
+Um **bestehende** Einträge zu aktualisieren, `ACTION: UPDATE` ergänzen. Nur die angegebenen Felder werden überschrieben; `eva` dient als Schlüssel und wird nicht verändert:
+
+```
+TARGET: STEM_WORDS
+ACTION: UPDATE
+FIELDS: eva|de|context
+VALUES:
+- aiin|Auge / Quelle / Brunnen|CAULIS-Marker
+- ...
+```
+
 Erlaubte Werte:
 
 - `TARGET`: `STEM_WORDS` | `PREF_[CH|D|DO|E|K|L|O|OL|P|QO|S|SH|SHE|SHO|T|Y]` | `SYNTAX_[CHOK|DAIIN|DAL|DOL|KOL|OR|OT|PCHO|SAR|SHEOL|SHO|SHOL]` | `SYNTAX_MISC` | `ALIAS`
+- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `eva`). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
 - `FIELDS`:
   -  Je nach `TARGET` vordefinierte Felder mit `?` für optionale Felder.
   -  `de` enthält nur die deutsche Bedeutung, keine morphologische Analyse oder Kontextinformationen.
@@ -206,11 +218,23 @@ VALUES:
 - ...
 ```
 
+Um **bestehende** Einträge zu aktualisieren, `ACTION: UPDATE` ergänzen. Nur die angegebenen Felder werden überschrieben; `pred` dient als Schlüssel und wird nicht verändert:
+
+```
+TARGET: BACKTEST
+ACTION: UPDATE
+FIELDS: pred|result|context
+VALUES:
+- shoiin|✓ f10v P4 + P6 + f7r P.7|Dreifachbeleg
+- ...
+```
+
 Erlaubte Werte:
 
-- `pred`: Vorhersageform (EVA) — muss im TESTED-Array noch nicht vorhanden sein.
+- `pred`: Vorhersageform (EVA) — bei Insert muss der Eintrag im TESTED-Array noch nicht vorhanden sein; bei Update muss er bereits vorhanden sein.
 - `heb`: Hebräische Entsprechung.
 - `result`: Ergebnisstring (beginnt typischerweise mit `✓` oder `✗`).
 - `context`: Kurze Kontextbeschreibung (Folio, Position, semantischer Bezug).
+- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `pred`). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
 
 **Hinweis:** `STATS` in `backtest-data.js` wird **nicht** automatisch aktualisiert und muss nach dem Import manuell angepasst werden.

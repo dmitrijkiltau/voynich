@@ -3,6 +3,7 @@
   "registerType": "Herbal (Standard-Kräuterbild) — {plant}-System aktiv",
   "languageClass": "Sprache A (Currier)",
   "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006086/full/full/0/default.jpg",
   "iconographic": {
     "rules": ["R11", "R16", "R38", "R60"],
     "illustrationType": "Eine zentrierte Pflanze, die rechte und untere Seitenhälfte füllend; blassgrüner Lichthof hinter den Blättern; Textblock oben-links.",

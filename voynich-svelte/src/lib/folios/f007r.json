@@ -3,7 +3,7 @@
   "registerType": "Herbal (Seerose/Rhizom-Register — {plant}-System aktiv, Scheol-dominant)",
   "languageClass": "Sprache A (Currier)",
   "writerHand": 1,
-  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006088/full/2656,/0/default.jpg",
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006088/full/full/0/default.jpg",
   "iconographic": {
     "rules": ["R14", "R16", "R38", "R60"],
     "illustrationType": "Einzelpflanze ganzseitig; strahlende Sternblüte (Nymphaea alba); ein zentraler senkrechter Stängel ohne Äste; keine Blätter sichtbar.",
@@ -78,7 +78,5 @@
         "F": "s!chain.chor.daiin.chckhy={plant}"
       }
     }
-  },
-  "signale": "chotchy Erstbeleg P.7 (3/3 Transkr., 9 Folios → ★★★★★); qotchy Erstbeleg P.3 bestätigt; Scheol-Block P.7 (dshoy·cthol·chol·otchol·dain + shody·shol·chotchy — sieben Scheol/Vollständigkeitstermini); sheey 3× FLOS-Block (P.1–P.3, positiv); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10; R60 Beleg 12 dok. (v8.4)",
-  "confidenceStars": "4"
+  }
 }
