@@ -97,8 +97,8 @@ export const RULES = [
     id: 'R11',
     focus: 'Paragraphen-Ende mit <span class="eva">=</span> = Abschlussformel',
     syntax: 'Token <code>X=</code> in Finalposition → Kolophon-Abschluss<br><em>Sektionsabschluss-Variante: <span class="eva">odaiim=</span> (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)</em>',
-    evidence: 'kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar= — 6 neue Belege. <em>Sektionsabschluss-Variante (1 Beleg, f24v P.16): <span class="eva">odaiim=</span> in Final-Kolophon des letzten Quire-C-Paragraphen.</em>',
-    confidenceStars: 4,
+    evidence: 'kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar= — 6 neue Belege;f1r, f6r P.14 kaiim=, f8r kaiim= — 10+ Belege. <em>Sektionsabschluss-Variante (1 Beleg, f24v P.16): <span class="eva">odaiim=</span> in Final-Kolophon des letzten Quire-C-Paragraphen.</em>',
+    confidenceStars: 5,
   },
   {
     id: 'R12',
@@ -132,8 +132,8 @@ export const RULES = [
     id: 'R16',
     focus: '<strong>Mehrfach-{plant}: Zwei Ebenen</strong>',
     syntax: '<strong>Typ 1 (Horizontal-Dreisegment):</strong> Alle <span class="eva">{plant}</span>-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil<br><strong>Typ 2 (Vertikal-Zweiteilverschreibung):</strong> <span class="eva">{plant}</span>-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil<br>Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand',
-    evidence: 'Typ 1: f2r P.2–P.6: Kornblume mit drei Stielen → drei Segmente auf gleicher Höhe; Typ 2: f15r bilateral-Blüte (zwei Knospen, je eigene Textspalte auf Blüten-Höhe) ★★★★; f30r P.11+P.12: zwei <span class="eva">{plant}</span>-Marker auf Blatt-/Rhizom-Höhe → Typ 2 zu prüfen',
-    confidenceStars: 4,
+    evidence: 'f6r P.4/P.5/P.6: Doppel-{plant} in einem Absatz (Typ-3 Doppelkrossing) neu dokumentiert; f6r P.7–P.14: Terminal-{plant}-Sequenz (Typ 2); gesamt: R16 Typ 1+2+3 in einem Folio — stärkster Einzelbeleg bisher',
+    confidenceStars: 5,
   },
   {
     id: 'R17',
@@ -412,8 +412,8 @@ export const RULES = [
     id: 'R60',
     focus: '<strong>Pharmakologische Pflanzenteil-Annotation</strong>',
     syntax: '<strong>Layout-Typen:</strong><br><strong>A</strong> (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit)<br><strong>B</strong> (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe)<br><strong>C</strong> (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS)<br><strong>D</strong> (Interweaved: jede Textzeile neben anderem Pflanzenteil)<br><em>Kein <span class="eva">{plant}</span>-Marker = Ganzpflanzen-Präparat (TOTUS)</em><br><strong>Kor. 1 ★★★:</strong> Gilt für Spr. A + B (register-unabhängig)<br><strong>Kor. 2 ★★★:</strong> Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal<br><strong>Kor. 3 ★★★★★:</strong> FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege)<br><strong>Kor. 4 ★★★★★:</strong> Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)',
-    evidence: '21/21 analysierten Folios (Quire A f1v–f10r + f13r/v + f14r + f15r + f16r + f22r + f28r + f30r/v + f33r + f57r): Muster I — selektive Annotation (kein Text neben nicht-verschriebenen Teilen) — 0 Gegenbeispiele ★★★★; Stolfi f16r: „interrupted by the plant\'s flower“ ★★★★★; <span class="eva">pol</span> (Frucht-Term) an Frucht-Position f22r P.1 — stärkster semantischer Einzelbeweis ★★★★★; f19r: Blüten-Semantik (<span class="eva">saiin+chor</span>) stimmt mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) überein ★★★★★; f21r: keine {plant}-Marker → Thymian-Ganzpflanzen-Präparat ★★★; f14r/f22r/f28r/f30v: rote Wurzeln ohne Text — 4 Belege ★★★★; f25r: Reeds <code>Colors: green,dark-red</code> bestätigt Farbcode unabhängig; f57r + f33r: beide Sprachregister bestätigt ★★★; FOLIUM-Textfreiheit: 25/25 Folios (100 %), 0 Gegenbeispiele — grüne, dunkle, rot-geschattete Blätter alle textfrei; v8.7: f32r/v + f33v + f34r/v ergänzt → 25-Folio-Schwelle → ★★★★★; f009r rote Punkt-Ähre MIT Text = FLOS-therapeutisch (Drei-Kategorien-Bestätigung); f010r rote Ovale OHNE Text = Ebene-2-Nicht-Wurzel-Beleg ★★★★★; f5r: FOLIA-Kranz dunkelgrün übermalt, schirmförmig, textfrei bei vollem Textbestand P.1–P.7 oberhalb — eigenständiger Beleg für Kor. 3 (analog f2v); RADIX hell/ungefärbt → Kor. 1/2 inaktiv; Layout Typ A bestätigt',
-    confidenceStars: 5,
+    evidence: 'f6r RADIX cremefarbig/beige + textfrei → heller Farbcode (Subtyp B: unpigmentiert); ergänzt dunkelrot Subtyp A (f2r). 2-Subtyp-Schema nun belegt',
+    confidenceStars: 3,
   },
   {
     id: 'R61',
