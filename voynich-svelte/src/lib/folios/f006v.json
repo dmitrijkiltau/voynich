@@ -1,5 +1,27 @@
 {
   "folio": "f6v",
+  "registerType": "Herbal (Standard-Kräuterbild, Blaue Distel — {plant}-System aktiv)",
+  "languageClass": "Sprache A (Currier)",
+  "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006087/full/2753,/0/default.jpg",
+  "iconographic": {
+    "rules": ["R16", "R33", "R38"],
+    "illustrationType": "Eine einzelne Pflanze, rechte Seitenhälfte; Text links und folgend dem Pflanzenkontur auf der rechten Seite.",
+    "plantMorphology": {
+      "radix": "Verzweigtes, helles Wurzelwerk unten zentral; ungefärbt (sandfarben); textilos.",
+      "caulis": "Einzelner aufrechter Hauptstängel; dichotom verzweigt zu ~4 Ästen im oberen Bereich; grün, textilos.",
+      "folia": "Quirlständige stern-/handförmige Blätter (tief gelappt, 6–8 Spitzen); grün; an mindestens 3 Quirl-Ebenen; textilos.",
+      "flosFructus": "5–6 kugelrunde bis ovale Blütenköpfe; stachelige grüne Hüllblätter (Involucrum); Kern blau (Reeds: b); an Asttspitzen und Hauptstängel. Zwei obere Blüten unterbrechen P.1 (R16 Typ 1). {plant}-Infix bei P.3 und P.4 deutet auf Blüten-Label hin.",
+      "coloring": "Grün und Blau (Reeds: green,b). Kein Rot/Terracotta."
+    },
+    "botanicalIdentification": [
+      "Petersen: Pflanze Nr. 11.",
+      "Voynich.nu-Metadaten: „Blaue Distel\" (Mapping v8.9.3 ★★★★).",
+      "Wahrscheinlichster Kandidat: *Eryngium* sp. (Mannstreu / Blaue Distel) — kugelrunde blaue Blütenköpfe, stachelige Hüllblätter, handförmige Blätter; alternativ *Echinops ritro* (Kleine Kugeldistel).",
+      "Pharmakologie: Eryngium-Arten als Diuretikum, Tonikum, Wundheilmittel (mittelalterlich). Passt zu den Heilungsformeln (lor, chor, dol) im Text."
+    ],
+    "layoutStructure": "21 Paragraphen (P.1–P.21). Dreigliedrig: Block A (P.1–P.5, oberer linker Textblock, P.1 durch Blüte unterbrochen — R16 Typ 1); Block B (P.6–P.17, 12 {plant}-terminierte Kurzparagraphen, Pflanzenkontur folgend); Block C (P.18–P.21, unterer Abschlussblock, P.21 endet octham=). {plant}-Infix-Muster in P.3 (okol-{plant}rychos) und P.4 (okody-{plant}ytody) — Sub-Typ ohne bisherige Regelabdeckung. R38: {plant} nicht am Paragraphenanfang (konform); Ausnahme: Infix-Position P.3/P.4."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f006v_tr.txt",
     "date": "1998-12-06",

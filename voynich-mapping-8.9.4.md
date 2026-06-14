@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 8.9.3 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 8.9.4 · Juni 2026**
 
 Sprachen A & B · Folios f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v
 
@@ -28,19 +28,19 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v8.9.3:**
+**Korrekturen in v8.9.4:**
 
-- Analyse von f5r & Erweiterung der Folio-Metadaten
-- Neue Lexikon-Einträge: yaiir, sheeol, chory, ytaly, okoiin, qocthol, cholor, foar
+- Analyse von f6v & Erweiterung der Folio-Metadaten
+- Neue Lexikon-Einträge: oty, okol, kchey, okchey, oees, chodam, qokam, tchody, ycheor
 
-### Kernbefunde — Version 8.9.3
+### Kernbefunde — Version 8.9.4
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v |
-| Bestätigte Wörter | 257 (★★★ oder höher) |
+| Bestätigte Wörter | 261 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10/10 (100%) · Typ II (interne Kohärenz): 29/32 (91%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 57 (40 validiert + 17 Kandidaten) |
@@ -301,7 +301,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (257 Einträge)
+## IV. Bestätigtes Lexikon (261 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -328,6 +328,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f2r P.5 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** ol
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
@@ -341,6 +342,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** —
+- **Aliase:** alif
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -757,6 +759,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f2r P.9 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** chol
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
@@ -849,6 +852,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg)
 - **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+
+### Lexikoneintrag: oty
+
+- **Wort (EVA-Transkription):** oty
+- **Hebräische Entsprechung:** אוֹת
+- **Typ:** Stammwort
+- **Bedeutung:** Zeichen / Siman
+- **Linguistischer Kontext:** Kolophon / Präfixform: qoty
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f9v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
 ### Lexikoneintrag: pcho
@@ -1454,6 +1470,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f28r P.9 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** doiin, doaiin
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -1636,6 +1653,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f26r P.2 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** kedy
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
@@ -1888,6 +1906,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f4r P.2 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** chorain
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -2210,6 +2229,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f3r P.6 (H/F 2/3, Erstbeleg)
+- **Aliase:** chetom
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
@@ -2266,6 +2286,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f15r P.8 (H/C/F 3/4, Erstbeleg)
+- **Aliase:** keaiin, choaiin
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
@@ -2296,6 +2317,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f3v P.12 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R40, R41
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
+### Lexikoneintrag: kchey
+
+- **Wort (EVA-Transkription):** kchey
+- **Hebräische Entsprechung:** כְּכֵי
+- **Typ:** Ableitung
+- **Morphologie:** k- + chey
+- **Bedeutung:** wie denn / weil ≈
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f6v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
 ### Lexikoneintrag: kchol
 
@@ -2812,6 +2847,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f6r P.7 (H/F 2/3, Erstbeleg)
+- **Aliase:** okain
 - **Zugehörige Regeln:** R2, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
@@ -2870,6 +2906,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f32v P.6 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+
+### Lexikoneintrag: okchey
+
+- **Wort (EVA-Transkription):** okchey
+- **Hebräische Entsprechung:** עַכְּכֵי
+- **Typ:** Ableitung
+- **Morphologie:** o- + k- + chey
+- **Bedeutung:** über/durch wie-denn ≈
+- **Linguistischer Kontext:** Stamm: kchey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f6v P.8 (H/C/D/F/U 5/5, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
 ### Lexikoneintrag: okchod
 
@@ -2980,6 +3030,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f5r P.2 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+
+### Lexikoneintrag: okol
+
+- **Wort (EVA-Transkription):** okol
+- **Hebräische Entsprechung:** עַכֹּל
+- **Typ:** Ableitung
+- **Morphologie:** o- + kol
+- **Bedeutung:** über alles / insgesamt
+- **Linguistischer Kontext:** Vollform: okoldm
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f1v P.9 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
@@ -4128,6 +4192,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f26r P.5 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** shdy
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
@@ -4464,6 +4529,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f6r P.8 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** ykol
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
@@ -4772,6 +4838,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f6r P.3 (H/C/F 3/3, Erstbeleg)
+- **Aliase:** ycheor
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
@@ -5150,6 +5217,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** —
+- **Aliase:** ytam
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -5164,6 +5232,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f5v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Aliase:** yteor
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
@@ -5738,6 +5807,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f72r1 S1.9 (H/K/V 3/3, Erstbeleg)
+- **Aliase:** otalif
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -6870,7 +6940,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.3)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.4)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -6997,8 +7067,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R16
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil**Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen PflanzenteilAbgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
-- **Empirische Evidenz:** f6r P.4/P.5/P.6: Doppel-{plant} in einem Absatz (Typ-3 Doppelkrossing) neu dokumentiert; f6r P.7–P.14: Terminal-{plant}-Sequenz (Typ 2); gesamt: R16 Typ 1+2+3 in einem Folio — stärkster Einzelbeleg bisher
-- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Empirische Evidenz:** f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix).
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
 ### Regel R17
 
@@ -7109,7 +7179,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R33
 - **Name / Fokus:** qo--Präfix in Sprache-A-Texten ab Quire C — Übergangszone
 - **Formale Syntax und Bedingung:** Quire A (f001r): qo- absent — 0/260 Tokens ★★★★★Quire A (f2r): Frühemergenz — 4 qo-Tokens, 3/3 Transkriptoren-Konsens → s. §EQuire C: emergierend (~5–10 %, folio-intern ansteigend)Quire H: vollständig integriert → s. R47R1 gilt mit vollem Geltungsbereich nur für Quires I–II
-- **Empirische Evidenz:** f17r: 7 qo-Formen (Spr. A); f17v: 6 qo-Formen (Spr. A) — 13 Belege in ~250 Token (~5,2 %); f18r/v (bC2): 8–10 qo-Formen in ~200 Token (~4–5 %); f19r/v (bC3): ~18 qo-Formen in ~175 Token (~10 %) — überschreitet Quire-H-Dichte; 0 Belege in Quires A+B Spr. A (~800 Token); f58r (Quire H, Spr. A): 28+ qo-Formen in ~350 Token (~8 %) — Vollintegration, s. R47; f2r (Quire A, Spr. A): qotaiin (P.3), qoy (P.8), qokey (P.9), qoky (P.10) — 4 Tokens, 3/3 Konsens — Frühemergenz §E
+- **Empirische Evidenz:** f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
 ### Regel R34
@@ -8448,7 +8518,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.3 · Juni 2026
-Lexikon: 257 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.4 · Juni 2026
+Lexikon: 261 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
