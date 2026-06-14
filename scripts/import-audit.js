@@ -22,9 +22,10 @@ import { fileURLToPath } from 'url';
 const __dir = dirname(fileURLToPath(import.meta.url));
 const DRY   = !process.argv.includes('--write');
 
-const LEXICON_PATH = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
-const RULES_PATH   = resolve(__dir, '../voynich-svelte/src/lib/grammar-rules-data.js');
-const FOLIOS_DIR   = resolve(__dir, '../voynich-svelte/src/lib/folios');
+const LEXICON_PATH  = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
+const RULES_PATH    = resolve(__dir, '../voynich-svelte/src/lib/grammar-rules-data.js');
+const FOLIOS_DIR    = resolve(__dir, '../voynich-svelte/src/lib/folios');
+const BACKTEST_PATH = resolve(__dir, '../voynich-svelte/src/lib/backtest-data.js');
 
 // ── Generic helpers ───────────────────────────────────────────────────────────
 
@@ -112,6 +113,7 @@ function detectType(block) {
   if (targets.some(t => t === 'NEW' || /^R\d+$/.test(t))) return 'rules';
   if (targets.some(t => t === 'STEM_WORDS' || t === 'ALIAS'
                      || /^PREF_/.test(t) || /^SYNTAX_/.test(t))) return 'lexicon';
+  if (targets.some(t => t === 'BACKTEST')) return 'backtest';
   return null;
 }
 
@@ -578,6 +580,68 @@ function applyRulesBlocks(parsed) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// BACKTEST (Section F) — appends Type II entries to backtest-data.js
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function parseBacktestBlock(block) {
+  const entries = [];
+  for (const sub of block.split(/^---$/m)) {
+    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
+    let fieldDefs = [], collectingValues = false;
+    for (const line of lines) {
+      if (line.startsWith('TARGET:')) continue;
+      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
+      if (line === 'VALUES:') { collectingValues = true; continue; }
+      if (collectingValues && line.startsWith('-')) {
+        const vals = splitPipe(line.slice(1).trim());
+        const entry = {};
+        fieldDefs.forEach(({ name }, i) => { const v = (vals[i] ?? '').trim(); if (v && v !== '.') entry[name] = v; });
+        if (entry.pred) entries.push(entry);
+      }
+    }
+  }
+  return entries;
+}
+
+function applyBacktestEntries(entries) {
+  let src = readFileSync(BACKTEST_PATH, 'utf-8');
+  const warnings = [], toAdd = [];
+
+  const existingPreds = new Set([...src.matchAll(/\bpred:\s*'([^']+)'/g)].map(m => m[1]));
+
+  for (const entry of entries) {
+    if (existingPreds.has(entry.pred)) { warnings.push(`backtest pred "${entry.pred}" already exists — skipping`); continue; }
+    toAdd.push(entry);
+  }
+
+  for (const w of warnings) console.warn(`⚠ ${w}`);
+
+  if (toAdd.length) {
+    const esc = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    const lines = src.split('\n');
+    const out = [];
+    let inTested = false;
+    for (const line of lines) {
+      if (!inTested) {
+        out.push(line);
+        if (/export const TESTED\s*=\s*\[/.test(line)) inTested = true;
+      } else {
+        if (line.trim() === '];') {
+          for (const e of toAdd) {
+            out.push(`  { type: 'II', pred: '${esc(e.pred)}', heb: '${esc(e.heb)}', result: '${esc(e.result)}', context: '${esc(e.context)}' },`);
+          }
+          inTested = false;
+        }
+        out.push(line);
+      }
+    }
+    src = out.join('\n');
+  }
+
+  return { src, toAdd, warnings };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // MAIN
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -664,6 +728,23 @@ for (const block of blocks) {
       }
 
       if (!DRY) writeFileSync(RULES_PATH, src, 'utf-8');
+    }
+
+    // ── Backtest ────────────────────────────────────────────────────────────
+    if (type === 'backtest') {
+      const entries = parseBacktestBlock(content);
+      const { src, toAdd } = applyBacktestEntries(entries);
+
+      if (DRY) {
+        console.log(`backtest: would add ${toAdd.length} Type-II entry/entries:`);
+        for (const e of toAdd) console.log(`  "${e.pred}" — ${e.heb}`);
+      } else {
+        if (toAdd.length) {
+          writeFileSync(BACKTEST_PATH, src, 'utf-8');
+          console.log(`backtest: added ${toAdd.length} Type-II entry/entries: ${toAdd.map(e => e.pred).join(', ')}`);
+          console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
+        }
+      }
     }
   }
 }
