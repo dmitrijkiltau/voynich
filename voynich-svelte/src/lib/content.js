@@ -142,7 +142,7 @@ export const CONTENT = {
       layerAll:          'Alle',
       rules:             'Regeln',
       rulesPh:           'z.B. R40',
-      starsMin:          'Sterne (min)',
+      starsMin:          'Sterne',
     },
     noResults:      'Keine Einträge gefunden.',
     candidateBadge: 'Kand.',

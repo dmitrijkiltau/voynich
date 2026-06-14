@@ -247,7 +247,7 @@ function applyFolioEntry(raw) {
 
 const LEX_FIELD_ORDER = [
   'eva', 'morph', 'heb', 'de', 'layer',
-  'confidenceStars', 'context', 'relatedTo', 'uncertain', 'rulesApplied',
+  'confidenceStars', 'register', 'textFunc', 'note', 'relatedTo', 'uncertain', 'rulesApplied',
 ];
 const LEX_NON_WRITABLE = new Set(['LEXICON', 'LEXICON_DERIVED', 'LEXICON_ALIASES']);
 

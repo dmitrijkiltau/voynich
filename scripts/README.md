@@ -90,7 +90,9 @@ Allowed fields per array are derived from the existing entries in that array. `e
 |---|---|---|
 | `morph` | string | Morphological breakdown (used in prefix/syntax arrays) |
 | `layer` | string | Language layer (e.g. `"Biblisches Hebräisch"`) |
-| `context` | string | Short usage note (e.g. `"medizinisch"`, `"Kolophon"`) |
+| `register` | string | Controlled vocabulary for semantic/thematic register: `medizinisch` \| `balneologisch` \| `botanisch` \| `astronomisch` \| `pharmakologisch` \| `ikonographisch` \| `Pigment` \| `Zutaten` \| `temporal` |
+| `textFunc` | string | Controlled vocabulary for textual function/structural position: `Kolophon` \| `Schlussformel` \| `Eröffnungsterm` \| `CAULIS-Marker` \| `Diagnosesiegel` \| `Heilungszeichen` \| `Warnsignal` \| `Prognose` \| `Diagnose` \| `Ringstruktur` \| `FLOS-Block` \| `Zeilenabschluss` \| `Scheol-Block` |
+| `note` | string | Free text for disambiguation and non-automatically-derivable hints. No attestation or frequency info. |
 | `relatedTo` | object | Link to a related entry: `{ "type": "Kurzform", "eva": "sheor" }` |
 | `uncertain` | boolean | Set to `true` if the reading is uncertain |
 

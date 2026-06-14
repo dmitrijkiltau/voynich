@@ -123,10 +123,10 @@ Anschließend daran ein Code-Block im Git-Diff Format:
 
 ```
 TARGET: STEM_WORDS
-FIELDS: eva|heb|de|layer|rulesApplied|context|relatedTo(type|eva)
+FIELDS: eva|heb|de|layer|rulesApplied|register|textFunc|note|relatedTo(type|eva)
 VALUES:
-- aiin|עַיִן|Auge / Quelle|Mischna-Hebräisch|R42|.|.
-- chom|חֹם|Wärme / Hitze|Mischna-Hebräisch|R42|.|(Schwesterform|cham)
+- aiin|עַיִן|Auge / Quelle|Mischna-Hebräisch|R42|.|.|.|.
+- chom|חֹם|Wärme / Hitze|Mischna-Hebräisch|R42|medizinisch|.|.|(Schwesterform|cham)
 - ...
 ---
 TARGET: PREF_D
@@ -166,7 +166,9 @@ Erlaubte Werte:
   -  `de` enthält nur die deutsche Bedeutung, keine morphologische Analyse oder Kontextinformationen.
   - `rulesApplied`: manuell bestätigte Regeln, die nicht automatisch aus Korpusdaten abgeleitet werden können. Automatisch abgeleitete Regeln (R2, R19, R41, R43) werden nicht in diesem Feld aufgeführt, sondern sind implizit durch die Daten gegeben.
   - `uncertain`: Nur für Präfixe, wenn die morphologische Analyse nicht eindeutig ist. Keine unsicheren Einträge ohne diesen Hinweis.
-  - `context`: Optionales Feld für zusätzlichen Kontext (z. B. Schlussformel, CAULIS-Marker, medizinisch, etc.).
+  - `register`: Kontrolliertes Vokabular für semantisch-thematisches Register: `medizinisch` | `balneologisch` | `botanisch` | `astronomisch` | `pharmakologisch` | `ikonographisch` | `Pigment` | `Zutaten` | `temporal`. Optional.
+  - `textFunc`: Kontrolliertes Vokabular für textuelle Funktion/Strukturposition: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`. Optional.
+  - `note`: Freitext für Disambiguierung und nicht automatisch ableitbare Einzelhinweise (z. B. `≠ otchy`, morphologische Unsicherheiten, strukturelle Positionshinweise). Keine Attestierungs- oder Frequenzinfos. Optional.
   - `relatedTo`: Optionales Feld für Verweise auf verwandte Einträge, mit Angabe des Typs (z.B. Schwesterform, Vollform, etc.) und der EVA-Form.
 - `VALUES`: Liste der Einträge mit durch `|` getrennten Feldwerten.
 - `---`: Trennt verschiedene `TARGET`-Blöcke.

@@ -3,6 +3,7 @@
 	import { getLexiconConfidence, getLexiconRules, LEXICON_ALIASES } from '$lib/lexicon-data.js';
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/grammar-data.js';
 	import { CONTENT } from '$lib/content.js';
+	import { SvelteSet } from 'svelte/reactivity';
 
 	let { onInsert, filter = $bindable('') } = $props();
 
@@ -81,12 +82,17 @@
 		}
 	}
 
-	let searchText = $state('');
-	let filterLayer  = $state('');
-	let filterRules  = $state('');
-	let filterStarsMin = $state(0);
+	let searchText    = $state('');
+	let filterLayer   = $state('');
+	let filterSfxChip = $state('');
+	let filterRulesSet = new SvelteSet(/** @type {string[]} */ ([]));
+	let filterStarsSet = new SvelteSet(/** @type {number[]} */ ([]));
 
 	const LAYERS = [...new Set(STEM_WORDS.map((/** @type {any} */ e) => e.layer).filter(Boolean))].sort();
+
+	const ALL_ENTRIES = /** @type {any[]} */ ([...STEM_WORDS, ...LEXICON_DERIVED]);
+	const ALL_RULES = [...new Set(ALL_ENTRIES.flatMap((e) => getLexiconRules(e)))]
+		.sort((a, b) => parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10));
 
 	/**
 	 * @param {any} entry @param {string} chip @param {boolean} isDerived
@@ -102,35 +108,35 @@
 		return entry.eva.startsWith(chip.replace(/-$/, ''));
 	}
 
-	/** @param {{ id: string, rows: any[] }} table */
-	function rowsFor(table) {
-		const { col, dir } = sortStates[table.id];
-		const isStems = table.id === 'stems' || table.id === 'stems-candidates';
-		let rows = table.rows;
-
+	/**
+	 * Apply search-text and layer filters only (no chip filters).
+	 * @param {any[]} rows @param {boolean} isStems
+	 */
+	function applyBaseFilters(rows, isStems) {
 		const q = searchText.trim().toLowerCase();
 		if (q) {
 			rows = rows.filter((entry) => {
 				const fields = isStems
-					? [entry.eva, entry.heb, entry.de, entry.layer, entry.anchorFolio, entry.context, entry.relatedTo?.eva]
-					: [entry.eva, entry.morph, entry.heb, entry.de, entry.evidence, entry.context, entry.relatedTo?.eva];
+					? [entry.eva, entry.heb, entry.de, entry.layer, entry.anchorFolio, entry.register, entry.textFunc, entry.note, entry.relatedTo?.eva]
+					: [entry.eva, entry.morph, entry.heb, entry.de, entry.evidence, entry.register, entry.textFunc, entry.note, entry.relatedTo?.eva];
 				return fields.some((f) => String(f ?? '').toLowerCase().includes(q));
 			});
 		}
-
-		if (filter)
-			rows = rows.filter((entry) => matchesChip(entry, filter, !isStems));
-
 		if (filterLayer && isStems)
 			rows = rows.filter((entry) => entry.layer === filterLayer);
+		return rows;
+	}
 
-		if (filterRules.trim()) {
-			const rq = filterRules.trim().toUpperCase();
-			rows = rows.filter((entry) => getLexiconRules(entry).some((/** @type {string} */ r) => r.toUpperCase().includes(rq)));
-		}
+	/** @param {{ id: string, rows: any[] }} table */
+	function rowsFor(table) {
+		const { col, dir } = sortStates[table.id];
+		const isStems = table.id === 'stems' || table.id === 'stems-candidates';
+		let rows = applyBaseFilters(table.rows, isStems);
 
-		if (filterStarsMin > 0)
-			rows = rows.filter((entry) => (entry.confidenceStars ?? 0) >= filterStarsMin);
+		if (filter)      rows = rows.filter((entry) => matchesChip(entry, filter, !isStems));
+		if (filterSfxChip) rows = rows.filter((entry) => matchesChip(entry, filterSfxChip, !isStems));
+		if (filterRulesSet.size > 0) rows = rows.filter((entry) => getLexiconRules(entry).some((/** @type {string} */ r) => filterRulesSet.has(r)));
+		if (filterStarsSet.size > 0) rows = rows.filter((entry) => filterStarsSet.has(entry.confidenceStars ?? 0));
 
 		if (!col) return rows;
 		return [...rows].sort((a, b) => {
@@ -140,16 +146,88 @@
 		});
 	}
 
+	/**
+	 * For each chip group, which values still produce ≥1 result when added to ALL other active filters?
+	 * Active chips are never disabled regardless.
+	 * Uses plain objects instead of Set to avoid the Svelte reactive-Set linter rule.
+	 */
+	const available = $derived.by(() => {
+		/** @type {Record<string, boolean>} */ const pfx   = {};
+		/** @type {Record<string, boolean>} */ const sfx   = {};
+		/** @type {Record<string, boolean>} */ const rules = {};
+		/** @type {Record<number, boolean>} */ const stars = {};
+
+		for (const table of TABLES) {
+			const isStems = table.id === 'stems' || table.id === 'stems-candidates';
+			const base = applyBaseFilters(table.rows, isStems);
+
+			// Prefix: apply sfx + rules + stars, then test each prefix chip
+			{
+				let r = filterSfxChip ? base.filter(e => matchesChip(e, filterSfxChip, !isStems)) : base;
+				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
+				if (filterStarsSet.size > 0) r = r.filter(e => filterStarsSet.has(e.confidenceStars ?? 0));
+				for (const p of GRAMMAR_PREFIXES)
+					if (r.some(e => matchesChip(e, p.eva, !isStems))) pfx[p.eva] = true;
+			}
+
+			// Suffix: apply pfx + rules + stars, then test each suffix chip
+			{
+				let r = filter ? base.filter(e => matchesChip(e, filter, !isStems)) : base;
+				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
+				if (filterStarsSet.size > 0) r = r.filter(e => filterStarsSet.has(e.confidenceStars ?? 0));
+				for (const s of GRAMMAR_SUFFIXES)
+					if (r.some(e => matchesChip(e, s.eva, !isStems))) sfx[s.eva] = true;
+			}
+
+			// Rules: apply pfx + sfx + stars, then test each rule chip
+			{
+				let r = base;
+				if (filter)        r = r.filter(e => matchesChip(e, filter, !isStems));
+				if (filterSfxChip) r = r.filter(e => matchesChip(e, filterSfxChip, !isStems));
+				if (filterStarsSet.size > 0) r = r.filter(e => filterStarsSet.has(e.confidenceStars ?? 0));
+				for (const rule of ALL_RULES)
+					if (r.some(e => getLexiconRules(e).includes(rule))) rules[rule] = true;
+			}
+
+			// Stars: apply pfx + sfx + rules, then test each star value
+			{
+				let r = base;
+				if (filter)        r = r.filter(e => matchesChip(e, filter, !isStems));
+				if (filterSfxChip) r = r.filter(e => matchesChip(e, filterSfxChip, !isStems));
+				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
+				for (const s of [1, 2, 3, 4, 5])
+					if (r.some(e => (e.confidenceStars ?? 0) === s)) stars[s] = true;
+			}
+		}
+
+		return { prefixes: pfx, suffixes: sfx, rules, stars };
+	});
+
 	/** @param {string} chipEva */
 	function toggleChip(chipEva) {
 		filter = filter === chipEva ? '' : chipEva;
 	}
 
-	function clearAll() {
-		searchText = ''; filter = ''; filterLayer = ''; filterRules = ''; filterStarsMin = 0;
+	/** @param {string} sfxEva */
+	function toggleSfxChip(sfxEva) {
+		filterSfxChip = filterSfxChip === sfxEva ? '' : sfxEva;
 	}
 
-	const hasActiveFilter = $derived(!!(searchText.trim() || filter || filterLayer || filterRules.trim() || filterStarsMin > 0));
+	/** @param {string} rule */
+	function toggleRule(rule) {
+		filterRulesSet.has(rule) ? filterRulesSet.delete(rule) : filterRulesSet.add(rule);
+	}
+
+	/** @param {number} stars */
+	function toggleStars(stars) {
+		filterStarsSet.has(stars) ? filterStarsSet.delete(stars) : filterStarsSet.add(stars);
+	}
+
+	function clearAll() {
+		searchText = ''; filter = ''; filterSfxChip = ''; filterLayer = ''; filterRulesSet.clear(); filterStarsSet.clear();
+	}
+
+	const hasActiveFilter = $derived(!!(searchText.trim() || filter || filterSfxChip || filterLayer || filterRulesSet.size > 0 || filterStarsSet.size > 0));
 
 	/** @type {Record<string, string[]>} */
 	const ALIAS_REVERSE = {};
@@ -183,7 +261,9 @@
 					<span class="lbl-2xs">{C.filter.prefix}</span>
 					<div class="chips-row">
 						{#each GRAMMAR_PREFIXES as pfx ('pfx-' + pfx.eva)}
-							<button type="button" class="chip" class:chip-active={filter === pfx.eva} title={pfx.fn} onclick={() => toggleChip(pfx.eva)}>{pfx.eva}</button>
+							<button type="button" class="chip" class:chip-active={filter === pfx.eva} title={pfx.fn}
+								disabled={!available.prefixes[pfx.eva] && filter !== pfx.eva}
+								onclick={() => toggleChip(pfx.eva)}>{pfx.eva}</button>
 						{/each}
 					</div>
 				</div>
@@ -192,7 +272,9 @@
 					<span class="lbl-2xs">{C.filter.suffix}</span>
 					<div class="chips-row">
 						{#each GRAMMAR_SUFFIXES as sfx ('sfx-' + sfx.eva)}
-							<button type="button" class="chip" class:chip-active={filter === sfx.eva} title={sfx.fn} onclick={() => toggleChip(sfx.eva)}>{sfx.eva}</button>
+							<button type="button" class="chip" class:chip-active={filterSfxChip === sfx.eva} title={sfx.fn}
+								disabled={!available.suffixes[sfx.eva] && filterSfxChip !== sfx.eva}
+								onclick={() => toggleSfxChip(sfx.eva)}>{sfx.eva}</button>
 						{/each}
 					</div>
 				</div>
@@ -207,16 +289,24 @@
 					</select>
 				</div>
 
-				<div class="filter-field">
-					<label class="lbl-2xs" for="lex-rules">{C.filter.rules}</label>
-					<input id="lex-rules" type="search" class="filter-input" bind:value={filterRules} placeholder={C.filter.rulesPh} />
+				<div class="chips-section">
+					<span class="lbl-2xs">{C.filter.rules}</span>
+					<div class="chips-row">
+						{#each ALL_RULES as rule (rule)}
+							<button type="button" class="chip" class:chip-active={filterRulesSet.has(rule)}
+								disabled={!available.rules[rule] && !filterRulesSet.has(rule)}
+								onclick={() => toggleRule(rule)}>{rule}</button>
+						{/each}
+					</div>
 				</div>
 
 				<div class="chips-section">
 					<span class="lbl-2xs">{C.filter.starsMin}</span>
 					<div class="chips-row">
-						{#each [4, 5] as s (s)}
-							<button type="button" class="chip" class:chip-active={filterStarsMin === s} onclick={() => filterStarsMin = filterStarsMin === s ? 0 : s}>{'★'.repeat(s)}{s === 4 ? '+' : ''}</button>
+						{#each [1, 2, 3, 4, 5] as s (s)}
+							<button type="button" class="chip" class:chip-active={filterStarsSet.has(s)}
+								disabled={!available.stars[s] && !filterStarsSet.has(s)}
+								onclick={() => toggleStars(s)}>{'★'.repeat(s)}</button>
 						{/each}
 					</div>
 				</div>
@@ -283,7 +373,9 @@
 
 											<div class="lex-details">
 												<span class="de-text">{entry.de ?? '—'}{#if entry.uncertain}<span class="badge-uncertain" title={C.uncertainTitle}>?</span>{/if}</span>
-												{#if entry.context}<span class="de-ctx">{entry.context}</span>{/if}
+											{#if entry.register}<span class="de-ctx de-ctx-register">{entry.register}</span>{/if}
+											{#if entry.textFunc}<span class="de-ctx de-ctx-func">{entry.textFunc}</span>{/if}
+											{#if entry.note}<span class="de-note">{entry.note}</span>{/if}
 												{#if entry.relatedTo}
 													<span class="de-related">→ {entry.relatedTo.type}: <span class="eva">{entry.relatedTo.eva}</span></span>
 												{/if}
@@ -374,7 +466,7 @@
   @container (min-width: 640px) {
     .lex-layout {
       display: grid;
-      grid-template-columns: 1fr 264px;
+      grid-template-columns: 1fr 265px;
       grid-template-areas: "content aside";
       gap: 1.5rem;
       align-items: start;
@@ -523,6 +615,12 @@
     background: var(--red) !important;
     border-color: var(--red) !important;
     color: white !important;
+  }
+
+  .chip:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+    pointer-events: none;
   }
 
   /* ── Group header ───────────────────────────────────── */
@@ -734,6 +832,26 @@
     border-radius: var(--radius);
     vertical-align: middle;
     white-space: nowrap;
+  }
+
+  .de-ctx-register {
+    color: color-mix(in srgb, var(--red) 70%, var(--ink-f));
+    background: color-mix(in srgb, var(--red) 8%, var(--parch));
+    border-color: color-mix(in srgb, var(--red) 25%, transparent);
+  }
+
+  .de-ctx-func {
+    color: var(--ink-l);
+    background: color-mix(in srgb, var(--ink) 6%, var(--parch));
+    border-color: var(--border);
+  }
+
+  .de-note {
+    display: inline;
+    margin-left: .3em;
+    font-size: var(--text-xs);
+    color: var(--ink-f);
+    font-style: italic;
   }
 
   .de-related {

@@ -59,6 +59,7 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     'Analyse von f8r & Erweiterung der Folio-Metadaten',
+		'`context`-Feld in `lexicon-data.js` durch `register` (semantisch-thematisches Register), `textFunc` (textuelle Funktion/Strukturposition) und `note` (Freitext für nicht-automatisch ableitbare Einzelhinweise) ersetzt, um die Datenstruktur zu verbessern und die Suche zu erweitern.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
