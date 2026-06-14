@@ -2,6 +2,30 @@
 
 Helper scripts for the `voynich-svelte/` project are located in the `scripts/` directory. They can be run using Node.js. Scripts that have a `--write` option will actually modify files; without it, they will only perform a dry run and print the intended changes to the console.
 
+## Audit import
+
+`import-audit.js` converts the code-block output of an AI audit session (as described in `README_AUDIT.md`) directly into data-file changes. It handles all three output sections in one pass and auto-detects which section each code block belongs to.
+
+```bash
+  node scripts/import-audit.js audit.txt          # dry-run
+  node scripts/import-audit.js audit.txt --write  # apply changes
+  node scripts/sort-lexicon.js --write            # sort afterwards (if lexicon changed)
+```
+
+**Input** — save the AI response to a plain text or Markdown file. The script extracts fenced code blocks automatically; if there are no fences it treats the whole file as one block.
+
+**Detected block types:**
+
+| Type | Detection | Target |
+|---|---|---|
+| Folio (Section B) | `FIELDS: folio\|…` or `ICONOGRAPHIC_` prefix | `folios/*.json` |
+| Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `lexicon-data.js` |
+| Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules-data.js` |
+
+**Rules blocks** support two modes:
+- `TARGET: NEW` + `VALUES:` lines — adds new rules.
+- `TARGET: R13` + `VALUE:` line — updates `evidence`/`confidenceStars` of an existing rule.
+
 ## Lexicon
 
 The lexicon is stored in `voynich-svelte/src/lib/lexicon-data.js`. The following scripts can be used to manage it.
