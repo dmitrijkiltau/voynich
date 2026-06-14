@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 8.9.1 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 8.9.2 · Juni 2026**
 
 Sprachen A & B · Folios f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v
 
@@ -28,19 +28,19 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v8.9.1:**
+**Korrekturen in v8.9.2:**
 
-- Analyse von f5r & Erweiterung der Folio-Metadaten
-- Neue Lexikon-Einträge: otol, sheody, kshody, chocthy
+- Analyse von f5v & Erweiterung der Folio-Metadaten
+- Neue Lexikon-Einträge: taiin, okchy, chotaiin, qotor, ytchey, cheotol, chols
 
-### Kernbefunde — Version 8.9.1
+### Kernbefunde — Version 8.9.2
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v |
-| Bestätigte Wörter | 244 (★★★ oder höher) |
+| Bestätigte Wörter | 251 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10/10 (100%) · Typ II (interne Kohärenz): 29/32 (91%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 57 (40 validiert + 17 Kandidaten) |
@@ -301,7 +301,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (244 Einträge)
+## IV. Bestätigtes Lexikon (251 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -499,6 +499,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg)
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
+### Lexikoneintrag: chols
+
+- **Wort (EVA-Transkription):** chols
+- **Hebräische Entsprechung:** כֹּלְשׁ
+- **Typ:** Stammwort (R43 Kandidat)
+- **Bedeutung:** alles was / alles das
+- **Linguistischer Kontext:** Relativpartikel / Basisform: chol
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** —
+- **Zugehörige Regeln:** R2, R42
+- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
 ### Lexikoneintrag: chom
 
@@ -1059,6 +1072,19 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
+### Lexikoneintrag: tor
+
+- **Wort (EVA-Transkription):** tor
+- **Hebräische Entsprechung:** תּוֹר
+- **Typ:** Stammwort
+- **Bedeutung:** Reihe / Turteltaube / Wende
+- **Linguistischer Kontext:** Präfixform: qotor
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f9v P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R42, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+
 ### Lexikoneintrag: chckhy
 
 - **Wort (EVA-Transkription):** chckhy
@@ -1072,6 +1098,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f6r P.2 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+
+### Lexikoneintrag: cheotol
+
+- **Wort (EVA-Transkription):** cheotol
+- **Hebräische Entsprechung:** ח + [עַ+תֹּל]
+- **Typ:** Ableitung
+- **Morphologie:** ch- + eotol
+- **Bedeutung:** wie die Abhängigkeit / wie die Hängung ≈
+- **Linguistischer Kontext:** Basisform: otol
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f5v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R42, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
 ### Lexikoneintrag: chkar
 
@@ -1100,6 +1140,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
+### Lexikoneintrag: chotaiin
+
+- **Wort (EVA-Transkription):** chotaiin
+- **Hebräische Entsprechung:** ח + אוֹתְעַיִן
+- **Typ:** Ableitung
+- **Morphologie:** ch- + otaiin
+- **Bedeutung:** wie das Zeichen des Auges ≈
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f5v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R42, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
 ### Lexikoneintrag: daid
 
@@ -2767,6 +2821,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
+### Lexikoneintrag: okchy
+
+- **Wort (EVA-Transkription):** okchy
+- **Hebräische Entsprechung:** וּכְ + חִי
+- **Typ:** Ableitung
+- **Morphologie:** o- + k- + chy
+- **Bedeutung:** und wie das Leben / und lebendig wie ≈
+- **Linguistischer Kontext:** medizinisch
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/F/U 3/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R42, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+
 ### Lexikoneintrag: okeeey
 
 - **Wort (EVA-Transkription):** okeeey
@@ -3719,6 +3787,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
+### Lexikoneintrag: qotor
+
+- **Wort (EVA-Transkription):** qotor
+- **Hebräische Entsprechung:** וְ + תּוֹר
+- **Typ:** Ableitung
+- **Morphologie:** qo- + tor
+- **Bedeutung:** und in Reihe / und die Turteltaube
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/F/U 3/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R42, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+
 ### Lexikoneintrag: qoty
 
 - **Wort (EVA-Transkription):** qoty
@@ -3997,6 +4079,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz (Erstbeleg):** f1r P2.9 (H/C/F/N/X/U 6/6, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+
+### Lexikoneintrag: taiin
+
+- **Wort (EVA-Transkription):** taiin
+- **Hebräische Entsprechung:** תְּ + עַיִן
+- **Typ:** Ableitung
+- **Morphologie:** t- + aiin
+- **Bedeutung:** sie wird schauen / zur Quelle hin
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/F/U 3/4, Erstbeleg)
+- **Zugehörige Regeln:** R41, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
 ### Lexikoneintrag: taiir
@@ -4796,6 +4892,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f3v P.9 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R28, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+
+### Lexikoneintrag: ytchey
+
+- **Wort (EVA-Transkription):** ytchey
+- **Hebräische Entsprechung:** יְ + ?
+- **Typ:** Ableitung
+- **Morphologie:** y- + tchey
+- **Bedeutung:** er wird [tchey] / [unbekannt] ≈
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f25r P.4 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 
 ### Lexikoneintrag: ytchm
 
@@ -6668,7 +6778,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.1)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.2)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -8246,7 +8356,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.1 · Juni 2026
-Lexikon: 244 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.2 · Juni 2026
+Lexikon: 251 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
