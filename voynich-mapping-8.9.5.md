@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 8.9.4 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 8.9.5 · Juni 2026**
 
 Sprachen A & B · Folios f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v
 
@@ -28,19 +28,19 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v8.9.4:**
+**Korrekturen in v8.9.5:**
 
-- Analyse von f6v & Erweiterung der Folio-Metadaten
-- Neue Lexikon-Einträge: oty, okol, kchey, okchey, oees, chodam, qokam, tchody, ycheor
+- Analyse von f7r & Erweiterung der Folio-Metadaten
+- Neue Lexikon-Einträge: chotchy, choty, qokcho
 
-### Kernbefunde — Version 8.9.4
+### Kernbefunde — Version 8.9.5
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v |
-| Bestätigte Wörter | 261 (★★★ oder höher) |
+| Bestätigte Wörter | 264 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10/10 (100%) · Typ II (interne Kohärenz): 29/32 (91%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 57 (40 validiert + 17 Kandidaten) |
@@ -301,7 +301,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (261 Einträge)
+## IV. Bestätigtes Lexikon (264 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -1923,6 +1923,34 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f58r P.22 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+
+### Lexikoneintrag: chotchy
+
+- **Wort (EVA-Transkription):** chotchy
+- **Hebräische Entsprechung:** כְּאוֹתכְּהִי
+- **Typ:** Ableitung
+- **Morphologie:** k- + otchy
+- **Bedeutung:** wie das Zeichen der Blässe
+- **Linguistischer Kontext:** Scheol-Block; CAULIS-Position dominant / Schwesterform: otchy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f7r P.7 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+
+### Lexikoneintrag: choty
+
+- **Wort (EVA-Transkription):** choty
+- **Hebräische Entsprechung:** כְּאוֹתִי
+- **Typ:** Ableitung
+- **Morphologie:** k- + oty
+- **Bedeutung:** wie das/mein Zeichen
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 
 ### Lexikoneintrag: chseeor
 
@@ -3620,6 +3648,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz (Erstbeleg):** f67v1 Y.7 (H/V 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+
+### Lexikoneintrag: qokcho
+
+- **Wort (EVA-Transkription):** qokcho
+- **Hebräische Entsprechung:** וְכְּכֹה
+- **Typ:** Ableitung
+- **Morphologie:** qo- + k- + cho
+- **Bedeutung:** und wie so / und gleichwie
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz (Erstbeleg):** f7r P.4 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 
 ### Lexikoneintrag: qokchor
 
@@ -6940,7 +6982,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.4)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.5)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -7400,7 +7442,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VII. Rückwärtstest-Statistik
 
-39 hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **10/10 = 100%** · **Typ II** (interne Kohärenz — post-hoc): **29/32 = 91%** · 0 Falsch-Positive in beiden Klassen.
+40 hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **10/10 = 100%** · **Typ II** (interne Kohärenz — post-hoc): **29/32 = 91%** · 0 Falsch-Positive in beiden Klassen.
 
 | Kategorie | Ergebnis |
 | --- | --- |
@@ -7728,6 +7770,14 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Kontext:** Bryonia-Wurzeln wurden zu Tierfiguren geschnitzt und als Mandragora-Ersatz verkauft; zoomorphe Wurzel-Ikonographie korrespondiert mit maximaler Wurzel-Textintensivierung (qoldar = dreistufig)
 - **Klasse:** Typ II — Interne Kohärenz
 
+### Rückwärtstest Typ II: chotchy
+
+- **Vorhersage (EVA):** chotchy
+- **Hebräisch:** כְּאוֹתכְּהִי
+- **Befund:** ✓ f7r P.7 (3/3 Transkr.); f21v P.3; f25r P.2; f27v P.5; f28r P.3+P.4 — 9 Folios
+- **Kontext:** Scheol-Block-Abschluss; Blässe-Termin bei Kältepflanze semantisch kohärent
+- **Klasse:** Typ II — Interne Kohärenz
+
 ## VIII. Verankerte Referenz-Sequenzen
 
 Die am besten verifizierten Sequenzen des Korpus — als Orientierungshilfe beim Übersetzen.
@@ -8017,7 +8067,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 
 - **Folio:** f7r
 - **Pflanze / Inhalt:** Seerose (Nymphaea)
-- **Signale und Befunde:** sheey 3× (positiv)
+- **Signale und Befunde:** chotchy Erstbeleg P.7 (3/3 Transkr., 9 Folios → ★★★★★); qotchy Erstbeleg P.3 bestätigt; Scheol-Block P.7 (dshoy·cthol·chol·otchol·dain + shody·shol·chotchy — sieben Scheol/Vollständigkeitstermini); sheey 3× FLOS-Block (P.1–P.3, positiv); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10; R60 Beleg 12 dok. (v8.4)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f7v
@@ -8518,7 +8568,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.4 · Juni 2026
-Lexikon: 261 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.5 · Juni 2026
+Lexikon: 264 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 29/32 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

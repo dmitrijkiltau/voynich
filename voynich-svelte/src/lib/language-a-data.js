@@ -33,7 +33,7 @@ export const FOLIOS = [
   { folio: 'f5r', plant: 'Mandragora', signal: 'shodaiin 4× pro Satz (narkotisch-toxisch)', stars: '★★★★' },
   { folio: 'f6r', plant: 'Schlafmohn', signal: 'alle drei shol-Formen; kaiim=', stars: '★★★★' },
   { folio: 'f6v', plant: 'Blaue Distel', signal: 'sar-Öffner; dom=; lor (Heilungsrichtung)', stars: '★★★★' },
-  { folio: 'f7r', plant: 'Seerose (Nymphaea)', signal: 'sheey 3× (positiv)', stars: '★★★★' },
+  { folio: 'f7r', plant: 'Seerose (Nymphaea)', signal: 'chotchy Erstbeleg P.7 (3/3 Transkr., 9 Folios → ★★★★★); qotchy Erstbeleg P.3 bestätigt; Scheol-Block P.7 (dshoy·cthol·chol·otchol·dain + shody·shol·chotchy — sieben Scheol/Vollständigkeitstermini); sheey 3× FLOS-Block (P.1–P.3, positiv); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10; R60 Beleg 12 dok. (v8.4)', stars: '★★★★' },
   { folio: 'f7v', plant: 'Lungenkraut', signal: 'otshol · sheodaiin · lshol — dichteste Todesformeln', stars: '★★★★★' },
   { folio: 'f8r', plant: 'Aronstab (Arum)', signal: 'chor 6×, shol 5×; shol·kaiin×4 + kaiim=', stars: '★★★★' },
   { folio: 'f8v', plant: 'Röhrenblüter / Lungenkraut', signal: 'saiin; chol·chol·chol; daiin= (Quire-Ende)', stars: '★★★★' },
