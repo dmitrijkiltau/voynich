@@ -55,11 +55,11 @@ const _bsII = BACKTEST_STATS.find(s => s.label.startsWith('Typ II'));
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '8.9.1',
+  version: '8.9.2',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Analyse von f5r & Erweiterung der Folio-Metadaten',
-    'Neue Lexikon-Einträge: otol, sheody, kshody, chocthy',
+    'Analyse von f5v & Erweiterung der Folio-Metadaten',
+    'Neue Lexikon-Einträge: taiin, okchy, chotaiin, qotor, ytchey, cheotol, chols',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
