@@ -7,8 +7,14 @@ import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './margin-stars-data.js';
 import { REFS } from './references-data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology-data.js';
 import { OPEN_PROBLEMS } from './open-problems-data.js';
-import { getLexiconRules } from './lexicon-data.js';
+import { getLexiconRules, LEXICON_ALIASES } from './lexicon-data.js';
 import { CONTENT } from './content.js';
+
+/** @type {Record<string, string[]>} */
+const _ALIAS_REVERSE = {};
+for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
+  (_ALIAS_REVERSE[canonical] ??= []).push(alias);
+}
 
 const _bsI   = BACKTEST_STATS.find(s => s.label.startsWith('Typ I'));
 const _bsII  = BACKTEST_STATS.find(s => s.label.startsWith('Typ II'));
@@ -182,6 +188,7 @@ export function generateMarkdown() {
     line(`- **Sprachschicht:** ${e.layer || 'Nicht zugewiesen / Unbekannt'}`);
     line(`- **Anker-Status:** ${e.isAnchor ? 'Anker-Typ I' : 'Kein Anker'}`);
     line(`- **Folio-Referenz (Erstbeleg):** ${e.anchorFolio || e.evidence || '—'}`);
+    if (_ALIAS_REVERSE[e.eva]?.length) line(`- **Aliase:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
     line(`- **Zugehörige Regeln:** ${getLexiconRules(e).join(', ') || '—'}`);
     line(`- **Konfidenz-Bewertung:** ${starRating(e.confidenceStars)}`);
     line();

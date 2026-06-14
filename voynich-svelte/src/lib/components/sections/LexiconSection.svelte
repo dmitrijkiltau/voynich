@@ -1,6 +1,6 @@
 <script>
 	import { STATS, STEM_WORDS, LEXICON_DERIVED } from '$lib';
-	import { getLexiconConfidence, getLexiconRules } from '$lib/lexicon-data.js';
+	import { getLexiconConfidence, getLexiconRules, LEXICON_ALIASES } from '$lib/lexicon-data.js';
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/grammar-data.js';
 	import { CONTENT } from '$lib/content.js';
 
@@ -150,6 +150,12 @@
 	}
 
 	const hasActiveFilter = $derived(!!(searchText.trim() || filter || filterLayer || filterRules.trim() || filterStarsMin > 0));
+
+	/** @type {Record<string, string[]>} */
+	const ALIAS_REVERSE = {};
+	for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
+		(ALIAS_REVERSE[canonical] ??= []).push(alias);
+	}
 </script>
 
 <section class="section" id="lexicon">
@@ -280,6 +286,9 @@
 												{#if entry.context}<span class="de-ctx">{entry.context}</span>{/if}
 												{#if entry.relatedTo}
 													<span class="de-related">→ {entry.relatedTo.type}: <span class="eva">{entry.relatedTo.eva}</span></span>
+												{/if}
+												{#if ALIAS_REVERSE[entry.eva]?.length}
+													<span class="de-related">→ {C.aliases}: {#each ALIAS_REVERSE[entry.eva] as alias, ai ('alias-' + alias + '-' + ai)}<span class="eva">{alias}</span>{#if ai < ALIAS_REVERSE[entry.eva].length - 1}<span class="morph-sep">, </span>{/if}{/each}</span>
 												{/if}
 											</div>
 										</div>

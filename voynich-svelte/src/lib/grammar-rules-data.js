@@ -132,8 +132,8 @@ export const RULES = [
     id: 'R16',
     focus: '<strong>Mehrfach-{plant}: Zwei Ebenen</strong>',
     syntax: '<strong>Typ 1 (Horizontal-Dreisegment):</strong> Alle <span class="eva">{plant}</span>-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil<br><strong>Typ 2 (Vertikal-Zweiteilverschreibung):</strong> <span class="eva">{plant}</span>-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil<br>Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand',
-    evidence: 'f6r P.4/P.5/P.6: Doppel-{plant} in einem Absatz (Typ-3 Doppelkrossing) neu dokumentiert; f6r P.7–P.14: Terminal-{plant}-Sequenz (Typ 2); gesamt: R16 Typ 1+2+3 in einem Folio — stärkster Einzelbeleg bisher',
-    confidenceStars: 5,
+    evidence: 'f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix).',
+    confidenceStars: 4,
   },
   {
     id: 'R17',
@@ -230,7 +230,7 @@ export const RULES = [
     id: 'R33',
     focus: '<span class="eva">qo-</span>-Präfix in Sprache-A-Texten ab Quire C — Übergangszone',
     syntax: 'Quire A (f001r): <span class="eva">qo-</span> absent — 0/260 Tokens ★★★★★<br>Quire A (f2r): Frühemergenz — 4 qo-Tokens, 3/3 Transkriptoren-Konsens → s. §E<br>Quire C: emergierend (~5–10 %, folio-intern ansteigend)<br>Quire H: vollständig integriert → s. R47<br>R1 gilt mit vollem Geltungsbereich nur für Quires I–II',
-    evidence: 'f17r: 7 qo-Formen (Spr. A); f17v: 6 qo-Formen (Spr. A) — 13 Belege in ~250 Token (~5,2 %); f18r/v (bC2): 8–10 qo-Formen in ~200 Token (~4–5 %); f19r/v (bC3): ~18 qo-Formen in ~175 Token (~10 %) — überschreitet Quire-H-Dichte; 0 Belege in Quires A+B Spr. A (~800 Token); f58r (Quire H, Spr. A): 28+ qo-Formen in ~350 Token (~8 %) — Vollintegration, s. R47; f2r (Quire A, Spr. A): qotaiin (P.3), qoy (P.8), qokey (P.9), qoky (P.10) — 4 Tokens, 3/3 Konsens — Frühemergenz §E',
+    evidence: 'f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.',
     confidenceStars: 3,
   },
   {

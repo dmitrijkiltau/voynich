@@ -148,6 +148,8 @@ export const CONTENT = {
     candidateBadge: 'Kand.',
     uncertainTitle: 'Semantik unsicher',
     insertTitle:    (/** @type {string} */ eva) => `In Eingabe einfügen: ${eva}`,
+    aliasOf:        'Alias von',
+    aliases:        'Alias',
   },
 
   // ── VI. Grammatik ──────────────────────────────────────────────────────────
