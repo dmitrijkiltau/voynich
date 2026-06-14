@@ -2,7 +2,7 @@
 	import { STATS, PREFIXES, LEXICON, FOLIO_PAGES } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import { LEXICON_ALIASES, getLexiconConfidence, getLexiconKind } from '$lib/lexicon-data';
-	import { folioSlug } from '$lib/eva-utils.js';
+	import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 	import { slide } from 'svelte/transition';
 	import { dev } from '$app/environment';
 	import { CONTENT } from '$lib/content.js';
@@ -89,7 +89,19 @@
 	const paraResults = $derived(
 		paragraphs.map((para, i) => {
 			const words = para.split(/[\s·,.]+/).map(s => s.trim()).filter(Boolean);
-			const results = words.map(w => ({ word: w, lookup: lookupWord(w) }));
+			// Rich structural metadata from last JSON load, valid while textarea matches.
+			const loadedInfo = (input === _inputFromLoad) ? loadedParaInfos?.[i] : null;
+			const results = words.map((w, j) => {
+				const lt = loadedInfo?.tokens?.[j];
+				const match = lt?.word === w;
+				return {
+					word: w,
+					lookup: lookupWord(w),
+					/** @type {import('$lib/eva-utils.js').EvaMarker[]} */
+					postMarkers: match ? (lt?.postMarkers ?? []) : [],
+					uncertain: match ? (lt?.uncertain ?? false) : false,
+				};
+			});
 			const knownCount = results.filter(r => r.lookup).length;
 			return { id: `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length };
 		})
@@ -109,6 +121,12 @@
 	let folioMsg  = $state('');
 	let folioType = $state('');
 
+	// Rich paragraph infos from the last JSON-loaded folio.
+	// Only valid while `input` matches `_inputFromLoad` (i.e. user has not edited the textarea).
+	/** @type {import('$lib/eva-utils.js').ParagraphInfo[] | null} */
+	let loadedParaInfos = $state(null);
+	let _inputFromLoad = '';
+
 	/** @param {string} line — raw EVA transcription line */
 	function evaLineToWords(line) {
 		return line
@@ -120,23 +138,26 @@
 			.join(' ');
 	}
 
-	/** Extract one word-string per paragraph from a local folio JSON.
-	 * @param {any} data @returns {string[] | null} */
-	function extractParaLinesFromJson(data) {
+	/**
+	 * Extract majority-voted ParagraphInfo objects from a local folio JSON.
+	 * Filters to P* or T.* entries (skips erased-key L.* rows) and sorts by line number.
+	 * @param {any} data
+	 * @returns {import('$lib/eva-utils.js').ParagraphInfo[] | null}
+	 */
+	function extractParaInfosFromJson(data) {
 		const paras = data?.transcriptions?.paragraphs;
 		if (!paras) return null;
 		return Object.entries(paras)
+			.filter(([id]) => /^[PT]/i.test(id))
 			.sort(([a], [b]) => {
-				const na = parseFloat(a.replace('P.', ''));
-				const nb = parseFloat(b.replace('P.', ''));
+				const na = parseInt(a.split('.').pop() ?? '0', 10);
+				const nb = parseInt(b.split('.').pop() ?? '0', 10);
 				return na - nb;
 			})
-			.map(([, variants]) => {
-				const v = /** @type {any} */ (variants);
-				const text = v.H ?? v.C ?? v.F ?? '';
-				return evaLineToWords(text);
-			})
-			.filter(Boolean);
+			.map(([id, variants]) =>
+				deriveParagraphInfo(id, /** @type {Record<string,string>} */ (variants))
+			)
+			.filter(info => info.tokens.length > 0);
 	}
 
 	/** Parse Stolfi/voynich.nu .txt format into per-paragraph raw lines (H siglen).
@@ -183,11 +204,14 @@
 		// JSON-first: works in both dev and live.
 		const localData = getLocalFolioData(pageId);
 		if (localData) {
-			const lines = extractParaLinesFromJson(localData);
-			if (lines?.length) {
-				input = lines.join('\n');
+			const infos = extractParaInfosFromJson(localData);
+			if (infos?.length) {
+				const text = infos.map(info => info.tokens.map(t => t.word).join(' ')).join('\n');
+				_inputFromLoad = text;
+				input = text;
+				loadedParaInfos = infos;
 				openPara = 0;
-				folioMsg  = C.folioStatus.local(pageId, lines.length);
+				folioMsg  = C.folioStatus.local(pageId, infos.length);
 				folioType = 'ok';
 				return;
 			}
@@ -209,6 +233,8 @@
 			const text = await res.text();
 			const paras = parseEvaText(text);
 			const lines = paras.map(evaLineToWords).filter(Boolean);
+			_inputFromLoad = '';
+			loadedParaInfos = null;
 			input = lines.join('\n');
 			openPara = 0;
 			const wc = lines.reduce((s, l) => s + l.split(/\s+/).filter(Boolean).length, 0);
@@ -376,12 +402,22 @@
 													class:found={r.lookup?.matchType === 'found'}
 													class:prefix={r.lookup?.matchType === 'prefix'}
 													class:unknown={!r.lookup}
+													class:tok--uncertain={r.uncertain}
 													role="listitem"
 													title={r.lookup ? r.lookup.de : C.unknown}
 												>
-													<span class="tok-eva">{r.word}</span>
+													<span class="tok-eva">{r.word}{r.uncertain ? '·' : ''}</span>
 													<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
 												</span>
+												{#if r.postMarkers.includes('plant')}
+													<span class="tok-mrk tok-mrk--plant" aria-hidden="true" title={"{plant}"}>✿</span>
+												{/if}
+												{#if r.postMarkers.includes('lineEnd')}
+													<span class="tok-mrk tok-mrk--line-end" aria-hidden="true" title="Zeilenende (-)">↵</span>
+												{/if}
+												{#if r.postMarkers.includes('colophon')}
+													<span class="tok-mrk tok-mrk--colophon" aria-hidden="true" title="Kolophon (=)">⊢</span>
+												{/if}
 											{/each}
 										</div>
 									</div>
@@ -403,11 +439,16 @@
 												<tbody>
 													{#each (hideUnknown ? p.results.filter(r => r.lookup) : p.results) as r, j ('g-' + p.id + '-' + r.word + '-' + j)}
 														<tr class:row-unknown={!r.lookup}>
-															<td class="g-eva">{r.word}</td>
+															<td class="g-eva" class:g-eva--uncertain={r.uncertain}>{r.word}</td>
 															<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
 															<td class="g-de">{r.lookup ? r.lookup.de : C.unknown}</td>
 															<td class="g-st" class:g5={r.lookup && r.lookup.confidenceStars === 5}>{r.lookup ? r.lookup.stars : '—'}</td>
-															<td class="lbl-2xs g-kind">{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}</td>
+															<td class="lbl-2xs g-kind">
+																{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
+																{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
+																{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title="Zeilenende">↵</span>{/if}
+																{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title="Kolophon">⊢</span>{/if}
+															</td>
 														</tr>
 													{/each}
 												</tbody>
@@ -862,6 +903,8 @@
 		&.found   { background: rgba(26, 74, 40, .07);   border-color: rgba(26, 74, 40, .25); }
 		&.prefix  { background: rgba(154, 122, 42, .09); border-color: rgba(154, 122, 42, .28); }
 		&.unknown { background: rgba(122, 28, 28, .05);  border-color: rgba(122, 28, 28, .2); }
+
+		&.tok--uncertain { opacity: .72; }
 	}
 
 	.tok-eva {
@@ -876,6 +919,35 @@
 		font-size: .9rem;
 		color: var(--blue);
 		line-height: 1.3;
+	}
+
+	/* Structural marker glyphs in the token row */
+
+	.tok-mrk {
+		display: inline-flex;
+		align-items: center;
+		font-size: var(--text-2xs);
+		line-height: 1;
+		opacity: .55;
+		user-select: none;
+		flex-shrink: 0;
+
+		&.tok-mrk--plant    { color: var(--green); opacity: .7; font-size: var(--text-xs); }
+		&.tok-mrk--line-end { color: var(--ink-f); }
+		&.tok-mrk--colophon { color: var(--gold);  opacity: .8; }
+	}
+
+	/* Marker glyphs in the type column */
+
+	.g-mrk {
+		margin-left: .25rem;
+		font-size: var(--text-2xs);
+		opacity: .6;
+		cursor: default;
+
+		&.g-mrk--plant    { color: var(--green); }
+		&.g-mrk--line-end { color: var(--ink-f); }
+		&.g-mrk--colophon { color: var(--gold); }
 	}
 
 	/* ── Gloss table ──────────────────────────────────── */
@@ -912,7 +984,9 @@
 		& tr:hover td       { background: rgba(255, 255, 255, .45); }
 		& tr.row-unknown td { opacity: .6; }
 
-		& .g-eva { font-family: var(--font-mono); color: var(--ink-eva); white-space: nowrap; }
+		& .g-eva { font-family: var(--font-mono); color: var(--ink-eva); white-space: nowrap;
+			&.g-eva--uncertain { opacity: .72; font-style: italic; }
+		}
 		& .g-heb { font-family: var(--font-hebrew); font-size: .98rem; color: var(--blue); }
 		& .g-de  { font-style: italic; color: var(--ink-l); }
 		& .g-st  {

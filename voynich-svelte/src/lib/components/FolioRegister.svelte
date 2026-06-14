@@ -2,7 +2,7 @@
 	import { FOLIO_PAGES, LACUNA } from '$lib';
 	import { slide } from 'svelte/transition';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-	import { majorityTokens, folioSlug } from '$lib/eva-utils.js';
+	import { deriveParagraphInfo, parseEvaLineTokens, folioSlug } from '$lib/eva-utils.js';
 
 	let open = $state(false);
 
@@ -180,11 +180,15 @@
 		}
 		/** @type {Record<string, Set<string>>} */
 		const divTokens = {};
-		for (const variants of Object.values(lines)) {
+		for (const [para, variants] of Object.entries(lines)) {
 			if (Object.keys(variants).length < 2) continue;
-			for (const { minority } of majorityTokens(variants)) {
-				for (const [s, divToken] of Object.entries(minority)) {
-					(divTokens[s] ??= new SvelteSet()).add(divToken);
+			const info = deriveParagraphInfo(para, variants);
+			const majorityWords = new Set(info.tokens.map(t => t.word));
+			for (const [s, line] of Object.entries(variants)) {
+				for (const tok of parseEvaLineTokens(line)) {
+					if (!majorityWords.has(tok.word)) {
+						(divTokens[s] ??= new SvelteSet()).add(tok.word);
+					}
 				}
 			}
 		}
@@ -338,7 +342,7 @@
             {@const slug = folioSlug(activeChip.pageId)}
             {@const m = folioDetail}
             {@const _chipSt = st(activeChip.pageId)}
-            {@const _lines = folioDetail?.transcriptions?.lines ?? null}
+            {@const _lines = folioDetail?.transcriptions?.paragraphs ?? null}
             {@const _derived = _lines ? deriveTranscribersInfo(_lines) : null}
             {@const _transcribers = _derived?.transcribers ?? []}
             {@const _cds = _derived?.consensusDenominators ?? []}
