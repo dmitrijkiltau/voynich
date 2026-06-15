@@ -1,20 +1,17 @@
 <script>
 	import { STATS, TESTED } from '$lib/backtest-data.js';
-	import { runChecks } from '$lib/backtest-runner.js';
+	import { deriveBacktestStats } from '$lib/backtest-runner.js';
+	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	const C = CONTENT.backtest;
 
-	const typeI  = TESTED.filter(t => t.type === 'I');
-	const typeII = TESTED.filter(t => t.type === 'II');
+	const { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, statRows: derivedStats } =
+		deriveBacktestStats(TESTED, STATS);
 
-	const statI  = STATS.find(s => s.label.startsWith('Typ I'));
-	const statII = STATS.find(s => s.label.startsWith('Typ II'));
-	const numI   = statI?.num.replace(/ /g, '') ?? '?';
-	const pctI   = Math.round(statI?.pct ?? 0);
-	const numII  = statII?.num.replace(/ /g, '') ?? '?';
-	const pctII  = Math.round(statII?.pct ?? 0);
+	const typeI  = typeIWithAuto.map(({ t }) => t);
+	const typeII = typeIIWithAuto.map(({ t }) => t);
 </script>
 
 <section class="section" id="backwards-test">
@@ -37,7 +34,7 @@
 		</div>
 
 		<div class="stat-bars">
-			{#each STATS as s (s.label)}
+			{#each derivedStats as s (s.label)}
 				<div class="stat-row">
 					<span class="stat-label">{s.label}</span>
 					<div class="stat-bar-wrap">
@@ -65,8 +62,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each typeI as t (t.pred)}
-						{@const auto = runChecks(t.checks)}
+					{#each typeIWithAuto as { t, auto } (t.pred)}
 						<tr>
 							<td><span class="eva">{t.pred}</span></td>
 							<td><span class="heb-sm">{t.heb}</span></td>
@@ -101,8 +97,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each typeII as t (t.pred)}
-						{@const auto = runChecks(t.checks)}
+					{#each typeIIWithAuto as { t, auto } (t.pred)}
 						{@const allFail = auto.length > 0 && auto.every(r => r.pass === false)}
 						<tr class:not-found={allFail || (!auto.length && t.result?.startsWith('✗'))}>
 							<td><span class="eva">{t.pred}</span></td>

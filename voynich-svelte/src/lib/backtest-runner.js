@@ -121,3 +121,54 @@ export function runChecks(checks) {
 	if (!checks?.length) return [];
 	return checks.map(runCheck);
 }
+
+/**
+ * @typedef {{ t: any, auto: CheckResult[] }} TestedWithAuto
+ * @typedef {{ label: string, pct: number, num: string, color: string }} StatRow
+ */
+
+/**
+ * Derive pass/fail statistics from a TESTED array and a list of manual stat rows.
+ * Entries with `checks` pass when every check passes; entries without checks pass
+ * when their `result` field starts with '✓'.
+ *
+ * @param {any[]} tested
+ * @param {StatRow[]} manualStats  — rows to splice between Typ II and Falsch-positiv
+ * @returns {{
+ *   typeIWithAuto:  TestedWithAuto[],
+ *   typeIIWithAuto: TestedWithAuto[],
+ *   numI: string, numII: string,
+ *   pctI: number, pctII: number,
+ *   totalFp: number,
+ *   statRows: StatRow[],
+ * }}
+ */
+export function deriveBacktestStats(tested, manualStats) {
+	/** @param {any} t @param {CheckResult[]} auto */
+	function passes(t, auto) {
+		return auto.length > 0
+			? auto.every(r => r.pass === true)
+			: (t.result?.startsWith('✓') ?? false);
+	}
+
+	const typeIWithAuto  = tested.filter(t => t.type === 'I') .map(t => ({ t, auto: runChecks(t.checks) }));
+	const typeIIWithAuto = tested.filter(t => t.type === 'II').map(t => ({ t, auto: runChecks(t.checks) }));
+
+	const passI   = typeIWithAuto .filter(({ t, auto }) => passes(t, auto)).length;
+	const passII  = typeIIWithAuto.filter(({ t, auto }) => passes(t, auto)).length;
+	const totalFp = [...typeIWithAuto, ...typeIIWithAuto].filter(({ auto }) => auto.some(r => r.pass === false)).length;
+
+	const pctI  = typeIWithAuto.length  > 0 ? Math.round(passI  / typeIWithAuto.length  * 100) : 0;
+	const pctII = typeIIWithAuto.length > 0 ? Math.round(passII / typeIIWithAuto.length * 100) : 0;
+	const numI  = `${passI} / ${typeIWithAuto.length}`;
+	const numII = `${passII} / ${typeIIWithAuto.length}`;
+
+	const statRows = /** @type {StatRow[]} */ ([
+		{ label: 'Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren)', pct: pctI,  num: numI,  color: 'var(--gold)'  },
+		{ label: 'Typ II — Interne Kohärenz (post-hoc-Entdeckungen)',            pct: pctII, num: numII, color: 'var(--green)' },
+		...manualStats,
+		{ label: 'Falsch-positiv (gesamt)', pct: 0, num: String(totalFp), color: 'var(--gold)' },
+	]);
+
+	return { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, totalFp, statRows };
+}
