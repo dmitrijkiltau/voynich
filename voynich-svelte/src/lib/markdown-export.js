@@ -190,7 +190,7 @@ export function generateMarkdown() {
     line(`- **Linguistischer Kontext:** ${_ragContext(e)}`);
     line(`- **Sprachschicht:** ${e.layer || 'Nicht zugewiesen / Unbekannt'}`);
     line(`- **Anker-Status:** ${e.isAnchor ? 'Anker-Typ I' : 'Kein Anker'}`);
-    line(`- **Folio-Referenz (Erstbeleg):** ${e.anchorFolio || e.evidence || '—'}`);
+    line(`- **Folio-Referenz:** ${e.evidence || e.anchorFolio || '—'}`);
     if (_ALIAS_REVERSE[e.eva]?.length) line(`- **Aliase:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
     line(`- **Zugehörige Regeln:** ${getLexiconRules(e).join(', ') || '—'}`);
     line(`- **Konfidenz-Bewertung:** ${starRating(e.confidenceStars)}`);

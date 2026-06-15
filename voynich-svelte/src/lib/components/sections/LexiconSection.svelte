@@ -402,7 +402,7 @@
 									{#if !isDerived && (entry.anchorFolio || rules.length)}
 										<div class="lex-footer">
 											{#if entry.anchorFolio}
-												<span class="lex-evidence" title={entry.anchorFolio}>{entry.anchorFolio}</span>
+												<span class="lex-evidence" title={entry.evidence || entry.anchorFolio}>{entry.anchorFolio}{#if entry.folioCount > 1}<span class="lex-evidence-more"> +{entry.folioCount - 1} weitere</span>{/if}</span>
 											{/if}
 											{#if rules.length}
 												<div class="meta-rules">
@@ -413,10 +413,10 @@
 											{/if}
 										</div>
 									{/if}
-									{#if isDerived && (entry.evidence || rules.length)}
+									{#if isDerived && (entry.anchorFolio || rules.length)}
 										<div class="lex-footer">
-											{#if entry.evidence}
-												<span class="lex-evidence">{entry.evidence}</span>
+											{#if entry.anchorFolio}
+												<span class="lex-evidence" title={entry.evidence || entry.anchorFolio}>{entry.anchorFolio}{#if entry.folioCount > 1}<span class="lex-evidence-more"> +{entry.folioCount - 1} weitere</span>{/if}</span>
 											{/if}
 											{#if rules.length}
 												<div class="meta-rules">
@@ -912,6 +912,12 @@
     font-size: var(--text-xs);
     color: var(--ink-f);
     font-family: var(--font-mono);
+  }
+
+  .lex-evidence-more {
+    font-family: var(--font-serif);
+    font-style: italic;
+    opacity: .75;
   }
 
   .meta-badge {

@@ -32,6 +32,7 @@ export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 		isAnchor: meta.isAnchor,
 		r43: meta.r43,
 		anchorFolio: meta.computedAnchorFolio,
+		folioCount: meta.folioCount,
 		evidence: meta.computedEvidence,
 		confidenceStars: Math.max(entry.confidenceStars ?? 0, meta.confFloor),
 		candidate: !meta.r43,

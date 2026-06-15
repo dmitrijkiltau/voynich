@@ -82,6 +82,7 @@ function folioOrder(/** @type {string} */ id) {
  *   confFloor: number,
  *   computedEvidence: string,
  *   computedAnchorFolio: string,
+ *   folioCount: number,
  * }}
  */
 export function getLexiconMeta(eva, { hasR40 = false, hasR41 = false } = {}) {
@@ -159,5 +160,5 @@ export function getLexiconMeta(eva, { hasR40 = false, hasR41 = false } = {}) {
 		computedEvidence = parts.join(', ');
 	}
 
-	return { isAnchor, r43, confFloor, computedEvidence, computedAnchorFolio };
+	return { isAnchor, r43, confFloor, computedEvidence, computedAnchorFolio, folioCount: folioIds.length };
 }
