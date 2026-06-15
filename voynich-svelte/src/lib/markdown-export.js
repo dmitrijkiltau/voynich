@@ -9,6 +9,7 @@ import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology-data.js';
 import { OPEN_PROBLEMS } from './open-problems-data.js';
 import { getLexiconRules, LEXICON_ALIASES } from './lexicon-data.js';
 import { CONTENT } from './content.js';
+import { runChecks } from './backtest-runner.js';
 
 /** @type {Record<string, string[]>} */
 const _ALIAS_REVERSE = {};
@@ -281,7 +282,7 @@ export function generateMarkdown() {
     line();
     line(`- **Vorhersage (EVA):** ${t.pred}`);
     line(`- **Hebräisch:** ${t.heb}`);
-    line(`- **Befund:** ${t.result}`);
+    line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
     line(`- **Kontext:** ${t.context}`);
     line(`- **Klasse:** Typ I — Genuine Vorhersage (eingefroren)`);
     line();
@@ -293,7 +294,7 @@ export function generateMarkdown() {
     line();
     line(`- **Vorhersage (EVA):** ${t.pred}`);
     line(`- **Hebräisch:** ${t.heb}`);
-    line(`- **Befund:** ${t.result}`);
+    line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
     line(`- **Kontext:** ${t.context}`);
     line(`- **Klasse:** Typ II — Interne Kohärenz`);
     line();
