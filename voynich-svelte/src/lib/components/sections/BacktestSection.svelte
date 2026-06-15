@@ -1,5 +1,6 @@
 <script>
 	import { STATS, TESTED } from '$lib/backtest-data.js';
+	import { runChecks } from '$lib/backtest-runner.js';
 	import Box from '$lib/components/Box.svelte';
 	import { CONTENT } from '$lib/content.js';
 
@@ -20,7 +21,7 @@
 	<h2>{C.title}</h2>
 
 	<div class="backtest">
-		<p>{@html C.introHtml(typeI.length + typeII.length)}</p>
+		<p>{@html C.introHtml((typeI.length + typeII.length).toString())}</p>
 
 		<div class="headline-stats">
 			<div class="hs-card gold">
@@ -52,7 +53,7 @@
 		</Box>
 
 		<h3>{C.typeI.title} <span class="type-badge type-i">{numI} · {pctI}%</span></h3>
-		<p class="type-note">{@html C.typeI.noteHtml(typeI.length)}</p>
+		<p class="type-note">{@html C.typeI.noteHtml(typeI.length.toString())}</p>
 		<div class="tested-wrap">
 			<table class="dt">
 				<thead>
@@ -65,10 +66,20 @@
 				</thead>
 				<tbody>
 					{#each typeI as t (t.pred)}
+						{@const auto = runChecks(t.checks)}
 						<tr>
 							<td><span class="eva">{t.pred}</span></td>
 							<td><span class="heb-sm">{t.heb}</span></td>
-							<td class="result-cell">{t.result}</td>
+							<td class="result-cell">
+								{t.result}
+								{#if auto.length}
+									<span class="ac-row">
+										{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
+											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
+										{/each}
+									</span>
+								{/if}
+							</td>
 							<td class="note-cell">{t.context}</td>
 						</tr>
 					{/each}
@@ -77,7 +88,7 @@
 		</div>
 
 		<h3>{C.typeII.title} <span class="type-badge type-ii">{numII} · {pctII}%</span></h3>
-		<p class="type-note">{@html C.typeII.noteHtml(typeII.length)}</p>
+		<p class="type-note">{@html C.typeII.noteHtml(typeII.length.toString())}</p>
 		<div class="tested-wrap">
 			<table class="dt">
 				<thead>
@@ -90,10 +101,20 @@
 				</thead>
 				<tbody>
 					{#each typeII as t (t.pred)}
-						<tr class:not-found={t.result.startsWith('✗')}>
+						{@const auto = runChecks(t.checks)}
+						<tr class:not-found={t.result?.startsWith('✗')}>
 							<td><span class="eva">{t.pred}</span></td>
 							<td><span class="heb-sm">{t.heb}</span></td>
-							<td class="result-cell">{t.result}</td>
+							<td class="result-cell">
+								{t.result}
+								{#if auto.length}
+									<span class="ac-row">
+										{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
+											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
+										{/each}
+									</span>
+								{/if}
+							</td>
 							<td class="note-cell">{t.context}</td>
 						</tr>
 					{/each}
@@ -229,5 +250,41 @@
 
 	.not-found td {
 		opacity: .6;
+	}
+
+	.ac-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .15rem .3rem;
+		margin-top: .25rem;
+	}
+
+	.ac-badge {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		padding: 0 5px;
+		border-radius: var(--radius-sm);
+		line-height: 1.65;
+		border: 1px solid transparent;
+		white-space: nowrap;
+
+		&.ac-pass {
+			background: color-mix(in srgb, var(--green) 12%, var(--parch));
+			border-color: color-mix(in srgb, var(--green) 40%, transparent);
+			color: color-mix(in srgb, var(--green) 80%, var(--ink));
+		}
+
+		&.ac-fail {
+			background: color-mix(in srgb, var(--red) 10%, var(--parch));
+			border-color: color-mix(in srgb, var(--red) 35%, transparent);
+			color: color-mix(in srgb, var(--red) 75%, var(--ink));
+		}
+
+		&.ac-pending {
+			background: color-mix(in srgb, var(--border) 20%, var(--parch));
+			border-color: var(--border);
+			color: var(--ink-f);
+			opacity: .7;
+		}
 	}
 </style>

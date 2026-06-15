@@ -51,8 +51,8 @@ Der **berechnete** Konfidenzwert basiert auf Korpusbelegen und Regeln:
 
 Die EVA-Hilfsfunktionen verarbeiten die EVA-Formen für die Analyse:
 
-- `tokenizeEvaLine()`: Teilt EVA-Text in Tokens auf, basierend auf Trennzeichen wie `.`, `-`, `=`, und `{...}`. Das `!` bleibt Teil des Tokens.
-- `majorityTokens()`: Baut eine Mehrheitskonsens-Position über Transkribenten auf. Nur Varianten mit der maximalen Token-Anzahl nehmen teil.
+- `parseEvaLineTokens()`: Zeichenweiser Parser. Gibt `{ word, uncertain, postMarkers }[]` zurück. `postMarkers` enthält `'lineEnd'` (für `-`), `'colophon'` (für `=`) und `'plant'` (für `{plant}`). Unsicherheits-Marker (`!`, `*`, `@`) werden aus `word` entfernt, setzen aber `uncertain: true`.
+- `deriveParagraphInfo()`: Baut Mehrheitskonsens über Transkribenten auf. Nur Varianten mit maximaler Token-Anzahl nehmen teil (verhindert, dass bare `*`-Tokens inflationäre Zählungen erzeugen). Gibt strukturierte `EvaToken[]` mit vollständigen Positionsmarken zurück.
 
 ### Korpus-Indexes
 
@@ -230,6 +230,34 @@ VALUES:
 - shoiin|✓ f10v P4 + P6 + f7r P.7|Dreifachbeleg
 - ...
 ```
+
+Um **automatisierte Constraints** zu einem bestehenden Eintrag hinzuzufügen, `CHECKS:` verwenden:
+
+```
+TARGET: BACKTEST
+CHECKS:
+- sheol|f103r|lineEnd
+- daiin|f103r|lineStart
+- daiin|f57r|exists
+- dam|f57r|lineEnd|suffix
+```
+
+**`CHECKS:`-Format pro Zeile:** `pred|folio|require[|match]`
+
+| Feld | Beschreibung |
+|---|---|
+| `pred` | Muss einem vorhandenen `pred` im TESTED-Array entsprechen |
+| `folio` | Folio-ID (Nullauffüllung wird automatisch erledigt) |
+| `require` | Constraint: `exists` · `lineEnd` · `lineStart` · `colophon` · `plant` |
+| `match` | (optional) `exact` (Standard) · `suffix` · `prefix` · `contains` |
+
+Constraints:
+- `lineEnd` — Token erscheint mit `-` (Zeilenkontinuierungs-Marker) direkt danach (`postMarkers` enthält `'lineEnd'`)
+- `lineStart` — Token ist an Position 0 eines Paragraphen, oder folgt direkt auf ein `lineEnd`-Token
+- `colophon` — Token erscheint mit `=` (Kolophon-Marker) direkt danach
+- `suffix`-Match — sinnvoll, wenn das vorhergesagte Morphem eingebettet in Komposita erscheint (z.B. `dam` in `yodam`, `qokedam`)
+
+Einträge, die bereits ein `checks`-Feld haben, werden mit einer Warnung übersprungen — bei diesen manuell ergänzen.
 
 Erlaubte Werte:
 

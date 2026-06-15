@@ -660,14 +660,19 @@ function applyRulesBlocks(parsed) {
 
 function parseBacktestBlock(block) {
   const entries = [], updateEntries = [];
+  // checks: pred → [{folio, word, require, match?}]
+  /** @type {Record<string, {folio:string,word:string,require:string,match?:string}[]>} */
+  const checksMap = {};
+
   for (const sub of block.split(/^---$/m)) {
     const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let fieldDefs = [], collectingValues = false, action = 'insert';
+    let fieldDefs = [], collectingValues = false, collectingChecks = false, action = 'insert';
     for (const line of lines) {
-      if (line.startsWith('TARGET:')) continue;
+      if (line.startsWith('TARGET:')) { collectingValues = false; collectingChecks = false; continue; }
       if (line.startsWith('ACTION:')) { action = line.slice('ACTION:'.length).trim().toUpperCase() === 'UPDATE' ? 'update' : 'insert'; continue; }
-      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
-      if (line === 'VALUES:') { collectingValues = true; continue; }
+      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); collectingChecks = false; continue; }
+      if (line === 'VALUES:') { collectingValues = true; collectingChecks = false; continue; }
+      if (line === 'CHECKS:') { collectingChecks = true; collectingValues = false; continue; }
       if (collectingValues && line.startsWith('-')) {
         const vals = splitPipe(line.slice(1).trim());
         const entry = {};
@@ -677,9 +682,17 @@ function parseBacktestBlock(block) {
           else entries.push(entry);
         }
       }
+      if (collectingChecks && line.startsWith('-')) {
+        // Format: - pred|folio|require[|match]
+        const parts = line.slice(1).trim().split('|').map(s => s.trim());
+        const [pred, folio, require_, match] = parts;
+        if (pred && folio && require_) {
+          (checksMap[pred] ??= []).push({ folio, word: pred, require: require_, ...(match ? { match } : {}) });
+        }
+      }
     }
   }
-  return { entries, updateEntries };
+  return { entries, updateEntries, checksMap };
 }
 
 /** Find the entry with matching pred in TESTED and update only the specified fields. */
@@ -716,7 +729,59 @@ function updateBacktestEntryInSrc(src, updateEntry) {
   return { src: out.join('\n'), updated };
 }
 
-function applyBacktestEntries({ entries, updateEntries }) {
+/**
+ * Add checks to an existing TESTED entry that does not yet have a `checks` field.
+ * Entries that already have `checks:` on the next line are skipped with a warning.
+ * @param {string} src
+ * @param {Record<string, {folio:string,word:string,require:string,match?:string}[]>} checksMap
+ */
+function applyBacktestChecks(src, checksMap) {
+  if (!Object.keys(checksMap).length) return { src, results: [], warnings: [] };
+  const lines = src.split('\n');
+  const out = [];
+  const results = [], warnings = [];
+  let inTested = false, i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!inTested) {
+      out.push(line);
+      if (/export const TESTED\s*=\s*\[/.test(line)) inTested = true;
+      i++; continue;
+    }
+    if (line.trim() === '];') { inTested = false; out.push(line); i++; continue; }
+
+    const pm = line.match(/\bpred:\s*'([^']+)'/);
+    if (pm && checksMap[pm[1]]) {
+      const pred = pm[1];
+      const newChecks = checksMap[pred];
+      const nextLine = lines[i + 1] ?? '';
+      if (/\bchecks\s*:/.test(nextLine)) {
+        warnings.push(`"${pred}" already has checks — skipping (update manually)`);
+        out.push(line); i++; continue;
+      }
+      if (line.trimEnd().endsWith('},')) {
+        // Single-line entry — split into two lines
+        const body = line.replace(/\s*\},\s*$/, '');
+        const fmt = newChecks.map(c => {
+          const parts = [`folio: '${c.folio}'`, `word: '${c.word}'`, `require: '${c.require}'`];
+          if (c.match) parts.push(`match: '${c.match}'`);
+          return `{ ${parts.join(', ')} }`;
+        }).join(', ');
+        const indent = line.match(/^\s*/)?.[0] ?? '  ';
+        out.push(body + ',');
+        out.push(`${indent}  checks: [${fmt}] },`);
+        results.push(pred);
+        i++; continue;
+      }
+      warnings.push(`"${pred}" entry format not recognised — skipping checks insert`);
+    }
+    out.push(line); i++;
+  }
+  return { src: out.join('\n'), results, warnings };
+}
+
+function applyBacktestEntries({ entries, updateEntries, checksMap = {} }) {
   let src = readFileSync(BACKTEST_PATH, 'utf-8');
   const warnings = [], toAdd = [], updateResults = [];
 
@@ -735,7 +800,10 @@ function applyBacktestEntries({ entries, updateEntries }) {
     else warnings.push(`Could not update backtest "${entry.pred}" — no fields matched`);
   }
 
-  for (const w of warnings) console.warn(`⚠ ${w}`);
+  // Apply CHECKS: blocks
+  const { src: srcAfterChecks, results: checkResults, warnings: checkWarnings } = applyBacktestChecks(src, checksMap);
+  src = srcAfterChecks;
+  for (const w of [...warnings, ...checkWarnings]) console.warn(`⚠ ${w}`);
 
   if (toAdd.length) {
     const esc = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -759,7 +827,7 @@ function applyBacktestEntries({ entries, updateEntries }) {
     src = out.join('\n');
   }
 
-  return { src, toAdd, updateResults, warnings };
+  return { src, toAdd, updateResults, checkResults, warnings: [...warnings, ...checkWarnings] };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -868,7 +936,7 @@ for (const block of blocks) {
     // ── Backtest ────────────────────────────────────────────────────────────
     if (type === 'backtest') {
       const parsed = parseBacktestBlock(content);
-      const { src, toAdd, updateResults } = applyBacktestEntries(parsed);
+      const { src, toAdd, updateResults, checkResults } = applyBacktestEntries(parsed);
 
       if (DRY) {
         if (toAdd.length) {
@@ -879,14 +947,20 @@ for (const block of blocks) {
           console.log(`backtest: would update ${updateResults.length} Type-II entry/entries:`);
           for (const e of updateResults) console.log(`  "${e.pred}"`);
         }
+        if (checkResults?.length) {
+          console.log(`backtest: would add checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);
+        }
       } else {
-        if (toAdd.length || updateResults.length) writeFileSync(BACKTEST_PATH, src, 'utf-8');
+        if (toAdd.length || updateResults.length || checkResults?.length) writeFileSync(BACKTEST_PATH, src, 'utf-8');
         if (toAdd.length) {
           console.log(`backtest: added ${toAdd.length} Type-II entry/entries: ${toAdd.map(e => e.pred).join(', ')}`);
           console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
         }
         if (updateResults.length) {
           console.log(`backtest: updated ${updateResults.length} Type-II entry/entries: ${updateResults.map(e => e.pred).join(', ')}`);
+        }
+        if (checkResults?.length) {
+          console.log(`backtest: added checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);
         }
       }
     }

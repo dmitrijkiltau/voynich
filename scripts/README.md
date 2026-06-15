@@ -274,3 +274,36 @@ Typ-I entries (genuine pre-analysis anchors) are frozen as of v7.4 and **cannot*
 | `context` | string | Context note |
 
 **Note:** After importing, update `STATS` in `backtest-data.js` manually (num/pct for Typ II).
+
+### Add automated checks
+
+To add programmatic constraints to existing TESTED entries, use a `CHECKS:` block within a `BACKTEST` target:
+
+```bash
+  node scripts/import-audit.js checks.txt --write
+```
+
+```
+TARGET: BACKTEST
+CHECKS:
+- sheol|f103r|exists
+- daiin|f103r|lineStart
+- daiin|f57r|exists
+- dam|f57r|lineEnd|suffix
+```
+
+**`CHECKS:` format per line:** `pred|folio|require[|match]`
+
+| Field | Description |
+|---|---|
+| `pred` | Must match an existing `pred` in TESTED |
+| `folio` | Folio ID (zero-padding handled automatically) |
+| `require` | Constraint: `exists` · `lineEnd` · `lineStart` · `colophon` · `plant` |
+| `match` | (optional) `exact` (default) · `suffix` · `prefix` · `contains` |
+
+- `lineEnd` — word appears with a `-` manuscript line-continuation marker directly after it
+- `lineStart` — word is at position 0 of a paragraph, or immediately follows a `lineEnd` token
+- `colophon` — word appears with a `=` colophon marker directly after it
+- `suffix` match — useful when the predicted morpheme appears embedded in compounds (e.g., `dam` in `yodam`, `qokedam`)
+
+Entries that already have a `checks` field are skipped with a warning — update those manually.
