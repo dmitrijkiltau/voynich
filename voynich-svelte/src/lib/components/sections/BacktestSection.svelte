@@ -71,13 +71,14 @@
 							<td><span class="eva">{t.pred}</span></td>
 							<td><span class="heb-sm">{t.heb}</span></td>
 							<td class="result-cell">
-								{t.result}
 								{#if auto.length}
 									<span class="ac-row">
 										{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
 											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
 										{/each}
 									</span>
+								{:else}
+									{t.result ?? ''}
 								{/if}
 							</td>
 							<td class="note-cell">{t.context}</td>
@@ -102,17 +103,19 @@
 				<tbody>
 					{#each typeII as t (t.pred)}
 						{@const auto = runChecks(t.checks)}
-						<tr class:not-found={t.result?.startsWith('✗')}>
+						{@const allFail = auto.length > 0 && auto.every(r => r.pass === false)}
+						<tr class:not-found={allFail || (!auto.length && t.result?.startsWith('✗'))}>
 							<td><span class="eva">{t.pred}</span></td>
 							<td><span class="heb-sm">{t.heb}</span></td>
 							<td class="result-cell">
-								{t.result}
 								{#if auto.length}
 									<span class="ac-row">
 										{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
 											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
 										{/each}
 									</span>
+								{:else}
+									{t.result ?? ''}
 								{/if}
 							</td>
 							<td class="note-cell">{t.context}</td>
