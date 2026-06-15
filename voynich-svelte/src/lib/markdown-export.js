@@ -165,7 +165,9 @@ export function generateMarkdown() {
   /** @param {any} e */
   const _ragContext = (e) => {
     const parts = [];
-    if (e.context) parts.push(e.context);
+    if (e.register) parts.push(e.register);
+    if (e.textFunc) parts.push(e.textFunc);
+    if (e.note) parts.push(e.note);
     if (e.relatedTo) parts.push(`${e.relatedTo.type}: ${e.relatedTo.eva}`);
     return parts.join(' / ') || 'Keine zusätzlichen Kontextinformationen';
   };

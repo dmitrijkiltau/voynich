@@ -51,8 +51,8 @@ Der **berechnete** Konfidenzwert basiert auf Korpusbelegen und Regeln:
 
 Die EVA-Hilfsfunktionen verarbeiten die EVA-Formen für die Analyse:
 
-- `tokenizeEvaLine()`: Teilt EVA-Text in Tokens auf, basierend auf Trennzeichen wie `.`, `-`, `=`, und `{...}`. Das `!` bleibt Teil des Tokens.
-- `majorityTokens()`: Baut eine Mehrheitskonsens-Position über Transkribenten auf. Nur Varianten mit der maximalen Token-Anzahl nehmen teil.
+- `parseEvaLineTokens()`: Zeichenweiser Parser. Gibt `{ word, uncertain, postMarkers }[]` zurück. `postMarkers` enthält `'lineEnd'` (für `-`), `'colophon'` (für `=`) und `'plant'` (für `{plant}`). Unsicherheits-Marker (`!`, `*`, `@`) werden aus `word` entfernt, setzen aber `uncertain: true`.
+- `deriveParagraphInfo()`: Baut Mehrheitskonsens über Transkribenten auf. Nur Varianten mit maximaler Token-Anzahl nehmen teil (verhindert, dass bare `*`-Tokens inflationäre Zählungen erzeugen). Gibt strukturierte `EvaToken[]` mit vollständigen Positionsmarken zurück.
 
 ### Korpus-Indexes
 
@@ -123,10 +123,10 @@ Anschließend daran ein Code-Block im Git-Diff Format:
 
 ```
 TARGET: STEM_WORDS
-FIELDS: eva|heb|de|layer|rulesApplied|context|relatedTo(type|eva)
+FIELDS: eva|heb|de|layer|rulesApplied|register|textFunc|note|relatedTo(type|eva)
 VALUES:
-- aiin|עַיִן|Auge / Quelle|Mischna-Hebräisch|R42|.|.
-- chom|חֹם|Wärme / Hitze|Mischna-Hebräisch|R42|.|(Schwesterform|cham)
+- aiin|עַיִן|Auge / Quelle|Mischna-Hebräisch|R42|.|.|.|.
+- chom|חֹם|Wärme / Hitze|Mischna-Hebräisch|R42|medizinisch|.|.|(Schwesterform|cham)
 - ...
 ---
 TARGET: PREF_D
@@ -146,15 +146,29 @@ VALUES:
 ...
 ```
 
+Um **bestehende** Einträge zu aktualisieren, `ACTION: UPDATE` ergänzen. Nur die angegebenen Felder werden überschrieben; `eva` dient als Schlüssel und wird nicht verändert:
+
+```
+TARGET: STEM_WORDS
+ACTION: UPDATE
+FIELDS: eva|de|context
+VALUES:
+- aiin|Auge / Quelle / Brunnen|CAULIS-Marker
+- ...
+```
+
 Erlaubte Werte:
 
 - `TARGET`: `STEM_WORDS` | `PREF_[CH|D|DO|E|K|L|O|OL|P|QO|S|SH|SHE|SHO|T|Y]` | `SYNTAX_[CHOK|DAIIN|DAL|DOL|KOL|OR|OT|PCHO|SAR|SHEOL|SHO|SHOL]` | `SYNTAX_MISC` | `ALIAS`
+- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `eva`). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
 - `FIELDS`:
   -  Je nach `TARGET` vordefinierte Felder mit `?` für optionale Felder.
   -  `de` enthält nur die deutsche Bedeutung, keine morphologische Analyse oder Kontextinformationen.
   - `rulesApplied`: manuell bestätigte Regeln, die nicht automatisch aus Korpusdaten abgeleitet werden können. Automatisch abgeleitete Regeln (R2, R19, R41, R43) werden nicht in diesem Feld aufgeführt, sondern sind implizit durch die Daten gegeben.
   - `uncertain`: Nur für Präfixe, wenn die morphologische Analyse nicht eindeutig ist. Keine unsicheren Einträge ohne diesen Hinweis.
-  - `context`: Optionales Feld für zusätzlichen Kontext (z. B. Schlussformel, CAULIS-Marker, medizinisch, etc.).
+  - `register`: Kontrolliertes Vokabular für semantisch-thematisches Register: `medizinisch` | `balneologisch` | `botanisch` | `astronomisch` | `pharmakologisch` | `ikonographisch` | `Pigment` | `Zutaten` | `temporal`. Optional.
+  - `textFunc`: Kontrolliertes Vokabular für textuelle Funktion/Strukturposition: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`. Optional.
+  - `note`: Freitext für Disambiguierung und nicht automatisch ableitbare Einzelhinweise (z. B. `≠ otchy`, morphologische Unsicherheiten, strukturelle Positionshinweise). Keine Attestierungs- oder Frequenzinfos. Optional.
   - `relatedTo`: Optionales Feld für Verweise auf verwandte Einträge, mit Angabe des Typs (z.B. Schwesterform, Vollform, etc.) und der EVA-Form.
 - `VALUES`: Liste der Einträge mit durch `|` getrennten Feldwerten.
 - `---`: Trennt verschiedene `TARGET`-Blöcke.
@@ -206,11 +220,51 @@ VALUES:
 - ...
 ```
 
+Um **bestehende** Einträge zu aktualisieren, `ACTION: UPDATE` ergänzen. Nur die angegebenen Felder werden überschrieben; `pred` dient als Schlüssel und wird nicht verändert:
+
+```
+TARGET: BACKTEST
+ACTION: UPDATE
+FIELDS: pred|result|context
+VALUES:
+- shoiin|✓ f10v P4 + P6 + f7r P.7|Dreifachbeleg
+- ...
+```
+
+Um **automatisierte Constraints** zu einem bestehenden Eintrag hinzuzufügen, `CHECKS:` verwenden:
+
+```
+TARGET: BACKTEST
+CHECKS:
+- sheol|f103r|lineEnd
+- daiin|f103r|lineStart
+- daiin|f57r|exists
+- dam|f57r|lineEnd|suffix
+```
+
+**`CHECKS:`-Format pro Zeile:** `pred|folio|require[|match]`
+
+| Feld | Beschreibung |
+|---|---|
+| `pred` | Muss einem vorhandenen `pred` im TESTED-Array entsprechen |
+| `folio` | Folio-ID (Nullauffüllung wird automatisch erledigt) |
+| `require` | Constraint: `exists` · `lineEnd` · `lineStart` · `colophon` · `plant` |
+| `match` | (optional) `exact` (Standard) · `suffix` · `prefix` · `contains` |
+
+Constraints:
+- `lineEnd` — Token erscheint mit `-` (Zeilenkontinuierungs-Marker) direkt danach (`postMarkers` enthält `'lineEnd'`)
+- `lineStart` — Token ist an Position 0 eines Paragraphen, oder folgt direkt auf ein `lineEnd`-Token
+- `colophon` — Token erscheint mit `=` (Kolophon-Marker) direkt danach
+- `suffix`-Match — sinnvoll, wenn das vorhergesagte Morphem eingebettet in Komposita erscheint (z.B. `dam` in `yodam`, `qokedam`)
+
+Einträge, die bereits ein `checks`-Feld haben, werden mit einer Warnung übersprungen — bei diesen manuell ergänzen.
+
 Erlaubte Werte:
 
-- `pred`: Vorhersageform (EVA) — muss im TESTED-Array noch nicht vorhanden sein.
+- `pred`: Vorhersageform (EVA) — bei Insert muss der Eintrag im TESTED-Array noch nicht vorhanden sein; bei Update muss er bereits vorhanden sein.
 - `heb`: Hebräische Entsprechung.
 - `result`: Ergebnisstring (beginnt typischerweise mit `✓` oder `✗`).
 - `context`: Kurze Kontextbeschreibung (Folio, Position, semantischer Bezug).
+- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `pred`). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
 
 **Hinweis:** `STATS` in `backtest-data.js` wird **nicht** automatisch aktualisiert und muss nach dem Import manuell angepasst werden.

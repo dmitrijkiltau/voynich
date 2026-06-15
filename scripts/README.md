@@ -21,10 +21,17 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 | Folio (Section B) | `FIELDS: folio\|…` or `ICONOGRAPHIC_` prefix | `folios/*.json` |
 | Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `lexicon-data.js` |
 | Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules-data.js` |
+| Backtest (Section E) | `TARGET: BACKTEST` | `backtest-data.js` |
 
 **Rules blocks** support two modes:
 - `TARGET: NEW` + `VALUES:` lines — adds new rules.
 - `TARGET: R13` + `VALUE:` line — updates `evidence`/`confidenceStars` of an existing rule.
+
+**Lexicon and backtest blocks** support an optional `ACTION: UPDATE` line:
+- Without it: new entries are inserted; duplicates (matched by `eva` / `pred`) are skipped with a warning.
+- With `ACTION: UPDATE`: existing entries are updated in-place; only the specified fields are replaced. The key field (`eva` for lexicon, `pred` for backtest) identifies the entry and is never modified.
+
+**Folio blocks** enforce a strict schema: only the fields in `FOLIO_FIELD_ORDER` (`folio`, `registerType`, `languageClass`, `writerHand`, `scanUrl`, `iconographic`, `transcriptions`) are written. Any unrecognised fields in the existing JSON are dropped with a warning.
 
 ## Lexicon
 
@@ -83,7 +90,9 @@ Allowed fields per array are derived from the existing entries in that array. `e
 |---|---|---|
 | `morph` | string | Morphological breakdown (used in prefix/syntax arrays) |
 | `layer` | string | Language layer (e.g. `"Biblisches Hebräisch"`) |
-| `context` | string | Short usage note (e.g. `"medizinisch"`, `"Kolophon"`) |
+| `register` | string | Controlled vocabulary for semantic/thematic register: `medizinisch` \| `balneologisch` \| `botanisch` \| `astronomisch` \| `pharmakologisch` \| `ikonographisch` \| `Pigment` \| `Zutaten` \| `temporal` |
+| `textFunc` | string | Controlled vocabulary for textual function/structural position: `Kolophon` \| `Schlussformel` \| `Eröffnungsterm` \| `CAULIS-Marker` \| `Diagnosesiegel` \| `Heilungszeichen` \| `Warnsignal` \| `Prognose` \| `Diagnose` \| `Ringstruktur` \| `FLOS-Block` \| `Zeilenabschluss` \| `Scheol-Block` |
+| `note` | string | Free text for disambiguation and non-automatically-derivable hints. No attestation or frequency info. |
 | `relatedTo` | object | Link to a related entry: `{ "type": "Kurzform", "eva": "sheor" }` |
 | `uncertain` | boolean | Set to `true` if the reading is uncertain |
 
@@ -265,3 +274,36 @@ Typ-I entries (genuine pre-analysis anchors) are frozen as of v7.4 and **cannot*
 | `context` | string | Context note |
 
 **Note:** After importing, update `STATS` in `backtest-data.js` manually (num/pct for Typ II).
+
+### Add automated checks
+
+To add programmatic constraints to existing TESTED entries, use a `CHECKS:` block within a `BACKTEST` target:
+
+```bash
+  node scripts/import-audit.js checks.txt --write
+```
+
+```
+TARGET: BACKTEST
+CHECKS:
+- sheol|f103r|exists
+- daiin|f103r|lineStart
+- daiin|f57r|exists
+- dam|f57r|lineEnd|suffix
+```
+
+**`CHECKS:` format per line:** `pred|folio|require[|match]`
+
+| Field | Description |
+|---|---|
+| `pred` | Must match an existing `pred` in TESTED |
+| `folio` | Folio ID (zero-padding handled automatically) |
+| `require` | Constraint: `exists` · `lineEnd` · `lineStart` · `colophon` · `plant` |
+| `match` | (optional) `exact` (default) · `suffix` · `prefix` · `contains` |
+
+- `lineEnd` — word appears with a `-` manuscript line-continuation marker directly after it
+- `lineStart` — word is at position 0 of a paragraph, or immediately follows a `lineEnd` token
+- `colophon` — word appears with a `=` colophon marker directly after it
+- `suffix` match — useful when the predicted morpheme appears embedded in compounds (e.g., `dam` in `yodam`, `qokedam`)
+
+Entries that already have a `checks` field are skipped with a warning — update those manually.

@@ -6,7 +6,7 @@
  */
 
 import { TESTED } from './backtest-data.js';
-import { majorityTokens } from './eva-utils.js';
+import { deriveParagraphInfo, parseEvaLineTokens } from './eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions)
@@ -37,15 +37,25 @@ for (const mod of Object.values(_folioModules)) {
 	const folio = /** @type {string} */ (data.folio);
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
-		const resolved = majorityTokens(variants);
-		for (let i = 1; i < resolved.length; i++) {
-			if (resolved[i].token === resolved[i - 1].token) CONSECUTIVE_TOKENS.add(resolved[i].token);
+		const info = deriveParagraphInfo(para, variants);
+		const totalCount = Object.keys(variants).length;
+
+		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
+		const siglenWordSets = Object.entries(variants).map(([s, line]) => ({
+			s,
+			words: new Set(parseEvaLineTokens(line).map(t => t.word)),
+		}));
+
+		for (let i = 1; i < info.tokens.length; i++) {
+			if (info.tokens[i].word === info.tokens[i - 1].word) CONSECUTIVE_TOKENS.add(info.tokens[i].word);
 		}
+
 		const seenInPara = new Set();
-		for (const { token, majority, total } of resolved) {
-			if (seenInPara.has(token)) continue;
-			seenInPara.add(token);
-			(TOKEN_INDEX[token] ??= []).push({ folio, para, majority, agreedCount: majority.length, totalCount: total });
+		for (const tok of info.tokens) {
+			if (seenInPara.has(tok.word)) continue;
+			seenInPara.add(tok.word);
+			const majority = siglenWordSets.filter(({ words }) => words.has(tok.word)).map(({ s }) => s);
+			(TOKEN_INDEX[tok.word] ??= []).push({ folio, para, majority, agreedCount: majority.length, totalCount });
 		}
 	}
 }

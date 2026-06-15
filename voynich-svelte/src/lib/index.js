@@ -55,11 +55,11 @@ const _bsII = BACKTEST_STATS.find(s => s.label.startsWith('Typ II'));
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '8.9.6',
+  version: '8.9.7',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Analyse von f7v & Erweiterung der Folio-Metadaten',
-		'Neuer Backtest-Eintrag Typ II: tcheey',
+    'Analyse von f8r & Erweiterung der Folio-Metadaten',
+		'`context`-Feld in `lexicon-data.js` durch `register` (semantisch-thematisches Register), `textFunc` (textuelle Funktion/Strukturposition) und `note` (Freitext für nicht-automatisch ableitbare Einzelhinweise) ersetzt, um die Datenstruktur zu verbessern und die Suche zu erweitern.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
@@ -68,7 +68,7 @@ export const STATS = {
   backtest: '100%',
   backtestFraction: `Typ I: ${_compact(_bsI?.num ?? '?')} (${_pct(_bsI?.pct ?? 0)}) · Typ II: ${_compact(_bsII?.num ?? '?')} (${_pct(_bsII?.pct ?? 0)})`,
   backtestTotal: String(TESTED.length),
-  gibberishRate: '7,0 %',
+  gibberishRate: '7,2 %',
   foliosA: 'f1r–f32v',
   foliosAll: 'f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v',
 };

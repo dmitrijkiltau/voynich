@@ -1,20 +1,32 @@
+/**
+ * @typedef {import('./backtest-runner.js').BacktestCheck} BacktestCheck
+ */
+
 export const TESTED = [
   // ── Typ I — Prä-Analyse-Anker (genuine Vorhersagen, eingefroren) ───────────
-  { type: 'I',  pred: 'dam',                  heb: 'דָּם',            result: '✓ 4× f57r Zeilenende',          context: 'qokedam, cheeodam, okoldm, yodam' },
-  { type: 'I',  pred: 'sar',                  heb: 'שַׂר',            result: '✓ f57r P.9, f103r P.2,17',      context: 'immer Zeilenmitte; nach daiin oder shedy' },
-  { type: 'I',  pred: 'sheol',                heb: 'שְׁאוֹל',          result: '✓ 8× f103r Zeilenende',         context: 'P.23,35,40(×2),42,45' },
-  { type: 'I',  pred: 'daiin',                heb: 'דִּין',           result: '✓ 3× Zeilenanfang f103r',       context: 'f57r P.5: qokcho·daiin·cheeodam' },
+  { type: 'I',  pred: 'dam',                  heb: 'דָּם',            context: 'qokedam, cheeodam, okoldm, yodam',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'dam', require: 'lineEnd', match: 'suffix' }]) },
+  { type: 'I',  pred: 'sar',                  heb: 'שַׂר',            context: 'immer Zeilenmitte; nach daiin oder shedy',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'sar', require: 'exists' }, { folio: 'f103r', word: 'sar', require: 'exists' }]) },
+  { type: 'I',  pred: 'sheol',                heb: 'שְׁאוֹל',          context: 'P.23,35,40(×2),42,45',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f103r', word: 'sheol', require: 'exists' }, { folio: 'f103r', word: 'shol', require: 'colophon' }]) },
+  { type: 'I',  pred: 'daiin',                heb: 'דִּין',           context: 'f57r P.5: qokcho·daiin·cheeodam',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f103r', word: 'daiin', require: 'lineStart' }, { folio: 'f57r', word: 'daiin', require: 'exists' }]) },
   { type: 'I',  pred: 'chalal',               heb: 'חָלָל',           result: '✓ 1× exakt nach sheol P.42',    context: 'tshey·sheol·cheolshy·chalal' },
-  { type: 'I',  pred: 'dal',                  heb: 'דַּל',            result: '✓ Dreifach-Refrain f103r P.1',  context: 'pchedal, yshdal, dal (standalone)' },
+  { type: 'I',  pred: 'dal',                  heb: 'דַּל',            context: 'pchedal, yshdal, dal (standalone)',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f103r', word: 'dal', require: 'exists' }]) },
   { type: 'I',  pred: 'shol · dy · … · shol', heb: 'R24-Struktur',  result: '✓ f13r P.1 (Dopplungsformel)',  context: 'einmaliges Emphase-Muster mit Genitiv-Brücke dy' },
-  { type: 'I',  pred: 'or',                   heb: 'אוֹר',           result: '✓ f103r P.17 or·aiin (Heilungszeichen); f6v, f8r, f57r — Prognose-Abschluss',                   context: 'Anker: or = Licht/Heilung; f103r P.17 endet or·aiin; vgl. lor ★★★★★; R6 bestätigt (v7.4-Anker)' },
-  { type: 'I',  pred: 'chaiin',               heb: 'חַיִּין',          result: '✓ f2r P.3 (Erstbeleg, H/C/F 3/3), f4r, f4v, f6r, f8v — R18-Diagnosepaar shol·chaiin, Quire A',  context: 'Anker: chaiin = Leben; R18 Diagnosepaar shol·chaiin (abwägende Prognose); R43 erfüllt (f2r + f4r ≥2 Folios); ★★★★' },
+  { type: 'I',  pred: 'or',                   heb: 'אוֹר',           context: 'Anker: or = Licht/Heilung; f103r P.17 endet or·aiin; vgl. lor ★★★★★; R6 bestätigt (v7.4-Anker)',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f103r', word: 'or', require: 'exists' }]) },
+  { type: 'I',  pred: 'chaiin',               heb: 'חַיִּין',          context: 'Anker: chaiin = Leben; R18 Diagnosepaar shol·chaiin (abwägende Prognose); R43 erfüllt (f2r + f4r ≥2 Folios); ★★★★',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f2r', word: 'chaiin', require: 'exists' }, { folio: 'f4r', word: 'chaiin', require: 'exists' }, { folio: 'f8v', word: 'chaiin', require: 'exists' }]) },
   { type: 'I',  pred: 'kaiim',                heb: 'קַיָּם',           result: '✓ f6r, f8r kaiim= (Kolophon-Abschlussformel); 10+ Belege',                                      context: 'Anker: kaiim = gültig/beständig; R11-Schlussformel ★★★★★; f57r cphedom= (Parallelform)' },
   // ── Typ II — Post-hoc-Entdeckungen (interne Kohärenz) ─────────────────────
   { type: 'II', pred: 'chedy',              heb: 'כְּדֵי',             result: '✓ 22× f103r',                           context: 'nie mit -ody kombiniert (R5)' },
   { type: 'II', pred: 'shedy',              heb: 'שֶׁ+דִּי',            result: '✓ 27× f103r',                           context: 'immer von Konnektoren gefolgt' },
   { type: 'II', pred: 'ckhy',               heb: 'כְּהִי',             result: '✓ f57r P.2,9; f103r P.17,23',           context: '4 unabhängige Belege' },
-  { type: 'II', pred: 'taiir',              heb: 'תָּאִיר',            result: '✓ f57r P.8 Zeilenbeginn',               context: 'taiir·sheedy·lchedy·ckheedy' },
+  { type: 'II', pred: 'taiir',              heb: 'תָּאִיר',            context: 'taiir·sheedy·lchedy·ckheedy',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'tai', require: 'lineStart', match: 'prefix' }]) },
   { type: 'II', pred: 'sheoldam',           heb: 'שְׁאוֹל+דָּם',         result: '✓ f3r P.9 auf Blutpflanze',             context: 'botanische Kohärenz; beide ★★★★★-Anker fusioniert' },
   { type: 'II', pred: 'daiidy / daiindy',   heb: 'דִּין+דִּי',          result: '✓ f57r P.9, f3v P.2, f9r P5',           context: 'drei Folios, identische Funktion' },
   { type: 'II', pred: 'tsheoarom',          heb: 'תְּ+שְׁאוֹ+רוֹם',       result: '✓ f3r P.15 Heilungsformel',             context: 'nach 7 Blut-Paragraphen: kohärenter Positionswechsel' },

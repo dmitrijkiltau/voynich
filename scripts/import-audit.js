@@ -230,10 +230,13 @@ function applyFolioEntry(raw) {
       : v;
   }
 
-  // Canonical key order
+  // Canonical key order — unknown keys are dropped with a warning
   const reordered = {};
-  for (const k of FOLIO_FIELD_ORDER)       { if (k in merged) reordered[k] = merged[k]; }
-  for (const k of Object.keys(merged))     { if (!(k in reordered)) reordered[k] = merged[k]; }
+  const knownFolioKeys = new Set(FOLIO_FIELD_ORDER);
+  for (const k of FOLIO_FIELD_ORDER) { if (k in merged) reordered[k] = merged[k]; }
+  for (const k of Object.keys(merged)) {
+    if (!knownFolioKeys.has(k)) console.warn(`⚠ folio ${raw.folio}: dropping unknown field "${k}"`);
+  }
 
   return { errors: [], slug, path, result: reordered };
 }
@@ -244,7 +247,7 @@ function applyFolioEntry(raw) {
 
 const LEX_FIELD_ORDER = [
   'eva', 'morph', 'heb', 'de', 'layer',
-  'confidenceStars', 'context', 'relatedTo', 'uncertain', 'rulesApplied',
+  'confidenceStars', 'register', 'textFunc', 'note', 'relatedTo', 'uncertain', 'rulesApplied',
 ];
 const LEX_NON_WRITABLE = new Set(['LEXICON', 'LEXICON_DERIVED', 'LEXICON_ALIASES']);
 
@@ -288,7 +291,7 @@ function parseLexiconBlock(block) {
   const results = [];
   for (const sub of block.split(/^---$/m)) {
     const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let target = null, fieldDefs = [], isAlias = false;
+    let target = null, fieldDefs = [], isAlias = false, action = 'insert';
     const entries = [];
     let collectingValues = false;
 
@@ -296,6 +299,10 @@ function parseLexiconBlock(block) {
       if (line.startsWith('TARGET:')) {
         target = line.slice('TARGET:'.length).trim();
         isAlias = target === 'ALIAS';
+        continue;
+      }
+      if (line.startsWith('ACTION:')) {
+        action = line.slice('ACTION:'.length).trim().toUpperCase() === 'UPDATE' ? 'update' : 'insert';
         continue;
       }
       if (line.startsWith('FIELDS:')) {
@@ -314,7 +321,7 @@ function parseLexiconBlock(block) {
         }
       }
     }
-    if (target && entries.length) results.push({ target, entries });
+    if (target && entries.length) results.push({ target, action, entries });
   }
   return results;
 }
@@ -347,15 +354,59 @@ function discoverAliasKeys(src) {
   return aliases;
 }
 
+/** Find the entry with matching eva in the named array and update only the specified fields. */
+function updateLexEntryInSrc(src, arrayName, updateEntry) {
+  const { eva, ...fieldsToUpdate } = updateEntry;
+  if (!Object.keys(fieldsToUpdate).length) return { src, updated: false };
+
+  const lines = src.split('\n');
+  const out   = [];
+  let inArray = false, arrName = '', updated = false;
+
+  for (const line of lines) {
+    if (!inArray) {
+      out.push(line);
+      if (line.trimEnd().endsWith('[')) {
+        const m = line.match(/export const (\w+)/);
+        if (m) { inArray = true; arrName = m[1]; }
+      }
+    } else {
+      if (line.trim() === '];') { inArray = false; out.push(line); continue; }
+      if (arrName === arrayName) {
+        const em = line.match(/\beva:\s*"([^"]+)"/);
+        if (em && em[1] === eva) {
+          let newLine = line;
+          for (const [field, value] of Object.entries(fieldsToUpdate)) {
+            const re = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            let rx;
+            if (Array.isArray(value))                       rx = new RegExp(`(\\b${re}:\\s*)\\[[^\\]]*\\]`);
+            else if (typeof value === 'object' && value)    rx = new RegExp(`(\\b${re}:\\s*)\\{[^}]*\\}`);
+            else if (typeof value === 'boolean')            rx = new RegExp(`(\\b${re}:\\s*)(?:true|false)`);
+            else                                            rx = new RegExp(`(\\b${re}:\\s*)"[^"]*"`);
+            const formatted = fmtLexVal(value);
+            if (rx.test(newLine)) newLine = newLine.replace(rx, (_, prefix) => `${prefix}${formatted}`);
+          }
+          if (newLine !== line) updated = true;
+          out.push(newLine);
+          continue;
+        }
+      }
+      out.push(line);
+    }
+  }
+  return { src: out.join('\n'), updated };
+}
+
 function applyLexiconBlocks(lexBlocks) {
   let src = readFileSync(LEXICON_PATH, 'utf-8');
   const arrays  = discoverLexiconArrays(src);
   const aliases = discoverAliasKeys(src);
-  const byTarget    = new Map();
-  const aliasToAdd  = [];
-  const warnings    = [];
+  const byTarget       = new Map();
+  const byTargetUpdate = new Map();
+  const aliasToAdd     = [];
+  const warnings       = [];
 
-  for (const { target, entries } of lexBlocks) {
+  for (const { target, action, entries } of lexBlocks) {
     if (target === 'ALIAS') {
       for (const { eva, aliasFor } of entries) {
         if (aliases.has(eva)) { warnings.push(`alias "${eva}" already exists — skipping`); continue; }
@@ -366,12 +417,21 @@ function applyLexiconBlocks(lexBlocks) {
     if (!arrays.has(target)) { warnings.push(`unknown lexicon target "${target}" — skipping`); continue; }
     const evaValues = arrays.get(target);
     for (const entry of entries) {
-      if (evaValues.has(entry.eva)) {
-        warnings.push(`eva "${entry.eva}" already exists in ${target} — skipping`);
-        continue;
+      if (action === 'update') {
+        if (!evaValues.has(entry.eva)) {
+          warnings.push(`eva "${entry.eva}" not found in ${target} — skipping update`);
+          continue;
+        }
+        if (!byTargetUpdate.has(target)) byTargetUpdate.set(target, []);
+        byTargetUpdate.get(target).push(entry);
+      } else {
+        if (evaValues.has(entry.eva)) {
+          warnings.push(`eva "${entry.eva}" already exists in ${target} — skipping`);
+          continue;
+        }
+        if (!byTarget.has(target)) byTarget.set(target, []);
+        byTarget.get(target).push(entry);
       }
-      if (!byTarget.has(target)) byTarget.set(target, []);
-      byTarget.get(target).push(entry);
     }
   }
 
@@ -405,6 +465,21 @@ function applyLexiconBlocks(lexBlocks) {
     src = out.join('\n');
   }
 
+  // Update existing entries in-place
+  const updateResults = new Map();
+  for (const [target, entries] of byTargetUpdate) {
+    for (const entry of entries) {
+      const { src: newSrc, updated } = updateLexEntryInSrc(src, target, entry);
+      src = newSrc;
+      if (updated) {
+        if (!updateResults.has(target)) updateResults.set(target, []);
+        updateResults.get(target).push(entry);
+      } else {
+        console.warn(`⚠ Could not update "${entry.eva}" in ${target} — no matching fields found`);
+      }
+    }
+  }
+
   // Insert aliases before closing `};` of LEXICON_ALIASES
   if (aliasToAdd.length) {
     const newLines = aliasToAdd.map(({ eva, aliasFor }) => `  "${eva}": "${aliasFor}",`).join('\n');
@@ -414,7 +489,7 @@ function applyLexiconBlocks(lexBlocks) {
     );
   }
 
-  return { src, done, byTarget, aliasToAdd, warnings };
+  return { src, done, byTarget, aliasToAdd, updateResults, warnings };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -584,28 +659,131 @@ function applyRulesBlocks(parsed) {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 function parseBacktestBlock(block) {
-  const entries = [];
+  const entries = [], updateEntries = [];
+  // checks: pred → [{folio, word, require, match?}]
+  /** @type {Record<string, {folio:string,word:string,require:string,match?:string}[]>} */
+  const checksMap = {};
+
   for (const sub of block.split(/^---$/m)) {
     const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let fieldDefs = [], collectingValues = false;
+    let fieldDefs = [], collectingValues = false, collectingChecks = false, action = 'insert';
     for (const line of lines) {
-      if (line.startsWith('TARGET:')) continue;
-      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
-      if (line === 'VALUES:') { collectingValues = true; continue; }
+      if (line.startsWith('TARGET:')) { collectingValues = false; collectingChecks = false; continue; }
+      if (line.startsWith('ACTION:')) { action = line.slice('ACTION:'.length).trim().toUpperCase() === 'UPDATE' ? 'update' : 'insert'; continue; }
+      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); collectingChecks = false; continue; }
+      if (line === 'VALUES:') { collectingValues = true; collectingChecks = false; continue; }
+      if (line === 'CHECKS:') { collectingChecks = true; collectingValues = false; continue; }
       if (collectingValues && line.startsWith('-')) {
         const vals = splitPipe(line.slice(1).trim());
         const entry = {};
         fieldDefs.forEach(({ name }, i) => { const v = (vals[i] ?? '').trim(); if (v && v !== '.') entry[name] = v; });
-        if (entry.pred) entries.push(entry);
+        if (entry.pred) {
+          if (action === 'update') updateEntries.push(entry);
+          else entries.push(entry);
+        }
+      }
+      if (collectingChecks && line.startsWith('-')) {
+        // Format: - pred|folio|require[|match]
+        const parts = line.slice(1).trim().split('|').map(s => s.trim());
+        const [pred, folio, require_, match] = parts;
+        if (pred && folio && require_) {
+          (checksMap[pred] ??= []).push({ folio, word: pred, require: require_, ...(match ? { match } : {}) });
+        }
       }
     }
   }
-  return entries;
+  return { entries, updateEntries, checksMap };
 }
 
-function applyBacktestEntries(entries) {
+/** Find the entry with matching pred in TESTED and update only the specified fields. */
+function updateBacktestEntryInSrc(src, updateEntry) {
+  const { pred, ...fieldsToUpdate } = updateEntry;
+  if (!Object.keys(fieldsToUpdate).length) return { src, updated: false };
+
+  const esc = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const lines = src.split('\n');
+  const out   = [];
+  let inTested = false, updated = false;
+
+  for (const line of lines) {
+    if (!inTested) {
+      out.push(line);
+      if (/export const TESTED\s*=\s*\[/.test(line)) inTested = true;
+    } else {
+      if (line.trim() === '];') { inTested = false; out.push(line); continue; }
+      const pm = line.match(/\bpred:\s*'([^']+)'/);
+      if (pm && pm[1] === pred) {
+        let newLine = line;
+        for (const [field, value] of Object.entries(fieldsToUpdate)) {
+          const re = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const rx = new RegExp(`(\\b${re}:\\s*)'(?:[^'\\\\]|\\\\.)*'`);
+          if (rx.test(newLine)) newLine = newLine.replace(rx, (_, prefix) => `${prefix}'${esc(value)}'`);
+        }
+        if (newLine !== line) updated = true;
+        out.push(newLine);
+        continue;
+      }
+      out.push(line);
+    }
+  }
+  return { src: out.join('\n'), updated };
+}
+
+/**
+ * Add checks to an existing TESTED entry that does not yet have a `checks` field.
+ * Entries that already have `checks:` on the next line are skipped with a warning.
+ * @param {string} src
+ * @param {Record<string, {folio:string,word:string,require:string,match?:string}[]>} checksMap
+ */
+function applyBacktestChecks(src, checksMap) {
+  if (!Object.keys(checksMap).length) return { src, results: [], warnings: [] };
+  const lines = src.split('\n');
+  const out = [];
+  const results = [], warnings = [];
+  let inTested = false, i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!inTested) {
+      out.push(line);
+      if (/export const TESTED\s*=\s*\[/.test(line)) inTested = true;
+      i++; continue;
+    }
+    if (line.trim() === '];') { inTested = false; out.push(line); i++; continue; }
+
+    const pm = line.match(/\bpred:\s*'([^']+)'/);
+    if (pm && checksMap[pm[1]]) {
+      const pred = pm[1];
+      const newChecks = checksMap[pred];
+      const nextLine = lines[i + 1] ?? '';
+      if (/\bchecks\s*:/.test(nextLine)) {
+        warnings.push(`"${pred}" already has checks — skipping (update manually)`);
+        out.push(line); i++; continue;
+      }
+      if (line.trimEnd().endsWith('},')) {
+        // Single-line entry — split into two lines
+        const body = line.replace(/\s*\},\s*$/, '');
+        const fmt = newChecks.map(c => {
+          const parts = [`folio: '${c.folio}'`, `word: '${c.word}'`, `require: '${c.require}'`];
+          if (c.match) parts.push(`match: '${c.match}'`);
+          return `{ ${parts.join(', ')} }`;
+        }).join(', ');
+        const indent = line.match(/^\s*/)?.[0] ?? '  ';
+        out.push(body + ',');
+        out.push(`${indent}  checks: [${fmt}] },`);
+        results.push(pred);
+        i++; continue;
+      }
+      warnings.push(`"${pred}" entry format not recognised — skipping checks insert`);
+    }
+    out.push(line); i++;
+  }
+  return { src: out.join('\n'), results, warnings };
+}
+
+function applyBacktestEntries({ entries, updateEntries, checksMap = {} }) {
   let src = readFileSync(BACKTEST_PATH, 'utf-8');
-  const warnings = [], toAdd = [];
+  const warnings = [], toAdd = [], updateResults = [];
 
   const existingPreds = new Set([...src.matchAll(/\bpred:\s*'([^']+)'/g)].map(m => m[1]));
 
@@ -614,7 +792,18 @@ function applyBacktestEntries(entries) {
     toAdd.push(entry);
   }
 
-  for (const w of warnings) console.warn(`⚠ ${w}`);
+  for (const entry of updateEntries) {
+    if (!existingPreds.has(entry.pred)) { warnings.push(`backtest pred "${entry.pred}" not found — skipping update`); continue; }
+    const { src: newSrc, updated } = updateBacktestEntryInSrc(src, entry);
+    src = newSrc;
+    if (updated) updateResults.push(entry);
+    else warnings.push(`Could not update backtest "${entry.pred}" — no fields matched`);
+  }
+
+  // Apply CHECKS: blocks
+  const { src: srcAfterChecks, results: checkResults, warnings: checkWarnings } = applyBacktestChecks(src, checksMap);
+  src = srcAfterChecks;
+  for (const w of [...warnings, ...checkWarnings]) console.warn(`⚠ ${w}`);
 
   if (toAdd.length) {
     const esc = s => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -638,7 +827,7 @@ function applyBacktestEntries(entries) {
     src = out.join('\n');
   }
 
-  return { src, toAdd, warnings };
+  return { src, toAdd, updateResults, checkResults, warnings: [...warnings, ...checkWarnings] };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -689,7 +878,7 @@ for (const block of blocks) {
     // ── Lexicon ────────────────────────────────────────────────────────────
     if (type === 'lexicon') {
       const lexBlocks = parseLexiconBlock(content);
-      const { src, done, byTarget, aliasToAdd } = applyLexiconBlocks(lexBlocks);
+      const { src, done, byTarget, aliasToAdd, updateResults } = applyLexiconBlocks(lexBlocks);
 
       for (const [target, entries] of byTarget) {
         const count = done.get(target) ?? 0;
@@ -698,6 +887,17 @@ for (const block of blocks) {
           for (const e of entries) console.log('  ' + formatLexEntry(e));
         } else {
           console.log(`lexicon: added ${count} entry/entries to ${target}`);
+        }
+      }
+      for (const [target, entries] of updateResults) {
+        if (DRY) {
+          console.log(`lexicon: would update ${entries.length} entry/entries in ${target}:`);
+          for (const e of entries) {
+            const { eva, ...fields } = e;
+            console.log(`  "${eva}": ${Object.keys(fields).join(', ')}`);
+          }
+        } else {
+          console.log(`lexicon: updated ${entries.length} entry/entries in ${target}: ${entries.map(e => e.eva).join(', ')}`);
         }
       }
       if (aliasToAdd.length) {
@@ -735,17 +935,32 @@ for (const block of blocks) {
 
     // ── Backtest ────────────────────────────────────────────────────────────
     if (type === 'backtest') {
-      const entries = parseBacktestBlock(content);
-      const { src, toAdd } = applyBacktestEntries(entries);
+      const parsed = parseBacktestBlock(content);
+      const { src, toAdd, updateResults, checkResults } = applyBacktestEntries(parsed);
 
       if (DRY) {
-        console.log(`backtest: would add ${toAdd.length} Type-II entry/entries:`);
-        for (const e of toAdd) console.log(`  "${e.pred}" — ${e.heb}`);
-      } else {
         if (toAdd.length) {
-          writeFileSync(BACKTEST_PATH, src, 'utf-8');
+          console.log(`backtest: would add ${toAdd.length} Type-II entry/entries:`);
+          for (const e of toAdd) console.log(`  "${e.pred}" — ${e.heb}`);
+        }
+        if (updateResults.length) {
+          console.log(`backtest: would update ${updateResults.length} Type-II entry/entries:`);
+          for (const e of updateResults) console.log(`  "${e.pred}"`);
+        }
+        if (checkResults?.length) {
+          console.log(`backtest: would add checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);
+        }
+      } else {
+        if (toAdd.length || updateResults.length || checkResults?.length) writeFileSync(BACKTEST_PATH, src, 'utf-8');
+        if (toAdd.length) {
           console.log(`backtest: added ${toAdd.length} Type-II entry/entries: ${toAdd.map(e => e.pred).join(', ')}`);
           console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
+        }
+        if (updateResults.length) {
+          console.log(`backtest: updated ${updateResults.length} Type-II entry/entries: ${updateResults.map(e => e.pred).join(', ')}`);
+        }
+        if (checkResults?.length) {
+          console.log(`backtest: added checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);
         }
       }
     }

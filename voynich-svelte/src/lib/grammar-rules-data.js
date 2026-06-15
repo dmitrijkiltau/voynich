@@ -97,7 +97,7 @@ export const RULES = [
     id: 'R11',
     focus: 'Paragraphen-Ende mit <span class="eva">=</span> = Abschlussformel',
     syntax: 'Token <code>X=</code> in Finalposition → Kolophon-Abschluss<br><em>Sektionsabschluss-Variante: <span class="eva">odaiim=</span> (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)</em>',
-    evidence: 'kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar= — 6 neue Belege;f1r, f6r P.14 kaiim=, f8r kaiim= — 10+ Belege. <em>Sektionsabschluss-Variante (1 Beleg, f24v P.16): <span class="eva">odaiim=</span> in Final-Kolophon des letzten Quire-C-Paragraphen.</em>',
+    evidence: 'kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar=; f8r P2.12 chotol=, P3.20 chal=, T1.8 daiin=, T2.13 okokchodm=, T3.21 sair= (5 f8r-Belege) — 10+ Belege. _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._',
     confidenceStars: 5,
   },
   {
