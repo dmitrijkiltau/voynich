@@ -844,7 +844,7 @@ let text;
 try { text = readFileSync(resolve(process.cwd(), fileArg), 'utf-8'); }
 catch (e) { console.error(`Cannot read "${fileArg}": ${e.message}`); process.exit(1); }
 
-// Normalize quotation marks: „ → " (English open), straight " → " (English close)
+// Normalize quotation marks: German open „ → “ (English open), straight " → " (English close)
 text = text.replace(/„/g, '“').replace(/"/g, '”').replace(/[‘‚]/g, "'");
 
 // Each extracted block may contain multiple TARGET sections separated by `---`.

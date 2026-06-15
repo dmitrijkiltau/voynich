@@ -28,15 +28,11 @@ Die Analyse umfasst folgende Aufgaben:
 
 Die im Projekt bereitgestellte Markdown-Datei ist **kein editierbares Quelldokument**, sondern der kompilierte Ausgabestand der Quelldaten. Bestimmte Felder werden beim Build automatisch berechnet und sind **niemals** in Änderungen anzugeben:
 
-- `confidenceStars`: Berechnet aus Korpusdaten
-- `isAnchor`: Aus Typ-I-Backtest, eingefroren seit v7.4
-- `anchorFolio`: Erstes Korpusvorkommen
-- `evidence`: Auto-generierter Evidenz-String
-- `candidate`: `!R43`
-- R2 in `rulesApplied`: Auto, wenn `o` in EVA-Form
-- R19 in `rulesApplied`: Auto, wenn Token im Korpus konsekutiv
-- R41 in `rulesApplied`: Auto, wenn `morph` ein Präfix-Morphem enthält
-- R43 in `rulesApplied`: Auto, wenn Token in ≥ 2 Folios vorhanden
+Folgende Felder im Mapping werden AUTOMATISCH gefüllt und sollten daher NIE manuell eingetragen werden: `confidenceStars`, `isAnchor`, `anchorFolio`, `evidence`, `candidate`, sowie die Ableitung von R2, R19, R41 und R43 in `rulesApplied`.
+
+Alle anderen Felder (z.B. `note`, `register`, `textFunc`, `relatedTo`) sind manuell zu pflegen, wenn relevante Informationen vorliegen.
+
+`note` dient ausschließlich der Disambiguierung und der Dokumentation von Einzelhinweisen, die nicht automatisch aus Korpusdaten abgeleitet werden können. Es werden NIE Attestierungs- oder Frequenzinformationen in `note` eingetragen.
 
 ### `confidenceStars` (★)
 
@@ -76,6 +72,8 @@ Der `TOKEN_INDEX` treibt die Berechnung von `R43`, `anchorFolio`, `evidence` und
 Beispiel: `qokchedy` → `qo-` + `k-` + `chedy` → וְ + כְּ + כְּדֵי → „und wie/als ob“
 
 **Regelstatus:** bestätigt · Kandidat · widerlegt · unklar — immer mit Beleg und Gegenbelegen.
+
+**Format:** Die folgenden Abschnitte (B–E) verwenden ein spezielles Git-Diff-ähnliches Format für die Dokumentation von Änderungen und Ergänzungen. Es ist wichtig, die Struktur genau einzuhalten, damit die Daten korrekt verarbeitet werden können.
 
 ---
 
