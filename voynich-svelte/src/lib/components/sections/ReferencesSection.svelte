@@ -76,13 +76,13 @@
 		flex: 1 1 480px;
 		display: flex;
 		flex-direction: column;
-	}
+		justify-content: center;
 
-	:global(.ref-card) {
-		position: relative;
-		flex: 1;
-		display: flex;
-		flex-direction: column;
+		:global(.ref-card) {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+		}
 	}
 
 	.antonym-grid {
