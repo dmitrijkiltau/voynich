@@ -1,0 +1,93 @@
+{
+  "folio": "f102r1",
+  "transcriptions": {
+    "source": "https://voynich.nu/q19/f102r1_tr.txt",
+    "date": "1998-12-19",
+    "time": "22:55:07",
+    "editor": "stolfi",
+    "paragraphs": {
+      "L1.0a": {
+        "H": "dordod=",
+        "U": "******="
+      },
+      "L1.0b": {
+        "H": "orolaly=",
+        "U": "*******="
+      },
+      "L1.0c": {
+        "H": "dardsh=",
+        "U": "******="
+      },
+      "L1.1": {
+        "H": "otodeeodor=",
+        "V": "otodeeodor=",
+        "U": "otodeeodor="
+      },
+      "P.1": {
+        "H": "polaiin.shocthy.qoteol.loiiin.oteeor.cpheodar.shol!daiin-",
+        "F": "polaiin.shocthy.qoteol.loii!n.oteeor.cpheodar.shol.daiin-",
+        "U": "polaiin.shocthy.qoteol.loiiin.oteeor.cpheodar.shol,daiin-"
+      },
+      "P.2": {
+        "H": "dsheody.okeeoy.kody.chkeeody.daraiiin.ctheoly.qokcheo.l!olai!n-",
+        "F": "dsheody.okeeoy.kody.chkeeody.daraii!n.ctheoly.qokch!o!l.olaiin-",
+        "U": "dsheody.okeeoy.kody.chkeeody.daraiiin.ctheoly.qokcheo!l,olai!n-"
+      },
+      "P.3": {
+        "H": "ytol.sheol.she.olaiin.orai!n.orar!oekeol.chol.ekey.qokol.dain-",
+        "F": "ytol.sheol.she.olaiin.oraiin.orar.oekeol.chol.ekey.qokol.dain-",
+        "U": "ytol.sheol.she.olaiin.orai!n.orar!ockhol.chol.ckhy.qokol.dain-"
+      },
+      "P.3a": {
+        "H": "daiin.ykeeol.oldy.okodaiin=",
+        "F": "%%%%%%%%%%%%%%%%%%%%%%%%%%=",
+        "U": "daiin.ykeeol.oldy.okodaiin="
+      },
+      "P.4": {
+        "H": "pshodaiin.qoorar.chopy-{plant}chofol.daiin.oteol.qoteol.doly-",
+        "F": "pshodaiin.qoorar.chopy-{plant}chofol.daiin.oteol.qoteol.doly-",
+        "U": "pshodaiin.qoorar.chopy-{plant}chofol.daiin.oteol.qoteol.doly-"
+      },
+      "P.5": {
+        "H": "daiin.orsheoldy.qokeol-{plant}oteeody.lshody.keodal.qokshdy.sy-",
+        "F": "daiin.orsheoldy.qokeol-{plant}oteeody.lshody.keodal.qokshdy.sy-",
+        "U": "daiin.orsheoldy.qokeol-{plant}oteeody.lshody,keodal.qokshdy.sy-"
+      },
+      "P.6": {
+        "H": "ycheol.sholdy.chol.chol.ykeeol.dol.doleodaiin.dol.cthedy-",
+        "F": "ycheol.sholdy.chol.chol.ykeeol.dol.doleodain*.dal.cthedy-",
+        "U": "ycheol.sholdy.chol.chol.ykeeol.dol.doleodain*.dal.cthedy-"
+      },
+      "P.7": {
+        "H": "dcheo.qockhy.sol.sheey.okeody.qokeodol.shockhey.oleeol=",
+        "F": "dcheo.qockhy.sol.sheey.okeody.qokeodal.shockhey.oleeol=",
+        "U": "dcheo.qockhy.sol.sheey.okeody.qokeodol.shockhey.oleeol="
+      },
+      "P.8": {
+        "H": "teesody.qoeol.olcheor.qokey.okshey.qokeol.sheo.fol!cfhhy-",
+        "F": "teesody.qoeol.olcheor.qokey.okshey.qokeol.sheo.fol.cfhey-",
+        "U": "teesody.qoeol.olcheor.qokey.okshey.qokeol.sheo.fol,cfhey-"
+      },
+      "P.9": {
+        "H": "doeey.keeol.qokeo.daor.shey.qoteol.okol.chos.sor.oeeaiin-",
+        "F": "doe!y.keeol.qokeo.daor.shey.qoteol.okal.chos.sor.oeeaiin-",
+        "U": "doeey.keeol.qokeo.daor.shey.qoteol.okal.chos.sor.oeeaiin-"
+      },
+      "P.10": {
+        "H": "or.chol.daiin.dykeor.sheey.qokeody.dor.os.ykeey.kam-",
+        "F": "or.chol.daiin.dykeor.sheey.qokeody.dor.os.ykeey.kam-",
+        "U": "or.chol.daiin.dykeor.sheey.qokeody.dor.or.ykeey,kam-"
+      },
+      "P.11": {
+        "H": "ddor.chordom-{plant}soraiin.ykeey.dy.okeol.doeoeas-{plant}s!aral.dor-",
+        "F": "ddor.chordam-{plant}soraiin.ykchy.dy.okeol.doeoear-{plant}s!aral.dor-",
+        "U": "ddor.chordam-{plant}soraiin.ykeey,dy.okeol.doeoear-{plant}s.aral.dor-"
+      },
+      "P.12": {
+        "H": "ydar.arody-{plant}oldaiin.sody.chockhy.oly=",
+        "F": "ydar.arody-{plant}oldaiin.sody.chockhy.oly=",
+        "U": "ydar.arody-{plant}oldaiin.sody.chockhy.oly="
+      }
+    }
+  }
+}
