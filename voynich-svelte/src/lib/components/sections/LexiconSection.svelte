@@ -110,7 +110,6 @@
 	}
 
 	/**
-	 * Apply search-text and layer filters only (no chip filters).
 	 * @param {any[]} rows @param {boolean} isStems
 	 */
 	function applyBaseFilters(rows, isStems) {
@@ -134,7 +133,7 @@
 		const isStems = table.id === 'stems' || table.id === 'stems-candidates';
 		let rows = applyBaseFilters(table.rows, isStems);
 
-		if (filter)      rows = rows.filter((entry) => matchesChip(entry, filter, !isStems));
+		if (filter)        rows = rows.filter((entry) => matchesChip(entry, filter, !isStems));
 		if (filterSfxChip) rows = rows.filter((entry) => matchesChip(entry, filterSfxChip, !isStems));
 		if (filterRulesSet.size > 0) rows = rows.filter((entry) => getLexiconRules(entry).some((/** @type {string} */ r) => filterRulesSet.has(r)));
 		if (filterStarsSet.size > 0) rows = rows.filter((entry) => filterStarsSet.has(entry.confidenceStars ?? 0));
@@ -148,11 +147,6 @@
 		});
 	}
 
-	/**
-	 * For each chip group, which values still produce ≥1 result when added to ALL other active filters?
-	 * Active chips are never disabled regardless.
-	 * Uses plain objects instead of Set to avoid the Svelte reactive-Set linter rule.
-	 */
 	const available = $derived.by(() => {
 		/** @type {Record<string, boolean>} */ const pfx   = {};
 		/** @type {Record<string, boolean>} */ const sfx   = {};
@@ -163,7 +157,6 @@
 			const isStems = table.id === 'stems' || table.id === 'stems-candidates';
 			const base = applyBaseFilters(table.rows, isStems);
 
-			// Prefix: apply sfx + rules + stars, then test each prefix chip
 			{
 				let r = filterSfxChip ? base.filter(e => matchesChip(e, filterSfxChip, !isStems)) : base;
 				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
@@ -172,7 +165,6 @@
 					if (r.some(e => matchesChip(e, p.eva, !isStems))) pfx[p.eva] = true;
 			}
 
-			// Suffix: apply pfx + rules + stars, then test each suffix chip
 			{
 				let r = filter ? base.filter(e => matchesChip(e, filter, !isStems)) : base;
 				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
@@ -181,7 +173,6 @@
 					if (r.some(e => matchesChip(e, s.eva, !isStems))) sfx[s.eva] = true;
 			}
 
-			// Rules: apply pfx + sfx + stars, then test each rule chip
 			{
 				let r = base;
 				if (filter)        r = r.filter(e => matchesChip(e, filter, !isStems));
@@ -191,7 +182,6 @@
 					if (r.some(e => getLexiconRules(e).includes(rule))) rules[rule] = true;
 			}
 
-			// Stars: apply pfx + sfx + rules, then test each star value
 			{
 				let r = base;
 				if (filter)        r = r.filter(e => matchesChip(e, filter, !isStems));
@@ -235,6 +225,12 @@
 	const ALIAS_REVERSE = {};
 	for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
 		(ALIAS_REVERSE[canonical] ??= []).push(alias);
+	}
+
+	let expandedEvidence = new SvelteSet(/** @type {string[]} */ ([]));
+	/** @param {string} eva */
+	function toggleEvidence(eva) {
+		expandedEvidence.has(eva) ? expandedEvidence.delete(eva) : expandedEvidence.add(eva);
 	}
 </script>
 
@@ -318,7 +314,7 @@
 					<div class="chips-row">
 						{#each /** @type {('A' | 'B' | 'AB')[]} */ (['A', 'B', 'AB']) as ct (ct)}
 							<button type="button" class="chip chip-corpus chip-corpus-{ct}" class:chip-active={filterCorpus === ct}
-								onclick={() => { 
+								onclick={() => {
                   // @ts-ignore
                   filterCorpus = filterCorpus === ct ? '' : ct;
                 }}>{ct}</button>
@@ -362,88 +358,102 @@
 								{@const isDerived = table.id === 'derived' || table.id === 'derived-candidates'}
 								{@const rules = getLexiconRules(entry)}
 								{@const morphParts = isDerived && entry.morph ? entry.morph.split(' + ') : []}
+
 								<div class="lex-entry">
-									<div class="lex-top">
-										<div class="lex-main">
-											<span
-												class="lex-eva eva eva-insert"
-												role="button"
-												tabindex="0"
-												title={C.insertTitle(entry.eva)}
-												onclick={() => onInsert(entry.eva)}
-												onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && onInsert(entry.eva)}
-											>{entry.eva}</span>
 
-											{#if morphParts.length}
-												<span class="lex-morph">
-													{#each morphParts as part, pi ('morph-' + part + '-' + pi)}
-														<span class="eva part-tag">{part}</span>{#if pi < morphParts.length - 1}<span class="morph-sep"> + </span>{/if}
-													{/each}
-												</span>
-											{/if}
+									<!-- ── Head: EVA + confidence + corpus ───────── -->
+									<div class="card-head">
+										<div class="card-head-meta">
+											{#if entry.corpusType}<span class="meta-badge meta-corpus meta-corpus-{entry.corpusType}">{entry.corpusType}</span>{/if}
+											{#if entry.candidate}<span class="cand-badge">{C.candidateBadge}</span>{/if}
+										</div>
+                    <span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{getLexiconConfidence(entry.confidenceStars)}</span>
+									</div>
 
-											{#if entry.heb}
-												<span class="lex-heb">{entry.heb}</span>
-											{/if}
+                  <div class="card-eva-morph-heb-de">
+                    <span
+                      class="lex-eva eva-insert"
+                      role="button"
+                      tabindex="0"
+                      title={C.insertTitle(entry.eva)}
+                      onclick={() => onInsert(entry.eva)}
+                      onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && onInsert(entry.eva)}
+                    >{entry.eva}</span>
 
-											<div class="lex-details">
-												<span class="de-text">{entry.de ?? '—'}{#if entry.uncertain}<span class="badge-uncertain" title={C.uncertainTitle}>?</span>{/if}</span>
+                    <!-- ── Morph decomposition (derived only) ────── -->
+                    {#if morphParts.length}
+                      <div class="card-morph">
+                        {#each morphParts as part, pi ('morph-' + part + '-' + pi)}
+                          <span class="eva part-tag">{part}</span>{#if pi < morphParts.length - 1}<span class="morph-sep"> + </span>{/if}
+                        {/each}
+                      </div>
+                    {/if}
+
+                    <!-- ── Hebrew ────────────────────────────────── -->
+                    {#if entry.heb}
+                      <div class="card-heb">{entry.heb}</div>
+                    {/if}
+
+                    <!-- ── German meaning ────────────────────────── -->
+                    <div class="card-de">
+                      {entry.de ?? '—'}{#if entry.uncertain}<span class="badge-uncertain" title={C.uncertainTitle}>?</span>{/if}
+                    </div>
+                  </div>
+
+									<!-- ── Context badges ────────────────────────── -->
+									{#if entry.register || entry.textFunc || entry.corpusNote || (!isDerived && entry.layer)}
+										<div class="card-ctx">
 											{#if entry.register}<span class="de-ctx de-ctx-register">{entry.register}</span>{/if}
 											{#if entry.textFunc}<span class="de-ctx de-ctx-func">{entry.textFunc}</span>{/if}
 											{#if entry.corpusNote}<span class="de-ctx de-ctx-corpus de-ctx-corpus-{entry.corpusNote === 'A-dominant' ? 'a' : 'b'}">{entry.corpusNote}</span>{/if}
-											{#if entry.note}<span class="de-note">{entry.note}</span>{/if}
-												{#if entry.relatedTo}
-													<span class="de-related">→ {entry.relatedTo.type}: <span class="eva">{entry.relatedTo.eva}</span></span>
+											{#if !isDerived && entry.layer}<span class="de-ctx de-ctx-layer">{entry.layer}</span>{/if}
+										</div>
+									{/if}
+
+									<!-- ── Notes, relations, aliases ─────────────── -->
+									{#if entry.note || entry.relatedTo || ALIAS_REVERSE[entry.eva]?.length}
+										<div class="card-meta">
+											{#if entry.note}<div class="de-note">{entry.note}</div>{/if}
+											{#if entry.relatedTo}
+												<div class="de-related">→ {entry.relatedTo.type}: <span class="eva">{entry.relatedTo.eva}</span></div>
+											{/if}
+											{#if ALIAS_REVERSE[entry.eva]?.length}
+												<div class="de-related">→ {C.aliases}: {#each ALIAS_REVERSE[entry.eva] as alias, ai ('alias-' + alias + '-' + ai)}<span class="eva">{alias}</span>{#if ai < ALIAS_REVERSE[entry.eva].length - 1}<span class="morph-sep">, </span>{/if}{/each}</div>
+											{/if}
+										</div>
+									{/if}
+
+									<!-- ── Footer: rules + evidence ──────────────── -->
+									<div class="card-footer">
+										<div class="footer-main">
+											<div class="footer-left">
+												{#if !isDerived && entry.isAnchor}
+													<span class="meta-badge meta-anchor">{C.columns.isAnchor} I</span>
 												{/if}
-												{#if ALIAS_REVERSE[entry.eva]?.length}
-													<span class="de-related">→ {C.aliases}: {#each ALIAS_REVERSE[entry.eva] as alias, ai ('alias-' + alias + '-' + ai)}<span class="eva">{alias}</span>{#if ai < ALIAS_REVERSE[entry.eva].length - 1}<span class="morph-sep">, </span>{/if}{/each}</span>
+												{#if rules.length}
+													<div class="meta-rules">
+														{#each rules as rule ('rule-' + rule)}
+															<a class="rule-link" href="#rule-{rule}" onclick={(e) => e.stopPropagation()}>{rule}</a>
+														{/each}
+													</div>
 												{/if}
 											</div>
+											{#if entry.folioCount > 0}
+												<button
+													type="button"
+													class="evidence-btn hidden-print"
+													onclick={() => toggleEvidence(entry.eva)}
+												>{entry.folioCount}× <span class="evidence-caret" aria-hidden="true">{expandedEvidence.has(entry.eva) ? '▲' : '▼'}</span></button>
+											{/if}
 										</div>
 
-										<div class="lex-right">
-											{#if !isDerived && (entry.layer || entry.isAnchor || entry.corpusType)}
-												<div class="meta-badges">
-													{#if entry.layer}<span class="meta-badge meta-layer">{entry.layer}</span>{/if}
-													{#if entry.isAnchor}<span class="meta-badge meta-anchor">{C.columns.isAnchor} I</span>{/if}
-													{#if entry.corpusType}<span class="meta-badge meta-corpus meta-corpus-{entry.corpusType}">{entry.corpusType}</span>{/if}
-												</div>
-											{/if}
-											<div class="meta-bottom">
-												<span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : 'conf'}">{getLexiconConfidence(entry.confidenceStars)}</span>
-												{#if entry.candidate}<span class="cand-badge">{C.candidateBadge}</span>{/if}
+										{#if entry.folioCount > 0 || entry.anchorFolio}
+											<div class="evidence-detail" class:evidence-open={expandedEvidence.has(entry.eva)}>
+												{entry.evidence || entry.anchorFolio || ''}
 											</div>
-										</div>
+										{/if}
 									</div>
 
-									{#if !isDerived && (entry.anchorFolio || rules.length)}
-										<div class="lex-footer">
-											{#if entry.anchorFolio}
-												<span class="lex-evidence" title={entry.evidence || entry.anchorFolio}>{entry.anchorFolio}{#if entry.folioCount > 1}<span class="lex-evidence-more"> +{entry.folioCount - 1} weitere</span>{/if}</span>
-											{/if}
-											{#if rules.length}
-												<div class="meta-rules">
-													{#each rules as rule ('rule-' + rule)}
-														<a class="rule-link" href="#rule-{rule}" onclick={(e) => e.stopPropagation()}>{rule}</a>
-													{/each}
-												</div>
-											{/if}
-										</div>
-									{/if}
-									{#if isDerived && (entry.anchorFolio || rules.length)}
-										<div class="lex-footer">
-											{#if entry.anchorFolio}
-												<span class="lex-evidence" title={entry.evidence || entry.anchorFolio}>{entry.anchorFolio}{#if entry.folioCount > 1}<span class="lex-evidence-more"> +{entry.folioCount - 1} weitere</span>{/if}</span>
-											{/if}
-											{#if rules.length}
-												<div class="meta-rules">
-													{#each rules as rule ('rule-' + rule)}
-														<a class="rule-link" href="#rule-{rule}" onclick={(e) => e.stopPropagation()}>{rule}</a>
-													{/each}
-												</div>
-											{/if}
-										</div>
-									{/if}
 								</div>
 							{/each}
 							{#if rows.length === 0}
@@ -470,11 +480,12 @@
 
     & .lex-content {
       min-width: 0;
-      
+
       @media screen {
         & .lex-list {
-          max-height: 480px;
+          max-height: 520px;
           overflow-y: auto;
+          padding-right: .2rem;
         }
       }
     }
@@ -710,15 +721,18 @@
     opacity: .6;
   }
 
-  /* ── Card list ──────────────────────────────────────── */
+  /* ── Card grid ──────────────────────────────────────── */
 
   .lex-list {
-    display: flex;
-    flex-direction: column;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: .55rem;
+    align-items: start;
   }
 
   .no-results {
+    grid-column: 1 / -1;
     text-align: center;
     padding: .8rem;
     font-style: italic;
@@ -727,99 +741,130 @@
     margin: 0;
   }
 
-  /* ── Card entry ─────────────────────────────────────── */
+  /* ── Card ───────────────────────────────────────────── */
 
   .lex-entry {
+    height: 100%;
     background: var(--parch);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: .7rem 1rem;
+    padding: .8rem 1rem .7rem;
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: .28rem;
     break-inside: avoid;
-    transition: border-color var(--t-fast), transform var(--t-fast);
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
 
     @media screen {
       &:hover {
         border-color: var(--parch-dk);
-        transform: translateY(-1px);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 7%, transparent);
       }
     }
   }
 
-  /* ── Card left side ─────────────────────────────────── */
+  /* ── Card head ───────────────────────────────────────── */
 
-  .lex-main {
+  .card-head {
     display: flex;
-    align-items: baseline;
-    gap: .5rem .85rem;
-    flex: 1;
-    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .4rem;
     flex-wrap: wrap;
+    row-gap: .15rem;
+  }
+
+  .card-eva-morph-heb-de {
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+
+    @container (min-width: 512px) {
+      aspect-ratio: 21 / 9;
+      justify-content: center;
+    }
   }
 
   .lex-eva {
     font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    font-size: var(--text-xl);
     font-weight: bold;
     color: var(--red);
-    background: color-mix(in srgb, var(--red) 10%, var(--parch));
-    padding: .1rem .45rem;
-    border-radius: var(--radius);
     cursor: pointer;
     white-space: nowrap;
+    line-height: 1.15;
     flex-shrink: 0;
-    border-bottom: 1px dotted transparent;
-    transition: background var(--t-fast), border-color var(--t-fast);
 
     &:hover, &:focus-visible {
-      background: color-mix(in srgb, var(--red) 18%, var(--parch));
-      border-bottom-color: var(--red);
+      text-decoration: underline dotted var(--red);
       outline: none;
     }
   }
 
-  .lex-morph {
+  .card-head-meta {
     display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .1rem;
-    font-size: var(--text-sm);
+    align-items: center;
+    gap: .28rem;
+    flex-shrink: 0;
+    padding-top: .22rem;
   }
 
-  .part-tag {
-    font-size: var(--text-sm);
+  /* ── Confidence ─────────────────────────────────────── */
+
+  .lex-conf {
     color: var(--ink-f);
+    font-size: var(--text-xs);
+    letter-spacing: .02em;
     white-space: nowrap;
-    font-family: var(--font-mono);
   }
 
-  .morph-sep {
-    color: var(--ink-f);
-    font-size: var(--text-sm);
+  .conf5 {
+    color: var(--red-dk);
   }
 
-  .lex-heb {
-    font-size: var(--text-sm);
+  /* ── Hebrew ──────────────────────────────────────────── */
+
+  .card-heb {
+    font-family: var(--font-hebrew);
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--ink-l);
     direction: rtl;
-    background: var(--parch-d);
-    padding: .05rem .35rem;
-    border-radius: var(--radius);
-    white-space: nowrap;
-    flex-shrink: 0;
+    line-height: 1.3;
+    margin-top: .05rem;
   }
 
-  .lex-details {
-    font-size: var(--text-sm);
+  /* ── Morph decomposition ─────────────────────────────── */
+
+  .card-morph {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .05rem .1rem;
+  }
+
+  .part-tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-f);
+  }
+
+  .morph-sep {
+    font-size: var(--text-xs);
+    color: var(--ink-f);
+  }
+
+  /* ── German meaning ──────────────────────────────────── */
+
+  .card-de {
+    font-family: var(--font-serif);
+    font-size: var(--text-base);
     color: var(--ink);
-    min-width: 0;
-  }
-
-  .de-text {
-    display: inline;
+    line-height: 1.45;
+    margin-top: .3rem;
+    text-align: center;
   }
 
   .badge-uncertain {
@@ -836,9 +881,17 @@
     font-family: var(--font-mono);
   }
 
+  /* ── Context badges ──────────────────────────────────── */
+
+  .card-ctx {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem;
+    margin-top: auto;
+  }
+
   .de-ctx {
     display: inline-block;
-    margin-left: .3em;
     padding: .05em .3em;
     font-size: var(--text-xs);
     font-family: var(--font-smallcaps);
@@ -847,7 +900,6 @@
     background: color-mix(in srgb, var(--parch-d) 70%, transparent);
     border: 1px solid var(--parch-dk);
     border-radius: var(--radius);
-    vertical-align: middle;
     white-space: nowrap;
   }
 
@@ -875,79 +927,70 @@
     border-color: color-mix(in srgb, var(--green) 25%, transparent);
   }
 
+  .de-ctx-layer {
+    color: var(--ink-f);
+    opacity: .85;
+  }
+
+  /* ── Notes + relations ───────────────────────────────── */
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    margin-top: .05rem;
+  }
+
   .de-note {
-    display: inline;
-    margin-left: .3em;
     font-size: var(--text-xs);
     color: var(--ink-f);
     font-style: italic;
+    line-height: 1.4;
   }
 
   .de-related {
-    margin-top: .18em;
     font-size: var(--text-xs);
     color: var(--ink-f);
     font-style: italic;
+    line-height: 1.4;
 
     & .eva {
       font-style: normal;
+      font-family: var(--font-mono);
+      color: var(--ink-l);
     }
   }
 
-  /* ── Card structure ────────────────────────────────── */
+  /* ── Card footer ─────────────────────────────────────── */
 
-  .lex-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .lex-right {
+  .card-footer {
+    padding-top: .42rem;
+    border-top: 1px dashed var(--border);
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: .3rem;
-    flex-shrink: 0;
+    gap: .28rem;
+    margin-top: auto;
   }
 
-  .meta-badges {
-    display: flex;
-    gap: .3rem;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  .meta-bottom {
+  .footer-main {
     display: flex;
     align-items: center;
-    gap: .4rem;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-
-  .lex-footer {
-    display: flex;
-    align-items: baseline;
     justify-content: space-between;
-    gap: .75rem;
-    border-top: 1px dashed var(--border);
-    padding-top: .45rem;
+    gap: .4rem;
+    flex-wrap: wrap;
+    row-gap: .2rem;
+    min-height: 1.5em;
   }
 
-  .lex-evidence {
-    flex: 1;
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    flex-wrap: wrap;
     min-width: 0;
-    font-size: var(--text-xs);
-    color: var(--ink-f);
-    font-family: var(--font-mono);
   }
 
-  .lex-evidence-more {
-    font-family: var(--font-serif);
-    font-style: italic;
-    opacity: .75;
-  }
+  /* ── Meta badges ─────────────────────────────────────── */
 
   .meta-badge {
     font-size: var(--text-2xs);
@@ -971,6 +1014,8 @@
   .meta-corpus {
     font-family: var(--font-mono);
     font-weight: 600;
+    font-size: var(--text-xs);
+    padding: .1rem .3rem;
   }
 
   .meta-corpus-A {
@@ -991,52 +1036,7 @@
     border-color: color-mix(in srgb, var(--gold) 35%, transparent);
   }
 
-  .chip-corpus { font-family: var(--font-mono); }
-
-  .chip-corpus-A.chip-active  { background: var(--blue)  !important; border-color: var(--blue)  !important; }
-  .chip-corpus-B.chip-active  { background: var(--green) !important; border-color: var(--green) !important; }
-  .chip-corpus-AB.chip-active { background: var(--gold)  !important; border-color: var(--gold)  !important; }
-
-
-  /* ── Rule links ─────────────────────────────────────── */
-
-  .meta-rules {
-    display: flex;
-    gap: .2rem;
-    flex-wrap: wrap;
-  }
-
-  .rule-link {
-    font-size: var(--text-xs);
-    font-family: var(--font-mono);
-    font-weight: bold;
-    background: var(--parch-d);
-    color: var(--ink-l);
-    text-decoration: none;
-    padding: .1rem .35rem;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    white-space: nowrap;
-    transition: background var(--t-fast), color var(--t-fast);
-
-    &:hover {
-      background: var(--parch-dk);
-      color: var(--ink);
-    }
-  }
-
-  /* ── Confidence ─────────────────────────────────────── */
-
-  .lex-conf {
-    color: var(--ink-f);
-    font-size: var(--text-sm);
-    letter-spacing: .05em;
-    white-space: nowrap;
-  }
-
-  .conf5 {
-    color: var(--red);
-  }
+  /* ── Candidate badge ─────────────────────────────────── */
 
   .cand-badge {
     display: inline-block;
@@ -1051,56 +1051,116 @@
     vertical-align: middle;
   }
 
-  /* ── Mobile ─────────────────────────────────────────── */
+  /* ── Rule links ─────────────────────────────────────── */
 
-  @container (max-width: 768px) {
-    .lex-top {
-      flex-direction: column;
-      gap: .5rem;
-    }
+  .meta-rules {
+    display: flex;
+    gap: .18rem;
+    flex-wrap: wrap;
+  }
 
-    .lex-main {
-      gap: .4rem .7rem;
-    }
+  .rule-link {
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    font-weight: bold;
+    background: var(--parch-d);
+    color: var(--ink-l);
+    text-decoration: none;
+    padding: .1rem .32rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    transition: background var(--t-fast), color var(--t-fast);
 
-    .lex-right {
-      width: 100%;
-      align-items: flex-start;
-      flex-direction: row;
-      flex-wrap: wrap;
-      border-top: 1px dashed var(--border);
-      padding-top: .5rem;
-    }
-
-    .meta-bottom {
-      justify-content: flex-start;
+    &:hover {
+      background: var(--parch-dk);
+      color: var(--ink);
     }
   }
 
-  /* ── Print ──────────────────────────────────────────── */
+  /* ── Evidence ────────────────────────────────────────── */
+
+  .evidence-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .18em;
+    font-size: var(--text-xs);
+    font-family: var(--font-serif);
+    color: var(--ink-f);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color var(--t-fast);
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  .evidence-caret {
+    font-size: .7em;
+    opacity: .65;
+    line-height: 1;
+  }
+
+  .evidence-detail {
+    display: none;
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    color: var(--ink-f);
+    line-height: 1.55;
+    word-break: break-word;
+    padding-top: .25rem;
+    border-top: 1px dotted var(--parch-dk);
+  }
+
+  .evidence-open {
+    display: block;
+  }
+
+  /* ── Corpus chip overrides ───────────────────────────── */
+
+  .chip-corpus { font-family: var(--font-mono); }
+  .chip-corpus-A.chip-active  { background: var(--blue)  !important; border-color: var(--blue)  !important; }
+  .chip-corpus-B.chip-active  { background: var(--green) !important; border-color: var(--green) !important; }
+  .chip-corpus-AB.chip-active { background: var(--gold)  !important; border-color: var(--gold)  !important; }
+
+  /* ── Print ───────────────────────────────────────────── */
 
   @media print {
     .sort-bar {
       display: none;
     }
 
+    .lex-list {
+      max-height: none !important;
+      overflow: visible !important;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .4rem;
+    }
+
     .lex-entry {
-      border: 1px solid var(--border);
-      padding: .5rem .75rem;
-      margin-bottom: .4rem;
+      break-inside: avoid;
       box-shadow: none;
-    }
-
-    .meta-badge {
       border: 1px solid var(--border);
     }
 
+    .evidence-btn {
+      display: none;
+    }
+
+    .evidence-detail {
+      display: block !important;
+      border-top: none;
+      padding-top: .15rem;
+    }
+
+    .meta-badge,
     .rule-link {
       border: 1px solid var(--border);
-    }
-
-    .lex-heb {
-      background: var(--parch-d);
     }
   }
 </style>
