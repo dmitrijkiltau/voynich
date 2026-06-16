@@ -38,10 +38,16 @@ Alle anderen Felder (z.B. `note`, `register`, `textFunc`, `relatedTo`) sind manu
 
 Der **berechnete** Konfidenzwert basiert auf Korpusbelegen und Regeln:
 
-- Anker-Token: 4★
-- R43 + ≥5 Folios: 4★
-- R43: 3★
-- Jeglicher Korpus-Treffer: 2★
+confidenceStars (automatisch, NIE manuell):
+- ≥10 Mehrheits-Folios UND nicht B-exklusiv        → 5★
+- isAnchor (Typ-I-Backtest)                        → 4★
+- Cross-Register AB + R43                          → 4★
+- R43 + ≥5 Mehrheits-Folios, nicht B-exklusiv      → 4★
+- ≥10 Mehrheits-Folios (auch B-exklusiv, Deckel)   → 4★
+- R43 (≥2 Folios)                                  → 3★
+- R40 + R41 (Gibberish-Härtung + Präfix-Nachweis)  → 3★
+- jeglicher Korpustreffer                          → 2★
+- sonst                                            → 1★
 
 ### EVA-Hilfsfunktionen
 
@@ -110,6 +116,15 @@ ICONOGRAPHIC_LAYOUT_STRUCTURE: 13 Paragraphen (P.1–P.13) + Pflanzenlabel L.1 (
 ICONOGRAPHIC_R60_STATUS: Beleg 11 (RADIX-Dunkelrot textfrei) ★★★★★.
 ```
 
+Um **bestimmte Felder** aus einem Folio-JSON zu entfernen, `ACTION: DELETE` ergänzen. `FIELDS` listet `folio` als ersten Eintrag (Schlüssel), gefolgt von den zu entfernenden Feldern; `VALUE` enthält nur die Folio-ID:
+
+```
+TARGET: FOLIO
+ACTION: DELETE
+FIELDS: folio|iconographic|registerType
+VALUE: f2r
+```
+
 Erlaubte Werte:
 - `{plant}`: Nur wenn in Transkription explizit als `{plant}` markierte Tokens vorhanden sind. Keine Annahmen über Pflanzenbezug ohne diesen Marker.
 
@@ -155,10 +170,26 @@ VALUES:
 - ...
 ```
 
+Um **bestehende** Einträge zu entfernen, `ACTION: DELETE` ergänzen. Nur `eva` wird als Schlüssel verwendet; keine weiteren Felder erforderlich:
+
+```
+TARGET: STEM_WORDS
+ACTION: DELETE
+VALUES:
+- aiin
+- chom
+---
+TARGET: ALIAS
+ACTION: DELETE
+VALUES:
+- chol
+- otalif
+```
+
 Erlaubte Werte:
 
 - `TARGET`: `STEM_WORDS` | `PREF_[CH|D|DO|E|K|L|O|OL|P|QO|S|SH|SHE|SHO|T|Y]` | `SYNTAX_[CHOK|DAIIN|DAL|DOL|KOL|OR|OT|PCHO|SAR|SHEOL|SHO|SHOL]` | `SYNTAX_MISC` | `ALIAS`
-- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `eva`). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
+- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `eva`). `DELETE` — entfernt vorhandene Einträge (Schlüssel: `eva`; keine weiteren Felder). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
 - `FIELDS`:
   -  Je nach `TARGET` vordefinierte Felder mit `?` für optionale Felder.
   -  `de` enthält nur die deutsche Bedeutung, keine morphologische Analyse oder Kontextinformationen.
@@ -193,9 +224,20 @@ VALUE: f103r P.3,17,20; f103v: 5/5 or-Paragraphen sternlos
 ...
 ```
 
+Um eine **bestehende** Regel zu entfernen, `ACTION: DELETE` ergänzen (keine `FIELDS` oder `VALUE` nötig):
+
+```
+TARGET: R9
+ACTION: DELETE
+---
+TARGET: R10
+ACTION: DELETE
+```
+
 Erlaubte Werte:
 
 - `TARGET`: `NEW` | bestehende Regel-ID (z.B. `R13`)
+- `ACTION`: `DELETE` — entfernt die Regel mit der angegebenen ID vollständig. Nur für bestehende Regel-IDs (`R\d+`) anwendbar, nicht für `NEW`.
 - `FIELDS`: je nach `TARGET`, z.B. `id`, `name/focus`, `syntax`, `evidence`, `confidenceStars`
   - **Wichtig:** Bei bestehenden Regeln (`VALUE`) nur die Felder auflisten, die sich tatsächlich ändern. Ändert sich z. B. nur `evidence`, steht in `FIELDS` ausschließlich `evidence` — kein `confidenceStars`, kein `syntax`. `confidenceStars` ist ein berechnetes Feld (siehe oben) und wird fast nie manuell gesetzt.
 - `VALUES`: (nur `NEW`) Liste der Einträge mit durch `|` getrennten Feldwerten.
@@ -227,6 +269,16 @@ FIELDS: pred|result|context
 VALUES:
 - shoiin|✓ f10v P4 + P6 + f7r P.7|Dreifachbeleg
 - ...
+```
+
+Um **bestehende** Einträge zu entfernen, `ACTION: DELETE` ergänzen. Nur `pred` als Schlüssel; keine weiteren Felder erforderlich:
+
+```
+TARGET: BACKTEST
+ACTION: DELETE
+VALUES:
+- shoiin
+- daiin
 ```
 
 Um **automatisierte Constraints** zu einem bestehenden Eintrag hinzuzufügen, `CHECKS:` verwenden:
@@ -263,6 +315,6 @@ Erlaubte Werte:
 - `heb`: Hebräische Entsprechung.
 - `result`: Ergebnisstring (beginnt typischerweise mit `✓` oder `✗`).
 - `context`: Kurze Kontextbeschreibung (Folio, Position, semantischer Bezug).
-- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `pred`). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
+- `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `pred`). `DELETE` — entfernt vorhandene Einträge (Schlüssel: `pred`; keine weiteren Felder). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
 
 **Hinweis:** `STATS` in `backtest-data.js` wird **nicht** automatisch aktualisiert und muss nach dem Import manuell angepasst werden.

@@ -4,7 +4,7 @@
 export const STEM_WORDS = [
   { eva: "aiin",    heb: "עַיִן",       de: "Auge / Quelle",                                        layer: "Mischna-Hebräisch",                     rulesApplied: ["R42"] },
   { eva: "al",      heb: "עַל",        de: "auf / über / betreffend",                              layer: "",                                      relatedTo: { type: "Variante", eva: "ol" },         note: "Basispräposition", rulesApplied: ["R40"] },
-  { eva: "alef",    heb: "אָלֶף",       de: "Aleph",                                                layer: "",                                      register: "ikonographisch",                         rulesApplied: [] },
+  { eva: "alef",    heb: "אָלֶף",       de: "Aleph",                                                layer: "",                                      register: "ikonographisch",                         note: "Hapax", rulesApplied: [] },
   { eva: "ar",      heb: "אוֹר",       de: "Licht (Kurzform)",                                     layer: "Mischna-Hebräisch",                     textFunc: "Zeilenabschluss häufig", note: "R40 (a)+(c) erfüllt; 73 Folios; Schwesterform or", relatedTo: { type: "Kurzform", eva: "or" }, rulesApplied: ["R40"] },
   { eva: "chaiin",  heb: "חַיִּין",      de: "Leben",                                                layer: "Biblisches Hebräisch",                  rulesApplied: ["R18"] },
   { eva: "chalal",  heb: "חָלָל",       de: "Sterbender",                                           layer: "",                                      rulesApplied: [] },
@@ -137,7 +137,7 @@ export const PREF_K = [
   { eva: "cheeol",    morph: "k- + e- + ol",            heb: "כְּאֵעַל",        de: "wie kein Joch / wie Ende des Joches",                        rulesApplied: [] },
   { eva: "cheesees",  morph: "k- + e- + s- + e- + sh",  heb: "כְּאֵשׂאֵשׁ",       de: "Dreifach-Licht-Zeichen",                                     rulesApplied: [] },
   { eva: "cheeykam",  morph: "cheey + k- + am",         heb: "חֵיי+כְּ+עַם",    de: "wie das Leben des Volkes",                                   rulesApplied: [] },
-  { eva: "chekhol",   morph: "k- + k- + chol",          heb: "כְּכָּחֹל",        de: "wie das Augenpigment",                                       rulesApplied: [] },
+  { eva: "chekhol",   morph: "k- + k- + chol",          heb: "כְּכָּחֹל",        de: "wie das Augenpigment",                                       note: "Hapax", rulesApplied: [] },
   { eva: "cheor",     morph: "k- + or",                 heb: "כְּאוֹר",        de: "wie Licht",                                                  textFunc: "Heilungszeichen",                       rulesApplied: [] },
   { eva: "chkeey",    morph: "k- + k- + chey",          heb: "כְּכְּאֵיִ",        de: "wie wie Lebendigkeit",                                       rulesApplied: [] },
   { eva: "chochy",    morph: "k- + ochy",               heb: "כְּ[אוֹחִי]",     de: "wie mein Zeichen (?)", uncertain: true, rulesApplied: [] },
@@ -207,7 +207,7 @@ export const PREF_L = [
   { eva: "lchedy",  morph: "l- + k- + dy",        heb: "לְכְּדֵי",      de: "um zu / bis zur Grenze",         rulesApplied: [] },
   { eva: "lor",     morph: "l- + or",             heb: "לְאוֹר",      de: "zum Licht / zur Heilung",        rulesApplied: [] },
   { eva: "lshaiir", morph: "l- + s- + aiin + ir", heb: "לְשׂעַיִןאִיר",  de: "für Augenlicht-Glanz",           rulesApplied: [] },
-  { eva: "lshol",   morph: "l- + shol",           heb: "לְשׁוֹל",      de: "zum Tod / zu Scheol",            rulesApplied: [] },
+  { eva: "lshol",   morph: "l- + shol",           heb: "לְשׁוֹל",      de: "zum Tod / zu Scheol",            note: "Hapax", rulesApplied: [] },
   { eva: "lshy",    morph: "l- + shy",            heb: "לְ+שֵׁי",      de: "für die Gabe / für sein Wesen",  rulesApplied: [] },
 ];
 
@@ -361,7 +361,6 @@ export const PREF_SHO = [
 
 export const PREF_T = [
   { eva: "taiin",     morph: "t- + aiin",           heb: "תְּ + עַיִן", de: "sie wird schauen / zur Quelle hin",                    rulesApplied: ["R42"] },
-  { eva: "taiir",     morph: "t- + ir",             heb: "תָּאִיר",    de: "es wird leuchten / heilen",                            rulesApplied: [] },
   { eva: "tcheey", morph: "t- + cheey", heb: "תְּחֵיי", de: "und das Leben", textFunc: "Kolophon", relatedTo: { type: "Vollform", eva: "cheey" }, uncertain: false, rulesApplied: [] },
   { eva: "tchey",     morph: "t- + chey",           heb: "תְּחִי",     de: "möge es/sie leben!",                                   rulesApplied: ["R4"] },
   { eva: "tchody", morph: "t- + chody", heb: "תְּכֹּדִי", de: "und wie von ihm", textFunc: "Eröffnungsterm", note: "FLOS-Textblock", relatedTo: { type: "Vollform", eva: "chody" }, uncertain: false, rulesApplied: [] },
@@ -424,17 +423,16 @@ export const PREF_Y = [
   { eva: "ytchar",    morph: "y- + t- + char",          heb: "יְתְּחַר",        de: "er/sie wird Fieber zeigen",                      rulesApplied: [] },
   { eva: "ytcheear",  morph: "y- + t- + k- + e + ar",   heb: "יְ+תְּ+כְּ+אֵ+אָר",  de: "er wird sein wie Heilung durch Licht",           rulesApplied: ["R28"] },
   { eva: "ytchey",    morph: "y- + tchey",              heb: "יְ + ?",       de: "er wird [tchey] / [unbekannt]",                  uncertain: true, rulesApplied: [] },
-  { eva: "ytchm",     morph: "y- + t- + cham",          heb: "יְתְּחֵם",        de: "er/sie wird Wärme bringen",                      rulesApplied: [] },
+  { eva: "ytchm",     morph: "y- + t- + cham",          heb: "יְתְּחֵם",        de: "er/sie wird Wärme bringen",                      note: "Hapax", rulesApplied: [] },
   { eva: "ytchody",   morph: "y- + t- + k- + dy",       heb: "יְתְּכֹּדִּי",       de: "er wird urteilen",                               rulesApplied: [] },
   { eva: "ytchol",    morph: "y- + t- + kol",           heb: "יְתכֹּל",        de: "er wird alles vollenden",                        rulesApplied: [] },
   { eva: "ytchor",    morph: "y- + t- + chor",          heb: "יְתְּחֹר",        de: "er/sie wird die Pupille heilen",                 rulesApplied: [] },
   { eva: "ytchy",     morph: "y- + t- + chy",           heb: "יְתְּכְּהִי",       de: "er/sie wird Blässe zeigen",                      rulesApplied: [] },
   { eva: "yteam",     morph: "y- + t- + eam",           heb: "יְ+תְּ+אָם",      de: "er wird das Volk behandeln",                     rulesApplied: ["R28"] },
-  { eva: "yteechy",   morph: "y- + chy",                heb: "יִחְיֶה",        de: "er wird gesund",                                 rulesApplied: [] },
   { eva: "yteey",     morph: "y- + t- + ee",            heb: "יְתֵּאֵי",        de: "er wird [es] bringen / heilen",                  rulesApplied: [] },
   { eva: "yteol",     morph: "y- + t- + ol",            heb: "יְתאֵעֹל",       de: "er wird handeln / vollbringen",                  rulesApplied: [] },
   { eva: "ytol",      morph: "y- + tolol",              heb: "יְתֹּלֹל",        de: "er wird geschwächt",                             rulesApplied: [] },
-  { eva: "ytom",      morph: "y- + tom",                heb: "יְתָּם",         de: "er wird vollständig / komplett",                 rulesApplied: [] },
+  { eva: "ytom",      morph: "y- + tom",                heb: "יְתָּם",         de: "er wird vollständig / komplett",                 note: "Hapax", rulesApplied: [] },
   { eva: "ytor",      morph: "y- + t- + or",            heb: "יְתֹּאוֹר",       de: "er/sie wird zum Licht werden / erleuchten",      rulesApplied: [] },
   { eva: "ytsho",     morph: "y- + t- + sho",           heb: "יְתְּשׁ",         de: "er wird Scheol zeigen",                          note: "R28-Typ",    rulesApplied: [] },
   { eva: "yty",       morph: "y- + t- + y",             heb: "יְ+תְּ+יְ",       de: "er heilt es",                                    uncertain: true, rulesApplied: [] },
@@ -464,7 +462,6 @@ export const SYNTAX_DAL = [
   { eva: "dalor",     morph: "dal + or",        heb: "דַּלאוֹר",   de: "schwaches Augenlicht",         rulesApplied: [] },
   { eva: "dalory",    morph: "dal + or + -y",   heb: "דַּלאוֹריְ",  de: "Schwäche zum Licht",           rulesApplied: [] },
   { eva: "daly",      morph: "dal + -y",        heb: "דַּלִּי",     de: "seine/meine Schwäche",         rulesApplied: [] },
-  { eva: "daly·dal",  morph: "dal + -y · dal",  heb: "דַּלִּידַּל",   de: "seine Schwäche",               rulesApplied: [] },
 ];
 
 export const SYNTAX_DOL = [
@@ -472,19 +469,17 @@ export const SYNTAX_DOL = [
   { eva: "dolar",     morph: "dol + l- + or", heb: "דָּוֶהלְאוֹר", de: "Krankheit zur Heilung",    rulesApplied: [] },
   { eva: "doldaiin",  morph: "dol + daiin",   heb: "דּוֹלדִּין",  de: "Krankheits-Urteil",        rulesApplied: [] },
   { eva: "doldy",     morph: "dol + -dy",     heb: "דּוֹלדִּי",   de: "von der Krankheit davon",  rulesApplied: [] },
-  { eva: "dol·shol",  morph: "dol + shol",    heb: "דָּוֶהשׁוֹל",  de: "Schmerz-Scheol",           textFunc: "Warnsignal", rulesApplied: [] },
 ];
 
 export const SYNTAX_KOL = [
   { eva: "cholar",    morph: "kol + -lo + or",    heb: "כֹּלוֹר",    de: "alles sein Licht",                     rulesApplied: [] },
-  { eva: "chol·chol", morph: "kol + kol",         heb: "כֹּלכֹּל",    de: "alles-alles",                          rulesApplied: [] },
   { eva: "chololy",   morph: "kol + ol + -y",     heb: "כֹּלעַליְ",   de: "alles über ihm / vollständig darüber", rulesApplied: [] },
   { eva: "chotshol",  morph: "kol + t- + sheol",  heb: "כֹּתּשְׁאוֹל",  de: "alles-du-wirst-Scheol",                uncertain: true, rulesApplied: [] },
 ];
 
 export const SYNTAX_OR = [
   { eva: "oraiin",    morph: "or + aiin",       heb: "אוֹרעַיִן",    de: "Licht des Auges / Augenheilung",                   rulesApplied: [] },
-  { eva: "oraiino",   morph: "or + aiin + -o",  heb: "אוֹרעַיִןוֹ",   de: "Licht seines Auges",                               rulesApplied: [] },
+  { eva: "oraiino",   morph: "or + aiin + -o",  heb: "אוֹרעַיִןוֹ",   de: "Licht seines Auges",                               note: "Hapax", rulesApplied: [] },
   { eva: "orair",     morph: "or + aiin + ar",  heb: "אוֹרעַיִןאַר",  de: "Licht-Auge-Licht",                                 textFunc: "Ringstruktur", rulesApplied: [] },
   { eva: "orchaiin",  morph: "or + k- + aiin",  heb: "אֹרכְּעַיִין",   de: "Licht-wie-Auge",                                   rulesApplied: [] },
   { eva: "oro",       morph: "or + -o",         heb: "אֹראֹ",       de: "Licht-Palindrom / maximale Heilungs-Affirmation",  rulesApplied: [] },
@@ -531,7 +526,7 @@ export const SYNTAX_SAR = [
 ];
 
 export const SYNTAX_SHEOL = [
-  { eva: "sheeolody", morph: "sheol + o- + -dy",  heb: "שְׁאוֹלעֹדִּי", de: "von jenem Scheol",                                 rulesApplied: [] },
+  { eva: "sheeolody", morph: "sheol + o- + -dy",  heb: "שְׁאוֹלעֹדִּי", de: "von jenem Scheol",                      note: "Hapax", rulesApplied: [] },
   { eva: "sheodaiin", morph: "sheol + daiin",     heb: "שְׁאוֹדִּין",  de: "Todesurteil",                           rulesApplied: [] },
   { eva: "sheoldam",  morph: "sheol + dam",       heb: "שְׁאוֹלדָּם",  de: "tödlicher Blutverlust",                            rulesApplied: [] },
   { eva: "sheoltey",  morph: "sheol + ta + -y",   heb: "שְׁאוֹלטַיְ",  de: "Scheol des Tau-Zeichens",                          rulesApplied: [] },
@@ -543,7 +538,7 @@ export const SYNTAX_SHO = [
   { eva: "shockho",   morph: "sho + k- + ho",         heb: "שׁוֹ+כְּ+הוֹ",   de: "Scheol wie er / wie das Scheol davon",                   rulesApplied: [] },
   { eva: "shocthy",   morph: "sho + k- + t- + -y",    heb: "שׁוֹכְּתיְ",     de: "vollständiges Scheol",                                   rulesApplied: [] },
   { eva: "shoiin",    morph: "sho + aiin",            heb: "שׁוֹעַיִן",     de: "Scheol des Auges",                                       rulesApplied: [] },
-  { eva: "shoin",     morph: "sho + aiin",            heb: "שׁוֹיִן",      de: "Scheol des Auges",                                       rulesApplied: [] },
+  { eva: "shoin",     morph: "sho + aiin",            heb: "שׁוֹיִן",      de: "Scheol des Auges",                                       note: "Hapax", rulesApplied: [] },
   { eva: "shokal",    morph: "sho + kol",             heb: "שׁוֹכָּל",      de: "Scheol von allem",                                       rulesApplied: [] },
   { eva: "shokchy",   morph: "sho + k- + ky",         heb: "שׁוֹכְּכֵּי",     de: "Scheol-Blässe / Blässe des Todes",                       rulesApplied: [] },
   { eva: "sholo",     morph: "sho + -lo",             heb: "שְׁאוֹלוֹ",     de: "Scheol für ihn",                                         rulesApplied: [] },
@@ -565,19 +560,18 @@ export const SYNTAX_MISC = [
   { eva: "chain",       morph: "cha + aiin",            heb: "חַעַיִן",      de: "lebendiges Auge / Auge des Lebens",                         rulesApplied: [] },
   { eva: "chal",        morph: "chal",                  heb: "חָל",        de: "gilt für / betrifft",                                       rulesApplied: [] },
   { eva: "chary",       morph: "char + -y",             heb: "חַרִי",       de: "sein Fieber",                                               rulesApplied: [] },
-  { eva: "chodl",       morph: "chodl (Part. von חדל)", heb: "חֹדֵל",       de: "der Aufhörende / der Sterbende",           rulesApplied: [] },
+  { eva: "chodl",       morph: "chodl (Part. von חדל)", heb: "חֹדֵל",       de: "der Aufhörende / der Sterbende",                           rulesApplied: [] },
   { eva: "dain",        morph: "dain (Part. QAL דין)",  heb: "דָּן",        de: "Richter", relatedTo: { type: "Alternativlesung", eva: "aiin" }, rulesApplied: [] },
   { eva: "damo",        morph: "dam + -o",              heb: "דָּמוֹ",       de: "sein Blut",                                                 rulesApplied: [] },
-  { eva: "dan",         morph: "dan",                   heb: "דָּן",        de: "er hat geurteilt / Richter",                  rulesApplied: [] },
+  { eva: "dan",         morph: "dan",                   heb: "דָּן",        de: "er hat geurteilt / Richter",                                 rulesApplied: [] },
   { eva: "darchor",     morph: "dar + chor",            heb: "דַּרְכּוֹר",     de: "sein Krankheitsverlauf",                                    rulesApplied: [] },
   { eva: "dary",        morph: "dar + -y",              heb: "דַּרִי",       de: "mein Leuchtendes / mein Licht",                             rulesApplied: [] },
-  { eva: "dydyd",       morph: "dy + dy + dy",          heb: "דִּידִּידִּי",    de: "dreifacher Relativpartikel", note: "Emphase",         rulesApplied: ["R25"] },
-  { eva: "keeees",      morph: "keeees",                heb: "???",       de: "Hapax", note: "Hapax", uncertain: true,                 rulesApplied: [] },
+  { eva: "dydyd",       morph: "dy + dy + dy",          heb: "דִּידִּידִּי",    de: "dreifacher Relativpartikel", note: "Emphase",                rulesApplied: ["R25"] },
+  { eva: "keeees",      morph: "keeees",                heb: "???",       de: "Hapax", note: "Hapax", uncertain: true,                      rulesApplied: [] },
   { eva: "keey",        morph: "keey",                  heb: "כֵּי",        de: "denn / weil",                                               rulesApplied: ["R15", "R40"] },
   { eva: "pysaiinor",   morph: "pi + s- + aiin + or",   heb: "פִּישׂעַיִןאוֹר", de: "Mund gleich dem Auge des Lichts",                           rulesApplied: [] },
-  { eva: "sam.chorly",  morph: "sham + kor + li",       heb: "שָׁםכֹּרלִי",    de: "so heile meine Pupille",                                    rulesApplied: [] },
   { eva: "shodaiin",    morph: "shod + daiin",          heb: "שׁוֹדִּין",     de: "Todesurteil",                                               rulesApplied: ["R30"] },
-  { eva: "shodain",     morph: "shod + d- + aiin",      heb: "שׁוֹדדַּעַיִן",   de: "Zerstörung des Auges", textFunc: "Diagnose",  rulesApplied: ["R40"] },
+  { eva: "shodain",     morph: "shod + d- + aiin",      heb: "שׁוֹדדַּעַיִן",   de: "Zerstörung des Auges", textFunc: "Diagnose",               rulesApplied: ["R40"] },
   { eva: "shorodo",     morph: "shor + odo",            heb: "שׁוֹרעוֹדוֹ",   de: "das Zeichen besteht fort",                                  rulesApplied: [] },
   { eva: "shydal",      morph: "shy + dal",             heb: "שֵׁידַּל",      de: "die Gabe der Schwäche",                                     rulesApplied: [] },
   { eva: "torshor",     morph: "tor + shor",            heb: "תֹּרשׁוֹר",     de: "Jahreszeit-Zeichen / saisonaler Eintrag",                   rulesApplied: [] },
