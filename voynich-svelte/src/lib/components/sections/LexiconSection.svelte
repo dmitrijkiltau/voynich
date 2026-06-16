@@ -229,12 +229,6 @@
 	for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
 		(ALIAS_REVERSE[canonical] ??= []).push(alias);
 	}
-
-	let expandedEvidence = new SvelteSet(/** @type {string[]} */ ([]));
-	/** @param {string} eva */
-	function toggleEvidence(eva) {
-		expandedEvidence.has(eva) ? expandedEvidence.delete(eva) : expandedEvidence.add(eva);
-	}
 </script>
 
 <section class="section" id="lexicon">
@@ -432,18 +426,11 @@
 													</div>
 												{/if}
 											</div>
-											{#if entry.folioCount > 0}
-												<button
-													type="button"
-													class="evidence-btn hidden-print"
-													onclick={() => toggleEvidence(entry.eva)}
-												>{entry.folioCount}× <span class="evidence-caret" aria-hidden="true">{expandedEvidence.has(entry.eva) ? '▲' : '▼'}</span></button>
-											{/if}
 										</div>
 
 										{#if entry.folioCount > 0 || entry.anchorFolio}
-											<div class="evidence-detail" class:evidence-open={expandedEvidence.has(entry.eva)}>
-												{entry.evidence || entry.anchorFolio || ''}
+											<div class="evidence-detail">
+												<span class="lex-evidence" title={entry.evidence || entry.anchorFolio}>{entry.anchorFolio}{#if entry.folioCount > 1}<span class="lex-evidence-more">&nbsp;+{entry.folioCount - 1} weitere</span>{/if}</span>
 											</div>
 										{/if}
 									</div>
@@ -860,11 +847,11 @@
   /* ── Card footer ─────────────────────────────────────── */
 
   .card-footer {
-    padding-top: .42rem;
+    padding-top: .5rem;
     border-top: 1px dashed var(--border);
     display: flex;
     flex-direction: column;
-    gap: .28rem;
+    gap: .3rem;
     margin-top: auto;
   }
 
@@ -918,45 +905,13 @@
 
   /* ── Evidence ────────────────────────────────────────── */
 
-  .evidence-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .18em;
-    font-size: var(--text-xs);
-    font-family: var(--font-serif);
-    color: var(--ink-f);
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: color var(--t-fast);
-
-    &:hover {
-      color: var(--ink);
-    }
-  }
-
-  .evidence-caret {
-    font-size: .7em;
-    opacity: .65;
-    line-height: 1;
-  }
-
   .evidence-detail {
-    display: none;
     font-size: var(--text-xs);
     font-family: var(--font-mono);
     color: var(--ink-f);
     line-height: 1.55;
     word-break: break-word;
-    padding-top: .25rem;
-    border-top: 1px dotted var(--parch-dk);
-  }
-
-  .evidence-open {
-    display: block;
+    padding-top: .3rem;
   }
 
   /* ── Print ───────────────────────────────────────────── */
@@ -967,20 +922,17 @@
     }
 
     .lex-list {
+      width: 100%;
       max-height: none !important;
       overflow: visible !important;
       grid-template-columns: repeat(3, 1fr);
       gap: .4rem;
-    }
 
-    .lex-entry {
-      break-inside: avoid;
-      box-shadow: none;
-      border: 1px solid var(--border);
-    }
-
-    .evidence-btn {
-      display: none;
+      & .lex-entry {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid var(--border);
+      }
     }
 
     .evidence-detail {
