@@ -363,11 +363,11 @@
 
 									<!-- ── Head: EVA + confidence + corpus ───────── -->
 									<div class="card-head">
+                    {#if entry.corpusType}<span class="meta-badge meta-corpus meta-corpus-{entry.corpusType}">{entry.corpusType}</span>{/if}
 										<div class="card-head-meta">
-											{#if entry.corpusType}<span class="meta-badge meta-corpus meta-corpus-{entry.corpusType}">{entry.corpusType}</span>{/if}
 											{#if entry.candidate}<span class="cand-badge">{C.candidateBadge}</span>{/if}
+                      <span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{getLexiconConfidence(entry.confidenceStars)}</span>
 										</div>
-                    <span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{getLexiconConfidence(entry.confidenceStars)}</span>
 									</div>
 
                   <div class="card-eva-morph-heb-de">
@@ -767,7 +767,7 @@
 
   .card-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: .4rem;
     flex-wrap: wrap;
@@ -993,10 +993,15 @@
   /* ── Meta badges ─────────────────────────────────────── */
 
   .meta-badge {
+    min-width: 32px;
+    min-height: 24px;
+    display: grid;
+    place-content: center;
     font-size: var(--text-2xs);
     font-family: var(--font-smallcaps);
     letter-spacing: .04em;
-    padding: .15rem .45rem;
+    line-height: 1;
+    padding: .35rem .45rem .25rem .45rem;
     border-radius: var(--radius);
     background: var(--parch-d);
     color: var(--ink-l);
@@ -1015,7 +1020,6 @@
     font-family: var(--font-mono);
     font-weight: 600;
     font-size: var(--text-xs);
-    padding: .1rem .3rem;
   }
 
   .meta-corpus-A {
@@ -1060,13 +1064,16 @@
   }
 
   .rule-link {
+    min-width: 28px;
+    padding: .2rem .3rem 0;
+    display: grid;
+    place-content: center;
     font-size: var(--text-xs);
     font-family: var(--font-mono);
     font-weight: bold;
     background: var(--parch-d);
     color: var(--ink-l);
     text-decoration: none;
-    padding: .1rem .32rem;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     white-space: nowrap;
