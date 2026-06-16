@@ -199,16 +199,6 @@ table.dt {
 
 /* ── INLINE TYPOGRAPHY ───────────────────────────────── */
 
-.eva {
-  font-family: var(--font-mono);
-  color: var(--ink-eva);
-  font-size: .84rem;
-  background: rgba(0, 0, 0, .04);
-  padding: .05rem .25rem;
-  border-radius: var(--radius);
-  word-break: break-word;
-}
-
 .heb-sm {
   font-family: var(--font-hebrew);
   font-size: .95rem;

@@ -4,6 +4,9 @@
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/grammar-data.js';
 	import { CONTENT } from '$lib/content.js';
 	import { SvelteSet } from 'svelte/reactivity';
+	import Chip from '$lib/components/Chip.svelte';
+	import Eva from '$lib/components/Eva.svelte';
+	import ChipsSection from '$lib/components/ChipsSection.svelte';
 
 	let { onInsert, filter = $bindable('') } = $props();
 
@@ -255,27 +258,21 @@
 					{/if}
 				</div>
 
-				<div class="chips-section">
-					<span class="lbl-2xs">{C.filter.prefix}</span>
-					<div class="chips-row">
-						{#each GRAMMAR_PREFIXES as pfx ('pfx-' + pfx.eva)}
-							<button type="button" class="chip" class:chip-active={filter === pfx.eva} title={pfx.fn}
-								disabled={!available.prefixes[pfx.eva] && filter !== pfx.eva}
-								onclick={() => toggleChip(pfx.eva)}>{pfx.eva}</button>
-						{/each}
-					</div>
-				</div>
+				<ChipsSection label={C.filter.prefix}>
+					{#each GRAMMAR_PREFIXES as pfx ('pfx-' + pfx.eva)}
+						<Chip mono active={filter === pfx.eva} title={pfx.fn}
+							disabled={!available.prefixes[pfx.eva] && filter !== pfx.eva}
+							onclick={() => toggleChip(pfx.eva)}>{pfx.eva}</Chip>
+					{/each}
+				</ChipsSection>
 
-				<div class="chips-section">
-					<span class="lbl-2xs">{C.filter.suffix}</span>
-					<div class="chips-row">
-						{#each GRAMMAR_SUFFIXES as sfx ('sfx-' + sfx.eva)}
-							<button type="button" class="chip" class:chip-active={filterSfxChip === sfx.eva} title={sfx.fn}
-								disabled={!available.suffixes[sfx.eva] && filterSfxChip !== sfx.eva}
-								onclick={() => toggleSfxChip(sfx.eva)}>{sfx.eva}</button>
-						{/each}
-					</div>
-				</div>
+				<ChipsSection label={C.filter.suffix}>
+					{#each GRAMMAR_SUFFIXES as sfx ('sfx-' + sfx.eva)}
+						<Chip mono active={filterSfxChip === sfx.eva} title={sfx.fn}
+							disabled={!available.suffixes[sfx.eva] && filterSfxChip !== sfx.eva}
+							onclick={() => toggleSfxChip(sfx.eva)}>{sfx.eva}</Chip>
+					{/each}
+				</ChipsSection>
 
 				<div class="filter-field">
 					<label class="lbl-2xs" for="lex-layer">{C.filter.layer}</label>
@@ -287,40 +284,34 @@
 					</select>
 				</div>
 
-				<div class="chips-section">
-					<span class="lbl-2xs">{C.filter.rules}</span>
-					<div class="chips-row">
-						{#each ALL_RULES as rule (rule)}
-							<button type="button" class="chip" class:chip-active={filterRulesSet.has(rule)}
-								disabled={!available.rules[rule] && !filterRulesSet.has(rule)}
-								onclick={() => toggleRule(rule)}>{rule}</button>
-						{/each}
-					</div>
-				</div>
+				<ChipsSection label={C.filter.rules}>
+					{#each ALL_RULES as rule (rule)}
+						<Chip mono active={filterRulesSet.has(rule)}
+							disabled={!available.rules[rule] && !filterRulesSet.has(rule)}
+							onclick={() => toggleRule(rule)}>{rule}</Chip>
+					{/each}
+				</ChipsSection>
 
-				<div class="chips-section">
-					<span class="lbl-2xs">{C.filter.starsMin}</span>
-					<div class="chips-row">
-						{#each [1, 2, 3, 4, 5] as s (s)}
-							<button type="button" class="chip" class:chip-active={filterStarsSet.has(s)}
-								disabled={!available.stars[s] && !filterStarsSet.has(s)}
-								onclick={() => toggleStars(s)}>{'★'.repeat(s)}</button>
-						{/each}
-					</div>
-				</div>
+				<ChipsSection label={C.filter.starsMin}>
+					{#each [1, 2, 3, 4, 5] as s (s)}
+						<Chip mono active={filterStarsSet.has(s)}
+							disabled={!available.stars[s] && !filterStarsSet.has(s)}
+							onclick={() => toggleStars(s)}>{'★'.repeat(s)}</Chip>
+					{/each}
+				</ChipsSection>
 
-				<div class="chips-section">
-					<span class="lbl-2xs">{C.filter.corpus}</span>
-					<div class="chips-row">
-						{#each /** @type {('A' | 'B' | 'AB')[]} */ (['A', 'B', 'AB']) as ct (ct)}
-							<button type="button" class="chip chip-corpus chip-corpus-{ct}" class:chip-active={filterCorpus === ct}
-								onclick={() => {
-                  // @ts-ignore
-                  filterCorpus = filterCorpus === ct ? '' : ct;
-                }}>{ct}</button>
-						{/each}
-					</div>
-				</div>
+				<ChipsSection label={C.filter.corpus}>
+					{#each /** @type {('A' | 'B' | 'AB')[]} */ (['A', 'B', 'AB']) as ct (ct)}
+						<Chip
+							variant={ct === 'A' ? 'blue' : ct === 'B' ? 'green' : 'gold'}
+							mono
+							active={filterCorpus === ct}
+							onclick={() => {
+								// @ts-ignore
+								filterCorpus = filterCorpus === ct ? '' : ct;
+							}}>{ct}</Chip>
+					{/each}
+				</ChipsSection>
 			</div>
 		</aside>
 
@@ -363,10 +354,13 @@
 
 									<!-- ── Head: EVA + confidence + corpus ───────── -->
 									<div class="card-head">
-                    {#if entry.corpusType}<span class="meta-badge meta-corpus meta-corpus-{entry.corpusType}">{entry.corpusType}</span>{/if}
+										{#if entry.corpusType}<Chip
+											variant={entry.corpusType === 'A' ? 'blue' : entry.corpusType === 'B' ? 'green' : 'gold'}
+											mono
+										>{entry.corpusType}</Chip>{/if}
 										<div class="card-head-meta">
-											{#if entry.candidate}<span class="cand-badge">{C.candidateBadge}</span>{/if}
-                      <span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{getLexiconConfidence(entry.confidenceStars)}</span>
+											{#if entry.candidate}<Chip>{C.candidateBadge}</Chip>{/if}
+											<span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{getLexiconConfidence(entry.confidenceStars)}</span>
 										</div>
 									</div>
 
@@ -384,7 +378,7 @@
                     {#if morphParts.length}
                       <div class="card-morph">
                         {#each morphParts as part, pi ('morph-' + part + '-' + pi)}
-                          <span class="eva part-tag">{part}</span>{#if pi < morphParts.length - 1}<span class="morph-sep"> + </span>{/if}
+                          <Eva>{part}</Eva>{#if pi < morphParts.length - 1}<span class="morph-sep"> + </span>{/if}
                         {/each}
                       </div>
                     {/if}
@@ -403,10 +397,10 @@
 									<!-- ── Context badges ────────────────────────── -->
 									{#if entry.register || entry.textFunc || entry.corpusNote || (!isDerived && entry.layer)}
 										<div class="card-ctx">
-											{#if entry.register}<span class="de-ctx de-ctx-register">{entry.register}</span>{/if}
-											{#if entry.textFunc}<span class="de-ctx de-ctx-func">{entry.textFunc}</span>{/if}
-											{#if entry.corpusNote}<span class="de-ctx de-ctx-corpus de-ctx-corpus-{entry.corpusNote === 'A-dominant' ? 'a' : 'b'}">{entry.corpusNote}</span>{/if}
-											{#if !isDerived && entry.layer}<span class="de-ctx de-ctx-layer">{entry.layer}</span>{/if}
+											{#if entry.register}<Chip variant="red">{entry.register}</Chip>{/if}
+											{#if entry.textFunc}<Chip>{entry.textFunc}</Chip>{/if}
+											{#if entry.corpusNote}<Chip variant={entry.corpusNote === 'A-dominant' ? 'blue' : 'green'}>{entry.corpusNote}</Chip>{/if}
+											{#if !isDerived && entry.layer}<Chip>{entry.layer}</Chip>{/if}
 										</div>
 									{/if}
 
@@ -415,10 +409,10 @@
 										<div class="card-meta">
 											{#if entry.note}<div class="de-note">{entry.note}</div>{/if}
 											{#if entry.relatedTo}
-												<div class="de-related">→ {entry.relatedTo.type}: <span class="eva">{entry.relatedTo.eva}</span></div>
+												<div class="de-related">→ {entry.relatedTo.type}: <Eva>{entry.relatedTo.eva}</Eva></div>
 											{/if}
 											{#if ALIAS_REVERSE[entry.eva]?.length}
-												<div class="de-related">→ {C.aliases}: {#each ALIAS_REVERSE[entry.eva] as alias, ai ('alias-' + alias + '-' + ai)}<span class="eva">{alias}</span>{#if ai < ALIAS_REVERSE[entry.eva].length - 1}<span class="morph-sep">, </span>{/if}{/each}</div>
+												<div class="de-related">→ {C.aliases}: {#each ALIAS_REVERSE[entry.eva] as alias, ai ('alias-' + alias + '-' + ai)}<Eva>{alias}</Eva>{#if ai < ALIAS_REVERSE[entry.eva].length - 1}<span class="morph-sep">, </span>{/if}{/each}</div>
 											{/if}
 										</div>
 									{/if}
@@ -428,7 +422,7 @@
 										<div class="footer-main">
 											<div class="footer-left">
 												{#if !isDerived && entry.isAnchor}
-													<span class="meta-badge meta-anchor">{C.columns.isAnchor} I</span>
+													<Chip variant="red">{C.columns.isAnchor} I</Chip>
 												{/if}
 												{#if rules.length}
 													<div class="meta-rules">
@@ -601,56 +595,6 @@
     }
   }
 
-  /* ── Chips ──────────────────────────────────────────── */
-
-  .chips-section {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem;
-  }
-
-  .chips-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .2rem .22rem;
-  }
-
-  .chip {
-    padding: .13rem .42rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, .5);
-    color: var(--ink-l);
-    cursor: pointer;
-    transition: all var(--t-fast);
-    white-space: nowrap;
-
-    &:hover {
-      background: rgba(255, 255, 255, .9);
-      border-color: var(--border);
-      color: var(--ink);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--red);
-      outline-offset: 1px;
-    }
-  }
-
-  .chip-active {
-    background: var(--red) !important;
-    border-color: var(--red) !important;
-    color: white !important;
-  }
-
-  .chip:disabled {
-    opacity: .3;
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
   /* ── Group header ───────────────────────────────────── */
 
   .lexicon-group {
@@ -779,7 +723,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: .15rem;
+    gap: .3rem;
 
     @container (min-width: 512px) {
       aspect-ratio: 21 / 9;
@@ -845,12 +789,6 @@
     gap: .05rem .1rem;
   }
 
-  .part-tag {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--ink-f);
-  }
-
   .morph-sep {
     font-size: var(--text-xs);
     color: var(--ink-f);
@@ -890,48 +828,6 @@
     margin-top: auto;
   }
 
-  .de-ctx {
-    display: inline-block;
-    padding: .05em .3em;
-    font-size: var(--text-xs);
-    font-family: var(--font-smallcaps);
-    letter-spacing: .04em;
-    color: var(--ink-f);
-    background: color-mix(in srgb, var(--parch-d) 70%, transparent);
-    border: 1px solid var(--parch-dk);
-    border-radius: var(--radius);
-    white-space: nowrap;
-  }
-
-  .de-ctx-register {
-    color: color-mix(in srgb, var(--red) 70%, var(--ink-f));
-    background: color-mix(in srgb, var(--red) 8%, var(--parch));
-    border-color: color-mix(in srgb, var(--red) 25%, transparent);
-  }
-
-  .de-ctx-func {
-    color: var(--ink-l);
-    background: color-mix(in srgb, var(--ink) 6%, var(--parch));
-    border-color: var(--border);
-  }
-
-  .de-ctx-corpus-a {
-    color: var(--blue);
-    background: color-mix(in srgb, var(--blue) 8%, var(--parch));
-    border-color: color-mix(in srgb, var(--blue) 25%, transparent);
-  }
-
-  .de-ctx-corpus-b {
-    color: var(--green);
-    background: color-mix(in srgb, var(--green) 8%, var(--parch));
-    border-color: color-mix(in srgb, var(--green) 25%, transparent);
-  }
-
-  .de-ctx-layer {
-    color: var(--ink-f);
-    opacity: .85;
-  }
-
   /* ── Notes + relations ───────────────────────────────── */
 
   .card-meta {
@@ -954,7 +850,7 @@
     font-style: italic;
     line-height: 1.4;
 
-    & .eva {
+    & :global(.eva) {
       font-style: normal;
       font-family: var(--font-mono);
       color: var(--ink-l);
@@ -988,71 +884,6 @@
     gap: .2rem;
     flex-wrap: wrap;
     min-width: 0;
-  }
-
-  /* ── Meta badges ─────────────────────────────────────── */
-
-  .meta-badge {
-    min-width: 32px;
-    min-height: 24px;
-    display: grid;
-    place-content: center;
-    font-size: var(--text-2xs);
-    font-family: var(--font-smallcaps);
-    letter-spacing: .04em;
-    line-height: 1;
-    padding: .35rem .45rem .25rem .45rem;
-    border-radius: var(--radius);
-    background: var(--parch-d);
-    color: var(--ink-l);
-    border: 1px solid var(--border);
-    white-space: nowrap;
-  }
-
-  .meta-anchor {
-    background: color-mix(in srgb, var(--red) 12%, var(--parch-d));
-    color: var(--red);
-    border-color: color-mix(in srgb, var(--red) 30%, transparent);
-    font-weight: 600;
-  }
-
-  .meta-corpus {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: var(--text-xs);
-  }
-
-  .meta-corpus-A {
-    background: color-mix(in srgb, var(--blue) 10%, var(--parch-d));
-    color: var(--blue);
-    border-color: color-mix(in srgb, var(--blue) 30%, transparent);
-  }
-
-  .meta-corpus-B {
-    background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
-    color: var(--green);
-    border-color: color-mix(in srgb, var(--green) 30%, transparent);
-  }
-
-  .meta-corpus-AB {
-    background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
-    color: var(--gold);
-    border-color: color-mix(in srgb, var(--gold) 35%, transparent);
-  }
-
-  /* ── Candidate badge ─────────────────────────────────── */
-
-  .cand-badge {
-    display: inline-block;
-    padding: .05em .3em;
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-2xs);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--ink-f);
-    border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-md);
-    vertical-align: middle;
   }
 
   /* ── Rule links ─────────────────────────────────────── */
@@ -1128,13 +959,6 @@
     display: block;
   }
 
-  /* ── Corpus chip overrides ───────────────────────────── */
-
-  .chip-corpus { font-family: var(--font-mono); }
-  .chip-corpus-A.chip-active  { background: var(--blue)  !important; border-color: var(--blue)  !important; }
-  .chip-corpus-B.chip-active  { background: var(--green) !important; border-color: var(--green) !important; }
-  .chip-corpus-AB.chip-active { background: var(--gold)  !important; border-color: var(--gold)  !important; }
-
   /* ── Print ───────────────────────────────────────────── */
 
   @media print {
@@ -1165,7 +989,6 @@
       padding-top: .15rem;
     }
 
-    .meta-badge,
     .rule-link {
       border: 1px solid var(--border);
     }

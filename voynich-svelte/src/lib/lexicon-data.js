@@ -140,7 +140,7 @@ export const PREF_K = [
   { eva: "chekhol",   morph: "k- + k- + chol",          heb: "כְּכָּחֹל",        de: "wie das Augenpigment",                                       note: "Hapax", rulesApplied: [] },
   { eva: "cheor",     morph: "k- + or",                 heb: "כְּאוֹר",        de: "wie Licht",                                                  textFunc: "Heilungszeichen",                       rulesApplied: [] },
   { eva: "chkeey",    morph: "k- + k- + chey",          heb: "כְּכְּאֵיִ",        de: "wie wie Lebendigkeit",                                       rulesApplied: [] },
-  { eva: "chochy",    morph: "k- + ochy",               heb: "כְּ[אוֹחִי]",     de: "wie mein Zeichen (?)", uncertain: true, rulesApplied: [] },
+  { eva: "chochy",    morph: "k- + ochy",               heb: "כְּ[אוֹחִי]",     de: "wie mein Zeichen", uncertain: true, rulesApplied: [] },
   { eva: "chodaiin",  morph: "k- + daiin",              heb: "כֹּ+דִּין",       de: "wie das Urteil",                                             rulesApplied: [] },
   { eva: "chodair",   morph: "k- + od + ir",            heb: "כֹּ+עוֹד+אִיר",   de: "wie weiteres Leuchten / wie noch Licht",                     rulesApplied: [] },
   { eva: "chodaly",   morph: "k- + od + al + -y",       heb: "כֹּ+עוֹד+עַל+יְ",  de: "wie noch darüber / wie weiter heilend",                      rulesApplied: [] },

@@ -3,6 +3,7 @@
 	import { deriveBacktestStats, deriveCheckCorpus } from '$lib/backtest-runner.js';
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
+	import Eva from '$lib/components/Eva.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	const C = CONTENT.backtest;
@@ -65,7 +66,7 @@
 					{#each typeIWithAuto as { t, auto } (t.pred)}
 						{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
 						<tr>
-							<td><span class="eva">{t.pred}</span>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
+							<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
 							<td><span class="heb-sm">{t.heb}</span></td>
 							<td class="result-cell">
 								{#if auto.length}
@@ -102,7 +103,7 @@
 						{@const allFail = auto.length > 0 && auto.every(r => r.pass === false)}
 						{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
 						<tr class:not-found={allFail || (!auto.length && t.result?.startsWith('✗'))}>
-							<td><span class="eva">{t.pred}</span>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
+							<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
 							<td><span class="heb-sm">{t.heb}</span></td>
 							<td class="result-cell">
 								{#if auto.length}
