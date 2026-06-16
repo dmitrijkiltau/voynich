@@ -25,6 +25,7 @@ export const RULES_CHANGELOG = [
 export const RULES = [
   {
     id: 'R1',
+    corpus: 'B',
     focus: '<span class="eva">qo-</span> = <span class="heb-sm">וְ</span> (Vav conjunctive) — ausschließlich Sprache B in Quires A+B',
     syntax: '<code>^qo-</code> (Verbundpräfix) im Regelfall ausschließlich in Spr. B<br>Spr. A Quire A: absent im Regelfall — f001r 0/260 Tokens; f2r Frühbefund → s. §E + R33<br>Gilt mit vollem Geltungsbereich nur für Quires A+B — s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)',
     evidence: 'qokedam, qokol, qokeedy (f57r, f103r); f001r Spr. A: 0 Belege in 260 Tokens ★★★★★; Ausnahmen ab Quire C: s. R33 (emergierend) + R47 (Quire H vollständig integriert)',
@@ -32,6 +33,7 @@ export const RULES = [
   },
   {
     id: 'R2',
+    corpus: 'AB',
     focus: '<strong>o-Positionsdetermination</strong>',
     syntax: '<code>^o</code> → <span class="heb-sm">עַ</span> (Ayin, konsonantisch) — ausnahmslos<br><code>[wortintern]o</code> → <span class="heb-sm">ֹ</span> (Ḥolam, Vokalmarker) — ausnahmslos<br>Kein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant <em>oder</em> Vokalmarker)<br><strong>Negativtest:</strong> 0 Gegenbeispiele in 140+ Einträgen',
     evidence: 'Wortanfang → Ayin: okol, okoldm, okaiin, odol, okaiin, otor, otam, okchan; wortintern → Ḥolam: qokol (קוֹ+כֹּל), okoldm (עַל+כֹּל+דָּם), sokar, ytor, ychor, shol; Negativtest (v7.5): 0 Gegenbeispiele in 140+ Lexikoneinträgen ✓',
@@ -39,6 +41,7 @@ export const RULES = [
   },
   {
     id: 'R3',
+    corpus: 'AB',
     focus: 'y-initiale Wörter = Imperfekt 3. Sg. Mask.',
     syntax: '<code>^y</code> → Yiqtol 3. Sg. Mask.',
     evidence: 'yteechy, yshdal, ykchaiin, ycheor, ychor; f1r: ykal, ykaiin, yshey, ycho, yto, ycheey (6 neue Belege) — >11 Belege / ≥8 Folios',
@@ -46,6 +49,7 @@ export const RULES = [
   },
   {
     id: 'R4',
+    corpus: 'AB',
     focus: 't-initiale Wörter = Imperfekt 3. Sg. Fem. / 2. Sg.',
     syntax: '<code>^t</code> → Yiqtol 3. Sg. Fem. / 2. Sg.',
     evidence: 'taiir; tsheoarom',
@@ -53,6 +57,7 @@ export const RULES = [
   },
   {
     id: 'R5',
+    corpus: 'B',
     focus: '<span class="eva">shedy</span> und <span class="eva">chedy</span> kommen nie im selben Absatz vor',
     syntax: '¬(<span class="eva">shedy</span> ∧ <span class="eva">chedy</span>) im selben Absatz — gegenseitige Exklusion',
     evidence: '15 Zeilen nur chedy, 17 nur shedy, 5 beide (lange Zeilen)',
@@ -60,6 +65,7 @@ export const RULES = [
   },
   {
     id: 'R6',
+    corpus: 'B',
     focus: 'Zeilenabschluss-Prognose: <span class="eva">sheol/shol</span> = Tod; <span class="eva">or</span> = Heilung',
     syntax: 'Zeilenende: <span class="eva">sheol</span>/<span class="eva">shol</span> → Todesprognose<br>Zeilenende: <span class="eva">or</span> → Heilungsprognose',
     evidence: 'f103r: 8× sheol am Zeilenende; P.17 endet or·aiin',
@@ -67,6 +73,7 @@ export const RULES = [
   },
   {
     id: 'R7',
+    corpus: 'AB',
     focus: '<span class="eva">daiin</span> am Zeilenanfang = Paragraphen-Öffner',
     syntax: '<code>^daiin</code> in Zeilenposition 1 → Paragrapheneröffnungspartikel',
     evidence: '3× Zeilenanfang f103r; f57r P.5; f10v: 8×',
@@ -74,6 +81,7 @@ export const RULES = [
   },
   {
     id: 'R8',
+    corpus: 'AB',
     focus: '<span class="eva">-aiin</span> als Suffix = <span class="heb-sm">עַיִן</span> (Auge) diagnostisch',
     syntax: 'Suffix <code>-aiin</code> → <span class="heb-sm">עַיִן</span> (Auge) — diagnostische Funktion',
     evidence: 'okaiin, qokaiin je 10–11×',
@@ -81,6 +89,7 @@ export const RULES = [
   },
   {
     id: 'R9',
+    corpus: 'AB',
     focus: 'Refrain-Wörter — Anker-Position (3–5× pro Folio)',
     syntax: '3–5× pro Folio in definierter Anker-Position (Absatzeröffner oder Kolophon)',
     evidence: 'dam in f57r (4×), dal in f103r P.1 (3×), daiin in f10v (8×)',
@@ -88,6 +97,7 @@ export const RULES = [
   },
   {
     id: 'R10',
+    corpus: 'B',
     focus: '<span class="eva">-ody</span>-Paragraphen = eigenständiges Listenregister',
     syntax: 'Paragraphen mit <code>-ody</code>-Endwörtern: nie mit <span class="eva">chedy</span>/<span class="eva">shedy</span> kombiniert',
     evidence: 'f57r P.3–P.4: strikte Exklusion',
@@ -95,6 +105,7 @@ export const RULES = [
   },
   {
     id: 'R11',
+    corpus: 'AB',
     focus: 'Paragraphen-Ende mit <span class="eva">=</span> = Abschlussformel',
     syntax: 'Token <code>X=</code> in Finalposition → Kolophon-Abschluss<br><em>Sektionsabschluss-Variante: <span class="eva">odaiim=</span> (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)</em>',
     evidence: 'kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar=; f8r P2.12 chotol=, P3.20 chal=, T1.8 daiin=, T2.13 okokchodm=, T3.21 sair= (5 f8r-Belege) — 10+ Belege. _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._',
@@ -102,6 +113,7 @@ export const RULES = [
   },
   {
     id: 'R12',
+    corpus: 'B',
     focus: 'Trägersatz-Muster: P.1 (Relativsatz) → P.2 (Hauptsatz mit <span class="eva">sar</span>)',
     syntax: 'Absatz-Sequenz: P.n = Relativsatz → P.(n+1) = Hauptsatz mit <span class="eva">sar</span>',
     evidence: 'f57r P.9; f103r P.1→P.2',
@@ -109,6 +121,7 @@ export const RULES = [
   },
   {
     id: 'R13',
+    corpus: 'B',
     focus: 'Paragraphen ohne Randstern = positives Prognose-Vokabular',
     syntax: 'Kein Randstern → positive Terme (<span class="eva">or</span>, <span class="eva">lor·aiin</span>)',
     evidence: 'f103r P.3,17,20; f103v: 5/5 or-Paragraphen sternlos',
@@ -116,6 +129,7 @@ export const RULES = [
   },
   {
     id: 'R14',
+    corpus: 'AB',
     focus: '<strong>{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion</strong>',
     syntax: '<strong>Ebene 1 (horizontal):</strong> Text links von <span class="eva">{plant}</span> = Diagnose/Indikation; rechts = Therapie/Prognose<br><strong>Ebene 2 (vertikal):</strong> Vertikale Position von <span class="eva">{plant}</span> ≡ Pflanzenteil der Illustration:<br>↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓<br><em>Korollar: Kein <span class="eva">{plant}</span>-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)</em><br><strong>Farbcode (dreistufig ★★★★★):</strong><br>Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege)<br>Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege)<br>Ebene 3: Grün = prescribiert (Text vorhanden)<br><em>Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)</em>',
     evidence: 'f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant\'s flower” — Blüten-Position explizit dokumentiert ★★★★★; <span class="eva">pol</span> (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, <span class="eva">saiin+chor</span> semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermale Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)',
@@ -123,6 +137,7 @@ export const RULES = [
   },
   {
     id: 'R15',
+    corpus: 'AB',
     focus: '<strong>Paradigma-Wiederholungsreihen</strong> (×2–×5)',
     syntax: '<strong>Typ A:</strong> <code>X · X</code> (direkt nebeneinander)<br><strong>Typ B:</strong> <code>X · [ZT] · X</code> (mit Zwischentext)<br><strong>Typ B-Dreistufig:</strong> Verb → Nomen → Direktional mit Zwischentext<br><strong>Typ C:</strong> Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol)<br><em><strong>Typ D</strong> (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)</em>',
     evidence: 'f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·<strong>chor</strong>·sheey·ysheol·<strong>chor</strong>·chol·daiin·chkaiin= — Typ B, 4. Beleg); f22v P.7 (<span class="eva">ychor·chor·qokchol·chory</span> — Dreistufig-Schema, Typ B, 5. Beleg); f23r P.7 (<span class="eva">qokchol·dar·qokchol</span> — nominale Rahmendopplung, Typ B nominal, 6. Beleg); f1r P3.L15 (<span class="eva">chol·chol</span> — Typ A, 7. Beleg, 4/4 Transkriptoren); f1r P4.L26 (<span class="eva">keey·keey</span> — Typ A, 8. Beleg, 3/4 Transkriptoren); f1r P4.L23 (<span class="eva">dar…dar</span> — Typ B, 9. Beleg, 4/4); f29r P.8 (<span class="eva">shor·chor·sho</span> — Typ C, 10. Beleg); f33v P.6 (<span class="eva">chdy·chdy</span> — Typ A, 11. Beleg); f34r P.5 (<span class="eva">shedy·shedy</span> — Typ A, 12. Beleg); f34r P.13 (<span class="eva">qokar·qokar</span> — Typ B, 13. Beleg) — 13 Belege / 9 Folios → ★★★★★',
@@ -130,6 +145,7 @@ export const RULES = [
   },
   {
     id: 'R16',
+    corpus: 'A',
     focus: '<strong>Mehrfach-{plant}: Zwei Ebenen</strong>',
     syntax: '<strong>Typ 1 (Horizontal-Dreisegment):</strong> Alle <span class="eva">{plant}</span>-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil<br><strong>Typ 2 (Vertikal-Zweiteilverschreibung):</strong> <span class="eva">{plant}</span>-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil<br>Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand',
     evidence: 'f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix).',
@@ -137,6 +153,7 @@ export const RULES = [
   },
   {
     id: 'R17',
+    corpus: 'AB',
     focus: '<span class="eva">shol</span> (apokor.) medial vs. <span class="eva">sheol</span> (Vollform) am Zeilenende',
     syntax: 'Spr. A: <span class="eva">shol</span> → Medialposition<br>Spr. B: <span class="eva">sheol</span> → Zeilenende-Finalposition<br>R17 gilt uneingeschränkt für Quires I–II',
     evidence: 'f4r–f10v: shol medial (20+×); f103r: sheol final (8×); Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)',
@@ -144,6 +161,7 @@ export const RULES = [
   },
   {
     id: 'R18',
+    corpus: 'A',
     focus: 'Diagnosepaar <span class="eva">shol · chaiin</span> = abwägende Prognose',
     syntax: '<span class="eva">shol</span> ∧ <span class="eva">chaiin</span> → abwägende Prognose; nie einzeln in abwägenden Kontexten',
     evidence: 'f4r P.2, f4v P.3, f6v P.2, f8v P3, f9r P2',
@@ -151,13 +169,15 @@ export const RULES = [
   },
   {
     id: 'R19',
+    corpus: 'AB',
     focus: '<strong>Intensivierungsrhetorik</strong>',
     syntax: '×2 = Emphase<br>×3 = absolutes Urteil<br>×4 + <span class="heb-sm">קַיָאם</span> = rechtskräftiges Urteil<br><em><strong>Typ E (★★★ Kand.): ABAB-Verflechtung</strong> — A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer Positivterme<br>Distinkt von Typ A (AA) und Typ B (AXA)</em>',
-    evidence: 'Doppel: f4r,f6r,f8v,f10r; Tripel: f5v P.3; Vierfach: f8r P3.19; <span class="eva">daiin·daiin</span> (Doppelurteil): f19v P.4 (1. Beleg) + f21v P.4 (2. Beleg, ★★★ Kand. bestätigt); Zodiak-Register ★★★: <span class="eva">otam·otam·chotam</span> f72r1 R1 (dreistufige Nominal-Intensivierung) + <span class="eva">otaiin·otain</span> f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: <span class="eva">shor·shor</span> — shor-Dopplung (★★★ Kand.); f30r P.11: <span class="eva">cheor·chey·cheor·chey</span> — Corpus-Erstbeleg ABAB-Verflechtung (Typ E ★★★ Kand., alle H/C/F einig). <em>Rahmungsvariante (1 Beleg, f24r P.16): <span class="eva">dal·dam·dal</span> = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)</em>',
+    evidence: 'Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Zweitbeleg Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4 (1. Beleg) + f21v P.4 (2. Beleg, ★★★ Kand. bestätigt); Zodiak-Register ★★★: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung (★★★ Kand.); f30r P.11: cheor·chey·cheor·chey — Corpus-Erstbeleg ABAB-Verflechtung (Typ E ★★★ Kand., alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_',
     confidenceStars: 4,
   },
   {
     id: 'R20',
+    corpus: 'A',
     focus: 'Direktionales Antonymenpaar <span class="eva">lor</span> ↔ <span class="eva">lshol</span>',
     syntax: '<span class="eva">lor</span> = לְאוֹר (zu Licht/Heilung)<br><span class="eva">lshol</span> = לְשׁוֹל (zu Scheol/Tod)<br>Identische l-Morphologie',
     evidence: 'f6v P.11 (lor), f7v P.6 (lshol); identische l-Morphologie',
@@ -165,13 +185,15 @@ export const RULES = [
   },
   {
     id: 'R21',
+    corpus: 'A',
     focus: 'Schlussformeln mit <span class="eva">=</span>-Marker — Inventar',
     syntax: 'Inventar: <span class="eva">kaiim=</span>, <span class="eva">dom=</span>, <span class="eva">daiin=</span>, <span class="eva">chckhan=</span><br><em>Erweitert: <span class="eva">qor·chain·cthorchy=</span> (Dreiterm-Positiv: Licht–Auge-des-Lebens–vollständige-Heilung-der-Blässe); <span class="eva">shol·chokcheey·daiin·kchydy=</span> (Vierterm Scheol-Leben-Urteil-Blässe)</em>',
-    evidence: 'f6r, f6v, f8r, f8v, f10v — konsistentes Inventar; f30r P.7 + f30v P.11 — zwei neue Kolophon-Typen (beide H/C/F vollständig einig)',
+    evidence: 'f6r, f6v, f8r, f8v, f10v — konsistentes Inventar; f30r P.7 + f30v P.11 — zwei neue Kolophon-Typen (beide H/C/F vollständig einig); f8v P.11: sorain={plant} — interner Abschnittskolophon (Einzel-Token + = + {plant}, neuer Subtyp, kein Abschluss-Kolophon; H/C/F/U 4/4 einig); f8v P.17: dain·chear·daiin={plant} — Quire-Abschlusskolophon (daiin= bestätigt)',
     confidenceStars: 4,
   },
   {
     id: 'R22',
+    corpus: 'A',
     focus: 'Folio-übergreifendes Fallverlaufs-Narrativ',
     syntax: 'Prognose-Eskalation ↔ botanische Ikonographie<br>Quire A: Heilkräuter → Mandragora → Mohn → Aronstab',
     evidence: 'Quire A: Heilkräuter → Mandragora → Mohn → Aronstab',
@@ -179,6 +201,7 @@ export const RULES = [
   },
   {
     id: 'R23',
+    corpus: 'A',
     focus: 'Kurztitel-Format (Siman)',
     syntax: 'Format: 2 Wörter + <span class="eva">=</span>-Marker → fasst Paragraphenbefund zusammen',
     evidence: 'f8r T1–T3 (ocho·daiin=, okokchodm=, schol·sair=); f9r T10',
@@ -186,6 +209,7 @@ export const RULES = [
   },
   {
     id: 'R24',
+    corpus: 'A',
     focus: '<span class="eva">shol·dy·…·shol</span> — Emphase-Dopplung mit Genitiv-Brücke',
     syntax: 'Schema: <span class="eva">shol</span> + <span class="heb-sm">דִּי</span> + […] + <span class="eva">shol</span>',
     evidence: 'f13r P.1: torshor·opchy·shol·dy·qopchy·shol — einmaliges Strukturmuster',
@@ -193,6 +217,7 @@ export const RULES = [
   },
   {
     id: 'R25',
+    corpus: 'A',
     focus: '<span class="eva">dy × n</span> — Genitivkette als Intensitätsskala',
     syntax: '×1 = Standard<br>×2 = Emphase<br>×3 = absoluter Superlativ<br><em>Fusioniertes Token <span class="eva">dydyd</span> möglich — ändert Intensitätssemantik nicht (Einzelbeleg f1r P3.17, ex R32, v8.1)</em>',
     evidence: 'f14r P.10, f14v P.7 (×2); f14v P.6 (×3, einmalig) — Kandidat',
@@ -200,6 +225,7 @@ export const RULES = [
   },
   {
     id: 'R28',
+    corpus: 'A',
     focus: '<span class="eva">y+t+[Terminus]</span> — intensivierte/aspektuell verstärkte Imperfektform',
     syntax: '<code>y-</code> (3. Sg. Mask.) + <code>t-</code> (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte Form<br>Gilt stammübergreifend: Licht-, Heilungs- <em>und</em> Scheol-Stämme (kein Stammgruppen-Constraint)',
     evidence: 'ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor (Zweitbeleg → ★★★★ in Verbformen) — R43 erfüllt: f16v + f28r = 2 Folios → ★★★ validiert; f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: <span class="eva">ytsho</span> = y+t+sho (Scheol-Stamm) — 3. Folio-Beleg (f16v + f28r + f32r), diverse Termini → ★★★★',
@@ -207,6 +233,7 @@ export const RULES = [
   },
   {
     id: 'R29',
+    corpus: 'A',
     focus: '<span class="eva">oto+or</span> — positive Prognose-Abschluss-Geste',
     syntax: '<span class="eva">otor</span> in Finalposition unmittelbar vor Quire-Abschlusskolophon → positive Prognose',
     evidence: 'otor in f16v P.12 (vor sokar·oaorar= Quire-B-Abschluss); Zodiak: f71v R2 (eingebettet zwischen shepchol + sheo·shopcho — liturgische Prognose-Formel) + f72r1 R2 (direkt vor chokaiin, am R2-Segment-Ende) — 4 Belege gesamt, ★★★ Kand.',
@@ -214,6 +241,7 @@ export const RULES = [
   },
   {
     id: 'R30',
+    corpus: 'A',
     focus: '<span class="eva">sho-</span> + Nomen = Scheol-Lokalisierung / Todesform des Nomens',
     syntax: 'Präfix <span class="eva">sho-</span> + Nomen → Todesform des Nomens (Scheol-Lokalisierung)',
     evidence: 'shodain (f001r P3.12), shoaiin (f001r P4.24), shokcheey (f001r P4.22); shoinn (f13v) ★★★★',
@@ -221,6 +249,7 @@ export const RULES = [
   },
   {
     id: 'R31',
+    corpus: 'A',
     focus: 'Temperatur-Antonymenpaar <span class="eva">kor</span> ↔ <span class="eva">kchom</span> — hippokratisches Diagnostikschema',
     syntax: '<span class="eva">kor</span> = <span class="heb-sm">קֹר</span> (Kälte) ↔ <span class="eva">kchom</span> = <span class="heb-sm">כְּ+חֹם</span> (Fieber)<br>In aufeinanderfolgenden Zeilen → hippokratisches Diagnostikschema (vgl. R20)',
     evidence: 'f001r P3.15 (kor) + P3.16 (kchom); Parallele zu lor↔lshol (R20)',
@@ -228,6 +257,7 @@ export const RULES = [
   },
   {
     id: 'R33',
+    corpus: 'A',
     focus: '<span class="eva">qo-</span>-Präfix in Sprache-A-Texten ab Quire C — Übergangszone',
     syntax: 'Quire A (f001r): <span class="eva">qo-</span> absent — 0/260 Tokens ★★★★★<br>Quire A (f2r): Frühemergenz — 4 qo-Tokens, 3/3 Transkriptoren-Konsens → s. §E<br>Quire C: emergierend (~5–10 %, folio-intern ansteigend)<br>Quire H: vollständig integriert → s. R47<br>R1 gilt mit vollem Geltungsbereich nur für Quires I–II',
     evidence: 'f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.',
@@ -235,6 +265,7 @@ export const RULES = [
   },
   {
     id: 'R34',
+    corpus: 'A',
     focus: '<span class="eva">sheol</span> (Vollform) in Sprache-A-Texten am Paragraphenende ab Quire C',
     syntax: '<span class="eva">sheol</span> am Paragraphenende auch in Spr. A ab Quire C<br><span class="eva">shol</span> (apokor.) bleibt dominant; R17 gilt uneingeschränkt nur für Quires I–II',
     evidence: 'f17v P.13: ykeor·chol·chol·cthol·chkor·sheol-{plant} — Erstbeleg Spr. A sheol am Paragraphenende; 0 Belege in Quires A+B Spr. A',
@@ -242,6 +273,7 @@ export const RULES = [
   },
   {
     id: 'R35',
+    corpus: 'A',
     focus: 'Dopplung <span class="eva">chol·chol</span> = Vollheilungs-Emphase vor Todesformel',
     syntax: '<span class="eva">chol·chol</span> = <span class="heb-sm">כֹּל·כֹּל</span> (alles-alles) vor nachfolgender Todesformel<br>Erweitert R19-Intensivierungsschema auf Nominalstämme',
     evidence: 'f17v P.13: chol·chol·cthol·chkor·sheol — Erstbeleg; f29v P.2 (Zweitbeleg) + f29v P.3 (Drittbeleg) — Foliobeleg-Cluster; R43 erfüllt: f17v + f29v = 2 Folios → ★★★ validiert; Parallele zu chol·chol·chol auf f8v (R19)',
@@ -249,6 +281,7 @@ export const RULES = [
   },
   {
     id: 'R36',
+    corpus: 'AB',
     focus: 'Dopplung <span class="eva">dar·dar</span> = Bilateral-/Intensiv-Dopplung <strong>(register-übergreifend)</strong>',
     syntax: '<span class="eva">dar</span> = <span class="heb-sm">דַּר</span> (leuchtend/Licht-davon)<br>Typ A: direkt (<code>dar.dar</code>); Typ B: mit Zwischentext (<code>dar…dar</code>)<br>Gilt für ophthalmologischen und kosmologischen Kontext',
     evidence: 'f18r P.6: dar.dar — Corpus-Erstbeleg (★★★ Kand.); f26v P.6: dar…dar — 2. Beleg (Typ B) → R43 erfüllt → ★★★★; f69r R.17: dair.dar= — 3. Beleg (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar — 4. Beleg (Typ A, direktional) → 3 Folios · 4 Belege · register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele → ★★★★★; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom',
@@ -256,6 +289,7 @@ export const RULES = [
   },
   {
     id: 'R37',
+    corpus: 'A',
     focus: 'R19-Intensivierungsschema für <span class="eva">qo-</span>-Präfix-Wortgruppen ab Quire C',
     syntax: '<span class="eva">qoky·qoky</span>, <span class="eva">qokchy·qokchy</span>, … → Dopplung verstärkt kausale Verbindung oder diagnostischen Befund<br>Gilt ab Quire C',
     evidence: 'f18v P.2: qokchy·qokchy (Corpus-Erstbeleg qo-Dopplung); f18v P.3: qoky·qoky (2. Beleg, verschiedene Lemmata); f26v P.5: qotedy·qotedy (3. Beleg, neues Lemma); R43 erfüllt: f18v + f26v = 2 Folios',
@@ -263,6 +297,7 @@ export const RULES = [
   },
   {
     id: 'R38',
+    corpus: 'A',
     focus: '<span class="eva">{plant}</span>-Marker am Paragraphenanfang — neue Strukturvariante in Quire C',
     syntax: 'Quires A+B: <span class="eva">{plant}</span> nie am Paragraphenanfang<br>Quire C: <span class="eva">{plant}</span> in Anfangsposition → Illustration rahmt nachfolgenden Kolophon',
     evidence: 'f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Corpus-Erstbeleg der Anfangspositionierung; 0 Belege in Quires A+B',
@@ -270,6 +305,7 @@ export const RULES = [
   },
   {
     id: 'R39',
+    corpus: 'AB',
     focus: '<span class="eva">dom=</span> als Schlusskolophon-Finale in Sprache A',
     syntax: '<span class="eva">dom=</span> = <span class="heb-sm">דּוֹם</span> (Stille/Ende) → positiv-neutrale Prognose<br>Spr. A-Erstbeleg f18v P.10; in Spr. B bereits belegt (f57r)<br>dom = neutral/positiv (Stille) vs. shol = negativ (Tod)',
     evidence: 'f18v P.10: dom= — Erstbeleg Spr. A; Parallelbeleg Spr. B: f57r Kolophon-Kontext',
@@ -277,6 +313,7 @@ export const RULES = [
   },
   {
     id: 'R40',
+    corpus: 'AB',
     focus: '<strong>Kurzwurzel-Konfidenzdeckel v2</strong>',
     syntax: 'Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★<br>Ausnahmen (mind. 2 müssen erfüllt sein):<br>(a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel)<br>(b) Rückwärtstest-Anker (derzeit 23 Anker)<br>(c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext<br><strong>HARD CAP ★★</strong> bei &lt; 2 erfüllten Bedingungen<br><strong>Klausel (d) — GibberishTest-Protokoll (GPA-1):</strong> Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als <em>versehentlich echte Corpus-Tokens</em> und werden vor Testauswertung verworfen — Ersatz-Token generieren, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (<span class="eva">daiin</span>, <span class="eva">chor</span>, <span class="eva">or</span>, <span class="eva">shol</span> u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.',
     evidence: '<span class="eva">or</span> → ★★★★ bleibt (b ✓ + c ✓: 52×, 5 Folios); <span class="eva">chor</span> → ★★★★ bleibt (b ✓ + c ✓: 47×, 5 Folios); <span class="eva">daiin</span> → ★★★★ bleibt (b ✓ + c ✓: 38×, 5 Folios); <span class="eva">shol</span> → ★★★ bleibt (b ✓ + c ✓: 19×, 5 Folios); <span class="eva">ky</span> → ★★★ bleibt (a ✓ + b ✓); <span class="eva">dy</span> → ★★ (a nur 1/2 — zu lang für Grenzfall); v8.8.9 GibberishTest-Diagnose: 16,4 % ★★★+-Rate — davon 75,6 % (62/82 Treffer, 10 Läufe) LEX-Treffer auf echte Corpus-Tokens; nach GPA-1-Protokoll erwartete Residualrate: ~4,0 % (R40-Ausnahme-Pfad) → Zielkorridor ≤ 10 % ✓; v8.9.0 GibberishTest Neues Baseline-Protokoll (10 × 50 Wörter, 13. Juni 2026): 7,2 % Brutto-Mittelwert (±2,7 %, Min 2 %, Max 10 %), LEX-TREFFER = 0, 10/10 Läufe im Zielkorridor — offizieller Brutto-Baseline (Verschiebung 16,4 % → 7,2 % durch GPA-1-Corpus-Vorab-Filter)',
@@ -284,6 +321,7 @@ export const RULES = [
   },
   {
     id: 'R41',
+    corpus: 'AB',
     focus: '<strong>Präfix-Hierarchie-Protokoll</strong>',
     syntax: 'Valide Reihenfolge (strict order):<br>[<span class="eva">d-</span> Relativ (R45)] → [Konj.: <span class="eva">o-/qo-/v-</span>] → [Präp.: <span class="eva">l-/b-/k-/m-</span>] → [Komp.: <span class="eva">op-/of-</span>] → [Artikel: <span class="eva">ha-</span>] → [Basis]<br><strong>Ungültig:</strong><br>(a) Präp. direkt vor Konj. ohne Basiswurzel-Trennung<br>(b) > 2 geschichtete Präfixe aus verschiedenen Klassen<br>(c) <span class="eva">sho-</span> + positiver Prognoseterm im selben Token',
     evidence: 'Ausnahme: <span class="eva">qo-k-</span>-Kombination in Quire C (R33) ist validierte Einzelklasse; illegale Beispiele: <span class="eva">l-o-[Wort]</span> (Präp.+Konj.), <span class="eva">o-qo-[Wort]</span> (Doppel-Konj.), <span class="eva">qo-k-ch-[Wort]</span> (> 2 Präfix-Layer); neu: d-Relativpräfix (R45) bildet äußerste Schale; op-/of- (R48, Quire H) als Koordinatenmarker im astronomischen Register f58r P.26',
@@ -291,6 +329,7 @@ export const RULES = [
   },
   {
     id: 'R42',
+    corpus: 'AB',
     focus: '<strong>Kongruenzpflicht für ★★★★+</strong>',
     syntax: 'Kondition für ★★★★+:<br>(a) Genus + Numerus kompatibel<br>(b) ≥ 1 unabhängiger Parallelbeleg im Corpus<br>★★★ ohne Kongruenztest: vorläufig → Scheitern bei Nachanalyse → <strong>Herabstufung auf ★★</strong>',
     evidence: '<span class="eva">ykchaiin</span> Mask.Sg. + <span class="eva">aiin</span> Sg.mask. ✓ f9r; <span class="eva">ykchy</span> Mask.Sg. + <span class="eva">chy</span> Sg. ✓ f11v; <span class="eva">ykchor</span> Mask.Sg. + <span class="eva">chor</span> Sg. ✓ f11r; <span class="eva">ykshol</span> Mask.Sg. + <span class="eva">shol</span> Sg. ✓ f15r — 4/4 Kongruenztests bestanden; ykam/ytor f18v: Parallelbeleg noch ausstehend',
@@ -298,6 +337,7 @@ export const RULES = [
   },
   {
     id: 'R43',
+    corpus: 'AB',
     focus: '<strong>Multi-Folio-Validierungspflicht</strong>',
     syntax: '★★★+: ≥ 2 verschiedene Folios mit sem. kompatiblem Kontext<br>Ausnahme: ★★★ Kand. bei ≥ 8 Einzelfolio-Belegen (Bestätigung innerhalb der nächsten 5 analysierten Folios; andernfalls → ★★)',
     evidence: '<span class="eva">ykam</span> f18v (4×, Erstbeleg) → ★★★ Kand. bis Quire-H-Bestätigung; <span class="eva">ytor</span> f18v (3×) + f58r P.30 (R43 erfüllt) → <strong>★★★★</strong>; <span class="eva">ykair</span> f16r (1×) → ★★ provisorisch (unter Minimum 8×); <span class="eva">kchom</span> f001r (2×) → ★★★ Kand. (Flag bleibt)',
@@ -305,6 +345,7 @@ export const RULES = [
   },
   {
     id: 'R44',
+    corpus: 'AB',
     focus: '<strong>Konsekutive Kurzwurzel-Sequenzsperre</strong>',
     syntax: '2 aufeinanderfolgende Tokens mit Basis ≤ 3 Konsonanten → Sequenz max. ★★<br>Ausnahmen (beide müssen erfüllt sein):<br>(a) mind. 1 Token = Rückwärtstest-Anker (R40-Ausnahme b)<br>(b) R42-Kongruenzstandard erfüllt<br>Nicht anwendbar auf Funktionswort-Hauptwort-Paare',
     evidence: '<span class="eva">ykchaiin</span> + <span class="eva">daiin</span>: daiin Rückwärtstest-Anker (b ✓) + R42-Kongruenz ✓ → R44 greift nicht; <span class="eva">ky</span> + <span class="eva">chor</span>: Funktionswort-Ausnahme → R44 greift nicht; Neues Verb + neues Objekt (je ★★★ Kand.): kein Anker, kein Parallelbeleg → Sequenz ★★; <span class="eva">shol</span> + neues Adj. (Einzelbeleg): shol Anker ✓, R42-Kongruenz fehlt → ★★',
@@ -312,6 +353,7 @@ export const RULES = [
   },
   {
     id: 'D1/D2',
+    corpus: 'AB',
     focus: '⚠ <strong>Phonotaktische Warnsignale</strong> (Warnsystem, kein Hard Stop)',
     syntax: '<strong>D1 Doppelkonsonanz-Warnung:</strong> 2× identisches Mapping im Basiswort-Kern → ⚠ Flag (erfordert Erklärung: Geminierung/Dagesh, Assimilation, Schreibervarianz)<br><strong>D2 Kehlkopf-Cluster-Warnung:</strong> 2 laryngale/pharyngale Konsonanten nebeneinander → ⚠ Flag (erfordert morphologische Rechtfertigung)<br>Konfidenz wird <em>nicht</em> automatisch reduziert<br><strong>R45-Ausnahme:</strong> <span class="eva">d-</span>-Anlaut vor Konsonant triggert kein D1-Flag',
     evidence: 'EVA-Phonologie noch nicht gesichert → kein Hard Stop möglich; D1-Erklärungsoptionen: Dagesh-Verdopplung, partielle Assimilation, Schreibervarianz; D2: Doppel-Laryngal im Mischna-Hebräisch selten und markiert; R45-Ausnahme: 6 D1-Fehlklassifikationen auf f58r durch aramäisches d-Relativpräfix aufgelöst',
@@ -319,6 +361,7 @@ export const RULES = [
   },
   {
     id: 'R45',
+    corpus: 'B',
     focus: '<strong>Aramäisches d-Relativpräfix</strong> als morphologische Klasse',
     syntax: '<code>^d</code> + Konsonant (kein Vokalträger) → <span class="heb-sm">דְּ/דִּי</span> (de-/di-, Relativpräfix „von/dessen/welches“)<br>(a) Kein D1-Flag<br>(b) Äußerste morphologische Schale in R41-Hierarchie<br><strong>Abgrenzung:</strong> <span class="eva">d-</span> + Vokalindikator = Basiskonsonant (z. B. <span class="eva">dal</span>)',
     evidence: 'f58r: <span class="eva">dshodal</span> (P.2), <span class="eva">dshor</span> (P.4), <span class="eva">dchairam</span> (P.5), <span class="eva">dtor</span> (P.34), <span class="eva">dtshol</span> (P.38), <span class="eva">dchol</span> (P.40) — 6 klare Instanzen; alle durch <span class="heb-sm">דְּ</span>-Relativpräfix vollständig aufgelöst; 6 D1-Fehlklassifikationen zurückgezogen',
@@ -326,6 +369,7 @@ export const RULES = [
   },
   {
     id: 'R46',
+    corpus: 'B',
     focus: '<strong>Wurzelketten-Ausnahme für R44</strong>',
     syntax: '≥ 3 aufeinanderfolgende Tokens morphologisch als Ableitungen einer einzigen validierten Basiswurzel → R44 greift nicht<br>Nachweis: explizite Dokumentation aller Ableitungsformen; ein nicht-ableitbares Token bricht die Kette<br>GibberishTest-neutral (Pseudowörter bilden keine systematischen Wurzelketten)',
     evidence: 'f58r P.5: <span class="eva">char.ar.al.char.arary.ytalar</span> — 6 Tokens, alle Derivate der validierten Basiswurzel <span class="heb-sm">א-ו-ר</span> (Licht); R44 greift nicht; semantisch: astronomische Licht-Litanei über Sternglanz',
@@ -333,6 +377,7 @@ export const RULES = [
   },
   {
     id: 'R47',
+    corpus: 'B',
     focus: '<strong>qo-Präfix-Vollintegration ab Quire H</strong> (Erweiterung von R33)',
     syntax: 'Quire-Progressionsskala:<br>Quires A+B: absent<br>Quire C: emergierend (R33)<br>Quire T: vollständig<br>Quire H: vollständig (~8 %)<br>Quire H ist keine Übergangszone — vollständig integriert<br>R1 gilt nur für Quires A+B',
     evidence: 'f58r (Quire H, Spr. A): 28+ <span class="eva">qo-</span>-Formen in ~350 Token (Stichprobe: <span class="eva">qor, qokaiin, qocphody, qokalam, qotyshey, qokaldy, qotaily</span> u. a.); Vergleich: f17r/v Quire C (R33): 13 Belege/250 Token; f57r Quire T (Spr. B): ~8 %; f001r Quire A: 0/260 Token',
@@ -340,6 +385,7 @@ export const RULES = [
   },
   {
     id: 'R48',
+    corpus: 'B',
     focus: '<strong>Randstern-System Quire H</strong> — astronomisches Register',
     syntax: '6-Zacken (kein Kern) → Block 1: generisches Sternen-Register<br>7-Zacken (kleiner Kern) → Block 2: Planetenreihe<br>8-Zacken (größerer Kern) → Block 3: op-Koordinatenformat<br>Prinzip register-übergreifend identisch: Randstern = struktureller Gliederungsmarker',
     evidence: 'f58r: Stern 1 (6-Zacken) über P.1 → Block P.1–P.15 (~150 Token); Stern 2 (7-Zacken) über P.16 → Block P.16–P.25 (~100 Token); Stern 3 (8-Zacken) über P.26 → Block P.26–P.40 (~155 Token); Kolophone (=) an P.15 und P.25 als Blockabschluss',
@@ -347,6 +393,7 @@ export const RULES = [
   },
   {
     id: 'R49',
+    corpus: 'A',
     focus: '<strong>y+t-Verb-Litanei als Schlusskolophon</strong>',
     syntax: '≥ 4 aufeinanderfolgende <span class="eva">y+t</span>-präfigierte Heilungsverben in Finalposition (unmittelbar vor <span class="eva">=</span>)<br>Dreistufiges Schema: Ursachen-Verb(en) → Illuminations-Verb(en) → Organ-Heilungs-Verb(en)<br>Verben sem. kohärent, aber <em>nicht</em> zwingend gleiche Basiswurzel (Unterschied zu R46)',
     evidence: 'f19v P.12: <span class="eva">yees.ykchol.oty.ytor.ytar.ytchor.ytaiin=</span> (7 y-Verben — Corpus-Rekord): yees (Fieber löschen) → ykchol (alles heilen) → oty (Zeichen) → ytor+ytar (Illumination ×2, R19) → ytchor+ytaiin (Pupille→Auge, Organ-Spezifizierung); alle 4 Transkriptoren (H, C, F, U) identisch — Kandidat, 1 Beleg, erfordert Folgebestätigung',
@@ -354,6 +401,7 @@ export const RULES = [
   },
   {
     id: 'R50',
+    corpus: 'B',
     focus: '<strong>Galiläische Guttural-Abschwächung</strong> — Sprache-B-Vokalklärung',
     syntax: '(a) <span class="eva">ee</span> → Tsere-Vokal (ֵ) ausschließlich — nicht als ה+ה (Doppellaryngal)<br>(b) <span class="eva">oo</span> → Vav-Holam (וֹ) ausschließlich — nicht als ו+ו<br>(c) D2-Warnungen durch Interpretation B automatisch suspendiert bei validierten Spr.-B-Formen<br><strong>Ausnahme:</strong> <span class="eva">ch</span>+[Vokal]+<span class="eva">ol</span> (ח-ע-ל) = genuine Benachbarung — nicht von R50 erfasst<br><em>v7.2: ot-Kompositum-Dreikette (<span class="eva">otol+otaiir+otchos</span>) = strukturelle Intensivierung durch Dreifach-ot</em>',
     evidence: 'Quire M (f77r): D2-Warnungen 42→3 (93 % Reduktion); häufigste Tokens: <span class="eva">qokeedy</span>, <span class="eva">qoteedy</span>, <span class="eva">cheedy</span>, <span class="eva">sheedy</span>, <span class="eva">qokeey</span>, <span class="eva">cheey</span>, <span class="eva">sheeol</span>; Residualfälle: <span class="eva">cheeol</span> (P.21), <span class="eva">cheol</span> (P.24, P.38). Zodiak-Register (Quire K, 4 Folios, v6.9): 30+ ee-Tokens in f71r/f71v/f72r1/f72r2, kein D2-Gegenbeispiel — <strong>R43 erfüllt: 2. vollständiges Register, ★★★ → ★★★★</strong>. v7.2: ot-Kompositum-Dreikette f24v P.2 (otol+otaiir+otchos) — Beobachtung',
@@ -361,6 +409,7 @@ export const RULES = [
   },
   {
     id: 'R51',
+    corpus: 'A',
     focus: '<strong>Illustrationszwickel-Einschübe</strong> — Platzmangel-Querverweise',
     syntax: 'Bedingungen für Zwickel-Einschub:<br>(a) 1–3 Zeichen zwischen/nach <span class="eva">{plant}</span>-Markern (kein vollständiger Satz)<br>(b) Zeichenqualität verschlechtert (!!!-Notation)<br>(c) mehrere Fragmentparagraphen in Folge<br>Interpretation: nachträgliche Kreuzreferenz-Einschübe des Schreibers',
     evidence: 'f20v P.7 (<span class="eva">s</span> vor {plant}), P.8 (<span class="eva">d.s</span> vor {plant}), P.9 (<span class="eva">d.s!!!!!!</span> vor {plant}) — drei Belege auf einem Folio, qualitative Eskalation; f21v P.7 (<span class="eva">s</span> vor sheaiin + {plant}) — zweiter Folio-Beleg → Aufstufung auf ★★★ (2 Folios); f22v P.4 (<span class="eva">saiin</span> als Vollwort zwischen 2×{plant} — strukturell stärkstes Beispiel: שׂ+עַיִן = „gleich dem Auge“) + P.10 (<span class="eva">s</span> vor {plant}) — 6 Belege über 3 Folios (R43 erfüllt: ≥3 Folios) → ★★★ gesichert',
@@ -368,6 +417,7 @@ export const RULES = [
   },
   {
     id: 'R52a',
+    corpus: 'B',
     focus: '<strong>Determinans-y im Zodiak-Sternlabel-Register</strong>',
     syntax: 'Suffixe <span class="eva">-y</span>, <span class="eva">-dy</span>, <span class="eva">-ody</span> (~47 % der Labels) → aramäischer Status Emphaticus (Suffixartikel)<br>Optional: nackter Kernstamm existiert parallel (<span class="eva">okal=</span> neben <span class="eva">okaly=</span>)<br>Zusatz-Varianten: <span class="eva">-ary</span>, <span class="eva">-aly</span><br>Alle resultierenden Kernstämme morphologisch intakt nach Suffix-Abzug',
     evidence: 'f71r (53 %: 8/15), f71v (47 %: 7/15), f72r1 (40 %: 6/15), f72r2 (47 %: 14/30) — 4 Folios · 75 Labels · 35 Belege; Minimalpaar-Kontrolle: <span class="eva">okal=</span> (3×: S1.3, S1.5, S1.12) vs. <span class="eva">okaly=</span> (2×: S1.4, S1.12) in f72r2 — Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug',
@@ -375,6 +425,7 @@ export const RULES = [
   },
   {
     id: 'R53',
+    corpus: 'A',
     focus: '<strong>Pflanzen-Titel-Duplikation</strong> (T-Klassen-Titelposition am Folioende)',
     syntax: '<strong>Subtyp A:</strong> R35-Duplikation: <code>[Duplikation+Direktional=]</code><br><strong>Subtyp B:</strong> Emphase-Direktional: <code>[ee-Emphase+Direktional=]</code><br><strong>Subtyp C:</strong> Deskriptiv/Identifikatorisch: <code>[Zeichen-Kompositum+Direktional=]</code><br>Strikt T-Klassen-Titelposition (Unterschied zu R35: allgemeine Vollheilungs-Emphase)',
     evidence: '<strong>Beleg 1</strong> f22v T.16: <span class="eva">daldalol=</span> (dal·dal+ol) — Subtyp A; <strong>Beleg 2</strong> f23v P.12: <span class="eva">eeeoly=</span> ({plant}-Titel) — Subtyp B; <strong>Beleg 3</strong> f24r T.20: <span class="eva">sam.chorly=</span> — T-Klassen-Formel: sham + kor + li; <strong>Beleg 4</strong> f25r T.7: <span class="eva">dair.otaiir.otosy=</span> — Subtyp C; R43 Mehrfachbestätigung (4 Folios, 3 Subtypen) → ★★★★',
@@ -382,6 +433,7 @@ export const RULES = [
   },
   {
     id: 'R55',
+    corpus: 'A',
     focus: '<strong>or-Reduplikation als Kolophon-Abschluss</strong>',
     syntax: '<span class="eva">oro=</span> = <span class="heb-sm">אֹ+ר+אֹ</span> (Licht-Licht-Palindrom) in unmittelbarer Kolophon-Finalposition (<span class="eva">=</span>-Marker)<br>Unterschied zu R15: or-Lexem-beschränkt und palindromisch konstruiert<br>Latente Unterregel der R15-Familie',
     evidence: 'f24v P.5: <span class="eva">oro=</span> — Corpus-Erstbeleg (1 Beleg); oro-Frist abgelaufen (f29v). Validierungsbedarf bei erneutem Auftreten. Herabgestuft von ★★★ auf ★★ Kand. (v8.1)',
@@ -389,6 +441,7 @@ export const RULES = [
   },
   {
     id: 'R56',
+    corpus: 'A',
     focus: '<strong>sho.sho-Emphase</strong> — direkte Wortwiederholung ohne Genitivbrücke',
     syntax: '<span class="eva">sho.sho</span> ohne Brückenpartikel<br>Unterschied zu R24 (<span class="eva">shol·dy·…·shol</span>): keine Genitivbrücke<br>Unterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene',
     evidence: 'f24v P.14: <span class="eva">sho.sho</span> — Corpus-Erstbeleg; f27v P.7: <span class="eva">sho·sho</span> — Folgebeleg (R43 erfüllt: 2 Folios) → ★★★ validiert',
@@ -396,6 +449,7 @@ export const RULES = [
   },
   {
     id: 'R58',
+    corpus: 'A',
     focus: '<strong>3×daiin-Konzentration</strong> in einer Zeile',
     syntax: '3× <span class="eva">daiin</span>-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-Konzentration<br>Unterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt Zeilendichte<br>Unterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit',
     evidence: 'f25v P.2: <span class="eva">dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin</span> — Corpus-Erstbeleg (alle H/C/F einig); f30v — 2. Beleg; f32v P.9: <span class="eva">otchol.daiin.daiin.ctho.daiin.qotaiin</span> — 3. Folio-Beleg (H/C/F/U konsistent); R43-Frist erfüllt: f25v + f30v + f32v = 3 unabhängige Folios → ★★★★ validiert',
@@ -403,6 +457,7 @@ export const RULES = [
   },
   {
     id: 'R59',
+    corpus: 'A',
     focus: '<strong>qo als isolierter Konnektiv-Token</strong>',
     syntax: '<span class="eva">qo</span> als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel)<br>Abgrenzung von R1: R1 = Verbundpräfix (<span class="eva">qo+Stamm</span>); R59 = alleinstehendes Wort<br>In Spr. A (Quire A): max. 1× pro Folio belegbar',
     evidence: 'f1v P.7: <span class="eva">qo.ol.choiees.cheol.dol.cthey-</span> — Erstbeleg (alle 4 Transkriptoren H/C/D/F einig); f28r P.1: Folgebeleg (2. Folio) → R43 erfüllt (f1v + f28r = 2 Folios) → ★★★ validiert',
@@ -410,13 +465,15 @@ export const RULES = [
   },
   {
     id: 'R60',
+    corpus: 'AB',
     focus: '<strong>Pharmakologische Pflanzenteil-Annotation</strong>',
     syntax: '<strong>Layout-Typen:</strong><br><strong>A</strong> (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit)<br><strong>B</strong> (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe)<br><strong>C</strong> (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS)<br><strong>D</strong> (Interweaved: jede Textzeile neben anderem Pflanzenteil)<br><em>Kein <span class="eva">{plant}</span>-Marker = Ganzpflanzen-Präparat (TOTUS)</em><br><strong>Kor. 1 ★★★:</strong> Gilt für Spr. A + B (register-unabhängig)<br><strong>Kor. 2 ★★★:</strong> Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal<br><strong>Kor. 3 ★★★★★:</strong> FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege)<br><strong>Kor. 4 ★★★★★:</strong> Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)',
-    evidence: 'f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant\'s flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)',
+    evidence: 'f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant\'s flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — Beleg 15 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)',
     confidenceStars: 3,
   },
   {
     id: 'R61',
+    corpus: 'AB',
     focus: '<strong>ol+[Ankerwort] — Intensivierungsformel</strong>',
     syntax: '<span class="eva">ol</span> (<span class="heb-sm">עַל</span> = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung“/Konfrontation mit dem genannten Zustand<br>Positionstendenz: häufig unmittelbar vor <span class="eva">{plant}</span>-Marker (Therapie-Direktional)<br>Steigerungsform: <span class="eva">qoldar</span> = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung)<br>Register: Spr. A + B; Quire D + E (cross-register, cross-quire)',
     evidence: '<span class="eva">olsheol</span> (f31r P.11) = über Scheol; <span class="eva">olteedam</span> (f31v P.7) = über das Blut der Zeit; <span class="eva">olaiin</span> (f33v P.6) = über das Auge; <span class="eva">oldam</span> (f34r P.7 + f34v P.2) = über das Blut; <span class="eva">oldar</span> (f34v P.4) = über den Leuchtenden; <span class="eva">olchdaiin</span> (f34v P.7) = über Blässe-Urteil — 6 Belege in einer Sitzung, alle Ankerwörter ★★★★★-Klasse; Steigerungsform: <span class="eva">qoldar</span> (f34v P.4) = qo + ol + dar = dreistufiges Präfix (maximale Intensivierung)',

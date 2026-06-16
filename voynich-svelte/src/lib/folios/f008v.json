@@ -1,5 +1,26 @@
 {
   "folio": "f8v",
+  "registerType": "Herbal (Standard-Kräuterbild, Röhrenblüter-Register) — {plant}-System aktiv",
+  "languageClass": "Sprache A (Currier)",
+  "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006091/full/full/0/default.jpg",
+  "iconographic": {
+    "rules": ["R17", "R18", "R19", "R21", "R60"],
+    "illustrationType": "Eine zentrierte, ganzseitige Pflanze (leicht links versetzt), die den gesamten Mittelbereich des Folios einnimmt; blass-blaugrüner Dreieckslicht­hof hinter dem oberen Pflanzenteil.",
+    "plantMorphology": {
+      "radix": "Orange/braune, faserig-verzweigte Wurzel an der Basis; vollständig textfrei → R60 Kor. 3 (Beleg 15).",
+      "caulis": "Einzelner aufrechter Hauptstängel, dünn, leicht links versetzt; glatte grüne Oberfläche ohne Textur-Annotation.",
+      "folia": "3–4 Paare großer, oval-elliptischer, glattrandiger Blätter in alternierend-gegenständiger Anordnung; mittelgrün; Text erscheint in Segmenten zwischen den Blattniveaus (R60 Typ D).",
+      "flosFructus": "3 terminale Röhrenblüten; bikolores Perigon (rot/orange Kronröhrenspitze, blau-violette Röhrenmitte), geöffnet nach oben; konzentriert im oberen Textblock (FLOS-Block).",
+      "coloring": "Grün (Stängel/Blätter), Rot+Blau (Blüten), Orange/Braun (Wurzel). Orange-RADIX → R60 Kor. 3 aktiv."
+    },
+    "botanicalIdentification": [
+      "Petersen: Plant 15; Mapping-intern: Röhrenblüter / Lungenkraut.",
+      "Wahrscheinlichste Identifikation: *Pulmonaria officinalis* (Gewöhnliches Lungenkraut, Boraginaceae) — röhrenförmige bikolore Blüten (jung rot, reif blau/violett), große ovale Blätter, aufrechter Wuchs. Konf. ★★★★.",
+      "Pharmakologie: *Pulmonaria* als Schleim- und Hustenmittel; Blätter gegen Atemwegserkrankungen. Blüten (FLOS-Block P.1–P.10) = therapeutisch relevanter Teil. Konsistent mit Quire-A-Register (Lungenindikation)."
+    ],
+    "layoutStructure": "17 Paragraphen (P.1–P.17) + kein separates Pflanzenlabel. Zwei Textblöcke: oberer Block (P.1–P.11, FLOS/obere CAULIS-Höhe, ~10 Zeilen) + unterer Block (P.12–P.17, untere FOLIA/CAULIS-Basis, ~5 Zeilen). R60 Typ D (Interweaved): {plant}-Marker in 13 von 17 Paragraphen als Unterbrechungs-Marker. Interner Abschnittskolophon P.11: sorain={plant} (Einzeltoken, neuer Typ). Abschlusskolophon P.17: dain·chear·daiin={plant} (R21-Typ daiin=). Quire-A-Abschlussmarkierung SE-Ecke (^pm9). RADIX stumm (R60 Kor. 3 Beleg 15)."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f008v_tr.txt",
     "date": "1998-12-11",

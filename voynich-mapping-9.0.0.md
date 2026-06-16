@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 8.9.7 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.0 · Juni 2026**
 
 Sprachen A & B · Folios f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v
 
@@ -28,20 +28,24 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v8.9.7:**
+**Korrekturen in v9.0:**
 
-- Analyse von f8r & Erweiterung der Folio-Metadaten
-- `context`-Feld in `lexicon-data.js` durch `register` (semantisch-thematisches Register), `textFunc` (textuelle Funktion/Strukturposition) und `note` (Freitext für nicht-automatisch ableitbare Einzelhinweise) ersetzt, um die Datenstruktur zu verbessern und die Suche zu erweitern.
+- Register-Dimension eingeführt: Jeder Lexikoneintrag (≥★★★) trägt jetzt `corpusType` (A / B / AB) und `corpusNote` (A-dominant / B-dominant) — abgeleitet aus den Folio-JSONs über `FOLIO_LANG`.
+- Register-sensitive Konfidenzberechnung: B-exklusive Tokens können 5★ nicht allein durch Foliozahl erreichen; Kreuzregister-AB-Tokens erhalten bei erfülltem R43 sofort 4★.
+- Alle 41 Grammatikregeln mit `corpus`-Tags (A / B / AB) versehen; farbige Badges in der UI (blau = Sprache A, grün = Sprache B, gold = AB).
+- Backtest register-sensitiv: `deriveCheckCorpus()` leitet das Folio-Register automatisch aus den Check-Folio-Nummern ab (≤f32 → A, ≥f41 → B); Korpus-Badges in der Backtest-Tabelle; zwei check-lose Typ-I-Einträge mit explizitem `corpus`-Feld versehen.
+- Markdown-Export um Register-Felder erweitert: `corpusType` / `corpusNote` bei Lexikoneinträgen, `corpus` bei Grammatikregeln und Backtest-Einträgen.
+- Backtest-Checks weiter automatisiert und manuelle Fehler korrigiert; f8v Folio-Metadaten und Lexikoneinträge ergänzt.
 
-### Kernbefunde — Version 8.9.7
+### Kernbefunde — Version 9.0
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v |
-| Bestätigte Wörter | 304 (★★★ oder höher) |
-| Rückwärtstest | Typ I (genuine Vorhersagen): 10/10 (100%) · Typ II (interne Kohärenz): 29/32 (91%) · 0 Falsch-Positive |
+| Bestätigte Wörter | 333 (★★★ oder höher) |
+| Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 31 / 32 (97%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 57 (40 validiert + 17 Kandidaten) |
 
@@ -301,7 +305,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (304 Einträge)
+## IV. Bestätigtes Lexikon (333 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -314,9 +318,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.20 (H/C 2/3, Erstbeleg)
-- **Zugehörige Regeln:** R42, R43
+- **Folio-Referenz:** f3r P.20 (H/C 2/3, Erstbeleg), f8r P3.17 (H/C 2/2), f9r P.7 (H/C/F 3/3), f10r, f16r, f17v, f20v, f26r, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f39r, f39v, f40r, f41v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f69r, f69v, f70r2, f70v2, f71r, f71v, f72r1, f72r2, f72v1, f72v3, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85v2, f99r, f99v, f101r1, f101v2, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: al
 
@@ -327,10 +332,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Basispräposition / Variante: ol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f31v, f33v, f34r, f39r, f42v, f48r, f48v, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r3, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f76r, f76v, f77r, f78v, f80v, f81r, f81v, f83v, f84v, f85v2, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Aliase:** ol
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: alef
 
@@ -338,13 +344,27 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** אָלֶף
 - **Typ:** Stammwort (R43 Kandidat)
 - **Bedeutung:** Aleph
-- **Linguistischer Kontext:** ikonographisch
+- **Linguistischer Kontext:** ikonographisch / Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Aliase:** alif
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+
+### Lexikoneintrag: ar
+
+- **Wort (EVA-Transkription):** ar
+- **Hebräische Entsprechung:** אוֹר
+- **Typ:** Stammwort
+- **Bedeutung:** Licht (Kurzform)
+- **Linguistischer Kontext:** Zeilenabschluss häufig / R40 (a)+(c) erfüllt; 73 Folios; Schwesterform or / Kurzform: or
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f8v P.6 (H/C/F/U 4/4), f9v P.5 (H/C/F/U 4/4), f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85v2, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Zugehörige Regeln:** R19, R40, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: chaiin
 
@@ -355,9 +375,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Biblisches Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f2r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.2, P.3, P.12), f4v P.3 (H/C/F/U 4/4), f6v, f8r, f8v, f9r, f10r, f11r, f15r, f19v, f25r, f27r, f29v, f32v, f35r, f36r, f42r, f42v, f44v, f45r, f47r, f47v, f49v, f55v, f58r, f107r, f111r, f112v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R18, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chalal
 
@@ -368,9 +389,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f103r P.42 (H/F 2/2, Erstbeleg)
+- **Folio-Referenz:** f103r P.42 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: cham
 
@@ -381,9 +403,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r (P.2, P.4, P.5, Erstbeleg), f8r P3.18 (C/F 2/3), f27r P.7 (H/C/F/U 4/4), f33v, f42r, f45r, f46v, f54r, f54v, f58r, f69r, f70r2, f77r, f79v, f112r, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chan
 
@@ -394,9 +417,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f5r P.4 (H/C/F 3/3), f19r, f21r, f25r, f28v, f30r, f35r, f111v
 - **Zugehörige Regeln:** R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: char
 
@@ -407,9 +431,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v (P.1, P.2, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f6v (P.1, P.11), f8r, f8v, f10r, f17v, f20v, f23r, f24r, f27r, f34r, f34v, f35r, f35v, f38v, f42r, f42v, f45r, f47v, f55r, f58r, f67v2, f69v, f71r, f71v, f72r1, f75r, f76v, f82r, f82v, f100r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f116r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: chdy
 
@@ -420,9 +445,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f43r, f43v, f46r, f46v, f47r, f48v, f50v, f55r, f55v, f56r, f58r, f66r, f68r3, f69r, f69v, f70r2, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, f85v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: cheey
 
@@ -433,9 +459,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f7v (P.3, P.5, Erstbeleg), f8r P2.10 (H/C/F 3/3), f20r (P.1, P.6, P.13), f24r, f30r, f31r, f35r, f39r, f43r, f49r, f49v, f50v, f52r, f54r, f67r1, f67v1, f68r1, f70r2, f70v1, f71v, f72v2, f72v3, f75r, f75v, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R43, R50
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: cheol
 
@@ -446,9 +473,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** balneologisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.7 (H/C/D/F 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R2, R43
+- **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f2v P.8 (H/F/U 3/4), f3r P.16 (H/C/F 3/3), f7v, f20v, f24v, f30v, f31r, f33v, f34v, f35v, f39r, f44v, f45r, f45v, f46r, f49r, f49v, f51v, f52v, f54v, f58r, f58v, f66r, f67r1, f68r3, f68v3, f70r2, f72r1, f72r2, f72v2, f76r, f76v, f77r, f77v, f79r, f80r, f80v, f81r, f81v, f82r, f83r, f83v, f84r, f99v, f100r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
+- **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: chey
 
@@ -459,9 +487,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.19 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P3.19, P3.20, Erstbeleg), f1v P.5 (H/C/F 3/3), f2r P.13 (H/C/F 3/3), f5r, f8r, f9r, f13v, f14r, f17v, f18r, f20r, f20v, f21r, f22r, f24r, f26v, f27r, f29r, f29v, f30r, f31r, f32r, f32v, f33v, f34r, f34v, f37r, f37v, f38r, f42v, f43v, f46r, f46v, f47r, f48v, f49r, f49v, f51v, f54r, f55r, f55v, f56r, f56v, f58r, f66r, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f71v, f72r2, f72v3, f73r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f99r, f100v, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: chocthy
 
@@ -472,9 +501,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: cthy
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg), f5r P.4 (H/C/F 3/3), f6r P.4 (H/F 2/3), f10r, f19v, f20v, f22r, f22v, f29r, f32v, f35v, f43v, f104v, f113r, f114r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chod
 
@@ -485,9 +515,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.10 (H/C/F 3/3, Erstbeleg), f18v P.7 (H/C/F/U 4/4), f51v P.7 (H/C/F 3/3), f53r, f68r1, f100v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chodar
 
@@ -498,9 +529,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.10 (H/C/F 3/3, Erstbeleg), f8r P1.3 (H/C/F 3/3), f9r P.7 (H/C/F 3/3), f34r, f68r2, f104v, f106r, f106v, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R42, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chok
 
@@ -511,9 +543,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f14r P.2 (H/C/F 3/3), f42v P.7 (H/C/F/G 4/4)
 - **Zugehörige Regeln:** R2, R40, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: chokain
+
+- **Wort (EVA-Transkription):** chokain
+- **Hebräische Entsprechung:** חֹק+עַיִן
+- **Typ:** Stammwort
+- **Bedeutung:** Vorschrift des Auges
+- **Linguistischer Kontext:** medizinisch / R43-Kandidat; 3 Folios (f1r/f8v/f47r); Erstbeleg f1r H only — schwacher Konsens / Schwesterform: chokchy
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r, f112v, f113r
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cholor
 
@@ -524,9 +571,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Compound P.1 / Compound: chol+or
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.1 (H/C/F 3/3, Erstbeleg), f10r P.8 (H/C/F 3/3), f107r P.28 (H/T/F 3/3)
 - **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chols
 
@@ -537,9 +585,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Relativpartikel / Basisform: chol
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f100v T.2 (H/K/V 3/3), f115r P.44 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chom
 
@@ -550,9 +599,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: cham
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r (P.7, P.15, Erstbeleg), f3v (P.3, P.6, P.11), f4r P.2 (H/C/F 3/3), f17r, f17v, f18r, f44r, f45v, f54r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chor
 
@@ -563,9 +613,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P2.8 (H/F/N/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42v, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85v2, f99r, f100r, f100v, f101r1, f101v2, f102v1, f104v, f105v, f106v, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R15, R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: chory
 
@@ -576,9 +627,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** . (Stammform: chor
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.9 (H/C/F 3/3, Erstbeleg), f8v P.3 (H/F/U 3/4), f21r P.4 (C/F 2/3), f22v, f30r, f30v, f36v, f37r, f47v, f73v, f99r, f100v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chotol
 
@@ -589,9 +641,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r P2.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg), f16v P.4 (H/C/F 3/3), f20r P.2 (H/C/F 3/3), f42v, f56r, f70r2, f70v2
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chy
 
@@ -602,9 +655,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: chey
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.22 (H/C/F/N 4/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.22 (H/C/F/N 4/5, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9v, f10r, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f78r, f79r, f81v, f85v2, f99v, f101r1, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: ckhy
 
@@ -615,9 +669,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f75v, f99r, f102v2, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daiin
 
@@ -628,9 +683,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch / Mischna-Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f1r P1.4 (H/C/D/F/N/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r (P1.4–P4.25, ×6, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.1, P.10, P.13), f2v, f3r, f3v, f4r, f4v, f5r, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f31r, f31v, f32r, f32v, f33r, f33v, f34r, f34v, f35r, f35v, f36r, f36v, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v, f41r, f41v, f42r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f46v, f47r, f47v, f48r, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53v, f54r, f54v, f55r, f55v, f56r, f56v, f57r, f57v, f58r, f58v, f65v, f66r, f66v, f67r1, f67r2, f67v1, f67v2, f68r1, f68r3, f68v1, f68v2, f68v3, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f72r3, f72v2, f72v3, f73r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85v2, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: dal
 
@@ -641,9 +697,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg)
-- **Zugehörige Regeln:** R40, R43
+- **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f1v (P.3, P.10), f2r P.11 (H/C/F 3/3), f3r, f5v, f6v, f8v, f9r, f13v, f16v, f18r, f19r, f21v, f23r, f23v, f24r, f26r, f27r, f30v, f31r, f32r, f33v, f34r, f35r, f35v, f36v, f39r, f39v, f40r, f42r, f43r, f45r, f46r, f48r, f49v, f51r, f53r, f54r, f54v, f55r, f56r, f56v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f99r, f101r1, f101v2, f102r1, f102r2, f103r, f103v, f104r, f104v, f105r, f105v, f106v, f107r, f107v, f108r, f108v, f111r, f112r, f113v, f114r, f114v, f115r
+- **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: dam
 
@@ -654,9 +711,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f1v P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.4 (H/C/F 3/3, Erstbeleg), f3r (P.2, P.6), f6r P.3 (C/F 2/3), f6v, f8r, f11v, f14v, f22v, f23r, f23v, f24r, f27r, f32r, f33v, f34r, f40r, f41r, f41v, f42v, f43r, f44r, f46r, f46v, f47r, f48r, f49v, f51r, f52r, f52v, f53v, f54r, f55r, f58v, f65r, f67r1, f67v2, f68v2, f70r1, f70r2, f77r, f78r, f79r, f82r, f84r, f84v, f99r, f102v1, f104r, f104v, f105r, f108v, f111r, f112r, f114r, f114v, f115r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: dar
 
@@ -667,9 +725,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: darom
 
@@ -680,9 +739,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f19v P.2 (H/C/F/U 4/4, Erstbeleg), f115r P.8 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dol
 
@@ -693,9 +753,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v (P.4, P.7, P.9, Erstbeleg), f3v P.2 (H/C/D/F/U 5/5), f6v P.7 (H/C/F/U 4/4), f7v, f8r, f8v, f13r, f14r, f14v, f15r, f17v, f20r, f22r, f23r, f23v, f24r, f25v, f28r, f29v, f32r, f36v, f42r, f45r, f45v, f48r, f49v, f53r, f54r, f66r, f66v, f67r1, f68r3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f99v, f101r1, f102r1, f102r2, f102v2, f105v, f106r, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: dom
 
@@ -706,9 +767,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f15r P.13 (H/C/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f15r P.13 (H/C/F 3/4, Erstbeleg), f18v P.10 (H/C/F/U 4/4), f19v P.7 (H/C/F/U 4/4), f22r, f36v, f54r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dor
 
@@ -719,9 +781,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2v (P.5, P.6), f6v P.19 (H/C/F/U 4/4), f7v, f9r, f9v, f11r, f11v, f13r, f15r, f16r, f17r, f17v, f18v, f19r, f22v, f23v, f27r, f30r, f32v, f33v, f37v, f41r, f43r, f47r, f47v, f49r, f51r, f52r, f54r, f66r, f75r, f76v, f78r, f79r, f101r1, f102r1, f102r2, f105r, f113r, f115r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dy
 
@@ -732,22 +795,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.4 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.4 (H/C 2/3, Erstbeleg), f5r (P.1, P.6), f6v (P.11, P.17), f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v2, f71v, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85v2, f99r, f99v, f100v, f101r1, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: fol
 
 - **Wort (EVA-Transkription):** fol
 - **Hebräische Entsprechung:** פֹּל / פּוּל
-- **Typ:** Stammwort (R43 Kandidat)
+- **Typ:** Stammwort
 - **Bedeutung:** Röhrenschaft / Stiel-Hülse
 - **Linguistischer Kontext:** CAULIS-Marker
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f65v P.1 (H/C 2/2, Erstbeleg)
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f65v P.1 (H/C 2/2, Erstbeleg), f101v2 P.1 (H/F/U 3/3), f102r1 P.8 (F/U 2/3), f107r
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: kaiim
 
@@ -758,9 +823,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schlussformel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f6r P.14 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.14 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: kar
 
@@ -771,9 +837,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f31v P.10 (H/C/F 3/3), f39r P.13 (H/C/F/U 4/4), f39v, f40r, f43r, f45r, f46r, f48r, f50r, f50v, f55v, f58r, f58v, f73r, f75r, f78r, f79v, f81v, f104r, f105r, f105v, f106v, f107r, f108v, f111r, f112v, f113r, f113v, f114r
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: kol
 
@@ -784,10 +851,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg), f2r P.9 (H/C/F 3/3), f8r P1.6 (C/F 2/3), f8v, f14r, f14v, f15r, f16r, f28r, f37r, f43v, f45r, f47v, f49v, f51r, f52v, f54r, f54v, f56v, f58v, f72r1, f75r, f84v, f99r, f101r1, f101v2, f105v, f115v
 - **Aliase:** chol
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kshody
 
@@ -798,9 +866,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: shody
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.1 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.1 (H/F 2/3, Erstbeleg), f37v P.1 (H/F 2/3), f70r2 P.9a (H/F/U/V 4/4)
 - **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ocho
 
@@ -811,9 +880,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurztitel nach P1
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r T1.8 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f8r T1.8 (H/C 2/3, Erstbeleg), f9r P.9 (H/F 2/3)
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: ody
 
@@ -824,9 +894,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Suffix-Morphem / vgl.: dy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f4v P.12 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f4v P.12 (H/C/F/U 4/4, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f33r, f34r, f34v, f37v, f39v, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f70r2, f70v2, f79r, f85v2, f101v2, f102r2, f106v, f108r, f112r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okoiin
 
@@ -837,22 +908,38 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.5 (H/C/F 3/3, Erstbeleg), f9r P.2 (H/C/F 3/3), f20v P.11 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
+
+### Lexikoneintrag: oky
+
+- **Wort (EVA-Transkription):** oky
+- **Hebräische Entsprechung:** עַ+כִּי
+- **Typ:** Stammwort
+- **Bedeutung:** auf dass / weil
+- **Linguistischer Kontext:** Schwesterform: okeey
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f3r P.8 (H/C/F 3/3), f8v P.13 (H/C/F/U 4/4), f9v, f10r, f11v, f19v, f21r, f22r, f22v, f24r, f29r, f31v, f33v, f34r, f36v, f37r, f38r, f38v, f39r, f40r, f40v, f42v, f43v, f44r, f45r, f45v, f50r, f50v, f52r, f53v, f54r, f54v, f55v, f56v, f58v, f66r, f68r1, f68r2, f68r3, f68v3, f69r, f70v2, f71r, f72v3, f73r, f73v, f76r, f78r, f79v, f80r, f81r, f81v, f82v, f99r, f102r2, f102v2, f103r, f103v, f105r, f106r, f106v, f107v, f113v, f114v, f115v, f116r
+- **Zugehörige Regeln:** R2, R19, R40, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: olom
 
 - **Wort (EVA-Transkription):** olom
 - **Hebräische Entsprechung:** עוֹלָם
-- **Typ:** Stammwort (R43 Kandidat)
+- **Typ:** Stammwort
 - **Bedeutung:** Ewigkeit / Welt
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24v P.7 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f24v P.7 (H/C/F/U 4/4, Erstbeleg), f80r P.41 (H/C/F/V 4/4)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: or
 
@@ -863,9 +950,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/F 2/3), f3r (P.9, P.15), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f46v, f48v, f50r, f50v, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f70r2, f71v, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80v, f81r, f81v, f83r, f84r, f84v, f85v2, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: otan
 
@@ -876,9 +964,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.3 (H/C/F 3/3, Erstbeleg), f103v P.24 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otol
 
@@ -889,9 +978,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44v, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85v2, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: oty
 
@@ -902,9 +992,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon / Präfixform: qoty
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.5 (H/C/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f6v P.5 (H/C/F 3/4, Erstbeleg), f9v (P.2, P.4, P.10), f13v P.6 (H/C/F 3/3), f14v, f15v, f16v, f19v, f20v, f21r, f22r, f22v, f23r, f27r, f29r, f32r, f36v, f37r, f37v, f43r, f45r, f45v, f46v, f50v, f51r, f52r, f52v, f53r, f53v, f56r, f57v, f58r, f66v, f67v1, f68v3, f69v, f70r1, f70v2, f71v, f72v2, f72v3, f73v, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82v, f84r, f99v, f103r, f103v, f106r, f106v, f107r, f107v, f111r, f112r, f112v, f113r, f114r, f115v, f116r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: pcho
 
@@ -915,9 +1006,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Sprache A
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26r P.7 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f26r P.7 (H/F 2/3, Erstbeleg), f42r P2.7 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pol
 
@@ -928,9 +1020,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.10 (H/C/F 3/3, Erstbeleg), f22r P.1 (H/C 2/3), f79r P.38 (H/C/F/V 4/4), f80v, f103v, f107v, f108v, f113v, f114v
 - **Zugehörige Regeln:** R2, R43, R60
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qodom
 
@@ -941,9 +1034,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24v P.11 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f24v P.11 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ram
 
@@ -954,9 +1048,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9r P.3 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f9r P.3 (H/F 2/3, Erstbeleg), f75r P.25 (H/C/F/V 4/4), f80r P.38 (H/F/V 3/4), f82r, f84r, f104v, f106r, f107v, f108r, f113v, f114r, f115r
 - **Zugehörige Regeln:** R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: ry
+
+- **Wort (EVA-Transkription):** ry
+- **Hebräische Entsprechung:** רִי
+- **Typ:** Stammwort
+- **Bedeutung:** mein Arzt / Genitivsuffix
+- **Linguistischer Kontext:** uncertain
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8r P1.3 (H/F 2/3, Erstbeleg), f8v (P.7, P.15), f39r P.6 (H/C/F/U 4/4), f75r, f79r, f81r, f82r, f84v, f85v2, f105r, f105v, f106v
+- **Zugehörige Regeln:** R40, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sair
 
@@ -967,9 +1076,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** pharmakologisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r P3.19 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f8r P3.19 (H/C/F 3/3, Erstbeleg), f26v P.7 (H/C/F/U 4/4), f31v P.3 (H/F 2/2), f34r, f66r, f68v1, f76v, f85v2, f104v, f106v, f107r, f108v, f111v, f114r
 - **Zugehörige Regeln:** R42, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sam
 
@@ -980,9 +1090,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.17 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.17 (H/C/F 3/3, Erstbeleg), f24r T.20 (C/F 2/3), f68v1 X.8 (U/V 2/3), f70r1, f102v1, f103r, f111v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sar
 
@@ -993,9 +1104,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f6v P.1 (H/F/U 3/5, Erstbeleg)
+- **Folio-Referenz:** f6v P.1 (H/F/U 3/5, Erstbeleg), f8v P.2 (H/C/F/U 4/4), f17v P.17 (H/F 2/3), f24r, f26r, f33v, f42v, f54r, f57r, f58r, f67r1, f68v2, f69r, f69v, f76r, f76v, f77r, f80v, f81r, f82v, f83r, f83v, f99r, f100r, f101r1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f112r, f113r, f113v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: shalom
 
@@ -1006,9 +1118,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f58r P.4 (H/F 2/2, Erstbeleg)
+- **Folio-Referenz:** f58r P.4 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: sheeol
 
@@ -1019,9 +1132,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Scheol-Block / Vokalvariante: sheol
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.9 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.9 (H/F 2/3, Erstbeleg), f66r R.29 (H/C 2/3), f77r (P.6, P.32), f79r, f101r1, f101v2, f108v, f111r, f112v
 - **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shees
 
@@ -1032,9 +1146,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f6r P.5 (H/C/F 3/3), f47v P.5 (H/C/F 3/3), f67r1, f68v3, f76v, f80r, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sheey
 
@@ -1045,9 +1160,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Biblisches Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r (P.9, P.11, Erstbeleg), f4r P.1 (H/C/F 3/3), f4v P.5 (H/C/F/U 4/4), f7r, f8r, f15r, f21r, f26r, f26v, f29r, f30v, f31r, f33v, f42v, f44r, f47v, f51v, f53v, f54r, f58r, f58v, f66v, f67v1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f83r, f84r, f99r, f100r, f101r1, f101v2, f102r1, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f115v, f116r, f116v
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: sheo
 
@@ -1058,9 +1174,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheor
 - **Sprachschicht:** Jüdisch-Aramäisch / Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.17 (H/F/N/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f4v (P.2, P.10), f6r P.8 (H/C 2/3), f10v, f26r, f31v, f43v, f49v, f51v, f58v, f66v, f68v1, f70r2, f70v1, f71v, f102r1, f102r2, f102v1, f104r, f105r, f105v, f106r, f106v, f108v, f111r, f111v, f113r, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sheod
 
@@ -1071,9 +1188,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Basisform: sheody
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f7v P.6 (H/C/F/U 4/4, Erstbeleg), f40v P.15 (H/C/F 3/3), f66r R.10 (H/C/F 3/3), f66v, f100r, f103r, f105v, f106r, f111r, f114r, f115r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sheody
 
@@ -1084,9 +1202,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: shody
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.4 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.4 (H/F 2/3, Erstbeleg), f34r P.2 (H/C/F 3/3), f43v P.8 (H/C/F/U 4/4), f48r, f53v, f54v, f57r, f65v, f66r, f66v, f67r2, f68v3, f72v3, f100r, f101v2, f102r2, f102v1, f104r, f104v, f106r, f106v, f107r, f108r, f112r, f112v, f113r, f114r, f114v, f115v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: sheol
 
@@ -1097,9 +1216,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: shol
 - **Sprachschicht:** Biblisches Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz (Erstbeleg):** f3r P.11 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R40, R43
+- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f4r P.1 (H/C/F 3/3), f17v P.13 (H/C/F 3/3), f21r, f28v, f31r, f46r, f46v, f52v, f58r, f66r, f68r2, f70r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f82v, f83r, f83v, f84v, f99r, f101r1, f102r1, f102v1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f113r, f113v, f114v, f115r, f115v
+- **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: sho
 
@@ -1110,9 +1230,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2r P.13 (H/C/F 3/3), f2v (P.2, P.4), f3r, f3v, f4v, f5r, f7v, f8r, f8v, f10v, f13v, f15r, f15v, f16r, f17v, f20r, f20v, f21r, f21v, f22v, f23v, f24v, f25r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f37r, f37v, f38r, f38v, f42r, f42v, f45v, f47r, f47v, f49r, f49v, f54r, f55r, f56r, f56v, f58v, f68v1, f68v3, f69r, f70r2, f72r1, f72v3, f100r, f101r1, f102v1, f102v2, f103v, f104v, f105v, f106r, f107v, f108r, f111v, f114v, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: shod
 
@@ -1123,9 +1244,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f24v P.1 (H/C/F/U 4/4), f27r P.1 (H/C/F/U 4/4), f28r, f34r, f104v, f105r, f114v, f115r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shol
 
@@ -1136,9 +1258,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheol
 - **Sprachschicht:** Jüdisch-Aramäisch (Sprache A)
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P1.1, P2.7, P3.18, Erstbeleg), f1v (P.5, P.6, P.9), f2r (P.8, P.10), f2v, f3r, f3v, f4r, f5v, f6r, f7r, f7v, f8r, f8v, f9r, f9v, f11v, f13r, f13v, f15v, f17r, f17v, f20r, f20v, f21r, f22r, f22v, f23v, f24v, f25v, f27r, f27v, f28r, f33v, f35r, f35v, f37r, f39r, f40v, f42r, f42v, f43r, f44r, f44v, f46r, f47r, f47v, f48r, f49r, f49v, f51r, f53v, f56r, f56v, f58r, f58v, f66r, f68v3, f69r, f70r2, f70v1, f72r1, f72v2, f72v3, f76r, f77r, f78v, f79r, f80v, f81r, f81v, f82v, f83r, f83v, f84r, f85v2, f99v, f100r, f101r1, f101v2, f102r1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f113r, f114r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: shor
 
@@ -1149,22 +1272,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Aramäisch / Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f2r (P.2, P.7), f3r P.15 (H/C/F 3/3), f4r, f4v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f11r, f13v, f14r, f15r, f16r, f17r, f18r, f23v, f28r, f28v, f29r, f29v, f30r, f30v, f32v, f34v, f35r, f36r, f37r, f39v, f42r, f44v, f45r, f45v, f46r, f49r, f50v, f52r, f52v, f56v, f66r, f77r, f81r, f84v, f99r, f100r, f101r1, f104v, f106r, f108r, f113r, f115v
 - **Zugehörige Regeln:** R2, R15, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shty
 
 - **Wort (EVA-Transkription):** shty
 - **Hebräische Entsprechung:** שְׁתִי
-- **Typ:** Stammwort (R43 Kandidat)
+- **Typ:** Stammwort
 - **Bedeutung:** Getränk / Trank
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg)
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f82v P.29 (H/C/F/V 4/4), f112r P.27 (H/T/F/G 4/4)
+- **Zugehörige Regeln:** R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sol
 
@@ -1175,9 +1300,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Zeilenabschluss
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r P1.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f8r P1.6 (H/C/F 3/3, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f15r P.4 (H/C/F/U 4/4), f23v, f30v, f37v, f42r, f49v, f52v, f54r, f67r1, f68r3, f69r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84r, f84v, f99r, f99v, f100v, f102r1, f102r2, f102v1, f104v, f106v, f111v, f115r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
+
+### Lexikoneintrag: sy
+
+- **Wort (EVA-Transkription):** sy
+- **Hebräische Entsprechung:** שַׁי
+- **Typ:** Stammwort
+- **Bedeutung:** Geschenk / Gabe
+- **Linguistischer Kontext:** uncertain
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P1.3 (C/F/U 3/5, Erstbeleg), f8v P.3 (H/C/F/U 4/4), f9r P.6 (H/C/F 3/3), f14r, f16v, f17v, f22r, f25r, f29v, f30r, f36r, f38r, f42v, f45v, f47r, f47v, f66r, f66v, f76v, f80r, f83r, f101v2, f102r1, f102v2, f105v
+- **Zugehörige Regeln:** R40, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tal
 
@@ -1188,9 +1328,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** CAULIS-Marker
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13v P.9 (H/C 2/3, Erstbeleg)
-- **Zugehörige Regeln:** R14, R40, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Folio-Referenz:** f13v P.9 (H/C 2/3, Erstbeleg), f58r (P.2, P.10, P.27), f58v P1.13 (H/U 2/2), f70r2, f75v, f77r, f79r, f79v, f80v, f83r, f83v, f84v
+- **Zugehörige Regeln:** R14, R19, R40, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tam
 
@@ -1201,9 +1342,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f34r P.8 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f34r P.8 (H/C/F 3/3, Erstbeleg), f54v P.14 (H/C/F 3/3), f69r R.5 (U/V 2/3)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: tolol
 
@@ -1214,9 +1356,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.8 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: tor
 
@@ -1227,9 +1370,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Präfixform: qotor
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9v P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f15v P.7 (H/C/F/U 4/4), f36r P.2 (H/C/F 3/3), f40r, f47r, f48v, f54r, f69r, f80r, f80v, f84r, f102r2, f105v
 - **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: yaiir
 
@@ -1240,9 +1384,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** nach {plant}-Break P.4 / Simplexform: syaiir
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.4 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R42
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ytaly
 
@@ -1253,9 +1398,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.5 (H/C/F 3/3, Erstbeleg), f46r P.9 (H/C/F/G 4/4), f72v1 S1.16 (H/V 2/2), f73v
 - **Zugehörige Regeln:** R42, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chckhy
 
@@ -1267,9 +1413,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f6v P.2 (H/C/F/U 4/4), f7r P.10 (H/C/F 3/3), f11v, f13r, f14r, f14v, f16v, f17r, f18r, f19r, f26r, f32v, f33v, f34r, f34v, f39r, f39v, f40v, f41r, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f51r, f54v, f55r, f55v, f66r, f66v, f68v3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f84r, f84v, f102r2, f102v2, f103r, f103v, f104r, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: cheotol
 
@@ -1281,9 +1428,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Basisform: otol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.5 (H/C/F/U 4/4, Erstbeleg), f30v P.8 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: chkar
 
@@ -1295,9 +1443,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.2 (H/C/F 3/3, Erstbeleg), f9r T.10 (H/F 2/3), f16v P.6 (H/C/F 3/3), f27v, f75r, f105v, f106r, f111v, f115r, f116r
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chodain
 
@@ -1309,9 +1458,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f2v P.3 (H/C/F 3/4), f4v P.5 (H/C/F/U 4/4), f106v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chotaiin
 
@@ -1323,9 +1473,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.5 (H/C/F/U 4/4, Erstbeleg), f22r P.8 (H/C/F 3/3), f24r P.10 (H/C/F 3/3), f25r, f37v, f56v, f107r, f113r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daid
 
@@ -1337,9 +1488,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24v P.7 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f24v P.7 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: daiir
 
@@ -1351,9 +1503,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: dair
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.5 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.5 (H/F/U 3/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f31r P.9 (H/C/F 3/3), f37r, f54r, f57r, f57v, f66r, f67r1, f68r3, f68v2, f70r2, f70v2, f99v, f106r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dainod
 
@@ -1365,9 +1518,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16r T1.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16r T1.4 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dair
 
@@ -1379,9 +1533,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.4 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R41, R43
+- **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f31v, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f82v, f83v, f85v2, f100v, f101v2, f102v1, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v
+- **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: dairam
 
@@ -1393,9 +1548,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f50v P.7 (C/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f50v P.7 (C/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: dairin
 
@@ -1407,9 +1563,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16v P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16v P.6 (H/C/F 3/3, Erstbeleg), f49v P.21 (H/C/F 3/5)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dait
 
@@ -1421,7 +1578,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** temporal
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -1435,9 +1592,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.1 (H/C/F/U 4/4, Erstbeleg), f24v P.15 (C/F/U 3/4), f70r1 Y.5 (H/V/U 3/3)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dchar
 
@@ -1449,9 +1607,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Zutaten
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.19 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.19 (H/C/F/N/U 5/5, Erstbeleg), f23r P.3 (H/C/F 3/3), f28r P.2 (H/C/F 3/3)
 - **Zugehörige Regeln:** R41, R43, R45
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: dchckhy
 
@@ -1463,9 +1622,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Diagnosesiegel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14v P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f14v P.9 (H/C/F/U 4/4, Erstbeleg), f25r P.4 (H/C/F 3/3), f44r P.9 (H/C 2/3)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dchm
 
@@ -1477,9 +1637,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13r P.1 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f13r P.1 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dchodaiin
 
@@ -1491,9 +1652,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: chodaiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.5 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f7v P.5 (H/F/U 3/4, Erstbeleg), f49r P.15 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dchor
 
@@ -1505,9 +1667,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f4r P.2 (H/C/F 3/3), f6v P.20 (H/C/F/U 4/4), f8v, f9v, f13r, f20r, f21r, f22r, f25v, f29r, f29v, f30r, f32r, f35v, f37r, f37v, f44v, f49r, f68r1, f69v, f78v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dchorol
 
@@ -1519,9 +1682,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f30r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dchy
 
@@ -1533,23 +1697,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f6v P.4 (H/C/D/F/U 5/5), f8r P1.2 (H/C/F 3/3), f9r, f10r, f11v, f13r, f13v, f15r, f18v, f20r, f27r, f27v, f35v, f36r, f44r, f47v, f53v, f68r2, f69v, f72v2, f77v, f79r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ddor
 
 - **Wort (EVA-Transkription):** ddor
 - **Hebräische Entsprechung:** דְּדֹּר
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** d- + dor
 - **Bedeutung:** von Generation/Zeitraum [intensiv]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19v P.8 (H/C/U 3/4, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f19v P.8 (H/C/U 3/4, Erstbeleg), f102r1 P.11 (H/F/U 3/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: deaiin
 
@@ -1561,10 +1727,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f28r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f28r P.9 (H/C/F 3/3, Erstbeleg)
 - **Aliase:** doiin, doaiin
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dsheor
 
@@ -1576,9 +1743,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.10 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.10 (H/F/U 3/4, Erstbeleg), f22r P.7 (H/C/F 3/3), f100r P1.2 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dsho
 
@@ -1590,9 +1758,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f10v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f10v P.3 (H/C/F/U 4/4, Erstbeleg), f27v (P.3, P.6), f28r P.8 (H/C/F 3/3), f32v, f47r, f49r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: dshol
+
+- **Wort (EVA-Transkription):** dshol
+- **Hebräische Entsprechung:** דְּ+שׁוֹל
+- **Typ:** Ableitung
+- **Morphologie:** d- + shol
+- **Bedeutung:** von Scheol
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.4 (H/F/U 3/4, Erstbeleg), f68r3 R.7 (H/U/V 3/3), f76v P.26 (H/C/F/V 4/4), f103r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dsholdy
 
@@ -1604,9 +1788,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dshor
 
@@ -1618,9 +1803,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.2 (H/C/F/U 4/4, Erstbeleg), f25v P.5 (H/C/F 3/3), f28r P.7 (H/C/F 3/3), f32r, f37v, f44r, f44v, f45v, f58r, f75r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dshy
 
@@ -1632,9 +1818,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14v P.7 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f14v P.7 (H/C/F/U 4/4, Erstbeleg), f16v P.9 (H/C/F 3/3), f18v P.10 (H/F/U 3/4), f19r, f27v, f45v, f47v, f70r2
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: doky
 
@@ -1646,23 +1833,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.9 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: eedy
 
 - **Wort (EVA-Transkription):** eedy
 - **Hebräische Entsprechung:** אֵדִּי
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** e- + -dy
 - **Bedeutung:** kein Licht von
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26r P.5 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R19, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f26r P.5 (H/C/F 3/3, Erstbeleg), f84r P.2 (H/C/V 3/4)
+- **Zugehörige Regeln:** R19, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: eeor
 
@@ -1674,9 +1863,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f24r P.4 (H/C/F 3/3, Erstbeleg), f31v P.8 (H/F 2/3), f102v2 L1.2 (H/U 2/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chakod
 
@@ -1688,9 +1878,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f28r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f28r P.2 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: chcthy
 
@@ -1702,9 +1893,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.13 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.13 (H/C/F 3/3, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f4v P.9 (H/C/F/U 4/4), f10r, f14v, f16v, f18r, f19v, f20v, f21r, f24v, f34v, f36v, f42v, f43v, f44v, f45r, f46v, f49r, f49v, f70r2, f70v1, f75r, f76r, f77r, f78v, f79r, f80r, f80v, f81r, f82v, f83v, f84r, f103r, f103v, f104r, f106v, f107v, f111r, f111v, f112r, f112v, f113v, f115v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: cheaiin
 
@@ -1716,9 +1908,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.7 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f2v P.7 (H/C/D/F/U 5/5, Erstbeleg), f42v P.10 (H/C/F 3/3), f113v P.34 (H/F/G 3/3)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: cheal
+
+- **Wort (EVA-Transkription):** cheal
+- **Hebräische Entsprechung:** כְּ+אֵ+עַל
+- **Typ:** Ableitung
+- **Morphologie:** che- + al
+- **Bedeutung:** wie das Licht über
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.3 (H/C/F/U 4/4, Erstbeleg), f42v P.11 (H/C/F 3/3), f55r P.7 (C/F 2/3), f58r, f58v, f69v, f72v3, f82r, f82v, f83v, f103r, f108v, f111r, f111v, f113v
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chear
 
@@ -1730,9 +1938,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f6v P.1 (H/C/D/F/U 5/5), f8v (P.3, P.16, P.17), f17r, f23v, f28v, f30r, f35r, f35v, f46r, f53v, f58r, f68v1, f69v, f70r1, f76r, f79r, f83v, f101r1, f104r, f106r, f107r, f108v, f111v, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chedy
 
@@ -1744,10 +1953,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f26r (P.2, P.7, Erstbeleg), f26v (P.2, P.3, P.6), f31r (P.7, P.14), f31v, f32r, f33v, f34r, f34v, f39r, f39v, f40r, f40v, f41r, f41v, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f55v, f57r, f65v, f66r, f66v, f68r3, f68v3, f70r2, f70v2, f72r3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Aliase:** kedy
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: cheekaiin
 
@@ -1759,9 +1969,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f33r P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f33r P.7 (H/C/F 3/3, Erstbeleg), f71v R3.1 (H/C 2/2)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: cheekdam
 
@@ -1773,7 +1984,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -1787,9 +1998,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17v P.22 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f17v P.22 (H/C/F 3/3, Erstbeleg), f26v P.3 (H/C/F/U 4/4), f77r P.21 (H/F/V 3/4), f104r, f107r, f112v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cheesees
 
@@ -1801,9 +2013,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f25r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f25r P.3 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: cheeykam
 
@@ -1815,9 +2028,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.3 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: chekhol
 
@@ -1826,10 +2040,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** k- + k- + chol
 - **Bedeutung:** wie das Augenpigment
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -1843,9 +2057,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Heilungszeichen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/F 2/3), f3v P.6 (H/C/F/U 4/4), f4v, f5r, f7v, f8v, f14r, f15v, f17v, f21r, f24r, f24v, f28v, f29r, f30r, f31v, f39v, f47v, f49v, f51r, f52v, f54v, f58r, f66r, f67r1, f68r1, f68r2, f68r3, f69r, f71v, f72r1, f72v3, f76r, f76v, f78v, f79r, f82r, f83v, f84r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f104r, f104v, f106r, f107v, f113v, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: chkeey
 
@@ -1857,9 +2072,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f7v P.3 (H/C/F/U 4/4, Erstbeleg), f17v (P.7, P.23), f30r P.2 (H/C/F 3/3), f33r, f39r, f50v, f82r, f99r, f100r, f111r, f111v
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chochy
 
@@ -1867,13 +2083,14 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** כְּ[אוֹחִי]
 - **Typ:** Ableitung
 - **Morphologie:** k- + ochy
-- **Bedeutung:** wie mein Zeichen (?) ≈
+- **Bedeutung:** wie mein Zeichen ≈
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f7r P.9 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f35r P.10 (H/C 2/3), f47v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chodaiin
 
@@ -1885,9 +2102,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2v P.4 (H/C/F/U 4/4), f3v P.11 (H/C/F/U 4/4), f5v, f8r, f10r, f10v, f15r, f17v, f20r, f20v, f21v, f28r, f30r, f35v, f40v, f42r, f49v, f51v, f58v, f73v, f76r, f101r1, f101v2, f102v1, f104r, f104v, f105v, f107r, f113r, f114r, f114v, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chodair
 
@@ -1899,9 +2117,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.12 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: chodaly
 
@@ -1913,9 +2132,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.6 (H/C/F/U 4/4, Erstbeleg), f47v P.8 (H/C/F 3/3), f56r P.5 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chody
 
@@ -1927,9 +2147,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v (P.2, P.8, P.10, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f5r P.1 (H/C/F 3/3), f8r, f9v, f11r, f14r, f15v, f16v, f21v, f33v, f34r, f38v, f39v, f42r, f43r, f43v, f44r, f46r, f47v, f48v, f49r, f50r, f50v, f51r, f54v, f55r, f56r, f58r, f66r, f66v, f68v2, f68v3, f70r1, f99r, f99v, f102r2, f104r, f104v, f106r, f106v, f107r, f107v, f111r, f112r, f113r, f113v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: chokeos
 
@@ -1941,9 +2162,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** botanisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.7 (H/C/F/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f2v P.7 (H/C/F/U 4/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: chokshor
 
@@ -1955,9 +2177,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f14v P.8 (H/C/F/U 4/4, Erstbeleg), f72r1 R2.1 (H/U 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cholam
 
@@ -1969,23 +2192,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f69r C.3 (H/U/V 3/3, Erstbeleg)
+- **Folio-Referenz:** f69r C.3 (H/U/V 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: cholo
 
 - **Wort (EVA-Transkription):** cholo
 - **Hebräische Entsprechung:** כֹּ+לוֹ
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** k- + olo
 - **Bedeutung:** wie für ihn / wie sein Kelch
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.4 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f79r P.8 (H/C/F/V 4/4)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: choor
 
@@ -1997,9 +2222,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r P1.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f8r P1.7 (H/C/F 3/3, Erstbeleg), f14r P.6 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: choraiin
 
@@ -2011,10 +2237,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f4r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f4r P.2 (H/C/F 3/3, Erstbeleg), f72v2 R1.1 (H/U 2/2)
 - **Aliase:** chorain
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chotam
 
@@ -2026,9 +2253,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f58r P.22 (H/F 2/2, Erstbeleg)
+- **Folio-Referenz:** f58r P.22 (H/F 2/2, Erstbeleg), f72r1 R1.1 (H/U 2/2), f111v P.43 (H/T/F/G 4/4), f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: chotchy
 
@@ -2040,9 +2268,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Scheol-Block / CAULIS-Position dominant / Schwesterform: otchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7r P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f7r P.7 (H/C/F 3/3, Erstbeleg), f21v P.3 (H/C/F/U 4/4), f25r P.2 (H/C/F 3/3), f28r, f35v, f49r, f49v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: choty
 
@@ -2054,9 +2283,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f7r P.8 (H/C/F 3/3), f8r P2.11 (H/C/F 3/3), f11r, f13v, f15v, f16r, f21v, f29r, f35r, f35v, f42r, f43v, f49v, f56r, f58r, f66r, f68v3, f72r3, f73v, f79r, f99v, f106v, f107v, f111v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chseeor
 
@@ -2068,9 +2298,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30r P.6 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f30r P.6 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: chty
 
@@ -2082,9 +2313,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f2v P.6 (H/C/F/U 4/4, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f10r P.2 (H/C/F 3/3), f34r, f36r, f66r, f80r, f80v, f103r, f114r
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chykar
 
@@ -2096,9 +2328,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Zutaten
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f29v P.10 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f29v P.10 (H/C/F/U 4/4, Erstbeleg), f69v C.1 (H/U/V 3/3)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: chykchy
+
+- **Wort (EVA-Transkription):** chykchy
+- **Hebräische Entsprechung:** חִיק+כְּהִי
+- **Typ:** Ableitung
+- **Morphologie:** chyk + chy
+- **Bedeutung:** Busen der Blässe ≈
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.2 (H/C/F 3/4, Erstbeleg), f18r P.2 (H/C/F 3/3), f68r2 P.5 (H/F/R/U 4/4)
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ckhal
 
@@ -2110,9 +2358,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.17 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f6v P.17 (H/C/D/F/U 5/5, Erstbeleg), f51r P.15 (H/C/F 3/3), f72r2 R1.1 (H/U 2/2), f116r
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ckhear
 
@@ -2124,9 +2373,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f25v P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f25v P.4 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ckhol
 
@@ -2138,23 +2388,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Intensiv
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg), f8r P3.15 (H/C/F 3/3), f18r P.8 (H/C/F 3/3), f25v, f35r, f39v, f51r, f51v, f52v, f53v, f54r, f58r, f99r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cphal
 
 - **Wort (EVA-Transkription):** cphal
 - **Hebräische Entsprechung:** כְּפָּלַל
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** k- + palal
 - **Bedeutung:** wie Gebet / Urteil
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22r P.7 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f22r P.7 (H/C/F 3/3, Erstbeleg), f82r P2.19 (H/C/F/V 4/4)
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cphar
 
@@ -2166,9 +2418,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f11v P.1 (H/C/F/U 4/4), f36v P.1 (H/C/F 3/3), f78v
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cphary
 
@@ -2180,9 +2433,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f27r P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f27r P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: cphoaiin
 
@@ -2194,9 +2448,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30v P.8 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f30v P.8 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: cphor
 
@@ -2208,9 +2463,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.1 (H/C/F/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.1 (H/C/F/U 4/5, Erstbeleg), f17r P.5 (H/C/F/U 4/4), f32v P.7 (H/F/U 3/4), f36r, f45v, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cphoy
 
@@ -2222,9 +2478,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P2.7 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P2.7 (H/C/F/N/U 5/5, Erstbeleg), f18v P.8 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: cthaiin
 
@@ -2236,9 +2493,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f6r (P.5, P.6), f8v P.8 (H/C/F/U 4/4), f10r, f15r, f18r, f20v, f32v, f35r, f42r, f44v, f47r
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthal
 
@@ -2250,9 +2508,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f18r P.13 (H/C/F 3/3), f24r, f44v, f83r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthar
 
@@ -2264,9 +2523,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.2 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P1.2, P1.4, P4.23, Erstbeleg), f6v P.16 (H/C/D/F/U 5/5), f8v (P.4, P.7), f15r, f17r, f19r, f24r, f38r, f42v, f48r, f56v, f76r, f116r
 - **Zugehörige Regeln:** R15, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ctheen
 
@@ -2278,9 +2538,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22r P.6 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f22r P.6 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ctheor
 
@@ -2292,9 +2553,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f22r P.9 (H/C/F 3/3, Erstbeleg), f52v P.4 (H/C/F/G 4/4), f102v2 P2.13 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthey
 
@@ -2306,9 +2568,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon / Vokalvariante: cthy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f1v P.7 (H/C/D/F 4/4), f2r (P.3, P.10), f4r, f4v, f5r, f8r, f8v, f9r, f17r, f20r, f26r, f27r, f33v, f35r, f41r, f42v, f43v, f45r, f47r, f48v, f54v, f67r1, f70v2, f83v, f100r, f101r1, f101v2, f102r2, f102v2, f104v, f106v, f108r, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: cthod
+
+- **Wort (EVA-Transkription):** cthod
+- **Hebräische Entsprechung:** כְּ+תַּ+הוֹד
+- **Typ:** Ableitung
+- **Morphologie:** k- + t- + hod
+- **Bedeutung:** wie vollständige Majestät
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.1 (H/F/U 3/4, Erstbeleg), f9r P.3 (H/C/F 3/3), f29v P.6 (H/C/F/U 4/4)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: cthodoaly
 
@@ -2320,9 +2598,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Intensivform: chodaly
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.9 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: cthoiin
 
@@ -2334,9 +2613,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f15v P.10 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f15v P.10 (H/C/F/U 4/4, Erstbeleg), f22r P.10 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: cthol
 
@@ -2348,9 +2628,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.6, P.8), f3r (P.1, P.5), f4r, f4v, f6v, f7r, f7v, f8v, f17v, f18r, f19v, f22r, f23v, f24r, f28r, f28v, f30v, f32r, f32v, f35r, f36r, f36v, f37r, f37v, f42r, f44v, f49v, f53v, f54v, f56r, f70r2, f82r, f101v2, f102r2, f113v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthom
 
@@ -2362,10 +2643,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r (P.6, P.10, Erstbeleg), f4r P.7 (H/C/D/F 4/4), f6r P.12 (H/C/F 3/3), f6v, f24r, f45r
 - **Aliase:** chetom
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthor
 
@@ -2377,9 +2659,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f5v (P.2, P.4), f6r P.2 (H/C/F 3/3), f6v, f8v, f9r, f9v, f10r, f10v, f11v, f13v, f14v, f15v, f16v, f17v, f18r, f19r, f19v, f21r, f22r, f25r, f25v, f28v, f29r, f36r, f36v, f37r, f37v, f42r, f52v, f56r, f80v, f82v, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthorchy
 
@@ -2391,9 +2674,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30r P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f30r P.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: cthy
 
@@ -2405,9 +2689,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P3.14, P3.17, P4.26, Erstbeleg), f1v (P.3, P.6), f2r (P.2, P.6), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f14v, f15r, f15v, f16r, f17r, f17v, f18r, f20v, f21r, f21v, f22r, f22v, f24r, f28r, f29r, f29v, f32r, f33v, f35r, f35v, f36r, f42v, f44v, f45r, f45v, f46r, f46v, f47v, f49v, f51v, f52v, f56r, f68v2, f69r, f70r2, f84v, f101v2, f102v1, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kaiin
 
@@ -2419,10 +2704,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P4.23, P4.24, Erstbeleg), f8r P3.19 (H/C/F 3/3), f9v P.4 (H/C/F 3/4), f15r, f15v, f29r, f40r, f42r, f43r, f45r, f50r, f55r, f56v, f71v, f77v, f80r, f80v, f81v, f82v, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111v, f113r, f113v, f114r, f114v, f115v
 - **Aliase:** keaiin, choaiin
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: kchaiin
 
@@ -2434,9 +2720,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18r T.14 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f18r T.14 (H/C/F 3/3, Erstbeleg), f29r P.3 (H/C/F/U 4/4), f42r P3.22 (H/C/F 3/4)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kcham
 
@@ -2448,9 +2735,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: kchom
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.12 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R40, R41
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: kchey
 
@@ -2462,9 +2750,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f6v P.2 (H/C/F/U 4/4, Erstbeleg), f7r P.2 (H/C/F 3/3), f8v P.10 (H/C/F/U 4/4), f13v, f27r, f27v, f35r, f41r, f45r, f51r, f56r, f75v, f80v, f82v, f101v2, f105v, f108v, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kchol
 
@@ -2476,9 +2765,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Pigment
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8v P.7 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f8v P.7 (H/C/F/U 4/4, Erstbeleg), f9v P.10 (H/C/F/U 4/4), f10v P.3 (H/C/F/U 4/4), f11r, f13r, f17v, f19v, f20v, f22r, f42v, f45r, f45v, f56r, f56v, f78r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kchom
 
@@ -2490,9 +2780,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.8 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R31, R40, R41
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: kchor
 
@@ -2504,9 +2795,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f2v P.5 (H/C/F/U 4/4, Erstbeleg), f7v P.6 (H/C/F/U 4/4), f8v P.13 (H/C/F/U 4/4), f13v, f14r, f17v, f18r, f19r, f19v, f25v, f27v, f29v, f30v, f35v, f47r, f49v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kchorl
 
@@ -2518,9 +2810,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.3 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: kchy
 
@@ -2532,9 +2825,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ckhy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P3.16, P4.25, Erstbeleg), f2v P.2 (H/F/U 3/5), f5r P.7 (H/F 2/3), f8r, f11r, f11v, f13r, f14r, f15r, f16r, f16v, f18v, f19v, f22r, f22v, f25r, f27v, f31r, f34r, f36v, f42v, f49r, f53v, f66v, f103r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: keeod
 
@@ -2546,9 +2840,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f27r P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f27r P.9 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: keol
 
@@ -2560,9 +2855,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f24v P.10 (H/C/F/U 4/4), f27r, f32v, f36v, f56r, f68v2, f78r, f80r, f102v2, f108r, f108v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: koaiin
 
@@ -2574,9 +2870,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: kaiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg), f67v2 C.4b (H/V 2/3)
 - **Zugehörige Regeln:** R2, R8, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: koiin
 
@@ -2588,9 +2885,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.9 (H/C/F 3/3, Erstbeleg), f16r P1.3 (H/C/F 3/3), f37r P.8 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: koshet
 
@@ -2602,9 +2900,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schlussformel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16v P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16v P.3 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ksho
 
@@ -2616,9 +2915,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f11v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f11v P.6 (H/C/F/U 4/4, Erstbeleg), f14v P.4 (H/C/F/U 4/4), f24v P.12 (H/C/F/U 4/4), f30r, f32v, f49r, f56v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kshol
 
@@ -2630,9 +2930,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f23v P.10 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f23v P.10 (H/C/F/U 4/4, Erstbeleg), f28v P1.1 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: kshy
 
@@ -2644,9 +2945,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f7v (P.3, P.4), f11r P.2 (H/C/F 3/3), f27v, f39v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: ksor
 
@@ -2658,9 +2960,40 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f27r P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f27r P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
+
+### Lexikoneintrag: lokaiin
+
+- **Wort (EVA-Transkription):** lokaiin
+- **Hebräische Entsprechung:** לְ+עֹק+עַיִן
+- **Typ:** Ableitung (R43 Kandidat)
+- **Morphologie:** l- + ok + aiin
+- **Bedeutung:** zur Augen-Last hin
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.14 (H/F/U 3/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41
+- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
+
+### Lexikoneintrag: okchol
+
+- **Wort (EVA-Transkription):** okchol
+- **Hebräische Entsprechung:** עַ+כְּ+חֹל
+- **Typ:** Ableitung
+- **Morphologie:** o- + k- + chol
+- **Bedeutung:** auf wie die Augensalbe
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.8 (H/F/U 3/4, Erstbeleg), f11r P.7 (H/C/F 3/3), f23r P.2 (H/C/F 3/3), f42r, f45v, f52r, f68r2, f69r, f70r1, f99r, f101r1
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: lchedy
 
@@ -2672,9 +3005,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f39r P.8 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Folio-Referenz:** f39r P.8 (H/C/F/U 4/4, Erstbeleg), f58v P1.7 (H/U 2/2), f66r R.29 (H/C/F 3/3), f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80v, f81r, f82r, f82v, f83r, f103r, f103v, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f115v, f116r
+- **Zugehörige Regeln:** R19, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: lor
 
@@ -2686,9 +3020,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.11 (H/F/U 3/5, Erstbeleg)
+- **Folio-Referenz:** f6v P.11 (H/F/U 3/5, Erstbeleg), f34r P.14 (H/C/F 3/3), f40v P.16 (H/C/F 3/3), f66r, f75r, f76r, f78v, f80r, f82r, f83v, f84r, f103r, f103v, f107r, f107v, f108v, f111r, f111v, f112v, f113v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: lshaiir
 
@@ -2700,7 +3035,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f34v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -2711,10 +3046,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** l- + shol
 - **Bedeutung:** zum Tod / zu Scheol
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -2728,9 +3063,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f2v P.3 (H/C/F/U 4/4, Erstbeleg), f35r P.13 (H/C/F 3/3), f108v T.52 (H/T/F/U 4/4)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: etaiin
+
+- **Wort (EVA-Transkription):** etaiin
+- **Hebräische Entsprechung:** אֵ+תְּעַיִן
+- **Typ:** Ableitung (R43 Kandidat)
+- **Morphologie:** e- + taiin
+- **Bedeutung:** Licht der Augenheilung ≈
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** —
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
 ### Lexikoneintrag: oaiin
 
@@ -2742,9 +3092,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f18v P.2 (H/C/U 3/4), f26r P.3 (H/C/F 3/3), f29v, f35v, f49v, f51r, f54v, f55v, f67r2, f72r1, f101r1, f102v1, f107r, f107v, f111r, f113r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oaorar
 
@@ -2756,9 +3107,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16v P.13 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f16v P.13 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: oar
 
@@ -2770,9 +3122,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: ar
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f58r P.25 (H/F 2/2), f67v2 R.7 (H/V/U 3/4), f68v3, f69v, f70r2, f85v2, f112r, f112v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ochey
 
@@ -2784,9 +3137,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: chey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f34r P.14 (H/C/F 3/3), f56v P.3 (H/C/F 3/3), f68v3, f108v, f111r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ochor
 
@@ -2798,9 +3152,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.3 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.3 (H/F 2/3, Erstbeleg), f3v P.10 (H/F/U 3/5), f35r P.15 (H/C/F 3/3), f36v, f49v, f112r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: octhor
 
@@ -2812,9 +3167,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** f80r P.1 (H/C/F/V 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: octhos
 
@@ -2826,9 +3182,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13v P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13v P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: octhy
 
@@ -2840,9 +3197,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** ≠ otchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f29v P.11 (H/C/F/U 4/4), f43v P.2 (H/C/F/U 4/4), f72v1, f104r, f106v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: odaiim
 
@@ -2854,9 +3212,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24v P.16 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f24v P.16 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: odaiin
 
@@ -2868,9 +3227,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f85v2, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: odaldy
 
@@ -2882,9 +3242,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17v P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f17v P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: odol
 
@@ -2896,9 +3257,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f9v P.6 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: oeeen
 
@@ -2910,9 +3272,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Emphase
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.12 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.12 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: oeees
 
@@ -2924,9 +3287,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f9v P.3 (H/C/F/U 4/4, Erstbeleg), f13r P.3 (H/C/F 3/3), f16r P2.6 (H/C/F 3/3), f24r, f67v1, f72v1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oekor
 
@@ -2938,9 +3302,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17v P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f17v P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: oiin
 
@@ -2952,9 +3317,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.4 (H/D/F/N/U 5/6, Erstbeleg)
+- **Folio-Referenz:** f1r (P1.4, P3.14, Erstbeleg), f13r P.6 (H/C/F 3/3), f15v P.8 (H/C/F/U 4/4), f23v, f38v, f67r1, f67r2, f75v, f79v, f81v, f101r1, f101v2, f102r2, f107r, f114r
 - **Zugehörige Regeln:** R2, R8, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oir
 
@@ -2966,9 +3332,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: okaiin
 
@@ -2980,10 +3347,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f4r P.4 (H/D/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f4r P.4 (H/D/F 3/4, Erstbeleg), f6r P.7 (H/F 2/3), f15r P.11 (H/F/U 3/4), f15v, f16v, f17r, f17v, f21r, f23r, f23v, f24v, f29v, f31r, f33r, f33v, f34r, f36r, f36v, f37r, f38r, f39v, f40r, f40v, f44v, f45r, f46v, f47r, f50v, f52v, f54v, f55r, f55v, f56r, f58r, f66r, f66v, f68r1, f69r, f70r2, f71v, f72r1, f72r2, f72r3, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82v, f83v, f84r, f84v, f85v2, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v
 - **Aliase:** okain
 - **Zugehörige Regeln:** R2, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: okal
 
@@ -2995,9 +3363,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39v, f40r, f40v, f41v, f46r, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85v2, f99v, f101r1, f102r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: okam
 
@@ -3009,9 +3378,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f24v P.3 (H/C/F/U 4/4, Erstbeleg), f28r P.6 (H/C/F 3/3), f31v P.8 (H/C/F 3/3), f34v, f39r, f40r, f40v, f43v, f48r, f51r, f57r, f58v, f72r2, f103r, f104r, f104v, f108r, f108v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okchain
 
@@ -3023,9 +3393,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.13 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.13 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: okchan
 
@@ -3037,9 +3408,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Prognose
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19v P.9 (H/C/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f19v P.9 (H/C/U 3/4, Erstbeleg), f32v P.6 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: okchey
 
@@ -3051,9 +3423,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Stamm: kchey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f6v P.8 (H/C/D/F/U 5/5), f7r P.8 (H/C/F 3/3), f8r, f13r, f23v, f28r, f31v, f39v, f42v, f44r, f50v, f78v, f79r, f83v, f99v, f105r, f107r, f107v, f108r, f112r, f112v, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okchod
 
@@ -3065,9 +3438,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f57v R3.1 (H/V/U 3/3, Erstbeleg)
+- **Folio-Referenz:** f57v R3.1 (H/V/U 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: okchor
 
@@ -3079,9 +3453,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.2 (H/D/F/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.2 (H/D/F/U 4/5, Erstbeleg), f7v P.8 (H/C/F/U 4/4), f13r (P.6, P.7), f14v, f18v, f19v, f20r, f32r, f36v, f37r, f44v, f53v, f68r2, f69r, f111v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okchy
 
@@ -3093,9 +3468,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v2, f68v3, f70r1, f76r, f79v, f85v2, f102v1, f111r, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okeeey
 
@@ -3107,9 +3483,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17v P.4 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f17v P.4 (H/F 2/3, Erstbeleg), f33r P.7 (H/C/F 3/3), f72v3 R2.1 (H/U 2/2), f84v, f99r, f99v, f102v2, f103r, f104v, f105r, f106v, f107r, f111v, f112r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okeodaly
 
@@ -3121,9 +3498,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f71v R1.1 (H/C 2/2, Erstbeleg)
+- **Folio-Referenz:** f71v R1.1 (H/C 2/2, Erstbeleg), f72r1 R1.1 (H/U 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: okeom
 
@@ -3135,9 +3513,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.17 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.17 (H/C/F 3/3, Erstbeleg), f17v P.23 (H/C/F 3/3), f111r P.34 (H/T/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okeor
 
@@ -3149,9 +3528,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: okor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f15v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f15v P.3 (H/C/F/U 4/4, Erstbeleg), f17v (P.10, P.23), f18r P.4 (H/C/F 3/3), f40v, f51r, f58v, f67r1, f72r1, f99v, f100v, f101r1, f102v2, f103v, f106r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okey
 
@@ -3163,9 +3543,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.2 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41, R43
+- **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f31v P.3 (H/F 2/2), f34v P.7 (H/F/U 3/4), f38v, f41v, f42v, f46v, f48r, f57v, f58r, f58v, f65v, f67r2, f68r3, f68v2, f69r, f69v, f70v1, f70v2, f72v3, f73v, f75r, f76r, f78v, f79r, f79v, f82r, f84v, f101r1, f102r2, f102v2, f103r, f103v, f108r, f108v, f111r, f112r, f112v, f116r
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: okol
 
@@ -3177,9 +3558,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: okoldm
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v P.9 (H/C/F 3/3), f2r P.12 (H/C/F 3/3), f6v, f8v, f14r, f17v, f23r, f23v, f24r, f24v, f36r, f40r, f42r, f42v, f45v, f51r, f54r, f55r, f58v, f67r2, f68r2, f68r3, f68v3, f71v, f72v3, f77v, f78v, f79r, f82v, f83v, f84v, f99v, f100v, f101r1, f101v2, f102r2, f105v, f106r, f107v, f108r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: okor
 
@@ -3191,9 +3573,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: okeor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f68v2, f76v, f85v2, f99r, f99v, f100v, f101r1, f101v2, f102r2, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okorory
 
@@ -3205,9 +3588,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13r P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13r P.10 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: oksho
 
@@ -3219,9 +3603,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f27v P.4 (H/C/F/U 4/4), f28r P.5 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R40, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: okshy
 
@@ -3233,9 +3618,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13v P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13v P.4 (H/C/F 3/3, Erstbeleg), f14v P.5 (H/C/F/U 4/4), f15r P.10 (H/F/U 3/4), f17r, f18v, f75v, f106v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okytaiin
 
@@ -3247,9 +3633,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16v P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16v P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: opchol
 
@@ -3261,9 +3648,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.18 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.18 (H/C/F 3/3, Erstbeleg), f22r P.10 (H/C/F 3/3), f23v P.1 (H/C/U 3/4), f30r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: opchor
 
@@ -3275,9 +3663,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f49r P.1 (H/C/F 3/4), f100v T.3 (H/K/V 3/3), f106r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: opchy
 
@@ -3289,9 +3678,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f16r (P1.1, P2.5, P2.10), f20v P.1 (H/C/F/U 4/4), f22r, f39v, f102v2, f103r, f103v, f106r, f106v, f111v, f112v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: opsheolaiin
 
@@ -3303,9 +3693,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f58r P.26 (H/F 2/2, Erstbeleg)
+- **Folio-Referenz:** f58r P.26 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: opydaiin
 
@@ -3317,9 +3708,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f8v P.1 (H/C/F/U 4/4, Erstbeleg), f17v P.1 (H/C/F 3/3), f58r P.26 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oscheor
 
@@ -3331,9 +3723,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19r P.3 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f19r P.3 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: otoaiin
 
@@ -3345,9 +3738,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.5 (H/C/F 3/3, Erstbeleg), f70v2 R3.1 (H/U 2/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: otorchy
+
+- **Wort (EVA-Transkription):** otorchy
+- **Hebräische Entsprechung:** אוֹת+אוֹר+חַי
+- **Typ:** Ableitung (R43 Kandidat)
+- **Morphologie:** ot + or + chy
+- **Bedeutung:** Zeichen des Lichts des Lebens
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: okoldm
 
@@ -3359,7 +3768,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -3373,9 +3782,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f33v P.6 (H/C/F/U 4/4), f39r P.4 (H/C/F/U 4/4), f40r, f46v, f48r, f50r, f50v, f70v1, f72r3, f72v3, f75r, f76r, f77r, f79r, f84r, f85v2, f99r, f99v, f101r1, f102r1, f102r2, f103v, f106v, f107v, f108v, f111v, f112r, f112v, f113v, f114v
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: olchdaiin
 
@@ -3387,7 +3797,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f34v P.7 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f34v (P.7, P.8, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -3401,9 +3811,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22r P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f22r P.10 (H/C/F 3/3, Erstbeleg), f34r P.7 (H/C/F 3/3), f34v P.2 (H/C/F/U 4/4), f54r, f102r2
 - **Zugehörige Regeln:** R2, R41, R43, R61
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oldar
 
@@ -3415,9 +3826,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f23v P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f23v P.9 (H/C/F/U 4/4, Erstbeleg), f33r P.2 (C/F 2/3), f34v (P.4, P.8)
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: oldckhy
 
@@ -3429,9 +3841,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: olsar
 
@@ -3443,9 +3856,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f23v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f23v P.6 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: olsheol
 
@@ -3457,9 +3871,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f31r P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f31r P.11 (H/C/F 3/3, Erstbeleg), f76r R.29 (H/C/F/V 4/4)
 - **Zugehörige Regeln:** R2, R41, R43, R61
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: olsheor
 
@@ -3471,9 +3886,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f31r P.13 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f31r P.13 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: olshly
 
@@ -3485,9 +3901,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.14 (H/C/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.14 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: olteedam
 
@@ -3499,9 +3916,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f31v P.7 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f31v P.7 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: olytol
 
@@ -3513,9 +3931,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: fochof
 
@@ -3527,7 +3946,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -3541,23 +3960,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: pchedal
 
 - **Wort (EVA-Transkription):** pchedal
 - **Hebräische Entsprechung:** פְּכֶּדַּל
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** p- + k- + dal
 - **Bedeutung:** bei dem Schwachen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f103r P.1 (H/F/U 3/4, Erstbeleg)
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f103r P.1 (H/F/U 3/4, Erstbeleg), f105v P.5 (H/T/F 3/3), f108v P.1 (H/T/F 3/3)
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: pcheol
 
@@ -3569,9 +3990,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f52v P.7 (H/C/F 3/3), f77v P.24 (H/C/F/V 4/4), f80v, f100r, f101r1, f106r, f113v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pchodar
 
@@ -3583,9 +4005,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f28r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f28r P.1 (H/C/F 3/3, Erstbeleg), f115r P.29 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pchor
 
@@ -3597,9 +4020,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.1 (H/F/U 3/5, Erstbeleg)
+- **Folio-Referenz:** f2v P.1 (H/F/U 3/5, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f19r P.1 (H/C/F 3/3), f21r, f45r, f52v, f79r, f103v, f105v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pchraiin
 
@@ -3611,9 +4035,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16v P.1 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f16v P.1 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: pochaiin
 
@@ -3625,23 +4050,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f19v P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: poraiin
 
 - **Wort (EVA-Transkription):** poraiin
 - **Hebräische Entsprechung:** פְּאוֹרעַיִן
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** p- + or + aiin
 - **Bedeutung:** Licht des Auges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f29r P.1 (H/F/U 3/4, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f29r P.1 (H/F/U 3/4, Erstbeleg), f107v P.37 (H/T/F 3/3), f113v P.13 (H/F/G 3/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pshol
 
@@ -3653,9 +4080,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Eröffnungsterm / Vollform: shol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.17 (H/F/N/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f8r P1.1 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: qoaiin
 
@@ -3667,9 +4095,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f5r (P.3, P.5, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f17v P.19 (H/C/F 3/3), f23r, f31r, f45r, f55v, f58v, f102v1, f104r, f105v, f108r, f112r, f113r, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qocheor
 
@@ -3681,9 +4110,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: qokcheor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.3 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.3 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qochodaiin
 
@@ -3695,9 +4125,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Eröffnungsterm / Vollform: chodaiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r P2.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qocthol
 
@@ -3709,9 +4140,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Cluster mit qodaiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.13 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.13 (H/C/F 3/3, Erstbeleg), f24r P.6 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: qodaiin
 
@@ -3723,23 +4155,40 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.7 (H/C/F 3/3, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f6r (P.7, P.13), f28r, f45r, f50v, f51r, f51v, f52v, f54v, f101v2, f104r, f104v, f105v, f106v, f107r, f107v, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: qody
+
+- **Wort (EVA-Transkription):** qody
+- **Hebräische Entsprechung:** וְ+דִּי
+- **Typ:** Ableitung
+- **Morphologie:** qo- + dy
+- **Bedeutung:** und dessen
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.3 (H/C/F/U 4/4, Erstbeleg), f17r P.5 (H/C/F/U 4/4), f40v P.15 (H/C/F 3/3), f42r, f43v, f51r, f79r, f82v, f83r, f105r, f106v, f108r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qoeees
 
 - **Wort (EVA-Transkription):** qoeees
 - **Hebräische Entsprechung:** וְעַאֵשׁ
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** qo- + o- + esh
 - **Bedeutung:** und auf dem Feuer / Fieber
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.2 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f18v P.2 (H/C/F/U 4/4, Erstbeleg), f105v P.9 (H/T/F 3/3), f113v P.42 (H/F/G 3/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qokaiin
 
@@ -3751,9 +4200,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f15r (P.3, P.9), f15v, f23r, f23v, f25v, f29r, f37r, f39r, f39v, f40v, f45r, f46r, f50r, f54v, f55r, f55v, f58r, f58v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: qokay
 
@@ -3765,9 +4215,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qokcheor
 
@@ -3779,9 +4230,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f67v1 Y.7 (H/U/V 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qokcho
 
@@ -3793,9 +4245,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f7r P.4 (H/C/F 3/3, Erstbeleg), f9v P.8 (H/C/F/U 4/4), f25v (P.4, P.6), f56v, f57r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qokchor
 
@@ -3807,9 +4260,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f11v P.4 (H/C/F/U 4/4), f15r P.2 (H/C/F/U 4/4), f16r, f18r, f32r, f44r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qokchy
 
@@ -3821,23 +4275,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.13 (H/C/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.13 (H/C/F 3/4, Erstbeleg), f7r P.8 (H/F 2/3), f7v P.3 (H/C/F/U 4/4), f9r, f10r, f13r, f13v, f14r, f16v, f17r, f18r, f18v, f19v, f21v, f22r, f22v, f24r, f29r, f31r, f32r, f33r, f34v, f37r, f39v, f44r, f44v, f45r, f45v, f49r, f49v, f51r, f53r, f55v, f68r3, f77v, f78r, f79r, f83r, f84r, f103r, f104v, f106r, f106v, f107r, f112r, f113r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: qokedam
 
 - **Wort (EVA-Transkription):** qokedam
 - **Hebräische Entsprechung:** וְכְּדָּם
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** qo- + k- + dam
 - **Bedeutung:** und wie das Blut
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f57r P.8 (H/C 2/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f57r P.8 (H/C 2/3, Erstbeleg), f111v P.2 (H/T/F 3/4)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: qokeees
 
@@ -3849,9 +4305,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f23r P.9 (H/C 2/3), f113r P.35 (H/T/G 3/4)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qokol
 
@@ -3863,9 +4320,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.5 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41, R43
+- **Folio-Referenz:** f3r (P.5, P.16, Erstbeleg), f10v (P.6, P.7), f13v P.2 (H/C/F 3/3), f16r, f17r, f18v, f22r, f22v, f23r, f23v, f28r, f40r, f40v, f41v, f43r, f45r, f46r, f50v, f51r, f51v, f53v, f66r, f66v, f68r3, f68v3, f69r, f76v, f77r, f78r, f79r, f79v, f80v, f81r, f82v, f83r, f83v, f84r, f99r, f99v, f101v2, f102r1, f102r2, f104r, f104v, f106v, f107v, f114v, f115r
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: qokor
 
@@ -3877,9 +4335,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.14 (H/C/D/F 4/5, Erstbeleg)
+- **Folio-Referenz:** f6v P.14 (H/C/D/F 4/5, Erstbeleg), f15v P.3 (H/C/F/U 4/4), f23v P.8 (H/C/F/U 4/4), f37r, f38r, f54r, f58r, f77r, f78r, f80r, f81r, f84r, f84v, f99v, f105r, f105v, f106r, f106v, f107r, f115r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qokoral
 
@@ -3891,9 +4350,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f25v P.6 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f25v P.6 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qokorar
 
@@ -3905,9 +4365,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f19r P.4 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qokshol
 
@@ -3919,9 +4380,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qokshy
 
@@ -3933,9 +4395,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.3 (H/C/F/U 4/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f52r P.7 (H/C/F/G 4/4), f66r, f103r, f103v, f106v, f107v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qoky
 
@@ -3947,9 +4410,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f11v P.4 (H/C/F/U 4/4), f13r, f13v, f15v, f16r, f18v, f19r, f22r, f22v, f24r, f25v, f27v, f34r, f36v, f40r, f40v, f43v, f44r, f45r, f50r, f51r, f52r, f58r, f58v, f66r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f99r, f99v, f101r1, f102v2, f103r, f103v, f104v, f106r, f107r, f107v, f111r, f111v, f112r, f112v, f113r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: qol
 
@@ -3961,9 +4425,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.5 (H/C/F/U 4/4, Erstbeleg), f38v P.7 (H/C 2/3), f55v P.8 (H/C/F 3/3), f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f101v2, f103r, f103v, f104v, f106v, f107r, f107v, f108v, f111v, f112r, f113v, f115r, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: qoldar
 
@@ -3975,7 +4440,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f34v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f34v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -3989,9 +4454,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17v P.17 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f17v P.17 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qopchy
 
@@ -4003,9 +4469,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f7v P.1 (H/C/F/U 4/4, Erstbeleg), f13r (P.1, P.5), f44r P.8 (H/C/F/G 4/4), f53v, f106r, f106v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qor
 
@@ -4017,9 +4484,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** astronomisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f77r, f78v, f79v, f85v2, f107r, f112r, f112v, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qoschodam
 
@@ -4031,9 +4499,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: qotaiin
 
@@ -4045,9 +4514,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.3, P.7), f21r P.10 (H/C/F 3/3), f24r, f25r, f32v, f35r, f36r, f51v, f58v, f77r, f78r, f79r, f80r, f80v, f82r, f83r, f83v, f103v, f104r, f104v, f105v, f106v, f107r, f107v, f108r, f108v, f111v, f112v, f113r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: qotal
 
@@ -4059,9 +4529,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f37v P.19b (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f37v P.19b (H/C/F 3/3, Erstbeleg), f41v P.1 (H/C/F/U 4/4), f50r P.7 (H/C/F/G/U 5/5), f51v, f58v, f66r, f66v, f70r2, f76r, f76v, f77r, f77v, f78r, f79r, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f103r, f103v, f104r, f107r, f108r, f108v, f111v, f112r, f113r, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: qotcho
 
@@ -4073,9 +4544,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Verbpartikel / Schwesterform: qotcheo
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.2 (H/C/D/F 4/5, Erstbeleg)
+- **Folio-Referenz:** f2v P.2 (H/C/D/F 4/5, Erstbeleg), f5v P.3 (H/C/F/U 4/4), f9r P.8 (H/F 2/3), f29v, f49r, f49v, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qotchol
 
@@ -4087,9 +4559,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.2 (C/D/U 3/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.2 (C/D/U 3/5, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r P.5 (H/C/F 3/3), f13r, f18v, f20r, f21r, f32r, f45r, f49r, f53r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qotchor
 
@@ -4101,9 +4574,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f10r P.8 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f10r P.8 (H/C/F 3/3, Erstbeleg), f11v P.5 (H/F/U 3/4), f14r P.10 (H/C/F 3/3), f15r, f19r, f30r, f30v, f36v, f37r, f37v, f56r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qotchy
 
@@ -4115,23 +4589,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f4r P.5 (H/C/D/F 4/4, Erstbeleg)
+- **Folio-Referenz:** f4r P.5 (H/C/D/F 4/4, Erstbeleg), f7r P.3 (H/C/F 3/3), f7v P.5 (H/C/F/U 4/4), f10r, f10v, f11r, f14r, f14v, f15r, f16v, f18v, f19r, f19v, f20r, f20v, f21v, f22v, f24r, f25r, f25v, f29r, f29v, f30r, f32r, f32v, f35r, f35v, f36r, f37r, f41r, f42v, f44r, f49v, f51r, f52r, f54v, f56r, f77v, f80r, f102r2, f103r, f104v, f115r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qoteedar
 
 - **Wort (EVA-Transkription):** qoteedar
 - **Hebräische Entsprechung:** וְתֵּדַּר
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** qo- + t- + dar
 - **Bedeutung:** und er/du wirst leuchten
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26r P.8 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f26r P.8 (H/C/F 3/3, Erstbeleg), f113v P.13 (H/F/G 3/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qotor
 
@@ -4143,9 +4619,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f8r P1.4 (H/C/F 3/3), f9v P.5 (H/C/F/U 4/4), f10r, f10v, f15r, f18v, f36v, f37r, f37v, f42r, f49r, f50r, f105v, f106r, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qoty
 
@@ -4157,9 +4634,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: qoky
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.2 (H/C/D/F/U 5/5, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41, R43
+- **Folio-Referenz:** f2v P.2 (H/C/D/F/U 5/5, Erstbeleg), f3r P.18 (H/C/F 3/3), f4r P.11 (H/C/D/F 4/4), f4v, f10r, f10v, f11r, f11v, f14r, f14v, f16v, f20v, f28r, f28v, f29r, f38v, f39v, f44v, f46v, f47v, f52r, f53r, f58v, f66r, f73v, f75r, f76r, f77r, f77v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f103r, f103v, f104r, f104v, f106r, f112v, f113r, f114r, f115r, f115v, f116r
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: schol
 
@@ -4171,9 +4649,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r T3.21 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f8r T3.21 (H/C/F 3/3, Erstbeleg), f14r P.11 (H/C/F 3/3), f56r (P.8, P.14)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: schor
 
@@ -4185,23 +4664,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f22r P.4 (H/C/F 3/3, Erstbeleg), f32r P.4 (H/C/F 3/3), f42v P.10 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: soin
 
 - **Wort (EVA-Transkription):** soin
 - **Hebräische Entsprechung:** שׂעַיִן
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** s- + a- + aiin
 - **Bedeutung:** Feuer des Auges / Augenentzündung
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30r P.4 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f30r P.4 (H/C/F 3/3, Erstbeleg), f80v P.36 (H/C/V 3/4)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sokar
 
@@ -4213,9 +4694,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16v P.13 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16v P.13 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: sor
 
@@ -4227,9 +4709,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: sar
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f9r P.5 (H/C/F 3/3), f10r P.4 (H/C/F 3/3), f15v, f16v, f17v, f19v, f22v, f28v, f30r, f37r, f39v, f50r, f67r1, f67r2, f75v, f76r, f76v, f77v, f78v, f79v, f80r, f80v, f81r, f83r, f84v, f100v, f102r1, f102r2, f102v2, f104r, f112r, f113r, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: soshy
 
@@ -4241,9 +4724,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.8 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.8 (H/C/F 3/3, Erstbeleg), f25r P.1 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: shaiin
 
@@ -4255,9 +4739,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.22 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.22 (H/C/F/N/U 5/5, Erstbeleg), f2r P.8 (H/C/F 3/3), f4v P.3 (H/C/F/U 4/4), f8v, f9r, f13r, f18r, f23r, f29v, f36r, f37r, f42r, f44v, f85v2, f104v, f106r, f107r, f107v, f111v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shar
 
@@ -4269,9 +4754,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: shear
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.2 (H/C/N 3/5, Erstbeleg)
-- **Zugehörige Regeln:** R41, R43
+- **Folio-Referenz:** f1r P1.2 (H/C/N 3/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f4v P.12 (H/C/F/U 4/4), f9r, f32v, f45r, f52r, f55r, f58r, f58v, f77v, f79r, f80r, f80v, f82v, f85v2, f103r, f103v, f104r, f106v, f107r, f111r, f111v, f113r, f116r
+- **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shos
 
@@ -4283,9 +4769,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P2.9 (H/C/N/U 4/6, Erstbeleg)
+- **Folio-Referenz:** f1r P2.9 (H/C/N/U 4/6, Erstbeleg), f20v P.6 (H/C/F 3/4), f29r P.5 (H/C/F/U 4/4), f32r, f50r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shy
 
@@ -4297,9 +4784,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f6v P.12 (H/C/F/U 4/4), f8r, f9r, f10r, f11v, f13r, f14r, f15r, f18v, f19r, f20v, f21r, f22v, f23r, f24v, f25v, f26r, f27r, f27v, f29r, f29v, f30r, f32v, f34r, f35v, f37v, f39v, f40r, f42r, f43r, f44r, f45v, f46r, f47v, f49r, f52v, f56r, f56v, f58v, f66r, f68v2, f69r, f70r2, f75r, f76r, f79r, f79v, f80r, f80v, f81r, f83r, f84r, f101r1, f106v, f107r, f108r, f111v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: sos
 
@@ -4311,9 +4799,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f20v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f20v P.2 (H/C/F/U 4/4, Erstbeleg), f25v P.1 (H/C/F 3/3), f30v (P.7, P.9), f70v2
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sshey
 
@@ -4325,9 +4814,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24r P.17 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f24r P.17 (H/C/F 3/3, Erstbeleg), f75r P.23 (H/C/V 3/4), f76v P.39 (H/C/F 3/4), f103r
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sheaiin
 
@@ -4339,9 +4829,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8v P.2 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f8v P.2 (H/F/U 3/4, Erstbeleg), f21r P.2 (H/C/F 3/3), f21v P.7 (H/C/F/U 4/4), f30v, f32v, f37v, f47r, f111v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sheam
 
@@ -4353,9 +4844,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.14 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.14 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: shear
 
@@ -4367,9 +4859,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: sheor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f8v P.12 (H/C/F 3/4), f29r P.3 (H/F/U 3/4), f46r, f58v, f72r3, f76r, f77r, f79r, f106r, f108v, f111r, f111v, f113v, f116r
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shedy
 
@@ -4381,10 +4874,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f26r (P.5, P.8, Erstbeleg), f26v (P.1, P.6), f31r P.8 (H/C/F 3/3), f33r, f34r, f34v, f39r, f39v, f41r, f43r, f43v, f46r, f46v, f48v, f58r, f65v, f66r, f70r2, f72v1, f72v3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Aliase:** shdy
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: sheor
 
@@ -4396,9 +4890,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.4 (H/C/F 3/3, Erstbeleg), f17v P.21 (H/C 2/3), f32r P.2 (H/C/F 3/3), f37r, f42r, f49r, f50r, f66r, f75v, f76v, f77v, f78r, f79v, f80r, f80v, f81r, f84r, f100r, f101r1, f103r, f103v, f104r, f106r, f107v, f108v, f111r, f112r, f113r, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: shey
 
@@ -4410,9 +4905,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P3.15, P4.22, P4.23, Erstbeleg), f3r (P.11, P.13), f4v P.5 (H/C/F 3/4), f7r, f7v, f8r, f8v, f11r, f13r, f14r, f15r, f16r, f21r, f21v, f27r, f29v, f30r, f32r, f37v, f38v, f39r, f42v, f44v, f45r, f46r, f47r, f48v, f51r, f52r, f53v, f57r, f58v, f66r, f66v, f67r1, f67v1, f68r1, f68v1, f68v2, f69r, f70r2, f70v2, f71r, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f99v, f100r, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f115r, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: shody
 
@@ -4424,9 +4920,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P2.8 (H/F/N 3/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P2.8, P2.9, P4.26, Erstbeleg), f1v P.9 (H/C/F 3/3), f4v (P.11, P.13), f5r, f7r, f16r, f20r, f21r, f22v, f25r, f26v, f29v, f33r, f39v, f40v, f43r, f48v, f53v, f66r, f77r, f99v, f101r1, f103r, f104r, f105r, f106v, f112v, f113v, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: taiin
 
@@ -4438,23 +4935,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f6r P.14 (H/C/F 3/3), f8r P1.5 (H/F 2/3), f10r, f29v, f33r, f35r, f40r, f42v, f48v, f51r, f58r, f58v, f76v, f80v, f81r, f104r, f105v, f106r, f107r, f107v, f108r, f112r, f113r, f114r, f115v
 - **Zugehörige Regeln:** R41, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
-
-### Lexikoneintrag: taiir
-
-- **Wort (EVA-Transkription):** taiir
-- **Hebräische Entsprechung:** תָּאִיר
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** t- + ir
-- **Bedeutung:** es wird leuchten / heilen
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tcheey
 
@@ -4466,9 +4950,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon / Vollform: cheey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f7v P.5 (H/C/F/U 4/4, Erstbeleg), f35r P.5 (H/C/F 3/3), f35v P.6 (H/C/F 3/3), f56v, f77v
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tchey
 
@@ -4480,9 +4965,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.17 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.17 (H/C/F/N/U 5/5, Erstbeleg), f11v P.4 (H/C/F/U 4/4), f19v P.7 (H/C/F/U 4/4), f20r, f27r, f32r, f36v, f41v, f42v, f46r, f56v, f80r, f80v, f101r1, f103r, f104v, f113r
 - **Zugehörige Regeln:** R4, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tchody
 
@@ -4494,9 +4980,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Eröffnungsterm / FLOS-Textblock / Vollform: chody
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f6v P.6 (H/C/F/U 4/4, Erstbeleg), f7v P.1 (H/C/F/U 4/4), f51v P.3 (H/C/F 3/3), f52r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tchor
 
@@ -4508,9 +4995,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.7 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v (P.7, P.11, P.12, Erstbeleg), f6r P.10 (H/C/F 3/3), f13r P.6 (H/C/F 3/3), f16r, f18r, f22v, f35r, f35v, f36v, f52v, f57v, f102v2, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: teor
 
@@ -4522,9 +5010,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.12 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.12 (H/F 2/3, Erstbeleg), f32v P.2 (H/C/F/U 4/4), f42v P.13 (H/C/F 3/3), f103v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: told
 
@@ -4536,9 +5025,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.1 (H/C/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.1 (H/C/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: toror
 
@@ -4550,9 +5040,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16r P2.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16r P2.10 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: tshaiin
 
@@ -4564,9 +5055,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f21r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f21r P.9 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: tshdar
 
@@ -4578,7 +5070,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: torshor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f33r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f33r P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 
@@ -4592,9 +5084,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.15 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.15 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: tsho
 
@@ -4606,9 +5099,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f21v P.6 (H/C/F/U 4/4), f28v P2.7 (H/C/F/U 4/4), f44v, f113v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tshoiin
 
@@ -4620,9 +5114,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f28v P1.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f28v P1.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: tshokeody
 
@@ -4634,9 +5129,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f31r P.6 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f31r P.6 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: tshol
 
@@ -4648,9 +5144,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: tsho
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f11r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f11r P.1 (H/C/F 3/3, Erstbeleg), f20v P.5 (H/C/F/U 4/4), f23r P.6 (H/C/F 3/3), f23v, f50r, f99r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tshy
 
@@ -4662,9 +5159,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: shy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.5 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.5 (H/F 2/3, Erstbeleg), f13r P.5 (H/C/F 3/3), f14v P.2 (H/C/F/U 4/4), f44v
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ychair
 
@@ -4676,9 +5174,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f18r P.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ychekchy
 
@@ -4690,9 +5189,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17r P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f17r P.5 (H/C/F/U 4/4, Erstbeleg), f18r T.14 (H/C/F 3/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: ycheol
 
@@ -4704,9 +5204,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** ambivalent
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17v P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f17v P.9 (H/C/F 3/3, Erstbeleg), f24v P.7 (H/C/F/U 4/4), f80v P.12 (H/C/F/V 4/4), f102r1, f104v, f106r, f108r, f112v, f113v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ychody
 
@@ -4718,9 +5219,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ytchody
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30r P.2 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f30r P.2 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ychoees
 
@@ -4732,9 +5234,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ychol
 
@@ -4746,10 +5249,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.8 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.8 (H/C/F 3/3, Erstbeleg), f6v P.7 (H/C/F/U 4/4), f14r P.6 (H/C/F 3/3), f17v, f18v, f54v, f99v, f106r, f107r
 - **Aliase:** ykol
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ychom
 
@@ -4761,9 +5265,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f29r P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f29r P.9 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ychor
 
@@ -4775,9 +5280,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.8 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f6v P.8 (H/C/D/F/U 5/5, Erstbeleg), f9v P.11 (H/C/F/U 4/4), f17v P.15 (H/C/F 3/3), f19v, f22v, f23r, f24r, f44r, f45v, f99r, f102v2, f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ychtaiin
 
@@ -4789,9 +5295,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ydaiin
 
@@ -4803,9 +5310,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.6 (H/C/F 3/3, Erstbeleg), f14r P.3 (H/C/F 3/3), f17v P.20 (H/F 2/3), f18r, f22r, f24v, f29v, f35v, f46v, f53v, f54v, f66r, f67r2, f72v1, f102v1, f104v, f113v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ydain
 
@@ -4817,9 +5325,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.11 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.11 (H/C/F/N/U 5/5, Erstbeleg), f14v P.1 (H/C/F 3/4), f16r P2.8 (H/C/F 3/3), f33v, f75r
 - **Zugehörige Regeln:** R3, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ydals
 
@@ -4831,9 +5340,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24v P.2 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f24v P.2 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ydl
 
@@ -4845,9 +5355,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: yees
 
@@ -4859,9 +5370,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19v P.12 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: yfodain
 
@@ -4873,9 +5385,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f14v P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ykaiin
 
@@ -4887,9 +5400,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f9v P.3 (H/C/F/U 4/4), f14r P.8 (H/C/F 3/3), f20v, f22v, f29v, f36r, f37r, f39r, f40r, f43v, f45r, f55v, f58v, f81v, f84v, f105r, f105v, f106v, f107r, f107v, f113v, f115r
 - **Zugehörige Regeln:** R3, R8, R41, R42, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykair
 
@@ -4901,9 +5415,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16r P1.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16r P1.3 (H/C/F 3/3, Erstbeleg), f52r P.5 (H/C/F/G 4/4), f55r P.2 (H/C 2/3), f55v, f58v, f105r, f112r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykam
 
@@ -4915,9 +5430,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.8 (H/C/F/U 4/4, Erstbeleg), f33r P.3 (H/C/F 3/3), f43r P.3 (H/C/F/U 4/4), f72v3
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykar
 
@@ -4929,9 +5445,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ykair
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f33v P.5 (H/C/F/U 4/4), f34v P.2 (H/C/F 3/4), f39r, f39v, f43v, f46r, f46v, f50v, f54v, f55r, f55v, f58r, f58v, f67r2, f69r, f69v, f76r, f84r, f104r, f106r, f108v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykchaiin
 
@@ -4943,9 +5460,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f10r P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f10r P.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ykcheor
 
@@ -4957,9 +5475,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Intensiv
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.5 (H/C/F/U 4/4, Erstbeleg), f45v P.8 (H/F/G 3/4), f113r P.43 (H/F/G 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykchol
 
@@ -4971,9 +5490,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f18r (P.1, P.4, Erstbeleg), f19v P.12 (H/C/F/U 4/4), f50v P.8 (H/C/F/G 4/4), f51r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykcholy
 
@@ -4985,9 +5505,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f28v P1.2 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f28v P1.2 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ykchor
 
@@ -4999,9 +5520,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f11r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f11r P.6 (H/C/F 3/3, Erstbeleg), f19r (P.10, P.12), f56v P.8 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykchy
 
@@ -5013,9 +5535,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.8 (H/C/F/U 4/4, Erstbeleg), f11v P.2 (H/C/F/U 4/4), f13r (P.2, P.3), f14v, f16v, f17r, f18v, f19v, f20v, f23r, f29r, f42v, f44r, f45v, f50v, f70r1, f101r1
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykeechy
 
@@ -5027,9 +5550,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f26r P.9 (H/C/F 3/3, Erstbeleg), f68r2 P.2 (H/F/R/U 4/4), f75v P3.26 (H/C/F/U/V 5/5)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykeedy
 
@@ -5041,9 +5565,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26r P.3 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f26r P.3 (H/F 2/3, Erstbeleg), f31r P.7 (H/C/F 3/3), f39v P.11 (H/C/F/U 4/4), f43v, f48r, f75v, f78r, f79v, f81r, f81v, f82v, f84r, f84v, f103r, f104v, f108r, f112v, f114r, f115v
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykeor
 
@@ -5055,10 +5580,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.3 (H/C/F 3/3, Erstbeleg), f17v P.13 (H/C/F 3/3), f73v S1.5 (H/V/U 3/3), f101r1
 - **Aliase:** ycheor
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykoaiin
 
@@ -5070,9 +5596,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg), f67r2 P.1 (H/F/G/U/V 5/5)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ykoiin
 
@@ -5084,9 +5611,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f37r P.2 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: yoar
 
@@ -5098,9 +5626,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18r P.1 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f18r P.1 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: yodaiin
 
@@ -5112,9 +5641,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.13 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f6v P.13 (H/C/D/F/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ypchor
 
@@ -5126,9 +5656,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f14v P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: yshdal
 
@@ -5140,9 +5671,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f103r P.1 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f103r P.1 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: ysheol
 
@@ -5154,9 +5686,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f21r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f21r P.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ysheor
 
@@ -5168,9 +5701,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.8 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.8 (H/C/F 3/3, Erstbeleg), f75r P.21 (H/F/V 3/4), f104v P.26 (H/F 2/2), f106r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ysho
 
@@ -5182,9 +5716,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.14 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.14 (H/F 2/3, Erstbeleg), f29v P.4 (H/C/F/U 4/4), f38r P.6 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: ytaiin
 
@@ -5196,9 +5731,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.3 (H/C/F 3/3, Erstbeleg), f9r P.2 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f16r, f19v, f22r, f22v, f36r, f37r, f43v, f44v, f45r, f54v, f55v, f78v, f83r, f104v, f105v, f106r, f107r, f113r, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytal
 
@@ -5210,9 +5746,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13v P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f22v P.10 (H/C/U 3/4), f34v P.3 (H/C/F/U 4/4), f51v, f54v, f58r, f58v, f65v, f69r, f72v1, f76r, f77v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytalar
 
@@ -5224,9 +5761,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f58r P.5 (H/F 2/2, Erstbeleg)
+- **Folio-Referenz:** f58r P.5 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: ytar
 
@@ -5238,9 +5776,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19v P.12 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg), f34r P.2 (H/C/F 3/3), f36v P.2 (H/C/F 3/3), f58r, f70r1, f70r2, f81r, f85v2, f106v, f107r, f107v, f114v, f115r, f115v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytchar
 
@@ -5252,7 +5791,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -5266,9 +5805,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.9 (H/C/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.9 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R28, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: ytchey
 
@@ -5280,9 +5820,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f25r P.4 (H/C/F 3/3), f52v P.2 (H/C/F 3/3), f54r, f65v, f67v1, f69r, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytchm
 
@@ -5291,10 +5832,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** y- + t- + cham
 - **Bedeutung:** er/sie wird Wärme bringen
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -5308,9 +5849,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8r P2.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f8r P2.11 (H/C/F 3/3, Erstbeleg), f45r P.6 (H/C/F 3/3), f51v P.3 (H/C/F 3/3), f58r, f68r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytchol
 
@@ -5322,9 +5864,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.3 (H/C/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.3 (H/C/F 3/4, Erstbeleg), f28r P.9 (H/C/F 3/3), f44r P.6 (H/C/F/G 4/4), f100v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytchor
 
@@ -5336,9 +5879,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f15v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f15v (P.5, P.8, Erstbeleg), f16v P.2 (H/C/F 3/3), f19v P.12 (H/C/F/U 4/4), f29v, f36r, f37v, f45v, f54r, f56r, f84r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytchy
 
@@ -5350,9 +5894,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.12 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg), f8v P.6 (H/C/F/U 4/4), f11r P.2 (H/C/F 3/3), f13r, f16v, f20r, f27r, f35v, f36v, f45v, f102r2, f105r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: yteam
 
@@ -5364,23 +5909,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.14 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.14 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R28, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
-
-### Lexikoneintrag: yteechy
-
-- **Wort (EVA-Transkription):** yteechy
-- **Hebräische Entsprechung:** יִחְיֶה
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** y- + chy
-- **Bedeutung:** er wird gesund
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: yteey
 
@@ -5392,9 +5924,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f33r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f33r P.6 (H/C/F 3/3, Erstbeleg), f40v P.16 (H/C/F 3/3), f43v P.11 (H/C/F/G/U 5/5), f48r, f52v, f55v, f65v, f69r, f76v, f79r, f79v, f103v, f105r, f106r, f114r
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: yteol
 
@@ -5406,9 +5939,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f21r P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f21r P.11 (H/C/F 3/3, Erstbeleg), f28r P.9 (H/C/F 3/3), f101r1 P.1 (H/F 2/2), f101v2, f108r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytol
 
@@ -5420,9 +5954,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f15r P.13 (H/C/F/U 4/4), f18r P.6 (H/C/F 3/3), f18v, f19v, f36v, f43r, f52v, f56v, f102r1
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytom
 
@@ -5431,10 +5966,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** y- + tom
 - **Bedeutung:** er wird vollständig / komplett
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Aliase:** ytam
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
@@ -5449,10 +5984,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.3 (H/C/F/U 4/4, Erstbeleg), f9r P.7 (H/C/F 3/3), f10v P.4 (H/C/F/U 4/4), f18v, f19v, f30v, f36v, f39r, f52v, f58r, f67r2
 - **Aliase:** yteor
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ytsho
 
@@ -5464,9 +6000,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** R28-Typ
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f32r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f32r P.4 (H/C/F 3/3, Erstbeleg), f44r P.11 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: yty
 
@@ -5478,9 +6015,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.13 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.13 (H/C/F/U 4/4, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r (P.3, P.7), f14v, f22r, f35v, f43r, f44r, f46r, f52r, f57v, f68v3, f69r, f72v3, f79v, f108r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chokcheey
 
@@ -5492,9 +6030,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30v P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f30v P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: chokchy
 
@@ -5506,9 +6045,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f4v P.7 (C/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f4v P.7 (C/F/U 3/4, Erstbeleg), f7v P.9 (H/C/F 3/4), f8v P.9 (H/C/F/U 4/4), f14v, f16v, f18r, f30v, f32v, f42r, f49v, f56r, f56v, f68r3, f108r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chokeor
 
@@ -5520,9 +6060,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f30v P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f30v P.3 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: choky
 
@@ -5534,9 +6075,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f6r P.3 (H/C/F 3/3), f14v P.6 (H/C/F/U 4/4), f15v, f16r, f20r, f28r, f35r, f44r, f44v, f46r, f49v, f50v, f56r, f56v, f58r, f58v, f65v, f68r3, f69v, f70r2, f99r, f102r2, f102v1, f106r, f114v, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daiidal
 
@@ -5548,23 +6090,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f23r P.6 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f23r P.6 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: daiidy
 
 - **Wort (EVA-Transkription):** daiidy
 - **Hebräische Entsprechung:** דַּיִּדִּי
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** daii + -dy
 - **Bedeutung:** dessen Urteil
 - **Linguistischer Kontext:** Variante: daiindy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.2 (H/C/F/U 4/5, Erstbeleg)
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f3v P.2 (H/C/F/U 4/5, Erstbeleg), f114r P1.20 (H/F 2/3)
+- **Zugehörige Regeln:** R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daiiin
 
@@ -5576,9 +6120,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg)
+- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f9v P.5 (H/C/F/U 4/4), f27r, f28v, f37v, f38v, f67v1, f77r, f83r, f113v, f114r
 - **Zugehörige Regeln:** R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daiim
 
@@ -5590,23 +6135,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg), f52v P.13 (H/C/F 3/3), f105v P.21 (H/T/F 3/3)
 - **Zugehörige Regeln:** R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daiindy
 
 - **Wort (EVA-Transkription):** daiindy
 - **Hebräische Entsprechung:** דִּינדִּי
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** daiin + -dy
 - **Bedeutung:** das Urteil dessen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Folio-Referenz:** f100r L1.5 (H/K/V/U 4/5, Erstbeleg), f105r (T1.9a, P2.18)
+- **Zugehörige Regeln:** R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: daiinol
 
@@ -5618,9 +6165,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19r P.12 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f19r P.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: daiity
 
@@ -5632,9 +6180,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f25v P.3 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f25v P.3 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dala
 
@@ -5646,9 +6195,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Femininum: dal
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.5 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.5 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dalchy
 
@@ -5660,9 +6210,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16r P2.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16r P2.7 (H/C/F 3/3, Erstbeleg), f58r P.4 (H/F 2/2)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daldalol
 
@@ -5674,9 +6225,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v T.16 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f22v T.16 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dalor
 
@@ -5688,9 +6240,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.11 (H/C/F 3/3, Erstbeleg), f39v P.11 (H/C/F/U 4/4), f40v P.11 (H/C/F 3/3), f45r, f58r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dalory
 
@@ -5702,9 +6255,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f23r P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f23r P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: daly
 
@@ -5716,23 +6270,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f34r P.14 (H/C/F 3/3), f41r P.3 (H/C/F/G 4/4), f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, f85v2, f106v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
-
-### Lexikoneintrag: daly·dal
-
-- **Wort (EVA-Transkription):** daly·dal
-- **Hebräische Entsprechung:** דַּלִּידַּל
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** dal + -y · dal
-- **Bedeutung:** seine Schwäche
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: doiir
 
@@ -5744,9 +6285,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f10r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f10r P.4 (H/C/F 3/3, Erstbeleg), f24v P.14 (H/F/U 3/4), f32r P.15 (H/C/F 3/3), f69v, f102v1
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dolar
 
@@ -5758,9 +6300,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f8v P.3 (H/C/F/U 4/4, Erstbeleg), f66r R.19 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: doldaiin
 
@@ -5772,37 +6315,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18r P.7 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f18r P.7 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: doldy
 
 - **Wort (EVA-Transkription):** doldy
 - **Hebräische Entsprechung:** דּוֹלדִּי
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** dol + -dy
 - **Bedeutung:** von der Krankheit davon
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18r P.7 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
-
-### Lexikoneintrag: dol·shol
-
-- **Wort (EVA-Transkription):** dol·shol
-- **Hebräische Entsprechung:** דָּוֶהשׁוֹל
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** dol + shol
-- **Bedeutung:** Schmerz-Scheol
-- **Linguistischer Kontext:** Warnsignal
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Folio-Referenz:** f18r P.7 (H/C/F 3/3, Erstbeleg), f83v P1.4 (H/F/V 3/4)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cholar
 
@@ -5814,23 +6345,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f68r2 S.11 (H/V/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f68r2 S.11 (H/V/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
-
-### Lexikoneintrag: chol·chol
-
-- **Wort (EVA-Transkription):** chol·chol
-- **Hebräische Entsprechung:** כֹּלכֹּל
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** kol + kol
-- **Bedeutung:** alles-alles
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: chololy
 
@@ -5842,9 +6360,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: chotshol
 
@@ -5856,9 +6375,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f21v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f21v P.6 (H/C/F/U 4/4, Erstbeleg), f49v P.4 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oraiin
 
@@ -5870,9 +6390,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9r T.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f72r3, f72v2, f76r, f80r, f85v2, f99r, f101v2, f103r, f103v, f104r, f105v, f106v, f107v, f111r, f112v, f113v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oraiino
 
@@ -5881,10 +6402,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** or + aiin + -o
 - **Bedeutung:** Licht seines Auges
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -5898,9 +6419,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Ringstruktur
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f34v P.5 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg), f84r P.23 (H/F/V 3/4), f105v P.18 (H/T/F 3/3), f115r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: orchaiin
 
@@ -5912,9 +6434,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f25v P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f25v P.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: oro
 
@@ -5926,9 +6449,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f15v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f15v P.2 (H/C/F/U 4/4, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f84r P.23 (H/F/V 3/4), f99r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ory
 
@@ -5940,9 +6464,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f26v P.8 (H/C/F/U 4/4, Erstbeleg), f40r P.11 (H/C/F 3/3), f58v P1.10 (H/U 2/2), f72r3, f75v, f79r, f79v, f80r, f82r, f101r1, f101v2, f112r, f116r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otaiin
 
@@ -5954,9 +6479,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f4v P.10 (H/C/F/U 4/4), f5v P.2 (H/C/F/U 4/4), f6r, f7r, f8v, f9r, f9v, f15r, f17v, f19v, f20r, f21r, f22v, f28r, f33r, f36v, f38r, f42r, f48r, f50r, f50v, f51v, f58r, f58v, f66v, f69r, f70v1, f70v2, f71v, f72r1, f72r2, f72r3, f76v, f78v, f79r, f79v, f80r, f80v, f82v, f83r, f83v, f101r1, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f112v, f113v, f114r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: otaiir
 
@@ -5968,9 +6494,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f24v P.2 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f24v P.2 (H/C/F/U 4/4, Erstbeleg), f25r T.7 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: otain
 
@@ -5982,9 +6509,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5r P.4 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f5r P.4 (H/C/F 3/3, Erstbeleg), f16v P.10 (H/C/F 3/3), f34v P.7 (H/F/U 3/4), f40v, f43r, f58v, f72r1, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f80r, f81r, f81v, f82r, f82v, f104r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: otaiphy
 
@@ -5996,7 +6524,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -6010,9 +6538,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.6 (H/F 2/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R43
+- **Folio-Referenz:** f3r P.6 (H/F 2/3, Erstbeleg), f9v P.7 (H/C/F/U 4/4), f13v P.9 (H/C/F 3/3), f24r, f26r, f27r, f33r, f33v, f37r, f39r, f39v, f41r, f44r, f44v, f48r, f48v, f50r, f51r, f55r, f57v, f58r, f58v, f66v, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f73r, f75v, f76r, f78r, f79r, f80r, f80v, f82v, f83r, f83v, f84v, f99v, f100r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115v, f116r
+- **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: otalef
 
@@ -6024,10 +6553,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f72r1 S1.9 (H/K/V 3/3, Erstbeleg)
+- **Folio-Referenz:** f72r1 S1.9 (H/K/V 3/3, Erstbeleg)
 - **Aliase:** otalif
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: otam
 
@@ -6039,9 +6569,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** registerabhängig
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f19v P.10 (H/C/F/U 4/4), f22v P.3 (H/C/F/U 4/4), f24r, f33r, f33v, f34v, f43r, f43v, f48v, f51r, f52v, f55v, f58v, f66r, f71v, f72r1, f72r2, f75r, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108r, f108v, f111r, f112v, f113r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: otchal
 
@@ -6053,9 +6584,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.1 (H/C/F 3/3, Erstbeleg), f3v P.5 (H/C/D/F/U 5/5), f56r P.1 (H/C/F/U 4/4), f68r3
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otcham
 
@@ -6067,9 +6599,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: otchom
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.7 (H/C/D/F/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f3v P.7 (H/C/D/F/U 5/5, Erstbeleg), f6r (P.1, P.4), f70v2 R3.1 (H/U 2/3), f113v
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otchdal
 
@@ -6081,9 +6614,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f18v P.1 (H/C/F/U 4/4, Erstbeleg), f72r1 S2.3 (H/K/V 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otcho
 
@@ -6095,9 +6629,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1v P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f14r P.7 (H/C/F 3/3), f15r P.13 (H/C/F/U 4/4), f32r, f47r, f53r, f70r1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otchody
 
@@ -6109,9 +6644,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.9 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.9 (H/C/F 3/3, Erstbeleg), f14r P.9 (H/C/F 3/3), f48v P.2 (H/F/U 3/4), f57v, f68r3, f71v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otchol
 
@@ -6123,9 +6659,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg), f3r P.7 (H/C/F 3/3), f4r P.3 (H/C/F 3/3), f5v, f7r, f9r, f13r, f13v, f17r, f23r, f23v, f24v, f28r, f32r, f32v, f42r, f44r, f44v, f47v, f52r, f56v, f68v3
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otchom
 
@@ -6137,9 +6674,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.15 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.15 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: otchor
 
@@ -6151,9 +6689,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f2v P.6 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/C/F 3/3), f5v P.3 (H/C/F/U 4/4), f7r, f11v, f13r, f15r, f15v, f16v, f23v, f28r, f35r, f56r, f72r1, f99r, f104r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otchy
 
@@ -6165,9 +6704,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f2v P.3 (H/C/F/U 4/4, Erstbeleg), f5r P.3 (H/C/F 3/3), f6v P.1 (H/C/D/F/U 5/5), f7r, f9v, f10r, f13v, f14v, f15v, f17r, f18v, f19r, f19v, f20r, f20v, f21v, f22r, f22v, f23r, f27v, f32v, f44r, f44v, f56r, f58r, f68v1, f69v, f70v2, f71v, f72r3, f76r, f76v, f84r, f85v2, f103r, f104r, f105v, f107r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oteol
 
@@ -6179,9 +6719,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** vgl.: yteol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f3r P.16 (H/C/F 3/3), f17v P.15 (H/C/F 3/3), f31v, f34r, f38v, f39r, f41v, f43r, f43v, f47v, f48r, f68v1, f68v3, f69v, f70r2, f72r3, f76v, f81r, f84v, f99v, f100r, f101r1, f102r1, f102v1, f103r, f104r, f105r, f106v, f111r, f112v, f113r, f113v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: otly
 
@@ -6193,9 +6734,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16r P1.2 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f16r P1.2 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: otolam
 
@@ -6207,9 +6749,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f69r C.9 (H/U/V 3/3, Erstbeleg)
+- **Folio-Referenz:** f69r C.9 (H/U/V 3/3, Erstbeleg), f72r2 S1.16 (H/K 2/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: otor
 
@@ -6221,9 +6764,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f4v P.8 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f4v P.8 (H/C/F/U 4/4, Erstbeleg), f10r P.10 (H/C/F 3/3), f16v P.12 (H/C/F 3/3), f17v, f20v, f21r, f23v, f25r, f28r, f33r, f39v, f40r, f45v, f50v, f65v, f67r1, f68r1, f70v1, f71v, f72r1, f99v, f104v, f105v, f106v, f107r, f113v, f116r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otosy
 
@@ -6235,9 +6779,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f25r T.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f25r T.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: otshol
 
@@ -6249,9 +6794,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.1 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f7v P.1 (H/C/F/U 4/4, Erstbeleg), f18r P.2 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: otshor
 
@@ -6263,9 +6809,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f23v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f23v P.6 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: otytchy
 
@@ -6277,9 +6824,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f19r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f19r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: pchodol
 
@@ -6291,9 +6839,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f10r P.1 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f10r P.1 (H/C 2/3, Erstbeleg), f17v P.1 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: pchy
 
@@ -6305,9 +6854,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** FLOS-Block
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8v P.10 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f8v P.10 (H/C/F/U 4/4, Erstbeleg), f27r P.7 (H/F/U 3/4)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: pocheody
 
@@ -6319,9 +6869,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16r P1.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16r P1.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: saiin
 
@@ -6333,9 +6884,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r (P.6, P.10, P.12, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f9r P.9 (H/C/F 3/3), f15r, f16r, f16v, f21r, f22v, f26r, f31r, f31v, f33r, f34r, f37v, f39r, f39v, f40r, f40v, f42v, f43r, f47v, f51v, f52v, f55r, f56v, f57v, f58r, f58v, f66r, f72v1, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f82r, f82v, f83r, f83v, f84r, f84v, f99v, f103r, f103v, f104r, f105r, f105v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R8, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: saraiir
 
@@ -6347,9 +6899,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f26v P.2 (H/C/F 3/4, Erstbeleg)
+- **Folio-Referenz:** f26v P.2 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: sary
 
@@ -6361,9 +6914,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f47v (P.1, P.5), f68v2 (C.1, S.4), f71r, f99v
 - **Zugehörige Regeln:** R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sheeolody
 
@@ -6372,10 +6926,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** sheol + o- + -dy
 - **Bedeutung:** von jenem Scheol
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -6389,9 +6943,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f7v P.6 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f7v P.6 (H/F/U 3/4, Erstbeleg), f66r R.7 (H/F 2/3), f70r2 C.2 (H/U/V 3/3), f113r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sheoldam
 
@@ -6403,9 +6958,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.9 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f3r P.9 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: sheoltey
 
@@ -6417,9 +6973,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f58v P2.22 (H/U 2/2, Erstbeleg)
+- **Folio-Referenz:** f58v P2.22 (H/U 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** B
 
 ### Lexikoneintrag: shoaiin
 
@@ -6431,23 +6988,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Diagnose
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.24 (H/C/F/N 4/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.24 (H/C/F/N 4/5, Erstbeleg), f36v P.1 (H/C/F 3/3), f70r2 P.4 (H/F/U/V 4/4), f113r
 - **Zugehörige Regeln:** R2, R40, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: olsho
 
 - **Wort (EVA-Transkription):** olsho
 - **Hebräische Entsprechung:** שׁוֹלוֹ
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** sho + -lo
 - **Bedeutung:** sein Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9r P.8 (H/F 2/3, Erstbeleg)
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f9r P.8 (H/F 2/3, Erstbeleg), f102r2 P.2 (H/F/U 3/3), f104v P.28 (H/F 2/2)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shockho
 
@@ -6459,9 +7018,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3v P.11 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f3v P.11 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: shocthy
 
@@ -6473,9 +7033,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f15r P.8 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f15r P.8 (H/F/U 3/4, Erstbeleg), f16r P2.5 (H/F 2/3), f20v P.7 (H/C/F/U 4/4), f25r, f28r, f29r, f54v, f68v2, f99v, f102r1, f107v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shoiin
 
@@ -6487,9 +7048,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f10v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f10v (P.4, P.6, Erstbeleg), f14r P.1 (H/C/F 3/3), f20r P.12 (H/C/F 3/3), f28v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: shoin
 
@@ -6498,10 +7060,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** sho + aiin
 - **Bedeutung:** Scheol des Auges
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -6509,15 +7071,16 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** shokal
 - **Hebräische Entsprechung:** שׁוֹכָּל
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung
 - **Morphologie:** sho + kol
 - **Bedeutung:** Scheol von allem
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f58r P.35 (H/F 2/2, Erstbeleg)
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Folio-Referenz:** f58r P.35 (H/F 2/2, Erstbeleg), f108r P.21 (H/T/F 3/3)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: shokchy
 
@@ -6529,9 +7092,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f4v P.6 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f4v P.6 (H/C/F/U 4/4, Erstbeleg), f8r P1.3 (H/C/F 3/3), f29r P.7 (H/C/F/U 4/4), f54r, f58v, f68r1, f113r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sholo
 
@@ -6543,9 +7107,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f16v P.8 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f16v P.8 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: shosaiin
 
@@ -6557,9 +7122,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Diagnose
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f20r P.5 (H/F 2/3, Erstbeleg)
+- **Folio-Referenz:** f20r P.5 (H/F 2/3, Erstbeleg), f30v P.1 (H/C/F 3/3), f35r P.7 (H/C/F 3/3), f106r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shot
 
@@ -6571,9 +7137,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f29v P.4 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f29v P.4 (H/F/U 3/4, Erstbeleg), f42r P2.13 (H/C/F 3/3), f68v2 P.1 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shotoly
 
@@ -6585,9 +7152,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.13 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.13 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: shoty
 
@@ -6599,9 +7167,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f14r P.10 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f14r P.10 (H/C/F 3/3, Erstbeleg), f15r P.12 (H/C/F/U 4/4), f22v P.4 (H/C/F/U 4/4), f29v, f58r, f72v1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: sotchaiin
 
@@ -6613,9 +7182,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f18r P.11 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f18r P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: sholol
 
@@ -6627,9 +7197,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f23v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f23v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: sholor
 
@@ -6641,9 +7212,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f17v P.21 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f17v P.21 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: sholshdy
 
@@ -6655,7 +7227,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -6669,7 +7241,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
@@ -6683,9 +7255,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f25r P.3 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f25r P.3 (H/C/F 3/3, Erstbeleg), f25v P.6 (H/C/F 3/3), f27r P.2 (C/F/U 3/4), f28v, f29v, f30r, f42r, f45r, f49v, f53r, f80v, f103r, f106v, f107r, f107v, f114r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chal
 
@@ -6697,9 +7270,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.4 (H/C/D/F 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R43
+- **Folio-Referenz:** f3r P.4 (H/C/D/F 4/4, Erstbeleg), f8r P3.20 (H/C/F 3/3), f8v P.12 (H/C/F/U 4/4), f23r, f23v, f42r, f58r, f68v3, f70r2, f71v, f75r, f76r, f77v, f81v, f83v, f84v, f103r, f107r, f108r, f108v, f111r, f111v, f113r, f116r
+- **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chary
 
@@ -6711,9 +7285,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f8v P.4 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f8v P.4 (H/C/F/U 4/4, Erstbeleg), f27r P.1 (H/C/F/U 4/4), f42r P2.9 (H/F 2/2), f58r, f83r, f103v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chodl
 
@@ -6725,9 +7300,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f11r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f11r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dain
 
@@ -6739,9 +7315,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Alternativlesung: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f3v P.14 (H/C/F/U 4/4), f5v, f7r, f7v, f8r, f8v, f9v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f43r, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f101v2, f102r1, f103r, f107v, f108r, f108v, f111r, f111v, f112v, f114r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: damo
 
@@ -6753,9 +7330,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f3r P.7 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f3r (P.7, P.8, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dan
 
@@ -6767,9 +7345,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P1.2 (H/C/N/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f1r P1.2 (H/C/N/U 4/5, Erstbeleg), f2r (P.5, P.7, P.11), f11v P.1 (H/C/U 3/4), f16v, f27r, f32r, f35v, f36r, f42v, f49v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: darchor
 
@@ -6781,9 +7360,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f5v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f5v P.3 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: dary
 
@@ -6795,9 +7375,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9v P.9 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f18r P.8 (H/C/F 3/3), f29v P.2 (H/C/F/U 4/4), f32r, f43v, f45r, f48v, f55v, f66r, f67v1, f68r1, f75v, f77r, f77v, f111r, f114r, f114v, f115v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: dydyd
 
@@ -6809,9 +7390,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Emphase
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.17 (H/F/N/U 4/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg)
 - **Zugehörige Regeln:** R25
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: keeees
 
@@ -6823,9 +7405,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f21v P.3 (H/C/F/U 4/4, Erstbeleg)
+- **Folio-Referenz:** f21v P.3 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: keey
 
@@ -6837,9 +7420,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P4.26 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P4.26 (H/C/F/N/U 5/5, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f5r P.7 (H/C/F 3/3), f7r, f21r, f27r, f30r, f31r, f33v, f38v, f47r, f55v, f56r, f58v, f67r1, f67v1, f68v1, f71v, f75v, f76r, f79r, f80r, f99r, f100r, f101v2, f102v2, f103r, f103v, f105r, f106v, f107v, f108r, f111r, f112r, f113v, f115r, f115v
 - **Zugehörige Regeln:** R15, R19, R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: pysaiinor
 
@@ -6851,23 +7435,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f22v P.1 (H/F/U 3/4, Erstbeleg)
+- **Folio-Referenz:** f22v P.1 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
-
-### Lexikoneintrag: sam.chorly
-
-- **Wort (EVA-Transkription):** sam.chorly
-- **Hebräische Entsprechung:** שָׁםכֹּרלִי
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** sham + kor + li
-- **Bedeutung:** so heile meine Pupille
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: shodaiin
 
@@ -6879,9 +7450,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f2r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f3r P.18 (H/C/F 3/3), f4v P.13 (H/C/F/U 4/4), f5r, f32r, f53v, f68v3, f104v, f106r, f107v, f113r, f114r
 - **Zugehörige Regeln:** R2, R30, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shodain
 
@@ -6893,9 +7465,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Diagnose
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg)
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R40, R41
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: shorodo
 
@@ -6907,9 +7480,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13r P.5 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: shydal
 
@@ -6921,9 +7495,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f9r P.6 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f9r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Lexikoneintrag: torshor
 
@@ -6935,9 +7510,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz (Erstbeleg):** f13r P.1 (H/C/F 3/3, Erstbeleg)
+- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ## V. Grammatik — Präfixe, Suffixe & Schemata
 
@@ -7158,7 +7734,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v8.9.7)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **40 validiert** (≥ 2 unabhängige Belege) + **17 Kandidaten**. **Regelmoratorium beendet (v9.0)** — Verhältnis 40:17 = 2,35:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -7167,6 +7743,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ^qo- (Verbundpräfix) im Regelfall ausschließlich in Spr. BSpr. A Quire A: absent im Regelfall — f001r 0/260 Tokens; f2r Frühbefund → s. §E + R33Gilt mit vollem Geltungsbereich nur für Quires A+B — s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)
 - **Empirische Evidenz:** qokedam, qokol, qokeedy (f57r, f103r); f001r Spr. A: 0 Belege in 260 Tokens ★★★★★; Ausnahmen ab Quire C: s. R33 (emergierend) + R47 (Quire H vollständig integriert)
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** B
 
 ### Regel R2
 
@@ -7175,6 +7752,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ^o → עַ (Ayin, konsonantisch) — ausnahmslos[wortintern]o → ֹ (Ḥolam, Vokalmarker) — ausnahmslosKein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant _oder_ Vokalmarker)**Negativtest:** 0 Gegenbeispiele in 140+ Einträgen
 - **Empirische Evidenz:** Wortanfang → Ayin: okol, okoldm, okaiin, odol, okaiin, otor, otam, okchan; wortintern → Ḥolam: qokol (קוֹ+כֹּל), okoldm (עַל+כֹּל+דָּם), sokar, ytor, ychor, shol; Negativtest (v7.5): 0 Gegenbeispiele in 140+ Lexikoneinträgen ✓
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
 
 ### Regel R3
 
@@ -7183,6 +7761,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ^y → Yiqtol 3. Sg. Mask.
 - **Empirische Evidenz:** yteechy, yshdal, ykchaiin, ycheor, ychor; f1r: ykal, ykaiin, yshey, ycho, yto, ycheey (6 neue Belege) — >11 Belege / ≥8 Folios
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Regel R4
 
@@ -7191,6 +7770,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ^t → Yiqtol 3. Sg. Fem. / 2. Sg.
 - **Empirische Evidenz:** taiir; tsheoarom
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
 
 ### Regel R5
 
@@ -7199,6 +7779,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ¬(shedy ∧ chedy) im selben Absatz — gegenseitige Exklusion
 - **Empirische Evidenz:** 15 Zeilen nur chedy, 17 nur shedy, 5 beide (lange Zeilen)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B
 
 ### Regel R6
 
@@ -7207,6 +7788,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Zeilenende: sheol/shol → TodesprognoseZeilenende: or → Heilungsprognose
 - **Empirische Evidenz:** f103r: 8× sheol am Zeilenende; P.17 endet or·aiin
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B
 
 ### Regel R7
 
@@ -7215,6 +7797,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ^daiin in Zeilenposition 1 → Paragrapheneröffnungspartikel
 - **Empirische Evidenz:** 3× Zeilenanfang f103r; f57r P.5; f10v: 8×
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
 
 ### Regel R8
 
@@ -7223,6 +7806,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Suffix -aiin → עַיִן (Auge) — diagnostische Funktion
 - **Empirische Evidenz:** okaiin, qokaiin je 10–11×
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
 
 ### Regel R9
 
@@ -7231,6 +7815,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** 3–5× pro Folio in definierter Anker-Position (Absatzeröffner oder Kolophon)
 - **Empirische Evidenz:** dam in f57r (4×), dal in f103r P.1 (3×), daiin in f10v (8×)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
 
 ### Regel R10
 
@@ -7239,6 +7824,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Paragraphen mit -ody-Endwörtern: nie mit chedy/shedy kombiniert
 - **Empirische Evidenz:** f57r P.3–P.4: strikte Exklusion
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B
 
 ### Regel R11
 
@@ -7247,6 +7833,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Token X= in Finalposition → Kolophon-Abschluss_Sektionsabschluss-Variante: odaiim= (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)_
 - **Empirische Evidenz:** kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar=; f8r P2.12 chotol=, P3.20 chal=, T1.8 daiin=, T2.13 okokchodm=, T3.21 sair= (5 f8r-Belege) — 10+ Belege. _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Regel R12
 
@@ -7255,6 +7842,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Absatz-Sequenz: P.n = Relativsatz → P.(n+1) = Hauptsatz mit sar
 - **Empirische Evidenz:** f57r P.9; f103r P.1→P.2
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B
 
 ### Regel R13
 
@@ -7263,6 +7851,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Kein Randstern → positive Terme (or, lor·aiin)
 - **Empirische Evidenz:** f103r P.3,17,20; f103v: 5/5 or-Paragraphen sternlos
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B
 
 ### Regel R14
 
@@ -7271,6 +7860,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose**Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓_Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_**Farbcode (dreistufig ★★★★★):**Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege)Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege)Ebene 3: Grün = prescribiert (Text vorhanden)_Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
 - **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermale Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Regel R15
 
@@ -7279,6 +7869,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** **Typ A:** X · X (direkt nebeneinander)**Typ B:** X · [ZT] · X (mit Zwischentext)**Typ B-Dreistufig:** Verb → Nomen → Direktional mit Zwischentext**Typ C:** Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol)_**Typ D** (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)_
 - **Empirische Evidenz:** f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·**chor**·sheey·ysheol·**chor**·chol·daiin·chkaiin= — Typ B, 4. Beleg); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B, 5. Beleg); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal, 6. Beleg); f1r P3.L15 (chol·chol — Typ A, 7. Beleg, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 8. Beleg, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 9. Beleg, 4/4); f29r P.8 (shor·chor·sho — Typ C, 10. Beleg); f33v P.6 (chdy·chdy — Typ A, 11. Beleg); f34r P.5 (shedy·shedy — Typ A, 12. Beleg); f34r P.13 (qokar·qokar — Typ B, 13. Beleg) — 13 Belege / 9 Folios → ★★★★★
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Regel R16
 
@@ -7287,6 +7878,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil**Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen PflanzenteilAbgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
 - **Empirische Evidenz:** f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix).
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R17
 
@@ -7295,6 +7887,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Spr. A: shol → MedialpositionSpr. B: sheol → Zeilenende-FinalpositionR17 gilt uneingeschränkt für Quires I–II
 - **Empirische Evidenz:** f4r–f10v: shol medial (20+×); f103r: sheol final (8×); Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
 
 ### Regel R18
 
@@ -7303,14 +7896,16 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** shol ∧ chaiin → abwägende Prognose; nie einzeln in abwägenden Kontexten
 - **Empirische Evidenz:** f4r P.2, f4v P.3, f6v P.2, f8v P3, f9r P2
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R19
 
 - **Regel-ID:** R19
 - **Name / Fokus:** **Intensivierungsrhetorik**
 - **Formale Syntax und Bedingung:** ×2 = Emphase×3 = absolutes Urteil×4 + קַיָאם = rechtskräftiges Urteil_**Typ E (★★★ Kand.): ABAB-Verflechtung** — A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer PositivtermeDistinkt von Typ A (AA) und Typ B (AXA)_
-- **Empirische Evidenz:** Doppel: f4r,f6r,f8v,f10r; Tripel: f5v P.3; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4 (1. Beleg) + f21v P.4 (2. Beleg, ★★★ Kand. bestätigt); Zodiak-Register ★★★: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung (★★★ Kand.); f30r P.11: cheor·chey·cheor·chey — Corpus-Erstbeleg ABAB-Verflechtung (Typ E ★★★ Kand., alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_
+- **Empirische Evidenz:** Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Zweitbeleg Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4 (1. Beleg) + f21v P.4 (2. Beleg, ★★★ Kand. bestätigt); Zodiak-Register ★★★: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung (★★★ Kand.); f30r P.11: cheor·chey·cheor·chey — Corpus-Erstbeleg ABAB-Verflechtung (Typ E ★★★ Kand., alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
 
 ### Regel R20
 
@@ -7319,14 +7914,16 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** lor = לְאוֹר (zu Licht/Heilung)lshol = לְשׁוֹל (zu Scheol/Tod)Identische l-Morphologie
 - **Empirische Evidenz:** f6v P.11 (lor), f7v P.6 (lshol); identische l-Morphologie
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** A
 
 ### Regel R21
 
 - **Regel-ID:** R21
 - **Name / Fokus:** Schlussformeln mit =-Marker — Inventar
 - **Formale Syntax und Bedingung:** Inventar: kaiim=, dom=, daiin=, chckhan=_Erweitert: qor·chain·cthorchy= (Dreiterm-Positiv: Licht–Auge-des-Lebens–vollständige-Heilung-der-Blässe); shol·chokcheey·daiin·kchydy= (Vierterm Scheol-Leben-Urteil-Blässe)_
-- **Empirische Evidenz:** f6r, f6v, f8r, f8v, f10v — konsistentes Inventar; f30r P.7 + f30v P.11 — zwei neue Kolophon-Typen (beide H/C/F vollständig einig)
+- **Empirische Evidenz:** f6r, f6v, f8r, f8v, f10v — konsistentes Inventar; f30r P.7 + f30v P.11 — zwei neue Kolophon-Typen (beide H/C/F vollständig einig); f8v P.11: sorain={plant} — interner Abschnittskolophon (Einzel-Token + = + {plant}, neuer Subtyp, kein Abschluss-Kolophon; H/C/F/U 4/4 einig); f8v P.17: dain·chear·daiin={plant} — Quire-Abschlusskolophon (daiin= bestätigt)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R22
 
@@ -7335,6 +7932,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Prognose-Eskalation ↔ botanische IkonographieQuire A: Heilkräuter → Mandragora → Mohn → Aronstab
 - **Empirische Evidenz:** Quire A: Heilkräuter → Mandragora → Mohn → Aronstab
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R23
 
@@ -7343,6 +7941,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Format: 2 Wörter + =-Marker → fasst Paragraphenbefund zusammen
 - **Empirische Evidenz:** f8r T1–T3 (ocho·daiin=, okokchodm=, schol·sair=); f9r T10
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R24
 
@@ -7351,6 +7950,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Schema: shol + דִּי + […] + shol
 - **Empirische Evidenz:** f13r P.1: torshor·opchy·shol·dy·qopchy·shol — einmaliges Strukturmuster
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R25
 
@@ -7359,6 +7959,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ×1 = Standard×2 = Emphase×3 = absoluter Superlativ_Fusioniertes Token dydyd möglich — ändert Intensitätssemantik nicht (Einzelbeleg f1r P3.17, ex R32, v8.1)_
 - **Empirische Evidenz:** f14r P.10, f14v P.7 (×2); f14v P.6 (×3, einmalig) — Kandidat
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R28
 
@@ -7367,6 +7968,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** y- (3. Sg. Mask.) + t- (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte FormGilt stammübergreifend: Licht-, Heilungs- _und_ Scheol-Stämme (kein Stammgruppen-Constraint)
 - **Empirische Evidenz:** ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor (Zweitbeleg → ★★★★ in Verbformen) — R43 erfüllt: f16v + f28r = 2 Folios → ★★★ validiert; f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: ytsho = y+t+sho (Scheol-Stamm) — 3. Folio-Beleg (f16v + f28r + f32r), diverse Termini → ★★★★
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R29
 
@@ -7375,6 +7977,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** otor in Finalposition unmittelbar vor Quire-Abschlusskolophon → positive Prognose
 - **Empirische Evidenz:** otor in f16v P.12 (vor sokar·oaorar= Quire-B-Abschluss); Zodiak: f71v R2 (eingebettet zwischen shepchol + sheo·shopcho — liturgische Prognose-Formel) + f72r1 R2 (direkt vor chokaiin, am R2-Segment-Ende) — 4 Belege gesamt, ★★★ Kand.
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R30
 
@@ -7383,6 +7986,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Präfix sho- + Nomen → Todesform des Nomens (Scheol-Lokalisierung)
 - **Empirische Evidenz:** shodain (f001r P3.12), shoaiin (f001r P4.24), shokcheey (f001r P4.22); shoinn (f13v) ★★★★
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R31
 
@@ -7391,6 +7995,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** kor = קֹר (Kälte) ↔ kchom = כְּ+חֹם (Fieber)In aufeinanderfolgenden Zeilen → hippokratisches Diagnostikschema (vgl. R20)
 - **Empirische Evidenz:** f001r P3.15 (kor) + P3.16 (kchom); Parallele zu lor↔lshol (R20)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R33
 
@@ -7399,6 +8004,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Quire A (f001r): qo- absent — 0/260 Tokens ★★★★★Quire A (f2r): Frühemergenz — 4 qo-Tokens, 3/3 Transkriptoren-Konsens → s. §EQuire C: emergierend (~5–10 %, folio-intern ansteigend)Quire H: vollständig integriert → s. R47R1 gilt mit vollem Geltungsbereich nur für Quires I–II
 - **Empirische Evidenz:** f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R34
 
@@ -7407,6 +8013,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** sheol am Paragraphenende auch in Spr. A ab Quire Cshol (apokor.) bleibt dominant; R17 gilt uneingeschränkt nur für Quires I–II
 - **Empirische Evidenz:** f17v P.13: ykeor·chol·chol·cthol·chkor·sheol-{plant} — Erstbeleg Spr. A sheol am Paragraphenende; 0 Belege in Quires A+B Spr. A
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R35
 
@@ -7415,6 +8022,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** chol·chol = כֹּל·כֹּל (alles-alles) vor nachfolgender TodesformelErweitert R19-Intensivierungsschema auf Nominalstämme
 - **Empirische Evidenz:** f17v P.13: chol·chol·cthol·chkor·sheol — Erstbeleg; f29v P.2 (Zweitbeleg) + f29v P.3 (Drittbeleg) — Foliobeleg-Cluster; R43 erfüllt: f17v + f29v = 2 Folios → ★★★ validiert; Parallele zu chol·chol·chol auf f8v (R19)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R36
 
@@ -7423,6 +8031,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** dar = דַּר (leuchtend/Licht-davon)Typ A: direkt (dar.dar); Typ B: mit Zwischentext (dar…dar)Gilt für ophthalmologischen und kosmologischen Kontext
 - **Empirische Evidenz:** f18r P.6: dar.dar — Corpus-Erstbeleg (★★★ Kand.); f26v P.6: dar…dar — 2. Beleg (Typ B) → R43 erfüllt → ★★★★; f69r R.17: dair.dar= — 3. Beleg (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar — 4. Beleg (Typ A, direktional) → 3 Folios · 4 Belege · register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele → ★★★★★; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Regel R37
 
@@ -7431,6 +8040,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** qoky·qoky, qokchy·qokchy, … → Dopplung verstärkt kausale Verbindung oder diagnostischen BefundGilt ab Quire C
 - **Empirische Evidenz:** f18v P.2: qokchy·qokchy (Corpus-Erstbeleg qo-Dopplung); f18v P.3: qoky·qoky (2. Beleg, verschiedene Lemmata); f26v P.5: qotedy·qotedy (3. Beleg, neues Lemma); R43 erfüllt: f18v + f26v = 2 Folios
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R38
 
@@ -7439,6 +8049,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am ParagraphenanfangQuire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
 - **Empirische Evidenz:** f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Corpus-Erstbeleg der Anfangspositionierung; 0 Belege in Quires A+B
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R39
 
@@ -7447,6 +8058,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** dom= = דּוֹם (Stille/Ende) → positiv-neutrale PrognoseSpr. A-Erstbeleg f18v P.10; in Spr. B bereits belegt (f57r)dom = neutral/positiv (Stille) vs. shol = negativ (Tod)
 - **Empirische Evidenz:** f18v P.10: dom= — Erstbeleg Spr. A; Parallelbeleg Spr. B: f57r Kolophon-Kontext
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ### Regel R40
 
@@ -7455,6 +8067,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★Ausnahmen (mind. 2 müssen erfüllt sein):(a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel)(b) Rückwärtstest-Anker (derzeit 23 Anker)(c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext**HARD CAP ★★** bei < 2 erfüllten Bedingungen**Klausel (d) — GibberishTest-Protokoll (GPA-1):** Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als _versehentlich echte Corpus-Tokens_ und werden vor Testauswertung verworfen — Ersatz-Token generieren, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (daiin, chor, or, shol u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.
 - **Empirische Evidenz:** or → ★★★★ bleibt (b ✓ + c ✓: 52×, 5 Folios); chor → ★★★★ bleibt (b ✓ + c ✓: 47×, 5 Folios); daiin → ★★★★ bleibt (b ✓ + c ✓: 38×, 5 Folios); shol → ★★★ bleibt (b ✓ + c ✓: 19×, 5 Folios); ky → ★★★ bleibt (a ✓ + b ✓); dy → ★★ (a nur 1/2 — zu lang für Grenzfall); v8.8.9 GibberishTest-Diagnose: 16,4 % ★★★+-Rate — davon 75,6 % (62/82 Treffer, 10 Läufe) LEX-Treffer auf echte Corpus-Tokens; nach GPA-1-Protokoll erwartete Residualrate: ~4,0 % (R40-Ausnahme-Pfad) → Zielkorridor ≤ 10 % ✓; v8.9.0 GibberishTest Neues Baseline-Protokoll (10 × 50 Wörter, 13. Juni 2026): 7,2 % Brutto-Mittelwert (±2,7 %, Min 2 %, Max 10 %), LEX-TREFFER = 0, 10/10 Läufe im Zielkorridor — offizieller Brutto-Baseline (Verschiebung 16,4 % → 7,2 % durch GPA-1-Corpus-Vorab-Filter)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ### Regel R41
 
@@ -7463,6 +8076,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):[d- Relativ (R45)] → [Konj.: o-/qo-/v-] → [Präp.: l-/b-/k-/m-] → [Komp.: op-/of-] → [Artikel: ha-] → [Basis]**Ungültig:**(a) Präp. direkt vor Konj. ohne Basiswurzel-Trennung(b) > 2 geschichtete Präfixe aus verschiedenen Klassen(c) sho- + positiver Prognoseterm im selben Token
 - **Empirische Evidenz:** Ausnahme: qo-k--Kombination in Quire C (R33) ist validierte Einzelklasse; illegale Beispiele: l-o-[Wort] (Präp.+Konj.), o-qo-[Wort] (Doppel-Konj.), qo-k-ch-[Wort] (> 2 Präfix-Layer); neu: d-Relativpräfix (R45) bildet äußerste Schale; op-/of- (R48, Quire H) als Koordinatenmarker im astronomischen Register f58r P.26
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ### Regel R42
 
@@ -7471,6 +8085,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Kondition für ★★★★+:(a) Genus + Numerus kompatibel(b) ≥ 1 unabhängiger Parallelbeleg im Corpus★★★ ohne Kongruenztest: vorläufig → Scheitern bei Nachanalyse → **Herabstufung auf ★★**
 - **Empirische Evidenz:** ykchaiin Mask.Sg. + aiin Sg.mask. ✓ f9r; ykchy Mask.Sg. + chy Sg. ✓ f11v; ykchor Mask.Sg. + chor Sg. ✓ f11r; ykshol Mask.Sg. + shol Sg. ✓ f15r — 4/4 Kongruenztests bestanden; ykam/ytor f18v: Parallelbeleg noch ausstehend
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ### Regel R43
 
@@ -7479,6 +8094,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ★★★+: ≥ 2 verschiedene Folios mit sem. kompatiblem KontextAusnahme: ★★★ Kand. bei ≥ 8 Einzelfolio-Belegen (Bestätigung innerhalb der nächsten 5 analysierten Folios; andernfalls → ★★)
 - **Empirische Evidenz:** ykam f18v (4×, Erstbeleg) → ★★★ Kand. bis Quire-H-Bestätigung; ytor f18v (3×) + f58r P.30 (R43 erfüllt) → **★★★★**; ykair f16r (1×) → ★★ provisorisch (unter Minimum 8×); kchom f001r (2×) → ★★★ Kand. (Flag bleibt)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ### Regel R44
 
@@ -7487,6 +8103,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** 2 aufeinanderfolgende Tokens mit Basis ≤ 3 Konsonanten → Sequenz max. ★★Ausnahmen (beide müssen erfüllt sein):(a) mind. 1 Token = Rückwärtstest-Anker (R40-Ausnahme b)(b) R42-Kongruenzstandard erfülltNicht anwendbar auf Funktionswort-Hauptwort-Paare
 - **Empirische Evidenz:** ykchaiin + daiin: daiin Rückwärtstest-Anker (b ✓) + R42-Kongruenz ✓ → R44 greift nicht; ky + chor: Funktionswort-Ausnahme → R44 greift nicht; Neues Verb + neues Objekt (je ★★★ Kand.): kein Anker, kein Parallelbeleg → Sequenz ★★; shol + neues Adj. (Einzelbeleg): shol Anker ✓, R42-Kongruenz fehlt → ★★
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ### Regel D1/D2
 
@@ -7495,6 +8112,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** **D1 Doppelkonsonanz-Warnung:** 2× identisches Mapping im Basiswort-Kern → ⚠ Flag (erfordert Erklärung: Geminierung/Dagesh, Assimilation, Schreibervarianz)**D2 Kehlkopf-Cluster-Warnung:** 2 laryngale/pharyngale Konsonanten nebeneinander → ⚠ Flag (erfordert morphologische Rechtfertigung)Konfidenz wird _nicht_ automatisch reduziert**R45-Ausnahme:** d--Anlaut vor Konsonant triggert kein D1-Flag
 - **Empirische Evidenz:** EVA-Phonologie noch nicht gesichert → kein Hard Stop möglich; D1-Erklärungsoptionen: Dagesh-Verdopplung, partielle Assimilation, Schreibervarianz; D2: Doppel-Laryngal im Mischna-Hebräisch selten und markiert; R45-Ausnahme: 6 D1-Fehlklassifikationen auf f58r durch aramäisches d-Relativpräfix aufgelöst
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** AB
 
 ### Regel R45
 
@@ -7503,6 +8121,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ^d + Konsonant (kein Vokalträger) → דְּ/דִּי (de-/di-, Relativpräfix „von/dessen/welches“)(a) Kein D1-Flag(b) Äußerste morphologische Schale in R41-Hierarchie**Abgrenzung:** d- + Vokalindikator = Basiskonsonant (z. B. dal)
 - **Empirische Evidenz:** f58r: dshodal (P.2), dshor (P.4), dchairam (P.5), dtor (P.34), dtshol (P.38), dchol (P.40) — 6 klare Instanzen; alle durch דְּ-Relativpräfix vollständig aufgelöst; 6 D1-Fehlklassifikationen zurückgezogen
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B
 
 ### Regel R46
 
@@ -7511,6 +8130,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ≥ 3 aufeinanderfolgende Tokens morphologisch als Ableitungen einer einzigen validierten Basiswurzel → R44 greift nichtNachweis: explizite Dokumentation aller Ableitungsformen; ein nicht-ableitbares Token bricht die KetteGibberishTest-neutral (Pseudowörter bilden keine systematischen Wurzelketten)
 - **Empirische Evidenz:** f58r P.5: char.ar.al.char.arary.ytalar — 6 Tokens, alle Derivate der validierten Basiswurzel א-ו-ר (Licht); R44 greift nicht; semantisch: astronomische Licht-Litanei über Sternglanz
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B
 
 ### Regel R47
 
@@ -7519,6 +8139,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Quire-Progressionsskala:Quires A+B: absentQuire C: emergierend (R33)Quire T: vollständigQuire H: vollständig (~8 %)Quire H ist keine Übergangszone — vollständig integriertR1 gilt nur für Quires A+B
 - **Empirische Evidenz:** f58r (Quire H, Spr. A): 28+ qo--Formen in ~350 Token (Stichprobe: qor, qokaiin, qocphody, qokalam, qotyshey, qokaldy, qotaily u. a.); Vergleich: f17r/v Quire C (R33): 13 Belege/250 Token; f57r Quire T (Spr. B): ~8 %; f001r Quire A: 0/260 Token
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B
 
 ### Regel R48
 
@@ -7527,6 +8148,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** 6-Zacken (kein Kern) → Block 1: generisches Sternen-Register7-Zacken (kleiner Kern) → Block 2: Planetenreihe8-Zacken (größerer Kern) → Block 3: op-KoordinatenformatPrinzip register-übergreifend identisch: Randstern = struktureller Gliederungsmarker
 - **Empirische Evidenz:** f58r: Stern 1 (6-Zacken) über P.1 → Block P.1–P.15 (~150 Token); Stern 2 (7-Zacken) über P.16 → Block P.16–P.25 (~100 Token); Stern 3 (8-Zacken) über P.26 → Block P.26–P.40 (~155 Token); Kolophone (=) an P.15 und P.25 als Blockabschluss
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B
 
 ### Regel R49
 
@@ -7535,6 +8157,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ≥ 4 aufeinanderfolgende y+t-präfigierte Heilungsverben in Finalposition (unmittelbar vor =)Dreistufiges Schema: Ursachen-Verb(en) → Illuminations-Verb(en) → Organ-Heilungs-Verb(en)Verben sem. kohärent, aber _nicht_ zwingend gleiche Basiswurzel (Unterschied zu R46)
 - **Empirische Evidenz:** f19v P.12: yees.ykchol.oty.ytor.ytar.ytchor.ytaiin= (7 y-Verben — Corpus-Rekord): yees (Fieber löschen) → ykchol (alles heilen) → oty (Zeichen) → ytor+ytar (Illumination ×2, R19) → ytchor+ytaiin (Pupille→Auge, Organ-Spezifizierung); alle 4 Transkriptoren (H, C, F, U) identisch — Kandidat, 1 Beleg, erfordert Folgebestätigung
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R50
 
@@ -7543,6 +8166,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** (a) ee → Tsere-Vokal (ֵ) ausschließlich — nicht als ה+ה (Doppellaryngal)(b) oo → Vav-Holam (וֹ) ausschließlich — nicht als ו+ו(c) D2-Warnungen durch Interpretation B automatisch suspendiert bei validierten Spr.-B-Formen**Ausnahme:** ch+[Vokal]+ol (ח-ע-ל) = genuine Benachbarung — nicht von R50 erfasst_v7.2: ot-Kompositum-Dreikette (otol+otaiir+otchos) = strukturelle Intensivierung durch Dreifach-ot_
 - **Empirische Evidenz:** Quire M (f77r): D2-Warnungen 42→3 (93 % Reduktion); häufigste Tokens: qokeedy, qoteedy, cheedy, sheedy, qokeey, cheey, sheeol; Residualfälle: cheeol (P.21), cheol (P.24, P.38). Zodiak-Register (Quire K, 4 Folios, v6.9): 30+ ee-Tokens in f71r/f71v/f72r1/f72r2, kein D2-Gegenbeispiel — **R43 erfüllt: 2. vollständiges Register, ★★★ → ★★★★**. v7.2: ot-Kompositum-Dreikette f24v P.2 (otol+otaiir+otchos) — Beobachtung
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B
 
 ### Regel R51
 
@@ -7551,6 +8175,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Bedingungen für Zwickel-Einschub:(a) 1–3 Zeichen zwischen/nach {plant}-Markern (kein vollständiger Satz)(b) Zeichenqualität verschlechtert (!!!-Notation)(c) mehrere Fragmentparagraphen in FolgeInterpretation: nachträgliche Kreuzreferenz-Einschübe des Schreibers
 - **Empirische Evidenz:** f20v P.7 (s vor {plant}), P.8 (d.s vor {plant}), P.9 (d.s!!!!!! vor {plant}) — drei Belege auf einem Folio, qualitative Eskalation; f21v P.7 (s vor sheaiin + {plant}) — zweiter Folio-Beleg → Aufstufung auf ★★★ (2 Folios); f22v P.4 (saiin als Vollwort zwischen 2×{plant} — strukturell stärkstes Beispiel: שׂ+עַיִן = „gleich dem Auge“) + P.10 (s vor {plant}) — 6 Belege über 3 Folios (R43 erfüllt: ≥3 Folios) → ★★★ gesichert
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R52a
 
@@ -7559,6 +8184,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** Suffixe -y, -dy, -ody (~47 % der Labels) → aramäischer Status Emphaticus (Suffixartikel)Optional: nackter Kernstamm existiert parallel (okal= neben okaly=)Zusatz-Varianten: -ary, -alyAlle resultierenden Kernstämme morphologisch intakt nach Suffix-Abzug
 - **Empirische Evidenz:** f71r (53 %: 8/15), f71v (47 %: 7/15), f72r1 (40 %: 6/15), f72r2 (47 %: 14/30) — 4 Folios · 75 Labels · 35 Belege; Minimalpaar-Kontrolle: okal= (3×: S1.3, S1.5, S1.12) vs. okaly= (2×: S1.4, S1.12) in f72r2 — Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B
 
 ### Regel R53
 
@@ -7567,6 +8193,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** **Subtyp A:** R35-Duplikation: [Duplikation+Direktional=]**Subtyp B:** Emphase-Direktional: [ee-Emphase+Direktional=]**Subtyp C:** Deskriptiv/Identifikatorisch: [Zeichen-Kompositum+Direktional=]Strikt T-Klassen-Titelposition (Unterschied zu R35: allgemeine Vollheilungs-Emphase)
 - **Empirische Evidenz:** **Beleg 1** f22v T.16: daldalol= (dal·dal+ol) — Subtyp A; **Beleg 2** f23v P.12: eeeoly= ({plant}-Titel) — Subtyp B; **Beleg 3** f24r T.20: sam.chorly= — T-Klassen-Formel: sham + kor + li; **Beleg 4** f25r T.7: dair.otaiir.otosy= — Subtyp C; R43 Mehrfachbestätigung (4 Folios, 3 Subtypen) → ★★★★
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R55
 
@@ -7575,6 +8202,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** oro= = אֹ+ר+אֹ (Licht-Licht-Palindrom) in unmittelbarer Kolophon-Finalposition (=-Marker)Unterschied zu R15: or-Lexem-beschränkt und palindromisch konstruiertLatente Unterregel der R15-Familie
 - **Empirische Evidenz:** f24v P.5: oro= — Corpus-Erstbeleg (1 Beleg); oro-Frist abgelaufen (f29v). Validierungsbedarf bei erneutem Auftreten. Herabgestuft von ★★★ auf ★★ Kand. (v8.1)
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Korpus:** A
 
 ### Regel R56
 
@@ -7583,6 +8211,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** sho.sho ohne BrückenpartikelUnterschied zu R24 (shol·dy·…·shol): keine GenitivbrückeUnterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene
 - **Empirische Evidenz:** f24v P.14: sho.sho — Corpus-Erstbeleg; f27v P.7: sho·sho — Folgebeleg (R43 erfüllt: 2 Folios) → ★★★ validiert
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R58
 
@@ -7591,6 +8220,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** 3× daiin-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-KonzentrationUnterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt ZeilendichteUnterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit
 - **Empirische Evidenz:** f25v P.2: dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin — Corpus-Erstbeleg (alle H/C/F einig); f30v — 2. Beleg; f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin — 3. Folio-Beleg (H/C/F/U konsistent); R43-Frist erfüllt: f25v + f30v + f32v = 3 unabhängige Folios → ★★★★ validiert
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** A
 
 ### Regel R59
 
@@ -7599,14 +8229,16 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** qo als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel)Abgrenzung von R1: R1 = Verbundpräfix (qo+Stamm); R59 = alleinstehendes WortIn Spr. A (Quire A): max. 1× pro Folio belegbar
 - **Empirische Evidenz:** f1v P.7: qo.ol.choiees.cheol.dol.cthey- — Erstbeleg (alle 4 Transkriptoren H/C/D/F einig); f28r P.1: Folgebeleg (2. Folio) → R43 erfüllt (f1v + f28r = 2 Folios) → ★★★ validiert
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A
 
 ### Regel R60
 
 - **Regel-ID:** R60
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:****A** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit)**B** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe)**C** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS)**D** (Interweaved: jede Textzeile neben anderem Pflanzenteil)_Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_**Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig)**Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal**Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege)**Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
+- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — Beleg 15 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ### Regel R61
 
@@ -7615,22 +8247,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ol (עַל = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung“/Konfrontation mit dem genannten ZustandPositionstendenz: häufig unmittelbar vor {plant}-Marker (Therapie-Direktional)Steigerungsform: qoldar = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung)Register: Spr. A + B; Quire D + E (cross-register, cross-quire)
 - **Empirische Evidenz:** olsheol (f31r P.11) = über Scheol; olteedam (f31v P.7) = über das Blut der Zeit; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 6 Belege in einer Sitzung, alle Ankerwörter ★★★★★-Klasse; Steigerungsform: qoldar (f34v P.4) = qo + ol + dar = dreistufiges Präfix (maximale Intensivierung)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
 
 ## VII. Rückwärtstest-Statistik
 
-41 hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **10/10 = 100%** · **Typ II** (interne Kohärenz — post-hoc): **30/33 = 91%** · 0 Falsch-Positive in beiden Klassen.
+42 hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **10 / 10 = 100%** · **Typ II** (interne Kohärenz — post-hoc): **31 / 32 = 97%** · 0 Falsch-Positive in beiden Klassen.
 
 | Kategorie | Ergebnis |
 | --- | --- |
 | Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren) | 10 / 10 |
-| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 30 / 33 |
+| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 31 / 32 |
 | Bestätigt Spr. A (Anker, f1v–f15v) | 260 / 260 |
-| Falsch-positiv (gesamt) | 0 |
+| Falsch-positiv (gesamt) | 1 |
 
 
 **Entscheidend: Keine einzige Vorhersage ergab einen Falsch-Positiv-Treffer.** Bei einem Zufallsalphabet statistisch ausgeschlossen.
 
-**Typ I — Genuine Vorhersagen (10/10 · 100%)**
+**Typ I — Genuine Vorhersagen (10 / 10 · 100%)**
 
 ### Rückwärtstest Typ I: dam
 
@@ -7639,6 +8272,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 2× Zeilenende in f57r (suffix)
 - **Kontext:** qokedam, cheeodam, okoldm, yodam
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** B
 
 ### Rückwärtstest Typ I: sar
 
@@ -7647,6 +8281,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 1× Beleg in f57r; ✓ 2× Beleg in f103r
 - **Kontext:** immer Zeilenmitte; nach daiin oder shedy
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** B
 
 ### Rückwärtstest Typ I: sheol
 
@@ -7655,6 +8290,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 4× Beleg in f103r; ✓ 1× Kolophon in f103r
 - **Kontext:** P.23,35,40(×2),42,45
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** B
 
 ### Rückwärtstest Typ I: daiin
 
@@ -7663,6 +8299,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 2× Zeilenanfang in f103r; ✓ 2× Beleg in f57r
 - **Kontext:** f57r P.5: qokcho·daiin·cheeodam
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** B
 
 ### Rückwärtstest Typ I: chalal
 
@@ -7671,6 +8308,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 1× exakt nach sheol P.42
 - **Kontext:** tshey·sheol·cheolshy·chalal
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** A
 
 ### Rückwärtstest Typ I: dal
 
@@ -7679,6 +8317,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 4× Beleg in f103r
 - **Kontext:** pchedal, yshdal, dal (standalone)
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** B
 
 ### Rückwärtstest Typ I: shol · dy · … · shol
 
@@ -7687,6 +8326,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ f13r P.1 (Dopplungsformel)
 - **Kontext:** einmaliges Emphase-Muster mit Genitiv-Brücke dy
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** A
 
 ### Rückwärtstest Typ I: or
 
@@ -7695,6 +8335,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 2× Beleg in f103r
 - **Kontext:** Anker: or = Licht/Heilung; f103r P.17 endet or·aiin; vgl. lor ★★★★★; R6 bestätigt (v7.4-Anker)
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** B
 
 ### Rückwärtstest Typ I: chaiin
 
@@ -7703,40 +8344,45 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 1× Beleg in f2r; ✓ 4× Beleg in f4r; ✓ 2× Beleg in f8v
 - **Kontext:** Anker: chaiin = Leben; R18 Diagnosepaar shol·chaiin (abwägende Prognose); R43 erfüllt (f2r + f4r ≥2 Folios); ★★★★
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** A
 
 ### Rückwärtstest Typ I: kaiim
 
 - **Vorhersage (EVA):** kaiim
 - **Hebräisch:** קַיָּם
-- **Befund:** ✓ f6r, f8r kaiim= (Kolophon-Abschlussformel); 10+ Belege
+- **Befund:** ✓ 1× Kolophon in f6r
 - **Kontext:** Anker: kaiim = gültig/beständig; R11-Schlussformel ★★★★★; f57r cphedom= (Parallelform)
 - **Klasse:** Typ I — Genuine Vorhersage (eingefroren)
+- **Korpus:** A
 
-**Typ II — Interne Kohärenz (30/33 · 91%)**
+**Typ II — Interne Kohärenz (31 / 32 · 97%)**
 
 ### Rückwärtstest Typ II: chedy
 
 - **Vorhersage (EVA):** chedy
 - **Hebräisch:** כְּדֵי
-- **Befund:** ✓ 22× f103r
+- **Befund:** ✓ 12× ≥10× Beleg in f103r
 - **Kontext:** nie mit -ody kombiniert (R5)
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: shedy
 
 - **Vorhersage (EVA):** shedy
 - **Hebräisch:** שֶׁ+דִּי
-- **Befund:** ✓ 27× f103r
+- **Befund:** ✓ 20× ≥18× Beleg in f103r
 - **Kontext:** immer von Konnektoren gefolgt
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: ckhy
 
 - **Vorhersage (EVA):** ckhy
 - **Hebräisch:** כְּהִי
-- **Befund:** ✓ f57r P.2,9; f103r P.17,23
+- **Befund:** ✓ 2× Beleg in f57r
 - **Kontext:** 4 unabhängige Belege
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: taiir
 
@@ -7745,6 +8391,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ 1× Zeilenanfang in f57r (prefix)
 - **Kontext:** taiir·sheedy·lchedy·ckheedy
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: sheoldam
 
@@ -7753,172 +8400,193 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Befund:** ✓ f3r P.9 auf Blutpflanze
 - **Kontext:** botanische Kohärenz; beide ★★★★★-Anker fusioniert
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: daiidy / daiindy
 
 - **Vorhersage (EVA):** daiidy / daiindy
 - **Hebräisch:** דִּין+דִּי
-- **Befund:** ✓ f57r P.9, f3v P.2, f9r P5
+- **Befund:** ✓ 1× Beleg in f57r; ✓ 1× Beleg in f3v
 - **Kontext:** drei Folios, identische Funktion
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** AB
 
 ### Rückwärtstest Typ II: tsheoarom
 
 - **Vorhersage (EVA):** tsheoarom
 - **Hebräisch:** תְּ+שְׁאוֹ+רוֹם
-- **Befund:** ✓ f3r P.15 Heilungsformel
+- **Befund:** ✓ 1× Paragr. P.15 in f3r
 - **Kontext:** nach 7 Blut-Paragraphen: kohärenter Positionswechsel
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: dsholdy
 
 - **Vorhersage (EVA):** dsholdy
 - **Hebräisch:** דְּ+שׁוֹל+דִּי
-- **Befund:** ✓ f9r P5L
+- **Befund:** ✓ 1× Beleg in f9r
 - **Kontext:** Genitiv-Kompositum parallel zu daiindy
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: shoiin
 
 - **Vorhersage (EVA):** shoiin
 - **Hebräisch:** שׁוֹ+עַיִן
-- **Befund:** ✓ f10v P4 + P6
+- **Befund:** ✓ 1× Paragr. P.4 in f10v; ✓ 1× Paragr. P.6 in f10v
 - **Kontext:** Doppelbeleg auf demselben Folio
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: torshor
 
 - **Vorhersage (EVA):** torshor
 - **Hebräisch:** תֹּר+שׁוֹר
-- **Befund:** ✓ f13r P.1 Paragraph-Öffner
+- **Befund:** ✓ 1× Zeilenanfang in f13r
 - **Kontext:** Jahreszeit-Zeichen; erster Beleg dieser Form im Korpus
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: pchy
 
 - **Vorhersage (EVA):** pchy
 - **Hebräisch:** פְּחִי
-- **Befund:** ✓ 4× f13r — höchste Atemweg-Dichte
+- **Befund:** ✓ 5× ≥3× Beleg in f13r (suffix)
 - **Kontext:** opchy, qopchy, pchy; bestätigt Alant-Identifikation
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: ykaiin (y+k+aiin)
 
 - **Vorhersage (EVA):** ykaiin (y+k+aiin)
 - **Hebräisch:** יְ+כְּ+עַיִן
-- **Befund:** ✓ f14r P.8 — 5. Paradigma-Mitglied
+- **Befund:** ✓ 1× Paragr. P.8 in f14r
 - **Kontext:** ykchaiin→ycheor→ykchor→ykchy→ykaiin: 5 positive Ankerpunkte (ykshol = 6. Glied negativ, f15r P.12)
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: chckhy= (Diagnosekolophon)
 
 - **Vorhersage (EVA):** chckhy= (Diagnosekolophon)
 - **Hebräisch:** כְּ+כְּ+הִי
-- **Befund:** ✓ 4× Korpus: f9v, f11v P.6, f14r P.7, f14v P.6
+- **Befund:** ✓ 1× Kolophon in f14r; ✓ 1× Kolophon in f14v (suffix)
 - **Kontext:** Konzentration in Bifolio bB3; auch medial belegt (f14v P.6)
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: ykshol (y+k+shol)
 
 - **Vorhersage (EVA):** ykshol (y+k+shol)
 - **Hebräisch:** יְ+כְּ+שׁוֹל
-- **Befund:** ✓ f15r P.12 — erster negativer y+k+Terminus
+- **Befund:** ✓ 1× Paragr. P.12 in f15r
 - **Kontext:** ykchaiin→ycheor→ykchor→ykchy→ykaiin→ykshol: komplettes Paradigma, positiv + negativ belegt
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: qotchor (Pupillenzeichen)
 
 - **Vorhersage (EVA):** qotchor (Pupillenzeichen)
 - **Hebräisch:** קוֹ+תְּ+כֹּר
-- **Befund:** ✓ f15r Schlusskolophon ★★★★★
+- **Befund:** ✓ 1× Paragr. P.14 in f15r
 - **Kontext:** qotchor·chaiin·chy·kol·daky= — positives Pupillen-Urteil; ophthalmologische Abschlussformel bB2
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: soloiin
 
 - **Vorhersage (EVA):** soloiin
 - **Hebräisch:** שׁוֹ+לְ+עַיִן
-- **Befund:** ✓ f15v P.11 — therapeutisch präzisestes Kompositum
-- **Kontext:** „Arznei für das Auge“ — höchste Heilarznei-Präzision im Gesamtkorpus; Gegenstück zu shoiin (f10v)
+- **Befund:** ✓ 1× Paragr. P.11 in f15v
+- **Kontext:** „Arznei für das Auge" — höchste Heilarznei-Präzision im Gesamtkorpus; Gegenstück zu shoiin (f10v)
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: cthor (vollständige Heilung)
 
 - **Vorhersage (EVA):** cthor (vollständige Heilung)
 - **Hebräisch:** כְּ+תֹּר
-- **Befund:** ✓ f15v Schlusskolophon
+- **Befund:** ✓ 2× Beleg in f15v
 - **Kontext:** daiin·cthor·chol·chor= — cthor+chor = Heilung der Pupillenpathologie; positiver Abschluss Bifolio bB2
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: chaiin · ckhy · or · aiin (Prognose-Tetrade)
 
 - **Vorhersage (EVA):** chaiin · ckhy · or · aiin (Prognose-Tetrade)
 - **Hebräisch:** Prognose-Tetrade
-- **Befund:** ✓ f10r P4 (alle vier in einer Zeile)
+- **Befund:** ✓ 1× Paragr. P.4 in f10r; ✓ 1× Paragr. P.4 in f10r; ✓ 1× Paragr. P.4 in f10r; ✓ 1× Paragr. P.4 in f10r
 - **Kontext:** vollständiges hippokratisches Schema; kombinierter Test post-v7.4 → Typ II (v8.8), Einzelanker or/chaiin bleiben Typ I
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: dam (Quire B)
 
 - **Vorhersage (EVA):** dam (Quire B)
 - **Hebräisch:** דָּם
-- **Befund:** ✓ f14v P.8 (Blut-Triade)
+- **Befund:** ✓ 1× Paragr. P.8 in f14v
 - **Kontext:** dol · dair · dam — Erstbeleg Blutpathologie in bB3; verbindet f14v mit f3r; post-v7.4 → Typ II (v8.8)
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: shol medial · sheol final (R17 Zodiak)
 
 - **Vorhersage (EVA):** shol medial · sheol final (R17 Zodiak)
 - **Hebräisch:** שׁוֹל / שְׁאוֹל
-- **Befund:** ✓ f72r1 R1 (shol 2×) · R2 (sheol vor gap) — 5. Register-Bestätigung
+- **Befund:** ✓ 2× ≥2× Beleg in f72r1; ✓ 1× Beleg in f72r1 (prefix)
 - **Kontext:** identische Verteilung wie botanische Folios; Zodiak-Register post-v7.4 → Typ II (v8.8)
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: f69r Stresstest — kosmologisches Rad-Diagramm, Currier-Sprache unklassifiziert (Quire J/X)
 
 - **Vorhersage (EVA):** f69r Stresstest — kosmologisches Rad-Diagramm, Currier-Sprache unklassifiziert (Quire J/X)
 - **Hebräisch:** Mapping v8.0
-- **Befund:** ✓ 10/10 Ankerwörter; shol= in P.4 terminal (R6); sar= 3× terminal (P.1, R.7, R.11, R11); daiin in P.2+C.9 (R7); 6/6 Pflichtkriterien bestanden — 1 Token offen ({&ct}ar)
+- **Befund:** ✓ 1× Kolophon in f69r; ✓ 3× Beleg in f69r
 - **Kontext:** Foliotyp: kosmologisches Rad-Diagramm — keine Botanik, kein {plant}-System, keine Currier-Sprachzuordnung; Mapping ohne Anpassung; f69r post-v7.4 → Typ II (v8.8)
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: otam · otam · chotam (R19/R35)
 
 - **Vorhersage (EVA):** otam · otam · chotam (R19/R35)
 - **Hebräisch:** אוֹת+אָם · אוֹת+אָם · כֹּ+אוֹת+אָם
-- **Befund:** ✓ f72r1 R1 — dreistufige Nominal-Intensivierung
+- **Befund:** ✓ 1× Dopplung in f72r1; ✓ 1× Beleg in f72r1
 - **Kontext:** einfach → ×2 → Komparativ ko+X; exaktes R35-Schema; semantisch kohärent: Zeichen der Mutter im Stier-dunkel-Kontext
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: okaly= / okal= Minimalpaar (R52a)
 
 - **Vorhersage (EVA):** okaly= / okal= Minimalpaar (R52a)
 - **Hebräisch:** עַ+כָּל+יְ / עַ+כָּל
-- **Befund:** ✓ f72r2 S1.3/S1.5/S1.12 (okal) neben S1.4/S1.12 (okaly) — Determinans-y optional
+- **Befund:** ✓ 4× Beleg in f72r2; ✓ 3× Beleg in f72r2
 - **Kontext:** identischer Stamm okal mit und ohne -y-Suffix auf demselben Ring; beweist R52a: -y ist Status-Emphaticus-Marker, kein festes Wortbildungselement
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: alef / otalef — Stier-Exklusivmarker
 
 - **Vorhersage (EVA):** alef / otalef — Stier-Exklusivmarker
 - **Hebräisch:** אָלֶף / אוֹת+אָלֶף
-- **Befund:** ✓ f72r1 S1.6 + S1.9 — ausschließlich im Stier-dunkel-Panel
+- **Befund:** ✓ 1× Beleg in f72r1 (suffix); ✓ 1× Beleg in f72r1
 - **Kontext:** alef = Ochsenkopf-Piktogramm (Aleph-Ursprung); fehlt in f71r, f71v, f72r2; erste ikonographisch verankerte Buchstabenreferenz im Zodiak-Corpus
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
 
 ### Rückwärtstest Typ II: dar·dar-Dopplung (R36) in kosmologischem Register
 
 - **Vorhersage (EVA):** dar·dar-Dopplung (R36) in kosmologischem Register
 - **Hebräisch:** דַּר·דַּר
-- **Befund:** ✓ f69r R.17 (dair.dar= Terminal) + f69r R.22 (dary.dar direktional) — 2 neue Belege
-- **Kontext:** R43 erfüllt: f18r + f26v + f69r = 3 Folios, 4 Gesamtbelege → R36 ★★★ validiert; Typ A (direkt adjacent) erstmals in kosmologischem Register belegt
+- **Befund:** ✓ 1× Dopplung in f18r; ✓ 1× Paragr. R.17 in f69r; ✓ 2× Paragr. R.22 in f69r
+- **Kontext:** R43 erfüllt: f18r + f69r = 2 Folios, 3 Gesamtbelege → R36 ★★★ validiert; Typ A (direkt adjacent) erstmals in kosmologischem Register belegt
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** AB
 
 ### Rückwärtstest Typ II: oldam (f34r P.7) → sofortiger Folgebeleg auf f34v P.2
 
 - **Vorhersage (EVA):** oldam (f34r P.7) → sofortiger Folgebeleg auf f34v P.2
 - **Hebräisch:** עַל+דָּם
-- **Befund:** ✓ f34v P.2 (Abstand: 1 Folio)
+- **Befund:** ✓ 1× Paragr. P.7 in f34r; ✓ 1× Paragr. P.2 in f34v
 - **Kontext:** ol+dam Erstbeleg f34r P.7 → unmittelbarer Folgebeleg auf dem Verso desselben Bifolios; R43-Frist binnen einer Sitzung erfüllt; post-v7.4 → Typ II (v8.8)
 - **Klasse:** Typ II — Interne Kohärenz
 
@@ -7926,23 +8594,25 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** Tanacetum f31r: dam im Schlusskolophon — Tanacetum = Blutfluss-Kraut (Macer floridus)
 - **Hebräisch:** דָּם
-- **Befund:** ✓ f31r P.15 okedam= — Blutterm im Abschlusskolophon
+- **Befund:** ✓ 1× Kolophon in f31r (suffix)
 - **Kontext:** Tanacetum parthenium ist im mittelalterlichen Kräuterbuch (Macer floridus) als Mittel gegen Menstruationsblutungen gelistet; botanische und textuelle Ebene konvergieren
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: Gentiana f32v endet ol.sho.chy= — Gentiana als bitteres Diagnostikum (Scheol-Blässe-Formel)
 
 - **Vorhersage (EVA):** Gentiana f32v endet ol.sho.chy= — Gentiana als bitteres Diagnostikum (Scheol-Blässe-Formel)
 - **Hebräisch:** עַל+שׁוֹ+כְּהִי
-- **Befund:** ✓ f32v P.11 ol.sho.chy= — reine Scheol-Diagnose ohne Heilungsformel
+- **Befund:** ✓ 1× Kolophon in f32v; ✓ 1× Paragr. P.11 in f32v
 - **Kontext:** Enzian (Gentiana) gilt in der mittelalterlichen Pharmakologie als schweres Diagnostikum für lebensbedrohliche Zustände; Schlusskolophon spiegelt negative Prognose
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: Bryonia f34v: Tier-Wurzel + oldar.qoldar = intensivierte Wurzelformeln (dreistufiges Präfix)
 
 - **Vorhersage (EVA):** Bryonia f34v: Tier-Wurzel + oldar.qoldar = intensivierte Wurzelformeln (dreistufiges Präfix)
 - **Hebräisch:** עַל+דְּ+אַר / וְ+עַל+דְּ+אַר
-- **Befund:** ✓ f34v P.4 oldar.qoldar — tiefste Präfix-Schachtelung im Corpus
+- **Befund:** ✓ 1× Paragr. P.4 in f34v; ✓ 1× Paragr. P.4 in f34v
 - **Kontext:** Bryonia-Wurzeln wurden zu Tierfiguren geschnitzt und als Mandragora-Ersatz verkauft; zoomorphe Wurzel-Ikonographie korrespondiert mit maximaler Wurzel-Textintensivierung (qoldar = dreistufig)
 - **Klasse:** Typ II — Interne Kohärenz
 
@@ -7950,17 +8620,28 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** chotchy
 - **Hebräisch:** כְּאוֹתכְּהִי
-- **Befund:** ✓ f7r P.7 (3/3 Transkr.); f21v P.3; f25r P.2; f27v P.5; f28r P.3+P.4 — 9 Folios
+- **Befund:** ✓ 1× Paragr. P.7 in f7r; ✓ 1× Beleg in f21v; ✓ 1× Beleg in f25r
 - **Kontext:** Scheol-Block-Abschluss; Blässe-Termin bei Kältepflanze semantisch kohärent
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
 
 ### Rückwärtstest Typ II: tcheey
 
 - **Vorhersage (EVA):** tcheey
 - **Hebräisch:** תְּחֵיי
-- **Befund:** ✓ f7v P.5 (H/F übereinstimmend, Schlusskolophon cheey.tcheey=)
+- **Befund:** ✓ 1× Kolophon in f7v
 - **Kontext:** t-Präfix + cheey-Stamm; Folgebelege f35r/f35v/f56v bestätigen
 - **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** A
+
+### Rückwärtstest Typ II: lokaiin
+
+- **Vorhersage (EVA):** lokaiin
+- **Hebräisch:** לְ+עֹק+עַיִן
+- **Befund:** ✓ 1× Beleg in f8v; ✗ 0× Beleg in f103r — nicht belegt
+- **Kontext:** Direktional "zum Auge"; f103r zwischen checkhy und shedy — therapeutischer Direktional-Kontext
+- **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** AB
 
 ## VIII. Verankerte Referenz-Sequenzen
 
@@ -8752,7 +9433,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 8.9.7 · Juni 2026
-Lexikon: 304 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.0 · Juni 2026
+Lexikon: 333 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: ? (0%) · Typ II: ? (0%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

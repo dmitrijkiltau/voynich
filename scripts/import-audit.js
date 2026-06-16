@@ -146,10 +146,18 @@ function parseFolioBlock(block) {
   const iconographic = {};
   let fieldDefs = [];
   let collectingKey = null;
+  let action = 'upsert';
+  let fieldsToDelete = [];
 
   for (const line of lines) {
+    if (line.startsWith('ACTION:')) {
+      if (line.slice('ACTION:'.length).trim().toUpperCase() === 'DELETE') action = 'delete';
+      continue;
+    }
     if (line.startsWith('FIELDS:')) {
-      fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim());
+      const fieldsStr = line.slice('FIELDS:'.length).trim();
+      if (action === 'delete') fieldsToDelete = fieldsStr.split('|').map(s => s.trim()).slice(1);
+      fieldDefs = parseFieldDefs(fieldsStr);
       continue;
     }
     if (line.startsWith('VALUE:')) {
@@ -203,8 +211,9 @@ function parseFolioBlock(block) {
     collectingKey = null;
   }
 
+  if (action === 'delete') return { action, folio: entry.folio ?? null, fieldsToDelete };
   if (Object.keys(iconographic).length) entry.iconographic = iconographic;
-  return entry;
+  return { action, ...entry };
 }
 
 function applyFolioEntry(raw) {
@@ -222,7 +231,19 @@ function applyFolioEntry(raw) {
   try { existing = JSON.parse(readFileSync(path, 'utf-8')); }
   catch (e) { errors.push(`could not read existing file: ${e.message}`); return { errors }; }
 
-  const { folio: _f, ...meta } = raw;
+  if (raw.action === 'delete') {
+    const result = { ...existing };
+    const removed = [];
+    for (const field of (raw.fieldsToDelete ?? [])) {
+      if (field in result) { delete result[field]; removed.push(field); }
+      else { console.warn(`⚠ folio ${raw.folio}: field "${field}" not present — skipping`); }
+    }
+    const reordered = {};
+    for (const k of FOLIO_FIELD_ORDER) { if (k in result) reordered[k] = result[k]; }
+    return { errors: [], slug, path, result: reordered, removed, action: 'delete' };
+  }
+
+  const { folio: _f, action: _a, ...meta } = raw;
   let merged = { ...existing };
   for (const [k, v] of Object.entries(meta)) {
     merged[k] = k === 'iconographic'
@@ -302,7 +323,8 @@ function parseLexiconBlock(block) {
         continue;
       }
       if (line.startsWith('ACTION:')) {
-        action = line.slice('ACTION:'.length).trim().toUpperCase() === 'UPDATE' ? 'update' : 'insert';
+        const a = line.slice('ACTION:'.length).trim().toUpperCase();
+        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
         continue;
       }
       if (line.startsWith('FIELDS:')) {
@@ -312,7 +334,10 @@ function parseLexiconBlock(block) {
       if (line === 'VALUES:') { collectingValues = true; continue; }
       if (collectingValues && line.startsWith('-')) {
         const valStr = line.slice(1).trim();
-        if (isAlias) {
+        if (action === 'delete') {
+          const eva = valStr.split('|')[0].trim();
+          if (eva) entries.push({ eva });
+        } else if (isAlias) {
           const [eva, aliasFor] = valStr.split('|').map(s => s.trim());
           if (eva && aliasFor) entries.push({ eva, aliasFor });
         } else {
@@ -397,27 +422,85 @@ function updateLexEntryInSrc(src, arrayName, updateEntry) {
   return { src: out.join('\n'), updated };
 }
 
+/** Remove the entry with matching eva from the named array. */
+function deleteLexEntryInSrc(src, arrayName, eva) {
+  const lines = src.split('\n');
+  const out   = [];
+  let inArray = false, arrName = '', deleted = false;
+
+  for (const line of lines) {
+    if (!inArray) {
+      out.push(line);
+      if (line.trimEnd().endsWith('[')) {
+        const m = line.match(/export const (\w+)/);
+        if (m) { inArray = true; arrName = m[1]; }
+      }
+    } else {
+      if (line.trim() === '];') { inArray = false; out.push(line); continue; }
+      if (arrName === arrayName) {
+        const em = line.match(/\beva:\s*"([^"]+)"/);
+        if (em && em[1] === eva) { deleted = true; continue; }
+      }
+      out.push(line);
+    }
+  }
+  return { src: out.join('\n'), deleted };
+}
+
+/** Remove the alias with matching key from LEXICON_ALIASES. */
+function deleteAliasInSrc(src, eva) {
+  const lines = src.split('\n');
+  const out   = [];
+  let inAliases = false, deleted = false;
+
+  for (const line of lines) {
+    if (!inAliases) {
+      out.push(line);
+      if (/export const LEXICON_ALIASES\s*=\s*\{/.test(line)) inAliases = true;
+    } else {
+      if (/^\s*\};/.test(line)) { inAliases = false; out.push(line); continue; }
+      const km = line.match(/^\s*"([^"]+)":/);
+      if (km && km[1] === eva) { deleted = true; continue; }
+      out.push(line);
+    }
+  }
+  return { src: out.join('\n'), deleted };
+}
+
 function applyLexiconBlocks(lexBlocks) {
   let src = readFileSync(LEXICON_PATH, 'utf-8');
   const arrays  = discoverLexiconArrays(src);
   const aliases = discoverAliasKeys(src);
-  const byTarget       = new Map();
-  const byTargetUpdate = new Map();
-  const aliasToAdd     = [];
-  const warnings       = [];
+  const byTarget        = new Map();
+  const byTargetUpdate  = new Map();
+  const byTargetDelete  = new Map();
+  const aliasToAdd      = [];
+  const aliasToDelete   = [];
+  const warnings        = [];
 
   for (const { target, action, entries } of lexBlocks) {
     if (target === 'ALIAS') {
       for (const { eva, aliasFor } of entries) {
-        if (aliases.has(eva)) { warnings.push(`alias "${eva}" already exists — skipping`); continue; }
-        aliasToAdd.push({ eva, aliasFor });
+        if (action === 'delete') {
+          aliasToDelete.push(eva);
+        } else {
+          if (aliases.has(eva)) { warnings.push(`alias "${eva}" already exists — skipping`); continue; }
+          aliasToAdd.push({ eva, aliasFor });
+        }
       }
       continue;
     }
     if (!arrays.has(target)) { warnings.push(`unknown lexicon target "${target}" — skipping`); continue; }
     const evaValues = arrays.get(target);
     for (const entry of entries) {
-      if (action === 'update') {
+      if (action === 'delete') {
+        if (!evaValues.has(entry.eva)) {
+          warnings.push(`eva "${entry.eva}" not found in ${target} — skipping delete`);
+          continue;
+        }
+        if (!byTargetDelete.has(target)) byTargetDelete.set(target, []);
+        byTargetDelete.get(target).push(entry.eva);
+      } else if (action === 'update') {
         if (!evaValues.has(entry.eva)) {
           warnings.push(`eva "${entry.eva}" not found in ${target} — skipping update`);
           continue;
@@ -480,6 +563,30 @@ function applyLexiconBlocks(lexBlocks) {
     }
   }
 
+  // Delete entries
+  const deleteResults = new Map();
+  for (const [target, evaList] of byTargetDelete) {
+    for (const eva of evaList) {
+      const { src: newSrc, deleted } = deleteLexEntryInSrc(src, target, eva);
+      src = newSrc;
+      if (deleted) {
+        if (!deleteResults.has(target)) deleteResults.set(target, []);
+        deleteResults.get(target).push(eva);
+      } else {
+        console.warn(`⚠ Could not delete "${eva}" from ${target} — not found`);
+      }
+    }
+  }
+
+  // Delete aliases
+  const aliasDeleteResults = [];
+  for (const eva of aliasToDelete) {
+    const { src: newSrc, deleted } = deleteAliasInSrc(src, eva);
+    src = newSrc;
+    if (deleted) aliasDeleteResults.push(eva);
+    else console.warn(`⚠ Could not delete alias "${eva}" — not found`);
+  }
+
   // Insert aliases before closing `};` of LEXICON_ALIASES
   if (aliasToAdd.length) {
     const newLines = aliasToAdd.map(({ eva, aliasFor }) => `  "${eva}": "${aliasFor}",`).join('\n');
@@ -489,7 +596,7 @@ function applyLexiconBlocks(lexBlocks) {
     );
   }
 
-  return { src, done, byTarget, aliasToAdd, updateResults, warnings };
+  return { src, done, byTarget, aliasToAdd, updateResults, deleteResults, aliasDeleteResults, warnings };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -498,14 +605,20 @@ function applyLexiconBlocks(lexBlocks) {
 
 function parseRulesBlock(block) {
   const newRules = [];
-  const updates  = [];  // { id, fields: { field: value, … } }
+  const updates  = [];
+  const deletes  = [];
 
   for (const sub of block.split(/^---$/m)) {
     const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let target = null, fieldDefs = [], collectingValues = false;
+    let target = null, fieldDefs = [], collectingValues = false, action = 'insert';
 
     for (const line of lines) {
       if (line.startsWith('TARGET:')) { target = line.slice('TARGET:'.length).trim(); continue; }
+      if (line.startsWith('ACTION:')) {
+        const a = line.slice('ACTION:'.length).trim().toUpperCase();
+        action = a === 'DELETE' ? 'delete' : a === 'UPDATE' ? 'update' : 'insert';
+        continue;
+      }
       if (line.startsWith('FIELDS:')) {
         fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim());
         continue;
@@ -525,7 +638,7 @@ function parseRulesBlock(block) {
         continue;
       }
 
-      if (target && /^R\d+$/.test(target) && line.startsWith('VALUE:')) {
+      if (target && /^R\d+$/.test(target) && action !== 'delete' && line.startsWith('VALUE:')) {
         const vals = splitPipe(line.slice('VALUE:'.length).trim());
         const fields = {};
         fieldDefs.forEach(({ name }, i) => {
@@ -537,8 +650,12 @@ function parseRulesBlock(block) {
         continue;
       }
     }
+
+    if (target && /^R\d+$/.test(target) && action === 'delete') {
+      if (!deletes.includes(target)) deletes.push(target);
+    }
   }
-  return { newRules, updates };
+  return { newRules, updates, deletes };
 }
 
 function fmtRuleVal(v) {
@@ -554,8 +671,43 @@ function formatNewRule(entry) {
   return ['  {', ...parts, '  },'].join('\n');
 }
 
+/** Remove the rule object with matching id from the RULES array. */
+function deleteRuleInSrc(src, id) {
+  const lines = src.split('\n');
+  const out   = [];
+  let inRules = false, collectingObj = false;
+  let objLines = [], ruleId = null, deleted = false;
+
+  const flushObj = () => {
+    if (ruleId === id) { deleted = true; }
+    else { out.push(...objLines); }
+    objLines = []; ruleId = null; collectingObj = false;
+  };
+
+  for (const line of lines) {
+    if (!inRules) {
+      out.push(line);
+      if (/export const RULES\s*=\s*\[/.test(line)) inRules = true;
+      continue;
+    }
+    if (line.trim() === '];') { inRules = false; out.push(line); continue; }
+    if (!collectingObj && /^\s*\{\s*$/.test(line)) {
+      collectingObj = true; objLines = [line]; ruleId = null; continue;
+    }
+    if (collectingObj) {
+      objLines.push(line);
+      const idMatch = line.match(/\bid:\s*'([^']+)'/);
+      if (idMatch) ruleId = idMatch[1];
+      if (/^\s*\},\s*$/.test(line)) { flushObj(); }
+      continue;
+    }
+    out.push(line);
+  }
+  return { src: out.join('\n'), deleted };
+}
+
 function applyRulesBlocks(parsed) {
-  const { newRules, updates } = parsed;
+  const { newRules, updates, deletes = [] } = parsed;
   let src = readFileSync(RULES_PATH, 'utf-8');
 
   // Collect existing ids to skip duplicates
@@ -651,7 +803,16 @@ function applyRulesBlocks(parsed) {
     }
   }
 
-  return { src, validNew, updateResults };
+  // Delete rules
+  const deleteResults = [];
+  for (const id of deletes) {
+    const { src: newSrc, deleted } = deleteRuleInSrc(src, id);
+    src = newSrc;
+    if (deleted) deleteResults.push(id);
+    else console.warn(`⚠ Rule ${id} not found in source — skipping delete`);
+  }
+
+  return { src, validNew, updateResults, deleteResults };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -659,7 +820,7 @@ function applyRulesBlocks(parsed) {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 function parseBacktestBlock(block) {
-  const entries = [], updateEntries = [];
+  const entries = [], updateEntries = [], deleteEntries = [];
   // checks: pred → [{folio, word, require, match?}]
   /** @type {Record<string, {folio:string,word:string,require:string,match?:string}[]>} */
   const checksMap = {};
@@ -669,17 +830,26 @@ function parseBacktestBlock(block) {
     let fieldDefs = [], collectingValues = false, collectingChecks = false, action = 'insert';
     for (const line of lines) {
       if (line.startsWith('TARGET:')) { collectingValues = false; collectingChecks = false; continue; }
-      if (line.startsWith('ACTION:')) { action = line.slice('ACTION:'.length).trim().toUpperCase() === 'UPDATE' ? 'update' : 'insert'; continue; }
+      if (line.startsWith('ACTION:')) {
+        const a = line.slice('ACTION:'.length).trim().toUpperCase();
+        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
+        continue;
+      }
       if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); collectingChecks = false; continue; }
       if (line === 'VALUES:') { collectingValues = true; collectingChecks = false; continue; }
       if (line === 'CHECKS:') { collectingChecks = true; collectingValues = false; continue; }
       if (collectingValues && line.startsWith('-')) {
-        const vals = splitPipe(line.slice(1).trim());
-        const entry = {};
-        fieldDefs.forEach(({ name }, i) => { const v = (vals[i] ?? '').trim(); if (v && v !== '.') entry[name] = v; });
-        if (entry.pred) {
-          if (action === 'update') updateEntries.push(entry);
-          else entries.push(entry);
+        if (action === 'delete') {
+          const pred = line.slice(1).trim().split('|')[0].trim();
+          if (pred) deleteEntries.push(pred);
+        } else {
+          const vals = splitPipe(line.slice(1).trim());
+          const entry = {};
+          fieldDefs.forEach(({ name }, i) => { const v = (vals[i] ?? '').trim(); if (v && v !== '.') entry[name] = v; });
+          if (entry.pred) {
+            if (action === 'update') updateEntries.push(entry);
+            else entries.push(entry);
+          }
         }
       }
       if (collectingChecks && line.startsWith('-')) {
@@ -692,7 +862,7 @@ function parseBacktestBlock(block) {
       }
     }
   }
-  return { entries, updateEntries, checksMap };
+  return { entries, updateEntries, deleteEntries, checksMap };
 }
 
 /** Find the entry with matching pred in TESTED and update only the specified fields. */
@@ -727,6 +897,26 @@ function updateBacktestEntryInSrc(src, updateEntry) {
     }
   }
   return { src: out.join('\n'), updated };
+}
+
+/** Remove the entry with matching pred from the TESTED array. */
+function deleteBacktestEntryFromSrc(src, pred) {
+  const lines = src.split('\n');
+  const out   = [];
+  let inTested = false, deleted = false;
+
+  for (const line of lines) {
+    if (!inTested) {
+      out.push(line);
+      if (/export const TESTED\s*=\s*\[/.test(line)) inTested = true;
+    } else {
+      if (line.trim() === '];') { inTested = false; out.push(line); continue; }
+      const pm = line.match(/\bpred:\s*'([^']+)'/);
+      if (pm && pm[1] === pred) { deleted = true; continue; }
+      out.push(line);
+    }
+  }
+  return { src: out.join('\n'), deleted };
 }
 
 /**
@@ -781,9 +971,9 @@ function applyBacktestChecks(src, checksMap) {
   return { src: out.join('\n'), results, warnings };
 }
 
-function applyBacktestEntries({ entries, updateEntries, checksMap = {} }) {
+function applyBacktestEntries({ entries, updateEntries, deleteEntries = [], checksMap = {} }) {
   let src = readFileSync(BACKTEST_PATH, 'utf-8');
-  const warnings = [], toAdd = [], updateResults = [];
+  const warnings = [], toAdd = [], updateResults = [], deleteResults = [];
 
   const existingPreds = new Set([...src.matchAll(/\bpred:\s*'([^']+)'/g)].map(m => m[1]));
 
@@ -798,6 +988,15 @@ function applyBacktestEntries({ entries, updateEntries, checksMap = {} }) {
     src = newSrc;
     if (updated) updateResults.push(entry);
     else warnings.push(`Could not update backtest "${entry.pred}" — no fields matched`);
+  }
+
+  // Delete entries
+  for (const pred of deleteEntries) {
+    if (!existingPreds.has(pred)) { warnings.push(`backtest pred "${pred}" not found — skipping delete`); continue; }
+    const { src: newSrc, deleted } = deleteBacktestEntryFromSrc(src, pred);
+    src = newSrc;
+    if (deleted) deleteResults.push(pred);
+    else warnings.push(`Could not delete backtest "${pred}" — entry not matched`);
   }
 
   // Apply CHECKS: blocks
@@ -827,7 +1026,7 @@ function applyBacktestEntries({ entries, updateEntries, checksMap = {} }) {
     src = out.join('\n');
   }
 
-  return { src, toAdd, updateResults, checkResults, warnings: [...warnings, ...checkWarnings] };
+  return { src, toAdd, updateResults, deleteResults, checkResults, warnings: [...warnings, ...checkWarnings] };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -844,8 +1043,8 @@ let text;
 try { text = readFileSync(resolve(process.cwd(), fileArg), 'utf-8'); }
 catch (e) { console.error(`Cannot read "${fileArg}": ${e.message}`); process.exit(1); }
 
-// Normalize quotation marks: „ → " (English open), straight " → " (English close)
-text = text.replace(/„/g, '“').replace(/"/g, '”').replace(/[‘‚]/g, "'");
+// Normalize quotation marks: German open „ → " (English open), straight " → " (English close)
+text = text.replace(/„/g, '"').replace(/"/g, '"').replace(/['‚]/g, "'");
 
 // Each extracted block may contain multiple TARGET sections separated by `---`.
 // Split and group them so each type is processed in one pass.
@@ -866,19 +1065,31 @@ for (const block of blocks) {
         for (const e of result.errors) console.warn(`⚠ folio ${raw.folio ?? '?'}: ${e}`);
         continue;
       }
-      if (DRY) {
-        console.log(`folio: would write ${result.slug}.json`);
-        console.log('  fields:', Object.keys(result.result).filter(k => k !== 'transcriptions').join(', '));
+      if (result.action === 'delete') {
+        const removed = result.removed ?? [];
+        if (DRY) {
+          if (removed.length) console.log(`folio: would remove field(s) from ${result.slug}.json: ${removed.join(', ')}`);
+          else                console.log(`folio: nothing to remove from ${result.slug}.json (fields not present)`);
+        } else {
+          writeFileSync(result.path, JSON.stringify(result.result, null, 2) + '\n', 'utf-8');
+          if (removed.length) console.log(`folio: removed field(s) from ${result.slug}.json: ${removed.join(', ')}`);
+          else                console.log(`folio: no fields removed from ${result.slug}.json`);
+        }
       } else {
-        writeFileSync(result.path, JSON.stringify(result.result, null, 2) + '\n', 'utf-8');
-        console.log(`folio: wrote ${result.slug}.json`);
+        if (DRY) {
+          console.log(`folio: would write ${result.slug}.json`);
+          console.log('  fields:', Object.keys(result.result).filter(k => k !== 'transcriptions').join(', '));
+        } else {
+          writeFileSync(result.path, JSON.stringify(result.result, null, 2) + '\n', 'utf-8');
+          console.log(`folio: wrote ${result.slug}.json`);
+        }
       }
     }
 
     // ── Lexicon ────────────────────────────────────────────────────────────
     if (type === 'lexicon') {
       const lexBlocks = parseLexiconBlock(content);
-      const { src, done, byTarget, aliasToAdd, updateResults } = applyLexiconBlocks(lexBlocks);
+      const { src, done, byTarget, aliasToAdd, updateResults, deleteResults, aliasDeleteResults } = applyLexiconBlocks(lexBlocks);
 
       for (const [target, entries] of byTarget) {
         const count = done.get(target) ?? 0;
@@ -900,6 +1111,13 @@ for (const block of blocks) {
           console.log(`lexicon: updated ${entries.length} entry/entries in ${target}: ${entries.map(e => e.eva).join(', ')}`);
         }
       }
+      for (const [target, evaList] of deleteResults) {
+        if (DRY) {
+          console.log(`lexicon: would delete ${evaList.length} entry/entries from ${target}: ${evaList.join(', ')}`);
+        } else {
+          console.log(`lexicon: deleted ${evaList.length} entry/entries from ${target}: ${evaList.join(', ')}`);
+        }
+      }
       if (aliasToAdd.length) {
         if (DRY) {
           console.log(`lexicon: would add ${aliasToAdd.length} alias(es):`);
@@ -908,13 +1126,20 @@ for (const block of blocks) {
           console.log(`lexicon: added ${aliasToAdd.length} alias(es): ${aliasToAdd.map(a => a.eva).join(', ')}`);
         }
       }
+      if (aliasDeleteResults.length) {
+        if (DRY) {
+          console.log(`lexicon: would delete ${aliasDeleteResults.length} alias(es): ${aliasDeleteResults.join(', ')}`);
+        } else {
+          console.log(`lexicon: deleted ${aliasDeleteResults.length} alias(es): ${aliasDeleteResults.join(', ')}`);
+        }
+      }
       if (!DRY) writeFileSync(LEXICON_PATH, src, 'utf-8');
     }
 
     // ── Rules ──────────────────────────────────────────────────────────────
     if (type === 'rules') {
       const parsed = parseRulesBlock(content);
-      const { src, validNew, updateResults } = applyRulesBlocks(parsed);
+      const { src, validNew, updateResults, deleteResults } = applyRulesBlocks(parsed);
 
       if (validNew.length) {
         if (DRY) {
@@ -929,6 +1154,10 @@ for (const block of blocks) {
         if (DRY) console.log(`rules: would update ${id} (${fieldList}): ${Object.values(fields).join(' | ')}`);
         else      console.log(`rules: updated ${id} (${fieldList})`);
       }
+      for (const id of deleteResults) {
+        if (DRY) console.log(`rules: would delete ${id}`);
+        else      console.log(`rules: deleted ${id}`);
+      }
 
       if (!DRY) writeFileSync(RULES_PATH, src, 'utf-8');
     }
@@ -936,7 +1165,8 @@ for (const block of blocks) {
     // ── Backtest ────────────────────────────────────────────────────────────
     if (type === 'backtest') {
       const parsed = parseBacktestBlock(content);
-      const { src, toAdd, updateResults, checkResults } = applyBacktestEntries(parsed);
+      const { src, toAdd, updateResults, deleteResults, checkResults } = applyBacktestEntries(parsed);
+      const anyChange = toAdd.length || updateResults.length || deleteResults.length || checkResults?.length;
 
       if (DRY) {
         if (toAdd.length) {
@@ -947,17 +1177,24 @@ for (const block of blocks) {
           console.log(`backtest: would update ${updateResults.length} Type-II entry/entries:`);
           for (const e of updateResults) console.log(`  "${e.pred}"`);
         }
+        if (deleteResults.length) {
+          console.log(`backtest: would delete ${deleteResults.length} Type-II entry/entries: ${deleteResults.join(', ')}`);
+        }
         if (checkResults?.length) {
           console.log(`backtest: would add checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);
         }
       } else {
-        if (toAdd.length || updateResults.length || checkResults?.length) writeFileSync(BACKTEST_PATH, src, 'utf-8');
+        if (anyChange) writeFileSync(BACKTEST_PATH, src, 'utf-8');
         if (toAdd.length) {
           console.log(`backtest: added ${toAdd.length} Type-II entry/entries: ${toAdd.map(e => e.pred).join(', ')}`);
           console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
         }
         if (updateResults.length) {
           console.log(`backtest: updated ${updateResults.length} Type-II entry/entries: ${updateResults.map(e => e.pred).join(', ')}`);
+        }
+        if (deleteResults.length) {
+          console.log(`backtest: deleted ${deleteResults.length} Type-II entry/entries: ${deleteResults.join(', ')}`);
+          console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
         }
         if (checkResults?.length) {
           console.log(`backtest: added checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);

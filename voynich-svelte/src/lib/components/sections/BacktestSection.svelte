@@ -1,20 +1,18 @@
 <script>
 	import { STATS, TESTED } from '$lib/backtest-data.js';
-	import { runChecks } from '$lib/backtest-runner.js';
+	import { deriveBacktestStats, deriveCheckCorpus } from '$lib/backtest-runner.js';
+	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
+	import Eva from '$lib/components/Eva.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	const C = CONTENT.backtest;
 
-	const typeI  = TESTED.filter(t => t.type === 'I');
-	const typeII = TESTED.filter(t => t.type === 'II');
+	const { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, statRows: derivedStats } =
+		deriveBacktestStats(TESTED, STATS);
 
-	const statI  = STATS.find(s => s.label.startsWith('Typ I'));
-	const statII = STATS.find(s => s.label.startsWith('Typ II'));
-	const numI   = statI?.num.replace(/ /g, '') ?? '?';
-	const pctI   = Math.round(statI?.pct ?? 0);
-	const numII  = statII?.num.replace(/ /g, '') ?? '?';
-	const pctII  = Math.round(statII?.pct ?? 0);
+	const typeI  = typeIWithAuto.map(({ t }) => t);
+	const typeII = typeIIWithAuto.map(({ t }) => t);
 </script>
 
 <section class="section" id="backwards-test">
@@ -37,7 +35,7 @@
 		</div>
 
 		<div class="stat-bars">
-			{#each STATS as s (s.label)}
+			{#each derivedStats as s (s.label)}
 				<div class="stat-row">
 					<span class="stat-label">{s.label}</span>
 					<div class="stat-bar-wrap">
@@ -65,19 +63,20 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each typeI as t (t.pred)}
-						{@const auto = runChecks(t.checks)}
+					{#each typeIWithAuto as { t, auto } (t.pred)}
+						{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
 						<tr>
-							<td><span class="eva">{t.pred}</span></td>
+							<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
 							<td><span class="heb-sm">{t.heb}</span></td>
 							<td class="result-cell">
-								{t.result}
 								{#if auto.length}
 									<span class="ac-row">
 										{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
 											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
 										{/each}
 									</span>
+								{:else}
+									{t.result ?? ''}
 								{/if}
 							</td>
 							<td class="note-cell">{t.context}</td>
@@ -100,19 +99,21 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each typeII as t (t.pred)}
-						{@const auto = runChecks(t.checks)}
-						<tr class:not-found={t.result?.startsWith('✗')}>
-							<td><span class="eva">{t.pred}</span></td>
+					{#each typeIIWithAuto as { t, auto } (t.pred)}
+						{@const allFail = auto.length > 0 && auto.every(r => r.pass === false)}
+						{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
+						<tr class:not-found={allFail || (!auto.length && t.result?.startsWith('✗'))}>
+							<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
 							<td><span class="heb-sm">{t.heb}</span></td>
 							<td class="result-cell">
-								{t.result}
 								{#if auto.length}
 									<span class="ac-row">
 										{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
 											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
 										{/each}
 									</span>
+								{:else}
+									{t.result ?? ''}
 								{/if}
 							</td>
 							<td class="note-cell">{t.context}</td>
@@ -286,5 +287,36 @@
 			color: var(--ink-f);
 			opacity: .7;
 		}
+	}
+
+	.corpus-badge {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		font-weight: 700;
+		padding: .05em .35em;
+		border-radius: 3px;
+		border: 1px solid;
+		line-height: 1.6;
+		margin-left: .4em;
+		vertical-align: middle;
+	}
+
+	.corpus-A {
+		color: var(--blue);
+		background: color-mix(in srgb, var(--blue) 10%, var(--parch));
+		border-color: color-mix(in srgb, var(--blue) 30%, transparent);
+	}
+
+	.corpus-B {
+		color: var(--green);
+		background: color-mix(in srgb, var(--green) 10%, var(--parch));
+		border-color: color-mix(in srgb, var(--green) 30%, transparent);
+	}
+
+	.corpus-AB {
+		color: var(--gold);
+		background: color-mix(in srgb, var(--gold) 12%, var(--parch));
+		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
 	}
 </style>

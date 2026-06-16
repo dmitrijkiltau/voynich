@@ -1,0 +1,112 @@
+{
+  "folio": "f100v",
+  "transcriptions": {
+    "source": "https://voynich.nu/q19/f100v_tr.txt",
+    "date": "1998-12-11",
+    "time": "14:05:32",
+    "editor": "stolfi",
+    "paragraphs": {
+      "T.1": {
+        "H": "tolchd=",
+        "K": "tolchd={was <f100v.31A;K>}",
+        "V": "tolchd={was <f100v.B.1;V>}"
+      },
+      "T.2": {
+        "H": "chols=",
+        "K": "chols={was <f100v.32A;K>}",
+        "V": "chols={was <f100v.B.2;V>}"
+      },
+      "T.3": {
+        "H": "opchor=",
+        "K": "opchor={was <f100v.33A;K>}",
+        "V": "opchor={was <f100v.B.3;V>}"
+      },
+      "T.4": {
+        "H": "rolsy=",
+        "K": "solsy={was <f100v.34A;K>}",
+        "V": "solsy={was <f100v.B.4;V>}"
+      },
+      "M.1": {
+        "H": "sol.eesos=",
+        "K": "sol!eesos={was <f100v.35A;K>}",
+        "V": "sol!eesos={was <f100v.B.5;V>}"
+      },
+      "M.2": {
+        "H": "ykchochdy=",
+        "K": "ykchochdy={was <f100v.36A;K>}",
+        "V": "ykchochdy={was <f100v.B.6;V>}"
+      },
+      "M.3": {
+        "H": "ykchdy=",
+        "K": "ykchdy={was <f100v.37A;K>}",
+        "V": "ykchdy={was <f100v.B.7;V>}"
+      },
+      "M.4": {
+        "H": "dchdy=",
+        "K": "dchdy={was <f100v.38A;K>}",
+        "V": "dchdy={was <f100v.B.8;V>}"
+      },
+      "M.5": {
+        "H": "dalsy=",
+        "K": "dalsy={was <f100v.39A;K>}",
+        "V": "dalsy={was <f100v.B.9;V>}"
+      },
+      "B.1": {
+        "H": "okcheor=",
+        "K": "okcheor={was <f100v.40A;K>}",
+        "V": "okcheor={was <f100v.B.10;V>}"
+      },
+      "B.2": {
+        "H": "ytchol=",
+        "K": "ytchol={was <f100v.41A;K>}",
+        "V": "ytchol={was <f100v.B.11;V>}"
+      },
+      "B.3": {
+        "H": "dykchal=",
+        "K": "dykchal={was <f100v.42A;K>}",
+        "V": "dykchal={was <f100v.B.12;V>}"
+      },
+      "B.4": {
+        "H": "chos.cthoral=",
+        "K": "chos.ctharal={was <f100v.43A;K>}",
+        "V": "chos.cthoral={was <f100v.B.13;V>}"
+      },
+      "P.1": {
+        "H": "cthdeecthy.sheocphy.qoteody.ckhoor.ar.chor.oteey.daiin.qokomo-",
+        "F": "cthde!!!!y.sheocphy.qoteody.ckhoor.ar.chor.oteey.daiin.qokam!-"
+      },
+      "P.2": {
+        "H": "sor.cheey.dair.ol.cheol.qoolkeey.chol.cheey.qokeol.chotols-",
+        "F": "sor.cheey.dair.ol.cheol.qoolkeey.chol.cheey.qokeol.chotols-"
+      },
+      "P.3": {
+        "H": "ykeeol.chol.chey.eeoseeo!s.sheeo.okeol.ches.okeor.okeol.dy-",
+        "F": "ykeeol.chol.chey.eeoseeo.s.sheeo.okeol.cher.okeor.okeol.dy-"
+      },
+      "P.4": {
+        "H": "chockhey.chol!kcheol.qokeol.okol.chol.chotor.chso.sol!cthy-",
+        "F": "shockhey.shol.kcheol.qokeol.okol.chol.chotor.chso.sol.cthy-"
+      },
+      "P.5": {
+        "H": "tocheo.sol.cheo.cheeor.odaidy.ckhod.sh.chod.qokeol.sal-",
+        "F": "tocheo.sol.cheo.cheeor.odaidy.ckhod.sh.chod.qokeol.sal-"
+      },
+      "P.6": {
+        "H": "sai!n.cheokeos.chockhy.chocthey.kchody.chockhhor.chckhey.dan-",
+        "F": "saiin.cheokeos.chockhy.chocthey.ke!ody.chockh!or.chckhey.da!-"
+      },
+      "P.7": {
+        "H": "ycheoky.shokeesy.qokeey.cho!keol.sor!aloaly.cheor.ol.chockhar-",
+        "F": "ycheoky.shokeesy.qokeey.chookeol.sar.aloaly.cheor.ol.checkhar-"
+      },
+      "P.8": {
+        "H": "soral.okor.ol.choy.ly.araroy.okar.cheeeal.cheokeol.orey-",
+        "F": "soral.okor.ol.choy.ly.araroy.okar.che!eal.cheokeol.orey-"
+      },
+      "P.9": {
+        "H": "daiin.cheky.chory=",
+        "F": "daiin.cheky.chory="
+      }
+    }
+  }
+}

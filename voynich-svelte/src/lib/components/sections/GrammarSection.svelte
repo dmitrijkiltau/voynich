@@ -2,6 +2,7 @@
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/grammar-data.js';
 	import { isConf5 } from '$lib';
 	import Box from '$lib/components/Box.svelte';
+	import Eva from '$lib/components/Eva.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	let { onLinkFilter = /** @type {((eva: string) => void) | undefined} */ (undefined) } = $props();
@@ -38,10 +39,10 @@
 							onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && onLinkFilter?.(row.eva)}
 							tabindex={onLinkFilter ? 0 : undefined}
 						>
-							<td><span class="eva">{row.eva}</span></td>
+							<td><Eva>{row.eva}</Eva></td>
 							<td><span class="heb-sm">{row.heb}</span></td>
 							<td>{row.fn}</td>
-							<td><span class="eva">{row.ex_eva}</span> = <span class="heb-sm">{row.ex_heb}</span></td>
+							<td><Eva>{row.ex_eva}</Eva> = <span class="heb-sm">{row.ex_heb}</span></td>
 							<td><span class={isConf5(row.stars) ? 'conf5' : 'conf'}>{row.stars}</span></td>
 						</tr>
 					{/each}
@@ -72,7 +73,7 @@
 							onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && onLinkFilter?.(row.eva)}
 							tabindex={onLinkFilter ? 0 : undefined}
 						>
-							<td><span class="eva">{row.eva}</span></td>
+							<td><Eva>{row.eva}</Eva></td>
 							<td><span class="heb-sm">{row.heb}</span></td>
 							<td>{row.fn}</td>
 							<td><span class={isConf5(row.stars) ? 'conf5' : 'conf'}>{row.stars}</span></td>
@@ -99,7 +100,7 @@
 				<tbody>
 					{#each VERB_PARADIGM as row (row.eva)}
 						<tr style={row.negative ? 'color:var(--red)' : row.candidate ? 'opacity:.55;font-style:italic' : ''}>
-							<td><span class="eva">{row.eva}</span></td>
+							<td><Eva>{row.eva}</Eva></td>
 							<td><span class="heb-sm">{row.heb}</span></td>
 							<td class="meaning">{row.de}</td>
 							<td>{row.folio}</td>

@@ -1,0 +1,300 @@
+{
+  "folio": "f106v",
+  "transcriptions": {
+    "source": "https://voynich.nu/q20/f106v_tr.txt",
+    "date": "1998-12-11",
+    "time": "09:10:52",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "fsheda.loain.opaiiral.oteo.daiin.chopchy.otair.kar.alalor.aiin.aly.kar-",
+        "T": "fsheda.looin.opaiiral.oteo!daiin.chopchy.otair.kar.alalor.aiin.aly.kar-",
+        "C": "fsheda.loain.opaiiral.oteo.daiin.chopchy.otair.kar.alalor.aiin.alm.kar-",
+        "F": "fsheda.loain.opaiiral.oteo.daiin.chopchy.otair.kar.alalor.aiin.aly.kar-"
+      },
+      "P.2": {
+        "H": "daiin.al.sheeo!dar.ychtain.chor.otar.qokar.okar.shed.sheo.keo!r.ai!n.am!chy-",
+        "T": "daiin.al.sheeo!dar.ychtain.char.otar.qotar.otar.shed.sheo!keo!r.ai!n.am!chy-",
+        "C": "daiin.al.sheeo!dar.ychtain.shar!otar.qokar.okar.shed.sheo.keo!r!ai!n.am.chy-",
+        "F": "daiin.al.sheeo.dar.ychtain.char.atar.qokar.okar.shed.sheo.keo.r!aiin.am!chy-"
+      },
+      "P.3": {
+        "H": "yshedaiin.shckhy.cheokchy.sar.al.chol!chedy.ytai!n.otar.ol.chdy.daly.lody-",
+        "T": "yshedaiin.shckhy.cheokchy.sar!al.chol!chedy.ytai!n.otar.al.shdy.daly.lody-",
+        "C": "yshedaiin.shckhy.cheokchy.sar.al.chol!chedy.ytai!n.otas.al.eedy.daly.lody-",
+        "F": "yshedaiin.shckhy.cheokchy.sar.al.chol.chedy.ytaiin.otar.al.chdy.daly.lody-"
+      },
+      "P.4": {
+        "H": "ycheoto.lsheo.aiin.chcthy.okai!n.chdal.chdam.charam=",
+        "T": "ycheoto.lsheo!aiin.chcthy.okai!n.chdal.chdam.charam=",
+        "C": "ycheota.lsheo.aiin.chcthy.okai!n.chdal.chdam.charam=",
+        "F": "ycheota.lsheo.aiin.chcthy.okaiin.chdal.chdam.charam="
+      },
+      "P.5": {
+        "H": "tshoar.oeey.qokai!n.shypchedy.opched.qopchedy.otaiin.chepar.aiin.octhy.dair.ry-",
+        "T": "tshoar.ochy.qokai!n.shypchedy.opched.qopchedy.otaiin.chepar!aiin.octhy.dair.ry-",
+        "C": "tshoar.oeey.qokai!n.shypchedy.opched.qopchedy.otaiin.chepar.aiin.octhy.dair.ry-",
+        "F": "tshoar.oeey.qokaiin.shypchedy.opched.qopchedy.otaiin.chepar.aiin.octhy.dair.ry-"
+      },
+      "P.6": {
+        "H": "daiin.shody.kchedy.sheody.olkaiin.shkar.chody.tal!shdy.qokai!n.kar!aro-",
+        "T": "daiin.shody.kchedy.sheody.olkaiin.shkar.chody.tal!shdy.qokai!n.kar!aro-",
+        "C": "daiin.shody.kchedy.sheody.olkaiin.shkar.chody.tal!shdy.qokai!n.kar!aro-",
+        "F": "daiin.shody.kchedy.sheody.olkaiin.shkar.chody.tal.shdy.qokaiin.kar.ara-"
+      },
+      "P.7": {
+        "H": "soy.sheol!shod!y.chai!n.shol.kai!n.shokaiin.qotaiin.chodar.ail.da!l.dar.loror-",
+        "T": "soy.sheol.sho!dy.chai!n.shol.kai!n.shokaiin.qotaiin.chodar.ail.da!l.dar.loror-",
+        "C": "soy.sheol!sho.dy.chai!n.shol.kai!n.shokaiin.qotaiin.chodar.ail.da!l.dar.loror-",
+        "D": "soy.sheal!sho.dy.chai!n.shol.kai!n.shokaiin.qotaiin.chodar.ail.deil.dar.loror-",
+        "F": "soy.sheal!sha.dy.chaiin.shal.kaiin.shokaiin.qotaiin.chodar.ail.da!l.dar.laror-"
+      },
+      "P.8": {
+        "H": "oraiin.cheo.rol.aiin.otaiin=",
+        "T": "oraiin.cheo.rol.aiin.otaiin=",
+        "C": "oraiin.cheo.rol.aiin.otaiin=",
+        "F": "oraiin.cheo.rol.aiin.otaiin="
+      },
+      "P.9": {
+        "H": "tsho!daiin.shol!kair.orai!n.kar.aiin.shtchy.qopchdy.qopchy.lol!kair.sheas.am-",
+        "T": "tsho!daiin.shol!kair.orai!n!kar!aiin.shtchy.qopchdy.qopchy.lol!kair.shear!am-",
+        "C": "tsho!daiin.shol!kais.orai!n!kar.aiin.shtchy.qopchdy.qopchy.lol!kair.sheas.am-",
+        "D": "tsho!daiin.shol!kais.orai!n!kar.aiin.shtchy.qopchdy.qopchy.lol!kair.shear.am-",
+        "F": "tsho.daiin.shol.kair.oraiin.kar.aiin.shtchy.qopchdy.qopchy.lol.kair.shear.am-"
+      },
+      "P.10": {
+        "H": "ysheody.cheol.oteey.qodaiin.ytai!n.ychdy.oltydy=",
+        "T": "ysheody.cheol.oteey.qodaiin.ytai!n.ychdy.oltydy=",
+        "C": "ysheody.cheol.oteey.qodaiin.ytai!n.ychdy.oltydy=",
+        "F": "ysheody.cheol.oteey.qodaiin.ytaiin.ychdy.oltydy="
+      },
+      "P.11": {
+        "H": "tchdy!s.ar.chedo.oteeody.kshedy.qotchdy.qotar.shedy.qotedy.opchy.kaiin.sham-",
+        "T": "tchdy!s.ar.shedy.oteeody.kshedy.qotchdy.qotar.shedy.qotedy.opchy.kaiin.sham-",
+        "C": "tchdy!s.ar!cheda.oteeody.kshedy.qotchdy.qotas.shedy.qotedy.opchy.kaiin.sham-",
+        "D": "tchdy!s.ar!sheda.oteeody.kshedy.qotchdy.qotas.shedy.qotedy.opchy.kaiin.sham-",
+        "F": "tchdy.s!ar.shedy.oteeody.kshedy.qotchdy.qotar.shedy.qotedy.opchy.kaiin.sham-"
+      },
+      "P.12": {
+        "H": "ycheey.qoeedy.chodai!n.otal.chdy.qokaiin.chokaiin.chody.qokal.otal.otam-",
+        "T": "ycheey.qoeedy.chodai!n.otal!chdy.qokaiin.chokaiin.chody.qokal.otal.otam-",
+        "C": "ycheey.qoeeda.chodai!n.otal!chdy.qokaiin.chokaiin.chody.qokal.otal.otam-",
+        "F": "ycheey.qoeedy.chodaiin.otal.chdy.qokaiin.chokaiin.chody.qokal.otal.otam-"
+      },
+      "P.13": {
+        "H": "olkeeal.kchedy.qoeeey.ral.ches.al.ytar.shsy.lchey.ykaiin.shy.lkam-",
+        "T": "olkeeal!kchedy.qoeeey.ral.ches.al.ytar.shsy.lchey.ykaiin.shy.lkam-",
+        "C": "olkeeal!kchedy.qoeeey.ral.ches.al.ytar.shsy.lchey.ykaiin.shy.lkam-",
+        "F": "olkeeal.kchedy.qoe!ey.ral.ches.al.ytar.shsy.lchey.ykaiin.shy.lkam-"
+      },
+      "P.14": {
+        "H": "schedy.raiin.char.arshey.chedy.aiiin.alkam=",
+        "T": "schedy.raiin.char.arshey.chedy.aiiin.alkam=",
+        "C": "schedy.raiin.char.arshey.chedy.aiiin.alkam=",
+        "F": "schedy.raiin.char.arshey.chedy.aii!n.alkam="
+      },
+      "P.15": {
+        "H": "kcheo.o!kar.shedy.qofchdy.otshedy.qokchdy.qotshdy.qokchdy.kair.alo.dy-",
+        "T": "kcheo!y!kar.shedy.qopchdy.otshedy.qokchdy.qotshdy.qokchdy.kair.alo!dy-",
+        "C": "kcheo!a!kar.shedy.qofchdy.otshedy.qokchdy.qotshdy.qokchdy.kair.alo.dy-",
+        "F": "kchea!y.kar.shedy.qopchdy.otshedy.qokchdy.qotshdy.qokchdy.kair.alo!dy-"
+      },
+      "P.16": {
+        "H": "sarar.okeor.aiin.chotal.shody.qotchdy.qotar.shedy.chod!al.chedy.qotam-",
+        "T": "sarar.okear.aiin.chotal.shody.qotchdy.qotar.shedy.chod!al.chedy.qotam-",
+        "C": "sarar.okeor.aiin.chotal.shody.qotchdy.qotar!shedy.chodyal.chedy.qotam-",
+        "F": "sarar.okear.aiin.chatal.shady.qotchdy.qotar.shedy.chod!al.chedy.qotam-"
+      },
+      "P.17": {
+        "H": "salar.sheo!dar.okai!n.qedaiin.chodal=",
+        "T": "salor.sheo!dar.okai!n.qodaiin.chodal=",
+        "C": "salar.shea!dar.okai!n.qodaiin.chodal=",
+        "F": "salar.shea.dar.okaiin.qodaiin.chodal="
+      },
+      "P.18": {
+        "H": "psho!dalos.qokshdy.qokshy.opchdy.qokshd.ar.shdar.oeedy.qotaly.dairy-",
+        "T": "psho!dalos.qokshdy.qokshy.opchdy.qokshd.ar.shdar.oeedy.qotaly.dairy-",
+        "C": "psho!dalos.qokshdy.qokshy.opchdy.qokshd.ar.shdar.oeedy.qotaly.dairy-",
+        "F": "psho.dalos.qokshdy.qokshy.opchdy.qokshd.ar.shdar.oeedy.qotaly.dairy-"
+      },
+      "P.19": {
+        "H": "dar.shy.otaiin.otal.chedy.rai!n.olaiin.otaiin.sai!n=",
+        "T": "dar.shy.otaiin.otal.shedy.rai!n.olaiin.otaiin.sai!n=",
+        "C": "das!shy.otaiin.otal.chedy.rai!n.olaiin.otaiin.sai!n=",
+        "F": "dar.shy.otaiin.otal.chedy.raiin.olaiin.otaiin.saiin="
+      },
+      "P.20": {
+        "H": "polchs.lkaiir.shokar.choefy.shor.qokor.sheeo.kol!shes.okcharaiin-",
+        "T": "polchs.lkaiir.shokar.choepy.shor.qokor.sheeo.kol!shes.okcharai!n-",
+        "C": "polchs.lkaiir.shokar.choefy.shor.qokor.sheeo.kol!shes.okcharai!n-",
+        "F": "polshs.okaiir.shokar.choefy.shar.qokor.sheea.kol.shes.okcharaiin-"
+      },
+      "P.21": {
+        "H": "ycheo.l!k!aiin.cheo!l!chdaiin.osaiin.okal.sheedy.qokchedy=",
+        "T": "ycheo.l!k!aiin.cheo!l!chdaiin.osaiin.okal.sheedy.qokchedy=",
+        "C": "ycheo!l!k.aiin.cheo!l.chdaiin.osaiin.okal.sheedy.qokchedy=",
+        "F": "ycheo!l.k!aiin.cheo.l!chdaiin.osaiin.okal.sheedy.qokchedy="
+      },
+      "P.22": {
+        "H": "tshod.qokchy.qokaiin.okshy.qokar.shedy.shey.qopshedy.shdy!kairy.lam-",
+        "T": "tchod.qokchy.qokaiin.okshy.qokar.shedy.shey.qopshedy.shdy!kairy!lam-",
+        "C": "tshod.qokchy.qokaiin.okshy.qokar.shedy.shey.qopshedy.shdy!kairy!lam-",
+        "F": "tshod.qokchy.qokaiin.okshy.qokar.shedy.shey.qopshedy.shdy.kairy!lam-"
+      },
+      "P.23": {
+        "H": "olkalol.shor.chor.okal.chdy.chol.chedy.qotaiin.or!aiin.okeedy.qokai!n-",
+        "T": "olkalol.shar.chor.okal.chdy.chol.chedy.qotaiin.or.aiin.okeedy.qokai!n-",
+        "C": "olkaloy.shar.chor.okal.chdy.chol.chedy.qotaiin.or!aiin.okeedy.qokai!n-",
+        "D": "olkalol.shar.chor.okal.chdy.chol.chedy.qotaiin.or!aiin.okeedy.qokai!n-",
+        "F": "olkalol.shar.chor.okal.chdy.chol.chedy.qotaiin.or!aiin.okeedy.qokaiin-"
+      },
+      "P.24": {
+        "H": "saraiin.sol!shedy.qokchdy.qokol.chdaiin.chdal.air.odl.charai!n.okaifhy-",
+        "T": "soraiin.sal!shedy.qokchdy.qokol.chdaiin.chdal.air.odl.charai!n.okacfhy-",
+        "C": "soraiin.sol!shedy.qokchdy.qokol.chdaiin.chdal.air.odl.charai!n.okacfha-",
+        "F": "saraiin.sal.shedy.qokchdy.qokol.chdaiin.chdal.air!odl.charaiin.okacfhy-"
+      },
+      "P.25": {
+        "H": "sar.sheol.chol.shar.chol.okarol=",
+        "T": "sar.sheol.chol.shar.chol.okarol=",
+        "C": "sar.sheol.chol.shar.chol.okarol=",
+        "F": "sar.sheal.chol.shar.chol.okarol="
+      },
+      "P.26": {
+        "H": "tar.air.kshdai!n.okal.chdy.lchedy.kshar.chopchy.otches.ar.al.opchdy-",
+        "T": "tar!air.kshdai!n.okal.chdy.lchedy.kshar.chopchy.otches.ar!al.opchdy-",
+        "C": "tar.air.kshdaiin.okal.chdy.lchedy.kshar.chopchy.otches.ar.al.opchdy-",
+        "F": "tar.air.kshdaiin.okal.chdy.lchedy.kshar.chopchy.otches.ar!al.opchdy-"
+      },
+      "P.27": {
+        "H": "olcheo.odaiin.sheo!tal.shoor.qokeey.o.arar=",
+        "T": "olcheo.odaiin.sheo!tal.shoor.qokeey.o!arar=",
+        "C": "olcheo.odaiin.sheo!tal.shoor.qokeey.o!arar=",
+        "F": "olcheo.odaiin.sh!o.tal.shoar.qokeey.o!arar="
+      },
+      "P.28": {
+        "H": "psheody.olkeedy.qokor.sheos.choty.qotaiin.oteody.otaiin.qokar.oty.dy-",
+        "T": "psheody.olkeedy.qokor.sheos.choty.qotaiin.oteody.otaiin.qokar.oty!dy-",
+        "C": "psheody.olkeedy.qokor.sheos.choty.qotaiin.oteody.otaiin.qokar.aty.dy-",
+        "D": "psheody.olkeedy.qokor.sheos.choty.qotaiin.oteody.otaiin.qokar.oty.dy-",
+        "F": "psheody.olkeedy.qokor.sheos.choty.qotaiin.oteody.otaiin.qokar.oty.dy-"
+      },
+      "P.29": {
+        "H": "ycheey.olchey.chedy.qotaiin.cheos.otaiin.otai!n.chotar.ol!os.aiin.cheom-",
+        "T": "ycheey.olchey.chedy.qotaiin.cheos.otaiin.otai!n.chotar.ol.os.aiin.cheom-",
+        "C": "ycheey.olchey.chedy.qotaiin.cheos.otaiin.otai!n.chotar.ol!os.aiin.cheog-",
+        "F": "ycheey.olchey.chedy.qotaiin.cheos.otaiin.otaiin.chotar.ol!os.aiin.cheom-"
+      },
+      "P.30": {
+        "H": "otaiin.okochey.qody.oi!n!ysarx.okeey.oteedy.ksheody.qokeedy.qoto!kody-",
+        "T": "otaiin.okochey.qody.oiin!ysarx.okeey.oteedy.ksheody.qokeedy.qoto!kody-",
+        "C": "otaiin.okochey.qoda.oien*ysar*.okeey.oteedy.ksheody.qokeedy.qoto!kody-",
+        "F": "otaiin.okochey.qody.o**!!ysarx.akeey.oteedy.ksheody.qokeedy.qoto.kody-"
+      },
+      "P.31": {
+        "H": "sheeey.ko.shody.cho!saiin.olcham=",
+        "T": "shee!y.ko.shody.cho!saiin.olcham=",
+        "C": "shee!y!ko.shody.cho!saiin.olcham=",
+        "F": "sheeey.ka.shady.cho.saiin.olcham="
+      },
+      "P.32": {
+        "H": "tolos.shdair.sheky.keedy.qoeedy.qofchedy.sair.al.pche!dy.ypodaiin.saram-",
+        "T": "polos.shdair.sheky.keedy.qoeedy.qofchedy.sair!al.pche!dy.ypodaiin.saram-",
+        "C": "tolos.shdair.sheky.keedy.qoeedy.qofchedy.sair.al.pche*dy.ypodaiin.saram-",
+        "F": "tolos.shdair.sheky.keedy.qoeedy.qofchedy.sair.al.pche!dy.ypodaiin.saram-"
+      },
+      "P.33": {
+        "H": "choaiin.ody.qotar.chey.ol.aiin.chey.dychy=",
+        "T": "choaiin.ody.qotar.chey.ol!aiin.chey!dychy=",
+        "C": "choaiin.ody.qotar.chey.ol!aiin.chey.dychy=",
+        "F": "choaiin.ody.qotar.chey.ol!aiin.chey.dychy="
+      },
+      "P.34": {
+        "H": "pchodaiin.kcheeor.al.ky.shcthy.otos.ar.odal.pcheody.qotaiin.otor.alodam-",
+        "T": "pchodaiin.kcheeor.al.ky.shcthy.otor.ar.odal.pcheody.qotaiin.otor.alodam-",
+        "C": "pchodaiin.kcheeor!al.ky.shcthy.otos.ar.edal.pcheody.qotaiin.otor.alodam-",
+        "D": "pchodaiin.kcheeor!al.ky.shcthy.otos.ar.adal.pcheody.qotaiin.otor.alodam-",
+        "F": "pchodaiin.kcheear.al.ky.shcthy.otor.ar.odal.pcheody.qotaiin.otor.alodam-"
+      },
+      "P.35": {
+        "H": "shody.shockhy.qokeey.qokchol.kchedy.shdy.kchedy.chedy.qockhey.okaiin.al-",
+        "T": "shody.shockhy.qokeey.qokeeol.kchedy.shdy.kchedy.ched!.qockhey.okaiin.al-",
+        "C": "shody.shockhy.qokeey.qokchol!kchedy.shdy.kchedy.chedy.qockhey.okaiin.al-",
+        "F": "shody.shockhy.qokeey.qokchol.kchedy.shdy.kchedy.chedy.qockhey.okaiin.al-"
+      },
+      "P.36": {
+        "H": "sol.sheedy.qokaiin.cholkaiin=",
+        "T": "sol.sheedy.qokaiin.cholkaiin=",
+        "C": "sol.sheedy.qokaiin.cholkaiin=",
+        "F": "sol.sheedy.qokaiin.cholkaiin="
+      },
+      "P.37": {
+        "H": "pyoaly.cheo.aiir.al.kcheodar.qodaiin.shcphoor.shedy.otedar.opol.fchedy.odr-",
+        "T": "pyoaly.cheo!aiir.al.kcheodar.qodaiin.shcphoor.shedy.otedar.opol.fchedy.odr-",
+        "C": "pyoaly.cheo!aiir.al.ksheodar.qodaiin.shcphaor.shedy.otedar.opol.fchedy.odr-",
+        "F": "pyoaly.cheo.ainr.al.ksheodar.qodaiin.shcphoar.shedy.otedar.opal.fchedy.odr-"
+      },
+      "P.38": {
+        "H": "okcheody.qokeey.otchey.qokeey.qokeedal.qokchkeey.qol.rody.raiin.oty-",
+        "T": "okcheody.qokeey.otchey.qokeey.qokeedal.qotchkeey.qol.rody.raiin.oty-",
+        "C": "okcheody.qokeey.otchey.qokeey.qokeedal.qotchkeey.qol.rody.raiin.oty-",
+        "F": "okcheody.qokeey.otchey.qokeey.qokeedal.qokchkeey.qol.rody.raiin.oty-"
+      },
+      "P.39": {
+        "H": "qokaiin.chey.kar.oteol=",
+        "T": "qokaiin.chey!kar.oteol=",
+        "C": "qokaiin.chey!kar.oteol=",
+        "F": "qokaiin.chey!kar.oteol="
+      },
+      "P.40": {
+        "H": "ko.sheody.qody.ches.aiin.dair!air.opchedy.pchdy.kolchedy.tcheodar.podkor-",
+        "T": "ko.sheody.qody.ches.aiin.dair.air.opchedy.pchdy.kolchedy.tcheodar.podkor-",
+        "C": "ko!sheody.qody.cher.aiin.dair.air.opchedy.pchdy.kolchedy.tcheodas.podkos-",
+        "F": "ko.sheody.qody.ches.aiin.dair!air.opchedy.pchdy.kolchedy.tcheodar.podkor-"
+      },
+      "P.41": {
+        "H": "otedy.qoar.cheey.kaiin.qoteeody.okaiin.oteey.qoteedy.choty=",
+        "T": "otedy.qoar.cheey!kaiin.qokeeody.okaiin.oteey.qoteedy.choty=",
+        "C": "otedy.qoar.cheey.kaiin.qoteeody.okaiin.oteey.qoteedy.choty=",
+        "F": "otedy.qoar.cheey.kaiin.qoteeody.okaiin.oteey.qoteedy.choty="
+      },
+      "P.42": {
+        "H": "pychal.shedy.qoteedy.cheyky.okedaiin.otedy.odaiin.chdy.chy.keedy.lkey-",
+        "T": "pychal.shedy.qoteedy.cheyky.okedaiin.otedy.odaiin.chdy.chy.keedy.lkey-",
+        "C": "pychal.shedy.qoteedy.cheyky.okedaiin.otedy.odaiin.chda.chy.keedy.lkey-",
+        "F": "pychal.shedy.qoteedy.cheyky.okedaiin.otedy.odaiin.chdy.chy.keedy.lkey-"
+      },
+      "P.43": {
+        "H": "chedy.okeey.qokeedy.okeey.cheey.qokaiin.al.al.kalos.chedy.dkai!n.chcthy-",
+        "T": "chedy.okeey.qokeedy.okeey.sheey.qokaiin.al.al.kalos.chedy.dkai!n.chcthy-",
+        "C": "chegy.oka!y.qokeedy.okeey.sheey.qokaiin.al.al!kalos.chedy.dkai!n.chcthy-",
+        "F": "chedy.okeey.qokeedy.okeey.sheey.qokaiin.al!al.kalos.chedy.dkaiin.chcthy-"
+      },
+      "P.44": {
+        "H": "cthey.chey.okal.chey.keey.rai!n.okeeo.otaiin.chedar.oteedy.otol.oty-",
+        "T": "cthey.chey.okal.chey.keey.rai!n.okeeo.otaiin.chedar.oteedy.otol.oty-",
+        "C": "cthey.chee.okal.chey.keey.rai!n.okeeo.otaiin.chedas.oteedy.otol.oty-",
+        "F": "cthey.chey.okal.chey.keey.raiin.okeeo.otaiin.chedar.oteedy.otol.oty-"
+      },
+      "P.45": {
+        "H": "ysoir.okeey.cheo!dai!n.chey.tchar.oqotaiin.oty.raral.oteey.sar.aildy-",
+        "T": "ysair.okeey.cheo!dai!n.chey.tchar.oqotaiin.oty.raral.oteey.sar.aindy-",
+        "C": "ysois.okeey.cheo!dai!n.chey.tchar.oqotaiin.oty.rasa!.oteey.sar.aindy-",
+        "F": "ysoir.okeey.cheo.daiin.chey.tchar.oqotaiin.oty.raral.oteey.sar.a!ldy-"
+      },
+      "P.46": {
+        "H": "ytar.okai!n.cheokaiin.chedy.okeeey.chkaiin.ol.oky.raiin.cheoar.chos-",
+        "T": "ytar.okai!n.cheokaiin.chedy.okeeey.chkaiin!ol.oky.raiin.cheoar.chos-",
+        "C": "ytar!okai!n.cheokaiin.chegy.okeeey.chkaiin.ol.oky.raiin.cheoar.chos-",
+        "F": "ytar.okaiin.cheokaiin.chedy.okeeey.chkaiin.ol.oky.raiin.cheoar.chos-"
+      },
+      "P.47": {
+        "H": "dcheoai!n.shky=",
+        "T": "dcheoaiin.shty=",
+        "C": "dcheoaiin.shky=",
+        "D": "gcheoaiin.shky=",
+        "F": "dcheoeiin.shky="
+      }
+    }
+  }
+}

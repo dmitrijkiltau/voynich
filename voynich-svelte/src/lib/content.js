@@ -143,6 +143,7 @@ export const CONTENT = {
       rules:             'Regeln',
       rulesPh:           'z.B. R40',
       starsMin:          'Sterne',
+      corpus:            'Korpus',
     },
     noResults:      'Keine Einträge gefunden.',
     candidateBadge: 'Kand.',
