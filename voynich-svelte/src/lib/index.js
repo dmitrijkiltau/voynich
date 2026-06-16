@@ -36,6 +36,8 @@ export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 		evidence: meta.computedEvidence,
 		confidenceStars: Math.max(entry.confidenceStars ?? 0, meta.confFloor),
 		candidate: !meta.r43,
+		corpusType: meta.corpusType,
+		corpusNote: Math.max(entry.confidenceStars ?? 0, meta.confFloor) >= 3 ? meta.corpusNote : null,
 		rulesApplied: [...rules].sort((a, b) => _ruleNum(a) - _ruleNum(b)),
 	};
 });
@@ -56,11 +58,15 @@ const _bsII = BACKTEST_STATS.find(s => s.label.startsWith('Typ II'));
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '8.9.7',
+  version: '9.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Analyse von f8r & Erweiterung der Folio-Metadaten',
-		'`context`-Feld in `lexicon-data.js` durch `register` (semantisch-thematisches Register), `textFunc` (textuelle Funktion/Strukturposition) und `note` (Freitext für nicht-automatisch ableitbare Einzelhinweise) ersetzt, um die Datenstruktur zu verbessern und die Suche zu erweitern.',
+    'Register-Dimension eingeführt: Jeder Lexikoneintrag (≥★★★) trägt jetzt `corpusType` (A / B / AB) und `corpusNote` (A-dominant / B-dominant) — abgeleitet aus den Folio-JSONs über `FOLIO_LANG`.',
+    'Register-sensitive Konfidenzberechnung: B-exklusive Tokens können 5★ nicht allein durch Foliozahl erreichen; Kreuzregister-AB-Tokens erhalten bei erfülltem R43 sofort 4★.',
+    'Alle 41 Grammatikregeln mit `corpus`-Tags (A / B / AB) versehen; farbige Badges in der UI (blau = Sprache A, grün = Sprache B, gold = AB).',
+    'Backtest register-sensitiv: `deriveCheckCorpus()` leitet das Folio-Register automatisch aus den Check-Folio-Nummern ab (≤f32 → A, ≥f41 → B); Korpus-Badges in der Backtest-Tabelle; zwei check-lose Typ-I-Einträge mit explizitem `corpus`-Feld versehen.',
+    'Markdown-Export um Register-Felder erweitert: `corpusType` / `corpusNote` bei Lexikoneinträgen, `corpus` bei Grammatikregeln und Backtest-Einträgen.',
+    'Backtest-Checks weiter automatisiert und manuelle Fehler korrigiert; f8v Folio-Metadaten und Lexikoneinträge ergänzt.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

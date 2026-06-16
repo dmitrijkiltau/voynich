@@ -35,6 +35,37 @@ import { deriveParagraphInfo, folioSlug } from './eva-utils.js';
  * @typedef {{ pass: boolean | null, found: number, message: string }} CheckResult
  */
 
+/**
+ * Derive the Currier language class for a folio from its ID (same logic as FOLIO_LANG).
+ * @param {string} folio
+ * @returns {'A' | 'B' | null}
+ */
+function folioCorpus(folio) {
+	const num = parseInt((folio.match(/^f(\d+)/) ?? [])[1] ?? '999', 10);
+	return num <= 32 ? 'A' : num <= 40 ? null : 'B';
+}
+
+/**
+ * Derive the corpus ('A', 'B', 'AB', or null) from a set of BacktestChecks.
+ * Returns null when there are no checks or all folios are transitional (q05, f33–f40).
+ * For entries without checks, set an explicit `corpus` field on the TESTED entry.
+ * @param {BacktestCheck[] | undefined} checks
+ * @returns {'A' | 'B' | 'AB' | null}
+ */
+export function deriveCheckCorpus(checks) {
+	if (!checks?.length) return null;
+	let hasA = false, hasB = false;
+	for (const c of checks) {
+		const lang = folioCorpus(c.folio);
+		if (lang === 'A') hasA = true;
+		else if (lang === 'B') hasB = true;
+	}
+	if (hasA && hasB) return 'AB';
+	if (hasA) return 'A';
+	if (hasB) return 'B';
+	return null;
+}
+
 const _folioModules = /** @type {Record<string, any>} */ (
 	import.meta.glob('./folios/*.json', { eager: true })
 );

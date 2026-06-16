@@ -27,6 +27,9 @@ const _folioModules = /** @type {Record<string, any>} */ (
 /** @type {Record<string, {folio: string, para: string, majority: string[], agreedCount: number, totalCount: number}[]>} */
 export const TOKEN_INDEX = {};
 
+/** Maps folio ID → Currier language class: 'A', 'B', or null (unknown/transitional q05). */
+export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
+
 /** Tokens that appear at two or more consecutive positions in at least one paragraph (R19 signal). */
 export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
 
@@ -35,6 +38,14 @@ for (const mod of Object.values(_folioModules)) {
 	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
 	if (!paragraphs) continue;
 	const folio = /** @type {string} */ (data.folio);
+
+	const langClass = /** @type {string} */ (data.languageClass ?? '');
+	const folioNum = parseInt((folio.match(/^f(\d+)/) ?? [])[1] ?? '999', 10);
+	FOLIO_LANG[folio] = langClass.includes('Sprache A') ? 'A'
+	                  : langClass.includes('Sprache B') ? 'B'
+	                  : folioNum <= 32               ? 'A'
+	                  : folioNum <= 40               ? null
+	                  :                                'B';
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);
@@ -60,6 +71,21 @@ for (const mod of Object.values(_folioModules)) {
 	}
 }
 
+// ── Corpus totals ─────────────────────────────────────────────────────────────
+// Count distinct A- and B-folios across all loaded JSONs (for 20 % threshold).
+
+let _totalA = 0, _totalB = 0;
+for (const lang of Object.values(FOLIO_LANG)) {
+	if (lang === 'A') _totalA++;
+	else if (lang === 'B') _totalB++;
+}
+
+/** Total number of Currier-A folio files loaded. */
+export const TOTAL_A = _totalA;
+
+/** Total number of Currier-B folio files loaded. */
+export const TOTAL_B = _totalB;
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 /** Sort key for folio IDs: f1r < f1v < f2r < f2v … */
@@ -83,6 +109,8 @@ function folioOrder(/** @type {string} */ id) {
  *   computedEvidence: string,
  *   computedAnchorFolio: string,
  *   folioCount: number,
+ *   corpusType: 'A' | 'B' | 'AB' | null,
+ *   corpusNote: 'A-dominant' | 'B-dominant' | null,
  * }}
  */
 export function getLexiconMeta(eva, { hasR40 = false, hasR41 = false } = {}) {
@@ -100,15 +128,29 @@ export function getLexiconMeta(eva, { hasR40 = false, hasR41 = false } = {}) {
 	const folioIds = Object.keys(byFolio).sort((a, b) => folioOrder(a) - folioOrder(b));
 	const r43 = folioIds.length >= 2;
 
-	// Confidence floor: ≥ 10 majority folios ≥ 5★, anchors ≥ 4★, R43 + ≥5 majority folios ≥ 4★, R43 met ≥ 3★, any hit ≥ 2★
+	// Corpus type must be known before confFloor (register-sensitive scoring).
+	const aFolioCount = folioIds.filter(f => FOLIO_LANG[f] === 'A').length;
+	const bFolioCount = folioIds.filter(f => FOLIO_LANG[f] === 'B').length;
+	const hasA   = aFolioCount > 0;
+	const hasB   = bFolioCount > 0;
+	const isOnlyB = hasB && !hasA;
+	const isAB    = hasA && hasB;
+
+	// Register-sensitive confidence floor:
+	// - B-only tokens cannot reach 5★ from folio count alone (frequent ≠ semantically understood)
+	// - Cross-register AB r43 → immediate 4★ (strongest R43 signal)
+	// - A-only r43 + ≥5 folios → 4★ (content-word evidence)
+	// - B-only 10+ folios → capped at 4★
 	const majorityFolioCount = folioIds.length;
-	const confFloor = majorityFolioCount >= 10     ? 5
-                : isAnchor                         ? 4
-                : r43 && majorityFolioCount >= 5   ? 4
-                : r43                              ? 3
-                : hasR40 && hasR41                 ? 3
-                : occurrences.length > 0           ? 2
-                : 1;
+	const confFloor = majorityFolioCount >= 10 && !isOnlyB   ? 5
+	              : isAnchor                                   ? 4
+	              : isAB && r43                                ? 4
+	              : r43 && majorityFolioCount >= 5 && !isOnlyB ? 4
+	              : majorityFolioCount >= 10                   ? 4
+	              : r43                                        ? 3
+	              : hasR40 && hasR41                           ? 3
+	              : occurrences.length > 0                     ? 2
+	              : 1;
 
 	let computedEvidence = '';
 	let computedAnchorFolio = '';
@@ -160,5 +202,18 @@ export function getLexiconMeta(eva, { hasR40 = false, hasR41 = false } = {}) {
 		computedEvidence = parts.join(', ');
 	}
 
-	return { isAnchor, r43, confFloor, computedEvidence, computedAnchorFolio, folioCount: folioIds.length };
+	const corpusType = /** @type {'A' | 'B' | 'AB' | null} */ (
+		hasA && hasB ? 'AB' : hasA ? 'A' : hasB ? 'B' : null
+	);
+
+	// 20 % threshold: flag register-dominant entries so the UI can display an info note.
+	const pctB = TOTAL_B > 0 ? bFolioCount / TOTAL_B : 0;
+	const pctA = TOTAL_A > 0 ? aFolioCount / TOTAL_A : 0;
+	const corpusNote = /** @type {'A-dominant' | 'B-dominant' | null} */ (
+		hasA && pctB < 0.20 ? 'A-dominant' :
+		hasB && pctA < 0.20 ? 'B-dominant' :
+		null
+	);
+
+	return { isAnchor, r43, confFloor, computedEvidence, computedAnchorFolio, folioCount: folioIds.length, corpusType, corpusNote };
 }

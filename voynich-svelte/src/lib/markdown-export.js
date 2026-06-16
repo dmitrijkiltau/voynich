@@ -1,7 +1,7 @@
 import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED } from './index.js';
 import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar-data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
-import { deriveBacktestStats, runChecks } from './backtest-runner.js';
+import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './backtest-runner.js';
 import { CLASSES } from './word-classes-data.js';
 import { COMPARISON, FOLIOS as LANG_A_FOLIOS } from './language-a-data.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './margin-stars-data.js';
@@ -190,6 +190,7 @@ export function generateMarkdown() {
     if (_ALIAS_REVERSE[e.eva]?.length) line(`- **Aliase:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
     line(`- **Zugehörige Regeln:** ${getLexiconRules(e).join(', ') || '—'}`);
     line(`- **Konfidenz-Bewertung:** ${starRating(e.confidenceStars)}`);
+    if (e.corpusType) line(`- **Korpus:** ${e.corpusType}${e.corpusNote ? ` (${e.corpusNote})` : ''}`);
     line();
   }
 
@@ -259,6 +260,7 @@ export function generateMarkdown() {
     line(`- **Formale Syntax und Bedingung:** ${stripHtml(r.syntax)}`);
     line(`- **Empirische Evidenz:** ${stripHtml(r.evidence)}`);
     line(`- **Konfidenz-Bewertung:** ${starRating(r.confidenceStars)}`);
+    if (r.corpus) line(`- **Korpus:** ${r.corpus}`);
     line();
   }
 
@@ -281,6 +283,8 @@ export function generateMarkdown() {
     line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
     line(`- **Kontext:** ${t.context}`);
     line(`- **Klasse:** Typ I — Genuine Vorhersage (eingefroren)`);
+    const corpusI = t.corpus ?? deriveCheckCorpus(t.checks);
+    if (corpusI) line(`- **Korpus:** ${corpusI}`);
     line();
   }
   line(`**Typ II — Interne Kohärenz (${_numII} · ${_pctII}%)**`);
@@ -293,6 +297,8 @@ export function generateMarkdown() {
     line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
     line(`- **Kontext:** ${t.context}`);
     line(`- **Klasse:** Typ II — Interne Kohärenz`);
+    const corpusII = t.corpus ?? deriveCheckCorpus(t.checks);
+    if (corpusII) line(`- **Korpus:** ${corpusII}`);
     line();
   }
 

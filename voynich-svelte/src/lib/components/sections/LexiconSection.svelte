@@ -82,11 +82,12 @@
 		}
 	}
 
-	let searchText    = $state('');
-	let filterLayer   = $state('');
-	let filterSfxChip = $state('');
-	let filterRulesSet = new SvelteSet(/** @type {string[]} */ ([]));
-	let filterStarsSet = new SvelteSet(/** @type {number[]} */ ([]));
+	let searchText      = $state('');
+	let filterLayer     = $state('');
+	let filterSfxChip   = $state('');
+	let filterRulesSet  = new SvelteSet(/** @type {string[]} */ ([]));
+	let filterStarsSet  = new SvelteSet(/** @type {number[]} */ ([]));
+	let filterCorpus    = $state(/** @type {'A' | 'B' | 'AB' | ''} */ (''));
 
 	const LAYERS = [...new Set(STEM_WORDS.map((/** @type {any} */ e) => e.layer).filter(Boolean))].sort();
 
@@ -137,6 +138,7 @@
 		if (filterSfxChip) rows = rows.filter((entry) => matchesChip(entry, filterSfxChip, !isStems));
 		if (filterRulesSet.size > 0) rows = rows.filter((entry) => getLexiconRules(entry).some((/** @type {string} */ r) => filterRulesSet.has(r)));
 		if (filterStarsSet.size > 0) rows = rows.filter((entry) => filterStarsSet.has(entry.confidenceStars ?? 0));
+		if (filterCorpus)  rows = rows.filter((entry) => entry.corpusType === filterCorpus);
 
 		if (!col) return rows;
 		return [...rows].sort((a, b) => {
@@ -224,10 +226,10 @@
 	}
 
 	function clearAll() {
-		searchText = ''; filter = ''; filterSfxChip = ''; filterLayer = ''; filterRulesSet.clear(); filterStarsSet.clear();
+		searchText = ''; filter = ''; filterSfxChip = ''; filterLayer = ''; filterRulesSet.clear(); filterStarsSet.clear(); filterCorpus = '';
 	}
 
-	const hasActiveFilter = $derived(!!(searchText.trim() || filter || filterSfxChip || filterLayer || filterRulesSet.size > 0 || filterStarsSet.size > 0));
+	const hasActiveFilter = $derived(!!(searchText.trim() || filter || filterSfxChip || filterLayer || filterRulesSet.size > 0 || filterStarsSet.size > 0 || filterCorpus));
 
 	/** @type {Record<string, string[]>} */
 	const ALIAS_REVERSE = {};
@@ -310,6 +312,19 @@
 						{/each}
 					</div>
 				</div>
+
+				<div class="chips-section">
+					<span class="lbl-2xs">{C.filter.corpus}</span>
+					<div class="chips-row">
+						{#each /** @type {('A' | 'B' | 'AB')[]} */ (['A', 'B', 'AB']) as ct (ct)}
+							<button type="button" class="chip chip-corpus chip-corpus-{ct}" class:chip-active={filterCorpus === ct}
+								onclick={() => { 
+                  // @ts-ignore
+                  filterCorpus = filterCorpus === ct ? '' : ct;
+                }}>{ct}</button>
+						{/each}
+					</div>
+				</div>
 			</div>
 		</aside>
 
@@ -375,6 +390,7 @@
 												<span class="de-text">{entry.de ?? '—'}{#if entry.uncertain}<span class="badge-uncertain" title={C.uncertainTitle}>?</span>{/if}</span>
 											{#if entry.register}<span class="de-ctx de-ctx-register">{entry.register}</span>{/if}
 											{#if entry.textFunc}<span class="de-ctx de-ctx-func">{entry.textFunc}</span>{/if}
+											{#if entry.corpusNote}<span class="de-ctx de-ctx-corpus de-ctx-corpus-{entry.corpusNote === 'A-dominant' ? 'a' : 'b'}">{entry.corpusNote}</span>{/if}
 											{#if entry.note}<span class="de-note">{entry.note}</span>{/if}
 												{#if entry.relatedTo}
 													<span class="de-related">→ {entry.relatedTo.type}: <span class="eva">{entry.relatedTo.eva}</span></span>
@@ -386,10 +402,11 @@
 										</div>
 
 										<div class="lex-right">
-											{#if !isDerived && (entry.layer || entry.isAnchor)}
+											{#if !isDerived && (entry.layer || entry.isAnchor || entry.corpusType)}
 												<div class="meta-badges">
 													{#if entry.layer}<span class="meta-badge meta-layer">{entry.layer}</span>{/if}
 													{#if entry.isAnchor}<span class="meta-badge meta-anchor">{C.columns.isAnchor} I</span>{/if}
+													{#if entry.corpusType}<span class="meta-badge meta-corpus meta-corpus-{entry.corpusType}">{entry.corpusType}</span>{/if}
 												</div>
 											{/if}
 											<div class="meta-bottom">
@@ -846,6 +863,18 @@
     border-color: var(--border);
   }
 
+  .de-ctx-corpus-a {
+    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 8%, var(--parch));
+    border-color: color-mix(in srgb, var(--blue) 25%, transparent);
+  }
+
+  .de-ctx-corpus-b {
+    color: var(--green);
+    background: color-mix(in srgb, var(--green) 8%, var(--parch));
+    border-color: color-mix(in srgb, var(--green) 25%, transparent);
+  }
+
   .de-note {
     display: inline;
     margin-left: .3em;
@@ -938,6 +967,35 @@
     border-color: color-mix(in srgb, var(--red) 30%, transparent);
     font-weight: 600;
   }
+
+  .meta-corpus {
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .meta-corpus-A {
+    background: color-mix(in srgb, var(--blue) 10%, var(--parch-d));
+    color: var(--blue);
+    border-color: color-mix(in srgb, var(--blue) 30%, transparent);
+  }
+
+  .meta-corpus-B {
+    background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
+    color: var(--green);
+    border-color: color-mix(in srgb, var(--green) 30%, transparent);
+  }
+
+  .meta-corpus-AB {
+    background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
+    color: var(--gold);
+    border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+  }
+
+  .chip-corpus { font-family: var(--font-mono); }
+
+  .chip-corpus-A.chip-active  { background: var(--blue)  !important; border-color: var(--blue)  !important; }
+  .chip-corpus-B.chip-active  { background: var(--green) !important; border-color: var(--green) !important; }
+  .chip-corpus-AB.chip-active { background: var(--gold)  !important; border-color: var(--gold)  !important; }
 
 
   /* ── Rule links ─────────────────────────────────────── */
