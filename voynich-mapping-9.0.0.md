@@ -344,7 +344,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** אָלֶף
 - **Typ:** Stammwort (R43 Kandidat)
 - **Bedeutung:** Aleph
-- **Linguistischer Kontext:** ikonographisch
+- **Linguistischer Kontext:** ikonographisch / Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -2040,7 +2040,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** k- + k- + chol
 - **Bedeutung:** wie das Augenpigment
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -2083,7 +2083,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** כְּ[אוֹחִי]
 - **Typ:** Ableitung
 - **Morphologie:** k- + ochy
-- **Bedeutung:** wie mein Zeichen (?) ≈
+- **Bedeutung:** wie mein Zeichen ≈
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
@@ -3046,7 +3046,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** l- + shol
 - **Bedeutung:** zum Tod / zu Scheol
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -4940,20 +4940,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
 
-### Lexikoneintrag: taiir
-
-- **Wort (EVA-Transkription):** taiir
-- **Hebräische Entsprechung:** תָּאִיר
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** t- + ir
-- **Bedeutung:** es wird leuchten / heilen
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
-
 ### Lexikoneintrag: tcheey
 
 - **Wort (EVA-Transkription):** tcheey
@@ -5846,7 +5832,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** y- + t- + cham
 - **Bedeutung:** er/sie wird Wärme bringen
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -5928,20 +5914,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 - **Korpus:** A
 
-### Lexikoneintrag: yteechy
-
-- **Wort (EVA-Transkription):** yteechy
-- **Hebräische Entsprechung:** יִחְיֶה
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** y- + chy
-- **Bedeutung:** er wird gesund
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
-
 ### Lexikoneintrag: yteey
 
 - **Wort (EVA-Transkription):** yteey
@@ -5994,7 +5966,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** y- + tom
 - **Bedeutung:** er wird vollständig / komplett
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -6303,20 +6275,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
 
-### Lexikoneintrag: daly·dal
-
-- **Wort (EVA-Transkription):** daly·dal
-- **Hebräische Entsprechung:** דַּלִּידַּל
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** dal + -y · dal
-- **Bedeutung:** seine Schwäche
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
-
 ### Lexikoneintrag: doiir
 
 - **Wort (EVA-Transkription):** doiir
@@ -6377,20 +6335,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB (A-dominant)
 
-### Lexikoneintrag: dol·shol
-
-- **Wort (EVA-Transkription):** dol·shol
-- **Hebräische Entsprechung:** דָּוֶהשׁוֹל
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** dol + shol
-- **Bedeutung:** Schmerz-Scheol
-- **Linguistischer Kontext:** Warnsignal
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
-
 ### Lexikoneintrag: cholar
 
 - **Wort (EVA-Transkription):** cholar
@@ -6405,20 +6349,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 - **Korpus:** B
-
-### Lexikoneintrag: chol·chol
-
-- **Wort (EVA-Transkription):** chol·chol
-- **Hebräische Entsprechung:** כֹּלכֹּל
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** kol + kol
-- **Bedeutung:** alles-alles
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
 ### Lexikoneintrag: chololy
 
@@ -6472,7 +6402,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** or + aiin + -o
 - **Bedeutung:** Licht seines Auges
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -6996,7 +6926,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** sheol + o- + -dy
 - **Bedeutung:** von jenem Scheol
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -7130,7 +7060,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung (R43 Kandidat)
 - **Morphologie:** sho + aiin
 - **Bedeutung:** Scheol des Auges
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Hapax
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** —
@@ -7509,20 +7439,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 - **Korpus:** A
-
-### Lexikoneintrag: sam.chorly
-
-- **Wort (EVA-Transkription):** sam.chorly
-- **Hebräische Entsprechung:** שָׁםכֹּרלִי
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** sham + kor + li
-- **Bedeutung:** so heile meine Pupille
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1 von 5 Sternen (★☆☆☆☆)
 
 ### Lexikoneintrag: shodaiin
 
