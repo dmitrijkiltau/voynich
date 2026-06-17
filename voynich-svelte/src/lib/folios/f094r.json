@@ -1,0 +1,47 @@
+{
+  "folio": "f94r",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f094r_tr.txt",
+    "date": "1998-12-10",
+    "time": "07:53:31",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "tchedy.opaiis.chedaiin.dsheedy.qopchedal.keo.daiin.otal!aiin.oar-",
+        "F": "tch!dy.opainr.chedaiin.dsheedy.qopchedal.keo.daiin.otal.aiin.oar-"
+      },
+      "P.2": {
+        "H": "dor.cheody.okaiin.odor.okal.okair.oky.daiis.qotar.okar.olaiin-",
+        "F": "dor.cheody.okaiin.odar.okal.okair.oky.daiir.qotar.okar.olaiin-"
+      },
+      "P.3": {
+        "H": "todal.cholky.qokal.shdy.qoky.otody.qokol.chey.qokair.opary-",
+        "F": "todal.cholky.qokal.shdy.qoky.otody.qokol.chey.qokair.opary-"
+      },
+      "P.4": {
+        "H": "shor.olkeedy.olkchdy.cheedy.kalchdy.ched.aiin.or.chol.kar.am-",
+        "F": "shor.olkeedy.olkchdy.cheedy.kalchdy.ched!aiin.or.chol.kar.am-"
+      },
+      "P.5": {
+        "H": "daiin.chekar.olkaiin.olkeody.ykaiin.otai!n.dar.okeedy.ykaro-",
+        "F": "daiin.chekar.olkaiin.olkeody.ykaiin.otaiin.dar.okeedy.ykaro-"
+      },
+      "P.6": {
+        "H": "saiin.choky.qotchdy.otaly.chedy.dal.dy.chckhaiin.chk.qof-",
+        "F": "saiin.choky.qotchdy.otely.chedy.dal.dy.chckhaiin.chk.qof-"
+      },
+      "P.7": {
+        "H": "pchedar.or.aiin.cheor.kas.or.als-{plant}oxockhey.olkai!n.am-",
+        "F": "pchedar.or!aiin.cheor.kas.or.als-{plant}oxockh!y.olkaiin.am-"
+      },
+      "P.8": {
+        "H": "yty.qokaiin.ykal.chdy.qoky-{plant}osa!in.chy.kaedy.dam=",
+        "F": "yty.qokaiin.ykal.chdy.qoky-{plant}osaiin.chy.kaidy.dam="
+      },
+      "T.9": {
+        "H": "otar.chdy.dytchdy=",
+        "F": "otar.chdy.dytchdy="
+      }
+    }
+  }
+}

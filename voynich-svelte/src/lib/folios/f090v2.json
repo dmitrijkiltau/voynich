@@ -1,0 +1,51 @@
+{
+  "folio": "f90v2",
+  "transcriptions": {
+    "source": "https://voynich.nu/q15/f090v2_tr.txt",
+    "date": "1998-12-10",
+    "time": "07:44:13",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "cphdaithy.qocfhey.opol.raiin.ofchedol.rs-{plant}shese.shodaiin.sheos-",
+        "F": "cphdac!hy.qocfhey.opol!raiin.ofchedal.s*-{plant}shese.shodaiin.sheas-",
+        "L": "cthdacthy.qocfhey.opol!raiin.opchedol.r*-{plant}shere.shodaiin.sheor-"
+      },
+      "P.2": {
+        "H": "podchey.ctheod.ikheeos.cheey.ykeey.s.oes-{plant}qoko!or.s.oi!n.sam-",
+        "F": "podchey.cth!od.ckheeos.cheey.ykeey.s.on!-{plant}qok*!as.s!oiin.sam-",
+        "L": "podch*y.ctheod.ckheeos.cheey.ykeey.s.o*!-{plant}qokeeor.s.ai!n.sam-"
+      },
+      "P.3": {
+        "H": "saiin.sheom.sheey.keeo!s.ol.cheeor.chy-{plant}shy.tchody.okeeom-",
+        "F": "saiin.sheom.sheey.keey.s.ol.cheeor.chy-{plant}shy.tchody.okeeom-",
+        "L": "saiin.sheom.sheey.keeo!s.ol.cheeor.chy-{plant}shy.tchody.okeeom-"
+      },
+      "P.4": {
+        "H": "tchos.oteey.saiin.okeeey=",
+        "F": "tchos.oteey!saiin.okee!y=",
+        "L": "tchos.oteey.saiin.okeeey="
+      },
+      "P.5": {
+        "H": "tcheody.cpheol.qoar.cheol.chos.olols-{plant}dshcheal.sheol.qodar-",
+        "F": "tcheody.cpheal.qoar.cheal.chos.alols-{plant}dshcheal.sheol.qodar-",
+        "L": "tcheody.cpheal.qoar.cheol.chos.olols-{plant}dshcheal.sheol.qodar-"
+      },
+      "P.6": {
+        "H": "sal.sheol.shey.qokeey.qokeol.cheody.s-{plant}ykeeol.dar.chody.y-",
+        "F": "sal.sheol.shey.qokeey.qokeol.cheody.s-{plant}ykeeol.dar.chody.y-",
+        "L": "sal.sheol.shey.qokeey.qokeol.cheody.s-{plant}ykeeol.dar.chody.y-"
+      },
+      "P.7": {
+        "H": "shey.s.sheeyl.sheol.sheody.tol.sheoct{&T}y-{plant}oteey.chodar.choy-",
+        "F": "shey.s.sheeal.sheol.sheody.tol.sheocth!!!y-{plant}oteey.chodar.chom-",
+        "L": "chey!s.sheeyl.sheol.sheody.tol.sheocth!!!y-{plant}oteey.chodar.choy-"
+      },
+      "P.8": {
+        "H": "teeos.qkeody.qokchy.oteeol.dai!n=",
+        "F": "teeas.qkeody.qokchy.oteeol.daiin=",
+        "L": "teeos.qkeody.qokchy.oteeol.daiin="
+      }
+    }
+  }
+}

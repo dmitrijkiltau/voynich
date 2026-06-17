@@ -1,0 +1,41 @@
+{
+  "folio": "f90r2",
+  "transcriptions": {
+    "source": "https://voynich.nu/q15/f090r2_tr.txt",
+    "date": "1998-12-10",
+    "time": "07:37:45",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "toealchs.shokol.sheo.qoekeey-{plant}soeeol.qoteody-",
+        "F": "toealchs.shakol.sheo.qockhey-{plant}soeeol.qoteody-",
+        "L": "to*alchs.shokol.sheo.qo*keey-{plant}soeeol.qoteody-"
+      },
+      "P.2": {
+        "H": "saiin.ckheo.saiin.qockhey.s.ykeeody-{plant}s.cheey.chor.ckhs-",
+        "F": "saiin.ckheo.saiin.qockhey.s.ykeeody-{plant}s!cheey.chor.ckhs-",
+        "L": "saiin.ckheo.saiin.qockhey.s.ykeeody-{plant}s.cheey.chor.ckhs-"
+      },
+      "P.3": {
+        "H": "dsheeor.qokeod.qokeo.chol.ol.okal-{plant}saiin.ctheo.s.ar-",
+        "F": "dsheeos.qokeod.qokeo.chol.ol.okal-{plant}saiin.ctheo!s.ar-",
+        "L": "dsheeor.qokeod.qokeo.chol.ol.okal-{plant}saiin.ctheo.s.ar-"
+      },
+      "P.4": {
+        "H": "al.s.ain.cheo.ro.sokeey.qokeeos-{plant}al.ar!al.oys-",
+        "F": "al.saiin.cheo.ro.sokeey.qokeear-{plant}al.ar.al.oyr-",
+        "L": "al.s.ain.cheo.ro.sokeey.qokeeos-{plant}al.ar!al.oys-"
+      },
+      "P.5": {
+        "H": "ychor.ckhor.qoeeor.okaiin.dom-{plant}ol.cheo.ro.daiin-",
+        "L": "ychor.ckhor.qoeeor.okaiin.dom-{plant}ol!cheo.so!daiin-",
+        "F": "ychor.ckhor.qoeeor.okaiin.dom-{plant}ol.cheo.ro.daiin-"
+      },
+      "P.5a": {
+        "H": "daiin.qokor.o!koiin.daiin=",
+        "L": "daiin.qokor.ookoiin.daiin=",
+        "F": "daiin.qokor.o!koiin.daiin="
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "folio": "f96r",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f096r_tr.txt",
+    "date": "1998-12-11",
+    "time": "13:20:33",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "tor.cheeor.ckheos.olsheeo!sol.cpheol.cpheor.chodar-{plant}",
+        "F": "tor.cheeor.ckheos.olsheeo.sol.cpheol.cpheor.chodar-{plant}",
+        "U": "tor.cheeor.ckheos.olsheeo!sol.cpheol.cpheor.chodar-{plant}"
+      },
+      "P.2": {
+        "H": "ytol.oteeor.sheol.oteey.qokeody.qokeeody.cthey-{plant}",
+        "F": "ytol.oteear.sheo!.oteey.qokeody.qokeeody.cthey-{plant}",
+        "U": "ytol.oteear.sheol.oteey.qokeody.qokeeody.cthey-{plant}"
+      },
+      "P.3": {
+        "H": "toaiin.ctheodal.chos.ckheody.keody.chodol.oty-{plant}",
+        "F": "tot!!p.cthepttl.chos.ckheody.keody.chodol.oty-{plant}",
+        "U": "toaiin.ctheodal.chos.ckheody.keody.chodol.oty-{plant}"
+      },
+      "P.4": {
+        "H": "or.chor.chkchol.chokchor.s.or.sheockhy.choly-{plant}",
+        "F": "or.chor.chkchol.chokchor.s.or.sheockhy.choly-{plant}",
+        "U": "or.chor.chkchol.chokchor.s.or.sheockhy.choly-{plant}"
+      },
+      "P.5": {
+        "H": "daiin.chodaiin.cthey.tol.sheor.qokeol.okol-{plant}",
+        "F": "daiin.chodaiin.cthey.tol.sheor.qokeol.okol-{plant}",
+        "U": "daiin.chodaiin.cthey.tol.sheor.qokeol.okol-{plant}"
+      },
+      "P.6": {
+        "H": "lor.ckheey.chol.cholody.cheol.ctheor.s!or-{plant}",
+        "F": "lor.ckheey.chol.cholody.cheol.ctheor.s!or-{plant}",
+        "U": "lor.ckhchy.chol.cholody.cheol.ctheor.s.or-{plant}"
+      },
+      "P.7": {
+        "H": "o!iir.or.ckhor.chkey.ckho!cthy.or.chockhy-{plant}",
+        "F": "o*!!!.or.ckhor.chkey.ckho.cthy.or.chockhy-{plant}",
+        "U": "a!iir.or.ckhor.chkey.ckho,cthy.or.chockhy-{plant}"
+      },
+      "P.8": {
+        "H": "ykeor.secheeol.sheol.qokeeey.chol.daiin=",
+        "F": "ykeor.secheeol.sheol.qokeeey.chol.daiin=",
+        "U": "ykeor.shcheeol.sheol.qokchey.chol.daiin="
+      },
+      "P.9": {
+        "H": "todar.sheo.cthody.shokocfhy.chopcho.dory-{plant}",
+        "F": "todar.sheo.cthody.shokocfhy.chopcho.dory-{plant}",
+        "U": "todar.sheo.cthody.shokocfhy.chopcho.dory-{plant}"
+      },
+      "P.10": {
+        "H": "otcho.dol.sho!cthody.shockhy.otchodor.choct{&T}y-{plant}",
+        "F": "otcho!dol.sho.cthody.shockhy.otchodar.chocth!!!y-{plant}",
+        "U": "otcho,dol.sho!cthody.shockhy.otchodar.choct!!!!y-{plant}"
+      },
+      "P.11": {
+        "H": "teol.cheody.shodol.qokchod-{plant}s-{plant}!aiin-{plant}chokey-{plant}",
+        "F": "teol.cheody.shodol.qokchod-{plant}s-{plant}*aiin-{plant}chokey-{plant}",
+        "U": "teal.cheody.shodol.qokchod-{plant}s-{plant}!aiin-{plant}chokey-{plant}"
+      },
+      "P.12": {
+        "H": "dcheor-{plant}cheol-{plant}cheodai!n.ol-{plant}dy-{plant}d-{plant}chs-{plant}ar!cheody-{plant}",
+        "F": "dcheor-{plant}cheol-{plant}cheodaiin.ol-{plant}dy-{plant}d-{plant}chs-{plant}ar!cheody-{plant}",
+        "U": "dcheor-{plant}cheol-{plant}cheodai!n.ol-{plant}dy-{plant}d-{plant}chs-{plant}ar.cheody-{plant}"
+      },
+      "P.13": {
+        "H": "oteeo.dsho.qotchos={plant}",
+        "F": "ote!o.dsho.qotchos={plant}",
+        "U": "oteeo,dsho.qotchos={plant}"
+      }
+    }
+  }
+}

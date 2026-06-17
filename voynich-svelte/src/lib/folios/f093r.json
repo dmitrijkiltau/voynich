@@ -1,0 +1,235 @@
+{
+  "folio": "f93r",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f093r_tr.txt",
+    "date": "1998-12-19",
+    "time": "22:50:09",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "kodshol.oto!l!sheeos.octhodaly.opalefom.oepch!ksheey.qotodai!n.s.oar-",
+        "C": "kodshol.oto!l!sheeos.octhodaly.opalepam.oepch.ksheey.qotodai!n.s.oar-",
+        "F": "kodshol.oto!l.sheeos.octhodaly.opalefam.oepch.ksheey.qotodaiin.s.oar-",
+        "U": "kodshol.oto!l.sheeos.octhodaly.opalcfom.ocpho!ksheey.qotodai!n.s.oar-",
+        "V": "kodshol.oto.l.sheeos.octhodaly.opalefam.oepch!ksheey.qotodai!n.s.oar-"
+      },
+      "P.2": {
+        "H": "ycham.s.chol.chotom.cthodar.sheo!.s.oteo!dal.s-{plant}ofcho!shy.cthoshol-",
+        "C": "ycham.s.chol.chotoj.cthodar.sheo*.s.oteo!dal.r-{plant}opcho!shy.ckhashol-",
+        "F": "ycham.r.chol.chotom.cthodar.sh!o!.s.oteo!dal!s-{plant}ofcho.shy.cthoshol-",
+        "U": "ycham.s.chol.chotom.cthodar.sheo!.s.otea!dal.s-{plant}ofcho!shy.cthoshol-",
+        "V": "ycham.r.chol.chotom.cthodar.sheo!.s.oteo.dal.s-{plant}ofcho!shy.cthoshol-"
+      },
+      "P.3": {
+        "H": "dsho.dal.dalody.ytchchy.dam.chody.dal.ol-{plant}s!chodchy.qotchd-",
+        "C": "dsho.dal.dalody.ytchchy.dam.chody.dal.ol-{plant}s!chodchy.qoteed-",
+        "F": "dsho.dal.dalody.ytchchy.dam.chody.dal!ol-{plant}s!chodchy.qotchd-",
+        "U": "dsho.dal.dalody.ytchchy.dam.chody.dal!ol-{plant}s.chodchy.qotchd-",
+        "V": "dsho.dal.dalody.ytchchy.dam.chody.dal!ol-{plant}s.chodchy.qotchd-"
+      },
+      "P.4": {
+        "H": "sol.shotol.qokchodal.shody.chotol!s-{plant}otol.ykchdg-",
+        "C": "sol.shotol.qokchddal.shody.chotol.s%%%%%%%%%%%%%%%%%%%-",
+        "F": "sol.shotol.q!kchodal.shody.chotol!s-{plant}otol.ykchdm-",
+        "U": "sol.shotol.qokchodal.shody.chotol.s-{plant}otol.ykchdm-",
+        "V": "sol.shotol.qakchodal.shody.chotol!s-{plant}otol.ykchdm-"
+      },
+      "P.5": {
+        "H": "ol.chody.cfhol.dol.qokol.otodar-{plant}chodain-",
+        "C": "ol.chody.ckhol.dod.qokol.otodar-{plant}chodain-",
+        "F": "ol.chody.cfhol.dol.qokol.otodar-{plant}chodain-",
+        "U": "ol.chody.ckhol.dol.qokol.otodar-{plant}chodain-",
+        "V": "ol.chody.ckhol.dol.qokol.otodar-{plant}chodain-"
+      },
+      "P.6": {
+        "H": "tor.otor.s.cho.s.chol.sheoees-{plant}",
+        "C": "tar.otor.s.cho.s.chol.sheoeer-{plant}",
+        "F": "tor.otor.s!cho.s.chol.sheoa!s-{plant}",
+        "U": "tar.otar.s.sho.s.chol.sheoees-{plant}",
+        "V": "tor.otor.s.cho.s.chol.sheoees-{plant}"
+      },
+      "P.7": {
+        "H": "shor.sh!ol.ody.cheodaiin.s-{plant}",
+        "C": "shor.sh!ol.ody.cheodoi!n.s-{plant}",
+        "F": "shor.sh.ol.ody.cheodaiin.s-{plant}",
+        "U": "shor.sh!ol.ody.cheodaiin.s-{plant}",
+        "V": "shor.sh!ol.ody.cheodaiin.s-{plant}"
+      },
+      "P.8": {
+        "H": "lor.sheeody.chodaiin.s!odar-{plant}",
+        "C": "lo*!sheeody.chodaiin.!!odar-{plant}",
+        "F": "lor!sheeody.chodaiin.s!odar-{plant}",
+        "U": "lor.sheeody.chodaiin.s.odar-{plant}",
+        "V": "lor.sheeody.chodaiin.s.odar-{plant}"
+      },
+      "P.9": {
+        "H": "shodam.okcheody.ctho!.ckhol-{plant}",
+        "C": "shodaj.okcheody.ctho!!cthol-{plant}",
+        "F": "shodam.okcheody.ctho!.ckhol-{plant}",
+        "U": "shodam.okcheody.cth**.ckhol-{plant}",
+        "V": "shodam.okcheody.ctho!!ckhol-{plant}"
+      },
+      "P.10": {
+        "H": "ychor.chey.keol.cheol.ckhody-{plant}",
+        "C": "yeeos.chey.keol.eteol.cthody-{plant}",
+        "F": "ychor.chey.keol.cheol.ckhody-{plant}",
+        "U": "ychos.chey.keol.ch***.ckhody-{plant}",
+        "V": "ychor.chey.keol.cheol.ckhody-{plant}"
+      },
+      "P.11": {
+        "H": "okeol.oteol.s!odal.sheo.al.s!al-",
+        "C": "okeol.oteol.s!odam.sheo!al.s!al-",
+        "F": "okeol.oteol.s!odal.sheo!al.s!al-",
+        "U": "ckhol.oteol.s.odal.chee!ol.s.al-",
+        "V": "okeol.oteol.s.odal.sheb.al.s.al-"
+      },
+      "P.12": {
+        "H": "qokor.shey.okcheor.sheedom-{plant}",
+        "C": "qokor.shey.okcheor.sheodom-{plant}",
+        "F": "qokor.shey.okcheor.she.dam-{plant}",
+        "U": "qokor.shey.oksheor.ch**dom-{plant}",
+        "V": "qokor.shey.okcheor.sheodam-{plant}"
+      },
+      "P.13": {
+        "H": "shodaiin.qotchy.kchol.s-{plant}",
+        "C": "shodaiin.qotchy.kchol!r-{plant}",
+        "F": "shodaiin.qotchy.kchol.s-{plant}",
+        "U": "shodaiin.qotchy.kchol.s-{plant}",
+        "V": "shodaiin.qotchy.kchol.s-{plant}"
+      },
+      "P.14": {
+        "H": "ychey.ckhos.okcheod.chs-{plant}",
+        "C": "ychey.ckhor.otcheod.chr-{plant}",
+        "F": "ychey.ckhos.okcheod.chs-{plant}",
+        "U": "ychey.ckhos.otch*or.ch*-{plant}",
+        "V": "ychey.ckhos.okcheod.chs-{plant}"
+      },
+      "P.15": {
+        "H": "ochol.sho!dal.dol.cheo!dam-{plant}",
+        "C": "*chol.sho!dal.dol.cheo!dam-{plant}",
+        "F": "!chol.sho.dal.dal.cheo.dam-{plant}",
+        "U": "ochol.sho!dal.dol.cheo!dam-{plant}",
+        "V": "ochol.sho!dal.dal.cheo!dam-{plant}"
+      },
+      "P.16": {
+        "H": "choshy.qokor.chckhs-{plant}",
+        "C": "choshy.qokar.chckhr-{plant}",
+        "F": "choshy.qokor.chckhs-{plant}",
+        "U": "choshy.qokor.chckhs-{plant}",
+        "V": "choshy.qokor.chckhs-{plant}"
+      },
+      "P.17": {
+        "H": "tcheo.l.cho.l!ch.!cthody-",
+        "C": "tcheo.l.cho!l!ch!ecthody-",
+        "F": "tcheo.l!cho.*!ch.!cthody-",
+        "U": "tcheo!l.cho!l.ch!ecthody-",
+        "V": "tcheo.l.cho.l!ch!eithody-"
+      },
+      "P.18": {
+        "H": "olkees.shodaiin.shody-",
+        "C": "olkeer.shodaiin.shody-",
+        "F": "olkees.shodaiin.shody-",
+        "U": "olkees.shodaiin.shody-",
+        "V": "olkees.shodaiin.shody-"
+      },
+      "P.19": {
+        "H": "tchor.shol.s.sheoky-{plant}",
+        "C": "tchor.shol.s.sheoky-{plant}",
+        "F": "tchor.shol.s.sh!oky-{plant}",
+        "U": "tchor.shol.s.sheoky-{plant}",
+        "V": "tchor.shol.s.sheoky-{plant}"
+      },
+      "P.20": {
+        "H": "y!chockhy.cthol.os!os-{plant}",
+        "C": "y!chockhy.cthol.os!os-{plant}",
+        "F": "y!chockhy.cthol.oe!os-{plant}",
+        "U": "y!chockhy.cthol.os.os-{plant}",
+        "V": "y.chockhy.cthol.os!os-{plant}"
+      },
+      "P.21": {
+        "H": "dol.shol.daiin.shcthy-{plant}",
+        "C": "dol.shol.daiin.shcthy-{plant}",
+        "F": "dol.shol.daiin.shcthy-{plant}",
+        "U": "dol.shol.daiin.shcthy-{plant}",
+        "V": "dol.shol.daiin.shcthy-{plant}"
+      },
+      "P.22": {
+        "H": "kchor.cthy.chokal.daiin-{plant}",
+        "C": "kchor.cthy.chakal.daiin-{plant}",
+        "F": "kchor.cthy.chokal.daiin-{plant}",
+        "U": "kchor.cthy.chokal.daiin-{plant}",
+        "V": "kchor.cthy.chokal.daiin-{plant}"
+      },
+      "P.23": {
+        "H": "o!ain.okor.shody.teol!s-{plant}",
+        "C": "o!ain.okor.shody.teol!s-{plant}",
+        "F": "o!ain.okar.shody.teol!s-{plant}",
+        "U": "o!ain.okor.shody.teol.s-{plant}",
+        "V": "o.ain.okar.shody.teol!s-{plant}"
+      },
+      "P.24": {
+        "H": "y!chocthy.chotey.teey!s-{plant}",
+        "C": "y!chocthy.chotey.teey!r-{plant}",
+        "F": "y!chocthy.chotey.teey!s-{plant}",
+        "U": "y!chocthy.chotey.teey.s-{plant}",
+        "V": "y.chocthy.chotey.teey!s-{plant}"
+      },
+      "P.25": {
+        "H": "ys!aiin.chotar.shody-{plant}",
+        "C": "yo!aiin.chotar.ch**!-{plant}",
+        "F": "ys!aiin.chotar.shody-{plant}",
+        "U": "yr!aiin.chotar.shody-{plant}",
+        "V": "ys.aiin.chotar.shody-{plant}"
+      },
+      "P.26": {
+        "H": "ocheodaiin.tchos.sor-{plant}",
+        "C": "%%%%%%%%%%%%%%%%%%%%-{plant}",
+        "F": "ocheodaiin.tchor.sor-{plant}",
+        "U": "ocheodaiin.tshos.sor-{plant}",
+        "V": "ocheodaiin.tchor.sor-{plant}"
+      },
+      "P.27": {
+        "H": "qokor.cheo.los.ckheo!dy-{plant}",
+        "C": "qokor.cheo.los.ckh!o!dy-{plant}",
+        "F": "qokor.cheo.los.ckh!o!dy-{plant}",
+        "U": "qokor.cheo.los.ckheo!dy-{plant}",
+        "V": "qokor.cheo.los.ckheo.dy-{plant}"
+      },
+      "P.28": {
+        "H": "ychor.odol.cho.daiin.s-{plant}",
+        "C": "ychor.odol.cho!dai!n.s-{plant}",
+        "F": "ychor.odol.cho!daiin.s-{plant}",
+        "U": "ychor.odol.cho!daiin.s-{plant}",
+        "V": "ychor.odol.cho!daiin.s-{plant}"
+      },
+      "P.29": {
+        "H": "dai!n.ck!cho.ctho.cthos!m-{plant}",
+        "C": "dai!n.et!cho.ctho.cthoe!y-{plant}",
+        "F": "daiin.ckhcho.ctho.cthoe!m-{plant}",
+        "U": "dai!n.ck!cho.ctho.cthos.m-{plant}",
+        "V": "dai!n.ck!cho.ctho.cthoe.m-{plant}"
+      },
+      "P.30": {
+        "H": "shodaiin.qokcho.cthol-{plant}",
+        "C": "shodaiin.qokchy.cthol-{plant}",
+        "F": "shodaiin.qokcho.cthol-{plant}",
+        "U": "shodaiin.qokcho.cthol-{plant}",
+        "V": "shodaiin.qokcho.cthol-{plant}"
+      },
+      "P.31": {
+        "H": "ol.chol.cthol.olchod-{plant}",
+        "C": "ol.chal.cthol.olchod-{plant}",
+        "F": "ol.chol.cthol.olchod-{plant}",
+        "U": "ol.chol.cthol.olchod-{plant}",
+        "V": "ol.chol.cthol.olchod-{plant}"
+      },
+      "P.32": {
+        "H": "dol.chokal.schos=",
+        "C": "dol.chokal.schos=",
+        "F": "dol.chokal.schos=",
+        "U": "dol.chokal.schos=",
+        "V": "dol.chokal.schos="
+      }
+    }
+  }
+}

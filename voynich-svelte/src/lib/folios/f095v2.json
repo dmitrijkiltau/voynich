@@ -1,0 +1,46 @@
+{
+  "folio": "f95v2",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f095v2_tr.txt",
+    "date": "1998-12-19",
+    "time": "22:51:02",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "tchody.podar.shody.qofaiin.ofchdy.otedy.qotedaiin.shor.olsai!n-",
+        "F": "tchody.podar.shody.qofaiin.ofchdy.otedy.qotedaiin.shor.olsaiin-",
+        "U": "tchody.podar.shody.qofaiin.ofchdy.otedy.qotedaiin.shor.olsai!n-"
+      },
+      "P.2": {
+        "H": "sol.shedy.qotchey.olor.chdy.ty.olor.okody.chody.qotaiin.y!kaipy-",
+        "F": "sol.shedy.qotchey.alor.chdy.ty.olor.okod%%%%%%%%%%%%%%%%%%%%%%%-",
+        "U": "sol.shedy.qotchsy.olor.chdy,ty.olor.okady.chody.qotaiin.y.kaipy-"
+      },
+      "P.2a": {
+        "H": "arcsy.taiin.shekai!n.okar.or.aiin.chckhy.okal.otai!n.okal.ody-",
+        "F": "%%%%%%%%%%%%%%ekaiin.okar.or.aiin.chckhy.okal.otaiin.okal.ody-",
+        "U": "archy,taiin.chekaiin.okar.or.aiin.chckhy.okal.otai!n.okal,ody-"
+      },
+      "P.3": {
+        "H": "daiin.o!l!kai!n.qokan.shar.sheky!dy.dai!n.alkai!n-{plant}okal.aiin.s-",
+        "F": "daiin.ool.kaiin.qokan.shar.sheky.dy.daiin.alkaiin-{plant}okal!aiin!s-",
+        "U": "daiin.!ol.kaiin.qokan.shar.sheky.dy.daiin.alkai!n-{plant}okal,aiin,s-"
+      },
+      "P.4": {
+        "H": "tar.fcheey.shos.aiin.okar.olkaiin.otalai!n-{plant}okaiin.ar-",
+        "F": "tar.fcheey.shos.aiin.okar.olkaiin.otalaiin-{plant}okaiin.ar-",
+        "U": "tar.fcheey.shos.aiin.okar.olkaiin.otalai!n-{plant}okaiin.ar-"
+      },
+      "P.5": {
+        "H": "dai!n.ykaly.chals-{plant}shedai!n.olaiin.y-{plant}okai!n.ldy-",
+        "F": "daiin.ykaly.chals-{plant}shedaiin.olaiin!y-{plant}okaiin.ldy-",
+        "U": "dai!n.ykaly.chols-{plant}shedai!n.olaiin.y-{plant}okai!n.ldy-"
+      },
+      "P.6": {
+        "H": "qokeey.dar.chdy.kai!n-{plant}ytas!al.otai!n=",
+        "F": "qokeey.dar.chdy.koiin-{plant}ytas!al.otaiin=",
+        "U": "qokeey.dar.chdy!kai!n-{plant}ytar,al.otaiin="
+      }
+    }
+  }
+}
