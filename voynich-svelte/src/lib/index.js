@@ -4,7 +4,7 @@ import { FOLIO_PAGES, LACUNA } from './folio-data.js';
 import { RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
 import { COMPARISON, FOLIOS, CONCLUSION } from './language-a-data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
-import { getLexiconMeta, CONSECUTIVE_TOKENS } from './lexicon-meta.js';
+import { getLexiconMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr } from './lexicon-meta.js';
 
 // Merge folio-derived metadata into each lexicon entry.
 // Manual values in lexicon-data.js act as fallbacks/overrides:
@@ -53,6 +53,10 @@ export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, RULES, RULES_CHANGELOG, COMPARI
 /** Returns true when a stars string represents 5-star confidence (★★★★★). */
 export const isConf5 = (/** @type {string} */ stars) => stars.slice(0, 5) === '★★★★★';
 
+const _aFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'A');
+const _bFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'B');
+const _abFolios = FOLIO_IDS.filter(id => FOLIO_LANG[id] === null);
+
 const _bsI  = BACKTEST_STATS.find(s => s.label.startsWith('Typ I'));
 const _bsII = BACKTEST_STATS.find(s => s.label.startsWith('Typ II'));
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
@@ -76,6 +80,8 @@ export const STATS = {
   backtestFraction: `Typ I: ${_compact(_bsI?.num ?? '?')} (${_pct(_bsI?.pct ?? 0)}) · Typ II: ${_compact(_bsII?.num ?? '?')} (${_pct(_bsII?.pct ?? 0)})`,
   backtestTotal: String(TESTED.length),
   gibberishRate: '7,2 %',
-  foliosA: 'f1r–f32v',
-  foliosAll: 'f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v',
+  foliosA: buildFolioRangeStr(_aFolios),
+  foliosB: buildFolioRangeStr(_bFolios),
+  foliosAB: buildFolioRangeStr(_abFolios),
+  foliosAll: buildFolioRangeStr(FOLIO_IDS),
 };
