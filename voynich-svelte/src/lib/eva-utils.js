@@ -44,8 +44,9 @@ export function folioSlug(pageId) {
  *
  * Uncertainty markers (!, *, at-sign) are stripped from `word` but set `uncertain: true`.
  * Commas (used in N/X siglen as word separators) are treated like periods.
- * Non-{plant} annotations (inline editorial notes like {&K} or {&252}) act as soft word separators.
- *
+ * Non-{plant} layout annotations ({figure}, {star}, {fold}, {gap}, {pond}, {root}, {diagram}, {label …}) act as soft word separators.
+ * Exception: {.} (Grove's "detachable initials") and {&<letter>} ligature codes (e.g. {&T}, {&S}, {&K}) belong to the
+ * surrounding word and are dropped without splitting.
  * @param {string} line
  * @returns {EvaToken[]}
  */
@@ -83,6 +84,10 @@ export function parseEvaLineTokens(line) {
 					// No word before {plant} in this segment — attach to previous token.
 					tokens[tokens.length - 1].postMarkers.push('plant');
 				}
+			} else if (/^\{(?:\.|&[A-Za-z][A-Za-z']*)\}$/.test(ann)) {
+				// {.} (Grove's detachable initial) or {&T}/{&S}/{&K} ligature codes:
+				// part of the surrounding word, not a separator — drop, keep buf intact.
+				continue;
 			} else {
 				// Other annotation — soft word separator, no structural marker.
 				if (buf) flush([...post]);
