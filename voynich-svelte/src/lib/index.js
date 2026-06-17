@@ -4,7 +4,8 @@ import { FOLIO_PAGES, LACUNA } from './folio-data.js';
 import { RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
 import { COMPARISON, FOLIOS, CONCLUSION } from './language-a-data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
-import { getLexiconMeta, CONSECUTIVE_TOKENS } from './lexicon-meta.js';
+import { deriveBacktestStats } from './backtest-runner.js';
+import { getLexiconMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr } from './lexicon-meta.js';
 
 // Merge folio-derived metadata into each lexicon entry.
 // Manual values in lexicon-data.js act as fallbacks/overrides:
@@ -53,29 +54,31 @@ export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, RULES, RULES_CHANGELOG, COMPARI
 /** Returns true when a stars string represents 5-star confidence (★★★★★). */
 export const isConf5 = (/** @type {string} */ stars) => stars.slice(0, 5) === '★★★★★';
 
-const _bsI  = BACKTEST_STATS.find(s => s.label.startsWith('Typ I'));
-const _bsII = BACKTEST_STATS.find(s => s.label.startsWith('Typ II'));
+const _aFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'A');
+const _bFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'B');
+const _abFolios = FOLIO_IDS.filter(id => FOLIO_LANG[id] === null);
+
+const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
+  deriveBacktestStats(TESTED, BACKTEST_STATS);
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '9.0',
+  version: '9.1.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Register-Dimension eingeführt: Jeder Lexikoneintrag (≥★★★) trägt jetzt `corpusType` (A / B / AB) und `corpusNote` (A-dominant / B-dominant) — abgeleitet aus den Folio-JSONs über `FOLIO_LANG`.',
-    'Register-sensitive Konfidenzberechnung: B-exklusive Tokens können 5★ nicht allein durch Foliozahl erreichen; Kreuzregister-AB-Tokens erhalten bei erfülltem R43 sofort 4★.',
-    'Alle 41 Grammatikregeln mit `corpus`-Tags (A / B / AB) versehen; farbige Badges in der UI (blau = Sprache A, grün = Sprache B, gold = AB).',
-    'Backtest register-sensitiv: `deriveCheckCorpus()` leitet das Folio-Register automatisch aus den Check-Folio-Nummern ab (≤f32 → A, ≥f41 → B); Korpus-Badges in der Backtest-Tabelle; zwei check-lose Typ-I-Einträge mit explizitem `corpus`-Feld versehen.',
-    'Markdown-Export um Register-Felder erweitert: `corpusType` / `corpusNote` bei Lexikoneinträgen, `corpus` bei Grammatikregeln und Backtest-Einträgen.',
-    'Backtest-Checks weiter automatisiert und manuelle Fehler korrigiert; f8v Folio-Metadaten und Lexikoneinträge ergänzt.',
+    'Fehlende Folio JSONs hinzugefügt (Korpus jetzt vollständig, 100 % der transkribierten Folios geladen)',
+    'Texte korrigiert',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
   rules: RULES.length,
-  validatedRules: 40,
+  validatedRules: RULES.filter(r => !r.candidate).length,
   backtest: '100%',
-  backtestFraction: `Typ I: ${_compact(_bsI?.num ?? '?')} (${_pct(_bsI?.pct ?? 0)}) · Typ II: ${_compact(_bsII?.num ?? '?')} (${_pct(_bsII?.pct ?? 0)})`,
+  backtestFraction: `Typ I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Typ II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
   backtestTotal: String(TESTED.length),
   gibberishRate: '7,2 %',
-  foliosA: 'f1r–f32v',
-  foliosAll: 'f1r, f1v–f10r (Quire A komplett, Positionskarten f1v–f10r), f11r–f32v (Quires B–D komplett), f33r–f34v (Quire E Eröffnung, 5/16), f57r/v, f58r, f69r (Quire J Kosmogramm), f71r–f72r2 (Quire K Zodiak), f103r/v, f114v, f115r/v, f116r/v',
+  foliosA: buildFolioRangeStr(_aFolios),
+  foliosB: buildFolioRangeStr(_bFolios),
+  foliosAB: buildFolioRangeStr(_abFolios),
+  foliosAll: buildFolioRangeStr(FOLIO_IDS),
 };

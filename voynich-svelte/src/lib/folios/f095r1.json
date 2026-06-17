@@ -1,0 +1,55 @@
+{
+  "folio": "f95r1",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f095r1_tr.txt",
+    "date": "1998-12-19",
+    "time": "22:50:35",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "kshdor.chepchdy.ofaiin.ol.oldaiin.opshol.qokaiin.oty.odai!n-",
+        "F": "kshdor.chepeedy.ofaiin.ol.oldaiin.opshol.qokaiin.oty.odaiin-"
+      },
+      "P.2": {
+        "H": "ol.chdy.chdy.qokaiin.shdy.qokaiin.chdy.kol.chdy.qoty.oky.dan-",
+        "F": "ol.chdy.chdy.qokaiin.shdy.qokaiin.chdy.kal.chdy.qoty.oky.dan-"
+      },
+      "P.3": {
+        "H": "teodaiin.oekeey.qokees.ody.chekaiin.chekaiin.chky.chaiin-",
+        "F": "teodaiin.oekeey.qokees.ody.chekaiin.chekaiin.chky.chaiin-"
+      },
+      "P.4": {
+        "H": "ycheey.ky.olkain.chey.kain.cholky.chedy.qokaiin.chy.kaiin.ly-",
+        "F": "ychee%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%okaiin.chy.kaiin.ly-"
+      },
+      "P.5": {
+        "H": "ytar.chedy.todai!n.qoky.shdaly=",
+        "F": "atar.chedy.tadaiin.qoky.shdaly="
+      },
+      "P.6": {
+        "H": "tchdor.or.chekchdy.qokar.chcthy.qotchdy.lshedy.qoky.qofai!n.dy-",
+        "F": "tchdor.or.chekchdy.qokar.chcthy.qotchdy.lshedy.qoky.qofaiin.dy-"
+      },
+      "P.7": {
+        "H": "ykchedy.sheky.chekar.chdai!n.chdaiin.okar.chetchdy.chdy.chkam-",
+        "F": "ykchedy.sheky.chekar.chdaiin.chdaiin.okar.chetchdy.chdy.chkam-"
+      },
+      "P.8": {
+        "H": "olkor.chdaiin.chol.kaiin.qokeedy.qoky.chedy.lchedy.chedy.alod-",
+        "F": "olkor.chdaiin.chol.kaiin.qokeedy.qoky.che!y.lchedy.chedy.alod-"
+      },
+      "P.9": {
+        "H": "tchdy.tchor.chol.tar.chdy.okol.ykoldy.olkeedy.qotaiin.or-",
+        "F": "tchdy.tchor.chol.tar.chdy.okol.ykoldy.olkeedy.qotaiin.or-"
+      },
+      "P.10": {
+        "H": "daiin.chckhy.okaiin.chckhy.daiin.ykedy.epaiin.okaraiin.ls-",
+        "F": "daiin.eeckhy.okaiin.chckhy.daiin.ykedy.epaiin.okaraiin.ls-"
+      },
+      "P.11": {
+        "H": "ykaiin.or.chdy.chekai!n.ol.dar.ykar.olkeey.ldar.chckhal=",
+        "F": "ykaiin.or.chdy.chekaiin.ol.dar.ykar.olkeey.ldar.chckhal="
+      }
+    }
+  }
+}

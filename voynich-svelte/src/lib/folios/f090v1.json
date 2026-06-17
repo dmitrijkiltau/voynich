@@ -1,0 +1,66 @@
+{
+  "folio": "f90v1",
+  "transcriptions": {
+    "source": "https://voynich.nu/q15/f090v1_tr.txt",
+    "date": "1998-12-11",
+    "time": "13:17:54",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "pcheor.chodar.oleees.chepy.shol-{plant}shckhey!-{plant}otol.shey-{plant}cheor.cheokeey-",
+        "F": "pcheor.chodar.oleees.chepy.shol-{plant}shckh!y!-{plant}otor.shey-{plant}cheor.cheokeey-",
+        "L": "pcheor.chodar.oleees.chepy.chol-{plant}shckhe**-{plant}otol!shey-{plant}cheor.cheokeey-"
+      },
+      "P.2": {
+        "H": "tshor.olsheod.qodaiin.qokeeor.sy-{plant}or.aiin-{plant}ykeeol-{plant}octheody.cthchy-",
+        "F": "tshor.olsheod.qodaiin.qoke!or.sy-{plant}or!aiin-{plant}ykeeol-{plant}octh!ody.cthe!y-",
+        "L": "tshor.olsheod.qodaiin.qokeeor.sy-{plant}or.aiin-{plant}ykeeol-{plant}octheody.ctheey-"
+      },
+      "P.3": {
+        "H": "doiin.sh!ody.cfheos.qockhy.chol.ol-{plant}s.als-{plant}sol-{plant}yteey.or.cheey!tey-",
+        "F": "daiin.sh!ody.cfheos.qockhy.chol.ol-{plant}s!als-{plant}sol-{plant}yteey.or.cheey.tey-",
+        "L": "daiin.sheody.ckheos.qockhy.chol.ol-{plant}s!als-{plant}sol-{plant}yteey.or.cheey!tey-"
+      },
+      "P.4": {
+        "H": "kos.sheor.chockhor.qekeody.cheody-{plant}sy-{plant}s-{plant}olcheey.cthey.qoky-",
+        "F": "kor.sheor.chockhor.qckhody.cheody-{plant}sy-{plant}s-{plant}olcheey.cthey.qoky-",
+        "L": "kos.sheor.chockhor.q!keody.cheody-{plant}dy-{plant}s-{plant}olche!y.cthey.qoky-"
+      },
+      "P.5": {
+        "H": "dcheey.keey.keeey.cthey.yty.okeeody-{plant}sy-{plant}olcheey.she.qokeas-",
+        "F": "dcheey.keey.keeey.cthey.yty.okeeody-{plant}sy-{plant}olcheey.sh!.qokeys-",
+        "L": "dcheey.keey.keeey.cthey.yty.okeeod!-{plant}sa-{plant}olcheey.she.qokeys-"
+      },
+      "P.6": {
+        "H": "shctheo.r!or.sheol!ol.kaiin=",
+        "F": "shctheo.r!or.sheol.ol.kaiin=",
+        "L": "shctheo.r.or.sheol.ol.kaiin="
+      },
+      "P.7": {
+        "H": "ksheodal.sheody.qocheoty.shokol.qokeshs-{plant}yteody.etodaithey-",
+        "F": "ksheodal.sheody.qocheoty.shokol.qokeshs-{plant}yteody.*!odyc!hey-",
+        "L": "ksheodal.sheody.qocheoty.shokol.qokeshs-{plant}yteody.!todacthey-"
+      },
+      "P.8": {
+        "H": "daiin.okeeey.cheo.qotecheor.cthodaim.s-{plant}cheol.chol.okeam-",
+        "F": "daiin.okeeey.ch**.qotecheor.cthodaim.s-{plant}cheol.chor.okeom-",
+        "L": "daiin.okeeey.cheo.qotecheor.cthodaim.s-{plant}cheol.chol.okeam-"
+      },
+      "P.9": {
+        "H": "sheor.ol.qokeeoky.okeeol.okeeodaiin.ytol-{plant}s.or.ariin.aiin-",
+        "F": "sheor.ol.qokchoky.okeeol.okeeodaiin.atol-{plant}s!or.ar*!!.aiin-",
+        "L": "sheor.ol.qokeeoky.okeeol.okeeodaiin.ytol-{plant}s.or.ar**!.aiin-"
+      },
+      "P.10": {
+        "H": "ykeeor.cheos.qkhey.cheos.oteol.okechod-{plant}oeey.keeos.aiiin-",
+        "F": "ykeeor.cheos.qckhy.cheos.oteol.okechod-{plant}oeey.keeos.aii!n-",
+        "L": "ykeeor.cheos.qkeey.cheos.oteol.okeeeod-{plant}oeey.keeos.aiiin-"
+      },
+      "P.11": {
+        "H": "deeo!cthey.keeeol.sheol.s{&S}tsheol.daiin={plant}",
+        "F": "deeo.cthey.keeeol.sheol.sh!!!tsheol.daiin={plant}",
+        "L": "deeo!cthey.keeeol.sheol.sh!!!tsheol.daiin={plant}"
+      }
+    }
+  }
+}

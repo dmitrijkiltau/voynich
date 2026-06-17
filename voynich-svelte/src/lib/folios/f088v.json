@@ -1,0 +1,174 @@
+{
+  "folio": "f88v",
+  "transcriptions": {
+    "source": "https://voynich.nu/q15/f088v_tr.txt",
+    "date": "1998-12-19",
+    "time": "22:47:45",
+    "editor": "stolfi",
+    "paragraphs": {
+      "t.1": {
+        "H": "okolyd=",
+        "V": "okalyd=",
+        "L": "okolyd=",
+        "K": "okalyd={was <f88v.13A;K>}"
+      },
+      "t.2": {
+        "H": "cheocthy=",
+        "V": "cheocthy=",
+        "L": "cheocthy=",
+        "K": "cheocthy={was <f88v.13B;K>}"
+      },
+      "t.3": {
+        "H": "cpheor=",
+        "V": "cpheor=",
+        "L": "cpheor=",
+        "K": "cpheor={was <f88v.14A;K>}"
+      },
+      "t.4": {
+        "H": "otar.a!rody=",
+        "V": "otar.a!rody=",
+        "L": "otar.iirody=",
+        "K": "otar.a!rody={was <f88v.15A;K>}"
+      },
+      "t.5": {
+        "H": "otokol=",
+        "V": "otokol=",
+        "L": "otokol=",
+        "K": "otokol={was <f88v.16A;K>}"
+      },
+      "P1.1": {
+        "H": "teodal.lkeo.cheor.soshckhy.sor!shy-{plant}aiin.cheokal.sal!daiin-",
+        "F": "teodal.lkeo.cheor.soshckhy.sor.shy-{plant}aiin.cheokal.sal.daiin-",
+        "L": "teodal.lkeo!cheor.roshckhy.ror!shy-{plant}aiin.cheokal.sal!daiin-"
+      },
+      "P1.2": {
+        "H": "dshor.shor.qokeody.qokeo.lchey.chkeor.qokeey.daiin.qokeom-",
+        "F": "dshor.shor.qokeody.qokeo.lchey.chkeor.qokeey.daiin.qokeom-",
+        "L": "dchor.shor.qokeody.qokeo!lchey.chkeor.qokeey.daiin.qokeoj-"
+      },
+      "P1.3": {
+        "H": "qoaiin.cheoy.olcheody.qoekeol.cho.chckhy.qoeey.key.cheokam-",
+        "F": "qoaiin.cheoy.olcheody.qoekeol.cho.chckhy.qoeey.key.cheokam-",
+        "L": "qoaiin.cheoy.olcheody.qockhol.cho.chckhy.qoeey.key.cheokaj-"
+      },
+      "P1.4": {
+        "H": "choeey.keeody.s.aiin.chody.okear!cheol.archeey.rai!nal-",
+        "F": "choeey.keeody.s!aiin.chody.okear.cheol.archeey.rai!ral-",
+        "L": "choeey.keeody.s.aiin.chody.okear!cheod.archeey.raiiral-"
+      },
+      "P1.5": {
+        "H": "dar.cheorol.che!kol.daraly={plant}",
+        "F": "dar.cheorol.checkhl.daraly={plant}",
+        "L": "dar.cheorol.che!kol.daraly={plant}"
+      },
+      "m.1": {
+        "H": "otoram=",
+        "V": "otoram=",
+        "L": "otorad=",
+        "K": "otoram={was <f88v.17A;K>}"
+      },
+      "m.2": {
+        "H": "otory=",
+        "V": "otory=",
+        "L": "ot!ra=",
+        "K": "otora={was <f88v.17B;K>}"
+      },
+      "m.3": {
+        "H": "cheosdy=",
+        "V": "cheosdy=",
+        "L": "cheosdy=",
+        "K": "cheosdy={was <f88v.18A;K>}"
+      },
+      "m.4": {
+        "H": "okaiin=",
+        "V": "okaiin=",
+        "L": "okaiin=",
+        "K": "okaiin={was <f88v.19A;K>}"
+      },
+      "P2.6": {
+        "H": "kosholda.qotody.opykey.ol.daiin.qoteody.yfolaiin.oraiin-{plant}",
+        "F": "kosholdy.qotody.opykey.ol!daiin.qoteody.yfalaiin.oraiin-{plant}",
+        "L": "kosholdy.qotody.opykea.ol!daiin.qoteody.yfolaiin.oraiin-{plant}"
+      },
+      "P2.7": {
+        "H": "ysheod.sheo.sheody.qokeody.qoky.chees.cheody.qokeody.dal-",
+        "F": "ysheod.sheo.sheody.qokeody.qoky.chees.cheody.qokeody.dal-",
+        "L": "ysheod.sheo.sheody.qokeody.qoky.chees.cheody.qokeody.dal-"
+      },
+      "P2.8": {
+        "H": "qokeey.qokeoda.chor.oteody.qockhol.okol.cheedy.qokody-",
+        "F": "qokeey.qokeody.chor.oteody.qockhol.okol.cheedy.qokody-",
+        "L": "qokeey.qokeody.chor.oteody.qockhol.okol.cheedy.qotody-"
+      },
+      "P2.9": {
+        "H": "ykeeor.chockhy.otol.cheeol.cheody.qotody.soteol.chotam-",
+        "F": "ykeeor.chockhy.otol.cheeol.cheody.qotody.soteol.chotam-",
+        "L": "ykeeor.chockhy.otol.cheeol.cheody.qotody.sot!ol.chetoj-"
+      },
+      "P2.10": {
+        "H": "odoiin.sheo.ol.qokeey.olaiin.cheody.chocthe!y.oteody.dy-",
+        "F": "odaiin.sheo.ol.qokeey.olaiin.cheody.choctheey.oteody.dy-",
+        "L": "odoiin.sheo.ol.qokeey.olaiin.cheody.chocthe!y.oteody.dy-"
+      },
+      "P2.11": {
+        "H": "sqokeo.daiin.cheody.oteol.cheockhy.chody=",
+        "F": "!qokeo.daiin.cheody.oteol.cheockhy.chody=",
+        "L": "sqokeo.daiin.cheody.oteol.cheockhy.chody="
+      },
+      "P2.12": {
+        "H": "toairshy.oteeody.cpheody.ykchey.dam.cheor.chaly.korai!n-",
+        "F": "toairshy.oteeody.cpheody.ykchey.dam.cheor.chaly.koraiin-",
+        "L": "toairchy.oteeody.cpheody.ykchey.daj.cheor.chaly!korai!n-"
+      },
+      "P2.13": {
+        "H": "dairo.dai!n.ykeodai!n.dai!n.shedy.qoteo.lchdy.qokeor.ai!n-",
+        "F": "dairo.daiin.ykeodaiin.daiin.shedy.qoteo.lchdy.qokeor.aiin-",
+        "L": "dairo!dai!n.ykeodai!n.dai!n.shedy.qoteo!lchdy.qoteor!ai!n-"
+      },
+      "P2.14": {
+        "H": "tol.keeodaiin.qoky.sheol.daiin.chees.aiin.chokar.daimd-",
+        "F": "tol.keeodaiin.qoky.sheol.daiin.chees.aiin.chokar.daimd-",
+        "L": "tol!keeodaiin.qoky.cheol.daiin.chees.aiin.chokar.daimd-"
+      },
+      "P2.15": {
+        "H": "daiin.sheor.sheedy.daiin.shoikhy.qokeody.doikhy.dair-",
+        "F": "daiin.sheor.sheedy.daiin.shockhy.qokeody.dockhy.dair-",
+        "L": "daiin.sheor.sheedy.daiin.shockhy.qokeody.dockhy.dair-"
+      },
+      "P2.16": {
+        "H": "ykeey.sheor.tos.checkhy.dai!n.cheos.cheockhy.raldy-{plant}",
+        "F": "ykeey.sheor.tos.checkhy.daiin.cheos.cheockhy.saldy-{plant}",
+        "L": "ykeey.sheor.tos.checkhy.dai!n.cheos.cheockhy.raldy-{plant}"
+      },
+      "P2.17": {
+        "H": "saiin.choky.cheor.shy=",
+        "F": "saiin.choky.cheor.shy=",
+        "L": "saiin.choky.cheor.shy="
+      },
+      "b.0": {
+        "H": "daramdal=",
+        "V": "daramdal=",
+        "L": "%%%%%%%%=",
+        "K": "daramgal={was <f88v.20A;K>}"
+      },
+      "b.1": {
+        "H": "otydary=",
+        "V": "otydary=",
+        "L": "otydary=",
+        "K": "otydary={was <f88v.20B;K>}"
+      },
+      "b.2": {
+        "H": "otdordy=",
+        "V": "otdardy=",
+        "L": "otd!rdy=",
+        "K": "otdorgy={was <f88v.21A;K>}"
+      },
+      "b.3": {
+        "H": "dararda!!!=",
+        "V": "dararda!!r=",
+        "L": "darar!aiin=",
+        "K": "dararg!i!!={was <f88v.22A;K>}"
+      }
+    }
+  }
+}

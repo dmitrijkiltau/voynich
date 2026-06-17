@@ -1,10 +1,10 @@
 export const CONFIDENCE_SCALE = [
-  { stars: '★★★★★',    label: 'Gesichert',         criteria: '≥ 10 Folios Mehrheitskonsens, 0 Gegenbeispiele, R43 erfüllt' },
-  { stars: '★★★★',      label: 'Sehr stark',        criteria: 'Rückwärtstest ✓ (Typ-I Anker) oder R43 erfüllt + ≥ 5 Folios Mehrheitskonsens' },
-  { stars: '★★★',        label: 'Stark',             criteria: 'Semantisch kohärent, morphologisch konsistent, Basiswurzel ≥ 4 Konsonanten (R40 v2), R43 erfüllt' },
+  { stars: '★★★★★',    label: 'Gesichert',         criteria: '≥ 10 Folios Mehrheitskonsens, nicht ausschließlich Sprache-B-exklusiv belegt' },
+  { stars: '★★★★',      label: 'Sehr stark',        criteria: 'Typ-I-Anker (Rückwärtstest ✓) · oder Kreuzregister A+B mit erfülltem R43 · oder R43 + ≥ 5 Folios (nicht B-exklusiv) · oder ≥ 10 Folios bei B-exklusiven Wörtern (Deckel)' },
+  { stars: '★★★',        label: 'Stark',             criteria: 'R43 erfüllt (≥ 2 Folios Mehrheitskonsens) oder R40 v2 + R41 erfüllt' },
   { stars: '★★★ Kand.',  label: 'Stark-Kandidat',    criteria: 'R40 erfüllt (Basiswurzel ≥ 4 Konsonanten) + R41 (Präfixstruktur), R43 ausstehend' },
-  { stars: '★★',          label: 'Möglich',           criteria: 'Passt in Kontext, mehrere Alternativlesarten oder Basiswurzel ≤ 3 Konsonanten ohne 2 Ausnahmen (R40 v2)' },
-  { stars: '★',            label: 'Spekulativ',        criteria: 'Erste Hypothese, noch nicht getestet' },
+  { stars: '★★',          label: 'Möglich',           criteria: 'Mindestens ein Korpustreffer, aber R43/R40+R41 nicht erfüllt' },
+  { stars: '★',            label: 'Spekulativ',        criteria: 'Erste Hypothese, kein Korpustreffer' },
 ];
 
 export const ANCHOR_FOLIOS = [

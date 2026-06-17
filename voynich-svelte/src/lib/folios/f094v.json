@@ -1,0 +1,59 @@
+{
+  "folio": "f94v",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f094v_tr.txt",
+    "date": "1998-12-11",
+    "time": "13:18:56",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "tshedy.chedar.char.qokchedy.okal.dar-{plant}opchaikhy.oteeda!!n-",
+        "F": "tshedy.chedar.char.qokchedy.okal.dar-{plant}opchackhy.oteedaiin-"
+      },
+      "P.2": {
+        "H": "ol.teedy.oteey.qekeey.oteey.teedal-{plant}ykeedy.qota!r.ai!n-",
+        "F": "ol.teedy.oteey.qokeey.oteey.teedal-{plant}ykeedy.qota.r!aiin-"
+      },
+      "P.3": {
+        "H": "yshedy.chdaiin.otedy.sdal.tam.dy-{plant}eedy.qokeey.tam-",
+        "F": "yshedy.chdaiin.otedy.sdal.tam!dy-{plant}eedy.qokeey.tam-"
+      },
+      "P.4": {
+        "H": "dchdy.otar.otchy.kedy.qokchdy.ol-{plant}okchy=",
+        "F": "dshdy.otar.otchy.kedy.qokchdy.ol-{plant}okchy="
+      },
+      "P.5": {
+        "H": "tedai!n.chedy.qokshd.okchdy.qokeal-{plant}chorchor.tchor.am-",
+        "F": "tedaiin.chedy.qokshd.okchdy.qokeal-{plant}chorchor.tchor.am-"
+      },
+      "P.6": {
+        "H": "ycheeo.lkeol.otor.opchdy.qotar.aral-{plant}otor.otchy.tody.oty-",
+        "F": "ycheeo.lkeol.otar.onchdy.qotar.aral-{plant}otor.otchy.tody.oty-"
+      },
+      "P.7": {
+        "H": "toky.shey.qokaiin=",
+        "F": "toky.shey.qokaiin="
+      },
+      "P.8": {
+        "H": "pchedaiin.sheocthy.daiin.cphedy.pchd-{plant}oteey.qotchy.par.ar-",
+        "F": "pchedaiin.sheocthy.daiin.cphedy.pchd-{plant}oteey.qotchy.par!ar-"
+      },
+      "P.9": {
+        "H": "ytar.okedy.okeedy.qokshey.otaiin.y-{plant}ypchdair.ol.s.aiin.oly-",
+        "F": "ytar.okedy.okeedy.qokshey.otaiin!y-{plant}ypchdair.ol.s!aiin.oly-"
+      },
+      "P.10": {
+        "H": "ol.air.cheey.okchaiin.shy.tar.ar.aiin-{plant}otody.qodar.oteey.dar-",
+        "F": "ol!air.cheey.okchaiin.shy.tar.ar!aiin-{plant}otody.qodar.oteey.dar-"
+      },
+      "P.11": {
+        "H": "todaiin.shcthhy.qokar.chetaiin.chdy-{plant}ykol.qoky.or.eedy.oky-",
+        "F": "todaiin.shcthey.qokar.chetaiin.chdy-{plant}ykal.qoky.or.!*dy.oky-"
+      },
+      "P.12": {
+        "H": "daiin.chcthy.chdy.chckhy.okaiin=",
+        "F": "daiin.chcthy.chdy.chckhy.okaiin="
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "folio": "f90r1",
+  "transcriptions": {
+    "source": "https://voynich.nu/q15/f090r1_tr.txt",
+    "date": "1998-12-10",
+    "time": "07:37:08",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "poleeol.qokeol.qokchod.chody.cthom-{plant}",
+        "F": "poleeol.qokeol.qokchod.choly.cthom-{plant}",
+        "L": "poleeol.qokeol.qoke!od.chody.cthom-{plant}"
+      },
+      "P.2": {
+        "H": "yshol.tor.sheor.qotchor.qoky.darala-{plant}",
+        "F": "yshol.tar.sheor.qotchor.qoky.darala-{plant}",
+        "L": "yshol.tor.sheor.qotchor.qoky.darala-{plant}"
+      },
+      "P.3": {
+        "H": "dair.shkeeo.s.sary.okor.ykarshy.lkaldy-{plant}",
+        "F": "dair.shkeea.s.sary.okar.ykarshy.lkaldy-{plant}",
+        "L": "dair.shkeeo.s.rary.okar.ykarshy.lkaldy-{plant}"
+      },
+      "P.4": {
+        "H": "tol.chor.chodaiin.chocfhor.qokchor.chockhy-{plant}okchod.qofchol-{plant}",
+        "F": "tal.chor.chodaiin.chocfhor.qokchor.chockhy-{plant}okchod.qofchol-{plant}",
+        "L": "tol!chor.chodaiin.chocfhor.qokchor.chockhy-{plant}okchod.qofchol-{plant}"
+      },
+      "P.5": {
+        "H": "ytor.ckhy.lpychol.sho.ol.okachey.s.sheom.ke!ol.dchy.dasady-{plant}",
+        "F": "ytor.ckhy.lpychol.sho.ol.okachey.r.sheom.kchol.dchy.dasady-{plant}",
+        "L": "ytor.ckhy.lpychol.sho.ol.okachey.s.sheom.ke!ol.dchy.dasady-{plant}"
+      },
+      "P.6": {
+        "H": "tol.otchol.shory!dar.qokeos.okeos!chso.chol.ytod.qokeor.dolshy-{plant}",
+        "F": "tol.otchol.shory.dar.qokeos.okeos.chso.chol.ytod.qok*or.dolshy-{plant}",
+        "L": "tol.otchal.chory!dar.qokeos.okeos!chso.chol.ytod.qokeor.dolshy-{plant}"
+      },
+      "P.7": {
+        "H": "dol.chos.qocthy.qokcho.shko.qokol.oteey.chofy.ykeody.qokod-{plant}",
+        "F": "dar.chos.qocthy.qokcha.shka.qokol.oteey.chofy.ykeody.qokod-{plant}",
+        "L": "dal.chos.qocthy.qokcho.shko.qokol.oteey.chofy.ykeody.qokod-{plant}"
+      },
+      "P.8": {
+        "H": "kor.sheol.qodar.oko.ykeey.qokeey.qodar.qokeed.s.choky-{plant}",
+        "F": "kor.sheol.qodar.oko.ykeey.qokeey.qodar.qokeed.s.choky-{plant}",
+        "L": "kor.sheol.qodar.oko.ykeey.qokeey.qodar.qoka!d.s.choky-{plant}"
+      },
+      "P.9": {
+        "H": "{plant}ykodar.qoekchy.seokol.okom={plant}",
+        "F": "{plant}ykodar.qoekchy.shokol.okam={plant}",
+        "L": "{plant}ykodar.qoekchy.shokol.okam={plant}"
+      }
+    }
+  }
+}

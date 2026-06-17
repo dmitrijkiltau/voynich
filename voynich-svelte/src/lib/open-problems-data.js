@@ -40,14 +40,6 @@ export const OPEN_PROBLEMS = [
     status: 'offen',
   },
   {
-    id: 'OP7',
-    title: 'Moratorium-Drift',
-    severity: 'niedrig-mittel',
-    problem: 'Das Regelmoratorium hemmt nur die Einführung R60+, aber nicht die Akkumulation neuer Kandidaten durch Folio-Analysen. Zwischen v7.5 und v8.0 wurden mit R36, R59, R56, R35 vier Validierungen erreicht — jedoch gleichzeitig R49, R51, R55, R56, R57, R58 als neue Kandidaten eingeführt. Das Verhältnis verbesserte sich von 0,84:1 (v7.4) nur auf 1,27:1 (v8.0), nicht auf das Ziel 1,50:1.',
-    hypothesis: 'Strenger Vorbehalt: Neue Kandidaten-Regeln aus zukünftigen Folio-Analysen erhöhen den Nenner und können die Konsolidierungseffekte konterkarieren. Das Moratorium sollte bei zukünftigen Überschreitungen erneut aktiviert werden.',
-    status: 'offen',
-  },
-  {
     id: 'OP9',
     title: 'f009r Vollübersetzung P.1–P.9',
     severity: 'hoch',

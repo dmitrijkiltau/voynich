@@ -1,0 +1,51 @@
+{
+  "folio": "f93v",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f093v_tr.txt",
+    "date": "1998-12-10",
+    "time": "07:51:44",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "possheody.qoteeo.qosho!cphy.opchody.opor-{plant}opchy-{plant}otchdal.or.shodaiin-",
+        "F": "porsheody.qoteeo.qosho.cphy.opchody.opor-{plant}opchy-{plant}otchdal.or.shodaiin-"
+      },
+      "P.2": {
+        "H": "yteeody.qotody.qotchol.qocthody.ytey-{plant}oky-{plant}daiin-{plant}dar.cthog-",
+        "F": "yteeody.qotody.qotchol.qocthody.ytey-{plant}oky-{plant}daiin-{plant}dar.cthom-"
+      },
+      "P.3": {
+        "H": "dchos.chody.qockhol.oky.cheodaiin.oty-{plant}daiin-{plant}otal-{plant}dair.okol-",
+        "F": "dchos.chody.qockhol.oky.cheodaiin.oty-{plant}daiin-{plant}otal-{plant}dair.akal-"
+      },
+      "P.4": {
+        "H": "sol.shol.shdchy.qokchol.qokchody.chol-{plant}chol-{plant}ct{&T}y-{plant}ykchy.dar-",
+        "F": "sol.shol.shdchy.qokchol.qokchody.chol-{plant}chol-{plant}cth!!!y-{plant}ykchy.dar-"
+      },
+      "P.5": {
+        "H": "tshoky.cthody.qotchol.ckhol.dchog.s-{plant}olo-{plant}oteoc-{plant}chodaiindy-",
+        "F": "tshoky.cthody.qotchol.ckhol.dchom.s-{plant}olo-{plant}oteos-{plant}chodaiindy-"
+      },
+      "P.6": {
+        "H": "ytch*l.ckhol.qochoithy.ctha.chkeey.cthody.s-{plant}dar.she!qokam-",
+        "F": "ytchol.ckhol.qochocthy.ctha.chkeey.cthody!s-{plant}dar.she.qokam-"
+      },
+      "P.7": {
+        "H": "oees.ckheody.okcheey.koldy.tchodaiin.ctheos-{plant}shodai!n.qokeeam-",
+        "F": "oees.ckheody.ockheey.koldy.tchodaiin.ctheos-{plant}shodaiin.qokeeam-"
+      },
+      "P.8": {
+        "H": "dcho.chody.teol.sheol.cheeol!dair.okchey.cthey-{plant}dsheog.okeey.damo-",
+        "F": "dcho.chody.teol.sheol.cheeol.dair.okchey.cthey-{plant}dsheom.okeey.dama-"
+      },
+      "P.9": {
+        "H": "odeeeeodl.cheodar.oksho.chody.okchey.cthol.oly-{plant}ytchol.sar.dar-",
+        "F": "odeee!odl.cheodar.oksho.chody.okchey.cthol.oly-{plant}ytchol.sar.dar-"
+      },
+      "P.10": {
+        "H": "ychol.chs.ckhy.scheeol=",
+        "F": "ychol.chs.ckhy.scheeol="
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "folio": "f86v4",
+  "transcriptions": {
+    "source": "https://voynich.nu/q14/f086v4_tr.txt",
+    "date": "1998-12-10",
+    "time": "06:02:15",
+    "editor": "stolfi",
+    "paragraphs": {
+      "C.1": {
+        "H": "opor.os.sheody.pchedar.odsheo.qody.cheepch!dy.lpchedy.olkar.shdar.dchdor-{syncgap}qopcher.cher.os!eeedar.odaiin.pcheodar.chdair.or!arorch!y.shar.opchsey.otedy.chcphhy.chedy.sar.shed.odar.sheey.scheor.al.cheefar.shetchy.qoteol.otor.shar.qoteshy.doi{crease}n.ofor.arar.dl-",
+        "U": "opos.os.sheody.pch*dar.odsheo.qody.cheepchedy.*pchedy.olkar.shdar.dchdor-{syncgap}qopches,ches.or,eeedar.odaiin.pcheodar.chdair.or,arorchey.shar.opchshy.otedy.chcphey.chedy.sas,shed.odar.sheey.scheor,al.cheefar.shetchy.qoteol.otor.shar.qoteshy.da!{crease}r.ofar.aror.dl-"
+      },
+      "C.2": {
+        "H": "oeeey.o*daiin.otedaiin.otedy.oteey.chedaiin.octhedy.ch!y.shedaiin-{syncgap}chotaiin.oraiin.otodeeeo.or.yteeody.oteedar.aiin.shedaiin.chdar.shedy.qotedain.chedy.tchdy.chetdy.chedy.qotor.chedy.chckhy.daiin.otedy.s!chsdy.{crease}!tchy.sam-",
+        "U": "*eeey.o.!***n.otedaiin.otedy.oteey.chedaiin.octhhdy.chey.shedaiin-{syncgap}chotaiin.oraiin.otad***!,or.yteeody.oteedar!aiin.shedaiin.chdar.shedy.qotedain.shedy.tchdy.chetdy.chedy.qotar.chedy.chckhy.daiin!otedy.s,chedy.{crease}oteey.sam-"
+      },
+      "C.3": {
+        "H": "kche!y.dair.alody.shes.qeeor.or.odarchdy.chdy.olcheos.orain-{syncgap}or.oteed.chedees.oteedy.qoty.otedy.shedy.otedy.dar.shd.shy!y.scody.chdchdy.d!odar.aiin.or.aiin.sar.orchedy.qotchdy.deedes.ar.sheody.opcho.fchsom-",
+        "U": "tchedy.dain.arody.shes.qoeor.or.odare*dy.chdy.olcheos.osain-{syncgap}or.oteed.chedees!oteedy.qoty.otedy.shedy.otedy.dar.shd.shy,y.schdy.chda!dy.ddodar.aiin.or.aiin.sar,oschedy.qotchdy.dchdes.ar.sheody.opchy.fcheam-"
+      },
+      "C.4": {
+        "H": "pchedar.ar.oepor.oteer.o.cs.aiin.olkeor.dar.air.dery.doeedey-{syncgap}opchedy.shedaiin.dar.otedy.dain.otey.dam.otedy.daiin.chocthy.dtedair.chody.sheos.otedos.qokechy.pchdeedy.dan.ol.dol.oty.sho.pol.otoldyl=",
+        "U": "pchedar.ar.ocpor.otees.o!es,aiin.olkeor.dar.air,dshy.doeedey-{syncgap}opchedy.shedaiin.dar.otedy.dain.otey.dam.otedy.daiin.chocthy.dtodair.chody.sheos.otedor.qokechy.pchda!dy.dan.ol.dol.oty.sho.pol.opoldyl="
+      },
+      "P.1": {
+        "H": "pchsodar.oedy.qokeol.qoeol-{diagram}oqokeol.dar.ol.ol!air.am-",
+        "F": "!chsodar.oedy.qokeol.qoeol-{diagram}oqokeol.dar.ol.ol!air!am-",
+        "U": "pcheodar.oedy.qokeol.qoeol-{diagram}oqokeol.dar.ol.ol,air,am-"
+      },
+      "P.2": {
+        "H": "ycseol.tar.ol.ol!sheey.qokey.or.aiin.sheeor.sar.al.ol.sheey.qockheey-",
+        "F": "!cheol.tar.ol.ol!sheey.qokey.or.aiin.sheeor.sar.al.ol.sheey.qockheey-",
+        "U": "ycheol,tar.ol.ol,sheey.qokey.or.aiin.sheeor.sar.al.ol.sheey.qockheey-"
+      },
+      "P.3": {
+        "H": "tol.sh!s.or.aiin.ol.keeod.lcheody.okedy.qokeody.qoaiin.al!=",
+        "F": "tol.sh!s!or.aiin.ol.keeod.lcheody.okedy.qokeody.qoai!n!o**=",
+        "U": "tol.shes,or.aiin.ol.keeod.lcheody.okedy.qokeody.qoai!n,ar!="
+      },
+      "P.4": {
+        "H": "dai!n.ol.keedy.otar.olshedy.okol.aiin.okal.cheockhy.shockhhy.daiin=",
+        "F": "daiin.ol!keedy.otar.olshedy.okol.aiin.okal.cheockhy.shocthey.daiin=",
+        "U": "daiin.ol,keedy.otar.olshedy.okol,aiin.okal,cheockhy.shockhey.daiin="
+      },
+      "T.5": {
+        "H": "dar.olee!y.ol.yy=",
+        "F": "dar.olee!y.ol!yy=",
+        "V": "dar.oleeey.ol.yy={was <f85r2.T.1;V>}",
+        "U": "dar.oleeey.ol,yy="
+      }
+    }
+  }
+}

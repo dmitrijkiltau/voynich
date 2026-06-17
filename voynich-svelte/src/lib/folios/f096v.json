@@ -1,0 +1,63 @@
+{
+  "folio": "f96v",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f096v_tr.txt",
+    "date": "1998-12-10",
+    "time": "08:04:55",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "psheoas.sheeor.qoepsheody.odar.ocpheo-{plant}opar.ysar!asod-",
+        "F": "pshe!as.sheeor.qoepsheody.odar.ocpheo-{plant}opar.ysar.aso*-"
+      },
+      "P.2": {
+        "H": "ytear.yteor.olcheey.dteodoiin-{plant}saro-{plant}qoches.ycheom-",
+        "F": "ytear.yteor.olcheey.dteodaiin-{plant}saro-{plant}qoches.ycheom-"
+      },
+      "P.3": {
+        "H": "dcheoteos.cpheos.sor.chcthosy-{plant}cth-{plant}ytchey.daiin-",
+        "F": "dcheoteos.cpheos.sar.chcthosy-{plant}cth-{plant}ytch*y.daiin-"
+      },
+      "P.4": {
+        "H": "dsheos.sheey.teo.cthy.ctheodody-",
+        "F": "dsheos.sheey.teo.cthy.ctheodody-"
+      },
+      "P.5": {
+        "H": "tockhy.cthey.ckheeody.ar.chey!key-{plant}",
+        "F": "tockhy.cthey.ckheeody.ar.chey.key-{plant}"
+      },
+      "P.6": {
+        "H": "yteeody.teodar.alchey.sy-{plant}",
+        "F": "yteeody.teodar.alchey.sy-{plant}"
+      },
+      "P.7": {
+        "H": "sheodal.chor.ory.ct{&T}ol-{plant}",
+        "F": "sheodal.chor.ary.cth!!!ol-{plant}"
+      },
+      "P.8": {
+        "H": "ycheey.ckheol.daiin.s-{plant}",
+        "F": "ycheey.ckheal.daiin!s-{plant}"
+      },
+      "P.9": {
+        "H": "!eol.ckheor.cheor.aiin-{plant}",
+        "F": "oeol.ckheor.cheor.aiin-{plant}"
+      },
+      "P.10": {
+        "H": "ctheor.oral.chor.ckhey-{plant}",
+        "F": "ctheor.oral.char.ckhey-{plant}"
+      },
+      "P.11": {
+        "H": "sar.os.checkhey.socthh-{plant}",
+        "F": "sar.os.checkhey.socth!-{plant}"
+      },
+      "P.12": {
+        "H": "sosar.cheekeo.dai!n-{plant}",
+        "F": "sosar.cheekeo.daiin-{plant}"
+      },
+      "P.13": {
+        "H": "soy.sar.cheor=",
+        "F": "soy.sar.cheor="
+      }
+    }
+  }
+}

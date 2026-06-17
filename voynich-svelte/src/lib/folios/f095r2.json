@@ -1,0 +1,56 @@
+{
+  "folio": "f95r2",
+  "transcriptions": {
+    "source": "https://voynich.nu/q17/f095r2_tr.txt",
+    "date": "1998-12-10",
+    "time": "07:57:39",
+    "editor": "stolfi",
+    "paragraphs": {
+      "P.1": {
+        "H": "kshedy.or.chdy.dalfchy.qodaiin.chckhy!fchy.daraiin.dalal-",
+        "F": "kshedy.or.chdy.dalfchy.qodaiin.chckhy.fchy.daraiin.dalal-",
+        "U": "kshedy.or.chdy.dalfchy.qodaiin.chckhy.fchy.daraiin.dalal-"
+      },
+      "P.2": {
+        "H": "daiin.shody.chkai!n.chol.chckhy.otai!n.oty.oteedy.kar.okam-",
+        "F": "daiin.shody.chkaiin.chol.chckhy.otaiin.oty.oteedy.kar.okar-",
+        "U": "daiin.shody.chkai!n.chol.chckhy.otai!n.oty.oteedy.kar.okar-"
+      },
+      "P.3": {
+        "H": "todaiin.chor.chckhy.qokol.chkar.ol.otaiin.ofar.okai!n.aram-",
+        "F": "todaiin.chor.chckhy.qokol.chkar.ol.otaiin.ofar.okaiin.aram-",
+        "U": "todaiin.chor.chckhy.qokol.chkar.ol.otaiin.ofar.okaiin.aram-"
+      },
+      "P.4": {
+        "H": "daiin.shody.tor.or.okain.chckhey=",
+        "F": "daiin.shody.tor.or.okain.chckhey=",
+        "U": "daiin.shody.tor.or.okain.chckhey="
+      },
+      "P.5": {
+        "H": "tshod.qokal.ody.chcfhol.okal.chedy.dalshdy.qopchdy.kary-",
+        "F": "tshod.qokal.ody.chcfhol.okal.chedy.dalshdy.qopchdy.kary-",
+        "U": "tshod.qokal.ody.chcfhol.okal.chedy.dalshdy.qopchdy.kary-"
+      },
+      "P.6": {
+        "H": "y.olkor.ol.shol.qotar.chdy.chdy.qokar.okar.qokar.odaly-",
+        "F": "y!olkor.ol.shol.qotar.chdy.chdy.qokar.okar.qokar.odaly-",
+        "U": "y.olkor.ol.shol.qotar.chdy.chdy.qokar.okar.qokar.odaly-"
+      },
+      "P.7": {
+        "H": "dshedy.otol.qokal.dol.or.eeedy.okee!sy.okedy!ted.otam-",
+        "F": "dshedy.otal.qokal.dol.or.eeedy.okee!dy.okedy.ted.otam-",
+        "U": "dshedy.otal.qokal.dol.or.eeedy.okeeesy.okedy,ted.otam-"
+      },
+      "P.8": {
+        "H": "tedy.kaiin.y!cheol.okal.chedy.shdy.qokchdy.otar.chctham-",
+        "F": "tedy.kaiin.y!cheol.okal.chedy.shdy.qokchdy.otar.chctham-",
+        "U": "tedy!kaiin.y,cheol.okal.chedy.shdy.qokeedy.otar.chctham-"
+      },
+      "P.9": {
+        "H": "poiin.okar.qokol.shsdy.okor.chdaiin.olky=",
+        "F": "poiin.otar.qokal.shsdy.okar.chdaiin.olky=",
+        "U": "poiin.otar.qokal.shsdy.okar.chdaiin.olky="
+      }
+    }
+  }
+}
