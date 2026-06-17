@@ -37,7 +37,7 @@ export const CONTENT = {
       { label: 'Analysierte Folios', value: (/** @type {{ foliosAll: any; }} */ s) => s.foliosAll },
       { label: 'Bestätigte Wörter', value: (/** @type {{ lexicon: any; }} */ s) => `${s.lexicon} (★★★ oder höher)` },
       { label: 'Rückwärtstest', value: (/** @type {{ backtestFraction: any; }} */ s) => `${s.backtestFraction} · 0 Falsch-Positive` },
-      { label: 'Sprache A Anker', value: (/** @type {{ foliosA: any; }} */ s) => `${s.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4 vollständig)` },
+      { label: 'Sprache A Anker', value: (/** @type {{ foliosA: any; }} */ s) => `${s.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio — 100 %` },
       { label: 'Grammatikregeln', value: (/** @type {{ validatedRules: number; }} */ s, /** @type {string | any[]} */ r) => `${r.length} (${s.validatedRules} validiert + ${r.length - s.validatedRules} Kandidaten)` },
     ],
     correctionsTitle: (/** @type {string} */ v) => `Korrekturen in v${v}`,

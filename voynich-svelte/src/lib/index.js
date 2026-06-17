@@ -63,20 +63,16 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '9.0',
+  version: '9.1.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Register-Dimension eingeführt: Jeder Lexikoneintrag (≥★★★) trägt jetzt `corpusType` (A / B / AB) und `corpusNote` (A-dominant / B-dominant) — abgeleitet aus den Folio-JSONs über `FOLIO_LANG`.',
-    'Register-sensitive Konfidenzberechnung: B-exklusive Tokens können 5★ nicht allein durch Foliozahl erreichen; Kreuzregister-AB-Tokens erhalten bei erfülltem R43 sofort 4★.',
-    'Alle 41 Grammatikregeln mit `corpus`-Tags (A / B / AB) versehen; farbige Badges in der UI (blau = Sprache A, grün = Sprache B, gold = AB).',
-    'Backtest register-sensitiv: `deriveCheckCorpus()` leitet das Folio-Register automatisch aus den Check-Folio-Nummern ab (≤f32 → A, ≥f41 → B); Korpus-Badges in der Backtest-Tabelle; zwei check-lose Typ-I-Einträge mit explizitem `corpus`-Feld versehen.',
-    'Markdown-Export um Register-Felder erweitert: `corpusType` / `corpusNote` bei Lexikoneinträgen, `corpus` bei Grammatikregeln und Backtest-Einträgen.',
-    'Backtest-Checks weiter automatisiert und manuelle Fehler korrigiert; f8v Folio-Metadaten und Lexikoneinträge ergänzt.',
+    'Fehlende Folio JSONs hinzugefügt (Korpus jetzt vollständig, 100 % der transkribierten Folios geladen)',
+    'Texte korrigiert',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
   rules: RULES.length,
-  validatedRules: 40,
+  validatedRules: RULES.filter(r => !r.candidate).length,
   backtest: '100%',
   backtestFraction: `Typ I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Typ II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
   backtestTotal: String(TESTED.length),
