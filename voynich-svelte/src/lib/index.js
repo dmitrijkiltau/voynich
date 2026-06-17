@@ -4,6 +4,7 @@ import { FOLIO_PAGES, LACUNA } from './folio-data.js';
 import { RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
 import { COMPARISON, FOLIOS, CONCLUSION } from './language-a-data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
+import { deriveBacktestStats } from './backtest-runner.js';
 import { getLexiconMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr } from './lexicon-meta.js';
 
 // Merge folio-derived metadata into each lexicon entry.
@@ -57,8 +58,8 @@ const _aFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'A');
 const _bFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'B');
 const _abFolios = FOLIO_IDS.filter(id => FOLIO_LANG[id] === null);
 
-const _bsI  = BACKTEST_STATS.find(s => s.label.startsWith('Typ I'));
-const _bsII = BACKTEST_STATS.find(s => s.label.startsWith('Typ II'));
+const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
+  deriveBacktestStats(TESTED, BACKTEST_STATS);
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
@@ -77,7 +78,7 @@ export const STATS = {
   rules: RULES.length,
   validatedRules: 40,
   backtest: '100%',
-  backtestFraction: `Typ I: ${_compact(_bsI?.num ?? '?')} (${_pct(_bsI?.pct ?? 0)}) · Typ II: ${_compact(_bsII?.num ?? '?')} (${_pct(_bsII?.pct ?? 0)})`,
+  backtestFraction: `Typ I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Typ II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
   backtestTotal: String(TESTED.length),
   gibberishRate: '7,2 %',
   foliosA: buildFolioRangeStr(_aFolios),
