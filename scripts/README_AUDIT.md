@@ -292,19 +292,25 @@ CHECKS:
 - dam|f57r|lineEnd|suffix
 ```
 
-**`CHECKS:`-Format pro Zeile:** `pred|folio|require[|match]`
+**`CHECKS:`-Format pro Zeile:** `pred|folio|require[|match][|min][|para]`
 
 | Feld | Beschreibung |
 |---|---|
 | `pred` | Muss einem vorhandenen `pred` im TESTED-Array entsprechen |
 | `folio` | Folio-ID (Nullauffüllung wird automatisch erledigt) |
-| `require` | Constraint: `exists` · `lineEnd` · `lineStart` · `colophon` · `plant` |
+| `require` | Constraint: `exists` · `lineEnd` · `lineStart` · `colophon` · `plant` · `terminal` · `consecutive` · `count` · `paragraph` |
 | `match` | (optional) `exact` (Standard) · `suffix` · `prefix` · `contains` |
+| `min` | (optional, nur bei `count`) Mindestanzahl des Tokens im Folio |
+| `para` | (optional, nur bei `paragraph`) Paragraph-ID (z.B. `P.9`, `R.17`) |
 
 Constraints:
 - `lineEnd` — Token erscheint mit `-` (Zeilenkontinuierungs-Marker) direkt danach (`postMarkers` enthält `'lineEnd'`)
 - `lineStart` — Token ist an Position 0 eines Paragraphen, oder folgt direkt auf ein `lineEnd`-Token
 - `colophon` — Token erscheint mit `=` (Kolophon-Marker) direkt danach
+- `terminal` — Token ist das letzte Token eines Paragraphen
+- `consecutive` — Token folgt direkt auf sich selbst (R36/R19-Dopplungsformel)
+- `count` — Token erscheint mindestens `min`-mal im Folio (Default: 1); erfordert `min`-Feld
+- `paragraph` — Token erscheint im mit `para` benannten Paragraphen (z.B. `P.9`, `R.17`); erfordert `para`-Feld
 - `suffix`-Match — sinnvoll, wenn das vorhergesagte Morphem eingebettet in Komposita erscheint (z.B. `dam` in `yodam`, `qokedam`)
 
 Einträge, die bereits ein `checks`-Feld haben, werden mit einer Warnung übersprungen — bei diesen manuell ergänzen.
@@ -315,6 +321,7 @@ Erlaubte Werte:
 - `heb`: Hebräische Entsprechung.
 - `result`: Ergebnisstring (beginnt typischerweise mit `✓` oder `✗`).
 - `context`: Kurze Kontextbeschreibung (Folio, Position, semantischer Bezug).
+- `corpus`: `'A'` · `'B'` · `'AB'` — optionales Feld; nur bei Einträgen **ohne** `checks` manuell setzen (eingefrorene Typ-I-Anker wie `chalal`, `shol · dy · … · shol`). Bei Einträgen mit `checks` wird der Corpus automatisch aus den Folio-IDs abgeleitet und darf **nicht** manuell gesetzt werden.
 - `ACTION`: `UPDATE` — aktualisiert vorhandene Einträge (Schlüssel: `pred`). `DELETE` — entfernt vorhandene Einträge (Schlüssel: `pred`; keine weiteren Felder). Ohne `ACTION` werden nur neue Einträge eingefügt; bereits vorhandene werden übersprungen.
 
-**Hinweis:** `STATS` in `backtest-data.js` wird **nicht** automatisch aktualisiert und muss nach dem Import manuell angepasst werden.
+**Hinweis:** Die Kern-Quoten (Typ-I/Typ-II-Anteile) werden automatisch aus den vorhandenen `checks`-Feldern berechnet und müssen **nicht** manuell gepflegt werden. Ergänzende Statistikzeilen (z.B. „Bestätigt Spr. A") müssen nach dem Import weiterhin manuell aktualisiert werden.

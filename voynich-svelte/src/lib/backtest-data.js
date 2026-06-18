@@ -31,7 +31,7 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'ckhy', require: 'exists' }]) },
   { type: 'II', pred: 'taiir',              heb: 'תָּאִיר',            context: 'taiir·sheedy·lchedy·ckheedy',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'tai', require: 'lineStart', match: 'prefix' }]) },
-  { type: 'II', pred: 'sheoldam',           heb: 'שְׁאוֹל+דָּם',         result: '✓ f3r P.9 auf Blutpflanze',             context: 'botanische Kohärenz; beide ★★★★★-Anker fusioniert',
+  { type: 'II', pred: 'sheoldam',           heb: 'שְׁאוֹל+דָּם',         context: 'botanische Kohärenz; beide ★★★★★-Anker fusioniert; f3r P.9 auf Blutpflanze',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f3r', word: 'sheoldam', require: 'paragraph', para: 'P.9' }]) },
   { type: 'II', pred: 'daiidy / daiindy',   heb: 'דִּין+דִּי',          context: 'drei Folios, identische Funktion',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'daiidy', require: 'exists' }, { folio: 'f3v', word: 'daiidy', require: 'exists' }]) },
