@@ -1,5 +1,17 @@
 {
   "folio": "f22r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Papaver / kandelaberförmige Infloreszenz",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "oraiino P.9 (Kolophon-Formel: Licht seines Auges ★★★★); R15 5. Beleg (Typ B: qokchol·dar·qokchol — Wortspiegelung mit dar als Zwischentext); cthoinn P.10 (vollständige Augen-Heilung, Variante); ctheor ★★★ Kand. P.9; cphal ★★★ Kand. P.7; ctheen ★★★ Kand. P.6; schor ★★★ Kand. P.4; dsheor P.7 (d-Relativpräfix R45); Layout Typ C (P.1–P.2 Samenkapseln FRUCTUS / P.4+ Spiralinfloreszenz bilateral); pol an Kapsel-Position P.1 ★★★★★ (stärkster Einzelbeweis R60); rote Wurzel ohne Text (R60 Ebene 2)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q03/f022r_tr.txt",
     "date": "1998-12-11",

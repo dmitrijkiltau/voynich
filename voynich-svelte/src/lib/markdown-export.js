@@ -3,7 +3,8 @@ import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar-dat
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
 import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './backtest-runner.js';
 import { CLASSES } from './word-classes-data.js';
-import { COMPARISON, FOLIOS as LANG_A_FOLIOS } from './language-a-data.js';
+import { COMPARISON } from './language-a-data.js';
+import { FOLIOS as LANG_A_FOLIOS } from './language-a-meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './margin-stars-data.js';
 import { REFS } from './references-data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology-data.js';

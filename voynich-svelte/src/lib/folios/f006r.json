@@ -1,12 +1,27 @@
 {
   "folio": "f6r",
-  "registerType": "Herbal (Standard-Kräuterbild) — {plant}-System aktiv",
-  "languageClass": "Sprache A (Currier)",
+  "registerType": "herbal",
+  "languageClass": "A",
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006086/full/full/0/default.jpg",
+  "analysis": {
+    "contentLabel": "Schlafmohn",
+    "botanicalId": "Papaver somniferum",
+    "alternatives": [],
+    "petersenRef": "Plant 10. Morphologie (runde Kapseln mit rotem Rand + gefiederte Blätter + Zwiebelwurzel) → Papaver somniferum (Schlafmohn/Opium-Mohn). Konf. ★★★★",
+    "pharmacology": "Schlafmohn in mittelalterlicher Medizin als Schmerz- und Schlafmittel bekannt; konsistent mit medizinisch-pharmakologischem Register.",
+    "signals": "alle drei shol-Formen; kaiim=",
+    "confidenceStars": "★★★★"
+  },
   "iconographic": {
-    "rules": ["R11", "R16", "R38", "R60"],
     "illustrationType": "Eine zentrierte Pflanze, die rechte und untere Seitenhälfte füllend; blassgrüner Lichthof hinter den Blättern; Textblock oben-links.",
+    "hasPlantMarker": true,
+    "rules": [
+      "R11",
+      "R16",
+      "R38",
+      "R60"
+    ],
     "plantMorphology": {
       "radix": "Kleiner zwiebelförmiger Wurzelballen, cremefarbig/beige mit gewundenen Faserwurzeln; textfrei → R60-Farbcode aktiv.",
       "caulis": "Langer, aufrechter, schlanker Stängel; grün.",
@@ -14,11 +29,11 @@
       "flosFructus": "Drei runde bis ovale Samenkapseln am Stängelkopf mit markant rotem Rand/Öffnung; keine freigelegten Petalen sichtbar.",
       "coloring": "Grün und Rot (Reeds). Beige/Tan RADIX → R60-Farbcode: helle Wurzel textfrei."
     },
-    "botanicalIdentification": [
-      "Petersen: Plant 10. Morphologie (runde Kapseln mit rotem Rand + gefiederte Blätter + Zwiebelwurzel) → *Papaver somniferum* (Schlafmohn/Opium-Mohn). Konf. ★★★★.",
-      "Pharmakologischer Kontext: Schlafmohn in mittelalterlicher Medizin als Schmerz- und Schlafmittel bekannt; konsistent mit medizinisch-pharmakologischem Register."
-    ],
-    "layoutStructure": "14 Absätze (P.1–P.14), ein Textblock (oben-links). R16 Typ 1 (Mittenunterbrechung) in P.1–P.6; R16 Typ 2 (Terminal-{plant}) in P.7–P.14. Doppel-{plant} in P.4, P.5, P.6 (Stängel kreuzt Zeile zweimal). Abschlussformel P.14: kaiim= (R11 bestätigt). R38: {plant} nicht am Absatzbeginn — konform zu Quire A. RADIX stumm (R60)."
+    "layoutStructure": "14 Absätze (P.1–P.14), ein Textblock (oben-links). R16 Typ 1 (Mittenunterbrechung) in P.1–P.6; R16 Typ 2 (Terminal-{plant}) in P.7–P.14. Doppel-{plant} in P.4, P.5, P.6 (Stängel kreuzt Zeile zweimal). Abschlussformel P.14: kaiim= (R11 bestätigt). R38: {plant} nicht am Absatzbeginn — konform zu Quire A. RADIX stumm (R60).",
+    "r60": {
+      "applicable": false,
+      "note": "R60 im Regelwerk — Status ausstehend."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f006r_tr.txt",

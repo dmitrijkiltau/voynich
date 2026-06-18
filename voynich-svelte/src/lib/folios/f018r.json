@@ -1,5 +1,17 @@
 {
   "folio": "f18r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Berg-Flockenblume (Centaurea montana)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "13 P. + Siman T.14; 2 =-Kolophone P.4+P.13; chor/qokchor 5× (Leitterm); dar·dar R36-Erstbeleg P.6; doldaiin Corpus-Erstbeleg P.7; doppelter {plant}-Marker P.8; Schlusskolophon or·shaiin·cthor·okal·dar= (stark positiv ★★★★★)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q03/f018r_tr.txt",
     "date": "1998-12-06",

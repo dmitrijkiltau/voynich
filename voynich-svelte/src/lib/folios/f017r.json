@@ -1,5 +1,17 @@
 {
   "folio": "f17r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Skabiosen-Flockenblume (Centaurea scabiosa)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "3 =-Kolophone P.3+P.6+P.12 (Corpus-Rekord für ein Folio); chor 3×; 7 qo-Formen in Spr. A (R33); Marginalinschrift (nicht Voynichesisch, vermutl. Latein)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q03/f017r_tr.txt",
     "date": "1998-12-23",

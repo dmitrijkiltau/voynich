@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.1.0 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.2.0 · Juni 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -28,21 +28,20 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.1.0:**
+**Korrekturen in v9.2.0:**
 
-- Fehlende Folio JSONs hinzugefügt (Korpus jetzt vollständig, 100 % der transkribierten Folios geladen)
-- Texte korrigiert
+- Folio-JSON-Schema refaktoriert: <code>registerType</code> und <code>languageClass</code> als normierte Kurzwerte, <code>languageA</code> durch strukturiertes <code>analysis</code>-Objekt ersetzt, <code>iconographic.r60</code> als Objekt mit <code>applicable</code>/<code>note</code>, <code>hasPlantMarker</code> hinzugefügt
 
-### Kernbefunde — Version 9.1.0
+### Kernbefunde — Version 9.2.0
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 341 (★★★ oder höher) |
+| Bestätigte Wörter | 355 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 31 / 32 (97%) · 0 Falsch-Positive |
-| Sprache A Anker | f1r–f11v, f13r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
+| Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 57 (46 validiert + 11 Kandidaten) |
 
 
@@ -301,7 +300,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (341 Einträge)
+## IV. Bestätigtes Lexikon (355 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -586,6 +585,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: choly
+
+- **Wort (EVA-Transkription):** choly
+- **Hebräische Entsprechung:** כְּלִי
+- **Typ:** Stammwort
+- **Bedeutung:** Gefäß / Werkzeug
+- **Linguistischer Kontext:** pharmakologisch / eigenständiger Stamm, lautlich ähnlich chol/kol, aber semantisch unabhängig
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f28v P2.9 (H/C/U 3/4), f29r P.3 (H/C/F/U 4/4), f35r, f35v, f42v, f56r, f58v, f69v, f70r1, f71r, f76r, f96r, f99r, f101v2
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: chom
 
 - **Wort (EVA-Transkription):** chom
@@ -667,6 +680,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
 - **Zugehörige Regeln:** R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: d
+
+- **Wort (EVA-Transkription):** d
+- **Hebräische Entsprechung:** דְּ
+- **Typ:** Stammwort
+- **Bedeutung:** von / dessen (Kurzform)
+- **Linguistischer Kontext:** Kurzform: dy
+- **Sprachschicht:** Jüdisch-Aramäisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.8 (H/C 2/3), f13r, f13v, f17v, f20v, f32v, f35v, f38v, f42v, f44r, f45v, f49v, f50v, f53v, f56v, f57v, f66r, f68r3, f69r, f69v, f70r2, f72r2, f76r, f78v, f85v2, f96r, fRos
+- **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
 
@@ -836,7 +863,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f31v P.10 (H/C/F 3/3), f39r P.13 (H/C/F/U 4/4), f39v, f40r, f43r, f45r, f46r, f48r, f50r, f50v, f55v, f58r, f58v, f73r, f75r, f78r, f79v, f81v, f85r1, f86v5, f86v6, f94r, f95r2, f104r, f105r, f105v, f106v, f107r, f108v, f111r, f112v, f113r, f113v, f114r
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kol
 
@@ -951,6 +978,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
+### Lexikoneintrag: ot
+
+- **Wort (EVA-Transkription):** ot
+- **Hebräische Entsprechung:** אוֹת
+- **Typ:** Stammwort
+- **Bedeutung:** Zeichen (Basisform)
+- **Linguistischer Kontext:** Schwesterform: oty
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.5 (H/C 2/3, Erstbeleg), f43v P.7 (H/C/U 3/4), f67r1 (R.1, R.2), f69r, f69v, f76r, f80v, f85v2, f105r, f113v, fRos
+- **Zugehörige Regeln:** R2, R40, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: otan
 
 - **Wort (EVA-Transkription):** otan
@@ -1004,8 +1045,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f26r P.7 (H/F 2/3, Erstbeleg), f42r P2.7 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: pol
 
@@ -1062,6 +1103,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: s
+
+- **Wort (EVA-Transkription):** s
+- **Hebräische Entsprechung:** שֶׁ(?)
+- **Typ:** Stammwort
+- **Bedeutung:** Relativ-/Genitivpartikel (?)
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2, P.8), f3r (P.5, P.16, P.20), f3v, f4r, f4v, f5r, f6r, f6v, f9r, f11r, f13r, f14r, f15r, f15v, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f29v, f31r, f32v, f33r, f34v, f35r, f35v, f36r, f36v, f37v, f38v, f41v, f42r, f45v, f46r, f49v, f51r, f51v, f52r, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68r3, f68v1, f68v2, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f75v, f76r, f76v, f77r, f78r, f80r, f84v, f85v2, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f95v2, f96r, f99r, f99v, f100r, f101r1, f101v2, f102v2, f104r, f104v, f105v, f112r, f113r, f114r, fRos
+- **Zugehörige Regeln:** R19, R40, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB
 
 ### Lexikoneintrag: sair
 
@@ -1271,7 +1326,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f2r (P.2, P.7), f3r P.15 (H/C/F 3/3), f4r, f4v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f11r, f13v, f14r, f15r, f16r, f17r, f18r, f23v, f28r, f28v, f29r, f29v, f30r, f30v, f32v, f34v, f35r, f36r, f37r, f39v, f42r, f44v, f45r, f45v, f46r, f49r, f50v, f52r, f52v, f56v, f66r, f77r, f81r, f84v, f85r1, f86v3, f86v5, f86v6, f88v, f93r, f94r, f95v2, f99r, f100r, f101r1, f104v, f106r, f108r, f113r, f115v
 - **Zugehörige Regeln:** R2, R15, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
-- **Korpus:** AB
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shty
 
@@ -1342,6 +1397,34 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** B (B-dominant)
+
+### Lexikoneintrag: tchol
+
+- **Wort (EVA-Transkription):** tchol
+- **Hebräische Entsprechung:** תְּ+כֹּל
+- **Typ:** Stammwort
+- **Bedeutung:** sie heilt alles / Universalheilung
+- **Linguistischer Kontext:** medizinisch / hier wegen Basisform chol als Stamm-Kompositum geführt / Parallelform: tchor
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f11r P.5 (H/C/F 3/3), f17v P.5 (H/C/F 3/3), f21r, f21v, f27r, f47r, f49v, f56r, f86v3, f113r
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: toiin
+
+- **Wort (EVA-Transkription):** toiin
+- **Hebräische Entsprechung:** תְּ+עַיִן
+- **Typ:** Stammwort
+- **Bedeutung:** sie heilt das Auge
+- **Linguistischer Kontext:** medizinisch / Parallelform: tchor
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.3 (H/C/F 3/3, Erstbeleg), f102v1 P1.7 (H/F/U 3/3)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: tolol
 
@@ -1472,6 +1555,36 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f5v P.5 (H/C/F/U 4/4, Erstbeleg), f22r P.8 (H/C/F 3/3), f24r P.10 (H/C/F 3/3), f25r, f37v, f56v, f86v4, f107r, f113r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: chyky
+
+- **Wort (EVA-Transkription):** chyky
+- **Hebräische Entsprechung:** חַי+כִּי(?)
+- **Typ:** Ableitung
+- **Morphologie:** chy + ky
+- **Bedeutung:** lebendig, weil (?) ≈
+- **Linguistischer Kontext:** Morphologie unsicher, evtl. Suffix -ky parallel zu oky
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f9r P.7 (H/C/F 3/3), f11v P.4 (H/C/F/U 4/4), f47v, f69r
+- **Zugehörige Regeln:** R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: cphy
+
+- **Wort (EVA-Transkription):** cphy
+- **Hebräische Entsprechung:** חְ+פְּ+חַי
+- **Typ:** Ableitung
+- **Morphologie:** ch- + p- + chy
+- **Bedeutung:** wie der Atem des Lebens ≈
+- **Linguistischer Kontext:** medizinisch / 19 Folios; Erstbeleg f1r; parallel zu opchy/qopchy; c-Schreibung statt ch- ungeklärt / Parallelform: opchy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.3 (H/C/F 3/3), f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f114r
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: daid
@@ -1846,8 +1959,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f26r P.5 (H/C/F 3/3, Erstbeleg), f84r P.2 (H/C/V 3/4), f94v P.3 (H/F 2/2)
 - **Zugehörige Regeln:** R19, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: eeor
 
@@ -2886,6 +2999,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: koraiin
+
+- **Wort (EVA-Transkription):** koraiin
+- **Hebräische Entsprechung:** כְּ+אוֹר+עַיִן
+- **Typ:** Ableitung
+- **Morphologie:** k- + oraiin
+- **Bedeutung:** wie Licht des Auges
+- **Linguistischer Kontext:** Parallelform: koaiin
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f4r P.9 (H/C/F 3/3, Erstbeleg), f9r P.8 (H/C/F 3/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** A (A-dominant)
+
 ### Lexikoneintrag: koshet
 
 - **Wort (EVA-Transkription):** koshet
@@ -3349,6 +3477,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
+### Lexikoneintrag: okaiir
+
+- **Wort (EVA-Transkription):** okaiir
+- **Hebräische Entsprechung:** עַ+כְּ+אִיר
+- **Typ:** Ableitung
+- **Morphologie:** o- + k- + air
+- **Bedeutung:** auf den Leuchtenden hin
+- **Linguistischer Kontext:** Parallelform: daiir
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P3.19 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f23r P.4 (H/C/F 3/3), f58v, f105r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: okal
 
 - **Wort (EVA-Transkription):** okal
@@ -3438,6 +3581,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** B (B-dominant)
+
+### Lexikoneintrag: okchody
+
+- **Wort (EVA-Transkription):** okchody
+- **Hebräische Entsprechung:** עַ+כֹּ+דִּי
+- **Typ:** Ableitung
+- **Morphologie:** o- + k- + chody
+- **Bedeutung:** auf das, was von ihm ist
+- **Linguistischer Kontext:** Parallelform: okchor
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.2 (H/C/F 3/3, Erstbeleg), f44r P.11 (H/C/F 3/3), f70r1 (C.2, C.3), f102v1
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okchor
 
@@ -3709,6 +3867,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: orchey
+
+- **Wort (EVA-Transkription):** orchey
+- **Hebräische Entsprechung:** אוֹר+חֵי
+- **Typ:** Ableitung
+- **Morphologie:** or + chey
+- **Bedeutung:** Licht des Lebens
+- **Linguistischer Kontext:** Parallelform: otorchy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f72v3 S1.3 (V/U 2/3), f80r P.27 (H/C/F/V 4/4), f86v6
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: oscheor
 
 - **Wort (EVA-Transkription):** oscheor
@@ -3723,6 +3896,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 - **Korpus:** A
+
+### Lexikoneintrag: otar
+
+- **Wort (EVA-Transkription):** otar
+- **Hebräische Entsprechung:** אוֹת+אוֹר
+- **Typ:** Ableitung
+- **Morphologie:** ot + ar
+- **Bedeutung:** Zeichen des Lichts
+- **Linguistischer Kontext:** Parallelform: otorchy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f89v1, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Zugehörige Regeln:** R2, R19, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: otoaiin
 
@@ -4602,7 +4790,22 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f26r P.8 (H/C/F 3/3, Erstbeleg), f113v P.13 (H/F/G 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
+
+### Lexikoneintrag: qotol
+
+- **Wort (EVA-Transkription):** qotol
+- **Hebräische Entsprechung:** וְ+תְּ+עַל
+- **Typ:** Ableitung
+- **Morphologie:** qo- + t- + ol
+- **Bedeutung:** und sie wirkt darüber/dabei ≈
+- **Linguistischer Kontext:** Parallelform: qoty
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f4v P.11 (H/C/F/U 4/4, Erstbeleg), f9r P.7 (H/C/F 3/3), f19v (P.3, P.4, P.10), f20r, f21r, f21v, f28v, f31v, f32r, f34r, f36r, f37v, f45v, f47v, f48r, f51v, f66r, f77r, f77v, f79v, f80r, f80v, f82v, f84r, f86v6, f89r1, f99r, f104v, f105v, f107v, f113v, f114r, f115v
+- **Zugehörige Regeln:** R2, R19, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qotor
@@ -5548,8 +5751,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f26r P.9 (H/C/F 3/3, Erstbeleg), f68r2 P.2 (H/F/R/U 4/4), f75v P3.26 (H/C/F/U/V 5/5)
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: ykeedy
 
@@ -6462,8 +6665,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f26v P.8 (H/C/F/U 4/4, Erstbeleg), f40r P.11 (H/C/F 3/3), f58v P1.10 (H/U 2/2), f72r3, f75v, f79r, f79v, f80r, f82r, f89v1, f101r1, f101v2, f112r, f116r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: otaiin
 
@@ -6568,7 +6771,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f19v P.10 (H/C/F/U 4/4), f22v P.3 (H/C/F/U 4/4), f24r, f33r, f33v, f34v, f43r, f43v, f48v, f51r, f52v, f55v, f58v, f66r, f71v, f72r1, f72r2, f75r, f85r1, f86v3, f86v5, f88r, f95r2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108r, f108v, f111r, f112v, f113r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otchal
 
@@ -6898,7 +7101,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f26v P.2 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
-- **Korpus:** A
+- **Korpus:** B
 
 ### Lexikoneintrag: sary
 
@@ -7730,7 +7933,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **46 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten**. **Regelmoratorium beendet (v9.1.0)** — Verhältnis 46:11 = 4,18:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+57 Regeln gesamt: **46 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten**. **Regelmoratorium beendet (v9.2.0)** — Verhältnis 46:11 = 4,18:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -7854,7 +8057,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R14
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose**Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓_Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_**Farbcode (dreistufig ★★★★★):**Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege)Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege)Ebene 3: Grün = prescribiert (Text vorhanden)_Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
-- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermale Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
+- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — Beleg 15 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
@@ -7872,7 +8075,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R16
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil**Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen PflanzenteilAbgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
-- **Empirische Evidenz:** f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix).
+- **Empirische Evidenz:** f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig).
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
 
@@ -8232,7 +8435,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R60
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:****A** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit)**B** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe)**C** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS)**D** (Interweaved: jede Textzeile neben anderem Pflanzenteil)_Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_**Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig)**Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal**Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege)**Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — Beleg 15 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
+- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — Beleg 15 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
 
@@ -8393,8 +8596,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** sheoldam
 - **Hebräisch:** שְׁאוֹל+דָּם
-- **Befund:** ✓ f3r P.9 auf Blutpflanze
-- **Kontext:** botanische Kohärenz; beide ★★★★★-Anker fusioniert
+- **Befund:** ✓ 1× Paragr. P.9 in f3r
+- **Kontext:** botanische Kohärenz; beide ★★★★★-Anker fusioniert; f3r P.9 auf Blutpflanze
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** A
 
@@ -8817,7 +9020,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Beispielwörter:** kaiim=, dom=, daiin=, chckhan=, ocho·daiin=
 - **Syntaktische Funktion:** Abschlussformeln: rechtlich / diagnostisch / Titel
 
-## X. Sprache A — Quires A–D (f1r–f11v, f13r–f32v)
+## X. Sprache A — Quires A–D (f1r–f11v, f13r–f25v, f27r–f32v)
 
 ### Sprachvergleich — Kernvokabular
 
@@ -8896,9 +9099,9 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Signale und Befunde:** dam 4×, damo 2×, sheoldam — höchste Blutdichte
 - **Konfidenz-Bewertung:** ★★★★★
 
-### Sprache-A-Folio: f4r/v
+### Sprache-A-Folio: f4r
 
-- **Folio:** f4r/v
+- **Folio:** f4r
 - **Pflanze / Inhalt:** Geranium-Typ
 - **Signale und Befunde:** shol·chaiin (abwägend)
 - **Konfidenz-Bewertung:** ★★★★
@@ -9011,7 +9214,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f14r
 
 - **Folio:** f14r
-- **Pflanze / Inhalt:** Schlafmohn (Papaver somniferum) ★★★★ · Alt.: Schlangenwurz-Typ (Bistorta officinalis) ★★★
+- **Pflanze / Inhalt:** Schlafmohn (Papaver somniferum)
 - **Signale und Befunde:** dain + chor dominant; chckhy= (3. Korpus-Beleg); Doppelkolophon P.7 + P.13; ykaiin (5. y+k-Verb); Layout Typ C (P.1–P.7 Blüte/Kapsel FLOS / P.8–P.9 Blätter bilateral FOLIUM); rote Wurzel ohne Text (R60 Ebene 2, Erstbeleg)
 - **Konfidenz-Bewertung:** ★★★
 
@@ -9039,8 +9242,8 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f16r
 
 - **Folio:** f16r
-- **Pflanze / Inhalt:** Cannabis sativa (Hanf) ★★★★ · Alt.: Wunderbaum (Ricinus communis) ★★★
-- **Signale und Befunde:** tchor P2.5 (fem. Pupillen-Verb, 1. Beleg); saiin·ytaiin= (Intra-Paragraph-Kolophon); qokchor·dl·dy·shey= (Schlusskolophon); Layout Typ C (P.1.1–2 Blüten FLOS / P.1.3–P.2 Blätter FOLIUM); opchy+saiin+chor FLOS-Position (Atemweg+Augenarzt+Pupille); beige Wurzel ohne Text (R60 Ebene 1); Stolfi: „interrupted by the plant's flower“ ★★★★★
+- **Pflanze / Inhalt:** Cannabis sativa (Hanf)
+- **Signale und Befunde:** tchor P2.5 (fem. Pupillen-Verb, 1. Beleg); saiin·ytaiin= (Intra-Paragraph-Kolophon); qokchor·dl·dy·shey= (Schlusskolophon); Layout Typ C (P.1.1–2 Blüten FLOS / P.1.3–P.2 Blätter FOLIUM); opchy+saiin+chor FLOS-Position (Atemweg+Augenarzt+Pupille); beige Wurzel ohne Text (R60 Ebene 1); Stolfi: "interrupted by the plant's flower" ★★★★★
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f16v
@@ -9081,7 +9284,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f19r
 
 - **Folio:** f19r
-- **Pflanze / Inhalt:** Kornblume (Centaurea cyanus) ★★★★ · Alt.: Stephanskraut (Delphinium staphisagria) ★★★
+- **Pflanze / Inhalt:** Kornblume (Centaurea cyanus)
 - **Signale und Befunde:** 13 P. + Schlusskolophon P.13; pchor-Eröffnung (Pupillen-Direktional, Primärindikation); chor/ykchor 6×; ckhy-Kompositionen 8× (stärkste Blässe-Dichte in Quire C); ~9 qo-Formen (~11 %); daiin.cthor.chol.ykchor.chordy (P.10, f15v-Parallele); Layout Typ A (Gesamttext auf Blüten-Höhe — 0 Texte bei Blättern/Wurzel); saiin+chor = Blüten-Pharmakologie Kornblume (Augenwasser, Konjunktivitis ★★★★★)
 - **Konfidenz-Bewertung:** ★★★★
 
@@ -9123,7 +9326,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f22r
 
 - **Folio:** f22r
-- **Pflanze / Inhalt:** Papaver / kandelaberförmige Infloreszenz · Alt.: Spitzwegerich (Plantago lanceolata) ★★★
+- **Pflanze / Inhalt:** Papaver / kandelaberförmige Infloreszenz
 - **Signale und Befunde:** oraiino P.9 (Kolophon-Formel: Licht seines Auges ★★★★); R15 5. Beleg (Typ B: qokchol·dar·qokchol — Wortspiegelung mit dar als Zwischentext); cthoinn P.10 (vollständige Augen-Heilung, Variante); ctheor ★★★ Kand. P.9; cphal ★★★ Kand. P.7; ctheen ★★★ Kand. P.6; schor ★★★ Kand. P.4; dsheor P.7 (d-Relativpräfix R45); Layout Typ C (P.1–P.2 Samenkapseln FRUCTUS / P.4+ Spiralinfloreszenz bilateral); pol an Kapsel-Position P.1 ★★★★★ (stärkster Einzelbeweis R60); rote Wurzel ohne Text (R60 Ebene 2)
 - **Konfidenz-Bewertung:** ★★★★
 
@@ -9158,8 +9361,8 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f24v
 
 - **Folio:** f24v
-- **Pflanze / Inhalt:** Physalis-Typ / Scabiosa ★★★ · Alt.: Küchenschelle (Pulsatilla vulgaris) ★★
-- **Signale und Befunde:** Quire-Zeichen „39“ = III = Quire C (letztes Folio Quire C); ot-Kompositum-Dreikette P.2 (otol+otaiir+otchos — R50-Beobachtung); olom ★★★★ P.7 (Ewigkeit/Welt); otaiir ★★★★ P.2 (Zeichen des Augenlichts); cheekdam ★★★★ P.14 (wie das Zeichen des Blutes); oro= P.5 (or-Palindrom-Reduplikation, R55 ★★★ Kand.); odaiim= P.16 (Abschluss-Kolophon-Marker, R57 ★★ Kand.); sho.sho P.14 (R56 ★★ Kand.); Quire C vollständig (16/16 = 100 %); Layout Typ C unilateral-links (oberer Block Blüten+Knollen FLOS / unterer Block Knollen+Blätter); grüne Knollen mit Text; orange Wurzel ohne Text (R60 Ebene 1)
+- **Pflanze / Inhalt:** Physalis-Typ / Scabiosa
+- **Signale und Befunde:** Quire-Zeichen "39" = III = Quire C (letztes Folio Quire C); ot-Kompositum-Dreikette P.2 (otol+otaiir+otchos — R50-Beobachtung); olom ★★★★ P.7 (Ewigkeit/Welt); otaiir ★★★★ P.2 (Zeichen des Augenlichts); cheekdam ★★★★ P.14 (wie das Zeichen des Blutes); oro= P.5 (or-Palindrom-Reduplikation, R55 ★★★ Kand.); odaiim= P.16 (Abschluss-Kolophon-Marker, R57 ★★ Kand.); sho.sho P.14 (R56 ★★ Kand.); Quire C vollständig (16/16 = 100 %); Layout Typ C unilateral-links (oberer Block Blüten+Knollen FLOS / unterer Block Knollen+Blätter); grüne Knollen mit Text; orange Wurzel ohne Text (R60 Ebene 1)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f25r
@@ -9179,28 +9382,28 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f26r
 
 - **Folio:** f26r
-- **Pflanze / Inhalt:** Schwarzer Nachtschatten (Solanum nigrum) — Sprache B
+- **Pflanze / Inhalt:** Schwarzer Nachtschatten (Solanum nigrum)
 - **Signale und Befunde:** Erster Sprache-B-Einschub Quire D (bD2); Diagnose-Leitterm: psheoky (Pe+Scheol-Öffnung), chckhy (Blässe), dal (Schwäche); Therapie: sar+dal+dar; ykeechy ★★★ Kand. P.9 (8. y+k-Verb: er heilt wie Blässe-Licht); qoteedar ★★★ Kand. P.8 (und er/du wirst leuchten); eedy ★★★ Kand. P.5 (Negativ-Licht-Genitiv); 10 Paragraphen; ={plant}-Abschluss P.10 (otal=); Prognose: ambivalent (psheoky-Toxizität / sheey-Gabe); Indikation: Pallor, Augenschwäche, Atemwegsbefund
 - **Konfidenz-Bewertung:** ★★★
 
 ### Sprache-A-Folio: f26v
 
 - **Folio:** f26v
-- **Pflanze / Inhalt:** Kornblume (Centaurea cyanus) — Sprache B
+- **Pflanze / Inhalt:** Kornblume (Centaurea cyanus)
 - **Signale und Befunde:** Sprache-B-Folgenseite bD2; oraiin ★★★★ P.4 (R43 erfüllt: f22r+f26v = 2 Folios); R36 dar·dar Typ B → ★★★★ P.6 (f18r+f26v = 2 Folios); R37 qo-Dopplung → ★★★★ P.5: qotedy·qotedy (f18v+f26v = 2 Folios); stärkste Sequenz P.4: or·cheos·oraiin·okeo·chekaiin= (Augenlicht-Kolophonformel ★★★★, H/C/F/U einig); saraiir ★★★ Kand. P.2 (Arzt des Leuchtenden); daiiin ★★★ Kand. P.1+P.7; cheeol ★★★ Kand. P.3; ory ★★★ Kand. P.8; 9 Paragraphen; ={plant}-Abschluss P.9 (dy=); beidseitige ={plant}-Symmetrie mit f26r; Indikation: Augenlicht, Augenentzündung
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f27r
 
 - **Folio:** f27r
-- **Pflanze / Inhalt:** Beinwell (Symphytum officinale) · Alt.: Ochsenzunge (Anchusa officinalis) ★★★
+- **Pflanze / Inhalt:** Beinwell (Symphytum officinale)
 - **Signale und Befunde:** ksor+shey-Eignungsformel P.1 (ksor ★★★ Kand.); Scheol-Trias P.2; chol·shy-Parallelismus P.3 (Herzstück); qokey P.4 + qotchey P.10 (R33 qo- in Spr. A Quire D bestätigt); cphary ★★★ Kand. P.5 (Sühnopfer-Formel); Doppelkolophon P.6= + P.12a=; daiiin P.12 → ★★★★ (R43 dreifach erfüllt: f1r+f26v+f27r = 3 Folios); shod ★★★ Kand. P.1; chees·chos (Kälte/Hitze, hippokratische Diagnosekontraste) P.12; 12 Paragraphen + 1 Titelzeile; Indikation: Lungenentzündung, Wunden, Blutstillstand
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f27v
 
 - **Folio:** f27v
-- **Pflanze / Inhalt:** Wiesen-Margerite (Leucanthemum vulgare) · Alt.: Mutterkraut (Tanacetum parthenium) ★★★
+- **Pflanze / Inhalt:** Wiesen-Margerite (Leucanthemum vulgare)
 - **Signale und Befunde:** Dreifach-Scheol + kchor·chor P.1 (schwere ophthalmologische Diagnose); shy·shy-Gabe-Intensivierung P.2 (Heilungsoptimismus R19); dsho P.3 + P.6 (Scheol-Genealogie); qoky P.5 (R33 qo- in Spr. A Quire D); sho·sho-Emphase P.7 → R56 ★★★ validiert (R43 erfüllt: f24v P.14 + f27v P.7 = 2 Folios); Heilungskolophon kshy= P.8 (kshy ★★★ Kand.); fochof/chof ★★★ Kand. P.1 (Mund/Kehle-alles); kchrrr Hapax P.6 (Dreifach-r); 8 Paragraphen + Kolophon-Pflanzensegment; Indikation: Augenentzündung, ophthalmologische Komplikation; Bifolio bD3 abgeschlossen
 - **Konfidenz-Bewertung:** ★★★★
 
@@ -9214,7 +9417,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f28v
 
 - **Folio:** f28v
-- **Pflanze / Inhalt:** Odermennig (Agrimonia eupatoria) · Alt.: Baldrian (Valeriana officinalis) ★★★
+- **Pflanze / Inhalt:** Odermennig (Agrimonia eupatoria)
 - **Signale und Befunde:** Augenheilungs-Therapiesequenz: ykcholy ★★★★ P1.2 (er heilt alles); tshoiin ★★★★ P1.4 ([sie] wendet das Auge von Scheol); dreifache {plant}-Marker P2.8 (Corpus-Erstbeleg — Dreiphasen-Rezept); Heilerkolophon sor·dar= P2.9 (sor ★★★★ Arzt-Variante); Kurztitel T1.6: daiin.chkaiin= (R23 2. Quire-D-Beleg); chear ★★★ Kand. P2.9; 5+1T+3 Texteinheiten; Bifolio bD4 vollständig — Quire-D-Zentrum ophthalmologisch gesichert
 - **Konfidenz-Bewertung:** ★★★★
 
@@ -9235,14 +9438,14 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f30r
 
 - **Folio:** f30r
-- **Pflanze / Inhalt:** Salomonssiegel (Polygonatum multiflorum) ★★★★ · Alt.: Traubenhyazinthe (Muscari racemosum) ★★★
+- **Pflanze / Inhalt:** Salomonssiegel (Polygonatum multiflorum)
 - **Signale und Befunde:** 13 Paragraphen; R19 Typ E Corpus-Erstbeleg P.11: cheor·chey·cheor·chey (ABAB-Licht-Leben-Verflechtung, ★★★ Kand.); chor solitär zwischen 2 {plant} P.12 (diagnostischer Kern visuell eingerahmt); chain ★★★ validiert P.7 (R43 erfüllt: f29v+f30r); opchol ★★★ validiert P.8 (R43 erfüllt: f28r+f30r); Kolophon P.7: qor·chain·cthorchy= (Dreiterm positiv); Kolophon P.13: chodaiin·chtchey·chear·shy·keey=; chorain ★★★ Kand. P.3; cthorchy ★★★ Kand. P.7; dchorol + chseeor ★★★ Kand. P.6; soin ★★★ Kand. P.4; ~14× {plant}-Marker; Indikation: Blässe-Ophthalmologie, Pupillenheilung, Licht-Sandwich-Formel; Layout Typ C (P.1–P.7 Beeren FRUCTUS / P.8–P.13 Blatt+Rhizom FOLIUM/CAULIS — zwei Zonen, chor solitär P.12 = Rhizom-Kernterm)
 - **Konfidenz-Bewertung:** ★★★★★
 
 ### Sprache-A-Folio: f30v
 
 - **Folio:** f30v
-- **Pflanze / Inhalt:** Brennnessel (Urtica dioica) ★★★★ · Alt.: Hängebirke (Betula pendula) ★★★
+- **Pflanze / Inhalt:** Brennnessel (Urtica dioica)
 - **Signale und Befunde:** 11 Paragraphen; stärkste Scheol-Dichte bD3 (~8× sho/shol); dain ★★★ validiert P.5 (R43 erfüllt: f1r+f30v); R28 Erweiterung ytor = y+t+or Kand. P.5 (erste Anwendung auf kurzen or-Stamm); Schlusskolophon P.11: shol·chokcheey·daiin·kchydy= (chokcheey ★★★★ Kand. Lebensvorschrift); shosaiin ★★★★ Kand. P.1 (Scheol des Augenarztes); cphoaiin ★★★ Kand. P.8 (wie der Atemweg des Auges, 3/3 Transkriptoren); sos ★★★ Kand. P.7+P.9 (2× auf diesem Folio); kcho·tcho·ctho morphologisches Triplett P.7; 9× {plant}-Marker; Bifolio bD3 vollständig; Quire-D-Innenbifolios bD3+bD4 abgeschlossen; orange-braune Wurzel ohne Text (R60 Ebene 1 — Folgebeleg zu f24v)
 - **Konfidenz-Bewertung:** ★★★★
 
@@ -9421,7 +9624,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.1.0 · Juni 2026
-Lexikon: 341 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.2.0 · Juni 2026
+Lexikon: 355 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

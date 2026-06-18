@@ -27,7 +27,15 @@ IMMER wie für eine Dokumentation formulieren und nie als Arbeitsfortschritt ode
 ```
 TARGET: FOLIO
 FIELDS: folio|registerType|languageClass|writerHand
-VALUE: f2r|Herbal (Standard-Kräuterbild, Augenwasser-Register) — {plant}-System aktiv|Sprache A (Currier)|1
+VALUE: f2r|herbal|A|1
+ANALYSIS_CONTENT: Kornblume (Augenwasser)
+ANALYSIS_BOTANICAL_ID: Centaurea cyanus
+ANALYSIS_ALTERNATIVES: Papaver rhoeas, Taxon2
+ANALYSIS_PETERSEN: Centaurea cyanus (Plant 4)
+ANALYSIS_PHARMACOLOGY: Augenwasser, entzündungshemmend
+ANALYSIS_SIGNALS: ytoain=, saiin, aiin 8+ Komposita
+ANALYSIS_STARS: ★★★★★
+ICONOGRAPHIC_HAS_PLANT_MARKER: true
 ICONOGRAPHIC_RULES: R14,R16,R38,R60
 ICONOGRAPHIC_ILLUSTRATION_TYPE: Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik.
 ICONOGRAPHIC_PLANT_MORPHOLOGY:
@@ -36,10 +44,8 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 - FOLIA: ...
 - FLOS_FRUCTUS: ...
 - COLORING: ...
-ICONOGRAPHIC_BOTANICAL_IDENTIFICATION:
-- Petersen: *Centaurea cyanus* — Konf. ★★★★.
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
-ICONOGRAPHIC_R60_STATUS: ...
+ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
 ```
 
 Felder entfernen:
@@ -51,7 +57,7 @@ FIELDS: folio|iconographic|registerType
 VALUE: f2r
 ```
 
-`{plant}`: nur setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
+`ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
 
 ---
 

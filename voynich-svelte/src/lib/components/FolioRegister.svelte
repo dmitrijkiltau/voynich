@@ -35,6 +35,17 @@
 		return 'partial';
 	}
 
+	const REGISTER_LABEL = /** @type {Record<string,string>} */ ({
+		herbal:           'Herbal',
+		'herbal-schematic': 'Herbal (schematisch)',
+		astronomical:     'Astronomisch',
+		zodiac:           'Zodiak',
+		balneological:    'Balneologisch',
+		pharmaceutical:   'Pharmazeutisch',
+		declarative:      'Deklarativ',
+		cosmological:     'Kosmologisch',
+	});
+
 	const SECTION_ABBR = /** @type {Record<string,string>} */ ({
 		q01:'Kräuter A',  q02:'Kräuter A',  q03:'Kräuter A',  q04:'Kräuter A',
 		q05:'Kräuter A/B', q06:'Kräuter B', q07:'Kräuter B',
@@ -369,16 +380,22 @@
 
                 <!-- Left: metadata fields -->
                 <div class="fp-detail-fields" class:fp-detail-fields--narrow={ico}>
+                  {#if m?.analysis?.contentLabel}
+                    <div class="fp-detail-field">
+                      <span class="lbl-2xs fp-detail-key">Inhalt</span>
+                      <span class="fp-detail-val">{m.analysis.contentLabel}</span>
+                    </div>
+                  {/if}
                   {#if m?.registerType}
                     <div class="fp-detail-field">
                       <span class="lbl-2xs fp-detail-key">Register-Typ</span>
-                      <span class="fp-detail-val">{m.registerType}</span>
+                      <span class="fp-detail-val">{REGISTER_LABEL[m.registerType] ?? m.registerType}</span>
                     </div>
                   {/if}
                   {#if m?.languageClass}
                     <div class="fp-detail-field">
                       <span class="lbl-2xs fp-detail-key">Sprach-Klasse</span>
-                      <span class="fp-detail-val">{m.languageClass}</span>
+                      <span class="fp-detail-val">Currier {m.languageClass}</span>
                     </div>
                   {/if}
                   {#if m?.writerHand !== undefined}
@@ -446,13 +463,20 @@
                       </div>
                     {/if}
 
-                    {#if ico.botanicalIdentification?.length}
+                    {#if m?.analysis?.botanicalId || m?.analysis?.alternatives?.length || m?.analysis?.petersenRef}
+                      {@const an = m.analysis}
                       <div class="fp-detail-ico-field">
-                        <span class="fp-detail-ico-key">Botanik (extern)</span>
+                        <span class="fp-detail-ico-key">Botanik</span>
                         <div class="fp-detail-ico-bullets">
-                          {#each ico.botanicalIdentification as item (item)}
-                            <span class="fp-detail-ico-bullet">· {item}</span>
+                          {#if an.botanicalId}
+                            <span class="fp-detail-ico-bullet">· <em>{an.botanicalId}</em></span>
+                          {/if}
+                          {#each (an.alternatives ?? []) as alt (alt.taxon)}
+                            <span class="fp-detail-ico-bullet">· <em>{alt.taxon}</em></span>
                           {/each}
+                          {#if an.petersenRef}
+                            <span class="fp-detail-ico-bullet">Petersen: {an.petersenRef}</span>
+                          {/if}
                         </div>
                       </div>
                     {/if}
@@ -464,10 +488,10 @@
                       </div>
                     {/if}
 
-                    {#if ico.r60Status}
+                    {#if ico.r60}
                       <div class="fp-detail-r60">
                         <span class="fp-detail-r60-label">R60</span>
-                        <span class="fp-detail-r60-val">{ico.r60Status}</span>
+                        <span class="fp-detail-r60-val">{ico.r60.applicable ? 'aktiv' : 'nicht aktiv'} — {ico.r60.note}</span>
                       </div>
                     {/if}
 

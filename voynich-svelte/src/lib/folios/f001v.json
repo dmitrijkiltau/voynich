@@ -1,12 +1,37 @@
 {
   "folio": "f1v",
-  "registerType": "Herbal (Standard Kräuterbild) — {plant}-System aktiv",
-  "languageClass": "Sprache A (Currier)",
+  "registerType": "herbal",
+  "languageClass": "A",
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006077/full/2804,/0/default.jpg",
+  "analysis": {
+    "contentLabel": "Belladonna",
+    "botanicalId": "Atropa belladonna",
+    "alternatives": [
+      {
+        "taxon": "Hyoscyamus niger"
+      },
+      {
+        "taxon": "Solanum nigrum"
+      },
+      {
+        "taxon": "Solanum dulcamara"
+      }
+    ],
+    "petersenRef": "Solanum Solatrium / Belladonna (Fuchs p. 398)",
+    "pharmacology": null,
+    "signals": "shol 5×, pol (Beere), otoaiin (Pupille)",
+    "confidenceStars": "★★★★★"
+  },
   "iconographic": {
-    "rules": ["R14", "R16", "R38", "R60"],
     "illustrationType": "Eine zentrierte Pflanze, ganzseitig, ohne Hintergrundornamentik.",
+    "hasPlantMarker": true,
+    "rules": [
+      "R14",
+      "R16",
+      "R38",
+      "R60"
+    ],
     "plantMorphology": {
       "radix": "Flacher, schildförmig-knolliger Wurzelstock mit krallenhaften Fortsätzen rundum — sehr charakteristisch (»Pfannkuchen mit Klauen«, Stolfi). Textfrei im unteren Seitenbereich. ✓ R14-konform (Wurzelzone textfrei).",
       "caulis": "Dicker, gut gezeichneter Hauptstamm, vertikal durch Seitenmitte — teilt den Textblock.",
@@ -14,13 +39,11 @@
       "flosFructus": "Oben: eine Blüte (kelchförmig, Petalen hell, Kern dunkel — könnte Beerenfrucht sein). Mittelstamm: ein kleines grünes Objekt (frühe Beere?).",
       "coloring": "Grün und Tan/Beige (Reeds-Beschreibung bestätigt), kein Rot. Kein RADIX-Dunkelrot → R60-Korollar nicht auslösbar."
     },
-    "botanicalIdentification": [
-      "Petersen: *Solanum Solatrium / Belladonna* (Fuchs p. 398).",
-      "Voynich.nu-Metadaten: »Petersen's belladonna«.",
-      "Wahrscheinlichste Kandidaten: *Atropa belladonna*, *Hyoscyamus niger*, *Solanum nigrum*, *Solanum dulcamara* (Solanaceae-Komplex). Alle hochtoxisch; psychoaktive Alkaloide (Atropin, Scopolamin, Hyoscyamin), Anwendung in mittelalterlicher Medizin als Sedativum, Antispasmodikum, Schmerzmittel."
-    ],
     "layoutStructure": "10 Paragraphen (P.1–P.10), jeder durch {plant} in linke und rechte Hälfte geteilt. Kein T-Klassen-Titel, kein Kolophon-=-Abschluss außer P.4 (chokody=) und P.10 (chodar=). P.4 und P.10 schließen mit = → Absatz-Abschlusssignale (R11-Typ). Zwei Großblöcke visuell erkennbar: oberer Block (P.1–P.4, kleinere Schrift, ~4 Zeilen/Seite), unterer Block (P.5–P.10, ~6 Zeilen/Seite). Kein {plant}-freier Abschnitt → keine RADIX-Textzone → R38 nicht auslösbar.",
-    "r60Status": "Kein Dunkelrot-RADIX. Vorhersage-Protokoll nicht auslösbar. Status: nicht anwendbar."
+    "r60": {
+      "applicable": false,
+      "note": "Kein Dunkelrot-RADIX. Vorhersage-Protokoll nicht auslösbar. Status: nicht anwendbar."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f001v_tr.txt",

@@ -1,5 +1,17 @@
 {
   "folio": "f25r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Brennnessel (Urtica dioica)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "R53 4. T-Klassen-Beleg T.7: dair.otaiir.otosy= (Subtyp C — deskriptiv/identifikatorisch: Zeichen-Augenlicht → R53 ★★★★); otaiir Zweitbeleg → ★★★★★ Kand. (R43 erfüllt); daiin·daiin P.5 + daiin P.1 (4×daiin im Bifolio); otosy ★★★ Kand. T.7 (Zeichen-Scheol-gleich-er); cheesees ★★★ Kand. P.3 (Dreifach-Licht-Zeichen); soshy ★★★ Kand. P.1; Bifolio bD1 (Quire D außen): Kontinuität zu Quire C bestätigt; Botanik: Blut/Anämie + Augenindikation; dunkelrote Bohnen an Stengelknoten ohne Text (R60 Ebene 2 Nicht-Wurzel-Erstbeleg ★★★★★ — Reeds: Colors: green,dark-red); T.7 als Pflanzenteil-Deskriptor an Blattspitze (grüne FOLIUM-Zone → R60-Erweiterung, ★★★★ Kand.)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q04/f025r_tr.txt",
     "date": "1998-12-07",

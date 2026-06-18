@@ -1,5 +1,17 @@
 {
   "folio": "f10v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Convolvulus / Glockenblume",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "daiin 8× (Rekord); shoiin×2; dsho=; chckhan=",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010v_tr.txt",
     "date": "1998-12-06",

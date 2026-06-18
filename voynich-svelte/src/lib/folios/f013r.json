@@ -1,5 +1,17 @@
 {
   "folio": "f13r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Großer Alant (Inula helenium)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "torshor; pchy 4× — Atemweg-Rekord; shol×2; Doppelkolophon",
+    "confidenceStars": "★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f013r_tr.txt",
     "date": "1998-12-11",

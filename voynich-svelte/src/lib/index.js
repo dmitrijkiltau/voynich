@@ -2,7 +2,8 @@ import { MAPPING, PREFIXES } from './mapping-data.js';
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './lexicon-data.js';
 import { FOLIO_PAGES, LACUNA } from './folio-data.js';
 import { RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
-import { COMPARISON, FOLIOS, CONCLUSION } from './language-a-data.js';
+import { COMPARISON, CONCLUSION } from './language-a-data.js';
+import { FOLIOS } from './language-a-meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
 import { deriveBacktestStats } from './backtest-runner.js';
 import { getLexiconMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr } from './lexicon-meta.js';
@@ -63,11 +64,10 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '9.1.0',
+  version: '9.2.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Fehlende Folio JSONs hinzugefügt (Korpus jetzt vollständig, 100 % der transkribierten Folios geladen)',
-    'Texte korrigiert',
+    'Folio-JSON-Schema refaktoriert: <code>registerType</code> und <code>languageClass</code> als normierte Kurzwerte, <code>languageA</code> durch strukturiertes <code>analysis</code>-Objekt ersetzt, <code>iconographic.r60</code> als Objekt mit <code>applicable</code>/<code>note</code>, <code>hasPlantMarker</code> hinzugefügt',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

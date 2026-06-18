@@ -70,6 +70,24 @@ export function generateFolioMarkdown(folioId, data) {
 	if (tr) meta.push(`**Transkription:** [Voynich.nu](${tr})`);
 	for (const item of meta) lines.push(`- ${item}`);
 
+	const analysis = data?.analysis;
+	if (analysis) {
+		lines.push('');
+		lines.push('---');
+		lines.push('');
+		lines.push('## Analyse');
+		lines.push('');
+		if (analysis.contentLabel) lines.push(`- **Inhalt:** ${analysis.contentLabel}`);
+		if (analysis.botanicalId) lines.push(`- **Botanische ID:** *${analysis.botanicalId}*`);
+		if (analysis.alternatives?.length) {
+			lines.push(`- **Alternativen:** ${analysis.alternatives.map((/** @type {any} */ a) => `*${a.taxon}*`).join(', ')}`);
+		}
+		if (analysis.petersenRef) lines.push(`- **Petersen:** ${analysis.petersenRef}`);
+		if (analysis.pharmacology) lines.push(`- **Pharmakologie:** ${analysis.pharmacology}`);
+		if (analysis.signals) { lines.push(''); lines.push(`**Signale:** ${analysis.signals}`); }
+		if (analysis.confidenceStars) lines.push(`**Konfidenz:** ${analysis.confidenceStars}`);
+	}
+
 	const ico = data?.iconographic;
 	if (ico) {
 		lines.push('');
@@ -93,22 +111,15 @@ export function generateFolioMarkdown(folioId, data) {
 			lines.push('');
 		}
 
-		if (ico.botanicalIdentification?.length) {
-			lines.push('**Botanische Identifikation (extern):**');
-			for (const item of ico.botanicalIdentification) {
-				lines.push(`- ${item}`);
-			}
-			lines.push('');
-		}
-
 		if (ico.layoutStructure) {
 			lines.push('**Layout-Struktur:**');
 			lines.push(ico.layoutStructure);
 			lines.push('');
 		}
 
-		if (ico.r60Status) {
-			lines.push(`**R60-Status:** ${ico.r60Status}`);
+		if (ico.r60) {
+			const r60 = ico.r60;
+			lines.push(`**R60:** ${r60.applicable ? 'aktiv' : 'nicht aktiv'} — ${r60.note}`);
 		}
 	}
 

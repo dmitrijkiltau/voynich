@@ -1,5 +1,17 @@
 {
   "folio": "f11v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Kräuter-Komplex",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "chkaiin·ckhy·chor= (Diagnosekolophon, 2. Beleg); odl·chaiin",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f011v_tr.txt",
     "date": "1998-12-11",

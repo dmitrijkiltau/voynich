@@ -1,5 +1,17 @@
 {
   "folio": "f9v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Viola tricolor",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "chkaiin·ckhy·chor= (Diagnosekolophon); daiin 7×",
+    "confidenceStars": "★★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f009v_tr.txt",
     "date": "1998-12-06",

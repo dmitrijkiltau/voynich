@@ -42,12 +42,14 @@ for (const mod of Object.values(_folioModules)) {
 	const langClass = /** @type {string} */ (data.languageClass ?? '');
 	const _numMatch = folio.match(/^f(\d+)/);
 	const folioNum = _numMatch ? parseInt(_numMatch[1], 10) : null;
-	FOLIO_LANG[folio] = langClass.includes('Sprache A') ? 'A'
-	                  : langClass.includes('Sprache B') ? 'B'
-	                  : folioNum === null              ? null
-	                  : folioNum <= 32                 ? 'A'
-	                  : folioNum <= 40                 ? null
-	                  :                                  'B';
+	// langClass is now a short code ("A", "B", "AB") or a legacy long form or empty
+	FOLIO_LANG[folio] = langClass === 'A' || langClass.includes('Sprache A') ? 'A'
+	                  : langClass === 'B' || langClass.includes('Sprache B') ? 'B'
+	                  : langClass === 'AB'                                    ? 'A' // treat AB as A for corpus split
+	                  : folioNum === null                                     ? null
+	                  : folioNum <= 32                                        ? 'A'
+	                  : folioNum <= 40                                        ? null
+	                  :                                                         'B';
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);

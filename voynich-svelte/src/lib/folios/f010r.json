@@ -1,5 +1,17 @@
 {
   "folio": "f10r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Wegwarte (Cichorium)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "Prognose-Tetrade chaiin·ckhy·or·aiin; chor 7×",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010r_tr.txt",
     "date": "1998-12-11",

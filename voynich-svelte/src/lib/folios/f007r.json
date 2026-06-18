@@ -1,12 +1,27 @@
 {
   "folio": "f7r",
-  "registerType": "Herbal (Seerose/Rhizom-Register — {plant}-System aktiv, Scheol-dominant)",
-  "languageClass": "Sprache A (Currier)",
+  "registerType": "herbal",
+  "languageClass": "A",
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006088/full/full/0/default.jpg",
+  "analysis": {
+    "contentLabel": "Seerose (Nymphaea)",
+    "botanicalId": "Nymphaea alba",
+    "alternatives": [],
+    "petersenRef": "Nymphaea alba (Weiße Seerose) — hohe Konfidenz, Plant 12",
+    "pharmacology": "Beruhigungsmittel, Libidosuppressans (Kaltblütigkeit), Blasen- und Nierenreizung — stützt Scheol-dominante Terminologie im CAULIS-Block.",
+    "signals": "chotchy Erstbeleg P.7 (3/3 Transkr., 9 Folios → ★★★★★); qotchy Erstbeleg P.3 bestätigt; Scheol-Block P.7 (dshoy·cthol·chol·otchol·dain + shody·shol·chotchy — sieben Scheol/Vollständigkeitstermini); sheey 3× FLOS-Block (P.1–P.3, positiv); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10; R60 Beleg 12 dok. (v8.4)",
+    "confidenceStars": "★★★★"
+  },
   "iconographic": {
-    "rules": ["R14", "R16", "R38", "R60"],
     "illustrationType": "Einzelpflanze ganzseitig; strahlende Sternblüte (Nymphaea alba); ein zentraler senkrechter Stängel ohne Äste; keine Blätter sichtbar.",
+    "hasPlantMarker": true,
+    "rules": [
+      "R14",
+      "R16",
+      "R38",
+      "R60"
+    ],
     "plantMorphology": {
       "radix": "Orangebraun/terrakotta, gegabelt in zwei waagrechte „Mäuseschwänze“ (Stolfi); Rhizomstruktur; textfrei → R60 Ebene 1.",
       "caulis": "Senkrecht, gerade, grün; einziger Stängelabschnitt; teilt Text in zwei Hälften pro Zeile (R16).",
@@ -14,12 +29,11 @@
       "flosFructus": "Einzelblüte am Apex; 8 symmetrische lanzettige Kelchblätter (grün, parabolisch); 4 Schichten Petalen (je 4, diagonal versetzt, abnehmende Größe); Zentrum rötlich akzentuiert.",
       "coloring": "Grün + beige/weiß + orangebraun (Reeds: green, tan). Orangebraune Rhizomwurzel → R60-Farbcode Ebene 1."
     },
-    "botanicalIdentification": [
-      "Petersen: *Nymphaea alba* (Weiße Seerose) — hohe Konfidenz, Plant 12.",
-      "Stolfi-Kommentar: “One plant with no leaves and a single huge flower” — “interrupted by the flower” (FLOS-Block) und “interrupted by the main stem” (CAULIS-Block).",
-      "Pharmakologie: Beruhigungsmittel, Libidosuppressans (Kaltblütigkeit), Blasen- und Nierenreizung — stützt Scheol-dominante Terminologie im CAULIS-Block."
-    ],
-    "layoutStructure": "10 Einzeiler-Paragraphen (P.1–P.10); jede Zeile durch {plant}-Marker unterbrochen (R16 Typ 1). P.4: 2×{plant} (Doppelunterbrechung). Zwei Textblöcke: oberer Block P.1–P.5 (FLOS-Höhe) + unterer Block P.6–P.10 (CAULIS-Höhe). Kolophon P.5 (otaiin=), Schlusskolophon P.10 (chckhy={plant}). Keine Titelzeile/Siman."
+    "layoutStructure": "10 Einzeiler-Paragraphen (P.1–P.10); jede Zeile durch {plant}-Marker unterbrochen (R16 Typ 1). P.4: 2×{plant} (Doppelunterbrechung). Zwei Textblöcke: oberer Block P.1–P.5 (FLOS-Höhe) + unterer Block P.6–P.10 (CAULIS-Höhe). Kolophon P.5 (otaiin=), Schlusskolophon P.10 (chckhy={plant}). Keine Titelzeile/Siman.",
+    "r60": {
+      "applicable": true,
+      "note": "R60-Beleg dokumentiert (siehe Signaldaten)."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f007r_tr.txt",
