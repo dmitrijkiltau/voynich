@@ -87,6 +87,10 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f7v', word: 'tcheey', require: 'colophon' }]) },
   { type: 'II', pred: 'lokaiin',            heb: 'לְ+עֹק+עַיִן',       context: 'Direktional "zum Auge"; f103r zwischen checkhy und shedy — therapeutischer Direktional-Kontext',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f8v', word: 'lokaiin', require: 'exists' }, { folio: 'f103r', word: 'lokaiin', require: 'exists' }]) },
+  { type: 'II', pred: 'otar', heb: 'אוֹת+אוֹר', context: '79-Folio-Stamm, direkte Parallele zu otorchy' },
+  { type: 'II', pred: 'ot', heb: 'אוֹת', context: '23-Folio-Basisform, Schwesterform zu oty' },
+  { type: 'II', pred: 'choly', heb: 'כְּלִי', context: '18-Folio-Stamm, erstes Inhaltswort des Folios' },
+  { type: 'II', pred: 'tchol', heb: 'תְּ+כֹּל', context: '16-Folio-Form, Parallele zu tchor' },
 ];
 
 export const STATS = [

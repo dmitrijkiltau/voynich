@@ -1,5 +1,25 @@
 {
   "folio": "f9r",
+  "registerType": "Herbal (Sauerampfer-Register? — {plant}-System aktiv, R16-Typ-2-Doppelmarker in P.6/P.8)",
+  "languageClass": "Sprache A (Currier)",
+  "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006092/full/full/0/default.jpg",
+  "iconographic": {
+    "rules": ["R14", "R16", "R60"],
+    "illustrationType": "Einzelpflanze, rechtsbündig auf der Seite, vertikal randfüllend; mehrstängelig aus einer waagerechten Pfahlwurzel aufsteigend, oben in gepunktete Ähren übergehend.",
+    "plantMorphology": {
+      "radix": "Beige-braun, waagerecht, dick, mit dichten kammartigen Faserwürzelchen an der Unterkante und Federbüschel an der linken Spitze; vollständig textfrei (unterhalb des Textblocks).",
+      "caulis": "4–5 dünne rotbraune Stängel, aufrecht-fächernd aus der Wurzel aufsteigend.",
+      "folia": "Tief fingerförmig gelappte, grüne Blätter, alternierend entlang der unteren zwei Stängeldrittel; textfrei (R60 Korollar 3 konform).",
+      "flosFructus": "Mehrere Stängel enden in länglichen, dicht dunkelrot gepunkteten Ähren/Trauben im oberen Seitendrittel; Zone überlagert sich mit Textblock-Ende (R14/R60 \"FLOS-dotted = prescribiert\").",
+      "coloring": "Grün (Blätter) + Rot/Maroon (Stängel + Ährenpunkte) + Beige-Braun (Wurzel). Stolfi: red, green (Reeds)."
+    },
+    "botanicalIdentification": [
+      "Bestehende Tabellenidentifikation: Sauerampfer (Rumex), Petersen Plant 16, Konf. ★★★★ — unverändert übernommen.",
+      "Vorbehalt: Gepunktete rotbraune Ährenstände passen gut zu Rumex-Fruchtständen; tief gelappte Blätter widersprechen dem einfachen lanzettlichen Rumex-Blatt — zur künftigen Prüfung markiert, kein Korrekturantrag."
+    ],
+    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile) — neuer R16-Typ-2-Beleg."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f009r_tr.txt",
     "date": "1998-12-12",

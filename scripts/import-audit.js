@@ -1187,14 +1187,12 @@ for (const block of blocks) {
         if (anyChange) writeFileSync(BACKTEST_PATH, src, 'utf-8');
         if (toAdd.length) {
           console.log(`backtest: added ${toAdd.length} Type-II entry/entries: ${toAdd.map(e => e.pred).join(', ')}`);
-          console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
         }
         if (updateResults.length) {
           console.log(`backtest: updated ${updateResults.length} Type-II entry/entries: ${updateResults.map(e => e.pred).join(', ')}`);
         }
         if (deleteResults.length) {
           console.log(`backtest: deleted ${deleteResults.length} Type-II entry/entries: ${deleteResults.join(', ')}`);
-          console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
         }
         if (checkResults?.length) {
           console.log(`backtest: added checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);
