@@ -67,10 +67,10 @@ VALUES:
 - chom|חֹם|Wärme / Hitze|Mischna-Hebräisch|R42|medizinisch|.|.|(Schwesterform|cham)
 ---
 TARGET: PREF_D
-FIELDS: eva|morph|heb|de|rulesApplied|uncertain|context|relatedTo(type|eva)
+FIELDS: eva|morph|heb|de|rulesApplied|uncertain|register|textFunc|note|relatedTo(type|eva)
 VALUES:
-- daid|d- + ai + d-|דַּאִידַּ|? / dauerhaft|.|true|.|.
-- daiir|d- + ir|דַּאִיר|der Leuchtende|.|.|.|(Vollform|dair)
+- daid|d- + ai + d-|דַּאִידַּ|? / dauerhaft|.|true|.|.|.|.
+- daiir|d- + ir|דַּאִיר|der Leuchtende|.|.|.|.|.|(Vollform|dair)
 ---
 TARGET: ALIAS
 FIELDS: eva|aliasFor
