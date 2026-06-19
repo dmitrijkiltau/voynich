@@ -23,13 +23,13 @@
       "R60"
     ],
     "plantMorphology": {
-      "radix": "Links-rechts-symmetrisch, planar, »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« (Stolfi); dunkel übermalt (Terracotta/Dunkelrot) → textfrei (R14 Ebene 1 / R60).",
-      "caulis": "Kurz und dünn; zwei aufrechte, leicht gebogene Hauptäste mit dunkler Mittelader.",
-      "folia": "Dunkel übermalt, dreieckiger Fächer mit fünf lanzettlichen »Fingern« → textfrei (R60 Kor. 3).",
-      "flosFructus": "Drei Blüten an den Astspitzen; länglich-ovaler Kelchansatz, viele schmale lange Petalen (Rasierpinsel-Form), Kern verdeckt.",
-      "coloring": "Grün und Rot (Reeds). Dunkelrot-RADIX vorhanden → R60-Farbcode-Korollar einschlägig (Wurzel textfrei)."
+      "radix": "Links-rechts-symmetrisch und planar gestaltet, beschrieben als »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« (nach Stolfi). Die Wurzel ist dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei, was R14 Ebene 1 sowie R60 entspricht.",
+      "caulis": "Kurz und dünn, mit zwei aufrechten, leicht gebogenen Hauptästen, die eine dunkle Mittelader aufweisen.",
+      "folia": "Die Blätter bilden einen dreieckigen Fächer mit fünf lanzettlichen »Fingern« und sind dunkel übermalt, wodurch sie textfrei sind (R60 Korollar 3).",
+      "flosFructus": "Drei Blüten sitzen an den Astspitzen, mit länglich-ovalem Kelchansatz und zahlreichen schmalen, langen Petalen in Rasierpinsel-Form; der Kern ist verdeckt.",
+      "coloring": "Grün und Rot, gemäß der Beschreibung von Reeds. Da ein dunkelrotes RADIX vorliegt, ist das R60-Farbcode-Korollar hier einschlägig; die Wurzel ist textfrei."
     },
-    "layoutStructure": "13 Paragraphen (P.1–P.13) + Pflanzenlabel L.1 (ytoain=). R16 Typ 1 (Horizontal-Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in 3–4 Textsegmente. R38: {plant} nicht am Paragraphenanfang (Quire A konform) — Ausnahme P.7 endet chol.dan={plant} (=-Kolophon vor terminalem {plant}). Zwei Textblöcke: oberer Block (FLOS-Höhe, 6.4 Zeilen) + unterer Block (CAULIS-Höhe, 5.4 Zeilen). FOLIUM und RADIX stumm. R60-Layouttyp A/C-Misch.",
+    "layoutStructure": "Die Seite umfasst 13 Paragraphen (P.1–P.13) sowie das Pflanzenlabel L.1 (ytoain=). Nach R16 Typ 1 (horizontales Mehrsegment) gliedern drei Blütenstiele die Paragraphen P.2–P.6 in drei bis vier Textsegmente. R38 ist insofern erfüllt, als {plant} nicht am Paragraphenanfang steht (konform mit Quire A); eine Ausnahme bildet P.7, der mit chol.dan={plant} endet — hier geht ein Kolophon-Abschluss (=) dem terminalen {plant} unmittelbar voraus. Es sind zwei Textblöcke erkennbar: ein oberer Block auf FLOS-Höhe (6,4 Zeilen) und ein unterer Block auf CAULIS-Höhe (5,4 Zeilen). FOLIUM und RADIX bleiben textfrei (stumm). Der Layouttyp entspricht einer Mischform aus R60-Typ A und C.",
     "r60": {
       "applicable": true,
       "note": "Beleg 11 (RADIX-Dunkelrot textfrei) ."
