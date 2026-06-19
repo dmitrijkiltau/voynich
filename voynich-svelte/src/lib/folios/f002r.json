@@ -6,9 +6,9 @@
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006078/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Kornblume (Augenwasser)",
-    "botanicalId": "C. cyanus",
+    "botanicalId": "Centaurea cyanus",
     "alternatives": [],
-    "petersenRef": "Centaurea cyanus (Kornblume) — »cyanus segetum, cornflower«. Konf. ★★★★",
+    "petersenRef": "Centaurea cyanus (Kornblume); historische Synonyme: cyanus segetum, cornflower.",
     "pharmacology": "Aufgüsse als Fiebermittel (ganze Pflanze) und Augenwasser (nur Blüten) — stützt das ophthalmologische Register.",
     "signals": "ytoain=, saiin, aiin 8+ Komposita",
     "confidenceStars": "★★★★★"

@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.2.0 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.3.0 · Juni 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -28,11 +28,11 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.2.0:**
+**Korrekturen in v9.3.0:**
 
-- Folio-JSON-Schema refaktoriert: <code>registerType</code> und <code>languageClass</code> als normierte Kurzwerte, <code>languageA</code> durch strukturiertes <code>analysis</code>-Objekt ersetzt, <code>iconographic.r60</code> als Objekt mit <code>applicable</code>/<code>note</code>, <code>hasPlantMarker</code> hinzugefügt
+- qo- deckt sich mit zunehmender Konnektiv-/Registerdichte (R62), nicht mit einem Dialektwechsel.
 
-### Kernbefunde — Version 9.2.0
+### Kernbefunde — Version 9.3.0
 
 | Eigenschaft | Wert |
 | --- | --- |
@@ -42,7 +42,7 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 | Bestätigte Wörter | 355 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 31 / 32 (97%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
-| Grammatikregeln | 57 (46 validiert + 11 Kandidaten) |
+| Grammatikregeln | 59 (48 validiert + 11 Kandidaten) |
 
 
 ## II. Methodik
@@ -7933,7 +7933,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-57 Regeln gesamt: **46 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten**. **Regelmoratorium beendet (v9.2.0)** — Verhältnis 46:11 = 4,18:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+59 Regeln gesamt: **48 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten**. **Regelmoratorium beendet (v9.3.0)** — Verhältnis 48:11 = 4,36:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
@@ -7942,7 +7942,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ^qo- (Verbundpräfix) im Regelfall ausschließlich in Spr. BSpr. A Quire A: absent im Regelfall — f001r 0/260 Tokens; f2r Frühbefund → s. §E + R33Gilt mit vollem Geltungsbereich nur für Quires A+B — s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)
 - **Empirische Evidenz:** qokedam, qokol, qokeedy (f57r, f103r); f001r Spr. A: 0 Belege in 260 Tokens ★★★★★; Ausnahmen ab Quire C: s. R33 (emergierend) + R47 (Quire H vollständig integriert)
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
-- **Korpus:** B
+- **Korpus:** AB
 
 ### Regel R2
 
@@ -7971,20 +7971,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
 
-### Regel R5
-
-- **Regel-ID:** R5
-- **Name / Fokus:** shedy und chedy kommen nie im selben Absatz vor
-- **Formale Syntax und Bedingung:** ¬(shedy ∧ chedy) im selben Absatz — gegenseitige Exklusion
-- **Empirische Evidenz:** 15 Zeilen nur chedy, 17 nur shedy, 5 beide (lange Zeilen)
-- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
-- **Korpus:** B
-
 ### Regel R6
 
 - **Regel-ID:** R6
 - **Name / Fokus:** Zeilenabschluss-Prognose: sheol/shol = Tod; or = Heilung
-- **Formale Syntax und Bedingung:** Zeilenende: sheol/shol → TodesprognoseZeilenende: or → Heilungsprognose
+- **Formale Syntax und Bedingung:** Gilt für Sprache B (vgl. R17); Zeilenende: sheol/shol → Todesprognose; Zeilenende: or → Heilungsprognose
 - **Empirische Evidenz:** f103r: 8× sheol am Zeilenende; P.17 endet or·aiin
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** B
@@ -8200,7 +8191,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R33
 - **Name / Fokus:** qo--Präfix in Sprache-A-Texten ab Quire C — Übergangszone
-- **Formale Syntax und Bedingung:** Quire A (f001r): qo- absent — 0/260 Tokens ★★★★★Quire A (f2r): Frühemergenz — 4 qo-Tokens, 3/3 Transkriptoren-Konsens → s. §EQuire C: emergierend (~5–10 %, folio-intern ansteigend)Quire H: vollständig integriert → s. R47R1 gilt mit vollem Geltungsbereich nur für Quires I–II
+- **Formale Syntax und Bedingung:** Quire A (f001r): qo- absent — 0/260 Token ★★★★★Quire A (f2r): Frühemergenz — 4 qo-Token, 3/3 Transkriptoren-Konsens → s. §EQuire C: emergierend (~5–10 %, folio-intern ansteigend)Quire H: vollständig integriert → s. R47Übergeordnete Erklärung des Gradienten: R62 (Registerkorrelation) — die Quire-Progression spiegelt eine zunehmende Konnektiv-/Funktionswortdichte, keine Dialektgrenze.
 - **Empirische Evidenz:** f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8264,7 +8255,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R40
 - **Name / Fokus:** **Kurzwurzel-Konfidenzdeckel v2**
 - **Formale Syntax und Bedingung:** Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★Ausnahmen (mind. 2 müssen erfüllt sein):(a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel)(b) Rückwärtstest-Anker (derzeit 23 Anker)(c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext**HARD CAP ★★** bei < 2 erfüllten Bedingungen**Klausel (d) — GibberishTest-Protokoll (GPA-1):** Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als _versehentlich echte Corpus-Tokens_ und werden vor Testauswertung verworfen — Ersatz-Token generieren, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (daiin, chor, or, shol u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.
-- **Empirische Evidenz:** or → ★★★★ bleibt (b ✓ + c ✓: 52×, 5 Folios); chor → ★★★★ bleibt (b ✓ + c ✓: 47×, 5 Folios); daiin → ★★★★ bleibt (b ✓ + c ✓: 38×, 5 Folios); shol → ★★★ bleibt (b ✓ + c ✓: 19×, 5 Folios); ky → ★★★ bleibt (a ✓ + b ✓); dy → ★★ (a nur 1/2 — zu lang für Grenzfall); v8.8.9 GibberishTest-Diagnose: 16,4 % ★★★+-Rate — davon 75,6 % (62/82 Treffer, 10 Läufe) LEX-Treffer auf echte Corpus-Tokens; nach GPA-1-Protokoll erwartete Residualrate: ~4,0 % (R40-Ausnahme-Pfad) → Zielkorridor ≤ 10 % ✓; v8.9.0 GibberishTest Neues Baseline-Protokoll (10 × 50 Wörter, 13. Juni 2026): 7,2 % Brutto-Mittelwert (±2,7 %, Min 2 %, Max 10 %), LEX-TREFFER = 0, 10/10 Läufe im Zielkorridor — offizieller Brutto-Baseline (Verschiebung 16,4 % → 7,2 % durch GPA-1-Corpus-Vorab-Filter)
+- **Empirische Evidenz:** (b) Rückwärtstest-Anker (derzeit 10 Typ-I-Anker, s. Abschnitt VII)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
 
@@ -8335,7 +8326,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R47
 - **Name / Fokus:** **qo-Präfix-Vollintegration ab Quire H** (Erweiterung von R33)
-- **Formale Syntax und Bedingung:** Quire-Progressionsskala:Quires A+B: absentQuire C: emergierend (R33)Quire T: vollständigQuire H: vollständig (~8 %)Quire H ist keine Übergangszone — vollständig integriertR1 gilt nur für Quires A+B
+- **Formale Syntax und Bedingung:** Quire-Progressionsskala:Quires A+B: niedrigste Dichte (Ø 2,8 % im Label-Register; vgl. R62)Quire C: emergierend (R33)Quire T: vollständigQuire H: vollständig (~8 %)Die Progression ist Teil des in R62 quantifizierten korpusweiten Registergradienten (Kosmologie < Herbal < Pharma < Balneologie), nicht auf Quire H beschränkt.
 - **Empirische Evidenz:** f58r (Quire H, Spr. A): 28+ qo--Formen in ~350 Token (Stichprobe: qor, qokaiin, qocphody, qokalam, qotyshey, qokaldy, qotaily u. a.); Vergleich: f17r/v Quire C (R33): 13 Belege/250 Token; f57r Quire T (Spr. B): ~8 %; f001r Quire A: 0/260 Token
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** B
@@ -8399,15 +8390,15 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R55
 - **Name / Fokus:** **or-Reduplikation als Kolophon-Abschluss**
 - **Formale Syntax und Bedingung:** oro= = אֹ+ר+אֹ (Licht-Licht-Palindrom) in unmittelbarer Kolophon-Finalposition (=-Marker)Unterschied zu R15: or-Lexem-beschränkt und palindromisch konstruiertLatente Unterregel der R15-Familie
-- **Empirische Evidenz:** f24v P.5: oro= — Corpus-Erstbeleg (1 Beleg); oro-Frist abgelaufen (f29v). Validierungsbedarf bei erneutem Auftreten. Herabgestuft von ★★★ auf ★★ Kand. (v8.1)
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
+- **Empirische Evidenz:** f24v P.5: oro= — Erstbeleg; f84r P.23 (H-Layer): …orair.oro= — Zweitbeleg in identischer Kolophon-Finalposition (C-Layer: Lesartdivergenz "aro="); R43 erfüllt (2 Folios) → Wiederaufstufung auf ★★★
+- **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
 
 ### Regel R56
 
 - **Regel-ID:** R56
 - **Name / Fokus:** **sho.sho-Emphase** — direkte Wortwiederholung ohne Genitivbrücke
-- **Formale Syntax und Bedingung:** sho.sho ohne BrückenpartikelUnterschied zu R24 (shol·dy·…·shol): keine GenitivbrückeUnterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene
+- **Formale Syntax und Bedingung:** sho.sho ohne Brückenpartikel — lexem-spezifische Unterregel von R15 Typ A (X·X)Unterschied zu R24 (shol·dy·…·shol): keine GenitivbrückeUnterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene
 - **Empirische Evidenz:** f24v P.14: sho.sho — Corpus-Erstbeleg; f27v P.7: sho·sho — Folgebeleg (R43 erfüllt: 2 Folios) → ★★★ validiert
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8425,7 +8416,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R59
 - **Name / Fokus:** **qo als isolierter Konnektiv-Token**
-- **Formale Syntax und Bedingung:** qo als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel)Abgrenzung von R1: R1 = Verbundpräfix (qo+Stamm); R59 = alleinstehendes WortIn Spr. A (Quire A): max. 1× pro Folio belegbar
+- **Formale Syntax und Bedingung:** qo als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel)Abgrenzung von R1: R1 = Verbundpräfix (qo+Stamm)R59 = alleinstehendes WortIn Spr. A (Quire A): max. 1× pro Folio belegbar
 - **Empirische Evidenz:** f1v P.7: qo.ol.choiees.cheol.dol.cthey- — Erstbeleg (alle 4 Transkriptoren H/C/D/F einig); f28r P.1: Folgebeleg (2. Folio) → R43 erfüllt (f1v + f28r = 2 Folios) → ★★★ validiert
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8446,6 +8437,33 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Formale Syntax und Bedingung:** ol (עַל = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung“/Konfrontation mit dem genannten ZustandPositionstendenz: häufig unmittelbar vor {plant}-Marker (Therapie-Direktional)Steigerungsform: qoldar = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung)Register: Spr. A + B; Quire D + E (cross-register, cross-quire)
 - **Empirische Evidenz:** olsheol (f31r P.11) = über Scheol; olteedam (f31v P.7) = über das Blut der Zeit; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 6 Belege in einer Sitzung, alle Ankerwörter ★★★★★-Klasse; Steigerungsform: qoldar (f34v P.4) = qo + ol + dar = dreistufiges Präfix (maximale Intensivierung)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
+- **Korpus:** AB
+
+### Regel R62
+
+- **Regel-ID:** R62
+- **Name / Fokus:** qo--Präfixdichte als Register-/Konnektivitätsmarker (keine Dialektgrenze)
+- **Formale Syntax und Bedingung:** qo- ist ein produktives, separierbares Präfix (וְ), dessen Belegdichte mit der Textsorte/dem Konnektiv-Register eines Folios korreliert, nicht mit der Currier-Sprachklasse A/B.Positionsverteilung im Token-Strom nahezu zufällig (Ø rel. Position 0,534, n=5086) — kein Layout-/Strukturmarker.92,4 % aller qo--Token (91,7 % bei Stämmen ≥3 Zeichen) haben einen unabhängig belegten Stamm ohne qo- — keine Fusionsform.45,4 % der qo--Tokenmasse entfallen auf nur 12 wiederkehrende Stämme (keedy, keey, kain, kedy, kaiin, kal, kar, l, ky, kol, key, tedy) — Verteilungsmuster einer grammatikalisierten Partikel.R1/R33/R47/R59 beschreiben Spezialfälle desselben Effekts.
+- **Empirische Evidenz:** Korpusweite Auszählung (H-Layer, n=37.094 Token, 220 Folio-Einheiten, via stolfi.tokenize()): Ø qo--Dichte Kosmologie (f65–f73) 2,8 %; Herbal A (f1–f33) 8,8 %; Herbal B (f34–f58) 9,4 %; Rezept/Pharma (f87–f102) 11,1 %; Pharma-Gefäße (f99–f116) 15,0 %; Balneologie (f75–f86) 21,1 %.Pearson-r(qo--Dichte, Funktionssuffix-Dichte -edy/-eedy/-ey/-eey) = 0,527 (n=220 Folio-Einheiten).Häufigste Vorgänger-Token vor qo-: shedy (191), chedy (179), qokeedy (122), shey (104), qokeey (82).Folgeprüfung (s. R63): die 12 dominanten qo--Stämme zeigen bare bereits Registertendenzen, qo--Präfigierung verschiebt sie aber bei 12/12 Stämmen zusätzlich und gerichtet Richtung Balneologisch.
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
+
+### Regel R63
+
+- **Regel-ID:** R63
+- **Name / Fokus:** qo--Präfigierung als gerichteter Balneologisch-Verstärker
+- **Formale Syntax und Bedingung:** Anlagerung von qo- an einen Stamm verschiebt dessen Registerverteilung systematisch zusätzlich Richtung Balneologisch (f75–f86) — unabhängig von der bereits vorhandenen Registerneigung des bare-Stamms.Bei Kosmologisch, Herbal A und Herbal B sinkt der Bias durch qo--Präfigierung dagegen.Ergänzt R62 (allgemeine Registerkorrelation) um eine gerichtete Komponente speziell der Präfigierung.Kontrolltest (R64) bestätigt: Effekt ist qo--spezifisch, nicht bei o-/l- in vergleichbarer Stärke reproduzierbar, t- kombiniert sich mit diesen Stämmen gar nicht.
+- **Empirische Evidenz:** 12/12 geprüfte Hochfrequenz-Stämme (keedy, keey, kain, kedy, kaiin, kal, kar, l, ky, kol, key, tedy aus R62) zeigen Balneologisch-Bias-Zunahme durch qo-, keiner zeigt Abnahme (p≈0,0002 bei Zufallsverteilung).Ø Bias Balneologisch: bare 1,10 → qo+Stamm 2,16. Stärkste Einzelfälle: l (0,86→3,29), kedy (1,92→2,64), kal (1,35→2,65).Gegenläufig: Ø Bias Herbal B bare 1,36 → qo+Stamm 0,55; Kosmologisch 0,54 → 0,11.
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** AB
+
+### Regel R64
+
+- **Regel-ID:** R64
+- **Name / Fokus:** qo--Balneologisch-Effekt ist präfixspezifisch (Kontrolltest gg. o-/l-/t-)
+- **Formale Syntax und Bedingung:** Der in R63 belegte Balneologisch-Verstärkungseffekt bei qo--Präfigierung zeigt sich bei o- nur schwach/uneinheitlich und bei l- gar nicht — kein generisches Präfigierungs-Artefakt, sondern an qo- als spezifisches Morphem gebunden.t- kombiniert sich mit keinem der 12 Stämme (konsistent mit R4: t- = verbale Flexion, inkompatibel mit nominalen/partikelartigen Stämmen).
+- **Empirische Evidenz:** Kontrolltest an denselben 12 Stämmen wie R63 (H-Layer, stolfi.tokenize()):qo- 12/12 Stämme mit Bias-Zunahme, Ø Δ=+1,06.o- 8/12 Zunahme, 4/12 Abnahme, Ø Δ=+0,10 (≈1/10 der qo--Stärke).l- 5/11 Zunahme, 6/11 Abnahme, Ø Δ=−0,14 (kein Trend).t- 0/12 auswertbare Kombinationen (keine einzige t+Stamm-Form im Korpus belegt).Beispiel Stamm l: bare Bias 0,86 → qo+l 3,29 (Δ+2,43) vs. o+l 2,17 (Δ+1,31).
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
 
 ## VII. Rückwärtstest-Statistik
@@ -9028,11 +9046,11 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Sprache B:** sheol, daiin, dal, ckhy, dam, sar, or
 - **Sprache A:** Identisch — alle 10 Sprache-A-Ankerwörter je Folio bestätigt (f1r: 10/10 ★★★★★)
 
-### Sprachvergleich — qo-Präfix (R1/R33)
+### Sprachvergleich — qo-Präfix (R1/R33/R62–R64)
 
-- **Merkmal:** qo-Präfix (R1/R33)
-- **Sprache B:** 8+ Belege; Kernmerkmal Spr. B ★★★★★
-- **Sprache A:** Absent in Quires I–II (0 / ~800 Token); ab Quire III präsent: 13 Belege f17r/f17v (~5%) + 8–10 in f18r/f18v (~4–5%) + ~18 in f19r/f19v (~10% = Quire-H-äquivalent, R33-Erweiterung); R37: qo-Präfix-Dopplung ab f18v; R49: y+t-Verb-Litanei f19v P.12; bC4 (f20–f21): Vollintegration bestätigt; bC3 (f22–f23) + bC1 (f24): konsistent — Quire C f17–f24 vollständig
+- **Merkmal:** qo-Präfix (R1/R33/R62–R64)
+- **Sprache B:** Dichte variiert stark je nach Register innerhalb Spr. B selbst (s. R62): Zodiak/Kosmologie niedrig, Balneologie (f75–f86) am höchsten (Ø 21,1 %) — kein einheitliches „Kernmerkmal Spr. B“, sondern Registereffekt, der in Spr.-B-Folios am stärksten ausgeprägt ist, weil dort die balneologischen Folios konzentriert sind.
+- **Sprache A:** Absent in Quires I–II (0 / ~800 Token); ab Quire III präsent: 13 Belege f17r/f17v (~5%) + 8–10 in f18r/f18v (~4–5%) + ~18 in f19r/f19v (~10% = Quire-H-äquivalent, R33-Erweiterung); R37: qo-Präfix-Dopplung ab f18v; R49: y+t-Verb-Litanei f19v P.12; bC4 (f20–f21): Vollintegration bestätigt; bC3 (f22–f23) + bC1 (f24): konsistent — Quire C f17–f24 vollständig. Die Quire-Progression deckt sich mit zunehmender Konnektiv-/Registerdichte (R62), nicht mit einem Dialektwechsel.
 
 ### Sprachvergleich — Dominanter Vokal
 
@@ -9067,8 +9085,8 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f1r
 
 - **Folio:** f1r
-- **Pflanze / Inhalt:** Kein Botanical — deklarativer Prosatext
-- **Signale und Befunde:** qo-: 0 Belege; 10/10 Sprache-A-Anker; 4 Absätze + T1–T4; rote Großinitialen (Funktion offen); Erased Key (Jim Reeds 1994); ★★★★ auf Strukturbefunden (R2-ext 260 Token, Ankerverteilung, Absatzstruktur)
+- **Pflanze / Inhalt:** Kein botanischer Bezug — deklarativer Prosatext
+- **Signale und Befunde:** qo-: 0 Belege; 10/10 Sprache-A-Anker; 4 Absätze mit Titeln T1–T4; rote Großinitialen (Funktion offen); Erased Key (Jim Reeds, 1994); ★★★★ auf Strukturbefunden (R2-ext: 260 Token, Ankerverteilung, Absatzstruktur)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f1v
@@ -9624,7 +9642,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.2.0 · Juni 2026
-Lexikon: 355 Einträge · Grammatikregeln: 57 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.3.0 · Juni 2026
+Lexikon: 355 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

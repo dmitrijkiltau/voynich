@@ -64,10 +64,10 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '9.2.0',
+  version: '9.3.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Folio-JSON-Schema refaktoriert: <code>registerType</code> und <code>languageClass</code> als normierte Kurzwerte, <code>languageA</code> durch strukturiertes <code>analysis</code>-Objekt ersetzt, <code>iconographic.r60</code> als Objekt mit <code>applicable</code>/<code>note</code>, <code>hasPlantMarker</code> hinzugefügt',
+    'qo- deckt sich mit zunehmender Konnektiv-/Registerdichte (R62), nicht mit einem Dialektwechsel.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
