@@ -2,16 +2,40 @@
   "folio": "f10r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
     "contentLabel": "Wegwarte (Cichorium)",
     "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Prognose-Tetrade chaiin·ckhy·or·aiin; chor 7×",
+    "alternatives": [
+      {
+        "taxon": "Cichorium intybus"
+      },
+      {
+        "taxon": "Centaurea cyanus"
+      }
+    ],
+    "petersenRef": "Plant 18 (Petersen)",
+    "pharmacology": "Ophthalmologische Indikation (qotchor \"Pupillen-Zeichen“, Erstbeleg P.8); Atemweg-Indikation (pchodol, Erstbeleg P.1)",
+    "signals": "Prognose-Tetrade chaiin·ckhy·or·aiin (P.4, Rückwärtstest Typ II bestätigt); chor 3× (P.6, P.8, P.9, je 3/3 Konsens); dy·dy-Dopplung P.3 (R19, Emphase); doiir Erstbeleg P.4; ykchaiin Erstbeleg P.7 (Hapax, R43 offen)",
     "confidenceStars": "★★★★"
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": [
+      "R14",
+      "R19",
+      "R60"
+    ],
+    "illustrationType": "Eine einzelne, an den rechten und unteren Seitenrand reichende Pflanze, fast bis zum oberen Seitenrand reichend. Zwei Textblöcke oberhalb der Pflanze; der zweite folgt in seinen letzten vier Zeilen dem Pflanzenumriss am rechten Rand und wird vom Blütenstiel unterbrochen.",
+    "plantMorphology": {
+      "radix": "Zwei kräftig rote, ovale Knollenstrukturen beidseits des Stängelansatzes, ohne erkennbare Faserwurzeln.",
+      "caulis": "Einzelner aufrechter, hellbrauner Stängel.",
+      "folia": "Paarweise gegenständige, gezähnte Blätter mit gewelltem Rand; Farbverlauf von Grün im unteren zu Ocker-Braun im oberen Blattbereich.",
+      "flosFructus": "Endständige, distelartige Blüte mit kräftig blauer, vielzipfliger Krone über grüner Knospe.",
+      "coloring": "Blau (Blüte), Grün-Ocker-Gradient (Blätter), leuchtend Rot (Wurzelovale)"
+    },
+    "layoutStructure": "Layout Typ A (Apex-Text). Gesamter Text liegt in den beiden oberen Paragraphenblöcken; die {plant}-Marker innerhalb P.6–P.11 markieren Therapie-Segmente auf gleicher Texthöhe, ohne Bezug zu Blatt- oder Wurzelzone."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010r_tr.txt",
     "date": "1998-12-11",

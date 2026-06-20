@@ -81,7 +81,7 @@ export const STATS = {
   version: '9.4.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Folio-Korrekturen für f1v–f7v: Metadaten und Token-Zuweisungen überarbeitet.',
+    'Folio-Korrekturen für f1v–f10v: Metadaten und Token-Zuweisungen überarbeitet.',
     'Grammatikregeln aktualisiert und erweitert; Regelbelege jetzt automatisch aus Folio-Daten abgeleitet.',
     'Übersetzer-Werkzeug überarbeitet und korrigiert.',
   ],
