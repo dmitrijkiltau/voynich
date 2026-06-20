@@ -1,6 +1,7 @@
 <script>
 	import { STATS, PREFIXES, LEXICON, FOLIO_PAGES } from '$lib';
 	import Box from '$lib/components/Box.svelte';
+	import Chip from '$lib/components/Chip.svelte';
 	import { LEXICON_ALIASES, getLexiconConfidence, getLexiconKind } from '$lib/lexicon-data';
 	import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 	import { slide } from 'svelte/transition';
@@ -204,12 +205,10 @@
 						<span class="lbl-2xs panel-label" id="lbl-input">{C.panels.input}</span>
 						<div class="input-col-badges">
 							{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
-								<span class="folio-active-badge">{loadedFolioId}</span>
+								<Chip href="#register-{folioSlug(loadedFolioId)}" corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
 							{/if}
 							{#if totalWords > 0}
-								<span class="coverage-badge" aria-label={C.coverageAriaLabel(totalKnown, totalWords)}>
-									{totalKnown}/{totalWords}
-								</span>
+								<Chip mono title={C.coverageAriaLabel(totalKnown, totalWords)}>{totalKnown}/{totalWords}</Chip>
 							{/if}
 						</div>
 					</header>
@@ -481,26 +480,6 @@
 		display: flex;
 		align-items: center;
 		gap: .3rem;
-	}
-
-	.coverage-badge {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		background: rgba(0, 0, 0, .05);
-		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
-		padding: .05rem .35rem;
-	}
-
-	.folio-active-badge {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--gold);
-		background: rgba(154, 122, 42, .08);
-		border: 1px solid rgba(154, 122, 42, .3);
-		border-radius: var(--radius);
-		padding: .05rem .35rem;
 	}
 
 	/* ── EVA input ────────────────────────────────────── */

@@ -1,8 +1,12 @@
 <script>
 	import { FOLIO_PAGES, LACUNA } from '$lib';
+	import { tick } from 'svelte';
 	import { slide } from 'svelte/transition';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import { deriveParagraphInfo, parseEvaLineTokens, folioSlug } from '$lib/eva-utils.js';
+  import Chip from './Chip.svelte';
+  import ChipsSection from './ChipsSection.svelte';
+  import { pushState } from '$app/navigation';
 
 	let open = $state(false);
 
@@ -30,7 +34,7 @@
 		if (LACUNA.has(pageId)) return 'lacuna';
 		const data = getFolioData(pageId);
 		if (!data) return 'none';
-		// TODO: compute lexicon coverage across transcription paragraphs → 'done' (Übersetzt)
+		// TODO: compute lexicon coverage across transcription paragraphs → 'done' (Übersetzt) and also display coverage percentage (clickable to fill and scroll to @sections/TranslatorSection.svelte)
 		if (data.iconographic) return 'confirmed';
 		return 'partial';
 	}
@@ -140,39 +144,6 @@
 	// folioDetail is derived synchronously from the eager-loaded JSON map.
 	const folioDetail = $derived(activeChip ? getFolioData(/** @type {ActiveChip} */(activeChip).pageId) : null);
 
-	/** 
-	 * @param {string} pageId
-	 * @param {number} quireIdx
-	 */
-	function toggleChip(pageId, quireIdx) {
-		if (activeChip?.pageId === pageId) { activeChip = null; return; }
-		activeChip = { pageId, quireIdx };
-	}
-
-	// ── Long-press → open folio markdown in new tab ──────────────────────────
-	/** @type {number|NodeJS.Timeout} */
-	let _lpTimer = 0;
-	let _lpFired = false;
-
-	/** @param {string} slug */
-	function startLongPress(slug) {
-		_lpFired = false;
-		_lpTimer = setTimeout(() => {
-			_lpFired = true;
-			window.open(`/folio/${slug}`, '_blank');
-		}, 600);
-	}
-
-	function endLongPress() {
-		clearTimeout(_lpTimer);
-	}
-
-	/** @param {string} pageId @param {number} quireIdx */
-	function handleChipClick(pageId, quireIdx) {
-		if (_lpFired) { _lpFired = false; return; }
-		toggleChip(pageId, quireIdx);
-	}
-
 	/** @param {string} pageId @param {string} quire @returns {string | null} */
 	function trUrl(pageId, quire) {
 		const m = pageId.match(/^f(\d+)(.*)$/);
@@ -239,6 +210,38 @@
 		none:      'nicht erfasst',
 		lacuna:    'nicht erhalten',
 	});
+
+	// Parse the URL and update the state
+	async function syncStateFromHash() {
+		const hash = window.location.hash;
+
+		if (hash.startsWith('#register-')) {
+			const slug = hash.slice('#register-'.length);
+
+			for (let i = 0; i < quires.length; i++) {
+				const page = quires[i].pages.find(p => folioSlug(p.id) === slug);
+				if (page) {
+					activeChip = { pageId: page.id, quireIdx: i };
+					open = true;
+					await tick();
+					document.getElementById('register-' + slug)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+					return;
+				}
+			}
+		}
+
+		activeChip = null;
+	}
+
+  // Manage the browser event listener
+  $effect(() => {
+    syncStateFromHash();
+    window.addEventListener('hashchange', syncStateFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncStateFromHash);
+    };
+  });
+
 </script>
 
 <div class="fp">
@@ -328,20 +331,23 @@
             <!-- Folio chips -->
             <div class="fp-chips">
               {#each q.pages as p (p.id)}
-                <span
+                <a
+									role="button"
                   class="fpc-chip fpc-chip--{p.st}"
                   class:fpc-chip--active={activeChip?.pageId === p.id}
                   class:fpc-chip--filtered={filterStatus !== null && p.st !== filterStatus}
                   title="{p.id} · {p.st === 'lacuna' ? 'nicht erhalten — Folio fehlt im Manuskript' : ST_LABEL[p.st]}"
-                  role="button"
                   tabindex={p.st === 'lacuna' ? -1 : 0}
-                  onpointerdown={() => { if (p.st !== 'lacuna') startLongPress(folioSlug(p.id)); }}
-                  onpointerup={endLongPress}
-                  onpointerleave={endLongPress}
-                  onpointercancel={endLongPress}
-                  onclick={() => { if (p.st !== 'lacuna') handleChipClick(p.id, qi); }}
-                  onkeydown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && p.st !== 'lacuna') handleChipClick(p.id, qi); }}
-                >{p.label}</span>
+                  href={p.st !== 'lacuna' ? '#register-' + folioSlug(p.id) : ''}
+									onclick={(e) => {
+										if (p.st === 'lacuna') e.preventDefault();
+										if (activeChip?.pageId === p.id) {
+											e.preventDefault();
+											activeChip = null;
+										  pushState('', {})
+										}
+									}}
+                >{p.label}</a>
               {/each}
             </div>
           </div>
@@ -357,7 +363,7 @@
             {@const _derived = _lines ? deriveTranscribersInfo(_lines) : null}
             {@const _transcribers = _derived?.transcribers ?? []}
             {@const _cds = _derived?.consensusDenominators ?? []}
-            <div class="fp-detail fp-detail--{q.hue}" transition:slide={{ duration: 180 }}>
+            <div id={'register-' + slug} class="fp-detail fp-detail--{q.hue}" transition:slide={{ duration: 180 }}>
 
               <!-- Header: id · badge · actions · close -->
               <div class="fp-detail-header">
@@ -434,12 +440,11 @@
                   <div class="fp-detail-ico">
                     <!-- Rule pills -->
                     {#if ico.rules?.length}
-                      <div class="fp-detail-rules">
+                      <ChipsSection label="Ikonographische Regeln">
                         {#each ico.rules as r (r)}
-												<a class="fp-detail-rule" href="#rule-{r}" onclick={(e) => e.stopPropagation()}>{r}</a>
+													<Chip variant="red" href="#rule-{r}">{r}</Chip>
                         {/each}
-                        <span class="fp-detail-ico-section-label">Ikonographischer Abgleich</span>
-                      </div>
+                      </ChipsSection>
                     {/if}
 
                     {#if ico.illustrationType}
@@ -874,6 +879,7 @@
 	}
 
 	.fpc-chip {
+		text-decoration: none;
 		display: inline-block;
 		padding: 1px 4px;
 		font-family: var(--font-mono);
@@ -885,7 +891,7 @@
 		white-space: nowrap;
 		border: 1px solid transparent;
 
-		&:hover, &.fpc-chip--active { transform: translateY(-1px); z-index: 1; }
+		&:hover, &.fpc-chip--active { transform: translateY(-2px); z-index: 1; }
 
 		&.fpc-chip--filtered { opacity: .1; pointer-events: none; }
 
@@ -1154,27 +1160,6 @@
 		border-left: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
 	}
 
-	.fp-detail-rules {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: .2rem .3rem;
-		margin-bottom: .05rem;
-	}
-
-	.fp-detail-rule {
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		padding: 0 4px;
-		line-height: 1.6;
-		border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-		border-radius: var(--radius-sm);
-		color: var(--gold);
-		background: color-mix(in srgb, var(--gold) 7%, var(--parch));
-		font-weight: 600;
-		text-decoration: none;
-	}
-
 	.fp-detail-ico-section-label {
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
@@ -1189,7 +1174,7 @@
 		gap: .1rem;
 
 		& .fp-detail-ico-key {
-			font-family: var(--font-mono);
+			font-family: var(--font-smallcaps);
 			font-size: var(--text-2xs);
 			letter-spacing: .1em;
 			text-transform: uppercase;

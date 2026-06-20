@@ -1,8 +1,11 @@
 <script>
+  import { folioSlug } from '$lib/eva-utils';
+
 	/**
 	 * @type {{
 	 *   variant?: 'default' | 'red' | 'blue' | 'green' | 'gold',
 	 *   corpus?: 'A' | 'B' | 'AB',
+	 *   register?: string,
 	 *   active?: boolean,
 	 *   disabled?: boolean,
 	 *   mono?: boolean,
@@ -16,6 +19,7 @@
 	let {
 		variant = 'default',
 		corpus = undefined,
+		register = undefined,
 		active = false,
 		disabled = false,
 		mono = false,
@@ -29,10 +33,10 @@
 	const chipClass = () => `chip--${(corpus && (corpus === 'A' ? 'blue' : corpus === 'B' ? 'green' : 'gold')) ?? variant}`;
 </script>
 
-{#if href}
+{#if href || (register && register.startsWith('f'))}
 <a
 	type="button"
-	href={href}
+	href={(register && ('#register-' + folioSlug(register))) ?? href}
 	target={target}
 	class="chip {chipClass()}"
 	class:chip--mono={mono}

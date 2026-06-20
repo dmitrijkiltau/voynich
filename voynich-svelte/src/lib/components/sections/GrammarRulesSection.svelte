@@ -1,6 +1,7 @@
 <script>
 	import { STATS, RULES, RULES_CHANGELOG } from '$lib';
 	import { getLexiconConfidence } from '$lib/lexicon-data.js';
+	import { folioSlug } from '$lib/eva-utils.js';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
@@ -137,7 +138,7 @@
 					 	</span>
 						<div class="section-content folios">
 							{#each r.folioIds.slice(0, FOLIO_DISPLAY_LIMIT) as fid (fid)}
-								<span class="folio-chip">{fid}</span>
+								<Chip href="#register-{folioSlug(fid)}" mono>{fid}</Chip>
 							{/each}
 							{#if r.folioCount > FOLIO_DISPLAY_LIMIT}
 								<span class="folio-overflow">+{r.folioCount - FOLIO_DISPLAY_LIMIT} weitere</span>
@@ -315,18 +316,6 @@
 		gap: .25rem .3rem;
 		border-left-color: var(--border);
 		padding: .4rem .7rem;
-	}
-
-	.folio-chip {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		background: var(--parch-d);
-		border: 1px solid var(--border);
-		border-radius: 3px;
-		padding: .1em .4em;
-		line-height: 1.5;
-		white-space: nowrap;
 	}
 
 	.folio-overflow {

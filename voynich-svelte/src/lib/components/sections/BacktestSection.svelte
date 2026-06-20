@@ -5,6 +5,7 @@
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { CONTENT } from '$lib/content.js';
+  import { folioSlug } from '$lib/eva-utils';
 
 	const C = CONTENT.backtest;
 
@@ -72,7 +73,13 @@
 								{#if auto.length}
 									<span class="ac-row">
 										{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
-											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
+											<a
+												href={'#register-' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+												class="ac-badge"
+												class:ac-pass={r.pass === true}
+												class:ac-fail={r.pass === false}
+												class:ac-pending={r.pass === null}
+												title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</a>
 										{/each}
 									</span>
 								{:else}
@@ -109,7 +116,13 @@
 								{#if auto.length}
 									<span class="ac-row">
 										{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
-											<span class="ac-badge" class:ac-pass={r.pass === true} class:ac-fail={r.pass === false} class:ac-pending={r.pass === null} title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</span>
+											<a
+												href={'#register-' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+												class="ac-badge"
+												class:ac-pass={r.pass === true}
+												class:ac-fail={r.pass === false}
+												class:ac-pending={r.pass === null}
+												title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</a>
 										{/each}
 									</span>
 								{:else}
@@ -261,6 +274,7 @@
 	}
 
 	.ac-badge {
+		text-decoration: none;
 		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
 		padding: 0 5px;
