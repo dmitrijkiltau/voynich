@@ -149,6 +149,48 @@ ACTION: DELETE
 
 ---
 
+## D2. Grammatik-Präfixe / Suffixe
+
+Neue Einträge:
+
+```
+TARGET: GRAMMAR_SUFFIX
+FIELDS: eva|heb|fn|stars
+VALUES:
+- -t|תָּם|„vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden|3
+```
+
+Bestehenden Eintrag aktualisieren:
+
+```
+TARGET: GRAMMAR_PREFIX
+ACTION: UPDATE
+FIELDS: eva|fn
+VALUES:
+- t-|Imperfekt 3. Pers. Sg. Fem. / 2. Pers. (aktualisierte Beschreibung)
+```
+
+Eintrag entfernen:
+
+```
+TARGET: GRAMMAR_SUFFIX
+ACTION: DELETE
+VALUES:
+- -t
+```
+
+**Erlaubte `TARGET`-Werte:** `GRAMMAR_SUFFIX` | `GRAMMAR_PREFIX`
+
+**Felder:**
+- `eva`: EVA-Notation (Präfixe mit rechtem Bindestrich, z. B. `t-`; Suffixe mit linkem Bindestrich, z. B. `-t`)
+- `heb`: Hebräisches Äquivalent
+- `fn`: Funktionsbeschreibung (freier Text; bei Präfixen auch `ex_eva`/`ex_heb` als Beispiele möglich)
+- `stars`: Konfidenz als Zahl (1–5); wird als Sternzeichen gespeichert (z. B. `3` → `★★★`)
+
+MERKEN: **Automatisch berechnet — NIEMALS manuell setzen** gilt hier nicht; alle vier Felder sind manuell pflegbar.
+
+---
+
 ## E. Rückwärtstests
 
 Nur bei tatsächlichem Korpusfund. Der Import fügt ausschließlich **Typ-II-Einträge** hinzu — Typ-I-Anker sind eingefroren.

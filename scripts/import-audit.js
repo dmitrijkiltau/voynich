@@ -25,7 +25,8 @@ const DRY   = !process.argv.includes('--write');
 const LEXICON_PATH  = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
 const RULES_PATH    = resolve(__dir, '../voynich-svelte/src/lib/grammar-rules-data.js');
 const FOLIOS_DIR    = resolve(__dir, '../voynich-svelte/src/lib/folios');
-const BACKTEST_PATH = resolve(__dir, '../voynich-svelte/src/lib/backtest-data.js');
+const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/backtest-data.js');
+const GRAMMAR_DATA_PATH = resolve(__dir, '../voynich-svelte/src/lib/grammar-data.js');
 
 // ── Generic helpers ───────────────────────────────────────────────────────────
 
@@ -115,6 +116,7 @@ function detectType(block) {
   if (targets.some(t => t === 'STEM_WORDS' || t === 'ALIAS'
                      || /^PREF_/.test(t) || /^SYNTAX_/.test(t))) return 'lexicon';
   if (targets.some(t => t === 'BACKTEST')) return 'backtest';
+  if (targets.some(t => t === 'GRAMMAR_SUFFIX' || t === 'GRAMMAR_PREFIX')) return 'grammar';
   return null;
 }
 
@@ -1068,6 +1070,244 @@ function applyBacktestEntries({ entries, updateEntries, deleteEntries = [], chec
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// GRAMMAR (Section D2)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const GRAMMAR_ARRAY_MAP = {
+  GRAMMAR_SUFFIX: 'GRAMMAR_SUFFIXES',
+  GRAMMAR_PREFIX: 'GRAMMAR_PREFIXES',
+};
+
+const GRAMMAR_FIELD_ORDER = ['eva', 'heb', 'fn', 'ex_eva', 'ex_heb', 'stars'];
+
+function fmtGrammarVal(v) {
+  return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+}
+
+function formatGrammarEntry(entry) {
+  const fields = GRAMMAR_FIELD_ORDER.filter(k => k in entry);
+  return '  { ' + fields.map(k => `${k}: ${fmtGrammarVal(entry[k])}`).join(', ') + ' },';
+}
+
+function discoverGrammarArrays(src) {
+  const result = new Map();
+  const lines = src.split('\n');
+  let inArray = false, arrName = '', evaValues = new Set();
+  for (const line of lines) {
+    if (!inArray) {
+      if (line.trimEnd().endsWith('[')) {
+        const m = line.match(/export const (\w+)/);
+        if (m) { inArray = true; arrName = m[1]; evaValues = new Set(); }
+      }
+    } else {
+      if (line.trim() === '];') { result.set(arrName, evaValues); inArray = false; }
+      else { const em = line.match(/\beva:\s*'([^']+)'/); if (em) evaValues.add(em[1]); }
+    }
+  }
+  return result;
+}
+
+function updateGrammarEntryInSrc(src, arrayName, updateEntry) {
+  const { eva, ...fieldsToUpdate } = updateEntry;
+  if (!Object.keys(fieldsToUpdate).length) return { src, updated: false };
+
+  const lines = src.split('\n');
+  const out   = [];
+  let inArray = false, arrName = '', updated = false;
+
+  for (const line of lines) {
+    if (!inArray) {
+      out.push(line);
+      if (line.trimEnd().endsWith('[')) {
+        const m = line.match(/export const (\w+)/);
+        if (m) { inArray = true; arrName = m[1]; }
+      }
+    } else {
+      if (line.trim() === '];') { inArray = false; out.push(line); continue; }
+      if (arrName === arrayName) {
+        const em = line.match(/\beva:\s*'([^']+)'/);
+        if (em && em[1] === eva) {
+          let newLine = line;
+          for (const [field, value] of Object.entries(fieldsToUpdate)) {
+            const re = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const rx = new RegExp(`(\\b${re}:\\s*)'[^']*'`);
+            const formatted = fmtGrammarVal(value);
+            if (rx.test(newLine)) newLine = newLine.replace(rx, (_, prefix) => `${prefix}${formatted}`);
+          }
+          if (newLine !== line) updated = true;
+          out.push(newLine);
+          continue;
+        }
+      }
+      out.push(line);
+    }
+  }
+  return { src: out.join('\n'), updated };
+}
+
+function deleteGrammarEntryInSrc(src, arrayName, eva) {
+  const lines = src.split('\n');
+  const out   = [];
+  let inArray = false, arrName = '', deleted = false;
+
+  for (const line of lines) {
+    if (!inArray) {
+      out.push(line);
+      if (line.trimEnd().endsWith('[')) {
+        const m = line.match(/export const (\w+)/);
+        if (m) { inArray = true; arrName = m[1]; }
+      }
+    } else {
+      if (line.trim() === '];') { inArray = false; out.push(line); continue; }
+      if (arrName === arrayName) {
+        const em = line.match(/\beva:\s*'([^']+)'/);
+        if (em && em[1] === eva) { deleted = true; continue; }
+      }
+      out.push(line);
+    }
+  }
+  return { src: out.join('\n'), deleted };
+}
+
+function parseGrammarBlock(block) {
+  const results = [];
+  for (const sub of block.split(/^---$/m)) {
+    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
+    let target = null, fieldDefs = [], action = 'insert';
+    const entries = [];
+    let collectingValues = false;
+
+    for (const line of lines) {
+      if (line.startsWith('TARGET:')) { target = line.slice('TARGET:'.length).trim(); continue; }
+      if (line.startsWith('ACTION:')) {
+        const a = line.slice('ACTION:'.length).trim().toUpperCase();
+        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
+        continue;
+      }
+      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
+      if (line === 'VALUES:') { collectingValues = true; continue; }
+      if (collectingValues && line.startsWith('-')) {
+        const valStr = line.slice(1).trim();
+        if (action === 'delete') {
+          const eva = valStr.split('|')[0].trim();
+          if (eva) entries.push({ eva });
+        } else {
+          const vals = splitPipe(valStr);
+          const entry = {};
+          fieldDefs.forEach(({ name }, i) => {
+            const v = (vals[i] ?? '').trim();
+            if (!v || v === '.') return;
+            if (name === 'stars') {
+              const n = parseInt(v, 10);
+              entry[name] = isNaN(n) ? v : '★'.repeat(n);
+            } else {
+              entry[name] = v;
+            }
+          });
+          if (entry.eva) entries.push(entry);
+        }
+      }
+    }
+    if (target && entries.length) results.push({ target, action, entries });
+  }
+  return results;
+}
+
+function applyGrammarBlocks(grammarBlocks) {
+  let src = readFileSync(GRAMMAR_DATA_PATH, 'utf-8');
+  const arrays   = discoverGrammarArrays(src);
+  const toInsert = new Map();
+  const toUpdate = new Map();
+  const toDelete = new Map();
+  const warnings = [];
+
+  for (const { target, action, entries } of grammarBlocks) {
+    const arrName = GRAMMAR_ARRAY_MAP[target];
+    if (!arrName) { warnings.push(`unknown grammar target "${target}" — skipping`); continue; }
+    if (!arrays.has(arrName)) { warnings.push(`array "${arrName}" not found in grammar-data.js — skipping`); continue; }
+    const evaValues = arrays.get(arrName);
+
+    for (const entry of entries) {
+      if (action === 'delete') {
+        if (!evaValues.has(entry.eva)) { warnings.push(`eva "${entry.eva}" not found in ${arrName} — skipping delete`); continue; }
+        if (!toDelete.has(arrName)) toDelete.set(arrName, []);
+        toDelete.get(arrName).push(entry.eva);
+      } else if (action === 'update') {
+        if (!evaValues.has(entry.eva)) { warnings.push(`eva "${entry.eva}" not found in ${arrName} — skipping update`); continue; }
+        if (!toUpdate.has(arrName)) toUpdate.set(arrName, []);
+        toUpdate.get(arrName).push(entry);
+      } else {
+        if (evaValues.has(entry.eva)) { warnings.push(`eva "${entry.eva}" already exists in ${arrName} — skipping`); continue; }
+        if (!toInsert.has(arrName)) toInsert.set(arrName, []);
+        toInsert.get(arrName).push(entry);
+      }
+    }
+  }
+
+  for (const w of warnings) console.warn(`⚠ ${w}`);
+
+  // Insert new entries before closing `];` of each target array
+  const insertResults = new Map();
+  if (toInsert.size) {
+    const lines = src.split('\n');
+    const out   = [];
+    let inArray = false, arrName = '';
+    for (const line of lines) {
+      if (!inArray) {
+        out.push(line);
+        if (line.trimEnd().endsWith('[')) {
+          const m = line.match(/export const (\w+)/);
+          if (m) { inArray = true; arrName = m[1]; }
+        }
+      } else {
+        if (line.trim() === '];') {
+          if (toInsert.has(arrName)) {
+            for (const entry of toInsert.get(arrName)) out.push(formatGrammarEntry(entry));
+            insertResults.set(arrName, toInsert.get(arrName).length);
+          }
+          out.push(line); inArray = false; arrName = '';
+        } else {
+          out.push(line);
+        }
+      }
+    }
+    src = out.join('\n');
+  }
+
+  // Update existing entries in-place
+  const updateResults = new Map();
+  for (const [arrName, entries] of toUpdate) {
+    for (const entry of entries) {
+      const { src: newSrc, updated } = updateGrammarEntryInSrc(src, arrName, entry);
+      src = newSrc;
+      if (updated) {
+        if (!updateResults.has(arrName)) updateResults.set(arrName, []);
+        updateResults.get(arrName).push(entry);
+      } else {
+        console.warn(`⚠ Could not update "${entry.eva}" in ${arrName} — no matching fields found`);
+      }
+    }
+  }
+
+  // Delete entries
+  const deleteResults = new Map();
+  for (const [arrName, evaList] of toDelete) {
+    for (const eva of evaList) {
+      const { src: newSrc, deleted } = deleteGrammarEntryInSrc(src, arrName, eva);
+      src = newSrc;
+      if (deleted) {
+        if (!deleteResults.has(arrName)) deleteResults.set(arrName, []);
+        deleteResults.get(arrName).push(eva);
+      } else {
+        console.warn(`⚠ Could not delete "${eva}" from ${arrName} — not found`);
+      }
+    }
+  }
+
+  return { src, insertResults, toInsert, updateResults, deleteResults, warnings };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // MAIN
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -1198,6 +1438,41 @@ for (const block of blocks) {
       }
 
       if (!DRY) writeFileSync(RULES_PATH, src, 'utf-8');
+    }
+
+    // ── Grammar ───────────────────────────────────────────────────────────
+    if (type === 'grammar') {
+      const grammarBlocks = parseGrammarBlock(content);
+      const { src, toInsert, insertResults, updateResults, deleteResults } = applyGrammarBlocks(grammarBlocks);
+
+      for (const [arrName, count] of insertResults) {
+        const entries = toInsert.get(arrName) ?? [];
+        if (DRY) {
+          console.log(`grammar: would add ${count} entry/entries to ${arrName}:`);
+          for (const e of entries) console.log('  ' + formatGrammarEntry(e));
+        } else {
+          console.log(`grammar: added ${count} entry/entries to ${arrName}`);
+        }
+      }
+      for (const [arrName, entries] of updateResults) {
+        if (DRY) {
+          console.log(`grammar: would update ${entries.length} entry/entries in ${arrName}:`);
+          for (const e of entries) {
+            const { eva, ...fields } = e;
+            console.log(`  "${eva}": ${Object.keys(fields).join(', ')}`);
+          }
+        } else {
+          console.log(`grammar: updated ${entries.length} entry/entries in ${arrName}: ${entries.map(e => e.eva).join(', ')}`);
+        }
+      }
+      for (const [arrName, evaList] of deleteResults) {
+        if (DRY) {
+          console.log(`grammar: would delete ${evaList.length} entry/entries from ${arrName}: ${evaList.join(', ')}`);
+        } else {
+          console.log(`grammar: deleted ${evaList.length} entry/entries from ${arrName}: ${evaList.join(', ')}`);
+        }
+      }
+      if (!DRY) writeFileSync(GRAMMAR_DATA_PATH, src, 'utf-8');
     }
 
     // ── Backtest ────────────────────────────────────────────────────────────
