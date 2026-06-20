@@ -2,6 +2,8 @@
 	import { STATS, RULES, RULES_CHANGELOG } from '$lib';
 	import { getLexiconConfidence } from '$lib/lexicon-data.js';
 	import Box from '$lib/components/Box.svelte';
+	import Chip from '$lib/components/Chip.svelte';
+	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	const C = CONTENT.grammarRules;
@@ -10,6 +12,27 @@
 
 	/** @type {Record<string, boolean>} */
 	let expanded = $state({});
+
+	let filterCorpus = $state(/** @type {'' | 'A' | 'B' | 'AB'} */ (''));
+	let filterStars  = $state(0);
+
+	/** @type {{ corpus: 'A' | 'B' | 'AB', variant: 'blue' | 'green' | 'gold' }[]} */
+	const CORPUS_CHIPS = [
+		{ corpus: 'A',  variant: 'blue'  },
+		{ corpus: 'B',  variant: 'green' },
+		{ corpus: 'AB', variant: 'gold'  },
+	];
+	const STAR_OPTIONS = [...new Set(RULES.map(r => r.confidenceStars))].sort((a, b) => a - b);
+
+	const filteredRules = $derived(RULES.filter(r => {
+		if (filterCorpus && r.corpus !== filterCorpus) return false;
+		if (filterStars  && r.confidenceStars !== filterStars) return false;
+		return true;
+	}));
+
+	const hasFilter = $derived(!!(filterCorpus || filterStars));
+
+	function clearFilters() { filterCorpus = ''; filterStars = 0; }
 
 	/**
 	 * Parse the syntax string and replace semicolons outside of parentheses with line breaks.
@@ -50,7 +73,7 @@
 <section class="section" id="grammar-rules">
 	<h2>{C.title}</h2>
 
-	<p>{@html C.introHtml(RULES.length, STATS.validatedRules)}</p>
+	<p>{@html C.introHtml(RULES.length, STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
 
 	<div class="updates-box hidden-print">
 		<Box variant="hl" title={C.changelogTitle}>
@@ -62,8 +85,31 @@
 		</Box>
 	</div>
 
+	<div class="rules-filter hidden-print">
+		<ChipsSection label="Korpus">
+			{#each CORPUS_CHIPS as { corpus, variant } (corpus)}
+				<Chip {variant} active={filterCorpus === corpus} onclick={() => { filterCorpus = filterCorpus === corpus ? '' : corpus; }}>
+					{corpus}
+				</Chip>
+			{/each}
+		</ChipsSection>
+		<ChipsSection label="Konfidenz">
+			{#each STAR_OPTIONS as s (s)}
+				<Chip active={filterStars === s} onclick={() => { filterStars = filterStars === s ? 0 : s; }}>
+					{'★'.repeat(s)}{'☆'.repeat(5 - s)}
+				</Chip>
+			{/each}
+		</ChipsSection>
+		{#if hasFilter}
+			<div class="filter-meta">
+				<span class="filter-count">{filteredRules.length} / {RULES.length}</span>
+				<button type="button" class="filter-clear" onclick={clearFilters}>✕</button>
+			</div>
+		{/if}
+	</div>
+
 	<div class="rules-list">
-		{#each RULES as r (r.id)}
+		{#each filteredRules as r (r.id)}
 			{@const citations = parseCitations(r.evidence)}
 			{@const isExpanded = !!expanded[r.id]}
 			{@const hidden = Math.max(0, citations.length - CITATION_LIMIT)}
@@ -120,6 +166,38 @@
 <style>
 	#grammar-rules {
 		container-type: inline-size;
+	}
+
+	.rules-filter {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: .5rem .9rem;
+		margin-bottom: 1.1rem;
+	}
+
+	.filter-meta {
+		display: flex;
+		align-items: center;
+		gap: .4rem;
+		margin-left: auto;
+	}
+
+	.filter-count {
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+	}
+
+	.filter-clear {
+		all: unset;
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		cursor: pointer;
+		line-height: 1;
+		padding: .15em .3em;
+		border-radius: var(--radius-sm);
+
+		&:hover { color: var(--ink); }
 	}
 
 	.updates-box {

@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.4.0 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.4.1 · Juni 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -28,13 +28,12 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.4.0:**
+**Korrekturen in v9.4.1:**
 
-- Folio-Korrekturen für f1v–f7v: Metadaten und Token-Zuweisungen überarbeitet.
-- Grammatikregeln aktualisiert und erweitert; Regelbelege jetzt automatisch aus Folio-Daten abgeleitet.
-- Übersetzer-Werkzeug überarbeitet und korrigiert.
+- Eva-Eingabeleiste, um Sprünge zum Übersetzer zu minimieren.
+- Grammatikregel-Filter hinzugefügt.
 
-### Kernbefunde — Version 9.4.0
+### Kernbefunde — Version 9.4.1
 
 | Eigenschaft | Wert |
 | --- | --- |
@@ -355,7 +354,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** אוֹר
 - **Typ:** Stammwort
 - **Bedeutung:** Licht (Kurzform)
-- **Linguistischer Kontext:** Zeilenabschluss häufig / R40 (a)+(c) erfüllt; 73 Folios; Schwesterform or / Kurzform: or
+- **Linguistischer Kontext:** Zeilenabschluss häufig / Kurzform: or
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f8v P.6 (H/C/F/U 4/4), f9v P.5 (H/C/F/U 4/4), f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f90r2, f95v1, f95v2, f96v, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
@@ -551,7 +550,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** חֹק+עַיִן
 - **Typ:** Stammwort
 - **Bedeutung:** Vorschrift des Auges
-- **Linguistischer Kontext:** medizinisch / R43-Kandidat; 3 Folios (f1r/f8v/f47r); Erstbeleg f1r H only — schwacher Konsens / Schwesterform: chokchy
+- **Linguistischer Kontext:** medizinisch / Schwesterform: chokchy
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r, f112v, f113r
@@ -1589,21 +1588,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
 
-### Lexikoneintrag: daid
-
-- **Wort (EVA-Transkription):** daid
-- **Hebräische Entsprechung:** דַּאִידַּ
-- **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** d- + ai + d-
-- **Bedeutung:** ? / dauerhaft ≈
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f24v P.7 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
-- **Korpus:** A
-
 ### Lexikoneintrag: daiir
 
 - **Wort (EVA-Transkription):** daiir
@@ -1788,7 +1772,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** dchorol
 - **Hebräische Entsprechung:** דְּכְּאוֹרעֹלְ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** d- + k- + or + ol-
+- **Morphologie:** d- + k- + or + ol
 - **Bedeutung:** von der Pupille hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -2931,7 +2915,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** kchorl
 - **Hebräische Entsprechung:** כְּחֹרלְ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** k- + chor + l-
+- **Morphologie:** k- + chor + -l
 - **Bedeutung:** wie die Pupille hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -3036,7 +3020,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** koshet
 - **Hebräische Entsprechung:** כֹּשֵׁתְּ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** k- + she + t-
+- **Morphologie:** k- + she + -t
 - **Bedeutung:** Scheol-Vollständigkeit
 - **Linguistischer Kontext:** Schlussformel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -4142,7 +4126,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** fochof
 - **Hebräische Entsprechung:** פֹכֹפְ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** p- + k- + p-
+- **Morphologie:** p- + k- + p
 - **Bedeutung:** Mund/Kehle-alles / Kehlenbereich
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -4561,7 +4545,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** qokoral
 - **Hebräische Entsprechung:** וְכְּאֹרעַלְ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** qo- + k- + or + ol-
+- **Morphologie:** qo- + k- + or + ol
 - **Bedeutung:** und wie Licht-auf
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -5566,7 +5550,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** ydals
 - **Hebräische Entsprechung:** יְדַּלְשׁ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** y- + dal + sh-
+- **Morphologie:** y- + dal + sh
 - **Bedeutung:** er wird Schwäche läutern
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -6391,7 +6375,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** daiinol
 - **Hebräische Entsprechung:** דִּינעַל
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** daiin + ol-
+- **Morphologie:** daiin + ol
 - **Bedeutung:** Urteil über [etwas]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -6406,7 +6390,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** daiity
 - **Hebräische Entsprechung:** דִּינתּ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** daiin + t-
+- **Morphologie:** daiin + -t + y
 - **Bedeutung:** Urteils-tav / juristische Abschlussform
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -6960,7 +6944,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** otly
 - **Hebräische Entsprechung:** אוֹתלֵ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** ot + l-
+- **Morphologie:** ot + -l
 - **Bedeutung:** Zeichen zu/für
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -7259,13 +7243,13 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** shocthy
 - **Hebräische Entsprechung:** שׁוֹכְּתיְ
 - **Typ:** Ableitung
-- **Morphologie:** sho + k- + t- + -y
+- **Morphologie:** sho + cthy
 - **Bedeutung:** vollständiges Scheol
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Linguistischer Kontext:** Vollform: cthy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f15r P.8 (H/F/U 3/4, Erstbeleg), f16r P2.5 (H/F 2/3), f20v P.7 (H/C/F/U 4/4), f25r, f28r, f29r, f54v, f68v2, f99v, f102r1, f107v
-- **Zugehörige Regeln:** R2, R41, R43
+- **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB (A-dominant)
 
@@ -7363,7 +7347,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** shot
 - **Hebräische Entsprechung:** שׁוֹתְּ
 - **Typ:** Ableitung
-- **Morphologie:** sho + t-
+- **Morphologie:** sho + -t
 - **Bedeutung:** vollständiges Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -7378,13 +7362,13 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** shotoly
 - **Hebräische Entsprechung:** שׁוֹתּעוֹליְ
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** sho + t- + ol + -y
+- **Morphologie:** sho + -t + ol + -y
 - **Bedeutung:** Scheol-Last hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f22v P.13 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
+- **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 - **Korpus:** A
 
@@ -7393,13 +7377,13 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** shoty
 - **Hebräische Entsprechung:** שׁוֹתְּיְ
 - **Typ:** Ableitung
-- **Morphologie:** sho + t- + -y
+- **Morphologie:** sho + -t + -y
 - **Bedeutung:** vollständiges Scheol von ihm
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f14r P.10 (H/C/F 3/3, Erstbeleg), f15r P.12 (H/C/F/U 4/4), f22v P.4 (H/C/F/U 4/4), f29v, f58r, f72v1
-- **Zugehörige Regeln:** R2, R41, R43
+- **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB (A-dominant)
 
@@ -7423,7 +7407,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** sholol
 - **Hebräische Entsprechung:** שׁוֹלעַל
 - **Typ:** Ableitung (R43 Kandidat)
-- **Morphologie:** shol + ol-
+- **Morphologie:** shol + ol
 - **Bedeutung:** Scheol über [etwas]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -7873,6 +7857,13 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Funktion:** Zodiak-Suffix -ary: Vokalhelfer + resch + Yod; Sternlabel-Register (R52a)
 - **Konfidenz-Bewertung:** ★★★★
 
+### Grammatik-Suffix: -t
+
+- **EVA-Suffix:** -t
+- **Hebräisch:** תָּם
+- **Funktion:** „vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden; Basisbeleg shot (sho+-t, 3 Folios, voller Konsens), regelmäßig weiter suffigiert (shoty, shotoly)
+- **Konfidenz-Bewertung:** ★★★
+
 **Verb-Paradigma y+k+[Terminus] — 6 bestätigt + 3 Kandidaten**
 
 ### Verb-Paradigma: ykchaiin
@@ -7965,7 +7956,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-59 Regeln gesamt: **48 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten**. **Regelmoratorium beendet (v9.4.0)** — Verhältnis 48:11 = 4,36:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+59 Regeln gesamt: **48 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten** · 7 Regeln ★★★★★ · Verhältnis 4,36:1 (Ziel ≥ 1,5:1)
 
 ### Regel R1
 
@@ -9244,14 +9235,14 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 
 - **Folio:** f10r
 - **Pflanze / Inhalt:** Wegwarte (Cichorium)
-- **Signale und Befunde:** Prognose-Tetrade chaiin·ckhy·or·aiin; chor 7×
+- **Signale und Befunde:** Prognose-Tetrade chaiin·ckhy·or·aiin (P.4, Rückwärtstest Typ II bestätigt); chor 3× (P.6, P.8, P.9, je 3/3 Konsens); dy·dy-Dopplung P.3 (R19, Emphase); doiir Erstbeleg P.4; ykchaiin Erstbeleg P.7 (Hapax, R43 offen)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f10v
 
 - **Folio:** f10v
 - **Pflanze / Inhalt:** Convolvulus / Glockenblume
-- **Signale und Befunde:** daiin 8× (Rekord); shoiin×2; dsho=; chckhan=
+- **Signale und Befunde:** daiin 8× (Rekord, präsenzbasiert P.1×2, P.2×2, P.4, P.5×2, P.7); shoiin×2 (P.4, P.6 — Erstbeleg, Doppelbeleg auf demselben Folio); dy= Kolophon P.3; chckhan= Kolophon P.7 (Erstbeleg, Hapax auf diesem Folio, R43 offen)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f11r
@@ -9695,7 +9686,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.4.0 · Juni 2026
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.4.1 · Juni 2026
 Lexikon: 357 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

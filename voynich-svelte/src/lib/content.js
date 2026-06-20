@@ -207,10 +207,10 @@ export const CONTENT = {
   // ── VII. Grammatikregeln ───────────────────────────────────────────────────
   grammarRules: {
     title: _navLabel('grammar-rules'),
-    introHtml: (/** @type {number} */ total, /** @type {number} */ validated) => {
+    introHtml: (/** @type {number} */ total, /** @type {number} */ validated, /** @type {number} */ fiveStars) => {
       const candidates = total - validated;
-      const ratio = (validated / candidates).toFixed(2).replace('.', ',');
-      return `${total} Regeln gesamt: <strong>${validated} validiert</strong> (≥ 2 unabhängige Belege) + <strong>${candidates} Kandidaten</strong>. R14 und R20 gesichert (★★★★★). Regeln mit ⚠ im Titel sind Warnsignale ohne automatische Konfidenzreduktion. <strong>Regelmoratorium beendet (v8.1):</strong> Verhältnis ${validated}:${candidates} = ${ratio}:1 — Ziel ≥ 1,5:1 erreicht. R60+ freigegeben.`;
+      const ratio = candidates > 0 ? (validated / candidates).toFixed(2).replace('.', ',') : '—';
+      return `${total} Regeln gesamt: <strong>${validated} validiert</strong> (≥ 2 unabhängige Belege) + <strong>${candidates} Kandidaten</strong>${fiveStars ? ` · ${fiveStars} Regeln ★★★★★` : ''} · Verhältnis ${ratio}:1 (Ziel ≥ 1,5:1).`;
     },
     changelogTitle: 'Aufstufungen & Absorptionen — Versionshistorie',
     columns: {

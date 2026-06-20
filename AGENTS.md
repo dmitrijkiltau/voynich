@@ -2,7 +2,11 @@
 
 The quotations might be in the wrong format when given to you. Make sure to always correct quotation marks for the respective language (e.g., „Deutsche Zitate“ and “English quotes”).
 
-ALWAYS use CSS tokens (`_tokens.css`) for styling, and do not hardcode any colors, font sizes, etc. in the components. This ensures that the styling is consistent across the project and can be easily updated in one place if needed.
+ALWAYS use CSS tokens (`@voynich-svelte/src/_tokens.css`) for styling, and do not hardcode any colors, font sizes, etc. in the components. This ensures that the styling is consistent across the project and can be easily updated in one place if needed.
+
+Use the existing components and structure of the project when adding new content or making updates. This helps maintain consistency and makes it easier for other contributors to understand and navigate the codebase.
+
+When adding new content, make sure to follow the existing formatting and structure of the project. This includes using the same naming conventions, file structure, and coding style as the rest of the project.
 
 ## Update instructions
 
