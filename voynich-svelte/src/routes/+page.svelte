@@ -17,11 +17,24 @@ import { STATS } from '$lib';
 	import GibberishSection from '$lib/components/sections/GibberishSection.svelte';
 	import FolioRegister from '$lib/components/FolioRegister.svelte';
 	import OpenProblemsSection from '$lib/components/sections/OpenProblemsSection.svelte';
-	let evaInput        = $state('');
-	let activeSection   = $state('abstract');
-	let menuOpen        = $state(false);
-	let scrollProgress  = $state(0);
-	let lexiconFilter   = $state('');
+	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
+	let evaInput           = $state('');
+	let activeSection      = $state('abstract');
+	let menuOpen           = $state(false);
+	let scrollProgress     = $state(0);
+	let lexiconFilter      = $state('');
+	let translatorVisible  = $state(false);
+
+	$effect(() => {
+		const el = document.querySelector('#translator-tool .eva-input');
+		if (!el) return;
+		const obs = new IntersectionObserver(
+			([entry]) => { translatorVisible = entry.isIntersecting; },
+			{ threshold: 0.05 }
+		);
+		obs.observe(el);
+		return () => obs.disconnect();
+	});
 
 	$effect(() => {
 		function updateProgress() {
@@ -117,7 +130,11 @@ import { STATS } from '$lib';
 	function insertEva(text) {
 		const cur = evaInput;
 		evaInput = cur + (cur && !cur.endsWith(' ') ? ' ' : '') + text + ' ';
-		scrollTo('translator-tool');
+	}
+
+	/** @param {string} char */
+	function insertEvaChar(char) {
+		evaInput += char;
 	}
 
 	function exportMarkdown() {
@@ -228,7 +245,7 @@ import { STATS } from '$lib';
 		<TranslatorSection bind:input={evaInput} />
 
 		<!-- IV. ZEICHENMAPPING -->
-		<MappingSection onInsert={insertEva} />
+		<MappingSection onInsert={insertEvaChar} />
 
 		<!-- V. LEXIKON -->
 		<LexiconSection onInsert={insertEva} bind:filter={lexiconFilter} />
@@ -269,6 +286,8 @@ import { STATS } from '$lib';
 		</footer>
 	</main>
 </div>
+
+<FloatingEvaBar bind:input={evaInput} onTranslate={() => scrollTo('translator-tool')} hidden={translatorVisible} />
 
 <style>
 	/* ── App shell ──────────────────────────────────────── */

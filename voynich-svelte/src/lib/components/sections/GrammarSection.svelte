@@ -3,6 +3,7 @@
 	import { isConf5 } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
+	import MorphologyBuilder from '$lib/components/MorphologyBuilder.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	let { onLinkFilter = /** @type {((eva: string) => void) | undefined} */ (undefined) } = $props();
@@ -112,6 +113,9 @@
 		</div>
 	</Box>
 
+	<h3>Morphologie-Baukasten</h3>
+	<MorphologyBuilder />
+
 	<Box variant="hl" title={C.prognosisA.title}>
 		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{C.prognosisA.intro}</p>
 		<div class="schema">
@@ -180,7 +184,7 @@
     gap: 0 2rem;
 
     & > div {
-      flex: 1 1 480px;
+      flex: 1 1 640px;
       overflow-x: auto;
     }
   }
