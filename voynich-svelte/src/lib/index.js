@@ -78,10 +78,12 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '9.3.0',
+  version: '9.4.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'qo- deckt sich mit zunehmender Konnektiv-/Registerdichte (R62), nicht mit einem Dialektwechsel.',
+    'Folio-Korrekturen für f1v–f7v: Metadaten und Token-Zuweisungen überarbeitet.',
+    'Grammatikregeln aktualisiert und erweitert; Regelbelege jetzt automatisch aus Folio-Daten abgeleitet.',
+    'Übersetzer-Werkzeug überarbeitet und korrigiert.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

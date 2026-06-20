@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.3.0 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.4.0 · Juni 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -28,18 +28,20 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.3.0:**
+**Korrekturen in v9.4.0:**
 
-- qo- deckt sich mit zunehmender Konnektiv-/Registerdichte (R62), nicht mit einem Dialektwechsel.
+- Folio-Korrekturen für f1v–f7v: Metadaten und Token-Zuweisungen überarbeitet.
+- Grammatikregeln aktualisiert und erweitert; Regelbelege jetzt automatisch aus Folio-Daten abgeleitet.
+- Übersetzer-Werkzeug überarbeitet und korrigiert.
 
-### Kernbefunde — Version 9.3.0
+### Kernbefunde — Version 9.4.0
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 355 (★★★ oder höher) |
+| Bestätigte Wörter | 357 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 31 / 32 (97%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 59 (48 validiert + 11 Kandidaten) |
@@ -300,7 +302,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (355 Einträge)
+## IV. Bestätigtes Lexikon (357 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -1841,6 +1843,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 - **Korpus:** A
+
+### Lexikoneintrag: dshedy
+
+- **Wort (EVA-Transkription):** dshedy
+- **Hebräische Entsprechung:** דְּשֶׁדִּי
+- **Typ:** Ableitung
+- **Morphologie:** d- + shedy
+- **Bedeutung:** von dem, welches
+- **Linguistischer Kontext:** Basis: shedy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f41v P.2 (H/C/F/G/U 5/5, Erstbeleg), f43r P.9 (H/C/F/U 4/4), f43v P.13 (H/C/F/G/U 5/5), f48v, f57r, f65v, f75r, f76r, f76v, f77r, f78r, f78v, f80r, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, f86v3, f95r2, f105v, f106r, f108v, f115r
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: dsheor
 
@@ -4493,6 +4510,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: qokeey
+
+- **Wort (EVA-Transkription):** qokeey
+- **Hebräische Entsprechung:** וְכֵּי
+- **Typ:** Ableitung
+- **Morphologie:** qo- + keey
+- **Bedeutung:** und weil
+- **Linguistischer Kontext:** Basis: keey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f3r (P.13, P.14, Erstbeleg), f17v P.8 (H/C/F 3/3), f23r P.4 (H/C/F 3/3), f31r, f34r, f34v, f38v, f41r, f42v, f43v, f52v, f54v, f56r, f58v, f66r, f67v1, f68r3, f68v2, f69r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f90r1, f90v2, f94v, f95v1, f95v2, f99r, f99v, f100r, f100v, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f115r, f115v, f116r
+- **Zugehörige Regeln:** R2, R19, R41, R43
+- **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: qokol
 
@@ -7933,13 +7965,13 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-59 Regeln gesamt: **48 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten**. **Regelmoratorium beendet (v9.3.0)** — Verhältnis 48:11 = 4,36:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
+59 Regeln gesamt: **48 validiert** (≥ 2 unabhängige Belege) + **11 Kandidaten**. **Regelmoratorium beendet (v9.4.0)** — Verhältnis 48:11 = 4,36:1 ≥ 1,5:1. R60+ freigegeben. R2-ext (v7.5): explizite o-Positionsregel mit Negativtest. R14 und R20 gesichert (★★★★★).
 
 ### Regel R1
 
 - **Regel-ID:** R1
 - **Name / Fokus:** qo- = וְ (Vav conjunctive) — ausschließlich Sprache B in Quires A+B
-- **Formale Syntax und Bedingung:** ^qo- (Verbundpräfix) im Regelfall ausschließlich in Spr. BSpr. A Quire A: absent im Regelfall — f001r 0/260 Tokens; f2r Frühbefund → s. §E + R33Gilt mit vollem Geltungsbereich nur für Quires A+B — s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)
+- **Formale Syntax und Bedingung:** ^qo- (Verbundpräfix) im Regelfall ausschließlich in Spr. B; Spr. A Quire A: absent im Regelfall — f001r 0/260 Tokens; f2r Frühbefund → s. §E + R33; Gilt mit vollem Geltungsbereich nur für Quires A+B — s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)
 - **Empirische Evidenz:** qokedam, qokol, qokeedy (f57r, f103r); f001r Spr. A: 0 Belege in 260 Tokens ★★★★★; Ausnahmen ab Quire C: s. R33 (emergierend) + R47 (Quire H vollständig integriert)
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
@@ -7948,7 +7980,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R2
 - **Name / Fokus:** **o-Positionsdetermination**
-- **Formale Syntax und Bedingung:** ^o → עַ (Ayin, konsonantisch) — ausnahmslos[wortintern]o → ֹ (Ḥolam, Vokalmarker) — ausnahmslosKein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant _oder_ Vokalmarker)**Negativtest:** 0 Gegenbeispiele in 140+ Einträgen
+- **Formale Syntax und Bedingung:** ^o → עַ (Ayin, konsonantisch) — ausnahmslos; [wortintern]o → ֹ (Ḥolam, Vokalmarker) — ausnahmslos; Kein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant _oder_ Vokalmarker); **Negativtest:** 0 Gegenbeispiele in 140+ Einträgen
 - **Empirische Evidenz:** Wortanfang → Ayin: okol, okoldm, okaiin, odol, okaiin, otor, otam, okchan; wortintern → Ḥolam: qokol (קוֹ+כֹּל), okoldm (עַל+כֹּל+דָּם), sokar, ytor, ychor, shol; Negativtest (v7.5): 0 Gegenbeispiele in 140+ Lexikoneinträgen ✓
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
@@ -7958,7 +7990,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R3
 - **Name / Fokus:** y-initiale Wörter = Imperfekt 3. Sg. Mask.
 - **Formale Syntax und Bedingung:** ^y → Yiqtol 3. Sg. Mask.
-- **Empirische Evidenz:** yteechy, yshdal, ykchaiin, ycheor, ychor; f1r: ykal, ykaiin, yshey, ycho, yto, ycheey (6 neue Belege) — >11 Belege / ≥8 Folios
+- **Empirische Evidenz:** yteechy, yshdal, ykchaiin, ycheor, ychor; f1r: ykal, ykaiin, yshey, ycho, yto, ycheey (6 neue Belege)
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
@@ -8020,8 +8052,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R11
 - **Name / Fokus:** Paragraphen-Ende mit = = Abschlussformel
-- **Formale Syntax und Bedingung:** Token X= in Finalposition → Kolophon-Abschluss_Sektionsabschluss-Variante: odaiim= (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)_
-- **Empirische Evidenz:** kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar=; f8r P2.12 chotol=, P3.20 chal=, T1.8 daiin=, T2.13 okokchodm=, T3.21 sair= (5 f8r-Belege) — 10+ Belege. _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._
+- **Formale Syntax und Bedingung:** Token X= in Finalposition → Kolophon-Abschluss; _Sektionsabschluss-Variante: odaiim= (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)_
+- **Empirische Evidenz:** kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f1r T1–T4 (alle 6 Transkriptoren einig); f1v P4-Kolophon chokody=, P10-Kolophon chodar=; f8r P2.12 chotol=, P3.20 chal=, T1.8 daiin=, T2.13 okokchodm=, T3.21 sair= (5 f8r-Belege). _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
@@ -8047,8 +8079,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R14
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
-- **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose**Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓_Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_**Farbcode (dreistufig ★★★★★):**Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege)Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege)Ebene 3: Grün = prescribiert (Text vorhanden)_Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
-- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — Beleg 15 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
+- **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose; **Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:; ↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓; _Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_; **Farbcode (dreistufig ★★★★★):**; Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege); Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege); Ebene 3: Grün = prescribiert (Text vorhanden); _Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
+- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant's flower" — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f031r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — 15 Wurzel-Belege; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
@@ -8056,8 +8088,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R15
 - **Name / Fokus:** **Paradigma-Wiederholungsreihen** (×2–×5)
-- **Formale Syntax und Bedingung:** **Typ A:** X · X (direkt nebeneinander)**Typ B:** X · [ZT] · X (mit Zwischentext)**Typ B-Dreistufig:** Verb → Nomen → Direktional mit Zwischentext**Typ C:** Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol)_**Typ D** (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)_
-- **Empirische Evidenz:** f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·**chor**·sheey·ysheol·**chor**·chol·daiin·chkaiin= — Typ B, 4. Beleg); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B, 5. Beleg); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal, 6. Beleg); f1r P3.L15 (chol·chol — Typ A, 7. Beleg, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 8. Beleg, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 9. Beleg, 4/4); f29r P.8 (shor·chor·sho — Typ C, 10. Beleg); f33v P.6 (chdy·chdy — Typ A, 11. Beleg); f34r P.5 (shedy·shedy — Typ A, 12. Beleg); f34r P.13 (qokar·qokar — Typ B, 13. Beleg) — 13 Belege / 9 Folios → ★★★★★
+- **Formale Syntax und Bedingung:** **Typ A:** X · X (direkt nebeneinander); **Typ B:** X · [ZT] · X (mit Zwischentext); **Typ B-Dreistufig:** Verb → Nomen → Direktional mit Zwischentext; **Typ C:** Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol); _**Typ D** (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)_
+- **Empirische Evidenz:** f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·**chor**·sheey·ysheol·**chor**·chol·daiin·chkaiin= — Typ B, 4. Beleg); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B, 5. Beleg); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal, 6. Beleg); f1r P3.L15 (chol·chol — Typ A, 7. Beleg, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 8. Beleg, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 9. Beleg, 4/4); f29r P.8 (shor·chor·sho — Typ C, 10. Beleg); f33v P.6 (chdy·chdy — Typ A, 11. Beleg); f34r P.5 (shedy·shedy — Typ A, 12. Beleg); f34r P.13 (qokar·qokar — Typ B, 13. Beleg) — 13 Belege / 9 Folios
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
@@ -8065,8 +8097,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R16
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
-- **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil**Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen PflanzenteilAbgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
-- **Empirische Evidenz:** f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig).
+- **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil; **Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil; Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
+- **Empirische Evidenz:** f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
 
@@ -8074,7 +8106,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R17
 - **Name / Fokus:** shol (apokor.) medial vs. sheol (Vollform) am Zeilenende
-- **Formale Syntax und Bedingung:** Spr. A: shol → MedialpositionSpr. B: sheol → Zeilenende-FinalpositionR17 gilt uneingeschränkt für Quires I–II
+- **Formale Syntax und Bedingung:** Spr. A: shol → Medialposition; Spr. B: sheol → Zeilenende-Finalposition; R17 gilt uneingeschränkt für Quires I–II
 - **Empirische Evidenz:** f4r–f10v: shol medial (20+×); f103r: sheol final (8×); Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
@@ -8084,7 +8116,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R18
 - **Name / Fokus:** Diagnosepaar shol · chaiin = abwägende Prognose
 - **Formale Syntax und Bedingung:** shol ∧ chaiin → abwägende Prognose; nie einzeln in abwägenden Kontexten
-- **Empirische Evidenz:** f4r P.2, f4v P.3, f6v P.2, f8v P3, f9r P2
+- **Empirische Evidenz:** f4r P.2, f4v P.3, f6v P.2, f8v P3
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
 
@@ -8092,7 +8124,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R19
 - **Name / Fokus:** **Intensivierungsrhetorik**
-- **Formale Syntax und Bedingung:** ×2 = Emphase×3 = absolutes Urteil×4 + קַיָאם = rechtskräftiges Urteil_**Typ E (★★★ Kand.): ABAB-Verflechtung** — A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer PositivtermeDistinkt von Typ A (AA) und Typ B (AXA)_
+- **Formale Syntax und Bedingung:** ×2 = Emphase; ×3 = absolutes Urteil; ×4 + קַיָאם = rechtskräftiges Urteil; _**Typ E (★★★ Kand.): ABAB-Verflechtung** — A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer Positivterme; Distinkt von Typ A (AA) und Typ B (AXA)_
 - **Empirische Evidenz:** Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Zweitbeleg Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4 (1. Beleg) + f21v P.4 (2. Beleg bestätigt); Zodiak-Register ★★★: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung (★★★ Kand.); f30r P.11: cheor·chey·cheor·chey — Corpus-Erstbeleg ABAB-Verflechtung (Typ E ★★★ Kand., alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
@@ -8101,7 +8133,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R20
 - **Name / Fokus:** Direktionales Antonymenpaar lor ↔ lshol
-- **Formale Syntax und Bedingung:** lor = לְאוֹר (zu Licht/Heilung)lshol = לְשׁוֹל (zu Scheol/Tod)Identische l-Morphologie
+- **Formale Syntax und Bedingung:** lor = לְאוֹר (zu Licht/Heilung); lshol = לְשׁוֹל (zu Scheol/Tod); Identische l-Morphologie
 - **Empirische Evidenz:** f6v P.11 (lor), f7v P.6 (lshol); identische l-Morphologie
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** A
@@ -8110,7 +8142,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R21
 - **Name / Fokus:** Schlussformeln mit =-Marker — Inventar
-- **Formale Syntax und Bedingung:** Inventar: kaiim=, dom=, daiin=, chckhan=_Erweitert: qor·chain·cthorchy= (Dreiterm-Positiv: Licht–Auge-des-Lebens–vollständige-Heilung-der-Blässe); shol·chokcheey·daiin·kchydy= (Vierterm Scheol-Leben-Urteil-Blässe)_
+- **Formale Syntax und Bedingung:** Inventar: kaiim=, dom=, daiin=, chckhan=; _Erweitert: qor·chain·cthorchy= (Dreiterm-Positiv: Licht–Auge-des-Lebens–vollständige-Heilung-der-Blässe); shol·chokcheey·daiin·kchydy= (Vierterm Scheol-Leben-Urteil-Blässe)_
 - **Empirische Evidenz:** f6r, f6v, f8r, f8v, f10v — konsistentes Inventar; f30r P.7 + f30v P.11 — zwei neue Kolophon-Typen (beide H/C/F vollständig einig); f8v P.11: sorain={plant} — interner Abschnittskolophon (Einzel-Token + = + {plant}, neuer Subtyp, kein Abschluss-Kolophon; H/C/F/U 4/4 einig); f8v P.17: dain·chear·daiin={plant} — Quire-Abschlusskolophon (daiin= bestätigt)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
@@ -8119,7 +8151,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R22
 - **Name / Fokus:** Folio-übergreifendes Fallverlaufs-Narrativ
-- **Formale Syntax und Bedingung:** Prognose-Eskalation ↔ botanische IkonographieQuire A: Heilkräuter → Mandragora → Mohn → Aronstab
+- **Formale Syntax und Bedingung:** Prognose-Eskalation ↔ botanische Ikonographie; Quire A: Heilkräuter → Mandragora → Mohn → Aronstab
 - **Empirische Evidenz:** Quire A: Heilkräuter → Mandragora → Mohn → Aronstab
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8146,7 +8178,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R25
 - **Name / Fokus:** dy × n — Genitivkette als Intensitätsskala
-- **Formale Syntax und Bedingung:** ×1 = Standard×2 = Emphase×3 = absoluter Superlativ_Fusioniertes Token dydyd möglich — ändert Intensitätssemantik nicht (Einzelbeleg f1r P3.17, ex R32, v8.1)_
+- **Formale Syntax und Bedingung:** ×1 = Standard; ×2 = Emphase; ×3 = absoluter Superlativ; _Fusioniertes Token dydyd möglich — ändert Intensitätssemantik nicht (Einzelbeleg f1r P3.17, ex R32, v8.1)_
 - **Empirische Evidenz:** f14r P.10, f14v P.7 (×2); f14v P.6 (×3, einmalig)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8155,8 +8187,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R28
 - **Name / Fokus:** y+t+[Terminus] — intensivierte/aspektuell verstärkte Imperfektform
-- **Formale Syntax und Bedingung:** y- (3. Sg. Mask.) + t- (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte FormGilt stammübergreifend: Licht-, Heilungs- _und_ Scheol-Stämme (kein Stammgruppen-Constraint)
-- **Empirische Evidenz:** ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor (Zweitbeleg → ★★★★ in Verbformen) — R43 erfüllt: f16v + f28r = 2 Folios → ★★★ validiert; f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: ytsho = y+t+sho (Scheol-Stamm) — 3. Folio-Beleg (f16v + f28r + f32r), diverse Termini → ★★★★
+- **Formale Syntax und Bedingung:** y- (3. Sg. Mask.) + t- (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte Form; Gilt stammübergreifend: Licht-, Heilungs- _und_ Scheol-Stämme (kein Stammgruppen-Constraint)
+- **Empirische Evidenz:** ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor (Drittbeleg); f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: ytsho = y+t+sho (Scheol-Stamm, 3. Folio-Beleg); alle Licht-/Heilungsstämme abgedeckt
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
 
@@ -8182,7 +8214,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R31
 - **Name / Fokus:** Temperatur-Antonymenpaar kor ↔ kchom — hippokratisches Diagnostikschema
-- **Formale Syntax und Bedingung:** kor = קֹר (Kälte) ↔ kchom = כְּ+חֹם (Fieber)In aufeinanderfolgenden Zeilen → hippokratisches Diagnostikschema (vgl. R20)
+- **Formale Syntax und Bedingung:** kor = קֹר (Kälte) ↔ kchom = כְּ+חֹם (Fieber); In aufeinanderfolgenden Zeilen → hippokratisches Diagnostikschema (vgl. R20)
 - **Empirische Evidenz:** f001r P3.15 (kor) + P3.16 (kchom); Parallele zu lor↔lshol (R20)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8191,7 +8223,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R33
 - **Name / Fokus:** qo--Präfix in Sprache-A-Texten ab Quire C — Übergangszone
-- **Formale Syntax und Bedingung:** Quire A (f001r): qo- absent — 0/260 Token ★★★★★Quire A (f2r): Frühemergenz — 4 qo-Token, 3/3 Transkriptoren-Konsens → s. §EQuire C: emergierend (~5–10 %, folio-intern ansteigend)Quire H: vollständig integriert → s. R47Übergeordnete Erklärung des Gradienten: R62 (Registerkorrelation) — die Quire-Progression spiegelt eine zunehmende Konnektiv-/Funktionswortdichte, keine Dialektgrenze.
+- **Formale Syntax und Bedingung:** Quire A (f001r): qo- absent — 0/260 Token ★★★★★; Quire A (f2r): Frühemergenz — 4 qo-Token, 3/3 Transkriptoren-Konsens → s. §E; Quire C: emergierend (~5–10 %, folio-intern ansteigend); Quire H: vollständig integriert → s. R47; Übergeordnete Erklärung des Gradienten: R62 (Registerkorrelation) — die Quire-Progression spiegelt eine zunehmende Konnektiv-/Funktionswortdichte, keine Dialektgrenze.
 - **Empirische Evidenz:** f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8200,7 +8232,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R34
 - **Name / Fokus:** sheol (Vollform) in Sprache-A-Texten am Paragraphenende ab Quire C
-- **Formale Syntax und Bedingung:** sheol am Paragraphenende auch in Spr. A ab Quire Cshol (apokor.) bleibt dominant; R17 gilt uneingeschränkt nur für Quires I–II
+- **Formale Syntax und Bedingung:** sheol am Paragraphenende auch in Spr. A ab Quire C; shol (apokor.) bleibt dominant; R17 gilt uneingeschränkt nur für Quires I–II
 - **Empirische Evidenz:** f17v P.13: ykeor·chol·chol·cthol·chkor·sheol-{plant} — Erstbeleg Spr. A sheol am Paragraphenende; 0 Belege in Quires A+B Spr. A
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8209,8 +8241,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R35
 - **Name / Fokus:** Dopplung chol·chol = Vollheilungs-Emphase vor Todesformel
-- **Formale Syntax und Bedingung:** chol·chol = כֹּל·כֹּל (alles-alles) vor nachfolgender TodesformelErweitert R19-Intensivierungsschema auf Nominalstämme
-- **Empirische Evidenz:** f17v P.13: chol·chol·cthol·chkor·sheol — Erstbeleg; f29v P.2 (Zweitbeleg) + f29v P.3 (Drittbeleg) — Foliobeleg-Cluster; R43 erfüllt: f17v + f29v = 2 Folios → ★★★ validiert; Parallele zu chol·chol·chol auf f8v (R19)
+- **Formale Syntax und Bedingung:** chol·chol = כֹּל·כֹּל (alles-alles) vor nachfolgender Todesformel; Erweitert R19-Intensivierungsschema auf Nominalstämme
+- **Empirische Evidenz:** f17v P.13: chol·chol·cthol·chkor·sheol — Erstbeleg; f29v P.2 (Zweitbeleg) + f29v P.3 (Drittbeleg) — Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
 
@@ -8218,8 +8250,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R36
 - **Name / Fokus:** Dopplung dar·dar = Bilateral-/Intensiv-Dopplung **(register-übergreifend)**
-- **Formale Syntax und Bedingung:** dar = דַּר (leuchtend/Licht-davon)Typ A: direkt (dar.dar); Typ B: mit Zwischentext (dar…dar)Gilt für ophthalmologischen und kosmologischen Kontext
-- **Empirische Evidenz:** f18r P.6: dar.dar; f26v P.6: dar…dar — 2. Beleg (Typ B) → R43 erfüllt → ★★★★; f69r R.17: dair.dar= — 3. Beleg (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar — 4. Beleg (Typ A, direktional) → 3 Folios · 4 Belege · register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele → ★★★★★; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom
+- **Formale Syntax und Bedingung:** dar = דַּר (leuchtend/Licht-davon); Typ A: direkt (dar.dar); Typ B: mit Zwischentext (dar…dar); Gilt für ophthalmologischen und kosmologischen Kontext
+- **Empirische Evidenz:** f18r P.6: dar.dar; f26v P.6: dar…dar (Typ B); f69r R.17: dair.dar= — 3. Beleg (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar — 4. Beleg (Typ A, direktional); 3 Folios · 4 Belege · register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom
 - **Konfidenz-Bewertung:** 5 von 5 Sternen (★★★★★)
 - **Korpus:** AB
 
@@ -8227,8 +8259,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R37
 - **Name / Fokus:** R19-Intensivierungsschema für qo--Präfix-Wortgruppen ab Quire C
-- **Formale Syntax und Bedingung:** qoky·qoky, qokchy·qokchy, … → Dopplung verstärkt kausale Verbindung oder diagnostischen BefundGilt ab Quire C
-- **Empirische Evidenz:** f18v P.2: qokchy·qokchy (Corpus-Erstbeleg qo-Dopplung); f18v P.3: qoky·qoky (2. Beleg, verschiedene Lemmata); f26v P.5: qotedy·qotedy (3. Beleg, neues Lemma); R43 erfüllt: f18v + f26v = 2 Folios
+- **Formale Syntax und Bedingung:** qoky·qoky, qokchy·qokchy, … → Dopplung verstärkt kausale Verbindung oder diagnostischen Befund; Gilt ab Quire C
+- **Empirische Evidenz:** f18v P.2: qokchy·qokchy (Corpus-Erstbeleg qo-Dopplung); f18v P.3: qoky·qoky (2. Beleg, verschiedene Lemmata); f26v P.5: qotedy·qotedy (3. Beleg, neues Lemma)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
 
@@ -8236,7 +8268,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R38
 - **Name / Fokus:** {plant}-Marker am Paragraphenanfang — neue Strukturvariante in Quire C
-- **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am ParagraphenanfangQuire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
+- **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am Paragraphenanfang; Quire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
 - **Empirische Evidenz:** f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Corpus-Erstbeleg der Anfangspositionierung; 0 Belege in Quires A+B
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
@@ -8245,7 +8277,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R39
 - **Name / Fokus:** dom= als Schlusskolophon-Finale in Sprache A
-- **Formale Syntax und Bedingung:** dom= = דּוֹם (Stille/Ende) → positiv-neutrale PrognoseSpr. A-Erstbeleg f18v P.10; in Spr. B bereits belegt (f57r)dom = neutral/positiv (Stille) vs. shol = negativ (Tod)
+- **Formale Syntax und Bedingung:** dom= = דּוֹם (Stille/Ende) → positiv-neutrale Prognose; Spr. A-Erstbeleg f18v P.10; in Spr. B bereits belegt (f57r); dom = neutral/positiv (Stille) vs. shol = negativ (Tod)
 - **Empirische Evidenz:** f18v P.10: dom= — Erstbeleg Spr. A; Parallelbeleg Spr. B: f57r Kolophon-Kontext
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
@@ -8254,7 +8286,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R40
 - **Name / Fokus:** **Kurzwurzel-Konfidenzdeckel v2**
-- **Formale Syntax und Bedingung:** Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★Ausnahmen (mind. 2 müssen erfüllt sein):(a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel)(b) Rückwärtstest-Anker (derzeit 23 Anker)(c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext**HARD CAP ★★** bei < 2 erfüllten Bedingungen**Klausel (d) — GibberishTest-Protokoll (GPA-1):** Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als _versehentlich echte Corpus-Tokens_ und werden vor Testauswertung verworfen — Ersatz-Token generieren, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (daiin, chor, or, shol u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.
+- **Formale Syntax und Bedingung:** Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★; Ausnahmen (mind. 2 müssen erfüllt sein):; (a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel); (b) Rückwärtstest-Anker (derzeit 23 Anker); (c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext; **HARD CAP ★★** bei < 2 erfüllten Bedingungen; **Klausel (d) — GibberishTest-Protokoll (GPA-1):** Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als _versehentlich echte Corpus-Tokens_ und werden vor Testauswertung verworfen — Ersatz-Token generieren, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (daiin, chor, or, shol u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.
 - **Empirische Evidenz:** (b) Rückwärtstest-Anker (derzeit 10 Typ-I-Anker, s. Abschnitt VII)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
@@ -8263,7 +8295,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R41
 - **Name / Fokus:** **Präfix-Hierarchie-Protokoll**
-- **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):[d- Relativ (R45)] → [Konj.: o-/qo-/v-] → [Präp.: l-/b-/k-/m-] → [Komp.: op-/of-] → [Artikel: ha-] → [Basis]**Ungültig:**(a) Präp. direkt vor Konj. ohne Basiswurzel-Trennung(b) > 2 geschichtete Präfixe aus verschiedenen Klassen(c) sho- + positiver Prognoseterm im selben Token
+- **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):; [d- Relativ (R45)] → [Konj.: o-/qo-/v-] → [Präp.: l-/b-/k-/m-] → [Komp.: op-/of-] → [Artikel: ha-] → [Basis]; **Ungültig:**; (a) Präp. direkt vor Konj. ohne Basiswurzel-Trennung; (b) > 2 geschichtete Präfixe aus verschiedenen Klassen; (c) sho- + positiver Prognoseterm im selben Token
 - **Empirische Evidenz:** Ausnahme: qo-k--Kombination in Quire C (R33) ist validierte Einzelklasse; illegale Beispiele: l-o-[Wort] (Präp.+Konj.), o-qo-[Wort] (Doppel-Konj.), qo-k-ch-[Wort] (> 2 Präfix-Layer); neu: d-Relativpräfix (R45) bildet äußerste Schale; op-/of- (R48, Quire H) als Koordinatenmarker im astronomischen Register f58r P.26
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
@@ -8272,7 +8304,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R42
 - **Name / Fokus:** **Kongruenzpflicht für ★★★★+**
-- **Formale Syntax und Bedingung:** Kondition für ★★★★+:(a) Genus + Numerus kompatibel(b) ≥ 1 unabhängiger Parallelbeleg im Corpus★★★ ohne Kongruenztest: vorläufig → Scheitern bei Nachanalyse → **Herabstufung auf ★★**
+- **Formale Syntax und Bedingung:** Kondition für ★★★★+:; (a) Genus + Numerus kompatibel; (b) ≥ 1 unabhängiger Parallelbeleg im Corpus; ★★★ ohne Kongruenztest: vorläufig → Scheitern bei Nachanalyse → **Herabstufung auf ★★**
 - **Empirische Evidenz:** ykchaiin Mask.Sg. + aiin Sg.mask. ✓ f9r; ykchy Mask.Sg. + chy Sg. ✓ f11v; ykchor Mask.Sg. + chor Sg. ✓ f11r; ykshol Mask.Sg. + shol Sg. ✓ f15r — 4/4 Kongruenztests bestanden; ykam/ytor f18v: Parallelbeleg noch ausstehend
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
@@ -8281,8 +8313,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R43
 - **Name / Fokus:** **Multi-Folio-Validierungspflicht**
-- **Formale Syntax und Bedingung:** ★★★+: ≥ 2 verschiedene Folios mit sem. kompatiblem KontextAusnahme: ★★★ Kand. bei ≥ 8 Einzelfolio-Belegen (Bestätigung innerhalb der nächsten 5 analysierten Folios; andernfalls → ★★)
-- **Empirische Evidenz:** ykam f18v (4×, Erstbeleg) → ★★★ Kand. bis Quire-H-Bestätigung; ytor f18v (3×) + f58r P.30 (R43 erfüllt) → **★★★★**; ykair f16r (1×) → ★★ provisorisch (unter Minimum 8×); kchom f001r (2×) → ★★★ Kand. (Flag bleibt)
+- **Formale Syntax und Bedingung:** ★★★+: ≥ 2 verschiedene Folios mit sem. kompatiblem Kontext; Ausnahme: ★★★ Kand. bei ≥ 8 Einzelfolio-Belegen (Bestätigung innerhalb der nächsten 5 analysierten Folios; andernfalls → ★★)
+- **Empirische Evidenz:** ykam f18v (4×, Erstbeleg) → ★★★ Kand. bis Quire-H-Bestätigung; ytor f18v (3×) + f58r P.30 → ★★★★; ykair f16r (1×) → ★★ provisorisch (unter Minimum 8×); kchom f001r (2×) → ★★★ Kand. (Flag bleibt)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
 
@@ -8290,7 +8322,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R44
 - **Name / Fokus:** **Konsekutive Kurzwurzel-Sequenzsperre**
-- **Formale Syntax und Bedingung:** 2 aufeinanderfolgende Tokens mit Basis ≤ 3 Konsonanten → Sequenz max. ★★Ausnahmen (beide müssen erfüllt sein):(a) mind. 1 Token = Rückwärtstest-Anker (R40-Ausnahme b)(b) R42-Kongruenzstandard erfülltNicht anwendbar auf Funktionswort-Hauptwort-Paare
+- **Formale Syntax und Bedingung:** 2 aufeinanderfolgende Tokens mit Basis ≤ 3 Konsonanten → Sequenz max. ★★; Ausnahmen (beide müssen erfüllt sein):; (a) mind. 1 Token = Rückwärtstest-Anker (R40-Ausnahme b); (b) R42-Kongruenzstandard erfüllt; Nicht anwendbar auf Funktionswort-Hauptwort-Paare
 - **Empirische Evidenz:** ykchaiin + daiin: daiin Rückwärtstest-Anker (b ✓) + R42-Kongruenz ✓ → R44 greift nicht; ky + chor: Funktionswort-Ausnahme → R44 greift nicht; Neues Verb + neues Objekt (je ★★★ Kand.): kein Anker, kein Parallelbeleg → Sequenz ★★; shol + neues Adj. (Einzelbeleg): shol Anker ✓, R42-Kongruenz fehlt → ★★
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
@@ -8299,7 +8331,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** D1/D2
 - **Name / Fokus:** ⚠ **Phonotaktische Warnsignale** (Warnsystem, kein Hard Stop)
-- **Formale Syntax und Bedingung:** **D1 Doppelkonsonanz-Warnung:** 2× identisches Mapping im Basiswort-Kern → ⚠ Flag (erfordert Erklärung: Geminierung/Dagesh, Assimilation, Schreibervarianz)**D2 Kehlkopf-Cluster-Warnung:** 2 laryngale/pharyngale Konsonanten nebeneinander → ⚠ Flag (erfordert morphologische Rechtfertigung)Konfidenz wird _nicht_ automatisch reduziert**R45-Ausnahme:** d--Anlaut vor Konsonant triggert kein D1-Flag
+- **Formale Syntax und Bedingung:** **D1 Doppelkonsonanz-Warnung:** 2× identisches Mapping im Basiswort-Kern → ⚠ Flag (erfordert Erklärung: Geminierung/Dagesh, Assimilation, Schreibervarianz); **D2 Kehlkopf-Cluster-Warnung:** 2 laryngale/pharyngale Konsonanten nebeneinander → ⚠ Flag (erfordert morphologische Rechtfertigung); Konfidenz wird _nicht_ automatisch reduziert; **R45-Ausnahme:** d--Anlaut vor Konsonant triggert kein D1-Flag
 - **Empirische Evidenz:** EVA-Phonologie noch nicht gesichert → kein Hard Stop möglich; D1-Erklärungsoptionen: Dagesh-Verdopplung, partielle Assimilation, Schreibervarianz; D2: Doppel-Laryngal im Mischna-Hebräisch selten und markiert; R45-Ausnahme: 6 D1-Fehlklassifikationen auf f58r durch aramäisches d-Relativpräfix aufgelöst
 - **Konfidenz-Bewertung:** 2 von 5 Sternen (★★☆☆☆)
 - **Korpus:** AB
@@ -8308,7 +8340,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R45
 - **Name / Fokus:** **Aramäisches d-Relativpräfix** als morphologische Klasse
-- **Formale Syntax und Bedingung:** ^d + Konsonant (kein Vokalträger) → דְּ/דִּי (de-/di-, Relativpräfix „von/dessen/welches“)(a) Kein D1-Flag(b) Äußerste morphologische Schale in R41-Hierarchie**Abgrenzung:** d- + Vokalindikator = Basiskonsonant (z. B. dal)
+- **Formale Syntax und Bedingung:** ^d + Konsonant (kein Vokalträger) → דְּ/דִּי (de-/di-, Relativpräfix „von/dessen/welches"); (a) Kein D1-Flag; (b) Äußerste morphologische Schale in R41-Hierarchie; **Abgrenzung:** d- + Vokalindikator = Basiskonsonant (z. B. dal)
 - **Empirische Evidenz:** f58r: dshodal (P.2), dshor (P.4), dchairam (P.5), dtor (P.34), dtshol (P.38), dchol (P.40) — 6 klare Instanzen; alle durch דְּ-Relativpräfix vollständig aufgelöst; 6 D1-Fehlklassifikationen zurückgezogen
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** B
@@ -8317,7 +8349,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R46
 - **Name / Fokus:** **Wurzelketten-Ausnahme für R44**
-- **Formale Syntax und Bedingung:** ≥ 3 aufeinanderfolgende Tokens morphologisch als Ableitungen einer einzigen validierten Basiswurzel → R44 greift nichtNachweis: explizite Dokumentation aller Ableitungsformen; ein nicht-ableitbares Token bricht die KetteGibberishTest-neutral (Pseudowörter bilden keine systematischen Wurzelketten)
+- **Formale Syntax und Bedingung:** ≥ 3 aufeinanderfolgende Tokens morphologisch als Ableitungen einer einzigen validierten Basiswurzel → R44 greift nicht; Nachweis: explizite Dokumentation aller Ableitungsformen; ein nicht-ableitbares Token bricht die Kette; GibberishTest-neutral (Pseudowörter bilden keine systematischen Wurzelketten)
 - **Empirische Evidenz:** f58r P.5: char.ar.al.char.arary.ytalar — 6 Tokens, alle Derivate der validierten Basiswurzel א-ו-ר (Licht); R44 greift nicht; semantisch: astronomische Licht-Litanei über Sternglanz
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** B
@@ -8326,7 +8358,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R47
 - **Name / Fokus:** **qo-Präfix-Vollintegration ab Quire H** (Erweiterung von R33)
-- **Formale Syntax und Bedingung:** Quire-Progressionsskala:Quires A+B: niedrigste Dichte (Ø 2,8 % im Label-Register; vgl. R62)Quire C: emergierend (R33)Quire T: vollständigQuire H: vollständig (~8 %)Die Progression ist Teil des in R62 quantifizierten korpusweiten Registergradienten (Kosmologie < Herbal < Pharma < Balneologie), nicht auf Quire H beschränkt.
+- **Formale Syntax und Bedingung:** Quire-Progressionsskala:; Quires A+B: niedrigste Dichte (Ø 2,8 % im Label-Register; vgl. R62); Quire C: emergierend (R33); Quire T: vollständig; Quire H: vollständig (~8 %); Die Progression ist Teil des in R62 quantifizierten korpusweiten Registergradienten (Kosmologie < Herbal < Pharma < Balneologie), nicht auf Quire H beschränkt.
 - **Empirische Evidenz:** f58r (Quire H, Spr. A): 28+ qo--Formen in ~350 Token (Stichprobe: qor, qokaiin, qocphody, qokalam, qotyshey, qokaldy, qotaily u. a.); Vergleich: f17r/v Quire C (R33): 13 Belege/250 Token; f57r Quire T (Spr. B): ~8 %; f001r Quire A: 0/260 Token
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** B
@@ -8335,7 +8367,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R48
 - **Name / Fokus:** **Randstern-System Quire H** — astronomisches Register
-- **Formale Syntax und Bedingung:** 6-Zacken (kein Kern) → Block 1: generisches Sternen-Register7-Zacken (kleiner Kern) → Block 2: Planetenreihe8-Zacken (größerer Kern) → Block 3: op-KoordinatenformatPrinzip register-übergreifend identisch: Randstern = struktureller Gliederungsmarker
+- **Formale Syntax und Bedingung:** 6-Zacken (kein Kern) → Block 1: generisches Sternen-Register; 7-Zacken (kleiner Kern) → Block 2: Planetenreihe; 8-Zacken (größerer Kern) → Block 3: op-Koordinatenformat; Prinzip register-übergreifend identisch: Randstern = struktureller Gliederungsmarker
 - **Empirische Evidenz:** f58r: Stern 1 (6-Zacken) über P.1 → Block P.1–P.15 (~150 Token); Stern 2 (7-Zacken) über P.16 → Block P.16–P.25 (~100 Token); Stern 3 (8-Zacken) über P.26 → Block P.26–P.40 (~155 Token); Kolophone (=) an P.15 und P.25 als Blockabschluss
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** B
@@ -8344,8 +8376,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R49
 - **Name / Fokus:** **y+t-Verb-Litanei als Schlusskolophon**
-- **Formale Syntax und Bedingung:** ≥ 4 aufeinanderfolgende y+t-präfigierte Heilungsverben in Finalposition (unmittelbar vor =)Dreistufiges Schema: Ursachen-Verb(en) → Illuminations-Verb(en) → Organ-Heilungs-Verb(en)Verben sem. kohärent, aber _nicht_ zwingend gleiche Basiswurzel (Unterschied zu R46)
-- **Empirische Evidenz:** f19v P.12: yees.ykchol.oty.ytor.ytar.ytchor.ytaiin= (7 y-Verben — Corpus-Rekord): yees (Fieber löschen) → ykchol (alles heilen) → oty (Zeichen) → ytor+ytar (Illumination ×2, R19) → ytchor+ytaiin (Pupille→Auge, Organ-Spezifizierung); alle 4 Transkriptoren (H, C, F, U) identisch, 1 Beleg, erfordert Folgebestätigung
+- **Formale Syntax und Bedingung:** ≥ 4 aufeinanderfolgende y+t-präfigierte Heilungsverben in Finalposition (unmittelbar vor =); Dreistufiges Schema: Ursachen-Verb(en) → Illuminations-Verb(en) → Organ-Heilungs-Verb(en); Verben sem. kohärent, aber _nicht_ zwingend gleiche Basiswurzel (Unterschied zu R46)
+- **Empirische Evidenz:** f19v P.12: yees.ykchol.oty.ytor.ytar.ytchor.ytaiin= (7 y-Verben — Corpus-Rekord): yees (Fieber löschen) → ykchol (alles heilen) → oty (Zeichen) → ytor+ytar (Illumination ×2, R19) → ytchor+ytaiin (Pupille→Auge, Organ-Spezifizierung); alle 4 Transkriptoren (H, C, F, U) identisch; 1 Beleg, erfordert Folgebestätigung
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
 
@@ -8353,8 +8385,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R50
 - **Name / Fokus:** **Galiläische Guttural-Abschwächung** — Sprache-B-Vokalklärung
-- **Formale Syntax und Bedingung:** (a) ee → Tsere-Vokal (ֵ) ausschließlich — nicht als ה+ה (Doppellaryngal)(b) oo → Vav-Holam (וֹ) ausschließlich — nicht als ו+ו(c) D2-Warnungen durch Interpretation B automatisch suspendiert bei validierten Spr.-B-Formen**Ausnahme:** ch+[Vokal]+ol (ח-ע-ל) = genuine Benachbarung — nicht von R50 erfasst_v7.2: ot-Kompositum-Dreikette (otol+otaiir+otchos) = strukturelle Intensivierung durch Dreifach-ot_
-- **Empirische Evidenz:** Quire M (f77r): D2-Warnungen 42→3 (93 % Reduktion); häufigste Tokens: qokeedy, qoteedy, cheedy, sheedy, qokeey, cheey, sheeol; Residualfälle: cheeol (P.21), cheol (P.24, P.38). Zodiak-Register (Quire K, 4 Folios, v6.9): 30+ ee-Tokens in f71r/f71v/f72r1/f72r2, kein D2-Gegenbeispiel — **R43 erfüllt: 2. vollständiges Register, ★★★ → ★★★★**. v7.2: ot-Kompositum-Dreikette f24v P.2 (otol+otaiir+otchos) — Beobachtung
+- **Formale Syntax und Bedingung:** (a) ee → Tsere-Vokal (ֵ) ausschließlich — nicht als ה+ה (Doppellaryngal); (b) oo → Vav-Holam (וֹ) ausschließlich — nicht als ו+ו; (c) D2-Warnungen durch Interpretation B automatisch suspendiert bei validierten Spr.-B-Formen; **Ausnahme:** ch+[Vokal]+ol (ח-ע-ל) = genuine Benachbarung — nicht von R50 erfasst; _v7.2: ot-Kompositum-Dreikette (otol+otaiir+otchos) = strukturelle Intensivierung durch Dreifach-ot_
+- **Empirische Evidenz:** Quire M (f77r): D2-Warnungen 42→3 (93 % Reduktion); häufigste Tokens: qokeedy, qoteedy, cheedy, sheedy, qokeey, cheey, sheeol; Residualfälle: cheeol (P.21), cheol (P.24, P.38). Zodiak-Register (Quire K, 4 Folios, v6.9): 30+ ee-Tokens in f71r/f71v/f72r1/f72r2, kein D2-Gegenbeispiel. v7.2: ot-Kompositum-Dreikette f24v P.2 (otol+otaiir+otchos)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** B
 
@@ -8362,8 +8394,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R51
 - **Name / Fokus:** **Illustrationszwickel-Einschübe** — Platzmangel-Querverweise
-- **Formale Syntax und Bedingung:** Bedingungen für Zwickel-Einschub:(a) 1–3 Zeichen zwischen/nach {plant}-Markern (kein vollständiger Satz)(b) Zeichenqualität verschlechtert (!!!-Notation)(c) mehrere Fragmentparagraphen in FolgeInterpretation: nachträgliche Kreuzreferenz-Einschübe des Schreibers
-- **Empirische Evidenz:** f20v P.7 (s vor {plant}), P.8 (d.s vor {plant}), P.9 (d.s!!!!!! vor {plant}) — drei Belege auf einem Folio, qualitative Eskalation; f21v P.7 (s vor sheaiin + {plant}) — zweiter Folio-Beleg → Aufstufung auf ★★★ (2 Folios); f22v P.4 (saiin als Vollwort zwischen 2×{plant} — strukturell stärkstes Beispiel: שׂ+עַיִן = „gleich dem Auge“) + P.10 (s vor {plant}) — 6 Belege über 3 Folios (R43 erfüllt: ≥3 Folios) → ★★★ gesichert
+- **Formale Syntax und Bedingung:** Bedingungen für Zwickel-Einschub:; (a) 1–3 Zeichen zwischen/nach {plant}-Markern (kein vollständiger Satz); (b) Zeichenqualität verschlechtert (!!!-Notation); (c) mehrere Fragmentparagraphen in Folge; Interpretation: nachträgliche Kreuzreferenz-Einschübe des Schreibers
+- **Empirische Evidenz:** f20v P.7 (s vor {plant}), P.8 (d.s vor {plant}), P.9 (d.s!!!!!! vor {plant}) — 3 Belege, qualitative Eskalation; f21v P.7 (s vor sheaiin + {plant}) — 2. Folio-Beleg; f22v P.4 (saiin als Vollwort zwischen 2×{plant} — strukturell stärkstes Beispiel: שׂ+עַיִן = „gleich dem Auge") + P.10 (s vor {plant}) — 6 Belege über 3 Folios
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
 
@@ -8371,7 +8403,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R52a
 - **Name / Fokus:** **Determinans-y im Zodiak-Sternlabel-Register**
-- **Formale Syntax und Bedingung:** Suffixe -y, -dy, -ody (~47 % der Labels) → aramäischer Status Emphaticus (Suffixartikel)Optional: nackter Kernstamm existiert parallel (okal= neben okaly=)Zusatz-Varianten: -ary, -alyAlle resultierenden Kernstämme morphologisch intakt nach Suffix-Abzug
+- **Formale Syntax und Bedingung:** Suffixe -y, -dy, -ody (~47 % der Labels) → aramäischer Status Emphaticus (Suffixartikel); Optional: nackter Kernstamm existiert parallel (okal= neben okaly=); Zusatz-Varianten: -ary, -aly; Alle resultierenden Kernstämme morphologisch intakt nach Suffix-Abzug
 - **Empirische Evidenz:** f71r (53 %: 8/15), f71v (47 %: 7/15), f72r1 (40 %: 6/15), f72r2 (47 %: 14/30) — 4 Folios · 75 Labels · 35 Belege; Minimalpaar-Kontrolle: okal= (3×: S1.3, S1.5, S1.12) vs. okaly= (2×: S1.4, S1.12) in f72r2 — Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** B
@@ -8380,8 +8412,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R53
 - **Name / Fokus:** **Pflanzen-Titel-Duplikation** (T-Klassen-Titelposition am Folioende)
-- **Formale Syntax und Bedingung:** **Subtyp A:** R35-Duplikation: [Duplikation+Direktional=]**Subtyp B:** Emphase-Direktional: [ee-Emphase+Direktional=]**Subtyp C:** Deskriptiv/Identifikatorisch: [Zeichen-Kompositum+Direktional=]Strikt T-Klassen-Titelposition (Unterschied zu R35: allgemeine Vollheilungs-Emphase)
-- **Empirische Evidenz:** **Beleg 1** f22v T.16: daldalol= (dal·dal+ol) — Subtyp A; **Beleg 2** f23v P.12: eeeoly= ({plant}-Titel) — Subtyp B; **Beleg 3** f24r T.20: sam.chorly= — T-Klassen-Formel: sham + kor + li; **Beleg 4** f25r T.7: dair.otaiir.otosy= — Subtyp C; R43 Mehrfachbestätigung (4 Folios, 3 Subtypen) → ★★★★
+- **Formale Syntax und Bedingung:** **Subtyp A:** R35-Duplikation: [Duplikation+Direktional=]; **Subtyp B:** Emphase-Direktional: [ee-Emphase+Direktional=]; **Subtyp C:** Deskriptiv/Identifikatorisch: [Zeichen-Kompositum+Direktional=]; Strikt T-Klassen-Titelposition (Unterschied zu R35: allgemeine Vollheilungs-Emphase)
+- **Empirische Evidenz:** **Beleg 1** f22v T.16: daldalol= (dal·dal+ol) — Subtyp A; **Beleg 2** f23v P.12: eeeoly= ({plant}-Titel) — Subtyp B; **Beleg 3** f24r T.20: sam.chorly= — T-Klassen-Formel: sham + kor + li; **Beleg 4** f25r T.7: dair.otaiir.otosy= — Subtyp C; 4 Folios, 3 Subtypen
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
 
@@ -8389,8 +8421,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R55
 - **Name / Fokus:** **or-Reduplikation als Kolophon-Abschluss**
-- **Formale Syntax und Bedingung:** oro= = אֹ+ר+אֹ (Licht-Licht-Palindrom) in unmittelbarer Kolophon-Finalposition (=-Marker)Unterschied zu R15: or-Lexem-beschränkt und palindromisch konstruiertLatente Unterregel der R15-Familie
-- **Empirische Evidenz:** f24v P.5: oro= — Erstbeleg; f84r P.23 (H-Layer): …orair.oro= — Zweitbeleg in identischer Kolophon-Finalposition (C-Layer: Lesartdivergenz "aro="); R43 erfüllt (2 Folios) → Wiederaufstufung auf ★★★
+- **Formale Syntax und Bedingung:** oro= = אֹ+ר+אֹ (Licht-Licht-Palindrom) in unmittelbarer Kolophon-Finalposition (=-Marker); Unterschied zu R15: or-Lexem-beschränkt und palindromisch konstruiert; Latente Unterregel der R15-Familie
+- **Empirische Evidenz:** f24v P.5: oro= — Erstbeleg; f84r P.23 (H-Layer): …orair.oro= — Zweitbeleg in identischer Kolophon-Finalposition (C-Layer: Lesartdivergenz "aro="); Wiederaufstufung auf ★★★ (2 Folios)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
 
@@ -8398,8 +8430,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R56
 - **Name / Fokus:** **sho.sho-Emphase** — direkte Wortwiederholung ohne Genitivbrücke
-- **Formale Syntax und Bedingung:** sho.sho ohne Brückenpartikel — lexem-spezifische Unterregel von R15 Typ A (X·X)Unterschied zu R24 (shol·dy·…·shol): keine GenitivbrückeUnterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene
-- **Empirische Evidenz:** f24v P.14: sho.sho — Corpus-Erstbeleg; f27v P.7: sho·sho — Folgebeleg (R43 erfüllt: 2 Folios) → ★★★ validiert
+- **Formale Syntax und Bedingung:** sho.sho ohne Brückenpartikel — lexem-spezifische Unterregel von R15 Typ A (X·X); Unterschied zu R24 (shol·dy·…·shol): keine Genitivbrücke; Unterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene
+- **Empirische Evidenz:** f24v P.14: sho.sho — Corpus-Erstbeleg; f27v P.7: sho·sho — Folgebeleg (2 Folios)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
 
@@ -8407,8 +8439,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R58
 - **Name / Fokus:** **3×daiin-Konzentration** in einer Zeile
-- **Formale Syntax und Bedingung:** 3× daiin-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-KonzentrationUnterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt ZeilendichteUnterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit
-- **Empirische Evidenz:** f25v P.2: dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin — Corpus-Erstbeleg (alle H/C/F einig); f30v — 2. Beleg; f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin — 3. Folio-Beleg (H/C/F/U konsistent); R43-Frist erfüllt: f25v + f30v + f32v = 3 unabhängige Folios → ★★★★ validiert
+- **Formale Syntax und Bedingung:** 3× daiin-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-Konzentration; Unterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt Zeilendichte; Unterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit
+- **Empirische Evidenz:** f25v P.2: dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin — Corpus-Erstbeleg (alle H/C/F einig); f30v — 2. Beleg; f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin — 3. Folio-Beleg (H/C/F/U konsistent); 3 unabhängige Folios
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** A
 
@@ -8416,8 +8448,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R59
 - **Name / Fokus:** **qo als isolierter Konnektiv-Token**
-- **Formale Syntax und Bedingung:** qo als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel)Abgrenzung von R1: R1 = Verbundpräfix (qo+Stamm)R59 = alleinstehendes WortIn Spr. A (Quire A): max. 1× pro Folio belegbar
-- **Empirische Evidenz:** f1v P.7: qo.ol.choiees.cheol.dol.cthey- — Erstbeleg (alle 4 Transkriptoren H/C/D/F einig); f28r P.1: Folgebeleg (2. Folio) → R43 erfüllt (f1v + f28r = 2 Folios) → ★★★ validiert
+- **Formale Syntax und Bedingung:** qo als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel); Abgrenzung von R1: R1 = Verbundpräfix (qo+Stamm); R59 = alleinstehendes Wort; In Spr. A (Quire A): max. 1× pro Folio belegbar
+- **Empirische Evidenz:** f1v P.7: qo.ol.choiees.cheol.dol.cthey- — Erstbeleg (alle 4 Transkriptoren H/C/D/F einig); f28r P.1: Folgebeleg (2. Folio)
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** A
 
@@ -8425,8 +8457,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R60
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
-- **Formale Syntax und Bedingung:** **Layout-Typen:****A** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit)**B** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe)**C** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS)**D** (Interweaved: jede Textzeile neben anderem Pflanzenteil)_Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_**Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig)**Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal**Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege)**Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: “interrupted by the plant's flower” — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text — 5 Belege ★★★★; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text — 10. Beleg ★★★★★; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text — Beleg 11 ★★★★★; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text — Beleg 12 ★★★★★; f31r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text — Beleg 13 ★★★★★; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text — Beleg 14 ★★★★; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — Beleg 15 ★★★★★; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2 ★★★★★; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation (Muster I)
+- **Formale Syntax und Bedingung:** **Layout-Typen:**; **A** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit); **B** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe); **C** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS); **D** (Interweaved: jede Textzeile neben anderem Pflanzenteil); _Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_; **Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig); **Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal; **Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege); **Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
+- **Empirische Evidenz:** f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f002r, f007r, f031r, f007v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
 
@@ -8434,8 +8466,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R61
 - **Name / Fokus:** **ol+[Ankerwort] — Intensivierungsformel**
-- **Formale Syntax und Bedingung:** ol (עַל = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung“/Konfrontation mit dem genannten ZustandPositionstendenz: häufig unmittelbar vor {plant}-Marker (Therapie-Direktional)Steigerungsform: qoldar = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung)Register: Spr. A + B; Quire D + E (cross-register, cross-quire)
-- **Empirische Evidenz:** olsheol (f31r P.11) = über Scheol; olteedam (f31v P.7) = über das Blut der Zeit; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 6 Belege in einer Sitzung, alle Ankerwörter ★★★★★-Klasse; Steigerungsform: qoldar (f34v P.4) = qo + ol + dar = dreistufiges Präfix (maximale Intensivierung)
+- **Formale Syntax und Bedingung:** ol (עַל = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung"/Konfrontation mit dem genannten Zustand; Positionstendenz: häufig unmittelbar vor {plant}-Marker (Therapie-Direktional); Steigerungsform: qoldar = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung); Register: Spr. A + B; Quire D + E (cross-register, cross-quire)
+- **Empirische Evidenz:** olsheol (f31r P.11) = über Scheol; olteedam (f31v P.7) = über das Blut der Zeit; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 6 Belege, alle Ankerwörter ★★★★★-Klasse; Steigerungsform: qoldar (f34v P.4) = qo + ol + dar
 - **Konfidenz-Bewertung:** 3 von 5 Sternen (★★★☆☆)
 - **Korpus:** AB
 
@@ -8443,8 +8475,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R62
 - **Name / Fokus:** qo--Präfixdichte als Register-/Konnektivitätsmarker (keine Dialektgrenze)
-- **Formale Syntax und Bedingung:** qo- ist ein produktives, separierbares Präfix (וְ), dessen Belegdichte mit der Textsorte/dem Konnektiv-Register eines Folios korreliert, nicht mit der Currier-Sprachklasse A/B.Positionsverteilung im Token-Strom nahezu zufällig (Ø rel. Position 0,534, n=5086) — kein Layout-/Strukturmarker.92,4 % aller qo--Token (91,7 % bei Stämmen ≥3 Zeichen) haben einen unabhängig belegten Stamm ohne qo- — keine Fusionsform.45,4 % der qo--Tokenmasse entfallen auf nur 12 wiederkehrende Stämme (keedy, keey, kain, kedy, kaiin, kal, kar, l, ky, kol, key, tedy) — Verteilungsmuster einer grammatikalisierten Partikel.R1/R33/R47/R59 beschreiben Spezialfälle desselben Effekts.
-- **Empirische Evidenz:** Korpusweite Auszählung (H-Layer, n=37.094 Token, 220 Folio-Einheiten, via stolfi.tokenize()): Ø qo--Dichte Kosmologie (f65–f73) 2,8 %; Herbal A (f1–f33) 8,8 %; Herbal B (f34–f58) 9,4 %; Rezept/Pharma (f87–f102) 11,1 %; Pharma-Gefäße (f99–f116) 15,0 %; Balneologie (f75–f86) 21,1 %.Pearson-r(qo--Dichte, Funktionssuffix-Dichte -edy/-eedy/-ey/-eey) = 0,527 (n=220 Folio-Einheiten).Häufigste Vorgänger-Token vor qo-: shedy (191), chedy (179), qokeedy (122), shey (104), qokeey (82).Folgeprüfung (s. R63): die 12 dominanten qo--Stämme zeigen bare bereits Registertendenzen, qo--Präfigierung verschiebt sie aber bei 12/12 Stämmen zusätzlich und gerichtet Richtung Balneologisch.
+- **Formale Syntax und Bedingung:** qo- ist ein produktives, separierbares Präfix (וְ), dessen Belegdichte mit der Textsorte/dem Konnektiv-Register eines Folios korreliert, nicht mit der Currier-Sprachklasse A/B.; Positionsverteilung im Token-Strom nahezu zufällig (Ø rel. Position 0,534, n=5086) — kein Layout-/Strukturmarker.; 92,4 % aller qo--Token (91,7 % bei Stämmen ≥3 Zeichen) haben einen unabhängig belegten Stamm ohne qo- — keine Fusionsform.; 45,4 % der qo--Tokenmasse entfallen auf nur 12 wiederkehrende Stämme (keedy, keey, kain, kedy, kaiin, kal, kar, l, ky, kol, key, tedy) — Verteilungsmuster einer grammatikalisierten Partikel.; R1/R33/R47/R59 beschreiben Spezialfälle desselben Effekts.
+- **Empirische Evidenz:** Korpusweite Auszählung (H-Layer, n=37.094 Token, 220 Folio-Einheiten, via stolfi.tokenize()): Ø qo--Dichte Kosmologie (f65–f73) 2,8 %; Herbal A (f1–f33) 8,8 %; Herbal B (f34–f58) 9,4 %; Rezept/Pharma (f87–f102) 11,1 %; Pharma-Gefäße (f99–f116) 15,0 %; Balneologie (f75–f86) 21,1 %; Pearson-r(qo--Dichte, Funktionssuffix-Dichte -edy/-eedy/-ey/-eey) = 0,527; häufigste Vorgänger-Token vor qo-: shedy (191), chedy (179), qokeedy (122), shey (104), qokeey (82)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
 
@@ -8452,8 +8484,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R63
 - **Name / Fokus:** qo--Präfigierung als gerichteter Balneologisch-Verstärker
-- **Formale Syntax und Bedingung:** Anlagerung von qo- an einen Stamm verschiebt dessen Registerverteilung systematisch zusätzlich Richtung Balneologisch (f75–f86) — unabhängig von der bereits vorhandenen Registerneigung des bare-Stamms.Bei Kosmologisch, Herbal A und Herbal B sinkt der Bias durch qo--Präfigierung dagegen.Ergänzt R62 (allgemeine Registerkorrelation) um eine gerichtete Komponente speziell der Präfigierung.Kontrolltest (R64) bestätigt: Effekt ist qo--spezifisch, nicht bei o-/l- in vergleichbarer Stärke reproduzierbar, t- kombiniert sich mit diesen Stämmen gar nicht.
-- **Empirische Evidenz:** 12/12 geprüfte Hochfrequenz-Stämme (keedy, keey, kain, kedy, kaiin, kal, kar, l, ky, kol, key, tedy aus R62) zeigen Balneologisch-Bias-Zunahme durch qo-, keiner zeigt Abnahme (p≈0,0002 bei Zufallsverteilung).Ø Bias Balneologisch: bare 1,10 → qo+Stamm 2,16. Stärkste Einzelfälle: l (0,86→3,29), kedy (1,92→2,64), kal (1,35→2,65).Gegenläufig: Ø Bias Herbal B bare 1,36 → qo+Stamm 0,55; Kosmologisch 0,54 → 0,11.
+- **Formale Syntax und Bedingung:** Anlagerung von qo- an einen Stamm verschiebt dessen Registerverteilung systematisch zusätzlich Richtung Balneologisch (f75–f86) — unabhängig von der bereits vorhandenen Registerneigung des bare-Stamms.; Bei Kosmologisch, Herbal A und Herbal B sinkt der Bias durch qo--Präfigierung dagegen.; Ergänzt R62 (allgemeine Registerkorrelation) um eine gerichtete Komponente speziell der Präfigierung.; Kontrolltest (R64) bestätigt: Effekt ist qo--spezifisch, nicht bei o-/l- in vergleichbarer Stärke reproduzierbar, t- kombiniert sich mit diesen Stämmen gar nicht.
+- **Empirische Evidenz:** 12/12 geprüfte Hochfrequenz-Stämme zeigen Balneologisch-Bias-Zunahme durch qo-, keiner zeigt Abnahme (p≈0,0002 bei Zufallsverteilung); Ø Bias Balneologisch: bare 1,10 → qo+Stamm 2,16; stärkste Einzelfälle: l (0,86→3,29), kedy (1,92→2,64), kal (1,35→2,65); gegenläufig: Ø Bias Herbal B bare 1,36 → qo+Stamm 0,55; Kosmologisch 0,54 → 0,11
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
 
@@ -8461,8 +8493,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Regel-ID:** R64
 - **Name / Fokus:** qo--Balneologisch-Effekt ist präfixspezifisch (Kontrolltest gg. o-/l-/t-)
-- **Formale Syntax und Bedingung:** Der in R63 belegte Balneologisch-Verstärkungseffekt bei qo--Präfigierung zeigt sich bei o- nur schwach/uneinheitlich und bei l- gar nicht — kein generisches Präfigierungs-Artefakt, sondern an qo- als spezifisches Morphem gebunden.t- kombiniert sich mit keinem der 12 Stämme (konsistent mit R4: t- = verbale Flexion, inkompatibel mit nominalen/partikelartigen Stämmen).
-- **Empirische Evidenz:** Kontrolltest an denselben 12 Stämmen wie R63 (H-Layer, stolfi.tokenize()):qo- 12/12 Stämme mit Bias-Zunahme, Ø Δ=+1,06.o- 8/12 Zunahme, 4/12 Abnahme, Ø Δ=+0,10 (≈1/10 der qo--Stärke).l- 5/11 Zunahme, 6/11 Abnahme, Ø Δ=−0,14 (kein Trend).t- 0/12 auswertbare Kombinationen (keine einzige t+Stamm-Form im Korpus belegt).Beispiel Stamm l: bare Bias 0,86 → qo+l 3,29 (Δ+2,43) vs. o+l 2,17 (Δ+1,31).
+- **Formale Syntax und Bedingung:** Der in R63 belegte Balneologisch-Verstärkungseffekt bei qo--Präfigierung zeigt sich bei o- nur schwach/uneinheitlich und bei l- gar nicht — kein generisches Präfigierungs-Artefakt, sondern an qo- als spezifisches Morphem gebunden.; t- kombiniert sich mit keinem der 12 Stämme (konsistent mit R4: t- = verbale Flexion, inkompatibel mit nominalen/partikelartigen Stämmen).
+- **Empirische Evidenz:** Kontrolltest an denselben 12 Stämmen (H-Layer, stolfi.tokenize()): qo- 12/12 mit Bias-Zunahme, Ø Δ=+1,06; o- 8/12 Zunahme, 4/12 Abnahme, Ø Δ=+0,10; l- 5/11 Zunahme, 6/11 Abnahme, Ø Δ=−0,14 (kein Trend); t- 0/12 auswertbare Kombinationen; Beispiel Stamm l: bare 0,86 → qo+l 3,29 (Δ+2,43) vs. o+l 2,17 (Δ+1,31)
 - **Konfidenz-Bewertung:** 4 von 5 Sternen (★★★★☆)
 - **Korpus:** AB
 
@@ -9117,46 +9149,67 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Signale und Befunde:** dam 4×, damo 2×, sheoldam — höchste Blutdichte
 - **Konfidenz-Bewertung:** ★★★★★
 
+### Sprache-A-Folio: f3v
+
+- **Folio:** f3v
+- **Pflanze / Inhalt:** Karde
+- **Signale und Befunde:** null
+- **Konfidenz-Bewertung:** ★★★★
+
 ### Sprache-A-Folio: f4r
 
 - **Folio:** f4r
-- **Pflanze / Inhalt:** Geranium-Typ
-- **Signale und Befunde:** shol·chaiin (abwägend)
+- **Pflanze / Inhalt:** Heidekraut-Typ (Diuretikum/Atemwegsmittel)
+- **Signale und Befunde:** shol·chaiin (R18, Diagnosepaar — abwägende Prognose; shol 3×, chaiin 4×, R43 erfüllt)
 - **Konfidenz-Bewertung:** ★★★★
+
+### Sprache-A-Folio: f4v
+
+- **Folio:** f4v
+- **Pflanze / Inhalt:** Zwiebelpflanze mit Glockenblüte (botanische Art ungeklärt)
+- **Signale und Befunde:** sho-Cluster (sho 5×, shody 2×, shokchy 2×, sheo 2×, shodaiin 1×) — dichtes Scheol-Register ohne shol-Beleg; chaiin 1× (P.3, kein shol·chaiin-Diagnosepaar wie f4r); daiin 4×
+- **Konfidenz-Bewertung:** ★★
 
 ### Sprache-A-Folio: f5r
 
 - **Folio:** f5r
-- **Pflanze / Inhalt:** Mandragora
-- **Signale und Befunde:** shodaiin 4× pro Satz (narkotisch-toxisch)
+- **Pflanze / Inhalt:** Alpenveilchen (Augenmittel)
+- **Signale und Befunde:** sho 3×, shody 2× (Schlusskolophon P.7=), shodaiin 1× — Scheol-Signaldichte
+- **Konfidenz-Bewertung:** ★★★★
+
+### Sprache-A-Folio: f5v
+
+- **Folio:** f5v
+- **Pflanze / Inhalt:** Echte Nelkenwurz (Adstringens)
+- **Signale und Befunde:** daiin 5×; shol (P.4) und dal (P.5) als Scheol-Marker; Schlusskolophon P.6 (otol.chol.dairodg=)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f6r
 
 - **Folio:** f6r
 - **Pflanze / Inhalt:** Schlafmohn
-- **Signale und Befunde:** alle drei shol-Formen; kaiim=
+- **Signale und Befunde:** shol (P.1, P.12 — ein Wort, 2× im Folio, H/C/F übereinstimmend); kaiim= (P.14, Abschlussformel, corpus-exklusiv, H/C 2/3 Transkriptoren-Konsens)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f6v
 
 - **Folio:** f6v
 - **Pflanze / Inhalt:** Blaue Distel
-- **Signale und Befunde:** sar-Öffner; dom=; lor (Heilungsrichtung)
+- **Signale und Befunde:** sar (P.1, Pos. 2–3 — Erstbeleg des Ankerworts sar im Gesamtkorpus, Lexikoneintrag "Arzt/Meister", F/H/U bestätigt); lor (P.11, R20: direktionales Antonymenpaar lor↔lshol, "zu Licht/Heilung"); octham= (P.21, Schlusskolophon, corpus-Erstbeleg, C/F/H/U 4/4 bestätigt); dom= (P.5, Kolophon-Marker — Transkriptoren uneinig: H/C lesen zusammengezogen doldom, F/U trennen dol.dom)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f7r
 
 - **Folio:** f7r
 - **Pflanze / Inhalt:** Seerose (Nymphaea)
-- **Signale und Befunde:** chotchy Erstbeleg P.7 (3/3 Transkr., 9 Folios → ★★★★★); qotchy Erstbeleg P.3 bestätigt; Scheol-Block P.7 (dshoy·cthol·chol·otchol·dain + shody·shol·chotchy — sieben Scheol/Vollständigkeitstermini); sheey 3× FLOS-Block (P.1–P.3, positiv); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10; R60 Beleg 12 dok. (v8.4)
+- **Signale und Befunde:** chotchy Erstbeleg P.7 (3/3 Transkriptoren, Rückwärtstest Typ II bestätigt: Scheol-Block-Abschluss); qotchy attestiert P.3 (3/3 Transkriptoren) — Folio-Erstbeleg liegt auf f4r, nicht f7r; P.7 Vollständigkeits-Cluster cthol·chol·otchol (kol-Sippe) neben Scheol-Cluster shody·shol·chotchy; dain in P.7 als Ableitung von דין (Richter) kein Scheol-/Vollständigkeitsterminus; dshoy P.7 Hapax legomenon ohne Lexikoneintrag (R43 nicht erfüllt, ausschließlich auf diesem Folio belegt); sheey 2× im FLOS-Block (P.1, P.3, je 3/3 Konsens); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10 (je 3/3 Konsens, {plant}-Marker nach dem Kolophon); R60 Beleg 12 dokumentiert (orange-rote Sternblumen-Rhizomwurzel ohne Text, ★★★★★).
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f7v
 
 - **Folio:** f7v
 - **Pflanze / Inhalt:** Lungenkraut
-- **Signale und Befunde:** otshol · sheodaiin · lshol — dichteste Todesformeln
+- **Signale und Befunde:** Folio mit hoher Erstbeleg-Dichte (7 Lexikoneinträge): qopchy und otshol P.1 (je 4/4 Konsens) — otshol = Zeichen des Todes; chkeey P.3 (4/4 präsenzbasiert); dchodaiin und tcheey= P.5 (Zwischenkolophon, 3/4 bzw. 4/4); sheod und sheodaiin P.6 (4/4 bzw. 3/4) bilden zusammen mit shodaiin eine dreifache Todesurteil-Häufung auf einer Zeile. Die Einzeltranskriptor-Lesart lshol (1/4, nur F) ist als Minderheitslesart verworfen; Mehrheitslesart oksholshol (C/H) bzw. oksholchol (U). dol.daiin= Schlusskolophon P.9. R60 Beleg 14 dokumentiert (orange-tan fibröse Wurzel ohne Text, ★★★★).
 - **Konfidenz-Bewertung:** ★★★★★
 
 ### Sprache-A-Folio: f8r
@@ -9176,15 +9229,15 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f9r
 
 - **Folio:** f9r
-- **Pflanze / Inhalt:** Sauerampfer (Rumex)
-- **Signale und Befunde:** or·chaiin (positiv); dsholdy; chkar=
+- **Pflanze / Inhalt:** Pflanze mit dunkelrot gepunkteter Ährenblüte und tief fingerförmig gelappten Blättern (Arbeitshypothese: Sauerampfer / Rumex; botanische Bestimmung unsicher — Blattform passt nicht eindeutig zu Rumex)
+- **Signale und Befunde:** or·chaiin (P.2, positives Diagnosepaar, or 3/3 Transkr., chaiin 2/3 F/H); zweiter or-Beleg P.7 (3/3, isoliert); dsholdy (Hapax, nur f9r, 3/3 Transkr.); chkar= (Titelkolophon T.10, F/H 2/3, C liest chkor; corpus-weit 37 Belege)
 - **Konfidenz-Bewertung:** ★★★★
 
 ### Sprache-A-Folio: f9v
 
 - **Folio:** f9v
-- **Pflanze / Inhalt:** Viola tricolor
-- **Signale und Befunde:** chkaiin·ckhy·chor= (Diagnosekolophon); daiin 7×
+- **Pflanze / Inhalt:** Viola tricolor (Wildes Stiefmütterchen)
+- **Signale und Befunde:** chkaiin·ckhy·chor= Schlusskolophon (P.12, 4/4 Transkriptoren); chkaiin Zweitbeleg P.2 (4/4); daiin 7× (H-Layer-Zählung; an P.6 liest die Mehrheit C/H/U "dain" statt "daiin", an P.7 Pos.5 liest die Mehrheit F/H/U "otal" statt C "daiin")
 - **Konfidenz-Bewertung:** ★★★★★
 
 ### Sprache-A-Folio: f10r
@@ -9642,7 +9695,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.3.0 · Juni 2026
-Lexikon: 355 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.4.0 · Juni 2026
+Lexikon: 357 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
