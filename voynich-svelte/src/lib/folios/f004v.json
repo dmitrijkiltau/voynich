@@ -6,13 +6,8 @@
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006083/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Zwiebelpflanze mit Glockenblüte (botanische Art ungeklärt)",
-    "botanicalId": ".",
-    "alternatives": [
-      {
-        "taxon": "."
-      }
-    ],
-    "petersenRef": ".",
+    "botanicalId": null,
+    "petersenRef": null,
     "pharmacology": "Keine gesicherte pharmakologische Zuordnung möglich. Stolfi beschreibt die Darstellung als \"very, very odd, badly drawn\" mit zwei inkonsistenten Blatttypen und vermutet eine erweiterte, teils fantasievolle Re-Interpretation der Pflanze aus f101r1[1,5] (Zeichner deutete dortige sternförmige Elemente fälschlich als Blüten und ergänzte Phantasieblätter). Eine botanische Zuordnung wäre auf dieser Basis spekulativ und wird zurückgestellt.",
     "signals": "sho-Cluster (sho 5×, shody 2×, shokchy 2×, sheo 2×, shodaiin 1×) — dichtes Scheol-Register ohne shol-Beleg; chaiin 1× (P.3, kein shol·chaiin-Diagnosepaar wie f4r); daiin 4×",
     "confidenceStars": "★★"

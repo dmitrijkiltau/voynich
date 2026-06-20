@@ -1,6 +1,7 @@
 <script>
 	import { STATS, RULES, RULES_CHANGELOG } from '$lib';
 	import { getLexiconConfidence } from '$lib/lexicon-data.js';
+	import { folioSlug } from '$lib/eva-utils.js';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
@@ -118,8 +119,8 @@
 					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{getLexiconConfidence(r.confidenceStars)}</span>
 				</div>
 				<div class="rule-header">
-					<span class="rule-badge">{r.id}</span>
-					{#if r.corpus}<span class="rule-corpus rule-corpus-{r.corpus}">{r.corpus}</span>{/if}
+					<Chip variant="red">{r.id}</Chip>
+					{#if r.corpus}<Chip corpus={r.corpus}>{r.corpus}</Chip>{/if}
 					<span class="rule-focus">{@html r.focus}</span>
 				</div>
 				<div class="rule-body">
@@ -129,10 +130,15 @@
 					</div>
 					{#if r.folioIds?.length >= 2}
 					<div class="rule-section rule-section-full">
-						<span class="section-label">{C.columns.folios} ({r.folioCount})</span>
+						<span class="section-label">
+					 		{C.columns.evidence}
+					 		{#if r.notesFolioCount > 0}
+					 			<span class="evidence-meta">({r.notesFolioCount} {r.notesFolioCount === 1 ? 'Folio' : 'Folios'}{r.r43 ? ' · R43 ✓' : ''})</span>
+					 		{/if}
+					 	</span>
 						<div class="section-content folios">
 							{#each r.folioIds.slice(0, FOLIO_DISPLAY_LIMIT) as fid (fid)}
-								<span class="folio-chip">{fid}</span>
+								<Chip href="#register-{folioSlug(fid)}" mono>{fid}</Chip>
 							{/each}
 							{#if r.folioCount > FOLIO_DISPLAY_LIMIT}
 								<span class="folio-overflow">+{r.folioCount - FOLIO_DISPLAY_LIMIT} weitere</span>
@@ -255,48 +261,6 @@
 		border-bottom: 1px solid var(--border);
 	}
 
-	.rule-badge {
-		flex-shrink: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		font-weight: 700;
-		color: var(--ink-f);
-		background: var(--parch-d);
-		border: 1px solid var(--border);
-		border-radius: 3px;
-		padding: .1em .45em;
-		line-height: 1.4;
-	}
-
-	.rule-corpus {
-		flex-shrink: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		padding: .1em .4em;
-		border-radius: 3px;
-		border: 1px solid;
-		line-height: 1.4;
-	}
-
-	.rule-corpus-A {
-		color: var(--blue);
-		background: color-mix(in srgb, var(--blue) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--blue) 30%, transparent);
-	}
-
-	.rule-corpus-B {
-		color: var(--green);
-		background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--green) 30%, transparent);
-	}
-
-	.rule-corpus-AB {
-		color: var(--gold);
-		background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
-	}
-
 	.rule-focus {
 		font-size: var(--text-base);
 		font-weight: 600;
@@ -352,18 +316,6 @@
 		gap: .25rem .3rem;
 		border-left-color: var(--border);
 		padding: .4rem .7rem;
-	}
-
-	.folio-chip {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		background: var(--parch-d);
-		border: 1px solid var(--border);
-		border-radius: 3px;
-		padding: .1em .4em;
-		line-height: 1.5;
-		white-space: nowrap;
 	}
 
 	.folio-overflow {

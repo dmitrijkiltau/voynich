@@ -127,7 +127,7 @@ export const RULES = [
     corpus: 'AB',
     focus: '<strong>{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion</strong>',
     syntax: '<strong>Ebene 1 (horizontal):</strong> Text links von <span class="eva">{plant}</span> = Diagnose/Indikation; rechts = Therapie/Prognose; <strong>Ebene 2 (vertikal):</strong> Vertikale Position von <span class="eva">{plant}</span> ≡ Pflanzenteil der Illustration:; ↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓; <em>Korollar: Kein <span class="eva">{plant}</span>-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)</em>; <strong>Farbcode (dreistufig ★★★★★):</strong>; Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege); Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege); Ebene 3: Grün = prescribiert (Text vorhanden); <em>Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)</em>',
-    notes: 'f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant\'s flower" — Blüten-Position explizit dokumentiert ★★★★★; <span class="eva">pol</span> (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, <span class="eva">saiin+chor</span> semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f031r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text — 15 Wurzel-Belege; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Erstbeleg Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text — 3. Nicht-Wurzel-Beleg → Ebene 2; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation',
+    notes: 'f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant\'s flower" — Blüten-Position explizit dokumentiert ★★★★★; <span class="eva">pol</span> (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, <span class="eva">saiin+chor</span> semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f002r (v8.4): dunkel übermalte Centaurea-Wurzel ohne Text; f007r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f031r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text; f007v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Nicht-Wurzel-Rot-Muster; f010r (v8.4): rote Oval-Strukturen (Nicht-Wurzel!) ohne Text → Ebene 2; f009r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot (dotted) ≠ homogenes Terracotta — Drei-Kategorien-Verfeinerung bestätigt; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation',
     confidenceStars: 5,
   },
   {
@@ -135,7 +135,7 @@ export const RULES = [
     corpus: 'AB',
     focus: '<strong>Paradigma-Wiederholungsreihen</strong> (×2–×5)',
     syntax: '<strong>Typ A:</strong> <code>X · X</code> (direkt nebeneinander); <strong>Typ B:</strong> <code>X · [ZT] · X</code> (mit Zwischentext); <strong>Typ B-Dreistufig:</strong> Verb → Nomen → Direktional mit Zwischentext; <strong>Typ C:</strong> Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol); <em><strong>Typ D</strong> (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)</em>',
-    notes: 'f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·<strong>chor</strong>·sheey·ysheol·<strong>chor</strong>·chol·daiin·chkaiin= — Typ B, 4. Beleg); f22v P.7 (<span class="eva">ychor·chor·qokchol·chory</span> — Dreistufig-Schema, Typ B, 5. Beleg); f23r P.7 (<span class="eva">qokchol·dar·qokchol</span> — nominale Rahmendopplung, Typ B nominal, 6. Beleg); f1r P3.L15 (<span class="eva">chol·chol</span> — Typ A, 7. Beleg, 4/4 Transkriptoren); f1r P4.L26 (<span class="eva">keey·keey</span> — Typ A, 8. Beleg, 3/4 Transkriptoren); f1r P4.L23 (<span class="eva">dar…dar</span> — Typ B, 9. Beleg, 4/4); f29r P.8 (<span class="eva">shor·chor·sho</span> — Typ C, 10. Beleg); f33v P.6 (<span class="eva">chdy·chdy</span> — Typ A, 11. Beleg); f34r P.5 (<span class="eva">shedy·shedy</span> — Typ A, 12. Beleg); f34r P.13 (<span class="eva">qokar·qokar</span> — Typ B, 13. Beleg) — 13 Belege / 9 Folios',
+    notes: 'f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·<strong>chor</strong>·sheey·ysheol·<strong>chor</strong>·chol·daiin·chkaiin= — Typ B); f22v P.7 (<span class="eva">ychor·chor·qokchol·chory</span> — Dreistufig-Schema, Typ B); f23r P.7 (<span class="eva">qokchol·dar·qokchol</span> — nominale Rahmendopplung, Typ B nominal); f1r P3.L15 (<span class="eva">chol·chol</span> — Typ A, 4/4 Transkriptoren); f1r P4.L26 (<span class="eva">keey·keey</span> — Typ A, 3/4 Transkriptoren); f1r P4.L23 (<span class="eva">dar…dar</span> — Typ B, 4/4); f29r P.8 (<span class="eva">shor·chor·sho</span> — Typ C); f33v P.6 (<span class="eva">chdy·chdy</span> — Typ A); f34r P.5 (<span class="eva">shedy·shedy</span> — Typ A); f34r P.13 (<span class="eva">qokar·qokar</span> — Typ B)',
     confidenceStars: 5,
   },
   {
@@ -167,7 +167,7 @@ export const RULES = [
     corpus: 'AB',
     focus: '<strong>Intensivierungsrhetorik</strong>',
     syntax: '×2 = Emphase; ×3 = absolutes Urteil; ×4 + <span class="heb-sm">קַיָאם</span> = rechtskräftiges Urteil; <em><strong>Typ E (★★★ Kand.): ABAB-Verflechtung</strong> — A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer Positivterme; Distinkt von Typ A (AA) und Typ B (AXA)</em>',
-    notes: 'Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Zweitbeleg Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4 (1. Beleg) + f21v P.4 (2. Beleg bestätigt); Zodiak-Register ★★★: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung (★★★ Kand.); f30r P.11: cheor·chey·cheor·chey — Corpus-Erstbeleg ABAB-Verflechtung (Typ E ★★★ Kand., alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_',
+    notes: 'Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4 + f21v P.4 (bestätigt); Zodiak-Register ★★★: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung (★★★ Kand.); f30r P.11: cheor·chey·cheor·chey — ABAB-Verflechtung (Typ E ★★★ Kand., alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_',
     confidenceStars: 4,
   },
   {
@@ -228,7 +228,7 @@ export const RULES = [
     focus: '<span class="eva">y+t+[Terminus]</span> — intensivierte/aspektuell verstärkte Imperfektform',
     tokens: ['ytchor', 'ytchy', 'ytchol', 'yteol', 'ytor', 'ytsho'],
     syntax: '<code>y-</code> (3. Sg. Mask.) + <code>t-</code> (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte Form; Gilt stammübergreifend: Licht-, Heilungs- <em>und</em> Scheol-Stämme (kein Stammgruppen-Constraint)',
-    notes: 'ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor (Drittbeleg); f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: <span class="eva">ytsho</span> = y+t+sho (Scheol-Stamm, 3. Folio-Beleg); alle Licht-/Heilungsstämme abgedeckt',
+    notes: 'ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor; f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: <span class="eva">ytsho</span> = y+t+sho (Scheol-Stamm); alle Licht-/Heilungsstämme abgedeckt',
     confidenceStars: 4,
   },
   {
@@ -274,7 +274,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<span class="eva">sheol</span> (Vollform) in Sprache-A-Texten am Paragraphenende ab Quire C',
     syntax: '<span class="eva">sheol</span> am Paragraphenende auch in Spr. A ab Quire C; <span class="eva">shol</span> (apokor.) bleibt dominant; R17 gilt uneingeschränkt nur für Quires I–II',
-    notes: 'f17v P.13: ykeor·chol·chol·cthol·chkor·sheol-{plant} — Erstbeleg Spr. A sheol am Paragraphenende; 0 Belege in Quires A+B Spr. A',
+    notes: 'f17v P.13: ykeor·chol·chol·cthol·chkor·sheol-{plant} — Spr. A sheol am Paragraphenende; 0 Belege in Quires A+B Spr. A',
     confidenceStars: 3,
   },
   {
@@ -282,7 +282,7 @@ export const RULES = [
     corpus: 'A',
     focus: 'Dopplung <span class="eva">chol·chol</span> = Vollheilungs-Emphase vor Todesformel',
     syntax: '<span class="eva">chol·chol</span> = <span class="heb-sm">כֹּל·כֹּל</span> (alles-alles) vor nachfolgender Todesformel; Erweitert R19-Intensivierungsschema auf Nominalstämme',
-    notes: 'f17v P.13: chol·chol·cthol·chkor·sheol — Erstbeleg; f29v P.2 (Zweitbeleg) + f29v P.3 (Drittbeleg) — Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)',
+    notes: 'f17v P.13: chol·chol·cthol·chkor·sheol; f29v P.2 + f29v P.3 — Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)',
     confidenceStars: 3,
   },
   {
@@ -290,7 +290,7 @@ export const RULES = [
     corpus: 'AB',
     focus: 'Dopplung <span class="eva">dar·dar</span> = Bilateral-/Intensiv-Dopplung <strong>(register-übergreifend)</strong>',
     syntax: '<span class="eva">dar</span> = <span class="heb-sm">דַּר</span> (leuchtend/Licht-davon); Typ A: direkt (<code>dar.dar</code>); Typ B: mit Zwischentext (<code>dar…dar</code>); Gilt für ophthalmologischen und kosmologischen Kontext',
-    notes: 'f18r P.6: dar.dar; f26v P.6: dar…dar (Typ B); f69r R.17: dair.dar= — 3. Beleg (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar — 4. Beleg (Typ A, direktional); 3 Folios · 4 Belege · register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom',
+    notes: 'f18r P.6: dar.dar; f26v P.6: dar…dar (Typ B); f69r R.17: dair.dar= (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar (Typ A, direktional); register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom',
     confidenceStars: 5,
   },
   {
@@ -299,7 +299,7 @@ export const RULES = [
     focus: 'R19-Intensivierungsschema für <span class="eva">qo-</span>-Präfix-Wortgruppen ab Quire C',
     tokens: ['qokchy', 'qoky', 'qotedy'],
     syntax: '<span class="eva">qoky·qoky</span>, <span class="eva">qokchy·qokchy</span>, … → Dopplung verstärkt kausale Verbindung oder diagnostischen Befund; Gilt ab Quire C',
-    notes: 'f18v P.2: qokchy·qokchy (Corpus-Erstbeleg qo-Dopplung); f18v P.3: qoky·qoky (2. Beleg, verschiedene Lemmata); f26v P.5: qotedy·qotedy (3. Beleg, neues Lemma)',
+    notes: 'f18v P.2: qokchy·qokchy (qo-Dopplung); f18v P.3: qoky·qoky (verschiedene Lemmata); f26v P.5: qotedy·qotedy (neues Lemma)',
     confidenceStars: 4,
   },
   {
@@ -308,7 +308,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<span class="eva">{plant}</span>-Marker am Paragraphenanfang — neue Strukturvariante in Quire C',
     syntax: 'Quires A+B: <span class="eva">{plant}</span> nie am Paragraphenanfang; Quire C: <span class="eva">{plant}</span> in Anfangsposition → Illustration rahmt nachfolgenden Kolophon',
-    notes: 'f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Corpus-Erstbeleg der Anfangspositionierung; 0 Belege in Quires A+B',
+    notes: 'f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B',
     confidenceStars: 3,
   },
   {
@@ -318,7 +318,7 @@ export const RULES = [
     focus: '<span class="eva">dom=</span> als Schlusskolophon-Finale in Sprache A',
     tokens: ['dom'],
     syntax: '<span class="eva">dom=</span> = <span class="heb-sm">דּוֹם</span> (Stille/Ende) → positiv-neutrale Prognose; Spr. A-Erstbeleg f18v P.10; in Spr. B bereits belegt (f57r); dom = neutral/positiv (Stille) vs. shol = negativ (Tod)',
-    notes: 'f18v P.10: dom= — Erstbeleg Spr. A; Parallelbeleg Spr. B: f57r Kolophon-Kontext',
+    notes: 'f18v P.10: dom= — Spr. A; Parallelbeleg Spr. B: f57r Kolophon-Kontext',
     confidenceStars: 3,
   },
   {
@@ -350,7 +350,7 @@ export const RULES = [
     corpus: 'AB',
     focus: '<strong>Multi-Folio-Validierungspflicht</strong>',
     syntax: '★★★+: ≥ 2 verschiedene Folios mit sem. kompatiblem Kontext; Ausnahme: ★★★ Kand. bei ≥ 8 Einzelfolio-Belegen (Bestätigung innerhalb der nächsten 5 analysierten Folios; andernfalls → ★★)',
-    notes: '<span class="eva">ykam</span> f18v (4×, Erstbeleg) → ★★★ Kand. bis Quire-H-Bestätigung; <span class="eva">ytor</span> f18v (3×) + f58r P.30 → ★★★★; <span class="eva">ykair</span> f16r (1×) → ★★ provisorisch (unter Minimum 8×); <span class="eva">kchom</span> f001r (2×) → ★★★ Kand. (Flag bleibt)',
+    notes: '<span class="eva">ykam</span> f18v (4×) → ★★★ Kand. bis Quire-H-Bestätigung; <span class="eva">ytor</span> f18v (3×) + f58r P.30 → ★★★★; <span class="eva">ykair</span> f16r (1×) → ★★ provisorisch (unter Minimum 8×); <span class="eva">kchom</span> f001r (2×) → ★★★ Kand. (Flag bleibt)',
     confidenceStars: 3,
   },
   {
@@ -427,7 +427,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<strong>Illustrationszwickel-Einschübe</strong> — Platzmangel-Querverweise',
     syntax: 'Bedingungen für Zwickel-Einschub:; (a) 1–3 Zeichen zwischen/nach <span class="eva">{plant}</span>-Markern (kein vollständiger Satz); (b) Zeichenqualität verschlechtert (!!!-Notation); (c) mehrere Fragmentparagraphen in Folge; Interpretation: nachträgliche Kreuzreferenz-Einschübe des Schreibers',
-    notes: 'f20v P.7 (<span class="eva">s</span> vor {plant}), P.8 (<span class="eva">d.s</span> vor {plant}), P.9 (<span class="eva">d.s!!!!!!</span> vor {plant}) — 3 Belege, qualitative Eskalation; f21v P.7 (<span class="eva">s</span> vor sheaiin + {plant}) — 2. Folio-Beleg; f22v P.4 (<span class="eva">saiin</span> als Vollwort zwischen 2×{plant} — strukturell stärkstes Beispiel: שׂ+עַיִן = „gleich dem Auge") + P.10 (<span class="eva">s</span> vor {plant}) — 6 Belege über 3 Folios',
+    notes: 'f20v P.7 (<span class="eva">s</span> vor {plant}), P.8 (<span class="eva">d.s</span> vor {plant}), P.9 (<span class="eva">d.s!!!!!!</span> vor {plant}) — qualitative Eskalation; f21v P.7 (<span class="eva">s</span> vor sheaiin + {plant}); f22v P.4 (<span class="eva">saiin</span> als Vollwort zwischen 2×{plant} — strukturell stärkstes Beispiel: שׂ+עַיִן = "gleich dem Auge") + P.10 (<span class="eva">s</span> vor {plant})',
     confidenceStars: 3,
   },
   {
@@ -454,7 +454,7 @@ export const RULES = [
     focus: '<strong>or-Reduplikation als Kolophon-Abschluss</strong>',
     tokens: ['oro'],
     syntax: '<span class="eva">oro=</span> = <span class="heb-sm">אֹ+ר+אֹ</span> (Licht-Licht-Palindrom) in unmittelbarer Kolophon-Finalposition (<span class="eva">=</span>-Marker); Unterschied zu R15: or-Lexem-beschränkt und palindromisch konstruiert; Latente Unterregel der R15-Familie',
-    notes: 'f24v P.5: oro= — Erstbeleg; f84r P.23 (H-Layer): …orair.oro= — Zweitbeleg in identischer Kolophon-Finalposition (C-Layer: Lesartdivergenz "aro="); Wiederaufstufung auf ★★★ (2 Folios)',
+    notes: 'f24v P.5: oro=; f84r P.23 (H-Layer): …orair.oro= — identische Kolophon-Finalposition, C-Layer Lesartdivergenz "aro="',
     confidenceStars: 3,
   },
   {
@@ -462,7 +462,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<strong>sho.sho-Emphase</strong> — direkte Wortwiederholung ohne Genitivbrücke',
     syntax: '<span class="eva">sho.sho</span> ohne Brückenpartikel — lexem-spezifische Unterregel von R15 Typ A (X·X); Unterschied zu R24 (<span class="eva">shol·dy·…·shol</span>): keine Genitivbrücke; Unterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene',
-    notes: 'f24v P.14: <span class="eva">sho.sho</span> — Corpus-Erstbeleg; f27v P.7: <span class="eva">sho·sho</span> — Folgebeleg (2 Folios)',
+    notes: 'f24v P.14: <span class="eva">sho.sho</span>; f27v P.7: <span class="eva">sho·sho</span>',
     confidenceStars: 3,
   },
   {
@@ -470,7 +470,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<strong>3×daiin-Konzentration</strong> in einer Zeile',
     syntax: '3× <span class="eva">daiin</span>-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-Konzentration; Unterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt Zeilendichte; Unterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit',
-    notes: 'f25v P.2: <span class="eva">dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin</span> — Corpus-Erstbeleg (alle H/C/F einig); f30v — 2. Beleg; f32v P.9: <span class="eva">otchol.daiin.daiin.ctho.daiin.qotaiin</span> — 3. Folio-Beleg (H/C/F/U konsistent); 3 unabhängige Folios',
+    notes: 'f25v P.2: <span class="eva">dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin</span> (alle H/C/F einig); f30v; f32v P.9: <span class="eva">otchol.daiin.daiin.ctho.daiin.qotaiin</span> (H/C/F/U konsistent)',
     confidenceStars: 4,
   },
   {
@@ -479,7 +479,7 @@ export const RULES = [
     focus: '<strong>qo als isolierter Konnektiv-Token</strong>',
     tokens: ['qo'],
     syntax: '<span class="eva">qo</span> als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel); Abgrenzung von R1: R1 = Verbundpräfix (<span class="eva">qo+Stamm</span>); R59 = alleinstehendes Wort; In Spr. A (Quire A): max. 1× pro Folio belegbar',
-    notes: 'f1v P.7: <span class="eva">qo.ol.choiees.cheol.dol.cthey-</span> — Erstbeleg (alle 4 Transkriptoren H/C/D/F einig); f28r P.1: Folgebeleg (2. Folio)',
+    notes: 'f1v P.7: <span class="eva">qo.ol.choiees.cheol.dol.cthey-</span> (alle 4 Transkriptoren H/C/D/F einig); f28r P.1',
     confidenceStars: 3,
   },
   {

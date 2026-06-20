@@ -419,11 +419,11 @@
 													<Chip variant="red">{C.columns.isAnchor} I</Chip>
 												{/if}
 												{#if rules.length}
-													<div class="meta-rules">
+													<ChipsSection>
 														{#each rules as rule ('rule-' + rule)}
-															<a class="rule-link" href="#rule-{rule}" onclick={(e) => e.stopPropagation()}>{rule}</a>
+															<Chip variant="red" href="#rule-{rule}">{rule}</Chip>
 														{/each}
-													</div>
+													</ChipsSection>
 												{/if}
 											</div>
 										</div>
@@ -871,36 +871,6 @@
     gap: .2rem;
     flex-wrap: wrap;
     min-width: 0;
-  }
-
-  /* ── Rule links ─────────────────────────────────────── */
-
-  .meta-rules {
-    display: flex;
-    gap: .18rem;
-    flex-wrap: wrap;
-  }
-
-  .rule-link {
-    min-width: 28px;
-    padding: .2rem .3rem 0;
-    display: grid;
-    place-content: center;
-    font-size: var(--text-xs);
-    font-family: var(--font-mono);
-    font-weight: bold;
-    background: var(--parch-d);
-    color: var(--ink-l);
-    text-decoration: none;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    white-space: nowrap;
-    transition: background var(--t-fast), color var(--t-fast);
-
-    &:hover {
-      background: var(--parch-dk);
-      color: var(--ink);
-    }
   }
 
   /* ── Evidence ────────────────────────────────────────── */

@@ -14,7 +14,11 @@ Die Mapping-Datei ist ein gerenderter Export — kein editierbares Quelldokument
 
 Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`-Abschnitte innerhalb eines Blocks werden durch `---` getrennt. `.` steht für: leer / nicht angegeben.
 
-MERKEN: **Automatisch berechnet — NIEMALS manuell setzen:** `confidenceStars`, `isAnchor`, `anchorFolio`, `evidence`, `candidate`; in `rulesApplied`: R2, R19, R41, R43. Bei Grammatikregeln (Section D): `notes` ist das manuell pflegbare Notizfeld; das angezeigte `evidence` wird daraus automatisch abgeleitet.
+MERKEN: **Automatisch berechnet — NIEMALS manuell setzen (Section C, Lexikon):** `confidenceStars`, `isAnchor`, `anchorFolio`, `evidence`, `candidate`; in `rulesApplied`: R2, R19, R41, R43.
+
+Bei Grammatikregeln (Section D) gilt abweichend: `confidenceStars` bleibt manuell kuratiertes Werturteil (Sternstufe hängt nicht nur von Belegzahl ab, sondern von struktureller Eindeutigkeit); Änderungen daran gehören zusätzlich immer in `RULES_CHANGELOG`, niemals als Fließtext in `notes`. `evidence`/`folioIds`/`folioCount`/`r43` werden automatisch aus `notes` + Token-Index + `iconographic.rules`-Tags der Folio-JSONs abgeleitet (s. `getRuleMeta`/`index.js`).
+
+`notes` (Section D) enthält ausschließlich atomare Belegitems im Format `fXXX[r|v] P.n: <EVA> [— Kurzhinweis]`. **Unzulässig:** Folio-Zähler in Klammern ("(2 Folios)") und Sternstufungs-Kommentare ("Wiederaufstufung auf ★★★") — beide dupliziert bereits automatisch gerenderte UI-Elemente (Folios-Chip-Leiste bzw. `confidenceStars`/Changelog). Ordinalwörter ("Erstbeleg"/"Zweitbeleg"/"n. Beleg") sind nicht zwingend verboten, aber zu vermeiden — sie veralten erfahrungsgemäß unbemerkt (s. R55, v9.3.0) und tragen keine Information über die Listenposition hinaus.
 
 `note` dient ausschließlich der Disambiguierung und nicht automatisch ableitbaren Einzelhinweisen (z. B. `≠ otchy`, morphologische Unsicherheiten). **NIEMALS** Attestierungs- oder Frequenzinformationen.
 

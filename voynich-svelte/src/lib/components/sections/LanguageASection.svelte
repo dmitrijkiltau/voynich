@@ -1,6 +1,7 @@
 <script>
 	import { STATS, isConf5, COMPARISON, FOLIOS, CONCLUSION } from '$lib';
 	import Box from '$lib/components/Box.svelte';
+	import Chip from '$lib/components/Chip.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	const C = CONTENT.languageA;
@@ -47,7 +48,9 @@
 				<tbody>
 					{#each FOLIOS as f (f.folio)}
 						<tr>
-							<td class="folio-cell">{f.folio}</td>
+							<td class="folio-cell">
+								<Chip register={f.folio}>{f.folio}</Chip>
+							</td>
 							<td>{f.plant}</td>
 							<td class="note-cell">{f.signal}</td>
 							<td><span class={isConf5(f.stars) ? 'conf5' : 'conf'}>{f.stars}</span></td>
@@ -71,6 +74,12 @@
 </section>
 
 <style>
+	.folio-cell > :global(.chip) {
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-sm);
+		width: fit-content;
+	}
+
 	.feature-cell {
 		color: var(--ink-f);
 		font-size: var(--text-sm);
