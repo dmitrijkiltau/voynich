@@ -6,9 +6,30 @@
 
 	const C = CONTENT.grammarRules;
 	const CITATION_LIMIT = 4;
+	const FOLIO_DISPLAY_LIMIT = 15;
 
 	/** @type {Record<string, boolean>} */
 	let expanded = $state({});
+
+	/**
+	 * Parse the syntax string and replace semicolons outside of parentheses with line breaks.
+	 * @param {string} syntax
+	 * @returns {string}
+	 */
+	function parseSyntax(syntax) {
+		let depth = 0;
+		let result = '';
+		for (let char of syntax) {
+			if (char === '(') depth++;
+			else if (char === ')') depth--;
+			else if (char === ';' && depth === 0) {
+				result += '<br>';
+				continue;
+			}
+			result += char;
+		}
+		return result;
+	}
 
 	/**
 	 * Split a semicolon-separated evidence string into discrete citation items.
@@ -58,8 +79,22 @@
 				<div class="rule-body">
 					<div class="rule-section">
 						<span class="section-label">{C.columns.syntax}</span>
-						<div class="section-content syntax">{@html r.syntax}</div>
+						<div class="section-content syntax">{@html parseSyntax(r.syntax)}</div>
 					</div>
+					{#if r.folioIds?.length >= 2}
+					<div class="rule-section rule-section-full">
+						<span class="section-label">{C.columns.folios} ({r.folioCount})</span>
+						<div class="section-content folios">
+							{#each r.folioIds.slice(0, FOLIO_DISPLAY_LIMIT) as fid (fid)}
+								<span class="folio-chip">{fid}</span>
+							{/each}
+							{#if r.folioCount > FOLIO_DISPLAY_LIMIT}
+								<span class="folio-overflow">+{r.folioCount - FOLIO_DISPLAY_LIMIT} weitere</span>
+							{/if}
+						</div>
+					</div>
+					{/if}
+					{#if citations.length > 0}
 					<div class="rule-section">
 						<span class="section-label">{C.columns.evidence}</span>
 						<div class="section-content evidence">
@@ -75,6 +110,7 @@
 							{/if}
 						</div>
 					</div>
+					{/if}
 				</div>
 			</div>
 		{/each}
@@ -226,6 +262,36 @@
 	.section-content.evidence {
 		border-left-color: var(--ink-l);
 		padding-bottom: .4rem;
+	}
+
+	.rule-section-full {
+		flex: 1 1 100%;
+	}
+
+	.section-content.folios {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .25rem .3rem;
+		border-left-color: var(--border);
+		padding: .4rem .7rem;
+	}
+
+	.folio-chip {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		background: var(--parch-d);
+		border: 1px solid var(--border);
+		border-radius: 3px;
+		padding: .1em .4em;
+		line-height: 1.5;
+		white-space: nowrap;
+	}
+
+	.folio-overflow {
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		align-self: center;
 	}
 
 	/* Citation list */

@@ -1,5 +1,17 @@
 {
   "folio": "f26v",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "analysis": {
+    "contentLabel": "Kornblume (Centaurea cyanus)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "Sprache-B-Folgenseite bD2; oraiin ★★★★ P.4 (R43 erfüllt: f22r+f26v = 2 Folios); R36 dar·dar Typ B → ★★★★ P.6 (f18r+f26v = 2 Folios); R37 qo-Dopplung → ★★★★ P.5: qotedy·qotedy (f18v+f26v = 2 Folios); stärkste Sequenz P.4: or·cheos·oraiin·okeo·chekaiin= (Augenlicht-Kolophonformel ★★★★, H/C/F/U einig); saraiir ★★★ Kand. P.2 (Arzt des Leuchtenden); daiiin ★★★ Kand. P.1+P.7; cheeol ★★★ Kand. P.3; ory ★★★ Kand. P.8; 9 Paragraphen; ={plant}-Abschluss P.9 (dy=); beidseitige ={plant}-Symmetrie mit f26r; Indikation: Augenlicht, Augenentzündung",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q04/f026v_tr.txt",
     "date": "1998-12-07",

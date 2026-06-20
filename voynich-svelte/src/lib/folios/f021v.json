@@ -1,5 +1,17 @@
 {
   "folio": "f21v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Gemeine Akelei (Aquilegia vulgaris)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "einfachste Kolophon-Struktur im Corpus: 1 =-Marker (P.8, cho·l·kchochaiin=, 3 Wörter — neuer Rekord); chotshol Corpus-Erstbeleg P.6 (★★★ Kand.: alles-du-wirst-Scheol — intensivstes Negativ-Kompositum); daiin·daiin R19-Dopplung P.4 (2. Beleg → R19 ★★★ best.); doppeltes qokchy P.2; keeees Hapax P.3; s-Einschub R51 P.7 (2. Folio-Beleg → R51 ★★★); Bifolio bC4 vollständig",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q03/f021v_tr.txt",
     "date": "1998-12-06",

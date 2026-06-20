@@ -217,6 +217,7 @@ export const CONTENT = {
       id:         '#',
       focus:      'Regelfokus & Name',
       syntax:     'Formale Syntax / Bedingung',
+      folios:     'Belegte Folios',
       evidence:   'Empirische Evidenz',
       confidence: 'Konf.',
     },

@@ -1,5 +1,17 @@
 {
   "folio": "f15r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Silberdistel (Carlina acaulis)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "qotchor ★★★★★ (Pupillen-Zeichen, Kolophon); ykshol P.12 (erster negativer y+k+Terminus); sheey·cthy·dain (Gabe+Heilung+Auge); chaiin+Abwägungskolophon; Layout Typ B (bilateral: linke Spalte = linke Blütenknospe / rechte Spalte = rechte Blütenknospe); Doppel-{plant}-Marker alle Paragraphen; Sonnen-/Medaillonsymbol über Apex (R60 Muster VI Kand.); rote Wurzel ohne Text (R60 Ebene 2)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f015r_tr.txt",
     "date": "1998-12-19",

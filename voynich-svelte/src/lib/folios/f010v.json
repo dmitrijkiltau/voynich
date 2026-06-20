@@ -1,5 +1,40 @@
 {
   "folio": "f10v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "analysis": {
+    "contentLabel": "Convolvulus / Glockenblume",
+    "botanicalId": ".",
+    "alternatives": [
+      {
+        "taxon": "Campanula spec."
+      },
+      {
+        "taxon": "Pulmonaria officinalis"
+      }
+    ],
+    "petersenRef": ".",
+    "pharmacology": "Ophthalmologische Indikation (shoiin = שׁוֹ+עַיִן, Doppelbeleg P.4+P.6, Rückwärtstest Typ II bestätigt)",
+    "signals": "daiin 8× (Rekord, präsenzbasiert P.1×2, P.2×2, P.4, P.5×2, P.7); shoiin×2 (P.4, P.6 — Erstbeleg, Doppelbeleg auf demselben Folio); dy= Kolophon P.3; chckhan= Kolophon P.7 (Erstbeleg, Hapax auf diesem Folio, R43 offen)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": {
+    "hasPlantMarker": false,
+    "rules": [
+      "R14",
+      "R21"
+    ],
+    "illustrationType": "Eine einzelne, an den unteren und rechten Seitenrand reichende Pflanze, etwa zwei Drittel der Seitenhöhe einnehmend. Zwei links- und rechtsbündig gesetzte Textblöcke direkt oberhalb der Pflanze.",
+    "plantMorphology": {
+      "radix": "Verzweigtes, beige-bräunliches Wurzelgeflecht mit mehreren fingerartigen Auswüchsen.",
+      "caulis": "Zwei parallele, bogenförmig nach außen geneigte Stängel.",
+      "folia": "Breite, geriffelte, wellenrandige Blätter in alternierender Anordnung an beiden Stängeln.",
+      "flosFructus": "Je eine endständige, nickende, tiefblaue Glockenblüte pro Stängel.",
+      "coloring": "Blau (Blüten), Grün (Blätter), Beige-Braun (Wurzel)"
+    },
+    "layoutStructure": "Layout Typ A (Apex-Text). Kein {plant}-Marker gesetzt — Ganzpflanzen-Präparat (TOTUS, R14-Korollar); Text endet oberhalb der Pflanze ohne Bezug zu einzelnen Pflanzenteilen."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010v_tr.txt",
     "date": "1998-12-06",

@@ -4,7 +4,6 @@
 	import { LEXICON_ALIASES, getLexiconConfidence, getLexiconKind } from '$lib/lexicon-data';
 	import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 	import { slide } from 'svelte/transition';
-	import { dev } from '$app/environment';
 	import { CONTENT } from '$lib/content.js';
 
 	let { input = $bindable('') } = $props();
@@ -30,12 +29,12 @@
 
 	// ── Folio JSON eager-load (shared pattern with FolioRegister) ────────────
 	const _folios = /** @type {Record<string, any>} */ (
-		import.meta.glob('../folios/*.json', { eager: true })
+		import.meta.glob('../../folios/*.json', { eager: true })
 	);
 
 	/** @param {string} pageId @returns {any} */
 	function getLocalFolioData(pageId) {
-		const mod = _folios[`../folios/${folioSlug(pageId)}.json`];
+		const mod = _folios[`../../folios/${folioSlug(pageId)}.json`];
 		return mod ? (mod.default ?? mod) : null;
 	}
 
@@ -103,7 +102,7 @@
 				};
 			});
 			const knownCount = results.filter(r => r.lookup).length;
-			return { id: `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length };
+			return { id: loadedInfo?.id ?? `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length };
 		})
 	);
 
@@ -115,44 +114,46 @@
 	// ── Accordion state ───────────────────────────────────────────────────────
 	// Index of the currently open paragraph; -1 = all collapsed.
 	let openPara = $state(0);
+	let accordionEl = $state(/** @type {HTMLElement | null} */ (null));
 
 	// ── Folio loader ──────────────────────────────────────────────────────────
 
-	let folioMsg  = $state('');
-	let folioType = $state('');
+	let folioMsg     = $state('');
+	let folioType    = $state('');
+	let loadedFolioId = $state('');
 
 	// Rich paragraph infos from the last JSON-loaded folio.
 	// Only valid while `input` matches `_inputFromLoad` (i.e. user has not edited the textarea).
 	/** @type {import('$lib/eva-utils.js').ParagraphInfo[] | null} */
-	let loadedParaInfos = $state(null);
-	let _inputFromLoad = '';
-
-	/** @param {string} line — raw EVA transcription line */
-	function evaLineToWords(line) {
-		return line
-			.replace(/\{[^}]+\}/g, ' ')
-			.replace(/[@*!=]/g, '')
-			.split(/[.\-=,\s]+/)
-			.map(w => w.trim().toLowerCase())
-			.filter(w => w && /^[a-z]+$/.test(w))
-			.join(' ');
-	}
+	let loadedParaInfos  = $state(null);
+	let _inputFromLoad   = $state('');
 
 	/**
 	 * Extract majority-voted ParagraphInfo objects from a local folio JSON.
-	 * Filters to P* or T.* entries (skips erased-key L.* rows) and sorts by line number.
+	 * Skips erased-key L.* rows; includes P, Q, T and any other paragraph types.
+	 * Sorts by section letter, section number, then line number (e.g. P1.3 < P2.1 < Q.9).
 	 * @param {any} data
 	 * @returns {import('$lib/eva-utils.js').ParagraphInfo[] | null}
 	 */
 	function extractParaInfosFromJson(data) {
 		const paras = data?.transcriptions?.paragraphs;
 		if (!paras) return null;
+
+		/** @param {string} k @returns {[string, number, number]} */
+		function parseKey(k) {
+			const dot = k.indexOf('.');
+			const pre  = dot >= 0 ? k.slice(0, dot) : k;
+			const line = dot >= 0 ? parseInt(k.slice(dot + 1), 10) : 0;
+			const m = pre.match(/^([A-Za-z]+)(\d*)$/);
+			return [m?.[1] ?? pre, parseInt(m?.[2] || '0', 10), line];
+		}
+
 		return Object.entries(paras)
-			.filter(([id]) => /^[PT]/i.test(id))
+			.filter(([id]) => !/^L/i.test(id))
 			.sort(([a], [b]) => {
-				const na = parseInt(a.split('.').pop() ?? '0', 10);
-				const nb = parseInt(b.split('.').pop() ?? '0', 10);
-				return na - nb;
+				const [la, na, ia] = parseKey(a);
+				const [lb, nb, ib] = parseKey(b);
+				return la.localeCompare(lb) || na - nb || ia - ib;
 			})
 			.map(([id, variants]) =>
 				deriveParagraphInfo(id, /** @type {Record<string,string>} */ (variants))
@@ -160,48 +161,8 @@
 			.filter(info => info.tokens.length > 0);
 	}
 
-	/** Parse Stolfi/voynich.nu .txt format into per-paragraph raw lines (H siglen).
-	 * @param {string} raw @returns {string[]} */
-	function parseEvaText(raw) {
-		const lines = raw.split('\n');
-		/** @type {string[]} */
-		const paragraphs = [];
-		let collecting = false;
-		let currentText = '';
-
-		for (const line of lines) {
-			const trimmed = line.trim();
-			if (trimmed.startsWith('#')) {
-				if (collecting && currentText) { paragraphs.push(currentText); currentText = ''; }
-				collecting = false;
-				continue;
-			}
-			if (trimmed.startsWith('<')) {
-				if (collecting && currentText) { paragraphs.push(currentText); currentText = ''; }
-				collecting = /;H>/.test(trimmed);
-				if (collecting) {
-					const rest = trimmed.replace(/^<[^>]*>\s*/, '');
-					if (rest) currentText = rest;
-				}
-				continue;
-			}
-			if (trimmed === '') continue;
-			if (collecting) currentText += (currentText ? '\n' : '') + trimmed;
-		}
-		if (collecting && currentText) paragraphs.push(currentText);
-		return paragraphs;
-	}
-
-	/** @param {string} quire @param {string} pageId */
-	function folioUrl(quire, pageId) {
-		const target = `https://voynich.nu/${quire}/${folioSlug(pageId)}_tr.txt`;
-		if (dev) return `https://corsproxy.io/?url=${encodeURIComponent(target)}`;
-		return target;
-	}
-
-	/** @param {string} quire @param {string} pageId */
-	async function fetchFolio(quire, pageId) {
-		// JSON-first: works in both dev and live.
+	/** @param {string} pageId */
+	function fetchFolio(pageId) {
 		const localData = getLocalFolioData(pageId);
 		if (localData) {
 			const infos = extractParaInfosFromJson(localData);
@@ -210,41 +171,15 @@
 				_inputFromLoad = text;
 				input = text;
 				loadedParaInfos = infos;
+				loadedFolioId = pageId;
 				openPara = 0;
 				folioMsg  = C.folioStatus.local(pageId, infos.length);
 				folioType = 'ok';
 				return;
 			}
 		}
-
-		// Fallback: network fetch (dev only via CORS proxy; live opens tab).
-		if (!dev) {
-			window.open(folioUrl(quire, pageId), '_blank');
-			folioMsg  = C.folioStatus.newTab(pageId);
-			folioType = 'ok';
-			return;
-		}
-
-		folioMsg  = C.folioStatus.loading(pageId);
-		folioType = 'loading';
-		try {
-			const res = await fetch(folioUrl(quire, pageId));
-			if (!res.ok) throw new Error(`HTTP ${res.status}`);
-			const text = await res.text();
-			const paras = parseEvaText(text);
-			const lines = paras.map(evaLineToWords).filter(Boolean);
-			_inputFromLoad = '';
-			loadedParaInfos = null;
-			input = lines.join('\n');
-			openPara = 0;
-			const wc = lines.reduce((s, l) => s + l.split(/\s+/).filter(Boolean).length, 0);
-			folioMsg  = C.folioStatus.network(pageId, lines.length, wc);
-			folioType = 'ok';
-		} catch (e) {
-			const msg = e instanceof Error ? e.message : String(e);
-			folioMsg  = C.folioStatus.error(msg);
-			folioType = 'error';
-		}
+		folioMsg  = C.folioStatus.error(`${pageId} nicht gefunden`);
+		folioType = 'error';
 	}
 </script>
 
@@ -267,11 +202,16 @@
 				<div class="input-col">
 					<header class="col-header">
 						<span class="lbl-2xs panel-label" id="lbl-input">{C.panels.input}</span>
-						{#if totalWords > 0}
-							<span class="coverage-badge" aria-label={C.coverageAriaLabel(totalKnown, totalWords)}>
-								{totalKnown}/{totalWords}
-							</span>
-						{/if}
+						<div class="input-col-badges">
+							{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
+								<span class="folio-active-badge">{loadedFolioId}</span>
+							{/if}
+							{#if totalWords > 0}
+								<span class="coverage-badge" aria-label={C.coverageAriaLabel(totalKnown, totalWords)}>
+									{totalKnown}/{totalWords}
+								</span>
+							{/if}
+						</div>
 					</header>
 					<div class="textarea-wrap">
 						<textarea
@@ -306,7 +246,8 @@
 									{#each group.pages as page (page)}
 										<button
 											class="folio-btn"
-											onclick={() => fetchFolio(group.q, page)}
+											class:folio-btn--active={loadedFolioId === page && input === _inputFromLoad && Boolean(_inputFromLoad)}
+											onclick={() => fetchFolio(page)}
 											aria-label={C.folioLoadAriaLabel(page)}
 										>{page}</button>
 									{/each}
@@ -314,6 +255,18 @@
 							</details>
 						{/each}
 					</div>
+
+					{#if input === _inputFromLoad && _inputFromLoad && loadedParaInfos?.length}
+						<div class="folio-para-list">
+							{#each loadedParaInfos as info, i (info.id)}
+								<button
+									class="folio-para-btn"
+									class:folio-para-btn--active={openPara === i}
+									onclick={() => { openPara = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}
+								>{info.id}</button>
+							{/each}
+						</div>
+					{/if}
 
 					{#if folioMsg}
 						<p class="folio-status" class:ok={folioType === 'ok'} class:error={folioType === 'error'}>
@@ -326,7 +279,7 @@
 
 			<!-- ── Paragraph accordion ── -->
 			{#if paraResults.length > 0}
-				<div class="para-accordion">
+				<div class="para-accordion" bind:this={accordionEl}>
 
 					<!-- Accordion control bar -->
 					<div class="para-acc-bar">
@@ -522,7 +475,13 @@
 		letter-spacing: .16em;
 	}
 
-	/* ── Coverage badge ───────────────────────────────── */
+	/* ── Coverage + folio badges ─────────────────────── */
+
+	.input-col-badges {
+		display: flex;
+		align-items: center;
+		gap: .3rem;
+	}
 
 	.coverage-badge {
 		font-family: var(--font-mono);
@@ -530,6 +489,16 @@
 		color: var(--ink-f);
 		background: rgba(0, 0, 0, .05);
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius);
+		padding: .05rem .35rem;
+	}
+
+	.folio-active-badge {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--gold);
+		background: rgba(154, 122, 42, .08);
+		border: 1px solid rgba(154, 122, 42, .3);
 		border-radius: var(--radius);
 		padding: .05rem .35rem;
 	}
@@ -745,6 +714,47 @@
 			border-color: var(--border);
 			color: var(--ink);
 			outline: none;
+		}
+
+		&.folio-btn--active {
+			background: rgba(154, 122, 42, .12);
+			border-color: var(--gold);
+			color: var(--gold);
+			font-weight: 600;
+		}
+	}
+
+	.folio-para-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .2rem;
+		padding: .4rem .6rem;
+		border-top: 1px solid var(--parch-dk);
+		background: rgba(255, 255, 255, .12);
+	}
+
+	.folio-para-btn {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: var(--ink-f);
+		background: rgba(255, 255, 255, .4);
+		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius);
+		padding: .1rem .35rem;
+		cursor: pointer;
+		transition: all var(--t-fast);
+
+		&:hover, &:focus-visible {
+			background: rgba(255, 255, 255, .85);
+			border-color: var(--border);
+			color: var(--ink);
+			outline: none;
+		}
+
+		&.folio-para-btn--active {
+			background: rgba(154, 122, 42, .1);
+			border-color: var(--gold);
+			color: var(--gold);
 		}
 	}
 

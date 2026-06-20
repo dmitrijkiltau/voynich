@@ -18,10 +18,38 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 
 | Type | Detection | Target |
 |---|---|---|
-| Folio (Section B) | `FIELDS: folio\|…` or `ICONOGRAPHIC_` prefix | `folios/*.json` |
+| Folio (Section B) | `FIELDS: folio\|…`, `ICONOGRAPHIC_` or `ANALYSIS_` prefix | `folios/*.json` |
 | Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `lexicon-data.js` |
 | Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules-data.js` |
 | Backtest (Section E) | `TARGET: BACKTEST` | `backtest-data.js` |
+
+**Folio block format (schema v1.0):**
+
+```
+TARGET: FOLIO
+FIELDS: folio|registerType|languageClass|writerHand
+VALUE: f2r|herbal|A|1
+ANALYSIS_CONTENT: Kornblume (Augenwasser)
+ANALYSIS_BOTANICAL_ID: Centaurea cyanus
+ANALYSIS_ALTERNATIVES: Papaver rhoeas, Taxon2
+ANALYSIS_PETERSEN: Centaurea cyanus (Plant 4)
+ANALYSIS_PHARMACOLOGY: Augenwasser, entzündungshemmend
+ANALYSIS_SIGNALS: ytoain=, saiin, aiin 8+ Komposita
+ANALYSIS_STARS: ★★★★★
+ICONOGRAPHIC_HAS_PLANT_MARKER: true
+ICONOGRAPHIC_RULES: R14,R16,R38,R60
+ICONOGRAPHIC_ILLUSTRATION_TYPE: Eine zentrierte, ganzseitige Pflanze.
+ICONOGRAPHIC_PLANT_MORPHOLOGY:
+- RADIX: …
+- CAULIS: …
+- FOLIA: …
+- FLOS_FRUCTUS: …
+- COLORING: …
+ICONOGRAPHIC_LAYOUT_STRUCTURE: …
+ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
+```
+
+`ANALYSIS_*` fields update the `analysis` sub-object; `ICONOGRAPHIC_*` fields update `iconographic`. Both are deep-merged into the existing file. `ANALYSIS_ALTERNATIVES` is a comma-separated list of taxon names; each becomes `{ taxon: "…" }`. `ICONOGRAPHIC_R60` uses `applicable=true|note text` or `applicable=false|note text`.
 
 **Rules blocks** support two modes:
 - `TARGET: NEW` + `VALUES:` lines — adds new rules.
@@ -36,7 +64,7 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 
 **Folio blocks** support `ACTION: DELETE` to remove specific top-level fields from a folio JSON (e.g. `iconographic`). List `folio` as the first field in `FIELDS` (identifier) followed by the fields to remove; `VALUE` needs only the folio ID.
 
-**Folio blocks** enforce a strict schema: only the fields in `FOLIO_FIELD_ORDER` (`folio`, `registerType`, `languageClass`, `writerHand`, `scanUrl`, `iconographic`, `transcriptions`) are written. Any unrecognised fields in the existing JSON are dropped with a warning.
+**Folio blocks** enforce a strict schema: only the fields in `FOLIO_FIELD_ORDER` (`folio`, `registerType`, `languageClass`, `writerHand`, `scanUrl`, `analysis`, `iconographic`, `transcriptions`) are written. Any unrecognised fields in the existing JSON are dropped with a warning.
 
 ## Lexicon
 

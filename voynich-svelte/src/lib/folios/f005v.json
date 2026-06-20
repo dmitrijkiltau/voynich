@@ -1,25 +1,40 @@
 {
   "folio": "f5v",
-  "registerType": "Herbal (Standard-Kräuterbild) — kein {plant}-Marker",
-  "languageClass": "Sprache A (Currier)",
+  "registerType": "herbal",
+  "languageClass": "A",
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006085/full/full/0/default.jpg",
+  "analysis": {
+    "contentLabel": "Echte Nelkenwurz (Adstringens)",
+    "botanicalId": "Geum urbanum",
+    "alternatives": [
+      {
+        "taxon": "Potentilla erecta"
+      }
+    ],
+    "petersenRef": "Geum urbanum",
+    "pharmacology": "Geum urbanum: gerbstoffreiche Wurzel (Tormentillwurzel) als Adstringens und Wundheilmittel; Potentilla erecta: identische Anwendung sowie Behandlung von Augenentzündungen — stützt ophthalmologisches Quire-A-Register.",
+    "signals": "daiin 5×; shol (P.4) und dal (P.5) als Scheol-Marker; Schlusskolophon P.6 (otol.chol.dairodg=)",
+    "confidenceStars": "★★★★"
+  },
   "iconographic": {
-    "rules": ["R60"],
-    "illustrationType": "Zentrierte Pflanze, ca. 3/4 Seitenhöhe; blass-grüner Lichthof im Hintergrund. Charakteristischer Schlaufen-Loop am Stängelapex (»Tennis-Racket«-Motiv). Textblock ausschließlich im oberen Seitenbereich.",
+    "illustrationType": "Zentrierte Pflanze, ca. ¾ Seitenhöhe; blass-grüner Lichthof im Hintergrund. Charakteristischer Schlaufen-Loop am Stängelapex (»Tennis-Racket«-Motiv, Stolfi-Titel). Textblock ausschließlich im oberen Seitenbereich.",
+    "hasPlantMarker": false,
+    "rules": [
+      "R60"
+    ],
     "plantMorphology": {
       "radix": "Zwei kartoffelförmige Tuberkel neben dem Stängelansatz; dunkel terracottafarben bemalt; einige kurz-mittellange Faserwurzeln; textfrei (R60 Ebene 1).",
-      "caulis": "Gerade, vertikal; charakteristische Schlaufe (Loop) knapp unterhalb des Apex (bildgebendes Alleinstellungsmerkmal); Stängelansatz mit kurzem ungefärbtem Scheidenring.",
-      "folia": "Vier-lappig, gesägter Rand, mittellange dünne Stiele; naturalistisch gekrümmt; zentrale Blattader vorhanden; grün, teils mit rohen dunklen Überbemalung-Flecken; keine Text-Überdeckung.",
-      "flosFructus": "Mehrere mittelkleine Blüten an Astenden, teils aufrecht, teils hängend; Kelch gerundet, hellfarbig (rosenähnlich); Petalen ca. 6, zungenförmig, ausgebreitet; dunkle Überbemalung füllt Blütenkern fast vollständig; Farbe: Rot (Reeds).",
-      "coloring": "Grün (Blätter), Rot (Blüten), Terracotta/Dunkelbraun (RADIX). R60 Farbcode Ebene 1 aktiv (RADIX dunkel)."
+      "caulis": "Gerade, vertikal; charakteristische Schlaufe (Loop) knapp unterhalb des Apex; Stängelansatz mit kurzem ungefärbtem Scheidenring.",
+      "folia": "Vier-lappig, gesägter Rand, mittellange dünne Stiele; naturalistisch gekrümmt; zentrale Blattader vorhanden; grün, teils mit roher dunkler Überbemalung; keine Text-Überdeckung.",
+      "flosFructus": "Mehrere mittelkleine Blüten an Astenden, teils aufrecht, teils hängend; Kelch gerundet, hellfarbig (rosenähnlich); Petalen ca. 6, zungenförmig, ausgebreitet; dunkle Überbemalung füllt Blütenkern fast vollständig; Farbe Rot (Reeds).",
+      "coloring": "Grün (Blätter), Rot (Blüten), Terracotta/Dunkelbraun (RADIX). R60-Farbcode Ebene 1 aktiv (RADIX dunkel)."
     },
-    "botanicalIdentification": [
-      "Petersen: Plant 9 — nicht explizit benannt in Stolfi-Metadaten; Stolfi-Titel »Tennis racket plant«.",
-      "Arbeitshypothese: *Geum urbanum* (Echte Nelkenwurz) oder *Potentilla erecta* (Tormentil) — 4-lappige gezähnte Blätter, rote Blüten, Tuberkelwurzeln konsistent mit beiden Arten. Schlaufe im Stängel ohne botanisches Vorbild (bildnerische Konvention). Konf. ★★★.",
-      "Pharmakologie: Geum urbanum: Gerbstoffreiche Wurzel (Tormentillwurzel) als Adstringens und Wundheilmittel; Potentilla erecta: identische Anwendung + Augenentzündungen — stützt ophthalmologisches Quire-A-Register."
-    ],
-    "layoutStructure": "6 Paragraphen (P.1–P.6) in einem kompakten Textblock (~5,5 Zeilen), ober- und unterjustiert. P.6 = Schlusskolophon (otol.chol.dairodg=). Kein {plant}-Marker. CAULIS, FOLIA und RADIX stumm. Layout Typ A (gesamter Text auf Apex-Niveau, Pflanzenkörper textfrei)."
+    "layoutStructure": "6 Paragraphen (P.1–P.6) in einem kompakten Textblock (~5,5 Zeilen), ober- und unterjustiert. P.6 schließt mit Kolophon (otol.chol.dairodg=). Kein {plant}-Marker. CAULIS, FOLIA und RADIX stumm. Layout Typ A (gesamter Text auf Apex-Niveau, Pflanzenkörper textfrei).",
+    "r60": {
+      "applicable": false,
+      "note": "R60 im Regelwerk — Status ausstehend."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f005v_tr.txt",

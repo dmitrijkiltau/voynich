@@ -42,12 +42,14 @@ for (const mod of Object.values(_folioModules)) {
 	const langClass = /** @type {string} */ (data.languageClass ?? '');
 	const _numMatch = folio.match(/^f(\d+)/);
 	const folioNum = _numMatch ? parseInt(_numMatch[1], 10) : null;
-	FOLIO_LANG[folio] = langClass.includes('Sprache A') ? 'A'
-	                  : langClass.includes('Sprache B') ? 'B'
-	                  : folioNum === null              ? null
-	                  : folioNum <= 32                 ? 'A'
-	                  : folioNum <= 40                 ? null
-	                  :                                  'B';
+	// langClass is now a short code ("A", "B", "AB") or a legacy long form or empty
+	FOLIO_LANG[folio] = langClass === 'A' || langClass.includes('Sprache A') ? 'A'
+	                  : langClass === 'B' || langClass.includes('Sprache B') ? 'B'
+	                  : langClass === 'AB'                                    ? 'A' // treat AB as A for corpus split
+	                  : folioNum === null                                     ? null
+	                  : folioNum <= 32                                        ? 'A'
+	                  : folioNum <= 40                                        ? null
+	                  :                                                         'B';
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);
@@ -144,6 +146,48 @@ export function buildFolioRangeStr(/** @type {string[]} */ ids) {
 function folioOrder(/** @type {string} */ id) {
 	const m = id.match(/^f(\d+)([rv])/);
 	return m ? parseInt(m[1]) * 2 + (m[2] === 'r' ? 0 : 1) : 9999;
+}
+
+// ── Rule folio index ─────────────────────────────────────────────────────────
+
+/** Maps rule ID → folio IDs that explicitly cite it in iconographic.rules */
+export const RULE_FOLIO_INDEX = /** @type {Record<string, string[]>} */ ({});
+for (const mod of Object.values(_folioModules)) {
+	const data = /** @type {any} */ (mod.default ?? mod);
+	const folio = /** @type {string} */ (data.folio);
+	for (const ruleId of (data.iconographic?.rules ?? [])) {
+		(RULE_FOLIO_INDEX[ruleId] ??= []).push(folio);
+	}
+}
+
+/**
+ * Derive metadata for a grammar rule from token occurrences + iconographic references.
+ * `tokens` are diagnostic EVA forms whose corpus distribution evidences the rule's scope.
+ * confidenceStars is intentionally NOT floored here — rule confidence reflects structural
+ * validation depth, not mere token frequency.
+ *
+ * @param {{ id: string, tokens?: string[] }} rule
+ * @returns {{
+ *   r43: boolean,
+ *   folioIds: string[],
+ *   folioCount: number,
+ * }}
+ */
+export function getRuleMeta(rule) {
+	const { id, tokens = [] } = rule;
+	const folioSet = new Set();
+
+	for (const tok of tokens) {
+		for (const occ of (TOKEN_INDEX[tok] ?? [])) {
+			if (occ.agreedCount / occ.totalCount > 0.5) folioSet.add(occ.folio);
+		}
+	}
+	for (const fid of (RULE_FOLIO_INDEX[id] ?? [])) {
+		folioSet.add(fid);
+	}
+
+	const folioIds = [...folioSet].sort((a, b) => _extFolioOrder(a) - _extFolioOrder(b));
+	return { r43: folioIds.length >= 2, folioIds, folioCount: folioIds.length };
 }
 
 // ── Public API ────────────────────────────────────────────────────────────────

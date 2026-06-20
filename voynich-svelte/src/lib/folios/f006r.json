@@ -1,24 +1,38 @@
 {
   "folio": "f6r",
-  "registerType": "Herbal (Standard-Kräuterbild) — {plant}-System aktiv",
-  "languageClass": "Sprache A (Currier)",
+  "registerType": "herbal",
+  "languageClass": "A",
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006086/full/full/0/default.jpg",
+  "analysis": {
+    "contentLabel": "Schlafmohn",
+    "botanicalId": "Papaver somniferum",
+    "petersenRef": "Plant 10 (Petersen). Morphologie (vier längliche, hängend gebogene Kapseln mit rotem Randsaum + drei tief gefiedert-gelappte Blätter + kleine zwiebelförmige Wurzel) → Papaver somniferum (Schlafmohn/Opium-Mohn). Konf. ★★★★",
+    "pharmacology": "Schlafmohn in mittelalterlicher Medizin als Schmerz- und Schlafmittel dokumentiert; konsistent mit medizinisch-pharmakologischem Register des Manuskripts.",
+    "signals": "shol (P.1, P.12 — ein Wort, 2× im Folio, H/C/F übereinstimmend); kaiim= (P.14, Abschlussformel, corpus-exklusiv, H/C 2/3 Transkriptoren-Konsens)",
+    "confidenceStars": "★★★★"
+  },
   "iconographic": {
-    "rules": ["R11", "R16", "R38", "R60"],
-    "illustrationType": "Eine zentrierte Pflanze, die rechte und untere Seitenhälfte füllend; blassgrüner Lichthof hinter den Blättern; Textblock oben-links.",
-    "plantMorphology": {
-      "radix": "Kleiner zwiebelförmiger Wurzelballen, cremefarbig/beige mit gewundenen Faserwurzeln; textfrei → R60-Farbcode aktiv.",
-      "caulis": "Langer, aufrechter, schlanker Stängel; grün.",
-      "folia": "Zwei große, symmetrisch angeordnete, tief gefiedert-gelappte Blätter mit wellig-gezähnten Rändern (stark gezackt, fast farnähnlich); grün.",
-      "flosFructus": "Drei runde bis ovale Samenkapseln am Stängelkopf mit markant rotem Rand/Öffnung; keine freigelegten Petalen sichtbar.",
-      "coloring": "Grün und Rot (Reeds). Beige/Tan RADIX → R60-Farbcode: helle Wurzel textfrei."
-    },
-    "botanicalIdentification": [
-      "Petersen: Plant 10. Morphologie (runde Kapseln mit rotem Rand + gefiederte Blätter + Zwiebelwurzel) → *Papaver somniferum* (Schlafmohn/Opium-Mohn). Konf. ★★★★.",
-      "Pharmakologischer Kontext: Schlafmohn in mittelalterlicher Medizin als Schmerz- und Schlafmittel bekannt; konsistent mit medizinisch-pharmakologischem Register."
+    "illustrationType": "Eine zentrierte Pflanze, die rechte und untere Seitenhälfte füllend; vier hängende Kapseln am oberen Stängel, drei gefiederte Blätter am unteren Stängel; Textblock oben links, blassgrüner Lichthof hinter den Blättern.",
+    "hasPlantMarker": true,
+    "rules": [
+      "R11",
+      "R16",
+      "R38",
+      "R60"
     ],
-    "layoutStructure": "14 Absätze (P.1–P.14), ein Textblock (oben-links). R16 Typ 1 (Mittenunterbrechung) in P.1–P.6; R16 Typ 2 (Terminal-{plant}) in P.7–P.14. Doppel-{plant} in P.4, P.5, P.6 (Stängel kreuzt Zeile zweimal). Abschlussformel P.14: kaiim= (R11 bestätigt). R38: {plant} nicht am Absatzbeginn — konform zu Quire A. RADIX stumm (R60)."
+    "plantMorphology": {
+      "radix": "Kleiner zwiebelförmiger Wurzelballen, beige/tan, mit acht gewundenen Faserwurzeln; textfrei.",
+      "caulis": "Einzelner aufrechter, schlanker Stängel; grün; unverzweigt im unteren Bereich.",
+      "folia": "Drei tief gefiedert-gelappte, farnähnliche Blätter mit wellig gezähnten Rändern; grün; in unterschiedlicher Höhe am unteren Stängel (eines links, zwei rechts).",
+      "flosFructus": "Vier längliche, am Stängelkopf hängend gebogene Kapseln mit markant rotem Randsaum an der Öffnung und beigefarbenem, fransenartigem Besatz unterhalb des Randes; in unterschiedlicher Höhe am oberen Stängel verteilt.",
+      "coloring": "Grün, Rot und Beige/Tan (Reeds: red,green,tan)."
+    },
+    "layoutStructure": "14 Absätze (P.1–P.14), ein Textblock oben links (die ersten drei Zeilen rechtsbündig). P.1–P.3 enthalten je einen mittigen {plant}-Marker; P.4–P.6 enthalten je zwei {plant}-Marker (Stängel/Kapselkontur kreuzt die Zeile zweimal); P.7–P.14 enden jeweils mit einem terminalen {plant}-Marker. Abschlussformel P.14: kaiim= (R11/R21 bestätigt). R38 (Quire-C-Phänomen {plant} am Paragraphenanfang) ist hier nicht einschlägig — alle Marker stehen mid- oder endposition, konform zur Quire-A-Norm. RADIX textfrei.",
+    "r60": {
+      "applicable": false,
+      "note": "R60 im Regelwerk — Status ausstehend."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f006r_tr.txt",

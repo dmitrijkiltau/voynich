@@ -1,5 +1,17 @@
 {
   "folio": "f11r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Lungenkraut-Typ II",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "ykchor·dair·ycheor (Pupillenheilung-Tripel); positiver Kolophon",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f011r_tr.txt",
     "date": "1998-12-06",

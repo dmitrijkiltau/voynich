@@ -1,26 +1,45 @@
 {
   "folio": "f6v",
-  "registerType": "Herbal (Standard-Kräuterbild, Blaue Distel — {plant}-System aktiv)",
-  "languageClass": "Sprache A (Currier)",
+  "registerType": "herbal",
+  "languageClass": "A",
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006087/full/full/0/default.jpg",
-  "iconographic": {
-    "rules": ["R16", "R33", "R38"],
-    "illustrationType": "Eine einzelne Pflanze, rechte Seitenhälfte; Text links und folgend dem Pflanzenkontur auf der rechten Seite.",
-    "plantMorphology": {
-      "radix": "Verzweigtes, helles Wurzelwerk unten zentral; ungefärbt (sandfarben); textilos.",
-      "caulis": "Einzelner aufrechter Hauptstängel; dichotom verzweigt zu ~4 Ästen im oberen Bereich; grün, textilos.",
-      "folia": "Quirlständige stern-/handförmige Blätter (tief gelappt, 6–8 Spitzen); grün; an mindestens 3 Quirl-Ebenen; textilos.",
-      "flosFructus": "5–6 kugelrunde bis ovale Blütenköpfe; stachelige grüne Hüllblätter (Involucrum); Kern blau (Reeds: b); an Asttspitzen und Hauptstängel. Zwei obere Blüten unterbrechen P.1 (R16 Typ 1). {plant}-Infix bei P.3 und P.4 deutet auf Blüten-Label hin.",
-      "coloring": "Grün und Blau (Reeds: green,b). Kein Rot/Terracotta."
-    },
-    "botanicalIdentification": [
-      "Petersen: Pflanze Nr. 11.",
-      "Voynich.nu-Metadaten: „Blaue Distel“ (Mapping v8.9.3 ★★★★).",
-      "Wahrscheinlichster Kandidat: *Eryngium* sp. (Mannstreu / Blaue Distel) — kugelrunde blaue Blütenköpfe, stachelige Hüllblätter, handförmige Blätter; alternativ *Echinops ritro* (Kleine Kugeldistel).",
-      "Pharmakologie: Eryngium-Arten als Diuretikum, Tonikum, Wundheilmittel (mittelalterlich). Passt zu den Heilungsformeln (lor, chor, dol) im Text."
+  "analysis": {
+    "contentLabel": "Blaue Distel",
+    "botanicalId": "Eryngium",
+    "alternatives": [
+      {
+        "taxon": "Echinops ritro"
+      }
     ],
-    "layoutStructure": "21 Paragraphen (P.1–P.21). Dreigliedrig: Block A (P.1–P.5, oberer linker Textblock, P.1 durch Blüte unterbrochen — R16 Typ 1); Block B (P.6–P.17, 12 {plant}-terminierte Kurzparagraphen, Pflanzenkontur folgend); Block C (P.18–P.21, unterer Abschlussblock, P.21 endet octham=). {plant}-Infix-Muster in P.3 (okol-{plant}rychos) und P.4 (okody-{plant}ytody) — Sub-Typ ohne bisherige Regelabdeckung. R38: {plant} nicht am Paragraphenanfang (konform); Ausnahme: Infix-Position P.3/P.4."
+    "petersenRef": "Plant 11 (Petersen). Morphologie (sechs kugelige, stachelig umhüllte Blütenköpfe mit blauem Kern + sechs quirlständige stern-/handförmige Blätter in drei Ebenen + verzweigtes helles Wurzelwerk) → Eryngium (Blaue Distel/Mannstreu). Konf. ★★★★",
+    "pharmacology": "Eryngium-Arten in mittelalterlicher Medizin als Diuretikum, Tonikum und Wundheilmittel dokumentiert; konsistent mit dem Heilungsterminus lor (R20) im Text.",
+    "signals": "sar (P.1, Pos. 2–3 — Erstbeleg des Ankerworts sar im Gesamtkorpus, Lexikoneintrag \"Arzt/Meister\", F/H/U bestätigt); lor (P.11, R20: direktionales Antonymenpaar lor↔lshol, \"zu Licht/Heilung\"); octham= (P.21, Schlusskolophon, corpus-Erstbeleg, C/F/H/U 4/4 bestätigt); dom= (P.5, Kolophon-Marker — Transkriptoren uneinig: H/C lesen zusammengezogen doldom, F/U trennen dol.dom)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": {
+    "illustrationType": "Eine einzelne Pflanze, rechte Seitenhälfte; Text links, dem Pflanzenkontur auf der rechten Seite folgend.",
+    "hasPlantMarker": true,
+    "rules": [
+      "R11",
+      "R16",
+      "R20",
+      "R21",
+      "R33",
+      "R38"
+    ],
+    "plantMorphology": {
+      "radix": "Verzweigtes, helles (sandfarbenes) Wurzelwerk unten zentral; textfrei.",
+      "caulis": "Einzelner aufrechter Hauptstängel; dichotom verzweigt zu vier Ästen im oberen Bereich; grün; textfrei.",
+      "folia": "Sechs quirlständige stern-/handförmige Blätter (tief gelappt, 6–8 Spitzen) in drei Ebenen am Stängel; grün; textfrei.",
+      "flosFructus": "Sechs kugelige Blütenköpfe mit stacheligem grünem Hüllblattkranz und blauem Kern (Reeds: b); an Ast- und Stängelspitzen verteilt. Zwei Blütenköpfe unterbrechen bildlich die ersten beiden Zeilen von P.1 (R16 Typ 1). {plant}-Infix in P.3 und P.4 markiert vermutlich ein Blüten-Label.",
+      "coloring": "Grün und Blau (Reeds: green,b); kein Rot/Terracotta."
+    },
+    "layoutStructure": "21 Absätze (P.1–P.21), dreigliedrig. Block A (P.1–P.5, oberer linker Textblock): P.1 und P.2 ohne {plant}-Marker, P.1 bildlich durch eine Blüte unterbrochen (R16 Typ 1); P.3 und P.4 mit {plant}-Infix (okol-{plant}rychos, okody-{plant}ytody — in R16-Evidenz als möglicher Sub-Typ 3/Label-Infix bereits erfasst); P.5 schließt mit Kolophon-Marker dom= (Lesart zwischen Transkriptoren uneinheitlich, s. Signale). Block B (P.6–P.17, zwölf Kurzparagraphen mit je einem terminalen {plant}-Marker, dem Pflanzenkontur folgend). Block C (P.18–P.21, unterer Abschlussblock ohne {plant}-Marker; P.21 schließt mit Kolophon octham=, corpus-Erstbeleg). R38: {plant} steht an keiner Stelle am Paragraphenanfang — konform zur Quire-A-Norm.",
+    "r60": {
+      "applicable": false,
+      "note": "Nicht anwendbar — R60 nicht im Regelwerk."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f006v_tr.txt",

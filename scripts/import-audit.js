@@ -108,7 +108,8 @@ function splitIntoGroups(block) {
 function detectType(block) {
   if (/^TARGET:\s*FOLIO\b/m.test(block)
       || /^FIELDS:\s*folio\|/m.test(block)
-      || /^ICONOGRAPHIC_/m.test(block)) return 'folio';
+      || /^ICONOGRAPHIC_/m.test(block)
+      || /^ANALYSIS_/m.test(block)) return 'folio';
   const targets = [...block.matchAll(/^TARGET:\s*(\S+)/gm)].map(m => m[1]);
   if (targets.some(t => t === 'NEW' || /^R\d+$/.test(t))) return 'rules';
   if (targets.some(t => t === 'STEM_WORDS' || t === 'ALIAS'
@@ -122,12 +123,12 @@ function detectType(block) {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const ICO_KEY_MAP = {
-  RULES:                    'rules',
-  ILLUSTRATION_TYPE:        'illustrationType',
-  PLANT_MORPHOLOGY:         'plantMorphology',
-  BOTANICAL_IDENTIFICATION: 'botanicalIdentification',
-  LAYOUT_STRUCTURE:         'layoutStructure',
-  R60_STATUS:               'r60Status',
+  RULES:             'rules',
+  ILLUSTRATION_TYPE: 'illustrationType',
+  HAS_PLANT_MARKER:  'hasPlantMarker',
+  PLANT_MORPHOLOGY:  'plantMorphology',
+  LAYOUT_STRUCTURE:  'layoutStructure',
+  R60:               'r60',
 };
 
 const PLANT_MORPH_MAP = {
@@ -137,13 +138,24 @@ const PLANT_MORPH_MAP = {
 
 const FOLIO_FIELD_ORDER = [
   'folio', 'registerType', 'languageClass', 'writerHand',
-  'scanUrl', 'iconographic', 'transcriptions',
+  'scanUrl', 'analysis', 'iconographic', 'transcriptions',
 ];
+
+const ANALYSIS_KEY_MAP = {
+  ANALYSIS_CONTENT:     'contentLabel',
+  ANALYSIS_BOTANICAL_ID:'botanicalId',
+  ANALYSIS_ALTERNATIVES:'alternatives',
+  ANALYSIS_PETERSEN:    'petersenRef',
+  ANALYSIS_PHARMACOLOGY:'pharmacology',
+  ANALYSIS_SIGNALS:     'signals',
+  ANALYSIS_STARS:       'confidenceStars',
+};
 
 function parseFolioBlock(block) {
   const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
   const entry = {};
   const iconographic = {};
+  const analysis = {};
   let fieldDefs = [];
   let collectingKey = null;
   let action = 'upsert';
@@ -171,6 +183,23 @@ function parseFolioBlock(block) {
       continue;
     }
 
+    // ANALYSIS_* fields
+    const anaMatch = line.match(/^(ANALYSIS_[A-Z_]+):\s*(.*)/);
+    if (anaMatch) {
+      collectingKey = null;
+      const rawKey = anaMatch[1];
+      const val    = anaMatch[2].trim();
+      const anaKey = ANALYSIS_KEY_MAP[rawKey];
+      if (!anaKey) { console.warn(`⚠ Unknown ANALYSIS key: ${rawKey}`); continue; }
+      if (rawKey === 'ANALYSIS_ALTERNATIVES') {
+        const items = val.split(',').map(s => s.trim()).filter(s => s && s !== '.');
+        if (items.length) analysis[anaKey] = items.map(t => ({ taxon: t }));
+      } else {
+        analysis[anaKey] = val || undefined;
+      }
+      continue;
+    }
+
     const icoMatch = line.match(/^ICONOGRAPHIC_([A-Z_]+):\s*(.*)/);
     if (icoMatch) {
       collectingKey = null;
@@ -184,9 +213,18 @@ function parseFolioBlock(block) {
       } else if (rawKey === 'PLANT_MORPHOLOGY') {
         iconographic.plantMorphology = {};
         collectingKey = 'plantMorphology';
-      } else if (rawKey === 'BOTANICAL_IDENTIFICATION') {
-        iconographic.botanicalIdentification = [];
-        collectingKey = 'botanicalIdentification';
+      } else if (rawKey === 'HAS_PLANT_MARKER') {
+        iconographic.hasPlantMarker = val.toLowerCase() === 'true';
+      } else if (rawKey === 'R60') {
+        // Format: applicable=true|note text   OR   applicable=false|note text
+        const pipeIdx = val.indexOf('|');
+        if (pipeIdx !== -1) {
+          const applicable = val.slice(0, pipeIdx).trim().toLowerCase() === 'applicable=true';
+          const note = val.slice(pipeIdx + 1).trim();
+          iconographic.r60 = { applicable, note };
+        } else {
+          console.warn(`⚠ ICONOGRAPHIC_R60 missing pipe separator: "${val}"`);
+        }
       } else {
         iconographic[icoKey] = val || undefined;
       }
@@ -202,16 +240,15 @@ function parseFolioBlock(block) {
             break;
           }
         }
-      } else if (collectingKey === 'botanicalIdentification') {
-        iconographic.botanicalIdentification.push(content);
       }
       continue;
     }
-    // Any non-list, non-ICO line resets the collector
+    // Any non-list, non-ICO/ANALYSIS line resets the collector
     collectingKey = null;
   }
 
   if (action === 'delete') return { action, folio: entry.folio ?? null, fieldsToDelete };
+  if (Object.keys(analysis).length) entry.analysis = analysis;
   if (Object.keys(iconographic).length) entry.iconographic = iconographic;
   return { action, ...entry };
 }
@@ -246,9 +283,9 @@ function applyFolioEntry(raw) {
   const { folio: _f, action: _a, ...meta } = raw;
   let merged = { ...existing };
   for (const [k, v] of Object.entries(meta)) {
-    merged[k] = k === 'iconographic'
-      ? deepMerge(existing.iconographic ?? {}, v)
-      : v;
+    if (k === 'iconographic') merged[k] = deepMerge(existing.iconographic ?? {}, v);
+    else if (k === 'analysis') merged[k] = deepMerge(existing.analysis ?? {}, v);
+    else merged[k] = v;
   }
 
   // Canonical key order — unknown keys are dropped with a warning
@@ -289,7 +326,7 @@ function parseLexiconValue(fieldDefs, valStr) {
   const entry = {};
   fieldDefs.forEach(({ name, subFields }, i) => {
     const v = (vals[i] ?? '').trim();
-    if (!v || v === '.') return;
+    if (!v || v === '.' || v === 'false') return;
     if (subFields) {
       const inner = v.replace(/^\(|\)$/g, '');
       const parts = inner.split('|');
@@ -631,7 +668,7 @@ function parseRulesBlock(block) {
         fieldDefs.forEach(({ name }, i) => {
           const v = (vals[i] ?? '').trim();
           if (!v || v === '.') return;
-          const realName = name === 'name/focus' ? 'focus' : name;
+          const realName = name === 'name/focus' ? 'focus' : name === 'evidence' ? 'notes' : name;
           entry[realName] = realName === 'confidenceStars' ? parseInt(v, 10) : v;
         });
         if (entry.id) newRules.push(entry);
@@ -663,7 +700,7 @@ function fmtRuleVal(v) {
   return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
-const RULE_FIELD_ORDER = ['id', 'focus', 'syntax', 'evidence', 'confidenceStars'];
+const RULE_FIELD_ORDER = ['id', 'focus', 'syntax', 'notes', 'confidenceStars'];
 
 function formatNewRule(entry) {
   const parts = RULE_FIELD_ORDER.filter(k => k in entry)
@@ -756,7 +793,8 @@ function applyRulesBlocks(parsed) {
         const fields = updatesMap.get(ruleId);
         const updated = objLines.map(l => {
           for (const [field, value] of Object.entries(fields)) {
-            const rx = new RegExp(`(\\b${field}:\\s*)(?:'(?:[^'\\\\]|\\\\.)*'|\\d+)`);
+            const srcField = field === 'evidence' ? 'notes' : field;
+            const rx = new RegExp(`(\\b${srcField}:\\s*)(?:'(?:[^'\\\\]|\\\\.)*'|\\d+)`);
             if (rx.test(l)) return l.replace(rx, `$1${fmtRuleVal(value)}`);
           }
           return l;
@@ -1187,14 +1225,12 @@ for (const block of blocks) {
         if (anyChange) writeFileSync(BACKTEST_PATH, src, 'utf-8');
         if (toAdd.length) {
           console.log(`backtest: added ${toAdd.length} Type-II entry/entries: ${toAdd.map(e => e.pred).join(', ')}`);
-          console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
         }
         if (updateResults.length) {
           console.log(`backtest: updated ${updateResults.length} Type-II entry/entries: ${updateResults.map(e => e.pred).join(', ')}`);
         }
         if (deleteResults.length) {
           console.log(`backtest: deleted ${deleteResults.length} Type-II entry/entries: ${deleteResults.join(', ')}`);
-          console.log('  ⚠ Remember to update STATS manually in backtest-data.js');
         }
         if (checkResults?.length) {
           console.log(`backtest: added checks to ${checkResults.length} entry/entries: ${checkResults.join(', ')}`);

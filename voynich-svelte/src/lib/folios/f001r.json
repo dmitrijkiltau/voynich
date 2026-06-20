@@ -1,17 +1,29 @@
 {
   "folio": "f1r",
-  "registerType": "Deklarativ (Haskama-Typ, sui generis) — kein {plant}-System aktiv",
-  "languageClass": "Sprache A (Currier)",
+  "registerType": "declarative",
+  "languageClass": "A",
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006076/full/full/0/default.jpg",
+  "analysis": {
+    "contentLabel": "Kein botanischer Bezug — deklarativer Prosatext",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "qo-: 0 Belege; 10/10 Sprache-A-Anker; 4 Absätze mit Titeln T1–T4; rote Großinitialen (Funktion offen); Erased Key (Jim Reeds, 1994); ★★★★ auf Strukturbefunden (R2-ext: 260 Token, Ankerverteilung, Absatzstruktur)",
+    "confidenceStars": "★★★★"
+  },
   "iconographic": {
     "illustrationType": "Reiner Prosatext ohne Kräuterbild — Haskama-Typ: vier Absätze (P1–P4) mit rechtsbündigen Titeln (T1–T4) und roten Großinitialen &252/&253 (P2/P3)",
-    "layoutStructure": "P1 Z.1–5 + T1 Z.6; P2 Z.7–9 (Großinitiale &252, rot) + T2 Z.10; P3 Z.12–20 (Großinitiale &253, rot) + T3 Z.21; P4 Z.22–27 + T4 Z.28; Kolophon-Marker '=' je Absatz-Ende (R11); Erased Key rechter Rand (J-Transkription Reeds 1994, 3 Spalten: A–Z + Voynich + versetzt); Jacobus-de-Tepenecz-Signatur verblasst am Seitenanfang; grüne Wischmarken = Farbdurchschlag von Gegenfolio, kein intentionales Bild",
-    "botanicalIdentification": [],
+    "hasPlantMarker": false,
     "rules": [
       "R11"
     ],
-    "r60Status": "nicht anwendbar — kein Kräuterbild"
+    "layoutStructure": "P1 umfasst Z.1–5 mit Titel T1 in Z.6. P2 umfasst Z.7–9 (rote Großinitiale &252) mit Titel T2 in Z.10. P3 umfasst Z.12–20 (rote Großinitiale &253) mit Titel T3 in Z.21. P4 umfasst Z.22–27 mit Titel T4 in Z.28. Jeder Absatz endet mit dem Kolophon-Marker '=' (R11). Am rechten Rand befindet sich der Erased Key (J-Transkription nach Reeds, 1994, in drei Spalten: A–Z, Voynich-Zeichen und eine versetzte dritte Spalte). Am Seitenanfang ist die verblasste Jacobus-de-Tepenecz-Signatur erkennbar. Die grünen Wischmarken sind ein Farbdurchschlag vom gegenüberliegenden Folio und kein intentionales Bildelement.",
+    "r60": {
+      "applicable": false,
+      "note": "nicht anwendbar — kein Kräuterbild"
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f001v_tr.txt",

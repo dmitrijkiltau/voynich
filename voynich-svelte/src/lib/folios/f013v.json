@@ -1,5 +1,17 @@
 {
   "folio": "f13v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "analysis": {
+    "contentLabel": "Schachtelhalm-Typ (Equisetum)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": null,
+    "pharmacology": null,
+    "signals": "9 × {plant}-Marker (Rekord Quire B); qoky·daiin= (Minikolophon)",
+    "confidenceStars": "★★★"
+  },
+  "iconographic": null,
   "transcriptions": {
     "source": "https://voynich.nu/q02/f013v_tr.txt",
     "date": "1998-12-11",

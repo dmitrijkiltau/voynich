@@ -1,5 +1,39 @@
 {
   "folio": "f9r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006092/full/full/0/default.jpg",
+  "analysis": {
+    "contentLabel": "Pflanze mit dunkelrot gepunkteter Ährenblüte und tief fingerförmig gelappten Blättern (Arbeitshypothese: Sauerampfer / Rumex; botanische Bestimmung unsicher — Blattform passt nicht eindeutig zu Rumex)",
+    "botanicalId": null,
+    "alternatives": [],
+    "petersenRef": "Plant 16 (Petersen)",
+    "pharmacology": null,
+    "signals": "or·chaiin (P.2, positives Diagnosepaar, or 3/3 Transkr., chaiin 2/3 F/H); zweiter or-Beleg P.7 (3/3, isoliert); dsholdy (Hapax, nur f9r, 3/3 Transkr.); chkar= (Titelkolophon T.10, F/H 2/3, C liest chkor; corpus-weit 37 Belege)",
+    "confidenceStars": "★★★★"
+  },
+  "iconographic": {
+    "illustrationType": "Einzelpflanze, rechtsbündig auf der Seite, vertikal randfüllend; mehrstängelig aus einer waagerechten Pfahlwurzel aufsteigend, oben in gepunktete Ähren übergehend.",
+    "hasPlantMarker": true,
+    "rules": [
+      "R14",
+      "R16",
+      "R60"
+    ],
+    "plantMorphology": {
+      "radix": "Beige-braun, waagerecht, dick, mit dichten kammartigen Faserwürzelchen an der Unterkante und Federbüschel an der linken Spitze; vollständig textfrei (unterhalb des Textblocks).",
+      "caulis": "4–5 dünne rotbraune Stängel, aufrecht-fächernd aus der Wurzel aufsteigend.",
+      "folia": "Tief fingerförmig gelappte, grüne Blätter, alternierend entlang der unteren zwei Stängeldrittel; textfrei (R60 Korollar 3 konform).",
+      "flosFructus": "Mehrere Stängel enden in länglichen, dicht dunkelrot gepunkteten Ähren/Trauben im oberen Seitendrittel; Zone überlagert sich mit Textblock-Ende (R14/R60 \"FLOS-dotted = prescribiert\").",
+      "coloring": "Grün (Blätter) + Rot/Maroon (Stängel + Ährenpunkte) + Beige-Braun (Wurzel). Stolfi: red, green (Reeds)."
+    },
+    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile), H/C/F einig — R16-Typ-2-Beleg.",
+    "r60": {
+      "applicable": false,
+      "note": "R60 im Regelwerk — Status ausstehend."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f009r_tr.txt",
     "date": "1998-12-12",
