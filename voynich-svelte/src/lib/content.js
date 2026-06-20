@@ -390,7 +390,7 @@ export const CONTENT = {
     title: 'XIV. Offene Probleme und ungelöste Widersprüche',
     intro: 'Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen, die das System nicht erklärt. Eingeführt in v7.5.',
     auditNote: {
-      title: 'Methodischer Vorbehalt (v7.5)',
+      title: 'Methodischer Vorbehalt',
       textHtml: 'Das Mapping ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung. Die folgenden Probleme widersprechen der Hypothese nicht zwingend, müssen aber sichtbar bleiben. Interne Kohärenz beweist keine externe Gültigkeit.',
     },
     workingHypothesisLabel: 'Arbeitshypothese:',

@@ -193,15 +193,16 @@ export function getRuleMeta(rule) {
 const FOLIO_CITATION_RE = /^(f\d{3}[rv]\d*)\b/;
 
 /**
- * Extrahiert die distincten Folio-IDs, die ein Regel-`notes`-Text zitiert
- * (nur Items, die mit einer Folio-ID beginnen — z. B. "f18v P.10: …").
- * Items ohne Folio-Präfix (z. B. morphologische Beispiellisten wie bei R2)
- * werden ignoriert, da sie keine Folio-Belege sind.
+ * Extracts the distinct folio IDs cited in a rule's `notes` string
+ * (only items that begin with a folio ID — e.g. "f18v P.10: …").
+ * Items without a folio prefix (e.g. morphological example lists as in R2)
+ * are ignored, as they are not folio attestations.
  * @param {string} notes
  * @returns {string[]}
  */
 export function citedFoliosFromNotes(notes) {
 	const items = (notes ?? '').split(';').map(s => s.trim());
+	/** @type {string[]} */
 	const folios = [];
 	for (const item of items) {
 		const m = item.match(FOLIO_CITATION_RE);
@@ -211,17 +212,17 @@ export function citedFoliosFromNotes(notes) {
 }
 
 /**
- * Dev-only Drift-Check: vergleicht die in `notes` zitierten Folios mit den
- * mechanisch berechneten `folioIds` (Token-Index + iconographic.rules-Tags).
- * Nur sinnvoll für Regeln mit `tokens`-Array — bei untokenisierten Regeln
- * hängt `folioIds` vom Auditierungsstand der Folio-JSONs ab und darf legitim
- * hinter handkuratierten `notes` zurückbleiben (s. README oben).
+ * Dev-only drift check: compares the folios cited in `notes` against the
+ * mechanically computed `folioIds` (token index + iconographic.rules tags).
+ * Only meaningful for rules with a `tokens` array — for untokenized rules,
+ * `folioIds` depends on the audit state of the folio JSONs and may legitimately
+ * lag behind hand-curated `notes` (see README above).
  * @param {{ id: string, tokens?: string[], notes?: string }} rule
  * @param {string[]} computedFolioIds
  * @returns {{ notesFolios: string[], missingFromComputed: string[] }}
  */
 export function checkRuleEvidenceDrift(rule, computedFolioIds) {
-	const notesFolios = citedFoliosFromNotes(rule.notes);
+	const notesFolios = citedFoliosFromNotes(rule?.notes?.toString() ?? '');
 	const computedSet = new Set(computedFolioIds);
 	return {
 		notesFolios,

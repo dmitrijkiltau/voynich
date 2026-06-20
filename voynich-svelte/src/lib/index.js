@@ -92,11 +92,11 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '9.4.1',
+  version: '9.4.2',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Eva-Eingabeleiste, um Sprünge zum Übersetzer zu minimieren.',
-		'Grammatikregel-Filter hinzugefügt.',
+    'Evidenz-Texte in Grammatikregeln vereinfacht (Ordinalzahlen entfernt).',
+    'JSDoc in lexicon-meta.js ins Englische übersetzt; Null-Safety-Fix.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
