@@ -190,6 +190,45 @@ export function getRuleMeta(rule) {
 	return { r43: folioIds.length >= 2, folioIds, folioCount: folioIds.length };
 }
 
+const FOLIO_CITATION_RE = /^(f\d{3}[rv]\d*)\b/;
+
+/**
+ * Extrahiert die distincten Folio-IDs, die ein Regel-`notes`-Text zitiert
+ * (nur Items, die mit einer Folio-ID beginnen — z. B. "f18v P.10: …").
+ * Items ohne Folio-Präfix (z. B. morphologische Beispiellisten wie bei R2)
+ * werden ignoriert, da sie keine Folio-Belege sind.
+ * @param {string} notes
+ * @returns {string[]}
+ */
+export function citedFoliosFromNotes(notes) {
+	const items = (notes ?? '').split(';').map(s => s.trim());
+	const folios = [];
+	for (const item of items) {
+		const m = item.match(FOLIO_CITATION_RE);
+		if (m && !folios.includes(m[1])) folios.push(m[1]);
+	}
+	return folios;
+}
+
+/**
+ * Dev-only Drift-Check: vergleicht die in `notes` zitierten Folios mit den
+ * mechanisch berechneten `folioIds` (Token-Index + iconographic.rules-Tags).
+ * Nur sinnvoll für Regeln mit `tokens`-Array — bei untokenisierten Regeln
+ * hängt `folioIds` vom Auditierungsstand der Folio-JSONs ab und darf legitim
+ * hinter handkuratierten `notes` zurückbleiben (s. README oben).
+ * @param {{ id: string, tokens?: string[], notes?: string }} rule
+ * @param {string[]} computedFolioIds
+ * @returns {{ notesFolios: string[], missingFromComputed: string[] }}
+ */
+export function checkRuleEvidenceDrift(rule, computedFolioIds) {
+	const notesFolios = citedFoliosFromNotes(rule.notes);
+	const computedSet = new Set(computedFolioIds);
+	return {
+		notesFolios,
+		missingFromComputed: notesFolios.filter(f => !computedSet.has(f)),
+	};
+}
+
 // ── Public API ────────────────────────────────────────────────────────────────
 
 /**

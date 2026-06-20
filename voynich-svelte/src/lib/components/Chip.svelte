@@ -2,29 +2,47 @@
 	/**
 	 * @type {{
 	 *   variant?: 'default' | 'red' | 'blue' | 'green' | 'gold',
+	 *   corpus?: 'A' | 'B' | 'AB',
 	 *   active?: boolean,
 	 *   disabled?: boolean,
 	 *   mono?: boolean,
 	 *   title?: string,
+	 *   href?: string,
+	 *   target?: string,
 	 *   onclick?: () => void,
 	 *   children: import('svelte').Snippet,
 	 * }}
 	 */
 	let {
 		variant = 'default',
+		corpus = undefined,
 		active = false,
 		disabled = false,
 		mono = false,
 		title = '',
+		href = '',
+		target = '',
 		onclick = undefined,
 		children,
 	} = $props();
+
+	const chipClass = () => `chip--${(corpus && (corpus === 'A' ? 'blue' : corpus === 'B' ? 'green' : 'gold')) ?? variant}`;
 </script>
 
-{#if onclick}
+{#if href}
+<a
+	type="button"
+	href={href}
+	target={target}
+	class="chip {chipClass()}"
+	class:chip--mono={mono}
+	class:chip--active={active}
+	{title}
+>{@render children()}</a>
+{:else if onclick}
 <button
 	type="button"
-	class="chip chip--{variant}"
+	class="chip {chipClass()}"
 	class:chip--mono={mono}
 	class:chip--active={active}
 	{disabled}
@@ -33,7 +51,7 @@
 >{@render children()}</button>
 {:else}
 <span
-	class="chip chip--{variant}"
+	class="chip {chipClass()}"
 	class:chip--mono={mono}
 	{title}
 >{@render children()}</span>
@@ -58,11 +76,15 @@
 		color: var(--ink-l);
 	}
 
+	a.chip {
+		text-decoration: none;
+	}
+
 	.chip--mono { font-family: var(--font-mono); }
 
 	/* ── Interactive ─────────────────────────────── */
 
-	button.chip {
+	button.chip, a.chip {
 		background: rgba(255, 255, 255, .45);
 		cursor: pointer;
 		transition: all var(--t-fast);
@@ -117,7 +139,7 @@
 
 	/* ── Active states (buttons only) ───────────── */
 
-	button.chip--active {
+	button.chip--active, a.chip--active {
 		background: var(--red) !important;
 		border-color: var(--red) !important;
 		color: white !important;
