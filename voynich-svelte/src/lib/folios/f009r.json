@@ -5,12 +5,12 @@
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006092/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Sauerampfer (Rumex)",
+    "contentLabel": "Pflanze mit dunkelrot gepunkteter Ährenblüte und tief fingerförmig gelappten Blättern (Arbeitshypothese: Sauerampfer / Rumex; botanische Bestimmung unsicher — Blattform passt nicht eindeutig zu Rumex)",
     "botanicalId": null,
     "alternatives": [],
-    "petersenRef": null,
+    "petersenRef": "Plant 16 (Petersen)",
     "pharmacology": null,
-    "signals": "or·chaiin (positiv); dsholdy; chkar=",
+    "signals": "or·chaiin (P.2, positives Diagnosepaar, or 3/3 Transkr., chaiin 2/3 F/H); zweiter or-Beleg P.7 (3/3, isoliert); dsholdy (Hapax, nur f9r, 3/3 Transkr.); chkar= (Titelkolophon T.10, F/H 2/3, C liest chkor; corpus-weit 37 Belege)",
     "confidenceStars": "★★★★"
   },
   "iconographic": {
@@ -28,7 +28,7 @@
       "flosFructus": "Mehrere Stängel enden in länglichen, dicht dunkelrot gepunkteten Ähren/Trauben im oberen Seitendrittel; Zone überlagert sich mit Textblock-Ende (R14/R60 \"FLOS-dotted = prescribiert\").",
       "coloring": "Grün (Blätter) + Rot/Maroon (Stängel + Ährenpunkte) + Beige-Braun (Wurzel). Stolfi: red, green (Reeds)."
     },
-    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile) — neuer R16-Typ-2-Beleg.",
+    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile), H/C/F einig — R16-Typ-2-Beleg.",
     "r60": {
       "applicable": false,
       "note": "R60 im Regelwerk — Status ausstehend."

@@ -1,12 +1,26 @@
 import { MAPPING, PREFIXES } from './mapping-data.js';
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './lexicon-data.js';
 import { FOLIO_PAGES, LACUNA } from './folio-data.js';
-import { RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
+import { RULES as _RAW_RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
 import { COMPARISON, CONCLUSION } from './language-a-data.js';
 import { FOLIOS } from './language-a-meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
 import { deriveBacktestStats } from './backtest-runner.js';
-import { getLexiconMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr } from './lexicon-meta.js';
+import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr } from './lexicon-meta.js';
+
+// Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
+// confidenceStars stays manual — rule confidence reflects structural validation depth,
+// not token frequency (unlike lexicon entries).
+export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
+	const meta = getRuleMeta(rule);
+	return {
+		...rule,
+		r43: meta.r43,
+		folioIds: meta.folioIds,
+		folioCount: meta.folioCount,
+		evidence: rule.notes ?? '',
+	};
+});
 
 // Merge folio-derived metadata into each lexicon entry.
 // Manual values in lexicon-data.js act as fallbacks/overrides:
@@ -50,7 +64,7 @@ const _stemSet = new Set(_RAW_STEM_WORDS.map((/** @type {any} */ e) => e.eva));
 export const STEM_WORDS = LEXICON.filter((/** @type {any} */ e) => _stemSet.has(e.eva));
 export const LEXICON_DERIVED = LEXICON.filter((/** @type {any} */ e) => !_stemSet.has(e.eva));
 
-export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, RULES, RULES_CHANGELOG, COMPARISON, FOLIOS, CONCLUSION };
+export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, RULES_CHANGELOG, COMPARISON, FOLIOS, CONCLUSION };
 
 /** Returns true when a stars string represents 5-star confidence (★★★★★). */
 export const isConf5 = (/** @type {string} */ stars) => stars.slice(0, 5) === '★★★★★';

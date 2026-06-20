@@ -148,6 +148,48 @@ function folioOrder(/** @type {string} */ id) {
 	return m ? parseInt(m[1]) * 2 + (m[2] === 'r' ? 0 : 1) : 9999;
 }
 
+// ── Rule folio index ─────────────────────────────────────────────────────────
+
+/** Maps rule ID → folio IDs that explicitly cite it in iconographic.rules */
+export const RULE_FOLIO_INDEX = /** @type {Record<string, string[]>} */ ({});
+for (const mod of Object.values(_folioModules)) {
+	const data = /** @type {any} */ (mod.default ?? mod);
+	const folio = /** @type {string} */ (data.folio);
+	for (const ruleId of (data.iconographic?.rules ?? [])) {
+		(RULE_FOLIO_INDEX[ruleId] ??= []).push(folio);
+	}
+}
+
+/**
+ * Derive metadata for a grammar rule from token occurrences + iconographic references.
+ * `tokens` are diagnostic EVA forms whose corpus distribution evidences the rule's scope.
+ * confidenceStars is intentionally NOT floored here — rule confidence reflects structural
+ * validation depth, not mere token frequency.
+ *
+ * @param {{ id: string, tokens?: string[] }} rule
+ * @returns {{
+ *   r43: boolean,
+ *   folioIds: string[],
+ *   folioCount: number,
+ * }}
+ */
+export function getRuleMeta(rule) {
+	const { id, tokens = [] } = rule;
+	const folioSet = new Set();
+
+	for (const tok of tokens) {
+		for (const occ of (TOKEN_INDEX[tok] ?? [])) {
+			if (occ.agreedCount / occ.totalCount > 0.5) folioSet.add(occ.folio);
+		}
+	}
+	for (const fid of (RULE_FOLIO_INDEX[id] ?? [])) {
+		folioSet.add(fid);
+	}
+
+	const folioIds = [...folioSet].sort((a, b) => _extFolioOrder(a) - _extFolioOrder(b));
+	return { r43: folioIds.length >= 2, folioIds, folioCount: folioIds.length };
+}
+
 // ── Public API ────────────────────────────────────────────────────────────────
 
 /**

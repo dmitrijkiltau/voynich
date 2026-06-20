@@ -668,7 +668,7 @@ function parseRulesBlock(block) {
         fieldDefs.forEach(({ name }, i) => {
           const v = (vals[i] ?? '').trim();
           if (!v || v === '.') return;
-          const realName = name === 'name/focus' ? 'focus' : name;
+          const realName = name === 'name/focus' ? 'focus' : name === 'evidence' ? 'notes' : name;
           entry[realName] = realName === 'confidenceStars' ? parseInt(v, 10) : v;
         });
         if (entry.id) newRules.push(entry);
@@ -700,7 +700,7 @@ function fmtRuleVal(v) {
   return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
-const RULE_FIELD_ORDER = ['id', 'focus', 'syntax', 'evidence', 'confidenceStars'];
+const RULE_FIELD_ORDER = ['id', 'focus', 'syntax', 'notes', 'confidenceStars'];
 
 function formatNewRule(entry) {
   const parts = RULE_FIELD_ORDER.filter(k => k in entry)
@@ -793,7 +793,8 @@ function applyRulesBlocks(parsed) {
         const fields = updatesMap.get(ruleId);
         const updated = objLines.map(l => {
           for (const [field, value] of Object.entries(fields)) {
-            const rx = new RegExp(`(\\b${field}:\\s*)(?:'(?:[^'\\\\]|\\\\.)*'|\\d+)`);
+            const srcField = field === 'evidence' ? 'notes' : field;
+            const rx = new RegExp(`(\\b${srcField}:\\s*)(?:'(?:[^'\\\\]|\\\\.)*'|\\d+)`);
             if (rx.test(l)) return l.replace(rx, `$1${fmtRuleVal(value)}`);
           }
           return l;

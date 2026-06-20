@@ -14,7 +14,7 @@ Die Mapping-Datei ist ein gerenderter Export — kein editierbares Quelldokument
 
 Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`-Abschnitte innerhalb eines Blocks werden durch `---` getrennt. `.` steht für: leer / nicht angegeben.
 
-MERKEN: **Automatisch berechnet — NIEMALS manuell setzen:** `confidenceStars`, `isAnchor`, `anchorFolio`, `evidence`, `candidate`; in `rulesApplied`: R2, R19, R41, R43.
+MERKEN: **Automatisch berechnet — NIEMALS manuell setzen:** `confidenceStars`, `isAnchor`, `anchorFolio`, `evidence`, `candidate`; in `rulesApplied`: R2, R19, R41, R43. Bei Grammatikregeln (Section D): `notes` ist das manuell pflegbare Notizfeld; das angezeigte `evidence` wird daraus automatisch abgeleitet.
 
 `note` dient ausschließlich der Disambiguierung und nicht automatisch ableitbaren Einzelhinweisen (z. B. `≠ otchy`, morphologische Unsicherheiten). **NIEMALS** Attestierungs- oder Frequenzinformationen.
 
@@ -127,7 +127,7 @@ Neue Regeln:
 
 ```
 TARGET: NEW
-FIELDS: id|name/focus|syntax|evidence|confidenceStars
+FIELDS: id|name/focus|syntax|notes|confidenceStars
 VALUES:
 - R9|Refrain-Wörter — Anker-Position (3–5× pro Folio)|3–5× pro Folio in definierter Anker-Position|dam in f57r (4×), dal in f103r P.1 (3×)|4
 ```
@@ -136,7 +136,7 @@ Bestehende Regel aktualisieren (nur die Felder angeben, die sich tatsächlich ä
 
 ```
 TARGET: R13
-FIELDS: evidence
+FIELDS: notes
 VALUE: f103r P.3,17,20; f103v: 5/5 or-Paragraphen sternlos
 ```
 
