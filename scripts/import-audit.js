@@ -192,8 +192,8 @@ function parseFolioBlock(block) {
       const anaKey = ANALYSIS_KEY_MAP[rawKey];
       if (!anaKey) { console.warn(`⚠ Unknown ANALYSIS key: ${rawKey}`); continue; }
       if (rawKey === 'ANALYSIS_ALTERNATIVES') {
-        // Comma-separated list of taxon names → [{taxon}]
-        analysis[anaKey] = val.split(',').map(s => s.trim()).filter(Boolean).map(t => ({ taxon: t }));
+        const items = val.split(',').map(s => s.trim()).filter(s => s && s !== '.');
+        if (items.length) analysis[anaKey] = items.map(t => ({ taxon: t }));
       } else {
         analysis[anaKey] = val || undefined;
       }
@@ -326,7 +326,7 @@ function parseLexiconValue(fieldDefs, valStr) {
   const entry = {};
   fieldDefs.forEach(({ name, subFields }, i) => {
     const v = (vals[i] ?? '').trim();
-    if (!v || v === '.') return;
+    if (!v || v === '.' || v === 'false') return;
     if (subFields) {
       const inner = v.replace(/^\(|\)$/g, '');
       const parts = inner.split('|');

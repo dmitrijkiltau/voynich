@@ -59,6 +59,8 @@ VALUE: f2r
 
 `ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
 
+`ANALYSIS_STARS`: wird nur bei Folios manuell gesetzt.
+
 ---
 
 ## C. Lexikon
@@ -144,8 +146,6 @@ Regel entfernen:
 TARGET: R9
 ACTION: DELETE
 ```
-
-`confidenceStars` ist ein berechnetes Feld und wird fast nie manuell gesetzt.
 
 ---
 

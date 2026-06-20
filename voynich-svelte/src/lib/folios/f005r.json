@@ -5,16 +5,16 @@
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006084/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Mandragora",
+    "contentLabel": "Alpenveilchen (Augenmittel)",
     "botanicalId": "Cyclamen hederifolium",
     "alternatives": [
       {
-        "taxon": "C. europaeum"
+        "taxon": "Cyclamen europaeum"
       }
     ],
-    "petersenRef": null,
+    "petersenRef": "Cyclamen hederifolium",
     "pharmacology": "Cyclamen-Knollen als Drastikum und Augenmittel (Trübungsbehandlung) — stützt ophthalmologisches Register von Quire A.",
-    "signals": "shodaiin 4× pro Satz (narkotisch-toxisch)",
+    "signals": "sho 3×, shody 2× (Schlusskolophon P.7=), shodaiin 1× — Scheol-Signaldichte",
     "confidenceStars": "★★★★"
   },
   "iconographic": {
@@ -27,10 +27,10 @@
       "radix": "Fünf wurmartige, überwiegend horizontale Wurzeln; hell/ungefärbt mit dunkleren Punkten; Tuberkel-Verdickung ca. 4/5 der Länge zum Spitzenende; keine Dunkelbemalung → kein R60-Farbcode.",
       "caulis": "Gerade, vertikal, leicht verjüngt, ungefärbt/hellgrün.",
       "folia": "Ein einziger Kranz großer, lanzettlich-gerundeter Blätter, mittlere Stängelansatzposition (kein Stiel), schirmförmig nach unten gebogen bis fast zurück zum Stängel, Blattspitzen weiter eingerollt (Hakenform); dunkelgrün übermalt → textfrei (R60 Kor. 3).",
-      "flosFructus": "Eine endständige Blüte; Stiel ungefärbt (Stängelverlängerung); Kelch fingerhutförmig, partielle Dunkelbemalung; Petalen lang, haarförmig, herabhängend (»shaggy dog«); Kern halbkugelförmig, dunkelblau.",
-      "coloring": "Grün (Blätter), Blau (Blütenkern). Keine roten/orangen Strukturen → R60 Farbsystem (Ebene 1/2) inaktiv; nur Kor. 3 einschlägig."
+      "flosFructus": "Eine endständige Blüte; Stiel ungefärbt (Stängelverlängerung); Kelch fingerhutförmig, partielle Dunkelbemalung; Petalen lang, haarförmig, herabhängend; Kern halbkugelförmig, dunkelblau.",
+      "coloring": "Grün (Blätter), Blau (Blütenkern). Keine roten/orangen Strukturen → R60-Farbsystem Ebene 1/2 inaktiv; nur Kor. 3 einschlägig."
     },
-    "layoutStructure": "7 Paragraphen (P.1–P.7) in zwei Textblöcken: oberer Block P.1–P.4 (~3,6 Zeilen, Kolophon P.4= chocthy=) + unterer Block P.5–P.7 (~2,5 Zeilen, Kolophon P.7= shody=). Kein {plant}-Marker in Transkription erkennbar. Layout Typ A (gesamter Text auf Apex/Blüten-Höhe; FOLIA und RADIX stumm).",
+    "layoutStructure": "7 Paragraphen (P.1–P.7) in zwei Textblöcken: oberer Block P.1–P.4 (~3,6 Zeilen, Kolophon P.4= chocthy=) und unterer Block P.5–P.7 (~2,5 Zeilen, Kolophon P.7= shody=). Kein {plant}-Marker in der Transkription. Layout Typ A (gesamter Text auf Apex-/Blüten-Höhe; FOLIA und RADIX stumm).",
     "r60": {
       "applicable": false,
       "note": "R60 im Regelwerk — Status ausstehend."

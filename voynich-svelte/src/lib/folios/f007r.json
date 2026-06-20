@@ -7,29 +7,27 @@
   "analysis": {
     "contentLabel": "Seerose (Nymphaea)",
     "botanicalId": "Nymphaea alba",
-    "alternatives": [],
-    "petersenRef": "Nymphaea alba (Weiße Seerose) — hohe Konfidenz, Plant 12",
+    "petersenRef": "Nymphaea alba (Plant 12) — hohe Konfidenz (Petersen)",
     "pharmacology": "Beruhigungsmittel, Libidosuppressans (Kaltblütigkeit), Blasen- und Nierenreizung — stützt Scheol-dominante Terminologie im CAULIS-Block.",
-    "signals": "chotchy Erstbeleg P.7 (3/3 Transkr., 9 Folios → ★★★★★); qotchy Erstbeleg P.3 bestätigt; Scheol-Block P.7 (dshoy·cthol·chol·otchol·dain + shody·shol·chotchy — sieben Scheol/Vollständigkeitstermini); sheey 3× FLOS-Block (P.1–P.3, positiv); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10; R60 Beleg 12 dok. (v8.4)",
+    "signals": "chotchy Erstbeleg P.7 (3/3 Transkriptoren, Rückwärtstest Typ II bestätigt: Scheol-Block-Abschluss); qotchy attestiert P.3 (3/3 Transkriptoren) — Folio-Erstbeleg liegt auf f4r, nicht f7r; P.7 Vollständigkeits-Cluster cthol·chol·otchol (kol-Sippe) neben Scheol-Cluster shody·shol·chotchy; dain in P.7 als Ableitung von דין (Richter) kein Scheol-/Vollständigkeitsterminus; dshoy P.7 Hapax legomenon ohne Lexikoneintrag (R43 nicht erfüllt, ausschließlich auf diesem Folio belegt); sheey 2× im FLOS-Block (P.1, P.3, je 3/3 Konsens); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10 (je 3/3 Konsens, {plant}-Marker nach dem Kolophon); R60 Beleg 12 dokumentiert (orange-rote Sternblumen-Rhizomwurzel ohne Text, ★★★★★).",
     "confidenceStars": "★★★★"
   },
   "iconographic": {
-    "illustrationType": "Einzelpflanze ganzseitig; strahlende Sternblüte (Nymphaea alba); ein zentraler senkrechter Stängel ohne Äste; keine Blätter sichtbar.",
+    "illustrationType": "Einzelpflanze ganzseitig, strahlende Sternblüte (Nymphaea alba), ein zentraler senkrechter Stängel ohne Äste, keine Blätter sichtbar.",
     "hasPlantMarker": true,
     "rules": [
       "R14",
       "R16",
-      "R38",
       "R60"
     ],
     "plantMorphology": {
-      "radix": "Orangebraun/terrakotta, gegabelt in zwei waagrechte „Mäuseschwänze“ (Stolfi); Rhizomstruktur; textfrei → R60 Ebene 1.",
-      "caulis": "Senkrecht, gerade, grün; einziger Stängelabschnitt; teilt Text in zwei Hälften pro Zeile (R16).",
-      "folia": "Keine (Seerose — Schwimmblätter nicht gezeichnet).",
-      "flosFructus": "Einzelblüte am Apex; 8 symmetrische lanzettige Kelchblätter (grün, parabolisch); 4 Schichten Petalen (je 4, diagonal versetzt, abnehmende Größe); Zentrum rötlich akzentuiert.",
-      "coloring": "Grün + beige/weiß + orangebraun (Reeds: green, tan). Orangebraune Rhizomwurzel → R60-Farbcode Ebene 1."
+      "radix": "Orangebraun/terrakotta, gegabelt in zwei waagrechte Ausläufer (Stolfi: \"mousetails\"), Rhizomstruktur, textfrei → R60 Ebene 1.",
+      "caulis": "Senkrecht, gerade, grün, einziger Stängelabschnitt, teilt den Text in zwei Hälften pro Zeile (R16).",
+      "folia": "Keine (Schwimmblätter der Seerose nicht dargestellt).",
+      "flosFructus": "Einzelblüte am Apex, acht symmetrische lanzettliche Kelchblätter (grün, parabolisch), vier Schichten Petalen (je vier, diagonal versetzt, abnehmende Größe), Petalen weiß mit feiner radialer Rotäderung.",
+      "coloring": "Grün + beige/weiß + orangebraun (Reeds: green, tan); orangebraune Rhizomwurzel → R60-Farbcode Ebene 1."
     },
-    "layoutStructure": "10 Einzeiler-Paragraphen (P.1–P.10); jede Zeile durch {plant}-Marker unterbrochen (R16 Typ 1). P.4: 2×{plant} (Doppelunterbrechung). Zwei Textblöcke: oberer Block P.1–P.5 (FLOS-Höhe) + unterer Block P.6–P.10 (CAULIS-Höhe). Kolophon P.5 (otaiin=), Schlusskolophon P.10 (chckhy={plant}). Keine Titelzeile/Siman.",
+    "layoutStructure": "10 Einzeiler-Paragraphen (P.1–P.10), jede Zeile durch {plant}-Marker unterbrochen (R16 Typ 1). P.4 mit 2×{plant} (Doppelunterbrechung). Zwei Textblöcke: oberer Block P.1–P.5 (FLOS-Höhe) und unterer Block P.6–P.10 (CAULIS-Höhe). Zwischenkolophon P.5 (otaiin=), Schlusskolophon P.10 (chckhy={plant}, Pflanzenmarker folgt dem Kolophon). Keine Titelzeile.",
     "r60": {
       "applicable": true,
       "note": "R60-Beleg dokumentiert (siehe Signaldaten)."
