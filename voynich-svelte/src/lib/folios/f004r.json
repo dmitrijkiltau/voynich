@@ -5,29 +5,37 @@
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006082/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Geranium-Typ",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": "Calluna/Erica wird seit der Antike als diuretisches, antiseptisches und Atemwegsmittel verwendet. Mittelalterliche Heilkräuterbücher: Heide-Extrakte gegen Harnsteinleiden, Lungenentzündung, Fieber. Gut vereinbar mit der Semantik: chor (Pupille/Atemweg-Öffnung), choraiin (Augenheilung), chaiin (Leben), Scheol-Gegenpol-Muster.",
-    "signals": "shol·chaiin (abwägend)",
+    "contentLabel": "Heidekraut-Typ (Diuretikum/Atemwegsmittel)",
+    "botanicalId": "Calluna vulgaris",
+    "alternatives": [
+      {
+        "taxon": "Erica carnea"
+      },
+      {
+        "taxon": "Erica arborea"
+      }
+    ],
+    "petersenRef": "Petersen Plant 6",
+    "pharmacology": "Calluna/Erica wird seit der Antike als diuretisches, antiseptisches und Atemwegsmittel verwendet. Mittelalterliche Heilkräuterbücher nennen Heide-Extrakte gegen Harnsteinleiden, Lungenentzündung und Fieber. Semantisch vereinbar mit chor (Pupille/Atemweg-Öffnung), choraiin (Augenheilung), chaiin (Leben) sowie dem Scheol-Gegenpol-Muster.",
+    "signals": "shol·chaiin (R18, Diagnosepaar — abwägende Prognose; shol 3×, chaiin 4×, R43 erfüllt)",
     "confidenceStars": "★★★★"
   },
   "iconographic": {
-    "illustrationType": "Eine zentrierte Pflanze, rechte Seitenhälfte, ganzseitig. Zwei Textblöcke in der oberen Seitenhälfte. Block 1 (P.1–P.5): ~3,8 Zeilen, links- und rechtsbündig, einmal durch Blüten unterbrochen. Block 2 (P.6–P.13): ~8,6 Zeilen, linksbündig, folgt der Pflanzenkontour. Stolfi: “very normal, exceptionally well-drawn.”",
+    "illustrationType": "Eine zentrierte Pflanze, rechte Seitenhälfte, ganzseitig. Zwei Textblöcke in der oberen Seitenhälfte. Block 1 (P.1–P.5): ~3,8 Zeilen, links- und rechtsbündig, einmal durch Blüten unterbrochen. Block 2 (P.6–P.13): ~8,6 Zeilen, linksbündig, folgt der Pflanzenkontur. Stolfi: “very normal, exceptionally well-drawn.”",
     "hasPlantMarker": true,
     "rules": [
       "R14",
+      "R16",
       "R60"
     ],
     "plantMorphology": {
-      "radix": "Breite, weitverzweigte Wurzelstruktur unten, hell/unpigmentiert; mehrere fingerartige Ausläufer nach allen Seiten. — textfrei (R60 ✓, R14 ✓)",
-      "caulis": "Kräftiger Einzelstängel, aus der Mitte aufsteigend, ab ca. Höhe 60% in 3–4 Hauptäste übergehend, die sich weiter verzweigen. Parallel zu Stängel/Ästen liegen die Textblöcke (CAULIS-Korrelation ✓).",
-      "folia": "Sehr kleine, paarige, zweifarbige Blättchen (grün außen, rot/orange innen) in dichter Anordnung an allen Ästen — charakteristisch für Calluna/Erica. Stachelfrei, flach anliegend. — textfrei (FOLIUM-Zone, R60 Korollar 3 ★★★★★ ✓)",
-      "flosFructus": "Kelch- oder glockenförmige Blüten (hell/weiß, unpigmentiert) an den Zweigspitzen. Oberer Textblock (P.1–P.5) korreliert mit dem Blütenbereich (FLOS-Zone). {plant}-Marker in P.1 liegt direkt bei einem Seitenast mit Blüten. — Textsignal-Korrelation: FLOS ✓",
-      "coloring": "green, red (Reeds) — Rot als Illustrationsfarbe für Blattzweifarbigkeit (nicht pharmakologisches Terracotta-Pigment, vgl. f3r-Befund v8.4)"
+      "radix": "Breite, weitverzweigte Wurzelstruktur unten, hell/unpigmentiert; mehrere fingerartige Ausläufer nach allen Seiten — textfrei (R14 Ebene 1 ✓, R60 Kor. 3 angrenzend ✓; keine Terracotta-Färbung → R60-Farbcode Kor. 4 nicht einschlägig).",
+      "caulis": "Kräftiger Einzelstängel, aus der Mitte aufsteigend, ab ca. 60 % Höhe in 3–4 Hauptäste übergehend, die sich weiter verzweigen. Stängel-/Ast-Verlauf liegt parallel zu den Textblöcken (CAULIS-Korrelation ✓).",
+      "folia": "Sehr kleine, paarige, zweifarbige Blättchen (grün außen, rot/orange innen) in dichter Anordnung an allen Ästen — charakteristisch für Calluna/Erica (Calluna: dekussiert-paarig; spricht gegen Erica, deren Blätter meist in Dreier-/Vierer-Wirteln stehen). Stachelfrei, flach anliegend — textfrei (FOLIUM-Zone, R60 Korollar 3 ★★★★★ ✓).",
+      "flosFructus": "Kelch- oder glockenförmige Blüten (hell/weiß, unpigmentiert) an den Zweigspitzen. Oberer Textblock (P.1–P.5) korreliert mit dem Blütenbereich (FLOS-Zone, R60 Kor. 1 ✓). {plant}-Marker in P.1 liegt direkt bei einem Seitenast mit Blüten.",
+      "coloring": "Grün, Rot (Reeds) — Rot als Illustrationsfarbe der Blattzweifarbigkeit, nicht pharmakologisches Terracotta-Pigment (vgl. f3r-Befund v8.4)."
     },
-    "layoutStructure": "2 Textblöcke, 13 EVA-Paragraphen (P.1–P.13). P.4 endet cthy={plant} (Kolophon-Abschluss Block 1). P.13 endet cthey={plant} (Kolophon-Abschluss Block 2). {plant}-Marker: 13 (je 1× pro Paragraph, teils zeilenmittig). P.2 besondere Struktur: chaiin-{plant}!s-{plant}choraiin — zwei unmittelbar aufeinander folgende {plant}-Marker.",
+    "layoutStructure": "2 Textblöcke, 13 EVA-Paragraphen (P.1–P.13). P.4 endet cthy={plant} (Kolophon-Abschluss Block 1). P.13 endet cthey={plant} (Kolophon-Abschluss Block 2). {plant}-Marker: 13 Belege (je 1× pro Paragraph, teils zeilenmittig). P.2 weist eine Sonderstruktur auf: chaiin-{plant}!s-{plant}choraiin — zwei unmittelbar aufeinanderfolgende {plant}-Marker auf gleicher Zeilenhöhe (Diagnose chaiin – Brücke !s – Prognose choraiin) → neuer R16-Typ-1-Beleg.",
     "r60": {
       "applicable": false,
       "note": "RADIX-Zone textfrei . FOLIUM-Zone (zweifarbige Blättchen) textfrei . FLOS-Zone (Zweigspitzen mit Glockenblüten): Textsignal P.1–P.5 . Layout-Typ B/C (Retroanalyse v8.4)."

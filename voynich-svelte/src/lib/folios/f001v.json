@@ -28,8 +28,6 @@
     "hasPlantMarker": true,
     "rules": [
       "R14",
-      "R16",
-      "R38",
       "R60"
     ],
     "plantMorphology": {

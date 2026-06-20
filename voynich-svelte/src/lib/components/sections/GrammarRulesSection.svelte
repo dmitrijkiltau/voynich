@@ -11,6 +11,26 @@
 	let expanded = $state({});
 
 	/**
+	 * Parse the syntax string and replace semicolons outside of parentheses with line breaks.
+	 * @param {string} syntax
+	 * @returns {string}
+	 */
+	function parseSyntax(syntax) {
+		let depth = 0;
+		let result = '';
+		for (let char of syntax) {
+			if (char === '(') depth++;
+			else if (char === ')') depth--;
+			else if (char === ';' && depth === 0) {
+				result += '<br>';
+				continue;
+			}
+			result += char;
+		}
+		return result;
+	}
+
+	/**
 	 * Split a semicolon-separated evidence string into discrete citation items.
 	 * The convention in grammar-rules-data.js is to separate citations with ';'.
 	 * @param {string} evidence
@@ -58,7 +78,7 @@
 				<div class="rule-body">
 					<div class="rule-section">
 						<span class="section-label">{C.columns.syntax}</span>
-						<div class="section-content syntax">{@html r.syntax}</div>
+						<div class="section-content syntax">{@html parseSyntax(r.syntax)}</div>
 					</div>
 					<div class="rule-section">
 						<span class="section-label">{C.columns.evidence}</span>

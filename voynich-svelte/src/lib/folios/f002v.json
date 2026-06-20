@@ -6,30 +6,32 @@
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006079/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Seerose",
-    "botanicalId": "Nymphaea",
-    "alternatives": [],
+    "botanicalId": "Nymphaea alba",
+    "alternatives": [
+      {
+        "taxon": "Nymphaea lutea"
+      }
+    ],
     "petersenRef": null,
     "pharmacology": "Nymphaea-Wurzelstock und Blüten als Kühlmittel, Schmerz- und Schlafdämpfer sowie zur Behandlung von Augenentzündungen eingesetzt (Dioskorides De Materia Medica IV.81; Hildegard von Bingen). Relevanz für ophthalmologisches Register: direkt.",
     "signals": "shty (Trank), chokeos (Kelch)",
     "confidenceStars": "★★★★"
   },
   "iconographic": {
-    "illustrationType": "Eine zentrierte Pflanze, ganzseitig (Nymphaea / Seerose); R60-Layouttyp C — vertikale Zonentrennung FLOS/RADIX.",
+    "illustrationType": "Eine zentrierte, ganzseitige Pflanze (Nymphaea / Seerose) ohne Hintergrundornamentik.",
     "hasPlantMarker": true,
     "rules": [
       "R14",
-      "R16",
-      "R38",
       "R60"
     ],
     "plantMorphology": {
-      "radix": "Langer gerader Rhizom, bedeckt mit Schuppen / runden Stielnarben — textfrei (kein Paragraph im RADIX-Bereich); kleines Rundfußmuster am unteren Bildrand (Stolfi). ✓ R14/R60: RADIX-Zone bestätigt textfrei ★★★★★",
-      "caulis": "Einzelner, leicht gebogener Stiel, dunkel bemalt; Stumpf eines verlorenen Nebenastes auf halber Höhe (Stolfi). Text des unteren Blocks (P.5–P.8) liegt links des CAULIS — typischer Interweave-Befund.",
-      "folia": "Ein einziges großes, horizontal gerichtetes Blatt, stark abgerundetes C-Profil, glatter Rand. Durchgehend dunkel bemalt (solid dark, Stolfi / Reeds: green). Textfrei (keine Zeile liegt auf dem Blatt). → R60-Korollar 3 ★★★★★",
-      "flosFructus": "Eine weiße, fast senkrecht aufwärts zeigende Blüte; langer heller Stiel (mit dunkler Ader), teilweise vom Blatt verdeckt. Kelch gut gezeichnet, zungenförmige Sepalen, lilienförmige Petalen, gezähnter Rand (Stolfi). Textsignal shty (שְׁתִי, Trank) im rechten Teil von P.1 korreliert mit Blütenposition oben rechts.",
-      "coloring": "Grün (Reeds: green), kein Dunkelrot, kein Terrakotta-Element → R60-Korollar 1 (Rot-Marker) nicht auslösbar."
+      "radix": "Langer, gerader Rhizom, bedeckt mit Schuppen bzw. runden Stielnarben; am unteren Bildrand befindet sich ein kleines Rundfußmuster (nach Stolfi). Die Wurzelzone ist textfrei, da dort kein Paragraph liegt, was R14 und R60 entspricht.",
+      "caulis": "Einzelner, leicht gebogener Stiel, dunkel bemalt; Stumpf eines verlorenen Nebenastes auf halber Höhe (nach Stolfi). Der Text des unteren Blocks (P.5–P.8) liegt links des CAULIS — ein typischer Interweave-Befund.",
+      "folia": "Ein einziges großes, horizontal gerichtetes Blatt mit stark abgerundetem C-Profil und glattem Rand, durchgehend dunkel bemalt (nach Stolfi bzw. von Reeds als grün beschrieben). Das Blatt ist textfrei, da keine Zeile darauf liegt, was R60 Korollar 3 entspricht.",
+      "flosFructus": "Eine weiße, fast senkrecht aufwärts zeigende Blüte mit langem hellem Stiel (mit dunkler Ader), teilweise vom Blatt verdeckt. Der Kelch ist gut gezeichnet, mit zungenförmigen Sepalen, lilienförmigen Petalen und gezähntem Rand (nach Stolfi). Das Textsignal shty (שְׁתִי, Trank) im rechten Teil von P.1 korreliert mit der Blütenposition oben rechts.",
+      "coloring": "Grün (nach Reeds), kein Dunkelrot, kein Terrakotta-Element. Da kein Rot vorliegt, ist R60-Korollar 1 (Rot-Marker) hier nicht einschlägig."
     },
-    "layoutStructure": "8 Paragraphen (P.1–P.8), jeder durch {plant} in linke und rechte Hälfte geteilt (Typ 1 Horizontal-Einfachsegment, kein Vertikal-Split). P.4-Zwischenkolophon: sho.cholo.cheor.chodaiin= teilt das Folio in zwei Blöcke (P.1–P.4 oben / P.5–P.8 unten). P.8 endet mit ={plant} (Kolophon-Marker, kein Inhaltssplit). Kein T-Klassen-Titel. R60-Layouttyp C — vertikale Zonentrennung: FLOS-Zone oben (P.1–P.4), CAULIS/RADIX unten (P.5–P.8), FOLIUM textfrei.",
+    "layoutStructure": "Acht Paragraphen (P.1–P.8), jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt (Typ 1, horizontales Einfachsegment, kein Vertikal-Split). Der Zwischenkolophon in P.4 (sho.cholo.cheor.chodaiin=) teilt das Folio in zwei Blöcke: P.1–P.4 oben und P.5–P.8 unten. P.8 endet mit ={plant} (Kolophon-Marker ohne Inhaltssplit). Ein T-Klassen-Titel ist nicht vorhanden. Der Layouttyp entspricht R60-Typ C mit vertikaler Zonentrennung: FLOS-Zone oben (P.1–P.4), CAULIS/RADIX-Zone unten (P.5–P.8); FOLIUM bleibt textfrei.",
     "r60": {
       "applicable": false,
       "note": "Kein Dunkelrot-RADIX. RADIX-Zone textfrei . FOLIUM textfrei . R60-Layouttyp C bestätigt. R60-Korollar 1 nicht auslösbar (kein Rot). R60-Beleg-Nr.: eintragen bei nächster Tabellen-Aktualisierung."
