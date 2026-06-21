@@ -78,25 +78,6 @@
 		@media (max-width: 768px)  { padding: 0 1rem 4rem; }
 	}
 
-	.page-footer {
-		margin-top: 4rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--parch-dk);
-		font-size: var(--text-sm);
-		color: var(--ink-f);
-		text-align: center;
-		line-height: 1.7;
-
-		& p { margin-bottom: .3rem; }
-	}
-
-	.legal-link {
-		display: inline-block;
-		font-size: var(--text-sm);
-		color: var(--color-text);
-		text-decoration: none;
-	}
-
 	@media print {
 		.app-shell { display: block; }
 		.main-content { padding: 0; }
