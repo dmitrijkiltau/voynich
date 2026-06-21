@@ -11,6 +11,6 @@ export const FOLIOS = Object.entries(_folioModules)
 			folio:  d.folio,
 			plant:  d.analysis.contentLabel,
 			signal: d.analysis.signals,
-			stars:  d.analysis.confidenceStars,
+			confidenceStars:  d.analysis.confidenceStars,
 		};
 	});

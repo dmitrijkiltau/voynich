@@ -173,7 +173,7 @@ Neue Einträge:
 
 ```
 TARGET: GRAMMAR_SUFFIX
-FIELDS: eva|heb|fn|stars
+FIELDS: eva|heb|fn|confidenceStars
 VALUES:
 - -t|תָּם|„vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden|3
 ```
@@ -203,7 +203,7 @@ VALUES:
 - `eva`: EVA-Notation (Präfixe mit rechtem Bindestrich, z. B. `t-`; Suffixe mit linkem Bindestrich, z. B. `-t`)
 - `heb`: Hebräisches Äquivalent
 - `fn`: Funktionsbeschreibung (freier Text; bei Präfixen auch `ex_eva`/`ex_heb` als Beispiele möglich)
-- `stars`: Konfidenz als Zahl (1–5); wird als Sternzeichen gespeichert (z. B. `3` → `★★★`)
+- `confidenceStars`: Konfidenz als Zahl (1–5); wird als Sternzeichen gespeichert (z. B. `3` → `★★★`)
 
 MERKEN: **Automatisch berechnet — NIEMALS manuell setzen** gilt hier nicht; alle vier Felder sind manuell pflegbar.
 

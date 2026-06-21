@@ -684,20 +684,5 @@ import { STATS } from '$lib';
 		.main-content {
 			padding: 0;
 		}
-
-	.section {
-		scroll-margin-top: calc(var(--nav-h) + 1.5rem);
-		break-inside: avoid;
-
-		& + section {
-			margin-bottom: 3rem;
-			}
-		}
-
-		.toc {
-			display: block;
-			break-after: page;
-		}
 	}
-
 </style>

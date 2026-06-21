@@ -88,8 +88,7 @@ export const LEXICON_DERIVED = LEXICON.filter((/** @type {any} */ e) => !_stemSe
 
 export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, RULES_CHANGELOG, COMPARISON, FOLIOS, CONCLUSION };
 
-/** Returns true when a stars string represents 5-star confidence (★★★★★). */
-export const isConf5 = (/** @type {string} */ stars) => stars.slice(0, 5) === '★★★★★';
+export { toStars, isConf5, starRating } from './star-utils.js';
 
 const _aFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'A');
 const _bFolios  = FOLIO_IDS.filter(id => FOLIO_LANG[id] === 'B');
@@ -100,7 +99,7 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const STATS = {
-  version: '9.4.2',
+  version: '9.4.3',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     'Evidenz-Texte in Grammatikregeln vereinfacht (Ordinalzahlen entfernt).',

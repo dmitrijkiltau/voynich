@@ -1,6 +1,6 @@
 <script>
   import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from '$lib/methodology-data.js';
-  import { isConf5 } from '$lib';
+  import { isConf5, toStars } from '$lib';
   import Box from '$lib/components/Box.svelte';
   import { CONTENT } from '$lib/content.js';
 
@@ -23,16 +23,16 @@
           <table class="dt">
             <thead>
               <tr>
-                <th>{C.confidence.stars}</th>
+                <th>{C.confidence.confidenceStars}</th>
                 <th>{C.confidence.label}</th>
                 <th>{C.confidence.criteria}</th>
               </tr>
             </thead>
             <tbody>
-              {#each CONFIDENCE_SCALE as row (row.stars)}
+              {#each CONFIDENCE_SCALE as row, i ('methodology-stars-' + row.confidenceStars + '-' + i)}
                 <tr>
                   <td class="stars">
-                    <span class={isConf5(row.stars) ? "conf5" : "conf"}>{row.stars}</span>
+                    <span class={isConf5(row.confidenceStars) ? "conf5" : "conf"}>{toStars(row.confidenceStars)}{row.starSuffix ?? ''}</span>
                   </td>
                   <td class="label">{row.label}</td>
                   <td class="criteria">{row.criteria}</td>

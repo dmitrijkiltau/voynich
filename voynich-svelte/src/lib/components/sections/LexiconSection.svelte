@@ -1,11 +1,12 @@
 <script>
 	import { STATS, STEM_WORDS, LEXICON_DERIVED } from '$lib';
-	import { getLexiconConfidence, getLexiconRules, LEXICON_ALIASES } from '$lib/lexicon-data.js';
+	import { getLexiconRules, LEXICON_ALIASES } from '$lib/lexicon-data.js';
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/grammar-data.js';
 	import { CONTENT } from '$lib/content.js';
 	import { SvelteSet } from 'svelte/reactivity';
 	import Chip from '$lib/components/Chip.svelte';
 	import Eva from '$lib/components/Eva.svelte';
+	import { toStars } from '$lib/star-utils.js';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 
 	let { onInsert, filter = $bindable('') } = $props();
@@ -154,7 +155,7 @@
 		/** @type {Record<string, boolean>} */ const pfx   = {};
 		/** @type {Record<string, boolean>} */ const sfx   = {};
 		/** @type {Record<string, boolean>} */ const rules = {};
-		/** @type {Record<number, boolean>} */ const stars = {};
+		/** @type {Record<number, boolean>} */ const confidenceStars = {};
 
 		for (const table of TABLES) {
 			const isStems = table.id === 'stems' || table.id === 'stems-candidates';
@@ -191,11 +192,11 @@
 				if (filterSfxChip) r = r.filter(e => matchesChip(e, filterSfxChip, !isStems));
 				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
 				for (const s of [1, 2, 3, 4, 5])
-					if (r.some(e => (e.confidenceStars ?? 0) === s)) stars[s] = true;
+					if (r.some(e => (e.confidenceStars ?? 0) === s)) confidenceStars[s] = true;
 			}
 		}
 
-		return { prefixes: pfx, suffixes: sfx, rules, stars };
+		return { prefixes: pfx, suffixes: sfx, rules, confidenceStars };
 	});
 
 	/** @param {string} chipEva */
@@ -289,7 +290,7 @@
 				<ChipsSection label={C.filter.starsMin}>
 					{#each [1, 2, 3, 4, 5] as s (s)}
 						<Chip mono active={filterStarsSet.has(s)}
-							disabled={!available.stars[s] && !filterStarsSet.has(s)}
+							disabled={!available.confidenceStars[s] && !filterStarsSet.has(s)}
 							onclick={() => toggleStars(s)}>{'★'.repeat(s)}</Chip>
 					{/each}
 				</ChipsSection>
@@ -353,8 +354,8 @@
 											mono
 										>{entry.corpusType}</Chip>{/if}
 										<div class="card-head-meta">
-											{#if entry.candidate}<Chip>{C.candidateBadge}</Chip>{/if}
-											<span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{getLexiconConfidence(entry.confidenceStars)}</span>
+											{#if entry.candidate && entry.confidenceStars === 3}<Chip>{C.candidateBadge}</Chip>{/if}
+											<span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{toStars(entry.confidenceStars)}</span>
 										</div>
 									</div>
 
@@ -909,10 +910,6 @@
       display: block !important;
       border-top: none;
       padding-top: .15rem;
-    }
-
-    .rule-link {
-      border: 1px solid var(--border);
     }
   }
 </style>

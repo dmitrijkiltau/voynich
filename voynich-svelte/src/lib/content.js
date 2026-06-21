@@ -52,7 +52,7 @@ export const CONTENT = {
     },
     confidence: {
       title: 'Konfidenzskala',
-      stars: 'Sterne',
+      confidenceStars: 'Sterne',
       label: 'Bedeutung',
       criteria: 'Kriterien',
     },

@@ -1,6 +1,7 @@
 <script>
 	import { STAR_TYPES, FOLIOS } from '$lib/margin-stars-data.js';
 	import Box from '$lib/components/Box.svelte';
+	import { toStars } from '$lib';
 	import { CONTENT } from '$lib/content.js';
 
 	const C = CONTENT.marginStars;
@@ -32,7 +33,7 @@
 							<td><strong>{s.type}</strong></td>
 							<td class="note-cell">{s.morph}</td>
 							<td class="note-cell">{s.fn}</td>
-							<td><span class="conf">{s.stars}</span></td>
+							<td><span class="conf">{toStars(s.confidenceStars)}</span></td>
 						</tr>
 					{/each}
 				</tbody>

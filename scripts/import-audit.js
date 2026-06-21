@@ -1108,9 +1108,10 @@ const GRAMMAR_ARRAY_MAP = {
   GRAMMAR_PREFIX: 'GRAMMAR_PREFIXES',
 };
 
-const GRAMMAR_FIELD_ORDER = ['eva', 'heb', 'fn', 'ex_eva', 'ex_heb', 'stars'];
+const GRAMMAR_FIELD_ORDER = ['eva', 'heb', 'fn', 'ex_eva', 'ex_heb', 'confidenceStars'];
 
 function fmtGrammarVal(v) {
+  if (typeof v === 'number') return String(v);
   return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
@@ -1227,9 +1228,8 @@ function parseGrammarBlock(block) {
           fieldDefs.forEach(({ name }, i) => {
             const v = (vals[i] ?? '').trim();
             if (!v || v === '.') return;
-            if (name === 'stars') {
-              const n = parseInt(v, 10);
-              entry[name] = isNaN(n) ? v : '★'.repeat(n);
+            if (name === 'confidenceStars') {
+              entry[name] = parseInt(v, 10) || 0;
             } else {
               entry[name] = v;
             }

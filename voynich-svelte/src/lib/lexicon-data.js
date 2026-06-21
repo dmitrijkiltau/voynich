@@ -25,7 +25,7 @@ export const STEM_WORDS = [
   { eva: "choly",   heb: "כְּלִי",       de: "Gefäß / Werkzeug",                                     layer: "Mischna-Hebräisch",                     register: "pharmakologisch", note: "eigenständiger Stamm, lautlich ähnlich chol/kol, aber semantisch unabhängig", rulesApplied: [] },
   { eva: "chom",    heb: "חֹם",        de: "Wärme / Hitze",                                        layer: "Mischna-Hebräisch",                     relatedTo: { type: "Schwesterform", eva: "cham" },  rulesApplied: ["R40"] },
   { eva: "chor",    heb: "חֹר",        de: "Pupille / Höhle / Loch",                               layer: "Mischna-Hebräisch",                     rulesApplied: ["R15", "R40"] },
-  { eva: "chory",   heb: "חֹרִי / כּוֹרִי", de: "der/die/des Pupille (flektiert)",                     layer: "Mischna-Hebräisch",                     relatedTo: { type: ". (Stammform", eva: "chor" },   rulesApplied: ["R42"] },
+  { eva: "chory",   heb: "חֹרִי / כּוֹרִי", de: "der/die/des Pupille (flektiert)",                     layer: "Mischna-Hebräisch",                     relatedTo: { type: "Stammform", eva: "chor" },   rulesApplied: ["R42"] },
   { eva: "chotol",  heb: "חֹתוּל",      de: "Wickelverband / Umschlag",                             layer: "Mischna-Hebräisch",                     textFunc: "Kolophon",                               rulesApplied: ["R42"] },
   { eva: "chy",     heb: "חַי",        de: "lebendig / am Leben",                                  layer: "Hebräisch",                             relatedTo: { type: "Vokalvariante", eva: "chey" },  rulesApplied: ["R40"] },
   { eva: "ckhy",    heb: "כְּהִי",       de: "Blässe / Trübheit",                                    layer: "Mischna-Hebräisch",                     rulesApplied: [] },
@@ -645,11 +645,6 @@ export const LEXICON_ALIASES = /** @type {Record<string,string>} */ ({
 	chorain: "choraiin",
 	choaiin:  "kaiin",
 });
-
-/** @param {number | undefined} confidenceStars */
-export function getLexiconConfidence(confidenceStars) {
-  return '★'.repeat(Number(confidenceStars ?? 0));
-}
 
 /** @param {any} entry */
 export function getLexiconRules(entry) {

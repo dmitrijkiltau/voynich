@@ -1,6 +1,6 @@
 <script>
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/grammar-data.js';
-	import { isConf5 } from '$lib';
+	import { isConf5, toStars } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import MorphologyBuilder from '$lib/components/MorphologyBuilder.svelte';
@@ -44,7 +44,7 @@
 							<td><span class="heb-sm">{row.heb}</span></td>
 							<td>{row.fn}</td>
 							<td><Eva>{row.ex_eva}</Eva> = <span class="heb-sm">{row.ex_heb}</span></td>
-							<td><span class={isConf5(row.stars) ? 'conf5' : 'conf'}>{row.stars}</span></td>
+							<td><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'}>{toStars(row.confidenceStars)}</span></td>
 						</tr>
 					{/each}
 				</tbody>
@@ -77,7 +77,7 @@
 							<td><Eva>{row.eva}</Eva></td>
 							<td><span class="heb-sm">{row.heb}</span></td>
 							<td>{row.fn}</td>
-							<td><span class={isConf5(row.stars) ? 'conf5' : 'conf'}>{row.stars}</span></td>
+							<td><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'}>{toStars(row.confidenceStars)}</span></td>
 						</tr>
 					{/each}
 				</tbody>
@@ -105,7 +105,7 @@
 							<td><span class="heb-sm">{row.heb}</span></td>
 							<td class="meaning">{row.de}</td>
 							<td>{row.folio}</td>
-							<td><span class={isConf5(row.stars) ? 'conf5' : 'conf'}>{row.stars}</span></td>
+							<td><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'}>{toStars(row.confidenceStars)}</span></td>
 						</tr>
 					{/each}
 				</tbody>

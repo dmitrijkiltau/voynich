@@ -1,5 +1,5 @@
 <script>
-	import { STATS, isConf5, COMPARISON, FOLIOS, CONCLUSION } from '$lib';
+	import { STATS, isConf5, toStars, COMPARISON, FOLIOS, CONCLUSION } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import { CONTENT } from '$lib/content.js';
@@ -53,7 +53,7 @@
 							</td>
 							<td>{f.plant}</td>
 							<td class="note-cell">{f.signal}</td>
-							<td><span class={isConf5(f.stars) ? 'conf5' : 'conf'}>{f.stars}</span></td>
+							<td><span class={isConf5(f.confidenceStars) ? 'conf5' : 'conf'}>{toStars(f.confidenceStars)}</span></td>
 						</tr>
 					{/each}
 				</tbody>

@@ -3,6 +3,7 @@
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
+	import { isConf5, toStars } from '$lib';
 	import { CONTENT } from '$lib/content.js';
 
 	let { onInsert } = $props();
@@ -34,7 +35,7 @@
 			<div class="ref-footer">
 				<p class="ref-note">
 					{ref.note}
-					{#if ref.stars}<span class={ref.stars === '★★★★★' ? 'conf5' : 'conf'}>{ref.stars}</span>{/if}
+					{#if ref.confidenceStars}<span class={isConf5(ref.confidenceStars) ? 'conf5' : 'conf'}>{toStars(ref.confidenceStars)}</span>{/if}
 				</p>
 				<button class="ref-insert-btn" onclick={() => onInsert(ref.insert)}>{C.insertButton}</button>
 			</div>

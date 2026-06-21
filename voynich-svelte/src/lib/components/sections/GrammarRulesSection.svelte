@@ -1,6 +1,6 @@
 <script>
 	import { STATS, RULES, RULES_CHANGELOG } from '$lib';
-	import { getLexiconConfidence } from '$lib/lexicon-data.js';
+	import { toStars } from '$lib/star-utils.js';
 	import { folioSlug } from '$lib/eva-utils.js';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
@@ -116,7 +116,7 @@
 			{@const hidden = Math.max(0, citations.length - CITATION_LIMIT)}
 			<div class="rule-card" id="rule-{r.id}">
 				<div class="rule-conf">
-					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{getLexiconConfidence(r.confidenceStars)}</span>
+					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{toStars(r.confidenceStars)}</span>
 				</div>
 				<div class="rule-header">
 					<Chip variant="red">{r.id}</Chip>

@@ -1,4 +1,4 @@
-import { getLexiconConfidence } from './lexicon-data.js';
+import { toStars } from './star-utils.js';
 
 // ── Markov transition matrix for Hebrew-phonetic EVA structures ───────────────
 
@@ -202,7 +202,7 @@ export function analyzeWord(word, lexicon) {
 	if (lexEntry) {
 		return { word, inLexicon: true, lexEntry, prefixes: [], root: word,
 			rootCons: null, r40: 'lexikon', r41: { valid: true }, d1: false, d2: false,
-			maxStars: getLexiconConfidence(lexEntry.confidenceStars) };
+			maxStars: toStars(lexEntry.confidenceStars) };
 	}
 
 	const { prefixes, root } = stripPrefixes(word);

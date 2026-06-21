@@ -1,11 +1,12 @@
 <script>
-	import { STATS, PREFIXES, LEXICON, FOLIO_PAGES } from '$lib';
+	import { STATS, PREFIXES, LEXICON, FOLIO_PAGES, isConf5 } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
-	import { LEXICON_ALIASES, getLexiconConfidence, getLexiconKind } from '$lib/lexicon-data';
+	import { LEXICON_ALIASES, getLexiconKind } from '$lib/lexicon-data';
 	import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 	import { slide } from 'svelte/transition';
 	import { CONTENT } from '$lib/content.js';
+	import { toStars } from '$lib/star-utils.js';
 
 	let { input = $bindable('') } = $props();
 
@@ -55,12 +56,9 @@
 		if (direct) return {
 			...direct,
 			eva: wl,
-			stars: getLexiconConfidence(direct.confidenceStars),
-			confidenceStars: direct.confidenceStars,
 			kind: getLexiconKind(direct),
 			matchType: 'found',
 		};
-
 		for (const pre of PREFIXES) {
 			if (wl.startsWith(pre.eva) && wl.length > pre.eva.length) {
 				const rest = wl.slice(pre.eva.length);
@@ -69,8 +67,6 @@
 					eva: w,
 					heb: pre.heb + base.heb,
 					de: pre.de + ' + ' + base.de,
-					stars: getLexiconConfidence(base.confidenceStars),
-					confidenceStars: base.confidenceStars,
 					kind: getLexiconKind(base),
 					matchType: 'prefix',
 				};
@@ -394,7 +390,7 @@
 															<td class="g-eva" class:g-eva--uncertain={r.uncertain}>{r.word}</td>
 															<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
 															<td class="g-de">{r.lookup ? r.lookup.de : C.unknown}</td>
-															<td class="g-st" class:g5={r.lookup && r.lookup.confidenceStars === 5}>{r.lookup ? r.lookup.stars : '—'}</td>
+															<td class="g-st" class:g5={r.lookup && isConf5(r.lookup.confidenceStars)}>{r.lookup ? toStars(r.lookup.confidenceStars) : '—'}</td>
 															<td class="lbl-2xs g-kind">
 																{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
 																{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
