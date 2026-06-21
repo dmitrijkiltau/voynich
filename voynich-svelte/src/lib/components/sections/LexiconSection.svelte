@@ -360,14 +360,15 @@
 									</div>
 
                   <div class="card-eva-morph-heb-de">
-                    <span
-                      class="lex-eva eva-insert"
-                      role="button"
-                      tabindex="0"
+                    <a
+                      class="lex-eva eva-link"
+                      href={'/lexikon/' + encodeURIComponent(entry.eva)}
+                    >{entry.eva}</a>
+                    <button
+                      class="eva-insert-btn"
                       title={C.insertTitle(entry.eva)}
                       onclick={() => onInsert(entry.eva)}
-                      onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && onInsert(entry.eva)}
-                    >{entry.eva}</span>
+                    >+</button>
 
                     <!-- ── Morph decomposition (derived only) ────── -->
                     {#if morphParts.length}
@@ -724,14 +725,34 @@
     font-size: var(--text-xl);
     font-weight: bold;
     color: var(--red);
-    cursor: pointer;
     white-space: nowrap;
     line-height: 1.15;
     flex-shrink: 0;
+    text-decoration: none;
 
     &:hover, &:focus-visible {
       text-decoration: underline dotted var(--red);
       outline: none;
+    }
+  }
+
+  .eva-insert-btn {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-f);
+    background: none;
+    border: 1px solid var(--parch-dk);
+    border-radius: var(--radius-sm);
+    padding: 0 .3rem;
+    cursor: pointer;
+    line-height: 1.4;
+    flex-shrink: 0;
+    transition: all var(--t-fast);
+
+    &:hover {
+      color: var(--red);
+      border-color: var(--red);
+      background: color-mix(in srgb, var(--red) 8%, transparent);
     }
   }
 

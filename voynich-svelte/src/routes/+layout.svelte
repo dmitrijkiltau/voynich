@@ -1,8 +1,33 @@
 <script>
 	import '../app.css';
 	import { STATS } from '$lib';
+	import CommandPalette from '$lib/components/CommandPalette.svelte';
 
 	let { children } = $props();
+
+	let scrollProgress = $state(0);
+	let paletteOpen = $state(false);
+
+	$effect(() => {
+		function updateProgress() {
+			const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+			scrollProgress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+		}
+		window.addEventListener('scroll', updateProgress, { passive: true });
+		updateProgress();
+		return () => window.removeEventListener('scroll', updateProgress);
+	});
+
+	$effect(() => {
+		function onKeydown(/** @type {KeyboardEvent} */ e) {
+			if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+				e.preventDefault();
+				paletteOpen = !paletteOpen;
+			}
+		}
+		window.addEventListener('keydown', onKeydown);
+		return () => window.removeEventListener('keydown', onKeydown);
+	});
 </script>
 
 <svelte:head>
@@ -14,4 +39,38 @@
 	<link rel="icon" href="/favicon.svg" />
 </svelte:head>
 
+<div class="reading-progress" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin="0" aria-valuemax="100" aria-label="Lesefortschritt">
+	<div class="reading-progress-fill" style="width: {scrollProgress}%"></div>
+</div>
+
+<CommandPalette bind:open={paletteOpen} />
+
 {@render children()}
+
+<style>
+	.reading-progress {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		z-index: var(--z-progress);
+		background: rgba(0, 0, 0, .06);
+		pointer-events: none;
+
+		& .reading-progress-fill {
+			height: 100%;
+			background: linear-gradient(
+				90deg,
+				var(--red) 0%,
+				color-mix(in srgb, var(--red) 65%, var(--gold)) 100%
+			);
+			transition: width 60ms linear;
+			box-shadow: 0 0 10px color-mix(in srgb, var(--red) 60%, transparent);
+		}
+	}
+
+	@media print {
+		.reading-progress { display: none !important; }
+	}
+</style>

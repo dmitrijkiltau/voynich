@@ -4,22 +4,13 @@
 	/** @type {{ html: string, headings: Array<{depth: number, text: string, id: string}>, title: string, subtitle?: string, mdUrl: string }} */
 	let { html, headings, title, subtitle = '', mdUrl } = $props();
 
-	let scrollProgress = $state(0);
 	let activeId       = $state('');
 	let menuOpen       = $state(false);
 
 	// Only H2 headings in the nav; H1 is the page title, H3+ are too granular
 	const navItems = $derived(headings.filter(h => h.depth === 2));
 
-	$effect(() => {
-		function update() {
-			const dh = document.documentElement.scrollHeight - window.innerHeight;
-			scrollProgress = dh > 0 ? (window.scrollY / dh) * 100 : 0;
-		}
-		window.addEventListener('scroll', update, { passive: true });
-		update();
-		return () => window.removeEventListener('scroll', update);
-	});
+	// scrollProgress handled by +layout.svelte
 
 	$effect(() => {
 		// Set initial active from hash or first H2
@@ -91,12 +82,6 @@
 	<title>{title}</title>
 </svelte:head>
 
-<div class="reading-progress" role="progressbar"
-	aria-valuenow={Math.round(scrollProgress)} aria-valuemin="0" aria-valuemax="100"
-	aria-label="Lesefortschritt">
-	<div class="reading-progress-fill" style="width: {scrollProgress}%"></div>
-</div>
-
 <header class="mobile-header">
 	<span class="mobile-title">{title}</span>
 	<button class="menu-toggle" onclick={() => menuOpen = !menuOpen} aria-label="Navigation öffnen/schließen">
@@ -146,24 +131,6 @@
 </div>
 
 <style>
-	/* ── Reading progress ───────────────────────────────── */
-
-	.reading-progress {
-		position: fixed;
-		top: 0;
-		left: 0;
-		right: 0;
-		height: 3px;
-		z-index: var(--z-progress);
-		background: var(--parch-d);
-	}
-
-	.reading-progress-fill {
-		height: 100%;
-		background: var(--red);
-		transition: width var(--t-fast) linear;
-	}
-
 	/* ── App shell ──────────────────────────────────────── */
 
 	.app-shell {

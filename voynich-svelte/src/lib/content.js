@@ -2,20 +2,20 @@
 // Functions accept runtime values where interpolation is needed.
 
 const _NAV = [
-  { id: 'abstract',        label: 'I. Zusammenfassung' },
-  { id: 'methodology',     label: 'II. Methodik' },
-  { id: 'translator-tool', label: 'III. Übersetzer' },
-  { id: 'mapping',         label: 'IV. Zeichenmapping' },
-  { id: 'lexicon',         label: 'V. Lexikon' },
-  { id: 'grammar',         label: 'VI. Grammatik' },
-  { id: 'grammar-rules',   label: 'VII. Grammatikregeln' },
-  { id: 'backwards-test',  label: 'VIII. Rückwärtstest' },
-  { id: 'references',      label: 'IX. Referenzen' },
-  { id: 'word-classes',    label: 'X. Wortklassen' },
-  { id: 'language-a',      label: 'XI. Sprache A' },
-  { id: 'margin-stars',    label: 'XII. Randsterne' },
-  { id: 'gibberish',       label: 'XIII. Gibberish-Test' },
-  { id: 'open-problems',   label: 'XIV. Offene Probleme' },
+  { id: 'abstract',        label: 'I. Zusammenfassung', route: '/' },
+  { id: 'methodology',     label: 'II. Methodik',       route: '/' },
+  { id: 'translator-tool', label: 'III. Übersetzer',    route: '/' },
+  { id: 'mapping',         label: 'IV. Zeichenmapping', route: '/' },
+  { id: 'lexicon',         label: 'V. Lexikon',         route: '/lexikon/' },
+  { id: 'grammar',         label: 'VI. Grammatik',      route: '/grammatik/' },
+  { id: 'grammar-rules',   label: 'VII. Grammatikregeln', route: '/grammatik#grammar-rules' },
+  { id: 'backwards-test',  label: 'VIII. Rückwärtstest', route: '/' },
+  { id: 'references',      label: 'IX. Referenzen',     route: '/' },
+  { id: 'word-classes',    label: 'X. Wortklassen',     route: '/' },
+  { id: 'language-a',      label: 'XI. Sprache A',      route: '/' },
+  { id: 'margin-stars',    label: 'XII. Randsterne',    route: '/' },
+  { id: 'gibberish',       label: 'XIII. Gibberish-Test', route: '/' },
+  { id: 'open-problems',   label: 'XIV. Offene Probleme', route: '/' },
 ];
 
 /** @param {string} id */

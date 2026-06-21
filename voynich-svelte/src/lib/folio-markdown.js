@@ -36,6 +36,13 @@ export function slugToFolioId(slug) {
 	return m ? `f${parseInt(m[1])}${m[2]}` : slug;
 }
 
+/** @param {string} slug e.g. "f1v" → "f001v" */
+export function expandFolioSlug(slug) {
+	const m = slug.match(/^f0*(\d+)(.*)$/);
+	if (!m) return slug;
+	return `f${m[1].padStart(3, '0')}${m[2]}`;
+}
+
 /** @param {string} folioId @param {string} quire */
 function trUrl(folioId, quire) {
 	const m = folioId.match(/^f(\d+)(.*)$/);

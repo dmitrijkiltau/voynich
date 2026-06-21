@@ -1,20 +1,21 @@
-import { getFolioData, generateFolioMarkdown, slugToFolioId } from '$lib/folio-markdown.js';
+import { getFolioData, generateFolioMarkdown, slugToFolioId, expandFolioSlug } from '$lib/folio-markdown.js';
 import { error } from '@sveltejs/kit';
 
 /** @type {import('./$types').RequestHandler} */
 export function GET({ params }) {
 	const { slug } = params;
-	const data = getFolioData(slug);
+	const canonicalSlug = expandFolioSlug(slug);
+	const data = getFolioData(canonicalSlug);
 
-	if (!data) error(404, `Folio ${slug} nicht gefunden`);
+	if (!data) error(404, `Folio ${canonicalSlug} nicht gefunden`);
 
-	const folioId = slugToFolioId(slug);
+	const folioId = slugToFolioId(canonicalSlug);
 	const md = generateFolioMarkdown(folioId, data);
 
 	return new Response(md, {
 		headers: {
 			'Content-Type': 'text/plain; charset=utf-8',
-			'Content-Disposition': `inline; filename="${slug}.md"`,
+			'Content-Disposition': `inline; filename="${canonicalSlug}.md"`,
 			'Access-Control-Allow-Origin': '*',
 		},
 	});

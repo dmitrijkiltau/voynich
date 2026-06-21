@@ -6,7 +6,7 @@
 	import { deriveParagraphInfo, parseEvaLineTokens, folioSlug } from '$lib/eva-utils.js';
   import Chip from './Chip.svelte';
   import ChipsSection from './ChipsSection.svelte';
-  import { pushState } from '$app/navigation';
+  import { goto } from '$app/navigation';
 
 	let open = $state(false);
 
@@ -211,7 +211,7 @@
 		lacuna:    'nicht erhalten',
 	});
 
-	// Parse the URL and update the state
+	// Parse the URL hash to open a folio detail panel
 	async function syncStateFromHash() {
 		const hash = window.location.hash;
 
@@ -233,7 +233,6 @@
 		activeChip = null;
 	}
 
-  // Manage the browser event listener
   $effect(() => {
     syncStateFromHash();
     window.addEventListener('hashchange', syncStateFromHash);
@@ -338,13 +337,13 @@
                   class:fpc-chip--filtered={filterStatus !== null && p.st !== filterStatus}
                   title="{p.id} · {p.st === 'lacuna' ? 'nicht erhalten — Folio fehlt im Manuskript' : ST_LABEL[p.st]}"
                   tabindex={p.st === 'lacuna' ? -1 : 0}
-                  href={p.st !== 'lacuna' ? '#register-' + folioSlug(p.id) : ''}
+                  href={p.st !== 'lacuna' ? '/folios/' + folioSlug(p.id) : ''}
 									onclick={(e) => {
 										if (p.st === 'lacuna') e.preventDefault();
 										if (activeChip?.pageId === p.id) {
 											e.preventDefault();
 											activeChip = null;
-										  pushState('', {})
+										  goto('/folios/' + folioSlug(p.id), { replaceState: true });
 										}
 									}}
                 >{p.label}</a>
@@ -376,6 +375,7 @@
                   {#if tr}
                     <a class="fp-detail-btn fp-detail-btn--tr" href={tr} target="_blank" rel="noopener noreferrer">Transkription (Voynich.nu) ↗</a>
                   {/if}
+                  <a class="fp-detail-btn fp-detail-btn--md" href="/folios/{slug}" rel="noopener noreferrer">Seite öffnen ↗</a>
                   <a class="fp-detail-btn fp-detail-btn--md" href="/folio/{slug}" target="_blank" rel="noopener noreferrer">Markdown ↗</a>
                   <button class="fp-detail-close" onclick={() => { activeChip = null; }} aria-label="Schließen">×</button>
                 </div>
