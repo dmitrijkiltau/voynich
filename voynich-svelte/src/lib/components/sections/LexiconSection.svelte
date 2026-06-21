@@ -892,15 +892,22 @@
       display: none;
     }
 
+    .lex-layout,
+    .lex-content {
+      display: block;
+    }
+
     .lex-list {
       width: 100%;
       max-height: none !important;
       overflow: visible !important;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: .4rem;
+      align-items: stretch;
 
       & .lex-entry {
         break-inside: avoid;
+        background: none;
         box-shadow: none;
         border: 1px solid var(--border);
       }
