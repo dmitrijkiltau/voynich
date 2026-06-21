@@ -21,7 +21,7 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "illustrationType": "Eine zentrierte Pflanze, am rechten und unteren Rand anliegend, ganzseitig. Zwei Textblöcke ausschließlich in der oberen Seitenhälfte, linksbündig um die Pflanzenkontour herum.",
+    "illustrationType": "Eine zentrierte Pflanze, am rechten und unteren Rand anliegend, ganzseitig. Zwei Textblöcke ausschließlich in der oberen Foliohälfte, linksbündig um die Pflanzenkontour herum.",
     "hasPlantMarker": true,
     "rules": {
       "R14": ""
@@ -33,7 +33,7 @@
       "flosFructus": "Am Apex des Stängels sitzen zwei Blütenköpfe unterschiedlicher Größe, die jeweils aus einer blauen, kuppelförmigen Blütenkappe und einem länglichen, dicht gepunktet-stacheligen Receptaculum bestehen — eine für Dipsacus fullonum charakteristische Kombination aus kleinen blauen Einzelblüten auf einem stacheligen, eiförmigen Blütenkopf. Der obere Textblock (P.1–P.6) liegt im FLOS-Korrelationsbereich, was als Textsignal gewertet wird.",
       "coloring": "Blau und Grün (nach Reeds); Orange-Beige am Rhizom (Quire-A-Typ C)."
     },
-    "layoutStructure": "Die Seite umfasst zwei visuelle Textblöcke (nach Stolfi 6,0 bzw. 7,5 Zeilen), die zusammen 14 EVA-Paragraphen (P.1–P.14) ergeben. Block 1 (P.1–P.6, ca. 6 Zeilen) liegt in der oberen Hälfte und entspricht der FLOS-Zone. Block 2 (P.7–P.14, ca. 7,5 Zeilen) folgt unmittelbar darunter und entspricht der CAULIS/FOLIUM-Zone. Der {plant}-Marker erscheint in P.1–P.13 jeweils einmal (13-mal); P.6 endet mit ={plant} (Abschlusskolophon mit Pflanzenmarker), während P.14 mit einem reinen Abschluss = ohne Pflanzenmarker endet, was als Dokument-Ende-Signal gewertet wird."
+    "layoutStructure": "Das Folio umfasst zwei visuelle Textblöcke (nach Stolfi 6,0 bzw. 7,5 Zeilen), die zusammen 14 EVA-Paragraphen (P.1–P.14) ergeben. Block 1 (P.1–P.6, ca. 6 Zeilen) liegt in der oberen Hälfte und entspricht der FLOS-Zone. Block 2 (P.7–P.14, ca. 7,5 Zeilen) folgt unmittelbar darunter und entspricht der CAULIS/FOLIUM-Zone. Der {plant}-Marker erscheint in P.1–P.13 jeweils einmal (13-mal); P.6 endet mit ={plant} (Abschlusskolophon mit Pflanzenmarker), während P.14 mit einem reinen Abschluss = ohne Pflanzenmarker endet, was als Dokument-Ende-Signal gewertet wird."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f003v_tr.txt",

@@ -256,33 +256,17 @@ export const CONTENT = {
     columns: { cls: 'Klasse', words: 'Wörter (EVA)', fn: 'Funktion im Text' },
   },
 
-  // ── XI. Sprache A ──────────────────────────────────────────────────────────
-  languageA: {
-    title: (/** @type {string} */ foliosA) => `Sprache A — Quires A–D (${foliosA})`,
-    comparisonTitle: 'Sprache A vs. B — Hauptunterschiede',
-    corpusTitle: 'Quires A–D — Textkorpus (alle analysierten Folios)',
-    columns: {
-      feature:    'Merkmal',
-      langBHeader:'Sprache B (f57r, f103r)',
-      langAHeader:(/** @type {string} */ foliosA) => `Sprache A (${foliosA})`,
-      folio:      'Folio',
-      plant:      'Pflanze',
-      signal:     'Textsignal',
-      confidence: 'Konf.',
-    },
-  },
-
-  // ── XII. Randsterne ────────────────────────────────────────────────────────
+  // ── XI. Randsterne ────────────────────────────────────────────────────────
   marginStars: {
     title: 'Das Randstern-System',
-    intro: 'Auf Quire-T-Seiten (f103r/v, f114v, f115r/v, f116r) markieren handgezeichnete Sternzeichen am linken Rand einzelne Paragraphen. Das System ist unabhängig vom Zeichenmapping analysierbar.',
+    intro: 'Auf Quire-T-Folios (f103r/v, f114v, f115r/v, f116r) markieren handgezeichnete Sternzeichen am linken Rand einzelne Paragraphen. Das System ist unabhängig vom Zeichenmapping analysierbar.',
     orRuleTitle: 'Kernbefund: or-Regel (★★★★)',
     orRuleTextHtml: 'Paragraphen mit positivem Prognose-Vokabular (<span class="eva">or</span>, <span class="eva">lor·aiin</span>, <span class="eva">olor</span>) tragen auf f103r/v <strong>niemals</strong> einen Randstern. Alle fünf or-Paragraphen auf f103v sind sternlos (5/5). Statistisch nicht zufällig (p &lt; 0,01).',
     starTypesTitle: 'Sterntypen und Funktionen',
     schemaTitle: 'Dreischritt-Schema (f103r)',
     schemaDescHtml: 'Die Sternsequenz folgt einem quasi-periodischen Trio <strong>Rot → Leer → Punkt</strong> (viermal vollständig), das einem klassischen medizinischen Dreischritt entspricht:',
     inclusioTitle: 'Strukturelle Inclusio: P.1 ↔ P.52 (f103r)',
-    inclusioParagraphHtml: 'P.1 öffnet mit <span class="eva">pchedal · dal · yshdal</span> (dreifach „der Schwache“). P.52 — markiert mit dem einzigen Sonderstern der Seite — beginnt ebenfalls mit <span class="eva">pchedal</span>. Diese bewusste literarische Rahmung ist ein Kompositionsmerkmal mittelalterlicher Medizintraktate.',
+    inclusioParagraphHtml: 'P.1 öffnet mit <span class="eva">pchedal · dal · yshdal</span> (dreifach „der Schwache“). P.52 — markiert mit dem einzigen Sonderstern des Folios — beginnt ebenfalls mit <span class="eva">pchedal</span>. Diese bewusste literarische Rahmung ist ein Kompositionsmerkmal mittelalterlicher Medizintraktate.',
     folioCompTitle: 'Folio-übergreifender Vergleich',
     schema: {
       red:   { icon: '★', label: '<strong>Rot</strong> — Falleröffnung<br>Anamnese' },
@@ -300,7 +284,7 @@ export const CONTENT = {
     },
   },
 
-  // ── XIII. Gibberish-Test ───────────────────────────────────────────────────
+  // ── XII. Gibberish-Test ───────────────────────────────────────────────────
   gibberish: {
     title: (/** @type {string} */ version) => `Gibberish-Test (v${version})`,
     intro: 'Empirisches Falsifikationswerkzeug: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik werden durch <strong>R40 v2</strong>, <strong>R41</strong> (Präfix-Hierarchie mit R45-Präzisierung: d-/REL → Konj. → Präp. → Basis) und <strong>D1/D2</strong> geführt. Abbruchschwelle: &gt; 15 % · Warnzone: 11–15 % · Zielkorridor: ≤ 10 % strukturelle Falsch-Positive (★★★).',
@@ -385,7 +369,7 @@ export const CONTENT = {
     },
   },
 
-  // ── XIV. Offene Probleme ───────────────────────────────────────────────────
+  // ── XIII. Offene Probleme ───────────────────────────────────────────────────
   openProblems: {
     title: 'Offene Probleme und ungelöste Widersprüche',
     intro: 'Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen, die das System nicht erklärt. Eingeführt in v7.5.',

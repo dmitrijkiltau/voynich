@@ -1,6 +1,8 @@
 <script>
 	import { STATS, LEXICON } from '$lib';
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
+  import PageFooter from '$lib/components/PageFooter.svelte';
+	import PageHeader from '$lib/components/PageHeader.svelte';
 	import LexiconSection from '$lib/components/sections/LexiconSection.svelte';
 
 	let activeSection = $state('lexicon');
@@ -22,21 +24,19 @@
 	/>
 
 	<main class="main-content">
-		<header class="page-header">
-			<div class="lbl-xs kicker">Voynich-Manuskript · Version {STATS.version}</div>
-			<h1>Lexikon</h1>
-			<div class="subtitle">{LEXICON.filter(e => !e.candidate).length} bestätigte Einträge · Hebräisch-Aramäisch</div>
-		</header>
+		<PageHeader
+			kicker="Voynich-Manuskript · Version {STATS.version}"
+			title="Lexikon"
+			subtitle="{LEXICON.filter(e => !e.candidate).length} bestätigte Einträge · Hebräisch-Aramäisch"
+		/>
 
 		<div class="section" id="lexicon">
 			<LexiconSection onInsert={(/** @type {string} */ eva) => { evaInput += eva + ' '; }} bind:filter={lexiconFilter} />
 		</div>
 
-		<footer class="page-footer">
-			<p>Voynich-Manuskript — Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}</p>
-			<p>Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}</p>
-			<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">Impressum & Datenschutz</a>
-		</footer>
+		<PageFooter 
+			subtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
+		/>
 	</main>
 </div>
 
@@ -62,53 +62,6 @@
 
 		@media (max-width: 1100px) { padding: 0 1.8rem 5rem; }
 		@media (max-width: 768px)  { padding: 0 1rem 4rem; }
-	}
-
-	.page-header {
-		text-align: center;
-		padding: 4rem 0 2rem;
-		margin-bottom: 2rem;
-		border-bottom: 1.5px solid var(--border);
-
-		& .kicker {
-			letter-spacing: .22em;
-			margin-bottom: .9rem;
-		}
-
-		& h1 {
-			font-family: var(--font-display);
-			font-size: var(--text-2xl);
-			font-weight: 400;
-			line-height: 1.2;
-			margin-bottom: .45rem;
-			color: var(--red);
-		}
-
-		& .subtitle {
-			font-family: var(--font-display);
-			font-style: italic;
-			font-size: var(--text-md);
-			color: var(--ink-l);
-		}
-	}
-
-	.page-footer {
-		margin-top: 4rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--parch-dk);
-		font-size: var(--text-sm);
-		color: var(--ink-f);
-		text-align: center;
-		line-height: 1.7;
-
-		& p { margin-bottom: .3rem; }
-	}
-
-	.legal-link {
-		display: inline-block;
-		font-size: var(--text-sm);
-		color: var(--color-text);
-		text-decoration: none;
 	}
 
 	@media print {

@@ -2,9 +2,7 @@
 	import { STATS, isConf5, toStars, COMPARISON, FOLIOS, CONCLUSION } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
-	import { CONTENT } from '$lib/content.js';
-
-	const C = CONTENT.languageA;
+	import { LANG_A_CONTENT as C } from './language-a.content.js';
 </script>
 
 <section class="section" id="language-a">

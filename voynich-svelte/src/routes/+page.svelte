@@ -130,7 +130,7 @@
 				</div>
 			</div>
 			<h2 class="ov-title">Folio-Explorer</h2>
-			<p class="ov-meta">Analysierte Folios · {STATS.foliosAnalyzed} von {STATS.foliosTotal} Seiten</p>
+			<p class="ov-meta">Analysierte Folios · {STATS.foliosAnalyzed} von {STATS.foliosTotal}</p>
 			<div class="ov-chips">
 				{#each FOLIO_SECTIONS as section, i ('section-' + i)}
 					<span class="chip">{section}</span>

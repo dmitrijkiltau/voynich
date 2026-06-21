@@ -1,9 +1,9 @@
 import { MAPPING, PREFIXES } from './mapping-data.js';
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './lexicon-data.js';
-import { FOLIO_PAGES, LACUNA } from './folio-data.js';
+import { FOLIO_PAGES, LACUNA } from './components/sections/folios/folio.data.js';
 import { RULES as _RAW_RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
-import { COMPARISON, CONCLUSION } from './language-a-data.js';
-import { FOLIOS } from './language-a-meta.js';
+import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.data.js';
+import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
 import { deriveBacktestStats } from './backtest-runner.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,

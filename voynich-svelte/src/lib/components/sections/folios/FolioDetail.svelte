@@ -2,8 +2,8 @@
   import { FOLIO_PAGES, LACUNA } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { deriveParagraphInfo, parseEvaLineTokens } from '$lib/eva-utils.js';
-  import Chip from './Chip.svelte';
-  import ChipsSection from './ChipsSection.svelte';
+  import Chip from '../../Chip.svelte';
+  import ChipsSection from '../../ChipsSection.svelte';
 
   let {
     folioData = null,

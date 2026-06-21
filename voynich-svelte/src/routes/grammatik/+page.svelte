@@ -1,8 +1,10 @@
 <script>
-import { STATS, RULES } from '$lib';
-import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
-import GrammarRulesSection from '$lib/components/sections/GrammarRulesSection.svelte';
-import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
+	import { STATS, RULES } from '$lib';
+	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
+	import PageFooter from '$lib/components/PageFooter.svelte';
+	import PageHeader from '$lib/components/PageHeader.svelte';
+	import GrammarRulesSection from '$lib/components/sections/GrammarRulesSection.svelte';
+	import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
 
 	const navItems = [
 		{ id: 'grammar',       label: 'Grammatik' },
@@ -32,11 +34,11 @@ import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
 	/>
 
 	<main class="main-content">
-		<header class="page-header">
-			<div class="lbl-xs kicker">Voynich-Manuskript · Version {STATS.version}</div>
-			<h1>Grammatik</h1>
-			<div class="subtitle">{RULES.length} Regeln ({RULES.filter(r => !r.candidate).length} validiert)</div>
-		</header>
+		<PageHeader
+			kicker="Voynich-Manuskript · Version {STATS.version}"
+			title="Grammatik"
+			subtitle="{RULES.length} Regeln ({RULES.filter(r => !r.candidate).length} validiert)"
+		/>
 
 		<div class="section" id="grammar">
 			<GrammarSection />
@@ -46,11 +48,9 @@ import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
 			<GrammarRulesSection />
 		</div>
 
-		<footer class="page-footer">
-			<p>Voynich-Manuskript — Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}</p>
-			<p>Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}</p>
-			<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">Impressum & Datenschutz</a>
-		</footer>
+		<PageFooter
+			subtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
+		/>
 	</main>
 </div>
 
@@ -76,34 +76,6 @@ import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
 
 		@media (max-width: 1100px) { padding: 0 1.8rem 5rem; }
 		@media (max-width: 768px)  { padding: 0 1rem 4rem; }
-	}
-
-	.page-header {
-		text-align: center;
-		padding: 4rem 0 2rem;
-		margin-bottom: 2rem;
-		border-bottom: 1.5px solid var(--border);
-
-		& .kicker {
-			letter-spacing: .22em;
-			margin-bottom: .9rem;
-		}
-
-		& h1 {
-			font-family: var(--font-display);
-			font-size: var(--text-2xl);
-			font-weight: 400;
-			line-height: 1.2;
-			margin-bottom: .45rem;
-			color: var(--red);
-		}
-
-		& .subtitle {
-			font-family: var(--font-display);
-			font-style: italic;
-			font-size: var(--text-md);
-			color: var(--ink-l);
-		}
 	}
 
 	.page-footer {

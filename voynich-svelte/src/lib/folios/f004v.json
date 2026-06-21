@@ -26,7 +26,7 @@
       "flosFructus": "Große glocken-/kelchförmige Blüte (blau, geschlossen) am Stängelende; darunter sternförmiger grüner Kelch (Calyx). Dominante Blütenfarbe des Folios.",
       "coloring": "Blau (Blüte), Grün (Blätter, Kelch, Knotenrosetten), Braun/Ocker (Wurzel, unterer Stängel)."
     },
-    "layoutStructure": "Einzelpflanze rechts (Oberhälfte, ca. 2/3 der Seitenhöhe). Absatz 1 (P.1–P.5) oben links, Blocksatz, {plant}-Marker mit Text auf beiden Seiten. Absatz 2 (P.7–P.14) Mitte links, Flattersatz (folgt Pflanzenprofil rechts), {plant}-Marker ohne Nachtext. P.6 als Übergang (Kurzzeile, endet am {plant}). Untere Seitenhälfte leer bis auf verblasste Blattformen (Dark Painter).",
+    "layoutStructure": "Einzelpflanze rechts (Oberhälfte, ca. 2/3 der Foliohöhe). Absatz 1 (P.1–P.5) oben links, Blocksatz, {plant}-Marker mit Text auf beiden Folios. Absatz 2 (P.7–P.14) Mitte links, Flattersatz (folgt Pflanzenprofil rechts), {plant}-Marker ohne Nachtext. P.6 als Übergang (Kurzzeile, endet am {plant}). Untere Foliohälfte leer bis auf verblasste Blattformen (Dark Painter).",
     "r60": {
       "applicable": false,
       "note": "nicht anwendbar (Quire A, vor R60-Formalisierung analysiert)"

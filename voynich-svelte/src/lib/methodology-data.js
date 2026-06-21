@@ -11,7 +11,7 @@ export const ANCHOR_FOLIOS = [
   {
     folio: 'f57r',
     subtitle: 'Stärkstes Einzelfolio',
-    desc: 'Quire 8, Sprache B, Hand 2. Botanisch-pharmazeutische Seite. Enthält die stärkste Einzelsequenz:',
+    desc: 'Quire 8, Sprache B, Hand 2. Botanisch-pharmazeutisches Folio. Enthält die stärkste Einzelsequenz:',
     eva: 'sar · al · daiindy',
     heb: 'שַׂר עַל דִּין דִּי',
     gloss: '„Arzt über das Urteil dessen.“',

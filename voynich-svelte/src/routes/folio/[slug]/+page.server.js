@@ -1,5 +1,5 @@
 import { FOLIO_PAGES } from '$lib/index.js';
-import { getFolioData, slugToFolioId, expandFolioSlug } from '$lib/folio-markdown.js';
+import { getFolioData, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
 import { error, redirect } from '@sveltejs/kit';
 
 /** @type {import('./$types').PageServerLoad} */

@@ -2,7 +2,7 @@ export const STAR_TYPES = [
   { type: 'Rot', morph: 'Gefüllte rote Mitte, 6–8 Zacken', fn: 'Falleröffnung / Akutphase', confidenceStars: 3 },
   { type: 'Leer', morph: 'Hohle Mitte, Umrandung', fn: 'Krisenphase / Verlauf (sheol-Vokabular häufig)', confidenceStars: 3 },
   { type: 'Punkt', morph: 'Kleiner Mittelpunkt', fn: 'Abschlussnotiz / Prognose (stärkstes sheol·chalal)', confidenceStars: 3 },
-  { type: 'Beige', morph: 'Pergamentfarbene Mitte', fn: 'Zweite Seitenhälfte (ab P.27 f103r); schwerste Fälle', confidenceStars: 2 },
+  { type: 'Beige', morph: 'Pergamentfarbene Mitte', fn: 'Zweite Foliohälfte (ab P.27 f103r); schwerste Fälle', confidenceStars: 2 },
   { type: 'Sonderstern', morph: '8 Zacken + Schleife', fn: 'Registerabschluss (f103r P.52, f114v P.1)', confidenceStars: 3 },
   { type: '6-Zacken (Quire H)', morph: '6-zackig, goldfarben, kein Kern', fn: 'Block 1: allgemeines Sternen-Register (f58r P.1–P.15)', confidenceStars: 3 },
   { type: '7-Zacken + Kern (Quire H)', morph: '7-zackig, goldfarben, kleiner Kern', fn: 'Block 2: Planetenreihe — 7 klassische Planeten (f58r P.16–P.25)', confidenceStars: 3 },

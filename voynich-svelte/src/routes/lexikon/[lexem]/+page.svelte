@@ -9,6 +9,7 @@
   import Chip from '$lib/components/Chip.svelte';
   import ChipsSection from '$lib/components/ChipsSection.svelte';
   import PageNav from '$lib/components/PageNav.svelte';
+  import PageFooter from '$lib/components/PageFooter.svelte';
 
 	let { data } = $props();
 
@@ -161,10 +162,7 @@
 
 			<PageNav prev={data.prev} next={data.next} />
 
-			<footer class="page-footer">
-				<p>Voynich-Manuskript — Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}</p>
-				<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">Impressum & Datenschutz</a>
-			</footer>
+			<PageFooter/>
 		{:else}
 			<header class="page-header">
 				<h1>Lexem nicht gefunden</h1>
@@ -318,25 +316,6 @@
 	.mono {
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
-	}
-
-	.page-footer {
-		margin-top: 4rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--parch-dk);
-		font-size: var(--text-sm);
-		color: var(--ink-f);
-		text-align: center;
-		line-height: 1.7;
-
-		& p { margin-bottom: .3rem; }
-	}
-
-	.legal-link {
-		display: inline-block;
-		font-size: var(--text-sm);
-		color: var(--color-text);
-		text-decoration: none;
 	}
 
 	@media print {

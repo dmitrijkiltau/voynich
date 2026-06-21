@@ -1,8 +1,10 @@
 <script>
-  import FolioDetail from '$lib/components/FolioDetail.svelte';
+  import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import PageNav from '$lib/components/PageNav.svelte';
   import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
   import { STATS } from '$lib';
+  import PageFooter from '$lib/components/PageFooter.svelte';
 
   let { data } = $props();
 
@@ -23,20 +25,17 @@
   />
 
   <main class="main-content">
-    <header class="page-header">
-      <div class="lbl-xs kicker">Folio-Analyse</div>
-      <h1>Folio {data.folioId}</h1>
-      <div class="subtitle">Voynich-Manuskript — Transkription, Übersetzung und ikonographische Analyse</div>
-    </header>
+    <PageHeader
+      kicker="Folio-Analyse"
+      title="Folio {data.folioId}"
+      subtitle="Voynich-Manuskript — Transkription, Übersetzung und ikonographische Analyse"
+    />
 
     <FolioDetail folioData={data.folioData} folioId={data.folioId} />
 
-      <PageNav prev={data.prev} next={data.next} />
+    <PageNav prev={data.prev} next={data.next} />
 
-    <footer class="page-footer">
-      <p>Voynich-Manuskript — Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}</p>
-      <a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">Impressum & Datenschutz</a>
-    </footer>
+    <PageFooter/>
   </main>
 </div>
 
@@ -57,53 +56,6 @@
 
     @media (max-width: 1100px) { padding: 0 1.8rem 5rem; }
     @media (max-width: 768px)  { padding: 0 1rem 4rem; }
-  }
-
-  .page-header {
-    text-align: center;
-    padding: 4rem 0 2rem;
-    margin-bottom: 2rem;
-    border-bottom: 1.5px solid var(--border);
-
-    & .kicker {
-      letter-spacing: .22em;
-      margin-bottom: .9rem;
-    }
-
-    & h1 {
-      font-family: var(--font-display);
-      font-size: var(--text-2xl);
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: .45rem;
-      color: var(--red);
-    }
-
-    & .subtitle {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: var(--text-md);
-      color: var(--ink-l);
-    }
-  }
-
-  .page-footer {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--parch-dk);
-    font-size: var(--text-sm);
-    color: var(--ink-f);
-    text-align: center;
-    line-height: 1.7;
-
-    & p { margin-bottom: .3rem; }
-  }
-
-  .legal-link {
-    display: inline-block;
-    font-size: var(--text-sm);
-    color: var(--color-text);
-    text-decoration: none;
   }
 
   @media print {

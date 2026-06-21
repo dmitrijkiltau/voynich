@@ -1,4 +1,4 @@
-import { getFolioData, generateFolioMarkdown, slugToFolioId, expandFolioSlug } from '$lib/folio-markdown.js';
+import { getFolioData, generateFolioMarkdown, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
 import { error } from '@sveltejs/kit';
 
 /** @type {import('./$types').RequestHandler} */
