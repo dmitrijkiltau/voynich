@@ -13,7 +13,12 @@
 	<div class="sprache-a">
 		<Box variant="hl" title={C.comparisonTitle}>
 			<div class="table-wrap">
-				<table class="dt">
+				<table class="dt comparison-table">
+					<colgroup>
+						<col class="col-feature">
+						<col class="col-lang">
+						<col class="col-lang">
+					</colgroup>
 					<thead>
 						<tr>
 							<th>{C.columns.feature}</th>
@@ -61,14 +66,13 @@
 		</div>
 
 		<div class="conclusion">
-			<Box variant="green" title={CONCLUSION.title}>
-				<p class="conclusion-intro">{CONCLUSION.intro}</p>
-				<ul>
-					{#each CONCLUSION.items as item (item)}
-						<li>{@html item}</li>
-					{/each}
-				</ul>
-			</Box>
+			<p class="conclusion-label">{CONCLUSION.title}</p>
+			<p class="conclusion-intro">{CONCLUSION.intro}</p>
+			<div class="conclusion-grid">
+				{#each CONCLUSION.items as item (item)}
+					<div class="conclusion-card">{@html item}</div>
+				{/each}
+			</div>
 		</div>
 	</div>
 </section>
@@ -90,25 +94,68 @@
 		overflow-x: auto;
 	}
 
+	.comparison-table {
+		& .col-feature { width: 18%; }
+		& .col-lang    { width: 41%; }
+	}
+
 	.conclusion {
-		margin-top: 1.2rem;
+		margin-top: 1.5rem;
+		padding: 1.2rem 1.4rem;
+		background: color-mix(in srgb, var(--green) 6%, var(--parch-d));
+		border: 1px solid color-mix(in srgb, var(--green) 35%, var(--border));
+		border-left: 3px solid var(--green);
+		border-radius: var(--radius-md);
+	}
 
-		& .conclusion-intro {
-			margin: 0 0 .6rem;
-			font-size: var(--text-sm);
+	.conclusion-label {
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		letter-spacing: .12em;
+		color: var(--ink-f);
+		margin: 0 0 .5rem;
+	}
+
+	.conclusion-intro {
+		font-size: var(--text-sm);
+		color: var(--ink-l);
+		line-height: 1.6;
+		margin: 0 0 1rem;
+		padding-bottom: .75rem;
+		border-bottom: 1px dotted color-mix(in srgb, var(--green) 30%, var(--border));
+	}
+
+	.conclusion-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: .6rem;
+
+		@media (max-width: 860px) { grid-template-columns: 1fr; }
+	}
+
+	.conclusion-card {
+		padding: .65rem .9rem;
+		background: color-mix(in srgb, var(--parch) 70%, transparent);
+		border: 1px solid color-mix(in srgb, var(--green) 25%, var(--border));
+		border-radius: var(--radius);
+		font-size: var(--text-sm);
+		line-height: 1.55;
+		color: var(--ink-l);
+
+		& :global(strong:first-child) {
+			display: block;
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			letter-spacing: .05em;
+			color: var(--ink);
+			margin-bottom: .3rem;
+			padding-bottom: .25rem;
+			border-bottom: 1px dotted color-mix(in srgb, var(--green) 25%, var(--border));
 		}
 
-		& ul {
-			margin: 0;
-			padding-left: 1.2rem;
-			display: flex;
-			flex-direction: column;
-			gap: .35rem;
-		}
-
-		& li {
-			font-size: var(--text-sm);
-			line-height: 1.55;
+		& :global(.eva) {
+			font-family: var(--font-mono);
+			color: var(--ink-eva);
 		}
 	}
 </style>

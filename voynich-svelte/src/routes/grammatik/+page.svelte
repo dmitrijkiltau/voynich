@@ -125,14 +125,7 @@ import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
 		text-decoration: none;
 	}
 
-	.section {
-		& + section {
-			margin-top: 6rem;
-		}
-	}
-
 	@media print {
-		.sidebar { display: none !important; }
 		.app-shell { display: block; }
 		.main-content { padding: 0; }
 	}

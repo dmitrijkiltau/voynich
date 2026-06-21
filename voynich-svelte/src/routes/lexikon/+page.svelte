@@ -112,7 +112,6 @@
 	}
 
 	@media print {
-		.sidebar { display: none !important; }
 		.app-shell { display: block; }
 		.main-content { padding: 0; }
 	}

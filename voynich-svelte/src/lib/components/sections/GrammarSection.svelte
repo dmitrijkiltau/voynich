@@ -3,7 +3,6 @@
 	import { isConf5, toStars } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
-	import MorphologyBuilder from '$lib/components/MorphologyBuilder.svelte';
 	import { CONTENT } from '$lib/content.js';
 
 	let { onLinkFilter = /** @type {((eva: string) => void) | undefined} */ (undefined) } = $props();
@@ -112,9 +111,6 @@
 			</table>
 		</div>
 	</Box>
-
-	<h3>Morphologie-Baukasten</h3>
-	<MorphologyBuilder />
 
 	<Box variant="hl" title={C.prognosisA.title}>
 		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{C.prognosisA.intro}</p>

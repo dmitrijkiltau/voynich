@@ -60,15 +60,6 @@
 			background: color-mix(in srgb, var(--gold) 8%, transparent);
 			border-color: var(--gold);
 		}
-
-		&--next {
-			margin-left: auto;
-			text-align: right;
-		}
-
-		&--prev {
-			text-align: left;
-		}
 	}
 
 	.nav-arrow {

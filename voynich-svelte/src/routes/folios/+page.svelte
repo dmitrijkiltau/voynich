@@ -3,6 +3,7 @@
 	import { FOLIO_PAGES, LACUNA } from '$lib/folio-data.js';
 	import { folioSlug } from '$lib/eva-utils.js';
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
+	import LanguageASection from '$lib/components/sections/LanguageASection.svelte';
 
 	// Eager-load all folio JSONs for status derivation.
 	const _folios = /** @type {Record<string, any>} */ (
@@ -233,6 +234,9 @@
 			<span class="frl-item"><span class="frl-swatch none"></span>Nicht erfasst</span>
 			<span class="frl-item"><span class="frl-swatch lacuna"></span>Nicht erhalten (Lacuna)</span>
 		</div>
+
+		<!-- ── Sprache A ──────────────────────────────────── -->
+		<LanguageASection />
 
 		<footer class="page-footer">
 			<p>Voynich-Manuskript — Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}</p>

@@ -301,23 +301,6 @@
 		gap: .35rem;
 	}
 
-	.chip--rule {
-		display: inline-block;
-		padding: .1rem .45rem;
-		border-radius: var(--radius-md);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		background: color-mix(in srgb, var(--blue) 8%, transparent);
-		color: var(--blue);
-		text-decoration: none;
-		border: 1px solid color-mix(in srgb, var(--blue) 15%, transparent);
-		transition: all var(--t-fast);
-
-		&:hover {
-			background: color-mix(in srgb, var(--blue) 15%, transparent);
-		}
-	}
-
 	.note-text {
 		font-size: var(--text-sm);
 		line-height: 1.7;

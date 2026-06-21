@@ -1,25 +1,17 @@
 <script>
 	import { pushState, replaceState } from '$app/navigation';
-	import { STATS } from '$lib';
+	import { STATS, FOLIO_SECTIONS } from '$lib';
 	import { CONTENT } from '$lib/content.js';
 	import TranslatorSection from '$lib/components/sections/TranslatorSection.svelte';
-	import MappingSection from '$lib/components/sections/MappingSection.svelte';
 	import ReferencesSection from '$lib/components/sections/ReferencesSection.svelte';
 	import SummarySection from '$lib/components/sections/SummarySection.svelte';
-	import MethodologySection from '$lib/components/sections/MethodologySection.svelte';
-	import BacktestSection from '$lib/components/sections/BacktestSection.svelte';
-	import WordClassesSection from '$lib/components/sections/WordClassesSection.svelte';
-	import LanguageASection from '$lib/components/sections/LanguageASection.svelte';
-	import MarginStarsSection from '$lib/components/sections/MarginStarsSection.svelte';
 	import GibberishSection from '$lib/components/sections/GibberishSection.svelte';
-	import OpenProblemsSection from '$lib/components/sections/OpenProblemsSection.svelte';
 	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
+  import MorphologyBuilder from '$lib/components/MorphologyBuilder.svelte';
 
 	let evaInput          = $state('');
 	let activeSection     = $state('abstract');
 	let translatorVisible = $state(false);
-
-	const folioCoverage = Math.round((STATS.foliosAnalyzed / STATS.foliosTotal) * 100);
 
 	function openPalette() {
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
@@ -106,11 +98,6 @@
 		evaInput = cur + (cur && !cur.endsWith(' ') ? ' ' : '') + text + ' ';
 	}
 
-	/** @param {string} char */
-	function insertEvaChar(char) {
-		evaInput += char;
-	}
-
 	const NAV_ITEMS = CONTENT.nav;
 </script>
 
@@ -134,79 +121,40 @@
 		</button>
 	</section>
 
-	<!-- ── KPI Dashboard ─────────────────────────────────── -->
-	<section class="kpi-section">
-		<div class="kpi-card kpi-card--ring">
-			<div class="kpi-ring" style="--pct: {folioCoverage}">
-				<div class="kpi-ring-inner">
-					<span class="kpi-value">{folioCoverage}%</span>
+	<!-- ── Overview ─────────────────────────────────────── -->
+	<section class="overview">
+		<div class="ov-card">
+			<div class="ov-kpi">
+				<div class="kpi-ring" style="--pct: {STATS.folioCoverage}">
+					<div class="kpi-ring-inner"><span class="ov-num">{STATS.folioCoverage}%</span></div>
 				</div>
 			</div>
-			<span class="kpi-label">Analysierte Folios</span>
-			<span class="kpi-sub">{STATS.foliosAnalyzed} von {STATS.foliosTotal} Seiten</span>
-		</div>
-		<div class="kpi-card">
-			<span class="kpi-value">{STATS.lexicon}</span>
-			<span class="kpi-label">Identifizierte Lexeme</span>
-			<span class="kpi-sub">★★★ oder höher bestätigt</span>
-		</div>
-		<div class="kpi-card">
-			<span class="kpi-value">{STATS.rules}</span>
-			<span class="kpi-label">Grammatik- & Validierungsregeln</span>
-			<span class="kpi-sub">{STATS.validatedRules} unabhängig validiert</span>
-		</div>
-	</section>
-
-	<!-- ── Gateways ──────────────────────────────────────── -->
-	<section class="gateways">
-		<div class="gateway-card">
-			<h2 class="gateway-title">Folio-Explorer</h2>
-			<div class="gateway-chips">
-				<span class="chip">Kräuter A</span>
-				<span class="chip">Kräuter B</span>
-				<span class="chip">Astronomisch</span>
-				<span class="chip">Zodiak</span>
-				<span class="chip">Biologisch</span>
-				<span class="chip">Pharmazeutisch</span>
-				<span class="chip">Rezepte</span>
+			<h2 class="ov-title">Folio-Explorer</h2>
+			<p class="ov-meta">Analysierte Folios · {STATS.foliosAnalyzed} von {STATS.foliosTotal} Seiten</p>
+			<div class="ov-chips">
+				{#each FOLIO_SECTIONS as section, i ('section-' + i)}
+					<span class="chip">{section}</span>
+				{/each}
 			</div>
-			<a href="/folios" class="gateway-cta">Alle Folios durchsuchen →</a>
+			<a href="/folios" class="ov-cta">Alle Folios durchsuchen →</a>
 		</div>
-		<div class="gateway-card">
-			<h2 class="gateway-title">Wurzel-Lexikon</h2>
-			<p class="gateway-desc">Wurzeln, Verbformen und Partikeln mit hebräisch-aramäischer Etymologie und Konfidenzbewertung.</p>
-			<a href="/lexikon" class="gateway-cta">Zum Lexikon →</a>
-		</div>
-		<div class="gateway-card">
-			<h2 class="gateway-title">Regelwerk & Grammatik</h2>
-			<p class="gateway-desc">Formale Restriktionen und statistische Validierung gegen Pseudo-Übersetzungen.</p>
-			<a href="/grammatik" class="gateway-cta">Regeln & Validierung prüfen →</a>
-		</div>
-	</section>
-
-	<!-- ── Methodische Einführung ─────────────────────────── -->
-	<section class="intro-section">
-		<h2 class="intro-h2">Wie funktioniert die Entschlüsselung?</h2>
-		<div class="intro-grid">
-			<div class="intro-text">
-				<p>Das EVA-Transkriptionssystem (Extensible Voynich Alphabet) bildet die Grundlage: Jedes EVA-Zeichen wird deterministisch einem hebräischen oder aramäischen Konsonanten zugeordnet, entsprechend dem konsonantischen Schema des Mischna-Hebräischen. Semantische Validierung und Rückwärtstests sichern die Konsistenz — die vollständige Darstellung findet sich in Abschnitt <a href="#methodology">II (Methodik)</a> und <a href="#mapping">IV (Zeichenmapping)</a>.</p>
+		<div class="ov-card">
+			<div class="ov-kpi">
+				<span class="ov-num">{STATS.lexicon}</span>
 			</div>
-			<div class="intro-table-wrap">
-				<table class="mapping-preview">
-					<caption class="mapping-caption">Ausgewählte Zeichenzuordnungen EVA → Hebräisch</caption>
-					<thead><tr><th>EVA</th><th>Hebräisch</th><th>Name</th></tr></thead>
-					<tbody>
-						<tr><td class="mono">a</td><td class="heb">אַ</td><td>Alef / Patach</td></tr>
-						<tr><td class="mono">o</td><td class="heb">ע/ֹ</td><td>Ayin / Ḥolam</td></tr>
-						<tr><td class="mono">ch</td><td class="heb">כ/ח</td><td>Kaf / Ḥet</td></tr>
-						<tr><td class="mono">sh</td><td class="heb">שׁ</td><td>Šin</td></tr>
-						<tr><td class="mono">k</td><td class="heb">כ</td><td>Kaf (weich)</td></tr>
-						<tr><td class="mono">t</td><td class="heb">ת/ט</td><td>Tav / Ṭet</td></tr>
-						<tr><td class="mono">y</td><td class="heb">יְ/וֹ</td><td>Yod-Vav</td></tr>
-						<tr><td class="mono">d</td><td class="heb">ד</td><td>Dalet</td></tr>
-					</tbody>
-				</table>
+			<h2 class="ov-title">Wurzel-Lexikon</h2>
+			<p class="ov-meta">Identifizierte Lexeme · ★★★ oder höher bestätigt</p>
+			<p class="ov-desc">Wurzeln, Verbformen und Partikeln mit hebräisch-aramäischer Etymologie und Konfidenzbewertung.</p>
+			<a href="/lexikon" class="ov-cta">Zum Lexikon →</a>
+		</div>
+		<div class="ov-card">
+			<div class="ov-kpi">
+				<span class="ov-num">{STATS.rules}</span>
 			</div>
+			<h2 class="ov-title">Regelwerk & Grammatik</h2>
+			<p class="ov-meta">Grammatik- & Validierungsregeln · {STATS.validatedRules} unabhängig validiert</p>
+			<p class="ov-desc">Formale Restriktionen und statistische Validierung gegen Pseudo-Übersetzungen.</p>
+			<a href="/grammatik" class="ov-cta">Regeln & Validierung prüfen →</a>
 		</div>
 	</section>
 
@@ -220,38 +168,22 @@
 		</ol>
 	</nav>
 
-	<!-- I. ZUSAMMENFASSUNG -->
+	<!-- ZUSAMMENFASSUNG -->
 	<SummarySection />
 
-	<!-- II. METHODOLOGIE -->
-	<MethodologySection />
-
-	<!-- III. ÜBERSETZER-TOOL -->
+	<!-- ÜBERSETZER-TOOL -->
 	<TranslatorSection bind:input={evaInput} />
 
-	<!-- IV. ZEICHENMAPPING -->
-	<MappingSection onInsert={insertEvaChar} />
+	<section>
+		<h3>Morphologie-Baukasten</h3>
+		<MorphologyBuilder />
+	</section>
 
-	<!-- V. RÜCKWÄRTSTEST -->
-	<BacktestSection />
-
-	<!-- VI. REFERENZEN -->
+	<!-- REFERENZEN -->
 	<ReferencesSection onInsert={insertEva} />
 
-	<!-- VII. WORTKLASSEN -->
-	<WordClassesSection />
-
-	<!-- VIII. SPRACHE A -->
-	<LanguageASection />
-
-	<!-- IX. RANDSTERNE -->
-	<MarginStarsSection />
-
-	<!-- X. GIBBERISH-TEST -->
+	<!-- GIBBERISH-TEST -->
 	<GibberishSection />
-
-	<!-- XI. OFFENE PROBLEME -->
-	<OpenProblemsSection />
 
 	<footer class="page-footer">
 		<p>Voynich-Manuskript — Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}</p>
@@ -366,75 +298,9 @@
 		}
 	}
 
-	/* ── KPI Dashboard ───────────────────────────────────── */
+	/* ── Overview ───────────────────────────────────────── */
 
-	.kpi-section {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 1rem;
-		padding: 2.5rem 0;
-		border-bottom: 1px solid var(--parch-dk);
-
-		@media (max-width: 640px) { grid-template-columns: 1fr; }
-	}
-
-	.kpi-card {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: .3rem;
-		padding: 1.4rem 1rem;
-		background: var(--parch-d);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
-		text-align: center;
-
-		& .kpi-value {
-			font-family: var(--font-display);
-			font-size: var(--text-2xl);
-			color: var(--red);
-			line-height: 1;
-		}
-
-		& .kpi-label {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .1em;
-			color: var(--ink-l);
-		}
-
-		& .kpi-sub {
-			font-size: var(--text-2xs);
-			color: var(--ink-f);
-			letter-spacing: .05em;
-		}
-	}
-
-	.kpi-ring {
-		--pct: 0;
-		width: 80px;
-		height: 80px;
-		border-radius: 50%;
-		background: conic-gradient(var(--red) calc(var(--pct) * 1%), var(--parch-dk) 0);
-		display: grid;
-		place-items: center;
-		margin-bottom: .3rem;
-	}
-
-	.kpi-ring-inner {
-		width: 62px;
-		height: 62px;
-		border-radius: 50%;
-		background: var(--parch);
-		display: grid;
-		place-items: center;
-
-		& .kpi-value { font-size: var(--text-md); }
-	}
-
-	/* ── Gateways ────────────────────────────────────────── */
-
-	.gateways {
+	.overview {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 1.2rem;
@@ -444,10 +310,10 @@
 		@media (max-width: 768px) { grid-template-columns: 1fr; }
 	}
 
-	.gateway-card {
+	.ov-card {
 		display: flex;
 		flex-direction: column;
-		gap: .8rem;
+		gap: .7rem;
 		padding: 1.5rem 1.2rem;
 		background: var(--parch-d);
 		border: 1px solid var(--border);
@@ -455,7 +321,42 @@
 		border-top: 3px solid var(--red);
 	}
 
-	.gateway-title {
+	.ov-kpi {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding-bottom: .2rem;
+	}
+
+	.ov-num {
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		color: var(--red);
+		line-height: 1;
+	}
+
+	.kpi-ring {
+		--pct: 0;
+		width: 74px;
+		height: 74px;
+		border-radius: 50%;
+		background: conic-gradient(var(--red) calc(var(--pct) * 1%), var(--parch-dk) 0);
+		display: grid;
+		place-items: center;
+	}
+
+	.kpi-ring-inner {
+		width: 58px;
+		height: 58px;
+		border-radius: 50%;
+		background: var(--parch);
+		display: grid;
+		place-items: center;
+
+		& .ov-num { font-size: var(--text-md); }
+	}
+
+	.ov-title {
 		font-family: var(--font-display);
 		font-size: var(--text-xl);
 		font-weight: 400;
@@ -463,7 +364,15 @@
 		margin: 0;
 	}
 
-	.gateway-desc {
+	.ov-meta {
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-2xs);
+		letter-spacing: .08em;
+		color: var(--ink-f);
+		margin: 0;
+	}
+
+	.ov-desc {
 		font-family: var(--font-serif);
 		font-size: var(--text-sm);
 		color: var(--ink-l);
@@ -472,7 +381,7 @@
 		margin: 0;
 	}
 
-	.gateway-chips {
+	.ov-chips {
 		display: flex;
 		flex-wrap: wrap;
 		gap: .35rem;
@@ -490,7 +399,7 @@
 		background: rgba(255, 255, 255, .4);
 	}
 
-	.gateway-cta {
+	.ov-cta {
 		display: inline-block;
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
@@ -503,91 +412,6 @@
 		transition: color var(--t-norm);
 
 		&:hover { color: var(--red-dk); }
-	}
-
-	/* ── Methodische Einführung ──────────────────────────── */
-
-	.intro-section {
-		padding: 3rem 0 2.5rem;
-		border-bottom: 1.5px solid var(--border);
-	}
-
-	.intro-h2 {
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
-		font-weight: 400;
-		color: var(--ink);
-		margin: 0 0 1.8rem;
-	}
-
-	.intro-grid {
-		display: grid;
-		grid-template-columns: 1fr 320px;
-		gap: 2.5rem;
-		align-items: start;
-
-		@media (max-width: 900px) { grid-template-columns: 1fr; }
-	}
-
-	.intro-text {
-		& p {
-			font-family: var(--font-serif);
-			font-size: var(--text-base);
-			color: var(--ink-l);
-			line-height: 1.7;
-			margin: 0;
-
-			& a {
-				color: var(--red);
-				text-decoration: none;
-
-				&:hover { text-decoration: underline; }
-			}
-		}
-	}
-
-	.intro-table-wrap {
-		position: sticky;
-		top: calc(var(--nav-h, 52px) + 1rem);
-	}
-
-	.mapping-preview {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: var(--text-sm);
-
-		& .mapping-caption {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-2xs);
-			letter-spacing: .12em;
-			color: var(--ink-f);
-			text-align: left;
-			padding-bottom: .6rem;
-			caption-side: top;
-		}
-
-		& th {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .08em;
-			color: var(--ink-f);
-			font-weight: 400;
-			text-align: left;
-			padding: .3rem .6rem;
-			border-bottom: 1.5px solid var(--border);
-		}
-
-		& td {
-			padding: .35rem .6rem;
-			border-bottom: 1px solid var(--parch-dk);
-			color: var(--ink-l);
-			font-family: var(--font-serif);
-
-			&.mono { font-family: var(--font-mono); color: var(--ink-eva); }
-			&.heb  { font-family: var(--font-hebrew); direction: rtl; }
-		}
-
-		& tr:last-child td { border-bottom: none; }
 	}
 
 	/* ── TOC (print-only) ────────────────────────────────── */

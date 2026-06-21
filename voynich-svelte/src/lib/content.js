@@ -2,20 +2,20 @@
 // Functions accept runtime values where interpolation is needed.
 
 const _NAV = [
-  { id: 'abstract',        label: 'I. Zusammenfassung', route: '/' },
-  { id: 'methodology',     label: 'II. Methodik',       route: '/' },
-  { id: 'translator-tool', label: 'III. Übersetzer',    route: '/' },
-  { id: 'mapping',         label: 'IV. Zeichenmapping', route: '/' },
-  { id: 'lexicon',         label: 'V. Lexikon',         route: '/lexikon/' },
-  { id: 'grammar',         label: 'VI. Grammatik',      route: '/grammatik/' },
-  { id: 'grammar-rules',   label: 'VII. Grammatikregeln', route: '/grammatik#grammar-rules' },
-  { id: 'backwards-test',  label: 'VIII. Rückwärtstest', route: '/' },
-  { id: 'references',      label: 'IX. Referenzen',     route: '/' },
-  { id: 'word-classes',    label: 'X. Wortklassen',     route: '/' },
-  { id: 'language-a',      label: 'XI. Sprache A',      route: '/' },
-  { id: 'margin-stars',    label: 'XII. Randsterne',    route: '/' },
-  { id: 'gibberish',       label: 'XIII. Gibberish-Test', route: '/' },
-  { id: 'open-problems',   label: 'XIV. Offene Probleme', route: '/' },
+  { id: 'abstract',        label: 'Zusammenfassung',  route: '/' },
+  { id: 'methodology',     label: 'Methodik',         route: '/methodik' },
+  { id: 'translator-tool', label: 'Übersetzer',       route: '/' },
+  { id: 'mapping',         label: 'Zeichenmapping',   route: '/methodik' },
+  { id: 'lexicon',         label: 'Lexikon',          route: '/lexikon/' },
+  { id: 'grammar',         label: 'Grammatik',        route: '/grammatik/' },
+  { id: 'grammar-rules',   label: 'Grammatikregeln',  route: '/grammatik#grammar-rules' },
+  { id: 'backwards-test',  label: 'Rückwärtstest',   route: '/methodik' },
+  { id: 'references',      label: 'Referenzen',       route: '/' },
+  { id: 'word-classes',    label: 'Wortklassen',      route: '/' },
+  { id: 'language-a',      label: 'Sprache A',        route: '/folios' },
+  { id: 'margin-stars',    label: 'Randsterne',       route: '/' },
+  { id: 'gibberish',       label: 'Gibberish-Test',   route: '/' },
+  { id: 'open-problems',   label: 'Offene Probleme',  route: '/' },
 ];
 
 /** @param {string} id */
@@ -63,7 +63,7 @@ export const CONTENT = {
 
   // ── III. Übersetzer ────────────────────────────────────────────────────────
   translator: {
-    title: 'III. Übersetzungstool',
+    title: 'Übersetzungstool',
     intro: 'EVA-Text in das Eingabefeld eingeben (Wörter durch Leerzeichen oder · getrennt; neue Zeile = neuer Paragraph). Das Tool durchsucht das bestätigte <a href="#lexicon">Lexikon</a>, erkennt Präfixe und zeigt Hebräisch, Wort-für-Wort-Analyse und deutsche Bedeutung an. Unbekannte Wörter werden als solche markiert.',
     methodNote: {
       title: 'Hinweis zur Methodik',
@@ -102,8 +102,8 @@ export const CONTENT = {
 
   // ── IV. Zeichenmapping ─────────────────────────────────────────────────────
   mapping: {
-    title: 'IV. Zeichenmapping EVA → Hebräisch',
-    intro: 'Das folgende Mapping bildet EVA-Buchstaben auf hebräische Konsonanten ab. Klick auf eine Zelle fügt das Zeichen in die Eingabe ein.',
+    title: 'Zeichenmapping EVA → Hebräisch',
+    intro: 'Jedes EVA-Zeichen wird deterministisch einem hebräischen oder aramäischen Konsonanten zugeordnet, entsprechend dem konsonantischen Schriftsystem des Mischna-Hebräischen. Vokalmarker (Niqqud) sind als separate Gruppe erfasst; Digraphen und Ligaturen folgen eigenen Kombinationsregeln. Das Mapping ist die Grundlage aller Übersetzungen.',
     specialRule: {
       title: 'Sonderregel: o als Ayin vs. Ḥolam',
       text: 'Das EVA-Zeichen <span class="eva">o</span> hat zwei Funktionen: (1) als konsonantisches <span class="heb-sm">ע</span> (Ayin) am Wortanfang, und (2) als Vokalmarker Ḥolam <span class="heb-sm">ֹ</span> im Wortinneren. Das Präfix <span class="eva">o-</span> am Wortanfang entspricht fast immer <span class="heb-sm">עַ</span>.',
@@ -112,7 +112,7 @@ export const CONTENT = {
 
   // ── V. Lexikon ─────────────────────────────────────────────────────────────
   lexicon: {
-    title: (/** @type {string} */ lexicon) => `V. Bestätigtes Lexikon (${lexicon} Einträge)`,
+    title: (/** @type {string} */ lexicon) => `Bestätigtes Lexikon (${lexicon} Einträge)`,
     intro: 'Alle Einträge mit ★★★ oder höher, getrennt nach Stammwörtern und abgeleiteten Formen. Klick auf das EVA-Wort fügt es in die Eingabe ein.',
     tables: {
       stems:             'A. Stammwörter',
@@ -155,7 +155,7 @@ export const CONTENT = {
 
   // ── VI. Grammatik ──────────────────────────────────────────────────────────
   grammar: {
-    title: 'VI. Grammatik — Präfixe, Suffixe & Schemata',
+    title: 'Grammatik — Präfixe, Suffixe & Schemata',
     intro: 'Die wichtigsten morphologischen Regeln für das Lesen von EVA-Sequenzen.',
     prefixSystem: {
       title: 'Präfix-System',
@@ -225,7 +225,7 @@ export const CONTENT = {
 
   // ── VIII. Rückwärtstest ────────────────────────────────────────────────────
   backtest: {
-    title: 'VIII. Rückwärtstest-Statistik',
+    title: 'Rückwärtstest-Statistik',
     introHtml: (/** @type {string} */ count) => `${count} hebräische/aramäische Wörter wurden nach dem EVA-Mapping kodiert und im Korpus (Sprache B) gesucht. Ab v7.5 werden zwei Klassen unterschieden: <strong>Typ I</strong> (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren vor jeder Folioanalyse) und <strong>Typ II</strong> (interne Kohärenz — post-hoc-Entdeckungen, belegen Systemkonsistenz, keine externe Vorhersagekraft).`,
     typeI: {
       title: 'Typ I — Genuine Vorhersagen',
@@ -242,14 +242,14 @@ export const CONTENT = {
 
   // ── IX. Referenzen ─────────────────────────────────────────────────────────
   references: {
-    title: 'IX. Verankerte Referenz-Sequenzen',
+    title: 'Verankerte Referenz-Sequenzen',
     intro: 'Die am besten verifizierten Sequenzen des Korpus — als Orientierungshilfe beim Übersetzen.',
     insertButton: 'In Übersetzer laden',
   },
 
   // ── X. Wortklassen ─────────────────────────────────────────────────────────
   wordClasses: {
-    title: 'X. Wortklassen-System',
+    title: 'Wortklassen-System',
     intro: 'Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.',
     exclTitle: 'Statistische Exklusionsmuster',
     exclIntroHtml: 'Drei nachgewiesene Exklusionen (alle p &lt; 0,01):',
@@ -258,7 +258,7 @@ export const CONTENT = {
 
   // ── XI. Sprache A ──────────────────────────────────────────────────────────
   languageA: {
-    title: (/** @type {string} */ foliosA) => `XI. Sprache A — Quires A–D (${foliosA})`,
+    title: (/** @type {string} */ foliosA) => `Sprache A — Quires A–D (${foliosA})`,
     comparisonTitle: 'Sprache A vs. B — Hauptunterschiede',
     corpusTitle: 'Quires A–D — Textkorpus (alle analysierten Folios)',
     columns: {
@@ -274,7 +274,7 @@ export const CONTENT = {
 
   // ── XII. Randsterne ────────────────────────────────────────────────────────
   marginStars: {
-    title: 'XII. Das Randstern-System',
+    title: 'Das Randstern-System',
     intro: 'Auf Quire-T-Seiten (f103r/v, f114v, f115r/v, f116r) markieren handgezeichnete Sternzeichen am linken Rand einzelne Paragraphen. Das System ist unabhängig vom Zeichenmapping analysierbar.',
     orRuleTitle: 'Kernbefund: or-Regel (★★★★)',
     orRuleTextHtml: 'Paragraphen mit positivem Prognose-Vokabular (<span class="eva">or</span>, <span class="eva">lor·aiin</span>, <span class="eva">olor</span>) tragen auf f103r/v <strong>niemals</strong> einen Randstern. Alle fünf or-Paragraphen auf f103v sind sternlos (5/5). Statistisch nicht zufällig (p &lt; 0,01).',
@@ -302,7 +302,7 @@ export const CONTENT = {
 
   // ── XIII. Gibberish-Test ───────────────────────────────────────────────────
   gibberish: {
-    title: (/** @type {string} */ version) => `XIII. Gibberish-Test (v${version})`,
+    title: (/** @type {string} */ version) => `Gibberish-Test (v${version})`,
     intro: 'Empirisches Falsifikationswerkzeug: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik werden durch <strong>R40 v2</strong>, <strong>R41</strong> (Präfix-Hierarchie mit R45-Präzisierung: d-/REL → Konj. → Präp. → Basis) und <strong>D1/D2</strong> geführt. Abbruchschwelle: &gt; 15 % · Warnzone: 11–15 % · Zielkorridor: ≤ 10 % strukturelle Falsch-Positive (★★★).',
     updateNoteHtml: (/** @type {string} */ rate) => `<em>v8.8.9-Update:</em> R41-Klassifikation korrigiert — d-Relativpräfix (R45) wird als REL-Klasse (äußerste Schale) behandelt, nicht als PREP; Konjunktionsklasse um v- erweitert. Testwert: ${rate}.`,
     technicalIntroHtml: 'Jedes generierte EVA-Pseudowort durchläuft <strong>R40 v2</strong> (Kurzwurzel-Deckel: Basiswurzel ≤ 3 Konsonanten → max. ★★), <strong>R41</strong> (Präfix-Hierarchie: d-/REL → o-/qo-/v-/Konj. → l-/p-/Präp. → Basis) mit <strong>R45</strong> (d-Relativpräfix als äußerste Schale) und <strong>D1/D2</strong> (Phonotaktik-Flags). Ein Pseudowort gilt als Falsch-Positiv, wenn es trotz Pseudocharakters ★★★ erreicht oder zufällig einem Lexikoneintrag entspricht. Der Generator verwendet gewichtete EVA-Bigramm-Statistik.',
@@ -387,7 +387,7 @@ export const CONTENT = {
 
   // ── XIV. Offene Probleme ───────────────────────────────────────────────────
   openProblems: {
-    title: 'XIV. Offene Probleme und ungelöste Widersprüche',
+    title: 'Offene Probleme und ungelöste Widersprüche',
     intro: 'Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen, die das System nicht erklärt. Eingeführt in v7.5.',
     auditNote: {
       title: 'Methodischer Vorbehalt',

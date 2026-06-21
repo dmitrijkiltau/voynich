@@ -96,8 +96,12 @@ const _abFolios = FOLIO_IDS.filter(id => FOLIO_LANG[id] === null);
 
 const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
   deriveBacktestStats(TESTED, BACKTEST_STATS);
-const _compact = (/** @type {string} */ n) => n.replace(/ /g, '');
-const _pct     = (/** @type {number} */ p) => `${Math.round(p)}%`;
+const _compact     = (/** @type {string} */ n) => n.replace(/ /g, '');
+const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
+const _foliosTotal = FOLIO_PAGES.reduce((/** @type {number} */ s, /** @type {{pages: string[]}} */ q) => s + q.pages.length, 0) - LACUNA.size;
+
+export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
+
 export const STATS = {
   version: '9.4.3',
   // Separate each change on a new line and keep only the new changes since the last release.
@@ -118,5 +122,6 @@ export const STATS = {
   foliosAB: buildFolioRangeStr(_abFolios),
   foliosAll: buildFolioRangeStr(FOLIO_IDS),
   foliosAnalyzed: FOLIO_IDS.length,
-  foliosTotal: FOLIO_PAGES.reduce((/** @type {number} */ s, /** @type {{pages: string[]}} */ q) => s + q.pages.length, 0) - LACUNA.size,
+  foliosTotal: _foliosTotal,
+  folioCoverage: Math.round((FOLIO_IDS.length / _foliosTotal) * 100),
 };

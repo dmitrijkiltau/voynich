@@ -4,7 +4,7 @@
   import MappingGrid from '$lib/components/MappingGrid.svelte';
   import { CONTENT } from '$lib/content.js';
 
-  let { onInsert } = $props();
+  let { onInsert = undefined } = $props();
 
   const C = CONTENT.mapping;
 </script>

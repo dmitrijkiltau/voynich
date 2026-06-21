@@ -19,7 +19,7 @@
 			<a href="/folios" class="nav-link" onclick={() => (menuOpen = false)}>Folios</a>
 			<a href="/lexikon" class="nav-link" onclick={() => (menuOpen = false)}>Lexikon</a>
 			<a href="/grammatik" class="nav-link" onclick={() => (menuOpen = false)}>Grammatik</a>
-			<a href="/voynich-mapping" class="nav-link" onclick={() => (menuOpen = false)}>Methodik</a>
+			<a href="/methodik" class="nav-link" onclick={() => (menuOpen = false)}>Methodik</a>
 		</nav>
 
 		<div class="header-actions">
