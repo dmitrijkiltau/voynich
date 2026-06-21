@@ -74,7 +74,7 @@
 									<span class="ac-row">
 										{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
 											<a
-												href={'#register-' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+												href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
 												class="ac-badge"
 												class:ac-pass={r.pass === true}
 												class:ac-fail={r.pass === false}
@@ -117,7 +117,7 @@
 									<span class="ac-row">
 										{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
 											<a
-												href={'#register-' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+												href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
 												class="ac-badge"
 												class:ac-pass={r.pass === true}
 												class:ac-fail={r.pass === false}

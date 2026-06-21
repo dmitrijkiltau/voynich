@@ -33,9 +33,10 @@
   --font-mono:      'Courier Prime', Courier, monospace;
 
   /* layout */
-  --sidebar-w:   240px;
-  --nav-h:       52px;
-  --content-max: 860px;
+  --sidebar-w:      240px;
+  --nav-h:          52px;
+  --content-max:    860px;
+  --context-panel-w: 380px;
 
   /* z-index scale */
   --z-base:     1;

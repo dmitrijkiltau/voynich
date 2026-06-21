@@ -47,7 +47,7 @@
 
     <FolioDetail folioData={data.folioData} folioId={data.folioId} />
 
-    <PageNav prev={data.prev} next={data.next} />
+      <PageNav prev={data.prev} next={data.next} />
 
     <footer class="page-footer">
       <p>Voynich-Manuskript — Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}</p>

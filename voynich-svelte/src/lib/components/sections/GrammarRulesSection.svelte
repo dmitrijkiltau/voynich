@@ -5,6 +5,7 @@
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
+	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { CONTENT } from '$lib/content.js';
 
 	const C = CONTENT.grammarRules;
@@ -119,7 +120,7 @@
 					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{toStars(r.confidenceStars)}</span>
 				</div>
 				<div class="rule-header">
-					<Chip variant="red">{r.id}</Chip>
+					<button class="rule-id-btn" onclick={() => contextPanel.openRule(r)}>{r.id}</button>
 					{#if r.corpus}<Chip corpus={r.corpus}>{r.corpus}</Chip>{/if}
 					<span class="rule-focus">{@html r.focus}</span>
 				</div>
@@ -138,7 +139,7 @@
 					 	</span>
 						<div class="section-content folios">
 							{#each r.folioIds.slice(0, FOLIO_DISPLAY_LIMIT) as fid (fid)}
-								<Chip href="#register-{folioSlug(fid)}" mono>{fid}</Chip>
+								<Chip href="/folio/{folioSlug(fid)}" mono>{fid}</Chip>
 							{/each}
 							{#if r.folioCount > FOLIO_DISPLAY_LIMIT}
 								<span class="folio-overflow">+{r.folioCount - FOLIO_DISPLAY_LIMIT} weitere</span>
@@ -240,6 +241,26 @@
 
 		@media screen {
 			background: var(--parch);
+		}
+	}
+
+	.rule-id-btn {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		letter-spacing: .06em;
+		padding: .3rem .45rem 0.2rem;
+		background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
+		border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+		border-radius: var(--radius-md);
+		color: var(--red);
+		cursor: pointer;
+		transition: all var(--t-fast);
+		line-height: 1;
+
+		&:hover {
+			background: color-mix(in srgb, var(--red) 22%, var(--parch-d));
+			border-color: var(--red);
 		}
 	}
 

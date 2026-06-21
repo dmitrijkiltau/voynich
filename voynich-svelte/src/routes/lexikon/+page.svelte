@@ -61,6 +61,11 @@ import { goto } from '$app/navigation';
 		display: grid;
 		grid-template-columns: var(--sidebar-w) 1fr;
 		min-height: 100dvh;
+		transition: margin-right var(--t-slower) ease;
+
+		@media (min-width: 1024px) {
+			margin-right: var(--context-panel-padding, 0px);
+		}
 
 		@media (max-width: 768px) {
 			grid-template-columns: 1fr;

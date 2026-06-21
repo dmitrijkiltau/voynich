@@ -2,6 +2,8 @@
 	import '../app.css';
 	import { STATS } from '$lib';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
+	import ContextPanel from '$lib/components/ContextPanel.svelte';
+	import { contextPanel } from '$lib/context-panel.svelte.js';
 
 	let { children } = $props();
 
@@ -28,6 +30,18 @@
 		window.addEventListener('keydown', onKeydown);
 		return () => window.removeEventListener('keydown', onKeydown);
 	});
+
+	// Sync panel open state to a CSS custom property on <html>
+	$effect(() => {
+		const root = document.documentElement;
+		if (contextPanel.open) {
+			root.style.setProperty('--context-panel-width', 'var(--context-panel-w)');
+			root.style.setProperty('--context-panel-padding', 'var(--context-panel-w)');
+		} else {
+			root.style.setProperty('--context-panel-width', '0px');
+			root.style.setProperty('--context-panel-padding', '0px');
+		}
+	});
 </script>
 
 <svelte:head>
@@ -44,6 +58,8 @@
 </div>
 
 <CommandPalette bind:open={paletteOpen} />
+
+<ContextPanel />
 
 {@render children()}
 

@@ -8,6 +8,7 @@
 	import Eva from '$lib/components/Eva.svelte';
 	import { toStars } from '$lib/star-utils.js';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
+	import { contextPanel } from '$lib/context-panel.svelte.js';
 
 	let { onInsert, filter = $bindable('') } = $props();
 
@@ -360,10 +361,10 @@
 									</div>
 
                   <div class="card-eva-morph-heb-de">
-                    <a
-                      class="lex-eva eva-link"
-                      href={'/lexikon/' + encodeURIComponent(entry.eva)}
-                    >{entry.eva}</a>
+                    <button
+                      class="lex-eva eva-btn"
+                      onclick={() => contextPanel.openLexicon(entry)}
+                    >{entry.eva}</button>
                     <button
                       class="eva-insert-btn"
                       title={C.insertTitle(entry.eva)}
@@ -729,10 +730,16 @@
     line-height: 1.15;
     flex-shrink: 0;
     text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity var(--t-fast);
 
     &:hover, &:focus-visible {
       text-decoration: underline dotted var(--red);
       outline: none;
+      opacity: .8;
     }
   }
 

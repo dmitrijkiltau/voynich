@@ -52,7 +52,7 @@
 
 	const groups = $derived([
 		{ label: 'Folia', results: folioResults,
-			/** @param {string} r */ route: (r) => '/folios/' + r },
+			/** @param {string} r */ route: (r) => '/folio/' + r },
 		{ label: 'Lexikon', results: lexResults,
 			/** @param {{ eva: string }} r */ route: (r) => '/lexikon/' + r.eva },
 		{ label: 'Grammatik', results: ruleResults,

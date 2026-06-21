@@ -1,11 +1,6 @@
 <script>
 	import { FOLIO_PAGES, LACUNA } from '$lib';
-	import { tick } from 'svelte';
-	import { slide } from 'svelte/transition';
-	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-	import { deriveParagraphInfo, parseEvaLineTokens, folioSlug } from '$lib/eva-utils.js';
-  import Chip from './Chip.svelte';
-  import ChipsSection from './ChipsSection.svelte';
+	import { folioSlug } from '$lib/eva-utils.js';
   import { goto } from '$app/navigation';
 
 	let open = $state(false);
@@ -38,17 +33,6 @@
 		if (data.iconographic) return 'confirmed';
 		return 'partial';
 	}
-
-	const REGISTER_LABEL = /** @type {Record<string,string>} */ ({
-		herbal:           'Herbal',
-		'herbal-schematic': 'Herbal (schematisch)',
-		astronomical:     'Astronomisch',
-		zodiac:           'Zodiak',
-		balneological:    'Balneologisch',
-		pharmaceutical:   'Pharmazeutisch',
-		declarative:      'Deklarativ',
-		cosmological:     'Kosmologisch',
-	});
 
 	const SECTION_ABBR = /** @type {Record<string,string>} */ ({
 		q01:'Kräuter A',  q02:'Kräuter A',  q03:'Kräuter A',  q04:'Kräuter A',
@@ -124,14 +108,6 @@
 
 	// ── Accordion detail ─────────────────────────────────────────────────────
 
-	const MORPH_LABELS = /** @type {Record<string,string>} */ ({
-		radix:       'RADIX',
-		caulis:      'CAULIS',
-		folia:       'FOLIA',
-		flosFructus: 'FLOS/FRUCTUS',
-		coloring:    'Färbung',
-	});
-
 	/**
 	 * @typedef {Object} ActiveChip
 	 * @property {string} pageId
@@ -141,68 +117,6 @@
 	/** @type {ActiveChip | null} */
 	let activeChip = $state(null);
 
-	// folioDetail is derived synchronously from the eager-loaded JSON map.
-	const folioDetail = $derived(activeChip ? getFolioData(/** @type {ActiveChip} */(activeChip).pageId) : null);
-
-	/** @param {string} pageId @param {string} quire @returns {string | null} */
-	function trUrl(pageId, quire) {
-		const m = pageId.match(/^f(\d+)(.*)$/);
-		if (!m) return null;
-		return `https://voynich.nu/${quire}/f${m[1].padStart(3, '0')}${m[2]}_tr.txt`;
-	}
-
-	/** @param {Record<string, Record<string, string>>} lines */
-	function deriveTranscribersInfo(lines) {
-		const paragraphs = Object.keys(lines);
-		const total = paragraphs.length;
-		/** @type {Record<string, string[]>} */
-		const siglenParas = {};
-		for (const [para, variants] of Object.entries(lines)) {
-			for (const s of Object.keys(variants)) { (siglenParas[s] ??= []).push(para); }
-		}
-		/** @type {Record<string, Set<string>>} */
-		const divTokens = {};
-		for (const [para, variants] of Object.entries(lines)) {
-			if (Object.keys(variants).length < 2) continue;
-			const info = deriveParagraphInfo(para, variants);
-			const majorityWords = new Set(info.tokens.map(t => t.word));
-			for (const [s, line] of Object.entries(variants)) {
-				for (const tok of parseEvaLineTokens(line)) {
-					if (!majorityWords.has(tok.word)) {
-						(divTokens[s] ??= new SvelteSet()).add(tok.word);
-					}
-				}
-			}
-		}
-		/** @type {Map<string, { siglen: string[], paras: string[] }>} */
-		const groups = new SvelteMap();
-		for (const [s, paras] of Object.entries(siglenParas)) {
-			const key = paras.join('|');
-			if (!groups.has(key)) groups.set(key, { siglen: [], paras });
-			groups?.get(key)?.siglen.push(s);
-		}
-		const sorted = [...groups.values()].sort((a, b) => b.paras.length - a.paras.length);
-		const transcribers = sorted.map(({ siglen, paras }) => {
-			siglen.sort();
-			const isAll = paras.length === total;
-			const paraStr = isAll ? `${paras[0]}–${paras[total - 1]}` : paras.join('/');
-			const div = [...new Set(siglen.flatMap(s => [...(divTokens[s] ?? [])]))].slice(0, 5);
-			let label = isAll ? `${paraStr} (alle Paragraphen), n=${siglen.length}` : `${paraStr} (${paras.length} von ${total})`;
-			if (div.length) label += ` — abweichend: ${div.join(', ')}`;
-			return { siglen, label };
-		});
-		const consensusDenominators = sorted.map(({ siglen, paras }) => {
-			siglen.sort();
-			const isAll = paras.length === total;
-			const paraStr = isAll ? `${paras[0]}–${paras[total - 1]}` : paras.join('/');
-			const hasDivergences = siglen.some(s => divTokens[s]?.size > 0);
-			let line = `${paraStr}: n=${siglen.length} (${siglen.join('/')})`;
-			if (hasDivergences) line += ' — Divergenzen erkannt';
-			return line;
-		});
-		return { transcribers, consensusDenominators };
-	}
-
 	const ST_LABEL = /** @type {Record<string,string>} */ ({
 		done:      'übersetzt',
 		confirmed: 'analysiert',
@@ -210,37 +124,6 @@
 		none:      'nicht erfasst',
 		lacuna:    'nicht erhalten',
 	});
-
-	// Parse the URL hash to open a folio detail panel
-	async function syncStateFromHash() {
-		const hash = window.location.hash;
-
-		if (hash.startsWith('#register-')) {
-			const slug = hash.slice('#register-'.length);
-
-			for (let i = 0; i < quires.length; i++) {
-				const page = quires[i].pages.find(p => folioSlug(p.id) === slug);
-				if (page) {
-					activeChip = { pageId: page.id, quireIdx: i };
-					open = true;
-					await tick();
-					document.getElementById('register-' + slug)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-					return;
-				}
-			}
-		}
-
-		activeChip = null;
-	}
-
-  $effect(() => {
-    syncStateFromHash();
-    window.addEventListener('hashchange', syncStateFromHash);
-    return () => {
-      window.removeEventListener('hashchange', syncStateFromHash);
-    };
-  });
-
 </script>
 
 <div class="fp">
@@ -310,7 +193,7 @@
       </div>
 
       <div class="fp-quires">
-        {#each quires as q, qi (q.q)}
+        {#each quires as q (q.q)}
           <div class="fp-row fp-row--{q.hue}">
             <!-- Label column -->
             <div class="fp-label">
@@ -337,202 +220,18 @@
                   class:fpc-chip--filtered={filterStatus !== null && p.st !== filterStatus}
                   title="{p.id} · {p.st === 'lacuna' ? 'nicht erhalten — Folio fehlt im Manuskript' : ST_LABEL[p.st]}"
                   tabindex={p.st === 'lacuna' ? -1 : 0}
-                  href={p.st !== 'lacuna' ? '/folios/' + folioSlug(p.id) : ''}
+                  href={p.st !== 'lacuna' ? '/folio/' + folioSlug(p.id) : ''}
 									onclick={(e) => {
 										if (p.st === 'lacuna') e.preventDefault();
 										if (activeChip?.pageId === p.id) {
 											e.preventDefault();
-											activeChip = null;
-										  goto('/folios/' + folioSlug(p.id), { replaceState: true });
+										  goto('/folio/' + folioSlug(p.id), { replaceState: true });
 										}
 									}}
                 >{p.label}</a>
               {/each}
             </div>
           </div>
-
-          <!-- ── Accordion detail row ───────────────── -->
-          {#if activeChip?.quireIdx === qi}
-            {@const tr = trUrl(activeChip.pageId, q.q)}
-            {@const ico = folioDetail?.iconographic ?? null}
-            {@const slug = folioSlug(activeChip.pageId)}
-            {@const m = folioDetail}
-            {@const _chipSt = st(activeChip.pageId)}
-            {@const _lines = folioDetail?.transcriptions?.paragraphs ?? null}
-            {@const _derived = _lines ? deriveTranscribersInfo(_lines) : null}
-            {@const _transcribers = _derived?.transcribers ?? []}
-            {@const _cds = _derived?.consensusDenominators ?? []}
-            <div id={'register-' + slug} class="fp-detail fp-detail--{q.hue}" transition:slide={{ duration: 180 }}>
-
-              <!-- Header: id · badge · actions · close -->
-              <div class="fp-detail-header">
-                <span class="fp-detail-id">{activeChip.pageId}</span>
-                <span class="fp-detail-badge fp-detail-badge--{_chipSt}">{ST_LABEL[_chipSt]}</span>
-                <div class="fp-detail-header-actions">
-                  {#if m?.scanUrl}
-                    <a class="fp-detail-btn" href={m.scanUrl} target="_blank" rel="noopener noreferrer">Scan ↗</a>
-                  {/if}
-                  {#if tr}
-                    <a class="fp-detail-btn fp-detail-btn--tr" href={tr} target="_blank" rel="noopener noreferrer">Transkription (Voynich.nu) ↗</a>
-                  {/if}
-                  <a class="fp-detail-btn fp-detail-btn--md" href="/folios/{slug}" rel="noopener noreferrer">Seite öffnen ↗</a>
-                  <a class="fp-detail-btn fp-detail-btn--md" href="/folio/{slug}" target="_blank" rel="noopener noreferrer">Markdown ↗</a>
-                  <button class="fp-detail-close" onclick={() => { activeChip = null; }} aria-label="Schließen">×</button>
-                </div>
-              </div>
-
-              <!-- 2-column body -->
-              <div class="fp-detail-body">
-
-                <!-- Left: metadata fields -->
-                <div class="fp-detail-fields" class:fp-detail-fields--narrow={ico}>
-                  {#if m?.analysis?.contentLabel}
-                    <div class="fp-detail-field">
-                      <span class="lbl-2xs fp-detail-key">Inhalt</span>
-                      <span class="fp-detail-val">{m.analysis.contentLabel}</span>
-                    </div>
-                  {/if}
-                  {#if m?.registerType}
-                    <div class="fp-detail-field">
-                      <span class="lbl-2xs fp-detail-key">Register-Typ</span>
-                      <span class="fp-detail-val">{REGISTER_LABEL[m.registerType] ?? m.registerType}</span>
-                    </div>
-                  {/if}
-                  {#if m?.languageClass}
-                    <div class="fp-detail-field">
-                      <span class="lbl-2xs fp-detail-key">Sprach-Klasse</span>
-                      <span class="fp-detail-val">Currier {m.languageClass}</span>
-                    </div>
-                  {/if}
-                  {#if m?.writerHand !== undefined}
-                    <div class="fp-detail-field">
-                      <span class="lbl-2xs fp-detail-key">Schreiber-Hand</span>
-                      <span class="fp-detail-val">{m.writerHand}</span>
-                    </div>
-                  {/if}
-                  {#if _transcribers.length}
-                    <div class="fp-detail-field">
-                      <span class="lbl-2xs fp-detail-key">Transkriptoren</span>
-                      <span class="fp-detail-val">
-                        {#each _transcribers as t (t.siglen.join('-'))}
-                          <span class="fp-detail-trow">
-                            <span class="fp-detail-siglen">{t.siglen.join(' · ')}</span>
-                            <span class="fp-detail-tlabel">{t.label}</span>
-                          </span>
-                        {/each}
-                      </span>
-                    </div>
-                  {/if}
-                  {#if _cds.length}
-                    <div class="fp-detail-field">
-                      <span class="lbl-2xs fp-detail-key">Konsens-Nenner</span>
-                      <span class="fp-detail-val">
-                        {#each _cds as k (k)}
-                          <span class="fp-detail-krow">· {k}</span>
-                        {/each}
-                      </span>
-                    </div>
-                  {/if}
-                </div>
-
-                <!-- Right: iconographic analysis -->
-                {#if ico}
-                  <div class="fp-detail-ico">
-                    <!-- Rule pills -->
-                    {#if ico.rules?.length}
-                      <ChipsSection label="Ikonographische Regeln">
-                        {#each ico.rules as r (r)}
-													<Chip variant="red" href="#rule-{r}">{r}</Chip>
-                        {/each}
-                      </ChipsSection>
-                    {/if}
-
-                    {#if ico.illustrationType}
-                      <div class="fp-detail-ico-field">
-                        <span class="fp-detail-ico-key">Illustrationstyp</span>
-                        <span class="fp-detail-ico-val">{ico.illustrationType}</span>
-                      </div>
-                    {/if}
-
-                    {#if ico.plantMorphology}
-                      <div class="fp-detail-ico-field">
-                        <span class="fp-detail-ico-key">Pflanzenmorphologie</span>
-                        <div class="fp-detail-morph">
-                          {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
-                            <div class="fp-detail-morph-row">
-                              <span class="fp-detail-morph-key">{MORPH_LABELS[key] ?? key.toUpperCase()}</span>
-                              <span class="fp-detail-morph-val">{val}</span>
-                            </div>
-                          {/each}
-                        </div>
-                      </div>
-                    {/if}
-
-                    {#if m?.analysis?.botanicalId || m?.analysis?.alternatives?.length || m?.analysis?.petersenRef}
-                      {@const an = m.analysis}
-                      <div class="fp-detail-ico-field">
-                        <span class="fp-detail-ico-key">Botanik</span>
-                        <div class="fp-detail-ico-bullets">
-                          {#if an.botanicalId}
-                            <span class="fp-detail-ico-bullet">· <em>{an.botanicalId}</em></span>
-                          {/if}
-                          {#each (an.alternatives ?? []) as alt (alt.taxon)}
-                            <span class="fp-detail-ico-bullet">· <em>{alt.taxon}</em></span>
-                          {/each}
-                          {#if an.petersenRef}
-                            <span class="fp-detail-ico-bullet">Petersen: {an.petersenRef}</span>
-                          {/if}
-                        </div>
-                      </div>
-                    {/if}
-
-                    {#if ico.layoutStructure}
-                      <div class="fp-detail-ico-field">
-                        <span class="fp-detail-ico-key">Layout</span>
-                        <span class="fp-detail-ico-val">{ico.layoutStructure}</span>
-                      </div>
-                    {/if}
-
-                    {#if ico.r60}
-                      <div class="fp-detail-r60">
-                        <span class="fp-detail-r60-label">R60</span>
-                        <span class="fp-detail-r60-val">{ico.r60.applicable ? 'aktiv' : 'nicht aktiv'} — {ico.r60.note}</span>
-                      </div>
-                    {/if}
-
-                    {#if folioDetail?.textSignals}
-                      {@const ts = folioDetail.textSignals}
-                      <div class="fp-detail-ts">
-                        {#if ts.registerEinordnung}
-                          <div class="fp-detail-ico-field">
-                            <span class="fp-detail-ico-key">Register</span>
-                            <span class="fp-detail-ico-val">{ts.registerEinordnung}</span>
-                          </div>
-                        {/if}
-                        {#if ts.leitterme?.length}
-                          <div class="fp-detail-ico-field">
-                            <span class="fp-detail-ico-key">Leitterme</span>
-                            <div class="fp-detail-ico-bullets">
-                              {#each ts.leitterme as item (item)}
-                                <span class="fp-detail-ico-bullet">· {item}</span>
-                              {/each}
-                            </div>
-                          </div>
-                        {/if}
-                        {#if ts.bildTextKohärenz}
-                          <div class="fp-detail-ico-field">
-                            <span class="fp-detail-ico-key">Bild-Text</span>
-                            <span class="fp-detail-ico-val">{ts.bildTextKohärenz}</span>
-                          </div>
-                        {/if}
-                      </div>
-                    {/if}
-                  </div>
-                {/if}
-
-              </div><!-- end fp-detail-body -->
-            </div>
-          {/if}
         {/each}
       </div>
 
@@ -1192,43 +891,12 @@
 			display: flex;
 			flex-direction: column;
 			gap: .08rem;
-
-			& .fp-detail-ico-bullet {
-				font-family: var(--font-mono);
-				font-size: var(--text-xs);
-				color: var(--ink-l);
-				line-height: 1.5;
-			}
 		}
 
 		& .fp-detail-morph {
 			display: flex;
 			flex-direction: column;
 			gap: .5rem;
-
-			& .fp-detail-morph-row {
-				display: flex;
-				gap: .5rem;
-				align-items: flex-start;
-
-				& .fp-detail-morph-key {
-					font-family: var(--font-mono);
-					font-size: var(--text-xs);
-					color: var(--ink);
-					font-weight: 700;
-					letter-spacing: .04em;
-					flex: 0 0 6rem;
-					flex-shrink: 0;
-					padding-top: .04rem;
-				}
-
-				& .fp-detail-morph-val {
-					font-family: var(--font-mono);
-					font-size: var(--text-xs);
-					color: var(--ink-l);
-					line-height: 1.4;
-				}
-			}
 		}
 	}
 

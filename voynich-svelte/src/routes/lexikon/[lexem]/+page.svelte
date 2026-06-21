@@ -4,6 +4,8 @@
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { CONTENT } from '$lib/content.js';
+	import { contextPanel } from '$lib/context-panel.svelte.js';
+	import { onMount } from 'svelte';
 	import { toStars, starRating } from '$lib/star-utils.js';
   import { folioSlug } from '$lib/eva-utils.js';
   import Chip from '$lib/components/Chip.svelte';
@@ -17,6 +19,8 @@
 
 	let activeSection = $state('lexicon');
 	let menuOpen = $state(false);
+
+	onMount(() => contextPanel.close());
 
 	const entry = () => data?.entry;
 	const entryEvidenceFolios = $derived(
@@ -109,7 +113,7 @@
 
 						<dt>Anker-Folio</dt>
 						<dd class="folio-link">
-							<Chip href={'/folios/' + folioSlug(entry().anchorFolio.replace(/\s.+/, '').trim())}>{entry().anchorFolio}</Chip>
+							<Chip href={'/folio/' + folioSlug(entry().anchorFolio.replace(/\s.+/, '').trim())}>{entry().anchorFolio}</Chip>
 						</dd>
 
 						<dt>Folio-Vorkommen</dt>
@@ -134,7 +138,7 @@
 					<h2 class="lbl-xs section-title">Evidenz</h2>
 					<ChipsSection>
 						{#each entryEvidenceFolios as evidence (evidence)}
-							<Chip href="/folios/{folioSlug(evidence.replace(/\s.+/, '').trim())}">{evidence}</Chip>
+							<Chip href="/folio/{folioSlug(evidence.replace(/\s.+/, '').trim())}">{evidence}</Chip>
 						{/each}
 					</ChipsSection>
 				</section>
@@ -191,6 +195,11 @@
 		display: grid;
 		grid-template-columns: var(--sidebar-w) 1fr;
 		min-height: 100dvh;
+		transition: margin-right var(--t-slower) ease;
+
+		@media (min-width: 1024px) {
+			margin-right: var(--context-panel-padding, 0px);
+		}
 
 		@media (max-width: 768px) {
 			grid-template-columns: 1fr;

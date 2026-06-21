@@ -49,7 +49,7 @@
 					{#each FOLIOS as f (f.folio)}
 						<tr>
 							<td class="folio-cell">
-								<Chip register={f.folio}>{f.folio}</Chip>
+								<Chip folio={f.folio}>{f.folio}</Chip>
 							</td>
 							<td>{f.plant}</td>
 							<td class="note-cell">{f.signal}</td>
