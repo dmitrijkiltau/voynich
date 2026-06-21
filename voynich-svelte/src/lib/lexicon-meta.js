@@ -155,9 +155,28 @@ export const RULE_FOLIO_INDEX = /** @type {Record<string, string[]>} */ ({});
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const folio = /** @type {string} */ (data.folio);
-	for (const ruleId of (data.iconographic?.rules ?? [])) {
+	for (const ruleId of Object.keys(data.iconographic?.rules ?? {})) {
 		(RULE_FOLIO_INDEX[ruleId] ??= []).push(folio);
 	}
+}
+
+/**
+ * Collects per-folio evidence snippets for a rule, sourced directly from each folio's
+ * `iconographic.rules[ruleId]` note. Folio-authored replacement for the legacy `notes`
+ * field in grammar-rules-data.js. Membership = key presence; empty-string notes are
+ * membership-only (counted for folioCount, omitted from evidence text).
+ * @param {string} ruleId
+ * @returns {{ folio: string, note: string }[]}
+ */
+export function getRuleEvidenceFromFolios(ruleId) {
+	const out = [];
+	for (const mod of Object.values(_folioModules)) {
+		const data = /** @type {any} */ (mod.default ?? mod);
+		const note = data.iconographic?.rules?.[ruleId];
+		if (note === undefined) continue;
+		out.push({ folio: /** @type {string} */ (data.folio), note: note || '' });
+	}
+	return out.sort((a, b) => _extFolioOrder(a.folio) - _extFolioOrder(b.folio));
 }
 
 /**

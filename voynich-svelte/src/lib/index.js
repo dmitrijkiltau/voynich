@@ -6,33 +6,41 @@ import { COMPARISON, CONCLUSION } from './language-a-data.js';
 import { FOLIOS } from './language-a-meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
 import { deriveBacktestStats } from './backtest-runner.js';
-import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr, citedFoliosFromNotes, checkRuleEvidenceDrift } from './lexicon-meta.js';
+import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
+         citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './lexicon-meta.js';
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
 // not token frequency (unlike lexicon entries).
 export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 	const meta = getRuleMeta(rule);
+	const folioEvidence = getRuleEvidenceFromFolios(rule.id);
 	const notesFolioCount = citedFoliosFromNotes(rule.notes).length;
- 
- 	if (import.meta.env?.DEV && rule.tokens?.length) {
- 		const { missingFromComputed } = checkRuleEvidenceDrift(rule, meta.folioIds);
- 		if (missingFromComputed.length) {
- 			console.warn(
- 				`[RULES] ${rule.id}: notes zitiert ${missingFromComputed.join(', ')}, ` +
- 				`Token-Index/iconographic.rules findet diese Folio(s) (noch) nicht — ` +
- 				`Folio-JSON fehlt oder Tokens matchen nicht.`
- 			);
- 		}
- 	}
-	
+
+	if (import.meta.env?.DEV && rule.tokens?.length) {
+		const { missingFromComputed } = checkRuleEvidenceDrift(rule, meta.folioIds);
+		if (missingFromComputed.length) {
+			console.warn(
+				`[RULES] ${rule.id}: notes zitiert ${missingFromComputed.join(', ')}, ` +
+				`Token-Index/iconographic.rules findet diese Folio(s) (noch) nicht — ` +
+				`Folio-JSON fehlt oder Tokens matchen nicht.`
+			);
+		}
+	}
+
+	// Folio-sourced notes first (most granular), then leftover `notes` for not-yet-migrated
+	// folios / non-iconographic rules. Empty-string folio notes are membership-only → skipped.
+	const folioText = folioEvidence.filter(e => e.note).map(e => `${e.folio}: ${e.note}`);
+	const evidence = [...folioText, rule.notes].filter(Boolean).join('; ');
+
 	return {
 		...rule,
 		r43: meta.r43,
 		folioIds: meta.folioIds,
 		folioCount: meta.folioCount,
 		notesFolioCount,
-		evidence: rule.notes ?? '',
+		folioEvidence,
+		evidence,
 	};
 });
 

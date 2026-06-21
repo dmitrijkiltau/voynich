@@ -26,10 +26,10 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte Pflanze, rechts am Rand anliegend, ganzseitig.",
     "hasPlantMarker": true,
-    "rules": [
-      "R14",
-      "R60"
-    ],
+    "rules": {
+      "R14": "",
+      "R60": "RADIX-Zone textfrei; Korollar 1 aktiv (FOLIUM-Abgrenzung wegen Dichte ausstehend)."
+    },
     "plantMorphology": {
       "radix": "Tentakelförmige, rötlich gefärbte Faserwurzeln, breit ausgreifend, mit dunkler Übertönung — textfrei (R60).",
       "caulis": "Dicker, gebogener Stängel, leicht S-förmig, hell mit dunklem Schattenstreifen an der linken Seite, grünlich gefärbt.",
@@ -37,11 +37,7 @@
       "flosFructus": "Keine Blüten/Früchte vorhanden.",
       "coloring": "Grün und Rot (nach Reeds) — die Blätter sind zweifarbig (grüne Fläche mit rotem Streifen bzw. Übertönung); die Wurzeln sind rötlich-dunkel gefärbt."
     },
-    "layoutStructure": "Die Seite gliedert sich in vier Paragraphen-Blöcke (nach Stolfi mit 9,5 / 3,5 / 2,7 / 2,8 Zeilen), die zusammen 20 EVA-Paragraphen (P.1–P.20) ergeben. Block 1 (P.1–P.10) ist linksflüchtig und folgt der Pflanzenkontur auf der rechten Seite. Die Blöcke 2–4 (P.11–P.20) sind sowohl links- als auch rechtsflüchtig und werden vom Hauptstängel unterbrochen. Der {plant}-Marker erscheint insgesamt 15-mal innerhalb von P.2–P.20.",
-    "r60": {
-      "applicable": true,
-      "note": "RADIX-Zone textfrei (Bild bestätigt: kein Text neben oder unter den Wurzeln). Korollar 1 aktiv (FOLIUM-Zone schwer abgrenzbar wegen Dichte, Prüfung ausstehend)."
-    }
+    "layoutStructure": "Die Seite gliedert sich in vier Paragraphen-Blöcke (nach Stolfi mit 9,5 / 3,5 / 2,7 / 2,8 Zeilen), die zusammen 20 EVA-Paragraphen (P.1–P.20) ergeben. Block 1 (P.1–P.10) ist linksflüchtig und folgt der Pflanzenkontur auf der rechten Seite. Die Blöcke 2–4 (P.11–P.20) sind sowohl links- als auch rechtsflüchtig und werden vom Hauptstängel unterbrochen. Der {plant}-Marker erscheint insgesamt 15-mal innerhalb von P.2–P.20."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f003r_tr.txt",

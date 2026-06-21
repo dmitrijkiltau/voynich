@@ -160,12 +160,21 @@ function parseFolioBlock(block) {
   const analysis = {};
   let fieldDefs = [];
   let collectingKey = null;
+  let collectingValues = false;
   let action = 'upsert';
   let fieldsToDelete = [];
 
   for (const line of lines) {
+    if (line.startsWith('TARGET:')) {
+      // Support "TARGET: FOLIO f001r" — extract folio ID from the TARGET line itself
+      const m = line.match(/^TARGET:\s*FOLIO\s+(\S+)/i);
+      if (m) entry.folio = m[1];
+      continue;
+    }
     if (line.startsWith('ACTION:')) {
-      if (line.slice('ACTION:'.length).trim().toUpperCase() === 'DELETE') action = 'delete';
+      const a = line.slice('ACTION:'.length).trim().toUpperCase();
+      if (a === 'DELETE') action = 'delete';
+      // REPLACE is treated as upsert; deepMerge handles array→object conversion
       continue;
     }
     if (line.startsWith('FIELDS:')) {
@@ -174,14 +183,17 @@ function parseFolioBlock(block) {
       fieldDefs = parseFieldDefs(fieldsStr);
       continue;
     }
+    if (line === 'VALUES:') { collectingValues = true; collectingKey = null; continue; }
     if (line.startsWith('VALUE:')) {
-      const vals = splitPipe(line.slice('VALUE:'.length).trim());
+      const rawVal = line.slice('VALUE:'.length).trim();
+      const vals = splitPipe(rawVal);
       fieldDefs.forEach(({ name }, i) => {
         const v = (vals[i] ?? '').trim();
         if (!v || v === '.') return;
         entry[name] = name === 'writerHand' ? parseInt(v, 10) : v;
       });
       collectingKey = null;
+      collectingValues = false;
       continue;
     }
 
@@ -211,7 +223,10 @@ function parseFolioBlock(block) {
       if (!icoKey) { console.warn(`⚠ Unknown ICONOGRAPHIC key: ${rawKey}`); continue; }
 
       if (rawKey === 'RULES') {
-        iconographic.rules = val.split(',').map(r => r.trim()).filter(Boolean);
+        // Comma-separated IDs → membership-only object keys (new schema)
+        iconographic.rules = Object.fromEntries(
+          val.split(',').map(r => r.trim()).filter(Boolean).map(r => [r, ''])
+        );
       } else if (rawKey === 'PLANT_MORPHOLOGY') {
         iconographic.plantMorphology = {};
         collectingKey = 'plantMorphology';
@@ -233,7 +248,7 @@ function parseFolioBlock(block) {
       continue;
     }
 
-    if (line.startsWith('-') && collectingKey) {
+    if (line.startsWith('-') && (collectingKey || collectingValues)) {
       const content = line.slice(1).trim();
       if (collectingKey === 'plantMorphology') {
         for (const [k, v] of Object.entries(PLANT_MORPH_MAP)) {
@@ -242,11 +257,20 @@ function parseFolioBlock(block) {
             break;
           }
         }
+      } else if (collectingValues && fieldDefs.length === 1 && fieldDefs[0].name === 'iconographic.rules') {
+        const colonIdx = content.indexOf(':');
+        if (colonIdx !== -1) {
+          const key = content.slice(0, colonIdx).trim();
+          const val = content.slice(colonIdx + 1).trim();
+          if (!iconographic.rules) iconographic.rules = {};
+          iconographic.rules[key] = val;
+        }
       }
       continue;
     }
-    // Any non-list, non-ICO/ANALYSIS line resets the collector
+    // Any non-list, non-ICO/ANALYSIS line resets the collectors
     collectingKey = null;
+    collectingValues = false;
   }
 
   if (action === 'delete') return { action, folio: entry.folio ?? null, fieldsToDelete };
@@ -285,8 +309,14 @@ function applyFolioEntry(raw) {
   const { folio: _f, action: _a, ...meta } = raw;
   let merged = { ...existing };
   for (const [k, v] of Object.entries(meta)) {
-    if (k === 'iconographic') merged[k] = deepMerge(existing.iconographic ?? {}, v);
-    else if (k === 'analysis') merged[k] = deepMerge(existing.analysis ?? {}, v);
+    if (k === 'iconographic') {
+      let mergedIco = deepMerge(existing.iconographic ?? {}, v);
+      // When rules is set as an object (new schema), remove the legacy r60 block
+      if (v.rules && !Array.isArray(v.rules) && typeof v.rules === 'object') {
+        delete mergedIco.r60;
+      }
+      merged[k] = mergedIco;
+    } else if (k === 'analysis') merged[k] = deepMerge(existing.analysis ?? {}, v);
     else merged[k] = v;
   }
 
