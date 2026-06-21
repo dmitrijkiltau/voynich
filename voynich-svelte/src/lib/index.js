@@ -117,4 +117,6 @@ export const STATS = {
   foliosB: buildFolioRangeStr(_bFolios),
   foliosAB: buildFolioRangeStr(_abFolios),
   foliosAll: buildFolioRangeStr(FOLIO_IDS),
+  foliosAnalyzed: FOLIO_IDS.length,
+  foliosTotal: FOLIO_PAGES.reduce((/** @type {number} */ s, /** @type {{pages: string[]}} */ q) => s + q.pages.length, 0) - LACUNA.size,
 };

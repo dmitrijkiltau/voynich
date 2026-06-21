@@ -177,9 +177,9 @@
 
 	.palette {
 		position: fixed;
-		top: 4rem;
+		top: 50%;
 		left: 50%;
-		transform: translateX(-50%);
+		transform: translate(-50%, -50%);
 		width: min(90vw, 560px);
 		max-height: min(70vh, 480px);
 		background: var(--parch);

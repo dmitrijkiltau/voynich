@@ -1,13 +1,13 @@
 <script>
 import { STATS, RULES } from '$lib';
-import { goto } from '$app/navigation';
 import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
 import GrammarRulesSection from '$lib/components/sections/GrammarRulesSection.svelte';
 import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
-import { CONTENT } from '$lib/content.js';
 
-	const navItems = CONTENT.nav;
-	const NAV_ROUTES = Object.fromEntries(navItems.map(n => [n.id, n.route]));
+	const navItems = [
+		{ id: 'grammar',       label: 'Grammatik' },
+		{ id: 'grammar-rules', label: 'Grammatikregeln' },
+	];
 
 	let activeSection = $state('grammar');
 	let menuOpen      = $state(false);
@@ -25,12 +25,7 @@ import { CONTENT } from '$lib/content.js';
 		{navItems}
 		stats={STATS}
 		onNavigate={(/** @type {string} */ id) => {
-			const route = NAV_ROUTES[id];
-			if (route && route !== '/grammatik/') {
-				goto(route);
-				menuOpen = false;
-				return;
-			}
+			document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 			activeSection = id;
 			menuOpen = false;
 		}}
@@ -72,7 +67,6 @@ import { CONTENT } from '$lib/content.js';
 
 		@media (max-width: 768px) {
 			grid-template-columns: 1fr;
-			padding-top: var(--nav-h);
 		}
 	}
 

@@ -3,15 +3,10 @@
   import PageNav from '$lib/components/PageNav.svelte';
   import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
   import { STATS } from '$lib';
-  import { CONTENT } from '$lib/content.js';
-  import { goto } from '$app/navigation';
 
   let { data } = $props();
 
-  const navItems = CONTENT.nav;
-  const NAV_ROUTES = Object.fromEntries(navItems.map(n => [n.id, n.route]));
-
-  let activeSection = $state('abstract');
+  let activeSection = $state('');
   let menuOpen = $state(false);
 </script>
 
@@ -24,18 +19,7 @@
   <DashboardSidebar
     bind:activeId={activeSection}
     bind:menuOpen
-    {navItems}
     stats={STATS}
-    onNavigate={(id) => {
-      const route = NAV_ROUTES[id];
-      if (route && route !== '/') {
-        goto(route);
-        menuOpen = false;
-        return;
-      }
-      activeSection = id;
-      menuOpen = false;
-    }}
   />
 
   <main class="main-content">
@@ -64,7 +48,6 @@
 
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
-      padding-top: var(--nav-h);
     }
   }
 

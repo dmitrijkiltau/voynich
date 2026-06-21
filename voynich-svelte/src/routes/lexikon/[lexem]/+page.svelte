@@ -1,9 +1,7 @@
 <script>
 	import { STATS } from '$lib';
-	import { goto } from '$app/navigation';
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
 	import Eva from '$lib/components/Eva.svelte';
-	import { CONTENT } from '$lib/content.js';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { onMount } from 'svelte';
 	import { toStars, starRating } from '$lib/star-utils.js';
@@ -13,9 +11,6 @@
   import PageNav from '$lib/components/PageNav.svelte';
 
 	let { data } = $props();
-
-	const navItems = CONTENT.nav;
-	const NAV_ROUTES = Object.fromEntries(navItems.map(n => [n.id, n.route]));
 
 	let activeSection = $state('lexicon');
 	let menuOpen = $state(false);
@@ -39,18 +34,7 @@
 	<DashboardSidebar
 		bind:activeId={activeSection}
 		bind:menuOpen
-		{navItems}
 		stats={STATS}
-		onNavigate={(/** @type {string} */ id) => {
-			const route = NAV_ROUTES[id];
-			if (route && route !== '/lexikon/') {
-				goto(route);
-				menuOpen = false;
-				return;
-			}
-			activeSection = id;
-			menuOpen = false;
-		}}
 	/>
 
 	<main class="main-content">
@@ -203,7 +187,6 @@
 
 		@media (max-width: 768px) {
 			grid-template-columns: 1fr;
-			padding-top: var(--nav-h);
 		}
 	}
 

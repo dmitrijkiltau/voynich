@@ -1,12 +1,7 @@
 <script>
 	import { STATS, LEXICON } from '$lib';
-import { goto } from '$app/navigation';
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
 	import LexiconSection from '$lib/components/sections/LexiconSection.svelte';
-	import { CONTENT } from '$lib/content.js';
-
-	const navItems = CONTENT.nav;
-	const NAV_ROUTES = Object.fromEntries(navItems.map(n => [n.id, n.route]));
 
 	let activeSection = $state('lexicon');
 	let menuOpen      = $state(false);
@@ -23,18 +18,7 @@ import { goto } from '$app/navigation';
 	<DashboardSidebar
 		bind:activeId={activeSection}
 		bind:menuOpen
-		{navItems}
 		stats={STATS}
-		onNavigate={(/** @type {string} */ id) => {
-			const route = NAV_ROUTES[id];
-			if (route && route !== '/lexikon/') {
-				goto(route);
-				menuOpen = false;
-				return;
-			}
-			activeSection = id;
-			menuOpen = false;
-		}}
 	/>
 
 	<main class="main-content">
@@ -69,7 +53,6 @@ import { goto } from '$app/navigation';
 
 		@media (max-width: 768px) {
 			grid-template-columns: 1fr;
-			padding-top: var(--nav-h);
 		}
 	}
 

@@ -3,6 +3,7 @@
 	import { STATS } from '$lib';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
+	import LandingHeader from '$lib/components/LandingHeader.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 
 	let { children } = $props();
@@ -56,6 +57,8 @@
 <div class="reading-progress" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin="0" aria-valuemax="100" aria-label="Lesefortschritt">
 	<div class="reading-progress-fill" style="width: {scrollProgress}%"></div>
 </div>
+
+<LandingHeader />
 
 <CommandPalette bind:open={paletteOpen} />
 

@@ -14,25 +14,21 @@
 </script>
 
 <aside class="sidebar" class:open={menuOpen} aria-label="Seitennavigation">
-	<div class="sidebar-brand">
-		<div class="lbl-2xs brand-kicker">Voynich-Manuskript</div>
-		<div class="brand-name">EVA → Hebräisch</div>
-		<div class="brand-sub">Formales Mapping-Dokument</div>
-	</div>
+	{#if navItems.length > 0}
+		<nav class="sidebar-nav">
+			{#each navItems as item (item.id)}
+				<button
+					class="nav-item"
+					class:active={activeId === item.id}
+					onclick={() => onNavigate(item.id)}
+				>
+					{item.label}
+				</button>
+			{/each}
+		</nav>
+	{/if}
 
-	<nav class="sidebar-nav">
-		{#each navItems as item (item.id)}
-			<button
-				class="nav-item"
-				class:active={activeId === item.id}
-				onclick={() => onNavigate(item.id)}
-			>
-				{item.label}
-			</button>
-		{/each}
-	</nav>
-
-	<div class="sidebar-stats">
+	<div class="sidebar-stats" class:stats-top={navItems.length === 0}>
 		<div class="sidebar-stat">
 			<span class="ss-n">{stats.lexicon}</span>
 			<span class="lbl-2xs ss-l">Lexikon</span>
@@ -60,8 +56,8 @@
 <style>
 	.sidebar {
 		position: sticky;
-		top: 0;
-		height: 100dvh;
+		top: var(--nav-h, 52px);
+		height: calc(100dvh - var(--nav-h, 52px));
 		overflow: auto;
 		background: var(--parch-d);
 		border-right: 1px solid var(--border);
@@ -76,41 +72,13 @@
 
 		@media (max-width: 768px) {
 			position: fixed;
-			top: 0;
+			top: var(--nav-h, 52px);
 			left: 0;
-			height: 100%;
+			height: calc(100% - var(--nav-h, 52px));
 			transform: translateX(-100%);
-			padding: 4.8rem 0 2rem;
 			box-shadow: 2px 0 16px rgba(0, 0, 0, .15);
 
 			&.open { transform: translateX(0); }
-		}
-	}
-
-	.sidebar-brand {
-		padding: 0 1.4rem 1.4rem;
-		border-bottom: 1px solid var(--border);
-		margin-bottom: 1rem;
-		text-align: center;
-
-		& .brand-kicker {
-			letter-spacing: .2em;
-			margin-bottom: .4rem;
-		}
-
-		& .brand-name {
-			font-family: var(--font-display);
-			font-size: 1.4rem;
-			color: var(--red);
-			line-height: 1.2;
-		}
-
-		& .brand-sub {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-2xs);
-			letter-spacing: .1em;
-			color: var(--ink-f);
-			margin-top: .25rem;
 		}
 	}
 
@@ -156,6 +124,11 @@
 		padding: 1rem;
 		border-top: 1px solid var(--parch-dk);
 		margin-top: auto;
+
+		&.stats-top {
+			margin-top: 0;
+			border-top: none;
+		}
 
 		& .sidebar-stat--full { grid-column: 1 / -1; }
 
