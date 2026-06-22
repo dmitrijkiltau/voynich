@@ -1,13 +1,11 @@
 <script>
-	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/grammar-data.js';
 	import { isConf5, toStars } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
-	import { CONTENT } from '$lib/content.js';
+	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar.data.js';
+	import { GRAMMAR_CONTENT as C } from './grammar.content.js';
 
 	let { onLinkFilter = /** @type {((eva: string) => void) | undefined} */ (undefined) } = $props();
-
-	const C = CONTENT.grammar;
 </script>
 
 <section class="section" id="grammar">

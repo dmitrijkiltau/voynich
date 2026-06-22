@@ -6,25 +6,16 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import { CONTENT } from '$lib/content.js';
+	import { GRAMMAR_RULES_CONTENT as C } from './grammar-rules.content.js';
+	import { CORPUS_CHIPS, CITATION_LIMIT, FOLIO_DISPLAY_LIMIT } from './grammar.meta.js';
 
-	const C = CONTENT.grammarRules;
-	const CITATION_LIMIT = 4;
-	const FOLIO_DISPLAY_LIMIT = 15;
+	const STAR_OPTIONS = [...new Set(RULES.map(r => r.confidenceStars))].sort((a, b) => a - b);
 
 	/** @type {Record<string, boolean>} */
 	let expanded = $state({});
 
 	let filterCorpus = $state(/** @type {'' | 'A' | 'B' | 'AB'} */ (''));
 	let filterStars  = $state(0);
-
-	/** @type {{ corpus: 'A' | 'B' | 'AB', variant: 'blue' | 'green' | 'gold' }[]} */
-	const CORPUS_CHIPS = [
-		{ corpus: 'A',  variant: 'blue'  },
-		{ corpus: 'B',  variant: 'green' },
-		{ corpus: 'AB', variant: 'gold'  },
-	];
-	const STAR_OPTIONS = [...new Set(RULES.map(r => r.confidenceStars))].sort((a, b) => a - b);
 
 	const filteredRules = $derived(RULES.filter(r => {
 		if (filterCorpus && r.corpus !== filterCorpus) return false;

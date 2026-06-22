@@ -153,77 +153,7 @@ export const CONTENT = {
     aliases:        'Alias',
   },
 
-  // ── VI. Grammatik ──────────────────────────────────────────────────────────
-  grammar: {
-    title: 'Grammatik — Präfixe, Suffixe & Schemata',
-    intro: 'Die wichtigsten morphologischen Regeln für das Lesen von EVA-Sequenzen.',
-    prefixSystem: {
-      title: 'Präfix-System',
-      filterHint: '— Zeile anklicken filtert Lexikon',
-    },
-    suffixSystem: {
-      title: 'Suffix-System',
-      filterHint: '— Zeile anklicken filtert Lexikon',
-    },
-    verbParadigm: {
-      title: 'Verb-Paradigma y+k+[Terminus] — 6 bestätigt + 1 Kandidat ★★ provisorisch (f16r, R43)',
-      intro: 'Alle klinischen Ankerbegriffe erhalten eine Verbform durch Präfix-Schichtung <span class="eva">y</span> + <span class="eva">k</span> + Terminus (fünf positiv, ein negativ, ein Kandidat):',
-    },
-    prognosisA: {
-      title: 'Prognose-Schema Quire A (Kräuter, Spr. A)',
-      intro: 'Jeder Paragraph folgt dem botanischen Schema:',
-      steps: {
-        symptom:   'Symptom (links)',
-        separator: 'Trennmarker',
-        therapy:   'Therapie (rechts)',
-        prognosis: 'sheol / or<br>Prognose',
-        colon:     'Kolophon',
-      },
-    },
-    prognosisT: {
-      title: 'Prognose-Schema Quire T / Sprache B',
-      intro: 'Jeder vollständige Paragraph folgt dem Schema:',
-      steps: {
-        verdict:   'daiin<br>Urteil',
-        condition: 'shedy+X',
-        finding:   'Befund',
-        goal:      'lchedy<br>Therapieziel',
-        prognosis: 'Prognose (Tod/Heilung)',
-      },
-    },
-    filterTitle: (/** @type {string} */ eva) => `Im Lexikon nach „${eva}“ filtern`,
-    columns: {
-      evaPrefix:  'EVA-Präfix',
-      evaSuffix:  'EVA-Suffix',
-      heb:        'Hebräisch',
-      fn:         'Funktion',
-      example:    'Beispiel',
-      confidence: 'Konf.',
-      de:         'Bedeutung',
-      folio:      'Erstbeleg',
-    },
-  },
-
-  // ── VII. Grammatikregeln ───────────────────────────────────────────────────
-  grammarRules: {
-    title: _navLabel('grammar-rules'),
-    introHtml: (/** @type {number} */ total, /** @type {number} */ validated, /** @type {number} */ fiveStars) => {
-      const candidates = total - validated;
-      const ratio = candidates > 0 ? (validated / candidates).toFixed(2).replace('.', ',') : '—';
-      return `${total} Regeln gesamt: <strong>${validated} validiert</strong> (≥ 2 unabhängige Belege) + <strong>${candidates} Kandidaten</strong>${fiveStars ? ` · ${fiveStars} Regeln ★★★★★` : ''} · Verhältnis ${ratio}:1 (Ziel ≥ 1,5:1).`;
-    },
-    changelogTitle: 'Aufstufungen & Absorptionen — Versionshistorie',
-    columns: {
-      id:         '#',
-      focus:      'Regelfokus & Name',
-      syntax:     'Formale Syntax / Bedingung',
-      folios:     'Belegte Folios',
-      evidence:   'Empirische Evidenz',
-      confidence: 'Konf.',
-    },
-  },
-
-  // ── VIII. Rückwärtstest ────────────────────────────────────────────────────
+  // ── VI. Rückwärtstest ─────────────────────────────────────────────────────
   backtest: {
     title: 'Rückwärtstest-Statistik',
     introHtml: (/** @type {string} */ count) => `${count} hebräische/aramäische Wörter wurden nach dem EVA-Mapping kodiert und im Korpus (Sprache B) gesucht. Ab v7.5 werden zwei Klassen unterschieden: <strong>Typ I</strong> (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren vor jeder Folioanalyse) und <strong>Typ II</strong> (interne Kohärenz — post-hoc-Entdeckungen, belegen Systemkonsistenz, keine externe Vorhersagekraft).`,

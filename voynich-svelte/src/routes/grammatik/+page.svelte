@@ -3,8 +3,8 @@
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
 	import PageFooter from '$lib/components/PageFooter.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
-	import GrammarRulesSection from '$lib/components/sections/GrammarRulesSection.svelte';
-	import GrammarSection from '$lib/components/sections/GrammarSection.svelte';
+	import GrammarRulesSection from '$lib/components/sections/grammar/GrammarRulesSection.svelte';
+	import GrammarSection from '$lib/components/sections/grammar/GrammarSection.svelte';
 
 	const navItems = [
 		{ id: 'grammar',       label: 'Grammatik' },
@@ -40,13 +40,9 @@
 			subtitle="{RULES.length} Regeln ({RULES.filter(r => !r.candidate).length} validiert)"
 		/>
 
-		<div class="section" id="grammar">
-			<GrammarSection />
-		</div>
+		<GrammarSection />
 
-		<div class="section" id="grammar-rules">
-			<GrammarRulesSection />
-		</div>
+		<GrammarRulesSection />
 
 		<PageFooter
 			subtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
