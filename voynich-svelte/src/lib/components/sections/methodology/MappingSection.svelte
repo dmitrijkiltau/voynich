@@ -1,12 +1,10 @@
 <script>
   import { MAPPING } from '$lib';
   import Box from '$lib/components/Box.svelte';
-  import MappingGrid from '$lib/components/MappingGrid.svelte';
-  import { CONTENT } from '$lib/content.js';
+  import MappingGrid from './MappingGrid.svelte';
+  import { MAPPING_CONTENT as C } from './mapping.content.js';
 
   let { onInsert = undefined } = $props();
-
-  const C = CONTENT.mapping;
 </script>
 
 <section class="section" id="mapping">

@@ -2,12 +2,12 @@
 	import { STATS } from '$lib';
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
-	import MethodologySection from '$lib/components/sections/MethodologySection.svelte';
-	import MappingSection from '$lib/components/sections/MappingSection.svelte';
-	import BacktestSection from '$lib/components/sections/BacktestSection.svelte';
-	import WordClassesSection from '$lib/components/sections/WordClassesSection.svelte';
-	import MarginStarsSection from '$lib/components/sections/MarginStarsSection.svelte';
-	import OpenProblemsSection from '$lib/components/sections/OpenProblemsSection.svelte';
+	import MethodologySection from '$lib/components/sections/methodology/MethodologySection.svelte';
+	import MappingSection from '$lib/components/sections/methodology/MappingSection.svelte';
+	import BacktestSection from '$lib/components/sections/methodology/BacktestSection.svelte';
+	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
+	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
+	import OpenProblemsSection from '$lib/components/sections/methodology/OpenProblemsSection.svelte';
   import PageFooter from '$lib/components/PageFooter.svelte';
 
 	const navItems = [

@@ -1,10 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, analyzeWord, computeRunStats } from '$lib/gibberish-utils.js';
-	import { CONTENT } from '$lib/content.js';
-
-	const C = CONTENT.gibberish;
+	import { generateHapax, analyzeWord, computeRunStats } from './gibberish.utils.js';
+	import { GIBBERISH_CONTENT as C } from './gibberish.content.js';
 
 	const _evaSet = new Set(LEXICON.map(e => e.eva));
 	const _hapax  = () => generateHapax(_evaSet);

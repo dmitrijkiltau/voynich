@@ -1,10 +1,8 @@
 <script>
-  import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from '$lib/methodology-data.js';
+  import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology.data.js';
   import { isConf5, toStars } from '$lib';
   import Box from '$lib/components/Box.svelte';
-  import { CONTENT } from '$lib/content.js';
-
-  const C = CONTENT.methodology;
+  import { METHODOLOGY_CONTENT as C } from './methodology.content.js';
 </script>
 
 <section class="section" id="methodology">

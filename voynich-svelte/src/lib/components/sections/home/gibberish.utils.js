@@ -1,4 +1,4 @@
-import { toStars } from './star-utils.js';
+import { toStars } from '$lib/star-utils.js';
 
 // ── Markov transition matrix for Hebrew-phonetic EVA structures ───────────────
 

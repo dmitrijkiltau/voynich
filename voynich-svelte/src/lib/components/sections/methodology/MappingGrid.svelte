@@ -21,7 +21,7 @@
 </script>
 
 <div class="mgrid-wrap">
-	{#each grouped as [group, entries]}
+	{#each grouped as [group, entries] ('mapping-group-' + group)}
 		<div class="group">
 			<div class="group-label lbl-xs">{GROUP_LABELS[group] ?? group}</div>
 			<div class="mgrid">

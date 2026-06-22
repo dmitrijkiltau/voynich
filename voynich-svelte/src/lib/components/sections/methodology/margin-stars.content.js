@@ -1,0 +1,26 @@
+export const MARGIN_STARS_CONTENT = {
+  title: 'Das Randstern-System',
+  intro: 'Auf Quire-T-Folios (f103r/v, f114v, f115r/v, f116r) markieren handgezeichnete Sternzeichen am linken Rand einzelne Paragraphen. Das System ist unabhängig vom Zeichenmapping analysierbar.',
+  orRuleTitle: 'Kernbefund: or-Regel (★★★★)',
+  orRuleTextHtml: 'Paragraphen mit positivem Prognose-Vokabular (<span class="eva">or</span>, <span class="eva">lor·aiin</span>, <span class="eva">olor</span>) tragen auf f103r/v <strong>niemals</strong> einen Randstern. Alle fünf or-Paragraphen auf f103v sind sternlos (5/5). Statistisch nicht zufällig (p &lt; 0,01).',
+  starTypesTitle: 'Sterntypen und Funktionen',
+  schemaTitle: 'Dreischritt-Schema (f103r)',
+  schemaDescHtml: 'Die Sternsequenz folgt einem quasi-periodischen Trio <strong>Rot → Leer → Punkt</strong> (viermal vollständig), das einem klassischen medizinischen Dreischritt entspricht:',
+  inclusioTitle: 'Strukturelle Inclusio: P.1 ↔ P.52 (f103r)',
+  inclusioParagraphHtml: 'P.1 öffnet mit <span class="eva">pchedal · dal · yshdal</span> (dreifach „der Schwache"). P.52 — markiert mit dem einzigen Sonderstern des Folios — beginnt ebenfalls mit <span class="eva">pchedal</span>. Diese bewusste literarische Rahmung ist ein Kompositionsmerkmal mittelalterlicher Medizintraktate.',
+  folioCompTitle: 'Folio-übergreifender Vergleich',
+  schema: {
+    red:   { icon: '★', label: '<strong>Rot</strong> — Falleröffnung<br>Anamnese' },
+    empty: { icon: '☆', label: '<strong>Leer</strong> — Verlauf<br>Krise' },
+    dot:   { icon: '✦', label: '<strong>Punkt</strong> — Abschluss<br>Prognose' },
+  },
+  columns: {
+    type:       'Typ',
+    morph:      'Morphologie',
+    fn:         'Funktion',
+    confidence: 'Konf.',
+    folio:      'Folio',
+    principle:  'Sternprinzip',
+    note:       'Besonderheit',
+  },
+};

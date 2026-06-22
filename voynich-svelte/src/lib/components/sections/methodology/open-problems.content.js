@@ -1,0 +1,29 @@
+export const OPEN_PROBLEMS_CONTENT = {
+  title: 'Offene Probleme und ungelöste Widersprüche',
+  intro: 'Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen, die das System nicht erklärt. Eingeführt in v7.5.',
+  auditNote: {
+    title: 'Methodischer Vorbehalt',
+    textHtml: 'Das Mapping ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung. Die folgenden Probleme widersprechen der Hypothese nicht zwingend, müssen aber sichtbar bleiben. Interne Kohärenz beweist keine externe Gültigkeit.',
+  },
+  workingHypothesisLabel: 'Arbeitshypothese:',
+  severity: {
+    hoch:               'Schwere: hoch',
+    mittel:             'Schwere: mittel',
+    strukturell:        'Strukturell',
+    'niedrig-mittel':   'Schwere: niedrig–mittel',
+    'hoch (methodisch)':'Schwere: hoch (methodisch)',
+  },
+  status: {
+    offen:      'offen',
+    ausstehend: 'ausstehend',
+    moratorium: 'Moratorium aktiv',
+    gelöst:     'gelöst',
+  },
+  scheolBoxTitle: 'Scheol-Verteilungsstatistik (v7.5 formalisiert)',
+  scheolColumns: {
+    position: 'Strukturposition',
+    sheol:    'sheol/shol-Vorkommen',
+    other:    'Andere Lexeme',
+  },
+  scheolNote: 'Diese Verteilung ist nicht die eines zufällig platzierten Begriffs. Sie folgt präzise R6 (Zeilenabschluss sheol = Tod-Prognose) und R17 (shol apokor. medial / sheol Vollform final).',
+};

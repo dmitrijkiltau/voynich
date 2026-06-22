@@ -1,10 +1,8 @@
 <script>
-	import { STAR_TYPES, FOLIOS } from '$lib/margin-stars-data.js';
+	import { STAR_TYPES, FOLIOS } from './margin-stars.data.js';
 	import Box from '$lib/components/Box.svelte';
 	import { toStars } from '$lib';
-	import { CONTENT } from '$lib/content.js';
-
-	const C = CONTENT.marginStars;
+	import { MARGIN_STARS_CONTENT as C } from './margin-stars.content.js';
 </script>
 
 <section class="section" id="margin-stars">

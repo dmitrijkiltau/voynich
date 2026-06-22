@@ -1,14 +1,12 @@
 <script>
-	import { REFS } from '$lib/references-data.js';
+	import { REFS } from './references.data.js';
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
 	import { isConf5, toStars } from '$lib';
-	import { CONTENT } from '$lib/content.js';
+	import { REFERENCES_CONTENT as C } from './references.content.js';
 
 	let { onInsert } = $props();
-
-	const C = CONTENT.references;
 </script>
 
 {#snippet renderItem(/** @type {typeof REFS[number]} */ ref)}

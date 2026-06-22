@@ -1,10 +1,8 @@
 <script>
-	import { OPEN_PROBLEMS } from '$lib/open-problems-data.js';
+	import { OPEN_PROBLEMS } from './open-problems.data.js';
 	import Box from '$lib/components/Box.svelte';
 	import { slide } from 'svelte/transition';
-	import { CONTENT } from '$lib/content.js';
-
-	const C = CONTENT.openProblems;
+	import { OPEN_PROBLEMS_CONTENT as C } from './open-problems.content.js';
 
 	/** @type {Record<string, boolean>} */
 	let openState = $state(

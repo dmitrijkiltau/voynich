@@ -1,8 +1,8 @@
 <script>
 	import { STATS, STEM_WORDS, LEXICON_DERIVED } from '$lib';
-	import { getLexiconRules, LEXICON_ALIASES } from '$lib/lexicon-data.js';
-	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/grammar-data.js';
-	import { CONTENT } from '$lib/content.js';
+	import { getLexiconRules, LEXICON_ALIASES } from './lexicon.data.js';
+	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
+	import { LEXICON_CONTENT as C } from './lexicon.content.js';
 	import { SvelteSet } from 'svelte/reactivity';
 	import Chip from '$lib/components/Chip.svelte';
 	import Eva from '$lib/components/Eva.svelte';
@@ -11,8 +11,6 @@
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 
 	let { onInsert, filter = $bindable('') } = $props();
-
-	const C = CONTENT.lexicon;
 
 	const TABLES = [
 		{

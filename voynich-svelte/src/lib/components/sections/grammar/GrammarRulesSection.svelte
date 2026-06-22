@@ -49,7 +49,7 @@
 
 	/**
 	 * Split a semicolon-separated evidence string into discrete citation items.
-	 * The convention in grammar-rules-data.js is to separate citations with ';'.
+	 * The convention in components/sections/grammar/grammar-rules.data.js is to separate citations with ';'.
 	 * @param {string} evidence
 	 * @returns {string[]}
 	 */

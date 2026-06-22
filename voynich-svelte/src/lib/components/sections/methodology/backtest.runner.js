@@ -20,7 +20,7 @@
  *   'contains' — token.word includes check.word
  */
 
-import { deriveParagraphInfo, folioSlug } from './eva-utils.js';
+import { deriveParagraphInfo, folioSlug } from '$lib/eva-utils.js';
 
 /**
  * @typedef {{
@@ -67,7 +67,7 @@ export function deriveCheckCorpus(checks) {
 }
 
 const _folioModules = /** @type {Record<string, any>} */ (
-	import.meta.glob('./folios/*.json', { eager: true })
+	import.meta.glob('../../../folios/*.json', { eager: true })
 );
 
 /**
@@ -93,7 +93,7 @@ function wordMatches(tok, target, mode) {
 export function runCheck(check) {
 	const { folio, word, require: req, match: mode = 'exact', min = 1, para: targetPara } = check;
 	const slug = folioSlug(folio);
-	const mod = _folioModules[`./folios/${slug}.json`];
+	const mod = _folioModules[`../../../folios/${slug}.json`];
 	if (!mod) return { pass: null, found: 0, message: `${folio}: kein JSON` };
 
 	const data = /** @type {any} */ (mod.default ?? mod);

@@ -2,12 +2,12 @@
 	import { pushState, replaceState } from '$app/navigation';
 	import { STATS, FOLIO_SECTIONS } from '$lib';
 	import { CONTENT } from '$lib/content.js';
-	import TranslatorSection from '$lib/components/sections/TranslatorSection.svelte';
-	import ReferencesSection from '$lib/components/sections/ReferencesSection.svelte';
-	import SummarySection from '$lib/components/sections/SummarySection.svelte';
-	import GibberishSection from '$lib/components/sections/GibberishSection.svelte';
+	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
+	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
+	import SummarySection from '$lib/components/sections/home/SummarySection.svelte';
+	import GibberishSection from '$lib/components/sections/home/GibberishSection.svelte';
 	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
-  import MorphologyBuilder from '$lib/components/MorphologyBuilder.svelte';
+  import MorphologyBuilder from '$lib/components/sections/home/MorphologyBuilder.svelte';
 
 	let evaInput          = $state('');
 	let activeSection     = $state('abstract');

@@ -3,7 +3,7 @@
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
   import PageFooter from '$lib/components/PageFooter.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
-	import LexiconSection from '$lib/components/sections/LexiconSection.svelte';
+	import LexiconSection from '$lib/components/sections/lexicon/LexiconSection.svelte';
 
 	let activeSection = $state('lexicon');
 	let menuOpen      = $state(false);

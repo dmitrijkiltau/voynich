@@ -1,6 +1,6 @@
 <script>
-	import { GRAMMAR_SUFFIXES } from '$lib/grammar-data.js';
-	import { STEM_WORDS } from '$lib/lexicon-data.js';
+	import { GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
+	import { STEM_WORDS } from '$lib/components/sections/lexicon/lexicon.data.js';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 

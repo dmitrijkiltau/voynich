@@ -1,12 +1,12 @@
 /**
- * Derives lexicon metadata from folio transcription JSONs and backtest-data.js.
+ * Derives lexicon metadata from folio transcription JSONs and backtest.data.js.
  * Uses Vite's import.meta.glob for eager loading at build/dev time.
  *
  * Exported: getLexiconMeta(eva), TOKEN_INDEX
  */
 
-import { TESTED } from './backtest-data.js';
-import { deriveParagraphInfo, parseEvaLineTokens } from './eva-utils.js';
+import { TESTED } from '../methodology/backtest.data.js';
+import { deriveParagraphInfo, parseEvaLineTokens } from '$lib/eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions)
@@ -21,7 +21,7 @@ const ANCHOR_SET = new Set(
 // Structure: eva → [{folio, para, majority (siglen[]), agreedCount, totalCount}]
 
 const _folioModules = /** @type {Record<string, any>} */ (
-	import.meta.glob('./folios/*.json', { eager: true })
+	import.meta.glob('../../../folios/*.json', { eager: true })
 );
 
 /** @type {Record<string, {folio: string, para: string, majority: string[], agreedCount: number, totalCount: number}[]>} */
@@ -163,7 +163,7 @@ for (const mod of Object.values(_folioModules)) {
 /**
  * Collects per-folio evidence snippets for a rule, sourced directly from each folio's
  * `iconographic.rules[ruleId]` note. Folio-authored replacement for the legacy `notes`
- * field in grammar-rules-data.js. Membership = key presence; empty-string notes are
+ * field in components/sections/grammar/grammar-rules.data.js. Membership = key presence; empty-string notes are
  * membership-only (counted for folioCount, omitted from evidence text).
  * @param {string} ruleId
  * @returns {{ folio: string, note: string }[]}

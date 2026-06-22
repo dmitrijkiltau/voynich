@@ -1,13 +1,13 @@
-import { MAPPING, PREFIXES } from './mapping-data.js';
-import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './lexicon-data.js';
+import { MAPPING, PREFIXES } from './components/sections/methodology/mapping.data.js';
+import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './components/sections/lexicon/lexicon.data.js';
 import { FOLIO_PAGES, LACUNA } from './components/sections/folios/folio.data.js';
-import { RULES as _RAW_RULES, RULES_CHANGELOG } from './grammar-rules-data.js';
+import { RULES as _RAW_RULES, RULES_CHANGELOG } from './components/sections/grammar/grammar-rules.data.js';
 import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.data.js';
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
-import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
-import { deriveBacktestStats } from './backtest-runner.js';
+import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
+import { deriveBacktestStats } from './components/sections/methodology/backtest.runner.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
-         citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './lexicon-meta.js';
+         citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,

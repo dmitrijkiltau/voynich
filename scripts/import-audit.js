@@ -5,7 +5,7 @@
  * Handles:
  *   Folio blocks   (Section B) → voynich-svelte/src/lib/folios/*.json
  *   Lexicon blocks (Section C) → voynich-svelte/src/lib/lexicon-data.js
- *   Rules blocks   (Section D) → voynich-svelte/src/lib/grammar-rules-data.js
+ *   Rules blocks   (Section D) → voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js
  *
  * Input may be raw code-block text, or a Markdown file whose fenced code blocks
  * are extracted automatically.
@@ -23,10 +23,10 @@ const __dir = dirname(fileURLToPath(import.meta.url));
 const DRY   = !process.argv.includes('--write');
 
 const LEXICON_PATH  = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
-const RULES_PATH    = resolve(__dir, '../voynich-svelte/src/lib/grammar-rules-data.js');
+const RULES_PATH    = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js');
 const FOLIOS_DIR    = resolve(__dir, '../voynich-svelte/src/lib/folios');
 const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/backtest-data.js');
-const GRAMMAR_DATA_PATH = resolve(__dir, '../voynich-svelte/src/lib/grammar-data.js');
+const GRAMMAR_DATA_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar.data.js');
 
 // ── Generic helpers ───────────────────────────────────────────────────────────
 
@@ -1254,7 +1254,7 @@ function applyGrammarBlocks(grammarBlocks) {
   for (const { target, action, entries } of grammarBlocks) {
     const arrName = GRAMMAR_ARRAY_MAP[target];
     if (!arrName) { warnings.push(`unknown grammar target "${target}" — skipping`); continue; }
-    if (!arrays.has(arrName)) { warnings.push(`array "${arrName}" not found in grammar-data.js — skipping`); continue; }
+    if (!arrays.has(arrName)) { warnings.push(`array "${arrName}" not found in grammar.data.js — skipping`); continue; }
     const evaValues = arrays.get(arrName);
 
     for (const entry of entries) {

@@ -1,13 +1,11 @@
 <script>
-	import { STATS, TESTED } from '$lib/backtest-data.js';
-	import { deriveBacktestStats, deriveCheckCorpus } from '$lib/backtest-runner.js';
+	import { STATS, TESTED } from './backtest.data.js';
+	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
-	import { CONTENT } from '$lib/content.js';
+	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
-
-	const C = CONTENT.backtest;
 
 	const { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, statRows: derivedStats } =
 		deriveBacktestStats(TESTED, STATS);

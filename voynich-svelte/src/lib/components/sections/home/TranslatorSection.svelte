@@ -2,15 +2,13 @@
 	import { STATS, PREFIXES, LEXICON, FOLIO_PAGES, isConf5 } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
-	import { LEXICON_ALIASES, getLexiconKind } from '$lib/lexicon-data';
+	import { LEXICON_ALIASES, getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
 	import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 	import { slide } from 'svelte/transition';
-	import { CONTENT } from '$lib/content.js';
+	import { TRANSLATOR_CONTENT as C } from './translator.content.js';
 	import { toStars } from '$lib/star-utils.js';
 
 	let { input = $bindable('') } = $props();
-
-	const C = CONTENT.translator;
 
 	const EXAMPLES = [
 		{ label: 'f103r P.23', text: 'daiin sheckhy lchedy chckhy shol' },

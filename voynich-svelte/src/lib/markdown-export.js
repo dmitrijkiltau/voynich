@@ -1,15 +1,15 @@
 import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED } from './index.js';
-import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar-data.js';
-import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
-import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './backtest-runner.js';
-import { CLASSES } from './word-classes-data.js';
+import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
+import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
+import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './components/sections/methodology/backtest.runner.js';
+import { CLASSES } from './components/sections/methodology/word-classes.data.js';
 import { COMPARISON } from './components/sections/folios/language-a.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
-import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './margin-stars-data.js';
-import { REFS } from './references-data.js';
-import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology-data.js';
-import { OPEN_PROBLEMS } from './open-problems-data.js';
-import { getLexiconRules, LEXICON_ALIASES } from './lexicon-data.js';
+import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
+import { REFS } from './components/sections/home/references.data.js';
+import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
+import { OPEN_PROBLEMS } from './components/sections/methodology/open-problems.data.js';
+import { getLexiconRules, LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
 import { CONTENT } from './content.js';
 
 /** @type {Record<string, string[]>} */

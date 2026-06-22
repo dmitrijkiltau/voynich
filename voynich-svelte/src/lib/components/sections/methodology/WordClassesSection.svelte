@@ -1,11 +1,9 @@
 <script>
-	import { CLASSES } from '$lib/word-classes-data.js';
+	import { CLASSES } from './word-classes.data.js';
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
-	import { CONTENT } from '$lib/content.js';
-
-	const C = CONTENT.wordClasses;
+	import { WORD_CLASSES_CONTENT as C } from './word-classes.content.js';
 </script>
 
 <section class="section" id="word-classes">

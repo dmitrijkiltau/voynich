@@ -1,9 +1,7 @@
 <script>
   import { STATS } from '$lib';
   import Box from '$lib/components/Box.svelte';
-  import { CONTENT } from '$lib/content.js';
-
-  const C = CONTENT.summary;
+  import { SUMMARY_CONTENT as C } from './summary.content.js';
 </script>
 
 <section class="section" id="abstract">
