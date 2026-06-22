@@ -6,12 +6,10 @@
 	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
 	import SummarySection from '$lib/components/sections/home/SummarySection.svelte';
 	import GibberishSection from '$lib/components/sections/home/GibberishSection.svelte';
-	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
-  import MorphologyBuilder from '$lib/components/sections/home/MorphologyBuilder.svelte';
+	import MorphologyBuilder from '$lib/components/sections/home/MorphologyBuilder.svelte';
+	import { evaBar } from '$lib/eva-bar.svelte.js';
 
-	let evaInput          = $state('');
-	let activeSection     = $state('abstract');
-	let translatorVisible = $state(false);
+	let activeSection = $state('abstract');
 
 	function openPalette() {
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
@@ -21,7 +19,7 @@
 		const el = document.querySelector('#translator-tool .eva-input');
 		if (!el) return;
 		const obs = new IntersectionObserver(
-			([entry]) => { translatorVisible = entry.isIntersecting; },
+			([entry]) => { evaBar.hidden = entry.isIntersecting; },
 			{ threshold: 0.05 }
 		);
 		obs.observe(el);
@@ -93,11 +91,6 @@
 	}
 
 	/** @param {string} text */
-	function insertEva(text) {
-		const cur = evaInput;
-		evaInput = cur + (cur && !cur.endsWith(' ') ? ' ' : '') + text + ' ';
-	}
-
 	const NAV_ITEMS = CONTENT.nav;
 </script>
 
@@ -172,7 +165,7 @@
 	<SummarySection />
 
 	<!-- ÜBERSETZER-TOOL -->
-	<TranslatorSection bind:input={evaInput} />
+	<TranslatorSection bind:input={evaBar.text} />
 
 	<section>
 		<h3>Morphologie-Baukasten</h3>
@@ -180,7 +173,7 @@
 	</section>
 
 	<!-- REFERENZEN -->
-	<ReferencesSection onInsert={insertEva} />
+	<ReferencesSection onInsert={evaBar.insert} />
 
 	<!-- GIBBERISH-TEST -->
 	<GibberishSection />
@@ -197,7 +190,6 @@
 	</footer>
 </main>
 
-<FloatingEvaBar bind:input={evaInput} onTranslate={() => scrollTo('translator-tool')} hidden={translatorVisible} />
 
 <style>
 	/* ── Main content ───────────────────────────────────── */

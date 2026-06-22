@@ -1,13 +1,13 @@
 <script>
 	import { STATS, LEXICON } from '$lib';
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
-  import PageFooter from '$lib/components/PageFooter.svelte';
+	import PageFooter from '$lib/components/PageFooter.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import LexiconSection from '$lib/components/sections/lexicon/LexiconSection.svelte';
+	import { evaBar } from '$lib/eva-bar.svelte.js';
 
 	let activeSection = $state('lexicon');
 	let menuOpen      = $state(false);
-	let evaInput      = $state('');
 	let lexiconFilter = $state('');
 </script>
 
@@ -31,7 +31,7 @@
 		/>
 
 		<div class="section" id="lexicon">
-			<LexiconSection onInsert={(/** @type {string} */ eva) => { evaInput += eva + ' '; }} bind:filter={lexiconFilter} />
+			<LexiconSection onInsert={evaBar.insert} bind:filter={lexiconFilter} />
 		</div>
 
 		<PageFooter 

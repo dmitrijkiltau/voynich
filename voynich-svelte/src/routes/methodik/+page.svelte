@@ -4,6 +4,7 @@
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import MethodologySection from '$lib/components/sections/methodology/MethodologySection.svelte';
 	import MappingSection from '$lib/components/sections/methodology/MappingSection.svelte';
+	import { evaBar } from '$lib/eva-bar.svelte.js';
 	import BacktestSection from '$lib/components/sections/methodology/BacktestSection.svelte';
 	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
 	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
@@ -58,7 +59,7 @@
 
 		<!-- Zeichenmapping -->
 		<div class="section" id="mapping">
-			<MappingSection />
+			<MappingSection onInsert={evaBar.insert} />
 		</div>
 
 		<!-- Rückwärtstest -->

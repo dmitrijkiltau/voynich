@@ -1,12 +1,21 @@
 <script>
 	import '../app.css';
 	import { STATS } from '$lib';
+	import { goto } from '$app/navigation';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
+	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
 	import LandingHeader from '$lib/components/LandingHeader.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
+	import { evaBar } from '$lib/eva-bar.svelte.js';
 
 	let { children } = $props();
+
+	function onTranslate() {
+		const el = document.getElementById('translator-tool');
+		if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		else goto('/#translator-tool');
+	}
 
 	let scrollProgress = $state(0);
 	let paletteOpen = $state(false);
@@ -65,6 +74,8 @@
 <ContextPanel />
 
 {@render children()}
+
+<FloatingEvaBar bind:input={evaBar.text} hidden={evaBar.hidden} {onTranslate} />
 
 <style>
 	.reading-progress {
