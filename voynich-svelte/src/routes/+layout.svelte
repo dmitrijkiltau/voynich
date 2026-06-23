@@ -1,6 +1,5 @@
 <script>
 	import '../app.css';
-	import { STATS } from '$lib';
 	import { goto } from '$app/navigation';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';

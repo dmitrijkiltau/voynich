@@ -493,7 +493,6 @@
 
 	/* Print */
 	@media print {
-		.reading-progress,
 		.mobile-header,
 		.menu-overlay,
 		.sidebar { display: none !important; }
