@@ -29,16 +29,6 @@
     coloring:    'Färbung',
   };
 
-  const SECTION_HUE = {
-    q01:'green', q02:'green', q03:'green', q04:'green', q05:'green',
-    q06:'green', q07:'green',
-    q08:'blue',  q09:'blue',
-    q10:'gold',  q11:'gold',  q12:'gold',  q13:'gold',
-    q14:'red',
-    q15:'blue',  q16:'blue',  q17:'blue',  q18:'blue',  q19:'blue',
-    q20:'red',
-  };
-
   const ST_LABEL = {
     done:      'übersetzt',
     confirmed: 'analysiert',
@@ -76,13 +66,16 @@
     return `https://voynich.nu/${quire}/f${m[1].padStart(3, '0')}${m[2]}_tr.txt`;
   }
 
+  /** @param {Record<string, Record<string, string>>} lines */
   function deriveTranscribersInfo(lines) {
     const paragraphs = Object.keys(lines);
     const total = paragraphs.length;
+    /** @type {Record<string, string[]>} */
     const siglenParas = {};
     for (const [para, variants] of Object.entries(lines)) {
       for (const s of Object.keys(variants)) { (siglenParas[s] ??= []).push(para); }
     }
+    /** @type {Record<string, SvelteSet<string>>} */
     const divTokens = {};
     for (const [para, variants] of Object.entries(lines)) {
       if (Object.keys(variants).length < 2) continue;
@@ -107,7 +100,7 @@
       siglen.sort();
       const isAll = paras.length === total;
       const paraStr = isAll ? `${paras[0]}–${paras[total - 1]}` : paras.join('/');
-      const div = [...new Set(siglen.flatMap(s => [...(divTokens[s] ?? [])]))].slice(0, 5);
+      const div = [...new Set(siglen.flatMap((/** @type {string} */ s) => [...(divTokens[s] ?? [])]))].slice(0, 5);
       let label = isAll ? `${paraStr} (alle Paragraphen), n=${siglen.length}` : `${paraStr} (${paras.length} von ${total})`;
       if (div.length) label += ` — abweichend: ${div.join(', ')}`;
       return { siglen, label };
@@ -116,7 +109,7 @@
       siglen.sort();
       const isAll = paras.length === total;
       const paraStr = isAll ? `${paras[0]}–${paras[total - 1]}` : paras.join('/');
-      const hasDivergences = siglen.some(s => divTokens[s]?.size > 0);
+      const hasDivergences = siglen.some((/** @type {string} */ s) => divTokens[s]?.size > 0);
       let line = `${paraStr}: n=${siglen.length} (${siglen.join('/')})`;
       if (hasDivergences) line += ' — Divergenzen erkannt';
       return line;
@@ -236,8 +229,8 @@
 
           {#if ico.rules?.length}
             <ChipsSection label="Ikonographische Regeln">
-              {#each Object.entries(ico.rules) as [ruleId, desc] (ruleId)}
-                <Chip variant="red" title={desc}>{ruleId}</Chip>
+              {#each (Array.isArray(ico.rules) ? ico.rules.map((/** @type {string} */ r) => [r, '']) : Object.entries(ico.rules)) as [ruleId, desc] (ruleId)}
+                <Chip variant="red" title={desc || undefined}>{ruleId}</Chip>
               {/each}
             </ChipsSection>
           {/if}
