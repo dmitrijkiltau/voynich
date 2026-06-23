@@ -230,7 +230,7 @@
           {#if ico.rules?.length}
             <ChipsSection label="Ikonographische Regeln">
               {#each (Array.isArray(ico.rules) ? ico.rules.map((/** @type {string} */ r) => [r, '']) : Object.entries(ico.rules)) as [ruleId, desc] (ruleId)}
-                <Chip variant="red" title={desc || undefined}>{ruleId}</Chip>
+                <Chip variant="red" href="/grammatik#rule-{ruleId}">{ruleId}</Chip>
               {/each}
             </ChipsSection>
           {/if}
