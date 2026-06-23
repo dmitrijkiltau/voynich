@@ -105,10 +105,6 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Suche · Voynich Mapping</title>
-</svelte:head>
-
 {#if open}
 	<div class="backdrop" onclick={close} role="presentation"></div>
 	<div class="palette" role="dialog" aria-label="Befehlspalette">

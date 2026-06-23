@@ -29,18 +29,18 @@
 	{/if}
 
 	<div class="sidebar-stats" class:stats-top={navItems.length === 0}>
-		<div class="sidebar-stat">
+		<a href="/lexikon" class="sidebar-stat">
 			<span class="ss-n">{stats.lexicon}</span>
 			<span class="lbl-2xs ss-l">Lexikon</span>
-		</div>
-		<div class="sidebar-stat">
+		</a>
+		<a href="/grammatik#regeln" class="sidebar-stat">
 			<span class="ss-n">{stats.rules}</span>
 			<span class="lbl-2xs ss-l">Regeln</span>
-		</div>
-		<div class="sidebar-stat sidebar-stat--full">
+		</a>
+		<a href="/methodik#backtest" class="sidebar-stat sidebar-stat--full">
 			<span class="ss-n">{stats.backtest}</span>
 			<span class="lbl-2xs ss-l">Rückwärtstest</span>
-		</div>
+		</a>
 	</div>
 
 	<button class="print-btn" onclick={() => window.print()} title="Exportieren oder drucken">
@@ -138,6 +138,7 @@
 			background: rgba(255, 255, 255, .3);
 			border: 1px solid var(--parch-dk);
 			border-radius: var(--radius);
+			text-decoration: none;
 
 			& .ss-n {
 				display: block;

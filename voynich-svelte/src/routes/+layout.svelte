@@ -54,15 +54,6 @@
 	});
 </script>
 
-<svelte:head>
-	<title>Voynich Mapping {STATS.version} · {STATS.date}</title>
-	<meta
-		name="description"
-		content="Hypothese: Das Voynich-Manuskript ist ein konsistentes EVA-zu-Hebräisch-Aramäisch-Mapping mit festem Zeichenmapping, Lexikon und Grammatikregeln."
-	/>
-	<link rel="icon" href="/favicon.svg" />
-</svelte:head>
-
 <div class="reading-progress" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin="0" aria-valuemax="100" aria-label="Lesefortschritt">
 	<div class="reading-progress-fill" style="width: {scrollProgress}%"></div>
 </div>

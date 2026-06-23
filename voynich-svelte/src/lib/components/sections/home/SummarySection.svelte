@@ -37,14 +37,6 @@
       @container (min-width: 768px) {
         grid-template-columns: minmax(320px, 568px) minmax(320px, 640px);
       }
-
-      & .abstract-changelog {
-        grid-column: 1 / -1;
-      }
-
-      & .abstract-changelog {
-        margin-top: 2rem;
-      }
     }
   }
 </style>

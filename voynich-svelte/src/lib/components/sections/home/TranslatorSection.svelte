@@ -184,10 +184,11 @@
 	<div class="tool">
 		<div class="tool-intro">
 			<p class="dropcap">{@html C.intro}</p>
-			<Box variant="red" title={C.methodNote.title} class="method-note">
-				<p style="margin:0">{@html C.methodNote.text(STATS.lexicon.toString())}</p>
-			</Box>
 		</div>
+		
+		<Box variant="red" title={C.methodNote.title} class="method-note">
+			<p style="margin:0">{@html C.methodNote.text(STATS.lexicon.toString())}</p>
+		</Box>
 
 		<div class="tool-area" aria-label={C.title}>
 			<!-- ── Top grid: Input | Folio ── -->
@@ -416,16 +417,17 @@
 <style>
   .tool {
     display: flex;
+		justify-content: space-between;
     flex-wrap: wrap;
     gap: 0 2rem;
 
-    & > .tool-intro {
+    & > .tool-intro, & > :global(.method-note) {
       flex: 0 1 480px;
+    }
 
-      & :global(.method-note) {
-        margin-top: .9rem;
-        font-size: var(--text-sm);
-      }
+    & :global(.method-note) {
+      margin-top: .9rem;
+      font-size: var(--text-sm);
     }
   }
 

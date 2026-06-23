@@ -142,8 +142,7 @@
 
 		<PageFooter
 			subtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
-			disclaimer="Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.<br>
-		Konfidenzbewertungen beziehen sich auf Konsistenz im vorliegenden Korpus."
+			disclaimer="Dieses Mapping ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.<br>Konfidenzbewertungen beziehen sich auf Konsistenz im vorliegenden Korpus."
 		/>
 	</main>
 </div>
@@ -216,7 +215,7 @@
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 1.2rem;
-		padding: 0 0 2.5rem;
+		padding: 5rem 0;
 
 		@media (max-width: 768px) { grid-template-columns: 1fr; }
 	}

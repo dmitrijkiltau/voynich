@@ -17,7 +17,7 @@ const _NAV = [
   { id: 'mapping',         label: 'Zeichenmapping',   route: '/methodik#mapping' },
   { id: 'lexicon',         label: 'Lexikon',          route: '/lexikon/' },
   { id: 'grammar',         label: 'Grammatik',        route: '/grammatik/' },
-  { id: 'grammar-rules',   label: 'Grammatikregeln',  route: '/grammatik#grammar-rules' },
+  { id: 'rules',   label: 'Grammatikregeln',  route: '/grammatik#regeln' },
   { id: 'backwards-test',  label: 'Rückwärtstest',    route: '/methodik#backwards-test' },
   { id: 'references',      label: 'Referenzen',       route: '/' },
   { id: 'word-classes',    label: 'Wortklassen',      route: '/' },
