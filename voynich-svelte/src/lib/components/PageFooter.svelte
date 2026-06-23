@@ -1,13 +1,16 @@
 <script>
   import { STATS } from "$lib";
 
-  let { subtitle = ''} = $props();
+  let { subtitle = '', disclaimer = '' } = $props();
 </script>
 
 <footer class="page-footer">
 	<p>Voynich-Manuskript Mapping · Version {STATS.version} · {STATS.date}</p>
 	{#if subtitle}
-		<p>{subtitle}</p>
+		<p>{@html subtitle}</p>
+	{/if}
+	{#if disclaimer}
+		<p class="disclaimer">{@html disclaimer}</p>
 	{/if}
 	<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">Impressum & Datenschutz</a>
 </footer>

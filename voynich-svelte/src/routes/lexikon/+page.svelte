@@ -1,10 +1,12 @@
 <script>
-	import { STATS, LEXICON } from '$lib';
+	import { STATS } from '$lib';
 	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
 	import PageFooter from '$lib/components/PageFooter.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import LexiconSection from '$lib/components/sections/lexicon/LexiconSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
+
+	const navItems = [{ id: 'lexicon', label: 'Lexikon' }];
 
 	let activeSection = $state('lexicon');
 	let menuOpen      = $state(false);
@@ -20,14 +22,20 @@
 	<DashboardSidebar
 		bind:activeId={activeSection}
 		bind:menuOpen
+		{navItems}
 		stats={STATS}
+		onNavigate={(/** @type {string} */ id) => {
+			document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			activeSection = id;
+			menuOpen = false;
+		}}
 	/>
 
 	<main class="main-content">
 		<PageHeader
 			kicker="Voynich-Manuskript · Version {STATS.version}"
 			title="Lexikon"
-			subtitle="{LEXICON.filter(e => !e.candidate).length} bestätigte Einträge · Hebräisch-Aramäisch"
+			subtitle="{STATS.lexicon} bestätigte Einträge · Hebräisch-Aramäisch"
 		/>
 
 		<div class="section" id="lexicon">
