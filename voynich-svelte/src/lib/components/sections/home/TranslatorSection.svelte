@@ -29,12 +29,12 @@
 
 	// ── Folio JSON eager-load (shared pattern with FolioRegister) ────────────
 	const _folios = /** @type {Record<string, any>} */ (
-		import.meta.glob('../../folios/*.json', { eager: true })
+		import.meta.glob('../../../folios/*.json', { eager: true })
 	);
 
 	/** @param {string} pageId @returns {any} */
 	function getLocalFolioData(pageId) {
-		const mod = _folios[`../../folios/${folioSlug(pageId)}.json`];
+		const mod = _folios[`../../../folios/${folioSlug(pageId)}.json`];
 		return mod ? (mod.default ?? mod) : null;
 	}
 
