@@ -1,17 +1,18 @@
 <script>
-  let { kicker, title, subtitle } = $props();
+  let { kicker, title, subtitle, children } = $props();
 </script>
 
 <header class="page-header">
   <div class="lbl-xs kicker">{kicker}</div>
   <h1>{title}</h1>
   <p class="subtitle">{subtitle}</p>
+  {@render children?.()}
 </header>
 
 <style>
   .page-header {
     text-align: center;
-    padding: 4rem 0 2rem;
+    padding: 4rem 0 1.5rem;
     margin-bottom: 2rem;
     border-bottom: 1.5px solid var(--border);
 

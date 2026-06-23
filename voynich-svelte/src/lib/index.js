@@ -1,6 +1,7 @@
 import { MAPPING, PREFIXES } from './components/sections/methodology/mapping.data.js';
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './components/sections/lexicon/lexicon.data.js';
 import { FOLIO_PAGES, LACUNA } from './components/sections/folios/folio.data.js';
+import { totals as _folioTotals } from './components/sections/folios/folio-register.data.js';
 import { RULES as _RAW_RULES, RULES_CHANGELOG } from './components/sections/grammar/grammar-rules.data.js';
 import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.data.js';
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
@@ -98,7 +99,7 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
   deriveBacktestStats(TESTED, BACKTEST_STATS);
 const _compact     = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
-const _foliosTotal = FOLIO_PAGES.reduce((/** @type {number} */ s, /** @type {{pages: string[]}} */ q) => s + q.pages.length, 0) - LACUNA.size;
+
 
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
@@ -121,7 +122,7 @@ export const STATS = {
   foliosB: buildFolioRangeStr(_bFolios),
   foliosAB: buildFolioRangeStr(_abFolios),
   foliosAll: buildFolioRangeStr(FOLIO_IDS),
-  foliosAnalyzed: FOLIO_IDS.length,
-  foliosTotal: _foliosTotal,
-  folioCoverage: Math.round((FOLIO_IDS.length / _foliosTotal) * 100),
+  foliosAnalyzed: _folioTotals.totalDone + _folioTotals.totalConfirmed,
+  foliosTotal: _folioTotals.totalAnalyzable,
+  folioCoverage: Math.round(_folioTotals.pctAnalyzed),
 };

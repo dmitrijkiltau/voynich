@@ -84,14 +84,14 @@
 			kicker="Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}"
 			title="Die Entschlüsselung des Voynich-Manuskripts"
 			subtitle="Linguistische Analyse auf Basis hebräisch-aramäischer Wurzeln"
-		/>
+		>
+			<button class="cmd-bar" onclick={openPalette}>
+				<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>
+				<kbd class="cmd-kbd">⌘K</kbd>
+			</button>
+		</PageHeader>
 
-		<button class="cmd-bar" onclick={openPalette}>
-			<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>
-			<kbd class="cmd-kbd">⌘K</kbd>
-		</button>
-
-		<div class="overview">
+		<section class="overview">
 			<div class="ov-card">
 				<div class="ov-kpi">
 					<div class="kpi-ring" style="--pct: {STATS.folioCoverage}">
@@ -125,7 +125,7 @@
 				<p class="ov-desc">Formale Restriktionen und statistische Validierung gegen Pseudo-Übersetzungen.</p>
 				<a href="/grammatik" class="ov-cta">Regeln & Validierung prüfen →</a>
 			</div>
-		</div>
+		</section>
 
 		<SummarySection />
 
@@ -174,7 +174,7 @@
 	}
 
 	.cmd-bar {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
 		gap: 1rem;
 		width: min(540px, 90%);
@@ -185,8 +185,7 @@
 		cursor: pointer;
 		transition: all var(--t-norm);
 		font-family: var(--font-serif);
-		margin: 1.5rem auto 2rem;
-		display: flex;
+		margin: 1.5rem auto 0;
 
 		&:hover {
 			border-color: var(--gold);
@@ -218,7 +217,6 @@
 		grid-template-columns: repeat(3, 1fr);
 		gap: 1.2rem;
 		padding: 0 0 2.5rem;
-		border-bottom: 1px solid var(--parch-dk);
 
 		@media (max-width: 768px) { grid-template-columns: 1fr; }
 	}
@@ -239,6 +237,7 @@
 		justify-content: center;
 		align-items: center;
 		padding-bottom: .2rem;
+		min-height: 74px;
 	}
 
 	.ov-num {
