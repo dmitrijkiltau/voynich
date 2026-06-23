@@ -1,0 +1,374 @@
+/**
+ * Derives lexicon metadata from folio transcription JSONs and backtest.data.js.
+ * Uses Vite's import.meta.glob for eager loading at build/dev time.
+ *
+ * Exported: getLexiconMeta(eva), TOKEN_INDEX
+ */
+
+import { TESTED } from '../methodology/backtest.data.js';
+import { deriveParagraphInfo, parseEvaLineTokens } from '$lib/eva-utils.js';
+
+// ── Anchor set ────────────────────────────────────────────────────────────────
+// Typ-I backtest predictions that are simple EVA forms (no compound expressions)
+const ANCHOR_SET = new Set(
+	TESTED
+		.filter(e => e.type === 'I' && !/[\s·.]/.test(e.pred))
+		.map(e => e.pred)
+);
+
+// ── Token index ───────────────────────────────────────────────────────────────
+// Built eagerly from all available folio JSONs.
+// Structure: eva → [{folio, para, majority (siglen[]), agreedCount, totalCount}]
+
+const _folioModules = /** @type {Record<string, any>} */ (
+	import.meta.glob('../../../folios/*.json', { eager: true })
+);
+
+/** @type {Record<string, {folio: string, para: string, majority: string[], agreedCount: number, totalCount: number}[]>} */
+export const TOKEN_INDEX = {};
+
+/** Maps folio ID → Currier language class: 'A', 'B', or null (unknown/transitional q05). */
+export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
+
+/** Tokens that appear at two or more consecutive positions in at least one paragraph (R19 signal). */
+export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
+
+for (const mod of Object.values(_folioModules)) {
+	const data = /** @type {any} */ (mod.default ?? mod);
+	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
+	if (!paragraphs) continue;
+	const folio = /** @type {string} */ (data.folio);
+
+	const langClass = /** @type {string} */ (data.languageClass ?? '');
+	const _numMatch = folio.match(/^f(\d+)/);
+	const folioNum = _numMatch ? parseInt(_numMatch[1], 10) : null;
+	// langClass is now a short code ("A", "B", "AB") or a legacy long form or empty
+	FOLIO_LANG[folio] = langClass === 'A' || langClass.includes('Sprache A') ? 'A'
+	                  : langClass === 'B' || langClass.includes('Sprache B') ? 'B'
+	                  : langClass === 'AB'                                    ? 'A' // treat AB as A for corpus split
+	                  : folioNum === null                                     ? null
+	                  : folioNum <= 32                                        ? 'A'
+	                  : folioNum <= 40                                        ? null
+	                  :                                                         'B';
+
+	for (const [para, variants] of Object.entries(paragraphs)) {
+		const info = deriveParagraphInfo(para, variants);
+		const totalCount = Object.keys(variants).length;
+
+		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
+		const siglenWordSets = Object.entries(variants).map(([s, line]) => ({
+			s,
+			words: new Set(parseEvaLineTokens(line).map(t => t.word)),
+		}));
+
+		for (let i = 1; i < info.tokens.length; i++) {
+			if (info.tokens[i].word === info.tokens[i - 1].word) CONSECUTIVE_TOKENS.add(info.tokens[i].word);
+		}
+
+		const seenInPara = new Set();
+		for (const tok of info.tokens) {
+			if (seenInPara.has(tok.word)) continue;
+			seenInPara.add(tok.word);
+			const majority = siglenWordSets.filter(({ words }) => words.has(tok.word)).map(({ s }) => s);
+			(TOKEN_INDEX[tok.word] ??= []).push({ folio, para, majority, agreedCount: majority.length, totalCount });
+		}
+	}
+}
+
+// ── Corpus totals ─────────────────────────────────────────────────────────────
+// Count distinct A- and B-folios across all loaded JSONs (for 20 % threshold).
+
+let _totalA = 0, _totalB = 0;
+for (const lang of Object.values(FOLIO_LANG)) {
+	if (lang === 'A') _totalA++;
+	else if (lang === 'B') _totalB++;
+}
+
+/** Total number of Currier-A folio files loaded. */
+export const TOTAL_A = _totalA;
+
+/** Total number of Currier-B folio files loaded. */
+export const TOTAL_B = _totalB;
+
+// ── Folio ID list and range formatting ───────────────────────────────────────
+
+/** Extended sort key: handles multi-page suffixes (f67r1, f67r2 …) and places non-numeric IDs last. */
+function _extFolioOrder(/** @type {string} */ id) {
+	const m = id.match(/^f(\d+)([rv])(\d*)$/);
+	if (!m) return 999999;
+	return parseInt(m[1]) * 10000 + (m[2] === 'r' ? 0 : 5000) + parseInt(m[3] || '0');
+}
+
+/** Sorted list of all loaded folio IDs (those with transcription paragraphs). */
+export const FOLIO_IDS = /** @type {string[]} */ (
+	Object.keys(FOLIO_LANG).sort((a, b) => _extFolioOrder(a) - _extFolioOrder(b))
+);
+
+/**
+ * Convert a sorted list of folio IDs into a compact range string.
+ * Adjacent folio numbers (same or +1) are collapsed into "first–last".
+ * A simple r+v pair of the same folio is written as "fNr/v".
+ * @param {string[]} ids
+ * @returns {string}
+ */
+export function buildFolioRangeStr(/** @type {string[]} */ ids) {
+	if (!ids.length) return '';
+	/** @type {string[][]} */
+	const runs = [];
+	let run = [ids[0]];
+	for (let i = 1; i < ids.length; i++) {
+		const prev = ids[i - 1];
+		const curr = ids[i];
+		const pn = parseInt((prev.match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
+		const cn = parseInt((curr.match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
+		if (!isNaN(pn) && !isNaN(cn) && cn <= pn + 1) {
+			run.push(curr);
+		} else {
+			runs.push(run);
+			run = [curr];
+		}
+	}
+	runs.push(run);
+	return runs.map(r => {
+		if (r.length === 1) return r[0];
+		const m0 = r[0].match(/^f(\d+)([rv])(\d*)$/);
+		const mN = r[r.length - 1].match(/^f(\d+)([rv])(\d*)$/);
+		if (r.length === 2 && m0 && mN && m0[1] === mN[1] && m0[2] === 'r' && mN[2] === 'v' && !m0[3] && !mN[3]) {
+			return `f${m0[1]}r/v`;
+		}
+		return `${r[0]}–${r[r.length - 1]}`;
+	}).join(', ');
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+/** Sort key for folio IDs: f1r < f1v < f2r < f2v … */
+function folioOrder(/** @type {string} */ id) {
+	const m = id.match(/^f(\d+)([rv])/);
+	return m ? parseInt(m[1]) * 2 + (m[2] === 'r' ? 0 : 1) : 9999;
+}
+
+// ── Rule folio index ─────────────────────────────────────────────────────────
+
+/** Maps rule ID → folio IDs that explicitly cite it in iconographic.rules */
+export const RULE_FOLIO_INDEX = /** @type {Record<string, string[]>} */ ({});
+for (const mod of Object.values(_folioModules)) {
+	const data = /** @type {any} */ (mod.default ?? mod);
+	const folio = /** @type {string} */ (data.folio);
+	for (const ruleId of Object.keys(data.iconographic?.rules ?? {})) {
+		(RULE_FOLIO_INDEX[ruleId] ??= []).push(folio);
+	}
+}
+
+/**
+ * Collects per-folio evidence snippets for a rule, sourced directly from each folio's
+ * `iconographic.rules[ruleId]` note. Folio-authored replacement for the legacy `notes`
+ * field in components/sections/grammar/grammar-rules.data.js. Membership = key presence; empty-string notes are
+ * membership-only (counted for folioCount, omitted from evidence text).
+ * @param {string} ruleId
+ * @returns {{ folio: string, note: string }[]}
+ */
+export function getRuleEvidenceFromFolios(ruleId) {
+	const out = [];
+	for (const mod of Object.values(_folioModules)) {
+		const data = /** @type {any} */ (mod.default ?? mod);
+		const note = data.iconographic?.rules?.[ruleId];
+		if (note === undefined) continue;
+		out.push({ folio: /** @type {string} */ (data.folio), note: note || '' });
+	}
+	return out.sort((a, b) => _extFolioOrder(a.folio) - _extFolioOrder(b.folio));
+}
+
+/**
+ * Derive metadata for a grammar rule from token occurrences + iconographic references.
+ * `tokens` are diagnostic EVA forms whose corpus distribution evidences the rule's scope.
+ * confidenceStars is intentionally NOT floored here — rule confidence reflects structural
+ * validation depth, not mere token frequency.
+ *
+ * @param {{ id: string, tokens?: string[] }} rule
+ * @returns {{
+ *   r43: boolean,
+ *   folioIds: string[],
+ *   folioCount: number,
+ * }}
+ */
+export function getRuleMeta(rule) {
+	const { id, tokens = [] } = rule;
+	const folioSet = new Set();
+
+	for (const tok of tokens) {
+		for (const occ of (TOKEN_INDEX[tok] ?? [])) {
+			if (occ.agreedCount / occ.totalCount > 0.5) folioSet.add(occ.folio);
+		}
+	}
+	for (const fid of (RULE_FOLIO_INDEX[id] ?? [])) {
+		folioSet.add(fid);
+	}
+
+	const folioIds = [...folioSet].sort((a, b) => _extFolioOrder(a) - _extFolioOrder(b));
+	return { r43: folioIds.length >= 2, folioIds, folioCount: folioIds.length };
+}
+
+const FOLIO_CITATION_RE = /^(f\d{3}[rv]\d*)\b/;
+
+/**
+ * Extracts the distinct folio IDs cited in a rule's `notes` string
+ * (only items that begin with a folio ID — e.g. "f18v P.10: …").
+ * Items without a folio prefix (e.g. morphological example lists as in R2)
+ * are ignored, as they are not folio attestations.
+ * @param {string} notes
+ * @returns {string[]}
+ */
+export function citedFoliosFromNotes(notes) {
+	const items = (notes ?? '').split(';').map(s => s.trim());
+	/** @type {string[]} */
+	const folios = [];
+	for (const item of items) {
+		const m = item.match(FOLIO_CITATION_RE);
+		if (m && !folios.includes(m[1])) folios.push(m[1]);
+	}
+	return folios;
+}
+
+/**
+ * Dev-only drift check: compares the folios cited in `notes` against the
+ * mechanically computed `folioIds` (token index + iconographic.rules tags).
+ * Only meaningful for rules with a `tokens` array — for untokenized rules,
+ * `folioIds` depends on the audit state of the folio JSONs and may legitimately
+ * lag behind hand-curated `notes` (see README above).
+ * @param {{ id: string, tokens?: string[], notes?: string }} rule
+ * @param {string[]} computedFolioIds
+ * @returns {{ notesFolios: string[], missingFromComputed: string[] }}
+ */
+export function checkRuleEvidenceDrift(rule, computedFolioIds) {
+	const notesFolios = citedFoliosFromNotes(rule?.notes?.toString() ?? '');
+	const computedSet = new Set(computedFolioIds);
+	return {
+		notesFolios,
+		missingFromComputed: notesFolios.filter(f => !computedSet.has(f)),
+	};
+}
+
+// ── Public API ────────────────────────────────────────────────────────────────
+
+/**
+ * Derive metadata for a lexicon entry from folio transcriptions + backtest.
+ * Only covers folios that have a JSON file in src/lib/folios/.
+ *
+ * @param {string} eva
+ * @param {{ hasR40?: boolean, hasR41?: boolean }} [opts]
+ * @returns {{
+ *   isAnchor: boolean,
+ *   r43: boolean,
+ *   confFloor: number,
+ *   computedEvidence: string,
+ *   computedAnchorFolio: string,
+ *   folioCount: number,
+ *   corpusType: 'A' | 'B' | 'AB' | null,
+ *   corpusNote: 'A-dominant' | 'B-dominant' | null,
+ * }}
+ */
+export function getLexiconMeta(eva, { hasR40 = false, hasR41 = false } = {}) {
+	const isAnchor = ANCHOR_SET.has(eva);
+	// Only count occurrences where the majority of transcribers agreed on this token.
+	const occurrences = (TOKEN_INDEX[eva] ?? [])
+		.filter(occ => occ.agreedCount / occ.totalCount > 0.5);
+
+	/** @type {Record<string, {para: string, majority: string[], agreedCount: number, totalCount: number}[]>} */
+	const byFolio = {};
+	for (const { folio, para, majority, agreedCount, totalCount } of occurrences) {
+		(byFolio[folio] ??= []).push({ para, majority, agreedCount, totalCount });
+	}
+
+	const folioIds = Object.keys(byFolio).sort((a, b) => folioOrder(a) - folioOrder(b));
+	const r43 = folioIds.length >= 2;
+
+	// Corpus type must be known before confFloor (register-sensitive scoring).
+	const aFolioCount = folioIds.filter(f => FOLIO_LANG[f] === 'A').length;
+	const bFolioCount = folioIds.filter(f => FOLIO_LANG[f] === 'B').length;
+	const hasA   = aFolioCount > 0;
+	const hasB   = bFolioCount > 0;
+	const isOnlyB = hasB && !hasA;
+	const isAB    = hasA && hasB;
+
+	// Register-sensitive confidence floor:
+	// - B-only tokens cannot reach 5★ from folio count alone (frequent ≠ semantically understood)
+	// - Cross-register AB r43 → immediate 4★ (strongest R43 signal)
+	// - A-only r43 + ≥5 folios → 4★ (content-word evidence)
+	// - B-only 10+ folios → capped at 4★
+	const majorityFolioCount = folioIds.length;
+	const confFloor = majorityFolioCount >= 10 && !isOnlyB   ? 5
+	              : isAnchor                                   ? 4
+	              : isAB && r43                                ? 4
+	              : r43 && majorityFolioCount >= 5 && !isOnlyB ? 4
+	              : majorityFolioCount >= 10                   ? 4
+	              : r43                                        ? 3
+	              : hasR40 && hasR41                           ? 3
+	              : occurrences.length > 0                     ? 2
+	              : 1;
+
+	let computedEvidence = '';
+	let computedAnchorFolio = '';
+
+	if (folioIds.length > 0) {
+		const parts = [];
+		// When 4+ distinct folios: show para detail only for first 3, collapse the rest to folio-id only
+		const detailLimit = folioIds.length >= 4 ? 3 : Infinity;
+
+		for (let fi = 0; fi < folioIds.length; fi++) {
+			const fid = folioIds[fi];
+			const occList = byFolio[fid];
+			const isFirst = fi === 0;
+			const tag = isFirst ? ', Erstbeleg' : '';
+
+			if (fi >= detailLimit) {
+				parts.push(fid);
+				continue;
+			}
+
+			if (occList.length === 1) {
+				const { para, majority, agreedCount, totalCount } = occList[0];
+				const occ = `${fid} ${para} (${majority.join('/')} ${agreedCount}/${totalCount}${tag})`;
+				parts.push(occ);
+				if (isFirst) computedAnchorFolio = occ;
+			} else if (occList.length <= 3) {
+				const paraList = occList.map(o => o.para).join(', ');
+				parts.push(`${fid} (${paraList}${tag})`);
+				if (isFirst) {
+					const { para, majority, agreedCount, totalCount } = occList[0];
+					computedAnchorFolio = `${fid} ${para} (${majority.join('/')} ${agreedCount}/${totalCount}${tag})`;
+				}
+			} else if (occList.length <= 6) {
+				const paraFirst = occList[0].para;
+				const paraLast = occList[occList.length - 1].para;
+				parts.push(`${fid} (${paraFirst}–${paraLast}, ×${occList.length}${tag})`);
+				if (isFirst) {
+					const { para, majority, agreedCount, totalCount } = occList[0];
+					computedAnchorFolio = `${fid} ${para} (${majority.join('/')} ${agreedCount}/${totalCount}${tag})`;
+				}
+			} else {
+				parts.push(isFirst ? `${fid} (Erstbeleg)` : fid);
+				if (isFirst) {
+					const { para, majority, agreedCount, totalCount } = occList[0];
+					computedAnchorFolio = `${fid} ${para} (${majority.join('/')} ${agreedCount}/${totalCount}${tag})`;
+				}
+			}
+		}
+		computedEvidence = parts.join(', ');
+	}
+
+	const corpusType = /** @type {'A' | 'B' | 'AB' | null} */ (
+		hasA && hasB ? 'AB' : hasA ? 'A' : hasB ? 'B' : null
+	);
+
+	// 20 % threshold: flag register-dominant entries so the UI can display an info note.
+	const pctB = TOTAL_B > 0 ? bFolioCount / TOTAL_B : 0;
+	const pctA = TOTAL_A > 0 ? aFolioCount / TOTAL_A : 0;
+	const corpusNote = /** @type {'A-dominant' | 'B-dominant' | null} */ (
+		hasA && pctB < 0.20 ? 'A-dominant' :
+		hasB && pctA < 0.20 ? 'B-dominant' :
+		null
+	);
+
+	return { isAnchor, r43, confFloor, computedEvidence, computedAnchorFolio, folioCount: folioIds.length, corpusType, corpusNote };
+}

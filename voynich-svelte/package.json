@@ -1,7 +1,7 @@
 {
 	"name": "voynich-svelte",
 	"private": true,
-	"version": "9.4.1",
+	"version": "9.4.3",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
@@ -28,6 +28,7 @@
 		"vite": "^8.0.16"
 	},
 	"dependencies": {
+		"@rolldown/binding-linux-x64-gnu": "^1.0.3",
 		"marked": "^18.0.5"
 	}
 }

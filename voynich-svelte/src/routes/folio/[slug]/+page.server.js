@@ -1,17 +1,35 @@
-import { getFolioData, generateFolioMarkdown, slugToFolioId } from '$lib/folio-markdown.js';
-import { renderMarkdown } from '$lib/render-markdown.js';
-import { error } from '@sveltejs/kit';
+import { FOLIO_PAGES } from '$lib/index.js';
+import { getFolioData, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
+import { error, redirect } from '@sveltejs/kit';
 
 /** @type {import('./$types').PageServerLoad} */
-export function load({ params }) {
+export function load({ params, url }) {
 	const { slug } = params;
-	const data = getFolioData(slug);
+	const canonicalSlug = expandFolioSlug(slug);
 
-	if (!data) error(404, `Folio ${slug} nicht gefunden`);
+	if (slug !== canonicalSlug) {
+		redirect(301, url.origin + '/folio/' + canonicalSlug);
+	}
 
-	const folioId = slugToFolioId(slug);
-	const md = generateFolioMarkdown(folioId, data);
-	const { html, headings } = renderMarkdown(md);
+	const data = getFolioData(canonicalSlug);
 
-	return { html, headings, folioId, slug };
+	if (!data) error(404, `Folio ${canonicalSlug} nicht gefunden`);
+
+	const folioId = slugToFolioId(canonicalSlug);
+
+	const allFolios = FOLIO_PAGES.flatMap(q => q.pages);
+	const idx = allFolios.indexOf(folioId);
+	let prev = null;
+	let next = null;
+
+	if (idx > 0) {
+		const id = allFolios[idx - 1];
+		prev = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id };
+	}
+	if (idx < allFolios.length - 1) {
+		const id = allFolios[idx + 1];
+		next = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id };
+	}
+
+	return { folioData: data, folioId, slug: canonicalSlug, prev, next };
 }

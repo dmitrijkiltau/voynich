@@ -17,7 +17,7 @@
     "petersenRef": null,
     "pharmacology": "Ophthalmologische Indikation (shoiin = שׁוֹ+עַיִן, Doppelbeleg P.4+P.6, Rückwärtstest Typ II bestätigt)",
     "signals": "daiin 8× (Rekord, präsenzbasiert P.1×2, P.2×2, P.4, P.5×2, P.7); shoiin×2 (P.4, P.6 — Erstbeleg, Doppelbeleg auf demselben Folio); dy= Kolophon P.3; chckhan= Kolophon P.7 (Erstbeleg, Hapax auf diesem Folio, R43 offen)",
-    "confidenceStars": "★★★★"
+    "confidenceStars": 4
   },
   "iconographic": {
     "hasPlantMarker": false,
@@ -25,7 +25,7 @@
       "R14",
       "R21"
     ],
-    "illustrationType": "Eine einzelne, an den unteren und rechten Seitenrand reichende Pflanze, etwa zwei Drittel der Seitenhöhe einnehmend. Zwei links- und rechtsbündig gesetzte Textblöcke direkt oberhalb der Pflanze.",
+    "illustrationType": "Eine einzelne, an den unteren und rechten Foliorand reichende Pflanze, etwa zwei Drittel der Foliohöhe einnehmend. Zwei links- und rechtsbündig gesetzte Textblöcke direkt oberhalb der Pflanze.",
     "plantMorphology": {
       "radix": "Verzweigtes, beige-bräunliches Wurzelgeflecht mit mehreren fingerartigen Auswüchsen.",
       "caulis": "Zwei parallele, bogenförmig nach außen geneigte Stängel.",

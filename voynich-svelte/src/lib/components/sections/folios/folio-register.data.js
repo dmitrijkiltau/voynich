@@ -1,0 +1,94 @@
+import { FOLIO_PAGES, LACUNA } from './folio.data.js';
+import { folioSlug } from '$lib/eva-utils.js';
+
+const _folios = /** @type {Record<string, any>} */ (
+  import.meta.glob('../../../folios/*.json', { eager: true })
+);
+
+/** @param {string} pageId @returns {any} */
+function getFolioData(pageId) {
+  const mod = _folios[`../../../folios/${folioSlug(pageId)}.json`];
+  return mod ? (mod.default ?? mod) : null;
+}
+
+/** @param {string} pageId @returns {string} */
+function st(pageId) {
+  if (LACUNA.has(pageId)) return 'lacuna';
+  const data = getFolioData(pageId);
+  if (!data) return 'none';
+  if (data.iconographic) return 'confirmed';
+  return 'partial';
+}
+
+export const SECTION_HUE = /** @type {Record<string,string>} */ ({
+  q01:'green', q02:'green', q03:'green', q04:'green', q05:'green',
+  q06:'green', q07:'green',
+  q08:'blue',  q09:'blue',
+  q10:'gold',  q11:'gold',  q12:'gold',  q13:'gold',
+  q14:'red',
+  q15:'blue',  q16:'blue',  q17:'blue',  q18:'blue',  q19:'blue',
+  q20:'red',
+});
+
+export const SECTION_GLYPH = /** @type {Record<string,string>} */ ({
+  q01:'✿', q02:'✿', q03:'✿', q04:'✿', q05:'✿', q06:'✿', q07:'✿',
+  q08:'☽', q09:'✦',
+  q10:'◎', q11:'◎', q12:'◎', q13:'◎',
+  q14:'⊕',
+  q15:'⚗', q16:'⚗', q17:'⚗', q18:'⚗', q19:'⚗',
+  q20:'★',
+});
+
+const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X',
+               'XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+
+export const ST_LABEL = /** @type {Record<string,string>} */ ({
+  done:      'übersetzt',
+  confirmed: 'analysiert',
+  partial:   'transkribiert',
+  none:      'nicht erfasst',
+  lacuna:    'nicht erhalten',
+});
+
+export const quires = FOLIO_PAGES.map((q, i) => {
+  const pages      = q.pages.map(p => ({ id: p, label: p.slice(1), st: st(p) }));
+  const done       = pages.filter(p => p.st === 'done').length;
+  const confirmed  = pages.filter(p => p.st === 'confirmed').length;
+  const partial    = pages.filter(p => p.st === 'partial').length;
+  const lacuna     = pages.filter(p => p.st === 'lacuna').length;
+  const total      = pages.length;
+  const analyzable = total - lacuna;
+  return {
+    ...q,
+    hue:      SECTION_HUE[q.q]   ?? 'none',
+    glyph:    SECTION_GLYPH[q.q] ?? '',
+    roman:    ROMAN[i],
+    pages, done, confirmed, partial, lacuna, total, analyzable,
+    pctDone:      analyzable ? (done      / analyzable) * 100 : 0,
+    pctConfirmed: analyzable ? (confirmed / analyzable) * 100 : 0,
+    pctPartial:   analyzable ? (partial   / analyzable) * 100 : 0,
+  };
+});
+
+export const totals = (() => {
+  const totalPages      = quires.reduce((s, q) => s + q.total,      0);
+  const totalDone       = quires.reduce((s, q) => s + q.done,       0);
+  const totalConfirmed  = quires.reduce((s, q) => s + q.confirmed,  0);
+  const totalPartial    = quires.reduce((s, q) => s + q.partial,    0);
+  const totalLacuna     = quires.reduce((s, q) => s + q.lacuna,     0);
+  const totalAnalyzable = totalPages - totalLacuna;
+  const totalNone       = totalAnalyzable - totalDone - totalConfirmed - totalPartial;
+  return {
+    totalPages,
+    totalDone,
+    totalConfirmed,
+    totalPartial,
+    totalLacuna,
+    totalAnalyzable,
+    totalNone,
+    pctDone:      (totalDone      / totalAnalyzable) * 100,
+    pctConfirmed: (totalConfirmed / totalAnalyzable) * 100,
+    pctPartial:   (totalPartial   / totalAnalyzable) * 100,
+    pctAnalyzed:  ((totalDone + totalConfirmed) / totalAnalyzable) * 100,
+  };
+})();

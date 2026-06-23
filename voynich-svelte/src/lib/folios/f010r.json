@@ -17,16 +17,16 @@
     "petersenRef": "Plant 18 (Petersen)",
     "pharmacology": "Ophthalmologische Indikation (qotchor \"Pupillen-Zeichen“, Erstbeleg P.8); Atemweg-Indikation (pchodol, Erstbeleg P.1)",
     "signals": "Prognose-Tetrade chaiin·ckhy·or·aiin (P.4, Rückwärtstest Typ II bestätigt); chor 3× (P.6, P.8, P.9, je 3/3 Konsens); dy·dy-Dopplung P.3 (R19, Emphase); doiir Erstbeleg P.4; ykchaiin Erstbeleg P.7 (Hapax, R43 offen)",
-    "confidenceStars": "★★★★"
+    "confidenceStars": 4
   },
   "iconographic": {
     "hasPlantMarker": true,
-    "rules": [
-      "R14",
-      "R19",
-      "R60"
-    ],
-    "illustrationType": "Eine einzelne, an den rechten und unteren Seitenrand reichende Pflanze, fast bis zum oberen Seitenrand reichend. Zwei Textblöcke oberhalb der Pflanze; der zweite folgt in seinen letzten vier Zeilen dem Pflanzenumriss am rechten Rand und wird vom Blütenstiel unterbrochen.",
+    "rules": {
+      "R14": "Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus.",
+      "R19": "dy·dy-Dopplung P.3 (Emphase).",
+      "R60": ""
+    },
+    "illustrationType": "Eine einzelne, an den rechten und unteren Foliorand reichende Pflanze, fast bis zum oberen Foliorand reichend. Zwei Textblöcke oberhalb der Pflanze; der zweite folgt in seinen letzten vier Zeilen dem Pflanzenumriss am rechten Rand und wird vom Blütenstiel unterbrochen.",
     "plantMorphology": {
       "radix": "Zwei kräftig rote, ovale Knollenstrukturen beidseits des Stängelansatzes, ohne erkennbare Faserwurzeln.",
       "caulis": "Einzelner aufrechter, hellbrauner Stängel.",

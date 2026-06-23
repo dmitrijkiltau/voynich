@@ -20,8 +20,8 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 |---|---|---|
 | Folio (Section B) | `FIELDS: folio\|…`, `ICONOGRAPHIC_` or `ANALYSIS_` prefix | `folios/*.json` |
 | Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `lexicon-data.js` |
-| Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules-data.js` |
-| Grammar (Section D2) | `TARGET: GRAMMAR_SUFFIX` or `TARGET: GRAMMAR_PREFIX` | `grammar-data.js` |
+| Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules.data.js` |
+| Grammar (Section D2) | `TARGET: GRAMMAR_SUFFIX` or `TARGET: GRAMMAR_PREFIX` | `grammar.data.js` |
 | Backtest (Section E) | `TARGET: BACKTEST` | `backtest-data.js` |
 
 **Folio block format (schema v1.0):**

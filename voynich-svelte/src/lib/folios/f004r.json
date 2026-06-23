@@ -18,10 +18,10 @@
     "petersenRef": "Petersen Plant 6",
     "pharmacology": "Calluna/Erica wird seit der Antike als diuretisches, antiseptisches und Atemwegsmittel verwendet. Mittelalterliche Heilkräuterbücher nennen Heide-Extrakte gegen Harnsteinleiden, Lungenentzündung und Fieber. Semantisch vereinbar mit chor (Pupille/Atemweg-Öffnung), choraiin (Augenheilung), chaiin (Leben) sowie dem Scheol-Gegenpol-Muster.",
     "signals": "shol·chaiin (R18, Diagnosepaar — abwägende Prognose; shol 3×, chaiin 4×, R43 erfüllt)",
-    "confidenceStars": "★★★★"
+    "confidenceStars": 4
   },
   "iconographic": {
-    "illustrationType": "Eine zentrierte Pflanze, rechte Seitenhälfte, ganzseitig. Zwei Textblöcke in der oberen Seitenhälfte. Block 1 (P.1–P.5): ~3,8 Zeilen, links- und rechtsbündig, einmal durch Blüten unterbrochen. Block 2 (P.6–P.13): ~8,6 Zeilen, linksbündig, folgt der Pflanzenkontur. Stolfi: “very normal, exceptionally well-drawn.”",
+    "illustrationType": "Eine zentrierte Pflanze, rechte Foliohälfte, ganzseitig. Zwei Textblöcke in der oberen Foliohälfte. Block 1 (P.1–P.5): ~3,8 Zeilen, links- und rechtsbündig, einmal durch Blüten unterbrochen. Block 2 (P.6–P.13): ~8,6 Zeilen, linksbündig, folgt der Pflanzenkontur. Stolfi: “very normal, exceptionally well-drawn.”",
     "hasPlantMarker": true,
     "rules": [
       "R14",

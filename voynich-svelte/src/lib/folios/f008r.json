@@ -15,10 +15,10 @@
     "petersenRef": "Plant 14 — Stolfi-Bezeichnung »The Bat-Plant«; keine Bestimmung in Petersen-Liste überliefert",
     "pharmacology": "*Arum maculatum* — Wurzel und Frucht toxisch, äußerlich antiseptisch, Hauterkrankungen (Warzen, Ausschläge); stützt שְׂאֵר (Fleisch/Haut) als semantisches Gegenstück zu schol im T3-Titel.",
     "signals": "chor 6×, shol 5×; shol·kaiin×4 + kaiim=",
-    "confidenceStars": "★★★★"
+    "confidenceStars": 4
   },
   "iconographic": {
-    "illustrationType": "Einzelpflanze, vertikal zentriert, Seite vollständig ausfüllend; Stengel teilt Textfeld bilateral in drei Paragraphpaare; kein Hintergrundornament.",
+    "illustrationType": "Einzelpflanze, vertikal zentriert, Folio vollständig ausfüllend; Stengel teilt Textfeld bilateral in drei Paragraphpaare; kein Hintergrundornament.",
     "hasPlantMarker": true,
     "rules": [
       "R15",
@@ -30,7 +30,7 @@
     "plantMorphology": {
       "radix": "Rhizom-artig, horizontal ausladend, goldbraun konturiert (keine Füllung, kein Dunkelrot) — textfrei → R60 Ebene 1 ★★★★ (im Bereich f1v–f10v implizit erfasst).",
       "caulis": "Einzelner, schlanker zentraler Stiel mit markanter weißer Spatha/Kragen-Struktur (ikonographisches Arum-Merkmal); bilateral von P1–P3-Text umgeben.",
-      "folia": "Ein großes, tiefgrünes, dreilappiges Blatt (Handform/Fledermaus-Silhouette, Stolfi: ”bat-plant”) im oberen Seitendrittel — textfrei (über Paragraphebene).",
+      "folia": "Ein großes, tiefgrünes, dreilappiges Blatt (Handform/Fledermaus-Silhouette, Stolfi: ”bat-plant”) im oberen Foliodrittel — textfrei (über Paragraphebene).",
       "flosFructus": "Nicht dargestellt (präflorales Stadium oder Kolben fehlt).",
       "coloring": "Nur grün (Reeds). Kein Dunkelrot → R60-Farbcode-Korollar nicht einschlägig; Ebene-1-Nachweis (textfreie Wurzel) ausreichend."
     },

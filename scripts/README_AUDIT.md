@@ -16,7 +16,7 @@ Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`
 
 MERKEN: **Automatisch berechnet — NIEMALS manuell setzen (Section C, Lexikon):** `confidenceStars`, `isAnchor`, `anchorFolio`, `evidence`, `candidate`; in `rulesApplied`: R2, R19, R41, R43.
 
-Bei Grammatikregeln (Section D) gilt abweichend: `confidenceStars` bleibt manuell kuratiertes Werturteil (Sternstufe hängt nicht nur von Belegzahl ab, sondern von struktureller Eindeutigkeit); Änderungen daran gehören zusätzlich immer in `RULES_CHANGELOG`, niemals als Fließtext in `notes`. `evidence`/`folioIds`/`folioCount`/`r43` werden automatisch aus `notes` + Token-Index + `iconographic.rules`-Tags der Folio-JSONs abgeleitet (s. `getRuleMeta`/`index.js`).
+Bei Grammatikregeln (Section D) gilt abweichend: `confidenceStars` bleibt manuell kuratiertes Werturteil (Sternstufe hängt nicht nur von Belegzahl ab, sondern von struktureller Eindeutigkeit); Änderungen daran gehören zusätzlich immer in `RULES_CHANGELOG`, niemals als Fließtext in `notes`. `evidence`/`folioIds`/`folioCount`/`r43` werden automatisch aus `notes` + Token-Index + `iconographic.rules`-Tags der Folio-JSONs abgeleitet (s. `getRuleMeta`/`index.js`). `evidence` (Section D) wird automatisch aus `iconographic.rules[ruleId]` aller zitierenden Folios (primär) + Rest-`notes` (Fallback für nicht-migrierte Folios / nicht-ikonographische Regeln) zusammengeführt. `notes` enthält nur noch: korpusweite Aggregate, Belege zu Folios ohne JSON, und reine Token-/Morphologie-Regeln (R19, R28, R37, R43 …). Wird ein in `notes` zitiertes Folio JSON-auditiert, MUSS die Zeile gleichzeitig aus `notes` entfernt und als `iconographic.rules[ruleId]` im Folio gesetzt werden.
 
 `notes` (Section D) enthält ausschließlich atomare Belegitems im Format `fXXX[r|v] P.n: <EVA> [— Kurzhinweis]`. **Unzulässig:** Folio-Zähler in Klammern ("(2 Folios)") und Sternstufungs-Kommentare ("Wiederaufstufung auf ★★★") — beide dupliziert bereits automatisch gerenderte UI-Elemente (Folios-Chip-Leiste bzw. `confidenceStars`/Changelog). Ordinalwörter ("Erstbeleg"/"Zweitbeleg"/"n. Beleg") sind nicht zwingend verboten, aber zu vermeiden — sie veralten erfahrungsgemäß unbemerkt (s. R55, v9.3.0) und tragen keine Information über die Listenposition hinaus.
 
@@ -49,8 +49,22 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 - FLOS_FRUCTUS: ...
 - COLORING: ...
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
-ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
 ```
+
+`ICONOGRAPHIC_RULES` setzt Regel-Mitgliedschaft. Schlüssel = Regel trifft auf dieses Folio zu (zählt für `folioCount`/R43). Wert = per-Folio-Evidenz/Interpretation; wenn `plantMorphology`/`layoutStructure`/`analysis` den Regelbezug bereits erklären, dann hierhin ändern und von den anderen Feldern entfernen. Merge-Semantik pro Schlüssel: `iconographic.rules.R14` setzt/überschreibt nur R14, nicht das ganze Objekt.
+
+```
+TARGET: FOLIO f2r
+ACTION: REPLACE
+FIELDS: iconographic.rules
+VALUES:
+- R14: Wurzel dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei (Ebene 1) — »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« nach Stolfi.
+- R16: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.
+- R38: {plant} steht nicht am Paragraphenanfang (konform mit Quire A); Ausnahme P.7, das mit chol.dan={plant} endet — Kolophon-Abschluss (=) geht dem terminalen {plant} unmittelbar voraus.
+- R60: RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3).
+```
+
+Das frühere Feld `iconographic.r60` (`applicable`/`note`) entfällt — R60 wird wie jede andere Regel als Schlüssel in `rules` geführt. Negativ-Befunde (applicable:false) werden nicht als Schlüssel geführt.
 
 Felder entfernen:
 
@@ -159,7 +173,7 @@ Neue Einträge:
 
 ```
 TARGET: GRAMMAR_SUFFIX
-FIELDS: eva|heb|fn|stars
+FIELDS: eva|heb|fn|confidenceStars
 VALUES:
 - -t|תָּם|„vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden|3
 ```
@@ -189,7 +203,7 @@ VALUES:
 - `eva`: EVA-Notation (Präfixe mit rechtem Bindestrich, z. B. `t-`; Suffixe mit linkem Bindestrich, z. B. `-t`)
 - `heb`: Hebräisches Äquivalent
 - `fn`: Funktionsbeschreibung (freier Text; bei Präfixen auch `ex_eva`/`ex_heb` als Beispiele möglich)
-- `stars`: Konfidenz als Zahl (1–5); wird als Sternzeichen gespeichert (z. B. `3` → `★★★`)
+- `confidenceStars`: Konfidenz als Zahl (1–5); wird als Sternzeichen gespeichert (z. B. `3` → `★★★`)
 
 MERKEN: **Automatisch berechnet — NIEMALS manuell setzen** gilt hier nicht; alle vier Felder sind manuell pflegbar.
 

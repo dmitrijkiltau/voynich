@@ -1,0 +1,374 @@
+<script>
+	import { GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
+	import { STEM_WORDS } from '$lib/components/sections/lexicon/lexicon.data.js';
+	import Chip from '$lib/components/Chip.svelte';
+	import ChipsSection from '$lib/components/ChipsSection.svelte';
+
+	// ── Slot state ─────────────────────────────────────────────────────────────
+	let shell1   = $state('d-');
+	let shell2   = $state('qo-');
+	let verbPre  = $state('none');
+	let modifier = $state('k-');
+	let root     = $state('chaiin');
+	let suffix   = $state('-dy');
+
+	// ── Options ────────────────────────────────────────────────────────────────
+	const SHELL2_OPTS = [
+		{ val: 'none', label: '—' },
+		{ val: 'qo-', label: 'qo-  — und/auch' },
+		{ val: 'o-',  label: 'o-   — auf/bei/von' },
+		{ val: 'l-',  label: 'l-   — zu/für/nach' },
+		{ val: 'p-',  label: 'p-   — (Nominalkonstrukt)' },
+	];
+	const SUFFIX_OPTS = [
+		{ val: 'none', label: '—' },
+		...GRAMMAR_SUFFIXES.map(s => ({ val: s.eva, label: `${s.eva}  — ${s.heb}` })),
+	];
+	const ROOT_OPTS = [...STEM_WORDS].sort((a, b) => a.eva.localeCompare(b.eva));
+
+	// ── Flat preset examples ───────────────────────────────────────────────────
+	/** @type {{ label: string, shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string }[]} */
+	const EXAMPLES = [
+		{ label: 'aiin',        shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'aiin',   suffix: 'none' },
+		{ label: 'ddam',        shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'dam',    suffix: 'none' },
+		{ label: 'dsheoldy',    shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: '-dy' },
+		{ label: 'ykchaiin',    shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'k-',   root: 'chaiin', suffix: 'none' },
+		{ label: 'yor',         shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'none', root: 'or',     suffix: 'none' },
+		{ label: 'lsheol',      shell1: 'none', shell2: 'l-',  verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: 'none' },
+		{ label: 'dqokchaiindy',shell1: 'd-',   shell2: 'qo-', verbPre: 'none', modifier: 'k-',   root: 'chaiin', suffix: '-dy' },
+		{ label: 'kaiim',       shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'kaiim',  suffix: 'none' },
+	];
+
+	/** @param {typeof EXAMPLES[number]} ex */
+	function loadPreset(ex) {
+		shell1   = ex.shell1;
+		shell2   = ex.shell2;
+		verbPre  = ex.verbPre;
+		modifier = ex.modifier;
+		root     = ex.root;
+		suffix   = ex.suffix;
+	}
+
+	// ── EVA assembly (näherungsweise) ──────────────────────────────────────────
+	const assembled = $derived(
+		(shell1   !== 'none' ? 'd'                    : '')
+		+ (shell2   !== 'none' ? shell2.slice(0, -1)  : '')
+		+ (verbPre  !== 'none' ? verbPre.slice(0, -1) : '')
+		+ (modifier !== 'none' ? modifier.slice(0, -1): '')
+		+ root
+		+ (suffix   !== 'none' ? suffix.slice(1)      : '')
+	);
+
+	// ── Hebrew / German maps ───────────────────────────────────────────────────
+	/** @type {Record<string,string>} */
+	const HEB = {
+		'd-':   'דְּ',
+		'qo-':  'וְ',  'o-': 'עַ', 'l-': 'לְ', 'p-': 'פְּ',
+		'y-':   'יְ',  't-': 'תָּ',
+		'k-':   'כְּ',
+		'-dy':  'דִּי', '-dam': 'דָּם', '-dal': 'דַּל', '-aiin': 'עַיִן',
+		'-ody': '+דִּי', '-aly': '+לִי', '-ary': '+רִי', '-t': 'תָּם',
+	};
+	/** @type {Record<string,string>} */
+	const DE = {
+		'd-':   'von',
+		'qo-':  'und',  'o-': 'auf', 'l-': 'zu/für', 'p-': '(Konstr.)',
+		'y-':   'er wird', 't-': 'sie/du wird',
+		'k-':   'wie',
+		'-dy':  '(dessen)', '-dam': '+Blut', '-dal': '+schwach', '-aiin': '+Auge',
+		'-ody': '(+dy)',    '-aly': '(Zodiak+)', '-ary': '(Zodiak+)', '-t': '(vollst.)',
+	};
+
+	const rootEntry = $derived(ROOT_OPTS.find(w => w.eva === root));
+
+	const hebStr = $derived((() => {
+		const parts = [];
+		if (shell1   !== 'none') parts.push(HEB[shell1]);
+		if (shell2   !== 'none') parts.push(HEB[shell2]);
+		if (verbPre  !== 'none') parts.push(HEB[verbPre]);
+		if (modifier !== 'none') parts.push(HEB[modifier]);
+		if (rootEntry)           parts.push(rootEntry.heb);
+		if (suffix   !== 'none') parts.push(HEB[suffix] ?? suffix);
+		return parts.join('·');
+	})());
+
+	const deStr = $derived((() => {
+		const parts = [];
+		if (shell1   !== 'none') parts.push(DE[shell1]);
+		if (shell2   !== 'none') parts.push(DE[shell2]);
+		if (verbPre  !== 'none') parts.push(DE[verbPre]);
+		if (modifier !== 'none') parts.push(DE[modifier]);
+		if (rootEntry)           parts.push(rootEntry.de.split('/')[0].trim());
+		if (suffix   !== 'none') parts.push(DE[suffix] ?? '');
+		return parts.filter(Boolean).join(' ');
+	})());
+
+	// ── Slot display labels ────────────────────────────────────────────────────
+	const d1 = $derived(shell1   !== 'none' ? 'd'                  : '—');
+	const d2 = $derived(shell2   !== 'none' ? shell2.slice(0, -1)  : '—');
+	const dp = $derived(verbPre  !== 'none' ? verbPre.slice(0, -1) : '—');
+	const dm = $derived(modifier !== 'none' ? modifier.slice(0,-1) : '—');
+	const ds = $derived(suffix   !== 'none' ? suffix.slice(1)      : '—');
+</script>
+
+<div class="mb-wrap">
+
+	<!-- ── Slot strip ── -->
+	<div class="slot-strip" aria-hidden="true">
+		<div class="slot slot--sch1" class:slot--empty={shell1 === 'none'}>
+			<span class="slot-lbl">SCH1</span>
+			<span class="slot-val">{d1}</span>
+		</div>
+		<div class="slot slot--sch2" class:slot--empty={shell2 === 'none'}>
+			<span class="slot-lbl">SCH2</span>
+			<span class="slot-val">{d2}</span>
+		</div>
+		<div class="slot slot--praf" class:slot--empty={verbPre === 'none'}>
+			<span class="slot-lbl">PRÄF</span>
+			<span class="slot-val">{dp}</span>
+		</div>
+		<div class="slot slot--mod" class:slot--empty={modifier === 'none'}>
+			<span class="slot-lbl">MOD</span>
+			<span class="slot-val">{dm}</span>
+		</div>
+		<div class="slot slot--wurzel">
+			<span class="slot-lbl">WURZEL</span>
+			<span class="slot-val slot-val--root">{root || '—'}</span>
+		</div>
+		<div class="slot slot--suff" class:slot--empty={suffix === 'none'}>
+			<span class="slot-lbl">SUFF</span>
+			<span class="slot-val">{ds}</span>
+		</div>
+	</div>
+
+	<!-- ── Result display ── -->
+	<div class="result-box">
+		<div class="result-heb" lang="he" dir="rtl">{hebStr || '·'}</div>
+		<div class="result-eva">{assembled || '—'}</div>
+		<div class="result-de">{deStr || '—'}</div>
+	</div>
+
+	<!-- ── Preset examples ── -->
+	<ChipsSection label="Beispiele">
+		{#each EXAMPLES as ex (ex.label)}
+			<Chip mono onclick={() => loadPreset(ex)}>{ex.label}</Chip>
+		{/each}
+	</ChipsSection>
+
+	<!-- ── Controls ── -->
+	<div class="controls">
+
+		<ChipsSection label="Schale 1">
+			<Chip variant="blue" mono active={shell1 === 'none'} onclick={() => shell1 = 'none'}>Keines</Chip>
+			<Chip variant="blue" mono active={shell1 === 'd-'}   onclick={() => shell1 = 'd-'}>d-</Chip>
+		</ChipsSection>
+
+		<div class="ctrl-group">
+			<span class="ctrl-lbl lbl-2xs">Schale 2</span>
+			<select class="ctrl-select" bind:value={shell2}>
+				{#each SHELL2_OPTS as opt (opt.val)}
+					<option value={opt.val}>{opt.label}</option>
+				{/each}
+			</select>
+		</div>
+
+		<ChipsSection label="Verb-Präfix">
+			<Chip variant="gold" mono active={verbPre === 'none'} onclick={() => verbPre = 'none'}>Keines</Chip>
+			<Chip variant="gold" mono active={verbPre === 'y-'}   onclick={() => verbPre = 'y-'}>y-</Chip>
+			<Chip variant="gold" mono active={verbPre === 't-'}   onclick={() => verbPre = 't-'}>t-</Chip>
+		</ChipsSection>
+
+		<ChipsSection label="Modifikator">
+			<Chip variant="green" mono active={modifier === 'none'} onclick={() => modifier = 'none'}>Keines</Chip>
+			<Chip variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Chip>
+		</ChipsSection>
+
+		<div class="ctrl-group">
+			<span class="ctrl-lbl lbl-2xs">Wurzel</span>
+			<select class="ctrl-select" bind:value={root}>
+				{#each ROOT_OPTS as w (w.eva)}
+					<option value={w.eva}>{w.eva}  — {w.de.split('/')[0].trim()}</option>
+				{/each}
+			</select>
+		</div>
+
+		<div class="ctrl-group">
+			<span class="ctrl-lbl lbl-2xs">Suffix</span>
+			<select class="ctrl-select" bind:value={suffix}>
+				{#each SUFFIX_OPTS as opt (opt.val)}
+					<option value={opt.val}>{opt.label}</option>
+				{/each}
+			</select>
+		</div>
+
+	</div>
+
+	<p class="mb-note lbl-2xs">EVA näherungsweise — Vokalhelfer und Phonemassimilation nicht abgebildet.</p>
+</div>
+
+<style>
+  /* ── Outer wrapper ─────────────────────────────────── */
+  .mb-wrap {
+    margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, .18);
+    padding: 1.25rem 1.5rem 1rem;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  /* ── Slot strip ────────────────────────────────────── */
+  .slot-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    justify-content: center;
+  }
+
+  .slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 4.2rem;
+    padding: .35rem .65rem .4rem;
+    border-radius: var(--radius-md);
+    border-width: 2px;
+    border-style: solid;
+    transition: opacity var(--t-norm);
+  }
+
+  .slot--empty {
+    opacity: .28;
+    border-style: dashed;
+  }
+
+  .slot-lbl {
+    font-family: var(--font-smallcaps);
+    font-size: var(--text-2xs);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: .25rem;
+  }
+
+  .slot-val {
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .slot-val--root { font-size: var(--text-md); }
+
+  /* Color roles — only CSS token variables */
+  .slot--sch1  { border-color: color-mix(in srgb, var(--blue)  65%, transparent); }
+  .slot--sch1 .slot-lbl, .slot--sch1 .slot-val { color: var(--blue); }
+
+  .slot--sch2  { border-color: color-mix(in srgb, var(--green) 65%, transparent); }
+  .slot--sch2 .slot-lbl, .slot--sch2 .slot-val { color: var(--green); }
+
+  .slot--praf  { border-color: color-mix(in srgb, var(--gold)  70%, transparent); }
+  .slot--praf .slot-lbl, .slot--praf .slot-val { color: var(--gold); }
+
+  .slot--mod   { border-color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%); }
+  .slot--mod .slot-lbl, .slot--mod .slot-val {
+    color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%);
+  }
+
+  .slot--wurzel { border-color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%); }
+  .slot--wurzel .slot-lbl, .slot--wurzel .slot-val {
+    color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%);
+  }
+
+  .slot--suff  { border-color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%); }
+  .slot--suff .slot-lbl, .slot--suff .slot-val {
+    color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%);
+  }
+
+  /* ── Result display ────────────────────────────────── */
+  .result-box {
+    background: color-mix(in srgb, var(--ink) 72%, transparent);
+    border-radius: var(--radius-md);
+    padding: .85rem 1.5rem .8rem;
+    text-align: center;
+  }
+
+  .result-heb {
+    font-family: var(--font-hebrew);
+    font-size: 2rem;
+    color: color-mix(in srgb, var(--parch) 80%, var(--gold) 20%);
+    direction: rtl;
+    line-height: 1.9;
+    letter-spacing: .04em;
+    word-break: break-word;
+  }
+
+  .result-eva {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: color-mix(in srgb, var(--parch) 40%, transparent);
+    letter-spacing: .05em;
+    margin-top: -.1rem;
+  }
+
+  .result-de {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-md);
+    color: color-mix(in srgb, var(--parch) 65%, var(--parch-dk) 35%);
+    margin-top: .3rem;
+    line-height: 1.5;
+  }
+
+  /* ── Controls grid ─────────────────────────────────── */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem 1.4rem;
+    border-top: 1px solid var(--parch-dk);
+    padding-top: .75rem;
+
+    @container (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+  }
+
+  .ctrl-lbl { color: var(--ink-f); }
+
+  /* ── Dropdown ──────────────────────────────────────── */
+  .ctrl-select {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink);
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: .3rem .55rem;
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+    transition: border-color var(--t-fast);
+
+    &:focus { border-color: var(--gold); }
+  }
+
+  /* ── Footnote ──────────────────────────────────────── */
+  .mb-note {
+    color: var(--ink-f);
+    opacity: .6;
+  }
+
+  /* ── Print ─────────────────────────────────────────── */
+  @media print {
+    .mb-wrap { display: none; }
+  }
+</style>

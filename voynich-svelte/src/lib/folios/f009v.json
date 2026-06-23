@@ -13,7 +13,7 @@
     "petersenRef": "Plant 17 (Petersen, dort als \"Viola trinitalis\" identifiziert; auf dessen Seite 1 fehlnummeriert als 15)",
     "pharmacology": "Innerlich gegen Epilepsie, Asthma und Bronchitis (ganze Pflanze) sowie als Brech- und Abführmittel (Samen) und Herztonikum (Blüten) überliefert; äußerlich gegen Hautleiden; Blüten als essbar überliefert.",
     "signals": "chkaiin·ckhy·chor= Schlusskolophon (P.12, 4/4 Transkriptoren); chkaiin Zweitbeleg P.2 (4/4); daiin 7× (H-Layer-Zählung; an P.6 liest die Mehrheit C/H/U \"dain\" statt \"daiin\", an P.7 Pos.5 liest die Mehrheit F/H/U \"otal\" statt C \"daiin\")",
-    "confidenceStars": "★★★★★"
+    "confidenceStars": 5
   },
   "iconographic": {
     "hasPlantMarker": true,
@@ -22,7 +22,7 @@
       "R16",
       "R60"
     ],
-    "illustrationType": "Einzelpflanze, rechts- und unterrandbündig, fast bis zum oberen Seitenrand reichend; ein gerader Hauptstängel mit zwei symmetrischen, schräg abzweigenden Astpaaren und fünf endständigen Blüten.",
+    "illustrationType": "Einzelpflanze, rechts- und unterrandbündig, fast bis zum oberen Foliorand reichend; ein gerader Hauptstängel mit zwei symmetrischen, schräg abzweigenden Astpaaren und fünf endständigen Blüten.",
     "plantMorphology": {
       "radix": "Dünnes Bündel drahtartiger Wurzelfasern, dunkel überarbeitet; textfrei.",
       "caulis": "Ein gerader Hauptstängel in heller Farbgebung mit zwei symmetrischen, schräg abzweigenden Astpaaren.",
@@ -30,7 +30,7 @@
       "flosFructus": "Fünf Blüten an den Spitzen von Stängel und Ästen, mittellange dünne Stiele; Kelch flach oder zurückgeschlagen mit kurzen dreieckigen, teils von der Krone verdeckten Kelchblättern; fünf gerundete Kronblätter (ein großes oberes, vier seitliche \"armartige\"); sehr kleiner Blütenkern; mittlere bis dunkle Farbtöne; Blüten in kopfüber gedrehter Darstellung (Stolfi).",
       "coloring": "Blau/Hellblau und gelblich-weiß (Kronblätter) + Grün (Blätter, Stängel). Stolfi: blue, green (Reeds)."
     },
-    "layoutStructure": "12 Paragraphen (P.1–P.12); zwei Textblöcke am oberen Seitenrand (~3,7 und ~7,7 Zeilen, Stolfi), linksbündig; erster Block rechtsbündig, zweiter folgt dem Pflanzenprofil rechts; beide Blöcke mehrfach durch Blüten und Blätter unterbrochen. {plant}-Markerdichte steigt zur Bildmitte (P.5–P.7: 3–4 Marker je Paragraph an wechselnden Höhen — Kandidat für R16-Typ-2/Interweaved, analog f9r P.6/P.8, ohne gesicherte Höhenvermessung am Scan). Schlusskolophon P.12 (chkaiin.ckhy.chor=, 4/4 Transkriptoren) ohne {plant}-Marker."
+    "layoutStructure": "12 Paragraphen (P.1–P.12); zwei Textblöcke am oberen Foliorand (~3,7 und ~7,7 Zeilen, Stolfi), linksbündig; erster Block rechtsbündig, zweiter folgt dem Pflanzenprofil rechts; beide Blöcke mehrfach durch Blüten und Blätter unterbrochen. {plant}-Markerdichte steigt zur Bildmitte (P.5–P.7: 3–4 Marker je Paragraph an wechselnden Höhen — Kandidat für R16-Typ-2/Interweaved, analog f9r P.6/P.8, ohne gesicherte Höhenvermessung am Scan). Schlusskolophon P.12 (chkaiin.ckhy.chor=, 4/4 Transkriptoren) ohne {plant}-Marker."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f009v_tr.txt",

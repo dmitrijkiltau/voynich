@@ -7,6 +7,7 @@ export function GET({ url }) {
 
 	const pages = [
 		{ loc: `${origin}/`,                                    changefreq: 'daily', priority: '1.0' },
+		{ loc: `${origin}/folios`,                              changefreq: 'daily', priority: '0.9' },
 		{ loc: `${origin}/voynich-mapping`,                     changefreq: 'daily', priority: '0.8' },
 		{ loc: `${origin}/voynich-mapping.md`,                  changefreq: 'daily', priority: '0.8' },
 		{ loc: `${origin}/voynich-mapping-${STATS.version}.md`, changefreq: 'daily', priority: '0.8' },

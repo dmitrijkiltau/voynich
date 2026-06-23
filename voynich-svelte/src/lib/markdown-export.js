@@ -1,15 +1,15 @@
 import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED } from './index.js';
-import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar-data.js';
-import { TESTED, STATS as BACKTEST_STATS } from './backtest-data.js';
-import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './backtest-runner.js';
-import { CLASSES } from './word-classes-data.js';
-import { COMPARISON } from './language-a-data.js';
-import { FOLIOS as LANG_A_FOLIOS } from './language-a-meta.js';
-import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './margin-stars-data.js';
-import { REFS } from './references-data.js';
-import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology-data.js';
-import { OPEN_PROBLEMS } from './open-problems-data.js';
-import { getLexiconRules, LEXICON_ALIASES } from './lexicon-data.js';
+import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
+import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
+import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './components/sections/methodology/backtest.runner.js';
+import { CLASSES } from './components/sections/methodology/word-classes.data.js';
+import { COMPARISON } from './components/sections/folios/language-a.data.js';
+import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
+import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
+import { REFS } from './components/sections/home/references.data.js';
+import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
+import { OPEN_PROBLEMS } from './components/sections/methodology/open-problems.data.js';
+import { getLexiconRules, LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
 import { CONTENT } from './content.js';
 
 /** @type {Record<string, string[]>} */
@@ -31,11 +31,6 @@ function stripHtml(html) {
     .replace(/\s+/g, ' ').trim();
 }
 
-/** @param {number | undefined} n */
-function starRating(n) {
-  const count = Number(n ?? 0);
-  return `${count} von 5 Sternen (${'★'.repeat(count)}${'☆'.repeat(5 - count)})`;
-}
 
 /** @param {string[]} headers @param {any[][]} rows */
 function tbl(headers, rows) {
@@ -115,8 +110,8 @@ export function generateMarkdown() {
   h(3, CONTENT.methodology.confidence.title);
   line();
   s.push(tbl(
-    [CONTENT.methodology.confidence.stars, CONTENT.methodology.confidence.label, CONTENT.methodology.confidence.criteria],
-    CONFIDENCE_SCALE.map(c => [c.stars, c.label, c.criteria])));
+    [CONTENT.methodology.confidence.confidenceStars, CONTENT.methodology.confidence.label, CONTENT.methodology.confidence.criteria],
+    CONFIDENCE_SCALE.map(c => [c.confidenceStars, c.label, c.criteria])));
   line();
   h(3, CONTENT.methodology.anchorFolios.title);
   line();
@@ -176,7 +171,7 @@ export function generateMarkdown() {
   ]);
 
   for (const e of _allLexEntries) {
-    const typLabel = e._kind + (e.candidate ? ' (R43 Kandidat)' : '');
+    const typLabel = e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43 Kandidat)' : '');
     h(3, `Lexikoneintrag: ${e.eva}`);
     line();
     line(`- **Wort (EVA-Transkription):** ${e.eva}`);
@@ -190,7 +185,7 @@ export function generateMarkdown() {
     line(`- **Folio-Referenz:** ${e.evidence || e.anchorFolio || '—'}`);
     if (_ALIAS_REVERSE[e.eva]?.length) line(`- **Aliase:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
     line(`- **Zugehörige Regeln:** ${getLexiconRules(e).join(', ') || '—'}`);
-    line(`- **Konfidenz-Bewertung:** ${starRating(e.confidenceStars)}`);
+    line(`- **Konfidenz-Bewertung:** ${e.confidenceStars}`);
     if (e.corpusType) line(`- **Korpus:** ${e.corpusType}${e.corpusNote ? ` (${e.corpusNote})` : ''}`);
     line();
   }
@@ -208,7 +203,7 @@ export function generateMarkdown() {
     line(`- **Funktion:** ${r.fn}`);
     line(`- **Beispiel (EVA):** ${r.ex_eva}`);
     line(`- **Beispiel (Hebräisch):** ${r.ex_heb}`);
-    line(`- **Konfidenz-Bewertung:** ${r.stars}`);
+    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
     line();
   }
   line('**Suffix-System**');
@@ -219,7 +214,7 @@ export function generateMarkdown() {
     line(`- **EVA-Suffix:** ${r.eva}`);
     line(`- **Hebräisch:** ${r.heb}`);
     line(`- **Funktion:** ${r.fn}`);
-    line(`- **Konfidenz-Bewertung:** ${r.stars}`);
+    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
     line();
   }
   line('**Verb-Paradigma y+k+[Terminus] — 6 bestätigt + 3 Kandidaten**');
@@ -233,7 +228,7 @@ export function generateMarkdown() {
     line(`- **Erstbeleg:** ${r.folio}`);
     if (r.negative) line(`- **Prognose-Typ:** Negativ (Scheol-Richtung)`);
     line(`- **Status:** ${r.candidate ? 'R43 Kandidat' : 'Bestätigt'}`);
-    line(`- **Konfidenz-Bewertung:** ${r.stars}`);
+    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
     line();
   }
   h(3, 'Prognose-Schemata');
@@ -258,7 +253,7 @@ export function generateMarkdown() {
     line(`- **Name / Fokus:** ${stripHtml(r.focus)}`);
     line(`- **Formale Syntax und Bedingung:** ${stripHtml(r.syntax)}`);
     line(`- **Empirische Evidenz:** ${stripHtml(r.evidence)}`);
-    line(`- **Konfidenz-Bewertung:** ${starRating(r.confidenceStars)}`);
+    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
     if (r.corpus) line(`- **Korpus:** ${r.corpus}`);
     line();
   }
@@ -323,7 +318,7 @@ export function generateMarkdown() {
       line(`DE: ${ref.de}`);
       line();
     }
-    const starsStr = ref.stars ? ` ${ref.stars}` : '';
+    const starsStr = ref.confidenceStars ? ` ${ref.confidenceStars}` : '';
     line(`_${ref.note}${starsStr}_`);
     line();
   }
@@ -359,7 +354,7 @@ export function generateMarkdown() {
     line(`- **Folio:** ${f.folio}`);
     line(`- **Pflanze / Inhalt:** ${f.plant}`);
     line(`- **Signale und Befunde:** ${f.signal}`);
-    line(`- **Konfidenz-Bewertung:** ${f.stars}`);
+    line(`- **Konfidenz-Bewertung:** ${f.confidenceStars}`);
     line();
   }
 
@@ -372,7 +367,7 @@ export function generateMarkdown() {
     line(`- **Typ-Bezeichnung:** ${st.type}`);
     line(`- **Morphologie:** ${st.morph}`);
     line(`- **Funktion / Bedeutung:** ${st.fn}`);
-    line(`- **Konfidenz-Bewertung:** ${st.stars}`);
+    line(`- **Konfidenz-Bewertung:** ${st.confidenceStars}`);
     line();
   }
   for (const f of STAR_FOLIOS) {

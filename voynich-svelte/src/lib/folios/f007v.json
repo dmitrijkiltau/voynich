@@ -10,10 +10,10 @@
     "petersenRef": "Plant 13 (Petersen) — keine Artbestimmung durch Petersen dokumentiert; Artzuordnung im Mapping folgt der Signaturmedizin (gefleckte Blätter).",
     "pharmacology": "Husten- und Lungenerkrankungen (Signaturmedizin), Wundbehandlung; stützt Scheol-dominante Terminologie im P.6-Block.",
     "signals": "Folio mit hoher Erstbeleg-Dichte (7 Lexikoneinträge): qopchy und otshol P.1 (je 4/4 Konsens) — otshol = Zeichen des Todes; chkeey P.3 (4/4 präsenzbasiert); dchodaiin und tcheey= P.5 (Zwischenkolophon, 3/4 bzw. 4/4); sheod und sheodaiin P.6 (4/4 bzw. 3/4) bilden zusammen mit shodaiin eine dreifache Todesurteil-Häufung auf einer Zeile. Die Einzeltranskriptor-Lesart lshol (1/4, nur F) ist als Minderheitslesart verworfen; Mehrheitslesart oksholshol (C/H) bzw. oksholchol (U). dol.daiin= Schlusskolophon P.9. R60 Beleg 14 dokumentiert (orange-tan fibröse Wurzel ohne Text, ★★★★).",
-    "confidenceStars": "★★★★★"
+    "confidenceStars": 5
   },
   "iconographic": {
-    "illustrationType": "Einzelpflanze, vom unteren Seitenrand bis etwa drei Viertel der Seitenhöhe reichend; Grundrosette aus gefleckten Blättern, aufsteigender Stängel mit alternierenden Blättern und rötlich-orangen Knospen, faserige orange-tan Wurzel am unteren Rand.",
+    "illustrationType": "Einzelpflanze, vom unteren Foliorand bis etwa drei Viertel der Foliohöhe reichend; Grundrosette aus gefleckten Blättern, aufsteigender Stängel mit alternierenden Blättern und rötlich-orangen Knospen, faserige orange-tan Wurzel am unteren Rand.",
     "hasPlantMarker": true,
     "rules": [
       "R14",
