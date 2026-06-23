@@ -6,12 +6,16 @@ export function GET({ url }) {
 	const lastmod = new Date().toISOString().slice(0, 10);
 
 	const pages = [
-		{ loc: `${origin}/`,                                    changefreq: 'daily', priority: '1.0' },
-		{ loc: `${origin}/folios`,                              changefreq: 'daily', priority: '0.9' },
-		{ loc: `${origin}/voynich-mapping`,                     changefreq: 'daily', priority: '0.8' },
-		{ loc: `${origin}/voynich-mapping.md`,                  changefreq: 'daily', priority: '0.8' },
-		{ loc: `${origin}/voynich-mapping-${STATS.version}.md`, changefreq: 'daily', priority: '0.8' },
-		{ loc: `${origin}/folio-sitemap.xml`, 									changefreq: 'daily', priority: '0.8' },
+		{ loc: `${origin}/`,                                    changefreq: 'daily',  priority: '1.0' },
+		{ loc: `${origin}/folios`,                              changefreq: 'daily',  priority: '0.9' },
+		{ loc: `${origin}/lexikon`,                             changefreq: 'weekly', priority: '0.9' },
+		{ loc: `${origin}/grammatik`,                           changefreq: 'weekly', priority: '0.8' },
+		{ loc: `${origin}/methodik`,                            changefreq: 'weekly', priority: '0.8' },
+		{ loc: `${origin}/voynich-mapping`,                     changefreq: 'daily',  priority: '0.8' },
+		{ loc: `${origin}/voynich-mapping.md`,                  changefreq: 'daily',  priority: '0.7' },
+		{ loc: `${origin}/voynich-mapping-${STATS.version}.md`, changefreq: 'daily',  priority: '0.7' },
+		{ loc: `${origin}/folio-sitemap.xml`,                   changefreq: 'daily',  priority: '0.6' },
+		{ loc: `${origin}/lexikon-sitemap.xml`,                 changefreq: 'weekly', priority: '0.6' },
 	];
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
