@@ -1,5 +1,3 @@
-import { STATS } from '$lib';
-
 /** @type {import('./$types').RequestHandler} */
 export function GET({ url }) {
 	const origin = url.origin;
@@ -13,7 +11,6 @@ export function GET({ url }) {
 		{ loc: `${origin}/methodik`,                            changefreq: 'weekly', priority: '0.8' },
 		{ loc: `${origin}/voynich-mapping`,                     changefreq: 'daily',  priority: '0.8' },
 		{ loc: `${origin}/voynich-mapping.md`,                  changefreq: 'daily',  priority: '0.7' },
-		{ loc: `${origin}/voynich-mapping-${STATS.version}.md`, changefreq: 'daily',  priority: '0.7' },
 		{ loc: `${origin}/llms.txt`,                            changefreq: 'daily',  priority: '0.6' },
 		{ loc: `${origin}/folio-sitemap.xml`,                   changefreq: 'daily',  priority: '0.6' },
 		{ loc: `${origin}/lexikon-sitemap.xml`,                 changefreq: 'weekly', priority: '0.6' },
