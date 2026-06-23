@@ -35,6 +35,9 @@ ${pages
 `;
 
 	return new Response(body, {
-		headers: { 'content-type': 'application/xml; charset=utf-8' },
+		headers: {
+			'content-type': 'application/xml; charset=utf-8',
+			'Access-Control-Allow-Origin': '*'
+		},
 	});
 }
