@@ -152,7 +152,7 @@
 				{/if}
 
 				<div class="rule-footer">
-					<a href="/grammatik#rule-{rule.id}" class="panel-action-link">Vollständige Regel anzeigen →</a>
+					<a href="/grammatik#{rule.id}" class="panel-action-link">Vollständige Regel anzeigen →</a>
 				</div>
 			</div>
 

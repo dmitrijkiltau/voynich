@@ -105,7 +105,7 @@
 			{@const citations = parseCitations(r.evidence)}
 			{@const isExpanded = !!expanded[r.id]}
 			{@const hidden = Math.max(0, citations.length - CITATION_LIMIT)}
-			<div class="rule-card" id="rule-{r.id}">
+			<div class="rule-card" id="{r.id}">
 				<div class="rule-conf">
 					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{toStars(r.confidenceStars)}</span>
 				</div>

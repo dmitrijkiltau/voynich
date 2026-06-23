@@ -43,6 +43,7 @@ html {
 }
 
 body {
+	scroll-padding-top: 6rem;
   background: var(--parch);
   color: var(--ink);
   font-family: var(--font-serif);
@@ -257,8 +258,6 @@ table.dt {
 /* ── Sections ───────────────────────────────────────── */
 
 .section {
-	scroll-margin-top: 2rem;
-  
 	& + section {
 		margin-top: 6rem;
 	}

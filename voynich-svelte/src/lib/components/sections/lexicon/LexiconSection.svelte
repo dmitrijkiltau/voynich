@@ -422,7 +422,7 @@
 												{#if rules.length}
 													<ChipsSection>
 														{#each rules as rule ('rule-' + rule)}
-															<Chip variant="red" href="#rule-{rule}">{rule}</Chip>
+															<Chip variant="red" href="#{rule}">{rule}</Chip>
 														{/each}
 													</ChipsSection>
 												{/if}
