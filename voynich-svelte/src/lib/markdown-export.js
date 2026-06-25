@@ -45,7 +45,7 @@ function tbl(headers, rows) {
 // No TranslatorTool, nor GibberishTest in Markdown export — renumbered accordingly
 const _MD_SECTION_IDS = [
   'abstract', 'methodology', 'mapping', 'lexicon', 'grammar',
-  'grammar-rules', 'backwards-test', 'references', 'word-classes',
+  'rules', 'backwards-test', 'references', 'word-classes',
   'language-a', 'margin-stars', 'open-problems',
 ];
 const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
@@ -77,7 +77,7 @@ export function generateMarkdown() {
   line();
 
   // ── I. Zusammenfassung ─────────────────────────────────────────
-  h(2, CONTENT.summary.title);
+  h(2, `I. ${CONTENT.summary.title}`);
   line();
   line(CONTENT.summary.abstract);
   line();
@@ -101,7 +101,7 @@ export function generateMarkdown() {
   line();
 
   // ── II. Methodik ───────────────────────────────────────────────
-  h(2, CONTENT.methodology.title);
+  h(2, `II. ${CONTENT.methodology.title}`);
   line();
   h(3, CONTENT.methodology.backwardsTest.title);
   line();

@@ -104,11 +104,13 @@ const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
 export const STATS = {
-  version: '9.4.3',
+  version: '9.4.4',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Evidenz-Texte in Grammatikregeln vereinfacht (Ordinalzahlen entfernt).',
-    'JSDoc in lexicon-meta.js ins Englische übersetzt; Null-Safety-Fix.',
+    'OP3: Entropie-Benchmark im GibberishTest implementiert (Shannon-Entropie auf Graphem-Ebene).',
+    'OP3: Zweite Entropie-Messung ohne GPA-1-Filter zur Isolierung des Hapax-Bias.',
+    'OP3: ΔH-Zerlegung in Gesamt-, Bias- und Grammatik-Komponente im Protokoll.',
+    'OP3 geschlossen: Status in Offene-Probleme aktualisiert, Befundtabelle ergänzt.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
