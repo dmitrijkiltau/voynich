@@ -3,7 +3,24 @@
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
+	import Chip from '$lib/components/Chip.svelte';
 	import { WORD_CLASSES_CONTENT as C } from './word-classes.content.js';
+	import { LEXICON } from '$lib';
+
+	/** @type {{ onLinkFilter?: (eva: string) => void }} */
+	let { onLinkFilter = undefined } = $props();
+
+	const lexLookup = $derived(new Map(LEXICON.map(e => [e.eva, e])));
+
+	/** @param {string} eva */
+	function inLexicon(eva) {
+		return lexLookup.has(eva.replace(/[·\s]/g, ''));
+	}
+
+	/** @param {string[]} words */
+	function knownCount(words) {
+		return words.filter(w => inLexicon(w)).length;
+	}
 </script>
 
 <section class="section" id="word-classes">
@@ -22,8 +39,38 @@
 			<tbody>
 				{#each CLASSES as c (c.cls)}
 					<tr>
-						<td><strong>{c.cls}</strong></td>
-						<td><Eva>{c.words}</Eva></td>
+						<td>
+							<strong>{c.cls}</strong>
+							{#if c.rules?.length}
+								<div class="class-rules">
+									{#each c.rules as rule (rule)}
+										<Chip mono href="/grammatik#{rule}">{rule}</Chip>
+									{/each}
+								</div>
+							{/if}
+						</td>
+						<td>
+							{#if onLinkFilter}
+								<div class="word-links">
+									{#each c.words as w (w)}
+										<button
+											class="word-btn"
+											class:found={inLexicon(w)}
+											class:unknown={!inLexicon(w)}
+											onclick={() => onLinkFilter(w.replace(/[·\s]/g, ''))}
+											title={inLexicon(w) ? `${w} — ${lexLookup.get(w.replace(/[·\s]/g, ''))?.de ?? ''}` : `${w} (nicht im Lexikon)`}
+										><Eva>{w}</Eva></button>
+									{/each}
+								</div>
+							{:else}
+								{#each c.words as w, i (w)}
+									<span class="word-inline" class:found={inLexicon(w)} title={inLexicon(w) ? lexLookup.get(w.replace(/[·\s]/g, ''))?.de ?? '' : ''}><Eva>{w}</Eva>{i < c.words.length - 1 ? ' · ' : ''}</span>
+								{/each}
+							{/if}
+							<div class="lex-count">
+								{knownCount(c.words)}/{c.words.length} {C.inLexicon}
+							</div>
+						</td>
 						<td class="meaning">{c.fn}</td>
 					</tr>
 				{/each}
@@ -58,5 +105,63 @@
 		& li {
 			margin-bottom: .2rem;
 		}
+	}
+
+	.class-rules {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .2rem;
+		margin-top: .25rem;
+	}
+
+	.word-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .15rem .35rem;
+	}
+
+	.word-btn {
+		font-family: inherit;
+		font-size: inherit;
+		border: 1px solid transparent;
+		border-radius: var(--radius);
+		padding: .1rem .25rem;
+		cursor: pointer;
+		background: none;
+		transition: all var(--t-fast);
+
+		&.found {
+			color: var(--green);
+		}
+
+		&.unknown {
+			color: var(--ink-f);
+			opacity: .65;
+		}
+
+		&:hover, &:focus-visible {
+			background: color-mix(in srgb, var(--gold) 10%, transparent);
+			border-color: var(--gold);
+			outline: none;
+		}
+	}
+
+	.word-inline {
+		transition: opacity var(--t-fast);
+
+		&.found {
+			color: var(--green);
+		}
+
+		&.unknown {
+			opacity: .45;
+		}
+	}
+
+	.lex-count {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: var(--ink-f);
+		margin-top: .2rem;
 	}
 </style>

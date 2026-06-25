@@ -4,4 +4,5 @@ export const WORD_CLASSES_CONTENT = {
   exclTitle: 'Statistische Exklusionsmuster',
   exclIntroHtml: 'Drei nachgewiesene Exklusionen (alle p &lt; 0,01):',
   columns: { cls: 'Klasse', words: 'Wörter (EVA)', fn: 'Funktion im Text' },
+  inLexicon: 'im Lexikon',
 };

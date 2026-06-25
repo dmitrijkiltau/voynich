@@ -304,6 +304,7 @@
 							<th>{C.resultsColumns.word}</th>
 							<th>{C.resultsColumns.prefixes}</th>
 							<th>{C.resultsColumns.root}</th>
+							<th>{C.resultsColumns.wordClass}</th>
 							<th title={C.resultsColumns.consTitle}>{C.resultsColumns.consAbbr}</th>
 							<th>{C.resultsColumns.r40}</th>
 							<th>{C.resultsColumns.r41}</th>
@@ -318,6 +319,7 @@
 								<td class="td-eva">{r.word}</td>
 								<td class="td-pre">{r.prefixes.length ? r.prefixes.join('+') : '—'}</td>
 								<td class="td-eva">{r.root}</td>
+								<td class="td-class">{r.wordClass ?? '—'}</td>
 								<td class="td-c">{r.rootCons ?? '—'}</td>
 								<td class="td-rule">
 									{#if r.r40 === 'cap'}
@@ -723,6 +725,7 @@
 	}
 
 	.td-rule { white-space: nowrap; font-size: var(--text-xs); }
+	.td-class { font-size: var(--text-2xs); color: var(--ink-f); white-space: nowrap; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; }
 	.td-stars { white-space: nowrap; }
 
 	.row-ms-invalid td { opacity: .55; }

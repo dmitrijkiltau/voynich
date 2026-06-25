@@ -27,6 +27,12 @@ export const TRANSLATOR_CONTENT = {
   glossAriaLabel:     (/** @type {string} */ id) => `Wort-für-Wort-Analyse ${id}`,
   glossColumns:       { eva: 'EVA', heb: 'Hebräisch', de: 'Bedeutung', conf: 'Konf.', type: 'Typ' },
   unknown:            'unbekannt',
+  grammar: {
+    r41Fail: (/** @type {string} */ reason) => `R41-Präfixhierarchie verletzt (${reason})`,
+    r40Cap:  'R40 v2: Basiswurzel ≤ 3 Konsonanten → Deckel',
+    d1:      'D1: Doppelkonsonant (Phonotaktik)',
+    d2:      'D2: Laryngal-Cluster (Phonotaktik)',
+  },
   folioStatus: {
     loading: (/** @type {string} */ page) => `Lade ${page} …`,
     local:   (/** @type {string} */ page, /** @type {number} */ n) => `${page} — ${n} Abs. (lokal)`,

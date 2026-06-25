@@ -1,13 +1,26 @@
+/**
+ * @typedef {'conj'|'rel'|'prep'|'verb'} PrefixClass
+ */
+
+/** @type {({ eva: string, heb: string, fn: string, ex_eva?: string, ex_heb?: string, confidenceStars: number, class: PrefixClass })[]} */
 export const GRAMMAR_PREFIXES = [
-  { eva: 'qo-', heb: 'וְ', fn: 'Vav conjunctive „und/auch“', ex_eva: 'qokedam', ex_heb: 'וְכְּדָּם', confidenceStars: 4 },
-  { eva: 'o-', heb: 'עַ', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4 },
-  { eva: 'l-', heb: 'לְ', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4 },
-  { eva: 'd-', heb: 'דְּ/דִּי', fn: 'Aramäisches Relativpräfix „von/dessen/welches“ (R45) — äußerste morphol. Schale; kein D1-Flag wenn d- vor Konsonant', ex_eva: 'dsholdy', ex_heb: 'דְּשׁוֹל+דִּי', confidenceStars: 5 },
-  { eva: 'p-', heb: 'פְּ', fn: 'Pe-Präfix (Nominalkonstrukt)', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 3 },
-  { eva: 'op-/of-', heb: 'עַ+פֶּ', fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3 },
-  { eva: 'y-', heb: 'יְ', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4 },
-  { eva: 't-', heb: 'תָּ', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4 },
+  { eva: 'qo-', heb: 'וְ', fn: 'Vav conjunctive „und/auch“', ex_eva: 'qokedam', ex_heb: 'וְכְּדָּם', confidenceStars: 4, class: 'conj' },
+  { eva: 'o-', heb: 'עַ', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4, class: 'conj' },
+  { eva: 'l-', heb: 'לְ', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4, class: 'prep' },
+  { eva: 'd-', heb: 'דְּ/דִּי', fn: 'Aramäisches Relativpräfix „von/dessen/welches“ (R45) — äußerste morphol. Schale; kein D1-Flag wenn d- vor Konsonant', ex_eva: 'dsholdy', ex_heb: 'דְּשׁוֹל+דִּי', confidenceStars: 5, class: 'rel' },
+  { eva: 'p-', heb: 'פְּ', fn: 'Pe-Präfix (Nominalkonstrukt)', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 3, class: 'prep' },
+  { eva: 'op-/of-', heb: 'עַ+פֶּ', fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'conj' },
+  { eva: 'y-', heb: 'יְ', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4, class: 'verb' },
+  { eva: 't-', heb: 'תָּ', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4, class: 'verb' },
 ];
+
+/** Flat prefix strings for mechanical stripping (longest-first for greedy matching). Includes compound forms not in GRAMMAR_PREFIXES. */
+export const PREFIX_STRIPPING = ['qok', 'qod', 'qo', 'o', 'l', 'd', 'p', 'y', 't', 'v'];
+
+/** Prefix classification sets for grammar rule checking (R41 protocol). */
+export const REL_CLASS  = new Set(['d']);
+export const CONJ_CLASS = new Set(['qo', 'qok', 'qod', 'o', 'v']);
+export const PREP_CLASS = new Set(['l', 'p']);
 
 export const VERB_PARADIGM = [
   { eva: 'ykchaiin', heb: 'יְ+כְּ+חַיִּין', de: 'er wird wie Leben werden',              folio: 'f9r',     confidenceStars: 4, negative: false, candidate: false },

@@ -76,6 +76,7 @@ export const GIBBERISH_CONTENT = {
     word:      'EVA-Pseudowort',
     prefixes:  'Präfixe',
     root:      'Wurzel',
+    wordClass:'Klasse',
     consAbbr:  'Kons.',
     consTitle: 'Konsonanten in der Basiswurzel',
     r40:       'R40 v2',

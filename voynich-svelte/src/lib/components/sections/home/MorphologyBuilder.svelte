@@ -1,5 +1,5 @@
 <script>
-	import { GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
+	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { STEM_WORDS } from '$lib/components/sections/lexicon/lexicon.data.js';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
@@ -59,24 +59,24 @@
 		+ (suffix   !== 'none' ? suffix.slice(1)      : '')
 	);
 
-	// ── Hebrew / German maps ───────────────────────────────────────────────────
+	// ── Hebrew / German maps (derived from grammar data where possible) ────────
+	const PREFIX_HEB = Object.fromEntries(GRAMMAR_PREFIXES.map(p => [p.eva, p.heb]));
+	const SUFFIX_HEB = Object.fromEntries(GRAMMAR_SUFFIXES.map(s => [s.eva, s.heb]));
+
 	/** @type {Record<string,string>} */
 	const HEB = {
-		'd-':   'דְּ',
-		'qo-':  'וְ',  'o-': 'עַ', 'l-': 'לְ', 'p-': 'פְּ',
-		'y-':   'יְ',  't-': 'תָּ',
-		'k-':   'כְּ',
-		'-dy':  'דִּי', '-dam': 'דָּם', '-dal': 'דַּל', '-aiin': 'עַיִן',
-		'-ody': '+דִּי', '-aly': '+לִי', '-ary': '+רִי', '-t': 'תָּם',
+		...PREFIX_HEB,
+		...SUFFIX_HEB,
+		'k-': 'כְּ',
 	};
+
 	/** @type {Record<string,string>} */
 	const DE = {
-		'd-':   'von',
-		'qo-':  'und',  'o-': 'auf', 'l-': 'zu/für', 'p-': '(Konstr.)',
-		'y-':   'er wird', 't-': 'sie/du wird',
-		'k-':   'wie',
-		'-dy':  '(dessen)', '-dam': '+Blut', '-dal': '+schwach', '-aiin': '+Auge',
-		'-ody': '(+dy)',    '-aly': '(Zodiak+)', '-ary': '(Zodiak+)', '-t': '(vollst.)',
+		'd-': 'von', 'qo-': 'und', 'o-': 'auf', 'l-': 'zu/für', 'p-': '(Konstr.)',
+		'y-': 'er wird', 't-': 'sie/du wird',
+		'k-': 'wie',
+		'-dy': '(dessen)', '-dam': '+Blut', '-dal': '+schwach', '-aiin': '+Auge',
+		'-ody': '(+dy)', '-aly': '(Zodiak+)', '-ary': '(Zodiak+)', '-t': '(vollst.)',
 	};
 
 	const rootEntry = $derived(ROOT_OPTS.find(w => w.eva === root));

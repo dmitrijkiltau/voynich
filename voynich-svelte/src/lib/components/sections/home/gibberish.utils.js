@@ -1,4 +1,8 @@
 import { toStars } from '$lib';
+import { PREFIX_STRIPPING, REL_CLASS, CONJ_CLASS, PREP_CLASS } from '$lib/components/sections/grammar/grammar.data.js';
+import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
+
+const WORD_CLASS_MAP = buildWordClassMap();
 
 // ── Markov transition matrix for Hebrew-phonetic EVA structures ───────────────
 
@@ -160,18 +164,12 @@ export function analyzeRoot(root) {
 
 // ── Prefix hierarchy & R41 protocol (including v- conjunction) ───────────────
 
-// 'v' added alongside CONJ_CLASS to make stripPrefixes consistent with R41 validation
-export const PREFIX_LIST = ['qok','qod','qo','o','l','d','p','y','t','v'];
-export const REL_CLASS   = new Set(['d']);
-export const CONJ_CLASS  = new Set(['qo','qok','qod','o','v']);
-export const PREP_CLASS  = new Set(['l','p']);
-
 /** @param {string} word */
 export function stripPrefixes(word) {
 	const prefixes = [];
 	let rem = word;
 	while (rem.length > 2) {
-		const match = PREFIX_LIST.find(p => rem.startsWith(p) && rem.length > p.length + 1);
+		const match = PREFIX_STRIPPING.find(p => rem.startsWith(p) && rem.length > p.length + 1);
 		if (!match) break;
 		prefixes.push(match);
 		rem = rem.slice(match.length);
@@ -199,10 +197,11 @@ export function checkR41(prefixes, root) {
 /** @param {string} word @param {any[]} lexicon */
 export function analyzeWord(word, lexicon) {
 	const lexEntry = lexicon.find(e => e.eva === word);
+	const wordClass = WORD_CLASS_MAP[word];
 	if (lexEntry) {
 		return { word, inLexicon: true, lexEntry, prefixes: [], root: word,
 			rootCons: null, r40: 'lexikon', r41: { valid: true }, d1: false, d2: false,
-			maxStars: toStars(lexEntry.confidenceStars) };
+			maxStars: toStars(lexEntry.confidenceStars), wordClass };
 	}
 
 	const { prefixes, root } = stripPrefixes(word);
@@ -210,7 +209,7 @@ export function analyzeWord(word, lexicon) {
 
 	if (!r41.valid) {
 		return { word, inLexicon: false, prefixes, root, rootCons: 0,
-			r40: null, r41, d1: false, d2: false, maxStars: 'ungültig' };
+			r40: null, r41, d1: false, d2: false, maxStars: 'ungültig', wordClass };
 	}
 
 	const { count, tokens } = analyzeRoot(root);
@@ -219,7 +218,7 @@ export function analyzeWord(word, lexicon) {
 	const r40      = count <= 3 ? 'cap' : 'pass';
 	const maxStars = r40 === 'cap' ? '★★' : '★★★';
 
-	return { word, inLexicon: false, prefixes, root, rootCons: count, r40, r41, d1, d2, maxStars };
+	return { word, inLexicon: false, prefixes, root, rootCons: count, r40, r41, d1, d2, maxStars, wordClass };
 }
 
 // ── Run statistics ────────────────────────────────────────────────────────────
