@@ -79,5 +79,35 @@
         "U": "otol.chol.dairodm="
       }
     }
-  }
+  },
+  "overlays": [
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 50,
+      "y": 35
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 50,
+      "y": 15
+    }
+  ]
 }
