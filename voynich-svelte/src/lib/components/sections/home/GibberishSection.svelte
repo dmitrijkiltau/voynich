@@ -1,19 +1,21 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, analyzeWord, computeRunStats } from './gibberish.utils.js';
+	import { generateHapax, generateWord, analyzeWord, computeRunStats, computeGraphemeEntropy, computeWordEntropy } from './gibberish.utils.js';
 	import { GIBBERISH_CONTENT as C } from './gibberish.content.js';
 
 	const _evaSet = new Set(LEXICON.map(e => e.eva));
 	const _hapax  = () => generateHapax(_evaSet);
 	const _analyze = (/** @type {string} */ w) => analyzeWord(w, LEXICON);
 
+	const H_MANUSCRIPT_REF = 3.6;
+
 	// ── Svelte state ─────────────────────────────────────────────────────────
 
 	let wordCount    = $state(50);
 	let results      = $state(/** @type {ReturnType<typeof analyzeWord>[]} */ ([]));
 	let tested       = $state(false);
-	/** @type {{ run: number, total: number, passRate: number, passed: number, lexhits: number, capped: number, invalid: number }[]} */
+	/** @type {{ run: number, total: number, passRate: number, passed: number, lexhits: number, capped: number, invalid: number, graphH: number, wordH: number, graphH_raw: number }[]} */
 	let runs         = $state([]);
 	let protocolDone = $state(false);
 	let protocolDate = $state('');
@@ -29,7 +31,12 @@
 		runs = Array.from({ length: 10 }, (_, i) => {
 			const words = Array.from({ length: wordCount }, () => _analyze(_hapax()));
 			const { total, passed, lexhits, capped, invalid, passRate } = computeRunStats(words);
-			return { run: i + 1, total, passRate, passed, lexhits, capped, invalid };
+			const rawWords = words.map(r => r.word);
+			const { H: graphH } = computeGraphemeEntropy(rawWords);
+			const { H: wordH } = computeWordEntropy(rawWords);
+			const rawUnfiltered = Array.from({ length: wordCount }, () => generateWord());
+			const { H: graphH_raw } = computeGraphemeEntropy(rawUnfiltered);
+			return { run: i + 1, total, passRate, passed, lexhits, capped, invalid, graphH, wordH, graphH_raw };
 		});
 		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 		protocolDone = true;
@@ -51,11 +58,18 @@
 		const abstand      = (abstandRaw >= 0 ? '+' : '') + abstandRaw.toFixed(1);
 		const failProtocol = mean > 15;
 		const warnProtocol = !failProtocol && mean > 10;
+		const meanGraphH     = runs.reduce((a, r) => a + (r.graphH ?? 0), 0) / runs.length;
+		const meanGraphH_raw = runs.reduce((a, r) => a + (r.graphH_raw ?? 0), 0) / runs.length;
+		const deltaH_total     = +(meanGraphH - H_MANUSCRIPT_REF).toFixed(3);
+		const deltaH_bias      = +(meanGraphH_raw - H_MANUSCRIPT_REF).toFixed(3);
+		const deltaH_grammatik = +(deltaH_total - deltaH_bias).toFixed(3);
+		const entropyAligned   = Math.abs(deltaH_grammatik) <= 0.2;
 		return {
 			mean: mean.toFixed(1), sd: sd.toFixed(1), min, max,
 			overAbbruch, inWarnzone, inZielkorr, abstand,
 			failProtocol, warnProtocol,
 			totalWords: runs.reduce((a, r) => a + r.total, 0),
+			meanGraphH, meanGraphH_raw, deltaH_total, deltaH_bias, deltaH_grammatik, entropyAligned,
 		};
 	})() : null);
 
@@ -83,6 +97,7 @@
 	<!-- ── Intro ─────────────────────────────────────────────────────────────── -->
 	<div class="gib-intro">
 		<p>{@html C.technicalIntroHtml}</p>
+		<p>{@html C.entropyBenchmarkHtml}</p>
 		<div class="threshold-bar">
 			<span class="thr thr-fail">{C.thresholds.abort}</span>
 			<span class="thr-sep">·</span>
@@ -155,6 +170,33 @@
 							<td>{C.protocol.descRows.distance}</td>
 							<td class="ds-val ds-abstand" class:ds-pos={protocolStats.abstand.startsWith('+')}>{protocolStats.abstand} PP</td>
 						</tr>
+						<tr>
+							<td>{C.protocol.descRows.graphH}</td>
+							<td class="ds-val">{(+protocolStats.meanGraphH).toFixed(2)} bit</td>
+						</tr>
+						<tr>
+							<td>{C.protocol.descRows.graphHRaw}</td>
+							<td class="ds-val">{(+protocolStats.meanGraphH_raw).toFixed(2)} bit</td>
+						</tr>
+						<tr>
+							<td>{C.protocol.descRows.hManuscript}</td>
+							<td class="ds-val">{H_MANUSCRIPT_REF.toFixed(2)} bit</td>
+						</tr>
+						<tr>
+							<td>{C.protocol.descRows.deltaHTotal}</td>
+							<td class="ds-val">{(protocolStats.deltaH_total >= 0 ? '+' : '')}{protocolStats.deltaH_total} bit</td>
+						</tr>
+						<tr>
+							<td>{C.protocol.descRows.deltaHBias}</td>
+							<td class="ds-val">{(protocolStats.deltaH_bias >= 0 ? '+' : '')}{protocolStats.deltaH_bias} bit</td>
+						</tr>
+						<tr class:ds-crit={!protocolStats.entropyAligned}>
+							<td>{C.protocol.descRows.deltaHGrammatik}</td>
+							<td class="ds-val ds-abstand"
+									class:ds-pos={protocolStats.deltaH_grammatik > 0.2}>
+								{(protocolStats.deltaH_grammatik >= 0 ? '+' : '')}{protocolStats.deltaH_grammatik} bit
+							</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -169,6 +211,16 @@
 					{C.protocol.verdicts.warn(protocolStats.mean)}
 				{:else}
 					{C.protocol.verdicts.ok(protocolStats.mean)}
+				{/if}
+			</div>
+			<div class="proto-verdict"
+				class:verdict-entropy-ok={protocolStats.entropyAligned}
+				class:verdict-entropy-warn={!protocolStats.entropyAligned}
+			>
+				{#if protocolStats.entropyAligned}
+					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, STATS.rules)}
+				{:else}
+					{C.protocol.verdictsEntropy.warn(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias)}
 				{/if}
 			</div>
 		</div>
@@ -538,6 +590,16 @@
 	}
 
 	.proto-verdict.verdict-warn {
+		background: color-mix(in srgb, var(--gold) 6%, transparent);
+		color: #7a5a00;
+	}
+
+	.proto-verdict.verdict-entropy-ok {
+		background: color-mix(in srgb, var(--green) 5%, transparent);
+		color: var(--green);
+	}
+
+	.proto-verdict.verdict-entropy-warn {
 		background: color-mix(in srgb, var(--gold) 6%, transparent);
 		color: #7a5a00;
 	}

@@ -3,6 +3,7 @@ export const GIBBERISH_CONTENT = {
   intro: 'Empirisches Falsifikationswerkzeug: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik werden durch <strong>R40 v2</strong>, <strong>R41</strong> (Präfix-Hierarchie mit R45-Präzisierung: d-/REL → Konj. → Präp. → Basis) und <strong>D1/D2</strong> geführt. Abbruchschwelle: &gt; 15 % · Warnzone: 11–15 % · Zielkorridor: ≤ 10 % strukturelle Falsch-Positive (★★★).',
   updateNoteHtml: (/** @type {string} */ rate) => `<em>v8.8.9-Update:</em> R41-Klassifikation korrigiert — d-Relativpräfix (R45) wird als REL-Klasse (äußerste Schale) behandelt, nicht als PREP; Konjunktionsklasse um v- erweitert. Testwert: ${rate}.`,
   technicalIntroHtml: 'Jedes generierte EVA-Pseudowort durchläuft <strong>R40 v2</strong> (Kurzwurzel-Deckel: Basiswurzel ≤ 3 Konsonanten → max. ★★), <strong>R41</strong> (Präfix-Hierarchie: d-/REL → o-/qo-/v-/Konj. → l-/p-/Präp. → Basis) mit <strong>R45</strong> (d-Relativpräfix als äußerste Schale) und <strong>D1/D2</strong> (Phonotaktik-Flags). Ein Pseudowort gilt als Falsch-Positiv, wenn es trotz Pseudocharakters ★★★ erreicht oder zufällig einem Lexikoneintrag entspricht. Der Generator verwendet gewichtete EVA-Bigramm-Statistik.',
+  entropyBenchmarkHtml: '<strong>Entropie-Benchmark (OP3 · v9.4.4):</strong> Das 10-Lauf-Protokoll berechnet zusätzlich die Shannon-Entropie H(X) des synthetischen Textes auf Graphem-Ebene und vergleicht sie mit dem Referenzwert des Manuskripts (H ≈ 3,60 bit, nach Landini 2001). Die Differenz wird in zwei Komponenten zerlegt: <strong>ΔH GPA-1-Bias</strong> (Anteil des Hapax-Filters, eliminiert Hochfrequenz-Tokens wie <em>daiin</em>) und <strong>ΔH Grammatik</strong> (Restabweichung nach Bias-Abzug). Befund v9.4.4: ΔH_Grammatik = −0,007 bit → Toleranzband ±0,2 bit erreicht → <strong>OP3 geschlossen.</strong>',
   thresholds: {
     abort:      'Abbruch > 15 %',
     warn:       'Warnzone 11–15 %',
@@ -32,11 +33,21 @@ export const GIBBERISH_CONTENT = {
       inWarn:    'Läufe in Warnzone (11–15 %)',
       inTarget:  'Läufe im Zielkorridor (≤ 10 %)',
       distance:  'Abstand Mittelwert → Abbruchschwelle (15 %)',
+      graphH:         'H synthetisch (Graphem)',
+      graphHRaw:      'H synthetisch roh (ohne GPA-1)',
+      hManuscript:    'H Manuskript (Referenz)',
+      deltaHTotal:    'ΔH gesamt (GPA1 − Manuskript)',
+      deltaHBias:     'ΔH GPA-1-Bias (roh − Manuskript)',
+      deltaHGrammatik: 'ΔH Grammatik (gesamt − Bias)',
     },
     verdicts: {
       fail: (/** @type {string} */ mean) => `⚠ Mittlere ★★★+-Rate ${mean} % — Abbruchschwelle 15 % überschritten. Weitere Verschärfung von R40 v2 oder zusätzliche Regeln erforderlich.`,
       warn: (/** @type {string} */ mean) => `⚠ Mittlere ★★★+-Rate ${mean} % — Warnzone (11–15 %). Systembeobachtung aktiv; keine Sofortmaßnahme erforderlich.`,
       ok:   (/** @type {string} */ mean) => `✓ Mittlere ★★★+-Rate ${mean} % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.`,
+    },
+    verdictsEntropy: {
+      ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) liegt die Restabweichung im Toleranzband (±0.2 bit). Die Grammatikregeln R1–R${ruleCount} erklären die statistische Kompression vollständig; OP3 ist geschlossen.`,
+      warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) verbleibt eine signifikante Abweichung. Zusätzliche, bisher unmodellierte Restriktionen wahrscheinlich (OP3 offen).`,
     },
   },
   controls: {

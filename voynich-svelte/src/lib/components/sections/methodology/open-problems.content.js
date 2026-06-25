@@ -18,6 +18,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     ausstehend: 'ausstehend',
     moratorium: 'Moratorium aktiv',
     gelöst:     'gelöst',
+    geschlossen: 'geschlossen (v9.4.4)',
   },
   scheolBoxTitle: 'Scheol-Verteilungsstatistik (v7.5 formalisiert)',
   scheolColumns: {

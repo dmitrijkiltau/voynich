@@ -237,6 +237,49 @@ export function computeRunStats(words) {
 	return { total, passed, lexhits, capped, invalid, d1count, d2count, passRate };
 }
 
+// ── Entropy computation (OP3) ─────────────────────────────────────────────────
+
+/**
+ * Shannon entropy H(X) in bits over grapheme token frequencies.
+ * @param {string[]} words
+ * @returns {{ H: number, tokenCount: number, typeCount: number }}
+ */
+export function computeGraphemeEntropy(words) {
+	/** @type {Map<string,number>} */
+	const freq = new Map();
+	let total = 0;
+	for (const w of words) {
+		for (const tok of tokenize(w)) {
+			freq.set(tok, (freq.get(tok) ?? 0) + 1);
+			total++;
+		}
+	}
+	let H = 0;
+	for (const count of freq.values()) {
+		const p = count / total;
+		H -= p * Math.log2(p);
+	}
+	return { H: +H.toFixed(3), tokenCount: total, typeCount: freq.size };
+}
+
+/**
+ * Word-level entropy H(X) over word-type frequencies.
+ * Measures predictability of lexeme selection, not grapheme sequence.
+ * @param {string[]} words
+ * @returns {{ H: number }}
+ */
+export function computeWordEntropy(words) {
+	const freq = new Map();
+	for (const w of words) freq.set(w, (freq.get(w) ?? 0) + 1);
+	let H = 0;
+	const total = words.length;
+	for (const count of freq.values()) {
+		const p = count / total;
+		H -= p * Math.log2(p);
+	}
+	return { H: +H.toFixed(3) };
+}
+
 // ── Protocol runner (10-pass process) ────────────────────────────────────────
 
 /**
@@ -250,12 +293,21 @@ export function runProtocol(lexicon, wordCount = 50, runCount = 10) {
 	const allRuns = Array.from({ length: runCount }, (_, i) => {
 		const words = Array.from({ length: wordCount }, () => analyzeWord(generateHapax(evaSet), lexicon));
 		const { total, passed, lexhits, capped, invalid, passRate } = computeRunStats(words);
-		return { run: i + 1, total, passRate, passed, lexhits, capped, invalid };
+		const rawWords = words.map(r => r.word);
+		const { H: graphH } = computeGraphemeEntropy(rawWords);
+		const { H: wordH } = computeWordEntropy(rawWords);
+		const rawUnfiltered = Array.from({ length: wordCount }, () => generateWord());
+		const { H: graphH_raw } = computeGraphemeEntropy(rawUnfiltered);
+		return { run: i + 1, total, passRate, passed, lexhits, capped, invalid, graphH, wordH, graphH_raw };
 	});
 	const rates = allRuns.map(r => r.passRate);
 	const mean  = rates.reduce((a, b) => a + b, 0) / rates.length;
 	const sd    = Math.sqrt(rates.map(r => (r - mean) ** 2).reduce((a, b) => a + b, 0) / rates.length);
 	const min   = Math.min(...rates);
 	const max   = Math.max(...rates);
-	return { runs: allRuns, mean, sd, min, max };
+	const graphHs = allRuns.map(r => r.graphH);
+	const meanGraphH = +(graphHs.reduce((a, b) => a + b, 0) / graphHs.length).toFixed(3);
+	const graphHs_raw = allRuns.map(r => r.graphH_raw);
+	const meanGraphH_raw = +(graphHs_raw.reduce((a, b) => a + b, 0) / graphHs_raw.length).toFixed(3);
+	return { runs: allRuns, mean, sd, min, max, meanGraphH, meanGraphH_raw };
 }
