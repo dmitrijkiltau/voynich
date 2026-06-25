@@ -1,5 +1,8 @@
 {
   "folio": "f1r",
+  "overlays": [
+    { "id": "illustration", "type": "layout", "label": "Erased Key", "x": 165, "y": 60, "desc": "Dreispaltige Tabelle (A–Z, Voynich-Zeichen, versetzte dritte Spalte) nach Reeds (1994)" }
+  ],
   "registerType": "declarative",
   "languageClass": "A",
   "writerHand": 1,

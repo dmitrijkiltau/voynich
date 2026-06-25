@@ -16,6 +16,7 @@ const config = {
 			directives: {
 				'default-src': ['self'],
 				'script-src': ['self'],
+				'script-src-attr': ['unsafe-inline'],
 				'style-src': ['self'],
 				'style-src-attr': ['unsafe-inline'],
 				'frame-ancestors': ['none'],

@@ -1,5 +1,5 @@
 <script>
-	/** @type {{ navItems: Array<{id: string, label: string}>, activeId: string, menuOpen: boolean, stats: Record<string, any>, onNavigate: (id: string) => void }} */
+	/** @type {{ navItems?: Array<{id: string, label: string}>, activeId?: string, menuOpen?: boolean, stats?: Record<string, any>, onNavigate?: (id: string) => void }} */
 	let {
 		navItems = [],
 		activeId = $bindable(''),

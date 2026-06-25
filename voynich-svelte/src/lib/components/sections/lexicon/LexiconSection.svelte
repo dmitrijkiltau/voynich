@@ -344,7 +344,7 @@
 								{@const rules = getLexiconRules(entry)}
 								{@const morphParts = isDerived && entry.morph ? entry.morph.split(' + ') : []}
 
-								<div class="lex-entry">
+								<div class="lex-entry reveal">
 
 									<!-- ── Head: EVA + confidence + corpus ───────── -->
 									<div class="card-head">
@@ -422,7 +422,7 @@
 												{#if rules.length}
 													<ChipsSection>
 														{#each rules as rule ('rule-' + rule)}
-															<Chip variant="red" href="#{rule}">{rule}</Chip>
+															<Chip variant="red" href="/grammatik#{rule}">{rule}</Chip>
 														{/each}
 													</ChipsSection>
 												{/if}

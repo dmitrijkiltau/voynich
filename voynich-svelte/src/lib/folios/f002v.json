@@ -1,5 +1,11 @@
 {
   "folio": "f2v",
+  "overlays": [
+    { "id": "radix",       "type": "morphology",   "label": "RADIX",        "x": 130, "y": 215 },
+    { "id": "caulis",      "type": "morphology",   "label": "CAULIS",       "x": 125, "y": 180 },
+    { "id": "folia",       "type": "morphology",   "label": "FOLIA",        "x": 90,  "y": 95 },
+    { "id": "flosFructus", "type": "morphology",   "label": "FLOS/FRUCTUS", "x": 145,  "y": 30 }
+  ],
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,

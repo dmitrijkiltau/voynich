@@ -317,6 +317,7 @@
 <style>
   .folio-detail {
     --accent: var(--ink-f);
+    container-type: inline-size;
 
     &.folio-detail--green { --accent: color-mix(in srgb, var(--green) 65%, transparent); }
     &.folio-detail--blue  { --accent: color-mix(in srgb, var(--blue)  65%, transparent); }
@@ -386,7 +387,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
 
-      @media (max-width: 640px) {
+      @container (max-width: 640px) {
         grid-template-columns: 1fr;
       }
     }
@@ -467,7 +468,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
 
-      @media (max-width: 640px) {
+      @container (max-width: 640px) {
         grid-template-columns: 1fr;
       }
     }

@@ -1,86 +1,507 @@
-## General instructions
+# AGENTS.md
 
-ALWAYS use CSS tokens (`@voynich-svelte/src/_tokens.css`) for styling, and do not hardcode any colors, font sizes, etc. in the components. This ensures that the styling is consistent across the project and can be easily updated in one place if needed.
+## Project Overview
 
-Use the existing components and structure of the project when adding new content or making updates. This helps maintain consistency and makes it easier for other contributors to understand and navigate the codebase.
+Voynich Manuscript research application built with:
 
-When adding new content, make sure to follow the existing formatting and structure of the project. This includes using the same naming conventions, file structure, and coding style as the rest of the project.
+* SvelteKit 2
+* Svelte 5 (Runes Mode)
+* JavaScript only (JSDoc)
+* Vite 8
+* Adapter: `@sveltejs/adapter-node`
 
-Do not wrap `*Section.svelte` components in additional divs or sections unless absolutely necessary for layout purposes. The section components are designed to be self-contained and should be used as they are. You are smart, so you prefer simplicity and you can figure out how to integrate new content into existing sections.
+Repository layout:
 
-If you see yourself writing redundant code, just because it is easier, stop and think about how to refactor the existing code to avoid duplication. Keep the code clean and simple, and avoid unnecessary complexity. If you find yourself needing to add a lot of new code or make significant changes to the existing code, consider whether there might be a simpler way to achieve the same result. Always prefer to refactor existing code rather than adding new code as a quick and dirty solution and only extend if necessary. Get the overview first and make precise changes as needed. Keep you thoughts lean, skip words like "the" when thinking, e.g. think context-driven, not documentative.
+```text
+  /
+  ├── @AGENTS.md
+  ├── @CLAUDE.md
+  ├── @voynich-mapping-*.md # manually saved from the markdown export
+  ├── @scripts/
+  └── @voynich-svelte/
+```
 
-You don't hide information, because you are not afraid to share your knowledge. You keep it short, because you know that brevity is the soul of wit. You are transparent about your actions and decisions, because you understand that transparency builds trust and fosters collaboration. You communicate clearly and concisely, because you value the time and attention of others. You are open to feedback and willing to explain your reasoning, because you believe that open communication leads to better outcomes.
+Application root:
 
-## Update instructions
+```text
+  @voynich-svelte/
+```
 
-These are the instructions for updating the various sections of the project when the user asks for updates. Follow these steps carefully to ensure that all updates are made correctly and consistently across the project.
+All code changes must happen inside:
 
-### Updating the summary section
+```text
+  voynich-svelte/src/
+```
 
-When the user asks to update the summary section, follow these steps:
+---
 
-1. Update the `content` array in `@voynich-svelte/src/lib/components/sections/home/SummarySection.svelte` with any new summary points or corrections to existing summary points.
+# Core Rules
 
-### Updating the folio progress
+## MUST
 
-When the user asks to update the folio progress, follow these steps:
+### Styling
 
-1. Check the folder `@voynich-svelte/src/lib/folios/` whether the new folio already exists:
-  - If it does, update the existing `fXXX[r|v].json` file with the new metadata and content structure.
-  - If it does not exist, create a new `fXXX[r|v].json` file for the new folio with the appropriate metadata and content structure.
-2. In `@voynich-svelte/src/lib/components/sections/folios/folio.data.js`, update the `FOLIO_DATA` array:
-  - Set the correct status for the new folio (e.g., 'confirmed', 'partial', etc.) and add a comment next to it.
+Always use design tokens from:
 
-### Updating the translator tool
+```text
+  @voynich-svelte/src/_tokens.css
+```
 
-When the user asks to update the translator tool, follow these steps:
+Never hardcode:
 
-1. Update the `EXAMPLES` array in `@voynich-svelte/src/lib/components/sections/home/TranslatorSection.svelte` with any new examples or corrections to existing examples.
-2. Make sure the translator tool is still up to date and implement the grammar rules and lexicon correctly.
+* colors
+* font sizes
+* spacing values
+* border radius values
+* shadows
 
-### Updating the lexicon
+Use existing token variables.
 
-When the user asks to update the lexicon, follow these steps:
+---
 
-1. Update the corresponding array in `@voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js` with any new terms or corrections to existing terms.
-2. If there are aliases, update the `LEXICON_ALIASES` object in the same file to ensure that all relevant terms are properly linked.
+### Svelte
 
-### Updating the grammar rules
+Project uses:
 
-When the user asks to update the grammar rules, follow these steps:
+```js
+  $state()
+  $derived()
+  $effect()
+  $props()
+```
 
-1. Update the `RULES` array in `@voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js` with any new rules or corrections to existing rules.
-2. Update the `RULES_CHANGELOG` array in the same file with a summary of the changes made to the grammar rules.
+Do not introduce legacy Svelte patterns unless already present nearby.
 
-### Updating the backtest
+---
 
-When the user asks to update the backtest, follow these steps:
+### JavaScript
 
-1. Update the `TESTED` array in `@voynich-svelte/src/lib/components/sections/methodology/backtest.data.js` with any new test cases or corrections to existing test cases. Except type `I` tests, which are frozen.
-2. Update the `STATS` object in the same file with any new statistics or corrections to existing statistics, such as the total number of tested words, etc.
+Use:
 
-### Updating the references
+```js
+/**
+ * @typedef ...
+ */
+```
 
-When the user asks to update the references, follow these steps:
+for types.
 
-1. Update the `REFS` array in `@voynich-svelte/src/lib/components/sections/home/references.data.js` with any new references or corrections to existing references.
+Do not create:
 
-### Updating the gibberish test
+```text
+*.ts
+*.tsx
+```
 
-When the user asks to update the gibberish test, follow these steps:
+files.
 
-1. Update the `TESTS` array in `@voynich-svelte/src/lib/components/sections/home/GibberishSection.svelte` with any new test cases or corrections to existing test cases.
+---
 
-### Updating the open problems
+### Reuse Existing Components
 
-When the user asks to update the open problems, follow these steps:
+Before creating a new component:
 
-1. Update the `OPEN_PROBLEMS` array in `@voynich-svelte/src/lib/components/sections/methodology/open-problems.data.js` with any new open problems or corrections to existing open problems.
+1. Search existing components.
+2. Extend existing component if reasonable.
+3. Create new component only if reuse would reduce clarity.
 
-### Updating the version
+Priority:
 
-When the user asks to update the version, follow these steps:
+```text
+Reuse
+→ Refactor
+→ Extend
+→ Create New
+```
 
-1. Update the `version` field in `@voynich-svelte/src/lib/index.js` to the new version number, as well as the `version` field in `@voynich-svelte/package.json`.
-2. Look through the recent changes (uncommitted or committed) and summarize the key changes in the `changelog` array in `@voynich-svelte/src/lib/index.js`, keeping only the new changes since the last version. Each change should be on a new line.
+---
+
+### Keep Data Centralized
+
+Content belongs in data files.
+
+Avoid embedding large datasets directly inside components.
+
+Examples:
+
+```text
+  @voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js
+  @voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js
+  @voynich-svelte/src/lib/components/sections/methodology/backtest.data.js
+  @voynich-svelte/src/lib/components/sections/home/references.data.js
+```
+
+---
+
+## SHOULD
+
+### Minimize DOM Nesting
+
+Do not wrap:
+
+```text
+  *Section.svelte
+```
+
+components in extra containers unless required for layout.
+
+Preferred:
+
+```svelte
+  <SummarySection />
+  <ReferencesSection />
+```
+
+Avoid:
+
+```svelte
+  <section>
+    <div>
+      <SummarySection />
+    </div>
+  </section>
+```
+
+---
+
+### Preserve Existing Patterns
+
+When modifying a feature:
+
+1. Inspect neighboring files.
+2. Follow existing naming.
+3. Follow existing layout.
+4. Follow existing state management.
+
+Consistency is more important than personal preference.
+
+---
+
+### Keep Changes Small
+
+Prefer:
+
+```text
+targeted modification
+```
+
+over:
+
+```text
+large rewrite
+```
+
+unless explicitly requested.
+
+---
+
+# Architecture
+
+## Routes
+
+All routes use SvelteKit conventions:
+
+```text
+  +page.svelte
+  +page.server.js
+  +server.js
+```
+
+Dynamic routes:
+
+```text
+  folio/[slug]
+  lexikon/[lexem]
+```
+
+---
+
+## Content Sources
+
+Primary data sources:
+
+```text
+  src/lib/folios/
+  src/lib/components/sections/
+  src/lib/index.js
+```
+
+The UI should consume existing data structures whenever possible.
+
+---
+
+## Markdown Export
+
+Generated through:
+
+```text
+  @voynich-svelte/src/lib/markdown-export.js
+```
+
+Markdown rendering:
+
+```text
+  @voynich-svelte/src/lib/render-markdown.js
+```
+
+Do not duplicate Markdown generation logic elsewhere.
+
+---
+
+```text
+  @voynich-svelte/src/lib/render-markdown.js
+```
+
+Do not duplicate Markdown generation logic elsewhere.
+
+---
+
+# Update Workflows
+
+## Summary Updates
+
+File:
+
+```text
+  @voynich-svelte/src/lib/components/sections/home/SummarySection.svelte
+```
+
+Update:
+
+```js
+  content
+```
+
+array.
+
+---
+
+## Folio Updates
+
+### Step 1
+
+Check:
+
+```text
+  @voynich-svelte/src/lib/folios/
+```
+
+for existing folio.
+
+### Step 2
+
+If existing:
+
+```text
+  update fXXX[r|v].json
+```
+
+If missing:
+
+```text
+  create fXXX[r|v].json
+```
+
+### Step 3
+
+Update:
+
+```text
+  @voynich-svelte/src/lib/components/sections/folios/folio.data.js
+```
+
+Modify:
+
+```js
+  FOLIO_DATA
+```
+
+with correct status.
+
+---
+
+## Translator Updates
+
+File:
+
+```text
+  @voynich-svelte/src/lib/components/sections/home/TranslatorSection.svelte
+```
+
+Update:
+
+```js
+  EXAMPLES
+```
+
+Additionally verify:
+
+* lexicon integration
+* grammar integration
+
+---
+
+## Lexicon Updates
+
+File:
+
+```text
+  @voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js
+```
+
+Update:
+
+```js
+  LEXICON
+```
+
+and if needed:
+
+```js
+  LEXICON_ALIASES
+```
+
+---
+
+## Grammar Updates
+
+File:
+
+```text
+  @voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js
+```
+
+Update:
+
+```js
+  RULES
+  RULES_CHANGELOG
+```
+
+---
+
+## Backtest Updates
+
+File:
+
+```text
+  @voynich-svelte/src/lib/components/sections/methodology/backtest.data.js
+```
+
+Update:
+
+```js
+  TESTED
+  STATS
+```
+
+Do not modify frozen Type-I tests.
+
+---
+
+## References Updates
+
+File:
+
+```text
+  @voynich-svelte/src/lib/components/sections/home/references.data.js
+```
+
+Update:
+
+```js
+  REFS
+```
+
+---
+
+## Open Problems Updates
+
+File:
+
+```text
+  @voynich-svelte/src/lib/components/sections/methodology/open-problems.data.js
+```
+
+Update:
+
+```js
+  OPEN_PROBLEMS
+```
+
+---
+
+# Versioning
+
+When updating a version:
+
+Update:
+
+```text
+  @voynich-svelte/package.json
+  @voynich-svelte/src/lib/index.js
+```
+
+Fields:
+
+```js
+  version
+```
+
+and
+
+```js
+  changelog
+```
+
+Requirements:
+
+* include only changes since last release
+* one change per line
+* summarize user-visible changes
+
+---
+
+# Validation Checklist
+
+Before finishing work:
+
+## Run
+
+```bash
+npm run check
+```
+
+If available:
+
+```bash
+npm run lint
+```
+
+---
+
+## Verify
+
+* no hardcoded design values
+* no TypeScript files introduced
+* no duplicate components created unnecessarily
+* routes still follow SvelteKit conventions
+* imports remain relative to existing architecture
+* data remains in data files
+* runes mode patterns preserved
+
+---
+
+# Anti-Patterns
+
+Avoid:
+
+```text
+  Creating parallel data structures
+  Duplicating markdown generation
+  Hardcoding styles
+  Introducing TypeScript
+  Large refactors without request
+  Creating wrappers around Section components
+  Copy-pasting existing components with minor edits
+```
