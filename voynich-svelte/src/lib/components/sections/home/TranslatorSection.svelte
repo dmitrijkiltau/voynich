@@ -426,7 +426,7 @@
     }
 
     & :global(.method-note) {
-      margin-top: .9rem;
+      margin-top: 0;
       font-size: var(--text-sm);
     }
   }

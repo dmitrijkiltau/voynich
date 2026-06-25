@@ -257,13 +257,6 @@
 
 	/* ── Header ──────────────────────────────────────────── */
 
-	.page-header {
-		text-align: center;
-		padding: 3.5rem 0 2.5rem;
-		margin-bottom: 2rem;
-		border-bottom: 1.5px solid var(--border);
-	}
-
 	.header-top {
 		display: flex;
 		align-items: center;

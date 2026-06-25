@@ -12,7 +12,7 @@
 <style>
   .page-header {
     text-align: center;
-    padding: 4rem 0 1.5rem;
+    padding: 6rem 0;
     margin-bottom: 2rem;
     border-bottom: 1.5px solid var(--border);
 
