@@ -92,3 +92,22 @@ export const totals = (() => {
     pctAnalyzed:  ((totalDone + totalConfirmed) / totalAnalyzable) * 100,
   };
 })();
+
+export const REGISTER_LABEL = /** @type {Record<string,string>} */ ({
+  herbal:             'Herbal',
+  'herbal-schematic': 'Herbal (schematisch)',
+  astronomical:       'Astronomisch',
+  zodiac:             'Zodiak',
+  balneological:      'Balneologisch',
+  pharmaceutical:     'Pharmazeutisch',
+  declarative:        'Deklarativ',
+  cosmological:       'Kosmologisch',
+});
+
+export const MORPH_LABELS = /** @type {Record<string,string>} */ ({
+  radix:       'RADIX',
+  caulis:      'CAULIS',
+  folia:       'FOLIA',
+  flosFructus: 'FLOS/FRUCTUS',
+  coloring:    'Färbung',
+});

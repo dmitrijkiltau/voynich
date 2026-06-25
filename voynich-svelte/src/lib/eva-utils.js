@@ -213,3 +213,44 @@ export function deriveParagraphInfo(id, variants) {
 		isLineEnd, isColophon, hasPlant };
 }
 
+// ── Folio utilities ─────────────────────────────────────────────────────────
+
+/**
+ * Find the quire object containing a folio.
+ * @param {string} folioId
+ * @param {Array<{pages: string[], q: string}>} folioPages
+ * @returns {any|null}
+ */
+export function findQuire(folioId, folioPages) {
+	for (const q of folioPages) {
+		if (q.pages.includes(folioId)) return q;
+	}
+	return null;
+}
+
+/**
+ * Build a voynich.nu transliteration URL for a folio.
+ * @param {string} pageId
+ * @param {string} quire
+ * @returns {string|null}
+ */
+export function trUrl(pageId, quire) {
+	const m = pageId.match(/^f(\d+)(.*)$/);
+	if (!m) return null;
+	return `https://voynich.nu/${quire}/f${m[1].padStart(3, '0')}${m[2]}_tr.txt`;
+}
+
+/**
+ * Derive analysis status for a folio.
+ * @param {any} data
+ * @param {string} folioId
+ * @param {Set<string>} lacuna
+ * @returns {'done'|'confirmed'|'partial'|'none'|'lacuna'}
+ */
+export function deriveStatus(data, folioId, lacuna) {
+	if (!data) return 'none';
+	if (lacuna.has(folioId)) return 'lacuna';
+	if (data.iconographic) return 'confirmed';
+	return 'partial';
+}
+

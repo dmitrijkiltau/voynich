@@ -3,31 +3,14 @@
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import { LACUNA, STATS } from '$lib';
 
+  import { deriveStatus } from '$lib/eva-utils.js';
+  import { ST_LABEL } from '$lib/components/sections/folios/folio-register.data.js';
+
   let { data } = $props();
 
   let panelOpen = $state(false);
 
-  const ST_LABEL = /** @type {Record<string,string>} */ ({
-    done:      'übersetzt',
-    confirmed: 'analysiert',
-    partial:   'transkribiert',
-    none:      'nicht erfasst',
-    lacuna:    'nicht erhalten',
-  });
-
-  /**
-   * @param {any} d
-   * @param {string} id
-   * @returns {'done'|'confirmed'|'partial'|'none'|'lacuna'}
-   */
-  function deriveStatus(d, id) {
-    if (!d) return 'none';
-    if (LACUNA.has(id)) return 'lacuna';
-    if (d.iconographic) return 'confirmed';
-    return 'partial';
-  }
-
-  const status = $derived(deriveStatus(data.folioData, data.folioId));
+  const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
   const imageUrl = $derived(`/folios/images/${data.slug}.webp`);
 
   function togglePanel() {
@@ -80,7 +63,7 @@
 <style>
   .app-shell {
     display: grid;
-    height: calc(100dvh - 3.3rem);
+    min-height: calc(100dvh - 3.3rem);
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     overflow: hidden;

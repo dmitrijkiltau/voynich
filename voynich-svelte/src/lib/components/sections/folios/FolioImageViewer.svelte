@@ -56,13 +56,7 @@
     return result;
   });
 
-  const ST_LABEL = /** @type {Record<string,string>} */ ({
-    done:      'übersetzt',
-    confirmed: 'analysiert',
-    partial:   'transkribiert',
-    none:      'nicht erfasst',
-    lacuna:    'nicht erhalten',
-  });
+  import { ST_LABEL } from './folio-register.data.js';
 
   const plantName = $derived(folioData?.analysis?.contentLabel ?? '');
 

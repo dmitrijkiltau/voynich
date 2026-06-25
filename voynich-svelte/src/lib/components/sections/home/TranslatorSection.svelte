@@ -6,7 +6,7 @@
 	import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 	import { slide } from 'svelte/transition';
 	import { TRANSLATOR_CONTENT as C } from './translator.content.js';
-	import { toStars } from '$lib/star-utils.js';
+	import { toStars } from '$lib';
 
 	let { input = $bindable('') } = $props();
 
@@ -498,7 +498,7 @@
 		&:focus {
 			border-color: var(--gold);
 			background: rgba(255, 255, 255, .8);
-			box-shadow: 0 0 0 3px rgba(154, 122, 42, .12);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent);
 		}
 
 		&::placeholder {
@@ -555,7 +555,7 @@
 		line-height: 1;
 		color: var(--red);
 		background: rgba(255, 255, 255, .75);
-		border: 1px solid rgba(122, 28, 28, .2);
+		border: 1px solid color-mix(in srgb, var(--red) 20%, transparent);
 		border-radius: var(--radius);
 		padding: .2rem .35rem;
 		cursor: pointer;
@@ -692,7 +692,7 @@
 		}
 
 		&.folio-btn--active {
-			background: rgba(154, 122, 42, .12);
+			background: color-mix(in srgb, var(--gold) 12%, transparent);
 			border-color: var(--gold);
 			color: var(--gold);
 			font-weight: 600;
@@ -727,7 +727,7 @@
 		}
 
 		&.folio-para-btn--active {
-			background: rgba(154, 122, 42, .1);
+			background: color-mix(in srgb, var(--gold) 10%, transparent);
 			border-color: var(--gold);
 			color: var(--gold);
 		}
@@ -885,9 +885,9 @@
 
 		&:hover { transform: translateY(-1px); }
 
-		&.found   { background: rgba(26, 74, 40, .07);   border-color: rgba(26, 74, 40, .25); }
-		&.prefix  { background: rgba(154, 122, 42, .09); border-color: rgba(154, 122, 42, .28); }
-		&.unknown { background: rgba(122, 28, 28, .05);  border-color: rgba(122, 28, 28, .2); }
+		&.found   { background: color-mix(in srgb, var(--green) 7%, transparent);   border-color: color-mix(in srgb, var(--green) 25%, transparent); }
+		&.prefix  { background: color-mix(in srgb, var(--gold) 9%, transparent); border-color: color-mix(in srgb, var(--gold) 28%, transparent); }
+		&.unknown { background: color-mix(in srgb, var(--red) 5%, transparent);  border-color: color-mix(in srgb, var(--red) 20%, transparent); }
 
 		&.tok--uncertain { opacity: .72; }
 	}

@@ -181,7 +181,7 @@
 		background: var(--parch);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-lg);
-		box-shadow: 0 8px 32px rgba(0, 0, 0, .18);
+		box-shadow: var(--shadow-xl);
 		z-index: calc(var(--z-overlay, 200) + 1);
 		display: flex;
 		flex-direction: column;

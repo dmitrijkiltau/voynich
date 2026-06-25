@@ -1,4 +1,7 @@
 import { FOLIO_PAGES } from './folio.data.js';
+import { ST_LABEL } from './folio-register.data.js';
+import { findQuire, trUrl } from '$lib/eva-utils.js';
+import { MORPH_LABELS } from './folio-register.data.js';
 
 const _folioModules = import.meta.glob('../../../folios/*.json', { eager: true });
 
@@ -7,20 +10,6 @@ export function getFolioData(slug) {
   const key = Object.keys(_folioModules).find(k => k.endsWith(`/${slug}.json`));
   return key ? /** @type {any} */ (_folioModules[key]) : null;
 }
-
-const MORPH_LABELS = /** @type {Record<string,string>} */ ({
-  radix:       'RADIX',
-  caulis:      'CAULIS',
-  folia:       'FOLIA',
-  flosFructus: 'FLOS/FRUCTUS',
-  coloring:    'Färbung',
-});
-
-const ST_LABEL = /** @type {Record<string,string>} */ ({
-  done:      'übersetzt',
-  confirmed: 'analysiert',
-  partial:   'transkribiert',
-});
 
 /** @param {any} data */
 function deriveStatus(data) {
@@ -42,24 +31,9 @@ export function expandFolioSlug(slug) {
   return `f${m[1].padStart(3, '0')}${m[2]}`;
 }
 
-/** @param {string} folioId @param {string} quire */
-function trUrl(folioId, quire) {
-  const m = folioId.match(/^f(\d+)(.*)$/);
-  if (!m) return null;
-  return `https://voynich.nu/${quire}/f${m[1].padStart(3, '0')}${m[2]}_tr.txt`;
-}
-
-/** @param {string} folioId */
-function findQuire(folioId) {
-  for (const q of FOLIO_PAGES) {
-    if (q.pages.includes(folioId)) return q;
-  }
-  return null;
-}
-
 /** @param {string} folioId @param {any} data */
 export function generateFolioMarkdown(folioId, data) {
-  const quire = findQuire(folioId);
+  const quire = findQuire(folioId, FOLIO_PAGES);
   const tr = quire ? trUrl(folioId, quire.q) : null;
   const lines = [];
 

@@ -4,7 +4,7 @@
 	import Eva from '$lib/components/Eva.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { onMount } from 'svelte';
-	import { toStars, starRating } from '$lib/star-utils.js';
+	import { toStars, starRating } from '$lib';
 	import { folioSlug } from '$lib/eva-utils.js';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
@@ -232,29 +232,6 @@
 </div>
 
 <style>
-	.app-shell {
-		display: grid;
-		grid-template-columns: var(--sidebar-w) 1fr;
-		min-height: 100dvh;
-		transition: margin-right var(--t-slower) ease;
-
-		@media (min-width: 1024px) {
-			margin-right: var(--context-panel-padding, 0px);
-		}
-
-		@media (max-width: 768px) {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.main-content {
-		min-width: 0;
-		padding: 0 2.5rem 6rem;
-
-		@media (max-width: 1100px) { padding: 0 1.8rem 5rem; }
-		@media (max-width: 768px)  { padding: 0 1rem 4rem; }
-	}
-
 	/* ── Header ──────────────────────────────────────────── */
 
 	.header-top {
@@ -269,18 +246,24 @@
 		}
 	}
 
-	.page-header h1 {
-		margin: 0 0 .55rem;
+	.page-header {
+		display: grid;
+    place-items: center;
+		margin: 6rem 0;
 
-		& :global(.eva) {
-			font-family: var(--font-display);
-			font-size: var(--text-2xl);
-			font-weight: 400;
-			color: var(--red);
-			background: none;
-			padding: 0;
-			border-radius: 0;
-			letter-spacing: .04em;
+		& h1 {
+			margin: 0 0 .55rem;
+
+			& :global(.eva) {
+				font-family: var(--font-display);
+				font-size: var(--text-2xl);
+				font-weight: 400;
+				color: var(--red);
+				background: none;
+				padding: 0;
+				border-radius: 0;
+				letter-spacing: .04em;
+			}
 		}
 	}
 
@@ -494,7 +477,7 @@
 
 		&:hover {
 			border-color: var(--border);
-			box-shadow: 0 1px 6px rgba(0, 0, 0, .07);
+			box-shadow: var(--shadow-sm);
 		}
 
 		&:hover :global(.eva) {
@@ -632,8 +615,4 @@
 
 	/* ── Print ───────────────────────────────────────────── */
 
-	@media print {
-		.app-shell { display: block; }
-		.main-content { padding: 0; }
-	}
 </style>

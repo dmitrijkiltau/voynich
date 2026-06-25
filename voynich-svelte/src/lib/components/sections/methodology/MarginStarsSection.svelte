@@ -97,8 +97,8 @@
 	.schema-step {
 		min-width: 6rem;
 
-		&.schema-step--red  { background: rgba(122, 28, 28, .08); border-color: var(--red); }
-		&.schema-step--gold { background: rgba(154, 122, 42, .08); border-color: var(--gold); }
+		&.schema-step--red  { background: color-mix(in srgb, var(--red) 8%, transparent); border-color: var(--red); }
+		&.schema-step--gold { background: color-mix(in srgb, var(--gold) 8%, transparent); border-color: var(--gold); }
 	}
 
 	.star-icon {

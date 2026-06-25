@@ -118,7 +118,7 @@
 				<span class="lbl-2xs lbl">{@html C.prognosisA.steps.symptom}</span>
 			</div>
 			<span class="schema-arrow">‡</span>
-			<div class="schema-step" style="background:rgba(28,61,90,.06);border-color:var(--blue)">
+			<div class="schema-step" style="background:color-mix(in srgb, var(--blue) 6%, transparent);border-color:var(--blue)">
 				<span class="heb-sm">{'{'+'plant}'}</span>
 				<span class="lbl-2xs lbl">{@html C.prognosisA.steps.separator}</span>
 			</div>

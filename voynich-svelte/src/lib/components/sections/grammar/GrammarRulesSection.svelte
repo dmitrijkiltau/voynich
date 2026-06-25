@@ -1,6 +1,6 @@
 <script>
 	import { STATS, RULES, RULES_CHANGELOG } from '$lib';
-	import { toStars } from '$lib/star-utils.js';
+	import { toStars } from '$lib';
 	import { folioSlug } from '$lib/eva-utils.js';
 	import Box from '$lib/components/Box.svelte';
 	import Chip from '$lib/components/Chip.svelte';
@@ -286,7 +286,7 @@
 		font-size: var(--text-sm);
 		line-height: 1.55;
 		padding: .55rem .7rem;
-		border-radius: 4px;
+		border-radius: var(--radius-lg);
 		border-left: 3px solid var(--border);
 		background: var(--parch-d);
 		color: var(--ink);

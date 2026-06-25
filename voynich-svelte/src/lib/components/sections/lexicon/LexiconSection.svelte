@@ -6,7 +6,7 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import Chip from '$lib/components/Chip.svelte';
 	import Eva from '$lib/components/Eva.svelte';
-	import { toStars } from '$lib/star-utils.js';
+	import { toStars } from '$lib';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 

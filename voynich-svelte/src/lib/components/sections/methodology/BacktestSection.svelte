@@ -307,7 +307,7 @@
 		font-size: var(--text-2xs);
 		font-weight: 700;
 		padding: .05em .35em;
-		border-radius: 3px;
+		border-radius: var(--radius-md);
 		border: 1px solid;
 		line-height: 1.6;
 		margin-left: .4em;

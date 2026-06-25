@@ -174,7 +174,7 @@
 			height: 100%;
 			transform: translateX(-100%);
 			padding: 4.8rem 0 2rem;
-			box-shadow: 2px 0 16px rgba(0,0,0,.15);
+			box-shadow: var(--shadow-sidebar);
 
 			&.open { transform: translateX(0); }
 		}
@@ -239,7 +239,7 @@
 		}
 
 		&.active {
-			background: rgba(122,28,28,.07);
+			background: color-mix(in srgb, var(--red) 7%, transparent);
 			color: var(--red);
 			border-left-color: var(--red);
 			padding-left: .6rem;

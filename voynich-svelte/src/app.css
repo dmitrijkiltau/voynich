@@ -63,15 +63,15 @@ body {
   font-size: var(--text-base);
   line-height: 1.78;
   background-image:
-    radial-gradient(ellipse at 20% 10%, rgba(180, 150, 80, .07) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 85%, rgba(160, 120, 60, .05) 0%, transparent 55%);
+    radial-gradient(ellipse at 20% 10%, color-mix(in srgb, var(--gold) 7%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 85%, color-mix(in srgb, var(--gold) 5%, transparent) 0%, transparent 55%);
 }
 
 a {
   color: var(--red);
   text-decoration: underline;
   text-underline-offset: 2px;
-  text-decoration-color: rgba(122, 28, 28, .35);
+  text-decoration-color: color-mix(in srgb, var(--red) 35%, transparent);
   transition: text-decoration-color var(--t-norm), color var(--t-norm);
 
   &:hover, &:focus-visible {
@@ -350,7 +350,7 @@ table.dt {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: .55rem .9rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .07);
+  box-shadow: var(--shadow-sm);
 }
 
 .schema-step .lbl {

@@ -495,7 +495,7 @@
       border-style: dashed;
       color: var(--ink-l);
 
-      &:hover { box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+      &:hover { box-shadow: var(--shadow-sm); }
     }
 
     &.fr-chip--none {

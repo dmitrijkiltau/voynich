@@ -1,8 +1,6 @@
 <script>
 	import { STATS, FOLIO_SECTIONS } from '$lib';
-	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PageFooter from '$lib/components/PageFooter.svelte';
+	import PageShell from '$lib/components/PageShell.svelte';
 	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
 	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
 	import SummarySection from '$lib/components/sections/home/SummarySection.svelte';
@@ -66,112 +64,77 @@
 	/>
 </svelte:head>
 
-<div class="app-shell">
-	<DashboardSidebar
-		bind:activeId={activeSection}
-		bind:menuOpen
-		{navItems}
-		stats={STATS}
-		onNavigate={(/** @type {string} */ id) => {
-			document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-			activeSection = id;
-			menuOpen = false;
-		}}
-	/>
+{#snippet headerChildren()}
+	<button class="cmd-bar" onclick={openPalette}>
+		<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>
+		<kbd class="cmd-kbd">⌘K</kbd>
+	</button>
+{/snippet}
 
-	<main class="main-content">
-		<PageHeader
-			kicker="Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}"
-			title="Die Entschlüsselung des Voynich-Manuskripts"
-			subtitle="Linguistische Analyse auf Basis hebräisch-aramäischer Wurzeln"
-		>
-			<button class="cmd-bar" onclick={openPalette}>
-				<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>
-				<kbd class="cmd-kbd">⌘K</kbd>
-			</button>
-		</PageHeader>
-
-		<section class="overview">
-			<div class="ov-card">
-				<div class="ov-kpi">
-					<div class="kpi-ring" style="--pct: {STATS.folioCoverage}">
-						<div class="kpi-ring-inner"><span class="ov-num">{STATS.folioCoverage}%</span></div>
-					</div>
+<PageShell
+	bind:activeSection
+	bind:menuOpen
+	{navItems}
+	stats={STATS}
+	headerKicker="Formales Mapping-Dokument · Version {STATS.version} · {STATS.date}"
+	headerTitle="Die Entschlüsselung des Voynich-Manuskripts"
+	headerSubtitle="Linguistische Analyse auf Basis hebräisch-aramäischer Wurzeln"
+	{headerChildren}
+	footerSubtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
+	footerDisclaimer="Dieses Mapping ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.<br>Konfidenzbewertungen beziehen sich auf Konsistenz im vorliegenden Korpus."
+>
+	<section class="overview">
+		<div class="ov-card">
+			<div class="ov-kpi">
+				<div class="kpi-ring" style="--pct: {STATS.folioCoverage}">
+					<div class="kpi-ring-inner"><span class="ov-num">{STATS.folioCoverage}%</span></div>
 				</div>
-				<h2 class="ov-title">Folio-Explorer</h2>
-				<p class="ov-meta">Analysierte Folios · {STATS.foliosAnalyzed} von {STATS.foliosTotal}</p>
-				<div class="ov-chips">
-					{#each FOLIO_SECTIONS as section, i ('section-' + i)}
-						<span class="chip">{section}</span>
-					{/each}
-				</div>
-				<a href="/folios" class="ov-cta">Alle Folios durchsuchen →</a>
 			</div>
-			<div class="ov-card">
-				<div class="ov-kpi">
-					<span class="ov-num">{STATS.lexicon}</span>
-				</div>
-				<h2 class="ov-title">Wurzel-Lexikon</h2>
-				<p class="ov-meta">Identifizierte Lexeme · ★★★ oder höher bestätigt</p>
-				<p class="ov-desc">Wurzeln, Verbformen und Partikeln mit hebräisch-aramäischer Etymologie und Konfidenzbewertung.</p>
-				<a href="/lexikon" class="ov-cta">Zum Lexikon →</a>
+			<h2 class="ov-title">Folio-Explorer</h2>
+			<p class="ov-meta">Analysierte Folios · {STATS.foliosAnalyzed} von {STATS.foliosTotal}</p>
+			<div class="ov-chips">
+				{#each FOLIO_SECTIONS as section, i ('section-' + i)}
+					<span class="chip">{section}</span>
+				{/each}
 			</div>
-			<div class="ov-card">
-				<div class="ov-kpi">
-					<span class="ov-num">{STATS.rules}</span>
-				</div>
-				<h2 class="ov-title">Regelwerk & Grammatik</h2>
-				<p class="ov-meta">Grammatik- & Validierungsregeln · {STATS.validatedRules} unabhängig validiert</p>
-				<p class="ov-desc">Formale Restriktionen und statistische Validierung gegen Pseudo-Übersetzungen.</p>
-				<a href="/grammatik" class="ov-cta">Regeln & Validierung prüfen →</a>
+			<a href="/folios" class="ov-cta">Alle Folios durchsuchen →</a>
+		</div>
+		<div class="ov-card">
+			<div class="ov-kpi">
+				<span class="ov-num">{STATS.lexicon}</span>
 			</div>
-		</section>
+			<h2 class="ov-title">Wurzel-Lexikon</h2>
+			<p class="ov-meta">Identifizierte Lexeme · ★★★ oder höher bestätigt</p>
+			<p class="ov-desc">Wurzeln, Verbformen und Partikeln mit hebräisch-aramäischer Etymologie und Konfidenzbewertung.</p>
+			<a href="/lexikon" class="ov-cta">Zum Lexikon →</a>
+		</div>
+		<div class="ov-card">
+			<div class="ov-kpi">
+				<span class="ov-num">{STATS.rules}</span>
+			</div>
+			<h2 class="ov-title">Regelwerk & Grammatik</h2>
+			<p class="ov-meta">Grammatik- & Validierungsregeln · {STATS.validatedRules} unabhängig validiert</p>
+			<p class="ov-desc">Formale Restriktionen und statistische Validierung gegen Pseudo-Übersetzungen.</p>
+			<a href="/grammatik" class="ov-cta">Regeln & Validierung prüfen →</a>
+		</div>
+	</section>
 
-		<SummarySection />
+	<SummarySection />
 
-		<TranslatorSection bind:input={evaBar.text} />
+	<TranslatorSection bind:input={evaBar.text} />
 
-		<section class="section" id="morphology">
-			<h2>Morphologie-Baukasten</h2>
-			<MorphologyBuilder />
-		</section>
+	<section class="section" id="morphology">
+		<h2>Morphologie-Baukasten</h2>
+		<MorphologyBuilder />
+	</section>
 
-		<ReferencesSection onInsert={evaBar.insert} />
+	<ReferencesSection onInsert={evaBar.insert} />
 
-		<GibberishSection />
-
-		<PageFooter
-			subtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
-			disclaimer="Dieses Mapping ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.<br>Konfidenzbewertungen beziehen sich auf Konsistenz im vorliegenden Korpus."
-		/>
-	</main>
-</div>
+	<GibberishSection />
+</PageShell>
 
 
 <style>
-	.app-shell {
-		display: grid;
-		grid-template-columns: var(--sidebar-w) 1fr;
-		min-height: 100dvh;
-		transition: margin-right var(--t-slower) ease;
-
-		@media (min-width: 1024px) {
-			margin-right: var(--context-panel-padding, 0px);
-		}
-
-		@media (max-width: 768px) {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.main-content {
-		min-width: 0;
-		padding: 0 2.5rem 6rem;
-
-		@media (max-width: 1100px) { padding: 0 1.8rem 5rem; }
-		@media (max-width: 768px)  { padding: 0 1rem 4rem; }
-	}
-
 	.cmd-bar {
 		display: flex;
 		align-items: center;
@@ -325,8 +288,4 @@
 		&:hover { color: var(--red-dk); }
 	}
 
-	@media print {
-		.app-shell { display: block; }
-		.main-content { padding: 0; }
-	}
 </style>

@@ -395,7 +395,7 @@
 	}
 
 	.thr-fail { background: color-mix(in srgb, var(--red) 10%, transparent); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
-	.thr-warn { background: color-mix(in srgb, var(--gold) 10%, transparent); color: #7a5a00; border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
+	.thr-warn { background: color-mix(in srgb, var(--gold) 10%, transparent); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
 	.thr-ok   { background: color-mix(in srgb, var(--green) 8%, transparent);  color: var(--green);  border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);  }
 	.thr-hist { color: var(--ink-f); font-style: italic; padding: 0; background: none; border: none; }
 
@@ -518,7 +518,7 @@
 	.proto-row.zone-fail td { background: color-mix(in srgb, var(--red) 6%, transparent); }
 	.proto-row.zone-fail .td-rate { color: var(--red); }
 	.proto-row.zone-warn td { background: color-mix(in srgb, var(--gold) 5%, transparent); }
-	.proto-row.zone-warn .td-rate { color: #7a5a00; }
+	.proto-row.zone-warn .td-rate { color: var(--gold); }
 	.proto-row.zone-ok   .td-rate { color: var(--green); }
 
 	.proto-mean td {
@@ -591,7 +591,7 @@
 
 	.proto-verdict.verdict-warn {
 		background: color-mix(in srgb, var(--gold) 6%, transparent);
-		color: #7a5a00;
+		color: var(--gold);
 	}
 
 	.proto-verdict.verdict-entropy-ok {
@@ -601,7 +601,7 @@
 
 	.proto-verdict.verdict-entropy-warn {
 		background: color-mix(in srgb, var(--gold) 6%, transparent);
-		color: #7a5a00;
+		color: var(--gold);
 	}
 
 	/* ── Single-run stats grid ──────────────────────────── */
@@ -631,7 +631,7 @@
 		margin: .4rem 0 .2rem;
 
 		&.rate-fail { color: var(--red); }
-		&.rate-warn { color: #7a5a00; }
+		&.rate-warn { color: var(--gold); }
 	}
 
 	.stat-verdict {

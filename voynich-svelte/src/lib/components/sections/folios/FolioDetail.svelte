@@ -1,70 +1,18 @@
 <script>
   import { FOLIO_PAGES, LACUNA } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-  import { deriveParagraphInfo, parseEvaLineTokens } from '$lib/eva-utils.js';
+  import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveStatus } from '$lib/eva-utils.js';
   import Chip from '../../Chip.svelte';
   import ChipsSection from '../../ChipsSection.svelte';
+
+  import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
 
   let {
     folioData = null,
     folioId = '',
   } = $props();
 
-  const REGISTER_LABEL = {
-    herbal:           'Herbal',
-    'herbal-schematic': 'Herbal (schematisch)',
-    astronomical:     'Astronomisch',
-    zodiac:           'Zodiak',
-    balneological:    'Balneologisch',
-    pharmaceutical:   'Pharmazeutisch',
-    declarative:      'Deklarativ',
-    cosmological:     'Kosmologisch',
-  };
-
-  const MORPH_LABELS = {
-    radix:       'RADIX',
-    caulis:      'CAULIS',
-    folia:       'FOLIA',
-    flosFructus: 'FLOS/FRUCTUS',
-    coloring:    'Färbung',
-  };
-
-  const ST_LABEL = {
-    done:      'übersetzt',
-    confirmed: 'analysiert',
-    partial:   'transkribiert',
-    none:      'nicht erfasst',
-    lacuna:    'nicht erhalten',
-  };
-
-  /**
-   * @param {object} data
-   * @returns {'done'|'confirmed'|'partial'|'none'|'lacuna'}
-   */
-  function deriveStatus(data) {
-    if (!data) return 'none';
-    if (LACUNA.has(folioId)) return 'lacuna';
-    // @ts-ignore
-    if (data.iconographic) return 'confirmed';
-    return 'partial';
-  }
-
-  function findQuire() {
-    for (const q of FOLIO_PAGES) {
-      if (q.pages.includes(folioId)) return q;
-    }
-    return null;
-  }
-
-  /**
-   * @param {string} pageId
-   * @param {object} quire
-   */
-  function trUrl(pageId, quire) {
-    const m = pageId.match(/^f(\d+)(.*)$/);
-    if (!m) return null;
-    return `https://voynich.nu/${quire}/f${m[1].padStart(3, '0')}${m[2]}_tr.txt`;
-  }
+  import { ST_LABEL } from './folio-register.data.js';
 
   /** @param {Record<string, Record<string, string>>} lines */
   function deriveTranscribersInfo(lines) {
@@ -117,8 +65,8 @@
     return { transcribers, consensusDenominators };
   }
 
-  const quire = $derived(findQuire());
-  const status = $derived(deriveStatus(folioData));
+  const quire = $derived(findQuire(folioId, FOLIO_PAGES));
+  const status = $derived(deriveStatus(folioData, folioId, LACUNA));
   const tr = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
   const _lines = $derived(folioData?.transcriptions?.paragraphs ?? null);

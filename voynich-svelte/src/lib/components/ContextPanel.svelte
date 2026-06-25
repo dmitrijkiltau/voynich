@@ -1,6 +1,6 @@
 <script>
 	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import { toStars } from '$lib/star-utils.js';
+	import { toStars } from '$lib';
 	import Chip from '$lib/components/Chip.svelte';
 	import { folioSlug } from '$lib/eva-utils.js';
 </script>
@@ -186,7 +186,7 @@
 		height: 100dvh;
 		background: var(--parch);
 		border-left: 1px solid var(--border);
-		box-shadow: -4px 0 20px rgba(0, 0, 0, .08);
+		box-shadow: var(--shadow-panel);
 		z-index: var(--z-nav);
 		display: flex;
 		flex-direction: column;
@@ -501,7 +501,7 @@
 		font-size: var(--text-sm);
 		line-height: 1.6;
 		padding: .55rem .7rem;
-		border-radius: 4px;
+		border-radius: var(--radius-lg);
 		border-left: 3px solid var(--border);
 		background: var(--parch-d);
 		color: var(--ink);
