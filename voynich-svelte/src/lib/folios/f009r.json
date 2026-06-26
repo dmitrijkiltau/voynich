@@ -1,5 +1,11 @@
 {
   "folio": "f9r",
+  "overlays": [
+    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
+    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
+    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
+    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+  ],
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
@@ -16,23 +22,19 @@
   "iconographic": {
     "illustrationType": "Einzelpflanze, rechtsbündig auf dem Folio, vertikal randfüllend; mehrstängelig aus einer waagerechten Pfahlwurzel aufsteigend, oben in gepunktete Ähren übergehend.",
     "hasPlantMarker": true,
-    "rules": [
-      "R14",
-      "R16",
-      "R60"
-    ],
+    "rules": {
+      "R14": "",
+      "R16": "",
+      "R60": "RADIX beige-braun, textfrei; FOLIA textfrei (Korollar 3 konform); FLOS-Zone überlagert Textblock-Ende."
+    },
     "plantMorphology": {
       "radix": "Beige-braun, waagerecht, dick, mit dichten kammartigen Faserwürzelchen an der Unterkante und Federbüschel an der linken Spitze; vollständig textfrei (unterhalb des Textblocks).",
       "caulis": "4–5 dünne rotbraune Stängel, aufrecht-fächernd aus der Wurzel aufsteigend.",
-      "folia": "Tief fingerförmig gelappte, grüne Blätter, alternierend entlang der unteren zwei Stängeldrittel; textfrei (R60 Korollar 3 konform).",
-      "flosFructus": "Mehrere Stängel enden in länglichen, dicht dunkelrot gepunkteten Ähren/Trauben im oberen Foliodrittel; Zone überlagert sich mit Textblock-Ende (R14/R60 \"FLOS-dotted = prescribiert\").",
+      "folia": "Tief fingerförmig gelappte, grüne Blätter, alternierend entlang der unteren zwei Stängeldrittel; textfrei.",
+      "flosFructus": "Mehrere Stängel enden in länglichen, dicht dunkelrot gepunkteten Ähren/Trauben im oberen Foliodrittel; Zone überlagert sich mit Textblock-Ende.",
       "coloring": "Grün (Blätter) + Rot/Maroon (Stängel + Ährenpunkte) + Beige-Braun (Wurzel). Stolfi: red, green (Reeds)."
     },
-    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile), H/C/F einig — R16-Typ-2-Beleg.",
-    "r60": {
-      "applicable": false,
-      "note": "R60 im Regelwerk — Status ausstehend."
-    }
+    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile), H/C/F einig — R16-Typ-2-Beleg."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f009r_tr.txt",
@@ -91,35 +93,5 @@
         "F": "ytchar.oraiin.chkar="
       }
     }
-  },
-  "overlays": [
-    {
-      "id": "radix",
-      "type": "morphology",
-      "label": "RADIX",
-      "x": 50,
-      "y": 82
-    },
-    {
-      "id": "caulis",
-      "type": "morphology",
-      "label": "CAULIS",
-      "x": 50,
-      "y": 55
-    },
-    {
-      "id": "folia",
-      "type": "morphology",
-      "label": "FOLIA",
-      "x": 50,
-      "y": 35
-    },
-    {
-      "id": "flosFructus",
-      "type": "morphology",
-      "label": "FLOS/FRUCTUS",
-      "x": 50,
-      "y": 15
-    }
-  ]
+  }
 }

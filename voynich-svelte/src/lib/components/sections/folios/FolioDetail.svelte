@@ -1,7 +1,7 @@
 <script>
-  import { FOLIO_PAGES, LACUNA } from '$lib';
+  import { FOLIO_PAGES } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-  import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveStatus } from '$lib/eva-utils.js';
+  import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl } from '$lib/eva-utils.js';
   import Chip from '../../Chip.svelte';
   import ChipsSection from '../../ChipsSection.svelte';
 
@@ -11,8 +11,6 @@
     folioData = null,
     folioId = '',
   } = $props();
-
-  import { ST_LABEL } from './folio-register.data.js';
 
   /** @param {Record<string, Record<string, string>>} lines */
   function deriveTranscribersInfo(lines) {
@@ -53,43 +51,30 @@
       if (div.length) label += ` — abweichend: ${div.join(', ')}`;
       return { siglen, label };
     });
-    const consensusDenominators = sorted.map(({ siglen, paras }) => {
-      siglen.sort();
-      const isAll = paras.length === total;
-      const paraStr = isAll ? `${paras[0]}–${paras[total - 1]}` : paras.join('/');
-      const hasDivergences = siglen.some((/** @type {string} */ s) => divTokens[s]?.size > 0);
-      let line = `${paraStr}: n=${siglen.length} (${siglen.join('/')})`;
-      if (hasDivergences) line += ' — Divergenzen erkannt';
-      return line;
-    });
-    return { transcribers, consensusDenominators };
+    return { transcribers };
   }
 
   const quire = $derived(findQuire(folioId, FOLIO_PAGES));
-  const status = $derived(deriveStatus(folioData, folioId, LACUNA));
   const tr = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
   const _lines = $derived(folioData?.transcriptions?.paragraphs ?? null);
   const _derived = $derived(_lines ? deriveTranscribersInfo(_lines) : null);
   const _transcribers = $derived(_derived?.transcribers ?? []);
-  const _cds = $derived(_derived?.consensusDenominators ?? []);
   const an = $derived(folioData?.analysis ?? null);
   const ts = $derived(folioData?.textSignals ?? null);
 </script>
 
-<div class="folio-detail" >
-  <div class="folio-detail-bar">
-    <span class="folio-detail-id">{folioId}</span>
-    <span class="status-badge status-badge--{status}">{ST_LABEL[status]}</span>
-    <div class="folio-detail-actions">
+<div class="folio-detail">
+  {#if folioData?.scanUrl || tr}
+    <div class="folio-detail-bar">
       {#if folioData?.scanUrl}
-        <a class="action-btn" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">Scan ↗</a>
+        <a class="action-btn" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">2014 scan (Beinecke digital library) ↗</a>
       {/if}
       {#if tr}
         <a class="action-btn action-btn--tr" href={tr} target="_blank" rel="noopener noreferrer">Transkription (Voynich.nu) ↗</a>
       {/if}
     </div>
-  </div>
+  {/if}
 
   <div class="detail-grid">
     <section class="detail-section">
@@ -148,15 +133,6 @@
               </div>
             {/each}
           </dd>
-
-          {#if _cds.length}
-            <dt>Konsens-Nenner</dt>
-            <dd>
-              {#each _cds as k (k)}
-                <div class="cd-row">· {k}</div>
-              {/each}
-            </dd>
-          {/if}
         </dl>
       </section>
     {/if}
@@ -177,7 +153,7 @@
 
           {#if ico.rules?.length}
             <ChipsSection label="Ikonographische Regeln">
-              {#each (Array.isArray(ico.rules) ? ico.rules.map((/** @type {string} */ r) => [r, '']) : Object.entries(ico.rules)) as [ruleId, desc] (ruleId)}
+              {#each (Array.isArray(ico.rules) ? ico.rules.map((/** @type {string} */ r) => [r, '']) : Object.entries(ico.rules)) as ruleId (ruleId)}
                 <Chip variant="red" href="/grammatik#{ruleId}">{ruleId}</Chip>
               {/each}
             </ChipsSection>
@@ -264,13 +240,7 @@
 
 <style>
   .folio-detail {
-    --accent: var(--ink-f);
     container-type: inline-size;
-
-    &.folio-detail--green { --accent: color-mix(in srgb, var(--green) 65%, transparent); }
-    &.folio-detail--blue  { --accent: color-mix(in srgb, var(--blue)  65%, transparent); }
-    &.folio-detail--gold  { --accent: color-mix(in srgb, var(--gold)  65%, transparent); }
-    &.folio-detail--red   { --accent: color-mix(in srgb, var(--red)   65%, transparent); }
 
     & .folio-detail-bar {
       display: flex;
@@ -278,35 +248,7 @@
       gap: .5rem;
       margin-bottom: 1.5rem;
       padding-bottom: .75rem;
-      border-bottom: 2px solid var(--accent);
-    }
-
-    & .folio-detail-id {
-      font-family: var(--font-display);
-      font-size: var(--text-lg);
-      color: var(--ink);
-      letter-spacing: .04em;
-    }
-
-    & .status-badge {
-      font-family: var(--font-mono);
-      font-size: var(--text-2xs);
-      padding: 1px 6px;
-      border-radius: var(--radius-sm);
-      flex-shrink: 0;
-
-      &.status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, var(--parch)); border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); color: var(--ink); font-weight: 600; }
-      &.status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, var(--parch)); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--ink); }
-      &.status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, var(--parch-d)); border: 1px dashed var(--parch-dk); color: var(--ink-l); }
-      &.status-badge--none      { background: var(--parch-d); border: 1px solid var(--parch-dk); color: var(--ink-f); }
-    }
-
-    & .folio-detail-actions {
-      display: flex;
-      align-items: center;
-      gap: .3rem;
-      margin-left: auto;
-      flex-shrink: 0;
+      border-bottom: 1px solid var(--parch-dk);
     }
 
     & .action-btn {
@@ -402,13 +344,6 @@
       color: var(--ink-f);
       line-height: 1.35;
       word-break: break-word;
-    }
-
-    & .cd-row {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      color: var(--ink-l);
-      line-height: 1.6;
     }
 
     & .ico-grid {

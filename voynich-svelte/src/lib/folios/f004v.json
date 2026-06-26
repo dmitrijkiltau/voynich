@@ -1,5 +1,11 @@
 {
   "folio": "f4v",
+  "overlays": [
+    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 120, "y": 195 },
+    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 135, "y": 155 },
+    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 120, "y": 120 },
+    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 145, "y": 25 }
+  ],
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
@@ -15,10 +21,10 @@
   "iconographic": {
     "illustrationType": "Herbal — Einzelpflanze (rechts), Zweiabsatz-Layout mit beidseitigem {plant}-Split (P.1–P.5) und einseitigem Split (P.6–P.14).",
     "hasPlantMarker": true,
-    "rules": [
-      "R14",
-      "R60"
-    ],
+    "rules": {
+      "R14": "",
+      "R60": "Nicht anwendbar (vor R60-Formalisierung analysiert)."
+    },
     "plantMorphology": {
       "radix": "Knollig-runde Wurzel (Zwiebel-Typ), braun/ocker; mehrere fingerartige Rhizoiden nach unten; für Quire-A-Standard überproportioniert.",
       "caulis": "Einzelner aufrechter Stängel, ungleichmäßige Dicke (Stolfi: \"unnatural thickness\"); 3 sternförmige Knotenpunkte entlang des Stängels.",
@@ -26,11 +32,7 @@
       "flosFructus": "Große glocken-/kelchförmige Blüte (blau, geschlossen) am Stängelende; darunter sternförmiger grüner Kelch (Calyx). Dominante Blütenfarbe des Folios.",
       "coloring": "Blau (Blüte), Grün (Blätter, Kelch, Knotenrosetten), Braun/Ocker (Wurzel, unterer Stängel)."
     },
-    "layoutStructure": "Einzelpflanze rechts (Oberhälfte, ca. 2/3 der Foliohöhe). Absatz 1 (P.1–P.5) oben links, Blocksatz, {plant}-Marker mit Text auf beiden Folios. Absatz 2 (P.7–P.14) Mitte links, Flattersatz (folgt Pflanzenprofil rechts), {plant}-Marker ohne Nachtext. P.6 als Übergang (Kurzzeile, endet am {plant}). Untere Foliohälfte leer bis auf verblasste Blattformen (Dark Painter).",
-    "r60": {
-      "applicable": false,
-      "note": "nicht anwendbar (Quire A, vor R60-Formalisierung analysiert)"
-    }
+    "layoutStructure": "Einzelpflanze rechts (Oberhälfte, ca. 2/3 der Foliohöhe). Absatz 1 (P.1–P.5) oben links, Blocksatz, {plant}-Marker mit Text auf beiden Folios. Absatz 2 (P.7–P.14) Mitte links, Flattersatz (folgt Pflanzenprofil rechts), {plant}-Marker ohne Nachtext. P.6 als Übergang (Kurzzeile, endet am {plant}). Untere Foliohälfte leer bis auf verblasste Blattformen (Dark Painter)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f004v_tr.txt",
@@ -123,35 +125,5 @@
         "U": "ochodo.chy!tey.chtody="
       }
     }
-  },
-  "overlays": [
-    {
-      "id": "radix",
-      "type": "morphology",
-      "label": "RADIX",
-      "x": 50,
-      "y": 82
-    },
-    {
-      "id": "caulis",
-      "type": "morphology",
-      "label": "CAULIS",
-      "x": 50,
-      "y": 55
-    },
-    {
-      "id": "folia",
-      "type": "morphology",
-      "label": "FOLIA",
-      "x": 50,
-      "y": 35
-    },
-    {
-      "id": "flosFructus",
-      "type": "morphology",
-      "label": "FLOS/FRUCTUS",
-      "x": 50,
-      "y": 15
-    }
-  ]
+  }
 }

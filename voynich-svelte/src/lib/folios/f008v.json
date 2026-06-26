@@ -1,5 +1,11 @@
 {
   "folio": "f8v",
+  "overlays": [
+    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
+    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
+    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
+    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+  ],
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
@@ -16,25 +22,21 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte, ganzseitige Pflanze (leicht links versetzt), die den gesamten Mittelbereich des Folios einnimmt; blass-blaugrüner Dreieckslicht­hof hinter dem oberen Pflanzenteil.",
     "hasPlantMarker": true,
-    "rules": [
-      "R17",
-      "R18",
-      "R19",
-      "R21",
-      "R60"
-    ],
-    "plantMorphology": {
-      "radix": "Orange/braune, faserig-verzweigte Wurzel an der Basis; vollständig textfrei → R60 Kor. 3 (Beleg 15).",
-      "caulis": "Einzelner aufrechter Hauptstängel, dünn, leicht links versetzt; glatte grüne Oberfläche ohne Textur-Annotation.",
-      "folia": "3–4 Paare großer, oval-elliptischer, glattrandiger Blätter in alternierend-gegenständiger Anordnung; mittelgrün; Text erscheint in Segmenten zwischen den Blattniveaus (R60 Typ D).",
-      "flosFructus": "3 terminale Röhrenblüten; bikolores Perigon (rot/orange Kronröhrenspitze, blau-violette Röhrenmitte), geöffnet nach oben; konzentriert im oberen Textblock (FLOS-Block).",
-      "coloring": "Grün (Stängel/Blätter), Rot+Blau (Blüten), Orange/Braun (Wurzel). Orange-RADIX → R60 Kor. 3 aktiv."
+    "rules": {
+      "R17": "",
+      "R18": "",
+      "R19": "",
+      "R21": "",
+      "R60": "RADIX orange/braun, textfrei — Kor. 3 (Beleg 15); Text in Segmenten zwischen Blattniveaus (Typ D)."
     },
-    "layoutStructure": "17 Paragraphen (P.1–P.17) + kein separates Pflanzenlabel. Zwei Textblöcke: oberer Block (P.1–P.11, FLOS/obere CAULIS-Höhe, ~10 Zeilen) + unterer Block (P.12–P.17, untere FOLIA/CAULIS-Basis, ~5 Zeilen). R60 Typ D (Interweaved): {plant}-Marker in 13 von 17 Paragraphen als Unterbrechungs-Marker. Interner Abschnittskolophon P.11: sorain={plant} (Einzeltoken, neuer Typ). Abschlusskolophon P.17: dain·chear·daiin={plant} (R21-Typ daiin=). Quire-A-Abschlussmarkierung SE-Ecke (^pm9). RADIX stumm (R60 Kor. 3 Beleg 15).",
-    "r60": {
-      "applicable": false,
-      "note": "R60 im Regelwerk — Status ausstehend."
-    }
+    "plantMorphology": {
+      "radix": "Orange/braune, faserig-verzweigte Wurzel an der Basis; vollständig textfrei.",
+      "caulis": "Einzelner aufrechter Hauptstängel, dünn, leicht links versetzt; glatte grüne Oberfläche ohne Textur-Annotation.",
+      "folia": "3–4 Paare großer, oval-elliptischer, glattrandiger Blätter in alternierend-gegenständiger Anordnung; mittelgrün; Text erscheint in Segmenten zwischen den Blattniveaus.",
+      "flosFructus": "3 terminale Röhrenblüten; bikolores Perigon (rot/orange Kronröhrenspitze, blau-violette Röhrenmitte), geöffnet nach oben.",
+      "coloring": "Grün (Stängel/Blätter), Rot+Blau (Blüten), Orange/Braun (Wurzel). Orange-RADIX."
+    },
+    "layoutStructure": "17 Paragraphen (P.1–P.17) + kein separates Pflanzenlabel. Zwei Textblöcke: oberer Block (P.1–P.11, FLOS/obere CAULIS-Höhe, ~10 Zeilen) + unterer Block (P.12–P.17, untere FOLIA/CAULIS-Basis, ~5 Zeilen). R60 Typ D (Interweaved): {plant}-Marker in 13 von 17 Paragraphen als Unterbrechungs-Marker. Interner Abschnittskolophon P.11: sorain={plant} (Einzeltoken, neuer Typ). Abschlusskolophon P.17: dain·chear·daiin={plant} (R21-Typ daiin=). Quire-A-Abschlussmarkierung SE-Ecke (^pm9)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f008v_tr.txt",
@@ -145,35 +147,5 @@
         "U": "dain.chear.daiin={plant}"
       }
     }
-  },
-  "overlays": [
-    {
-      "id": "radix",
-      "type": "morphology",
-      "label": "RADIX",
-      "x": 50,
-      "y": 82
-    },
-    {
-      "id": "caulis",
-      "type": "morphology",
-      "label": "CAULIS",
-      "x": 50,
-      "y": 55
-    },
-    {
-      "id": "folia",
-      "type": "morphology",
-      "label": "FOLIA",
-      "x": 50,
-      "y": 35
-    },
-    {
-      "id": "flosFructus",
-      "type": "morphology",
-      "label": "FLOS/FRUCTUS",
-      "x": 50,
-      "y": 15
-    }
-  ]
+  }
 }

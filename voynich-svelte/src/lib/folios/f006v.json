@@ -1,5 +1,11 @@
 {
   "folio": "f6v",
+  "overlays": [
+    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
+    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
+    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
+    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+  ],
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
@@ -20,26 +26,22 @@
   "iconographic": {
     "illustrationType": "Eine einzelne Pflanze, rechte Foliohälfte; Text links, dem Pflanzenkontur auf der rechten Seite folgend.",
     "hasPlantMarker": true,
-    "rules": [
-      "R11",
-      "R16",
-      "R20",
-      "R21",
-      "R33",
-      "R38"
-    ],
+    "rules": {
+      "R11": "",
+      "R16": "",
+      "R20": "",
+      "R21": "",
+      "R33": "",
+      "R38": ""
+    },
     "plantMorphology": {
       "radix": "Verzweigtes, helles (sandfarbenes) Wurzelwerk unten zentral; textfrei.",
       "caulis": "Einzelner aufrechter Hauptstängel; dichotom verzweigt zu vier Ästen im oberen Bereich; grün; textfrei.",
       "folia": "Sechs quirlständige stern-/handförmige Blätter (tief gelappt, 6–8 Spitzen) in drei Ebenen am Stängel; grün; textfrei.",
-      "flosFructus": "Sechs kugelige Blütenköpfe mit stacheligem grünem Hüllblattkranz und blauem Kern (Reeds: b); an Ast- und Stängelspitzen verteilt. Zwei Blütenköpfe unterbrechen bildlich die ersten beiden Zeilen von P.1 (R16 Typ 1). {plant}-Infix in P.3 und P.4 markiert vermutlich ein Blüten-Label.",
+      "flosFructus": "Sechs kugelige Blütenköpfe mit stacheligem grünem Hüllblattkranz und blauem Kern (Reeds: b); an Ast- und Stängelspitzen verteilt. Zwei Blütenköpfe unterbrechen bildlich die ersten beiden Zeilen von P.1. {plant}-Infix in P.3 und P.4 markiert vermutlich ein Blüten-Label.",
       "coloring": "Grün und Blau (Reeds: green,b); kein Rot/Terracotta."
     },
-    "layoutStructure": "21 Absätze (P.1–P.21), dreigliedrig. Block A (P.1–P.5, oberer linker Textblock): P.1 und P.2 ohne {plant}-Marker, P.1 bildlich durch eine Blüte unterbrochen (R16 Typ 1); P.3 und P.4 mit {plant}-Infix (okol-{plant}rychos, okody-{plant}ytody — in R16-Evidenz als möglicher Sub-Typ 3/Label-Infix bereits erfasst); P.5 schließt mit Kolophon-Marker dom= (Lesart zwischen Transkriptoren uneinheitlich, s. Signale). Block B (P.6–P.17, zwölf Kurzparagraphen mit je einem terminalen {plant}-Marker, dem Pflanzenkontur folgend). Block C (P.18–P.21, unterer Abschlussblock ohne {plant}-Marker; P.21 schließt mit Kolophon octham=, corpus-Erstbeleg). R38: {plant} steht an keiner Stelle am Paragraphenanfang — konform zur Quire-A-Norm.",
-    "r60": {
-      "applicable": false,
-      "note": "Nicht anwendbar — R60 nicht im Regelwerk."
-    }
+    "layoutStructure": "21 Absätze (P.1–P.21), dreigliedrig. Block A (P.1–P.5, oberer linker Textblock): P.1 und P.2 ohne {plant}-Marker, P.1 bildlich durch eine Blüte unterbrochen (R16 Typ 1); P.3 und P.4 mit {plant}-Infix (okol-{plant}rychos, okody-{plant}ytody — in R16-Evidenz als möglicher Sub-Typ 3/Label-Infix bereits erfasst); P.5 schließt mit Kolophon-Marker dom= (Lesart zwischen Transkriptoren uneinheitlich, s. Signale). Block B (P.6–P.17, zwölf Kurzparagraphen mit je einem terminalen {plant}-Marker, dem Pflanzenkontur folgend). Block C (P.18–P.21, unterer Abschlussblock ohne {plant}-Marker; P.21 schließt mit Kolophon octham=, corpus-Erstbeleg). R38: {plant} steht an keiner Stelle am Paragraphenanfang — konform zur Quire-A-Norm."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f006v_tr.txt",
@@ -182,35 +184,5 @@
         "U": "ycheor.chor.octham="
       }
     }
-  },
-  "overlays": [
-    {
-      "id": "radix",
-      "type": "morphology",
-      "label": "RADIX",
-      "x": 50,
-      "y": 82
-    },
-    {
-      "id": "caulis",
-      "type": "morphology",
-      "label": "CAULIS",
-      "x": 50,
-      "y": 55
-    },
-    {
-      "id": "folia",
-      "type": "morphology",
-      "label": "FOLIA",
-      "x": 50,
-      "y": 35
-    },
-    {
-      "id": "flosFructus",
-      "type": "morphology",
-      "label": "FLOS/FRUCTUS",
-      "x": 50,
-      "y": 15
-    }
-  ]
+  }
 }

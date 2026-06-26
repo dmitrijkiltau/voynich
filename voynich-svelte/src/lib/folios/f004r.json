@@ -1,5 +1,11 @@
 {
   "folio": "f4r",
+  "overlays": [
+    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 115, "y": 205 },
+    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 115, "y": 180 },
+    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 80,  "y": 110 },
+    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 115, "y": 15 }
+  ],
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
@@ -23,23 +29,19 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte Pflanze, rechte Foliohälfte, ganzseitig. Zwei Textblöcke in der oberen Foliohälfte. Block 1 (P.1–P.5): ~3,8 Zeilen, links- und rechtsbündig, einmal durch Blüten unterbrochen. Block 2 (P.6–P.13): ~8,6 Zeilen, linksbündig, folgt der Pflanzenkontur. Stolfi: “very normal, exceptionally well-drawn.”",
     "hasPlantMarker": true,
-    "rules": [
-      "R14",
-      "R16",
-      "R60"
-    ],
-    "plantMorphology": {
-      "radix": "Breite, weitverzweigte Wurzelstruktur unten, hell/unpigmentiert; mehrere fingerartige Ausläufer nach allen Seiten — textfrei (R14 Ebene 1 ✓, R60 Kor. 3 angrenzend ✓; keine Terracotta-Färbung → R60-Farbcode Kor. 4 nicht einschlägig).",
-      "caulis": "Kräftiger Einzelstängel, aus der Mitte aufsteigend, ab ca. 60 % Höhe in 3–4 Hauptäste übergehend, die sich weiter verzweigen. Stängel-/Ast-Verlauf liegt parallel zu den Textblöcken (CAULIS-Korrelation ✓).",
-      "folia": "Sehr kleine, paarige, zweifarbige Blättchen (grün außen, rot/orange innen) in dichter Anordnung an allen Ästen — charakteristisch für Calluna/Erica (Calluna: dekussiert-paarig; spricht gegen Erica, deren Blätter meist in Dreier-/Vierer-Wirteln stehen). Stachelfrei, flach anliegend — textfrei (FOLIUM-Zone, R60 Korollar 3 ★★★★★ ✓).",
-      "flosFructus": "Kelch- oder glockenförmige Blüten (hell/weiß, unpigmentiert) an den Zweigspitzen. Oberer Textblock (P.1–P.5) korreliert mit dem Blütenbereich (FLOS-Zone, R60 Kor. 1 ✓). {plant}-Marker in P.1 liegt direkt bei einem Seitenast mit Blüten.",
-      "coloring": "Grün, Rot (Reeds) — Rot als Illustrationsfarbe der Blattzweifarbigkeit, nicht pharmakologisches Terracotta-Pigment (vgl. f3r-Befund v8.4)."
+    "rules": {
+      "R14": "Wurzel hell/unpigmentiert, textfrei (Ebene 1).",
+      "R16": "Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1).",
+      "R60": "RADIX textfrei (kein Terracotta, Kor. 4 nicht einschlägig); FOLIUM textfrei (Kor. 3); FLOS-Zone mit Textsignal P.1–P.5 (Kor. 1). Layout-Typ B/C."
     },
-    "layoutStructure": "2 Textblöcke, 13 EVA-Paragraphen (P.1–P.13). P.4 endet cthy={plant} (Kolophon-Abschluss Block 1). P.13 endet cthey={plant} (Kolophon-Abschluss Block 2). {plant}-Marker: 13 Belege (je 1× pro Paragraph, teils zeilenmittig). P.2 weist eine Sonderstruktur auf: chaiin-{plant}!s-{plant}choraiin — zwei unmittelbar aufeinanderfolgende {plant}-Marker auf gleicher Zeilenhöhe (Diagnose chaiin – Brücke !s – Prognose choraiin) → neuer R16-Typ-1-Beleg.",
-    "r60": {
-      "applicable": false,
-      "note": "RADIX-Zone textfrei . FOLIUM-Zone (zweifarbige Blättchen) textfrei . FLOS-Zone (Zweigspitzen mit Glockenblüten): Textsignal P.1–P.5 . Layout-Typ B/C (Retroanalyse v8.4)."
-    }
+    "plantMorphology": {
+      "radix": "Breite, weitverzweigte Wurzelstruktur unten, hell/unpigmentiert; mehrere fingerartige Ausläufer nach allen Seiten.",
+      "caulis": "Kräftiger Einzelstängel, aus der Mitte aufsteigend, ab ca. 60 % Höhe in 3–4 Hauptäste übergehend, die sich weiter verzweigen. Stängel-/Ast-Verlauf liegt parallel zu den Textblöcken.",
+      "folia": "Sehr kleine, paarige, zweifarbige Blättchen (grün außen, rot/orange innen) in dichter Anordnung an allen Ästen — charakteristisch für Calluna/Erica. Stachelfrei, flach anliegend — textfrei.",
+      "flosFructus": "Kelch- oder glockenförmige Blüten (hell/weiß, unpigmentiert) an den Zweigspitzen.",
+      "coloring": "Grün, Rot (Reeds)."
+    },
+    "layoutStructure": "2 Textblöcke, 13 EVA-Paragraphen (P.1–P.13). P.4 endet cthy={plant} (Kolophon-Abschluss Block 1). P.13 endet cthey={plant} (Kolophon-Abschluss Block 2). {plant}-Marker: 13 Belege (je 1× pro Paragraph, teils zeilenmittig). P.2 weist eine Sonderstruktur auf: chaiin-{plant}!s-{plant}choraiin — zwei unmittelbar aufeinanderfolgende {plant}-Marker auf gleicher Zeilenhöhe (Diagnose chaiin – Brücke !s – Prognose choraiin)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f004r_tr.txt",
@@ -118,35 +120,5 @@
         "F": "daiin.cthey={plant}"
       }
     }
-  },
-  "overlays": [
-    {
-      "id": "radix",
-      "type": "morphology",
-      "label": "RADIX",
-      "x": 50,
-      "y": 82
-    },
-    {
-      "id": "caulis",
-      "type": "morphology",
-      "label": "CAULIS",
-      "x": 50,
-      "y": 55
-    },
-    {
-      "id": "folia",
-      "type": "morphology",
-      "label": "FOLIA",
-      "x": 50,
-      "y": 35
-    },
-    {
-      "id": "flosFructus",
-      "type": "morphology",
-      "label": "FLOS/FRUCTUS",
-      "x": 50,
-      "y": 15
-    }
-  ]
+  }
 }

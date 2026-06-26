@@ -6,7 +6,7 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { GRAMMAR_RULES_CONTENT as C } from './grammar-rules.content.js';
-	import { CORPUS_CHIPS, CITATION_LIMIT, FOLIO_DISPLAY_LIMIT } from './grammar.meta.js';
+	import { CORPUS_CHIPS, CITATION_LIMIT } from './grammar.meta.js';
 
 	const STAR_OPTIONS = [...new Set(RULES.map(r => r.confidenceStars))].sort((a, b) => a - b);
 
@@ -48,12 +48,22 @@
 
 	/**
 	 * Split a semicolon-separated evidence string into discrete citation items.
-	 * The convention in components/sections/grammar/grammar-rules.data.js is to separate citations with ';'.
 	 * @param {string} evidence
 	 * @returns {string[]}
 	 */
 	function parseCitations(evidence) {
 		return evidence.split(';').map(s => s.trim()).filter(Boolean);
+	}
+
+	/**
+	 * If a citation starts with a folio ID ("f1v: ..."), split it off.
+	 * @param {string} citation
+	 * @returns {{ folio: string | null, text: string }}
+	 */
+	function parseCitationFolio(citation) {
+		const m = citation.match(/^(f\d+[rv]):\s*([\s\S]*)/);
+		if (m) return { folio: m[1], text: m[2] };
+		return { folio: null, text: citation };
 	}
 
 	/** @param {string} id */
@@ -119,31 +129,22 @@
 						<span class="section-label">{C.columns.syntax}</span>
 						<div class="section-content syntax">{@html parseSyntax(r.syntax)}</div>
 					</div>
-					{#if r.folioIds?.length >= 2}
+					{#if citations.length > 0}
 					<div class="rule-section rule-section-full">
 						<span class="section-label">
-					 		{C.columns.evidence}
-					 		{#if r.notesFolioCount > 0}
-					 			<span class="evidence-meta">({r.notesFolioCount} {r.notesFolioCount === 1 ? 'Folio' : 'Folios'}{r.r43 ? ' · R43 ✓' : ''})</span>
-					 		{/if}
-					 	</span>
-						<div class="section-content folios">
-							{#each r.folioIds.slice(0, FOLIO_DISPLAY_LIMIT) as fid (fid)}
-								<Chip href="/folio/{folioSlug(fid)}" mono>{fid}</Chip>
-							{/each}
-							{#if r.folioCount > FOLIO_DISPLAY_LIMIT}
-								<span class="folio-overflow">+{r.folioCount - FOLIO_DISPLAY_LIMIT} weitere</span>
+							{C.columns.evidence}
+							{#if r.notesFolioCount > 0}
+								<span class="evidence-meta">({r.notesFolioCount} {r.notesFolioCount === 1 ? 'Folio' : 'Folios'}{r.r43 ? ' · R43 ✓' : ''})</span>
 							{/if}
-						</div>
-					</div>
-					{/if}
-					{#if citations.length > 0}
-					<div class="rule-section">
-						<span class="section-label">{C.columns.evidence}</span>
+						</span>
 						<div class="section-content evidence">
 							<ul class="citation-list" class:is-collapsed={!isExpanded && hidden > 0}>
 								{#each citations as c, i (i)}
-									<li>{@html c}</li>
+									{@const { folio, text } = parseCitationFolio(c)}
+									<li class:has-folio={!!folio}>
+										{#if folio}<Chip href="/folio/{folioSlug(folio)}" mono>{folio}</Chip>{/if}
+										<span>{@html text}</span>
+									</li>
 								{/each}
 							</ul>
 							{#if hidden > 0}
@@ -301,20 +302,6 @@
 		flex: 1 1 100%;
 	}
 
-	.section-content.folios {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .25rem .3rem;
-		border-left-color: var(--border);
-		padding: .4rem .7rem;
-	}
-
-	.folio-overflow {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		align-self: center;
-	}
-
 	/* Citation list */
 	.citation-list {
 		list-style: none;
@@ -338,6 +325,20 @@
 		left: 0;
 		color: var(--ink-f);
 		font-weight: 700;
+	}
+
+	.citation-list li.has-folio {
+		display: flex;
+		align-items: flex-start;
+		gap: .35rem;
+		padding-left: 0;
+
+		&::before { display: none; }
+
+		& :global(.chip) {
+			flex-shrink: 0;
+			min-width: 3.2rem;
+		}
 	}
 
 	.citation-list.is-collapsed li:nth-child(n+5) {

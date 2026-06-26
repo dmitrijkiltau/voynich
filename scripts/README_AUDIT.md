@@ -51,6 +51,25 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 ```
 
+`ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`,
+`COLORING`) sind **reine Darstellungstexte**: Sie erscheinen im Folio-Viewer direkt als
+Tooltip über der Abbildung und sind damit öffentlich sichtbar.
+
+**Zulässig:** botanisch-morphologische Beschreibung in sachlichem Dokumentationsstil
+(Farbe, Form, Anordnung, Oberfläche, Größe).
+
+**Unzulässig — gehört nicht hierher:**
+- Regelreferenzen (`R14`, `R60 Korollar 3` usw.)
+- Konfidenz-/Sternbewertungen (`★★★★★`, `✓`)
+- Komparative Analyse oder Differentialdiagnostik
+  (`„spricht gegen Erica, deren Blätter meist in Dreier-/Vierer-Wirteln stehen"`)
+- Botanische Kandidaten-Diskussion oder Alternativabwägung
+- Hinweise auf Text-Layout-Zonen (FOLIUM-Zone, CAULIS-Marker o. ä.)
+
+Regelbelege und Alternativdiskussionen gehören in `ICONOGRAPHIC_RULES` (pro Regel als Wert)
+bzw. in `ANALYSIS_ALTERNATIVES` / `ANALYSIS_SIGNALS`. Die `plantMorphology`-Felder dürfen
+nur wiederholen, was sich am Bild direkt ablesen lässt — ohne analytischen Überbau.
+
 `ICONOGRAPHIC_RULES` setzt Regel-Mitgliedschaft. Schlüssel = Regel trifft auf dieses Folio zu (zählt für `folioCount`/R43). Wert = per-Folio-Evidenz/Interpretation; wenn `plantMorphology`/`layoutStructure`/`analysis` den Regelbezug bereits erklären, dann hierhin ändern und von den anderen Feldern entfernen. Merge-Semantik pro Schlüssel: `iconographic.rules.R14` setzt/überschreibt nur R14, nicht das ganze Objekt.
 
 ```
