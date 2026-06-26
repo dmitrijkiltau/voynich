@@ -209,7 +209,7 @@ function parseFolioBlock(block) {
         const items = val.split(',').map(s => s.trim()).filter(s => s && s !== '.');
         if (items.length) analysis[anaKey] = items.map(t => ({ taxon: t }));
       } else {
-        analysis[anaKey] = val || undefined;
+        analysis[anaKey] = val === '.' ? null : (val || undefined);
       }
       continue;
     }
@@ -243,7 +243,7 @@ function parseFolioBlock(block) {
           console.warn(`⚠ ICONOGRAPHIC_R60 missing pipe separator: "${val}"`);
         }
       } else {
-        iconographic[icoKey] = val || undefined;
+        iconographic[icoKey] = val === '.' ? null : (val || undefined);
       }
       continue;
     }

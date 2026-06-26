@@ -2,16 +2,41 @@
   "folio": "f11r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
     "contentLabel": "Lungenkraut-Typ II",
     "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "ykchor·dair·ycheor (Pupillenheilung-Tripel); positiver Kolophon",
-    "confidenceStars": 4
+    "alternatives": [
+      {
+        "taxon": "Borago officinalis"
+      },
+      {
+        "taxon": "Echium vulgare"
+      },
+      {
+        "taxon": "Pulmonaria officinalis"
+      }
+    ],
+    "petersenRef": "Plant 20 (Petersen)",
+    "pharmacology": "Ophthalmologische Therapie; Pupillenheilung (ykchor·dair); Quire-B-Augenheilkunde (Bifolio bB3)",
+    "signals": "tshol (P.1, Erstbeleg, 3/3); socthody (P.2, Erstbeleg, Hapax 3/3); ykchor·dair (P.6, Erstbeleg ykchor, R43 3/3); odl·chaiin (P.6, Erstbeleg odl, 3/3 VOLL); Doppelkolophon daiin= (P.4, 3/3) + dy= (P.7, 3/3)",
+    "confidenceStars": "★★★★"
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": false,
+    "rules": {
+      "R60": "RADIX (drei orange-braune, stachelbewehrte Rübenwurzeln) vollständig textfrei; Layout Typ A (gesamter Text im Apex über der Pflanzenzone, kein Text auf Stängel-, Blatt- oder Blütenebene); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege); keine {plant}-Marker = TOTUS-Präparat-Indiz (R60 Negativmarker). Ebene 1 (orange-braun)."
+    },
+    "illustrationType": "Drei anatomisch verflochtene Pflanzen mit rübförmigen, bestachelten Wurzeln; blau-violette Sternblüten in einer dichten Blattkuppel; zwei Textblöcke im oberen Seitenquart, gesamte Pflanzenzone textfrei.",
+    "plantMorphology": {
+      "radix": "Drei orange-braune, rübförmige Hauptwurzeln mit aufwärts gerichteten Lateral-Dornen; unteres Dreiviertel der Seite; vollständig textfrei.",
+      "caulis": "Kurze, aufrechte Stängelsegmente zwischen Wurzel und Blattkuppel; beige-gelblich; kein begleitender Text.",
+      "folia": "Breite, gerundete Blätter zu einer dichten, domförmigen Kuppel zusammengefasst; zwei Blattpaare scheinbar zwischen je zwei Pflanzen geteilt (Stolfi: \"entwined leaves\"); vollständig textfrei.",
+      "flosFructus": "Kleine blau-violette Sternblüten (fünfzählig), über die Blattkuppel verteilt; keine gesonderte Frucht- oder Samendarstellung.",
+      "coloring": "Orange-braun (RADIX, Reeds: b); beige-gelblich (CAULIS); grün (FOLIA); blau-violett (FLOS)."
+    },
+    "layoutStructure": "Zwei Textblöcke im oberen Viertel der Seite: P.1–P.4 linksbündig (ca. 3,5 Zeilen), P.5–P.7 rechtsbündig (ca. 2,4 Zeilen; nach Stolfi). Kein Text im Pflanzenbereich. Layout Typ A (Apex-Text: gesamter Text über der Pflanzenzone). Keine {plant}-Marker — Ganzpflanzen-Präparat-Indiz (TOTUS, R60 Negativmarker)."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f011r_tr.txt",
     "date": "1998-12-06",
