@@ -43,20 +43,23 @@
 
       <div class="anchor-folios">
         <h3>{C.anchorFolios.title}</h3>
-        {#each ANCHOR_FOLIOS as anchor (anchor.folio)}
-          <div class="anchor-card">
-            <Box variant="blue" title="{anchor.folio} — {anchor.subtitle}">
-              <p>{anchor.desc}</p>
-              {#if anchor.eva}
-                <div class="layer-eva-heb">
-                  <div class="layer-eva">{anchor.eva}</div>
-                  <div class="layer-heb">{anchor.heb}</div>
-                </div>
-                <div class="anchor-gloss">{anchor.gloss}</div>
-              {/if}
-            </Box>
-          </div>
-        {/each}
+
+        <div class="anchor-grid">
+          {#each ANCHOR_FOLIOS as anchor (anchor.folio)}
+            <div class="anchor-card">
+              <Box variant="blue" title="{anchor.folio} — {anchor.subtitle}">
+                <p>{anchor.desc}</p>
+                {#if anchor.eva}
+                  <div class="layer-eva-heb">
+                    <div class="layer-eva">{anchor.eva}</div>
+                    <div class="layer-heb">{anchor.heb}</div>
+                  </div>
+                  <div class="anchor-gloss">{anchor.gloss}</div>
+                {/if}
+              </Box>
+            </div>
+          {/each}
+        </div>
       </div>
     </div>
   </div>
@@ -118,41 +121,46 @@
     }
 
     & .anchor-folios {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 1rem;
 
-      @container (min-width: 960px) {
-        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-      }
+      & .anchor-grid {
+        display: columns;
+        column-width: 360px;
+        column-gap: 1.5rem;
+        gap: 1rem;
 
-      & h3 {
-        grid-column: 1 / -1;
-        margin-bottom: -0.8rem;
-      }
+        @container (min-width: 960px) {
+          column-width: 420px;
+        }
 
-      & .anchor-card {
-        & p {
-          margin-bottom: 0.5rem;
+        & .anchor-card {
+          break-inside: avoid;
+
+          &:not(:first-child) {
+            margin-top: 1.5rem;
+          }
+
+          & p {
+            margin-bottom: 0.5rem;
+            font-size: var(--text-sm);
+          }
+
+          & .layer-eva-heb {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.2rem;
+          }
+        }
+
+        & .anchor-gloss {
+          font-style: italic;
+          color: var(--ink-l);
           font-size: var(--text-sm);
+          border-left: 2px solid var(--gold);
+          padding-left: 0.7rem;
+          margin-top: 0.3rem;
         }
-
-        & .layer-eva-heb {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: space-between;
-          align-items: center;
-          gap: 0.2rem;
-        }
-      }
-
-      & .anchor-gloss {
-        font-style: italic;
-        color: var(--ink-l);
-        font-size: var(--text-sm);
-        border-left: 2px solid var(--gold);
-        padding-left: 0.7rem;
-        margin-top: 0.3rem;
       }
     }
   }

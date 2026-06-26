@@ -8,11 +8,13 @@
    *   activeSection?: string,
    *   menuOpen?: boolean,
    *   stats?: any,
+   *   showSidebar?: boolean,
    *   onNavigate?: (id:string) => void,
    *   headerKicker?: string,
    *   headerTitle?: string,
    *   headerSubtitle?: string,
    *   headerChildren?: import('svelte').Snippet,
+   *   hero?: import('svelte').Snippet,
    *   footerSubtitle?: string,
    *   footerDisclaimer?: string,
    *   children?: import('svelte').Snippet,
@@ -22,6 +24,7 @@
     activeSection = $bindable(''),
     menuOpen = $bindable(false),
     stats = {},
+    showSidebar = true,
     onNavigate = (/** @type {string} */ id) => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       activeSection = id;
@@ -31,29 +34,36 @@
     headerTitle = '',
     headerSubtitle = '',
     headerChildren,
+    hero,
     footerSubtitle = '',
     footerDisclaimer = '',
     children,
   } = $props();
 </script>
 
-<div class="app-shell">
-  <DashboardSidebar
-    bind:activeId={activeSection}
-    bind:menuOpen
-    {navItems}
-    {stats}
-    {onNavigate}
-  />
+<div class="app-shell" class:no-sidebar={!showSidebar}>
+  {#if showSidebar}
+    <DashboardSidebar
+      bind:activeId={activeSection}
+      bind:menuOpen
+      {navItems}
+      {stats}
+      {onNavigate}
+    />
+  {/if}
 
   <main class="main-content">
-    <PageHeader
-      kicker={headerKicker}
-      title={headerTitle}
-      subtitle={headerSubtitle}
-    >
-      {@render headerChildren?.()}
-    </PageHeader>
+    {#if hero}
+      {@render hero()}
+    {:else}
+      <PageHeader
+        kicker={headerKicker}
+        title={headerTitle}
+        subtitle={headerSubtitle}
+      >
+        {@render headerChildren?.()}
+      </PageHeader>
+    {/if}
 
     {@render children?.()}
 

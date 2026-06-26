@@ -1,0 +1,30 @@
+export const MORPHOLOGY_BUILDER_CONTENT = {
+  title: 'Morphologie-Baukasten',
+  intro:  'Kombiniere Schalen, Präfixe, Modifikator, Wurzel und Suffix zu einem vollständigen Voynich-Wort und sieh die hebräische Entsprechung in Echtzeit.',
+  slots: {
+    sch1:   'SCH1',
+    sch2:   'SCH2',
+    praf:   'PRÄF',
+    mod:    'MOD',
+    wurzel: 'WURZEL',
+    suff:   'SUFF',
+  },
+  controls: {
+    examples:   'Beispiele',
+    shell1:     'Schale 1',
+    shell2:     'Schale 2',
+    verbPrefix: 'Verb-Präfix',
+    modifier:   'Modifikator',
+    root:       'Wurzel',
+    suffix:     'Suffix',
+    none:       'Keines',
+  },
+  shell2Opts: [
+    { val: 'none', label: '—' },
+    { val: 'qo-',  label: 'qo-  — und/auch' },
+    { val: 'o-',   label: 'o-   — auf/bei/von' },
+    { val: 'l-',   label: 'l-   — zu/für/nach' },
+    { val: 'p-',   label: 'p-   — (Nominalkonstrukt)' },
+  ],
+  note: 'EVA näherungsweise — Vokalhelfer und Phonemassimilation nicht abgebildet.',
+};

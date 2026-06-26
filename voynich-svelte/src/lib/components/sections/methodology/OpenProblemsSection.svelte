@@ -41,6 +41,12 @@
 								<span class="hyp-label">{C.workingHypothesisLabel}</span>
 								{p.hypothesis}
 							</div>
+							{#if p.id === 'OP4'}
+								<div class="op4-cta">
+									<strong>{C.op4CtaTitle}</strong>
+									{@html C.op4CtaHtml}
+								</div>
+							{/if}
 						</div>
 					{/if}
 				</div>
@@ -194,6 +200,33 @@
 		letter-spacing: .08em;
 		color: var(--ink-f);
 		margin-right: .3rem;
+	}
+
+	.op4-cta {
+		margin-top: 1rem;
+		padding: .8rem 1rem;
+		background: color-mix(in srgb, var(--gold) 8%, transparent);
+		border: 1px solid var(--gold);
+		border-radius: var(--radius);
+		font-size: var(--text-sm);
+		color: var(--ink);
+		line-height: 1.55;
+
+		& strong {
+			display: block;
+			font-family: var(--font-display);
+			font-size: var(--text-md);
+			color: var(--red);
+			margin-bottom: .4rem;
+		}
+
+		& p {
+			margin: 0 0 .35rem;
+		}
+
+		& p:last-child {
+			margin-bottom: 0;
+		}
 	}
 
 	:global(.scheol-stat) p { margin-top: .6rem; }

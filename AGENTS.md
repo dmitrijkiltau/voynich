@@ -41,6 +41,8 @@ All code changes must happen inside:
 
 ### Styling
 
+Always use modern, widely available CSS 2026 baseline features, especially CSS nesting.
+
 Always use design tokens from:
 
 ```text

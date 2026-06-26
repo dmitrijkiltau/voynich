@@ -1,10 +1,12 @@
 <script>
   import { STATS } from "$lib";
+  import { FOOTER_CONTENT as C } from "$lib/components/footer.content.js";
 
   let { subtitle = '', disclaimer = '' } = $props();
 </script>
 
 <footer class="page-footer">
+	<p class="footer-ordering">{@html C.orderingHtml}</p>
 	<p>Voynich-Manuskript Mapping · Version {STATS.version} · {STATS.date}</p>
 	{#if subtitle}
 		<p>{@html subtitle}</p>
@@ -12,7 +14,7 @@
 	{#if disclaimer}
 		<p class="disclaimer">{@html disclaimer}</p>
 	{/if}
-	<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">Impressum & Datenschutz</a>
+	<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">{C.legalLink}</a>
 </footer>
 
 <style>
@@ -26,6 +28,12 @@
 		line-height: 1.7;
 
 		& p { margin-bottom: .3rem; }
+	}
+
+	.footer-ordering {
+		font-style: italic;
+		color: var(--ink-l);
+		margin-bottom: .6rem;
 	}
 
 	.legal-link {

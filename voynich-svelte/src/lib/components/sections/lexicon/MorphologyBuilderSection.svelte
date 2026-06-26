@@ -1,6 +1,7 @@
 <script>
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { STEM_WORDS } from '$lib/components/sections/lexicon/lexicon.data.js';
+	import { MORPHOLOGY_BUILDER_CONTENT as C } from './morphology-builder.content.js';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 
@@ -13,13 +14,6 @@
 	let suffix   = $state('-dy');
 
 	// ── Options ────────────────────────────────────────────────────────────────
-	const SHELL2_OPTS = [
-		{ val: 'none', label: '—' },
-		{ val: 'qo-', label: 'qo-  — und/auch' },
-		{ val: 'o-',  label: 'o-   — auf/bei/von' },
-		{ val: 'l-',  label: 'l-   — zu/für/nach' },
-		{ val: 'p-',  label: 'p-   — (Nominalkonstrukt)' },
-	];
 	const SUFFIX_OPTS = [
 		{ val: 'none', label: '—' },
 		...GRAMMAR_SUFFIXES.map(s => ({ val: s.eva, label: `${s.eva}  — ${s.heb}` })),
@@ -29,14 +23,14 @@
 	// ── Flat preset examples ───────────────────────────────────────────────────
 	/** @type {{ label: string, shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string }[]} */
 	const EXAMPLES = [
-		{ label: 'aiin',        shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'aiin',   suffix: 'none' },
-		{ label: 'ddam',        shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'dam',    suffix: 'none' },
-		{ label: 'dsheoldy',    shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: '-dy' },
-		{ label: 'ykchaiin',    shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'k-',   root: 'chaiin', suffix: 'none' },
-		{ label: 'yor',         shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'none', root: 'or',     suffix: 'none' },
-		{ label: 'lsheol',      shell1: 'none', shell2: 'l-',  verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: 'none' },
-		{ label: 'dqokchaiindy',shell1: 'd-',   shell2: 'qo-', verbPre: 'none', modifier: 'k-',   root: 'chaiin', suffix: '-dy' },
-		{ label: 'kaiim',       shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'kaiim',  suffix: 'none' },
+		{ label: 'aiin',         shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'aiin',   suffix: 'none' },
+		{ label: 'ddam',         shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'dam',    suffix: 'none' },
+		{ label: 'dsheoldy',     shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: '-dy' },
+		{ label: 'ykchaiin',     shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'k-',   root: 'chaiin', suffix: 'none' },
+		{ label: 'yor',          shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'none', root: 'or',     suffix: 'none' },
+		{ label: 'lsheol',       shell1: 'none', shell2: 'l-',   verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: 'none' },
+		{ label: 'dqokchaiindy', shell1: 'd-',   shell2: 'qo-',  verbPre: 'none', modifier: 'k-',   root: 'chaiin', suffix: '-dy' },
+		{ label: 'kaiim',        shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'kaiim',  suffix: 'none' },
 	];
 
 	/** @param {typeof EXAMPLES[number]} ex */
@@ -111,100 +105,105 @@
 	const ds = $derived(suffix   !== 'none' ? suffix.slice(1)      : '—');
 </script>
 
-<div class="mb-wrap">
+<section class="section" id="morphology">
+	<h2>{C.title}</h2>
+	<p>{C.intro}</p>
 
-	<!-- ── Slot strip ── -->
-	<div class="slot-strip" aria-hidden="true">
-		<div class="slot slot--sch1" class:slot--empty={shell1 === 'none'}>
-			<span class="slot-lbl">SCH1</span>
-			<span class="slot-val">{d1}</span>
-		</div>
-		<div class="slot slot--sch2" class:slot--empty={shell2 === 'none'}>
-			<span class="slot-lbl">SCH2</span>
-			<span class="slot-val">{d2}</span>
-		</div>
-		<div class="slot slot--praf" class:slot--empty={verbPre === 'none'}>
-			<span class="slot-lbl">PRÄF</span>
-			<span class="slot-val">{dp}</span>
-		</div>
-		<div class="slot slot--mod" class:slot--empty={modifier === 'none'}>
-			<span class="slot-lbl">MOD</span>
-			<span class="slot-val">{dm}</span>
-		</div>
-		<div class="slot slot--wurzel">
-			<span class="slot-lbl">WURZEL</span>
-			<span class="slot-val slot-val--root">{root || '—'}</span>
-		</div>
-		<div class="slot slot--suff" class:slot--empty={suffix === 'none'}>
-			<span class="slot-lbl">SUFF</span>
-			<span class="slot-val">{ds}</span>
-		</div>
-	</div>
+	<div class="mb-wrap">
 
-	<!-- ── Result display ── -->
-	<div class="result-box">
-		<div class="result-heb" lang="he" dir="rtl">{hebStr || '·'}</div>
-		<div class="result-eva">{assembled || '—'}</div>
-		<div class="result-de">{deStr || '—'}</div>
-	</div>
+		<!-- ── Slot strip ── -->
+		<div class="slot-strip" aria-hidden="true">
+			<div class="slot slot--sch1" class:slot--empty={shell1 === 'none'}>
+				<span class="slot-lbl">{C.slots.sch1}</span>
+				<span class="slot-val">{d1}</span>
+			</div>
+			<div class="slot slot--sch2" class:slot--empty={shell2 === 'none'}>
+				<span class="slot-lbl">{C.slots.sch2}</span>
+				<span class="slot-val">{d2}</span>
+			</div>
+			<div class="slot slot--praf" class:slot--empty={verbPre === 'none'}>
+				<span class="slot-lbl">{C.slots.praf}</span>
+				<span class="slot-val">{dp}</span>
+			</div>
+			<div class="slot slot--mod" class:slot--empty={modifier === 'none'}>
+				<span class="slot-lbl">{C.slots.mod}</span>
+				<span class="slot-val">{dm}</span>
+			</div>
+			<div class="slot slot--wurzel">
+				<span class="slot-lbl">{C.slots.wurzel}</span>
+				<span class="slot-val slot-val--root">{root || '—'}</span>
+			</div>
+			<div class="slot slot--suff" class:slot--empty={suffix === 'none'}>
+				<span class="slot-lbl">{C.slots.suff}</span>
+				<span class="slot-val">{ds}</span>
+			</div>
+		</div>
 
-	<!-- ── Preset examples ── -->
-	<ChipsSection label="Beispiele">
-		{#each EXAMPLES as ex (ex.label)}
-			<Chip mono onclick={() => loadPreset(ex)}>{ex.label}</Chip>
-		{/each}
-	</ChipsSection>
+		<!-- ── Result display ── -->
+		<div class="result-box">
+			<div class="result-heb" lang="he" dir="rtl">{hebStr || '·'}</div>
+			<div class="result-eva">{assembled || '—'}</div>
+			<div class="result-de">{deStr || '—'}</div>
+		</div>
 
-	<!-- ── Controls ── -->
-	<div class="controls">
-
-		<ChipsSection label="Schale 1">
-			<Chip variant="blue" mono active={shell1 === 'none'} onclick={() => shell1 = 'none'}>Keines</Chip>
-			<Chip variant="blue" mono active={shell1 === 'd-'}   onclick={() => shell1 = 'd-'}>d-</Chip>
+		<!-- ── Preset examples ── -->
+		<ChipsSection label={C.controls.examples}>
+			{#each EXAMPLES as ex (ex.label)}
+				<Chip mono onclick={() => loadPreset(ex)}>{ex.label}</Chip>
+			{/each}
 		</ChipsSection>
 
-		<div class="ctrl-group">
-			<span class="ctrl-lbl lbl-2xs">Schale 2</span>
-			<select class="ctrl-select" bind:value={shell2}>
-				{#each SHELL2_OPTS as opt (opt.val)}
-					<option value={opt.val}>{opt.label}</option>
-				{/each}
-			</select>
+		<!-- ── Controls ── -->
+		<div class="controls">
+
+			<ChipsSection label={C.controls.shell1}>
+				<Chip variant="blue" mono active={shell1 === 'none'} onclick={() => shell1 = 'none'}>{C.controls.none}</Chip>
+				<Chip variant="blue" mono active={shell1 === 'd-'}   onclick={() => shell1 = 'd-'}>d-</Chip>
+			</ChipsSection>
+
+			<div class="ctrl-group">
+				<span class="ctrl-lbl lbl-2xs">{C.controls.shell2}</span>
+				<select class="ctrl-select" bind:value={shell2}>
+					{#each C.shell2Opts as opt (opt.val)}
+						<option value={opt.val}>{opt.label}</option>
+					{/each}
+				</select>
+			</div>
+
+			<ChipsSection label={C.controls.verbPrefix}>
+				<Chip variant="gold" mono active={verbPre === 'none'} onclick={() => verbPre = 'none'}>{C.controls.none}</Chip>
+				<Chip variant="gold" mono active={verbPre === 'y-'}   onclick={() => verbPre = 'y-'}>y-</Chip>
+				<Chip variant="gold" mono active={verbPre === 't-'}   onclick={() => verbPre = 't-'}>t-</Chip>
+			</ChipsSection>
+
+			<ChipsSection label={C.controls.modifier}>
+				<Chip variant="green" mono active={modifier === 'none'} onclick={() => modifier = 'none'}>{C.controls.none}</Chip>
+				<Chip variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Chip>
+			</ChipsSection>
+
+			<div class="ctrl-group">
+				<span class="ctrl-lbl lbl-2xs">{C.controls.root}</span>
+				<select class="ctrl-select" bind:value={root}>
+					{#each ROOT_OPTS as w (w.eva)}
+						<option value={w.eva}>{w.eva}  — {w.de.split('/')[0].trim()}</option>
+					{/each}
+				</select>
+			</div>
+
+			<div class="ctrl-group">
+				<span class="ctrl-lbl lbl-2xs">{C.controls.suffix}</span>
+				<select class="ctrl-select" bind:value={suffix}>
+					{#each SUFFIX_OPTS as opt (opt.val)}
+						<option value={opt.val}>{opt.label}</option>
+					{/each}
+				</select>
+			</div>
+
 		</div>
 
-		<ChipsSection label="Verb-Präfix">
-			<Chip variant="gold" mono active={verbPre === 'none'} onclick={() => verbPre = 'none'}>Keines</Chip>
-			<Chip variant="gold" mono active={verbPre === 'y-'}   onclick={() => verbPre = 'y-'}>y-</Chip>
-			<Chip variant="gold" mono active={verbPre === 't-'}   onclick={() => verbPre = 't-'}>t-</Chip>
-		</ChipsSection>
-
-		<ChipsSection label="Modifikator">
-			<Chip variant="green" mono active={modifier === 'none'} onclick={() => modifier = 'none'}>Keines</Chip>
-			<Chip variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Chip>
-		</ChipsSection>
-
-		<div class="ctrl-group">
-			<span class="ctrl-lbl lbl-2xs">Wurzel</span>
-			<select class="ctrl-select" bind:value={root}>
-				{#each ROOT_OPTS as w (w.eva)}
-					<option value={w.eva}>{w.eva}  — {w.de.split('/')[0].trim()}</option>
-				{/each}
-			</select>
-		</div>
-
-		<div class="ctrl-group">
-			<span class="ctrl-lbl lbl-2xs">Suffix</span>
-			<select class="ctrl-select" bind:value={suffix}>
-				{#each SUFFIX_OPTS as opt (opt.val)}
-					<option value={opt.val}>{opt.label}</option>
-				{/each}
-			</select>
-		</div>
-
+		<p class="mb-note lbl-2xs">{C.note}</p>
 	</div>
-
-	<p class="mb-note lbl-2xs">EVA näherungsweise — Vokalhelfer und Phonemassimilation nicht abgebildet.</p>
-</div>
+</section>
 
 <style>
   /* ── Outer wrapper ─────────────────────────────────── */

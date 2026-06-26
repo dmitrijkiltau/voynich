@@ -2,9 +2,13 @@
 	import { STATS } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import LexiconSection from '$lib/components/sections/lexicon/LexiconSection.svelte';
+	import MorphologyBuilderSection from '$lib/components/sections/lexicon/MorphologyBuilderSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 
-	const navItems = [{ id: 'lexicon', label: 'Lexikon' }];
+	const navItems = [
+		{ id: 'lexicon',    label: 'Lexikon' },
+		{ id: 'morphology', label: 'Morphologie' },
+	];
 
 	let activeSection = $state('lexicon');
 	let menuOpen      = $state(false);
@@ -29,4 +33,5 @@
 	<div class="section" id="lexicon">
 		<LexiconSection onInsert={evaBar.insert} bind:filter={lexiconFilter} />
 	</div>
+	<MorphologyBuilderSection />
 </PageShell>

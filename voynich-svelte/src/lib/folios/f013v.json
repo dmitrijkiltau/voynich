@@ -2,16 +2,38 @@
   "folio": "f13v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
     "contentLabel": "Schachtelhalm-Typ (Equisetum)",
     "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "9 × {plant}-Marker (Rekord Quire B); qoky·daiin= (Minikolophon)",
-    "confidenceStars": 3
+    "alternatives": [
+      {
+        "taxon": "Echinops ritro"
+      }
+    ],
+    "petersenRef": "Plant 23 (Petersen)",
+    "pharmacology": "Diuretisch, hämostyptisch; Kieselsäure-reich (Bindegewebestärkung, Wundheilung); Harnwegserkrankungen",
+    "signals": "{plant}×11 — Quire-B-Rekord (Korrektur von 9×; H/C/F einig); Doppelblock-Layout (P.1–P.5 Apex-Zone / P.6–P.10 CAULIS-Zone); qoky·daiin= Minikolophon P.5; dal={plant} P.10 (Kolophon-terminaler {plant}-Marker)",
+    "confidenceStars": "★★★"
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "{plant}-Marker 11× annotieren Pflanzenzonen vertikal (Ebene 2): oberer Block P.1–P.5 = FLOS-Zone, unterer Block P.6–P.10 = CAULIS/FOLIA-Zone; kein Terracotta-Rot — Ebene-1-Rotmarker nicht auslösbar.",
+      "R16": "Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen).",
+      "R38": "Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); P.10 zeigt Kolophon-terminalen {plant}-Marker: dal={plant} (Strukturparallele zu f2r P.7: chol.dan={plant}).",
+      "R60": "RADIX hellbraun/beige, textfrei (kein Terracotta-Rotmarker; Ebene 1 nicht auslösbar); FOLIA (Quirlsegmente) textfrei (Korollar 3); Layout Typ C mit Doppelblock-Struktur (FLOS-Zone oben / CAULIS-RADIX-Zone unten)."
+    },
+    "illustrationType": "Zwei Pflanzenstängel auf gemeinsamem Wurzelsystem im mittleren Foliobereich; Text in zwei getrennten Blöcken (P.1–P.5 oberhalb, P.6–P.10 unterhalb der Illustration); keine Hintergrundornamentik.",
+    "plantMorphology": {
+      "radix": "Diffus-fibroses Wurzelsystem (hellbraun/beige), beide Stängel verbindend; textfrei; kein Terracotta-Rot.",
+      "caulis": "Zwei aufrechte Stängel mit gleichmäßiger Quirl-Segmentstruktur an den Knoten; linker Stängel höher mit terminaler Blütenstruktur, rechter kürzer ohne Blüte.",
+      "folia": "Schuppenförmige bis schnabelartige Quirlblätter an jedem Stängelknoten (grün mit hellbraunen Bereichen); textfrei.",
+      "flosFructus": "Terminale Blütenstruktur am linken Stängel — blau-violette Perianthblätter mit hakenförmigen Fortsätzen und zentralem Kolben; mehrere blaue Einzelknoten entlang des Stängeloberteils.",
+      "coloring": "Wurzel hellbraun/beige; Stängel hellgrün; Blätter grün-hellbraun; Blüten blau-violett (Reeds: blue, green)."
+    },
+    "layoutStructure": "Doppelblock-Layout: oberer Textblock P.1–P.5 auf Höhe der FLOS-Zone des linken Stängels, einschließlich Minikolophon P.5 (qoky·daiin=); zentrales Pflanzenbild ohne Textzwischenlagen; unterer Textblock P.6–P.10 auf Höhe der CAULIS/RADIX-Zone mit elf {plant}-Markern konzentriert in P.6–P.10. P.10 schließt mit Kolophon dal= und terminalem {plant}-Marker (Strukturparallele zu f2r P.7: chol.dan={plant}). Layout Typ C mit Doppelblock-Struktur."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f013v_tr.txt",
     "date": "1998-12-11",

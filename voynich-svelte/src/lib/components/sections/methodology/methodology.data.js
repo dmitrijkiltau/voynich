@@ -17,14 +17,6 @@ export const ANCHOR_FOLIOS = [
     gloss: '„Arzt über das Urteil dessen.“',
   },
   {
-    folio: 'f103r',
-    subtitle: 'Höchste Lexikondichte',
-    desc: 'Quire 20, Sprache B. 54 Paragraphen reiner Prosatext mit der höchsten Konzentration bestätigter Wörter und den vollständigsten übersetzten Sätzen.',
-    eva: null,
-    heb: null,
-    gloss: null,
-  },
-  {
     folio: 'f58r',
     subtitle: 'Erster astronomischer Stresstest',
     desc: 'Quire H (Beinecke VIII), Sprache A. Erster analysierter Nicht-Botanical-Folio. Beweist semantische Invarianz des Mappings über Register hinweg — alle Ankerwörter behalten ihre Bedeutungen ohne Ad-hoc-Anpassung:',
@@ -40,4 +32,12 @@ export const ANCHOR_FOLIOS = [
     heb: 'אוֹת+אָם · אוֹת+אָם · כֹּ+אוֹת+אָם',
     gloss: '„Zeichen der Mutter — Zeichen der Mutter — wie das Zeichen der Mutter.“ (f72r1 R1 — R35-Dreistufenschema ★★★)',
   },
+  {
+    folio: 'f103r',
+    subtitle: 'Höchste Lexikondichte',
+    desc: 'Quire 20, Sprache B. 54 Paragraphen reiner Prosatext mit der höchsten Konzentration bestätigter Wörter und den vollständigsten übersetzten Sätzen.',
+    eva: null,
+    heb: null,
+    gloss: null,
+  }
 ];

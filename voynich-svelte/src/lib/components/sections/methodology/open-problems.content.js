@@ -20,6 +20,9 @@ export const OPEN_PROBLEMS_CONTENT = {
     gelöst:     'gelöst',
     geschlossen: 'geschlossen (v9.4.4)',
   },
+  op4CtaTitle: 'Aufruf zur Blindvalidierung',
+  op4CtaHtml:
+    '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das Mapping-Dokument ist als Markdown-Export zugänglich (in der Sidebar).</p>',
   scheolBoxTitle: 'Scheol-Verteilungsstatistik (v7.5 formalisiert)',
   scheolColumns: {
     position: 'Strukturposition',
