@@ -104,7 +104,7 @@ const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
 export const STATS = {
-  version: '9.4.5',
+  version: '9.4.6',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     'CardAccent-Komponente hinzugefügt, border-radius entfernt.',

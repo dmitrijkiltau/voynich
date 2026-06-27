@@ -2,16 +2,40 @@
   "folio": "f20r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Süßes Tragant (Astragalus glycyphyllos)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "chor 6× (Pupillen-Leitterm); qotchol P.1 (Universal-Zeichen); dol·shol P.7 (Schmerz-Scheol, Erstbeleg therapeutisches Fenster); cheol Corpus-Erstbeleg botanisch → ★★★ (R43 erfüllt); doppeltes chor-Schlussparadigma R15 P.13: chor·chor·cheey·tchey= (Pupille—Pupille—Leben—sie belebt); Layout Typ A (Apex-Text: Gesamttext auf Blüten-/Fruchtstand-Höhe — kein Text bei Stängel/Wurzel)",
+    "contentLabel": "Süßes Tragant",
+    "botanicalId": "Astragalus glycyphyllos",
+    "alternatives": [
+      {
+        "taxon": "Vicia cracca"
+      },
+      {
+        "taxon": "Onobrychis viciifolia"
+      }
+    ],
+    "petersenRef": "Plant 36 (Petersen)",
+    "pharmacology": "Augenpharmakon (chor-Leitterm P.10, P.13); Schmerzindikation (dol·shol P.7)",
+    "signals": "qotchol P.1 (3/3 Konsens); chor P.10 und P.13 (×2; P.13: chor·chor·cheey·tchey= Schlusskolophon, =-Abschluss, 3/3 Konsens); dol·shol P.7 (3/3 Konsens); kein {plant}-Marker",
     "confidenceStars": 3
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": false,
+    "rules": {
+      "R14": "Kein {plant}-Marker in der Transkription (H/C/F übereinstimmend) — TOTUS-Präparat (Ganzpflanzen-Annotation, Korollar zu R14).",
+      "R15": "P.13: chor·chor·cheey·tchey= — Paradigma-Wiederholung Typ A (zwei identische chor-Token in unmittelbarer Folge vor Kolophon-Abschluss =); alle H/C/F einig.",
+      "R60": "Layout Typ A (gesamter Textblock im oberen Seitenbereich; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene); RADIX (rötlich-braun, kompakt-knollig) vollständig textfrei (Ebene 1)."
+    },
+    "illustrationType": "Eine ganzseitige Pflanzendarstellung mit zwei verzweigten, gefiederten Stängeln; zentriert im unteren und mittleren Seitenbereich; der gesamte Textblock befindet sich im oberen Seitendrittel oberhalb der Pflanzenkrone.",
+    "plantMorphology": {
+      "radix": "Rötlich-braune, kompakt-knollige Wurzel mit kurzen lateralen Ansätzen; an der Basis sichtbar, nicht durch Stängelwerk überdeckt.",
+      "caulis": "Zwei aufrechte, mehrfach verzweigte Stängel mit gegenständigen Fiederblatt-Paaren entlang der Stängelachsen.",
+      "folia": "Gefiederte Blätter mit kleinen, ovalen, dunkelgrünen Fiederblättchen, paarig entlang der Stängelachsen angeordnet.",
+      "flosFructus": "Kleine blaue Knospen an den Stängelspitzen; rote, ovale Hülsen entlang der Stängelachsen.",
+      "coloring": "Blätter und Stängel grün; Früchte/Hülsen rot mit hellem Zentrum; Knospen blau-violett; Wurzel rötlich-braun."
+    },
+    "layoutStructure": "Gesamter Textblock (P.1–P.13) im oberen Seitendrittel, unterhalb des Seitenrandes; Pflanzenillustration nimmt mittleres und unteres Seitendrittel ein; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f020r_tr.txt",
     "date": "1998-12-12",

@@ -2,16 +2,38 @@
   "folio": "f16r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Cannabis sativa (Hanf)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "tchor P2.5 (fem. Pupillen-Verb, 1. Beleg); saiin·ytaiin= (Intra-Paragraph-Kolophon); qokchor·dl·dy·shey= (Schlusskolophon); Layout Typ C (P.1.1–2 Blüten FLOS / P.1.3–P.2 Blätter FOLIUM); opchy+saiin+chor FLOS-Position (Atemweg+Augenarzt+Pupille); beige Wurzel ohne Text (R60 Ebene 1); Stolfi: \"interrupted by the plant's flower\" ★★★★★",
+    "contentLabel": "Hanf",
+    "botanicalId": "Cannabis sativa",
+    "alternatives": [
+      {
+        "taxon": "Cannabis indica"
+      }
+    ],
+    "petersenRef": "Cannabis sativa (Pflanze 28)",
+    "pharmacology": "Samen, Blätter und Blüten medizinisch genutzt; Blütenextrakt gegen Augen- und Atemwegserkrankungen (Konjunktivitis, Druckanstieg im Auge); Samen entzündungshemmend und als Beruhigungsmittel; Hanfölpräparat analgetisch; Stängelrinde (Bast) in mittelalterlicher Materia medica verzeichnet",
+    "signals": "tchor (P2.5, H/C/F 3/3) in Zeilenerstposition; saiin·ytaiin= (P2.9, H/C/F 3/3): Intra-Paragraph-Kolophon mit Abschlusszeichen (=); qokchor·dl·dy·shey= (P2.13, H/F 2/3): Schlusskolophon des zweiten Absatzes mit Abschlusszeichen (=); opchy (P1.1 H/F 2/3 + P2.5 H/C/F 3/3): Atemweg-Term auf FLOS-Textzone; daiin (P1.1) und chor (P2.9) im selben Blüten-Textbereich",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "{plant}-Marker in P1.1 und P1.2 jeweils in der Blütenzone der Illustration positioniert (Ebene 2 — vertikale Zuweisung); Stolfi dokumentiert: \"the first two lines of paragraph 1 are right-justified and interrupted by the plant's flower\" — explizite Textquelle für Blütenzonenzuordnung; RADIX (beige-braune, klobig-gelappte Rübe) vollständig textfrei.",
+      "R16": "Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3.",
+      "R38": "Kein {plant}-Marker am Absatzbeginn; P1.1 beginnt mit pocheody, P2.5 beginnt mit tchor — beide Absätze starten textual; konform mit Quire-B-Regel (keine Anfangsposition für {plant}).",
+      "R60": "RADIX (beige-braun, klobig, mehrlappig) vollständig textfrei; FOLIA (tiefgrüne Handblätter in Quirlgruppen) vollständig textfrei (Korollar 3); Layout Typ C: obere Zone P1.1–P1.2 = FLOS-Ebene (Blütenunterbrechung), untere Zone P2.5–P2.13 = FOLIUM/CAULIS-Ebene."
+    },
+    "illustrationType": "Einzelpflanze, rechtsbündig und von der Unterkante bis zum oberen Seitenrand reichend; Blütenstand ragt in den oberen Textbereich hinein.",
+    "plantMorphology": {
+      "radix": "Klobige, mehrfach gelappte Rübe mit kurzen fingerartigen Ausläufern; beige-braun; nimmt das untere Seitenviertel ein.",
+      "caulis": "Aufrechter, unverzweigter Hauptstamm in Beige-Hellbraun, im oberen Drittel in mehrere Blütenstiele aufgeteilt.",
+      "folia": "Handförmig zusammengesetzte Quirlblätter mit je 5–9 schmalen, zugespitzt gesägten Teilblättchen in tiefem Grün; mehrere übereinanderliegende Quirlgruppen entlang des Stängels.",
+      "flosFructus": "Mehrere dicht gedrängter Blütenrispen im oberen Seitenbereich; kleine rote Punkte und längliche grüne Brakteen; unterbricht die oberen zwei Textzeilen von P1.",
+      "coloring": "Blätter tief grün (opak); Stängel und Wurzel beige bis hellbraun; Blütenstand mit roten Farbmarkierungen und grünen Brakteen."
+    },
+    "layoutStructure": "Einspaltiger Textblock links/oben in drei Absätzen (P1.1–P1.3, T1.4, P2.5–P2.13); erste zwei Zeilen von P1 rechtsbündig und durch den Blütenstand unterbrochen (Stolfi); übrige Zeilen linksbündig; Pflanzendarstellung nimmt die rechte Seitenhälfte ein."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f016r_tr.txt",
     "date": "1998-12-11",

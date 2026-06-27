@@ -14,7 +14,7 @@
     "petersenRef": "Plant 23 (Petersen)",
     "pharmacology": "Diuretisch, hämostyptisch; Kieselsäure-reich (Bindegewebestärkung, Wundheilung); Harnwegserkrankungen",
     "signals": "{plant}×11 — Quire-B-Rekord (Korrektur von 9×; H/C/F einig); Doppelblock-Layout (P.1–P.5 Apex-Zone / P.6–P.10 CAULIS-Zone); qoky·daiin= Minikolophon P.5; dal={plant} P.10 (Kolophon-terminaler {plant}-Marker)",
-    "confidenceStars": "★★★"
+    "confidenceStars": 3
   },
   "iconographic": {
     "hasPlantMarker": true,

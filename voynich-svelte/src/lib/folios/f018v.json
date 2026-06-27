@@ -2,16 +2,39 @@
   "folio": "f18v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Drachenwurz (Dracunculus vulgaris)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
+    "contentLabel": "Drachenwurz",
+    "botanicalId": "Dracunculus vulgaris",
+    "alternatives": [
+      {
+        "taxon": "Arum maculatum"
+      }
+    ],
+    "petersenRef": "Dracunculus vulgaris (Plant 33)",
+    "pharmacology": "Antitoxikum; Schlangenbiß-Gegenmittel; intestinale Parasiten; Hauterkrankungen",
     "signals": "10 P.; qokchy/chy 5× (Leitterm); Zoomorphe Drachen-Figur (Corpus-Erstbeleg bot. Abschnitt); {plant} am Kolophon-Anfang R38; qokchy·qokchy R37-Erstbeleg P.2; ykam/ytor (Auferstehungsverben) P.8; dom= Schlusskolophon-Finale Spr. A (R39)",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "Einzelner {plant}-Marker in P.10 (Schlusskolophon-Anfangsposition); RADIX (rötlichbraun, knotig) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3).",
+      "R37": "P.2: qokchy.qokchy — direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky — zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus.",
+      "R38": "P.10: {plant}yka/yko.dshy/dysh.dair.ykol.dom= — {plant}-Marker in Paragraphen-Anfangsposition; 4/4 Transkriptoren-Konsens (H/F: yka; C/U: yko — Lesevariante im Folgetoken); Erstbeleg der Quire-C-Anfangspositionierung.",
+      "R39": "P.10 endet mit dom= — Stille/Ende-Schlusskolophon; 4/4 Transkriptoren-Konsens (H/C/F/U); Sprache-A-Erstbeleg des dom=-Kolophon-Schemas.",
+      "R60": "RADIX (rötlichbraun, knotig-tuberös) vollständig textfrei (Ebene 1); zoomorphe Drachenfigur (rötlichbraun) in der textfreien unteren Seitenzone benachbart der RADIX; FOLIA (tief gelappt, blaugrün) vollständig textfrei (Korollar 3); Layout Typ A (Textblock P.1–P.10 rechtsseitig-oben auf Blütenhöhe; Stängel-, Blatt- und Wurzelzone textfrei)."
+    },
+    "illustrationType": "Ganzseitige Pflanzenillustration mit kugelförmigem, borstigen Blütenkopf; zoomorphe Drachenfigur (Salamander-/Drachengestalt, rötlichbraun) im textfreien unteren Seitenbereich neben der Wurzelzone.",
+    "plantMorphology": {
+      "radix": "Knotig-tuberös, rötlichbraun pigmentiert, mit kurzen Ausläufern; eine zoomorphe Figur in gleicher Farbgebung (Drachen-/Salamandergestalt mit sichtbaren Gliedmaßen und langem Körper) liegt der Wurzelzone seitlich benachbart.",
+      "caulis": "Aufrechter Hauptstängel mit mehreren seitlich abstehenden Verzweigungen, grün pigmentiert.",
+      "folia": "Tief gelappte Blätter mit gerundeten Lappen und glatten Rändern; büschelartig entlang der Stängelachsen angeordnet; blaugrün pigmentiert.",
+      "flosFructus": "Kugelförmiger Blütenkopf mit dicht gestellten, borsten- oder spreublättchenartigen Hüllblättern; weißlich-beige pigmentiert mit roten Punkten im Zentrum.",
+      "coloring": "Blüte weißlich mit roten Zentraldetails; Blätter und Stängel blaugrün; Wurzel und zoomorphe Figur rötlichbraun."
+    },
+    "layoutStructure": "Text P.1–P.10 rechtsseitig-oben, auf Blütenhöhe konzentriert; Pflanzenillustration links und mittig; zoomorphe Figur und RADIX im textfreien unteren Seitenviertel (Layout Typ A)."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f018v_tr.txt",
     "date": "1998-12-12",

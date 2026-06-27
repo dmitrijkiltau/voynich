@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.4.5 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.4.6 · Juni 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -28,7 +28,7 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.4.5:**
+**Korrekturen in v9.4.6:**
 
 - CardAccent-Komponente hinzugefügt, border-radius entfernt.
 - ContextPanel überarbeitet.
@@ -38,7 +38,7 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 - Grammatik, Gibberish, Translator und Wortklassen gefixt.
 - Seitennavigation verbessert, weitere Folio-Overlays hinzugefügt.
 
-### Kernbefunde — Version 9.4.5
+### Kernbefunde — Version 9.4.6
 
 | Eigenschaft | Wert |
 | --- | --- |
@@ -8076,7 +8076,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R14
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose; **Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:; ↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓; _Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_; **Farbcode (dreistufig ★★★★★):**; Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege); Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege); Ebene 3: Grün = prescribiert (Text vorhanden); _Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
-- **Empirische Evidenz:** f1v: Wurzelbereich (unterer Foliobereich) textfrei — schildförmig-knolliger Wurzelstock mit krallenartigen Fortsätzen, »Pfannkuchen mit Klauen« nach Stolfi.; f2r: Wurzel dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei (Ebene 1) — »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« nach Stolfi.; f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt.; f4r: Wurzel hell/unpigmentiert, textfrei (Ebene 1).; f7r: Wurzel orangebraun/terrakotta, textfrei (Ebene 1).; f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus.; f13r: RADIX orange-rot (Terracotta), textfrei — Rotmarker Ebene 1 bestätigt (Beleg bereits in Regeltext v8.4 verzeichnet: "Inula helenium orange-rote Hauptwurzel ohne Text"); {plant}-Marker P.7–P.9 gliedern Text horizontal in Diagnose- und Therapiesegmente (Ebene 1).; f13v: {plant}-Marker 11× annotieren Pflanzenzonen vertikal (Ebene 2): oberer Block P.1–P.5 = FLOS-Zone, unterer Block P.6–P.10 = CAULIS/FOLIA-Zone; kein Terracotta-Rot — Ebene-1-Rotmarker nicht auslösbar.; f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant's flower" — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f7r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f031r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text; f7v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Nicht-Wurzel-Rot-Muster; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
+- **Empirische Evidenz:** f1v: Wurzelbereich (unterer Foliobereich) textfrei — schildförmig-knolliger Wurzelstock mit krallenartigen Fortsätzen, »Pfannkuchen mit Klauen« nach Stolfi.; f2r: Wurzel dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei (Ebene 1) — »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« nach Stolfi.; f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt.; f4r: Wurzel hell/unpigmentiert, textfrei (Ebene 1).; f7r: Wurzel orangebraun/terrakotta, textfrei (Ebene 1).; f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus.; f13r: RADIX orange-rot (Terracotta), textfrei — Rotmarker Ebene 1 bestätigt (Beleg bereits in Regeltext v8.4 verzeichnet: "Inula helenium orange-rote Hauptwurzel ohne Text"); {plant}-Marker P.7–P.9 gliedern Text horizontal in Diagnose- und Therapiesegmente (Ebene 1).; f13v: {plant}-Marker 11× annotieren Pflanzenzonen vertikal (Ebene 2): oberer Block P.1–P.5 = FLOS-Zone, unterer Block P.6–P.10 = CAULIS/FOLIA-Zone; kein Terracotta-Rot — Ebene-1-Rotmarker nicht auslösbar.; f15r: {plant}-Marker in P.1–P.13 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.14 trägt daky={plant} als terminalen Marker nach dem Kolophon-Zeichen (=); RADIX (dunkelrote, homogene Farbfläche) vollständig textfrei (Ebene 2, Folgebeleg zu f14r).; f15v: {plant}-Marker in P.1–P.11 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.12 als Schlusskolophon ohne {plant}-Marker (chor= als terminaler Kolophon-Marker); RADIX (orange-rotbraun, fächerförmige Faserwurzeln) textfrei (Ebene 1).; f16r: {plant}-Marker in P1.1 und P1.2 jeweils in der Blütenzone der Illustration positioniert (Ebene 2 — vertikale Zuweisung); Stolfi dokumentiert: "the first two lines of paragraph 1 are right-justified and interrupted by the plant's flower" — explizite Textquelle für Blütenzonenzuordnung; RADIX (beige-braune, klobig-gelappte Rübe) vollständig textfrei.; f17r: {plant}-Marker an P.4, P.5, P.7 (×3), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); 8 Marker gesamt.; f17v: 19 {plant}-Marker (P.1–P.9, P.11–P.16, P.18–P.19, P.21–P.22) gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.10, P.17, P.20, P.23 ohne {plant}-Marker.; f18r: {plant}-Marker in P.1–P.12 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); RADIX (goldbraun-faserig) vollständig textfrei; P.8 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe.; f18v: Einzelner {plant}-Marker in P.10 (Schlusskolophon-Anfangsposition); RADIX (rötlichbraun, knotig) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3).; f19r: {plant}-Marker in P.5, P.6, P.7, P.8, P.9 und P.11 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); gesamter Textblock auf Blüten- und Knospen-Höhe positioniert (kein Text auf Blatt- oder Wurzelniveau).; f19v: {plant}-Marker in P.1–P.12 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); Textblock auf Höhe der oberen Blattetage und der Blütenkelche positioniert.; f20r: Kein {plant}-Marker in der Transkription (H/C/F übereinstimmend) — TOTUS-Präparat (Ganzpflanzen-Annotation, Korollar zu R14).; f20v: {plant}-Marker in P.7 (×2), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); alle vier Paragraphen 4/4 Transkriptoren-Konsens.; f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant's flower" — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f7r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f031r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text; f7v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Nicht-Wurzel-Rot-Muster; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -8085,7 +8085,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R15
 - **Name / Fokus:** **Paradigma-Wiederholungsreihen** (×2–×5)
 - **Formale Syntax und Bedingung:** **Typ A:** X · X (direkt nebeneinander); **Typ B:** X · [ZT] · X (mit Zwischentext); **Typ B-Dreistufig:** Verb → Nomen → Direktional mit Zwischentext; **Typ C:** Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol); _**Typ D** (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)_
-- **Empirische Evidenz:** f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·**chor**·sheey·ysheol·**chor**·chol·daiin·chkaiin= — Typ B); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal); f1r P3.L15 (chol·chol — Typ A, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 4/4); f29r P.8 (shor·chor·sho — Typ C); f33v P.6 (chdy·chdy — Typ A); f34r P.5 (shedy·shedy — Typ A); f34r P.13 (qokar·qokar — Typ B)
+- **Empirische Evidenz:** f16v: chkar·chkar in P.6 (sor.chkar.oty.chkar.chol.dairin=) — Typ-A-Paradigmawiederholung (direkte Nebeneinanderstellung ohne Brückentext); H/C/F 3/3; erste attestierte Dopplung des Untersuchungsterminus chkar im Corpus.; f17v: P.6 belegt or·okaiin·or — Typ-B-Rahmendopplung (X·[ZT]·X; X=or, ZT=okaiin): oekor.or.okaiin.or.otaiin.d-{plant}; or an Position 2 und 4, okaiin an Position 3; 3/3 Transkriptoren-Konsens (H+C+F).; f20r: P.13: chor·chor·cheey·tchey= — Paradigma-Wiederholung Typ A (zwei identische chor-Token in unmittelbarer Folge vor Kolophon-Abschluss =); alle H/C/F einig.; f1v P.3 (ckhy·ckho·ckhy); f10r P8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f21r P.12 (ykeea·**chor**·sheey·ysheol·**chor**·chol·daiin·chkaiin= — Typ B); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal); f1r P3.L15 (chol·chol — Typ A, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 4/4); f29r P.8 (shor·chor·sho — Typ C); f33v P.6 (chdy·chdy — Typ A); f34r P.5 (shedy·shedy — Typ A); f34r P.13 (qokar·qokar — Typ B)
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -8094,7 +8094,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R16
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil; **Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil; Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
-- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.; f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1).; f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1).; f8r: Stiel unterbricht jede Textzeile (Typ 1).; f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens.; f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen).; f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
+- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.; f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1).; f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1).; f8r: Stiel unterbricht jede Textzeile (Typ 1).; f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens.; f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen).; f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.; f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung.; f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe).; f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3.; f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.; f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).; f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS).; f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4).; f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8139,7 +8139,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R21
 - **Name / Fokus:** Schlussformeln mit =-Marker — Inventar
 - **Formale Syntax und Bedingung:** Inventar: kaiim=, dom=, daiin=, chckhan=; _Erweitert: qor·chain·cthorchy= (Dreiterm-Positiv: Licht–Auge-des-Lebens–vollständige-Heilung-der-Blässe); shol·chokcheey·daiin·kchydy= (Vierterm Scheol-Leben-Urteil-Blässe)_
-- **Empirische Evidenz:** f6r, f6v, f8r, f8v, f10v — konsistentes Inventar; f30r P.7 + f30v P.11 — zwei neue Kolophon-Typen (beide H/C/F vollständig einig); f8v P.11: sorain={plant} — interner Abschnittskolophon (Einzel-Token + = + {plant}, neuer Subtyp, kein Abschluss-Kolophon; H/C/F/U 4/4 einig); f8v P.17: dain·chear·daiin={plant} — Quire-Abschlusskolophon (daiin= bestätigt)
+- **Empirische Evidenz:** f14r: Doppelkolophon: P.7 chckhy= (Blässe-Hitze-Diagnoseformel) und P.13 ykeody= (Heil-Urteil-Formel); beide H/C/F 3/3 vollständig einig. P.13 einziger Paragraph mit kolophon-terminalem {plant}-Marker nach dem =-Zeichen.; f14v: Finaler Kolophon-Abschluss P.9: dchckhy= (Intensiv-Diagnosekolophon von tiefer Blässe); H/C/F/U 4/4 einig; einziger =-Marker auf dem Folio.; f6r, f6v, f8r, f8v, f10v — konsistentes Inventar; f30r P.7 + f30v P.11 — zwei neue Kolophon-Typen (beide H/C/F vollständig einig); f8v P.11: sorain={plant} — interner Abschnittskolophon (Einzel-Token + = + {plant}, neuer Subtyp, kein Abschluss-Kolophon; H/C/F/U 4/4 einig); f8v P.17: dain·chear·daiin={plant} — Quire-Abschlusskolophon (daiin= bestätigt)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8175,7 +8175,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R25
 - **Name / Fokus:** dy × n — Genitivkette als Intensitätsskala
 - **Formale Syntax und Bedingung:** ×1 = Standard; ×2 = Emphase; ×3 = absoluter Superlativ; _Fusioniertes Token dydyd möglich — ändert Intensitätssemantik nicht (Einzelbeleg f1r P3.17, ex R32, v8.1)_
-- **Empirische Evidenz:** f14r P.10, f14v P.7 (×2); f14v P.6 (×3, einmalig)
+- **Empirische Evidenz:** f14r: P.10: dol.dy.dy-{plant} — dy×2 (Emphase-Genitiv; H/C/F 3/3 einig).; f14v: P.6: dy·dy·dy (×3, absoluter Superlativ der Genitivkette; H/C/F/U 4/4 einig). P.7: dy·dy (×2, Emphase; H/C/F/U 4/4 einig).; f1r P3.17: dydyd — Fusion zweier dy-Marker zu einem Token (Einzelbeleg; Intensitätssemantik ×2-äquivalent)
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8193,7 +8193,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R29
 - **Name / Fokus:** oto+or — positive Prognose-Abschluss-Geste
 - **Formale Syntax und Bedingung:** otor in Finalposition unmittelbar vor Quire-Abschlusskolophon → positive Prognose
-- **Empirische Evidenz:** otor in f16v P.12 (vor sokar·oaorar= Quire-B-Abschluss); Zodiak: f71v R2 (eingebettet zwischen shepchol + sheo·shopcho — liturgische Prognose-Formel) + f72r1 R2 (direkt vor chokaiin, am R2-Segment-Ende) — 4 Belege gesamt
+- **Empirische Evidenz:** f16v: otor in P.12 in Schlussposition unmittelbar vor dem Quire-B-Abschlusskolophon sokar·oaorar= (P.13) — positive Prognose-Abschluss-Geste; H/C/F 3/3.; otor in f16v P.12 (vor sokar·oaorar= Quire-B-Abschluss); Zodiak: f71v R2 (eingebettet zwischen shepchol + sheo·shopcho — liturgische Prognose-Formel) + f72r1 R2 (direkt vor chokaiin, am R2-Segment-Ende) — 4 Belege gesamt
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8220,7 +8220,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R33
 - **Name / Fokus:** qo--Präfix in Sprache-A-Texten ab Quire C — Übergangszone
 - **Formale Syntax und Bedingung:** Quire A (f1r): qo- absent — 0/260 Token ★★★★★; Quire A (f2r): Frühemergenz — 4 qo-Token, 3/3 Transkriptoren-Konsens → s. §E; Quire C: emergierend (~5–10 %, folio-intern ansteigend); Quire H: vollständig integriert → s. R47; Übergeordnete Erklärung des Gradienten: R62 (Registerkorrelation) — die Quire-Progression spiegelt eine zunehmende Konnektiv-/Funktionswortdichte, keine Dialektgrenze.
-- **Empirische Evidenz:** f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.
+- **Empirische Evidenz:** f17r: 9 qo-Formen im Spr.-A-Text (Quire C, emergierend): qodam P.3; qodar+qodcthy P.2; qody P.5; qofcho+qokcheor P.6; qokchy P.7; qokol+qor P.4.; f17v: 7 qo-Formen im Spr.-A-Text (Quire C, emergierend): qoain+qopchaiin P.17; qokcheo+qokoiir P.11; qokeee P.22; qokeey P.8; qoaiin P.19.; f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor) — höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8229,7 +8229,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R34
 - **Name / Fokus:** sheol (Vollform) in Sprache-A-Texten am Paragraphenende ab Quire C
 - **Formale Syntax und Bedingung:** sheol am Paragraphenende auch in Spr. A ab Quire C; shol (apokor.) bleibt dominant; R17 gilt uneingeschränkt nur für Quires I–II
-- **Empirische Evidenz:** f17v P.13: ykeor·chol·chol·cthol·chkor·sheol-{plant} — Spr. A sheol am Paragraphenende; 0 Belege in Quires A+B Spr. A
+- **Empirische Evidenz:** f17v: P.13 belegt sheol in Vollform am Paragraphenende (Spr. A): ykeor.chol.chol.cthol.chkor.sheol-{plant}; 3/3 Transkriptoren-Konsens (H+C+F).; 0 Belege in Quires A+B Spr. A
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8238,7 +8238,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R35
 - **Name / Fokus:** Dopplung chol·chol = Vollheilungs-Emphase vor Todesformel
 - **Formale Syntax und Bedingung:** chol·chol = כֹּל·כֹּל (alles-alles) vor nachfolgender Todesformel; Erweitert R19-Intensivierungsschema auf Nominalstämme
-- **Empirische Evidenz:** f17v P.13: chol·chol·cthol·chkor·sheol; f29v P.2 + f29v P.3 — Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)
+- **Empirische Evidenz:** f17v: P.13 zeigt chol·chol·cthol·chkor·sheol — Dopplung chol·chol vor nachfolgender Todesformel sheol; 3/3 Transkriptoren-Konsens (H+C+F).; f29v P.2 + f29v P.3 — Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8247,7 +8247,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R36
 - **Name / Fokus:** Dopplung dar·dar = Bilateral-/Intensiv-Dopplung **(register-übergreifend)**
 - **Formale Syntax und Bedingung:** dar = דַּר (leuchtend/Licht-davon); Typ A: direkt (dar.dar); Typ B: mit Zwischentext (dar…dar); Gilt für ophthalmologischen und kosmologischen Kontext
-- **Empirische Evidenz:** f18r P.6: dar.dar; f26v P.6: dar…dar (Typ B); f69r R.17: dair.dar= (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar (Typ A, direktional); register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom
+- **Empirische Evidenz:** f18r: P.6: dar.dar — direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A.; f18r P.6: dar.dar; f26v P.6: dar…dar (Typ B); f69r R.17: dair.dar= (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar (Typ A, direktional); register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -8256,7 +8256,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R37
 - **Name / Fokus:** R19-Intensivierungsschema für qo--Präfix-Wortgruppen ab Quire C
 - **Formale Syntax und Bedingung:** qoky·qoky, qokchy·qokchy, … → Dopplung verstärkt kausale Verbindung oder diagnostischen Befund; Gilt ab Quire C
-- **Empirische Evidenz:** f18v P.2: qokchy·qokchy (qo-Dopplung); f18v P.3: qoky·qoky (verschiedene Lemmata); f26v P.5: qotedy·qotedy (neues Lemma)
+- **Empirische Evidenz:** f18v: P.2: qokchy.qokchy — direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky — zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus.; f18v P.2: qokchy·qokchy (qo-Dopplung); f18v P.3: qoky·qoky (verschiedene Lemmata); f26v P.5: qotedy·qotedy (neues Lemma)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8265,7 +8265,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R38
 - **Name / Fokus:** {plant}-Marker am Paragraphenanfang — neue Strukturvariante in Quire C
 - **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am Paragraphenanfang; Quire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
-- **Empirische Evidenz:** f2r: {plant} steht nicht am Paragraphenanfang (konform mit Quire A); Ausnahme P.7, das mit chol.dan={plant} endet — Kolophon-Abschluss (=) geht dem terminalen {plant} unmittelbar voraus.; f8r: {plant} nicht am Paragraphenanfang (konform).; f11v: {plant}-Marker in P.1–P.5 stets mid-paragraph (nach Zeilenende-Marker `-`), nie am Paragraphenanfang — konform mit Quire-B-Muster (0 Anfangspositionen). P.6: terminales {plant} unmittelbar nach Kolophon-`=` (schold={plant}) — Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}). Bilaterales Layout: {plant}-Marker markiert Übergangspunkt linke → rechte Textspalte an der CAULIS-Linie.; f13r: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); alle drei {plant}-Marker erscheinen medial oder am Zeilenende (P.7, P.8, P.9).; f13v: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); P.10 zeigt Kolophon-terminalen {plant}-Marker: dal={plant} (Strukturparallele zu f2r P.7: chol.dan={plant}).; f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
+- **Empirische Evidenz:** f2r: {plant} steht nicht am Paragraphenanfang (konform mit Quire A); Ausnahme P.7, das mit chol.dan={plant} endet — Kolophon-Abschluss (=) geht dem terminalen {plant} unmittelbar voraus.; f8r: {plant} nicht am Paragraphenanfang (konform).; f11v: {plant}-Marker in P.1–P.5 stets mid-paragraph (nach Zeilenende-Marker `-`), nie am Paragraphenanfang — konform mit Quire-B-Muster (0 Anfangspositionen). P.6: terminales {plant} unmittelbar nach Kolophon-`=` (schold={plant}) — Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}). Bilaterales Layout: {plant}-Marker markiert Übergangspunkt linke → rechte Textspalte an der CAULIS-Linie.; f13r: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); alle drei {plant}-Marker erscheinen medial oder am Zeilenende (P.7, P.8, P.9).; f13v: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); P.10 zeigt Kolophon-terminalen {plant}-Marker: dal={plant} (Strukturparallele zu f2r P.7: chol.dan={plant}).; f16r: Kein {plant}-Marker am Absatzbeginn; P1.1 beginnt mit pocheody, P2.5 beginnt mit tchor — beide Absätze starten textual; konform mit Quire-B-Regel (keine Anfangsposition für {plant}).; f16v: Kein {plant}-Marker am Absatzbeginn; alle Marker in Zeilen-Endposition (nach `-`) oder nach Kolophon-Marker (P.6: dairin={plant}); konform mit Quire-B-Regel.; f18v: P.10: {plant}yka/yko.dshy/dysh.dair.ykol.dom= — {plant}-Marker in Paragraphen-Anfangsposition; 4/4 Transkriptoren-Konsens (H/F: yka; C/U: yko — Lesevariante im Folgetoken); Erstbeleg der Quire-C-Anfangspositionierung.; f19v: P.12 endet mit ytaiin={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}; f11v P.6: schold={plant}; f13v P.10: dal={plant}).; f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8274,7 +8274,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R39
 - **Name / Fokus:** dom= als Schlusskolophon-Finale in Sprache A
 - **Formale Syntax und Bedingung:** dom= = דּוֹם (Stille/Ende) → positiv-neutrale Prognose; Spr. A-Erstbeleg f18v P.10; in Spr. B bereits belegt (f57r); dom = neutral/positiv (Stille) vs. shol = negativ (Tod)
-- **Empirische Evidenz:** f18v P.10: dom= — Spr. A; Parallelbeleg Spr. B: f57r Kolophon-Kontext
+- **Empirische Evidenz:** f18v: P.10 endet mit dom= — Stille/Ende-Schlusskolophon; 4/4 Transkriptoren-Konsens (H/C/F/U); Sprache-A-Erstbeleg des dom=-Kolophon-Schemas.; f18v P.10: dom= — Spr. A; Parallelbeleg Spr. B: f57r Kolophon-Kontext
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -8454,7 +8454,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R60
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:**; **A** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit); **B** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe); **C** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS); **D** (Interweaved: jede Textzeile neben anderem Pflanzenteil); _Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_; **Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig); **Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal; **Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege); **Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** f1v: RADIX-Zone textfrei, Layout durch zentralen Hauptstamm vertikal geteilt; Korollar 1 (Rotmarker) nicht auslösbar (kein Dunkelrot vorhanden).; f2r: RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3).; f2v: Layouttyp C (vertikale Zonentrennung: FLOS oben P.1–P.4, CAULIS/RADIX unten P.5–P.8); FOLIUM textfrei (Korollar 3); Korollar 1 (Rotmarker) nicht auslösbar (kein Rot vorhanden).; f3r: RADIX-Zone textfrei; Korollar 1 aktiv (FOLIUM-Abgrenzung wegen Dichte ausstehend).; f3v: RADIX-Zone textfrei (rötlich-orange, segmentierte Kegelwurzel).; f4r: RADIX textfrei (kein Terracotta, Kor. 4 nicht einschlägig); FOLIUM textfrei (Kor. 3); FLOS-Zone mit Textsignal P.1–P.5 (Kor. 1). Layout-Typ B/C.; f4v: Nicht anwendbar (vor R60-Formalisierung analysiert).; f5r: Keine roten/orangen Strukturen → Farbsystem Ebene 1/2 inaktiv; FOLIA dunkelgrün übermalt → textfrei (Kor. 3).; f5v: RADIX (dunkel terracotta) textfrei (Ebene 1).; f6r: RADIX textfrei; R38 (Quire-C-Phänomen) hier nicht einschlägig — alle Marker mid/endposition.; f7r: RADIX orangebraun, textfrei (Ebene 1).; f7v: RADIX orange-tan, textfrei (Ebene 1); FOLIUM textfrei (Korollar 3).; f8r: RADIX goldbraun konturiert, textfrei (Ebene 1); kein Dunkelrot → Farbcode-Korollar nicht einschlägig.; f8v: RADIX orange/braun, textfrei — Kor. 3 (Beleg 15); Text in Segmenten zwischen Blattniveaus (Typ D).; f9r: RADIX beige-braun, textfrei; FOLIA textfrei (Korollar 3 konform); FLOS-Zone überlagert Textblock-Ende.; f11r: RADIX (drei orange-braune, stachelbewehrte Rübenwurzeln) vollständig textfrei; Layout Typ A (gesamter Text im Apex über der Pflanzenzone, kein Text auf Stängel-, Blatt- oder Blütenebene); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege); keine {plant}-Marker = TOTUS-Präparat-Indiz (R60 Negativmarker). Ebene 1 (orange-braun).; f11v: RADIX (faserig-strahlend, warm orangebraun, RGB ≈ 179/152/125) vollständig textfrei; Layout Typ B (Textblock in Seitenmitte flankierend, RADIX im textfreien unteren Seitenquart); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege). Ebene 1 (orangebraun).; f13r: RADIX orange-rot textfrei (Ebene 1); FOLIA textfrei (Korollar 3); Layout Typ C (vertikale Zonentrennung: obere Textzone FLOS / FOLIA-Marker-Zone / textfreie RADIX).; f13v: RADIX hellbraun/beige, textfrei (kein Terracotta-Rotmarker; Ebene 1 nicht auslösbar); FOLIA (Quirlsegmente) textfrei (Korollar 3); Layout Typ C mit Doppelblock-Struktur (FLOS-Zone oben / CAULIS-RADIX-Zone unten).; f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
+- **Empirische Evidenz:** f1v: RADIX-Zone textfrei, Layout durch zentralen Hauptstamm vertikal geteilt; Korollar 1 (Rotmarker) nicht auslösbar (kein Dunkelrot vorhanden).; f2r: RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3).; f2v: Layouttyp C (vertikale Zonentrennung: FLOS oben P.1–P.4, CAULIS/RADIX unten P.5–P.8); FOLIUM textfrei (Korollar 3); Korollar 1 (Rotmarker) nicht auslösbar (kein Rot vorhanden).; f3r: RADIX-Zone textfrei; Korollar 1 aktiv (FOLIUM-Abgrenzung wegen Dichte ausstehend).; f3v: RADIX-Zone textfrei (rötlich-orange, segmentierte Kegelwurzel).; f4r: RADIX textfrei (kein Terracotta, Kor. 4 nicht einschlägig); FOLIUM textfrei (Kor. 3); FLOS-Zone mit Textsignal P.1–P.5 (Kor. 1). Layout-Typ B/C.; f4v: Nicht anwendbar (vor R60-Formalisierung analysiert).; f5r: Keine roten/orangen Strukturen → Farbsystem Ebene 1/2 inaktiv; FOLIA dunkelgrün übermalt → textfrei (Kor. 3).; f5v: RADIX (dunkel terracotta) textfrei (Ebene 1).; f6r: RADIX textfrei; R38 (Quire-C-Phänomen) hier nicht einschlägig — alle Marker mid/endposition.; f7r: RADIX orangebraun, textfrei (Ebene 1).; f7v: RADIX orange-tan, textfrei (Ebene 1); FOLIUM textfrei (Korollar 3).; f8r: RADIX goldbraun konturiert, textfrei (Ebene 1); kein Dunkelrot → Farbcode-Korollar nicht einschlägig.; f8v: RADIX orange/braun, textfrei — Kor. 3 (Beleg 15); Text in Segmenten zwischen Blattniveaus (Typ D).; f9r: RADIX beige-braun, textfrei; FOLIA textfrei (Korollar 3 konform); FLOS-Zone überlagert Textblock-Ende.; f11r: RADIX (drei orange-braune, stachelbewehrte Rübenwurzeln) vollständig textfrei; Layout Typ A (gesamter Text im Apex über der Pflanzenzone, kein Text auf Stängel-, Blatt- oder Blütenebene); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege); keine {plant}-Marker = TOTUS-Präparat-Indiz (R60 Negativmarker). Ebene 1 (orange-braun).; f11v: RADIX (faserig-strahlend, warm orangebraun, RGB ≈ 179/152/125) vollständig textfrei; Layout Typ B (Textblock in Seitenmitte flankierend, RADIX im textfreien unteren Seitenquart); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege). Ebene 1 (orangebraun).; f13r: RADIX orange-rot textfrei (Ebene 1); FOLIA textfrei (Korollar 3); Layout Typ C (vertikale Zonentrennung: obere Textzone FLOS / FOLIA-Marker-Zone / textfreie RADIX).; f13v: RADIX hellbraun/beige, textfrei (kein Terracotta-Rotmarker; Ebene 1 nicht auslösbar); FOLIA (Quirlsegmente) textfrei (Korollar 3); Layout Typ C mit Doppelblock-Struktur (FLOS-Zone oben / CAULIS-RADIX-Zone unten).; f14r: RADIX (orange-beige, ringförmig-segmentierte Tuberkeln) vollständig textfrei (Ebene 2); FOLIA textfrei (Korollar 3); Layout Typ C (FLOS-Zone P.1–P.7 / FOLIUM-Zone P.8–P.13).; f14v: RADIX (dunkelrot/terrakottafarben, breites Rhizom mit mehreren kurzen fingerartigen Ausläufern) vollständig textfrei (Ebene 1); CAULIS/FOLIA textfrei (Korollar 3); Layout Typ A (gesamter Textblock im Apex-Bereich; Pflanzenillustration nimmt untere drei Viertel der Seite ein).; f15r: RADIX (dunkelrot, homogene Farbfläche) vollständig textfrei (Ebene 2); Layout Typ B (bilateral: zwei Textspalten beidseitig des Hauptstamms auf Blütenhöhe); goldenes Sonnensymbol über dem Apex (Muster VI Kandidat); FOLIA und CAULIS-Zone ohne Textbedeckung (Korollar 3).; f15v: RADIX (orange-rotbraun, fächerförmig) vollständig textfrei (Ebene 1); FOLIA (vier breit-ovale Blätter im Quirl) vollständig textfrei (Korollar 3); einspaltiger Textblock links/oben, Pflanzenillustration rechts/unten.; f16r: RADIX (beige-braun, klobig, mehrlappig) vollständig textfrei; FOLIA (tiefgrüne Handblätter in Quirlgruppen) vollständig textfrei (Korollar 3); Layout Typ C: obere Zone P1.1–P1.2 = FLOS-Ebene (Blütenunterbrechung), untere Zone P2.5–P2.13 = FOLIUM/CAULIS-Ebene.; f16v: RADIX (beige-braun, kompakt-oval) vollständig textfrei; kein Text in der unteren Pflanzenhälfte; FOLIA nicht illustriert — Korollar 3 nicht einschlägig; Layout: Textblock linksbündig dem Pflanzenumriss folgend, untere Seitenhälfte textfrei.; f17r: RADIX (rötlichbraun, mit zwei diamantförmig-roten augenartigen Einschlüssen) vollständig textfrei (Ebene 1); Layout Typ D (Text interweaved mit Blattsegmenten entlang des Stängels).; f17v: RADIX (hell-ockerbraun, tuberös-knollig) vollständig textfrei; Layout Typ C (unilateral-links: Text P.1–P.23 in linker Seitenhälfte, Pflanzenillustration rechts, RADIX im textfreien rechten Unterseitenquart).; f18r: RADIX (goldbraun, faserig-strahlend) vollständig textfrei (Ebene 1); FOLIA (elliptisch-lanzettlich, grün) vollständig textfrei (Korollar 3); Layout Typ C (Text auf Blüten-/Kronenhöhe, untere Pflanzenzone textfrei).; f18v: RADIX (rötlichbraun, knotig-tuberös) vollständig textfrei (Ebene 1); zoomorphe Drachenfigur (rötlichbraun) in der textfreien unteren Seitenzone benachbart der RADIX; FOLIA (tief gelappt, blaugrün) vollständig textfrei (Korollar 3); Layout Typ A (Textblock P.1–P.10 rechtsseitig-oben auf Blütenhöhe; Stängel-, Blatt- und Wurzelzone textfrei).; f19r: RADIX (beige-braun, büschelig-faserförmig) vollständig textfrei; FOLIA vollständig textfrei (Korollar 3); Layout Typ A (gesamter Textblock ausschließlich auf Blüten-Höhe — kein Text auf Stängel-, Blatt- oder Wurzelniveau).; f19v: RADIX (dunkelrotbraun/Terracotta, stumpf-zylindrisch) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3); Textblock unilateral-links; untere Seitenhälfte textfrei.; f20r: Layout Typ A (gesamter Textblock im oberen Seitenbereich; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene); RADIX (rötlich-braun, kompakt-knollig) vollständig textfrei (Ebene 1).; f20v: Layout Typ A mit Interleaving im oberen Stängelbereich (P.7–P.10); RADIX (ockerbraun-beige, faserig) im unteren Seitenbereich vollständig textfrei; FOLIA-Zone (Grundblätter) ohne Textbelegung (Korollar 3).; f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -9197,7 +9197,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f7r
 
 - **Folio:** f7r
-- **Pflanze / Inhalt:** Seerose (Nymphaea)
+- **Pflanze / Inhalt:** Seerose
 - **Signale und Befunde:** chotchy Erstbeleg P.7 (3/3 Transkriptoren, Rückwärtstest Typ II bestätigt: Scheol-Block-Abschluss); qotchy attestiert P.3 (3/3 Transkriptoren) — Folio-Erstbeleg liegt auf f4r, nicht f7r; P.7 Vollständigkeits-Cluster cthol·chol·otchol (kol-Sippe) neben Scheol-Cluster shody·shol·chotchy; dain in P.7 als Ableitung von דין (Richter) kein Scheol-/Vollständigkeitsterminus; dshoy P.7 Hapax legomenon ohne Lexikoneintrag (R43 nicht erfüllt, ausschließlich auf diesem Folio belegt); sheey 2× im FLOS-Block (P.1, P.3, je 3/3 Konsens); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10 (je 3/3 Konsens, {plant}-Marker nach dem Kolophon); R60 Beleg 12 dokumentiert (orange-rote Sternblumen-Rhizomwurzel ohne Text, ★★★★★).
 - **Konfidenz-Bewertung:** 4
 
@@ -9211,7 +9211,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f8r
 
 - **Folio:** f8r
-- **Pflanze / Inhalt:** Aronstab (Arum)
+- **Pflanze / Inhalt:** Aronstab
 - **Signale und Befunde:** chor 6×, shol 5×; shol·kaiin×4 + kaiim=
 - **Konfidenz-Bewertung:** 4
 
@@ -9232,7 +9232,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f9v
 
 - **Folio:** f9v
-- **Pflanze / Inhalt:** Viola tricolor (Wildes Stiefmütterchen)
+- **Pflanze / Inhalt:** Wildes Stiefmütterchen
 - **Signale und Befunde:** chkaiin·ckhy·chor= Schlusskolophon (P.12, 4/4 Transkriptoren); chkaiin Zweitbeleg P.2 (4/4); daiin 7× (H-Layer-Zählung; an P.6 liest die Mehrheit C/H/U "dain" statt "daiin", an P.7 Pos.5 liest die Mehrheit F/H/U "otal" statt C "daiin")
 - **Konfidenz-Bewertung:** 5
 
@@ -9255,125 +9255,125 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Folio:** f11r
 - **Pflanze / Inhalt:** Lungenkraut-Typ II
 - **Signale und Befunde:** tshol (P.1, Erstbeleg, 3/3); socthody (P.2, Erstbeleg, Hapax 3/3); ykchor·dair (P.6, Erstbeleg ykchor, R43 3/3); odl·chaiin (P.6, Erstbeleg odl, 3/3 VOLL); Doppelkolophon daiin= (P.4, 3/3) + dy= (P.7, 3/3)
-- **Konfidenz-Bewertung:** ★★★★
+- **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f11v
 
 - **Folio:** f11v
 - **Pflanze / Inhalt:** Borago-Typ (Pupillenheilung, positiver Prognosekatalog)
 - **Signale und Befunde:** ycheor·ksho·schold= (P.6, Schlusskolophon; Erstbeleg ksho, 4/4); cphar (P.1, 4/4, 2. Beleg); ykchy (P.2, 4/4); dam (P.2, 4/4); 6× {plant}-Marker (P.1–P.6)
-- **Konfidenz-Bewertung:** ★★★★
+- **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f13r
 
 - **Folio:** f13r
-- **Pflanze / Inhalt:** Großer Alant (Inula helenium)
+- **Pflanze / Inhalt:** Großer Alant
 - **Signale und Befunde:** torshor P.1 (Corpus-Erstbeleg, 3/3 Transkriptoren); pchy-Komposita 4× (opchy, qopchy×2, dpchy) — Atemweg-Dichte; shol×2 P.1; {plant}×3 (P.7–P.9); Doppelkolophon: otchor= P.4, okorory= P.10
-- **Konfidenz-Bewertung:** ★★★
+- **Konfidenz-Bewertung:** 3
 
 ### Sprache-A-Folio: f13v
 
 - **Folio:** f13v
 - **Pflanze / Inhalt:** Schachtelhalm-Typ (Equisetum)
 - **Signale und Befunde:** {plant}×11 — Quire-B-Rekord (Korrektur von 9×; H/C/F einig); Doppelblock-Layout (P.1–P.5 Apex-Zone / P.6–P.10 CAULIS-Zone); qoky·daiin= Minikolophon P.5; dal={plant} P.10 (Kolophon-terminaler {plant}-Marker)
-- **Konfidenz-Bewertung:** ★★★
+- **Konfidenz-Bewertung:** 3
 
 ### Sprache-A-Folio: f14r
 
 - **Folio:** f14r
-- **Pflanze / Inhalt:** Schlafmohn (Papaver somniferum)
-- **Signale und Befunde:** dain + chor dominant; chckhy= (3. Korpus-Beleg); Doppelkolophon P.7 + P.13; ykaiin (5. y+k-Verb); Layout Typ C (P.1–P.7 Blüte/Kapsel FLOS / P.8–P.9 Blätter bilateral FOLIUM); rote Wurzel ohne Text (R60 Ebene 2, Erstbeleg)
+- **Pflanze / Inhalt:** Schlafmohn
+- **Signale und Befunde:** dain + chor dominant; Doppelkolophon P.7 (chckhy=) + P.13 (ykeody=); ykaiin (y+k-Paradigma); Layout Typ C (P.1–P.7 FLOS/Kapsel / P.8–P.13 FOLIUM bilateral); RADIX textfrei (orange-beige, geringelte Segmentstruktur)
 - **Konfidenz-Bewertung:** 3
 
 ### Sprache-A-Folio: f14v
 
 - **Folio:** f14v
 - **Pflanze / Inhalt:** Farn-Typ (Dryopteris-Gruppe)
-- **Signale und Befunde:** dam (Blut-Triade P.8, Erstbeleg Quire B); dchckhy= (Intensiv-Siegel); Dreisegment-Kolophon; dy×3 (R25)
+- **Signale und Befunde:** dam (Blut-Triade P.8: dol·dair·dam); dchckhy= (Intensiv-Diagnosekolophon P.9); Dreisegment-Abschluss P.8–P.9; dy×3 P.6 + dy×2 P.7; RADIX textfrei (dunkelrot, breites Rhizom mit fingerartigen Ausläufern)
 - **Konfidenz-Bewertung:** 3
 
 ### Sprache-A-Folio: f15r
 
 - **Folio:** f15r
-- **Pflanze / Inhalt:** Silberdistel (Carlina acaulis)
-- **Signale und Befunde:** qotchor ★★★★★ (Pupillen-Zeichen, Kolophon); ykshol P.12 (erster negativer y+k+Terminus); sheey·cthy·dain (Gabe+Heilung+Auge); chaiin+Abwägungskolophon; Layout Typ B (bilateral: linke Spalte = linke Blütenknospe / rechte Spalte = rechte Blütenknospe); Doppel-{plant}-Marker alle Paragraphen; Sonnen-/Medaillonsymbol über Apex (R60 Muster VI Kand.); rote Wurzel ohne Text (R60 Ebene 2)
+- **Pflanze / Inhalt:** Silberdistel
+- **Signale und Befunde:** qotchor P.14 als Kolophon-Finale (4/4 Transkriptoren); ykshol P.12 (y+k-Terminus mit negativem Vorzeichen, 4/4 Transkriptoren); sheey·cthy·dain als thematische Leitsequenz (multiple Paragraphen); chaiin P.14 (in Kolophon-Umgebung); Layout Typ B bilateral: linke Textspalte ≙ linke Blütenknospe, rechte Textspalte ≙ rechte Blütenknospe; Doppel-{plant}-Marker in P.1–P.12 und P.11a (je 2 pro Paragraph); Einfach-{plant}-Marker in P.13 (1) und P.14 (1, nach Kolophon-=); goldfarbenes Sonnensymbol über dem Apex; RADIX (rotbraun) ohne Textbedeckung
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f15v
 
 - **Folio:** f15v
 - **Pflanze / Inhalt:** Einbeere (Paris quadrifolia)
-- **Signale und Befunde:** soloiin P.11 (Arznei für Auge) ★★★★★; sor P.10 (Heilungsarznei); opchor P.1 (Atemweg-Pupillen-Befund); cthor·chor= (vollständige Heilung, Kolophon)
+- **Signale und Befunde:** soloiin P.11 (4/4 Transkriptoren); sor P.10 — Arzt des Lichts (4/4 Transkriptoren); opchor P.1 (H-Transkriptor, 1/4 — Minderheitslesart; C/F/U lesen opchor!dy mit unsicherem Wortrand); Schlusskolophon daiin·cthor·chol·chor= P.12 (4/4 Transkriptoren, kein {plant}-Marker); {plant}-Marker P.1–P.11 je einfach; P.12 ohne {plant}-Marker als Kolophon-Finale
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f16r
 
 - **Folio:** f16r
-- **Pflanze / Inhalt:** Cannabis sativa (Hanf)
-- **Signale und Befunde:** tchor P2.5 (fem. Pupillen-Verb, 1. Beleg); saiin·ytaiin= (Intra-Paragraph-Kolophon); qokchor·dl·dy·shey= (Schlusskolophon); Layout Typ C (P.1.1–2 Blüten FLOS / P.1.3–P.2 Blätter FOLIUM); opchy+saiin+chor FLOS-Position (Atemweg+Augenarzt+Pupille); beige Wurzel ohne Text (R60 Ebene 1); Stolfi: "interrupted by the plant's flower" ★★★★★
+- **Pflanze / Inhalt:** Hanf
+- **Signale und Befunde:** tchor (P2.5, H/C/F 3/3) in Zeilenerstposition; saiin·ytaiin= (P2.9, H/C/F 3/3): Intra-Paragraph-Kolophon mit Abschlusszeichen (=); qokchor·dl·dy·shey= (P2.13, H/F 2/3): Schlusskolophon des zweiten Absatzes mit Abschlusszeichen (=); opchy (P1.1 H/F 2/3 + P2.5 H/C/F 3/3): Atemweg-Term auf FLOS-Textzone; daiin (P1.1) und chor (P2.9) im selben Blüten-Textbereich
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f16v
 
 - **Folio:** f16v
 - **Pflanze / Inhalt:** Alpen-Mannstreu (Eryngium alpinum)
-- **Signale und Befunde:** chkar·chkar (Doppel-Untersuchungsformel, einmalig); okaiin×2; otor P.12 (Zeichen des Lichts); sokar·oaorar= (Quire-B-Abschlusskolophon)
+- **Signale und Befunde:** chkar·chkar (P.6, H/C/F 3/3): direkte Dopplung des Untersuchungsterminus chkar; einzige attestierte Nebeneinanderstellung im Quire-B-Corpus; okaiin×2 (P.9, H/C/F 3/3): zwei konsekutive okaiin-Token; otor (P.12, H/C/F 3/3): Zeichen-des-Lichts-Term in Schlussposition unmittelbar vor dem Abschlusskolophon; sokar·oaorar= (P.13, sokar H/C/F 3/3, oaorar H/F 2/3): Quire-B-Abschlusskolophon mit terminalem Abschlusszeichen (=); letztes Folio von Quire B; Quire-Nummerierung (lateinisch "2nd" abgekürzt) am unteren rechten Seitenrand sichtbar
 - **Konfidenz-Bewertung:** 5
 
 ### Sprache-A-Folio: f17r
 
 - **Folio:** f17r
-- **Pflanze / Inhalt:** Skabiosen-Flockenblume (Centaurea scabiosa)
-- **Signale und Befunde:** 3 =-Kolophone P.3+P.6+P.12 (Corpus-Rekord für ein Folio); chor 3×; 7 qo-Formen in Spr. A (R33); Marginalinschrift (nicht Voynichesisch, vermutl. Latein)
+- **Pflanze / Inhalt:** Skabiosen-Flockenblume
+- **Signale und Befunde:** 3 =-Kolophone P.3+P.6+P.12 (Corpus-Rekord für ein Folio); chor 2× (P.3+P.5); opchordy P.7; 9 qo-Formen in Spr. A (R33); supramarginale Inschrift (fremde Hand, vermutl. Latein); augenförmige rote Einschlüsse in der RADIX (Stolfi: »two eye-like gaps in the roots«)
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f17v
 
 - **Folio:** f17v
-- **Pflanze / Inhalt:** Schwarze Zaunrübe (Tamus communis)
-- **Signale und Befunde:** 23 Paragraphen (Kräuter-Rekord); sar P.17 ohne {plant} (wie f57r/f103r); sheol Vollform Spr. A P.13 (R34); char im Schlusskolophon; or·okaiin·or Palindrom P.6
+- **Pflanze / Inhalt:** Schwarze Zaunrübe
+- **Signale und Befunde:** 23 Paragraphen (Kräuter-Rekord); 19 {plant}-Marker (P.1–P.9, P.11–P.16, P.18–P.19, P.21–P.22); sar P.17 ohne {plant} (wie f57r/f103r); sheol Vollform Spr. A P.13 (R34); chol·chol vor sheol P.13 (R35); or·okaiin·or Palindrom P.6 (R15 Typ B, 3/3 Transkriptoren); char im Schlusskolophon P.23 (2/3 Transkriptoren H+F)
 - **Konfidenz-Bewertung:** 3
 
 ### Sprache-A-Folio: f18r
 
 - **Folio:** f18r
-- **Pflanze / Inhalt:** Berg-Flockenblume (Centaurea montana)
+- **Pflanze / Inhalt:** Berg-Flockenblume
 - **Signale und Befunde:** 13 P. + Siman T.14; 2 =-Kolophone P.4+P.13; chor/qokchor 5× (Leitterm); dar·dar R36-Erstbeleg P.6; doldaiin Corpus-Erstbeleg P.7; doppelter {plant}-Marker P.8; Schlusskolophon or·shaiin·cthor·okal·dar= (stark positiv ★★★★★)
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f18v
 
 - **Folio:** f18v
-- **Pflanze / Inhalt:** Drachenwurz (Dracunculus vulgaris)
+- **Pflanze / Inhalt:** Drachenwurz
 - **Signale und Befunde:** 10 P.; qokchy/chy 5× (Leitterm); Zoomorphe Drachen-Figur (Corpus-Erstbeleg bot. Abschnitt); {plant} am Kolophon-Anfang R38; qokchy·qokchy R37-Erstbeleg P.2; ykam/ytor (Auferstehungsverben) P.8; dom= Schlusskolophon-Finale Spr. A (R39)
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f19r
 
 - **Folio:** f19r
-- **Pflanze / Inhalt:** Kornblume (Centaurea cyanus)
-- **Signale und Befunde:** 13 P. + Schlusskolophon P.13; pchor-Eröffnung (Pupillen-Direktional, Primärindikation); chor/ykchor 6×; ckhy-Kompositionen 8× (stärkste Blässe-Dichte in Quire C); ~9 qo-Formen (~11 %); daiin.cthor.chol.ykchor.chordy (P.10, f15v-Parallele); Layout Typ A (Gesamttext auf Blüten-Höhe — 0 Texte bei Blättern/Wurzel); saiin+chor = Blüten-Pharmakologie Kornblume (Augenwasser, Konjunktivitis ★★★★★)
+- **Pflanze / Inhalt:** Kornblume (Augenwasser-Pharmakologie)
+- **Signale und Befunde:** 13 P. + Schlusskolophon P.13; pchor-Eröffnung (Pupillen-Direktional, Primärindikation); chor/ykchor 6×; ckhy-Kompositionen 8× (stärkste ckhy-Dichte in Quire C); ~9 qo-Formen (~11 %); daiin.cthor.chol.ykchor.chordy (P.10, Strukturparallele f15v P.12); Layout Typ A (Gesamttext auf Blütenhöhe — kein Text bei Blättern oder Wurzel)
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f19v
 
 - **Folio:** f19v
-- **Pflanze / Inhalt:** Teufelsabbiss (Succisa pratensis)
-- **Signale und Befunde:** 12 P. + T.13 Siman; 3 =-Kolophone (P.6a Mini + P.12 Haupt + T.13); daiin·daiin R19-Dopplung P.4 (Corpus-Erstbeleg); yees.ykchol.oty.ytor.ytar.ytchor.ytaiin= (P.12, 7-Verb-Litanei — R49, Corpus-Rekord); ytor 3. Folio-Beleg → ★★★★★; darom (Süden, erster Richtungsterm bot. Corpus)
+- **Pflanze / Inhalt:** Teufelsabbiss (Wundbehandlung / Antiinflammatorisch)
+- **Signale und Befunde:** 12 P. + T.13 Siman; 3 =-Kolophone (P.6a Mini + P.12 Haupt + T.13); daiin·daiin R19-Dopplung P.4 (4/4 Transkriptoren-Konsens); yees.ykchol.oty.ytor.ytar.ytchor.ytaiin= (P.12, 7-Verb-Litanei, R49); darom (Süden, P.2) — erster Richtungsterm im botanischen Corpus (4/4 Transkriptoren-Konsens); Layout unilateral-links (Textblock auf Blüten-/Blatthöhe, RADIX textfrei)
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f20r
 
 - **Folio:** f20r
-- **Pflanze / Inhalt:** Süßes Tragant (Astragalus glycyphyllos)
-- **Signale und Befunde:** chor 6× (Pupillen-Leitterm); qotchol P.1 (Universal-Zeichen); dol·shol P.7 (Schmerz-Scheol, Erstbeleg therapeutisches Fenster); cheol Corpus-Erstbeleg botanisch → ★★★ (R43 erfüllt); doppeltes chor-Schlussparadigma R15 P.13: chor·chor·cheey·tchey= (Pupille—Pupille—Leben—sie belebt); Layout Typ A (Apex-Text: Gesamttext auf Blüten-/Fruchtstand-Höhe — kein Text bei Stängel/Wurzel)
+- **Pflanze / Inhalt:** Süßes Tragant
+- **Signale und Befunde:** qotchol P.1 (3/3 Konsens); chor P.10 und P.13 (×2; P.13: chor·chor·cheey·tchey= Schlusskolophon, =-Abschluss, 3/3 Konsens); dol·shol P.7 (3/3 Konsens); kein {plant}-Marker
 - **Konfidenz-Bewertung:** 3
 
 ### Sprache-A-Folio: f20v
 
 - **Folio:** f20v
-- **Pflanze / Inhalt:** Skabiosen-Flockenblume (Centaurea scabiosa)
-- **Signale und Befunde:** kompakteste Prognoseformel Corpus P.4 (5 Kernwörter im Kolophon); botanische Reihung mit f19v (Scabiosa-Gruppe, bewusste thematische Sequenzierung); Faserwurzelsystem + blaue Köpfchenblüten mit weißem Hüllkelch; balneologisch (Augenbad, Hildegard von Bingen); Quire C bC4 innerstes Bifolio vollständig
+- **Pflanze / Inhalt:** Skabiosen-Flockenblume
+- **Signale und Befunde:** cheol P.2 (4/4 Konsens); shol P.3, P.4, P.5 (je 4/4 Konsens); Kolophon P.4: sho·or·aiin·shol·daiin= (5 Tokens, =-Abschluss, 4/4 Konsens); {plant}-Marker P.7 (×2), P.8, P.9, P.10; choraly P.8 (foliointern, alle 4 Transkriptoren einig)
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f21r
@@ -9667,7 +9667,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.4.5 · Juni 2026
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.4.6 · Juni 2026
 Lexikon: 357 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

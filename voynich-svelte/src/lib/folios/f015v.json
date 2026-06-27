@@ -2,16 +2,32 @@
   "folio": "f15v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
     "contentLabel": "Einbeere (Paris quadrifolia)",
-    "botanicalId": null,
+    "botanicalId": "Paris quadrifolia",
     "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "soloiin P.11 (Arznei für Auge) ★★★★★; sor P.10 (Heilungsarznei); opchor P.1 (Atemweg-Pupillen-Befund); cthor·chor= (vollständige Heilung, Kolophon)",
+    "petersenRef": "Paris quadrifolia (Plant 27)",
+    "pharmacology": "Ophthalmologisches Kräuterpräparat; Leitindikation Augenleiden (soloiin P.11, 4/4 Transkriptoren); sor P.10 als Arztbezeichnung (Arzt des Lichts); Schlusskolophon daiin·cthor·chol·chor= als vollständige Heilungsformel (positiver Bifolio-Abschluss bB2).",
+    "signals": "soloiin P.11 (4/4 Transkriptoren); sor P.10 — Arzt des Lichts (4/4 Transkriptoren); opchor P.1 (H-Transkriptor, 1/4 — Minderheitslesart; C/F/U lesen opchor!dy mit unsicherem Wortrand); Schlusskolophon daiin·cthor·chol·chor= P.12 (4/4 Transkriptoren, kein {plant}-Marker); {plant}-Marker P.1–P.11 je einfach; P.12 ohne {plant}-Marker als Kolophon-Finale",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "illustrationType": "Eine einzelne Pflanze mit vierblättrigem Blattquirl am Stängelende und einer aufrechten, lanzettlichen Blütenknospe; goldockerfarben strukturierte Fruchtregion im oberen rechten Seitenbereich; Textblock oben links.",
+    "plantMorphology": {
+      "radix": "Fächerförmig ausgebreitete, dünne Faserwurzeln; orange-rotbraun gefärbt (Reeds: green, tan); textfrei.",
+      "caulis": "Einzelner schlanker, aufrechter Stängel; blassweißlich; textfrei.",
+      "folia": "Vier breit-ovale, ganzrandige Blätter in einem Quirl am oberen Stängelende; satte dunkelgrüne Farbe; glatte Oberfläche; auf dem linken unteren Blatt ein ovaler dunkler Fleck (möglicherweise Beerenabdruck oder Loch); vollständig textfrei.",
+      "flosFructus": "Eine aufrechte, schmale, weißliche Blütenknospe mit gespreizten Hüllblättern am Stängelapex. Im oberen rechten Seitenbereich eine goldockerfarben-bräunliche, gegliedert-gerollte Frucht- oder Infloreszenzsstruktur mit abgerundeten Lobuli.",
+      "coloring": "Blätter kräftig dunkelgrün; Stängel blass-weiß; Blütenknospe weiß-creme; Wurzeln orange-rotbraun; Fruchtstruktur goldockerfarben (Reeds: green, tan)."
+    },
+    "layoutStructure": "12 Paragraphen (P.1–P.12); einspaltiger Textblock im oberen linken Foliobereich, seitlich des aufrechten Stängels. P.1–P.11 enden je mit einem {plant}-Marker. P.12 ist das Schlusskolophon (daiin·cthor·chol·chor=) ohne {plant}-Marker. Pflanze füllt den rechten und unteren Foliobereich; FOLIA-Quirl unterhalb des Textblocks; Fruchtregion oberhalb im rechten Seitenrand.",
+    "rules": {
+      "R14": "{plant}-Marker in P.1–P.11 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.12 als Schlusskolophon ohne {plant}-Marker (chor= als terminaler Kolophon-Marker); RADIX (orange-rotbraun, fächerförmige Faserwurzeln) textfrei (Ebene 1).",
+      "R60": "RADIX (orange-rotbraun, fächerförmig) vollständig textfrei (Ebene 1); FOLIA (vier breit-ovale Blätter im Quirl) vollständig textfrei (Korollar 3); einspaltiger Textblock links/oben, Pflanzenillustration rechts/unten."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f015v_tr.txt",
     "date": "1998-12-12",

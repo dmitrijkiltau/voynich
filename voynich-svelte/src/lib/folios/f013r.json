@@ -4,13 +4,13 @@
   "languageClass": "A",
   "writerHand": 1,
   "analysis": {
-    "contentLabel": "Großer Alant (Inula helenium)",
+    "contentLabel": "Großer Alant",
     "botanicalId": "Inula helenium",
     "alternatives": [],
     "petersenRef": null,
     "pharmacology": "Schleimlösend, Expektorans; Atemwegserkrankungen (Bronchitis, chronischer Husten); antimikrobiell durch Inulin und Alantolacton",
     "signals": "torshor P.1 (Corpus-Erstbeleg, 3/3 Transkriptoren); pchy-Komposita 4× (opchy, qopchy×2, dpchy) — Atemweg-Dichte; shol×2 P.1; {plant}×3 (P.7–P.9); Doppelkolophon: otchor= P.4, okorory= P.10",
-    "confidenceStars": "★★★"
+    "confidenceStars": 3
   },
   "iconographic": {
     "hasPlantMarker": true,

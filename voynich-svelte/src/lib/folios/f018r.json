@@ -2,16 +2,38 @@
   "folio": "f18r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Berg-Flockenblume (Centaurea montana)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
+    "contentLabel": "Berg-Flockenblume",
+    "botanicalId": "Centaurea montana",
+    "alternatives": [
+      {
+        "taxon": "Cichorium intybus"
+      }
+    ],
+    "petersenRef": "Centaurea montana (Plant 32)",
+    "pharmacology": "Ophthalmologisches Mittel (chor/qokchor-Leitterm); entzündungshemmend; Wundbehandlung",
     "signals": "13 P. + Siman T.14; 2 =-Kolophone P.4+P.13; chor/qokchor 5× (Leitterm); dar·dar R36-Erstbeleg P.6; doldaiin Corpus-Erstbeleg P.7; doppelter {plant}-Marker P.8; Schlusskolophon or·shaiin·cthor·okal·dar= (stark positiv ★★★★★)",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "{plant}-Marker in P.1–P.12 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); RADIX (goldbraun-faserig) vollständig textfrei; P.8 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe.",
+      "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
+      "R36": "P.6: dar.dar — direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A.",
+      "R60": "RADIX (goldbraun, faserig-strahlend) vollständig textfrei (Ebene 1); FOLIA (elliptisch-lanzettlich, grün) vollständig textfrei (Korollar 3); Layout Typ C (Text auf Blüten-/Kronenhöhe, untere Pflanzenzone textfrei)."
+    },
+    "illustrationType": "Ganzseitige Pflanzenillustration, rechtsseitig positioniert; Terminalblüte an der Stängelspitze mit einer rot-weißen Nebenknospe am Seitenast; Hintergrund mit blassblauem Pflanzenschatten-Ornament.",
+    "plantMorphology": {
+      "radix": "Faserig-strahlende Wurzel in goldbraun-ockerfarbener Pigmentierung, mehrfach gabelig verzweigt.",
+      "caulis": "Aufrechter, unverzweigter Stängel, grün pigmentiert; ein kurzer Seitenast mit Knospe.",
+      "folia": "Elliptisch-lanzettliche Blätter, alternierend-gegenständig entlang des Stängels angeordnet, grün, sitzend.",
+      "flosFructus": "Einzelne Terminalblüte mit langen, strahlenden, tief blauen Ligularblüten und orangerotem Scheibenblüten-Zentrum; Nebenknospe am Seitenast weißlich mit roter Detailzeichnung.",
+      "coloring": "Blüte tiefblau mit orangerotem Zentrum; Blätter und Stängel grün; Wurzel goldbraun-ockerfarben."
+    },
+    "layoutStructure": "Text P.1–P.13 und T.14 linksseitig, konzentriert auf Blüten- und Kronenhöhe (ca. obere Hälfte der Seite); Pflanzenillustration rechts-mittig; FOLIA-Unterhälfte und RADIX-Zone im unteren Seitendrittel vollständig textfrei (Layout Typ C)."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f018r_tr.txt",
     "date": "1998-12-06",

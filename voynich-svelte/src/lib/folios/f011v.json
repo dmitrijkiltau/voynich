@@ -20,7 +20,7 @@
     "petersenRef": null,
     "pharmacology": "Ophthalmologische Prognose; Pupillenheilung (ycheor); Blutpathologie (dam); positiver Schlusskolophon (schold=); Erstbeleg ksho (wie Scheol) als Kontrastterm",
     "signals": "ycheor·ksho·schold= (P.6, Schlusskolophon; Erstbeleg ksho, 4/4); cphar (P.1, 4/4, 2. Beleg); ykchy (P.2, 4/4); dam (P.2, 4/4); 6× {plant}-Marker (P.1–P.6)",
-    "confidenceStars": "★★★★"
+    "confidenceStars": 4
   },
   "iconographic": {
     "hasPlantMarker": true,

@@ -2,16 +2,33 @@
   "folio": "f15r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Silberdistel (Carlina acaulis)",
-    "botanicalId": null,
+    "contentLabel": "Silberdistel",
+    "botanicalId": "Carlina acaulis",
     "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "qotchor ★★★★★ (Pupillen-Zeichen, Kolophon); ykshol P.12 (erster negativer y+k+Terminus); sheey·cthy·dain (Gabe+Heilung+Auge); chaiin+Abwägungskolophon; Layout Typ B (bilateral: linke Spalte = linke Blütenknospe / rechte Spalte = rechte Blütenknospe); Doppel-{plant}-Marker alle Paragraphen; Sonnen-/Medaillonsymbol über Apex (R60 Muster VI Kand.); rote Wurzel ohne Text (R60 Ebene 2)",
+    "petersenRef": "Carlina acaulis (Plant 26)",
+    "pharmacology": "Ophthalmologisches Kräuterpräparat; Indikationsbereich Pupillendiagnostik (qotchor P.14 als Kolophon-Terminus) und Lichtempfindlichkeit; bilaterale Doppelblütenstruktur korrespondiert mit bilateral angeordnetem Therapieschema.",
+    "signals": "qotchor P.14 als Kolophon-Finale (4/4 Transkriptoren); ykshol P.12 (y+k-Terminus mit negativem Vorzeichen, 4/4 Transkriptoren); sheey·cthy·dain als thematische Leitsequenz (multiple Paragraphen); chaiin P.14 (in Kolophon-Umgebung); Layout Typ B bilateral: linke Textspalte ≙ linke Blütenknospe, rechte Textspalte ≙ rechte Blütenknospe; Doppel-{plant}-Marker in P.1–P.12 und P.11a (je 2 pro Paragraph); Einfach-{plant}-Marker in P.13 (1) und P.14 (1, nach Kolophon-=); goldfarbenes Sonnensymbol über dem Apex; RADIX (rotbraun) ohne Textbedeckung",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "illustrationType": "Eine bilateral angeordnete Pflanze mit zwei gegenständigen Blütenköpfen und einem goldenen Sonnensymbol über dem Apex; der zentrale Hauptstamm teilt den Textblock in zwei Spalten.",
+    "plantMorphology": {
+      "radix": "Dunkelrote, flammenförmige Basalstruktur am Stängelgrund mit zwei horizontal ausladenden Wurzelästen; Oberfläche homogen rotbraun (Reeds: blue); vollständig textfrei.",
+      "caulis": "Einzelner, senkrechter, blassgrünlich-weißer Hauptstamm; im mittleren Bereich ein kleiner ovaler Knoten am Ansatz der Blütenstiele; teilt die Seite vertikal in zwei Textbereiche.",
+      "folia": "Wechselständige, tief fiederteilige Blätter in satten Dunkelgrün-Tönen mit gesägt-dornigen Rändern; an den Blattspitzen je eine kleine beige-cremefarbene, birnenförmige Anhängestruktur auf kurzem Stiel; textfrei.",
+      "flosFructus": "Zwei gegenständige, geschlossene Blütenknospen (Köpfchen) am oberen Stängelende; blass-grünlichweißes Perigon mit vereinzelten blauen Strichmarkierungen; beide Köpfchen nach oben geöffnet. Zwischen den Blüten ein großes, goldfarbenes Strahlmedaillon mit länglich-ovalem Zentrum und zahlreichen linearen Strahlfortsätzen.",
+      "coloring": "Blätter dunkelgrün; Stängel und Knospen blass-grünlicheiß; Wurzel dunkelrot/rotbraun (homogene Fläche); Sonnensymbol goldockerfarben; Anhängestrukturen beige-creme."
+    },
+    "layoutStructure": "15 Texteinheiten (P.1–P.14 + P.11a); bilateraler Aufbau (Layout Typ B): Text in zwei Spalten beidseitig des Hauptstamms, auf Knospen-Höhe. P.1–P.12 und P.11a tragen je zwei {plant}-Marker pro Paragraph (linke Spalte endet mit erstem Marker, rechte Spalte mit zweitem). P.13 trägt einen Marker (Zeilenmitte). P.14 ist das Kolophon-Finale: qotchor·chaiin·chy·kol·daky={plant} (= vor terminalem {plant}). Keine Titelzeile/Siman. Goldfarbenes Sonnensymbol im textfreien Apexbereich zwischen den Blütenköpfen.",
+    "rules": {
+      "R14": "{plant}-Marker in P.1–P.13 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.14 trägt daky={plant} als terminalen Marker nach dem Kolophon-Zeichen (=); RADIX (dunkelrote, homogene Farbfläche) vollständig textfrei (Ebene 2, Folgebeleg zu f14r).",
+      "R16": "Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe).",
+      "R60": "RADIX (dunkelrot, homogene Farbfläche) vollständig textfrei (Ebene 2); Layout Typ B (bilateral: zwei Textspalten beidseitig des Hauptstamms auf Blütenhöhe); goldenes Sonnensymbol über dem Apex (Muster VI Kandidat); FOLIA und CAULIS-Zone ohne Textbedeckung (Korollar 3)."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f015r_tr.txt",
     "date": "1998-12-19",

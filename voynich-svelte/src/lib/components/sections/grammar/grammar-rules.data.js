@@ -274,7 +274,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<span class="eva">sheol</span> (Vollform) in Sprache-A-Texten am Paragraphenende ab Quire C',
     syntax: '<span class="eva">sheol</span> am Paragraphenende auch in Spr. A ab Quire C; <span class="eva">shol</span> (apokor.) bleibt dominant; R17 gilt uneingeschränkt nur für Quires I–II',
-    notes: 'f17v P.13: ykeor·chol·chol·cthol·chkor·sheol-{plant} — Spr. A sheol am Paragraphenende; 0 Belege in Quires A+B Spr. A',
+    notes: '0 Belege in Quires A+B Spr. A',
     confidenceStars: 3,
   },
   {
@@ -282,7 +282,7 @@ export const RULES = [
     corpus: 'A',
     focus: 'Dopplung <span class="eva">chol·chol</span> = Vollheilungs-Emphase vor Todesformel',
     syntax: '<span class="eva">chol·chol</span> = <span class="heb-sm">כֹּל·כֹּל</span> (alles-alles) vor nachfolgender Todesformel; Erweitert R19-Intensivierungsschema auf Nominalstämme',
-    notes: 'f17v P.13: chol·chol·cthol·chkor·sheol; f29v P.2 + f29v P.3 — Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)',
+    notes: 'f29v P.2 + f29v P.3 — Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)',
     confidenceStars: 3,
   },
   {
