@@ -13,8 +13,6 @@
   .page-header {
     text-align: center;
     padding: 6rem 0;
-    margin-bottom: 2rem;
-    border-bottom: 1.5px solid var(--border);
 
     & .kicker {
       letter-spacing: .22em;

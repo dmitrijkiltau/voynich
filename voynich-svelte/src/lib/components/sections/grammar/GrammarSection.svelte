@@ -48,7 +48,7 @@
 			</table>
 		</div>
 
-		<div>
+		<div class="grammar-suffixes reveal">
 			<h3>
 				{C.suffixSystem.title}
 				{#if onLinkFilter}<span class="filter-hint">{C.suffixSystem.filterHint}</span>{/if}
@@ -82,7 +82,7 @@
 		</div>
 	</div>
 
-	<Box variant="hl" title={C.verbParadigm.title}>
+	<Box variant="hl" title={C.verbParadigm.title} class="reveal">
 		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{@html C.verbParadigm.intro}</p>
 		<div class="table-scroll">
 			<table class="dt" style="margin-top:.4rem">
@@ -110,7 +110,7 @@
 		</div>
 	</Box>
 
-	<Box variant="hl" title={C.prognosisA.title}>
+	<Box variant="hl" title={C.prognosisA.title} class="reveal">
 		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{C.prognosisA.intro}</p>
 		<div class="schema">
 			<div class="schema-step">
@@ -140,7 +140,7 @@
 		</div>
 	</Box>
 
-	<Box variant="hl" title={C.prognosisT.title}>
+	<Box variant="hl" title={C.prognosisT.title} class="reveal">
 		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{C.prognosisT.intro}</p>
 		<div class="schema">
 			<div class="schema-step">

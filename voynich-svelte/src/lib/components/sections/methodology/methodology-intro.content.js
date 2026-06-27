@@ -14,5 +14,4 @@ export const METHODOLOGY_INTRO = {
       desc: 'Neue Funde könnten Regeln nachträglich weiten. Gegenmaßnahme: R43 erzwingt Multi-Folio-Bestätigung vor jeder Hochstufung; R40 setzt einen harten Konfidenz-Deckel auf Kurzwurzeln.',
     },
   ],
-  outro: 'Was das Framework nicht löst: OP4 — die fehlende Blindvalidierung durch einen unabhängigen Hebraisten. Das ist die stärkste ausstehende methodische Grenze und steht am Ende dieser Seite.',
 };

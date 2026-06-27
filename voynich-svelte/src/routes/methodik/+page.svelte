@@ -43,7 +43,7 @@
 	headerSubtitle="EVA → Hebräisch-Aramäisch — Grundlagen & formales Mapping"
 	footerSubtitle="Lexikon: {STATS.lexicon} Einträge · {STATS.rules} Grammatikregeln · {STATS.backtestFraction} Rückwärtstest-Übereinstimmung"
 >
-	<div class="methodik-intro">
+	<section class="methodik-intro">
 		<p>{C.lead}</p>
 
 		<div class="intro-grid">
@@ -54,8 +54,6 @@
 			{/each}
 		</div>
 
-		<p class="intro-outro">{C.outro}</p>
-
 		<Box variant="hl" title="Korrekturen in v{STATS.version}">
 			<ul>
 				{#each STATS.changelog as change, index (index)}
@@ -63,7 +61,7 @@
 				{/each}
 			</ul>
 		</Box>
-	</div>
+	</section>
 
 	<MethodologySection />
 	<MappingSection onInsert={evaBar.insert} />

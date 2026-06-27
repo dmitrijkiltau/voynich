@@ -79,7 +79,7 @@
 
 	<p>{@html C.introHtml(RULES.length, STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
 
-	<div class="updates-box hidden-print">
+	<div class="updates-box reveal hidden-print">
 		<Box variant="hl" title={C.changelogTitle}>
 			<ul class="changelog">
 				{#each RULES_CHANGELOG.slice().reverse() as entry, index (index)}
@@ -117,7 +117,7 @@
 			{@const citations = parseCitations(r.evidence)}
 			{@const isExpanded = !!expanded[r.id]}
 			{@const hidden = Math.max(0, citations.length - CITATION_LIMIT)}
-			<div class="rule-card" id="{r.id}">
+			<div class="rule-card reveal" id="{r.id}">
 				<div class="rule-conf">
 					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{toStars(r.confidenceStars)}</span>
 				</div>
