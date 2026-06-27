@@ -5,6 +5,7 @@
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import LexiconButton from '$lib/components/LexiconButton.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
+	import Button from '$lib/components/Button.svelte';
 
 	const PANEL_EVIDENCE_LIMIT = 6;
 	const PANEL_CITATION_LIMIT = 4;
@@ -40,9 +41,9 @@
 
 <aside class="context-panel" class:open={contextPanel.open} aria-label="Kontext-Panel">
 	<div class="panel-header">
-		<button class="panel-back" onclick={() => contextPanel.close()} aria-label="Schließen">
+		<Button variant="ghost" size="icon" shape="square" onclick={() => contextPanel.close()} aria-label="Schließen">
 			←
-		</button>
+		</Button>
 		<span class="panel-badge">{contextPanel.type === 'lexicon' ? 'Lexikon' : 'Regel'}</span>
 	</div>
 
@@ -184,9 +185,9 @@
 								{/each}
 							</ul>
 							{#if ruleCitations.length > PANEL_CITATION_LIMIT}
-								<button class="expand-btn" onclick={() => citationsExpanded = !citationsExpanded}>
+								<Button variant="link" size="xs" onclick={() => citationsExpanded = !citationsExpanded}>
 									{citationsExpanded ? '▲ weniger' : `+${ruleCitations.length - PANEL_CITATION_LIMIT} weitere`}
-								</button>
+								</Button>
 							{/if}
 						</div>
 					</div>
@@ -255,27 +256,6 @@
 		padding: 1rem 1.2rem;
 		border-bottom: 1px solid var(--border);
 		flex-shrink: 0;
-
-		& .panel-back {
-			display: flex;
-			align-items: center;
-			gap: .3rem;
-			padding: .3rem .5rem;
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			color: var(--ink-f);
-			border: 1px solid var(--parch-dk);
-			background: var(--parch-d);
-			cursor: pointer;
-			transition: all var(--t-fast);
-			flex-shrink: 0;
-
-			&:hover {
-				color: var(--ink);
-				border-color: var(--border);
-				background: color-mix(in srgb, var(--parch-d) 80%, var(--parch));
-			}
-		}
 	}
 
 	.panel-badge {
@@ -462,19 +442,6 @@
 		&.is-collapsed li:nth-child(n+5) {
 			display: none;
 		}
-	}
-
-	.expand-btn {
-		all: unset;
-		display: inline-block;
-		margin-top: .4rem;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		cursor: pointer;
-		text-decoration: underline;
-		text-underline-offset: 2px;
-
-		&:hover { color: var(--ink); }
 	}
 
 	.badge-uncertain {

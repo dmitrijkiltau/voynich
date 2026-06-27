@@ -1,5 +1,7 @@
 let _open = $state(false);
+/** @type {'lexicon' | 'rule' | null} */
 let _type = $state(null);
+/** @type {any} */
 let _data = $state(null);
 let _title = $state('');
 

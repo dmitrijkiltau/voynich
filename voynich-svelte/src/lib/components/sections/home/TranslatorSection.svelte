@@ -1,13 +1,14 @@
 <script>
-	import { STATS, PREFIXES, LEXICON, FOLIO_PAGES, isConf5 } from '$lib';
-	import Box from '$lib/components/Box.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import { LEXICON_ALIASES, getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
-	import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
-	import { slide } from 'svelte/transition';
-	import { TRANSLATOR_CONTENT as C } from './translator.content.js';
-	import { toStars } from '$lib';
-	import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
+import { STATS, PREFIXES, LEXICON, FOLIO_PAGES, isConf5 } from '$lib';
+import Box from '$lib/components/Box.svelte';
+import Chip from '$lib/components/Chip.svelte';
+import Button from '$lib/components/Button.svelte';
+import { LEXICON_ALIASES, getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
+import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
+import { slide } from 'svelte/transition';
+import { TRANSLATOR_CONTENT as C } from './translator.content.js';
+import { toStars } from '$lib';
+import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
 
 	let { input = $bindable('') } = $props();
 
@@ -243,12 +244,16 @@
 							aria-labelledby="lbl-input"
 						></textarea>
 						{#if input}
-							<button class="clear-btn" onclick={() => input = ''} aria-label={C.clearAriaLabel}>✕</button>
+							<div class="clear-btn-wrap">
+								<Button variant="ghost" tone="danger" size="icon" shape="square" onclick={() => input = ''} aria-label={C.clearAriaLabel} title={C.clearAriaLabel}>
+									✕
+								</Button>
+							</div>
 						{/if}
 					</div>
 					<div class="example-btns" role="group" aria-label={C.examplesAriaLabel}>
 						{#each EXAMPLES as ex (ex.label)}
-							<button class="ex-btn" onclick={() => input = ex.text} title={ex.text}>{ex.label}</button>
+							<Button variant="ghost" size="xs" mono onclick={() => input = ex.text} title={ex.text}>{ex.label}</Button>
 						{/each}
 					</div>
 				</div>
@@ -265,12 +270,16 @@
 								<summary class="folio-group-label">{group.label}</summary>
 								<div class="folio-btns">
 									{#each group.pages as page (page)}
-										<button
-											class="folio-btn"
-											class:folio-btn--active={loadedFolioId === page && input === _inputFromLoad && Boolean(_inputFromLoad)}
+										<Button
+											variant="ghost"
+											size="xs"
+											mono
+											active={loadedFolioId === page && input === _inputFromLoad && Boolean(_inputFromLoad)}
+											activeVariant="soft"
+											tone="warning"
 											onclick={() => fetchFolio(page)}
 											aria-label={C.folioLoadAriaLabel(page)}
-										>{page}</button>
+										>{page}</Button>
 									{/each}
 								</div>
 							</details>
@@ -280,11 +289,15 @@
 					{#if input === _inputFromLoad && _inputFromLoad && loadedParaInfos?.length}
 						<div class="folio-para-list">
 							{#each loadedParaInfos as info, i (info.id)}
-								<button
-									class="folio-para-btn"
-									class:folio-para-btn--active={openPara === i}
+								<Button
+									variant="ghost"
+									size="2xs"
+									mono
+									active={openPara === i}
+									activeVariant="soft"
+									tone="warning"
 									onclick={() => { openPara = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}
-								>{info.id}</button>
+								>{info.id}</Button>
 							{/each}
 						</div>
 					{/if}
@@ -323,9 +336,13 @@
 
 							<!-- Accordion header (only when multiple paragraphs) -->
 							{#if paraResults.length > 1}
-								<button
-									class="para-hd"
-									class:para-hd--open={openPara === i}
+								<Button
+									variant="ghost"
+									size="sm"
+									fullWidth
+									active={openPara === i}
+									activeVariant="soft"
+									tone="default"
 									onclick={() => { openPara = openPara === i ? -1 : i; }}
 									aria-expanded={openPara === i}
 								>
@@ -333,7 +350,7 @@
 									<span class="para-hd-id">{p.id}</span>
 									<span class="para-hd-preview">{p.raw.length > 60 ? p.raw.slice(0, 60) + '…' : p.raw}</span>
 									<span class="para-hd-cov" title={C.paraCountTitle(p.knownCount, p.totalCount)}>{p.knownCount}/{p.totalCount}</span>
-								</button>
+								</Button>
 							{/if}
 
 							<!-- Accordion body -->
@@ -558,53 +575,22 @@
 		margin-top: .6rem;
 	}
 
-	.ex-btn {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--ink-l);
-		background: rgba(255, 255, 255, .45);
-		border: 1px solid var(--parch-dk);
-		padding: .18rem .55rem;
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&:hover, &:focus-visible {
-			background: rgba(255, 255, 255, .88);
-			border-color: var(--border);
-			color: var(--ink);
-			outline: none;
-		}
-	}
-
-	/* ── Textarea wrapper + clear icon ───────────────────── */
+	/* ── Textarea wrapper ───────────────────── */
 
 	.textarea-wrap {
 		position: relative;
 
-		&:hover .clear-btn,
-		&:focus-within .clear-btn {
-			opacity: 1;
+		& .clear-btn-wrap {
+			position: absolute;
+			top: .4rem;
+			right: .4rem;
+			opacity: 0;
+			transition: opacity var(--t-norm);
 		}
-	}
 
-	.clear-btn {
-		position: absolute;
-		top: .4rem;
-		right: .4rem;
-		font-size: var(--text-sm);
-		line-height: 1;
-		color: var(--red);
-		background: rgba(255, 255, 255, .75);
-		border: 1px solid color-mix(in srgb, var(--red) 20%, transparent);
-		padding: .2rem .35rem;
-		cursor: pointer;
-		opacity: 0;
-		transition: opacity var(--t-norm), background var(--t-fast), border-color var(--t-fast);
-
-		&:hover, &:focus-visible {
-			background: rgba(255, 255, 255, .97);
-			border-color: var(--red);
-			outline: none;
+		&:hover .clear-btn-wrap,
+		&:focus-within .clear-btn-wrap {
+			opacity: 1;
 		}
 	}
 
@@ -710,31 +696,6 @@
 		background: rgba(255, 255, 255, .25);
 	}
 
-	.folio-btn {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--ink-l);
-		background: rgba(255, 255, 255, .5);
-		border: 1px solid var(--parch-dk);
-		padding: .15rem .4rem;
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&:hover, &:focus-visible {
-			background: rgba(255, 255, 255, .9);
-			border-color: var(--border);
-			color: var(--ink);
-			outline: none;
-		}
-
-		&.folio-btn--active {
-			background: color-mix(in srgb, var(--gold) 12%, transparent);
-			border-color: var(--gold);
-			color: var(--gold);
-			font-weight: 600;
-		}
-	}
-
 	.folio-para-list {
 		display: flex;
 		flex-wrap: wrap;
@@ -742,30 +703,6 @@
 		padding: .4rem .6rem;
 		border-top: 1px solid var(--parch-dk);
 		background: rgba(255, 255, 255, .12);
-	}
-
-	.folio-para-btn {
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		color: var(--ink-f);
-		background: rgba(255, 255, 255, .4);
-		border: 1px solid var(--parch-dk);
-		padding: .1rem .35rem;
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&:hover, &:focus-visible {
-			background: rgba(255, 255, 255, .85);
-			border-color: var(--border);
-			color: var(--ink);
-			outline: none;
-		}
-
-		&.folio-para-btn--active {
-			background: color-mix(in srgb, var(--gold) 10%, transparent);
-			border-color: var(--gold);
-			color: var(--gold);
-		}
 	}
 
 	.folio-status {
@@ -821,22 +758,12 @@
 		border-bottom: 1px solid color-mix(in srgb, var(--parch-dk) 70%, transparent);
 
 		&:last-child { border-bottom: none; }
-	}
 
-	.para-hd {
-		width: 100%;
-		display: flex;
-		align-items: center;
-		gap: .55rem;
-		padding: .33rem .75rem;
-		background: rgba(255, 255, 255, .1);
-		border: none;
-		cursor: pointer;
-		text-align: left;
-		transition: background var(--t-fast);
-
-		&:hover { background: rgba(255, 255, 255, .28); }
-		&.para-hd--open { background: rgba(255, 255, 255, .18); }
+		& :global(.btn--full) {
+			justify-content: flex-start;
+			gap: .55rem;
+			padding: .33rem .75rem;
+		}
 	}
 
 	.para-hd-chevron {

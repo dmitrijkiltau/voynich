@@ -8,6 +8,8 @@
 		onNavigate = (/** @type {string} */ _id) => {},
 	} = $props();
 
+	import Button from '$lib/components/Button.svelte';
+
 	function exportMarkdown() {
 		window.open('/voynich-mapping.md', '_blank');
 	}
@@ -17,13 +19,17 @@
 	{#if navItems.length > 0}
 		<nav class="sidebar-nav">
 			{#each navItems as item (item.id)}
-				<button
-					class="nav-item"
-					class:active={activeId === item.id}
+				<Button
+					variant="ghost"
+					size="sm"
+					fullWidth
+					active={activeId === item.id}
+					activeVariant="accent-left"
+					tone="primary"
 					onclick={() => onNavigate(item.id)}
 				>
 					{item.label}
-				</button>
+				</Button>
 			{/each}
 		</nav>
 	{/if}
@@ -43,12 +49,14 @@
 		</a>
 	</div>
 
-	<button class="print-btn" onclick={() => window.print()} title="Exportieren oder drucken">
-		Drucken
-	</button>
-	<button class="print-btn" onclick={exportMarkdown} title="Markdown-Export in neuem Tab öffnen">
-		Markdown
-	</button>
+	<div class="sidebar-actions">
+		<Button variant="outline" size="xs" fullWidth onclick={() => window.print()} title="Exportieren oder drucken">
+			Drucken
+		</Button>
+		<Button variant="outline" size="xs" fullWidth onclick={exportMarkdown} title="Markdown-Export in neuem Tab öffnen">
+			Markdown
+		</Button>
+	</div>
 
 	<div class="sidebar-meta">{stats.date} · v{stats.version}</div>
 </aside>
@@ -87,31 +95,11 @@
 		gap: .1rem;
 		padding: 0 .8rem;
 		flex: 1;
-	}
 
-	.nav-item {
-		display: block;
-		width: 100%;
-		text-align: left;
-		padding: .55rem .8rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-		color: var(--ink-l);
-		border-left: 2px solid transparent;
-		cursor: pointer;
-		transition: all var(--t-norm);
-
-		&:hover {
-			background: rgba(0, 0, 0, .04);
-			color: var(--ink);
-		}
-
-		&.active {
-			background: color-mix(in srgb, var(--red) 7%, transparent);
-			color: var(--red);
-			border-left-color: var(--red);
-			padding-left: .6rem;
+		& :global(.btn) {
+			justify-content: flex-start;
+			padding: .55rem .8rem;
+			letter-spacing: .08em;
 		}
 	}
 
@@ -152,25 +140,11 @@
 		}
 	}
 
-	.print-btn {
-		margin: .5rem 1rem 0;
-		width: calc(100% - 2rem);
-		padding: .45rem .8rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
-		letter-spacing: .12em;
-		text-transform: uppercase;
-		color: var(--ink-f);
-		border: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, .3);
-		cursor: pointer;
-		transition: all var(--t-norm);
-
-		&:hover {
-			background: rgba(255, 255, 255, .7);
-			color: var(--ink);
-			border-color: var(--border);
-		}
+	.sidebar-actions {
+		display: flex;
+		flex-direction: column;
+		gap: .3rem;
+		padding: .5rem 1rem 0;
 	}
 
 	.sidebar-meta {

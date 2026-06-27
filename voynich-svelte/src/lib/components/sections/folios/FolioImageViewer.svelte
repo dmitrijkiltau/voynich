@@ -1,5 +1,6 @@
 <script>
   import FolioOverlay from './FolioOverlay.svelte';
+  import Button from '$lib/components/Button.svelte';
 
   /**
    * @type {{
@@ -244,12 +245,12 @@
 
     {#if imageLoaded || imageFailed}
       <div class="viewer-controls">
-        <button class="ctrl-btn" onclick={zoomOut} title="Herauszoomen" aria-label="Herauszoomen">−</button>
-        <button class="ctrl-btn" onclick={zoomIn} title="Hineinzoomen" aria-label="Hineinzoomen">+</button>
-        <button class="ctrl-btn" onclick={resetView} title="Zurücksetzen" aria-label="Ansicht zurücksetzen">↺</button>
-        <button class="ctrl-btn" onclick={toggleFullscreen} title="Vollbild" aria-label="Vollbild umschalten">
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomOut} title="Herauszoomen" aria-label="Herauszoomen">−</Button>
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomIn} title="Hineinzoomen" aria-label="Hineinzoomen">+</Button>
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={resetView} title="Zurücksetzen" aria-label="Ansicht zurücksetzen">↺</Button>
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFullscreen} title="Vollbild" aria-label="Vollbild umschalten">
           {fullscreen ? '⛶' : '⛶'}
-        </button>
+        </Button>
         {#if children}
           {@render children()}
         {/if}
@@ -259,18 +260,18 @@
     {#if (imageLoaded || imageFailed) && (prev || next)}
       <div class="viewer-nav">
         {#if prev}
-          <a href={prev.href} class="nav-btn nav-btn--prev" rel="prev" aria-label={prev.label}>
+          <Button variant="ghost" size="lg" href={prev.href} rel="prev" aria-label={prev.label}>
             <span class="nav-arrow">←</span>
             <span class="nav-label">{prev.label}</span>
-          </a>
+          </Button>
         {:else}
           <span></span>
         {/if}
         {#if next}
-          <a href={next.href} class="nav-btn nav-btn--next" rel="next" aria-label={next.label}>
+          <Button variant="ghost" size="lg" href={next.href} rel="next" aria-label={next.label}>
             <span class="nav-label">{next.label}</span>
             <span class="nav-arrow">→</span>
-          </a>
+          </Button>
         {:else}
           <span></span>
         {/if}
@@ -422,30 +423,16 @@
     z-index: 50;
   }
 
-  .ctrl-btn {
-    width: 32px;
-    height: 28px;
-    display: grid;
-    place-content: center;
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+  .viewer-controls :global(.btn) {
     background: rgba(0,0,0,.55);
     color: #bbb;
-    border: 1px solid rgba(255,255,255,.1);
-    cursor: pointer;
-    transition: background var(--t-fast), color var(--t-fast);
-    padding: 0;
-    line-height: 1;
-  }
+    border-color: rgba(255,255,255,.1);
 
-  .ctrl-btn:hover {
-    background: rgba(255,255,255,.15);
-    color: #fff;
-  }
-
-  .ctrl-btn:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 1px;
+    &:hover:not(:disabled) {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      border-color: rgba(255,255,255,.2);
+    }
   }
 
   /* ── Nav ──────────────────────────────── */
@@ -461,21 +448,15 @@
     z-index: 50;
   }
 
-  .nav-btn {
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-    text-decoration: none;
+  .viewer-nav :global(.btn) {
     color: #bbb;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    gap: .4rem;
     padding: .3rem .5rem;
-    transition: color var(--t-fast), background var(--t-fast);
-  }
 
-  .nav-btn:hover {
-    color: #fff;
-    background: rgba(255,255,255,.08);
+    &:hover:not(:disabled) {
+      color: #fff;
+      background: rgba(255,255,255,.08);
+    }
   }
 
   .nav-arrow {

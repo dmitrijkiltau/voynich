@@ -5,21 +5,17 @@
   /**
    * @type {{
    *   folio: string,
-   *   variant?: 'default' | 'blue' | 'green' | 'gold' | 'red' | 'ghost',
-   *   size?: 'sm' | 'md',
    *   mono?: boolean,
    *   children: import('svelte').Snippet,
    * }}
    */
   let {
     folio,
-    variant = 'default',
-    size = 'sm',
-    mono = false,
+    mono = true,
     children,
   } = $props();
 </script>
 
-<Button href={'/folio/' + folioSlug(folio)} {variant} {size} {mono}>
+<Button href={'/folio/' + folioSlug(folio)} variant="ghost" size="sm" {mono}>
   {@render children()}
 </Button>

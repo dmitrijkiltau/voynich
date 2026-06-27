@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import Button from './Button.svelte';
 
 	/** @type {{ items: any[], renderItem: import('svelte').Snippet<[any]> }} */
 	let { items = [], renderItem } = $props();
@@ -46,9 +47,9 @@
 		</div>
 	</div>
 
-	{#if totalPages > 1}
+{#if totalPages > 1}
 		<div class="carousel-controls">
-			<button class="carousel-btn" onclick={prev} aria-label="Previous">‹</button>
+			<Button variant="ghost" size="icon" shape="square" onclick={prev} aria-label="Previous">‹</Button>
 			<div class="carousel-dots">
 				{#each pageIndices as i ('page-' + i)}
 					<button
@@ -59,7 +60,7 @@
 					></button>
 				{/each}
 			</div>
-			<button class="carousel-btn" onclick={next} aria-label="Next">›</button>
+			<Button variant="ghost" size="icon" shape="square" onclick={next} aria-label="Next">›</Button>
 		</div>
 	{/if}
 </div>
@@ -98,28 +99,6 @@
 		align-items: center;
 		justify-content: center;
 		gap: 1rem;
-	}
-
-	.carousel-btn {
-		font-family: var(--font-serif);
-		font-size: 1.4rem;
-		line-height: 1;
-		background: none;
-		border: 1px solid var(--parch-dk);
-		color: var(--ink-f);
-		width: 2rem;
-		height: 2rem;
-		cursor: pointer;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		transition: all var(--t-norm);
-
-		&:hover {
-			background: var(--parch-d);
-			color: var(--ink);
-			border-color: var(--border);
-		}
 	}
 
 	.carousel-dots {

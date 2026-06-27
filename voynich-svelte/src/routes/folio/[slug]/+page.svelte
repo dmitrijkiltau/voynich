@@ -1,6 +1,7 @@
 <script>
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
+  import Button from '$lib/components/Button.svelte';
   import { LACUNA, STATS } from '$lib';
 
   import { deriveStatus } from '$lib/eva-utils.js';
@@ -34,13 +35,9 @@
       prev={data.prev}
       next={data.next}
     >
-      {#snippet children()}
-        <button class="ctrl-btn" onclick={togglePanel} title="Analyse-Daten" aria-label="Analyse-Daten anzeigen">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-            <path d="M2 4h12M2 8h12M2 12h12" />
-          </svg>
-        </button>
-      {/snippet}
+      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={togglePanel} title="Analyse-Panel" aria-label="Analyse-Panel öffnen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      </Button>
     </FolioImageViewer>
 
     <div class="detail-panel" class:detail-panel--open={panelOpen}>
@@ -54,8 +51,13 @@
     </div>
 
     {#if panelOpen}
-      <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-      <div class="panel-overlay" onclick={togglePanel} role="button" tabindex="-1" onkeydown={(e) => e.key === 'Escape' && togglePanel()}></div>
+      <button 
+        class="panel-overlay" 
+        onclick={togglePanel} 
+        onkeydown={(e) => e.key === 'Escape' && togglePanel()}
+        tabindex="-1"
+        aria-label="Schließen"
+      ></button>
     {/if}
   </div>
 </div>
@@ -137,30 +139,6 @@
     inset: 0;
     background: rgba(0,0,0,.3);
     z-index: calc(var(--z-sidebar) - 1);
-  }
-
-  /* ── Ctrl button in viewer toolbar ────── */
-  .ctrl-btn {
-    width: 32px;
-    height: 28px;
-    display: grid;
-    place-content: center;
-    background: rgba(0,0,0,.55);
-    color: #bbb;
-    border: 1px solid rgba(255,255,255,.1);
-    cursor: pointer;
-    transition: background var(--t-fast), color var(--t-fast);
-    padding: 0;
-  }
-
-  .ctrl-btn:hover {
-    background: rgba(255,255,255,.15);
-    color: #fff;
-  }
-
-  .ctrl-btn:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 1px;
   }
 
   @media (max-width: 768px) {

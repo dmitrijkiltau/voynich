@@ -4,21 +4,17 @@
   /**
    * @type {{
    *   eva: string,
-   *   variant?: 'default' | 'blue' | 'green' | 'gold' | 'red' | 'ghost',
-   *   size?: 'sm' | 'md',
    *   mono?: boolean,
    *   children: import('svelte').Snippet,
    * }}
    */
   let {
     eva,
-    variant = 'default',
-    size = 'sm',
-    mono = false,
+    mono = true,
     children,
   } = $props();
 </script>
 
-<Button href={'/lexikon/' + encodeURIComponent(eva)} {variant} {size} {mono}>
+<Button href={'/lexikon/' + encodeURIComponent(eva)} variant="ghost" size="sm" {mono}>
   {@render children()}
 </Button>

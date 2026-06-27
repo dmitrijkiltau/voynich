@@ -7,15 +7,11 @@
   /**
    * @type {{
    *   id: string,
-   *   size?: 'sm' | 'md',
-   *   mono?: boolean,
    *   children: import('svelte').Snippet,
    * }}
    */
   let {
     id,
-    size = 'sm',
-    mono = false,
     children,
   } = $props();
 
@@ -32,6 +28,6 @@
   }
 </script>
 
-<Button href={'/grammatik#' + id} variant="red" {size} {mono} onclick={handleClick}>
+<Button href={'/grammatik#' + id} variant="filled" tone="danger" size="sm" mono onclick={handleClick}>
   {@render children()}
 </Button>
