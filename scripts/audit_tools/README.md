@@ -1,0 +1,39 @@
+# Voynich-Audit-Tools (v1.0)
+ 
+Python-Skripte für die wiederkehrenden Schritte des Folio-Audit-Schemas
+(Token-Extraktion, Korpus-Grep, R43-Konsens, Phantom-/Erstbeleg-Audit).
+Korpusbasis: Stolfi-Interlinear-Dateien in `/mnt/project/` (überschreibbar
+via Umgebungsvariable `VOYNICH_CORPUS`).
+ 
+## Dateien
+- **stolfi.py** — gemeinsame Bibliothek (Parser, Tokenizer, Korpus-Index).
+  Muss im selben Verzeichnis wie die Skripte liegen.
+- **extract_tokens.py** `<folio>` — Token eines Folios (H-Layer default).
+  `--all-layers`, `--positions` (für R60-Positionsanalysen), `--tsv`.
+- **corpus_grep.py** `<token...>` — Standalone-Attestierung im Gesamtkorpus,
+  inkl. Erstbeleg. `--summary` (Zählung pro Folio), `--transcriptor H`.
+- **consensus.py** `<folio> <token...>` — Transkriptor-Konsensmatrix.
+  Zwei Metriken: positionsbasiert (streng) und **präsenzbasiert = R43-Score**.
+  `--folio-report` für alle H-Token des Folios.
+- **lexicon_audit.py** — parst alle `eva`-Felder aus `lexicon-data.js` und
+  verifiziert sie gegen den Korpus: Vorkommen, H-Layer-Zahl, Erstbeleg,
+  PHANTOM-Flag. `--only-phantoms`, `--min-stars 4`, `--tsv`.
+## Konventionen (implementiert)
+- Token-Split auf `. - =`; Strip von `! { } * & ,`; `{…}`-Inline-Kommentare wirken als Worttrenner (z.B. {plant}, {figure}, {star}, {root}, {fold}, {gap}, {pond}, {label …}, {Grove's #N}) — Ausnahme: {.} (Grove's "detachable initials") und {&Buchstaben}-Ligaturcodes (z.B. {&T}, {&S}, {&K}) gehören zum Wort und werden nur entfernt, ohne zu trennen.
+- Standalone-Matching, keine Substring-Treffer (ersetzt das
+  `grep -h "\.$TOKEN[.=-{]"`-Muster, erfasst aber auch Zeilenanfang/-ende).
+- Folio-Angaben flexibel: `f4v`, `f04v`, `4v`, `f72r2`.
+- Manuskript-Reihenfolge für Erstbeleg-Bestimmung.
+- Format-Variante "Text auf Folgezeile" wird automatisch erkannt.
+- **cut.py** `<token...>` — Candidate Uniqueness Test (Phase 1: Lexikon-CUT): erzeugt alle
+  plausiblen Lesarten eines EVA-Tokens via Präfix-/Suffix-Stripping und Lexikon-Abgleich,
+  bewertet sie nach Scoring-Tabelle (audit.txt §3) und misst die Exklusivität der besten
+  Ableitung. `--sample N` (N H-Layer-Corpus-Tokens zufällig, benötigt Stolfi-Corpus),
+  `--json` (maschinenlesbare Ausgabe im CUT-Format), `--report` (Gesamtbericht mit
+  TopGap-Median, Top-1-Quote, Hotspot-Regeln). `--lexicon PATH` / `VOYNICH_LEXICON`
+  für alternativen Lexikon-Pfad. Implementiert OP5 Phase 1.
+## Bekannte Grenzen
+- Der positionsbasierte Konsens verschiebt sich bei abweichender
+  Tokenisierung zwischen Layern — für R43 die präsenzbasierte Metrik nutzen.
+- lexicon_audit.py auditiert nur `eva`-Felder, keine Morph-Zerlegungen.
+ 

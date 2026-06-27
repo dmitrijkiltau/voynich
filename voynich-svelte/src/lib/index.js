@@ -104,17 +104,11 @@ const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
 export const STATS = {
-  version: '9.5.0',
+  version: '9.5.1',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'GibberishTest: FP-Rate (Falsch-Positiv-Rate) ersetzt Pass-Rate.',
-    'GibberishTest: Seeded PRNG (mulberry32) für reproduzierbare Läufe.',
-    'GibberishTest: D1/D2-Protokollspalten, Wortentropie (wordH).',
-    'GibberishTest: Baseline-Vergleich via sessionStorage.',
-    'GibberishTest: Generator-Validierung (Wortlänge, Graphem-Entropie vs. Corpus).',
-    'GibberishTest: Pseudowort-Detailanalyse per Klick (interaktiver Einzeltest).',
-    'GibberishTest: Protokoll-Runner in gibberish.utils.js extrahiert, tote Code-Duplikation entfernt.',
-    'GibberishTest: Markdown-Export mit reproduzierbarem Seed-42-Protokoll (RAG-optimiert).',
+    'OP5 neu: Fehlende Exklusivitätsmessung des Regelwerks (Schwere: hoch, Status: offen).',
+    'cut.py neu (Phase 1 Lexikon-CUT): Candidate Uniqueness Test via Präfix-/Suffix-Stripping + Lexikon-Scoring.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
