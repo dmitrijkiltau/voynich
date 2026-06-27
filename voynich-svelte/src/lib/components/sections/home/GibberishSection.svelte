@@ -1,51 +1,65 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, generateWord, analyzeWord, computeRunStats, computeGraphemeEntropy, computeWordEntropy } from './gibberish.utils.js';
+	import { generateHapax, analyzeWord, computeRunStats, runProtocol, createRng } from './gibberish.utils.js';
 	import { GIBBERISH_CONTENT as C } from './gibberish.content.js';
 
-	const _evaSet = new Set(LEXICON.map(e => e.eva));
-	const _hapax  = () => generateHapax(_evaSet);
-	const _analyze = (/** @type {string} */ w) => analyzeWord(w, LEXICON);
-
 	const H_MANUSCRIPT_REF = 3.6;
+	const _evaSet = new Set(LEXICON.map(e => e.eva));
+	const _hapax  = (/** @type {() => number} */ rng) => generateHapax(_evaSet, rng);
+	const _analyze = (/** @type {string} */ w) => analyzeWord(w, LEXICON);
 
 	// ── Svelte state ─────────────────────────────────────────────────────────
 
 	let wordCount    = $state(50);
+	let seed         = $state(Date.now());
+	let seedLocked   = $state(false);
 	let results      = $state(/** @type {ReturnType<typeof analyzeWord>[]} */ ([]));
 	let tested       = $state(false);
-	/** @type {{ run: number, total: number, passRate: number, passed: number, lexhits: number, capped: number, invalid: number, graphH: number, wordH: number, graphH_raw: number }[]} */
+	/** @type {{ run: number, total: number, fpRate: number, passed: number, lexhits: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, wordH: number, graphH_raw: number }[]} */
 	let runs         = $state([]);
 	let protocolDone = $state(false);
 	let protocolDate = $state('');
+	let baseline     = $state(/** @type {null|{ mean: string, sd: string, min: number, max: number, meanGraphH: number, meanGraphH_raw: number, meanWordH: number, date: string }} */ (null));
+	let genValidation = $state(/** @type {null|{ lengthDelta: number, entropyDelta: number, genMeanLength: number, corpusMeanLength: number, genEntropy: number, corpusEntropy: number }} */ (null));
+	let expandedRow  = $state(-1);
 
 	function runTest() {
-		results = Array.from({ length: wordCount }, () => _analyze(_hapax()));
+		const rng = seedLocked ? createRng(seed) : Math.random;
+		results = Array.from({ length: wordCount }, () => _analyze(_hapax(rng)));
 		tested  = true;
 	}
 
-	onMount(runProtocol);
+	onMount(() => runAndStoreProtocol());
 
-	function runProtocol() {
-		runs = Array.from({ length: 10 }, (_, i) => {
-			const words = Array.from({ length: wordCount }, () => _analyze(_hapax()));
-			const { total, passed, lexhits, capped, invalid, passRate } = computeRunStats(words);
-			const rawWords = words.map(r => r.word);
-			const { H: graphH } = computeGraphemeEntropy(rawWords);
-			const { H: wordH } = computeWordEntropy(rawWords);
-			const rawUnfiltered = Array.from({ length: wordCount }, () => generateWord());
-			const { H: graphH_raw } = computeGraphemeEntropy(rawUnfiltered);
-			return { run: i + 1, total, passRate, passed, lexhits, capped, invalid, graphH, wordH, graphH_raw };
-		});
+	function runAndStoreProtocol() {
+		const effectiveSeed = seedLocked ? seed : Date.now();
+		if (!seedLocked) seed = effectiveSeed;
+		const result = runProtocol(LEXICON, wordCount, 10, effectiveSeed);
+		runs = result.runs;
 		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 		protocolDone = true;
+		genValidation = result.genValidation;
+
+		try {
+			const stored = sessionStorage.getItem('gibberish_baseline');
+			if (stored) baseline = JSON.parse(stored);
+		} catch (_e) { baseline = null; }
+
+		try {
+			sessionStorage.setItem('gibberish_baseline', JSON.stringify({
+				mean: result.mean.toFixed(1), sd: result.sd.toFixed(1),
+				min: result.min, max: result.max,
+				meanGraphH: result.meanGraphH, meanGraphH_raw: result.meanGraphH_raw,
+				meanWordH: result.meanWordH, date: protocolDate,
+			}));
+		} catch (_e) { /* sessionStorage may be unavailable */ }
 	}
 
 	const stats = $derived(tested ? computeRunStats(results) : null);
 
 	const protocolStats = $derived(protocolDone && runs.length === 10 ? (() => {
-		const rates = runs.map(r => r.passRate);
+		const rates = runs.map(r => r.fpRate);
 		const n    = rates.length;
 		const mean = rates.reduce((a, b) => a + b, 0) / n;
 		const sd   = Math.sqrt(rates.map(r => (r - mean) ** 2).reduce((a, b) => a + b, 0) / n);
@@ -60,6 +74,11 @@
 		const warnProtocol = !failProtocol && mean > 10;
 		const meanGraphH     = runs.reduce((a, r) => a + (r.graphH ?? 0), 0) / runs.length;
 		const meanGraphH_raw = runs.reduce((a, r) => a + (r.graphH_raw ?? 0), 0) / runs.length;
+		const meanWordH      = runs.reduce((a, r) => a + r.wordH, 0) / runs.length;
+		const meanD1         = runs.reduce((a, r) => a + r.d1count, 0) / runs.length;
+		const meanD2         = runs.reduce((a, r) => a + r.d2count, 0) / runs.length;
+		const totalD1        = runs.reduce((a, r) => a + r.d1count, 0);
+		const totalD2        = runs.reduce((a, r) => a + r.d2count, 0);
 		const deltaH_total     = +(meanGraphH - H_MANUSCRIPT_REF).toFixed(3);
 		const deltaH_bias      = +(meanGraphH_raw - H_MANUSCRIPT_REF).toFixed(3);
 		const deltaH_grammatik = +(deltaH_total - deltaH_bias).toFixed(3);
@@ -69,7 +88,8 @@
 			overAbbruch, inWarnzone, inZielkorr, abstand,
 			failProtocol, warnProtocol,
 			totalWords: runs.reduce((a, r) => a + r.total, 0),
-			meanGraphH, meanGraphH_raw, deltaH_total, deltaH_bias, deltaH_grammatik, entropyAligned,
+			meanGraphH, meanGraphH_raw, meanWordH, meanD1, meanD2, totalD1, totalD2,
+			deltaH_total, deltaH_bias, deltaH_grammatik, entropyAligned,
 		};
 	})() : null);
 
@@ -86,6 +106,15 @@
 		if (rate > 15) return 'zone-fail';
 		if (rate > 10) return 'zone-warn';
 		return 'zone-ok';
+	}
+
+	function toggleRow(/** @type {number} */ i) {
+		expandedRow = expandedRow === i ? -1 : i;
+	}
+
+	/** @param {{ valid: boolean, reason?: string }} r41 */
+	function r41Reason(r41) {
+		return r41.reason ?? '?';
 	}
 </script>
 
@@ -128,25 +157,29 @@
 							<th>{C.protocol.columns.lexHits}</th>
 							<th>{C.protocol.columns.capped}</th>
 							<th>{C.protocol.columns.invalid}</th>
+							<th>{C.protocol.columns.d1}</th>
+							<th>{C.protocol.columns.d2}</th>
 						</tr>
 					</thead>
 					<tbody>
 						{#each runs as r, i (i)}
-							<tr class="proto-row {rateZone(r.passRate)}">
+							<tr class="proto-row {rateZone(r.fpRate)}">
 								<td class="td-run">{r.run}</td>
 								<td class="td-n">{r.total}</td>
-								<td class="td-rate"><strong>{r.passRate} %</strong></td>
+								<td class="td-rate"><strong>{r.fpRate} %</strong></td>
 								<td class="td-n">{r.passed}</td>
 								<td class="td-n">{r.lexhits}</td>
 								<td class="td-n">{r.capped}</td>
 								<td class="td-n">{r.invalid}</td>
+								<td class="td-n">{r.d1count}</td>
+								<td class="td-n">{r.d2count}</td>
 							</tr>
 						{/each}
 						<tr class="proto-mean">
 							<td>∅</td>
 							<td>{protocolStats.totalWords}</td>
 							<td><strong>{protocolStats.mean} %</strong></td>
-							<td colspan="4" class="mean-note">{C.protocol.meanNote}</td>
+							<td colspan="6" class="mean-note">{C.protocol.meanNote}</td>
 						</tr>
 					</tbody>
 				</table>
@@ -156,10 +189,21 @@
 						<tr><th colspan="2">{C.protocol.descStats}</th></tr>
 					</thead>
 					<tbody>
-						<tr><td>{C.protocol.descRows.mean}</td><td class="ds-val">{protocolStats.mean} %</td></tr>
+						<tr>
+							<td>{C.protocol.descRows.mean}</td>
+							<td class="ds-val">{protocolStats.mean} %
+								{#if baseline}
+									<span class="ds-delta" class:ds-delta-pos={+protocolStats.mean > +baseline.mean}>{+protocolStats.mean - +baseline.mean >= 0 ? '+' : ''}{(+protocolStats.mean - +baseline.mean).toFixed(1)} PP</span>
+								{/if}
+							</td>
+						</tr>
 						<tr><td>{C.protocol.descRows.sd}</td><td class="ds-val">± {protocolStats.sd} %</td></tr>
-						<tr><td>{C.protocol.descRows.min}</td><td class="ds-val">{protocolStats.min} %</td></tr>
-						<tr><td>{C.protocol.descRows.max}</td><td class="ds-val">{protocolStats.max} %</td></tr>
+						<tr><td>{C.protocol.descRows.min}</td><td class="ds-val">{protocolStats.min} %
+							{#if baseline}<span class="ds-delta" class:ds-delta-pos={protocolStats.min > baseline.min}>{protocolStats.min - baseline.min >= 0 ? '+' : ''}{protocolStats.min - baseline.min} PP</span>{/if}
+						</td></tr>
+						<tr><td>{C.protocol.descRows.max}</td><td class="ds-val">{protocolStats.max} %
+							{#if baseline}<span class="ds-delta" class:ds-delta-pos={protocolStats.max > baseline.max}>{protocolStats.max - baseline.max >= 0 ? '+' : ''}{protocolStats.max - baseline.max} PP</span>{/if}
+						</td></tr>
 						<tr class:ds-crit={protocolStats.overAbbruch > 0}>
 							<td>{C.protocol.descRows.overAbort}</td>
 							<td class="ds-val">{protocolStats.overAbbruch} / 10</td>
@@ -170,6 +214,10 @@
 							<td>{C.protocol.descRows.distance}</td>
 							<td class="ds-val ds-abstand" class:ds-pos={protocolStats.abstand.startsWith('+')}>{protocolStats.abstand} PP</td>
 						</tr>
+						<tr><td>∅ D1 / Lauf</td><td class="ds-val">{(+protocolStats.meanD1).toFixed(1)}</td></tr>
+						<tr><td>∅ D2 / Lauf</td><td class="ds-val">{(+protocolStats.meanD2).toFixed(1)}</td></tr>
+						<tr class="ds-sep"><td colspan="2"></td></tr>
+						<tr><td>{C.protocol.descRows.wordH}</td><td class="ds-val">{(+protocolStats.meanWordH).toFixed(2)} bit</td></tr>
 						<tr>
 							<td>{C.protocol.descRows.graphH}</td>
 							<td class="ds-val">{(+protocolStats.meanGraphH).toFixed(2)} bit</td>
@@ -223,6 +271,34 @@
 					{C.protocol.verdictsEntropy.warn(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias)}
 				{/if}
 			</div>
+
+			{#if baseline}
+				<div class="baseline-section">
+					<span class="lbl-2xs">{C.baseline.label}</span>
+					<span class="baseline-date">{C.baseline.prevRun} ({baseline.date})</span>
+					<table class="dt baseline-table">
+						<tbody>
+							<tr><td>{C.protocol.descRows.mean}</td><td class="ds-val">{baseline.mean} %</td></tr>
+							<tr><td>{C.protocol.descRows.sd}</td><td class="ds-val">± {baseline.sd} %</td></tr>
+							<tr><td>{C.protocol.descRows.min}</td><td class="ds-val">{baseline.min} %</td></tr>
+							<tr><td>{C.protocol.descRows.max}</td><td class="ds-val">{baseline.max} %</td></tr>
+						</tbody>
+					</table>
+				</div>
+			{/if}
+
+			{#if genValidation}
+				<div class="genval-section">
+					<span class="lbl-2xs">{C.corpusValidation.title}</span>
+					<table class="dt genval-table">
+						<tbody>
+							<tr><td>{C.corpusValidation.length}</td><td class="ds-val">{genValidation.genMeanLength} (Corpus: {genValidation.corpusMeanLength}, Δ{genValidation.lengthDelta >= 0 ? '+' : ''}{genValidation.lengthDelta})</td></tr>
+							<tr><td>{C.corpusValidation.entropy}</td><td class="ds-val">{genValidation.genEntropy} bit (Corpus: {genValidation.corpusEntropy} bit, Δ{genValidation.entropyDelta >= 0 ? '+' : ''}{genValidation.entropyDelta} bit)</td></tr>
+						</tbody>
+					</table>
+					<span class="lbl-3xs genval-note">{C.corpusValidation.note}</span>
+				</div>
+			{/if}
 		</div>
 	{/if}
 
@@ -236,10 +312,24 @@
 			min="10" max="200" step="10"
 			bind:value={wordCount}
 		/>
+		<label class="lbl-2xs ctrl-label" for="seed-input">{C.controls.seedLabel}</label>
+		<div class="seed-group">
+			<input
+				id="seed-input"
+				class="wc-input seed-input"
+				type="number"
+				bind:value={seed}
+				disabled={!seedLocked}
+			/>
+			<button class="seed-toggle" onclick={() => seedLocked = !seedLocked}
+				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
+				{seedLocked ? '🔒' : '🔮'}
+			</button>
+		</div>
 		<button class="run-btn" onclick={runTest}>
 			{tested ? C.controls.singleRepeat : C.controls.single}
 		</button>
-		<button class="run-btn run-btn--proto" onclick={runProtocol}>
+		<button class="run-btn run-btn--proto" onclick={runAndStoreProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
 		</button>
 	</div>
@@ -248,25 +338,25 @@
 	{#if tested && stats}
 		<div class="single-section">
 			<div class="stats-grid">
-				<div class="box hl stat-main"
-					class:stat-fail={stats.passRate > 15}
-					class:stat-warn={stats.passRate > 10 && stats.passRate <= 15}
-				>
-					<div class="box-title">{C.singleTest.rateTitle}</div>
-					<div class="stat-rate"
-						class:rate-fail={stats.passRate > 15}
-						class:rate-warn={stats.passRate > 10 && stats.passRate <= 15}
-					>{stats.passRate} %</div>
-					<div class="stat-verdict">
-						{#if stats.passRate > 15}
-							{C.singleTest.verdictAbort}
-						{:else if stats.passRate > 10}
-							{C.singleTest.verdictWarn}
-						{:else}
-							{C.singleTest.verdictOk}
-						{/if}
-					</div>
+			<div class="box hl stat-main"
+				class:stat-fail={stats.fpRate > 15}
+				class:stat-warn={stats.fpRate > 10 && stats.fpRate <= 15}
+			>
+				<div class="box-title">{C.singleTest.rateTitle}</div>
+				<div class="stat-rate"
+					class:rate-fail={stats.fpRate > 15}
+					class:rate-warn={stats.fpRate > 10 && stats.fpRate <= 15}
+				>{stats.fpRate} %</div>
+				<div class="stat-verdict">
+					{#if stats.fpRate > 15}
+						{C.singleTest.verdictAbort}
+					{:else if stats.fpRate > 10}
+						{C.singleTest.verdictWarn}
+					{:else}
+						{C.singleTest.verdictOk}
+					{/if}
 				</div>
+			</div>
 
 				<div class="stat-cells">
 					<div class="stat-cell">
@@ -314,7 +404,7 @@
 					</thead>
 					<tbody>
 						{#each results as r, i (i)}
-							<tr class="row-{starsClass(r)}">
+							<tr class="row-{starsClass(r)} row-clickable" onclick={() => toggleRow(i)} role="button" tabindex="0">
 								<td class="td-n">{i + 1}</td>
 								<td class="td-eva">{r.word}</td>
 								<td class="td-pre">{r.prefixes.length ? r.prefixes.join('+') : '—'}</td>
@@ -336,7 +426,7 @@
 									{#if r.r41.valid}
 										<span class="flag-pass">✓</span>
 									{:else}
-										<span class="flag-invalid">✗ ({r.r41.reason})</span>
+										<span class="flag-invalid">✗ ({r41Reason(r.r41)})</span>
 									{/if}
 								</td>
 								<td class="td-rule">
@@ -358,6 +448,29 @@
 									{/if}
 								</td>
 							</tr>
+							{#if expandedRow === i}
+								<tr class="detail-row">
+									<td colspan="10">
+										<div class="word-detail">
+											<strong>{C.wordDetail.heading}</strong>
+											<div class="wd-grid">
+												<span class="wd-label">{C.wordDetail.prefixes}</span>
+												<span>{r.prefixes.length ? r.prefixes.join(' → ') : '—'}</span>
+												<span class="wd-label">{C.wordDetail.root}</span>
+												<span class="td-eva">{r.root}</span>
+												<span class="wd-label">{C.wordDetail.consonants}</span>
+												<span>{r.rootCons != null ? `${r.rootCons} — ${r.rootCons <= 3 ? C.wordDetail.r40Cap : C.wordDetail.r40Pass}` : '—'}</span>
+												<span class="wd-label">{C.wordDetail.r41}</span>
+												<span>{r.r41.valid ? C.wordDetail.r41Valid : C.wordDetail.r41Invalid(r41Reason(r.r41))}</span>
+												<span class="wd-label">{C.wordDetail.d1}</span>
+												<span>{r.d1 ? '⚠' : '—'}</span>
+												<span class="wd-label">{C.wordDetail.d2}</span>
+												<span>{r.d2 ? '⚠' : '—'}</span>
+											</div>
+										</div>
+									</td>
+								</tr>
+							{/if}
 						{/each}
 					</tbody>
 				</table>
@@ -738,6 +851,141 @@
 	.ms-pass    { color: var(--gold); font-weight: 600; }
 	.ms-lex     { color: var(--red); font-size: var(--text-xs); font-style: italic; }
 
+	/* ── Seed control ───────────────────────────────────── */
+
+	.seed-group {
+		display: flex;
+		align-items: center;
+		gap: .3rem;
+	}
+
+	.seed-input {
+		width: 6rem;
+
+		&:disabled {
+			opacity: .6;
+			cursor: not-allowed;
+		}
+	}
+
+	.seed-toggle {
+		font-size: var(--text-sm);
+		padding: .15rem .4rem;
+		background: transparent;
+		border: 1px solid var(--border);
+		cursor: pointer;
+		line-height: 1;
+
+		&:hover {
+			background: var(--parch-d);
+		}
+	}
+
+	/* ── Baseline comparison ────────────────────────────── */
+
+	.baseline-section {
+		padding: .55rem .9rem;
+		border-top: 1px solid var(--parch-dk);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: .4rem .8rem;
+		font-size: var(--text-sm);
+		background: color-mix(in srgb, var(--blue) 4%, transparent);
+	}
+
+	.baseline-date {
+		color: var(--ink-f);
+		font-size: var(--text-xs);
+	}
+
+	.baseline-table {
+		flex: 1 1 100%;
+		font-size: var(--text-sm);
+
+		& td:first-child {
+			color: var(--ink-l);
+		}
+	}
+
+	.ds-delta {
+		display: inline-block;
+		margin-left: .35rem;
+		font-size: var(--text-xs);
+		font-weight: 600;
+		color: var(--green);
+
+		&.ds-delta-pos {
+			color: var(--red);
+		}
+	}
+
+	.ds-sep td {
+		padding: 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	/* ── Corpus validation ──────────────────────────────── */
+
+	.genval-section {
+		padding: .55rem .9rem;
+		border-top: 1px solid var(--parch-dk);
+		font-size: var(--text-sm);
+		background: color-mix(in srgb, var(--ink-f) 3%, transparent);
+	}
+
+	.genval-table {
+		font-size: var(--text-sm);
+		margin-top: .3rem;
+
+		& td:first-child {
+			color: var(--ink-l);
+		}
+	}
+
+	.genval-note {
+		display: block;
+		margin-top: .3rem;
+		color: var(--ink-f);
+		font-style: italic;
+	}
+
+	/* ── Clickable rows ─────────────────────────────────── */
+
+	.row-clickable {
+		cursor: pointer;
+
+		&:hover td {
+			filter: brightness(.97);
+		}
+	}
+
+	/* ── Word detail (expandable) ───────────────────────── */
+
+	.detail-row td {
+		background: var(--parch-d);
+		padding: .6rem .9rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.word-detail {
+		font-size: var(--text-sm);
+		line-height: 1.6;
+	}
+
+	.wd-grid {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: .2rem .8rem;
+		margin-top: .3rem;
+	}
+
+	.wd-label {
+		color: var(--ink-l);
+		font-size: var(--text-xs);
+		letter-spacing: .06em;
+	}
+
 	/* ── Print ──────────────────────────────────────────── */
 
 	.print-only { display: none; }
@@ -746,6 +994,9 @@
 		#gibberish .gib-intro,
 		#gibberish .gib-controls,
 		#gibberish .single-section,
+		#gibberish .baseline-section,
+		#gibberish .genval-section,
+		#gibberish .detail-row,
 		#gibberish .no-print { display: none !important; }
 
 		.print-only { display: flex !important; }

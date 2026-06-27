@@ -84,50 +84,58 @@ export const TRANSITIONS = {
 	'qo':   [['k', 35], ['ch', 25], ['l', 15], ['d', 15], ['t', 10]],
 };
 
-/** @param {[string,number][]} opts */
-export function weightedChoice(opts) {
+/**
+ * Mulberry32 seeded PRNG — produces deterministic floats in [0, 1).
+ * @param {number} seed
+ * @returns {() => number}
+ */
+export function createRng(seed) {
+	let s = seed | 0;
+	return () => {
+		s = (s + 0x6d2b79f5) | 0;
+		let t = Math.imul(s ^ (s >>> 15), 1 | s);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+/** @param {[string,number][]} opts @param {() => number} [rng] */
+export function weightedChoice(opts, rng = Math.random) {
 	let sum = 0;
 	for (const [,w] of opts) sum += w;
-	let r = Math.random() * sum;
+	let r = rng() * sum;
 	for (const [val, w] of opts) { r -= w; if (r < 0) return val; }
 	return opts[opts.length - 1][0];
 }
 
 /**
  * Generates a pseudo-word via the stochastic Markov transition matrix.
- * Produces significantly more realistic Hebrew phonographic structures
- * than a flat sampler, while staying within the EVA grapheme inventory.
+ * @param {() => number} [rng]
  */
-export function generateWord() {
-	// Stochastically determine the initial grapheme
-	let current = weightedChoice(STARTS);
+export function generateWord(rng = Math.random) {
+	let current = weightedChoice(STARTS, rng);
 	let word = current;
-
-	// 2–4 transition steps
-	const steps = 2 + Math.floor(Math.random() * 3);
-
+	const steps = 2 + Math.floor(rng() * 3);
 	for (let i = 0; i < steps; i++) {
-		// Look up transition probabilities; fall back to MIDDLES if no entry
 		const nextOptions = TRANSITIONS[current] || MIDDLES;
-		const next = weightedChoice(nextOptions);
+		const next = weightedChoice(nextOptions, rng);
 		word += next;
 		current = next;
 	}
-
-	// Append a valid word ending
-	word += weightedChoice(ENDINGS);
+	word += weightedChoice(ENDINGS, rng);
 	return word;
 }
 
 /**
  * GPA-1: discard any word that matches a real corpus token;
  * regenerate until a genuine hapax (0 corpus occurrences) is found.
- * @param {Set<string>} evaSet 
+ * @param {Set<string>} evaSet
+ * @param {() => number} [rng]
  */
-export function generateHapax(evaSet) {
+export function generateHapax(evaSet, rng = Math.random) {
 	let word;
 	let i = 0;
-	do { word = generateWord(); i++; }
+	do { word = generateWord(rng); i++; }
 	while (i < 30 && evaSet.has(word));
 	return word;
 }
@@ -232,8 +240,8 @@ export function computeRunStats(words) {
 	const invalid = words.filter(r => r.maxStars === 'ungültig').length;
 	const d1count = words.filter(r => r.d1).length;
 	const d2count = words.filter(r => r.d2).length;
-	const passRate = Math.round((passed + lexhits) / total * 100);
-	return { total, passed, lexhits, capped, invalid, d1count, d2count, passRate };
+	const fpRate = Math.round((passed + lexhits) / total * 100);
+	return { total, passed, lexhits, capped, invalid, d1count, d2count, fpRate };
 }
 
 // ── Entropy computation (OP3) ─────────────────────────────────────────────────
@@ -279,34 +287,72 @@ export function computeWordEntropy(words) {
 	return { H: +H.toFixed(3) };
 }
 
+// ── Corpus statistics for generator validation ───────────────────────────────
+
+/**
+ * @param {{ eva: string }[]} lexicon
+ * @returns {{ meanLength: number, graphEntropy: number, wordCount: number }}
+ */
+export function computeCorpusStats(lexicon) {
+	const words = lexicon.map(e => e.eva);
+	const lengths = words.map(w => w.length);
+	const meanLength = lengths.reduce((a, b) => a + b, 0) / lengths.length;
+	const { H: graphEntropy } = computeGraphemeEntropy(words);
+	return { meanLength, graphEntropy, wordCount: words.length };
+}
+
+/**
+ * Compare generated words against corpus statistics.
+ * @param {string[]} generatedWords
+ * @param {{ eva: string }[]} lexicon
+ * @returns {{ lengthDelta: number, entropyDelta: number, genMeanLength: number, corpusMeanLength: number, genEntropy: number, corpusEntropy: number }}
+ */
+export function validateGenerator(generatedWords, lexicon) {
+	const corpusStats = computeCorpusStats(lexicon);
+	const genLengths = generatedWords.map(w => w.length);
+	const genMeanLength = genLengths.reduce((a, b) => a + b, 0) / genLengths.length;
+	const { H: genEntropy } = computeGraphemeEntropy(generatedWords);
+	return {
+		lengthDelta: +(genMeanLength - corpusStats.meanLength).toFixed(2),
+		entropyDelta: +(genEntropy - corpusStats.graphEntropy).toFixed(3),
+		genMeanLength: +genMeanLength.toFixed(2),
+		corpusMeanLength: +corpusStats.meanLength.toFixed(2),
+		genEntropy: +genEntropy.toFixed(3),
+		corpusEntropy: +corpusStats.graphEntropy.toFixed(3),
+	};
+}
+
 // ── Protocol runner (10-pass process) ────────────────────────────────────────
 
 /**
  * Runs N protocol passes and returns per-run stats plus aggregate metrics.
- * @param {any[]} lexicon
+ * @param {{ eva: string }[]} lexicon
  * @param {number} [wordCount]
  * @param {number} [runCount]
+ * @param {number|null} [seed]
  */
-export function runProtocol(lexicon, wordCount = 50, runCount = 10) {
-	const evaSet = new Set(lexicon.map(/** @type {any} */ e => e.eva));
+export function runProtocol(lexicon, wordCount = 50, runCount = 10, seed = null) {
+	const rng = seed != null ? createRng(seed) : Math.random;
+	const evaSet = new Set(lexicon.map(e => e.eva));
 	const allRuns = Array.from({ length: runCount }, (_, i) => {
-		const words = Array.from({ length: wordCount }, () => analyzeWord(generateHapax(evaSet), lexicon));
-		const { total, passed, lexhits, capped, invalid, passRate } = computeRunStats(words);
+		const words = Array.from({ length: wordCount }, () => analyzeWord(generateHapax(evaSet, rng), lexicon));
 		const rawWords = words.map(r => r.word);
+		const { total, passed, lexhits, capped, invalid, d1count, d2count, fpRate } = computeRunStats(words);
 		const { H: graphH } = computeGraphemeEntropy(rawWords);
 		const { H: wordH } = computeWordEntropy(rawWords);
-		const rawUnfiltered = Array.from({ length: wordCount }, () => generateWord());
+		const rawUnfiltered = Array.from({ length: wordCount }, () => generateWord(rng));
 		const { H: graphH_raw } = computeGraphemeEntropy(rawUnfiltered);
-		return { run: i + 1, total, passRate, passed, lexhits, capped, invalid, graphH, wordH, graphH_raw };
+		return { run: i + 1, total, fpRate, passed, lexhits, capped, invalid, d1count, d2count, graphH, wordH, graphH_raw, words: rawWords };
 	});
-	const rates = allRuns.map(r => r.passRate);
+	const rates = allRuns.map(r => r.fpRate);
 	const mean  = rates.reduce((a, b) => a + b, 0) / rates.length;
 	const sd    = Math.sqrt(rates.map(r => (r - mean) ** 2).reduce((a, b) => a + b, 0) / rates.length);
 	const min   = Math.min(...rates);
 	const max   = Math.max(...rates);
-	const graphHs = allRuns.map(r => r.graphH);
-	const meanGraphH = +(graphHs.reduce((a, b) => a + b, 0) / graphHs.length).toFixed(3);
-	const graphHs_raw = allRuns.map(r => r.graphH_raw);
-	const meanGraphH_raw = +(graphHs_raw.reduce((a, b) => a + b, 0) / graphHs_raw.length).toFixed(3);
-	return { runs: allRuns, mean, sd, min, max, meanGraphH, meanGraphH_raw };
+	const meanGraphH     = +(allRuns.reduce((a, r) => a + r.graphH, 0) / allRuns.length).toFixed(3);
+	const meanGraphH_raw = +(allRuns.reduce((a, r) => a + r.graphH_raw, 0) / allRuns.length).toFixed(3);
+	const meanWordH      = +(allRuns.reduce((a, r) => a + r.wordH, 0) / allRuns.length).toFixed(3);
+	const allGenerated = allRuns.flatMap(r => r.words);
+	const genValidation = validateGenerator(allGenerated, lexicon);
+	return { runs: allRuns, mean, sd, min, max, meanGraphH, meanGraphH_raw, meanWordH, genValidation };
 }

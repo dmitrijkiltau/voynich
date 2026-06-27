@@ -104,16 +104,17 @@ const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
 export const STATS = {
-  version: '9.4.6',
+  version: '9.5.0',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'CardAccent-Komponente hinzugefügt, border-radius entfernt.',
-    'ContextPanel überarbeitet.',
-    'Button-Komponente hinzugefügt.',
-    '404-Fehlerseite verbessert.',
-    'FolioDetail und GrammarRulesSection gefixt.',
-    'Grammatik, Gibberish, Translator und Wortklassen gefixt.',
-    'Seitennavigation verbessert, weitere Folio-Overlays hinzugefügt.',
+    'GibberishTest: FP-Rate (Falsch-Positiv-Rate) ersetzt Pass-Rate.',
+    'GibberishTest: Seeded PRNG (mulberry32) für reproduzierbare Läufe.',
+    'GibberishTest: D1/D2-Protokollspalten, Wortentropie (wordH).',
+    'GibberishTest: Baseline-Vergleich via sessionStorage.',
+    'GibberishTest: Generator-Validierung (Wortlänge, Graphem-Entropie vs. Corpus).',
+    'GibberishTest: Pseudowort-Detailanalyse per Klick (interaktiver Einzeltest).',
+    'GibberishTest: Protokoll-Runner in gibberish.utils.js extrahiert, tote Code-Duplikation entfernt.',
+    'GibberishTest: Markdown-Export mit reproduzierbarem Seed-42-Protokoll (RAG-optimiert).',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
@@ -122,7 +123,7 @@ export const STATS = {
   backtest: '100%',
   backtestFraction: `Typ I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Typ II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
   backtestTotal: String(TESTED.length),
-  gibberishRate: '7,2 %',
+  gibberishRate: '8,6 % (Seed 42)',
   foliosA: buildFolioRangeStr(_aFolios),
   foliosB: buildFolioRangeStr(_bFolios),
   foliosAB: buildFolioRangeStr(_abFolios),

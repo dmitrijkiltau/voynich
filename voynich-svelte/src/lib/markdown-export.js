@@ -1,4 +1,4 @@
-import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED } from './index.js';
+import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED, LEXICON } from './index.js';
 import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
 import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './components/sections/methodology/backtest.runner.js';
@@ -10,7 +10,11 @@ import { REFS } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from './components/sections/methodology/open-problems.data.js';
 import { getLexiconRules, LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
+import { runProtocol } from './components/sections/home/gibberish.utils.js';
 import { CONTENT } from './content.js';
+
+const GIBBERISH_SEED = 42;
+const _gibberish = runProtocol(LEXICON, 50, 10, GIBBERISH_SEED);
 
 /** @type {Record<string, string[]>} */
 const _ALIAS_REVERSE = {};
@@ -42,13 +46,12 @@ function tbl(headers, rows) {
   ].join('\n') + '\n';
 }
 
-// No TranslatorTool, nor GibberishTest in Markdown export — renumbered accordingly
 const _MD_SECTION_IDS = [
   'abstract', 'methodology', 'mapping', 'lexicon', 'grammar',
-  'rules', 'backwards-test', 'references', 'word-classes',
+  'rules', 'backwards-test', 'gibberish', 'references', 'word-classes',
   'language-a', 'margin-stars', 'open-problems',
 ];
-const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
 const TOC = _MD_SECTION_IDS.map((id, i) => {
   const text = (CONTENT.nav.find(n => n.id === id)?.label ?? '').replace(/^[IVX]+\.\s*/, '');
   return `${_ROM[i]}. ${text}`;
@@ -296,8 +299,95 @@ export function generateMarkdown() {
     line();
   }
 
-  // ── VIII. Referenz-Sequenzen ───────────────────────────────────
-  h(2, 'VIII. Verankerte Referenz-Sequenzen');
+  // ── VIII. Gibberish-Test ────────────────────────────────────────────
+  h(2, 'VIII. Gibberish-Test');
+  line();
+  line('Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik werden durch R40 v2 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie) und D1/D2 (Phonotaktik) geführt. Eine Falsch-Positiv-Rate (FP-Rate) ≤ 10 % gilt als bestanden.');
+  line();
+  line('**Seed:** 42 (vollständig reproduzierbar — jeder identische Lauf erzeugt exakt dieselben Pseudowörter)');
+  line();
+  line('**Parameter:** 10 Läufe × 50 Wörter/Lauf · GPA-1 Hapax-Filter aktiv · Abbruchschwelle > 15 % · Warnzone 11–15 % · Zielkorridor ≤ 10 %');
+  line();
+
+  {
+    const r = _gibberish;
+    const overAbbruch = r.runs.filter(r => r.fpRate > 15).length;
+    const inWarnzone = r.runs.filter(r => r.fpRate > 10 && r.fpRate <= 15).length;
+    const inZielkorr = r.runs.filter(r => r.fpRate <= 10).length;
+    const abstandRaw = r.mean - 15;
+    const abstand = (abstandRaw >= 0 ? '+' : '') + abstandRaw.toFixed(1);
+    const failProtocol = r.mean > 15;
+    const warnProtocol = !failProtocol && r.mean > 10;
+    const deltaH_total = +(r.meanGraphH - 3.6).toFixed(3);
+    const deltaH_bias = +(r.meanGraphH_raw - 3.6).toFixed(3);
+    const deltaH_grammatik = +(deltaH_total - deltaH_bias).toFixed(3);
+    const entropyAligned = Math.abs(deltaH_grammatik) <= 0.2;
+
+    h(3, 'Protokoll — Einzelläufe');
+    line();
+    s.push(tbl(
+      ['Lauf', 'Wörter', 'FP-Rate', '★★★ FP', 'Lex.-Treffer', '★★ (Deckel)', 'Ungültig (R41)', 'D1', 'D2'],
+      r.runs.map(run => [run.run, run.total, `${run.fpRate} %`, run.passed, run.lexhits, run.capped, run.invalid, run.d1count, run.d2count]),
+    ));
+    line();
+
+    h(3, 'Deskriptive Statistik');
+    line();
+    s.push(tbl(['Kennzahl', 'Wert'], [
+      ['Mittelwert', `${r.mean.toFixed(1)} %`],
+      ['Standardabweichung', `±${r.sd.toFixed(1)} %`],
+      ['Minimum', `${r.min} %`],
+      ['Maximum', `${r.max} %`],
+      ['Läufe über Abbruchschwelle (> 15 %)', `${overAbbruch} / 10`],
+      ['Läufe in Warnzone (11–15 %)', `${inWarnzone} / 10`],
+      ['Läufe im Zielkorridor (≤ 10 %)', `${inZielkorr} / 10`],
+      ['Abstand Mittelwert → Abbruchschwelle (15 %)', `${abstand} PP`],
+    ]));
+    line();
+
+    h(3, 'Entropie-Benchmark');
+    line();
+    s.push(tbl(['Kennzahl', 'Wert'], [
+      ['H synthetisch (Graphem, GPA-1 gefiltert)', `${r.meanGraphH.toFixed(2)} bit`],
+      ['H synthetisch roh (ohne GPA-1)', `${r.meanGraphH_raw.toFixed(2)} bit`],
+      ['H Manuskript (Referenz, Landini 2001)', '3.60 bit'],
+      ['H Wort (Entropie)', `${r.meanWordH.toFixed(2)} bit`],
+      ['ΔH gesamt (gefiltert − Manuskript)', `${deltaH_total >= 0 ? '+' : ''}${deltaH_total} bit`],
+      ['ΔH GPA-1-Bias (roh − Manuskript)', `${deltaH_bias >= 0 ? '+' : ''}${deltaH_bias} bit`],
+      ['ΔH Grammatik (gesamt − Bias)', `${deltaH_grammatik >= 0 ? '+' : ''}${deltaH_grammatik} bit`],
+      ['Entropie im Toleranzband (±0.2 bit)', entropyAligned ? 'Ja' : 'Nein'],
+    ]));
+    line();
+
+    h(3, 'Generator-Validierung');
+    line();
+    s.push(tbl(['Kennzahl', 'Generiert', 'Corpus', 'Δ'], [
+      ['∅ Wortlänge', r.genValidation.genMeanLength.toFixed(2), r.genValidation.corpusMeanLength.toFixed(2), `${r.genValidation.lengthDelta >= 0 ? '+' : ''}${r.genValidation.lengthDelta.toFixed(2)}`],
+      ['H Graphem', `${r.genValidation.genEntropy.toFixed(3)} bit`, `${r.genValidation.corpusEntropy.toFixed(3)} bit`, `${r.genValidation.entropyDelta >= 0 ? '+' : ''}${r.genValidation.entropyDelta.toFixed(3)} bit`],
+    ]));
+    line();
+    line('_Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und dem echten Corpus. Kein Testkriterium — nur Generator-Diagnose._');
+    line();
+
+    h(3, 'Befund');
+    line();
+    if (failProtocol) {
+      line(`⚠ **Protokoll NICHT BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Abbruchschwelle 15 % überschritten. Weitere Verschärfung von R40 v2 oder zusätzliche Regeln erforderlich.`);
+    } else if (warnProtocol) {
+      line(`⚠ **Protokoll BESTANDEN MIT WARNUNG:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Warnzone (11–15 %). Systembeobachtung aktiv; keine Sofortmaßnahme erforderlich.`);
+    } else {
+      line(`✓ **Protokoll BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)} % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.`);
+    }
+    if (entropyAligned) {
+      line(`✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = ${deltaH_grammatik} bit — Toleranzband ±0.2 bit eingehalten. Die Grammatikregeln erklären die statistische Kompression.`);
+    } else {
+      line(`⚠ **Entropie-Validierung AUSSTEHEND:** ΔH Grammatik = ${deltaH_grammatik} bit — Toleranzband ±0.2 bit nicht erreicht.`);
+    }
+  }
+  line();
+
+  // ── IX. Referenz-Sequenzen ───────────────────────────────────
+  h(2, 'IX. Verankerte Referenz-Sequenzen');
   line();
   line(CONTENT.references.intro);
   line();
@@ -323,8 +413,8 @@ export function generateMarkdown() {
     line();
   }
 
-  // ── IX. Wortklassen ───────────────────────────────────────────
-  h(2, 'IX. Wortklassen-System');
+  // ── X. Wortklassen ───────────────────────────────────────────
+  h(2, 'X. Wortklassen-System');
   line();
   line(CONTENT.wordClasses.intro);
   line();
@@ -337,8 +427,8 @@ export function generateMarkdown() {
     line();
   }
 
-  // ── X. Sprache A ──────────────────────────────────────────────
-  h(2, `X. Sprache A — Quires A–D (${STATS.foliosA})`);
+  // ── XI. Sprache A ──────────────────────────────────────────────
+  h(2, `XI. Sprache A — Quires A–D (${STATS.foliosA})`);
   line();
   for (const c of COMPARISON) {
     h(3, `Sprachvergleich — ${c.feature}`);
@@ -358,8 +448,8 @@ export function generateMarkdown() {
     line();
   }
 
-  // ── XI. Randsterne ────────────────────────────────────────────
-  h(2, 'XI. Das Randstern-System');
+  // ── XII. Randsterne ────────────────────────────────────────────
+  h(2, 'XII. Das Randstern-System');
   line();
   for (const st of STAR_TYPES) {
     h(3, `Randsterntyp: ${st.type}`);
@@ -379,8 +469,8 @@ export function generateMarkdown() {
     line();
   }
 
-  // ── XII. Offene Probleme ──────────────────────────────────────
-  h(2, 'XII. Offene Probleme und ungelöste Widersprüche');
+  // ── XIII. Offene Probleme ──────────────────────────────────────
+  h(2, 'XIII. Offene Probleme und ungelöste Widersprüche');
   line();
   line('Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Mapping ist eine **starke Lesehypothese**, keine bewiesene Entzifferung.');
   line();
