@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Sorts every array in lexicon-data.js that contains `eva` entries
+ * Sorts every array in components/sections/lexicon/lexicon.data.js that contains `eva` entries
  * alphabetically by the `eva` field value.
  *
  * Arrays without `eva` entries (e.g. LEXICON spreads, LEXICON_ALIASES)
@@ -16,7 +16,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dir  = dirname(fileURLToPath(import.meta.url));
-const TARGET = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
+const TARGET = resolve(__dir, '../voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js');
 const DRY    = !process.argv.includes('--write');
 
 function extractEva(line) {

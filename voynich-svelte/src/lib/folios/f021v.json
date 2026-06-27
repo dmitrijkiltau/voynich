@@ -2,16 +2,40 @@
   "folio": "f21v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Gemeine Akelei (Aquilegia vulgaris)",
-    "botanicalId": null,
-    "alternatives": [],
+    "contentLabel": "Gemeine Akelei",
+    "botanicalId": "Aquilegia vulgaris",
+    "alternatives": [
+      {
+        "taxon": "Thalictrum aquilegiifolium"
+      },
+      {
+        "taxon": "Actaea spicata"
+      }
+    ],
     "petersenRef": null,
-    "pharmacology": null,
-    "signals": "einfachste Kolophon-Struktur im Corpus: 1 =-Marker (P.8, cho·l·kchochaiin=, 3 Wörter — neuer Rekord); chotshol Corpus-Erstbeleg P.6 (★★★ Kand.: alles-du-wirst-Scheol — intensivstes Negativ-Kompositum); daiin·daiin R19-Dopplung P.4 (2. Beleg → R19 ★★★ best.); doppeltes qokchy P.2; keeees Hapax P.3; s-Einschub R51 P.7 (2. Folio-Beleg → R51 ★★★); Bifolio bC4 vollständig",
+    "pharmacology": "Adstringierend, leicht diuretisch; in der mittelalterlichen Heilkunde bei Lebererkrankungen und Gelbsucht eingesetzt; Blüten antiskorbutil; Samen und Wurzel schwach toxisch",
+    "signals": "P.8: cho·l·kchochaiin= — Kolophon-Abschluss mit 3 Token und =-Marker (kürzester Kolophon-Paragraph im Corpus); P.6: chotshol (4/4 Transkriptoren), zweiter Corpusbeleg nach f49v P.4; P.4: daiin·daiin — Urteilsdoppelung (R19, 4/4 Transkriptoren); P.7: s·sheaiin-{plant} — s-Einschub vor {plant}-Marker (R51, 3/4 Transkriptoren); P.2: qokchy zweifach belegt; P.3: keeees (4/4 Transkriptoren), nur auf f21v belegt; {plant}-Marker in P.5, P.6, P.7 (Triebspitzen-Zone); Bifolio bC4 vollständig",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R19": "P.4: chol.daiin.daiin.chty — daiin·daiin-Dopplung in unmittelbarer Folge (Positionen 5–6); 4/4 Transkriptoren-Konsens (H/C/F/U).",
+      "R51": "P.7: otchy.s.sheaiin-{plant} — s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls).",
+      "R60": "Layout Typ A (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Bereich); RADIX (rund-knollig, hellbraun) ohne Textbelegung; FOLIA (Fiederblätter, tief türkis-grün) vollständig textfrei (Korollar 3); {plant}-Marker in P.5, P.6, P.7 referenzieren Triebspitzen-Zone."
+    },
+    "illustrationType": "Ganzseitige Pflanzenillustration mit aufrechtem Hauptstamm; zwei bis drei Paare symmetrisch angeordneter Fiederäste mit breiten, halbkreisförmigen Blättchen; mehrere glockenförmige Blüten mit blauen Blütenblättern und rot-orangen Kelchblättern an den Triebenden; runde Knollenwurzel am unteren Seitenrand; keine Hintergrundornamentik.",
+    "plantMorphology": {
+      "radix": "Rund-knollig, kompakt; hellbraun, ohne Farbmarkierung; am unteren Seitenrand platziert; vollständig textfrei.",
+      "caulis": "Aufrechter, schlanker Hauptstamm; verzweigt sich im oberen Bereich in Blütenstiele, im mittleren und unteren Bereich in zwei bis drei symmetrische Fiederast-Paare.",
+      "folia": "Doppelt gefiederte Blätter mit breiten, halbkreisförmig bis eiförmig gelappten Blättchen; tief türkis-grün koloriert mit hellem Mittelnerv; horizontal abstehend.",
+      "flosFructus": "Glockenförmige Blüten mit blauvioletten Kronblättern und rot-orangen Kelchblättern an den apikalen Triebenden; mehrere Blüten auf den Endästen verteilt.",
+      "coloring": "Kronblätter blauviolett; Kelchblätter rot-orange; Fiederblätter tief türkis-grün; Stängel und Triebe unkoloriert; Wurzel hellbraun."
+    },
+    "layoutStructure": "Textblock (P.1–P.8) vollständig im oberen Seitenbereich; Pflanzenillustration in der unteren Zwei-Drittel der Seite; {plant}-Marker in P.5, P.6, P.7 korrespondieren mit der Triebspitzen-Zone der Illustration (Layout Typ A)."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f021v_tr.txt",
     "date": "1998-12-06",

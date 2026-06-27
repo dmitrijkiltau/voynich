@@ -19,7 +19,7 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 | Type | Detection | Target |
 |---|---|---|
 | Folio (Section B) | `FIELDS: folio\|…`, `ICONOGRAPHIC_` or `ANALYSIS_` prefix | `folios/*.json` |
-| Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `lexicon-data.js` |
+| Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `components/sections/lexicon/lexicon.data.js` |
 | Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules.data.js` |
 | Grammar (Section D2) | `TARGET: GRAMMAR_SUFFIX` or `TARGET: GRAMMAR_PREFIX` | `grammar.data.js` |
 | Backtest (Section E) | `TARGET: BACKTEST` | `backtest-data.js` |
@@ -69,7 +69,7 @@ ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
 
 ## Lexicon
 
-The lexicon is stored in `voynich-svelte/src/lib/lexicon-data.js`. The following scripts can be used to manage it.
+The lexicon is stored in `voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js`. The following scripts can be used to manage it.
 
 ### Sort entries
 

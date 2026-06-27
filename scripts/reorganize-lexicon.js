@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Reorganizes voynich-svelte/src/lib/lexicon-data.js so that every non-stem
+ * Reorganizes voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js so that every non-stem
  * entry lives in an array whose name reflects the FIRST morph part.
  *
  * Naming rules:
@@ -22,7 +22,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dir  = dirname(fileURLToPath(import.meta.url));
-const TARGET = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
+const TARGET = resolve(__dir, '../voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js');
 const DRY      = !process.argv.includes('--write');
 const MIN_SIZE = parseInt(
   (process.argv.find(a => a.startsWith('--min-size=')) ?? '--min-size=3').split('=')[1], 10
@@ -150,7 +150,7 @@ const startIdx  = src.search(blockStart);
 const lexIdx    = src.search(lexiconMark);
 
 if (startIdx === -1 || lexIdx === -1) {
-  console.error('Could not find expected markers in lexicon-data.js');
+  console.error('Could not find expected markers in components/sections/lexicon/lexicon.data.js');
   process.exit(1);
 }
 

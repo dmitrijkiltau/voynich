@@ -4,7 +4,7 @@
  *
  * Handles:
  *   Folio blocks   (Section B) → voynich-svelte/src/lib/folios/*.json
- *   Lexicon blocks (Section C) → voynich-svelte/src/lib/lexicon-data.js
+ *   Lexicon blocks (Section C) → voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js
  *   Rules blocks   (Section D) → voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js
  *
  * Input may be raw code-block text, or a Markdown file whose fenced code blocks
@@ -22,10 +22,10 @@ import { fileURLToPath } from 'url';
 const __dir = dirname(fileURLToPath(import.meta.url));
 const DRY   = !process.argv.includes('--write');
 
-const LEXICON_PATH  = resolve(__dir, '../voynich-svelte/src/lib/lexicon-data.js');
+const LEXICON_PATH  = resolve(__dir, '../voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js');
 const RULES_PATH    = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js');
 const FOLIOS_DIR    = resolve(__dir, '../voynich-svelte/src/lib/folios');
-const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/backtest-data.js');
+const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/components/sections/methodology/backtest.data.js');
 const GRAMMAR_DATA_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar.data.js');
 
 // ── Generic helpers ───────────────────────────────────────────────────────────

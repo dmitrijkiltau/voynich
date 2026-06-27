@@ -46,7 +46,7 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 });
 
 // Merge folio-derived metadata into each lexicon entry.
-// Manual values in lexicon-data.js act as fallbacks/overrides:
+// Manual values in components/sections/lexicon/lexicon.data.js act as fallbacks/overrides:
 // - isAnchor        → always from Typ-I backtest
 // - r43             → always computed (≥2 folio JSONs contain the token)
 // - anchorFolio     → always computed first-occurrence
