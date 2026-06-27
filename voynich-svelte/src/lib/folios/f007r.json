@@ -21,9 +21,9 @@
     "illustrationType": "Einzelpflanze ganzseitig, strahlende Sternblüte (Nymphaea alba), ein zentraler senkrechter Stängel ohne Äste, keine Blätter sichtbar.",
     "hasPlantMarker": true,
     "rules": {
-      "R14": "Wurzel orangebraun/terrakotta, textfrei — Ebene 1.",
+      "R14": "Wurzel orangebraun/terrakotta, textfrei (Ebene 1).",
       "R16": "Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1).",
-      "R60": "RADIX orangebraun, textfrei (Ebene 1). Beleg dokumentiert."
+      "R60": "RADIX orangebraun, textfrei (Ebene 1)."
     },
     "plantMorphology": {
       "radix": "Orangebraun/terrakotta, gegabelt in zwei waagrechte Ausläufer (Stolfi: \"mousetails\"), Rhizomstruktur, textfrei.",

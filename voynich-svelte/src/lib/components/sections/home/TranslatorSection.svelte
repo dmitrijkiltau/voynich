@@ -227,7 +227,7 @@
 						<span class="lbl-2xs panel-label" id="lbl-input">{C.panels.input}</span>
 						<div class="input-col-badges">
 							{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
-								<Chip folio={loadedFolioId} corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
+								<Chip corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
 							{/if}
 							{#if totalWords > 0}
 								<Chip mono title={C.coverageAriaLabel(totalKnown, totalWords)}>{totalKnown}/{totalWords}</Chip>

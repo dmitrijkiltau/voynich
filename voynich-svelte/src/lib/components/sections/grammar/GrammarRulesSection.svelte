@@ -1,8 +1,9 @@
 <script>
 	import { STATS, RULES, RULES_CHANGELOG } from '$lib';
 	import { toStars } from '$lib';
-	import { folioSlug } from '$lib/eva-utils.js';
 	import Box from '$lib/components/Box.svelte';
+	import Button from '$lib/components/Button.svelte';
+	import FolioButton from '$lib/components/FolioButton.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { GRAMMAR_RULES_CONTENT as C } from './grammar-rules.content.js';
@@ -90,16 +91,16 @@
 	<div class="rules-filter hidden-print">
 		<ChipsSection label="Korpus">
 			{#each CORPUS_CHIPS as { corpus, variant } (corpus)}
-				<Chip {variant} active={filterCorpus === corpus} onclick={() => { filterCorpus = filterCorpus === corpus ? '' : corpus; }}>
+				<Button {variant} active={filterCorpus === corpus} onclick={() => { filterCorpus = filterCorpus === corpus ? '' : corpus; }}>
 					{corpus}
-				</Chip>
+				</Button>
 			{/each}
 		</ChipsSection>
 		<ChipsSection label="Konfidenz">
 			{#each STAR_OPTIONS as s (s)}
-				<Chip active={filterStars === s} onclick={() => { filterStars = filterStars === s ? 0 : s; }}>
+				<Button active={filterStars === s} onclick={() => { filterStars = filterStars === s ? 0 : s; }}>
 					{'★'.repeat(s)}{'☆'.repeat(5 - s)}
-				</Chip>
+				</Button>
 			{/each}
 		</ChipsSection>
 		{#if hasFilter}
@@ -142,7 +143,7 @@
 								{#each citations as c, i (i)}
 									{@const { folio, text } = parseCitationFolio(c)}
 									<li class:has-folio={!!folio}>
-										{#if folio}<Chip href="/folio/{folioSlug(folio)}" mono>{folio}</Chip>{/if}
+										{#if folio}<FolioButton {folio} mono>{folio}</FolioButton>{/if}
 										<span>{@html text}</span>
 									</li>
 								{/each}

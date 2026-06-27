@@ -1,65 +1,29 @@
 <script>
-  import { folioSlug } from '$lib/eva-utils';
-
 	/**
 	 * @type {{
 	 *   variant?: 'default' | 'red' | 'blue' | 'green' | 'gold',
 	 *   corpus?: 'A' | 'B' | 'AB',
-	 *   folio?: string,
-	 *   active?: boolean,
-	 *   disabled?: boolean,
 	 *   mono?: boolean,
 	 *   title?: string,
-	 *   href?: string,
-	 *   target?: string,
-	 *   onclick?: () => void,
 	 *   children: import('svelte').Snippet,
 	 * }}
 	 */
 	let {
 		variant = 'default',
 		corpus = undefined,
-		folio = undefined,
-		active = false,
-		disabled = false,
 		mono = false,
 		title = '',
-		href = '',
-		target = '',
-		onclick = undefined,
 		children,
 	} = $props();
 
 	const chipClass = () => `chip--${(corpus && (corpus === 'A' ? 'blue' : corpus === 'B' ? 'green' : 'gold')) ?? variant}`;
 </script>
 
-{#if href || (folio && folio.startsWith('f'))}
-<a
-	type="button"
-	href={(folio && ('/folio/' + folioSlug(folio))) ?? href}
-	target={target}
-	class="chip {chipClass()}"
-	class:chip--mono={mono}
-	class:chip--active={active}
-	{title}
->{@render children()}</a>
-{:else if onclick}
-<button
-	type="button"
-	class="chip {chipClass()}"
-	class:chip--mono={mono}
-	class:chip--active={active}
-	{disabled}
-	{title}
-	{onclick}
->{@render children()}</button>
-{:else}
 <span
 	class="chip {chipClass()}"
 	class:chip--mono={mono}
 	{title}
 >{@render children()}</span>
-{/if}
 
 <style>
 	/* ── Base (meta-badge foundation) ─────────────── */
@@ -80,36 +44,7 @@
 		color: var(--ink-l);
 	}
 
-	a.chip {
-		text-decoration: none;
-	}
-
 	.chip--mono { font-family: var(--font-mono); }
-
-	/* ── Interactive ─────────────────────────────── */
-
-	button.chip, a.chip {
-		background: rgba(255, 255, 255, .45);
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&:hover {
-			background: rgba(255, 255, 255, .9);
-			border-color: var(--border);
-			color: var(--ink);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: 1px;
-		}
-
-		&:disabled {
-			opacity: .3;
-			cursor: not-allowed;
-			pointer-events: none;
-		}
-	}
 
 	/* ── Variant colors ──────────────────────────── */
 
@@ -141,26 +76,4 @@
 		font-weight: 600;
 	}
 
-	/* ── Active states (buttons only) ───────────── */
-
-	button.chip--active, a.chip--active {
-		background: var(--red) !important;
-		border-color: var(--red) !important;
-		color: white !important;
-	}
-
-	button.chip--blue.chip--active {
-		background: var(--blue) !important;
-		border-color: var(--blue) !important;
-	}
-
-	button.chip--green.chip--active {
-		background: var(--green) !important;
-		border-color: var(--green) !important;
-	}
-
-	button.chip--gold.chip--active {
-		background: var(--gold) !important;
-		border-color: var(--gold) !important;
-	}
 </style>

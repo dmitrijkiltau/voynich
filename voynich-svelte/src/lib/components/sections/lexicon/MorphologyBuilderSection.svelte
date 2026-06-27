@@ -2,7 +2,7 @@
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { STEM_WORDS } from '$lib/components/sections/lexicon/lexicon.data.js';
 	import { MORPHOLOGY_BUILDER_CONTENT as C } from './morphology-builder.content.js';
-	import Chip from '$lib/components/Chip.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 
 	// ── Slot state ─────────────────────────────────────────────────────────────
@@ -149,7 +149,7 @@
 		<!-- ── Preset examples ── -->
 		<ChipsSection label={C.controls.examples}>
 			{#each EXAMPLES as ex (ex.label)}
-				<Chip mono onclick={() => loadPreset(ex)}>{ex.label}</Chip>
+				<Button mono onclick={() => loadPreset(ex)}>{ex.label}</Button>
 			{/each}
 		</ChipsSection>
 
@@ -157,8 +157,8 @@
 		<div class="controls">
 
 			<ChipsSection label={C.controls.shell1}>
-				<Chip variant="blue" mono active={shell1 === 'none'} onclick={() => shell1 = 'none'}>{C.controls.none}</Chip>
-				<Chip variant="blue" mono active={shell1 === 'd-'}   onclick={() => shell1 = 'd-'}>d-</Chip>
+				<Button variant="blue" mono active={shell1 === 'none'} onclick={() => shell1 = 'none'}>{C.controls.none}</Button>
+				<Button variant="blue" mono active={shell1 === 'd-'}   onclick={() => shell1 = 'd-'}>d-</Button>
 			</ChipsSection>
 
 			<div class="ctrl-group">
@@ -171,14 +171,14 @@
 			</div>
 
 			<ChipsSection label={C.controls.verbPrefix}>
-				<Chip variant="gold" mono active={verbPre === 'none'} onclick={() => verbPre = 'none'}>{C.controls.none}</Chip>
-				<Chip variant="gold" mono active={verbPre === 'y-'}   onclick={() => verbPre = 'y-'}>y-</Chip>
-				<Chip variant="gold" mono active={verbPre === 't-'}   onclick={() => verbPre = 't-'}>t-</Chip>
+				<Button variant="gold" mono active={verbPre === 'none'} onclick={() => verbPre = 'none'}>{C.controls.none}</Button>
+				<Button variant="gold" mono active={verbPre === 'y-'}   onclick={() => verbPre = 'y-'}>y-</Button>
+				<Button variant="gold" mono active={verbPre === 't-'}   onclick={() => verbPre = 't-'}>t-</Button>
 			</ChipsSection>
 
 			<ChipsSection label={C.controls.modifier}>
-				<Chip variant="green" mono active={modifier === 'none'} onclick={() => modifier = 'none'}>{C.controls.none}</Chip>
-				<Chip variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Chip>
+				<Button variant="green" mono active={modifier === 'none'} onclick={() => modifier = 'none'}>{C.controls.none}</Button>
+				<Button variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Button>
 			</ChipsSection>
 
 			<div class="ctrl-group">

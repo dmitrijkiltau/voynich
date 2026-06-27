@@ -5,9 +5,9 @@
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { onMount } from 'svelte';
 	import { toStars, starRating } from '$lib';
-	import { folioSlug } from '$lib/eva-utils.js';
-	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
+	import FolioButton from '$lib/components/FolioButton.svelte';
+	import RuleButton from '$lib/components/RuleButton.svelte';
 	import PageNav from '$lib/components/PageNav.svelte';
 	import PageFooter from '$lib/components/PageFooter.svelte';
 
@@ -117,9 +117,9 @@
 
 						<dt>Anker-Folio</dt>
 						<dd>
-							<Chip href={'/folio/' + folioSlug(entry().anchorFolio.replace(/\s.+/, '').trim())}>
+							<FolioButton folio={entry().anchorFolio.replace(/\s.+/, '').trim()}>
 								{entry().anchorFolio}
-							</Chip>
+							</FolioButton>
 						</dd>
 
 						<dt>Vorkommen</dt>
@@ -133,7 +133,7 @@
 					<h2 class="lbl-xs section-title">Grammatik</h2>
 					<div class="chip-row">
 						{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
-							<Chip variant="red" href="/grammatik#{ruleId}">{ruleId}</Chip>
+							<RuleButton id={ruleId}>{ruleId}</RuleButton>
 						{/each}
 					</div>
 				</section>
@@ -144,7 +144,7 @@
 					<h2 class="lbl-xs section-title">Evidenz</h2>
 					<ChipsSection>
 						{#each entryEvidenceFolios as evidence (evidence)}
-							<Chip href="/folio/{folioSlug(evidence.replace(/\s.+/, '').trim())}">{evidence}</Chip>
+							<FolioButton folio={evidence.replace(/\s.+/, '').trim()}>{evidence}</FolioButton>
 						{/each}
 					</ChipsSection>
 				</section>

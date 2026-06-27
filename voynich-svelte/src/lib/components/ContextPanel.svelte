@@ -2,7 +2,9 @@
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { toStars } from '$lib';
 	import Chip from '$lib/components/Chip.svelte';
-	import { folioSlug } from '$lib/eva-utils.js';
+	import FolioButton from '$lib/components/FolioButton.svelte';
+	import LexiconButton from '$lib/components/LexiconButton.svelte';
+	import RuleButton from '$lib/components/RuleButton.svelte';
 </script>
 
 <div class="panel-overlay" class:visible={contextPanel.open} onclick={() => contextPanel.close()} aria-hidden="true"></div>
@@ -69,7 +71,7 @@
 						<span class="section-label">Regeln</span>
 						<div class="chip-row">
 							{#each entry.rulesApplied as rule (rule)}
-								<a href="/grammatik#{rule}" class="rule-link chip chip--red">{rule}</a>
+								<RuleButton id={rule}>{rule}</RuleButton>
 							{/each}
 						</div>
 					</div>
@@ -79,7 +81,7 @@
 					<div class="lexicon-field">
 						<span class="section-label">Vorkommen</span>
 						{#if entry.anchorFolio}
-							<a href={'/folio/' + folioSlug(entry.anchorFolio.replace(/\s.+/, '').trim())} class="folio-chip">{entry.anchorFolio}</a>
+							<FolioButton folio={entry.anchorFolio.replace(/\s.+/, '').trim()}>{entry.anchorFolio}</FolioButton>
 						{/if}
 						{#if entry.folioCount > 1}
 							<span class="folio-count">+{entry.folioCount - 1} weitere</span>
@@ -126,7 +128,7 @@
 						<span class="section-label">Tokens</span>
 						<div class="chip-row">
 							{#each rule.tokens as token (token)}
-								<a href={'/lexikon/' + token} class="rule-link chip chip--mono">{token}</a>
+								<LexiconButton eva={token} mono>{token}</LexiconButton>
 							{/each}
 						</div>
 					</div>
@@ -152,7 +154,7 @@
 				{/if}
 
 				<div class="rule-footer">
-					<a href="/grammatik#{rule.id}" class="panel-action-link">Vollständige Regel anzeigen →</a>
+					<a href="/grammatik#{rule.id}" class="panel-action-link" onclick={() => contextPanel.close()}>Vollständige Regel anzeigen →</a>
 				</div>
 			</div>
 
@@ -173,7 +175,7 @@
 		z-index: calc(var(--z-nav) - 1);
 
 		&.visible {
-			@media (max-width: 1024px) { display: block; }
+			display: block;
 		}
 	}
 
@@ -379,56 +381,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: .25rem;
-	}
-
-	.rule-link {
-		text-decoration: none;
-		min-width: 28px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: .3rem .4rem 0.2rem;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: .04em;
-		line-height: 1;
-		white-space: nowrap;
-		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-md);
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&.chip--red {
-			background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
-			border-color: color-mix(in srgb, var(--red) 30%, transparent);
-			color: var(--red);
-
-			&:hover {
-				background: color-mix(in srgb, var(--red) 20%, var(--parch-d));
-			}
-		}
-
-		&.chip--mono {
-			font-family: var(--font-mono);
-		}
-	}
-
-	.folio-chip {
-		display: inline-flex;
-		align-items: center;
-		padding: .2rem .45rem;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
-		background: var(--parch-d);
-		color: var(--ink);
-		text-decoration: none;
-		transition: all var(--t-fast);
-
-		&:hover {
-			background: color-mix(in srgb, var(--border) 20%, var(--parch));
-		}
 	}
 
 	.folio-count {

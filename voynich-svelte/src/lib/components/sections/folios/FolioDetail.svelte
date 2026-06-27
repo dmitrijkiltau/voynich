@@ -2,8 +2,8 @@
   import { FOLIO_PAGES } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl } from '$lib/eva-utils.js';
-  import Chip from '../../Chip.svelte';
   import ChipsSection from '../../ChipsSection.svelte';
+  import RuleButton from '../../RuleButton.svelte';
 
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
 
@@ -151,10 +151,12 @@
             </div>
           {/if}
 
-          {#if ico.rules?.length}
+          {#if ico.rules}
             <ChipsSection label="Ikonographische Regeln">
-              {#each (Array.isArray(ico.rules) ? ico.rules.map((/** @type {string} */ r) => [r, '']) : Object.entries(ico.rules)) as ruleId (ruleId)}
-                <Chip variant="red" href="/grammatik#{ruleId}">{ruleId}</Chip>
+              {#each Object.entries(ico.rules) as [ruleId, rule] (ruleId)}
+                <div class="ico-rule">
+                  <RuleButton id={ruleId}>{ruleId}</RuleButton><small>{rule}</small>
+                </div>
               {/each}
             </ChipsSection>
           {/if}
@@ -381,6 +383,21 @@
       font-size: var(--text-xs);
       color: var(--ink-l);
       line-height: 1.5;
+    }
+
+    & .ico-rule {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+
+      & small {
+        font-family: var(--font-mono);
+        font-size: var(--text-2xs);
+        text-wrap: balance;
+        color: var(--ink-f);
+        line-height: 1.4;
+        margin-right: 3em;
+      }
     }
 
     & .ico-bullets {

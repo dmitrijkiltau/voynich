@@ -4,7 +4,9 @@
 	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { LEXICON_CONTENT as C } from './lexicon.content.js';
 	import { SvelteSet } from 'svelte/reactivity';
+	import Button from '$lib/components/Button.svelte';
 	import Chip from '$lib/components/Chip.svelte';
+	import RuleButton from '$lib/components/RuleButton.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { toStars } from '$lib';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
@@ -254,17 +256,17 @@
 
 				<ChipsSection label={C.filter.prefix}>
 					{#each GRAMMAR_PREFIXES as pfx ('pfx-' + pfx.eva)}
-						<Chip mono active={filter === pfx.eva} title={pfx.fn}
+						<Button mono active={filter === pfx.eva} title={pfx.fn}
 							disabled={!available.prefixes[pfx.eva] && filter !== pfx.eva}
-							onclick={() => toggleChip(pfx.eva)}>{pfx.eva}</Chip>
+							onclick={() => toggleChip(pfx.eva)}>{pfx.eva}</Button>
 					{/each}
 				</ChipsSection>
 
 				<ChipsSection label={C.filter.suffix}>
 					{#each GRAMMAR_SUFFIXES as sfx ('sfx-' + sfx.eva)}
-						<Chip mono active={filterSfxChip === sfx.eva} title={sfx.fn}
+						<Button mono active={filterSfxChip === sfx.eva} title={sfx.fn}
 							disabled={!available.suffixes[sfx.eva] && filterSfxChip !== sfx.eva}
-							onclick={() => toggleSfxChip(sfx.eva)}>{sfx.eva}</Chip>
+							onclick={() => toggleSfxChip(sfx.eva)}>{sfx.eva}</Button>
 					{/each}
 				</ChipsSection>
 
@@ -280,30 +282,30 @@
 
 				<ChipsSection label={C.filter.rules}>
 					{#each ALL_RULES as rule (rule)}
-						<Chip mono active={filterRulesSet.has(rule)}
+						<Button mono active={filterRulesSet.has(rule)}
 							disabled={!available.rules[rule] && !filterRulesSet.has(rule)}
-							onclick={() => toggleRule(rule)}>{rule}</Chip>
+							onclick={() => toggleRule(rule)}>{rule}</Button>
 					{/each}
 				</ChipsSection>
 
 				<ChipsSection label={C.filter.starsMin}>
 					{#each [1, 2, 3, 4, 5] as s (s)}
-						<Chip mono active={filterStarsSet.has(s)}
+						<Button mono active={filterStarsSet.has(s)}
 							disabled={!available.confidenceStars[s] && !filterStarsSet.has(s)}
-							onclick={() => toggleStars(s)}>{'★'.repeat(s)}</Chip>
+							onclick={() => toggleStars(s)}>{'★'.repeat(s)}</Button>
 					{/each}
 				</ChipsSection>
 
 				<ChipsSection label={C.filter.corpus}>
 					{#each /** @type {('A' | 'B' | 'AB')[]} */ (['A', 'B', 'AB']) as ct (ct)}
-						<Chip
+						<Button
 							variant={ct === 'A' ? 'blue' : ct === 'B' ? 'green' : 'gold'}
 							mono
 							active={filterCorpus === ct}
 							onclick={() => {
 								// @ts-ignore
 								filterCorpus = filterCorpus === ct ? '' : ct;
-							}}>{ct}</Chip>
+							}}>{ct}</Button>
 					{/each}
 				</ChipsSection>
 			</div>
@@ -422,7 +424,7 @@
 												{#if rules.length}
 													<ChipsSection>
 														{#each rules as rule ('rule-' + rule)}
-															<Chip variant="red" href="/grammatik#{rule}">{rule}</Chip>
+															<RuleButton id={rule}>{rule}</RuleButton>
 														{/each}
 													</ChipsSection>
 												{/if}

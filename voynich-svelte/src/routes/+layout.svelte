@@ -5,7 +5,6 @@
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
 	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
 	import LandingHeader from '$lib/components/LandingHeader.svelte';
-	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 
 	let { children } = $props();
@@ -40,17 +39,7 @@
 		return () => window.removeEventListener('keydown', onKeydown);
 	});
 
-	// Sync panel open state to a CSS custom property on <html>
-	$effect(() => {
-		const root = document.documentElement;
-		if (contextPanel.open) {
-			root.style.setProperty('--context-panel-width', 'var(--context-panel-w)');
-			root.style.setProperty('--context-panel-padding', 'var(--context-panel-w)');
-		} else {
-			root.style.setProperty('--context-panel-width', '0px');
-			root.style.setProperty('--context-panel-padding', '0px');
-		}
-	});
+
 </script>
 
 <div class="reading-progress" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin="0" aria-valuemax="100" aria-label="Lesefortschritt">

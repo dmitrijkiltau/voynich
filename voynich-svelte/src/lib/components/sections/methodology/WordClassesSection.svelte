@@ -3,7 +3,7 @@
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
-	import Chip from '$lib/components/Chip.svelte';
+	import RuleButton from '$lib/components/RuleButton.svelte';
 	import { WORD_CLASSES_CONTENT as C } from './word-classes.content.js';
 	import { LEXICON } from '$lib';
 
@@ -44,7 +44,7 @@
 							{#if c.rules?.length}
 								<div class="class-rules">
 									{#each c.rules as rule (rule)}
-										<Chip mono href="/grammatik#{rule}">{rule}</Chip>
+										<RuleButton id={rule} mono>{rule}</RuleButton>
 									{/each}
 								</div>
 							{/if}

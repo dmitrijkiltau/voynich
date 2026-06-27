@@ -1,7 +1,7 @@
 <script>
 	import { STATS, isConf5, toStars, COMPARISON, FOLIOS, CONCLUSION } from '$lib';
 	import Box from '$lib/components/Box.svelte';
-	import Chip from '$lib/components/Chip.svelte';
+	import FolioButton from '$lib/components/FolioButton.svelte';
 	import { LANG_A_CONTENT as C } from './language-a.content.js';
 </script>
 
@@ -52,7 +52,7 @@
 					{#each FOLIOS as f (f.folio)}
 						<tr>
 							<td class="folio-cell">
-								<Chip folio={f.folio}>{f.folio}</Chip>
+								<FolioButton folio={f.folio}>{f.folio}</FolioButton>
 							</td>
 							<td>{f.plant}</td>
 							<td class="note-cell">{f.signal}</td>
