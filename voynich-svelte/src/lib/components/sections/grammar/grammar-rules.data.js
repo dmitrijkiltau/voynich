@@ -219,7 +219,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<span class="eva">dy × n</span> — Genitivkette als Intensitätsskala',
     syntax: '×1 = Standard; ×2 = Emphase; ×3 = absoluter Superlativ; <em>Fusioniertes Token <span class="eva">dydyd</span> möglich — ändert Intensitätssemantik nicht (Einzelbeleg f1r P3.17, ex R32, v8.1)</em>',
-    notes: 'f14r P.10, f14v P.7 (×2); f14v P.6 (×3, einmalig)',
+    notes: 'f1r P3.17: dydyd — Fusion zweier dy-Marker zu einem Token (Einzelbeleg; Intensitätssemantik ×2-äquivalent)',
     confidenceStars: 3,
   },
   {

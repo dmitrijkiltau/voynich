@@ -2,16 +2,34 @@
   "folio": "f14v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
     "contentLabel": "Farn-Typ (Dryopteris-Gruppe)",
     "botanicalId": null,
     "alternatives": [],
     "petersenRef": null,
-    "pharmacology": null,
-    "signals": "dam (Blut-Triade P.8, Erstbeleg Quire B); dchckhy= (Intensiv-Siegel); Dreisegment-Kolophon; dy×3 (R25)",
-    "confidenceStars": 3
+    "pharmacology": "Anthelminthikum (Wurmmittel); das Rhizom von Farnpflanzen der Dryopteris-Gruppe enthält phloroglucinolhaltige Wirkstoffe mit parasitizidem Potenzial und war in mittelalterlichen Pharmakopöen als Mittel gegen Darmparasiten geführt",
+    "signals": "dam (Blut-Triade P.8: dol·dair·dam); dchckhy= (Intensiv-Diagnosekolophon P.9); Dreisegment-Abschluss P.8–P.9; dy×3 P.6 + dy×2 P.7; RADIX textfrei (dunkelrot, breites Rhizom mit fingerartigen Ausläufern)",
+    "confidenceStars": "★★★"
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R16": "P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung.",
+      "R21": "Finaler Kolophon-Abschluss P.9: dchckhy= (Intensiv-Diagnosekolophon von tiefer Blässe); H/C/F/U 4/4 einig; einziger =-Marker auf dem Folio.",
+      "R25": "P.6: dy·dy·dy (×3, absoluter Superlativ der Genitivkette; H/C/F/U 4/4 einig). P.7: dy·dy (×2, Emphase; H/C/F/U 4/4 einig).",
+      "R60": "RADIX (dunkelrot/terrakottafarben, breites Rhizom mit mehreren kurzen fingerartigen Ausläufern) vollständig textfrei (Ebene 1); CAULIS/FOLIA textfrei (Korollar 3); Layout Typ A (gesamter Textblock im Apex-Bereich; Pflanzenillustration nimmt untere drei Viertel der Seite ein)."
+    },
+    "illustrationType": "Zweigliedrige Farnpflanzendarstellung: zwei symmetrische Frondenstängel mit spiralförmig eingerollten Fiddelköpfen, die aus einem gemeinsamen breiten Rhizom aufsteigen; gesamter Textblock im oberen Seitenbereich.",
+    "plantMorphology": {
+      "radix": "Breites, dunkelrotes (terrakottafarbenes) Rhizom mit mehreren kurzen, fingerartigen Ausläufern; fest und knollig; kein Textbezug.",
+      "caulis": "Zwei separate, aufrechte grüne Stiele, die symmetrisch aus dem gemeinsamen Rhizom aufsteigen und je eine Frondenbasis bilden.",
+      "folia": "Gefiederte (pinnate) grüne Wedel mit tief eingeschnittenem, gezähntem Blattrand; typische Farnblattmorphologie der Dryopteris-Gruppe.",
+      "flosFructus": "Spiralförmig eingerollte Farnwedel-Fiddelköpfe (Jungwedel/Croziers) auf kurzen Stielen; gräulich-weiß mit einzelnen blauen Punktakzenten; an den Frondenstielenden und auf seitlichen Stielen; kein Blütenorgan vorhanden.",
+      "coloring": "Wedel dunkelgrün; Rhizom dunkelrot/terrakotta; Fiddelköpfe gräulich-weiß mit blauen Einzelpunkten."
+    },
+    "layoutStructure": "Layout Typ A (Apex-Textblock): gesamter Text (P.1–P.9) im oberen Viertel der Seite konzentriert; Pflanzenillustration nimmt die unteren drei Viertel ein. In P.8 zwei {plant}-Marker auf gleicher Zeilenhöhe (Dreisegment-Struktur: Diagnose · Brücke · Prognose); P.9 mit medialem {plant}-Marker vor dchckhy= (Kolophon-Abschluss). Kein Text auf Stängel-, Blatt- oder Rhizomhöhe."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f014v_tr.txt",
     "date": "1998-12-06",
