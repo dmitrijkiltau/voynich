@@ -5,6 +5,35 @@
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import LexiconButton from '$lib/components/LexiconButton.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
+
+	const PANEL_EVIDENCE_LIMIT = 6;
+	const PANEL_CITATION_LIMIT = 4;
+
+	const evidenceFolios = $derived(
+		contextPanel.type === 'lexicon' && contextPanel.data?.evidence
+			? contextPanel.data.evidence.split(/,(?![^(]*\))/).map(/** @type {(s: string) => string} */ s => s.trim())
+			: []
+	);
+
+	const ruleCitations = $derived(
+		contextPanel.type === 'rule' && contextPanel.data?.evidence
+			? contextPanel.data.evidence.split(';').map(/** @type {(s: string) => string} */ s => s.trim()).filter(Boolean)
+			: []
+	);
+
+	let citationsExpanded = $state(false);
+
+	$effect(() => { if (contextPanel.open) citationsExpanded = false; });
+
+	/**
+	 * @param {string} citation
+	 * @returns {{ folio: string | null, text: string }}
+	 */
+	function parseCitationFolio(citation) {
+		const m = citation.match(/^(f\d+[rv]):\s*([\s\S]*)/);
+		if (m) return { folio: m[1], text: m[2] };
+		return { folio: null, text: citation };
+	}
 </script>
 
 <div class="panel-overlay" class:visible={contextPanel.open} onclick={() => contextPanel.close()} aria-hidden="true"></div>
@@ -12,11 +41,9 @@
 <aside class="context-panel" class:open={contextPanel.open} aria-label="Kontext-Panel">
 	<div class="panel-header">
 		<button class="panel-back" onclick={() => contextPanel.close()} aria-label="Schließen">
-			<div class="panel-close-icon">←</div>
-			<span class="panel-close-label">Schließen</span>
+			←
 		</button>
 		<span class="panel-badge">{contextPanel.type === 'lexicon' ? 'Lexikon' : 'Regel'}</span>
-		<h2 class="panel-title">{contextPanel.title}</h2>
 	</div>
 
 	<div class="panel-body">
@@ -77,22 +104,22 @@
 					</div>
 				{/if}
 
-				{#if entry.anchorFolio || entry.folioCount}
+				{#if evidenceFolios.length}
 					<div class="lexicon-field">
-						<span class="section-label">Vorkommen</span>
-						{#if entry.anchorFolio}
-							<FolioButton folio={entry.anchorFolio.replace(/\s.+/, '').trim()}>{entry.anchorFolio}</FolioButton>
-						{/if}
-						{#if entry.folioCount > 1}
-							<span class="folio-count">+{entry.folioCount - 1} weitere</span>
-						{/if}
-					</div>
-				{/if}
-
-				{#if entry.evidence}
-					<div class="lexicon-field">
-						<span class="section-label">Evidenz</span>
-						<span class="section-value evidence-text">{entry.evidence}</span>
+						<span class="section-label">
+							Evidenz
+							{#if entry.folioCount}
+								<span class="evidence-meta">({entry.folioCount} {entry.folioCount === 1 ? 'Folio' : 'Folios'})</span>
+							{/if}
+						</span>
+						<div class="chip-row">
+							{#each evidenceFolios.slice(0, PANEL_EVIDENCE_LIMIT) as ev (ev)}
+								<FolioButton folio={ev.replace(/\s.+/, '').trim()}>{ev.replace(/\s.+/, '').trim()}</FolioButton>
+							{/each}
+							{#if evidenceFolios.length > PANEL_EVIDENCE_LIMIT}
+								<span class="folio-count">+{evidenceFolios.length - PANEL_EVIDENCE_LIMIT} weitere</span>
+							{/if}
+						</div>
 					</div>
 				{/if}
 
@@ -109,6 +136,10 @@
 						<a href={'/lexikon/' + entry.relatedTo.eva} class="related-link">{entry.relatedTo.eva} ({entry.relatedTo.type})</a>
 					</div>
 				{/if}
+
+				<div class="panel-footer">
+					<a href={'/lexikon/' + encodeURIComponent(entry.eva)} class="panel-action-link" onclick={() => contextPanel.close()}>Vollständiger Eintrag →</a>
+				</div>
 			</div>
 
 		{:else if contextPanel.type === 'rule' && contextPanel.data}
@@ -139,17 +170,25 @@
 					<div class="section-value syntax">{@html rule.syntax}</div>
 				</div>
 
-				{#if rule.evidence}
+				{#if ruleCitations.length}
 					<div class="rule-section">
 						<span class="section-label">Evidenz</span>
-						<div class="section-value evidence-text">{rule.evidence}</div>
-					</div>
-				{/if}
-
-				{#if rule.notes}
-					<div class="rule-section">
-						<span class="section-label">Notizen</span>
-						<div class="section-value">{rule.notes}</div>
+						<div class="syntax">
+							<ul class="citation-list" class:is-collapsed={!citationsExpanded && ruleCitations.length > PANEL_CITATION_LIMIT}>
+								{#each ruleCitations as c, i (i)}
+									{@const { folio, text } = parseCitationFolio(c)}
+									<li class:has-folio={!!folio}>
+										{#if folio}<FolioButton {folio} mono>{folio}</FolioButton>{/if}
+										<span>{@html text}</span>
+									</li>
+								{/each}
+							</ul>
+							{#if ruleCitations.length > PANEL_CITATION_LIMIT}
+								<button class="expand-btn" onclick={() => citationsExpanded = !citationsExpanded}>
+									{citationsExpanded ? '▲ weniger' : `+${ruleCitations.length - PANEL_CITATION_LIMIT} weitere`}
+								</button>
+							{/if}
+						</div>
 					</div>
 				{/if}
 
@@ -211,41 +250,33 @@
 	.panel-header {
 		display: flex;
 		align-items: center;
+		justify-content: space-between;
 		gap: .6rem;
 		padding: 1rem 1.2rem;
 		border-bottom: 1px solid var(--border);
 		flex-shrink: 0;
-	}
 
-	.panel-back {
-		display: flex;
-		align-items: center;
-		gap: .3rem;
-		padding: .3rem .5rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
-		background: var(--parch-d);
-		cursor: pointer;
-		transition: all var(--t-fast);
-		flex-shrink: 0;
+		& .panel-back {
+			display: flex;
+			align-items: center;
+			gap: .3rem;
+			padding: .3rem .5rem;
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			color: var(--ink-f);
+			border: 1px solid var(--parch-dk);
+			border-radius: var(--radius);
+			background: var(--parch-d);
+			cursor: pointer;
+			transition: all var(--t-fast);
+			flex-shrink: 0;
 
-		&:hover {
-			color: var(--ink);
-			border-color: var(--border);
-			background: color-mix(in srgb, var(--parch-d) 80%, var(--parch));
+			&:hover {
+				color: var(--ink);
+				border-color: var(--border);
+				background: color-mix(in srgb, var(--parch-d) 80%, var(--parch));
+			}
 		}
-	}
-
-	.panel-close-icon {
-		font-size: var(--text-sm);
-		line-height: 1;
-	}
-
-	.panel-close-label {
-		@media (max-width: 480px) { display: none; }
 	}
 
 	.panel-badge {
@@ -258,19 +289,6 @@
 		text-transform: uppercase;
 		letter-spacing: .08em;
 		flex-shrink: 0;
-	}
-
-	.panel-title {
-		font-family: var(--font-mono);
-		font-size: var(--text-base);
-		font-weight: 600;
-		color: var(--ink);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		margin: 0;
-		flex: 1;
-		min-width: 0;
 	}
 
 	.panel-body {
@@ -389,11 +407,77 @@
 		font-family: var(--font-mono);
 	}
 
-	.evidence-text {
-		font-family: var(--font-serif);
-		font-size: var(--text-sm);
-		line-height: 1.65;
-		color: var(--ink-l);
+	.evidence-meta {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: var(--ink-f);
+		letter-spacing: 0;
+		text-transform: none;
+		margin-left: .3em;
+	}
+
+	.panel-footer {
+		padding-top: .8rem;
+		border-top: 1px solid var(--parch-dk);
+		margin-top: .5rem;
+	}
+
+	/* ── Citation list (rule evidence) ──────────────── */
+
+	.citation-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: .3rem;
+
+		& li {
+			margin: 0;
+			padding: 0 0 0 .9rem;
+			position: relative;
+			font-size: var(--text-sm);
+			line-height: 1.5;
+
+			&::before {
+				content: '·';
+				position: absolute;
+				left: 0;
+				color: var(--ink-f);
+				font-weight: 700;
+			}
+
+			&.has-folio {
+				display: flex;
+				align-items: flex-start;
+				gap: .35rem;
+				padding-left: 0;
+
+				&::before { display: none; }
+
+				& :global(.chip) {
+					flex-shrink: 0;
+					min-width: 3.2rem;
+				}
+			}
+		}
+
+		&.is-collapsed li:nth-child(n+5) {
+			display: none;
+		}
+	}
+
+	.expand-btn {
+		all: unset;
+		display: inline-block;
+		margin-top: .4rem;
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		cursor: pointer;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+
+		&:hover { color: var(--ink); }
 	}
 
 	.badge-uncertain {
