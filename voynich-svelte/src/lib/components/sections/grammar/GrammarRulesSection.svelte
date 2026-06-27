@@ -3,6 +3,7 @@
 	import { toStars } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Button from '$lib/components/Button.svelte';
+	import CardAccent from '$lib/components/CardAccent.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
@@ -126,36 +127,27 @@
 					<span class="rule-focus">{@html r.focus}</span>
 				</div>
 				<div class="rule-body">
-					<div class="rule-section">
-						<span class="section-label">{C.columns.syntax}</span>
-						<div class="section-content syntax">{@html parseSyntax(r.syntax)}</div>
-					</div>
-					{#if citations.length > 0}
-					<div class="rule-section rule-section-full">
-						<span class="section-label">
-							{C.columns.evidence}
-							{#if r.notesFolioCount > 0}
-								<span class="evidence-meta">({r.notesFolioCount} {r.notesFolioCount === 1 ? 'Folio' : 'Folios'}{r.r43 ? ' · R43 ✓' : ''})</span>
-							{/if}
-						</span>
-						<div class="section-content evidence">
-							<ul class="citation-list" class:is-collapsed={!isExpanded && hidden > 0}>
-								{#each citations as c, i (i)}
-									{@const { folio, text } = parseCitationFolio(c)}
-									<li class:has-folio={!!folio}>
-										{#if folio}<FolioButton {folio} mono>{folio}</FolioButton>{/if}
-										<span>{@html text}</span>
-									</li>
-								{/each}
-							</ul>
-							{#if hidden > 0}
-								<button class="expand-btn" onclick={() => toggle(r.id)}>
-									{isExpanded ? '▲ weniger' : `+${hidden} weitere`}
-								</button>
-							{/if}
-						</div>
-					</div>
+				<CardAccent title={C.columns.syntax} variant="gold" class="rule-section">
+					<p>{@html parseSyntax(r.syntax)}</p>
+				</CardAccent>
+				{#if citations.length > 0}
+				<CardAccent title={`${C.columns.evidence}${r.notesFolioCount > 0 ? ` (${r.notesFolioCount} ${r.notesFolioCount === 1 ? 'Folio' : 'Folios'}${r.r43 ? ' · R43 ✓' : ''})` : ''}`} variant="red" class="rule-section rule-section-full">
+					<ul class="citation-list" class:is-collapsed={!isExpanded && hidden > 0}>
+						{#each citations as c, i (i)}
+							{@const { folio, text } = parseCitationFolio(c)}
+							<li class:has-folio={!!folio}>
+								{#if folio}<FolioButton {folio} mono>{folio}</FolioButton>{/if}
+								<span>{@html text}</span>
+							</li>
+						{/each}
+					</ul>
+					{#if hidden > 0}
+						<button class="expand-btn" onclick={() => toggle(r.id)}>
+							{isExpanded ? '▲ weniger' : `+${hidden} weitere`}
+						</button>
 					{/if}
+				</CardAccent>
+				{/if}
 				</div>
 			</div>
 		{/each}
@@ -194,7 +186,6 @@
 		cursor: pointer;
 		line-height: 1;
 		padding: .15em .3em;
-		border-radius: var(--radius-sm);
 
 		&:hover { color: var(--ink); }
 	}
@@ -227,7 +218,6 @@
 	.rule-card {
 		position: relative;
 		border: 1px solid var(--border);
-		border-radius: 6px;
 		padding: 1rem 1rem .85rem;
 		break-inside: avoid;
 
@@ -265,41 +255,18 @@
 		flex-wrap: wrap;
 		gap: .6rem;
 
-		& > .rule-section {
+		& > :global(.rule-section) {
 			flex: 1 1 280px;
 		}
 	}
 
-	.rule-section {
+	:global(.rule-section) {
 		display: flex;
 		flex-direction: column;
 		gap: .25rem;
 	}
 
-	.section-label {
-		font-size: var(--text-xs, .7rem);
-		text-transform: uppercase;
-		letter-spacing: .06em;
-		color: var(--ink-f);
-		font-weight: 600;
-	}
-
-	.section-content {
-		font-size: var(--text-sm);
-		line-height: 1.55;
-		padding: .55rem .7rem;
-		border-radius: var(--radius-lg);
-		border-left: 3px solid var(--border);
-		background: var(--parch-d);
-		color: var(--ink);
-	}
-
-	.section-content.evidence {
-		border-left-color: var(--ink-l);
-		padding-bottom: .4rem;
-	}
-
-	.rule-section-full {
+	:global(.rule-section-full) {
 		flex: 1 1 100%;
 	}
 
@@ -311,34 +278,41 @@
 		display: flex;
 		flex-direction: column;
 		gap: .3rem;
-	}
 
-	.citation-list li {
-		margin: 0;
-		padding: 0;
-		padding-left: .9rem;
-		position: relative;
-	}
+		& span {
+			font-family: var(--font-serif);
+			font-size: var(--text-sm);
+			line-height: 1.5;
+			color: var(--ink);
+		}
 
-	.citation-list li::before {
-		content: '·';
-		position: absolute;
-		left: 0;
-		color: var(--ink-f);
-		font-weight: 700;
-	}
+		& li {
+			margin: 0;
+			padding: 0;
+			padding-left: .9rem;
+			position: relative;
 
-	.citation-list li.has-folio {
-		display: flex;
-		align-items: flex-start;
-		gap: .35rem;
-		padding-left: 0;
+			&::before {
+				content: '·';
+				position: absolute;
+				left: 0;
+				color: var(--ink-f);
+				font-weight: 700;
+			}
 
-		&::before { display: none; }
+			&.has-folio {
+				display: flex;
+				align-items: flex-start;
+				gap: .35rem;
+				padding-left: 0;
 
-		& :global(.chip) {
-			flex-shrink: 0;
-			min-width: 3.2rem;
+				&::before { display: none; }
+
+				& :global(.chip) {
+					flex-shrink: 0;
+					min-width: 3.2rem;
+				}
+			}
 		}
 	}
 
@@ -365,7 +339,6 @@
 		.rule-card {
 			border: none;
 			border-top: 1px solid var(--border);
-			border-radius: 0;
 			padding: .6rem 0;
 			gap: .5rem;
 		}
@@ -379,11 +352,6 @@
 			border-bottom: none;
 			padding-bottom: .3rem;
 			margin-bottom: .3rem;
-		}
-
-		.section-content {
-			padding: .3rem .5rem;
-			background: none;
 		}
 
 		/* Always show all citations in print */

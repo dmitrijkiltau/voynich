@@ -83,7 +83,6 @@
 		padding: .75rem 1rem;
 		background: var(--parch-d);
 		border: 1.5px solid var(--border);
-		border-radius: var(--radius-lg);
 		cursor: pointer;
 		transition: all var(--t-norm);
 		font-family: var(--font-serif);
@@ -108,7 +107,6 @@
 			color: var(--ink-f);
 			background: var(--parch);
 			border: 1px solid var(--parch-dk);
-			border-radius: var(--radius);
 			padding: .15rem .4rem;
 			white-space: nowrap;
 		}
@@ -137,7 +135,6 @@
     padding: 1.2rem .8rem;
     background: var(--parch-d);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
     border-top: 3px solid var(--red);
     text-decoration: none;
     transition: all var(--t-norm);
@@ -184,7 +181,6 @@
       font-size: var(--text-xs);
       letter-spacing: .1em;
       padding: .6rem 1.2rem;
-      border-radius: var(--radius);
       text-decoration: none;
       transition: all var(--t-norm);
 

@@ -257,7 +257,6 @@
       font-family: var(--font-mono);
       font-size: var(--text-2xs);
       padding: 2px 8px;
-      border-radius: var(--radius-sm);
       text-decoration: none;
       transition: background var(--t-fast), color var(--t-fast);
       border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);

@@ -116,7 +116,6 @@
 		text-transform: uppercase;
 		color: var(--ink-f);
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 		background: rgba(255, 255, 255, 0.4);
 		padding: 0.25rem 0.7rem;
 		cursor: pointer;

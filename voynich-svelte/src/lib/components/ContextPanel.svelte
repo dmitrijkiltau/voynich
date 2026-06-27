@@ -265,7 +265,6 @@
 			font-size: var(--text-xs);
 			color: var(--ink-f);
 			border: 1px solid var(--parch-dk);
-			border-radius: var(--radius);
 			background: var(--parch-d);
 			cursor: pointer;
 			transition: all var(--t-fast);
@@ -283,7 +282,6 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
 		padding: .15rem .4rem;
-		border-radius: var(--radius-sm);
 		background: color-mix(in srgb, var(--gold) 15%, transparent);
 		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
 		text-transform: uppercase;
@@ -297,7 +295,6 @@
 		padding: 1rem 1.2rem 3rem;
 
 		&::-webkit-scrollbar { width: 4px; }
-		&::-webkit-scrollbar-thumb { background: var(--parch-dk); border-radius: var(--radius); }
 	}
 
 	.panel-empty {
@@ -488,7 +485,6 @@
 		font-weight: bold;
 		color: color-mix(in srgb, var(--red) 75%, transparent);
 		border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
-		border-radius: var(--radius);
 	}
 
 	.related-link {
@@ -537,7 +533,6 @@
 		font-size: var(--text-sm);
 		line-height: 1.6;
 		padding: .55rem .7rem;
-		border-radius: var(--radius-lg);
 		border-left: 3px solid var(--border);
 		background: var(--parch-d);
 		color: var(--ink);

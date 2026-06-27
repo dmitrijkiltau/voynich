@@ -124,7 +124,6 @@
 		font-family: inherit;
 		font-size: inherit;
 		border: 1px solid transparent;
-		border-radius: var(--radius);
 		padding: .1rem .25rem;
 		cursor: pointer;
 		background: none;

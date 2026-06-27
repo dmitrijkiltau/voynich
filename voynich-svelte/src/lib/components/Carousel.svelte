@@ -106,7 +106,6 @@
 		line-height: 1;
 		background: none;
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 		color: var(--ink-f);
 		width: 2rem;
 		height: 2rem;
@@ -132,7 +131,6 @@
 	.dot {
 		width: 0.45rem;
 		height: 0.45rem;
-		border-radius: 50%;
 		background: var(--parch-dk);
 		border: none;
 		cursor: pointer;

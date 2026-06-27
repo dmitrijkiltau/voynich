@@ -68,7 +68,6 @@
 		transition: transform var(--t-slow) ease;
 
 		&::-webkit-scrollbar { width: 4px; }
-		&::-webkit-scrollbar-thumb { background: var(--parch-dk); border-radius: var(--radius); }
 
 		@media (max-width: 768px) {
 			position: fixed;
@@ -99,7 +98,6 @@
 		font-size: var(--text-xs);
 		letter-spacing: .08em;
 		color: var(--ink-l);
-		border-radius: var(--radius);
 		border-left: 2px solid transparent;
 		cursor: pointer;
 		transition: all var(--t-norm);
@@ -137,7 +135,6 @@
 			padding: .4rem .2rem;
 			background: rgba(255, 255, 255, .3);
 			border: 1px solid var(--parch-dk);
-			border-radius: var(--radius);
 			text-decoration: none;
 
 			& .ss-n {
@@ -165,7 +162,6 @@
 		text-transform: uppercase;
 		color: var(--ink-f);
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 		background: rgba(255, 255, 255, .3);
 		cursor: pointer;
 		transition: all var(--t-norm);

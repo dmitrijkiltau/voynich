@@ -180,7 +180,6 @@
 		max-height: min(70vh, 480px);
 		background: var(--parch);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-xl);
 		z-index: calc(var(--z-overlay, 200) + 1);
 		display: flex;

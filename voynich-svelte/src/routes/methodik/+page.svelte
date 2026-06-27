@@ -10,6 +10,7 @@
 	import OpenProblemsSection from '$lib/components/sections/methodology/OpenProblemsSection.svelte';
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
 	import Box from '$lib/components/Box.svelte';
+	import CardAccent from '$lib/components/CardAccent.svelte';
 
 	const navItems = [
 		{ id: 'methodology',    label: 'Methodik' },
@@ -47,10 +48,9 @@
 
 		<div class="intro-grid">
 			{#each C.blocks as item (item.title)}
-				<div class="intro-item">
-					<h3>{item.title}</h3>
+				<CardAccent title={item.title}>
 					<p>{@html item.desc}</p>
-				</div>
+				</CardAccent>
 			{/each}
 		</div>
 
@@ -96,29 +96,6 @@
 			grid-template-columns: 1fr;
 		}
 
-		& .intro-item {
-			padding: 1rem 1.2rem;
-			margin-bottom: .8rem;
-			background: var(--parch-d);
-			border-left: 3px solid var(--red);
-			border-radius: var(--radius);
-
-			& h3 {
-				font-family: var(--font-display);
-				font-size: var(--text-md);
-				font-weight: 400;
-				color: var(--red);
-				margin: 0 0 .35rem;
-			}
-
-			& p {
-				font-family: var(--font-serif);
-				font-size: var(--text-sm);
-				color: var(--ink);
-				line-height: 1.55;
-				margin: 0;
-			}
-		}
 	}
 
 	.intro-outro {

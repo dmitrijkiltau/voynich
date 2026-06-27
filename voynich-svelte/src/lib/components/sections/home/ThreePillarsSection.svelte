@@ -52,7 +52,6 @@
     padding: 1.5rem 1.2rem;
     background: var(--parch-d);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
     border-top: 3px solid var(--red);
     transition: all var(--t-norm);
     will-change: transform, box-shadow;

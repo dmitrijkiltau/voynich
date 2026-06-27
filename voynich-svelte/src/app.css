@@ -6,7 +6,6 @@
 
 ::-webkit-scrollbar         { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track   { background: transparent; }
-::-webkit-scrollbar-thumb   { background: var(--parch-dk); border-radius: var(--radius); }
 ::-webkit-scrollbar-thumb:hover { background: var(--border); }
 
 /* ── RESET ───────────────────────────────────────────── */
@@ -158,7 +157,6 @@ hr.rule {
 .box {
   background: var(--parch-d);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
   padding: 1.1rem 1.5rem;
   font-size: .95rem;
 
@@ -234,7 +232,6 @@ table.dt {
   background: var(--green);
   color: white;
   padding: .1rem .35rem;
-  border-radius: var(--radius-sm);
   vertical-align: middle;
   margin-left: .3rem;
 }
@@ -348,7 +345,6 @@ table.dt {
   text-align: center;
   background: var(--parch-d);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
   padding: .55rem .9rem;
   box-shadow: var(--shadow-sm);
 }

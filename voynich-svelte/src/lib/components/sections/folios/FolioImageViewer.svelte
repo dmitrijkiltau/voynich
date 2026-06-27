@@ -403,7 +403,6 @@
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
     padding: 1px 6px;
-    border-radius: var(--radius-sm);
     flex-shrink: 0;
   }
 
@@ -433,7 +432,6 @@
     background: rgba(0,0,0,.55);
     color: #bbb;
     border: 1px solid rgba(255,255,255,.1);
-    border-radius: var(--radius);
     cursor: pointer;
     transition: background var(--t-fast), color var(--t-fast);
     padding: 0;
@@ -472,7 +470,6 @@
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     padding: .3rem .5rem;
-    border-radius: var(--radius);
     transition: color var(--t-fast), background var(--t-fast);
   }
 

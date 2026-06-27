@@ -67,7 +67,6 @@
     }
     letter-spacing: .04em;
     border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-md);
     background: rgba(255, 255, 255, .45);
     color: var(--ink-l);
     transition: all var(--t-fast);

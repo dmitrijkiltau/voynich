@@ -54,7 +54,6 @@
 		text-decoration: none;
 		color: var(--ink);
 		padding: .5rem .75rem;
-		border-radius: var(--radius-md);
 		border: 1px solid var(--border);
 		transition: all var(--t-fast);
 		max-width: 45%;

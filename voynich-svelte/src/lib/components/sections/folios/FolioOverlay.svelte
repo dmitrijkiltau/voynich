@@ -52,7 +52,6 @@
   .overlay-dot {
     width: 2em;
     height: 2em;
-    border-radius: 50%;
     display: grid;
     place-content: center;
     flex-shrink: 0;
@@ -64,7 +63,6 @@
   .overlay-dot-inner {
     width: .5em;
     height: .5em;
-    border-radius: 50%;
     background: currentColor;
     opacity: .35;
   }
@@ -106,7 +104,6 @@
     color: #eee;
     background: rgba(0,0,0,.35);
     padding: 0.05em 1em;
-    border-radius: var(--radius);
     border: 1px solid rgba(255,255,255,.12);
     white-space: nowrap;
     pointer-events: none;
@@ -135,7 +132,6 @@
     background: rgba(0,0,0,.65);
     padding: 1em;
     margin-top: 1em;
-    border-radius: var(--radius);
     border: 1px solid rgba(255,255,255,.1);
     backdrop-filter: blur(4px);
     pointer-events: none;

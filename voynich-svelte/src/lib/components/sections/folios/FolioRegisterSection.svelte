@@ -160,7 +160,6 @@
     height: 12px;
     background: var(--parch-d);
     border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-sm);
     overflow: visible;
     display: flex;
     margin-bottom: .3rem;
@@ -229,7 +228,6 @@
     align-items: center;
     gap: .1rem;
     padding: .8rem .6rem;
-    border-radius: var(--radius-md);
     border: 1px solid var(--parch-dk);
     background: var(--parch-d);
     text-align: center;
@@ -286,7 +284,6 @@
     padding: .6rem .8rem;
     margin-bottom: 1rem;
     border: 1px solid color-mix(in srgb, var(--parch-dk) 60%, transparent);
-    border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--parch-d) 50%, transparent);
   }
 
@@ -302,7 +299,6 @@
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
     padding: 2px 8px;
-    border-radius: var(--radius-sm);
     border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
     background: transparent;
     color: var(--ink-f);
@@ -345,7 +341,6 @@
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
     overflow: hidden;
     background: linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 100%);
     margin-bottom: 2rem;
@@ -422,7 +417,6 @@
     height: 3px;
     background: var(--parch-d);
     border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-sm);
     display: flex;
     overflow: hidden;
     margin-bottom: .4rem;
@@ -461,7 +455,6 @@
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     line-height: 1.5;
-    border-radius: var(--radius-sm);
     cursor: pointer;
     transition: transform var(--t-fast), box-shadow var(--t-fast), opacity var(--t-norm);
     white-space: nowrap;
@@ -540,7 +533,6 @@
   .frl-swatch {
     width: 14px;
     height: 9px;
-    border-radius: var(--radius-sm);
     flex-shrink: 0;
 
     &.done      { background: color-mix(in srgb, var(--gold) 50%, var(--parch)); border: 1px solid color-mix(in srgb, var(--gold) 80%, transparent); }

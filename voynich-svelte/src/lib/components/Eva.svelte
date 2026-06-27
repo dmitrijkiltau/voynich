@@ -14,7 +14,6 @@
 		font-size: .84rem;
 		background: rgba(0, 0, 0, .04);
 		padding: .05rem .4rem;
-		border-radius: var(--radius);
 		word-break: break-word;
 	}
 </style>

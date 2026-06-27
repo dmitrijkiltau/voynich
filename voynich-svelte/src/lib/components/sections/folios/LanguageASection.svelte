@@ -103,7 +103,6 @@
 		background: color-mix(in srgb, var(--green) 6%, var(--parch-d));
 		border: 1px solid color-mix(in srgb, var(--green) 35%, var(--border));
 		border-left: 3px solid var(--green);
-		border-radius: var(--radius-md);
 	}
 
 	.conclusion-label {
@@ -135,7 +134,6 @@
 		padding: .65rem .9rem;
 		background: color-mix(in srgb, var(--parch) 70%, transparent);
 		border: 1px solid color-mix(in srgb, var(--green) 25%, var(--border));
-		border-radius: var(--radius);
 		font-size: var(--text-sm);
 		line-height: 1.55;
 		color: var(--ink-l);

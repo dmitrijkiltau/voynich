@@ -91,7 +91,6 @@
 	.problem-card {
 		border: 1px solid var(--parch-dk);
 		border-left: 3px solid var(--red);
-		border-radius: var(--radius);
 		padding: .9rem 1.1rem;
 		background: rgba(255, 255, 255, .25);
 
@@ -123,7 +122,6 @@
 		&:focus-visible {
 			outline: 2px solid var(--gold);
 			outline-offset: 3px;
-			border-radius: var(--radius);
 		}
 	}
 
@@ -152,7 +150,6 @@
 		color: var(--ink-f);
 		background: var(--parch-dk);
 		padding: .1rem .35rem;
-		border-radius: var(--radius);
 	}
 
 	.problem-title {
@@ -167,7 +164,6 @@
 		font-size: var(--text-2xs);
 		letter-spacing: .07em;
 		padding: .15rem .45rem;
-		border-radius: var(--radius);
 	}
 
 	.severity-hoch            { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
@@ -207,7 +203,6 @@
 		padding: .8rem 1rem;
 		background: color-mix(in srgb, var(--gold) 8%, transparent);
 		border: 1px solid var(--gold);
-		border-radius: var(--radius);
 		font-size: var(--text-sm);
 		color: var(--ink);
 		line-height: 1.55;

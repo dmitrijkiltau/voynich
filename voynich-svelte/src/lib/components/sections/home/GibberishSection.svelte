@@ -392,7 +392,6 @@
 		font-size: var(--text-xs);
 		letter-spacing: .08em;
 		padding: .18rem .55rem;
-		border-radius: var(--radius);
 		white-space: nowrap;
 	}
 
@@ -425,7 +424,6 @@
 		color: var(--ink);
 		background: rgba(255,255,255,.55);
 		border: 1px solid var(--border);
-		border-radius: var(--radius);
 		padding: .28rem .5rem;
 		outline: none;
 
@@ -443,7 +441,6 @@
 		color: var(--parch);
 		background: var(--red);
 		border: 1px solid var(--red);
-		border-radius: var(--radius);
 		padding: .32rem 1rem;
 		cursor: pointer;
 		transition: all var(--t-norm);
@@ -469,7 +466,6 @@
 	.protocol-section {
 		margin-bottom: 2rem;
 		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
 		overflow: hidden;
 	}
 
@@ -657,7 +653,6 @@
 		padding: .4rem .3rem;
 		background: rgba(255,255,255,.3);
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 
 		& .sc-n {
 			display: block;
@@ -683,7 +678,6 @@
 		max-height: 560px;
 		overflow-y: auto;
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 	}
 
 	.gib-table {

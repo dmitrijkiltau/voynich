@@ -110,7 +110,6 @@
     padding: 3rem 2rem;
     background: rgba(255, 255, 255, 0.22);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
   }
 
@@ -139,7 +138,6 @@
     padding: 0.75rem 1rem;
     margin-bottom: 1rem;
     border: 1px solid var(--parch-dk);
-    border-radius: var(--radius);
     background: rgba(255, 255, 255, 0.18);
     cursor: pointer;
     transition: background var(--t-fast), border-color var(--t-fast);
@@ -211,7 +209,6 @@
     display: inline-block;
     padding: 0.1em 0.35em;
     border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.3);
     font-size: 0.75em;
   }

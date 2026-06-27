@@ -69,7 +69,6 @@
 		color: var(--ink);
 		background: rgba(255, 255, 255, .65);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
 		padding: .3rem .6rem;
 		outline: none;
 		transition: border-color var(--t-norm), background var(--t-norm);
@@ -87,7 +86,6 @@
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
 		letter-spacing: .1em;
-		border-radius: var(--radius-md);
 		cursor: pointer;
 		transition: all var(--t-fast);
 		border: 1px solid;

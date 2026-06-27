@@ -39,7 +39,6 @@
 		line-height: 1;
 		white-space: nowrap;
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-md);
 		background: var(--parch-d);
 		color: var(--ink-l);
 	}

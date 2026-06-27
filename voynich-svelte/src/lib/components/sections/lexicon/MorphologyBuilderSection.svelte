@@ -210,7 +210,6 @@
   .mb-wrap {
     margin-top: 1.5rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
     background: rgba(255, 255, 255, .18);
     padding: 1.25rem 1.5rem 1rem;
     container-type: inline-size;
@@ -233,7 +232,6 @@
     align-items: center;
     min-width: 4.2rem;
     padding: .35rem .65rem .4rem;
-    border-radius: var(--radius-md);
     border-width: 2px;
     border-style: solid;
     transition: opacity var(--t-norm);
@@ -290,7 +288,6 @@
   /* ── Result display ────────────────────────────────── */
   .result-box {
     background: color-mix(in srgb, var(--ink) 72%, transparent);
-    border-radius: var(--radius-md);
     padding: .85rem 1.5rem .8rem;
     text-align: center;
   }
@@ -350,7 +347,6 @@
     color: var(--ink);
     background: rgba(255, 255, 255, .55);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
     padding: .3rem .55rem;
     cursor: pointer;
     outline: none;

@@ -3,6 +3,7 @@
 	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
+	import CardAccent from '$lib/components/CardAccent.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
@@ -21,16 +22,14 @@
 		<p>{@html C.introHtml((typeI.length + typeII.length).toString())}</p>
 
 		<div class="headline-stats">
-			<div class="hs-card gold">
-				<div class="hs-num">{numI}</div>
+			<CardAccent variant="gold" class="hs-card" title={numI} titleSize="lg">
 				<div class="hs-label">{C.typeI.title}</div>
 				<div class="hs-sub">{pctI} % {C.noFpSuffix}</div>
-			</div>
-			<div class="hs-card green">
-				<div class="hs-num">{numII}</div>
+			</CardAccent>
+			<CardAccent variant="green" class="hs-card" title={numII} titleSize="lg">
 				<div class="hs-label">{C.typeII.title}</div>
 				<div class="hs-sub">{pctII} % {C.noFpSuffix}</div>
-			</div>
+			</CardAccent>
 		</div>
 
 		<div class="stat-bars">
@@ -144,37 +143,22 @@
 		flex-wrap: wrap;
 	}
 
-	.hs-card {
+	:global(.card-accent.hs-card) {
 		flex: 1;
-		min-width: 180px;
-		padding: .9rem 1.2rem;
-		border-radius: var(--radius);
-		border: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, .3);
 
-		&.gold { border-left: 3px solid var(--gold); }
-		&.green { border-left: 3px solid var(--green); }
-	}
+		& .hs-label {
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			letter-spacing: .08em;
+			color: var(--ink-l);
+			margin-top: .2rem;
+		}
 
-	.hs-num {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		line-height: 1.1;
-		color: var(--ink);
-	}
-
-	.hs-label {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-		color: var(--ink-l);
-		margin-top: .2rem;
-	}
-
-	.hs-sub {
-		font-size: var(--text-sm);
-		color: var(--ink-f);
-		margin-top: .1rem;
+		& .hs-sub {
+			font-size: var(--text-sm);
+			color: var(--ink-f);
+			margin-top: .1rem;
+		}
 	}
 
 	.stat-bars {
@@ -203,14 +187,12 @@
 	.stat-bar-wrap {
 		flex: 1;
 		background: var(--parch-dk);
-		border-radius: var(--radius-sm);
 		height: 8px;
 		overflow: hidden;
 	}
 
 	.stat-bar {
 		height: 100%;
-		border-radius: var(--radius-sm);
 		transition: width var(--t-slower) ease;
 	}
 
@@ -231,7 +213,6 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		padding: .1rem .5rem;
-		border-radius: var(--radius);
 		margin-left: .5rem;
 		vertical-align: middle;
 
@@ -276,7 +257,6 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
 		padding: 0 5px;
-		border-radius: var(--radius-sm);
 		line-height: 1.65;
 		border: 1px solid transparent;
 		white-space: nowrap;
@@ -307,7 +287,6 @@
 		font-size: var(--text-2xs);
 		font-weight: 700;
 		padding: .05em .35em;
-		border-radius: var(--radius-md);
 		border: 1px solid;
 		line-height: 1.6;
 		margin-left: .4em;

@@ -118,7 +118,6 @@
     color: var(--ink-f);
     cursor: pointer;
     padding: 2px 6px;
-    border-radius: var(--radius-sm);
     transition: background var(--t-fast);
   }
 
@@ -149,7 +148,6 @@
     background: rgba(0,0,0,.55);
     color: #bbb;
     border: 1px solid rgba(255,255,255,.1);
-    border-radius: var(--radius);
     cursor: pointer;
     transition: background var(--t-fast), color var(--t-fast);
     padding: 0;

@@ -77,7 +77,6 @@
 		padding: .32rem .55rem;
 		background: rgba(255, 255, 255, .4);
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 		font-size: var(--text-sm);
 		transition: background var(--t-norm), border-color var(--t-norm);
 
@@ -97,7 +96,6 @@
 			min-width: 3rem;
 			background: rgba(0, 0, 0, .04);
 			padding: .05rem .2rem;
-			border-radius: var(--radius);
 		}
 
 		& .arr { color: var(--border); font-size: var(--text-xs); }

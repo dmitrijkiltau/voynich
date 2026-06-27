@@ -88,7 +88,6 @@
 		color: var(--ink-f);
 		background: var(--parch);
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 		padding: .1rem .35rem;
 		letter-spacing: .03em;
 	}
@@ -124,7 +123,6 @@
 		color: var(--ink-l);
 		text-decoration: none;
 		padding: .35rem .7rem;
-		border-radius: var(--radius);
 		transition: background var(--t-norm), color var(--t-norm);
 
 		&:hover {
@@ -151,7 +149,6 @@
 		padding: .3rem .65rem;
 		background: var(--parch);
 		border: 1px solid var(--border);
-		border-radius: var(--radius);
 		cursor: pointer;
 		transition: all var(--t-norm);
 		font-family: var(--font-serif);
@@ -174,7 +171,6 @@
 			color: var(--ink-f);
 			background: var(--parch-d);
 			border: 1px solid var(--parch-dk);
-			border-radius: var(--radius);
 			padding: .1rem .3rem;
 			white-space: nowrap;
 		}
@@ -189,7 +185,6 @@
 		font-size: var(--text-md);
 		color: var(--ink-l);
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 		background: rgba(255, 255, 255, .5);
 		cursor: pointer;
 		transition: all var(--t-norm);

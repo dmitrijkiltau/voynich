@@ -261,7 +261,6 @@
 				color: var(--red);
 				background: none;
 				padding: 0;
-				border-radius: 0;
 				letter-spacing: .04em;
 			}
 		}
@@ -299,7 +298,6 @@
 		letter-spacing: .1em;
 		padding: .15rem .6rem;
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-lg);
 		background: var(--parch-d);
 	}
 
@@ -309,7 +307,6 @@
 		display: inline-flex;
 		align-items: center;
 		padding: .15rem .6rem;
-		border-radius: var(--radius-md);
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
 		letter-spacing: .08em;
@@ -349,7 +346,6 @@
 	.card {
 		padding: 1.25rem 1.5rem;
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-md);
 		background: var(--parch-d);
 	}
 
@@ -429,7 +425,6 @@
 		align-items: center;
 		padding: 1.75rem 1rem;
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-md);
 		background: var(--parch);
 		margin-bottom: 1rem;
 
@@ -470,7 +465,6 @@
 		color: inherit;
 		padding: .45rem .7rem;
 		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius);
 		background: var(--parch-d);
 		transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
 		min-width: 0;
@@ -537,7 +531,6 @@
 		text-align: center;
 		padding: 1rem 1.5rem;
 		border: 2px solid var(--border);
-		border-radius: var(--radius-md);
 		background: var(--parch-d);
 		box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
 
