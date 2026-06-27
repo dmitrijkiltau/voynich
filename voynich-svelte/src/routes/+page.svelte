@@ -36,13 +36,9 @@
 	showSidebar={false}
 	{hero}
 	footerSubtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
-	footerDisclaimer="Dieses Mapping ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.<br>Konfidenzbewertungen beziehen sich auf Konsistenz im vorliegenden Korpus."
 >
 	<ThreePillarsSection />
-
 	<TranslatorSection bind:input={evaBar.text} />
-
 	<ReferencesSection onInsert={evaBar.insert} />
-
 	<GibberishSection />
 </PageShell>
