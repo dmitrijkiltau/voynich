@@ -1,5 +1,42 @@
 {
   "folio": "f31r",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Klette (Wurzel-Diuretikum)",
+    "botanicalId": "Arctium lappa",
+    "alternatives": [
+      {
+        "taxon": "Arctium minus"
+      },
+      {
+        "taxon": "Inula helenium"
+      }
+    ],
+    "petersenRef": null,
+    "pharmacology": "Wurzel (Bardanenwurzel) als Diuretikum und Depurativum; entzündungshemmend; eingesetzt bei Hauterkrankungen, Leberbeschwerden und als Blutreinigungsmittel",
+    "signals": "aiicthy= T.16 (Hapax), ykeedar P.7 (Hapax, 3/3), tshokeody P.6 (2/3: H+C; F: tshoteody), sheol 2× P.7+P.15 (3/3), olsheol P.11, olsheor P.13, checkhey P.7, qokeor= P.5, okeol= P.9, okedam= P.15 (H+C; F: okedar=)",
+    "confidenceStars": "3"
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "Zehn {plant}-Marker (P.2, P.3, P.4, P.6, P.7, P.8, P.10, P.11, P.12, P.13) gliedern den Textblock horizontal in Diagnose-/Therapiesegmente (Ebene 1); RADIX rötlich-braun textfrei (Ebene 1 — Rotmarker aktiv). Botanical ID korrigiert: Arctium lappa, nicht Tanacetum parthenium wie in v8.7 dokumentiert.",
+      "R16": "Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster.",
+      "R38": "Kein {plant}-Marker am Paragraphenanfang in P.1–P.15; konform mit Quire-D-Muster. Drei Zwischenkolophone ohne nachfolgendes {plant}: P.5 (qokeor=, 3/3), P.9 (okeol=, 3/3), P.15 (okedam= H+C / okedar= F).",
+      "R60": "RADIX (rötlich-braun, horizontal kriechend, mit fingerartigen Ausläufern) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3); Layout Typ A (Textblock im oberen Seitendrittel; Pflanzenillustration in den unteren zwei Dritteln ohne Textbedeckung)."
+    },
+    "illustrationType": "Ganzseitige Einzelpflanze mit dominanter rötlich-brauner Rhizomwurzel, aufrechtem Stängel, großen Blättern und kugelförmigen Blütenköpfen.",
+    "plantMorphology": {
+      "radix": "Große, horizontal kriechende Rhizomwurzel, rötlich-braun, mit mehreren fingerartigen Ausläufern nach links und rechts.",
+      "caulis": "Aufrechter, unverzweigter grüner Hauptstängel; in der oberen Hälfte mit kurzen Seitenzweigen, die Blütenköpfe tragen.",
+      "folia": "Große, breit-eiförmige bis herzförmige Blätter, wechselständig am Stängel, dunkelgrün, glattrandig.",
+      "flosFructus": "Kugelförmige, borstig-stachelige Blütenköpfe, weißlich-cremefarbig, auf kurzen Seitenzweigen im oberen Stängelbereich.",
+      "coloring": "Stängel und Blätter dunkelgrün; Wurzel rötlich-braun; Blütenköpfe weißlich mit gelblichem Zentrum."
+    },
+    "layoutStructure": "Textblock im oberen Drittel des Folios (P.1–P.15 sowie T.16 als zentrierter Kolophontitel); Pflanzenillustration nimmt die unteren zwei Drittel ein; RADIX im textfreien unteren Seitenviertel. Layout Typ A."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f031r_tr.txt",
     "date": "1998-12-07",

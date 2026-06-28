@@ -1,5 +1,6 @@
 <script>
 	import { pushState, replaceState } from '$app/navigation';
+	import { page } from '$app/stores';
 
 	/** @type {{ html: string, headings: Array<{depth: number, text: string, id: string}>, title: string, subtitle?: string, mdUrl: string }} */
 	let { html, headings, title, subtitle = '', mdUrl } = $props();
@@ -75,6 +76,23 @@
 		}
 		document.addEventListener('click', onAnchorClick);
 		return () => document.removeEventListener('click', onAnchorClick);
+	});
+
+	// Open print dialog ONLY when URL hash is #print — guards against re-trigger
+	let _printTriggered = $state(false);
+	$effect(() => {
+		const hash = $page.url.hash;
+		if (hash !== '#print') {
+			_printTriggered = false;
+			return;
+		}
+		if (_printTriggered) return;
+		_printTriggered = true;
+		requestAnimationFrame(() => {
+			requestAnimationFrame(() => {
+				window.print();
+			});
+		});
 	});
 </script>
 

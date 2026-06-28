@@ -1,4 +1,5 @@
 <script>
+  import { goto } from '$app/navigation';
   import { STATS } from '$lib';
   import { FOOTER_CONTENT as C } from '$lib/components/footer.content.js';
   import Button from '$lib/components/Button.svelte';
@@ -12,7 +13,7 @@
 
 <footer class="page-footer">
 	<div class="footer-actions">
-		<Button variant="outline" size="xs" onclick={() => window.print()} title="Exportieren oder drucken">
+		<Button variant="outline" size="xs" onclick={() => goto('/voynich-mapping#print')} title="Exportieren oder drucken">
 			Drucken
 		</Button>
 		<Button variant="outline" size="xs" onclick={exportMarkdown} title="Markdown-Export in neuem Tab öffnen">
