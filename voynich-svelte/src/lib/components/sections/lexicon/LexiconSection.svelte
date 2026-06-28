@@ -1,10 +1,8 @@
 <script>
 	import { STATS, STEM_WORDS, LEXICON_DERIVED } from '$lib';
 	import { getLexiconRules, LEXICON_ALIASES } from './lexicon.data.js';
-	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { LEXICON_CONTENT as C } from './lexicon.content.js';
 	import { SvelteSet } from 'svelte/reactivity';
-	import Button from '$lib/components/Button.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import Eva from '$lib/components/Eva.svelte';
@@ -12,7 +10,16 @@
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 
-	let { onInsert, filter = $bindable('') } = $props();
+	let {
+		onInsert,
+		filter = $bindable(''),
+		searchText = $bindable(''),
+		filterLayer = $bindable(''),
+		filterSfxChip = $bindable(''),
+		filterRulesSet = $bindable(new SvelteSet(/** @type {string[]} */ ([]))),
+		filterStarsSet = $bindable(new SvelteSet(/** @type {number[]} */ ([]))),
+		filterCorpus = $bindable(/** @type {'A' | 'B' | 'AB' | ''} */ ('')),
+	} = $props();
 
 	const TABLES = [
 		{
@@ -86,20 +93,6 @@
 			};
 		}
 	}
-
-	let searchText      = $state('');
-	let filterLayer     = $state('');
-	let filterSfxChip   = $state('');
-	let filterRulesSet  = new SvelteSet(/** @type {string[]} */ ([]));
-	let filterStarsSet  = new SvelteSet(/** @type {number[]} */ ([]));
-	let filterCorpus    = $state(/** @type {'A' | 'B' | 'AB' | ''} */ (''));
-
-	const LAYERS = [...new Set(STEM_WORDS.map((/** @type {any} */ e) => e.layer).filter(Boolean))].sort();
-
-	const ALL_ENTRIES = /** @type {any[]} */ ([...STEM_WORDS, ...LEXICON_DERIVED]);
-	const ALL_RULES = [...new Set(ALL_ENTRIES.flatMap((e) => getLexiconRules(e)))]
-		.sort((a, b) => parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10));
-
 	/**
 	 * @param {any} entry @param {string} chip @param {boolean} isDerived
 	 */
@@ -152,80 +145,6 @@
 		});
 	}
 
-	const available = $derived.by(() => {
-		/** @type {Record<string, boolean>} */ const pfx   = {};
-		/** @type {Record<string, boolean>} */ const sfx   = {};
-		/** @type {Record<string, boolean>} */ const rules = {};
-		/** @type {Record<number, boolean>} */ const confidenceStars = {};
-
-		for (const table of TABLES) {
-			const isStems = table.id === 'stems' || table.id === 'stems-candidates';
-			const base = applyBaseFilters(table.rows, isStems);
-
-			{
-				let r = filterSfxChip ? base.filter(e => matchesChip(e, filterSfxChip, !isStems)) : base;
-				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
-				if (filterStarsSet.size > 0) r = r.filter(e => filterStarsSet.has(e.confidenceStars ?? 0));
-				for (const p of GRAMMAR_PREFIXES)
-					if (r.some(e => matchesChip(e, p.eva, !isStems))) pfx[p.eva] = true;
-			}
-
-			{
-				let r = filter ? base.filter(e => matchesChip(e, filter, !isStems)) : base;
-				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
-				if (filterStarsSet.size > 0) r = r.filter(e => filterStarsSet.has(e.confidenceStars ?? 0));
-				for (const s of GRAMMAR_SUFFIXES)
-					if (r.some(e => matchesChip(e, s.eva, !isStems))) sfx[s.eva] = true;
-			}
-
-			{
-				let r = base;
-				if (filter)        r = r.filter(e => matchesChip(e, filter, !isStems));
-				if (filterSfxChip) r = r.filter(e => matchesChip(e, filterSfxChip, !isStems));
-				if (filterStarsSet.size > 0) r = r.filter(e => filterStarsSet.has(e.confidenceStars ?? 0));
-				for (const rule of ALL_RULES)
-					if (r.some(e => getLexiconRules(e).includes(rule))) rules[rule] = true;
-			}
-
-			{
-				let r = base;
-				if (filter)        r = r.filter(e => matchesChip(e, filter, !isStems));
-				if (filterSfxChip) r = r.filter(e => matchesChip(e, filterSfxChip, !isStems));
-				if (filterRulesSet.size > 0) r = r.filter(e => getLexiconRules(e).some((/** @type {string} */ rule) => filterRulesSet.has(rule)));
-				for (const s of [1, 2, 3, 4, 5])
-					if (r.some(e => (e.confidenceStars ?? 0) === s)) confidenceStars[s] = true;
-			}
-		}
-
-		return { prefixes: pfx, suffixes: sfx, rules, confidenceStars };
-	});
-
-	/** @param {string} chipEva */
-	function toggleChip(chipEva) {
-		filter = filter === chipEva ? '' : chipEva;
-	}
-
-	/** @param {string} sfxEva */
-	function toggleSfxChip(sfxEva) {
-		filterSfxChip = filterSfxChip === sfxEva ? '' : sfxEva;
-	}
-
-	/** @param {string} rule */
-	function toggleRule(rule) {
-		filterRulesSet.has(rule) ? filterRulesSet.delete(rule) : filterRulesSet.add(rule);
-	}
-
-	/** @param {number} stars */
-	function toggleStars(stars) {
-		filterStarsSet.has(stars) ? filterStarsSet.delete(stars) : filterStarsSet.add(stars);
-	}
-
-	function clearAll() {
-		searchText = ''; filter = ''; filterSfxChip = ''; filterLayer = ''; filterRulesSet.clear(); filterStarsSet.clear(); filterCorpus = '';
-	}
-
-	const hasActiveFilter = $derived(!!(searchText.trim() || filter || filterSfxChip || filterLayer || filterRulesSet.size > 0 || filterStarsSet.size > 0 || filterCorpus));
-
 	/** @type {Record<string, string[]>} */
 	const ALIAS_REVERSE = {};
 	for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
@@ -237,84 +156,10 @@
 	<h2>{C.title(STATS.lexicon.toString())}</h2>
 	<p>{C.intro}</p>
 
-	<div class="lex-layout">
-		<aside class="lex-aside hidden-print">
-			<div class="lex-filter-box">
-				<div class="filter-row">
-					<label class="lbl-xs filter-label" for="lex-search">{C.filter.searchLabel}</label>
-					<input
-						id="lex-search"
-						type="search"
-						class="filter-input"
-						bind:value={searchText}
-						placeholder={C.filter.searchPlaceholder}
-					/>
-					{#if hasActiveFilter}
-						<button type="button" class="filter-clear" onclick={clearAll} title={C.filter.clearAll}>✕</button>
-					{/if}
-				</div>
-
-				<ChipsSection label={C.filter.prefix}>
-					{#each GRAMMAR_PREFIXES as pfx ('pfx-' + pfx.eva)}
-						<Button mono active={filter === pfx.eva} title={pfx.fn}
-							disabled={!available.prefixes[pfx.eva] && filter !== pfx.eva}
-							onclick={() => toggleChip(pfx.eva)}>{pfx.eva}</Button>
-					{/each}
-				</ChipsSection>
-
-				<ChipsSection label={C.filter.suffix}>
-					{#each GRAMMAR_SUFFIXES as sfx ('sfx-' + sfx.eva)}
-						<Button mono active={filterSfxChip === sfx.eva} title={sfx.fn}
-							disabled={!available.suffixes[sfx.eva] && filterSfxChip !== sfx.eva}
-							onclick={() => toggleSfxChip(sfx.eva)}>{sfx.eva}</Button>
-					{/each}
-				</ChipsSection>
-
-				<div class="filter-field">
-					<label class="lbl-2xs" for="lex-layer">{C.filter.layer}</label>
-					<select id="lex-layer" class="filter-select" bind:value={filterLayer}>
-						<option value="">{C.filter.layerAll}</option>
-						{#each LAYERS as layer (layer)}
-							<option value={layer}>{layer}</option>
-						{/each}
-					</select>
-				</div>
-
-				<ChipsSection label={C.filter.rules}>
-					{#each ALL_RULES as rule (rule)}
-						<Button mono active={filterRulesSet.has(rule)}
-							disabled={!available.rules[rule] && !filterRulesSet.has(rule)}
-							onclick={() => toggleRule(rule)}>{rule}</Button>
-					{/each}
-				</ChipsSection>
-
-				<ChipsSection label={C.filter.starsMin}>
-					{#each [1, 2, 3, 4, 5] as s (s)}
-						<Button mono active={filterStarsSet.has(s)}
-							disabled={!available.confidenceStars[s] && !filterStarsSet.has(s)}
-							onclick={() => toggleStars(s)}>{'★'.repeat(s)}</Button>
-					{/each}
-				</ChipsSection>
-
-				<ChipsSection label={C.filter.corpus}>
-					{#each /** @type {('A' | 'B' | 'AB')[]} */ (['A', 'B', 'AB']) as ct (ct)}
-						<Button
-							variant={ct === 'A' ? 'blue' : ct === 'B' ? 'green' : 'gold'}
-							mono
-							active={filterCorpus === ct}
-							onclick={() => {
-								// @ts-ignore
-								filterCorpus = filterCorpus === ct ? '' : ct;
-							}}>{ct}</Button>
-					{/each}
-				</ChipsSection>
-			</div>
-		</aside>
-
-		<div class="lex-content">
+	<div class="lex-content">
 			{#each TABLES as table ('table-' + table.id)}
 				{@const rows = rowsFor(table)}
-				{#if rows.length > 0 || !hasActiveFilter}
+				{#if rows.length > 0}
 					<div id={table.id} class="lexicon-group">
 						<div class="group-header">
 							<h3>
@@ -448,7 +293,6 @@
 				{/if}
 			{/each}
 		</div>
-	</div>
 </section>
 
 <style>
@@ -457,127 +301,15 @@
     container-type: inline-size;
   }
 
-  .lex-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-
-    & .lex-content {
-      min-width: 0;
-
-      @media screen {
-        & .lex-list {
-          max-height: 520px;
-          overflow-y: auto;
-          padding-right: .2rem;
-        }
-      }
-    }
-  }
-
-  @container (min-width: 640px) {
-    .lex-layout {
-      display: grid;
-      grid-template-columns: 1fr 265px;
-      grid-template-areas: "content aside";
-      gap: 1.5rem;
-      align-items: start;
-
-      & .lex-content { grid-area: content; }
-    }
-
-    .lex-aside {
-      grid-area: aside;
-      position: sticky;
-      top: 1rem;
-      max-height: 100dvh;
-      overflow-y: auto;
-    }
-  }
-
-  /* ── Filter box ─────────────────────────────────────── */
-
-  .lex-filter-box {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-    padding: .75rem .85rem;
-    background: color-mix(in srgb, var(--parch-d) 55%, transparent);
-    border: 1px solid var(--border);
-  }
-
-  .filter-row {
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-  }
-
-  .filter-label {
-    white-space: nowrap;
-  }
-
-  .filter-input {
-    flex: 1;
+  .lex-content {
     min-width: 0;
-    padding: .32rem .6rem;
-    font-size: var(--text-sm);
-    font-family: var(--font-mono);
-    border: 1px solid var(--border);
-    background: var(--parch);
-    color: var(--ink);
-    outline: none;
-    transition: border-color var(--t-norm), box-shadow var(--t-norm);
 
-    &:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
-    }
-
-    &::-webkit-search-cancel-button {
-      cursor: pointer;
-    }
-  }
-
-  .filter-field {
-    display: flex;
-    flex-direction: column;
-    gap: .28rem;
-  }
-
-  .filter-select {
-    width: 100%;
-    padding: .3rem .5rem;
-    font-size: var(--text-sm);
-    font-family: var(--font-serif);
-    border: 1px solid var(--border);
-    background: var(--parch);
-    color: var(--ink);
-    outline: none;
-    cursor: pointer;
-
-    &:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
-    }
-  }
-
-  .filter-clear {
-    flex-shrink: 0;
-    padding: .28rem .45rem;
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-2xs);
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--ink-f);
-    border: 1px solid var(--parch-dk);
-    background: transparent;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all var(--t-fast);
-
-    &:hover {
-      color: var(--red);
-      border-color: var(--red);
+    @media screen {
+      & .lex-list {
+        max-height: 520px;
+        overflow-y: auto;
+        padding-right: .2rem;
+      }
     }
   }
 
@@ -912,7 +644,6 @@
       display: none;
     }
 
-    .lex-layout,
     .lex-content {
       display: block;
     }

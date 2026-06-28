@@ -4,6 +4,7 @@
 	import { MORPHOLOGY_BUILDER_CONTENT as C } from './morphology-builder.content.js';
 	import Button from '$lib/components/Button.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
+	import Popover from '$lib/components/Popover.svelte';
 
 	// ── Slot state ─────────────────────────────────────────────────────────────
 	let shell1   = $state('d-');
@@ -13,12 +14,71 @@
 	let root     = $state('chaiin');
 	let suffix   = $state('-dy');
 
+	// ── Props ─────────────────────────────────────────────────────────────────
+	let { entry = null, hidePresets = false } = $props();
+
+	/**
+	 * Parse a morph string like "d- + qo- + k- + chaiin + -dy" into builder slots.
+	 * Any part ending with `-` that isn't a known prefix is treated as an
+	 * unrecognized prefix and skipped, so the actual root gets captured.
+	 * @param {string} morph
+	 * @returns {{ shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string } | null}
+	 */
+	function parseMorph(morph) {
+		if (!morph) return null;
+		const parts = morph.split(' + ').map(s => s.trim()).filter(Boolean);
+		/** @type {{ shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string }} */
+		const result = { shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: '', suffix: 'none' };
+		for (const part of parts) {
+			if (part === 'd-') result.shell1 = part;
+			else if (['qo-', 'o-', 'l-', 'p-'].includes(part)) result.shell2 = part;
+			else if (['y-', 't-'].includes(part)) result.verbPre = part;
+			else if (part === 'k-') result.modifier = part;
+			else if (part.startsWith('-')) result.suffix = part;
+			else if (part.endsWith('-')) { /* unrecognized prefix — skip */ }
+			else if (!result.root) result.root = part;
+		}
+		return result;
+	}
+
+	$effect(() => {
+		const e = entry;
+		if (!e) return;
+		const m = e.morph;
+		if (m) {
+			const parsed = parseMorph(m);
+			if (parsed && ROOT_OPTS.some(w => w.eva === parsed.root)) {
+				shell1   = parsed.shell1;
+				shell2   = parsed.shell2;
+				verbPre  = parsed.verbPre;
+				modifier = parsed.modifier;
+				root     = parsed.root;
+				suffix   = parsed.suffix;
+				return;
+			}
+		}
+		if (ROOT_OPTS.some(w => w.eva === e.eva)) {
+			shell1   = 'none';
+			shell2   = 'none';
+			verbPre  = 'none';
+			modifier = 'none';
+			root     = e.eva;
+			suffix   = 'none';
+		}
+	});
+
 	// ── Options ────────────────────────────────────────────────────────────────
-	const SUFFIX_OPTS = [
-		{ val: 'none', label: '—' },
-		...GRAMMAR_SUFFIXES.map(s => ({ val: s.eva, label: `${s.eva}  — ${s.heb}` })),
-	];
+	const SUFFIX_OPTS = /** @type {{ val: string, label: string, desc: string }[]} */ ([
+		{ val: 'none', label: '—', desc: '' },
+		...GRAMMAR_SUFFIXES.map(s => ({ val: s.eva, label: s.eva, desc: s.fn })),
+	]);
 	const ROOT_OPTS = [...STEM_WORDS].sort((a, b) => a.eva.localeCompare(b.eva));
+
+	const SHELL2_OPTS = /** @type {{ val: string, label: string, desc: string }[]} */ ([
+		{ val: 'none', label: '—', desc: '' },
+		...GRAMMAR_PREFIXES.filter(p => ['qo-', 'o-', 'l-', 'p-'].includes(p.eva))
+			.map(p => ({ val: p.eva, label: p.eva, desc: p.fn })),
+	]);
 
 	// ── Flat preset examples ───────────────────────────────────────────────────
 	/** @type {{ label: string, shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string }[]} */
@@ -43,7 +103,7 @@
 		suffix   = ex.suffix;
 	}
 
-	// ── EVA assembly (näherungsweise) ──────────────────────────────────────────
+	// ── EVA assembly ───────────────────────────────────────────────────────────
 	const assembled = $derived(
 		(shell1   !== 'none' ? 'd'                    : '')
 		+ (shell2   !== 'none' ? shell2.slice(0, -1)  : '')
@@ -53,7 +113,7 @@
 		+ (suffix   !== 'none' ? suffix.slice(1)      : '')
 	);
 
-	// ── Hebrew / German maps (derived from grammar data where possible) ────────
+	// ── Hebrew / German maps ──────────────────────────────────────────────────
 	const PREFIX_HEB = Object.fromEntries(GRAMMAR_PREFIXES.map(p => [p.eva, p.heb]));
 	const SUFFIX_HEB = Object.fromEntries(GRAMMAR_SUFFIXES.map(s => [s.eva, s.heb]));
 
@@ -103,6 +163,7 @@
 	const dp = $derived(verbPre  !== 'none' ? verbPre.slice(0, -1) : '—');
 	const dm = $derived(modifier !== 'none' ? modifier.slice(0,-1) : '—');
 	const ds = $derived(suffix   !== 'none' ? suffix.slice(1)      : '—');
+
 </script>
 
 <section class="section" id="morphology">
@@ -146,12 +207,13 @@
 			<div class="result-de">{deStr || '—'}</div>
 		</div>
 
-		<!-- ── Preset examples ── -->
+		{#if !hidePresets}
 		<ChipsSection label={C.controls.examples}>
 			{#each EXAMPLES as ex (ex.label)}
 				<Button mono onclick={() => loadPreset(ex)}>{ex.label}</Button>
 			{/each}
 		</ChipsSection>
+		{/if}
 
 		<!-- ── Controls ── -->
 		<div class="controls">
@@ -163,11 +225,20 @@
 
 			<div class="ctrl-group">
 				<span class="ctrl-lbl lbl-2xs">{C.controls.shell2}</span>
-				<select class="ctrl-select" bind:value={shell2}>
-					{#each C.shell2Opts as opt (opt.val)}
-						<option value={opt.val}>{opt.label}</option>
+				<div class="ctrl-buttons">
+					{#each SHELL2_OPTS as opt (opt.val)}
+						{#if opt.desc}
+							<Popover id="mb-shell2-{opt.val}" hover={true}>
+								{#snippet trigger()}
+									<button class="ctrl-btn" class:active={shell2 === opt.val} onclick={() => shell2 = opt.val}>{opt.label}</button>
+								{/snippet}
+								{opt.desc}
+							</Popover>
+						{:else}
+							<button class="ctrl-btn" class:active={shell2 === opt.val} onclick={() => shell2 = opt.val}>{opt.label}</button>
+						{/if}
 					{/each}
-				</select>
+				</div>
 			</div>
 
 			<ChipsSection label={C.controls.verbPrefix}>
@@ -181,22 +252,38 @@
 				<Button variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Button>
 			</ChipsSection>
 
-			<div class="ctrl-group">
+			{#if !hidePresets}
+			<div class="ctrl-group ctrl-group--wide">
 				<span class="ctrl-lbl lbl-2xs">{C.controls.root}</span>
-				<select class="ctrl-select" bind:value={root}>
+				<div class="ctrl-buttons ctrl-buttons--scroll">
 					{#each ROOT_OPTS as w (w.eva)}
-						<option value={w.eva}>{w.eva}  — {w.de.split('/')[0].trim()}</option>
+						<Popover id="mb-root-{w.eva}" hover={true}>
+							{#snippet trigger()}
+								<button class="ctrl-btn" class:active={root === w.eva} onclick={() => root = w.eva}>{w.eva}</button>
+							{/snippet}
+							{w.de.split('/')[0].trim()}
+						</Popover>
 					{/each}
-				</select>
+				</div>
 			</div>
+			{/if}
 
 			<div class="ctrl-group">
 				<span class="ctrl-lbl lbl-2xs">{C.controls.suffix}</span>
-				<select class="ctrl-select" bind:value={suffix}>
+				<div class="ctrl-buttons">
 					{#each SUFFIX_OPTS as opt (opt.val)}
-						<option value={opt.val}>{opt.label}</option>
+						{#if opt.desc}
+							<Popover id="mb-suffix-{opt.val}" hover={true}>
+								{#snippet trigger()}
+									<button class="ctrl-btn" class:active={suffix === opt.val} onclick={() => suffix = opt.val}>{opt.label}</button>
+								{/snippet}
+								{opt.desc}
+							</Popover>
+						{:else}
+							<button class="ctrl-btn" class:active={suffix === opt.val} onclick={() => suffix = opt.val}>{opt.label}</button>
+						{/if}
 					{/each}
-				</select>
+				</div>
 			</div>
 
 		</div>
@@ -260,7 +347,6 @@
 
   .slot-val--root { font-size: var(--text-md); }
 
-  /* Color roles — only CSS token variables */
   .slot--sch1  { border-color: color-mix(in srgb, var(--blue)  65%, transparent); }
   .slot--sch1 .slot-lbl, .slot--sch1 .slot-val { color: var(--blue); }
 
@@ -323,8 +409,7 @@
   .controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: .6rem 1.4rem;
-    border-top: 1px solid var(--parch-dk);
+    gap: .7rem 1.2rem;
     padding-top: .75rem;
 
     @container (max-width: 480px) {
@@ -335,25 +420,55 @@
   .ctrl-group {
     display: flex;
     flex-direction: column;
-    gap: .3rem;
+    gap: .35rem;
+  }
+
+  .ctrl-group--wide {
+    grid-column: 1 / -1;
   }
 
   .ctrl-lbl { color: var(--ink-f); }
 
-  /* ── Dropdown ──────────────────────────────────────── */
-  .ctrl-select {
+  .ctrl-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+  }
+
+  .ctrl-buttons--scroll {
+    max-height: 10rem;
+    overflow-y: auto;
+    border: 1px solid var(--parch-dk);
+    padding: .25rem;
+    background: rgba(255,255,255,.2);
+  }
+
+  .ctrl-btn {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--ink);
-    background: rgba(255, 255, 255, .55);
-    border: 1px solid var(--border);
-    padding: .3rem .55rem;
+    background: rgba(255, 255, 255, .45);
+    border: 1px solid var(--parch-dk);
+    padding: .2rem .45rem .15rem;
     cursor: pointer;
-    outline: none;
-    width: 100%;
-    transition: border-color var(--t-fast);
+    transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+    line-height: 1.3;
 
-    &:focus { border-color: var(--gold); }
+    &:hover {
+      background: rgba(255, 255, 255, .8);
+      border-color: var(--border);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    &.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--parch);
+    }
   }
 
   /* ── Footnote ──────────────────────────────────────── */

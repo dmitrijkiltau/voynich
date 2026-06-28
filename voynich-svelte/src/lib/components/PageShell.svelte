@@ -15,6 +15,7 @@
    *   headerSubtitle?: string,
    *   headerChildren?: import('svelte').Snippet,
    *   hero?: import('svelte').Snippet,
+   *   sidebarChildren?: import('svelte').Snippet,
    *   footerSubtitle?: string,
    *   footerDisclaimer?: string,
    *   children?: import('svelte').Snippet,
@@ -35,6 +36,7 @@
     headerSubtitle = '',
     headerChildren,
     hero,
+    sidebarChildren,
     footerSubtitle = '',
     footerDisclaimer = '',
     children,
@@ -49,7 +51,9 @@
       {navItems}
       {stats}
       {onNavigate}
-    />
+    >
+      {@render sidebarChildren?.()}
+    </DashboardSidebar>
   {/if}
 
   <main class="main-content">

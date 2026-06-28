@@ -1,10 +1,12 @@
 import js from '@eslint/js';
 import svelte from 'eslint-plugin-svelte';
+import {jsdoc} from 'eslint-plugin-jsdoc'; 
 import globals from 'globals';
 
 export default [
   js.configs.recommended,
   ...svelte.configs['flat/recommended'],
+  ...jsdoc.configs.recommended,
   {
     languageOptions: {
       globals: {

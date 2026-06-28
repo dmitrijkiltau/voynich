@@ -1,6 +1,6 @@
 <script>
 	import { STATS } from '$lib';
-	import DashboardSidebar from '$lib/components/DashboardSidebar.svelte';
+	import PageShell from '$lib/components/PageShell.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { onMount } from 'svelte';
@@ -9,7 +9,7 @@
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import PageNav from '$lib/components/PageNav.svelte';
-	import PageFooter from '$lib/components/PageFooter.svelte';
+	import MorphologyBuilderSection from '$lib/components/sections/lexicon/MorphologyBuilderSection.svelte';
 
 	let { data } = $props();
 
@@ -40,14 +40,13 @@
 	<meta name="description" content="Lexikon-Eintrag {entry()?.eva ?? 'unbekannt'}: {entry()?.de ?? ''} — Hebräisch {entry()?.heb ?? ''}" />
 </svelte:head>
 
-<div class="app-shell">
-	<DashboardSidebar
-		bind:activeId={activeSection}
-		bind:menuOpen
-		stats={STATS}
-	/>
-
-	<main class="main-content">
+<PageShell
+	showSidebar={false}
+	bind:activeSection
+	bind:menuOpen
+	stats={STATS}
+>
+	{#snippet hero()}
 		{#if entry()}
 			<header class="page-header">
 				<div class="header-top">
@@ -70,155 +69,6 @@
 					{/if}
 				</div>
 			</header>
-
-			<div class="card-row">
-				{#if hasLangData}
-					<div class="card">
-						<h2 class="lbl-xs card-title">Sprache &amp; Morphologie</h2>
-						<dl class="detail-list">
-							{#if entry().layer}
-								<dt>Schicht</dt>
-								<dd>{entry().layer}</dd>
-							{/if}
-							{#if entry().register}
-								<dt>Register</dt>
-								<dd>{entry().register}</dd>
-							{/if}
-							{#if entry().textFunc}
-								<dt>Textfunktion</dt>
-								<dd>{entry().textFunc}</dd>
-							{/if}
-							{#if entry().morph}
-								<dt>Morphologie</dt>
-								<dd class="mono">{entry().morph}</dd>
-							{/if}
-							{#if entry().corpusType}
-								<dt>Korpus</dt>
-								<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
-							{/if}
-						</dl>
-					</div>
-				{/if}
-
-				<div class="card">
-					<h2 class="lbl-xs card-title">Validierung</h2>
-					<dl class="detail-list">
-						<dt>Konfidenz</dt>
-						<dd>
-							<span class="stars" title={starRating(entry().confidenceStars)}>
-								{toStars(entry().confidenceStars)}
-							</span>
-						</dd>
-
-						<dt>R43</dt>
-						<dd class={entry().r43 ? 'val-ok' : 'val-no'}>
-							{entry().r43 ? '✓ erfüllt' : '✗ nicht erfüllt'}
-						</dd>
-
-						<dt>Anker-Folio</dt>
-						<dd>
-							<FolioButton folio={entry().anchorFolio.replace(/\s.+/, '').trim()}>
-								{entry().anchorFolio}
-							</FolioButton>
-						</dd>
-
-						<dt>Vorkommen</dt>
-						<dd>{entry().folioCount} Folio{entry().folioCount === 1 ? '' : 's'}</dd>
-					</dl>
-				</div>
-			</div>
-
-			{#if entry().rulesApplied?.length}
-				<section class="content-section">
-					<h2 class="lbl-xs section-title">Grammatik</h2>
-					<div class="chip-row">
-						{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
-							<RuleButton id={ruleId}>{ruleId}</RuleButton>
-						{/each}
-					</div>
-				</section>
-			{/if}
-
-			{#if entry().evidence}
-				<section class="content-section">
-					<h2 class="lbl-xs section-title">Evidenz</h2>
-					<ChipsSection>
-						{#each entryEvidenceFolios as evidence (evidence)}
-							<FolioButton folio={evidence.replace(/\s.+/, '').trim()}>{evidence}</FolioButton>
-						{/each}
-					</ChipsSection>
-				</section>
-			{/if}
-
-			{#if entry().note}
-				<section class="content-section">
-					<h2 class="lbl-xs section-title">Anmerkung</h2>
-					<p class="note-text">{entry().note}</p>
-				</section>
-			{/if}
-
-			{#if hasNetwork}
-				<section class="content-section">
-					<h2 class="lbl-xs section-title">Wortnetz</h2>
-
-					<div class="net-graph">
-						<div class="net-col net-col--in">
-							{#if data.incoming?.length}
-								{#each data.incoming as rel (rel.eva)}
-									<div class="net-conn">
-										<a href="/lexikon/{rel.eva}" class="net-card net-card--in">
-											<Eva>{rel.eva}</Eva>
-											{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
-											{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
-										</a>
-										<span class="net-type">{rel.type}</span>
-										<span class="net-arr" aria-hidden="true">→</span>
-									</div>
-								{/each}
-							{/if}
-						</div>
-
-						<div class="net-focus">
-							<Eva>{entry().eva}</Eva>
-							{#if entry().morph}
-								<div class="net-focus-morph">{entry().morph}</div>
-							{/if}
-							<div class="net-focus-heb">{entry().heb}</div>
-							<div class="net-focus-de">{entry().de}</div>
-						</div>
-
-						<div class="net-col net-col--out">
-							{#each data.outgoing as rel (rel.eva)}
-								<div class="net-conn">
-									<span class="net-arr" aria-hidden="true">→</span>
-									<span class="net-type">{rel.type}</span>
-									<a href="/lexikon/{rel.eva}" class="net-card net-card--out">
-										<Eva>{rel.eva}</Eva>
-										{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
-										{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
-									</a>
-								</div>
-							{/each}
-						</div>
-					</div>
-
-					{#if data.secondDegree?.length}
-						<div class="net-second">
-							<span class="lbl-xs net-second-label">Weitere</span>
-							<div class="net-second-chips">
-								{#each data.secondDegree as rel (rel.eva)}
-									<a href="/lexikon/{rel.eva}" class="net-chip" title={rel.de}>
-										<Eva>{rel.eva}</Eva>
-									</a>
-								{/each}
-							</div>
-						</div>
-					{/if}
-				</section>
-			{/if}
-
-			<PageNav prev={data.prev} next={data.next} />
-			<PageFooter/>
 		{:else}
 			<header class="page-header">
 				<div class="header-top">
@@ -228,8 +78,160 @@
 				<div class="header-de">Dieser Eintrag existiert nicht im Lexikon.</div>
 			</header>
 		{/if}
-	</main>
-</div>
+	{/snippet}
+
+	{#if entry()}
+		<div class="card-row">
+			{#if hasLangData}
+				<div class="card">
+					<h2 class="lbl-xs card-title">Sprache &amp; Morphologie</h2>
+					<dl class="detail-list">
+						{#if entry().layer}
+							<dt>Schicht</dt>
+							<dd>{entry().layer}</dd>
+						{/if}
+						{#if entry().register}
+							<dt>Register</dt>
+							<dd>{entry().register}</dd>
+						{/if}
+						{#if entry().textFunc}
+							<dt>Textfunktion</dt>
+							<dd>{entry().textFunc}</dd>
+						{/if}
+						{#if entry().morph}
+							<dt>Morphologie</dt>
+							<dd class="mono">{entry().morph}</dd>
+						{/if}
+						{#if entry().corpusType}
+							<dt>Korpus</dt>
+							<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
+						{/if}
+					</dl>
+				</div>
+			{/if}
+
+			<div class="card">
+				<h2 class="lbl-xs card-title">Validierung</h2>
+				<dl class="detail-list">
+					<dt>Konfidenz</dt>
+					<dd>
+						<span class="stars" title={starRating(entry().confidenceStars)}>
+							{toStars(entry().confidenceStars)}
+						</span>
+					</dd>
+
+					<dt>R43</dt>
+					<dd class={entry().r43 ? 'val-ok' : 'val-no'}>
+						{entry().r43 ? '✓ erfüllt' : '✗ nicht erfüllt'}
+					</dd>
+
+					<dt>Anker-Folio</dt>
+					<dd>
+						<FolioButton folio={entry().anchorFolio.replace(/\s.+/, '').trim()}>
+							{entry().anchorFolio}
+						</FolioButton>
+					</dd>
+
+					<dt>Vorkommen</dt>
+					<dd>{entry().folioCount} Folio{entry().folioCount === 1 ? '' : 's'}</dd>
+				</dl>
+			</div>
+		</div>
+
+		{#if entry().rulesApplied?.length}
+			<section class="content-section">
+				<h2 class="lbl-xs section-title">Grammatik</h2>
+				<div class="chip-row">
+					{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
+						<RuleButton id={ruleId}>{ruleId}</RuleButton>
+					{/each}
+				</div>
+			</section>
+		{/if}
+
+		{#if entry().evidence}
+			<section class="content-section">
+				<h2 class="lbl-xs section-title">Evidenz</h2>
+				<ChipsSection>
+					{#each entryEvidenceFolios as evidence (evidence)}
+						<FolioButton folio={evidence.replace(/\s.+/, '').trim()}>{evidence}</FolioButton>
+					{/each}
+				</ChipsSection>
+			</section>
+		{/if}
+
+		{#if entry().note}
+			<section class="content-section">
+				<h2 class="lbl-xs section-title">Anmerkung</h2>
+				<p class="note-text">{entry().note}</p>
+			</section>
+		{/if}
+
+		{#if hasNetwork}
+			<section class="content-section">
+				<h2 class="lbl-xs section-title">Wortnetz</h2>
+
+				<div class="net-graph">
+					<div class="net-col net-col--in">
+						{#if data.incoming?.length}
+							{#each data.incoming as rel (rel.eva)}
+								<div class="net-conn">
+									<a href="/lexikon/{rel.eva}" class="net-card net-card--in">
+										<Eva>{rel.eva}</Eva>
+										{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
+										{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
+									</a>
+									<span class="net-type">{rel.type}</span>
+									<span class="net-arr" aria-hidden="true">→</span>
+								</div>
+							{/each}
+						{/if}
+					</div>
+
+					<div class="net-focus">
+						<Eva>{entry().eva}</Eva>
+						{#if entry().morph}
+							<div class="net-focus-morph">{entry().morph}</div>
+						{/if}
+						<div class="net-focus-heb">{entry().heb}</div>
+						<div class="net-focus-de">{entry().de}</div>
+					</div>
+
+					<div class="net-col net-col--out">
+						{#each data.outgoing as rel (rel.eva)}
+							<div class="net-conn">
+								<span class="net-arr" aria-hidden="true">→</span>
+								<span class="net-type">{rel.type}</span>
+								<a href="/lexikon/{rel.eva}" class="net-card net-card--out">
+									<Eva>{rel.eva}</Eva>
+									{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
+									{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
+								</a>
+							</div>
+						{/each}
+					</div>
+				</div>
+
+				{#if data.secondDegree?.length}
+					<div class="net-second">
+						<span class="lbl-xs net-second-label">Weitere</span>
+						<div class="net-second-chips">
+							{#each data.secondDegree as rel (rel.eva)}
+								<a href="/lexikon/{rel.eva}" class="net-chip" title={rel.de}>
+									<Eva>{rel.eva}</Eva>
+								</a>
+							{/each}
+						</div>
+					</div>
+				{/if}
+			</section>
+		{/if}
+
+		<MorphologyBuilderSection entry={entry()} hidePresets />
+
+		<PageNav prev={data.prev} next={data.next} />
+	{/if}
+</PageShell>
 
 <style>
 	/* ── Header ──────────────────────────────────────────── */
@@ -310,11 +312,6 @@
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
 		letter-spacing: .08em;
-	}
-
-	.badge--confirmed {
-		color: var(--green);
-		border: 1px solid var(--green);
 	}
 
 	.badge--candidate {

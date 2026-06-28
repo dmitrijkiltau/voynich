@@ -1,11 +1,12 @@
 <script>
-	/** @type {{ navItems?: Array<{id: string, label: string}>, activeId?: string, menuOpen?: boolean, stats?: Record<string, any>, onNavigate?: (id: string) => void }} */
+	/** @type {{ navItems?: Array<{id: string, label: string}>, activeId?: string, menuOpen?: boolean, stats?: Record<string, any>, onNavigate?: (id: string) => void, children?: import('svelte').Snippet }} */
 	let {
 		navItems = [],
 		activeId = $bindable(''),
 		menuOpen = $bindable(false),
 		stats = {},
 		onNavigate = (/** @type {string} */ _id) => {},
+		children,
 	} = $props();
 
 	import Button from '$lib/components/Button.svelte';
@@ -33,6 +34,8 @@
 			{/each}
 		</nav>
 	{/if}
+
+	{@render children?.()}
 
 	<div class="sidebar-stats" class:stats-top={navItems.length === 0}>
 		<a href="/lexikon" class="sidebar-stat">

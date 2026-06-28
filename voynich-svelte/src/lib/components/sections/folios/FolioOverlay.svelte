@@ -1,4 +1,6 @@
 <script>
+  import Popover from '$lib/components/Popover.svelte';
+
   /**
    * @type {{
    *   overlay: { id: string, type: string, label: string, x: number, y: number, desc?: string },
@@ -9,32 +11,28 @@
     overlay,
     description = '',
   } = $props();
-
-  let hovered = $state(false);
 </script>
 
-<div
+<button
   class="overlay overlay--{overlay.type}"
-  class:overlay--hovered={hovered}
   style="left: {overlay.x}rem; top: {overlay.y}rem"
-  role="button"
-  tabindex="0"
-  onmouseenter={() => hovered = true}
-  onmouseleave={() => hovered = false}
-  onfocus={() => hovered = true}
-  onblur={() => hovered = false}
+  popovertarget="folio-overlay-{overlay.id}"
+  onpointerdown={e => e.stopPropagation()}
 >
-  <span class="overlay-dot">
-    <span class="overlay-dot-inner"></span>
-  </span>
-  <span class="overlay-label">{overlay.label}</span>
-</div>
-
-{#if hovered && description}
-  <div class="overlay-tooltip" style="left: {overlay.x}rem; top: calc({overlay.y}rem + 1.6rem)">
-    {description}
-  </div>
-{/if}
+  <Popover id="folio-overlay-{overlay.id}" hover={true}>
+    {#snippet trigger()}
+      <span class="overlay-dot">
+        <span class="overlay-dot-inner"></span>
+      </span>
+      <span class="overlay-label">{overlay.label}</span>
+    {/snippet}
+    {#if description}
+      <p class="overlay-desc">{description}</p>
+    {:else}
+      <p class="overlay-desc">{overlay.label}</p>
+    {/if}
+  </Popover>
+</button>
 
 <style>
   .overlay {
@@ -43,21 +41,21 @@
     display: flex;
     align-items: center;
     gap: .4rem;
-    cursor: pointer;
     z-index: 20;
     user-select: none;
     pointer-events: auto;
   }
 
   .overlay-dot {
-    width: 2em;
-    height: 2em;
     display: grid;
     place-content: center;
+    width: 2em;
+    height: 2em;
     flex-shrink: 0;
     transition: transform var(--t-fast), box-shadow var(--t-fast);
     box-shadow: 0 0 0 3px rgba(0,0,0,.25);
     border: 2.5px solid;
+    cursor: pointer;
   }
 
   .overlay-dot-inner {
@@ -65,6 +63,11 @@
     height: .5em;
     background: currentColor;
     opacity: .35;
+  }
+
+  .overlay:hover .overlay-dot {
+    transform: scale(1.35);
+    box-shadow: 0 0 0 4px rgba(0,0,0,.35);
   }
 
   .overlay--morphology .overlay-dot {
@@ -91,12 +94,6 @@
     color: var(--gold);
   }
 
-  .overlay--hovered .overlay-dot,
-  .overlay:hover .overlay-dot {
-    transform: scale(1.35);
-    box-shadow: 0 0 0 4px rgba(0,0,0,.35);
-  }
-
   .overlay-label {
     display: block;
     font-family: var(--font-smallcaps);
@@ -118,22 +115,10 @@
     border-color: rgba(255,255,255,.25);
   }
 
-  .overlay-tooltip {
-    width: min(90vw, 60rem);
-    position: absolute;
-    transform: translateX(-50%);
-    z-index: 30;
-    font-family: var(--font-mono);
-    font-size: 3vw;
-    text-wrap: pretty;
-    hyphens: auto;
-    line-height: 1.45;
-    color: #eee;
-    background: rgba(0,0,0,.65);
-    padding: 1em;
-    margin-top: 1em;
-    border: 1px solid rgba(255,255,255,.1);
-    backdrop-filter: blur(4px);
-    pointer-events: none;
+  .overlay-desc {
+    font-family: var(--font-serif);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    margin: 0;
   }
 </style>
