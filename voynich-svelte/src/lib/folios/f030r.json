@@ -2,16 +2,37 @@
   "folio": "f30r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Salomonssiegel (Polygonatum multiflorum)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "13 Paragraphen; R19 Typ E Corpus-Erstbeleg P.11: cheor·chey·cheor·chey (ABAB-Licht-Leben-Verflechtung, ★★★ Kand.); chor solitär zwischen 2 {plant} P.12 (diagnostischer Kern visuell eingerahmt); chain ★★★ validiert P.7 (R43 erfüllt: f29v+f30r); opchol ★★★ validiert P.8 (R43 erfüllt: f28r+f30r); Kolophon P.7: qor·chain·cthorchy= (Dreiterm positiv); Kolophon P.13: chodaiin·chtchey·chear·shy·keey=; chorain ★★★ Kand. P.3; cthorchy ★★★ Kand. P.7; dchorol + chseeor ★★★ Kand. P.6; soin ★★★ Kand. P.4; ~14× {plant}-Marker; Indikation: Blässe-Ophthalmologie, Pupillenheilung, Licht-Sandwich-Formel; Layout Typ C (P.1–P.7 Beeren FRUCTUS / P.8–P.13 Blatt+Rhizom FOLIUM/CAULIS — zwei Zonen, chor solitär P.12 = Rhizom-Kernterm)",
-    "confidenceStars": 5
+    "contentLabel": "Salomonssiegel",
+    "botanicalId": "Polygonatum multiflorum",
+    "alternatives": [
+      {
+        "taxon": "Polygonatum odoratum"
+      }
+    ],
+    "petersenRef": "Borago officinalis (Plant 58)",
+    "pharmacology": "Ophthalmologisches Präparat; Anwendung bei Blässe und Augenlichtstörungen (Pupillenheilung); Frucht (FRUCTUS) und Rhizom (CAULIS) als Wirkstoffträger.",
+    "signals": "13 Paragraphen; 12 {plant}-Marker; P.11: cheor·chey·cheor·chey — ABAB-Verflechtung (H/C/F 3/3, R19 Typ E); Kolophon P.7: qor·chain·cthorchy= (Dreiterm positiv, H/C/F 3/3); Kolophon P.13: chodaiin·chtchey·chear·shy·keey= (H/C/F 3/3); chor solitär P.12 zwischen zwei {plant}-Markern (H/C/F 3/3); chain P.7 (H/C/F 3/3); chorain P.3 (H/C/F 3/3, Alias-Form zu choraiin); cthorchy P.7 (H/C/F 3/3); dchorol P.6 (H/C/F 3/3); soin P.4 (H/C/F präsenzbasiert; Positionalversatz durch qop!char-Tokenisierungsdivergenz); opchol P.8 (H/F 2/3; C liest opcholol — Wortgrenzenabweichung); chseeor P.6 (H/C 2/3, positionale Divergenz; F liest chseeordy als Kompositum); Bifolio bD3, Quire D; Indikation: Blässe-Ophthalmologie, Pupillenheilung, Licht-Leben-Formel",
+    "confidenceStars": "5"
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R19": "P.11 zeigt cheor·chey·cheor·chey in direkter Folge (H/C/F 3/3) — ABAB-Verflechtung komplementärer Positivterme (cheor = Licht, chey = Leben); einziger bisher attestierter Beleg dieses Subtyps (Typ E) im Gesamtkorpus.",
+      "R38": "Alle zwölf {plant}-Marker stehen in medialer oder terminaler Position innerhalb der Paragraphen; kein {plant}-Marker am Paragraphenbeginn — konform mit dem Quire-D-Muster.",
+      "R60": "RADIX (fadenförmiges Rhizom, beige-ungefärbt) vollständig textfrei; Ebene-1-Farbsignal inaktiv (kein Terracotta/Dunkelrot vorhanden); FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3); Layout Typ C: obere Textzone P.1–P.7 auf FRUCTUS-Ebene (Fruchtstand/Beeren), untere Textzone P.8–P.13 auf FOLIUM/CAULIS-Ebene; chor solitär P.12 zwischen zwei {plant}-Markern — diagnostischer Kernterm visuell eingerahmt."
+    },
+    "illustrationType": "Eine rechtsseitig positionierte, aufrecht wachsende Pflanze; linke Seitenhälfte und oberer Seitenbereich mit Textblöcken; Illustration ohne Hintergrundornamentik.",
+    "plantMorphology": {
+      "radix": "Schmales, fadenförmiges Rhizomsystem an der Stängelbasis; beige bis ungefärbt; ohne Textüberlagerung.",
+      "caulis": "Aufrechter, leicht gebogener Hauptstamm; im oberen Bereich in einen einseitig-rispigen Fruchtstand übergehend; im unteren Bereich von alternierend angeordneten Blättern flankiert.",
+      "folia": "Mehrere große, lanzettlich-elliptische Blätter in satten Grüntönen; wechselständig entlang des Stängels angeordnet; vollständig ohne Textüberlagerung.",
+      "flosFructus": "Einseitig-rispiger Fruchtstand im oberen Stängelbereich; rundliche, dunkelblau-violette Beeren auf kurzen, gebogenen Stielen; mehrreihig und dicht gestellt.",
+      "coloring": "Blätter in deckenden Grüntönen; Beeren dunkelblau bis schwarzblau; Stängel und Rhizom ungefärbt (beige)."
+    },
+    "layoutStructure": "Textblock in zwei vertikalen Zonen: P.1–P.7 als obere Textzone auf Höhe des Fruchtstands (FRUCTUS/BACCAE-Ebene); P.8–P.13 als untere Textzone auf Blatt- und Stängelebene (FOLIUM/CAULIS-Ebene). In P.12 steht chor solitär zwischen zwei {plant}-Markern (dar-{plant}chor-{plant}); in P.7 und P.13 stehen Kolophon-Abschlüsse (=-Siegel) ohne nachfolgende {plant}-Marker."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f030r_tr.txt",
     "date": "1998-12-07",

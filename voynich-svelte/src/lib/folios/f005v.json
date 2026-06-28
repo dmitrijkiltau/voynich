@@ -1,10 +1,10 @@
 {
   "folio": "f5v",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
-    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 140, "y": 215 },
+    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 125, "y": 175 },
+    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 100, "y": 135 },
+    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 135, "y": 75 }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -18,7 +18,7 @@
         "taxon": "Potentilla erecta"
       }
     ],
-    "petersenRef": "Geum urbanum",
+    "petersenRef": "Parietaria officinalis (Plant 9)",
     "pharmacology": "Geum urbanum: gerbstoffreiche Wurzel (Tormentillwurzel) als Adstringens und Wundheilmittel; Potentilla erecta: identische Anwendung sowie Behandlung von Augenentzündungen — stützt ophthalmologisches Quire-A-Register.",
     "signals": "daiin 5×; shol (P.4) und dal (P.5) als Scheol-Marker; Schlusskolophon P.6 (otol.chol.dairodg=)",
     "confidenceStars": 4

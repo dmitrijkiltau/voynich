@@ -4,37 +4,37 @@
   "languageClass": "A",
   "writerHand": 1,
   "analysis": {
-    "contentLabel": "Brennnessel",
-    "botanicalId": "Urtica dioica",
+    "contentLabel": "Glaskraut",
+    "botanicalId": "Parietaria officinalis",
     "alternatives": [
       {
-        "taxon": "Parietaria officinalis"
+        "taxon": "Urtica dioica"
       },
       {
         "taxon": "Lamium album"
       }
     ],
-    "petersenRef": "Urtica dioica (Plant 46)",
-    "pharmacology": "Blutreinigung, hämostyptische und hämatopoietische Anwendung; ophthalmologische Indikation (Augenlicht-Terminologie T.7); Pflanzenteil-Annotation der dunkelroten Knotenstrukturen als Markierung medizinisch wirksamer Pflanzenteile.",
-    "signals": "T.7 trägt dair.otaiir.otosy= als T-Klassen-Titelformel (R53 Subtyp C; H/C/F 3/3). daiin·daiin in P.5 (Pos. 4+5; H/C/F 3/3); daiin in P.1 zweifach (Pos. 3+6; H/C/F 3/3) und in P.3 (Pos. 7; H/C/F 3/3). cheesees in P.3 (H/C/F 3/3; Corpus-Hapax). soshy in P.1 (H/C/F 3/3). R60: Dunkelrote Knotenstrukturen an den Stengelknoten ohne Textüberlagerung (Nicht-Wurzel-Ebene 2; Reeds Colors green,dark-red); RADIX dunkelrotbraun vollständig textfrei (Ebene 1); FOLIA textfrei (Korollar 3). Bifolio bD1 (Quire D außen), Petersen Plant 46.",
+    "petersenRef": "Mentha / Urtica (Plant 46)",
+    "pharmacology": "Antiphlogistische und diuretische Anwendung; ophthalmologische Indikation (Augenlicht-Terminologie T.7, dair.otaiir.otosy=); Behandlung von Geschwülsten, Entzündungen und Augenbeschwerden gemäß mittelalterlicher Überlieferung (Dioskurides); Pflanzenteil-Annotation der dunkelroten achselständigen Knäuelstrukturen als Markierung medizinisch wirksamer Pflanzenteile.",
+    "signals": "T.7 trägt dair.otaiir.otosy= als T-Klassen-Titelformel (R53 Subtyp C; H/C/F 3/3). daiin·daiin in P.5 (Pos. 4+5; H/C/F 3/3); daiin in P.1 zweifach (Pos. 3+6; H/C/F 3/3) und in P.3 (Pos. 7; H/C/F 3/3). cheesees in P.3 (H/C/F 3/3; Corpus-Erstbeleg). soshy in P.1 (H/C/F 3/3). Kein {plant}-Marker im gesamten Folio. Bifolio bD1 (f25+f32), Quire D außen.",
     "confidenceStars": 4
   },
   "iconographic": {
     "hasPlantMarker": false,
     "rules": {
-      "R14": "Dunkelrote, bohnenförmige Strukturen an den Stengelknoten ohne Textüberlagerung (Nicht-Wurzel-Rot-Muster, Ebene 2 nach R14-Farbsystem; Reeds Colors: green,dark-red). RADIX dunkelrotbraun, vollständig textfrei (Ebene 1).",
-      "R53": "T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig). Vierter attestierter T-Klassen-Beleg im Corpus.",
-      "R60": "RADIX dunkelrotbraun, vollständig textfrei (Ebene 1); dunkelrote Knotenstrukturen an den Stengelknoten textfrei (Ebene 2 — Nicht-Wurzel-Muster); FOLIA vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattdrittel (Layout Typ A)."
+      "R14": "Dunkelrote, bohnenförmige achselständige Knäuelstrukturen an den Stängelknoten ohne Textüberlagerung (Nicht-Wurzel-Rot-Muster, Ebene 2 nach R14-Farbsystem; Reeds Colors: green, dark-red). RADIX dunkelrotbraun, vollständig textfrei (Ebene 1).",
+      "R53": "T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig).",
+      "R60": "RADIX dunkelrotbraun, vollständig textfrei (Ebene 1); achselständige Knäuelstrukturen textfrei (Ebene 2 — Nicht-Wurzel-Muster); FOLIA vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattdrittel (Layout Typ A)."
     },
     "illustrationType": "Eine zentrierte Pflanze ohne Hintergrundornamentik; gesamte Pflanzenillustration in der unteren Seitenhälfte.",
     "plantMorphology": {
       "radix": "Mehrere dunkelrotbraune, sinuös-horizontal ausgreifende Faserwurzeln im untersten Bildviertel; vollständig ohne Textüberlagerung.",
-      "caulis": "Einzelner, schlanker, senkrechter Hauptstamm in hellem Gelbgrün; vier Knotenpaare mit je zwei kleinen dunkelroten, bohnenförmigen Strukturen.",
+      "caulis": "Einzelner, schlanker, senkrechter Hauptstamm in hellem Gelbgrün; vier Knotenpaare mit je zwei kleinen dunkelroten, bohnenförmigen achselständigen Strukturen.",
       "folia": "Mehrere Paare breiter, länglich-ovaler, ganzrandiger Blätter in gegenständiger Anordnung entlang des Stängels; dunkelgrün aquarelliert; vollständig ohne Textüberlagerung.",
-      "flosFructus": "Keine Blüten dargestellt. An den Stengelknoten je zwei kleine dunkelrote, bohnenförmige Strukturen (möglicherweise stilisierte Stipeln oder Früchte).",
-      "coloring": "Blattflächen dunkelgrün; Stängel hellgelbgrün; Knotenmarkierungen und Wurzeln dunkelrotbraun (Reeds: green, dark-red)."
+      "flosFructus": "An den Stängelknoten je zwei kleine dunkelrote, bohnenförmige Strukturen in den Blattachseln (achselständige Knäuelblüten); keine weiteren Blüten oder Früchte dargestellt.",
+      "coloring": "Blattflächen dunkelgrün; Stängel hellgelbgrün; achselständige Knäuelstrukturen und Wurzeln dunkelrotbraun (Reeds: green, dark-red)."
     },
-    "layoutStructure": "Textblock ausschließlich im oberen Blattdrittel: P.1–P.6 als Fließtext, T.7 als separate Titel-/Siman-Zeile oben rechts (T-Klassen-Position). Pflanzenillustration nimmt die untere Seitenhälfte ein; RADIX im untersten Bildviertel vollständig textfrei. Kein {plant}-Marker im gesamten Folio."
+    "layoutStructure": "Textblock ausschließlich im oberen Blattdrittel: P.1–P.6 als Fließtext, T.7 als separate Titel-/Siman-Zeile oben rechts (T-Klassen-Position). Pflanzenillustration nimmt die untere Seitenhälfte ein; RADIX im untersten Bildviertel vollständig textfrei. Kein {plant}-Marker im gesamten Folio. Layout Typ A."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f025r_tr.txt",
