@@ -2,16 +2,41 @@
   "folio": "f24v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
     "contentLabel": "Physalis-Typ / Scabiosa",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Quire-Zeichen \"39\" = III = Quire C (letztes Folio Quire C); ot-Kompositum-Dreikette P.2 (otol+otaiir+otchos — R50-Beobachtung); olom ★★★★ P.7 (Ewigkeit/Welt); otaiir ★★★★ P.2 (Zeichen des Augenlichts); cheekdam ★★★★ P.14 (wie das Zeichen des Blutes); oro= P.5 (or-Palindrom-Reduplikation, R55 ★★★ Kand.); odaiim= P.16 (Abschluss-Kolophon-Marker, R57 ★★ Kand.); sho.sho P.14 (R56 ★★ Kand.); Quire C vollständig (16/16 = 100 %); Layout Typ C unilateral-links (oberer Block Blüten+Knollen FLOS / unterer Block Knollen+Blätter); grüne Knollen mit Text; orange Wurzel ohne Text (R60 Ebene 1)",
+    "alternatives": [
+      {
+        "taxon": "Physalis alkekengi"
+      },
+      {
+        "taxon": "Scabiosa sp."
+      }
+    ],
+    "petersenRef": "Physalis-Typ, indet. (Plant 45)",
+    "pharmacology": "Pharmakologische Indikation abhängig von botanischer Bestimmung; token-semantischer Befund deutet auf ophthalmologischen Kontext (otaiir, olom)",
+    "signals": "Quire-Abschlusszeichen \"39\" am unteren Seitenrand (lateinische Ordinalabkürzung für III = Quire C, letztes Folio); ot-Dreikette P.2: otol+otaiir+otchos (4/4 Konsens; R50-Struktur); otaiir P.2 (4/4 Konsens; Corpus-Erstbeleg); otchos P.2 (4/4 Konsens; Corpus-Erstbeleg); olom P.7 (4/4 Konsens; Corpus-Erstbeleg); oro= P.5 (4/4 Konsens; R55-Beleg: or-Palindrom in Kolophon-Position); sho.sho P.14 (4/4 Konsens; R56-Beleg); cheekdam P.14 (2/4 H+F; C+U lesen cheeodam); odaiim= P.16 (4/4 Konsens; Corpus-Einzelbeleg; Quire-C-Schlusskolophon; R57-Kandidat ex v8.1)",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R38": "P.11 endet mit =-Kolophon unmittelbar vor {plant}-Marker: okodaiin={plant} (4/4 H/C/F/U); Schlussformel-Variante. P.16 (terminaler Schlusskolophon otchol.odaiim=) ohne nachfolgendes {plant} — Quire-C-Abschlussposition.",
+      "R50": "P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens) — strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50.",
+      "R55": "P.5 oro= (4/4 Konsens) — or-Palindrom in unmittelbarer Kolophon-Finalposition; R55-Beleg.",
+      "R56": "P.14 sho.sho (4/4 Konsens, Positionen 3 und 4) — direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg.",
+      "R60": "RADIX (fingerförmig-gebüschelt, orange-terrakotta) vollständig textfrei (Ebene 1); FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts; Wurzelzone im textfreien unteren Seitenbereich)."
+    },
+    "illustrationType": "Rechtsseitig positionierte Einzelpflanze ohne Hintergrundornamentik; Quire-Abschlusszeichen am unteren rechten Seitenrand.",
+    "plantMorphology": {
+      "radix": "Büscheliges Wurzelsystem mit mehreren fingerförmigen Einzelwurzeln; orange-terrakottafarben; vollständig textfrei.",
+      "caulis": "Aufrechter Hauptstamm mit mehreren Seitenästen; hell-beige bis bräunlich.",
+      "folia": "Kleine, lanzettlich-spitze Blätter seitlich an den Ästen; dunkelgrün; vollständig textfrei.",
+      "flosFructus": "Obere Zone: vier bis fünf Blüteneinheiten aus weißlich aufgeblähtem Kelch mit tiefblau-violetten Kronblättern. Mittlere Zone: mehrere große, kugelige Strukturen (Früchte oder Knollen) von nahezu einheitlichem Durchmesser an kurzen Stielen; einheitlich mittelgrün.",
+      "coloring": "Kronblätter tiefblau/violett; Kelch weißlich; kugelige Strukturen mittelgrün; Stämme hell-beige; Wurzeln orange-terrakotta."
+    },
+    "layoutStructure": "Textblock unilateral-links (P.1–P.16) im oberen linken Seitenbereich; Pflanzenillustration rechtsseitig; FLOS-Zone (Blüten) oben mit begleitendem Textblock P.1–P.7; kugelige Strukturzone (mittlerer CAULIS-Bereich) mit begleitendem Text P.8–P.15; RADIX im textfreien unteren Seitenbereich. Layout Typ C."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f024v_tr.txt",
     "date": "1998-12-12",

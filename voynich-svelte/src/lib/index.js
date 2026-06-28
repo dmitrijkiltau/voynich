@@ -104,11 +104,10 @@ const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
 export const STATS = {
-  version: '9.5.1',
+  version: '9.5.2',
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'OP5 neu: Fehlende Exklusivitätsmessung des Regelwerks (Schwere: hoch, Status: offen).',
-    'cut.py neu (Phase 1 Lexikon-CUT): Candidate Uniqueness Test via Präfix-/Suffix-Stripping + Lexikon-Scoring.',
+    'Weitere Folios, sowie Regel-Evidenzen korrigiert.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

@@ -2,16 +2,41 @@
   "folio": "f25v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Schöllkraut (Chelidonium majus)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "orchaiin= P.7 (neue Kolophon-Abschlussformel ★★★★: or+chor/k+aiin = Licht-wie-Auge); 3×daiin P.2 (dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin — Corpus-Erstbeleg 3×daiin in einer Zeile, R58 ★★★ Kand.); daiin·daiin P.5 (4. Doppelurteil im Bifolio); ckhear ★★★★ P.4 (ckh-Variante: wie das Licht); qokoral ★★★ Kand. P.6; daiity ★★★ Kand. P.3; R33 qo-Belege: qochol P.5, qokcho + qotchy P.6 (Quire-D-Einstieg Kontinuität); Drachen-Motiv (Toxizitätssignal + Augenheilung); Botanik: Augen (toxisch) + Scheol",
+    "contentLabel": "Schöllkraut",
+    "botanicalId": "Chelidonium majus",
+    "alternatives": [
+      {
+        "taxon": "Plantago lanceolata"
+      },
+      {
+        "taxon": "Mandragora officinarum"
+      }
+    ],
+    "petersenRef": "Chelidonium majus (Plant 47)",
+    "pharmacology": "Ophthalmologische Anwendung (alkaloidhaltiger Pflanzensaft gegen Augenentzündungen und Trübungen); hepatoprotektive und antispasmodische Verwendung in der mittelalterlichen Pharmakopöe; Toxizitätssignal durch zoomorphes Drachen-Motiv im Wurzelbereich (R60 Korollar 2).",
+    "signals": "orchaiin= in P.7 als Kolophon-Abschlussformel (H/C/F 3/3; Corpus-Erstbeleg). dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin in P.2 mit drei daiin-Token in einer Zeile (R58; H/C/F 3/3). daiin·daiin in P.5 (Pos. 8+9; H/C/F 3/3). ckhear in P.4 (H/C/F 3/3); chkear in P.4 (H/C/F 3/3; orthographische Variante). qokoral in P.6 (H/F 2/3; Corpus-Erstbeleg). daiity in P.3 (H/C 2/3). R33 qo-Formen: qopchey und qofchor (P.1), qokaiin und qokcho (P.4), qochol (P.5), qokcho und qotchy (P.6). {plant}-Marker in P.6 (medial nach cho-) und P.7 (unmittelbar vor orchaiin=); Blattspitzen der Rosette treten in die untersten Textzeilen ein. Zoomorphe Figur (Drachen-Motiv) rechts neben der RADIX-Basis (R60 Korollar 2). Bifolio bD1 (Quire D außen), Petersen Plant 47.",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R33": "Sechs qo-Präfix-Formen attestiert: qopchey und qofchor (P.1; H/C/F 3/3), qokaiin und qokcho (P.4; H/C/F 3/3), qochol (P.5; H/C/F 3/3), qokcho und qotchy (P.6; H/C/F 3/3) — konform mit Quire-D-Kontinuität.",
+      "R38": "{plant}-Marker in P.6 in medialer Zeilenposition (nach cho- Trennzeichen) und in P.7 unmittelbar vor dem Kolophon-Terminal orchaiin= — beide nicht in Paragraphenanfangsposition; die Blattspitzen der Rosettenstaude treten in die untersten Textzeilen ein und veranlassen die Marker; P.7-Struktur (Text–{plant}–Kolophon) analog zu dokumentierten Quire-C-Varianten.",
+      "R58": "P.2 enthält drei daiin-Token in einer einzigen Zeile: dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin (H/C/F 3/3).",
+      "R60": "Konisch-büschelartige Pfahlwurzel rötlich-ockerbraun mit Längsstreifen, vollständig textfrei (Ebene 1; Reeds: tan); zoomorphe Figur (Drachen-Motiv) rechts neben der RADIX-Basis vollständig textfrei (Korollar 2 — Toxizitätssignal); FOLIA-Oberflächen vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattquartal (Layout Typ A)."
+    },
+    "illustrationType": "Eine rechtsseitig versetzte Rosettenstaude ohne Hintergrundornamentik; RADIX in der unteren Bildmitte; zoomorphe Figur (Drachen-Motiv) rechts neben der RADIX.",
+    "plantMorphology": {
+      "radix": "Langgestreckte, konisch-büschelartige Pfahlwurzel mit sichtbaren parallelen Längsstreifen; rötlich-ockerbraun (Reeds: tan); vollständig ohne Textüberlagerung. Nimmt das untere Fünftel der Gesamtillustration ein.",
+      "caulis": "Kein eigenständiger aufrechter Stängel sichtbar; die Blätter entspringen einem engen basalen Rosettenkranz ohne erkennbaren Internodienstamm.",
+      "folia": "Zahlreiche (ca. 15–20) lange, schmale, lanzettlich-falcate Blätter mit ausgeprägtem Mittelnerv; radiäre Spreizung aus dem basalen Rosettenkranz in alle Richtungen; dunkelgrün bis mittelgrün; Spreizungsdurchmesser entspricht etwa der halben Seitenbreite; vollständig ohne Textüberlagerung auf der Blattfläche.",
+      "flosFructus": "Keine Blüten oder Früchte dargestellt.",
+      "coloring": "Blattflächen dunkelgrün bis mittelgrün; Stängelkonvergenz zentral grünlich; Wurzel rötlich-ockerbraun mit helleren Längsstreifen (Reeds: green, tan); zoomorphe Figur in dünnen braunen Konturen ohne Füllung."
+    },
+    "layoutStructure": "Textblock ausschließlich im oberen Blattquartal (P.1–P.7, sieben Zeilen); Pflanzenillustration nimmt die untere Dreiviertel der Seite ein; Blattspitzen der Rosette treten in die beiden untersten Textzeilen (P.6, P.7) ein und erzeugen die {plant}-Marker; RADIX und zoomorphe Figur vollständig textfrei; kein Text auf Blattoberflächen (Korollar 3 konform). Kolophon-Abschluss P.7: orchaiin=."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f025v_tr.txt",
     "date": "1998-12-11",

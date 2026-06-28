@@ -190,7 +190,7 @@ function parseFolioBlock(block) {
       fieldDefs.forEach(({ name }, i) => {
         const v = (vals[i] ?? '').trim();
         if (!v || v === '.') return;
-        entry[name] = name === 'writerHand' ? parseInt(v, 10) : v;
+        entry[name] = name === 'writerHand' || name === 'confidenceStars' ? parseInt(v, 10) : v;
       });
       collectingKey = null;
       collectingValues = false;

@@ -51,9 +51,9 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 ```
 
-`ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`,
-`COLORING`) sind **reine Darstellungstexte**: Sie erscheinen im Folio-Viewer direkt als
-Tooltip über der Abbildung und sind damit öffentlich sichtbar.
+- `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`, `COLORING`) sind **reine Darstellungstexte**: Sie erscheinen im Folio-Viewer direkt als Tooltip über der Abbildung und sind damit öffentlich sichtbar.
+- `ANALYSIS_CONTENT` enthält NIE die botanische ID, diese liegt in `ANALYSIS_BOTANICAL_ID`.
+- `ANALYSIS_STARS` wird nur bei Folios manuell gesetzt und ist ebenfalls eine Ganzzahl (1-5).
 
 **Zulässig:** botanisch-morphologische Beschreibung in sachlichem Dokumentationsstil
 (Farbe, Form, Anordnung, Oberfläche, Größe).
@@ -95,8 +95,6 @@ VALUE: f2r
 ```
 
 `ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
-
-`ANALYSIS_STARS`: wird nur bei Folios manuell gesetzt.
 
 ---
 
@@ -222,7 +220,7 @@ VALUES:
 - `eva`: EVA-Notation (Präfixe mit rechtem Bindestrich, z. B. `t-`; Suffixe mit linkem Bindestrich, z. B. `-t`)
 - `heb`: Hebräisches Äquivalent
 - `fn`: Funktionsbeschreibung (freier Text; bei Präfixen auch `ex_eva`/`ex_heb` als Beispiele möglich)
-- `confidenceStars`: Konfidenz als Zahl (1–5); wird als Sternzeichen gespeichert (z. B. `3` → `★★★`)
+- `confidenceStars`: Konfidenz als Ganzzahl (1–5)
 
 MERKEN: **Automatisch berechnet — NIEMALS manuell setzen** gilt hier nicht; alle vier Felder sind manuell pflegbar.
 

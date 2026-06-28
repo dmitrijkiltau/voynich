@@ -2,16 +2,39 @@
   "folio": "f26r",
   "registerType": "herbal",
   "languageClass": "B",
+  "writerHand": 2,
   "analysis": {
-    "contentLabel": "Schwarzer Nachtschatten (Solanum nigrum)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Erster Sprache-B-Einschub Quire D (bD2); Diagnose-Leitterm: psheoky (Pe+Scheol-Öffnung), chckhy (Blässe), dal (Schwäche); Therapie: sar+dal+dar; ykeechy ★★★ Kand. P.9 (8. y+k-Verb: er heilt wie Blässe-Licht); qoteedar ★★★ Kand. P.8 (und er/du wirst leuchten); eedy ★★★ Kand. P.5 (Negativ-Licht-Genitiv); 10 Paragraphen; ={plant}-Abschluss P.10 (otal=); Prognose: ambivalent (psheoky-Toxizität / sheey-Gabe); Indikation: Pallor, Augenschwäche, Atemwegsbefund",
+    "contentLabel": "Schwarzer Nachtschatten",
+    "botanicalId": "Solanum nigrum",
+    "alternatives": [
+      {
+        "taxon": "Solanum dulcamara"
+      },
+      {
+        "taxon": "Phytolacca americana"
+      }
+    ],
+    "petersenRef": "Solanum nigrum (Plant 48)",
+    "pharmacology": "Narkotisch-sedierend; topisch entzündungshemmend; in der Überlieferung gegen Pallor, Augenschwäche und Atemwegsbeschwerden eingesetzt.",
+    "signals": "psheoky P.1 (H/C/F); chckhy P.9 (H/C/F); ykeechy P.9 (H/C/F); qoteedar P.8 (H/C/F); eedy×2 P.5 (H/C/F); dar P.7 (H/C/F); sheey P.3 (H/F, C unsicher); dal P.7 (C/F, Teilkonsens); otal= P.10 (H/C/F, Schlusskolophon); 10 Paragraphen mit {plant}-Binnenmarkierung P.1–P.9; ={plant}-Abschluss P.10; Indikation: Pallor, Augenschwäche, Atemwegsbeschwerden",
     "confidenceStars": 3
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R38": "{plant}-Marker stehen in P.1–P.9 ausschließlich als Binnentrennzeichen innerhalb der Paragraphen, nicht am Beginn einer Zeile; Paragraph P.10 schließt mit otal={plant} (Kolophon-Abschlussformel mit nachgestelltem {plant}-Marker).",
+      "R60": "Rötlich-terrakottafarbene Wurzel vollständig textfrei (Ebene 1); Layout Typ C (gesamter Textblock im oberen Seitenbereich; Pflanzenzone im unteren Zweidrittel ohne Textbedeckung); keine {plant}-Marker auf Stängel- oder Blattebene."
+    },
+    "illustrationType": "Einzelne aufrechte Pflanze auf textlosem Hintergrund; Textblock im oberen Seitenbereich; Pflanzendarstellung in der unteren Zweidrittelzone.",
+    "plantMorphology": {
+      "radix": "Rötlich-terrakottafarbene, mehrfach gespaltene Knollenwurzel mit vier bis fünf schlanken, fadenförmigen Ausläufern; Farbton homogen; Oberfläche ohne Texturdetail.",
+      "caulis": "Einzelner aufrechter Hauptstamm, als Linienzeichnung ausgeführt; gabelt sich im oberen Drittel in zwei Äste, die je eine Fruchttraube tragen.",
+      "folia": "Zahlreiche oval-gerundete, gekerbt-gebuchtete Blätter beidseitig am Stamm angeordnet; tief grün ausgefüllt; von unten nach oben an Größe abnehmend.",
+      "flosFructus": "An den beiden Endästen je eine traubenartige Anhäufung kleiner rundlicher Früchte auf kurzen Stielen; dunkelblau bis schwarz ausgefüllt.",
+      "coloring": "Blätter einheitlich tief grün; Früchte dunkelblau-schwarz; Wurzel terrakotta-rötlich; Stängel und Äste als Linienzeichnung ohne Farbfüllung."
+    },
+    "layoutStructure": "Textblock (P.1–P.10) im oberen Seitenbereich; {plant}-Marker als Binnentrennzeichen innerhalb der Paragraphen P.1–P.9, nicht am Zeilenanfang; Pflanzendarstellung in der unteren Zweidrittelzone der Seite; RADIX im untersten Seitenquart textfrei."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f026r_tr.txt",
     "date": "1998-12-07",

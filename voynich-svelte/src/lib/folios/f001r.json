@@ -20,6 +20,7 @@
     "illustrationType": "Reiner Prosatext ohne Kräuterbild — Haskama-Typ: vier Absätze (P1–P4) mit rechtsbündigen Titeln (T1–T4) und roten Großinitialen &252/&253 (P2/P3)",
     "hasPlantMarker": false,
     "rules": {
+      "R3": "ykal, ykaiin, yshey, ycho, yto, ycheey",
       "R11": "Titel T1–T4 enden alle mit Kolophon = (6/6 Transkriptoren einig)."
     },
     "layoutStructure": "P1 umfasst Z.1–5 mit Titel T1 in Z.6. P2 umfasst Z.7–9 (rote Großinitiale &252) mit Titel T2 in Z.10. P3 umfasst Z.12–20 (rote Großinitiale &253) mit Titel T3 in Z.21. P4 umfasst Z.22–27 mit Titel T4 in Z.28. Jeder Absatz endet mit dem Kolophon-Marker '=' (R11). Am rechten Rand befindet sich der Erased Key (J-Transkription nach Reeds, 1994, in drei Spalten: A–Z, Voynich-Zeichen und eine versetzte dritte Spalte). Am Folioanfang ist die verblasste Jacobus-de-Tepenecz-Signatur erkennbar. Die grünen Wischmarken sind ein Farbdurchschlag vom gegenüberliegenden Folio und kein intentionales Bildelement."

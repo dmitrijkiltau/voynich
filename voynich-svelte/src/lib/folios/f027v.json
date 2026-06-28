@@ -2,16 +2,41 @@
   "folio": "f27v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Wiesen-Margerite (Leucanthemum vulgare)",
-    "botanicalId": null,
-    "alternatives": [],
+    "contentLabel": "Wiesen-Margerite (Augenentzündung)",
+    "botanicalId": "Leucanthemum vulgare",
+    "alternatives": [
+      {
+        "taxon": "Tanacetum parthenium"
+      },
+      {
+        "taxon": "Chrysanthemum leucanthemum"
+      }
+    ],
     "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Dreifach-Scheol + kchor·chor P.1 (schwere ophthalmologische Diagnose); shy·shy-Gabe-Intensivierung P.2 (Heilungsoptimismus R19); dsho P.3 + P.6 (Scheol-Genealogie); qoky P.5 (R33 qo- in Spr. A Quire D); sho·sho-Emphase P.7 → R56 ★★★ validiert (R43 erfüllt: f24v P.14 + f27v P.7 = 2 Folios); Heilungskolophon kshy= P.8 (kshy ★★★ Kand.); fochof/chof ★★★ Kand. P.1 (Mund/Kehle-alles); kchrrr Hapax P.6 (Dreifach-r); 8 Paragraphen + Kolophon-Pflanzensegment; Indikation: Augenentzündung, ophthalmologische Komplikation; Bifolio bD3 abgeschlossen",
+    "pharmacology": "Augenentzündung, ophthalmologische Behandlung",
+    "signals": "fochof·chof P.1 (Mund/Kehle-Terminus); kchor·chor P.1; shy·shy P.2 (R19); dsho P.3 und P.6; qoky P.5 (R33); sho·sho P.7 (R56); Heilungskolophon kshy= P.8; kchrrr P.6 (Dreifach-r); 8 Paragraphen + Kolophon-Pflanzensegment; Indikation: Augenentzündung, ophthalmologische Komplikation",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "Knolliger Wurzelstock am unteren Blattrand vollständig textfrei (Ebene 1).",
+      "R16": "P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens.",
+      "R33": "qoky P.5 (3/4 Transkriptoren: F/H/U; C unlesbar) belegt qo--Präfix in Sprache A, Quire D.",
+      "R56": "sho·sho P.7 (4/4 Transkriptoren: C/F/H/U schreiben übereinstimmend sho.sho als zwei eigenständige Token an Positionen 1 und 2) — direkte Wortwiederholung ohne Brückenpartikel."
+    },
+    "illustrationType": "Einzelne, großflächige, verzweigte Kräuterpflanze, die annähernd die gesamte Seite ausfüllt; vier bis fünf Blütenköpfe mit weißen Strahlenblüten und rotem Mittelpunkt; Textblock ausschließlich im oberen Foliobereich.",
+    "plantMorphology": {
+      "radix": "Knolliger, braun-gelber Wurzelstock mit kurzen lateralen Verzweigungen; unterer Foliobereich ohne Beschriftung.",
+      "caulis": "Mehrere helle, verzweigte Äste, die sich aus einem gemeinsamen Stamm entwickeln; blassbraun-beige gefärbt.",
+      "folia": "Eiförmige bis längliche, gekerbt-gezähnte Blätter in wechselständiger Anordnung, tief grün, ohne auffällige Farbsondermarkierung.",
+      "flosFructus": "Vier bis fünf Blütenköpfe mit weißen Strahlenblüten um einen roten, scheibenförmigen Mittelpunkt; blaue Akzente (Knospen oder Staubbeutel) in unmittelbarer Blütennähe.",
+      "coloring": "Äste und Stengel hellbraun-beige; Blätter grün; Blüten weiß mit rotem Diskus; Wurzel braun; blaue Akzentpunkte im Blütenbereich."
+    },
+    "layoutStructure": "Textblock P.1–P.8 im oberen Foliobereich, überwiegend linksseitig. {plant}-Marker in P.4–P.8 unterteilen die Paragraphen horizontal. P.6 und P.7 tragen je drei {plant}-Marker (Typ-1-Dreisegment). P.8 schließt mit Kolophon kshy={plant}. Unterer Foliobereich vollständig durch die Pflanzendarstellung belegt. Wurzelzone textfrei."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f027v_tr.txt",
     "date": "1998-12-19",

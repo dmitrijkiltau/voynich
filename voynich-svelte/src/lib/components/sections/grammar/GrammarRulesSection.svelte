@@ -117,6 +117,8 @@
 			{@const citations = parseCitations(r.evidence)}
 			{@const isExpanded = !!expanded[r.id]}
 			{@const hidden = Math.max(0, citations.length - CITATION_LIMIT)}
+			{@const folioIds = citations.map(c => parseCitationFolio(c).folio).filter(Boolean)}
+			{@const uniqueFolios = [...new Set(folioIds)]}
 			<div class="rule-card reveal" id="{r.id}">
 				<div class="rule-conf">
 					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{toStars(r.confidenceStars)}</span>
@@ -131,7 +133,7 @@
 					<p>{@html parseSyntax(r.syntax)}</p>
 				</CardAccent>
 				{#if citations.length > 0}
-				<CardAccent title={`${C.columns.evidence}${r.notesFolioCount > 0 ? ` (${r.notesFolioCount} ${r.notesFolioCount === 1 ? 'Folio' : 'Folios'}${r.r43 ? ' · R43 ✓' : ''})` : ''}`} variant="red" class="rule-section rule-section-full">
+				<CardAccent title={`${C.columns.evidence} (${citations.length} ${citations.length === 1 ? 'Beleg' : 'Belege'}${uniqueFolios.length > 0 ? `, ${uniqueFolios.length} ${uniqueFolios.length === 1 ? 'Folio' : 'Folios'}` : ''})`} variant="red" class="rule-section rule-section-full">
 					<ul class="citation-list" class:is-collapsed={!isExpanded && hidden > 0}>
 						{#each citations as c, i (i)}
 							{@const { folio, text } = parseCitationFolio(c)}

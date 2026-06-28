@@ -2,16 +2,40 @@
   "folio": "f23v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Borretsch (Borago officinalis)",
-    "botanicalId": null,
-    "alternatives": [],
+    "contentLabel": "Borretsch",
+    "botanicalId": "Borago officinalis",
+    "alternatives": [
+      {
+        "taxon": "Anchusa azurea"
+      },
+      {
+        "taxon": "Symphytum officinale"
+      }
+    ],
     "petersenRef": null,
     "pharmacology": null,
-    "signals": "dam·dam P.8 (bilateral — Corpus-Erstbeleg Quire C, Borago-Blutklärungsindikation); tshol P.6 (P.6-Strukturtoken 2. Beleg: beide Folios desselben Folios f23r+f23v); sar P.6 (Arzt-Supervision über {plant}, 3. Folio-Beleg → ★★★★); qokor P.8 (und alles Licht ★★★); otshor P.6 (Zeichen des Lichts ★★★); olsar P.6 (ärztliche Aufsicht ★★★); aiior P.12 (Auge des Lichts ★★★); Bifolio bC2 vollständig",
+    "signals": "dam·dam bilateral in P.8 (H/C/F/U 4/4): dam-{plant}chor.olol.dam — dam als linker und rechter Rahmen um den {plant}-Marker. tshol in P.6 an initialer Position (H/C/F/U 4/4); strukturelle Entsprechung zu tshol in f23r P.6. otshor in P.6 (H/C/F/U 4/4). olsar in P.6 (H/C/F/U 4/4). qokor in P.8 (H/C/F/U 4/4). oaldary in P.5 als Kolophonterm mit =-Abschluss (H/C/F/U 4/4). aiior in P.12 (C/U 2/4; H: ol!aiior — unsichere Wortgrenze; F: ainos — Lesedivergenz). Bifolio bC2 (f18+f23) vollständig.",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "illustrationType": "Einzelstämmige Kräuterpflanze mit ausgreifendem Faserwurzelsystem in Terrakotta und sternförmigen blauen Blüten; Illustration im unteren Zweidrittel der Seite.",
+    "plantMorphology": {
+      "radix": "Ausgreifendes Faserwurzelsystem in deutlichem Dunkel-Terrakotta/Rotbraun; mehrere elongierte Wurzeläste strahlen vom Stängelfuß weit seitlich aus; unterste Wurzeln laufen spitz aus.",
+      "caulis": "Einzelner, senkrechter Hauptstängel in hellem Cremeweiß-Beige; mittig auf der Seite positioniert; trägt alternierend ansitzende Blätter und seitliche Blütenzweige.",
+      "folia": "Breit-elliptische bis rundliche Blätter mit wellig-gekerbtem Rand; wechselständig am Hauptstängel; Farbe wechselt zwischen blaugrün-türkis (jüngere Blätter) und bräunlich-olive (ältere Blätter), was eine raue Blattoberfläche andeutet.",
+      "flosFructus": "Drei Blüten sichtbar: eine terminale Blüte an der Stengelspitze mit deutlich sternförmig strahlenden blau-violetten Kronblättern und hervorstehendem zentralem Element; zwei seitliche Blüten an kurzen Zweigen mit ähnlicher Morphologie.",
+      "coloring": "Blüten blau-violett; Blätter blaugrün und bräunlich-olive; Stängel cremeweiß; Wurzeln deutlich dunkel terrakottafarben (rotbraun); Hintergrund zeigt hellblauen Schimmer (Durchscheinen von der Rektoseite)."
+    },
+    "layoutStructure": "Textblock in der oberen Seitenhälfte (P.1–P.5 kompakt; P.6–P.12 mit {plant}-Unterbrechungen); Pflanzenillustration im unteren Zweidrittel der Seite. Alle Paragraphen P.2–P.11 tragen je einen {plant}-Marker als horizontalen Segmentierungspunkt; P.12 schließt mit post-Kolophon-{plant}-Marker (eeeoly={plant}).",
+    "rules": {
+      "R14": "{plant}-Marker in P.2–P.11 (je einer pro Paragraph, 10 Marker gesamt) gliedern den Text konsistent horizontal in Diagnose-Indikation (links) und Therapie-Prognose (rechts) — Ebene 1; P.8 zeigt bilaterales dam-Muster (dam-{plant}chor.olol.dam; H/C/F/U 4/4); RADIX (dunkel terrakottafarben, fächerartig) vollständig textfrei (Ebene 1 — Rotmarker aktiv).",
+      "R38": "P.12 endet mit eeeoly={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7, f11v P.6, f13v P.10, f22v P.15); kein {plant}-Marker am Paragraphenanfang in P.1–P.11 — konform mit dem Quire-A/B-Muster.",
+      "R60": "RADIX (dunkel terrakottafarben, weit ausgreifendes Faserwurzelsystem) vollständig textfrei — Ebene 1 (Rotmarker aktiv); FOLIA (oval-gezähnt, blaugrün/bräunlich-olive) vollständig textfrei (Korollar 3); Layout Typ C (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Zweidrittel; {plant}-Marker P.2–P.11 gliedern Übergangszonen vertikal)."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f023v_tr.txt",
     "date": "1998-12-08",

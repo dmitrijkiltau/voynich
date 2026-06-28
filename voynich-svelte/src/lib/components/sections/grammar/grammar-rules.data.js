@@ -46,7 +46,6 @@ export const RULES = [
     corpus: 'AB',
     focus: 'y-initiale Wörter = Imperfekt 3. Sg. Mask.',
     syntax: '<code>^y</code> → Yiqtol 3. Sg. Mask.',
-    notes: 'yteechy, yshdal, ykchaiin, ycheor, ychor; f1r: ykal, ykaiin, yshey, ycho, yto, ycheey (6 neue Belege)',
     confidenceStars: 5,
   },
   {
@@ -135,7 +134,7 @@ export const RULES = [
     corpus: 'AB',
     focus: '<strong>Paradigma-Wiederholungsreihen</strong> (×2–×5)',
     syntax: '<strong>Typ A:</strong> <code>X · X</code> (direkt nebeneinander); <strong>Typ B:</strong> <code>X · [ZT] · X</code> (mit Zwischentext); <strong>Typ B-Dreistufig:</strong> Verb → Nomen → Direktional mit Zwischentext; <strong>Typ C:</strong> Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol); <em><strong>Typ D</strong> (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)</em>',
-    notes: 'f16v: chkar·chkar in P.6 (sor.chkar.oty.chkar.chol.dairin=) — Typ-A-Paradigmawiederholung (direkte Nebeneinanderstellung ohne Brückentext); H/C/F 3/3; erste attestierte Dopplung des Untersuchungsterminus chkar im Corpus.; f17v: P.6 belegt or·okaiin·or — Typ-B-Rahmendopplung (X·[ZT]·X; X=or, ZT=okaiin): oekor.or.okaiin.or.otaiin.d-{plant}; or an Position 2 und 4, okaiin an Position 3; 3/3 Transkriptoren-Konsens (H+C+F).; f20r: P.13: chor·chor·cheey·tchey= — Paradigma-Wiederholung Typ A (zwei identische chor-Token in unmittelbarer Folge vor Kolophon-Abschluss =); alle H/C/F einig.; f1v P.3 (ckhy·ckho·ckhy); f10r P.8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal); f1r P3.L15 (chol·chol — Typ A, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 4/4); f29r P.8 (shor·chor·sho — Typ C); f33v P.6 (chdy·chdy — Typ A); f34r P.5 (shedy·shedy — Typ A); f34r P.13 (qokar·qokar — Typ B)',
+    notes: 'f16v: chkar·chkar in P.6 (sor.chkar.oty.chkar.chol.dairin=) — Typ-A-Paradigmawiederholung (direkte Nebeneinanderstellung ohne Brückentext); H/C/F 3/3; erste attestierte Dopplung des Untersuchungsterminus chkar im Corpus.; f17v: P.6 belegt or·okaiin·or — Typ-B-Rahmendopplung (X·[ZT]·X; X=or, ZT=okaiin): oekor.or.okaiin.or.otaiin.d-{plant}; or an Position 2 und 4, okaiin an Position 3; 3/3 Transkriptoren-Konsens (H+C+F).; f20r: P.13: chor·chor·cheey·tchey= — Paradigma-Wiederholung Typ A (zwei identische chor-Token in unmittelbarer Folge vor Kolophon-Abschluss =); alle H/C/F einig.; f1v P.3 (ckhy·ckho·ckhy); f10r P.8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal); f1r P3.L15 (chol·chol — Typ A, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 4/4); f33v P.6 (chdy·chdy — Typ A); f34r P.5 (shedy·shedy — Typ A); f34r P.13 (qokar·qokar — Typ B)',
     confidenceStars: 5,
   },
   {
@@ -290,7 +289,7 @@ export const RULES = [
     corpus: 'AB',
     focus: 'Dopplung <span class="eva">dar·dar</span> = Bilateral-/Intensiv-Dopplung <strong>(register-übergreifend)</strong>',
     syntax: '<span class="eva">dar</span> = <span class="heb-sm">דַּר</span> (leuchtend/Licht-davon); Typ A: direkt (<code>dar.dar</code>); Typ B: mit Zwischentext (<code>dar…dar</code>); Gilt für ophthalmologischen und kosmologischen Kontext',
-    notes: 'f18r P.6: dar.dar; f26v P.6: dar…dar (Typ B); f69r R.17: dair.dar= (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar (Typ A, direktional); register-übergreifend (botanisch f18r+f26v, kosmologisch f69r) · 0 Gegenbeispiele; R19-Strukturkonformität identisch zu daly·dal, chol·chol, or·or-Palindrom',
+    notes: 'f18r P.6: dar.dar (Typ A, Erstbeleg); f69r R.17: dair.dar= (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar (Typ A, direktional)',
     confidenceStars: 5,
   },
   {
@@ -299,7 +298,7 @@ export const RULES = [
     focus: 'R19-Intensivierungsschema für <span class="eva">qo-</span>-Präfix-Wortgruppen ab Quire C',
     tokens: ['qokchy', 'qoky', 'qotedy'],
     syntax: '<span class="eva">qoky·qoky</span>, <span class="eva">qokchy·qokchy</span>, … → Dopplung verstärkt kausale Verbindung oder diagnostischen Befund; Gilt ab Quire C',
-    notes: 'f18v P.2: qokchy·qokchy (qo-Dopplung); f18v P.3: qoky·qoky (verschiedene Lemmata); f26v P.5: qotedy·qotedy (neues Lemma)',
+    notes: 'f18v P.2: qokchy·qokchy (Typ A, Erstbeleg); f18v P.3: qoky·qoky (zweites Doppelungs-Lemma)',
     confidenceStars: 4,
   },
   {
@@ -454,7 +453,7 @@ export const RULES = [
     focus: '<strong>or-Reduplikation als Kolophon-Abschluss</strong>',
     tokens: ['oro'],
     syntax: '<span class="eva">oro=</span> = <span class="heb-sm">אֹ+ר+אֹ</span> (Licht-Licht-Palindrom) in unmittelbarer Kolophon-Finalposition (<span class="eva">=</span>-Marker); Unterschied zu R15: or-Lexem-beschränkt und palindromisch konstruiert; Latente Unterregel der R15-Familie',
-    notes: 'f24v P.5: oro=; f84r P.23 (H-Layer): …orair.oro= — identische Kolophon-Finalposition, C-Layer Lesartdivergenz "aro="',
+    notes: 'f84r P.23 (H-Layer): …orair.oro= — identische Kolophon-Finalposition, C-Layer Lesartdivergenz "aro="',
     confidenceStars: 3,
   },
   {
@@ -462,7 +461,6 @@ export const RULES = [
     corpus: 'A',
     focus: '<strong>sho.sho-Emphase</strong> — direkte Wortwiederholung ohne Genitivbrücke',
     syntax: '<span class="eva">sho.sho</span> ohne Brückenpartikel — lexem-spezifische Unterregel von R15 Typ A (X·X); Unterschied zu R24 (<span class="eva">shol·dy·…·shol</span>): keine Genitivbrücke; Unterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene',
-    notes: 'f24v P.14: <span class="eva">sho.sho</span>; f27v P.7: <span class="eva">sho·sho</span>',
     confidenceStars: 3,
   },
   {
@@ -470,7 +468,7 @@ export const RULES = [
     corpus: 'A',
     focus: '<strong>3×daiin-Konzentration</strong> in einer Zeile',
     syntax: '3× <span class="eva">daiin</span>-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-Konzentration; Unterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt Zeilendichte; Unterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit',
-    notes: 'f25v P.2: <span class="eva">dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin</span> (alle H/C/F einig); f30v; f32v P.9: <span class="eva">otchol.daiin.daiin.ctho.daiin.qotaiin</span> (H/C/F/U konsistent)',
+    notes: 'f30v; f32v P.9: <span class="eva">otchol.daiin.daiin.ctho.daiin.qotaiin</span> (H/C/F/U konsistent)',
     confidenceStars: 4,
   },
   {
@@ -479,7 +477,6 @@ export const RULES = [
     focus: '<strong>qo als isolierter Konnektiv-Token</strong>',
     tokens: ['qo'],
     syntax: '<span class="eva">qo</span> als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel); Abgrenzung von R1: R1 = Verbundpräfix (<span class="eva">qo+Stamm</span>); R59 = alleinstehendes Wort; In Spr. A (Quire A): max. 1× pro Folio belegbar',
-    notes: 'f1v P.7: <span class="eva">qo.ol.choiees.cheol.dol.cthey-</span> (alle 4 Transkriptoren H/C/D/F einig); f28r P.1',
     confidenceStars: 3,
   },
   {

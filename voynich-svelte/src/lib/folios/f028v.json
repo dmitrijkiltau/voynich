@@ -2,16 +2,40 @@
   "folio": "f28v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Odermennig (Agrimonia eupatoria)",
-    "botanicalId": null,
-    "alternatives": [],
+    "contentLabel": "Odermennig (Augenheilmittel)",
+    "botanicalId": "Agrimonia eupatoria",
+    "alternatives": [
+      {
+        "taxon": "Potentilla erecta"
+      },
+      {
+        "taxon": "Filipendula ulmaria"
+      }
+    ],
     "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Augenheilungs-Therapiesequenz: ykcholy ★★★★ P1.2 (er heilt alles); tshoiin ★★★★ P1.4 ([sie] wendet das Auge von Scheol); dreifache {plant}-Marker P2.8 (Corpus-Erstbeleg — Dreiphasen-Rezept); Heilerkolophon sor·dar= P2.9 (sor ★★★★ Arzt-Variante); Kurztitel T1.6: daiin.chkaiin= (R23 2. Quire-D-Beleg); chear ★★★ Kand. P2.9; 5+1T+3 Texteinheiten; Bifolio bD4 vollständig — Quire-D-Zentrum ophthalmologisch gesichert",
+    "pharmacology": "Adstringierend; antiphlogistisch; Augenheilmittel im ophthalmologischen Therapieregister",
+    "signals": "Zweiblocklayout (Typ C): Block P1 (P1.1–P1.5, fünf Paragraphen ohne {plant}-Marker) + Kurztitel T1.6 daiin·chkaiin= + Block P2 (P2.7–P2.9, drei Paragraphen mit insgesamt sechs {plant}-Markern). kshol P1.1 (4/4 Konsens); ykcholy P1.2 (4/4); tshoiin P1.4 (4/4); sheol P1.4 (präsenzbasiert 4/4, Positionsdivergenz bei H/C vs. F/U); chkaiin P1.5 und T1.6 (je 4/4). P2.8 dreifach segmentiert (dain / yk / chy / daiin·cthol). P2.9 Kolophon sor·chear·chl·[var]·choly·dar= mit post-Kolophon-{plant}-Marker (R38 Schlussformel-Variante; sor 3/4, C liest sot). RADIX beige-tan, textfrei; FOLIA textfrei (R60 Korollar 3). Indikation: ophthalmologische Therapie- und Heilungssequenz.",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R23": "T1.6 daiin·chkaiin= entspricht dem Kurztitel-Format (zwei Wörter + =-Marker, rechtsbündig zwischen Block P1 und Block P2); vierfacher Transkriptoren-Konsens H/C/F/U.",
+      "R38": "{plant}-Marker in P2.7 und P2.8 durchgehend in medialer Zeilenposition (nach Zeilenende-Marker `-`); kein Paragraphenanfang mit {plant}-Marker — konform mit Quire-D-Muster. P2.9 zeigt post-Kolophon-{plant}-Marker: dar={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zu f2r P.7, f11v P.6, f13v P.10, f19v P.12, f22v P.15. Block P1 ohne {plant}-Marker (Ganztext-Block ohne Pflanzenteil-Referenz).",
+      "R60": "RADIX (beige-tan, faserförmig) vollständig textfrei; kein Terracotta-Farbsignal (Ebene 1 nicht aktiv). FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3). Layout Typ C: P1-Block über der Pflanzenzone ohne Pflanzenteil-Segmentierung; P2-Block mit {plant}-Markern auf anatomische Pflanzenzonen bezogen."
+    },
+    "illustrationType": "Botanische Einzelpflanze (rechte Seitenhälfte) mit aufrechtem Stängel und lanzettlichen Quirlblättern; linker Seitenbereich zeigt eine verblasste grüne Nebenform (wahrscheinlich Gegendruckabdruck von f28r).",
+    "plantMorphology": {
+      "radix": "Hell-beige bis gelblich-tan; faserförmig-strahlend mit mehreren kurzen Ausläufern; vollständig ohne Textbedeckung.",
+      "caulis": "Aufrechter, kräftiger Hauptstängel; grün; mit deutlich ausgeprägten Internodien; trägt Blätter in wechselständiger bis quirliger Anordnung.",
+      "folia": "Schmal-lanzettliche Blätter; tief- bis mittelgrün; im oberen Stammbereich fächerartig-quirlig ausgreifend (sieben bis acht Blätter); weiter unten zwei bis drei gestielte Einzelblätter; vollständig ohne Textbedeckung.",
+      "flosFructus": "Keine deutlich ausgearbeitete Fruktifikationsstruktur sichtbar; obere Internodien zeigen lineale Blattansätze.",
+      "coloring": "FOLIA dunkelgrün bis mittelgrün; CAULIS grün; RADIX beige-gelblich; linke Seitenpartie zeigt verblassten grünen Fleck (Gegendruckabdruck, strukturlos)."
+    },
+    "layoutStructure": "Layout Typ C (vertikale Zonentrennung): obere Zone mit Block P1 (fünf Paragraphen ohne {plant}-Marker) und Kurztitel T1.6 über der Pflanzendarstellung; untere Zone mit Block P2 (drei Paragraphen mit {plant}-Markern) auf Höhe der Blatt- und Stängelregion. Der Kurztitel T1.6 ist rechtsbündig zwischen den beiden Textblöcken positioniert."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f028v_tr.txt",
     "date": "1998-12-07",

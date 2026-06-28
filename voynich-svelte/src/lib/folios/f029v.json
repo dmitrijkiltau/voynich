@@ -2,16 +2,40 @@
   "folio": "f29v",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Natternkopf / Viper's Bugloss (Echium vulgare)",
-    "botanicalId": null,
-    "alternatives": [],
+    "contentLabel": "Natternkopf / Viper's Bugloss",
+    "botanicalId": "Echium vulgare",
+    "alternatives": [
+      {
+        "taxon": "Borago officinalis"
+      },
+      {
+        "taxon": "Anchusa officinalis"
+      }
+    ],
     "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Pharmakopöe-Katalog Augenpflanzen (21+ {plant}-Marker); chol·chol R35-Cluster P.2+P.3 → R35 ★★★ validiert (R43: f17v+f29v = 2 Folios); ytchor ★★★★ P.2 (R43: f16v+f29v = 2 Folios); tchor Zweitbeleg P.8 → ★★★★ bestätigt; shot ★★★ Kand. P.4; chain ★★★ Kand. P.5 → R43 erfüllt f30r; chykar ★★ Kand. P.10; Dual-Kolophon: shot·sho·okaiin= (neg.) + ykaiin-oaiin= (pos.); 12 Paragraphen; Bifolio bD4 vollständig — Quire D abgeschlossen",
+    "pharmacology": "Entzündungshemmend und schleimlösend; traditionell bei Augenleiden, Husten und als Brustmittel verwendet; enthält Pyrrolizidinalkaloide sowie Gammalinolensäure; pharmazeutisch einzusetzen mit Dosierungsvorsicht.",
+    "signals": "ytchor P.2 (H/C/F 3/4; U liest ytshor); chol·chol P.2 und P.3 (H/C/F/U je 4/4, direkte Dopplung, zwei Paragraphen); tchos P.8 (H/C 2/4) / tchor P.8 (F/U 2/4) — Leseartdivergenz ohne Konsens; shot P.4 (H/F/U 3/4; C-Lesart durch Zeilenverschmelzung unsicher); chain P.5 (H/C/F/U 4/4); chykar P.10 (H/C/F/U 4/4); Dual-Kolophon: shot·sho·okaiin= (P.4, negativ) und oaiin= (P.9, positiv); Schluss-Kolophon P.12 (s.y={plant}); 21 {plant}-Marker (Pharmakopöe-Katalog-Struktur); 12 Paragraphen; Indikation: Augenpflanzen-Pharmakopöe.",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R35": "P.2: chol·chol in unmittelbarer Folge (H/C/F/U 4/4); P.3: chol·chol als Paragraphenbeginn (H/C/F/U 4/4). Zwei aufeinanderfolgende Paragraphen zeigen direkte chol-Dopplung ohne Brückentext (Typ A).",
+      "R38": "Alle 21 {plant}-Marker stehen in Innen- oder terminaler Position; kein Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster; der Pharmakopöe-Katalog in P.10–P.12 realisiert ausschließlich {plant}-terminale Segmente.",
+      "R60": "RADIX gelblich-braun, knotig, vollständig textfrei; kein Terracottafarbton (Korollar 1 nicht einschlägig). FOLIA tief gefiedert-dunkelgrün, in der unteren Seitenhälfte vollständig textfrei (Korollar 3 aktiv). Layout Typ A."
+    },
+    "illustrationType": "Eine zentrierte Pflanzendarstellung mit verzweigtem, aufrechtem Stiel; tief gefiedert-gezähnte Grundblätter in der unteren Seitenhälfte; mehrere ovale bis konisch-geschlossene Fruchtkelche entlang der Stieläste; blaue Trichterblüte an der Stängelspitze; knotige Wurzel am unteren Seitenrand. Text im oberen Seitendrittel, durch 21 {plant}-Marker intensiv gegliedert.",
+    "plantMorphology": {
+      "radix": "Knotig-verzweigt; gelblich-braun; mehrere kurze, wulstige Ausläufer; keine Terracotta-Einfärbung.",
+      "caulis": "Schlanker, aufrechter Hauptstiel in Beige; gabelt sich in der oberen Seitenhälfte in mehrere Fruchtäste.",
+      "folia": "Tief gefiedert-gezähnte, raue Blätter; dunkelgrün; breit-lanzettlich; bilden eine dichte Grundrosette in der unteren Seitenhälfte.",
+      "flosFructus": "Mehrere eiförmige bis konische Fruchtkelche in sattem Grün entlang der Äste; an der Stängelspitze eine aufrechte, trichterförmige Blüte in leuchtendem Blau mit hellblauer Schattierung.",
+      "coloring": "Blätter und Kelche in tiefem Dunkelgrün; Blüte in Blau; Stiel und Wurzel in Gelblich-Braun."
+    },
+    "layoutStructure": "Layout Typ A: gesamter Textblock im oberen Drittel der Seite (P.1–P.12); Pflanzenillustration dominiert die untere Seitenhälfte vollständig. {plant}-Marker sind im gesamten Textblock verteilt und gliedern ihn in eine Vielzahl kurzer Segmente; P.10–P.12 bestehen fast ausschließlich aus {plant}-Marker-Strukturen (Pharmakopöe-Katalog-Format)."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f029v_tr.txt",
     "date": "1998-12-11",

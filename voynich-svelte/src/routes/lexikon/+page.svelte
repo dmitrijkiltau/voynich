@@ -142,7 +142,6 @@
 		flex-direction: column;
 		gap: .75rem;
 		padding: .5rem .8rem .8rem;
-		border-top: 1px solid var(--parch-dk);
 	}
 
 	.filter-row {

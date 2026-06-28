@@ -2,16 +2,40 @@
   "folio": "f29r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Krauser Ampfer (Rumex crispus)",
-    "botanicalId": null,
-    "alternatives": [],
+    "contentLabel": "Krauser Ampfer",
+    "botanicalId": "Rumex crispus",
+    "alternatives": [
+      {
+        "taxon": "Rumex obtusifolius"
+      },
+      {
+        "taxon": "Plantago major"
+      }
+    ],
     "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Begleittherapie Blässe + Fieber; poraiin ★★★ Kand. P.1 (Licht des Auges); shor·shor P.6 → R19-Erweiterung auf shor-Stamm (Corpus-Erstbeleg shor-Dopplung, ★★★ Kand.); R15 Typ C Erstbeleg P.8: shor·chor·sho — Dreikette als semantisches Spannungsfeld; shocthy ★★★ validiert (R43: f28r P.7+f29r P.6); cheeol ★★★ validiert (R43: f26v P.3+f29r P.5); shos ★★★ Kand. P.5; shokchy ★★★ Kand. P.7; ychom ★★★ Kand. P.9; 9 Paragraphen; Kolophon-Marker P.4+P.9; Indikation: Blutarmut, Blässe, Fieber",
+    "pharmacology": "Adstringierend und eisenreich; traditionell bei Blutarmut, Blässe und begleitendem Fieber eingesetzt; Wirksubstanzen umfassen Gerbstoffe, Oxalate und Eisenverbindungen.",
+    "signals": "poraiin P.1 (H/F/U 3/4; C liest poshaiin); kcheol P.5 (H/C/F/U 4/4); shos P.5 (H/C/F/U 4/4); shocthy P.6 (H/C/F/U 4/4); shor·shor P.6 (H/C/F/U 4/4, direkte Dopplung); shokchy P.7 (H/C/F/U 4/4); shor·chor·sho P.8 (H/C/F/U 4/4, dreistufige Kette); chocthy P.4 (H/C/F/U 4/4); ychom= P.9 (H/C/F/U 4/4, Kolophon-Abschluss); Kolophon-Marker: P.4 (chos=), P.9 (ychom=); 9 Paragraphen; Indikation: Blutarmut, Blässe, Fieber.",
     "confidenceStars": 3
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R15": "P.8: shor·chor·sho — dreistufige Kette (Typ C); alle vier Transkriptoren einig (H/C/F/U). Erster Beleg dieses Subtyps im Quire-D-Corpus.",
+      "R38": "Alle sechs {plant}-Marker (P.3, P.5, P.6, P.7, P.8, P.9) stehen in Innen- oder terminaler Position innerhalb des jeweiligen Paragraphen; kein {plant}-Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster.",
+      "R60": "RADIX hell-beige, vollständig textfrei; kein Terracottafarbton vorhanden (Korollar 1 nicht einschlägig). FOLIA großflächig grün-blaugrün, vollständig textfrei (Korollar 3 aktiv). Layout Typ C."
+    },
+    "illustrationType": "Eine zentrierte Pflanzendarstellung mit schlankem, aufrechtem Hauptstiel; breite, stark gekräuselte Blattrosette in der Seitenmitte; schlanke, rötlichbraune Ährenblüte am Stängelscheitel; feinfaseriges Wurzelsystem am unteren Seitenrand. Text im oberen Seitendrittel konzentriert; {plant}-Marker in P.3 und P.5–P.9 gliedern den mittleren Textbereich.",
+    "plantMorphology": {
+      "radix": "Feinfaserig, hell-beige; mehrere strahlenförmige Wurzelstränge; keine Farbgebung in Braun- oder Terracotta-Tönen.",
+      "caulis": "Schlanker, aufrechter Hauptstiel in hellem Beige-Weiß; leicht geschwungen; trägt die Blattrosette in der Seitenmitte.",
+      "folia": "Vier bis sechs breit-lanzettliche, stark gewellte bis gekräuselte Blätter; tief grün mit blaugrüner Überlagerung; nehmen die untere Seitenhälfte ein.",
+      "flosFructus": "Schlanke, konisch zulaufende Ähre an der Stängelspitze; in sattem Rotbraun mit angedeuteten dunkleren Punkten; entspricht einem reifen Samenstand.",
+      "coloring": "Blätter in tiefem Grün mit Blaugrün-Schattierung; Ähre in Rotbraun; Stiel und Wurzel in hellem Beige."
+    },
+    "layoutStructure": "Layout Typ C: geschlossener Textblock in den oberen zwei Neunteln der Seite (P.1–P.4); darunter {plant}-Marker-strukturierter Mittelbereich (P.5–P.8); abschließender Kolophon-Paragraph P.9 mit terminalem {plant}-Marker. Pflanzenillustration dominiert die untere Seitenhälfte vollständig."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f029r_tr.txt",
     "date": "1998-12-11",

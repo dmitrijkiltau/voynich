@@ -2,16 +2,39 @@
   "folio": "f23r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Wiesen-Storchschnabel (Geranium pratense)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
+    "contentLabel": "Wiesen-Storchschnabel",
+    "botanicalId": "Geranium pratense",
+    "alternatives": [
+      {
+        "taxon": "Geranium sylvaticum"
+      }
+    ],
+    "petersenRef": "Plant 42 (Petersen)",
     "pharmacology": null,
-    "signals": "Drei-Kolophon-Architektur P.3+P.5+P.11 (strukturelle Parallele zu f17r — Außenbifolio-Korrespondenz Quire C); tshol P.6 als P.6-Strukturtoken (erster Beleg); R15 6. Beleg Typ B nominal: qokchol·dar·qokchol P.7; daiidal P.6 (Urteil der Schwäche ★★★); ytom P.5 (er wird vollständig ★★★); dalory P.11 (Schwäche zum Licht ★★★)",
+    "signals": "Drei-Kolophon-Architektur: P.3, P.5 und P.11 tragen terminales =-Zeichen; strukturelle Entsprechung zu f17r (Quire C). tshol in P.6 an initialer Position (H/C/F 3/3). R15 Typ-B-Rahmendopplung: qokchol·dar·qokchol in P.7 (H/C/F 3/3). daiidal in P.6 (H/C 2/3; F liest daindal). ytom in P.5 (H allein; C: ytym, F: ytam — Lesedivergenz). dalory in P.11 als Kolophonterm mit =-Abschluss (H/C/F 3/3).",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "illustrationType": "Mehrere aufrechte Stängel mit palmat gelappten Blättern und blauen Blüten, aus horizontal verlaufendem Rhizom; ganzseitige Illustration im unteren Seitenbereich.",
+    "plantMorphology": {
+      "radix": "Horizontal, walzenförmiges Rhizom in blassem Beige-Braun, an beiden Enden zu spiralförmigen Ornamenten auslaufend; kurze, feine Wurzelhaare zeigen nach unten.",
+      "caulis": "Mehrere aufrechte Stängel entspringen dem Rhizom; die äußeren Stängel sind länger und tragen Blütenstände, der mittlere Stängel bleibt kürzer; alle Stängel blass beige-grün.",
+      "folia": "Tief handförmig gelappte Blätter mit 5–7 Lappen und gesägten Rändern; breit-elliptisch im Umriss; kräftig grün, gleichmäßig koloriert; an den Stängeln in lockeren Gruppen angeordnet.",
+      "flosFructus": "Je eine Blüte an den beiden äußeren Stengelspitzen; fünf blau-violette Kronblätter radial angeordnet; im Zentrum kleine blaue Punkte (Staubbeutel-Markierung); leicht kelchartige Form.",
+      "coloring": "Blätter kräftig grün; Blüten blau-violett mit zentralen blauen Tupfen; Stängel und Rhizom blass beige-braun; keine roten oder terrakottafarbenen Strukturen erkennbar."
+    },
+    "layoutStructure": "Textblock in der oberen Seitenhälfte (P.1–P.7); drei {plant}-segmentierte Paragraphen (P.8–P.10) auf Blüten- und Blatthöhe der Illustration; kurzer Abschlusskolophon P.11. Pflanzenillustration nimmt die untere Seitenhälfte ein; Text und Illustration im mittleren Seitenbereich interleaved.",
+    "rules": {
+      "R14": "{plant}-Marker in P.8, P.9 und P.10 gliedern den Text horizontal in Diagnose-Indikation (links) und Therapie-Prognose (rechts) — Ebene 1; RADIX (horizontal, beige-bräunlich, walzenförmiges Rhizom) vollständig textfrei; FOLIA (tief-gelappt, grün) vollständig textfrei (Korollar 3).",
+      "R15": "qokchol·dar·qokchol in P.7 — Typ-B-Rahmendopplung (nominale Dopplung: X = qokchol, Zwischenterm = dar); H/C/F 3/3.",
+      "R16": "P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen.",
+      "R38": "Kein {plant}-Marker am Paragraphenanfang; alle {plant}-Marker erscheinen in medialer Zeilenposition oder am Beginn von Fortsetzungszeilen (nach `-`) — konform mit dem Quire-A/B-Muster.",
+      "R60": "RADIX (horizontal, beige-bräunlich) vollständig textfrei; kein Terracotta-Rotmarker aktiv (Ebene-1-Farbsignal inaktiv); FOLIA vollständig textfrei (Korollar 3); Layout Typ C (Textblock P.1–P.7 im oberen Seitenbereich; P.8–P.10 {plant}-segmentiert auf Blüten-/Blatthöhe)."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f023r_tr.txt",
     "date": "1998-12-07",

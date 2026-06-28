@@ -2,16 +2,33 @@
   "folio": "f24r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Taubenkropf-Leimkraut (Silene vulgaris)",
-    "botanicalId": null,
+    "contentLabel": "Taubenkropf-Leimkraut",
+    "botanicalId": "Silene vulgaris",
     "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "R53 3. T-Klassen-Beleg T.20: sam.chorly= (so heile meine Pupille — R43 erfüllt); sar×2 P.x (3. Folio-Beleg → sar ★★★★); dal·dam·dal-Triplette P.16 (R54 Erstbeleg ★★ Kand.); sshey P.17 (Doppel-Shin-Blässe, R56 ★★★ Kand.); otaiphy P.19 (Hapax ★★ Kand.); sam.chorly ★★★ Kand.; Botanik: Hämostase + Augenwirkung + Supervision",
+    "petersenRef": "Silene vulgaris (Plant 44)",
+    "pharmacology": "Hämostase (Blutungsstillung); Augenheilmittel (Titellemma T.20: Heilung der Pupille)",
+    "signals": "sam.chorly= T.20 (R53-Beleg 3: T-Klassen-Titel aus sham+kor+li; C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort); sar P.11, P.13 (je 3/3 Konsens); dal·dam·dal P.16 (3/3 Konsens; Sandwich-Rahmung des dam-Terms; R54-Kandidat ex v8.1); sshey P.17 (3/3 Konsens; Doppel-Shin-Lexem); otacphy P.19 (2/3 C+F; H liest otaiphy — beide Formen korpusneu)",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R38": "P.19 endet mit =-Kolophon unmittelbar vor {plant}-Marker: otacphy={plant} (2/3 C+F; H liest otaiphy={plant}); Schlussformel-Variante; übrige Paragraphen P.1–P.18 mit {plant} in Paragraphen-Endposition (Zeilenende-Marker -).",
+      "R53": "T.20 sam.chorly= — T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt).",
+      "R60": "RADIX (feinsträngig-faserig, ungefärbt/beige) vollständig textfrei; Ebene 1 nicht aktiv (keine Terracotta-Färbung); FOLIA (gegenständige Blattpaare) in der rechtsseitigen Pflanzenzone vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts)."
+    },
+    "illustrationType": "Rechtsseitig positionierte Einzelpflanze ohne Hintergrundornamentik; Titellemma T.20 am unteren linken Seitenrand unterhalb des Textblocks.",
+    "plantMorphology": {
+      "radix": "Mehrere fadenförmige, feinsträngige Haarwurzeln ohne Verzweigungen; ungefärbt (beige-weiß); ohne Textbedeckung.",
+      "caulis": "Aufrechter, schlanker Hauptstamm mit gegenständigen Blattpaarungen in mehreren Etagen; blass-grün.",
+      "folia": "Gegenständige, lanzettlich-ovale Blätter in mehreren Paaren entlang des Stängels; mittelgrün, glattrandig.",
+      "flosFructus": "Zwei große, radiär-sternförmige Blüten am Stängelscheitel mit zahlreichen weißen Kronblättern und gelblichem Blütenzentrum; zwischen den Blüten ein aufgeblähter Kelchbereich in mittelgrüner Färbung.",
+      "coloring": "Kronblätter weiß; Blütenzentrum gelblich; Stängel und Blätter mittelgrün; Wurzeln ungefärbt (beige-weiß)."
+    },
+    "layoutStructure": "Textblock unilateral-links (P.1–P.19) in der linken Seitenhälfte; Pflanzenillustration rechtsseitig vom oberen Seitenrand bis in die Seitenmitte; Titellemma T.20 unterhalb des Textblocks am unteren linken Seitenrand. Layout Typ C."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f024r_tr.txt",
     "date": "1998-12-07",

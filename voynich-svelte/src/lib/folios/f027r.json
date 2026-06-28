@@ -2,16 +2,40 @@
   "folio": "f27r",
   "registerType": "herbal",
   "languageClass": "A",
+  "writerHand": 1,
   "analysis": {
-    "contentLabel": "Beinwell (Symphytum officinale)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "ksor+shey-Eignungsformel P.1 (ksor ★★★ Kand.); Scheol-Trias P.2; chol·shy-Parallelismus P.3 (Herzstück); qokey P.4 + qotchey P.10 (R33 qo- in Spr. A Quire D bestätigt); cphary ★★★ Kand. P.5 (Sühnopfer-Formel); Doppelkolophon P.6= + P.12a=; daiiin P.12 → ★★★★ (R43 dreifach erfüllt: f1r+f26v+f27r = 3 Folios); shod ★★★ Kand. P.1; chees·chos (Kälte/Hitze, hippokratische Diagnosekontraste) P.12; 12 Paragraphen + 1 Titelzeile; Indikation: Lungenentzündung, Wunden, Blutstillstand",
+    "contentLabel": "Beinwell (Wundbehandlung)",
+    "botanicalId": "Symphytum officinale",
+    "alternatives": [
+      {
+        "taxon": "Symphytum tuberosum"
+      },
+      {
+        "taxon": "Borago officinalis"
+      }
+    ],
+    "petersenRef": "Symphytum officinale (Plant 50, 51)",
+    "pharmacology": "Wundbehandlung, Blutstillstand, Lungenerkrankung",
+    "signals": "ksor·shey-Formel P.1; shod P.1; Scheol-Trias P.2; chol·shy-Parallelismus P.3; qokey P.4 (R33); cphary P.5 (Sühnopfer-Formel); Kolophon P.6= und P.12a=; qotchey P.10 (R33); daiiin P.12 (chees·chos-Kontrast Kälte/Hitze); 12 Paragraphen (P.1–P.12a) + Titelzeile T.13; Indikation: Lungenentzündung, Wundbehandlung, Blutstillstand",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "Braun-ockerfarbene Faserwurzeln im unteren Foliobereich vollständig textfrei (Ebene 1).",
+      "R16": "Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen.",
+      "R33": "qokey P.4 (4/4 Transkriptoren: C/F/H/U) und qotchey P.10 (4/4 Transkriptoren) belegen qo--Präfix in Sprache A, Quire D."
+    },
+    "illustrationType": "Zwei Pflanzenillustrationen: eine großblättrige Hauptpflanze in Bildmitte (lanzettförmige Blätter, glockenförmige Blüten) und eine kleinerblättrige Sekundärpflanze mit rundlichen Blättern in der unteren rechten Bildecke; Textblöcke oberhalb und unterhalb der Hauptpflanze verteilt.",
+    "plantMorphology": {
+      "radix": "Mehrfach verzweigte, braun-ockerfarbene Faserwurzeln, die den unteren Bildbereich einnehmen; kein Beschriftungsbereich innerhalb der Wurzelzone.",
+      "caulis": "Einzelner, aufrechter, mittelgrüner Stengel; keine Textunterbrechung auf Stengelebene.",
+      "folia": "Breite, lanzettförmige Blätter in spiraliger Anordnung am Stengel, tief grün gefärbt, mit leicht gewellten Rändern; Blätter beidseitig des Stengels entwickelt.",
+      "flosFructus": "Zwei kleine, röhrenförmig-glockenförmige Blütenköpfe an getrennten Stielen an der Stengelspitze; Blütenenden dunkel abgesetzt.",
+      "coloring": "Blätter und Stengel grün; Blütenenden dunkel (schwarz-blaugrün); Wurzeln braun-ocker; Sekundärpflanze (untere rechte Ecke) grün ohne Farbsondermarkierung."
+    },
+    "layoutStructure": "Textblock P.1–P.6 oberhalb und beidseitig der oberen Pflanzenportion in zwei Spalten; Textblock P.7–P.12a und Titelzeile T.13 unterhalb des Hauptstengels. {plant}-Marker in P.1–P.9 und P.12a gliedern die Paragraphen horizontal (Diagnose · {plant} · Therapie). Wurzelzone textfrei. Sekundärpflanze (untere rechte Ecke) liegt außerhalb des Textbereichs."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f027r_tr.txt",
     "date": "1998-12-19",

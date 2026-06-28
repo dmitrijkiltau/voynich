@@ -267,7 +267,7 @@ table.dt {
 
 /* ── Sections ───────────────────────────────────────── */
 
-.section {
+section {
 	& + section {
 		margin-top: 6rem;
 	}

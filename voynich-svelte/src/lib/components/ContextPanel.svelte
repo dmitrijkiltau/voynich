@@ -210,7 +210,10 @@
 	.panel-overlay {
 		display: none;
 		position: fixed;
-		inset: 0;
+		top: var(--nav-h, 52px);
+		left: 0;
+		right: 0;
+		bottom: 0;
 		background: rgba(0, 0, 0, .2);
 		z-index: calc(var(--z-nav) - 1);
 
@@ -221,11 +224,11 @@
 
 	.context-panel {
 		position: fixed;
-		top: 0;
+		top: var(--nav-h, 52px);
 		right: 0;
 		width: var(--context-panel-w);
 		max-width: 100vw;
-		height: 100dvh;
+		height: calc(100dvh - var(--nav-h, 52px));
 		background: var(--parch);
 		border-left: 1px solid var(--border);
 		box-shadow: var(--shadow-panel);

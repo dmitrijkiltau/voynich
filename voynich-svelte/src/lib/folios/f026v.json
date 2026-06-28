@@ -2,16 +2,40 @@
   "folio": "f26v",
   "registerType": "herbal",
   "languageClass": "B",
+  "writerHand": 2,
   "analysis": {
-    "contentLabel": "Kornblume (Centaurea cyanus)",
-    "botanicalId": null,
-    "alternatives": [],
-    "petersenRef": null,
-    "pharmacology": null,
-    "signals": "Sprache-B-Folgenseite bD2; oraiin ★★★★ P.4 (R43 erfüllt: f22r+f26v = 2 Folios); R36 dar·dar Typ B → ★★★★ P.6 (f18r+f26v = 2 Folios); R37 qo-Dopplung → ★★★★ P.5: qotedy·qotedy (f18v+f26v = 2 Folios); stärkste Sequenz P.4: or·cheos·oraiin·okeo·chekaiin= (Augenlicht-Kolophonformel ★★★★, H/C/F/U einig); saraiir ★★★ Kand. P.2 (Arzt des Leuchtenden); daiiin ★★★ Kand. P.1+P.7; cheeol ★★★ Kand. P.3; ory ★★★ Kand. P.8; 9 Paragraphen; ={plant}-Abschluss P.9 (dy=); beidseitige ={plant}-Symmetrie mit f26r; Indikation: Augenlicht, Augenentzündung",
+    "contentLabel": "Kornblume",
+    "botanicalId": "Centaurea cyanus",
+    "alternatives": [
+      {
+        "taxon": "Centaurea scabiosa"
+      },
+      {
+        "taxon": "Echinops ritro"
+      }
+    ],
+    "petersenRef": "Centaurea cyanus (Plant 49)",
+    "pharmacology": "Adstringierend, entzündungshemmend; in der Überlieferung als Augenwasser und bei Augenentzündungen eingesetzt.",
+    "signals": "Sequenz or·cheos·oraiin·okeo·chekaiin= P.4 (H/C/F/U); oraiin P.4 (H/C/F/U); chekaiin= P.4 (H/C/F/U); dar·dar Typ B P.6 (H/C/F/U; Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); qotedy·qotedy Typ A P.5 (H/C/F/U, direkte Dopplung Pos. 5–6); saraiir P.2 (H/C/F, Worttrennungsambiguität s!araiir); cheeol P.3 (H/C/F/U); odaiiin P.7 (H/C/F/U); ory P.8 (H/C/F/U); 9 Paragraphen; dy={plant} Schlusskolophon P.9; Indikation: Augenlicht, Augenentzündung",
     "confidenceStars": 4
   },
-  "iconographic": null,
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R36": "dar·dar Typ B in P.6 (dar an Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18r P.6 (Typ A); Kontext: ophthalmologische Schlusssequenz.",
+      "R37": "qotedy·qotedy Typ A in P.5 (direkte Dopplung an Pos. 5–6); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18v P.2 (qokchy·qokchy).",
+      "R60": "Rötlich-terrakottafarbene Wurzel mit schlingenden Ausläufern vollständig textfrei (Ebene 1); keine {plant}-Marker in P.1–P.8 (Ganzpflanzen-Modus); einziger {plant}-Marker am Kolophonabschluss P.9 (dy={plant})."
+    },
+    "illustrationType": "Breit ausladende Pflanze mit zwei großflächigen gefiederten Blattverbänden und zentralem Blütenstand; Textblock im oberen Seitenbereich; Pflanzendarstellung in der unteren Dreidrittelzone.",
+    "plantMorphology": {
+      "radix": "Rötlich-terrakottafarbene Wurzel mit breitem, gebündeltem Stammansatz und mehreren schlingenden, fadenförmigen Ausläufern, die sich am unteren Seitenrand einrollen.",
+      "caulis": "Aus dem Wurzelansatz fächerförmig aufsteigendes System mehrerer Äste; kein erkennbarer zentraler Hauptstamm; Linienzeichnung ohne Farbfüllung.",
+      "folia": "Zwei großflächige, gefiederte Blattverbände (links und rechts des Zentrums); Fiederblättchen klein, gerundet bis leicht gekerbt, tief grün ausgefüllt, beidseitig entlang der Blattstiele angeordnet.",
+      "flosFructus": "Im oberen Zentrum eine dichte Anhäufung kugeliger bis zylindrischer Blütenköpfe auf kurzen Stielen; hälftig blau und weiß koloriert mit grünlichem Kapitulumansatz.",
+      "coloring": "Fiederblättchen tief grün; Blütenköpfe zweifarbig (blaue Oberseite, weiße Unterseite); Wurzel terrakotta-rötlich; Stängel als Linienzeichnung ohne Farbfüllung."
+    },
+    "layoutStructure": "Textblock (P.1–P.9) im oberen Seitenbereich; Pflanzendarstellung mit zwei großen gefiederten Blattverbänden nimmt das untere Dreiviertel der Seite ein; kein {plant}-Marker in P.1–P.8; einziger {plant}-Marker am Kolophonabschluss P.9 (dy={plant}); RADIX im untersten Seitenquart textfrei."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f026v_tr.txt",
     "date": "1998-12-07",
