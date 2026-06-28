@@ -1,5 +1,5 @@
 <script>
-	import { STATS, RULES, RULES_CHANGELOG } from '$lib';
+	import { STATS, RULES } from '$lib';
 	import { toStars } from '$lib';
 	import Box from '$lib/components/Box.svelte';
 	import Button from '$lib/components/Button.svelte';
@@ -78,16 +78,6 @@
 	<h2>{C.title}</h2>
 
 	<p>{@html C.introHtml(RULES.length, STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
-
-	<div class="updates-box reveal hidden-print">
-		<Box variant="hl" title={C.changelogTitle}>
-			<ul class="changelog">
-				{#each RULES_CHANGELOG.slice().reverse() as entry, index (index)}
-					<li><strong>{entry.version}</strong>: {@html entry.change}</li>
-				{/each}
-			</ul>
-		</Box>
-	</div>
 
 	<div class="rules-filter hidden-print">
 		<ChipsSection label="Korpus">
@@ -190,25 +180,6 @@
 		padding: .15em .3em;
 
 		&:hover { color: var(--ink); }
-	}
-
-	.updates-box {
-		margin-bottom: 1.4rem;
-
-		& ul.changelog {
-			max-height: 128px;
-			margin: .4rem 0 0;
-			padding-left: 1.2rem;
-			display: flex;
-			flex-direction: column;
-			gap: .3rem;
-			overflow-y: auto;
-		}
-
-		& li {
-			font-size: var(--text-sm);
-			line-height: 1.5;
-		}
 	}
 
 	.rules-list {

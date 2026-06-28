@@ -2,7 +2,7 @@ import { MAPPING, PREFIXES } from './components/sections/methodology/mapping.dat
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './components/sections/lexicon/lexicon.data.js';
 import { FOLIO_PAGES, LACUNA } from './components/sections/folios/folio.data.js';
 import { totals as _folioTotals } from './components/sections/folios/folio-register.data.js';
-import { RULES as _RAW_RULES, RULES_CHANGELOG } from './components/sections/grammar/grammar-rules.data.js';
+import { RULES as _RAW_RULES } from './components/sections/grammar/grammar-rules.data.js';
 import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.data.js';
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
@@ -87,7 +87,7 @@ const _stemSet = new Set(_RAW_STEM_WORDS.map((/** @type {any} */ e) => e.eva));
 export const STEM_WORDS = LEXICON.filter((/** @type {any} */ e) => _stemSet.has(e.eva));
 export const LEXICON_DERIVED = LEXICON.filter((/** @type {any} */ e) => !_stemSet.has(e.eva));
 
-export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, RULES_CHANGELOG, COMPARISON, FOLIOS, CONCLUSION };
+export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, COMPARISON, FOLIOS, CONCLUSION };
 
 export { toStars, isConf5, starRating } from './star-utils.js';
 

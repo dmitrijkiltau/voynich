@@ -5,7 +5,6 @@ export const GRAMMAR_RULES_CONTENT = {
     const ratio = candidates > 0 ? (validated / candidates).toFixed(2).replace('.', ',') : '—';
     return `${total} Regeln gesamt: <strong>${validated} validiert</strong> (≥ 2 unabhängige Belege) + <strong>${candidates} Kandidaten</strong>${fiveStars ? ` · ${fiveStars} Regeln ★★★★★` : ''} · Verhältnis ${ratio}:1 (Ziel ≥ 1,5:1).`;
   },
-  changelogTitle: 'Aufstufungen & Absorptionen — Versionshistorie',
   columns: {
     id:         '#',
     focus:      'Regelfokus & Name',

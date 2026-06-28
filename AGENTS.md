@@ -377,7 +377,6 @@ Update:
 
 ```js
   RULES
-  RULES_CHANGELOG
 ```
 
 ---

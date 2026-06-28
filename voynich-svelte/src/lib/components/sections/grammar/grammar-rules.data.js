@@ -1,29 +1,3 @@
-export const RULES_CHANGELOG = [
-  {version: 'v6.2',           change: 'R40–R42, D1/D2 (Härtungsmaßnahmen)'},
-  {version: 'v6.3',           change: 'R43–R44'},
-  {version: 'v6.4',           change: 'R45–R48'},
-  {version: 'v6.5',           change: 'R33-Erweiterung + R49'},
-  {version: 'v6.6',           change: 'R50'},
-  {version: 'v6.8',           change: 'R51 ★★★ (Illustrationszwickel-Einschübe, 3 Folios, R43 erfüllt)'},
-  {version: 'v6.9',           change: 'R52a ★★★★'},
-  {version: 'v7.0–v7.2',      change: 'R53 ★★★★ (Pflanzen-Titel-Duplikation, 4 Belege, Subtypen A/B/C)'},
-  {version: 'v7.3',           change: 'R58 ★★★ Kand. (3×daiin-Konzentration, Erstbeleg f25v P.2)'},
-  {version: 'v7.4 → v7.8',    change: 'R59 ★★★ validiert (R43: f1v + f28r)'},
-  {version: 'v7.7',           change: 'R56 ★★★ validiert (sho·sho-Emphase, R43: f24v + f27v)'},
-  {version: 'v7.9',           change: 'R35 ★★★ validiert (chol·chol, R43: f17v + f29v)'},
-  {version: 'v8.1',           change: 'R28 ★★★ validiert (y+t+[Terminus], R43: f16v + f28r) · Absorbiert: R32 → R25, R52 → R15 Typ D, R54 → R19, R57 → R11'},
-  {version: 'v8.1 f30r/f30v', change: 'R19 Typ E ★★★ Kand. (ABAB-Verflechtung <span class="eva">cheor·chey·cheor·chey</span>, Erstbeleg f30r P.11) · R28 Erweiterung: <span class="eva">ytor</span> = y+t+or ★★★ Kand. (f30v P.5)'},
-  {version: 'v8.3',           change: 'R14 Neufassung (Doppelkodierung horizontal + vertikal: Pflanzenteil-Position, Farbcode dreistufig ★★★★★) · R16 Erweiterung Typ 2 (Vertikal-Zweiteilverschreibung) · R60 ★★★★ neu (Pharmakologische Pflanzenteil-Annotation, Layout-Typen A/B/C/D, 11 Folios)'},
-  {version: 'v8.4',           change: 'R14 Ebene-1-Beleg 10 (f13r Inula helenium, orange-rote Wurzel ohne Text) · R60 Korollar 1 Sprachregister-Unabhängigkeit ★★★ (f57r + f33r) · R60 Korollar 2 Mandrake-Ikonographie ★★★ Kand. · Lexikon: <span class="eva">fol</span> + <span class="eva">tal</span> CAULIS ★★★ Kand. · <span class="eva">opchy/pchy</span> → FLOS ★★★★'},
-  {version: 'v8.5',           change: 'R14 Belege 11+12 (f2r + f7r, 12 Wurzel-Belege gesamt) · R14 Ebene 2 ★★★★★ (f010r Oval-Strukturen = 3. Nicht-Wurzel-Beleg) · Drei-Kategorien-Verfeinerung: Homogene-Fläche ≠ Linienstrich ≠ FLOS-texturell (f9r Punkt-Ähre MIT Text) · R60 Korollar 3 FOLIUM-Textfreiheit ★★★★ (21/21 Folios, 0 Gegenbeispiele) · R60 Korollar 4 Drei-Kategorien-Farbcode ★★★★★ · Layout-Typen A/B/C/D auf Quire A f2r–f10r erweitert · Lexikon: <span class="eva">sary</span> ★★★ → ★★★★★ (Cross-Register FLOS-Eröffner f9r) · <span class="eva">sheey</span> FLOS → THERAPEUTISCH-ALLGEMEIN ★★★ · Neue Spr.-B-Einträge: <span class="eva">tshdar</span>, <span class="eva">yteey</span>, <span class="eva">okeeey</span> (f33r)'},
-  {version: 'v8.7',           change: 'R28 ★★★ → ★★★★ (<span class="eva">ytsho</span> f32r P.4 = 3. Beleg, Scheol-Stamm; alle Licht-/Heilungsstämme abgedeckt) · R58 ★★★ → ★★★★ validiert (f32v P.9 = 3. Folio-Beleg, 3×daiin-Konzentration) · R61 ★★★ Kand. neu (<span class="eva">ol</span>+[Ankerwort] = Intensivierungsformel, 6 Belege in einer Sitzung, cross-register A+B, cross-quire D+E) · R60 Korollar 3 ★★★★ → ★★★★★ (25 Folios, 0 Gegenbeispiele; 25-Schwelle durch f32r/v + f33v + f34r/v überschritten) · R15 neue Typ-A-Belege: <span class="eva">chdy·chdy</span> (f33v P.6), <span class="eva">shedy·shedy</span> (f34r P.5), <span class="eva">qokar·qokar</span> (f34r P.13)'},
-  {version: 'v8.8.6',         change: 'R1 + R33 f2r-Frühemergenz-Korrektur: „ausnahmslos” gestrichen, §E-Option (b) beschlossen — <span class="eva">qo-</span> ab f2r (Quire A, folio-spät) als Frühbefund belegt (4 Tokens, 3/3 Konsens); R33-Progressionsskala um f2r-Stufe erweitert; R59-Querverweis in R1-Geltungsbereich ergänzt'},
-  {version: 'v8.8.9',         change: 'R40 Klausel (d) GibberishTest-Protokoll (GPA-1): Corpus-Vorab-Filter für Pseudowort-Generierung — Tokens mit ≥ 1 Stolfi-Beleg vor Testauswertung verwerfen; Diagnose: 75,6 % aller False Positives waren Sampler-Artefakte (versehentliche Corpus-Token-Reproduktion); erwartete Korrektur 16,4 % → ~4 % · OP8 geschlossen: tal R43 übererfüllt via f013v + f058r + f077r (3 Folios, 3 Register) — war seit v6.4 im Corpus gegeben; fol standalone nur f020v.P.5 (Quire C), nicht in CAULIS-Position, R43 offen; Quire A (f2r–f010v): beide Tokens absent; OP8-Fakturfehler korrigiert (fol nie in f13v standalone) · OPEN_PROBLEMS bereinigt: OP5, OP7, OP8, OP11 entfernt (alle gelöst). Verbleibende offene Probleme: 10 (OP1–OP4, OP6, OP9, OP10, OP12, OP13). GibberishTest nach GPA-1: 3,2 % Mittelwert, LEX-TREFFER = 0, 10/10 Läufe im Zielkorridor — OP14 gelöst und entfernt.'},
-  {version: 'v8.9.0',         change: 'GibberishTest Neues Baseline-Protokoll (10 Läufe × 50 Wörter, 13. Juni 2026): 7,2 % Brutto-Mittelwert (±2,7 %, Min 2 %, Max 10 %), LEX-TREFFER = 0/10, 10/10 Läufe im Zielkorridor ≤ 10 % — Verschiebung von 16,4 % (v8.8.9 brutto) auf 7,2 % durch GPA-1-Corpus-Vorab-Filter; neuer offizieller Brutto-Baseline ersetzt 16,4 %-Referenz.'},
-  {version: 'v9.3.0',         change: 'R5 ist widerlegt — f84r P.3 enthält shedy und chedy im selben Absatz, also genau das, was die Regel ausschließt.'},
-  {version: 'v9.3.0',         change: 'R55 ist überfällig für eine Höherstufung. Der seit v8.1 fehlende Zweitbeleg für oro= in Kolophon-Finalposition existiert längst (f84r P.23), wurde nur nie nachgeprüft.'},
-];
-
 export const RULES = [
   {
     id: 'R1',
