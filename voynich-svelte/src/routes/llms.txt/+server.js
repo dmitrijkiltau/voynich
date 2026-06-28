@@ -36,7 +36,7 @@ export function GET({ url }) {
 		'',
 		'## Wichtige Ressourcen',
 		`- [Mapping-Dokument](${origin}/voynich-mapping-${STATS.version}.md): Vollständiges Mapping als versionierte Markdown-Datei`,
-		`- [Grammatikregeln](${origin}/grammatik#regeln): ${RULES.filter(r => !r.candidate).length} validierte Regeln`,
+		`- [Grammatikregeln](${origin}/grammatik#grammar-rules): ${RULES.filter(r => !r.candidate).length} validierte Regeln`,
 		`- [Rückwärtstest](${origin}/methodik#backwards-test): ${STATS.backtestTotal} getestete Wörter, 0 Falsch-Positive`,
 		`- [Sprache A](${origin}/folios#language-a): 10/10 Ankerwörter je Folio — 100 %`,
 		'',

@@ -74,7 +74,7 @@
 	}
 </script>
 
-<section class="section" id="regeln">
+<section class="section" id="grammar-rules">
 	<h2>{C.title}</h2>
 
 	<p>{@html C.introHtml(RULES.length, STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
@@ -147,7 +147,7 @@
 </section>
 
 <style>
-	#regeln {
+	#grammar-rules {
 		container-type: inline-size;
 	}
 

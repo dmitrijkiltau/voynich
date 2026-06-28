@@ -47,13 +47,8 @@
     display: flex;
     align-items: center;
     gap: .5rem;
-    max-width: calc(100% - var(--sidebar-w));
-    margin-left: var(--sidebar-w);
-
-    @media (max-width: 768px) {
-      max-width: 100%;
-      margin-left: 0;
-    }
+    max-width: var(--content-max, 860px);
+    margin: 0 auto;
   }
 
   .bar-label {

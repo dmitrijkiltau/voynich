@@ -1,11 +1,25 @@
 <script>
-  import { STATS } from "$lib";
-  import { FOOTER_CONTENT as C } from "$lib/components/footer.content.js";
+  import { STATS } from '$lib';
+  import { FOOTER_CONTENT as C } from '$lib/components/footer.content.js';
+  import Button from '$lib/components/Button.svelte';
 
   let { subtitle = '', disclaimer = '' } = $props();
+
+  function exportMarkdown() {
+    window.open('/voynich-mapping.md', '_blank');
+  }
 </script>
 
 <footer class="page-footer">
+	<div class="footer-actions">
+		<Button variant="outline" size="xs" onclick={() => window.print()} title="Exportieren oder drucken">
+			Drucken
+		</Button>
+		<Button variant="outline" size="xs" onclick={exportMarkdown} title="Markdown-Export in neuem Tab öffnen">
+			Markdown
+		</Button>
+	</div>
+
 	<p class="footer-ordering">{@html C.orderingHtml}</p>
 	<p>Voynich-Manuskript Mapping · Version {STATS.version} · {STATS.date}</p>
 	{#if subtitle}
@@ -30,6 +44,13 @@
 		& p { margin-bottom: .3rem; }
 	}
 
+	.footer-actions {
+		display: flex;
+		justify-content: center;
+		gap: .4rem;
+		margin-bottom: 1.2rem;
+	}
+
 	.footer-ordering {
 		font-style: italic;
 		color: var(--ink-l);
@@ -43,5 +64,9 @@
 		text-decoration: none;
 
 		&:hover { color: var(--ink); }
+	}
+
+	@media print {
+		.footer-actions { display: none !important; }
 	}
 </style>

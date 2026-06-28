@@ -22,7 +22,6 @@
 	];
 
 	let activeSection = $state('methodology');
-	let menuOpen      = $state(false);
 </script>
 
 <svelte:head>
@@ -35,9 +34,7 @@
 
 <PageShell
 	bind:activeSection
-	bind:menuOpen
 	{navItems}
-	stats={STATS}
 	headerKicker="Voynich-Manuskript · Version {STATS.version}"
 	headerTitle="Methodik & Zeichenmapping"
 	headerSubtitle="EVA → Hebräisch-Aramäisch — Grundlagen & formales Mapping"

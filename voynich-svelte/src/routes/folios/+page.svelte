@@ -11,7 +11,6 @@
 	];
 
 	let activeSection = $state('folio-register');
-	let menuOpen = $state(false);
 </script>
 
 <svelte:head>
@@ -21,9 +20,7 @@
 
 <PageShell
 	bind:activeSection
-	bind:menuOpen
 	{navItems}
-	stats={STATS}
 	headerKicker="Voynich-Manuskript · {totals.totalAnalyzable} auswertbare Folios"
 	headerTitle="Folio-Register"
 	headerSubtitle="Analysefortschritt nach Lage und Folio"

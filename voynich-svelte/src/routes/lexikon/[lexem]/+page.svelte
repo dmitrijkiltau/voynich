@@ -14,7 +14,6 @@
 	let { data } = $props();
 
 	let activeSection = $state('lexicon');
-	let menuOpen = $state(false);
 
 	onMount(() => contextPanel.close());
 
@@ -41,10 +40,7 @@
 </svelte:head>
 
 <PageShell
-	showSidebar={false}
 	bind:activeSection
-	bind:menuOpen
-	stats={STATS}
 >
 	{#snippet hero()}
 		{#if entry()}

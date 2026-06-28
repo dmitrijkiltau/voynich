@@ -1,7 +1,21 @@
 <script>
 	import { STATS } from '$lib';
+	import { page } from '$app/stores';
 
 	let menuOpen = $state(false);
+
+	const NAV_ROUTES = /** @type {const} */ ([
+		{ href: '/folios',   label: 'Folios' },
+		{ href: '/lexikon',  label: 'Lexikon' },
+		{ href: '/grammatik', label: 'Grammatik' },
+		{ href: '/methodik', label: 'Methodik' },
+	]);
+
+	/** @param {string} href */
+	function isActive(href) {
+		const path = $page.url.pathname;
+		return path === href || path.startsWith(href + '/');
+	}
 
 	function openPalette() {
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
@@ -16,10 +30,15 @@
 		</a>
 
 		<nav class="header-nav" class:open={menuOpen} aria-label="Hauptnavigation">
-			<a href="/folios" class="nav-link" onclick={() => (menuOpen = false)}>Folios</a>
-			<a href="/lexikon" class="nav-link" onclick={() => (menuOpen = false)}>Lexikon</a>
-			<a href="/grammatik" class="nav-link" onclick={() => (menuOpen = false)}>Grammatik</a>
-			<a href="/methodik" class="nav-link" onclick={() => (menuOpen = false)}>Methodik</a>
+			{#each NAV_ROUTES as r (r.href)}
+				<a
+					href={r.href}
+					class="nav-link"
+					class:nav-link-active={isActive(r.href)}
+					aria-current={isActive(r.href) ? 'page' : undefined}
+					onclick={() => (menuOpen = false)}
+				>{r.label}</a>
+			{/each}
 		</nav>
 
 		<div class="header-actions">
@@ -133,6 +152,12 @@
 		@media (max-width: 768px) {
 			padding: .6rem 1rem;
 		}
+	}
+
+	.nav-link-active {
+		background: var(--parch);
+		color: var(--red);
+		font-weight: 600;
 	}
 
 	.header-actions {

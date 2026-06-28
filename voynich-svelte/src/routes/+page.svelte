@@ -33,7 +33,6 @@
 {/snippet}
 
 <PageShell
-	showSidebar={false}
 	{hero}
 	footerSubtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
 >

@@ -46,16 +46,23 @@ function tbl(headers, rows) {
   ].join('\n') + '\n';
 }
 
-const _MD_SECTION_IDS = [
-  'abstract', 'methodology', 'mapping', 'lexicon', 'grammar',
-  'rules', 'backwards-test', 'gibberish', 'references', 'word-classes',
-  'language-a', 'margin-stars', 'open-problems',
+const _MD_SECTIONS = [
+  { id: 'abstract',        label: 'Zusammenfassung' },
+  { id: 'methodology',     label: 'Methodik' },
+  { id: 'mapping',         label: 'Zeichenmapping' },
+  { id: 'lexicon',         label: 'Lexikon' },
+  { id: 'grammar',         label: 'Grammatik' },
+  { id: 'rules',           label: 'Grammatikregeln' },
+  { id: 'backwards-test',  label: 'Rückwärtstest' },
+  { id: 'gibberish',       label: 'Gibberish-Test' },
+  { id: 'references',      label: 'Referenzen' },
+  { id: 'word-classes',    label: 'Wortklassen' },
+  { id: 'language-a',      label: 'Sprache A' },
+  { id: 'margin-stars',    label: 'Randsterne' },
+  { id: 'open-problems',   label: 'Offene Probleme' },
 ];
 const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
-const TOC = _MD_SECTION_IDS.map((id, i) => {
-  const text = (CONTENT.nav.find(n => n.id === id)?.label ?? '').replace(/^[IVX]+\.\s*/, '');
-  return `${_ROM[i]}. ${text}`;
-});
+const TOC = _MD_SECTIONS.map((s, i) => `${_ROM[i]}. ${s.label}`);
 
 export function generateMarkdown() {
   const s = /** @type {string[]} */([]);

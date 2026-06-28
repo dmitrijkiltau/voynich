@@ -10,7 +10,6 @@
 	];
 
 	let activeSection = $state('grammar');
-	let menuOpen      = $state(false);
 </script>
 
 <svelte:head>
@@ -20,9 +19,7 @@
 
 <PageShell
 	bind:activeSection
-	bind:menuOpen
 	{navItems}
-	stats={STATS}
 	headerKicker="Voynich-Manuskript · Version {STATS.version}"
 	headerTitle="Grammatik"
 	headerSubtitle="{RULES.length} Regeln ({RULES.filter(r => !r.candidate).length} validiert)"
