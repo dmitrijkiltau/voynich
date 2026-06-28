@@ -46,7 +46,7 @@ export const ST_LABEL = /** @type {Record<string,string>} */ ({
   done:      'übersetzt',
   confirmed: 'analysiert',
   partial:   'transkribiert',
-  none:      'nicht erfasst',
+  none:      'ausstehend',
   lacuna:    'nicht erhalten',
 });
 
@@ -56,6 +56,7 @@ export const quires = FOLIO_PAGES.map((q, i) => {
   const confirmed  = pages.filter(p => p.st === 'confirmed').length;
   const partial    = pages.filter(p => p.st === 'partial').length;
   const lacuna     = pages.filter(p => p.st === 'lacuna').length;
+  const transcribed = done + confirmed + partial;
   const total      = pages.length;
   const analyzable = total - lacuna;
   return {
@@ -63,7 +64,7 @@ export const quires = FOLIO_PAGES.map((q, i) => {
     hue:      SECTION_HUE[q.q]   ?? 'none',
     glyph:    SECTION_GLYPH[q.q] ?? '',
     roman:    ROMAN[i],
-    pages, done, confirmed, partial, lacuna, total, analyzable,
+    pages, done, confirmed, partial, transcribed, lacuna, total, analyzable,
     pctDone:      analyzable ? (done      / analyzable) * 100 : 0,
     pctConfirmed: analyzable ? (confirmed / analyzable) * 100 : 0,
     pctPartial:   analyzable ? (partial   / analyzable) * 100 : 0,
@@ -75,14 +76,16 @@ export const totals = (() => {
   const totalDone       = quires.reduce((s, q) => s + q.done,       0);
   const totalConfirmed  = quires.reduce((s, q) => s + q.confirmed,  0);
   const totalPartial    = quires.reduce((s, q) => s + q.partial,    0);
+  const totalTranscribed = quires.reduce((s, q) => s + q.transcribed, 0);
   const totalLacuna     = quires.reduce((s, q) => s + q.lacuna,     0);
   const totalAnalyzable = totalPages - totalLacuna;
-  const totalNone       = totalAnalyzable - totalDone - totalConfirmed - totalPartial;
+  const totalNone       = totalTranscribed - totalDone - totalConfirmed;
   return {
     totalPages,
     totalDone,
     totalConfirmed,
     totalPartial,
+    totalTranscribed,
     totalLacuna,
     totalAnalyzable,
     totalNone,

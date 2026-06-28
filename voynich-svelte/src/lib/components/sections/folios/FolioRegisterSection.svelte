@@ -3,7 +3,6 @@
   import { quires, totals, ST_LABEL } from './folio-register.data.js';
   import { FOLIO_REGISTER_CONTENT as C } from './folio-register.content.js';
 
-  let filterStatus = $state(/** @type {string | null} */ (null));
 </script>
 
 <section id="folio-register">
@@ -39,7 +38,7 @@
       <span class="fr-stat-l">{C.statCards.confirmed}</span>
     </div>
     <div class="fr-stat-card fr-stat-card--partial">
-      <span class="fr-stat-n">{totals.totalPartial}</span>
+      <span class="fr-stat-n">{totals.totalTranscribed}</span>
       <span class="fr-stat-l">{C.statCards.partial}</span>
     </div>
     <div class="fr-stat-card fr-stat-card--none">
@@ -54,32 +53,10 @@
     {/if}
   </div>
 
-  <!-- ── Filter bar ─────────────────────────────────── -->
-  <div class="fr-filters">
-    <span class="fr-filter-label">{C.filter.label}</span>
-    <button class="fr-fp fr-fp--all" class:fr-fp--active={filterStatus === null}
-      onclick={() => filterStatus = null}>{C.filter.all}</button>
-    {#if totals.totalDone}
-      <button class="fr-fp fr-fp--done" class:fr-fp--active={filterStatus === 'done'}
-        onclick={() => filterStatus = filterStatus === 'done' ? null : 'done'}>{C.filter.done}</button>
-    {/if}
-    <button class="fr-fp fr-fp--confirmed" class:fr-fp--active={filterStatus === 'confirmed'}
-      onclick={() => filterStatus = filterStatus === 'confirmed' ? null : 'confirmed'}>{C.filter.confirmed}</button>
-    <button class="fr-fp fr-fp--partial" class:fr-fp--active={filterStatus === 'partial'}
-      onclick={() => filterStatus = filterStatus === 'partial' ? null : 'partial'}>{C.filter.partial}</button>
-    <button class="fr-fp fr-fp--none" class:fr-fp--active={filterStatus === 'none'}
-      onclick={() => filterStatus = filterStatus === 'none' ? null : 'none'}>{C.filter.none}</button>
-    {#if totals.totalLacuna}
-      <button class="fr-fp fr-fp--lacuna" class:fr-fp--active={filterStatus === 'lacuna'}
-        onclick={() => filterStatus = filterStatus === 'lacuna' ? null : 'lacuna'}>{C.filter.lacuna}</button>
-    {/if}
-  </div>
-
   <!-- ── Quire grid ─────────────────────────────────── -->
   <div class="fr-quires">
     {#each quires as q (q.q)}
-      <div class="fr-quire fr-quire--{q.hue}"
-        class:fr-quire--filtered={filterStatus !== null && !q.pages.some(p => p.st === filterStatus)}>
+      <div class="fr-quire fr-quire--{q.hue}">
 
         <!-- Quire header row -->
         <div class="fr-quire-head">
@@ -88,7 +65,7 @@
             {#if q.glyph}<span class="fr-glyph">{q.glyph}</span>{/if}
             <span class="fr-quire-label">{q.label}</span>
           </div>
-          <span class="fr-fraction">{q.done + q.confirmed + q.partial}/{q.analyzable}</span>
+          <span class="fr-fraction">{q.transcribed}/{q.analyzable}</span>
         </div>
 
         <!-- Per-quire progress bar -->
@@ -103,25 +80,26 @@
           {#each q.pages as p (p.id)}
             <a
               class="fr-chip fr-chip--{p.st}"
-              class:fr-chip--filtered={filterStatus !== null && p.st !== filterStatus}
               href={p.st !== 'lacuna' ? '/folio/' + folioSlug(p.id) : ''}
               tabindex={p.st === 'lacuna' ? -1 : 0}
               title="{p.id} · {p.st === 'lacuna' ? C.chipTitleLacuna : ST_LABEL[p.st]}"
               onclick={(e) => { if (p.st === 'lacuna') e.preventDefault(); }}
-            >{p.label}</a>
+            >
+              {#if p.st !== 'lacuna'}
+                <img
+                  class="fr-chip-img"
+                  src="/folios/thumbs/{folioSlug(p.id)}.webp"
+                  alt=""
+                  loading="lazy"
+                  onerror={(e) => { const img = /** @type {HTMLImageElement} */ (e.target); img.style.display = 'none'; }}
+                >
+              {/if}
+              <span class="fr-chip-label">{p.label}</span>
+            </a>
           {/each}
         </div>
       </div>
     {/each}
-  </div>
-
-  <!-- ── Legend ─────────────────────────────────────── -->
-  <div class="fr-legend">
-    {#if totals.totalDone}<span class="frl-item"><span class="frl-swatch done"></span>{C.legend.done}</span>{/if}
-    <span class="frl-item"><span class="frl-swatch confirmed"></span>{C.legend.confirmed}</span>
-    <span class="frl-item"><span class="frl-swatch partial"></span>{C.legend.partial}</span>
-    <span class="frl-item"><span class="frl-swatch none"></span>{C.legend.none}</span>
-    <span class="frl-item"><span class="frl-swatch lacuna"></span>{C.legend.lacuna}</span>
   </div>
 </section>
 
@@ -274,67 +252,6 @@
     }
   }
 
-  /* ── Filter bar ───────────────────────────────────── */
-
-  .fr-filters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .25rem .35rem;
-    padding: .6rem .8rem;
-    margin-bottom: 1rem;
-    border: 1px solid color-mix(in srgb, var(--parch-dk) 60%, transparent);
-    background: color-mix(in srgb, var(--parch-d) 50%, transparent);
-  }
-
-  .fr-filter-label {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-2xs);
-    letter-spacing: .1em;
-    color: var(--ink-f);
-    margin-right: .2rem;
-  }
-
-  .fr-fp {
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    padding: 2px 8px;
-    border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-    background: transparent;
-    color: var(--ink-f);
-    cursor: pointer;
-    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
-    line-height: 1.6;
-
-    &:hover { background: color-mix(in srgb, var(--parch-d) 80%, transparent); color: var(--ink-l); }
-
-    &.fr-fp--active {
-      border-color: var(--border);
-      background: var(--parch);
-      color: var(--ink);
-    }
-
-    &.fr-fp--done.fr-fp--active {
-      border-color: color-mix(in srgb, var(--gold) 80%, transparent);
-      background: color-mix(in srgb, var(--gold) 18%, var(--parch));
-    }
-
-    &.fr-fp--confirmed.fr-fp--active {
-      border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-      background: color-mix(in srgb, var(--gold) 10%, var(--parch));
-    }
-
-    &.fr-fp--partial.fr-fp--active {
-      border-color: var(--parch-dk);
-      background: color-mix(in srgb, var(--gold) 6%, var(--parch-d));
-    }
-
-    &.fr-fp--lacuna.fr-fp--active {
-      border-style: dashed;
-      border-color: var(--border);
-    }
-  }
-
   /* ── Quire grid ───────────────────────────────────── */
 
   .fr-quires {
@@ -355,8 +272,6 @@
     &:last-child { border-bottom: none; }
 
     &:hover { background: rgba(255,255,255,.22); }
-
-    &.fr-quire--filtered { opacity: .2; pointer-events: none; }
 
     &.fr-quire--green { border-left-color: color-mix(in srgb, var(--green) 55%, transparent); }
     &.fr-quire--blue  { border-left-color: color-mix(in srgb, var(--blue)  55%, transparent); }
@@ -445,30 +360,26 @@
   .fr-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 2px 2px;
+    gap: 0.5em;
   }
 
   .fr-chip {
     text-decoration: none;
-    display: inline-block;
-    padding: 2px 5px;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: 1.5;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    width: 134px;
+    padding: 0;
     cursor: pointer;
     transition: transform var(--t-fast), box-shadow var(--t-fast), opacity var(--t-norm);
-    white-space: nowrap;
     border: 1px solid transparent;
+    overflow: hidden;
 
-    &:hover { transform: translateY(-2px); z-index: 1; }
-
-    &.fr-chip--filtered { opacity: .08; pointer-events: none; }
+    &:hover { transform: translateY(-3px); z-index: 1; }
 
     &.fr-chip--done {
       background: color-mix(in srgb, var(--gold) 50%, var(--parch));
       border-color: color-mix(in srgb, var(--gold) 80%, transparent);
-      color: var(--ink);
-      font-weight: 700;
 
       &:hover { box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 45%, transparent); }
     }
@@ -476,8 +387,6 @@
     &.fr-chip--confirmed {
       background: color-mix(in srgb, var(--gold) 28%, var(--parch));
       border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-      color: var(--ink);
-      font-weight: 600;
 
       &:hover { box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 30%, transparent); }
     }
@@ -486,7 +395,6 @@
       background: color-mix(in srgb, var(--gold) 10%, var(--parch-d));
       border-color: var(--parch-dk);
       border-style: dashed;
-      color: var(--ink-l);
 
       &:hover { box-shadow: var(--shadow-sm); }
     }
@@ -494,7 +402,6 @@
     &.fr-chip--none {
       background: var(--parch-d);
       border-color: color-mix(in srgb, var(--parch-dk) 50%, transparent);
-      color: var(--ink-f);
       opacity: .45;
     }
 
@@ -502,44 +409,32 @@
       background: var(--parch-d);
       border-color: color-mix(in srgb, var(--border) 30%, transparent);
       border-style: dashed;
-      color: var(--ink-f);
       opacity: .25;
       text-decoration: line-through;
       cursor: default;
     }
   }
 
-  /* ── Legend ───────────────────────────────────────── */
-
-  .fr-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem 1.4rem;
-    padding: .7rem 0;
-    border-top: 1px solid var(--parch-dk);
-    margin-bottom: 2rem;
+  .fr-chip-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    object-position: center 10%;
+    transform: scale(1.25);
+    z-index: 0;
   }
 
-  .frl-item {
-    display: flex;
-    align-items: center;
-    gap: .4rem;
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-2xs);
-    letter-spacing: .07em;
-    color: var(--ink-f);
-  }
-
-  .frl-swatch {
-    width: 14px;
-    height: 9px;
-    flex-shrink: 0;
-
-    &.done      { background: color-mix(in srgb, var(--gold) 50%, var(--parch)); border: 1px solid color-mix(in srgb, var(--gold) 80%, transparent); }
-    &.confirmed { background: color-mix(in srgb, var(--gold) 28%, var(--parch)); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
-    &.partial   { background: color-mix(in srgb, var(--gold) 10%, var(--parch-d)); border: 1px dashed var(--parch-dk); }
-    &.none      { background: var(--parch-d); border: 1px solid color-mix(in srgb, var(--parch-dk) 50%, transparent); opacity: .45; }
-    &.lacuna    { background: var(--parch-d); border: 1px dashed color-mix(in srgb, var(--border) 30%, transparent); opacity: .25; }
+  .fr-chip-label {
+    display: block;
+    padding: 1px 2px 2px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    white-space: nowrap;
+    color: inherit;
+    font-weight: inherit;
+    z-index: 1;
   }
 
   /* ── Mobile ───────────────────────────────────────── */
@@ -555,9 +450,5 @@
 
       & .fr-stat-n { font-size: var(--text-md); }
     }
-  }
-
-  @media print {
-    .fr-quire--filtered { display: none; }
   }
 </style>
