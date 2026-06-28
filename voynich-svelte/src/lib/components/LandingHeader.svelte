@@ -168,10 +168,11 @@
 		& .search-kbd {
 			font-family: var(--font-mono);
 			font-size: var(--text-2xs);
+			line-height: 1;
 			color: var(--ink-f);
 			background: var(--parch-d);
 			border: 1px solid var(--parch-dk);
-			padding: .1rem .3rem;
+			padding: .65em .5rem 0.5em;
 			white-space: nowrap;
 		}
 	}

@@ -104,10 +104,11 @@
 		& .cmd-kbd {
 			font-family: var(--font-mono);
 			font-size: var(--text-xs);
+      line-height: 1;
 			color: var(--ink-f);
 			background: var(--parch);
 			border: 1px solid var(--parch-dk);
-			padding: .15rem .4rem;
+			padding: .65em .5rem 0.5em;
 			white-space: nowrap;
 		}
 	}

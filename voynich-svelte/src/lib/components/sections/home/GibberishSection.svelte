@@ -870,11 +870,11 @@
 
 	.seed-toggle {
 		font-size: var(--text-sm);
-		padding: .15rem .4rem;
+		line-height: 1;
+		padding: .45em .5rem 0.4em;
 		background: transparent;
 		border: 1px solid var(--border);
 		cursor: pointer;
-		line-height: 1;
 
 		&:hover {
 			background: var(--parch-d);

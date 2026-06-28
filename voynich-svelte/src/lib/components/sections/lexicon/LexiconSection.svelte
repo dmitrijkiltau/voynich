@@ -470,14 +470,15 @@
   }
 
   .eva-insert-btn {
+    width: 1.4rem;
+    aspect-ratio: 1;
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
+    line-height: 1;
     color: var(--ink-f);
     background: none;
     border: 1px solid var(--parch-dk);
-    padding: 0 .3rem;
     cursor: pointer;
-    line-height: 1.4;
     flex-shrink: 0;
     transition: all var(--t-fast);
 
