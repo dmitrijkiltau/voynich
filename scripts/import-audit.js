@@ -208,6 +208,8 @@ function parseFolioBlock(block) {
       if (rawKey === 'ANALYSIS_ALTERNATIVES') {
         const items = val.split(',').map(s => s.trim()).filter(s => s && s !== '.');
         if (items.length) analysis[anaKey] = items.map(t => ({ taxon: t }));
+      } else if (rawKey === 'ANALYSIS_STARS') {
+        analysis[anaKey] = val === '.' ? null : (val ? val.length : undefined);
       } else {
         analysis[anaKey] = val === '.' ? null : (val || undefined);
       }
@@ -369,6 +371,8 @@ function parseLexiconValue(fieldDefs, valStr) {
       entry[name] = v.split(',').map(r => r.trim()).filter(Boolean);
     } else if (name === 'uncertain') {
       entry[name] = v === 'true';
+    } else if (name === 'confidenceStars') {
+      entry[name] = parseInt(v, 10) || 0;
     } else {
       entry[name] = v;
     }

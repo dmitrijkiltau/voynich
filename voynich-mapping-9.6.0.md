@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.5.2 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.6.0 · Juni 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -29,20 +29,26 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.5.2:**
+**Korrekturen in v9.6.0:**
 
-- Weitere Folios, sowie Regel-Evidenzen korrigiert.
+- Folios f25r, f30v korrigiert.
+- Refactor PageHeader und Popover-Komponente.
+- Sidebar entfernt, zweite Navbar stattdessen.
+- FolioImageViewer verbessert (Thumbnails, Features).
+- MarkdownPage und Lexikon-Sektionen überarbeitet.
+- Veralteten RULES_CHANGELOG entfernt.
+- Spacing-Korrekturen.
 
-### Kernbefunde — Version 9.5.2
+### Kernbefunde — Version 9.6.0
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 357 (★★★ oder höher) |
+| Bestätigte Wörter | 359 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 31 / 32 (97%) · 0 Falsch-Positive |
-| Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f32v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
+| Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 59 (48 validiert + 11 Kandidaten) |
 
 
@@ -301,7 +307,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (357 Einträge)
+## IV. Bestätigtes Lexikon (359 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -314,7 +320,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.20 (H/C 2/3, Erstbeleg), f8r P3.17 (H/C 2/2), f9r P.7 (H/C/F 3/3), f10r, f16r, f17v, f20v, f26r, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f39r, f39v, f40r, f41v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f69r, f69v, f70r2, f70v2, f71r, f71v, f72r1, f72r2, f72v1, f72v3, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f3r P.20 (H/C/F 3/3), f8r P3.17 (H/C 2/2), f9r, f10r, f10v, f15v, f16r, f17v, f20v, f26r, f26v, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f42v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f49v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f93r, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -328,25 +334,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Basispräposition / Variante: ol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f31v, f33v, f34r, f39r, f42v, f48r, f48v, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r3, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f76r, f76v, f77r, f78v, f80v, f81r, f81v, f83v, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f87v, f89v2, f90r2, f93r, f95v1, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f24v, f31v, f33r, f33v, f34r, f39r, f41r, f42v, f48r, f48v, f50r, f51r, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r2, f68r3, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f75v, f76r, f76v, f77r, f78r, f78v, f80r, f80v, f81r, f81v, f83v, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f87v, f89v2, f90r2, f93r, f95v1, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Aliase:** ol
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-
-### Lexikoneintrag: alef
-
-- **Wort (EVA-Transkription):** alef
-- **Hebräische Entsprechung:** אָלֶף
-- **Typ:** Stammwort
-- **Bedeutung:** Aleph
-- **Linguistischer Kontext:** ikonographisch / Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Aliase:** alif
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 1
 
 ### Lexikoneintrag: ar
 
@@ -357,7 +349,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Zeilenabschluss häufig / Kurzform: or
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f8v P.6 (H/C/F/U 4/4), f9v P.5 (H/C/F/U 4/4), f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f90r2, f95v1, f95v2, f96v, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f8v P.6 (H/C/F/U 4/4), f9v, f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f46v, f48r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68r1, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f72v2, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80v, f81r, f81v, f83r, f83v, f84r, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f90r2, f90v1, f94v, f95v1, f95v2, f96r, f96v, f100v, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -371,7 +363,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Biblisches Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.2, P.3, P.12), f4v P.3 (H/C/F/U 4/4), f6v, f8r, f8v, f9r, f10r, f11r, f15r, f19v, f25r, f27r, f29v, f32v, f35r, f36r, f42r, f42v, f44v, f45r, f47r, f47v, f49v, f55v, f58r, f86v5, f95r1, f107r, f111r, f112v, f114r, f114v, f115r
+- **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.2, P.3, P.12), f4v P.3 (H/C/F/U 4/4), f6v, f8r, f8v, f9r, f10r, f11r, f15r, f19v, f21v, f25r, f27r, f29v, f32v, f35r, f36r, f42r, f42v, f44v, f45r, f47r, f47v, f49v, f55v, f58r, f86v5, f95r1, f107r, f111r, f112v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R18, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -399,7 +391,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r (P.2, P.4, P.5, Erstbeleg), f8r P3.18 (C/F 2/3), f27r P.7 (H/C/F/U 4/4), f33v, f42r, f45r, f46v, f54r, f54v, f58r, f69r, f70r2, f77r, f79v, f112r, f116r
+- **Folio-Referenz:** f3r (P.2, P.4, P.5, Erstbeleg), f8r P3.18 (H/C/F 3/3), f27r P.7 (H/C/F/U 4/4), f33v, f42r, f45r, f46v, f54r, f54v, f58r, f69r, f70r2, f72r2, f77r, f79v, f104r, f112r, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -427,10 +419,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.1, P.2, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f6v (P.1, P.11), f8r, f8v, f10r, f17v, f20v, f23r, f24r, f27r, f34r, f34v, f35r, f35v, f38v, f42r, f42v, f45r, f47v, f55r, f58r, f67v2, f69v, f71r, f71v, f72r1, f75r, f76v, f82r, f82v, f94v, f100r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f116r
+- **Folio-Referenz:** f1v (P.1, P.2, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f6v (P.1, P.11), f8r, f8v, f10r, f16v, f17v, f20v, f23r, f24r, f27r, f30r, f34r, f34v, f35r, f35v, f38v, f42r, f42v, f45r, f46v, f47v, f55r, f58r, f67v2, f69r, f69v, f71r, f71v, f72r1, f75r, f76v, f82r, f82v, f94v, f100r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f116r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB
 
 ### Lexikoneintrag: chdy
 
@@ -441,7 +433,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f43r, f43v, f46r, f46v, f47r, f48v, f50v, f55r, f55v, f56r, f58r, f66r, f68r3, f69r, f69v, f70r2, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f41r, f43r, f43v, f46r, f46v, f47r, f47v, f48v, f50v, f55r, f55v, f56r, f58r, f66r, f68r3, f68v2, f69r, f69v, f70r2, f71r, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -455,7 +447,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7v (P.3, P.5, Erstbeleg), f8r P2.10 (H/C/F 3/3), f20r (P.1, P.6, P.13), f24r, f30r, f31r, f35r, f39r, f43r, f49r, f49v, f50v, f52r, f54r, f67r1, f67v1, f68r1, f70r2, f70v1, f71v, f72v2, f72v3, f75r, f75v, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v3, f86v5, f88r, f89r2, f89v1, f90r2, f90v2, f94v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f7v (P.3, P.5, Erstbeleg), f8r P2.10 (H/C/F 3/3), f17v P.5 (H/C/F 3/3), f20r, f24r, f30r, f31r, f35r, f39r, f43r, f49r, f49v, f50v, f52r, f54r, f67r1, f67v1, f68r1, f70r2, f70v1, f71v, f72v2, f72v3, f75r, f75v, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v3, f86v5, f88r, f89r2, f89v1, f90r2, f90v2, f94v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R43, R50
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -469,7 +461,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** balneologisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f2v P.8 (H/F/U 3/4), f3r P.16 (H/C/F 3/3), f7v, f20v, f24v, f30v, f31r, f33v, f34v, f35v, f39r, f44v, f45r, f45v, f46r, f49r, f49v, f51v, f52v, f54v, f58r, f58v, f66r, f67r1, f68r3, f68v3, f70r2, f72r1, f72r2, f72v2, f76r, f76v, f77r, f77v, f79r, f80r, f80v, f81r, f81v, f82r, f83r, f83v, f84r, f85r1, f86v6, f87r, f88r, f89r2, f89v1, f89v2, f90v1, f90v2, f93r, f96r, f99v, f100r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
+- **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f2v P.8 (H/F/U 3/4), f3r P.16 (H/C/F 3/3), f7v, f20v, f21r, f24r, f24v, f30r, f30v, f31r, f33v, f34v, f35v, f39r, f43r, f44v, f45r, f45v, f46r, f49r, f49v, f51v, f52v, f54v, f58r, f58v, f66r, f67r1, f68r3, f68v3, f70r2, f72r1, f72r2, f72v2, f76r, f76v, f77r, f77v, f79r, f80r, f80v, f81r, f81v, f82r, f83r, f83v, f84r, f85r1, f86v6, f87r, f88r, f89r2, f89v1, f89v2, f90v1, f90v2, f93r, f96r, f99v, f100r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -483,7 +475,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.19, P3.20, Erstbeleg), f1v P.5 (H/C/F 3/3), f2r P.13 (H/C/F 3/3), f5r, f8r, f9r, f13v, f14r, f17v, f18r, f20r, f20v, f21r, f22r, f24r, f26v, f27r, f29r, f29v, f30r, f31r, f32r, f32v, f33v, f34r, f34v, f37r, f37v, f38r, f42v, f43v, f46r, f46v, f47r, f48v, f49r, f49v, f51v, f54r, f55r, f55v, f56r, f56v, f58r, f66r, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f71v, f72r2, f72v3, f73r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f86v5, f86v6, f88r, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f99r, f100v, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r (P3.19, P3.20, P4.26, Erstbeleg), f1v P.5 (H/C/F 3/3), f2r P.13 (H/C/F 3/3), f4v, f5r, f7r, f8r, f8v, f9r, f13v, f14r, f17v, f18r, f20r, f20v, f21r, f22r, f24r, f26v, f27r, f29r, f29v, f30r, f31r, f32r, f32v, f33v, f34r, f34v, f37r, f37v, f38r, f42v, f43v, f45v, f46r, f46v, f47r, f48v, f49r, f49v, f51v, f54r, f55r, f55v, f56r, f56v, f58r, f66r, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f71v, f72r2, f72v3, f73r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f86v5, f86v6, f88r, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f96v, f99r, f100v, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -539,7 +531,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f14r P.2 (H/C/F 3/3), f42v P.7 (H/C/F/G 4/4)
+- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f14r P.2 (H/C/F 3/3), f42v P.7 (H/C/F/G 4/4), f56r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -553,7 +545,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch / Schwesterform: chokchy
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r, f112v, f113r
+- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -623,7 +615,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42v, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85r1, f85v2, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f95r2, f96r, f96v, f99r, f100r, f100v, f101r1, f101v2, f102v1, f104v, f105v, f106v, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v, fRos
+- **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42r, f42v, f43v, f44r, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85r1, f85v2, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f95r2, f96r, f96v, f99r, f100r, f100v, f101r1, f101v2, f102v1, f103r, f104v, f105v, f106v, f107r, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v, fRos
 - **Zugehörige Regeln:** R2, R15, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -637,7 +629,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Stammform: chor
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.9 (H/C/F 3/3, Erstbeleg), f8v P.3 (H/F/U 3/4), f21r P.4 (C/F 2/3), f22v, f30r, f30v, f36v, f37r, f47v, f73v, f99r, f100v
+- **Folio-Referenz:** f6r P.9 (H/C/F 3/3, Erstbeleg), f8v P.3 (H/F/U 3/4), f21r P.4 (H/C/F 3/3), f22v, f30r, f30v, f36v, f37r, f47v, f73v, f99r, f100v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -651,7 +643,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg), f16v P.4 (H/C/F 3/3), f20r P.2 (H/C/F 3/3), f42v, f56r, f70r2, f70v2
+- **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg), f16v P.4 (H/C/F 3/3), f20r P.2 (H/C/F 3/3), f42v, f56r, f70r2, f70v2, f93r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -665,7 +657,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: chey
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.19, P4.22, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9v, f10r, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f78r, f79r, f81v, f85r1, f85r2, f85v2, f86v3, f86v6, f88r, f89r2, f90v2, f94r, f95r1, f95v1, f99v, f101r1, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r, fRos
+- **Folio-Referenz:** f1r (P3.19, P4.22, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9r, f9v, f10r, f10v, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f22v, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f77v, f78r, f78v, f79r, f81v, f85r1, f85r2, f85v2, f86v3, f86v6, f88r, f89r2, f90v2, f94r, f95r1, f95v1, f99v, f101r1, f102v2, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r, fRos
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -679,7 +671,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
+- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f40v, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f58v, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -693,7 +685,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: dy
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.8 (H/C 2/3), f13r, f13v, f17v, f20v, f32v, f35v, f38v, f42v, f44r, f45v, f49v, f50v, f53v, f56v, f57v, f66r, f68r3, f69r, f69v, f70r2, f72r2, f76r, f78v, f85v2, f96r, fRos
+- **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r (P.4, P.6), f9r P.8 (H/C/F 3/3), f10r, f11r, f13r, f13v, f14v, f16r, f17v, f20v, f29v, f32v, f35v, f38v, f39r, f42v, f44r, f45v, f47v, f49v, f50v, f53v, f56v, f57v, f66r, f68r3, f69r, f69v, f70r2, f72r2, f75v, f76r, f77r, f78r, f78v, f83v, f85v2, f96r, fRos
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -707,7 +699,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch / Mischna-Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1r (P1.4–P4.25, ×6, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.1, P.10, P.13), f2v, f3r, f3v, f4r, f4v, f5r, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f31r, f31v, f32r, f32v, f33r, f33v, f34r, f34v, f35r, f35v, f36r, f36v, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v, f41r, f41v, f42r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f46v, f47r, f47v, f48r, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53v, f54r, f54v, f55r, f55v, f56r, f56v, f57r, f57v, f58r, f58v, f65v, f66r, f66v, f67r1, f67r2, f67v1, f67v2, f68r1, f68r3, f68v1, f68v2, f68v3, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f72r3, f72v2, f72v3, f73r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f114r, f114v, f115r, f116r, fRos
+- **Folio-Referenz:** f1r (P1.4–P4.25, ×6, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.1, P.10, P.13), f2v, f3r, f3v, f4r, f4v, f5r, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f31r, f31v, f32r, f32v, f33r, f33v, f34r, f34v, f35r, f35v, f36r, f36v, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v, f41r, f41v, f42r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f46v, f47r, f47v, f48r, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53v, f54r, f54v, f55r, f55v, f56r, f56v, f57r, f57v, f58r, f58v, f65v, f66r, f66v, f67r1, f67r2, f67v1, f67v2, f68r1, f68r3, f68v1, f68v2, f68v3, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f72r3, f72v2, f72v3, f73r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -721,7 +713,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f1v (P.3, P.10), f2r P.11 (H/C/F 3/3), f3r, f5v, f6v, f8v, f9r, f13v, f16v, f18r, f19r, f21v, f23r, f23v, f24r, f26r, f27r, f30v, f31r, f32r, f33v, f34r, f35r, f35v, f36v, f39r, f39v, f40r, f42r, f43r, f45r, f46r, f48r, f49v, f51r, f53r, f54r, f54v, f55r, f56r, f56v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f99r, f101r1, f101v2, f102r1, f102r2, f103r, f103v, f104r, f104v, f105r, f105v, f106v, f107r, f107v, f108r, f108v, f111r, f112r, f113v, f114r, f114v, f115r
+- **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f1v (P.3, P.10), f2r (P.4, P.11), f3r, f5v, f6v, f8v, f9r, f13v, f16r, f16v, f17v, f18r, f19r, f21v, f23r, f23v, f24r, f26r, f27r, f30v, f31r, f32r, f33v, f34r, f35r, f35v, f36v, f39r, f39v, f40r, f41v, f42r, f43r, f45r, f46r, f48r, f49v, f51r, f53r, f54r, f54v, f55r, f56r, f56v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f103r, f103v, f104r, f104v, f105r, f105v, f106v, f107r, f107v, f108r, f108v, f111r, f112r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -735,7 +727,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1v P.4 (H/C/F 3/3, Erstbeleg), f3r (P.2, P.6), f6r P.3 (C/F 2/3), f6v, f8r, f11v, f14v, f22v, f23r, f23v, f24r, f27r, f32r, f33v, f34r, f40r, f41r, f41v, f42v, f43r, f44r, f46r, f46v, f47r, f48r, f49v, f51r, f52r, f52v, f53v, f54r, f55r, f58v, f65r, f67r1, f67v2, f68v2, f70r1, f70r2, f77r, f78r, f79r, f82r, f84r, f84v, f85r1, f86v4, f86v5, f86v6, f88v, f89r1, f89v1, f89v2, f93r, f94r, f99r, f102v1, f104r, f104v, f105r, f108v, f111r, f112r, f114r, f114v, f115r
+- **Folio-Referenz:** f1v P.4 (H/C/F 3/3, Erstbeleg), f3r (P.2, P.6), f6r P.3 (C/F 2/3), f6v, f8r, f11v, f14v, f22v, f23r, f23v, f24r, f27r, f32r, f33r, f33v, f34r, f40r, f41r, f41v, f42v, f43r, f44r, f46r, f46v, f47r, f48r, f49v, f50v, f51r, f52r, f52v, f53v, f54r, f54v, f55r, f57r, f58r, f58v, f65r, f67r1, f67v2, f68v2, f70r1, f70r2, f77r, f78r, f78v, f79r, f82r, f84r, f84v, f85r1, f86v4, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f99r, f99v, f102v1, f104r, f104v, f105r, f108v, f111r, f112r, f114r, f114v, f115r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -749,7 +741,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87r, f88r, f88v, f89r2, f89v1, f89v2, f90v2, f93v, f94r, f94v, f95r1, f95v1, f95v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r, fRos
+- **Folio-Referenz:** f1r (P3.18, P4.23, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90v2, f93v, f94r, f94v, f95r1, f95v1, f95v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r, fRos
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -777,7 +769,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.4, P.7, P.9, Erstbeleg), f3v P.2 (H/C/D/F/U 5/5), f6v P.7 (H/C/F/U 4/4), f7v, f8r, f8v, f13r, f14r, f14v, f15r, f17v, f20r, f22r, f23r, f23v, f24r, f25v, f28r, f29v, f32r, f36v, f42r, f45r, f45v, f48r, f49v, f53r, f54r, f66r, f66v, f67r1, f68r3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f86v4, f88r, f89r2, f89v2, f93r, f95r2, f96r, f99v, f101r1, f102r1, f102r2, f102v2, f105v, f106r, f114r, f114v, f115v, f116r
+- **Folio-Referenz:** f1v (P.4, P.7, P.9, Erstbeleg), f3v P.2 (H/C/D/F/U 5/5), f6v P.7 (H/C/F/U 4/4), f7v, f8r, f8v, f13r, f14r, f14v, f15r, f17v, f20r, f22r, f23r, f23v, f24r, f25v, f28r, f29v, f32r, f36r, f36v, f39r, f39v, f42r, f45r, f45v, f48r, f49v, f53r, f54r, f66r, f66v, f67r1, f68r3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v4, f88r, f89r2, f89v2, f93r, f95r2, f96r, f99v, f101r1, f102r1, f102r2, f102v2, f105v, f106r, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -791,7 +783,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f15r P.13 (H/C/F 3/4, Erstbeleg), f18v P.10 (H/C/F/U 4/4), f19v P.7 (H/C/F/U 4/4), f22r, f36v, f54r, f90r2
+- **Folio-Referenz:** f6v P.5 (H/F/U 3/4, Erstbeleg), f15r P.13 (H/C/F 3/4), f18v P.10 (H/C/F/U 4/4), f19v, f22r, f36v, f54r, f90r2
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -819,7 +811,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.4 (H/C 2/3, Erstbeleg), f5r (P.1, P.6), f6v (P.11, P.17), f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v2, f71v, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85v2, f86v3, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f94r, f95r1, f95v2, f96r, f99r, f99v, f100v, f101r1, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v, fRos
+- **Folio-Referenz:** f2r P.4 (H/C/F 3/3, Erstbeleg), f4v P.7 (H/F/U 3/4), f5r (P.1, P.3, P.6), f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f26v, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f67v1, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f94v, f95r1, f95v2, f96r, f99r, f99v, f100v, f101r1, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v, f115r, fRos
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -833,10 +825,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** CAULIS-Marker
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f65v P.1 (H/C 2/2, Erstbeleg), f101v2 P.1 (H/F/U 3/3), f102r1 P.8 (F/U 2/3), f107r
+- **Folio-Referenz:** f20v P.5 (H/C/F/U 4/4, Erstbeleg), f65v P.1 (H/C 2/2), f101v2 P.1 (H/F/U 3/3), f102r1, f107r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** B (B-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: kaiim
 
@@ -847,7 +839,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schlussformel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f6r P.14 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f6r P.14 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A (A-dominant)
@@ -861,10 +853,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f31v P.10 (H/C/F 3/3), f39r P.13 (H/C/F/U 4/4), f39v, f40r, f43r, f45r, f46r, f48r, f50r, f50v, f55v, f58r, f58v, f73r, f75r, f78r, f79v, f81v, f85r1, f86v5, f86v6, f94r, f95r2, f104r, f105r, f105v, f106v, f107r, f108v, f111r, f112v, f113r, f113v, f114r
+- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f31v P.10 (H/C/F 3/3), f34r P.15 (H/C/F 3/3), f39r, f39v, f40r, f43r, f45r, f46r, f48r, f50r, f50v, f55v, f58r, f58v, f73r, f75r, f76r, f78r, f79v, f81v, f85r1, f86v5, f86v6, f94r, f95r2, f103r, f104r, f105r, f105v, f106v, f107r, f107v, f108v, f111r, f112r, f112v, f113r, f113v, f114r, f115v
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: kol
 
@@ -875,7 +867,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg), f2r P.9 (H/C/F 3/3), f8r P1.6 (C/F 2/3), f8v, f14r, f14v, f15r, f16r, f28r, f37r, f43v, f45r, f47v, f49v, f51r, f52v, f54r, f54v, f56v, f58v, f72r1, f75r, f84v, f87r, f88r, f99r, f101r1, f101v2, f105v, f115v
+- **Folio-Referenz:** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.6, P.9), f8r, f8v, f14r, f14v, f15r, f16r, f21r, f28r, f37r, f43v, f45r, f45v, f47v, f49v, f51r, f52v, f54r, f54v, f56v, f58v, f72r1, f75r, f75v, f84v, f87r, f88r, f89v1, f99r, f101r1, f101v2, f105v, f107v, f112r, f114r, f115v
 - **Aliase:** chol
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
@@ -904,7 +896,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurztitel nach P1
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r T1.8 (H/C 2/3, Erstbeleg), f9r P.9 (H/F 2/3)
+- **Folio-Referenz:** f8r T1.8 (H/C 2/3, Erstbeleg), f9r P.9 (H/C/F 3/3), f20r P.7 (H/C 2/3)
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
@@ -918,7 +910,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Suffix-Morphem / vgl.: dy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f4v P.12 (H/C/F/U 4/4, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f33r, f34r, f34v, f37v, f39v, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f70r2, f70v2, f79r, f85v2, f86v5, f86v6, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r, fRos
+- **Folio-Referenz:** f4v (P.6, P.12, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f20r, f33r, f34r, f34v, f37r, f37v, f39v, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f70r2, f70v2, f75v, f79r, f81r, f85v2, f86v5, f86v6, f89r2, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r, f113r, fRos
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -946,7 +938,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: okeey
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f3r P.8 (H/C/F 3/3), f8v P.13 (H/C/F/U 4/4), f9v, f10r, f11v, f19v, f21r, f22r, f22v, f24r, f29r, f31v, f33v, f34r, f36v, f37r, f38r, f38v, f39r, f40r, f40v, f42v, f43v, f44r, f45r, f45v, f50r, f50v, f52r, f53v, f54r, f54v, f55v, f56v, f58v, f66r, f68r1, f68r2, f68r3, f68v3, f69r, f70v2, f71r, f72v3, f73r, f73v, f76r, f78r, f79v, f80r, f81r, f81v, f82v, f86v5, f86v6, f87v, f88r, f89r2, f93v, f94r, f94v, f95r1, f99r, f102r2, f102v2, f103r, f103v, f105r, f106r, f106v, f107v, f113v, f114v, f115v, f116r
+- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f3r P.8 (H/C/F 3/3), f8v P.13 (H/C/F/U 4/4), f9v, f10r, f11v, f14v, f19v, f21r, f21v, f22r, f22v, f24r, f29r, f31v, f33v, f34r, f36v, f37r, f38r, f38v, f39r, f40r, f40v, f42v, f43v, f44r, f45r, f45v, f50r, f50v, f52r, f53v, f54r, f54v, f55v, f56v, f58v, f66r, f68r1, f68r2, f68r3, f69r, f70v2, f71r, f72v3, f73r, f73v, f76r, f78r, f79r, f79v, f80r, f81r, f81v, f82v, f86v5, f86v6, f87v, f88r, f89r2, f93v, f94r, f94v, f95r1, f99r, f102r2, f102v2, f103r, f103v, f105r, f106r, f106v, f107v, f113v, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -974,7 +966,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/F 2/3), f3r (P.9, P.15), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f46v, f48v, f50r, f50v, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f70r2, f71v, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80v, f81r, f81v, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f89r2, f89v1, f89v2, f90v1, f93v, f94r, f94v, f95r1, f95r2, f95v2, f96r, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/C/F 3/3), f3r (P.9, P.15, P.20), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f45r, f45v, f46v, f48v, f50r, f50v, f51r, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f68v3, f70r2, f71v, f72r3, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80v, f81r, f81v, f82r, f82v, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f89r2, f89v1, f89v2, f90v1, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -988,7 +980,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: oty
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.5 (H/C 2/3, Erstbeleg), f43v P.7 (H/C/U 3/4), f67r1 (R.1, R.2), f69r, f69v, f76r, f80v, f85v2, f105r, f113v, fRos
+- **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg), f24v P.13 (H/C/F/U 4/4), f43v P.7 (H/C/U 3/4), f67r1, f69r, f69v, f76r, f80v, f85v2, f105r, fRos
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1016,7 +1008,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44v, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85r1, f85v2, f86v5, f86v6, f87v, f88v, f89r2, f89v2, f93r, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v, fRos
+- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44r, f44v, f48r, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75r, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85r1, f85v2, f86v5, f86v6, f87v, f88v, f89r2, f89v2, f90v1, f93r, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v, fRos
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1030,7 +1022,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon / Präfixform: qoty
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.5 (H/C/F 3/4, Erstbeleg), f9v (P.2, P.4, P.10), f13v P.6 (H/C/F 3/3), f14v, f15v, f16v, f19v, f20v, f21r, f22r, f22v, f23r, f27r, f29r, f32r, f36v, f37r, f37v, f43r, f45r, f45v, f46v, f50v, f51r, f52r, f52v, f53r, f53v, f56r, f57v, f58r, f66v, f67v1, f68v3, f69v, f70r1, f70v2, f71v, f72v2, f72v3, f73v, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82v, f84r, f86v3, f86v4, f86v5, f93v, f94v, f95r1, f95r2, f95v1, f96r, f99v, f103r, f103v, f106r, f106v, f107r, f107v, f111r, f112r, f112v, f113r, f114r, f115v, f116r
+- **Folio-Referenz:** f6v P.5 (H/C/F 3/4, Erstbeleg), f9v (P.2, P.4, P.10), f10r P.2 (H/C/F 3/3), f10v, f13v, f14v, f15v, f16v, f19v, f20v, f21r, f22r, f22v, f23r, f27r, f29r, f32r, f36v, f37r, f37v, f43r, f45r, f45v, f46v, f50v, f51r, f52r, f52v, f53r, f53v, f56r, f57v, f58r, f66v, f67v1, f68r3, f68v3, f69v, f70r1, f70v2, f71v, f72v2, f72v3, f73v, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82v, f84r, f86v3, f86v4, f86v5, f93v, f94v, f95r1, f95r2, f95v1, f96r, f99v, f103r, f103v, f106r, f106v, f107r, f107v, f111r, f112r, f112v, f113r, f114r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1044,10 +1036,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Sprache A
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26r P.7 (H/F 2/3, Erstbeleg), f42r P2.7 (H/C/F 3/3)
+- **Folio-Referenz:** f14r P.1 (H/C/F 3/3, Erstbeleg), f26r P.7 (H/F 2/3), f42r P2.7 (H/C/F 3/3), f42v, f113r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** B (B-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pol
 
@@ -1058,7 +1050,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.10 (H/C/F 3/3, Erstbeleg), f22r P.1 (H/C 2/3), f77r (P.1, P.30), f79r, f79v, f80v, f82v, f84r, f86v4, f86v6, f103v, f107v, f108v, f113v, f114v
+- **Folio-Referenz:** f1v P.10 (H/C/F 3/3, Erstbeleg), f22r P.1 (H/C/F 3/3), f77r (P.1, P.30), f79r, f79v, f80v, f82v, f84r, f86v4, f86v6, f103v, f107v, f108v, f113v, f114v
 - **Zugehörige Regeln:** R2, R43, R60
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1086,7 +1078,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.3 (H/F 2/3, Erstbeleg), f75r P.25 (H/C/F/V 4/4), f80r P.38 (H/F/V 3/4), f82r, f84r, f104v, f106r, f107v, f108r, f113v, f114r, f115r
+- **Folio-Referenz:** f9r P.3 (H/F 2/3, Erstbeleg), f75r P.25 (H/C/F/V 4/4), f80r P.38 (H/F/V 3/4), f82r, f84r, f104v, f106r, f107v, f108r, f112r, f113v, f114r, f115r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1100,7 +1092,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** uncertain
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P1.3 (H/F 2/3, Erstbeleg), f8v (P.7, P.15), f39r P.6 (H/C/F/U 4/4), f75r, f79r, f81r, f82r, f84v, f85v2, f105r, f105v, f106v, fRos
+- **Folio-Referenz:** f8r P1.3 (H/F 2/3, Erstbeleg), f8v (P.7, P.15), f39r P.6 (H/C/F/U 4/4), f58r, f75r, f79r, f81r, f82r, f84v, f85v2, f105r, f105v, f106v, fRos
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1114,7 +1106,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2, P.8), f3r (P.5, P.16, P.20), f3v, f4r, f4v, f5r, f6r, f6v, f9r, f11r, f13r, f14r, f15r, f15v, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f29v, f31r, f32v, f33r, f34v, f35r, f35v, f36r, f36v, f37v, f38v, f41v, f42r, f45v, f46r, f49v, f51r, f51v, f52r, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68r3, f68v1, f68v2, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f75v, f76r, f76v, f77r, f78r, f80r, f84v, f85v2, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f95v2, f96r, f99r, f99v, f100r, f101r1, f101v2, f102v2, f104r, f104v, f105v, f112r, f113r, f114r, fRos
+- **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2–P.10, ×4), f3r (P.5, P.16, P.20), f3v, f4r, f4v, f5r, f6r, f6v, f7r, f8r, f9r, f11r, f11v, f13r, f14r, f15r, f15v, f16r, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f26v, f27r, f29v, f31r, f32v, f33r, f34r, f34v, f35r, f35v, f36r, f36v, f37v, f38r, f38v, f40v, f41v, f42r, f42v, f43v, f45v, f46r, f46v, f49v, f51r, f51v, f52r, f52v, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f75r, f75v, f76r, f76v, f77r, f78r, f79r, f80r, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85v2, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f104r, f104v, f105v, f111r, f112r, f113r, f114r, f116r, fRos
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1128,7 +1120,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** pharmakologisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P3.19 (H/C/F 3/3, Erstbeleg), f26v P.7 (H/C/F/U 4/4), f31v P.3 (H/F 2/2), f34r, f66r, f68v1, f76v, f85r1, f85v2, f86v5, f86v6, f89v1, f89v2, f104v, f106v, f107r, f108v, f111v, f114r, fRos
+- **Folio-Referenz:** f1r P1.5 (C/F/N/X/U 5/6, Erstbeleg), f8r P3.19 (H/C/F 3/3), f26v P.7 (H/C/F/U 4/4), f31v, f34r, f66r, f68v1, f76v, f85r1, f85v2, f86v5, f86v6, f89v1, f89v2, f104v, f106v, f107r, f108v, f111v, f114r, fRos
 - **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1142,7 +1134,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.17 (H/C/F 3/3, Erstbeleg), f24r T.20 (C/F 2/3), f68v1 X.8 (U/V 2/3), f70r1, f86v4, f88r, f90v2, f102v1, f103r, f111v
+- **Folio-Referenz:** f3r P.17 (H/C/F 3/3, Erstbeleg), f24r T.20 (H/C/F 3/3), f67v1 X.6 (U/V 2/3), f68v1, f70r1, f86v4, f88r, f90v2, f102v1, f103r, f111v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1156,7 +1148,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f6v P.1 (H/F/U 3/5, Erstbeleg), f8v P.2 (H/C/F/U 4/4), f17v P.17 (H/F 2/3), f24r, f26r, f33v, f42v, f54r, f57r, f58r, f67r1, f68v2, f69r, f69v, f76r, f76v, f77r, f80v, f81r, f82v, f83r, f83v, f85r1, f86v3, f86v4, f86v6, f88r, f89v1, f93v, f96v, f99r, f100r, f101r1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f112r, f113r, f113v
+- **Folio-Referenz:** f6v P.1 (H/F/U 3/5, Erstbeleg), f8v P.2 (H/C/F/U 4/4), f17v P.17 (H/F 2/3), f24r, f26r, f33v, f42v, f54r, f57r, f58r, f67r1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f80v, f81r, f82v, f83r, f83v, f84r, f85r1, f86v3, f86v4, f86v6, f88r, f89v1, f89v2, f93v, f96v, f99r, f100r, f101r1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f112r, f113r, f113v, f116r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1198,7 +1190,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f6r P.5 (H/C/F 3/3), f47v P.5 (H/C/F 3/3), f67r1, f68v3, f76v, f80r, f105v
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f6r P.5 (H/C/F 3/3), f31r P.1 (H/C 2/3), f47v, f67r1, f68v3, f76v, f80r, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -1212,8 +1204,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Biblisches Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r (P.9, P.11, Erstbeleg), f4r P.1 (H/C/F 3/3), f4v P.5 (H/C/F/U 4/4), f7r, f8r, f15r, f21r, f26r, f26v, f29r, f30v, f31r, f33v, f42v, f44r, f47v, f51v, f53v, f54r, f58r, f58v, f66v, f67v1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f83r, f84r, f86v3, f86v4, f86v6, f89r1, f89r2, f89v1, f89v2, f90v2, f96v, f99r, f100r, f101r1, f101v2, f102r1, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f115v, f116r, f116v
-- **Zugehörige Regeln:** R40, R43
+- **Folio-Referenz:** f2r (P.9, P.11, Erstbeleg), f4r P.1 (H/C/F 3/3), f4v P.5 (H/C/F/U 4/4), f7r, f8r, f15r, f21r, f26r, f26v, f29r, f30v, f31r, f33v, f42v, f43v, f44r, f47v, f51v, f53v, f54r, f57r, f58r, f58v, f66v, f67v1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f82r, f83r, f84r, f86v3, f86v4, f86v6, f89r1, f89r2, f89v1, f89v2, f90v2, f96v, f99r, f100r, f101r1, f101v2, f102r1, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f115v, f116r, f116v
+- **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
 
@@ -1226,7 +1218,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheor
 - **Sprachschicht:** Jüdisch-Aramäisch / Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f4v (P.2, P.10), f6r P.8 (H/C 2/3), f10v, f26r, f31v, f43v, f49v, f51v, f58v, f66v, f68v1, f70r2, f70v1, f71v, f85r2, f87r, f88v, f89r1, f90r2, f93r, f96r, f102r1, f102r2, f102v1, f104r, f105r, f105v, f106r, f106v, f108v, f111r, f111v, f113r, f114r, f115r, f115v
+- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f4v (P.2, P.10), f6r P.8 (H/C 2/3), f10v, f26r, f31v, f43v, f49v, f51v, f58v, f66v, f68v1, f70r2, f70v1, f71v, f85r2, f87r, f88v, f89r1, f90r2, f93r, f96r, f102r1, f102r2, f102v1, f102v2, f104r, f105r, f105v, f106r, f106v, f108v, f111r, f111v, f113r, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1268,7 +1260,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: shol
 - **Sprachschicht:** Biblisches Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f4r P.1 (H/C/F 3/3), f17v P.13 (H/C/F 3/3), f21r, f28v, f31r, f46r, f46v, f52v, f58r, f66r, f68r2, f70r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v2, f90r1, f90v1, f90v2, f93v, f96r, f99r, f101r1, f102r1, f102v1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f113r, f113v, f114v, f115r, f115v
+- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f4r P.1 (H/C/F 3/3), f17v P.13 (H/C/F 3/3), f21r, f28v, f31r, f41v, f46r, f46v, f52v, f58r, f58v, f66r, f68r2, f70r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v2, f90r1, f90v1, f90v2, f93v, f96r, f99r, f99v, f101r1, f102r1, f102v1, f103r, f103v, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f113r, f113v, f114v, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1282,7 +1274,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2r P.13 (H/C/F 3/3), f2v (P.2, P.4), f3r, f3v, f4v, f5r, f7v, f8r, f8v, f10v, f13v, f15r, f15v, f16r, f17v, f20r, f20v, f21r, f21v, f22v, f23v, f24v, f25r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f37r, f37v, f38r, f38v, f42r, f42v, f45v, f47r, f47v, f49r, f49v, f54r, f55r, f56r, f56v, f58v, f68v1, f68v3, f69r, f70r2, f72r1, f72v3, f86v4, f87r, f90r1, f95v1, f100r, f101r1, f102v1, f102v2, f103v, f104v, f105v, f106r, f107v, f108r, f111v, f114v, f115v
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2r P.13 (H/C/F 3/3), f2v (P.2, P.4), f3r, f3v, f4v, f5r, f7v, f8r, f8v, f10v, f13v, f14r, f15r, f15v, f16r, f17v, f20r, f20v, f21r, f21v, f22v, f23v, f24v, f25r, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f37r, f37v, f38r, f38v, f42r, f42v, f44r, f45r, f45v, f47r, f47v, f49r, f49v, f54r, f55r, f56r, f56v, f58v, f68v1, f68v3, f69r, f70r2, f72r1, f72v3, f86v4, f87r, f90r1, f93r, f95v1, f100r, f101r1, f102v1, f102v2, f103v, f104v, f105v, f106r, f107v, f108r, f111v, f114v, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1296,7 +1288,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f24v P.1 (H/C/F/U 4/4), f27r P.1 (H/C/F/U 4/4), f28r, f34r, f86v5, f104v, f105r, f114v, f115r
+- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f24v P.1 (H/C/F/U 4/4), f27r P.1 (H/C/F/U 4/4), f28r, f34r, f56v, f86v5, f104v, f105r, f114v, f115r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1310,7 +1302,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheol
 - **Sprachschicht:** Jüdisch-Aramäisch (Sprache A)
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P1.1, P2.7, P3.18, Erstbeleg), f1v (P.5, P.6, P.9), f2r (P.8, P.10), f2v, f3r, f3v, f4r, f5v, f6r, f7r, f7v, f8r, f8v, f9r, f9v, f11v, f13r, f13v, f15v, f17r, f17v, f20r, f20v, f21r, f22r, f22v, f23v, f24v, f25v, f27r, f27v, f28r, f33v, f35r, f35v, f37r, f39r, f40v, f42r, f42v, f43r, f44r, f44v, f46r, f47r, f47v, f48r, f49r, f49v, f51r, f53v, f56r, f56v, f58r, f58v, f66r, f68v3, f69r, f70r2, f70v1, f72r1, f72v2, f72v3, f76r, f77r, f78v, f79r, f80v, f81r, f81v, f82v, f83r, f83v, f84r, f85v2, f86v3, f86v6, f87r, f89r2, f89v1, f90v1, f93r, f93v, f95r2, f99v, f100r, f101r1, f101v2, f102r1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f113r, f114r, fRos
+- **Folio-Referenz:** f1r (P1.1, P2.7, P3.18, Erstbeleg), f1v (P.5–P.9, ×4), f2r (P.8, P.10), f2v, f3r, f3v, f4r, f5v, f6r, f7r, f7v, f8r, f8v, f9r, f9v, f11v, f13r, f13v, f15v, f17r, f17v, f20r, f20v, f21r, f22r, f22v, f23v, f24v, f25v, f27r, f27v, f28r, f33v, f35r, f35v, f37r, f39r, f40v, f42r, f42v, f43r, f44r, f44v, f46r, f47r, f47v, f48r, f49r, f49v, f51r, f53v, f56r, f56v, f58r, f58v, f66r, f68v3, f69r, f70r2, f70v1, f72r1, f72v2, f72v3, f76r, f77r, f78v, f79r, f80v, f81r, f81v, f82v, f83r, f83v, f84r, f85v2, f86v3, f86v6, f87r, f89r2, f89v1, f90v1, f93r, f93v, f95r2, f99v, f100r, f101r1, f101v2, f102r1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f113r, f114r, fRos
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1324,10 +1316,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Aramäisch / Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f2r (P.2, P.7), f3r P.15 (H/C/F 3/3), f4r, f4v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f11r, f13v, f14r, f15r, f16r, f17r, f18r, f23v, f28r, f28v, f29r, f29v, f30r, f30v, f32v, f34v, f35r, f36r, f37r, f39v, f42r, f44v, f45r, f45v, f46r, f49r, f50v, f52r, f52v, f56v, f66r, f77r, f81r, f84v, f85r1, f86v3, f86v5, f86v6, f88v, f93r, f94r, f95v2, f99r, f100r, f101r1, f104v, f106r, f108r, f113r, f115v
+- **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f2r (P.2, P.7), f3r P.15 (H/C/F 3/3), f4r, f4v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f11r, f13v, f14r, f15r, f16r, f17r, f18r, f19r, f23v, f28r, f28v, f29r, f29v, f30r, f30v, f32v, f34v, f35r, f36r, f37r, f39v, f42r, f44v, f45r, f45v, f46r, f49r, f50v, f52r, f52v, f56v, f58v, f66r, f77r, f81r, f84v, f85r1, f86v3, f86v5, f86v6, f88v, f89r2, f93r, f94r, f95v2, f99r, f100r, f101r1, f104v, f106r, f106v, f108r, f113r, f115v
 - **Zugehörige Regeln:** R2, R15, R19, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
+- **Korpus:** AB
 
 ### Lexikoneintrag: shty
 
@@ -1348,11 +1340,11 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** sol
 - **Hebräische Entsprechung:** שׂוֹל
 - **Typ:** Stammwort
-- **Bedeutung:** [unsicher: über/für alles; Stützwort]
-- **Linguistischer Kontext:** Zeilenabschluss
+- **Bedeutung:** Zeileneinleitende Partikel vor Prädikatsform
+- **Linguistischer Kontext:** Zeilenanfang (Folgezeile, vor -dy/-y-Formen)
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P1.6 (H/C/F 3/3, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f15r P.4 (H/C/F/U 4/4), f23v, f30v, f37v, f42r, f49v, f52v, f54r, f67r1, f68r3, f69r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84r, f84v, f86v5, f87r, f89v1, f90v1, f93r, f93v, f95v2, f99r, f99v, f100v, f102r1, f102r2, f102v1, f104v, f106v, f111v, f115r
+- **Folio-Referenz:** f8r P1.6 (H/C/F 3/3, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f15r P.4 (H/C/F/U 4/4), f23v, f30v, f37v, f42r, f49v, f52v, f54r, f67r1, f68r3, f69r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84r, f84v, f86v5, f87r, f89v1, f90v1, f93r, f93v, f95v2, f96r, f99r, f99v, f100v, f102r1, f102r2, f102v1, f104v, f106v, f111v, f113v, f115r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1366,7 +1358,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** uncertain
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.3 (C/F/U 3/5, Erstbeleg), f8v P.3 (H/C/F/U 4/4), f9r P.6 (H/C/F 3/3), f14r, f16v, f17v, f22r, f25r, f29v, f30r, f36r, f38r, f42v, f45v, f47r, f47v, f66r, f66v, f76v, f80r, f83r, f90v1, f96v, f101v2, f102r1, f102v2, f105v
+- **Folio-Referenz:** f1r P1.3 (C/F/U 3/5, Erstbeleg), f8v P.3 (H/C/F/U 4/4), f9r P.6 (H/C/F 3/3), f14r, f16v, f17v, f22r, f25r, f29v, f30r, f36r, f38r, f42v, f45v, f47r, f47v, f66r, f66v, f76v, f80r, f83r, f89r2, f90v1, f96v, f99r, f101v2, f102r1, f102v2, f105v, f112r
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1380,7 +1372,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** CAULIS-Marker
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13v P.9 (H/C 2/3, Erstbeleg), f58r (P.2, P.10, P.27), f58v P1.13 (H/U 2/2), f70r2, f75v, f77r, f79r, f79v, f80v, f83r, f83v, f84v, f86v5
+- **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f58r (P.2, P.10, P.27), f58v (P1.13, P1.16), f70r2, f75v, f77r, f79r, f79v, f80v, f83r, f83v, f84v, f86v5, f86v6, f104v
 - **Zugehörige Regeln:** R14, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1394,7 +1386,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f34r P.8 (H/C/F 3/3, Erstbeleg), f54v P.14 (H/C/F 3/3), f69r R.5 (U/V 2/3), f86v3, f94v
+- **Folio-Referenz:** f34r P.8 (H/C/F 3/3, Erstbeleg), f45v P.5 (H/C/F/G 4/4), f54v P.14 (H/C/F 3/3), f69r, f86v3, f94v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -1408,7 +1400,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch / hier wegen Basisform chol als Stamm-Kompositum geführt / Parallelform: tchor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f11r P.5 (H/C/F 3/3), f17v P.5 (H/C/F 3/3), f21r, f21v, f27r, f47r, f49v, f56r, f86v3, f113r
+- **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f10r P.2 (H/C/F 3/3), f11r P.5 (H/C/F 3/3), f17v, f21r, f21v, f27r, f47r, f49v, f51r, f56r, f58v, f86v3, f105v, f113r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1450,7 +1442,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Präfixform: qotor
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f15v P.7 (H/C/F/U 4/4), f36r P.2 (H/C/F 3/3), f40r, f47r, f48v, f54r, f69r, f80r, f80v, f84r, f86v5, f89v1, f90r1, f93r, f95r2, f96r, f102r2, f105v
+- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f10v P.4 (H/C/F/U 4/4), f15v P.7 (H/C/F/U 4/4), f36r, f40r, f47r, f48v, f54r, f69r, f80r, f80v, f84r, f86v5, f89v1, f90r1, f93r, f95r2, f96r, f102r2, f105v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1493,7 +1485,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f6v P.2 (H/C/F/U 4/4), f7r P.10 (H/C/F 3/3), f11v, f13r, f14r, f14v, f16v, f17r, f18r, f19r, f26r, f32v, f33v, f34r, f34v, f39r, f39v, f40v, f41r, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f51r, f54v, f55r, f55v, f66r, f66v, f68v3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f84r, f84v, f86v4, f86v5, f88v, f89r2, f94v, f95r1, f95r2, f95v2, f102r2, f102v2, f103r, f103v, f104r, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114v, f116r
+- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f6v P.2 (H/C/F/U 4/4), f7r P.10 (H/C/F 3/3), f11v, f13r, f14r, f14v, f16v, f17r, f18r, f19r, f26r, f32v, f33v, f34r, f34v, f39r, f39v, f40v, f41r, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f51r, f54v, f55r, f55v, f66r, f66v, f68v3, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f84r, f84v, f86v4, f86v5, f88v, f89r2, f94v, f95r1, f95r2, f95v2, f102r2, f102v2, f103r, f103v, f104r, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1538,7 +1530,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f2v P.3 (H/C/F 3/4), f4v P.5 (H/C/F/U 4/4), f93r, f106v, f113r
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f2v P.3 (H/C/F 3/4), f4v P.5 (H/C/F/U 4/4), f93r, f106v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -1583,7 +1575,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch / 19 Folios; Erstbeleg f1r; parallel zu opchy/qopchy; c-Schreibung statt ch- ungeklärt / Parallelform: opchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.3 (H/C/F 3/3), f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f114r
+- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f4v P.7 (H/F/U 3/4), f9r, f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f93v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1598,7 +1590,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: dair
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f18v P.5 (H/F/U 3/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f31r P.9 (H/C/F 3/3), f37r, f54r, f57r, f57v, f66r, f67r1, f68r3, f68v2, f70r2, f70v2, f86v3, f99v, f106r
+- **Folio-Referenz:** f18v P.5 (H/F/U 3/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f31r P.9 (H/C/F 3/3), f37r, f52v, f54r, f57r, f57v, f66r, f67r1, f68r3, f68v2, f70r2, f70v2, f86v3, f99v, f106r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1628,7 +1620,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f31v, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f82v, f83v, f85r1, f85r2, f85v2, f86v3, f86v6, f87v, f88v, f89r2, f89v2, f90r1, f93v, f100v, f101v2, f102v1, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v, fRos
+- **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f30v, f31v, f32r, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f75r, f82r, f82v, f83r, f83v, f85r1, f85r2, f85v2, f86v3, f86v6, f87v, f88v, f89r2, f89v2, f90r1, f93v, f100v, f101v2, f102v1, f103r, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v, fRos
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1673,9 +1665,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** temporal
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
+- **Folio-Referenz:** f21v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 1
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
 
 ### Lexikoneintrag: dchal
 
@@ -1717,7 +1710,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Diagnosesiegel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f14v P.9 (H/C/F/U 4/4, Erstbeleg), f25r P.4 (H/C/F 3/3), f44r P.9 (H/C 2/3)
+- **Folio-Referenz:** f14v P.9 (H/C/F/U 4/4, Erstbeleg), f25r P.4 (H/C/F 3/3), f44r P.9 (H/C/F 3/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -1792,7 +1785,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f6v P.4 (H/C/D/F/U 5/5), f8r P1.2 (H/C/F 3/3), f9r, f10r, f11v, f13r, f13v, f15r, f18v, f20r, f27r, f27v, f35v, f36r, f44r, f47v, f53v, f68r2, f69v, f72v2, f77v, f79r, f90r1
+- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f6v P.4 (H/C/D/F/U 5/5), f8r P1.2 (H/C/F 3/3), f9r, f10r, f11v, f13r, f13v, f15r, f18v, f20r, f27r, f27v, f35v, f36r, f44r, f47v, f51r, f53v, f68r2, f69v, f72v2, f77v, f79r, f90r1
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1807,7 +1800,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f19v P.8 (H/C/U 3/4, Erstbeleg), f102r1 P.11 (H/F/U 3/3)
+- **Folio-Referenz:** f19v P.8 (H/C/F/U 4/4, Erstbeleg), f102r1 P.11 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -1958,7 +1951,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26r P.5 (H/C/F 3/3, Erstbeleg), f84r P.2 (H/C/V 3/4), f94v P.3 (H/F 2/2)
+- **Folio-Referenz:** f26r P.5 (H/C/F 3/3, Erstbeleg), f82r P2.18 (H/C/F/V 4/4), f84r P.2 (H/C/F/V 4/4), f94v
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -2018,7 +2011,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.7 (H/C/D/F/U 5/5, Erstbeleg), f42v P.10 (H/C/F 3/3), f113v P.34 (H/F/G 3/3)
+- **Folio-Referenz:** f2v P.7 (H/C/D/F/U 5/5, Erstbeleg), f8r P3.16 (H/C/F 3/3), f19v T.13 (H/C/F/U 4/4), f42v, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -2048,7 +2041,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f6v P.1 (H/C/D/F/U 5/5), f8v (P.3, P.16, P.17), f17r, f23v, f28v, f30r, f35r, f35v, f46r, f53v, f58r, f68v1, f69v, f70r1, f76r, f79r, f83v, f86v3, f86v6, f88r, f89v1, f89v2, f101r1, f104r, f106r, f107r, f108v, f111v, f112v, f113r, f114v, f116r
+- **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f6v P.1 (H/C/D/F/U 5/5), f8v, f17r, f23v, f28v, f30r, f35r, f35v, f46r, f53v, f58r, f68v1, f69v, f70r1, f79r, f83v, f86v3, f86v6, f88r, f89v1, f89v2, f101r1, f104r, f106r, f107r, f108v, f111v, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2084,20 +2077,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
 
-### Lexikoneintrag: cheekdam
-
-- **Wort (EVA-Transkription):** cheekdam
-- **Hebräische Entsprechung:** כְּאֵכְּדָּם
-- **Typ:** Ableitung
-- **Morphologie:** k- + e- + k- + dam
-- **Bedeutung:** wie das Zeichen des Blutes
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 1
-
 ### Lexikoneintrag: cheeol
 
 - **Wort (EVA-Transkription):** cheeol
@@ -2108,7 +2087,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17v P.22 (H/C/F 3/3, Erstbeleg), f26v P.3 (H/C/F/U 4/4), f77r P.21 (H/F/V 3/4), f87v, f88v, f104r, f107r, f112v
+- **Folio-Referenz:** f17v P.22 (H/C/F 3/3, Erstbeleg), f26v P.3 (H/C/F/U 4/4), f77r P.21 (H/F/V 3/4), f87v, f88v, f93v, f104r, f107r, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -2143,20 +2122,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
-### Lexikoneintrag: chekhol
-
-- **Wort (EVA-Transkription):** chekhol
-- **Hebräische Entsprechung:** כְּכָּחֹל
-- **Typ:** Ableitung
-- **Morphologie:** k- + k- + chol
-- **Bedeutung:** wie das Augenpigment
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 1
-
 ### Lexikoneintrag: cheor
 
 - **Wort (EVA-Transkription):** cheor
@@ -2167,7 +2132,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Heilungszeichen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/F 2/3), f3v P.6 (H/C/F/U 4/4), f4v, f5r, f7v, f8v, f14r, f15v, f17v, f21r, f24r, f24v, f28v, f29r, f30r, f31v, f39v, f47v, f49v, f51r, f52v, f54v, f58r, f66r, f67r1, f68r1, f68r2, f68r3, f69r, f71v, f72r1, f72v3, f76r, f76v, f78v, f79r, f82r, f83v, f84r, f86v6, f87r, f87v, f88r, f88v, f89r2, f89v1, f89v2, f90v1, f94r, f96v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f104r, f104v, f106r, f107v, f113v, f114v, f115r
+- **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/C/F 3/3), f3v P.6 (H/C/F/U 4/4), f4v, f5r, f7v, f8v, f14r, f15v, f17v, f21r, f24r, f24v, f28v, f29r, f30r, f31v, f39v, f47v, f49v, f51r, f52v, f54v, f58r, f66r, f67r1, f68r1, f68r2, f68r3, f69r, f71v, f72r1, f72v3, f76r, f76v, f78v, f79r, f82r, f83v, f84r, f86v6, f87r, f87v, f88r, f88v, f89r2, f89v1, f89v2, f90v1, f94r, f96v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f104r, f104v, f106r, f107r, f107v, f113v, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -2197,7 +2162,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7r P.9 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f35r P.10 (H/C 2/3), f47v
+- **Folio-Referenz:** f7r P.9 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f35r P.10 (H/C/F 3/3), f47v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -2257,7 +2222,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.2, P.8, P.10, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f5r P.1 (H/C/F 3/3), f8r, f9v, f11r, f14r, f15v, f16v, f21v, f33v, f34r, f38v, f39v, f42r, f43r, f43v, f44r, f46r, f47v, f48v, f49r, f50r, f50v, f51r, f54v, f55r, f56r, f58r, f66r, f66v, f68v2, f68v3, f70r1, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89v1, f89v2, f90r1, f90v2, f93r, f93v, f95v1, f95v2, f99r, f99v, f102r2, f104r, f104v, f106r, f106v, f107r, f107v, f111r, f112r, f113r, f113v, f114r, f115r, f115v
+- **Folio-Referenz:** f1v (P.2, P.8, P.10, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f5r P.1 (H/C/F 3/3), f8r, f9v, f11r, f14r, f15v, f16v, f21v, f33v, f34r, f38r, f38v, f39v, f42r, f43r, f43v, f44r, f46r, f47v, f48v, f49r, f50r, f50v, f51r, f54v, f55r, f56r, f58r, f66r, f66v, f68v2, f68v3, f70r1, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89v1, f89v2, f90r1, f90v2, f93r, f93v, f95v1, f95v2, f99r, f99v, f102r2, f104r, f104v, f106r, f106v, f107r, f107v, f111r, f112r, f113r, f113v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -2378,7 +2343,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Scheol-Block / CAULIS-Position dominant / Schwesterform: otchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7r P.7 (H/C/F 3/3, Erstbeleg), f21v P.3 (H/C/F/U 4/4), f25r P.2 (H/C/F 3/3), f28r, f35v, f49r, f49v
+- **Folio-Referenz:** f7r P.7 (H/C/F 3/3, Erstbeleg), f21v P.3 (H/C/F/U 4/4), f25r P.2 (H/C/F 3/3), f28r, f35v, f49r, f49v, f108v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -2393,7 +2358,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f7r P.8 (H/C/F 3/3), f8r P2.11 (H/C/F 3/3), f11r, f13v, f15v, f16r, f21v, f29r, f35r, f35v, f42r, f43v, f49v, f56r, f58r, f66r, f68v3, f72r3, f73v, f79r, f86v6, f99v, f106v, f107v, f111v, f114v
+- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f7r P.8 (H/C/F 3/3), f8r P2.11 (H/C/F 3/3), f11r, f13v, f14v, f15v, f16r, f21v, f29r, f35r, f35v, f42r, f43v, f49v, f56r, f58r, f66r, f68v3, f72r3, f73v, f79r, f86v6, f99v, f106v, f107v, f111v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2423,7 +2388,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.6 (H/C/F/U 4/4, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f10r P.2 (H/C/F 3/3), f34r, f36r, f66r, f80r, f80v, f103r, f114r
+- **Folio-Referenz:** f2v P.6 (H/C/F/U 4/4, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f10r P.2 (H/C/F 3/3), f28v, f34r, f36r, f66r, f80r, f80v, f103r, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2633,7 +2598,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P1.2, P1.4, P4.23, Erstbeleg), f6v P.16 (H/C/D/F/U 5/5), f8v (P.4, P.7), f15r, f17r, f19r, f24r, f38r, f42v, f48r, f56v, f76r, f116r
+- **Folio-Referenz:** f1r (P1.2, P1.4, P4.23, Erstbeleg), f6v P.16 (H/C/D/F/U 5/5), f8v (P.4, P.7), f15r, f17r, f19r, f24r, f38r, f42v, f48r, f56v, f113r, f113v, f116r
 - **Zugehörige Regeln:** R15, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2678,10 +2643,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon / Vokalvariante: cthy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f1v P.7 (H/C/D/F 4/4), f2r (P.3, P.10), f4r, f4v, f5r, f8r, f8v, f9r, f17r, f20r, f26r, f27r, f33v, f35r, f41r, f42v, f43v, f45r, f47r, f48v, f54v, f67r1, f70v2, f83v, f87r, f87v, f89r2, f89v1, f89v2, f90v1, f93v, f96r, f96v, f100r, f101r1, f101v2, f102r2, f102v2, f104v, f106v, f108r, f113v
+- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f1v P.7 (H/C/D/F 4/4), f2r (P.3, P.10), f4r, f4v, f5r, f8r, f8v, f9r, f11v, f17r, f20r, f26r, f27r, f33v, f35r, f41r, f42v, f43v, f45r, f46v, f47r, f48v, f54v, f67r1, f70v2, f75v, f83v, f87r, f87v, f89r2, f89v1, f89v2, f90v1, f93v, f96r, f96v, f100r, f101r1, f101v2, f102r2, f102v2, f104v, f106v, f108r, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
+- **Korpus:** AB
 
 ### Lexikoneintrag: cthod
 
@@ -2738,7 +2703,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.6, P.8), f3r (P.1, P.5), f4r, f4v, f6v, f7r, f7v, f8v, f17v, f18r, f19v, f22r, f23v, f24r, f28r, f28v, f30v, f32r, f32v, f35r, f36r, f36v, f37r, f37v, f42r, f44v, f49v, f53v, f54v, f56r, f70r2, f82r, f88r, f89v1, f93r, f93v, f101v2, f102r2, f113v
+- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.6, P.8), f3r (P.1, P.5), f4r, f4v, f6v, f7r, f7v, f8v, f17v, f18r, f19v, f22r, f23v, f24r, f28r, f28v, f29v, f30v, f32r, f32v, f35r, f36r, f36v, f37r, f37v, f42r, f44v, f49v, f53v, f54v, f56r, f70r2, f82r, f88r, f89v1, f93r, f93v, f101v2, f102r2, f113v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2799,7 +2764,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.14, P3.17, P4.26, Erstbeleg), f1v (P.3, P.6), f2r (P.2, P.6), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f14v, f15r, f15v, f16r, f17r, f17v, f18r, f20v, f21r, f21v, f22r, f22v, f24r, f28r, f29r, f29v, f32r, f33v, f35r, f35v, f36r, f42v, f44v, f45r, f45v, f46r, f46v, f47v, f49v, f51v, f52v, f56r, f68v2, f69r, f70r2, f84v, f86v5, f87v, f89v2, f93r, f96r, f96v, f101v2, f102v1, f116r
+- **Folio-Referenz:** f1r (P3.14, P3.17, P4.26, Erstbeleg), f1v (P.3, P.6), f2r (P.2, P.6), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f20v, f21r, f21v, f22r, f22v, f24r, f28r, f29r, f29v, f32r, f33v, f35r, f35v, f36r, f42r, f42v, f44v, f45r, f45v, f46r, f46v, f47v, f49v, f51v, f52v, f53v, f56r, f68v2, f69r, f70r2, f84v, f86v5, f87v, f93r, f96r, f96v, f100v, f101v2, f102v1, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2814,7 +2779,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P4.23, P4.24, Erstbeleg), f8r P3.19 (H/C/F 3/3), f9v P.4 (H/C/F 3/4), f15r, f15v, f29r, f40r, f42r, f43r, f45r, f50r, f55r, f56v, f71v, f77v, f80r, f80v, f81v, f82v, f86v5, f86v6, f90v1, f95r1, f95r2, f95v2, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111v, f113r, f113v, f114r, f114v, f115v
+- **Folio-Referenz:** f1r (P4.23, P4.24, Erstbeleg), f8r P3.19 (H/C/F 3/3), f8v P.6 (H/C/F/U 4/4), f9v, f14v, f15r, f15v, f23r, f29r, f35r, f40r, f42r, f43r, f45r, f50r, f51v, f55r, f56r, f56v, f71v, f77v, f80r, f80v, f81v, f82v, f86v5, f86v6, f90v1, f95r1, f95r2, f95v2, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111v, f112r, f113r, f113v, f114r, f114v, f115v
 - **Aliase:** keaiin, choaiin
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
@@ -2860,7 +2825,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.2 (H/C/F/U 4/4, Erstbeleg), f7r P.2 (H/C/F 3/3), f8v P.10 (H/C/F/U 4/4), f13v, f27r, f27v, f35r, f41r, f45r, f51r, f56r, f75v, f80v, f82v, f87r, f101v2, f105v, f108v, f113v
+- **Folio-Referenz:** f6v P.2 (H/C/F/U 4/4, Erstbeleg), f7r P.2 (H/C/F 3/3), f8v P.10 (H/C/F/U 4/4), f13v, f27r, f27v, f35r, f41r, f42v, f45r, f51r, f56r, f75v, f80v, f82v, f87r, f89v1, f101v2, f105v, f108v, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2935,7 +2900,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ckhy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.16, P4.25, Erstbeleg), f2v P.2 (H/F/U 3/5), f5r P.7 (H/F 2/3), f8r, f11r, f11v, f13r, f14r, f15r, f16r, f16v, f18v, f19v, f22r, f22v, f25r, f27v, f31r, f34r, f36v, f42v, f49r, f53v, f66v, f103r
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2v P.2 (H/C/D/F/U 5/5), f5r P.7 (H/C/F 3/3), f8r, f11r, f11v, f13r, f14r, f14v, f15r, f16r, f16v, f18v, f19v, f22r, f22v, f25r, f27v, f31r, f34r, f36v, f42v, f49r, f53v, f56v, f66v, f67v1, f103r, f107v, f113r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2965,7 +2930,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f24v P.10 (H/C/F/U 4/4), f27r, f32v, f36v, f56r, f68v2, f78r, f80r, f87v, f90r1, f93r, f102v2, f108r, f108v, f112r, f114v
+- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f24v P.10 (H/C/F/U 4/4), f27r, f32v, f36v, f49r, f56r, f66r, f68v2, f80r, f87v, f90r1, f93r, f102v2, f108r, f108v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3040,7 +3005,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f11v P.6 (H/C/F/U 4/4, Erstbeleg), f14v P.4 (H/C/F/U 4/4), f24v P.12 (H/C/F/U 4/4), f30r, f32v, f49r, f56v
+- **Folio-Referenz:** f11v P.6 (H/C/F/U 4/4, Erstbeleg), f14v P.4 (H/C/F/U 4/4), f24v P.12 (H/C/F/U 4/4), f30r, f32v, f35v, f49r, f56v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3070,10 +3035,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f7v (P.3, P.4), f11r P.2 (H/C/F 3/3), f27v, f39v
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f7v (P.3, P.4), f11r P.2 (H/C/F 3/3), f21r, f27v, f39v, f86v6, f103r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
-- **Korpus:** A (A-dominant)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ksor
 
@@ -3115,7 +3080,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8v P.8 (H/F/U 3/4, Erstbeleg), f11r P.7 (H/C/F 3/3), f23r P.2 (H/C/F 3/3), f42r, f45v, f52r, f68r2, f69r, f70r1, f89v1, f99r, f101r1
+- **Folio-Referenz:** f8v P.8 (H/C/F/U 4/4, Erstbeleg), f11r P.7 (H/C/F 3/3), f23r P.2 (H/C/F 3/3), f42r, f45v, f52r, f68r2, f69r, f70r1, f89v1, f99r, f101r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3145,7 +3110,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.11 (H/F/U 3/5, Erstbeleg), f34r P.14 (H/C/F 3/3), f40v P.16 (H/C/F 3/3), f66r, f75r, f76r, f78v, f80r, f82r, f83v, f84r, f86v6, f89v2, f93r, f96r, f103r, f103v, f107r, f107v, f108v, f111r, f111v, f112v, f113v, f115r, f115v, f116r
+- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f34r P.14 (H/C/F 3/3), f40v P.16 (H/C/F 3/3), f66r, f75r, f76r, f78v, f80r, f82r, f83v, f84r, f86v6, f93r, f96r, f103r, f103v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3163,20 +3128,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
-
-### Lexikoneintrag: lshol
-
-- **Wort (EVA-Transkription):** lshol
-- **Hebräische Entsprechung:** לְשׁוֹל
-- **Typ:** Ableitung
-- **Morphologie:** l- + shol
-- **Bedeutung:** zum Tod / zu Scheol
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 1
 
 ### Lexikoneintrag: lshy
 
@@ -3217,7 +3168,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f18v P.2 (H/C/U 3/4), f26r P.3 (H/C/F 3/3), f29v, f35v, f49v, f51r, f54v, f55v, f67r2, f72r1, f101r1, f102v1, f107r, f107v, f111r, f113r, f114v
+- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f13v P.4 (H/F 2/3), f18v P.2 (H/C/F/U 4/4), f26r, f29v, f35v, f44r, f49v, f51r, f54v, f55v, f67r2, f72r1, f101r1, f102v1, f107r, f107v, f111r, f113r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3247,7 +3198,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: ar
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f58r P.25 (H/F 2/2), f67v2 R.7 (H/V/U 3/4), f68v3, f69v, f70r2, f85v2, f86v5, f93r, f94r, f112r, f112v, f114r, fRos
+- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f58r P.25 (H/F 2/2), f67v2 (C.4b, R.7), f68v3, f69v, f70r2, f85v2, f86v5, f93r, f94r, f112r, f112v, f114r, fRos
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3292,10 +3243,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f80r P.1 (H/C/F/V 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** B
+- **Folio-Referenz:** f19r P.13 (H/C/F 3/3, Erstbeleg), f80r P.1 (H/C/F/V 4/4)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: octhos
 
@@ -3322,7 +3273,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** ≠ otchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f29r P.5 (C/F/U 3/4), f29v P.11 (H/C/F/U 4/4), f43v, f72v1, f86v5, f86v6, f104r, f106v, f112r, f114v
+- **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f29r P.5 (C/F/U 3/4), f29v P.11 (H/C/F/U 4/4), f43v, f69r, f72v1, f86v5, f86v6, f104r, f106v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3352,7 +3303,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f89v2, f95v1, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54r, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f89v2, f95v1, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -3412,7 +3363,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.3 (H/C/F/U 4/4, Erstbeleg), f13r P.3 (H/C/F 3/3), f16r P2.6 (H/C/F 3/3), f24r, f67v1, f72v1
+- **Folio-Referenz:** f9v P.3 (H/C/F/U 4/4, Erstbeleg), f13r P.3 (H/C/F 3/3), f16r P2.6 (H/C/F 3/3), f24r, f67v1, f72r3, f72v1, f102v2
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3442,7 +3393,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f13r P.6 (H/C/F 3/3), f15v P.8 (H/C/F/U 4/4), f23v, f38v, f67r1, f67r2, f75v, f79v, f81v, f101r1, f101v2, f102r2, f107r, f114r
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f13r P.6 (H/C/F 3/3), f15v P.8 (H/C/F/U 4/4), f22r, f23v, f38v, f67r1, f67r2, f68r1, f75v, f80r, f81v, f84v, f101r1, f101v2, f102r2, f107r, f114r
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3472,7 +3423,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.4 (C/D/F/U 4/6, Erstbeleg), f4r P.4 (H/D/F 3/4), f6r P.7 (H/F 2/3), f15r, f15v, f16v, f17r, f17v, f21r, f23r, f23v, f24v, f29v, f31r, f33r, f33v, f34r, f36r, f36v, f37r, f38r, f39v, f40r, f40v, f44v, f45r, f46v, f47r, f50v, f52v, f54v, f55r, f55v, f56r, f58r, f66r, f66v, f68r1, f69r, f70r2, f71v, f72r1, f72r2, f72r3, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82v, f83v, f84r, f84v, f85r1, f85v2, f86v5, f86v6, f88r, f88v, f89r1, f89v1, f89v2, f90r2, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, fRos
+- **Folio-Referenz:** f1r (P1.4, P4.25, Erstbeleg), f4r P.4 (H/D/F 3/4), f6r P.7 (H/F 2/3), f15r, f15v, f16v, f17r, f17v, f21r, f23r, f23v, f24v, f29v, f31r, f33r, f33v, f34r, f36r, f36v, f37r, f38r, f39v, f40r, f40v, f44v, f45r, f46v, f47r, f50v, f52v, f54v, f55r, f55v, f56r, f58r, f66r, f66v, f68r1, f69r, f70r2, f71v, f72r1, f72r2, f72r3, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82v, f83v, f84r, f84v, f85r1, f85v2, f86v5, f86v6, f88r, f88v, f89r1, f89v1, f89v2, f90r2, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, fRos
 - **Aliase:** okain
 - **Zugehörige Regeln:** R2, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
@@ -3503,7 +3454,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39v, f40r, f40v, f41v, f46r, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f89v1, f89v2, f90r2, f94r, f94v, f95r2, f95v2, f99v, f101r1, f102r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r, fRos
+- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39r, f39v, f40r, f40v, f41v, f46r, f46v, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f89v1, f89v2, f90r2, f94r, f94v, f95r2, f95v2, f99v, f101r1, f102r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r, fRos
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -3548,7 +3499,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Prognose
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f19v P.9 (H/C/U 3/4, Erstbeleg), f32v P.6 (H/C/F/U 4/4)
+- **Folio-Referenz:** f19v P.9 (H/C/F/U 4/4, Erstbeleg), f32v P.6 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
@@ -3563,7 +3514,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Stamm: kchey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f6v P.8 (H/C/D/F/U 5/5), f7r P.8 (H/C/F 3/3), f8r, f13r, f23v, f28r, f31v, f39v, f42v, f44r, f50v, f78v, f79r, f83v, f86v3, f93v, f99v, f105r, f107r, f107v, f108r, f112r, f112v, f113v, f115r
+- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f6v P.8 (H/C/D/F/U 5/5), f7r P.8 (H/C/F 3/3), f8r, f13r, f23v, f28r, f31v, f39v, f42v, f44r, f50v, f69v, f78v, f79r, f83v, f86v3, f93v, f99v, f105r, f107r, f107v, f108r, f112r, f112v, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3578,10 +3529,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f57v R3.1 (H/V/U 3/3, Erstbeleg), f90r1 P.4 (H/F/L 3/3)
+- **Folio-Referenz:** f19v P.11 (H/C/F/U 4/4, Erstbeleg), f57v R3.1 (H/V/U 3/3), f90r1 P.4 (H/F/L 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** B (B-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okchody
 
@@ -3623,7 +3574,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v2, f68v3, f70r1, f76r, f79v, f85r1, f85v2, f94v, f102v1, f111r, f113v, f115r, fRos
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f14r, f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v2, f68v3, f70r1, f76r, f79v, f85r1, f85v2, f94v, f102v1, f111r, f113v, f115r, fRos
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3698,7 +3649,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f31v P.3 (H/F 2/2), f34v P.7 (H/F/U 3/4), f38v, f41v, f42v, f46v, f48r, f57v, f58r, f58v, f65v, f67r2, f68r3, f68v2, f69r, f69v, f70v1, f70v2, f72v3, f73v, f75r, f76r, f78v, f79r, f79v, f82r, f84v, f87v, f89r2, f101r1, f102r2, f102v2, f103r, f103v, f108r, f108v, f111r, f112r, f112v, f116r
+- **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f31v P.3 (H/F 2/2), f34v P.7 (H/F/U 3/4), f38v, f41v, f42v, f46v, f48r, f57v, f58r, f58v, f65v, f67r2, f68r2, f68r3, f68v2, f69r, f69v, f70v1, f70v2, f72v3, f73v, f75r, f76r, f78v, f79r, f79v, f82r, f84v, f87v, f89r2, f101r1, f102r2, f102v2, f103r, f103v, f108r, f108v, f111r, f112r, f112v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -3713,10 +3664,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: okoldm
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v P.9 (H/C/F 3/3), f2r P.12 (H/C/F 3/3), f6v, f8v, f14r, f17v, f23r, f23v, f24r, f24v, f36r, f40r, f42r, f42v, f45v, f51r, f54r, f55r, f58v, f67r2, f68r2, f68r3, f68v3, f71v, f72v3, f77v, f78v, f79r, f82v, f83v, f84v, f86v4, f86v5, f88r, f88v, f89r2, f89v1, f89v2, f95r1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f105v, f106r, f107v, f108r, f113r, f113v, f114r
+- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.8, P.9), f2r P.12 (H/C/F 3/3), f3r, f6v, f8v, f14r, f17v, f23r, f23v, f24r, f24v, f36r, f40r, f42r, f42v, f45v, f51r, f54r, f55r, f58v, f67r2, f67v1, f68r2, f68r3, f68v3, f71v, f72v3, f77v, f78v, f79r, f82v, f83v, f84v, f86v4, f86v5, f88r, f88v, f89r2, f89v1, f89v2, f95r1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f105v, f106r, f107v, f108r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB
 
 ### Lexikoneintrag: okor
 
@@ -3728,7 +3679,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: okeor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f68v2, f76v, f85v2, f89v2, f93r, f99r, f99v, f100v, f101r1, f101v2, f102r2, f115v, fRos
+- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f76v, f85v2, f89r1, f89v2, f93r, f99r, f99v, f100v, f101r1, f101v2, f102r2, f115v, fRos
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3758,7 +3709,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f27v P.4 (H/C/F/U 4/4), f28r P.5 (H/C/F 3/3), f93v
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f7v P.6 (H/C/F/U 4/4), f27v P.4 (H/C/F/U 4/4), f28r, f93v
 - **Zugehörige Regeln:** R2, R40, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3803,10 +3754,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.18 (H/C/F 3/3, Erstbeleg), f22r P.10 (H/C/F 3/3), f23v P.1 (H/C/U 3/4), f30r
+- **Folio-Referenz:** f3r P.18 (H/C/F 3/3, Erstbeleg), f22r P.10 (H/C/F 3/3), f23v P.1 (H/C/F/U 4/4), f28r, f30r, f67r2, f84v, f107v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** A (A-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: opchor
 
@@ -3818,7 +3769,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f49r P.1 (H/C/F 3/4), f86v6 P.20 (H/F 2/2), f100v, f106r
+- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f15v P.1 (H/C/F/U 4/4), f49r P.1 (H/C/F/G 4/4), f86v6, f100v, f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3833,7 +3784,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f16r (P1.1, P2.5, P2.10), f20v P.1 (H/C/F/U 4/4), f22r, f39v, f93v, f102v2, f103r, f103v, f106r, f106v, f111v, f112v
+- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f16r (P1.1, P2.5, P2.10), f20v P.1 (H/C/F/U 4/4), f22r, f39v, f93v, f102v1, f102v2, f103r, f103v, f106r, f106v, f111v, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3908,7 +3859,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: otorchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f89v1, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f89v1, f89v2, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -4058,8 +4009,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f31r P.11 (H/C/F 3/3, Erstbeleg), f76r R.29 (H/C/F/V 4/4)
 - **Zugehörige Regeln:** R2, R41, R43, R61
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: olsheor
 
@@ -4074,7 +4025,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f31r P.13 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
-- **Korpus:** A
+- **Korpus:** B
 
 ### Lexikoneintrag: olshly
 
@@ -4104,7 +4055,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f31v P.7 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
-- **Korpus:** A
+- **Korpus:** B
 
 ### Lexikoneintrag: olytol
 
@@ -4175,9 +4126,9 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f52v P.7 (H/C/F 3/3), f77v P.24 (H/C/F/V 4/4), f80v, f82v, f100r, f101r1, f106r, f113v
+- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f52v P.7 (H/C/F 3/3), f77v P.24 (H/C/F/V 4/4), f80r, f80v, f82v, f100r, f101r1, f106r, f113v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4
+- **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pchodar
@@ -4205,7 +4156,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.1 (H/F/U 3/5, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f19r P.1 (H/C/F 3/3), f21r, f45r, f52v, f79r, f83r, f86v5, f103v, f105v, f113r
+- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f19r P.1 (H/C/F 3/3), f21r, f45r, f49r, f52v, f79r, f83r, f86v5, f103v, f105v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4265,7 +4216,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Eröffnungsterm / Vollform: shol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f8r P1.1 (H/C/F 3/3), f80v P.27 (H/C/F/V 4/4), f89r1
+- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f8r P1.1 (H/C/F 3/3), f80v P.27 (H/C/F/V 4/4), f84r, f89r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -4460,7 +4411,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.13 (H/C/F 3/4, Erstbeleg), f7r P.8 (H/F 2/3), f7v P.3 (H/C/F/U 4/4), f9r, f10r, f13r, f13v, f14r, f16v, f17r, f18r, f18v, f19v, f21v, f22r, f22v, f24r, f29r, f31r, f32r, f33r, f34v, f37r, f39v, f44r, f44v, f45r, f45v, f49r, f49v, f51r, f53r, f55v, f68r3, f77v, f78r, f79r, f83r, f84r, f86v5, f86v6, f89r1, f90v2, f103r, f104v, f106r, f106v, f107r, f112r, f113r, f115r, f115v, f116r
+- **Folio-Referenz:** f3v P.13 (H/C/F 3/4, Erstbeleg), f7r P.8 (H/F 2/3), f7v P.3 (H/C/F/U 4/4), f9r, f10r, f10v, f13r, f13v, f14r, f16v, f17r, f18r, f18v, f19v, f21v, f22r, f22v, f24r, f29r, f31r, f32r, f33r, f34v, f37r, f39v, f44r, f44v, f45r, f45v, f49r, f49v, f51r, f53r, f55v, f68r3, f77v, f78r, f79r, f83r, f84r, f86v5, f86v6, f89r1, f90v2, f103r, f104v, f106r, f106v, f107r, f112r, f113r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4475,7 +4426,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f57r P.8 (H/C 2/3, Erstbeleg), f111v P.2 (H/T/F 3/4)
+- **Folio-Referenz:** f57r P.8 (H/C 2/3, Erstbeleg), f111v P.2 (H/T/F/G 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -4490,7 +4441,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f23r P.9 (H/C 2/3), f113r P.35 (H/T/G 3/4)
+- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f23r P.9 (H/C/F 3/3), f113r P.35 (H/T/G 3/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -4520,7 +4471,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r (P.5, P.16, Erstbeleg), f10v (P.6, P.7), f13v P.2 (H/C/F 3/3), f16r, f17r, f18v, f22r, f22v, f23r, f23v, f28r, f40r, f40v, f41v, f43r, f45r, f46r, f50v, f51r, f51v, f53v, f66r, f66v, f68r3, f68v3, f69r, f76v, f77r, f78r, f79r, f79v, f80v, f81r, f82v, f83r, f83v, f84r, f86v6, f88r, f89r2, f89v1, f90r1, f93r, f94r, f95r2, f99r, f99v, f101v2, f102r1, f102r2, f104r, f104v, f106v, f107v, f114v, f115r
+- **Folio-Referenz:** f3r (P.5, P.16, Erstbeleg), f10v (P.6, P.7), f13v P.2 (H/C/F 3/3), f16r, f17r, f18v, f22r, f22v, f23r, f23v, f28r, f40r, f40v, f41v, f43r, f45r, f46r, f50v, f51r, f51v, f53v, f66r, f66v, f68r3, f68v3, f69r, f76v, f77r, f78r, f79r, f79v, f80v, f81r, f82v, f83r, f83v, f84r, f86v6, f88r, f89r2, f89v1, f90r1, f93r, f94r, f95r2, f99r, f99v, f101v2, f102r1, f102r2, f104r, f104v, f106v, f107v, f108r, f114v, f115r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -4535,7 +4486,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.14 (H/C/D/F 4/5, Erstbeleg), f15v P.3 (H/C/F/U 4/4), f23v P.8 (H/C/F/U 4/4), f37r, f38r, f54r, f58r, f77r, f78r, f80r, f81r, f84r, f84v, f88r, f90r2, f93r, f99v, f105r, f105v, f106r, f106v, f107r, f115r, f115v
+- **Folio-Referenz:** f6v P.14 (H/C/D/F 4/5, Erstbeleg), f15v P.3 (H/C/F/U 4/4), f23v P.8 (H/C/F/U 4/4), f37r, f38r, f54r, f58r, f77r, f78r, f80r, f81r, f84r, f84v, f85r1, f88r, f90r2, f93r, f99v, f105r, f105v, f106r, f106v, f107r, f115r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4625,7 +4576,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f18v P.5 (H/C/F/U 4/4, Erstbeleg), f38v P.7 (H/C 2/3), f55v P.8 (H/C/F 3/3), f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f89r2, f89v2, f101v2, f103r, f103v, f104v, f106v, f107r, f107v, f108v, f111v, f112r, f113v, f115r, f116r
+- **Folio-Referenz:** f18v P.5 (H/C/F/U 4/4, Erstbeleg), f38v P.7 (H/C/F 3/3), f55v P.8 (H/C/F 3/3), f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f89r2, f89v2, f101v2, f103r, f103v, f104v, f106v, f107r, f107v, f108v, f111v, f112r, f113v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -4684,7 +4635,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** astronomisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f77r, f78v, f79v, f85v2, f86v3, f107r, f112r, f112v, f115v, f116r, fRos
+- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f77r, f77v, f78v, f79v, f85v2, f86v3, f107r, f112r, f112v, f115v, f116r, fRos
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4729,7 +4680,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f37v P.19b (H/C/F 3/3, Erstbeleg), f41v P.1 (H/C/F/U 4/4), f50r P.7 (H/C/F/G/U 5/5), f51v, f58v, f66r, f66v, f70r2, f76r, f76v, f77r, f77v, f78r, f79r, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f85r1, f86v5, f86v6, f103r, f103v, f104r, f107r, f108r, f108v, f111v, f112r, f113r, f114v, f115r
+- **Folio-Referenz:** f37v P.19b (H/C/F 3/3, Erstbeleg), f41v P.1 (H/C/F/U 4/4), f50r P.7 (H/C/F/G/U 5/5), f51v, f58v, f66r, f66v, f70r2, f76r, f76v, f77r, f77v, f78r, f79r, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f85r1, f86v5, f86v6, f103r, f103v, f104r, f107r, f108r, f108v, f111v, f112r, f113r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
@@ -4744,9 +4695,9 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Verbpartikel / Schwesterform: qotcheo
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.2 (H/C/D/F 4/5, Erstbeleg), f5v P.3 (H/C/F/U 4/4), f9r P.8 (H/F 2/3), f29v, f49r, f49v, f114r, f115r
+- **Folio-Referenz:** f2v P.2 (H/C/D/F 4/5, Erstbeleg), f5r P.3 (H/C/F 3/3), f5v P.3 (H/C/F/U 4/4), f9r, f29v, f32v, f49r, f49v, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4
+- **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qotchol
@@ -4759,7 +4710,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.2 (C/D/U 3/5, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r P.5 (H/C/F 3/3), f13r, f18v, f20r, f21r, f32r, f45r, f49r, f53r, f93v
+- **Folio-Referenz:** f3v P.2 (C/D/U 3/5, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r P.5 (H/C/F 3/3), f13r, f18v, f20r, f21r, f23v, f32r, f45r, f49r, f53r, f93v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4834,7 +4785,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f8r P1.4 (H/C/F 3/3), f9v P.5 (H/C/F/U 4/4), f10r, f10v, f15r, f18v, f36v, f37r, f37v, f42r, f49r, f50r, f85r2, f105v, f106r, f113v, f115r
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f8r P1.4 (H/C/F 3/3), f9v P.5 (H/C/F/U 4/4), f10r, f10v, f15r, f18v, f36v, f37r, f37v, f42r, f49r, f50r, f85r2, f105v, f106r, f113r, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4849,7 +4800,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: qoky
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.2 (H/C/D/F/U 5/5, Erstbeleg), f3r P.18 (H/C/F 3/3), f4r P.11 (H/C/D/F 4/4), f4v, f10r, f10v, f11r, f11v, f14r, f14v, f16v, f20v, f28r, f28v, f29r, f38v, f39v, f44v, f46v, f47v, f52r, f53r, f58v, f66r, f73v, f75r, f76r, f77r, f77v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f86v3, f86v4, f86v5, f87r, f95r1, f103r, f103v, f104r, f104v, f106r, f112v, f113r, f114r, f115r, f115v, f116r
+- **Folio-Referenz:** f2v P.2 (H/C/D/F/U 5/5, Erstbeleg), f3r P.18 (H/C/F 3/3), f4r P.11 (H/C/D/F 4/4), f4v, f10r, f10v, f11r, f11v, f14r, f14v, f16v, f20v, f28r, f28v, f29r, f38v, f39v, f44v, f46v, f47v, f52r, f53r, f58v, f66r, f73v, f75r, f76r, f77r, f77v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f86v3, f86v4, f86v5, f87r, f95r1, f103r, f103v, f104r, f104v, f106r, f107v, f112v, f113r, f114r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -4924,7 +4875,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: sar
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f9r P.5 (H/C/F 3/3), f10r P.4 (H/C/F 3/3), f15v, f16v, f17v, f19v, f22v, f28v, f30r, f37r, f39v, f50r, f67r1, f67r2, f75v, f76r, f76v, f77v, f78v, f79v, f80r, f80v, f81r, f83r, f84v, f87r, f93r, f100v, f102r1, f102r2, f102v2, f104r, f112r, f113r, f114v, f115r
+- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f9r P.5 (H/C/F 3/3), f10r P.4 (H/C/F 3/3), f15v, f16v, f17v, f19v, f22v, f28v, f30r, f37r, f39v, f50r, f67r1, f67r2, f75v, f76r, f76v, f77v, f78v, f79v, f80r, f80v, f81r, f83r, f84v, f87r, f88v, f93r, f100v, f102r1, f102r2, f102v2, f104r, f112r, f113r, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4969,7 +4920,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: shear
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.2 (H/C/N 3/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f4v P.12 (H/C/F/U 4/4), f9r, f32v, f45r, f52r, f55r, f58r, f58v, f77v, f79r, f80r, f80v, f82v, f85v2, f86v4, f86v5, f95v2, f103r, f103v, f104r, f106v, f107r, f111r, f111v, f113r, f116r, fRos
+- **Folio-Referenz:** f1r P1.2 (H/C/N 3/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f4v P.12 (H/C/F/U 4/4), f9r, f32v, f45r, f52r, f55r, f58r, f58v, f77v, f79r, f80r, f80v, f82v, f85v2, f86v4, f86v5, f89r1, f95v2, f103r, f103v, f104r, f106v, f107r, f111r, f111v, f113r, f116r, fRos
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4999,7 +4950,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f6v P.12 (H/C/F/U 4/4), f8r, f9r, f10r, f11v, f13r, f14r, f15r, f18v, f19r, f20v, f21r, f22v, f23r, f24v, f25v, f26r, f27r, f27v, f29r, f29v, f30r, f32v, f34r, f35v, f37v, f39v, f40r, f42r, f43r, f44r, f45v, f46r, f47v, f49r, f52v, f56r, f56v, f66r, f68v2, f69r, f70r2, f75r, f76r, f79r, f79v, f80r, f80v, f81r, f83r, f84r, f86v5, f87r, f88r, f88v, f89v2, f90v2, f94v, f101r1, f106v, f107r, f108r, f111v, f116r
+- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f6v P.12 (H/C/F/U 4/4), f8r, f9r, f10r, f11v, f13r, f14r, f14v, f15r, f18v, f19r, f19v, f20v, f21r, f22v, f23r, f24v, f25v, f26r, f27r, f27v, f29r, f29v, f30r, f32r, f32v, f34r, f35v, f37r, f37v, f39v, f40r, f42r, f43r, f44r, f45v, f46r, f47v, f49r, f52v, f56r, f56v, f66r, f68v2, f69r, f70r2, f75r, f76r, f79r, f79v, f80r, f80v, f81r, f82r, f83r, f84r, f86v5, f87r, f88r, f88v, f89v2, f90v2, f94v, f101r1, f102v2, f106v, f107r, f108r, f111v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -5059,10 +5010,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.14 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** A
+- **Folio-Referenz:** f3v P.14 (H/C/F/U 4/4, Erstbeleg), f83v P2.26 (H/F/V 3/4)
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shear
 
@@ -5074,7 +5025,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: sheor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f8v P.12 (H/C/F 3/4), f29r P.3 (H/F/U 3/4), f46r, f58v, f72r3, f76r, f77r, f79r, f88r, f106r, f108v, f111r, f111v, f113v, f116r
+- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f8v P.12 (H/C/F 3/4), f29r P.3 (H/F/U 3/4), f46r, f58v, f72r3, f76r, f77r, f79r, f88r, f106r, f106v, f108v, f111r, f111v, f113v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5092,8 +5043,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f26r (P.5, P.8, Erstbeleg), f26v (P.1, P.6), f31r P.8 (H/C/F 3/3), f33r, f34r, f34v, f39r, f39v, f41r, f43r, f43v, f46r, f46v, f48v, f58r, f65v, f66r, f70r2, f72v1, f72v3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88v, f95v1, f95v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Aliase:** shdy
 - **Zugehörige Regeln:** R19, R41, R43
-- **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: sheor
 
@@ -5120,7 +5071,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.15, P4.22, P4.23, Erstbeleg), f3r (P.11, P.13), f4v P.5 (H/C/F 3/4), f7r, f7v, f8r, f8v, f11r, f13r, f14r, f15r, f16r, f21r, f21v, f27r, f29v, f30r, f32r, f37v, f38v, f39r, f42v, f44v, f45r, f46r, f47r, f48v, f51r, f52r, f53v, f57r, f58v, f66r, f66v, f67r1, f67v1, f68r1, f68v1, f68v2, f69r, f70r2, f70v2, f71r, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v5, f86v6, f87v, f89r2, f90v1, f90v2, f93r, f94v, f99v, f100r, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f115r, f116r
+- **Folio-Referenz:** f1r (P3.15, P4.22, P4.23, Erstbeleg), f3r (P.11, P.13), f4v P.5 (H/C/F 3/4), f7r, f7v, f8r, f8v, f11r, f13r, f14r, f15r, f16r, f20r, f21r, f21v, f27r, f29v, f30r, f32r, f37v, f38v, f39r, f42v, f44v, f45r, f46r, f47r, f48r, f48v, f51r, f52r, f53v, f56v, f57r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68r1, f68v1, f68v2, f69r, f70v2, f71r, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v5, f86v6, f87v, f89r2, f90v1, f90v2, f93r, f94v, f99v, f100r, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -5150,7 +5101,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f6r P.14 (H/C/F 3/3), f8r P1.5 (H/F 2/3), f10r, f29v, f33r, f35r, f40r, f42v, f48v, f51r, f58r, f58v, f76v, f80v, f81r, f86v3, f86v6, f89r1, f95v1, f95v2, f104r, f105v, f106r, f107r, f107v, f108r, f112r, f113r, f114r, f115v
+- **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f6r P.14 (H/C/F 3/3), f8r P1.5 (H/C/F 3/3), f10r, f17v, f29v, f33r, f35r, f40r, f42r, f42v, f48v, f51r, f58r, f58v, f76v, f80v, f81r, f86v3, f86v6, f89r1, f95v1, f95v2, f104r, f105v, f106r, f107r, f107v, f108r, f112r, f113r, f114r, f114v, f115v
 - **Zugehörige Regeln:** R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5210,7 +5161,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v (P.7, P.11, P.12, Erstbeleg), f6r P.10 (H/C/F 3/3), f13r P.6 (H/C/F 3/3), f16r, f18r, f22v, f35r, f35v, f36v, f52v, f57v, f93r, f94v, f95r1, f102v2, f112v
+- **Folio-Referenz:** f3v (P.7, P.11, P.12, Erstbeleg), f6r P.10 (H/C/F 3/3), f13r P.6 (H/C/F 3/3), f16r, f18r, f19r, f22v, f32r, f35r, f35v, f36v, f52v, f57v, f93r, f94v, f95r1, f102v2, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5314,7 +5265,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f21v P.6 (H/C/F/U 4/4), f28v P2.7 (H/C/F/U 4/4), f44v, f113v
+- **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f21v P.6 (H/C/F/U 4/4), f28v P2.7 (H/C/F/U 4/4), f44v, f106v, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5347,7 +5298,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f31r P.6 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
-- **Korpus:** A
+- **Korpus:** B
 
 ### Lexikoneintrag: tshol
 
@@ -5419,7 +5370,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** ambivalent
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17v P.9 (H/C/F 3/3, Erstbeleg), f24v P.7 (H/C/F/U 4/4), f80v P.12 (H/C/F/V 4/4), f95r2, f102r1, f104v, f106r, f108r, f112v, f113v, f114v
+- **Folio-Referenz:** f17v P.9 (H/C/F 3/3, Erstbeleg), f24v P.7 (H/C/F/U 4/4), f80v P.12 (H/C/F/V 4/4), f95r2, f100r, f102r1, f104v, f106r, f108r, f112v, f113v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5540,7 +5491,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.11 (H/C/F/N/U 5/5, Erstbeleg), f14v P.1 (H/C/F 3/4), f16r P2.8 (H/C/F 3/3), f33v, f75r
+- **Folio-Referenz:** f1r P3.11 (H/C/F/N/U 5/5, Erstbeleg), f14v P.1 (H/C/F/U 4/4), f16r P2.8 (H/C/F 3/3), f33v, f75r
 - **Zugehörige Regeln:** R3, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5630,7 +5581,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f16r P1.3 (H/C/F 3/3, Erstbeleg), f52r P.5 (H/C/F/G 4/4), f55r P.2 (H/C 2/3), f55v, f58v, f105r, f112r
+- **Folio-Referenz:** f16r P1.3 (H/C/F 3/3, Erstbeleg), f52r P.5 (H/C/F/G 4/4), f55r P.2 (H/C/F 3/3), f55v, f58v, f105r, f112r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5660,7 +5611,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ykair
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f33v P.5 (H/C/F/U 4/4), f34v P.2 (H/C/F 3/4), f39r, f39v, f43v, f46r, f46v, f50v, f54v, f55r, f55v, f58r, f58v, f67r2, f69r, f69v, f76r, f84r, f86v5, f88r, f95r1, f104r, f106r, f108v, f114r
+- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f33v P.5 (H/C/F/U 4/4), f34v P.2 (H/C/F 3/4), f39r, f39v, f43v, f45v, f46r, f46v, f50v, f54v, f55r, f55v, f58r, f58v, f67r2, f69r, f69v, f76r, f84r, f86v5, f88r, f95r1, f104r, f106r, f108v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5780,10 +5731,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26r P.3 (H/F 2/3, Erstbeleg), f31r P.7 (H/C/F 3/3), f39v P.11 (H/C/F/U 4/4), f43v, f48r, f75v, f78r, f79v, f81r, f81v, f82v, f84r, f84v, f85r1, f89r1, f94v, f103r, f104v, f108r, f112v, f114r, f115v
+- **Folio-Referenz:** f26r P.3 (H/F 2/3, Erstbeleg), f31r P.7 (H/C/F 3/3), f39v P.11 (H/C/F/U 4/4), f41r, f43v, f48r, f75v, f78r, f79v, f81r, f81v, f82v, f84r, f84v, f85r1, f89r1, f94v, f103r, f104v, f108r, f112v, f114r, f115v
 - **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: ykeor
 
@@ -5841,7 +5792,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f18r P.1 (H/C 2/3, Erstbeleg)
+- **Folio-Referenz:** f18r P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
@@ -5961,7 +5912,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f22v P.10 (H/C/U 3/4), f34v P.3 (H/C/F/U 4/4), f51v, f54v, f58r, f58v, f65v, f69r, f72v1, f76r, f77v, f86v5, f86v6
+- **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f22v P.10 (H/C/F/U 4/4), f34v P.3 (H/C/F/U 4/4), f51v, f54v, f58r, f58v, f65v, f69r, f72r1, f72v1, f76r, f77v, f86v5, f86v6
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5991,7 +5942,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg), f34r P.2 (H/C/F 3/3), f36v P.2 (H/C/F 3/3), f58r, f70r1, f70r2, f81r, f85r1, f85v2, f86v3, f86v5, f86v6, f94v, f106v, f107r, f107v, f114v, f115r, f115v, fRos
+- **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg), f34r P.2 (H/C/F 3/3), f36v P.2 (H/C/F 3/3), f48v, f58r, f70r1, f70r2, f81r, f85r1, f85v2, f86v3, f86v5, f86v6, f94v, f106v, f107r, f107v, f114v, f115r, f115v, fRos
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6039,20 +5990,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: ytchm
-
-- **Wort (EVA-Transkription):** ytchm
-- **Hebräische Entsprechung:** יְתְּחֵם
-- **Typ:** Ableitung
-- **Morphologie:** y- + t- + cham
-- **Bedeutung:** er/sie wird Wärme bringen
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R41
-- **Konfidenz-Bewertung:** 1
 
 ### Lexikoneintrag: ytchody
 
@@ -6169,25 +6106,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f15r P.13 (H/C/F/U 4/4), f18r P.6 (H/C/F 3/3), f18v, f19v, f36v, f43r, f52v, f56v, f90v1, f96r, f102r1
+- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f15r P.13 (H/C/F/U 4/4), f18r P.6 (H/C/F 3/3), f18v, f19v, f36v, f43r, f52v, f56v, f58r, f90v1, f96r, f102r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: ytom
-
-- **Wort (EVA-Transkription):** ytom
-- **Hebräische Entsprechung:** יְתָּם
-- **Typ:** Ableitung
-- **Morphologie:** y- + tom
-- **Bedeutung:** er wird vollständig / komplett
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Aliase:** ytam
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 1
 
 ### Lexikoneintrag: ytor
 
@@ -6230,7 +6152,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.13 (H/C/F/U 4/4, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r (P.3, P.7), f14v, f22r, f35v, f43r, f44r, f46r, f52r, f57v, f68v3, f69r, f72v3, f79v, f86v6, f89r1, f90v1, f94r, f95v1, f108r
+- **Folio-Referenz:** f3v P.13 (H/C/F/U 4/4, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r (P.3, P.7), f14v, f22r, f35v, f36v, f43r, f44r, f46r, f52r, f57v, f68v3, f69r, f72v3, f79v, f86v6, f89r1, f90v1, f94r, f95v1, f108r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6350,7 +6272,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg), f52v P.13 (H/C/F 3/3), f87r P.13 (H/F 2/2), f105v
+- **Folio-Referenz:** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg), f52v P.13 (H/C/F 3/3), f87r P.13 (H/F 2/2), f99v, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -6485,7 +6407,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f34r P.14 (H/C/F 3/3), f41r P.3 (H/C/F/G 4/4), f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, f85v2, f89r1, f106v, fRos
+- **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f16r P2.10 (H/C/F 3/3), f34r P.14 (H/C/F 3/3), f41r, f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, f85v2, f89r1, f106v, fRos
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6500,7 +6422,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f10r P.4 (H/C/F 3/3, Erstbeleg), f24v P.14 (H/F/U 3/4), f32r P.15 (H/C/F 3/3), f69v, f102v1
+- **Folio-Referenz:** f10r P.4 (H/C/F 3/3, Erstbeleg), f17v P.10 (H/F 2/3), f24v P.14 (H/F/U 3/4), f32r, f69v, f102v1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -6605,24 +6527,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f72r3, f72v2, f76r, f80r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f99r, f101v2, f103r, f103v, f104r, f105v, f106v, f107v, f111r, f112v, f113v, fRos
+- **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f43v, f72r3, f72v2, f76r, f80r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f99r, f101v2, f103r, f103v, f104r, f105v, f106v, f107v, f111r, f112v, f113v, fRos
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: oraiino
-
-- **Wort (EVA-Transkription):** oraiino
-- **Hebräische Entsprechung:** אוֹרעַיִןוֹ
-- **Typ:** Ableitung
-- **Morphologie:** or + aiin + -o
-- **Bedeutung:** Licht seines Auges
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1
 
 ### Lexikoneintrag: orair
 
@@ -6664,7 +6572,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f15v P.2 (H/C/F/U 4/4, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f84r P.23 (H/F/V 3/4), f99r
+- **Folio-Referenz:** f15v P.2 (H/C/F/U 4/4, Erstbeleg), f23v P.12 (H/C/F/U 4/4), f24v P.5 (H/C/F/U 4/4), f84r, f99r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -6679,7 +6587,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26v P.8 (H/C/F/U 4/4, Erstbeleg), f40r P.11 (H/C/F 3/3), f58v P1.10 (H/U 2/2), f72r3, f75v, f79r, f79v, f80r, f82r, f89v1, f101r1, f101v2, f112r, f116r
+- **Folio-Referenz:** f26v P.8 (H/C/F/U 4/4, Erstbeleg), f40r P.11 (H/C/F 3/3), f58v P1.10 (H/U 2/2), f72r3, f75v, f77v, f79r, f79v, f80r, f82r, f84r, f89v1, f101r1, f101v2, f112r, f116r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
@@ -6694,7 +6602,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f4v P.10 (H/C/F/U 4/4), f5v P.2 (H/C/F/U 4/4), f6r, f7r, f8v, f9r, f9v, f15r, f17v, f19v, f20r, f21r, f22v, f28r, f33r, f36v, f38r, f42r, f48r, f50r, f50v, f51v, f58r, f58v, f66v, f69r, f70v1, f70v2, f71v, f72r1, f72r2, f72r3, f76v, f78v, f79r, f79v, f80r, f80v, f82v, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f89v2, f95r2, f95v2, f101r1, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f112v, f113v, f114r, f114v
+- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f4v P.10 (H/C/F/U 4/4), f5v P.2 (H/C/F/U 4/4), f6r, f7r, f8v, f9r, f9v, f15r, f17v, f19v, f20r, f21r, f22r, f22v, f28r, f33r, f36v, f38r, f42r, f48r, f50r, f50v, f51v, f58r, f58v, f66v, f69r, f70v1, f70v2, f71v, f72r1, f72r2, f72r3, f76v, f78v, f79r, f79v, f80r, f80v, f82v, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f89v2, f94v, f95r2, f95v2, f101r1, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f112v, f113v, f114r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -6709,10 +6617,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f24v P.2 (H/C/F/U 4/4, Erstbeleg), f25r T.7 (H/C/F 3/3)
+- **Folio-Referenz:** f24v P.2 (H/C/F/U 4/4, Erstbeleg), f25r T.7 (H/C/F 3/3), f113v P.2 (H/F 2/3)
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** A (A-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otain
 
@@ -6724,24 +6632,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.4 (H/C/F 3/3, Erstbeleg), f16v P.10 (H/C/F 3/3), f34v P.7 (H/F/U 3/4), f40v, f43r, f58v, f72r1, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f80r, f81r, f81v, f82r, f82v, f86v3, f86v5, f95r2, f95v2, f104r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f113r, f113v, f114r
+- **Folio-Referenz:** f5r P.4 (H/C/F 3/3, Erstbeleg), f16v P.10 (H/C/F 3/3), f34v P.7 (H/F/U 3/4), f40v, f43r, f58v, f72r1, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f80r, f81r, f81v, f82r, f82v, f86v3, f86v5, f95r2, f95v2, f104r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
-
-### Lexikoneintrag: otaiphy
-
-- **Wort (EVA-Transkription):** otaiphy
-- **Hebräische Entsprechung:** אֹתאַיְפֶּהֵי
-- **Typ:** Ableitung
-- **Morphologie:** ot + a + y + p- + hey
-- **Bedeutung:** Zeichen-Blässe-Mund
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 1
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otal
 
@@ -6753,7 +6647,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.6 (H/F 2/3, Erstbeleg), f9v P.7 (H/C/F/U 4/4), f13v P.9 (H/C/F 3/3), f24r, f26r, f27r, f33r, f33v, f37r, f39r, f39v, f41r, f44r, f44v, f48r, f48v, f50r, f51r, f55r, f57v, f58r, f58v, f66v, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f73r, f75v, f76r, f78r, f79r, f80r, f80v, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f89v1, f89v2, f93v, f95r2, f95v1, f99v, f100r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115v, f116r
+- **Folio-Referenz:** f3r P.6 (H/F 2/3, Erstbeleg), f9v P.7 (H/C/F/U 4/4), f13v P.9 (H/C/F 3/3), f24r, f26r, f27r, f33r, f33v, f37r, f39r, f39v, f41r, f44r, f44v, f47v, f48r, f48v, f50r, f51r, f55r, f57v, f58r, f58v, f66v, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f73r, f75v, f76r, f78r, f79r, f80r, f80v, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f89v1, f89v2, f93v, f94r, f95r2, f95v1, f99v, f100r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -6784,7 +6678,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** registerabhängig
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f19v P.10 (H/C/F/U 4/4), f22v P.3 (H/C/F/U 4/4), f24r, f33r, f33v, f34v, f43r, f43v, f48v, f51r, f52v, f55v, f58v, f66r, f71v, f72r1, f72r2, f75r, f85r1, f86v3, f86v5, f88r, f95r2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108r, f108v, f111r, f112v, f113r, f114v
+- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f19v P.10 (H/C/F/U 4/4), f22v P.3 (H/C/F/U 4/4), f24r, f33r, f33v, f34v, f43r, f43v, f48v, f51r, f52v, f55v, f58v, f66r, f71v, f72r1, f72r2, f80v, f85r1, f86v3, f86v5, f88r, f95r2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108r, f108v, f111r, f112v, f113r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6874,7 +6768,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg), f3r P.7 (H/C/F 3/3), f4r P.3 (H/C/F 3/3), f5v, f7r, f9r, f13r, f13v, f17r, f23r, f23v, f24v, f28r, f32r, f32v, f42r, f44r, f44v, f47v, f52r, f56v, f68v3, f85r1, f88r, f89r2, f90r1
+- **Folio-Referenz:** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg), f3r P.7 (H/C/F 3/3), f4r P.3 (H/C/F 3/3), f5v, f7r, f9r, f13r, f13v, f15v, f17r, f19v, f23r, f23v, f24v, f28r, f32r, f32v, f37r, f42r, f44r, f44v, f47v, f52r, f56v, f68v3, f85r1, f88r, f89r2, f90r1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6934,10 +6828,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** vgl.: yteol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f3r P.16 (H/C/F 3/3), f17v P.15 (H/C/F 3/3), f31v, f34r, f38v, f39r, f41v, f43r, f43v, f47v, f48r, f68v1, f68v3, f69v, f70r2, f72r3, f76v, f81r, f84v, f88v, f90v1, f93r, f99v, f100r, f101r1, f102r1, f102v1, f103r, f104r, f105r, f106v, f111r, f112v, f113r, f113v
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f3r P.16 (H/C/F 3/3), f17v P.15 (H/C/F 3/3), f31v, f34r, f38v, f39r, f41v, f42v, f43r, f43v, f47v, f48r, f68v1, f68v3, f69v, f70r2, f72r3, f76v, f81r, f84v, f88v, f90v1, f93r, f99v, f100r, f101r1, f102r1, f102v1, f103r, f104r, f105r, f106v, f111r, f112v, f113r, f113v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: otly
 
@@ -7054,7 +6948,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f10r P.1 (H/C 2/3, Erstbeleg), f17v P.1 (H/C/F 3/3)
+- **Folio-Referenz:** f10r P.1 (H/C/F 3/3, Erstbeleg), f17v P.1 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
@@ -7069,10 +6963,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** FLOS-Block
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8v P.10 (H/C/F/U 4/4, Erstbeleg), f27r P.7 (H/F/U 3/4)
+- **Folio-Referenz:** f8v P.10 (H/C/F/U 4/4, Erstbeleg), f27r P.7 (H/F/U 3/4), f103r P.1 (H/F/U 3/4), f108r
 - **Zugehörige Regeln:** R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** A (A-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pocheody
 
@@ -7099,7 +6993,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r (P.6, P.10, P.12, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f9r P.9 (H/C/F 3/3), f15r, f16r, f16v, f21r, f22v, f26r, f31r, f31v, f33r, f34r, f37v, f39r, f39v, f40r, f40v, f42v, f43r, f47v, f51v, f52v, f55r, f56v, f57v, f58r, f58v, f66r, f72v1, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f90r2, f90v2, f94r, f99v, f103r, f103v, f104r, f105r, f105v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f114r, f115r, f115v
+- **Folio-Referenz:** f2r (P.6, P.10, P.12, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f9r P.9 (H/C/F 3/3), f15r, f16r, f16v, f21r, f22v, f26r, f31r, f31v, f33r, f34r, f37v, f39r, f39v, f40r, f40v, f42v, f43r, f47v, f51v, f52v, f55r, f56v, f57v, f58r, f58v, f66r, f72v1, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f90r2, f90v2, f94r, f99v, f103r, f103v, f104r, f105r, f105v, f106v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R8, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -7133,20 +7027,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: sheeolody
-
-- **Wort (EVA-Transkription):** sheeolody
-- **Hebräische Entsprechung:** שְׁאוֹלעֹדִּי
-- **Typ:** Ableitung
-- **Morphologie:** sheol + o- + -dy
-- **Bedeutung:** von jenem Scheol
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 1
 
 ### Lexikoneintrag: sheodaiin
 
@@ -7268,20 +7148,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
-### Lexikoneintrag: shoin
-
-- **Wort (EVA-Transkription):** shoin
-- **Hebräische Entsprechung:** שׁוֹיִן
-- **Typ:** Ableitung
-- **Morphologie:** sho + aiin
-- **Bedeutung:** Scheol des Auges
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1
-
 ### Lexikoneintrag: shokal
 
 - **Wort (EVA-Transkription):** shokal
@@ -7352,7 +7218,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f29v P.4 (H/F/U 3/4, Erstbeleg), f42r P2.13 (H/C/F 3/3), f68v2 P.1 (H/F/U 3/3)
+- **Folio-Referenz:** f29v P.4 (H/C/F/U 4/4, Erstbeleg), f42r P2.13 (H/C/F 3/3), f68v2 P.1 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -7382,7 +7248,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f14r P.10 (H/C/F 3/3, Erstbeleg), f15r P.12 (H/C/F/U 4/4), f22v P.4 (H/C/F/U 4/4), f29v, f58r, f72v1
+- **Folio-Referenz:** f14r P.10 (H/C/F 3/3, Erstbeleg), f15r P.12 (H/C/F/U 4/4), f22v P.4 (H/C/F/U 4/4), f29v, f30v, f58r, f72v1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -7432,20 +7298,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
-### Lexikoneintrag: sholshdy
-
-- **Wort (EVA-Transkription):** sholshdy
-- **Hebräische Entsprechung:** שׁוֹלשׁדִּי
-- **Typ:** Ableitung
-- **Morphologie:** shol + sh + -dy
-- **Bedeutung:** von dem Scheol
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
-- **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1
-
 ### Lexikoneintrag: aiior
 
 - **Wort (EVA-Transkription):** aiior
@@ -7456,9 +7308,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
+- **Folio-Referenz:** f23v P.12 (H/C/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 1
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
 
 ### Lexikoneintrag: chain
 
@@ -7470,7 +7323,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f25r P.3 (H/C/F 3/3, Erstbeleg), f25v P.6 (H/C/F 3/3), f27r P.2 (C/F/U 3/4), f28v, f29v, f30r, f42r, f45r, f49v, f53r, f80v, f103r, f106v, f107r, f107v, f114r
+- **Folio-Referenz:** f7r P.10 (H/C/F 3/3, Erstbeleg), f25r P.3 (H/C/F 3/3), f25v P.6 (H/C/F 3/3), f27r, f28v, f29v, f30r, f42r, f45r, f49v, f53r, f80v, f103r, f106v, f107r, f107v, f114r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -7485,7 +7338,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.4 (H/C/D/F 4/4, Erstbeleg), f8r P3.20 (H/C/F 3/3), f8v P.12 (H/C/F/U 4/4), f23r, f23v, f42r, f58r, f68v3, f70r2, f71v, f75r, f76r, f77v, f81v, f83v, f84v, f86v6, f103r, f107r, f108r, f108v, f111r, f111v, f113r, f116r
+- **Folio-Referenz:** f3r P.4 (H/C/D/F 4/4, Erstbeleg), f8r P3.20 (H/C/F 3/3), f8v P.12 (H/C/F/U 4/4), f23r, f23v, f42r, f58r, f68v3, f70r2, f71v, f75r, f76r, f77v, f81v, f83v, f84v, f86v6, f103r, f104r, f107r, f108r, f108v, f111r, f111v, f113r, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -7530,7 +7383,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Alternativlesung: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f3v P.14 (H/C/F/U 4/4), f5v, f7r, f7v, f8r, f8v, f9v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f43r, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v4, f87v, f88v, f89r1, f89v1, f89v2, f93r, f95v2, f101v2, f102r1, f103r, f107v, f108r, f108v, f111r, f111v, f112v, f114r
+- **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f2v P.1 (H/C/D/F/U 5/5), f3v, f5v, f7r, f7v, f8r, f8v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30r, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f43r, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v4, f87v, f88v, f89r1, f89v1, f89v2, f93r, f95v2, f101v2, f102r1, f103r, f107v, f108r, f108v, f111r, f111v, f112v, f114r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -7560,7 +7413,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.2 (H/C/N/U 4/5, Erstbeleg), f2r (P.5, P.7, P.11), f11v P.1 (H/C/U 3/4), f16v, f27r, f32r, f35v, f36r, f42v, f49v, f86v4, f89r1, f95r1
+- **Folio-Referenz:** f1r P1.2 (H/C/N/U 4/5, Erstbeleg), f2r (P.5, P.7, P.11), f11v P.1 (H/C/F/U 4/4), f16v, f27r, f32r, f35v, f36r, f42v, f49v, f86v4, f89r1, f95r1
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -7607,21 +7460,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg)
 - **Zugehörige Regeln:** R25
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** A
-
-### Lexikoneintrag: keeees
-
-- **Wort (EVA-Transkription):** keeees
-- **Hebräische Entsprechung:** ???
-- **Typ:** Ableitung
-- **Morphologie:** keeees
-- **Bedeutung:** Hapax ≈
-- **Linguistischer Kontext:** Hapax
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f21v P.3 (H/C/F/U 4/4, Erstbeleg)
-- **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
@@ -8071,7 +7909,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R14
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose; **Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:; ↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓; _Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_; **Farbcode (dreistufig ★★★★★):**; Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege); Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege); Ebene 3: Grün = prescribiert (Text vorhanden); _Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
-- **Empirische Evidenz:** f1v: Wurzelbereich (unterer Foliobereich) textfrei — schildförmig-knolliger Wurzelstock mit krallenartigen Fortsätzen, »Pfannkuchen mit Klauen« nach Stolfi.; f2r: Wurzel dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei (Ebene 1) — »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« nach Stolfi.; f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt.; f4r: Wurzel hell/unpigmentiert, textfrei (Ebene 1).; f7r: Wurzel orangebraun/terrakotta, textfrei (Ebene 1).; f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus.; f13r: RADIX orange-rot (Terracotta), textfrei — Rotmarker Ebene 1 bestätigt (Beleg bereits in Regeltext v8.4 verzeichnet: "Inula helenium orange-rote Hauptwurzel ohne Text"); {plant}-Marker P.7–P.9 gliedern Text horizontal in Diagnose- und Therapiesegmente (Ebene 1).; f13v: {plant}-Marker 11× annotieren Pflanzenzonen vertikal (Ebene 2): oberer Block P.1–P.5 = FLOS-Zone, unterer Block P.6–P.10 = CAULIS/FOLIA-Zone; kein Terracotta-Rot — Ebene-1-Rotmarker nicht auslösbar.; f15r: {plant}-Marker in P.1–P.13 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.14 trägt daky={plant} als terminalen Marker nach dem Kolophon-Zeichen (=); RADIX (dunkelrote, homogene Farbfläche) vollständig textfrei (Ebene 2, Folgebeleg zu f14r).; f15v: {plant}-Marker in P.1–P.11 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.12 als Schlusskolophon ohne {plant}-Marker (chor= als terminaler Kolophon-Marker); RADIX (orange-rotbraun, fächerförmige Faserwurzeln) textfrei (Ebene 1).; f16r: {plant}-Marker in P1.1 und P1.2 jeweils in der Blütenzone der Illustration positioniert (Ebene 2 — vertikale Zuweisung); Stolfi dokumentiert: "the first two lines of paragraph 1 are right-justified and interrupted by the plant's flower" — explizite Textquelle für Blütenzonenzuordnung; RADIX (beige-braune, klobig-gelappte Rübe) vollständig textfrei.; f17r: {plant}-Marker an P.4, P.5, P.7 (×3), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); 8 Marker gesamt.; f17v: 19 {plant}-Marker (P.1–P.9, P.11–P.16, P.18–P.19, P.21–P.22) gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.10, P.17, P.20, P.23 ohne {plant}-Marker.; f18r: {plant}-Marker in P.1–P.12 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); RADIX (goldbraun-faserig) vollständig textfrei; P.8 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe.; f18v: Einzelner {plant}-Marker in P.10 (Schlusskolophon-Anfangsposition); RADIX (rötlichbraun, knotig) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3).; f19r: {plant}-Marker in P.5, P.6, P.7, P.8, P.9 und P.11 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); gesamter Textblock auf Blüten- und Knospen-Höhe positioniert (kein Text auf Blatt- oder Wurzelniveau).; f19v: {plant}-Marker in P.1–P.12 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); Textblock auf Höhe der oberen Blattetage und der Blütenkelche positioniert.; f20r: Kein {plant}-Marker in der Transkription (H/C/F übereinstimmend) — TOTUS-Präparat (Ganzpflanzen-Annotation, Korollar zu R14).; f20v: {plant}-Marker in P.7 (×2), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); alle vier Paragraphen 4/4 Transkriptoren-Konsens.; f23r: {plant}-Marker in P.8, P.9 und P.10 gliedern den Text horizontal in Diagnose-Indikation (links) und Therapie-Prognose (rechts) — Ebene 1; RADIX (horizontal, beige-bräunlich, walzenförmiges Rhizom) vollständig textfrei; FOLIA (tief-gelappt, grün) vollständig textfrei (Korollar 3).; f23v: {plant}-Marker in P.2–P.11 (je einer pro Paragraph, 10 Marker gesamt) gliedern den Text konsistent horizontal in Diagnose-Indikation (links) und Therapie-Prognose (rechts) — Ebene 1; P.8 zeigt bilaterales dam-Muster (dam-{plant}chor.olol.dam; H/C/F/U 4/4); RADIX (dunkel terrakottafarben, fächerartig) vollständig textfrei (Ebene 1 — Rotmarker aktiv).; f25r: Dunkelrote, bohnenförmige Strukturen an den Stengelknoten ohne Textüberlagerung (Nicht-Wurzel-Rot-Muster, Ebene 2 nach R14-Farbsystem; Reeds Colors: green,dark-red). RADIX dunkelrotbraun, vollständig textfrei (Ebene 1).; f27r: Braun-ockerfarbene Faserwurzeln im unteren Foliobereich vollständig textfrei (Ebene 1).; f27v: Knolliger Wurzelstock am unteren Blattrand vollständig textfrei (Ebene 1).; f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant's flower" — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f7r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f031r (v8.7): pharmakologisches Dunkelrot-Rhizom Tanacetum parthenium ohne Text; f7v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Nicht-Wurzel-Rot-Muster; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
+- **Empirische Evidenz:** f1v: Wurzelbereich (unterer Foliobereich) textfrei — schildförmig-knolliger Wurzelstock mit krallenartigen Fortsätzen, »Pfannkuchen mit Klauen« nach Stolfi.; f2r: Wurzel dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei (Ebene 1) — »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« nach Stolfi.; f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt.; f4r: Wurzel hell/unpigmentiert, textfrei (Ebene 1).; f7r: Wurzel orangebraun/terrakotta, textfrei (Ebene 1).; f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus.; f13r: RADIX orange-rot (Terracotta), textfrei — Rotmarker Ebene 1 bestätigt (Beleg bereits in Regeltext v8.4 verzeichnet: "Inula helenium orange-rote Hauptwurzel ohne Text"); {plant}-Marker P.7–P.9 gliedern Text horizontal in Diagnose- und Therapiesegmente (Ebene 1).; f13v: {plant}-Marker 11× annotieren Pflanzenzonen vertikal (Ebene 2): oberer Block P.1–P.5 = FLOS-Zone, unterer Block P.6–P.10 = CAULIS/FOLIA-Zone; kein Terracotta-Rot — Ebene-1-Rotmarker nicht auslösbar.; f15r: {plant}-Marker in P.1–P.13 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.14 trägt daky={plant} als terminalen Marker nach dem Kolophon-Zeichen (=); RADIX (dunkelrote, homogene Farbfläche) vollständig textfrei (Ebene 2, Folgebeleg zu f14r).; f15v: {plant}-Marker in P.1–P.11 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.12 als Schlusskolophon ohne {plant}-Marker (chor= als terminaler Kolophon-Marker); RADIX (orange-rotbraun, fächerförmige Faserwurzeln) textfrei (Ebene 1).; f16r: {plant}-Marker in P1.1 und P1.2 jeweils in der Blütenzone der Illustration positioniert (Ebene 2 — vertikale Zuweisung); Stolfi dokumentiert: "the first two lines of paragraph 1 are right-justified and interrupted by the plant's flower" — explizite Textquelle für Blütenzonenzuordnung; RADIX (beige-braune, klobig-gelappte Rübe) vollständig textfrei.; f17r: {plant}-Marker an P.4, P.5, P.7 (×3), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); 8 Marker gesamt.; f17v: 19 {plant}-Marker (P.1–P.9, P.11–P.16, P.18–P.19, P.21–P.22) gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.10, P.17, P.20, P.23 ohne {plant}-Marker.; f18r: {plant}-Marker in P.1–P.12 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); RADIX (goldbraun-faserig) vollständig textfrei; P.8 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe.; f18v: Einzelner {plant}-Marker in P.10 (Schlusskolophon-Anfangsposition); RADIX (rötlichbraun, knotig) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3).; f19r: {plant}-Marker in P.5, P.6, P.7, P.8, P.9 und P.11 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); gesamter Textblock auf Blüten- und Knospen-Höhe positioniert (kein Text auf Blatt- oder Wurzelniveau).; f19v: {plant}-Marker in P.1–P.12 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); Textblock auf Höhe der oberen Blattetage und der Blütenkelche positioniert.; f20r: Kein {plant}-Marker in der Transkription (H/C/F übereinstimmend) — TOTUS-Präparat (Ganzpflanzen-Annotation, Korollar zu R14).; f20v: {plant}-Marker in P.7 (×2), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); alle vier Paragraphen 4/4 Transkriptoren-Konsens.; f23r: {plant}-Marker in P.8, P.9 und P.10 gliedern den Text horizontal in Diagnose-Indikation (links) und Therapie-Prognose (rechts) — Ebene 1; RADIX (horizontal, beige-bräunlich, walzenförmiges Rhizom) vollständig textfrei; FOLIA (tief-gelappt, grün) vollständig textfrei (Korollar 3).; f23v: {plant}-Marker in P.2–P.11 (je einer pro Paragraph, 10 Marker gesamt) gliedern den Text konsistent horizontal in Diagnose-Indikation (links) und Therapie-Prognose (rechts) — Ebene 1; P.8 zeigt bilaterales dam-Muster (dam-{plant}chor.olol.dam; H/C/F/U 4/4); RADIX (dunkel terrakottafarben, fächerartig) vollständig textfrei (Ebene 1 — Rotmarker aktiv).; f25r: Dunkelrote, bohnenförmige achselständige Knäuelstrukturen an den Stängelknoten ohne Textüberlagerung (Nicht-Wurzel-Rot-Muster, Ebene 2 nach R14-Farbsystem; Reeds Colors: green, dark-red). RADIX dunkelrotbraun, vollständig textfrei (Ebene 1).; f27r: Braun-ockerfarbene Faserwurzeln im unteren Foliobereich vollständig textfrei (Ebene 1).; f27v: Knolliger Wurzelstock am unteren Blattrand vollständig textfrei (Ebene 1).; f31r: Zehn {plant}-Marker (P.2, P.3, P.4, P.6, P.7, P.8, P.10, P.11, P.12, P.13) gliedern den Textblock horizontal in Diagnose-/Therapiesegmente (Ebene 1); RADIX rötlich-braun textfrei (Ebene 1 — Rotmarker aktiv). Botanical ID korrigiert: Arctium lappa, nicht Tanacetum parthenium wie in v8.7 dokumentiert.; f32r: P.1–P.4: mediale {plant}-Marker gliedern Text bilateral in Diagnose/Indikation (links) und Therapie/Prognose (rechts) — Ebene 1; P.7–P.18: terminale {plant}-Marker auf unterschiedlichen Stängelhöhen — Ebene 2 (vertikale Pflanzenteil-Annotation); RADIX (grün, horizontale Linien) vollständig textfrei; Ebene-1-Farbmarkierung nicht aktiv (kein Terracotta-Rot); FOLIA vollständig textfrei (Korollar 3 aktiv).; f32v: RADIX zweifarbig — oberer Wurzelansatz (Schulter) orange-terrakottafarben (Ebene 1 partiell aktiv), darunter olivgrün mit Faserzeichnung (Ebene 1 inaktiv); Wurzelzone insgesamt vollständig textfrei.; f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant's flower" — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f7r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f7v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Nicht-Wurzel-Rot-Muster; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -8089,7 +7927,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R16
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil; **Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil; Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
-- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.; f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1).; f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1).; f8r: Stiel unterbricht jede Textzeile (Typ 1).; f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens.; f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen).; f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.; f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung.; f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe).; f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3.; f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.; f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).; f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS).; f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4).; f22r: Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein.; f22v: Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration — Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels.; f23r: P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen.; f27r: Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen.; f27v: P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens.; f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
+- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.; f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1).; f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1).; f8r: Stiel unterbricht jede Textzeile (Typ 1).; f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens.; f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen).; f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.; f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung.; f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe).; f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3.; f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.; f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).; f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS).; f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4).; f22r: Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein.; f22v: Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration — Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels.; f23r: P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen.; f27r: Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen.; f27v: P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens.; f31r: Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster.; f32r: P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v.; f32v: P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4).; f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8116,7 +7954,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R19
 - **Name / Fokus:** **Intensivierungsrhetorik**
 - **Formale Syntax und Bedingung:** ×2 = Emphase; ×3 = absolutes Urteil; ×4 + קַיָאם = rechtskräftiges Urteil; _**Typ E (★★★ Kand.): ABAB-Verflechtung** — A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer Positivterme; Distinkt von Typ A (AA) und Typ B (AXA)_
-- **Empirische Evidenz:** f10r: dy·dy-Dopplung P.3 (Emphase).; f21v: P.4: chol.daiin.daiin.chty — daiin·daiin-Dopplung in unmittelbarer Folge (Positionen 5–6); 4/4 Transkriptoren-Konsens (H/C/F/U).; f10r: dy·dy-Dopplung P.3 (Emphase).; Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4; Zodiak-Register: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung; f30r P.11: cheor·chey·cheor·chey — ABAB-Verflechtung (Typ E, alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_
+- **Empirische Evidenz:** f10r: dy·dy-Dopplung P.3 (Emphase).; f21v: P.4: chol.daiin.daiin.chty — daiin·daiin-Dopplung in unmittelbarer Folge (Positionen 5–6); 4/4 Transkriptoren-Konsens (H/C/F/U).; f30r: P.11 zeigt cheor·chey·cheor·chey in direkter Folge (H/C/F 3/3) — ABAB-Verflechtung komplementärer Positivterme (cheor = Licht, chey = Leben); einziger bisher attestierter Beleg dieses Subtyps (Typ E) im Gesamtkorpus.; f10r: dy·dy-Dopplung P.3 (Emphase).; Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4; Zodiak-Register: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung; f30r P.11: cheor·chey·cheor·chey — ABAB-Verflechtung (Typ E, alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -8179,7 +8017,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R28
 - **Name / Fokus:** y+t+[Terminus] — intensivierte/aspektuell verstärkte Imperfektform
 - **Formale Syntax und Bedingung:** y- (3. Sg. Mask.) + t- (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte Form; Gilt stammübergreifend: Licht-, Heilungs- _und_ Scheol-Stämme (kein Stammgruppen-Constraint)
-- **Empirische Evidenz:** ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor; f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: ytsho = y+t+sho (Scheol-Stamm); alle Licht-/Heilungsstämme abgedeckt
+- **Empirische Evidenz:** f30v: ytor in P.5 (H/C/F 3/3) als Kompositum y+t+or; Anwendung auf kurzen or-Stamm ohne Vokalpräfix.; f32r: P.4 ytsho = y- + t- + sho (Scheol-Stamm); H/C/F 3/3 einig; Corpus-Erstbeleg; Position unmittelbar vor {plant}-Marker in Diagnoseposition (schor.dshor.ytsho.dain-{plant}).; ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor; f30v P.5: ytor = y+t+or (or-Stamm); alle Licht-/Heilungsstämme abgedeckt
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8260,7 +8098,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R38
 - **Name / Fokus:** {plant}-Marker am Paragraphenanfang — neue Strukturvariante in Quire C
 - **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am Paragraphenanfang; Quire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
-- **Empirische Evidenz:** f2r: {plant} steht nicht am Paragraphenanfang (konform mit Quire A); Ausnahme P.7, das mit chol.dan={plant} endet — Kolophon-Abschluss (=) geht dem terminalen {plant} unmittelbar voraus.; f8r: {plant} nicht am Paragraphenanfang (konform).; f11v: {plant}-Marker in P.1–P.5 stets mid-paragraph (nach Zeilenende-Marker `-`), nie am Paragraphenanfang — konform mit Quire-B-Muster (0 Anfangspositionen). P.6: terminales {plant} unmittelbar nach Kolophon-`=` (schold={plant}) — Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}). Bilaterales Layout: {plant}-Marker markiert Übergangspunkt linke → rechte Textspalte an der CAULIS-Linie.; f13r: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); alle drei {plant}-Marker erscheinen medial oder am Zeilenende (P.7, P.8, P.9).; f13v: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); P.10 zeigt Kolophon-terminalen {plant}-Marker: dal={plant} (Strukturparallele zu f2r P.7: chol.dan={plant}).; f16r: Kein {plant}-Marker am Absatzbeginn; P1.1 beginnt mit pocheody, P2.5 beginnt mit tchor — beide Absätze starten textual; konform mit Quire-B-Regel (keine Anfangsposition für {plant}).; f16v: Kein {plant}-Marker am Absatzbeginn; alle Marker in Zeilen-Endposition (nach `-`) oder nach Kolophon-Marker (P.6: dairin={plant}); konform mit Quire-B-Regel.; f18v: P.10: {plant}yka/yko.dshy/dysh.dair.ykol.dom= — {plant}-Marker in Paragraphen-Anfangsposition; 4/4 Transkriptoren-Konsens (H/F: yka; C/U: yko — Lesevariante im Folgetoken); Erstbeleg der Quire-C-Anfangspositionierung.; f19v: P.12 endet mit ytaiin={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}; f11v P.6: schold={plant}; f13v P.10: dal={plant}).; f22r: Kein {plant}-Marker am Paragraphenanfang auf f22r; alle Marker erscheinen in medialer Zeilenposition oder am Beginn von Fortsetzungszeilen — konform mit der prä-Quire-C-Positionierungsregel.; f22v: P.15 enthält post-Kolophon-{plant}: dory={plant} (4/4 H/C/F/U) — Kolophon-Abschluss (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}; f19v P.12: ytaiin={plant}). Alle übrigen {plant}-Marker medial oder terminal ohne Paragraphenanfangsposition.; f23r: Kein {plant}-Marker am Paragraphenanfang; alle {plant}-Marker erscheinen in medialer Zeilenposition oder am Beginn von Fortsetzungszeilen (nach `-`) — konform mit dem Quire-A/B-Muster.; f23v: P.12 endet mit eeeoly={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7, f11v P.6, f13v P.10, f22v P.15); kein {plant}-Marker am Paragraphenanfang in P.1–P.11 — konform mit dem Quire-A/B-Muster.; f24r: P.19 endet mit =-Kolophon unmittelbar vor {plant}-Marker: otacphy={plant} (2/3 C+F; H liest otaiphy={plant}); Schlussformel-Variante; übrige Paragraphen P.1–P.18 mit {plant} in Paragraphen-Endposition (Zeilenende-Marker -).; f24v: P.11 endet mit =-Kolophon unmittelbar vor {plant}-Marker: okodaiin={plant} (4/4 H/C/F/U); Schlussformel-Variante. P.16 (terminaler Schlusskolophon otchol.odaiim=) ohne nachfolgendes {plant} — Quire-C-Abschlussposition.; f25v: {plant}-Marker in P.6 in medialer Zeilenposition (nach cho- Trennzeichen) und in P.7 unmittelbar vor dem Kolophon-Terminal orchaiin= — beide nicht in Paragraphenanfangsposition; die Blattspitzen der Rosettenstaude treten in die untersten Textzeilen ein und veranlassen die Marker; P.7-Struktur (Text–{plant}–Kolophon) analog zu dokumentierten Quire-C-Varianten.; f26r: {plant}-Marker stehen in P.1–P.9 ausschließlich als Binnentrennzeichen innerhalb der Paragraphen, nicht am Beginn einer Zeile; Paragraph P.10 schließt mit otal={plant} (Kolophon-Abschlussformel mit nachgestelltem {plant}-Marker).; f28r: {plant}-Marker in P.1–P.8 durchgehend in medialer Zeilenposition (nach Zeilenende-Marker `-`); kein {plant}-Marker am Paragraphenanfang — konform mit Quire-D-Muster. P.9 enthält keinen {plant}-Marker (einspaltiger Kolophon-Abschluss mit =-Siegel).; f28v: {plant}-Marker in P2.7 und P2.8 durchgehend in medialer Zeilenposition (nach Zeilenende-Marker `-`); kein Paragraphenanfang mit {plant}-Marker — konform mit Quire-D-Muster. P2.9 zeigt post-Kolophon-{plant}-Marker: dar={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zu f2r P.7, f11v P.6, f13v P.10, f19v P.12, f22v P.15. Block P1 ohne {plant}-Marker (Ganztext-Block ohne Pflanzenteil-Referenz).; f29r: Alle sechs {plant}-Marker (P.3, P.5, P.6, P.7, P.8, P.9) stehen in Innen- oder terminaler Position innerhalb des jeweiligen Paragraphen; kein {plant}-Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster.; f29v: Alle 21 {plant}-Marker stehen in Innen- oder terminaler Position; kein Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster; der Pharmakopöe-Katalog in P.10–P.12 realisiert ausschließlich {plant}-terminale Segmente.; f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
+- **Empirische Evidenz:** f2r: {plant} steht nicht am Paragraphenanfang (konform mit Quire A); Ausnahme P.7, das mit chol.dan={plant} endet — Kolophon-Abschluss (=) geht dem terminalen {plant} unmittelbar voraus.; f8r: {plant} nicht am Paragraphenanfang (konform).; f11v: {plant}-Marker in P.1–P.5 stets mid-paragraph (nach Zeilenende-Marker `-`), nie am Paragraphenanfang — konform mit Quire-B-Muster (0 Anfangspositionen). P.6: terminales {plant} unmittelbar nach Kolophon-`=` (schold={plant}) — Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}). Bilaterales Layout: {plant}-Marker markiert Übergangspunkt linke → rechte Textspalte an der CAULIS-Linie.; f13r: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); alle drei {plant}-Marker erscheinen medial oder am Zeilenende (P.7, P.8, P.9).; f13v: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); P.10 zeigt Kolophon-terminalen {plant}-Marker: dal={plant} (Strukturparallele zu f2r P.7: chol.dan={plant}).; f16r: Kein {plant}-Marker am Absatzbeginn; P1.1 beginnt mit pocheody, P2.5 beginnt mit tchor — beide Absätze starten textual; konform mit Quire-B-Regel (keine Anfangsposition für {plant}).; f16v: Kein {plant}-Marker am Absatzbeginn; alle Marker in Zeilen-Endposition (nach `-`) oder nach Kolophon-Marker (P.6: dairin={plant}); konform mit Quire-B-Regel.; f18v: P.10: {plant}yka/yko.dshy/dysh.dair.ykol.dom= — {plant}-Marker in Paragraphen-Anfangsposition; 4/4 Transkriptoren-Konsens (H/F: yka; C/U: yko — Lesevariante im Folgetoken); Erstbeleg der Quire-C-Anfangspositionierung.; f19v: P.12 endet mit ytaiin={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}; f11v P.6: schold={plant}; f13v P.10: dal={plant}).; f22r: Kein {plant}-Marker am Paragraphenanfang auf f22r; alle Marker erscheinen in medialer Zeilenposition oder am Beginn von Fortsetzungszeilen — konform mit der prä-Quire-C-Positionierungsregel.; f22v: P.15 enthält post-Kolophon-{plant}: dory={plant} (4/4 H/C/F/U) — Kolophon-Abschluss (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}; f19v P.12: ytaiin={plant}). Alle übrigen {plant}-Marker medial oder terminal ohne Paragraphenanfangsposition.; f23r: Kein {plant}-Marker am Paragraphenanfang; alle {plant}-Marker erscheinen in medialer Zeilenposition oder am Beginn von Fortsetzungszeilen (nach `-`) — konform mit dem Quire-A/B-Muster.; f23v: P.12 endet mit eeeoly={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7, f11v P.6, f13v P.10, f22v P.15); kein {plant}-Marker am Paragraphenanfang in P.1–P.11 — konform mit dem Quire-A/B-Muster.; f24r: P.19 endet mit =-Kolophon unmittelbar vor {plant}-Marker: otacphy={plant} (2/3 C+F; H liest otaiphy={plant}); Schlussformel-Variante; übrige Paragraphen P.1–P.18 mit {plant} in Paragraphen-Endposition (Zeilenende-Marker -).; f24v: P.11 endet mit =-Kolophon unmittelbar vor {plant}-Marker: okodaiin={plant} (4/4 H/C/F/U); Schlussformel-Variante. P.16 (terminaler Schlusskolophon otchol.odaiim=) ohne nachfolgendes {plant} — Quire-C-Abschlussposition.; f25v: {plant}-Marker in P.6 in medialer Zeilenposition (nach cho- Trennzeichen) und in P.7 unmittelbar vor dem Kolophon-Terminal orchaiin= — beide nicht in Paragraphenanfangsposition; die Blattspitzen der Rosettenstaude treten in die untersten Textzeilen ein und veranlassen die Marker; P.7-Struktur (Text–{plant}–Kolophon) analog zu dokumentierten Quire-C-Varianten.; f26r: {plant}-Marker stehen in P.1–P.9 ausschließlich als Binnentrennzeichen innerhalb der Paragraphen, nicht am Beginn einer Zeile; Paragraph P.10 schließt mit otal={plant} (Kolophon-Abschlussformel mit nachgestelltem {plant}-Marker).; f28r: {plant}-Marker in P.1–P.8 durchgehend in medialer Zeilenposition (nach Zeilenende-Marker `-`); kein {plant}-Marker am Paragraphenanfang — konform mit Quire-D-Muster. P.9 enthält keinen {plant}-Marker (einspaltiger Kolophon-Abschluss mit =-Siegel).; f28v: {plant}-Marker in P2.7 und P2.8 durchgehend in medialer Zeilenposition (nach Zeilenende-Marker `-`); kein Paragraphenanfang mit {plant}-Marker — konform mit Quire-D-Muster. P2.9 zeigt post-Kolophon-{plant}-Marker: dar={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zu f2r P.7, f11v P.6, f13v P.10, f19v P.12, f22v P.15. Block P1 ohne {plant}-Marker (Ganztext-Block ohne Pflanzenteil-Referenz).; f29r: Alle sechs {plant}-Marker (P.3, P.5, P.6, P.7, P.8, P.9) stehen in Innen- oder terminaler Position innerhalb des jeweiligen Paragraphen; kein {plant}-Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster.; f29v: Alle 21 {plant}-Marker stehen in Innen- oder terminaler Position; kein Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster; der Pharmakopöe-Katalog in P.10–P.12 realisiert ausschließlich {plant}-terminale Segmente.; f30r: Alle zwölf {plant}-Marker stehen in medialer oder terminaler Position innerhalb der Paragraphen; kein {plant}-Marker am Paragraphenbeginn — konform mit dem Quire-D-Muster.; f31r: Kein {plant}-Marker am Paragraphenanfang in P.1–P.15; konform mit Quire-D-Muster. Drei Zwischenkolophone ohne nachfolgendes {plant}: P.5 (qokeor=, 3/3), P.9 (okeol=, 3/3), P.15 (okedam= H+C / okedar= F).; f32r: P.19 dol.dchol.da!n={plant} (H/C) bzw. dol.dchol!da-r={plant} (F): Kolophon-Abschlusszeichen (=) unmittelbar vor terminalem {plant}-Marker; Schlussformel-Variante konform mit Quire-D-Muster (vgl. f13v P.10: dal={plant}; f22v P.15: dory={plant}; f28v P2.9: dar={plant}); kein {plant}-Marker am Paragraphenanfang auf diesem Folio.; f32v: Kein {plant}-Marker am Paragraphenanfang (konform mit Quire-D-Muster); P.6 endet mit dchcthy={plant} — Kolophon-Abschluss (=) unmittelbar vor terminalem Pflanzenzeiger (Schlussformel-Variante, vgl. f2r P.7, f11v P.6, f13v P.10, f19v P.12, f22v P.15, f28v P2.9, f32r P.19).; f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8404,7 +8242,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R53
 - **Name / Fokus:** **Pflanzen-Titel-Duplikation** (T-Klassen-Titelposition am Folioende)
 - **Formale Syntax und Bedingung:** **Subtyp A:** R35-Duplikation: [Duplikation+Direktional=]; **Subtyp B:** Emphase-Direktional: [ee-Emphase+Direktional=]; **Subtyp C:** Deskriptiv/Identifikatorisch: [Zeichen-Kompositum+Direktional=]; Strikt T-Klassen-Titelposition (Unterschied zu R35: allgemeine Vollheilungs-Emphase)
-- **Empirische Evidenz:** f22v: daldalol= T.16 (4/4 H/C/F/U): dal·dal+ol — Subtyp A (doppelte Reduplikation des Schwäche-Terms mit nachfolgendem ol); Titellemma am Seitenrand.; f24r: T.20 sam.chorly= — T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt).; f25r: T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig). Vierter attestierter T-Klassen-Beleg im Corpus.; **Beleg 1** f22v T.16: daldalol= (dal·dal+ol) — Subtyp A; **Beleg 2** f23v P.12: eeeoly= ({plant}-Titel) — Subtyp B; **Beleg 3** f24r T.20: sam.chorly= — T-Klassen-Formel: sham + kor + li; **Beleg 4** f25r T.7: dair.otaiir.otosy= — Subtyp C; 4 Folios, 3 Subtypen
+- **Empirische Evidenz:** f22v: daldalol= T.16 (4/4 H/C/F/U): dal·dal+ol — Subtyp A (doppelte Reduplikation des Schwäche-Terms mit nachfolgendem ol); Titellemma am Seitenrand.; f24r: T.20 sam.chorly= — T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt).; f25r: T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig).; **Beleg 1** f22v T.16: daldalol= (dal·dal+ol) — Subtyp A; **Beleg 2** f23v P.12: eeeoly= ({plant}-Titel) — Subtyp B; **Beleg 3** f24r T.20: sam.chorly= — T-Klassen-Formel: sham + kor + li; **Beleg 4** f25r T.7: dair.otaiir.otosy= — Subtyp C; 4 Folios, 3 Subtypen
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8431,7 +8269,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R58
 - **Name / Fokus:** **3×daiin-Konzentration** in einer Zeile
 - **Formale Syntax und Bedingung:** 3× daiin-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-Konzentration; Unterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt Zeilendichte; Unterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit
-- **Empirische Evidenz:** f25v: P.2 enthält drei daiin-Token in einer einzigen Zeile: dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin (H/C/F 3/3).; f30v; f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin (H/C/F/U konsistent)
+- **Empirische Evidenz:** f25v: P.2 enthält drei daiin-Token in einer einzigen Zeile: dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin (H/C/F 3/3).; f32v: P.9 enthält drei daiin-Token in einer einzigen Zeile: otchol.daiin.daiin.ctho.daiin.qotaiin (H/C/F/U konsistent) — maximale Urteils-Konzentration.; f30v; f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin (H/C/F/U konsistent)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8449,7 +8287,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R60
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:**; **A** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit); **B** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe); **C** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS); **D** (Interweaved: jede Textzeile neben anderem Pflanzenteil); _Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_; **Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig); **Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal; **Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege); **Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** f1v: RADIX-Zone textfrei, Layout durch zentralen Hauptstamm vertikal geteilt; Korollar 1 (Rotmarker) nicht auslösbar (kein Dunkelrot vorhanden).; f2r: RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3).; f2v: Layouttyp C (vertikale Zonentrennung: FLOS oben P.1–P.4, CAULIS/RADIX unten P.5–P.8); FOLIUM textfrei (Korollar 3); Korollar 1 (Rotmarker) nicht auslösbar (kein Rot vorhanden).; f3r: RADIX-Zone textfrei; Korollar 1 aktiv (FOLIUM-Abgrenzung wegen Dichte ausstehend).; f3v: RADIX-Zone textfrei (rötlich-orange, segmentierte Kegelwurzel).; f4r: RADIX textfrei (kein Terracotta, Kor. 4 nicht einschlägig); FOLIUM textfrei (Kor. 3); FLOS-Zone mit Textsignal P.1–P.5 (Kor. 1). Layout-Typ B/C.; f4v: Nicht anwendbar (vor R60-Formalisierung analysiert).; f5r: Keine roten/orangen Strukturen → Farbsystem Ebene 1/2 inaktiv; FOLIA dunkelgrün übermalt → textfrei (Kor. 3).; f5v: RADIX (dunkel terracotta) textfrei (Ebene 1).; f6r: RADIX textfrei; R38 (Quire-C-Phänomen) hier nicht einschlägig — alle Marker mid/endposition.; f7r: RADIX orangebraun, textfrei (Ebene 1).; f7v: RADIX orange-tan, textfrei (Ebene 1); FOLIUM textfrei (Korollar 3).; f8r: RADIX goldbraun konturiert, textfrei (Ebene 1); kein Dunkelrot → Farbcode-Korollar nicht einschlägig.; f8v: RADIX orange/braun, textfrei — Kor. 3 (Beleg 15); Text in Segmenten zwischen Blattniveaus (Typ D).; f9r: RADIX beige-braun, textfrei; FOLIA textfrei (Korollar 3 konform); FLOS-Zone überlagert Textblock-Ende.; f11r: RADIX (drei orange-braune, stachelbewehrte Rübenwurzeln) vollständig textfrei; Layout Typ A (gesamter Text im Apex über der Pflanzenzone, kein Text auf Stängel-, Blatt- oder Blütenebene); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege); keine {plant}-Marker = TOTUS-Präparat-Indiz (R60 Negativmarker). Ebene 1 (orange-braun).; f11v: RADIX (faserig-strahlend, warm orangebraun, RGB ≈ 179/152/125) vollständig textfrei; Layout Typ B (Textblock in Seitenmitte flankierend, RADIX im textfreien unteren Seitenquart); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege). Ebene 1 (orangebraun).; f13r: RADIX orange-rot textfrei (Ebene 1); FOLIA textfrei (Korollar 3); Layout Typ C (vertikale Zonentrennung: obere Textzone FLOS / FOLIA-Marker-Zone / textfreie RADIX).; f13v: RADIX hellbraun/beige, textfrei (kein Terracotta-Rotmarker; Ebene 1 nicht auslösbar); FOLIA (Quirlsegmente) textfrei (Korollar 3); Layout Typ C mit Doppelblock-Struktur (FLOS-Zone oben / CAULIS-RADIX-Zone unten).; f14r: RADIX (orange-beige, ringförmig-segmentierte Tuberkeln) vollständig textfrei (Ebene 2); FOLIA textfrei (Korollar 3); Layout Typ C (FLOS-Zone P.1–P.7 / FOLIUM-Zone P.8–P.13).; f14v: RADIX (dunkelrot/terrakottafarben, breites Rhizom mit mehreren kurzen fingerartigen Ausläufern) vollständig textfrei (Ebene 1); CAULIS/FOLIA textfrei (Korollar 3); Layout Typ A (gesamter Textblock im Apex-Bereich; Pflanzenillustration nimmt untere drei Viertel der Seite ein).; f15r: RADIX (dunkelrot, homogene Farbfläche) vollständig textfrei (Ebene 2); Layout Typ B (bilateral: zwei Textspalten beidseitig des Hauptstamms auf Blütenhöhe); goldenes Sonnensymbol über dem Apex (Muster VI Kandidat); FOLIA und CAULIS-Zone ohne Textbedeckung (Korollar 3).; f15v: RADIX (orange-rotbraun, fächerförmig) vollständig textfrei (Ebene 1); FOLIA (vier breit-ovale Blätter im Quirl) vollständig textfrei (Korollar 3); einspaltiger Textblock links/oben, Pflanzenillustration rechts/unten.; f16r: RADIX (beige-braun, klobig, mehrlappig) vollständig textfrei; FOLIA (tiefgrüne Handblätter in Quirlgruppen) vollständig textfrei (Korollar 3); Layout Typ C: obere Zone P1.1–P1.2 = FLOS-Ebene (Blütenunterbrechung), untere Zone P2.5–P2.13 = FOLIUM/CAULIS-Ebene.; f16v: RADIX (beige-braun, kompakt-oval) vollständig textfrei; kein Text in der unteren Pflanzenhälfte; FOLIA nicht illustriert — Korollar 3 nicht einschlägig; Layout: Textblock linksbündig dem Pflanzenumriss folgend, untere Seitenhälfte textfrei.; f17r: RADIX (rötlichbraun, mit zwei diamantförmig-roten augenartigen Einschlüssen) vollständig textfrei (Ebene 1); Layout Typ D (Text interweaved mit Blattsegmenten entlang des Stängels).; f17v: RADIX (hell-ockerbraun, tuberös-knollig) vollständig textfrei; Layout Typ C (unilateral-links: Text P.1–P.23 in linker Seitenhälfte, Pflanzenillustration rechts, RADIX im textfreien rechten Unterseitenquart).; f18r: RADIX (goldbraun, faserig-strahlend) vollständig textfrei (Ebene 1); FOLIA (elliptisch-lanzettlich, grün) vollständig textfrei (Korollar 3); Layout Typ C (Text auf Blüten-/Kronenhöhe, untere Pflanzenzone textfrei).; f18v: RADIX (rötlichbraun, knotig-tuberös) vollständig textfrei (Ebene 1); zoomorphe Drachenfigur (rötlichbraun) in der textfreien unteren Seitenzone benachbart der RADIX; FOLIA (tief gelappt, blaugrün) vollständig textfrei (Korollar 3); Layout Typ A (Textblock P.1–P.10 rechtsseitig-oben auf Blütenhöhe; Stängel-, Blatt- und Wurzelzone textfrei).; f19r: RADIX (beige-braun, büschelig-faserförmig) vollständig textfrei; FOLIA vollständig textfrei (Korollar 3); Layout Typ A (gesamter Textblock ausschließlich auf Blüten-Höhe — kein Text auf Stängel-, Blatt- oder Wurzelniveau).; f19v: RADIX (dunkelrotbraun/Terracotta, stumpf-zylindrisch) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3); Textblock unilateral-links; untere Seitenhälfte textfrei.; f20r: Layout Typ A (gesamter Textblock im oberen Seitenbereich; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene); RADIX (rötlich-braun, kompakt-knollig) vollständig textfrei (Ebene 1).; f20v: Layout Typ A mit Interleaving im oberen Stängelbereich (P.7–P.10); RADIX (ockerbraun-beige, faserig) im unteren Seitenbereich vollständig textfrei; FOLIA-Zone (Grundblätter) ohne Textbelegung (Korollar 3).; f21r: Layout Typ A (gesamter Textblock im oberen Seitenbereich; Pflanzenillustration vollständig textfrei); RADIX (hell-bräunlich, schlanke Pfahlwurzel) ohne Textbelegung (kein Terracotta-Farbsignal; Ebene 1 nicht aktiv); keine {plant}-Marker im gesamten Textblock (P.1–P.12) — Ganzpflanzen-Präparat.; f21v: Layout Typ A (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Bereich); RADIX (rund-knollig, hellbraun) ohne Textbelegung; FOLIA (Fiederblätter, tief türkis-grün) vollständig textfrei (Korollar 3); {plant}-Marker in P.5, P.6, P.7 referenzieren Triebspitzen-Zone.; f22r: pol (FRUCTUS-Term, פֹּל) an Samenkapseln-Position P.1 (H/C 2/3) — stärkster ikonographischer Einzelbeweis für die pharmakologische Bedeutung der Kapsel-Zone; terracottafarbene Faserwurzel im unteren Seitendrittel vollständig ohne Textbedeckung (Ebene 1).; f22v: Horizontal-stacheliges Rhizom in homogenem Terracotta-Rotbraun vollständig textfrei (Ebene 1); neue Attestierung — f22v war bisher nicht in der R60-Evidenzliste geführt.; f23r: RADIX (horizontal, beige-bräunlich) vollständig textfrei; kein Terracotta-Rotmarker aktiv (Ebene-1-Farbsignal inaktiv); FOLIA vollständig textfrei (Korollar 3); Layout Typ C (Textblock P.1–P.7 im oberen Seitenbereich; P.8–P.10 {plant}-segmentiert auf Blüten-/Blatthöhe).; f23v: RADIX (dunkel terrakottafarben, weit ausgreifendes Faserwurzelsystem) vollständig textfrei — Ebene 1 (Rotmarker aktiv); FOLIA (oval-gezähnt, blaugrün/bräunlich-olive) vollständig textfrei (Korollar 3); Layout Typ C (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Zweidrittel; {plant}-Marker P.2–P.11 gliedern Übergangszonen vertikal).; f24r: RADIX (feinsträngig-faserig, ungefärbt/beige) vollständig textfrei; Ebene 1 nicht aktiv (keine Terracotta-Färbung); FOLIA (gegenständige Blattpaare) in der rechtsseitigen Pflanzenzone vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts).; f24v: RADIX (fingerförmig-gebüschelt, orange-terrakotta) vollständig textfrei (Ebene 1); FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts; Wurzelzone im textfreien unteren Seitenbereich).; f25r: RADIX dunkelrotbraun, vollständig textfrei (Ebene 1); dunkelrote Knotenstrukturen an den Stengelknoten textfrei (Ebene 2 — Nicht-Wurzel-Muster); FOLIA vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattdrittel (Layout Typ A).; f25v: Konisch-büschelartige Pfahlwurzel rötlich-ockerbraun mit Längsstreifen, vollständig textfrei (Ebene 1; Reeds: tan); zoomorphe Figur (Drachen-Motiv) rechts neben der RADIX-Basis vollständig textfrei (Korollar 2 — Toxizitätssignal); FOLIA-Oberflächen vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattquartal (Layout Typ A).; f26r: Rötlich-terrakottafarbene Wurzel vollständig textfrei (Ebene 1); Layout Typ C (gesamter Textblock im oberen Seitenbereich; Pflanzenzone im unteren Zweidrittel ohne Textbedeckung); keine {plant}-Marker auf Stängel- oder Blattebene.; f26v: Rötlich-terrakottafarbene Wurzel mit schlingenden Ausläufern vollständig textfrei (Ebene 1); keine {plant}-Marker in P.1–P.8 (Ganzpflanzen-Modus); einziger {plant}-Marker am Kolophonabschluss P.9 (dy={plant}).; f28r: RADIX (dunkelrot/terrakotta, tentakelförmig verzweigt) vollständig textfrei (Ebene 2: homogene Rotfarbfläche). FOLIA (grüne Grundblatt-Rosette) vollständig textfrei (Korollar 3). Layout Typ B (bilateral-Ähre: linkes Segment Diagnose-Register, rechtes Segment Therapie-Register).; f28v: RADIX (beige-tan, faserförmig) vollständig textfrei; kein Terracotta-Farbsignal (Ebene 1 nicht aktiv). FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3). Layout Typ C: P1-Block über der Pflanzenzone ohne Pflanzenteil-Segmentierung; P2-Block mit {plant}-Markern auf anatomische Pflanzenzonen bezogen.; f29r: RADIX hell-beige, vollständig textfrei; kein Terracottafarbton vorhanden (Korollar 1 nicht einschlägig). FOLIA großflächig grün-blaugrün, vollständig textfrei (Korollar 3 aktiv). Layout Typ C.; f29v: RADIX gelblich-braun, knotig, vollständig textfrei; kein Terracottafarbton (Korollar 1 nicht einschlägig). FOLIA tief gefiedert-dunkelgrün, in der unteren Seitenhälfte vollständig textfrei (Korollar 3 aktiv). Layout Typ A.; f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
+- **Empirische Evidenz:** f1v: RADIX-Zone textfrei, Layout durch zentralen Hauptstamm vertikal geteilt; Korollar 1 (Rotmarker) nicht auslösbar (kein Dunkelrot vorhanden).; f2r: RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3).; f2v: Layouttyp C (vertikale Zonentrennung: FLOS oben P.1–P.4, CAULIS/RADIX unten P.5–P.8); FOLIUM textfrei (Korollar 3); Korollar 1 (Rotmarker) nicht auslösbar (kein Rot vorhanden).; f3r: RADIX-Zone textfrei; Korollar 1 aktiv (FOLIUM-Abgrenzung wegen Dichte ausstehend).; f3v: RADIX-Zone textfrei (rötlich-orange, segmentierte Kegelwurzel).; f4r: RADIX textfrei (kein Terracotta, Kor. 4 nicht einschlägig); FOLIUM textfrei (Kor. 3); FLOS-Zone mit Textsignal P.1–P.5 (Kor. 1). Layout-Typ B/C.; f4v: Nicht anwendbar (vor R60-Formalisierung analysiert).; f5r: Keine roten/orangen Strukturen → Farbsystem Ebene 1/2 inaktiv; FOLIA dunkelgrün übermalt → textfrei (Kor. 3).; f5v: RADIX (dunkel terracotta) textfrei (Ebene 1).; f6r: RADIX textfrei; R38 (Quire-C-Phänomen) hier nicht einschlägig — alle Marker mid/endposition.; f7r: RADIX orangebraun, textfrei (Ebene 1).; f7v: RADIX orange-tan, textfrei (Ebene 1); FOLIUM textfrei (Korollar 3).; f8r: RADIX goldbraun konturiert, textfrei (Ebene 1); kein Dunkelrot → Farbcode-Korollar nicht einschlägig.; f8v: RADIX orange/braun, textfrei — Kor. 3 (Beleg 15); Text in Segmenten zwischen Blattniveaus (Typ D).; f9r: RADIX beige-braun, textfrei; FOLIA textfrei (Korollar 3 konform); FLOS-Zone überlagert Textblock-Ende.; f11r: RADIX (drei orange-braune, stachelbewehrte Rübenwurzeln) vollständig textfrei; Layout Typ A (gesamter Text im Apex über der Pflanzenzone, kein Text auf Stängel-, Blatt- oder Blütenebene); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege); keine {plant}-Marker = TOTUS-Präparat-Indiz (R60 Negativmarker). Ebene 1 (orange-braun).; f11v: RADIX (faserig-strahlend, warm orangebraun, RGB ≈ 179/152/125) vollständig textfrei; Layout Typ B (Textblock in Seitenmitte flankierend, RADIX im textfreien unteren Seitenquart); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege). Ebene 1 (orangebraun).; f13r: RADIX orange-rot textfrei (Ebene 1); FOLIA textfrei (Korollar 3); Layout Typ C (vertikale Zonentrennung: obere Textzone FLOS / FOLIA-Marker-Zone / textfreie RADIX).; f13v: RADIX hellbraun/beige, textfrei (kein Terracotta-Rotmarker; Ebene 1 nicht auslösbar); FOLIA (Quirlsegmente) textfrei (Korollar 3); Layout Typ C mit Doppelblock-Struktur (FLOS-Zone oben / CAULIS-RADIX-Zone unten).; f14r: RADIX (orange-beige, ringförmig-segmentierte Tuberkeln) vollständig textfrei (Ebene 2); FOLIA textfrei (Korollar 3); Layout Typ C (FLOS-Zone P.1–P.7 / FOLIUM-Zone P.8–P.13).; f14v: RADIX (dunkelrot/terrakottafarben, breites Rhizom mit mehreren kurzen fingerartigen Ausläufern) vollständig textfrei (Ebene 1); CAULIS/FOLIA textfrei (Korollar 3); Layout Typ A (gesamter Textblock im Apex-Bereich; Pflanzenillustration nimmt untere drei Viertel der Seite ein).; f15r: RADIX (dunkelrot, homogene Farbfläche) vollständig textfrei (Ebene 2); Layout Typ B (bilateral: zwei Textspalten beidseitig des Hauptstamms auf Blütenhöhe); goldenes Sonnensymbol über dem Apex (Muster VI Kandidat); FOLIA und CAULIS-Zone ohne Textbedeckung (Korollar 3).; f15v: RADIX (orange-rotbraun, fächerförmig) vollständig textfrei (Ebene 1); FOLIA (vier breit-ovale Blätter im Quirl) vollständig textfrei (Korollar 3); einspaltiger Textblock links/oben, Pflanzenillustration rechts/unten.; f16r: RADIX (beige-braun, klobig, mehrlappig) vollständig textfrei; FOLIA (tiefgrüne Handblätter in Quirlgruppen) vollständig textfrei (Korollar 3); Layout Typ C: obere Zone P1.1–P1.2 = FLOS-Ebene (Blütenunterbrechung), untere Zone P2.5–P2.13 = FOLIUM/CAULIS-Ebene.; f16v: RADIX (beige-braun, kompakt-oval) vollständig textfrei; kein Text in der unteren Pflanzenhälfte; FOLIA nicht illustriert — Korollar 3 nicht einschlägig; Layout: Textblock linksbündig dem Pflanzenumriss folgend, untere Seitenhälfte textfrei.; f17r: RADIX (rötlichbraun, mit zwei diamantförmig-roten augenartigen Einschlüssen) vollständig textfrei (Ebene 1); Layout Typ D (Text interweaved mit Blattsegmenten entlang des Stängels).; f17v: RADIX (hell-ockerbraun, tuberös-knollig) vollständig textfrei; Layout Typ C (unilateral-links: Text P.1–P.23 in linker Seitenhälfte, Pflanzenillustration rechts, RADIX im textfreien rechten Unterseitenquart).; f18r: RADIX (goldbraun, faserig-strahlend) vollständig textfrei (Ebene 1); FOLIA (elliptisch-lanzettlich, grün) vollständig textfrei (Korollar 3); Layout Typ C (Text auf Blüten-/Kronenhöhe, untere Pflanzenzone textfrei).; f18v: RADIX (rötlichbraun, knotig-tuberös) vollständig textfrei (Ebene 1); zoomorphe Drachenfigur (rötlichbraun) in der textfreien unteren Seitenzone benachbart der RADIX; FOLIA (tief gelappt, blaugrün) vollständig textfrei (Korollar 3); Layout Typ A (Textblock P.1–P.10 rechtsseitig-oben auf Blütenhöhe; Stängel-, Blatt- und Wurzelzone textfrei).; f19r: RADIX (beige-braun, büschelig-faserförmig) vollständig textfrei; FOLIA vollständig textfrei (Korollar 3); Layout Typ A (gesamter Textblock ausschließlich auf Blüten-Höhe — kein Text auf Stängel-, Blatt- oder Wurzelniveau).; f19v: RADIX (dunkelrotbraun/Terracotta, stumpf-zylindrisch) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3); Textblock unilateral-links; untere Seitenhälfte textfrei.; f20r: Layout Typ A (gesamter Textblock im oberen Seitenbereich; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene); RADIX (rötlich-braun, kompakt-knollig) vollständig textfrei (Ebene 1).; f20v: Layout Typ A mit Interleaving im oberen Stängelbereich (P.7–P.10); RADIX (ockerbraun-beige, faserig) im unteren Seitenbereich vollständig textfrei; FOLIA-Zone (Grundblätter) ohne Textbelegung (Korollar 3).; f21r: Layout Typ A (gesamter Textblock im oberen Seitenbereich; Pflanzenillustration vollständig textfrei); RADIX (hell-bräunlich, schlanke Pfahlwurzel) ohne Textbelegung (kein Terracotta-Farbsignal; Ebene 1 nicht aktiv); keine {plant}-Marker im gesamten Textblock (P.1–P.12) — Ganzpflanzen-Präparat.; f21v: Layout Typ A (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Bereich); RADIX (rund-knollig, hellbraun) ohne Textbelegung; FOLIA (Fiederblätter, tief türkis-grün) vollständig textfrei (Korollar 3); {plant}-Marker in P.5, P.6, P.7 referenzieren Triebspitzen-Zone.; f22r: pol (FRUCTUS-Term, פֹּל) an Samenkapseln-Position P.1 (H/C 2/3) — stärkster ikonographischer Einzelbeweis für die pharmakologische Bedeutung der Kapsel-Zone; terracottafarbene Faserwurzel im unteren Seitendrittel vollständig ohne Textbedeckung (Ebene 1).; f22v: Horizontal-stacheliges Rhizom in homogenem Terracotta-Rotbraun vollständig textfrei (Ebene 1); neue Attestierung — f22v war bisher nicht in der R60-Evidenzliste geführt.; f23r: RADIX (horizontal, beige-bräunlich) vollständig textfrei; kein Terracotta-Rotmarker aktiv (Ebene-1-Farbsignal inaktiv); FOLIA vollständig textfrei (Korollar 3); Layout Typ C (Textblock P.1–P.7 im oberen Seitenbereich; P.8–P.10 {plant}-segmentiert auf Blüten-/Blatthöhe).; f23v: RADIX (dunkel terrakottafarben, weit ausgreifendes Faserwurzelsystem) vollständig textfrei — Ebene 1 (Rotmarker aktiv); FOLIA (oval-gezähnt, blaugrün/bräunlich-olive) vollständig textfrei (Korollar 3); Layout Typ C (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Zweidrittel; {plant}-Marker P.2–P.11 gliedern Übergangszonen vertikal).; f24r: RADIX (feinsträngig-faserig, ungefärbt/beige) vollständig textfrei; Ebene 1 nicht aktiv (keine Terracotta-Färbung); FOLIA (gegenständige Blattpaare) in der rechtsseitigen Pflanzenzone vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts).; f24v: RADIX (fingerförmig-gebüschelt, orange-terrakotta) vollständig textfrei (Ebene 1); FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts; Wurzelzone im textfreien unteren Seitenbereich).; f25r: RADIX dunkelrotbraun, vollständig textfrei (Ebene 1); achselständige Knäuelstrukturen textfrei (Ebene 2 — Nicht-Wurzel-Muster); FOLIA vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattdrittel (Layout Typ A).; f25v: Konisch-büschelartige Pfahlwurzel rötlich-ockerbraun mit Längsstreifen, vollständig textfrei (Ebene 1; Reeds: tan); zoomorphe Figur (Drachen-Motiv) rechts neben der RADIX-Basis vollständig textfrei (Korollar 2 — Toxizitätssignal); FOLIA-Oberflächen vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattquartal (Layout Typ A).; f26r: Rötlich-terrakottafarbene Wurzel vollständig textfrei (Ebene 1); Layout Typ C (gesamter Textblock im oberen Seitenbereich; Pflanzenzone im unteren Zweidrittel ohne Textbedeckung); keine {plant}-Marker auf Stängel- oder Blattebene.; f26v: Rötlich-terrakottafarbene Wurzel mit schlingenden Ausläufern vollständig textfrei (Ebene 1); keine {plant}-Marker in P.1–P.8 (Ganzpflanzen-Modus); einziger {plant}-Marker am Kolophonabschluss P.9 (dy={plant}).; f28r: RADIX (dunkelrot/terrakotta, tentakelförmig verzweigt) vollständig textfrei (Ebene 2: homogene Rotfarbfläche). FOLIA (grüne Grundblatt-Rosette) vollständig textfrei (Korollar 3). Layout Typ B (bilateral-Ähre: linkes Segment Diagnose-Register, rechtes Segment Therapie-Register).; f28v: RADIX (beige-tan, faserförmig) vollständig textfrei; kein Terracotta-Farbsignal (Ebene 1 nicht aktiv). FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3). Layout Typ C: P1-Block über der Pflanzenzone ohne Pflanzenteil-Segmentierung; P2-Block mit {plant}-Markern auf anatomische Pflanzenzonen bezogen.; f29r: RADIX hell-beige, vollständig textfrei; kein Terracottafarbton vorhanden (Korollar 1 nicht einschlägig). FOLIA großflächig grün-blaugrün, vollständig textfrei (Korollar 3 aktiv). Layout Typ C.; f29v: RADIX gelblich-braun, knotig, vollständig textfrei; kein Terracottafarbton (Korollar 1 nicht einschlägig). FOLIA tief gefiedert-dunkelgrün, in der unteren Seitenhälfte vollständig textfrei (Korollar 3 aktiv). Layout Typ A.; f30r: RADIX (fadenförmiges Rhizom, beige-ungefärbt) vollständig textfrei; Ebene-1-Farbsignal inaktiv (kein Terracotta/Dunkelrot vorhanden); FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3); Layout Typ C: obere Textzone P.1–P.7 auf FRUCTUS-Ebene (Fruchtstand/Beeren), untere Textzone P.8–P.13 auf FOLIUM/CAULIS-Ebene; chor solitär P.12 zwischen zwei {plant}-Markern — diagnostischer Kernterm visuell eingerahmt.; f30v: RADIX orange-braun (tan nach Reeds), vollständig textfrei (Ebene 1); Blattflächen gleichfalls textfrei (Korollar 3); Textblock ausschließlich in der oberen Seitenhälfte (Layout Typ A).; f31r: RADIX (rötlich-braun, horizontal kriechend, mit fingerartigen Ausläufern) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3); Layout Typ A (Textblock im oberen Seitendrittel; Pflanzenillustration in den unteren zwei Dritteln ohne Textbedeckung).; f31v: RADIX dunkelrotbraun, massiv, vollständig textfrei (Ebene 1); großflächige, schuppenförmig angeordnete Blätter vollständig textfrei (Korollar 3); keine {plant}-Marker im gesamten Textblock P.1–P.11 — TOTUS-Präparat; Layout Typ A (Textblock ausschließlich im oberen Foliodrittel; Pflanzen- und Wurzelzone ohne Textbedeckung).; f32r: RADIX (grün, horizontale Linien) vollständig textfrei; Ebene-1-Farbmarkierung nicht aktiv (kein Terracotta/Dunkelrot); FOLIA (ovale Blätter, dunkelgrün) vollständig textfrei (Korollar 3 aktiv); Layout Typ D/C (bilateral im oberen Block, unilateral-links im unteren Block).; f32v: RADIX (orange-terrakotta Schulter / olivgrün Faserkörper) vollständig textfrei; FOLIA (sternförmig gezähnt) vollständig textfrei (Korollar 3); Layout Typ A mit rechtsseitigem Spaltenumbruch durch Blütenintrusion (Block 1 P.1–P.6, Block 2 P.7–P.11).; f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -8458,7 +8296,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R61
 - **Name / Fokus:** **ol+[Ankerwort] — Intensivierungsformel**
 - **Formale Syntax und Bedingung:** ol (עַל = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung"/Konfrontation mit dem genannten Zustand; Positionstendenz: häufig unmittelbar vor {plant}-Marker (Therapie-Direktional); Steigerungsform: qoldar = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung); Register: Spr. A + B; Quire D + E (cross-register, cross-quire)
-- **Empirische Evidenz:** olsheol (f31r P.11) = über Scheol; olteedam (f31v P.7) = über das Blut der Zeit; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 6 Belege, alle Ankerwörter ★★★★★-Klasse; Steigerungsform: qoldar (f34v P.4) = qo + ol + dar
+- **Empirische Evidenz:** f31v: olteedam P.7 (H/F 2/3): ol- unmittelbar vor teedam (dam-Komplex = Blut) — Intensivierungsformel »über das Blut der Zeit«; einziger ol-Beleg auf diesem Folio; C-Lesart olkeedam als Minderheitslesart (1/3).; olsheol (f31r P.11) = über Scheol; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 5 Belege (f31v migriert); Steigerungsform: qoldar (f34v P.4) = qo + ol + dar
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -8939,8 +8777,8 @@ Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik 
 
 | Kennzahl | Generiert | Corpus | Δ |
 | --- | --- | --- | --- |
-| ∅ Wortlänge | 6.50 | 5.49 | +1.01 |
-| H Graphem | 4.000 bit | 4.034 bit | -0.034 bit |
+| ∅ Wortlänge | 6.50 | 5.47 | +1.03 |
+| H Graphem | 4.000 bit | 4.027 bit | -0.027 bit |
 
 
 _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und dem echten Corpus. Kein Testkriterium — nur Generator-Diagnose._
@@ -9128,7 +8966,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Beispielwörter:** kaiim,dom,daiin,chckhan,ocho·daiin
 - **Syntaktische Funktion:** Abschlussformeln: rechtlich / diagnostisch / Titel
 
-## XI. Sprache A — Quires A–D (f1r–f11v, f13r–f25v, f27r–f32v)
+## XI. Sprache A — Quires A–D (f1r–f11v, f13r–f25v, f27r–f30v, f32r/v)
 
 ### Sprachvergleich — Kernvokabular
 
@@ -9497,8 +9335,8 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f25r
 
 - **Folio:** f25r
-- **Pflanze / Inhalt:** Brennnessel
-- **Signale und Befunde:** T.7 trägt dair.otaiir.otosy= als T-Klassen-Titelformel (R53 Subtyp C; H/C/F 3/3). daiin·daiin in P.5 (Pos. 4+5; H/C/F 3/3); daiin in P.1 zweifach (Pos. 3+6; H/C/F 3/3) und in P.3 (Pos. 7; H/C/F 3/3). cheesees in P.3 (H/C/F 3/3; Corpus-Hapax). soshy in P.1 (H/C/F 3/3). R60: Dunkelrote Knotenstrukturen an den Stengelknoten ohne Textüberlagerung (Nicht-Wurzel-Ebene 2; Reeds Colors green,dark-red); RADIX dunkelrotbraun vollständig textfrei (Ebene 1); FOLIA textfrei (Korollar 3). Bifolio bD1 (Quire D außen), Petersen Plant 46.
+- **Pflanze / Inhalt:** Glaskraut
+- **Signale und Befunde:** T.7 trägt dair.otaiir.otosy= als T-Klassen-Titelformel (R53 Subtyp C; H/C/F 3/3). daiin·daiin in P.5 (Pos. 4+5; H/C/F 3/3); daiin in P.1 zweifach (Pos. 3+6; H/C/F 3/3) und in P.3 (Pos. 7; H/C/F 3/3). cheesees in P.3 (H/C/F 3/3; Corpus-Erstbeleg). soshy in P.1 (H/C/F 3/3). Kein {plant}-Marker im gesamten Folio. Bifolio bD1 (f25+f32), Quire D außen.
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f25v
@@ -9567,16 +9405,44 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 ### Sprache-A-Folio: f30r
 
 - **Folio:** f30r
-- **Pflanze / Inhalt:** Salomonssiegel (Polygonatum multiflorum)
-- **Signale und Befunde:** 13 Paragraphen; R19 Typ E Corpus-Erstbeleg P.11: cheor·chey·cheor·chey (ABAB-Licht-Leben-Verflechtung, ★★★ Kand.); chor solitär zwischen 2 {plant} P.12 (diagnostischer Kern visuell eingerahmt); chain ★★★ validiert P.7 (R43 erfüllt: f29v+f30r); opchol ★★★ validiert P.8 (R43 erfüllt: f28r+f30r); Kolophon P.7: qor·chain·cthorchy= (Dreiterm positiv); Kolophon P.13: chodaiin·chtchey·chear·shy·keey=; chorain ★★★ Kand. P.3; cthorchy ★★★ Kand. P.7; dchorol + chseeor ★★★ Kand. P.6; soin ★★★ Kand. P.4; ~14× {plant}-Marker; Indikation: Blässe-Ophthalmologie, Pupillenheilung, Licht-Sandwich-Formel; Layout Typ C (P.1–P.7 Beeren FRUCTUS / P.8–P.13 Blatt+Rhizom FOLIUM/CAULIS — zwei Zonen, chor solitär P.12 = Rhizom-Kernterm)
+- **Pflanze / Inhalt:** Salomonssiegel
+- **Signale und Befunde:** 13 Paragraphen; 12 {plant}-Marker; P.11: cheor·chey·cheor·chey — ABAB-Verflechtung (H/C/F 3/3, R19 Typ E); Kolophon P.7: qor·chain·cthorchy= (Dreiterm positiv, H/C/F 3/3); Kolophon P.13: chodaiin·chtchey·chear·shy·keey= (H/C/F 3/3); chor solitär P.12 zwischen zwei {plant}-Markern (H/C/F 3/3); chain P.7 (H/C/F 3/3); chorain P.3 (H/C/F 3/3, Alias-Form zu choraiin); cthorchy P.7 (H/C/F 3/3); dchorol P.6 (H/C/F 3/3); soin P.4 (H/C/F präsenzbasiert; Positionalversatz durch qop!char-Tokenisierungsdivergenz); opchol P.8 (H/F 2/3; C liest opcholol — Wortgrenzenabweichung); chseeor P.6 (H/C 2/3, positionale Divergenz; F liest chseeordy als Kompositum); Bifolio bD3, Quire D; Indikation: Blässe-Ophthalmologie, Pupillenheilung, Licht-Leben-Formel
 - **Konfidenz-Bewertung:** 5
 
 ### Sprache-A-Folio: f30v
 
 - **Folio:** f30v
-- **Pflanze / Inhalt:** Brennnessel (Urtica dioica)
-- **Signale und Befunde:** 11 Paragraphen; stärkste Scheol-Dichte bD3 (~8× sho/shol); dain ★★★ validiert P.5 (R43 erfüllt: f1r+f30v); R28 Erweiterung ytor = y+t+or Kand. P.5 (erste Anwendung auf kurzen or-Stamm); Schlusskolophon P.11: shol·chokcheey·daiin·kchydy= (chokcheey ★★★★ Kand. Lebensvorschrift); shosaiin ★★★★ Kand. P.1 (Scheol des Augenarztes); cphoaiin ★★★ Kand. P.8 (wie der Atemweg des Auges, 3/3 Transkriptoren); sos ★★★ Kand. P.7+P.9 (2× auf diesem Folio); kcho·tcho·ctho morphologisches Triplett P.7; 9× {plant}-Marker; Bifolio bD3 vollständig; Quire-D-Innenbifolios bD3+bD4 abgeschlossen; orange-braune Wurzel ohne Text (R60 Ebene 1 — Folgebeleg zu f24v)
+- **Pflanze / Inhalt:** Brennnessel
+- **Signale und Befunde:** shosaiin in P.1 (H/C/F 3/3). dain in P.5 (H/C/F 3/3; R43 erfüllt). ytor in P.5 (H/C/F 3/3; R28: y+t+or-Analyse, Anwendung auf kurzen or-Stamm). sos in P.7 (H/C/F 3/3) und P.9 (H/C/F 3/3). kcho·tcho·ctho morphologisches Triplett in P.7 (H/F 2/3; C: Spaltung sho!kcho!tcho). cphoaiin in P.8 (H/C/F 3/3; Corpus-Erstbeleg). chokcheey in P.11 (H/C/F 3/3; Corpus-Erstbeleg); P.11 Schlusskolophon: s!ol·chokcheey·daiin·kchydy= (H/F) bzw. shol·chokcheey·daiin·kchydy= (C — shol-Lesung Minderheitslesart). 7 {plant}-Marker (P.4–P.8, P.10, P.11). Bifolio bD3 (f27+f30), Quire D innen.
 - **Konfidenz-Bewertung:** 4
+
+### Sprache-A-Folio: f31r
+
+- **Folio:** f31r
+- **Pflanze / Inhalt:** Klette (Wurzel-Diuretikum)
+- **Signale und Befunde:** aiicthy= T.16 (Hapax), ykeedar P.7 (Hapax, 3/3), tshokeody P.6 (2/3: H+C; F: tshoteody), sheol 2× P.7+P.15 (3/3), olsheol P.11, olsheor P.13, checkhey P.7, qokeor= P.5, okeol= P.9, okedam= P.15 (H+C; F: okedar=)
+- **Konfidenz-Bewertung:** 3
+
+### Sprache-A-Folio: f31v
+
+- **Folio:** f31v
+- **Pflanze / Inhalt:** Wurzelpflanze mit massivem Pfahlwurzelstock (mögliche Blut-/Hautindikation)
+- **Signale und Befunde:** podair P.1 (3/3 Erstbeleg); pcheeody, chedal, opal P.6 (je 3/3 Erstbeleg); chefchol P.6 (3/3, Corpus-Hapax); ykeos P.5 (2/3 Erstbeleg H/C); ytecheol + sheoeky P.9 (je 3/3 Erstbeleg); shedal P.3 (H/F 2/3, kein C-Layer); olteedam P.7 (H/F 2/3, R61); cheam= P.11 (Schlusskolophon C/F, H-Minderheit cheom=); doppeltes =-Kolophon P.5 (aiin=) + P.11
+- **Konfidenz-Bewertung:** 2
+
+### Sprache-A-Folio: f32r
+
+- **Folio:** f32r
+- **Pflanze / Inhalt:** Blaublütige Augenpflanze (Pupillendiagnose und Scheol-Prognose)
+- **Signale und Befunde:** schor P.4 (3/3, R43 erfüllt via f22r+f42v); ytsho P.4 (3/3, Corpus-Erstbeleg, R28); choddal P.4 (3/3, Folio-Hapax); dcheodain P.3 (3/3, Folio-Hapax); dshodar P.2 (3/3, Folio-Hapax); shykeody P.1 (3/3, Folio-Hapax); dchoty P.17 (3/3, Folio-Hapax); chokeol P.17 (3/3, Corpus-Erstbeleg); qotchy.qokchy.daiin= P.5 (Blässe-Kolophon); P.19 da!n={plant} (H/C) / da-r={plant} (F): R38-Schlussformel-Variante; Minderheitslesart P.1: fchoiin (H 1/3) vs. fchaiin (C/F 2/3); C-Problemlesung P.13: otd!o!r!ol; qotchol P.2 (H/C 2/3) vs. qotchof (F 1/3)
+- **Konfidenz-Bewertung:** 3
+
+### Sprache-A-Folio: f32v
+
+- **Folio:** f32v
+- **Pflanze / Inhalt:** Glockenblume
+- **Signale und Befunde:** kcheodaiin Erstbeleg P.1 (4/4 Konsens, Zweitbeleg ausschließlich f113r); shal Erstbeleg P.6 (3/4 H/C/F, 51 Korpusbelege auf zahlreichen Folios — breite R43-Basis); dchcthy Erstbeleg P.6 (Folio-exklusiv, 4/4 Konsens, d-Relativform zu chcthy); otshchor Erstbeleg P.7 (Folio-exklusiv, 4/4 Konsens); cphos Minderheitslesart C in P.7 (Mehrheit H/F/U: cphor); R58 bestätigt P.9 (otchol.daiin.daiin.ctho.daiin.qotaiin, H/C/F/U-Konsens); Paragraphenzählung springt P.7→P.9 (kein P.8 in der Transkription); C-Layer-Totalausfall in P.9 (Platzhalterzeile %%%); P.9a als eingeschobener Zusatzparagraph
+- **Konfidenz-Bewertung:** 1
 
 ## XII. Das Randstern-System
 
@@ -9737,7 +9603,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.5.2 · Juni 2026
-Lexikon: 357 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.6.0 · Juni 2026
+Lexikon: 359 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

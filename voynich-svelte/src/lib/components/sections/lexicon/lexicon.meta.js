@@ -6,7 +6,7 @@
  */
 
 import { TESTED } from '../methodology/backtest.data.js';
-import { deriveParagraphInfo, parseEvaLineTokens } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, parseEvaLineTokens, parseEvaLineTokensRetry } from '$lib/eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions)
@@ -56,9 +56,11 @@ for (const mod of Object.values(_folioModules)) {
 		const totalCount = Object.keys(variants).length;
 
 		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
+		// Use the retry helper so transcribers using ! as separator (F/U convention)
+		// are counted as agreeing with the majority tokenization.
 		const siglenWordSets = Object.entries(variants).map(([s, line]) => ({
 			s,
-			words: new Set(parseEvaLineTokens(line).map(t => t.word)),
+			words: new Set(parseEvaLineTokensRetry(line, info.tokens.length).map(t => t.word)),
 		}));
 
 		for (let i = 1; i < info.tokens.length; i++) {

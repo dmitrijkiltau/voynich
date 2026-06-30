@@ -1,5 +1,43 @@
 {
   "folio": "f31v",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Wurzelpflanze mit massivem Pfahlwurzelstock (mögliche Blut-/Hautindikation)",
+    "botanicalId": "Heracleum sphondylium",
+    "alternatives": [
+      {
+        "taxon": "Anthriscus cerefolium"
+      },
+      {
+        "taxon": "Angelica sylvestris"
+      },
+      {
+        "taxon": "Arctium lappa"
+      }
+    ],
+    "petersenRef": "Heracleum cervafolium",
+    "pharmacology": "Wurzelzubereitung; olteedam (P.7) verweist auf zeitbezogene Blutrelation; saiin und aiin (je 1×) deuten auf mögliche Auge-/Körperbezüge; Kolophon-Doppelstruktur (P.5 + P.11) gliedert Text in zwei pharmakologische Abschnitte.",
+    "signals": "podair P.1 (3/3 Erstbeleg); pcheeody, chedal, opal P.6 (je 3/3 Erstbeleg); chefchol P.6 (3/3, Corpus-Hapax); ykeos P.5 (2/3 Erstbeleg H/C); ytecheol + sheoeky P.9 (je 3/3 Erstbeleg); shedal P.3 (H/F 2/3, kein C-Layer); olteedam P.7 (H/F 2/3, R61); cheam= P.11 (Schlusskolophon C/F, H-Minderheit cheom=); doppeltes =-Kolophon P.5 (aiin=) + P.11",
+    "confidenceStars": "2"
+  },
+  "iconographic": {
+    "hasPlantMarker": false,
+    "rules": {
+      "R60": "RADIX dunkelrotbraun, massiv, vollständig textfrei (Ebene 1); großflächige, schuppenförmig angeordnete Blätter vollständig textfrei (Korollar 3); keine {plant}-Marker im gesamten Textblock P.1–P.11 — TOTUS-Präparat; Layout Typ A (Textblock ausschließlich im oberen Foliodrittel; Pflanzen- und Wurzelzone ohne Textbedeckung).",
+      "R61": "olteedam P.7 (H/F 2/3): ol- unmittelbar vor teedam (dam-Komplex = Blut) — Intensivierungsformel »über das Blut der Zeit«; einziger ol-Beleg auf diesem Folio; C-Lesart olkeedam als Minderheitslesart (1/3)."
+    },
+    "illustrationType": "Zwei Pflanzenillustrationen im unteren Foliodrittel: links eine blasse, blaugrün gehaltene Pflanze mit einfachen ovalen Blättern und zwei dunklen, kugeligen Knospen (Stielzone); rechts eine farbintensive Darstellung mit rundem, dicht bepunktetem Blütenkopf auf strahlenförmig ausgebreiteten Stielen, mehrlagigen, dachziegelartig angeordneten Blättern (grün nach braun-terrakotta verlaufend) und einem massiven dunkelrotbraunen Pfahlwurzelstock. Kein {plant}-Marker auf dem gesamten Folio (TOTUS-Präparat).",
+    "plantMorphology": {
+      "radix": "Massiver, dunkelrotbrauner Pfahlwurzelstock mit mehreren langen, fadenförmig ausgezogenen Seitenwurzeln; die Wurzelzone nimmt das untere Fünftel der Illustration ein.",
+      "caulis": "Aufrechter, schlanker Hauptstamm in blassem Blaugrün (linke Pflanzenpartie); breiter, unverzweigter Stiel der rechten Hauptpflanze, über den Blattkranz hinausragend.",
+      "folia": "Großflächige, mehrlagig dachziegelartig übereinanderliegende Blätter mit schuppenartigem Charakter, grün im oberen Bereich, in Dunkelbraun übergehend; gegenständige ovale Blätter auf der linken Pflanzenpartie.",
+      "flosFructus": "Runder, dicht bepunkteter Blütenkopf mit strahlenförmig ausgebreiteten Einzelstielen unmittelbar unterhalb des Kopfes; zwei dunkle blauschwarze Knospen/Blüten auf der linken Pflanzenpartie.",
+      "coloring": "Hauptpflanze rechts: Blätter grün bis terrakottabraun, Stiel beige-grün, Blütenkopf dunkelgrau-braun mit blaugrauen Einschlüssen, Wurzel dunkelrotbraun. Linke Pflanzenpartie: blassblau-grün (Stiel und Blätter), Knospen dunkel blauschwarz."
+    },
+    "layoutStructure": "Layout Typ A: Textblock P.1–P.11 im oberen Foliodrittel, Pflanzenillustration im unteren Zweidrittel vollständig textfrei. Kein Text auf Stängel-, Blatt- oder Wurzelebene. Doppelter Kolophon-Abschluss (P.5: aiin=; P.11: cheam=) gliedert den Textblock in zwei Abschnitte (P.1–P.5 und P.6–P.11)."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f031v_tr.txt",
     "date": "1998-12-07",

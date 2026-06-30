@@ -434,25 +434,24 @@ Update:
 
 # Versioning
 
-When updating a version:
-
-Update:
-
-```text
-  @voynich-svelte/package.json
-  @voynich-svelte/src/lib/index.js
-```
-
-Fields:
+The single source of truth for the version is `@voynich-svelte/package.json`. It is imported into `src/lib/index.js` via:
 
 ```js
-  version
+import { version } from '../../package.json';
 ```
 
-and
+When updating the version, update `@voynich-svelte/package.json` and the changelog in `@voynich-svelte/src/lib/index.js`.
+
+`@voynich-svelte/package.json`:
+
+```json
+  "version"
+```
+
+`@voynich-svelte/src/lib/index.js`:
 
 ```js
-  changelog
+  STATS.changelog
 ```
 
 Requirements:

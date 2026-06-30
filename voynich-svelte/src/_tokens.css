@@ -22,6 +22,7 @@
   --text-sm:   .82rem;   /* notes, captions, data cells */
   --text-base: 1.05rem;  /* body */
   --text-md:   1.1rem;   /* elevated body */
+  --text-lg:   1.25rem;  /* sub-headings, card titles */
   --text-xl:   1.5rem;   /* section headings */
   --text-2xl:  2.4rem;   /* page title */
 
@@ -33,9 +34,10 @@
   --font-mono:      'Courier Prime', Courier, monospace;
 
   /* layout */
-  --sidebar-w:      240px;
-  --nav-h:          52px;
-  --content-max:    860px;
+  --sidebar-w:       240px;
+  --nav-h:           52px;
+  --content-max:     860px;
+  --site-max:        1200px;
   --context-panel-w: 380px;
 
   /* z-index scale */
@@ -43,6 +45,7 @@
   --z-sticky:   99;
   --z-sidebar:  100;
   --z-nav:      200;
+  --z-overlay:  300;
   --z-progress: 1000;
 
   /* motion */

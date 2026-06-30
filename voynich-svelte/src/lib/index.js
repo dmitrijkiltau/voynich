@@ -1,3 +1,4 @@
+import { version } from '../../package.json';
 import { MAPPING, PREFIXES } from './components/sections/methodology/mapping.data.js';
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './components/sections/lexicon/lexicon.data.js';
 import { FOLIO_PAGES, LACUNA } from './components/sections/folios/folio.data.js';
@@ -100,14 +101,18 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact     = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 
-
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
 export const STATS = {
-  version: '9.5.2',
+  version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Weitere Folios, sowie Regel-Evidenzen korrigiert.',
+    'Folios f25r, f30v korrigiert.',
+		'Folios f31r, f31v, f32r und f32v auditiert.',
+    'Sidebar entfernt, zweite Navbar stattdessen.',
+    'FolioImageViewer verbessert (Thumbnails, Features).',
+    'MarkdownPage und Lexikon-Sektionen überarbeitet.',
+    'Weitere Korrekturen.',
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

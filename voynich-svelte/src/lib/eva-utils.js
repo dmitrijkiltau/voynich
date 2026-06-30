@@ -117,6 +117,27 @@ export function parseEvaLineTokens(line) {
 	return tokens;
 }
 
+// ── !-separator retry ───────────────────────────────────────────────────────
+// Transcribers F/U sometimes use ! as a word separator (where H/C use .).
+// This helper retries a line with !→. normalization between alpha chars
+// when the standard parse yields fewer tokens than targetCount.
+
+/**
+ * Parse an EVA line, optionally retrying with ! as word separator.
+ * Returns the standard parse unless it is below targetCount AND the
+ * normalized version (replacing ! between [a-z] with .) hits targetCount.
+ * @param {string} line
+ * @param {number} targetCount
+ * @returns {EvaToken[]}
+ */
+export function parseEvaLineTokensRetry(line, targetCount) {
+	const tokens = parseEvaLineTokens(line);
+	if (tokens.length >= targetCount) return tokens;
+	const normalized = line.replace(/([a-z])!([a-z])/gi, '$1.$2');
+	const alt = parseEvaLineTokens(normalized);
+	return alt.length === targetCount ? alt : tokens;
+}
+
 // ── Siglen priority ────────────────────────────────────────────────────────
 
 /**
@@ -160,7 +181,17 @@ export function deriveParagraphInfo(id, variants) {
 	}
 
 	const maxLen = Math.max(...parsed.map(p => p.tokens.length));
-	const eligible = parsed.filter(p => p.tokens.length === maxLen);
+
+	// Retry transcribers whose token count is below max — they may be using
+	// ! as word separator (F/U convention) instead of .
+	const retried = parsed.map(p => {
+		if (p.tokens.length >= maxLen) return p;
+		const alt = parseEvaLineTokensRetry(variants[p.s], maxLen);
+		if (alt !== p.tokens) return { ...p, tokens: alt };
+		return p;
+	});
+
+	const eligible = retried.filter(p => p.tokens.length === maxLen);
 
 	/** @type {EvaToken[]} */
 	const tokens = [];

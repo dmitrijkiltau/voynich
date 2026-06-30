@@ -201,7 +201,7 @@ export const RULES = [
     focus: '<span class="eva">y+t+[Terminus]</span> — intensivierte/aspektuell verstärkte Imperfektform',
     tokens: ['ytchor', 'ytchy', 'ytchol', 'yteol', 'ytor', 'ytsho'],
     syntax: '<code>y-</code> (3. Sg. Mask.) + <code>t-</code> (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte Form; Gilt stammübergreifend: Licht-, Heilungs- <em>und</em> Scheol-Stämme (kein Stammgruppen-Constraint)',
-    notes: 'ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor; f30v P.5: ytor = y+t+or (or-Stamm); f32r P.4: <span class="eva">ytsho</span> = y+t+sho (Scheol-Stamm); alle Licht-/Heilungsstämme abgedeckt',
+    notes: 'ytchor (f16v P.2), ytchy (f16v P.5); f28r P.9: ytchol + yteol (2 aufeinanderfolgende y+t-Verben im Kolophon); f29v P.2: ytchor; f30v P.5: ytor = y+t+or (or-Stamm); alle Licht-/Heilungsstämme abgedeckt',
     confidenceStars: 4,
   },
   {
@@ -468,7 +468,7 @@ export const RULES = [
     focus: '<strong>ol+[Ankerwort] — Intensivierungsformel</strong>',
     tokens: ['olsheol', 'olteedam', 'oldam', 'oldar'],
     syntax: '<span class="eva">ol</span> (<span class="heb-sm">עַל</span> = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung"/Konfrontation mit dem genannten Zustand; Positionstendenz: häufig unmittelbar vor <span class="eva">{plant}</span>-Marker (Therapie-Direktional); Steigerungsform: <span class="eva">qoldar</span> = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung); Register: Spr. A + B; Quire D + E (cross-register, cross-quire)',
-    notes: '<span class="eva">olsheol</span> (f31r P.11) = über Scheol; <span class="eva">olteedam</span> (f31v P.7) = über das Blut der Zeit; <span class="eva">olaiin</span> (f33v P.6) = über das Auge; <span class="eva">oldam</span> (f34r P.7 + f34v P.2) = über das Blut; <span class="eva">oldar</span> (f34v P.4) = über den Leuchtenden; <span class="eva">olchdaiin</span> (f34v P.7) = über Blässe-Urteil — 6 Belege, alle Ankerwörter ★★★★★-Klasse; Steigerungsform: <span class="eva">qoldar</span> (f34v P.4) = qo + ol + dar',
+    notes: 'olsheol (f31r P.11) = über Scheol; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 5 Belege (f31v migriert); Steigerungsform: qoldar (f34v P.4) = qo + ol + dar',
     confidenceStars: 3,
   },
   {

@@ -76,14 +76,18 @@
 		display: grid;
 		grid-template-columns: auto 1fr auto;
 		align-items: center;
+		justify-content: space-between;
 		gap: 1.5rem;
-		max-width: var(--content-max, 1200px);
+		max-width: var(--site-max);
 		margin: 0 auto;
 		padding: 0 2.5rem;
 		height: var(--nav-h, 52px);
 
-		@media (max-width: 1100px) { padding: 0 1.8rem; }
-		@media (max-width: 768px)  { padding: 0 1rem; gap: .8rem; }
+		@media (max-width: 768px)  {
+			grid-template-columns: auto auto;
+			padding: 0 1rem;
+			gap: .8rem;
+		}
 	}
 
 	.brand {

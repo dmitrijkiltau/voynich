@@ -1,5 +1,11 @@
 # Audit-Schema
 
+Im folgenden Schema wird alles erklärt, was 
+für das Audit relevant ist. Die Codeblöcke 
+sind Beispiele und umfassen somit nicht alle 
+Regeln und Felder. Alles weitere befindet sich 
+in der Mapping-Datei und weiteren Quellen.
+
 ## Hilfsmittel
 
 - **Mapping-Datei** (`voynich-mapping-*.md`): Kompilierte Datenbasis mit EVA → Hebräisch-Mapping, Lexikon, Grammatikregeln, Korpusbelegen und Konfidenzmodellen. Gilt als normative Arbeitsgrundlage.
@@ -14,13 +20,7 @@ Die Mapping-Datei ist ein gerenderter Export — kein editierbares Quelldokument
 
 Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`-Abschnitte innerhalb eines Blocks werden durch `---` getrennt. `.` steht für: leer / nicht angegeben.
 
-MERKEN: **Automatisch berechnet — NIEMALS manuell setzen (Section C, Lexikon):** `confidenceStars`, `isAnchor`, `anchorFolio`, `evidence`, `candidate`; in `rulesApplied`: R2, R19, R41, R43.
-
-Bei Grammatikregeln (Section D) gilt abweichend: `confidenceStars` bleibt manuell kuratiertes Werturteil (Sternstufe hängt nicht nur von Belegzahl ab, sondern von struktureller Eindeutigkeit); Änderungen daran gehören zusätzlich immer in `RULES_CHANGELOG`, niemals als Fließtext in `notes`. `evidence`/`folioIds`/`folioCount`/`r43` werden automatisch aus `notes` + Token-Index + `iconographic.rules`-Tags der Folio-JSONs abgeleitet (s. `getRuleMeta`/`index.js`). `evidence` (Section D) wird automatisch aus `iconographic.rules[ruleId]` aller zitierenden Folios (primär) + Rest-`notes` (Fallback für nicht-migrierte Folios / nicht-ikonographische Regeln) zusammengeführt. `notes` enthält nur noch: korpusweite Aggregate, Belege zu Folios ohne JSON, und reine Token-/Morphologie-Regeln (R19, R28, R37, R43 …). Wird ein in `notes` zitiertes Folio JSON-auditiert, MUSS die Zeile gleichzeitig aus `notes` entfernt und als `iconographic.rules[ruleId]` im Folio gesetzt werden.
-
-`notes` (Section D) enthält ausschließlich atomare Belegitems im Format `fXXX[r|v] P.n: <EVA> [— Kurzhinweis]`. **Unzulässig:** Folio-Zähler in Klammern ("(2 Folios)") und Sternstufungs-Kommentare ("Wiederaufstufung auf ★★★") — beide dupliziert bereits automatisch gerenderte UI-Elemente (Folios-Chip-Leiste bzw. `confidenceStars`/Changelog). Ordinalwörter ("Erstbeleg"/"Zweitbeleg"/"n. Beleg") sind nicht zwingend verboten, aber zu vermeiden — sie veralten erfahrungsgemäß unbemerkt (s. R55, v9.3.0) und tragen keine Information über die Listenposition hinaus.
-
-`note` dient ausschließlich der Disambiguierung und nicht automatisch ableitbaren Einzelhinweisen (z. B. `≠ otchy`, morphologische Unsicherheiten). **NIEMALS** Attestierungs- oder Frequenzinformationen.
+`note` (Section C) dient ausschließlich der Disambiguierung und nicht automatisch ableitbaren Einzelhinweisen (z. B. `≠ otchy`, morphologische Unsicherheiten). **NIEMALS** Attestierungs- oder Frequenzinformationen.
 
 ---
 
@@ -51,8 +51,8 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 ```
 
-- `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`, `COLORING`) sind **reine Darstellungstexte**: Sie erscheinen im Folio-Viewer direkt als Tooltip über der Abbildung und sind damit öffentlich sichtbar.
-- `ANALYSIS_CONTENT` enthält NIE die botanische ID, diese liegt in `ANALYSIS_BOTANICAL_ID`.
+- `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`, `COLORING`) sind **reine Darstellungstexte** (keine Regel- oder Analyse-Information).
+- `ANALYSIS_CONTENT` potenzieller Pflanzenname, enthält jedoch NIE die botanische ID, diese liegt in `ANALYSIS_BOTANICAL_ID`.
 - `ANALYSIS_STARS` wird nur bei Folios manuell gesetzt und ist ebenfalls eine Ganzzahl (1-5).
 
 **Zulässig:** botanisch-morphologische Beschreibung in sachlichem Dokumentationsstil
@@ -67,10 +67,8 @@ ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 - Hinweise auf Text-Layout-Zonen (FOLIUM-Zone, CAULIS-Marker o. ä.)
 
 Regelbelege und Alternativdiskussionen gehören in `ICONOGRAPHIC_RULES` (pro Regel als Wert)
-bzw. in `ANALYSIS_ALTERNATIVES` / `ANALYSIS_SIGNALS`. Die `plantMorphology`-Felder dürfen
+bzw. in `ANALYSIS_ALTERNATIVES` / `ANALYSIS_SIGNALS`. Die `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Felder dürfen
 nur wiederholen, was sich am Bild direkt ablesen lässt — ohne analytischen Überbau.
-
-`ICONOGRAPHIC_RULES` setzt Regel-Mitgliedschaft. Schlüssel = Regel trifft auf dieses Folio zu (zählt für `folioCount`/R43). Wert = per-Folio-Evidenz/Interpretation; wenn `plantMorphology`/`layoutStructure`/`analysis` den Regelbezug bereits erklären, dann hierhin ändern und von den anderen Feldern entfernen. Merge-Semantik pro Schlüssel: `iconographic.rules.R14` setzt/überschreibt nur R14, nicht das ganze Objekt.
 
 ```
 TARGET: FOLIO f2r
@@ -83,7 +81,7 @@ VALUES:
 - R60: RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3).
 ```
 
-Das frühere Feld `iconographic.r60` (`applicable`/`note`) entfällt — R60 wird wie jede andere Regel als Schlüssel in `rules` geführt. Negativ-Befunde (applicable:false) werden nicht als Schlüssel geführt.
+Negativ-Befunde (`applicable=false`) werden NICHT als `ICONOGRAPHIC_RULES`-Eintrag geführt.
 
 Felder entfernen:
 
@@ -162,17 +160,9 @@ Neue Regeln:
 
 ```
 TARGET: NEW
-FIELDS: id|name/focus|syntax|notes|confidenceStars
+FIELDS: id|name/focus|syntax|confidenceStars
 VALUES:
-- R9|Refrain-Wörter — Anker-Position (3–5× pro Folio)|3–5× pro Folio in definierter Anker-Position|dam in f57r (4×), dal in f103r P.1 (3×)|4
-```
-
-Bestehende Regel aktualisieren (nur die Felder angeben, die sich tatsächlich ändern):
-
-```
-TARGET: R13
-FIELDS: notes
-VALUE: f103r P.3,17,20; f103v: 5/5 or-Paragraphen sternlos
+- R9|Refrain-Wörter — Anker-Position (3–5× pro Folio)|3–5× pro Folio in definierter Anker-Position|4
 ```
 
 Regel entfernen:
@@ -222,7 +212,7 @@ VALUES:
 - `fn`: Funktionsbeschreibung (freier Text; bei Präfixen auch `ex_eva`/`ex_heb` als Beispiele möglich)
 - `confidenceStars`: Konfidenz als Ganzzahl (1–5)
 
-MERKEN: **Automatisch berechnet — NIEMALS manuell setzen** gilt hier nicht; alle vier Felder sind manuell pflegbar.
+MERKEN: Anders als bei Section C (Lexikon) sind hier **alle Felder manuell pflegbar** — keine automatische Berechnung.
 
 ---
 
