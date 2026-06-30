@@ -27,6 +27,7 @@ const RULES_PATH    = resolve(__dir, '../voynich-svelte/src/lib/components/secti
 const FOLIOS_DIR    = resolve(__dir, '../voynich-svelte/src/lib/folios');
 const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/components/sections/methodology/backtest.data.js');
 const GRAMMAR_DATA_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar.data.js');
+const OPEN_PROBLEMS_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/methodology/open-problems.data.js');
 
 // ── Generic helpers ───────────────────────────────────────────────────────────
 
@@ -112,6 +113,7 @@ function detectType(block) {
       || /^ICONOGRAPHIC_/m.test(block)
       || /^ANALYSIS_/m.test(block)) return 'folio';
   const targets = [...block.matchAll(/^TARGET:\s*(\S+)/gm)].map(m => m[1]);
+  if (targets.some(t => /^OP\d+$/.test(t))) return 'open-problem';
   if (targets.some(t => t === 'NEW' || /^R\d+$/.test(t))) return 'rules';
   if (targets.some(t => t === 'STEM_WORDS' || t === 'ALIAS'
                      || /^PREF_/.test(t) || /^SYNTAX_/.test(t))) return 'lexicon';
@@ -1104,6 +1106,116 @@ function applyBacktestEntries({ entries, updateEntries, deleteEntries = [], chec
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// OPEN PROBLEM (Section F)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function parseOpenProblemBlock(block) {
+  const results = [];
+  for (const sub of block.split(/^---$/m)) {
+    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
+    let target = null, fieldDefs = [], action = 'update', collectingValues = false;
+    const values = {};
+
+    for (const line of lines) {
+      if (line.startsWith('TARGET:')) { target = line.slice('TARGET:'.length).trim(); continue; }
+      if (line.startsWith('ACTION:')) {
+        const a = line.slice('ACTION:'.length).trim().toUpperCase();
+        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
+        continue;
+      }
+      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
+      if (line === 'VALUES:') { collectingValues = true; continue; }
+      if (collectingValues && line.startsWith('-')) {
+        const valStr = line.slice(1).trim();
+        const vals = splitPipe(valStr);
+        fieldDefs.forEach(({ name }, i) => {
+          const v = (vals[i] ?? '').trim();
+          if (v && v !== '.') values[name] = v;
+        });
+      }
+    }
+    if (target && Object.keys(values).length) results.push({ target, action, values });
+  }
+  return results;
+}
+
+function updateOpenProblemInSrc(src, id, fields) {
+  const lines = src.split('\n');
+  const out = [];
+  let inArray = false, collectingObj = false;
+  let objLines = [], objId = null, updated = false;
+
+  const flushObj = () => {
+    if (objId === id) {
+      for (const [field, value] of Object.entries(fields)) {
+        const rx = new RegExp(`(\\s*${field}:\\s*)'[^']*'`);
+        if (rx.test(objLines.join('\n'))) {
+          objLines = objLines.map(l => l.replace(rx, (_, prefix) => {
+            const escVal = String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `${prefix}'${escVal}'`;
+          }));
+        }
+      }
+      updated = true;
+    }
+    out.push(...objLines);
+    objLines = []; objId = null; collectingObj = false;
+  };
+
+  for (const line of lines) {
+    if (!inArray) {
+      out.push(line);
+      if (/export const OPEN_PROBLEMS\s*=\s*\[/.test(line)) inArray = true;
+      continue;
+    }
+    if (line.trim() === '];') { inArray = false; out.push(line); continue; }
+
+    if (!collectingObj && /^\s*\{\s*$/.test(line)) {
+      collectingObj = true; objLines = [line]; objId = null;
+      continue;
+    }
+    if (collectingObj) {
+      objLines.push(line);
+      const idMatch = line.match(/\bid:\s*'([^']+)'/);
+      if (idMatch) objId = idMatch[1];
+      if (/^\s*\},\s*$/.test(line)) { flushObj(); }
+      continue;
+    }
+    out.push(line);
+  }
+  return { src: out.join('\n'), updated };
+}
+
+function applyOpenProblemBlocks(results) {
+  let src = readFileSync(OPEN_PROBLEMS_PATH, 'utf-8');
+  const warnings = [];
+  const updateResults = [];
+  const existingIds = new Set([...src.matchAll(/\bid:\s*'([^']+)'/g)].map(m => m[1]));
+
+  for (const { target, action, values } of results) {
+    if (action === 'delete') {
+      warnings.push(`Delete not supported for open problems — skipping "${target}"`);
+      continue;
+    }
+    if (!existingIds.has(target)) {
+      warnings.push(`open problem "${target}" not found — skipping`);
+      continue;
+    }
+    // Map audit field names → data file field names
+    const mapped = {};
+    for (const [k, v] of Object.entries(values)) {
+      mapped[k === 'text' ? 'problem' : k] = v;
+    }
+    const { src: newSrc, updated } = updateOpenProblemInSrc(src, target, mapped);
+    src = newSrc;
+    if (updated) updateResults.push({ id: target, fields: Object.keys(mapped) });
+    else warnings.push(`Could not update "${target}" — no fields matched`);
+  }
+  for (const w of warnings) console.warn(`⚠ ${w}`);
+  return { src, updateResults, warnings };
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // GRAMMAR (Section D2)
 // ═══════════════════════════════════════════════════════════════════════════════
 
@@ -1474,6 +1586,23 @@ for (const block of blocks) {
       if (!DRY) writeFileSync(RULES_PATH, src, 'utf-8');
     }
 
+    // ── Open Problem ──────────────────────────────────────────────────────
+    if (type === 'open-problem') {
+      const result = parseOpenProblemBlock(content);
+      const { src, updateResults } = applyOpenProblemBlocks(result);
+
+      if (DRY) {
+        for (const { id, fields } of updateResults) {
+          console.log(`open-problem: would update ${id} (${fields.join(', ')})`);
+        }
+      } else {
+        for (const { id, fields } of updateResults) {
+          console.log(`open-problem: updated ${id} (${fields.join(', ')})`);
+        }
+        if (updateResults.length) writeFileSync(OPEN_PROBLEMS_PATH, src, 'utf-8');
+      }
+    }
+
     // ── Grammar ───────────────────────────────────────────────────────────
     if (type === 'grammar') {
       const grammarBlocks = parseGrammarBlock(content);
@@ -1550,7 +1679,7 @@ for (const block of blocks) {
 }
 
 if (!hasWork) {
-  console.error('No recognizable audit blocks found. Expected TARGET: FOLIO/STEM_WORDS/PREF_*/R* blocks.');
+  console.error('No recognizable audit blocks found. Expected TARGET: FOLIO/STEM_WORDS/PREF_*/R*/OP* blocks.');
   process.exit(1);
 }
 

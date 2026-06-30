@@ -98,6 +98,10 @@ VALUE: f2r
 
 ## C. Lexikon
 
+Neue Einträge müssen korrekte `eva`, (`morph`), `heb` und `de`-Werte enthalten. Alle anderen Felder sind optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. Felder, die nicht gesetzt werden können, sind mit `.` zu kennzeichnen.
+
+```
+
 Neue Einträge einfügen (bereits vorhandene `eva`-Werte werden übersprungen):
 
 ```
@@ -275,3 +279,23 @@ CHECKS:
 - `match` (optional): `exact` (Standard) · `suffix` · `prefix` · `contains`
 - Einträge mit bestehendem `checks`-Feld werden übersprungen — bei diesen manuell ergänzen.
 - `corpus` (`'A'` · `'B'` · `'AB'`): nur bei Einträgen **ohne** `checks` manuell setzen. Bei Einträgen mit `checks` wird `corpus` automatisch aus den Folio-IDs abgeleitet.
+
+---
+
+## F. Open Problems (Status-Update)
+
+Nur Bestands-Updates (keine neuen Open Problems über das Audit-Schema).
+
+```
+TARGET: OP3
+ACTION: UPDATE
+FIELDS: status|text
+VALUES:
+- teilweise offen|Begründung des neuen Status
+```
+
+- `TARGET`: OP-Nummer (`OP3`, `OP5`, usw.)
+- `FIELDS`: `status` und/oder `text`
+- `ACTION`: nur `UPDATE` unterstützt
+
+Der `text`-Wert ersetzt das `problem`-Feld des Open Problems. Das `hypothesis`-Feld bleibt separat und kann über `FIELDS: status|text|hypothesis` mit einem dritten Pipe-Wert aktualisiert werden.

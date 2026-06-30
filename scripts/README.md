@@ -23,6 +23,7 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 | Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules.data.js` |
 | Grammar (Section D2) | `TARGET: GRAMMAR_SUFFIX` or `TARGET: GRAMMAR_PREFIX` | `grammar.data.js` |
 | Backtest (Section E) | `TARGET: BACKTEST` | `backtest-data.js` |
+| Open Problem (Section F) | `TARGET: OP\d+` | `open-problems.data.js` |
 
 **Folio block format (schema v1.0):**
 

@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.6.0 · Juni 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.6.1 · Juni 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -29,17 +29,16 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.6.0:**
+**Korrekturen in v9.6.1:**
 
 - Folios f25r, f30v korrigiert.
-- Refactor PageHeader und Popover-Komponente.
+- Folios f31r, f31v, f32r und f32v auditiert.
 - Sidebar entfernt, zweite Navbar stattdessen.
 - FolioImageViewer verbessert (Thumbnails, Features).
 - MarkdownPage und Lexikon-Sektionen überarbeitet.
-- Veralteten RULES_CHANGELOG entfernt.
-- Spacing-Korrekturen.
+- Weitere Korrekturen.
 
-### Kernbefunde — Version 9.6.0
+### Kernbefunde — Version 9.6.1
 
 | Eigenschaft | Wert |
 | --- | --- |
@@ -9550,13 +9549,13 @@ _Arbeitshypothese: Mögliche Erklärungen: (a) systematisches Abbreviatursystem,
 
 Bestimmte EVA-Zeichen kommen statistisch nur in bestimmten Wortpositionen vor (Slot-Grammatik nach Tiltman/Stolfi). Diese Eigenschaft passt zu keiner bekannten natürlichen Sprache direkt. Im Mapping-System wird sie durch Präfix-/Suffix-Hierarchien erklärt (R41), aber nicht formal modelliert.
 
-_Arbeitshypothese: Das System kodiert möglicherweise feste grammatische Funktionen pro Slot (Präfix / Wurzel / Suffix-Register) mit phonotaktischen Constraints, die im Mischna-Hebräisch keine direkte Parallele haben. Hinweis (v9.4.4): OP3 (Entropie-Abweichung) ist geschlossen. Das empirische Ergebnis bestätigt, dass das Slot-System (R41) die statistische Kompression des Manuskripts vollständig erklärt (ΔH_Grammatik = −0,007 bit). Die formale Modellierung des Slot-Systems bleibt offen (OP2), aber der Mechanismus ist bestätigt._
+_Arbeitshypothese: Das System kodiert möglicherweise feste grammatische Funktionen pro Slot (Präfix / Wurzel / Suffix-Register) mit phonotaktischen Constraints, die im Mischna-Hebräisch keine direkte Parallele haben. Hinweis (v9.5.6): OP3 (Entropie-Abweichung) ist teilweise offen. Die H1-Messung (Graphem-Entropie gegen manuskript-kalibrierten Generator) wird durch das Slot-System (R41) vollständig erklärt (ΔH_Grammatik = −0,007 bit). Die H2-Messung (Konditionalentropie gegen externe Sprachreferenz) zeigt mit 2,080 bit eine Abweichung, die durch Vokalmarkierung allein nicht erklärbar ist. Die positionelle Vorhersagbarkeit des Slot-Systems (R41) bleibt die plausibelste Erklärung. Die formale Modellierung des Slot-Systems bleibt offen (OP2), aber der Mechanismus ist bestätigt._
 
 ### OP3 — Entropie-Abweichung
 
-**Schwere:** hoch · **Status:** geschlossen
+**Schwere:** hoch · **Status:** teilweise offen
 
-Die Buchstaben-Entropie des Voynich-Textes liegt zwischen Englisch und Chinesisch — ungewöhnlich für semitische Konsonantenschriften (die typischerweise niedrigere Entropie aufweisen). Kryptologische Forschung (Landini, Stolfi, Rugg, Tiltman) hat dies konsistent gezeigt.
+Die in v9.4.4 dokumentierte Schließung betrifft die Unigramm-Entropie (H1) gegen einen manuskript-kalibrierten Generator und ist für diese Kenngröße methodisch zirkulär. Eine unabhängige Messung der Konditionalentropie zweiter Ordnung (H2) gegen eine externe Sprachreferenz (Hebräisch, Westminster Leningrad Codex, konsonantisch und vokalisiert) zeigt: Niqqud-Vokalisierung senkt H2 im Referenzkorpus um 0,515 bit (3,787 auf 3,272 bit); Voynichese liegt mit 2,080 bit auch unterhalb des vokalisierten Referenzwerts (Abstand 1,192 bit). Vokalmarkierung erklärt die niedrige H2-Entropie des Voynich-Textes damit nicht hinreichend. Arbeitshypothese: Die positionelle Vorhersagbarkeit des Slot-Systems (R41) ist der wahrscheinlichere Erklärungsmechanismus, bislang aber nicht durch eine direkte H2-Messung am Markov-Generator gegen den hier ermittelten Referenzwert (2,080 bit) bestätigt. Folgeaufgabe: H2-Messung des R1–R59-Generators gegen Manuskript und Hebräisch-Referenz.
 
 _Arbeitshypothese: Kontrolliertes Experiment mit stochastischem Markov-Generator (EVA-Bigramm-Gewichtung) auf Basis der Grammatikregeln R1–R59: H synthetisch mit GPA-1-Filter = 3,96 bit; H synthetisch ohne GPA-1 (Rohwert) = 3,97 bit; H Manuskript (Referenz, Landini 2001) = 3,60 bit. ΔH gesamt = +0,364 bit; ΔH GPA-1-Bias = +0,371 bit; ΔH Grammatik (gesamt − Bias) = −0,007 bit. Die gesamte Entropie-Abweichung zwischen Generator und Manuskript (+0,37 bit) ist ein GPA-1-Artefakt: Der Hapax-Filter eliminiert hochfrequente Anker-Tokens (daiin, chor, shol u. a.), die die Manuskript-Häufigkeitsverteilung schief halten. Nach Abzug dieses Bias gilt ΔH_Grammatik = −0,007 bit — innerhalb des Toleranzbands von ±0,2 bit und statistisch Null. Schlussfolgerung: Die Grammatikregeln R1–R59 mit ihrem restriktiven Morphem-Slot-System (R41) sind hinreichend, um die statistische Kompression des Manuskripts vollständig zu reproduzieren. Weder ein Abbreviatursystem noch zusätzliche Vokal-Restriktionsgesetze sind als Zusatzerklärung erforderlich. Die niedrige Manuskript-Entropie ist ein direktes Resultat der Slot-Grammatik, keine kodikologische Überformung._
 
@@ -9603,7 +9602,7 @@ _Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.6.0 · Juni 2026
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.6.1 · Juni 2026
 Lexikon: 359 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 31/32 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
