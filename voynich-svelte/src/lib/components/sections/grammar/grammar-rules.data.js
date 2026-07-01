@@ -76,7 +76,6 @@ export const RULES = [
     focus: 'Paragraphen-Ende mit <span class="eva">=</span> = Abschlussformel',
     tokens: ['kaiim', 'chckhan'],
     syntax: 'Token <code>X=</code> in Finalposition → Kolophon-Abschluss; <em>Sektionsabschluss-Variante: <span class="eva">odaiim=</span> (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)</em>',
-    notes: 'kaiim=, dom=, daiin=, chckhan=, chal=; f57r cphedom=; f8r P2.12 chotol=, P3.20 chal=, T1.8 daiin=, T2.13 okokchodm=, T3.21 sair= (5 f8r-Belege). _Sektionsabschluss-Variante (1 Beleg, f24v P.16): odaiim= in Final-Kolophon des letzten Quire-C-Paragraphen._',
     confidenceStars: 5,
   },
   {
@@ -174,7 +173,6 @@ export const RULES = [
     corpus: 'A',
     focus: 'Kurztitel-Format (Siman)',
     syntax: 'Format: 2 Wörter + <span class="eva">=</span>-Marker → fasst Paragraphenbefund zusammen',
-    notes: 'f8r T1–T3 (ocho·daiin=, okokchodm=, schol·sair=); f9r T10',
     confidenceStars: 4,
   },
   {
