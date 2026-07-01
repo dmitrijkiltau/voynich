@@ -262,11 +262,12 @@ export const PREF_O = [
   { eva: "opchy",       morph: "o- + p- + chy",           heb: "עַפְּהִי",      de: "auf den Atemweg",                        rulesApplied: [] },
   { eva: "opsheolaiin", morph: "o- + p- + sheol + aiin",  heb: "עַפֶּשְׁאוֹלעַיִן", de: "am Nadir-Punkt des Sternauges",          rulesApplied: [] },
   { eva: "opydaiin",    morph: "o- + pi + daiin",         heb: "עַפִּידִּין",    de: "beim Urteil des Mundes",                 rulesApplied: [] },
-  { eva: "orchey",      morph: "or + chey",               heb: "אוֹר+חֵי",    de: "Licht des Lebens", relatedTo: { type: "Parallelform", eva: "otorchy" }, rulesApplied: ["R41"] },
+  { eva: "oram",        morph: "o- + ram",                heb: "עַרָם",       de: "auf Fieber / bei Erhebung",              register: "medizinisch", textFunc: "Schlussformel", relatedTo: { type: "Basisform", eva: "ram" }, rulesApplied: [] },
+  { eva: "orchey",      morph: "or + chey",               heb: "אוֹר+חֵי",    de: "Licht des Lebens",                       relatedTo: { type: "Parallelform", eva: "otorchy" }, rulesApplied: ["R41"] },
   { eva: "oscheor",     morph: "o- + she- + or",          heb: "עַשֶׁאוֹר",     de: "auf dem, was Licht ist",                 rulesApplied: [] },
-  { eva: "otar",        morph: "ot + ar",                 heb: "אוֹת+אוֹר",   de: "Zeichen des Lichts", relatedTo: { type: "Parallelform", eva: "otorchy" }, rulesApplied: ["R41"] },
+  { eva: "otar",        morph: "ot + ar",                 heb: "אוֹת+אוֹר",   de: "Zeichen des Lichts",                     relatedTo: { type: "Parallelform", eva: "otorchy" }, rulesApplied: ["R41"] },
   { eva: "otoaiin",     morph: "o- + oto- + aiin",        heb: "עַתוֹעַיִן",    de: "auf seine Augen",                        rulesApplied: [] },
-  { eva: "otorchy",     morph: "ot + or + chy",           heb: "אוֹת+אוֹר+חַי", de: "Zeichen des Lichts des Lebens", rulesApplied: ["R43"] },
+  { eva: "otorchy",     morph: "ot + or + chy",           heb: "אוֹת+אוֹר+חַי", de: "Zeichen des Lichts des Lebens",         rulesApplied: ["R43"] },
 ];
 
 export const PREF_OL = [

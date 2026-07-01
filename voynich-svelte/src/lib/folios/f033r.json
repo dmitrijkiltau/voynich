@@ -1,5 +1,41 @@
 {
   "folio": "f33r",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Alraune",
+    "botanicalId": "Mandragora officinarum",
+    "alternatives": [
+      {
+        "taxon": "Atropa belladonna"
+      },
+      {
+        "taxon": "Bryonia dioica"
+      }
+    ],
+    "petersenRef": "Mandragora? (Petersen, ohne Bindung)",
+    "pharmacology": "Narkotisches Analgetikum; in der mittelalterlichen Pharmakologie als Betäubungsmittel und Wundschmerzmittel eingesetzt; Wurzel galt als toxisch und magisch wirksam.",
+    "signals": "Humanoid-anthropomorphe Wurzelform (charakteristisch für Mandragora officinarum); {plant}-Marker in P.6 Pos.8 (nicht am Paragraphenanfang, R38-konform); Kolophon P.7 mit okeeey= (R39); Corpus-Erstbelege auf diesem Folio: tshdar, shdor, shepchdy, yfoldy, qofockhdy, lfchdy, qokaldy, chdal, ytchedy; chdal (60 Belege): Positionsanalyse zeigt Median Pos.6, 40 % mittig, häufig kolophon- und figurenadjazent (chdal·chdam·charam=, chdal·lchedy=, chdal·aiin-{figure}) — kein Inhaltswort, formelhafter Gebrauch, kein Lexikoneintrag; chechdaiin (H/C 2/3, P.3) und otardam (H/F 2/3, P.2) als morphologische Zusammenschreibungen zweier Transkriptoren; P.5 ab Pos.5 hohe Transkriptor-Divergenz (Worttrennung olkor vs. ol+kor; F-spezifischer or!aiin-Merger); qakar (H-only, P.5 Pos.12) — Hapax, nicht lexikon-fähig.",
+    "confidenceStars": 1
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "illustrationType": "Einzelpflanze, ganzseitig zentriert; Text umschließt die Illustration von oben, links und rechts.",
+    "plantMorphology": {
+      "radix": "Gabelförmige, zweiästige Wurzel in humanoid-anthropomorpher Gestalt; die zwei Hauptäste bilden stilisierte Gliedmaßen; die Wurzel nimmt die untere Bildhälfte ein; helle Beige/Braun-Tönung, keine Rotfärbung erkennbar.",
+      "caulis": "Aufrechter Zentralstiel, von der Wurzelbasis aufsteigend; kurz und gedrungen unterhalb der Blattrosette.",
+      "folia": "Große, lanzettlich bis oval-gestreckte Blätter in rosettenartiger Anordnung um den Stiel; Oberfläche leicht gewellt; grüne Tönung (Reeds: green).",
+      "flosFructus": "Keine Blüten- oder Fruchtdarstellung erkennbar.",
+      "coloring": "Grün (Blätter), helles Beige/Braun (Wurzel); Gesamtton: tan, green (Reeds)."
+    },
+    "layoutStructure": "Paragraphen P.1–P.5 füllen den oberen und seitlichen Textmantel. P.6 endet mit okal-{plant} am rechten Bildrand. P.7 steht als separate Abschlusszeile mit Kolophon-Finale (=).",
+    "rules": {
+      "R38": "{plant} steht in P.6 an Pos.8 (okal-{plant}), nicht am Paragraphenanfang — konform mit der Quire-E-Konvention; kein isolierter {plant}-Paragraph.",
+      "R39": "P.7 endet mit okeeey= — kanonisches Kolophon-Finale mit =-Marker; dar.chos als Einleitung des Kolophons.",
+      "R60": "Humanoid-anthropomorphe Wurzel (Mandragora-Typus) als ikonographisches Signal für pharmakologische Potenz und mögliche Toxizität; Wurzelmorphologie dominiert die untere Bildhälfte (Korollar 2: anthropomorphe Wurzel als Wirkkraft-Markierung)."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f033r_tr.txt",
     "date": "1998-12-07",

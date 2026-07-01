@@ -215,14 +215,6 @@
 			color: var(--red);
 			margin-bottom: .4rem;
 		}
-
-		& p {
-			margin: 0 0 .35rem;
-		}
-
-		& p:last-child {
-			margin-bottom: 0;
-		}
 	}
 
 	:global(.scheol-stat) p { margin-top: .6rem; }

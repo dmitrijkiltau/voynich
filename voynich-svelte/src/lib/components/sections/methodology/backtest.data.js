@@ -83,10 +83,12 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f34v', word: 'oldar', require: 'paragraph', para: 'P.4' }, { folio: 'f34v', word: 'qoldar', require: 'paragraph', para: 'P.4' }]) },
   { type: 'II', pred: 'chotchy',            heb: 'כְּאוֹתכְּהִי',        context: 'Scheol-Block-Abschluss; Blässe-Termin bei Kältepflanze semantisch kohärent',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f7r', word: 'chotchy', require: 'paragraph', para: 'P.7' }, { folio: 'f21v', word: 'chotchy', require: 'exists' }, { folio: 'f25r', word: 'chotchy', require: 'exists' }]) },
-  { type: 'II', pred: 'tcheey',             heb: 'תְּחֵיי',           context: 't-Präfix + cheey-Stamm; Folgebelege f35r/f35v/f56v bestätigen',
+  { type: 'II', pred: 'tcheey',             heb: 'תְּחֵיי',           context: 't-Präfix + cheey-Stamm',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f7v', word: 'tcheey', require: 'colophon' }]) },
   { type: 'II', pred: 'lokaiin',            heb: 'לְ+עֹק+עַיִן',       context: 'Direktional "zum Auge"; f103r zwischen checkhy und shedy — therapeutischer Direktional-Kontext',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f8v', word: 'lokaiin', require: 'exists' }, { folio: 'f103r', word: 'lokaiin', require: 'exists' }]) },
+  { type: 'II', pred: 'oram', heb: 'עַרָם', result: '✓ f33v P.11', context: 'Kolophon-terminal; finales Token vor =-Marker; C/H/U 3/4',
+    checks: [{ folio: 'f33v', word: 'oram', require: 'colophon' }, { folio: 'f33v', word: 'oram', require: 'terminal' }] },
 ];
 
 export const STATS = [

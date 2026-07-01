@@ -90,15 +90,5 @@
 		@container (max-width: 768px) {
 			grid-template-columns: 1fr;
 		}
-
-	}
-
-	.intro-outro {
-		max-width: 680px;
-		font-family: var(--font-serif);
-		font-size: var(--text-sm);
-		color: var(--ink-f);
-		font-style: italic;
-		margin-top: .5rem;
 	}
 </style>

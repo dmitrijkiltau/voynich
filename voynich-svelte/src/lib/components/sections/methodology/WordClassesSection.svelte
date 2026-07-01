@@ -44,7 +44,7 @@
 							{#if c.rules?.length}
 								<div class="class-rules">
 									{#each c.rules as rule (rule)}
-										<RuleButton id={rule} mono>{rule}</RuleButton>
+										<RuleButton id={rule}>{rule}</RuleButton>
 									{/each}
 								</div>
 							{/if}
@@ -150,10 +150,6 @@
 
 		&.found {
 			color: var(--green);
-		}
-
-		&.unknown {
-			opacity: .45;
 		}
 	}
 
