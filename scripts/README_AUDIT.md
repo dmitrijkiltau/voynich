@@ -1,14 +1,12 @@
 # Audit-Schema
 
-Im folgenden Schema wird alles erklärt, was 
-für das Audit relevant ist. Die Codeblöcke 
-sind Beispiele und umfassen somit nicht alle 
-Regeln und Felder. Alles weitere befindet sich 
-in der Mapping-Datei und weiteren Quellen.
+Im folgenden Schema wird alles erklärt, was für das Audit relevant ist. 
+Die Codeblöcke sind Beispiele und umfassen somit nicht alle Regeln und Felder. 
+Alles weitere befindet sich in der Mapping-Datei und weiteren Quellen.
 
 ## Hilfsmittel
 
-- **Mapping-Datei** (`voynich-mapping-*.md`): Kompilierte Datenbasis mit EVA → Hebräisch-Mapping, Lexikon, Grammatikregeln, Korpusbelegen und Konfidenzmodellen. Gilt als normative Arbeitsgrundlage.
+- **Mapping-Datei** (`voynich-mapping-*.md`): kompilierte Datenbasis mit EVA → Hebräisch-Mapping, Lexikon, Grammatikregeln, Korpusbelegen und Konfidenzmodellen. Gilt als normative Arbeitsgrundlage.
 - **Mapping-Folio-Metadaten:** können gegen `https://voynich.kiltau.com/folio/fXXX[r|v].md` geprüft werden
 - **Folio-Transkriptionen:** immer die TXT-Dateien im Projekt verwenden
 
@@ -28,7 +26,7 @@ Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`
 
 IMMER wie für eine Dokumentation formulieren und nie als Arbeitsfortschritt oder Zwischenstand.
 
-```
+```yaml
 TARGET: FOLIO
 FIELDS: folio|registerType|languageClass|writerHand
 VALUE: f2r|herbal|A|1
@@ -70,7 +68,7 @@ Regelbelege und Alternativdiskussionen gehören in `ICONOGRAPHIC_RULES` (pro Reg
 bzw. in `ANALYSIS_ALTERNATIVES` / `ANALYSIS_SIGNALS`. Die `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Felder dürfen
 nur wiederholen, was sich am Bild direkt ablesen lässt — ohne analytischen Überbau.
 
-```
+```yaml
 TARGET: FOLIO f2r
 ACTION: REPLACE
 FIELDS: iconographic.rules
@@ -85,7 +83,7 @@ Negativ-Befunde (`applicable=false`) werden NICHT als `ICONOGRAPHIC_RULES`-Eintr
 
 Felder entfernen:
 
-```
+```yaml
 TARGET: FOLIO
 ACTION: DELETE
 FIELDS: folio|iconographic|registerType
@@ -98,13 +96,13 @@ VALUE: f2r
 
 ## C. Lexikon
 
-Neue Einträge müssen korrekte `eva`, (`morph`), `heb` und `de`-Werte enthalten. Alle anderen Felder sind optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. Felder, die nicht gesetzt werden können, sind mit `.` zu kennzeichnen.
-
-```
+Neue Einträge müssen korrekte `eva`, (`morph`), `heb` und `de`-Werte enthalten. 
+Alle anderen Felder sind optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. 
+Felder, die nicht gesetzt werden können, sind mit `.` zu kennzeichnen.
 
 Neue Einträge einfügen (bereits vorhandene `eva`-Werte werden übersprungen):
 
-```
+```yaml
 TARGET: STEM_WORDS
 FIELDS: eva|heb|de|layer|rulesApplied|register|textFunc|note|relatedTo(type|eva)
 VALUES:
@@ -125,7 +123,7 @@ VALUES:
 
 Bestehende Einträge aktualisieren (`ACTION: UPDATE`, Schlüssel: `eva`, nur geänderte Felder):
 
-```
+```yaml
 TARGET: STEM_WORDS
 ACTION: UPDATE
 FIELDS: eva|de|note
@@ -135,7 +133,7 @@ VALUES:
 
 Einträge entfernen (`ACTION: DELETE`, Schlüssel: `eva`):
 
-```
+```yaml
 TARGET: STEM_WORDS
 ACTION: DELETE
 VALUES:
@@ -155,6 +153,7 @@ VALUES:
 - `uncertain`: nur für Präfixe bei uneindeutiger morphologischer Analyse
 - `register`: `medizinisch` | `balneologisch` | `botanisch` | `astronomisch` | `pharmakologisch` | `ikonographisch` | `Pigment` | `Zutaten` | `temporal`
 - `textFunc`: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`
+- `relatedTo(type|eva)`: nur bei morphologisch verwandten EVA-Formen, z. B. `Vollform` | `Schwesterform` | `Abkürzung` | `Kompaktform` | ...
 
 ---
 
@@ -162,7 +161,7 @@ VALUES:
 
 Neue Regeln:
 
-```
+```yaml
 TARGET: NEW
 FIELDS: id|name/focus|syntax|confidenceStars
 VALUES:
@@ -171,7 +170,7 @@ VALUES:
 
 Regel entfernen:
 
-```
+```yaml
 TARGET: R9
 ACTION: DELETE
 ```
@@ -182,7 +181,7 @@ ACTION: DELETE
 
 Neue Einträge:
 
-```
+```yaml
 TARGET: GRAMMAR_SUFFIX
 FIELDS: eva|heb|fn|confidenceStars
 VALUES:
@@ -191,7 +190,7 @@ VALUES:
 
 Bestehenden Eintrag aktualisieren:
 
-```
+```yaml
 TARGET: GRAMMAR_PREFIX
 ACTION: UPDATE
 FIELDS: eva|fn
@@ -201,7 +200,7 @@ VALUES:
 
 Eintrag entfernen:
 
-```
+```yaml
 TARGET: GRAMMAR_SUFFIX
 ACTION: DELETE
 VALUES:
@@ -223,10 +222,11 @@ MERKEN: Anders als bei Section C (Lexikon) sind hier **alle Felder manuell pfleg
 ## E. Rückwärtstests
 
 Nur bei tatsächlichem Korpusfund. Der Import fügt ausschließlich **Typ-II-Einträge** hinzu — Typ-I-Anker sind eingefroren.
+CHECKS sind ausschließlich für Tokens gedacht, die als neue Backtest-Einträge hinzukommen — nicht als Attestierungsnachweis für bereits im Korpus bekannte Wörter.
 
 Neue Einträge:
 
-```
+```yaml
 TARGET: BACKTEST
 FIELDS: pred|heb|result|context
 VALUES:
@@ -235,7 +235,7 @@ VALUES:
 
 Aktualisieren (`ACTION: UPDATE`, Schlüssel: `pred`):
 
-```
+```yaml
 TARGET: BACKTEST
 ACTION: UPDATE
 FIELDS: pred|result|context
@@ -245,7 +245,7 @@ VALUES:
 
 Entfernen (`ACTION: DELETE`, Schlüssel: `pred`):
 
-```
+```yaml
 TARGET: BACKTEST
 ACTION: DELETE
 VALUES:
@@ -254,7 +254,7 @@ VALUES:
 
 Automatisierte Constraints hinzufügen (`CHECKS:`):
 
-```
+```yaml
 TARGET: BACKTEST
 CHECKS:
 - sheol|f103r|lineEnd
@@ -286,7 +286,7 @@ CHECKS:
 
 Nur Bestands-Updates (keine neuen Open Problems über das Audit-Schema).
 
-```
+```yaml
 TARGET: OP3
 ACTION: UPDATE
 FIELDS: status|text

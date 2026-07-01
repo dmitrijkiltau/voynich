@@ -1,5 +1,40 @@
 {
   "folio": "f34r",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Krätzkraut / Grindkraut",
+    "botanicalId": "Scabiosa sp.",
+    "alternatives": [
+      {
+        "taxon": "Knautia arvensis"
+      },
+      {
+        "taxon": "Dipsacus sylvestris"
+      }
+    ],
+    "petersenRef": "Scabiosa",
+    "pharmacology": "Hauterkrankungen, Krätze, Wundbehandlung; mittelalterlich belegt bei Juckreiz und Hautausschlag.",
+    "signals": "olar (Erstbeleg f34r), olam (Erstbeleg f34r), todaly (Hapax, nur f34r P.9), ysair (Quasi-Hapax, f34r P.8 + 1 Minderheitslesart f106v), dardy= (Kolophon P.9), chcthy= (Kolophon P.16)",
+    "confidenceStars": 1
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "rules": {
+      "R14": "Wurzel rotbraun ausgeführt und weitgehend textfrei; untere Zonen des Folios ohne Textbeschriftung.",
+      "R16": "Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts).",
+      "R38": "{plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E."
+    },
+    "illustrationType": "Ganzseitige Einzelpflanze mit zentralem Stängel; Text in zwei parallelen Spalten beidseitig der Pflanze, durch zahlreiche {plant}-Marker segmentiert.",
+    "plantMorphology": {
+      "radix": "Verzweigte Pfahlwurzel in rotbrauner Ausführung, mehrere seitliche Ausläufer, nach unten verjüngend.",
+      "caulis": "Einzelner aufrechter Stängel, grün, im oberen Bereich gegabelt, in kugeligen Blütenköpfen endend.",
+      "folia": "Gegenständige, gezähnte Blätter mit leicht eingerollten Rändern; grün; an mehreren Stängelknoten sitzend.",
+      "flosFructus": "2–3 kugelförmige Blütenköpfe in Blau; keine Einzelblütendetails erkennbar.",
+      "coloring": "Blattwerk grün; Wurzel rotbraun; Blüten blau; Stängel grün-grau."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f034r_tr.txt",
     "date": "1998-12-12",
