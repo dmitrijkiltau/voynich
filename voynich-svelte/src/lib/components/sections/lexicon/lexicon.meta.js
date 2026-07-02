@@ -33,6 +33,9 @@ export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
 /** Tokens that appear at two or more consecutive positions in at least one paragraph (R19 signal). */
 export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
 
+/** Auto-generated rule evidence: ruleId → folioId → noteText (build-time derived from transcriptions). */
+export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, string>>} */ ({});
+
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
@@ -51,6 +54,18 @@ for (const mod of Object.values(_folioModules)) {
 	                  : folioNum <= 40                                        ? null
 	                  :                                                         'B';
 
+	/** @type {{ para: string, colophonToken: string, agreed: number, total: number }[]} */
+	const _colophonParas = [];
+	/** @type {{ para: string, count: number }[]} */
+	const _daiinTripleParas = [];
+	/** @type {{ para: string }[]} */
+	const _daiinStarts = [];
+	/** @type {{ para: string, words: string, type: string, runLen: number }[]} */
+	const _repetitionEntries = [];
+	/** @type {{ para: string, words: string, type: string }[]} */
+	const _intensifyEntries = [];
+	let _sholMedial = 0, _sheolFinal = 0, _sheolOther = 0;
+
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);
 		const totalCount = Object.keys(variants).length;
@@ -67,6 +82,66 @@ for (const mod of Object.values(_folioModules)) {
 			if (info.tokens[i].word === info.tokens[i - 1].word) CONSECUTIVE_TOKENS.add(info.tokens[i].word);
 		}
 
+		// ── Auto-rule collection ──
+		if (info.isColophon) {
+			const colophonToken = info.tokens.filter(t => t.postMarkers.includes('colophon')).at(-1);
+			if (colophonToken) {
+				_colophonParas.push({ para, colophonToken: colophonToken.word, agreed: info.agreedCount, total: info.totalCount });
+			}
+		}
+		const daiinCount = info.tokens.filter(t => t.word === 'daiin').length;
+		if (daiinCount >= 3) {
+			_daiinTripleParas.push({ para, count: daiinCount });
+		}
+		if (info.tokens.length > 0 && info.tokens[0].word === 'daiin') {
+			_daiinStarts.push({ para });
+		}
+
+		// R15 Typ A + Typ B (gaps 1–5)
+		for (let i = 0; i < info.tokens.length; i++) {
+			if (i + 1 < info.tokens.length && info.tokens[i].word === info.tokens[i + 1].word) {
+				_repetitionEntries.push({ para, words: `${info.tokens[i].word}·${info.tokens[i + 1].word}`, type: 'A', runLen: 2 });
+			}
+			for (let gap = 2; gap <= 6; gap++) {
+				if (i + gap >= info.tokens.length) break;
+				if (info.tokens[i].word !== info.tokens[i + gap].word) continue;
+				let allGapDistinct = true;
+				for (let k = i + 1; k < i + gap; k++) {
+					if (info.tokens[k].word === info.tokens[i].word) { allGapDistinct = false; break; }
+				}
+				if (!allGapDistinct) continue;
+				const words = info.tokens.slice(i, i + gap + 1).map(t => t.word).join('·');
+				_repetitionEntries.push({ para, words, type: 'B', runLen: gap + 1 });
+			}
+		}
+		// R19 run-length + ABAB
+		let runStart = 0;
+		for (let i = 1; i <= info.tokens.length; i++) {
+			if (i < info.tokens.length && info.tokens[i].word === info.tokens[runStart].word) continue;
+			const runLen = i - runStart;
+			if (runLen >= 2) {
+				const words = info.tokens.slice(runStart, i).map(t => t.word).join('·');
+				const type = runLen === 2 ? '×2' : runLen === 3 ? '×3' : '×4+';
+				_intensifyEntries.push({ para, words, type });
+			}
+			runStart = i;
+		}
+		for (let i = 0; i + 3 < info.tokens.length; i++) {
+			if (info.tokens[i].word === info.tokens[i + 2].word &&
+			    info.tokens[i + 1].word === info.tokens[i + 3].word &&
+			    info.tokens[i].word !== info.tokens[i + 1].word) {
+				_intensifyEntries.push({ para, words: `${info.tokens[i].word}·${info.tokens[i + 1].word}·${info.tokens[i + 2].word}·${info.tokens[i + 3].word}`, type: 'ABAB' });
+			}
+		}
+		// R17 shol/sheol positions
+		for (const t of info.tokens) {
+			if (t.word === 'shol') _sholMedial++;
+			if (t.word === 'sheol') {
+				if (t.postMarkers.includes('lineEnd')) _sheolFinal++;
+				else _sheolOther++;
+			}
+		}
+
 		const seenInPara = new Set();
 		for (const tok of info.tokens) {
 			if (seenInPara.has(tok.word)) continue;
@@ -74,6 +149,47 @@ for (const mod of Object.values(_folioModules)) {
 			const majority = siglenWordSets.filter(({ words }) => words.has(tok.word)).map(({ s }) => s);
 			(TOKEN_INDEX[tok.word] ??= []).push({ folio, para, majority, agreedCount: majority.length, totalCount });
 		}
+	}
+
+	// ── Auto-rule aggregation ──
+	if (_colophonParas.length) {
+		const notes = _colophonParas.map(p => `${p.para}: ${p.colophonToken}= (${p.agreed}/${p.total})`).join('; ');
+		(AUTO_RULE_EVIDENCE['R11'] ??= {})[folio] = notes;
+	}
+	if (_daiinTripleParas.length) {
+		const notes = _daiinTripleParas.map(p => `${p.para}: ${p.count}× daiin`).join('; ');
+		(AUTO_RULE_EVIDENCE['R58'] ??= {})[folio] = notes;
+	}
+	if (_daiinStarts.length) {
+		const paras = _daiinStarts.map(p => p.para).join(', ');
+		(AUTO_RULE_EVIDENCE['R7'] ??= {})[folio] = `${_daiinStarts.length}× daiin am Zeilenanfang (${paras})`;
+	}
+	if (_repetitionEntries.length) {
+		const seen = new Set();
+		const notes = _repetitionEntries.filter(e => {
+			const key = `${e.para}:${e.words}`;
+			if (seen.has(key)) return false;
+			seen.add(key);
+			return true;
+		}).map(e => `${e.para}: ${e.words} (Typ ${e.type})`).join('; ');
+		(AUTO_RULE_EVIDENCE['R15'] ??= {})[folio] = notes;
+	}
+	if (_intensifyEntries.length) {
+		const seen = new Set();
+		const notes = _intensifyEntries.filter(e => {
+			const key = `${e.para}:${e.words}:${e.type}`;
+			if (seen.has(key)) return false;
+			seen.add(key);
+			return true;
+		}).map(e => `${e.para}: ${e.words} (${e.type})`).join('; ');
+		(AUTO_RULE_EVIDENCE['R19'] ??= {})[folio] = notes;
+	}
+	if (_sholMedial > 0 || _sheolFinal > 0) {
+		const parts = [];
+		if (_sholMedial > 0) parts.push(`shol medial ${_sholMedial}×`);
+		if (_sheolFinal > 0) parts.push(`sheol final ${_sheolFinal}×`);
+		if (_sheolOther > 0) parts.push(`sheol medial ${_sheolOther}×`);
+		(AUTO_RULE_EVIDENCE['R17'] ??= {})[folio] = parts.join(', ');
 	}
 }
 
@@ -161,6 +277,14 @@ for (const mod of Object.values(_folioModules)) {
 		(RULE_FOLIO_INDEX[ruleId] ??= []).push(folio);
 	}
 }
+// Merge auto-rule folios into RULE_FOLIO_INDEX
+for (const [ruleId, folioMap] of Object.entries(AUTO_RULE_EVIDENCE)) {
+	for (const folio of Object.keys(folioMap)) {
+		if (!RULE_FOLIO_INDEX[ruleId]?.includes(folio)) {
+			(RULE_FOLIO_INDEX[ruleId] ??= []).push(folio);
+		}
+	}
+}
 
 /**
  * Collects per-folio evidence snippets for a rule, sourced directly from each folio's
@@ -177,6 +301,15 @@ export function getRuleEvidenceFromFolios(ruleId) {
 		const note = data.iconographic?.rules?.[ruleId];
 		if (note === undefined) continue;
 		out.push({ folio: /** @type {string} */ (data.folio), note: note || '' });
+	}
+	// Append auto-rule evidence for folios without a manual note
+	const autoMap = AUTO_RULE_EVIDENCE[ruleId];
+	if (autoMap) {
+		for (const [folio, note] of Object.entries(autoMap)) {
+			if (!out.some(e => e.folio === folio)) {
+				out.push({ folio, note });
+			}
+		}
 	}
 	return out.sort((a, b) => _extFolioOrder(a.folio) - _extFolioOrder(b.folio));
 }

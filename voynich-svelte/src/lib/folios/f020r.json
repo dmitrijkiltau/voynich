@@ -23,7 +23,6 @@
     "hasPlantMarker": false,
     "rules": {
       "R14": "Kein {plant}-Marker in der Transkription (H/C/F übereinstimmend) — TOTUS-Präparat (Ganzpflanzen-Annotation, Korollar zu R14).",
-      "R15": "P.13: chor·chor·cheey·tchey= — Paradigma-Wiederholung Typ A (zwei identische chor-Token in unmittelbarer Folge vor Kolophon-Abschluss =); alle H/C/F einig.",
       "R60": "Layout Typ A (gesamter Textblock im oberen Seitenbereich; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene); RADIX (rötlich-braun, kompakt-knollig) vollständig textfrei (Ebene 1)."
     },
     "illustrationType": "Eine ganzseitige Pflanzendarstellung mit zwei verzweigten, gefiederten Stängeln; zentriert im unteren und mittleren Seitenbereich; der gesamte Textblock befindet sich im oberen Seitendrittel oberhalb der Pflanzenkrone.",

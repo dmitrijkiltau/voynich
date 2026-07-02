@@ -1,6 +1,6 @@
 import { FOLIO_PAGES } from './folio.data.js';
 import { ST_LABEL } from './folio-register.data.js';
-import { findQuire, trUrl } from '$lib/eva-utils.js';
+import { findQuire, trUrl, deriveParagraphInfo } from '$lib/eva-utils.js';
 import { MORPH_LABELS } from './folio-register.data.js';
 
 const _folioModules = import.meta.glob('../../../folios/*.json', { eager: true });
@@ -73,9 +73,20 @@ export function generateFolioMarkdown(folioId, data) {
     lines.push('');
     lines.push('---');
     lines.push('');
-    const rules = ico.rules?.length ? ` (${ico.rules.join(' / ')})` : '';
-    lines.push(`## Ikonographischer & Layout-Abgleich${rules}`);
+    const ruleIds = ico.rules ? Object.keys(ico.rules).sort((a, b) => {
+      const na = parseInt(a.replace(/\D/g, ''), 10) || 0;
+      const nb = parseInt(b.replace(/\D/g, ''), 10) || 0;
+      return na - nb;
+    }) : [];
+    lines.push('## Ikonographischer & Layout-Abgleich');
     lines.push('');
+    if (ruleIds.length) {
+      lines.push('**Regeln:**');
+      for (const id of ruleIds) {
+        lines.push(`- **${id}:** ${ico.rules[id]}`);
+      }
+      lines.push('');
+    }
 
     if (ico.illustrationType) {
       lines.push(`- **Illustrationstyp:** ${ico.illustrationType}`);
@@ -100,6 +111,29 @@ export function generateFolioMarkdown(folioId, data) {
     if (ico.r60) {
       const r60 = ico.r60;
       lines.push(`**R60:** ${r60.applicable ? 'aktiv' : 'nicht aktiv'} — ${r60.note}`);
+    }
+  }
+
+  // Transcription consensus
+  const paragraphs = data?.transcriptions?.paragraphs;
+  if (paragraphs) {
+    lines.push('');
+    lines.push('---');
+    lines.push('');
+    lines.push('## Transkription (Mehrheitskonsens)');
+    lines.push('');
+    for (const [para, variants] of Object.entries(paragraphs)) {
+      const info = deriveParagraphInfo(para, variants);
+      const line = info.tokens.map(t => {
+        let w = t.word;
+        for (const m of t.postMarkers) {
+          if (m === 'lineEnd') w += '-';
+          else if (m === 'colophon') w += '=';
+          else if (m === 'plant') w += '{plant}';
+        }
+        return w;
+      }).join('.');
+      lines.push(`- **${para}:** \`${line}\``);
     }
   }
 

@@ -29,7 +29,6 @@
     "layoutStructure": "Textblock in der oberen Seitenhälfte (P.1–P.7); drei {plant}-segmentierte Paragraphen (P.8–P.10) auf Blüten- und Blatthöhe der Illustration; kurzer Abschlusskolophon P.11. Pflanzenillustration nimmt die untere Seitenhälfte ein; Text und Illustration im mittleren Seitenbereich interleaved.",
     "rules": {
       "R14": "{plant}-Marker in P.8, P.9 und P.10 gliedern den Text horizontal in Diagnose-Indikation (links) und Therapie-Prognose (rechts) — Ebene 1; RADIX (horizontal, beige-bräunlich, walzenförmiges Rhizom) vollständig textfrei; FOLIA (tief-gelappt, grün) vollständig textfrei (Korollar 3).",
-      "R15": "qokchol·dar·qokchol in P.7 — Typ-B-Rahmendopplung (nominale Dopplung: X = qokchol, Zwischenterm = dar); H/C/F 3/3.",
       "R16": "P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen.",
       "R38": "Kein {plant}-Marker am Paragraphenanfang; alle {plant}-Marker erscheinen in medialer Zeilenposition oder am Beginn von Fortsetzungszeilen (nach `-`) — konform mit dem Quire-A/B-Muster.",
       "R60": "RADIX (horizontal, beige-bräunlich) vollständig textfrei; kein Terracotta-Rotmarker aktiv (Ebene-1-Farbsignal inaktiv); FOLIA vollständig textfrei (Korollar 3); Layout Typ C (Textblock P.1–P.7 im oberen Seitenbereich; P.8–P.10 {plant}-segmentiert auf Blüten-/Blatthöhe)."

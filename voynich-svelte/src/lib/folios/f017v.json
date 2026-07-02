@@ -20,7 +20,6 @@
     "hasPlantMarker": true,
     "rules": {
       "R14": "19 {plant}-Marker (P.1–P.9, P.11–P.16, P.18–P.19, P.21–P.22) gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.10, P.17, P.20, P.23 ohne {plant}-Marker.",
-      "R15": "P.6 belegt or·okaiin·or — Typ-B-Rahmendopplung (X·[ZT]·X; X=or, ZT=okaiin): oekor.or.okaiin.or.otaiin.d-{plant}; or an Position 2 und 4, okaiin an Position 3; 3/3 Transkriptoren-Konsens (H+C+F).",
       "R33": "7 qo-Formen im Spr.-A-Text (Quire C, emergierend): qoain+qopchaiin P.17; qokcheo+qokoiir P.11; qokeee P.22; qokeey P.8; qoaiin P.19.",
       "R34": "P.13 belegt sheol in Vollform am Paragraphenende (Spr. A): ykeor.chol.chol.cthol.chkor.sheol-{plant}; 3/3 Transkriptoren-Konsens (H+C+F).",
       "R35": "P.13 zeigt chol·chol·cthol·chkor·sheol — Dopplung chol·chol vor nachfolgender Todesformel sheol; 3/3 Transkriptoren-Konsens (H+C+F).",

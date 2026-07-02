@@ -22,7 +22,6 @@
   "iconographic": {
     "hasPlantMarker": true,
     "rules": {
-      "R19": "P.4: chol.daiin.daiin.chty — daiin·daiin-Dopplung in unmittelbarer Folge (Positionen 5–6); 4/4 Transkriptoren-Konsens (H/C/F/U).",
       "R51": "P.7: otchy.s.sheaiin-{plant} — s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls).",
       "R60": "Layout Typ A (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Bereich); RADIX (rund-knollig, hellbraun) ohne Textbelegung; FOLIA (Fiederblätter, tief türkis-grün) vollständig textfrei (Korollar 3); {plant}-Marker in P.5, P.6, P.7 referenzieren Triebspitzen-Zone."
     },
