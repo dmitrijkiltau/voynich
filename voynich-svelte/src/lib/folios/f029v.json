@@ -20,13 +20,14 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R35": "P.2: chol·chol in unmittelbarer Folge (H/C/F/U 4/4); P.3: chol·chol als Paragraphenbeginn (H/C/F/U 4/4). Zwei aufeinanderfolgende Paragraphen zeigen direkte chol-Dopplung ohne Brückentext (Typ A).",
-      "R38": "Alle 21 {plant}-Marker stehen in Innen- oder terminaler Position; kein Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster; der Pharmakopöe-Katalog in P.10–P.12 realisiert ausschließlich {plant}-terminale Segmente.",
-      "R60": "RADIX gelblich-braun, knotig, vollständig textfrei; kein Terracottafarbton (Korollar 1 nicht einschlägig). FOLIA tief gefiedert-dunkelgrün, in der unteren Seitenhälfte vollständig textfrei (Korollar 3 aktiv). Layout Typ A."
-    },
     "illustrationType": "Eine zentrierte Pflanzendarstellung mit verzweigtem, aufrechtem Stiel; tief gefiedert-gezähnte Grundblätter in der unteren Seitenhälfte; mehrere ovale bis konisch-geschlossene Fruchtkelche entlang der Stieläste; blaue Trichterblüte an der Stängelspitze; knotige Wurzel am unteren Seitenrand. Text im oberen Seitendrittel, durch 21 {plant}-Marker intensiv gegliedert.",
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R35": "P.2: chol·chol in unmittelbarer Folge (H/C/F/U 4/4); P.3: chol·chol als Paragraphenbeginn (H/C/F/U 4/4). Zwei aufeinanderfolgende Paragraphen zeigen direkte chol-Dopplung ohne Brückentext (Typ A)."
+    },
     "plantMorphology": {
       "radix": "Knotig-verzweigt; gelblich-braun; mehrere kurze, wulstige Ausläufer; keine Terracotta-Einfärbung.",
       "caulis": "Schlanker, aufrechter Hauptstiel in Beige; gabelt sich in der oberen Seitenhälfte in mehrere Fruchtäste.",

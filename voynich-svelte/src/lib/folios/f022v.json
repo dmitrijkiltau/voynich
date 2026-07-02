@@ -17,15 +17,16 @@
     "confidenceStars": 4
   },
   "iconographic": {
+    "illustrationType": "Einzelne ganzseitige Pflanze mit schlankem Hauptstengel, großen paarigen Wirtelblättern an mehreren Niveaus, keulenförmigem Blütenkolben am Apex (blau-ockerfarben) und markanter horizontal-stacheliger Rhizomwurzel.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": null,
     "rules": {
       "R16": "Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration — Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels.",
       "R30": "shotoly P.13 (4/4 H/C/F/U): sho-Präfix als Scheol-Lokalisierung (Scheol-Last hin); konform mit R30 — sho-Präfix bildet Todesform des Nomens ol (Joch/Last).",
-      "R38": "P.15 enthält post-Kolophon-{plant}: dory={plant} (4/4 H/C/F/U) — Kolophon-Abschluss (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}; f19v P.12: ytaiin={plant}). Alle übrigen {plant}-Marker medial oder terminal ohne Paragraphenanfangsposition.",
-      "R53": "daldalol= T.16 (4/4 H/C/F/U): dal·dal+ol — Subtyp A (doppelte Reduplikation des Schwäche-Terms mit nachfolgendem ol); Titellemma am Seitenrand.",
-      "R60": "Horizontal-stacheliges Rhizom in homogenem Terracotta-Rotbraun vollständig textfrei (Ebene 1); neue Attestierung — f22v war bisher nicht in der R60-Evidenzliste geführt."
+      "R53": "daldalol= T.16 (4/4 H/C/F/U): dal·dal+ol — Subtyp A (doppelte Reduplikation des Schwäche-Terms mit nachfolgendem ol); Titellemma am Seitenrand."
     },
-    "illustrationType": "Einzelne ganzseitige Pflanze mit schlankem Hauptstengel, großen paarigen Wirtelblättern an mehreren Niveaus, keulenförmigem Blütenkolben am Apex (blau-ockerfarben) und markanter horizontal-stacheliger Rhizomwurzel.",
     "plantMorphology": {
       "radix": "Horizontal ausgedehntes, stachelig-dorniges Rhizom in Terracotta-Rotbraun; Dornen seitlich abstehend; kleine ringförmige Verbindungselemente zwischen den Rhizomgliedern; vollständig ohne Textbedeckung.",
       "caulis": "Aufrechter, weißlich-cremefarbener Hauptstengel mit breiter, zwiebel-artig verdickter Basis (vertikal gerippt, grünlich getönt); Stengel schlank und langgestreckt.",

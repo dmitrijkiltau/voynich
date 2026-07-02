@@ -23,17 +23,23 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": false,
-    "rules": {
-      "R60": "RADIX (drei orange-braune, stachelbewehrte Rübenwurzeln) vollständig textfrei; Layout Typ A (gesamter Text im Apex über der Pflanzenzone, kein Text auf Stängel-, Blatt- oder Blütenebene); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege); keine {plant}-Marker = TOTUS-Präparat-Indiz (R60 Negativmarker). Ebene 1 (orange-braun)."
-    },
     "illustrationType": "Drei anatomisch verflochtene Pflanzen mit rübförmigen, bestachelten Wurzeln; blau-violette Sternblüten in einer dichten Blattkuppel; zwei Textblöcke im oberen Seitenquart, gesamte Pflanzenzone textfrei.",
+    "hasPlantMarker": false,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix",
+      "folia"
+    ],
+    "layoutType": "A",
     "plantMorphology": {
       "radix": "Drei orange-braune, rübförmige Hauptwurzeln mit aufwärts gerichteten Lateral-Dornen; unteres Dreiviertel der Seite; vollständig textfrei.",
       "caulis": "Kurze, aufrechte Stängelsegmente zwischen Wurzel und Blattkuppel; beige-gelblich; kein begleitender Text.",
       "folia": "Breite, gerundete Blätter zu einer dichten, domförmigen Kuppel zusammengefasst; zwei Blattpaare scheinbar zwischen je zwei Pflanzen geteilt (Stolfi: \"entwined leaves\"); vollständig textfrei.",
       "flosFructus": "Kleine blau-violette Sternblüten (fünfzählig), über die Blattkuppel verteilt; keine gesonderte Frucht- oder Samendarstellung.",
-      "coloring": "Orange-braun (RADIX, Reeds: b); beige-gelblich (CAULIS); grün (FOLIA); blau-violett (FLOS)."
+      "coloring": "Orange-braun (RADIX, Reeds: brown); beige-gelblich (CAULIS); grün (FOLIA); blau-violett (FLOS).",
+      "reedsColors": [
+        "brown"
+      ]
     },
     "layoutStructure": "Zwei Textblöcke im oberen Viertel der Seite: P.1–P.4 linksbündig (ca. 3,5 Zeilen), P.5–P.7 rechtsbündig (ca. 2,4 Zeilen; nach Stolfi). Kein Text im Pflanzenbereich. Layout Typ A (Apex-Text: gesamter Text über der Pflanzenzone). Keine {plant}-Marker — Ganzpflanzen-Präparat-Indiz (TOTUS, R60 Negativmarker)."
   },

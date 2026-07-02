@@ -20,13 +20,14 @@
     "confidenceStars": 5
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R29": "otor in P.12 in Schlussposition unmittelbar vor dem Quire-B-Abschlusskolophon sokar·oaorar= (P.13) — positive Prognose-Abschluss-Geste; H/C/F 3/3.",
-      "R38": "Kein {plant}-Marker am Absatzbeginn; alle Marker in Zeilen-Endposition (nach `-`) oder nach Kolophon-Marker (P.6: dairin={plant}); konform mit Quire-B-Regel.",
-      "R60": "RADIX (beige-braun, kompakt-oval) vollständig textfrei; kein Text in der unteren Pflanzenhälfte; FOLIA nicht illustriert — Korollar 3 nicht einschlägig; Layout: Textblock linksbündig dem Pflanzenumriss folgend, untere Seitenhälfte textfrei."
-    },
     "illustrationType": "Einzelpflanze mit mehreren Blütenstielen, die rechte Seitenhälfte von der Unterkante bis zum oberen Rand einnehmend; ein terminaler blauer Blütenkopf und vier seitliche dunkelrote Blütenköpfe.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": null,
+    "rules": {
+      "R29": "otor in P.12 in Schlussposition unmittelbar vor dem Quire-B-Abschlusskolophon sokar·oaorar= (P.13) — positive Prognose-Abschluss-Geste; H/C/F 3/3."
+    },
     "plantMorphology": {
       "radix": "Einfach-ovoide, kompakte Rübe in Beige-Hellbraun; sitzt aufrecht am unteren Bildrand; mehrere dünne, blasse Stiele erheben sich direkt aus dem Rübenkopf.",
       "caulis": "Mehrere schlanke, blasse bis weiße Stiele, die unverzweigt aus der Rübe aufsteigen und jeweils in einen Blütenkopf enden; kein ausgeprägter Hauptstamm.",

@@ -23,12 +23,14 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R38": "{plant}-Marker in P.1–P.5 stets mid-paragraph (nach Zeilenende-Marker `-`), nie am Paragraphenanfang — konform mit Quire-B-Muster (0 Anfangspositionen). P.6: terminales {plant} unmittelbar nach Kolophon-`=` (schold={plant}) — Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}). Bilaterales Layout: {plant}-Marker markiert Übergangspunkt linke → rechte Textspalte an der CAULIS-Linie.",
-      "R60": "RADIX (faserig-strahlend, warm orangebraun, RGB ≈ 179/152/125) vollständig textfrei; Layout Typ B (Textblock in Seitenmitte flankierend, RADIX im textfreien unteren Seitenquart); Korollar 3 (FOLIA/FLOS ebenfalls textfrei, 0 Gegenbelege). Ebene 1 (orangebraun)."
-    },
     "illustrationType": "Einzelpflanze mit großem domförmigem Blatt-/Samenkopf (alternierend grüne und orange-braune Schuppenblätter); blaue Blütenkrone am Apex; bilateraler Textblock beiderseits des zentralen CAULIS; faserig-strahlendes Wurzelsystem mit terminalen Knollen im unteren Seitenbereich.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix",
+      "folia"
+    ],
+    "layoutType": "B",
     "plantMorphology": {
       "radix": "Faserig-strahlendes Wurzelsystem; warm orangebraun pigmentiert (RGB ≈ 179/152/125) mit dunklen Tintenlinien; mehrere Lateral-Äste mit terminalen zylindrischen Knollen; unteres Seitenquart, vollständig textfrei.",
       "caulis": "Einzelner, schlanker Hauptstängel vertikal durch die Seitenmitte (x≈43–57 %); verbindet RADIX und Blattkuppel; bilateraler Textblock flankiert den Stängel beiderseits; kein Text direkt am Stängel.",

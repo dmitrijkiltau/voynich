@@ -1,10 +1,34 @@
 {
   "folio": "f5v",
   "overlays": [
-    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 140, "y": 215 },
-    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 125, "y": 175 },
-    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 100, "y": 135 },
-    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 135, "y": 75 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 140,
+      "y": 215
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 125,
+      "y": 175
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 100,
+      "y": 135
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 135,
+      "y": 75
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -26,15 +50,20 @@
   "iconographic": {
     "illustrationType": "Zentrierte Pflanze, ca. ¾ Foliohöhe; blass-grüner Lichthof im Hintergrund. Charakteristischer Schlaufen-Loop am Stängelapex (»Tennis-Racket«-Motiv, Stolfi-Titel). Textblock ausschließlich im oberen Foliobereich.",
     "hasPlantMarker": false,
-    "rules": {
-      "R60": "RADIX (dunkel terracotta) textfrei (Ebene 1)."
-    },
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": "A",
     "plantMorphology": {
       "radix": "Zwei kartoffelförmige Tuberkel neben dem Stängelansatz; dunkel terracottafarben bemalt; einige kurz-mittellange Faserwurzeln; textfrei.",
       "caulis": "Gerade, vertikal; charakteristische Schlaufe (Loop) knapp unterhalb des Apex; Stängelansatz mit kurzem ungefärbtem Scheidenring.",
       "folia": "Vier-lappig, gesägter Rand, mittellange dünne Stiele; naturalistisch gekrümmt; zentrale Blattader vorhanden; grün, teils mit roher dunkler Überbemalung; keine Text-Überdeckung.",
       "flosFructus": "Mehrere mittelkleine Blüten an Astenden, teils aufrecht, teils hängend; Kelch gerundet, hellfarbig (rosenähnlich); Petalen ca. 6, zungenförmig, ausgebreitet; dunkle Überbemalung füllt Blütenkern fast vollständig; Farbe Rot (Reeds).",
-      "coloring": "Grün (Blätter), Rot (Blüten), Terracotta/Dunkelbraun (RADIX)."
+      "coloring": "Grün (Blätter), Rot (Blüten), Terracotta/Dunkelbraun (RADIX).",
+      "reedsColors": [
+        "red"
+      ]
     },
     "layoutStructure": "6 Paragraphen (P.1–P.6) in einem kompakten Textblock (~5,5 Zeilen), ober- und unterjustiert. P.6 schließt mit Kolophon (otol.chol.dairodg=). Kein {plant}-Marker. CAULIS, FOLIA und RADIX stumm. Layout Typ A (gesamter Text auf Apex-Niveau, Pflanzenkörper textfrei)."
   },

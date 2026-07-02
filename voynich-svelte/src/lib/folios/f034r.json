@@ -20,13 +20,16 @@
     "confidenceStars": 1
   },
   "iconographic": {
+    "illustrationType": "Ganzseitige Einzelpflanze mit zentralem Stängel; Text in zwei parallelen Spalten beidseitig der Pflanze, durch zahlreiche {plant}-Marker segmentiert.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": null,
     "rules": {
       "R14": "Wurzel rotbraun ausgeführt und weitgehend textfrei; untere Zonen des Folios ohne Textbeschriftung.",
       "R16": "Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts).",
       "R38": "{plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E."
     },
-    "illustrationType": "Ganzseitige Einzelpflanze mit zentralem Stängel; Text in zwei parallelen Spalten beidseitig der Pflanze, durch zahlreiche {plant}-Marker segmentiert.",
     "plantMorphology": {
       "radix": "Verzweigte Pfahlwurzel in rotbrauner Ausführung, mehrere seitliche Ausläufer, nach unten verjüngend.",
       "caulis": "Einzelner aufrechter Stängel, grün, im oberen Bereich gegabelt, in kugeligen Blütenköpfen endend.",

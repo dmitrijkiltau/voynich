@@ -20,19 +20,27 @@
     "confidenceStars": 1
   },
   "iconographic": {
+    "illustrationType": "Eine zentrierte, ganzseitige Pflanze mit aufrechtem Hauptstängel, alternierenden Seitenästen und mehreren globulären Blütenköpfen; kein Hintergrundornament.",
     "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": null,
     "rules": {
       "R16": "Typ 1 (Horizontal-Mehrsegment): Paragraphen P.1–P.10 enthalten je zwei bis vier {plant}-Marker auf annähernd gleicher Zeilenhöhe; jeder Marker kennzeichnet einen lateralen Pflanzenast oder Blütenknoten. Die Textblöcke werden dadurch in Diagnose-, Brücken- und Prognosesegmente unterteilt.",
       "R21": "P.6 okar.chdy={plant} — interner Abschnittskolophon (= unmittelbar vor terminalem {plant}-Marker; H/C/F/U 4/4 einig auf =-Position). P.11 tar.al.keey.oram= — finaler Abschlusskolophon ohne nachfolgendes {plant} (C/H/U 3/4 einig; F bündelt Tokens).",
       "R38": "Kein {plant}-Marker in Paragraphenanfangsposition (P.1–P.11); alle Marker in medialer oder terminaler Paragraphenposition — konform mit dem pre-Quire-C-Muster. P.6 realisiert die dokumentierte Schlussformel-Variante (= unmittelbar vor {plant}); strukturell parallel zu f2r P.7, f11v P.6, f13v P.10 u. a."
     },
-    "illustrationType": "Eine zentrierte, ganzseitige Pflanze mit aufrechtem Hauptstängel, alternierenden Seitenästen und mehreren globulären Blütenköpfen; kein Hintergrundornament.",
     "plantMorphology": {
       "radix": "Mehrfach verzweigtes Wurzelsystem mit aufwärts geschwungenen Seitenwurzeln; in grün-braunen Tönen gehalten.",
       "caulis": "Aufrechter, schlanker Hauptstängel mit alternierenden Seitenästen; grün grundiert mit hellbrauner Längsaderung.",
       "folia": "Lanzettlich bis fiedrig gelappte Blätter, alternierend an Stängel und Ästen angeordnet; Blattspreiten mittelgroß, grün.",
       "flosFructus": "Mehrere rundlich-halbkugelige Blütenköpfe an den Astenden; Typus der Dipsacaceae.",
-      "coloring": "Überwiegend grün; Stängel und Wurzel mit bräunlich-ockerfarbenen Akzenten; einzelne Bereiche hellblau-grau lasiert (Reeds: green, tan, blue)."
+      "coloring": "Überwiegend grün; Stängel und Wurzel mit bräunlich-ockerfarbenen Akzenten; einzelne Bereiche hellblau-grau lasiert (Reeds: green, tan, blue).",
+      "reedsColors": [
+        "green",
+        "tan",
+        "blue"
+      ]
     },
     "layoutStructure": "Elf Paragraphen umschließen die Illustration. P.1–P.10 tragen je zwei bis vier interne {plant}-Marker, die Textsegmente an Pflanzenteilgrenzen ausrichten. P.11 ist ein markierloser Abschlusskolophon. P.6 endet mit internem Abschnittskolophon okar.chdy={plant}. Kein {plant}-Marker in Paragraphenanfangsposition."
   },

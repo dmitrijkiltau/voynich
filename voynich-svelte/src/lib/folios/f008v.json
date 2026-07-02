@@ -1,10 +1,34 @@
 {
   "folio": "f8v",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
-    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 50,
+      "y": 35
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 50,
+      "y": 15
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -22,10 +46,14 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte, ganzseitige Pflanze (leicht links versetzt), die den gesamten Mittelbereich des Folios einnimmt; blass-blaugrüner Dreieckslicht­hof hinter dem oberen Pflanzenteil.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": null,
     "rules": {
       "R18": "",
-      "R21": "",
-      "R60": "RADIX orange/braun, textfrei — Kor. 3 (Beleg 15); Text in Segmenten zwischen Blattniveaus (Typ D)."
+      "R21": ""
     },
     "plantMorphology": {
       "radix": "Orange/braune, faserig-verzweigte Wurzel an der Basis; vollständig textfrei.",

@@ -13,20 +13,27 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
     "illustrationType": "Eine einzelne Pflanze mit vierblättrigem Blattquirl am Stängelende und einer aufrechten, lanzettlichen Blütenknospe; goldockerfarben strukturierte Fruchtregion im oberen rechten Seitenbereich; Textblock oben links.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix",
+      "caulis",
+      "folia"
+    ],
+    "layoutType": null,
     "plantMorphology": {
       "radix": "Fächerförmig ausgebreitete, dünne Faserwurzeln; orange-rotbraun gefärbt (Reeds: green, tan); textfrei.",
       "caulis": "Einzelner schlanker, aufrechter Stängel; blassweißlich; textfrei.",
       "folia": "Vier breit-ovale, ganzrandige Blätter in einem Quirl am oberen Stängelende; satte dunkelgrüne Farbe; glatte Oberfläche; auf dem linken unteren Blatt ein ovaler dunkler Fleck (möglicherweise Beerenabdruck oder Loch); vollständig textfrei.",
       "flosFructus": "Eine aufrechte, schmale, weißliche Blütenknospe mit gespreizten Hüllblättern am Stängelapex. Im oberen rechten Seitenbereich eine goldockerfarben-bräunliche, gegliedert-gerollte Frucht- oder Infloreszenzsstruktur mit abgerundeten Lobuli.",
-      "coloring": "Blätter kräftig dunkelgrün; Stängel blass-weiß; Blütenknospe weiß-creme; Wurzeln orange-rotbraun; Fruchtstruktur goldockerfarben (Reeds: green, tan)."
+      "coloring": "Blätter kräftig dunkelgrün; Stängel blass-weiß; Blütenknospe weiß-creme; Wurzeln orange-rotbraun; Fruchtstruktur goldockerfarben (Reeds: green, tan).",
+      "reedsColors": [
+        "green",
+        "tan"
+      ]
     },
-    "layoutStructure": "12 Paragraphen (P.1–P.12); einspaltiger Textblock im oberen linken Foliobereich, seitlich des aufrechten Stängels. P.1–P.11 enden je mit einem {plant}-Marker. P.12 ist das Schlusskolophon (daiin·cthor·chol·chor=) ohne {plant}-Marker. Pflanze füllt den rechten und unteren Foliobereich; FOLIA-Quirl unterhalb des Textblocks; Fruchtregion oberhalb im rechten Seitenrand.",
-    "rules": {
-      "R14": "{plant}-Marker in P.1–P.11 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); P.12 als Schlusskolophon ohne {plant}-Marker (chor= als terminaler Kolophon-Marker); RADIX (orange-rotbraun, fächerförmige Faserwurzeln) textfrei (Ebene 1).",
-      "R60": "RADIX (orange-rotbraun, fächerförmig) vollständig textfrei (Ebene 1); FOLIA (vier breit-ovale Blätter im Quirl) vollständig textfrei (Korollar 3); einspaltiger Textblock links/oben, Pflanzenillustration rechts/unten."
-    }
+    "layoutStructure": "12 Paragraphen (P.1–P.12); einspaltiger Textblock im oberen linken Foliobereich, seitlich des aufrechten Stängels. P.1–P.11 enden je mit einem {plant}-Marker. P.12 ist das Schlusskolophon (daiin·cthor·chol·chor=) ohne {plant}-Marker. Pflanze füllt den rechten und unteren Foliobereich; FOLIA-Quirl unterhalb des Textblocks; Fruchtregion oberhalb im rechten Seitenrand."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f015v_tr.txt",

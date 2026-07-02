@@ -20,12 +20,11 @@
     "confidenceStars": 3
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R38": "Alle sechs {plant}-Marker (P.3, P.5, P.6, P.7, P.8, P.9) stehen in Innen- oder terminaler Position innerhalb des jeweiligen Paragraphen; kein {plant}-Marker am Paragraphenbeginn. Konform mit dem Quire-D-Muster.",
-      "R60": "RADIX hell-beige, vollständig textfrei; kein Terracottafarbton vorhanden (Korollar 1 nicht einschlägig). FOLIA großflächig grün-blaugrün, vollständig textfrei (Korollar 3 aktiv). Layout Typ C."
-    },
     "illustrationType": "Eine zentrierte Pflanzendarstellung mit schlankem, aufrechtem Hauptstiel; breite, stark gekräuselte Blattrosette in der Seitenmitte; schlanke, rötlichbraune Ährenblüte am Stängelscheitel; feinfaseriges Wurzelsystem am unteren Seitenrand. Text im oberen Seitendrittel konzentriert; {plant}-Marker in P.3 und P.5–P.9 gliedern den mittleren Textbereich.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "C",
     "plantMorphology": {
       "radix": "Feinfaserig, hell-beige; mehrere strahlenförmige Wurzelstränge; keine Farbgebung in Braun- oder Terracotta-Tönen.",
       "caulis": "Schlanker, aufrechter Hauptstiel in hellem Beige-Weiß; leicht geschwungen; trägt die Blattrosette in der Seitenmitte.",

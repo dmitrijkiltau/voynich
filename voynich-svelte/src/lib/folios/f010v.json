@@ -1,10 +1,34 @@
 {
   "folio": "f10v",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
-    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 50,
+      "y": 35
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 50,
+      "y": 15
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -26,18 +50,20 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": false,
-    "rules": [
-      "R14",
-      "R21"
-    ],
     "illustrationType": "Eine einzelne, an den unteren und rechten Foliorand reichende Pflanze, etwa zwei Drittel der Foliohöhe einnehmend. Zwei links- und rechtsbündig gesetzte Textblöcke direkt oberhalb der Pflanze.",
+    "hasPlantMarker": false,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R21": ""
+    },
     "plantMorphology": {
       "radix": "Verzweigtes, beige-bräunliches Wurzelgeflecht mit mehreren fingerartigen Auswüchsen.",
       "caulis": "Zwei parallele, bogenförmig nach außen geneigte Stängel.",
       "folia": "Breite, geriffelte, wellenrandige Blätter in alternierender Anordnung an beiden Stängeln.",
       "flosFructus": "Je eine endständige, nickende, tiefblaue Glockenblüte pro Stängel.",
-      "coloring": "Blau (Blüten), Grün (Blätter), Beige-Braun (Wurzel)"
+      "coloring": "Blau (Blüten), Grün (Blätter), Beige-Braun (Wurzel)."
     },
     "layoutStructure": "Layout Typ A (Apex-Text). Kein {plant}-Marker gesetzt — Ganzpflanzen-Präparat (TOTUS, R14-Korollar); Text endet oberhalb der Pflanze ohne Bezug zu einzelnen Pflanzenteilen."
   },

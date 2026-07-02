@@ -12,6 +12,8 @@ Alles weitere befindet sich in der Mapping-Datei und weiteren Quellen.
 
 Die Mapping-Datei ist ein gerenderter Export — kein editierbares Quelldokument. Bestimmte Felder werden beim Build automatisch berechnet.
 
+**Automatisch abgeleitete Regeln (niemals manuell setzen, siehe Folio Markdown für Details):** `R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R41`, `R43`, `R58`, `R60`.
+
 ---
 
 ## Schema
@@ -38,7 +40,10 @@ ANALYSIS_PHARMACOLOGY: Augenwasser, entzündungshemmend
 ANALYSIS_SIGNALS: ytoain=, saiin, aiin 8+ Komposita
 ANALYSIS_STARS: ★★★★★
 ICONOGRAPHIC_HAS_PLANT_MARKER: true
-ICONOGRAPHIC_RULES: R14,R16,R38,R60
+ICONOGRAPHIC_HAS_RED_STRUCTURE: true
+ICONOGRAPHIC_TEXT_FREE_ZONES: radix,folia
+ICONOGRAPHIC_LAYOUT_TYPE: A
+ICONOGRAPHIC_RULES: R16
 ICONOGRAPHIC_ILLUSTRATION_TYPE: Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik.
 ICONOGRAPHIC_PLANT_MORPHOLOGY:
 - RADIX: ...
@@ -73,10 +78,7 @@ TARGET: FOLIO f2r
 ACTION: REPLACE
 FIELDS: iconographic.rules
 VALUES:
-- R14: Wurzel dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei (Ebene 1) — »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« nach Stolfi.
 - R16: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.
-- R38: {plant} steht nicht am Paragraphenanfang (konform mit Quire A); Ausnahme P.7, das mit chol.dan={plant} endet — Kolophon-Abschluss (=) geht dem terminalen {plant} unmittelbar voraus.
-- R60: RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3).
 ```
 
 Negativ-Befunde (`applicable=false`) werden NICHT als `ICONOGRAPHIC_RULES`-Eintrag geführt.
@@ -91,6 +93,8 @@ VALUE: f2r
 ```
 
 `ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
+
+`ICONOGRAPHIC_HAS_RED_STRUCTURE`, `ICONOGRAPHIC_TEXT_FREE_ZONES`, `ICONOGRAPHIC_LAYOUT_TYPE`, `ICONOGRAPHIC_REEDS_COLORS` (Subfeld von `PLANT_MORPHOLOGY`) sowie die Regeln `R14`, `R38`, `R60` in `ICONOGRAPHIC_RULES` werden automatisch aus den vorhandenen Daten abgeleitet (`scripts/migrate-iconographic-fields.mjs`, `src/lib/components/sections/lexicon/lexicon.meta.js`) und müssen nicht manuell gepflegt werden.
 
 ---
 
@@ -149,7 +153,7 @@ VALUES:
 
 **Felder:**
 - `de`: nur deutsche Bedeutung, keine morphologische Analyse oder Kontextinformationen
-- `rulesApplied`: nur manuell bestätigte Regeln (R2, R19, R41, R43 nicht eintragen — automatisch)
+- `rulesApplied`: nur manuell bestätigte Regeln (R2, R7, R11, R14, R15, R17, R19, R38, R41, R43, R58, R60 nicht eintragen — automatisch)
 - `uncertain`: nur für Präfixe bei uneindeutiger morphologischer Analyse
 - `register`: `medizinisch` | `balneologisch` | `botanisch` | `astronomisch` | `pharmakologisch` | `ikonographisch` | `Pigment` | `Zutaten` | `temporal`
 - `textFunc`: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`

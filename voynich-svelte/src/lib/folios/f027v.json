@@ -20,14 +20,17 @@
     "confidenceStars": 4
   },
   "iconographic": {
+    "illustrationType": "Einzelne, großflächige, verzweigte Kräuterpflanze, die annähernd die gesamte Seite ausfüllt; vier bis fünf Blütenköpfe mit weißen Strahlenblüten und rotem Mittelpunkt; Textblock ausschließlich im oberen Foliobereich.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": null,
     "rules": {
       "R14": "Knolliger Wurzelstock am unteren Blattrand vollständig textfrei (Ebene 1).",
       "R16": "P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens.",
       "R33": "qoky P.5 (3/4 Transkriptoren: F/H/U; C unlesbar) belegt qo--Präfix in Sprache A, Quire D.",
       "R56": "sho·sho P.7 (4/4 Transkriptoren: C/F/H/U schreiben übereinstimmend sho.sho als zwei eigenständige Token an Positionen 1 und 2) — direkte Wortwiederholung ohne Brückenpartikel."
     },
-    "illustrationType": "Einzelne, großflächige, verzweigte Kräuterpflanze, die annähernd die gesamte Seite ausfüllt; vier bis fünf Blütenköpfe mit weißen Strahlenblüten und rotem Mittelpunkt; Textblock ausschließlich im oberen Foliobereich.",
     "plantMorphology": {
       "radix": "Knolliger, braun-gelber Wurzelstock mit kurzen lateralen Verzweigungen; unterer Foliobereich ohne Beschriftung.",
       "caulis": "Mehrere helle, verzweigte Äste, die sich aus einem gemeinsamen Stamm entwickeln; blassbraun-beige gefärbt.",

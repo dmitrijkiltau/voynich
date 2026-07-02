@@ -1,10 +1,34 @@
 {
   "folio": "f7v",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
-    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 50,
+      "y": 35
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 50,
+      "y": 15
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -21,17 +45,24 @@
   "iconographic": {
     "illustrationType": "Einzelpflanze, vom unteren Foliorand bis etwa drei Viertel der Foliohöhe reichend; Grundrosette aus gefleckten Blättern, aufsteigender Stängel mit alternierenden Blättern und rötlich-orangen Knospen, faserige orange-tan Wurzel am unteren Rand.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": null,
     "rules": {
-      "R14": "",
-      "R16": "",
-      "R60": "RADIX orange-tan, textfrei (Ebene 1); FOLIUM textfrei (Korollar 3)."
+      "R16": ""
     },
     "plantMorphology": {
       "radix": "Orange-tan, am unteren Stängelende in mehrere feine Fasern auslaufend; Stängelbasis vor der Wurzel deutlich abgeknickt; textfrei.",
       "caulis": "Grün, aufrecht, schlank, mit deutlichem Knick an der Basis; oberes Drittel trägt alternierend kleine ovale Blätter.",
       "folia": "Zweischichtige Rosette — äußerer Kranz aus größeren dunkelgrünen, innerer Kranz aus blasseren/weißlichen ovat-lanzettlichen Blättern; jedes Blatt mit einem einzelnen dunklen ovalen Fleck nahe der Spreitenmitte sowie fein bewimpertem Rand.",
       "flosFructus": "Drei bis vier rötlich-orange ovale Knospen am oberen Stängeldrittel, in Form, Fleckmuster und bewimpertem Rand den Blättern entsprechend; Knospenzone unterbricht P.7–P.9 ({plant}-Marker).",
-      "coloring": "Grün + rötlich-orange (Knospen) + orange-tan (Wurzel); Reeds: red, green."
+      "coloring": "Grün + rötlich-orange (Knospen) + orange-tan (Wurzel); Reeds: red, green.",
+      "reedsColors": [
+        "red",
+        "green"
+      ]
     },
     "layoutStructure": "9 Paragraphen (P.1–P.9); zwei Textblöcke: oberer Block P.1–P.5 (Rosettenzone, keine {plant}-Unterbrechung; Zwischenkolophon P.5 tcheey=) und unterer Block P.6–P.9 (Knospenzone; P.6 ununterbrochen, P.7–P.9 durch {plant}-Marker unterbrochen; Schlusskolophon P.9 daiin=). Keine Titelzeile. Stolfi: \"last three lines of the second paragraph are interrupted by the plant's flowers\"."
   },

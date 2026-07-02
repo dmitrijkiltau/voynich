@@ -20,21 +20,25 @@
     "confidenceStars": 3
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "P.1–P.4: mediale {plant}-Marker gliedern Text bilateral in Diagnose/Indikation (links) und Therapie/Prognose (rechts) — Ebene 1; P.7–P.18: terminale {plant}-Marker auf unterschiedlichen Stängelhöhen — Ebene 2 (vertikale Pflanzenteil-Annotation); RADIX (grün, horizontale Linien) vollständig textfrei; Ebene-1-Farbmarkierung nicht aktiv (kein Terracotta-Rot); FOLIA vollständig textfrei (Korollar 3 aktiv).",
-      "R16": "P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v.",
-      "R28": "P.4 ytsho = y- + t- + sho (Scheol-Stamm); H/C/F 3/3 einig; Corpus-Erstbeleg; Position unmittelbar vor {plant}-Marker in Diagnoseposition (schor.dshor.ytsho.dain-{plant}).",
-      "R38": "P.19 dol.dchol.da!n={plant} (H/C) bzw. dol.dchol!da-r={plant} (F): Kolophon-Abschlusszeichen (=) unmittelbar vor terminalem {plant}-Marker; Schlussformel-Variante konform mit Quire-D-Muster (vgl. f13v P.10: dal={plant}; f22v P.15: dory={plant}; f28v P2.9: dar={plant}); kein {plant}-Marker am Paragraphenanfang auf diesem Folio.",
-      "R60": "RADIX (grün, horizontale Linien) vollständig textfrei; Ebene-1-Farbmarkierung nicht aktiv (kein Terracotta/Dunkelrot); FOLIA (ovale Blätter, dunkelgrün) vollständig textfrei (Korollar 3 aktiv); Layout Typ D/C (bilateral im oberen Block, unilateral-links im unteren Block)."
-    },
     "illustrationType": "Eine ganzseitige, aufrechte und reich verzweigte Pflanze, rechts positioniert; Text beiderseits im oberen Folio­bereich (bilateral) und unilateral-links im unteren Bereich.",
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": "D",
+    "rules": {
+      "R16": "P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v.",
+      "R28": "P.4 ytsho = y- + t- + sho (Scheol-Stamm); H/C/F 3/3 einig; Corpus-Erstbeleg; Position unmittelbar vor {plant}-Marker in Diagnoseposition (schor.dshor.ytsho.dain-{plant})."
+    },
     "plantMorphology": {
       "radix": "Vereinfachte horizontale Linien in Grün am unteren Blattrand; mehrere parallele Striche angedeutet; Farbe identisch mit FOLIA-Grün; kein Terracotta/Rot.",
       "caulis": "Aufrechter, mittelstarker Stängel in hellem Ockertan; mehrere wechselständig angeordnete Seitenäste über vier Höhenebenen; Astgabelungen deutlich markiert.",
       "folia": "Breite, ovale bis elliptische Blätter in sattem Grün; gegenständig, kurzgestielt; glatter Blattrand; vier bis sechs Blattpaare pro Zweig sichtbar.",
       "flosFructus": "Kleine, dichte Blütenköpfe in Blau an Zweigspitzen und einzelnen Seitenästen; je mehrere Einzelblüten pro Köpfchen mit gelbem Mittelpunkt; insgesamt ca. fünf Blütenköpfe auf unterschiedlichen Astebenen.",
-      "coloring": "Blüten blau, Blätter dunkelgrün, Stängel und Äste ocker-tan, Wurzel grün (farblich identisch mit FOLIA; kein Rot/Terracotta). Reeds: blue, tan."
+      "coloring": "Blüten blau, Blätter dunkelgrün, Stängel und Äste ocker-tan, Wurzel grün.",
+      "reedsColors": [
+        "blue",
+        "tan"
+      ]
     },
     "layoutStructure": "Zweizoniger Aufbau. Oberer Block (P.1–P.5): bilateraler Text beiderseits des Hauptstängels auf Blüten- und Kronenhöhe; {plant}-Marker in P.1–P.4 jeweils medial (Diagnose links / Therapie rechts). P.5 interner Kolophon (qotchy.qokchy.daiin=) ohne {plant}-Marker. P.6 (fcho.tchey.chedy-) Brückenzeile ohne {plant}. Unterer Block (P.7–P.19): unilateral-links, vertikale Reihe kurzer Paragraphen; jeder Paragraph terminiert mit {plant} am zugehörigen Stängelknoten auf unterschiedlicher Höhe. P.19 Schlusskolophon (da!n={plant} H/C; da-r={plant} F). RADIX vollständig textfrei; FOLIA vollständig textfrei."
   },

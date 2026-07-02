@@ -1,7 +1,14 @@
 {
   "folio": "f1r",
   "overlays": [
-    { "id": "illustration", "type": "layout", "label": "Erased Key", "x": 165, "y": 60, "desc": "Dreispaltige Tabelle (A–Z, Voynich-Zeichen, versetzte dritte Spalte) nach Reeds (1994)" }
+    {
+      "id": "illustration",
+      "type": "layout",
+      "label": "Erased Key",
+      "x": 165,
+      "y": 60,
+      "desc": "Dreispaltige Tabelle (A–Z, Voynich-Zeichen, versetzte dritte Spalte) nach Reeds (1994)"
+    }
   ],
   "registerType": "declarative",
   "languageClass": "A",
@@ -19,6 +26,9 @@
   "iconographic": {
     "illustrationType": "Reiner Prosatext ohne Kräuterbild — Haskama-Typ: vier Absätze (P1–P4) mit rechtsbündigen Titeln (T1–T4) und roten Großinitialen &252/&253 (P2/P3)",
     "hasPlantMarker": false,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": null,
     "rules": {
       "R3": "ykal, ykaiin, yshey, ycho, yto, ycheey"
     },

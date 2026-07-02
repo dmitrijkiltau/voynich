@@ -17,14 +17,15 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "{plant}-Marker in P.1–P.12 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); RADIX (goldbraun-faserig) vollständig textfrei; P.8 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe.",
-      "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
-      "R36": "P.6: dar.dar — direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A.",
-      "R60": "RADIX (goldbraun, faserig-strahlend) vollständig textfrei (Ebene 1); FOLIA (elliptisch-lanzettlich, grün) vollständig textfrei (Korollar 3); Layout Typ C (Text auf Blüten-/Kronenhöhe, untere Pflanzenzone textfrei)."
-    },
     "illustrationType": "Ganzseitige Pflanzenillustration, rechtsseitig positioniert; Terminalblüte an der Stängelspitze mit einer rot-weißen Nebenknospe am Seitenast; Hintergrund mit blassblauem Pflanzenschatten-Ornament.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "C",
+    "rules": {
+      "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
+      "R36": "P.6: dar.dar — direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A."
+    },
     "plantMorphology": {
       "radix": "Faserig-strahlende Wurzel in goldbraun-ockerfarbener Pigmentierung, mehrfach gabelig verzweigt.",
       "caulis": "Aufrechter, unverzweigter Stängel, grün pigmentiert; ein kurzer Seitenast mit Knospe.",

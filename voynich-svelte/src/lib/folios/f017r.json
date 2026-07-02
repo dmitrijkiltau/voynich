@@ -17,14 +17,15 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "{plant}-Marker an P.4, P.5, P.7 (×3), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); 8 Marker gesamt.",
-      "R16": "P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.",
-      "R33": "9 qo-Formen im Spr.-A-Text (Quire C, emergierend): qodam P.3; qodar+qodcthy P.2; qody P.5; qofcho+qokcheor P.6; qokchy P.7; qokol+qor P.4.",
-      "R60": "RADIX (rötlichbraun, mit zwei diamantförmig-roten augenartigen Einschlüssen) vollständig textfrei (Ebene 1); Layout Typ D (Text interweaved mit Blattsegmenten entlang des Stängels)."
-    },
     "illustrationType": "Einzelne aufrechte Pflanze mit drei endständigen, dunkelvioletten Blütenköpfen, seitenhoch rechts im Folio, ohne Hintergrundornamentik.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "D",
+    "rules": {
+      "R16": "P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.",
+      "R33": "9 qo-Formen im Spr.-A-Text (Quire C, emergierend): qodam P.3; qodar+qodcthy P.2; qody P.5; qofcho+qokcheor P.6; qokchy P.7; qokol+qor P.4."
+    },
     "plantMorphology": {
       "radix": "Dünne, strahlenförmig ausfasernde Wurzeln in rötlichbrauner Farbe; zwei diamantförmige, rot umrandete augenartige Einschlüsse im Wurzelbereich.",
       "caulis": "Einzelner gerader grüner Hauptstamm, der sich im oberen Drittel in drei Blütenstiele verzweigt.",

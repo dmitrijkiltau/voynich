@@ -20,12 +20,11 @@
     "confidenceStars": 3
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R38": "{plant}-Marker stehen in P.1–P.9 ausschließlich als Binnentrennzeichen innerhalb der Paragraphen, nicht am Beginn einer Zeile; Paragraph P.10 schließt mit otal={plant} (Kolophon-Abschlussformel mit nachgestelltem {plant}-Marker).",
-      "R60": "Rötlich-terrakottafarbene Wurzel vollständig textfrei (Ebene 1); Layout Typ C (gesamter Textblock im oberen Seitenbereich; Pflanzenzone im unteren Zweidrittel ohne Textbedeckung); keine {plant}-Marker auf Stängel- oder Blattebene."
-    },
     "illustrationType": "Einzelne aufrechte Pflanze auf textlosem Hintergrund; Textblock im oberen Seitenbereich; Pflanzendarstellung in der unteren Zweidrittelzone.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "C",
     "plantMorphology": {
       "radix": "Rötlich-terrakottafarbene, mehrfach gespaltene Knollenwurzel mit vier bis fünf schlanken, fadenförmigen Ausläufern; Farbton homogen; Oberfläche ohne Texturdetail.",
       "caulis": "Einzelner aufrechter Hauptstamm, als Linienzeichnung ausgeführt; gabelt sich im oberen Drittel in zwei Äste, die je eine Fruchttraube tragen.",

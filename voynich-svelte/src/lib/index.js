@@ -107,12 +107,7 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Folios f25r, f30v korrigiert.',
-		'Folios f31r, f31v, f32r und f32v auditiert.',
-    'Sidebar entfernt, zweite Navbar stattdessen.',
-    'FolioImageViewer verbessert (Thumbnails, Features).',
-    'MarkdownPage und Lexikon-Sektionen überarbeitet.',
-    'Weitere Korrekturen.',
+    'Die Regeln R2, R7, R11, R14, R15, R17, R19, R38, R41, R43, R58 und R60 werden automatisch abgeleitet.'
   ],
   date: 'Juni 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

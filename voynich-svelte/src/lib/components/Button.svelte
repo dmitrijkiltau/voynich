@@ -35,8 +35,9 @@
     href = '',
     target = '',
     onclick = undefined,
-    children,
+    class: extraClass = '',
     icon = undefined,
+    children,
     ...restProps
   } = $props();
 
@@ -66,7 +67,7 @@
 <a
   {href}
   {target}
-  class={classes}
+  class={`${classes} ${extraClass}`}
   {title}
   {onclick}
   {...restProps}

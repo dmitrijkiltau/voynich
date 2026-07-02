@@ -20,21 +20,26 @@
     "confidenceStars": 1
   },
   "iconographic": {
-    "hasPlantMarker": true,
     "illustrationType": "Einzelpflanze, ganzseitig zentriert; Text umschließt die Illustration von oben, links und rechts.",
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": null,
+    "rules": {
+      "R39": "P.7 endet mit okeeey= — kanonisches Kolophon-Finale mit =-Marker; dar.chos als Einleitung des Kolophons."
+    },
     "plantMorphology": {
       "radix": "Gabelförmige, zweiästige Wurzel in humanoid-anthropomorpher Gestalt; die zwei Hauptäste bilden stilisierte Gliedmaßen; die Wurzel nimmt die untere Bildhälfte ein; helle Beige/Braun-Tönung, keine Rotfärbung erkennbar.",
       "caulis": "Aufrechter Zentralstiel, von der Wurzelbasis aufsteigend; kurz und gedrungen unterhalb der Blattrosette.",
       "folia": "Große, lanzettlich bis oval-gestreckte Blätter in rosettenartiger Anordnung um den Stiel; Oberfläche leicht gewellt; grüne Tönung (Reeds: green).",
       "flosFructus": "Keine Blüten- oder Fruchtdarstellung erkennbar.",
-      "coloring": "Grün (Blätter), helles Beige/Braun (Wurzel); Gesamtton: tan, green (Reeds)."
+      "coloring": "Grün (Blätter), helles Beige/Braun (Wurzel); Gesamtton: tan, green.",
+      "reedsColors": [
+        "tan",
+        "green"
+      ]
     },
-    "layoutStructure": "Paragraphen P.1–P.5 füllen den oberen und seitlichen Textmantel. P.6 endet mit okal-{plant} am rechten Bildrand. P.7 steht als separate Abschlusszeile mit Kolophon-Finale (=).",
-    "rules": {
-      "R38": "{plant} steht in P.6 an Pos.8 (okal-{plant}), nicht am Paragraphenanfang — konform mit der Quire-E-Konvention; kein isolierter {plant}-Paragraph.",
-      "R39": "P.7 endet mit okeeey= — kanonisches Kolophon-Finale mit =-Marker; dar.chos als Einleitung des Kolophons.",
-      "R60": "Humanoid-anthropomorphe Wurzel (Mandragora-Typus) als ikonographisches Signal für pharmakologische Potenz und mögliche Toxizität; Wurzelmorphologie dominiert die untere Bildhälfte (Korollar 2: anthropomorphe Wurzel als Wirkkraft-Markierung)."
-    }
+    "layoutStructure": "Paragraphen P.1–P.5 füllen den oberen und seitlichen Textmantel. P.6 endet mit okal-{plant} am rechten Bildrand. P.7 steht als separate Abschlusszeile mit Kolophon-Finale (=)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f033r_tr.txt",

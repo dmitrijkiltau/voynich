@@ -8,7 +8,8 @@ const _folioModules = import.meta.glob('../../../folios/*.json', { eager: true }
 /** @param {string} slug e.g. "f001r" */
 export function getFolioData(slug) {
   const key = Object.keys(_folioModules).find(k => k.endsWith(`/${slug}.json`));
-  return key ? /** @type {any} */ (_folioModules[key]) : null;
+  const mod = key ? /** @type {any} */ (_folioModules[key]) : null;
+  return mod ? (mod.default ?? mod) : null;
 }
 
 /** @param {any} data */

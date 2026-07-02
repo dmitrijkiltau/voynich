@@ -1,10 +1,34 @@
 {
   "folio": "f2r",
   "overlays": [
-    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 105, "y": 210 },
-    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 100, "y": 130 },
-    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 60,  "y": 120 },
-    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 95,  "y": 20 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 105,
+      "y": 210
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 100,
+      "y": 130
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 60,
+      "y": 120
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 95,
+      "y": 20
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -22,18 +46,21 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik; dezenter blass-grüner Lichthof hinter dem Laub.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": null,
     "rules": {
-      "R14": "Wurzel dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei (Ebene 1) — »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« nach Stolfi.",
-      "R16": "Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.",
-      "R38": "{plant} steht nicht am Paragraphenanfang (konform mit Quire A); Ausnahme P.7, das mit chol.dan={plant} endet — Kolophon-Abschluss (=) geht dem terminalen {plant} unmittelbar voraus.",
-      "R60": "RADIX-Dunkelrot textfrei (Beleg 11); Layouttyp Mischform aus Typ A und C; FOLIUM ebenfalls textfrei (Korollar 3)."
+      "R16": "Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente."
     },
     "plantMorphology": {
       "radix": "Links-rechts-symmetrisch und planar gestaltet, beschrieben als »kopfloser Strichmann mit ausgestreckten Armen und greifenden Händen« (nach Stolfi). Die Wurzel ist dunkel übermalt (Terracotta/Dunkelrot) und dadurch textfrei.",
       "caulis": "Kurz und dünn, mit zwei aufrechten, leicht gebogenen Hauptästen, die eine dunkle Mittelader aufweisen.",
       "folia": "Die Blätter bilden einen dreieckigen Fächer mit fünf lanzettlichen »Fingern« und sind dunkel übermalt.",
       "flosFructus": "Drei Blütenköpfe sitzen an den Astspitzen, mit länglich-ovalem Kelchansatz, zahlreichen schmalen, langen Petalen in Rasierpinsel-Form; der Kern ist jeweils verdeckt.",
-      "coloring": "Grün und Rot, gemäß der Beschreibung von Reeds. Die Wurzel ist dunkelrot bemalt."
+      "coloring": "Grün und Rot, gemäß der Beschreibung von Reeds. Die Wurzel ist dunkelrot bemalt.",
+      "reedsColors": []
     },
     "layoutStructure": "Das Folio umfasst 13 Paragraphen (P.1–P.13) sowie das Pflanzenlabel L.1 (ytoain=). Nach R16 Typ 1 (horizontales Mehrsegment) gliedern drei Blütenstiele die Paragraphen P.2–P.6 in drei bis vier Textsegmente. R38 ist insofern erfüllt, als {plant} nicht am Paragraphenanfang steht (konform mit Quire A); eine Ausnahme bildet P.7, der mit chol.dan={plant} endet — hier geht ein Kolophon-Abschluss (=) dem terminalen {plant} unmittelbar voraus. Es sind zwei Textblöcke erkennbar: ein oberer Block auf FLOS-Höhe (6,4 Zeilen) und ein unterer Block auf CAULIS-Höhe (5,4 Zeilen). FOLIUM und RADIX bleiben textfrei (stumm). Der Layouttyp entspricht einer Mischform aus R60-Typ A und C."
   },

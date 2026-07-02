@@ -36,6 +36,12 @@ export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
 /** Auto-generated rule evidence: ruleId → folioId → noteText (build-time derived from transcriptions). */
 export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, string>>} */ ({});
 
+/**
+ * Rule IDs that are automatically derived at build time and must not be set manually.
+ * Combined from AUTO_RULE_EVIDENCE (lexicon.meta.js) and the index.js auto-append logic (R2, R41, R43).
+ */
+export const AUTO_DERIVED_RULES = ['R2', 'R7', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
+
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
@@ -190,6 +196,55 @@ for (const mod of Object.values(_folioModules)) {
 		if (_sheolFinal > 0) parts.push(`sheol final ${_sheolFinal}×`);
 		if (_sheolOther > 0) parts.push(`sheol medial ${_sheolOther}×`);
 		(AUTO_RULE_EVIDENCE['R17'] ??= {})[folio] = parts.join(', ');
+	}
+
+	// ── Tier 3: R14 (textFreeZones) ──
+	const tzf = /** @type {string[] | undefined} */ (data.iconographic?.textFreeZones);
+	if (tzf?.length) {
+		const zoneLabels = /** @type {Record<string, string>} */ ({ radix: 'RADIX', caulis: 'CAULIS', folia: 'FOLIA', flosFructus: 'FLOS' });
+		const notes = tzf.map(/** @param {string} z */ (z) => `${zoneLabels[z] || z} textfrei`).join('; ');
+		(AUTO_RULE_EVIDENCE['R14'] ??= {})[folio] = notes;
+	}
+
+	// ── Tier 3: R38 ({plant}-Marker-Position) ──
+	let plantTotal = 0;
+	let plantAtStart = false;
+	for (const variants of Object.values(paragraphs)) {
+		for (const line of Object.values(variants)) {
+			if (line.includes('{plant}')) {
+				plantTotal++;
+				if (line.trim().startsWith('{plant}')) plantAtStart = true;
+			}
+		}
+	}
+	if (plantTotal > 0) {
+		const quireCode = FOLIO_LANG[folio];
+		const quire = quireCode === 'A' ? 'A' : quireCode === 'B' ? 'B' : '?';
+		const note = plantAtStart
+			? `{plant}-Marker am Paragraphenanfang (Quire ${quire})`
+			: `Kein {plant}-Marker am Paragraphenanfang (konform Quire ${quire})`;
+		(AUTO_RULE_EVIDENCE['R38'] ??= {})[folio] = note;
+	}
+
+	// ── Tier 3: R60 (Farbcode + Layout) — only for plant-bearing folios ──
+	if (data.iconographic?.plantMorphology) {
+		const r60Parts = [];
+		const hs = data.iconographic?.hasRedStructure;
+		if (hs === true) r60Parts.push('Farbsystem Ebene 1 aktiv');
+		else if (hs === false) r60Parts.push('Farbsystem Ebene 1 inaktiv');
+		const lt = data.iconographic?.layoutType;
+		if (lt) r60Parts.push(`Layout Typ ${lt}`);
+		if (tzf?.length) {
+			const zoneLabels = /** @type {Record<string, string>} */ ({ radix: 'RADIX', caulis: 'CAULIS', folia: 'FOLIA', flosFructus: 'FLOS' });
+			for (const z of tzf) {
+				const label = zoneLabels[z] || z;
+				const korollar = z === 'folia' ? ' (Korollar 3)' : '';
+				r60Parts.push(`${label} textfrei${korollar}`);
+			}
+		}
+		if (r60Parts.length) {
+			(AUTO_RULE_EVIDENCE['R60'] ??= {})[folio] = r60Parts.join('; ');
+		}
 	}
 }
 

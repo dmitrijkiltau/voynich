@@ -35,6 +35,32 @@
 		if (m) return { folio: m[1], text: m[2] };
 		return { folio: null, text: citation };
 	}
+
+	/**
+	 * Replace semicolons outside parentheses with line breaks.
+	 * @param {string} s
+	 * @returns {string}
+	 */
+	function brAfterSemicolon(s) {
+		let depth = 0;
+		let inTag = false;
+		let lastPlain = '';
+		let out = '';
+		for (const ch of s) {
+			if (ch === '(') depth++;
+			else if (ch === ')') depth--;
+			else if (ch === ';' && depth === 0 && !inTag) {
+				if (lastPlain !== ':') out += ';';
+				out += '<br>';
+				continue;
+			}
+			if (ch === '<') inTag = true;
+			else if (ch === '>') inTag = false;
+			else if (!inTag) lastPlain = ch;
+			out += ch;
+		}
+		return out;
+	}
 </script>
 
 <div class="panel-overlay" class:visible={contextPanel.open} onclick={() => contextPanel.close()} aria-hidden="true"></div>
@@ -168,7 +194,7 @@
 
 				<div class="rule-section">
 					<span class="section-label">Syntax</span>
-					<div class="section-value syntax">{@html rule.syntax}</div>
+					<div class="section-value syntax">{@html brAfterSemicolon(rule.syntax)}</div>
 				</div>
 
 				{#if ruleCitations.length}

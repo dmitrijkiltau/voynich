@@ -20,12 +20,11 @@
     "confidenceStars": 3
   },
   "iconographic": {
-    "hasPlantMarker": false,
-    "rules": {
-      "R14": "Kein {plant}-Marker in der Transkription (H/C/F übereinstimmend) — TOTUS-Präparat (Ganzpflanzen-Annotation, Korollar zu R14).",
-      "R60": "Layout Typ A (gesamter Textblock im oberen Seitenbereich; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene); RADIX (rötlich-braun, kompakt-knollig) vollständig textfrei (Ebene 1)."
-    },
     "illustrationType": "Eine ganzseitige Pflanzendarstellung mit zwei verzweigten, gefiederten Stängeln; zentriert im unteren und mittleren Seitenbereich; der gesamte Textblock befindet sich im oberen Seitendrittel oberhalb der Pflanzenkrone.",
+    "hasPlantMarker": false,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "A",
     "plantMorphology": {
       "radix": "Rötlich-braune, kompakt-knollige Wurzel mit kurzen lateralen Ansätzen; an der Basis sichtbar, nicht durch Stängelwerk überdeckt.",
       "caulis": "Zwei aufrechte, mehrfach verzweigte Stängel mit gegenständigen Fiederblatt-Paaren entlang der Stängelachsen.",

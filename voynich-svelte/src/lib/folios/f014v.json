@@ -13,14 +13,16 @@
     "confidenceStars": 3
   },
   "iconographic": {
+    "illustrationType": "Zweigliedrige Farnpflanzendarstellung: zwei symmetrische Frondenstängel mit spiralförmig eingerollten Fiddelköpfen, die aus einem gemeinsamen breiten Rhizom aufsteigen; gesamter Textblock im oberen Seitenbereich.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "A",
     "rules": {
       "R16": "P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung.",
       "R21": "Finaler Kolophon-Abschluss P.9: dchckhy= (Intensiv-Diagnosekolophon von tiefer Blässe); H/C/F/U 4/4 einig; einziger =-Marker auf dem Folio.",
-      "R25": "P.6: dy·dy·dy (×3, absoluter Superlativ der Genitivkette; H/C/F/U 4/4 einig). P.7: dy·dy (×2, Emphase; H/C/F/U 4/4 einig).",
-      "R60": "RADIX (dunkelrot/terrakottafarben, breites Rhizom mit mehreren kurzen fingerartigen Ausläufern) vollständig textfrei (Ebene 1); CAULIS/FOLIA textfrei (Korollar 3); Layout Typ A (gesamter Textblock im Apex-Bereich; Pflanzenillustration nimmt untere drei Viertel der Seite ein)."
+      "R25": "P.6: dy·dy·dy (×3, absoluter Superlativ der Genitivkette; H/C/F/U 4/4 einig). P.7: dy·dy (×2, Emphase; H/C/F/U 4/4 einig)."
     },
-    "illustrationType": "Zweigliedrige Farnpflanzendarstellung: zwei symmetrische Frondenstängel mit spiralförmig eingerollten Fiddelköpfen, die aus einem gemeinsamen breiten Rhizom aufsteigen; gesamter Textblock im oberen Seitenbereich.",
     "plantMorphology": {
       "radix": "Breites, dunkelrotes (terrakottafarbenes) Rhizom mit mehreren kurzen, fingerartigen Ausläufern; fest und knollig; kein Textbezug.",
       "caulis": "Zwei separate, aufrechte grüne Stiele, die symmetrisch aus dem gemeinsamen Rhizom aufsteigen und je eine Frondenbasis bilden.",

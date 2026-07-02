@@ -20,14 +20,14 @@
     "confidenceStars": "3"
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "Zehn {plant}-Marker (P.2, P.3, P.4, P.6, P.7, P.8, P.10, P.11, P.12, P.13) gliedern den Textblock horizontal in Diagnose-/Therapiesegmente (Ebene 1); RADIX rötlich-braun textfrei (Ebene 1 — Rotmarker aktiv). Botanical ID korrigiert: Arctium lappa, nicht Tanacetum parthenium wie in v8.7 dokumentiert.",
-      "R16": "Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster.",
-      "R38": "Kein {plant}-Marker am Paragraphenanfang in P.1–P.15; konform mit Quire-D-Muster. Drei Zwischenkolophone ohne nachfolgendes {plant}: P.5 (qokeor=, 3/3), P.9 (okeol=, 3/3), P.15 (okedam= H+C / okedar= F).",
-      "R60": "RADIX (rötlich-braun, horizontal kriechend, mit fingerartigen Ausläufern) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3); Layout Typ A (Textblock im oberen Seitendrittel; Pflanzenillustration in den unteren zwei Dritteln ohne Textbedeckung)."
-    },
     "illustrationType": "Ganzseitige Einzelpflanze mit dominanter rötlich-brauner Rhizomwurzel, aufrechtem Stängel, großen Blättern und kugelförmigen Blütenköpfen.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R16": "Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster."
+    },
     "plantMorphology": {
       "radix": "Große, horizontal kriechende Rhizomwurzel, rötlich-braun, mit mehreren fingerartigen Ausläufern nach links und rechts.",
       "caulis": "Aufrechter, unverzweigter grüner Hauptstängel; in der oberen Hälfte mit kurzen Seitenzweigen, die Blütenköpfe tragen.",

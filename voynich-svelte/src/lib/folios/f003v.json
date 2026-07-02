@@ -1,10 +1,34 @@
 {
   "folio": "f3v",
   "overlays": [
-    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 90,  "y": 210 },
-    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 130, "y": 105 },
-    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 105, "y": 125 },
-    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 155, "y": 25 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 90,
+      "y": 210
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 130,
+      "y": 105
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 105,
+      "y": 125
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 155,
+      "y": 25
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -29,16 +53,21 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte Pflanze, am rechten und unteren Rand anliegend, ganzseitig. Zwei Textblöcke ausschließlich in der oberen Foliohälfte, linksbündig um die Pflanzenkontour herum.",
     "hasPlantMarker": true,
-    "rules": {
-      "R14": "",
-      "R60": "RADIX-Zone textfrei (rötlich-orange, segmentierte Kegelwurzel)."
-    },
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": null,
     "plantMorphology": {
       "radix": "Eine einzelne lange Wurzel aus vier bis fünf segmentierten, kegelförmig ineinandergesteckten Abschnitten (wie Teleskopsegmente), rötlich-orange bemalt mit weißen Ringnähten. Die Spitze ist nach links eingebogen und endet in einem kleinen kreisrunden Knöpfchen. Die Wurzelzone ist textfrei.",
       "caulis": "Langer, gerader, vertikaler Stängel, beiderseits hell, mit dunklem „Schattenstreifen“ entlang der rechten Flanke, grün. Keine Seitenäste.",
       "folia": "Paarige, tief gelappt-fiederteilige Blätter in alternierenden Paaren entlang des Stängels; auffällig zackig-stachelig mit langen spitzen Lappen, dunkelgrün, mit mittellangen dünnen Stielen. Stolfi beschreibt sie als »disk-shaped with two tails, two arms, and a swallowtail-shaped head with long outward-curved tips«; die stacheligen Spitzen sind im Bild klar erkennbar.",
       "flosFructus": "Am Apex des Stängels sitzen zwei Blütenköpfe unterschiedlicher Größe, die jeweils aus einer blauen, kuppelförmigen Blütenkappe und einem länglichen, dicht gepunktet-stacheligen Receptaculum bestehen — eine für Dipsacus fullonum charakteristische Kombination aus kleinen blauen Einzelblüten auf einem stacheligen, eiförmigen Blütenkopf.",
-      "coloring": "Blau und Grün (nach Reeds); Orange-Beige am Rhizom (Quire-A-Typ C)."
+      "coloring": "Blau und Grün; Orange-Beige am Rhizom (Quire-A-Typ C).",
+      "reedsColors": [
+        "blue",
+        "green"
+      ]
     },
     "layoutStructure": "Das Folio umfasst zwei visuelle Textblöcke (nach Stolfi 6,0 bzw. 7,5 Zeilen), die zusammen 14 EVA-Paragraphen (P.1–P.14) ergeben. Block 1 (P.1–P.6, ca. 6 Zeilen) liegt in der oberen Hälfte und entspricht der FLOS-Zone. Block 2 (P.7–P.14, ca. 7,5 Zeilen) folgt unmittelbar darunter und entspricht der CAULIS/FOLIUM-Zone. Der {plant}-Marker erscheint in P.1–P.13 jeweils einmal (13-mal); P.6 endet mit ={plant} (Abschlusskolophon mit Pflanzenmarker), während P.14 mit einem reinen Abschluss = ohne Pflanzenmarker endet, was als Dokument-Ende-Signal gewertet wird."
   },

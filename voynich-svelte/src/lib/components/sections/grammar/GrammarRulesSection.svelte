@@ -49,23 +49,20 @@
 	}
 
 	/**
-	 * Split a semicolon-separated evidence string into discrete citation items.
-	 * @param {string} evidence
-	 * @returns {string[]}
+	 * Group folio evidence by identical note text.
+	 * When multiple folios share the same note, they are combined into one entry.
+	 * @param {{ folio: string, note: string }[]} folioEvidence
+	 * @returns {{ folios: string[], note: string }[]}
 	 */
-	function parseCitations(evidence) {
-		return evidence.split(';').map(s => s.trim()).filter(Boolean);
-	}
-
-	/**
-	 * If a citation starts with a folio ID ("f1v: ..."), split it off.
-	 * @param {string} citation
-	 * @returns {{ folio: string | null, text: string }}
-	 */
-	function parseCitationFolio(citation) {
-		const m = citation.match(/^(f\d+[rv]):\s*([\s\S]*)/);
-		if (m) return { folio: m[1], text: m[2] };
-		return { folio: null, text: citation };
+	function groupEvidence(folioEvidence) {
+		/** @type {Map<string, string[]>} */
+		const groups = new Map();
+		for (const { folio, note } of folioEvidence) {
+			const list = groups.get(note);
+			if (list) list.push(folio);
+			else groups.set(note, [folio]);
+		}
+		return [...groups.entries()].map(([note, folios]) => ({ folios, note }));
 	}
 
 	/** @param {string} id */
@@ -104,11 +101,12 @@
 
 	<div class="rules-list">
 		{#each filteredRules as r (r.id)}
-			{@const citations = parseCitations(r.evidence)}
+			{@const grouped = groupEvidence(r.folioEvidence)}
+			{@const manualNotes = r.notes ? [{ folios: [], note: r.notes }] : []}
+			{@const allItems = [...grouped, ...manualNotes]}
 			{@const isExpanded = !!expanded[r.id]}
-			{@const hidden = Math.max(0, citations.length - CITATION_LIMIT)}
-			{@const folioIds = citations.map(c => parseCitationFolio(c).folio).filter(Boolean)}
-			{@const uniqueFolios = [...new Set(folioIds)]}
+			{@const hidden = isExpanded ? 0 : Math.max(0, allItems.length - CITATION_LIMIT)}
+			{@const visibleItems = isExpanded ? allItems : allItems.slice(0, CITATION_LIMIT)}
 			<div class="rule-card reveal" id="{r.id}">
 				<div class="rule-conf">
 					<span class={r.confidenceStars === 5 ? 'conf5' : 'conf'}>{toStars(r.confidenceStars)}</span>
@@ -122,14 +120,24 @@
 				<CardAccent title={C.columns.syntax} variant="gold" class="rule-section">
 					<p>{@html parseSyntax(r.syntax)}</p>
 				</CardAccent>
-				{#if citations.length > 0}
-				<CardAccent title={`${C.columns.evidence} (${citations.length} ${citations.length === 1 ? 'Beleg' : 'Belege'}${uniqueFolios.length > 0 ? `, ${uniqueFolios.length} ${uniqueFolios.length === 1 ? 'Folio' : 'Folios'}` : ''})`} variant="red" class="rule-section rule-section-full">
-					<ul class="citation-list" class:is-collapsed={!isExpanded && hidden > 0}>
-						{#each citations as c, i (i)}
-							{@const { folio, text } = parseCitationFolio(c)}
-							<li class:has-folio={!!folio}>
-								{#if folio}<FolioButton {folio} mono>{folio}</FolioButton>{/if}
-								<span>{@html text}</span>
+				{#if allItems.length > 0}
+				<CardAccent title={`${C.columns.evidence} (${r.folioEvidence.length} ${r.folioEvidence.length === 1 ? 'Beleg' : 'Belege'}${r.folioEvidence.length > 0 ? `, ${r.folioEvidence.length} ${r.folioEvidence.length === 1 ? 'Folio' : 'Folios'}` : ''})`} variant="red" class="rule-section rule-section-full">
+					<ul class="citation-list">
+						{#each visibleItems as item, i (i)}
+							<li class:li-grouped={item.folios.length > 1}>
+								{#if item.folios.length > 1}
+									<div class="citation-folios">
+										{#each item.folios as folio (folio)}
+											<FolioButton {folio} mono>{folio}</FolioButton>
+										{/each}
+									</div>
+									<span>{@html item.note}</span>
+								{:else if item.folios.length === 1}
+									<FolioButton folio={item.folios[0]} mono>{item.folios[0]}</FolioButton>
+									<span>{@html item.note}</span>
+								{:else}
+									<span>{@html item.note}</span>
+								{/if}
 							</li>
 						{/each}
 					</ul>
@@ -264,6 +272,9 @@
 			padding: 0;
 			padding-left: .9rem;
 			position: relative;
+			display: flex;
+			align-items: flex-start;
+			gap: .35rem;
 
 			&::before {
 				content: '·';
@@ -273,24 +284,22 @@
 				font-weight: 700;
 			}
 
-			&.has-folio {
-				display: flex;
-				align-items: flex-start;
-				gap: .35rem;
-				padding-left: 0;
+			& :global(.btn) {
+				flex-shrink: 0;
+			}
 
-				&::before { display: none; }
-
-				& :global(.chip) {
-					flex-shrink: 0;
-					min-width: 3.2rem;
-				}
+			&.li-grouped {
+				flex-direction: column;
+				align-items: stretch;
+				gap: .3rem;
 			}
 		}
 	}
 
-	.citation-list.is-collapsed li:nth-child(n+5) {
-		display: none;
+	.citation-folios {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .3rem;
 	}
 
 	.expand-btn {
@@ -325,11 +334,6 @@
 			border-bottom: none;
 			padding-bottom: .3rem;
 			margin-bottom: .3rem;
-		}
-
-		/* Always show all citations in print */
-		.citation-list.is-collapsed li:nth-child(n+5) {
-			display: list-item;
 		}
 
 		.expand-btn {

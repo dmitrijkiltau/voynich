@@ -17,15 +17,15 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "Einzelner {plant}-Marker in P.10 (Schlusskolophon-Anfangsposition); RADIX (rötlichbraun, knotig) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3).",
-      "R37": "P.2: qokchy.qokchy — direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky — zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus.",
-      "R38": "P.10: {plant}yka/yko.dshy/dysh.dair.ykol.dom= — {plant}-Marker in Paragraphen-Anfangsposition; 4/4 Transkriptoren-Konsens (H/F: yka; C/U: yko — Lesevariante im Folgetoken); Erstbeleg der Quire-C-Anfangspositionierung.",
-      "R39": "P.10 endet mit dom= — Stille/Ende-Schlusskolophon; 4/4 Transkriptoren-Konsens (H/C/F/U); Sprache-A-Erstbeleg des dom=-Kolophon-Schemas.",
-      "R60": "RADIX (rötlichbraun, knotig-tuberös) vollständig textfrei (Ebene 1); zoomorphe Drachenfigur (rötlichbraun) in der textfreien unteren Seitenzone benachbart der RADIX; FOLIA (tief gelappt, blaugrün) vollständig textfrei (Korollar 3); Layout Typ A (Textblock P.1–P.10 rechtsseitig-oben auf Blütenhöhe; Stängel-, Blatt- und Wurzelzone textfrei)."
-    },
     "illustrationType": "Ganzseitige Pflanzenillustration mit kugelförmigem, borstigen Blütenkopf; zoomorphe Drachenfigur (Salamander-/Drachengestalt, rötlichbraun) im textfreien unteren Seitenbereich neben der Wurzelzone.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R37": "P.2: qokchy.qokchy — direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky — zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus.",
+      "R39": "P.10 endet mit dom= — Stille/Ende-Schlusskolophon; 4/4 Transkriptoren-Konsens (H/C/F/U); Sprache-A-Erstbeleg des dom=-Kolophon-Schemas."
+    },
     "plantMorphology": {
       "radix": "Knotig-tuberös, rötlichbraun pigmentiert, mit kurzen Ausläufern; eine zoomorphe Figur in gleicher Farbgebung (Drachen-/Salamandergestalt mit sichtbaren Gliedmaßen und langem Körper) liegt der Wurzelzone seitlich benachbart.",
       "caulis": "Aufrechter Hauptstängel mit mehreren seitlich abstehenden Verzweigungen, grün pigmentiert.",

@@ -28,6 +28,12 @@
   }
 </script>
 
-<Button href={'/grammatik#' + id} variant="filled" tone="danger" size="sm" mono onclick={handleClick}>
+<Button href={'/grammatik#' + id} variant="filled" tone="danger" size="sm" mono onclick={handleClick} class="btn--rule">
   {@render children()}
 </Button>
+
+<style>
+  :global(.btn--rule) {
+    width: 2.3rem;
+  }
+</style>

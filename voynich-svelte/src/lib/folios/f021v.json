@@ -20,12 +20,16 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R51": "P.7: otchy.s.sheaiin-{plant} — s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls).",
-      "R60": "Layout Typ A (Textblock im oberen Seitenbereich; Pflanzenillustration im unteren Bereich); RADIX (rund-knollig, hellbraun) ohne Textbelegung; FOLIA (Fiederblätter, tief türkis-grün) vollständig textfrei (Korollar 3); {plant}-Marker in P.5, P.6, P.7 referenzieren Triebspitzen-Zone."
-    },
     "illustrationType": "Ganzseitige Pflanzenillustration mit aufrechtem Hauptstamm; zwei bis drei Paare symmetrisch angeordneter Fiederäste mit breiten, halbkreisförmigen Blättchen; mehrere glockenförmige Blüten mit blauen Blütenblättern und rot-orangen Kelchblättern an den Triebenden; runde Knollenwurzel am unteren Seitenrand; keine Hintergrundornamentik.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": "A",
+    "rules": {
+      "R51": "P.7: otchy.s.sheaiin-{plant} — s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls)."
+    },
     "plantMorphology": {
       "radix": "Rund-knollig, kompakt; hellbraun, ohne Farbmarkierung; am unteren Seitenrand platziert; vollständig textfrei.",
       "caulis": "Aufrechter, schlanker Hauptstamm; verzweigt sich im oberen Bereich in Blütenstiele, im mittleren und unteren Bereich in zwei bis drei symmetrische Fiederast-Paare.",

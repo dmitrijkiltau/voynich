@@ -130,6 +130,9 @@ const ICO_KEY_MAP = {
   RULES:             'rules',
   ILLUSTRATION_TYPE: 'illustrationType',
   HAS_PLANT_MARKER:  'hasPlantMarker',
+  HAS_RED_STRUCTURE: 'hasRedStructure',
+  TEXT_FREE_ZONES:   'textFreeZones',
+  LAYOUT_TYPE:       'layoutType',
   PLANT_MORPHOLOGY:  'plantMorphology',
   LAYOUT_STRUCTURE:  'layoutStructure',
   R60:               'r60',
@@ -236,6 +239,10 @@ function parseFolioBlock(block) {
         collectingKey = 'plantMorphology';
       } else if (rawKey === 'HAS_PLANT_MARKER') {
         iconographic.hasPlantMarker = val.toLowerCase() === 'true';
+      } else if (rawKey === 'HAS_RED_STRUCTURE') {
+        iconographic.hasRedStructure = val.toLowerCase() === 'true';
+      } else if (rawKey === 'TEXT_FREE_ZONES') {
+        iconographic.textFreeZones = val.split(',').map(s => s.trim()).filter(Boolean);
       } else if (rawKey === 'R60') {
         // Format: applicable=true|note text   OR   applicable=false|note text
         const pipeIdx = val.indexOf('|');

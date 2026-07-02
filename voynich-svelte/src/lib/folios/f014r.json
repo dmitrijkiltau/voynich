@@ -13,14 +13,16 @@
     "confidenceStars": 3
   },
   "iconographic": {
+    "illustrationType": "Einzelpflanze mit zentralem rotem Stängel, lanzettförmig-bilateralen Blättern und apikaler Samenkapsel; kreisförmig-segmentierte Wurzelstruktur im unteren Bildbereich; links des Stängels einseitiger Textblock (obere Zone), beidseitig flankierender Textblock (untere Zone).",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "C",
     "rules": {
       "R16": "{plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.",
       "R21": "Doppelkolophon: P.7 chckhy= (Blässe-Hitze-Diagnoseformel) und P.13 ykeody= (Heil-Urteil-Formel); beide H/C/F 3/3 vollständig einig. P.13 einziger Paragraph mit kolophon-terminalem {plant}-Marker nach dem =-Zeichen.",
-      "R25": "P.10: dol.dy.dy-{plant} — dy×2 (Emphase-Genitiv; H/C/F 3/3 einig).",
-      "R60": "RADIX (orange-beige, ringförmig-segmentierte Tuberkeln) vollständig textfrei (Ebene 2); FOLIA textfrei (Korollar 3); Layout Typ C (FLOS-Zone P.1–P.7 / FOLIUM-Zone P.8–P.13)."
+      "R25": "P.10: dol.dy.dy-{plant} — dy×2 (Emphase-Genitiv; H/C/F 3/3 einig)."
     },
-    "illustrationType": "Einzelpflanze mit zentralem rotem Stängel, lanzettförmig-bilateralen Blättern und apikaler Samenkapsel; kreisförmig-segmentierte Wurzelstruktur im unteren Bildbereich; links des Stängels einseitiger Textblock (obere Zone), beidseitig flankierender Textblock (untere Zone).",
     "plantMorphology": {
       "radix": "Horizontal ausgebreitete, kreisförmig aufgerollte Wurzelstruktur mit ringförmig alternierenden orange-beigen Segmenten; im unteren Bildbereich platziert; kein Textbezug.",
       "caulis": "Einzelner aufrechter Stängel mit intensiv roter Färbung; verläuft zentral durch die Pflanze und trennt die bilateralen Textblöcke der unteren Zone.",

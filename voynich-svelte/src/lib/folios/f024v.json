@@ -19,15 +19,19 @@
     "confidenceStars": 4
   },
   "iconographic": {
+    "illustrationType": "Rechtsseitig positionierte Einzelpflanze ohne Hintergrundornamentik; Quire-Abschlusszeichen am unteren rechten Seitenrand.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix",
+      "folia"
+    ],
+    "layoutType": "C",
     "rules": {
-      "R38": "P.11 endet mit =-Kolophon unmittelbar vor {plant}-Marker: okodaiin={plant} (4/4 H/C/F/U); Schlussformel-Variante. P.16 (terminaler Schlusskolophon otchol.odaiim=) ohne nachfolgendes {plant} — Quire-C-Abschlussposition.",
       "R50": "P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens) — strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50.",
       "R55": "P.5 oro= (4/4 Konsens) — or-Palindrom in unmittelbarer Kolophon-Finalposition; R55-Beleg.",
-      "R56": "P.14 sho.sho (4/4 Konsens, Positionen 3 und 4) — direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg.",
-      "R60": "RADIX (fingerförmig-gebüschelt, orange-terrakotta) vollständig textfrei (Ebene 1); FOLIA (lanzettlich, dunkelgrün) vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts; Wurzelzone im textfreien unteren Seitenbereich)."
+      "R56": "P.14 sho.sho (4/4 Konsens, Positionen 3 und 4) — direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg."
     },
-    "illustrationType": "Rechtsseitig positionierte Einzelpflanze ohne Hintergrundornamentik; Quire-Abschlusszeichen am unteren rechten Seitenrand.",
     "plantMorphology": {
       "radix": "Büscheliges Wurzelsystem mit mehreren fingerförmigen Einzelwurzeln; orange-terrakottafarben; vollständig textfrei.",
       "caulis": "Aufrechter Hauptstamm mit mehreren Seitenästen; hell-beige bis bräunlich.",

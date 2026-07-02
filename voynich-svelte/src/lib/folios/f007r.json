@@ -1,9 +1,27 @@
 {
   "folio": "f7r",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 50,
+      "y": 15
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -20,17 +38,24 @@
   "iconographic": {
     "illustrationType": "Einzelpflanze ganzseitig, strahlende Sternblüte (Nymphaea alba), ein zentraler senkrechter Stängel ohne Äste, keine Blätter sichtbar.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": null,
     "rules": {
-      "R14": "Wurzel orangebraun/terrakotta, textfrei (Ebene 1).",
-      "R16": "Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1).",
-      "R60": "RADIX orangebraun, textfrei (Ebene 1)."
+      "R16": "Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1)."
     },
     "plantMorphology": {
       "radix": "Orangebraun/terrakotta, gegabelt in zwei waagrechte Ausläufer (Stolfi: \"mousetails\"), Rhizomstruktur, textfrei.",
       "caulis": "Senkrecht, gerade, grün, einziger Stängelabschnitt, teilt den Text in zwei Hälften pro Zeile.",
       "folia": "Keine (Schwimmblätter der Seerose nicht dargestellt).",
       "flosFructus": "Einzelblüte am Apex, acht symmetrische lanzettliche Kelchblätter (grün, parabolisch), vier Schichten Petalen (je vier, diagonal versetzt, abnehmende Größe), Petalen weiß mit feiner radialer Rotäderung.",
-      "coloring": "Grün + beige/weiß + orangebraun (Reeds: green, tan); orangebraune Rhizomwurzel."
+      "coloring": "Grün + beige/weiß + orangebraun (Reeds: green, tan); orangebraune Rhizomwurzel.",
+      "reedsColors": [
+        "green",
+        "tan"
+      ]
     },
     "layoutStructure": "10 Einzeiler-Paragraphen (P.1–P.10), jede Zeile durch {plant}-Marker unterbrochen (R16 Typ 1). P.4 mit 2×{plant} (Doppelunterbrechung). Zwei Textblöcke: oberer Block P.1–P.5 (FLOS-Höhe) und unterer Block P.6–P.10 (CAULIS-Höhe). Zwischenkolophon P.5 (otaiin=), Schlusskolophon P.10 (chckhy={plant}, Pflanzenmarker folgt dem Kolophon). Keine Titelzeile."
   },

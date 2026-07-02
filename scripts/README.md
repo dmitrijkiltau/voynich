@@ -39,6 +39,9 @@ ANALYSIS_PHARMACOLOGY: Augenwasser, entzündungshemmend
 ANALYSIS_SIGNALS: ytoain=, saiin, aiin 8+ Komposita
 ANALYSIS_STARS: ★★★★★
 ICONOGRAPHIC_HAS_PLANT_MARKER: true
+ICONOGRAPHIC_HAS_RED_STRUCTURE: true
+ICONOGRAPHIC_TEXT_FREE_ZONES: radix,folia
+ICONOGRAPHIC_LAYOUT_TYPE: A
 ICONOGRAPHIC_RULES: R14,R16,R38,R60
 ICONOGRAPHIC_ILLUSTRATION_TYPE: Eine zentrierte, ganzseitige Pflanze.
 ICONOGRAPHIC_PLANT_MORPHOLOGY:
@@ -47,6 +50,7 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 - FOLIA: …
 - FLOS_FRUCTUS: …
 - COLORING: …
+- REEDS_COLORS: …
 ICONOGRAPHIC_LAYOUT_STRUCTURE: …
 ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
 ```
@@ -90,6 +94,14 @@ To reorganize all non-stem entries into properly-named `PREF_` / `SYNTAX_` array
   node scripts/reorganize-lexicon.js --min-size=3       # fold groups smaller than 3
   node scripts/reorganize-lexicon.js --write            # actually reorganize
   node scripts/reorganize-lexicon.js --min-size=3 --write
+```
+
+### Schema migration
+
+`migrate-iconographic-fields.mjs` adds computed iconographic fields (`hasRedStructure`, `textFreeZones`, `layoutType`, `reedsColors`) to all folio JSONs and cleans up coloring/R60 data. Run it after adding or updating folio data:
+
+```bash
+  node scripts/migrate-iconographic-fields.mjs --write
 ```
 
 ## Folio analysis

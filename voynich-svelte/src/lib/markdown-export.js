@@ -262,7 +262,19 @@ export function generateMarkdown() {
     line(`- **Regel-ID:** ${r.id}`);
     line(`- **Name / Fokus:** ${stripHtml(r.focus)}`);
     line(`- **Formale Syntax und Bedingung:** ${stripHtml(r.syntax)}`);
-    line(`- **Empirische Evidenz:** ${stripHtml(r.evidence)}`);
+    const _evGroups = new Map();
+    for (const ev of r.folioEvidence) {
+      const list = _evGroups.get(ev.note);
+      if (list) list.push(ev.folio);
+      else _evGroups.set(ev.note, [ev.folio]);
+    }
+    const _evParts = [];
+    for (const [note, folios] of _evGroups) {
+      const s = folios.length === 1 ? folios[0] : `{${folios.join(', ')}}`;
+      _evParts.push(`${s}: ${stripHtml(note)}`);
+    }
+    if (r.notes) _evParts.push(stripHtml(r.notes));
+    line(`- **Empirische Evidenz:** ${_evParts.join(' · ')}`);
     line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
     if (r.corpus) line(`- **Korpus:** ${r.corpus}`);
     line();

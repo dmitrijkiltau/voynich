@@ -17,19 +17,20 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "{plant}-Marker in P.5, P.6, P.7, P.8, P.9 und P.11 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); gesamter Textblock auf Blüten- und Knospen-Höhe positioniert (kein Text auf Blatt- oder Wurzelniveau).",
-      "R16": "Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS).",
-      "R60": "RADIX (beige-braun, büschelig-faserförmig) vollständig textfrei; FOLIA vollständig textfrei (Korollar 3); Layout Typ A (gesamter Textblock ausschließlich auf Blüten-Höhe — kein Text auf Stängel-, Blatt- oder Wurzelniveau)."
-    },
     "illustrationType": "Einzelne, zentral aufgerichtete Pflanze mit büschelig-faserförmiger Wurzel, breiten gefiederten Laubblättern und apikaler blauer Einzelblüte sowie seitlichen Blütenknospen; keine Hintergrundornamentik.",
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R16": "Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS)."
+    },
     "plantMorphology": {
       "radix": "Büschelartige, faserförmige Wurzel in beige-brauner Färbung; mehrere auseinanderlaufende Fibrillen ohne homogene Farbfläche.",
       "caulis": "Einzelner, gerader, aufrechter Hauptstiel; beige-braun gefärbt; verbindet Wurzel direkt mit dem Blütenstand.",
       "folia": "Zwei gegenständige, großfiedrige, dunkelgrüne Blätter mit gezähnten Fiederblättchen; helle Blattnervatur sichtbar; bilden breite seitliche Blattschirme.",
       "flosFructus": "Eine apikale blauviolette Einzelblüte; seitlich mehrere ovale, blau-weiß gepunktete Blütenknospen auf kurzen Stielen.",
-      "coloring": "Blüte tiefblau; Blätter sattgrün mit weißlichen Blattadern; Stiel und Wurzel beige-braun; keine Terracotta- oder Rotstrukturen."
+      "coloring": "Blüte tiefblau; Blätter sattgrün mit weißlichen Blattadern; Stiel und Wurzel beige-braun."
     },
     "layoutStructure": "Gesamter Textblock (P.1–P.13) im oberen Seitenbereich auf Höhe der apikalen Blüte und der seitlichen Blütenknospen; Pflanzenillustration nimmt die untere Seitenhälfte ein; kein Text auf Blatt- oder Wurzelniveau."
   },

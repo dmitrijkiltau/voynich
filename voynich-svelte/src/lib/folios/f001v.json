@@ -1,10 +1,34 @@
 {
   "folio": "f1v",
   "overlays": [
-    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 85,  "y": 195 },
-    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 100, "y": 140 },
-    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 55,  "y": 100 },
-    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 110, "y": 40 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 85,
+      "y": 195
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 100,
+      "y": 140
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 55,
+      "y": 100
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 110,
+      "y": 40
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -32,16 +56,16 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte Pflanze, ganzseitig, ohne Hintergrundornamentik.",
     "hasPlantMarker": true,
-    "rules": {
-      "R14": "Wurzelbereich (unterer Foliobereich) textfrei — schildförmig-knolliger Wurzelstock mit krallenartigen Fortsätzen, »Pfannkuchen mit Klauen« nach Stolfi.",
-      "R60": "RADIX-Zone textfrei, Layout durch zentralen Hauptstamm vertikal geteilt; Korollar 1 (Rotmarker) nicht auslösbar (kein Dunkelrot vorhanden)."
-    },
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": null,
     "plantMorphology": {
       "radix": "Flacher, schildförmig-knolliger Wurzelstock mit krallenhaften Fortsätzen rundum — sehr charakteristisch (»Pfannkuchen mit Klauen«, nach Stolfi).",
       "caulis": "Dicker, gut gezeichneter Hauptstamm, vertikal durch die Foliomitte verlaufend, der den Textblock teilt.",
       "folia": "Breite Lanzettblätter in wechselnder Grün-Beige-Färbung, mit zwei kurzen Schwanzansätzen je Blatt und kurzem Stiel.",
       "flosFructus": "Am oberen Stängelende befindet sich eine kelchförmige Blüte mit hellen Petalen und dunklem Kern, die möglicherweise als Beerenfrucht zu deuten ist. Am Mittelstamm befindet sich zusätzlich ein kleines grünes Objekt, das als frühe Beere interpretiert wird.",
-      "coloring": "Grün und Tan/Beige, in Übereinstimmung mit der Beschreibung von Reeds; kein Rot vorhanden."
+      "coloring": "Grün und Tan/Beige, in Übereinstimmung mit der Beschreibung von Reeds.",
+      "reedsColors": []
     },
     "layoutStructure": "Das Folio umfasst zehn Paragraphen (P.1–P.10), die jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt werden. Ein T-Klassen-Titel ist nicht vorhanden. Mit Ausnahme von P.4 (chokody=) und P.10 (chodar=) endet kein Paragraph mit einem Kolophon-Abschluss; diese beiden Absatzabschlüsse entsprechen dem R11-Typ. Visuell sind zwei Großblöcke erkennbar: ein oberer Block (P.1–P.4, kleinere Schrift, ca. 4 Zeilen pro Folio) und ein unterer Block (P.5–P.10, ca. 6 Zeilen pro Folio). Da kein {plant}-freier Abschnitt vorliegt, existiert keine RADIX-Textzone; R38 ist hier daher nicht einschlägig."
   },

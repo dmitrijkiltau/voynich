@@ -20,19 +20,24 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": false,
-    "rules": {
-      "R14": "Dunkelrote, bohnenförmige achselständige Knäuelstrukturen an den Stängelknoten ohne Textüberlagerung (Nicht-Wurzel-Rot-Muster, Ebene 2 nach R14-Farbsystem; Reeds Colors: green, dark-red). RADIX dunkelrotbraun, vollständig textfrei (Ebene 1).",
-      "R53": "T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig).",
-      "R60": "RADIX dunkelrotbraun, vollständig textfrei (Ebene 1); achselständige Knäuelstrukturen textfrei (Ebene 2 — Nicht-Wurzel-Muster); FOLIA vollständig textfrei (Korollar 3); Textblock ausschließlich im oberen Blattdrittel (Layout Typ A)."
-    },
     "illustrationType": "Eine zentrierte Pflanze ohne Hintergrundornamentik; gesamte Pflanzenillustration in der unteren Seitenhälfte.",
+    "hasPlantMarker": false,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R53": "T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig)."
+    },
     "plantMorphology": {
       "radix": "Mehrere dunkelrotbraune, sinuös-horizontal ausgreifende Faserwurzeln im untersten Bildviertel; vollständig ohne Textüberlagerung.",
       "caulis": "Einzelner, schlanker, senkrechter Hauptstamm in hellem Gelbgrün; vier Knotenpaare mit je zwei kleinen dunkelroten, bohnenförmigen achselständigen Strukturen.",
       "folia": "Mehrere Paare breiter, länglich-ovaler, ganzrandiger Blätter in gegenständiger Anordnung entlang des Stängels; dunkelgrün aquarelliert; vollständig ohne Textüberlagerung.",
       "flosFructus": "An den Stängelknoten je zwei kleine dunkelrote, bohnenförmige Strukturen in den Blattachseln (achselständige Knäuelblüten); keine weiteren Blüten oder Früchte dargestellt.",
-      "coloring": "Blattflächen dunkelgrün; Stängel hellgelbgrün; achselständige Knäuelstrukturen und Wurzeln dunkelrotbraun (Reeds: green, dark-red)."
+      "coloring": "Blattflächen dunkelgrün; Stängel hellgelbgrün; achselständige Knäuelstrukturen und Wurzeln dunkelrotbraun (Reeds: green, dark-red).",
+      "reedsColors": [
+        "green",
+        "dark-red"
+      ]
     },
     "layoutStructure": "Textblock ausschließlich im oberen Blattdrittel: P.1–P.6 als Fließtext, T.7 als separate Titel-/Siman-Zeile oben rechts (T-Klassen-Position). Pflanzenillustration nimmt die untere Seitenhälfte ein; RADIX im untersten Bildviertel vollständig textfrei. Kein {plant}-Marker im gesamten Folio. Layout Typ A."
   },

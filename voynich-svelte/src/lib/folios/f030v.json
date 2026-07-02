@@ -20,18 +20,23 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R28": "ytor in P.5 (H/C/F 3/3) als Kompositum y+t+or; Anwendung auf kurzen or-Stamm ohne Vokalpräfix.",
-      "R60": "RADIX orange-braun (tan nach Reeds), vollständig textfrei (Ebene 1); Blattflächen gleichfalls textfrei (Korollar 3); Textblock ausschließlich in der oberen Seitenhälfte (Layout Typ A)."
-    },
     "illustrationType": "Eine zentrierte Pflanze ohne Hintergrundornamentik; Pflanzenillustration in der unteren Seitenhälfte mit charakteristischem, oval-traubigem Fruchtstand an der Stengelspitze.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R28": "ytor in P.5 (H/C/F 3/3) als Kompositum y+t+or; Anwendung auf kurzen or-Stamm ohne Vokalpräfix."
+    },
     "plantMorphology": {
       "radix": "Mehrere horizontal ausgreifende, knollig-wellenförmige Faserwurzeln in orange-brauner Tönung (tan nach Reeds); vollständig im untersten Bildviertel, ohne Textüberlagerung.",
       "caulis": "Einzelner, schlanker, aufrechter Hauptstängel in hellem Gelbgrün; trägt mehrere gegenständige Blattpaare über die gesamte Stängellänge.",
       "folia": "Mehrere Paare breiter, länglich-ovaler, deutlich gesägter Blätter in gegenständiger Anordnung entlang des Stängels; dunkel oliv-goldenbraun aquarelliert; vollständig ohne Textüberlagerung.",
       "flosFructus": "An der Stengelspitze eine eiförmige Hauptstruktur mit herabhängenden, traubenartigen Frucht- oder Blütenständen; kleine kreisrunde Strukturen (Früchte oder Blütenköpfchen) in gebogener Anordnung beidseits der Spitze; in gelblichbeigem Ton dargestellt.",
-      "coloring": "Blattflächen dunkel oliv-goldenbraun; Stängel gelblichgrün; Wurzelsystem orange-braun (tan nach Reeds); Fruchtstand gelblichbeige."
+      "coloring": "Blattflächen dunkel oliv-goldenbraun; Stängel gelblichgrün; Wurzelsystem orange-braun; Fruchtstand gelblichbeige.",
+      "reedsColors": [
+        "tan"
+      ]
     },
     "layoutStructure": "Text in der oberen Seitenhälfte (P.1–P.11, elf Paragraphen); sieben Paragraphen enden mit {plant}-Marker (P.4–P.8, P.10, P.11); P.1–P.3 und P.9 ohne {plant}. P.11 als Schlusskolophon mit Kolophon-Zeichen (=) und terminalem {plant}. Pflanzenillustration dominiert die untere Seitenhälfte; RADIX im untersten Bildviertel vollständig textfrei. Layout Typ A."
   },

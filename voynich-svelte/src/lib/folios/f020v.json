@@ -20,13 +20,14 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "{plant}-Marker in P.7 (×2), P.8, P.9, P.10 gliedern den Text horizontal in Diagnose- und Therapiesegmente (Ebene 1); alle vier Paragraphen 4/4 Transkriptoren-Konsens.",
-      "R16": "P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4).",
-      "R60": "Layout Typ A mit Interleaving im oberen Stängelbereich (P.7–P.10); RADIX (ockerbraun-beige, faserig) im unteren Seitenbereich vollständig textfrei; FOLIA-Zone (Grundblätter) ohne Textbelegung (Korollar 3)."
-    },
     "illustrationType": "Eine ganzseitige Pflanzendarstellung mit zwei bis drei aufrechten, unverzweigten Stängeln und mehreren kopfigen Blütenständen auf vielblättrigem Involukrum; Text im oberen Seitenbereich, mit {plant}-Markern im oberen Stängelbereich.",
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R16": "P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4)."
+    },
     "plantMorphology": {
       "radix": "Ockerbraun-beige, faserig-strahlend; an der Seitenbasis sichtbar; kein homogener Farbblock.",
       "caulis": "Zwei bis drei aufrechte, schlanke, grüne Stängel ohne deutliche Verzweigung; lanzettliche Grundblätter am unteren Stängelansatz.",

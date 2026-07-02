@@ -1,10 +1,34 @@
 {
   "folio": "f6v",
   "overlays": [
-    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 115, "y": 210 },
-    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 120, "y": 185 },
-    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 140, "y": 115 },
-    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 130, "y": 70 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 115,
+      "y": 210
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 120,
+      "y": 185
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 140,
+      "y": 115
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 130,
+      "y": 70
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -26,19 +50,29 @@
   "iconographic": {
     "illustrationType": "Eine einzelne Pflanze, rechte Foliohälfte; Text links, dem Pflanzenkontur auf der rechten Seite folgend.",
     "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "radix",
+      "caulis",
+      "folia"
+    ],
+    "layoutType": null,
     "rules": {
       "R16": "",
       "R20": "",
       "R21": "",
-      "R33": "",
-      "R38": ""
+      "R33": ""
     },
     "plantMorphology": {
       "radix": "Verzweigtes, helles (sandfarbenes) Wurzelwerk unten zentral; textfrei.",
       "caulis": "Einzelner aufrechter Hauptstängel; dichotom verzweigt zu vier Ästen im oberen Bereich; grün; textfrei.",
       "folia": "Fünf quirlständige stern-/handförmige Blätter (tief gelappt, 7 Spitzen) in drei Ebenen am Stängel; grün; textfrei.",
-      "flosFructus": "Sieben kugelige Blütenköpfe mit stacheligem grünem Hüllblattkranz und blauem Kern (Reeds: b); an Ast- und Stängelspitzen verteilt. {plant}-Infix in P.3 und P.4 markiert vermutlich ein Blüten-Label.",
-      "coloring": "Grün und Blau (Reeds: green,b); kein Rot/Terracotta."
+      "flosFructus": "Sieben kugelige Blütenköpfe mit stacheligem grünem Hüllblattkranz und blauem Kern (Reeds: blue); an Ast- und Stängelspitzen verteilt. {plant}-Infix in P.3 und P.4 markiert vermutlich ein Blüten-Label.",
+      "coloring": "Grün und Blau (Reeds: green, blue).",
+      "reedsColors": [
+        "green",
+        "blue"
+      ]
     },
     "layoutStructure": "21 Absätze (P.1–P.21), dreigliedrig. Block A (P.1–P.5, oberer linker Textblock): P.1 und P.2 ohne {plant}-Marker, P.1 bildlich durch eine Blüte unterbrochen (R16 Typ 1); P.3 und P.4 mit {plant}-Infix (okol-{plant}rychos, okody-{plant}ytody — in R16-Evidenz als möglicher Sub-Typ 3/Label-Infix bereits erfasst); P.5 schließt mit Kolophon-Marker dom= (Lesart zwischen Transkriptoren uneinheitlich, s. Signale). Block B (P.6–P.17, zwölf Kurzparagraphen mit je einem terminalen {plant}-Marker, dem Pflanzenkontur folgend). Block C (P.18–P.21, unterer Abschlussblock ohne {plant}-Marker; P.21 schließt mit Kolophon octham=, corpus-Erstbeleg). R38: {plant} steht an keiner Stelle am Paragraphenanfang — konform zur Quire-A-Norm."
   },

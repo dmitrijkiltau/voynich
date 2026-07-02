@@ -20,13 +20,15 @@
     "confidenceStars": 4
   },
   "iconographic": {
+    "illustrationType": "Breit ausladende Pflanze mit zwei großflächigen gefiederten Blattverbänden und zentralem Blütenstand; Textblock im oberen Seitenbereich; Pflanzendarstellung in der unteren Dreidrittelzone.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": null,
     "rules": {
       "R36": "dar·dar Typ B in P.6 (dar an Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18r P.6 (Typ A); Kontext: ophthalmologische Schlusssequenz.",
-      "R37": "qotedy·qotedy Typ A in P.5 (direkte Dopplung an Pos. 5–6); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18v P.2 (qokchy·qokchy).",
-      "R60": "Rötlich-terrakottafarbene Wurzel mit schlingenden Ausläufern vollständig textfrei (Ebene 1); keine {plant}-Marker in P.1–P.8 (Ganzpflanzen-Modus); einziger {plant}-Marker am Kolophonabschluss P.9 (dy={plant})."
+      "R37": "qotedy·qotedy Typ A in P.5 (direkte Dopplung an Pos. 5–6); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18v P.2 (qokchy·qokchy)."
     },
-    "illustrationType": "Breit ausladende Pflanze mit zwei großflächigen gefiederten Blattverbänden und zentralem Blütenstand; Textblock im oberen Seitenbereich; Pflanzendarstellung in der unteren Dreidrittelzone.",
     "plantMorphology": {
       "radix": "Rötlich-terrakottafarbene Wurzel mit breitem, gebündeltem Stammansatz und mehreren schlingenden, fadenförmigen Ausläufern, die sich am unteren Seitenrand einrollen.",
       "caulis": "Aus dem Wurzelansatz fächerförmig aufsteigendes System mehrerer Äste; kein erkennbarer zentraler Hauptstamm; Linienzeichnung ohne Farbfüllung.",

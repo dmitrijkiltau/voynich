@@ -13,20 +13,28 @@
     "confidenceStars": 3
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "RADIX orange-rot (Terracotta), textfrei — Rotmarker Ebene 1 bestätigt (Beleg bereits in Regeltext v8.4 verzeichnet: \"Inula helenium orange-rote Hauptwurzel ohne Text\"); {plant}-Marker P.7–P.9 gliedern Text horizontal in Diagnose- und Therapiesegmente (Ebene 1).",
-      "R16": "Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens.",
-      "R38": "Kein {plant}-Marker am Paragraphenanfang (konform mit Quire B); alle drei {plant}-Marker erscheinen medial oder am Zeilenende (P.7, P.8, P.9).",
-      "R60": "RADIX orange-rot textfrei (Ebene 1); FOLIA textfrei (Korollar 3); Layout Typ C (vertikale Zonentrennung: obere Textzone FLOS / FOLIA-Marker-Zone / textfreie RADIX)."
-    },
     "illustrationType": "Eine zentrierte, einzelne Pflanzendarstellung mit prominenter orange-roter Hauptknolle im unteren Foliobereich; zehn Textparagraphen im oberen Foliobereich; keine Hintergrundornamentik.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix",
+      "folia"
+    ],
+    "layoutType": "C",
+    "rules": {
+      "R16": "Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens."
+    },
     "plantMorphology": {
       "radix": "Große, rund-ovale Hauptknolle (Terracotta/Orange-Rot) mit lateralen Ausläufern und abstehenden Faserwurzeln; textfrei.",
       "caulis": "Aufrechter, schlanker Hauptstängel (graugrün), aus der Knolle aufsteigend; bilateral-gegenständige Blattstellung entlang des Stängels.",
       "folia": "Breite, rundlich-lappige Blätter in bilateral-gegenständiger Stellung (grün mit olivbraunen Übermalungen); textfrei.",
       "flosFructus": "Dichte, blau-weiße Blütenknospen in kompaktem Endährenstand am Stängelapex.",
-      "coloring": "Wurzel Terracotta/Orange-Rot; Stängel graugrün; Blätter grün-olivbraun; Blüten blau-weiß (Reeds: blue, brown, green)."
+      "coloring": "Wurzel Terracotta/Orange-Rot; Stängel graugrün; Blätter grün-olivbraun; Blüten blau-weiß (Reeds: blue, brown, green).",
+      "reedsColors": [
+        "blue",
+        "brown",
+        "green"
+      ]
     },
     "layoutStructure": "Text belegt den oberen Foliobereich (P.1–P.10), Pflanzenbild die untere Foliozone (ca. zwei Drittel). Paragraphen P.1–P.6 liegen ohne {plant}-Marker über der Pflanzendarstellung; P.7–P.9 enthalten je einen {plant}-Marker an der Grenzzone zur FOLIA/CAULIS-Region. Layout Typ C: P.1–P.6 = obere Textzone (FLOS-Ebene); P.7–P.9 mit {plant}-Markern = FOLIA/CAULIS-Übergang; Zwischenkolophon P.4 (otchor=); Schlusskolophon P.10 (okorory=)."
   },

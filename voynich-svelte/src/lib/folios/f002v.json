@@ -1,10 +1,34 @@
 {
   "folio": "f2v",
   "overlays": [
-    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 130, "y": 215 },
-    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 125, "y": 180 },
-    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 90,  "y": 95 },
-    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 145, "y": 30 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 130,
+      "y": 215
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 125,
+      "y": 180
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 90,
+      "y": 95
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 145,
+      "y": 30
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -26,16 +50,21 @@
   "iconographic": {
     "illustrationType": "Eine zentrierte, ganzseitige Pflanze (Nymphaea / Seerose) ohne Hintergrundornamentik.",
     "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": "C",
     "rules": {
-      "R14": "Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt.",
-      "R60": "Layouttyp C (vertikale Zonentrennung: FLOS oben P.1–P.4, CAULIS/RADIX unten P.5–P.8); FOLIUM textfrei (Korollar 3); Korollar 1 (Rotmarker) nicht auslösbar (kein Rot vorhanden)."
+      "R14": "Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt."
     },
     "plantMorphology": {
       "radix": "Langer, gerader Rhizom, bedeckt mit Schuppen bzw. runden Stielnarben; am unteren Bildrand befindet sich ein kleines Rundfußmuster (nach Stolfi).",
       "caulis": "Einzelner, leicht gebogener Stiel, dunkel bemalt; Stumpf eines verlorenen Nebenastes auf halber Höhe (nach Stolfi).",
       "folia": "Ein einziges großes, horizontal gerichtetes Blatt mit stark abgerundetem C-Profil und glattem Rand, durchgehend dunkel bemalt (nach Stolfi bzw. von Reeds als grün beschrieben).",
       "flosFructus": "Eine weiße, fast senkrecht aufwärts zeigende Blüte mit langem hellem Stiel (mit dunkler Ader), teilweise vom Blatt verdeckt. Der Kelch ist gut gezeichnet, mit zungenförmigen Sepalen, lilienförmigen Petalen und gezähntem Rand (nach Stolfi).",
-      "coloring": "Grün (nach Reeds), kein Dunkelrot, kein Terrakotta-Element."
+      "coloring": "Grün.",
+      "reedsColors": [
+        "green"
+      ]
     },
     "layoutStructure": "Acht Paragraphen (P.1–P.8), jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt (Typ 1, horizontales Einfachsegment, kein Vertikal-Split). Der Zwischenkolophon in P.4 (sho.cholo.cheor.chodaiin=) teilt das Folio in zwei Blöcke: P.1–P.4 oben und P.5–P.8 unten. P.8 endet mit ={plant} (Kolophon-Marker ohne Inhaltssplit). Ein T-Klassen-Titel ist nicht vorhanden. Der Layouttyp entspricht R60-Typ C mit vertikaler Zonentrennung: FLOS-Zone oben (P.1–P.4), CAULIS/RADIX-Zone unten (P.5–P.8); FOLIUM bleibt textfrei."
   },

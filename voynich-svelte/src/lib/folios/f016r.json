@@ -17,14 +17,14 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "{plant}-Marker in P1.1 und P1.2 jeweils in der Blütenzone der Illustration positioniert (Ebene 2 — vertikale Zuweisung); Stolfi dokumentiert: \"the first two lines of paragraph 1 are right-justified and interrupted by the plant's flower\" — explizite Textquelle für Blütenzonenzuordnung; RADIX (beige-braune, klobig-gelappte Rübe) vollständig textfrei.",
-      "R16": "Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3.",
-      "R38": "Kein {plant}-Marker am Absatzbeginn; P1.1 beginnt mit pocheody, P2.5 beginnt mit tchor — beide Absätze starten textual; konform mit Quire-B-Regel (keine Anfangsposition für {plant}).",
-      "R60": "RADIX (beige-braun, klobig, mehrlappig) vollständig textfrei; FOLIA (tiefgrüne Handblätter in Quirlgruppen) vollständig textfrei (Korollar 3); Layout Typ C: obere Zone P1.1–P1.2 = FLOS-Ebene (Blütenunterbrechung), untere Zone P2.5–P2.13 = FOLIUM/CAULIS-Ebene."
-    },
     "illustrationType": "Einzelpflanze, rechtsbündig und von der Unterkante bis zum oberen Seitenrand reichend; Blütenstand ragt in den oberen Textbereich hinein.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "C",
+    "rules": {
+      "R16": "Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3."
+    },
     "plantMorphology": {
       "radix": "Klobige, mehrfach gelappte Rübe mit kurzen fingerartigen Ausläufern; beige-braun; nimmt das untere Seitenviertel ein.",
       "caulis": "Aufrechter, unverzweigter Hauptstamm in Beige-Hellbraun, im oberen Drittel in mehrere Blütenstiele aufgeteilt.",

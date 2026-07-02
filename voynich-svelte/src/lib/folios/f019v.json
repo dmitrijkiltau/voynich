@@ -17,13 +17,11 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "{plant}-Marker in P.1–P.12 gliedern jeden Paragraph horizontal (Ebene 1: links = Diagnose/Indikation, rechts = Therapie/Prognose); Textblock auf Höhe der oberen Blattetage und der Blütenkelche positioniert.",
-      "R38": "P.12 endet mit ytaiin={plant} — Kolophon-Zeichen (=) unmittelbar vor terminalem Pflanzenzeiger; Strukturparallele zur dokumentierten Schlussformel-Variante (vgl. f2r P.7: chol.dan={plant}; f11v P.6: schold={plant}; f13v P.10: dal={plant}).",
-      "R60": "RADIX (dunkelrotbraun/Terracotta, stumpf-zylindrisch) vollständig textfrei (Ebene 1); FOLIA vollständig textfrei (Korollar 3); Textblock unilateral-links; untere Seitenhälfte textfrei."
-    },
     "illustrationType": "Einzelne, rechtsseitig positionierte Pflanze mit charakteristisch stumpf endendem Wurzelstock, zwei Blattetagen und schlanken, apikalen Blütenkelchen; keine Hintergrundornamentik.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": null,
     "plantMorphology": {
       "radix": "Kräftiger, stumpf-zylindrischer Wurzelstock in dunkelrotbrauner (Terracotta-)Färbung mit kurzen seitlichen Ausläufern; unteres Ende abrupt abgeschnitten wirkend.",
       "caulis": "Einzelner, aufrechter, weißlich-grüner Hauptstamm; gabelt sich im oberen Bereich in zwei schlanke Blütenstiele.",

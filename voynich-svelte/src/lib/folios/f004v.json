@@ -1,10 +1,34 @@
 {
   "folio": "f4v",
   "overlays": [
-    { "id": "radix",        "type": "morphology", "label": "RADIX",         "x": 120, "y": 195 },
-    { "id": "caulis",       "type": "morphology", "label": "CAULIS",        "x": 135, "y": 155 },
-    { "id": "folia",        "type": "morphology", "label": "FOLIA",         "x": 120, "y": 120 },
-    { "id": "flosFructus",  "type": "morphology", "label": "FLOS/FRUCTUS",  "x": 145, "y": 25 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 120,
+      "y": 195
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 135,
+      "y": 155
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 120,
+      "y": 120
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 145,
+      "y": 25
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -21,10 +45,9 @@
   "iconographic": {
     "illustrationType": "Herbal — Einzelpflanze (rechts), Zweiabsatz-Layout mit beidseitigem {plant}-Split (P.1–P.5) und einseitigem Split (P.6–P.14).",
     "hasPlantMarker": true,
-    "rules": {
-      "R14": "",
-      "R60": "Nicht anwendbar (vor R60-Formalisierung analysiert)."
-    },
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": null,
     "plantMorphology": {
       "radix": "Knollig-runde Wurzel (Zwiebel-Typ), braun/ocker; mehrere fingerartige Rhizoiden nach unten; für Quire-A-Standard überproportioniert.",
       "caulis": "Einzelner aufrechter Stängel, ungleichmäßige Dicke (Stolfi: \"unnatural thickness\"); 3 sternförmige Knotenpunkte entlang des Stängels.",

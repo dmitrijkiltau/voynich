@@ -1,9 +1,27 @@
 {
   "folio": "f8r",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 50,
+      "y": 35
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -25,18 +43,25 @@
   "iconographic": {
     "illustrationType": "Einzelpflanze, vertikal zentriert, Folio vollständig ausfüllend; Stengel teilt Textfeld bilateral in drei Paragraphpaare; kein Hintergrundornament.",
     "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "radix",
+      "folia"
+    ],
+    "layoutType": "D",
     "rules": {
       "R16": "Typ 1 (bilateral-Stengel): {plant}-Marker auf jeder Textzeile, wo der Caulis das Schriftfeld unterbricht; alle Zeilen P1.1–P3.20 betroffen (3/3 H/C/F).",
-      "R23": "Drei vollständige Titel-Simanim: T1.8 ocho.daiin= (H+F 2/3; C: dai!n=), T2.13 okokchodm= (H+F 2/3; C: okokchodg=), T3.21 schol.sair= (H 1/3; C+F: schol.saim=). Corpus-Erstbelege für ocho (f8r T1.8) und okokchodm (f8r T2.13).",
-      "R38": "{plant} nicht am Paragraphenanfang (konform Quire A); alle {plant}-Marker midline oder rechtsseitig (3/3 H/C/F).",
-      "R60": "RADIX goldbraun konturiert, textfrei (Ebene 1); kein Dunkelrot → Farbcode-Korollar nicht einschlägig."
+      "R23": "Drei vollständige Titel-Simanim: T1.8 ocho.daiin= (H+F 2/3; C: dai!n=), T2.13 okokchodm= (H+F 2/3; C: okokchodg=), T3.21 schol.sair= (H 1/3; C+F: schol.saim=). Corpus-Erstbelege für ocho (f8r T1.8) und okokchodm (f8r T2.13)."
     },
     "plantMorphology": {
       "radix": "Rhizom-artig, horizontal ausladend, goldbraun konturiert (keine Füllung, kein Dunkelrot) — textfrei.",
       "caulis": "Einzelner, schlanker zentraler Stiel mit markanter weißer Spatha/Kragen-Struktur (ikonographisches Arum-Merkmal); bilateral von P1–P3-Text umgeben.",
       "folia": "Ein großes, tiefgrünes, dreilappiges Blatt (Handform/Fledermaus-Silhouette, Stolfi: ”bat-plant”) im oberen Foliodrittel — textfrei (über Paragraphebene).",
       "flosFructus": "Nicht dargestellt (präflorales Stadium oder Kolben fehlt).",
-      "coloring": "Nur grün (Reeds)."
+      "coloring": "Nur grün.",
+      "reedsColors": [
+        "green"
+      ]
     },
     "layoutStructure": "21 Zeilen in einzigartiger Dreifach-Siman-Struktur (P1.1–P1.7, T1.8, P2.9–P2.12, T2.13, P3.14–P3.20, T3.21); Caulis teilt das Textfeld bilateral in drei Paragraphpaare; Layout-Typ D (Interweaved)."
   },

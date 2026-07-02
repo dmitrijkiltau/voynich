@@ -1,10 +1,34 @@
 {
   "folio": "f10r",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
-    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 50,
+      "y": 35
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 50,
+      "y": 15
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -26,18 +50,20 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R14": "Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus.",
-      "R60": ""
-    },
     "illustrationType": "Eine einzelne, an den rechten und unteren Foliorand reichende Pflanze, fast bis zum oberen Foliorand reichend. Zwei Textblöcke oberhalb der Pflanze; der zweite folgt in seinen letzten vier Zeilen dem Pflanzenumriss am rechten Rand und wird vom Blütenstiel unterbrochen.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "A",
+    "rules": {
+      "R14": "Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus."
+    },
     "plantMorphology": {
       "radix": "Zwei kräftig rote, ovale Knollenstrukturen beidseits des Stängelansatzes, ohne erkennbare Faserwurzeln.",
       "caulis": "Einzelner aufrechter, hellbrauner Stängel.",
       "folia": "Paarweise gegenständige, gezähnte Blätter mit gewelltem Rand; Farbverlauf von Grün im unteren zu Ocker-Braun im oberen Blattbereich.",
       "flosFructus": "Endständige, distelartige Blüte mit kräftig blauer, vielzipfliger Krone über grüner Knospe.",
-      "coloring": "Blau (Blüte), Grün-Ocker-Gradient (Blätter), leuchtend Rot (Wurzelovale)"
+      "coloring": "Blau (Blüte), Grün-Ocker-Gradient (Blätter), leuchtend Rot (Wurzelovale)."
     },
     "layoutStructure": "Layout Typ A (Apex-Text). Gesamter Text liegt in den beiden oberen Paragraphenblöcken; die {plant}-Marker innerhalb P.6–P.11 markieren Therapie-Segmente auf gleicher Texthöhe, ohne Bezug zu Blatt- oder Wurzelzone."
   },

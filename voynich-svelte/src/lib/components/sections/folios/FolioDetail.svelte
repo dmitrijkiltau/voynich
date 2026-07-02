@@ -153,7 +153,7 @@
 
           {#if ico.rules}
             <ChipsSection label="Ikonographische Regeln">
-              {#each Object.entries(ico.rules) as [ruleId, rule] (ruleId)}
+              {#each Object.entries(ico.rules).sort(([a], [b]) => (parseInt(a.replace(/\D/g, '')) || 0) - (parseInt(b.replace(/\D/g, '')) || 0)) as [ruleId, rule] (ruleId)}
                 <div class="ico-rule">
                   <RuleButton id={ruleId}>{ruleId}</RuleButton><small>{rule}</small>
                 </div>
@@ -284,7 +284,7 @@
     }
 
     & .detail-section {
-      margin-bottom: 2rem;
+      margin: 2rem 0;
 
       &.full-width {
         grid-column: 1 / -1;
@@ -385,6 +385,7 @@
     }
 
     & .ico-rule {
+      width: 100%;
       display: flex;
       align-items: center;
       gap: .4rem;

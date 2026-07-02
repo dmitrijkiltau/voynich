@@ -17,14 +17,15 @@
     "confidenceStars": 4
   },
   "iconographic": {
+    "illustrationType": "Einzelne ganzseitige Pflanze mit kandelaberförmiger Spiralinfloreszenz, großen Wirtelblättern, zwei bis drei dunkelblauen Samenkapseln am Apex und terracottafarbener Faserwurzel.",
     "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "C",
     "rules": {
       "R16": "Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein.",
-      "R38": "Kein {plant}-Marker am Paragraphenanfang auf f22r; alle Marker erscheinen in medialer Zeilenposition oder am Beginn von Fortsetzungszeilen — konform mit der prä-Quire-C-Positionierungsregel.",
-      "R45": "dsheor P.7 (3/3 H/C/F): d-Relativpräfix als äußerste morphologische Schale (von dem, was Licht ist); regelkonforme Präfix-Hierarchie nach R41.",
-      "R60": "pol (FRUCTUS-Term, פֹּל) an Samenkapseln-Position P.1 (H/C 2/3) — stärkster ikonographischer Einzelbeweis für die pharmakologische Bedeutung der Kapsel-Zone; terracottafarbene Faserwurzel im unteren Seitendrittel vollständig ohne Textbedeckung (Ebene 1)."
+      "R45": "dsheor P.7 (3/3 H/C/F): d-Relativpräfix als äußerste morphologische Schale (von dem, was Licht ist); regelkonforme Präfix-Hierarchie nach R41."
     },
-    "illustrationType": "Einzelne ganzseitige Pflanze mit kandelaberförmiger Spiralinfloreszenz, großen Wirtelblättern, zwei bis drei dunkelblauen Samenkapseln am Apex und terracottafarbener Faserwurzel.",
     "plantMorphology": {
       "radix": "Fächerförmige Faserwurzel in homogenem Terracotta-Rotbraun mit mehreren strahlig abstehenden Einzelwurzeln; vollständig ohne Textbedeckung.",
       "caulis": "Aufrechter, creme-beigefarbener Hauptstengel mit kandelaberförmiger Verzweigung im oberen Drittel; Seitenstiele paarweise waagerecht abstehend, besetzt mit bärtchenartigen Fruchtstands-Segmenten.",

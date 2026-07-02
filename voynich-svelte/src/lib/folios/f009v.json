@@ -1,10 +1,34 @@
 {
   "folio": "f9v",
   "overlays": [
-    { "id": "radix", "type": "morphology", "label": "RADIX", "x": 50, "y": 82 },
-    { "id": "caulis", "type": "morphology", "label": "CAULIS", "x": 50, "y": 55 },
-    { "id": "folia", "type": "morphology", "label": "FOLIA", "x": 50, "y": 35 },
-    { "id": "flosFructus", "type": "morphology", "label": "FLOS/FRUCTUS", "x": 50, "y": 15 }
+    {
+      "id": "radix",
+      "type": "morphology",
+      "label": "RADIX",
+      "x": 50,
+      "y": 82
+    },
+    {
+      "id": "caulis",
+      "type": "morphology",
+      "label": "CAULIS",
+      "x": 50,
+      "y": 55
+    },
+    {
+      "id": "folia",
+      "type": "morphology",
+      "label": "FOLIA",
+      "x": 50,
+      "y": 35
+    },
+    {
+      "id": "flosFructus",
+      "type": "morphology",
+      "label": "FLOS/FRUCTUS",
+      "x": 50,
+      "y": 15
+    }
   ],
   "registerType": "herbal",
   "languageClass": "A",
@@ -22,19 +46,28 @@
     "confidenceStars": 5
   },
   "iconographic": {
+    "illustrationType": "Einzelpflanze, rechts- und unterrandbündig, fast bis zum oberen Foliorand reichend; ein gerader Hauptstängel mit zwei symmetrischen, schräg abzweigenden Astpaaren und fünf endständigen Blüten.",
     "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "radix"
+    ],
+    "layoutType": null,
     "rules": [
       "R14",
       "R16",
       "R60"
     ],
-    "illustrationType": "Einzelpflanze, rechts- und unterrandbündig, fast bis zum oberen Foliorand reichend; ein gerader Hauptstängel mit zwei symmetrischen, schräg abzweigenden Astpaaren und fünf endständigen Blüten.",
     "plantMorphology": {
       "radix": "Dünnes Bündel drahtartiger Wurzelfasern, dunkel überarbeitet; textfrei.",
       "caulis": "Ein gerader Hauptstängel in heller Farbgebung mit zwei symmetrischen, schräg abzweigenden Astpaaren.",
       "folia": "Zweiformig: die vier unteren Blätter mittelbreit, lanzettlich mit glattem Rand; die oberen Blätter gleichen Umrisses, jedoch tief in fünf schmale Spitzen eingeschnitten, mit kurzem, meist nicht ausgeführtem Stiel; dunkle Farbgebung.",
       "flosFructus": "Fünf Blüten an den Spitzen von Stängel und Ästen, mittellange dünne Stiele; Kelch flach oder zurückgeschlagen mit kurzen dreieckigen, teils von der Krone verdeckten Kelchblättern; fünf gerundete Kronblätter (ein großes oberes, vier seitliche \"armartige\"); sehr kleiner Blütenkern; mittlere bis dunkle Farbtöne; Blüten in kopfüber gedrehter Darstellung (Stolfi).",
-      "coloring": "Blau/Hellblau und gelblich-weiß (Kronblätter) + Grün (Blätter, Stängel). Stolfi: blue, green (Reeds)."
+      "coloring": "Blau/Hellblau und gelblich-weiß (Kronblätter) + Grün (Blätter, Stängel).",
+      "reedsColors": [
+        "blue",
+        "green"
+      ]
     },
     "layoutStructure": "12 Paragraphen (P.1–P.12); zwei Textblöcke am oberen Foliorand (~3,7 und ~7,7 Zeilen, Stolfi), linksbündig; erster Block rechtsbündig, zweiter folgt dem Pflanzenprofil rechts; beide Blöcke mehrfach durch Blüten und Blätter unterbrochen. {plant}-Markerdichte steigt zur Bildmitte (P.5–P.7: 3–4 Marker je Paragraph an wechselnden Höhen — Kandidat für R16-Typ-2/Interweaved, analog f9r P.6/P.8, ohne gesicherte Höhenvermessung am Scan). Schlusskolophon P.12 (chkaiin.ckhy.chor=, 4/4 Transkriptoren) ohne {plant}-Marker."
   },

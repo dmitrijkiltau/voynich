@@ -13,13 +13,14 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R38": "P.19 endet mit =-Kolophon unmittelbar vor {plant}-Marker: otacphy={plant} (2/3 C+F; H liest otaiphy={plant}); Schlussformel-Variante; übrige Paragraphen P.1–P.18 mit {plant} in Paragraphen-Endposition (Zeilenende-Marker -).",
-      "R53": "T.20 sam.chorly= — T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt).",
-      "R60": "RADIX (feinsträngig-faserig, ungefärbt/beige) vollständig textfrei; Ebene 1 nicht aktiv (keine Terracotta-Färbung); FOLIA (gegenständige Blattpaare) in der rechtsseitigen Pflanzenzone vollständig textfrei (Korollar 3); Layout Typ C (Text links, Pflanze rechts)."
-    },
     "illustrationType": "Rechtsseitig positionierte Einzelpflanze ohne Hintergrundornamentik; Titellemma T.20 am unteren linken Seitenrand unterhalb des Textblocks.",
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [],
+    "layoutType": "C",
+    "rules": {
+      "R53": "T.20 sam.chorly= — T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt)."
+    },
     "plantMorphology": {
       "radix": "Mehrere fadenförmige, feinsträngige Haarwurzeln ohne Verzweigungen; ungefärbt (beige-weiß); ohne Textbedeckung.",
       "caulis": "Aufrechter, schlanker Hauptstamm mit gegenständigen Blattpaarungen in mehreren Etagen; blass-grün.",

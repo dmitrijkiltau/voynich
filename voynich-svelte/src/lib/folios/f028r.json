@@ -20,13 +20,14 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "hasPlantMarker": true,
-    "rules": {
-      "R38": "{plant}-Marker in P.1–P.8 durchgehend in medialer Zeilenposition (nach Zeilenende-Marker `-`); kein {plant}-Marker am Paragraphenanfang — konform mit Quire-D-Muster. P.9 enthält keinen {plant}-Marker (einspaltiger Kolophon-Abschluss mit =-Siegel).",
-      "R59": "qo in P.1 als möglicher Solitär: Transkriptor C liest `chy.qo!l.dy` (qo durch Punkt-Separator eindeutig abgetrennt); H liest `chy!qo.l!dy` (unsichere linke Grenze), F liest `chy!qo!l!dy` (alle Grenzen unsicher). Präsenz von qo im Token-Segment durch alle drei Transkriptoren gestützt; eindeutige Solitär-Lesart nur bei C.",
-      "R60": "RADIX (dunkelrot/terrakotta, tentakelförmig verzweigt) vollständig textfrei (Ebene 2: homogene Rotfarbfläche). FOLIA (grüne Grundblatt-Rosette) vollständig textfrei (Korollar 3). Layout Typ B (bilateral-Ähre: linkes Segment Diagnose-Register, rechtes Segment Therapie-Register)."
-    },
     "illustrationType": "Zentrierte botanische Einzelpflanze mit bilateralem Textblock; die Ähre des Hauptstängels verläuft vertikal durch den Textraum und teilt die linke und rechte Textspalte.",
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [],
+    "layoutType": "B",
+    "rules": {
+      "R59": "qo in P.1 als möglicher Solitär: Transkriptor C liest `chy.qo!l.dy` (qo durch Punkt-Separator eindeutig abgetrennt); H liest `chy!qo.l!dy` (unsichere linke Grenze), F liest `chy!qo!l!dy` (alle Grenzen unsicher). Präsenz von qo im Token-Segment durch alle drei Transkriptoren gestützt; eindeutige Solitär-Lesart nur bei C."
+    },
     "plantMorphology": {
       "radix": "Dunkelrot bis terrakottafarben; mehrarmig-tentakelförmig verzweigt mit kurzen, gebogenen Ausläufern; vollständig ohne Textbedeckung.",
       "caulis": "Einzelner aufrechter Stängel; beige-tan konturiert; trägt die Blattrosette und zwei übereinanderliegende zylindrische Ähren.",
