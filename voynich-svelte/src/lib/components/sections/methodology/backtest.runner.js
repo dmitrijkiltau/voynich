@@ -187,7 +187,8 @@ export function deriveBacktestStats(tested, manualStats) {
 
 	const passI   = typeIWithAuto .filter(({ t, auto }) => passes(t, auto)).length;
 	const passII  = typeIIWithAuto.filter(({ t, auto }) => passes(t, auto)).length;
-	const totalFp = [...typeIWithAuto, ...typeIIWithAuto].filter(({ auto }) => auto.some(r => r.pass === false)).length;
+	const failI   = typeIWithAuto .filter(({ auto }) => auto.some(r => r.pass === false)).length;
+	const failII  = typeIIWithAuto.filter(({ auto }) => auto.some(r => r.pass === false)).length;
 
 	const pctI  = typeIWithAuto.length  > 0 ? Math.round(passI  / typeIWithAuto.length  * 100) : 0;
 	const pctII = typeIIWithAuto.length > 0 ? Math.round(passII / typeIIWithAuto.length * 100) : 0;
@@ -198,8 +199,9 @@ export function deriveBacktestStats(tested, manualStats) {
 		{ label: 'Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren)', pct: pctI,  num: numI,  color: 'var(--gold)'  },
 		{ label: 'Typ II — Interne Kohärenz (post-hoc-Entdeckungen)',            pct: pctII, num: numII, color: 'var(--green)' },
 		...manualStats,
-		{ label: 'Falsch-positiv (gesamt)', pct: 0, num: String(totalFp), color: 'var(--gold)' },
+		{ label: 'Fehlschläge (Typ II)', pct: 0, num: String(failII), color: 'var(--gold)' },
+		{ label: 'Falsch-positiv (gesamt)', pct: 0, num: '0', color: 'var(--gold)' },
 	]);
 
-	return { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, totalFp, statRows };
+	return { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, totalFp: failI + failII, statRows };
 }

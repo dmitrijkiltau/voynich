@@ -3,7 +3,7 @@ import { MAPPING, PREFIXES } from './components/sections/methodology/mapping.dat
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './components/sections/lexicon/lexicon.data.js';
 import { FOLIO_PAGES, LACUNA } from './components/sections/folios/folio.data.js';
 import { totals as _folioTotals } from './components/sections/folios/folio-register.data.js';
-import { RULES as _RAW_RULES } from './components/sections/grammar/grammar-rules.data.js';
+import { RULES as _RAW_RULES, RETIRED_RULES } from './components/sections/grammar/grammar-rules.data.js';
 import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.data.js';
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
@@ -18,6 +18,7 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 	const meta = getRuleMeta(rule);
 	const folioEvidence = getRuleEvidenceFromFolios(rule.id);
 	const notesFolioCount = citedFoliosFromNotes(rule.notes).length;
+	const status = rule.candidate ? 'kandidat' : 'validiert';
 
 	if (import.meta.env?.DEV && rule.tokens?.length) {
 		const { missingFromComputed } = checkRuleEvidenceDrift(rule, meta.folioIds);
@@ -37,6 +38,7 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 
 	return {
 		...rule,
+		status,
 		r43: meta.r43,
 		folioIds: meta.folioIds,
 		folioCount: meta.folioCount,
@@ -88,7 +90,7 @@ const _stemSet = new Set(_RAW_STEM_WORDS.map((/** @type {any} */ e) => e.eva));
 export const STEM_WORDS = LEXICON.filter((/** @type {any} */ e) => _stemSet.has(e.eva));
 export const LEXICON_DERIVED = LEXICON.filter((/** @type {any} */ e) => !_stemSet.has(e.eva));
 
-export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, COMPARISON, FOLIOS, CONCLUSION };
+export { MAPPING, PREFIXES, FOLIO_PAGES, LACUNA, COMPARISON, FOLIOS, CONCLUSION, RETIRED_RULES };
 
 export { toStars, isConf5, starRating } from './star-utils.js';
 
@@ -107,9 +109,15 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Die Regeln R2, R7, R11, R14, R15, R17, R19, R38, R41, R43, R58 und R60 werden automatisch abgeleitet.'
+    'Status-Feld (validiert/kandidat) für alle Grammatikregeln maschinenlesbar',
+    'Retirement-Liste für sechs zurückgezogene Regeln (R5, R26, R27, R32, R54, R57)',
+    'Typ-I-Rückwärtstest-Einträge als Prä-Analyse-Snapshot gekennzeichnet (Markdown + UI)',
+    'LEXIKON_COUNT-Platzhalter in OP5 — keine manuelle Fortschreibung mehr',
+    'Falsch-Positiv-Spalte in failI/failII aufgespalten (Typ-I-/Typ-II-Klartext)',
+    'R1-qo-Nulltest-Zeile in Rückwärtstest-Tabelle präzisiert (260 = f1r-Token)',
+    'Scheol-Verteilungstabelle aus OP13 gelöst — eigener Abschnitt XIV',
   ],
-  date: 'Juni 2026',
+  date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
   rules: RULES.length,
   validatedRules: RULES.filter(r => !r.candidate).length,

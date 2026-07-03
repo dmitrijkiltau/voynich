@@ -113,6 +113,7 @@
 				</div>
 				<div class="rule-header">
 					<Chip variant="red">{r.id}</Chip>
+					{#if r.status === 'kandidat'}<Chip variant="gold">Kandidat</Chip>{/if}
 					{#if r.corpus}<Chip corpus={r.corpus}>{r.corpus}</Chip>{/if}
 					<span class="rule-focus">{@html r.focus}</span>
 				</div>

@@ -1,4 +1,4 @@
-import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED, LEXICON } from './index.js';
+import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED, LEXICON, RETIRED_RULES } from './index.js';
 import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
 import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './components/sections/methodology/backtest.runner.js';
@@ -260,6 +260,7 @@ export function generateMarkdown() {
     h(3, `Regel ${r.id}`);
     line();
     line(`- **Regel-ID:** ${r.id}`);
+    line(`- **Status:** ${r.status === 'kandidat' ? 'Kandidat' : 'Validiert'}`);
     line(`- **Name / Fokus:** ${stripHtml(r.focus)}`);
     line(`- **Formale Syntax und Bedingung:** ${stripHtml(r.syntax)}`);
     const _evGroups = new Map();
@@ -279,6 +280,12 @@ export function generateMarkdown() {
     if (r.corpus) line(`- **Korpus:** ${r.corpus}`);
     line();
   }
+  line('**Zurückgezogene Regeln:**');
+  line();
+  for (const rr of RETIRED_RULES) {
+    line(`- **${rr.id}:** ${rr.reason}`);
+  }
+  line();
 
   // ── VII. Rückwärtstest ────────────────────────────────────────
   h(2, 'VII. Rückwärtstest-Statistik');
@@ -296,9 +303,11 @@ export function generateMarkdown() {
     line();
     line(`- **Vorhersage (EVA):** ${t.pred}`);
     line(`- **Hebräisch:** ${t.heb}`);
-    line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
+    const resultI = t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
+    const snapshotI = t.result ? ' _(Snapshot v7.4)_' : '';
+    line(`- **Befund:** ${resultI}${snapshotI}`);
     line(`- **Kontext:** ${t.context}`);
-    line(`- **Klasse:** Typ I — Genuine Vorhersage (eingefroren)`);
+    line(`- **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)`);
     const corpusI = t.corpus ?? deriveCheckCorpus(t.checks);
     if (corpusI) line(`- **Korpus:** ${corpusI}`);
     line();
@@ -498,12 +507,15 @@ export function generateMarkdown() {
     line();
     line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
     line();
-    line(p.problem);
+    line(p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
     line(`_Arbeitshypothese: ${p.hypothesis}_`);
     line();
   }
-  line('**Scheol-Verteilungsstatistik (v7.5 formalisiert):**');
+  // ── XIV. Scheol-Verteilungsstatistik ────────────────────────────
+  h(2, 'XIV. Scheol-Verteilungsstatistik');
+  line();
+  line('Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (eingeführt v7.5):');
   line();
   s.push(tbl(['Strukturposition', 'sheol/shol-Vorkommen', 'Andere Lexeme'], [
     ['Zeilenende / Kolophon-Final', '>85 % aller Belege', 'or, dom, kaiim'],

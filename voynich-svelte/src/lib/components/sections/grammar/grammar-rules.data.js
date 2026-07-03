@@ -494,3 +494,17 @@ export const RULES = [
     confidenceStars: 4,
   },
 ];
+
+/**
+ * Retired/removed rule IDs — documented here so the gaps in the R‑sequence
+ * do not appear as compilation errors. Retired before v9.6.
+ * @type {{ id: string, reason: string }[]}
+ */
+export const RETIRED_RULES = [
+  { id: 'R5',  reason: 'Zurückgezogen — die angenommene -ody/chedy-shedy-Exklusion ließ sich nicht als eigenständige Regel halten.' },
+  { id: 'R26', reason: 'Entfernt (keine Dokumentation erhalten; vor v8.0 zurückgezogen).' },
+  { id: 'R27', reason: 'Entfernt (keine Dokumentation erhalten; vor v8.0 zurückgezogen).' },
+  { id: 'R32', reason: 'In R25 integriert (v8.1) — dydyd-Fusion gilt als Intensitätsvariante der dy-Genitivkette.' },
+  { id: 'R54', reason: 'In R19 integriert (v8.1) — dal·dam·dal-Sandwich als Rahmungsvariante der Intensivierungsrhetorik.' },
+  { id: 'R57', reason: 'In R11 integriert (v8.1) — odaiim= als Plural-Intensiv-Variante des Kolophon-Abschlusses.' },
+];

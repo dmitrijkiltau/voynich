@@ -80,7 +80,7 @@
 										{/each}
 									</span>
 								{:else}
-									{t.result ?? ''}
+									{t.result ?? ''}<span class="snapshot-badge">Snapshot v7.4</span>
 								{/if}
 							</td>
 							<td class="note-cell">{t.context}</td>
@@ -279,6 +279,19 @@
 			color: var(--ink-f);
 			opacity: .7;
 		}
+	}
+
+	.snapshot-badge {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		font-weight: 600;
+		padding: .05em .35em;
+		margin-left: .4em;
+		vertical-align: middle;
+		background: color-mix(in srgb, var(--gold) 14%, transparent);
+		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
+		border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
 	}
 
 	.corpus-badge {

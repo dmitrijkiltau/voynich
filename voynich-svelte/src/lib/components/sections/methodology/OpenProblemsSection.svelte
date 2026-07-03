@@ -1,5 +1,6 @@
 <script>
 	import { OPEN_PROBLEMS } from './open-problems.data.js';
+	import { STATS } from '$lib/index.js';
 	import Box from '$lib/components/Box.svelte';
 	import { slide } from 'svelte/transition';
 	import { OPEN_PROBLEMS_CONTENT as C } from './open-problems.content.js';
@@ -36,7 +37,7 @@
 					</button>
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
-							<p class="problem-body">{p.problem}</p>
+							<p class="problem-body">{p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
 							<div class="problem-hyp">
 								<span class="hyp-label">{C.workingHypothesisLabel}</span>
 								{p.hypothesis}

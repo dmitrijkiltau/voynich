@@ -92,5 +92,5 @@ export const TESTED = [
 ];
 
 export const STATS = [
-  { label: 'Bestätigt Spr. A (Anker, f1v–f15v)', pct: 100, num: '260 / 260', color: 'var(--green)' },
+  { label: 'R1 qo-Nulltest f1r (0 qo- in 260 Token)', pct: 100, num: '260 / 260', color: 'var(--green)' },
 ];
