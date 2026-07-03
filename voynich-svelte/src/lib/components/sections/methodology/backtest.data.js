@@ -88,7 +88,7 @@ export const TESTED = [
   { type: 'II', pred: 'lokaiin',            heb: 'לְ+עֹק+עַיִן',       context: 'Direktional "zum Auge"; f103r zwischen checkhy und shedy — therapeutischer Direktional-Kontext',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f8v', word: 'lokaiin', require: 'exists' }, { folio: 'f103r', word: 'lokaiin', require: 'exists' }]) },
   { type: 'II', pred: 'oram', heb: 'עַרָם', result: '✓ f33v P.11', context: 'Kolophon-terminal; finales Token vor =-Marker; C/H/U 3/4',
-    checks: [{ folio: 'f33v', word: 'oram', require: 'colophon' }, { folio: 'f33v', word: 'oram', require: 'terminal' }] },
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f33v', word: 'oram', require: 'colophon' }, { folio: 'f33v', word: 'oram', require: 'terminal' }]) },
 ];
 
 export const STATS = [

@@ -10,6 +10,11 @@
 		Object.fromEntries(OPEN_PROBLEMS.map(p => [p.id, p.status !== 'gelöst']))
 	);
 
+	/** @type {Record<string, string>} */
+	const severityLabels = C.severity;
+	/** @type {Record<string, string>} */
+	const statusLabels = C.status;
+
 	/** @param {string} id */
 	function toggle(id) {
 		openState[id] = !openState[id];
@@ -31,8 +36,8 @@
 					<button class="problem-header" onclick={() => toggle(p.id)} aria-expanded={openState[p.id]}>
 						<span class="problem-id">{p.id}</span>
 						<span class="problem-title">{p.title}</span>
-						<span class="badge severity-{p.severity}">{C.severity[p.severity] ?? p.severity}</span>
-						<span class="badge status-{p.status}">{C.status[p.status] ?? p.status}</span>
+						<span class="badge severity-{p.severity}">{severityLabels[p.severity] ?? p.severity}</span>
+						<span class="badge status-{p.status}">{statusLabels[p.status] ?? p.status}</span>
 						<span class="chevron" class:open={openState[p.id]}></span>
 					</button>
 					{#if openState[p.id]}

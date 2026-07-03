@@ -1,6 +1,7 @@
 <script>
 	let { MAPPING, onInsert = undefined } = $props();
 
+	/** @type {Record<string, string>} */
 	const GROUP_LABELS = {
 		cons:     'Konsonanten',
 		vowel:    'Vokalmarker',
@@ -13,7 +14,7 @@
 	/** @type {Map<string, typeof MAPPING>} */
 	const grouped = $derived(
 		GROUP_ORDER.reduce((m, g) => {
-			const entries = MAPPING.filter(e => e.group === g);
+			const entries = (/** @type {Array<{group: string}>} */ (MAPPING)).filter(e => e.group === g);
 			if (entries.length) m.set(g, entries);
 			return m;
 		}, new Map())
