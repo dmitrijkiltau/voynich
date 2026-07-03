@@ -42,6 +42,7 @@ export const STEM_WORDS = [
   { eva: "kaiim",   heb: "קַיָּם",       de: "gültig / beständig",                                   layer: "",                                      textFunc: "Schlussformel",                          rulesApplied: [] },
   { eva: "kar",     heb: "כָּרָה",       de: "graben / untersuchen",                                 layer: "Mischna-Hebräisch",                     register: "medizinisch",                            rulesApplied: ["R40"] },
   { eva: "kol",     heb: "כֹּל",        de: "Alles / Gesamtheit",                                   layer: "Hebräisch",                             rulesApplied: ["R40"] },
+  { eva: "koldy",   heb: "כֹּל+דִּי",     de: "alles davon / von allem",                              relatedTo: { type: "Vollform", eva: "kol" }, rulesApplied: [] },
   { eva: "kshody",  heb: "כְּ+שׁוֹדֵי",    de: "wie der von Scheol / wie der Sturm",                   layer: "Mischna-Hebräisch",                     relatedTo: { type: "Schwesterform", eva: "shody" }, rulesApplied: ["R42"] },
   { eva: "ocho",    heb: "עוֹכֹ",       de: "[unsicher: ebenfalls gleich / auch so]",               layer: "Mischna-Hebräisch",                     note: "Kurztitel nach P1",                          rulesApplied: ["R42"] },
   { eva: "ody",     heb: "עֹ+דִּי",      de: "-ody als freies Morphem",                              layer: "",                                      relatedTo: { type: "vgl.", eva: "dy" },             note: "Suffix-Morphem", rulesApplied: [] },
@@ -56,12 +57,14 @@ export const STEM_WORDS = [
   { eva: "pcho",    heb: "פְּחֹ",        de: "Atem / Mund",                                          layer: "",                                      note: "Sprache A",                                  rulesApplied: [] },
   { eva: "pol",     heb: "פֹּל",        de: "Bohne / Beere / Frucht",                               layer: "",                                      rulesApplied: ["R60"] },
   { eva: "qodom",   heb: "קֶדֶם",       de: "Osten / Vorzeit / Vergangenheit",                      layer: "",                                      rulesApplied: [] },
+  { eva: "qokchaiin", heb: "וְכְּחַיִּין",  de: "und wie das Leben",                                    relatedTo: { type: "Vollform", eva: "chaiin" }, rulesApplied: [] },
   { eva: "ram",     heb: "רָם",        de: "erhöht / Fieber",                                      layer: "",                                      rulesApplied: [] },
   { eva: "ry",      heb: "רִי",        de: "mein Arzt / Genitivsuffix",                            layer: "Mischna-Hebräisch",                     note: "uncertain", rulesApplied: ["R40"] },
   { eva: "s",       heb: "שֶׁ(?)",      de: "Relativ-/Genitivpartikel (?)",                         layer: "",                                      rulesApplied: ["R40"] },
   { eva: "sair",    heb: "שְׂאֵר",       de: "Fleisch / Leib / Körper",                              layer: "Mischna-Hebräisch",                     register: "pharmakologisch",                        rulesApplied: ["R42"] },
   { eva: "sam",     heb: "שַׂם",        de: "Arznei",                                               layer: "Mischna-Hebräisch",                     rulesApplied: [] },
   { eva: "sar",     heb: "שַׂר",        de: "Arzt / Meister / Vorsteher",                           layer: "",                                      rulesApplied: [] },
+  { eva: "scheey",  heb: "שֶׁ+חֵיי",     de: "des Lebens / welches Leben",                           relatedTo: { type: "Vollform", eva: "cheey" }, rulesApplied: [] },
   { eva: "shalom",  heb: "שָׁלוֹם",      de: "Friede / günstige Konstellation",                      layer: "",                                      rulesApplied: [] },
   { eva: "sheeol",  heb: "שְׁאוֹל",      de: "Unterwelt / Scheol (vokal. Variante)",                 layer: "Mischna-Hebräisch",                     textFunc: "Scheol-Block",                           relatedTo: { type: "Vokalvariante", eva: "sheol" }, rulesApplied: ["R42"] },
   { eva: "shees",   heb: "אֵשׁ",        de: "Feuer / Fieberbrand",                                  layer: "",                                      rulesApplied: [] },
@@ -85,6 +88,9 @@ export const STEM_WORDS = [
   { eva: "tor",     heb: "תּוֹר",       de: "Reihe / Turteltaube / Wende",                          layer: "Mischna-Hebräisch",                     relatedTo: { type: "Präfixform", eva: "qotor" },    rulesApplied: ["R42"] },
   { eva: "yaiir",   heb: "יָאִיר",      de: "es wird leuchten",                                     layer: "Mischna-Hebräisch",                     note: "nach {plant}-Break P.4",                     relatedTo: { type: "Simplexform", eva: "syaiir" }, rulesApplied: ["R42"] },
   { eva: "ytaly",   heb: "יִטַּלֵּי",      de: "es wird betauen / Tau-Benetzung",                      layer: "Mischna-Hebräisch",                     rulesApplied: ["R42"] },
+  { eva: "chckhor", heb: "חֶכְּחֹר",      de: "wie das Loch-/Pupillenzeichen",                        note: "Parallelbildung zu chckhy (ch- + k- + chy) mit chor (Pupille/Höhle) statt chy als Basisstamm", relatedTo: { type: "Parallelform", eva: "chckhy" }, rulesApplied: [] },
+  { eva: "chcthaiin", heb: "חְכְּתַּעַיִן",  de: "wie die vollständige Augen-Heilung",                   register: "medizinisch", note: "ch-Präfix (wie) + Stammwort cthaiin (כְּתַּעַיִן, vollständige Augen-Heilung)", relatedTo: { type: "Vollform", eva: "cthaiin" }, rulesApplied: [] },
+  { eva: "chokeeo", heb: "חֹקְאֵאוֹ",     de: "Vorschrift von jenem (unsicher)",                      note: "Parallelbildung zu chokeor (chok + e- + or) ohne finales r; Konfidenz niedrig analog chokeor (2)", relatedTo: { type: "Parallelform", eva: "chokeor" }, rulesApplied: [] },
 ];
 
 export const PREF_CH = [
