@@ -45,7 +45,7 @@
 							<p class="problem-body">{p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
 							<div class="problem-hyp">
 								<span class="hyp-label">{C.workingHypothesisLabel}</span>
-								{p.hypothesis}
+								{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian)}
 							</div>
 							{#if p.id === 'OP4'}
 								<div class="op4-cta">
@@ -183,6 +183,7 @@
 	.status-gelöst     { background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 80%, var(--ink)); }
 	.status-geschlossen  { background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 80%, var(--ink)); }
 	.status-teilweise-offen { background: color-mix(in srgb, var(--gold) 14%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
+	.status-geprüft\/entlastet { background: color-mix(in srgb, var(--green) 10%, transparent); color: color-mix(in srgb, var(--green) 70%, var(--ink)); }
 
 	.problem-body {
 		font-size: var(--text-sm);

@@ -10,11 +10,17 @@ import { REFS } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from './components/sections/methodology/open-problems.data.js';
 import { getLexiconRules, LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
-import { runProtocol } from './components/sections/home/gibberish.utils.js';
+import { TOKEN_INDEX } from './components/sections/lexicon/lexicon.meta.js';
+import { runProtocol, createRng } from './components/sections/home/gibberish.utils.js';
+import { runCutProtocol, op5Verdict } from './components/sections/methodology/cut.utils.js';
 import { CONTENT } from './content.js';
 
 const GIBBERISH_SEED = 42;
 const _gibberish = runProtocol(LEXICON, 50, 10, GIBBERISH_SEED);
+
+const CUT_SEED = 42;
+const CUT_SAMPLE_SIZE = 300;
+const _cut = runCutProtocol(LEXICON, TOKEN_INDEX, CUT_SAMPLE_SIZE, createRng(CUT_SEED));
 
 /** @type {Record<string, string[]>} */
 const _ALIAS_REVERSE = {};
@@ -59,9 +65,10 @@ const _MD_SECTIONS = [
   { id: 'word-classes',    label: 'Wortklassen' },
   { id: 'language-a',      label: 'Sprache A' },
   { id: 'margin-stars',    label: 'Randsterne' },
+  { id: 'cut',             label: 'CUT-Test' },
   { id: 'open-problems',   label: 'Offene Probleme' },
 ];
-const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'];
+const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
 const TOC = _MD_SECTIONS.map((s, i) => `${_ROM[i]}. ${s.label}`);
 
 export function generateMarkdown() {
@@ -497,8 +504,50 @@ export function generateMarkdown() {
     line();
   }
 
-  // ── XIII. Offene Probleme ──────────────────────────────────────
-  h(2, 'XIII. Offene Probleme und ungelöste Widersprüche');
+  // ── XIII. CUT-Test ──────────────────────────────────────────────
+  h(2, 'XIII. CUT-Test — Exklusivitätsmessung (OP5, Phase 1)');
+  line();
+  line('Candidate Uniqueness Test (CUT), Phase 1 (Lexikon-CUT): Für jedes EVA-Token werden alle plausiblen Lesarten durch Präfix-/Suffix-Stripping gegen das Lexikon erzeugt und bewertet. Misst, ob das Regelwerk pro Token eine dominante Lesart erzwingt (großer TopGap) oder mehrere gleichwertige Ableitungen zulässt (kleiner TopGap, hohe Kandidatenzahl).');
+  line();
+  line('**Phase 1 von 2 (OP5):** Diese Messung deckt nur lexikonbasierte Kandidaten ab. Phase 2 (generativer CUT für beliebige, nicht lexikalisierte Tokens) benötigt eine maschinenlesbare EVA→Hebräisch-Graphemtabelle aus R1–R30, die noch nicht existiert — OP5 bleibt bis dahin offen, auch wenn Phase 1 den Zielkorridor erreicht.');
+  line();
+  line(`**Seed:** ${CUT_SEED} (reproduzierbar) · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex.`);
+  line();
+
+  h(3, 'Aggregatmetriken');
+  line();
+  s.push(tbl(['Kennzahl', 'Wert'], [
+    ['TopGap-Median', String(_cut.topGapMedian)],
+    ['Top-1-Quote (TopGap > 20)', `${_cut.top1Quote} %`],
+    ['Ambiguitätsindex (∅ Kandidaten)', String(_cut.ambiguityIndex)],
+    ['N analysiert', String(_cut.sampleSize)],
+    ['davon distinkte Typen', String(_cut.distinctTypeCount)],
+  ]));
+  line();
+
+  if (_cut.hotspotRules.length) {
+    h(3, 'Hotspot-Regeln (gewinnende Kandidaten, ohne Auto-Regeln)');
+    line();
+    s.push(tbl(['Regel', 'Häufigkeit'], _cut.hotspotRules.map(r => [r.id, r.count])));
+    line();
+  }
+
+  h(3, 'Befund');
+  line();
+  {
+    const cutVerdict = op5Verdict(_cut.topGapMedian, _cut.sampleSize);
+    if (cutVerdict === 'fail') {
+      line(`⚠ **Kritisch:** TopGap-Median ${_cut.topGapMedian} (≤ 15) — das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.`);
+    } else if (cutVerdict === 'warn') {
+      line(`⚠ **Warnzone:** TopGap-Median ${_cut.topGapMedian} (15–20) — Tendenz zur Eindeutigkeit, aber noch kein klarer Zielkorridor.`);
+    } else {
+      line(`✓ **Phase-1-Zielkorridor erreicht:** TopGap-Median ${_cut.topGapMedian} (> 20, N=${_cut.sampleSize} ≥ 300). OP5 gilt erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.`);
+    }
+  }
+  line();
+
+  // ── XIV. Offene Probleme ──────────────────────────────────────
+  h(2, 'XIV. Offene Probleme und ungelöste Widersprüche');
   line();
   line('Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Mapping ist eine **starke Lesehypothese**, keine bewiesene Entzifferung.');
   line();
@@ -509,11 +558,11 @@ export function generateMarkdown() {
     line();
     line(p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
-    line(`_Arbeitshypothese: ${p.hypothesis}_`);
+    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian)}_`);
     line();
   }
-  // ── XIV. Scheol-Verteilungsstatistik ────────────────────────────
-  h(2, 'XIV. Scheol-Verteilungsstatistik');
+  // ── XV. Scheol-Verteilungsstatistik ────────────────────────────
+  h(2, 'XV. Scheol-Verteilungsstatistik');
   line();
   line('Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (eingeführt v7.5):');
   line();

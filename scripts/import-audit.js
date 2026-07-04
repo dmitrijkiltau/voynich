@@ -113,7 +113,9 @@ function detectType(block) {
       || /^ICONOGRAPHIC_/m.test(block)
       || /^ANALYSIS_/m.test(block)) return 'folio';
   const targets = [...block.matchAll(/^TARGET:\s*(\S+)/gm)].map(m => m[1]);
-  if (targets.some(t => /^OP\d+$/.test(t))) return 'open-problem';
+  const fieldsLine = (block.match(/^FIELDS:\s*(.+)$/m) || [])[1] || '';
+  if (targets.some(t => /^OP(\d+|-[A-Za-z0-9]+)$/.test(t))) return 'open-problem';
+  if (targets.includes('NEW') && /\bproblem\b/.test(fieldsLine) && /\bhypothesis\b/.test(fieldsLine)) return 'open-problem';
   if (targets.some(t => t === 'NEW' || /^R\d+$/.test(t))) return 'rules';
   if (targets.some(t => t === 'STEM_WORDS' || t === 'ALIAS'
                      || /^PREF_/.test(t) || /^SYNTAX_/.test(t))) return 'lexicon';
@@ -1118,6 +1120,7 @@ function applyBacktestEntries({ entries, updateEntries, deleteEntries = [], chec
 
 function parseOpenProblemBlock(block) {
   const results = [];
+  const newEntries = [];
   for (const sub of block.split(/^---$/m)) {
     const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
     let target = null, fieldDefs = [], action = 'update', collectingValues = false;
@@ -1132,6 +1135,19 @@ function parseOpenProblemBlock(block) {
       }
       if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
       if (line === 'VALUES:') { collectingValues = true; continue; }
+
+      if (target === 'NEW' && collectingValues && line.startsWith('-')) {
+        const vals = splitPipe(line.slice(1).trim());
+        const entry = {};
+        fieldDefs.forEach(({ name }, i) => {
+          const v = (vals[i] ?? '').trim();
+          if (!v || v === '.') return;
+          entry[name] = v;
+        });
+        if (entry.id) newEntries.push(entry);
+        continue;
+      }
+
       if (collectingValues && line.startsWith('-')) {
         const valStr = line.slice(1).trim();
         const vals = splitPipe(valStr);
@@ -1141,9 +1157,21 @@ function parseOpenProblemBlock(block) {
         });
       }
     }
-    if (target && Object.keys(values).length) results.push({ target, action, values });
+    if (target && target !== 'NEW' && Object.keys(values).length) results.push({ target, action, values });
   }
-  return results;
+  return { results, newEntries };
+}
+
+const OPEN_PROBLEM_FIELD_ORDER = ['id', 'title', 'severity', 'problem', 'hypothesis', 'status'];
+
+function fmtOpVal(v) {
+  return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+}
+
+function formatNewOpenProblem(entry) {
+  const parts = OPEN_PROBLEM_FIELD_ORDER.filter(k => k in entry)
+    .map(k => `    ${k}: ${fmtOpVal(entry[k])},`);
+  return ['  {', ...parts, '  },'].join('\n');
 }
 
 function updateOpenProblemInSrc(src, id, fields) {
@@ -1193,11 +1221,39 @@ function updateOpenProblemInSrc(src, id, fields) {
   return { src: out.join('\n'), updated };
 }
 
-function applyOpenProblemBlocks(results) {
+function applyOpenProblemBlocks({ results, newEntries }) {
   let src = readFileSync(OPEN_PROBLEMS_PATH, 'utf-8');
   const warnings = [];
   const updateResults = [];
   const existingIds = new Set([...src.matchAll(/\bid:\s*'([^']+)'/g)].map(m => m[1]));
+
+  // Insert new open problems (TARGET: NEW)
+  const validNew = (newEntries || []).filter(e => {
+    if (!e.id) { warnings.push('New open problem missing id — skipping'); return false; }
+    if (existingIds.has(e.id)) { warnings.push(`Open problem ${e.id} already exists — skipping`); return false; }
+    if (!e.title || !e.problem) { warnings.push(`Open problem ${e.id} missing title/problem — skipping`); return false; }
+    existingIds.add(e.id);
+    return true;
+  });
+
+  if (validNew.length) {
+    const lines = src.split('\n');
+    const out = [];
+    let inArray = false;
+    for (const line of lines) {
+      if (!inArray) {
+        out.push(line);
+        if (/export const OPEN_PROBLEMS\s*=\s*\[/.test(line)) inArray = true;
+      } else {
+        if (line.trim() === '];') {
+          for (const entry of validNew) out.push(formatNewOpenProblem(entry));
+          inArray = false;
+        }
+        out.push(line);
+      }
+    }
+    src = out.join('\n');
+  }
 
   for (const { target, action, values } of results) {
     if (action === 'delete') {
@@ -1219,7 +1275,7 @@ function applyOpenProblemBlocks(results) {
     else warnings.push(`Could not update "${target}" — no fields matched`);
   }
   for (const w of warnings) console.warn(`⚠ ${w}`);
-  return { src, updateResults, warnings };
+  return { src, updateResults, newResults: validNew.map(e => e.id), warnings };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1595,18 +1651,20 @@ for (const block of blocks) {
 
     // ── Open Problem ──────────────────────────────────────────────────────
     if (type === 'open-problem') {
-      const result = parseOpenProblemBlock(content);
-      const { src, updateResults } = applyOpenProblemBlocks(result);
+      const parsed = parseOpenProblemBlock(content);
+      const { src, updateResults, newResults } = applyOpenProblemBlocks(parsed);
 
       if (DRY) {
+        for (const id of newResults) console.log(`open-problem: would add new ${id}`);
         for (const { id, fields } of updateResults) {
           console.log(`open-problem: would update ${id} (${fields.join(', ')})`);
         }
       } else {
+        for (const id of newResults) console.log(`open-problem: added new ${id}`);
         for (const { id, fields } of updateResults) {
           console.log(`open-problem: updated ${id} (${fields.join(', ')})`);
         }
-        if (updateResults.length) writeFileSync(OPEN_PROBLEMS_PATH, src, 'utf-8');
+        if (updateResults.length || newResults.length) writeFileSync(OPEN_PROBLEMS_PATH, src, 'utf-8');
       }
     }
 

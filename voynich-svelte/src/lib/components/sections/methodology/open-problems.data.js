@@ -36,7 +36,7 @@ export const OPEN_PROBLEMS = [
     title: 'Fehlende Exklusivitätsmessung des Regelwerks',
     severity: 'hoch',
     problem: 'Das Mapping beschreibt 59 Grammatikregeln und {{LEXIKON_COUNT}} Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?',
-    hypothesis: 'Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Skript cut.py auf Basis der stolfi.py-Infrastruktur. Zweiphasig: Phase 1 (Lexikon-CUT, sofort umsetzbar) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil. Phase 2 (Generativer CUT, Voraussetzung: maschinenlesbare Graphemtabelle EVA → Hebräisch aus R1–R30) erzeugt alle regelkonformen Lesarten für beliebige EVA-Tokens und ermöglicht erstmals einen vollständigen Suchraum-Test. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen.',
+    hypothesis: 'Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur. Zweiphasig: Phase 1 (Lexikon-CUT, sofort umsetzbar) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil. Phase 2 (Generativer CUT, Voraussetzung: maschinenlesbare Graphemtabelle EVA → Hebräisch aus R1–R30) erzeugt alle regelkonformen Lesarten für beliebige EVA-Tokens und ermöglicht erstmals einen vollständigen Suchraum-Test. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen. Zusätzliche Kontrollmetrik (aus OP-B): Distinktquote der 1-Edit-Content-Nachbarn — Anteil der 597 Content-Paare aus der Nachbar-Selbstähnlichkeitsanalyse, die sich in zwei unabhängig bedeutungstragende Lexikoneinträge auflösen (aktuell 26 %). Der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Zielkorridor wird beim Abschluss der CUT-Phase 2 definiert. Phase 1 (Lexikon-CUT) ist als interaktives Analysewerkzeug implementiert (siehe CUT-Test-Sektion); aktueller TopGap-Median: {{CUT_TOPGAP_MEDIAN}}.',
     status: 'offen',
   },
   {
@@ -54,5 +54,21 @@ export const OPEN_PROBLEMS = [
     problem: 'Quire E eröffnet mit f33r (Mandragora officinarum, humanoid) als zoomorpher Wurzel-Darstellung. f34v wurde zunächst als zoomorphe Bryonia gedeutet (Bryonia-Paar-Hypothese); der f34r-Audit zeigt jedoch eine fibrös-knollige Wurzel ohne zoomorphe Ausformung und eine Umbellifere (Seseli libanotis). Frage: Bleibt f33r ein isolierter Zoomorphie-Beleg in Quire E, oder setzt sich das Muster in f35r/f35v und weiteren Folios fort?',
     hypothesis: 'Quire E könnte auf Pflanzen mit magisch-pharmakologischer Doppelfunktion fokussieren, deren Wurzeln in menschliche oder tierische Formen wachsen — bestätigt bislang nur für f33r (Mandragora). Die Bryonia-Deutung für f34v ist widerlegt. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) könnte als Quire-E-spezifische Erweiterung formal werden. Prüfen: f35r/f35v auf zoomorphe Elemente.',
     status: 'offen',
+  },
+  {
+    id: 'OP-A',
+    title: 'Randglyphen-Affinität (Zeilenposition)',
+    severity: 'niedrig-mittel',
+    problem: 'Bestimmte Glyphen zeigen eine starke Bindung an die Zeilenposition statt an lexikalischen Gehalt: 70,5 % aller `-m`-Token stehen zeilenfinal, 71,0 % aller `p-`-Token zeileninitial. `y-` als Erstglyph ist eine reine Positions-1-Stufe (Pos. 1 = 0,141 → Pos. 2 = 0,030 → Mitte = 0,038).',
+    hypothesis: 'Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag.',
+    status: 'offen',
+  },
+  {
+    id: 'OP-B',
+    title: 'Nachbar-Selbstähnlichkeit (1-Edit-Content-Nachbarn)',
+    severity: 'niedrig-mittel',
+    problem: 'Content×Content-1-Edit-Nachbarn liegen mit 1,86 % 3,20× über der Content-Baseline (0,58 %; 597 betroffene Paare, nach Ausschluss der Top-20-Formeltoken), z. B. `kshy/kchy`, `okay/oky`, `choty/chotey`, `chody/schody`, `chor/cthor`, `dol/dolo`. Falsifikationstest (M1): Lexikon-Klassifikation der 597 Paare (a_DISTINCT 17,8 %, a_DERIVED 8,2 %, b_VARIANT 1,3 %, b_UNLEX 72,7 %) plus Satelliten-Test auf Positionsbindung.',
+    hypothesis: 'Satelliten-Test widerlegt die Selbstzitat-Hypothese: seltene Beinahe-Zwillinge sind nicht an ihren Hub gebunden (Adjazenz-Bindung seltener Tokens 1,1 % vs. häufiger 5,9 %; nur 3 % der seltenen Mehrfach-Tokens ≥ 50 %-gebunden gegen 1 % Shuffle-Baseline, 0 % vollständig gebunden — keine Satellitenpopulation). Die Nachbar-Ähnlichkeit ist morphologische Adjazenz (Proklitika-Ketten wie `shol`→`dshol`, `chor`→`ychor`, `chy`→`kchy`, sowie Wurzelecho), kein generatives Selbstzitat-Artefakt — sprachtypisch, stützt das Substrat eher als es zu widerlegen. Realer Rest (nur 26 % der Paare lösen sich in zwei distinkte Lesarten auf, darunter Ein-Galgen-Tausch-Paare wie `kshy`/`kchy`, `chor`/`cthor`) verschiebt sich zu OP5 (Exklusivität) als Kontrollmetrik.',
+    status: 'geprüft/entlastet',
   },
 ];

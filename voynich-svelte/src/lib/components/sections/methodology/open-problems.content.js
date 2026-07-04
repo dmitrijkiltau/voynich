@@ -20,6 +20,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     gelöst:     'gelöst',
     geschlossen: 'geschlossen (v9.4.4)',
     'teilweise offen': 'teilweise offen (v9.5.6)',
+    'geprüft/entlastet': 'geprüft / entlastet (v9.6.4)',
   },
   op4CtaTitle: 'Aufruf zur Blindvalidierung',
   op4CtaHtml:

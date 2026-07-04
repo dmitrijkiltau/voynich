@@ -7,6 +7,7 @@
 	import BacktestSection from '$lib/components/sections/methodology/BacktestSection.svelte';
 	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
 	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
+	import CutSection from '$lib/components/sections/methodology/CutSection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/methodology/OpenProblemsSection.svelte';
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
 	import Box from '$lib/components/Box.svelte';
@@ -18,6 +19,7 @@
 		{ id: 'backwards-test', label: 'Rückwärtstest' },
 		{ id: 'word-classes',   label: 'Wortklassen-System' },
 		{ id: 'margin-stars',   label: 'Randstern-System' },
+		{ id: 'cut',            label: 'CUT-Test' },
 		{ id: 'open-problems',  label: 'Offene Probleme' },
 	];
 
@@ -65,6 +67,7 @@
 	<BacktestSection />
 	<WordClassesSection />
 	<MarginStarsSection />
+	<CutSection />
 	<OpenProblemsSection />
 </PageShell>
 

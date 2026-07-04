@@ -16,7 +16,7 @@ Repository layout:
   /
   ├── @AGENTS.md
   ├── @CLAUDE.md
-  ├── @voynich-mapping-*.md # manually saved from the markdown export
+  ├── @voynich-mapping-*.md # DO NOT EDIT MANUALLY
   ├── @scripts/
   └── @voynich-svelte/
 ```
