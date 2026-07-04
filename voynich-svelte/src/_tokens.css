@@ -36,6 +36,10 @@
   /* layout */
   --sidebar-w:       240px;
   --nav-h:           52px;
+  --bp-sm:           480px;
+  --bp-md:           768px;
+  --bp-lg:           1024px;
+  --bp-xl:           1100px;
   --content-max:     860px;
   --site-max:        1200px;
   --context-panel-w: 380px;

@@ -431,13 +431,6 @@
 	/* ── Citation list (rule evidence) ──────────────── */
 
 	.citation-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: .3rem;
-
 		& li {
 			margin: 0;
 			padding: 0 0 0 .9rem;
@@ -471,16 +464,6 @@
 		&.is-collapsed li:nth-child(n+5) {
 			display: none;
 		}
-	}
-
-	.badge-uncertain {
-		display: inline-block;
-		margin-left: .25em;
-		padding: 0 .25em;
-		font-size: var(--text-xs);
-		font-weight: bold;
-		color: color-mix(in srgb, var(--red) 75%, transparent);
-		border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
 	}
 
 	.related-link {

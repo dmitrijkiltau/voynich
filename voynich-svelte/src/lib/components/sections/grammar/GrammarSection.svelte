@@ -84,7 +84,7 @@
 
 	<Box variant="hl" title={C.verbParadigm.title} class="reveal">
 		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{@html C.verbParadigm.intro}</p>
-		<div class="table-scroll">
+		<div class="table-wrap">
 			<table class="dt" style="margin-top:.4rem">
 				<thead>
 					<tr>
@@ -181,10 +181,6 @@
       flex: 1 1 640px;
       overflow-x: auto;
     }
-  }
-
-  .table-scroll {
-    overflow-x: auto;
   }
 
   /* ── Filterable rows ────────────────────────────────── */

@@ -1,8 +1,7 @@
 <script>
-	import { STATS } from '$lib';
+	import { PAGE_KICKER, pageTitle } from '$lib';
 	import { onMount } from 'svelte';
 	import PageShell from '$lib/components/PageShell.svelte';
-	import Chip from '$lib/components/Chip.svelte';
 	import ApiCategorySection from '$lib/components/sections/api/ApiCategorySection.svelte';
 	import { API_CATEGORIES } from '$lib/components/sections/api/api.data.js';
 
@@ -72,14 +71,14 @@
 </script>
 
 <svelte:head>
-	<title>API — Voynich Mapping {STATS.version}</title>
+	<title>{pageTitle('API')}</title>
 	<meta name="description" content="JSON-API für das Voynich-Manuskript — alle Endpunkte dokumentiert, mit Live-Test direkt im Browser." />
 </svelte:head>
 
 <PageShell
 	bind:activeSection
 	{navItems}
-	headerKicker="Voynich-Manuskript · Version {STATS.version}"
+	headerKicker={PAGE_KICKER}
 	headerTitle="API"
 	headerSubtitle="{totalEndpoints} JSON-Endpunkte — dokumentiert und live testbar"
 >

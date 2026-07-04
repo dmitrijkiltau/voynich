@@ -3,18 +3,10 @@
 	import { getLexiconRules, LEXICON_ALIASES } from './lexicon.data.js';
 	import { LEXICON_CONTENT as C } from './lexicon.content.js';
 	import { LEXICON_STEMS_CONTENT as S } from './lexicon-stems.content.js';
+	import { lexiconFilter } from './lexicon-filter.svelte.js';
 	import LexiconCard from './LexiconCard.svelte';
 
-	let {
-		searchText = '',
-		filter = '',
-		filterSfxChip = '',
-		filterLayer = '',
-		filterRulesSet = undefined,
-		filterStarsSet = undefined,
-		filterCorpus = '',
-		onInsert,
-	} = $props();
+	let { onInsert } = $props();
 
 	const TABLES = [
 		{
@@ -93,15 +85,15 @@
 	 * @param {any[]} rows
 	 */
 	function applyBaseFilters(rows) {
-		const q = searchText.trim().toLowerCase();
+		const q = lexiconFilter.searchText.trim().toLowerCase();
 		if (q) {
 			rows = rows.filter((entry) => {
 				const fields = [entry.eva, entry.heb, entry.de, entry.layer, entry.anchorFolio, entry.register, entry.textFunc, entry.note, entry.relatedTo?.eva];
 				return fields.some((f) => String(f ?? '').toLowerCase().includes(q));
 			});
 		}
-		if (filterLayer)
-			rows = rows.filter((entry) => entry.layer === filterLayer);
+		if (lexiconFilter.filterLayer)
+			rows = rows.filter((entry) => entry.layer === lexiconFilter.filterLayer);
 		return rows;
 	}
 
@@ -110,11 +102,11 @@
 		const { col, dir } = sortStates[table.id];
 		let rows = applyBaseFilters(table.rows);
 
-		if (filter)        rows = rows.filter((entry) => matchesChip(entry, filter));
-		if (filterSfxChip) rows = rows.filter((entry) => matchesChip(entry, filterSfxChip));
-		if (filterRulesSet && filterRulesSet.size > 0) rows = rows.filter((entry) => getLexiconRules(entry).some((/** @type {string} */ r) => filterRulesSet.has(r)));
-		if (filterStarsSet && filterStarsSet.size > 0) rows = rows.filter((entry) => filterStarsSet.has(entry.confidenceStars ?? 0));
-		if (filterCorpus)  rows = rows.filter((entry) => entry.corpusType === filterCorpus);
+		if (lexiconFilter.filter)        rows = rows.filter((entry) => matchesChip(entry, lexiconFilter.filter));
+		if (lexiconFilter.filterSfxChip) rows = rows.filter((entry) => matchesChip(entry, lexiconFilter.filterSfxChip));
+		if (lexiconFilter.filterRulesSet && lexiconFilter.filterRulesSet.size > 0) rows = rows.filter((entry) => getLexiconRules(entry).some((/** @type {string} */ r) => lexiconFilter.filterRulesSet.has(r)));
+		if (lexiconFilter.filterStarsSet && lexiconFilter.filterStarsSet.size > 0) rows = rows.filter((entry) => lexiconFilter.filterStarsSet.has(entry.confidenceStars ?? 0));
+		if (lexiconFilter.filterCorpus)  rows = rows.filter((entry) => entry.corpusType === lexiconFilter.filterCorpus);
 
 		if (!col) return rows;
 		return [...rows].sort((a, b) => {

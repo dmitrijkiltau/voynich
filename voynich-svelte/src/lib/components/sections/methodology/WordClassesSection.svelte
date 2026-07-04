@@ -27,7 +27,7 @@
 	<h2>{C.title}</h2>
 	<p>{C.intro}</p>
 
-	<div class="wordclasses">
+	<div class="table-wrap">
 		<table class="dt">
 			<thead>
 				<tr>
@@ -89,9 +89,7 @@
 </section>
 
 <style>
-	.wordclasses {
-		overflow-x: auto;
-	}
+
 
 	:global(.excl-box) {
 		margin-top: 1.2rem;

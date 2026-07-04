@@ -1,5 +1,5 @@
 <script>
-	import { STATS } from '$lib';
+	import { STATS, PAGE_KICKER, pageTitle } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import MethodologySection from '$lib/components/sections/methodology/MethodologySection.svelte';
 	import MappingSection from '$lib/components/sections/methodology/MappingSection.svelte';
@@ -29,7 +29,7 @@
 </script>
 
 <svelte:head>
-	<title>Methodik & Zeichenmapping — Voynich Mapping {STATS.version}</title>
+	<title>{pageTitle('Methodik & Zeichenmapping')}</title>
 	<meta
 		name="description"
 		content="Methodik und Zeichenmapping des Voynich-Manuskripts: EVA → Hebräisch-Aramäisch. Rückwärtstest-Prinzip, Konfidenzskala, Anker-Folios und vollständiges EVA-Zeichenmapping."
@@ -39,7 +39,7 @@
 <PageShell
 	bind:activeSection
 	{navItems}
-	headerKicker="Voynich-Manuskript · Version {STATS.version}"
+	headerKicker={PAGE_KICKER}
 	headerTitle="Methodik & Zeichenmapping"
 	headerSubtitle="EVA → Hebräisch-Aramäisch — Grundlagen & formales Mapping"
 	footerSubtitle="Lexikon: {STATS.lexicon} Einträge · {STATS.rules} Grammatikregeln · {STATS.backtestFraction} Rückwärtstest-Übereinstimmung"

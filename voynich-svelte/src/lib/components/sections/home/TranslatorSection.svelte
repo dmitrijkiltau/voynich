@@ -432,7 +432,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 									<!-- Word-for-word table -->
 									<div class="para-subsec">
 										<span class="lbl-2xs panel-label">{C.panels.gloss}</span>
-										<div class="gloss-scroll">
+										<div class="table-wrap">
 											<table class="gloss-table" aria-label={C.glossAriaLabel(p.id)}>
 												<thead>
 													<tr>
@@ -914,10 +914,6 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	}
 
 	/* ── Gloss table ──────────────────────────────────── */
-
-	.gloss-scroll {
-		overflow-x: auto;
-	}
 
 	.gloss-table {
 		width: 100%;

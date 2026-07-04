@@ -1,5 +1,39 @@
 {
   "folio": "f38v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "analysis": {
+    "contentLabel": "Wegwarte (Zichorie) / Lattich",
+    "botanicalId": "Cichorium intybus",
+    "alternatives": [
+      {
+        "taxon": "Lactuca sativa"
+      },
+      {
+        "taxon": "Cynara sp."
+      }
+    ],
+    "petersenRef": "(Cichrium?), Lactuca",
+    "pharmacology": "unsichere Identifikation; bei Cichorium-/Lactuca-Lesart bitterstoffhaltig, verdauungs- und leberwirksam, Lactuca zudem mild sedierend",
+    "signals": "daiin-dominiert (daiin 8×, dain 3×, daiiin 1×); okeey 2×, qokeey 2×, chol 3×, s 3×, d 3×; Häufung folio-eigener bzw. seltener Formen (okchop, shotol, chshol, keo, keor, okeaiin, okom, dais); P.8 als markerlose Schlusszeile mit Kolophon (chokaiin=)",
+    "confidenceStars": 3
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "illustrationType": "Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik; der mittige Stängel gliedert den Text in zwei Spalten.",
+    "plantMorphology": {
+      "radix": "Verzweigtes Wurzelsystem mit mehreren abwärts gerichteten Faserwurzeln, tan-braun.",
+      "caulis": "Einzelner aufrechter Zentralstängel, der vertikal durch die Textzeilen läuft.",
+      "folia": "Schmale, teils gezähnte Blätter am Stängel verteilt, grün.",
+      "flosFructus": "Kleine Blütenköpfe am oberen Stängelende, bläulich getönt.",
+      "coloring": "Grünes Laub, tan-brauner Wurzelbereich, bläulicher Ton an den Blütenköpfen."
+    },
+    "layoutStructure": "Acht Absatzzeilen (P.1–P.8); P.1–P.7 je durch einen {plant}-Marker in ein linkes und ein rechtes Segment geteilt und mit Zeilenende (-) geschlossen; P.8 ohne Marker als Schlusszeile mit Kolophon (=).",
+    "rules": {
+      "R16": "Typ 2 (Vertikal): der Zentralstängel steigt durch die Textzeilen; die {plant}-Marker liegen auf verschiedenen Höhen und teilen P.1–P.7 in je zwei Segmente."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f038v_tr.txt",
     "date": "1998-12-11",

@@ -1,5 +1,5 @@
 <script>
-	import { STATS } from '$lib';
+	import { pageTitle } from '$lib';
 	import { totals } from '$lib/components/sections/folios/folio-register.data.js';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import FolioRegisterSection from '$lib/components/sections/folios/FolioRegisterSection.svelte';
@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-	<title>Folio-Register — Voynich Mapping {STATS.version}</title>
+	<title>{pageTitle('Folio-Register')}</title>
 	<meta name="description" content="Analysefortschritt des Voynich-Manuskripts nach Lage und Folio: {totals.totalConfirmed} erstanalysierte, {totals.totalPartial} transkribierte Folios von {totals.totalAnalyzable} auswertbaren Folios." />
 </svelte:head>
 

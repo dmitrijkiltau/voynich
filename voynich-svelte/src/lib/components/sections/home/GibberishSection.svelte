@@ -386,7 +386,7 @@
 				</div>
 			</div>
 
-			<div class="results-wrap">
+			<div class="results-wrap table-wrap">
 				<table class="dt gib-table">
 					<thead>
 						<tr>
@@ -787,7 +787,6 @@
 	/* ── Results table ──────────────────────────────────── */
 
 	.results-wrap {
-		overflow-x: auto;
 		max-height: 560px;
 		overflow-y: auto;
 		border: 1px solid var(--parch-dk);

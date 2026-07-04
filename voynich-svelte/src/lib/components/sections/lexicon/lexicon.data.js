@@ -243,6 +243,7 @@ export const PREF_O = [
   { eva: "okchor",      morph: "o- + k- + chor",          heb: "עַ+כְּ+חֹר",    de: "auf die Pupille",                        rulesApplied: [] },
   { eva: "okchy",       morph: "o- + k- + chy",           heb: "וּכְ + חִי",   de: "und wie das Leben / und lebendig wie",   register: "medizinisch",                      uncertain: true, rulesApplied: ["R42"] },
   { eva: "okeeey",      morph: "o- + k- + e + e + e",     heb: "עַכְּאֵאֵאֵ",     de: "auf das dreifache Licht",                textFunc: "Kolophon",                         rulesApplied: [] },
+  { eva: "okeey",       morph: "o- + keey",               heb: "עַכֵּי",       de: "auf dass / denn", note: "≠ okey (o- + key)", relatedTo: { type: "Schwesterform", eva: "qokeey" }, rulesApplied: [] },
   { eva: "okeodaly",    morph: "o- + k- + ol + dal",      heb: "עַכֵּעֹדַּל",     de: "auf dem Weg des Schwachen",              rulesApplied: [] },
   { eva: "okeom",       morph: "o- + k- + eom",           heb: "עַכְּאֵוֹם",     de: "auf die Vollendung hin",                 rulesApplied: [] },
   { eva: "okeor",       morph: "o- + k- + or",            heb: "עַכְּאֵוֹר",     de: "auf / zu dem Licht hin",                 relatedTo: { type: "Variante", eva: "okor" }, rulesApplied: [] },
@@ -308,6 +309,7 @@ export const PREF_QO = [
   { eva: "qokchaiin", morph: "qo- + k- + chaiin",     heb: "וְכְּחַיִּין",      de: "und wie das Leben", rulesApplied: [] },
   { eva: "qokcheor",  morph: "qo- + k- + k- + or",    heb: "וְכְּכְּאֵוֹר",      de: "und wie das Licht",                          rulesApplied: [] },
   { eva: "qokcho",    morph: "qo- + k- + cho",        heb: "וְכְּכֹה",        de: "und wie so / und gleichwie", rulesApplied: [] },
+  { eva: "qokchol",   morph: "qo- + k- + chol",       heb: "וְכְּחֹל",        de: "und wie die Augensalbe", register: "pharmakologisch", relatedTo: { type: "Schwesterform", eva: "okchol" }, rulesApplied: [] },
   { eva: "qokchor",   morph: "qo- + o- + k- + chor",  heb: "וְעַכְּחֹר",       de: "und für die Pupille",                        rulesApplied: [] },
   { eva: "qokchy",    morph: "qo- + k- + chy",        heb: "וְ+כְּ+הִי",      de: "und wie Blässe",                             rulesApplied: [] },
   { eva: "qokedam",   morph: "qo- + k- + dam",        heb: "וְכְּדָּם",        de: "und wie das Blut",                           rulesApplied: [] },
@@ -450,7 +452,7 @@ export const PREF_Y = [
 ];
 
 export const SYNTAX_CHOK = [
-  { eva: "chokain",   morph: "chok + aiin",     heb: "חֹק+עַיִן",  de: "Vorschrift des Auges", relatedTo: { type: "Schwesterform", eva: "chokchy" }, rulesApplied: [] },
+  { eva: "chokain",   morph: "chok + aiin",     heb: "חֹק+עַיִן",  de: "Vorschrift des Auges",         relatedTo: { type: "Schwesterform", eva: "chokchy" }, rulesApplied: [] },
   { eva: "chokcheey", morph: "chok + cheey",    heb: "חֹקחֵיי",   de: "Lebensvorschrift",             rulesApplied: [] },
   { eva: "chokchy",   morph: "chok + k- + chy", heb: "חֹקכְּהִי",   de: "Vorschrift der Blässe",        rulesApplied: [] },
   { eva: "chokeeo",   morph: "chok + e- + o",   heb: "חֹקְאֵאוֹ",   de: "Vorschrift von jenem (unsicher)", relatedTo: { type: "Parallelform", eva: "chokeor" }, rulesApplied: [] },
@@ -472,6 +474,7 @@ export const SYNTAX_DAL = [
   { eva: "dala",      morph: "dal + -a",        heb: "דַּלָּ",      de: "Schwäche",                     relatedTo: { type: "Femininum", eva: "dal" }, rulesApplied: [] },
   { eva: "dalchy",    morph: "dal + k- + chy",  heb: "דַּלכְּהִי",   de: "die Schwäche der Blässe",      rulesApplied: [] },
   { eva: "daldalol",  morph: "dal + dal + ol",  heb: "דַּלדַּלעוֹל", de: "doppelte Schwäche des Joches", rulesApplied: [] },
+  { eva: "daldy",     morph: "dal + -dy",       heb: "דַּלדִּי",    de: "Schwäche dessen / des Geschwächten", register: "medizinisch", relatedTo: { type: "Schwesterform", eva: "daly" }, rulesApplied: [] },
   { eva: "dalor",     morph: "dal + or",        heb: "דַּלאוֹר",   de: "schwaches Augenlicht",         rulesApplied: [] },
   { eva: "dalory",    morph: "dal + or + -y",   heb: "דַּלאוֹריְ",  de: "Schwäche zum Licht",           rulesApplied: [] },
   { eva: "daly",      morph: "dal + -y",        heb: "דַּלִּי",     de: "seine/meine Schwäche",         rulesApplied: [] },

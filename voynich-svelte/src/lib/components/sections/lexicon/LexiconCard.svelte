@@ -250,13 +250,6 @@
 	}
 
 	.badge-uncertain {
-		display: inline-block;
-		margin-left: .25em;
-		padding: 0 .25em;
-		font-size: var(--text-xs);
-		font-weight: bold;
-		color: color-mix(in srgb, var(--red) 75%, transparent);
-		border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
 		vertical-align: middle;
 		line-height: 1.45;
 		font-family: var(--font-mono);

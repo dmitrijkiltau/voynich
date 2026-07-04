@@ -11,7 +11,7 @@
 	.eva {
 		font-family: var(--font-mono);
 		color: var(--ink-eva);
-		font-size: .84rem;
+		font-size: var(--text-sm);
 		background: rgba(0, 0, 0, .04);
 		padding: .05rem .4rem;
 		word-break: break-word;

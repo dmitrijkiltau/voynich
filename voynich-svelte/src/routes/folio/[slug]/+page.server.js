@@ -36,11 +36,11 @@ export function load({ params, url }) {
 
 	if (idx > 0) {
 		const id = allFolios[idx - 1];
-		prev = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id };
+		prev = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id, subtitle: null };
 	}
 	if (idx < allFolios.length - 1) {
 		const id = allFolios[idx + 1];
-		next = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id };
+		next = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id, subtitle: null };
 	}
 
 	return { folioData: data, folioId, slug: canonicalSlug, prev, next };

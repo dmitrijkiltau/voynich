@@ -254,13 +254,6 @@
 
 	/* Citation list */
 	.citation-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: .3rem;
-
 		& span {
 			font-family: var(--font-serif);
 			font-size: var(--text-sm);

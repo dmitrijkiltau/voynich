@@ -1,10 +1,10 @@
 <script>
   import { goto } from '$app/navigation';
-  import { STATS } from '$lib';
+  import { STATS, PAGE_FOOTER_SUBTITLE } from '$lib';
   import { FOOTER_CONTENT as C } from '$lib/components/footer.content.js';
   import Button from '$lib/components/Button.svelte';
 
-  let { subtitle = '', disclaimer = '' } = $props();
+  let { subtitle = PAGE_FOOTER_SUBTITLE, disclaimer = '' } = $props();
 
   function exportMarkdown() {
     window.open('/voynich-mapping.md', '_blank');

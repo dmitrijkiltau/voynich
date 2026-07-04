@@ -1,5 +1,5 @@
 <script>
-	import { STATS } from '$lib';
+	import { STATS, pageTitle } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import HeroSection from '$lib/components/sections/home/HeroSection.svelte';
 	import ThreePillarsSection from '$lib/components/sections/home/ThreePillarsSection.svelte';
@@ -21,7 +21,7 @@
 </script>
 
 <svelte:head>
-	<title>Entzifferungsanalyse des Voynich-Manuskripts: EVA → Hebräisch-Aramäisch — Voynich Mapping {STATS.version}</title>
+	<title>{pageTitle('Entzifferungsanalyse des Voynich-Manuskripts: EVA → Hebräisch-Aramäisch')}</title>
 	<meta
 		name="description"
 		content="Formales Zeichenmapping des Voynich-Manuskripts (EVA → Mischna-Hebräisch / Jüdisch-Aramäisch): {STATS.lexicon} bestätigte Lexeme, {STATS.rules} Grammatikregeln, Rückwärtstest {STATS.backtest}. Transparenter, falsifizierbarer Entzifferungsansatz."
@@ -34,7 +34,6 @@
 
 <PageShell
 	{hero}
-	footerSubtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
 >
 	<ThreePillarsSection />
 	<TranslatorSection bind:input={evaBar.text} />

@@ -1,5 +1,5 @@
 <script>
-	import { STATS, RULES } from '$lib';
+	import { RULES, PAGE_KICKER, pageTitle } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import GrammarRulesSection from '$lib/components/sections/grammar/GrammarRulesSection.svelte';
 	import GrammarSection from '$lib/components/sections/grammar/GrammarSection.svelte';
@@ -13,17 +13,16 @@
 </script>
 
 <svelte:head>
-	<title>Grammatik — Voynich Mapping {STATS.version}</title>
-	<meta name="description" content="Grammatikregeln des Voynich-Manuskripts: Präfix-System, Suffix-System, Verb-Paradigma und formale Grammatikregeln (R1–R59)." />
+	<title>{pageTitle('Grammatik')}</title>
+	<meta name="description" content="Grammatikregeln des Voynich-Manuskripts: Präfix-System, Suffix-System, Verb-Paradigma und formale Grammatikregeln (R1–R{RULES.length})." />
 </svelte:head>
 
 <PageShell
 	bind:activeSection
 	{navItems}
-	headerKicker="Voynich-Manuskript · Version {STATS.version}"
+	headerKicker={PAGE_KICKER}
 	headerTitle="Grammatik"
 	headerSubtitle="{RULES.length} Regeln ({RULES.filter(r => !r.candidate).length} validiert)"
-	footerSubtitle="Lexikon: {STATS.lexicon} Einträge · Grammatikregeln: {STATS.rules} · Rückwärtstest: {STATS.backtestFraction}"
 >
 	<GrammarSection />
 	<GrammarRulesSection />

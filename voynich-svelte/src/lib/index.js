@@ -107,6 +107,13 @@ const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 
 export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
 
+export const PAGE_KICKER = `Voynich-Manuskript · Version ${version}`;
+
+/** @param {string} title */
+export function pageTitle(title) {
+  return `${title} — Voynich Mapping ${version}`;
+}
+
 export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
@@ -140,3 +147,6 @@ export const STATS = {
   foliosTotal: _folioTotals.totalAnalyzable,
   folioCoverage: Math.round(_folioTotals.pctAnalyzed),
 };
+
+export const PAGE_FOOTER_SUBTITLE =
+  `Lexikon: ${STATS.lexicon} Einträge · Grammatikregeln: ${STATS.rules} · Rückwärtstest: ${STATS.backtestFraction}`;

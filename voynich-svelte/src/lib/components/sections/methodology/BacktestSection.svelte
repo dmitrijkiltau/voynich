@@ -50,7 +50,7 @@
 
 		<h3>{C.typeI.title} <span class="type-badge type-i">{numI} · {pctI}%</span></h3>
 		<p class="type-note">{@html C.typeI.noteHtml(typeI.length.toString())}</p>
-		<div class="tested-wrap">
+		<div class="tested-wrap table-wrap">
 			<table class="dt">
 				<thead>
 					<tr>
@@ -92,7 +92,7 @@
 
 		<h3>{C.typeII.title} <span class="type-badge type-ii">{numII} · {pctII}%</span></h3>
 		<p class="type-note">{@html C.typeII.noteHtml(typeII.length.toString())}</p>
-		<div class="tested-wrap">
+		<div class="tested-wrap table-wrap">
 			<table class="dt">
 				<thead>
 					<tr>
@@ -227,7 +227,6 @@
 	}
 
 	.tested-wrap {
-		overflow-x: auto;
 		margin-bottom: 2rem;
 
 		& td:first-child {

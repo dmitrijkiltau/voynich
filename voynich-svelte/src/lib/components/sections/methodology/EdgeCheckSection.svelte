@@ -49,7 +49,7 @@
 			{#if !group.list.length}
 				<p class="edge-empty">{C.empty}</p>
 			{:else}
-				<div class="results-wrap">
+				<div class="results-wrap table-wrap">
 					<table class="dt edge-table">
 						<thead>
 							<tr>
@@ -129,7 +129,6 @@
 	}
 
 	.results-wrap {
-		overflow-x: auto;
 		max-height: 480px;
 		overflow-y: auto;
 		border-top: 1px solid var(--parch-dk);

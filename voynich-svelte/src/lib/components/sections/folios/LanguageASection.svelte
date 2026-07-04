@@ -38,7 +38,7 @@
 		</Box>
 
 		<h3>{C.corpusTitle}</h3>
-		<div class="folio-wrap">
+		<div class="table-wrap">
 			<table class="dt">
 				<thead>
 					<tr>
@@ -86,10 +86,6 @@
 		color: var(--ink-f);
 		font-size: var(--text-sm);
 		white-space: nowrap;
-	}
-
-	.folio-wrap {
-		overflow-x: auto;
 	}
 
 	.comparison-table {
