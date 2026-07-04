@@ -1,6 +1,10 @@
 <script>
   import { page } from '$app/stores';
-  import { CONTENT as C } from '$lib/content.js';
+  import { SUMMARY_CONTENT } from '$lib/components/sections/home/summary.content.js';
+  import { METHODOLOGY_CONTENT } from '$lib/components/sections/methodology/methodology.content.js';
+  import { GIBBERISH_CONTENT } from '$lib/components/sections/home/gibberish.content.js';
+  import { REFERENCES_CONTENT } from '$lib/components/sections/home/references.content.js';
+  import { WORD_CLASSES_CONTENT } from '$lib/components/sections/methodology/word-classes.content.js';
 
   let { data } = $props();
 
@@ -30,8 +34,8 @@
   <nav class="toc hidden-print">
     <h2>Inhaltsangabe</h2>
     <ol>
-      <li><a href="#abstract">{C.summary.title}</a></li>
-      <li><a href="#methodology">{C.methodology.title}</a></li>
+      <li><a href="#abstract">{SUMMARY_CONTENT.title}</a></li>
+      <li><a href="#methodology">{METHODOLOGY_CONTENT.title}</a></li>
       <li><a href="#mapping">Zeichenmapping EVA → Hebräisch</a></li>
       <li><a href="#lexicon">Bestätigtes Lexikon ({data.lexiconCount} Einträge)</a></li>
       <li><a href="#grammar">Grammatik — Präfixe, Suffixe &amp; Schemata</a></li>
@@ -48,9 +52,9 @@
 
   <!-- ── I. Zusammenfassung ── -->
   <section id="abstract" class="section sec-summary">
-    <h2>{C.summary.title}</h2>
-    <p class="dropcap">{C.summary.abstract}</p>
-    <p>Die Grundhypothese: Das Voynich-Manuskript ist in <strong>Mischna-Hebräisch mit aramäischen Lehnpartikeln</strong> verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines <em>hippokratisch-mittelalterlichen Medizintraktats</em>: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.</p>
+    <h2>{SUMMARY_CONTENT.title}</h2>
+    <p class="dropcap">{SUMMARY_CONTENT.abstract}</p>
+    <p>{SUMMARY_CONTENT.hypothesis}</p>
 
     <h3>Kernbefunde — Version {data.version}</h3>
     <table class="grid">
@@ -67,14 +71,14 @@
 
   <!-- ── II. Methodik ── -->
   <section id="methodology" class="section sec-methodology">
-    <h2>{C.methodology.title}</h2>
+    <h2>{METHODOLOGY_CONTENT.title}</h2>
 
-    <h3>{C.methodology.backwardsTest.title}</h3>
-    <p>{C.methodology.backwardsTest.description}</p>
+    <h3>{METHODOLOGY_CONTENT.backwardsTest.title}</h3>
+    <p>{METHODOLOGY_CONTENT.backwardsTest.description}</p>
 
-    <h3>{C.methodology.confidence.title}</h3>
+    <h3>{METHODOLOGY_CONTENT.confidence.title}</h3>
     <table class="grid">
-      <thead><tr><th>{C.methodology.confidence.confidenceStars}</th><th>{C.methodology.confidence.label}</th><th>{C.methodology.confidence.criteria}</th></tr></thead>
+      <thead><tr><th>{METHODOLOGY_CONTENT.confidence.confidenceStars}</th><th>{METHODOLOGY_CONTENT.confidence.label}</th><th>{METHODOLOGY_CONTENT.confidence.criteria}</th></tr></thead>
       <tbody>
         {#each data.confidenceScale as c}
           <tr><td>{c.confidenceStars}</td><td>{c.label}</td><td>{c.criteria}</td></tr>
@@ -82,7 +86,7 @@
       </tbody>
     </table>
 
-    <h3>{C.methodology.anchorFolios.title}</h3>
+    <h3>{METHODOLOGY_CONTENT.anchorFolios.title}</h3>
     {#each data.anchorFolios as anchor}
       <p><strong>{anchor.folio} — {anchor.subtitle}:</strong> {anchor.desc}</p>
       {#if anchor.eva}
@@ -247,7 +251,7 @@
   <!-- ── VIII. Gibberish-Test ── -->
   <section id="gibberish" class="section sec-gibberish">
     <h2>Gibberish-Test</h2>
-    <p>{@html C.gibberish.intro}</p>
+    <p>{@html GIBBERISH_CONTENT.intro}</p>
     <p><strong>Seed:</strong> 42 (vollständig reproduzierbar)</p>
     <p><strong>Parameter:</strong> 10 Läufe × 50 Wörter/Lauf · GPA-1 Hapax-Filter aktiv · Abbruchschwelle > 15 % · Warnzone 11–15 % · Zielkorridor ≤ 10 %</p>
 
@@ -301,7 +305,7 @@
   <!-- ── IX. Referenz-Sequenzen ── -->
   <section id="references" class="section sec-references">
     <h2>Verankerte Referenz-Sequenzen</h2>
-    <p>{C.references.intro}</p>
+    <p>{REFERENCES_CONTENT.intro}</p>
 
     <table class="grid">
       <thead><tr><th>ID</th><th>Folio</th><th>Titel</th><th>Hebräisch</th><th>★</th></tr></thead>
@@ -322,7 +326,7 @@
   <!-- ── X. Wortklassen ── -->
   <section id="word-classes" class="section sec-classes">
     <h2>Wortklassen-System</h2>
-    <p>{C.wordClasses.intro}</p>
+    <p>{WORD_CLASSES_CONTENT.intro}</p>
 
     <table class="grid">
       <thead><tr><th>Klasse</th><th>Beispielwörter</th><th>Syntaktische Funktion</th></tr></thead>

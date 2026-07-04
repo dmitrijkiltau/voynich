@@ -24,7 +24,12 @@
       "caulis": "Aufrechter, schlanker grüner Zentralstiel zwischen Wurzel- und Blattzone.",
       "folia": "Handförmig gelappte bis geteilte grüne Blätter, im mittleren Bildbereich beidseitig am Stiel ansetzend.",
       "flosFructus": "Mehrere kleine, rundliche, rötlich-braun getönte Blüten-/Fruchtstände an verzweigten Stielen im oberen Bilddrittel.",
-      "coloring": "Grün (Stiel/Blätter), rötlich-braun (Blüten/Früchte), bräunlich (Wurzel); Reeds nennt green, blue, tan."
+      "coloring": "Grün (Stiel/Blätter), rötlich-braun (Blüten/Früchte), bräunlich (Wurzel).",
+      "reedsColors": [
+        "green",
+        "blue",
+        "tan"
+      ]
     },
     "layoutStructure": "P.1–P.3 bilden den oberen Textblock (P.3 mit Kolophon-`=`); P.4–P.8 laufen mit medialen {plant}-Markern segmentiert um die Illustration (P.8 terminal mit {plant}); P.9 bildet die kurze Schlusszeile mit Kolophon-`=`.",
     "rules": {

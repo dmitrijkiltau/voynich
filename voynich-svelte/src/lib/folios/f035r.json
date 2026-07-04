@@ -27,7 +27,12 @@
       "caulis": "Schlanker, aufrechter grüner Zentralstiel zwischen Wurzelwerk und Blattansatz.",
       "folia": "Schmale, lanzettliche grüne Blätter, alternierend am Stiel ansetzend.",
       "flosFructus": "Traubig gruppierte, rötliche Blüten- oder Fruchtstände im oberen Bilddrittel.",
-      "coloring": "Rotbraun (Wurzel), Grün (Stiel/Blätter), Rot (Blüten/Früchte) — konform mit Reeds-Angabe (red, green, brown)."
+      "coloring": "Rotbraun (Wurzel), Grün (Stiel/Blätter), Rot (Blüten/Früchte).",
+      "reedsColors": [
+        "red",
+        "green",
+        "brown"
+      ]
     },
     "layoutStructure": "Paragraphen P.1–P.10 umschließen die Illustration einzeilig mit terminalem {plant}; P.11–P.14 folgen als Fortsetzungszeilen mit medialem {plant} und kurzem Nachsegment; P.15 bildet die abschließende Kolophonzeile (ytain=).",
     "rules": {

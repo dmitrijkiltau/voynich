@@ -1,7 +1,7 @@
-import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED, LEXICON, RETIRED_RULES } from './index.js';
+import { STATS, MAPPING, PREFIXES, RULES, LEXICON, RETIRED_RULES } from './index.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
-import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
-import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './components/sections/methodology/backtest.runner.js';
+import { TESTED } from './components/sections/methodology/backtest.data.js';
+import { runChecks, deriveCheckCorpus } from './components/sections/methodology/backtest.runner.js';
 import { CLASSES } from './components/sections/methodology/word-classes.data.js';
 import { COMPARISON } from './components/sections/folios/language-a.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
@@ -9,30 +9,22 @@ import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodo
 import { REFS } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from './components/sections/methodology/open-problems.data.js';
-import { getLexiconRules, LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
+import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
 import { TOKEN_INDEX } from './components/sections/lexicon/lexicon.meta.js';
-import { runProtocol, createRng } from './components/sections/home/gibberish.utils.js';
+import { createRng } from './components/sections/home/gibberish.utils.js';
 import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './components/sections/methodology/cut.utils.js';
 import { runGenerativeCutProtocol, computeRuleCoverage } from './components/sections/methodology/cut-generative.utils.js';
-import { CONTENT } from './content.js';
-
-const GIBBERISH_SEED = 42;
-const _gibberish = runProtocol(LEXICON, 50, 10, GIBBERISH_SEED);
+import { SUMMARY_CONTENT } from './components/sections/home/summary.content.js';
+import { METHODOLOGY_CONTENT } from './components/sections/methodology/methodology.content.js';
+import { REFERENCES_CONTENT } from './components/sections/home/references.content.js';
+import { WORD_CLASSES_CONTENT } from './components/sections/methodology/word-classes.content.js';
+import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _derivedStats, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
 
 const CUT_SEED = 42;
 const CUT_SAMPLE_SIZE = 300;
 const _cutSample = seededSample(buildSamplePool(TOKEN_INDEX), CUT_SAMPLE_SIZE, createRng(CUT_SEED));
 const _cut = scoreSampledTokens(_cutSample, LEXICON);
 const _cutGenerative = runGenerativeCutProtocol(_cutSample, RULES);
-
-/** @type {Record<string, string[]>} */
-const _ALIAS_REVERSE = {};
-for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
-  (_ALIAS_REVERSE[canonical] ??= []).push(alias);
-}
-
-const { numI: _numI, numII: _numII, pctI: _pctI, pctII: _pctII, totalFp: _totalFp, statRows: _derivedStats } =
-  deriveBacktestStats(TESTED, BACKTEST_STATS);
 
 /** @param {string} html */
 function stripHtml(html) {
@@ -97,11 +89,11 @@ export function generateMarkdown() {
   line();
 
   // ── I. Zusammenfassung ─────────────────────────────────────────
-  h(2, `I. ${CONTENT.summary.title}`);
+  h(2, `I. ${SUMMARY_CONTENT.title}`);
   line();
-  line(CONTENT.summary.abstract);
+  line(SUMMARY_CONTENT.abstract);
   line();
-  line('**Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.');
+  line(SUMMARY_CONTENT.hypothesis);
   line();
   line(`**Korrekturen in v${STATS.version}:**`);
   line();
@@ -121,19 +113,19 @@ export function generateMarkdown() {
   line();
 
   // ── II. Methodik ───────────────────────────────────────────────
-  h(2, `II. ${CONTENT.methodology.title}`);
+  h(2, `II. ${METHODOLOGY_CONTENT.title}`);
   line();
-  h(3, CONTENT.methodology.backwardsTest.title);
+  h(3, METHODOLOGY_CONTENT.backwardsTest.title);
   line();
-  line(CONTENT.methodology.backwardsTest.description);
+  line(METHODOLOGY_CONTENT.backwardsTest.description);
   line();
-  h(3, CONTENT.methodology.confidence.title);
+  h(3, METHODOLOGY_CONTENT.confidence.title);
   line();
   s.push(tbl(
-    [CONTENT.methodology.confidence.confidenceStars, CONTENT.methodology.confidence.label, CONTENT.methodology.confidence.criteria],
+    [METHODOLOGY_CONTENT.confidence.confidenceStars, METHODOLOGY_CONTENT.confidence.label, METHODOLOGY_CONTENT.confidence.criteria],
     CONFIDENCE_SCALE.map(c => [c.confidenceStars, c.label, c.criteria])));
   line();
-  h(3, CONTENT.methodology.anchorFolios.title);
+  h(3, METHODOLOGY_CONTENT.anchorFolios.title);
   line();
   for (const anchor of ANCHOR_FOLIOS) {
     line(`**${anchor.folio} — ${anchor.subtitle}:** ${anchor.desc}`);
@@ -172,23 +164,6 @@ export function generateMarkdown() {
   line();
   line('Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.');
   line();
-
-  /** @param {any} e */
-  const _ragDe = (e) => (e.de || '—') + (e.uncertain ? ' ≈' : '');
-  /** @param {any} e */
-  const _ragContext = (e) => {
-    const parts = [];
-    if (e.register) parts.push(e.register);
-    if (e.textFunc) parts.push(e.textFunc);
-    if (e.note) parts.push(e.note);
-    if (e.relatedTo) parts.push(`${e.relatedTo.type}: ${e.relatedTo.eva}`);
-    return parts.join(' / ') || 'Keine zusätzlichen Kontextinformationen';
-  };
-
-  const _allLexEntries = /** @type {any[]} */([
-    ...STEM_WORDS.map(e => ({ ...e, _kind: 'Stammwort' })),
-    ...LEXICON_DERIVED.map(e => ({ ...e, _kind: 'Ableitung' })),
-  ]);
 
   for (const e of _allLexEntries) {
     const typLabel = e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43 Kandidat)' : '');
@@ -427,7 +402,7 @@ export function generateMarkdown() {
   // ── IX. Referenz-Sequenzen ───────────────────────────────────
   h(2, 'IX. Verankerte Referenz-Sequenzen');
   line();
-  line(CONTENT.references.intro);
+  line(REFERENCES_CONTENT.intro);
   line();
   for (const ref of REFS) {
     const badge = ('badge' in ref && ref.badge) ? ` (${ref.badge})` : '';
@@ -454,7 +429,7 @@ export function generateMarkdown() {
   // ── X. Wortklassen ───────────────────────────────────────────
   h(2, 'X. Wortklassen-System');
   line();
-  line(CONTENT.wordClasses.intro);
+  line(WORD_CLASSES_CONTENT.intro);
   line();
   for (const c of CLASSES) {
     h(3, `Wortklasse: ${c.cls}`);

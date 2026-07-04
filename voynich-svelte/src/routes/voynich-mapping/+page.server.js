@@ -1,7 +1,7 @@
-import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED, LEXICON } from '$lib/index.js';
+import { STATS, MAPPING, PREFIXES, RULES } from '$lib/index.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/components/sections/grammar/grammar.data.js';
-import { TESTED, STATS as BACKTEST_STATS } from '$lib/components/sections/methodology/backtest.data.js';
-import { deriveBacktestStats, runChecks, deriveCheckCorpus } from '$lib/components/sections/methodology/backtest.runner.js';
+import { TESTED } from '$lib/components/sections/methodology/backtest.data.js';
+import { runChecks, deriveCheckCorpus } from '$lib/components/sections/methodology/backtest.runner.js';
 import { CLASSES } from '$lib/components/sections/methodology/word-classes.data.js';
 import { COMPARISON } from '$lib/components/sections/folios/language-a.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from '$lib/components/sections/folios/language-a.meta.js';
@@ -9,20 +9,8 @@ import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from '$lib/components/sections/meth
 import { REFS } from '$lib/components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from '$lib/components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from '$lib/components/sections/methodology/open-problems.data.js';
-import { getLexiconRules, LEXICON_ALIASES } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { runProtocol } from '$lib/components/sections/home/gibberish.utils.js';
-
-const GIBBERISH_SEED = 42;
-const _gibberish = runProtocol(LEXICON, 50, 10, GIBBERISH_SEED);
-
-/** @type {Record<string, string[]>} */
-const _ALIAS_REVERSE = {};
-for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
-  (_ALIAS_REVERSE[canonical] ??= []).push(alias);
-}
-
-const { numI: _numI, numII: _numII, pctI: _pctI, pctII: _pctII, totalFp: _totalFp, statRows: _derivedStats } =
-  deriveBacktestStats(TESTED, BACKTEST_STATS);
+import { getLexiconRules } from '$lib/components/sections/lexicon/lexicon.data.js';
+import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _derivedStats, _ragDe, _ragContext, _allLexEntries } from '$lib/mapping-data.js';
 
 /** @param {string} s @param {number} [max] */
 function limitFolios(s, max = 3) {
@@ -33,20 +21,7 @@ function limitFolios(s, max = 3) {
 }
 
 export function load() {
-  const _ragDe = (/** @type {any} */ e) => (e.de || '—') + (e.uncertain ? ' ≈' : '');
-  const _ragContext = (/** @type {any} */ e) => {
-    const parts = [];
-    if (e.register) parts.push(e.register);
-    if (e.textFunc) parts.push(e.textFunc);
-    if (e.note) parts.push(e.note);
-    if (e.relatedTo) parts.push(`${e.relatedTo.type}: ${e.relatedTo.eva}`);
-    return parts.join(' / ') || 'Keine zusätzlichen Kontextinformationen';
-  };
-
-  const _allLexEntries = /** @type {any[]} */([
-    ...STEM_WORDS.map(e => ({ ...e, _kind: 'Stammwort' })),
-    ...LEXICON_DERIVED.map(e => ({ ...e, _kind: 'Ableitung' })),
-  ]).map(e => ({
+  const lexicalEntries = _allLexEntries.map(e => ({
     eva: e.eva,
     heb: e.heb,
     de: _ragDe(e),
@@ -78,7 +53,7 @@ export function load() {
     lexiconCount: STATS.lexicon,
     mapping: MAPPING,
     prefixes: PREFIXES,
-    lexicalEntries: _allLexEntries,
+    lexicalEntries,
     grammarPrefixes: GRAMMAR_PREFIXES,
     grammarSuffixes: GRAMMAR_SUFFIXES,
     verbParadigm: VERB_PARADIGM,

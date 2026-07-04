@@ -27,7 +27,11 @@
       "caulis": "Dünner, geschwungener bis leicht windender grüner Stiel, der sich über die Bildhöhe erstreckt.",
       "folia": "Kleine, rundlich-ovale grüne Blätter, paarig bis wechselständig entlang des Stiels angeordnet.",
       "flosFructus": "Traubig gruppierte, rundliche rötlich-braune Beeren- bzw. Gallenkörper im oberen Bildbereich.",
-      "coloring": "Grün (Stiel/Blätter), Rot (Beeren/Gallen) — konform mit Reeds-Angabe (green, red)."
+      "coloring": "Grün (Stiel/Blätter), Rot (Beeren/Gallen).",
+      "reedsColors": [
+        "green",
+        "red"
+      ]
     },
     "layoutStructure": "Paragraphen P.1–P.6 und P.8–P.20 umschließen die Illustration einzeilig mit terminalem {plant}; P.7 und P.19 verlaufen als markerlose Zwischenzeilen; P.21 bildet die abschließende Kolophonzeile (chor.chor=)."
   },

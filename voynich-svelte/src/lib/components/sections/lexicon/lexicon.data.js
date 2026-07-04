@@ -565,6 +565,7 @@ export const SYNTAX_SHO = [
 export const SYNTAX_SHOL = [
   { eva: "sholol",    morph: "shol + ol", heb: "שׁוֹלעַל",   de: "Scheol über [etwas]",  rulesApplied: [] },
   { eva: "sholor",    morph: "shol + or", heb: "שׁוֹלאֹר",   de: "Scheol-Licht",         rulesApplied: [] },
+  { eva: "sholy",     morph: "shol + -y", heb: "שׁוֹלִי",    de: "des Todes / der Unterwelt (flektiert)", relatedTo: { type: "Grundform", eva: "shol" }, rulesApplied: [] },
 ];
 
 export const SYNTAX_MISC = [
