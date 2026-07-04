@@ -574,7 +574,7 @@ export function generateMarkdown() {
     line();
     line(p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
-    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage)}_`);
+    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
     line();
   }
   // ── XV. Scheol-Verteilungsstatistik ────────────────────────────

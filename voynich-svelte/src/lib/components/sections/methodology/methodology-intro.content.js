@@ -2,7 +2,7 @@ export const METHODOLOGY_INTRO = {
   lead: 'Dieses Framework löst drei klassische Probleme der Voynich-Forschung methodisch:',
   blocks: [
     {
-      title: 'Overfitting',
+      title: 'Überanpassung',
       desc: 'Jede Übersetzungshypothese kann post-hoc ans Corpus angepasst werden. Gegenmaßnahme: 10 Typ-I-Anker wurden vor jeder Folioanalyse eingefroren (v7.4) und können seitdem nicht verändert werden.',
     },
     {

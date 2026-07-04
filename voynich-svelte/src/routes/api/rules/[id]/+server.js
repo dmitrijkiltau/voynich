@@ -1,0 +1,14 @@
+import { json } from '@sveltejs/kit';
+import { RULES } from '$lib';
+import { version } from '../../../../../package.json';
+
+export function GET({ params }) {
+	const id = params.id.toUpperCase();
+	const rule = RULES.find((/** @type {{ id: string }} */ r) => r.id === id);
+	if (!rule) {
+		return json({ error: 'not found' }, { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
+	}
+	return json({ version, data: rule }, {
+		headers: { 'Access-Control-Allow-Origin': '*' },
+	});
+}

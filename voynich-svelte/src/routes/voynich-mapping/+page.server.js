@@ -129,6 +129,13 @@ export function load() {
     starFolios: STAR_FOLIOS,
     confidenceScale: CONFIDENCE_SCALE,
     anchorFolios: ANCHOR_FOLIOS,
-    openProblems: OPEN_PROBLEMS,
+    openProblems: OPEN_PROBLEMS.map(p => ({
+      ...p,
+      problem: p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)),
+      hypothesis: p.hypothesis
+        .replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian)
+        .replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage)
+        .replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates),
+    })),
   };
 }

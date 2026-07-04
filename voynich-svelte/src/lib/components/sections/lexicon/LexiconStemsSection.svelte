@@ -2,6 +2,7 @@
 	import { STEM_WORDS } from '$lib';
 	import { getLexiconRules, LEXICON_ALIASES } from './lexicon.data.js';
 	import { LEXICON_CONTENT as C } from './lexicon.content.js';
+	import { LEXICON_STEMS_CONTENT as S } from './lexicon-stems.content.js';
 	import LexiconCard from './LexiconCard.svelte';
 
 	let {
@@ -125,7 +126,7 @@
 </script>
 
 <section class="section" id="lexicon-stems">
-	<h2>Stammwörter</h2>
+	<h2>{S.title}</h2>
 
 	<div class="lex-content">
 		{#each TABLES as table ('table-' + table.id)}

@@ -1,0 +1,336 @@
+/**
+ * @typedef {{
+ *   name: string,
+ *   in: 'path' | 'query',
+ *   type: 'string' | 'number' | 'boolean',
+ *   required?: boolean,
+ *   default?: string | number | boolean,
+ *   placeholder?: string,
+ *   min?: number,
+ *   max?: number,
+ *   desc: string,
+ * }} ApiParam
+ *
+ * @typedef {{ label: string, code: string }} ApiExample
+ *
+ * @typedef {{
+ *   id: string,
+ *   method: 'GET',
+ *   path: string,
+ *   short: string,
+ *   descHtml: string,
+ *   params?: ApiParam[],
+ *   responseExample?: Record<string, unknown>,
+ *   examples?: ApiExample[],
+ * }} ApiEndpoint
+ *
+ * @typedef {{
+ *   id: string,
+ *   label: string,
+ *   desc: string,
+ *   color: 'red' | 'blue' | 'green' | 'gold' | 'default',
+ *   badge: string,
+ *   endpoints: ApiEndpoint[],
+ * }} ApiCategory
+ */
+
+/** @type {ApiCategory[]} */
+export const API_CATEGORIES = [
+	{
+		id: 'core-tests',
+		label: 'Kern-Tests',
+		desc: 'Statistische Tests zur Validierung der Morphologie-Hypothese',
+		color: 'red',
+		badge: 'Kern-Test',
+		endpoints: [
+			{
+				id: 'api-cut',
+				method: 'GET',
+				path: '/api/cut',
+				short: 'Candidate Uniqueness Test (CUT)',
+				descHtml: 'Führt den <strong>Candidate Uniqueness Test (CUT)</strong> aus — Phase 1 (Lexikon-CUT) und Phase 2 (Generativer CUT) über eine gewichtete Stichprobe aus dem Token-Index. Das Ergebnis ist deterministisch für eine gegebene <code>seed</code>-<code>sampleSize</code>-Kombination und wird serverseitig zwischengespeichert.',
+				params: [
+					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'Seed für den Mulberry32-PRNG. Gleicher Seed + gleiche sampleSize = identisches Ergebnis (cachebar). Standard: Date.now()' },
+					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 1000, desc: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus). Erlaubter Bereich: 50–1000.' },
+					{ name: 'perToken', in: 'query', type: 'boolean', default: true, desc: 'Wenn false, werden die perToken-Arrays in Phase 1 und Phase 2 ausgelassen (Antwort wird deutlich kleiner).' },
+				],
+				responseExample: {
+					meta: { seed: 42, sampleSize: 300, distinctTypeCount: 87, date: '2026-07-04' },
+					phase1: {
+						topGapMedian: 7.0, top1Quote: 12, ambiguityIndex: 3.5,
+						hotspotRules: [{ id: 'R19', count: 45 }, { id: 'R2', count: 32 }, { id: 'R43', count: 28 }, { id: 'R41', count: 15 }, { id: 'R40', count: 10 }],
+						verdict: 'fail',
+						perToken: [{ token: 'qokoldm', candidateCount: 3, topGap: 25, winner: { prefix: 'qo-', root: 'koldm', suffix: '', score: 40, entry: { eva: 'koldm', heb: 'כֹּל+דָּם', de: 'alles Blut', confidenceStars: 4, rulesApplied: ['R2', 'R43'] } }, candidates: [{ prefix: 'qo-', root: 'koldm', suffix: '', score: 40, entry: null }, { prefix: '', root: 'qokoldm', suffix: '', score: -25, entry: null }] }],
+					},
+					phase2: {
+						r41RejectRate: 12.5, meanBranchCount: 1.2, tokensWithBranching: 35, truncatedCount: 2,
+						coverage: { rulesFormalized: ['R2', 'R40', 'R41'], rulesTotal: 52, coverageRatio: 0.058 },
+						perToken: [{ token: 'qokoldm', valid: true, prefixes: ['qo-'], root: 'koldm', r40: 'pass', d1: false, d2: false, branchCount: 0, truncated: false, readings: ['קוֹכֹּלדם'] }],
+					},
+				},
+				examples: [
+					{ label: 'Standard (Zufalls-Seed, 300 Tokens, inkl. perToken)', code: 'curl http://localhost:5173/api/cut' },
+					{ label: 'Deterministisch (Seed 42, 500 Tokens)', code: "curl 'http://localhost:5173/api/cut?seed=42&sampleSize=500'" },
+					{ label: 'Nur Aggregate (ohne perToken-Arrays)', code: "curl 'http://localhost:5173/api/cut?seed=42&perToken=false'" },
+					{ label: 'Fehlerhafter Parameter', code: 'curl http://localhost:5173/api/cut?sampleSize=10\n# → 400 { "error": "sampleSize must be between 50 and 1000" }' },
+				],
+			},
+			{
+				id: 'api-gibberish-protocol',
+				method: 'GET',
+				path: '/api/gibberish/protocol',
+				short: 'Multi-run gibberish protocol',
+				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung. Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+				params: [
+					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'PRNG-Seed. Gleicher Seed + gleiche Parameter = identisches Ergebnis. Standard: Date.now()' },
+					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: 'Pseudo-Wörter pro Durchlauf. Bereich: 10–500.' },
+					{ name: 'runCount', in: 'query', type: 'number', default: 10, min: 1, max: 100, desc: 'Anzahl der Durchläufe. Bereich: 1–100.' },
+					{ name: 'perWord', in: 'query', type: 'boolean', default: false, desc: 'Wenn true, werden die generierten Wörter pro Durchlauf als vollständige Analyse-Objekte ausgegeben (sonst nur String-Array).' },
+				],
+				responseExample: {
+					meta: { seed: 42, wordCount: 50, runCount: 10 },
+					protocol: {
+						mean: 8.6, sd: 3.2, min: 4.0, max: 14.0,
+						meanGraphH: 3.55, meanGraphH_raw: 3.82, meanWordH: 8.12,
+						genValidation: {
+							lengthDelta: -0.2, entropyDelta: 0.05,
+							genMeanLength: 5.2, corpusMeanLength: 5.4,
+							genEntropy: 3.65, corpusEntropy: 3.60,
+						},
+						runs: [
+							{ run: 1, fpRate: 8.0, total: 50, lexhits: 4, passed: 0, capped: 2, invalid: 1, d1count: 3, d2count: 1, graphH: 3.55, wordH: 8.10 },
+							{ run: 2, fpRate: 6.0, total: 50, lexhits: 3, passed: 0, capped: 1, invalid: 0, d1count: 2, d2count: 1, graphH: 3.61, wordH: 8.22 },
+						],
+					},
+				},
+				examples: [
+					{ label: 'Standard (Seed 42, 50 Wörter, 10 Durchläufe)', code: "curl 'http://localhost:5173/api/gibberish/protocol?seed=42'" },
+					{ label: 'Mit perWord-Analyse', code: "curl 'http://localhost:5173/api/gibberish/protocol?seed=42&perWord=true'" },
+				],
+			},
+			{
+				id: 'api-gibberish-run',
+				method: 'GET',
+				path: '/api/gibberish/run',
+				short: 'Single gibberish run',
+				descHtml: 'Führt einen einzelnen <strong>Gibberish-Test (GPA-1)</strong> Durchlauf aus: Generiert <code>wordCount</code> Pseudo-Wörter und gibt die aggregierte Statistik zurück. Gedacht für schnelle Einzeltests.',
+				params: [
+					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'PRNG-Seed. Standard: Date.now()' },
+					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: 'Anzahl der zu generierenden Pseudo-Wörter. Bereich: 10–500.' },
+					{ name: 'perWord', in: 'query', type: 'boolean', default: true, desc: 'Wenn true, werden die generierten Wörter als vollständige Analyse-Objekte ausgegeben (sonst nur String-Array).' },
+				],
+				responseExample: {
+					meta: { seed: 42, wordCount: 50 },
+					run: {
+						fpRate: 8.0, total: 50, lexhits: 4, passed: 0, capped: 2, invalid: 1,
+						d1count: 3, d2count: 1, graphH: 3.55, wordH: 8.10,
+					},
+				},
+				examples: [
+					{ label: 'Einzeltest (Seed 42, 100 Wörter)', code: "curl 'http://localhost:5173/api/gibberish/run?seed=42&wordCount=100'" },
+				],
+			},
+			{
+				id: 'api-gibberish-analyze',
+				method: 'GET',
+				path: '/api/gibberish/analyze',
+				short: 'Analyze single EVA word',
+				descHtml: 'Analysiert ein einzelnes <strong>EVA-Wort</strong>: Prüft auf Lexikon-Zugehörigkeit, führt Präfix-Stripping durch, validiert R40/R41 und ermittelt D1/D2-Phonotaktik-Flags. Gedacht für schnelle Wort-Analysen ohne UI.',
+				params: [
+					{ name: 'word', in: 'query', type: 'string', required: true, placeholder: 'qokoldm', desc: 'EVA-Wort, das analysiert werden soll.' },
+				],
+				responseExample: {
+					word: {
+						word: 'qokoldm', inLexicon: true,
+						lexEntry: { eva: 'koldm', heb: 'כֹּל+דָּם', de: 'alles Blut', morph: 'qo+', confidenceStars: 4 },
+						prefixes: [], root: 'qokoldm', rootCons: null, r40: 'lexikon', r41: { valid: true },
+						d1: false, d2: false, maxStars: '★★★★',
+					},
+				},
+				examples: [
+					{ label: 'Analyse eines bekannten Lexems', code: "curl 'http://localhost:5173/api/gibberish/analyze?word=qokoldm'" },
+				],
+			},
+			{
+				id: 'api-gibberish-stats',
+				method: 'GET',
+				path: '/api/gibberish/stats',
+				short: 'Corpus statistics',
+				descHtml: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
+				responseExample: {
+					stats: { meanLength: 5.4, graphEntropy: 3.6, wordCount: 486 },
+				},
+				examples: [
+					{ label: 'Korpus-Statistiken abrufen', code: 'curl http://localhost:5173/api/gibberish/stats' },
+				],
+			},
+		],
+	},
+	{
+		id: 'lexicon',
+		label: 'Lexikon',
+		desc: 'Zugriff auf das Voynich-Lexikon mit Filter- und Suchfunktionen',
+		color: 'blue',
+		badge: 'Lexikon',
+		endpoints: [
+			{
+				id: 'api-lexicon',
+				method: 'GET',
+				path: '/api/lexicon',
+				short: 'Full enriched lexicon',
+				descHtml: 'Gibt das vollständige, angereicherte Lexikon als Array zurück. Ein Eintrag enthält u.a. <code>eva</code>, <code>heb</code>, <code>de</code>, <code>confidenceStars</code>, <code>rulesApplied</code>, <code>isAnchor</code>, <code>evidence</code>.',
+				params: [
+					{ name: 'fields', in: 'query', type: 'string', placeholder: 'eva,heb,de', desc: 'Komma-separierte Feldliste zum Filtern (z.B. eva,heb,de).' },
+					{ name: 'minStars', in: 'query', type: 'number', min: 1, max: 5, placeholder: 'z. B. 3', desc: 'Minimale confidenceStars (z.B. 3).' },
+				],
+				examples: [
+					{ label: 'Gefiltert nach Feldern & Konfidenz', code: "curl 'http://localhost:5173/api/lexicon?fields=eva,heb,de&minStars=5'\ncurl http://localhost:5173/api/lexicon?fields=eva,heb" },
+				],
+			},
+			{
+				id: 'api-lexicon-eva',
+				method: 'GET',
+				path: '/api/lexicon/:eva',
+				short: 'Single entry lookup',
+				descHtml: 'Gibt einen einzelnen Lexikoneintrag anhand seines EVA-Namens zurück. 404 wenn nicht gefunden.',
+				params: [
+					{ name: 'eva', in: 'path', type: 'string', required: true, placeholder: 'koldm', desc: 'EVA-Name des Lexikoneintrags.' },
+				],
+				examples: [
+					{ label: 'Direktes Nachschlagen', code: 'curl http://localhost:5173/api/lexicon/koldm\ncurl http://localhost:5173/api/lexicon/qokoldm' },
+				],
+			},
+			{
+				id: 'api-lexicon-search',
+				method: 'GET',
+				path: '/api/lexicon/search',
+				short: 'Substring search',
+				descHtml: 'Durchsucht das Lexikon per Substring-Match auf <code>eva</code>, <code>heb</code>, <code>de</code>. Gibt alle Treffer als Array zurück.',
+				params: [
+					{ name: 'q', in: 'query', type: 'string', required: true, placeholder: 'koldm', desc: 'Suchbegriff (case-insensitive).' },
+				],
+				examples: [
+					{ label: 'Substring-Suche', code: "curl 'http://localhost:5173/api/lexicon/search?q=koldm'\ncurl 'http://localhost:5173/api/lexicon/search?q=blut'" },
+				],
+			},
+		],
+	},
+	{
+		id: 'grammar',
+		label: 'Grammatik',
+		desc: 'EVA→Hebräisch-Mapping und Grammatikregeln',
+		color: 'green',
+		badge: 'Grammatik',
+		endpoints: [
+			{
+				id: 'api-mapping',
+				method: 'GET',
+				path: '/api/mapping',
+				short: 'EVA→Hebrew character mapping',
+				descHtml: 'Gibt das EVA→Hebräisch-Zeichenmapping (Tabelle aller definierten Zeichen) sowie die Präfixliste zurück.',
+				params: [
+					{ name: 'group', in: 'query', type: 'string', placeholder: 'cons', desc: 'Filter nach Gruppe: cons, vowel, digraph, compound.' },
+				],
+				examples: [
+					{ label: 'Vollständiges Mapping / gefiltert nach Gruppe', code: "curl http://localhost:5173/api/mapping\ncurl 'http://localhost:5173/api/mapping?group=cons'" },
+				],
+			},
+			{
+				id: 'api-rules',
+				method: 'GET',
+				path: '/api/rules',
+				short: 'All grammar rules',
+				descHtml: 'Gibt alle Grammatikregeln (angereichert mit Folio-Metadaten, Status, R43 etc.) als Array zurück.',
+				params: [
+					{ name: 'status', in: 'query', type: 'string', placeholder: 'validiert', desc: 'Filter: validiert oder kandidat.' },
+				],
+				examples: [
+					{ label: 'Alle Regeln / gefiltert nach Status', code: "curl http://localhost:5173/api/rules\ncurl 'http://localhost:5173/api/rules?status=validiert'" },
+				],
+			},
+			{
+				id: 'api-rules-id',
+				method: 'GET',
+				path: '/api/rules/:id',
+				short: 'Single rule by ID',
+				descHtml: 'Gibt eine einzelne Grammatikregel anhand ihrer ID zurück (z.B. R1, R42). Case-insensitive. 404 wenn nicht gefunden.',
+				params: [
+					{ name: 'id', in: 'path', type: 'string', required: true, placeholder: 'R1', desc: 'Regel-ID, case-insensitive.' },
+				],
+				examples: [
+					{ label: 'Regel nach ID', code: 'curl http://localhost:5173/api/rules/R1\ncurl http://localhost:5173/api/rules/r40' },
+				],
+			},
+		],
+	},
+	{
+		id: 'folios',
+		label: 'Folios',
+		desc: 'Transkriptionsdaten der Folioseiten',
+		color: 'gold',
+		badge: 'Folios',
+		endpoints: [
+			{
+				id: 'api-folios',
+				method: 'GET',
+				path: '/api/folios',
+				short: 'Folio pages by quire',
+				descHtml: 'Gibt alle Folioseiten gruppiert nach Lage (Quire) zurück. Jeder Eintrag enthält das Lagelabel und die Seiten-IDs.',
+				params: [
+					{ name: 'lang', in: 'query', type: 'string', placeholder: 'A', desc: 'Filter: A (Quires 1–7) oder B (Quires 7–20).' },
+				],
+				examples: [
+					{ label: 'Alle Folios / gefiltert nach Sprache', code: "curl http://localhost:5173/api/folios\ncurl 'http://localhost:5173/api/folios?lang=A'" },
+				],
+			},
+			{
+				id: 'api-folio-slug',
+				method: 'GET',
+				path: '/api/folio/:slug',
+				short: 'Single folio page',
+				descHtml: 'Gibt die Transkriptionsdaten einer Folioseite zurück: Rohdaten aus dem JSON sowie abgeleitete <code>paragraphs</code> (Majority-Vote-ParagraphInfo mit Tokens, Agreement-Scores). 404 wenn kein JSON existiert; <code>lacuna: true</code> für physikalisch fehlende Folios.',
+				params: [
+					{ name: 'slug', in: 'path', type: 'string', required: true, placeholder: 'f103r', desc: 'Folio-Slug, z.B. f103r.' },
+				],
+				examples: [
+					{ label: 'Folioseite abrufen', code: 'curl http://localhost:5173/api/folio/f103r\ncurl http://localhost:5173/api/folio/f57r' },
+				],
+			},
+		],
+	},
+	{
+		id: 'services',
+		label: 'Dienste',
+		desc: 'Übersetzung und Rückwärtstest',
+		color: 'default',
+		badge: 'Dienst',
+		endpoints: [
+			{
+				id: 'api-translate',
+				method: 'GET',
+				path: '/api/translate',
+				short: 'EVA→Hebrew translation',
+				descHtml: 'Übersetzt EVA-Text ins Hebräische. Ein Satz pro Zeile, Wörter durch Leerzeichen oder <code>·</code> getrennt. Für jedes Wort wird eine Lexikon-Suche (Direkt- und Präfix-Fallback) sowie eine Grammatik-Prüfung (R41/R40/D1/D2) durchgeführt.',
+				params: [
+					{ name: 'text', in: 'query', type: 'string', required: true, placeholder: 'qokoldm daiin', desc: 'EVA-Text (URL-kodiert).' },
+				],
+				examples: [
+					{ label: 'EVA-Text übersetzen', code: "curl 'http://localhost:5173/api/translate?text=qokoldm+daiin'\ncurl 'http://localhost:5173/api/translate?text=sheol+daiin'" },
+				],
+			},
+			{
+				id: 'api-backtest',
+				method: 'GET',
+				path: '/api/backtest',
+				short: 'Backtest check runner',
+				descHtml: 'Führt den vollständigen Rückwärtstest aus: Prüft alle Typ-I- und Typ-II-Vorhersagen gegen die Folio-Transkriptionen. Gibt aggregierte Statistiken (pass-Quote pro Typ) und optional die Einzelergebnisse pro Eintrag zurück. Ergebnis wird serverseitig gecached.',
+				params: [
+					{ name: 'perEntry', in: 'query', type: 'boolean', default: false, desc: 'Wenn true, werden die Einzelergebnisse pro Vorhersage mit aufgelistet.' },
+				],
+				examples: [
+					{ label: 'Rückwärtstest ausführen', code: 'curl http://localhost:5173/api/backtest\ncurl \'http://localhost:5173/api/backtest?perEntry=true\'' },
+				],
+			},
+		],
+	},
+];
