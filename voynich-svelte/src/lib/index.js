@@ -11,6 +11,7 @@ import { deriveBacktestStats } from './components/sections/methodology/backtest.
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
 import { computeRuleCoverage } from './components/sections/methodology/cut-generative.utils.js';
+import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/methodology/edge-check.utils.js';
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
@@ -126,6 +127,11 @@ export const STATS = {
   cutRuleCoverage: (() => {
     const c = computeRuleCoverage(RULES);
     return `${c.rulesFormalized.length}/${c.rulesTotal}`;
+  })(),
+  edgeMergeCandidates: (() => {
+    const stats = buildEdgeStats();
+    const rows = runEdgeCheck(LEXICON.map((/** @type {any} */ e) => e.eva), stats);
+    return String(edgeCandidateSummary(rows).mergeCandidateCount);
   })(),
   foliosA: buildFolioRangeStr(_aFolios),
   foliosB: buildFolioRangeStr(_bFolios),

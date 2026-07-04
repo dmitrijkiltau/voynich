@@ -37,6 +37,7 @@
 		{/if}
 		<div class="card-head-meta">
 			{#if entry.candidate && entry.confidenceStars === 3}<Chip>{C.candidateBadge}</Chip>{/if}
+			{#if entry.opACandidate}<Chip variant="gold" title={C.opACandidateTitle}>{C.opACandidateBadge}</Chip>{/if}
 			<span class="lex-conf {entry.confidenceStars === 5 ? 'conf5' : ''}">{toStars(entry.confidenceStars)}</span>
 		</div>
 	</div>

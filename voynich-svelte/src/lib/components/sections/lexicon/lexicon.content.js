@@ -34,6 +34,8 @@ export const LEXICON_CONTENT = {
   },
   noResults:      'Keine Einträge gefunden.',
   candidateBadge: 'Kand.',
+  opACandidateBadge: 'OP-A',
+  opACandidateTitle: 'Randartefakt-Kandidat — siehe OP-A (Positions-Konfinierung), Status offen',
   uncertainTitle: 'Semantik unsicher',
   insertTitle:    (/** @type {string} */ eva) => `In Eingabe einfügen: ${eva}`,
   aliasOf:        'Alias von',
