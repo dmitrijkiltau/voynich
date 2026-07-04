@@ -1,6 +1,6 @@
 <script>
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
-	import { STEM_WORDS } from '$lib/components/sections/lexicon/lexicon.data.js';
+	import { STEM_WORDS } from '$lib';
 	import { MORPHOLOGY_BUILDER_CONTENT as C } from './morphology-builder.content.js';
 	import Button from '$lib/components/Button.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
@@ -11,6 +11,7 @@
 	let shell2   = $state('qo-');
 	let verbPre  = $state('none');
 	let modifier = $state('k-');
+	let chPre    = $state('none');
 	let root     = $state('chaiin');
 	let suffix   = $state('-dy');
 
@@ -22,18 +23,19 @@
 	 * Any part ending with `-` that isn't a known prefix is treated as an
 	 * unrecognized prefix and skipped, so the actual root gets captured.
 	 * @param {string} morph
-	 * @returns {{ shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string } | null}
+	 * @returns {{ shell1: string, shell2: string, verbPre: string, modifier: string, chPre: string, root: string, suffix: string } | null}
 	 */
 	function parseMorph(morph) {
 		if (!morph) return null;
 		const parts = morph.split(' + ').map(s => s.trim()).filter(Boolean);
-		/** @type {{ shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string }} */
-		const result = { shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: '', suffix: 'none' };
+		/** @type {{ shell1: string, shell2: string, verbPre: string, modifier: string, chPre: string, root: string, suffix: string }} */
+		const result = { shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', chPre: 'none', root: '', suffix: 'none' };
 		for (const part of parts) {
 			if (part === 'd-') result.shell1 = part;
 			else if (['qo-', 'o-', 'l-', 'p-'].includes(part)) result.shell2 = part;
 			else if (['y-', 't-'].includes(part)) result.verbPre = part;
 			else if (part === 'k-') result.modifier = part;
+			else if (part === 'ch-') result.chPre = part;
 			else if (part.startsWith('-')) result.suffix = part;
 			else if (part.endsWith('-')) { /* unrecognized prefix — skip */ }
 			else if (!result.root) result.root = part;
@@ -52,6 +54,7 @@
 				shell2   = parsed.shell2;
 				verbPre  = parsed.verbPre;
 				modifier = parsed.modifier;
+				chPre    = parsed.chPre;
 				root     = parsed.root;
 				suffix   = parsed.suffix;
 				return;
@@ -62,6 +65,7 @@
 			shell2   = 'none';
 			verbPre  = 'none';
 			modifier = 'none';
+			chPre    = 'none';
 			root     = e.eva;
 			suffix   = 'none';
 		}
@@ -74,23 +78,36 @@
 	]);
 	const ROOT_OPTS = [...STEM_WORDS].sort((a, b) => a.eva.localeCompare(b.eva));
 
+	const SHELL1_OPTS = /** @type {{ val: string, label: string, desc: string }[]} */ ([
+		{ val: 'none', label: '—', desc: '' },
+		...GRAMMAR_PREFIXES.filter(p => p.class === 'rel')
+			.map(p => ({ val: p.eva, label: p.eva, desc: p.fn })),
+	]);
+
 	const SHELL2_OPTS = /** @type {{ val: string, label: string, desc: string }[]} */ ([
 		{ val: 'none', label: '—', desc: '' },
 		...GRAMMAR_PREFIXES.filter(p => ['qo-', 'o-', 'l-', 'p-'].includes(p.eva))
 			.map(p => ({ val: p.eva, label: p.eva, desc: p.fn })),
 	]);
 
+	const VERB_PREFIX_OPTS = /** @type {{ val: string, label: string, desc: string }[]} */ ([
+		{ val: 'none', label: '—', desc: '' },
+		...GRAMMAR_PREFIXES.filter(p => p.class === 'verb')
+			.map(p => ({ val: p.eva, label: p.eva, desc: p.fn })),
+	]);
+
 	// ── Flat preset examples ───────────────────────────────────────────────────
-	/** @type {{ label: string, shell1: string, shell2: string, verbPre: string, modifier: string, root: string, suffix: string }[]} */
+	/** @type {{ label: string, shell1: string, shell2: string, verbPre: string, modifier: string, chPre: string, root: string, suffix: string }[]} */
 	const EXAMPLES = [
-		{ label: 'aiin',         shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'aiin',   suffix: 'none' },
-		{ label: 'ddam',         shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'dam',    suffix: 'none' },
-		{ label: 'dsheoldy',     shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: '-dy' },
-		{ label: 'ykchaiin',     shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'k-',   root: 'chaiin', suffix: 'none' },
-		{ label: 'yor',          shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'none', root: 'or',     suffix: 'none' },
-		{ label: 'lsheol',       shell1: 'none', shell2: 'l-',   verbPre: 'none', modifier: 'none', root: 'sheol',  suffix: 'none' },
-		{ label: 'dqokchaiindy', shell1: 'd-',   shell2: 'qo-',  verbPre: 'none', modifier: 'k-',   root: 'chaiin', suffix: '-dy' },
-		{ label: 'kaiim',        shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', root: 'kaiim',  suffix: 'none' },
+		{ label: 'aiin',         shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', chPre: 'none', root: 'aiin',   suffix: 'none' },
+		{ label: 'ddam',         shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', chPre: 'none', root: 'dam',    suffix: 'none' },
+		{ label: 'dsheoldy',     shell1: 'd-',   shell2: 'none', verbPre: 'none', modifier: 'none', chPre: 'none', root: 'sheol',  suffix: '-dy' },
+		{ label: 'ykchaiin',     shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'k-',   chPre: 'none', root: 'chaiin', suffix: 'none' },
+		{ label: 'yor',          shell1: 'none', shell2: 'none', verbPre: 'y-',   modifier: 'none', chPre: 'none', root: 'or',     suffix: 'none' },
+		{ label: 'lsheol',       shell1: 'none', shell2: 'l-',   verbPre: 'none', modifier: 'none', chPre: 'none', root: 'sheol',  suffix: 'none' },
+		{ label: 'dqokchaiindy', shell1: 'd-',   shell2: 'qo-',  verbPre: 'none', modifier: 'k-',   chPre: 'none', root: 'chaiin', suffix: '-dy' },
+		{ label: 'kaiim',        shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', chPre: 'none', root: 'kaiim',  suffix: 'none' },
+		{ label: 'chckhy',       shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'k-',   chPre: 'ch-',  root: 'chy',   suffix: 'none' },
 	];
 
 	/** @param {typeof EXAMPLES[number]} ex */
@@ -99,6 +116,7 @@
 		shell2   = ex.shell2;
 		verbPre  = ex.verbPre;
 		modifier = ex.modifier;
+		chPre    = ex.chPre;
 		root     = ex.root;
 		suffix   = ex.suffix;
 	}
@@ -109,6 +127,7 @@
 		+ (shell2   !== 'none' ? shell2.slice(0, -1)  : '')
 		+ (verbPre  !== 'none' ? verbPre.slice(0, -1) : '')
 		+ (modifier !== 'none' ? modifier.slice(0, -1): '')
+		+ (chPre    !== 'none' ? chPre.slice(0, -1)   : '')
 		+ root
 		+ (suffix   !== 'none' ? suffix.slice(1)      : '')
 	);
@@ -116,21 +135,23 @@
 	// ── Hebrew / German maps ──────────────────────────────────────────────────
 	const PREFIX_HEB = Object.fromEntries(GRAMMAR_PREFIXES.map(p => [p.eva, p.heb]));
 	const SUFFIX_HEB = Object.fromEntries(GRAMMAR_SUFFIXES.map(s => [s.eva, s.heb]));
+	const PREFIX_DE  = Object.fromEntries(GRAMMAR_PREFIXES.map(p => [p.eva, p.de]));
+	const SUFFIX_DE  = Object.fromEntries(GRAMMAR_SUFFIXES.map(s => [s.eva, s.fn]));
 
 	/** @type {Record<string,string>} */
 	const HEB = {
 		...PREFIX_HEB,
 		...SUFFIX_HEB,
 		'k-': 'כְּ',
+		'ch-': 'חְ/כְּ',
 	};
 
 	/** @type {Record<string,string>} */
 	const DE = {
-		'd-': 'von', 'qo-': 'und', 'o-': 'auf', 'l-': 'zu/für', 'p-': '(Konstr.)',
-		'y-': 'er wird', 't-': 'sie/du wird',
+		...PREFIX_DE,
+		...SUFFIX_DE,
 		'k-': 'wie',
-		'-dy': '(dessen)', '-dam': '+Blut', '-dal': '+schwach', '-aiin': '+Auge',
-		'-ody': '(+dy)', '-aly': '(Zodiak+)', '-ary': '(Zodiak+)', '-t': '(vollst.)',
+		'ch-': 'wie',
 	};
 
 	const rootEntry = $derived(ROOT_OPTS.find(w => w.eva === root));
@@ -141,6 +162,7 @@
 		if (shell2   !== 'none') parts.push(HEB[shell2]);
 		if (verbPre  !== 'none') parts.push(HEB[verbPre]);
 		if (modifier !== 'none') parts.push(HEB[modifier]);
+		if (chPre    !== 'none') parts.push(HEB[chPre]);
 		if (rootEntry)           parts.push(rootEntry.heb);
 		if (suffix   !== 'none') parts.push(HEB[suffix] ?? suffix);
 		return parts.join('·');
@@ -152,6 +174,7 @@
 		if (shell2   !== 'none') parts.push(DE[shell2]);
 		if (verbPre  !== 'none') parts.push(DE[verbPre]);
 		if (modifier !== 'none') parts.push(DE[modifier]);
+		if (chPre    !== 'none') parts.push(DE[chPre]);
 		if (rootEntry)           parts.push(rootEntry.de.split('/')[0].trim());
 		if (suffix   !== 'none') parts.push(DE[suffix] ?? '');
 		return parts.filter(Boolean).join(' ');
@@ -162,6 +185,7 @@
 	const d2 = $derived(shell2   !== 'none' ? shell2.slice(0, -1)  : '—');
 	const dp = $derived(verbPre  !== 'none' ? verbPre.slice(0, -1) : '—');
 	const dm = $derived(modifier !== 'none' ? modifier.slice(0,-1) : '—');
+	const dc = $derived(chPre    !== 'none' ? chPre.slice(0, -1)   : '—');
 	const ds = $derived(suffix   !== 'none' ? suffix.slice(1)      : '—');
 
 </script>
@@ -189,6 +213,10 @@
 			<div class="slot slot--mod" class:slot--empty={modifier === 'none'}>
 				<span class="slot-lbl">{C.slots.mod}</span>
 				<span class="slot-val">{dm}</span>
+			</div>
+			<div class="slot slot--ch" class:slot--empty={chPre === 'none'}>
+				<span class="slot-lbl">{C.slots.chPre}</span>
+				<span class="slot-val">{dc}</span>
 			</div>
 			<div class="slot slot--wurzel">
 				<span class="slot-lbl">{C.slots.wurzel}</span>
@@ -218,10 +246,23 @@
 		<!-- ── Controls ── -->
 		<div class="controls">
 
-			<ChipsSection label={C.controls.shell1}>
-				<Button variant="blue" mono active={shell1 === 'none'} onclick={() => shell1 = 'none'}>{C.controls.none}</Button>
-				<Button variant="blue" mono active={shell1 === 'd-'}   onclick={() => shell1 = 'd-'}>d-</Button>
-			</ChipsSection>
+			<div class="ctrl-group">
+				<span class="ctrl-lbl lbl-2xs">{C.controls.shell1}</span>
+				<div class="ctrl-buttons">
+					{#each SHELL1_OPTS as opt (opt.val)}
+						{#if opt.desc}
+							<Popover id="mb-shell1-{opt.val}" hover={true}>
+								{#snippet trigger()}
+									<button class="ctrl-btn" class:active={shell1 === opt.val} onclick={() => shell1 = opt.val}>{opt.label}</button>
+								{/snippet}
+								{opt.desc}
+							</Popover>
+						{:else}
+							<button class="ctrl-btn" class:active={shell1 === opt.val} onclick={() => shell1 = opt.val}>{opt.label}</button>
+						{/if}
+					{/each}
+				</div>
+			</div>
 
 			<div class="ctrl-group">
 				<span class="ctrl-lbl lbl-2xs">{C.controls.shell2}</span>
@@ -241,15 +282,32 @@
 				</div>
 			</div>
 
-			<ChipsSection label={C.controls.verbPrefix}>
-				<Button variant="gold" mono active={verbPre === 'none'} onclick={() => verbPre = 'none'}>{C.controls.none}</Button>
-				<Button variant="gold" mono active={verbPre === 'y-'}   onclick={() => verbPre = 'y-'}>y-</Button>
-				<Button variant="gold" mono active={verbPre === 't-'}   onclick={() => verbPre = 't-'}>t-</Button>
-			</ChipsSection>
+			<div class="ctrl-group">
+				<span class="ctrl-lbl lbl-2xs">{C.controls.verbPrefix}</span>
+				<div class="ctrl-buttons">
+					{#each VERB_PREFIX_OPTS as opt (opt.val)}
+						{#if opt.desc}
+							<Popover id="mb-vp-{opt.val}" hover={true}>
+								{#snippet trigger()}
+									<button class="ctrl-btn" class:active={verbPre === opt.val} onclick={() => verbPre = opt.val}>{opt.label}</button>
+								{/snippet}
+								{opt.desc}
+							</Popover>
+						{:else}
+							<button class="ctrl-btn" class:active={verbPre === opt.val} onclick={() => verbPre = opt.val}>{opt.label}</button>
+						{/if}
+					{/each}
+				</div>
+			</div>
 
 			<ChipsSection label={C.controls.modifier}>
 				<Button variant="green" mono active={modifier === 'none'} onclick={() => modifier = 'none'}>{C.controls.none}</Button>
 				<Button variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Button>
+			</ChipsSection>
+
+			<ChipsSection label={C.controls.chPre}>
+				<Button variant="green" mono active={chPre === 'none'} onclick={() => chPre = 'none'}>{C.controls.none}</Button>
+				<Button variant="green" mono active={chPre === 'ch-'}  onclick={() => chPre = 'ch-'}>ch-</Button>
 			</ChipsSection>
 
 			{#if !hidePresets}
@@ -359,6 +417,11 @@
   .slot--mod   { border-color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%); }
   .slot--mod .slot-lbl, .slot--mod .slot-val {
     color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%);
+  }
+
+  .slot--ch   { border-color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%); }
+  .slot--ch .slot-lbl, .slot--ch .slot-val {
+    color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%);
   }
 
   .slot--wurzel { border-color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%); }
