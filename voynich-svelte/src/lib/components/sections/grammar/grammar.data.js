@@ -1,26 +1,66 @@
 /**
  * @typedef {'conj'|'rel'|'prep'|'verb'} PrefixClass
+ * @typedef {{
+ *   eva: string, surfaceForms: string[], heb: string|null, de: string|null, fn: string|null,
+ *   ex_eva?: string, ex_heb?: string, confidenceStars: number|null, class: PrefixClass,
+ *   mechanical: boolean, documented: boolean, compound?: boolean, needsContent?: boolean,
+ *   hebShort?: string,
+ * }} PrefixEntry
  */
 
-/** @type {({ eva: string, heb: string, fn: string, ex_eva?: string, ex_heb?: string, confidenceStars: number, class: PrefixClass })[]} */
+/**
+ * Single canonical prefix table. Everything else on this page (PREFIX_STRIPPING,
+ * REL_CLASS/CONJ_CLASS/PREP_CLASS, GRAMMAR_PREFIXES_DISPLAY, and mapping.data.js's
+ * PREFIXES) is derived from this array — do not hand-maintain a parallel list.
+ *
+ * - `mechanical`: participates in greedy stripping (PREFIX_STRIPPING) and R41 class
+ *   checks (REL_CLASS/CONJ_CLASS/PREP_CLASS).
+ * - `documented`: appears in the rich display tables (GrammarSection, markdown
+ *   "V. Grammatik", LexiconFilterSection, MorphologyBuilderSection).
+ * - `compound`: a multi-morpheme stripping convenience (e.g. qok- = qo- + onset),
+ *   not an independently attested morpheme — kept atomic so checkR41 doesn't
+ *   misinterpret its tail consonant as a standalone prefix.
+ * - `needsContent`: no sourced Hebrew gloss exists anywhere yet (do not invent one).
+ * @type {PrefixEntry[]}
+ */
 export const GRAMMAR_PREFIXES = [
-  { eva: 'qo-', heb: 'וְ', fn: 'Vav conjunctive „und/auch“', ex_eva: 'qokedam', ex_heb: 'וְכְּדָּם', confidenceStars: 4, class: 'conj' },
-  { eva: 'o-', heb: 'עַ', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4, class: 'conj' },
-  { eva: 'l-', heb: 'לְ', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4, class: 'prep' },
-  { eva: 'd-', heb: 'דְּ/דִּי', fn: 'Aramäisches Relativpräfix „von/dessen/welches“ (R45) — äußerste morphol. Schale; kein D1-Flag wenn d- vor Konsonant', ex_eva: 'dsholdy', ex_heb: 'דְּשׁוֹל+דִּי', confidenceStars: 5, class: 'rel' },
-  { eva: 'p-', heb: 'פְּ', fn: 'Pe-Präfix (Nominalkonstrukt)', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 3, class: 'prep' },
-  { eva: 'op-/of-', heb: 'עַ+פֶּ', fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'conj' },
-  { eva: 'y-', heb: 'יְ', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4, class: 'verb' },
-  { eva: 't-', heb: 'תָּ', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4, class: 'verb' },
+  { eva: 'qo-', surfaceForms: ['qo'], heb: 'וְ', de: 'und/auch', fn: 'Vav conjunctive „und/auch“', ex_eva: 'qokedam', ex_heb: 'וְכְּדָּם', confidenceStars: 4, class: 'conj', mechanical: true, documented: true },
+  { eva: 'qok-', surfaceForms: ['qok'], heb: 'וְכְּ', de: 'und wie', fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, compound: true },
+  { eva: 'qod-', surfaceForms: ['qod'], heb: 'וְדְּ', de: 'und von', fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, compound: true },
+  { eva: 'o-', surfaceForms: ['o'], heb: 'עַ', de: 'auf/bei', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4, class: 'conj', mechanical: true, documented: true },
+  { eva: 'v-', surfaceForms: ['v'], heb: null, de: null, fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, needsContent: true },
+  { eva: 'l-', surfaceForms: ['l'], heb: 'לְ', de: 'zu/für', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4, class: 'prep', mechanical: true, documented: true },
+  // heb carries both allomorphs (rich grammar detail); hebShort is the single-form
+  // reading used in the simpler Zeichenmapping prefix legend (mapping.data.js).
+  { eva: 'd-', surfaceForms: ['d'], heb: 'דְּ/דִּי', hebShort: 'דְּ', de: 'von/aus', fn: 'Aramäisches Relativpräfix „von/dessen/welches“ (R45) — äußerste morphol. Schale; kein D1-Flag wenn d- vor Konsonant', ex_eva: 'dsholdy', ex_heb: 'דְּשׁוֹל+דִּי', confidenceStars: 5, class: 'rel', mechanical: true, documented: true },
+  { eva: 'p-', surfaceForms: ['p'], heb: 'פְּ', de: 'Pe-Präfix', fn: 'Pe-Präfix (Nominalkonstrukt)', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 3, class: 'prep', mechanical: true, documented: true },
+  // op-/of- is a semantic display gloss for a two-step decomposition (o- then p-), NOT a
+  // fused mechanical prefix — o-/p- already strip and validate correctly on their own via
+  // checkR41. Keep mechanical:false; do not add this to CONJ_CLASS. (of- only partially
+  // decomposes since there is no independent mechanical f- entry — pre-existing, left as-is.)
+  { eva: 'op-/of-', surfaceForms: ['op', 'of'], heb: 'עַ+פֶּ', de: null, fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'conj', mechanical: false, documented: true },
+  { eva: 'y-', surfaceForms: ['y'], heb: 'יְ', de: 'Imperfekt 3.Sg.m.', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
+  { eva: 't-', surfaceForms: ['t'], heb: 'תָּ', de: 'Imperfekt 3.Sg.f./2.Sg.', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
 ];
 
-/** Flat prefix strings for mechanical stripping (longest-first for greedy matching). Includes compound forms not in GRAMMAR_PREFIXES. */
-export const PREFIX_STRIPPING = ['qok', 'qod', 'qo', 'o', 'l', 'd', 'p', 'y', 't', 'v'];
+/** Flat prefix strings for mechanical stripping (longest-first for greedy matching). */
+export const PREFIX_STRIPPING = GRAMMAR_PREFIXES
+  .filter(p => p.mechanical)
+  .flatMap(p => p.surfaceForms)
+  .sort((a, b) => b.length - a.length);
 
 /** Prefix classification sets for grammar rule checking (R41 protocol). */
-export const REL_CLASS  = new Set(['d']);
-export const CONJ_CLASS = new Set(['qo', 'qok', 'qod', 'o', 'v']);
-export const PREP_CLASS = new Set(['l', 'p']);
+export const REL_CLASS  = new Set(GRAMMAR_PREFIXES.filter(p => p.mechanical && p.class === 'rel').flatMap(p => p.surfaceForms));
+export const CONJ_CLASS = new Set(GRAMMAR_PREFIXES.filter(p => p.mechanical && p.class === 'conj').flatMap(p => p.surfaceForms));
+export const PREP_CLASS = new Set(GRAMMAR_PREFIXES.filter(p => p.mechanical && p.class === 'prep').flatMap(p => p.surfaceForms));
+
+/**
+ * Rich display rows only (excludes compound stripping shortcuts and content-less entries)
+ * — same 8 rows as before. `documented: true` entries always have real (non-null)
+ * heb/de/fn/confidenceStars, so this is cast to a stricter shape for display consumers.
+ * @type {(PrefixEntry & { heb: string, de: string, fn: string, confidenceStars: number })[]}
+ */
+export const GRAMMAR_PREFIXES_DISPLAY = /** @type {any} */ (GRAMMAR_PREFIXES.filter(p => p.documented));
 
 export const VERB_PARADIGM = [
   { eva: 'ykchaiin', heb: 'יְ+כְּ+חַיִּין', de: 'er wird wie Leben werden',              folio: 'f9r',     confidenceStars: 4, negative: false, candidate: false },

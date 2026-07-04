@@ -1,7 +1,7 @@
 export const CUT_CONTENT = {
   title: (/** @type {string} */ version) => `CUT-Test — Exklusivitätsmessung (v${version})`,
-  intro: 'Candidate Uniqueness Test (CUT), Phase 1 (Lexikon-CUT): Für ein EVA-Token werden alle plausiblen Lesarten durch Präfix-/Suffix-Stripping gegen das Lexikon erzeugt und bewertet. Misst, ob das Regelwerk pro Token eine dominante Lesart erzwingt (großer <strong>TopGap</strong>) oder mehrere gleichwertige Ableitungen zulässt (kleiner TopGap, hohe Kandidatenzahl).',
-  phaseNoteHtml: '<strong>Phase 1 von 2 (OP5):</strong> Diese Messung deckt nur lexikonbasierte Kandidaten ab. Phase 2 (generativer CUT für beliebige, nicht lexikalisierte Tokens) benötigt eine maschinenlesbare EVA→Hebräisch-Graphemtabelle aus R1–R30, die noch nicht existiert — OP5 bleibt bis dahin offen, auch wenn Phase 1 den Zielkorridor erreicht.',
+  intro: 'Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. <strong>Phase 1 (Lexikon-CUT)</strong> bewertet Kandidaten durch Präfix-/Suffix-Stripping gegen das Lexikon (großer <strong>TopGap</strong> = eindeutig). <strong>Phase 2 (Generativer CUT)</strong> erzeugt Lesarten für beliebige, auch nicht lexikalisierte Tokens — aber nur auf Basis der tatsächlich maschinenlesbar codierten Regeln.',
+  phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) — ${coverage} der Grammatikregeln. Alle übrigen Regeln (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken die generierten Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab — dafür ist vollständige R1–R30-Abdeckung nötig.`,
   thresholds: {
     fail:   'Kritisch ≤ 15',
     warn:   'Warnzone 15–20',
@@ -49,5 +49,28 @@ export const CUT_CONTENT = {
   detail: {
     heading: 'Rangliste der Kandidaten',
     noLexicon: '— (kein Lexikoneintrag)',
+  },
+  phase2: {
+    title: 'Phase 2 — Generativer CUT',
+    coverageLabel: (/** @type {string[]} */ formalized, /** @type {number} */ total) =>
+      `Regelabdeckung: ${formalized.join(', ')} (${formalized.length}/${total})`,
+    statLabels: {
+      r41RejectRate: 'R41-Ablehnungsquote',
+      meanBranchCount: '∅ Branch-Count',
+      tokensWithBranching: 'Tokens mit Verzweigung',
+      truncatedCount: 'Gekappt (Suchraum > Limit)',
+    },
+    resultsColumns: {
+      num:        '#',
+      token:      'Token',
+      prefixes:   'Präfixe',
+      root:       'Wurzel',
+      r40:        'R40',
+      d1d2:       'D1/D2',
+      readings:   'Lesarten',
+      branchCount:'Branch-Count',
+    },
+    rejectedLabel: '✗ R41 abgelehnt',
+    detailHeading: 'Alle generierten Lesarten',
   },
 };

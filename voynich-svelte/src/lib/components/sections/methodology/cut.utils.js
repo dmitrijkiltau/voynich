@@ -173,15 +173,14 @@ export function seededSample(pool, n, rng = Math.random) {
  */
 
 /**
+ * Scores an already-sampled token array (extracted from runCutProtocol so callers that
+ * need Phase 1 and Phase 2 to run over the identical sample — e.g. CutSection.svelte —
+ * can sample once and share it, instead of drawing two independent RNG sequences).
+ * @param {string[]} sampled
  * @param {{eva: string}[]} lexicon
- * @param {Record<string, {agreedCount: number, totalCount: number}[]>} tokenIndex
- * @param {number} [sampleSize]
- * @param {() => number} [rng]
  * @returns {CutProtocolResult}
  */
-export function runCutProtocol(lexicon, tokenIndex, sampleSize = 300, rng = Math.random) {
-	const pool = buildSamplePool(tokenIndex);
-	const sampled = seededSample(pool, sampleSize, rng);
+export function scoreSampledTokens(sampled, lexicon) {
 	const lexiconIndex = buildLexiconIndex(lexicon);
 
 	/** @type {TokenResult[]} */
@@ -224,6 +223,19 @@ export function runCutProtocol(lexicon, tokenIndex, sampleSize = 300, rng = Math
 		ambiguityIndex: +ambiguityIndex.toFixed(1),
 		hotspotRules,
 	};
+}
+
+/**
+ * @param {{eva: string}[]} lexicon
+ * @param {Record<string, {agreedCount: number, totalCount: number}[]>} tokenIndex
+ * @param {number} [sampleSize]
+ * @param {() => number} [rng]
+ * @returns {CutProtocolResult}
+ */
+export function runCutProtocol(lexicon, tokenIndex, sampleSize = 300, rng = Math.random) {
+	const pool = buildSamplePool(tokenIndex);
+	const sampled = seededSample(pool, sampleSize, rng);
+	return scoreSampledTokens(sampled, lexicon);
 }
 
 /**

@@ -1,5 +1,5 @@
 import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED, LEXICON } from '$lib/index.js';
-import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/components/sections/grammar/grammar.data.js';
+import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/components/sections/grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS } from '$lib/components/sections/methodology/backtest.data.js';
 import { deriveBacktestStats, runChecks, deriveCheckCorpus } from '$lib/components/sections/methodology/backtest.runner.js';
 import { CLASSES } from '$lib/components/sections/methodology/word-classes.data.js';

@@ -10,6 +10,7 @@ import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodolo
 import { deriveBacktestStats } from './components/sections/methodology/backtest.runner.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
+import { computeRuleCoverage } from './components/sections/methodology/cut-generative.utils.js';
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
@@ -109,9 +110,9 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'CUT-Test (Candidate Uniqueness Test, Phase 1) als neue interaktive Methodik-Sektion ergänzt (OP5)',
-    'CUT-Protokoll berechnet TopGap-Median, Top-1-Quote, Ambiguitätsindex und Hotspot-Regeln direkt im Browser aus Lexikon und Korpus',
-    'OP5-Hypothese verweist auf den gemessenen TopGap-Median (Seed 42, N=300)',
+    'CUT-Test Phase 2 (Generativer CUT) ergänzt: erzeugt Lesarten für beliebige EVA-Tokens über die formalisierten Regeln R2 (o-Position), R40, R41',
+    'Regelabdeckung von Phase 2 wird als Kennzahl berechnet und in OP5 sowie im Markdown-Export ausgewiesen',
+    'Präfixtabellen konsolidiert: GRAMMAR_PREFIXES ist jetzt einzige Quelle für PREFIX_STRIPPING, REL_CLASS/CONJ_CLASS/PREP_CLASS und die Zeichenmapping-Präfixliste',
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
@@ -122,6 +123,10 @@ export const STATS = {
   backtestTotal: String(TESTED.length),
   gibberishRate: '8,6 % (Seed 42)',
   cutTopGapMedian: '7 (Seed 42, N=300)',
+  cutRuleCoverage: (() => {
+    const c = computeRuleCoverage(RULES);
+    return `${c.rulesFormalized.length}/${c.rulesTotal}`;
+  })(),
   foliosA: buildFolioRangeStr(_aFolios),
   foliosB: buildFolioRangeStr(_bFolios),
   foliosAB: buildFolioRangeStr(_abFolios),

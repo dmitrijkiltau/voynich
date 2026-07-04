@@ -45,7 +45,7 @@
 							<p class="problem-body">{p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
 							<div class="problem-hyp">
 								<span class="hyp-label">{C.workingHypothesisLabel}</span>
-								{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian)}
+								{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage)}
 							</div>
 							{#if p.id === 'OP4'}
 								<div class="op4-cta">

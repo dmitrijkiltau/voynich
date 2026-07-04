@@ -3,24 +3,34 @@
 	import { LEXICON, STATS, toStars } from '$lib';
 	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
 	import { createRng } from '../home/gibberish.utils.js';
-	import { runCutProtocol, op5Verdict } from './cut.utils.js';
+	import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './cut.utils.js';
+	import { runGenerativeCutProtocol, computeRuleCoverage } from './cut-generative.utils.js';
+	import { RULES } from '../grammar/grammar-rules.data.js';
 	import { CUT_CONTENT as C } from './cut.content.js';
 
 	let sampleSize   = $state(300);
 	let seed         = $state(Date.now());
 	let seedLocked   = $state(false);
 
-	let protocolResult = $state(/** @type {ReturnType<typeof runCutProtocol> | null} */ (null));
+	let protocolResult = $state(/** @type {ReturnType<typeof scoreSampledTokens> | null} */ (null));
+	let generativeResult = $state(/** @type {ReturnType<typeof runGenerativeCutProtocol> | null} */ (null));
 	let protocolDone    = $state(false);
 	let protocolDate    = $state('');
 	let baseline = $state(/** @type {null|{ topGapMedian: number, top1Quote: number, ambiguityIndex: number, sampleSize: number, date: string }} */ (null));
 	let expandedRow = $state(-1);
+	let expandedGenRow = $state(-1);
+
+	const coverage = computeRuleCoverage(RULES);
 
 	function runProtocol() {
 		const effectiveSeed = seedLocked ? seed : Date.now();
 		if (!seedLocked) seed = effectiveSeed;
 		const rng = createRng(effectiveSeed);
-		protocolResult = runCutProtocol(LEXICON, TOKEN_INDEX, sampleSize, rng);
+		const pool = buildSamplePool(TOKEN_INDEX);
+		const sampled = seededSample(pool, sampleSize, rng);
+
+		protocolResult = scoreSampledTokens(sampled, LEXICON);
+		generativeResult = runGenerativeCutProtocol(sampled, RULES);
 		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 		protocolDone = true;
 
@@ -54,13 +64,18 @@
 	function toggleRow(/** @type {number} */ i) {
 		expandedRow = expandedRow === i ? -1 : i;
 	}
+
+	function toggleGenRow(/** @type {number} */ i) {
+		expandedGenRow = expandedGenRow === i ? -1 : i;
+	}
 </script>
 
 <section class="section" id="cut">
 	<h2>{C.title(STATS.version)}</h2>
 	<p>{@html C.intro}</p>
+	<div class="coverage-badge">{C.phase2.coverageLabel(coverage.rulesFormalized, coverage.rulesTotal)}</div>
 	<div class="cut-phase-note">
-		<p>{@html C.phaseNoteHtml}</p>
+		<p>{@html C.phaseNoteHtml(`${coverage.rulesFormalized.length}/${coverage.rulesTotal}`)}</p>
 	</div>
 	<div class="threshold-bar">
 		<span class="thr thr-fail">{C.thresholds.fail}</span>
@@ -234,9 +249,105 @@
 			</div>
 		</div>
 	{/if}
+
+	<!-- ── Phase 2: Generativer CUT ──────────────────────────────────────────── -->
+	{#if protocolDone && generativeResult}
+		<div class="protocol-section">
+			<div class="protocol-head">
+				<span class="lbl-xs protocol-title">{C.phase2.title}</span>
+			</div>
+
+			<div class="protocol-body">
+				<div class="stat-cells stat-cells--phase2">
+					<div class="stat-cell">
+						<span class="sc-n">{generativeResult.r41RejectRate} %</span>
+						<span class="lbl-2xs sc-l">{C.phase2.statLabels.r41RejectRate}</span>
+					</div>
+					<div class="stat-cell">
+						<span class="sc-n">{generativeResult.meanBranchCount}</span>
+						<span class="lbl-2xs sc-l">{C.phase2.statLabels.meanBranchCount}</span>
+					</div>
+					<div class="stat-cell">
+						<span class="sc-n">{generativeResult.tokensWithBranching}</span>
+						<span class="lbl-2xs sc-l">{C.phase2.statLabels.tokensWithBranching}</span>
+					</div>
+					<div class="stat-cell">
+						<span class="sc-n">{generativeResult.truncatedCount}</span>
+						<span class="lbl-2xs sc-l">{C.phase2.statLabels.truncatedCount}</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="results-wrap">
+				<table class="dt gib-table">
+					<thead>
+						<tr>
+							<th>{C.phase2.resultsColumns.num}</th>
+							<th>{C.phase2.resultsColumns.token}</th>
+							<th>{C.phase2.resultsColumns.prefixes}</th>
+							<th>{C.phase2.resultsColumns.root}</th>
+							<th>{C.phase2.resultsColumns.r40}</th>
+							<th>{C.phase2.resultsColumns.d1d2}</th>
+							<th>{C.phase2.resultsColumns.readings}</th>
+							<th>{C.phase2.resultsColumns.branchCount}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each generativeResult.perToken as r, i (i)}
+							<tr
+								class="row-clickable"
+								class:row-rejected={!r.candidate}
+								onclick={() => r.candidate && toggleGenRow(i)}
+								role="button" tabindex="0"
+							>
+								<td class="td-n">{i + 1}</td>
+								<td class="td-eva">{r.token}</td>
+								{#if r.candidate}
+									<td class="td-eva">{r.candidate.prefixes.join('+') || '—'}</td>
+									<td class="td-eva">{r.candidate.root}</td>
+									<td class="td-rule">{r.candidate.r40}</td>
+									<td class="td-rule">{r.candidate.d1 ? 'D1 ' : ''}{r.candidate.d2 ? 'D2' : ''}{!r.candidate.d1 && !r.candidate.d2 ? '—' : ''}</td>
+									<td class="td-eva">{r.candidate.readings[0]}{r.candidate.readings.length > 1 ? ` (+${r.candidate.readings.length - 1})` : ''}</td>
+									<td class="td-n">{r.candidate.branchCount}</td>
+								{:else}
+									<td colspan="6" class="td-rejected">{C.phase2.rejectedLabel}</td>
+								{/if}
+							</tr>
+							{#if expandedGenRow === i && r.candidate}
+								<tr class="detail-row">
+									<td colspan="8">
+										<div class="word-detail">
+											<strong>{C.phase2.detailHeading}</strong>
+											{#each r.candidate.readings as reading, ri (ri)}
+												<div class="candidate-row">
+													<span class="cand-rank">#{ri + 1}</span>
+													<span class="td-eva">{reading}</span>
+												</div>
+											{/each}
+										</div>
+									</td>
+								</tr>
+							{/if}
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	{/if}
 </section>
 
 <style>
+	.coverage-badge {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
+		background: color-mix(in srgb, var(--gold) 8%, transparent);
+		border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
+		padding: .18rem .55rem;
+		margin-bottom: .6rem;
+	}
+
 	.cut-phase-note {
 		margin-bottom: .8rem;
 
@@ -419,6 +530,10 @@
 		gap: .4rem;
 	}
 
+	.stat-cells--phase2 {
+		flex: 1 1 100%;
+	}
+
 	.stat-cell {
 		display: grid;
 		place-content: center;
@@ -567,6 +682,19 @@
 		&:hover td {
 			filter: brightness(.97);
 		}
+	}
+
+	.row-rejected {
+		cursor: default;
+		background: color-mix(in srgb, var(--red) 4%, transparent);
+
+		&:hover td { filter: none; }
+	}
+
+	.td-rejected {
+		color: var(--red);
+		font-size: var(--text-xs);
+		font-style: italic;
 	}
 
 	/* ── Detail row (expandable candidate list) ─────────── */

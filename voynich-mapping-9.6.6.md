@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.6.3 · Juli 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.6.6 · Juli 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -19,7 +19,8 @@ Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93
 - X. Wortklassen
 - XI. Sprache A
 - XII. Randsterne
-- XIII. Offene Probleme
+- XIII. CUT-Test
+- XIV. Offene Probleme
 
 ---
 
@@ -29,26 +30,22 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.6.3:**
+**Korrekturen in v9.6.6:**
 
-- Status-Feld (validiert/kandidat) für alle Grammatikregeln maschinenlesbar
-- Retirement-Liste für sechs zurückgezogene Regeln (R5, R26, R27, R32, R54, R57)
-- Typ-I-Rückwärtstest-Einträge als Prä-Analyse-Snapshot gekennzeichnet (Markdown + UI)
-- LEXIKON_COUNT-Platzhalter in OP5 — keine manuelle Fortschreibung mehr
-- Falsch-Positiv-Spalte in failI/failII aufgespalten (Typ-I-/Typ-II-Klartext)
-- R1-qo-Nulltest-Zeile in Rückwärtstest-Tabelle präzisiert (260 = f1r-Token)
-- Scheol-Verteilungstabelle aus OP13 gelöst — eigener Abschnitt XIV
+- CUT-Test Phase 2 (Generativer CUT) ergänzt: erzeugt Lesarten für beliebige EVA-Tokens über die formalisierten Regeln R2 (o-Position), R40, R41
+- Regelabdeckung von Phase 2 wird als Kennzahl berechnet und in OP5 sowie im Markdown-Export ausgewiesen
+- Präfixtabellen konsolidiert: GRAMMAR_PREFIXES ist jetzt einzige Quelle für PREFIX_STRIPPING, REL_CLASS/CONJ_CLASS/PREP_CLASS und die Zeichenmapping-Präfixliste
 
-### Kernbefunde — Version 9.6.3
+### Kernbefunde — Version 9.6.6
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 360 (★★★ oder höher) |
+| Bestätigte Wörter | 364 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 32 / 33 (97%) · 0 Falsch-Positive |
-| Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
+| Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r/v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 59 (48 validiert + 11 Kandidaten) |
 
 
@@ -307,7 +304,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (360 Einträge)
+## IV. Bestätigtes Lexikon (364 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -323,7 +320,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f3r P.20 (H/C/F 3/3), f8r P3.17 (H/C 2/2), f9r, f10r, f10v, f15v, f16r, f17v, f20v, f26r, f26v, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f42v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f49v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f93r, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB
 
 ### Lexikoneintrag: al
 
@@ -873,6 +870,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: koldy
+
+- **Wort (EVA-Transkription):** koldy
+- **Hebräische Entsprechung:** כֹּל+דִּי
+- **Typ:** Stammwort
+- **Bedeutung:** alles davon / von allem
+- **Linguistischer Kontext:** Vollform: kol
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35r P.12 (H/C/F 3/3, Erstbeleg), f54r P.10 (H/C 2/3), f67v1 Y.17 (H/U/V 3/3), f75r, f84v, f93v
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: kshody
 
 - **Wort (EVA-Transkription):** kshody
@@ -1069,6 +1080,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
+### Lexikoneintrag: qokchaiin
+
+- **Wort (EVA-Transkription):** qokchaiin
+- **Hebräische Entsprechung:** וְכְּחַיִּין
+- **Typ:** Stammwort
+- **Bedeutung:** und wie das Leben
+- **Linguistischer Kontext:** Vollform: chaiin
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35r P.13 (H/C/F 3/3, Erstbeleg), f35v P.9 (H/C/F 3/3)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** A (A-dominant)
+
 ### Lexikoneintrag: ram
 
 - **Wort (EVA-Transkription):** ram
@@ -1152,6 +1177,20 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+
+### Lexikoneintrag: scheey
+
+- **Wort (EVA-Transkription):** scheey
+- **Hebräische Entsprechung:** שֶׁ+חֵיי
+- **Typ:** Stammwort
+- **Bedeutung:** des Lebens / welches Leben
+- **Linguistischer Kontext:** Vollform: cheey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35r P.5 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** —
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
 
 ### Lexikoneintrag: shalom
 
@@ -1472,6 +1511,48 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f6r P.5 (H/C/F 3/3, Erstbeleg), f46r P.9 (H/C/F/G 4/4), f72v1 S1.16 (H/V 2/2), f73v, f86v5
 - **Zugehörige Regeln:** R42, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: chckhor
+
+- **Wort (EVA-Transkription):** chckhor
+- **Hebräische Entsprechung:** חֶכְּחֹר
+- **Typ:** Stammwort
+- **Bedeutung:** wie das Loch-/Pupillenzeichen
+- **Linguistischer Kontext:** Parallelbildung zu chckhy (ch- + k- + chy) mit chor (Pupille/Höhle) statt chy als Basisstamm / Parallelform: chckhy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35v P.5 (H/C/F 3/3, Erstbeleg), f84v P.29 (H/C/F/V 4/4)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: chcthaiin
+
+- **Wort (EVA-Transkription):** chcthaiin
+- **Hebräische Entsprechung:** חְכְּתַּעַיִן
+- **Typ:** Stammwort
+- **Bedeutung:** wie die vollständige Augen-Heilung
+- **Linguistischer Kontext:** medizinisch / ch-Präfix (wie) + Stammwort cthaiin (כְּתַּעַיִן, vollständige Augen-Heilung) / Vollform: cthaiin
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35v P.6 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** —
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
+
+### Lexikoneintrag: chokeeo
+
+- **Wort (EVA-Transkription):** chokeeo
+- **Hebräische Entsprechung:** חֹקְאֵאוֹ
+- **Typ:** Stammwort
+- **Bedeutung:** Vorschrift von jenem (unsicher)
+- **Linguistischer Kontext:** Parallelbildung zu chokeor (chok + e- + or) ohne finales r; Konfidenz niedrig analog chokeor (2) / Parallelform: chokeor
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35v P.18 (H/C 2/3, Erstbeleg), f49v P.16 (H/C/F/G/U 5/5)
+- **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
@@ -3128,6 +3209,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Korpus:** B
 
 ### Lexikoneintrag: lshy
 
@@ -3951,6 +4033,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f34v (P.7, P.8, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
+- **Korpus:** B
 
 ### Lexikoneintrag: oldam
 
@@ -4429,7 +4512,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f3v P.13 (H/C/F 3/4, Erstbeleg), f7r P.8 (H/F 2/3), f7v P.3 (H/C/F/U 4/4), f9r, f10r, f10v, f13r, f13v, f14r, f16v, f17r, f18r, f18v, f19v, f21v, f22r, f22v, f24r, f29r, f31r, f32r, f33r, f34v, f37r, f39v, f44r, f44v, f45r, f45v, f49r, f49v, f51r, f53r, f55v, f68r3, f77v, f78r, f79r, f83r, f84r, f86v5, f86v6, f89r1, f90v2, f103r, f104v, f106r, f106v, f107r, f112r, f113r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
+- **Korpus:** AB
 
 ### Lexikoneintrag: qokedam
 
@@ -4609,6 +4692,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f34v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Korpus:** B
 
 ### Lexikoneintrag: qopchaiin
 
@@ -7958,7 +8042,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil; **Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil; Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
-- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente. · f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1). · {f6r, f6v, f7v, f9r}:  · f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1). · f8r: Typ 1 (bilateral-Stengel): {plant}-Marker auf jeder Textzeile, wo der Caulis das Schriftfeld unterbricht; alle Zeilen P1.1–P3.20 betroffen (3/3 H/C/F). · f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens. · f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen). · f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig. · f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung. · f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe). · f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3. · f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens. · f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F). · f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS). · f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4). · f22r: Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein. · f22v: Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration — Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels. · f23r: P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen. · f27r: Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen. · f27v: P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens. · f31r: Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster. · f32r: P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v. · f32v: P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4). · f33v: Typ 1 (Horizontal-Mehrsegment): Paragraphen P.1–P.10 enthalten je zwei bis vier {plant}-Marker auf annähernd gleicher Zeilenhöhe; jeder Marker kennzeichnet einen lateralen Pflanzenast oder Blütenknoten. Die Textblöcke werden dadurch in Diagnose-, Brücken- und Prognosesegmente unterteilt. · f34r: Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts). · f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
+- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente. · f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1). · {f6r, f6v, f7v, f9r}:  · f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1). · f8r: Typ 1 (bilateral-Stengel): {plant}-Marker auf jeder Textzeile, wo der Caulis das Schriftfeld unterbricht; alle Zeilen P1.1–P3.20 betroffen (3/3 H/C/F). · f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens. · f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen). · f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig. · f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung. · f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe). · f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3. · f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens. · f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F). · f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS). · f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4). · f22r: Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein. · f22v: Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration — Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels. · f23r: P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen. · f27r: Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen. · f27v: P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens. · f31r: Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster. · f32r: P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v. · f32v: P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4). · f33v: Typ 1 (Horizontal-Mehrsegment): Paragraphen P.1–P.10 enthalten je zwei bis vier {plant}-Marker auf annähernd gleicher Zeilenhöhe; jeder Marker kennzeichnet einen lateralen Pflanzenast oder Blütenknoten. Die Textblöcke werden dadurch in Diagnose-, Brücken- und Prognosesegmente unterteilt. · f34r: Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts). · f35r: Typ 1 (Horizontal-Zweisegment, Variante mit Nachsegment): P.11–P.14 zeigen durchgehend die Struktur [Diagnose-Segment]-{plant}[Nachsegment] (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-) auf vergleichbarer Zeilenhöhe der Fortsetzungszone; P.1–P.10 realisieren dagegen den einfacheren Typ mit rein terminalem {plant} (X-{plant} bzw. X={plant} in P.8) — beide Subtypen koexistieren auf demselben Folio, vergleichbar mit f13v/f32r. · f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8148,7 +8232,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Kandidat
 - **Name / Fokus:** {plant}-Marker am Paragraphenanfang — neue Strukturvariante in Quire C
 - **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am Paragraphenanfang; Quire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
-- **Empirische Evidenz:** {f1v, f2r, f2v, f3r, f3v, f4r, f4v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f19r, f19v, f20v, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire A) · f18v: {plant}-Marker am Paragraphenanfang (Quire A) · {f26r, f26v, f31r, f33r, f41r, f41v, f42r, f42v, f44r, f44v, f45v, f46v, f47r, f47v, f48v, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53r, f53v, f54r, f54v, f55v, f56r, f56v, f57r, f65v, f66v, f67v2, f87r, f87v, f88r, f88v, f89r1, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95v2, f96r, f96v, f99r, f99v, f100r, f101v2, f102r1, f102v1}: Kein {plant}-Marker am Paragraphenanfang (konform Quire B) · f33v: Kein {plant}-Marker in Paragraphenanfangsposition (P.1–P.11); alle Marker in medialer oder terminaler Paragraphenposition — konform mit dem pre-Quire-C-Muster. P.6 realisiert die dokumentierte Schlussformel-Variante (= unmittelbar vor {plant}); strukturell parallel zu f2r P.7, f11v P.6, f13v P.10 u. a. · f34r: {plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E. · {f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire ?) · f36v: {plant}-Marker am Paragraphenanfang (Quire ?) · {f43v, f48r, f89r2, f89v2, f90r1, f102v2}: {plant}-Marker am Paragraphenanfang (Quire B) · f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
+- **Empirische Evidenz:** {f1v, f2r, f2v, f3r, f3v, f4r, f4v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f19r, f19v, f20v, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire A) · f18v: {plant}-Marker am Paragraphenanfang (Quire A) · {f26r, f26v, f31r, f33r, f41r, f41v, f42r, f42v, f44r, f44v, f45v, f46v, f47r, f47v, f48v, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53r, f53v, f54r, f54v, f55v, f56r, f56v, f57r, f65v, f66v, f67v2, f87r, f87v, f88r, f88v, f89r1, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95v2, f96r, f96v, f99r, f99v, f100r, f101v2, f102r1, f102v1}: Kein {plant}-Marker am Paragraphenanfang (konform Quire B) · f33v: Kein {plant}-Marker in Paragraphenanfangsposition (P.1–P.11); alle Marker in medialer oder terminaler Paragraphenposition — konform mit dem pre-Quire-C-Muster. P.6 realisiert die dokumentierte Schlussformel-Variante (= unmittelbar vor {plant}); strukturell parallel zu f2r P.7, f11v P.6, f13v P.10 u. a. · f34r: {plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E. · {f36r, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire ?) · f36v: {plant}-Marker am Paragraphenanfang (Quire ?) · {f43v, f48r, f89r2, f89v2, f90r1, f102v2}: {plant}-Marker am Paragraphenanfang (Quire B) · f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8771,12 +8855,12 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** A
 
-### Rückwärtstest Typ II: Bryonia f34v: Tier-Wurzel + oldar.qoldar = intensivierte Wurzelformeln (dreistufiges Präfix)
+### Rückwärtstest Typ II: Seseli libanotis f34v P.4: oldar.qoldar = intensivierte Wurzelformeln (dreistufiges Präfix)
 
-- **Vorhersage (EVA):** Bryonia f34v: Tier-Wurzel + oldar.qoldar = intensivierte Wurzelformeln (dreistufiges Präfix)
+- **Vorhersage (EVA):** Seseli libanotis f34v P.4: oldar.qoldar = intensivierte Wurzelformeln (dreistufiges Präfix)
 - **Hebräisch:** עַל+דְּ+אַר / וְ+עַל+דְּ+אַר
 - **Befund:** ✓ 1× Paragr. P.4 in f34v; ✓ 1× Paragr. P.4 in f34v
-- **Kontext:** Bryonia-Wurzeln wurden zu Tierfiguren geschnitzt und als Mandragora-Ersatz verkauft; zoomorphe Wurzel-Ikonographie korrespondiert mit maximaler Wurzel-Textintensivierung (qoldar = dreistufig)
+- **Kontext:** f34v (Seseli libanotis, Umbellifere): fibrös-knollige Wurzel ohne zoomorphe Ausformung; oldar/qoldar in P.4 belegt maximale Wurzel-Textintensivierung (qoldar = dreistufig) unabhängig von Zoomorphie; Bryonia-Deutung widerlegt (f34r-Audit)
 - **Klasse:** Typ II — Interne Kohärenz
 
 ### Rückwärtstest Typ II: chotchy
@@ -8833,9 +8917,9 @@ Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik 
 | 5 | 50 | 6 % | 3 | 0 | 41 | 6 | 0 | 0 |
 | 6 | 50 | 8 % | 4 | 0 | 44 | 2 | 0 | 1 |
 | 7 | 50 | 16 % | 8 | 0 | 38 | 4 | 0 | 1 |
-| 8 | 50 | 8 % | 4 | 0 | 42 | 4 | 1 | 0 |
+| 8 | 50 | 10 % | 5 | 0 | 41 | 4 | 1 | 0 |
 | 9 | 50 | 4 % | 2 | 0 | 45 | 3 | 1 | 0 |
-| 10 | 50 | 6 % | 3 | 0 | 42 | 5 | 0 | 0 |
+| 10 | 50 | 4 % | 2 | 0 | 42 | 6 | 0 | 0 |
 
 
 ### Deskriptive Statistik
@@ -8843,7 +8927,7 @@ Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik 
 | Kennzahl | Wert |
 | --- | --- |
 | Mittelwert | 8.6 % |
-| Standardabweichung | ±5.1 % |
+| Standardabweichung | ±5.3 % |
 | Minimum | 0 % |
 | Maximum | 18 % |
 | Läufe über Abbruchschwelle (> 15 %) | 2 / 10 |
@@ -8860,9 +8944,9 @@ Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik 
 | H synthetisch roh (ohne GPA-1) | 3.94 bit |
 | H Manuskript (Referenz, Landini 2001) | 3.60 bit |
 | H Wort (Entropie) | 5.64 bit |
-| ΔH gesamt (gefiltert − Manuskript) | +0.339 bit |
-| ΔH GPA-1-Bias (roh − Manuskript) | +0.342 bit |
-| ΔH Grammatik (gesamt − Bias) | -0.003 bit |
+| ΔH gesamt (gefiltert − Manuskript) | +0.338 bit |
+| ΔH GPA-1-Bias (roh − Manuskript) | +0.343 bit |
+| ΔH Grammatik (gesamt − Bias) | -0.005 bit |
 | Entropie im Toleranzband (±0.2 bit) | Ja |
 
 
@@ -8870,8 +8954,8 @@ Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik 
 
 | Kennzahl | Generiert | Corpus | Δ |
 | --- | --- | --- | --- |
-| ∅ Wortlänge | 6.50 | 5.47 | +1.03 |
-| H Graphem | 4.000 bit | 4.027 bit | -0.027 bit |
+| ∅ Wortlänge | 6.51 | 5.49 | +1.02 |
+| H Graphem | 3.999 bit | 4.029 bit | -0.030 bit |
 
 
 _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und dem echten Corpus. Kein Testkriterium — nur Generator-Diagnose._
@@ -8879,7 +8963,7 @@ _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen
 ### Befund
 
 ✓ **Protokoll BESTANDEN:** Mittlere FP-Rate 8.6 % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.
-✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = -0.003 bit — Toleranzband ±0.2 bit eingehalten. Die Grammatikregeln erklären die statistische Kompression.
+✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = -0.005 bit — Toleranzband ±0.2 bit eingehalten. Die Grammatikregeln erklären die statistische Kompression.
 
 ## IX. Verankerte Referenz-Sequenzen
 
@@ -9059,7 +9143,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Beispielwörter:** kaiim,dom,daiin,chckhan,ocho·daiin
 - **Syntaktische Funktion:** Abschlussformeln: rechtlich / diagnostisch / Titel
 
-## XI. Sprache A — Quires A–D (f1r–f11v, f13r–f25v, f27r–f30v, f32r/v)
+## XI. Sprache A — Quires A–D (f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r/v)
 
 ### Sprachvergleich — Kernvokabular
 
@@ -9558,6 +9642,27 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Signale und Befunde:** olar (Erstbeleg f34r), olam (Erstbeleg f34r), todaly (Hapax, nur f34r P.9), ysair (Quasi-Hapax, f34r P.8 + 1 Minderheitslesart f106v), dardy= (Kolophon P.9), chcthy= (Kolophon P.16)
 - **Konfidenz-Bewertung:** 1
 
+### Sprache-A-Folio: f34v
+
+- **Folio:** f34v
+- **Pflanze / Inhalt:** Umbellifere (Heilwurz-/Bergfenchel-Typus)
+- **Signale und Befunde:** Ganzseitige Einzelpflanze umbelliferen Typs ohne {plant}-Marker (P.1–P.11); fibrös-knollige Faserwurzel, textfrei; schmale, fein gefiederte Blätter, textfrei; zwei globuläre, bläulich getönte apikale Blütenstände. Wurzel fibrös-knollig, nicht zoomorph/humanoid — kein Beleg für die Quire-E-Bryonia-Arbeitshypothese. Zwei =-Kolophon-Abschlüsse: P.5 medial (cholky=) und P.11 terminal (shedy=). C-Layer-Totalausfall in P.6 und P.7 (Platzhalterzeilen %%%); Analyse dort auf H/F/U gestützt. Divergenzzone P.5 Pos.5–10 durch überlagernde Merger (dy/dykey/kair/chedy/qokar/chekaly/cholky). Ausgeprägte qo-Formhäufung (qopchdy, qokchy, qokchdy, qokedar, qoldar, qokees, qokedy, qokeey, qokar). chechey über zwei Folios in Vollkonsens belegt (f34v P.5, f111v P.30) — R43-Basis, jedoch ohne gesicherte Glosse, kein Lexikoneintrag. loees (P.2), yshos (P.11) und kedaiiin (P.3) folio-exklusiv in Vollkonsens — einzelfoliig, nicht lexikonfähig.
+- **Konfidenz-Bewertung:** 1
+
+### Sprache-A-Folio: f35r
+
+- **Folio:** f35r
+- **Pflanze / Inhalt:** Knollenwurzelpflanze mit traubigen Blütenständen (unsichere Bestimmung)
+- **Signale und Befunde:** {plant}-Marker in P.1–P.10 durchgehend terminal (P.8 zusätzlich mit Kolophon-`=`); P.11–P.14 mit medialem {plant} gefolgt von kurzem Nachsegment (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-); P.15 schließt mit ytain= (Kolophon-Finale); Corpus-Erstbelege auf diesem Folio: cthoo, shetchy, scheey, shcheaiin, qokchaiin, lodaly, chetchaiin; shetchy (Erstbeleg f35r, 2. Beleg f86v4) morphologisch unklar (kein etabliertes et-/shet-Morphem) — kein Lexikoneintrag trotz Mehrfolio-Attestierung; chetchaiin, lodaly, shcheaiin, cthoo bleiben Einzelfolio-Hapaxe.
+- **Konfidenz-Bewertung:** 1
+
+### Sprache-A-Folio: f35v
+
+- **Folio:** f35v
+- **Pflanze / Inhalt:** Rankenpflanze mit traubigen Beeren-/Gallenständen (unsichere Bestimmung)
+- **Signale und Befunde:** {plant}-Marker in P.1–P.6 und P.8–P.20 durchgehend terminal; P.7 und P.19 ohne {plant}-Marker (reiner Fließtext); P.21 schließt als Kolophonzeile (chor.chor=). Corpus-Erstbelege auf diesem Folio: chckhor, chcthaiin, tchotchor, chkcheean, schokey, chokeeo, qotcheeaiin, roaiin, tcheain, par; qokchaiin (Erstbeleg f35r, dort als Kandidat vorgemerkt) erhält hier dritte Attestierung. chckhor, chcthaiin und chokeeo sind morphologisch klar und mehrfolio-attestiert (R43 erfüllt); tchotchor, schokey, qotcheeaiin, roaiin, tcheain und chkcheean bleiben Einzelfolio-Belege ohne Lexikoneintrag.
+- **Konfidenz-Bewertung:** 1
+
 ## XII. Das Randstern-System
 
 ### Randsterntyp: Rot
@@ -9646,7 +9751,51 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Strukturprinzip:** 3 Randsterne (gold) markieren 3 Textblöcke; je ein Stern über dem ersten Paragraphen des Blocks
 - **Notiz:** 6-Zacken (P.1–P.15) · 7-Zacken+Kern (P.16–P.25) · 8-Zacken+Kern (P.26–P.40) — R48
 
-## XIII. Offene Probleme und ungelöste Widersprüche
+## XIII. CUT-Test — Exklusivitätsmessung (OP5)
+
+Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Phase 1 (Lexikon-CUT) bewertet Kandidaten durch Präfix-/Suffix-Stripping gegen das Lexikon. Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige, auch nicht lexikalisierte Tokens — aber nur auf Basis der tatsächlich maschinenlesbar codierten Regeln.
+
+**Seed:** 42 (reproduzierbar) · **Stichprobe:** 300 Tokens (231 distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für beide Phasen verwendet.
+
+### Phase 1 — Lexikon-CUT: Aggregatmetriken
+
+| Kennzahl | Wert |
+| --- | --- |
+| TopGap-Median | 7 |
+| Top-1-Quote (TopGap > 20) | 39 % |
+| Ambiguitätsindex (∅ Kandidaten) | 0.7 |
+| N analysiert | 300 |
+| davon distinkte Typen | 231 |
+
+
+### Hotspot-Regeln (gewinnende Kandidaten, ohne Auto-Regeln)
+
+| Regel | Häufigkeit |
+| --- | --- |
+| R40 | 45 |
+| R42 | 22 |
+| R8 | 6 |
+| R4 | 1 |
+| R18 | 1 |
+
+
+### Phase 1 — Befund
+
+⚠ **Kritisch:** TopGap-Median 7 (≤ 15) — das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.
+
+### Phase 2 — Generativer CUT
+
+**Regelabdeckung:** R2, R40, R41 (3/59). Generative Lesarten nutzen ausschließlich diese formalisierten Regeln — alle übrigen (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken die generierten Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab.
+
+| Kennzahl | Wert |
+| --- | --- |
+| R41-Ablehnungsquote | 2.3 % |
+| ∅ Branch-Count | 0.76 |
+| Tokens mit Verzweigung | 153 |
+| Gekappt (Suchraum > Limit) | 0 |
+
+
+## XIV. Offene Probleme und ungelöste Widersprüche
 
 Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Mapping ist eine **starke Lesehypothese**, keine bewiesene Entzifferung.
 
@@ -9686,9 +9835,9 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Mapping ist eine starke Le
 
 **Schwere:** hoch · **Status:** offen
 
-Das Mapping beschreibt 59 Grammatikregeln und 360 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
+Das Mapping beschreibt 59 Grammatikregeln und 364 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
 
-_Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Skript cut.py auf Basis der stolfi.py-Infrastruktur. Zweiphasig: Phase 1 (Lexikon-CUT, sofort umsetzbar) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil. Phase 2 (Generativer CUT, Voraussetzung: maschinenlesbare Graphemtabelle EVA → Hebräisch aus R1–R30) erzeugt alle regelkonformen Lesarten für beliebige EVA-Tokens und ermöglicht erstmals einen vollständigen Suchraum-Test. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen._
+_Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur. Zweiphasig: Phase 1 (Lexikon-CUT, sofort umsetzbar) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil. Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige EVA-Tokens — auch nicht lexikalisierte — durch grapheme-genaue Anwendung der tatsächlich maschinenlesbar codierten Regeln. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen — bei vollständiger R1–R30-Abdeckung. Zusätzliche Kontrollmetrik (aus OP-B): Distinktquote der 1-Edit-Content-Nachbarn — Anteil der 597 Content-Paare aus der Nachbar-Selbstähnlichkeitsanalyse, die sich in zwei unabhängig bedeutungstragende Lexikoneinträge auflösen (aktuell 26 %). Der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Phase 1 (Lexikon-CUT) ist als interaktives Analysewerkzeug implementiert (siehe CUT-Test-Sektion); aktueller TopGap-Median: 7 (Seed 42, N=300). Phase 2 ist mit den formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) implementiert — Regelabdeckung 3/59; alle übrigen Regeln (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken generierte Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab._
 
 ### OP12 — FOLIUM-Textfreiheit: Regel oder Layout-Artefakt?
 
@@ -9702,11 +9851,27 @@ _Arbeitshypothese: Theoretische Reflexion: Wenn FOLIUM-Textfreiheit ein Artefakt
 
 **Schwere:** mittel · **Status:** offen
 
-Quire E eröffnet mit zwei zoomorphen Wurzel-Darstellungen: f33r (Mandragora officinarum, humanoid) und f34v (Bryonia alba, quadruped — Hirsch/Hase). Dies markiert einen möglichen ikonographischen Subkodex für Pflanzen mit anthropo- oder zoomorphen Wurzeln. Offen: Setzt sich das Muster in f35r/f35v und weiteren Quire-E-Folios fort?
+Quire E eröffnet mit f33r (Mandragora officinarum, humanoid) als zoomorpher Wurzel-Darstellung. f34v wurde zunächst als zoomorphe Bryonia gedeutet (Bryonia-Paar-Hypothese); der f34r-Audit zeigt jedoch eine fibrös-knollige Wurzel ohne zoomorphe Ausformung und eine Umbellifere (Seseli libanotis). Frage: Bleibt f33r ein isolierter Zoomorphie-Beleg in Quire E, oder setzt sich das Muster in f35r/f35v und weiteren Folios fort?
 
-_Arbeitshypothese: Quire E fokussiert auf Pflanzen mit magisch-pharmakologischer Doppelfunktion, deren Wurzeln in menschliche oder tierische Formen wachsen (Mandragora, Bryonia). Im mittelalterlichen Kräuterbuch sind diese Pflanzen als „Kräfte-Pflanzen“ mit besonderer pharmakologischer Potenz klassifiziert. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) könnte als Quire-E-spezifische Erweiterung formal werden. Prüfen: f35r/f35v auf zoomorphe Elemente._
+_Arbeitshypothese: Quire E könnte auf Pflanzen mit magisch-pharmakologischer Doppelfunktion fokussieren, deren Wurzeln in menschliche oder tierische Formen wachsen — bestätigt bislang nur für f33r (Mandragora). Die Bryonia-Deutung für f34v ist widerlegt. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) könnte als Quire-E-spezifische Erweiterung formal werden. Prüfen: f35r/f35v auf zoomorphe Elemente._
 
-## XIV. Scheol-Verteilungsstatistik
+### OP-A — Randglyphen-Affinität (Zeilenposition)
+
+**Schwere:** niedrig-mittel · **Status:** offen
+
+Bestimmte Glyphen zeigen eine starke Bindung an die Zeilenposition statt an lexikalischen Gehalt: 70,5 % aller `-m`-Token stehen zeilenfinal, 71,0 % aller `p-`-Token zeileninitial. `y-` als Erstglyph ist eine reine Positions-1-Stufe (Pos. 1 = 0,141 → Pos. 2 = 0,030 → Mitte = 0,038).
+
+_Arbeitshypothese: Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag._
+
+### OP-B — Nachbar-Selbstähnlichkeit (1-Edit-Content-Nachbarn)
+
+**Schwere:** niedrig-mittel · **Status:** geprüft/entlastet
+
+Content×Content-1-Edit-Nachbarn liegen mit 1,86 % 3,20× über der Content-Baseline (0,58 %; 597 betroffene Paare, nach Ausschluss der Top-20-Formeltoken), z. B. `kshy/kchy`, `okay/oky`, `choty/chotey`, `chody/schody`, `chor/cthor`, `dol/dolo`. Falsifikationstest (M1): Lexikon-Klassifikation der 597 Paare (a_DISTINCT 17,8 %, a_DERIVED 8,2 %, b_VARIANT 1,3 %, b_UNLEX 72,7 %) plus Satelliten-Test auf Positionsbindung.
+
+_Arbeitshypothese: Satelliten-Test widerlegt die Selbstzitat-Hypothese: seltene Beinahe-Zwillinge sind nicht an ihren Hub gebunden (Adjazenz-Bindung seltener Tokens 1,1 % vs. häufiger 5,9 %; nur 3 % der seltenen Mehrfach-Tokens ≥ 50 %-gebunden gegen 1 % Shuffle-Baseline, 0 % vollständig gebunden — keine Satellitenpopulation). Die Nachbar-Ähnlichkeit ist morphologische Adjazenz (Proklitika-Ketten wie `shol`→`dshol`, `chor`→`ychor`, `chy`→`kchy`, sowie Wurzelecho), kein generatives Selbstzitat-Artefakt — sprachtypisch, stützt das Substrat eher als es zu widerlegen. Realer Rest (nur 26 % der Paare lösen sich in zwei distinkte Lesarten auf, darunter Ein-Galgen-Tausch-Paare wie `kshy`/`kchy`, `chor`/`cthor`) verschiebt sich zu OP5 (Exklusivität) als Kontrollmetrik._
+
+## XV. Scheol-Verteilungsstatistik
 
 Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (eingeführt v7.5):
 
@@ -9719,7 +9884,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.6.3 · Juli 2026
-Lexikon: 360 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 32/33 (97%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.6.6 · Juli 2026
+Lexikon: 364 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 32/33 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

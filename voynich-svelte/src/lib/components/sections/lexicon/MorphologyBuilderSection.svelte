@@ -1,5 +1,5 @@
 <script>
-	import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
+	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { STEM_WORDS } from '$lib/components/sections/lexicon/lexicon.data.js';
 	import { MORPHOLOGY_BUILDER_CONTENT as C } from './morphology-builder.content.js';
 	import Button from '$lib/components/Button.svelte';

@@ -1,5 +1,5 @@
 import { STATS, MAPPING, PREFIXES, RULES, STEM_WORDS, LEXICON_DERIVED, LEXICON, RETIRED_RULES } from './index.js';
-import { GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
+import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
 import { deriveBacktestStats, runChecks, deriveCheckCorpus } from './components/sections/methodology/backtest.runner.js';
 import { CLASSES } from './components/sections/methodology/word-classes.data.js';
@@ -12,7 +12,8 @@ import { OPEN_PROBLEMS } from './components/sections/methodology/open-problems.d
 import { getLexiconRules, LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
 import { TOKEN_INDEX } from './components/sections/lexicon/lexicon.meta.js';
 import { runProtocol, createRng } from './components/sections/home/gibberish.utils.js';
-import { runCutProtocol, op5Verdict } from './components/sections/methodology/cut.utils.js';
+import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './components/sections/methodology/cut.utils.js';
+import { runGenerativeCutProtocol, computeRuleCoverage } from './components/sections/methodology/cut-generative.utils.js';
 import { CONTENT } from './content.js';
 
 const GIBBERISH_SEED = 42;
@@ -20,7 +21,9 @@ const _gibberish = runProtocol(LEXICON, 50, 10, GIBBERISH_SEED);
 
 const CUT_SEED = 42;
 const CUT_SAMPLE_SIZE = 300;
-const _cut = runCutProtocol(LEXICON, TOKEN_INDEX, CUT_SAMPLE_SIZE, createRng(CUT_SEED));
+const _cutSample = seededSample(buildSamplePool(TOKEN_INDEX), CUT_SAMPLE_SIZE, createRng(CUT_SEED));
+const _cut = scoreSampledTokens(_cutSample, LEXICON);
+const _cutGenerative = runGenerativeCutProtocol(_cutSample, RULES);
 
 /** @type {Record<string, string[]>} */
 const _ALIAS_REVERSE = {};
@@ -505,16 +508,14 @@ export function generateMarkdown() {
   }
 
   // ── XIII. CUT-Test ──────────────────────────────────────────────
-  h(2, 'XIII. CUT-Test — Exklusivitätsmessung (OP5, Phase 1)');
+  h(2, 'XIII. CUT-Test — Exklusivitätsmessung (OP5)');
   line();
-  line('Candidate Uniqueness Test (CUT), Phase 1 (Lexikon-CUT): Für jedes EVA-Token werden alle plausiblen Lesarten durch Präfix-/Suffix-Stripping gegen das Lexikon erzeugt und bewertet. Misst, ob das Regelwerk pro Token eine dominante Lesart erzwingt (großer TopGap) oder mehrere gleichwertige Ableitungen zulässt (kleiner TopGap, hohe Kandidatenzahl).');
+  line('Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Phase 1 (Lexikon-CUT) bewertet Kandidaten durch Präfix-/Suffix-Stripping gegen das Lexikon. Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige, auch nicht lexikalisierte Tokens — aber nur auf Basis der tatsächlich maschinenlesbar codierten Regeln.');
   line();
-  line('**Phase 1 von 2 (OP5):** Diese Messung deckt nur lexikonbasierte Kandidaten ab. Phase 2 (generativer CUT für beliebige, nicht lexikalisierte Tokens) benötigt eine maschinenlesbare EVA→Hebräisch-Graphemtabelle aus R1–R30, die noch nicht existiert — OP5 bleibt bis dahin offen, auch wenn Phase 1 den Zielkorridor erreicht.');
-  line();
-  line(`**Seed:** ${CUT_SEED} (reproduzierbar) · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex.`);
+  line(`**Seed:** ${CUT_SEED} (reproduzierbar) · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für beide Phasen verwendet.`);
   line();
 
-  h(3, 'Aggregatmetriken');
+  h(3, 'Phase 1 — Lexikon-CUT: Aggregatmetriken');
   line();
   s.push(tbl(['Kennzahl', 'Wert'], [
     ['TopGap-Median', String(_cut.topGapMedian)],
@@ -532,7 +533,7 @@ export function generateMarkdown() {
     line();
   }
 
-  h(3, 'Befund');
+  h(3, 'Phase 1 — Befund');
   line();
   {
     const cutVerdict = op5Verdict(_cut.topGapMedian, _cut.sampleSize);
@@ -546,6 +547,21 @@ export function generateMarkdown() {
   }
   line();
 
+  h(3, 'Phase 2 — Generativer CUT');
+  line();
+  {
+    const coverage = computeRuleCoverage(RULES);
+    line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}). Generative Lesarten nutzen ausschließlich diese formalisierten Regeln — alle übrigen (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken die generierten Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab.`);
+    line();
+    s.push(tbl(['Kennzahl', 'Wert'], [
+      ['R41-Ablehnungsquote', `${_cutGenerative.r41RejectRate} %`],
+      ['∅ Branch-Count', String(_cutGenerative.meanBranchCount)],
+      ['Tokens mit Verzweigung', String(_cutGenerative.tokensWithBranching)],
+      ['Gekappt (Suchraum > Limit)', String(_cutGenerative.truncatedCount)],
+    ]));
+    line();
+  }
+
   // ── XIV. Offene Probleme ──────────────────────────────────────
   h(2, 'XIV. Offene Probleme und ungelöste Widersprüche');
   line();
@@ -558,7 +574,7 @@ export function generateMarkdown() {
     line();
     line(p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
-    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian)}_`);
+    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage)}_`);
     line();
   }
   // ── XV. Scheol-Verteilungsstatistik ────────────────────────────

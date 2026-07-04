@@ -34,15 +34,13 @@ export const MAPPING = [
   { eva: 'aiin', heb: 'עַיִן', name: 'Auge-Suffix',            group: 'compound' },
 ];
 
-// Morphological prefix table (sorted longest-first for greedy matching)
-export const PREFIXES = [
-  { eva: 'qok', heb: 'וְכְּ', de: 'und wie' },
-  { eva: 'qod', heb: 'וְדְּ', de: 'und von' },
-  { eva: 'qo',  heb: 'וְ',   de: 'und/auch' },
-  { eva: 'o',   heb: 'עַ',   de: 'auf/bei' },
-  { eva: 'l',   heb: 'לְ',   de: 'zu/für' },
-  { eva: 'd',   heb: 'דְּ',  de: 'von/aus' },
-  { eva: 'p',   heb: 'פְּ',  de: 'Pe-Präfix' },
-  { eva: 'y',   heb: 'יְ',   de: 'Imperfekt 3.Sg.m.' },
-  { eva: 't',   heb: 'תָּ',  de: 'Imperfekt 3.Sg.f./2.Sg.' },
-];
+import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
+
+// Morphological prefix table (sorted longest-first for greedy matching).
+// Derived from the canonical GRAMMAR_PREFIXES (grammar.data.js) — do not hand-maintain
+// a parallel list here. Excludes mechanical entries with no sourced Hebrew gloss yet
+// (e.g. v-) and non-mechanical display-only entries (e.g. op-/of-).
+export const PREFIXES = GRAMMAR_PREFIXES
+  .filter(p => p.mechanical && p.heb && p.de)
+  .flatMap(p => p.surfaceForms.map(sf => ({ eva: sf, heb: p.hebShort ?? p.heb, de: p.de })))
+  .sort((a, b) => b.eva.length - a.eva.length);
