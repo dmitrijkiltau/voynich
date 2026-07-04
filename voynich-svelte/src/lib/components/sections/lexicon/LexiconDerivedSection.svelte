@@ -2,6 +2,7 @@
 	import { LEXICON_DERIVED } from '$lib';
 	import { getLexiconRules, LEXICON_ALIASES } from './lexicon.data.js';
 	import { LEXICON_CONTENT as C } from './lexicon.content.js';
+	import { LEXICON_DERIVED_CONTENT as S } from './lexicon-derived.content.js';
 	import LexiconCard from './LexiconCard.svelte';
 
 	let {
@@ -120,7 +121,7 @@
 </script>
 
 <section class="section" id="lexicon-derived">
-	<h2>Abgeleitete Einträge</h2>
+	<h2>{S.title}</h2>
 
 	<div class="lex-content">
 		{#each TABLES as table ('table-' + table.id)}

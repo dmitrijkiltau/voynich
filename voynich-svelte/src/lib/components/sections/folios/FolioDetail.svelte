@@ -6,6 +6,7 @@
   import RuleButton from '../../RuleButton.svelte';
 
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
+  import { FOLIO_DETAIL_CONTENT as C } from './folio-detail.content.js';
 
   let {
     folioData = null,
@@ -68,39 +69,39 @@
   {#if folioData?.scanUrl || tr}
     <div class="folio-detail-bar">
       {#if folioData?.scanUrl}
-        <a class="action-btn" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">2014 scan (Beinecke digital library) ↗</a>
+        <a class="action-btn" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">{C.scanLink}</a>
       {/if}
       {#if tr}
-        <a class="action-btn action-btn--tr" href={tr} target="_blank" rel="noopener noreferrer">Transkription (Voynich.nu) ↗</a>
+        <a class="action-btn action-btn--tr" href={tr} target="_blank" rel="noopener noreferrer">{C.transcriptionLink}</a>
       {/if}
     </div>
   {/if}
 
   <div class="detail-grid">
     <section class="detail-section">
-      <h2 class="lbl-xs section-title">Basisdaten</h2>
+      <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
       <dl class="detail-list">
         {#if an?.contentLabel}
-          <dt>Inhalt</dt>
+          <dt>{C.fields.content}</dt>
           <dd>{an.contentLabel}</dd>
         {/if}
 
-        <dt>Register-Typ</dt>
+        <dt>{C.fields.registerType}</dt>
         <dd>{folioData?.registerType ? (REGISTER_LABEL[folioData.registerType] ?? folioData.registerType) : '—'}</dd>
 
-        <dt>Sprach-Klasse</dt>
+        <dt>{C.fields.languageClass}</dt>
         <dd>{folioData?.languageClass ? 'Currier ' + folioData.languageClass : '—'}</dd>
 
-        <dt>Schreiber-Hand</dt>
+        <dt>{C.fields.writerHand}</dt>
         <dd>{folioData?.writerHand !== undefined ? folioData.writerHand : '—'}</dd>
 
         {#if an?.botanicalId}
-          <dt>Botanische ID</dt>
+          <dt>{C.fields.botanicalId}</dt>
           <dd><em>{an.botanicalId}</em></dd>
         {/if}
 
         {#if an?.alternatives?.length}
-          <dt>Alternativen</dt>
+          <dt>{C.fields.alternatives}</dt>
           <dd>
             {#each an.alternatives as alt, i (alt.taxon)}
               <em>{alt.taxon}</em>{#if i < an.alternatives.length - 1}, {/if}
@@ -109,12 +110,12 @@
         {/if}
 
         {#if an?.petersenRef}
-          <dt>Petersen</dt>
+          <dt>{C.fields.petersen}</dt>
           <dd>{an.petersenRef}</dd>
         {/if}
 
         {#if an?.pharmacology}
-          <dt>Pharmakologie</dt>
+          <dt>{C.fields.pharmacology}</dt>
           <dd>{an.pharmacology}</dd>
         {/if}
       </dl>
@@ -122,9 +123,9 @@
 
     {#if _transcribers.length}
       <section class="detail-section">
-        <h2 class="lbl-xs section-title">Transkriptoren</h2>
+        <h2 class="lbl-xs section-title">{C.sections.transcribers}</h2>
         <dl class="detail-list">
-          <dt>Siglen</dt>
+          <dt>{C.fields.siglen}</dt>
           <dd>
             {#each _transcribers as t (t.siglen.join('-'))}
               <div class="tr-row">
@@ -140,19 +141,19 @@
 
   {#if ico}
     <section class="detail-section full-width">
-      <h2 class="lbl-xs section-title">Ikonographische Analyse</h2>
+      <h2 class="lbl-xs section-title">{C.sections.iconographic}</h2>
 
       <div class="ico-grid">
         <div class="ico-col">
           {#if ico.illustrationType}
             <div class="ico-field">
-              <span class="ico-key">Illustrationstyp</span>
+              <span class="ico-key">{C.fields.illuType}</span>
               <span class="ico-val">{ico.illustrationType}</span>
             </div>
           {/if}
 
           {#if ico.rules}
-            <ChipsSection label="Ikonographische Regeln">
+            <ChipsSection label={C.fields.iconRules}>
               {#each Object.entries(ico.rules).sort(([a], [b]) => (parseInt(a.replace(/\D/g, '')) || 0) - (parseInt(b.replace(/\D/g, '')) || 0)) as [ruleId, rule] (ruleId)}
                 <div class="ico-rule">
                   <RuleButton id={ruleId}>{ruleId}</RuleButton><small>{rule}</small>
@@ -163,7 +164,7 @@
 
           {#if ico.layoutStructure}
             <div class="ico-field">
-              <span class="ico-key">Layout</span>
+              <span class="ico-key">{C.fields.layout}</span>
               <span class="ico-val">{ico.layoutStructure}</span>
             </div>
           {/if}
@@ -179,7 +180,7 @@
         <div class="ico-col">
           {#if ico.plantMorphology}
             <div class="ico-field">
-              <span class="ico-key">Pflanzenmorphologie</span>
+              <span class="ico-key">{C.fields.plantMorph}</span>
               <div class="morph-grid">
                 {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
                   <div class="morph-row">
@@ -193,14 +194,14 @@
 
           {#if an?.signals}
             <div class="ico-field">
-              <span class="ico-key">Signale</span>
+              <span class="ico-key">{C.fields.signals}</span>
               <span class="ico-val">{an.signals}</span>
             </div>
           {/if}
 
           {#if an?.confidenceStars}
             <div class="ico-field">
-              <span class="ico-key">Konfidenz</span>
+              <span class="ico-key">{C.fields.confidence}</span>
               <span class="ico-val">{an.confidenceStars} ★</span>
             </div>
           {/if}
@@ -211,17 +212,17 @@
 
   {#if ts}
     <section class="detail-section full-width">
-      <h2 class="lbl-xs section-title">Textsignale</h2>
+      <h2 class="lbl-xs section-title">{C.sections.textSignals}</h2>
       <div class="ts-grid">
         {#if ts.registerEinordnung}
           <div class="ico-field">
-            <span class="ico-key">Register</span>
+            <span class="ico-key">{C.fields.register}</span>
             <span class="ico-val">{ts.registerEinordnung}</span>
           </div>
         {/if}
         {#if ts.leitterme?.length}
           <div class="ico-field">
-            <span class="ico-key">Leitterme</span>
+            <span class="ico-key">{C.fields.leitterme}</span>
             <div class="ico-bullets">
               {#each ts.leitterme as item (item)}
                 <span class="ico-bullet">· {item}</span>
@@ -231,7 +232,7 @@
         {/if}
         {#if ts.bildTextKohärenz}
           <div class="ico-field">
-            <span class="ico-key">Bild-Text</span>
+            <span class="ico-key">{C.fields.imageText}</span>
             <span class="ico-val">{ts.bildTextKohärenz}</span>
           </div>
         {/if}
