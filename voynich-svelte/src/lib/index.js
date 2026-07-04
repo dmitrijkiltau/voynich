@@ -111,9 +111,8 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'CUT-Test Phase 2 (Generativer CUT) ergänzt: erzeugt Lesarten für beliebige EVA-Tokens über die formalisierten Regeln R2 (o-Position), R40, R41',
-    'Regelabdeckung von Phase 2 wird als Kennzahl berechnet und in OP5 sowie im Markdown-Export ausgewiesen',
-    'Präfixtabellen konsolidiert: GRAMMAR_PREFIXES ist jetzt einzige Quelle für PREFIX_STRIPPING, REL_CLASS/CONJ_CLASS/PREP_CLASS und die Zeichenmapping-Präfixliste',
+    'Edge-Check integriert: Randartefakt-Erkennung als neue interaktive Sektion (OP6) mit automatischer Merge-Kandidaten-Analyse',
+    'API-Endpunkte für JSON-Export ergänzt: Backtest-Statistiken, Gibberish-Analyse, Lexikon und Zeichen-Mapping über dedizierte Routen',
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

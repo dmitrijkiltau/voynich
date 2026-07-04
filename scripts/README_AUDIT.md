@@ -16,8 +16,9 @@ Drei Quellen, drei klar getrennte Zuständigkeiten. Die Grenze ist verbindlich:
 
 **Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Mapping-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Die von `/api/folio/:slug` mitgelieferte Transkription (Quelle voynich.nu) wird **nicht** für Korpus-Aussagen genutzt — dafür gelten ausschließlich die lokalen TXT.
 
-- **Mapping-Datei** (`voynich-mapping-*.md`): gerenderter RAG-Export des kompilierten Stands (EVA→Hebräisch, Lexikon, Regeln, Belege, Konfidenz). Kein editierbares Quelldokument. Als Offline-/Überblicksreferenz nutzbar; für punktgenaue Bestandsprüfung ist die API vorzuziehen (versionsgenau, strukturiert).
-- **PetersenRef:** `voynich_petersenref.html` (botanische Zuordnung Petersens).
+**Mapping-Datei** (`voynich-mapping-*.md`): gerenderter RAG-Export des kompilierten Stands (EVA→Hebräisch, Lexikon, Regeln, Belege, Konfidenz). Kein editierbares Quelldokument. Als Offline-/Überblicksreferenz nutzbar; für punktgenaue Bestandsprüfung ist die API vorzuziehen (versionsgenau, strukturiert).
+
+**PetersenRef:** `voynich_petersenref.html` (`ANALYSIS_PETERSEN`) enthält ausschließlich Petersens Identifikation, ohne Zusatz oder Klammernotation.
 
 Bestimmte Felder werden beim Build automatisch berechnet und dürfen nicht manuell gesetzt werden.
 
@@ -132,6 +133,15 @@ Neue Einträge müssen korrekte `eva`, (`morph`), `heb` und `de`-Werte enthalten
 Alle anderen Felder sind optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. 
 Felder, die nicht gesetzt werden können, sind mit `.` zu kennzeichnen.
 
+**Ableitungs-Test (Abgrenzung `STEM_WORDS` vs. Ableitungs-Sektion):** Lässt sich der Eintrag als `morph = <produktives Affix> + <bereits gelisteter Stamm>` schreiben (Affix = eines der produktiven Präfixe `ch-/d-/do-/e-/k-/l-/o-/ol-/p-/qo-/s-/sh-/she-/sho-/t-/y-` bzw. ein produktives Suffix wie `-y/-dy/-al/-o/-m/-s`, Stamm = ein Eintrag in `STEM_WORDS`)?
+
+- **Ja** → abgeleitete Form. Muss ein `morph`-Feld tragen und in die Sektion ihres Kopfes:
+  - reine Präfix-Ableitung → `PREF_<Präfixcluster>` (z. B. `k- + shody` → `PREF_K`)
+  - Stamm + Suffix / Stamm + Stamm (Kompositum) → `SYNTAX_<Kopf>` (z. B. `or + -al` → `SYNTAX_OR`)
+- **Nein** (Stamm nicht gelistet, oder Bedeutung nicht kompositionell/idiomatisch verfestigt) → `STEM_WORDS`, **ohne** `morph`-Feld.
+
+**Invariante:** `morph` vorhanden ⟺ Eintrag steht in einer Ableitungs-Sektion. Kein Eintrag darf in `STEM_WORDS` stehen und gleichzeitig aus (Affix + gelistetem Stamm) zerlegbar sein.
+
 Neue Einträge einfügen (bereits vorhandene `eva`-Werte werden übersprungen):
 
 ```yaml
@@ -186,6 +196,8 @@ VALUES:
 - `register`: `medizinisch` | `balneologisch` | `botanisch` | `astronomisch` | `pharmakologisch` | `ikonographisch` | `Pigment` | `Zutaten` | `temporal`
 - `textFunc`: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`
 - `relatedTo(type|eva)`: nur bei morphologisch verwandten EVA-Formen, z. B. `Vollform` | `Schwesterform` | `Abkürzung` | `Kompaktform` | ...
+
+**Suffixformen-Regel:** Stamm+Suffix und Stamm+Stamm gehen nach `SYNTAX_<Kopf ihrer Wurzel>` (nicht `PREF_*`, nicht `STEM_WORDS`) — analog zu bestehenden `oro`/`ory`/`oraiin` in `SYNTAX_OR`.
 
 ---
 

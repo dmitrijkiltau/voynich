@@ -1,5 +1,36 @@
 {
   "folio": "f36r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "analysis": {
+    "contentLabel": "Storchschnabel (unsichere Bestimmung)",
+    "botanicalId": null,
+    "alternatives": [
+      {
+        "taxon": "Geranium sp."
+      }
+    ],
+    "petersenRef": "Geranium",
+    "pharmacology": "Bei Zutreffen der Geranium-Zuordnung traditionell adstringierend/blutstillend (gerbstoffreich), volksmedizinisch bei Durchfall und zur Wundbehandlung; keine textinterne Bestätigung auf diesem Folio.",
+    "signals": "{plant}-Marker medial in P.4–P.8, in P.5 vier Marker auf derselben Bildzeile (s-{plant}...-{plant}r-{plant}chy.sy-{plant}chytaroiin); P.8 terminal mit {plant}; P.3 und P.9 mit Kolophon-`=`. Einzelfolio-Hapaxe (nur f36r): qooldy, ytodaly, chytaroiin, ytorory, qoypchol, pchafdan, chcfhal, dolsain. Mehrfolio, aber morphologisch uneindeutig und daher ohne Lexikoneintrag: qorain (f36r/f76r/f103r/f116r; Segmentierung qor+ain vs. qo+rain offen), otaro (f36r/f78r).",
+    "confidenceStars": 1
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "illustrationType": "Einzelpflanze, zentriert; Text bildet oben einen geschlossenen Block und läuft in den mittleren Zeilen mit eingebetteten Pflanzensegmenten um die Blatt-/Stielzone.",
+    "plantMorphology": {
+      "radix": "Schlankes, mehrfach verzweigtes, bräunlich getöntes Wurzelwerk im unteren Bildbereich.",
+      "caulis": "Aufrechter, schlanker grüner Zentralstiel zwischen Wurzel- und Blattzone.",
+      "folia": "Handförmig gelappte bis geteilte grüne Blätter, im mittleren Bildbereich beidseitig am Stiel ansetzend.",
+      "flosFructus": "Mehrere kleine, rundliche, rötlich-braun getönte Blüten-/Fruchtstände an verzweigten Stielen im oberen Bilddrittel.",
+      "coloring": "Grün (Stiel/Blätter), rötlich-braun (Blüten/Früchte), bräunlich (Wurzel); Reeds nennt green, blue, tan."
+    },
+    "layoutStructure": "P.1–P.3 bilden den oberen Textblock (P.3 mit Kolophon-`=`); P.4–P.8 laufen mit medialen {plant}-Markern segmentiert um die Illustration (P.8 terminal mit {plant}); P.9 bildet die kurze Schlusszeile mit Kolophon-`=`.",
+    "rules": {
+      "R16": "Typ 1 (Horizontal-Mehrsegment) in P.5 realisiert — vier mediale {plant}-Marker auf derselben Bildzeile gliedern die Zeile in aufeinanderfolgende Segmente (s-{plant}...-{plant}r-{plant}chy.sy-{plant}chytaroiin); über P.4–P.8 verteilen sich die Marker zudem vertikal auf unterschiedliche Blatt-/Stielzonen (Typ-2-Aspekt), während P.8 rein terminal mit {plant} schließt."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f036r_tr.txt",
     "date": "1998-12-11",

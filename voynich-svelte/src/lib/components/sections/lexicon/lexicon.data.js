@@ -18,9 +18,6 @@ export const STEM_WORDS = [
   { eva: "chod",    heb: "חֹד",        de: "Schärfe / Akutheit",                                   layer: "",                                      register: "medizinisch",                            rulesApplied: [] },
   { eva: "chodar",  heb: "כֹּ+דּוֹר",     de: "wie die Generation / wie der Kreislauf",               layer: "Mischna-Hebräisch",                     rulesApplied: ["R41", "R42"] },
   { eva: "chok",    heb: "חֹק",        de: "Satzung / Vorschrift / Rezepturregel",                 layer: "Mischna-Hebräisch",                     rulesApplied: ["R40"] },
-  { eva: "chokain", heb: "חֹק+עַיִן",    de: "Vorschrift des Auges",                                 layer: "Mischna-Hebräisch",                     register: "medizinisch", relatedTo: { type: "Schwesterform", eva: "chokchy" }, rulesApplied: ["R43"] },
-  { eva: "cholor",  heb: "כָּל-אוֹר",    de: "alles Licht / vollständige Erleuchtung",               layer: "Mischna-Hebräisch",                     note: "Compound P.1",                               relatedTo: { type: "Compound", eva: "chol+or" }, rulesApplied: ["R42"] },
-  { eva: "chols",   heb: "כֹּלְשׁ",       de: "alles was / alles das",                                layer: "Mischna-Hebräisch",                     note: "Relativpartikel",                            relatedTo: { type: "Basisform", eva: "chol" }, rulesApplied: ["R42"] },
   { eva: "choly",   heb: "כְּלִי",       de: "Gefäß / Werkzeug",                                     layer: "Mischna-Hebräisch",                     register: "pharmakologisch", note: "eigenständiger Stamm, lautlich ähnlich chol/kol, aber semantisch unabhängig", rulesApplied: [] },
   { eva: "chom",    heb: "חֹם",        de: "Wärme / Hitze",                                        layer: "Mischna-Hebräisch",                     relatedTo: { type: "Schwesterform", eva: "cham" },  rulesApplied: ["R40"] },
   { eva: "chor",    heb: "חֹר",        de: "Pupille / Höhle / Loch",                               layer: "Mischna-Hebräisch",                     rulesApplied: ["R15", "R40"] },
@@ -42,29 +39,24 @@ export const STEM_WORDS = [
   { eva: "kaiim",   heb: "קַיָּם",       de: "gültig / beständig",                                   layer: "",                                      textFunc: "Schlussformel",                          rulesApplied: [] },
   { eva: "kar",     heb: "כָּרָה",       de: "graben / untersuchen",                                 layer: "Mischna-Hebräisch",                     register: "medizinisch",                            rulesApplied: ["R40"] },
   { eva: "kol",     heb: "כֹּל",        de: "Alles / Gesamtheit",                                   layer: "Hebräisch",                             rulesApplied: ["R40"] },
-  { eva: "koldy",   heb: "כֹּל+דִּי",     de: "alles davon / von allem",                              relatedTo: { type: "Vollform", eva: "kol" }, rulesApplied: [] },
-  { eva: "kshody",  heb: "כְּ+שׁוֹדֵי",    de: "wie der von Scheol / wie der Sturm",                   layer: "Mischna-Hebräisch",                     relatedTo: { type: "Schwesterform", eva: "shody" }, rulesApplied: ["R42"] },
   { eva: "ocho",    heb: "עוֹכֹ",       de: "[unsicher: ebenfalls gleich / auch so]",               layer: "Mischna-Hebräisch",                     note: "Kurztitel nach P1",                          rulesApplied: ["R42"] },
   { eva: "ody",     heb: "עֹ+דִּי",      de: "-ody als freies Morphem",                              layer: "",                                      relatedTo: { type: "vgl.", eva: "dy" },             note: "Suffix-Morphem", rulesApplied: [] },
-  { eva: "okoiin",  heb: "עַל-כְּ-עַיִן",  de: "auf/wie das Auge",                                     layer: "Mischna-Hebräisch",                     rulesApplied: ["R42"] },
   { eva: "oky",     heb: "עַ+כִּי",      de: "auf dass / weil",                                      layer: "Mischna-Hebräisch",                     relatedTo: { type: "Schwesterform", eva: "okeey" }, rulesApplied: ["R40"] },
   { eva: "olom",    heb: "עוֹלָם",      de: "Ewigkeit / Welt",                                      layer: "",                                      rulesApplied: [] },
   { eva: "or",      heb: "אוֹר",       de: "Licht / Glanz",                                        layer: "Hebräisch",                             rulesApplied: [] },
-  { eva: "ot",      heb: "אוֹת",       de: "Zeichen (Basisform)",                                  layer: "Mischna-Hebräisch",                     relatedTo: { type: "Schwesterform", eva: "oty" }, rulesApplied: ["R40"] },
+  { eva: "ot",      heb: "אוֹת",       de: "Zeichen (Basisform)",                                  layer: "Mischna-Hebräisch",                     relatedTo: { type: "Schwesterform", eva: "oty" },   rulesApplied: ["R40"] },
   { eva: "otan",    heb: "עֹתָן",       de: "Zeit / Jahreszeit der Erkrankung",                     layer: "",                                      rulesApplied: [] },
   { eva: "otol",    heb: "עַ+תֹּל",      de: "Hängung / Abhängigkeit [alt.: auf dem Zeichen (ot+ol)]", layer: "Mischna-Hebräisch / Aramäisch",       rulesApplied: [] },
   { eva: "oty",     heb: "אוֹת",       de: "Zeichen / Siman",                                      layer: "Mischna-Hebräisch",                     textFunc: "Kolophon",                               relatedTo: { type: "Präfixform", eva: "qoty" }, rulesApplied: ["R42"] },
   { eva: "pcho",    heb: "פְּחֹ",        de: "Atem / Mund",                                          layer: "",                                      note: "Sprache A",                                  rulesApplied: [] },
   { eva: "pol",     heb: "פֹּל",        de: "Bohne / Beere / Frucht",                               layer: "",                                      rulesApplied: ["R60"] },
   { eva: "qodom",   heb: "קֶדֶם",       de: "Osten / Vorzeit / Vergangenheit",                      layer: "",                                      rulesApplied: [] },
-  { eva: "qokchaiin", heb: "וְכְּחַיִּין",  de: "und wie das Leben",                                    relatedTo: { type: "Vollform", eva: "chaiin" }, rulesApplied: [] },
   { eva: "ram",     heb: "רָם",        de: "erhöht / Fieber",                                      layer: "",                                      rulesApplied: [] },
   { eva: "ry",      heb: "רִי",        de: "mein Arzt / Genitivsuffix",                            layer: "Mischna-Hebräisch",                     note: "uncertain", rulesApplied: ["R40"] },
   { eva: "s",       heb: "שֶׁ(?)",      de: "Relativ-/Genitivpartikel (?)",                         layer: "",                                      rulesApplied: ["R40"] },
   { eva: "sair",    heb: "שְׂאֵר",       de: "Fleisch / Leib / Körper",                              layer: "Mischna-Hebräisch",                     register: "pharmakologisch",                        rulesApplied: ["R42"] },
   { eva: "sam",     heb: "שַׂם",        de: "Arznei",                                               layer: "Mischna-Hebräisch",                     rulesApplied: [] },
   { eva: "sar",     heb: "שַׂר",        de: "Arzt / Meister / Vorsteher",                           layer: "",                                      rulesApplied: [] },
-  { eva: "scheey",  heb: "שֶׁ+חֵיי",     de: "des Lebens / welches Leben",                           relatedTo: { type: "Vollform", eva: "cheey" }, rulesApplied: [] },
   { eva: "shalom",  heb: "שָׁלוֹם",      de: "Friede / günstige Konstellation",                      layer: "",                                      rulesApplied: [] },
   { eva: "sheeol",  heb: "שְׁאוֹל",      de: "Unterwelt / Scheol (vokal. Variante)",                 layer: "Mischna-Hebräisch",                     textFunc: "Scheol-Block",                           relatedTo: { type: "Vokalvariante", eva: "sheol" }, rulesApplied: ["R42"] },
   { eva: "shees",   heb: "אֵשׁ",        de: "Feuer / Fieberbrand",                                  layer: "",                                      rulesApplied: [] },
@@ -82,19 +74,16 @@ export const STEM_WORDS = [
   { eva: "sy",      heb: "שַׁי",        de: "Geschenk / Gabe",                                      layer: "Mischna-Hebräisch",                     note: "uncertain", rulesApplied: ["R40"] },
   { eva: "tal",     heb: "טַל",        de: "Tau / Pflanzensaft / Feuchtigkeit",                    layer: "Hebräisch",                             textFunc: "CAULIS-Marker",                          rulesApplied: ["R14", "R40"] },
   { eva: "tam",     heb: "תָּם",        de: "vollständig / rein",                                   layer: "",                                      rulesApplied: [] },
-  { eva: "tchol",   heb: "תְּ+כֹּל",      de: "sie heilt alles / Universalheilung",                   register: "medizinisch",                        note: "hier wegen Basisform chol als Stamm-Kompositum geführt", relatedTo: { type: "Parallelform", eva: "tchor" }, rulesApplied: [] },
-  { eva: "toiin",   heb: "תְּ+עַיִן",     de: "sie heilt das Auge",                                   register: "medizinisch",                        relatedTo: { type: "Parallelform", eva: "tchor" }, rulesApplied: [] },
   { eva: "tolol",   heb: "תֹּלֹל",       de: "geschwächt / hängend",                                 layer: "",                                      rulesApplied: [] },
   { eva: "tor",     heb: "תּוֹר",       de: "Reihe / Turteltaube / Wende",                          layer: "Mischna-Hebräisch",                     relatedTo: { type: "Präfixform", eva: "qotor" },    rulesApplied: ["R42"] },
   { eva: "yaiir",   heb: "יָאִיר",      de: "es wird leuchten",                                     layer: "Mischna-Hebräisch",                     note: "nach {plant}-Break P.4",                     relatedTo: { type: "Simplexform", eva: "syaiir" }, rulesApplied: ["R42"] },
   { eva: "ytaly",   heb: "יִטַּלֵּי",      de: "es wird betauen / Tau-Benetzung",                      layer: "Mischna-Hebräisch",                     rulesApplied: ["R42"] },
-  { eva: "chckhor", heb: "חֶכְּחֹר",      de: "wie das Loch-/Pupillenzeichen",                        note: "Parallelbildung zu chckhy (ch- + k- + chy) mit chor (Pupille/Höhle) statt chy als Basisstamm", relatedTo: { type: "Parallelform", eva: "chckhy" }, rulesApplied: [] },
-  { eva: "chcthaiin", heb: "חְכְּתַּעַיִן",  de: "wie die vollständige Augen-Heilung",                   register: "medizinisch", note: "ch-Präfix (wie) + Stammwort cthaiin (כְּתַּעַיִן, vollständige Augen-Heilung)", relatedTo: { type: "Vollform", eva: "cthaiin" }, rulesApplied: [] },
-  { eva: "chokeeo", heb: "חֹקְאֵאוֹ",     de: "Vorschrift von jenem (unsicher)",                      note: "Parallelbildung zu chokeor (chok + e- + or) ohne finales r; Konfidenz niedrig analog chokeor (2)", relatedTo: { type: "Parallelform", eva: "chokeor" }, rulesApplied: [] },
 ];
 
 export const PREF_CH = [
+  { eva: "chckhor",   morph: "ch- + k- + chor", heb: "חֶכְּחֹר",        de: "wie das Loch-/Pupillenzeichen",          relatedTo: { type: "Parallelform", eva: "chckhy" }, rulesApplied: [] },
   { eva: "chckhy",    morph: "ch- + k- + chy",  heb: "חֶכָּהִי",        de: "Blässe-Hitze-Zeichen",                   rulesApplied: [] },
+  { eva: "chcthaiin", morph: "ch- + cthaiin",   heb: "חְכְּתַּעַיִן",      de: "wie die vollständige Augen-Heilung",     register: "medizinisch", relatedTo: { type: "Vollform", eva: "cthaiin" }, rulesApplied: [] },
   { eva: "cheotol",   morph: "ch- + eotol",     heb: "ח + [עַ+תֹּל]",  de: "wie die Abhängigkeit / wie die Hängung", relatedTo: { type: "Basisform", eva: "otol" }, uncertain: true, rulesApplied: ["R42"] },
   { eva: "chkar",     morph: "ch- + kar",       heb: "חֲקַר",         de: "er untersucht",                          rulesApplied: [] },
   { eva: "chodain",   morph: "k- + dain",       heb: "כְּ+דָּן",        de: "wie der Richter",                        rulesApplied: [] },
@@ -205,9 +194,10 @@ export const PREF_K = [
   { eva: "keol",      morph: "k- + eol",                heb: "כֵּ+עוֹל",       de: "wie das Joch / wie die Last",                                rulesApplied: [] },
   { eva: "koaiin",    morph: "k- + oaiin",              heb: "כְּ+עַיִן",       de: "wie das Auge",                                               relatedTo: { type: "Variante", eva: "kaiin" },  rulesApplied: ["R8"] },
   { eva: "koiin",     morph: "k- + aiin",               heb: "כֹּעַיִן",        de: "wie das Auge",                                               rulesApplied: [] },
-  { eva: "koraiin", morph: "k- + oraiin", heb: "כְּ+אוֹר+עַיִן", de: "wie Licht des Auges", relatedTo: { type: "Parallelform", eva: "koaiin" }, rulesApplied: ["R41"] },
+  { eva: "koraiin",   morph: "k- + oraiin",             heb: "כְּ+אוֹר+עַיִן", de: "wie Licht des Auges", relatedTo: { type: "Parallelform", eva: "koaiin" }, rulesApplied: ["R41"] },
   { eva: "koshet",    morph: "k- + she + -t",           heb: "כֹּשֵׁתְּ",         de: "Scheol-Vollständigkeit",                                     textFunc: "Schlussformel",                      rulesApplied: [] },
   { eva: "ksho",      morph: "k- + sho",                heb: "כְּשׁוֹ",         de: "wie Scheol / Tod",                                           rulesApplied: [] },
+  { eva: "kshody",    morph: "k- + shody",              heb: "כְּ+שׁוֹדֵי", de: "wie der von Scheol / wie der Sturm", relatedTo: { type: "Schwesterform", eva: "shody" }, rulesApplied: ["R42"] },
   { eva: "kshol",     morph: "k- + shol",               heb: "כְּשׁוֹל",        de: "wie Scheol",                                                 rulesApplied: [] },
   { eva: "kshy",      morph: "k- + shy",                heb: "כְּשֵׁי",         de: "wie die Gabe",                                               rulesApplied: [] },
   { eva: "ksor",      morph: "k- + shar",               heb: "כֵּשָׁר",         de: "denn/wie passend/gesund",                                    rulesApplied: [] },
@@ -257,6 +247,7 @@ export const PREF_O = [
   { eva: "okeom",       morph: "o- + k- + eom",           heb: "עַכְּאֵוֹם",     de: "auf die Vollendung hin",                 rulesApplied: [] },
   { eva: "okeor",       morph: "o- + k- + or",            heb: "עַכְּאֵוֹר",     de: "auf / zu dem Licht hin",                 relatedTo: { type: "Variante", eva: "okor" }, rulesApplied: [] },
   { eva: "okey",        morph: "o- + key",                heb: "עַ+כֵּי",      de: "auf/von wie",                            uncertain: true,                              rulesApplied: [] },
+  { eva: "okoiin",      morph: "o- + k- + aiin",          heb: "עַל-כְּ-עַיִן",  de: "auf/wie das Auge", rulesApplied: ["R42"] },
   { eva: "okol",        morph: "o- + kol",                heb: "עַכֹּל",       de: "über alles / insgesamt",                 relatedTo: { type: "Vollform", eva: "okoldm" }, rulesApplied: [] },
   { eva: "okor",        morph: "o- + k- + or",            heb: "עַ+כְּ+אוֹר",   de: "auf das Licht hin",                      relatedTo: { type: "Variante", eva: "okeor" },  rulesApplied: [] },
   { eva: "okorory",     morph: "o- + k- + or + or + -y",  heb: "עַכְּאוֹראוֹרִי", de: "auf das Licht / mein Licht",             rulesApplied: [] },
@@ -292,7 +283,7 @@ export const PREF_OL = [
 ];
 
 export const PREF_P = [
-  { eva: "fochof",    morph: "p- + k- + p",    heb: "פֹכֹפְ",       de: "Mund/Kehle-alles / Kehlenbereich",       rulesApplied: [] },
+  { eva: "fochof",    morph: "p- + k- + p",     heb: "פֹכֹפְ",       de: "Mund/Kehle-alles / Kehlenbereich",       rulesApplied: [] },
   { eva: "fshody",    morph: "p- + sho + -dy",  heb: "פְּשׁוֹדִּי",     de: "von Scheol",                             rulesApplied: [] },
   { eva: "pchedal",   morph: "p- + k- + dal",   heb: "פְּכֶּדַּל",      de: "bei dem Schwachen",                      rulesApplied: [] },
   { eva: "pcheol",    morph: "p- + k- + ol",    heb: "פְּכֶּעֹל",      de: "bei der Last",                           rulesApplied: [], opACandidate: true },
@@ -301,7 +292,7 @@ export const PREF_P = [
   { eva: "pchraiin",  morph: "p- + r- + aiin",  heb: "פְּרְעַיִן",     de: "für/bei das Licht des Auges",            rulesApplied: [] },
   { eva: "pochaiin",  morph: "p- + k- + aiin",  heb: "פֹּכְּעַיִן",     de: "beim/am Auge",                           rulesApplied: [] },
   { eva: "poraiin",   morph: "p- + or + aiin",  heb: "פְּאוֹרעַיִן",   de: "Licht des Auges",                        rulesApplied: [] },
-  { eva: "pshol", morph: "p- + shol", heb: "פְּ+שְׁאוֹל", de: "gemäß Scheol / für das Totenreich", textFunc: "Eröffnungsterm", relatedTo: { type: "Vollform", eva: "shol" }, rulesApplied: ["R41"], opACandidate: true },
+  { eva: "pshol",     morph: "p- + shol",       heb: "פְּ+שְׁאוֹל",    de: "gemäß Scheol / für das Totenreich", textFunc: "Eröffnungsterm", relatedTo: { type: "Vollform", eva: "shol" }, rulesApplied: ["R41"], opACandidate: true },
 ];
 
 export const PREF_QO = [
@@ -314,6 +305,7 @@ export const PREF_QO = [
   { eva: "qoeees",    morph: "qo- + o- + esh",        heb: "וְעַאֵשׁ",        de: "und auf dem Feuer / Fieber",                 rulesApplied: [] },
   { eva: "qokaiin",   morph: "qo- + k- + aiin",       heb: "וְכְּעַיִן",       de: "und gemäß dem Auge",                         rulesApplied: [] },
   { eva: "qokay",     morph: "qo- + k- + chey",       heb: "וְכְּחַי",        de: "und wie lebendig",                           rulesApplied: [] },
+  { eva: "qokchaiin", morph: "qo- + k- + chaiin",     heb: "וְכְּחַיִּין",      de: "und wie das Leben", rulesApplied: [] },
   { eva: "qokcheor",  morph: "qo- + k- + k- + or",    heb: "וְכְּכְּאֵוֹר",      de: "und wie das Licht",                          rulesApplied: [] },
   { eva: "qokcho",    morph: "qo- + k- + cho",        heb: "וְכְּכֹה",        de: "und wie so / und gleichwie", rulesApplied: [] },
   { eva: "qokchor",   morph: "qo- + o- + k- + chor",  heb: "וְעַכְּחֹר",       de: "und für die Pupille",                        rulesApplied: [] },
@@ -323,7 +315,7 @@ export const PREF_QO = [
   { eva: "qokeey",    morph: "qo- + keey",            heb: "וְכֵּי",         de: "und weil",                                   relatedTo: { type: "Basis", eva: "keey" }, rulesApplied: [] },
   { eva: "qokol",     morph: "qo- + kol",             heb: "וְ+כֹּל",        de: "und alles",                                  rulesApplied: [] },
   { eva: "qokor",     morph: "qo- + kol + ar",        heb: "וְכֹּאָר",        de: "und alles Licht",                            rulesApplied: [] },
-  { eva: "qokoral",   morph: "qo- + k- + or + ol",   heb: "וְכְּאֹרעַלְ",      de: "und wie Licht-auf",                          rulesApplied: [] },
+  { eva: "qokoral",   morph: "qo- + k- + or + ol",    heb: "וְכְּאֹרעַלְ",      de: "und wie Licht-auf",                          rulesApplied: [] },
   { eva: "qokorar",   morph: "qo- + kol + or + ar",   heb: "וְכֹּאוֹראָר",     de: "und alles Licht der Heilung",                rulesApplied: [] },
   { eva: "qokshol",   morph: "qo- + k- + shol",       heb: "וְ+כְּ+שׁוֹל",     de: "und wie Scheol/Tod",                         rulesApplied: [] },
   { eva: "qokshy",    morph: "qo- + k- + shy",        heb: "וְכְּשֵׁי",        de: "und wie die Gabe",                           rulesApplied: [] },
@@ -357,20 +349,21 @@ export const PREF_S = [
 
 export const PREF_SH = [
   { eva: "shaiin",morph: 'sh- + aiin',        heb: "שַׁ+עַיִן", de: "Feuer-Auge / Kurzform zu sheaiin",         rulesApplied: [] },
-  { eva: "shar",  morph: 'sh- + ar',          heb: "שֶׁ+אַר",  de: "welches das Licht ist", relatedTo: { type: "Variante", eva: "shear" },    rulesApplied: [] },
+  { eva: "shar",  morph: 'sh- + ar',          heb: "שֶׁ+אַר",  de: "welches das Licht ist",    relatedTo: { type: "Variante", eva: "shear" },    rulesApplied: [] },
   { eva: "shos",  morph: "sh- + a- + sh",     heb: "שׁעַשׁ",   de: "Feuer-Ähnliches",                          rulesApplied: [] },
-  { eva: "shy",   morph: "sh + -y",           heb: "שֵׁי",    de: "Gabe", relatedTo: { type: "Kurzform", eva: "sheey" },                rulesApplied: ["R40"] },
+  { eva: "shy",   morph: "sh + -y",           heb: "שֵׁי",    de: "Gabe",                     relatedTo: { type: "Kurzform", eva: "sheey" },                rulesApplied: ["R40"] },
   { eva: "sos",   morph: "sh- + a- + sh",     heb: "שׁעַשׁ",   de: "Feuer auf Feuer / Fieber-Intensivierung",  rulesApplied: [] },
   { eva: "sshey", morph: "sh- + sh- + shey",  heb: "שׁשׁהֵי",  de: "Doppel-Shin-Blässe",                       rulesApplied: [] },
 ];
 
 export const PREF_SHE = [
-  { eva: "sheaiin", morph: "she- + aiin", heb: "שֶׁעַיִן",  de: "welche das Auge",                                              rulesApplied: [] },
-  { eva: "sheam",   morph: "she- + am",   heb: "שֶׁ+עַם",  de: "welche das Volk / Gabe der Mutter",                            rulesApplied: [] },
-  { eva: "shear",   morph: "she- + ar",   heb: "שֶׁ+אַר",  de: "welches das Licht / die Heilung ist", relatedTo: { type: "Vokalvariante", eva: "sheor" },  rulesApplied: [] },
-  { eva: "shedy",   morph: "she- + -dy",  heb: "שֶׁדִּי",   de: "das/welches von",                                              rulesApplied: [] },
-  { eva: "sheor",   morph: "she- + or",   heb: "שֶׁאֹר",   de: "das/welches Licht ist",                                        rulesApplied: [] },
-  { eva: "shey",    morph: "she- + -y",   heb: "שֶׁ+יְ",   de: "sein/welches [Licht]",             rulesApplied: [] },
+  { eva: "scheey",  morph: "she- + cheey",  heb: "שֶׁ+חֵיי", de: "des Lebens / welches Leben", rulesApplied: [] },
+  { eva: "sheaiin", morph: "she- + aiin",   heb: "שֶׁעַיִן",  de: "welche das Auge",                                              rulesApplied: [] },
+  { eva: "sheam",   morph: "she- + am",     heb: "שֶׁ+עַם",  de: "welche das Volk / Gabe der Mutter",                            rulesApplied: [] },
+  { eva: "shear",   morph: "she- + ar",     heb: "שֶׁ+אַר",  de: "welches das Licht / die Heilung ist", relatedTo: { type: "Vokalvariante", eva: "sheor" },  rulesApplied: [] },
+  { eva: "shedy",   morph: "she- + -dy",    heb: "שֶׁדִּי",   de: "das/welches von",                                              rulesApplied: [] },
+  { eva: "sheor",   morph: "she- + or",     heb: "שֶׁאֹר",   de: "das/welches Licht ist",                                        rulesApplied: [] },
+  { eva: "shey",    morph: "she- + -y",     heb: "שֶׁ+יְ",   de: "sein/welches [Licht]",             rulesApplied: [] },
 ];
 
 export const PREF_SHO = [
@@ -379,11 +372,13 @@ export const PREF_SHO = [
 
 export const PREF_T = [
   { eva: "taiin",     morph: "t- + aiin",           heb: "תְּ + עַיִן", de: "sie wird schauen / zur Quelle hin",                    rulesApplied: ["R42"] },
-  { eva: "tcheey", morph: "t- + cheey", heb: "תְּחֵיי", de: "und das Leben", textFunc: "Kolophon", relatedTo: { type: "Vollform", eva: "cheey" }, rulesApplied: [] },
+  { eva: "tcheey",    morph: "t- + cheey",          heb: "תְּחֵיי",    de: "und das Leben", textFunc: "Kolophon", relatedTo: { type: "Vollform", eva: "cheey" }, rulesApplied: [] },
   { eva: "tchey",     morph: "t- + chey",           heb: "תְּחִי",     de: "möge es/sie leben!",                                   rulesApplied: ["R4"] },
-  { eva: "tchody", morph: "t- + chody", heb: "תְּכֹּדִי", de: "und wie von ihm", textFunc: "Eröffnungsterm", note: "FLOS-Textblock", relatedTo: { type: "Vollform", eva: "chody" }, rulesApplied: [] },
+  { eva: "tchody",    morph: "t- + chody",          heb: "תְּכֹּדִי",    de: "und wie von ihm", textFunc: "Eröffnungsterm", note: "FLOS-Textblock", relatedTo: { type: "Vollform", eva: "chody" }, rulesApplied: [] },
+  { eva: "tchol",     morph: "t- + chol",           heb: "תְּ+כֹּל",    de: "sie heilt alles / Universalheilung", register: "medizinisch", relatedTo: { type: "Parallelform", eva: "tchor" }, rulesApplied: [] },
   { eva: "tchor",     morph: "t- + chor",           heb: "תְּחֹר",     de: "sie heilt die Pupille",                                rulesApplied: [], opACandidate: true },
   { eva: "teor",      morph: "t- + or",             heb: "תְּאוֹר",    de: "sie wird heilen",                                      rulesApplied: [] },
+  { eva: "toiin",     morph: "t- + aiin",           heb: "תְּ+עַיִן",   de: "sie heilt das Auge", register: "medizinisch", relatedTo: { type: "Parallelform", eva: "tchor" }, rulesApplied: [] },
   { eva: "told",      morph: "t- + yld",            heb: "תּוֹלֵד",    de: "es erzeugt / bringt hervor",                           rulesApplied: [] },
   { eva: "toror",     morph: "t- + or + or",        heb: "תְּאוֹראוֹר", de: "sie heilt",                                            rulesApplied: [] },
   { eva: "tshaiin",   morph: "t- + sh + aiin",      heb: "תּשׁעַיִן",   de: "du wirst das Auge [behandeln]",                        rulesApplied: [] },
@@ -455,19 +450,21 @@ export const PREF_Y = [
 ];
 
 export const SYNTAX_CHOK = [
+  { eva: "chokain",   morph: "chok + aiin",     heb: "חֹק+עַיִן",  de: "Vorschrift des Auges", relatedTo: { type: "Schwesterform", eva: "chokchy" }, rulesApplied: [] },
   { eva: "chokcheey", morph: "chok + cheey",    heb: "חֹקחֵיי",   de: "Lebensvorschrift",             rulesApplied: [] },
   { eva: "chokchy",   morph: "chok + k- + chy", heb: "חֹקכְּהִי",   de: "Vorschrift der Blässe",        rulesApplied: [] },
+  { eva: "chokeeo",   morph: "chok + e- + o",   heb: "חֹקְאֵאוֹ",   de: "Vorschrift von jenem (unsicher)", relatedTo: { type: "Parallelform", eva: "chokeor" }, rulesApplied: [] },
   { eva: "chokeor",   morph: "chok + e- + or",  heb: "חֹקאֵאוֹר",  de: "Vorschrift des Lichts",        rulesApplied: [] },
   { eva: "choky",     morph: "chok + -ey",      heb: "חֹקֵּי",     de: "die Vorschriften des [Falls]", rulesApplied: [] },
 ];
 
 export const SYNTAX_DAIIN = [
-  { eva: "daiidal", morph: "daiin + dal", heb: "דִּינדַּל", de: "Urteil der Schwäche",                      rulesApplied: [] },
-  { eva: "daiidy",  morph: "daii + -dy",  heb: "דַּיִּדִּי", de: "dessen Urteil",                             relatedTo: { type: "Variante", eva: "daiindy" }, rulesApplied: [] },
-  { eva: "daiiin",  morph: "daiin + -in", heb: "דִּינִין", de: "Urteile",                                  rulesApplied: [] },
-  { eva: "daiim",   morph: "daiin + -m",  heb: "דִּינם",  de: "Urteile",                                  rulesApplied: [] },
-  { eva: "daiindy", morph: "daiin + -dy", heb: "דִּינדִּי", de: "das Urteil dessen",                        rulesApplied: [] },
-  { eva: "daiinol", morph: "daiin + ol", heb: "דִּינעַל", de: "Urteil über [etwas]",                      rulesApplied: [] },
+  { eva: "daiidal", morph: "daiin + dal",     heb: "דִּינדַּל", de: "Urteil der Schwäche",                      rulesApplied: [] },
+  { eva: "daiidy",  morph: "daii + -dy",      heb: "דַּיִּדִּי",  de: "dessen Urteil",                             relatedTo: { type: "Variante", eva: "daiindy" }, rulesApplied: [] },
+  { eva: "daiiin",  morph: "daiin + -in",     heb: "דִּינִין", de: "Urteile",                                  rulesApplied: [] },
+  { eva: "daiim",   morph: "daiin + -m",      heb: "דִּינם",  de: "Urteile",                                  rulesApplied: [] },
+  { eva: "daiindy", morph: "daiin + -dy",     heb: "דִּינדִּי", de: "das Urteil dessen",                        rulesApplied: [] },
+  { eva: "daiinol", morph: "daiin + ol",      heb: "דִּינעַל", de: "Urteil über [etwas]",                      rulesApplied: [] },
   { eva: "daiity",  morph: "daiin + -t + y",  heb: "דִּינתּ",  de: "Urteils-tav / juristische Abschlussform",  rulesApplied: [] },
 ];
 
@@ -490,12 +487,16 @@ export const SYNTAX_DOL = [
 export const SYNTAX_KOL = [
   { eva: "cholar",    morph: "kol + -lo + or",    heb: "כֹּלוֹר",    de: "alles sein Licht",                     rulesApplied: [] },
   { eva: "chololy",   morph: "kol + ol + -y",     heb: "כֹּלעַליְ",   de: "alles über ihm / vollständig darüber", rulesApplied: [] },
+  { eva: "cholor",    morph: "chol + or",         heb: "כָּל-אוֹר",  de: "alles Licht / vollständige Erleuchtung", relatedTo: { type: "Compound", eva: "chol+or" }, rulesApplied: [] },
+  { eva: "chols",     morph: "chol + -s",         heb: "כֹּלְשׁ",     de: "alles was / alles das", note: "Relativpartikel", relatedTo: { type: "Basisform", eva: "chol" }, rulesApplied: [] },
   { eva: "chotshol",  morph: "kol + t- + sheol",  heb: "כֹּתּשְׁאוֹל",  de: "alles-du-wirst-Scheol",                uncertain: true, rulesApplied: [] },
+  { eva: "koldy",     morph: "kol + -dy",         heb: "כֹּל+דִּי",   de: "alles davon / von allem", relatedTo: { type: "Vollform", eva: "kol" }, rulesApplied: [] },
 ];
 
 export const SYNTAX_OR = [
   { eva: "oraiin",    morph: "or + aiin",       heb: "אוֹרעַיִן",    de: "Licht des Auges / Augenheilung",                   rulesApplied: [] },
   { eva: "orair",     morph: "or + aiin + ar",  heb: "אוֹרעַיִןאַר",  de: "Licht-Auge-Licht",                                 textFunc: "Ringstruktur", rulesApplied: [] },
+  { eva: "oral",      morph: "or + -al",        heb: "אֹרעַל",      de: "Licht darüber / auf das Licht", relatedTo: { type: "Vollform", eva: "qokoral" }, rulesApplied: [] },
   { eva: "orchaiin",  morph: "or + k- + aiin",  heb: "אֹרכְּעַיִין",   de: "Licht-wie-Auge",                                   rulesApplied: [] },
   { eva: "oro",       morph: "or + -o",         heb: "אֹראֹ",       de: "Licht-Palindrom / maximale Heilungs-Affirmation",  rulesApplied: [] },
   { eva: "ory",       morph: "or + -y",         heb: "אוֹריְ",      de: "sein Licht / er erleuchtet",                       rulesApplied: [] },
@@ -562,8 +563,8 @@ export const SYNTAX_SHO = [
 ];
 
 export const SYNTAX_SHOL = [
-  { eva: "sholol",    morph: "shol + ol",      heb: "שׁוֹלעַל",   de: "Scheol über [etwas]",  rulesApplied: [] },
-  { eva: "sholor",    morph: "shol + or",       heb: "שׁוֹלאֹר",   de: "Scheol-Licht",         rulesApplied: [] },
+  { eva: "sholol",    morph: "shol + ol", heb: "שׁוֹלעַל",   de: "Scheol über [etwas]",  rulesApplied: [] },
+  { eva: "sholor",    morph: "shol + or", heb: "שׁוֹלאֹר",   de: "Scheol-Licht",         rulesApplied: [] },
 ];
 
 export const SYNTAX_MISC = [
