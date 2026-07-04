@@ -18,6 +18,13 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
 - **lexicon_audit.py** — parst alle `eva`-Felder aus `lexicon-data.js` und
   verifiziert sie gegen den Korpus: Vorkommen, H-Layer-Zahl, Erstbeleg,
   PHANTOM-Flag. `--only-phantoms`, `--min-stars 4`, `--tsv`.
+- **lexicon_edge_check.py** — Lexikon-Randartefakt-Check (OP-A, Maßnahme M2): misst
+  korpusweit, welcher Anteil der Belege jedes Lexikoneintrags an einer Zeilen-Randposition
+  liegt (zeileninitial oder zeilenfinal, wie `extract_tokens.py --positions`). Einträge mit
+  Randanteil über der Schwelle (`--threshold`, default 0.6) und ausreichender Belegzahl
+  (`--min-count`, default 5) gelten als Kandidaten für Streichung/Umwidmung (siehe
+  `README_AUDIT.md` Abschnitt H). `--all` listet alle geprüften Einträge, `--tsv` für
+  maschinenlesbare Ausgabe.
 ## Konventionen (implementiert)
 - Token-Split auf `. - =`; Strip von `! { } * & ,`; `{…}`-Inline-Kommentare wirken als Worttrenner (z.B. {plant}, {figure}, {star}, {root}, {fold}, {gap}, {pond}, {label …}, {Grove's #N}) — Ausnahme: {.} (Grove's "detachable initials") und {&Buchstaben}-Ligaturcodes (z.B. {&T}, {&S}, {&K}) gehören zum Wort und werden nur entfernt, ohne zu trennen.
 - Standalone-Matching, keine Substring-Treffer (ersetzt das
