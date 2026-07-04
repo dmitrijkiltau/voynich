@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Mapping-Dokument
-**EVA → Hebräisch-Aramäisch · Version 9.6.6 · Juli 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.7.0 · Juli 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,22 +30,21 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 **Die Grundhypothese:** Das Voynich-Manuskript ist in **Mischna-Hebräisch mit aramäischen Lehnpartikeln** verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines _hippokratisch-mittelalterlichen Medizintraktats_: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.6.6:**
+**Korrekturen in v9.7.0:**
 
-- CUT-Test Phase 2 (Generativer CUT) ergänzt: erzeugt Lesarten für beliebige EVA-Tokens über die formalisierten Regeln R2 (o-Position), R40, R41
-- Regelabdeckung von Phase 2 wird als Kennzahl berechnet und in OP5 sowie im Markdown-Export ausgewiesen
-- Präfixtabellen konsolidiert: GRAMMAR_PREFIXES ist jetzt einzige Quelle für PREFIX_STRIPPING, REL_CLASS/CONJ_CLASS/PREP_CLASS und die Zeichenmapping-Präfixliste
+- Edge-Check integriert: Randartefakt-Erkennung als neue interaktive Sektion (OP6) mit automatischer Merge-Kandidaten-Analyse
+- API-Endpunkte für JSON-Export ergänzt: Backtest-Statistiken, Gibberish-Analyse, Lexikon und Zeichen-Mapping über dedizierte Routen
 
-### Kernbefunde — Version 9.6.6
+### Kernbefunde — Version 9.7.0
 
 | Eigenschaft | Wert |
 | --- | --- |
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 364 (★★★ oder höher) |
+| Bestätigte Wörter | 365 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 32 / 33 (97%) · 0 Falsch-Positive |
-| Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r/v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
+| Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f36r: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 59 (48 validiert + 11 Kandidaten) |
 
 
@@ -304,7 +303,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (364 Einträge)
+## IV. Bestätigtes Lexikon (365 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -320,7 +319,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f3r P.20 (H/C/F 3/3), f8r P3.17 (H/C 2/2), f9r, f10r, f10v, f15v, f16r, f17v, f20v, f26r, f26v, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f42v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f49v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f93r, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: al
 
@@ -530,48 +529,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f14r P.2 (H/C/F 3/3), f42v P.7 (H/C/F/G 4/4), f56r
 - **Zugehörige Regeln:** R2, R40, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: chokain
-
-- **Wort (EVA-Transkription):** chokain
-- **Hebräische Entsprechung:** חֹק+עַיִן
-- **Typ:** Stammwort
-- **Bedeutung:** Vorschrift des Auges
-- **Linguistischer Kontext:** medizinisch / Schwesterform: chokchy
-- **Sprachschicht:** Mischna-Hebräisch
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r
-- **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: cholor
-
-- **Wort (EVA-Transkription):** cholor
-- **Hebräische Entsprechung:** כָּל-אוֹר
-- **Typ:** Stammwort
-- **Bedeutung:** alles Licht / vollständige Erleuchtung
-- **Linguistischer Kontext:** Compound P.1 / Compound: chol+or
-- **Sprachschicht:** Mischna-Hebräisch
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.1 (H/C/F 3/3, Erstbeleg), f10r P.8 (H/C/F 3/3), f107r P.28 (H/T/F 3/3)
-- **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: chols
-
-- **Wort (EVA-Transkription):** chols
-- **Hebräische Entsprechung:** כֹּלְשׁ
-- **Typ:** Stammwort
-- **Bedeutung:** alles was / alles das
-- **Linguistischer Kontext:** Relativpartikel / Basisform: chol
-- **Sprachschicht:** Mischna-Hebräisch
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f100v T.2 (H/K/V 3/3), f115r P.44 (H/F 2/2)
-- **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
@@ -870,34 +827,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
-### Lexikoneintrag: koldy
-
-- **Wort (EVA-Transkription):** koldy
-- **Hebräische Entsprechung:** כֹּל+דִּי
-- **Typ:** Stammwort
-- **Bedeutung:** alles davon / von allem
-- **Linguistischer Kontext:** Vollform: kol
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f35r P.12 (H/C/F 3/3, Erstbeleg), f54r P.10 (H/C 2/3), f67v1 Y.17 (H/U/V 3/3), f75r, f84v, f93v
-- **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: kshody
-
-- **Wort (EVA-Transkription):** kshody
-- **Hebräische Entsprechung:** כְּ+שׁוֹדֵי
-- **Typ:** Stammwort
-- **Bedeutung:** wie der von Scheol / wie der Sturm
-- **Linguistischer Kontext:** Schwesterform: shody
-- **Sprachschicht:** Mischna-Hebräisch
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.1 (H/F 2/3, Erstbeleg), f37v P.1 (H/F 2/3), f70r2 P.9a (H/F/U/V 4/4)
-- **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
-
 ### Lexikoneintrag: ocho
 
 - **Wort (EVA-Transkription):** ocho
@@ -924,20 +853,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f4v (P.6, P.12, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f20r, f33r, f34r, f34v, f37r, f37v, f39v, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f70r2, f70v2, f75v, f79r, f81r, f85v2, f86v5, f86v6, f89r2, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r, f113r, fRos
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: okoiin
-
-- **Wort (EVA-Transkription):** okoiin
-- **Hebräische Entsprechung:** עַל-כְּ-עַיִן
-- **Typ:** Stammwort
-- **Bedeutung:** auf/wie das Auge
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Mischna-Hebräisch
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.5 (H/C/F 3/3, Erstbeleg), f9r P.2 (H/C/F 3/3), f20v P.11 (H/C/F/U 4/4), f89r2, f90r2
-- **Zugehörige Regeln:** R2, R42, R43
-- **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oky
@@ -1080,20 +995,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
-### Lexikoneintrag: qokchaiin
-
-- **Wort (EVA-Transkription):** qokchaiin
-- **Hebräische Entsprechung:** וְכְּחַיִּין
-- **Typ:** Stammwort
-- **Bedeutung:** und wie das Leben
-- **Linguistischer Kontext:** Vollform: chaiin
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f35r P.13 (H/C/F 3/3, Erstbeleg), f35v P.9 (H/C/F 3/3)
-- **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** A (A-dominant)
-
 ### Lexikoneintrag: ram
 
 - **Wort (EVA-Transkription):** ram
@@ -1177,20 +1078,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-
-### Lexikoneintrag: scheey
-
-- **Wort (EVA-Transkription):** scheey
-- **Hebräische Entsprechung:** שֶׁ+חֵיי
-- **Typ:** Stammwort
-- **Bedeutung:** des Lebens / welches Leben
-- **Linguistischer Kontext:** Vollform: cheey
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f35r P.5 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** A
 
 ### Lexikoneintrag: shalom
 
@@ -1430,34 +1317,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
 
-### Lexikoneintrag: tchol
-
-- **Wort (EVA-Transkription):** tchol
-- **Hebräische Entsprechung:** תְּ+כֹּל
-- **Typ:** Stammwort
-- **Bedeutung:** sie heilt alles / Universalheilung
-- **Linguistischer Kontext:** medizinisch / hier wegen Basisform chol als Stamm-Kompositum geführt / Parallelform: tchor
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f10r P.2 (H/C/F 3/3), f11r P.5 (H/C/F 3/3), f17v, f21r, f21v, f27r, f47r, f49v, f51r, f56r, f58v, f86v3, f105v, f113r
-- **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: toiin
-
-- **Wort (EVA-Transkription):** toiin
-- **Hebräische Entsprechung:** תְּ+עַיִן
-- **Typ:** Stammwort
-- **Bedeutung:** sie heilt das Auge
-- **Linguistischer Kontext:** medizinisch / Parallelform: tchor
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.3 (H/C/F 3/3, Erstbeleg), f102v1 P1.7 (H/F/U 3/3)
-- **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
-
 ### Lexikoneintrag: tolol
 
 - **Wort (EVA-Transkription):** tolol
@@ -1518,41 +1377,14 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chckhor
 - **Hebräische Entsprechung:** חֶכְּחֹר
-- **Typ:** Stammwort
+- **Typ:** Ableitung
+- **Morphologie:** ch- + k- + chor
 - **Bedeutung:** wie das Loch-/Pupillenzeichen
-- **Linguistischer Kontext:** Parallelbildung zu chckhy (ch- + k- + chy) mit chor (Pupille/Höhle) statt chy als Basisstamm / Parallelform: chckhy
+- **Linguistischer Kontext:** Parallelform: chckhy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f35v P.5 (H/C/F 3/3, Erstbeleg), f84v P.29 (H/C/F/V 4/4)
-- **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
-
-### Lexikoneintrag: chcthaiin
-
-- **Wort (EVA-Transkription):** chcthaiin
-- **Hebräische Entsprechung:** חְכְּתַּעַיִן
-- **Typ:** Stammwort
-- **Bedeutung:** wie die vollständige Augen-Heilung
-- **Linguistischer Kontext:** medizinisch / ch-Präfix (wie) + Stammwort cthaiin (כְּתַּעַיִן, vollständige Augen-Heilung) / Vollform: cthaiin
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f35v P.6 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** —
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** A
-
-### Lexikoneintrag: chokeeo
-
-- **Wort (EVA-Transkription):** chokeeo
-- **Hebräische Entsprechung:** חֹקְאֵאוֹ
-- **Typ:** Stammwort
-- **Bedeutung:** Vorschrift von jenem (unsicher)
-- **Linguistischer Kontext:** Parallelbildung zu chokeor (chok + e- + or) ohne finales r; Konfidenz niedrig analog chokeor (2) / Parallelform: chokeor
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f35v P.18 (H/C 2/3, Erstbeleg), f49v P.16 (H/C/F/G/U 5/5)
-- **Zugehörige Regeln:** R2, R43
+- **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
@@ -1569,7 +1401,22 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f6v P.2 (H/C/F/U 4/4), f7r P.10 (H/C/F 3/3), f11v, f13r, f14r, f14v, f16v, f17r, f18r, f19r, f26r, f32v, f33v, f34r, f34v, f39r, f39v, f40v, f41r, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f51r, f54v, f55r, f55v, f66r, f66v, f68v3, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f84r, f84v, f86v4, f86v5, f88v, f89r2, f94v, f95r1, f95r2, f95v2, f102r2, f102v2, f103r, f103v, f104r, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB
+- **Korpus:** AB (B-dominant)
+
+### Lexikoneintrag: chcthaiin
+
+- **Wort (EVA-Transkription):** chcthaiin
+- **Hebräische Entsprechung:** חְכְּתַּעַיִן
+- **Typ:** Ableitung
+- **Morphologie:** ch- + cthaiin
+- **Bedeutung:** wie die vollständige Augen-Heilung
+- **Linguistischer Kontext:** medizinisch / Vollform: cthaiin
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35v P.6 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R41
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
 
 ### Lexikoneintrag: cheotol
 
@@ -3091,6 +2938,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: kshody
+
+- **Wort (EVA-Transkription):** kshody
+- **Hebräische Entsprechung:** כְּ+שׁוֹדֵי
+- **Typ:** Ableitung
+- **Morphologie:** k- + shody
+- **Bedeutung:** wie der von Scheol / wie der Sturm
+- **Linguistischer Kontext:** Schwesterform: shody
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f5r P.1 (H/F 2/3, Erstbeleg), f37v P.1 (H/F 2/3), f70r2 P.9a (H/F/U/V 4/4)
+- **Zugehörige Regeln:** R2, R41, R42, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: kshol
 
 - **Wort (EVA-Transkription):** kshol
@@ -3735,6 +3597,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+
+### Lexikoneintrag: okoiin
+
+- **Wort (EVA-Transkription):** okoiin
+- **Hebräische Entsprechung:** עַל-כְּ-עַיִן
+- **Typ:** Ableitung
+- **Morphologie:** o- + k- + aiin
+- **Bedeutung:** auf/wie das Auge
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f6r P.5 (H/C/F 3/3, Erstbeleg), f9r P.2 (H/C/F 3/3), f20v P.11 (H/C/F/U 4/4), f89r2, f90r2
+- **Zugehörige Regeln:** R2, R41, R42, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: okol
 
@@ -4454,6 +4331,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
+### Lexikoneintrag: qokchaiin
+
+- **Wort (EVA-Transkription):** qokchaiin
+- **Hebräische Entsprechung:** וְכְּחַיִּין
+- **Typ:** Ableitung
+- **Morphologie:** qo- + k- + chaiin
+- **Bedeutung:** und wie das Leben
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35r P.13 (H/C/F 3/3, Erstbeleg), f35v P.9 (H/C/F 3/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** A (A-dominant)
+
 ### Lexikoneintrag: qokcheor
 
 - **Wort (EVA-Transkription):** qokcheor
@@ -5084,6 +4976,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: scheey
+
+- **Wort (EVA-Transkription):** scheey
+- **Hebräische Entsprechung:** שֶׁ+חֵיי
+- **Typ:** Ableitung
+- **Morphologie:** she- + cheey
+- **Bedeutung:** des Lebens / welches Leben
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35r P.5 (H/C/F 3/3, Erstbeleg)
+- **Zugehörige Regeln:** R41
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
+
 ### Lexikoneintrag: sheaiin
 
 - **Wort (EVA-Transkription):** sheaiin
@@ -5250,6 +5157,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: tchol
+
+- **Wort (EVA-Transkription):** tchol
+- **Hebräische Entsprechung:** תְּ+כֹּל
+- **Typ:** Ableitung
+- **Morphologie:** t- + chol
+- **Bedeutung:** sie heilt alles / Universalheilung
+- **Linguistischer Kontext:** medizinisch / Parallelform: tchor
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f10r P.2 (H/C/F 3/3), f11r P.5 (H/C/F 3/3), f17v, f21r, f21v, f27r, f47r, f49v, f51r, f56r, f58v, f86v3, f105v, f113r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: tchor
 
 - **Wort (EVA-Transkription):** tchor
@@ -5276,6 +5198,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f14r P.12 (H/F 2/3, Erstbeleg), f32v P.2 (H/C/F/U 4/4), f42v P.13 (H/C/F 3/3), f103v
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: toiin
+
+- **Wort (EVA-Transkription):** toiin
+- **Hebräische Entsprechung:** תְּ+עַיִן
+- **Typ:** Ableitung
+- **Morphologie:** t- + aiin
+- **Bedeutung:** sie heilt das Auge
+- **Linguistischer Kontext:** medizinisch / Parallelform: tchor
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f9r P.3 (H/C/F 3/3, Erstbeleg), f102v1 P1.7 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -6257,6 +6194,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: chokain
+
+- **Wort (EVA-Transkription):** chokain
+- **Hebräische Entsprechung:** חֹק+עַיִן
+- **Typ:** Ableitung
+- **Morphologie:** chok + aiin
+- **Bedeutung:** Vorschrift des Auges
+- **Linguistischer Kontext:** Schwesterform: chokchy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: chokcheey
 
 - **Wort (EVA-Transkription):** chokcheey
@@ -6285,6 +6237,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** f4v P.7 (C/F/U 3/4, Erstbeleg), f7v P.9 (H/C/F 3/4), f8v P.9 (H/C/F/U 4/4), f14v, f16v, f18r, f30v, f32v, f42r, f49v, f56r, f56v, f68r3, f108r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: chokeeo
+
+- **Wort (EVA-Transkription):** chokeeo
+- **Hebräische Entsprechung:** חֹקְאֵאוֹ
+- **Typ:** Ableitung
+- **Morphologie:** chok + e- + o
+- **Bedeutung:** Vorschrift von jenem (unsicher)
+- **Linguistischer Kontext:** Parallelform: chokeor
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35v P.18 (H/C 2/3, Erstbeleg), f49v P.16 (H/C/F/G/U 5/5)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: chokeor
@@ -6602,6 +6569,36 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
+### Lexikoneintrag: cholor
+
+- **Wort (EVA-Transkription):** cholor
+- **Hebräische Entsprechung:** כָּל-אוֹר
+- **Typ:** Ableitung
+- **Morphologie:** chol + or
+- **Bedeutung:** alles Licht / vollständige Erleuchtung
+- **Linguistischer Kontext:** Compound: chol+or
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f6r P.1 (H/C/F 3/3, Erstbeleg), f10r P.8 (H/C/F 3/3), f107r P.28 (H/T/F 3/3)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: chols
+
+- **Wort (EVA-Transkription):** chols
+- **Hebräische Entsprechung:** כֹּלְשׁ
+- **Typ:** Ableitung
+- **Morphologie:** chol + -s
+- **Bedeutung:** alles was / alles das
+- **Linguistischer Kontext:** Relativpartikel / Basisform: chol
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f100v T.2 (H/K/V 3/3), f115r P.44 (H/F 2/2)
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: chotshol
 
 - **Wort (EVA-Transkription):** chotshol
@@ -6614,6 +6611,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f21v P.6 (H/C/F/U 4/4, Erstbeleg), f49v P.4 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: koldy
+
+- **Wort (EVA-Transkription):** koldy
+- **Hebräische Entsprechung:** כֹּל+דִּי
+- **Typ:** Ableitung
+- **Morphologie:** kol + -dy
+- **Bedeutung:** alles davon / von allem
+- **Linguistischer Kontext:** Vollform: kol
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f35r P.12 (H/C/F 3/3, Erstbeleg), f54r P.10 (H/C 2/3), f67v1 Y.17 (H/U/V 3/3), f75r, f84v, f93v
+- **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
@@ -6646,6 +6658,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+
+### Lexikoneintrag: oral
+
+- **Wort (EVA-Transkription):** oral
+- **Hebräische Entsprechung:** אֹרעַל
+- **Typ:** Ableitung
+- **Morphologie:** or + -al
+- **Bedeutung:** Licht darüber / auf das Licht
+- **Linguistischer Kontext:** Vollform: qokoral
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f36r P.2 (H/C/F 3/3, Erstbeleg), f77r X.6 (H/V/U 3/3), f82v P.29 (H/C/F/V 4/4), f85v2, f88r, f96v, f105r, f105v, fRos
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: orchaiin
 
@@ -8042,7 +8069,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil; **Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil; Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
-- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente. · f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1). · {f6r, f6v, f7v, f9r}:  · f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1). · f8r: Typ 1 (bilateral-Stengel): {plant}-Marker auf jeder Textzeile, wo der Caulis das Schriftfeld unterbricht; alle Zeilen P1.1–P3.20 betroffen (3/3 H/C/F). · f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens. · f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen). · f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig. · f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung. · f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe). · f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3. · f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens. · f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F). · f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS). · f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4). · f22r: Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein. · f22v: Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration — Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels. · f23r: P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen. · f27r: Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen. · f27v: P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens. · f31r: Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster. · f32r: P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v. · f32v: P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4). · f33v: Typ 1 (Horizontal-Mehrsegment): Paragraphen P.1–P.10 enthalten je zwei bis vier {plant}-Marker auf annähernd gleicher Zeilenhöhe; jeder Marker kennzeichnet einen lateralen Pflanzenast oder Blütenknoten. Die Textblöcke werden dadurch in Diagnose-, Brücken- und Prognosesegmente unterteilt. · f34r: Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts). · f35r: Typ 1 (Horizontal-Zweisegment, Variante mit Nachsegment): P.11–P.14 zeigen durchgehend die Struktur [Diagnose-Segment]-{plant}[Nachsegment] (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-) auf vergleichbarer Zeilenhöhe der Fortsetzungszone; P.1–P.10 realisieren dagegen den einfacheren Typ mit rein terminalem {plant} (X-{plant} bzw. X={plant} in P.8) — beide Subtypen koexistieren auf demselben Folio, vergleichbar mit f13v/f32r. · f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
+- **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente. · f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1). · {f6r, f6v, f7v, f9r}:  · f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1). · f8r: Typ 1 (bilateral-Stengel): {plant}-Marker auf jeder Textzeile, wo der Caulis das Schriftfeld unterbricht; alle Zeilen P1.1–P3.20 betroffen (3/3 H/C/F). · f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens. · f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen). · f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig. · f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung. · f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe). · f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone — Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3. · f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens. · f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F). · f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS). · f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4). · f22r: Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein. · f22v: Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration — Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels. · f23r: P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen. · f27r: Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen. · f27v: P.6 (dsho.kchrrr.okeedy-{plant}dchschy-{plant}s!otchdy-) und P.7 (sho.sho.y!kcho.shdy-{plant}dchd-{plant}chschsa-{plant}otchdy-) tragen je drei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment. P.6: 3/4 Konsens (C/F/H; U liest kchrrs statt kchrrr, {plant}-Verteilung einig). P.7: 4/4 Transkriptoren-Konsens. · f31r: Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster. · f32r: P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v. · f32v: P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4). · f33v: Typ 1 (Horizontal-Mehrsegment): Paragraphen P.1–P.10 enthalten je zwei bis vier {plant}-Marker auf annähernd gleicher Zeilenhöhe; jeder Marker kennzeichnet einen lateralen Pflanzenast oder Blütenknoten. Die Textblöcke werden dadurch in Diagnose-, Brücken- und Prognosesegmente unterteilt. · f34r: Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts). · f35r: Typ 1 (Horizontal-Zweisegment, Variante mit Nachsegment): P.11–P.14 zeigen durchgehend die Struktur [Diagnose-Segment]-{plant}[Nachsegment] (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-) auf vergleichbarer Zeilenhöhe der Fortsetzungszone; P.1–P.10 realisieren dagegen den einfacheren Typ mit rein terminalem {plant} (X-{plant} bzw. X={plant} in P.8) — beide Subtypen koexistieren auf demselben Folio, vergleichbar mit f13v/f32r. · f36r: Typ 1 (Horizontal-Mehrsegment) in P.5 realisiert — vier mediale {plant}-Marker auf derselben Bildzeile gliedern die Zeile in aufeinanderfolgende Segmente (s-{plant}...-{plant}r-{plant}chy.sy-{plant}chytaroiin); über P.4–P.8 verteilen sich die Marker zudem vertikal auf unterschiedliche Blatt-/Stielzonen (Typ-2-Aspekt), während P.8 rein terminal mit {plant} schließt. · f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8232,7 +8259,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Kandidat
 - **Name / Fokus:** {plant}-Marker am Paragraphenanfang — neue Strukturvariante in Quire C
 - **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am Paragraphenanfang; Quire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
-- **Empirische Evidenz:** {f1v, f2r, f2v, f3r, f3v, f4r, f4v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f19r, f19v, f20v, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire A) · f18v: {plant}-Marker am Paragraphenanfang (Quire A) · {f26r, f26v, f31r, f33r, f41r, f41v, f42r, f42v, f44r, f44v, f45v, f46v, f47r, f47v, f48v, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53r, f53v, f54r, f54v, f55v, f56r, f56v, f57r, f65v, f66v, f67v2, f87r, f87v, f88r, f88v, f89r1, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95v2, f96r, f96v, f99r, f99v, f100r, f101v2, f102r1, f102v1}: Kein {plant}-Marker am Paragraphenanfang (konform Quire B) · f33v: Kein {plant}-Marker in Paragraphenanfangsposition (P.1–P.11); alle Marker in medialer oder terminaler Paragraphenposition — konform mit dem pre-Quire-C-Muster. P.6 realisiert die dokumentierte Schlussformel-Variante (= unmittelbar vor {plant}); strukturell parallel zu f2r P.7, f11v P.6, f13v P.10 u. a. · f34r: {plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E. · {f36r, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire ?) · f36v: {plant}-Marker am Paragraphenanfang (Quire ?) · {f43v, f48r, f89r2, f89v2, f90r1, f102v2}: {plant}-Marker am Paragraphenanfang (Quire B) · f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
+- **Empirische Evidenz:** {f1v, f2r, f2v, f3r, f3v, f4r, f4v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f19r, f19v, f20v, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f36r}: Kein {plant}-Marker am Paragraphenanfang (konform Quire A) · f18v: {plant}-Marker am Paragraphenanfang (Quire A) · {f26r, f26v, f31r, f33r, f41r, f41v, f42r, f42v, f44r, f44v, f45v, f46v, f47r, f47v, f48v, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53r, f53v, f54r, f54v, f55v, f56r, f56v, f57r, f65v, f66v, f67v2, f87r, f87v, f88r, f88v, f89r1, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95v2, f96r, f96v, f99r, f99v, f100r, f101v2, f102r1, f102v1}: Kein {plant}-Marker am Paragraphenanfang (konform Quire B) · f33v: Kein {plant}-Marker in Paragraphenanfangsposition (P.1–P.11); alle Marker in medialer oder terminaler Paragraphenposition — konform mit dem pre-Quire-C-Muster. P.6 realisiert die dokumentierte Schlussformel-Variante (= unmittelbar vor {plant}); strukturell parallel zu f2r P.7, f11v P.6, f13v P.10 u. a. · f34r: {plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E. · f36v: {plant}-Marker am Paragraphenanfang (Quire ?) · {f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire ?) · {f43v, f48r, f89r2, f89v2, f90r1, f102v2}: {plant}-Marker am Paragraphenanfang (Quire B) · f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8954,7 +8981,7 @@ Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik 
 
 | Kennzahl | Generiert | Corpus | Δ |
 | --- | --- | --- | --- |
-| ∅ Wortlänge | 6.51 | 5.49 | +1.02 |
+| ∅ Wortlänge | 6.51 | 5.48 | +1.03 |
 | H Graphem | 3.999 bit | 4.029 bit | -0.030 bit |
 
 
@@ -9143,7 +9170,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Beispielwörter:** kaiim,dom,daiin,chckhan,ocho·daiin
 - **Syntaktische Funktion:** Abschlussformeln: rechtlich / diagnostisch / Titel
 
-## XI. Sprache A — Quires A–D (f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r/v)
+## XI. Sprache A — Quires A–D (f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f36r)
 
 ### Sprachvergleich — Kernvokabular
 
@@ -9663,6 +9690,13 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Signale und Befunde:** {plant}-Marker in P.1–P.6 und P.8–P.20 durchgehend terminal; P.7 und P.19 ohne {plant}-Marker (reiner Fließtext); P.21 schließt als Kolophonzeile (chor.chor=). Corpus-Erstbelege auf diesem Folio: chckhor, chcthaiin, tchotchor, chkcheean, schokey, chokeeo, qotcheeaiin, roaiin, tcheain, par; qokchaiin (Erstbeleg f35r, dort als Kandidat vorgemerkt) erhält hier dritte Attestierung. chckhor, chcthaiin und chokeeo sind morphologisch klar und mehrfolio-attestiert (R43 erfüllt); tchotchor, schokey, qotcheeaiin, roaiin, tcheain und chkcheean bleiben Einzelfolio-Belege ohne Lexikoneintrag.
 - **Konfidenz-Bewertung:** 1
 
+### Sprache-A-Folio: f36r
+
+- **Folio:** f36r
+- **Pflanze / Inhalt:** Storchschnabel (unsichere Bestimmung)
+- **Signale und Befunde:** {plant}-Marker medial in P.4–P.8, in P.5 vier Marker auf derselben Bildzeile (s-{plant}...-{plant}r-{plant}chy.sy-{plant}chytaroiin); P.8 terminal mit {plant}; P.3 und P.9 mit Kolophon-`=`. Einzelfolio-Hapaxe (nur f36r): qooldy, ytodaly, chytaroiin, ytorory, qoypchol, pchafdan, chcfhal, dolsain. Mehrfolio, aber morphologisch uneindeutig und daher ohne Lexikoneintrag: qorain (f36r/f76r/f103r/f116r; Segmentierung qor+ain vs. qo+rain offen), otaro (f36r/f78r).
+- **Konfidenz-Bewertung:** 1
+
 ## XII. Das Randstern-System
 
 ### Randsterntyp: Rot
@@ -9773,7 +9807,7 @@ Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine domi
 | Regel | Häufigkeit |
 | --- | --- |
 | R40 | 45 |
-| R42 | 22 |
+| R42 | 21 |
 | R8 | 6 |
 | R4 | 1 |
 | R18 | 1 |
@@ -9835,7 +9869,7 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Mapping ist eine starke Le
 
 **Schwere:** hoch · **Status:** offen
 
-Das Mapping beschreibt 59 Grammatikregeln und 364 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
+Das Mapping beschreibt 59 Grammatikregeln und 365 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
 
 _Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur. Zweiphasig: Phase 1 (Lexikon-CUT, sofort umsetzbar) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil. Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige EVA-Tokens — auch nicht lexikalisierte — durch grapheme-genaue Anwendung der tatsächlich maschinenlesbar codierten Regeln. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen — bei vollständiger R1–R30-Abdeckung. Zusätzliche Kontrollmetrik (aus OP-B): Distinktquote der 1-Edit-Content-Nachbarn — Anteil der 597 Content-Paare aus der Nachbar-Selbstähnlichkeitsanalyse, die sich in zwei unabhängig bedeutungstragende Lexikoneinträge auflösen (aktuell 26 %). Der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Phase 1 (Lexikon-CUT) ist als interaktives Analysewerkzeug implementiert (siehe CUT-Test-Sektion); aktueller TopGap-Median: 7 (Seed 42, N=300). Phase 2 ist mit den formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) implementiert — Regelabdeckung 3/59; alle übrigen Regeln (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken generierte Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab._
 
@@ -9884,7 +9918,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Mapping-Dokument · Version 9.6.6 · Juli 2026
-Lexikon: 364 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 32/33 (97%)
+Voynich-Manuskript — Formales Mapping-Dokument · Version 9.7.0 · Juli 2026
+Lexikon: 365 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 32/33 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
