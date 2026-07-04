@@ -6,13 +6,41 @@ Alles weitere befindet sich in der Mapping-Datei und weiteren Quellen.
 
 ## Hilfsmittel
 
-- **Mapping-Datei** (`voynich-mapping-*.md`): kompilierte Datenbasis mit EVA → Hebräisch-Mapping, Lexikon, Grammatikregeln, Korpusbelegen und Konfidenzmodellen. Gilt als normative Arbeitsgrundlage.
-- **Mapping-Folio-Metadaten:** können gegen `https://voynich.kiltau.com/folio/fXXX[r|v].md` geprüft werden
-- **Folio-Transkriptionen:** immer die TXT-Dateien im Projekt verwenden
+Drei Quellen, drei klar getrennte Zuständigkeiten. Die Grenze ist verbindlich:
 
-Die Mapping-Datei ist ein gerenderter Export — kein editierbares Quelldokument. Bestimmte Felder werden beim Build automatisch berechnet.
+| Quelle | Zuständig für | Autorität |
+|---|---|---|
+| **Python-Skripte** (`/mnt/project/`, siehe `README.md`) | ALLE Korpus-Aussagen: Attestierung, Erstbeleg, R43-Konsens, Positionen, CUT-Einzeltoken, Lexikon-Phantom-/Randcheck | **Autoritativ für den Korpus** |
+| **JSON-API** (`https://voynich.kiltau.com/api/…`) | Prüfung gegen den kompilierten Bestandsstand: existiert ein Lexikon-Kandidat schon, welche Regel/Mapping ist definiert, aktuelle Backtest-/OP-Kennzahlen | **Autoritativ für den kompilierten Stand** (versioniert) |
+| **Transkriptionen** (`fXXX[r|v].txt` im Projekt) | Wortlaut/Token-Basis für die Skripte und für Section F (Transkription) | **Autoritativ für den Wortlaut** |
 
-**Automatisch abgeleitete Regeln (niemals manuell setzen, siehe Folio Markdown für Details):** `R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R41`, `R43`, `R58`, `R60`.
+**Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Mapping-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Die von `/api/folio/:slug` mitgelieferte Transkription (Quelle voynich.nu) wird **nicht** für Korpus-Aussagen genutzt — dafür gelten ausschließlich die lokalen TXT.
+
+- **Mapping-Datei** (`voynich-mapping-*.md`): gerenderter RAG-Export des kompilierten Stands (EVA→Hebräisch, Lexikon, Regeln, Belege, Konfidenz). Kein editierbares Quelldokument. Als Offline-/Überblicksreferenz nutzbar; für punktgenaue Bestandsprüfung ist die API vorzuziehen (versionsgenau, strukturiert).
+- **PetersenRef:** `voynich_petersenref.html` (botanische Zuordnung Petersens).
+
+Bestimmte Felder werden beim Build automatisch berechnet und dürfen nicht manuell gesetzt werden.
+
+**Automatisch abgeleitete Regeln (niemals manuell setzen):** `R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R41`, `R43`, `R58`, `R60`.
+
+---
+
+## API-Endpunkte (für den Audit relevant)
+
+Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld; nur mit dem aktuellen Mapping-Stand abgleichen. Fehlende Ressourcen → `404`.
+
+| Endpunkt | Zweck im Audit | Section |
+|---|---|---|
+| `GET /api/folio/:slug` | Bestandsstand eines Folios prüfen (ersetzt den früheren `/folio/fXXX.md`-Abruf; strukturiert, inkl. gespeicherter Metadaten). Bei fehlendem JSON im Chat die Ausgangsbasis. | B |
+| `GET /api/lexicon/:eva` | „Ist dieser Kandidat schon im Lexikon, und wie ist er attestiert?" — Einzel-Lookup vor jedem neuen Section-C-Eintrag. | C |
+| `GET /api/lexicon/search?q=…` | Substring-Suche nach verwandten/kollidierenden Formen (`relatedTo`, `≠`-Disambiguierung). | C |
+| `GET /api/rules` · `GET /api/rules/:id` | Existenz und Definition einer Grammatikregel prüfen, bevor sie in `iconographic.rules` oder Section D referenziert/angelegt wird. | B, D |
+| `GET /api/mapping` | EVA→Hebräisch inkl. Niqqud-Gruppen als Referenz. | allgemein |
+| `GET /api/backtest` | Aktuellen Backtest-Stand (Typ I/II, Prozente, bestehende `entries`) prüfen, um Doppel-Einträge zu vermeiden. | E |
+| `GET /api/cut` | OP5-Aggregatbericht (TopGap-Median, Top-1-Quote, Hotspot-Regeln, Verdict). Für OP5-Status. | F |
+| `GET /api/gibberish/stats` · `GET /api/gibberish/protocol` | Korpus-Entropie / Multi-Run-Protokoll als OP3-Benchmark. | F |
+
+**Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), `/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere ersetzen sie **keine** Skript-basierte Korpusprüfung.
 
 ---
 
@@ -225,8 +253,9 @@ MERKEN: Anders als bei Section C (Lexikon) sind hier **alle Felder manuell pfleg
 
 ## E. Rückwärtstests
 
-Nur bei tatsächlichem Korpusfund. Der Import fügt ausschließlich **Typ-II-Einträge** hinzu — Typ-I-Anker sind eingefroren.
+Nur bei tatsächlichem Korpusfund (verifiziert über die Skripte). Der Import fügt ausschließlich **Typ-II-Einträge** hinzu — Typ-I-Anker sind eingefroren.
 CHECKS sind ausschließlich für Tokens gedacht, die als neue Backtest-Einträge hinzukommen — nicht als Attestierungsnachweis für bereits im Korpus bekannte Wörter.
+Vor dem Anlegen: `GET /api/backtest` prüfen, ob `pred` schon in `entries` steht (sonst `ACTION: UPDATE` statt Neueintrag).
 
 Neue Einträge:
 
@@ -286,7 +315,11 @@ CHECKS:
 
 ---
 
-## F. Open Problems (Status-Update & Neuanlage)
+## F. Open Problems (Status-Update)
+
+Nur Bestands-Updates (keine neuen Open Problems über das Audit-Schema).
+
+Kennzahlen für Status-Begründungen abrufen: **OP5/CUT** → `GET /api/cut` (Verdict, TopGap-Median, Hotspot-Regeln); **OP3/Entropie** → `GET /api/gibberish/stats` und `GET /api/gibberish/protocol`. Der Einzeltoken-CUT bleibt bei `cut.py`.
 
 ```yaml
 TARGET: OP3
@@ -296,51 +329,8 @@ VALUES:
 - teilweise offen|Begründung des neuen Status
 ```
 
-- `TARGET`: OP-Nummer oder -Kürzel (`OP3`, `OP5`, `OP-A`, usw.)
+- `TARGET`: OP-Nummer (`OP3`, `OP5`, usw.)
 - `FIELDS`: `status` und/oder `text`
-- `ACTION`: nur `UPDATE` unterstützt (für Bestands-Einträge)
+- `ACTION`: nur `UPDATE` unterstützt
 
 Der `text`-Wert ersetzt das `problem`-Feld des Open Problems. Das `hypothesis`-Feld bleibt separat und kann über `FIELDS: status|text|hypothesis` mit einem dritten Pipe-Wert aktualisiert werden.
-
-**Neuanlage (`TARGET: NEW`).** Korpusanalysen (Abschnitt G) erzeugen regelmäßig neue Open Problems, die nicht auf ein bestehendes `OPn` aktualisiert werden können. Analog zu Section D (Grammatikregeln) steht dafür ein eigener Anlagepfad zur Verfügung:
-
-```yaml
-TARGET: NEW
-FIELDS: id|title|severity|status|problem|hypothesis
-VALUES:
-- OP-A|Kurztitel|niedrig-mittel|offen|Problembeschreibung …|Arbeitshypothese …
-- OP-B|Kurztitel|niedrig-mittel|geprüft/entlastet|Problembeschreibung …|Arbeitshypothese …
-```
-
-- `id`: freies Kürzel (`OP-A`, `OP-B`, …) oder fortlaufende Nummer (`OP14`); bereits vorhandene `id`-Werte werden übersprungen.
-- `severity`: wie bei Bestandseinträgen (`hoch` | `mittel` | `niedrig-mittel` | `strukturell` | `hoch (methodisch)`).
-- `status`: wie bei Bestandseinträgen (`offen` | `teilweise offen` | `ausstehend` | `moratorium` | `gelöst` | `geschlossen` | `geprüft/entlastet`).
-- Neue Statuswerte benötigen ein Label in `open-problems.content.js` (`status`-Map) und optional eine CSS-Klasse in `OpenProblemsSection.svelte`, sonst wird der Rohwert angezeigt.
-
----
-
-## G. Korpusanalyse (Analyse-Artefakt)
-
-Die Abschnitte B–F sind folio-skopiert: jeder Import bezieht sich auf ein einzelnes Folio, einen Lexikoneintrag, eine Regel oder einen Rückwärtstest-Fall. Korpusweite Analysen (Zeilenpositions-Statistik, Nachbar-Selbstähnlichkeit, Entropie-Messungen u. ä.) haben dagegen keinen Folio-Bezug — sie werten den gesamten H-Layer-Korpus (oder eine definierte Teilmenge, z. B. Currier A/B) aus.
-
-Für diesen Fall gibt es **keinen eigenen Import-`TARGET`**. Stattdessen gilt:
-
-1. Das Analyse-Tool lebt in `scripts/audit_tools/` (Beispiele: `neighbor_selfsim.py`, `op_b_test.py`, `op_b_satellite.py`, `stolfi.py`).
-2. Ergebnisse münden **direkt** in die betroffenen Ziel-Artefakte, ohne den Umweg über ein Folio:
-   - Neue oder aktualisierte Open Problems → Abschnitt F (inkl. `TARGET: NEW`).
-   - Neue Kontrollmetriken für bestehende Open Problems (z. B. OP5) → als Ergänzung im `hypothesis`-Feld.
-   - Rückwärtstest-relevante Einzelfunde → Abschnitt E (`TARGET: BACKTEST`).
-3. Das Analyseregister (Grundlage, verwendete Tools, Kennzahlen, Schlussfolgerung) wird dokumentativ festgehalten (z. B. als `audit.txt`-artiges Protokoll) und ist kein eigenständiges Ziel-Schema — es dient nur als Nachweis für die daraus abgeleiteten F/E-Änderungen.
-
-Ein Korpusanalyse-Befund ohne klare Zuordnung zu einem Open Problem oder Rückwärtstest-Eintrag wird nicht importiert.
-
----
-
-## H. Randallograph-Normalisierung (Vorstufe der morphologischen Lesung)
-
-Positionsgebundene Randallographen sind eine orthographische Schicht **über** der Linguistik, kein lexikalisches Signal (siehe OP-A). Vor jeder morphologischen Lesung eines Tokens gilt daher als verbindliche Vorstufe:
-
-- **Zeilenfinal `-m`** und **zeileninitial `p-`/`f-`/`t-`/`y-`** werden als positionsgebundene Allographen behandelt, nicht als eigenständige Morpheme.
-- Kein Token, das ausschließlich aus einer Randposition belegt ist, erhält allein deswegen einen Lexikoneintrag (Abschnitt C).
-- Lexikon-Randartefakt-Check: Stämme/Präfixe, die zu > 60 % aus Randpositionen belegt sind, gelten als Kandidaten für Streichung/Umwidmung und sind vor Aufnahme ins Lexikon entsprechend zu prüfen.
-- Die Normalisierung wird dokumentiert, nicht am Token selbst geändert — Transkriptionen bleiben unangetastet.
