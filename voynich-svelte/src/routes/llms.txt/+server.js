@@ -14,7 +14,7 @@ export function GET({ url }) {
 		'> verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer.',
 		'',
 		'## Seiten',
-		`- [Startseite](${origin}/): Übersetzer, Drei-Säulen-Übersicht, Referenzen`,
+		`- [Startseite](${origin}/): Übersetzer, Zusammenfassung, Drei-Säulen-Übersicht, Referenzen`,
 		`- [Folios](${origin}/folios): Folioregister — ${FOLIO_PAGES.reduce((s, p) => s + p.pages.length, 0)} erfasste Folios, ${STATS.foliosAnalyzed} analysiert (${STATS.folioCoverage}%)`,
 		`- [Lexikon](${origin}/lexikon): ${STATS.lexicon} bestätigte Wörter + Kandidaten, mit EVA-Transkription, Morphologie, Belegen`,
 		`- [Grammatik](${origin}/grammatik): ${RULES.length} Grammatikregeln (${STATS.validatedRules} validiert), Wortarten, Morphologie, Paradigmen`,

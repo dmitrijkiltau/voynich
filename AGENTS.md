@@ -260,23 +260,21 @@ Do not duplicate Markdown generation logic elsewhere.
 
 # Update Workflows
 
-## Homepage Summary Updates
+## Homepage Intro Updates
 
-Files:
+Three distinct, non-redundant homepage sections — keep their roles separate when editing:
 
 ```text
-  @voynich-svelte/src/lib/components/sections/home/hero.content.js
-  @voynich-svelte/src/lib/components/sections/home/three-pillars.content.js
+  @voynich-svelte/src/lib/components/sections/home/hero.content.js            → HERO_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/summary.content.js        → SUMMARY_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/three-pillars.content.js  → THREE_PILLARS_CONTENT
 ```
 
-Update:
+* `hero.content.js` — the headline hypothesis + flagship KPIs (lexicon, rules, backtest, false positives).
+* `summary.content.js` — a short intro plus the *other* key numbers (folios analyzed, CUT coverage, edge-check candidates, open problems), each linked to its section.
+* `three-pillars.content.js` — the reason this project exists: three methodological differentiators, each linked to its route.
 
-```js
-  HERO_CONTENT
-  THREE_PILLARS_CONTENT
-```
-
-`SummarySection.svelte` / `summary.content.js` are no longer used by any route — do not update them.
+Do not let these three duplicate the same numbers or arguments — pick whichever file matches the new content's role.
 
 ---
 

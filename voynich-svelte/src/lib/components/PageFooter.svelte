@@ -19,6 +19,9 @@
 		<Button variant="outline" size="xs" onclick={exportMarkdown} title="Markdown-Export in neuem Tab öffnen">
 			Markdown
 		</Button>
+		<Button variant="outline" size="xs" onclick={() => goto('/api')} title="REST-API-Endpunkte">
+			API
+		</Button>
 	</div>
 
 	<p class="footer-ordering">{@html C.orderingHtml}</p>

@@ -66,7 +66,7 @@ npm run check:watch
   src/routes/
   ├── +error.svelte          # Custom 404 error page
   ├── +layout.svelte         # Root layout (header, command palette, context panel, float bar)
-  ├── +page.svelte           # Home page (hero, three pillars, translator, references)
+  ├── +page.svelte           # Home page (hero, summary, three pillars, translator, references)
   ├── api/                    # JSON API endpoints (see "API Routes" below and /api.md)
   ├── api.md/
   │   └── +server.js          # GET endpoint: self-documenting JSON-API reference as Markdown

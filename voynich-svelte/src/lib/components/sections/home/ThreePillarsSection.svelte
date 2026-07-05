@@ -1,5 +1,4 @@
 <script>
-  import { STATS } from '$lib';
   import { THREE_PILLARS_CONTENT as C } from './three-pillars.content.js';
 </script>
 
@@ -10,8 +9,8 @@
     {#each C.pillars as pillar (pillar.title)}
       <div class="pillar-card reveal">
         <h3>{pillar.title}</h3>
-        <p><strong>{@html typeof pillar.strongHtml === 'function' ? pillar.strongHtml(STATS) : pillar.strongHtml}</strong></p>
-        <p>{@html typeof pillar.descHtml === 'function' ? pillar.descHtml(STATS) : pillar.descHtml}</p>
+        <p><strong>{@html pillar.strongHtml}</strong></p>
+        <p>{@html pillar.descHtml}</p>
         {#if pillar.link}
           <a href={pillar.link} class="pillar-cta">{pillar.linkLabel}</a>
         {/if}

@@ -2,6 +2,7 @@
 	import { STATS, pageTitle } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import HeroSection from '$lib/components/sections/home/HeroSection.svelte';
+	import SummarySection from '$lib/components/sections/home/SummarySection.svelte';
 	import ThreePillarsSection from '$lib/components/sections/home/ThreePillarsSection.svelte';
 	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
 	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
@@ -34,7 +35,8 @@
 <PageShell
 	{hero}
 >
-	<ThreePillarsSection />
 	<TranslatorSection bind:input={evaBar.text} />
+	<ThreePillarsSection />
 	<ReferencesSection onInsert={evaBar.insert} />
+	<SummarySection />
 </PageShell>

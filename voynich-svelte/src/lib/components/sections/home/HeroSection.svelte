@@ -14,7 +14,7 @@
 
   <p class="hero-intro">{@html C.introHtml}</p>
 
-  <p>{@html C.frameworkHtml(STATS)}</p>
+  <p>{@html C.frameworkHtml()}</p>
   
   <button class="cmd-bar" onclick={openPalette}>
 		<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>

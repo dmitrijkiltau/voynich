@@ -3,27 +3,24 @@ export const THREE_PILLARS_CONTENT = {
   pillars: [
     {
       title: 'Regelbasiert & eingefroren',
-      strongHtml: (/** @type {{ rules: number, validatedRules: number }} */ s) =>
-        `${s.rules} Grammatikregeln mit Statusverfolgung`,
-      descHtml: (/** @type {{ validatedRules: number, rules: number }} */ s) =>
-        `Jede Übersetzungshypothese muss das gesamte Regelwerk bestehen. ${s.validatedRules} Regeln sind durch mindestens zwei unabhängige Folio-Belege validiert; ${s.rules - s.validatedRules} sind als Kandidaten markiert und unterliegen einer Bestätigungsfrist (Regel R43). Neue Funde können bestehende Regeln nicht nachträglich ausweiten. Das Grundgerüst ist eingefroren.`,
+      strongHtml: 'Das Grundgerüst kann nicht nachträglich passend gemacht werden.',
+      descHtml: 'Jede Übersetzungshypothese muss das gesamte Regelwerk bestehen. Neue Funde dürfen bestehende Regeln nicht ausweiten — was einmal validiert ist, ist eingefroren.',
       link: '/grammatik',
-      linkLabel: 'Regeln & Validierung prüfen →',
+      linkLabel: '→ Regeln ansehen',
     },
     {
       title: 'Statistisch kontrolliert',
-      strongHtml: 'GibberishTest: aktiver Schutz gegen Overfitting',
-      descHtml: (/** @type {{ gibberishRate: string }} */ s) =>
-        `Ein stochastischer Generator produziert Pseudowörter mit echter Voynich-Bigramm-Statistik und testet, ob das Framework sie fälschlich als hebräisch-aramäisch wertet. Aktueller Testwert: <strong>${s.gibberishRate}</strong> (Ziel: ≤ 10 %). Die Entropie-Abweichung auf Graphem-Ebene (OP3 H1) wird durch das Slot-System (R41) erklärt (ΔH_Grammatik = −0,007 bit). Die Konditionalentropie (H2) bleibt jedoch unter dem hebräischen Referenzwert — OP3 ist teilweise offen (v9.5.6).`,
+      strongHtml: 'Das Framework versucht aktiv, sich selbst zu widerlegen.',
+      descHtml: 'Pseudowörter, Rückwärtstests und Exklusivitätsmessungen prüfen laufend, ob das Regelwerk beliebig ist. Alle Testwerte und offenen Probleme sind öffentlich.',
       link: '/validierung',
-      linkLabel: 'Validierung & Backtests ansehen →',
+      linkLabel: '→ Zur Validierung',
     },
     {
       title: 'Text-Bild-Konvergenz',
-      strongHtml: 'Die Illustrationen sind Teil des medizinischen Befunds',
-      descHtml: '21 von 21 analysierten Folios zeigen systematische Pflanzenteil-Annotation: Rote, flächig ausgefüllte Wurzelbereiche sind ausnahmslos textfrei. Blattbereiche (FOLIUM) sind in 25 von 25 Folios ohne Text und kein einziger Gegenbeleg. Das Bild kodiert pharmakologische Information, es ist kein Ornament.',
+      strongHtml: 'Die Illustrationen sind Teil des Befunds, kein Ornament.',
+      descHtml: 'Pflanzenteil-Annotationen und textfreie Bildzonen folgen manuskriptweit denselben Konventionen — das Bild kodiert pharmakologische Information, die der Text benennt.',
       link: '/folios',
-      linkLabel: 'Alle Folios durchsuchen →',
+      linkLabel: '→ Folios durchsuchen',
     },
   ],
 };

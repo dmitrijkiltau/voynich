@@ -8,6 +8,7 @@ import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
+import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
 import { computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
@@ -118,12 +119,8 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Gibberish-Test-, CUT-Test-, Randartefakt- und Rückwärtstest-Intro gestrafft (Audit v9.7.1)',
-    'Arbeitshypothesen in Offene Probleme (OP3, OP5, OP-A, OP-B) als Akkordeon eingeklappt',
-    'Doppelte Merge-Kandidaten-Aufzählung in OP-A entfernt',
-    'Versionsangaben aus Sektionsüberschriften entfernt',
-    'Verweise auf Rückwärtstest, CUT-Test und Gibberish-Test von /methodik nach /validierung korrigiert (Startseite, Hero-Kennzahlen, Sitemap, llms.txt)',
-    'Markdown-Export synchronisiert',
+		'Pfad für Validierungen wie Rückwärtstest, CUT-Test und Gibberish-Test von /methodik nach /validierung verschoben',
+    'Arbeitshypothesen in Offene Probleme (OP3, OP5, OP-A, OP-B) als Akkordeon eingeklappt und doppelte Merge-Kandidaten-Aufzählung in OP-A entfernt',
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
@@ -150,6 +147,7 @@ export const STATS = {
   foliosAnalyzed: _folioTotals.totalDone + _folioTotals.totalConfirmed,
   foliosTotal: _folioTotals.totalAnalyzable,
   folioCoverage: Math.round(_folioTotals.pctAnalyzed),
+  openProblemsCount: OPEN_PROBLEMS.length,
 };
 
 export const PAGE_FOOTER_SUBTITLE =

@@ -1,8 +1,8 @@
 export const HERO_CONTENT = {
   title: 'Ein formales Framework zur Analyse des Voynich-Manuskripts',
-  introHtml: 'Das Voynich-Manuskript ist bis heute nicht entziffert. Dieses Projekt entwickelt eine <strong>falsifizierbare Lesehypothese</strong> auf Basis von Mischna-Hebräisch und jüdisch-aramäischen Lehnpartikeln. Kodiert in einem konsonantischen Alphabet mit Niqqud-Vokalmarkierungen, strukturiert als mittelalterlicher Medizintraktat im hippokratischen Schema: Diagnose → Symptom → Therapie → Prognose.',
-  frameworkHtml: (/** @type {{ rules: number, lexicon: number }} */ s) =>
-    `Das ist keine Entzifferungs-Behauptung. Es ist ein regelbasiertes, statistisch gehärtetes Framework mit ${s.rules} formalen Grammatikregeln, ${s.lexicon} bestätigten Lexemen und einem laufenden Falsifikationsprotokoll, welches alle offenen Widersprüche transparent dokumentiert.`,
+  introHtml: 'Das Voynich-Manuskript ist bis heute nicht entziffert. Dieses Projekt prüft eine konkrete Lesehypothese: Mischna-Hebräisch mit jüdisch-aramäischen Lehnpartikeln, geschrieben in einem konsonantischen Alphabet mit Niqqud-Vokalmarkierungen — strukturiert als medizinischer Traktat im hippokratischen Schema Diagnose → Symptom → Therapie → Prognose.',
+  frameworkHtml: () =>
+    'Keine Entzifferungs-Behauptung, sondern ein überprüfbares Regelwerk: Jede Lesart muss dieselben Grammatikregeln bestehen, jede Vorhersage ist dokumentiert, jeder offene Widerspruch einsehbar.',
   kpis: [
     {
       href: '/lexikon',
