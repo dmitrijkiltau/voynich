@@ -7,7 +7,6 @@
 	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
 	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
-	import Box from '$lib/components/Box.svelte';
 	import CardAccent from '$lib/components/CardAccent.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
@@ -42,14 +41,6 @@
 				</CardAccent>
 			{/each}
 		</div>
-
-		<Box variant="hl" title="Korrekturen in v{STATS.version}">
-			<ul>
-				{#each STATS.changelog as change, index (index)}
-					<li>{change}</li>
-				{/each}
-			</ul>
-		</Box>
 	</section>
 
 	<MethodologySection />

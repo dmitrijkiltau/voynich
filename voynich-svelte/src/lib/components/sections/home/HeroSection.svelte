@@ -13,14 +13,7 @@
   <h1>{C.title}</h1>
 
   <p class="hero-intro">{@html C.introHtml}</p>
-
-  <p>{@html C.frameworkHtml()}</p>
   
-  <button class="cmd-bar" onclick={openPalette}>
-		<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>
-		<kbd class="cmd-kbd">⌘K</kbd>
-	</button>
-
   <div class="kpi-grid">
     {#each C.kpis as kpi (kpi.href + kpi.label)}
       <a href={kpi.href} class="kpi-card">
@@ -32,6 +25,13 @@
       </a>
     {/each}
   </div>
+
+  <p>{@html C.frameworkHtml()}</p>
+
+  <button class="cmd-bar" onclick={openPalette}>
+		<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>
+		<kbd class="cmd-kbd">⌘K</kbd>
+	</button>
 
   <div class="hero-ctas">
     {#each C.ctas as cta (cta.href)}
@@ -56,7 +56,7 @@
     line-height: 1.2;
     margin-bottom: 1.2rem;
     color: var(--red);
-    max-width: 700px;
+    max-width: 560px;
     margin-left: auto;
     margin-right: auto;
   }
@@ -68,7 +68,6 @@
     line-height: 1.65;
     max-width: 680px;
     margin: 0 auto 1rem;
-    text-align: left;
   }
 
   .hero p:last-of-type {
@@ -86,7 +85,7 @@
 		cursor: pointer;
 		transition: all var(--t-norm);
 		font-family: var(--font-serif);
-		margin: 1.5rem auto 0;
+		margin: 1.5rem auto;
 
 		&:hover {
 			border-color: var(--gold);
@@ -117,7 +116,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    margin: 3rem auto 2rem;
+    margin: 2rem auto;
 
     @media (max-width: 768px) {
       grid-template-columns: repeat(2, 1fr);
