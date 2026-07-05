@@ -7,6 +7,9 @@ Project conventions (v8.8.x):
 - Corpus files: /mnt/project/fNNN[rv][N].txt (Stolfi interlinear, zero-padded)
 - Locus lines:  <fXv.P.1;H>  text...   (transcriptors H, C, F, D, U, N, ...)
 - Token delimiters: . - =   |  Strip characters: ! { } * & , whitespace
+  ('-' = Phrasenende, '=' = Paragraphenende; fuer die reine Tokenisierung
+  wirken beide als Worttrenner, split_phrases()/folio_phrases() liefern
+  zusaetzlich die Grenzsemantik)
 - {...} inline comments act as word separators (e.g. {plant}, {figure}, {star},
   {root}, {fold}, {gap}, {pond}, {label ...}, {Grove's #N}) - exceptions: {.} (Grove's
   "detachable initials") and {&letters} ligature codes (e.g. {&T}, {&S}, {&K})
@@ -115,6 +118,58 @@ def tokenize(text):
         if t and not all(c in "*?" for c in t):
             out.append(t)
     return out
+
+def split_phrases(text):
+    """Locus text -> list of (tokens, boundary) phrase segments.
+
+    Stolfi semantics: '-' = Phrasenende, '=' = Paragraphenende.
+    boundary is '-' or '=' for marked phrase/paragraph ends, or None for the
+    trailing segment of a locus line without a marker (line continues or no
+    marker in the source). Token cleaning is identical to tokenize(); empty
+    segments (e.g. from a line-final marker) are dropped.
+    """
+    text = INTRAWORD_BRACE_RE.sub("", text)   # {.} / {&T} etc.: strip only
+    text = BRACE_RE.sub(".", text)            # remaining {...} act as separators
+    out = []
+    for m in re.finditer(r"([^\-=]*)([\-=]+|$)", text):
+        seg, delim = m.group(1), m.group(2)
+        if not seg and not delim:
+            continue
+        toks = []
+        for t in re.split(r"[.]+", seg):
+            t = t.strip(STRIP_CHARS).replace("!", "").replace(",", "")
+            if t and not all(c in "*?" for c in t):
+                toks.append(t)
+        boundary = delim[0] if delim else None
+        if "=" in delim:
+            boundary = "="            # '=' dominates in mixed runs like '-='
+        if toks:
+            out.append((toks, boundary))
+        if not delim:                 # end of string reached
+            break
+    return out
+
+def folio_phrases(folio, transcriptor=None, layer_prefix=None):
+    """Phrase-segmented tokens of a folio (Stolfi '-'/'=' aware).
+
+    Returns a list of (locus, transcriptor, phrase_index, tokens, boundary)
+    where phrase_index counts phrases within the locus line (1-based),
+    tokens is the cleaned token list of the phrase and boundary is
+    '-' (Phrasenende), '=' (Paragraphenende) or None (kein Marker).
+    Sanity: the concatenation of all phrase token lists of a locus line is
+    identical to tokenize(text) - segmentation is unchanged, only boundary
+    information is added.
+    """
+    path = folio_file(folio)
+    result = []
+    for fol, locus, tr, text in iter_locus_lines(path):
+        if transcriptor and tr != transcriptor:
+            continue
+        if layer_prefix and not locus.startswith(layer_prefix):
+            continue
+        for pidx, (toks, boundary) in enumerate(split_phrases(text), 1):
+            result.append((locus, tr, pidx, toks, boundary))
+    return result
 
 def is_certain(token):
     """True if the token contains no uncertain characters (* ?)."""

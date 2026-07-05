@@ -79,7 +79,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	// Each non-empty line in `input` is one paragraph.
 
 	const paragraphs = $derived(
-		input.split('\n').map(s => s.trim()).filter(Boolean)
+		input.split(/[\n=]+/).map(s => s.trim()).filter(Boolean)
 	);
 
 	const paraResults = $derived(
@@ -89,29 +89,69 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 			const loadedInfo = (input === _inputFromLoad) ? loadedParaInfos?.[i] : null;
 			const results = words.map((w, j) => {
 				const lt = loadedInfo?.tokens?.[j];
-				const match = lt?.word === w;
+				let wordText = w;
+				/** @type {import('$lib/eva-utils.js').EvaMarker[]} */
+				const extraMarkers = [];
+				while (wordText.endsWith('-') || wordText.endsWith('=')) {
+					if (wordText.endsWith('-')) {
+						wordText = wordText.slice(0, -1);
+						if (!extraMarkers.includes('lineEnd')) extraMarkers.push('lineEnd');
+					}
+					if (wordText.endsWith('=')) {
+						wordText = wordText.slice(0, -1);
+						if (!extraMarkers.includes('colophon')) extraMarkers.push('colophon');
+					}
+				}
+				const match = lt?.word === wordText;
 				return {
-					word: w,
-					lookup: lookupWord(w),
-					grammar: checkWordGrammar(w),
-					/** @type {import('$lib/eva-utils.js').EvaMarker[]} */
-					postMarkers: match ? (lt?.postMarkers ?? []) : [],
+					word: wordText,
+					lookup: lookupWord(wordText),
+					grammar: checkWordGrammar(wordText),
+					postMarkers: match ? (lt?.postMarkers ?? []) : extraMarkers,
 					uncertain: match ? (lt?.uncertain ?? false) : false,
 				};
 			});
 			const knownCount = results.filter(r => r.lookup).length;
-			return { id: loadedInfo?.id ?? `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length };
+			const isLineEnd = results.some(r => r.postMarkers.includes('lineEnd'));
+			const isColophon = results.some(r => r.postMarkers.includes('colophon'));
+			return { id: loadedInfo?.id ?? `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length, isLineEnd, isColophon };
 		})
 	);
 
 	const totalWords = $derived(paraResults.reduce((s, p) => s + p.totalCount, 0));
 	const totalKnown = $derived(paraResults.reduce((s, p) => s + p.knownCount, 0));
 
-	let hideUnknown = $state(false);
+	// ── Paragraph/title grouping ──────────────────────────────────────────────
+	// Phrases (P.n) are grouped into paragraphs, and titles (T.n) into their own
+	// single-phrase group, at the manuscript's `=` marker (colophon post-marker):
+	// consecutive phrases share one group until a colophon closes it. Without a
+	// loaded folio structure to source that marker from, every phrase closes its
+	// own paragraph.
+	const analysis = $derived.by(() => {
+		const usingLoadedStructure = Boolean(input === _inputFromLoad && _inputFromLoad && loadedParaInfos?.length);
+		let closed = true;
+		let paraNum = 0;
+		let titleNum = 0;
+		let paragraphCount = 0;
+		let titleCount = 0;
+		let phraseCount = 0;
+		const groupHeaders = paraResults.map(p => {
+			const isTitle = p.id.startsWith('T');
+			let header = null;
+			if (closed) {
+				header = isTitle ? C.panels.titleLabel(++titleNum) : C.panels.paragraphLabel(++paraNum);
+				isTitle ? titleCount++ : paragraphCount++;
+			}
+			if (!isTitle) phraseCount++;
+			closed = !usingLoadedStructure || p.isColophon;
+			return header;
+		});
+		return { groupHeaders, paragraphCount, titleCount, phraseCount };
+	});
 
 	// ── Accordion state ───────────────────────────────────────────────────────
-	// Index of the currently open paragraph; -1 = all collapsed.
-	let openPara = $state(0);
+	// Index of the currently open phrase; -1 = all collapsed.
+	let openPhrase = $state(0);
 	let accordionEl = $state(/** @type {HTMLElement | null} */ (null));
 
 	// ── Folio loader ──────────────────────────────────────────────────────────
@@ -190,12 +230,17 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		if (localData) {
 			const infos = extractParaInfosFromJson(localData);
 			if (infos?.length) {
-				const text = infos.map(info => info.tokens.map(t => t.word).join(' ')).join('\n');
+				const text = infos.map(info => info.tokens.map(t => {
+				let w = t.word;
+				if (t.postMarkers.includes('lineEnd')) w += '-';
+				if (t.postMarkers.includes('colophon')) w += '=';
+				return w;
+			}).join(' ')).join('\n');
 				_inputFromLoad = text;
 				input = text;
 				loadedParaInfos = infos;
 				loadedFolioId = pageId;
-				openPara = 0;
+				openPhrase = 0;
 				folioMsg  = C.folioStatus.local(pageId, infos.length);
 				folioType = 'ok';
 				return;
@@ -293,10 +338,10 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 									variant="ghost"
 									size="2xs"
 									mono
-									active={openPara === i}
+									active={openPhrase === i}
 									activeVariant="soft"
 									tone="warning"
-									onclick={() => { openPara = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}
+									onclick={() => { openPhrase = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}
 								>{info.id}</Button>
 							{/each}
 						</div>
@@ -317,44 +362,41 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 
 					<!-- Accordion control bar -->
 					<div class="para-acc-bar">
-						<span class="lbl-2xs panel-label">
-							{C.panels.analysis}
-							{#if paraResults.length > 1}
-								<span class="para-acc-count">{C.panels.paragraphCount(paraResults.length)}</span>
-							{/if}
-						</span>
-						<div class="para-acc-controls">
-							<label class="lbl-2xs hide-unknown-toggle">
-								<input type="checkbox" bind:checked={hideUnknown} />
-								<span>{C.panels.hideUnknown}</span>
-							</label>
+						<span class="lbl-2xs panel-label">{C.panels.analysis}</span>
+						<div class="para-acc-chips">
+							<Chip mono>{C.panels.paragraphCountLabel(analysis.paragraphCount)}</Chip>
+							<Chip mono>{C.panels.titleCountLabel(analysis.titleCount)}</Chip>
+							<Chip mono>{C.panels.phraseCountLabel(analysis.phraseCount)}</Chip>
 						</div>
 					</div>
 
 					{#each paraResults as p, i (i)}
+						{#if analysis.groupHeaders[i]}
+							<div class="para-group-hd">{analysis.groupHeaders[i]}</div>
+						{/if}
 						<div class="para-item">
 
-							<!-- Accordion header (only when multiple paragraphs) -->
+							<!-- Accordion header (only when multiple phrases) -->
 							{#if paraResults.length > 1}
 								<Button
 									variant="ghost"
 									size="sm"
 									fullWidth
-									active={openPara === i}
+									active={openPhrase === i}
 									activeVariant="soft"
 									tone="default"
-									onclick={() => { openPara = openPara === i ? -1 : i; }}
-									aria-expanded={openPara === i}
+									onclick={() => { openPhrase = openPhrase === i ? -1 : i; }}
+									aria-expanded={openPhrase === i}
 								>
-									<span class="para-hd-chevron">{openPara === i ? '▼' : '▶'}</span>
-									<span class="para-hd-id">{p.id}</span>
-									<span class="para-hd-preview">{p.raw.length > 60 ? p.raw.slice(0, 60) + '…' : p.raw}</span>
+									<span class="para-hd-chevron">{openPhrase === i ? '▼' : '▶'}</span>
+									<span class="para-hd-id">{C.panels.phraseLabel(i + 1)}</span>
+									<span class="para-hd-preview">{p.raw.length > 60 ? p.raw.slice(0, 60) + '…' : p.raw}{p.isColophon ? '=' : ''}</span>
 									<span class="para-hd-cov" title={C.paraCountTitle(p.knownCount, p.totalCount)}>{p.knownCount}/{p.totalCount}</span>
 								</Button>
 							{/if}
 
 							<!-- Accordion body -->
-							{#if paraResults.length === 1 || openPara === i}
+							{#if paraResults.length === 1 || openPhrase === i}
 								<div class="para-body" transition:slide={{ duration: 150 }}>
 
 									<!-- Hebrew -->
@@ -444,7 +486,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 													</tr>
 												</thead>
 												<tbody>
-													{#each (hideUnknown ? p.results.filter(r => r.lookup) : p.results) as r, j ('g-' + p.id + '-' + r.word + '-' + j)}
+													{#each p.results as r, j ('g-' + p.id + '-' + r.word + '-' + j)}
 														<tr class:row-unknown={!r.lookup}>
 															<td class="g-eva" class:g-eva--uncertain={r.uncertain}>{r.word}</td>
 															<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
@@ -737,21 +779,20 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		border-bottom: 1px solid var(--parch-dk);
 	}
 
-	.para-acc-count {
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		color: var(--ink-f);
-		margin-left: .2rem;
-		font-variant: normal;
-		text-transform: none;
-		letter-spacing: 0;
-	}
-
-	.para-acc-controls {
+	.para-acc-chips {
 		display: flex;
 		align-items: center;
-		gap: .55rem;
-		flex-shrink: 0;
+		gap: .3rem;
+	}
+
+	.para-group-hd {
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		letter-spacing: .08em;
+		color: var(--ink-l);
+		background: rgba(0, 0, 0, .035);
+		padding: .3rem .75rem;
+		border-bottom: 1px solid var(--parch-dk);
 	}
 
 	.para-item {
@@ -775,12 +816,13 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	}
 
 	.para-hd-id {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-sm);
+		letter-spacing: .04em;
 		color: var(--gold);
 		font-weight: 700;
 		flex-shrink: 0;
-		min-width: 3.5ch;
+		white-space: nowrap;
 	}
 
 	.para-hd-preview {
@@ -958,25 +1000,6 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 			letter-spacing: .08em;
 			white-space: nowrap;
 		}
-	}
-
-	/* ── Hide-unknown toggle ──────────────────────────── */
-
-	.hide-unknown-toggle {
-		display: flex;
-		align-items: center;
-		gap: .3rem;
-		cursor: pointer;
-		user-select: none;
-
-		& input[type="checkbox"] {
-			accent-color: var(--gold);
-			width: .85rem;
-			height: .85rem;
-			cursor: pointer;
-		}
-
-		&:hover span { color: var(--ink-l); }
 	}
 
 	@media print {

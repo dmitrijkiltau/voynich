@@ -7,9 +7,14 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
  
 ## Dateien
 - **stolfi.py** — gemeinsame Bibliothek (Parser, Tokenizer, Korpus-Index).
+  Zusätzlich phrasenbewusste Segmentierung: `split_phrases(text)` und
+  `folio_phrases(folio, …)` liefern Tokens pro Stolfi-Phrase samt Grenztyp
+  (`-` = Phrasenende, `=` = Paragraphenende, `None` = kein Marker); die
+  Tokenfolge bleibt identisch zu `tokenize()`.
   Muss im selben Verzeichnis wie die Skripte liegen.
 - **extract_tokens.py** `<folio>` — Token eines Folios (H-Layer default).
-  `--all-layers`, `--positions` (für R60-Positionsanalysen), `--tsv`.
+  `--all-layers`, `--positions` (für R60-Positionsanalysen), `--unit phrase`
+  (Positionen pro Stolfi-Phrase inkl. Grenztyp `-`/`=` statt pro Locus-Zeile), `--tsv`.
 - **corpus_grep.py** `<token...>` — Standalone-Attestierung im Gesamtkorpus,
   inkl. Erstbeleg. `--summary` (Zählung pro Folio), `--transcriptor H`.
 - **consensus.py** `<folio> <token...>` — Transkriptor-Konsensmatrix.
@@ -23,10 +28,13 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
   liegt (zeileninitial oder zeilenfinal, wie `extract_tokens.py --positions`). Einträge mit
   Randanteil über der Schwelle (`--threshold`, default 0.6) und ausreichender Belegzahl
   (`--min-count`, default 5) gelten als Kandidaten für Streichung/Umwidmung (siehe
-  `README_AUDIT.md` Abschnitt H). `--all` listet alle geprüften Einträge, `--tsv` für
-  maschinenlesbare Ausgabe.
+  `README_AUDIT.md` Abschnitt H). `--unit phrase` misst Randpositionen pro Stolfi-Phrase
+  (`-` = Phrasenende, `=` = Paragraphenende) statt pro Locus-Zeile (default `line` =
+  historisches Verhalten); Fortsetzungszeilen desselben Locus werden seit v9.7.7 korrekt
+  zu einer logischen Zeile zusammengeführt (zuvor Doppelzählung der ersten Teilzeile).
+  `--all` listet alle geprüften Einträge, `--tsv` für maschinenlesbare Ausgabe.
 ## Konventionen (implementiert)
-- Token-Split auf `. - =`; Strip von `! { } * & ,`; `{…}`-Inline-Kommentare wirken als Worttrenner (z.B. {plant}, {figure}, {star}, {root}, {fold}, {gap}, {pond}, {label …}, {Grove's #N}) — Ausnahme: {.} (Grove's "detachable initials") und {&Buchstaben}-Ligaturcodes (z.B. {&T}, {&S}, {&K}) gehören zum Wort und werden nur entfernt, ohne zu trennen.
+- Token-Split auf `. - =` (`-` = Phrasenende, `=` = Paragraphenende; für die reine Tokenisierung wirken beide als Worttrenner — kein Token wird über eine Phrasen- oder Paragraphengrenze verschmolzen); Strip von `! { } * & ,`; `{…}`-Inline-Kommentare wirken als Worttrenner (z.B. {plant}, {figure}, {star}, {root}, {fold}, {gap}, {pond}, {label …}, {Grove's #N}) — Ausnahme: {.} (Grove's "detachable initials") und {&Buchstaben}-Ligaturcodes (z.B. {&T}, {&S}, {&K}) gehören zum Wort und werden nur entfernt, ohne zu trennen.
 - Standalone-Matching, keine Substring-Treffer (ersetzt das
   `grep -h "\.$TOKEN[.=-{]"`-Muster, erfasst aber auch Zeilenanfang/-ende).
 - Folio-Angaben flexibel: `f4v`, `f04v`, `4v`, `f72r2`.

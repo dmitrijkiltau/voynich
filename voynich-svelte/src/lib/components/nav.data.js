@@ -16,6 +16,7 @@ export const NAV_TREE = [
 			{ label: 'Übersicht', href: '/lexikon#lexicon-filter' },
 			{ label: 'Stammwörter', href: '/lexikon#lexicon-stems' },
 			{ label: 'Abgeleitete Wörter', href: '/lexikon#lexicon-derived' },
+			{ label: 'Häufigkeiten', href: '/lexikon#lexicon-frequencies' },
 		],
 	},
 	{

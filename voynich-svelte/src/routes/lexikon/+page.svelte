@@ -4,6 +4,7 @@
 	import LexiconFilterSection from '$lib/components/sections/lexicon/LexiconFilterSection.svelte';
 	import LexiconStemsSection from '$lib/components/sections/lexicon/LexiconStemsSection.svelte';
 	import LexiconDerivedSection from '$lib/components/sections/lexicon/LexiconDerivedSection.svelte';
+	import FrequencySection from '$lib/components/sections/lexicon/FrequencySection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
@@ -27,4 +28,5 @@
 	<LexiconFilterSection />
 	<LexiconStemsSection onInsert={evaBar.insert} />
 	<LexiconDerivedSection onInsert={evaBar.insert} />
+	<FrequencySection />
 </PageShell>

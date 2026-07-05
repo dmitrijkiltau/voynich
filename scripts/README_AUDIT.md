@@ -16,6 +16,8 @@ Drei Quellen, drei klar getrennte Zuständigkeiten. Die Grenze ist verbindlich:
 
 **Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Mapping-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Die von `/api/folio/:slug` mitgelieferte Transkription (Quelle voynich.nu) wird **nicht** für Korpus-Aussagen genutzt — dafür gelten ausschließlich die lokalen TXT.
 
+**Positionseinheit:** Positionsangaben (R60 u. ä.) nennen explizit die Einheit: **Locus-Zeile** oder **Stolfi-Phrase** (`-` = Phrasenende, `=` = Paragraphenende; `extract_tokens.py --positions [--unit phrase]`, `lexicon_edge_check.py --unit phrase`). „Phrasenfinal" heißt: letztes Token vor `-` oder `=`; paragraphenfinale Belege (`=`) werden als solche gekennzeichnet. Die Tokensegmentierung selbst ist von der Einheit unabhängig (`-`/`=` wirken immer als Worttrenner).
+
 **Mapping-Datei** (`voynich-mapping-*.md`): gerenderter RAG-Export des kompilierten Stands (EVA→Hebräisch, Lexikon, Regeln, Belege, Konfidenz). Kein editierbares Quelldokument. Als Offline-/Überblicksreferenz nutzbar; für punktgenaue Bestandsprüfung ist die API vorzuziehen (versionsgenau, strukturiert).
 
 **PetersenRef:** `voynich_petersenref.html` (`ANALYSIS_PETERSEN`) enthält ausschließlich Petersens Identifikation, ohne Zusatz oder Klammernotation.

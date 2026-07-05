@@ -31,6 +31,10 @@ def main():
                      help="transcriptor code to use when --all-layers is not set (default: H)")
     ap.add_argument("--positions", action="store_true",
                      help="output one row per token occurrence with locus and position (for R60 analyses)")
+    ap.add_argument("--unit", choices=["line", "phrase"], default="line",
+                     help="Positionseinheit für --positions: 'line' = Locus-Zeile "
+                          "(historisch), 'phrase' = Stolfi-Phrase mit Grenztyp "
+                          "('-' Phrasenende / '=' Paragraphenende) (default: line)")
     ap.add_argument("--tsv", action="store_true",
                      help="machine-readable TSV output (deduplicated, with counts and loci)")
     a = ap.parse_args()
@@ -42,6 +46,13 @@ def main():
         sys.exit(1)
 
     if a.positions:
+        if a.unit == "phrase":
+            print("locus\ttranscriptor\tphrase\tposition\tboundary\ttoken\tcertain")
+            for locus, t, pidx, ptoks, boundary in stolfi.folio_phrases(a.folio, transcriptor=tr):
+                b = boundary or "."
+                for pos, tok in enumerate(ptoks, 1):
+                    print(f"{locus}\t{t}\t{pidx}\t{pos}\t{b}\t{tok}\t{int(stolfi.is_certain(tok))}")
+            return
         hdr = "locus\ttranscriptor\tposition\ttoken\tcertain"
         print(hdr)
         for locus, t, tok, pos in toks:

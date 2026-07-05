@@ -478,6 +478,8 @@ If available:
 npm run lint
 ```
 
+There is no `chromium-cli`, but you can use `playwright` to test or test manually.
+
 ---
 
 ## Verify

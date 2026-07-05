@@ -14,34 +14,11 @@ Hintergrund: OP-A zeigt, dass Randallographen (Currier-Galgen initial,
 Final-`m`, `y`-Prothese) eine orthographische Schicht ueber der Linguistik
 bilden, kein lexikalisches Signal. Ein Lexikoneintrag, der ueberwiegend nur
 aus Randpositionen belegt ist, ist verdaechtig, ein Randartefakt und kein
-eigenstaendiges Morphem zu sein -> Kandidat fuer merge/umwidmen mit seinem
-Stamm, oder (nur bei fehlendem Stammbezug und Unterschreiten der
-Haeufigkeitsschwelle) Streichung (siehe scripts/README_AUDIT.md, Abschnitt H).
+eigenstaendiges Morphem zu sein -> Kandidat fuer Streichung/Umwidmung
+(siehe scripts/README_AUDIT.md, Abschnitt H).
 
 Schwelle (siehe audit.txt, M2): > 60 % Randpositionsanteil bei ausreichender
 Belegzahl (Rauschfilter via --min-count).
-
-Korrekturen (audit.txt, Stand v9.6.6):
-  A1 - Doppelzaehlungs-Bug: Einzeltoken-Loci (Labels) sind per Konstruktion
-       gleichzeitig Position 1 UND letzte Position einer Zeile (Beleg:
-       `oram n=10 initial=1 final=10`). Label-/Marginalienregister (L./M.)
-       und Einzeltoken-Zeilen werden deshalb komplett aus der Zaehlung
-       ausgeschlossen - ein Label ist trivial "Rand" und sagt nichts ueber
-       Allographen aus.
-  A2 - initial% und final% werden getrennt ausgewiesen und getrennt gegen
-       die Schwelle geprueft (INITIAL-lastig vs. FINAL-lastig), statt in
-       einem kombinierten Rand% zwei gegenlaeufige Mechanismen zu mischen.
-  A3 - Morphologie-Konditionierung statt pauschaler Streichung: Fuer eine
-       randextreme Praefixform wird nach einem randneutralen Stamm im
-       Lexikon gesucht (Praefixlaengen 1-3). Existiert er, lautet das
-       Urteil MERGE/UMWIDMEN mit dem Stamm, keine Streichung.
-       Hochfrequente Content-Lemmata (n >= --protect-min-count, z. B.
-       `dam` n=89) erhalten nie ein Streichungsurteil.
-  B  - Positions-Konfinierung: Anteil der Vorkommen einer Form, die
-       zeileninitial stehen (z. B. `ychor` 16/16, `qotchor` 12/14). Ein
-       echtes Proklitikon muesste auch zeilenmedial auftreten; hohe
-       Konfinierung ist die Signatur eines Randallographen. Wird als
-       Zusatzspalte ausgegeben.
 
 Usage:
   python3 lexicon_edge_check.py                       # alle Kandidaten > 60%
@@ -56,12 +33,6 @@ import stolfi
 LEXICON = os.path.join(stolfi.CORPUS_DIR, "lexicon-data.js")
 ENTRY_RE = re.compile(r'\{\s*eva:\s*"([^"]+)"(.*?)\}', re.S)
 
-# Label-/Marginalienregister: triviale Randlage per Definition, kein OP-A-Signal (A1).
-LABEL_REGISTERS = ("L", "M")
-
-MAX_PREFIX_LEN = 3
-MIN_STEM_LEN = 2
-
 
 def parse_lexicon(path):
     src = open(path, encoding="utf-8").read()
@@ -74,101 +45,64 @@ def parse_lexicon(path):
     return out
 
 
-def gather_edge_stats(transcriptor="H", certain_only=True):
-    """eva -> {total, initial, final} across the whole corpus.
+def _units_of_line(text, unit):
+    """Locus text -> list of token lists forming positional units.
 
-    A1-Fix: Label-/Marginalienregister (L./M.-Loci) und Einzeltoken-Zeilen
-    werden ausgeschlossen, bevor Positionen gezaehlt werden. Ohne diesen
-    Ausschluss ist bei einer Einzeltoken-Zeile Position 0 zugleich die
-    letzte Position, wodurch ein einzelnes Vorkommen sowohl initial als
-    auch final gezaehlt wuerde (Beleg: `oram n=10 initial=1 final=10`,
-    1+10 = 11 > 10 - eine unmoegliche Summe).
+    unit='line'   : one unit = the whole locus line (historic behaviour).
+    unit='phrase' : one unit per Stolfi phrase ('-' Phrasenende / '='
+                    Paragraphenende, via stolfi.split_phrases). Segmentation
+                    is identical, only the edge definition changes.
     """
+    if unit == "phrase":
+        return [toks for toks, _boundary in stolfi.split_phrases(text)]
+    return [stolfi.tokenize(text)]
+
+
+def gather_edge_stats(transcriptor="H", certain_only=True, unit="line"):
+    """eva -> {total, edge, initial, final} across the whole corpus.
+
+    unit='line' counts edges of the locus line, unit='phrase' counts edges
+    of Stolfi phrases ('-'/'=' boundaries)."""
     stats = {}
     for path in stolfi.corpus_files():
-        cur_key = None
-        cur = []
+        # Fortsetzungszeilen (gleicher Locus, Text ueber mehrere Zeilen) zu
+        # einer logischen Locus-Zeile zusammenfassen; '.'-Join ist neutral.
+        merged = {}
+        order = []
         for fol, locus, tr, text in stolfi.iter_locus_lines(path):
             if tr != transcriptor:
                 continue
-            if locus.startswith(LABEL_REGISTERS):
-                continue
-            toks = [t for t in stolfi.tokenize(text)
-                    if (stolfi.is_certain(t) if certain_only else True)]
-            if not toks:
-                continue
             key = (fol, locus)
-            if key != cur_key:
-                cur_key = key
-                cur = toks
-            if len(cur) < 2:
-                continue  # Einzeltoken-Zeile: kein Positionssignal (A1)
-            last = len(cur) - 1
-            for pos, tok in enumerate(cur):
-                s = stats.setdefault(tok, {"total": 0, "initial": 0, "final": 0})
-                s["total"] += 1
-                if pos == 0:
-                    s["initial"] += 1
-                elif pos == last:
-                    s["final"] += 1
+            if key not in merged:
+                merged[key] = []
+                order.append(key)
+            merged[key].append(text)
+        for key in order:
+            text = ".".join(merged[key])
+            for utoks in _units_of_line(text, unit):
+                toks = [t for t in utoks
+                        if (stolfi.is_certain(t) if certain_only else True)]
+                if not toks:
+                    continue
+                last = len(toks) - 1
+                for pos, tok in enumerate(toks):
+                    s = stats.setdefault(tok, {"total": 0, "edge": 0, "initial": 0, "final": 0})
+                    s["total"] += 1
+                    is_initial = pos == 0
+                    is_final = pos == last
+                    if is_initial:
+                        s["initial"] += 1
+                    if is_final:
+                        s["final"] += 1
+                    if is_initial or is_final:
+                        s["edge"] += 1
     return stats
-
-
-def find_stem(eva, stats, lexicon_evas, min_count):
-    """A3: try <prefix>+<stem> splits (prefix length 1..MAX_PREFIX_LEN),
-    return the attested lexicon stem with the lowest (most rand-neutral)
-    edge ratio, or None if no such split exists.
-    """
-    best = None
-    for plen in range(1, min(MAX_PREFIX_LEN, len(eva) - MIN_STEM_LEN) + 1):
-        stem = eva[plen:]
-        if len(stem) < MIN_STEM_LEN or stem not in lexicon_evas:
-            continue
-        stem_s = stats.get(stem)
-        if not stem_s or stem_s["total"] < min_count:
-            continue
-        stem_ratio = (stem_s["initial"] + stem_s["final"]) / stem_s["total"]
-        if best is None or stem_ratio < best[2]:
-            best = (eva[:plen], stem, stem_ratio)
-    return best
-
-
-def classify(eva, s, threshold, protect_min_count, min_count, stats, lexicon_evas):
-    """A2 (initial/final getrennt) + A3 (Morphologie-Konditionierung) + B
-    (Konfinierung). Returns None if the form is not a candidate at all."""
-    total = s["total"]
-    initial_ratio = s["initial"] / total
-    final_ratio = s["final"] / total
-
-    tags = []
-    if initial_ratio > threshold:
-        tags.append("INITIAL")
-    if final_ratio > threshold:
-        tags.append("FINAL")
-    if not tags:
-        return None
-
-    verdict, detail = "Streichung/Umwidmung pruefen", ""
-
-    if "INITIAL" in tags:
-        best = find_stem(eva, stats, lexicon_evas, min_count)
-        if best and best[2] <= threshold:
-            prefix, stem, stem_ratio = best
-            verdict = "MERGE/UMWIDMEN"
-            detail = (f"Praefix '{prefix}-' auf randneutralem Stamm '{stem}' "
-                      f"(Stamm-Rand={stem_ratio:.0%}) -> Randallograph-Verdacht, keine Streichung")
-
-    if verdict == "Streichung/Umwidmung pruefen" and total >= protect_min_count:
-        verdict = "REVIEW (geschuetzt)"
-        detail = f"hochfrequentes Content-Lemma (n={total}) -> kein Streichungsurteil"
-
-    return tags, initial_ratio, final_ratio, verdict, detail
 
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Lexikon-Randartefakt-Check (OP-A/M2): initial%/final% getrennt, "
-                    "Positions-Konfinierung und Morphologie-Konditionierung (siehe audit.txt A1-A3, B).",
+        description="Lexikon-Randartefakt-Check (OP-A/M2): Anteil der Korpusvorkommen "
+                    "jedes Lexikoneintrags an Zeilen-Randpositionen (initial/final).",
         epilog="Beispiele:\n"
                "  %(prog)s\n"
                "  %(prog)s --threshold 0.5\n"
@@ -179,57 +113,49 @@ def main():
     ap.add_argument("--lexicon", default=LEXICON,
                      help=f"Pfad zu lexicon-data.js (default: {LEXICON})")
     ap.add_argument("--transcriptor", default="H")
+    ap.add_argument("--unit", choices=["line", "phrase"], default="line",
+                     help="Positionseinheit: 'line' = Locus-Zeile (historisch), "
+                          "'phrase' = Stolfi-Phrase ('-' Phrasenende / '=' "
+                          "Paragraphenende) (default: line)")
     ap.add_argument("--threshold", type=float, default=0.6,
-                     help="initial%%/final%% ab dem eine Form als Kandidat gilt (default: 0.6)")
+                     help="Randpositionsanteil ab dem ein Eintrag als Kandidat gilt (default: 0.6)")
     ap.add_argument("--min-count", type=int, default=5,
                      help="minimale Korpusbelegzahl, um Rauschen bei seltenen Einträgen "
                           "auszuschließen (default: 5)")
-    ap.add_argument("--protect-min-count", type=int, default=50,
-                     help="ab dieser Belegzahl gilt eine Form als hochfrequentes "
-                          "Content-Lemma und erhält nie ein Streichungsurteil (default: 50)")
     ap.add_argument("--all", action="store_true",
                      help="alle Lexikoneinträge auflisten, nicht nur Kandidaten über der Schwelle")
     ap.add_argument("--tsv", action="store_true", help="maschinenlesbare TSV-Ausgabe")
     a = ap.parse_args()
 
     evas = parse_lexicon(a.lexicon)
-    lexicon_evas = set(evas)
-    stats = gather_edge_stats(a.transcriptor)
+    stats = gather_edge_stats(a.transcriptor, unit=a.unit)
 
     rows = []
     for eva in evas:
         s = stats.get(eva)
         if not s or s["total"] < a.min_count:
             continue
-        result = classify(eva, s, a.threshold, a.protect_min_count, a.min_count, stats, lexicon_evas)
-        if result is None:
-            if not a.all:
-                continue
-            initial_ratio, final_ratio = s["initial"] / s["total"], s["final"] / s["total"]
-            tags, verdict, detail = [], "-", ""
-        else:
-            tags, initial_ratio, final_ratio, verdict, detail = result
-        rows.append((eva, s["total"], s["initial"], s["final"], initial_ratio, final_ratio, tags, verdict, detail))
+        ratio = s["edge"] / s["total"]
+        rows.append((eva, s["total"], s["initial"], s["final"], ratio))
 
-    rows.sort(key=lambda r: max(r[4], r[5]), reverse=True)
+    rows = [r for r in rows if a.all or r[4] > a.threshold]
+    rows.sort(key=lambda r: r[4], reverse=True)
 
     if a.tsv:
-        print("eva\ttotal\tinitial\tfinal\tinitial_ratio\tfinal_ratio\tconfinement\tclass\tverdict\tdetail")
-        for eva, total, initial, final, ir, fr, tags, verdict, detail in rows:
-            print(f"{eva}\t{total}\t{initial}\t{final}\t{ir:.3f}\t{fr:.3f}\t{ir:.3f}\t"
-                  f"{'|'.join(tags)}\t{verdict}\t{detail}")
+        print("eva\ttotal\tinitial\tfinal\tedge_ratio\tcandidate")
+        for eva, total, initial, final, ratio in rows:
+            print(f"{eva}\t{total}\t{initial}\t{final}\t{ratio:.3f}\t{int(ratio > a.threshold)}")
     else:
-        print(f"# Randartefakt-Check ({a.transcriptor}-Layer, min-count={a.min_count}, "
-              f"Schwelle={a.threshold:.0%}, Label-/Einzeltoken-Zeilen ausgeschlossen)")
+        print(f"# Randartefakt-Check ({a.transcriptor}-Layer, Einheit={a.unit}, "
+              f"min-count={a.min_count}, Schwelle={a.threshold:.0%})")
         if not rows:
             print("Keine Kandidaten über der Schwelle.")
             return
         w = max(len(r[0]) for r in rows)
-        for eva, total, initial, final, ir, fr, tags, verdict, detail in rows:
-            cls = f"  [{'/'.join(tags)}]" if tags else ""
-            note = f"  -> {verdict}" + (f" ({detail})" if detail else "") if tags else ""
-            print(f"{eva:<{w}}  n={total:>4}  initial={initial:>4} ({ir:.0%})  "
-                  f"final={final:>4} ({fr:.0%})  confine={ir:.0%}{cls}{note}")
+        for eva, total, initial, final, ratio in rows:
+            flag = "  ⚠ Kandidat: Streichung/Umwidmung" if ratio > a.threshold else ""
+            print(f"{eva:<{w}}  n={total:>4}  initial={initial:>4}  final={final:>4}  "
+                  f"Rand={ratio:.0%}{flag}")
 
 
 if __name__ == "__main__":
