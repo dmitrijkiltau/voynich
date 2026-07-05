@@ -574,3 +574,188 @@ export function generateMarkdown() {
 
   return s.join('\n');
 }
+
+export function generateValidationMarkdown() {
+  const s = /** @type {string[]} */([]);
+  const line = (t = '') => s.push(t);
+  const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
+
+  h(1, 'Voynich-Manuskript — Validierungsprotokolle');
+  line(`**EVA → Hebräisch-Aramäisch · Version ${STATS.version} · ${STATS.date}**`);
+  line();
+  line('---');
+  line();
+
+  // ── I. Rückwärtstest ──────────────────────────────────────────
+  h(2, 'I. Rückwärtstest-Statistik');
+  line();
+  line(`${STATS.backtestTotal} hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **${_numI} = ${_pctI}%** · **Typ II** (interne Kohärenz — post-hoc): **${_numII} = ${_pctII}%** · 0 Falsch-Positive in beiden Klassen.`);
+  line();
+  s.push(tbl(['Kategorie', 'Ergebnis'], _derivedStats.map(st => [st.label, st.num])));
+  line();
+  line('**Entscheidend: Keine einzige Vorhersage ergab einen Falsch-Positiv-Treffer.**');
+  line();
+  line(`**Typ I — Genuine Vorhersagen (${_numI} · ${_pctI}%)**`);
+  line();
+  for (const t of TESTED.filter(t => t.type === 'I')) {
+    h(3, `Rückwärtstest Typ I: ${t.pred}`);
+    line();
+    line(`- **Vorhersage (EVA):** ${t.pred}`);
+    line(`- **Hebräisch:** ${t.heb}`);
+    const resultI = t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
+    const snapshotI = t.result ? ' _(Snapshot v7.4)_' : '';
+    line(`- **Befund:** ${resultI}${snapshotI}`);
+    line(`- **Kontext:** ${t.context}`);
+    line(`- **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)`);
+    const corpusI = t.corpus ?? deriveCheckCorpus(t.checks);
+    if (corpusI) line(`- **Korpus:** ${corpusI}`);
+    line();
+  }
+  line(`**Typ II — Interne Kohärenz (${_numII} · ${_pctII}%)**`);
+  line();
+  for (const t of TESTED.filter(t => t.type === 'II')) {
+    h(3, `Rückwärtstest Typ II: ${t.pred}`);
+    line();
+    line(`- **Vorhersage (EVA):** ${t.pred}`);
+    line(`- **Hebräisch:** ${t.heb}`);
+    line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
+    line(`- **Kontext:** ${t.context}`);
+    line(`- **Klasse:** Typ II — Interne Kohärenz`);
+    const corpusII = t.corpus ?? deriveCheckCorpus(t.checks);
+    if (corpusII) line(`- **Korpus:** ${corpusII}`);
+    line();
+  }
+
+  // ── II. Gibberish-Test ────────────────────────────────────────
+  h(2, 'II. Gibberish-Test');
+  line();
+  line('Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik werden durch R40 v2 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie) und D1/D2 (Phonotaktik) geführt. Eine Falsch-Positiv-Rate (FP-Rate) ≤ 10 % gilt als bestanden.');
+  line();
+  line('**Seed:** 42 (vollständig reproduzierbar)');
+  line();
+  line('**Parameter:** 10 Läufe × 50 Wörter/Lauf · GPA-1 Hapax-Filter aktiv · Abbruchschwelle > 15 % · Warnzone 11–15 % · Zielkorridor ≤ 10 %');
+  line();
+
+  {
+    const r = _gibberish;
+    const overAbbruch = r.runs.filter(r => r.fpRate > 15).length;
+    const inWarnzone = r.runs.filter(r => r.fpRate > 10 && r.fpRate <= 15).length;
+    const inZielkorr = r.runs.filter(r => r.fpRate <= 10).length;
+    const abstandRaw = r.mean - 15;
+    const abstand = (abstandRaw >= 0 ? '+' : '') + abstandRaw.toFixed(1);
+    const failProtocol = r.mean > 15;
+    const warnProtocol = !failProtocol && r.mean > 10;
+
+    h(3, 'Protokoll — Einzelläufe');
+    line();
+    s.push(tbl(
+      ['Lauf', 'Wörter', 'FP-Rate', '★★★ FP', 'Lex.-Treffer', '★★ (Deckel)', 'Ungültig (R41)', 'D1', 'D2'],
+      r.runs.map(run => [run.run, run.total, `${run.fpRate} %`, run.passed, run.lexhits, run.capped, run.invalid, run.d1count, run.d2count]),
+    ));
+    line();
+
+    h(3, 'Deskriptive Statistik');
+    line();
+    s.push(tbl(['Kennzahl', 'Wert'], [
+      ['Mittelwert', `${r.mean.toFixed(1)} %`],
+      ['Standardabweichung', `±${r.sd.toFixed(1)} %`],
+      ['Minimum', `${r.min} %`],
+      ['Maximum', `${r.max} %`],
+      ['Läufe über Abbruchschwelle (> 15 %)', `${overAbbruch} / 10`],
+      ['Läufe in Warnzone (11–15 %)', `${inWarnzone} / 10`],
+      ['Läufe im Zielkorridor (≤ 10 %)', `${inZielkorr} / 10`],
+      ['Abstand Mittelwert → Abbruchschwelle (15 %)', `${abstand} PP`],
+    ]));
+    line();
+
+    h(3, 'Befund');
+    line();
+    if (failProtocol) {
+      line(`⚠ **Protokoll NICHT BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Abbruchschwelle 15 % überschritten.`);
+    } else if (warnProtocol) {
+      line(`⚠ **Protokoll BESTANDEN MIT WARNUNG:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Warnzone (11–15 %).`);
+    } else {
+      line(`✓ **Protokoll BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)} % — Zielkorridor ≤ 10 % erreicht.`);
+    }
+  }
+  line();
+
+  // ── III. CUT-Test ─────────────────────────────────────────────
+  h(2, 'III. CUT-Test — Exklusivitätsmessung (OP5)');
+  line();
+  line('Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt.');
+  line();
+  line(`**Seed:** ${CUT_SEED} · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen)`);
+  line();
+
+  h(3, 'Phase 1 — Lexikon-CUT: Aggregatmetriken');
+  line();
+  s.push(tbl(['Kennzahl', 'Wert'], [
+    ['TopGap-Median', String(_cut.topGapMedian)],
+    ['Top-1-Quote (TopGap > 20)', `${_cut.top1Quote} %`],
+    ['Ambiguitätsindex (∅ Kandidaten)', String(_cut.ambiguityIndex)],
+    ['N analysiert', String(_cut.sampleSize)],
+    ['davon distinkte Typen', String(_cut.distinctTypeCount)],
+  ]));
+  line();
+
+  if (_cut.hotspotRules.length) {
+    h(3, 'Hotspot-Regeln (gewinnende Kandidaten, ohne Auto-Regeln)');
+    line();
+    s.push(tbl(['Regel', 'Häufigkeit'], _cut.hotspotRules.map(r => [r.id, r.count])));
+    line();
+  }
+
+  h(3, 'Phase 1 — Befund');
+  line();
+  {
+    const cutVerdict = op5Verdict(_cut.topGapMedian, _cut.sampleSize);
+    if (cutVerdict === 'fail') {
+      line(`⚠ **Kritisch:** TopGap-Median ${_cut.topGapMedian} (≤ 15) — das Regelwerk erzwingt keine eindeutige Lesart.`);
+    } else if (cutVerdict === 'warn') {
+      line(`⚠ **Warnzone:** TopGap-Median ${_cut.topGapMedian} (15–20) — Tendenz zur Eindeutigkeit.`);
+    } else {
+      line(`✓ **Phase-1-Zielkorridor erreicht:** TopGap-Median ${_cut.topGapMedian} (> 20, N=${_cut.sampleSize} ≥ 300).`);
+    }
+  }
+  line();
+
+  h(3, 'Phase 2 — Generativer CUT');
+  line();
+  {
+    const coverage = computeRuleCoverage(RULES);
+    line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}).`);
+    line();
+    s.push(tbl(['Kennzahl', 'Wert'], [
+      ['R41-Ablehnungsquote', `${_cutGenerative.r41RejectRate} %`],
+      ['∅ Branch-Count', String(_cutGenerative.meanBranchCount)],
+      ['Tokens mit Verzweigung', String(_cutGenerative.tokensWithBranching)],
+      ['Gekappt (Suchraum > Limit)', String(_cutGenerative.truncatedCount)],
+    ]));
+    line();
+  }
+
+  // ── IV. Offene Probleme ───────────────────────────────────────
+  h(2, 'IV. Offene Probleme und ungelöste Widersprüche');
+  line();
+  line('Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen.');
+  line();
+  for (const p of OPEN_PROBLEMS) {
+    h(3, `${p.id} — ${p.title}`);
+    line();
+    line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
+    line();
+    line(p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
+    line();
+    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
+    line();
+  }
+
+  // ── Footer ─────────────────────────────────────────────────────
+  line('---');
+  line();
+  line(`Voynich-Manuskript — Validierungsprotokolle · Version ${STATS.version} · ${STATS.date}`);
+  line();
+
+  return s.join('\n');
+}

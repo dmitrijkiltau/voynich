@@ -28,12 +28,17 @@ export const NAV_TREE = [
 		label: 'Methodik', href: '/methodik', children: [
 			{ label: 'Methodik', href: '/methodik#methodology' },
 			{ label: 'Zeichenmapping', href: '/methodik#mapping' },
-			{ label: 'Rückwärtstest', href: '/methodik#backwards-test' },
 			{ label: 'Wortklassen', href: '/methodik#word-classes' },
 			{ label: 'Randsterne', href: '/methodik#margin-stars' },
-			{ label: 'CUT-Test', href: '/methodik#cut' },
-			{ label: 'Edge-Check', href: '/methodik#edge-check' },
-			{ label: 'Offene Probleme', href: '/methodik#open-problems' },
+		],
+	},
+	{
+		label: 'Validierung', href: '/validierung', children: [
+			{ label: 'Rückwärtstest', href: '/validierung#backwards-test' },
+			{ label: 'CUT-Test', href: '/validierung#cut' },
+			{ label: 'Edge-Check', href: '/validierung#edge-check' },
+			{ label: 'Gibberish-Test', href: '/validierung#gibberish' },
+			{ label: 'Offene Probleme', href: '/validierung#open-problems' },
 		],
 	},
 ];

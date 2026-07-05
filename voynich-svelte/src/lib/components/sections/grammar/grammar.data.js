@@ -38,7 +38,7 @@ export const GRAMMAR_PREFIXES = [
   // fused mechanical prefix — o-/p- already strip and validate correctly on their own via
   // checkR41. Keep mechanical:false; do not add this to CONJ_CLASS. (of- only partially
   // decomposes since there is no independent mechanical f- entry — pre-existing, left as-is.)
-  { eva: 'op-/of-', surfaceForms: ['op', 'of'], heb: 'עַ+פֶּ', de: null, fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'conj', mechanical: false, documented: true },
+  { eva: 'op-/of-', surfaceForms: ['op', 'of'], heb: 'עַ+פֶּ', de: 'auf', fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'conj', mechanical: false, documented: true },
   { eva: 'y-', surfaceForms: ['y'], heb: 'יְ', de: 'Imperfekt 3.Sg.m.', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
   { eva: 't-', surfaceForms: ['t'], heb: 'תָּ', de: 'Imperfekt 3.Sg.f./2.Sg.', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
 ];

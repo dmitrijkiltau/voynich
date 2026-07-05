@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, analyzeWord, computeRunStats, runProtocol, createRng } from './gibberish.utils.js';
+	import { generateHapax, analyzeWord, computeRunStats, runProtocol, createRng } from '../home/gibberish.utils.js';
 	import { GIBBERISH_CONTENT as C } from './gibberish.content.js';
 
 	const H_MANUSCRIPT_REF = 3.6;

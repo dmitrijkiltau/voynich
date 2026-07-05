@@ -4,12 +4,8 @@
 	import MethodologySection from '$lib/components/sections/methodology/MethodologySection.svelte';
 	import MappingSection from '$lib/components/sections/methodology/MappingSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
-	import BacktestSection from '$lib/components/sections/methodology/BacktestSection.svelte';
 	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
 	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
-	import CutSection from '$lib/components/sections/methodology/CutSection.svelte';
-	import EdgeCheckSection from '$lib/components/sections/methodology/EdgeCheckSection.svelte';
-	import OpenProblemsSection from '$lib/components/sections/methodology/OpenProblemsSection.svelte';
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
 	import Box from '$lib/components/Box.svelte';
 	import CardAccent from '$lib/components/CardAccent.svelte';
@@ -24,7 +20,7 @@
 	<title>{pageTitle('Methodik & Zeichenmapping')}</title>
 	<meta
 		name="description"
-		content="Methodik und Zeichenmapping des Voynich-Manuskripts: EVA → Hebräisch-Aramäisch. Rückwärtstest-Prinzip, Konfidenzskala, Anker-Folios und vollständiges EVA-Zeichenmapping."
+		content="Methodik und Zeichenmapping des Voynich-Manuskripts: EVA → Hebräisch-Aramäisch. Konfidenzskala, Anker-Folios, Wortklassen, Randsterne und vollständiges EVA-Zeichenmapping."
 	/>
 </svelte:head>
 
@@ -58,12 +54,8 @@
 
 	<MethodologySection />
 	<MappingSection onInsert={evaBar.insert} />
-	<BacktestSection />
 	<WordClassesSection />
 	<MarginStarsSection />
-	<CutSection />
-	<EdgeCheckSection />
-	<OpenProblemsSection />
 </PageShell>
 
 <style>

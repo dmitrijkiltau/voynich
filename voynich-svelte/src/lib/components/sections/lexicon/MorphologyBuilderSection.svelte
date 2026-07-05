@@ -28,12 +28,19 @@
 	function parseMorph(morph) {
 		if (!morph) return null;
 		const parts = morph.split(' + ').map(s => s.trim()).filter(Boolean);
+		// Morph strings spell the compound op-/of- prefix as separate "o-" + "p-"
+		// (or "o-" + "f-") parts — merge them back into the single builder slot value.
+		for (let i = 0; i < parts.length - 1; i++) {
+			if (parts[i] === 'o-' && (parts[i + 1] === 'p-' || parts[i + 1] === 'f-')) {
+				parts.splice(i, 2, 'op-/of-');
+				break;
+			}
+		}
 		/** @type {{ shell1: string, shell2: string, verbPre: string, modifier: string, chPre: string, root: string, suffix: string }} */
 		const result = { shell1: 'none', shell2: 'none', verbPre: 'none', modifier: 'none', chPre: 'none', root: '', suffix: 'none' };
 		for (const part of parts) {
 			if (part === 'd-') result.shell1 = part;
-			else if (['qo-', 'o-', 'l-', 'p-'].includes(part)) result.shell2 = part;
-			else if (['op-', 'of-'].includes(part)) result.shell2 = 'op-/of-';
+			else if (['qo-', 'o-', 'l-', 'p-', 'op-/of-'].includes(part)) result.shell2 = part;
 			else if (['y-', 't-'].includes(part)) result.verbPre = part;
 			else if (part === 'k-') result.modifier = part;
 			else if (part === 'ch-') result.chPre = part;

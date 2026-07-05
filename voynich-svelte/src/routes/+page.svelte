@@ -5,7 +5,6 @@
 	import ThreePillarsSection from '$lib/components/sections/home/ThreePillarsSection.svelte';
 	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
 	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
-	import GibberishSection from '$lib/components/sections/home/GibberishSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 
 	$effect(() => {
@@ -38,5 +37,4 @@
 	<ThreePillarsSection />
 	<TranslatorSection bind:input={evaBar.text} />
 	<ReferencesSection onInsert={evaBar.insert} />
-	<GibberishSection />
 </PageShell>

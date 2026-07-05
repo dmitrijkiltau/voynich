@@ -2,7 +2,7 @@
   import { page } from '$app/stores';
   import { SUMMARY_CONTENT } from '$lib/components/sections/home/summary.content.js';
   import { METHODOLOGY_CONTENT } from '$lib/components/sections/methodology/methodology.content.js';
-  import { GIBBERISH_CONTENT } from '$lib/components/sections/home/gibberish.content.js';
+  import { GIBBERISH_CONTENT } from '$lib/components/sections/validierung/gibberish.content.js';
   import { REFERENCES_CONTENT } from '$lib/components/sections/home/references.content.js';
   import { WORD_CLASSES_CONTENT } from '$lib/components/sections/methodology/word-classes.content.js';
 
