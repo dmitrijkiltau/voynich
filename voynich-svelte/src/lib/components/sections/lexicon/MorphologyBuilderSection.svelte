@@ -33,6 +33,7 @@
 		for (const part of parts) {
 			if (part === 'd-') result.shell1 = part;
 			else if (['qo-', 'o-', 'l-', 'p-'].includes(part)) result.shell2 = part;
+			else if (['op-', 'of-'].includes(part)) result.shell2 = 'op-/of-';
 			else if (['y-', 't-'].includes(part)) result.verbPre = part;
 			else if (part === 'k-') result.modifier = part;
 			else if (part === 'ch-') result.chPre = part;
@@ -86,7 +87,7 @@
 
 	const SHELL2_OPTS = /** @type {{ val: string, label: string, desc: string }[]} */ ([
 		{ val: 'none', label: '—', desc: '' },
-		...GRAMMAR_PREFIXES.filter(p => ['qo-', 'o-', 'l-', 'p-'].includes(p.eva))
+		...GRAMMAR_PREFIXES.filter(p => ['qo-', 'o-', 'l-', 'p-', 'op-/of-'].includes(p.eva))
 			.map(p => ({ val: p.eva, label: p.eva, desc: p.fn })),
 	]);
 
@@ -121,10 +122,22 @@
 		suffix   = ex.suffix;
 	}
 
+	/**
+	 * Resolves the EVA surface fragment for a prefix slot value, using the first
+	 * documented surface form for compound labels like "op-/of-".
+	 * @param {string} val
+	 * @returns {string}
+	 */
+	function prefixEva(val) {
+		if (val === 'none') return '';
+		const entry = GRAMMAR_PREFIXES.find(p => p.eva === val);
+		return entry ? entry.surfaceForms[0] : val.slice(0, -1);
+	}
+
 	// ── EVA assembly ───────────────────────────────────────────────────────────
 	const assembled = $derived(
 		(shell1   !== 'none' ? 'd'                    : '')
-		+ (shell2   !== 'none' ? shell2.slice(0, -1)  : '')
+		+ (shell2   !== 'none' ? prefixEva(shell2)    : '')
 		+ (verbPre  !== 'none' ? verbPre.slice(0, -1) : '')
 		+ (modifier !== 'none' ? modifier.slice(0, -1): '')
 		+ (chPre    !== 'none' ? chPre.slice(0, -1)   : '')
@@ -182,7 +195,7 @@
 
 	// ── Slot display labels ────────────────────────────────────────────────────
 	const d1 = $derived(shell1   !== 'none' ? 'd'                  : '—');
-	const d2 = $derived(shell2   !== 'none' ? shell2.slice(0, -1)  : '—');
+	const d2 = $derived(shell2   !== 'none' ? prefixEva(shell2)    : '—');
 	const dp = $derived(verbPre  !== 'none' ? verbPre.slice(0, -1) : '—');
 	const dm = $derived(modifier !== 'none' ? modifier.slice(0,-1) : '—');
 	const dc = $derived(chPre    !== 'none' ? chPre.slice(0, -1)   : '—');
