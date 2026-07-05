@@ -1,14 +1,14 @@
 import { STATS, MAPPING, PREFIXES, RULES } from '$lib/index.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/components/sections/grammar/grammar.data.js';
-import { TESTED } from '$lib/components/sections/methodology/backtest.data.js';
-import { runChecks, deriveCheckCorpus } from '$lib/components/sections/methodology/backtest.runner.js';
+import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
+import { runChecks, deriveCheckCorpus } from '$lib/components/sections/validierung/backtest.runner.js';
 import { CLASSES } from '$lib/components/sections/methodology/word-classes.data.js';
 import { COMPARISON } from '$lib/components/sections/folios/language-a.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from '$lib/components/sections/folios/language-a.meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from '$lib/components/sections/methodology/margin-stars.data.js';
 import { REFS } from '$lib/components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from '$lib/components/sections/methodology/methodology.data.js';
-import { OPEN_PROBLEMS } from '$lib/components/sections/methodology/open-problems.data.js';
+import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 import { getLexiconRules } from '$lib/components/sections/lexicon/lexicon.data.js';
 import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _derivedStats, _ragDe, _ragContext, _allLexEntries } from '$lib/mapping-data.js';
 

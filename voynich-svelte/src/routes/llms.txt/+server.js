@@ -1,5 +1,5 @@
 import { STATS, RULES, LEXICON, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
-import { OPEN_PROBLEMS } from '$lib/components/sections/methodology/open-problems.data.js';
+import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 import { REFS } from '$lib/components/sections/home/references.data.js';
 
 /** @type {import('./$types').RequestHandler} */

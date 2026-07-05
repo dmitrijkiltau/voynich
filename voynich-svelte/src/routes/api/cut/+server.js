@@ -3,8 +3,8 @@ import { LEXICON } from '$lib';
 import { TOKEN_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { RULES } from '$lib/components/sections/grammar/grammar-rules.data.js';
 import { createRng } from '$lib/components/sections/home/gibberish.utils.js';
-import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from '$lib/components/sections/methodology/cut.utils.js';
-import { runGenerativeCutProtocol } from '$lib/components/sections/methodology/cut-generative.utils.js';
+import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
+import { runGenerativeCutProtocol } from '$lib/components/sections/validierung/cut-generative.utils.js';
 import { version } from '../../../../package.json';
 
 const MIN_SAMPLE = 50;
@@ -12,7 +12,7 @@ const MAX_SAMPLE = 1000;
 const DEFAULT_SAMPLE = 300;
 const CACHE_MAX = 50;
 
-/** @type {Map<string, { phase1: import('$lib/components/sections/methodology/cut.utils.js').CutProtocolResult, phase2: import('$lib/components/sections/methodology/cut-generative.utils.js').GenerativeCutProtocolResult }>} */
+/** @type {Map<string, { phase1: import('$lib/components/sections/validierung/cut.utils.js').CutProtocolResult, phase2: import('$lib/components/sections/validierung/cut-generative.utils.js').GenerativeCutProtocolResult }>} */
 const cache = new Map();
 
 /** @param {number} seed @param {number} sampleSize @param {boolean} perToken */

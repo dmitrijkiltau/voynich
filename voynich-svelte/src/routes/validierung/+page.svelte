@@ -1,11 +1,11 @@
 <script>
 	import { STATS, pageTitle } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
-	import BacktestSection from '$lib/components/sections/methodology/BacktestSection.svelte';
-	import CutSection from '$lib/components/sections/methodology/CutSection.svelte';
-	import EdgeCheckSection from '$lib/components/sections/methodology/EdgeCheckSection.svelte';
-	import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
-	import OpenProblemsSection from '$lib/components/sections/methodology/OpenProblemsSection.svelte';
+import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
+import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
+import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
+import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
+import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
 	const navItems = getSectionNavItems('/validierung');

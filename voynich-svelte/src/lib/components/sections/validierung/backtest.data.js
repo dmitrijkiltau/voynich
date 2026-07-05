@@ -1,5 +1,5 @@
 /**
- * @typedef {import('$lib/components/sections/methodology/backtest.runner.js').BacktestCheck} BacktestCheck
+ * @typedef {import('$lib/components/sections/validierung/backtest.runner.js').BacktestCheck} BacktestCheck
  */
 
 export const TESTED = [

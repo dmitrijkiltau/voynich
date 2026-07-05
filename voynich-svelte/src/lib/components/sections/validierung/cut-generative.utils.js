@@ -16,7 +16,7 @@
  */
 
 import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '../home/gibberish.utils.js';
-import { transliterateToken } from './mapping.utils.js';
+import { transliterateToken } from '../methodology/mapping.utils.js';
 import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
 
 /** Rule IDs with actual executable logic backing this generative path. */

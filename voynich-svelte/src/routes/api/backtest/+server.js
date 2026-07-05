@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { TESTED, STATS as BACKTEST_STATS } from '$lib/components/sections/methodology/backtest.data.js';
-import { runChecks, deriveBacktestStats } from '$lib/components/sections/methodology/backtest.runner.js';
+import { TESTED, STATS as BACKTEST_STATS } from '$lib/components/sections/validierung/backtest.data.js';
+import { runChecks, deriveBacktestStats } from '$lib/components/sections/validierung/backtest.runner.js';
 import { version } from '../../../../package.json';
 
 const CACHE_MAX = 1;
@@ -24,8 +24,8 @@ function buildResponse(perEntry) {
 
 	const entries = perEntry
 		? [
-				...typeIWithAuto.map((/** @type {{ t: any, auto: import('$lib/components/sections/methodology/backtest.runner.js').CheckResult[] }} */ { t, auto }) => ({ type: t.type, pred: t.pred, heb: t.heb, context: t.context, result: t.result, checks: auto })),
-				...typeIIWithAuto.map((/** @type {{ t: any, auto: import('$lib/components/sections/methodology/backtest.runner.js').CheckResult[] }} */ { t, auto }) => ({ type: t.type, pred: t.pred, heb: t.heb, context: t.context, result: t.result, checks: auto })),
+				...typeIWithAuto.map((/** @type {{ t: any, auto: import('$lib/components/sections/validierung/backtest.runner.js').CheckResult[] }} */ { t, auto }) => ({ type: t.type, pred: t.pred, heb: t.heb, context: t.context, result: t.result, checks: auto })),
+				...typeIIWithAuto.map((/** @type {{ t: any, auto: import('$lib/components/sections/validierung/backtest.runner.js').CheckResult[] }} */ { t, auto }) => ({ type: t.type, pred: t.pred, heb: t.heb, context: t.context, result: t.result, checks: auto })),
 			]
 		: [];
 

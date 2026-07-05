@@ -6,12 +6,12 @@ import { totals as _folioTotals } from './components/sections/folios/folio-regis
 import { RULES as _RAW_RULES, RETIRED_RULES } from './components/sections/grammar/grammar-rules.data.js';
 import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.data.js';
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
-import { TESTED, STATS as BACKTEST_STATS } from './components/sections/methodology/backtest.data.js';
-import { deriveBacktestStats } from './components/sections/methodology/backtest.runner.js';
+import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
+import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
-import { computeRuleCoverage } from './components/sections/methodology/cut-generative.utils.js';
-import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/methodology/edge-check.utils.js';
+import { computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
+import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
