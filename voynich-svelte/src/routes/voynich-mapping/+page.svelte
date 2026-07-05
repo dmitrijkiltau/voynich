@@ -56,7 +56,7 @@
     <p class="dropcap">{SUMMARY_CONTENT.abstract}</p>
     <p>{SUMMARY_CONTENT.hypothesis}</p>
 
-    <h3>Kernbefunde — Version {data.version}</h3>
+    <h3>Kernbefunde</h3>
     <table class="grid">
       <tbody>
         <tr><th>Eigenschaft</th><th>Wert</th></tr>

@@ -22,8 +22,8 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 | Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `components/sections/lexicon/lexicon.data.js` |
 | Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules.data.js` |
 | Grammar (Section D2) | `TARGET: GRAMMAR_SUFFIX` or `TARGET: GRAMMAR_PREFIX` | `grammar.data.js` |
-| Backtest (Section E) | `TARGET: BACKTEST` | `backtest-data.js` |
-| Open Problem (Section F) | `TARGET: OP\d+` | `open-problems.data.js` |
+| Backtest (Section E) | `TARGET: BACKTEST` | `components/sections/validierung/backtest.data.js` |
+| Open Problem (Section F) | `TARGET: OP\d+` | `components/sections/validierung/open-problems.data.js` |
 
 **Folio block format (schema v1.0):**
 
@@ -94,14 +94,6 @@ To reorganize all non-stem entries into properly-named `PREF_` / `SYNTAX_` array
   node scripts/reorganize-lexicon.js --min-size=3       # fold groups smaller than 3
   node scripts/reorganize-lexicon.js --write            # actually reorganize
   node scripts/reorganize-lexicon.js --min-size=3 --write
-```
-
-### Schema migration
-
-`migrate-iconographic-fields.mjs` adds computed iconographic fields (`hasRedStructure`, `textFreeZones`, `layoutType`, `reedsColors`) to all folio JSONs and cleans up coloring/R60 data. Run it after adding or updating folio data:
-
-```bash
-  node scripts/migrate-iconographic-fields.mjs --write
 ```
 
 ## Folio analysis

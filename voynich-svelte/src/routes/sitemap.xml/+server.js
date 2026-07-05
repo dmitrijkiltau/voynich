@@ -9,6 +9,7 @@ export function GET({ url }) {
 		{ loc: `${origin}/lexikon`,                             changefreq: 'weekly', priority: '0.9' },
 		{ loc: `${origin}/grammatik`,                           changefreq: 'weekly', priority: '0.8' },
 		{ loc: `${origin}/methodik`,                            changefreq: 'weekly', priority: '0.8' },
+		{ loc: `${origin}/validierung`,                         changefreq: 'weekly', priority: '0.8' },
 		{ loc: `${origin}/voynich-mapping`,                     changefreq: 'daily',  priority: '0.8' },
 		{ loc: `${origin}/voynich-mapping.md`,                  changefreq: 'daily',  priority: '0.7' },
 		{ loc: `${origin}/llms.txt`,                            changefreq: 'daily',  priority: '0.6' },

@@ -15,8 +15,8 @@ export const THREE_PILLARS_CONTENT = {
       strongHtml: 'GibberishTest: aktiver Schutz gegen Overfitting',
       descHtml: (/** @type {{ gibberishRate: string }} */ s) =>
         `Ein stochastischer Generator produziert Pseudowörter mit echter Voynich-Bigramm-Statistik und testet, ob das Framework sie fälschlich als hebräisch-aramäisch wertet. Aktueller Testwert: <strong>${s.gibberishRate}</strong> (Ziel: ≤ 10 %). Die Entropie-Abweichung auf Graphem-Ebene (OP3 H1) wird durch das Slot-System (R41) erklärt (ΔH_Grammatik = −0,007 bit). Die Konditionalentropie (H2) bleibt jedoch unter dem hebräischen Referenzwert — OP3 ist teilweise offen (v9.5.6).`,
-      link: '/methodik',
-      linkLabel: 'Methodik & Backtests ansehen →',
+      link: '/validierung',
+      linkLabel: 'Validierung & Backtests ansehen →',
     },
     {
       title: 'Text-Bild-Konvergenz',

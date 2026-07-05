@@ -66,7 +66,10 @@ npm run check:watch
   src/routes/
   ├── +error.svelte          # Custom 404 error page
   ├── +layout.svelte         # Root layout (header, command palette, context panel, float bar)
-  ├── +page.svelte           # Home page (dashboard with translator, summary, references, etc.)
+  ├── +page.svelte           # Home page (hero, three pillars, translator, references)
+  ├── api/                    # JSON API endpoints (see "API Routes" below and /api.md)
+  ├── api.md/
+  │   └── +server.js          # GET endpoint: self-documenting JSON-API reference as Markdown
   ├── folio/
   │   ├── [slug]/
   │   │   ├── +page.server.js   # SSR load: fetches folio data, handles 301 redirects for canonical slugs
@@ -83,12 +86,18 @@ npm run check:watch
   │       ├── +page.server.js   # SSR load: finds lexeme by EVA param, 404 if not found
   │       └── +page.svelte      # Individual lexicon entry detail page
   ├── methodik/
-  │   └── +page.svelte          # Methodology page (mapping, backtest, word classes, etc.)
+  │   └── +page.svelte          # Methodology page (mapping, word classes, margin stars)
+  ├── validierung/
+  │   └── +page.svelte          # Validation page (backtest, CUT-test, edge-check, gibberish-test, open problems)
+  ├── validierung.md/
+  │   └── +server.js            # GET endpoint: validation sections as text/plain Markdown
   ├── voynich-mapping/
   │   ├── +page.server.js       # SSR load: generates full Markdown document, renders to HTML
   │   └── +page.svelte          # Renders the full mapping document via MarkdownPage component
   ├── voynich-mapping.md/
   │   └── +server.js            # GET endpoint: returns full mapping doc as text/plain Markdown
+  ├── llms.txt/
+  │   └── +server.js            # GET endpoint: site overview + stats as text/plain, for LLM crawlers
   ├── sitemap.xml/
   │   └── +server.js            # GET endpoint: main sitemap XML
   ├── folio-sitemap.xml/
@@ -106,17 +115,22 @@ npm run check:watch
 
 ## API Routes / Endpoints
 
-All endpoints return raw text or XML (no JSON API endpoints):
+Text/XML endpoints:
 ```bash
   Route	                Method	Content-Type	              Description
   /voynich-mapping.md   GET	    text/plain; charset=utf-8	  Full mapping document as Markdown
+  /validierung.md       GET	    text/plain; charset=utf-8	  Validation sections as Markdown
   /folio/[slug].md	    GET	    text/plain; charset=utf-8	  Single folio as Markdown
-  /sitemap.xml	        GET	    application/xml	            Main sitemap (9 static pages)
+  /llms.txt             GET	    text/plain; charset=utf-8	  Site overview + stats for LLM crawlers
+  /api.md               GET	    text/plain; charset=utf-8	  Self-documenting JSON-API reference
+  /sitemap.xml	        GET	    application/xml	            Main sitemap (11 static pages)
   /folio-sitemap.xml	  GET	    application/xml	            Auto-generated sitemap for all folio JSON files
   /lexikon-sitemap.xml	GET	    application/xml	            Auto-generated sitemap for all lexicon entries
 ```
 
-There are no JSON REST endpoints. The data flows from server-side load() functions (+page.server.js) that import from `$lib/` data modules.
+There is also a JSON REST API under `/api/*` (5 categories, 15 endpoints: CUT-Test, Gibberish-Test, Lexikon, Grammatik, Folios, Übersetzer, Rückwärtstest). All `/api/*` responses are `application/json; charset=utf-8` with `Access-Control-Allow-Origin: *`; deterministic endpoints (`/api/cut`, `/api/gibberish/*`) cache by `(seed, params)`. See `/api.md` for the full, generated reference (params, response shapes, curl examples), sourced from `src/lib/components/sections/api/api.data.js`.
+
+Page routes otherwise get their data from server-side load() functions (+page.server.js) that import from `$lib/` data modules.
 
 ### Styling system:
 

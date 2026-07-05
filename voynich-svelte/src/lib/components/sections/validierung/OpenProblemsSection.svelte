@@ -43,10 +43,17 @@
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
 							<p class="problem-body">{p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
-							<div class="problem-hyp">
-								<span class="hyp-label">{C.workingHypothesisLabel}</span>
-								{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
-							</div>
+							{#if ['OP3', 'OP5', 'OP-A', 'OP-B'].includes(p.id)}
+								<details class="problem-hyp">
+									<summary class="hyp-label">{C.workingHypothesisLabel}</summary>
+									{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
+								</details>
+							{:else}
+								<div class="problem-hyp">
+									<span class="hyp-label">{C.workingHypothesisLabel}</span>
+									{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
+								</div>
+							{/if}
 							{#if p.id === 'OP4'}
 								<div class="op4-cta">
 									<strong>{C.op4CtaTitle}</strong>
@@ -196,6 +203,18 @@
 		color: var(--ink-f);
 		border-left: 2px solid var(--parch-dk);
 		padding-left: .7rem;
+	}
+
+	details.problem-hyp {
+		margin-top: .3rem;
+	}
+
+	details.problem-hyp summary {
+		cursor: pointer;
+	}
+
+	details.problem-hyp summary::marker {
+		color: var(--ink-l);
 	}
 
 	.hyp-label {

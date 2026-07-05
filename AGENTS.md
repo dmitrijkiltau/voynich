@@ -129,7 +129,7 @@ Examples:
 ```text
   @voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js
   @voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js
-  @voynich-svelte/src/lib/components/sections/methodology/backtest.data.js
+  @voynich-svelte/src/lib/components/sections/validierung/backtest.data.js
   @voynich-svelte/src/lib/components/sections/home/references.data.js
 ```
 
@@ -150,7 +150,7 @@ components in extra containers unless required for layout.
 Preferred:
 
 ```svelte
-  <SummarySection />
+  <ThreePillarsSection />
   <ReferencesSection />
 ```
 
@@ -159,7 +159,7 @@ Avoid:
 ```svelte
   <section>
     <div>
-      <SummarySection />
+      <ThreePillarsSection />
     </div>
   </section>
 ```
@@ -260,21 +260,23 @@ Do not duplicate Markdown generation logic elsewhere.
 
 # Update Workflows
 
-## Summary Updates
+## Homepage Summary Updates
 
-File:
+Files:
 
 ```text
-  @voynich-svelte/src/lib/components/sections/home/SummarySection.svelte
+  @voynich-svelte/src/lib/components/sections/home/hero.content.js
+  @voynich-svelte/src/lib/components/sections/home/three-pillars.content.js
 ```
 
 Update:
 
 ```js
-  content
+  HERO_CONTENT
+  THREE_PILLARS_CONTENT
 ```
 
-array.
+`SummarySection.svelte` / `summary.content.js` are no longer used by any route — do not update them.
 
 ---
 
@@ -386,7 +388,7 @@ Update:
 File:
 
 ```text
-  @voynich-svelte/src/lib/components/sections/methodology/backtest.data.js
+  @voynich-svelte/src/lib/components/sections/validierung/backtest.data.js
 ```
 
 Update:
@@ -421,7 +423,7 @@ Update:
 File:
 
 ```text
-  @voynich-svelte/src/lib/components/sections/methodology/open-problems.data.js
+  @voynich-svelte/src/lib/components/sections/validierung/open-problems.data.js
 ```
 
 Update:

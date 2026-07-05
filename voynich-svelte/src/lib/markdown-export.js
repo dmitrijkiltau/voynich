@@ -99,7 +99,7 @@ export function generateMarkdown() {
   line();
   for (const change of STATS.changelog) line(`- ${change}`);
   line();
-  h(3, `Kernbefunde — Version ${STATS.version}`);
+  h(3, 'Kernbefunde');
   line();
   s.push(tbl(['Eigenschaft', 'Wert'], [
     ['Identifizierte Sprache', 'Mischna-Hebräisch / Jüdisch-Aramäisch'],
@@ -275,11 +275,9 @@ export function generateMarkdown() {
   // ── VII. Rückwärtstest ────────────────────────────────────────
   h(2, 'VII. Rückwärtstest-Statistik');
   line();
-  line(`${STATS.backtestTotal} hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **${_numI} = ${_pctI}%** · **Typ II** (interne Kohärenz — post-hoc): **${_numII} = ${_pctII}%** · 0 Falsch-Positive in beiden Klassen.`);
+  line(`${STATS.backtestTotal} hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.`);
   line();
   s.push(tbl(['Kategorie', 'Ergebnis'], _derivedStats.map(st => [st.label, st.num])));
-  line();
-  line('**Entscheidend: Keine einzige Vorhersage ergab einen Falsch-Positiv-Treffer.** Bei einem Zufallsalphabet statistisch ausgeschlossen.');
   line();
   line(`**Typ I — Genuine Vorhersagen (${_numI} · ${_pctI}%)**`);
   line();
@@ -315,7 +313,7 @@ export function generateMarkdown() {
   // ── VIII. Gibberish-Test ────────────────────────────────────────────
   h(2, 'VIII. Gibberish-Test');
   line();
-  line('Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik werden durch R40 v2 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie) und D1/D2 (Phonotaktik) geführt. Eine Falsch-Positiv-Rate (FP-Rate) ≤ 10 % gilt als bestanden.');
+  line('Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Zielkorridor: ≤ 10 % strukturelle Falsch-Positive.');
   line();
   line('**Seed:** 42 (vollständig reproduzierbar — jeder identische Lauf erzeugt exakt dieselben Pseudowörter)');
   line();
@@ -485,7 +483,7 @@ export function generateMarkdown() {
   // ── XIII. CUT-Test ──────────────────────────────────────────────
   h(2, 'XIII. CUT-Test — Exklusivitätsmessung (OP5)');
   line();
-  line('Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Phase 1 (Lexikon-CUT) bewertet Kandidaten durch Präfix-/Suffix-Stripping gegen das Lexikon. Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige, auch nicht lexikalisierte Tokens — aber nur auf Basis der tatsächlich maschinenlesbar codierten Regeln.');
+  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln.');
   line();
   line(`**Seed:** ${CUT_SEED} (reproduzierbar) · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für beide Phasen verwendet.`);
   line();
@@ -526,7 +524,7 @@ export function generateMarkdown() {
   line();
   {
     const coverage = computeRuleCoverage(RULES);
-    line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}). Generative Lesarten nutzen ausschließlich diese formalisierten Regeln — alle übrigen (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken die generierten Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab.`);
+    line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`);
     line();
     s.push(tbl(['Kennzahl', 'Wert'], [
       ['R41-Ablehnungsquote', `${_cutGenerative.r41RejectRate} %`],
@@ -589,11 +587,9 @@ export function generateValidationMarkdown() {
   // ── I. Rückwärtstest ──────────────────────────────────────────
   h(2, 'I. Rückwärtstest-Statistik');
   line();
-  line(`${STATS.backtestTotal} hebräische/aramäische Wörter getestet. Ab v7.5 zwei Klassen: **Typ I** (genuine Vorhersagen — Prä-Analyse-Anker, eingefroren): **${_numI} = ${_pctI}%** · **Typ II** (interne Kohärenz — post-hoc): **${_numII} = ${_pctII}%** · 0 Falsch-Positive in beiden Klassen.`);
+  line(`${STATS.backtestTotal} hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.`);
   line();
   s.push(tbl(['Kategorie', 'Ergebnis'], _derivedStats.map(st => [st.label, st.num])));
-  line();
-  line('**Entscheidend: Keine einzige Vorhersage ergab einen Falsch-Positiv-Treffer.**');
   line();
   line(`**Typ I — Genuine Vorhersagen (${_numI} · ${_pctI}%)**`);
   line();
@@ -629,7 +625,7 @@ export function generateValidationMarkdown() {
   // ── II. Gibberish-Test ────────────────────────────────────────
   h(2, 'II. Gibberish-Test');
   line();
-  line('Falsifikationsprotokoll: Pseudowörter mit Voynich-ähnlicher Bigramm-Statistik werden durch R40 v2 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie) und D1/D2 (Phonotaktik) geführt. Eine Falsch-Positiv-Rate (FP-Rate) ≤ 10 % gilt als bestanden.');
+  line('Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Zielkorridor: ≤ 10 % strukturelle Falsch-Positive.');
   line();
   line('**Seed:** 42 (vollständig reproduzierbar)');
   line();
@@ -683,7 +679,7 @@ export function generateValidationMarkdown() {
   // ── III. CUT-Test ─────────────────────────────────────────────
   h(2, 'III. CUT-Test — Exklusivitätsmessung (OP5)');
   line();
-  line('Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt.');
+  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln.');
   line();
   line(`**Seed:** ${CUT_SEED} · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen)`);
   line();

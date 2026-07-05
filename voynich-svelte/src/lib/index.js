@@ -118,8 +118,12 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Edge-Check integriert: Randartefakt-Erkennung als neue interaktive Sektion (OP6) mit automatischer Merge-Kandidaten-Analyse',
-    'API-Endpunkte für JSON-Export ergänzt: Backtest-Statistiken, Gibberish-Analyse, Lexikon und Zeichen-Mapping über dedizierte Routen',
+    'Gibberish-Test-, CUT-Test-, Randartefakt- und Rückwärtstest-Intro gestrafft (Audit v9.7.1)',
+    'Arbeitshypothesen in Offene Probleme (OP3, OP5, OP-A, OP-B) als Akkordeon eingeklappt',
+    'Doppelte Merge-Kandidaten-Aufzählung in OP-A entfernt',
+    'Versionsangaben aus Sektionsüberschriften entfernt',
+    'Verweise auf Rückwärtstest, CUT-Test und Gibberish-Test von /methodik nach /validierung korrigiert (Startseite, Hero-Kennzahlen, Sitemap, llms.txt)',
+    'Markdown-Export synchronisiert',
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

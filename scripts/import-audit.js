@@ -25,9 +25,9 @@ const DRY   = !process.argv.includes('--write');
 const LEXICON_PATH  = resolve(__dir, '../voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js');
 const RULES_PATH    = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js');
 const FOLIOS_DIR    = resolve(__dir, '../voynich-svelte/src/lib/folios');
-const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/components/sections/methodology/backtest.data.js');
+const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/components/sections/validierung/backtest.data.js');
 const GRAMMAR_DATA_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar.data.js');
-const OPEN_PROBLEMS_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/methodology/open-problems.data.js');
+const OPEN_PROBLEMS_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/validierung/open-problems.data.js');
 
 // ── Generic helpers ───────────────────────────────────────────────────────────
 

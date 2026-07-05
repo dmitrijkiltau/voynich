@@ -11,20 +11,20 @@ export const HERO_CONTENT = {
       meta: '★★★ oder höher · Multi-Folio-attestiert',
     },
     {
-      href: '/methodik',
+      href: '/grammatik',
       value: (/** @type {{ validatedRules: number }} */ s) => String(s.validatedRules),
       label: 'Grammatikregeln',
       meta: (/** @type {{ validatedRules: number, rules: number }} */ s) =>
         `${s.validatedRules} validiert · + ${s.rules - s.validatedRules} Kandidaten mit Bestätigungsfrist`,
     },
     {
-      href: '/methodik#backwards-test',
+      href: '/validierung#backwards-test',
       value: (/** @type {{ backtest: string }} */ s) => s.backtest,
       label: 'Rückwärtstest Typ I',
       meta: '10 / 10 · Genuine Prä-Analyse-Vorhersagen',
     },
     {
-      href: '/methodik#backwards-test',
+      href: '/validierung#backwards-test',
       value: '0',
       label: 'Falsch-Positive',
       meta: (/** @type {{ backtestTotal: string }} */ s) => `${s.backtestTotal} kontrollierte Rückwärtstests`,
@@ -33,7 +33,7 @@ export const HERO_CONTENT = {
     },
   ],
   ctas: [
-    { href: '/methodik', label: '→ Methodik & Validierung ansehen', primary: true },
+    { href: '/validierung', label: '→ Validierung ansehen', primary: true },
     { href: '/lexikon', label: '→ Lexikon durchsuchen', primary: false },
   ],
 };

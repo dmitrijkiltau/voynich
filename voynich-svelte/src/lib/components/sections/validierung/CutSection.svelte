@@ -71,7 +71,7 @@
 </script>
 
 <section class="section" id="cut">
-	<h2>{C.title(STATS.version)}</h2>
+	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 	<div class="coverage-badge">{C.phase2.coverageLabel(coverage.rulesFormalized, coverage.rulesTotal)}</div>
 	<div class="cut-phase-note">

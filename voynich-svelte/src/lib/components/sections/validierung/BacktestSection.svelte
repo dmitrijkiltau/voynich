@@ -1,8 +1,6 @@
 <script>
 	import { STATS, TESTED } from './backtest.data.js';
 	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
-	// @ts-ignore
-	import Box from '$lib/components/Box.svelte';
 	import CardAccent from '$lib/components/CardAccent.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
@@ -43,10 +41,6 @@
 				</div>
 			{/each}
 		</div>
-
-		<Box variant="green" class="no-fp">
-			<p style="margin:0;font-size:var(--text-sm)">{@html C.noFalsePositivesHtml}</p>
-		</Box>
 
 		<h3>{C.typeI.title} <span class="type-badge type-i">{numI} · {pctI}%</span></h3>
 		<p class="type-note">{@html C.typeI.noteHtml(typeI.length.toString())}</p>

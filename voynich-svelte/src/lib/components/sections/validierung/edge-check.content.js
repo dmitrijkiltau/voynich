@@ -1,7 +1,7 @@
 export const EDGE_CHECK_CONTENT = {
   title: 'Randartefakt-Prüfung — Positions-Konfinierung (OP-A)',
-  intro: 'Misst pro Lexikoneintrag, welcher Anteil seiner Korpusvorkommen an einer Zeilen-Randposition (zeileninitial/-final) statt in der Zeilenmitte liegt. Label-/Marginalienregister und Einzeltoken-Zeilen sind ausgeschlossen, da sie trivial randständig sind.',
-  note: 'Hinweis: Diese Zahlen basieren auf Mehrheits-Konsens-Tokens über alle Transkriptoren (wie beim Rückwärtstest), das Python-Audit auf dem H-Layer allein — die Werte können daher geringfügig von der in OP-A zitierten Stichprobe abweichen.',
+  intro: 'Misst pro Lexikoneintrag, wie stark seine Vorkommen an den Zeilenrand (initial/final) gebunden sind. Extreme Randbindung bei randneutralem Stamm deutet auf einen Randallographen statt auf ein eigenständiges Lexem — solche Formen werden mit ihrem Stamm zusammengeführt, nicht gestrichen.',
+  note: 'Basis: Mehrheits-Konsens-Tokens über alle Transkriptoren.',
   controls: {
     thresholdLabel: 'Schwelle',
     minCountLabel: 'Min. Belege',

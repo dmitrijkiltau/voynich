@@ -119,15 +119,12 @@
 </script>
 
 <section class="section" id="gibberish">
-	<h2>{C.title(STATS.version)}</h2>
+	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
-	<p>{@html C.updateNoteHtml(STATS.gibberishRate)}</p>
 
-	<!-- ── Intro ─────────────────────────────────────────────────────────────── -->
-	<div class="gib-intro">
-		<p>{@html C.technicalIntroHtml}</p>
-		<p>{@html C.entropyBenchmarkHtml}</p>
-		<div class="threshold-bar">
+	<p style="font-size:var(--text-sm);color:var(--ink-f);font-style:italic">Zur Entropie-Messung siehe OP3 unter Offene Probleme.</p>
+
+	<div class="threshold-bar">
 			<span class="thr thr-fail">{C.thresholds.abort}</span>
 			<span class="thr-sep">·</span>
 			<span class="thr thr-warn">{C.thresholds.warn}</span>
@@ -135,7 +132,38 @@
 			<span class="thr thr-ok">{C.thresholds.target}</span>
 			<span class="thr-divider"></span>
 			<span class="thr thr-hist">{C.thresholds.historical}</span>
+	</div>
+
+	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
+	<div class="gib-controls">
+		<label class="lbl-2xs ctrl-label" for="wc-input">{C.controls.wordsLabel}</label>
+		<input
+			id="wc-input"
+			class="wc-input"
+			type="number"
+			min="10" max="200" step="10"
+			bind:value={wordCount}
+		/>
+		<label class="lbl-2xs ctrl-label" for="seed-input">{C.controls.seedLabel}</label>
+		<div class="seed-group">
+			<input
+				id="seed-input"
+				class="wc-input seed-input"
+				type="number"
+				bind:value={seed}
+				disabled={!seedLocked}
+			/>
+			<button class="seed-toggle" onclick={() => seedLocked = !seedLocked}
+				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
+				{seedLocked ? '🔒' : '🔮'}
+			</button>
 		</div>
+		<button class="run-btn" onclick={runTest}>
+			{tested ? C.controls.singleRepeat : C.controls.single}
+		</button>
+		<button class="run-btn run-btn--proto" onclick={runAndStoreProtocol}>
+			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
+		</button>
 	</div>
 
 	<!-- ── 10-Lauf-Protokoll ─────────────────────────────────────────────────── -->
@@ -302,38 +330,6 @@
 		</div>
 	{/if}
 
-	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
-	<div class="gib-controls">
-		<label class="lbl-2xs ctrl-label" for="wc-input">{C.controls.wordsLabel}</label>
-		<input
-			id="wc-input"
-			class="wc-input"
-			type="number"
-			min="10" max="200" step="10"
-			bind:value={wordCount}
-		/>
-		<label class="lbl-2xs ctrl-label" for="seed-input">{C.controls.seedLabel}</label>
-		<div class="seed-group">
-			<input
-				id="seed-input"
-				class="wc-input seed-input"
-				type="number"
-				bind:value={seed}
-				disabled={!seedLocked}
-			/>
-			<button class="seed-toggle" onclick={() => seedLocked = !seedLocked}
-				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
-				{seedLocked ? '🔒' : '🔮'}
-			</button>
-		</div>
-		<button class="run-btn" onclick={runTest}>
-			{tested ? C.controls.singleRepeat : C.controls.single}
-		</button>
-		<button class="run-btn run-btn--proto" onclick={runAndStoreProtocol}>
-			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
-		</button>
-	</div>
-
 	<!-- ── Einzeltest ─────────────────────────────────────────────────────────── -->
 	{#if tested && stats}
 		<div class="single-section">
@@ -482,22 +478,13 @@
 <style>
 	/* ── Intro ──────────────────────────────────────────── */
 
-	.gib-intro {
-		margin-bottom: 1.2rem;
-
-		& p {
-			font-size: var(--text-sm);
-			line-height: 1.65;
-			margin-bottom: .6rem;
-		}
-	}
-
 	.threshold-bar {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: .3rem .5rem;
 		font-size: var(--text-xs);
+		margin-bottom: 1.2rem;
 	}
 
 	.thr {
@@ -990,7 +977,6 @@
 	.print-only { display: none; }
 
 	@media print {
-		#gibberish .gib-intro,
 		#gibberish .gib-controls,
 		#gibberish .single-section,
 		#gibberish .baseline-section,

@@ -1,7 +1,7 @@
 export const CUT_CONTENT = {
-  title: (/** @type {string} */ version) => `CUT-Test — Exklusivitätsmessung (v${version})`,
-  intro: 'Candidate Uniqueness Test (CUT): Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. <strong>Phase 1 (Lexikon-CUT)</strong> bewertet Kandidaten durch Präfix-/Suffix-Stripping gegen das Lexikon (großer <strong>TopGap</strong> = eindeutig). <strong>Phase 2 (Generativer CUT)</strong> erzeugt Lesarten für beliebige, auch nicht lexikalisierte Tokens — aber nur auf Basis der tatsächlich maschinenlesbar codierten Regeln.',
-  phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) — ${coverage} der Grammatikregeln. Alle übrigen Regeln (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken die generierten Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab — dafür ist vollständige R1–R30-Abdeckung nötig.`,
+  title: 'CUT-Test — Exklusivitätsmessung',
+  intro: 'Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. <strong>Phase 1</strong> bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), <strong>Phase 2</strong> erzeugt Lesarten generativ aus den formalisierten Regeln.',
+  phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) — ${coverage} der Grammatikregeln. Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`,
   thresholds: {
     fail:   'Kritisch ≤ 15',
     warn:   'Warnzone 15–20',
