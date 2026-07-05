@@ -1,0 +1,53 @@
+/**
+ * @typedef {{ label: string, href: string, match?: string, children?: NavItem[] }} NavItem
+ */
+
+/** @type {NavItem[]} */
+export const NAV_TREE = [
+	{ label: 'Startseite', href: '/' },
+	{
+		label: 'Folios', href: '/folios', match: '/folio', children: [
+			{ label: 'Folio-Register', href: '/folios#folio-register' },
+			{ label: 'Sprache A', href: '/folios#language-a' },
+		],
+	},
+	{
+		label: 'Lexikon', href: '/lexikon', children: [
+			{ label: 'Übersicht', href: '/lexikon#lexicon-filter' },
+			{ label: 'Stammwörter', href: '/lexikon#lexicon-stems' },
+			{ label: 'Abgeleitete Wörter', href: '/lexikon#lexicon-derived' },
+		],
+	},
+	{
+		label: 'Grammatik', href: '/grammatik', children: [
+			{ label: 'Grammatik', href: '/grammatik#grammar' },
+			{ label: 'Grammatikregeln', href: '/grammatik#grammar-rules' },
+		],
+	},
+	{
+		label: 'Methodik', href: '/methodik', children: [
+			{ label: 'Methodik', href: '/methodik#methodology' },
+			{ label: 'Zeichenmapping', href: '/methodik#mapping' },
+			{ label: 'Rückwärtstest', href: '/methodik#backwards-test' },
+			{ label: 'Wortklassen', href: '/methodik#word-classes' },
+			{ label: 'Randsterne', href: '/methodik#margin-stars' },
+			{ label: 'CUT-Test', href: '/methodik#cut' },
+			{ label: 'Edge-Check', href: '/methodik#edge-check' },
+			{ label: 'Offene Probleme', href: '/methodik#open-problems' },
+		],
+	},
+];
+
+/**
+ * Leitet die SectionNav-Items ({id, label}) eines Routen-Eintrags
+ * aus dessen NAV_TREE-Kindern ab, damit Header-Navigation und
+ * In-Page-Nav nicht getrennt gepflegt werden müssen.
+ * @param {string} href
+ * @returns {Array<{id: string, label: string}>}
+ */
+export function getSectionNavItems(href) {
+	const entry = NAV_TREE.find((item) => item.href === href);
+	return (entry?.children ?? [])
+		.filter((child) => child.href.includes('#'))
+		.map((child) => ({ id: child.href.split('#')[1], label: child.label }));
+}

@@ -13,17 +13,9 @@
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
 	import Box from '$lib/components/Box.svelte';
 	import CardAccent from '$lib/components/CardAccent.svelte';
+	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
-	const navItems = [
-		{ id: 'methodology',    label: 'Methodik' },
-		{ id: 'mapping',        label: 'Zeichenmapping' },
-		{ id: 'backwards-test', label: 'Rückwärtstest' },
-		{ id: 'word-classes',   label: 'Wortklassen-System' },
-		{ id: 'margin-stars',   label: 'Randstern-System' },
-		{ id: 'cut',            label: 'CUT-Test' },
-		{ id: 'edge-check',     label: 'Randartefakt-Check' },
-		{ id: 'open-problems',  label: 'Offene Probleme' },
-	];
+	const navItems = getSectionNavItems('/methodik');
 
 	let activeSection = $state('methodology');
 </script>

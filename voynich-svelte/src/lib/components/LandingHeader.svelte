@@ -1,20 +1,18 @@
 <script>
 	import { STATS } from '$lib';
 	import { page } from '$app/stores';
+	import { NAV_TREE } from '$lib/components/nav.data.js';
 
 	let menuOpen = $state(false);
 
-	const NAV_ROUTES = /** @type {const} */ ([
-		{ href: '/folios',   label: 'Folios' },
-		{ href: '/lexikon',  label: 'Lexikon' },
-		{ href: '/grammatik', label: 'Grammatik' },
-		{ href: '/methodik', label: 'Methodik' },
-	]);
+	const NAV_ROUTES = NAV_TREE.filter((item) => item.href !== '/');
 
-	/** @param {string} href */
-	function isActive(href) {
+	/** @param {import('./nav.data.js').NavItem} item */
+	function isActive(item) {
 		const path = $page.url.pathname;
-		return path === href || path.startsWith(href + '/');
+		if (path === item.href || path.startsWith(item.href + '/')) return true;
+		if (item.match && path.startsWith(item.match + '/')) return true;
+		return false;
 	}
 
 	function openPalette() {
@@ -30,14 +28,14 @@
 		</a>
 
 		<nav class="header-nav" class:open={menuOpen} aria-label="Hauptnavigation">
-			{#each NAV_ROUTES as r (r.href)}
+			{#each NAV_ROUTES as item (item.href)}
 				<a
-					href={r.href}
+					href={item.href}
 					class="nav-link"
-					class:nav-link-active={isActive(r.href)}
-					aria-current={isActive(r.href) ? 'page' : undefined}
+					class:nav-link-active={isActive(item)}
+					aria-current={isActive(item) ? 'page' : undefined}
 					onclick={() => (menuOpen = false)}
-				>{r.label}</a>
+				>{item.label}</a>
 			{/each}
 		</nav>
 

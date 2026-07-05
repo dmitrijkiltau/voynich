@@ -4,11 +4,9 @@
 	import PageShell from '$lib/components/PageShell.svelte';
 	import FolioRegisterSection from '$lib/components/sections/folios/FolioRegisterSection.svelte';
   import LanguageASection from '$lib/components/sections/folios/LanguageASection.svelte';
+	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
-	const navItems = [
-		{ id: 'folio-register', label: 'Folio-Register' },
-		{ id: 'language-a',     label: 'Sprache A' },
-	];
+	const navItems = getSectionNavItems('/folios');
 
 	let activeSection = $state('folio-register');
 </script>

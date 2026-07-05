@@ -3,11 +3,9 @@
 	import PageShell from '$lib/components/PageShell.svelte';
 	import GrammarRulesSection from '$lib/components/sections/grammar/GrammarRulesSection.svelte';
 	import GrammarSection from '$lib/components/sections/grammar/GrammarSection.svelte';
+	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
-	const navItems = [
-		{ id: 'grammar',       label: 'Grammatik' },
-		{ id: 'grammar-rules', label: 'Grammatikregeln' },
-	];
+	const navItems = getSectionNavItems('/grammatik');
 
 	let activeSection = $state('grammar');
 </script>

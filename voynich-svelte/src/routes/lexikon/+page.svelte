@@ -5,8 +5,11 @@
 	import LexiconStemsSection from '$lib/components/sections/lexicon/LexiconStemsSection.svelte';
 	import LexiconDerivedSection from '$lib/components/sections/lexicon/LexiconDerivedSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
+	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
-	let activeSection = $state('lexicon');
+	const navItems = getSectionNavItems('/lexikon');
+
+	let activeSection = $state('lexicon-filter');
 </script>
 
 <svelte:head>
@@ -16,6 +19,7 @@
 
 <PageShell
 	bind:activeSection
+	{navItems}
 	headerKicker={PAGE_KICKER}
 	headerTitle="Lexikon"
 	headerSubtitle="{STATS.lexicon} bestätigte Einträge · Hebräisch-Aramäisch"
