@@ -35,8 +35,45 @@ function sortEntries(entries, sort, order) {
 	});
 }
 
+// ── Word frequency index ──────────────────────────────────────────────────────
+// Computed once at module load (mirrors NGRAM_INDEX below) — wordFrequencies()
+// used to re-scan and re-parse every folio JSON on every request, even though
+// FrequencyPanel.svelte refetches this endpoint on every filter change.
+
+/** @type {Record<string, { count: number, folios: Set<string>, prefix: number, suffix: number }>} */
+const WORD_INDEX = {};
+
+for (const mod of Object.values(_folioModules)) {
+	const data = /** @type {any} */ (mod.default ?? mod);
+	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
+	if (!paragraphs) continue;
+	const folio = /** @type {string} */ (data.folio);
+
+	for (const [para, variants] of Object.entries(paragraphs)) {
+		const info = deriveParagraphInfo(para, variants);
+		if (!info.tokens.length) continue;
+
+		const firstWord = info.tokens[0].word;
+		const lastWord = info.tokens[info.tokens.length - 1].word;
+
+		const seen = new Set();
+		for (let i = 0; i < info.tokens.length; i++) {
+			const tok = info.tokens[i];
+			if (seen.has(tok.word)) continue;
+			seen.add(tok.word);
+
+			const entry = (WORD_INDEX[tok.word] ??= { count: 0, folios: new Set(), prefix: 0, suffix: 0 });
+			entry.count++;
+			entry.folios.add(folio);
+			if (tok.word === firstWord) entry.prefix++;
+			if (tok.word === lastWord) entry.suffix++;
+		}
+	}
+}
+
 /**
- * Build word-frequency list with paragraph-start (prefix) and paragraph-end (suffix) counts.
+ * Filter/sort the precomputed word-frequency index (paragraph-start/-end counts
+ * are "prefix"/"suffix").
  * @param {number} min
  * @param {number} limit
  * @param {number} maxLength
@@ -48,38 +85,7 @@ function sortEntries(entries, sort, order) {
  * @returns {{ item: string, count: number, prefix: number, suffix: number, folioCount: number }[]}
  */
 function wordFrequencies(min, limit, maxLength, minPrefix, minSuffix, search, sort, order) {
-	/** @type {Record<string, { count: number, folios: Set<string>, prefix: number, suffix: number }>} */
-	const freq = {};
-
-	for (const mod of Object.values(_folioModules)) {
-		const data = /** @type {any} */ (mod.default ?? mod);
-		const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
-		if (!paragraphs) continue;
-		const folio = /** @type {string} */ (data.folio);
-
-		for (const [para, variants] of Object.entries(paragraphs)) {
-			const info = deriveParagraphInfo(para, variants);
-			if (!info.tokens.length) continue;
-
-			const firstWord = info.tokens[0].word;
-			const lastWord = info.tokens[info.tokens.length - 1].word;
-
-			const seen = new Set();
-			for (let i = 0; i < info.tokens.length; i++) {
-				const tok = info.tokens[i];
-				if (seen.has(tok.word)) continue;
-				seen.add(tok.word);
-
-				const entry = (freq[tok.word] ??= { count: 0, folios: new Set(), prefix: 0, suffix: 0 });
-				entry.count++;
-				entry.folios.add(folio);
-				if (tok.word === firstWord) entry.prefix++;
-				if (tok.word === lastWord) entry.suffix++;
-			}
-		}
-	}
-
-	const results = Object.entries(freq)
+	const results = Object.entries(WORD_INDEX)
 		.map(([item, f]) => ({ item, count: f.count, prefix: f.prefix, suffix: f.suffix, folioCount: f.folios.size }))
 		.filter(e => e.count >= min && e.item.length <= maxLength && e.prefix >= minPrefix && e.suffix >= minSuffix)
 		.filter(e => !search || e.item.includes(search));

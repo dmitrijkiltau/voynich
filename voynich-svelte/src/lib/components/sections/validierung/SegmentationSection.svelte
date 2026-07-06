@@ -2,7 +2,10 @@
 	import { onMount } from 'svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
-	import { wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar } from './segmentation.utils.js';
+	import {
+		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
+		salientForms, buildStemProfiles, clusterStems,
+	} from './segmentation.utils.js';
 	import { SEGMENTATION_CONTENT as C } from './segmentation.content.js';
 
 	// No dedicated corpus scan — TOKEN_INDEX (lexicon.meta.js) is already computed
@@ -12,8 +15,11 @@
 	let numMerges = $state(250);
 	let minBranchingFactor = $state(5);
 	let minSupport = $state(10);
+	let minSimilarity = $state(0.3);
+	let minStemSupport = $state(15);
 	let training = $state(false);
 	let mergeCount = $state(0);
+	let expandedCluster = $state(-1);
 
 	let candidates = $state(/** @type {ReturnType<typeof buildAffixCandidates> | null} */ (null));
 
@@ -88,6 +94,20 @@
 	function displayForm(c) {
 		return c.position === 'prefix' ? `${c.form}-` : `-${c.form}`;
 	}
+
+	// Stem-family clustering — cheap: reuses the already-trained candidates/wordCounts,
+	// no retraining, so this can stay a plain $derived chain (see CutSection.svelte's
+	// verdict/threshold split for the same expensive-run/cheap-derive convention).
+	const stemForms = $derived(candidates ? salientForms(candidates, { minBranchingFactor, minSupport }) : null);
+	const stemProfiles = $derived(stemForms ? buildStemProfiles(wordCounts, stemForms.prefixForms, stemForms.suffixForms) : null);
+	const clusters = $derived(stemProfiles ? clusterStems(stemProfiles, { minSimilarity, minStemSupport }) : []);
+	const avgClusterSize = $derived(clusters.length
+		? Math.round((clusters.reduce((sum, c) => sum + c.stems.length, 0) / clusters.length) * 10) / 10
+		: 0);
+
+	function toggleCluster(/** @type {number} */ i) {
+		expandedCluster = expandedCluster === i ? -1 : i;
+	}
 </script>
 
 <section class="section" id="segmentation">
@@ -105,6 +125,13 @@
 		<button class="run-btn" onclick={runTraining}>
 			{training ? C.controls.training : C.controls.train}
 		</button>
+	</div>
+
+	<div class="seg-controls">
+		<label class="lbl-2xs ctrl-label" for="seg-similarity">{C.stems.controls.similarityLabel}</label>
+		<input id="seg-similarity" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={minSimilarity} />
+		<label class="lbl-2xs ctrl-label" for="seg-stem-support">{C.stems.controls.stemSupportLabel}</label>
+		<input id="seg-stem-support" class="wc-input" type="number" min="1" step="5" bind:value={minStemSupport} />
 	</div>
 
 	{#if comparison}
@@ -177,6 +204,76 @@
 				<div class="unconfirmed-chips">
 					{#each unconfirmedForms as f (f)}
 						<Chip variant="red" mono>{f}</Chip>
+					{/each}
+				</div>
+			{/if}
+		</div>
+
+		<div class="seg-group">
+			<h3>{C.stems.title}</h3>
+			<p class="seg-note">{C.stems.intro}</p>
+
+			<div class="stat-cells stat-cells--stems">
+				<div class="stat-cell">
+					<span class="sc-n">{clusters.length}</span>
+					<span class="lbl-2xs sc-l">{C.stems.stats.clusters}</span>
+				</div>
+				<div class="stat-cell">
+					<span class="sc-n">{avgClusterSize}</span>
+					<span class="lbl-2xs sc-l">{C.stems.stats.avgSize}</span>
+				</div>
+			</div>
+
+			{#if !clusters.length}
+				<p class="seg-empty">{C.stems.empty}</p>
+			{:else}
+				<div class="cluster-grid">
+					{#each clusters as cluster, i (cluster.stems.join('·'))}
+						{@const expanded = expandedCluster === i}
+						{@const stemLimit = 12}
+						<div class="cluster-card">
+							<div class="cluster-head">
+								<span class="lbl-xs">{C.stems.cardTitle(i + 1, cluster.stems.length)}</span>
+								<span class="cluster-support">{cluster.totalSupport} {C.stems.columns.support}</span>
+							</div>
+
+							<div class="cluster-row">
+								<span class="lbl-2xs cluster-label">{C.stems.columns.stems}</span>
+								<div class="chip-wrap">
+									{#each cluster.stems.slice(0, expanded ? undefined : stemLimit) as stem (stem)}
+										<Chip mono>{stem}</Chip>
+									{/each}
+									{#if cluster.stems.length > stemLimit}
+										<button class="expand-btn" onclick={() => toggleCluster(i)}>
+											{expanded ? C.stems.less : C.stems.more(cluster.stems.length - stemLimit)}
+										</button>
+									{/if}
+								</div>
+							</div>
+
+							{#if cluster.sharedPrefixes.length}
+								<div class="cluster-row">
+									<span class="lbl-2xs cluster-label">{C.stems.columns.prefixes}</span>
+									<div class="chip-wrap">
+										{#each cluster.sharedPrefixes as p (p)}<Chip variant="blue" mono>{p}-</Chip>{/each}
+									</div>
+								</div>
+							{/if}
+
+							{#if cluster.sharedSuffixes.length}
+								<div class="cluster-row">
+									<span class="lbl-2xs cluster-label">{C.stems.columns.suffixes}</span>
+									<div class="chip-wrap">
+										{#each cluster.sharedSuffixes as s (s)}<Chip variant="gold" mono>-{s}</Chip>{/each}
+									</div>
+								</div>
+							{/if}
+
+							<div class="cluster-row">
+								<span class="lbl-2xs cluster-label">{C.stems.columns.examples}</span>
+								<span class="cluster-examples">{cluster.exampleWords.join(', ')}</span>
+							</div>
+						</div>
 					{/each}
 				</div>
 			{/if}
@@ -336,6 +433,85 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: .35rem;
+	}
+
+	.stat-cells--stems {
+		grid-template-columns: repeat(2, 1fr);
+		max-width: 320px;
+	}
+
+	.cluster-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: .8rem;
+	}
+
+	.cluster-card {
+		border: 1px solid var(--parch-dk);
+		background: rgba(255,255,255,.3);
+		padding: .7rem .8rem;
+	}
+
+	.cluster-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: .5rem;
+		margin-bottom: .5rem;
+		padding-bottom: .4rem;
+		border-bottom: 1px solid var(--parch-dk);
+	}
+
+	.cluster-support {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		white-space: nowrap;
+	}
+
+	.cluster-row {
+		margin-bottom: .5rem;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.cluster-label {
+		display: block;
+		letter-spacing: .1em;
+		color: var(--ink-f);
+		margin-bottom: .25rem;
+	}
+
+	.chip-wrap {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: .3rem;
+	}
+
+	.cluster-examples {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--ink-l);
+		line-height: 1.5;
+	}
+
+	.expand-btn {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		background: transparent;
+		border: 1px dashed var(--border);
+		padding: .15rem .4rem;
+		cursor: pointer;
+
+		&:hover, &:focus-visible {
+			color: var(--gold);
+			border-color: var(--gold);
+			outline: none;
+		}
 	}
 
 	.seg-footnote {
