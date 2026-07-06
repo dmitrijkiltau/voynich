@@ -3,6 +3,7 @@
 	import PageShell from '$lib/components/PageShell.svelte';
 import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
 import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
+import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
 import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
 import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
 import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
@@ -31,6 +32,7 @@ import OpenProblemsSection from '$lib/components/sections/validierung/OpenProble
 >
 	<BacktestSection />
 	<CutSection />
+	<SegmentationSection />
 	<EdgeCheckSection />
 	<GibberishSection />
 	<OpenProblemsSection />

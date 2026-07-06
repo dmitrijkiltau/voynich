@@ -1,0 +1,43 @@
+export const SEGMENTATION_CONTENT = {
+  title: 'Morphem-Segmentierung — statistischer Gegencheck',
+  intro: 'Lernt rein aus der Vorkommenshäufigkeit im Korpus, an welchen Stellen Wörter am ehesten in Bausteine zerfallen: Zeichen werden iterativ zu den jeweils häufigsten benachbarten Paaren verschmolzen (Byte-Pair-Encoding), anschließend wird an jeder möglichen Wortgrenze gemessen, wie viele unterschiedliche Fortsetzungen im Korpus auftreten (Verzweigungsgrad). Ein hoher Verzweigungsgrad markiert eine wahrscheinliche Morphemgrenze. Die so — ganz ohne Hebräisch-Hypothese — gefundenen Kandidaten werden anschließend gegen die von Hand erschlossene Präfix-/Suffix-Tabelle abgeglichen: Bestätigt reine Statistik unabhängig dieselben Grenzen?',
+  note: 'Heuristische Näherung über eine Verzweigungsgrad-Schwelle, kein vollständiges informationstheoretisches Kostenmodell.',
+  controls: {
+    mergesLabel: 'Merges',
+    branchingLabel: 'Min. Verzweigungsgrad',
+    supportLabel: 'Min. Belege',
+    train: 'Neu trainieren',
+    training: 'Training läuft…',
+  },
+  stats: {
+    merges: 'Gelernte Merges',
+    confirmed: 'Bestätigte Affixe',
+    novel: 'Neue Kandidaten',
+    matchRate: 'Übereinstimmung',
+  },
+  verdicts: {
+    /** @param {number} rate */
+    ok: rate => `${rate}% der von Hand erschlossenen Präfixe/Suffixe zeigen unabhängig einen auffälligen Verzweigungsgrad im Korpus — die Statistik stützt die Grammatiktabelle.`,
+    /** @param {number} rate */
+    warn: rate => `${rate}% der von Hand erschlossenen Präfixe/Suffixe zeigen einen auffälligen Verzweigungsgrad — teilweise Bestätigung, weitere Prüfung sinnvoll.`,
+    /** @param {number} rate */
+    fail: rate => `Nur ${rate}% Übereinstimmung — die Statistik stützt die Grammatiktabelle in ihrer aktuellen Form nicht.`,
+  },
+  groups: {
+    confirmed: 'Bestätigte Kandidaten (Statistik + Grammatiktabelle)',
+    novel: 'Neue Kandidaten (statistisch auffällig, noch nicht in der Grammatiktabelle)',
+    unconfirmed: 'Statistisch unauffällig (in der Grammatiktabelle, aber ohne Verzweigungsgrad-Spitze)',
+  },
+  columns: {
+    form: 'Form',
+    position: 'Position',
+    branching: 'Verzweigungsgrad',
+    support: 'Belege',
+  },
+  positions: {
+    prefix: 'Präfix',
+    suffix: 'Suffix',
+  },
+  empty: 'Keine Kandidaten über der aktuellen Schwelle.',
+  methodologyFootnote: 'Methodik: frequenzgewichtetes Byte-Pair-Encoding auf Zeichenebene, gefolgt von einem Vorwärts-/Rückwärts-Trie über die gelernten Bausteine (Erfolgstyp-Verzweigungsgrad nach Harris). Ein vollständiges MDL/EM-Kostenmodell (Morfessor-Stil) sowie ein Sprachabgleich per Simulated Annealing sind als Erweiterung denkbar, aber nicht Teil dieser Prüfung.',
+};

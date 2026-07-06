@@ -37,6 +37,7 @@ export const NAV_TREE = [
 		label: 'Validierung', href: '/validierung', children: [
 			{ label: 'Rückwärtstest', href: '/validierung#backwards-test' },
 			{ label: 'CUT-Test', href: '/validierung#cut' },
+			{ label: 'Segmentierung', href: '/validierung#segmentation' },
 			{ label: 'Edge-Check', href: '/validierung#edge-check' },
 			{ label: 'Gibberish-Test', href: '/validierung#gibberish' },
 			{ label: 'Offene Probleme', href: '/validierung#open-problems' },
