@@ -56,6 +56,13 @@ export function GET({ params }) {
 		version,
 		folio: slug,
 		lacuna: false,
+		registerType: data.registerType ?? null,
+		languageClass: data.languageClass ?? null,
+		writerHand: data.writerHand ?? null,
+		scanUrl: data.scanUrl ?? null,
+		overlays: data.overlays ?? null,
+		analysis: data.analysis ?? null,
+		iconographic: data.iconographic ?? null,
 		transcription: data.transcriptions ?? null,
 		paragraphs,
 	}, {

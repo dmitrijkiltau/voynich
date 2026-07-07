@@ -126,7 +126,7 @@ VALUE: f2r
 
 `ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
 
-`ICONOGRAPHIC_HAS_RED_STRUCTURE`, `ICONOGRAPHIC_TEXT_FREE_ZONES`, `ICONOGRAPHIC_LAYOUT_TYPE`, `ICONOGRAPHIC_REEDS_COLORS` (Subfeld von `PLANT_MORPHOLOGY`) sowie die Regeln `R14`, `R38`, `R60` in `ICONOGRAPHIC_RULES` werden automatisch aus den vorhandenen Daten abgeleitet (`scripts/migrate-iconographic-fields.mjs`, `src/lib/components/sections/lexicon/lexicon.meta.js`) und müssen nicht manuell gepflegt werden.
+Die Regeln `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R58`, `R60` in `ICONOGRAPHIC_RULES` werden automatisch aus Transkription und Iconographie-Daten abgeleitet und müssen nicht manuell gepflegt werden. Manuelle Einträge überschreiben die automatische Ableitung. **Nur nicht-automatische Regeln wie `R16` hier eintragen.**
 
 ---
 
@@ -194,7 +194,7 @@ VALUES:
 
 **Felder:**
 - `de`: nur deutsche Bedeutung, keine morphologische Analyse oder Kontextinformationen
-- `rulesApplied`: nur manuell bestätigte Regeln (R2, R7, R11, R14, R15, R17, R19, R38, R41, R43, R58, R60 nicht eintragen — automatisch)
+- `rulesApplied`: nur manuell bestätigte Regeln. Die automatisch eingetragenen Regeln (`R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R41`, `R43` `R58`, `R60`) NIE hier aufführen.
 - `uncertain`: nur für Präfixe bei uneindeutiger morphologischer Analyse
 - `register`: `medizinisch` | `balneologisch` | `botanisch` | `astronomisch` | `pharmakologisch` | `ikonographisch` | `Pigment` | `Zutaten` | `temporal`
 - `textFunc`: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`
