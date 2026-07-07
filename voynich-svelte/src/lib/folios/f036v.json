@@ -25,12 +25,20 @@
       "caulis": "Einzelner, geschwungener grüner Zentralstiel zwischen Wurzelballen und Blattansatz.",
       "folia": "Breite, gerundet-gelappte grüne Blätter mit deutlicher Aderung, fächerförmig vom oberen Stielabschnitt ausgehend.",
       "flosFructus": "Kleiner terminaler Cluster gerundeter Einzelstrukturen an der Stielspitze im oberen Bilddrittel.",
-      "coloring": "Grün (Blätter/Stiel), Tan-Braun (Wurzelballen) — konform mit Reeds-Angabe (green, tan)."
+      "coloring": "Grün (Blätter/Stiel), Tan-Braun (Wurzelballen) — konform mit Reeds-Angabe (green, tan).",
+      "reedsColors": [
+        "green",
+        "tan"
+      ]
     },
     "layoutStructure": "P.1–P.2 bilden zwei kopfzeilige Textzeilen oberhalb der Illustration (terminales `-`, ohne {plant}); P.3–P.4 tragen den {plant}-Marker medial (P.4 mit Kolophon-`=`); P.5–P.14 sind zeileninitial mit {plant} und laufen entlang der rechten Bildseite vertikal nach unten; P.14 schließt mit Kolophon (chtain=).",
     "rules": {
       "R16": "Typ 2 (Vertikal): Die {plant}-Marker liegen auf verschiedenen Bildhöhen — ab P.3 medial, dann in P.5–P.14 durchgehend zeileninitial entlang der rechten Bildseite vertikal gestaffelt (≥1 Bildzone Abstand zwischen den Markern); der herablaufende Textstrang gliedert die Illustration von oben (Kopfzeilen P.1–P.2) über den Blatt-/Stielbereich bis zur textfreien Wurzelzone."
-    }
+    },
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "radix"
+    ]
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f036v_tr.txt",

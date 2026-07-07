@@ -25,12 +25,17 @@
       "caulis": "Einzelner dünner Zentralstängel, aufsteigend, im oberen Drittel verzweigt; läuft vertikal durch die sechs Textzeilen.",
       "folia": "Breite, oval-lanzettliche Blätter am Stängel verteilt, grün, mit sichtbarer Aderung.",
       "flosFructus": "Kleine rundlich-sternförmige Blütenköpfe am Stängelscheitel gebündelt, rötlich-braun getönt.",
-      "coloring": "Grünes Laub, tan-brauner Wurzelstock, rötlicher Ton an den Blütenköpfen."
+      "coloring": "Grünes Laub, tan-brauner Wurzelstock, rötlicher Ton an den Blütenköpfen.",
+      "reedsColors": [
+        "green",
+        "tan"
+      ]
     },
     "layoutStructure": "Sechs Absatzzeilen (P.1–P.6), jede durch einen {plant}-Marker in ein linkes und ein rechtes Textsegment geteilt; P.1–P.5 schließen mit Zeilenende (-), P.6 mit Kolophon-Marker (=).",
     "rules": {
       "R16": "Typ 2 (Vertikal): der Zentralstängel steigt durch alle sechs Textzeilen; die {plant}-Marker liegen auf verschiedenen Höhen und teilen jede Zeile in zwei Segmente."
-    }
+    },
+    "hasRedStructure": false
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f038r_tr.txt",

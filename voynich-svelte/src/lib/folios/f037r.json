@@ -28,12 +28,21 @@
       "caulis": "Einzelner, geschwungener grüner Zentralstiel zwischen Wurzelballen und Blattansatz.",
       "folia": "Fächer breiter, spitz zulaufender grüner Blätter mit deutlicher Mittelader, vom oberen Stielabschnitt ausgehend nach oben und seitlich gespreizt.",
       "flosFructus": "Keine eindeutig abgesetzte Blüten-/Fruchtstruktur; die oberen Blattspitzen bilden den oberen Bildabschluss.",
-      "coloring": "Grün (Blätter/Stiel), Tan-Braun (Wurzelballen), stellenweise rötliche Tönung — konform mit Reeds-Angabe (red, green, tan)."
+      "coloring": "Grün (Blätter/Stiel), Tan-Braun (Wurzelballen), stellenweise rötliche Tönung — konform mit Reeds-Angabe (red, green, tan).",
+      "reedsColors": [
+        "red",
+        "green",
+        "tan"
+      ]
     },
     "layoutStructure": "P.1–P.3 bilden drei kopfzeilige Textzeilen oberhalb der Illustration (P.3 mit Kolophon-`=`, ohne {plant}); P.4–P.11 laufen rechts neben der Pflanze, der {plant}-Marker tritt in P.4/P.5/P.6/P.8/P.9/P.10/P.11 auf absteigenden Bildhöhen auf; P.7 schließt mit Kolophon-`=`, P.11 terminal mit `daiin={plant}`.",
     "rules": {
       "R16": "Typ 2 (Vertikal): Die {plant}-Marker liegen auf verschiedenen Bildhöhen — in P.4/P.5/P.6/P.8/P.9/P.10/P.11 medial bzw. terminal entlang der rechten Illustrationsseite, jeweils ≥1 Bildzone abwärts gestaffelt; der rechtsseitige Textstrang gliedert die Illustration vom oberen Blattfächer (Kopfzeilen P.1–P.3) über den Stielbereich bis zur textfreien Wurzelzone unten."
-    }
+    },
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix"
+    ]
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f037r_tr.txt",

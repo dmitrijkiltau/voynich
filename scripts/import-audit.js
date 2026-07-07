@@ -143,6 +143,7 @@ const ICO_KEY_MAP = {
 const PLANT_MORPH_MAP = {
   RADIX: 'radix', CAULIS: 'caulis', FOLIA: 'folia',
   FLOS_FRUCTUS: 'flosFructus', COLORING: 'coloring',
+  REEDS_COLORS: 'reedsColors',
 };
 
 const FOLIO_FIELD_ORDER = [
@@ -266,7 +267,10 @@ function parseFolioBlock(block) {
       if (collectingKey === 'plantMorphology') {
         for (const [k, v] of Object.entries(PLANT_MORPH_MAP)) {
           if (content.startsWith(k + ':')) {
-            iconographic.plantMorphology[v] = content.slice(k.length + 1).trim();
+            const morphVal = content.slice(k.length + 1).trim();
+            iconographic.plantMorphology[v] = k === 'REEDS_COLORS'
+              ? morphVal.split(',').map(s => s.trim()).filter(Boolean)
+              : morphVal;
             break;
           }
         }
