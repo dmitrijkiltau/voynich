@@ -5,7 +5,7 @@ export function GET() {
 	return new Response(md, {
 		headers: {
 			'Content-Type': 'text/plain; charset=utf-8',
-			'Content-Disposition': 'inline; filename="voynich-mapping.md"',
+			'Content-Disposition': 'inline; filename="voynich-entzifferungssystem.md"',
 			'Access-Control-Allow-Origin': '*',
 		},
 	});

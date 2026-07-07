@@ -35,7 +35,7 @@
 </script>
 
 <svelte:head>
-	<title>{entry()?.eva ?? 'Lexem'} — Lexikon · Voynich Mapping {STATS.version}</title>
+	<title>{entry()?.eva ?? 'Lexem'} — Lexikon · Voynich Entzifferungssystem {STATS.version}</title>
 	<meta name="description" content="Lexikon-Eintrag {entry()?.eva ?? 'unbekannt'}: {entry()?.de ?? ''} — Hebräisch {entry()?.heb ?? ''}" />
 </svelte:head>
 

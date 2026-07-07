@@ -18,7 +18,7 @@ import OpenProblemsSection from '$lib/components/sections/validierung/OpenProble
 	<title>{pageTitle('Validierung')}</title>
 	<meta
 		name="description"
-		content="Falsifikationsprotokolle des Voynich-Mappings: Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test und offene Probleme. {STATS.backtestFraction} Rückwärtstest-Übereinstimmung."
+		content="Falsifikationsprotokolle des Voynich-Entzifferungssystems: Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test und offene Probleme. {STATS.backtestFraction} Rückwärtstest-Übereinstimmung."
 	/>
 </svelte:head>
 

@@ -20,12 +20,12 @@
 </script>
 
 <svelte:head>
-  <title>Mapping-Dokument v{data.version}</title>
+  <title>Entzifferungssystem-Dokument v{data.version}</title>
 </svelte:head>
 
 <div class="doc">
   <header class="doc-header">
-    <h1>Voynich-Manuskript — Formales Mapping-Dokument</h1>
+    <h1>Voynich-Manuskript — Formales Entzifferungssystem</h1>
     <p class="doc-meta">EVA → Hebräisch-Aramäisch · Version {data.version} · {data.date}</p>
     <p class="doc-meta">Sprachen A & B · Folios {data.foliosAll}</p>
   </header>
@@ -391,7 +391,7 @@
   <!-- ── XIII. Offene Probleme ── -->
   <section id="open-problems" class="section sec-problems">
     <h2>Offene Probleme und ungelöste Widersprüche</h2>
-    <p>Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Mapping ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung.</p>
+    <p>Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Entzifferungssystem ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung.</p>
 
     {#each data.openProblems as p ('open-problem-' + p.id)}
       <div class="problem">
@@ -415,7 +415,7 @@
 
   <!-- ── Footer ── -->
   <footer class="doc-footer">
-    <p>Voynich-Manuskript — Formales Mapping-Dokument · Version {data.version} · {data.date}</p>
+    <p>Voynich-Manuskript — Formales Entzifferungssystem · Version {data.version} · {data.date}</p>
     <p>Lexikon: {data.lexiconCount} Einträge · Grammatikregeln: {data.rules.length} · Rückwärtstest: {data.backtestTotal} Wörter</p>
     <p class="note"><em>Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.</em></p>
   </footer>

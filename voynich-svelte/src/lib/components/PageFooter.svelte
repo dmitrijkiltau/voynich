@@ -7,13 +7,13 @@
   let { subtitle = PAGE_FOOTER_SUBTITLE, disclaimer = '' } = $props();
 
   function exportMarkdown() {
-    window.open('/voynich-mapping.md', '_blank');
+    window.open('/voynich-entzifferungssystem.md', '_blank');
   }
 </script>
 
 <footer class="page-footer">
 	<div class="footer-actions">
-		<Button variant="outline" size="xs" onclick={() => goto('/voynich-mapping#print')} title="Exportieren oder drucken">
+		<Button variant="outline" size="xs" onclick={() => goto('/voynich-entzifferungssystem#print')} title="Exportieren oder drucken">
 			Drucken
 		</Button>
 		<Button variant="outline" size="xs" onclick={exportMarkdown} title="Markdown-Export in neuem Tab öffnen">
@@ -25,7 +25,7 @@
 	</div>
 
 	<p class="footer-ordering">{@html C.orderingHtml}</p>
-	<p>Voynich-Manuskript Mapping · Version {STATS.version} · {STATS.date}</p>
+	<p>Voynich-Manuskript Entzifferungssystem · Version {STATS.version} · {STATS.date}</p>
 	{#if subtitle}
 		<p>{@html subtitle}</p>
 	{/if}

@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-  <title>Folio {data.folioId} · Voynich Mapping {STATS.version}</title>
+  <title>Folio {data.folioId} · Voynich Entzifferungssystem {STATS.version}</title>
   <meta name="description" content="Voynich-Manuskript Folio {data.folioId} — Transkription, Übersetzung und Analyse." />
 </svelte:head>
 

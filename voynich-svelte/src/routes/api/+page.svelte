@@ -83,7 +83,7 @@
 	headerSubtitle="{totalEndpoints} JSON-Endpunkte — dokumentiert und live testbar"
 >
 	<section class="api-intro">
-		<p>Die Voynich-Mapping-Anwendung stellt JSON-API-Endpunkte zur Verfügung. Alle Endpunkte geben <code>Content-Type: application/json</code> zurück und setzen <code>Access-Control-Allow-Origin: *</code>. Jeder Endpunkt kann direkt in dieser Dokumentation ausgeführt werden — ohne externes Tool.</p>
+		<p>Die Voynich-Entzifferungssystem-Anwendung stellt JSON-API-Endpunkte zur Verfügung. Alle Endpunkte geben <code>Content-Type: application/json</code> zurück und setzen <code>Access-Control-Allow-Origin: *</code>. Jeder Endpunkt kann direkt in dieser Dokumentation ausgeführt werden — ohne externes Tool.</p>
 
 		<div class="filter-row">
 			<input

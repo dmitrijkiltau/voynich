@@ -31,7 +31,7 @@ export function GET({ url }) {
   L(`# Voynich-Manuskript — JSON-API`);
   L(`> Version ${STATS.version} (${STATS.date})`);
   L();
-  L('Diese Seite beschreibt alle JSON-Endpunkte der Voynich-Mapping-API in einem für LLM-basierte Retrieval-Systeme optimierten Format.');
+  L('Diese Seite beschreibt alle JSON-Endpunkte der Voynich-Entzifferungssystem-API in einem für LLM-basierte Retrieval-Systeme optimierten Format.');
   L();
   L('## Übersicht');
   L();
@@ -99,7 +99,7 @@ export function GET({ url }) {
 
   L('---');
   L();
-  L(`Erzeugt am ${STATS.date} aus Voynich-Mapping v${STATS.version}.`);
+  L(`Erzeugt am ${STATS.date} aus Voynich-Entzifferungssystem v${STATS.version}.`);
 
   return new Response(lines.join('\n'), {
     headers: {

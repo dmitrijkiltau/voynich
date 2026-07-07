@@ -112,7 +112,7 @@ export const PAGE_KICKER = `Voynich-Manuskript · Version ${version}`;
 
 /** @param {string} title */
 export function pageTitle(title) {
-  return `${title} — Voynich Mapping ${version}`;
+  return `${title} — Voynich Entzifferungssystem ${version}`;
 }
 
 export const STATS = {

@@ -16,7 +16,7 @@ Repository layout:
   /
   ├── @AGENTS.md
   ├── @CLAUDE.md
-  ├── @voynich-mapping-*.md # DO NOT EDIT MANUALLY
+  ├── @voynich-entzifferungssystem-*.md # DO NOT EDIT MANUALLY
   ├── @scripts/
   └── @voynich-svelte/
 ```

@@ -72,7 +72,7 @@ export function generateMarkdown() {
   const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
 
   // ── Title ──────────────────────────────────────────────────────
-  h(1, 'Voynich-Manuskript — Formales Mapping-Dokument');
+  h(1, 'Voynich-Manuskript — Formales Entzifferungssystem');
   line(`**EVA → Hebräisch-Aramäisch · Version ${STATS.version} · ${STATS.date}**`);
   line();
   line(`Sprachen A & B · Folios ${STATS.foliosAll}`);
@@ -538,7 +538,7 @@ export function generateMarkdown() {
   // ── XIV. Offene Probleme ──────────────────────────────────────
   h(2, 'XIV. Offene Probleme und ungelöste Widersprüche');
   line();
-  line('Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Mapping ist eine **starke Lesehypothese**, keine bewiesene Entzifferung.');
+  line('Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Entzifferungssystem ist eine **starke Lesehypothese**, keine bewiesene Entzifferung.');
   line();
   for (const p of OPEN_PROBLEMS) {
     h(3, `${p.id} — ${p.title}`);
@@ -565,7 +565,7 @@ export function generateMarkdown() {
   // ── Footer ─────────────────────────────────────────────────────
   line('---');
   line();
-  line(`Voynich-Manuskript — Formales Mapping-Dokument · Version ${STATS.version} · ${STATS.date}`);
+  line(`Voynich-Manuskript — Formales Entzifferungssystem · Version ${STATS.version} · ${STATS.date}`);
   line(`Lexikon: ${STATS.lexicon} Einträge · Grammatikregeln: ${STATS.rules} · Rückwärtstest: ${STATS.backtestFraction}`);
   line();
   line('_Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._');

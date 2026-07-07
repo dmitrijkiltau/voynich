@@ -91,11 +91,11 @@ npm run check:watch
   │   └── +page.svelte          # Validation page (backtest, CUT-test, edge-check, gibberish-test, open problems)
   ├── validierung.md/
   │   └── +server.js            # GET endpoint: validation sections as text/plain Markdown
-  ├── voynich-mapping/
+  ├── voynich-entzifferungssystem/
   │   ├── +page.server.js       # SSR load: generates full Markdown document, renders to HTML
-  │   └── +page.svelte          # Renders the full mapping document via MarkdownPage component
-  ├── voynich-mapping.md/
-  │   └── +server.js            # GET endpoint: returns full mapping doc as text/plain Markdown
+  │   └── +page.svelte          # Renders the full decipherment system document via MarkdownPage component
+  ├── voynich-entzifferungssystem.md/
+  │   └── +server.js            # GET endpoint: returns full decipherment system doc as text/plain Markdown
   ├── llms.txt/
   │   └── +server.js            # GET endpoint: site overview + stats as text/plain, for LLM crawlers
   ├── sitemap.xml/
@@ -118,7 +118,7 @@ npm run check:watch
 Text/XML endpoints:
 ```bash
   Route	                Method	Content-Type	              Description
-  /voynich-mapping.md   GET	    text/plain; charset=utf-8	  Full mapping document as Markdown
+  /voynich-entzifferungssystem.md   GET	    text/plain; charset=utf-8	  Full decipherment system document as Markdown
   /validierung.md       GET	    text/plain; charset=utf-8	  Validation sections as Markdown
   /folio/[slug].md	    GET	    text/plain; charset=utf-8	  Single folio as Markdown
   /llms.txt             GET	    text/plain; charset=utf-8	  Site overview + stats for LLM crawlers

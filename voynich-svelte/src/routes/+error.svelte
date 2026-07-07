@@ -64,12 +64,12 @@
 </script>
 
 <svelte:head>
-  <title>{status} · {errorTitle} — Voynich Mapping {STATS.version}</title>
+  <title>{status} · {errorTitle} — Voynich Entzifferungssystem {STATS.version}</title>
 </svelte:head>
 
 <main class="error-page">
   <div class="error-card">
-    <p class="kicker">Voynich Mapping</p>
+    <p class="kicker">Voynich Entzifferungssystem</p>
     <h1>{status} · {errorTitle}</h1>
 
     {#if excerpt}

@@ -3,7 +3,7 @@ export const OPEN_PROBLEMS_CONTENT = {
   intro: 'Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen, die das System nicht erklärt. Eingeführt in v7.5.',
   auditNote: {
     title: 'Methodischer Vorbehalt',
-    textHtml: 'Das Mapping ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung. Die folgenden Probleme widersprechen der Hypothese nicht zwingend, müssen aber sichtbar bleiben. Interne Kohärenz beweist keine externe Gültigkeit.',
+    textHtml: 'Das Entzifferungssystem ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung. Die folgenden Probleme widersprechen der Hypothese nicht zwingend, müssen aber sichtbar bleiben. Interne Kohärenz beweist keine externe Gültigkeit.',
   },
   workingHypothesisLabel: 'Arbeitshypothese:',
   severity: {
@@ -24,7 +24,7 @@ export const OPEN_PROBLEMS_CONTENT = {
   },
   op4CtaTitle: 'Aufruf zur Blindvalidierung',
   op4CtaHtml:
-    '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das Mapping-Dokument ist als Markdown-Export zugänglich (in der Sidebar).</p>',
+    '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das Entzifferungssystem-Dokument ist als Markdown-Export zugänglich.</p>',
   scheolBoxTitle: 'Scheol-Verteilungsstatistik (v7.5 formalisiert)',
   scheolColumns: {
     position: 'Strukturposition',
