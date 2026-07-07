@@ -71,28 +71,34 @@
 		return 'fail';
 	});
 
-	const confirmedRows = $derived(comparison
-		? [...comparison.confirmedPrefixes, ...comparison.confirmedSuffixes].sort((a, b) => b.branchingFactor - a.branchingFactor)
-		: []);
-	const novelRows = $derived(comparison
-		? [...comparison.novelPrefixes, ...comparison.novelSuffixes].sort((a, b) => b.branchingFactor - a.branchingFactor)
-		: []);
-	const unconfirmedForms = $derived(comparison
-		? [
-			...comparison.unconfirmedPrefixes.map(f => `${f}-`),
-			...comparison.unconfirmedSuffixes.map(f => `-${f}`),
-		]
-		: []);
+	const AFFIX_ROW_LIMIT = 15;
 
-	/** @type {{key: string, label: string, list: typeof confirmedRows, variant: 'green'|'gold'}[]} */
-	const groups = $derived([
-		{ key: 'confirmed', label: C.groups.confirmed, list: confirmedRows, variant: 'green' },
-		{ key: 'novel', label: C.groups.novel, list: novelRows, variant: 'gold' },
-	]);
+	/** @param {import('./segmentation.utils.js').AffixCandidate} a @param {import('./segmentation.utils.js').AffixCandidate} b */
+	function sortByBranching(a, b) {
+		return b.branchingFactor - a.branchingFactor || b.support - a.support;
+	}
 
-	/** @param {import('./segmentation.utils.js').AffixCandidate} c */
-	function displayForm(c) {
-		return c.position === 'prefix' ? `${c.form}-` : `-${c.form}`;
+	// Split by position (prefix/suffix) instead of one interleaved list — the
+	// "novel" bucket alone can run into the hundreds on the real corpus, so each
+	// subgroup is capped (AFFIX_ROW_LIMIT) with an explicit expand toggle rather
+	// than rendering everything at once.
+	/** @type {{key: string, label: string, variant: 'green'|'gold', prefixes: import('./segmentation.utils.js').AffixCandidate[], suffixes: import('./segmentation.utils.js').AffixCandidate[]}[]} */
+	const groups = $derived(comparison ? [
+		{ key: 'confirmed', label: C.groups.confirmed, variant: 'green',
+			prefixes: [...comparison.confirmedPrefixes].sort(sortByBranching),
+			suffixes: [...comparison.confirmedSuffixes].sort(sortByBranching) },
+		{ key: 'novel', label: C.groups.novel, variant: 'gold',
+			prefixes: [...comparison.novelPrefixes].sort(sortByBranching),
+			suffixes: [...comparison.novelSuffixes].sort(sortByBranching) },
+	] : []);
+
+	/** @type {Set<string>} */
+	let expandedAffixGroups = $state(new Set());
+
+	function toggleAffixGroup(/** @type {string} */ key) {
+		const next = new Set(expandedAffixGroups);
+		if (next.has(key)) next.delete(key); else next.add(key);
+		expandedAffixGroups = next;
 	}
 
 	// Stem-family clustering — cheap: reuses the already-trained candidates/wordCounts,
@@ -141,11 +147,11 @@
 				<span class="lbl-2xs sc-l">{C.stats.merges}</span>
 			</div>
 			<div class="stat-cell">
-				<span class="sc-n">{confirmedRows.length}</span>
+				<span class="sc-n">{comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length}</span>
 				<span class="lbl-2xs sc-l">{C.stats.confirmed}</span>
 			</div>
 			<div class="stat-cell">
-				<span class="sc-n">{novelRows.length}</span>
+				<span class="sc-n">{comparison.novelPrefixes.length + comparison.novelSuffixes.length}</span>
 				<span class="lbl-2xs sc-l">{C.stats.novel}</span>
 			</div>
 			<div class="stat-cell">
@@ -167,45 +173,74 @@
 		{#each groups as group (group.key)}
 			<div class="seg-group">
 				<h3>{group.label}</h3>
-				{#if !group.list.length}
+				{#if !group.prefixes.length && !group.suffixes.length}
 					<p class="seg-empty">{C.empty}</p>
 				{:else}
-					<div class="results-wrap table-wrap">
-						<table class="dt seg-table">
-							<thead>
-								<tr>
-									<th>{C.columns.form}</th>
-									<th>{C.columns.position}</th>
-									<th>{C.columns.branching}</th>
-									<th>{C.columns.support}</th>
-								</tr>
-							</thead>
-							<tbody>
-								{#each group.list as c (`${c.position}-${c.form}`)}
-									<tr>
-										<td class="td-eva">{displayForm(c)}</td>
-										<td><Chip variant={group.variant}>{C.positions[c.position]}</Chip></td>
-										<td class="td-n">{c.branchingFactor}</td>
-										<td class="td-n">{c.support}</td>
-									</tr>
-								{/each}
-							</tbody>
-						</table>
-					</div>
+					{#each [
+						{ posKey: 'prefix', label: C.positionGroups.prefix, list: group.prefixes },
+						{ posKey: 'suffix', label: C.positionGroups.suffix, list: group.suffixes },
+					] as sub (sub.posKey)}
+						{#if sub.list.length}
+							{@const expandKey = `${group.key}-${sub.posKey}`}
+							{@const expanded = expandedAffixGroups.has(expandKey)}
+							<div class="affix-subgroup">
+								<div class="affix-subgroup-head">
+									<span class="lbl-2xs">{sub.label}</span>
+									<Chip variant={group.variant} mono>{sub.list.length}</Chip>
+								</div>
+								<div class="table-wrap">
+									<table class="dt seg-table">
+										<thead>
+											<tr>
+												<th>{C.columns.form}</th>
+												<th>{C.columns.branching}</th>
+												<th>{C.columns.support}</th>
+											</tr>
+										</thead>
+										<tbody>
+											{#each sub.list.slice(0, expanded ? undefined : AFFIX_ROW_LIMIT) as c (c.form)}
+												<tr>
+													<td class="td-eva">{sub.posKey === 'prefix' ? `${c.form}-` : `-${c.form}`}</td>
+													<td class="td-n">{c.branchingFactor}</td>
+													<td class="td-n">{c.support}</td>
+												</tr>
+											{/each}
+										</tbody>
+									</table>
+								</div>
+								{#if sub.list.length > AFFIX_ROW_LIMIT}
+									<button class="expand-btn" onclick={() => toggleAffixGroup(expandKey)}>
+										{expanded ? C.less : C.more(sub.list.length - AFFIX_ROW_LIMIT)}
+									</button>
+								{/if}
+							</div>
+						{/if}
+					{/each}
 				{/if}
 			</div>
 		{/each}
 
 		<div class="seg-group">
 			<h3>{C.groups.unconfirmed}</h3>
-			{#if !unconfirmedForms.length}
+			{#if !comparison.unconfirmedPrefixes.length && !comparison.unconfirmedSuffixes.length}
 				<p class="seg-empty">{C.empty}</p>
 			{:else}
-				<div class="unconfirmed-chips">
-					{#each unconfirmedForms as f (f)}
-						<Chip variant="red" mono>{f}</Chip>
-					{/each}
-				</div>
+				{#if comparison.unconfirmedPrefixes.length}
+					<div class="affix-subgroup">
+						<span class="lbl-2xs">{C.positionGroups.prefix}</span>
+						<div class="chip-wrap">
+							{#each comparison.unconfirmedPrefixes as p (p)}<Chip variant="red" mono>{p}-</Chip>{/each}
+						</div>
+					</div>
+				{/if}
+				{#if comparison.unconfirmedSuffixes.length}
+					<div class="affix-subgroup">
+						<span class="lbl-2xs">{C.positionGroups.suffix}</span>
+						<div class="chip-wrap">
+							{#each comparison.unconfirmedSuffixes as s (s)}<Chip variant="red" mono>-{s}</Chip>{/each}
+						</div>
+					</div>
+				{/if}
 			{/if}
 		</div>
 
@@ -245,7 +280,7 @@
 									{/each}
 									{#if cluster.stems.length > stemLimit}
 										<button class="expand-btn" onclick={() => toggleCluster(i)}>
-											{expanded ? C.stems.less : C.stems.more(cluster.stems.length - stemLimit)}
+											{expanded ? C.less : C.more(cluster.stems.length - stemLimit)}
 										</button>
 									{/if}
 								</div>
@@ -397,12 +432,6 @@
 		font-style: italic;
 	}
 
-	.results-wrap {
-		max-height: 420px;
-		overflow-y: auto;
-		border-top: 1px solid var(--parch-dk);
-	}
-
 	.seg-table {
 		font-size: var(--text-sm);
 		width: 100%;
@@ -429,10 +458,19 @@
 		white-space: nowrap;
 	}
 
-	.unconfirmed-chips {
+	.affix-subgroup {
+		margin-bottom: 1rem;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.affix-subgroup-head {
 		display: flex;
-		flex-wrap: wrap;
-		gap: .35rem;
+		align-items: center;
+		gap: .4rem;
+		margin-bottom: .3rem;
 	}
 
 	.stat-cells--stems {

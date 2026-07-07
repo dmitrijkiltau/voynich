@@ -30,14 +30,16 @@ export const SEGMENTATION_CONTENT = {
   },
   columns: {
     form: 'Form',
-    position: 'Position',
     branching: 'Verzweigungsgrad',
     support: 'Belege',
   },
-  positions: {
-    prefix: 'Präfix',
-    suffix: 'Suffix',
+  positionGroups: {
+    prefix: 'Präfixe',
+    suffix: 'Suffixe',
   },
+  /** @param {number} n */
+  more: n => `+${n} mehr`,
+  less: 'weniger anzeigen',
   empty: 'Keine Kandidaten über der aktuellen Schwelle.',
   methodologyFootnote: 'Methodik: frequenzgewichtetes Byte-Pair-Encoding auf Zeichenebene, gefolgt von einem Vorwärts-/Rückwärts-Trie über die gelernten Bausteine (Erfolgstyp-Verzweigungsgrad nach Harris). Die Stammfamilien darunter clustern per Jaccard-Ähnlichkeit über Präfix-/Suffix-Kontextsets, mit vollständiger Verkettung (ein Stamm muss allen bereits im Cluster ähnlich sein, nicht nur einem) statt einfacher Verkettung über Zusammenhangskomponenten — Letzteres hat auf dem echten Korpus einen Großteil aller Stämme über lange Ähnlichkeitsketten in ein einziges, unlesbares Cluster gezogen. Keine separate normalisierte Übergangswahrscheinlichkeits-Matrix — das Kontextset trägt dasselbe Nachbarschaftssignal. Ein vollständiges MDL/EM-Kostenmodell (Morfessor-Stil) sowie ein Sprachabgleich per Simulated Annealing sind als Erweiterung denkbar, aber nicht Teil dieser Prüfung.',
   stems: {
@@ -60,9 +62,6 @@ export const SEGMENTATION_CONTENT = {
     },
     /** @param {number} n @param {number} size */
     cardTitle: (n, size) => `Familie ${n} (${size} Stämme)`,
-    /** @param {number} n */
-    more: n => `+${n} mehr`,
-    less: 'weniger anzeigen',
     empty: 'Keine Familien über der aktuellen Schwelle gefunden.',
   },
 };
