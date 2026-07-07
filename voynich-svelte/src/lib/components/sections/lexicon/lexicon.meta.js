@@ -6,7 +6,7 @@
  */
 
 import { TESTED } from '../validierung/backtest.data.js';
-import { deriveParagraphInfo, parseEvaLineTokens, parseEvaLineTokensRetry } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, parseEvaLineTokensRetry } from '$lib/eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions)

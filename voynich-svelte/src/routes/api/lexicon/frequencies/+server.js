@@ -40,8 +40,14 @@ function sortEntries(entries, sort, order) {
 // used to re-scan and re-parse every folio JSON on every request, even though
 // FrequencyPanel.svelte refetches this endpoint on every filter change.
 
-/** @type {Record<string, { count: number, folios: Set<string>, prefix: number, suffix: number }>} */
+/** @type {Record<string, { count: number, folios: Set<string>, lineStart: number, lineEnd: number }>} */
 const WORD_INDEX = {};
+
+// Corpus-wide base rates (v9.7.9 audit, Abschnitt B) — let enrichment factors like
+// R66's be computed directly from this API without an external corpus scan.
+let LINE_COUNT = 0;
+let TOKEN_COUNT = 0;
+const _paragraphKeys = new Set();
 
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
@@ -53,6 +59,10 @@ for (const mod of Object.values(_folioModules)) {
 		const info = deriveParagraphInfo(para, variants);
 		if (!info.tokens.length) continue;
 
+		LINE_COUNT++;
+		TOKEN_COUNT += info.tokens.length;
+		_paragraphKeys.add(`${folio}#${para.split('.')[0]}`);
+
 		const firstWord = info.tokens[0].word;
 		const lastWord = info.tokens[info.tokens.length - 1].word;
 
@@ -62,32 +72,35 @@ for (const mod of Object.values(_folioModules)) {
 			if (seen.has(tok.word)) continue;
 			seen.add(tok.word);
 
-			const entry = (WORD_INDEX[tok.word] ??= { count: 0, folios: new Set(), prefix: 0, suffix: 0 });
+			const entry = (WORD_INDEX[tok.word] ??= { count: 0, folios: new Set(), lineStart: 0, lineEnd: 0 });
 			entry.count++;
 			entry.folios.add(folio);
-			if (tok.word === firstWord) entry.prefix++;
-			if (tok.word === lastWord) entry.suffix++;
+			if (tok.word === firstWord) entry.lineStart++;
+			if (tok.word === lastWord) entry.lineEnd++;
 		}
 	}
 }
 
+const PARAGRAPH_COUNT = _paragraphKeys.size;
+
 /**
- * Filter/sort the precomputed word-frequency index (paragraph-start/-end counts
- * are "prefix"/"suffix").
+ * Filter/sort the precomputed word-frequency index. "lineStart"/"lineEnd" count
+ * line-initial/-final occurrences (Locus-Einheit, e.g. "P1.3") — NOT paragraph
+ * ("=" delimited) boundaries; see v9.7.9 audit Abschnitt B.
  * @param {number} min
  * @param {number} limit
  * @param {number} maxLength
- * @param {number} minPrefix
- * @param {number} minSuffix
+ * @param {number} minLineStart
+ * @param {number} minLineEnd
  * @param {string} search
  * @param {string} sort
  * @param {string} order
- * @returns {{ item: string, count: number, prefix: number, suffix: number, folioCount: number }[]}
+ * @returns {{ item: string, count: number, lineStart: number, lineEnd: number, folioCount: number }[]}
  */
-function wordFrequencies(min, limit, maxLength, minPrefix, minSuffix, search, sort, order) {
+function wordFrequencies(min, limit, maxLength, minLineStart, minLineEnd, search, sort, order) {
 	const results = Object.entries(WORD_INDEX)
-		.map(([item, f]) => ({ item, count: f.count, prefix: f.prefix, suffix: f.suffix, folioCount: f.folios.size }))
-		.filter(e => e.count >= min && e.item.length <= maxLength && e.prefix >= minPrefix && e.suffix >= minSuffix)
+		.map(([item, f]) => ({ item, count: f.count, lineStart: f.lineStart, lineEnd: f.lineEnd, folioCount: f.folios.size }))
+		.filter(e => e.count >= min && e.item.length <= maxLength && e.lineStart >= minLineStart && e.lineEnd >= minLineEnd)
 		.filter(e => !search || e.item.includes(search));
 
 	return /** @type {any} */ (sortEntries(results, sort, order)).slice(0, limit);
@@ -171,25 +184,32 @@ export function GET({ url }) {
 	const length = parseMin(url.searchParams.get('length'), 1);
 	const minPrefix = parseMin(url.searchParams.get('minPrefix'), 0);
 	const minSuffix = parseMin(url.searchParams.get('minSuffix'), 0);
+	const minLineStart = parseMin(url.searchParams.get('minLineStart'), 0);
+	const minLineEnd = parseMin(url.searchParams.get('minLineEnd'), 0);
 	const minWord = parseMin(url.searchParams.get('minWord'), 0);
 	const search = url.searchParams.get('search') ?? '';
 	let sort = url.searchParams.get('sort') || (type === 'words' ? 'count' : 'total');
 	const order = url.searchParams.get('order') || 'desc';
 
 	const SORTABLE = type === 'words'
-		? ['item', 'count', 'prefix', 'suffix', 'folioCount']
+		? ['item', 'count', 'lineStart', 'lineEnd', 'folioCount']
 		: ['item', 'total', 'prefix', 'suffix', 'word'];
 
 	if (!SORTABLE.includes(sort)) sort = SORTABLE[1];
 
 	const data = type === 'words'
-		? wordFrequencies(min, limit, maxLength, minPrefix, minSuffix, search, sort, order)
+		? wordFrequencies(min, limit, maxLength, minLineStart, minLineEnd, search, sort, order)
 		: ngramFrequencies(min, limit, length, minPrefix, minSuffix, minWord, search, sort, order);
 
 	return json({
 		version, type, total: data.length,
-		params: { min, limit, maxLength, length, minPrefix, minSuffix, minWord, search, sort, order },
-		meta: { longestWordLength: LONGEST_WORD_LENGTH, maxUsefulNgramLength: MAX_USEFUL_NGRAM_LENGTH },
+		params: type === 'words'
+			? { min, limit, maxLength, minLineStart, minLineEnd, search, sort, order }
+			: { min, limit, length, minPrefix, minSuffix, minWord, search, sort, order },
+		meta: {
+			longestWordLength: LONGEST_WORD_LENGTH, maxUsefulNgramLength: MAX_USEFUL_NGRAM_LENGTH,
+			lineCount: LINE_COUNT, paragraphCount: PARAGRAPH_COUNT, tokenCount: TOKEN_COUNT,
+		},
 		data,
 	}, {
 		headers: { 'Access-Control-Allow-Origin': '*' },

@@ -1,7 +1,6 @@
 <script>
 	import { STATS, RULES } from '$lib';
 	import { toStars } from '$lib';
-	import Box from '$lib/components/Box.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import CardAccent from '$lib/components/CardAccent.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
@@ -9,6 +8,7 @@
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { GRAMMAR_RULES_CONTENT as C } from './grammar-rules.content.js';
 	import { CORPUS_CHIPS, CITATION_LIMIT } from './grammar.meta.js';
+  import { SvelteMap } from 'svelte/reactivity';
 
 	const STAR_OPTIONS = [...new Set(RULES.map(r => r.confidenceStars))].sort((a, b) => a - b);
 
@@ -55,8 +55,8 @@
 	 * @returns {{ folios: string[], note: string }[]}
 	 */
 	function groupEvidence(folioEvidence) {
-		/** @type {Map<string, string[]>} */
-		const groups = new Map();
+		/** @type {SvelteMap<string, string[]>} */
+		const groups = new SvelteMap();
 		for (const { folio, note } of folioEvidence) {
 			const list = groups.get(note);
 			if (list) list.push(folio);

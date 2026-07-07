@@ -47,7 +47,7 @@
 
   /* ── Pinch zoom ──────────────────────── */
   /** @type {Map<number, { x: number, y: number }>} */
-  let pinchPointers = new Map();
+  let pinchPointers = new SvelteMap();
   let isPinching = $state(false);
   let initialPinchDist = $state(0);
   let initialPinchZoom = $state(1);
@@ -94,6 +94,7 @@
   const isLoading = $derived(!imageLoaded && !imageFailed && !!imageUrl);
 
   import { ST_LABEL } from './folio-register.data.js';
+  import { SvelteMap } from 'svelte/reactivity';
 
   const plantName = $derived(folioData?.analysis?.contentLabel ?? '');
 
@@ -318,7 +319,7 @@
 
     {#if imageLoaded && overlayTypes.length > 1}
       <div class="viewer-overlay-filters">
-        {#each overlayTypes as type}
+        {#each overlayTypes as type ('overlay-filter-' + type)}
           <button
             class="filter-btn filter-btn--{type}"
             class:filter-btn--active={activeOverlayTypes.includes(type)}

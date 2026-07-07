@@ -2,6 +2,7 @@
 	import Eva from '$lib/components/Eva.svelte';
 	import { LEXICON } from '$lib';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
+  import { SvelteURLSearchParams } from 'svelte/reactivity';
 
 	/** @type {{ type: 'words' | 'letters' }} */
 	let { type } = $props();
@@ -15,7 +16,7 @@
 	let loading = $state(true);
 	let error = $state('');
 	let minCount = $state(1);
-	let sortField = $state(type === 'words' ? 'count' : 'total');
+	let sortField = $derived(type === 'words' ? 'count' : 'total');
 	let sortOrder = $state('desc');
 
 	// For "words" this is a max-length ceiling (default: longest attested EVA word,
@@ -26,8 +27,8 @@
 
 	const WORD_SORT_FIELDS = [
 		{ key: 'count', label: 'Vorkommen' },
-		{ key: 'prefix', label: 'Absatzstart' },
-		{ key: 'suffix', label: 'Absatzende' },
+		{ key: 'lineStart', label: 'Zeilenstart' },
+		{ key: 'lineEnd', label: 'Zeilenende' },
 		{ key: 'folioCount', label: 'Folios' },
 		{ key: 'item', label: 'Alphabet' },
 	];
@@ -40,14 +41,14 @@
 		{ key: 'item', label: 'Alphabet' },
 	];
 
-	const sortFields = type === 'words' ? WORD_SORT_FIELDS : NGRAM_SORT_FIELDS;
-	const lengthLabel = type === 'words' ? 'Max. Länge' : 'Länge';
+	const sortFields = () => type === 'words' ? WORD_SORT_FIELDS : NGRAM_SORT_FIELDS;
+	const lengthLabel = () => type === 'words' ? 'Max. Länge' : 'Länge';
 
 	async function loadData() {
 		loading = true;
 		error = '';
 		try {
-			const params = new URLSearchParams({
+			const params = new SvelteURLSearchParams({
 				type, min: String(minCount), sort: sortField, order: sortOrder, limit: '500',
 			});
 			if (lengthFilter != null) {
@@ -93,7 +94,7 @@
 
 	<div class="min-filter">
 		<label>
-			{lengthLabel}:
+			{lengthLabel()}:
 			<input
 				type="number"
 				min="1"
@@ -106,7 +107,7 @@
 
 	<div class="sort-bar">
 		<span class="sort-label">Sortieren:</span>
-		{#each sortFields as field}
+		{#each sortFields() as field ('sort-field-' + field.key)}
 			<button
 				class="sort-btn"
 				class:sort-btn-active={sortField === field.key}
@@ -125,7 +126,7 @@
 	<p class="error">{error}</p>
 {:else}
 	<div class="freq-list">
-		{#each data as entry, i}
+		{#each data as entry, i ('freq-' + entry.item)}
 			<div class="freq-item {rankClass(i)}">
 				<span class="freq-rank">{i + 1}</span>
 				<div class="freq-body">
@@ -146,8 +147,8 @@
 					<span class="freq-meta">
 						{#if type === 'words'}
 							{entry.folioCount} Folios
-							{entry.prefix > 0 ? ` · ${entry.prefix.toLocaleString()} am Absatzstart` : ''}
-							{entry.suffix > 0 ? ` · ${entry.suffix.toLocaleString()} am Absatzende` : ''}
+							{entry.lineStart > 0 ? ` · ${entry.lineStart.toLocaleString()} am Zeilenstart` : ''}
+							{entry.lineEnd > 0 ? ` · ${entry.lineEnd.toLocaleString()} am Zeilenende` : ''}
 						{:else}
 							{entry.prefix > 0 ? `${entry.prefix.toLocaleString()} als Präfix` : ''}
 							{entry.suffix > 0 ? `${entry.prefix > 0 ? ' · ' : ''}${entry.suffix.toLocaleString()} als Suffix` : ''}

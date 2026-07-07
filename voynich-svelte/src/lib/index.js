@@ -119,8 +119,9 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-		'Pfad für Validierungen wie Rückwärtstest, CUT-Test und Gibberish-Test von /methodik nach /validierung verschoben',
-    'Arbeitshypothesen in Offene Probleme (OP3, OP5, OP-A, OP-B) als Akkordeon eingeklappt und doppelte Merge-Kandidaten-Aufzählung in OP-A entfernt',
+    'Frequenz-API (type=words) korrigiert: Felder prefix/suffix zu lineStart/lineEnd umbenannt (maßen tatsächlich Zeilen-/Locus-Grenzen, nicht Absatz-Grenzen wie zuvor beschriftet); meta um lineCount, paragraphCount und tokenCount erweitert',
+    'Segmentierungs-Pipeline: Suffix-dominante Einheiten (z. B. dy, ol, ey) werden vor dem Stammfamilien-Clustering ausgeschlossen (neuer Vorfilter, standardmäßig aktiv, per excludeSuffixDominant/suffixDominance konfigurierbar)',
+    'Neue Kandidatregel R65 (Glyphen-Positionsklassen / Slot-Determinismus) ergänzt',
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

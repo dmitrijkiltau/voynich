@@ -1,7 +1,7 @@
 import { STATS, MAPPING, PREFIXES, RULES } from '$lib/index.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '$lib/components/sections/grammar/grammar.data.js';
 import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
-import { runChecks, deriveCheckCorpus } from '$lib/components/sections/validierung/backtest.runner.js';
+import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
 import { CLASSES } from '$lib/components/sections/methodology/word-classes.data.js';
 import { COMPARISON } from '$lib/components/sections/folios/language-a.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from '$lib/components/sections/folios/language-a.meta.js';

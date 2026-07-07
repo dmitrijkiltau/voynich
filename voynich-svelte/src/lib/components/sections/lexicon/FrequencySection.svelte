@@ -14,7 +14,7 @@
 	<p class="intro">Häufigste EVA-Wörter und Buchstabenkombinationen im gesamten Korpus (gewichtet nach Paragraphen-Vorkommen). Bigramme und Trigramme sind Buchstabenkombinationen ab Länge 2 bzw. 3.</p>
 
 	<div class="tab-bar">
-		{#each TABS as tab}
+		{#each TABS as tab ('tab-btn-' + tab.id)}
 			<button
 				class="tab-btn"
 				class:tab-btn-active={activeTab === tab.id}

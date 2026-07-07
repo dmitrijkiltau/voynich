@@ -6,6 +6,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import ApiCodeBlock from './ApiCodeBlock.svelte';
 	import { ENDPOINT_CARD_CONTENT as C } from './endpoint-card.content.js';
+  import { SvelteURLSearchParams } from 'svelte/reactivity';
 
 	/** @type {{
 	 *   endpoint: import('./api.data.js').ApiEndpoint,
@@ -29,7 +30,7 @@
 
 	function buildUrl() {
 		let path = endpoint.path;
-		const query = new URLSearchParams();
+		const query = new SvelteURLSearchParams();
 		for (const p of endpoint.params ?? []) {
 			const raw = String(values[p.name] ?? '').trim();
 			if (!raw) continue;

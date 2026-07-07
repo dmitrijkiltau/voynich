@@ -493,6 +493,15 @@ export const RULES = [
     notes: 'Kontrolltest an denselben 12 Stämmen (H-Layer, stolfi.tokenize()): <span class="eva">qo-</span> 12/12 mit Bias-Zunahme, Ø Δ=+1,06; <span class="eva">o-</span> 8/12 Zunahme, 4/12 Abnahme, Ø Δ=+0,10; <span class="eva">l-</span> 5/11 Zunahme, 6/11 Abnahme, Ø Δ=−0,14 (kein Trend); <span class="eva">t-</span> 0/12 auswertbare Kombinationen; Beispiel Stamm <span class="eva">l</span>: bare 0,86 → <span class="eva">qo+l</span> 3,29 (Δ+2,43) vs. <span class="eva">o+l</span> 2,17 (Δ+1,31)',
     confidenceStars: 4,
   },
+  {
+    id: 'R65',
+    candidate: true,
+    corpus: 'AB',
+    focus: '<strong>Glyphen-Positionsklassen</strong> (Slot-Determinismus)',
+    syntax: 'Jedes EVA-Glyph gehört einer Positionsklasse an: <strong>Öffner</strong> (<span class="eva">q</span> ≥ 99 % initial), <strong>Schließer</strong> (<span class="eva">n</span> ≥ 98 %, <span class="eva">m</span> ≥ 96 %, <span class="eva">y</span> ≥ 88 % final), <strong>Interner Marker</strong> (<span class="eva">e</span> ≥ 98 % intern); Segmentierung MUSS die Positionsklasse respektieren: Randglyphen werden bevorzugt als Affix-/Markerbestandteil gelesen, <span class="eva">e</span>-Cluster nie als Wortrand; Generalisierung von R2 (dort nur für <span class="eva">o</span>) auf das Gesamtinventar.',
+    notes: 'Quantitative Basis: <code>/api/lexicon/frequencies?type=letters</code>; unabhängige Bestätigung: <code>/api/segmentation</code> (BPE/Trie, matchRate 94,4 %, 9/9 Präfixe + 8/8 Suffixe der Grammatiktabelle hypothesenfrei wiedergefunden, Standardparameter)',
+    confidenceStars: 3,
+  },
 ];
 
 /**

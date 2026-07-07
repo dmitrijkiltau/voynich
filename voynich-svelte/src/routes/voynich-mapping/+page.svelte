@@ -80,14 +80,14 @@
     <table class="grid">
       <thead><tr><th>{METHODOLOGY_CONTENT.confidence.confidenceStars}</th><th>{METHODOLOGY_CONTENT.confidence.label}</th><th>{METHODOLOGY_CONTENT.confidence.criteria}</th></tr></thead>
       <tbody>
-        {#each data.confidenceScale as c}
+        {#each data.confidenceScale as c ('confidence-' + c.confidenceStars)}
           <tr><td>{c.confidenceStars}</td><td>{c.label}</td><td>{c.criteria}</td></tr>
         {/each}
       </tbody>
     </table>
 
     <h3>{METHODOLOGY_CONTENT.anchorFolios.title}</h3>
-    {#each data.anchorFolios as anchor}
+    {#each data.anchorFolios as anchor ('anchor-' + anchor.folio)}
       <p><strong>{anchor.folio} — {anchor.subtitle}:</strong> {anchor.desc}</p>
       {#if anchor.eva}
         <p><code>{anchor.eva}</code> = {anchor.heb} {anchor.gloss}</p>
@@ -103,7 +103,7 @@
     <table class="grid">
       <thead><tr><th>EVA</th><th>Hebräisch</th><th>Name / Funktion</th></tr></thead>
       <tbody>
-        {#each data.mapping as m}
+        {#each data.mapping as m ('mapping-' + m.eva)}
           <tr><td class="eva">{m.eva}</td><td class="heb">{m.heb}</td><td>{m.name}</td></tr>
         {/each}
       </tbody>
@@ -113,7 +113,7 @@
     <table class="grid">
       <thead><tr><th>EVA-Präfix</th><th>Hebräisch</th><th>Bedeutung / Funktion</th></tr></thead>
       <tbody>
-        {#each data.prefixes as p}
+        {#each data.prefixes as p ('prefix-' + p.eva)}
           <tr><td class="eva">{p.eva}</td><td class="heb">{p.heb}</td><td>{p.de}</td></tr>
         {/each}
       </tbody>
@@ -130,7 +130,7 @@
     <table class="grid lexicon-grid">
       <thead><tr><th>EVA</th><th>Hebräisch</th><th>Bedeutung</th><th>Typ</th><th>Folio</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.lexicalEntries as e}
+        {#each data.lexicalEntries as e ('lexical-' + e.eva)}
           <tr>
             <td class="eva">{e.eva}</td>
             <td class="heb">{e.heb}</td>
@@ -152,7 +152,7 @@
     <table class="grid">
       <thead><tr><th>Präfix</th><th>Hebräisch</th><th>Funktion</th><th>Beispiel</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.grammarPrefixes as r}
+        {#each data.grammarPrefixes as r ('grammar-prefix-' + r.eva)}
           <tr>
             <td class="eva">{r.eva}</td>
             <td class="heb">{r.heb}</td>
@@ -168,7 +168,7 @@
     <table class="grid">
       <thead><tr><th>Suffix</th><th>Hebräisch</th><th>Funktion</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.grammarSuffixes as r}
+        {#each data.grammarSuffixes as r ('grammar-suffix-' + r.eva)}
           <tr>
             <td class="eva">{r.eva}</td>
             <td class="heb">{r.heb}</td>
@@ -183,7 +183,7 @@
     <table class="grid">
       <thead><tr><th>EVA</th><th>Hebräisch</th><th>Bedeutung</th><th>Erstbeleg</th><th>Status</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.verbParadigm as r}
+        {#each data.verbParadigm as r ('verb-paradigm-' + r.eva)}
           <tr>
             <td class="eva">{r.eva}</td>
             <td class="heb">{r.heb}</td>
@@ -209,7 +209,7 @@
     <table class="grid">
       <thead><tr><th>ID</th><th>Fokus</th><th>Syntax</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.rules as r}
+        {#each data.rules as r ('rule-' + r.id)}
           <tr>
             <td class="id">{r.id}</td>
             <td>{r.focus}</td>
@@ -229,7 +229,7 @@
     <table class="grid">
       <thead><tr><th>Kategorie</th><th>Ergebnis</th></tr></thead>
       <tbody>
-        {#each data.backtestStats as st}
+        {#each data.backtestStats as st ('backtest-' + st.label)}
           <tr><td>{st.label}</td><td>{st.num}</td></tr>
         {/each}
       </tbody>
@@ -238,12 +238,12 @@
     <p><strong>Entscheidend: Keine einzige Vorhersage ergab einen Falsch-Positiv-Treffer.</strong> Bei einem Zufallsalphabet statistisch ausgeschlossen.</p>
 
     <h3>Typ I — Genuine Vorhersagen ({data.numI} · {data.pctI}%)</h3>
-    {#each data.tested.filter(t => t.type === 'I') as t}
+    {#each data.tested.filter(t => t.type === 'I') as t ('tested-I-' + t.pred)}
       <p><strong>{t.pred}</strong> → {t.heb} — {t.result}</p>
     {/each}
 
     <h3>Typ II — Interne Kohärenz ({data.numII} · {data.pctII}%)</h3>
-    {#each data.tested.filter(t => t.type === 'II') as t}
+    {#each data.tested.filter(t => t.type === 'II') as t ('tested-II-' + t.pred)}
       <p><strong>{t.pred}</strong> → {t.heb} — {t.result}</p>
     {/each}
   </section>
@@ -259,7 +259,7 @@
     <table class="grid">
       <thead><tr><th>Lauf</th><th>Wörter</th><th>FP-Rate</th><th>★★★ FP</th><th>Lex.-Tr.</th><th>★★ (Deckel)</th><th>Ungültig</th></tr></thead>
       <tbody>
-        {#each data.gibberish.runs as run}
+        {#each data.gibberish.runs as run ('gibberish-run-' + run.run)}
           <tr>
             <td>{run.run}</td><td>{run.total}</td><td>{run.fpRate} %</td>
             <td>{run.passed}</td><td>{run.lexhits}</td><td>{run.capped}</td><td>{run.invalid}</td>
@@ -310,7 +310,7 @@
     <table class="grid">
       <thead><tr><th>ID</th><th>Folio</th><th>Titel</th><th>Hebräisch</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.refs as ref}
+        {#each data.refs as ref ('ref-' + ref.id)}
           <tr>
             <td class="id">{ref.id}{ref.badge}</td>
             <td class="folio">{ref.folio}</td>
@@ -331,7 +331,7 @@
     <table class="grid">
       <thead><tr><th>Klasse</th><th>Beispielwörter</th><th>Syntaktische Funktion</th></tr></thead>
       <tbody>
-        {#each data.classes as c}
+        {#each data.classes as c ('class-' + c.cls)}
           <tr><td>{c.cls}</td><td>{c.words}</td><td>{c.fn}</td></tr>
         {/each}
       </tbody>
@@ -346,7 +346,7 @@
     <table class="grid">
       <thead><tr><th>Merkmal</th><th>Sprache B</th><th>Sprache A</th></tr></thead>
       <tbody>
-        {#each data.comparison as c}
+        {#each data.comparison as c ('comparison-' + c.feature)}
           <tr><td>{c.feature}</td><td>{c.langB}</td><td>{c.langA}</td></tr>
         {/each}
       </tbody>
@@ -356,7 +356,7 @@
     <table class="grid">
       <thead><tr><th>Folio</th><th>Pflanze / Inhalt</th><th>Signale</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.langAFolios as f}
+        {#each data.langAFolios as f ('langA-folio-' + f.folio)}
           <tr><td class="folio">{f.folio}</td><td>{f.plant}</td><td>{f.signal}</td><td class="stars">{f.confidenceStars}</td></tr>
         {/each}
       </tbody>
@@ -371,7 +371,7 @@
     <table class="grid">
       <thead><tr><th>Typ</th><th>Morphologie</th><th>Funktion / Bedeutung</th><th>★</th></tr></thead>
       <tbody>
-        {#each data.starTypes as st}
+        {#each data.starTypes as st ('star-type-' + st.type)}
           <tr><td>{st.type}</td><td>{st.morph}</td><td>{st.fn}</td><td class="stars">{st.confidenceStars}</td></tr>
         {/each}
       </tbody>
@@ -381,7 +381,7 @@
     <table class="grid">
       <thead><tr><th>Folio</th><th>Strukturprinzip</th><th>Notiz</th></tr></thead>
       <tbody>
-        {#each data.starFolios as f}
+        {#each data.starFolios as f ('star-folio-' + f.folio)}
           <tr><td class="folio">{f.folio}</td><td>{f.principle}</td><td>{f.note}</td></tr>
         {/each}
       </tbody>
@@ -393,7 +393,7 @@
     <h2>Offene Probleme und ungelöste Widersprüche</h2>
     <p>Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Mapping ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung.</p>
 
-    {#each data.openProblems as p}
+    {#each data.openProblems as p ('open-problem-' + p.id)}
       <div class="problem">
         <h3>{p.id} — {p.title}</h3>
         <p class="meta"><strong>Schwere:</strong> {p.severity} · <strong>Status:</strong> {p.status}</p>
@@ -406,8 +406,8 @@
     <table class="grid">
       <thead><tr><th>Strukturposition</th><th>sheol/shol-Vorkommen</th><th>Andere Lexeme</th></tr></thead>
       <tbody>
-        <tr><td>Zeilenende / Kolophon-Final</td><td>{'>'}85 % aller Belege</td><td>or, dom, kaiim</td></tr>
-        <tr><td>Zeilenmitte (medial)</td><td>{'<'}15 % — immer in Kompositum</td><td>—</td></tr>
+        <tr><td>Zeilenende / Kolophon-Final</td><td>&gt;85 % aller Belege</td><td>or, dom, kaiim</td></tr>
+        <tr><td>Zeilenmitte (medial)</td><td>&lt;15 % — immer in Kompositum</td><td>—</td></tr>
         <tr><td>Zeilenanfang</td><td>0 %</td><td>—</td></tr>
       </tbody>
     </table>

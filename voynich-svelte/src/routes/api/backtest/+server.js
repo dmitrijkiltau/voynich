@@ -1,9 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { TESTED, STATS as BACKTEST_STATS } from '$lib/components/sections/validierung/backtest.data.js';
-import { runChecks, deriveBacktestStats } from '$lib/components/sections/validierung/backtest.runner.js';
+import { deriveBacktestStats } from '$lib/components/sections/validierung/backtest.runner.js';
 import { version } from '../../../../package.json';
-
-const CACHE_MAX = 1;
 
 /** @type {Map<string, any>} */
 const cache = new Map();

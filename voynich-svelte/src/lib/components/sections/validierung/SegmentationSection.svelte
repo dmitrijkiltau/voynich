@@ -4,9 +4,10 @@
 	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
 	import {
 		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
-		salientForms, buildStemProfiles, clusterStems,
+		salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 	} from './segmentation.utils.js';
 	import { SEGMENTATION_CONTENT as C } from './segmentation.content.js';
+  import { SvelteSet } from 'svelte/reactivity';
 
 	// No dedicated corpus scan — TOKEN_INDEX (lexicon.meta.js) is already computed
 	// once at module load and shared with CutSection.svelte/the frequencies API.
@@ -17,6 +18,8 @@
 	let minSupport = $state(10);
 	let minSimilarity = $state(0.3);
 	let minStemSupport = $state(15);
+	let excludeSuffixDominant = $state(true);
+	let suffixDominanceThreshold = $state(0.8);
 	let training = $state(false);
 	let mergeCount = $state(0);
 	let expandedCluster = $state(-1);
@@ -96,7 +99,7 @@
 	let expandedAffixGroups = $state(new Set());
 
 	function toggleAffixGroup(/** @type {string} */ key) {
-		const next = new Set(expandedAffixGroups);
+		const next = new SvelteSet(expandedAffixGroups);
 		if (next.has(key)) next.delete(key); else next.add(key);
 		expandedAffixGroups = next;
 	}
@@ -105,7 +108,17 @@
 	// no retraining, so this can stay a plain $derived chain (see CutSection.svelte's
 	// verdict/threshold split for the same expensive-run/cheap-derive convention).
 	const stemForms = $derived(candidates ? salientForms(candidates, { minBranchingFactor, minSupport }) : null);
-	const stemProfiles = $derived(stemForms ? buildStemProfiles(wordCounts, stemForms.prefixForms, stemForms.suffixForms) : null);
+	const rawStemProfiles = $derived(stemForms ? buildStemProfiles(wordCounts, stemForms.prefixForms, stemForms.suffixForms) : null);
+	// Suffix-Dominanz-Vorfilter (v9.7.7 Section-C-Test 1; v9.7.9 audit Abschnitt C):
+	// excludes suffix-dominant units (e.g. dy, ol, ey) before clustering — left in,
+	// they act as a similarity hub and merge unrelated stem families into one cluster.
+	const suffixFilter = $derived(rawStemProfiles
+		? (excludeSuffixDominant
+			? filterSuffixDominantStems(rawStemProfiles, wordCounts, { threshold: suffixDominanceThreshold })
+			: { stemProfiles: rawStemProfiles, suffixCandidates: /** @type {string[]} */ ([]) })
+		: null);
+	const stemProfiles = $derived(suffixFilter?.stemProfiles ?? null);
+	const suffixCandidateCount = $derived(suffixFilter?.suffixCandidates.length ?? 0);
 	const clusters = $derived(stemProfiles ? clusterStems(stemProfiles, { minSimilarity, minStemSupport }) : []);
 	const avgClusterSize = $derived(clusters.length
 		? Math.round((clusters.reduce((sum, c) => sum + c.stems.length, 0) / clusters.length) * 10) / 10
@@ -138,6 +151,12 @@
 		<input id="seg-similarity" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={minSimilarity} />
 		<label class="lbl-2xs ctrl-label" for="seg-stem-support">{C.stems.controls.stemSupportLabel}</label>
 		<input id="seg-stem-support" class="wc-input" type="number" min="1" step="5" bind:value={minStemSupport} />
+		<label class="lbl-2xs ctrl-label" for="seg-exclude-suffix-dominant">{C.stems.controls.excludeSuffixDominantLabel}</label>
+		<input id="seg-exclude-suffix-dominant" type="checkbox" bind:checked={excludeSuffixDominant} />
+		{#if excludeSuffixDominant}
+			<label class="lbl-2xs ctrl-label" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
+			<input id="seg-suffix-dominance" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={suffixDominanceThreshold} />
+		{/if}
 	</div>
 
 	{#if comparison}
@@ -266,6 +285,10 @@
 				<div class="stat-cell">
 					<span class="sc-n">{avgClusterSize}</span>
 					<span class="lbl-2xs sc-l">{C.stems.stats.avgSize}</span>
+				</div>
+				<div class="stat-cell">
+					<span class="sc-n">{suffixCandidateCount}</span>
+					<span class="lbl-2xs sc-l">{C.stems.stats.suffixCandidates}</span>
 				</div>
 			</div>
 
