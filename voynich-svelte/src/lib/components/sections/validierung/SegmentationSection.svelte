@@ -176,46 +176,48 @@
 				{#if !group.prefixes.length && !group.suffixes.length}
 					<p class="seg-empty">{C.empty}</p>
 				{:else}
-					{#each [
-						{ posKey: 'prefix', label: C.positionGroups.prefix, list: group.prefixes },
-						{ posKey: 'suffix', label: C.positionGroups.suffix, list: group.suffixes },
-					] as sub (sub.posKey)}
-						{#if sub.list.length}
-							{@const expandKey = `${group.key}-${sub.posKey}`}
-							{@const expanded = expandedAffixGroups.has(expandKey)}
-							<div class="affix-subgroup">
-								<div class="affix-subgroup-head">
-									<span class="lbl-2xs">{sub.label}</span>
-									<Chip variant={group.variant} mono>{sub.list.length}</Chip>
-								</div>
-								<div class="table-wrap">
-									<table class="dt seg-table">
-										<thead>
-											<tr>
-												<th>{C.columns.form}</th>
-												<th>{C.columns.branching}</th>
-												<th>{C.columns.support}</th>
-											</tr>
-										</thead>
-										<tbody>
-											{#each sub.list.slice(0, expanded ? undefined : AFFIX_ROW_LIMIT) as c (c.form)}
+					<div class="affix-subgroup-row">
+						{#each [
+							{ posKey: 'prefix', label: C.positionGroups.prefix, list: group.prefixes },
+							{ posKey: 'suffix', label: C.positionGroups.suffix, list: group.suffixes },
+						] as sub (sub.posKey)}
+							{#if sub.list.length}
+								{@const expandKey = `${group.key}-${sub.posKey}`}
+								{@const expanded = expandedAffixGroups.has(expandKey)}
+								<div class="affix-subgroup">
+									<div class="affix-subgroup-head">
+										<span class="lbl-xs">{sub.label}</span>
+										<Chip variant={group.variant} mono>{sub.list.length}</Chip>
+									</div>
+									<div class="affix-table-scroll table-wrap">
+										<table class="dt seg-table">
+											<thead>
 												<tr>
-													<td class="td-eva">{sub.posKey === 'prefix' ? `${c.form}-` : `-${c.form}`}</td>
-													<td class="td-n">{c.branchingFactor}</td>
-													<td class="td-n">{c.support}</td>
+													<th>{C.columns.form}</th>
+													<th>{C.columns.branching}</th>
+													<th>{C.columns.support}</th>
 												</tr>
-											{/each}
-										</tbody>
-									</table>
+											</thead>
+											<tbody>
+												{#each sub.list.slice(0, expanded ? undefined : AFFIX_ROW_LIMIT) as c (c.form)}
+													<tr>
+														<td class="td-eva">{sub.posKey === 'prefix' ? `${c.form}-` : `-${c.form}`}</td>
+														<td class="td-n">{c.branchingFactor}</td>
+														<td class="td-n">{c.support}</td>
+													</tr>
+												{/each}
+											</tbody>
+										</table>
+									</div>
+									{#if sub.list.length > AFFIX_ROW_LIMIT}
+										<button class="expand-btn" onclick={() => toggleAffixGroup(expandKey)}>
+											{expanded ? C.less : C.more(sub.list.length - AFFIX_ROW_LIMIT)}
+										</button>
+									{/if}
 								</div>
-								{#if sub.list.length > AFFIX_ROW_LIMIT}
-									<button class="expand-btn" onclick={() => toggleAffixGroup(expandKey)}>
-										{expanded ? C.less : C.more(sub.list.length - AFFIX_ROW_LIMIT)}
-									</button>
-								{/if}
-							</div>
-						{/if}
-					{/each}
+							{/if}
+						{/each}
+					</div>
 				{/if}
 			</div>
 		{/each}
@@ -225,22 +227,30 @@
 			{#if !comparison.unconfirmedPrefixes.length && !comparison.unconfirmedSuffixes.length}
 				<p class="seg-empty">{C.empty}</p>
 			{:else}
-				{#if comparison.unconfirmedPrefixes.length}
-					<div class="affix-subgroup">
-						<span class="lbl-2xs">{C.positionGroups.prefix}</span>
-						<div class="chip-wrap">
-							{#each comparison.unconfirmedPrefixes as p (p)}<Chip variant="red" mono>{p}-</Chip>{/each}
+				<div class="affix-subgroup-row">
+					{#if comparison.unconfirmedPrefixes.length}
+						<div class="affix-subgroup">
+							<div class="affix-subgroup-head">
+								<span class="lbl-xs">{C.positionGroups.prefix}</span>
+								<Chip variant="red" mono>{comparison.unconfirmedPrefixes.length}</Chip>
+							</div>
+							<div class="chip-wrap">
+								{#each comparison.unconfirmedPrefixes as p (p)}<Chip variant="red" mono>{p}-</Chip>{/each}
+							</div>
 						</div>
-					</div>
-				{/if}
-				{#if comparison.unconfirmedSuffixes.length}
-					<div class="affix-subgroup">
-						<span class="lbl-2xs">{C.positionGroups.suffix}</span>
-						<div class="chip-wrap">
-							{#each comparison.unconfirmedSuffixes as s (s)}<Chip variant="red" mono>-{s}</Chip>{/each}
+					{/if}
+					{#if comparison.unconfirmedSuffixes.length}
+						<div class="affix-subgroup">
+							<div class="affix-subgroup-head">
+								<span class="lbl-xs">{C.positionGroups.suffix}</span>
+								<Chip variant="red" mono>{comparison.unconfirmedSuffixes.length}</Chip>
+							</div>
+							<div class="chip-wrap">
+								{#each comparison.unconfirmedSuffixes as s (s)}<Chip variant="red" mono>-{s}</Chip>{/each}
+							</div>
 						</div>
-					</div>
-				{/if}
+					{/if}
+				</div>
 			{/if}
 		</div>
 
@@ -432,7 +442,12 @@
 		font-style: italic;
 	}
 
+	/* .dt sets width:100% with no column constraints, which on its own stretches
+	   these short 3-column tables into huge gaps around the centered numbers.
+	   table-layout:fixed + percentage widths keep the numbers compact while
+	   still filling the card (width:100% of the now-bordered .affix-subgroup). */
 	.seg-table {
+		table-layout: fixed;
 		font-size: var(--text-sm);
 		width: 100%;
 
@@ -442,6 +457,15 @@
 			background: var(--parch-d);
 			z-index: 1;
 		}
+
+		& th:first-child, & td:first-child { width: 40%; }
+		& th:nth-child(2), & td:nth-child(2) { width: 34%; }
+		& th:nth-child(3), & td:nth-child(3) { width: 26%; }
+	}
+
+	.affix-table-scroll {
+		max-height: 360px;
+		overflow-y: auto;
 	}
 
 	.td-n {
@@ -458,19 +482,29 @@
 		white-space: nowrap;
 	}
 
-	.affix-subgroup {
-		margin-bottom: 1rem;
+	.affix-subgroup-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1rem;
+	}
 
-		&:last-child {
-			margin-bottom: 0;
-		}
+	.affix-subgroup {
+		flex: 1 1 280px;
+		min-width: 0;
+		border: 1px solid var(--parch-dk);
+		background: rgba(255,255,255,.3);
+		padding: .7rem .8rem;
 	}
 
 	.affix-subgroup-head {
 		display: flex;
 		align-items: center;
+		justify-content: space-between;
 		gap: .4rem;
-		margin-bottom: .3rem;
+		margin-bottom: .5rem;
+		padding-bottom: .4rem;
+		border-bottom: 1px solid var(--parch-dk);
 	}
 
 	.stat-cells--stems {
@@ -544,6 +578,11 @@
 		border: 1px dashed var(--border);
 		padding: .15rem .4rem;
 		cursor: pointer;
+
+		.affix-subgroup > & {
+			display: block;
+			margin-top: .5rem;
+		}
 
 		&:hover, &:focus-visible {
 			color: var(--gold);
