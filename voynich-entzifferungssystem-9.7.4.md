@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.7.3 · Juli 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.7.4 · Juli 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,7 +30,7 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.7.3:**
+**Korrekturen in v9.7.4:**
 
 - Frequenz-API (type=words) korrigiert: Felder prefix/suffix zu lineStart/lineEnd umbenannt (maßen tatsächlich Zeilen-/Locus-Grenzen, nicht Absatz-Grenzen wie zuvor beschriftet); meta um lineCount, paragraphCount und tokenCount erweitert
 - Segmentierungs-Pipeline: Suffix-dominante Einheiten (z. B. dy, ol, ey) werden vor dem Stammfamilien-Clustering ausgeschlossen (neuer Vorfilter, standardmäßig aktiv, per excludeSuffixDominant/suffixDominance konfigurierbar)
@@ -7846,6 +7846,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Beispiel (Hebräisch):** תָּאִיר
 - **Konfidenz-Bewertung:** 4
 
+### Grammatik-Präfix: k-
+
+- **EVA-Präfix:** k-
+- **Hebräisch:** כְּ
+- **Funktion:** Kaf comparationis „wie/als" — produktives Vergleichspräfix; bereits implizit über qok- (וְכְּ „und wie") etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1352 wort-initiale k-Vorkommen
+- **Beispiel (EVA):** undefined
+- **Beispiel (Hebräisch):** undefined
+- **Konfidenz-Bewertung:** 4
+
+### Grammatik-Präfix: sh-/she-
+
+- **EVA-Präfix:** sh-/she-
+- **Hebräisch:** שֶׁ
+- **Funktion:** Mischnische Relativpartikel „der/die/was" — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448
+- **Beispiel (EVA):** dsheor
+- **Beispiel (Hebräisch):** דְּשֶׁאוֹר
+- **Konfidenz-Bewertung:** 3
+
 **Suffix-System**
 
 ### Grammatik-Suffix: -dy
@@ -8363,7 +8381,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R41
 - **Status:** Validiert
 - **Name / Fokus:** **Präfix-Hierarchie-Protokoll**
-- **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):; [d- Relativ (R45)] → [Konj.: o-/qo-/v-] → [Präp.: l-/b-/k-/m-] → [Komp.: op-/of-] → [Artikel: ha-] → [Basis]; **Ungültig:**; (a) Präp. direkt vor Konj. ohne Basiswurzel-Trennung; (b) > 2 geschichtete Präfixe aus verschiedenen Klassen; (c) sho- + positiver Prognoseterm im selben Token
+- **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):; [d- Relativ (R45)] → [Konj.: o-/qo-] → [Präp.: l-/k-] → [Komp.: op-/of-] → [Basis]; **Ungültig:**; (a) Präp. direkt vor Konj. ohne Basiswurzel-Trennung; (b) > 2 geschichtete Präfixe aus verschiedenen Klassen; (c) sho- + positiver Prognoseterm im selben Token; Die hebräischen Klassen-Pendants ohne EVA-Realisierung (Konj. v-, Präp. b-/m-, Artikel ha-) sind im Korpus nicht belegt (b: 0, v: 9, ha-initial: 6 Vorkommen) und entfallen aus der Slot-Definition.
 - **Empirische Evidenz:** Ausnahme: qo-k--Kombination in Quire C (R33) ist validierte Einzelklasse; illegale Beispiele: l-o-[Wort] (Präp.+Konj.), o-qo-[Wort] (Doppel-Konj.), qo-k-ch-[Wort] (> 2 Präfix-Layer); neu: d-Relativpräfix (R45) bildet äußerste Schale; op-/of- (R48, Quire H) als Koordinatenmarker im astronomischen Register f58r P.26
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
@@ -10036,7 +10054,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Entzifferungssystem · Version 9.7.3 · Juli 2026
+Voynich-Manuskript — Formales Entzifferungssystem · Version 9.7.4 · Juli 2026
 Lexikon: 370 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 32/33 (97%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

@@ -28,7 +28,6 @@ export const GRAMMAR_PREFIXES = [
   { eva: 'qok-', surfaceForms: ['qok'], heb: 'וְכְּ', de: 'und wie', fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, compound: true },
   { eva: 'qod-', surfaceForms: ['qod'], heb: 'וְדְּ', de: 'und von', fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, compound: true },
   { eva: 'o-', surfaceForms: ['o'], heb: 'עַ', de: 'auf/bei', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4, class: 'conj', mechanical: true, documented: true },
-  { eva: 'v-', surfaceForms: ['v'], heb: null, de: null, fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, needsContent: true },
   { eva: 'l-', surfaceForms: ['l'], heb: 'לְ', de: 'zu/für', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4, class: 'prep', mechanical: true, documented: true },
   // heb carries both allomorphs (rich grammar detail); hebShort is the single-form
   // reading used in the simpler Zeichenmapping prefix legend (mapping.data.js).
@@ -41,6 +40,13 @@ export const GRAMMAR_PREFIXES = [
   { eva: 'op-/of-', surfaceForms: ['op', 'of'], heb: 'עַ+פֶּ', de: 'auf', fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'conj', mechanical: false, documented: true },
   { eva: 'y-', surfaceForms: ['y'], heb: 'יְ', de: 'Imperfekt 3.Sg.m.', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
   { eva: 't-', surfaceForms: ['t'], heb: 'תָּ', de: 'Imperfekt 3.Sg.f./2.Sg.', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
+  // k-/sh-/she- are long-productive in the lexicon derivation system (PREF_K,
+  // PREF_SH/PREF_SHE — README_AUDIT §C) and independently confirmed by the
+  // segmentation check (high branching factor), but were missing from this
+  // display table. mechanical:false (like op-/of-): documents them without
+  // activating PREFIX_STRIPPING/R41-class stripping, which is out of scope here.
+  { eva: 'k-', surfaceForms: ['k'], heb: 'כְּ', de: 'wie/als', fn: 'Kaf comparationis „wie/als" — produktives Vergleichspräfix; bereits implizit über qok- (וְכְּ „und wie") etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1352 wort-initiale k-Vorkommen', confidenceStars: 4, class: 'prep', mechanical: false, documented: true },
+  { eva: 'sh-/she-', surfaceForms: ['sh', 'she'], heb: 'שֶׁ', de: 'der/die/was', fn: 'Mischnische Relativpartikel „der/die/was" — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448', ex_eva: 'dsheor', ex_heb: 'דְּשֶׁאוֹר', confidenceStars: 3, class: 'rel', mechanical: false, documented: true },
 ];
 
 /** Flat prefix strings for mechanical stripping (longest-first for greedy matching). */

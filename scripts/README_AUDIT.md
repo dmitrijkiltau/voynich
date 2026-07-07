@@ -42,8 +42,9 @@ Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld
 | `GET /api/backtest` | Aktuellen Backtest-Stand (Typ I/II, Prozente, bestehende `entries`) prüfen, um Doppel-Einträge zu vermeiden. | E |
 | `GET /api/cut` | OP5-Aggregatbericht (TopGap-Median, Top-1-Quote, Hotspot-Regeln, Verdict). Für OP5-Status. | F |
 | `GET /api/gibberish/stats` · `GET /api/gibberish/protocol` | Korpus-Entropie / Multi-Run-Protokoll als OP3-Benchmark. | F |
+| `GET /api/segmentation` | Unabhängige korpusstatistische Gegenprobe für Affix-Kandidaten (Verzweigungsgrad, Support, matchRate gegen die Grammatiktabelle) vor jedem neuen `GRAMMAR_PREFIX`-/`GRAMMAR_SUFFIX`-Eintrag und als Plausibilitätscheck beim Ableitungs-Test. Aggregatebene — ersetzt **keine** skriptbasierte Token-Level-Prüfung. | C, D2 |
 
-**Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), `/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere ersetzen sie **keine** Skript-basierte Korpusprüfung.
+**Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), `/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`, `/api/lexicon/frequencies`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere ersetzen sie **keine** Skript-basierte Korpusprüfung. `frequencies` liefert Korpus-Zählungen über die API und kollidiert damit mit der verbindlichen Regel, Token-Level-Aussagen ausschließlich über die Skripte zu treffen; `analyze` ist redundant zu `translate`/Skripten.
 
 ---
 
@@ -219,6 +220,16 @@ Regel entfernen:
 ```yaml
 TARGET: R9
 ACTION: DELETE
+```
+
+Bestehende Regel aktualisieren (`ACTION: UPDATE`, Schlüssel: die Regel-ID im `TARGET`; nur geänderte Felder setzen, `.` für unverändert):
+
+```yaml
+TARGET: R41
+ACTION: UPDATE
+FIELDS: name/focus|syntax|confidenceStars
+VALUES:
+- .|<neue Syntax>|.
 ```
 
 ---
