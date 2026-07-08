@@ -25,12 +25,21 @@ Usage:
   python3 lexicon_edge_check.py --threshold 0.5
   python3 lexicon_edge_check.py --min-count 10
   python3 lexicon_edge_check.py --tsv > edge_check.tsv
-  python3 lexicon_edge_check.py --lexicon /path/to/lexicon-data.js
+  python3 lexicon_edge_check.py --lexicon /path/to/lexicon.data.js
+
+Environment:
+  VOYNICH_LEXICON  path to lexicon.data.js (overrides default auto-detection)
 """
 import os, re, argparse
+from pathlib import Path
 import stolfi
 
-LEXICON = os.path.join(stolfi.CORPUS_DIR, "lexicon-data.js")
+SCRIPT_DIR = Path(__file__).resolve().parent
+_DEFAULT_LEXICON = (
+    SCRIPT_DIR / '..' / '..' / 'voynich-svelte' / 'src' / 'lib'
+    / 'components' / 'sections' / 'lexicon' / 'lexicon.data.js'
+).resolve()
+LEXICON = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
 ENTRY_RE = re.compile(r'\{\s*eva:\s*"([^"]+)"(.*?)\}', re.S)
 
 
@@ -111,7 +120,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--lexicon", default=LEXICON,
-                     help=f"Pfad zu lexicon-data.js (default: {LEXICON})")
+                     help=f"Pfad zu lexicon.data.js (default: {LEXICON})")
     ap.add_argument("--transcriptor", default="H")
     ap.add_argument("--unit", choices=["line", "phrase"], default="line",
                      help="Positionseinheit: 'line' = Locus-Zeile (historisch), "

@@ -20,9 +20,11 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
 - **consensus.py** `<folio> <token...>` — Transkriptor-Konsensmatrix.
   Zwei Metriken: positionsbasiert (streng) und **präsenzbasiert = R43-Score**.
   `--folio-report` für alle H-Token des Folios.
-- **lexicon_audit.py** — parst alle `eva`-Felder aus `lexicon-data.js` und
+- **lexicon_audit.py** — parst alle `eva`-Felder aus `lexicon.data.js` und
   verifiziert sie gegen den Korpus: Vorkommen, H-Layer-Zahl, Erstbeleg,
-  PHANTOM-Flag. `--only-phantoms`, `--min-stars 4`, `--tsv`.
+  PHANTOM-Flag. `--only-phantoms`, `--min-stars 4`, `--tsv`. `--lexicon PATH` /
+  `VOYNICH_LEXICON` für alternativen Lexikon-Pfad (default: Auto-Erkennung des
+  Pfads im Projekt-Repo).
 - **lexicon_edge_check.py** — Lexikon-Randartefakt-Check (OP-A, Maßnahme M2): misst
   korpusweit, welcher Anteil der Belege jedes Lexikoneintrags an einer Zeilen-Randposition
   liegt (zeileninitial oder zeilenfinal, wie `extract_tokens.py --positions`). Einträge mit
@@ -33,6 +35,17 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
   historisches Verhalten); Fortsetzungszeilen desselben Locus werden seit v9.7.7 korrekt
   zu einer logischen Zeile zusammengeführt (zuvor Doppelzählung der ersten Teilzeile).
   `--all` listet alle geprüften Einträge, `--tsv` für maschinenlesbare Ausgabe.
+  `--lexicon PATH` / `VOYNICH_LEXICON` für alternativen Lexikon-Pfad.
+- **neighbor_selfsim.py** — Nachbar-Selbstähnlichkeit (OP-B): extrahiert adjazente
+  Token-Paare mit Levenshtein-Distanz ≤ 1 im Gesamtkorpus (getrennt nach exakter
+  Wiederholung und echtem 1-Edit), inkl. Loci der betroffenen Tokens. Liefert die
+  Paarliste, die `op_b_test.py` gegen das Lexikon klassifiziert.
+- **op_b_satellite.py** — Hilfsskript: sammelt dieselben adjazenten 1-Edit-Paare wie
+  `neighbor_selfsim.py` (H-Layer, nur sichere Tokens) für Ad-hoc-Auswertungen.
+- **op_b_test.py** — OP-B-Falsifikationstest: klassifiziert die 1-Edit-Content-Nachbarpaare
+  gegen die Lexikon-Morphologie (STEM/PREF/SYNTAX + `relatedTo` + Aliase) in
+  distinkt/derived/variant/unlexikalisiert und berichtet die Verteilung samt Beispielen.
+  Lexikon-Pfad wie oben via `VOYNICH_LEXICON` überschreibbar.
 ## Konventionen (implementiert)
 - Token-Split auf `. - =` (`-` = Phrasenende, `=` = Paragraphenende; für die reine Tokenisierung wirken beide als Worttrenner — kein Token wird über eine Phrasen- oder Paragraphengrenze verschmolzen); Strip von `! { } * & ,`; `{…}`-Inline-Kommentare wirken als Worttrenner (z.B. {plant}, {figure}, {star}, {root}, {fold}, {gap}, {pond}, {label …}, {Grove's #N}) — Ausnahme: {.} (Grove's "detachable initials") und {&Buchstaben}-Ligaturcodes (z.B. {&T}, {&S}, {&K}) gehören zum Wort und werden nur entfernt, ohne zu trennen.
 - Standalone-Matching, keine Substring-Treffer (ersetzt das

@@ -3,12 +3,12 @@
 """
 lexicon_audit.py - phantom & first-attestation audit for all lexicon entries.
 
-Parses the eva fields from lexicon-data.js (STEM_WORDS, PREF_*, ...) and verifies
+Parses the eva fields from lexicon.data.js (STEM_WORDS, PREF_*, ...) and verifies
 each entry via standalone corpus grep:
   - total occurrence count + H-layer count
   - first-attestation folio (manuscript order)
   - PHANTOM flag for 0 standalone attestations
-Note: evidence/anchorFolio are derived at build time per the lexicon-data.js
+Note: evidence/anchorFolio are derived at build time per the lexicon.data.js
 header - this script provides the target values directly from the corpus.
 
 Usage:
@@ -16,11 +16,20 @@ Usage:
   python3 lexicon_audit.py --only-phantoms
   python3 lexicon_audit.py --min-stars 4         # only ★★★★/★★★★★
   python3 lexicon_audit.py --tsv > audit.tsv
+
+Environment:
+  VOYNICH_LEXICON  path to lexicon.data.js (overrides default auto-detection)
 """
 import os, re, argparse
+from pathlib import Path
 import stolfi
 
-LEXICON = os.path.join(stolfi.CORPUS_DIR, "lexicon-data.js")
+SCRIPT_DIR = Path(__file__).resolve().parent
+_DEFAULT_LEXICON = (
+    SCRIPT_DIR / '..' / '..' / 'voynich-svelte' / 'src' / 'lib'
+    / 'components' / 'sections' / 'lexicon' / 'lexicon.data.js'
+).resolve()
+LEXICON = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
 ENTRY_RE = re.compile(r'\{\s*eva:\s*"([^"]+)"(.*?)\}', re.S)
 STARS_RE = re.compile(r'confidenceStars:\s*(\d)')
 
@@ -40,18 +49,18 @@ def parse_lexicon(path):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Audit all lexicon entries in lexicon-data.js against the corpus "
+        description="Audit all lexicon entries in lexicon.data.js against the corpus "
                     "(occurrence counts, first attestation, phantom detection).",
         epilog="Examples:\n"
                "  %(prog)s\n"
                "  %(prog)s --only-phantoms\n"
                "  %(prog)s --min-stars 4\n"
                "  %(prog)s --tsv > audit.tsv\n"
-               "  %(prog)s --lexicon /path/to/lexicon-data.js",
+               "  %(prog)s --lexicon /path/to/lexicon.data.js",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--lexicon", default=LEXICON,
-                     help=f"path to lexicon-data.js (default: {LEXICON})")
+                     help=f"path to lexicon.data.js (default: {LEXICON})")
     ap.add_argument("--only-phantoms", action="store_true",
                      help="show only entries with zero standalone attestations")
     ap.add_argument("--min-stars", type=int, default=0,

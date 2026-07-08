@@ -2,11 +2,17 @@
 # -*- coding: utf-8 -*-
 """OP-B-Falsifikationstest: klassifiziert adjazente 1-Edit-Content-Nachbarn
 gegen die eigene Lexikon-Morphologie (STEM/PREF/SYNTAX + relatedTo + Aliase)."""
-import sys, re, collections
+import os, sys, re, collections
+from pathlib import Path
 sys.path.insert(0, "/mnt/project")
 import stolfi
 
-LEX = "/mnt/user-data/uploads/lexicon_data.js"
+SCRIPT_DIR = Path(__file__).resolve().parent
+_DEFAULT_LEXICON = (
+    SCRIPT_DIR / '..' / '..' / 'voynich-svelte' / 'src' / 'lib'
+    / 'components' / 'sections' / 'lexicon' / 'lexicon.data.js'
+).resolve()
+LEX = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
 
 # ---------- Lexikon parsen ----------
 entries = {}   # eva -> dict(de, heb, morph, rel_eva, rel_type)
