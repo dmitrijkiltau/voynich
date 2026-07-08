@@ -1,5 +1,44 @@
 {
   "folio": "f39v",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Primula (?)",
+    "botanicalId": null,
+    "alternatives": [
+      {
+        "taxon": "Primula spec."
+      }
+    ],
+    "petersenRef": "Primula?",
+    "signals": "massiv attestierte, aber morphologisch bislang nicht zerlegbare Formen ohne gelisteten Kopf-Stamm: okain (363×), qokain (760×), ain (239× standalone), okedy (399×), shek (38×), chl (80×), yky (55×), ockhy (48×) — s. Diskussion in Section C/G; P.7–P.13 mit medialem {plant}-Marker (R16 Typ 2)",
+    "confidenceStars": 2
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "folia"
+    ],
+    "layoutType": null,
+    "illustrationType": "Eine ganzseitige Pflanze mit zwei getrennten Blütenständen über einem gemeinsamen belaubten Stängelpaar, das aus einem schmalen Ansatz in einen breiten Wurzelfächer übergeht; Textblock oberhalb, zwei schmale Textspalten beidseitig am Stängel-/Wurzelansatz.",
+    "plantMorphology": {
+      "radix": "Ab einer schmalen Stängelverjüngung entspringt unmittelbar ein breiter, nahezu bildbreiter Fächer aus zahlreichen wellenförmigen Wurzelfasern.",
+      "caulis": "Ein zentraler Stängelansatz verzweigt sich weiter oben sichtbar in zwei separate Stängel, die jeweils zu einem eigenen Blütenstand führen.",
+      "folia": "Grüne Blattmasse beidseitig entlang der beiden Stängel, ohne im verfügbaren Farbbefund näher bestimmbare Randform.",
+      "flosFructus": "Zwei getrennte, jeweils aus mehreren Einzelblüten zusammengesetzte Blütenstände (Doldenform erkennbar an zwei durch eine deutliche Lücke getrennten Farbclustern) an den Stängelenden, blau getönt.",
+      "coloring": "Grün (Stängel/Laub), Blau (Blütenstände), rötlich-braun (Wurzelfächer); kein Rotpigment im Sinne einer Strukturmarkierung nachweisbar.",
+      "reedsColors": [
+        "green",
+        "blue"
+      ]
+    },
+    "layoutStructure": "Ein oberer Textblock (P.1–P.6, sechs Zeilen, P.6 mit Kolophon-Marker) liegt vollständig oberhalb der Pflanze. Sieben weitere Absatzzeilen (P.7–P.13) tragen je einen medialen {plant}-Marker, der jede Zeile in ein linkes und ein rechtes Textsegment am Stängel-/Wurzelansatz teilt (R16 Typ 2, analog f38r, hier jedoch auf Höhe des Wurzelansatzes statt am Blattstängel). P.14 schließt separat mit Kolophon-Marker.",
+    "rules": {
+      "R16": "Typ 2 (Vertikal): sieben {plant}-Marker (P.7–P.13) stehen jeweils medial in derselben Zeile und teilen diese in ein linkes und ein rechtes Textsegment entlang des Stängel-/Wurzelansatzes — analog zum in f38r belegten Muster, hier jedoch am unteren Stängelansatz statt am durchlaufenden Zentralstängel."
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f039v_tr.txt",
     "date": "1998-12-07",

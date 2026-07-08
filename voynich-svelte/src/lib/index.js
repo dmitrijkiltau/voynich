@@ -119,9 +119,7 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Frequenz-API (type=words) korrigiert: Felder prefix/suffix zu lineStart/lineEnd umbenannt (maßen tatsächlich Zeilen-/Locus-Grenzen, nicht Absatz-Grenzen wie zuvor beschriftet); meta um lineCount, paragraphCount und tokenCount erweitert',
-    'Segmentierungs-Pipeline: Suffix-dominante Einheiten (z. B. dy, ol, ey) werden vor dem Stammfamilien-Clustering ausgeschlossen (neuer Vorfilter, standardmäßig aktiv, per excludeSuffixDominant/suffixDominance konfigurierbar)',
-    'Neue Kandidatregel R65 (Glyphen-Positionsklassen / Slot-Determinismus) ergänzt',
+    'Skript-Korrekturen',
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

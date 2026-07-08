@@ -185,6 +185,7 @@ export const PREF_K = [
   { eva: "kaiin",     morph: "k- + aiin",               heb: "כְּעַיִן",        de: "wie das Auge",                                               rulesApplied: ["R8"] },
   { eva: "kchaiin",   morph: "k- + cha + aiin",         heb: "כְּחַעַיִן",       de: "wie die Wärme des Auges",                                    rulesApplied: [] },
   { eva: "kcham",     morph: "k- + cham",               heb: "כְּ+חַם",        de: "wie Wärme / Entzündung",                                     relatedTo: { type: "Variante", eva: "kchom" },  rulesApplied: ["R40"] },
+  { eva: "kchdy",     morph: "k- + chdy",               heb: "כְּחֶדְוָה",       de: "wie Freude / wie die Brust", rulesApplied: [] },
   { eva: "kchey",     morph: "k- + chey",               heb: "כְּכֵי",         de: "wie denn / weil",                                            uncertain: true,                                rulesApplied: [] },
   { eva: "kchol",     morph: "k- + chol",               heb: "כְּחֹל",         de: "wie Augensalbe / Kohl-Pigment",                              register: "Pigment",                            rulesApplied: [] },
   { eva: "kchom",     morph: "k- + chom",               heb: "כְּחֹם",         de: "wie Hitze / wie Fieber",                                     rulesApplied: ["R31", "R40"] },
@@ -195,10 +196,10 @@ export const PREF_K = [
   { eva: "keol",      morph: "k- + eol",                heb: "כֵּ+עוֹל",       de: "wie das Joch / wie die Last",                                rulesApplied: [] },
   { eva: "koaiin",    morph: "k- + oaiin",              heb: "כְּ+עַיִן",       de: "wie das Auge",                                               relatedTo: { type: "Variante", eva: "kaiin" },  rulesApplied: ["R8"] },
   { eva: "koiin",     morph: "k- + aiin",               heb: "כֹּעַיִן",        de: "wie das Auge",                                               rulesApplied: [] },
-  { eva: "koraiin",   morph: "k- + oraiin",             heb: "כְּ+אוֹר+עַיִן", de: "wie Licht des Auges", relatedTo: { type: "Parallelform", eva: "koaiin" }, rulesApplied: ["R41"] },
+  { eva: "koraiin",   morph: "k- + oraiin",             heb: "כְּ+אוֹר+עַיִן",   de: "wie Licht des Auges", relatedTo: { type: "Parallelform", eva: "koaiin" }, rulesApplied: ["R41"] },
   { eva: "koshet",    morph: "k- + she + -t",           heb: "כֹּשֵׁתְּ",         de: "Scheol-Vollständigkeit",                                     textFunc: "Schlussformel",                      rulesApplied: [] },
   { eva: "ksho",      morph: "k- + sho",                heb: "כְּשׁוֹ",         de: "wie Scheol / Tod",                                           rulesApplied: [] },
-  { eva: "kshody",    morph: "k- + shody",              heb: "כְּ+שׁוֹדֵי", de: "wie der von Scheol / wie der Sturm", relatedTo: { type: "Schwesterform", eva: "shody" }, rulesApplied: ["R42"] },
+  { eva: "kshody",    morph: "k- + shody",              heb: "כְּ+שׁוֹדֵי",      de: "wie der von Scheol / wie der Sturm", relatedTo: { type: "Schwesterform", eva: "shody" }, rulesApplied: ["R42"] },
   { eva: "kshol",     morph: "k- + shol",               heb: "כְּשׁוֹל",        de: "wie Scheol",                                                 rulesApplied: [] },
   { eva: "kshy",      morph: "k- + shy",                heb: "כְּשֵׁי",         de: "wie die Gabe",                                               rulesApplied: [] },
   { eva: "ksor",      morph: "k- + shar",               heb: "כֵּשָׁר",         de: "denn/wie passend/gesund",                                    rulesApplied: [] },
@@ -207,6 +208,7 @@ export const PREF_K = [
 ];
 
 export const PREF_L = [
+  { eva: "lchdy", morph: "l- + chdy", heb: "לְחֶדְוָה", de: "zur Freude hin", rulesApplied: [] },
   { eva: "lchedy",  morph: "l- + k- + dy",        heb: "לְכְּדֵי",      de: "um zu / bis zur Grenze",         rulesApplied: [] },
   { eva: "lor",     morph: "l- + or",             heb: "לְאוֹר",      de: "zum Licht / zur Heilung",        rulesApplied: [] },
   { eva: "lshaiir", morph: "l- + s- + aiin + ir", heb: "לְשׂעַיִןאִיר",  de: "für Augenlicht-Glanz",           rulesApplied: [] },
@@ -249,6 +251,7 @@ export const PREF_O = [
   { eva: "okeom",       morph: "o- + k- + eom",           heb: "עַכְּאֵוֹם",     de: "auf die Vollendung hin",                 rulesApplied: [] },
   { eva: "okeor",       morph: "o- + k- + or",            heb: "עַכְּאֵוֹר",     de: "auf / zu dem Licht hin",                 relatedTo: { type: "Variante", eva: "okor" }, rulesApplied: [] },
   { eva: "okey",        morph: "o- + key",                heb: "עַ+כֵּי",      de: "auf/von wie",                            uncertain: true,                              rulesApplied: [] },
+  { eva: "okody",       morph: "o- + k- + ody",           heb: "עַכְּעֹדִּי",   de: "auf wie das Seine / demgemäß",             uncertain: true, rulesApplied: [] },
   { eva: "okoiin",      morph: "o- + k- + aiin",          heb: "עַל-כְּ-עַיִן",  de: "auf/wie das Auge", rulesApplied: ["R42"] },
   { eva: "okol",        morph: "o- + kol",                heb: "עַכֹּל",       de: "über alles / insgesamt",                 relatedTo: { type: "Vollform", eva: "okoldm" }, rulesApplied: [] },
   { eva: "okor",        morph: "o- + k- + or",            heb: "עַ+כְּ+אוֹר",   de: "auf das Licht hin",                      relatedTo: { type: "Variante", eva: "okeor" },  rulesApplied: [] },
@@ -287,6 +290,7 @@ export const PREF_OL = [
 export const PREF_P = [
   { eva: "fochof",    morph: "p- + k- + p",     heb: "פֹכֹפְ",       de: "Mund/Kehle-alles / Kehlenbereich",       rulesApplied: [] },
   { eva: "fshody",    morph: "p- + sho + -dy",  heb: "פְּשׁוֹדִּי",     de: "von Scheol",                             rulesApplied: [] },
+  { eva: "paiin",     morph: "p- + aiin",       heb: "פְּעַיִן",      de: "beim Auge / bei der Quelle", rulesApplied: [] },
   { eva: "pchedal",   morph: "p- + k- + dal",   heb: "פְּכֶּדַּל",      de: "bei dem Schwachen",                      rulesApplied: [] },
   { eva: "pcheol",    morph: "p- + k- + ol",    heb: "פְּכֶּעֹל",      de: "bei der Last",                           rulesApplied: [], opACandidate: true },
   { eva: "pchodar",   morph: "p- + k- + dar",   heb: "פְּכֹּדַּר",      de: "wie Finsternis / Dunkelheit",            rulesApplied: [] },
@@ -353,6 +357,7 @@ export const PREF_S = [
 export const PREF_SH = [
   { eva: "shaiin",morph: 'sh- + aiin',        heb: "שַׁ+עַיִן", de: "Feuer-Auge / Kurzform zu sheaiin",         rulesApplied: [] },
   { eva: "shar",  morph: 'sh- + ar',          heb: "שֶׁ+אַר",  de: "welches das Licht ist",    relatedTo: { type: "Variante", eva: "shear" },    rulesApplied: [] },
+  { eva: "shdy",  morph: "sh- + dy",          heb: "שְׁדִּי",   de: "welches davon / wovon", rulesApplied: [] },
   { eva: "shos",  morph: "sh- + a- + sh",     heb: "שׁעַשׁ",   de: "Feuer-Ähnliches",                          rulesApplied: [] },
   { eva: "shy",   morph: "sh + -y",           heb: "שֵׁי",    de: "Gabe",                     relatedTo: { type: "Kurzform", eva: "sheey" },                rulesApplied: ["R40"] },
   { eva: "sos",   morph: "sh- + a- + sh",     heb: "שׁעַשׁ",   de: "Feuer auf Feuer / Fieber-Intensivierung",  rulesApplied: [] },
@@ -407,6 +412,7 @@ export const PREF_Y = [
   { eva: "ydaiin",    morph: "y- + daiin",              heb: "יְדִּין",        de: "er urteilt",                                     rulesApplied: [] },
   { eva: "ydain",     morph: "y- + d- + aiin",          heb: "יְדַיִן",        de: "er wird das Auge behandeln",                     rulesApplied: ["R3"] },
   { eva: "ydals",     morph: "y- + dal + sh",           heb: "יְדַּלְשׁ",        de: "er wird Schwäche läutern",                       rulesApplied: [] },
+  { eva: "ydam",      morph: "y- + dam",                heb: "יְדָּם",         de: "es blutet / am Blut", register: "medizinisch", rulesApplied: [] },
   { eva: "ydl",       morph: "y- + dal",                heb: "יִדַּל",         de: "er wird schwach werden",                         rulesApplied: [] },
   { eva: "yees",      morph: "y- + esh",                heb: "יְאֵשׁ",         de: "er löscht das Feuer / Fieber",                   rulesApplied: [] },
   { eva: "yfodain",   morph: "y- + padah + aiin",       heb: "יְפָּדָהיִן",      de: "er wird das Auge erlösen / befreien",            rulesApplied: [] },
