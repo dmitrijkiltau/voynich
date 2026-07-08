@@ -36,12 +36,28 @@ function sortEntries(entries, sort, order) {
 }
 
 // ── Word frequency index ──────────────────────────────────────────────────────
-// Computed once at module load (mirrors NGRAM_INDEX below) — wordFrequencies()
-// used to re-scan and re-parse every folio JSON on every request, even though
-// FrequencyPanel.svelte refetches this endpoint on every filter change.
+// Derived from TOKEN_INDEX (lexicon.meta.js) rather than its own folio scan —
+// TOKEN_INDEX already carries the per-occurrence boundary flags (lineStart/lineEnd,
+// phraseStart/phraseEnd, paragraphEnd and their *Plant variants; see eva-utils.js's
+// boundaryFlags()) computed once at module load, so a second parse pass would be
+// pure duplication.
 
-/** @type {Record<string, { count: number, folios: Set<string>, lineStart: number, lineEnd: number }>} */
+const BOUNDARY_FIELDS = /** @type {const} */ ([
+	'lineStart', 'lineEnd', 'lineEndPlant',
+	'phraseStart', 'phraseEnd', 'phraseEndPlant',
+	'paragraphEnd', 'paragraphEndPlant',
+]);
+
+/** @type {Record<string, { count: number, folioCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number }>} */
 const WORD_INDEX = {};
+
+for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
+	const entry = /** @type {any} */ ({ count: occurrences.length, folioCount: new Set(occurrences.map(o => o.folio)).size });
+	for (const field of BOUNDARY_FIELDS) {
+		entry[field] = occurrences.reduce((n, o) => n + (/** @type {any} */ (o)[field] ? 1 : 0), 0);
+	}
+	WORD_INDEX[word] = entry;
+}
 
 // Corpus-wide base rates (v9.7.9 audit, Abschnitt B) — let enrichment factors like
 // R66's be computed directly from this API without an external corpus scan.
@@ -62,22 +78,6 @@ for (const mod of Object.values(_folioModules)) {
 		LINE_COUNT++;
 		TOKEN_COUNT += info.tokens.length;
 		_paragraphKeys.add(`${folio}#${para.split('.')[0]}`);
-
-		const firstWord = info.tokens[0].word;
-		const lastWord = info.tokens[info.tokens.length - 1].word;
-
-		const seen = new Set();
-		for (let i = 0; i < info.tokens.length; i++) {
-			const tok = info.tokens[i];
-			if (seen.has(tok.word)) continue;
-			seen.add(tok.word);
-
-			const entry = (WORD_INDEX[tok.word] ??= { count: 0, folios: new Set(), lineStart: 0, lineEnd: 0 });
-			entry.count++;
-			entry.folios.add(folio);
-			if (tok.word === firstWord) entry.lineStart++;
-			if (tok.word === lastWord) entry.lineEnd++;
-		}
 	}
 }
 
@@ -95,11 +95,11 @@ const PARAGRAPH_COUNT = _paragraphKeys.size;
  * @param {string} search
  * @param {string} sort
  * @param {string} order
- * @returns {{ item: string, count: number, lineStart: number, lineEnd: number, folioCount: number }[]}
+ * @returns {{ item: string, count: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number, folioCount: number }[]}
  */
 function wordFrequencies(min, limit, maxLength, minLineStart, minLineEnd, search, sort, order) {
 	const results = Object.entries(WORD_INDEX)
-		.map(([item, f]) => ({ item, count: f.count, lineStart: f.lineStart, lineEnd: f.lineEnd, folioCount: f.folios.size }))
+		.map(([item, f]) => ({ item, ...f }))
 		.filter(e => e.count >= min && e.item.length <= maxLength && e.lineStart >= minLineStart && e.lineEnd >= minLineEnd)
 		.filter(e => !search || e.item.includes(search));
 
@@ -192,7 +192,7 @@ export function GET({ url }) {
 	const order = url.searchParams.get('order') || 'desc';
 
 	const SORTABLE = type === 'words'
-		? ['item', 'count', 'lineStart', 'lineEnd', 'folioCount']
+		? ['item', 'count', 'lineStart', 'lineEnd', 'lineEndPlant', 'phraseStart', 'phraseEnd', 'phraseEndPlant', 'paragraphEnd', 'paragraphEndPlant', 'folioCount']
 		: ['item', 'total', 'prefix', 'suffix', 'word'];
 
 	if (!SORTABLE.includes(sort)) sort = SORTABLE[1];

@@ -6,7 +6,7 @@
  */
 
 import { TESTED } from '../validierung/backtest.data.js';
-import { deriveParagraphInfo, parseEvaLineTokensRetry } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, parseEvaLineTokensRetry, boundaryFlags } from '$lib/eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions)
@@ -24,7 +24,12 @@ const _folioModules = /** @type {Record<string, any>} */ (
 	import.meta.glob('../../../folios/*.json', { eager: true })
 );
 
-/** @type {Record<string, {folio: string, para: string, majority: string[], agreedCount: number, totalCount: number}[]>} */
+/**
+ * Boundary flags (see eva-utils.js's boundaryFlags()) are OR-combined across all
+ * occurrences of the word within this one locus, since a word can repeat at
+ * different positions within a single P.N entry.
+ * @type {Record<string, ({folio: string, para: string, majority: string[], agreedCount: number, totalCount: number} & import('$lib/eva-utils.js').BoundaryFlags)[]>}
+ */
 export const TOKEN_INDEX = {};
 
 /** Maps folio ID → Currier language class: 'A', 'B', or null (unknown/transitional q05). */
@@ -148,12 +153,34 @@ for (const mod of Object.values(_folioModules)) {
 			}
 		}
 
+		const flags = boundaryFlags(info.tokens);
+		/** @type {Map<string, import('$lib/eva-utils.js').BoundaryFlags>} */
+		const wordFlags = new Map();
+		for (let i = 0; i < info.tokens.length; i++) {
+			const w = info.tokens[i].word;
+			const f = flags[i];
+			const acc = wordFlags.get(w);
+			wordFlags.set(w, acc ? {
+				lineStart: acc.lineStart || f.lineStart,
+				lineEnd: acc.lineEnd || f.lineEnd,
+				lineEndPlant: acc.lineEndPlant || f.lineEndPlant,
+				phraseStart: acc.phraseStart || f.phraseStart,
+				phraseEnd: acc.phraseEnd || f.phraseEnd,
+				phraseEndPlant: acc.phraseEndPlant || f.phraseEndPlant,
+				paragraphEnd: acc.paragraphEnd || f.paragraphEnd,
+				paragraphEndPlant: acc.paragraphEndPlant || f.paragraphEndPlant,
+			} : f);
+		}
+
 		const seenInPara = new Set();
 		for (const tok of info.tokens) {
 			if (seenInPara.has(tok.word)) continue;
 			seenInPara.add(tok.word);
 			const majority = siglenWordSets.filter(({ words }) => words.has(tok.word)).map(({ s }) => s);
-			(TOKEN_INDEX[tok.word] ??= []).push({ folio, para, majority, agreedCount: majority.length, totalCount });
+			(TOKEN_INDEX[tok.word] ??= []).push({
+				folio, para, majority, agreedCount: majority.length, totalCount,
+				.../** @type {import('$lib/eva-utils.js').BoundaryFlags} */ (wordFlags.get(tok.word)),
+			});
 		}
 	}
 

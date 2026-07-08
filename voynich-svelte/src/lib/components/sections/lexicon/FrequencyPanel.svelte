@@ -29,6 +29,12 @@
 		{ key: 'count', label: 'Vorkommen' },
 		{ key: 'lineStart', label: 'Zeilenstart' },
 		{ key: 'lineEnd', label: 'Zeilenende' },
+		{ key: 'phraseStart', label: 'Phrasenanfang' },
+		{ key: 'phraseEnd', label: 'Phrasenende' },
+		{ key: 'paragraphEnd', label: 'Paragraphenende' },
+		{ key: 'phraseEndPlant', label: 'Phrasenende/Pflanze' },
+		{ key: 'lineEndPlant', label: 'Zeilenende/Pflanze' },
+		{ key: 'paragraphEndPlant', label: 'Paragraphenende/Pflanze' },
 		{ key: 'folioCount', label: 'Folios' },
 		{ key: 'item', label: 'Alphabet' },
 	];
@@ -149,6 +155,12 @@
 							{entry.folioCount} Folios
 							{entry.lineStart > 0 ? ` · ${entry.lineStart.toLocaleString()} am Zeilenstart` : ''}
 							{entry.lineEnd > 0 ? ` · ${entry.lineEnd.toLocaleString()} am Zeilenende` : ''}
+							{entry.phraseStart > 0 ? ` · ${entry.phraseStart.toLocaleString()} am Phrasenanfang` : ''}
+							{entry.phraseEnd > 0 ? ` · ${entry.phraseEnd.toLocaleString()} am Phrasenende` : ''}
+							{entry.paragraphEnd > 0 ? ` · ${entry.paragraphEnd.toLocaleString()} am Paragraphenende` : ''}
+							{entry.phraseEndPlant > 0 ? ` · ${entry.phraseEndPlant.toLocaleString()} Phrasenende vor {plant}` : ''}
+							{entry.lineEndPlant > 0 ? ` · ${entry.lineEndPlant.toLocaleString()} Zeilenende vor {plant}` : ''}
+							{entry.paragraphEndPlant > 0 ? ` · ${entry.paragraphEndPlant.toLocaleString()} Paragraphenende vor {plant}` : ''}
 						{:else}
 							{entry.prefix > 0 ? `${entry.prefix.toLocaleString()} als Präfix` : ''}
 							{entry.suffix > 0 ? `${entry.prefix > 0 ? ' · ' : ''}${entry.suffix.toLocaleString()} als Suffix` : ''}

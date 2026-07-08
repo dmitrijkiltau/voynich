@@ -244,6 +244,47 @@ export function deriveParagraphInfo(id, variants) {
 		isLineEnd, isColophon, hasPlant };
 }
 
+// ── Structural boundary flags ──────────────────────────────────────────────
+
+/**
+ * @typedef {{
+ *   lineStart: boolean, lineEnd: boolean, lineEndPlant: boolean,
+ *   phraseStart: boolean, phraseEnd: boolean, phraseEndPlant: boolean,
+ *   paragraphEnd: boolean, paragraphEndPlant: boolean,
+ * }} BoundaryFlags
+ */
+
+/**
+ * Per-token structural boundary flags for one locus's tokens (parseEvaLineTokens()/
+ * deriveParagraphInfo() output). 'line' = the physical manuscript locus (this token
+ * array); 'phrase'/'paragraph' = the '-'/'=' delimited segments within it (stolfi.py's
+ * Phrasenende/Paragraphenende — see audit_tools/stolfi.py split_phrases()); the
+ * '*Plant' variants mark a boundary immediately followed by a {plant} annotation
+ * (an illustration interrupting the text, e.g. f9v.json P.4 "toldy={plant}" or
+ * P.5 "daiiin-{plant}").
+ * @param {EvaToken[]} tokens
+ * @returns {BoundaryFlags[]} one entry per token, same index as `tokens`
+ */
+export function boundaryFlags(tokens) {
+	return tokens.map((tok, i) => {
+		const prevMarkers = i > 0 ? tokens[i - 1].postMarkers : [];
+		const isParagraphEnd = tok.postMarkers.includes('colophon');
+		const isPhraseEnd = tok.postMarkers.includes('lineEnd') && !isParagraphEnd;
+		const hasPlant = tok.postMarkers.includes('plant');
+		const isLineEnd = i === tokens.length - 1;
+		return {
+			lineStart: i === 0,
+			lineEnd: isLineEnd,
+			lineEndPlant: isLineEnd && hasPlant,
+			phraseStart: i === 0 || prevMarkers.includes('lineEnd') || prevMarkers.includes('colophon'),
+			phraseEnd: isPhraseEnd,
+			phraseEndPlant: isPhraseEnd && hasPlant,
+			paragraphEnd: isParagraphEnd,
+			paragraphEndPlant: isParagraphEnd && hasPlant,
+		};
+	});
+}
+
 // ── Folio utilities ─────────────────────────────────────────────────────────
 
 /**

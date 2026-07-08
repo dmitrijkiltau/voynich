@@ -44,7 +44,7 @@ export const SEGMENTATION_CONTENT = {
   methodologyFootnote: 'Methodik: frequenzgewichtetes Byte-Pair-Encoding auf Zeichenebene, gefolgt von einem Vorwärts-/Rückwärts-Trie über die gelernten Bausteine (Erfolgstyp-Verzweigungsgrad nach Harris). Die Stammfamilien darunter clustern per Jaccard-Ähnlichkeit über Präfix-/Suffix-Kontextsets, mit vollständiger Verkettung (ein Stamm muss allen bereits im Cluster ähnlich sein, nicht nur einem) statt einfacher Verkettung über Zusammenhangskomponenten — Letzteres hat auf dem echten Korpus einen Großteil aller Stämme über lange Ähnlichkeitsketten in ein einziges, unlesbares Cluster gezogen. Keine separate normalisierte Übergangswahrscheinlichkeits-Matrix — das Kontextset trägt dasselbe Nachbarschaftssignal. Ein vollständiges MDL/EM-Kostenmodell (Morfessor-Stil) sowie ein Sprachabgleich per Simulated Annealing sind als Erweiterung denkbar, aber nicht Teil dieser Prüfung.',
   stems: {
     title: 'Stammfamilien',
-    intro: 'Zieht die oben gefundenen, statistisch auffälligen Präfixe/Suffixe von jedem Wort ab; was übrig bleibt (der Stamm, z. B. che, cho, kai), wird nach gemeinsamem Kontext gruppiert: Stämme, die dieselben Präfixe vor sich und dieselben Suffixe nach sich zulassen, bilden eine Familie.',
+    intro: 'Zieht die oben gefundenen, statistisch auffälligen Präfixe/Suffixe von jedem Wort ab; was übrig bleibt (der Stamm, z. B. che, cho, kai), wird nach gemeinsamem Kontext gruppiert: Stämme, die dieselben Präfixe vor sich, dieselben Suffixe nach sich und dieselbe Positionsrolle (Phrasen-/Paragraphenende, ggf. vor einem Pflanzenmarker) zulassen, bilden eine Familie.',
     controls: {
       similarityLabel: 'Min. Ähnlichkeit',
       stemSupportLabel: 'Min. Stamm-Belege',
@@ -60,6 +60,7 @@ export const SEGMENTATION_CONTENT = {
       stems: 'Stämme',
       prefixes: 'Gemeinsame Präfixe',
       suffixes: 'Gemeinsame Suffixe',
+      boundaryTags: 'Gemeinsame Positionsrolle',
       support: 'Belege',
       examples: 'Beispiele',
     },

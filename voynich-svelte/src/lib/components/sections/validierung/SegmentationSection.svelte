@@ -5,6 +5,7 @@
 	import {
 		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
 		salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
+		dominantBoundaryTags,
 	} from './segmentation.utils.js';
 	import { SEGMENTATION_CONTENT as C } from './segmentation.content.js';
   import { SvelteSet } from 'svelte/reactivity';
@@ -12,6 +13,10 @@
 	// No dedicated corpus scan — TOKEN_INDEX (lexicon.meta.js) is already computed
 	// once at module load and shared with CutSection.svelte/the frequencies API.
 	const wordCounts = wordCountsFromTokenIndex(TOKEN_INDEX);
+	// Per-word "positional role" tags (phrase/paragraph end, adjacency to a {plant}
+	// marker) derived from the same TOKEN_INDEX occurrence flags the frequencies API
+	// surfaces as phraseEnd/paragraphEnd/*Plant — folded into stem context below.
+	const boundaryTags = dominantBoundaryTags(TOKEN_INDEX);
 
 	let numMerges = $state(250);
 	let minBranchingFactor = $state(5);
@@ -108,7 +113,7 @@
 	// no retraining, so this can stay a plain $derived chain (see CutSection.svelte's
 	// verdict/threshold split for the same expensive-run/cheap-derive convention).
 	const stemForms = $derived(candidates ? salientForms(candidates, { minBranchingFactor, minSupport }) : null);
-	const rawStemProfiles = $derived(stemForms ? buildStemProfiles(wordCounts, stemForms.prefixForms, stemForms.suffixForms) : null);
+	const rawStemProfiles = $derived(stemForms ? buildStemProfiles(wordCounts, stemForms.prefixForms, stemForms.suffixForms, 2, boundaryTags) : null);
 	// Suffix-Dominanz-Vorfilter (v9.7.7 Section-C-Test 1; v9.7.9 audit Abschnitt C):
 	// excludes suffix-dominant units (e.g. dy, ol, ey) before clustering — left in,
 	// they act as a similarity hub and merge unrelated stem families into one cluster.
@@ -337,6 +342,15 @@
 								</div>
 							{/if}
 
+							{#if cluster.sharedBoundaryTags.length}
+								<div class="cluster-row">
+									<span class="lbl-2xs cluster-label">{C.stems.columns.boundaryTags}</span>
+									<div class="chip-wrap">
+										{#each cluster.sharedBoundaryTags as t (t)}<Chip variant="red" mono>{t}</Chip>{/each}
+									</div>
+								</div>
+							{/if}
+
 							<div class="cluster-row">
 								<span class="lbl-2xs cluster-label">{C.stems.columns.examples}</span>
 								<span class="cluster-examples">{cluster.exampleWords.join(', ')}</span>
@@ -531,8 +545,7 @@
 	}
 
 	.stat-cells--stems {
-		grid-template-columns: repeat(2, 1fr);
-		max-width: 320px;
+		grid-template-columns: repeat(3, 1fr);
 	}
 
 	.cluster-grid {

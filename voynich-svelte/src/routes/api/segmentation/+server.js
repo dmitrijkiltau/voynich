@@ -3,6 +3,7 @@ import { TOKEN_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import {
 	wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
 	salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
+	dominantBoundaryTags,
 } from '$lib/components/sections/validierung/segmentation.utils.js';
 import { version } from '../../../../package.json';
 
@@ -12,6 +13,10 @@ const DEFAULT_MERGES = 250;
 const CACHE_MAX = 50;
 
 const wordCounts = wordCountsFromTokenIndex(TOKEN_INDEX);
+// Per-word "positional role" tags (phrase/paragraph end, adjacency to a {plant}
+// marker) — same TOKEN_INDEX occurrence flags the frequencies API surfaces as
+// phraseEnd/paragraphEnd/*Plant — folded into stem context alongside prefix/suffix.
+const boundaryTags = dominantBoundaryTags(TOKEN_INDEX);
 
 // Only the BPE-training step (the expensive part) is cached, keyed by numMerges —
 // the grammar comparison and stem clustering are cheap re-derivations from the
@@ -82,7 +87,7 @@ export function GET({ url }) {
 	const candidates = getCandidates(numMerges);
 	const cmp = compareToGrammar(candidates, { minBranchingFactor, minSupport });
 	const forms = salientForms(candidates, { minBranchingFactor, minSupport });
-	const rawProfiles = buildStemProfiles(wordCounts, forms.prefixForms, forms.suffixForms);
+	const rawProfiles = buildStemProfiles(wordCounts, forms.prefixForms, forms.suffixForms, 2, boundaryTags);
 	const { stemProfiles, suffixCandidates } = excludeSuffixDominant
 		? filterSuffixDominantStems(rawProfiles, wordCounts, { threshold: suffixDominance })
 		: { stemProfiles: rawProfiles, suffixCandidates: /** @type {string[]} */ ([]) };
@@ -115,6 +120,7 @@ export function GET({ url }) {
 			totalSupport: c.totalSupport,
 			sharedPrefixes: c.sharedPrefixes,
 			sharedSuffixes: c.sharedSuffixes,
+			sharedBoundaryTags: c.sharedBoundaryTags,
 			exampleWords: c.exampleWords,
 		})),
 	}, {
