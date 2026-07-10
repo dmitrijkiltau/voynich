@@ -42,7 +42,7 @@ Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld
 | `GET /api/backtest` | Aktuellen Backtest-Stand (Typ I/II, Prozente, bestehende `entries`) prüfen, um Doppel-Einträge zu vermeiden. | E |
 | `GET /api/cut` | OP5-Aggregatbericht (TopGap-Median, Top-1-Quote, Hotspot-Regeln, Verdict). Für OP5-Status. | F |
 | `GET /api/gibberish/stats` · `GET /api/gibberish/protocol` | Korpus-Entropie / Multi-Run-Protokoll als OP3-Benchmark. | F |
-| `GET /api/segmentation` | Unabhängige korpusstatistische Gegenprobe für Affix-Kandidaten (Verzweigungsgrad, Support, matchRate gegen die Grammatiktabelle) vor jedem neuen `GRAMMAR_PREFIX`-/`GRAMMAR_SUFFIX`-Eintrag und als Plausibilitätscheck beim Ableitungs-Test. Aggregatebene — ersetzt **keine** skriptbasierte Token-Level-Prüfung. | C, D2 |
+| `GET /api/segmentation` | Unabhängige korpusstatistische Gegenprobe für Affix-Kandidaten (Verzweigungsgrad, Support, matchRate gegen die Grammatiktabelle) vor jedem neuen `GRAMMAR_PREFIX`-/`GRAMMAR_SUFFIX`-Eintrag und als Plausibilitätscheck beim Ableitungs-Test. `clusters[].sharedBoundaryTags` ist ein Aggregat-Positionssignal (dominante Phrasen-/Paragraphenende-Rolle je Stamm, ggf. vor `{plant}`) und unterliegt derselben Positionseinheit-Konvention wie oben — kein Ersatz für eine skriptbasierte Positionsprüfung. Aggregatebene generell — ersetzt **keine** skriptbasierte Token-Level-Prüfung. | C, D2 |
 
 **Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), `/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`, `/api/lexicon/frequencies`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere ersetzen sie **keine** Skript-basierte Korpusprüfung. `frequencies` liefert Korpus-Zählungen über die API und kollidiert damit mit der verbindlichen Regel, Token-Level-Aussagen ausschließlich über die Skripte zu treffen; `analyze` ist redundant zu `translate`/Skripten.
 
@@ -59,6 +59,17 @@ Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`
 ## B. Folio
 
 IMMER wie für eine Dokumentation formulieren und nie als Arbeitsfortschritt oder Zwischenstand.
+
+**Arbeitsablauf — Beobachtung vor Interpretation (verbindlich):** Die morphologische
+Beschreibung wird zuerst und unabhängig von jeder Artbestimmung vorgenommen.
+`ICONOGRAPHIC_PLANT_MORPHOLOGY` wird vollständig und rein deskriptiv ausgefüllt — jede
+der vier Merkmalsachsen (`RADIX`, `FOLIA`, `FLOS_FRUCTUS`, `CAULIS`) einzeln und
+detailgeprüft am Bild (Zoom/Crop auf Blattbasis, Wurzelform, Blüten-/Fruchtstand —
+siehe `folio_crop.py`, `README.md`; nicht aus der Übersicht schließen).
+Erst danach werden `ANALYSIS_BOTANICAL_ID` und `ANALYSIS_ALTERNATIVES` als
+Schlussfolgerung aus dieser Beschreibung abgeleitet — nie umgekehrt.
+Die Feldreihenfolge im Template (`ANALYSIS_*` vor `ICONOGRAPHIC_*`) spiegelt die
+JSON-Objektstruktur, nicht den Analyseablauf.
 
 ```yaml
 TARGET: FOLIO
@@ -106,6 +117,13 @@ ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 Regelbelege und Alternativdiskussionen gehören in `ICONOGRAPHIC_RULES` (pro Regel als Wert)
 bzw. in `ANALYSIS_ALTERNATIVES` / `ANALYSIS_SIGNALS`. Die `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Felder dürfen
 nur wiederholen, was sich am Bild direkt ablesen lässt — ohne analytischen Überbau.
+
+**Merkmalskonvergenz für `ANALYSIS_BOTANICAL_ID`:** Die Haupt-ID muss auf Übereinstimmung
+mehrerer unabhängiger Merkmalsachsen beruhen (Wurzel · Blatt · Blüte/Frucht · Anordnung).
+Ein einzelnes konventionalisiertes Ikonografie-Motiv (z. B. anthropomorphe/zoomorphe
+Wurzel) ist nicht hinreichend für die Haupt-ID und begründet ausschließlich einen
+`ANALYSIS_ALTERNATIVES`-Eintrag. Widerspricht eine Merkmalsachse der Haupt-ID, wird der
+Widerspruch in `ANALYSIS_SIGNALS` dokumentiert und `ANALYSIS_STARS` entsprechend gesenkt.
 
 ```yaml
 TARGET: FOLIO f2r
@@ -229,10 +247,14 @@ Bestehende Regel aktualisieren (`ACTION: UPDATE`, Schlüssel: die Regel-ID im `T
 ```yaml
 TARGET: R41
 ACTION: UPDATE
-FIELDS: name/focus|syntax|confidenceStars
+FIELDS: name/focus|syntax|confidenceStars|notes
 VALUES:
-- .|<neue Syntax>|.
+- .|<neue Syntax>|.|<neue Notiz>
 ```
+
+`notes` ist das einzige Feld, das manuell gepflegte Evidenz ohne anderen Ort in der
+Datenstruktur trägt (z. B. R65) — über `ACTION: UPDATE` korrigierbar wie jedes andere
+Feld.
 
 ---
 

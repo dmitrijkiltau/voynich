@@ -499,7 +499,7 @@ export const RULES = [
     corpus: 'AB',
     focus: '<strong>Glyphen-Positionsklassen</strong> (Slot-Determinismus)',
     syntax: 'Jedes EVA-Glyph gehört einer Positionsklasse an: <strong>Öffner</strong> (<span class="eva">q</span> ≥ 99 % initial), <strong>Schließer</strong> (<span class="eva">n</span> ≥ 98 %, <span class="eva">m</span> ≥ 96 %, <span class="eva">y</span> ≥ 88 % final), <strong>Interner Marker</strong> (<span class="eva">e</span> ≥ 98 % intern); Segmentierung MUSS die Positionsklasse respektieren: Randglyphen werden bevorzugt als Affix-/Markerbestandteil gelesen, <span class="eva">e</span>-Cluster nie als Wortrand; Generalisierung von R2 (dort nur für <span class="eva">o</span>) auf das Gesamtinventar.',
-    notes: 'Quantitative Basis: <code>/api/lexicon/frequencies?type=letters</code>; unabhängige Bestätigung: <code>/api/segmentation</code> (BPE/Trie, matchRate 94,4 %, 9/9 Präfixe + 8/8 Suffixe der Grammatiktabelle hypothesenfrei wiedergefunden, Standardparameter)',
+    notes: 'Quantitative Basis: /api/lexicon/frequencies?type=letters; unabhängige Bestätigung: /api/segmentation (BPE/Trie, matchRate 100 %, 12/12 Präfixe + 8/8 Suffixe der Grammatiktabelle hypothesenfrei wiedergefunden, 0 unbestätigte Kandidaten, Standardparameter)',
     confidenceStars: 3,
   },
 ];

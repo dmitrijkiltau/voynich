@@ -57,9 +57,9 @@ ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
 
 `ANALYSIS_*` fields update the `analysis` sub-object; `ICONOGRAPHIC_*` fields update `iconographic`. Both are deep-merged into the existing file. `ANALYSIS_ALTERNATIVES` is a comma-separated list of taxon names; each becomes `{ taxon: "…" }`. `ICONOGRAPHIC_R60` uses `applicable=true|note text` or `applicable=false|note text`.
 
-**Rules blocks** support two modes:
-- `TARGET: NEW` + `VALUES:` lines — adds new rules.
-- `TARGET: R13` + `VALUE:` line — updates `evidence`/`confidenceStars` of an existing rule.
+**Rules blocks** support two modes (both use `VALUES:` + `-` bullet lines, one bullet per rule):
+- `TARGET: NEW` — adds new rules.
+- `TARGET: R13` + `ACTION: UPDATE` — updates `focus`/`syntax`/`notes`/`confidenceStars` of an existing rule (`name/focus` and `evidence` are accepted as aliases for `focus`/`notes` in `FIELDS`). If the target rule doesn't have a given field yet (e.g. `notes`), it is inserted in canonical order rather than skipped.
 
 **Lexicon and backtest blocks** support an optional `ACTION` line:
 - Without it: new entries are inserted; duplicates (matched by `eva` / `pred`) are skipped with a warning.

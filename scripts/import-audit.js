@@ -713,28 +713,24 @@ function parseRulesBlock(block) {
       }
       if (line === 'VALUES:') { collectingValues = true; continue; }
 
-      if (target === 'NEW' && collectingValues && line.startsWith('-')) {
+      // Same `VALUES:` + `-` bullet convention as Lexicon/Backtest blocks (one bullet
+      // per rule; `NEW` may list several). `name/focus`/`evidence` are the FIELDS-line
+      // aliases for the actual object keys `focus`/`notes` (kept for backward-compat
+      // with older audit output that used those names).
+      if (collectingValues && line.startsWith('-')) {
         const vals = splitPipe(line.slice(1).trim());
-        const entry = {};
+        const entryFields = {};
         fieldDefs.forEach(({ name }, i) => {
           const v = (vals[i] ?? '').trim();
           if (!v || v === '.') return;
           const realName = name === 'name/focus' ? 'focus' : name === 'evidence' ? 'notes' : name;
-          entry[realName] = realName === 'confidenceStars' ? parseInt(v, 10) : v;
+          entryFields[realName] = realName === 'confidenceStars' ? parseInt(v, 10) : v;
         });
-        if (entry.id) newRules.push(entry);
-        continue;
-      }
-
-      if (target && /^R\d+$/.test(target) && action !== 'delete' && line.startsWith('VALUE:')) {
-        const vals = splitPipe(line.slice('VALUE:'.length).trim());
-        const fields = {};
-        fieldDefs.forEach(({ name }, i) => {
-          const v = (vals[i] ?? '').trim();
-          if (!v || v === '.') return;
-          fields[name] = name === 'confidenceStars' ? parseInt(v, 10) : v;
-        });
-        if (Object.keys(fields).length) updates.push({ id: target, fields });
+        if (target === 'NEW') {
+          if (entryFields.id) newRules.push(entryFields);
+        } else if (target && /^R\d+$/.test(target) && action === 'update') {
+          if (Object.keys(entryFields).length) updates.push({ id: target, fields: entryFields });
+        }
         continue;
       }
     }
@@ -842,14 +838,31 @@ function applyRulesBlocks(parsed) {
     const flushObj = () => {
       if (ruleId && updatesMap.has(ruleId)) {
         const fields = updatesMap.get(ruleId);
+        const remaining = { ...fields };
         const updated = objLines.map(l => {
-          for (const [field, value] of Object.entries(fields)) {
-            const srcField = field === 'evidence' ? 'notes' : field;
-            const rx = new RegExp(`(\\b${srcField}:\\s*)(?:'(?:[^'\\\\]|\\\\.)*'|\\d+)`);
-            if (rx.test(l)) return l.replace(rx, `$1${fmtRuleVal(value)}`);
+          for (const field of Object.keys(remaining)) {
+            const rx = new RegExp(`(\\b${field}:\\s*)(?:'(?:[^'\\\\]|\\\\.)*'|\\d+)`);
+            if (rx.test(l)) {
+              const replaced = l.replace(rx, `$1${fmtRuleVal(remaining[field])}`);
+              delete remaining[field];
+              return replaced;
+            }
           }
           return l;
         });
+        // Fields with no matching line (e.g. `notes` on a rule that never had one)
+        // can't be replaced in-place — insert them in RULE_FIELD_ORDER position
+        // (right before `confidenceStars`, the one field guaranteed to always be
+        // present) instead of silently dropping the update.
+        if (Object.keys(remaining).length) {
+          const anchorIdx = updated.findIndex(l => /^\s*confidenceStars:/.test(l));
+          const closeIdx = updated.findIndex(l => /^\s*\},\s*$/.test(l));
+          const insertAt = anchorIdx >= 0 ? anchorIdx : (closeIdx < 0 ? updated.length : closeIdx);
+          const newLines = RULE_FIELD_ORDER
+            .filter(k => k in remaining)
+            .map(k => `    ${k}: ${fmtRuleVal(remaining[k])},`);
+          updated.splice(insertAt, 0, ...newLines);
+        }
         updateResults.push({ id: ruleId, fields });
         out.push(...updated);
       } else {

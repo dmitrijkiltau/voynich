@@ -46,6 +46,16 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
   gegen die Lexikon-Morphologie (STEM/PREF/SYNTAX + `relatedTo` + Aliase) in
   distinkt/derived/variant/unlexikalisiert und berichtet die Verteilung samt Beispielen.
   Lexikon-Pfad wie oben via `VOYNICH_LEXICON` überschreibbar.
+- **folio_crop.py** `<folio|Bildpfad>` — Detailprüfungs-Helfer für Section-B-Folio-Audits
+  (siehe `README_AUDIT.md` Abschnitt B, „Beobachtung vor Interpretation"): reines
+  Ausschneiden + Hochskalieren definierter Bildregionen, damit jede morphologische
+  Merkmalsachse (RADIX/FOLIA/FLOS_FRUCTUS/CAULIS) einzeln im Detail geprüft werden kann.
+  Trifft selbst KEINE botanische Aussage. Zweistufig: `--grid` zeigt eine Übersicht mit
+  fraktionalem Koordinatengitter (0.0–1.0) zur Regionsbestimmung; danach `--box x0 y0 x1 y1`
+  (fraktional) oder `--px x y w h` (absolute Pixel) für den eigentlichen Crop, alternativ
+  ein benanntes `--preset` (`--list-presets` zeigt alle). `--scale`/`--maxdim` steuern die
+  Hochskalierung (LANCZOS), `--sharpen`/`--contrast` für feine Tuschelinien. Ausgabe nach
+  `/tmp/crop_<folio>_<region>.jpg` (bzw. `--out PATH`).
 ## Konventionen (implementiert)
 - Token-Split auf `. - =` (`-` = Phrasenende, `=` = Paragraphenende; für die reine Tokenisierung wirken beide als Worttrenner — kein Token wird über eine Phrasen- oder Paragraphengrenze verschmolzen); Strip von `! { } * & ,`; `{…}`-Inline-Kommentare wirken als Worttrenner (z.B. {plant}, {figure}, {star}, {root}, {fold}, {gap}, {pond}, {label …}, {Grove's #N}) — Ausnahme: {.} (Grove's "detachable initials") und {&Buchstaben}-Ligaturcodes (z.B. {&T}, {&S}, {&K}) gehören zum Wort und werden nur entfernt, ohne zu trennen.
 - Standalone-Matching, keine Substring-Treffer (ersetzt das

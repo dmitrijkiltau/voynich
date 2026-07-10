@@ -169,7 +169,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/segmentation',
 				short: 'Statistical morpheme segmentation',
-				descHtml: 'Lernt Wortbausteine rein aus der Korpus-Häufigkeit (frequenzgewichtetes Byte-Pair-Encoding + Trie-Verzweigungsgrad), gleicht die gefundenen Präfix-/Suffix-Kandidaten gegen die von Hand erschlossene Grammatiktabelle ab und clustert die verbleibenden Stämme per Jaccard-Ähnlichkeit (vollständige Verkettung) zu Stammfamilien. Vor dem Clustering werden suffix-dominante Einheiten (z.B. <code>dy</code>, <code>ol</code>, <code>ey</code> — gebundener Suffixanteil ≥ <code>suffixDominance</code>) als Funktions-Morphem-Hub erkannt und ausgeschlossen (Suffix-Dominanz-Vorfilter, Section-C-Test 1), sonst verschmelzen sie über die Jaccard-Kette unabhängige Stammfamilien zu einem Cluster. Das BPE-Training wird serverseitig pro <code>numMerges</code> zwischengespeichert.',
+				descHtml: 'Lernt Wortbausteine rein aus der Korpus-Häufigkeit (frequenzgewichtetes Byte-Pair-Encoding + Trie-Verzweigungsgrad), gleicht die gefundenen Präfix-/Suffix-Kandidaten gegen die von Hand erschlossene Grammatiktabelle ab und clustert die verbleibenden Stämme per Jaccard-Ähnlichkeit (vollständige Verkettung) zu Stammfamilien. Vor dem Clustering werden suffix-dominante Einheiten (z.B. <code>dy</code>, <code>ol</code>, <code>ey</code> — gebundener Suffixanteil ≥ <code>suffixDominance</code>) als Funktions-Morphem-Hub erkannt und ausgeschlossen (Suffix-Dominanz-Vorfilter, Section-C-Test 1), sonst verschmelzen sie über die Jaccard-Kette unabhängige Stammfamilien zu einem Cluster. Zusätzlich zu Präfix-/Suffix-Kontext fließt die dominante Positionsrolle jedes Wortes (Phrasen-/Paragraphenende, ggf. unmittelbar vor einer <code>{plant}</code>-Illustration — <code>@phraseEnd</code>, <code>@paragraphEnd</code>, <code>@phraseEndPlant</code>, <code>@lineEndPlant</code>, <code>@paragraphEndPlant</code>) als Kontextmerkmal ins Clustering ein. Das BPE-Training wird serverseitig pro <code>numMerges</code> zwischengespeichert.',
 				params: [
 					{ name: 'numMerges', in: 'query', type: 'number', default: 250, min: 10, max: 2000, desc: 'Anzahl der BPE-Merge-Schritte. Bereich: 10–2000.' },
 					{ name: 'minBranchingFactor', in: 'query', type: 'number', default: 5, desc: 'Mindest-Verzweigungsgrad, damit ein Präfix-/Suffix-Kandidat als statistisch auffällig gilt.' },
@@ -186,13 +186,13 @@ export const API_CATEGORIES = [
 						excludeSuffixDominant: true, suffixDominance: 0.8, wordCount: 7492, suffixCandidateCount: 110,
 					},
 					comparison: {
-						matchRate: 0.944,
-						confirmedPrefixes: [{ form: 'qo', position: 'prefix', branchingFactor: 85, support: 567 }],
+						matchRate: 1,
+						confirmedPrefixes: [{ form: 'qo', position: 'prefix', branchingFactor: 85, support: 567 }, { form: 'sh', position: 'prefix', branchingFactor: 97, support: 479 }],
 						confirmedSuffixes: [{ form: 'dy', position: 'suffix', branchingFactor: 96, support: 752 }],
-						unconfirmedPrefixes: ['v'], unconfirmedSuffixes: [],
-						novelPrefixCount: 213, novelSuffixCount: 201,
+						unconfirmedPrefixes: [], unconfirmedSuffixes: [],
+						novelPrefixCount: 210, novelSuffixCount: 201,
 					},
-					clusters: [{ stems: ['ch', 'cho', 'ed'], totalSupport: 566, sharedPrefixes: ['qo', 'o'], sharedSuffixes: ['dy'], exampleWords: ['qokedy', 'ochedy'] }],
+					clusters: [{ stems: ['ch', 'cho', 'ed'], totalSupport: 566, sharedPrefixes: ['qo', 'o'], sharedSuffixes: ['dy'], sharedBoundaryTags: ['@phraseEnd'], exampleWords: ['qokedy', 'ochedy'] }],
 				},
 				examples: [
 					{ label: 'Standard (250 Merges, Zähler statt voller Novel-Listen)', code: 'curl http://localhost:5173/api/segmentation' },
@@ -255,7 +255,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/lexicon/frequencies',
 				short: 'Word/letter frequency index',
-				descHtml: 'Gibt Häufigkeitslisten aus dem Korpus zurück: <code>type=words</code> für ganze Wortformen (mit Zeilen-Start-/Ende-Zähler und Folio-Anzahl — Zeilen-/Locus-Einheit wie "P1.3", NICHT der "="-delimitierte Absatz), <code>type=letters</code> für Buchstabenkombinationen jeder Länge (aus einem einmalig beim Modul-Load berechneten Index).',
+				descHtml: 'Gibt Häufigkeitslisten aus dem Korpus zurück: <code>type=words</code> für ganze Wortformen — mit Positionszählern je Vorkommen: <code>lineStart</code>/<code>lineEnd</code> (Zeilen-/Locus-Einheit wie "P1.3"), <code>phraseStart</code>/<code>phraseEnd</code> (Stolfi-Phrasengrenze <code>-</code>) und <code>paragraphEnd</code> (Stolfi-Paragraphengrenze <code>=</code>), sowie deren <code>*Plant</code>-Varianten (<code>lineEndPlant</code>, <code>phraseEndPlant</code>, <code>paragraphEndPlant</code>) für Grenzen unmittelbar vor einer <code>{plant}</code>-Illustrationsmarkierung — plus Folio-Anzahl; <code>type=letters</code> für Buchstabenkombinationen jeder Länge (aus einem einmalig beim Modul-Load berechneten Index).',
 				params: [
 					{ name: 'type', in: 'query', type: 'string', default: 'words', desc: 'words oder letters.' },
 					{ name: 'min', in: 'query', type: 'number', default: 1, desc: 'Mindest-Gesamthäufigkeit.' },
@@ -268,13 +268,18 @@ export const API_CATEGORIES = [
 					{ name: 'minSuffix', in: 'query', type: 'number', default: 0, desc: 'Mindestanzahl wort-finaler Vorkommen der Buchstabenkombination (nur type=letters).' },
 					{ name: 'minWord', in: 'query', type: 'number', default: 0, desc: 'Mindestanzahl als eigenständiges Wort (nur type=letters).' },
 					{ name: 'search', in: 'query', type: 'string', desc: 'Substring-Filter.' },
-					{ name: 'sort', in: 'query', type: 'string', desc: 'Sortierfeld (z.B. count, total, item).' },
+					{ name: 'sort', in: 'query', type: 'string', desc: 'Sortierfeld. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, folioCount, item. type=letters: total, prefix, suffix, word, item.' },
 					{ name: 'order', in: 'query', type: 'string', default: 'desc', desc: 'asc oder desc.' },
 				],
 				responseExample: {
-					version: '9.7.3', type: 'words', total: 1,
+					version: '9.7.5', type: 'words', total: 1,
 					meta: { longestWordLength: 14, maxUsefulNgramLength: 13, lineCount: 5449, paragraphCount: 512, tokenCount: 40060 },
-					data: [{ item: 'daiin', count: 817, lineStart: 163, lineEnd: 148, folioCount: 211 }],
+					data: [{
+						item: 'daiin', count: 817, folioCount: 211,
+						lineStart: 163, lineEnd: 148, lineEndPlant: 45,
+						phraseStart: 195, phraseEnd: 135, phraseEndPlant: 61,
+						paragraphEnd: 41, paragraphEndPlant: 9,
+					}],
 				},
 				examples: [
 					{ label: 'Häufigste Wörter', code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=words&limit=10'" },
