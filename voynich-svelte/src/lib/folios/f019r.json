@@ -14,7 +14,7 @@
     ],
     "petersenRef": "Centaurea cyanus (Plant 34)",
     "pharmacology": "Ophthalmologische Indikation: Augenwasser, Konjunktivitis-Therapie",
-    "signals": "13 P. + Schlusskolophon P.13; pchor-Eröffnung (Pupillen-Direktional, Primärindikation); chor/ykchor 6×; ckhy-Kompositionen 8× (stärkste ckhy-Dichte in Quire C); ~9 qo-Formen (~11 %); daiin.cthor.chol.ykchor.chordy (P.10, Strukturparallele f15v P.12); Layout Typ A (Gesamttext auf Blütenhöhe — kein Text bei Blättern oder Wurzel)",
+    "signals": "13 P. + Schlusskolophon P.13; pchor-Eröffnung (Pupillen-Direktional, Primärindikation); chor/ykchor 6×; ckhy-Kompositionen 8× (stärkste ckhy-Dichte in Quire C); ~9 qo-Formen (~11 %); daiin.cthor.chol.ykchor.chordy (P.10, Strukturparallele f15v P.12)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -22,7 +22,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R16": "Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS)."
     },

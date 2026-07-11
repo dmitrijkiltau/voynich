@@ -54,8 +54,13 @@
     "illustrationType": "Eine einzelne, an den unteren und rechten Foliorand reichende Pflanze, etwa zwei Drittel der Foliohöhe einnehmend. Zwei links- und rechtsbündig gesetzte Textblöcke direkt oberhalb der Pflanze.",
     "hasPlantMarker": false,
     "hasRedStructure": false,
-    "textFreeZones": [],
-    "layoutType": "A",
+    "textFreeZones": [
+      "radix",
+      "caulis",
+      "folia",
+      "flosFructus"
+    ],
+    "layoutType": "irregular",
     "rules": {
       "R21": ""
     },
@@ -65,8 +70,7 @@
       "folia": "Breite, geriffelte, wellenrandige Blätter in alternierender Anordnung an beiden Stängeln.",
       "flosFructus": "Je eine endständige, nickende, tiefblaue Glockenblüte pro Stängel.",
       "coloring": "Blau (Blüten), Grün (Blätter), Beige-Braun (Wurzel)."
-    },
-    "layoutStructure": "Layout Typ A (Apex-Text). Kein {plant}-Marker gesetzt — Ganzpflanzen-Präparat (TOTUS, R14-Korollar); Text endet oberhalb der Pflanze ohne Bezug zu einzelnen Pflanzenteilen."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010v_tr.txt",

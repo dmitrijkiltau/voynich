@@ -21,7 +21,7 @@
       "radix",
       "folia"
     ],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R16": "Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens."
     },
@@ -37,7 +37,7 @@
         "green"
       ]
     },
-    "layoutStructure": "Text belegt den oberen Foliobereich (P.1–P.10), Pflanzenbild die untere Foliozone (ca. zwei Drittel). Paragraphen P.1–P.6 liegen ohne {plant}-Marker über der Pflanzendarstellung; P.7–P.9 enthalten je einen {plant}-Marker an der Grenzzone zur FOLIA/CAULIS-Region. Layout Typ C: P.1–P.6 = obere Textzone (FLOS-Ebene); P.7–P.9 mit {plant}-Markern = FOLIA/CAULIS-Übergang; Zwischenkolophon P.4 (otchor=); Schlusskolophon P.10 (okorory=)."
+    "layoutStructure": "Text belegt den oberen Foliobereich (P.1–P.10), Pflanzenbild die untere Foliozone (ca. zwei Drittel). Paragraphen P.1–P.6 liegen ohne {plant}-Marker über der Pflanzendarstellung; P.7–P.9 enthalten je einen {plant}-Marker an der Grenzzone zur FOLIA/CAULIS-Region. P.1–P.6 = obere Textzone (FLOS-Ebene); P.7–P.9 mit {plant}-Markern = FOLIA/CAULIS-Übergang; Zwischenkolophon P.4 (otchor=); Schlusskolophon P.10 (okorory=)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f013r_tr.txt",

@@ -22,7 +22,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R37": "P.2: qokchy.qokchy — direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky — zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus.",
       "R39": "P.10 endet mit dom= — Stille/Ende-Schlusskolophon; 4/4 Transkriptoren-Konsens (H/C/F/U); Sprache-A-Erstbeleg des dom=-Kolophon-Schemas."
@@ -34,7 +34,7 @@
       "flosFructus": "Kugelförmiger Blütenkopf mit dicht gestellten, borsten- oder spreublättchenartigen Hüllblättern; weißlich-beige pigmentiert mit roten Punkten im Zentrum.",
       "coloring": "Blüte weißlich mit roten Zentraldetails; Blätter und Stängel blaugrün; Wurzel und zoomorphe Figur rötlichbraun."
     },
-    "layoutStructure": "Text P.1–P.10 rechtsseitig-oben, auf Blütenhöhe konzentriert; Pflanzenillustration links und mittig; zoomorphe Figur und RADIX im textfreien unteren Seitenviertel (Layout Typ A)."
+    "layoutStructure": "Text P.1–P.10 rechtsseitig-oben, auf Blütenhöhe konzentriert; Pflanzenillustration links und mittig; zoomorphe Figur und RADIX im textfreien unteren Seitenviertel."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f018v_tr.txt",

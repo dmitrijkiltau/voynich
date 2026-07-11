@@ -24,11 +24,15 @@
     "confidenceStars": "2"
   },
   "iconographic": {
-    "illustrationType": "Zwei Pflanzenillustrationen im unteren Foliodrittel: links eine blasse, blaugrün gehaltene Pflanze mit einfachen ovalen Blättern und zwei dunklen, kugeligen Knospen (Stielzone); rechts eine farbintensive Darstellung mit rundem, dicht bepunktetem Blütenkopf auf strahlenförmig ausgebreiteten Stielen, mehrlagigen, dachziegelartig angeordneten Blättern (grün nach braun-terrakotta verlaufend) und einem massiven dunkelrotbraunen Pfahlwurzelstock. Kein {plant}-Marker auf dem gesamten Folio (TOTUS-Präparat).",
+    "illustrationType": "Zwei Pflanzenillustrationen im unteren Foliodrittel: links eine blasse, blaugrün gehaltene Pflanze mit einfachen ovalen Blättern und zwei dunklen, kugeligen Knospen (Stielzone); rechts eine farbintensive Darstellung mit rundem, dicht bepunktetem Blütenkopf auf strahlenförmig ausgebreiteten Stielen, mehrlagigen, dachziegelartig angeordneten Blättern (grün nach braun-terrakotta verlaufend) und einem massiven dunkelrotbraunen Pfahlwurzelstock.",
     "hasPlantMarker": false,
     "hasRedStructure": true,
-    "textFreeZones": [],
-    "layoutType": "A",
+    "textFreeZones": [
+      "radix",
+      "caulis",
+      "folia"
+    ],
+    "layoutType": "irregular",
     "rules": {
       "R61": "olteedam P.7 (H/F 2/3): ol- unmittelbar vor teedam (dam-Komplex = Blut) — Intensivierungsformel »über das Blut der Zeit«; einziger ol-Beleg auf diesem Folio; C-Lesart olkeedam als Minderheitslesart (1/3)."
     },
@@ -39,7 +43,7 @@
       "flosFructus": "Runder, dicht bepunkteter Blütenkopf mit strahlenförmig ausgebreiteten Einzelstielen unmittelbar unterhalb des Kopfes; zwei dunkle blauschwarze Knospen/Blüten auf der linken Pflanzenpartie.",
       "coloring": "Hauptpflanze rechts: Blätter grün bis terrakottabraun, Stiel beige-grün, Blütenkopf dunkelgrau-braun mit blaugrauen Einschlüssen, Wurzel dunkelrotbraun. Linke Pflanzenpartie: blassblau-grün (Stiel und Blätter), Knospen dunkel blauschwarz."
     },
-    "layoutStructure": "Layout Typ A: Textblock P.1–P.11 im oberen Foliodrittel, Pflanzenillustration im unteren Zweidrittel vollständig textfrei. Kein Text auf Stängel-, Blatt- oder Wurzelebene. Doppelter Kolophon-Abschluss (P.5: aiin=; P.11: cheam=) gliedert den Textblock in zwei Abschnitte (P.1–P.5 und P.6–P.11)."
+    "layoutStructure": "Textblock P.1–P.11 im oberen Foliodrittel, Pflanzenillustration im unteren Zweidrittel vollständig textfrei. Kein Text auf Stängel-, Blatt- oder Wurzelebene. Doppelter Kolophon-Abschluss (P.5: aiin=; P.11: cheam=) gliedert den Textblock in zwei Abschnitte (P.1–P.5 und P.6–P.11)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f031v_tr.txt",

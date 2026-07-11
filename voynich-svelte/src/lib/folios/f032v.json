@@ -28,7 +28,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R16": "P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4)."
     },

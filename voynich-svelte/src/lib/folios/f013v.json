@@ -25,7 +25,7 @@
       "radix",
       "folia"
     ],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R16": "Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen)."
     },
@@ -40,7 +40,7 @@
         "green"
       ]
     },
-    "layoutStructure": "Doppelblock-Layout: oberer Textblock P.1–P.5 auf Höhe der FLOS-Zone des linken Stängels, einschließlich Minikolophon P.5 (qoky·daiin=); zentrales Pflanzenbild ohne Textzwischenlagen; unterer Textblock P.6–P.10 auf Höhe der CAULIS/RADIX-Zone mit elf {plant}-Markern konzentriert in P.6–P.10. P.10 schließt mit Kolophon dal= und terminalem {plant}-Marker (Strukturparallele zu f2r P.7: chol.dan={plant}). Layout Typ C mit Doppelblock-Struktur."
+    "layoutStructure": "Doppelblock-Layout: oberer Textblock P.1–P.5 auf Höhe der FLOS-Zone des linken Stängels, einschließlich Minikolophon P.5 (qoky·daiin=); zentrales Pflanzenbild ohne Textzwischenlagen; unterer Textblock P.6–P.10 auf Höhe der CAULIS/RADIX-Zone mit elf {plant}-Markern konzentriert in P.6–P.10. P.10 schließt mit Kolophon dal= und terminalem {plant}-Marker (Strukturparallele zu f2r P.7: chol.dan={plant})."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f013v_tr.txt",

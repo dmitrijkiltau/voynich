@@ -31,7 +31,7 @@
       "radix",
       "folia"
     ],
-    "layoutType": "B",
+    "layoutType": "horizontal-bilateral",
     "plantMorphology": {
       "radix": "Faserig-strahlendes Wurzelsystem; warm orangebraun pigmentiert (RGB ≈ 179/152/125) mit dunklen Tintenlinien; mehrere Lateral-Äste mit terminalen zylindrischen Knollen; unteres Seitenquart, vollständig textfrei.",
       "caulis": "Einzelner, schlanker Hauptstängel vertikal durch die Seitenmitte (x≈43–57 %); verbindet RADIX und Blattkuppel; bilateraler Textblock flankiert den Stängel beiderseits; kein Text direkt am Stängel.",
@@ -39,7 +39,7 @@
       "flosFructus": "Blaue Blütenkrone am Apex der Kuppel (4–5 aufrechte, fächerartige Blütenblätter); keine gesonderte Fruchtdarstellung.",
       "coloring": "Warm orangebraun (RADIX, RGB ≈ 179/152/125, Ebene 1); grün + orangebraun alternierend (FOLIA); blau (FLOS)."
     },
-    "layoutStructure": "FLOS und FOLIA im oberen Seitenquart, textfrei. CAULIS zentral vertikal durch die Seitenmitte. Bilateraler Textblock in der Seitenmitte: linke Spalte (P.1–P.6, erster Halbsatz, vor {plant}), rechte Spalte (P.1–P.6, zweiter Halbsatz, nach {plant}). RADIX im unteren Seitenquart, textfrei. Layout Typ B (Mittelstamm-Bilateral: CAULIS teilt Textzeilen in linke und rechte Hälfte)."
+    "layoutStructure": "FLOS und FOLIA im oberen Seitenquart, textfrei. CAULIS zentral vertikal durch die Seitenmitte. Bilateraler Textblock in der Seitenmitte: linke Spalte (P.1–P.6, erster Halbsatz, vor {plant}), rechte Spalte (P.1–P.6, zweiter Halbsatz, nach {plant}). RADIX im unteren Seitenquart, textfrei."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f011v_tr.txt",

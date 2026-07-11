@@ -17,15 +17,19 @@
     ],
     "petersenRef": "Plant 36 (Petersen)",
     "pharmacology": "Augenpharmakon (chor-Leitterm P.10, P.13); Schmerzindikation (dol·shol P.7)",
-    "signals": "qotchol P.1 (3/3 Konsens); chor P.10 und P.13 (×2; P.13: chor·chor·cheey·tchey= Schlusskolophon, =-Abschluss, 3/3 Konsens); dol·shol P.7 (3/3 Konsens); kein {plant}-Marker",
+    "signals": "qotchol P.1 (3/3 Konsens); chor P.10 und P.13 (×2; P.13: chor·chor·cheey·tchey= Schlusskolophon, =-Abschluss, 3/3 Konsens); dol·shol P.7 (3/3 Konsens)",
     "confidenceStars": 3
   },
   "iconographic": {
     "illustrationType": "Eine ganzseitige Pflanzendarstellung mit zwei verzweigten, gefiederten Stängeln; zentriert im unteren und mittleren Seitenbereich; der gesamte Textblock befindet sich im oberen Seitendrittel oberhalb der Pflanzenkrone.",
     "hasPlantMarker": false,
     "hasRedStructure": true,
-    "textFreeZones": [],
-    "layoutType": "A",
+    "textFreeZones": [
+      "radix",
+      "caulis",
+      "folia"
+    ],
+    "layoutType": "irregular",
     "plantMorphology": {
       "radix": "Rötlich-braune, kompakt-knollige Wurzel mit kurzen lateralen Ansätzen; an der Basis sichtbar, nicht durch Stängelwerk überdeckt.",
       "caulis": "Zwei aufrechte, mehrfach verzweigte Stängel mit gegenständigen Fiederblatt-Paaren entlang der Stängelachsen.",

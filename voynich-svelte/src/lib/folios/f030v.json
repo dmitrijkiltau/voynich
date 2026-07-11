@@ -25,7 +25,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R28": "ytor in P.5 (H/C/F 3/3) als Kompositum y+t+or; Anwendung auf kurzen or-Stamm ohne Vokalpräfix."
     },
@@ -39,7 +39,7 @@
         "tan"
       ]
     },
-    "layoutStructure": "Text in der oberen Seitenhälfte (P.1–P.11, elf Paragraphen); sieben Paragraphen enden mit {plant}-Marker (P.4–P.8, P.10, P.11); P.1–P.3 und P.9 ohne {plant}. P.11 als Schlusskolophon mit Kolophon-Zeichen (=) und terminalem {plant}. Pflanzenillustration dominiert die untere Seitenhälfte; RADIX im untersten Bildviertel vollständig textfrei. Layout Typ A."
+    "layoutStructure": "Text in der oberen Seitenhälfte (P.1–P.11, elf Paragraphen); sieben Paragraphen enden mit {plant}-Marker (P.4–P.8, P.10, P.11); P.1–P.3 und P.9 ohne {plant}. P.11 als Schlusskolophon mit Kolophon-Zeichen (=) und terminalem {plant}. Pflanzenillustration dominiert die untere Seitenhälfte; RADIX im untersten Bildviertel vollständig textfrei."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f030v_tr.txt",

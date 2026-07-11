@@ -25,7 +25,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R16": "Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition — konform mit dem Quire-D-Basismuster."
     },
@@ -36,7 +36,7 @@
       "flosFructus": "Kugelförmige, borstig-stachelige Blütenköpfe, weißlich-cremefarbig, auf kurzen Seitenzweigen im oberen Stängelbereich.",
       "coloring": "Stängel und Blätter dunkelgrün; Wurzel rötlich-braun; Blütenköpfe weißlich mit gelblichem Zentrum."
     },
-    "layoutStructure": "Textblock im oberen Drittel des Folios (P.1–P.15 sowie T.16 als zentrierter Kolophontitel); Pflanzenillustration nimmt die unteren zwei Drittel ein; RADIX im textfreien unteren Seitenviertel. Layout Typ A."
+    "layoutStructure": "Textblock im oberen Drittel des Folios (P.1–P.15 sowie T.16 als zentrierter Kolophontitel); Pflanzenillustration nimmt die unteren zwei Drittel ein; RADIX im textfreien unteren Seitenviertel."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f031r_tr.txt",

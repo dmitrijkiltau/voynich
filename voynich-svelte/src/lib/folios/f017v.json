@@ -22,7 +22,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R33": "7 qo-Formen im Spr.-A-Text (Quire C, emergierend): qoain+qopchaiin P.17; qokcheo+qokoiir P.11; qokeee P.22; qokeey P.8; qoaiin P.19.",
       "R34": "P.13 belegt sheol in Vollform am Paragraphenende (Spr. A): ykeor.chol.chol.cthol.chkor.sheol-{plant}; 3/3 Transkriptoren-Konsens (H+C+F).",
@@ -35,7 +35,7 @@
       "flosFructus": "Mehrere Trauben kleiner, runder, rot gefärbter Beeren an verzweigten Fruchtstielen im oberen Stängelbereich.",
       "coloring": "Blätter und Stängel grün; Beeren rot; Rhizom hell-ockerbraun."
     },
-    "layoutStructure": "Text füllt die gesamte linke Seitenhälfte in 23 aufeinanderfolgenden Kurzparagraphen (P.1–P.23); Pflanzenillustration nimmt die rechte Seite ein; RADIX im textfreien rechten unteren Seitenquart. Layout Typ C (unilateral-links)."
+    "layoutStructure": "Text füllt die gesamte linke Seitenhälfte in 23 aufeinanderfolgenden Kurzparagraphen (P.1–P.23); Pflanzenillustration nimmt die rechte Seite ein; RADIX im textfreien rechten unteren Seitenquart."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f017v_tr.txt",

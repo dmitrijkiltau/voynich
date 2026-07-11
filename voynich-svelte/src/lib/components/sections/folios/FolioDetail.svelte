@@ -1,7 +1,7 @@
 <script>
   import { FOLIO_PAGES } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-  import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl } from '$lib/eva-utils.js';
+  import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
   import ChipsSection from '../../ChipsSection.svelte';
   import RuleButton from '../../RuleButton.svelte';
 
@@ -58,6 +58,7 @@
   const quire = $derived(findQuire(folioId, FOLIO_PAGES));
   const tr = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
+  const layoutText = $derived([ico?.layoutStructure, deriveTotusNote(ico?.textFreeZones)].filter(Boolean).join(' '));
   const _lines = $derived(folioData?.transcriptions?.paragraphs ?? null);
   const _derived = $derived(_lines ? deriveTranscribersInfo(_lines) : null);
   const _transcribers = $derived(_derived?.transcribers ?? []);
@@ -154,7 +155,7 @@
 
           {#if ico.rules}
             <ChipsSection label={C.fields.iconRules}>
-              {#each Object.entries(ico.rules).sort(([a], [b]) => (parseInt(a.replace(/\D/g, '')) || 0) - (parseInt(b.replace(/\D/g, '')) || 0)) as [ruleId, rule] (ruleId)}
+              {#each Object.entries(ico.rules).sort(([a], [b]) => compareRuleIds(a, b)) as [ruleId, rule] (ruleId)}
                 <div class="ico-rule">
                   <RuleButton id={ruleId}>{ruleId}</RuleButton><small>{rule}</small>
                 </div>
@@ -162,10 +163,10 @@
             </ChipsSection>
           {/if}
 
-          {#if ico.layoutStructure}
+          {#if layoutText}
             <div class="ico-field">
               <span class="ico-key">{C.fields.layout}</span>
-              <span class="ico-val">{ico.layoutStructure}</span>
+              <span class="ico-val">{layoutText}</span>
             </div>
           {/if}
 

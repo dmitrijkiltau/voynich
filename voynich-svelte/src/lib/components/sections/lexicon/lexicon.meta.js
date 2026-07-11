@@ -397,6 +397,27 @@ export function getRuleEvidenceFromFolios(ruleId) {
 }
 
 /**
+ * Merges auto-derived rule evidence into a folio's `iconographic.rules` (manual entries
+ * always win). Returns a new object when evidence was added; returns `iconographic`
+ * unchanged otherwise — never mutates the input, since callers may hold a reference to
+ * a cached, eagerly-imported JSON module shared across requests.
+ * @param {any} iconographic
+ * @param {string} folioId short folio id as stored in a folio JSON's own `folio` field, e.g. "f5v"
+ * @returns {any}
+ */
+export function mergeAutoRuleEvidence(iconographic, folioId) {
+	if (!iconographic) return iconographic;
+	let rules = iconographic.rules;
+	for (const [ruleId, folios] of Object.entries(AUTO_RULE_EVIDENCE)) {
+		const note = folios[folioId];
+		if (note && !rules?.[ruleId]) {
+			rules = { ...rules, [ruleId]: note };
+		}
+	}
+	return rules === iconographic.rules ? iconographic : { ...iconographic, rules };
+}
+
+/**
  * Derive metadata for a grammar rule from token occurrences + iconographic references.
  * `tokens` are diagnostic EVA forms whose corpus distribution evidences the rule's scope.
  * confidenceStars is intentionally NOT floored here — rule confidence reflects structural

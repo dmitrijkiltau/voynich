@@ -25,7 +25,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "plantMorphology": {
       "radix": "Ausgreifendes Faserwurzelsystem in deutlichem Dunkel-Terrakotta/Rotbraun; mehrere elongierte Wurzeläste strahlen vom Stängelfuß weit seitlich aus; unterste Wurzeln laufen spitz aus.",
       "caulis": "Einzelner, senkrechter Hauptstängel in hellem Cremeweiß-Beige; mittig auf der Seite positioniert; trägt alternierend ansitzende Blätter und seitliche Blütenzweige.",

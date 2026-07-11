@@ -27,7 +27,7 @@
     "textFreeZones": [
       "radix"
     ],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R51": "P.7: otchy.s.sheaiin-{plant} — s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls)."
     },
@@ -38,7 +38,7 @@
       "flosFructus": "Glockenförmige Blüten mit blauvioletten Kronblättern und rot-orangen Kelchblättern an den apikalen Triebenden; mehrere Blüten auf den Endästen verteilt.",
       "coloring": "Kronblätter blauviolett; Kelchblätter rot-orange; Fiederblätter tief türkis-grün; Stängel und Triebe unkoloriert; Wurzel hellbraun."
     },
-    "layoutStructure": "Textblock (P.1–P.8) vollständig im oberen Seitenbereich; Pflanzenillustration in der unteren Zwei-Drittel der Seite; {plant}-Marker in P.5, P.6, P.7 korrespondieren mit der Triebspitzen-Zone der Illustration (Layout Typ A)."
+    "layoutStructure": "Textblock (P.1–P.8) vollständig im oberen Seitenbereich; Pflanzenillustration in der unteren Zwei-Drittel der Seite; {plant}-Marker in P.5, P.6, P.7 korrespondieren mit der Triebspitzen-Zone der Illustration."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f021v_tr.txt",

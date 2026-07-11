@@ -22,7 +22,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R16": "P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen."
     },

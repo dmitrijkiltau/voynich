@@ -22,7 +22,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "D",
+    "layoutType": "horizontal-multi",
     "rules": {
       "R16": "P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.",
       "R33": "9 qo-Formen im Spr.-A-Text (Quire C, emergierend): qodam P.3; qodar+qodcthy P.2; qody P.5; qofcho+qokcheor P.6; qokchy P.7; qokol+qor P.4."
@@ -34,7 +34,7 @@
       "flosFructus": "Drei endständige korbblütenartige Blütenköpfe in Dunkelblau bis Schwarzviolett mit hellerem, strahligem Außenrand.",
       "coloring": "Blätter und Stängel grün; Blütenköpfe dunkelblau bis schwarzviolett mit hellem Außenkranz; Wurzel rötlichbraun."
     },
-    "layoutStructure": "Drei Vollzeilenblöcke (P.1–P.3) im oberen Seitenbereich; P.4–P.12 folgen dem Pflanzenkontour, primär in der linken Seitenhälfte, mit {plant}-Markern an Stängel- und Blattniveaus; RADIX vollständig textfrei im unteren Seitenbereich. Layout Typ D (Text interweaved mit Blattsegmenten)."
+    "layoutStructure": "Drei Vollzeilenblöcke (P.1–P.3) im oberen Seitenbereich; P.4–P.12 folgen dem Pflanzenkontour, primär in der linken Seitenhälfte, mit {plant}-Markern an Stängel- und Blattniveaus; RADIX vollständig textfrei im unteren Seitenbereich."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f017r_tr.txt",

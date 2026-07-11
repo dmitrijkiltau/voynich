@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { LACUNA } from '$lib';
-import { deriveParagraphInfo, folioSlug } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, folioSlug, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+import { mergeAutoRuleEvidence } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { version } from '../../../../../package.json';
 
 const _folioModules = /** @type {Record<string, any>} */ (
@@ -52,6 +53,20 @@ export function GET({ params }) {
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const paragraphs = extractParaInfos(data);
 
+	// Compile the same derived state as the UI and markdown export: merge in
+	// auto-derived rule evidence (manual entries win) and the TOTUS layout note.
+	let iconographic = mergeAutoRuleEvidence(data.iconographic, data.folio);
+	const totusNote = iconographic ? deriveTotusNote(iconographic.textFreeZones) : null;
+	if (totusNote) {
+		iconographic = { ...iconographic, layoutStructure: [iconographic.layoutStructure, totusNote].filter(Boolean).join(' ') };
+	}
+	if (iconographic?.rules) {
+		iconographic = {
+			...iconographic,
+			rules: Object.fromEntries(Object.entries(iconographic.rules).sort(([a], [b]) => compareRuleIds(a, b))),
+		};
+	}
+
 	return json({
 		version,
 		folio: slug,
@@ -60,9 +75,8 @@ export function GET({ params }) {
 		languageClass: data.languageClass ?? null,
 		writerHand: data.writerHand ?? null,
 		scanUrl: data.scanUrl ?? null,
-		overlays: data.overlays ?? null,
 		analysis: data.analysis ?? null,
-		iconographic: data.iconographic ?? null,
+		iconographic: iconographic ?? null,
 		transcription: data.transcriptions ?? null,
 		paragraphs,
 	}, {

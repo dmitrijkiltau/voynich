@@ -18,7 +18,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R16": "P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam- — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung.",
       "R21": "Finaler Kolophon-Abschluss P.9: dchckhy= (Intensiv-Diagnosekolophon von tiefer Blässe); H/C/F/U 4/4 einig; einziger =-Marker auf dem Folio.",
@@ -31,7 +31,7 @@
       "flosFructus": "Spiralförmig eingerollte Farnwedel-Fiddelköpfe (Jungwedel/Croziers) auf kurzen Stielen; gräulich-weiß mit einzelnen blauen Punktakzenten; an den Frondenstielenden und auf seitlichen Stielen; kein Blütenorgan vorhanden.",
       "coloring": "Wedel dunkelgrün; Rhizom dunkelrot/terrakotta; Fiddelköpfe gräulich-weiß mit blauen Einzelpunkten."
     },
-    "layoutStructure": "Layout Typ A (Apex-Textblock): gesamter Text (P.1–P.9) im oberen Viertel der Seite konzentriert; Pflanzenillustration nimmt die unteren drei Viertel ein. In P.8 zwei {plant}-Marker auf gleicher Zeilenhöhe (Dreisegment-Struktur: Diagnose · Brücke · Prognose); P.9 mit medialem {plant}-Marker vor dchckhy= (Kolophon-Abschluss). Kein Text auf Stängel-, Blatt- oder Rhizomhöhe."
+    "layoutStructure": "Gesamter Text (P.1–P.9) im oberen Viertel der Seite konzentriert; Pflanzenillustration nimmt die unteren drei Viertel ein. In P.8 zwei {plant}-Marker auf gleicher Zeilenhöhe (Dreisegment-Struktur: Diagnose · Brücke · Prognose); P.9 mit medialem {plant}-Marker vor dchckhy= (Kolophon-Abschluss). Kein Text auf Stängel-, Blatt- oder Rhizomhöhe."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f014v_tr.txt",

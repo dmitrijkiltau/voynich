@@ -29,9 +29,11 @@
     "hasRedStructure": true,
     "textFreeZones": [
       "radix",
-      "folia"
+      "caulis",
+      "folia",
+      "flosFructus"
     ],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "plantMorphology": {
       "radix": "Drei orange-braune, rübförmige Hauptwurzeln mit aufwärts gerichteten Lateral-Dornen; unteres Dreiviertel der Seite; vollständig textfrei.",
       "caulis": "Kurze, aufrechte Stängelsegmente zwischen Wurzel und Blattkuppel; beige-gelblich; kein begleitender Text.",
@@ -42,7 +44,7 @@
         "brown"
       ]
     },
-    "layoutStructure": "Zwei Textblöcke im oberen Viertel der Seite: P.1–P.4 linksbündig (ca. 3,5 Zeilen), P.5–P.7 rechtsbündig (ca. 2,4 Zeilen; nach Stolfi). Kein Text im Pflanzenbereich. Layout Typ A (Apex-Text: gesamter Text über der Pflanzenzone). Keine {plant}-Marker — Ganzpflanzen-Präparat-Indiz (TOTUS, R60 Negativmarker)."
+    "layoutStructure": "Zwei Textblöcke im oberen Viertel der Seite: P.1–P.4 linksbündig (ca. 3,5 Zeilen), P.5–P.7 rechtsbündig (ca. 2,4 Zeilen; nach Stolfi). Kein Text im Pflanzenbereich."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f011r_tr.txt",

@@ -25,7 +25,7 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 | Backtest (Section E) | `TARGET: BACKTEST` | `components/sections/validierung/backtest.data.js` |
 | Open Problem (Section F) | `TARGET: OP\d+` | `components/sections/validierung/open-problems.data.js` |
 
-**Folio block format (schema v1.0):**
+**Folio block format (schema v1.1):**
 
 ```
 TARGET: FOLIO
@@ -33,7 +33,7 @@ FIELDS: folio|registerType|languageClass|writerHand
 VALUE: f2r|herbal|A|1
 ANALYSIS_CONTENT: Kornblume (Augenwasser)
 ANALYSIS_BOTANICAL_ID: Centaurea cyanus
-ANALYSIS_ALTERNATIVES: Papaver rhoeas, Taxon2
+ANALYSIS_ALTERNATIVES: Papaver rhoeas(Blattform weicht ab)|Taxon2
 ANALYSIS_PETERSEN: Centaurea cyanus (Plant 4)
 ANALYSIS_PHARMACOLOGY: Augenwasser, entzündungshemmend
 ANALYSIS_SIGNALS: ytoain=, saiin, aiin 8+ Komposita
@@ -41,7 +41,7 @@ ANALYSIS_STARS: ★★★★★
 ICONOGRAPHIC_HAS_PLANT_MARKER: true
 ICONOGRAPHIC_HAS_RED_STRUCTURE: true
 ICONOGRAPHIC_TEXT_FREE_ZONES: radix,folia
-ICONOGRAPHIC_LAYOUT_TYPE: A
+ICONOGRAPHIC_LAYOUT_TYPE: vertical
 ICONOGRAPHIC_RULES: R14,R16,R38,R60
 ICONOGRAPHIC_ILLUSTRATION_TYPE: Eine zentrierte, ganzseitige Pflanze.
 ICONOGRAPHIC_PLANT_MORPHOLOGY:
@@ -55,7 +55,7 @@ ICONOGRAPHIC_LAYOUT_STRUCTURE: …
 ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
 ```
 
-`ANALYSIS_*` fields update the `analysis` sub-object; `ICONOGRAPHIC_*` fields update `iconographic`. Both are deep-merged into the existing file. `ANALYSIS_ALTERNATIVES` is a comma-separated list of taxon names; each becomes `{ taxon: "…" }`. `ICONOGRAPHIC_R60` uses `applicable=true|note text` or `applicable=false|note text`.
+`ANALYSIS_*` fields update the `analysis` sub-object; `ICONOGRAPHIC_*` fields update `iconographic`. Both are deep-merged into the existing file. `ANALYSIS_ALTERNATIVES` is a `|`-separated list of taxon names, each with an optional `(note)` suffix; each item becomes `{ taxon: "…" }` or `{ taxon: "…", note: "…" }`. `ICONOGRAPHIC_LAYOUT_TYPE` accepts `vertical` | `horizontal-bilateral` | `horizontal-multi` | `irregular` (a warning is printed for any other value, but it is still written). `ICONOGRAPHIC_R60` uses `applicable=true|note text` or `applicable=false|note text`.
 
 **Rules blocks** support two modes (both use `VALUES:` + `-` bullet lines, one bullet per rule):
 - `TARGET: NEW` — adds new rules.

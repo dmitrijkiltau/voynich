@@ -55,7 +55,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R14": "Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus."
     },
@@ -66,7 +66,7 @@
       "flosFructus": "Endständige, distelartige Blüte mit kräftig blauer, vielzipfliger Krone über grüner Knospe.",
       "coloring": "Blau (Blüte), Grün-Ocker-Gradient (Blätter), leuchtend Rot (Wurzelovale)."
     },
-    "layoutStructure": "Layout Typ A (Apex-Text). Gesamter Text liegt in den beiden oberen Paragraphenblöcken; die {plant}-Marker innerhalb P.6–P.11 markieren Therapie-Segmente auf gleicher Texthöhe, ohne Bezug zu Blatt- oder Wurzelzone."
+    "layoutStructure": "Gesamter Text liegt in den beiden oberen Paragraphenblöcken; die {plant}-Marker innerhalb P.6–P.11 markieren Therapie-Segmente auf gleicher Texthöhe, ohne Bezug zu Blatt- oder Wurzelzone."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010r_tr.txt",

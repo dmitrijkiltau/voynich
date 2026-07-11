@@ -57,7 +57,7 @@
     "textFreeZones": [
       "folia"
     ],
-    "layoutType": "B",
+    "layoutType": "horizontal-bilateral",
     "rules": {
       "R16": "Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1)."
     },

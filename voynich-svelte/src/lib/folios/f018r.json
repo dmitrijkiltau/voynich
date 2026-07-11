@@ -22,7 +22,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
       "R36": "P.6: dar.dar — direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A."
@@ -34,7 +34,7 @@
       "flosFructus": "Einzelne Terminalblüte mit langen, strahlenden, tief blauen Ligularblüten und orangerotem Scheibenblüten-Zentrum; Nebenknospe am Seitenast weißlich mit roter Detailzeichnung.",
       "coloring": "Blüte tiefblau mit orangerotem Zentrum; Blätter und Stängel grün; Wurzel goldbraun-ockerfarben."
     },
-    "layoutStructure": "Text P.1–P.13 und T.14 linksseitig, konzentriert auf Blüten- und Kronenhöhe (ca. obere Hälfte der Seite); Pflanzenillustration rechts-mittig; FOLIA-Unterhälfte und RADIX-Zone im unteren Seitendrittel vollständig textfrei (Layout Typ C)."
+    "layoutStructure": "Text P.1–P.13 und T.14 linksseitig, konzentriert auf Blüten- und Kronenhöhe (ca. obere Hälfte der Seite); Pflanzenillustration rechts-mittig; FOLIA-Unterhälfte und RADIX-Zone im unteren Seitendrittel vollständig textfrei."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f018r_tr.txt",

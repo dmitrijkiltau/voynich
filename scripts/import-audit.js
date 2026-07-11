@@ -140,6 +140,8 @@ const ICO_KEY_MAP = {
   R60:               'r60',
 };
 
+const LAYOUT_TYPES = new Set(['vertical', 'horizontal-bilateral', 'horizontal-multi', 'irregular']);
+
 const PLANT_MORPH_MAP = {
   RADIX: 'radix', CAULIS: 'caulis', FOLIA: 'folia',
   FLOS_FRUCTUS: 'flosFructus', COLORING: 'coloring',
@@ -214,8 +216,11 @@ function parseFolioBlock(block) {
       const anaKey = ANALYSIS_KEY_MAP[rawKey];
       if (!anaKey) { console.warn(`⚠ Unknown ANALYSIS key: ${rawKey}`); continue; }
       if (rawKey === 'ANALYSIS_ALTERNATIVES') {
-        const items = val.split(',').map(s => s.trim()).filter(s => s && s !== '.');
-        if (items.length) analysis[anaKey] = items.map(t => ({ taxon: t }));
+        const items = splitPipe(val).map(s => s.trim()).filter(s => s && s !== '.');
+        if (items.length) analysis[anaKey] = items.map(item => {
+          const m = item.match(/^(.*?)\(([^)]*)\)$/);
+          return m ? { taxon: m[1].trim(), note: m[2].trim() } : { taxon: item };
+        });
       } else if (rawKey === 'ANALYSIS_STARS') {
         analysis[anaKey] = val === '.' ? null : (val ? val.length : undefined);
       } else {
@@ -246,6 +251,11 @@ function parseFolioBlock(block) {
         iconographic.hasRedStructure = val.toLowerCase() === 'true';
       } else if (rawKey === 'TEXT_FREE_ZONES') {
         iconographic.textFreeZones = val.split(',').map(s => s.trim()).filter(Boolean);
+      } else if (rawKey === 'LAYOUT_TYPE') {
+        if (val && val !== '.' && !LAYOUT_TYPES.has(val)) {
+          console.warn(`⚠ ICONOGRAPHIC_LAYOUT_TYPE "${val}" is not one of: ${[...LAYOUT_TYPES].join(', ')}`);
+        }
+        iconographic.layoutType = val === '.' ? null : (val || undefined);
       } else if (rawKey === 'R60') {
         // Format: applicable=true|note text   OR   applicable=false|note text
         const pipeIdx = val.indexOf('|');

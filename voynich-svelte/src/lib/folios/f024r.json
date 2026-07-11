@@ -18,7 +18,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R53": "T.20 sam.chorly= — T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt)."
     },
@@ -29,7 +29,7 @@
       "flosFructus": "Zwei große, radiär-sternförmige Blüten am Stängelscheitel mit zahlreichen weißen Kronblättern und gelblichem Blütenzentrum; zwischen den Blüten ein aufgeblähter Kelchbereich in mittelgrüner Färbung.",
       "coloring": "Kronblätter weiß; Blütenzentrum gelblich; Stängel und Blätter mittelgrün; Wurzeln ungefärbt (beige-weiß)."
     },
-    "layoutStructure": "Textblock unilateral-links (P.1–P.19) in der linken Seitenhälfte; Pflanzenillustration rechtsseitig vom oberen Seitenrand bis in die Seitenmitte; Titellemma T.20 unterhalb des Textblocks am unteren linken Seitenrand. Layout Typ C."
+    "layoutStructure": "Textblock unilateral-links (P.1–P.19) in der linken Seitenhälfte; Pflanzenillustration rechtsseitig vom oberen Seitenrand bis in die Seitenmitte; Titellemma T.20 unterhalb des Textblocks am unteren linken Seitenrand."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f024r_tr.txt",

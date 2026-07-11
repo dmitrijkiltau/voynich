@@ -14,7 +14,7 @@ Drei Quellen, drei klar getrennte Zuständigkeiten. Die Grenze ist verbindlich:
 | **JSON-API** (`https://voynich.kiltau.com/api/…`) | Prüfung gegen den kompilierten Bestandsstand: existiert ein Lexikon-Kandidat schon, welche Regel/Mapping ist definiert, aktuelle Backtest-/OP-Kennzahlen | **Autoritativ für den kompilierten Stand** (versioniert) |
 | **Transkriptionen** (`fXXX[r|v].txt` im Projekt) | Wortlaut/Token-Basis für die Skripte und für Section F (Transkription) | **Autoritativ für den Wortlaut** |
 
-**Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Entzifferungssystem-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Die von `/api/folio/:slug` mitgelieferte Transkription (Quelle voynich.nu) wird **nicht** für Korpus-Aussagen genutzt — dafür gelten ausschließlich die lokalen TXT.
+**Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Entzifferungssystem-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Die von `/api/folio/:slug` mitgelieferten `paragraphs` (Majority-Vote-Konsens, Quelle voynich.nu) werden **nicht** für Korpus-Aussagen genutzt — dafür gelten ausschließlich die lokalen TXT.
 
 **Positionseinheit:** Positionsangaben (R60 u. ä.) nennen explizit die Einheit: **Locus-Zeile** oder **Stolfi-Phrase** (`-` = Phrasenende, `=` = Paragraphenende; `extract_tokens.py --positions [--unit phrase]`, `lexicon_edge_check.py --unit phrase`). „Phrasenfinal" heißt: letztes Token vor `-` oder `=`; paragraphenfinale Belege (`=`) werden als solche gekennzeichnet. Die Tokensegmentierung selbst ist von der Einheit unabhängig (`-`/`=` wirken immer als Worttrenner).
 
@@ -77,7 +77,7 @@ FIELDS: folio|registerType|languageClass|writerHand
 VALUE: f2r|herbal|A|1
 ANALYSIS_CONTENT: Kornblume (Augenwasser)
 ANALYSIS_BOTANICAL_ID: Centaurea cyanus
-ANALYSIS_ALTERNATIVES: Papaver rhoeas, Taxon2
+ANALYSIS_ALTERNATIVES: Papaver rhoeas(Blattform weicht ab)|Taxon2
 ANALYSIS_PETERSEN: Centaurea cyanus (Plant 4)
 ANALYSIS_PHARMACOLOGY: Augenwasser, entzündungshemmend
 ANALYSIS_SIGNALS: ytoain=, saiin, aiin 8+ Komposita
@@ -85,7 +85,7 @@ ANALYSIS_STARS: ★★★★★
 ICONOGRAPHIC_HAS_PLANT_MARKER: true
 ICONOGRAPHIC_HAS_RED_STRUCTURE: true
 ICONOGRAPHIC_TEXT_FREE_ZONES: radix,folia
-ICONOGRAPHIC_LAYOUT_TYPE: A
+ICONOGRAPHIC_LAYOUT_TYPE: vertical
 ICONOGRAPHIC_RULES: R16
 ICONOGRAPHIC_ILLUSTRATION_TYPE: Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik.
 ICONOGRAPHIC_PLANT_MORPHOLOGY:
@@ -102,6 +102,23 @@ ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`.`REEDS_COLORS` enthält die Farbangaben nach Reeds (z. B. `red`, `green`, `blue`, ...).
 - `ANALYSIS_CONTENT` potenzieller Pflanzenname, enthält jedoch NIE die botanische ID, diese liegt in `ANALYSIS_BOTANICAL_ID`.
 - `ANALYSIS_STARS` wird nur bei Folios manuell gesetzt und ist ebenfalls eine Ganzzahl (1-5).
+- `ANALYSIS_ALTERNATIVES` ist eine mit `|` getrennte Kandidatenliste (`Taxon1(note)|Taxon2(note)`).
+  Das `note`-Feld ist optional, je Kandidat, und folgt derselben Diskretion wie das `note`-Feld
+  in Section C (Lexikon): ausschließlich Disambiguierung bzw. Kurzvermerk zum Achsen-Abgleichsergebnis
+  oder zur Quelle (z. B. `(Blattform weicht ab)`, `(Petersen)`) — **NIEMALS** Attestierungs- oder
+  Frequenzaussagen.
+- `ICONOGRAPHIC_LAYOUT_TYPE` beschreibt die Text-Bild-Anordnung und wird — wie `R16` in
+  `ICONOGRAPHIC_RULES` — manuell vergeben, nicht automatisch abgeleitet. Ableitung erst nach
+  vollständiger `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Beschreibung, aus der direkten Beobachtung der
+  Text-Bild-Zonen (Beobachtung-vor-Interpretation-Ablauf s. o.) — nicht aus einer Vorannahme über
+  die Pflanzenart. Zulässige Werte:
+
+  | Wert | Anordnung |
+  |---|---|
+  | `vertical` | Vertikale Zonentrennung: oben Blüte/Frucht, unten Blatt/Wurzelbereich |
+  | `horizontal-bilateral` | Zweiseitige Anordnung auf Blütenhöhe (links/rechts) |
+  | `horizontal-multi` | Mehrere Textzeilen, jede neben einem anderen Pflanzenteil (verschachtelt) |
+  | `irregular` | Text als zusammenhängender Block ohne erkennbare Zonentrennung |
 
 **Zulässig:** botanisch-morphologische Beschreibung in sachlichem Dokumentationsstil
 (Farbe, Form, Anordnung, Oberfläche, Größe).

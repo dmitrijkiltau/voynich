@@ -1,6 +1,6 @@
 import { FOLIO_PAGES } from './folio.data.js';
 import { ST_LABEL } from './folio-register.data.js';
-import { findQuire, trUrl, deriveParagraphInfo } from '$lib/eva-utils.js';
+import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
 import { MORPH_LABELS } from './folio-register.data.js';
 
 const _folioModules = import.meta.glob('../../../folios/*.json', { eager: true });
@@ -74,11 +74,7 @@ export function generateFolioMarkdown(folioId, data) {
     lines.push('');
     lines.push('---');
     lines.push('');
-    const ruleIds = ico.rules ? Object.keys(ico.rules).sort((a, b) => {
-      const na = parseInt(a.replace(/\D/g, ''), 10) || 0;
-      const nb = parseInt(b.replace(/\D/g, ''), 10) || 0;
-      return na - nb;
-    }) : [];
+    const ruleIds = ico.rules ? Object.keys(ico.rules).sort(compareRuleIds) : [];
     lines.push('## Ikonographischer & Layout-Abgleich');
     lines.push('');
     if (ruleIds.length) {
@@ -103,9 +99,10 @@ export function generateFolioMarkdown(folioId, data) {
       lines.push('');
     }
 
-    if (ico.layoutStructure) {
+    const layoutText = [ico.layoutStructure, deriveTotusNote(ico.textFreeZones)].filter(Boolean).join(' ');
+    if (layoutText) {
       lines.push('**Layout-Struktur:**');
-      lines.push(ico.layoutStructure);
+      lines.push(layoutText);
       lines.push('');
     }
 

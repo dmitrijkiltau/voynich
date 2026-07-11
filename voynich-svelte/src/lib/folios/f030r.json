@@ -22,7 +22,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "plantMorphology": {
       "radix": "Schmales, fadenförmiges Rhizomsystem an der Stängelbasis; beige bis ungefärbt; ohne Textüberlagerung.",
       "caulis": "Aufrechter, leicht gebogener Hauptstamm; im oberen Bereich in einen einseitig-rispigen Fruchtstand übergehend; im unteren Bereich von alternierend angeordneten Blättern flankiert.",

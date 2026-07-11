@@ -52,9 +52,11 @@
     "hasPlantMarker": false,
     "hasRedStructure": true,
     "textFreeZones": [
-      "radix"
+      "radix",
+      "caulis",
+      "folia"
     ],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "plantMorphology": {
       "radix": "Zwei kartoffelförmige Tuberkel neben dem Stängelansatz; dunkel terracottafarben bemalt; einige kurz-mittellange Faserwurzeln; textfrei.",
       "caulis": "Gerade, vertikal; charakteristische Schlaufe (Loop) knapp unterhalb des Apex; Stängelansatz mit kurzem ungefärbtem Scheidenring.",
@@ -65,7 +67,7 @@
         "red"
       ]
     },
-    "layoutStructure": "6 Paragraphen (P.1–P.6) in einem kompakten Textblock (~5,5 Zeilen), ober- und unterjustiert. P.6 schließt mit Kolophon (otol.chol.dairodg=). Kein {plant}-Marker. CAULIS, FOLIA und RADIX stumm. Layout Typ A (gesamter Text auf Apex-Niveau, Pflanzenkörper textfrei)."
+    "layoutStructure": "6 Paragraphen (P.1–P.6) in einem kompakten Textblock (~5,5 Zeilen), ober- und unterjustiert. P.6 schließt mit Kolophon (otol.chol.dairodg=). CAULIS, FOLIA und RADIX stumm."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f005v_tr.txt",

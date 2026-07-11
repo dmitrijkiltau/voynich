@@ -10,7 +10,7 @@
     "alternatives": [],
     "petersenRef": "Carlina acaulis (Plant 26)",
     "pharmacology": "Ophthalmologisches Kräuterpräparat; Indikationsbereich Pupillendiagnostik (qotchor P.14 als Kolophon-Terminus) und Lichtempfindlichkeit; bilaterale Doppelblütenstruktur korrespondiert mit bilateral angeordnetem Therapieschema.",
-    "signals": "qotchor P.14 als Kolophon-Finale (4/4 Transkriptoren); ykshol P.12 (y+k-Terminus mit negativem Vorzeichen, 4/4 Transkriptoren); sheey·cthy·dain als thematische Leitsequenz (multiple Paragraphen); chaiin P.14 (in Kolophon-Umgebung); Layout Typ B bilateral: linke Textspalte ≙ linke Blütenknospe, rechte Textspalte ≙ rechte Blütenknospe; Doppel-{plant}-Marker in P.1–P.12 und P.11a (je 2 pro Paragraph); Einfach-{plant}-Marker in P.13 (1) und P.14 (1, nach Kolophon-=); goldfarbenes Sonnensymbol über dem Apex; RADIX (rotbraun) ohne Textbedeckung",
+    "signals": "qotchor P.14 als Kolophon-Finale (4/4 Transkriptoren); ykshol P.12 (y+k-Terminus mit negativem Vorzeichen, 4/4 Transkriptoren); sheey·cthy·dain als thematische Leitsequenz (multiple Paragraphen); chaiin P.14 (in Kolophon-Umgebung); linke Textspalte ≙ linke Blütenknospe, rechte Textspalte ≙ rechte Blütenknospe; Doppel-{plant}-Marker in P.1–P.12 und P.11a (je 2 pro Paragraph); Einfach-{plant}-Marker in P.13 (1) und P.14 (1, nach Kolophon-=); goldfarbenes Sonnensymbol über dem Apex; RADIX (rotbraun) ohne Textbedeckung",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -21,7 +21,7 @@
       "radix",
       "folia"
     ],
-    "layoutType": "B",
+    "layoutType": "horizontal-bilateral",
     "rules": {
       "R16": "Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe)."
     },
@@ -32,7 +32,7 @@
       "flosFructus": "Zwei gegenständige, geschlossene Blütenknospen (Köpfchen) am oberen Stängelende; blass-grünlichweißes Perigon mit vereinzelten blauen Strichmarkierungen; beide Köpfchen nach oben geöffnet. Zwischen den Blüten ein großes, goldfarbenes Strahlmedaillon mit länglich-ovalem Zentrum und zahlreichen linearen Strahlfortsätzen.",
       "coloring": "Blätter dunkelgrün; Stängel und Knospen blass-grünlicheiß; Wurzel dunkelrot/rotbraun (homogene Fläche); Sonnensymbol goldockerfarben; Anhängestrukturen beige-creme."
     },
-    "layoutStructure": "15 Texteinheiten (P.1–P.14 + P.11a); bilateraler Aufbau (Layout Typ B): Text in zwei Spalten beidseitig des Hauptstamms, auf Knospen-Höhe. P.1–P.12 und P.11a tragen je zwei {plant}-Marker pro Paragraph (linke Spalte endet mit erstem Marker, rechte Spalte mit zweitem). P.13 trägt einen Marker (Zeilenmitte). P.14 ist das Kolophon-Finale: qotchor·chaiin·chy·kol·daky={plant} (= vor terminalem {plant}). Keine Titelzeile/Siman. Goldfarbenes Sonnensymbol im textfreien Apexbereich zwischen den Blütenköpfen."
+    "layoutStructure": "15 Texteinheiten (P.1–P.14 + P.11a); bilateraler Aufbau: Text in zwei Spalten beidseitig des Hauptstamms, auf Knospen-Höhe. P.1–P.12 und P.11a tragen je zwei {plant}-Marker pro Paragraph (linke Spalte endet mit erstem Marker, rechte Spalte mit zweitem). P.13 trägt einen Marker (Zeilenmitte). P.14 ist das Kolophon-Finale: qotchor·chaiin·chy·kol·daky={plant} (= vor terminalem {plant}). Keine Titelzeile/Siman. Goldfarbenes Sonnensymbol im textfreien Apexbereich zwischen den Blütenköpfen."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f015r_tr.txt",

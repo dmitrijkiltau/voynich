@@ -5,30 +5,31 @@
   "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006148/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Sternblume",
-    "botanicalId": "Aster sp.",
-    "alternatives": [
-      {
-        "taxon": "Asarum europaeum"
-      }
-    ],
+    "contentLabel": null,
+    "botanicalId": null,
+    "alternatives": [],
     "petersenRef": "Aster luzei, asarum?",
     "pharmacology": "unsichere Identifikation; bei Asarum-Lesart Brechmittel und auswurffördernd",
     "signals": "otaiin 3×, daiin 2×; Häufung folio-eigener Formen (tolor, okshol, chokokor, ckholdy, chodys, chka, ychok); Prognose-/Fiebervokabular chey, ysho, daiin, cthar; P.6 mit Kolophon-Marker (daiin=)",
     "confidenceStars": 3
   },
   "iconographic": {
-    "hasPlantMarker": true,
     "illustrationType": "Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik; der Text ist durch den mittigen Stängel in zwei Spalten gegliedert.",
+    "hasPlantMarker": true,
+    "textFreeZones": [
+      "radix"
+    ],
     "plantMorphology": {
-      "radix": "Knollig-knotiger Wurzelstock mit mehreren abwärts gerichteten Faserwurzeln, tan-braun.",
-      "caulis": "Einzelner dünner Zentralstängel, aufsteigend, im oberen Drittel verzweigt; läuft vertikal durch die sechs Textzeilen.",
-      "folia": "Breite, oval-lanzettliche Blätter am Stängel verteilt, grün, mit sichtbarer Aderung.",
-      "flosFructus": "Kleine rundlich-sternförmige Blütenköpfe am Stängelscheitel gebündelt, rötlich-braun getönt.",
+      "radix": "Fächerförmig ausladendes Bündel schlanker, rötlich getönter Faserwurzeln, die von einem gemeinsamen Ansatzpunkt am Stängelfuß ausgehen; einzelne Wurzelstränge zusätzlich mit hellerer, tan-brauner Randlinie.",
+      "caulis": "Einzelner, durchgehend rötlich getönter Zentralstängel, der vertikal durch die sechs Textzeilen aufsteigt und am oberen Ende in das Blatt übergeht.",
+      "folia": "Ein einzelnes großes, fächerförmig gezacktes Blatt am oberen Stängelende, grün, mit fünf kommaförmigen hellen Aussparungen entlang der Blattfläche, jeweils mit einem kleinen zentralen Punkt; zwischen dem blattnächsten Aussparungselement und dem oberen Blütenpaar ein weiteres, kleineres rundliches Element unbestimmter Form.",
+      "flosFructus": "Vier kolbenförmige Blütenköpfe mit gefranstem, gelblichem Kronsaum: zwei unmittelbar oberhalb des Wurzelansatzes, zwei am oberen Stängelabschnitt vor dem Blatt.",
       "coloring": "Grünes Laub, tan-brauner Wurzelstock, rötlicher Ton an den Blütenköpfen.",
       "reedsColors": [
+        "red",
         "green",
-        "tan"
+        "tan",
+        "yellow"
       ]
     },
     "layoutStructure": "Sechs Absatzzeilen (P.1–P.6), jede durch einen {plant}-Marker in ein linkes und ein rechtes Textsegment geteilt; P.1–P.5 schließen mit Zeilenende (-), P.6 mit Kolophon-Marker (=).",

@@ -326,3 +326,29 @@ export function deriveStatus(data, folioId, lacuna) {
 	return 'partial';
 }
 
+const TOTUS_ZONES = ['radix', 'caulis', 'folia', 'flosFructus'];
+const TOTUS_NOTE = 'Text endet oberhalb der Pflanze ohne Bezug zu einzelnen Pflanzenteilen.';
+
+/**
+ * Derives the TOTUS (whole-plant preparation) layout note: when every plant-morphology
+ * zone is marked text-free, no zone-specific text placement exists to describe.
+ * @param {string[] | undefined | null} textFreeZones
+ * @returns {string | null}
+ */
+export function deriveTotusNote(textFreeZones) {
+	if (!textFreeZones) return null;
+	const zones = new Set(textFreeZones);
+	return TOTUS_ZONES.every(z => zones.has(z)) ? TOTUS_NOTE : null;
+}
+
+/**
+ * Numeric comparator for grammar rule IDs (e.g. "R14" < "R60"), ordering by the
+ * leading numeric portion rather than lexicographically (which would put "R60" before "R7").
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+export function compareRuleIds(a, b) {
+	return (parseInt(a.replace(/\D/g, ''), 10) || 0) - (parseInt(b.replace(/\D/g, ''), 10) || 0);
+}
+

@@ -52,7 +52,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R14": "Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt."
     },
@@ -66,7 +66,7 @@
         "green"
       ]
     },
-    "layoutStructure": "Acht Paragraphen (P.1–P.8), jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt (Typ 1, horizontales Einfachsegment, kein Vertikal-Split). Der Zwischenkolophon in P.4 (sho.cholo.cheor.chodaiin=) teilt das Folio in zwei Blöcke: P.1–P.4 oben und P.5–P.8 unten. P.8 endet mit ={plant} (Kolophon-Marker ohne Inhaltssplit). Ein T-Klassen-Titel ist nicht vorhanden. Der Layouttyp entspricht R60-Typ C mit vertikaler Zonentrennung: FLOS-Zone oben (P.1–P.4), CAULIS/RADIX-Zone unten (P.5–P.8); FOLIUM bleibt textfrei."
+    "layoutStructure": "Acht Paragraphen (P.1–P.8), jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt (Typ 1, horizontales Einfachsegment, kein Vertikal-Split). Der Zwischenkolophon in P.4 (sho.cholo.cheor.chodaiin=) teilt das Folio in zwei Blöcke: P.1–P.4 oben und P.5–P.8 unten. P.8 endet mit ={plant} (Kolophon-Marker ohne Inhaltssplit). Ein T-Klassen-Titel ist nicht vorhanden. FLOS-Zone oben (P.1–P.4), CAULIS/RADIX-Zone unten (P.5–P.8); FOLIUM bleibt textfrei."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f002v_tr.txt",

@@ -25,7 +25,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "rules": {
       "R35": "P.2: chol·chol in unmittelbarer Folge (H/C/F/U 4/4); P.3: chol·chol als Paragraphenbeginn (H/C/F/U 4/4). Zwei aufeinanderfolgende Paragraphen zeigen direkte chol-Dopplung ohne Brückentext (Typ A)."
     },
@@ -36,7 +36,7 @@
       "flosFructus": "Mehrere eiförmige bis konische Fruchtkelche in sattem Grün entlang der Äste; an der Stängelspitze eine aufrechte, trichterförmige Blüte in leuchtendem Blau mit hellblauer Schattierung.",
       "coloring": "Blätter und Kelche in tiefem Dunkelgrün; Blüte in Blau; Stiel und Wurzel in Gelblich-Braun."
     },
-    "layoutStructure": "Layout Typ A: gesamter Textblock im oberen Drittel der Seite (P.1–P.12); Pflanzenillustration dominiert die untere Seitenhälfte vollständig. {plant}-Marker sind im gesamten Textblock verteilt und gliedern ihn in eine Vielzahl kurzer Segmente; P.10–P.12 bestehen fast ausschließlich aus {plant}-Marker-Strukturen (Pharmakopöe-Katalog-Format)."
+    "layoutStructure": "Gesamter Textblock im oberen Drittel der Seite (P.1–P.12); Pflanzenillustration dominiert die untere Seitenhälfte vollständig. {plant}-Marker sind im gesamten Textblock verteilt und gliedern ihn in eine Vielzahl kurzer Segmente; P.10–P.12 bestehen fast ausschließlich aus {plant}-Marker-Strukturen (Pharmakopöe-Katalog-Format)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f029v_tr.txt",

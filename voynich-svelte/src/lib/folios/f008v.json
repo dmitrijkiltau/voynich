@@ -50,7 +50,7 @@
     "textFreeZones": [
       "radix"
     ],
-    "layoutType": null,
+    "layoutType": "horizontal-multi",
     "rules": {
       "R18": "",
       "R21": ""
@@ -62,7 +62,7 @@
       "flosFructus": "3 terminale Röhrenblüten; bikolores Perigon (rot/orange Kronröhrenspitze, blau-violette Röhrenmitte), geöffnet nach oben.",
       "coloring": "Grün (Stängel/Blätter), Rot+Blau (Blüten), Orange/Braun (Wurzel). Orange-RADIX."
     },
-    "layoutStructure": "17 Paragraphen (P.1–P.17) + kein separates Pflanzenlabel. Zwei Textblöcke: oberer Block (P.1–P.11, FLOS/obere CAULIS-Höhe, ~10 Zeilen) + unterer Block (P.12–P.17, untere FOLIA/CAULIS-Basis, ~5 Zeilen). R60 Typ D (Interweaved): {plant}-Marker in 13 von 17 Paragraphen als Unterbrechungs-Marker. Interner Abschnittskolophon P.11: sorain={plant} (Einzeltoken, neuer Typ). Abschlusskolophon P.17: dain·chear·daiin={plant} (R21-Typ daiin=). Quire-A-Abschlussmarkierung SE-Ecke (^pm9)."
+    "layoutStructure": "17 Paragraphen (P.1–P.17) + kein separates Pflanzenlabel. Zwei Textblöcke: oberer Block (P.1–P.11, FLOS/obere CAULIS-Höhe, ~10 Zeilen) + unterer Block (P.12–P.17, untere FOLIA/CAULIS-Basis, ~5 Zeilen). {plant}-Marker in 13 von 17 Paragraphen als Unterbrechungs-Marker. Interner Abschnittskolophon P.11: sorain={plant} (Einzeltoken, neuer Typ). Abschlusskolophon P.17: dain·chear·daiin={plant} (R21-Typ daiin=). Quire-A-Abschlussmarkierung SE-Ecke (^pm9)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f008v_tr.txt",

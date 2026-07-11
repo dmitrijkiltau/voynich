@@ -27,7 +27,7 @@
       "radix",
       "folia"
     ],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R50": "P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens) — strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50.",
       "R55": "P.5 oro= (4/4 Konsens) — or-Palindrom in unmittelbarer Kolophon-Finalposition; R55-Beleg.",
@@ -40,7 +40,7 @@
       "flosFructus": "Obere Zone: vier bis fünf Blüteneinheiten aus weißlich aufgeblähtem Kelch mit tiefblau-violetten Kronblättern. Mittlere Zone: mehrere große, kugelige Strukturen (Früchte oder Knollen) von nahezu einheitlichem Durchmesser an kurzen Stielen; einheitlich mittelgrün.",
       "coloring": "Kronblätter tiefblau/violett; Kelch weißlich; kugelige Strukturen mittelgrün; Stämme hell-beige; Wurzeln orange-terrakotta."
     },
-    "layoutStructure": "Textblock unilateral-links (P.1–P.16) im oberen linken Seitenbereich; Pflanzenillustration rechtsseitig; FLOS-Zone (Blüten) oben mit begleitendem Textblock P.1–P.7; kugelige Strukturzone (mittlerer CAULIS-Bereich) mit begleitendem Text P.8–P.15; RADIX im textfreien unteren Seitenbereich. Layout Typ C."
+    "layoutStructure": "Textblock unilateral-links (P.1–P.16) im oberen linken Seitenbereich; Pflanzenillustration rechtsseitig; FLOS-Zone (Blüten) oben mit begleitendem Textblock P.1–P.7; kugelige Strukturzone (mittlerer CAULIS-Bereich) mit begleitendem Text P.8–P.15; RADIX im textfreien unteren Seitenbereich."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f024v_tr.txt",

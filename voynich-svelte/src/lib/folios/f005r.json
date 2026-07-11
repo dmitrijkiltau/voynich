@@ -54,7 +54,7 @@
     "textFreeZones": [
       "folia"
     ],
-    "layoutType": "A",
+    "layoutType": "irregular",
     "plantMorphology": {
       "radix": "Fünf wurmartige, überwiegend horizontale Wurzeln; hell/ungefärbt mit dunkleren Punkten; Tuberkel-Verdickung ca. 4/5 der Länge zum Spitzenende; keine Dunkelbemalung.",
       "caulis": "Gerade, vertikal, leicht verjüngt, ungefärbt/hellgrün.",
@@ -62,7 +62,7 @@
       "flosFructus": "Eine endständige Blüte; Stiel ungefärbt (Stängelverlängerung); Kelch fingerhutförmig, partielle Dunkelbemalung; Petalen lang, haarförmig, herabhängend; Kern halbkugelförmig, dunkelblau.",
       "coloring": "Grün (Blätter), Blau (Blütenkern)."
     },
-    "layoutStructure": "7 Paragraphen (P.1–P.7) in zwei Textblöcken: oberer Block P.1–P.4 (~3,6 Zeilen, Kolophon P.4= chocthy=) und unterer Block P.5–P.7 (~2,5 Zeilen, Kolophon P.7= shody=). Kein {plant}-Marker in der Transkription. Layout Typ A (gesamter Text auf Apex-/Blüten-Höhe; FOLIA und RADIX stumm)."
+    "layoutStructure": "7 Paragraphen (P.1–P.7) in zwei Textblöcken: oberer Block P.1–P.4 (~3,6 Zeilen, Kolophon P.4= chocthy=) und unterer Block P.5–P.7 (~2,5 Zeilen, Kolophon P.7= shody=)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f005r_tr.txt",

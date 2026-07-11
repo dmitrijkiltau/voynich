@@ -25,7 +25,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": true,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "plantMorphology": {
       "radix": "Feinfaserig, hell-beige; mehrere strahlenförmige Wurzelstränge; keine Farbgebung in Braun- oder Terracotta-Tönen.",
       "caulis": "Schlanker, aufrechter Hauptstiel in hellem Beige-Weiß; leicht geschwungen; trägt die Blattrosette in der Seitenmitte.",
@@ -33,7 +33,7 @@
       "flosFructus": "Schlanke, konisch zulaufende Ähre an der Stängelspitze; in sattem Rotbraun mit angedeuteten dunkleren Punkten; entspricht einem reifen Samenstand.",
       "coloring": "Blätter in tiefem Grün mit Blaugrün-Schattierung; Ähre in Rotbraun; Stiel und Wurzel in hellem Beige."
     },
-    "layoutStructure": "Layout Typ C: geschlossener Textblock in den oberen zwei Neunteln der Seite (P.1–P.4); darunter {plant}-Marker-strukturierter Mittelbereich (P.5–P.8); abschließender Kolophon-Paragraph P.9 mit terminalem {plant}-Marker. Pflanzenillustration dominiert die untere Seitenhälfte vollständig."
+    "layoutStructure": "Geschlossener Textblock in den oberen zwei Neunteln der Seite (P.1–P.4); darunter {plant}-Marker-strukturierter Mittelbereich (P.5–P.8); abschließender Kolophon-Paragraph P.9 mit terminalem {plant}-Marker. Pflanzenillustration dominiert die untere Seitenhälfte vollständig."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f029r_tr.txt",

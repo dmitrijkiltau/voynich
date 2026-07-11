@@ -25,7 +25,7 @@
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
-    "layoutType": "C",
+    "layoutType": "vertical",
     "rules": {
       "R23": "T1.6 daiin·chkaiin= entspricht dem Kurztitel-Format (zwei Wörter + =-Marker, rechtsbündig zwischen Block P1 und Block P2); vierfacher Transkriptoren-Konsens H/C/F/U."
     },
@@ -36,7 +36,7 @@
       "flosFructus": "Keine deutlich ausgearbeitete Fruktifikationsstruktur sichtbar; obere Internodien zeigen lineale Blattansätze.",
       "coloring": "FOLIA dunkelgrün bis mittelgrün; CAULIS grün; RADIX beige-gelblich; linke Seitenpartie zeigt verblassten grünen Fleck (Gegendruckabdruck, strukturlos)."
     },
-    "layoutStructure": "Layout Typ C (vertikale Zonentrennung): obere Zone mit Block P1 (fünf Paragraphen ohne {plant}-Marker) und Kurztitel T1.6 über der Pflanzendarstellung; untere Zone mit Block P2 (drei Paragraphen mit {plant}-Markern) auf Höhe der Blatt- und Stängelregion. Der Kurztitel T1.6 ist rechtsbündig zwischen den beiden Textblöcken positioniert."
+    "layoutStructure": "Obere Zone mit Block P1 (fünf Paragraphen ohne {plant}-Marker) und Kurztitel T1.6 über der Pflanzendarstellung; untere Zone mit Block P2 (drei Paragraphen mit {plant}-Markern) auf Höhe der Blatt- und Stängelregion. Der Kurztitel T1.6 ist rechtsbündig zwischen den beiden Textblöcken positioniert."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f028v_tr.txt",
