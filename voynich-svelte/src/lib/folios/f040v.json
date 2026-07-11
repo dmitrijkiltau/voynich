@@ -1,5 +1,53 @@
 {
   "folio": "f40v",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Zwiebel, rot und weiß (vegetativ + blühend)",
+    "botanicalId": "Allium cepa",
+    "alternatives": [
+      {
+        "taxon": "Allium sp.",
+        "note": "allg. Lauch/Zwiebel; Dolde + rot/weiße Zwiebeln konvergent, Artabgrenzung offen — 3/4"
+      },
+      {
+        "taxon": "Cirsium tuberosum",
+        "note": "nur bei Kompositen-Lesart des Kopfes; Wurzel als Knolle statt Zwiebel, Kopf als Kapitulum statt Dolde — 2/4"
+      },
+      {
+        "taxon": "Helianthus tuberosus",
+        "note": "Petersen; Knollencluster + Kopf konvergent, jedoch neuweltlich/präkolumbianisch — anachron"
+      }
+    ],
+    "petersenRef": "Thistle, Jerusalem artichoke, Helianthus tuberosus",
+    "pharmacology": "diuretisch, antiseptisch, verdauungsfördernd, expektorierend (Zwiebel/Allium)",
+    "confidenceStars": 3
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "flos",
+      "radix"
+    ],
+    "layoutType": "horizontal-multi",
+    "illustrationType": "Eine ganzseitige Darstellung zweier Exemplare desselben Zwiebelgewächses in zwei Zuständen — links das kleinere, rein vegetative Exemplar (Zwiebeln + Blätter, ohne Blütenschaft), rechts das größere, blühende Exemplar (Zwiebeln + Blätter + Schaft + Dolde); ohne Hintergrundornamentik.",
+    "plantMorphology": {
+      "radix": "Zwei Büschel rundlicher, zwiebelförmiger Wurzelkörper, abwechselnd rotbraun und cremeweiß, an dünnen, radial vom Ansatz ausstrahlenden Stielen hängend; das linke Büschel kleiner (wenige Zwiebeln), das rechte größer (etwa sechs bis sieben Zwiebeln).",
+      "caulis": "Das rechte Exemplar mit einem grünen, kräftigen, weitgehend blattlosen Schaft, der vom Zwiebelansatz bis zur endständigen Dolde aufsteigt. Das linke Exemplar mit einem blasseren, dünneren, hell-weißlichen Stängel mit kahlen Seitenästen und schwachem grünem Streifen, ohne Blütenschaft.",
+      "folia": "Große, breite, einfache grüne Blätter mit grob gezähntem/gesägtem Rand, dessen Zähne einseitig geneigt sind; helle Mittelrippe mit gefiederter Sekundärnervatur. Rechtes Exemplar sechs Blätter (je drei links/rechts), linkes Exemplar drei Blätter desselben gezähnten Umrisses.",
+      "flosFructus": "Ein einzelner großer, endständiger, korb-/ovalförmiger Blütenstand: ein doppelter Ring ovaler \"Perlen\", abwechselnd blau und grün, die auf schlanken, nach außen gekräuselten Stielchen sitzen und radial abstrahlen, um eine blasse, fein punktierte Mitte mit einer kleinen zentralen Rosette; darunter ein rotbrauner, kegelförmiger, häutig wirkender Körper mit dachziegelig angeordneten weißen flammen-/zungenförmigen Streifen, am Ansatz von kleinen grünen Brakteen gesäumt.",
+      "coloring": "Doldenblüten blau und grün, Mitte hell; Spatha-Kegel rotbraun mit weißen Streifen; Blätter und rechter Schaft grün; linker Stängel hell/weißlich; Zwiebeln rotbraun und weiß.",
+      "reedsColors": [
+        "red",
+        "brown",
+        "green",
+        "blue"
+      ]
+    },
+    "layoutStructure": "Text überwiegend als linksseitige Kolumne, die von oben (Doldenhöhe) nach unten entlang der Pflanzen verläuft; P.1–P.11 schließen je mit einem terminalen {plant}-Marker am Pflanzenrand. Die unteren Paragraphen P.13–P.18 tragen je einen medialen {plant}-Marker, der die Zeile in ein linkes und ein rechtes Textsegment teilt; P.12 schließt paragraphenfinal (=). Eine zentrierte Titelzeile (T.19) steht am unteren Rand. Die Dolde oben und die Zwiebelbüschel unten sind textfrei."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f040v_tr.txt",
     "date": "1998-12-07",
