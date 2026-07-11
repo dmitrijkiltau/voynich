@@ -11,6 +11,14 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
   `folio_phrases(folio, …)` liefern Tokens pro Stolfi-Phrase samt Grenztyp
   (`-` = Phrasenende, `=` = Paragraphenende, `None` = kein Marker); die
   Tokenfolge bleibt identisch zu `tokenize()`.
+  Zusätzlich `paragraph_consensus(variants)` / `folio_locus_texts(folio)`:
+  echte Cross-Transkriptor-Mehrheitskonsolidierung (siehe `consensus.py
+  --merged`) — `!` (unsichere Glyphen-Verbindung) wird pro Wortgrenze per
+  Mehrheitsvotum zwischen Trennung (`.`) und Verschmelzung (`!`) entschieden,
+  statt einer einzelnen Transkription (i. d. R. H) zu folgen; Pendant zu
+  `deriveParagraphInfo()`/`parseEvaLineRuns()` in der Svelte-App
+  (`voynich-svelte/src/lib/eva-utils.js`) — beide Implementierungen müssen bei
+  Änderungen an der `!`-Mehrheitslogik synchron gehalten werden.
   Muss im selben Verzeichnis wie die Skripte liegen.
 - **extract_tokens.py** `<folio>` — Token eines Folios (H-Layer default).
   `--all-layers`, `--positions` (für R60-Positionsanalysen), `--unit phrase`
@@ -19,7 +27,9 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
   inkl. Erstbeleg. `--summary` (Zählung pro Folio), `--transcriptor H`.
 - **consensus.py** `<folio> <token...>` — Transkriptor-Konsensmatrix.
   Zwei Metriken: positionsbasiert (streng) und **präsenzbasiert = R43-Score**.
-  `--folio-report` für alle H-Token des Folios.
+  `--folio-report` für alle H-Token des Folios. `--merged` gibt stattdessen
+  die Mehrheitskonsens-Tokenfolge pro Locus aus (`stolfi.paragraph_consensus()`),
+  inkl. `!`-Mehrheitsentscheidung für Trennung vs. Verschmelzung.
 - **lexicon_audit.py** — parst alle `eva`-Felder aus `lexicon.data.js` und
   verifiziert sie gegen den Korpus: Vorkommen, H-Layer-Zahl, Erstbeleg,
   PHANTOM-Flag. `--only-phantoms`, `--min-stars 4`, `--tsv`. `--lexicon PATH` /

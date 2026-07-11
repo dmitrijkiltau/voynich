@@ -10,6 +10,7 @@ Usage:
   python3 consensus.py f4v okeol
   python3 consensus.py f4v okeol qotchoiin sheo
   python3 consensus.py f4v --folio-report      # consensus for ALL H-tokens of the folio
+  python3 consensus.py f4v --merged            # majority-consensus text per locus (incl. '!' merge votes)
 """
 import argparse
 from collections import defaultdict
@@ -73,12 +74,24 @@ def main():
     ap.add_argument("tokens", nargs="*", help="tokens to check (omit when using --folio-report)")
     ap.add_argument("--folio-report", action="store_true",
                      help="run consensus for every certain H-layer token on the folio")
+    ap.add_argument("--merged", action="store_true",
+                     help="print the majority-consensus token sequence per locus "
+                          "(stolfi.paragraph_consensus() — resolves '!' merge-vs-split by "
+                          "per-boundary majority vote instead of a single transcriptor's reading)")
     a = ap.parse_args()
 
-    lmap = locus_token_map(a.folio)
     trs = stolfi.available_transcriptors(a.folio)
     print(f"# {a.folio} — verfügbare Transkriptoren: {', '.join(trs)}")
 
+    if a.merged:
+        texts = stolfi.folio_locus_texts(a.folio)
+        for locus, variants in texts.items():
+            tokens = stolfi.paragraph_consensus(variants)
+            rendered = " ".join(f"{t}!" if u else t for t, u in tokens)
+            print(f"<{locus}> {rendered}")
+        return
+
+    lmap = locus_token_map(a.folio)
     tokens = a.tokens
     if a.folio_report:
         tokens = sorted({t for layers in lmap.values()

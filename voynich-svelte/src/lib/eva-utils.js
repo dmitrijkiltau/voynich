@@ -147,17 +147,141 @@ export function parseEvaLineTokensRetry(line, targetCount) {
  */
 const SIGLEN_PREFERRED = ['H', 'F', 'N', 'C', 'D', 'U', 'X'];
 
+// ── Atomic-run parser (boundary-aware) ─────────────────────────────────────
+// '!' marks an uncertain glyph-join in the source (voynich.nu convention) —
+// it never splits a word on its own, but two siglen may disagree on whether a
+// given join is certain ('.', a real word break) or uncertain ('!', a
+// candidate merge). deriveParagraphInfo() resolves that per-boundary by
+// majority vote instead of assuming either reading is authoritative.
+
+/**
+ * @typedef {{ text: string, uncertain: boolean, postMarkers: EvaMarker[] }} EvaRun
+ */
+
+/**
+ * Parse a raw EVA line into atomic letter-runs, split on every separator
+ * ('.', ',', '!' and hard annotations alike — never merged into `buf`), plus
+ * the boundary type between each consecutive pair of runs: 'hard' for '.'/','
+ * /annotations (a certain word break) or 'soft' for '!' (an uncertain
+ * glyph-join — a merge candidate under majority voting).
+ * @param {string} line
+ * @returns {{ runs: EvaRun[], boundaries: ('hard'|'soft')[] }}
+ */
+function parseEvaLineRuns(line) {
+	/** @type {EvaRun[]} */
+	const runs = [];
+	/** @type {('hard'|'soft')[]} */
+	const boundaries = [];
+	let buf = '';
+	/** @type {EvaMarker[]} */
+	let post = [];
+	/** @type {'hard'|'soft'|null} */
+	let pendingBoundary = null;
+	// Set when '!' appears with no preceding letters in this segment (e.g. ".!olaiin" or
+	// line-initial "!word") — a standalone "this word's reading is uncertain" prefix, not a
+	// merge-candidate boundary. Marks the next run uncertain without touching pendingBoundary.
+	let pendingRunUncertain = false;
+
+	/** @param {EvaMarker[]} finalPost @param {boolean} [forceUncertain] */
+	function flush(finalPost, forceUncertain = false) {
+		const uncertain = forceUncertain || pendingRunUncertain || /[@*]/.test(buf);
+		const text = buf.replace(/[@*]/g, '').toLowerCase();
+		if (/^[a-z]+$/.test(text)) {
+			if (runs.length > 0) boundaries.push(pendingBoundary ?? 'hard');
+			runs.push({ text, uncertain, postMarkers: finalPost });
+			pendingBoundary = null;
+		}
+		buf = '';
+		post = [];
+		pendingRunUncertain = false;
+	}
+
+	let i = 0;
+	while (i < line.length) {
+		const ch = line[i];
+
+		if (ch === '{') {
+			const end = line.indexOf('}', i);
+			const ann = end < 0 ? line.slice(i) : line.slice(i, end + 1);
+			i = end < 0 ? line.length : end + 1;
+
+			if (/plant/i.test(ann)) {
+				if (buf) {
+					flush([...post, 'plant']);
+				} else if (runs.length) {
+					runs[runs.length - 1].postMarkers.push('plant');
+				}
+				pendingBoundary = 'hard';
+			} else if (/^\{(?:\.|&[A-Za-z][A-Za-z']*)\}$/.test(ann)) {
+				continue;
+			} else {
+				if (buf) flush([...post]);
+				pendingBoundary = 'hard';
+			}
+
+		} else if (ch === '.' || ch === ',') {
+			if (buf) flush([...post]);
+			pendingBoundary = 'hard';
+			i++;
+
+		} else if (ch === '!') {
+			if (buf) {
+				// Genuine glyph-join ambiguity between two runs — a merge candidate.
+				flush([...post], true);
+				pendingBoundary = 'soft';
+			} else {
+				// Standalone prefix marker — flags the upcoming run, not this boundary.
+				pendingRunUncertain = true;
+			}
+			i++;
+
+		} else if (ch === '-') {
+			post.push('lineEnd');
+			i++;
+
+		} else if (ch === '=') {
+			post.push('colophon');
+			i++;
+
+		} else {
+			buf += ch;
+			i++;
+		}
+	}
+
+	if (buf) flush([...post]);
+
+	return { runs, boundaries };
+}
+
 // ── Paragraph-level majority derivation ───────────────────────────────────
+
+// A lone siglen's unshared extra split (e.g. one siglen alone reads "qoka!m"
+// where every other siglen reads plain "qokaim", with no '.'/'!' from anyone
+// else at that spot at all) must not be allowed to desync run-position
+// alignment for the *rest* of the paragraph. ROUND_LOOKAHEAD bounds how many
+// consecutive runs a siglen may locally absorb to reconstruc a neighbor's
+// run text before alignment gives up and treats it as a real mismatch.
+const ROUND_LOOKAHEAD = 4;
 
 /**
  * Derive majority-consensus paragraph info from raw siglen variants.
  *
- * Uses `parseEvaLineTokens` to preserve structural markers (lineEnd, colophon,
- * plant) and token-level uncertainty in the output.
- *
- * Eligible set for positional voting is restricted to siglen whose token count
- * equals the maximum — preventing a lone `*` token (orphaned after annotation
- * removal in one siglen) from inflating that siglen's count and excluding others.
+ * Parses each siglen with `parseEvaLineRuns` (atomic letter-runs, never
+ * pre-merged words) and walks all siglen in lockstep, one output "round" per
+ * step. Each round's text is the plurality vote among siglen's *current* run;
+ * a siglen whose current run doesn't match that text gets a bounded lookahead
+ * (`ROUND_LOOKAHEAD`) to see if concatenating its next few runs reconstructs
+ * it — absorbing a lone unshared extra split without needing every siglen's
+ * *total* run count to match. Only siglen that matched a round with exactly
+ * one run ("direct" matches) vote on the boundary type to the next round
+ * ('hard' word-break vs 'soft' uncertain glyph-join, majority wins); rounds
+ * joined by a winning 'soft' boundary merge into one output token, marked
+ * uncertain — regardless of which siglen used '.' at that spot, so e.g.
+ * H:"s.air" / C:"s!air" / F:"s!air!ain" (2 of 3 directly read a soft join
+ * between s/air) consensus to a single uncertain "sair" token, not H's
+ * "s"+"air" — while an unrelated lone extra split later in the same line
+ * (absorbed via lookahead, never "direct") can't suppress that vote.
  *
  * @param {string} id  paragraph identifier, e.g. 'P.6'
  * @param {Record<string, string>} variants  siglen -> raw EVA line
@@ -173,62 +297,156 @@ export function deriveParagraphInfo(id, variants) {
 		...entries.map(([s]) => s).filter(s => !PREF.includes(s)),
 	];
 
-	const parsed = ordered.map(s => ({ s, tokens: parseEvaLineTokens(variants[s]) }));
+	const parsed = ordered.map(s => ({ s, ...parseEvaLineRuns(variants[s]) }));
 
 	if (!parsed.length) {
 		return { id, tokens: [], majoritySigners: [], agreedCount: 0, totalCount,
 			isLineEnd: false, isColophon: false, hasPlant: false };
 	}
 
-	const maxLen = Math.max(...parsed.map(p => p.tokens.length));
+	/** @param {string} s @returns {number} */
+	function priority(s) { const idx = PREF.indexOf(s); return idx < 0 ? 99 : idx; }
 
-	// Retry transcribers whose token count is below max — they may be using
-	// ! as word separator (F/U convention) instead of .
-	const retried = parsed.map(p => {
-		if (p.tokens.length >= maxLen) return p;
-		const alt = parseEvaLineTokensRetry(variants[p.s], maxLen);
-		if (alt !== p.tokens) return { ...p, tokens: alt };
-		return p;
-	});
+	/** @type {Record<string, number>} */
+	const ptr = Object.fromEntries(parsed.map(p => [p.s, 0]));
+	/** @type {Record<string, { s: string, runs: EvaRun[], boundaries: ('hard'|'soft')[] }>} */
+	const bySiglen = Object.fromEntries(parsed.map(p => [p.s, p]));
 
-	const eligible = retried.filter(p => p.tokens.length === maxLen);
+	/**
+	 * How many runs starting at ptr[s] does siglen `s` need to reconstruct `text`? 0 if it can't within ROUND_LOOKAHEAD.
+	 * @param {string} s
+	 * @param {string | any[]} text
+	 */
+	function tryAbsorb(s, text) {
+		const { runs } = bySiglen[s];
+		let acc = '';
+		for (let n = 1; n <= ROUND_LOOKAHEAD && ptr[s] + n - 1 < runs.length; n++) {
+			acc += runs[ptr[s] + n - 1].text;
+			if (acc === text) return n;
+			if (acc.length >= text.length) break;
+		}
+		return 0;
+	}
 
+	/** @type {{ text: string, uncertain: boolean, winners: Set<string>, localIdx: Map<string, number>, endIdx: Map<string, number> }[]} */
+	const rounds = [];
+
+	while (parsed.some(p => ptr[p.s] < p.runs.length)) {
+		/** @type {Record<string, string[]>} */
+		const votes = {};
+		for (const { s, runs } of parsed) {
+			if (ptr[s] < runs.length) (votes[runs[ptr[s]].text] ??= []).push(s);
+		}
+		const sorted = Object.entries(votes).sort((a, b) => {
+			const diff = b[1].length - a[1].length;
+			if (diff !== 0) return diff;
+			return Math.min(...a[1].map(priority)) - Math.min(...b[1].map(priority));
+		});
+		const [text] = sorted[0];
+
+		// winners: siglen whose (possibly absorbed) content agrees with `text` — used for
+		// majoritySigners/postMarkers. localIdx: siglen that consumed exactly ONE run this
+		// round, content match or not — a content mismatch (e.g. "sal" vs "ar") still has a
+		// well-defined boundary opinion and must still count towards boundaryVotes below;
+		// only a multi-run *absorption* has no such single boundary to offer.
+		/** @type {Set<string>} */
+		const winners = new Set();
+		/** @type {Map<string, number>} */
+		const localIdx = new Map();
+		/** @type {Map<string, number>} */
+		const endIdx = new Map(); // last run index consumed this round, per winner (direct or absorbed)
+		let uncertain = false;
+		let contentUncertainVotes = 0, contentVoterCount = 0;
+		for (const { s, runs } of parsed) {
+			if (ptr[s] >= runs.length) continue;
+			if (runs[ptr[s]].text === text) {
+				localIdx.set(s, ptr[s]);
+				winners.add(s);
+				endIdx.set(s, ptr[s]);
+				contentVoterCount++;
+				if (runs[ptr[s]].uncertain) contentUncertainVotes++;
+				ptr[s] += 1;
+			} else {
+				const n = tryAbsorb(s, text);
+				if (n > 0) {
+					winners.add(s);
+					endIdx.set(s, ptr[s] + n - 1);
+					for (let k = 0; k < n; k++) if (runs[ptr[s] + k].uncertain) uncertain = true;
+					ptr[s] += n;
+				} else {
+					localIdx.set(s, ptr[s]); // content mismatch — outvoted on content, still votes on boundary
+					ptr[s] += 1;
+				}
+			}
+		}
+		if (contentVoterCount > 0 && contentUncertainVotes > contentVoterCount / 2) uncertain = true;
+
+		rounds.push({ text, uncertain, winners, localIdx, endIdx });
+	}
+
+	// Drop a *single* trailing round solely "won" by one siglen that was NOT a winner of the
+	// round right before it — i.e. debris from a siglen's rejected alternate reading (e.g. C's
+	// "qoka!m" for H/F's "qokaim": once outvoted, C's lone leftover "m" run has nobody left to
+	// vote against and would otherwise trivially "win" its own bogus final token). Deliberately
+	// narrow (exactly one round, not an open-ended run): a siglen that simply diverges from the
+	// others for a longer stretch (real, if uncorroborated, content) must stay — dropping it
+	// would silently discard genuine transcription instead of one orphaned split fragment.
+	if (rounds.length > 1) {
+		const last = rounds[rounds.length - 1];
+		const prev = rounds[rounds.length - 2];
+		if (last.winners.size === 1) {
+			const [soleSiglen] = last.winners;
+			if (!prev.winners.has(soleSiglen)) rounds.pop();
+		}
+	}
+
+	// Vote on each boundary's type using only siglen that actually WON round i's content
+	// (agreed with the consensus text there, directly or via absorption) and then have a
+	// plain single-run continuation right after it in their own reading. A siglen whose
+	// content was outvoted at round i (e.g. read a different word entirely) has no bearing
+	// on what follows the *consensus* word there — its own leftover runs mustn't be able to
+	// out-vote an already-decided round via a boundary nobody else is even still present for.
+	/** @type {('hard'|'soft')[]} */
+	const boundaryVotes = [];
+	for (let i = 0; i < rounds.length - 1; i++) {
+		let soft = 0, hard = 0;
+		for (const s of rounds[i].winners) {
+			const idx = rounds[i].endIdx.get(s);
+			if (idx == null || rounds[i + 1].localIdx.get(s) !== idx + 1) continue;
+			const b = bySiglen[s].boundaries[idx];
+			if (b === 'soft') soft++;
+			else if (b === 'hard') hard++;
+		}
+		boundaryVotes.push(soft > hard ? 'soft' : 'hard');
+	}
+
+	// Assemble output tokens, merging rounds across winning 'soft' boundaries.
 	/** @type {EvaToken[]} */
 	const tokens = [];
 	/** @type {Record<string, number>} */
 	const siglenWins = {};
-
-	for (let i = 0; i < maxLen; i++) {
-		/** @type {Record<string, string[]>} */
-		const votes = {};
-		for (const { s, tokens: toks } of eligible) {
-			const w = toks[i]?.word;
-			if (w) (votes[w] ??= []).push(s);
+	let i = 0;
+	while (i < rounds.length) {
+		let text = rounds[i].text;
+		let uncertain = rounds[i].uncertain;
+		let winners = new Set(rounds[i].winners);
+		let j = i;
+		while (j < rounds.length - 1 && boundaryVotes[j] === 'soft') {
+			j++;
+			text += rounds[j].text;
+			uncertain = true;
+			winners = new Set([...winners].filter(s => rounds[j].winners.has(s)));
 		}
 
-		const sorted = Object.entries(votes).sort((a, b) => {
-			const diff = b[1].length - a[1].length;
-			if (diff !== 0) return diff;
-			// Tiebreak: group containing the highest-priority siglen wins
-			const pa = Math.min(...a[1].map(s => { const idx = PREF.indexOf(s); return idx < 0 ? 99 : idx; }));
-			const pb = Math.min(...b[1].map(s => { const idx = PREF.indexOf(s); return idx < 0 ? 99 : idx; }));
-			return pa - pb;
-		});
-		if (!sorted.length) continue;
+		// Post-markers come from the highest-priority winner's run (structural, not voted)
+		const refSiglen = PREF.find(s => winners.has(s)) ?? [...winners][0];
+		const refIdx = refSiglen != null ? rounds[j].endIdx.get(refSiglen) : undefined;
+		const postMarkers = /** @type {EvaMarker[]} */
+			(refSiglen != null && refIdx != null ? (bySiglen[refSiglen].runs[refIdx]?.postMarkers ?? []) : []);
 
-		const [word, winners] = sorted[0];
-
-		// Post-markers come from the highest-priority winner's token (structural, not voted)
-		const refSiglen = PREF.find(s => winners.includes(s)) ?? winners[0];
-		const refTok = eligible.find(e => e.s === refSiglen)?.tokens[i];
-		const postMarkers = /** @type {EvaMarker[]} */ (refTok?.postMarkers ?? []);
-
-		// Uncertainty: majority of eligible siglen marked this position as uncertain
-		const uncertainCount = eligible.filter(e => e.tokens[i]?.uncertain).length;
-		const uncertain = uncertainCount > eligible.length / 2;
-
-		tokens.push({ word, uncertain, postMarkers });
+		tokens.push({ word: text, uncertain, postMarkers });
 		for (const s of winners) siglenWins[s] = (siglenWins[s] ?? 0) + 1;
+		i = j + 1;
 	}
 
 	const maxWins = Math.max(0, ...Object.values(siglenWins));
