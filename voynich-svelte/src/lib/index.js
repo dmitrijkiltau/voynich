@@ -13,6 +13,7 @@ import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
 import { computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
+import { compareRuleIds } from './eva-utils.js';
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
@@ -54,15 +55,15 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 // Merge folio-derived metadata into each lexicon entry.
 // Manual values in components/sections/lexicon/lexicon.data.js act as fallbacks/overrides:
 // - isAnchor        → always from Typ-I backtest
-// - r43             → always computed (≥2 folio JSONs contain the token)
 // - anchorFolio     → always computed first-occurrence
 // - evidence        → always computed string
 // - confidenceStars → max(manual, confFloor) — computed can only raise, never lower
-// - candidate       → always computed, based on r43 status (candidate = !r43)
+// - candidate       → always computed, based on R43 membership in rulesApplied (candidate = !R43)
 // - rulesApplied    → auto-appended (never removed): R2 when eva contains 'o', R19 when consecutive
 //                   in corpus, R41 when morph contains a prefix morpheme (/\b[a-z]+-\s*\+/),
-//                   R43 when r43 is met; sorted numerically; manual rules preserved
-const _ruleNum = (/** @type {string} */ r) => parseInt(r.slice(1));
+//                   R43 when ≥2 folio JSONs contain the token (meta.r43); sorted numerically,
+//                   manual rules preserved. R43 status is exposed exclusively via this compiled
+//                   list — no separate `r43` field.
 export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 	const hasR40 = (entry.rulesApplied ?? []).includes('R40');
 	const hasR41 = !!(entry.morph && /\b[a-z]+-\s*\+/.test(entry.morph));
@@ -75,15 +76,14 @@ export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 	return {
 		...entry,
 		isAnchor: meta.isAnchor,
-		r43: meta.r43,
 		anchorFolio: meta.computedAnchorFolio,
 		folioCount: meta.folioCount,
 		evidence: meta.computedEvidence,
 		confidenceStars: Math.max(entry.confidenceStars ?? 0, meta.confFloor),
-		candidate: !meta.r43,
+		candidate: !rules.has('R43'),
 		corpusType: meta.corpusType,
 		corpusNote: Math.max(entry.confidenceStars ?? 0, meta.confFloor) >= 3 ? meta.corpusNote : null,
-		rulesApplied: [...rules].sort((a, b) => _ruleNum(a) - _ruleNum(b)),
+		rulesApplied: [...rules].sort(compareRuleIds),
 	};
 });
 

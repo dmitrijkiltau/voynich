@@ -1,44 +1,13 @@
 import { json } from '@sveltejs/kit';
-import { TOKEN_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import {
-	wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
-	salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
-	dominantBoundaryTags,
+	compareToGrammar, salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 } from '$lib/components/sections/validierung/segmentation.utils.js';
+import { wordCounts, boundaryTags, getSegmentationCandidates } from '$lib/components/sections/validierung/segmentation.cache.js';
 import { version } from '../../../../package.json';
 
 const MIN_MERGES = 10;
 const MAX_MERGES = 2000;
 const DEFAULT_MERGES = 250;
-const CACHE_MAX = 50;
-
-const wordCounts = wordCountsFromTokenIndex(TOKEN_INDEX);
-// Per-word "positional role" tags (phrase/paragraph end, adjacency to a {plant}
-// marker) — same TOKEN_INDEX occurrence flags the frequencies API surfaces as
-// phraseEnd/paragraphEnd/*Plant — folded into stem context alongside prefix/suffix.
-const boundaryTags = dominantBoundaryTags(TOKEN_INDEX);
-
-// Only the BPE-training step (the expensive part) is cached, keyed by numMerges —
-// the grammar comparison and stem clustering are cheap re-derivations from the
-// cached candidates, mirroring the client-side split in SegmentationSection.svelte
-// (sessionStorage caches the trained result, thresholds re-derive reactively).
-/** @type {Map<number, ReturnType<typeof buildAffixCandidates>>} */
-const trainingCache = new Map();
-
-/** @param {number} numMerges */
-function getCandidates(numMerges) {
-	let candidates = trainingCache.get(numMerges);
-	if (!candidates) {
-		const { segmented } = trainBPE(wordCounts, numMerges);
-		candidates = buildAffixCandidates(segmented, wordCounts);
-		trainingCache.set(numMerges, candidates);
-		if (trainingCache.size > CACHE_MAX) {
-			const first = /** @type {number} */ (trainingCache.keys().next().value);
-			trainingCache.delete(first);
-		}
-	}
-	return candidates;
-}
 
 /** @param {import('$lib/components/sections/validierung/segmentation.utils.js').AffixCandidate} a
  *  @param {import('$lib/components/sections/validierung/segmentation.utils.js').AffixCandidate} b */
@@ -84,7 +53,7 @@ export function GET({ url }) {
 		excludeSuffixDominant, suffixDominance, detail,
 	} = parsed;
 
-	const candidates = getCandidates(numMerges);
+	const candidates = getSegmentationCandidates(numMerges);
 	const cmp = compareToGrammar(candidates, { minBranchingFactor, minSupport });
 	const forms = salientForms(candidates, { minBranchingFactor, minSupport });
 	const rawProfiles = buildStemProfiles(wordCounts, forms.prefixForms, forms.suffixForms, 2, boundaryTags);

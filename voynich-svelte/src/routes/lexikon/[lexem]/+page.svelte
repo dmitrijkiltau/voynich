@@ -117,8 +117,8 @@
 					</dd>
 
 					<dt>R43</dt>
-					<dd class={entry().r43 ? 'val-ok' : 'val-no'}>
-						{entry().r43 ? '✓ erfüllt' : '✗ nicht erfüllt'}
+					<dd class={entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no'}>
+						{entry().rulesApplied.includes('R43') ? '✓ erfüllt' : '✗ nicht erfüllt'}
 					</dd>
 
 					<dt>Anker-Folio</dt>

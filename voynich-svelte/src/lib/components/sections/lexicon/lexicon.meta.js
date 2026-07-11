@@ -290,6 +290,29 @@ export const TOTAL_A = _totalA;
 /** Total number of Currier-B folio files loaded. */
 export const TOTAL_B = _totalB;
 
+// ── Word frequency index ──────────────────────────────────────────────────────
+// Derived from TOKEN_INDEX rather than a separate folio scan — TOKEN_INDEX already
+// carries the per-occurrence boundary flags (lineStart/lineEnd, phraseStart/phraseEnd,
+// paragraphEnd and their *Plant variants; see eva-utils.js's boundaryFlags()) computed
+// once at module load. Shared by /api/lexicon/frequencies and the per-entry lexicon API.
+
+const BOUNDARY_FIELDS = /** @type {const} */ ([
+	'lineStart', 'lineEnd', 'lineEndPlant',
+	'phraseStart', 'phraseEnd', 'phraseEndPlant',
+	'paragraphEnd', 'paragraphEndPlant',
+]);
+
+/** @type {Record<string, { count: number, folioCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number }>} */
+export const WORD_INDEX = {};
+
+for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
+	const entry = /** @type {any} */ ({ count: occurrences.length, folioCount: new Set(occurrences.map(o => o.folio)).size });
+	for (const field of BOUNDARY_FIELDS) {
+		entry[field] = occurrences.reduce((n, o) => n + (/** @type {any} */ (o)[field] ? 1 : 0), 0);
+	}
+	WORD_INDEX[word] = entry;
+}
+
 // ── Folio ID list and range formatting ───────────────────────────────────────
 
 /** Extended sort key: handles multi-page suffixes (f67r1, f67r2 …) and places non-numeric IDs last. */

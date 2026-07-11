@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { TOKEN_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { TOKEN_INDEX, WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
 import { version } from '../../../../../package.json';
 
@@ -35,29 +35,8 @@ function sortEntries(entries, sort, order) {
 	});
 }
 
-// ── Word frequency index ──────────────────────────────────────────────────────
-// Derived from TOKEN_INDEX (lexicon.meta.js) rather than its own folio scan —
-// TOKEN_INDEX already carries the per-occurrence boundary flags (lineStart/lineEnd,
-// phraseStart/phraseEnd, paragraphEnd and their *Plant variants; see eva-utils.js's
-// boundaryFlags()) computed once at module load, so a second parse pass would be
-// pure duplication.
-
-const BOUNDARY_FIELDS = /** @type {const} */ ([
-	'lineStart', 'lineEnd', 'lineEndPlant',
-	'phraseStart', 'phraseEnd', 'phraseEndPlant',
-	'paragraphEnd', 'paragraphEndPlant',
-]);
-
-/** @type {Record<string, { count: number, folioCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number }>} */
-const WORD_INDEX = {};
-
-for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
-	const entry = /** @type {any} */ ({ count: occurrences.length, folioCount: new Set(occurrences.map(o => o.folio)).size });
-	for (const field of BOUNDARY_FIELDS) {
-		entry[field] = occurrences.reduce((n, o) => n + (/** @type {any} */ (o)[field] ? 1 : 0), 0);
-	}
-	WORD_INDEX[word] = entry;
-}
+// Word frequency index (WORD_INDEX) lives in lexicon.meta.js — shared with the
+// per-entry lexicon API so both surface the same counts.
 
 // Corpus-wide base rates (v9.7.9 audit, Abschnitt B) — let enrichment factors like
 // R66's be computed directly from this API without an external corpus scan.
