@@ -14,7 +14,7 @@ Drei Quellen, drei klar getrennte Zuständigkeiten. Die Grenze ist verbindlich:
 | **JSON-API** (`https://voynich.kiltau.com/api/…`) | Prüfung gegen den kompilierten Bestandsstand: existiert ein Lexikon-Kandidat schon, welche Regel/Mapping ist definiert, aktuelle Backtest-/OP-Kennzahlen | **Autoritativ für den kompilierten Stand** (versioniert) |
 | **Transkriptionen** (`fXXX[r|v].txt` im Projekt) | Wortlaut/Token-Basis für die Skripte und für Section F (Transkription) | **Autoritativ für den Wortlaut** |
 
-**Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Entzifferungssystem-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Die von `/api/folio/:slug` mitgelieferten `paragraphs` (Majority-Vote-Konsens, Quelle voynich.nu) werden **nicht** für Korpus-Aussagen genutzt — dafür gelten ausschließlich die lokalen TXT.
+**Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Entzifferungssystem-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Das gilt auch für den `frequency`-Block in `GET /api/lexicon/:eva` und für `/api/lexicon/frequencies`: Beide dürfen zur Orientierung gelesen werden (z. B. Plausibilisierung vor einem Skriptlauf), sind aber niemals zitierfähig für Attestierung, Erstbeleg, Häufigkeit oder Position in Audit-Dokumenten. Jede in Section B/C/E/F dokumentierte Korpuszahl stammt aus `corpus_grep.py` / `consensus.py` / `extract_tokens.py` / `lexicon_edge_check.py`. `GET /api/folio/:slug` liefert neben den Metadaten zwei Textrepräsentationen: `paragraphs` (abgeleiteter Majority-Vote-Konsens mit Agreement-Scores) und `transcription` (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…). Beide dienen ausschließlich der Sichtprüfung/Bestandskontrolle. Autoritativ für alle Korpus-Aussagen bleiben die lokalen `fXXX[r|v].txt` plus Skripte (vollständiger Korpus, Positionseinheiten-Konventionen, versionsunabhängig reproduzierbar).
 
 **Positionseinheit:** Positionsangaben (R60 u. ä.) nennen explizit die Einheit: **Locus-Zeile** oder **Stolfi-Phrase** (`-` = Phrasenende, `=` = Paragraphenende; `extract_tokens.py --positions [--unit phrase]`, `lexicon_edge_check.py --unit phrase`). „Phrasenfinal" heißt: letztes Token vor `-` oder `=`; paragraphenfinale Belege (`=`) werden als solche gekennzeichnet. Die Tokensegmentierung selbst ist von der Einheit unabhängig (`-`/`=` wirken immer als Worttrenner).
 
@@ -34,8 +34,8 @@ Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld
 
 | Endpunkt | Zweck im Audit | Section |
 |---|---|---|
-| `GET /api/folio/:slug` | Bestandsstand eines Folios prüfen (ersetzt den früheren `/folio/fXXX.md`-Abruf; strukturiert, inkl. gespeicherter Metadaten). Bei fehlendem JSON im Chat die Ausgangsbasis. | B |
-| `GET /api/lexicon/:eva` | „Ist dieser Kandidat schon im Lexikon, und wie ist er attestiert?" — Einzel-Lookup vor jedem neuen Section-C-Eintrag. | C |
+| `GET /api/folio/:slug` | Bestandsstand eines Folios prüfen (ersetzt den früheren `/folio/fXXX.md`-Abruf; strukturiert, inkl. gespeicherter Metadaten). Antwort enthält `paragraphs` (Konsens) und `transcription` (Roh-Interlinear) — beide nur zur Sichtprüfung, siehe Hilfsmittel-Abschnitt. Bei fehlendem JSON im Chat die Ausgangsbasis. | B |
+| `GET /api/lexicon/:eva` | Einzel-Lookup vor jedem neuen Section-C-Eintrag. Angereicherte Antwort: `data` (Bestandsprüfung), `segmentation` (ersetzt für Einzeleinträge den separaten `/api/segmentation`-Abruf beim Ableitungs-Test), `citingRules` und `alias` (Kollisions-/`relatedTo`-Vorprüfung, ergänzend zu `search`), `backtest` (Section E: Live-Status einer bestehenden Vorhersage, ersetzt `/api/backtest?perEntry=true` für Einzelchecks). Der `frequency`-Block ist rein orientierend — siehe verbindliche Regel oben. | C, D2, E |
 | `GET /api/lexicon/search?q=…` | Substring-Suche nach verwandten/kollidierenden Formen (`relatedTo`, `≠`-Disambiguierung). | C |
 | `GET /api/rules` · `GET /api/rules/:id` | Existenz und Definition einer Grammatikregel prüfen, bevor sie in `iconographic.rules` oder Section D referenziert/angelegt wird. | B, D |
 | `GET /api/mapping` | EVA→Hebräisch inkl. Niqqud-Gruppen als Referenz. | allgemein |
@@ -44,7 +44,7 @@ Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld
 | `GET /api/gibberish/stats` · `GET /api/gibberish/protocol` | Korpus-Entropie / Multi-Run-Protokoll als OP3-Benchmark. | F |
 | `GET /api/segmentation` | Unabhängige korpusstatistische Gegenprobe für Affix-Kandidaten (Verzweigungsgrad, Support, matchRate gegen die Grammatiktabelle) vor jedem neuen `GRAMMAR_PREFIX`-/`GRAMMAR_SUFFIX`-Eintrag und als Plausibilitätscheck beim Ableitungs-Test. `clusters[].sharedBoundaryTags` ist ein Aggregat-Positionssignal (dominante Phrasen-/Paragraphenende-Rolle je Stamm, ggf. vor `{plant}`) und unterliegt derselben Positionseinheit-Konvention wie oben — kein Ersatz für eine skriptbasierte Positionsprüfung. Aggregatebene generell — ersetzt **keine** skriptbasierte Token-Level-Prüfung. | C, D2 |
 
-**Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), `/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`, `/api/lexicon/frequencies`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere ersetzen sie **keine** Skript-basierte Korpusprüfung. `frequencies` liefert Korpus-Zählungen über die API und kollidiert damit mit der verbindlichen Regel, Token-Level-Aussagen ausschließlich über die Skripte zu treffen; `analyze` ist redundant zu `translate`/Skripten.
+**Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), `/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`, `/api/lexicon/frequencies`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere ersetzen sie **keine** Skript-basierte Korpusprüfung. `frequencies` liefert Korpus-Zählungen über die API und kollidiert damit mit der verbindlichen Regel, Token-Level-Aussagen ausschließlich über die Skripte zu treffen; dieselben Zahlen sind als `frequency`-Block in `/api/lexicon/:eva` eingebettet und unterliegen derselben Einschränkung. `analyze` ist redundant zu `translate`/Skripten.
 
 ---
 
@@ -119,6 +119,11 @@ ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
   | `horizontal-bilateral` | Zweiseitige Anordnung auf Blütenhöhe (links/rechts) |
   | `horizontal-multi` | Mehrere Textzeilen, jede neben einem anderen Pflanzenteil (verschachtelt) |
   | `irregular` | Text als zusammenhängender Block ohne erkennbare Zonentrennung |
+
+- `ICONOGRAPHIC_LAYOUT_STRUCTURE` bleibt manuell gepflegt, wird aber beim Build um einen
+  automatischen TOTUS-Hinweis ergänzt, wenn alle vier Pflanzenzonen textfrei sind. Der
+  TOTUS-Hinweis wird daher niemals manuell in das Feld geschrieben (Doppelpflege-/
+  Divergenzgefahr) — analog zu den automatisch abgeleiteten Regeln in `ICONOGRAPHIC_RULES`.
 
 **Zulässig:** botanisch-morphologische Beschreibung in sachlichem Dokumentationsstil
 (Farbe, Form, Anordnung, Oberfläche, Größe).
