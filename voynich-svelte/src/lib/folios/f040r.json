@@ -1,5 +1,49 @@
 {
   "folio": "f40r",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Jungfer im Grünen / Schwarzkümmel (Verdauung, Menstruation)",
+    "botanicalId": "Nigella damascena",
+    "alternatives": [
+      {
+        "taxon": "Centaurea cyanus",
+        "note": "Blüte konvergent, Folia/Fructus abweichend — 2/4"
+      },
+      {
+        "taxon": "Primula",
+        "note": "Petersen — 1/4, Folia/Flos/Fructus abweichend"
+      }
+    ],
+    "petersenRef": "Primula?",
+    "pharmacology": "karminativ, verdauungsfördernd, emmenagog, anthelmintisch (Nigella-Samen / \"gith\")",
+    "confidenceStars": 3
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "flos",
+      "folia",
+      "radix"
+    ],
+    "layoutType": "horizontal-bilateral",
+    "illustrationType": "Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik.",
+    "plantMorphology": {
+      "radix": "Rötlich-braune, breit und flach ausgebreitete Wurzel; zahlreiche dünne, leicht wellige, parallel gebündelte Wurzelstränge strahlen beidseitig annähernd horizontal vom Stängelansatz aus.",
+      "caulis": "Grüner, gegabelter Stängel; die beiden Gabeläste laufen mittig in einer bogenförmigen Schleife zusammen; schlanke, hellgrün bis gelbgrün lavierte Achse mit feiner Sekundärkontur.",
+      "folia": "Grüne, tief fingerförmig zerteilte Blätter; jedes Blatt fächert in etwa sieben schmale, spitz zulaufende, lineale Zipfel auf. Je drei Blattbüschel am linken und rechten Gabelast; die oberen Büschel jeweils spiegelbildlich in die Gegenrichtung gewendet.",
+      "flosFructus": "Endständiger, radiärer Blütenkopf mit zahlreichen blauen, löffelförmig-gerundeten Kronblättern mit gekerbtem Doppelrand um eine helle, punktierte Scheibenmitte. Darunter ein grüner, eiförmiger Körper, von einem grünen Band gegürtet, auf einem becherförmig-gestreiften Kelchansatz.",
+      "coloring": "Blüte blau, Scheibenmitte hell; Blätter und Stängel grün bis gelbgrün; Frucht grün; Wurzel rötlich-braun.",
+      "reedsColors": [
+        "blue",
+        "brown",
+        "green"
+      ]
+    },
+    "layoutStructure": "Text in zwei vertikalen Kolumnen links und rechts des zentralen Pflanzenstängels; jeder Paragraph gliedert sich in ein linkes Segment, den medialen {plant}-Marker und ein rechtes Segment. Der Blütenkopf oben mittig und die breit ausladende Wurzel unten sind textfrei."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f040r_tr.txt",
     "date": "1998-12-12",

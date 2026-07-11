@@ -270,6 +270,7 @@ export const PREF_O = [
   { eva: "otar",        morph: "ot + ar",                 heb: "אוֹת+אוֹר",   de: "Zeichen des Lichts",                     relatedTo: { type: "Parallelform", eva: "otorchy" }, rulesApplied: ["R41"] },
   { eva: "otoaiin",     morph: "o- + oto- + aiin",        heb: "עַתוֹעַיִן",    de: "auf seine Augen",                        rulesApplied: [] },
   { eva: "otorchy",     morph: "ot + or + chy",           heb: "אוֹת+אוֹר+חַי", de: "Zeichen des Lichts des Lebens",         rulesApplied: ["R43"] },
+  { eva: "okar",        morph: "o- + k- + ar",            heb: "עַכְּאוֹר",     de: "auf das Licht",                          note: "k-Infix-Lesart (parallel okaiin)", rulesApplied: [] },
 ];
 
 export const PREF_OL = [
@@ -285,12 +286,13 @@ export const PREF_OL = [
   { eva: "olshly",    morph: "ol- + sh- + l- + -y", heb: "עַלשׁלְיְ",     de: "auf Scheol hin",                     rulesApplied: [] },
   { eva: "olteedam",  morph: "ol- + tee + dam",     heb: "עַלתֵּדָּם",     de: "über das Blut der Zeit",             rulesApplied: ["R61"] },
   { eva: "olytol",    morph: "ol- + ytol",          heb: "עַל+יְ+תֹּלֹל",  de: "über dem er geschwächt wird",        rulesApplied: ["R61"] },
+  { eva: "olcheey",   morph: "ol- + cheey",         heb: "עַלחֵיי",     de: "über das Leben",                     rulesApplied: [] },
 ];
 
 export const PREF_P = [
   { eva: "fochof",    morph: "p- + k- + p",     heb: "פֹכֹפְ",       de: "Mund/Kehle-alles / Kehlenbereich",       rulesApplied: [] },
   { eva: "fshody",    morph: "p- + sho + -dy",  heb: "פְּשׁוֹדִּי",     de: "von Scheol",                             rulesApplied: [] },
-  { eva: "paiin",     morph: "p- + aiin",       heb: "פְּעַיִן",      de: "beim Auge / bei der Quelle", rulesApplied: [] },
+  { eva: "paiin",     morph: "p- + aiin",       heb: "פְּעַיִן",      de: "beim Auge / bei der Quelle",             rulesApplied: [] },
   { eva: "pchedal",   morph: "p- + k- + dal",   heb: "פְּכֶּדַּל",      de: "bei dem Schwachen",                      rulesApplied: [] },
   { eva: "pcheol",    morph: "p- + k- + ol",    heb: "פְּכֶּעֹל",      de: "bei der Last",                           rulesApplied: [], opACandidate: true },
   { eva: "pchodar",   morph: "p- + k- + dar",   heb: "פְּכֹּדַּר",      de: "wie Finsternis / Dunkelheit",            rulesApplied: [] },
@@ -298,7 +300,8 @@ export const PREF_P = [
   { eva: "pchraiin",  morph: "p- + r- + aiin",  heb: "פְּרְעַיִן",     de: "für/bei das Licht des Auges",            rulesApplied: [] },
   { eva: "pochaiin",  morph: "p- + k- + aiin",  heb: "פֹּכְּעַיִן",     de: "beim/am Auge",                           rulesApplied: [] },
   { eva: "poraiin",   morph: "p- + or + aiin",  heb: "פְּאוֹרעַיִן",   de: "Licht des Auges",                        rulesApplied: [] },
-  { eva: "pshol",     morph: "p- + shol",       heb: "פְּ+שְׁאוֹל",    de: "gemäß Scheol / für das Totenreich", textFunc: "Eröffnungsterm", relatedTo: { type: "Vollform", eva: "shol" }, rulesApplied: ["R41"], opACandidate: true },
+  { eva: "pshol",     morph: "p- + shol",       heb: "פְּ+שְׁאוֹל",    de: "gemäß Scheol / für das Totenreich",      textFunc: "Eröffnungsterm", relatedTo: { type: "Vollform", eva: "shol" }, rulesApplied: ["R41"], opACandidate: true },
+  { eva: "pchey",     morph: "p- + chey",       heb: "פְּחֵי",       de: "durch das Leben / am Leben",             relatedTo: { type: "Schwesterform", eva: "pcho" }, rulesApplied: [] },
 ];
 
 export const PREF_QO = [
@@ -343,6 +346,7 @@ export const PREF_QO = [
   { eva: "qotol",     morph: "qo- + t- + ol",         heb: "וְ+תְּ+עַל",      de: "und sie wirkt darüber/dabei", relatedTo: { type: "Parallelform", eva: "qoty" }, uncertain: true, rulesApplied: [] },
   { eva: "qotor",     morph: "qo- + tor",             heb: "וְ + תּוֹר",     de: "und in Reihe / und die Turteltaube",         rulesApplied: ["R42"] },
   { eva: "qoty",      morph: "qo- + t- + y",          heb: "וְ+תְּ+יְ",       de: "und sie heilt es",                           relatedTo: { type: "Parallelform", eva: "qoky" }, rulesApplied: [] },
+  { eva: "qokar",     morph: "qo- + k- + ar",         heb: "וְכְּאוֹר",       de: "und wie das Licht", note: "k-Infix-Lesart (parallel qokaiin)", rulesApplied: [] },
 ];
 
 export const PREF_S = [
@@ -456,6 +460,7 @@ export const PREF_Y = [
   { eva: "ytor",      morph: "y- + t- + or",            heb: "יְתֹּאוֹר",       de: "er/sie wird zum Licht werden / erleuchten",      rulesApplied: [] },
   { eva: "ytsho",     morph: "y- + t- + sho",           heb: "יְתְּשׁ",         de: "er wird Scheol zeigen",                          note: "R28-Typ",    rulesApplied: [] },
   { eva: "yty",       morph: "y- + t- + y",             heb: "יְ+תְּ+יְ",       de: "er heilt es",                                    uncertain: true, rulesApplied: [] },
+  { eva: "ycheey",    morph: "y- + cheey",              heb: "יְחֵיי",        de: "er wird leben", rulesApplied: [] },
 ];
 
 export const SYNTAX_CHOK = [
@@ -501,6 +506,7 @@ export const SYNTAX_KOL = [
   { eva: "chols",     morph: "chol + -s",         heb: "כֹּלְשׁ",     de: "alles was / alles das", note: "Relativpartikel", relatedTo: { type: "Basisform", eva: "chol" }, rulesApplied: [] },
   { eva: "chotshol",  morph: "kol + t- + sheol",  heb: "כֹּתּשְׁאוֹל",  de: "alles-du-wirst-Scheol",                uncertain: true, rulesApplied: [] },
   { eva: "koldy",     morph: "kol + -dy",         heb: "כֹּל+דִּי",   de: "alles davon / von allem", relatedTo: { type: "Vollform", eva: "kol" }, rulesApplied: [] },
+  { eva: "okoldy",    morph: "okol + -dy",        heb: "עַכֹּלדִּי",   de: "alles davon / insgesamt davon", relatedTo: { type: "Schwesterform", eva: "koldy" }, rulesApplied: [] },
 ];
 
 export const SYNTAX_OR = [
