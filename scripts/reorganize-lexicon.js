@@ -94,7 +94,7 @@ if (miscEntries.length > 0) {
 // ── 3. Serialize entries ──────────────────────────────────────────────────────
 
 // Fields that are auto-derived at build time and must not be written back to source
-const AUTO_DERIVED = new Set(['r43', 'anchorFolio', 'evidence', 'candidate', 'confidenceStars', 'index']);
+const AUTO_DERIVED = new Set(['anchorFolio', 'evidence', 'candidate', 'confidenceStars', 'index']);
 
 const FIELD_ORDER = ['eva', 'morph', 'heb', 'de', 'layer', 'context', 'relatedTo', 'uncertain', 'rulesApplied'];
 

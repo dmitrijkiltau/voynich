@@ -62,8 +62,7 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 // - rulesApplied    → auto-appended (never removed): R2 when eva contains 'o', R19 when consecutive
 //                   in corpus, R41 when morph contains a prefix morpheme (/\b[a-z]+-\s*\+/),
 //                   R43 when ≥2 folio JSONs contain the token (meta.r43); sorted numerically,
-//                   manual rules preserved. R43 status is exposed exclusively via this compiled
-//                   list — no separate `r43` field.
+//                   manual rules preserved.
 export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 	const hasR40 = (entry.rulesApplied ?? []).includes('R40');
 	const hasR41 = !!(entry.morph && /\b[a-z]+-\s*\+/.test(entry.morph));
@@ -119,7 +118,11 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Skript-Korrekturen',
+    'Folio-Layout-Typ auf sprechende Werte umgestellt (vertical/horizontal-bilateral/horizontal-multi/irregular statt A–D), inkl. Korrektur mehrerer Folio-Datensätze (textfreie Zonen, veraltete Layout-Referenzen im Beschreibungstext)',
+    'TOTUS-Hinweis (Ganzpflanzen-Präparat) wird automatisch aus den textfreien Zonen abgeleitet — in Ansicht, Markdown-Export und API',
+    'Folio-JSON-API liefert jetzt denselben kompilierten Stand wie Ansicht und Markdown-Export (automatisch abgeleitete, numerisch sortierte Regelbelege) statt Rohdaten; overlays entfernt',
+    'Lexikon-Einzeleintrags-API liefert jetzt zusätzlich Frequenz-, Segmentierungs-, Regel-Zitat-, Rückwärtstest- und Alias-Daten zum Eintrag',
+    'r43-Feld entfernt — R43-Status wird ausschließlich über rulesApplied abgebildet',
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
