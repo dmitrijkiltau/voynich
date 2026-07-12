@@ -136,6 +136,7 @@
     position: fixed;
     top: 5rem;
     left: 1.5rem;
+    z-index: var(--z-overlay);
     width: fit-content;
     min-width: 260px;
     max-width: min(80vw, 600px);

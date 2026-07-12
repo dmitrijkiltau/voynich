@@ -1,11 +1,13 @@
 <script>
   import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import LexiconOverlay from '$lib/components/sections/folios/LexiconOverlay.svelte';
+  import RuleOverlay from '$lib/components/sections/folios/RuleOverlay.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import Button from '$lib/components/Button.svelte';
   import { LACUNA, STATS } from '$lib';
   import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
+  import { ruleCards } from '$lib/rule-cards.svelte.js';
 
   import { deriveStatus } from '$lib/eva-utils.js';
   import { ST_LABEL } from '$lib/components/sections/folios/folio-register.data.js';
@@ -29,11 +31,17 @@
   $effect(() => {
     data.folioId;
     lexiconCards.pruneUnpinned();
+    ruleCards.pruneUnpinned();
   });
 
   /** @param {number} index */
   function cascadePosition(index) {
     return { left: 440 + (index % 6) * 26, top: 110 + (index % 6) * 26 };
+  }
+
+  /** @param {number} index */
+  function ruleCascadePosition(index) {
+    return { left: 520 + (index % 6) * 26, top: 260 + (index % 6) * 26 };
   }
 
   function togglePanel() {
@@ -92,6 +100,16 @@
         defaultPosition={cascadePosition(i)}
         onClose={() => lexiconCards.close(card.id)}
         onTogglePin={() => lexiconCards.togglePin(card.id)}
+      />
+    {/each}
+
+    {#each ruleCards.all as card, i (card.id)}
+      <RuleOverlay
+        rule={card.entry}
+        pinned={card.pinned}
+        defaultPosition={ruleCascadePosition(i)}
+        onClose={() => ruleCards.close(card.id)}
+        onTogglePin={() => ruleCards.togglePin(card.id)}
       />
     {/each}
 

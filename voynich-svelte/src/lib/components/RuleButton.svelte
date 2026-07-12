@@ -1,6 +1,7 @@
 <script>
   import { RULES } from '$lib';
   import { contextPanel } from '$lib/context-panel.svelte.js';
+  import { ruleCards } from '$lib/rule-cards.svelte.js';
   import { page } from '$app/stores';
   import Button from './Button.svelte';
 
@@ -21,10 +22,10 @@
    * @param {{ preventDefault: () => void; }} e
    */
   function handleClick(e) {
-    if (!$page.url.pathname.startsWith('/grammatik') && rule) {
-      e.preventDefault();
-      contextPanel.openRule(rule);
-    }
+    if ($page.url.pathname.startsWith('/grammatik') || !rule) return;
+    e.preventDefault();
+    if ($page.url.pathname.startsWith('/folio/')) ruleCards.open(rule);
+    else contextPanel.openRule(rule);
   }
 </script>
 
