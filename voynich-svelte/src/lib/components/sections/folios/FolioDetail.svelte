@@ -1,9 +1,11 @@
 <script>
   import { FOLIO_PAGES } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-  import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
-  import { computeFolioReadability } from '$lib/lexicon-lookup.js';
+  import { deriveParagraphInfo, parseEvaLineTokens, boundaryFlags, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+  import { computeFolioReadability, lexLookup } from '$lib/lexicon-lookup.js';
+  import { contextPanel } from '$lib/context-panel.svelte.js';
   import ChipsSection from '../../ChipsSection.svelte';
+  import Popover from '../../Popover.svelte';
   import RuleButton from '../../RuleButton.svelte';
 
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
@@ -63,6 +65,27 @@
   const _lines = $derived(folioData?.transcriptions?.paragraphs ?? null);
   const _derived = $derived(_lines ? deriveTranscribersInfo(_lines) : null);
   const _transcribers = $derived(_derived?.transcribers ?? []);
+  const _consensus = $derived(
+    _lines
+      ? Object.entries(_lines).map(([para, variants]) => {
+          const info = deriveParagraphInfo(para, variants);
+          const flags = boundaryFlags(info.tokens);
+          /** @type {{ tok: import('$lib/eva-utils.js').EvaToken, flag: import('$lib/eva-utils.js').BoundaryFlags }[][]} */
+          const segments = [];
+          /** @type {{ tok: import('$lib/eva-utils.js').EvaToken, flag: import('$lib/eva-utils.js').BoundaryFlags }[]} */
+          let current = [];
+          for (let j = 0; j < info.tokens.length; j++) {
+            current.push({ tok: info.tokens[j], flag: flags[j] });
+            if (flags[j].paragraphEnd) {
+              segments.push(current);
+              current = [];
+            }
+          }
+          if (current.length) segments.push(current);
+          return { id: para, segments };
+        })
+      : []
+  );
   const an = $derived(folioData?.analysis ?? null);
   const ts = $derived(folioData?.textSignals ?? null);
   const readability = $derived(computeFolioReadability(folioData));
@@ -146,6 +169,49 @@
             {/each}
           </dd>
         </dl>
+      </section>
+    {/if}
+
+    {#if _consensus.length}
+      <section class="detail-section full-width">
+        <h2 class="lbl-xs section-title">{C.sections.consensusTranscription}</h2>
+        <div class="consensus-block">
+          {#each _consensus as p (p.id)}
+            <div class="consensus-row">
+              <span class="consensus-para">{p.id}</span>
+              <div class="consensus-body">
+                {#each p.segments as seg, si (si)}
+                  <div class="consensus-words">
+                    {#each seg as { tok, flag }, j (j)}
+                      {#if lexLookup(tok.word)}
+                        {@const entry = lexLookup(tok.word)}
+                        <Popover id="consensus-{p.id}-{si}-{j}" hover={true}>
+                          {#snippet trigger()}
+                            <button class="consensus-word" onclick={() => contextPanel.openLexicon(entry)}>
+                              {tok.word}
+                            </button>
+                          {/snippet}
+                          <span class="popover-de">{entry.de}</span>
+                          {#if entry.heb}
+                            <span class="popover-heb">{entry.heb}</span>
+                          {/if}
+                        </Popover>
+                      {:else}
+                        <span class="consensus-unknown">{tok.word}</span>
+                      {/if}
+                      {#if flag.phraseEnd}
+                        <span class="consensus-dash">-</span>
+                      {/if}
+                      {#if tok.postMarkers.includes('plant')}
+                        <span class="consensus-plant">{'{plant}'}</span>
+                      {/if}
+                    {/each}
+                  </div>
+                {/each}
+              </div>
+            </div>
+          {/each}
+        </div>
       </section>
     {/if}
   </div>
@@ -498,6 +564,96 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+    }
+
+    & .consensus-block {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
+
+    & .consensus-row {
+      display: flex;
+      gap: .5rem;
+      align-items: baseline;
+    }
+
+    & .consensus-para {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink);
+      font-weight: 600;
+      flex-shrink: 0;
+      min-width: 4.5ch;
+    }
+
+    & .consensus-body {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
+
+    & .consensus-words {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .15rem .25rem;
+      padding-left: .5rem;
+      border-left: 3px solid var(--border);
+    }
+
+    & .consensus-word {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--green);
+      background: color-mix(in srgb, var(--green) 8%, transparent);
+      border: none;
+      border-radius: 3px;
+      padding: .05rem .2rem;
+      cursor: pointer;
+      transition: background var(--t-fast);
+
+      &:hover {
+        background: color-mix(in srgb, var(--green) 16%, transparent);
+      }
+    }
+
+    & .consensus-dash {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-f);
+      user-select: none;
+    }
+
+    & .consensus-plant {
+      font-family: var(--font-mono);
+      font-size: var(--text-2xs);
+      color: var(--green);
+      padding: .1rem .35rem;
+      background: color-mix(in srgb, var(--green) 10%, transparent);
+      letter-spacing: .04em;
+    }
+
+    & .consensus-unknown {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-f);
+    }
+
+    & .popover-de {
+      display: block;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    & .popover-heb {
+      display: block;
+      font-family: var(--font-hebrew);
+      font-size: var(--text-lg);
+      direction: rtl;
+      margin-top: .25rem;
+      line-height: 1.3;
+      color: var(--blue);
     }
   }
 </style>

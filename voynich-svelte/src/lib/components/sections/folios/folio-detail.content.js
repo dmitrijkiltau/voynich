@@ -4,6 +4,7 @@ export const FOLIO_DETAIL_CONTENT = {
   sections: {
     baseData:      'Basisdaten',
     transcribers:  'Transkriptoren',
+    consensusTranscription: 'Konsenstranskription',
     iconographic:  'Ikonographische Analyse',
     textSignals:   'Textsignale',
   },
