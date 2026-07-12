@@ -1,4 +1,5 @@
 <script>
+  import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import Button from '$lib/components/Button.svelte';
@@ -10,12 +11,27 @@
   let { data } = $props();
 
   let panelOpen = $state(false);
+  const STORAGE_OPEN = 'consensusOpen';
+
+  /** @returns {boolean} */
+  function readOpen() {
+    try { return sessionStorage.getItem(STORAGE_OPEN) === 'true'; }
+    catch { return false; }
+  }
+
+  let consensusOpen = $state(readOpen());
 
   const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
   const imageUrl = $derived(`/folios/images/${data.slug}.webp`);
 
   function togglePanel() {
     panelOpen = !panelOpen;
+  }
+
+  function toggleConsensus() {
+    consensusOpen = !consensusOpen;
+    try { sessionStorage.setItem(STORAGE_OPEN, String(consensusOpen)); }
+    catch { /* silent */ }
   }
 </script>
 
@@ -35,6 +51,9 @@
       prev={data.prev}
       next={data.next}
     >
+      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleConsensus} title="Konsenstranskription" aria-label="Konsenstranskription einblenden">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+      </Button>
       <Button variant="ghost" size="icon" shape="square" tone="default" onclick={togglePanel} title="Analyse-Panel" aria-label="Analyse-Panel öffnen">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
       </Button>
@@ -49,6 +68,10 @@
         <FolioDetail folioData={data.folioData} folioId={data.folioId} />
       </div>
     </div>
+
+    {#if consensusOpen}
+      <ConsensusOverlay folioData={data.folioData} onClose={() => { consensusOpen = false; try { sessionStorage.setItem(STORAGE_OPEN, 'false'); } catch { /* silent */ } }} />
+    {/if}
 
     {#if panelOpen}
       <button 
