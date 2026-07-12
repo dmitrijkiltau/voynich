@@ -98,6 +98,12 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 ```
 
+**Formatregel (wichtig):** `FIELDS:`/`VALUE:` (Singular) gilt **nur** für die vier Metadatenfelder
+`folio|registerType|languageClass|writerHand`. Alle `ANALYSIS_*`- und `ICONOGRAPHIC_*`-Felder
+kommen **immer als einzelne `KEY: value`-Zeilen** — niemals pipe-separiert in `FIELDS:`/`VALUES:`.
+`VALUES:` (Plural) mit `-`-Bullets wird ausschließlich für `iconographic.rules`,
+`ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder und `ACTION: DELETE` verwendet.
+
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`, `COLORING`) sind **reine Darstellungstexte** (keine Regel- oder Analyse-Information).
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`.`REEDS_COLORS` enthält die Farbangaben nach Reeds (z. B. `red`, `green`, `blue`, ...).
 - `ANALYSIS_CONTENT` potenzieller Pflanzenname, enthält jedoch NIE die botanische ID, diese liegt in `ANALYSIS_BOTANICAL_ID`.

@@ -1,5 +1,54 @@
 {
   "folio": "f41r",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Blattgemüse (Salat-/Wegwarten-Typ)",
+    "botanicalId": "Lactuca sp.",
+    "alternatives": [
+      {
+        "taxon": "Cichorium intybus",
+        "note": "RADIX kräftige verholzte Pfahlwurzel konvergent — Projektpräzedenz f10r; FOLIA gezähnt/gebuchtet statt rundgeschlauft abweichend — 3/4"
+      },
+      {
+        "taxon": "Cnicus benedictus",
+        "note": "RADIX/CAULIS/FLOS konvergent; FOLIA im Vergleich zu f46v deutlich schwächer/gar nicht bestachelt — 2/4"
+      },
+      {
+        "taxon": "Carduus sp.",
+        "note": "wie Cnicus, FOLIA-Konflikt im Vergleich am stärksten ausgeprägt — 2/4"
+      }
+    ],
+    "petersenRef": "Thistle",
+    "pharmacology": "Blattgemüse — verdauungsfördernd; mild beruhigend/schlaffördernd (Lactuca-Lesart) bzw. leberwirksam (Cichorium-Lesart)",
+    "confidenceStars": 2
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "radix",
+      "caulis"
+    ],
+    "layoutType": "horizontal-multi",
+    "rules": {
+      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): P.6 trägt zwei {plant}-Marker auf verschiedenen Höhen — ytey-{plant}chkchod- (Zeile 1) und {plant}ypchedpy… (Zeile 2); je ein Marker pro Blatthöhe der Folgezeilen. H/C/F/G einig."
+    },
+    "illustrationType": "Eine ganzseitige Einzelpflanze mit aufrechtem Zentralstamm; der Text ist auf mehreren Höhen zwischen die bilateral gestellten Blätter eingeschoben.",
+    "plantMorphology": {
+      "radix": "Braune, sich nach unten verjüngende Pfahlwurzel, die nahe der Spitze in zwei bis drei feine gegabelte Würzelchen ausläuft.",
+      "caulis": "Ein einzelner, aufrechter, hell-tanfarbener Hauptstamm, der unverzweigt bis zur Terminalblüte durchläuft.",
+      "folia": "Etwa 16 bilateral bzw. wechselständig am Stamm sitzende Blätter; jedes Blatt ein Fächer aus schmalen weiß-grünen Segmenten, deren Spitzen jeweils in eine kleine gerundete, eingerollte Schlaufe auslaufen (rund je sieben Schlaufen pro Blatt); Gesamteindruck weich, ohne erkennbare Bestachelung.",
+      "flosFructus": "Eine einzelne, nur blass mit dem Stift vorgezeichnete und nicht kolorierte Terminalblüte an der Stammspitze mit strahlig auslaufenden Fäden.",
+      "coloring": "Blattsegmente grün laviert mit weiß ausgesparten Rippen; Stamm und Wurzel tan; Blüte unkoloriert.",
+      "reedsColors": [
+        "green",
+        "tan"
+      ]
+    },
+    "layoutStructure": "Elf Paragraphen (P.1–P.11) laufen die Seite hinab und werden jeweils durch einen {plant}-Marker unterbrochen; der Text steht dadurch auf jeder Höhe neben einem anderen Blattpaar. P.6 trägt zwei {plant}-Marker auf zwei aufeinanderfolgenden Bildzeilen, P.11 schließt paragraphenfinal mit ={plant}."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f041r_tr.txt",
     "date": "1998-12-07",

@@ -118,8 +118,7 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Audit von f40r und f40v durchgeführt',
-    'Lexikon-Einträge hinzugefügt'
+    'Audit von f41r durchgeführt'
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
