@@ -83,7 +83,7 @@
     </FolioImageViewer>
 
     {#if consensusOpen}
-      <ConsensusOverlay folioData={data.folioData} onClose={() => { consensusOpen = false; try { sessionStorage.setItem(STORAGE_OPEN, 'false'); } catch { /* silent */ } }} />
+      <ConsensusOverlay folioData={data.folioData} folioId={data.folioId} onClose={() => { consensusOpen = false; try { sessionStorage.setItem(STORAGE_OPEN, 'false'); } catch { /* silent */ } }} />
     {/if}
 
     {#each lexiconCards.all as card, i (card.id)}

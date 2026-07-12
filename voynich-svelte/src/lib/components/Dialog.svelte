@@ -81,7 +81,7 @@
   /** @param {PointerEvent} e */
   function startDrag(e) {
     if (!dialogEl) return;
-    if (e.target instanceof Element && e.target.closest('button')) return;
+    if (e.target instanceof Element && e.target.closest('button, a')) return;
     isDragging = true;
     dragStart = { x: e.clientX, y: e.clientY };
     dragInitial = { x: dialogEl.offsetLeft, y: dialogEl.offsetTop };

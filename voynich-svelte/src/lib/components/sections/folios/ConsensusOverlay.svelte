@@ -5,8 +5,10 @@
   import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
   import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
+  import Button from '$lib/components/Button.svelte';
+  import Chip from '$lib/components/Chip.svelte';
 
-  let { folioData = null, onClose } = $props();
+  let { folioData = null, folioId = '', onClose } = $props();
 
   /** @param {{ eva: string }} entry */
   function openLexicon(entry) {
@@ -58,8 +60,29 @@
 >
   {#snippet header()}
     {#if readability}
-      <span title="Lesbarkeit: {readability.known} von {readability.total} Tokens erkannt">{readability.pct} %</span>
+      <Popover hover={true}>
+        {#snippet trigger()}
+          <Chip variant="gold">{readability.pct} %</Chip>
+        {/snippet}
+        <span>Lesbarkeit: {readability.known} von {readability.total} Tokens erkannt</span>
+      </Popover>
     {/if}
+    <Popover hover={true}>
+      {#snippet trigger()}
+        <Button
+          href="/#translator-tool?load={folioId}"
+          variant="ghost" size="icon" shape="square"
+          aria-label="Im Übersetzungstool öffnen"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </Button>
+      {/snippet}
+      <span>Im Übersetzungstool öffnen</span>
+    </Popover>
   {/snippet}
 
   {#if _consensus.length}

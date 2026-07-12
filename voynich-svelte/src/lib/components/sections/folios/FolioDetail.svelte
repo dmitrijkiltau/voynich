@@ -2,7 +2,6 @@
   import { FOLIO_PAGES, RULES } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
-  import { computeFolioReadability } from '$lib/lexicon-lookup.js';
   import ChipsSection from '../../ChipsSection.svelte';
   import RuleButton from '../../RuleButton.svelte';
 
@@ -65,7 +64,6 @@
   const _transcribers = $derived(_derived?.transcribers ?? []);
   const an = $derived(folioData?.analysis ?? null);
   const ts = $derived(folioData?.textSignals ?? null);
-  const readability = $derived(computeFolioReadability(folioData));
   const folioRules = $derived(
     folioId ? RULES.filter(r => r.folioIds?.includes(folioId)).sort((a, b) => compareRuleIds(a.id, b.id)) : []
   );
@@ -87,11 +85,6 @@
     <section class="detail-section">
       <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
       <dl class="detail-list">
-        {#if an?.contentLabel}
-          <dt>{C.fields.content}</dt>
-          <dd>{an.contentLabel}</dd>
-        {/if}
-
         <dt>{C.fields.registerType}</dt>
         <dd>{folioData?.registerType ? (REGISTER_LABEL[folioData.registerType] ?? folioData.registerType) : '—'}</dd>
 
@@ -100,14 +93,6 @@
 
         <dt>{C.fields.writerHand}</dt>
         <dd>{folioData?.writerHand !== undefined ? folioData.writerHand : '—'}</dd>
-
-        {#if readability}
-          <dt>{C.fields.readability}</dt>
-          <dd>
-            {readability.pct} % <span class="readability-detail">({readability.known}/{readability.total})</span>
-            <a class="readability-link" href="/#translator-tool?load={folioId}" title={C.fields.readabilityLink}>→ Übersetzungstool</a>
-          </dd>
-        {/if}
 
         {#if an?.botanicalId}
           <dt>{C.fields.botanicalId}</dt>
@@ -211,13 +196,6 @@
             <div class="ico-field">
               <span class="ico-key">{C.fields.signals}</span>
               <span class="ico-val">{an.signals}</span>
-            </div>
-          {/if}
-
-          {#if an?.confidenceStars}
-            <div class="ico-field">
-              <span class="ico-key">{C.fields.confidence}</span>
-              <span class="ico-val">{an.confidenceStars} ★</span>
             </div>
           {/if}
         </div>
@@ -337,23 +315,6 @@
     & .detail-list dd em {
       font-style: italic;
       color: var(--ink);
-    }
-
-    & .readability-detail {
-      font-size: var(--text-xs);
-      color: var(--ink-f);
-    }
-
-    & .readability-link {
-      display: inline-block;
-      margin-left: .4rem;
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      color: var(--gold);
-      text-decoration: none;
-      transition: color var(--t-fast);
-
-      &:hover { color: var(--ink); }
     }
 
     & .tr-row {
