@@ -58,6 +58,10 @@
   --t-slow:   .25s;
   --t-slower: .4s;
 
+  /* radii */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+
   /* shadows */
   --shadow-sm:    0 1px 3px rgba(0, 0, 0, .07);
   --shadow-md:    0 2px 8px rgba(0, 0, 0, .08);

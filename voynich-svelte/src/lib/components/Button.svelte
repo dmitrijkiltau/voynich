@@ -17,6 +17,7 @@
    *   onclick?: (e: MouseEvent) => void,
    *   children: import('svelte').Snippet,
    *   icon?: import('svelte').Snippet,
+   *   class?: string,
    *   [key: string]: any
    * }}
    */
@@ -59,7 +60,7 @@
     if (mono) parts.push('btn--mono');
     if (active) parts.push('btn--active', `btn--active-${activeVariant}`);
     if (fullWidth) parts.push('btn--full');
-    return parts.join(' ');
+    return [...parts, extraClass].join(' ');
   });
 </script>
 
@@ -67,7 +68,7 @@
 <a
   {href}
   {target}
-  class={`${classes} ${extraClass}`}
+  class={classes}
   {title}
   {onclick}
   {...restProps}
@@ -82,7 +83,7 @@
   {...restProps}
 >
   {#if icon}
-    <span class="btn-icon">{@render icon()}</span>
+    <span class={`btn-icon ${extraClass}`}>{@render icon()}</span>
   {/if}
   {@render children()}
 </button>

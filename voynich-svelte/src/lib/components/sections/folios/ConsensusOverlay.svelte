@@ -1,6 +1,7 @@
 <script>
   import { deriveParagraphInfo, boundaryFlags } from '$lib/eva-utils.js';
   import { lexLookup, computeFolioReadability } from '$lib/lexicon-lookup.js';
+  import { LEXICON } from '$lib';
   import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
   import LexiconOverlay from './LexiconOverlay.svelte';
@@ -9,6 +10,16 @@
 
   /** @type {any | null} */
   let lexiconEntry = $state(null);
+
+  $effect(() => {
+    folioData;
+    lexiconEntry = null;
+  });
+
+  /** @param {{ eva: string }} entry */
+  function openLexicon(entry) {
+    lexiconEntry = LEXICON.find(e => e.eva === entry.eva) ?? entry;
+  }
 
   const _consensus = $derived(
     folioData?.transcriptions?.paragraphs
@@ -74,7 +85,7 @@
                     {@const entry = lexLookup(tok.word)}
                     <Popover id="co-{p.id}-{si}-{j}" hover={true}>
                       {#snippet trigger()}
-                        <button class="consensus-word" onclick={() => lexiconEntry = entry}>
+                        <button class="consensus-word" onclick={() => openLexicon(entry)}>
                           {tok.word}
                         </button>
                       {/snippet}

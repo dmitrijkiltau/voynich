@@ -1,6 +1,8 @@
 <script>
   import Button from '$lib/components/Button.svelte';
 
+  const TILT_MAX = 6;
+
   /**
    * @type {{
    *   title: string,
@@ -11,6 +13,7 @@
    *   header?: import('svelte').Snippet,
    *   children: import('svelte').Snippet,
    *   class?: string,
+   *   tilt?: boolean,
    * }}
    */
   let {
@@ -22,6 +25,7 @@
     header,
     children,
     class: className = '',
+    tilt = false,
   } = $props();
 
   /** @type {HTMLDialogElement | null} */
@@ -76,21 +80,50 @@
       catch { /* silent */ }
     }
   }
+
+  let tiltX = $state(0);
+  let tiltY = $state(0);
+  let glowX = $state(50);
+  let glowY = $state(50);
+
+  /** @param {PointerEvent} e */
+  function onTiltMove(e) {
+    if (!dialogEl || e.pointerType === 'touch') return;
+    const rect = dialogEl.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    tiltX = (.5 - py) * TILT_MAX * 2;
+    tiltY = (px - .5) * TILT_MAX * 2;
+    glowX = px * 100;
+    glowY = py * 100;
+  }
+
+  function resetTilt() {
+    tiltX = 0;
+    tiltY = 0;
+  }
 </script>
 
 <dialog
   bind:this={dialogEl}
   class="app-dialog {className}"
   class:dragging={isDragging}
+  class:tilt-enabled={tilt}
   onclose={onClose}
   aria-label={ariaLabel}
+  style:--rx="{tiltX}deg"
+  style:--ry="{tiltY}deg"
+  style:--gx="{glowX}%"
+  style:--gy="{glowY}%"
+  onpointermove={tilt ? onTiltMove : undefined}
+  onpointerleave={tilt ? resetTilt : undefined}
 >
   <div class="dlg-header" role="group" onpointerdown={startDrag} onpointermove={onDrag} onpointerup={endDrag}>
     <span class="dlg-title">{title}</span>
     {#if header}
       <span class="dlg-header-extra">{@render header()}</span>
     {/if}
-    <Button variant="ghost" size="icon" shape="square" onclick={() => dialogEl?.close()} aria-label="Schließen">✕</Button>
+    <Button variant="ghost" size="icon" shape="square" onclick={() => dialogEl?.close()} aria-label="Schließen" class="btn-close">✕</Button>
   </div>
   <div class="dlg-body">
     {@render children()}
@@ -110,55 +143,101 @@
     padding: 0;
     border: 1px solid var(--border);
     background: var(--parch);
-    box-shadow: var(--shadow-panel);
-    border-radius: 4px;
+    box-shadow: var(--shadow-xl);
+    border-radius: var(--radius-md);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     resize: both;
+    opacity: 1;
+    scale: 1;
+    transition: opacity var(--t-slow) ease, scale var(--t-slow) ease, overlay var(--t-slow) allow-discrete, display var(--t-slow) allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+      scale: .97;
+    }
 
     &.dragging {
       cursor: grabbing;
       user-select: none;
+    }
+
+    &.tilt-enabled {
+      background:
+        radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--gold) 12%, transparent) 0%, transparent 65%),
+        var(--parch);
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transform-style: preserve-3d;
+      transition: opacity var(--t-slow) ease, scale var(--t-slow) ease, transform var(--t-fast) ease, box-shadow var(--t-fast) ease, overlay var(--t-slow) allow-discrete, display var(--t-slow) allow-discrete;
+
+      &:hover {
+        box-shadow: var(--shadow-xl), 0 2px 40px color-mix(in srgb, var(--gold) 12%, transparent);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none !important;
+      }
+
+      @media (pointer: coarse) {
+        transform: none;
+      }
     }
   }
 
   .dlg-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: .4rem .6rem;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .3rem .6rem;
     background: var(--parch-dk);
     cursor: grab;
     user-select: none;
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
-  }
 
-  .dlg-title {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .08em;
-    color: var(--ink);
-    white-space: nowrap;
-  }
+    &:active {
+      cursor: grabbing;
+    }
 
-  .dlg-header-extra {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    color: var(--ink-f);
-    letter-spacing: .04em;
-    margin-right: auto;
-    margin-left: 1rem;
+    & .dlg-title {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-sm);
+      letter-spacing: .06em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    & .dlg-header-extra {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-2xs);
+      color: var(--ink-f);
+      letter-spacing: .04em;
+      margin-right: auto;
+      margin-left: 1rem;
+    }
+
+    & :global(.btn.btn-close) {
+      padding-top: 0.25em;
+    }
   }
 
   .dlg-body {
     flex: 1;
     overflow-y: auto;
-    padding: .5rem .6rem;
+    padding: .65rem .8rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
 
-    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar { width: 5px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: var(--radius-sm);
+    }
   }
 </style>
