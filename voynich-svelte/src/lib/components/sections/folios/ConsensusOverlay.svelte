@@ -2,23 +2,15 @@
   import { deriveParagraphInfo, boundaryFlags } from '$lib/eva-utils.js';
   import { lexLookup, computeFolioReadability } from '$lib/lexicon-lookup.js';
   import { LEXICON } from '$lib';
+  import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
   import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
-  import LexiconOverlay from './LexiconOverlay.svelte';
 
   let { folioData = null, onClose } = $props();
 
-  /** @type {any | null} */
-  let lexiconEntry = $state(null);
-
-  $effect(() => {
-    folioData;
-    lexiconEntry = null;
-  });
-
   /** @param {{ eva: string }} entry */
   function openLexicon(entry) {
-    lexiconEntry = LEXICON.find(e => e.eva === entry.eva) ?? entry;
+    lexiconCards.open(LEXICON.find(e => e.eva === entry.eva) ?? entry);
   }
 
   const _consensus = $derived(
@@ -111,10 +103,6 @@
     <p class="co-empty">Keine Transkriptionsdaten vorhanden.</p>
   {/if}
 </Dialog>
-
-{#if lexiconEntry}
-  <LexiconOverlay entry={lexiconEntry} onClose={() => lexiconEntry = null} />
-{/if}
 
 <style>
   :global(.consensus-dialog) {

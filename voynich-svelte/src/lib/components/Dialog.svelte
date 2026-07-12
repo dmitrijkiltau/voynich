@@ -57,6 +57,7 @@
   /** @param {PointerEvent} e */
   function startDrag(e) {
     if (!dialogEl) return;
+    if (e.target instanceof Element && e.target.closest('button')) return;
     isDragging = true;
     dragStart = { x: e.clientX, y: e.clientY };
     dragInitial = { x: dialogEl.offsetLeft, y: dialogEl.offsetTop };
@@ -218,6 +219,11 @@
       letter-spacing: .04em;
       margin-right: auto;
       margin-left: 1rem;
+
+      &:has(:global(.btn)) {
+        margin-right: 0;
+        margin-left: auto;
+      }
     }
 
     & :global(.btn.btn-close) {

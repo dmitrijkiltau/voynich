@@ -1,9 +1,11 @@
 <script>
   import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
+  import LexiconOverlay from '$lib/components/sections/folios/LexiconOverlay.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import Button from '$lib/components/Button.svelte';
   import { LACUNA, STATS } from '$lib';
+  import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
 
   import { deriveStatus } from '$lib/eva-utils.js';
   import { ST_LABEL } from '$lib/components/sections/folios/folio-register.data.js';
@@ -23,6 +25,16 @@
 
   const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
   const imageUrl = $derived(`/folios/images/${data.slug}.webp`);
+
+  $effect(() => {
+    data.folioId;
+    lexiconCards.pruneUnpinned();
+  });
+
+  /** @param {number} index */
+  function cascadePosition(index) {
+    return { left: 440 + (index % 6) * 26, top: 110 + (index % 6) * 26 };
+  }
 
   function togglePanel() {
     panelOpen = !panelOpen;
@@ -72,6 +84,16 @@
     {#if consensusOpen}
       <ConsensusOverlay folioData={data.folioData} onClose={() => { consensusOpen = false; try { sessionStorage.setItem(STORAGE_OPEN, 'false'); } catch { /* silent */ } }} />
     {/if}
+
+    {#each lexiconCards.all as card, i (card.id)}
+      <LexiconOverlay
+        entry={card.entry}
+        pinned={card.pinned}
+        defaultPosition={cascadePosition(i)}
+        onClose={() => lexiconCards.close(card.id)}
+        onTogglePin={() => lexiconCards.togglePin(card.id)}
+      />
+    {/each}
 
     {#if panelOpen}
       <button 
