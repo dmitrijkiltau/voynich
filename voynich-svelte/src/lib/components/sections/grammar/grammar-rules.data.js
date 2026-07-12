@@ -112,7 +112,7 @@ export const RULES = [
   },
   {
     id: 'R16',
-    corpus: 'A',
+    corpus: 'AB',
     focus: '<strong>Mehrfach-{plant}: Zwei Ebenen</strong>',
     syntax: '<strong>Typ 1 (Horizontal-Dreisegment):</strong> Alle <span class="eva">{plant}</span>-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose] — ein Pflanzenteil; <strong>Typ 2 (Vertikal-Zweiteilverschreibung):</strong> <span class="eva">{plant}</span>-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil; Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand',
     notes: 'f6v P.1 (Blüte unterbricht 2 Zeilen — Typ 1, 4/4+ Transkriptoren); f6v P.3+P.4 ({plant}-Infix: okol-{plant}rychos und okody-{plant}ytody — möglicher Sub-Typ 3: Label-Infix); f9r P.6 + P.8 (je 2 {plant}-Marker auf unterschiedlicher Höhe — Ährenhöhe + Blatthöhe der Folgezeile — Typ 2, H/C/F einig); f4r P.2 (chaiin-{plant}!s-{plant}choraiin — zwei {plant}-Marker auf gleicher Zeilenhöhe, Diagnose-Brücke-Prognose-Struktur [chaiin = Diagnose, !s = Brücke, choraiin = Prognose], 3/3 Transkriptoren H/C/F einig — weiterer Typ-1-Beleg)',

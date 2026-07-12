@@ -102,6 +102,10 @@ ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`.`REEDS_COLORS` enthält die Farbangaben nach Reeds (z. B. `red`, `green`, `blue`, ...).
 - `ANALYSIS_CONTENT` potenzieller Pflanzenname, enthält jedoch NIE die botanische ID, diese liegt in `ANALYSIS_BOTANICAL_ID`.
 - `ANALYSIS_STARS` wird nur bei Folios manuell gesetzt und ist ebenfalls eine Ganzzahl (1-5).
+- `ANALYSIS_SIGNALS` wird beim Build **automatisch aus `consensus.py` injiziert** (Korpus-Signale des
+  Folios) und **niemals manuell gesetzt oder überschrieben** — analog zu den automatisch abgeleiteten
+  Regeln in `ICONOGRAPHIC_RULES` und dem TOTUS-Hinweis in `ICONOGRAPHIC_LAYOUT_STRUCTURE`. Der
+  Beispielwert oben illustriert nur die Form des Feldinhalts, nicht eine manuelle Eingabe.
 - `ANALYSIS_ALTERNATIVES` ist eine mit `|` getrennte Kandidatenliste (`Taxon1(note)|Taxon2(note)`).
   Das `note`-Feld ist optional, je Kandidat, und folgt derselben Diskretion wie das `note`-Feld
   in Section C (Lexikon): ausschließlich Disambiguierung bzw. Kurzvermerk zum Achsen-Abgleichsergebnis
@@ -145,7 +149,10 @@ mehrerer unabhängiger Merkmalsachsen beruhen (Wurzel · Blatt · Blüte/Frucht 
 Ein einzelnes konventionalisiertes Ikonografie-Motiv (z. B. anthropomorphe/zoomorphe
 Wurzel) ist nicht hinreichend für die Haupt-ID und begründet ausschließlich einen
 `ANALYSIS_ALTERNATIVES`-Eintrag. Widerspricht eine Merkmalsachse der Haupt-ID, wird der
-Widerspruch in `ANALYSIS_SIGNALS` dokumentiert und `ANALYSIS_STARS` entsprechend gesenkt.
+Widerspruch im `note`-Feld des betroffenen `ANALYSIS_ALTERNATIVES`-Eintrags (betroffene Achse +
+Achsen-Score, z. B. `(FOLIA weicht ab — 3/4)`) sowie in der Audit-Zusammenfassung (Section G)
+dokumentiert und `ANALYSIS_STARS` entsprechend gesenkt. **Nicht** in `ANALYSIS_SIGNALS`: dieses Feld
+ist auto-injiziert (s. o.) und wird nie manuell gesetzt.
 
 ```yaml
 TARGET: FOLIO f2r
@@ -169,6 +176,8 @@ VALUE: f2r
 `ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
 
 Die Regeln `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R58`, `R60` in `ICONOGRAPHIC_RULES` werden automatisch aus Transkription und Iconographie-Daten abgeleitet und müssen nicht manuell gepflegt werden. Manuelle Einträge überschreiben die automatische Ableitung. **Nur nicht-automatische Regeln wie `R16` hier eintragen.**
+
+**`corpus`-Feld bei nicht-`checks`-basierten Regeln (z. B. `R16`):** Das `corpus`-Feld (`A`/`B`/`AB`) wird bei Regeln ohne `checks` (u. a. `R16`) manuell gepflegt und **aggregiert die tatsächliche Currier-Zuordnung der zitierenden Folios** — es ist keine linguistische Vorfestlegung, sondern eine Bestandsangabe. Zitiert ein Audit eine solche Regel (`ICONOGRAPHIC_RULES`-Eintrag) auf einem Folio, dessen Currier-Klasse (`languageClass`, lokal `$L=` im Stolfi-Header) nicht im aktuellen `corpus`-Wert der Regel enthalten ist, **muss** das `corpus`-Feld im selben Audit korrigiert werden (`A`→`AB` bzw. `B`→`AB`) — nicht erst nach weiteren Belegen abgewartet werden, da bereits ein einziger gegenläufiger Beleg die bisherige Angabe widerlegt. Diese Korrektur ist eine Metadaten-Berichtigung einer **bestehenden** Regel, keine Neuanlage, und unterliegt daher **nicht** dem Grammatikregel-Moratorium (das ausschließlich neue R-Nummern betrifft). Vor jedem `ICONOGRAPHIC_RULES`-Eintrag für eine nicht-`checks`-Regel prüft das Audit deshalb kurz per `grep '\$L=' fXXX[r|v].txt` (bzw. `languageClass` aus der API) die Currier-Klasse aller bereits in der Regel gelisteten Folios (`folioEvidence`/`folioIds`) gegen die des neu zitierenden Folios.
 
 ---
 
@@ -397,6 +406,14 @@ TARGET: OP3
 ACTION: UPDATE
 FIELDS: status|text
 VALUES:
+- teilweise offen|Begründung des neuen Status
+```
+
+- `TARGET`: OP-Nummer (`OP3`, `OP5`, usw.)
+- `FIELDS`: `status` und/oder `text`
+- `ACTION`: nur `UPDATE` unterstützt
+
+Der `text`-Wert ersetzt das `problem`-Feld des Open Problems. Das `hypothesis`-Feld bleibt separat und kann über `FIELDS: status|text|hypothesis` mit einem dritten Pipe-Wert aktualisiert werden.VALUES:
 - teilweise offen|Begründung des neuen Status
 ```
 
