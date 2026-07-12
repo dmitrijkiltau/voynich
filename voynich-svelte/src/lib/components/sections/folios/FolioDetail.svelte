@@ -1,5 +1,5 @@
 <script>
-  import { FOLIO_PAGES } from '$lib';
+  import { FOLIO_PAGES, RULES } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
   import { computeFolioReadability } from '$lib/lexicon-lookup.js';
@@ -66,6 +66,9 @@
   const an = $derived(folioData?.analysis ?? null);
   const ts = $derived(folioData?.textSignals ?? null);
   const readability = $derived(computeFolioReadability(folioData));
+  const folioRules = $derived(
+    folioId ? RULES.filter(r => r.folioIds?.includes(folioId)).sort((a, b) => compareRuleIds(a.id, b.id)) : []
+  );
 </script>
 
 <div class="folio-detail">
@@ -150,6 +153,17 @@
     {/if}
   </div>
 
+  {#if folioRules.length}
+    <section class="detail-section full-width">
+      <h2 class="lbl-xs section-title">{C.sections.rules}</h2>
+      <ChipsSection>
+        {#each folioRules as rule (rule.id)}
+          <RuleButton id={rule.id} note={ico?.rules?.[rule.id]}>{rule.id}</RuleButton>
+        {/each}
+      </ChipsSection>
+    </section>
+  {/if}
+
   {#if ico}
     <section class="detail-section full-width">
       <h2 class="lbl-xs section-title">{C.sections.iconographic}</h2>
@@ -161,16 +175,6 @@
               <span class="ico-key">{C.fields.illuType}</span>
               <span class="ico-val">{ico.illustrationType}</span>
             </div>
-          {/if}
-
-          {#if ico.rules}
-            <ChipsSection label={C.fields.iconRules}>
-              {#each Object.entries(ico.rules).sort(([a], [b]) => compareRuleIds(a, b)) as [ruleId, rule] (ruleId)}
-                <div class="ico-rule">
-                  <RuleButton id={ruleId}>{ruleId}</RuleButton><small>{rule}</small>
-                </div>
-              {/each}
-            </ChipsSection>
           {/if}
 
           {#if layoutText}
@@ -411,22 +415,6 @@
       font-size: var(--text-xs);
       color: var(--ink-l);
       line-height: 1.5;
-    }
-
-    & .ico-rule {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-
-      & small {
-        font-family: var(--font-mono);
-        font-size: var(--text-2xs);
-        text-wrap: balance;
-        color: var(--ink-f);
-        line-height: 1.4;
-        margin-right: 3em;
-      }
     }
 
     & .ico-bullets {

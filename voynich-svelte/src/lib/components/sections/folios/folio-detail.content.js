@@ -4,6 +4,7 @@ export const FOLIO_DETAIL_CONTENT = {
   sections: {
     baseData:      'Basisdaten',
     transcribers:  'Transkriptoren',
+    rules:         'Regeln',
     iconographic:  'Ikonographische Analyse',
     textSignals:   'Textsignale',
   },
@@ -18,7 +19,6 @@ export const FOLIO_DETAIL_CONTENT = {
     pharmacology:   'Pharmakologie',
     siglen:         'Siglen',
     illuType:       'Illustrationstyp',
-    iconRules:      'Ikonographische Regeln',
     layout:         'Layout',
     signals:        'Signale',
     confidence:     'Konfidenz',

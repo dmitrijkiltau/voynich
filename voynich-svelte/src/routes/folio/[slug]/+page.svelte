@@ -2,7 +2,7 @@
   import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import LexiconOverlay from '$lib/components/sections/folios/LexiconOverlay.svelte';
   import RuleOverlay from '$lib/components/sections/folios/RuleOverlay.svelte';
-  import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
+  import FolioDetailOverlay from '$lib/components/sections/folios/FolioDetailOverlay.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import Button from '$lib/components/Button.svelte';
   import { LACUNA, STATS } from '$lib';
@@ -14,16 +14,17 @@
 
   let { data } = $props();
 
-  let panelOpen = $state(false);
   const STORAGE_OPEN = 'consensusOpen';
+  const STORAGE_OPEN_DETAIL = 'folioDetailOpen';
 
-  /** @returns {boolean} */
-  function readOpen() {
-    try { return sessionStorage.getItem(STORAGE_OPEN) === 'true'; }
+  /** @param {string} key @returns {boolean} */
+  function readOpen(key) {
+    try { return sessionStorage.getItem(key) === 'true'; }
     catch { return false; }
   }
 
-  let consensusOpen = $state(readOpen());
+  let consensusOpen = $state(readOpen(STORAGE_OPEN));
+  let folioDetailOpen = $state(readOpen(STORAGE_OPEN_DETAIL));
 
   const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
   const imageUrl = $derived(`/folios/images/${data.slug}.webp`);
@@ -44,13 +45,15 @@
     return { left: 520 + (index % 6) * 26, top: 260 + (index % 6) * 26 };
   }
 
-  function togglePanel() {
-    panelOpen = !panelOpen;
-  }
-
   function toggleConsensus() {
     consensusOpen = !consensusOpen;
     try { sessionStorage.setItem(STORAGE_OPEN, String(consensusOpen)); }
+    catch { /* silent */ }
+  }
+
+  function toggleFolioDetail() {
+    folioDetailOpen = !folioDetailOpen;
+    try { sessionStorage.setItem(STORAGE_OPEN_DETAIL, String(folioDetailOpen)); }
     catch { /* silent */ }
   }
 </script>
@@ -74,20 +77,10 @@
       <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleConsensus} title="Konsenstranskription" aria-label="Konsenstranskription einblenden">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
       </Button>
-      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={togglePanel} title="Analyse-Panel" aria-label="Analyse-Panel öffnen">
+      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFolioDetail} title="Folio-Details" aria-label="Folio-Details öffnen">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
       </Button>
     </FolioImageViewer>
-
-    <div class="detail-panel" class:detail-panel--open={panelOpen}>
-      <div class="panel-header">
-        <span class="panel-title">Folio {data.folioId} — Analyse</span>
-        <button class="panel-close-btn" onclick={togglePanel} aria-label="Schließen">✕</button>
-      </div>
-      <div class="panel-scroll">
-        <FolioDetail folioData={data.folioData} folioId={data.folioId} />
-      </div>
-    </div>
 
     {#if consensusOpen}
       <ConsensusOverlay folioData={data.folioData} onClose={() => { consensusOpen = false; try { sessionStorage.setItem(STORAGE_OPEN, 'false'); } catch { /* silent */ } }} />
@@ -113,14 +106,8 @@
       />
     {/each}
 
-    {#if panelOpen}
-      <button 
-        class="panel-overlay" 
-        onclick={togglePanel} 
-        onkeydown={(e) => e.key === 'Escape' && togglePanel()}
-        tabindex="-1"
-        aria-label="Schließen"
-      ></button>
+    {#if folioDetailOpen}
+      <FolioDetailOverlay folioData={data.folioData} folioId={data.folioId} onClose={() => { folioDetailOpen = false; try { sessionStorage.setItem(STORAGE_OPEN_DETAIL, 'false'); } catch { /* silent */ } }} />
     {/if}
   </div>
 </div>
@@ -140,73 +127,4 @@
     background: #111;
   }
 
-  /* ── Detail Panel ────────────────────── */
-  .detail-panel {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: var(--context-panel-w);
-    height: 100%;
-    background: var(--parch);
-    border-left: 1px solid var(--parch-dk);
-    z-index: var(--z-sidebar);
-    transform: translateX(100%);
-    transition: transform var(--t-slower);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .detail-panel.detail-panel--open {
-    transform: translateX(0);
-  }
-
-  .panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .6rem .75rem;
-    border-bottom: 1px solid var(--parch-dk);
-    flex-shrink: 0;
-  }
-
-  .panel-title {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    color: var(--ink);
-    letter-spacing: .04em;
-  }
-
-  .panel-close-btn {
-    background: none;
-    border: none;
-    font-size: var(--text-sm);
-    color: var(--ink-f);
-    cursor: pointer;
-    padding: 2px 6px;
-    transition: background var(--t-fast);
-  }
-
-  .panel-close-btn:hover {
-    background: var(--parch-d);
-  }
-
-  .panel-scroll {
-    flex: 1;
-    overflow-y: auto;
-    padding: 1rem .75rem;
-  }
-
-  /* ── Overlay ──────────────────────────── */
-  .panel-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.3);
-    z-index: calc(var(--z-sidebar) - 1);
-  }
-
-  @media (max-width: 768px) {
-    .detail-panel {
-      width: 100%;
-    }
-  }
 </style>
