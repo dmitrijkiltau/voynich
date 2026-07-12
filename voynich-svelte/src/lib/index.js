@@ -118,11 +118,8 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Folio-Layout-Typ auf sprechende Werte umgestellt (vertical/horizontal-bilateral/horizontal-multi/irregular statt A–D), inkl. Korrektur mehrerer Folio-Datensätze (textfreie Zonen, veraltete Layout-Referenzen im Beschreibungstext)',
-    'TOTUS-Hinweis (Ganzpflanzen-Präparat) wird automatisch aus den textfreien Zonen abgeleitet — in Ansicht, Markdown-Export und API',
-    'Folio-JSON-API liefert jetzt denselben kompilierten Stand wie Ansicht und Markdown-Export (automatisch abgeleitete, numerisch sortierte Regelbelege) statt Rohdaten; overlays entfernt',
-    'Lexikon-Einzeleintrags-API liefert jetzt zusätzlich Frequenz-, Segmentierungs-, Regel-Zitat-, Rückwärtstest- und Alias-Daten zum Eintrag',
-    'r43-Feld entfernt — R43-Status wird ausschließlich über rulesApplied abgebildet',
+    'Audit von f40r und f40v durchgeführt',
+    'Lexikon-Einträge hinzugefügt'
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.7.7 · Juli 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.7.8 · Juli 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,13 +30,10 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.7.7:**
+**Korrekturen in v9.7.8:**
 
-- Folio-Layout-Typ auf sprechende Werte umgestellt (vertical/horizontal-bilateral/horizontal-multi/irregular statt A–D), inkl. Korrektur mehrerer Folio-Datensätze (textfreie Zonen, veraltete Layout-Referenzen im Beschreibungstext)
-- TOTUS-Hinweis (Ganzpflanzen-Präparat) wird automatisch aus den textfreien Zonen abgeleitet — in Ansicht, Markdown-Export und API
-- Folio-JSON-API liefert jetzt denselben kompilierten Stand wie Ansicht und Markdown-Export (automatisch abgeleitete, numerisch sortierte Regelbelege) statt Rohdaten; overlays entfernt
-- Lexikon-Einzeleintrags-API liefert jetzt zusätzlich Frequenz-, Segmentierungs-, Regel-Zitat-, Rückwärtstest- und Alias-Daten zum Eintrag
-- r43-Feld entfernt — R43-Status wird ausschließlich über rulesApplied abgebildet
+- Audit von f40r und f40v durchgeführt
+- Lexikon-Einträge hinzugefügt
 
 ### Kernbefunde
 
@@ -45,8 +42,8 @@ Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäi
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 378 (★★★ oder höher) |
-| Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 32 / 33 (97%) · 0 Falsch-Positive |
+| Bestätigte Wörter | 391 (★★★ oder höher) |
+| Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 30 / 33 (91%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f38v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 60 (48 validiert + 12 Kandidaten) |
 
@@ -306,7 +303,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (378 Einträge)
+## IV. Bestätigtes Lexikon (391 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -319,7 +316,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f3r P.20 (H/C/F 3/3), f8r P3.17 (H/C 2/2), f9r, f10r, f10v, f15v, f16r, f17v, f20v, f26r, f26v, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f42v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f49v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f93r, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f3r P.20 (H/C 2/3, Erstbeleg), f7v P.7 (H/C/F 3/4), f8r P3.17 (H/C 2/2), f9r, f10r, f15v, f16r, f17v, f20v, f26r, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f39r, f39v, f40r, f41v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f69r, f69v, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72v1, f72v3, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -333,7 +330,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Basispräposition / Variante: ol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f24v, f31v, f33r, f33v, f34r, f39r, f41r, f42v, f48r, f48v, f50r, f51r, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r2, f68r3, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f75v, f76r, f76v, f77r, f78r, f78v, f80r, f80v, f81r, f81v, f83v, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f87v, f89v2, f90r2, f93r, f95v1, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f31v, f33v, f34r, f39r, f41r, f42v, f48r, f48v, f51r, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r3, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f76r, f76v, f77r, f78v, f80v, f81r, f83v, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f87v, f89v2, f90r2, f95v1, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Aliase:** ol
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
@@ -348,7 +345,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Zeilenabschluss häufig / Kurzform: or
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f8v P.6 (H/C/F/U 4/4), f9v, f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f46v, f48r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68r1, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f72v2, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80v, f81r, f81v, f83r, f83v, f84r, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f90r2, f90v1, f94v, f95v1, f95v2, f96r, f96v, f100v, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f8v P.6 (H/C/F/U 4/4), f9v, f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f44v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f88r, f90r2, f90v1, f94v, f95v1, f95v2, f96r, f96v, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -390,7 +387,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r (P.2, P.4, P.5, Erstbeleg), f8r P3.18 (H/C/F 3/3), f27r P.7 (H/C/F/U 4/4), f33v, f42r, f45r, f46v, f54r, f54v, f58r, f69r, f70r2, f72r2, f77r, f79v, f104r, f112r, f116r
+- **Folio-Referenz:** f3r (P.2, P.4, P.5, Erstbeleg), f8r P3.18 (H/C/F 3/3), f27r P.7 (H/C/F/U 4/4), f33v, f42r, f45r, f46v, f54r, f54v, f58r, f69r, f70r2, f77r, f79v, f104r, f112r, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -418,7 +415,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.1, P.2, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f6v (P.1, P.11), f8r, f8v, f10r, f16v, f17v, f20v, f23r, f24r, f27r, f30r, f34r, f34v, f35r, f35v, f38v, f42r, f42v, f45r, f46v, f47v, f55r, f58r, f67v2, f69r, f69v, f71r, f71v, f72r1, f75r, f76v, f82r, f82v, f94v, f100r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f116r
+- **Folio-Referenz:** f1v (P.1, P.2, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f6v (P.1, P.11), f8r, f8v, f10r, f17v, f20v, f23r, f24r, f27r, f34r, f34v, f35r, f35v, f38v, f42r, f42v, f45r, f47v, f55r, f58r, f67v2, f69v, f71r, f71v, f72r1, f75r, f76v, f82r, f82v, f94v, f100r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f116r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -432,7 +429,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f41r, f43r, f43v, f46r, f46v, f47r, f47v, f48v, f50v, f55r, f55v, f56r, f58r, f66r, f68r3, f68v2, f69r, f69v, f70r2, f71r, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f43r, f43v, f46r, f46v, f47r, f47v, f48v, f50v, f55r, f56r, f58r, f66r, f68r3, f69r, f69v, f70r2, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -446,7 +443,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7v (P.3, P.5, Erstbeleg), f8r P2.10 (H/C/F 3/3), f17v P.5 (H/C/F 3/3), f20r, f24r, f30r, f31r, f35r, f39r, f43r, f49r, f49v, f50v, f52r, f54r, f67r1, f67v1, f68r1, f70r2, f70v1, f71v, f72v2, f72v3, f75r, f75v, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v3, f86v5, f88r, f89r2, f89v1, f90r2, f90v2, f94v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f7v (P.3, P.5, Erstbeleg), f8r P2.10 (H/C/F 3/3), f20r (P.1, P.6, P.13), f24r, f30r, f31r, f35r, f39r, f43r, f49r, f49v, f50v, f52r, f54r, f67r1, f67v1, f68r1, f70r2, f70v1, f71v, f72v2, f72v3, f75r, f75v, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v3, f86v5, f88r, f89r2, f89v1, f90r2, f90v1, f90v2, f94v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R43, R50
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -460,7 +457,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** balneologisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f2v P.8 (H/F/U 3/4), f3r P.16 (H/C/F 3/3), f7v, f20v, f21r, f24r, f24v, f30r, f30v, f31r, f33v, f34v, f35v, f39r, f43r, f44v, f45r, f45v, f46r, f49r, f49v, f51v, f52v, f54v, f58r, f58v, f66r, f67r1, f68r3, f68v3, f70r2, f72r1, f72r2, f72v2, f76r, f76v, f77r, f77v, f79r, f80r, f80v, f81r, f81v, f82r, f83r, f83v, f84r, f85r1, f86v6, f87r, f88r, f89r2, f89v1, f89v2, f90v1, f90v2, f93r, f96r, f99v, f100r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
+- **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f2v P.8 (H/F/U 3/4), f3r P.16 (H/C/F 3/3), f7v, f20v, f24r, f24v, f30v, f31r, f33v, f34v, f35v, f39r, f44v, f45r, f45v, f46r, f49r, f49v, f51v, f52v, f54v, f58r, f58v, f66r, f67r1, f68r3, f68v3, f70r2, f72r1, f72r2, f72v2, f76r, f76v, f77r, f77v, f79r, f80r, f80v, f81r, f81v, f82r, f83r, f83v, f84r, f85r1, f86v6, f87r, f88r, f89r2, f89v1, f89v2, f90v1, f90v2, f93r, f96r, f99v, f100r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -474,7 +471,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.19, P3.20, P4.26, Erstbeleg), f1v P.5 (H/C/F 3/3), f2r P.13 (H/C/F 3/3), f4v, f5r, f7r, f8r, f8v, f9r, f13v, f14r, f17v, f18r, f20r, f20v, f21r, f22r, f24r, f26v, f27r, f29r, f29v, f30r, f31r, f32r, f32v, f33v, f34r, f34v, f37r, f37v, f38r, f42v, f43v, f45v, f46r, f46v, f47r, f48v, f49r, f49v, f51v, f54r, f55r, f55v, f56r, f56v, f58r, f66r, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f71v, f72r2, f72v3, f73r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f86v5, f86v6, f88r, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f96v, f99r, f100v, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r (P3.19, P3.20, Erstbeleg), f1v P.5 (H/C/F 3/3), f2r P.13 (H/C/F 3/3), f4v, f5r, f8r, f8v, f9r, f13v, f14r, f17v, f18r, f20r, f20v, f21r, f22r, f24r, f26v, f27r, f29r, f29v, f30r, f31r, f32r, f32v, f33v, f34r, f34v, f37r, f37v, f38r, f42v, f43v, f45v, f46r, f46v, f47r, f48v, f49r, f49v, f51v, f54r, f55r, f55v, f56r, f56v, f58r, f66r, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f71v, f72r2, f72v3, f73r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f86v5, f86v6, f88r, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f96v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -530,7 +527,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f14r P.2 (H/C/F 3/3), f42v P.7 (H/C/F/G 4/4), f56r
+- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f14r P.2 (H/C/F 3/3), f42v P.7 (H/C/F/G 4/4), f68r3
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -544,7 +541,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Pigment / ≠ kol (חֹר kein Homograph i.e.S., sondern eigener Stamm; Adjazenzbeleg f1r P.3.15 "kol.chol.chol" zeigt getrennte Verwendung; Kopf der Pigment-Familie kchol/okchol/opchol)
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (Erstbeleg), f1v (P.6, P.8, P.9), f2r (P.5, P.7, P.9), f2v, f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f14r, f14v, f15r, f15v, f16v, f17r, f17v, f18r, f19r, f19v, f20r, f20v, f21r, f21v, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f31v, f32r, f32v, f35r, f35v, f36r, f36v, f37r, f37v, f38v, f39r, f39v, f41v, f42r, f42v, f44r, f44v, f45r, f45v, f46r, f47r, f47v, f48r, f49r, f49v, f51v, f52v, f53r, f53v, f54r, f54v, f55r, f56r, f56v, f58r, f58v, f67r1, f67r2, f67v2, f68r2, f68r3, f68v1, f68v2, f69v, f70r1, f70r2, f70v2, f72r1, f76r, f76v, f77r, f79r, f79v, f81r, f82v, f84r, f85r1, f85r2, f86v3, f86v5, f86v6, f88r, f89r1, f89r2, f89v1, f90r1, f90r2, f90v1, f93r, f93v, f94r, f95r1, f95r2, f96r, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r (Erstbeleg), f1v (P.6, P.8, P.9), f2r (P.5, P.7, P.9), f2v, f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f14r, f14v, f15r, f15v, f16v, f17r, f17v, f18r, f19r, f19v, f20r, f20v, f21r, f21v, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f31v, f32r, f32v, f35r, f35v, f36r, f36v, f37r, f37v, f38v, f39r, f39v, f41v, f42r, f42v, f44r, f44v, f45r, f45v, f46r, f47r, f47v, f48r, f49r, f49v, f51v, f52v, f53r, f53v, f54r, f54v, f55r, f56r, f56v, f58r, f58v, f67r1, f67r2, f67v2, f68r2, f68r3, f68v1, f68v2, f69v, f70r1, f70r2, f70v2, f72r1, f76r, f76v, f77r, f79r, f79v, f81r, f82v, f84r, f85r1, f85r2, f86v3, f86v5, f86v6, f88r, f89r1, f89v1, f90r1, f90r2, f90v1, f93r, f93v, f94r, f95r1, f95r2, f96r, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -586,7 +583,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42r, f42v, f43v, f44r, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85r1, f85v2, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f95r2, f96r, f96v, f99r, f100r, f100v, f101r1, f101v2, f102v1, f103r, f104v, f105v, f106v, f107r, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v, fRos
+- **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42r, f42v, f44r, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85r1, f85v2, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f95r2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v1, f103r, f104v, f105v, f106v, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v, fRos
 - **Zugehörige Regeln:** R2, R15, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -600,7 +597,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Stammform: chor
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.9 (H/C/F 3/3, Erstbeleg), f8v P.3 (H/F/U 3/4), f21r P.4 (H/C/F 3/3), f22v, f30r, f30v, f36v, f37r, f47v, f73v, f99r, f100v
+- **Folio-Referenz:** f6r P.9 (H/C/F 3/3, Erstbeleg), f8v P.3 (H/F/U 3/4), f20v P.11 (C/F/U 3/4), f21r, f22v, f30r, f30v, f36v, f37r, f47v, f73v, f99r, f100v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -614,7 +611,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg), f16v P.4 (H/C/F 3/3), f20r P.2 (H/C/F 3/3), f42v, f56r, f70r2, f70v2, f93r
+- **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg), f16v P.4 (H/C/F 3/3), f20r P.2 (H/C/F 3/3), f42v, f56r, f70r2, f70v2
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -628,7 +625,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: chey
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.19, P4.22, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9r, f9v, f10r, f10v, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f22v, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f77v, f78r, f78v, f79r, f81v, f85r1, f85r2, f85v2, f86v3, f86v6, f88r, f89r2, f90v2, f94r, f95r1, f95v1, f99v, f101r1, f102v2, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r, fRos
+- **Folio-Referenz:** f1r (P3.19, P4.22, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9v, f10r, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f78r, f78v, f79r, f81v, f85r1, f85r2, f85v2, f86v3, f86v6, f88r, f89r2, f90v2, f94r, f95r1, f95v1, f99v, f101r1, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r, fRos
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -642,7 +639,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f40v, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f58v, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
+- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f58v, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -656,7 +653,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: dy
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r (P.4, P.6), f9r P.8 (H/C/F 3/3), f10r, f11r, f13r, f13v, f14v, f16r, f17v, f20v, f29v, f32v, f35v, f38v, f39r, f42v, f44r, f45v, f47v, f49v, f50v, f53v, f56v, f57v, f66r, f68r3, f69r, f69v, f70r2, f72r2, f75v, f76r, f77r, f78r, f78v, f83v, f85v2, f96r, fRos
+- **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.8 (H/C/F 3/3), f13r, f13v, f17v, f20v, f32v, f35v, f38v, f39r, f42v, f44r, f45v, f49v, f50v, f53v, f56v, f57v, f66r, f69r, f69v, f70r2, f72r2, f76r, f78v, f85v2, f96r, f102r2, fRos
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -684,7 +681,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f1v (P.3, P.10), f2r (P.4, P.11), f3r, f5v, f6v, f8v, f9r, f13v, f16r, f16v, f17v, f18r, f19r, f21v, f23r, f23v, f24r, f26r, f27r, f30v, f31r, f32r, f33v, f34r, f35r, f35v, f36v, f39r, f39v, f40r, f41v, f42r, f43r, f45r, f46r, f48r, f49v, f51r, f53r, f54r, f54v, f55r, f56r, f56v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f103r, f103v, f104r, f104v, f105r, f105v, f106v, f107r, f107v, f108r, f108v, f111r, f112r, f113v, f114r, f114v, f115r
+- **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f1v (P.3, P.10), f2r P.11 (H/C/F 3/3), f3r, f5v, f6v, f8v, f9r, f13v, f16v, f18r, f19r, f21v, f23r, f23v, f24r, f26r, f27r, f30v, f31r, f32r, f33v, f34r, f35r, f35v, f36v, f39r, f39v, f40r, f42r, f43r, f45r, f46r, f48r, f49v, f51r, f53r, f54r, f54v, f55r, f56r, f56v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f103r, f103v, f104r, f104v, f105r, f105v, f106v, f107r, f107v, f108r, f108v, f111r, f112r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -698,7 +695,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1v P.4 (H/C/F 3/3, Erstbeleg), f3r (P.2, P.6), f6r P.3 (C/F 2/3), f6v, f8r, f11v, f14v, f22v, f23r, f23v, f24r, f27r, f32r, f33r, f33v, f34r, f40r, f41r, f41v, f42v, f43r, f44r, f46r, f46v, f47r, f48r, f49v, f50v, f51r, f52r, f52v, f53v, f54r, f54v, f55r, f57r, f58r, f58v, f65r, f67r1, f67v2, f68v2, f70r1, f70r2, f77r, f78r, f78v, f79r, f82r, f84r, f84v, f85r1, f86v4, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f99r, f99v, f102v1, f104r, f104v, f105r, f108v, f111r, f112r, f114r, f114v, f115r
+- **Folio-Referenz:** f1v P.4 (H/C/F 3/3, Erstbeleg), f3r (P.2, P.6), f6v P.5 (H/C/F/U 4/4), f8r, f11v, f14v, f22v, f23r, f23v, f24r, f27r, f32r, f33v, f34r, f40r, f41r, f41v, f42v, f43r, f44r, f46r, f46v, f47r, f48r, f49v, f51r, f52r, f52v, f53v, f54r, f55r, f58r, f58v, f65r, f67r1, f67v2, f68v2, f70r1, f70r2, f77r, f78r, f78v, f79r, f82r, f84r, f84v, f85r1, f86v4, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f99r, f99v, f102v1, f104r, f104v, f105r, f108v, f111r, f112r, f114r, f114v, f115r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -712,7 +709,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.18, P4.23, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90v2, f93v, f94r, f94v, f95r1, f95v1, f95v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r, fRos
+- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v2, f93v, f94r, f94v, f95r1, f95v1, f95v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r, fRos
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -726,7 +723,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f19v P.2 (H/C/F/U 4/4, Erstbeleg), f115r P.8 (H/F 2/2)
+- **Folio-Referenz:** f19v P.2 (H/C/F/U 4/4, Erstbeleg), f75r P.33 (H/C/F 3/4), f115r P.8 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -740,7 +737,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.4, P.7, P.9, Erstbeleg), f3v P.2 (H/C/D/F/U 5/5), f6v P.7 (H/C/F/U 4/4), f7v, f8r, f8v, f13r, f14r, f14v, f15r, f17v, f20r, f22r, f23r, f23v, f24r, f25v, f28r, f29v, f32r, f36r, f36v, f39r, f39v, f42r, f45r, f45v, f48r, f49v, f53r, f54r, f66r, f66v, f67r1, f68r3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v4, f88r, f89r2, f89v2, f93r, f95r2, f96r, f99v, f101r1, f102r1, f102r2, f102v2, f105v, f106r, f114r, f114v, f115v, f116r
+- **Folio-Referenz:** f1v (P.4, P.7, P.9, Erstbeleg), f3v P.2 (H/C/D/F/U 5/5), f6v P.7 (H/C/F/U 4/4), f7v, f8r, f8v, f13r, f14r, f14v, f15r, f17v, f20r, f22r, f23r, f23v, f24r, f25v, f28r, f29v, f32r, f36v, f42r, f45r, f45v, f48r, f49v, f53r, f54r, f66r, f66v, f67r1, f68r3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v4, f88r, f89r2, f89v2, f93r, f95r2, f96r, f99v, f101r1, f102r1, f102r2, f102v2, f105v, f106r, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -782,7 +779,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.4 (H/C/F 3/3, Erstbeleg), f4v P.7 (H/F/U 3/4), f5r (P.1, P.3, P.6), f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f26v, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f67v1, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f94v, f95r1, f95v2, f96r, f99r, f99v, f100v, f101r1, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v, f115r, fRos
+- **Folio-Referenz:** f2r P.4 (H/C 2/3, Erstbeleg), f5r (P.1, P.6), f6v (P.11, P.17), f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f94v, f95r1, f95v2, f96r, f99r, f99v, f100v, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v, f115r, fRos
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -796,10 +793,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** CAULIS-Marker
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f20v P.5 (H/C/F/U 4/4, Erstbeleg), f65v P.1 (H/C 2/2), f101v2 P.1 (H/F/U 3/3), f102r1, f107r
+- **Folio-Referenz:** f65v P.1 (H/C 2/2, Erstbeleg), f101v2 P.1 (H/F/U 3/3), f102r1 P.8 (H/F/U 3/3), f107r
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: kaiim
 
@@ -824,7 +821,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f31v P.10 (H/C/F 3/3), f34r P.15 (H/C/F 3/3), f39r, f39v, f40r, f43r, f45r, f46r, f48r, f50r, f50v, f55v, f58r, f58v, f73r, f75r, f76r, f78r, f79v, f81v, f85r1, f86v5, f86v6, f94r, f95r2, f103r, f104r, f105r, f105v, f106v, f107r, f107v, f108v, f111r, f112r, f112v, f113r, f113v, f114r, f115v
+- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f31v P.10 (H/C/F 3/3), f39r P.13 (H/C/F/U 4/4), f39v, f40r, f43r, f45r, f46r, f48r, f50r, f50v, f55v, f58r, f58v, f73r, f75r, f78r, f79v, f81v, f85r1, f86v5, f86v6, f94r, f95r2, f103r, f104r, f105r, f105v, f106v, f107r, f108v, f111r, f112v, f113r, f113v, f114r, f115v
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -838,7 +835,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.6, P.9), f8r, f8v, f14r, f14v, f15r, f16r, f21r, f28r, f37r, f43v, f45r, f45v, f47v, f49v, f51r, f52v, f54r, f54v, f56v, f58v, f72r1, f75r, f75v, f84v, f87r, f88r, f89v1, f99r, f101r1, f101v2, f105v, f107v, f112r, f114r, f115v
+- **Folio-Referenz:** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r P.9 (H/C/F 3/3), f8r, f8v, f14r, f14v, f15r, f16r, f21r, f28r, f37r, f43v, f45r, f45v, f47v, f49v, f51r, f52v, f54r, f54v, f56v, f58v, f72r1, f75r, f84v, f87r, f88r, f99r, f101r1, f101v2, f105v, f115v
 - **Aliase:** chol
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
@@ -853,7 +850,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurztitel nach P1
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r T1.8 (H/C 2/3, Erstbeleg), f9r P.9 (H/C/F 3/3), f20r P.7 (H/C 2/3)
+- **Folio-Referenz:** f8r T1.8 (H/C 2/3, Erstbeleg), f9r P.9 (H/F 2/3)
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
@@ -867,10 +864,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Suffix-Morphem / vgl.: dy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f4v (P.6, P.12, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f20r, f33r, f34r, f34v, f37r, f37v, f39v, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f70r2, f70v2, f75v, f79r, f81r, f85v2, f86v5, f86v6, f89r2, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r, f113r, fRos
+- **Folio-Referenz:** f4v P.12 (H/C/F/U 4/4, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f33r, f34r, f34v, f37v, f39v, f40r, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f69v, f70r2, f70v2, f72v2, f79r, f85v2, f86v5, f86v6, f89r2, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r, fRos
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: oky
 
@@ -881,7 +878,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: okeey
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f3r P.8 (H/C/F 3/3), f8v P.13 (H/C/F/U 4/4), f9v, f10r, f11v, f14v, f19v, f21r, f21v, f22r, f22v, f24r, f29r, f31v, f33v, f34r, f36v, f37r, f38r, f38v, f39r, f40r, f40v, f42v, f43v, f44r, f45r, f45v, f50r, f50v, f52r, f53v, f54r, f54v, f55v, f56v, f58v, f66r, f68r1, f68r2, f68r3, f69r, f70v2, f71r, f72v3, f73r, f73v, f76r, f78r, f79r, f79v, f80r, f81r, f81v, f82v, f86v5, f86v6, f87v, f88r, f89r2, f93v, f94r, f94v, f95r1, f99r, f102r2, f102v2, f103r, f103v, f105r, f106r, f106v, f107v, f113v, f114v, f115v, f116r
+- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f3r P.8 (H/C/F 3/3), f8v P.13 (H/C/F/U 4/4), f9v, f10r, f11v, f14v, f19v, f21r, f21v, f22r, f22v, f24r, f29r, f31v, f33v, f34r, f36v, f37r, f38r, f38v, f39r, f40r, f40v, f42v, f43v, f44r, f45r, f45v, f50r, f50v, f52r, f53v, f54r, f54v, f55v, f56v, f58v, f66r, f68r1, f68r2, f68r3, f68v3, f69r, f70v2, f71r, f72v3, f73r, f73v, f76r, f78r, f79v, f80r, f81r, f81v, f82v, f86v5, f86v6, f87v, f88r, f89r2, f93v, f94r, f94v, f95r1, f99r, f102r2, f102v2, f103r, f103v, f105r, f106r, f106v, f107v, f113v, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -909,7 +906,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/C/F 3/3), f3r (P.9, P.15, P.20), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f45r, f45v, f46v, f48v, f50r, f50v, f51r, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f68v3, f70r2, f71v, f72r3, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80v, f81r, f81v, f82r, f82v, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f89r2, f89v1, f89v2, f90v1, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/C/F 3/3), f3r (P.9, P.15), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f45r, f46v, f48v, f50r, f50v, f51r, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f68v3, f70r2, f71v, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f83r, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f89r2, f89v1, f89v2, f90v1, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -923,7 +920,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: oty
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg), f24v P.13 (H/C/F/U 4/4), f43v P.7 (H/C/U 3/4), f67r1, f69r, f69v, f76r, f80v, f85v2, f105r, fRos
+- **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg), f43v P.7 (H/C/U 3/4), f67r1 (R.1, R.2), f69r, f76r, f80v, f85v2, f105r, f113v, fRos
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -951,8 +948,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44r, f44v, f48r, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75r, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85r1, f85v2, f86v5, f86v6, f87v, f88v, f89r2, f89v2, f90v1, f93r, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v, fRos
-- **Zugehörige Regeln:** R2, R19, R43
+- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44v, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75r, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85r1, f85v2, f86v5, f86v6, f87v, f88v, f89r2, f89v2, f90v1, f93r, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v, fRos
+- **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -965,7 +962,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon / Präfixform: qoty
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.5 (H/C/F 3/4, Erstbeleg), f9v (P.2, P.4, P.10), f10r P.2 (H/C/F 3/3), f10v, f13v, f14v, f15v, f16v, f19v, f20v, f21r, f22r, f22v, f23r, f27r, f29r, f32r, f36v, f37r, f37v, f43r, f45r, f45v, f46v, f50v, f51r, f52r, f52v, f53r, f53v, f56r, f57v, f58r, f66v, f67v1, f68r3, f68v3, f69v, f70r1, f70v2, f71v, f72v2, f72v3, f73v, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82v, f84r, f86v3, f86v4, f86v5, f93v, f94v, f95r1, f95r2, f95v1, f96r, f99v, f103r, f103v, f106r, f106v, f107r, f107v, f111r, f112r, f112v, f113r, f114r, f115v, f116r
+- **Folio-Referenz:** f6v P.5 (H/C/F 3/4, Erstbeleg), f9v (P.2, P.4, P.10), f13v P.6 (H/C/F 3/3), f14v, f15v, f16v, f19v, f20v, f21r, f22r, f22v, f23r, f27r, f29r, f32r, f36v, f37r, f37v, f43r, f45r, f45v, f46v, f50v, f51r, f52r, f52v, f53r, f53v, f56r, f58r, f66v, f67v1, f68v3, f69v, f70r1, f70v2, f71v, f72v2, f72v3, f73v, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82v, f84r, f86v3, f86v4, f86v5, f93v, f94v, f95r1, f95r2, f95v1, f96r, f99v, f103r, f103v, f106r, f106v, f107r, f107v, f111r, f112r, f112v, f113r, f114r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -979,10 +976,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Sprache A
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f14r P.1 (H/C/F 3/3, Erstbeleg), f26r P.7 (H/F 2/3), f42r P2.7 (H/C/F 3/3), f42v, f113r
+- **Folio-Referenz:** f26r P.7 (H/F 2/3, Erstbeleg), f42r P2.7 (H/C/F 3/3), f42v P.1 (C/F 2/3)
 - **Zugehörige Regeln:** R2, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: pol
 
@@ -1021,7 +1018,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.3 (H/F 2/3, Erstbeleg), f75r P.25 (H/C/F/V 4/4), f80r P.38 (H/F/V 3/4), f82r, f84r, f104v, f106r, f107v, f108r, f112r, f113v, f114r, f115r
+- **Folio-Referenz:** f9r P.3 (H/F 2/3, Erstbeleg), f75r P.25 (H/C/F/V 4/4), f80r P.38 (H/F/V 3/4), f82r, f84r, f104v, f106r, f107v, f108r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1049,7 +1046,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2–P.10, ×4), f3r (P.5, P.16, P.20), f3v, f4r, f4v, f5r, f6r, f6v, f7r, f8r, f9r, f11r, f11v, f13r, f14r, f15r, f15v, f16r, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f26v, f27r, f29v, f31r, f32v, f33r, f34r, f34v, f35r, f35v, f36r, f36v, f37v, f38r, f38v, f40v, f41v, f42r, f42v, f43v, f45v, f46r, f46v, f49v, f51r, f51v, f52r, f52v, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f75r, f75v, f76r, f76v, f77r, f78r, f79r, f80r, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85v2, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f104r, f104v, f105v, f111r, f112r, f113r, f114r, f116r, fRos
+- **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2, P.8), f2v P.5 (H/C/U 3/4), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f9r, f11r, f11v, f13r, f14r, f15r, f15v, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f29v, f31r, f31v, f32v, f33r, f34v, f35r, f35v, f36r, f36v, f37v, f38v, f41v, f42r, f42v, f45v, f46r, f49v, f51r, f51v, f52r, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f75v, f76r, f76v, f77r, f78r, f78v, f80r, f84v, f85v2, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v2, f104r, f104v, f105v, f112r, f113r, f114r, f116r, fRos
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1063,7 +1060,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** pharmakologisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.5 (C/F/N/X/U 5/6, Erstbeleg), f8r P3.19 (H/C/F 3/3), f26v P.7 (H/C/F/U 4/4), f31v, f34r, f66r, f68v1, f76v, f85r1, f85v2, f86v5, f86v6, f89v1, f89v2, f104v, f106v, f107r, f108v, f111v, f114r, fRos
+- **Folio-Referenz:** f1r P1.5 (C/F/N/X/U 5/6, Erstbeleg), f8r P3.19 (H/C/F 3/3), f26v (P.1, P.7), f31v, f34r, f66r, f68v1, f76v, f85r1, f85v2, f86v5, f86v6, f89v1, f89v2, f104v, f106v, f107r, f108v, f111v, f114r, fRos
 - **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1091,7 +1088,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f6v P.1 (H/F/U 3/5, Erstbeleg), f8v P.2 (H/C/F/U 4/4), f17v P.17 (H/F 2/3), f24r, f26r, f33v, f42v, f54r, f57r, f58r, f67r1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f80v, f81r, f82v, f83r, f83v, f84r, f85r1, f86v3, f86v4, f86v6, f88r, f89v1, f89v2, f93v, f96v, f99r, f100r, f101r1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f112r, f113r, f113v, f116r
+- **Folio-Referenz:** f6v P.1 (H/F/U 3/5, Erstbeleg), f8v P.2 (H/C/F/U 4/4), f17v P.17 (H/F 2/3), f24r, f26r, f33v, f42v, f54r, f57r, f57v, f58r, f67r1, f68v2, f68v3, f69r, f69v, f75r, f76r, f76v, f77r, f80v, f81r, f81v, f82v, f83r, f83v, f85r1, f86v3, f86v4, f86v6, f88r, f89v1, f89v2, f93v, f96v, f99r, f100r, f101r1, f102v1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f112r, f113r, f113v, f116r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1147,7 +1144,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Biblisches Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r (P.9, P.11, Erstbeleg), f4r P.1 (H/C/F 3/3), f4v P.5 (H/C/F/U 4/4), f7r, f8r, f15r, f21r, f26r, f26v, f29r, f30v, f31r, f33v, f42v, f43v, f44r, f47v, f51v, f53v, f54r, f57r, f58r, f58v, f66v, f67v1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f82r, f83r, f84r, f86v3, f86v4, f86v6, f89r1, f89r2, f89v1, f89v2, f90v2, f96v, f99r, f100r, f101r1, f101v2, f102r1, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f115v, f116r, f116v
+- **Folio-Referenz:** f2r (P.9, P.11, Erstbeleg), f4r P.1 (H/C/F 3/3), f4v P.5 (H/C/F/U 4/4), f7r, f8r, f15r, f21r, f26r, f26v, f29r, f30v, f31r, f33v, f42v, f44r, f47v, f51v, f53v, f54r, f57r, f58r, f58v, f66v, f67v1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f83r, f84r, f86v3, f86v4, f86v6, f89r1, f89r2, f89v1, f89v2, f90v2, f96v, f99r, f100r, f101r1, f101v2, f102r1, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f115v, f116r, f116v
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1161,7 +1158,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheor
 - **Sprachschicht:** Jüdisch-Aramäisch / Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f4v (P.2, P.10), f6r P.8 (H/C 2/3), f10v, f26r, f31v, f43v, f49v, f51v, f58v, f66v, f68v1, f70r2, f70v1, f71v, f85r2, f87r, f88v, f89r1, f90r2, f93r, f96r, f102r1, f102r2, f102v1, f102v2, f104r, f105r, f105v, f106r, f106v, f108v, f111r, f111v, f113r, f114r, f115r, f115v
+- **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f4v (P.2, P.10), f6r P.8 (H/C 2/3), f10v, f26r, f31v, f42v, f43v, f49v, f51v, f58v, f66v, f68v1, f70r2, f70v1, f71v, f85r2, f87r, f88v, f89r1, f90r2, f93r, f96r, f102r1, f102r2, f102v1, f104r, f105r, f105v, f106r, f106v, f108v, f111r, f111v, f113r, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1203,7 +1200,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: shol
 - **Sprachschicht:** Biblisches Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f4r P.1 (H/C/F 3/3), f17v P.13 (H/C/F 3/3), f21r, f28v, f31r, f41v, f46r, f46v, f52v, f58r, f58v, f66r, f68r2, f70r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v2, f90r1, f90v1, f90v2, f93v, f96r, f99r, f99v, f101r1, f102r1, f102v1, f103r, f103v, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f113r, f113v, f114v, f115r, f115v
+- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f4r P.1 (H/C/F 3/3), f17v P.13 (H/C/F 3/3), f21r, f28v, f31r, f46r, f46v, f52v, f58r, f58v, f66r, f68r2, f70r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v2, f90r1, f90v1, f90v2, f93v, f96r, f99r, f101r1, f102r1, f102v1, f103r, f103v, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f113r, f113v, f114v, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1217,7 +1214,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2r P.13 (H/C/F 3/3), f2v (P.2, P.4), f3r, f3v, f4v, f5r, f7v, f8r, f8v, f10v, f13v, f14r, f15r, f15v, f16r, f17v, f20r, f20v, f21r, f21v, f22v, f23v, f24v, f25r, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f37r, f37v, f38r, f38v, f42r, f42v, f44r, f45r, f45v, f47r, f47v, f49r, f49v, f54r, f55r, f56r, f56v, f58v, f68v1, f68v3, f69r, f70r2, f72r1, f72v3, f86v4, f87r, f90r1, f93r, f95v1, f100r, f101r1, f102v1, f102v2, f103v, f104v, f105v, f106r, f107v, f108r, f111v, f114v, f115v
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2r P.13 (H/C/F 3/3), f2v (P.2, P.4), f3r, f3v, f4v, f5r, f7v, f8r, f8v, f10v, f13v, f15r, f15v, f16r, f17v, f20r, f20v, f21r, f21v, f22v, f23v, f24v, f25r, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f37r, f37v, f38r, f38v, f42r, f42v, f44v, f45v, f47r, f47v, f49r, f49v, f54r, f55r, f56r, f56v, f58v, f68v1, f68v3, f69r, f70r2, f72r1, f72v3, f86v4, f87r, f90r1, f95v1, f100r, f101r1, f102v1, f102v2, f103v, f104v, f105v, f106r, f107v, f108r, f111v, f114v, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1231,7 +1228,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f24v P.1 (H/C/F/U 4/4), f27r P.1 (H/C/F/U 4/4), f28r, f34r, f56v, f86v5, f104v, f105r, f114v, f115r
+- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f24v P.1 (H/C/F/U 4/4), f27r P.1 (H/C/F/U 4/4), f28r, f34r, f86v5, f104v, f105r, f114v, f115r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1259,7 +1256,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Aramäisch / Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f2r (P.2, P.7), f3r P.15 (H/C/F 3/3), f4r, f4v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f11r, f13v, f14r, f15r, f16r, f17r, f18r, f19r, f23v, f28r, f28v, f29r, f29v, f30r, f30v, f32v, f34v, f35r, f36r, f37r, f39v, f42r, f44v, f45r, f45v, f46r, f49r, f50v, f52r, f52v, f56v, f58v, f66r, f77r, f81r, f84v, f85r1, f86v3, f86v5, f86v6, f88v, f89r2, f93r, f94r, f95v2, f99r, f100r, f101r1, f104v, f106r, f106v, f108r, f113r, f115v
+- **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f2r (P.2, P.7), f3r P.15 (H/C/F 3/3), f4r, f4v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f11r, f13v, f14r, f15r, f16r, f17r, f18r, f23v, f28r, f28v, f29r, f29v, f30r, f30v, f32v, f34v, f35r, f36r, f37r, f39v, f42r, f44v, f45r, f45v, f46r, f49r, f50v, f52r, f52v, f56v, f58v, f66r, f77r, f81r, f84v, f85r1, f86v3, f86v5, f86v6, f88v, f93r, f94r, f95v2, f99r, f100r, f101r1, f104v, f106r, f106v, f108r, f113r, f115v
 - **Zugehörige Regeln:** R2, R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1274,7 +1271,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f82v P.29 (H/C/F/V 4/4), f85r1 P.33 (H/F 2/2), f112r
-- **Zugehörige Regeln:** R43
+- **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
@@ -1287,7 +1284,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Zeilenanfang (Folgezeile, vor -dy/-y-Formen)
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P1.6 (H/C/F 3/3, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f15r P.4 (H/C/F/U 4/4), f23v, f30v, f37v, f42r, f49v, f52v, f54r, f67r1, f68r3, f69r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84r, f84v, f86v5, f87r, f89v1, f90v1, f93r, f93v, f95v2, f96r, f99r, f99v, f100v, f102r1, f102r2, f102v1, f104v, f106v, f111v, f113v, f115r
+- **Folio-Referenz:** f8r P1.6 (H/C/F 3/3, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f15r P.4 (H/C/F/U 4/4), f23v, f30v, f37v, f42r, f49v, f52v, f54r, f67r1, f68r3, f69r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84r, f84v, f86v5, f87r, f89v1, f90v1, f93r, f93v, f95v2, f99r, f99v, f100v, f102r1, f102r2, f102v1, f104v, f106v, f111v, f115r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1301,7 +1298,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** uncertain
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.3 (C/F/U 3/5, Erstbeleg), f8v P.3 (H/C/F/U 4/4), f9r P.6 (H/C/F 3/3), f14r, f16v, f17v, f22r, f25r, f29v, f30r, f36r, f38r, f42v, f45v, f47r, f47v, f66r, f66v, f76v, f80r, f83r, f89r2, f90v1, f96v, f99r, f101v2, f102r1, f102v2, f105v, f112r
+- **Folio-Referenz:** f1r P1.3 (C/F/U 3/5, Erstbeleg), f8v P.3 (H/C/F/U 4/4), f9r P.6 (H/C/F 3/3), f14r, f16v, f17v, f22r, f25r, f29v, f30r, f36r, f38r, f42v, f45v, f47r, f47v, f66r, f66v, f76v, f80r, f83r, f89r2, f90v1, f96v, f101v2, f102r1, f102v2, f105v, f112r
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1329,7 +1326,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f34r P.8 (H/C/F 3/3, Erstbeleg), f45v P.5 (H/C/F/G 4/4), f54v P.14 (H/C/F 3/3), f69r, f86v3, f94v
+- **Folio-Referenz:** f34r P.8 (H/C/F 3/3, Erstbeleg), f54v P.14 (H/C/F 3/3), f69r R.5 (H/U/V 3/3), f86v3, f94v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -1357,8 +1354,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Präfixform: qotor
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f10v P.4 (H/C/F/U 4/4), f15v P.7 (H/C/F/U 4/4), f36r, f40r, f47r, f48v, f54r, f69r, f80r, f80v, f84r, f86v5, f89v1, f90r1, f93r, f95r2, f96r, f102r2, f105v
-- **Zugehörige Regeln:** R2, R42, R43
+- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f15v P.7 (H/C/F/U 4/4), f36r P.2 (H/C/F 3/3), f40r, f47r, f48v, f54r, f69r, f80r, f80v, f84r, f86v5, f89v1, f90r1, f93r, f95r2, f96r, f102r2, f105v
+- **Zugehörige Regeln:** R2, R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
@@ -1415,7 +1412,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f6v P.2 (H/C/F/U 4/4), f7r P.10 (H/C/F 3/3), f11v, f13r, f14r, f14v, f16v, f17r, f18r, f19r, f26r, f32v, f33v, f34r, f34v, f39r, f39v, f40v, f41r, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f51r, f54v, f55r, f55v, f66r, f66v, f68v3, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f84r, f84v, f86v4, f86v5, f88v, f89r2, f94v, f95r1, f95r2, f95v2, f102r2, f102v2, f103r, f103v, f104r, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114v, f116r
+- **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f6v P.2 (H/C/F/U 4/4), f7r P.10 (H/C/F 3/3), f11v, f13r, f14r, f14v, f16v, f17r, f18r, f19r, f26r, f32v, f33v, f34r, f34v, f39r, f39v, f40v, f41r, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f51r, f55r, f55v, f66r, f66v, f68v3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f84r, f84v, f86v4, f86v5, f88v, f89r2, f94v, f95r1, f95r2, f95v2, f102r2, f102v2, f103r, f103v, f104r, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1505,7 +1502,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Morphologie unsicher, evtl. Suffix -ky parallel zu oky
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f9r P.7 (H/C/F 3/3), f11v P.4 (H/C/F/U 4/4), f47v, f69r
+- **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f9r P.7 (H/C/F 3/3), f10v P.7 (H/C/U 3/4), f11v, f47v, f69r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -1520,7 +1517,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch / 19 Folios; Erstbeleg f1r; parallel zu opchy/qopchy; c-Schreibung statt ch- ungeklärt / Parallelform: opchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f4v P.7 (H/F/U 3/4), f9r, f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f93v, f114r
+- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.3 (H/C/F 3/3), f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f93v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1535,7 +1532,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: dair
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f18v P.5 (H/F/U 3/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f31r P.9 (H/C/F 3/3), f37r, f52v, f54r, f57r, f57v, f66r, f67r1, f68r3, f68v2, f70r2, f70v2, f86v3, f99v, f106r
+- **Folio-Referenz:** f18v P.5 (H/F/U 3/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f31r P.9 (H/C/F 3/3), f37r, f54r, f57r, f66r, f67r1, f68r3, f68v2, f70r2, f70v2, f86v3, f99v, f106r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1565,7 +1562,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f30v, f31v, f32r, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f75r, f82r, f82v, f83r, f83v, f85r1, f85r2, f85v2, f86v3, f86v6, f87v, f88v, f89r2, f89v2, f90r1, f93v, f100v, f101v2, f102v1, f103r, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v, fRos
+- **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f31v, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f75r, f82v, f83v, f85r1, f85r2, f85v2, f86v3, f86v6, f87v, f88v, f89r2, f89v2, f90r1, f93v, f100v, f101v2, f102v1, f103r, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v, fRos
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -1730,7 +1727,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f6v P.4 (H/C/D/F/U 5/5), f8r P1.2 (H/C/F 3/3), f9r, f10r, f11v, f13r, f13v, f15r, f18v, f20r, f27r, f27v, f35v, f36r, f44r, f47v, f51r, f53v, f68r2, f69v, f72v2, f77v, f79r, f90r1
+- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f6v P.4 (H/C/D/F/U 5/5), f8r P1.2 (H/C/F 3/3), f9r, f10r, f11v, f13r, f13v, f14v, f15r, f18v, f20r, f27r, f27v, f35v, f36r, f44r, f47v, f53v, f68r2, f69v, f72v2, f77v, f79r, f90r1
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -1896,7 +1893,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26r P.5 (H/C/F 3/3, Erstbeleg), f82r P2.18 (H/C/F/V 4/4), f84r P.2 (H/C/F/V 4/4), f94v
+- **Folio-Referenz:** f26r P.5 (H/C/F 3/3, Erstbeleg), f84r P.2 (H/C/V 3/4), f94v P.3 (H/F 2/2)
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -1941,7 +1938,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.13 (H/C/F 3/3, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f4v P.9 (H/C/F/U 4/4), f10r, f14v, f16v, f18r, f19v, f20v, f21r, f24v, f34v, f36v, f42v, f43v, f44v, f45r, f46v, f49r, f49v, f70r2, f70v1, f75r, f76r, f77r, f78v, f79r, f80r, f80v, f81r, f82v, f83v, f84r, f86v3, f89v2, f94v, f95r1, f95v1, f103r, f103v, f104r, f106v, f107v, f111r, f111v, f112r, f112v, f113v, f115v, f116r
+- **Folio-Referenz:** f2r P.13 (H/C/F 3/3, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f4v P.9 (H/C/F/U 4/4), f10r, f14v, f16v, f18r, f19v, f20v, f21r, f24v, f34v, f36v, f42v, f43v, f44v, f45r, f46r, f46v, f49r, f49v, f70r2, f70v1, f75r, f76r, f77r, f78v, f79r, f80r, f80v, f81r, f82v, f83v, f84r, f86v3, f89v2, f94v, f95r1, f95v1, f103r, f103v, f104r, f106v, f107v, f111r, f111v, f112r, f112v, f113v, f115v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -1956,7 +1953,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.7 (H/C/D/F/U 5/5, Erstbeleg), f8r P3.16 (H/C/F 3/3), f19v T.13 (H/C/F/U 4/4), f42v, f113v
+- **Folio-Referenz:** f2v P.7 (H/C/D/F/U 5/5, Erstbeleg), f19v T.13 (H/C/F/U 4/4), f42v P.10 (H/C/F 3/3), f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -1986,7 +1983,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f6v P.1 (H/C/D/F/U 5/5), f8v, f17r, f23v, f28v, f30r, f35r, f35v, f46r, f53v, f58r, f68v1, f69v, f70r1, f79r, f83v, f86v3, f86v6, f88r, f89v1, f89v2, f101r1, f104r, f106r, f107r, f108v, f111v, f112v, f113r, f114v, f116r
+- **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f6v P.1 (H/C/D/F/U 5/5), f8v, f17r, f23v, f28v, f30r, f35r, f35v, f46r, f53v, f58r, f68v1, f69v, f70r1, f76r, f79r, f83v, f86v3, f86v6, f88r, f89v1, f89v2, f101r1, f104r, f106r, f107r, f108v, f111v, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2001,7 +1998,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26r (P.2, P.7, Erstbeleg), f26v (P.2, P.3, P.6), f31r (P.7, P.14), f31v, f32r, f33v, f34r, f34v, f39r, f39v, f40r, f40v, f41r, f41v, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f55v, f57r, f65v, f66r, f66v, f68r3, f68v3, f70r2, f70v2, f72r3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f89r1, f94r, f94v, f95r1, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f26r (P.2, P.7, Erstbeleg), f26v (P.2, P.3, P.6), f31r (P.4, P.7, P.14), f31v, f32r, f33v, f34r, f34v, f39r, f39v, f40r, f40v, f41r, f41v, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f55v, f57r, f65v, f66r, f66v, f68r3, f68v3, f70r2, f70v2, f72r3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f89r1, f94r, f94v, f95r1, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Aliase:** kedy
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
@@ -2077,7 +2074,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Heilungszeichen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/C/F 3/3), f3v P.6 (H/C/F/U 4/4), f4v, f5r, f7v, f8v, f14r, f15v, f17v, f21r, f24r, f24v, f28v, f29r, f30r, f31v, f39v, f47v, f49v, f51r, f52v, f54v, f58r, f66r, f67r1, f68r1, f68r2, f68r3, f69r, f71v, f72r1, f72v3, f76r, f76v, f78v, f79r, f82r, f83v, f84r, f86v6, f87r, f87v, f88r, f88v, f89r2, f89v1, f89v2, f90v1, f94r, f96v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f104r, f104v, f106r, f107r, f107v, f113v, f114v, f115r
+- **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/C/F 3/3), f3v P.6 (H/C/F/U 4/4), f4v, f5r, f7v, f8v, f14r, f15v, f17v, f21r, f24r, f24v, f28v, f29r, f30r, f31v, f39v, f47v, f49v, f51r, f52v, f54v, f58r, f66r, f67r1, f68r1, f68r2, f68r3, f71v, f72r1, f72v3, f76r, f76v, f78v, f79r, f82r, f83v, f84r, f86v6, f87r, f87v, f88r, f88v, f89r2, f89v1, f89v2, f90v1, f94r, f96v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f104r, f104v, f106r, f107v, f113v, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -2107,7 +2104,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7r P.9 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f35r P.10 (H/C/F 3/3), f47v
+- **Folio-Referenz:** f7r P.9 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f35r P.10 (H/C 2/3), f47v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -2167,8 +2164,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.2, P.8, P.10, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f5r P.1 (H/C/F 3/3), f8r, f9v, f11r, f14r, f15v, f16v, f21v, f33v, f34r, f38r, f38v, f39v, f42r, f43r, f43v, f44r, f46r, f47v, f48v, f49r, f50r, f50v, f51r, f54v, f55r, f56r, f58r, f66r, f66v, f68v2, f68v3, f70r1, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89v1, f89v2, f90r1, f90v2, f93r, f93v, f95v1, f95v2, f99r, f99v, f102r2, f104r, f104v, f106r, f106v, f107r, f107v, f111r, f112r, f113r, f113v, f114r, f115r, f115v
-- **Zugehörige Regeln:** R2, R41, R43
+- **Folio-Referenz:** f1v (P.2, P.8, P.10, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f5r P.1 (H/C/F 3/3), f8r, f9v, f11r, f14r, f15v, f16v, f21v, f33v, f34r, f38v, f39v, f42r, f43r, f43v, f44r, f46r, f47v, f48v, f49r, f50r, f50v, f51r, f54v, f55r, f56r, f58r, f66r, f66v, f68v2, f68v3, f70r1, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89v1, f89v2, f90r1, f90v2, f93r, f93v, f95v1, f95v2, f99r, f99v, f102r2, f104r, f104v, f106r, f106v, f107r, f107v, f111r, f112r, f113r, f113v, f114r, f115r, f115v
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
 
@@ -2257,7 +2254,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f4r P.2 (H/C/F 3/3, Erstbeleg), f72v2 R1.1 (H/U 2/2)
+- **Folio-Referenz:** f4r P.2 (H/C/F 3/3, Erstbeleg), f10v P.6 (H/C/U 3/4), f72v2 R1.1 (H/U 2/2), f102v1
 - **Aliase:** chorain
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
@@ -2303,7 +2300,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f7r P.8 (H/C/F 3/3), f8r P2.11 (H/C/F 3/3), f11r, f13v, f14v, f15v, f16r, f21v, f29r, f35r, f35v, f42r, f43v, f49v, f56r, f58r, f66r, f68v3, f72r3, f73v, f79r, f86v6, f99v, f106v, f107v, f111v, f114v
+- **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f7r P.8 (H/C/F 3/3), f8r P2.11 (H/C/F 3/3), f11r, f13v, f14v, f15v, f16r, f21v, f28r, f29r, f35r, f35v, f42r, f43v, f49v, f56r, f58r, f66r, f68v3, f72r3, f73v, f79r, f86v6, f99v, f106v, f107v, f111v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2543,7 +2540,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P1.2, P1.4, P4.23, Erstbeleg), f6v P.16 (H/C/D/F/U 5/5), f8v (P.4, P.7), f15r, f17r, f19r, f24r, f38r, f42v, f48r, f56v, f113r, f113v, f116r
+- **Folio-Referenz:** f1r (P1.2, P1.4, P4.23, Erstbeleg), f6v P.16 (H/C/D/F/U 5/5), f8v (P.4, P.7), f15r, f17r, f19r, f24r, f38r, f42v, f48r, f56v, f76r, f116r
 - **Zugehörige Regeln:** R15, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2588,10 +2585,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kolophon / Vokalvariante: cthy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f1v P.7 (H/C/D/F 4/4), f2r (P.3, P.10), f4r, f4v, f5r, f8r, f8v, f9r, f11v, f17r, f20r, f26r, f27r, f33v, f35r, f41r, f42v, f43v, f45r, f46v, f47r, f48v, f54v, f67r1, f70v2, f75v, f83v, f87r, f87v, f89r2, f89v1, f89v2, f90v1, f93v, f96r, f96v, f100r, f101r1, f101v2, f102r2, f102v2, f104v, f106v, f108r, f113v
+- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f1v P.7 (H/C/D/F 4/4), f2r (P.3, P.10), f4r, f4v, f5r, f8r, f8v, f9r, f11v, f17r, f20r, f26r, f27r, f33v, f35r, f41r, f42v, f43v, f45r, f47r, f48v, f54v, f67r1, f70v2, f83v, f87r, f87v, f89r2, f89v1, f89v2, f90v1, f93v, f96r, f96v, f100r, f101r1, f101v2, f102r2, f102v2, f104v, f106v, f108r, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthod
 
@@ -2603,10 +2600,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8v P.1 (H/F/U 3/4, Erstbeleg), f9r P.3 (H/C/F 3/3), f29v P.6 (H/C/F/U 4/4)
+- **Folio-Referenz:** f8v P.1 (H/F/U 3/4, Erstbeleg), f9r P.3 (H/C/F 3/3), f29v P.6 (H/C/F/U 4/4), f45v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 3
-- **Korpus:** A (A-dominant)
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: cthodoaly
 
@@ -2648,7 +2645,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.6, P.8), f3r (P.1, P.5), f4r, f4v, f6v, f7r, f7v, f8v, f17v, f18r, f19v, f22r, f23v, f24r, f28r, f28v, f29v, f30v, f32r, f32v, f35r, f36r, f36v, f37r, f37v, f42r, f44v, f49v, f53v, f54v, f56r, f70r2, f82r, f88r, f89v1, f93r, f93v, f101v2, f102r2, f113v
+- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.6, P.8), f3r (P.1, P.5), f4r, f4v, f6v, f7r, f7v, f8v, f17v, f18r, f19v, f22r, f23v, f24r, f28r, f28v, f30v, f32r, f32v, f35r, f36r, f36v, f37r, f37v, f42r, f44v, f49v, f53v, f54v, f56r, f70r2, f82r, f88r, f89v1, f93r, f93v, f101v2, f102r2, f113v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2709,7 +2706,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.14, P3.17, P4.26, Erstbeleg), f1v (P.3, P.6), f2r (P.2, P.6), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f20v, f21r, f21v, f22r, f22v, f24r, f28r, f29r, f29v, f32r, f33v, f35r, f35v, f36r, f42r, f42v, f44v, f45r, f45v, f46r, f46v, f47v, f49v, f51v, f52v, f53v, f56r, f68v2, f69r, f70r2, f84v, f86v5, f87v, f93r, f96r, f96v, f100v, f101v2, f102v1, f116r
+- **Folio-Referenz:** f1r (P3.14, P3.17, P4.26, Erstbeleg), f1v (P.3, P.6), f2r (P.2, P.6), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f20v, f21r, f21v, f22r, f22v, f24r, f29r, f29v, f32r, f33v, f35r, f35v, f36r, f42r, f42v, f44v, f45r, f45v, f46r, f46v, f47v, f49v, f51v, f52v, f53v, f56r, f68v2, f69r, f70r2, f84v, f86v5, f87v, f89v2, f93r, f96r, f96v, f101v2, f102v1, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2724,7 +2721,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P4.23, P4.24, Erstbeleg), f8r P3.19 (H/C/F 3/3), f8v P.6 (H/C/F/U 4/4), f9v, f14v, f15r, f15v, f23r, f29r, f35r, f40r, f42r, f43r, f45r, f50r, f51v, f55r, f56r, f56v, f71v, f77v, f80r, f80v, f81v, f82v, f86v5, f86v6, f90v1, f95r1, f95r2, f95v2, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111v, f112r, f113r, f113v, f114r, f114v, f115v
+- **Folio-Referenz:** f1r (P4.23, P4.24, Erstbeleg), f8r P3.19 (H/C/F 3/3), f8v P.6 (H/C/F/U 4/4), f9v, f15r, f15v, f29r, f40r, f42r, f43r, f45r, f50r, f51v, f55r, f56v, f71v, f77v, f80r, f80v, f81v, f82v, f86v5, f86v6, f90v1, f95r1, f95r2, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111v, f112r, f113r, f113v, f114r, f114v, f115v
 - **Aliase:** keaiin, choaiin
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
@@ -2785,7 +2782,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.2 (H/C/F/U 4/4, Erstbeleg), f7r P.2 (H/C/F 3/3), f8v P.10 (H/C/F/U 4/4), f13v, f27r, f27v, f35r, f41r, f42v, f45r, f51r, f56r, f75v, f80v, f82v, f87r, f89v1, f101v2, f105v, f108v, f113v
+- **Folio-Referenz:** f6v P.2 (H/C/F/U 4/4, Erstbeleg), f7r P.2 (H/C/F 3/3), f8v P.10 (H/C/F/U 4/4), f13v, f27r, f27v, f35r, f41r, f42v, f45r, f51r, f56r, f75v, f80v, f82v, f87r, f101v2, f105v, f108v, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2860,7 +2857,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ckhy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2v P.2 (H/C/D/F/U 5/5), f5r P.7 (H/C/F 3/3), f8r, f11r, f11v, f13r, f14r, f14v, f15r, f16r, f16v, f18v, f19v, f22r, f22v, f25r, f27v, f31r, f34r, f36v, f42v, f49r, f53v, f56v, f66v, f67v1, f103r, f107v, f113r
+- **Folio-Referenz:** f1r (P3.16, P4.25, Erstbeleg), f2v P.2 (H/C/D/F/U 5/5), f5r P.7 (H/C/F 3/3), f8r, f11r, f11v, f13r, f14r, f15r, f16r, f16v, f18v, f19v, f22r, f22v, f25r, f27v, f31r, f34r, f36v, f42v, f49r, f53v, f66v, f103r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2890,7 +2887,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f24v P.10 (H/C/F/U 4/4), f27r, f32v, f36v, f49r, f56r, f66r, f68v2, f80r, f87v, f90r1, f93r, f102v2, f108r, f108v, f112r, f114v
+- **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f24v P.10 (H/C/F/U 4/4), f27r, f32v, f36v, f56r, f68v2, f78r, f80r, f87v, f90r1, f93r, f108r, f108v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -2965,7 +2962,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f11v P.6 (H/C/F/U 4/4, Erstbeleg), f14v P.4 (H/C/F/U 4/4), f24v P.12 (H/C/F/U 4/4), f30r, f32v, f35v, f49r, f56v
+- **Folio-Referenz:** f11v P.6 (H/C/F/U 4/4, Erstbeleg), f14v P.4 (H/C/F/U 4/4), f24v P.12 (H/C/F/U 4/4), f30r, f32v, f49r, f56v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3010,7 +3007,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f7v (P.3, P.4), f11r P.2 (H/C/F 3/3), f21r, f27v, f39v, f86v6, f103r
+- **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f7v (P.3, P.4), f11r P.2 (H/C/F 3/3), f27v, f39v, f86v6, f103r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3100,7 +3097,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f34r P.14 (H/C/F 3/3), f40v P.16 (H/C/F 3/3), f66r, f75r, f76r, f78v, f80r, f82r, f83v, f84r, f86v6, f93r, f96r, f103r, f103v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113v, f115r, f115v, f116r
+- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f34r P.14 (H/C/F 3/3), f40v P.16 (H/C/F 3/3), f75r, f76r, f78v, f80r, f80v, f82r, f83v, f84r, f86v6, f89v2, f93r, f96r, f103r, f103v, f107r, f107v, f108v, f111r, f111v, f112v, f113v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3135,6 +3132,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: lchey
+
+- **Wort (EVA-Transkription):** lchey
+- **Hebräische Entsprechung:** לְחֵי
+- **Typ:** Ableitung
+- **Morphologie:** l- + chey
+- **Bedeutung:** zum Leben / für das Leben
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f31v P.8 (H/C/F 3/3, Erstbeleg), f34r P.9 (C/F 2/3), f50v P.11 (H/C/F 3/3), f66r, f75r, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f81r, f82r, f82v, f84v, f85r1, f88v, f103r, f103v, f104v, f106r, f106v, f108v, f111r, f111v, f113r, f115v, f116r
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** B (B-dominant)
+
 ### Lexikoneintrag: etaiin
 
 - **Wort (EVA-Transkription):** etaiin
@@ -3159,7 +3171,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f13v P.4 (H/F 2/3), f18v P.2 (H/C/F/U 4/4), f26r, f29v, f35v, f44r, f49v, f51r, f54v, f55v, f67r2, f72r1, f101r1, f102v1, f107r, f107v, f111r, f113r, f114v
+- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f13v P.4 (H/F 2/3), f18v P.2 (H/C/F/U 4/4), f26r, f29v, f35r, f35v, f38v, f49v, f51r, f54r, f54v, f55v, f67r2, f72r1, f102v1, f107r, f107v, f111r, f111v, f112v, f113r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3234,10 +3246,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f19r P.13 (H/C/F 3/3, Erstbeleg), f80r P.1 (H/C/F/V 4/4)
-- **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
+- **Folio-Referenz:** f80r P.1 (H/C/F/V 4/4, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** B
 
 ### Lexikoneintrag: octhos
 
@@ -3264,7 +3276,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** ≠ otchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f29r P.5 (C/F/U 3/4), f29v P.11 (H/C/F/U 4/4), f43v, f69r, f72v1, f86v5, f86v6, f104r, f106v, f112r, f114v
+- **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f29r P.5 (C/F/U 3/4), f29v P.11 (H/C/F/U 4/4), f43v, f72v1, f86v5, f86v6, f104r, f106v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3294,8 +3306,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54r, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f89v2, f95v1, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r, fRos
-- **Zugehörige Regeln:** R2, R41, R43
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f81r, f85v2, f86v3, f86v4, f86v5, f86v6, f89v1, f89v2, f95v1, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r, fRos
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -3354,7 +3366,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.3 (H/C/F/U 4/4, Erstbeleg), f13r P.3 (H/C/F 3/3), f16r P2.6 (H/C/F 3/3), f24r, f67v1, f72r3, f72v1, f102v2
+- **Folio-Referenz:** f9v P.3 (H/C/F/U 4/4, Erstbeleg), f13r P.3 (H/C/F 3/3), f16r P2.6 (H/C/F 3/3), f24r, f67v1, f72v1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3384,7 +3396,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f13r P.6 (H/C/F 3/3), f15v P.8 (H/C/F/U 4/4), f22r, f23v, f38v, f67r1, f67r2, f68r1, f75v, f80r, f81v, f84v, f101r1, f101v2, f102r2, f107r, f114r
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f13r P.6 (H/C/F 3/3), f15v P.8 (H/C/F/U 4/4), f22r, f23v, f38v, f67r1, f67r2, f75v, f79v, f81v, f101r1, f101v2, f102r2, f107r, f114r
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3414,7 +3426,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P1.4, P4.25, Erstbeleg), f4r P.4 (H/D/F 3/4), f6r P.7 (H/F 2/3), f15r, f15v, f16v, f17r, f17v, f21r, f23r, f23v, f24v, f29v, f31r, f33r, f33v, f34r, f36r, f36v, f37r, f38r, f39v, f40r, f40v, f44v, f45r, f46v, f47r, f50v, f52v, f54v, f55r, f55v, f56r, f58r, f66r, f66v, f68r1, f69r, f70r2, f71v, f72r1, f72r2, f72r3, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82v, f83v, f84r, f84v, f85r1, f85v2, f86v5, f86v6, f88r, f88v, f89r1, f89v1, f89v2, f90r2, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, fRos
+- **Folio-Referenz:** f1r P1.4 (C/D/F/U 4/6, Erstbeleg), f4r P.4 (H/D/F 3/4), f6r P.7 (H/F 2/3), f15r, f15v, f16v, f17r, f17v, f21r, f23r, f23v, f24v, f29v, f31r, f33r, f33v, f34r, f36r, f36v, f37r, f38r, f39v, f40r, f40v, f44v, f45r, f46v, f47r, f50v, f52v, f54v, f55r, f55v, f56r, f58r, f66r, f66v, f68r1, f69r, f70r2, f71v, f72r1, f72r2, f72r3, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82v, f83v, f84r, f84v, f85r1, f85v2, f86v5, f86v6, f88r, f88v, f89r1, f89v1, f89v2, f90r2, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, fRos
 - **Aliase:** okain
 - **Zugehörige Regeln:** R2, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
@@ -3445,7 +3457,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39r, f39v, f40r, f40v, f41v, f46r, f46v, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f89v1, f89v2, f90r2, f94r, f94v, f95r2, f95v2, f99v, f101r1, f102r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r, fRos
+- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39v, f40r, f40v, f41v, f46r, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, f85v2, f86v4, f86v5, f86v6, f89v1, f90r2, f94r, f94v, f95r2, f95v2, f99v, f101r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r, fRos
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -3460,7 +3472,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f24v P.3 (H/C/F/U 4/4, Erstbeleg), f28r P.6 (H/C/F 3/3), f31v P.8 (H/C/F 3/3), f34v, f39r, f40r, f40v, f43v, f48r, f51r, f57r, f58v, f72r2, f86v6, f90r1, f103r, f104r, f104v, f108r, f108v, f116r
+- **Folio-Referenz:** f28r P.6 (H/C/F 3/3, Erstbeleg), f31v P.8 (H/C/F 3/3), f34v (P.8, P.10), f39r, f40r, f40v, f43v, f48r, f51r, f57r, f58v, f72r2, f86v6, f90r1, f103r, f104r, f104v, f108r, f108v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3505,7 +3517,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Stamm: kchey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f6v P.8 (H/C/D/F/U 5/5), f7r P.8 (H/C/F 3/3), f8r, f13r, f23v, f28r, f31v, f39v, f42v, f44r, f50v, f69v, f78v, f79r, f83v, f86v3, f93v, f99v, f105r, f107r, f107v, f108r, f112r, f112v, f113v, f115r
+- **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f6v P.8 (H/C/D/F/U 5/5), f7r P.8 (H/C/F 3/3), f8r, f13r, f23v, f28r, f31v, f39v, f42v, f44r, f50v, f78v, f79r, f83v, f86v3, f93v, f99v, f105r, f107r, f107v, f108r, f112r, f112v, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3520,10 +3532,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f19v P.11 (H/C/F/U 4/4, Erstbeleg), f57v R3.1 (H/V/U 3/3), f90r1 P.4 (H/F/L 3/3)
+- **Folio-Referenz:** f57v R3.1 (H/V/U 3/3, Erstbeleg), f90r1 P.4 (H/F/L 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: okchody
 
@@ -3535,7 +3547,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: okchor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.2 (H/C/F 3/3, Erstbeleg), f44r P.11 (H/C/F 3/3), f70r1 (C.2, C.3), f102v1
+- **Folio-Referenz:** f9r P.2 (H/C/F 3/3, Erstbeleg), f44r P.11 (H/C/F 3/3), f70r1 (C.2, C.3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3565,7 +3577,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f14r, f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v2, f68v3, f70r1, f76r, f79v, f85r1, f85v2, f94v, f102v1, f111r, f113v, f115r, fRos
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f14r, f14v, f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v3, f70r1, f76r, f79v, f85r1, f85v2, f94v, f102v1, f111r, f113v, f115r, fRos
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3595,7 +3607,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** ≠ okey (o- + key) / Schwesterform: qokeey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.14 (H/C/F 3/3, Erstbeleg), f17v P.20 (H/C/F 3/3), f31v (P.2, P.11), f35v, f38v, f39v, f41v, f46r, f48v, f53v, f55r, f57v, f58v, f67r1, f67v2, f68r1, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f71v, f72r1, f72r2, f72v1, f72v2, f72v3, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f81r, f81v, f82v, f84r, f89r2, f89v2, f93v, f99r, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
+- **Folio-Referenz:** f3r P.14 (H/C/F 3/3, Erstbeleg), f17v P.20 (H/C/F 3/3), f31v (P.2, P.11), f35v, f38v, f39v, f41v, f46r, f48v, f53v, f55r, f58v, f67r1, f67v2, f68r1, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f71v, f72r1, f72r2, f72v1, f72v2, f72v3, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f81r, f81v, f82v, f84r, f89r2, f89v2, f93v, f99r, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -3640,7 +3652,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: okor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f15v P.3 (H/C/F/U 4/4, Erstbeleg), f17v (P.10, P.23), f18r P.4 (H/C/F 3/3), f40v, f51r, f58v, f67r1, f72r1, f89v1, f99v, f100v, f101r1, f102v2, f103v, f106r
+- **Folio-Referenz:** f15v P.3 (H/C/F/U 4/4, Erstbeleg), f17v (P.10, P.23), f18r P.4 (H/C/F 3/3), f40v, f51r, f58v, f67r1, f67r2, f72r1, f89v1, f99r, f99v, f100v, f101r1, f102v2, f103v, f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3700,7 +3712,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: okoldm
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.8, P.9), f2r P.12 (H/C/F 3/3), f3r, f6v, f8v, f14r, f17v, f23r, f23v, f24r, f24v, f36r, f40r, f42r, f42v, f45v, f51r, f54r, f55r, f58v, f67r2, f67v1, f68r2, f68r3, f68v3, f71v, f72v3, f77v, f78v, f79r, f82v, f83v, f84v, f86v4, f86v5, f88r, f88v, f89r2, f89v1, f89v2, f95r1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f105v, f106r, f107v, f108r, f113r, f113v, f114r
+- **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.8, P.9), f2r P.12 (H/C/F 3/3), f6v, f8v, f14r, f17v, f23r, f23v, f24r, f24v, f36r, f40r, f42r, f42v, f45v, f51r, f54r, f55r, f58v, f67r2, f68r2, f68r3, f68v3, f70r2, f71v, f72v3, f77v, f78v, f79r, f82v, f83v, f84v, f86v4, f86v5, f88r, f88v, f89r2, f89v1, f89v2, f95r1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f105v, f106r, f107v, f108r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -3715,7 +3727,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: okeor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f76v, f85v2, f89r1, f89v2, f93r, f99r, f99v, f100v, f101r1, f101v2, f102r2, f115v, fRos
+- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f76v, f85v2, f89r1, f89v2, f93r, f99r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f115v, fRos
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3745,7 +3757,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f7v P.6 (H/C/F/U 4/4), f27v P.4 (H/C/F/U 4/4), f28r, f93v
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f27v P.4 (H/C/F/U 4/4), f28r P.5 (H/C/F 3/3), f93v
 - **Zugehörige Regeln:** R2, R40, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3790,7 +3802,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.18 (H/C/F 3/3, Erstbeleg), f22r P.10 (H/C/F 3/3), f23v P.1 (H/C/F/U 4/4), f28r, f30r, f67r2, f84v, f107v
+- **Folio-Referenz:** f3r P.18 (H/C/F 3/3, Erstbeleg), f22r P.10 (H/C/F 3/3), f23v P.1 (H/C/F/U 4/4), f28r, f30r, f107v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3805,7 +3817,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f15v P.1 (H/C/F/U 4/4), f49r P.1 (H/C/F/G 4/4), f86v6, f100v, f106r
+- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f49r P.1 (H/C/F/G 4/4), f86v6 P.20 (H/F 2/2), f100v, f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -3820,7 +3832,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f16r (P1.1, P2.5, P2.10), f20v P.1 (H/C/F/U 4/4), f22r, f39v, f93v, f102v1, f102v2, f103r, f103v, f106r, f106v, f111v, f112v
+- **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f16r (P1.1, P2.5, P2.10), f20v P.1 (H/C/F/U 4/4), f22r, f39v, f93v, f102v2, f103r, f103v, f106r, f106v, f111v, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -3910,7 +3922,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: otorchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f89v1, f89v2, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f89v1, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -3945,6 +3957,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
+### Lexikoneintrag: okar
+
+- **Wort (EVA-Transkription):** okar
+- **Hebräische Entsprechung:** עַכְּאוֹר
+- **Typ:** Ableitung
+- **Morphologie:** o- + k- + ar
+- **Bedeutung:** auf das Licht
+- **Linguistischer Kontext:** k-Infix-Lesart (parallel okaiin)
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8r P3.18 (H/C/F 3/3, Erstbeleg), f17v P.10 (H/F 2/3), f23r P.7 (H/C/F 3/3), f33v, f39v, f40r, f40v, f43v, f48v, f50r, f50v, f55r, f55v, f56r, f58r, f58v, f66r, f67r2, f67v2, f69r, f69v, f70r2, f72r2, f72r3, f75r, f75v, f76r, f76v, f78r, f78v, f79v, f80r, f80v, f81r, f82r, f82v, f84v, f85r1, f85v2, f86v5, f86v6, f89r2, f89v1, f89v2, f90r1, f94r, f95r1, f95r2, f95v2, f99r, f100v, f102v2, f104r, f105r, f106v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115v, f116r, fRos
+- **Zugehörige Regeln:** R2, R19, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (B-dominant)
+
 ### Lexikoneintrag: okoldm
 
 - **Wort (EVA-Transkription):** okoldm
@@ -3969,7 +3996,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f33v P.6 (H/C/F/U 4/4), f39r P.4 (H/C/F/U 4/4), f40r, f46v, f48r, f50r, f50v, f70v1, f72r3, f72v3, f75r, f76r, f77r, f79r, f84r, f85v2, f86v6, f88v, f89v1, f94r, f95v2, f99r, f99v, f101r1, f102r1, f102r2, f103v, f106v, f107v, f108v, f111v, f112r, f112v, f113v, f114v, fRos
+- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f33v P.6 (H/C/F/U 4/4), f39r P.4 (H/C/F/U 4/4), f40r, f46v, f48r, f50r, f50v, f70v1, f72r3, f72v3, f75r, f76r, f77r, f79r, f84r, f85v2, f86v6, f88v, f89v1, f94r, f95v2, f99r, f99v, f101r1, f102r1, f102r2, f103v, f106r, f106v, f107v, f108v, f111v, f112r, f112v, f113v, f114v, fRos
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -4059,7 +4086,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f31r P.11 (H/C/F 3/3, Erstbeleg), f76r R.29 (H/C/F/V 4/4)
+- **Folio-Referenz:** f31r P.11 (H/C/F 3/3, Erstbeleg), f76r R.29 (H/C/F/V 4/4), f81r P.11 (H/C/F 3/4), f99v
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -4074,10 +4101,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f31r P.13 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41, R61
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** B
+- **Folio-Referenz:** f31r P.13 (H/C/F 3/3, Erstbeleg), f77v P.23 (H/C/F 3/4)
+- **Zugehörige Regeln:** R2, R41, R43, R61
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: olshly
 
@@ -4124,6 +4151,36 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
 
+### Lexikoneintrag: olcheey
+
+- **Wort (EVA-Transkription):** olcheey
+- **Hebräische Entsprechung:** עַלחֵיי
+- **Typ:** Ableitung
+- **Morphologie:** ol- + cheey
+- **Bedeutung:** über das Leben
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f40r P.10 (H/C/F 3/3, Erstbeleg), f79v P.11 (H/C/F/V 4/4), f83v P2.15 (H/C/V 3/4), f90v1, f96v, f99v, f104v, f106r, f107r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
+
+### Lexikoneintrag: olchey
+
+- **Wort (EVA-Transkription):** olchey
+- **Hebräische Entsprechung:** עַלחֵי
+- **Typ:** Ableitung
+- **Morphologie:** ol- + chey
+- **Bedeutung:** über das Leben / auf das Leben
+- **Linguistischer Kontext:** Schwesterform: olcheey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f39r P.2 (H/C/F/U 4/4, Erstbeleg), f40v P.14 (C/F 2/3), f41v P.4 (H/C/F/U 4/4), f49r, f56r, f75r, f75v, f77r, f77v, f79r, f80r, f80v, f81v, f84r, f84v, f101r1, f102r2, f103v, f106v, f108v, f113v, f115r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** B (B-dominant)
+
 ### Lexikoneintrag: fochof
 
 - **Wort (EVA-Transkription):** fochof
@@ -4134,9 +4191,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** —
+- **Folio-Referenz:** f27v P.1 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 1
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
 
 ### Lexikoneintrag: fshody
 
@@ -4163,7 +4221,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f10v P.1 (H/C/F/U 4/4, Erstbeleg), f35r P.9 (H/C/F 3/3), f39v P.12 (H/C/F/U 4/4), f80r, f86v6, f105r, f105v, f107v
+- **Folio-Referenz:** f10v P.1 (H/C/F/U 4/4, Erstbeleg), f35r P.9 (H/C/F 3/3), f39v P.12 (H/C/F/U 4/4), f80r, f86v6, f105r, f107v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -4193,9 +4251,9 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f52v P.7 (H/C/F 3/3), f77v P.24 (H/C/F/V 4/4), f80r, f80v, f82v, f100r, f101r1, f106r, f113v
+- **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f52v P.7 (H/C/F 3/3), f77v P.24 (H/C/F/V 4/4), f80v, f82v, f100r, f101r1, f106r, f113v
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 5
+- **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: pchodar
@@ -4223,7 +4281,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f19r P.1 (H/C/F 3/3), f21r, f45r, f49r, f52v, f79r, f83r, f86v5, f103v, f105v, f113r
+- **Folio-Referenz:** f2v P.1 (H/F/U 3/5, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f19r P.1 (H/C/F 3/3), f21r, f45r, f49r, f52v, f79r, f83r, f86v5, f103v, f105v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4288,6 +4346,36 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: pchey
+
+- **Wort (EVA-Transkription):** pchey
+- **Hebräische Entsprechung:** פְּחֵי
+- **Typ:** Ableitung
+- **Morphologie:** p- + chey
+- **Bedeutung:** durch das Leben / am Leben
+- **Linguistischer Kontext:** Schwesterform: pcho
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8r P2.9 (H/C/F 3/3, Erstbeleg), f40r P.1 (H/C/F 3/3), f75r (P.6, P.23), f78r, f79r, f79v, f85r1, f86v6, f105r, f107v
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: pchdy
+
+- **Wort (EVA-Transkription):** pchdy
+- **Hebräische Entsprechung:** פְּחֶדְוָה
+- **Typ:** Ableitung
+- **Morphologie:** p- + chdy
+- **Bedeutung:** durch Freude / an der Freude
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f40v P.9 (H/C/F 3/3, Erstbeleg), f43r P.7 (H/C/F/G/U 5/5), f50r P.3 (H/C/F/G/U 5/5), f58r, f81v, f82v, f103r, f106v, f107r, f115v
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** B (B-dominant)
+
 ### Lexikoneintrag: qoaiin
 
 - **Wort (EVA-Transkription):** qoaiin
@@ -4298,7 +4386,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vollform: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r (P.3, P.5, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f17v P.19 (H/C/F 3/3), f23r, f31r, f45r, f55v, f58v, f86v6, f88v, f89r2, f89v2, f102v1, f104r, f105v, f108r, f112r, f113r, f114r, f115r
+- **Folio-Referenz:** f5r (P.3, P.5, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f17v P.19 (H/C/F 3/3), f23r, f31r, f42v, f45r, f55v, f58v, f76r, f86v6, f88v, f89r2, f89v2, f102v1, f104r, f105v, f108r, f112r, f113r, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4403,7 +4491,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f15r (P.3, P.9), f15v, f23r, f23v, f25v, f29r, f37r, f39r, f39v, f40v, f45r, f46r, f50r, f54v, f55r, f55v, f58r, f58v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95v1, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f15r (P.3, P.9), f15v, f23r, f23v, f25v, f29r, f32v, f37r, f39r, f39v, f40v, f45r, f46r, f50r, f54v, f55r, f55v, f58r, f58v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95v1, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -4463,7 +4551,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7r P.4 (H/C/F 3/3, Erstbeleg), f9v P.8 (H/C/F/U 4/4), f25v (P.4, P.6), f56v, f57r, f90r1, f93r, f115r
+- **Folio-Referenz:** f7r P.4 (H/C/F 3/3, Erstbeleg), f9v P.8 (H/C/F/U 4/4), f19r P.7 (H/F 2/3), f25v, f56v, f57r, f90r1, f93r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -4478,7 +4566,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** pharmakologisch / Schwesterform: okchol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f10r P.7 (H/C/F 3/3, Erstbeleg), f14r P.5 (H/C/F 3/3), f18r (P.2, P.3, P.10), f22r, f22v, f23r, f28r, f28v, f38r, f93v, f99v, f104r, f106v
+- **Folio-Referenz:** f10r P.7 (H/C/F 3/3, Erstbeleg), f14r P.5 (H/C/F 3/3), f18r (P.2, P.3, P.10), f22r, f22v, f23r, f28r, f28v, f38r, f93v, f99v, f104r, f106v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4508,7 +4596,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.13 (H/C/F 3/4, Erstbeleg), f7r P.8 (H/F 2/3), f7v P.3 (H/C/F/U 4/4), f9r, f10r, f10v, f13r, f13v, f14r, f16v, f17r, f18r, f18v, f19v, f21v, f22r, f22v, f24r, f29r, f31r, f32r, f33r, f34v, f37r, f39v, f44r, f44v, f45r, f45v, f49r, f49v, f51r, f53r, f55v, f68r3, f77v, f78r, f79r, f83r, f84r, f86v5, f86v6, f89r1, f90v2, f103r, f104v, f106r, f106v, f107r, f112r, f113r, f115r, f115v, f116r
+- **Folio-Referenz:** f3v P.13 (H/C/F 3/4, Erstbeleg), f7r P.8 (H/F 2/3), f7v P.3 (H/C/F/U 4/4), f9r, f10r, f13r, f13v, f14r, f16v, f17r, f18r, f18v, f19v, f21v, f22r, f22v, f24r, f29r, f31r, f32r, f33r, f34v, f37r, f39v, f44r, f44v, f45r, f45v, f49r, f49v, f51r, f53r, f55v, f68r3, f77v, f78r, f79r, f83r, f84r, f86v5, f86v6, f89r1, f90v2, f103r, f104v, f106r, f106v, f107r, f112r, f113r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -4523,7 +4611,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f57r P.8 (H/C 2/3, Erstbeleg), f111v P.2 (H/T/F/G 4/4)
+- **Folio-Referenz:** f57r P.8 (H/C 2/3, Erstbeleg), f111v P.2 (H/T/F 3/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -4583,7 +4671,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.14 (H/C/D/F 4/5, Erstbeleg), f15v P.3 (H/C/F/U 4/4), f23v P.8 (H/C/F/U 4/4), f37r, f38r, f54r, f58r, f77r, f78r, f80r, f81r, f84r, f84v, f85r1, f88r, f90r2, f93r, f99v, f105r, f105v, f106r, f106v, f107r, f115r, f115v
+- **Folio-Referenz:** f6v P.14 (H/C/D/F 4/5, Erstbeleg), f15v P.3 (H/C/F/U 4/4), f23v P.8 (H/C/F/U 4/4), f37r, f38r, f54r, f58r, f77r, f78r, f80r, f81r, f84r, f84v, f85r1, f88r, f89v2, f90r2, f93r, f99v, f105r, f105v, f106r, f106v, f107r, f115r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4733,7 +4821,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** astronomisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f77r, f77v, f78v, f79v, f85v2, f86v3, f107r, f112r, f112v, f115v, f116r, fRos
+- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f75v, f77r, f78v, f79v, f85v2, f86v3, f107r, f112r, f112v, f115v, f116r, fRos
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4763,7 +4851,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.3, P.7), f21r P.10 (H/C/F 3/3), f24r, f25r, f32v, f35r, f36r, f51v, f58v, f77r, f78r, f79r, f80r, f80v, f82r, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f95r1, f95v1, f95v2, f103v, f104r, f104v, f105v, f106v, f107r, f107v, f108r, f108v, f111v, f112v, f113r, f113v, f114r, f114v, f115r
+- **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.3, P.7), f21r P.10 (H/C/F 3/3), f24r, f25r, f32v, f35r, f36r, f51v, f58v, f77r, f78r, f79r, f80r, f80v, f82r, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f95r1, f95v1, f95v2, f104r, f104v, f105v, f106v, f107r, f107v, f108r, f108v, f111v, f112v, f113r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -4793,9 +4881,9 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Verbpartikel / Schwesterform: qotcheo
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.2 (H/C/D/F 4/5, Erstbeleg), f5r P.3 (H/C/F 3/3), f5v P.3 (H/C/F/U 4/4), f9r, f29v, f32v, f49r, f49v, f114r, f115r
+- **Folio-Referenz:** f2v P.2 (H/C/D/F 4/5, Erstbeleg), f5v P.3 (H/C/F/U 4/4), f9r P.8 (H/F 2/3), f29v, f32v, f49r, f49v, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 5
+- **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: qotchol
@@ -4808,7 +4896,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.2 (C/D/U 3/5, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r P.5 (H/C/F 3/3), f13r, f18v, f20r, f21r, f23v, f32r, f45r, f49r, f53r, f93v
+- **Folio-Referenz:** f3v P.2 (C/D/U 3/5, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r P.5 (H/C/F 3/3), f13r, f18v, f20r, f21r, f32r, f45r, f49r, f53r, f93v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4839,7 +4927,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f4r P.5 (H/C/D/F 4/4, Erstbeleg), f7r P.3 (H/C/F 3/3), f7v P.5 (H/C/F/U 4/4), f10r, f10v, f11r, f14r, f14v, f15r, f16v, f18v, f19r, f19v, f20r, f20v, f21v, f22v, f24r, f25r, f25v, f29r, f29v, f30r, f32r, f32v, f35r, f35v, f36r, f37r, f41r, f42v, f44r, f49v, f51r, f52r, f54v, f56r, f77v, f80r, f89v1, f93r, f94v, f102r2, f103r, f104v, f115r, f115v
-- **Zugehörige Regeln:** R2, R41, R43
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
@@ -4898,10 +4986,55 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: qoky
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.2 (H/C/D/F/U 5/5, Erstbeleg), f3r P.18 (H/C/F 3/3), f4r P.11 (H/C/D/F 4/4), f4v, f10r, f10v, f11r, f11v, f14r, f14v, f16v, f20v, f28r, f28v, f29r, f38v, f39v, f44v, f46v, f47v, f52r, f53r, f58v, f66r, f73v, f75r, f76r, f77r, f77v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f86v3, f86v4, f86v5, f87r, f95r1, f103r, f103v, f104r, f104v, f106r, f107v, f112v, f113r, f114r, f115r, f115v, f116r
+- **Folio-Referenz:** f2v P.2 (H/C/D/F/U 5/5, Erstbeleg), f3r P.18 (H/C/F 3/3), f4r P.11 (H/C/D/F 4/4), f4v, f10r, f10v, f11r, f11v, f14r, f14v, f16v, f20v, f28r, f28v, f29r, f38v, f39v, f44v, f46v, f47v, f52r, f53r, f58v, f66r, f73v, f75r, f76r, f77r, f77v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f86v3, f86v4, f86v5, f87r, f95r1, f103r, f103v, f104r, f104v, f106r, f112v, f113r, f114r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+
+### Lexikoneintrag: qokar
+
+- **Wort (EVA-Transkription):** qokar
+- **Hebräische Entsprechung:** וְכְּאוֹר
+- **Typ:** Ableitung
+- **Morphologie:** qo- + k- + ar
+- **Bedeutung:** und wie das Licht
+- **Linguistischer Kontext:** k-Infix-Lesart (parallel qokaiin)
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8r P3.17 (H/C 2/2, Erstbeleg), f33r (P.2, P.5), f33v P.4 (C/F/U 3/4), f34r, f34v, f39v, f40r, f40v, f42r, f43v, f46r, f46v, f48v, f50r, f54v, f55r, f57v, f58r, f58v, f66r, f75r, f75v, f76r, f77r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, f86v5, f86v6, f89r1, f89v1, f94v, f95r1, f95r2, f95v1, f102v1, f103r, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (B-dominant)
+
+### Lexikoneintrag: qokchey
+
+- **Wort (EVA-Transkription):** qokchey
+- **Hebräische Entsprechung:** וְכְּחֵי
+- **Typ:** Ableitung
+- **Morphologie:** qo- + k- + chey
+- **Bedeutung:** und wie das Leben
+- **Linguistischer Kontext:** k-Infix-Lesart (parallel qokar)
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f3r P.13 (H/F 2/3, Erstbeleg), f20r P.9 (H/C/F 3/3), f21r P.3 (H/C/F 3/3), f23v, f40v, f56v, f66r, f79v, f82v, f84v, f86v3, f101r1, f104v, f107r, f107v, f108r, f113r, f114r, f115r, f115v
+- **Zugehörige Regeln:** R2, R19, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: qokchdy
+
+- **Wort (EVA-Transkription):** qokchdy
+- **Hebräische Entsprechung:** וְכְּחֶדְוָה
+- **Typ:** Ableitung
+- **Morphologie:** qo- + k- + chdy
+- **Bedeutung:** und wie Freude
+- **Linguistischer Kontext:** k-Infix-Lesart (parallel qokar)
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f34r (P.7, P.14, Erstbeleg), f34v P.6 (H/F/U 3/4), f40v P.14 (H/C/F 3/3), f46r, f50r, f50v, f55r, f66v, f68r3, f75r, f75v, f76r, f78r, f79r, f80v, f81v, f82r, f83r, f85r1, f86v3, f86v6, f94v, f95r2, f104r, f105v, f106v, f107r, f112r, f112v, f113v, f114r, f114v, f115v, f116r
+- **Zugehörige Regeln:** R2, R19, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** B (B-dominant)
 
 ### Lexikoneintrag: schol
 
@@ -4973,7 +5106,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: sar
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f9r P.5 (H/C/F 3/3), f10r P.4 (H/C/F 3/3), f15v, f16v, f17v, f19v, f22v, f28v, f30r, f37r, f39v, f50r, f67r1, f67r2, f75v, f76r, f76v, f77v, f78v, f79v, f80r, f80v, f81r, f83r, f84v, f87r, f88v, f93r, f100v, f102r1, f102r2, f102v2, f104r, f112r, f113r, f114v, f115r
+- **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f9r P.5 (H/C/F 3/3), f10r P.4 (H/C/F 3/3), f15v, f16v, f17v, f19v, f22v, f28v, f30r, f37r, f39v, f50r, f67r1, f67r2, f75v, f76r, f76v, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f83r, f84v, f87r, f93r, f96r, f100v, f102r1, f102r2, f102v2, f104r, f112r, f113r, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5033,10 +5166,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26v P.1 (H/C/F/U 4/4, Erstbeleg), f27v P.7 (H/C/F/U 4/4), f29v P.7 (H/C/F/U 4/4), f33v, f34v, f40r, f43r, f46r, f46v, f48v, f55r, f66r, f66v, f67r1, f68v2, f69r, f72r1, f76r, f78r, f81v, f83r, f85r1, f86v3, f86v5, f86v6, f94r, f95r1, f95r2, f103r, f103v, f104r, f106r, f106v, f113r, f115v, f116r
-- **Zugehörige Regeln:** R19, R41, R43
+- **Folio-Referenz:** f26v P.1 (H/C/F/U 4/4, Erstbeleg), f27v P.7 (H/C/F/U 4/4), f29v P.7 (H/C/F/U 4/4), f33v, f34v, f39v, f40r, f43r, f46r, f48v, f55r, f66r, f66v, f67r1, f68v2, f69r, f76r, f78r, f83r, f85r1, f86v3, f86v5, f86v6, f94r, f95r1, f95r2, f103r, f103v, f104r, f106r, f106v, f113r, f115v, f116r
+- **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shos
 
@@ -5063,7 +5196,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Kurzform: sheey
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f6v P.12 (H/C/F/U 4/4), f8r, f9r, f10r, f11v, f13r, f14r, f14v, f15r, f18v, f19r, f19v, f20v, f21r, f22v, f23r, f24v, f25v, f26r, f27r, f27v, f29r, f29v, f30r, f32r, f32v, f34r, f35v, f37r, f37v, f39v, f40r, f42r, f43r, f44r, f45v, f46r, f47v, f49r, f52v, f56r, f56v, f66r, f68v2, f69r, f70r2, f75r, f76r, f79r, f79v, f80r, f80v, f81r, f82r, f83r, f84r, f86v5, f87r, f88r, f88v, f89v2, f90v2, f94v, f101r1, f102v2, f106v, f107r, f108r, f111v, f116r
+- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f6v P.12 (H/C/F/U 4/4), f8r, f9r, f10r, f11v, f13r, f14r, f15r, f18v, f19r, f20v, f21r, f22v, f23r, f24v, f25v, f26r, f27r, f27v, f29r, f29v, f30r, f32v, f34r, f35v, f37v, f39v, f40r, f42r, f43r, f44r, f45v, f46r, f47v, f49r, f52v, f56r, f56v, f66r, f68v2, f69r, f70r2, f75r, f76r, f79r, f79v, f80r, f80v, f81r, f82r, f83r, f84r, f86v5, f87r, f88r, f88v, f89v2, f90v2, f94v, f101r1, f106v, f107r, f108r, f111v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -5078,7 +5211,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f20v P.2 (H/C/F/U 4/4, Erstbeleg), f25v P.1 (H/C/F 3/3), f30v (P.7, P.9), f70v2
+- **Folio-Referenz:** f6v P.4 (H/F/U 3/5, Erstbeleg), f20v P.2 (H/C/F/U 4/4), f25v P.1 (H/C/F 3/3), f30v, f57v, f70v2
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5093,7 +5226,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f24r P.17 (H/C/F 3/3, Erstbeleg), f75r P.23 (H/C/V 3/4), f76v P.39 (H/C/F 3/4), f103r
+- **Folio-Referenz:** f24r P.17 (H/C/F 3/3, Erstbeleg), f67r2 P.2 (H/F/G/V 4/5), f75r P.23 (H/C/V 3/4), f76v, f103r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5153,7 +5286,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Vokalvariante: sheor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f8v P.12 (H/C/F 3/4), f29r P.3 (H/F/U 3/4), f46r, f58v, f72r3, f76r, f77r, f79r, f88r, f106r, f106v, f108v, f111r, f111v, f113v, f116r
+- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f8v P.12 (H/C/F 3/4), f29r P.3 (H/F/U 3/4), f46r, f58v, f72r3, f76r, f77r, f79r, f88r, f106r, f108v, f111r, f111v, f113v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5184,10 +5317,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.4 (H/C/F 3/3, Erstbeleg), f17v P.21 (H/C 2/3), f32r P.2 (H/C/F 3/3), f37r, f42r, f49r, f50r, f66r, f75v, f76v, f77v, f78r, f79v, f80r, f80v, f81r, f84r, f87r, f88r, f88v, f89v1, f90r1, f90v1, f96r, f100r, f101r1, f103r, f103v, f104r, f106r, f107v, f108v, f111r, f112r, f113r, f113v
-- **Zugehörige Regeln:** R2, R41, R43
+- **Folio-Referenz:** f6r P.4 (H/C/F 3/3, Erstbeleg), f17v P.21 (H/C 2/3), f32r P.2 (H/C/F 3/3), f37r, f42r, f49r, f66r, f75v, f76v, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f84r, f87r, f88r, f88v, f89v1, f90r1, f90v1, f96r, f100r, f101r1, f103r, f103v, f104r, f106r, f107v, f108v, f111r, f112r, f113r, f113v
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: shey
 
@@ -5199,8 +5332,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.15, P4.22, P4.23, Erstbeleg), f3r (P.11, P.13), f4v P.5 (H/C/F 3/4), f7r, f7v, f8r, f8v, f11r, f13r, f14r, f15r, f16r, f20r, f21r, f21v, f27r, f29v, f30r, f32r, f37v, f38v, f39r, f42v, f44v, f45r, f46r, f47r, f48r, f48v, f51r, f52r, f53v, f56v, f57r, f58v, f66r, f66v, f67r1, f67r2, f67v1, f68r1, f68v1, f68v2, f69r, f70v2, f71r, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v5, f86v6, f87v, f89r2, f90v1, f90v2, f93r, f94v, f99v, f100r, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f116r
-- **Zugehörige Regeln:** R41, R43
+- **Folio-Referenz:** f1r (P3.15, P4.22, P4.23, Erstbeleg), f2v P.5 (H/C/U 3/4), f3r (P.11, P.13), f4v, f7r, f7v, f8r, f8v, f11r, f13r, f14r, f15r, f16r, f21r, f21v, f27r, f29v, f30r, f32r, f37v, f38v, f39r, f42v, f44v, f45r, f46r, f47r, f48v, f51r, f52r, f53v, f57r, f58v, f66r, f66v, f67r1, f67v1, f68r1, f68v1, f68v2, f69r, f70r2, f70v2, f71r, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v5, f86v6, f87v, f89r2, f90v1, f90v2, f93r, f94v, f99v, f100r, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f115r, f116r
+- **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -5215,7 +5348,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1r (P2.8, P2.9, P4.26, Erstbeleg), f1v P.9 (H/C/F 3/3), f4v (P.11, P.13), f5r, f7r, f16r, f20r, f21r, f22v, f25r, f26v, f29v, f33r, f39v, f40v, f43r, f48v, f53v, f66r, f77r, f85r1, f86v5, f87r, f87v, f89r2, f90v1, f93r, f95r2, f95v2, f99v, f101r1, f103r, f104r, f105r, f106v, f112v, f113v, f114v, f115r
-- **Zugehörige Regeln:** R2, R41, R43
+- **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
@@ -5229,7 +5362,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f6r P.14 (H/C/F 3/3), f8r P1.5 (H/C/F 3/3), f10r, f17v, f29v, f33r, f35r, f40r, f42r, f42v, f48v, f51r, f58r, f58v, f76v, f80v, f81r, f86v3, f86v6, f89r1, f95v1, f95v2, f104r, f105v, f106r, f107r, f107v, f108r, f112r, f113r, f114r, f114v, f115v
+- **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f6r P.14 (H/C/F 3/3), f8r P1.5 (H/C/F 3/3), f10r, f29v, f33r, f35r, f40r, f42v, f48v, f51r, f58r, f58v, f76v, f80v, f81r, f86v3, f86v6, f89r1, f95v1, f95v2, f104r, f105v, f106r, f107r, f107v, f108r, f112r, f113r, f114r, f115v
 - **Zugehörige Regeln:** R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5274,7 +5407,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Eröffnungsterm / FLOS-Textblock / Vollform: chody
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.6 (H/C/F/U 4/4, Erstbeleg), f7v P.1 (H/C/F/U 4/4), f51v P.3 (H/C/F 3/3), f52r, f90v2, f95v1, f95v2
+- **Folio-Referenz:** f6v P.6 (H/C/F/U 4/4, Erstbeleg), f7v P.1 (H/C/F/U 4/4), f11r P.1 (H/F 2/3), f51v, f52r, f90v2, f95v1, f95v2
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5289,7 +5422,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch / Parallelform: tchor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f10r P.2 (H/C/F 3/3), f11r P.5 (H/C/F 3/3), f17v, f21r, f21v, f27r, f47r, f49v, f51r, f56r, f58v, f86v3, f105v, f113r
+- **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f11r P.5 (H/C/F 3/3), f17v P.5 (H/C/F 3/3), f21r, f21v, f27r, f45r, f47r, f49v, f56r, f58v, f86v3, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5304,7 +5437,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v (P.7, P.11, P.12, Erstbeleg), f6r P.10 (H/C/F 3/3), f13r P.6 (H/C/F 3/3), f16r, f18r, f19r, f22v, f32r, f35r, f35v, f36v, f52v, f57v, f93r, f94v, f95r1, f102v2, f112v
+- **Folio-Referenz:** f3v (P.7, P.11, P.12, Erstbeleg), f6r P.10 (H/C/F 3/3), f13r P.6 (H/C/F 3/3), f16r, f18r, f22v, f35r, f35v, f36v, f52v, f57v, f93r, f94v, f95r1, f102v2, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5424,7 +5557,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f21v P.6 (H/C/F/U 4/4), f28v P2.7 (H/C/F/U 4/4), f44v, f106v, f113v
+- **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f21v P.6 (H/C/F/U 4/4), f28v P2.7 (H/C/F/U 4/4), f44v, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5489,6 +5622,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: tchy
+
+- **Wort (EVA-Transkription):** tchy
+- **Hebräische Entsprechung:** תְּחַי
+- **Typ:** Ableitung
+- **Morphologie:** t- + chy
+- **Bedeutung:** möge es/sie leben!
+- **Linguistischer Kontext:** Vokalvariante: tchey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f4r P.9 (H/C/F 3/3, Erstbeleg), f8v P.14 (H/C/F/U 4/4), f9v P.4 (H/C/F/U 4/4), f11v, f14r, f19r, f20r, f22v, f28v, f30r, f32r, f36r, f40v, f44v, f47v, f50v, f53r, f58r, f70v2, f76v, f115v
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+
 ### Lexikoneintrag: ychair
 
 - **Wort (EVA-Transkription):** ychair
@@ -5529,7 +5677,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** ambivalent
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17v P.9 (H/C/F 3/3, Erstbeleg), f24v P.7 (H/C/F/U 4/4), f80v P.12 (H/C/F/V 4/4), f95r2, f100r, f102r1, f104v, f106r, f108r, f112v, f113v, f114v
+- **Folio-Referenz:** f17v P.9 (H/C/F 3/3, Erstbeleg), f24r P.18 (C/F 2/3), f24v P.7 (H/C/F/U 4/4), f80v, f95r2, f102r1, f102v1, f104v, f106r, f108r, f112v, f113v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5544,10 +5692,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ytchody
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f30r P.2 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** A
+- **Folio-Referenz:** f17r P.12 (H/C/F 3/4, Erstbeleg), f30r P.2 (H/C/F 3/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** A (A-dominant)
 
 ### Lexikoneintrag: ychoees
 
@@ -5574,7 +5722,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.8 (H/C/F 3/3, Erstbeleg), f6v P.7 (H/C/F/U 4/4), f14r P.6 (H/C/F 3/3), f17v, f18v, f54v, f93v, f99v, f106r, f107r
+- **Folio-Referenz:** f6r P.8 (H/C/F 3/3, Erstbeleg), f6v P.7 (H/C/F/U 4/4), f14r P.6 (H/C/F 3/3), f17v, f18v, f24v, f54v, f93v, f99v, f106r, f107r
 - **Aliase:** ykol
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
@@ -5635,7 +5783,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6r P.6 (H/C/F 3/3, Erstbeleg), f14r P.3 (H/C/F 3/3), f17v P.20 (H/F 2/3), f18r, f22r, f24v, f29v, f35v, f46v, f53v, f54v, f66r, f67r2, f72v1, f89r2, f102v1, f104v, f113v, f114r
+- **Folio-Referenz:** f6r P.6 (H/C/F 3/3, Erstbeleg), f14r P.3 (H/C/F 3/3), f17v P.20 (H/F 2/3), f18r, f22r, f24v, f29v, f35v, f46v, f53v, f54v, f66r, f67r2, f72v1, f80r, f89r2, f102v1, f104v, f105v, f113v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5650,7 +5798,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.11 (H/C/F/N/U 5/5, Erstbeleg), f14v P.1 (H/C/F/U 4/4), f16r P2.8 (H/C/F 3/3), f33v, f75r
+- **Folio-Referenz:** f1r P3.11 (H/C/F/N/U 5/5, Erstbeleg), f14v P.1 (H/C/F 3/4), f16r P2.8 (H/C/F 3/3), f33v, f75r
 - **Zugehörige Regeln:** R3, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -5740,7 +5888,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f9v P.3 (H/C/F/U 4/4), f14r P.8 (H/C/F 3/3), f20v, f22v, f29v, f36r, f37r, f39r, f40r, f43v, f45r, f55v, f58v, f81v, f84v, f86v3, f86v5, f86v6, f87v, f94r, f95r1, f105r, f105v, f106v, f107r, f107v, f113v, f115r
+- **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f9v P.3 (H/C/F/U 4/4), f14r P.8 (H/C/F 3/3), f20v, f22v, f23r, f29v, f31v, f36r, f37r, f39r, f40r, f43v, f45r, f55v, f58v, f81v, f84v, f86v3, f86v5, f86v6, f87v, f94r, f95r1, f105r, f105v, f106v, f107r, f107v, f113v, f115r
 - **Zugehörige Regeln:** R3, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -5785,7 +5933,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Variante: ykair
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f33v P.5 (H/C/F/U 4/4), f34v P.2 (H/C/F 3/4), f39r, f39v, f43v, f45v, f46r, f46v, f50v, f54v, f55r, f55v, f58r, f58v, f67r2, f69r, f69v, f76r, f84r, f86v5, f88r, f95r1, f104r, f106r, f108v, f114r
+- **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f33v P.5 (H/C/F/U 4/4), f34r P.15 (C/F 2/3), f34v, f39r, f39v, f43v, f46r, f46v, f50v, f54v, f55r, f55v, f58r, f58v, f67r2, f69r, f69v, f76r, f84r, f86v5, f88r, f95r1, f104r, f106r, f108v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6026,10 +6174,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f21r P.12 (H/C/F 3/3, Erstbeleg)
-- **Zugehörige Regeln:** R2, R41
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** A
+- **Folio-Referenz:** f21r P.12 (H/C/F 3/3, Erstbeleg), f113r P.47 (F/G 2/3)
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: ysheor
 
@@ -6086,7 +6234,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f22v P.10 (H/C/F/U 4/4), f34v P.3 (H/C/F/U 4/4), f51v, f54v, f58r, f58v, f65v, f69r, f72r1, f72v1, f76r, f77v, f86v5, f86v6
+- **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f22v P.10 (H/C/F/U 4/4), f34v P.3 (H/C/F/U 4/4), f51v, f54v, f58r, f58v, f65v, f69r, f72v1, f76r, f77v, f86v5, f86v6
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6205,7 +6353,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f15v (P.5, P.8, Erstbeleg), f16v P.2 (H/C/F 3/3), f19v P.12 (H/C/F/U 4/4), f29v, f36r, f37v, f45v, f54r, f56r, f84r
+- **Folio-Referenz:** f15v (P.5, P.8, Erstbeleg), f16v P.2 (H/C/F 3/3), f19r P.13 (H/F 2/3), f19v, f29v, f36r, f37v, f45v, f54r, f56r, f84r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6220,7 +6368,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg), f8v P.6 (H/C/F/U 4/4), f11r P.2 (H/C/F 3/3), f13r, f16v, f20r, f27r, f35v, f36v, f45v, f86v5, f102r2, f105r
+- **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg), f8v P.6 (H/C/F/U 4/4), f11r P.2 (H/C/F 3/3), f13r, f16v, f20r, f27r, f35v, f36v, f45v, f68v2, f86v5, f102r2, f105r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6326,8 +6474,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.13 (H/C/F/U 4/4, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r (P.3, P.7), f14v, f22r, f35v, f36v, f43r, f44r, f46r, f52r, f57v, f68v3, f69r, f72v3, f79v, f86v6, f89r1, f90v1, f94r, f95v1, f108r
+- **Folio-Referenz:** f3v P.13 (H/C/F/U 4/4, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r (P.3, P.7), f14v, f22r, f35v, f43r, f44r, f46r, f52r, f57v, f68v3, f69r, f72v3, f79v, f86v6, f89r1, f90v1, f94r, f95v1, f108r
 - **Zugehörige Regeln:** R19, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+
+### Lexikoneintrag: ycheey
+
+- **Wort (EVA-Transkription):** ycheey
+- **Hebräische Entsprechung:** יְחֵיי
+- **Typ:** Ableitung
+- **Morphologie:** y- + cheey
+- **Bedeutung:** er wird leben
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P4.25 (H/C/F/N 4/5, Erstbeleg), f17v P.2 (H/C/F 3/3), f40r P.7 (H/C/F 3/3), f53v, f77v, f84v, f86v5, f87v, f96v, f102v2, f105v, f106v, f107v, f108v, f111r, f111v, f112v, f113v, f114v, f115r
+- **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
@@ -6341,7 +6504,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Schwesterform: chokchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r
+- **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r, f112v, f113r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -6386,10 +6549,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Parallelform: chokeor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f35v P.18 (H/C 2/3, Erstbeleg), f49v P.16 (H/C/F/G/U 5/5)
-- **Zugehörige Regeln:** R2, R41, R43
-- **Konfidenz-Bewertung:** 4
-- **Korpus:** AB (A-dominant)
+- **Folio-Referenz:** f35v P.18 (H/C 2/3, Erstbeleg)
+- **Zugehörige Regeln:** R2, R41
+- **Konfidenz-Bewertung:** 2
+- **Korpus:** A
 
 ### Lexikoneintrag: chokeor
 
@@ -6416,7 +6579,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f6r P.3 (H/C/F 3/3), f14v P.6 (H/C/F/U 4/4), f15v, f16r, f20r, f28r, f35r, f44r, f44v, f46r, f49v, f50v, f56r, f56v, f58r, f58v, f65v, f68r3, f69v, f70r2, f88v, f89v1, f90r1, f94r, f99r, f102r2, f102v1, f106r, f114v, f115v
+- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f6r P.3 (H/C/F 3/3), f14v P.6 (H/C/F/U 4/4), f15v, f16r, f20r, f28r, f35r, f44r, f44v, f46r, f49v, f50v, f56r, f56v, f58r, f58v, f65v, f68r3, f69v, f70r1, f70r2, f88v, f89v1, f90r1, f94r, f99r, f102r2, f102v1, f106r, f114v, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6581,7 +6744,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** medizinisch / Schwesterform: daly
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f13r P.9 (H/C/F 3/3, Erstbeleg), f38v P.7 (H/C/F 3/3), f45r P.10 (H/C/F 3/3), f58r, f58v, f66v, f68v2, f75r, f75v, f79v, f82r, f85r1, f89v1, f112v, f114r
+- **Folio-Referenz:** f13r P.9 (H/C/F 3/3, Erstbeleg), f38v P.7 (H/C/F 3/3), f45r P.10 (H/C/F 3/3), f58r, f58v, f66v, f68v2, f75r, f75v, f79v, f81v, f82r, f85r1, f89v1, f112v, f114r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6626,7 +6789,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f16r P2.10 (H/C/F 3/3), f34r P.14 (H/C/F 3/3), f41r, f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, f85v2, f89r1, f106v, fRos
+- **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f34r P.14 (H/C/F 3/3), f41r P.3 (H/C/F/G 4/4), f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, f85v2, f89r1, f106v, fRos
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6746,7 +6909,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Relativpartikel / Basisform: chol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f100v T.2 (H/K/V 3/3), f115r P.44 (H/F 2/2)
+- **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f49v P.18 (C/F/U 3/4), f100v T.2 (H/K/V 3/3), f115r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -6781,6 +6944,21 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
+### Lexikoneintrag: okoldy
+
+- **Wort (EVA-Transkription):** okoldy
+- **Hebräische Entsprechung:** עַכֹּלדִּי
+- **Typ:** Ableitung
+- **Morphologie:** okol + -dy
+- **Bedeutung:** alles davon / insgesamt davon
+- **Linguistischer Kontext:** Schwesterform: koldy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f40r P.4 (H/C/F 3/3, Erstbeleg), f68r1 S.14 (H/V/U 3/3), f75r P.44 (H/C/F/V 4/4), f88r, f99r, f99v, f105v
+- **Zugehörige Regeln:** R2, R43
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
+
 ### Lexikoneintrag: oraiin
 
 - **Wort (EVA-Transkription):** oraiin
@@ -6791,7 +6969,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f43v, f72r3, f72v2, f76r, f80r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f99r, f101v2, f103r, f103v, f104r, f105v, f106v, f107v, f111r, f112v, f113v, fRos
+- **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f43v, f72r3, f72v2, f76r, f80r, f85r1, f85r2, f85v2, f86v4, f86v5, f86v6, f88v, f99r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107v, f111r, f112v, f113v, fRos
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -6806,7 +6984,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Ringstruktur
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg), f84r P.23 (H/F/V 3/4), f105v P.18 (H/T/F 3/3), f115r, f115v
+- **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg), f43v P.11 (C/F/G 3/5), f84r P.23 (H/F/V 3/4), f105v, f115r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
@@ -6851,7 +7029,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f15v P.2 (H/C/F/U 4/4, Erstbeleg), f23v P.12 (H/C/F/U 4/4), f24v P.5 (H/C/F/U 4/4), f84r, f99r
+- **Folio-Referenz:** f15v P.2 (H/C/F/U 4/4, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f84r P.23 (H/F/V 3/4), f99r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -6866,7 +7044,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26v P.8 (H/C/F/U 4/4, Erstbeleg), f40r P.11 (H/C/F 3/3), f58v P1.10 (H/U 2/2), f72r3, f75v, f77v, f79r, f79v, f80r, f82r, f84r, f89v1, f101r1, f101v2, f112r, f116r
+- **Folio-Referenz:** f26v P.8 (H/C/F/U 4/4, Erstbeleg), f40r P.11 (H/C/F 3/3), f58v P1.10 (H/U 2/2), f72r3, f75v, f79r, f79v, f80r, f82r, f89v1, f101r1, f101v2, f112r, f116r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
@@ -6881,7 +7059,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f4v P.10 (H/C/F/U 4/4), f5v P.2 (H/C/F/U 4/4), f6r, f7r, f8v, f9r, f9v, f15r, f17v, f19v, f20r, f21r, f22r, f22v, f28r, f33r, f36v, f38r, f42r, f48r, f50r, f50v, f51v, f58r, f58v, f66v, f69r, f70v1, f70v2, f71v, f72r1, f72r2, f72r3, f76v, f78v, f79r, f79v, f80r, f80v, f82v, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f89v2, f94v, f95r2, f95v2, f101r1, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f112v, f113v, f114r, f114v
+- **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f4v P.10 (H/C/F/U 4/4), f5v P.2 (H/C/F/U 4/4), f6r, f7r, f8v, f9r, f9v, f15r, f17v, f19v, f20r, f21r, f22r, f22v, f28r, f33r, f36v, f38r, f42r, f48r, f50r, f50v, f51v, f58r, f58v, f66v, f69r, f70v1, f70v2, f71v, f72r1, f72r2, f72r3, f76v, f78v, f79r, f79v, f80r, f80v, f82v, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f89v2, f94v, f95r2, f101r1, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f112v, f113v, f114r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -6911,10 +7089,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.4 (H/C/F 3/3, Erstbeleg), f16v P.10 (H/C/F 3/3), f34v P.7 (H/F/U 3/4), f40v, f43r, f58v, f72r1, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f80r, f81r, f81v, f82r, f82v, f86v3, f86v5, f95r2, f95v2, f104r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f113r, f113v, f114r
+- **Folio-Referenz:** f5r P.4 (H/C/F 3/3, Erstbeleg), f16v P.10 (H/C/F 3/3), f34v P.7 (H/F/U 3/4), f40v, f43r, f58v, f72r1, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f80r, f81r, f81v, f82r, f82v, f86v3, f86v5, f95r2, f95v2, f104r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
+- **Korpus:** AB (B-dominant)
 
 ### Lexikoneintrag: otal
 
@@ -6926,7 +7104,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.6 (H/F 2/3, Erstbeleg), f9v P.7 (H/C/F/U 4/4), f13v P.9 (H/C/F 3/3), f24r, f26r, f27r, f33r, f33v, f37r, f39r, f39v, f41r, f44r, f44v, f47v, f48r, f48v, f50r, f51r, f55r, f57v, f58r, f58v, f66v, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f73r, f75v, f76r, f78r, f79r, f80r, f80v, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f89v1, f89v2, f93v, f94r, f95r2, f95v1, f99v, f100r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115v, f116r
+- **Folio-Referenz:** f3r P.6 (H/F 2/3, Erstbeleg), f9v P.7 (H/C/F/U 4/4), f13v P.9 (H/C/F 3/3), f24r, f26r, f27r, f33r, f33v, f37r, f39r, f39v, f41r, f44r, f44v, f48r, f48v, f50r, f51r, f55r, f57v, f58r, f58v, f66v, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f73r, f75v, f76r, f78r, f79r, f80r, f80v, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f89v1, f89v2, f93v, f95r2, f95v1, f99v, f100r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -6957,7 +7135,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** registerabhängig
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f19v P.10 (H/C/F/U 4/4), f22v P.3 (H/C/F/U 4/4), f24r, f33r, f33v, f34v, f43r, f43v, f48v, f51r, f52v, f55v, f58v, f66r, f71v, f72r1, f72r2, f80v, f85r1, f86v3, f86v5, f88r, f95r2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108r, f108v, f111r, f112v, f113r, f114v
+- **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f19v P.10 (H/C/F/U 4/4), f22v P.3 (H/C/F/U 4/4), f24r, f33r, f33v, f34v, f43r, f43v, f48v, f51r, f52v, f55v, f58v, f66r, f71v, f72r1, f72r2, f75r, f80v, f85r1, f86v3, f86v5, f88r, f95r2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108r, f108v, f111r, f112v, f113r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -7107,10 +7285,10 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** vgl.: yteol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f3r P.16 (H/C/F 3/3), f17v P.15 (H/C/F 3/3), f31v, f34r, f38v, f39r, f41v, f42v, f43r, f43v, f47v, f48r, f68v1, f68v3, f69v, f70r2, f72r3, f76v, f81r, f84v, f88v, f90v1, f93r, f99v, f100r, f101r1, f102r1, f102v1, f103r, f104r, f105r, f106v, f111r, f112v, f113r, f113v
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f3r P.16 (H/C/F 3/3), f17v P.15 (H/C/F 3/3), f31v, f34r, f38v, f39r, f41v, f43r, f43v, f47v, f48r, f68v1, f68v3, f69v, f70r2, f72r3, f76v, f81r, f84v, f88v, f90v1, f93r, f99v, f100r, f101r1, f102r1, f102v1, f103r, f104r, f105r, f106v, f111r, f112v, f113r, f113v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (B-dominant)
+- **Korpus:** AB (A-dominant)
 
 ### Lexikoneintrag: otly
 
@@ -7242,7 +7420,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** FLOS-Block
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8v P.10 (H/C/F/U 4/4, Erstbeleg), f27r P.7 (H/F/U 3/4), f103r P.1 (H/F/U 3/4), f108r
+- **Folio-Referenz:** f8v P.10 (H/C/F/U 4/4, Erstbeleg), f27r P.7 (H/F/U 3/4), f103r P.1 (H/F/U 3/4)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -7272,8 +7450,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r (P.6, P.10, P.12, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f9r P.9 (H/C/F 3/3), f15r, f16r, f16v, f21r, f22v, f26r, f31r, f31v, f33r, f34r, f37v, f39r, f39v, f40r, f40v, f42v, f43r, f47v, f51v, f52v, f55r, f56v, f57v, f58r, f58v, f66r, f72v1, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f90r2, f90v2, f94r, f99v, f103r, f103v, f104r, f105r, f105v, f106v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f114r, f115r, f115v
-- **Zugehörige Regeln:** R8, R43
+- **Folio-Referenz:** f2r (P.6, P.10, P.12, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f9r P.9 (H/C/F 3/3), f15r, f16r, f16v, f21r, f22v, f26r, f26v, f31r, f31v, f33r, f34r, f37v, f39r, f39v, f40r, f40v, f42v, f43r, f47v, f51v, f52v, f55r, f56v, f57v, f58r, f58v, f66r, f72v1, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f90r2, f90v2, f94r, f99v, f103r, f103v, f104r, f105r, f105v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f114r, f115r, f115v
+- **Zugehörige Regeln:** R8, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
 
@@ -7302,8 +7480,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f47v (P.1, P.5), f68v2 (C.1, S.4), f71r, f89v2, f90r1, f99v
-- **Zugehörige Regeln:** R43
+- **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f26v P.2 (C/F/U 3/4), f47v (P.1, P.5), f68v2, f71r, f89v2, f90r1, f99v
+- **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 
@@ -7317,7 +7495,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7v P.6 (H/F/U 3/4, Erstbeleg), f66r R.7 (H/F 2/3), f70r2 C.2 (H/U/V 3/3), f113r
+- **Folio-Referenz:** f7v P.6 (H/F/U 3/4, Erstbeleg), f48r P.1 (H/C 2/3), f66r R.7 (H/F 2/3), f70r2, f113r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -7482,7 +7660,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Diagnose
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f20r P.5 (H/F 2/3, Erstbeleg), f30v P.1 (H/C/F 3/3), f35r P.7 (H/C/F 3/3), f106r
+- **Folio-Referenz:** f20r P.5 (H/F 2/3, Erstbeleg), f30v P.1 (H/C/F 3/3), f35r P.7 (H/C/F 3/3), f106r, f113r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -7527,7 +7705,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f14r P.10 (H/C/F 3/3, Erstbeleg), f15r P.12 (H/C/F/U 4/4), f22v P.4 (H/C/F/U 4/4), f29v, f30v, f58r, f72v1
+- **Folio-Referenz:** f14r (P.9, P.10, Erstbeleg), f15r P.12 (H/C/F/U 4/4), f22v P.4 (H/C/F/U 4/4), f29v, f30v, f58r, f72v1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -7602,10 +7780,9 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f23v P.12 (H/C/U 3/4, Erstbeleg)
+- **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2
-- **Konfidenz-Bewertung:** 2
-- **Korpus:** A
+- **Konfidenz-Bewertung:** 1
 
 ### Lexikoneintrag: chain
 
@@ -7617,7 +7794,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f7r P.10 (H/C/F 3/3, Erstbeleg), f25r P.3 (H/C/F 3/3), f25v P.6 (H/C/F 3/3), f27r, f28v, f29v, f30r, f42r, f45r, f49v, f53r, f80v, f103r, f106v, f107r, f107v, f114r
+- **Folio-Referenz:** f25r P.3 (H/C/F 3/3, Erstbeleg), f25v P.6 (H/C/F 3/3), f27r P.2 (C/F/U 3/4), f28v, f29v, f30r, f42r, f45r, f49v, f53r, f80v, f103r, f106v, f107r, f107v, f114r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -7677,7 +7854,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Alternativlesung: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f2v P.1 (H/C/D/F/U 5/5), f3v, f5v, f7r, f7v, f8r, f8v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30r, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f43r, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v4, f87v, f88v, f89r1, f89v1, f89v2, f93r, f95v2, f101v2, f102r1, f103r, f107v, f108r, f108v, f111r, f111v, f112v, f114r
+- **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f3v P.14 (H/C/F/U 4/4), f5v, f7r, f7v, f8r, f8v, f9v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v4, f87v, f88v, f89r1, f89v1, f89v2, f93r, f95v2, f101v2, f102r1, f107v, f108r, f108v, f111r, f111v, f112v, f114r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -7737,8 +7914,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f18r P.8 (H/C/F 3/3), f29v P.2 (H/C/F/U 4/4), f32r, f43v, f45r, f48v, f55v, f66r, f67v1, f68r1, f75v, f77r, f77v, f88r, f111r, f114r, f114v, f115v
-- **Zugehörige Regeln:** R43
+- **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f18r P.8 (H/C/F 3/3), f29v P.2 (H/C/F/U 4/4), f32r, f43v, f45r, f48v, f55v, f66r, f67v1, f68r1, f69r, f70r1, f75v, f77r, f77v, f88r, f111r, f114r, f114v, f115v
+- **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 
@@ -7767,7 +7944,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.26 (H/C/F/N/U 5/5, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f5r P.7 (H/C/F 3/3), f7r, f21r, f27r, f30r, f31r, f33v, f38v, f47r, f55v, f56r, f58v, f67r1, f67v1, f71v, f75v, f76r, f79r, f80r, f89r2, f90v1, f99r, f100r, f101v2, f102v2, f103r, f103v, f105r, f106v, f107v, f108r, f111r, f112r, f113v, f115r, f115v
+- **Folio-Referenz:** f1r P4.26 (H/C/F/N/U 5/5, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f5r P.7 (H/C/F 3/3), f7r, f21r, f27r, f30r, f31r, f33v, f38v, f47r, f55v, f56r, f58r, f58v, f67r1, f67v1, f68v1, f71v, f75v, f76r, f79r, f80r, f89r2, f90v1, f99r, f100r, f101v2, f102v2, f103r, f103v, f105r, f106v, f107v, f108r, f111r, f112r, f113v, f115r, f115v
 - **Zugehörige Regeln:** R15, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -7797,7 +7974,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f3r P.18 (H/C/F 3/3), f4v P.13 (H/C/F/U 4/4), f5r, f32r, f53v, f68v3, f85r2, f90v2, f93r, f93v, f104v, f106r, f107v, f113r, f114r
+- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f3r P.18 (H/C/F 3/3), f4v P.13 (H/C/F/U 4/4), f5r, f7v, f32r, f49v, f53v, f68v3, f85r2, f90v2, f93r, f93v, f104v, f106r, f107v, f113r, f114r
 - **Zugehörige Regeln:** R2, R30, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -7812,7 +7989,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linguistischer Kontext:** Diagnose
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f86v3 P4.6 (H/U 2/2)
+- **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f86v3 P4.6 (H/U 2/2), f89v1 P1.7 (H/L 2/3), f108v
 - **Zugehörige Regeln:** R2, R40, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
@@ -8164,7 +8341,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** daiin am Zeilenanfang = Paragraphen-Öffner
 - **Formale Syntax und Bedingung:** ^daiin in Zeilenposition 1 → Paragrapheneröffnungspartikel
-- **Empirische Evidenz:** f1r: 2× daiin am Zeilenanfang (P2.9, P3.15) · {f2v, f15r, f38v, f41v}: 1× daiin am Zeilenanfang (P.7) · {f4r, f51v}: 2× daiin am Zeilenanfang (P.9, P.13) · f6r: 2× daiin am Zeilenanfang (P.2, P.7) · f8r: 1× daiin am Zeilenanfang (P2.10) · {f8v, f36v, f50v, f52r}: 1× daiin am Zeilenanfang (P.6) · {f9r, f31r, f36r, f94r, f96r}: 1× daiin am Zeilenanfang (P.5) · {f9v, f19v, f100v}: 1× daiin am Zeilenanfang (P.9) · {f15v, f55v, f94v}: 1× daiin am Zeilenanfang (P.12) · f16r: 1× daiin am Zeilenanfang (P2.7) · f16v: 2× daiin am Zeilenanfang (P.8, P.12) · {f19r, f34v, f95r1}: 1× daiin am Zeilenanfang (P.10) · {f22v, f32v, f48r, f65v, f69r}: 1× daiin am Zeilenanfang (P.2) · {f26r, f47v, f90v1}: 1× daiin am Zeilenanfang (P.8) · f28v: 1× daiin am Zeilenanfang (T1.6) · {f29v, f54r}: 1× daiin am Zeilenanfang (P.11) · f35v: 2× daiin am Zeilenanfang (P.17, P.18) · f37v: 1× daiin am Zeilenanfang (P.19b) · f39r: 1× daiin am Zeilenanfang (P.14) · {f39v, f46r, f95v2}: 1× daiin am Zeilenanfang (P.3) · {f51r, f55r, f86v4, f111v}: 1× daiin am Zeilenanfang (P.4) · f52v: 2× daiin am Zeilenanfang (P.9, P.11) · f54v: 3× daiin am Zeilenanfang (P.7, P.8, P.16) · f57v: 1× daiin am Zeilenanfang (R3.1) · f58v: 3× daiin am Zeilenanfang (P1.17, P2.29, P2.34) · f66r: 2× daiin am Zeilenanfang (R.27, R.31) · f67r2: 1× daiin am Zeilenanfang (C.11c) · f67v2: 1× daiin am Zeilenanfang (C.1b) · f70r2: 3× daiin am Zeilenanfang (P.4, P.7, P.10) · f72v3: 1× daiin am Zeilenanfang (S1.13) · f76r: 1× daiin am Zeilenanfang (R.33) · f76v: 2× daiin am Zeilenanfang (P.27, P.36) · f77r: 5× daiin am Zeilenanfang (P.10, P.16, P.25, P.33, P.38) · f77v: 2× daiin am Zeilenanfang (P.15, P.19) · f78r: 1× daiin am Zeilenanfang (P.25) · f79r: 1× daiin am Zeilenanfang (P.33) · f82r: 1× daiin am Zeilenanfang (P2.20) · f82v: 2× daiin am Zeilenanfang (L1.3, P.25) · f83r: 2× daiin am Zeilenanfang (P.43, Z.43) · f83v: 2× daiin am Zeilenanfang (P2.10, P2.14) · f85r1: 2× daiin am Zeilenanfang (P.8, P.21) · f85r2: 1× daiin am Zeilenanfang (P.13) · f86v3: 1× daiin am Zeilenanfang (P1.6) · f86v5: 2× daiin am Zeilenanfang (P.5, P.12) · f86v6: 2× daiin am Zeilenanfang (P.6, P.40) · f87r: 2× daiin am Zeilenanfang (P.5, P.13) · f88v: 1× daiin am Zeilenanfang (P2.15) · f89r2: 2× daiin am Zeilenanfang (P2.5, P3.9) · f89v2: 1× daiin am Zeilenanfang (P1.2) · f90r2: 1× daiin am Zeilenanfang (P.5a) · f95r2: 2× daiin am Zeilenanfang (P.2, P.4) · f99r: 1× daiin am Zeilenanfang (P3.11) · f101r1: 2× daiin am Zeilenanfang (P.5, P.9) · f101v2: 2× daiin am Zeilenanfang (P.6, P.7) · f102r1: 2× daiin am Zeilenanfang (P.3a, P.5) · f102r2: 2× daiin am Zeilenanfang (P.3, P.5) · f103r: 2× daiin am Zeilenanfang (P.10, P.23) · f103v: 6× daiin am Zeilenanfang (P.2, P.7, P.19, P.28, P.33, P.39) · f104r: 3× daiin am Zeilenanfang (P.14, P.24, P.45) · f104v: 1× daiin am Zeilenanfang (P.44) · f105v: 2× daiin am Zeilenanfang (P.16, P.22) · f106v: 2× daiin am Zeilenanfang (P.2, P.6) · f107r: 2× daiin am Zeilenanfang (P.31, P.35) · f107v: 2× daiin am Zeilenanfang (P.2, P.14) · f108r: 1× daiin am Zeilenanfang (P.45) · f108v: 8× daiin am Zeilenanfang (P.2, P.13, P.21, P.22, P.24, P.34, P.35, P.39) · f111r: 3× daiin am Zeilenanfang (P.8, P.18, P.21) · f112v: 2× daiin am Zeilenanfang (P.12, P.17) · f113r: 2× daiin am Zeilenanfang (P.11, P.38) · f113v: 4× daiin am Zeilenanfang (P.16, P.19, P.34, P.44) · f114r: 1× daiin am Zeilenanfang (P1.33) · f115r: 2× daiin am Zeilenanfang (P.11, P.36) · f116r: 2× daiin am Zeilenanfang (P.27, Q.38) · 3× Zeilenanfang f103r; f57r P.5; f10v: 8×
+- **Empirische Evidenz:** f1r: 2× daiin am Zeilenanfang (P2.9, P3.15) · {f2v, f15r, f38v, f41v}: 1× daiin am Zeilenanfang (P.7) · {f4r, f51v}: 2× daiin am Zeilenanfang (P.9, P.13) · f6r: 2× daiin am Zeilenanfang (P.2, P.7) · f8r: 1× daiin am Zeilenanfang (P2.10) · {f8v, f36v, f50v, f52r, f101v2}: 1× daiin am Zeilenanfang (P.6) · {f9r, f31r, f36r, f94r, f96r}: 1× daiin am Zeilenanfang (P.5) · {f9v, f19v, f100v}: 1× daiin am Zeilenanfang (P.9) · {f15v, f55v, f94v}: 1× daiin am Zeilenanfang (P.12) · f16r: 1× daiin am Zeilenanfang (P2.7) · f16v: 2× daiin am Zeilenanfang (P.8, P.12) · {f19r, f34v, f95r1}: 1× daiin am Zeilenanfang (P.10) · {f22v, f32v, f48r, f65v, f69r}: 1× daiin am Zeilenanfang (P.2) · {f26r, f47v}: 1× daiin am Zeilenanfang (P.8) · f28v: 1× daiin am Zeilenanfang (T1.6) · {f29v, f54r}: 1× daiin am Zeilenanfang (P.11) · f35v: 2× daiin am Zeilenanfang (P.17, P.18) · f37v: 1× daiin am Zeilenanfang (P.19b) · f39r: 1× daiin am Zeilenanfang (P.14) · {f39v, f46r, f95v2}: 1× daiin am Zeilenanfang (P.3) · {f51r, f55r, f86v4, f111v}: 1× daiin am Zeilenanfang (P.4) · f52v: 2× daiin am Zeilenanfang (P.9, P.11) · f54v: 3× daiin am Zeilenanfang (P.7, P.8, P.16) · f57v: 1× daiin am Zeilenanfang (R3.1) · f58v: 3× daiin am Zeilenanfang (P1.17, P2.29, P2.34) · f66r: 2× daiin am Zeilenanfang (R.27, R.31) · f67r2: 1× daiin am Zeilenanfang (C.11c) · f67v2: 1× daiin am Zeilenanfang (C.1b) · f70r2: 3× daiin am Zeilenanfang (P.4, P.7, P.10) · f72v3: 1× daiin am Zeilenanfang (S1.13) · f76v: 2× daiin am Zeilenanfang (P.27, P.36) · f77r: 5× daiin am Zeilenanfang (P.10, P.16, P.25, P.33, P.38) · f77v: 2× daiin am Zeilenanfang (P.15, P.19) · f78r: 1× daiin am Zeilenanfang (P.25) · f79r: 1× daiin am Zeilenanfang (P.33) · f82r: 1× daiin am Zeilenanfang (P2.20) · f82v: 2× daiin am Zeilenanfang (L1.3, P.25) · f83r: 2× daiin am Zeilenanfang (P.43, Z.43) · f83v: 2× daiin am Zeilenanfang (P2.10, P2.14) · f85r1: 2× daiin am Zeilenanfang (P.8, P.21) · f85r2: 1× daiin am Zeilenanfang (P.13) · f86v3: 1× daiin am Zeilenanfang (P1.6) · f86v5: 2× daiin am Zeilenanfang (P.5, P.12) · f86v6: 2× daiin am Zeilenanfang (P.6, P.40) · f87r: 2× daiin am Zeilenanfang (P.5, P.13) · f88v: 1× daiin am Zeilenanfang (P2.15) · f89r2: 2× daiin am Zeilenanfang (P2.5, P3.9) · f89v2: 1× daiin am Zeilenanfang (P1.2) · f90r2: 1× daiin am Zeilenanfang (P.5a) · f90v1: 2× daiin am Zeilenanfang (P.3, P.8) · f95r2: 2× daiin am Zeilenanfang (P.2, P.4) · f99r: 1× daiin am Zeilenanfang (P3.11) · f101r1: 2× daiin am Zeilenanfang (P.5, P.9) · f102r1: 2× daiin am Zeilenanfang (P.3a, P.5) · f102r2: 2× daiin am Zeilenanfang (P.3, P.5) · f103r: 3× daiin am Zeilenanfang (P.2, P.10, P.23) · f103v: 6× daiin am Zeilenanfang (P.2, P.7, P.19, P.28, P.33, P.39) · f104r: 3× daiin am Zeilenanfang (P.14, P.24, P.45) · f104v: 1× daiin am Zeilenanfang (P.44) · f105v: 2× daiin am Zeilenanfang (P.16, P.22) · f106v: 2× daiin am Zeilenanfang (P.2, P.6) · f107r: 2× daiin am Zeilenanfang (P.31, P.35) · f107v: 2× daiin am Zeilenanfang (P.2, P.14) · f108r: 1× daiin am Zeilenanfang (P.45) · f108v: 8× daiin am Zeilenanfang (P.2, P.13, P.21, P.22, P.24, P.34, P.35, P.39) · f111r: 3× daiin am Zeilenanfang (P.8, P.18, P.21) · f112v: 2× daiin am Zeilenanfang (P.12, P.17) · f113r: 2× daiin am Zeilenanfang (P.11, P.38) · f113v: 4× daiin am Zeilenanfang (P.16, P.19, P.34, P.44) · f114r: 1× daiin am Zeilenanfang (P1.33) · f115r: 2× daiin am Zeilenanfang (P.11, P.36) · f116r: 2× daiin am Zeilenanfang (P.27, Q.38) · 3× Zeilenanfang f103r; f57r P.5; f10v: 8×
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -8204,7 +8381,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** Paragraphen-Ende mit = = Abschlussformel
 - **Formale Syntax und Bedingung:** Token X= in Finalposition → Kolophon-Abschluss; _Sektionsabschluss-Variante: odaiim= (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)_
-- **Empirische Evidenz:** f1r: P1.5: cfhaiin= (5/6); T1.6: y= (1/6); P2.9: shody= (4/6); T2.10: teody= (3/6); P3.20: ckhey= (4/6); T3.21: daiiin= (6/6); P4.27: chotey= (2/6); T4.28: dchaiin= (6/6) · f1v: P.4: chokody= (3/3); P.10: chodar= (3/3) · f2r: P.7: dan= (3/3); P.13: chcthy= (3/3); L.1: ytoain= (1/1) · f2v: P.4: chodaiin= (4/4); P.8: dolody= (2/4) · f3r: P.10: cthom= (2/3); P.14: qokeey= (3/3); P.17: sam= (3/3); P.20: am= (3/3) · f3v: P.6: chom= (2/4); P.14: yteam= (3/4) · f4r: P.4: cthy= (2/4); P.13: cthey= (3/3) · f4v: P.6: ody= (4/4); P.14: chtody= (3/4) · f5r: P.4: chocthy= (2/3); P.7: shody= (3/3) · f5v: P.6: dairodg= (2/4) · f6r: P.14: kaiim= (2/3) · f6v: P.5: dom= (1/4); P.21: octham= (4/4) · f7r: P.5: otaiin= (2/3); P.10: chckhy= (3/3) · f7v: P.5: tcheey= (3/4); P.9: daiin= (2/4) · f8r: P1.7: dain= (2/3); T1.8: daiin= (1/3); P2.12: chotol= (3/3); T2.13: okokchodm= (2/3); P3.20: chal= (3/3); T3.21: saim= (2/3) · f8v: P.11: sorain= (4/4); P.17: daiin= (4/4) · f9r: P.5: dy= (3/3); P.9: daiin= (1/3); T.10: chkar= (1/3) · f9v: P.4: toldy= (3/4); P.12: chor= (4/4) · f10r: P.5: cthy= (3/3); P.12: qotor= (2/3) · f10v: P.3: dy= (4/4); P.7: chckhan= (4/4) · f11r: P.4: daiin= (3/3); P.7: dy= (3/3) · f11v: P.6: chold= (3/4) · f13r: P.4: otchor= (3/3); P.10: okorory= (3/3) · f13v: P.5: daiin= (3/3); P.10: dal= (3/3) · f14r: P.7: chckhy= (3/3); P.13: ykeody= (3/3) · f14v: P.9: dchckhy= (2/4) · f15r: P.14: daky= (4/4) · f15v: P.12: chor= (4/4) · f16r: P1.3: ykair= (3/3); T1.4: ychealod= (3/3); P2.9: ytaiin= (3/3); P2.13: shey= (2/3) · f16v: P.6: dairin= (3/3); P.13: oaorar= (2/3) · f17r: P.3: okchom= (4/4); P.6: chekeg= (1/4); P.12: chotom= (4/4) · f17v: P.23: okeom= (2/3) · f18r: P.4: okain= (3/3); P.13: dar= (2/3); T.14: kchaiin= (3/3) · f18v: P.10: dom= (2/4) · f19r: P.13: tchor= (2/3) · f19v: P.6a: cthor= (4/4); P.12: ytaiin= (4/4); T.13: cthol= (4/4) · f20r: P.4: chey= (2/3); P.8: cheody= (3/3); P.13: tchey= (3/3) · f20v: P.4: daiin= (4/4); P.11: y= (3/4) · f21r: P.3: dy= (2/3); P.7: shy= (3/3); P.12: chkaiin= (2/3) · f21v: P.8: kchochaiin= (4/4) · f22r: P.3: shain= (3/3); P.6: ctheen= (2/3); P.9: oraiino= (1/3); P.13: okain= (1/3) · f22v: P.5: daiin= (3/4); P.15: dory= (3/4); T.16: daldalol= (4/4) · f23r: P.3: m= (2/3); P.5: dain= (2/3); P.11: dalory= (2/3) · f23v: P.5: oaldary= (4/4); P.12: eeeoly= (3/4) · f24r: P.19: otacphy= (1/3); T.20: chorly= (3/3) · f24v: P.5: oro= (2/4); P.11: okodaiin= (3/4); P.16: odaiim= (4/4) · f25r: P.6: chotaiin= (3/3); T.7: otosy= (3/3) · f25v: P.7: orchaiin= (1/3) · f26r: P.6: qokedy= (3/3); P.10: otal= (3/3) · f26v: P.2: chedy= (1/4); P.4: chekaiin= (2/4); P.6: ytchdy= (1/4); P.9: dy= (3/4) · f27r: P.6: dy= (4/4); P.12a: otal= (4/4); T.13: otchodeey= (2/4) · f27v: P.8: kshy= (4/4) · f28r: P.9: deaiin= (3/3) · f28v: P1.3: choiin= (4/4); P1.5: daiiin= (3/4); T1.6: chkaiin= (4/4); P2.9: dar= (1/4) · f29r: P.4: chos= (4/4); P.9: ychom= (4/4) · f29v: P.4: okaiin= (2/4); P.9: oaiin= (1/4); P.12: y= (1/4) · f30r: P.7: cthorchy= (3/3); P.13: keey= (3/3) · f30v: P.11: kchydy= (1/3) · f31r: P.5: qokeor= (2/3); P.9: okeol= (3/3); P.15: okedam= (2/3); T.16: aiicthy= (3/3) · f31v: P.5: aiin= (1/3); P.11: cheam= (1/3) · f32r: P.5: daiin= (3/3); P.19: dan= (2/3) · f32v: P.6: dchcthy= (4/4); P.11: chy= (4/4) · f33r: P.7: okeeey= (3/3) · f33v: P.6: chdy= (3/4); P.11: oram= (4/4) · f34r: P.9: dardy= (1/3); P.16: chcthy= (1/3) · f34v: P.5: cholky= (3/4); P.11: shedy= (3/4) · f35r: P.8: daiin= (1/3); P.15: ytain= (2/3) · f35v: P.21: chor= (3/3) · f36r: P.3: sain= (2/3); P.9: otaro= (3/3) · f36v: P.4: cthor= (3/3); P.14: chtain= (3/3) · f37r: P.3: dy= (4/4); P.7: daiin= (4/4); P.11: daiin= (3/4) · f37v: P.7: daiin= (3/3); P.13: sotoiiin= (3/3); P.23: daiin= (3/3) · f38r: P.6: daiin= (3/3) · f38v: P.8: chokaiin= (3/3) · f39r: P.5: ykaiin= (4/4); P.9: shdaiin= (4/4); P.15: far= (1/4); T.16: ykdy= (3/4) · f39v: P.6: shody= (1/4); P.14: cholody= (4/4) · f40r: P.7: ycheey= (3/3); P.11: dal= (3/3) · f40v: P.12: okaiin= (3/3); P.18: okary= (3/3); T.19: arody= (3/3) · f41r: P.5: dalain= (2/4); P.11: cheked= (3/4) · f41v: T.0: dal= (2/5); P.7: okeey= (4/4) · f42r: P1.5: kary= (2/3); T1.6: char= (3/3); P2.14: dam= (2/4); T2.15: dodaiin= (2/3); P3.22: chaiin= (2/4); T3.23: kolschees= (3/3) · f42v: P.8: saiin= (3/3); P.15: okey= (3/3); T.15: odeey= (3/3) · f43r: P.6: keepchy= (4/5); P.9: odain= (4/4); P.14: raiin= (2/4) · f43v: P.5: chtey= (4/4); P.9: ockhy= (3/5); P.16: chey= (3/4) · f44r: P.4: dam= (2/3); P.7: chom= (1/4); P.11: okchody= (3/3) · f44v: P.3: cthy= (3/4); P.7: ololy= (2/3); P.13: dairl= (2/3) · f45r: P.4: cham= (3/3); P.7: dar= (3/3); P.11: daldaiin= (3/4) · f45v: P.4: shy= (3/4); P.7: ytchom= (3/3); P.11: dcholdy= (2/3) · f46r: P.5: chear= (1/3); P.8: chey= (2/3); P.10: sheol= (2/4); P.15: olkeody= (2/3) · f46v: P.12: chedy= (4/4) · f47r: P.5: chokolg= (1/3); P.11: y= (3/4) · f47v: P.6: chol= (3/3); P.14: ctchey= (1/3) · f48r: P.9: okeoam= (2/4) · f48v: P.6: am= (2/4); P.11: dary= (2/5) · f49r: P.3: raiin= (3/4); P.11: dchol= (3/3); P.21: shol= (2/4) · f49v: L.1: f= (3/3); L.2: o= (3/3); L.3: r= (2/3); L.4: y= (3/3); L.5: e= (2/3); L.7: k= (3/3); L.8: s= (3/4); L.9: p= (3/3); L.10: o= (3/3); L.12: y= (3/3); L.13: e= (2/3); L.15: s= (2/3); L.16: p= (3/3); L.17: o= (3/3); L.18: r= (2/3); L.19: y= (3/3); L.20: e= (2/3); L.22: d= (3/3); L.23: y= (3/3); L.24: s= (1/3); L.25: k= (3/3); L.26: y= (3/3); P.13: daiin= (3/5); P.17: choty= (3/4); P.26: daiin= (3/4) · f50r: P.10: chky= (2/4) · f50v: P.11: kchdy= (3/3) · f51r: P.15: otal= (3/3) · f51v: P.13: cheodain= (3/4) · f52r: P.8: daiin= (2/4) · f52v: P.6: kcholy= (2/3); P.14: ckheey= (3/3) · f53r: P.9: qoty= (3/4) · f53v: P.13: otoldy= (1/3) · f54r: P.5: chokey= (2/3); P.12: oldam= (2/3) · f54v: P.16: oldaiin= (3/3) · f55r: P.6: chdy= (2/3); P.13: ain= (2/3) · f55v: P.6: y= (3/3); P.12: otam= (2/3) · f56r: P.8: cheeckhody= (4/4); P.19: daiin= (4/4) · f56v: P.6: ckhos= (2/3); P.16: daiin= (3/3) · f57r: P.5: dam= (2/3); P.11: cphedam= (2/3) · f57v: T.1: dairol= (2/3); R3.1: v= (2/3); R4.1: l= (1/3); X.1: olkchdal= (3/3); X.2: oparairdly= (3/3); X.3: otardaly= (3/3); X.4: otodaram= (2/3); Y.1: oralaror= (1/3); Y.2: okchoy= (1/3); Y.3: okear= (2/3); Y.4: alkaldy= (2/3) · f58r: P.15: shedy= (1/2); P.25: aldar= (1/2); P.40: alchey= (2/2) · f58v: P1.20: otam= (1/2); T.21: shekealy= (3/3); P2.27: sheey= (1/2); P2.28: alam= (1/2); P2.32: chey= (1/2); P2.38: sarols= (1/2) · f65r: L.1: alam= (2/2) · f65v: P.3: cheody= (1/3); P.6: shckhdy= (1/3) · f66r: L.1: rary= (3/4); L.2: rals= (2/4); L.3: qor= (3/4); L.4: dary= (3/4); L.5: ykeol= (3/4); L.6: syly= (3/4); L.7: salf= (4/4); L.8: ary= (1/4); L.9: qotesy= (4/4); L.10: ykaly= (3/4); L.11: doly= (2/4); L.12: saiin= (3/4); L.13: qokal= (4/4); L.14: qolsa= (3/4); L.15: raral= (4/4); M.1: y= (4/4); M.2: o= (4/4); M.3: s= (4/4); M.4: sh= (4/4); M.5: y= (4/4); M.6: d= (4/4); M.7: o= (4/4); M.8: f= (3/4); M.9: o= (1/4); M.10: x= (4/4); M.11: air= (4/4); M.12: d= (4/4); M.13: sh= (4/4); M.14: y= (4/4); M.15: f= (4/4); M.16: f= (4/4); M.17: y= (4/4); M.18: o= (3/4); M.19: d= (4/4); M.20: r= (3/4); M.21: f= (3/4); M.22: c= (3/4); M.24: x= (4/4); M.25: t= (4/4); M.26: o= (4/4); M.27: r= (1/4); M.28: l= (4/4); M.29: r= (4/4); M.30: t= (4/4); M.31: o= (4/4); M.32: x= (4/4); M.33: p= (4/4); M.34: d= (4/4); R.7: sheodaiin= (2/3); R.13: daiin= (3/3); R.17: shes= (2/3); R.20: oly= (2/3); R.32: shckhar= (3/3); W.1: cheg= (2/4) · f66v: P.5: dal= (1/2); P.8: kody= (1/2); P.13: oty= (2/2) · f67r1: P.4: cthey= (1/4); R.1: ykaras= (1/2); R.2: aldy= (1/2); R.3: chparam= (1/2); S.1: otaldy= (3/3); S.2: otoky= (3/3); S.3: seeoar= (1/3); S.4: asa= (1/3); S.5: sosaiir= (2/3); S.6: dar= (3/3); S.7: daiir= (3/3); S.8: sheosam= (1/3); S.9: ykeeody= (3/3); S.10: sal= (3/3); S.11: sar= (3/3); S.12: dalary= (3/3) · f67r2: C.1d: dacsary= (1/3); C.2b: oldy= (3/3); C.3c: dal= (2/3); C.4c: ar= (1/3); C.5c: ydam= (2/3); C.6b: am= (3/3); C.7b: olol= (3/3); C.8b: odal= (2/3); C.9b: or= (3/3); C.10c: om= (1/3); C.11c: yrl= (1/3); C.12c: oraly= (3/3); L.2: dolchsody= (2/4); L.4: okal= (4/4); L.6: am= (4/4); L.7: dy= (4/4); L.8: oeoldan= (2/4); L.9: ytoaiin= (4/4); L.12: yfain= (4/4); X.1: okadar= (2/3); X.2: qotoear= (3/3); X.3: dchodar= (3/3); X.4: ysaldal= (2/3); X.5: ytodal= (3/3); X.6: daiin= (3/3); X.7: otardy= (3/3); X.8: chodalg= (2/3); X.9: ytchodly= (2/3); X.10: octhys= (1/3); X.11: ytokar= (2/3); X.12: otolor= (3/3); Z.1: air= (3/3); Z.2: soeor= (1/3); Z.3: cpheey= (2/3); Z.4: okodas= (1/3); Z.5: oepchol= (1/3); Z.6: acthhy= (1/3); Z.7: osar= (3/3); Z.8: oran= (3/3); P.3: air= (1/5) · f67v1: X.1: kchy= (1/3); X.4: ykeodar= (3/3); X.5: kal= (3/3); X.6: sam= (2/3); X.7: dy= (3/3); X.8: ochodare= (1/3); X.9: y= (3/3); X.13: damamm= (2/3); X.14: dairkal= (2/3); X.15: ary= (3/3); X.16: echkolal= (3/3); X.17: aldy= (3/3); Y.1: oekaody= (3/3); Y.2: oloesdr= (2/3); Y.3: oty= (2/3); Y.4: eeedaly= (1/3); Y.5: chokeear= (2/3); Y.6: dals= (1/3); Y.7: daiiin= (3/3); Y.8: keey= (3/3); Y.9: dairal= (1/3); Y.10: aral= (1/3); Y.11: aroka= (1/3); Y.12: dary= (1/3); Y.13: eoky= (1/3); Y.14: dcheey= (1/3); Y.15: cheockhy= (1/3); Y.16: oekey= (2/3); Y.17: koldy= (1/3) · f67v2: F.1: otararain= (2/3); F.2: am= (3/4); C.1b: okor= (3/4); C.2b: odam= (3/4); C.3b: daly= (2/4); C.4b: oar= (1/3); R.5: oekchdy= (2/4); R.6: airar= (4/4); R.7: char= (2/4); R.8: olkao= (3/4); L.1: oeepoaly= (3/4); L.2: okolaig= (1/4); L.3: ockhey= (2/4); L.4: ochepalain= (3/4); S.1: dalam= (2/4); S.2: okoral= (2/4) · f68r1: P.4: okaiin= (3/4); X.3: chkchykoly= (3/3); S.1: chocfhy= (2/3); S.2: cphocthy= (3/3); S.3: dolchedy= (3/3); S.4: ockhy= (3/3); S.5: ocphy= (3/3); S.6: octhey= (3/3); S.7: otcheody= (2/3); S.8: odchecthy= (3/3); S.9: ofcheor= (3/3); S.10: ar= (3/3); S.11: okear= (2/3); S.12: okeeodal= (3/3); S.13: okoaly= (3/3); S.14: okoldy= (3/3); S.15: okshor= (3/3); S.16: olor= (3/3); S.17: daiin= (3/3); S.18: otchdo= (2/3); S.19: otochedy= (3/3); S.20: okodaly= (2/3); S.21: otol= (3/3); S.22: otor= (3/3); S.23: otshey= (2/3); S.24: otydy= (3/3); S.25: otykchs= (3/3); S.26: otys= (3/3); S.27: toeeodcthy= (1/3); S.28: ykchdy= (3/3); S.29: ytchody= (2/3); Y.1: olgy= (2/3) · f68r2: P.5: chykchy= (2/4); U.1: qool= (1/4); S.0: otolchcthy= (1/4); S.1: rol= (4/4); S.2: odaiin= (3/4); S.3: ochory= (3/4); S.4: shdar= (4/4); S.5: dchol= (4/4); S.6: todaraiily= (2/4); S.7: olcheesey= (3/4); S.8: okchor= (4/4); S.9: oteol= (2/4); S.10: oydchy= (4/4); S.11: cholar= (3/4); S.12: okeeeody= (3/4); S.13: dcheoldy= (4/4); S.14: oteeeor= (2/4); S.15: otoeeo= (3/4); S.16: ofcheody= (3/4); S.17: otcheodar= (4/4); S.18: chol= (3/4); S.20: opocphor= (3/4); S.21: otoshol= (3/4); S.22: chodar= (4/4); S.23: shchy= (3/4); S.24: okeechor= (4/4) · f68r3: R.1: otchal= (1/3); R.2: qokchdy= (2/3); R.3: okald= (1/3); R.4: dar= (1/3); R.5: okchdy= (1/3); R.6: okolshy= (2/3); R.7: tdoly= (1/3); R.8: oteey= (2/3); X.1: doaro= (2/3); X.2: oalcheol= (3/3); X.3: day= (2/3); X.5: okos= (3/3); X.6: okolchy= (3/3); X.7: cphy= (1/3); X.8: oky= (1/3); X.9: darall= (3/3); X.10: cthyd= (3/3); X.11: okchoda= (2/3); X.12: dm= (3/3) · f68v1: X.1: dy= (1/3); X.2: arolsas= (1/3); X.3: arany= (1/3); X.4: okechdaral= (2/3); X.5: otaly= (2/3); X.6: chekeys= (3/3); X.7: shokey= (3/3); X.8: sam= (2/3) · f68v2: P.5: allchdm= (2/3); C.1: sary= (1/5); R.2: daro= (2/4); R.3: dalar= (3/4); R.5: shy= (2/4); R.6: chety= (1/4); R.8: chetey= (2/4); R.9: alamchy= (4/4); R.11: aiin= (4/4); R.12: daiin= (3/4); S.1: ypchy= (3/4); S.4: sary= (2/4); S.7: orasaly= (2/4); S.10: chetal= (4/4) · f68v3: P.3: chydy= (2/4); O.1: chshek= (1/3); S.1: okeeg= (1/3); S.2: chedy= (1/3); S.3: okoldam= (1/3); S.4: okos= (1/3); S.5: okeody= (2/3); S.6: otchm= (2/3); S.7: okchyd= (1/3); S.8: saiir= (1/3); I.1: ykeeol= (1/3); L.1: otodol= (3/4); L.2: opchaldg= (2/4); B.3: dar= (3/3) · f69r: P.4: shol= (1/3); R.1: ar= (1/3); R.2: ary= (2/3); R.3: sairam= (2/3); R.4: ar= (1/3); R.5: tam= (3/3); R.6: alg= (1/3); R.7: sar= (2/3); R.8: al= (3/3); R.9: ral= (1/3); R.10: otedy= (1/3); R.11: sar= (3/3); R.12: okeey= (2/3); R.13: dy= (2/3); R.14: chotal= (3/3); R.15: qotam= (3/3); R.16: oteody= (3/3); R.17: dar= (3/3); R.18: oky= (2/3); R.19: chyky= (3/3); R.20: dalo= (2/3); R.21: otar= (2/3); R.22: aloly= (3/3); S.1: aiin= (1/3) · f69v: C.3: oteey= (1/3); L.1: ykeey= (3/3); L.2: ytary= (3/3); L.3: oeesy= (2/3); L.4: ytody= (3/3); L.5: okody= (3/3); L.6: otody= (3/3); L.7: okeal= (2/3); L.8: okeod= (3/3); L.9: oteeys= (3/3); L.10: oteol= (3/3); L.11: ykeydy= (3/3); L.12: okeod= (3/3); L.13: al= (3/3); L.14: saiir= (3/3); L.15: okolar= (3/3); L.16: ykeody= (3/3); L.17: sarady= (2/3); L.18: otchy= (3/3); L.19: dy= (2/3); L.20: d= (3/3); L.21: okeod= (2/3); L.22: okodchy= (3/3); L.23: okeody= (3/3); L.24: s= (3/3); L.25: alys= (3/3); L.26: sar= (2/3); L.27: dy= (3/3); L.28: ochoyk= (2/3) · f70r1: Y.1: yky= (3/3); Y.2: ykchy= (3/3); Y.3: dam= (2/3); Y.4: oroldy= (2/3); Y.5: daim= (2/3); Y.6: sam= (2/3); Y.7: dy= (3/3); Y.8: yfcheodly= (3/3); Y.9: aly= (2/3); X.1: okeody= (3/3); X.2: otody= (3/3); X.3: ypolol= (3/3); X.4: chodal= (3/3); X.5: okosd= (1/3); X.6: ykeal= (3/3) · f70r2: P.11a: ary= (3/4) · f70v1: S2.1: dy= (3/4); S2.2: sal= (4/4); S2.3: otakaiman= (3/4); S2.4: okalal= (4/4); S2.5: otaly= (3/4); S2.6: oalcheg= (4/4); S2.7: otchodals= (4/4); S2.8: okolshy= (3/4); S2.9: otshshdy= (4/4); S2.10: ypsharal= (2/4); S1.1: okoly= (3/4); S1.2: otalaiin= (3/4); S1.3: araly= (3/4); S1.4: ar= (2/4); S1.5: araydy= (3/4) · f70v2: S2.1: oty= (6/6); S2.2: ody= (4/6); S2.3: ar= (4/6); S2.4: okaly= (5/6); S2.5: otody= (6/6); S2.6: otald= (5/6); S2.7: dar= (5/6); S2.8: okody= (5/6); S2.9: am= (4/6); S2.10: chckhey= (4/6); S2.11: otaly= (6/6); S2.12: arar= (5/6); S2.13: dy= (6/6); S2.14: okeoly= (6/6); S2.15: dy= (6/6); S2.16: okees= (4/6); S2.17: m= (1/6); S2.18: ykary= (3/6); S1.1: al= (5/6); S1.2: ar= (6/6); S1.3: am= (5/6); S1.4: dolaram= (3/6); S1.5: okaram= (5/6); S1.6: oteosal= (5/6); S1.7: ols= (5/6); S1.8: dal= (4/6); S1.9: ykolaiin= (6/6); S1.10: am= (3/6); C.1: otral= (2/5) · f71r: R1.1: choly= (1/2); S1.1: arar= (3/3); S1.2: okldam= (3/3); S1.3: oteoaldy= (3/3); S1.4: oteolar= (3/3); S1.5: okeoaly= (3/3); S1.6: otaleky= (3/3); S1.7: otalsar= (1/3); S1.8: cheary= (2/3); S1.9: sary= (3/3); S1.10: otalaly= (3/3); R2.1: o= (1/2); S2.1: chdy= (3/3); S2.2: otoloaram= (3/3); S2.3: oteeol= (2/3); S2.4: otolchd= (3/3); S2.5: dar= (2/3); R3.1: okeol= (1/2) · f71v: S1.1: orom= (1/4); S1.2: chfaly= (3/4); S1.3: okolar= (3/4); S1.4: otchody= (4/4); S1.5: olcphy= (2/4); S1.6: otaiin= (4/4); S1.7: okaraiin= (4/4); S1.8: aly= (1/4); S1.9: dan= (2/4); S1.10: ar= (2/4); S2.1: ofacfom= (2/4); S2.2: otalody= (4/4); S2.3: otalaiin= (4/4); S2.4: shor= (2/4); S2.5: sholshdy= (2/4) · f72r1: S1.1: oshodody= (2/4); S1.2: dainy= (2/3); S1.3: ary= (3/3); S1.4: okalam= (3/3); S1.5: shdy= (2/3); S1.6: alf= (1/3); S1.7: otaraldy= (3/3); S1.8: otain= (3/3); S1.9: ainam= (2/3); S1.10: sharam= (2/3); S2.1: ofaralar= (3/3); S2.2: otchoshy= (3/3); S2.3: otchdal= (3/3); S2.4: ary= (3/3); S2.5: otainy= (3/3) · f72r2: S0.1: ofchdady= (1/4); S0.2: oklairdy= (2/3); S0.3: okaram= (3/3); S0.4: okairy= (3/3); S0.5: okeolar= (2/3); S1.1: aldy= (2/3); S1.2: okalar= (3/3); S1.3: okal= (3/3); S1.4: okaly= (3/3); S1.5: okal= (3/3); S1.6: ary= (3/3); S1.7: oteeary= (3/3); S1.8: gy= (1/3); S1.9: cham= (3/3); S1.10: okeal= (2/3); S1.11: otarar= (1/3); S1.12: okaly= (3/3); S1.13: orary= (1/3); S1.15: okyd= (3/3); S1.16: otolam= (2/3); S2.1: otal= (3/3); S2.2: salal= (3/3); S2.3: okam= (3/3); S2.4: otalshy= (3/3); S2.5: dy= (3/3); S2.6: chosar= (2/3); S2.7: otam= (3/3); S2.8: ainaly= (4/4); S2.9: cham= (2/4) · f72r3: R1.1: chorain= (1/2); S1.1: ykalairal= (2/3); S1.2: olkalaiin= (3/3); S1.3: olalsy= (3/3); S1.4: am= (3/3); S1.5: sheee= (1/3); S1.6: otosaiin= (2/3); S1.7: aes= (1/2); S1.8: aloly= (1/2); S1.9: daiin= (2/3); S1.10: oeeodaiin= (2/3); S1.11: ofsholdy= (3/3); S1.12: okaiin= (1/2); R2.1: ykoly= (1/2); S2.1: olfsheoral= (2/2); S2.2: alkam= (2/3); S2.3: ytairal= (3/3); S2.4: aiin= (3/3); S2.5: ory= (2/3); S2.6: fydy= (2/3); S2.7: seesaly= (1/3); S2.8: oiral= (1/3); S2.9: okalar= (1/3); S2.10: orara= (1/3); S2.11: olackhy= (2/3); S3.1: oletal= (2/2); S3.2: opalal= (2/2); S3.3: ypary= (2/3); S3.4: osaiisal= (1/2); S3.5: shor= (1/2); S3.6: octho= (2/2); S3.7: oral= (1/2) · f72v1: S1.1: oeeoty= (1/2); S1.2: octhy= (2/2); S1.3: oteoly= (2/2); S1.4: okeoly= (2/2); S1.5: oeees= (2/2); S1.6: ocfshy= (2/2); S1.7: oees= (2/2); S1.8: okeeoly= (1/2); S1.9: odal= (1/2); S1.10: aiinod= (2/2); S1.11: odody= (1/2); S1.12: oteod= (2/2); S1.13: yteod= (1/2); S1.14: okchedy= (1/2); S1.15: okyl= (1/2); S1.16: ytaly= (2/2); S1.17: ocheos= (1/2); S1.18: oteofy= (2/2); S1.19: cheoepy= (2/2); S1.20: ykeedy= (1/2); S2.1: oeeoly= (2/2); S2.2: okady= (1/2); S2.3: okeey= (2/2); S2.4: oiiny= (2/2); S2.5: oeey= (2/2); S2.6: okedy= (2/2); S2.7: ypain= (1/2); S2.8: okalair= (2/2); S2.9: oeeody= (2/2); S2.10: okeol= (2/2) · f72v2: S1.1: oeedey= (3/3); S1.2: daiin= (3/3); S1.3: okeoram= (3/3); S1.4: olm= (1/3); S1.5: ocsesy= (2/3); S1.6: okeory= (2/3); S1.7: cheoekcy= (1/2); S1.8: eeoeety= (1/2); S1.9: sheoeky= (1/3); S1.10: oteodar= (2/3); S1.11: sd= (1/3); S1.12: oeeod= (1/3); S1.13: yteody= (3/3); S1.14: okeody= (3/3); S1.15: okeoldy= (3/3); S1.16: ykeeol= (1/3); S1.17: ar= (3/3); S1.18: cheoldy= (2/3); S2.1: okaiin= (3/3); S2.2: ockhol= (2/3); S2.3: oeedy= (3/3); S2.4: opalg= (3/3); S2.5: okeeog= (2/3); S2.6: olkar= (3/3); S2.7: oeedaly= (3/3); S2.8: shs= (1/3); S2.9: ofcheay= (1/3); S2.10: yteedy= (3/3); S2.11: oraiin= (2/3); S2.12: rar= (3/3) · f72v3: S1.2: ogeom= (1/3); S1.3: orchey= (2/3); S1.4: ykam= (2/3); S1.5: okey= (3/3); S1.6: otcheody= (2/3); S1.7: okyeeshy= (3/3); S1.8: ofaiin= (1/3); S1.9: okaly= (2/3); S1.10: otoly= (2/3); S1.11: ofalals= (3/3); S1.12: ocfhey= (1/3); S1.13: chcpy= (1/3); S1.14: dchyr= (1/3); S1.15: cheal= (2/3); S1.16: okeeol= (3/3); S1.17: okaly= (3/3); S1.18: okaldy= (3/3); S2.1: yty= (1/2); S2.2: sholeey= (2/2); S2.3: oky= (2/2); S2.4: chcthhy= (1/2); S2.5: loly= (1/2); S2.6: oeemy= (1/2); S2.7: an= (2/2); S2.8: okary= (2/2); S2.9: aiin= (1/2); S2.10: oteesod= (1/2); S2.11: epal= (1/2); S2.12: otaly= (1/2) · f73r: S0.1: otoly= (1/2); S0.2: chockhy= (2/2); S0.3: okedy= (1/2); S0.4: yteeody= (2/2); S1.1: otey= (2/2); S1.2: otaly= (2/2); S1.3: okeody= (1/2); S1.4: oteedyl= (1/2); S1.5: okesdy= (1/2); S1.6: okery= (1/2); S1.7: oksedy= (1/2); S1.8: ykeeory= (1/2); S1.9: oteeosy= (1/2); S1.10: shekal= (2/2); S1.11: oteedyg= (2/2); S1.12: okedal= (2/2); S1.13: chdy= (2/2); S1.14: dalshey= (2/2); S1.15: opaiin= (1/2); S1.16: okeos= (1/2); S2.1: okeos= (2/3); S2.2: otary= (2/3); S2.3: otad= (1/3); S2.4: oyteedy= (2/3); S2.5: oky= (3/3); S2.6: chefy= (3/3); S2.7: otal= (3/3); S2.8: shek= (3/3); S2.9: ar= (3/3); S2.10: kar= (3/3) · f73v: S0.1: okol= (1/2); S0.2: oteody= (2/2); S0.3: oteody= (2/2); S0.4: cheody= (2/3); S1.1: okeody= (3/3); S1.2: sheol= (3/3); S1.3: odees= (3/3); S1.4: ecsy= (1/3); S1.5: ykeor= (3/3); S1.6: opals= (1/3); S1.7: ykeody= (3/3); S1.8: okeody= (1/3); S1.9: ypaiin= (2/2); S1.10: y= (2/2); S1.11: ofcheesy= (3/3); S1.12: oraiiny= (3/3); S1.13: ykeeody= (2/3); S1.14: okeos= (3/3); S1.15: ykeear= (2/3); S1.16: qokeoly= (3/3); S2.1: ched= (3/3); S2.2: oky= (3/3); S2.3: ain= (3/3); S2.4: okal= (3/3); S2.5: ykey= (3/3); S2.6: ykeey= (2/3); S2.7: okeod= (2/3); S2.8: ykey= (3/3); S2.9: ypal= (3/3); S2.10: otedy= (3/3) · f75r: P.26: ady= (2/4); P.31: daldy= (2/4); P.46: olor= (1/4); L.1: okeedy= (3/3); L.2: ychey= (2/3); L.3: daro= (2/3); L.4: ychty= (3/3); L.5: saino= (3/3); L.6: saldy= (3/3); L.7: dainy= (3/3) · f75v: K.1: s= (3/3); K.2: l= (3/3); K.3: l= (3/3); K.4: o= (3/3); K.4a: r= (3/3); P1.11: lshedy= (1/5); L1.2: al= (3/3); L1.4: darol= (3/3); L1.6: shd= (3/3); L1.8: qokal= (3/3); L1.10: ory= (3/3); L1.12: lchy= (3/3); L1.14: dal= (3/3); L1.16: qoted= (3/3); L1.18: ykedy= (3/3); L1.20: otoly= (3/3); P2.16: or= (5/5); P2.23: olchedy= (5/5); L2.1: opal= (5/5); L2.2: lol= (3/5); L2.3: olol= (5/5); L2.4: ytedy= (5/5); P3.34: orol= (5/5); L3.27: otedy= (5/5); L3.28: oteey= (4/5); L3.29: qotedy= (5/5) · f76r: L.4: s= (5/5); L.6: d= (5/5); L.8: q= (5/5); L.11: s= (5/5); L.14: o= (5/5); L.17: l= (5/5); L.21: k= (5/5); L.24: r= (4/5); L.29: s= (5/5); R.29: chal= (4/4); R.34: chdy= (2/4); R.41: rory= (1/4); R.47: shdy= (3/4) · f76v: P.9: cheedy= (4/4); P.15: checthey= (4/4); P.24: olshey= (4/4); P.33: shckhedy= (3/4); P.36: qeedy= (4/4); P.41: shedy= (3/4) · f77r: X.1: olkchs= (3/3); X.2: otedy= (3/3); X.3: otork= (3/3); X.4: otol= (2/3); X.5: dchdy= (3/3); X.6: oral= (3/3); P.16: qolchy= (2/4); P.29: lchedy= (2/4); P.40: oloky= (4/4); N.1: darchdar= (3/3); N.2: dotedy= (3/3); N.3: otchdy= (3/3); N.4: otolaiino= (3/3) · f77v: N.1: ykal= (2/4); N.2: olkeedal= (3/3); N.3: orchedal= (3/3); N.4: sosoral= (1/3); N.5: okalo= (2/3); L.1: shedy= (3/3); L.2: otolor= (3/3); L.3: oleoeder= (2/3); P.10: shey= (4/4); P.23: olchdy= (2/4); P.37: okol= (2/4) · f78r: P.25: aldy= (1/4); P.41: dar= (3/4); X.1: okchdldlo= (2/3); X.2: okchdy= (3/3); X.3: alocfhy= (2/4); X.4: dchedaly= (4/4); X.5: orory= (2/4); X.6: al= (3/3) · f78v: P.19: oraiin= (1/4); P.32: otalor= (4/4) · f79r: P.6: chey= (1/4); P.12: sal= (2/4); P.20: chear= (2/4); P.25: chcthy= (3/4); P.30: olor= (2/4); P.34: oteedy= (4/4); P.38: qokeey= (3/4); P.44: cheory= (2/4) · f79v: P.9: qol= (3/4); P.11: kam= (1/4); P.22: oraiiin= (1/4); P.27: olkey= (3/4); P.32: aror= (2/4); P.36: sheepshey= (2/4); P.42: daral= (1/4) · f80r: X.1: yoraly= (1/3); X.2: olchdy= (2/3); X.3: okalo= (2/3); X.4: okolo= (2/3); X.5: okory= (1/3); X.6: opor= (1/3); X.7: olky= (3/3); X.8: otalshedy= (2/3); X.9: okan= (2/3); X.10: okar= (2/3); P.7: dam= (1/4); P.17: olor= (3/4); P.23: ol= (1/4); P.29: alshees= (3/4); P.36: s= (2/4); P.43: otlol= (4/4) · f80v: P.6: chedy= (3/4); P.13: dy= (2/4); P.18: okain= (3/4); P.22: shedy= (4/4); P.26: olchey= (3/4); P.29: keeol= (3/4); P.37: ololchey= (4/4); P.44: orol= (4/4) · f81r: P.15: otedy= (1/4); P.23: lchey= (2/4); P.31: oraiiin= (2/4) · f81v: P.9: daiidy= (2/4); P.27: chal= (3/4); X.1: olkal= (2/3) · f82r: P1.9: qokaiin= (3/4); L1.1: dain= (3/3); P2.17: ory= (1/4); P2.18: lchy= (4/4); P2.32: chey= (2/4); L2.1: darol= (3/3); L2.2: darary= (2/3); L2.3: okar= (2/3); L2.4: okal= (3/3); L2.5: okaldy= (2/3); L2.6: okairady= (2/3); L2.7: sororl= (3/3); L2.8: ky= (2/3); L2.9: sokoly= (3/3); L2.10: dolol= (3/3); L2.11: aiin= (2/3); L2.12: okeeor= (1/3) · f82v: L1.1: otechdy= (3/3); L1.2: otedy= (3/3); L1.3: oty= (3/3); L1.4: otedal= (3/3); P.6: shedy= (3/4); P.10: shey= (1/4); P.15: s= (2/4); P.23: shedy= (1/4); P.28: roiiin= (1/4); P.34: sholdy= (4/4); L2.5: okalchy= (3/3); L2.6: olkeedy= (3/3); L3.7: okain= (3/3); L3.8: olkol= (3/3); L3.9: okeoky= (2/3); L3.10: okedar= (2/3); L3.11: otedal= (2/3); L3.12: otchdy= (2/3); L3.13: okol= (3/3); L3.14: otoldy= (2/3) · f83r: P.8: chary= (3/4); P.17: schety= (2/4); P.24: shedy= (3/4); P.44: shedy= (4/4); W.1: chtarol= (2/3); W.2: olsaiin= (3/3); X.34: chedy= (3/4); Y.6: dal= (2/3); Y.7: darolsy= (3/3); Z.44: cthal= (1/4) · f83v: P1.8: okchey= (3/4); X.5: ololary= (3/3); X.6: okarchy= (3/3); P2.18: cheal= (2/4); P2.31: olchy= (3/4); Y.7: okaiin= (2/3); Y.8: okchdy= (3/4) · f84r: X.1: lmyl= (1/3); X.2: shekar= (3/3); X.3: ydy= (3/3); X.4: okedy= (3/3); X.5: loly= (2/3); X.6: doiis= (1/3); X.7: shy= (3/3); X.8: otedy= (3/3); X.9: lkol= (3/3); X.10: okolshy= (3/3); X.11: otoly= (3/3); X.12: dshedy= (3/3); P.4: olkedy= (2/4); P.7: chedy= (1/4); P.14: olkey= (2/4); P.23: oro= (2/4); P.34: okedy= (2/4); Y.13: otaly= (4/4) · f84v: N.2: y= (2/3); P.18: qokeedy= (2/4); P.39: chedy= (3/4); X.22: dshedy= (3/3); Y.35: ochedy= (3/3) · f85r1: P.6: shedy= (1/2); P.10: cheolkeedy= (1/2); P.16: cheey= (2/2); P.19: lam= (2/2); P.22: okedy= (1/2); P.25: ykchedy= (1/2); P.27: odeeed= (2/2); P.29a: otalom= (1/2); P.33: otarar= (2/2); T.34: otchedy= (2/2) · f85r2: P.5a: sheoly= (1/2); P.10: sosees= (1/2); P.15: chokcod= (1/2); P.21: ain= (2/2); C2.1: am= (1/2) · {f85v2, fRos}: W1.4: rchedy= (1/1); W1.8: ogam= (1/1); V1.1: okeedy= (1/1); U1.1: okchdarar= (2/2); U1.21: daldar= (2/2); U1.22: saiindy= (2/2); U1.23: dsschx= (1/2); U1.24: opardy= (2/2); U1.25: otedar= (1/2); U1.31: orarol= (2/2); U1.41: daraldy= (2/2); U1.42: daldal= (1/1); U2.1: okory= (2/2); U2.2: alar= (1/2); U2.3: odairy= (1/2); U2.4: opar= (2/2); U2.5: ofain= (1/1); U2.6: ofary= (1/1); U2.7: okedy= (1/2); U2.8: docfhhy= (1/1); U2.9: daiino= (1/2); U2.10: oko= (2/2); U3.1: daly= (1/1); U3.2: okar= (1/1); U3.3: cfhhy= (1/1); U3.4: oedody= (1/1); U3.21: oto= (1/1); U3.22: opshedaiin= (1/1); U3.23: sareecphdy= (1/1); U3.31: ydashgarain= (1/1); U3.41: ody= (2/2); U3.42: okody= (1/1); U3.43: ofalcfhy= (1/1); N1.1: olaiin= (1/1); M1.1: otedal= (2/2); M1.2: opaiiino= (2/2); M1.3: tdy= (1/2); M1.4: okchy= (2/2); M1.5: chkeedy= (2/2); M1.6: ar= (1/2); M1.7: odady= (2/2); M1.8: okady= (1/2); M2.1: daral= (2/2); M2.2: opar= (2/2); M2.3: opchar= (1/2); M2.4: chdy= (2/2); M2.5: odal= (2/2); M2.6: opy= (2/2); M2.7: oteedy= (2/2); M2.11: ols= (2/2); M2.12: ypal= (2/2); M2.13: opydsh= (1/2); M2.14: rchy= (1/2); M2.15: dal= (1/2); M2.16: dtedy= (1/2); M2.17: py= (1/2); M2.18: opdam= (2/2); M2.19: ddaro= (1/2); M2.20: my= (1/2); M2.21: dairdy= (1/2); M2.22: sady= (1/2); M2.54: d= (1/1); M2.55: opchaiin= (1/1); M3.1: drain= (1/1); B1.1: am= (2/2); B1.2: dam= (1/2); B1.3: lokedshs= (1/2); B1.4: otodar= (2/2); B1.5: otedaiin= (2/2); B1.6: okedy= (2/2); B1.7: loedy= (1/2); B1.8: opedam= (2/2); B1.9: opchdar= (2/2); B1.10: opchdy= (1/1); B1.11: ody= (1/2); B1.12: amal= (2/2); B1.14: otey= (1/1); B1.15: oparam= (1/1); B1.31: cphedain= (1/2); B1.32: shed= (2/2); B1.41: dl= (1/2); B1.42: otch= (2/2); B1.43: dy= (2/2); B1.44: ory= (1/2); B1.45: oteey= (2/2); B1.46: lcpheeky= (1/2); B1.47: oteeoly= (1/1); C2.1: okalar= (1/1); B2.1: otedy= (2/2); B2.2: otchdam= (1/1); B2.3: otosaiin= (1/1); B2.4: otchdy= (1/1); B2.5: kedy= (1/1); B2.6: okchdy= (1/1); B2.7: okalar= (1/2); B2.8: ofaraiin= (2/2); B3.21: darchdy= (1/1); B3.22: opodchdal= (1/1); B3.31: anvdl= (1/1); B3.41: lashalg= (1/2); B3.42: okar= (1/1) · f86v3: P1.2: qokaiin= (1/4); P1.8: otair= (1/4); P2.6: olteey= (2/2); P3.9: okeeey= (2/2); P4.6: okchor= (1/2); Q.11: rar= (3/4); Q.16: alor= (4/4) · f86v4: C.4: otoldyl= (1/2); P.3: al= (1/3); P.4: daiin= (3/3); T.5: yy= (2/4) · f86v5: P.6: ytaiin= (2/2); P.10: olkam= (1/2); P.16: olkam= (1/2); P.23: lkesy= (1/2); P.36: ytaiin= (2/2); T.37: dy= (2/2) · f86v6: P.12: ykairolky= (2/2); P.19: cholkar= (1/2); P.29: shdaiin= (1/2); P.45: aiodam= (1/2) · f87r: P.9a: qoty= (2/2); P.15: dcheeol= (1/2) · f87v: P.6a: otol= (2/3); P.12a: hr= (3/3) · f88r: t.1: otorchety= (4/4); t.2: oral= (3/4); t.3: orald= (4/4); t.4: oldar= (4/4); t.5: otoky= (4/4); t.6: otaly= (3/3); P1.5: sam= (1/3); m.1: otaldy= (3/4); m.2: oram= (4/4); m.3: dary= (3/4); m.4: okol= (4/4); m.5: sorory= (3/4); m.6: otyda= (3/4); P2.10: sal= (3/3); b.1: ofyskydal= (3/4); b.2: am= (3/3); b.3: ofaldo= (3/4); P3.16: cheom= (1/3) · f88v: t.1: okolyd= (2/4); t.2: cheocthy= (4/4); t.3: cpheor= (4/4); t.4: arody= (3/4); t.5: otokol= (4/4); P1.5: daraly= (2/3); m.1: otoram= (3/4); m.2: otory= (2/4); m.3: cheosdy= (4/4); m.4: okaiin= (4/4); P2.11: chody= (2/3); P2.17: shy= (3/3); b.0: daramdal= (2/4); b.1: otydary= (4/4); b.2: otdordy= (1/4); b.3: dararda= (1/4) · f89r1: t.1: okchshy= (4/4); t.2: qkol= (4/4); t.3: oldam= (3/4); t.4: otoldy= (4/4); t.5: ararchodaiin= (4/4); P1.5: daiin= (1/4); m.0: ykyd= (4/4); m.1: ches= (3/4); m.2: otorain= (4/4); m.3: dan= (4/4); P2.9: daldal= (2/4); P2.14: chodaiin= (2/4); b.1: ykocfhy= (3/4); b.2: saldam= (4/4); b.3: sydarary= (3/4); b.4: ydcpody= (2/4) · f89r2: L1.0: odory= (5/5); L1.1: doly= (5/5); L1.2: opchosam= (4/5); L1.3: sheol= (5/5); L1.4: opcheor= (5/5); P1.3: cheoky= (1/4); L2.0: otoldy= (3/5); L2.1: dy= (4/6); L2.2: opcharoiin= (4/5); P2.7: cheeky= (1/4); L3.0: y= (5/5); L3.1: sodar= (5/5); L3.2: cheys= (5/5); L3.3: cheody= (5/5); L3.4: ain= (4/5); L3.5: chos= (3/5); P3.14: dairl= (1/4); L4.0b: yorain= (5/5); L4.1: ofakal= (4/5); L4.2: otalsy= (4/5); L4.3: ytarem= (2/5); L4.4: otolarol= (5/5) · f89v1: t.1: okoraldy= (3/4); t.2: otockhy= (2/4); t.3: otchar= (4/4); t.4: darshody= (3/4); P1.7a: odaiin= (3/3); P1.16: choldy= (1/3); b.1: koeeorain= (4/4); b.2: chos= (2/4); b.3: olaiin= (3/4); b.4: daiin= (2/3) · f89v2: L1.0: choeesy= (4/4); L1.1: okam= (2/4); L1.2: darcheos= (2/4); L1.3: chokaro= (4/4); L1.4: sheol= (4/4); L1.5: chotam= (2/4); P1.4: chkam= (2/4); L2.0: otary= (2/4); L2.1: chody= (4/4); L2.2: dydariin= (2/4); L2.3: opcheedoy= (1/4); P2.8: darails= (1/4); P2.13: daiin= (1/4); L3.0: opaloiiry= (4/4); L3.1: am= (3/4); L3.2: chtody= (1/4); L3.3a: dso= (1/2); L3.3b: rady= (1/3); L3.4: dareky= (2/3) · f90r1: P.9: okam= (2/3) · f90r2: P.5a: daiin= (2/3) · f90v1: P.6: kaiin= (3/3); P.11: daiin= (2/3) · f90v2: P.4: okeeey= (2/3); P.8: daiin= (1/3) · f93r: P.32: schos= (5/5) · f93v: P.10: scheeol= (2/2) · f94r: P.8: dam= (1/2); T.9: dytchdy= (2/2) · f94v: P.4: okchy= (1/2); P.7: qokaiin= (2/2); P.12: okaiin= (2/2) · f95r1: P.5: shdaly= (1/2); P.11: chckhal= (1/2) · f95r2: P.4: chckhey= (3/3); P.9: olky= (2/3) · f95v1: P.5: chey= (2/2); P.8: okchedy= (2/2); P.10: daiin= (1/2); P.13: chcthy= (2/2) · f95v2: P.6: otaiin= (2/3) · f96r: P.8: daiin= (2/3); P.13: qotchos= (2/3) · f96v: P.13: cheor= (2/2) · f99r: L1.0: okoramog= (1/3); L1.1: y= (3/3); L1.2: darar= (3/3); L1.3: oky= (3/3); L1.4: salo= (1/2); L1.5a: ain= (3/3); L1.6: okor= (2/3); L1.7: salol= (3/3); L1.8: skeeal= (3/3); L1.9: okary= (3/3); L1.10: okolo= (2/3); L1.11: otalam= (3/3); L1.12: otoldy= (2/3); P1.4: ckhy= (2/2); L2.0: oparal= (1/2); L2.1: oaro= (2/3); L2.2: aloly= (2/3); L2.3: ooror= (1/3); L2.4: choky= (3/3); L2.5a: okeoly= (3/3); L2.6: yteold= (2/3); L2.7: cheotchy= (3/3); P2.8: okeol= (1/2); L3.0: tsholdy= (2/3); L3.1: okos= (3/3); L3.2: oekey= (3/3); L3.3: dar= (2/3); L3.3a: chockhhy= (2/3); L3.4: et= (2/3); L3.5: saiiny= (3/3); L3.6: rory= (1/3); L3.7: dam= (3/3); P3.12: oeksa= (1/2); L4.0: yteoldy= (1/2); L4.1: sy= (2/3); P4.18: om= (1/2) · f99v: L1.0: otaramy= (1/2); L1.1: otoldy= (3/3); L1.2: chy= (2/3); L1.3: oldy= (3/3); L1.4: ary= (3/3); L1.5: otaly= (3/3); L1.6: olsy= (3/3); L1.7: arol= (3/3); L1.8: otoky= (3/3); P1.4: oloiram= (2/2); L2.0: okoldody= (1/2); L2.1: oeeesary= (3/3); L2.2: daiiine= (2/3); L2.3: sary= (2/3); L2.4: saiino= (2/3); L2.5: otolsar= (3/3); L2.6: osary= (3/3); P2.8: oldy= (2/2); L3.0: darolaly= (1/2); L3.0b: okechy= (3/3); L3.1: otal= (3/3); L3.2: olekor= (3/3); L3.3: okeodar= (2/3); L3.4: olky= (3/3); L3.5: doldam= (3/3); P3.11a: okoiin= (1/3); P3.14a: olkeeoldy= (3/3); L4.0: dralas= (1/2); L4.1: kaleearol= (2/3) · f100r: L1.1: aroshol= (4/5); L1.2: sochorcfhy= (4/5); L1.3: otear= (5/5); L1.4: chofary= (3/5); L1.5: daiindy= (4/5); L2.1: aro= (2/6); L2.2: chalsain= (5/5); L2.3: soity= (4/5); L2.4: sosam= (4/6); L2.5: dakocth= (4/5); L2.6: sofal= (2/5); P1.4: dorean= (1/5); L3.1: okeeos= (5/5); L3.2a: shockhey= (4/5); L3.2b: orol= (5/5); L3.3: olcheom= (4/5); L3.4: okols= (4/5); L3.5: oteol= (5/5); P2.10: otolchey= (3/3) · f100v: T.1: tolchd= (3/3); T.2: chols= (3/3); T.3: opchor= (3/3); T.4: solsy= (2/3); M.1: eesos= (3/3); M.2: ykchochdy= (3/3); M.3: ykchdy= (3/3); M.4: dchdy= (3/3); M.5: dalsy= (3/3); B.1: okcheor= (3/3); B.2: ytchol= (3/3); B.3: dykchal= (3/3); B.4: cthoral= (2/3); P.9: chory= (2/2) · f101r1: P.2: daiin= (1/2); P.6: oeeor= (1/2); P.10: aiioly= (1/3) · f101v2: R1.1: sairaly= (2/3); R1.2: otaldy= (2/3); R1.3: otal= (3/3); R1.4: yta= (1/3); R1.5: dokor= (4/4); R1.6: orar= (3/4); R1.7: otarar= (2/4); R1.8: otala= (2/5); R1.9: soraly= (3/4); R2.1: okol= (3/3); R2.2: arom= (3/3); R2.3: am= (3/3); R2.4: or= (2/3); R2.5: dytoly= (4/5); R2.6: olkor= (4/4); R2.7: dolary= (3/4); R2.8: odor= (3/4); R2.9: olaran= (3/5); R3.1: l= (1/1); P.2: dydy= (1/3); P.5: cheedy= (1/3); P.8: cheodam= (1/3); T.9: qkos= (1/3) · f102r1: L1.0a: dordod= (1/2); L1.0b: orolaly= (1/2); L1.0c: dardsh= (1/2); L1.1: otodeeodor= (3/3); P.3a: okodaiin= (2/3); P.7: oleeol= (2/3); P.12: oly= (3/3) · f102r2: P.5: ossy= (1/3); P.10: okeody= (1/3); P.15: olchey= (1/3); X.0a: dedloy= (1/2); X.0b: osal= (1/2); X.0c: ralr= (1/2); X.1: koldarod= (3/3); X.2: odalydary= (3/3) · f102v1: L1.0: ron= (1/2); L1.1: okeody= (2/3); L1.2: okeody= (3/3); L1.3: daiisaly= (2/3); L1.4: ypary= (2/3); L1.5: tch= (2/3); P1.6: pchodaiin= (2/3); P1.8: aikheky= (1/3); L2.1: ypcholdy= (3/3); L2.2: loralody= (2/3); L2.3: opchdard= (3/3); P2.14: cheol= (3/3) · f102v2: C.2: dy= (2/3); C.3: otolky= (2/3); L1.1: oror= (2/3); L1.2: eeor= (2/3); L1.3: sachy= (3/3); L1.4: okeos= (1/3); L1.5: otol= (3/3); L1.6: otory= (3/3); L1.7: ok= (1/3); L2.1: okody= (2/3); L2.2: cheor= (3/3); L2.3: okoroeey= (3/3); L2.4: opchy= (3/3); L2.5: sarol= (3/3); L2.6: olrodar= (4/4); L2.7: tod= (1/3); P1.8: eey= (1/3); L3.1: oran= (1/3); L3.2: oika= (1/3); L3.3: raiin= (3/3); L3.4: okockhy= (3/3); L3.5: eddy= (1/3); P2.15: qokeor= (2/3); P2.18: orain= (2/3) · f103r: P.4: aly= (2/3); P.7: olshedy= (2/3); P.12: otedy= (1/2); P.15: shkain= (1/3); P.17: aiin= (1/2); P.20: olor= (1/2); P.23: shol= (2/2); P.26: lotos= (1/2); P.29: chedy= (1/2); P.32: oraiin= (1/2); P.34: cheedalaiin= (2/2); P.36: qokeey= (2/2); P.39: oteey= (1/2); P.42: chalal= (2/2); P.44: otshedy= (2/2); P.47: oloraiin= (2/2); P.51: cheosaiin= (2/2); P.54: qoty= (2/2) · f103v: P.4: ykeedy= (1/3); P.8: okeey= (1/2); P.11: shed= (1/2); P.13: olshey= (1/2); P.16: olkedy= (1/2); P.19: or= (1/2); P.26: oteaiin= (3/3); P.28a: qokeey= (2/3); P.31: olkam= (2/2); P.35: olshedy= (2/2); P.36a: keechy= (3/3); P.40: chsaly= (1/2); P.44: chary= (1/2) · f104r: P.4: chry= (1/2); P.9: dam= (2/2); P.11: olkeedy= (1/2); P.15: cheodaiin= (1/2); P.18: kshedy= (1/2); P.21: charaiin= (2/2); P.26: sheody= (2/3); P.29: arodly= (1/2); P.33: roly= (1/2); P.35: olaly= (1/2); P.38: qotchdy= (1/2); P.42: cholkar= (2/2); P.45: otain= (1/3) · f104v: P.5: chedal= (1/2); P.7: cheodalol= (1/2); P.11: daiin= (2/2); P.14: daiindl= (1/2); P.18: sarain= (1/2); P.21: chodain= (1/2); P.26: chochs= (1/2); P.28: cheody= (2/2); P.31: lkeedy= (1/2); P.34: olcho= (1/2); P.36: qokcheodaiin= (1/2); P.40: qoky= (2/2); P.44: okeey= (2/2) · f105r: P1.5: otey= (1/2); P1.9: okchey= (1/2); T1.9a: ytam= (3/3); P2.12: ot= (1/2); P2.15: oral= (1/2); P2.22: chefchey= (1/2); P2.24: airols= (1/2); P2.26: cphedy= (1/2); P2.29: kary= (1/2); P2.33: alkam= (2/2); P2.35: otaiin= (2/2); T2.36: otaly= (1/2) · f105v: P.4: chedaiin= (3/3); P.7: lchedr= (2/3); P.13: lkeedal= (2/3); P.17: olkaiin= (1/3); P.19: am= (2/3); P.22: cheey= (3/3); P.24: paiin= (2/3); P.28: otaiin= (2/3); P.31: daiin= (2/3); P.38: okshey= (2/3) · f106r: P.3: orcheos= (3/3); P.7: cheees= (2/3); P.9: qokar= (2/3); P.12: dchedy= (3/3); P.14: okeor= (2/3); P.17: chodar= (1/3); P.21: okain= (1/3); P.23: aror= (3/3); P.26: lkeey= (3/3); P.31: aiin= (2/4); P.33: okaly= (3/3); P.35: lchedy= (3/3); P.37: dlchy= (3/3); P.41: shory= (2/3); P.47: cheokam= (2/3) · f106v: P.4: charam= (1/4); P.8: otaiin= (4/4); P.10: oltydy= (3/4); P.14: alkam= (3/4); P.17: chodal= (1/4); P.19: sain= (1/4); P.21: qokchedy= (1/4); P.25: okarol= (3/4); P.27: arar= (1/4); P.31: olcham= (1/4); P.33: dychy= (4/4); P.36: cholkaiin= (4/4); P.39: oteol= (4/4); P.41: choty= (3/4); P.47: shky= (1/5) · f107r: P.3: raiin= (1/3); P.7: otcheey= (3/3); P.12: aiinal= (1/3); P.15: airal= (2/3); P.17: chey= (3/3); P.20: kcheedy= (2/3); P.23: chodaiin= (2/3); P.26: cheody= (3/3); P.29: shol= (3/3); P.33: okal= (2/3); P.37: alkain= (1/3); P.41: otam= (2/3); P.44: qokaiin= (2/3); P.47: aiinal= (1/3); P.51: otaily= (1/3) · f107v: P.4: alkaiin= (3/3); P.7: qokain= (2/3); P.10: shedy= (1/3); P.15: tarairy= (2/3); P.19: okaiin= (1/3); P.22: chdar= (2/3); P.24: lkaiin= (2/3); P.28: raraiin= (3/3); P.31: rary= (3/3); P.34: sheey= (2/3); P.36: odain= (1/3); P.40: aiily= (2/3); P.42: qokain= (2/3); P.44: qokeey= (2/3); P.49: qoy= (1/3) · f108r: P.4: sheeky= (3/3); P.7: chsy= (1/3); P.10: ody= (2/3); P.13: odaiin= (3/3); P.16: daiin= (2/3); P.20: okedy= (1/3); P.23: charain= (1/3); P.28: okaiin= (1/3); P.30: alkan= (1/3); P.34: okain= (2/3); P.36: chedy= (3/3); P.38: chey= (3/3); P.40: chckhom= (1/3); P.44: cheody= (3/3); P.47: keam= (1/3); P.50: okam= (2/3) · f108v: P.4: keedy= (1/3); P.6: kedarxy= (2/3); P.11: dady= (1/3); P.14: chedy= (2/3); P.19: lcheam= (3/3); P.26: okalam= (1/3); P.28: cheam= (3/3); P.32: oldy= (2/3); P.51: qokeey= (3/3); T.52: otedy= (2/4) · f111r: P.5: otain= (1/3); P.35: dam= (2/3); P.43: chedy= (3/3); P.47: chedy= (2/3); P.50: lkal= (1/3); P.54: okal= (2/3) · f111v: P.25: chdy= (2/4); P.28: lkaiin= (1/4); P.33: char= (1/4); P.36: olor= (2/4); P.44: or= (2/4); P.47: lchar= (2/4); P.51: chckhy= (1/4) · f112r: P.10: dam= (2/4); P.14: qokeey= (3/3); P.15: opomdy= (2/4); P.18: cham= (3/4); P.22: qairal= (1/3); P.26: chedam= (3/3); P.30: cheom= (2/3); P.33: shdal= (1/4); P.36: olam= (2/4); P.45: yky= (1/4) · f112v: P.6: cheockhy= (1/4); P.10: oror= (3/4); P.14: alain= (2/4); P.19: chalor= (1/4); P.22: chetaiin= (1/4); P.24: cheedy= (1/4); P.26: chos= (1/4); P.29: sheody= (2/4); P.31: arar= (3/3); P.35: checkhy= (2/5); P.38: dain= (1/4); P.41: chol= (2/4); P.47: ary= (4/5) · f113r: P.3: oteeosy= (3/4); P.7: olkain= (2/4); P.9: chotaiin= (1/4); P.12: chosaiin= (3/4); P.15: chaiiin= (2/4); P.19: cheol= (2/3); P.21: okeody= (1/4); P.24: arody= (3/4); P.26: okeedy= (3/4); P.29: oteedy= (3/3); P.33: chockhy= (2/4); P.36: shedain= (2/4); P.38: aiin= (2/2); P.41: okeeody= (1/3); P.44: lkaiin= (2/2); P.51: loary= (2/3) · f113v: P.3: olam= (2/3); P.6: daiin= (1/3); P.9: olchy= (3/3); P.12: oror= (3/3); P.17: yteeeor= (2/3); P.20: olaiin= (3/3); P.24: cheos= (2/3); P.27: alkeedy= (2/2); P.32: okar= (2/3); P.35: otain= (1/3); P.37: ydaiin= (1/3); P.41: cheody= (2/3); P.44: oloiin= (1/3); P.46: cheey= (2/3); P.49: keedy= (2/3) · f114r: P1.3: ycheod= (2/2); P1.10: chedalos= (2/3); P1.13: octhdy= (2/2); P1.18: daildain= (2/3); P1.23: ches= (1/3); P1.27: olchedy= (2/2); P1.31: orain= (1/3); P1.33: chedy= (2/3); T1.34: alkam= (1/3); P2.38: chol= (1/3); P2.41: saiin= (1/3); P2.45: chocthy= (2/3) · f114v: P.5: shedy= (1/2); P.10: chcthdy= (1/2); P.13: chcthain= (1/2); P.17: okory= (1/2); P.19: qotar= (1/2); P.22: ykedckhy= (2/2); P.25: okeedy= (1/2); P.28: chetam= (2/2); P.32: daiin= (1/2); P.35: olkaim= (2/3); P.41: choty= (1/2) · f115r: P.3: oraro= (1/2); P.7: chorar= (1/2); P.9: cheody= (1/2); P.12: chey= (1/2); P.18: chchdy= (2/2); P.21: oeeady= (2/2); P.25: cheey= (1/2); P.28: chees= (1/2); P.34: cheky= (2/2); P.36: aiinal= (1/3); P.38: qokor= (1/2); P.40: okchor= (2/2); P.44: chols= (2/2) · f115v: P.5: oleed= (2/2); P.7: chotam= (1/2); P.10: chedy= (2/2); P.12: soraiin= (2/2); P.17: raithy= (1/2); P.20: otchedy= (2/2); P.23: lchedy= (2/2); P.28: chdy= (2/2); P.30: lky= (2/2); P.33: lchedy= (2/2); P.36: lkchedy= (2/2); P.40: qokchy= (1/2); P.45: cholaiim= (1/2) · f116r: P.3: saly= (1/2); P.6: oteey= (1/2); P.9: lkain= (1/2); P.14: oleedy= (1/2); P.17: chedy= (1/2); P.30: okaly= (1/2); Q.44: chy= (1/3); Q.49: ary= (1/2) · f116v: P.3: sheey= (1/1)
+- **Empirische Evidenz:** f1r: P1.5: cfhaiin= (5/6); T1.6: ydaraishy= (5/6); P2.9: shody= (4/6); T2.10: teody= (3/6); P3.20: ckhey= (4/6); T3.21: daiiin= (6/6); P4.27: chotey= (2/6); T4.28: dchaiin= (6/6) · f1v: P.4: chokody= (3/3); P.10: chodar= (3/3) · f2r: P.7: dan= (3/3); P.13: chcthy= (3/3); L.1: ytoain= (1/1) · f2v: P.4: chodaiin= (4/4); P.8: dolody= (2/4) · f3r: P.10: cthom= (2/3); P.14: qokeey= (3/3); P.17: sam= (3/3); P.20: am= (3/3) · f3v: P.6: chom= (2/4); P.14: yteam= (3/4) · f4r: P.4: cthy= (2/4); P.13: cthey= (3/3) · f4v: P.6: cphody= (4/4); P.14: chtody= (3/4) · f5r: P.4: chocthy= (2/3); P.7: shody= (3/3) · f5v: P.6: dairodg= (2/4) · f6r: P.14: kaiim= (2/3) · f6v: P.5: dom= (1/4); P.21: octham= (4/4) · f7r: P.5: otaiin= (2/3); P.10: chckhy= (3/3) · f7v: P.5: tcheey= (3/4); P.9: daiin= (2/4) · f8r: P1.7: dain= (2/3); T1.8: daiin= (1/3); P2.12: chotol= (3/3); T2.13: okokchodm= (2/3); P3.20: chal= (3/3); T3.21: saim= (2/3) · f8v: P.11: sorain= (4/4); P.17: daiin= (4/4) · f9r: P.5: dy= (3/3); P.9: daiin= (2/3); T.10: chkar= (1/3) · f9v: P.4: toldy= (3/4); P.12: chor= (4/4) · f10r: P.5: cthy= (3/3); P.12: qotor= (2/3) · f10v: P.3: dy= (4/4); P.7: chckhan= (4/4) · f11r: P.4: daiin= (3/3); P.7: dy= (3/3) · f11v: P.6: chold= (3/4) · f13r: P.4: otchor= (3/3); P.10: okorory= (3/3) · f13v: P.5: daiin= (3/3); P.10: dal= (3/3) · f14r: P.7: chckhy= (3/3); P.13: ykeody= (3/3) · f14v: P.9: dchckhy= (2/4) · f15r: P.14: daky= (4/4) · f15v: P.12: chor= (4/4) · f16r: P1.3: ykair= (3/3); T1.4: ychealod= (3/3); P2.9: ytaiin= (3/3); P2.13: shey= (2/3) · f16v: P.6: dairin= (3/3); P.13: oaorar= (2/3) · f17r: P.3: okchom= (4/4); P.6: chekeg= (1/4); P.12: chotom= (4/4) · f17v: P.23: okeom= (2/3) · f18r: P.4: okain= (3/3); P.13: dar= (2/3); T.14: kchaiin= (3/3) · f18v: P.10: dom= (2/4) · f19r: P.13: ytchor= (2/3) · f19v: P.6a: cthor= (4/4); P.12: ytaiin= (4/4); T.13: cthol= (4/4) · f20r: P.4: chey= (2/3); P.8: cheody= (3/3); P.13: tchey= (3/3) · f20v: P.4: daiin= (4/4); P.11: chory= (3/4) · f21r: P.3: dy= (2/3); P.7: shy= (3/3); P.12: chkaiin= (2/3) · f21v: P.8: kchochaiin= (4/4) · f22r: P.3: shain= (3/3); P.6: ctheen= (2/3); P.9: oraiino= (1/3); P.13: okain= (1/3) · f22v: P.15: dory= (3/4); T.16: daldalol= (4/4) · f23r: P.3: m= (2/3); P.5: dain= (2/3); P.11: dalory= (2/3) · f23v: P.5: oaldary= (4/4); P.12: eeeoly= (3/4) · f24r: P.19: otacphy= (1/3); T.20: chorly= (3/3) · f24v: P.5: oro= (2/4); P.11: okodaiin= (3/4); P.16: odaiim= (4/4) · f25r: P.6: chotaiin= (3/3); T.7: otosy= (3/3) · f25v: P.7: orchaiin= (1/3) · f26r: P.6: qokedy= (3/3); P.10: otal= (3/3) · f26v: P.2: chedy= (1/4); P.4: chekaiin= (2/4); P.6: ytchdy= (1/4); P.9: todydy= (3/4) · f27r: P.6: kchaldy= (4/4); P.12a: otal= (4/4); T.13: otchodeey= (2/4) · f27v: P.8: kshy= (4/4) · f28r: P.9: deaiin= (3/3) · f28v: P1.3: choiin= (4/4); P1.5: daiiin= (3/4); T1.6: chkaiin= (4/4); P2.9: dar= (1/4) · f29r: P.4: chos= (4/4); P.9: ychom= (4/4) · f29v: P.4: okaiin= (3/4); P.9: oaiin= (2/4); P.12: sy= (3/4) · f30r: P.7: cthorchy= (3/3); P.13: keey= (3/3) · f30v: P.11: kchydy= (1/3) · f31r: P.5: qokeor= (2/3); P.9: okeol= (3/3); P.15: okedam= (2/3); T.16: aiicthy= (3/3) · f31v: P.5: aiin= (1/3); P.11: cheam= (1/3) · f32r: P.5: daiin= (3/3); P.19: dan= (2/3) · f32v: P.6: dchcthy= (4/4); P.11: chy= (4/4) · f33r: P.7: okeeey= (3/3) · f33v: P.6: chdy= (3/4); P.11: oram= (4/4) · f34r: P.9: dardy= (2/3); P.16: ykcheolchcthy= (3/3) · f34v: P.5: cholky= (3/4); P.11: shedy= (3/4) · f35r: P.8: daiin= (1/3); P.15: ytain= (2/3) · f35v: P.21: chor= (3/3) · f36r: P.3: dolsain= (2/3); P.9: otaro= (3/3) · f36v: P.4: cthor= (3/3); P.14: chtain= (3/3) · f37r: P.3: dy= (4/4); P.7: daiin= (4/4); P.11: daiin= (3/4) · f37v: P.7: daiin= (3/3); P.13: sotoiiin= (3/3); P.23: daiin= (3/3) · f38r: P.6: daiin= (3/3) · f38v: P.8: chokaiin= (3/3) · f39r: P.5: ykaiin= (4/4); P.9: shdaiin= (4/4); P.15: ofcheefar= (3/4); T.16: ykdy= (3/4) · f39v: P.6: shody= (3/4); P.14: cholody= (4/4) · f40r: P.7: ycheey= (3/3); P.11: dal= (3/3) · f40v: P.12: okaiin= (3/3); P.18: okary= (3/3); T.19: arody= (3/3) · f41r: P.5: dalain= (2/4); P.11: cheked= (4/4) · f41v: T.0: keerodal= (2/5); P.7: okeey= (4/4) · f42r: P1.5: kary= (2/3); T1.6: char= (3/3); P2.14: dam= (2/4); T2.15: dodaiin= (2/3); P3.22: chaiin= (2/4); T3.23: kolschees= (3/3) · f42v: P.8: saiin= (3/3); P.15: okey= (3/3); T.15: odeey= (3/3) · f43r: P.6: cheolkeepchy= (4/5); P.9: odain= (4/4); P.14: chokoraiin= (2/4) · f43v: P.5: chtey= (4/4); P.9: ockhy= (3/5); P.16: chey= (3/4) · f44r: P.4: dam= (2/3); P.7: chom= (1/4); P.11: okchody= (3/3) · f44v: P.3: cthy= (3/4); P.7: ololy= (2/3); P.13: dairl= (2/3) · f45r: P.4: cham= (3/3); P.7: dar= (3/3); P.11: daldaiin= (3/4) · f45v: P.4: shy= (3/4); P.7: ytchom= (3/3); P.11: dcholdy= (2/3) · f46r: P.5: chear= (1/3); P.8: chey= (2/3); P.10: sheol= (2/4); P.15: olkeody= (2/3) · f46v: P.12: chedy= (4/4) · f47r: P.5: chokolg= (2/3); P.11: y= (3/4) · f47v: P.6: chol= (3/3); P.14: ctchey= (1/3) · f48r: P.9: okeoam= (2/4) · f48v: P.6: am= (2/4); P.11: dary= (2/5) · f49r: P.3: raiin= (3/4); P.11: dchol= (3/3); P.21: shol= (2/4) · f49v: L.1: f= (3/3); L.2: o= (3/3); L.3: r= (2/3); L.4: y= (3/3); L.8: s= (3/4); L.9: p= (3/3); L.10: o= (3/3); L.12: y= (3/3); L.13: e= (2/3); L.16: p= (3/3); L.17: o= (3/3); L.19: y= (3/3); L.22: d= (3/3); L.23: y= (3/3); L.25: k= (3/3); L.26: y= (3/3); P.13: daiin= (3/5); P.17: choty= (3/4); P.26: daiin= (3/4) · f50r: P.10: chky= (2/4) · f50v: P.11: kchdy= (3/3) · f51r: P.15: otal= (3/3) · f51v: P.13: cheodain= (3/4) · f52r: P.8: daiin= (2/4) · f52v: P.6: kcholy= (2/3); P.14: ckheey= (3/3) · f53r: P.9: qoty= (3/4) · f53v: P.13: otoldy= (1/3) · f54r: P.5: chokey= (2/3); P.12: oldam= (2/3) · f54v: P.16: oldaiin= (3/3) · f55r: P.6: chdy= (2/3); P.13: ain= (2/3) · f55v: P.6: y= (3/3); P.12: otam= (2/3) · f56r: P.8: cheeckhody= (4/4); P.19: daiin= (4/4) · f56v: P.6: ckhos= (2/3); P.16: daiin= (3/3) · f57r: P.5: cheeodam= (2/3); P.11: cphedom= (1/3) · f57v: T.1: dairol= (2/3); R3.1: v= (2/3); R4.1: l= (1/3); X.1: olkchdal= (3/3); X.2: oparairdly= (3/3); X.3: otardaly= (3/3); X.4: otodaram= (2/3); Y.1: oralaror= (1/3); Y.2: okchoy= (1/3); Y.3: okear= (2/3); Y.4: alkaldy= (2/3) · f58r: P.15: shedy= (1/2); P.25: aldar= (1/2); P.40: alchey= (2/2) · f58v: P1.20: otam= (1/2); T.21: shekealy= (3/3); P2.27: sheey= (1/2); P2.28: ylam= (1/2); P2.32: chey= (1/2); P2.38: sarols= (1/2) · f65r: L.1: alam= (2/2) · f65v: P.3: cheody= (1/3); P.6: shckhdy= (3/3) · f66r: L.1: rary= (3/4); L.2: rals= (2/4); L.3: qor= (3/4); L.4: dary= (3/4); L.5: ykeol= (3/4); L.6: syly= (3/4); L.8: fary= (4/4); L.9: qotesy= (4/4); L.10: ykaly= (3/4); L.11: doly= (2/4); L.12: saiin= (3/4); L.13: qokal= (4/4); L.14: qolsa= (3/4); L.15: raral= (4/4); M.1: y= (4/4); M.2: o= (4/4); M.3: s= (4/4); M.4: sh= (4/4); M.5: y= (4/4); M.6: d= (4/4); M.7: o= (4/4); M.8: f= (3/4); M.9: o= (1/4); M.10: x= (4/4); M.11: air= (4/4); M.12: d= (4/4); M.13: sh= (4/4); M.14: y= (4/4); M.17: y= (4/4); M.18: o= (3/4); M.19: d= (4/4); M.20: r= (3/4); M.21: f= (3/4); M.22: c= (3/4); M.24: x= (4/4); M.25: t= (4/4); M.26: o= (4/4); M.28: l= (4/4); M.29: r= (4/4); M.30: t= (4/4); M.31: o= (4/4); M.32: x= (4/4); M.33: p= (4/4); M.34: d= (4/4); R.7: sheodaiin= (2/3); R.13: daiin= (1/3); R.20: oly= (2/3); R.32: shckhar= (3/3); W.1: cheg= (2/4) · f66v: P.5: dal= (1/2); P.8: kody= (1/2); P.13: oty= (2/2) · f67r1: P.4: cthey= (2/4); R.1: okarar= (1/2); R.2: aldy= (1/2); R.3: chparam= (1/2); S.1: otaldy= (3/3); S.2: otoky= (3/3); S.3: seeoar= (1/3); S.4: asa= (1/3); S.5: sosaiir= (2/3); S.6: dar= (3/3); S.7: ytodaiir= (3/3); S.8: sheosam= (1/3); S.9: ykeeody= (3/3); S.10: sal= (3/3); S.11: sar= (3/3); S.12: dalary= (3/3) · f67r2: C.1d: dacsary= (1/3); C.2b: oldy= (3/3); C.3c: dal= (2/3); C.4c: ar= (1/3); C.5c: ydam= (2/3); C.6b: am= (3/3); C.7b: olol= (3/3); C.8b: odal= (2/3); C.9b: or= (3/3); C.10c: om= (1/3); C.11c: yrl= (1/3); C.12c: oraly= (3/3); L.2: dolchsody= (2/4); L.4: okal= (4/4); L.6: am= (4/4); L.7: opcholdy= (4/4); L.8: oeoldan= (2/4); L.9: ytoaiin= (4/4); L.12: yfain= (4/4); X.1: okadar= (2/3); X.2: qotoear= (3/3); X.3: dchodar= (3/3); X.4: ysaldal= (2/3); X.5: ytodal= (3/3); X.6: toldaiin= (3/3); X.7: otardy= (3/3); X.8: chodalg= (2/3); X.9: ytchodly= (2/3); X.10: octhys= (1/3); X.11: ytokar= (2/3); X.12: otolor= (3/3); Z.1: air= (3/3); Z.2: soeor= (1/3); Z.3: cpheey= (2/3); Z.4: okodas= (1/3); Z.5: oepchol= (1/3); Z.6: acthhy= (1/3); Z.7: osar= (3/3); Z.8: oran= (3/3) · f67v1: X.4: ykeodar= (3/3); X.6: sam= (2/3); X.7: kochardy= (3/3); X.8: ochodare= (1/3); X.9: aiiny= (3/3); X.14: dairkal= (2/3); X.15: ary= (3/3); X.17: okolaldy= (3/3); Y.1: oekaody= (3/3); Y.3: oty= (2/3); Y.4: eeedaly= (1/3); Y.5: chokeear= (2/3); Y.6: cheedals= (2/3); Y.7: daiiin= (3/3); Y.8: keey= (3/3); Y.9: dairal= (2/3); Y.10: aral= (1/3); Y.11: aroka= (1/3); Y.12: dary= (1/3); Y.13: eoky= (1/3); Y.14: odcheey= (1/3); Y.15: cheockhy= (1/3); Y.16: oekey= (2/3); Y.17: koldy= (1/3) · f67v2: F.1: otararain= (2/3); F.2: am= (3/4); C.1b: okor= (3/4); C.2b: odam= (3/4); C.3b: daly= (2/4); C.4b: oar= (1/3); R.5: oekchdy= (2/4); R.6: airar= (4/4); R.7: char= (2/4); L.1: oeepoaly= (3/4); L.2: okolaig= (1/4); L.3: ockhey= (2/4); L.4: ochepalain= (3/4); S.1: dalam= (2/4); S.2: okoral= (2/4) · f68r1: P.4: okaiin= (3/4); X.3: chkchykoly= (3/3); S.1: chocfhy= (2/3); S.2: cphocthy= (3/3); S.3: dolchedy= (3/3); S.4: ockhy= (3/3); S.5: ocphy= (3/3); S.6: octhey= (3/3); S.7: otcheody= (2/3); S.8: odchecthy= (3/3); S.9: ofcheor= (3/3); S.10: oiinar= (3/3); S.11: okear= (2/3); S.12: okeeodal= (3/3); S.13: okoaly= (3/3); S.14: okoldy= (3/3); S.15: okshor= (3/3); S.16: olor= (3/3); S.17: daiin= (3/3); S.18: otchdo= (2/3); S.19: otochedy= (3/3); S.20: okodaly= (2/3); S.21: otol= (3/3); S.22: otor= (3/3); S.23: otshey= (2/3); S.24: otydy= (3/3); S.25: otykchs= (3/3); S.26: otys= (3/3); S.27: hy= (3/3); S.28: ykchdy= (3/3); S.29: ytchody= (2/3); Y.1: oldy= (1/3) · f68r2: P.5: chykchy= (2/4); U.1: qool= (1/4); S.0: hy= (3/4); S.1: rol= (4/4); S.2: odaiin= (3/4); S.3: ochory= (3/4); S.4: shdar= (4/4); S.5: dchol= (4/4); S.7: olcheesey= (3/4); S.8: okchor= (4/4); S.9: oteol= (2/4); S.10: oydchy= (4/4); S.11: cholar= (3/4); S.12: okeeeody= (3/4); S.13: dcheoldy= (4/4); S.14: oteeeor= (2/4); S.15: otoeeo= (3/4); S.16: ofcheody= (3/4); S.17: otcheodar= (4/4); S.18: chol= (3/4); S.20: opocphor= (3/4); S.21: otoshol= (3/4); S.22: chodar= (4/4); S.23: shchy= (3/4); S.24: okeechor= (4/4) · f68r3: R.1: otchal= (1/3); R.2: qokchdy= (2/3); R.3: okald= (2/3); R.4: ckhodar= (1/3); R.5: okchdy= (1/3); R.6: okolshy= (2/3); R.7: tdoly= (1/3); R.8: oteey= (2/3); X.1: doaro= (2/3); X.2: oalcheol= (3/3); X.3: dcholday= (2/3); X.5: okos= (3/3); X.6: okolchy= (3/3); X.7: cphy= (1/3); X.8: oky= (1/3); X.9: darall= (3/3); X.10: cthyd= (3/3); X.11: okchoda= (2/3); X.12: otydm= (3/3) · f68v1: X.1: dy= (1/3); X.3: arany= (1/3); X.4: okechdaral= (2/3); X.5: otaly= (2/3); X.6: chekeys= (3/3); X.7: shokey= (3/3); X.8: sam= (2/3) · f68v2: P.5: allchdm= (2/3); C.1: sary= (2/5); R.2: daro= (2/4); R.3: dalar= (3/4); R.5: shy= (2/4); R.6: chety= (1/4); R.8: chetey= (2/4); R.9: alamchy= (4/4); R.11: aiin= (4/4); R.12: daiin= (3/4); S.1: ypchy= (3/4); S.7: orasaly= (2/4); S.10: chetal= (4/4) · f68v3: P.3: chydy= (2/4); O.1: chshek= (1/3); S.1: okeeg= (1/3); S.2: chedy= (1/3); S.3: okoldam= (1/3); S.4: okos= (1/3); S.5: okeody= (2/3); S.6: otchm= (2/3); S.7: okchyd= (1/3); S.8: daiin= (1/3); I.1: ykeeol= (1/3); L.1: otodol= (3/4); L.2: opchaldg= (2/4); B.3: dar= (3/3) · f69r: P.4: shol= (2/3); R.1: ar= (1/3); R.2: ary= (2/3); R.3: sairam= (2/3); R.4: ar= (1/3); R.5: tam= (3/3); R.6: alg= (1/3); R.7: sar= (2/3); R.8: al= (3/3); R.9: ral= (1/3); R.10: otedy= (1/3); R.11: sar= (3/3); R.12: okeey= (2/3); R.13: dy= (2/3); R.14: chotal= (3/3); R.15: qotam= (3/3); R.16: oteody= (3/3); R.17: dar= (3/3); R.18: oky= (2/3); R.19: chyky= (3/3); R.20: dalo= (2/3); R.21: otar= (2/3); R.22: aloly= (3/3); S.1: aiin= (2/3) · f69v: C.3: oteey= (1/3); L.1: ykeey= (3/3); L.2: ytary= (3/3); L.3: oeesy= (2/3); L.4: ytody= (3/3); L.5: okody= (3/3); L.6: otody= (3/3); L.7: okeal= (2/3); L.8: okeod= (3/3); L.9: oteeys= (3/3); L.10: oteol= (3/3); L.11: ykeydy= (3/3); L.12: okeod= (3/3); L.13: saral= (3/3); L.14: saiir= (3/3); L.15: okolar= (3/3); L.16: ykeody= (3/3); L.17: sarady= (2/3); L.18: otchy= (3/3); L.19: dy= (2/3); L.20: d= (3/3); L.21: okeod= (2/3); L.22: okodchy= (3/3); L.23: okeody= (3/3); L.24: okcheys= (3/3); L.25: alys= (3/3); L.26: sar= (2/3); L.27: dy= (3/3); L.28: ochoyk= (2/3) · f70r1: Y.1: yky= (3/3); Y.2: ykchy= (3/3); Y.3: dam= (2/3); Y.4: oroldy= (2/3); Y.5: daim= (2/3); Y.6: sam= (2/3); Y.7: dy= (3/3); Y.8: yfcheodly= (3/3); Y.9: aly= (2/3); X.1: okeody= (3/3); X.2: otody= (3/3); X.3: ypolol= (3/3); X.4: chodal= (3/3); X.5: okosd= (1/3); X.6: ykeal= (3/3) · f70r2: P.11a: ary= (3/4) · f70v1: S2.1: dy= (3/4); S2.2: sal= (4/4); S2.3: otakaiman= (3/4); S2.4: okalal= (4/4); S2.5: otaly= (3/4); S2.6: oalcheg= (4/4); S2.7: otchodals= (4/4); S2.8: okolshy= (3/4); S2.9: otshshdy= (4/4); S2.10: ypsharal= (2/4); S1.1: okoly= (3/4); S1.2: otalaiin= (3/4); S1.3: araly= (3/4); S1.4: ar= (2/4); S1.5: araydy= (3/4) · f70v2: S2.1: oty= (6/6); S2.2: ody= (4/6); S2.3: ar= (4/6); S2.4: okaly= (5/6); S2.5: otody= (6/6); S2.6: otald= (5/6); S2.7: otaldar= (5/6); S2.8: okody= (5/6); S2.9: am= (4/6); S2.10: chckhey= (4/6); S2.11: otaly= (6/6); S2.12: arar= (5/6); S2.13: otaldy= (6/6); S2.14: okeoly= (6/6); S2.15: okydy= (6/6); S2.16: okees= (4/6); S2.17: otalalg= (3/6); S2.18: ykary= (3/6); S1.1: otaral= (5/6); S1.2: otalar= (6/6); S1.3: otalam= (5/6); S1.5: okaram= (5/6); S1.6: oteosal= (5/6); S1.7: salols= (5/6); S1.8: dal= (4/6); S1.9: ykolaiin= (6/6); S1.10: am= (3/6); C.1: otral= (2/5) · f71r: R1.1: choly= (1/2); S1.1: arar= (3/3); S1.2: okldam= (3/3); S1.3: oteoaldy= (3/3); S1.4: oteolar= (3/3); S1.5: okeoaly= (3/3); S1.6: otaleky= (3/3); S1.7: otalsar= (1/3); S1.8: cheary= (2/3); S1.9: sary= (3/3); S1.10: otalaly= (3/3); R2.1: o= (1/2); S2.1: otolchdy= (3/3); S2.2: otoloaram= (3/3); S2.3: oteeol= (2/3); S2.4: otolchd= (3/3); S2.5: otaldar= (2/3); R3.1: okeol= (1/2) · f71v: S1.1: orom= (1/4); S1.2: chfaly= (3/4); S1.3: okolar= (3/4); S1.4: otchody= (4/4); S1.5: olcphy= (2/4); S1.6: otaiin= (4/4); S1.7: okaraiin= (4/4); S1.8: aly= (1/4); S1.9: dan= (2/4); S1.10: ar= (2/4); S2.1: ofacfom= (2/4); S2.2: otalody= (4/4); S2.3: otalaiin= (4/4); S2.4: shor= (2/4); S2.5: sholshdy= (2/4) · f72r1: S1.1: oshodody= (2/4); S1.2: dainy= (2/3); S1.3: ary= (3/3); S1.4: okalam= (3/3); S1.5: ytalshdy= (2/3); S1.6: alf= (1/3); S1.7: otaraldy= (3/3); S1.8: otain= (3/3); S1.9: ainam= (2/3); S1.10: sharam= (2/3); S2.1: ofaralar= (3/3); S2.2: otchoshy= (3/3); S2.3: otchdal= (3/3); S2.4: ary= (3/3); S2.5: otainy= (3/3) · f72r2: S0.1: ofchdady= (1/4); S0.2: oklairdy= (2/3); S0.3: okaram= (3/3); S0.4: okairy= (3/3); S0.5: okeolar= (2/3); S1.1: otaraldy= (2/3); S1.2: okalar= (3/3); S1.3: okal= (3/3); S1.4: okaly= (3/3); S1.5: okal= (3/3); S1.6: ary= (3/3); S1.7: oteeary= (3/3); S1.8: gy= (1/3); S1.9: okaircham= (3/3); S1.10: okeal= (2/3); S1.12: okaly= (3/3); S1.13: orary= (1/3); S1.15: okyd= (3/3); S1.16: otolam= (2/3); S2.1: otal= (3/3); S2.2: salal= (3/3); S2.3: okam= (3/3); S2.4: otalshy= (3/3); S2.5: okaldy= (3/3); S2.6: chosar= (2/3); S2.7: otam= (3/3); S2.8: ainaly= (4/4); S2.9: cham= (2/4) · f72r3: R1.1: chorain= (1/2); S1.1: ykalairal= (2/3); S1.2: olkalaiin= (3/3); S1.3: olalsy= (3/3); S1.4: am= (3/3); S1.5: arsheee= (1/3); S1.6: otosaiin= (1/3); S1.7: aes= (1/2); S1.8: aloly= (1/2); S1.9: daiin= (2/3); S1.10: oeeodaiin= (2/3); S1.11: ofsholdy= (3/3); S1.12: okaiin= (1/2); R2.1: ykoly= (1/2); S2.1: olfsheoral= (2/2); S2.2: aralkam= (2/3); S2.3: ytairal= (3/3); S2.4: oeeesaiin= (3/3); S2.5: ory= (2/3); S2.6: fydy= (2/3); S2.7: seesaly= (1/3); S2.8: oiral= (1/3); S2.9: okalar= (1/3); S2.10: orara= (1/3); S2.11: olackhy= (2/3); S3.1: oletal= (2/2); S3.2: opalal= (2/2); S3.3: ypary= (2/3); S3.4: osaiisal= (1/2); S3.5: shor= (1/2); S3.6: octho= (2/2); S3.7: oral= (1/2) · f72v1: S1.1: oeeoty= (1/2); S1.2: octhy= (2/2); S1.3: oteoly= (2/2); S1.4: okeoly= (2/2); S1.5: oeees= (2/2); S1.6: ocfshy= (2/2); S1.7: oees= (2/2); S1.8: okeeoly= (1/2); S1.9: odal= (1/2); S1.10: aiinod= (2/2); S1.11: odody= (1/2); S1.12: oteod= (2/2); S1.13: yteod= (1/2); S1.14: okchedy= (1/2); S1.15: okyl= (1/2); S1.16: ytaly= (2/2); S1.17: ocheos= (1/2); S1.18: oteofy= (2/2); S1.19: cheoepy= (2/2); S1.20: ykeedy= (1/2); S2.1: oeeoly= (2/2); S2.2: okady= (1/2); S2.3: okeey= (2/2); S2.4: oiiny= (2/2); S2.5: oeey= (2/2); S2.6: okedy= (2/2); S2.7: ypain= (1/2); S2.8: okalair= (2/2); S2.9: oeeody= (2/2); S2.10: okeol= (2/2) · f72v2: S1.1: oeedey= (3/3); S1.2: daiin= (3/3); S1.3: okeoram= (3/3); S1.4: olm= (1/3); S1.5: ocsesy= (2/3); S1.6: okeory= (2/3); S1.7: cheoekcy= (1/2); S1.8: eeoeety= (1/2); S1.9: sheoeky= (1/3); S1.10: oteodar= (2/3); S1.11: sd= (1/3); S1.12: oeeod= (1/3); S1.13: yteody= (3/3); S1.14: okeody= (3/3); S1.15: okeoldy= (3/3); S1.16: ykeeol= (1/3); S1.17: opaiinar= (3/3); S1.18: cheoldy= (2/3); S2.1: okaiin= (3/3); S2.2: ockhol= (2/3); S2.3: oeedy= (3/3); S2.4: opalg= (3/3); S2.5: okeeog= (2/3); S2.6: olkar= (3/3); S2.7: oeedaly= (3/3); S2.9: ofcheay= (1/3); S2.10: yteedy= (3/3); S2.11: oraiin= (2/3); S2.12: okeorar= (3/3) · f72v3: S1.2: ogeom= (1/3); S1.3: orchey= (2/3); S1.4: ykam= (2/3); S1.5: okey= (3/3); S1.6: otcheody= (2/3); S1.7: okyeeshy= (3/3); S1.8: ofaiin= (3/3); S1.9: okaly= (2/3); S1.10: otoly= (2/3); S1.11: ofalals= (3/3); S1.12: ocfhey= (1/3); S1.13: chcpy= (1/3); S1.14: dchyr= (1/3); S1.15: cheal= (2/3); S1.16: okeeol= (3/3); S1.17: okaly= (3/3); S1.18: okaldy= (3/3); S2.1: yty= (1/2); S2.2: sholeey= (2/2); S2.3: oky= (2/2); S2.4: chcthhy= (1/2); S2.5: loly= (1/2); S2.6: oeemy= (1/2); S2.7: an= (2/2); S2.8: okary= (2/2); S2.9: aiin= (1/2); S2.10: oteesod= (1/2); S2.11: epal= (1/2); S2.12: otaly= (1/2) · f73r: S0.1: otoly= (1/2); S0.2: chockhy= (2/2); S0.3: okedy= (1/2); S0.4: yteeody= (2/2); S1.1: otey= (2/2); S1.2: otaly= (2/2); S1.3: okeody= (1/2); S1.4: oteedyl= (1/2); S1.5: okesdy= (1/2); S1.6: okery= (1/2); S1.7: oksedy= (1/2); S1.8: ykeeory= (1/2); S1.9: oteeosy= (1/2); S1.10: shekal= (2/2); S1.12: okedal= (2/2); S1.13: chdy= (2/2); S1.14: dalshey= (2/2); S1.15: opaiin= (1/2); S1.16: okeos= (1/2); S2.1: okeos= (2/3); S2.2: otary= (2/3); S2.4: oyteedy= (2/3); S2.5: oky= (3/3); S2.6: chefy= (3/3); S2.7: otal= (3/3); S2.8: shek= (3/3); S2.9: ar= (3/3); S2.10: kar= (3/3) · f73v: S0.1: okol= (1/2); S0.2: oteody= (2/2); S0.3: oteody= (2/2); S0.4: cheody= (2/3); S1.1: okeody= (3/3); S1.2: sheol= (3/3); S1.3: odees= (3/3); S1.4: ecsy= (1/3); S1.5: ykeor= (3/3); S1.6: opals= (1/3); S1.7: ykeody= (3/3); S1.8: okeody= (1/3); S1.9: ypaiin= (2/2); S1.10: y= (2/2); S1.11: ofcheesy= (3/3); S1.12: oraiiny= (3/3); S1.13: ykeeody= (2/3); S1.14: okeos= (3/3); S1.15: ykeear= (2/3); S1.16: qokeoly= (3/3); S2.1: ched= (3/3); S2.2: oky= (3/3); S2.4: okal= (3/3); S2.5: ykey= (3/3); S2.6: ykeey= (2/3); S2.8: ykey= (3/3); S2.9: ypal= (3/3); S2.10: otedy= (3/3) · f75r: P.26: ady= (2/4); P.31: daldy= (2/4); P.46: olor= (1/4); L.1: okeedy= (3/3); L.2: ychey= (2/3); L.3: daro= (2/3); L.4: ychty= (3/3); L.5: saino= (3/3); L.6: saldy= (3/3); L.7: dainy= (3/3) · f75v: K.1: s= (3/3); K.2: l= (3/3); K.3: l= (3/3); K.4: o= (3/3); K.4a: r= (3/3); P1.11: lshedy= (3/5); L1.2: saral= (3/3); L1.4: darol= (3/3); L1.6: shd= (3/3); L1.8: qokal= (3/3); L1.10: ory= (3/3); L1.12: lchy= (3/3); L1.14: dal= (3/3); L1.16: qoted= (3/3); L1.18: ykedy= (3/3); L1.20: otoly= (3/3); P2.16: charor= (3/5); P2.23: olchedy= (4/5); L2.1: opal= (5/5); L2.2: lol= (3/5); L2.3: olol= (5/5); L2.4: ytedy= (5/5); P3.34: orol= (5/5); L3.27: otedy= (5/5); L3.28: oteey= (4/5); L3.29: qotedy= (5/5) · f76r: L.4: s= (5/5); L.6: d= (5/5); L.8: q= (5/5); L.11: s= (5/5); L.14: o= (5/5); L.17: l= (5/5); L.21: k= (5/5); L.24: r= (4/5); L.29: s= (5/5); R.29: chal= (4/4); R.34: chdy= (2/4); R.41: rory= (1/4); R.47: shdy= (3/4) · f76v: P.9: cheedy= (4/4); P.15: checthey= (4/4); P.24: olshey= (4/4); P.33: shckhedy= (3/4); P.36: qeedy= (4/4); P.41: shedy= (3/4) · f77r: X.1: olkchs= (3/3); X.2: otedy= (3/3); X.3: otork= (3/3); X.4: otol= (2/3); X.5: dchdy= (3/3); X.6: oral= (3/3); P.16: qolchy= (2/4); P.29: lchedy= (2/4); P.40: oloky= (4/4); N.1: darchdar= (3/3); N.2: dotedy= (3/3); N.3: otchdy= (3/3); N.4: otolaiino= (3/3) · f77v: N.1: ykal= (2/4); N.2: olkeedal= (3/3); N.3: orchedal= (3/3); N.4: sosoral= (1/3); N.5: okalo= (2/3); L.1: shedy= (3/3); L.2: otolor= (3/3); L.3: oleoeder= (2/3); P.10: shey= (4/4); P.23: olchdy= (2/4); P.37: okol= (2/4) · f78r: P.25: aldy= (1/4); P.41: dar= (3/4); X.1: okchdldlo= (2/3); X.2: okchdy= (3/3); X.3: alocfhy= (2/4); X.4: dchedaly= (4/4); X.5: orory= (1/4); X.6: okaral= (3/3) · f78v: P.19: orain= (3/4); P.32: otalor= (4/4) · f79r: P.6: chey= (2/4); P.12: sal= (2/4); P.20: chear= (2/4); P.25: chcthy= (3/4); P.30: olor= (2/4); P.34: oteedy= (4/4); P.38: qokeey= (3/4); P.44: cheory= (2/4) · f79v: P.9: qol= (3/4); P.11: kam= (3/4); P.22: oroiiin= (1/4); P.27: olkey= (3/4); P.32: aror= (3/4); P.36: shepshey= (2/4); P.42: daral= (2/4) · f80r: X.1: yoraly= (1/3); X.2: olchdy= (2/3); X.3: okalo= (2/3); X.4: okolo= (2/3); X.5: okory= (1/3); X.6: opor= (1/3); X.7: olky= (3/3); X.8: otalshedy= (2/3); X.9: okan= (2/3); X.10: okar= (2/3); P.7: dal= (1/4); P.17: olor= (3/4); P.23: ol= (3/4); P.29: alshees= (3/4); P.36: s= (2/4); P.43: otlol= (4/4) · f80v: P.6: chedy= (3/4); P.13: koldy= (2/4); P.18: okain= (3/4); P.22: lshedy= (4/4); P.26: olchey= (3/4); P.29: keeol= (3/4); P.37: ololchey= (4/4); P.44: orol= (4/4) · f81r: P.15: otedy= (3/4); P.23: lchey= (2/4); P.31: oraiiin= (2/4) · f81v: P.9: daiidy= (2/4); P.27: chal= (3/4); X.1: olkal= (2/3) · f82r: P1.9: qokaiin= (3/4); L1.1: dain= (3/3); P2.17: ory= (1/4); P2.18: lchy= (4/4); P2.32: chey= (2/4); L2.1: darol= (3/3); L2.2: darary= (2/3); L2.3: okar= (2/3); L2.4: okal= (3/3); L2.5: okaldy= (2/3); L2.6: okairady= (2/3); L2.7: sororl= (3/3); L2.8: ky= (2/3); L2.9: sokoly= (3/3); L2.10: dolol= (3/3); L2.11: aiin= (2/3); L2.12: okeeor= (1/3) · f82v: L1.1: otechdy= (3/3); L1.2: otedy= (3/3); L1.3: oty= (3/3); L1.4: otedal= (3/3); P.6: shedy= (3/4); P.10: shey= (1/4); P.15: chls= (2/4); P.23: shedy= (2/4); P.28: oroiiin= (3/4); P.34: sholdy= (3/4); L2.5: okalchy= (3/3); L2.6: olkeedy= (3/3); L3.7: okain= (3/3); L3.8: olkol= (3/3); L3.9: okeoky= (2/3); L3.10: okedar= (2/3); L3.11: otedal= (2/3); L3.12: otchdy= (2/3); L3.13: okol= (3/3); L3.14: otoldy= (2/3) · f83r: P.8: chary= (3/4); P.17: schety= (2/4); P.24: shedy= (3/4); P.44: shedy= (4/4); W.1: chtarol= (2/3); W.2: olsaiin= (3/3); X.34: chedy= (3/4); Y.6: dal= (2/3); Y.7: darolsy= (3/3); Z.44: cthol= (1/4) · f83v: P1.8: okchey= (3/4); X.5: ololary= (3/3); X.6: okarchy= (3/3); P2.18: cheal= (2/4); P2.31: olchy= (3/4); Y.7: okaiin= (2/3); Y.8: okchdy= (3/4) · f84r: X.1: lmyl= (1/3); X.2: shekar= (3/3); X.3: ydy= (3/3); X.4: okedy= (3/3); X.5: loly= (2/3); X.6: doiis= (1/3); X.7: shy= (3/3); X.8: otedy= (3/3); X.9: lkol= (3/3); X.10: okolshy= (3/3); X.11: otoly= (3/3); X.12: dshedy= (3/3); P.4: olkedy= (1/4); P.7: salchedy= (3/4); P.14: olkey= (2/4); P.23: oro= (2/4); P.34: okedy= (1/4); Y.13: otaly= (4/4) · f84v: N.2: okaly= (2/3); P.18: qokeedy= (2/4); P.39: chedy= (3/4); X.22: dshedy= (3/3); Y.35: ochedy= (3/3) · f85r1: P.6: shedy= (1/2); P.10: cheolkeedy= (1/2); P.16: cheey= (2/2); P.19: lam= (2/2); P.22: okedy= (1/2); P.25: ykchedy= (1/2); P.27: odeeed= (2/2); P.29a: otalom= (1/2); P.33: otarar= (2/2); T.34: otchedy= (2/2) · f85r2: P.5a: sheoly= (1/2); P.10: sosees= (1/2); P.15: chokcod= (1/2); P.21: ain= (2/2); C2.1: am= (1/2) · {f85v2, fRos}: W1.4: rchedy= (1/1); W1.8: ogam= (1/1); V1.1: okeedy= (1/1); U1.1: okchdarar= (2/2); U1.21: daldar= (2/2); U1.22: saiindy= (2/2); U1.23: dsschx= (1/2); U1.24: opardy= (2/2); U1.25: otedar= (1/2); U1.31: orarol= (2/2); U1.41: daraldy= (2/2); U1.42: daldal= (1/1); U2.1: okory= (2/2); U2.2: alar= (1/2); U2.3: odairy= (1/2); U2.4: opar= (2/2); U2.5: ofain= (1/1); U2.6: ofary= (1/1); U2.7: okedy= (1/2); U2.8: docfhhy= (1/1); U2.9: daiino= (1/2); U2.10: oko= (2/2); U3.1: daly= (1/1); U3.2: okar= (1/1); U3.3: cfhhy= (1/1); U3.4: oedody= (1/1); U3.21: oto= (1/1); U3.22: opshedaiin= (1/1); U3.23: sareecphdy= (1/1); U3.31: ydashgarain= (1/1); U3.41: ody= (2/2); U3.42: okody= (1/1); U3.43: ofalcfhy= (1/1); N1.1: olaiin= (1/1); M1.1: otedal= (2/2); M1.2: opaiiino= (2/2); M1.3: tdy= (1/2); M1.4: okchy= (2/2); M1.5: chkeedy= (2/2); M1.6: ar= (1/2); M1.7: odady= (2/2); M1.8: okady= (1/2); M2.1: daral= (2/2); M2.2: opar= (2/2); M2.3: opchar= (1/2); M2.4: chdy= (2/2); M2.5: odal= (2/2); M2.6: opy= (2/2); M2.7: oteedy= (2/2); M2.11: ols= (2/2); M2.12: ypal= (2/2); M2.14: rchy= (1/2); M2.15: dal= (1/2); M2.16: dtedy= (1/2); M2.17: py= (1/2); M2.18: opdam= (2/2); M2.19: ddaro= (1/2); M2.20: otedy= (1/2); M2.21: dairdy= (1/2); M2.22: sady= (1/2); M2.54: d= (1/1); M2.55: opchaiin= (1/1); M3.1: drain= (1/1); B1.1: am= (2/2); B1.2: otedam= (1/2); B1.3: lokedshs= (1/2); B1.4: otodar= (2/2); B1.5: otedaiin= (2/2); B1.6: okedy= (2/2); B1.7: loedy= (1/2); B1.8: opedam= (2/2); B1.9: opchdar= (2/2); B1.10: opchdy= (1/1); B1.11: ody= (1/2); B1.12: amal= (2/2); B1.14: otey= (1/1); B1.15: oparam= (1/1); B1.31: cphedain= (1/2); B1.32: shed= (2/2); B1.41: dl= (1/2); B1.43: dy= (2/2); B1.44: ory= (1/2); B1.45: oteey= (2/2); B1.46: lcpheeky= (1/2); B1.47: oteeoly= (1/1); C2.1: okalar= (1/1); B2.1: otedy= (2/2); B2.2: otchdam= (1/1); B2.3: otosaiin= (1/1); B2.4: otchdy= (1/1); B2.5: kedy= (1/1); B2.6: okchdy= (1/1); B2.7: okalar= (1/2); B2.8: ofaraiin= (2/2); B3.21: darchdy= (1/1); B3.22: opodchdal= (1/1); B3.31: anvdl= (1/1); B3.41: lashalg= (1/2); B3.42: okar= (1/1) · f86v3: P1.2: qokaiin= (1/4); P1.8: otair= (1/4); P2.6: olteey= (2/2); P3.9: okeeey= (2/2); P4.6: okchor= (1/2); Q.11: rar= (3/4); Q.16: alor= (4/4) · f86v4: C.4: otoldyl= (1/2); P.4: daiin= (2/3); T.5: yy= (2/4) · f86v5: P.6: ytaiin= (2/2); P.10: olkam= (1/2); P.16: olkam= (1/2); P.23: lkesy= (1/2); P.36: ytaiin= (2/2); T.37: dy= (2/2) · f86v6: P.12: ykairolky= (2/2); P.19: cholkar= (1/2); P.29: shdaiin= (1/2); P.45: aiodam= (1/2) · f87r: P.9a: qoty= (2/2); P.15: dcheeol= (1/2) · f87v: P.6a: otol= (2/3); P.12a: hr= (3/3) · f88r: t.1: otorchety= (4/4); t.2: oral= (3/4); t.3: orald= (4/4); t.4: oldar= (4/4); t.5: otoky= (4/4); t.6: otaly= (3/3); P1.5: sam= (1/3); m.1: otaldy= (3/4); m.2: oram= (4/4); m.3: dary= (3/4); m.4: okol= (4/4); m.5: sorory= (3/4); m.6: otyda= (3/4); P2.10: chorcholsal= (3/3); b.1: ofyskydal= (3/4); b.2: am= (3/3); b.3: ofaldo= (3/4); P3.16: cheom= (1/3) · f88v: t.1: okolyd= (2/4); t.2: cheocthy= (4/4); t.3: cpheor= (4/4); t.4: arody= (3/4); t.5: otokol= (4/4); P1.5: daraly= (2/3); m.1: otoram= (3/4); m.2: otory= (2/4); m.3: cheosdy= (4/4); m.4: okaiin= (4/4); P2.11: chody= (2/3); P2.17: shy= (3/3); b.0: daramdal= (2/4); b.1: otydary= (4/4); b.2: otdordy= (1/4); b.3: darardar= (1/4) · f89r1: t.1: okchshy= (4/4); t.2: qkol= (4/4); t.3: oldam= (3/4); t.4: otoldy= (4/4); t.5: ararchodaiin= (4/4); P1.5: daiin= (2/4); m.0: ykyd= (4/4); m.1: ches= (3/4); m.2: otorain= (4/4); m.3: dan= (4/4); P2.9: daldal= (2/4); P2.14: chodaiin= (2/4); b.1: ykocfhy= (3/4); b.2: saldam= (4/4); b.3: sydarary= (3/4); b.4: ydcpody= (2/4) · f89r2: L1.0: odory= (5/5); L1.1: doly= (5/5); L1.2: opchosam= (4/5); L1.3: sheol= (5/5); L1.4: opcheor= (5/5); P1.3: cheoky= (1/4); L2.0: otoldy= (3/5); L2.1: dy= (4/6); L2.2: opcharoiin= (4/5); P2.7: sheeky= (1/4); L3.0: y= (5/5); L3.1: sodar= (5/5); L3.2: cheys= (5/5); L3.3: cheody= (5/5); L3.4: oforain= (4/5); L3.5: chos= (3/5); P3.14: dairl= (1/4); L4.0b: yorain= (5/5); L4.1: ofakal= (4/5); L4.2: otalsy= (4/5); L4.3: ytarem= (2/5); L4.4: otolarol= (5/5) · f89v1: t.1: okoraldy= (3/4); t.2: otockhy= (2/4); t.3: otchar= (4/4); t.4: darshody= (3/4); P1.7a: odaiin= (3/3); P1.16: choldy= (1/3); b.1: koeeorain= (4/4); b.2: chos= (2/4); b.3: olaiin= (3/4); b.4: daiin= (2/3) · f89v2: L1.0: choeesy= (4/4); L1.1: okam= (2/4); L1.2: darcheos= (2/4); L1.3: chokaro= (4/4); L1.4: sheol= (4/4); L1.5: chotam= (2/4); P1.4: chkam= (2/4); L2.0: otary= (2/4); L2.1: chody= (4/4); L2.2: dydariin= (2/4); L2.3: opcheedoy= (1/4); P2.8: darams= (1/4); P2.13: daiin= (2/4); L3.0: opaloiiry= (4/4); L3.1: otaram= (3/4); L3.2: chtody= (1/4); L3.3a: dso= (1/2); L3.3b: rady= (1/3); L3.4: dareky= (2/3) · f90r1: P.9: okam= (2/3) · f90r2: P.5a: daiin= (2/3) · f90v1: P.6: kaiin= (3/3); P.11: daiin= (2/3) · f90v2: P.4: okeeey= (2/3); P.8: daiin= (1/3) · f93r: P.32: schos= (5/5) · f93v: P.10: scheeol= (2/2) · f94r: P.8: dam= (1/2); T.9: dytchdy= (2/2) · f94v: P.4: okchy= (1/2); P.7: qokaiin= (2/2); P.12: okaiin= (2/2) · f95r1: P.5: shdaly= (1/2); P.11: chckhal= (1/2) · f95r2: P.4: chckhey= (3/3); P.9: olky= (2/3) · f95v1: P.5: chey= (2/2); P.8: okchedy= (2/2); P.10: daiin= (1/2); P.13: chcthy= (2/2) · f95v2: P.6: otain= (1/3) · f96r: P.8: daiin= (2/3); P.13: qotchos= (2/3) · f96v: P.13: cheor= (2/2) · f99r: L1.0: okoramog= (1/3); L1.1: y= (3/3); L1.2: darar= (3/3); L1.3: oky= (3/3); L1.4: salo= (1/2); L1.5a: ain= (3/3); L1.6: okor= (2/3); L1.7: salol= (3/3); L1.8: skeeal= (3/3); L1.9: okary= (3/3); L1.10: okolo= (2/3); L1.11: otalam= (3/3); L1.12: otoldy= (2/3); P1.4: ckhy= (2/2); L2.0: oparal= (1/2); L2.1: oaro= (2/3); L2.2: aloly= (2/3); L2.3: ooror= (1/3); L2.4: choky= (3/3); L2.5a: okeoly= (3/3); L2.6: yteold= (2/3); L2.7: cheotchy= (3/3); P2.8: okeol= (1/2); L3.0: tsholdy= (2/3); L3.1: okos= (3/3); L3.2: oekey= (3/3); L3.3: dar= (2/3); L3.3a: chockhhy= (2/3); L3.4: et= (2/3); L3.5: saiiny= (3/3); L3.6: rory= (1/3); L3.7: dam= (3/3); P3.12: oeksa= (1/2); L4.0: yteoldy= (1/2); L4.1: tolsasy= (2/3); P4.18: om= (1/2) · f99v: L1.0: otaramy= (1/2); L1.1: otoldy= (3/3); L1.2: chy= (2/3); L1.3: oldy= (3/3); L1.4: ary= (3/3); L1.5: otaly= (3/3); L1.6: olsy= (3/3); L1.7: arol= (3/3); L1.8: otoky= (3/3); P1.4: oloiram= (2/2); L2.0: okoldody= (1/2); L2.1: oeeesary= (3/3); L2.2: daiiine= (2/3); L2.3: sary= (2/3); L2.4: saiino= (2/3); L2.5: otolsar= (3/3); L2.6: osary= (3/3); P2.8: oldy= (2/2); L3.0: darolaly= (1/2); L3.0b: okechy= (3/3); L3.1: otal= (3/3); L3.2: olekor= (3/3); L3.3: okeodar= (2/3); L3.4: olky= (3/3); L3.5: doldam= (3/3); P3.11a: okoiin= (1/3); P3.14a: olkeeoldy= (3/3); L4.0: dralas= (1/2); L4.1: kaleearol= (2/3) · f100r: L1.1: aroshol= (4/5); L1.2: sochorcfhy= (4/5); L1.3: otear= (5/5); L1.4: chofary= (3/5); L1.5: daiindy= (4/5); L2.1: osaro= (2/6); L2.2: chalsain= (5/5); L2.3: soity= (4/5); L2.4: sosam= (4/6); L2.5: dakocth= (4/5); L2.6: sofal= (2/5); P1.4: dorean= (1/5); L3.1: okeeos= (5/5); L3.2a: shockhey= (4/5); L3.2b: orol= (5/5); L3.3: olcheom= (4/5); L3.4: okols= (4/5); L3.5: oteol= (5/5); P2.10: otolchey= (3/3) · f100v: T.1: tolchd= (3/3); T.2: chols= (3/3); T.3: opchor= (3/3); T.4: solsy= (2/3); M.1: soleesos= (3/3); M.2: ykchochdy= (3/3); M.3: ykchdy= (3/3); M.4: dchdy= (3/3); M.5: dalsy= (3/3); B.1: okcheor= (3/3); B.2: ytchol= (3/3); B.3: dykchal= (3/3); B.4: cthoral= (2/3); P.9: chory= (2/2) · f101r1: P.2: daiin= (1/2); P.6: oeeor= (1/2); P.10: aiioly= (1/3) · f101v2: R1.1: sairaly= (2/3); R1.2: otaldy= (2/3); R1.3: otal= (3/3); R1.4: yta= (1/3); R1.5: dokor= (4/4); R1.6: orar= (3/4); R1.7: otarar= (2/4); R1.8: otala= (2/5); R1.9: soraly= (3/4); R2.1: okol= (3/3); R2.2: arom= (3/3); R2.3: am= (3/3); R2.5: dytoly= (4/5); R2.6: olkor= (4/4); R2.7: dolary= (3/4); R2.8: odor= (3/4); R2.9: olaran= (3/5); R3.1: l= (1/1); P.2: dydy= (1/3); P.5: cheedy= (1/3); P.8: cheodam= (1/3); T.9: qkos= (1/3) · f102r1: L1.0a: dordod= (1/2); L1.0b: orolaly= (1/2); L1.0c: dardsh= (1/2); L1.1: otodeeodor= (3/3); P.3a: okodaiin= (2/3); P.7: oleeol= (2/3); P.12: oly= (3/3) · f102r2: P.5: sossy= (1/3); P.10: okeody= (1/3); P.15: olchey= (2/3); X.0a: dedloy= (1/2); X.0b: osal= (1/2); X.0c: ralr= (1/2); X.1: koldarod= (3/3); X.2: odalydary= (3/3) · f102v1: L1.0: ron= (1/2); L1.1: okeody= (2/3); L1.2: okeody= (3/3); L1.3: daiisaly= (2/3); L1.4: ypary= (2/3); L1.5: opchytch= (2/3); P1.6: pchodaiin= (2/3); P1.8: aikheky= (1/3); L2.1: ypcholdy= (3/3); L2.2: loralody= (2/3); L2.3: opchdard= (3/3); P2.14: cheol= (3/3) · f102v2: C.2: dy= (2/3); C.3: otolky= (2/3); L1.1: oror= (2/3); L1.2: eeor= (2/3); L1.3: sachy= (3/3); L1.4: okeos= (1/3); L1.5: otol= (3/3); L1.6: otory= (3/3); L1.7: ok= (1/3); L2.1: okody= (2/3); L2.2: cheor= (3/3); L2.3: okoroeey= (3/3); L2.4: opchy= (3/3); L2.5: sarol= (3/3); L2.6: olrodar= (4/4); P1.8: oreey= (1/3); L3.1: oran= (1/3); L3.2: oika= (1/3); L3.3: okeeoraiin= (3/3); L3.4: okockhy= (3/3); L3.5: eddy= (1/3); P2.15: qokeor= (2/3); P2.18: orain= (2/3) · f103r: P.4: aly= (2/3); P.7: olshedy= (2/3); P.12: otedy= (1/2); P.15: shkain= (1/3); P.17: aiin= (1/2); P.20: olor= (1/2); P.23: shol= (2/2); P.26: lotos= (1/2); P.29: chedy= (1/2); P.32: oraiin= (1/2); P.34: cheedalaiin= (2/2); P.36: qokeey= (2/2); P.39: oteey= (1/2); P.42: chalal= (2/2); P.44: otshedy= (2/2); P.47: oloraiin= (2/2); P.51: cheosaiin= (2/2); P.54: qoty= (2/2) · f103v: P.4: ykeedy= (1/3); P.8: okeey= (1/2); P.11: shed= (1/2); P.13: olshey= (1/2); P.16: olkedy= (1/2); P.19: or= (1/2); P.26: oteaiin= (3/3); P.28a: qokeey= (2/3); P.31: olkam= (2/2); P.35: olshedy= (2/2); P.36a: keechy= (3/3); P.40: chsaly= (1/2); P.44: chary= (1/2) · f104r: P.4: chry= (1/2); P.9: dam= (2/2); P.11: olkeedy= (1/2); P.15: cheodaiin= (1/2); P.18: kshedy= (1/2); P.21: charaiin= (2/2); P.26: sheody= (2/3); P.29: arodly= (2/2); P.33: roly= (1/2); P.35: olaly= (1/2); P.38: qotchdy= (1/2); P.42: cholkar= (2/2); P.45: otain= (1/3) · f104v: P.5: chedal= (1/2); P.7: cheodalol= (1/2); P.11: daiin= (2/2); P.14: daindl= (1/2); P.18: sarain= (1/2); P.21: chodain= (1/2); P.26: chochs= (1/2); P.28: cheody= (2/2); P.31: lkeedy= (1/2); P.34: olcho= (1/2); P.36: qokcheodaiin= (1/2); P.40: qoky= (2/2); P.44: okeey= (2/2) · f105r: P1.5: otey= (1/2); P1.9: okchey= (1/2); T1.9a: ytam= (3/3); P2.12: ot= (1/2); P2.15: oral= (1/2); P2.22: chefchey= (1/2); P2.24: airols= (1/2); P2.26: cphedy= (1/2); P2.29: kary= (1/2); P2.33: alkam= (2/2); P2.35: otaiin= (2/2); T2.36: otaly= (1/2) · f105v: P.4: chedaiin= (3/3); P.7: lchedr= (2/3); P.13: lkeedal= (2/3); P.17: daiiiolkaiin= (1/3); P.19: am= (2/3); P.22: cheey= (3/3); P.24: fchedypaiin= (2/3); P.28: otaiin= (2/3); P.31: daiin= (2/3); P.38: okshey= (2/3) · f106r: P.3: orcheos= (3/3); P.7: cheees= (2/3); P.9: qokar= (2/3); P.12: dchedy= (3/3); P.14: okeor= (2/3); P.17: chodar= (2/3); P.21: okain= (1/3); P.23: aror= (3/3); P.26: lkeey= (3/3); P.31: oraiin= (2/4); P.33: okaly= (3/3); P.35: lchedy= (3/3); P.37: dlchy= (3/3); P.41: shory= (2/3); P.47: cheokam= (2/3) · f106v: P.4: charam= (2/4); P.8: otaiin= (4/4); P.10: oltydy= (3/4); P.14: alkam= (3/4); P.17: chodal= (3/4); P.19: sain= (1/4); P.21: qokchedy= (4/4); P.25: okarol= (3/4); P.27: oarar= (3/4); P.31: olcham= (2/4); P.33: dychy= (4/4); P.36: cholkaiin= (4/4); P.39: oteol= (4/4); P.41: choty= (3/4); P.47: shky= (1/5) · f107r: P.3: raiin= (1/3); P.7: otcheey= (3/3); P.12: aiinal= (2/3); P.15: airal= (2/3); P.17: chey= (3/3); P.20: kcheedy= (2/3); P.23: chodaiin= (2/3); P.26: cheody= (3/3); P.29: shol= (3/3); P.33: okal= (2/3); P.37: alkain= (1/3); P.41: otam= (2/3); P.44: qokaiin= (2/3); P.47: aiinal= (1/3); P.51: otaily= (2/3) · f107v: P.4: alkaiin= (3/3); P.7: qokain= (2/3); P.10: shedy= (2/3); P.15: tarairy= (2/3); P.19: okaiin= (2/3); P.22: chdar= (2/3); P.24: lkaiin= (2/3); P.28: raraiin= (3/3); P.31: rary= (3/3); P.34: sheey= (2/3); P.36: odain= (2/3); P.40: aiily= (2/3); P.42: qokain= (2/3); P.44: qokeey= (2/3); P.49: qoy= (1/3) · f108r: P.4: sheeky= (3/3); P.7: chsy= (1/3); P.10: ody= (2/3); P.13: odaiin= (3/3); P.16: daiin= (2/3); P.20: okedy= (2/3); P.23: charain= (1/3); P.28: okaiin= (2/3); P.30: alkan= (2/3); P.34: okain= (2/3); P.36: chedy= (3/3); P.38: chey= (3/3); P.40: chckhom= (1/3); P.44: cheody= (3/3); P.47: keam= (1/3); P.50: okam= (2/3) · f108v: P.4: keedy= (1/3); P.6: kedarxy= (2/3); P.11: dady= (1/3); P.14: chedy= (2/3); P.19: lcheam= (3/3); P.26: okalam= (1/3); P.28: cheam= (3/3); P.32: oldy= (2/3); P.51: qokeey= (3/3); T.52: otedy= (3/4) · f111r: P.5: otain= (2/3); P.35: dam= (2/3); P.43: chedy= (3/3); P.47: chedy= (2/3); P.50: lkal= (1/3); P.54: okal= (2/3) · f111v: P.25: chdy= (2/4); P.28: lkain= (2/4); P.33: char= (2/4); P.36: olor= (2/4); P.44: or= (2/4); P.47: lchar= (3/4); P.51: chckhy= (2/4) · f112r: P.10: dam= (2/4); P.14: qokeey= (3/3); P.15: opomdy= (2/4); P.18: cham= (3/4); P.22: qairal= (1/3); P.26: chedam= (3/3); P.30: cheom= (2/3); P.33: shdal= (1/4); P.36: olam= (2/4); P.45: yky= (1/4) · f112v: P.6: cheackhy= (1/4); P.10: oror= (3/4); P.14: alain= (2/4); P.19: chalor= (1/4); P.22: chetain= (2/4); P.24: cheedy= (2/4); P.26: chos= (1/4); P.29: sheody= (2/4); P.31: arar= (3/3); P.35: checkhy= (2/5); P.38: dain= (2/4); P.41: chol= (2/4); P.47: ary= (4/5) · f113r: P.3: oteeosy= (3/4); P.7: olkain= (2/4); P.9: chotaiin= (1/4); P.12: chosaiin= (3/4); P.15: chaiiin= (2/4); P.19: cheol= (2/3); P.21: okeody= (1/4); P.24: arody= (3/4); P.26: okeedy= (4/4); P.29: oteedy= (3/3); P.33: chockhy= (2/4); P.36: shedain= (2/4); P.38: aiin= (2/2); P.41: okeeody= (1/3); P.44: lkaiin= (2/2); P.51: loary= (2/3) · f113v: P.3: olam= (2/3); P.6: cheodoiidaiin= (1/3); P.9: olchy= (3/3); P.12: oror= (3/3); P.17: yteeeor= (2/3); P.20: olaiin= (1/3); P.24: cheos= (2/3); P.27: alkeedy= (2/2); P.32: okar= (2/3); P.35: otain= (1/3); P.37: ydaiin= (2/3); P.41: cheody= (2/3); P.44: oloiin= (1/3); P.46: cheey= (2/3); P.49: keedy= (2/3) · f114r: P1.3: ycheod= (2/2); P1.10: chedalos= (2/3); P1.13: octhdy= (2/2); P1.18: daildain= (2/3); P1.23: ches= (2/3); P1.27: olchedy= (2/2); P1.31: orain= (1/3); P1.33: chedy= (2/3); T1.34: alkam= (2/3); P2.41: oqoeeosain= (1/3); P2.45: chocthy= (2/3) · f114v: P.5: shedy= (1/2); P.10: chcthdy= (1/2); P.13: chcthain= (1/2); P.17: okory= (1/2); P.19: qotar= (1/2); P.22: ykedckhy= (2/2); P.25: okeedy= (1/2); P.28: chetam= (2/2); P.32: sheeodain= (1/2); P.35: olkaim= (2/3); P.41: choty= (1/2) · f115r: P.3: oraro= (1/2); P.7: chorar= (1/2); P.9: cheody= (2/2); P.12: chey= (1/2); P.18: chchdy= (2/2); P.21: oeeady= (2/2); P.25: cheey= (1/2); P.28: arorochees= (1/2); P.34: cheky= (2/2); P.36: oranol= (1/3); P.38: qokor= (1/2); P.40: okchor= (2/2); P.44: chols= (2/2) · f115v: P.5: oleed= (2/2); P.7: chotam= (1/2); P.10: chedy= (2/2); P.12: soraiin= (2/2); P.17: raithy= (1/2); P.20: otchedy= (2/2); P.23: lchedy= (2/2); P.28: chdy= (2/2); P.30: lky= (2/2); P.33: lchedy= (2/2); P.36: lkchedy= (2/2); P.40: qokchy= (1/2); P.45: cholaiim= (1/2) · f116r: P.3: saly= (1/2); P.6: oteey= (1/2); P.9: lkain= (1/2); P.14: oleedy= (1/2); P.17: chedy= (1/2); P.30: okaly= (1/2); Q.44: chy= (1/3); Q.49: ary= (1/2)
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -8234,7 +8411,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose; **Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:; ↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓; _Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_; **Farbcode (dreistufig ★★★★★):**; Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege); Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege); Ebene 3: Grün = prescribiert (Text vorhanden); _Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
-- **Empirische Evidenz:** {f2r, f3r, f3v, f6r, f7r, f7v, f8v, f9v, f21v, f25r, f36r, f36v, f37r, f37v, f38r, f39r}: RADIX textfrei · f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt. · {f4r, f5r, f39v}: FOLIA textfrei · {f5v, f6v, f15v, f20r, f31v}: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · {f8r, f9r, f11v, f13r, f13v, f15r, f24v, f34v}: RADIX textfrei; FOLIA textfrei · f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus. · {f10v, f11r}: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f27r: Braun-ockerfarbene Faserwurzeln im unteren Foliobereich vollständig textfrei (Ebene 1). · f27v: Knolliger Wurzelstock am unteren Blattrand vollständig textfrei (Ebene 1). · f34r: Wurzel rotbraun ausgeführt und weitgehend textfrei; untere Zonen des Folios ohne Textbeschriftung. · f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant's flower" — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f7r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f7v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Nicht-Wurzel-Rot-Muster; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
+- **Empirische Evidenz:** {f2r, f3r, f3v, f6r, f7r, f7v, f8v, f9v, f21v, f25r, f36r, f36v, f37r, f37v, f38r, f39r}: RADIX textfrei · f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt. · {f4r, f5r, f39v}: FOLIA textfrei · {f5v, f6v, f15v, f20r, f31v}: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · {f8r, f9r, f11v, f13r, f13v, f15r, f24v, f34v}: RADIX textfrei; FOLIA textfrei · f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus. · {f10v, f11r}: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f27r: Braun-ockerfarbene Faserwurzeln im unteren Foliobereich vollständig textfrei (Ebene 1). · f27v: Knolliger Wurzelstock am unteren Blattrand vollständig textfrei (Ebene 1). · f34r: Wurzel rotbraun ausgeführt und weitgehend textfrei; untere Zonen des Folios ohne Textbeschriftung. · f40r: flos textfrei; FOLIA textfrei; RADIX textfrei · f40v: flos textfrei; RADIX textfrei · f1v–f10v: 100 % konsistent (Ebene 1); Stolfi f16r: "interrupted by the plant's flower" — Blüten-Position explizit dokumentiert ★★★★★; pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis) ★★★★★; f14r/f15r/f22r/f28r/f30v: rote Wurzeln ohne Text; f13r (v8.4): Inula helenium orange-rote Hauptwurzel ohne Text; f7r (v8.4): orange-rote Sternblumen-Rhizomwurzel ohne Text; f7v (v8.9.5): orange-tan fibröse Pulmonaria-Wurzel ohne Text; f8v (v8.9.7): orange/braune verzweigte Pulmonaria-Wurzel ohne Text; f25r: dunkelrote Bohnen an Stengelknoten ohne Text — Nicht-Wurzel-Rot-Muster; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -8244,7 +8421,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Paradigma-Wiederholungsreihen** (×2–×5)
 - **Formale Syntax und Bedingung:** **Typ A:** X · X (direkt nebeneinander); **Typ B:** X · [ZT] · X (mit Zwischentext); **Typ B-Dreistufig:** Verb → Nomen → Direktional mit Zwischentext; **Typ C:** Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol); _**Typ D** (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)_
-- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (Typ A); P3.15: chol·chol (Typ A); P3.15: chol·kor·chol (Typ B); P4.23: dar·shear·kaiin·dar (Typ B); P4.24: daiin·far·cthol·daiin (Typ B); P4.26: keey·keey (Typ A) · f1v: P.3: ckhy·ckho·ckhy (Typ B); P.7: dol·cthey·ykol·dol (Typ B); P.7: ykol·dol·dolo·ykol (Typ B); P.8: chol·ky·chol (Typ B); P.8: chol·cthol·chody·chol (Typ B); P.9: dar·shol·dchor·otcho·dar (Typ B) · f2r: P.5: dan·ytchaiin·dan (Typ B) · f2v: P.6: chol·chor·chol (Typ B) · f3r: P.4: cham·cham (Typ A); P.20: chol·odaiin·chol (Typ B) · f4r: P.8: shol·shol (Typ A); P.12: chaiin·chaiin (Typ A) · f4v: P.3: sho·sho (Typ A) · f5v: P.3: daiin·daiin (Typ A); P.3: daiin·otchor·daiin (Typ B) · f6r: P.2: chor·chor (Typ A); P.7: s·chol·okaiin·s (Typ B); P.10: od·she·od (Typ B) · f6v: P.2: chor·chckhy·qoekchar·cheas·odaiin·kchey·chor (Typ B); P.3: ckhy·chol·oochockhy·chekchoy·ckhy (Typ B); P.15: s·os·chy·s (Typ B); P.16: cthar·cthar (Typ A) · f7r: P.8: choty·qokchy·shol·keey·choty (Typ B) · f7v: P.2: cthy·daiin·qoky·chcphhy·daiin·cthol·cthy (Typ B); P.2: daiin·qoky·chcphhy·daiin (Typ B); P.7: dol·dol (Typ A) · f8r: P1.4: chor·chor (Typ A); P3.19: shol·kaiin·shol (Typ B); P3.19: kaiin·shol·kaiin (Typ B) · f8v: P.5: chol·chol (Typ A); P.5: dar·otchar·etaiin·cthol·dar (Typ B); P.8: chol·chol (Typ A); P.15: chor·cheain·char·cheeky·chor (Typ B) · f9v: P.1: daiin·qopchypcho·qofol·shol·cfhol·daiin (Typ B); P.2: dy·oty·qokaiin·dy (Typ B); P.3: daiin·cthy·otaiin·oky·oeees·daiin (Typ B); P.7: chol·chol (Typ A) · f10r: P.3: dy·dy (Typ A); P.8: chol·cholor·chol (Typ B) · f10v: P.1: daiin·sheo·pcheey·qoty·daiin (Typ B); P.5: daiin·qotchy·qotor·chol·daiin (Typ B); P.6: chor·shcthy·qoty·qotoiin·qokol·chor (Typ B) · f11r: P.2: daiin·ytchy·ytchoky·kchol·daiin (Typ B); P.5: shor·shor (Typ A); P.5: daiin·cthy·dy·chodl·daiin (Typ B) · f11v: P.3: dy·dy (Typ A) · f13r: P.1: shol·dy·qopchy·shol (Typ B) · f13v: P.1: otchy·kchod·otol·otchy (Typ B) · f14r: P.1: daiin·chopol·shoiin·daiin (Typ B); P.10: dy·dy (Typ A); P.10: dy·okchy·dy (Typ B); P.12: chey·teor·chey (Typ B); P.13: kchy·kchy (Typ A) · f14v: P.2: chy·tshy·oky·chy (Typ B); P.5: daiin·okchor·chky·qotchy·daiin (Typ B); P.6: dy·dy (Typ A); P.7: dy·dy (Typ A); P.8: daiin·okshody·daiin (Typ B) · f15r: P.1: shey·tchaly·shy·chtols·shey (Typ B); P.5: cthy·daiin·cthy (Typ B) · f15v: P.5: chor·chor (Typ A); P.7: sho·sho (Typ A); P.7: chy·s·chy (Typ B); P.9: chol·chol (Typ A) · f16r: P2.7: s·chy·s (Typ B) · f16v: P.5: ytchy·chyty·chor·chol·ytchy (Typ B); P.6: chkar·oty·chkar (Typ B); P.8: daiin·chol·y·daiin (Typ B); P.9: okaiin·okaiin (Typ A) · f17v: P.6: or·okaiin·or (Typ B); P.13: chol·chol (Typ A) · f18r: P.6: dar·dar (Typ A) · f18v: P.2: qokchy·qokchy (Typ A); P.3: qoky·qoky (Typ A); P.7: qokol·daiin·qokol (Typ B) · f19r: P.6: daiin·otytchy·daiin (Typ B); P.8: chor·daky·dal·chor (Typ B) · f19v: P.3: daiin·qotol·ytol·daiin (Typ B); P.4: daiin·daiin (Typ A); P.8: oky·chor·ytal·chol·oky (Typ B); P.9: daiin·chor·daiin (Typ B) · f20r: P.6: daiin·chy·choiin·daiin (Typ B); P.13: chor·chor (Typ A) · f20v: P.2: chol·choiin·checthy·otol·chol (Typ B) · f21r: P.6: chol·kol·qokeol·chol (Typ B); P.11: shol·chol·shol (Typ B); P.12: chor·sheey·ysheol·chor (Typ B) · f21v: P.2: qokchy·chody·qotchy·qokchy (Typ B); P.3: qotol·keeees·chotchy·tcho·choty·chor·qotol (Typ B); P.4: daiin·daiin (Typ A) · f22r: P.4: daiin·cfhy·doroiin·ypchol·sy·schor·daiin (Typ B); P.5: daiin·qokchy·dar·daiin (Typ B) · f22v: P.3: otchy·cthy·otchy (Typ B) · f23r: P.2: daiin·chkdain·otchy·lolchos·daiin (Typ B); P.5: chol·dain·chol (Typ B); P.5: dain·chol·ar·ol·ol·dol·dain (Typ B); P.5: ol·ol (Typ A); P.7: qokchol·dar·qokchol (Typ B); P.9: dal·dshe·qokeees·y·oly·daiin·dal (Typ B) · f23v: P.3: daiin·okeeor·daiin (Typ B); P.7: daiin·sol·daiin (Typ B); P.8: dam·chor·olol·dam (Typ B); P.12: ol·aiior·ol (Typ B) · f24r: P.1: or·y·chor·opchar·shecheol·daiin·or (Typ B); P.16: dal·dam·dal (Typ B); P.18: chol·daiin·chol (Typ B) · f24v: P.9: chol·chol (Typ A); P.14: sho·sho (Typ A) · f25r: P.1: daiin·cky·shody·daiin (Typ B); P.3: chain·daiin·chain (Typ B); P.5: cthain·daiin·daiin·cthain (Typ B); P.5: daiin·daiin (Typ A) · f25v: P.2: daiin·s·okeeaiin·daiin (Typ B); P.2: daiin·ckhey·daiin (Typ B); P.3: daiin·shcfhor·daiin (Typ B); P.4: daiin·ckhear·ckhol·daiin (Typ B); P.5: daiin·daiin (Typ A) · f26r: P.4: qokedy·cheos·ytedy·qokedy (Typ B); P.4: ytedy·qokedy·ytedy (Typ B); P.5: eedy·eedy (Typ A); P.9: dy·dy (Typ A) · f26v: P.2: qokedy·otedy·sar·y·etedy·qokedy (Typ B); P.5: qotedy·qotedy (Typ A); P.6: dar·chedy·sches·or·cheeky·dar (Typ B); P.8: cheeos·ysaiin·okcheey·keody·s·aiin·cheeos (Typ B) · f27r: P.3: chol·shy·keol·chol (Typ B); P.3: shy·keol·chol·shy (Typ B) · f27v: P.2: dchy·chkar·otchy·shy·shy·dchy (Typ B); P.2: shy·shy (Typ A); P.2: dchy·dshy·kchy·cheo·da·dy·dchy (Typ B); P.7: sho·sho (Typ A) · f28r: P.2: otchor·otchor (Typ A); P.3: shor·cthol·cthol·shor (Typ B); P.3: cthol·cthol (Typ A); P.8: daiin·okchey·kol·daiin (Typ B) · f29r: P.6: shor·shor (Typ A) · f29v: P.1: shy·cho·shy (Typ B); P.2: chol·chol (Typ A); P.3: chol·chol (Typ A); P.4: okaiin·cthy·oltchy·ctos·shot·sho·okaiin (Typ B) · f30r: P.1: chey·shor·chey (Typ B); P.1: shey·tchy·d·do·shey (Typ B); P.8: rchey·okeal·dcheo·rchey (Typ B); P.11: cheor·chey·cheor (Typ B); P.11: chey·cheor·chey (Typ B); P.12: ckhey·ckhey (Typ A) · f30v: P.2: chy·she·kchor·chory·keor·ol·chy (Typ B); P.3: daiin·cthol·doiin·daiin (Typ B); P.4: daiin·chor·checkhy·qotchod·daiin (Typ B) · f31r: P.3: qokeey·chey·daiin·qokeey (Typ B); P.8: cheol·cheod·qokeody·cheol (Typ B); P.10: okedy·okedy (Typ A) · f31v: P.2: cheody·okeey·kchody·daiin·cheody (Typ B) · f32v: P.2: daiin·odar·chy·daiin (Typ B); P.3: daiin·chckhy·dsho·dain·daiin (Typ B); P.9: daiin·daiin (Typ A); P.9: daiin·ctho·daiin (Typ B); P.9a: daiin·cthaiin·daiin (Typ B) · f33r: P.2: otar·otar (Typ A); P.5: aiin·otaiin·ol·kor·aiin (Typ B); P.6: okaiin·okaiin (Typ A); P.7: aiin·or·aiin (Typ B) · f33v: P.1: ar·daiin·ydain·cthey·dolr·sheky·ar (Typ B); P.3: dy·dy (Typ A); P.3: dy·ky·ckhdy·oky·dam·okar·dy (Typ B); P.3: dy·kam·dy (Typ B); P.5: dy·ty·dy (Typ B); P.5: dy·ykar·cheky·dy (Typ B); P.6: okar·chdy·chdy·oldy·okar (Typ B); P.6: chdy·chdy (Typ A); P.6: chdy·oldy·okar·chdy (Typ B); P.8: dy·dy (Typ A); P.9: or·aiin·chor·or (Typ B); P.9: or·shkair·shol·or (Typ B); P.10: or·chey·lodaiin·o·or (Typ B) · f34r: P.5: shedy·shedy (Typ A); P.13: qokar·chckhy·chdal·ked·qokar (Typ B) · f34v: P.1: chdy·chefchy·shdy·qopchdy·shdy·dychdal·chdy (Typ B); P.1: shdy·qopchdy·shdy (Typ B); P.10: chdy·tedy·kchdy·okeedy·checkhy·chdy (Typ B) · f35r: P.9: chear·aiin·chear (Typ B); P.12: chy·chaiin·chy (Typ B) · f35v: P.12: daiin·daiin (Typ A); P.21: chor·chor (Typ A) · f36v: P.3: s·otaiin·qopchor·otar·otchaiin·s (Typ B); P.6: daiin·cthor·daiin (Typ B) · f37r: P.3: dy·ckhor·oky·dy (Typ B); P.4: daiin·cfhol·dar·chol·daiin (Typ B); P.11: daiin·ckhy·dain·daiin (Typ B) · f37v: P.4: dshor·dytory·dshor (Typ B); P.19a: daiin·daiin (Typ A); P.19b: daiin·qkaiin·qotal·daiin (Typ B) · f38r: P.1: oky·choiin·okshol·oly·oky (Typ B); P.2: otaiin·otaiin (Typ A); P.6: daiin·okoy·chochor·daiin (Typ B) · f38v: P.1: d·aiin·d (Typ B); P.3: daiin·okey·keey·daiin (Typ B); P.3: daiin·dair·daiin (Typ B); P.6: dain·dain (Typ A); P.7: daiin·qol·chy·dain·or·daiin (Typ B); P.7: dain·or·daiin·dain (Typ B) · f39r: P.1: shey·fshy·dy·orain·cheepaiin·ofy·shey (Typ B); P.1: dy·orain·cheepaiin·ofy·shey·koly·dy (Typ B); P.3: dar·shed·qokeedar·chedy·dar (Typ B); P.10: shedy·ar·aiir·okair·ykeols·shedy (Typ B); P.12: aiin·olor·chls·aiin (Typ B); P.12: aiin·oky·ches·aiin (Typ B); P.14: daiin·shckhy·chekl·ol·daiin (Typ B); P.14: daiin·chedy·ykeey·daiin (Typ B) · f39v: P.1: or·air·sheykaiiin·ofchy·kar·or (Typ B); P.5: or·sheky·kain·otar·or (Typ B); P.8: dar·ald·shek·chek·qokchy·dar (Typ B); P.12: okar·am·okar (Typ B) · f40r: P.5: ar·ar (Typ A); P.6: or·ar·shok·or (Typ B); P.9: okaiin·okaiin (Typ A) · f40v: P.16: kedy·lor·ar·okar·qoky·kedy (Typ B) · f41r: P.2: dy·dor·ycheoky·qokeed·chpy·qokedy·dy (Typ B); P.3: qokedy·qokedy (Typ A); P.5: dchedy·tchdy·dchedy (Typ B); P.7: qokedy·chedy·qokedy (Typ B) · f41v: P.2: okedy·okaly·daiin·okedy (Typ B); P.3: qokeody·okey·qokeody (Typ B) · f42r: P2.13: shol·shot·shol (Typ B); P2.13: shol·shol (Typ A); P3.20: shol·chol·shoky·okol·sho·chol·shol (Typ B); P3.20: chol·shoky·okol·sho·chol (Typ B); P3.21: shol·chol·chol·shol (Typ B); P3.21: chol·chol (Typ A) · f42v: P.3: chol·chol (Typ A); P.9: sho·char·chekchey·qokod·sho (Typ B); P.11: d·shey·teaiin·d (Typ B); P.13: daiin·chokeey·daiin (Typ B) · f43r: P.3: yty·yty (Typ A); P.4: ar·ytey·tedy·kar·or·ar (Typ B); P.8: chedy·cheody·shy·qoiiin·sheeeky·chedy (Typ B); P.8: shy·qoiiin·sheeeky·chedy·dain·shy (Typ B); P.12: shedy·qotedy·qokeedy·qokody·okeedy·otedy·shedy (Typ B) · f43v: P.6: shedy·okedal·shedy (Typ B); P.13: am·am (Typ A); P.14: chedy·okeedy·chedal·olkey·cheky·choal·chedy (Typ B) · f44r: P.9: qoky·qotchy·qokchy·qoky (Typ B); P.10: choky·choky (Typ A) · f44v: P.3: cthy·cthy (Typ A); P.6: ytaiin·dol·y·kchain·otykeey·otchol·ytaiin (Typ B); P.11: chol·chol (Typ A) · f45r: P.2: chol·chol (Typ A); P.4: ykeol·ykeol (Typ A); P.8: cthy·qodaiin·cthy (Typ B) · f45v: P.2: okchol·chom·okolor·dy·okchol (Typ B); P.3: qotol·qotol (Typ A); P.5: oty·shoto·dol·py·oty (Typ B); P.6: dy·dy (Typ A) · f46r: P.1: shee·qoteol·daiin·shee (Typ B); P.3: daiin·shor·ykal·chckhy·daiin (Typ B); P.4: chckhy·qokaldy·chekal·chckhy (Typ B); P.4: sheky·sheky (Typ A); P.11: shdy·ocfhedy·qopchdy·ldy·shear·opdar·shdy (Typ B) · f46v: P.3: shdy·shdy (Typ A); P.7: chedy·chedy (Typ A); P.11: chdam·chcthy·chdam (Typ B) · f47r: P.3: chol·chy·chaiin·ckhey·chol (Typ B); P.6: shol·aiin·shol (Typ B); P.6: shol·shol (Typ A); P.7: chol·chol (Typ A); P.11: daiin·daiin (Typ A) · f47v: P.9: chol·chol (Typ A); P.11: chy·key·chyky·dchy·daiin·chy (Typ B); P.12: cho·cho (Typ A); P.12: chy·chy (Typ A) · f48r: P.1: sheo·daiin·sheo (Typ B) · f48v: P.7: otedy·shefeeedy·al·shedy·otedy (Typ B); P.10: chdy·chdor·chtol·chdy (Typ B); P.10: ar·ar (Typ A) · f49r: P.1: shol·dy·shor·shol (Typ B); P.1: shor·shol·shtchy·shor (Typ B); P.1: shor·pchor·opchor·shor (Typ B); P.3: dchor·dchor (Typ A); P.10: shor·shor (Typ A) · f49v: P.22: dy·chetcho·dy (Typ B); P.24: chor·chokaly·chor (Typ B) · f50r: P.5: qokchdy·qokchdy (Typ A); P.5: qokchdy·okar·ar·y·qokchdy (Typ B); P.5: ar·y·qokchdy·kar·ar (Typ B) · f50v: P.5: chkedy·chkedy (Typ A); P.9: otaiin·otaiin (Typ A) · f52r: P.4: oty·dar·oty (Typ B) · f52v: P.9: daiin·ckheol·chol·qokeyl·daiin (Typ B) · f53v: P.4: daiin·qockhor·okchor·daiin (Typ B); P.4: daiin·daiin (Typ A); P.6: chol·ykcheody·chol (Typ B) · f54r: P.2: otchey·otchey (Typ A); P.7: dam·dam (Typ A); P.9: s·s (Typ A); P.10: chol·chol (Typ A); P.11: or·ol·ckhol·chor·chom·dam·or (Typ B); P.11: dam·or·sho·chol·dam (Typ B) · f54v: P.4: chol·okaiin·chody·chol (Typ B) · f55r: P.3: chky·okar·chky (Typ B); P.6: kedy·kedy (Typ A); P.9: dar·chckhy·dal·qoko·lkeedy·dar (Typ B) · f55v: P.3: aiin·qool·al·chedy·ear·aiin (Typ B); P.6: daiin·ykair·cheky·daiin (Typ B); P.9: or·or (Typ A) · f56r: P.1: chy·ycho·cphy·chor·chy (Typ B); P.1: chy·chy (Typ A); P.2: chy·chy (Typ A) · f56v: P.2: qoteey·daiin·qoteey (Typ B); P.3: chol·chol (Typ A); P.14: chol·cheo·kchol·chol (Typ B); P.15: chol·chol (Typ A); P.16: chol·chol (Typ A) · f57r: P.4: cheody·qotchody·octhody·okeeody·chteody·cheody (Typ B) · f57v: R1.1: v·sa·l·y·saear·v (Typ B); R1.1: r·opaiin·dal·karody·v·r (Typ B); R1.1: okal·okal (Typ A); R1.1: o·l·shkeal·dydchs·o (Typ B); R2.1: tr·y·oldrvxkmf·tr (Typ B); R2.1: tr·yc·oldrvxkmp·tr (Typ B); R2.1: yc·oldrvxkmp·tr·yc (Typ B); R2.1: oldrvxkmp·tr·yc·oldrvxkmp (Typ B); R3.1: o·d·okchod·l·o (Typ B); R3.1: o·lkeeol·dkedar·o (Typ B); R4.1: r·m·aiin·d·c·f·r (Typ B); R4.1: r·y·l·k·x·l·r (Typ B); R4.1: l·k·x·l (Typ B); R4.1: l·r·ar·o·r·t·l (Typ B); R4.1: r·ar·o·r (Typ B); R4.1: d·y·d (Typ B) · f58r: P.5: otar·otar (Typ A); P.5: char·ar·al·char (Typ B); P.9: daiin·qoar·aiin·arary·sheey·daiin (Typ B); P.14: chal·ykal·okalal·oly·chal (Typ B); P.15: dy·r·chal·qopaiim·cholaly·dy (Typ B); P.27: chear·chear (Typ A); P.31: chol·olekar·otarchol·chol (Typ B) · f58v: P1.1: opaiin·opaiin (Typ A); P1.5: qotaiin·sholy·qotaiin (Typ B); P1.9: qokaiin·qokaiin (Typ A); P1.14: chol·oeear·sho·qotal·chol (Typ B); P1.17: al·al (Typ A); P1.19: ar·ykeain·qokeey·otal·chol·okal·ar (Typ B); P2.23: qokal·daiin·qokal (Typ B); P2.23: qokal·cham·qokal (Typ B); P2.25: ar·qokeos·okal·ar (Typ B) · f66r: R.2: okedy·qokeedy·qokal·okedy (Typ B); R.5: qokeeody·qokeody·qokeody·qokar·sheky·qokeeody (Typ B); R.5: qokeody·qokeody (Typ A); R.19: daiin·daiin (Typ A); R.21: keody·chdy·keody (Typ B); R.21: chdy·keody·shedy·shekeefy·chdy (Typ B) · f66v: P.4: dal·ko·dal (Typ B); P.4: dal·chekal·dal (Typ B); P.11: aiin·shekeod·s·aiin (Typ B); P.12: kal·kal (Typ A) · f67r1: P.1: shey·epairody·osaiin·yteeoey·shey (Typ B); P.4: s·ar·air·s (Typ B); R.1: dar·deeschdy·dar (Typ B); R.1: dar·dar (Typ A); R.1: dar·ar·otar·dar (Typ B) · f67r2: P.1: ydaiin·qkoy·ydaiin (Typ B); P.2: ykchey·ykchey (Typ A) · f68r2: L.1: okey·okoaiin·okol·oky·oeeeo·r·okey (Typ B) · f68r3: C1.1: oteeody·dydchedy·oteeody (Typ B); R.8: oteey·daiin·dcheeody·oteey (Typ B) · f68v1: C.1: aiin·ykeeykeey·shes·chotey·ykeey·sses·aiin (Typ B); C.1: otol·otol (Typ A); C.1: dy·dy (Typ A); C.1: dair·dair (Typ A); C.1: shes·shes (Typ A); C.1: shes·olkeey·shey·chteey·sheely·shes (Typ B); C.2: or·chos·or (Typ B); C.2: s·aly·oteotey·otechs·opain·chear·s (Typ B) · f68v2: C.1: otees·cheky·otees (Typ B); C.1: otychdy·otychdy (Typ A); C.1: ockheey·ockheey (Typ A); C.1: chy·chy (Typ A); C.1: chy·okchy·qokeechy·dal·chy (Typ B) · f68v3: P.0: shol·kcheoly·choteol·shol (Typ B); P.1: sheey·qety·sheey (Typ B); P.1: sheey·otchol·chal·sheey (Typ B); O.1: dy·dy (Typ A) · f69r: P.1: shey·opaiin·chey·shey (Typ B); R.22: dar·y·dar (Typ B) · f69v: C.1: ar·chykar·okair·sh·ar (Typ B); C.1: okar·okar (Typ A); C.2: y·dairal·cheody·cheal·ycthy·chear·y (Typ B); C.2: dy·ytey·cy·dy (Typ B); C.2: chey·dalody·airchy·choky·ychey·chey (Typ B); C.3: y·chdy·otoar·ar·y (Typ B); C.3: oteey·oteey (Typ A) · f70r1: C.3: dal·choekeey·dal (Typ B); C.3: choekeey·dal·choekeey (Typ B); I.1: ar·oteos·sheor·al·al·otar·ar (Typ B); I.1: al·al (Typ A) · f70r2: C.3: otol·chotal·otol (Typ B); C.4: s·al·s (Typ B); I.1: ol·chy·oteo·sal·ol (Typ B); P.3: y·s·al·she·y (Typ B); P.5: dal·chcthy·qetal·ddl·ar·chal·dal (Typ B); P.6: al·y·ol·al (Typ B); P.7: daiin·daiin (Typ A); P.9: shol·shol (Typ A); P.10a: qokal·shkal·dal·shy·qokal (Typ B) · f70v1: R2.1: daiin·ykeody·oteody·sheo·daiin (Typ B) · f70v2: R1.1: ar·oteey·shal·o·qoteeal·ar (Typ B); R1.1: al·otaiin·al (Typ B) · f71r: R1.1: al·otol·al (Typ B); R1.1: otol·al·shckhey·oteeeodar·oteody·otol (Typ B) · f72r1: R1.1: otam·otam (Typ A); R1.1: dar·ar·adal·dar (Typ B); R3.1: aiin·okeor·chol·o·o·teos·aiin (Typ B); R3.1: o·o (Typ A) · f72r2: R1.1: al·okeey·daiin·otar·al (Typ B) · f72r3: R1.1: ches·os·oiin·okeeey·cheey·ches (Typ B); R3.1: am·sheal·otaipchy·oteees·ar·am (Typ B); R3.1: chedy·chedy (Typ A) · f72v2: R1.1: oty·oteos·oty (Typ B); R1.1: olal·olal (Typ A); R3.1: al·al (Typ A) · f72v3: R1.1: okeey·sheody·shedykeal·cheody·r·okoleeolar·okeey (Typ B) · f73r: R1.1: cheteey·cheteeeosaiin·chetchody·chedar·ar·cheteey (Typ B); R1.1: ar·cheteey·oteor·ar (Typ B) · f73v: R1.1: shedy·qokeody·cheor·al·okedal·oteody·shedy (Typ B); R1.1: dy·opchey·dy (Typ B) · f75r: P.1: kchedy·kary·okeey·qokar·shy·kchedy (Typ B); P.4: shey·or·shey (Typ B); P.5: ol·ol (Typ A); P.7: chedy·qokar·chy·lol·chedy (Typ B); P.11: qokeedy·qokain·oly·qokeedy (Typ B); P.12: shey·r·ol·cheey·shey (Typ B); P.12: ol·cheey·shey·dy·ol (Typ B); P.13: qokedy·qokedy (Typ A); P.14: qokain·dy·olshedy·qokain (Typ B); P.14: qokain·chckhy·qokain (Typ B); P.18: qol·shedy·qol (Typ B); P.19: shey·qoky·shey (Typ B); P.20: shey·qor·chey·lchey·lo·ydain·shey (Typ B); P.22: shey·qokain·chedy·or·shey (Typ B); P.22: chedy·or·shey·kar·chedy (Typ B); P.25: qokeedy·shy·dy·qokeedy (Typ B); P.26: dain·ol·sheol·dain (Typ B); P.26: ol·sheol·dain·ol (Typ B); P.32: shedy·qokain·dar·chsdy·shedy (Typ B); P.32: shedy·qokar·shedy (Typ B); P.33: l·shedy·qo·l (Typ B); P.34: otar·otar (Typ A); P.35: qokain·sheety·qokain (Typ B); P.35: dar·dar (Typ A); P.36: dar·dar (Typ A); P.37: qokedy·dy·sheety·qokedy (Typ B); P.38: qokeedy·qokeedy (Typ A); P.38: qokeedy·qokedy·qokedy·qokeedy (Typ B); P.38: qokedy·qokedy (Typ A); P.40: shedy·qokain·shedy (Typ B); P.41: s·okeedy·qokeedy·oteedy·qoky·dykeedy·s (Typ B); P.43: oldy·qokain·chkar·otar·oldy (Typ B); P.45: otedy·qotedy·otedy (Typ B); P.46: qokedy·sheol·qokedy (Typ B) · f75v: P1.1: opchedy·qokedy·opchedy (Typ B); P1.5: dar·ody·dchedy·dar (Typ B); P1.6: chey·ol·chey (Typ B); P1.7: tedy·otedy·tedy (Typ B); P1.8: qokedy·qokedy (Typ A); P1.9: ol·olain·olkey·ol (Typ B); P2.13: sheedy·qokeor·sheedy (Typ B); P2.14: dal·qol·qol·ol·sheedy·cheey·dal (Typ B); P2.14: qol·qol (Typ A); P2.14: ol·sheedy·cheey·dal·ol (Typ B); P2.15: shey·qoin·ol·shey (Typ B); P2.15: ol·shey·ol (Typ B); P2.15: shey·ol·shey (Typ B); P2.18: ol·shees·nl·sheckhy·qokaiin·ol (Typ B); P2.18: chedy·qol·chedy (Typ B); P2.18: qol·chedy·qol (Typ B); P2.19: qokeey·qokeey (Typ A); P2.20: qokedy·qokedy (Typ A); P2.21: qokain·olshey·qokain (Typ B); P3.28: shey·qol·dy·qokar·shey (Typ B); P3.29: daiin·daiin (Typ A); P3.29: daiin·o·qoky·daiin (Typ B); P3.33: olkedy·olkedy (Typ A); P4.31: s·ol·chedy·s (Typ B) · f76r: R.4: or·ar·or (Typ B); R.5: sol·chedy·qokeedy·qopchedy·qokeeo·sol (Typ B); R.5: al·al (Typ A); R.7: ain·olkeey·lkar·ain (Typ B); R.11: ar·aiin·ar (Typ B); R.11: aiin·ar·aiin (Typ B); R.11: chedy·shedy·qolair·chedy (Typ B); R.14: qo·lchey·qokeey·qokeey·chedy·qo (Typ B); R.14: qokeey·qokeey (Typ A); R.14: shedy·shedy (Typ A); R.16: shedy·qotaly·dar·s·ain·shedy (Typ B); R.17: chedy·chedy (Typ A); R.19: chey·qokeey·lchedy·chckhy·chey (Typ B); R.19: chey·ky·chey (Typ B); R.19: chey·qolal·lkl·chey (Typ B); R.19: chey·lchedy·chey (Typ B); R.20: chey·qokaiin·okain·cheedy·chey (Typ B); R.21: sheey·sheey (Typ A); R.21: dal·chdy·dal (Typ B); R.22: qokar·shedy·shedy·qokar (Typ B); R.22: shedy·shedy (Typ A); R.22: shedy·qokar·shedy (Typ B); R.22: y·laiin·y (Typ B); R.23: chey·cheo·l·chey (Typ B); R.24: shy·chedy·rain·chedy·shy (Typ B); R.24: chedy·rain·chedy (Typ B); R.26: shey·qo·al·kal·shedy·shedy·shey (Typ B); R.26: shedy·shedy (Typ A); R.26: shedy·shey·shedy (Typ B); R.28: chol·chdy·talor·ol·al·or·chol (Typ B); R.33: daiin·chey·lsh·daiin (Typ B); R.33: chey·lsh·daiin·chey (Typ B); R.37: okedy·otedy·okedy (Typ B); R.37: chedy·okar·chedy (Typ B); R.38: sheey·qockhey·olchdar·sheey (Typ B); R.40: oky·shol·sain·oky (Typ B); R.40: lkar·chedy·lkar (Typ B); R.43: qokedy·qokeedy·qokedy (Typ B); R.45: olchedy·chdol·olchedy (Typ B); R.46: or·or (Typ A) · f76v: P.2: shedy·keedy·cholkeeey·otedor·okor·shedy (Typ B); P.3: qokeedy·oteedy·chedaiin·chey·qokeedy (Typ B); P.3: oteedy·chedaiin·chey·qokeedy·olkedy·ror·oteedy (Typ B); P.7: otedy·cheolchdy·okeedy·otedy (Typ B); P.8: qokeedy·ochedy·roiin·sheedy·qokeedy (Typ B); P.8: okeedy·olor·okeedy (Typ B); P.11: qokedy·oteedy·shedy·qokedy (Typ B); P.12: chedy·checthy·otedeey·qokol·chedy (Typ B); P.13: sheedy·qol·sheedy (Typ B); P.13: qoteedy·chedy·qotedy·oleeedy·qoteedy (Typ B); P.14: otedy·cthedy·otedy (Typ B); P.20: qokeedy·cheedy·qokeedy (Typ B); P.22: chedy·l·al·chedy (Typ B); P.22: l·al·chedy·l (Typ B); P.22: chedy·l·chedy (Typ B); P.23: shedy·shedy (Typ A); P.27: ain·r·ain (Typ B); P.28: sheckhy·cheo·l·chey·qokeedy·sair·sheckhy (Typ B); P.31: aiiin·shets·aiiin (Typ B); P.32: chedy·qokaiin·chedy (Typ B); P.38: r·al·r (Typ B); P.40: shedy·qoky·daiin·shedy (Typ B); P.41: chedy·qokedy·chedy (Typ B) · f77r: P.1: qopchedy·qopchedy (Typ A); P.3: shedy·chol·shedy (Typ B); P.4: shedaiin·chedy·shedaiin (Typ B); P.5: chedy·lsheedy·qokedy·qolal·chedy (Typ B); P.7: qokeedy·shedy·qotol·shedy·qokaiin·sheety·qokeedy (Typ B); P.7: shedy·qotol·shedy (Typ B); P.8: shedy·qotaiin·chedy·qokaiin·shedy (Typ B); P.9: qoteedy·qoteedy (Typ A); P.10: qol·ar·chees·sheckhedy·qol (Typ B); P.11: qokeedy·lchey·lsheey·qokeedy (Typ B); P.11: qokeedy·qokeedy (Typ A); P.15: chedy·l·chedy (Typ B); P.15: chedy·olshedy·qokeedy·chedy (Typ B); P.21: qokeedy·qokeedy (Typ A); P.23: qotedy·qotedy (Typ A); P.26: qokaiin·shedy·chedy·qol·chedy·qokaiin (Typ B); P.26: chedy·qol·chedy (Typ B); P.26: qokaiin·qokaiin (Typ A); P.30: shedy·qoeedy·qokaiin·chcphey·qol·ltaiin·shedy (Typ B); P.30: qol·ltaiin·shedy·qol (Typ B); P.33: r·ain·chl·r (Typ B); P.34: qokeedy·qotedy·qokeedy (Typ B); P.34: qokeedy·qokeedy (Typ A); P.39: dalo·tain·dary·dalo (Typ B) · f77v: P.1: qotedy·qotedy (Typ A); P.4: ol·chs·ol (Typ B); P.5: shedy·qokal·chedy·qokedy·qol·shedy (Typ B); P.6: dal·shedy·qokeedy·dal (Typ B); P.7: chedy·qokal·shedy·chedy (Typ B); P.8: chedy·qokal·chedy (Typ B); P.18: ol·shedy·doraiin·ol (Typ B); P.18: ol·qoky·ches·ol (Typ B); P.19: daiin·sheekey·qokeedy·daiin (Typ B); P.27: qokal·chedy·qokaiin·checkhy·qokal (Typ B); P.30: qokain·qokain (Typ A); P.31: qokedy·lchedy·qokedy (Typ B); P.33: qokedy·qokain·dolcheedy·rolchedy·qokedy (Typ B); P.34: qokal·qokal (Typ A); P.34: qokal·shedy·sholdy·qokal (Typ B) · f78r: P.5: qokedy·qokedy (Typ A); P.5: qokedy·dal·qokedy (Typ B); P.6: qokedy·okar·qokedy (Typ B); P.6: shedy·ykedy·shedy (Typ B); P.11: kedy·qokain·okedy·kedy (Typ B); P.11: dy·qoteedy·dy (Typ B); P.12: or·checkhy·or (Typ B); P.27: dain·oty·qokor·oky·dain (Typ B); P.28: dal·chedy·ol·ol·dal (Typ B); P.28: ol·ol (Typ A); P.31: ol·sheey·qokchy·okal·ol (Typ B); P.33: daiin·daiin (Typ A); P.33: y·tees·al·y (Typ B); P.34: lchedy·lchedy (Typ A); P.35: aiin·shes·aiin (Typ B); P.36: aiin·oteedy·ol·aiin (Typ B); P.38: shedy·qol·shedy (Typ B) · f78v: P.1: qokedy·spchy·chedy·rol·dor·ofchedy·qokedy (Typ B); P.2: dal·dal (Typ A); P.2: dal·dol·oty·dal (Typ B); P.3: ol·chey·qotedy·ol (Typ B); P.4: ol·chy·lshdy·lcheckhy·ol (Typ B); P.4: ol·keedy·lcheckhey·lolkedy·kain·ol (Typ B); P.5: ol·eesey·ol (Typ B); P.7: shedy·otedy·shedy (Typ B); P.7: otedy·shedy·qokeedy·qokedy·otar·otedy (Typ B); P.11: qol·chedy·qol (Typ B); P.13: chedy·qokedy·qokey·qol·chedy (Typ B); P.17: qol·sheedy·qol (Typ B); P.18: shckhy·qokedy·dal·l·shckhy (Typ B); P.18: qol·qol (Typ A); P.20: opchedy·qokain·opchedy (Typ B); P.21: shedy·olshedy·otaiin·ol·qokar·shedy (Typ B); P.25: ol·or·sheckhedy·or·ol (Typ B); P.25: or·sheckhedy·or (Typ B); P.27: ol·kar·shr·r·ol (Typ B); P.27: ol·ols·sheey·ol (Typ B); P.30: s·al·shol·s (Typ B) · f79r: P.3: chey·l·chey (Typ B); P.6: ol·olkeey·qokey·s·aiin·ol (Typ B); P.8: qokal·shed·ykchedy·chcthy·yoky·qokal (Typ B); P.14: qol·cheey·chey·dain·chedy·qol (Typ B); P.18: otain·otain (Typ A); P.20: y·shal·y (Typ B); P.21: shar·shar (Typ A); P.30: y·shedy·qotal·y (Typ B); P.32: ol·cheedy·qoteedy·okaiin·ol (Typ B); P.32: ol·olaiin·shey·daiin·chey·ol (Typ B); P.36: ol·sheeol·ol (Typ B); P.37: ol·ol (Typ A); P.41: ol·ol (Typ A); P.42: okain·chedy·lkchedy·aiin·okain (Typ B) · f79v: P.4: qokeedy·qokeedy (Typ A); P.5: qokedy·qotol·saiin·ory·qokedy (Typ B); P.6: chedy·qokaiin·chedy (Typ B); P.7: qokeedy·qol·kedy·qokeedy (Typ B); P.10: pchedy·lsheckhedy·qokeey·qokaiin·olky·opchedy·pchedy (Typ B); P.12: qokedy·qoteedy·qokedy (Typ B); P.14: qokeedy·r·ol·chey·qokeedy (Typ B); P.15: qokain·olkeey·cheokain·dy·teey·qokain (Typ B); P.16: qol·olkshey·qokeedy·olkeedy·qol (Typ B); P.18: qokeey·teey·oteey·lsheey·qokeey (Typ B); P.19: qokedy·qokedy (Typ A); P.32: ol·or·ocheey·ol (Typ B); P.32: ol·ol (Typ A); P.35: ol·otol·dain·otain·ol (Typ B); P.38: qokeey·okeedy·shedy·qokeey (Typ B); P.39: or·or (Typ A); P.40: ol·oiin·qokoin·sheky·qokeedy·qokar·ol (Typ B); P.41: aiin·or·aiin (Typ B) · f80r: P.2: qokaiin·qotaiin·chckh·y·qokaiin (Typ B); P.2: qotaiin·chckh·y·qokaiin·okal·qotaiin (Typ B); P.3: qokal·qokal (Typ A); P.3: qokain·qokar·qokain (Typ B); P.6: qokeedy·qokar·ol·chedy·qokaiin·shecthy·qokeedy (Typ B); P.7: sheky·shkeol·qokar·sheky (Typ B); P.7: sheky·chetaiin·al·olkar·okaiin·sheky (Typ B); P.9: qokal·qotaiin·chtal·schcthy·qokal (Typ B); P.9: okain·okain (Typ A); P.12: qokal·keol·qoky·qokal (Typ B); P.13: shey·l·shey (Typ B); P.17: olor·checthy·olor (Typ B); P.25: shedy·qol·shedy (Typ B); P.25: qokaiin·shey·qoty·qokaiin (Typ B); P.26: qokain·shekaiin·sheckhy·qolshey·qokain (Typ B); P.28: qokaiin·sheky·qokaiin (Typ B); P.32: checthy·qokaiin·qokaiin·checthy (Typ B); P.32: qokaiin·qokaiin (Typ A); P.32: qokaiin·checthy·qokaiin (Typ B); P.33: sheckhy·qokar·checkhy·okain·sheckhy (Typ B); P.36: qokain·cheey·olkain·shedy·qokain (Typ B); P.38: cheey·qot·shety·cheoky·qokain·cheey (Typ B); P.39: chey·r·al·kir·chey (Typ B) · f80v: P.4: qol·qol (Typ A); P.8: qokchdy·qokchdy (Typ A); P.9: tal·tal (Typ A); P.9: qokal·dal·checthy·qokal (Typ B); P.16: dy·qotal·dy (Typ B); P.20: ol·cheey·daiin·shey·qokaiin·ol (Typ B); P.21: okal·y·rchey·qokal·olor·aiin·okal (Typ B); P.22: shedy·l·shedy (Typ B); P.26: chey·qy·taiin·chey (Typ B); P.28: qokain·or·al·chain·qokain (Typ B); P.29: olkain·olkain (Typ A); P.31: ol·oiin·olkain·ol (Typ B); P.31: qokain·olshey·qokain (Typ B); P.35: qol·qol (Typ A); P.35: kain·okiin·ol·kain (Typ B); P.40: ol·cheeor·olar·chey·tchar·ol (Typ B); P.41: ar·ol·ar (Typ B) · f81r: P.4: ol·ol (Typ A); P.5: ol·ol (Typ A); P.5: ol·aiin·ol (Typ B); P.5: aiin·ol·or·aiin (Typ B); P.6: ol·eses·oteey·shor·qokeey·ol (Typ B); P.7: okain·chcthy·otey·okain (Typ B); P.11: ol·sheol·olkedy·sheckhedy·ol (Typ B); P.18: shedy·ol·shedy (Typ B); P.22: ol·daiin·ol (Typ B); P.22: ol·chedar·ol (Typ B); P.23: chey·okain·sheckhy·soiin·chey (Typ B); P.30: ol·kaiin·ol (Typ B); P.31: shedy·ol·lchedy·shedy (Typ B) · f81v: P.2: ol·k·olkaiin·al·ol (Typ B); P.2: al·ol·r·al (Typ B); P.4: dy·ol·kaiin·dain·dy (Typ B); P.5: daiin·otain·chckhy·okeedy·qoky·kar·daiin (Typ B); P.7: ol·or·ol (Typ B); P.7: daiin·qokeedal·daiin (Typ B); P.12: ytedy·chetedy·lkedey·ytedy (Typ B); P.13: ytedy·ytedy (Typ A); P.15: chedy·ol·sheey·salshcthdy·qofchedy·r·chedy (Typ B); P.17: chedy·ol·shedy·qol·chedy (Typ B); P.18: ol·cheky·ol (Typ B); P.18: qokedy·qokedy (Typ A); P.19: qokar·sheckhy·dshedy·qokar (Typ B); P.21: lshedy·lshedy (Typ A); P.25: chedy·y·shchey·ol·chey·qol·chedy (Typ B) · f82r: P1.1: daiin·shckhy·okeeor·cheey·daiin (Typ B); P1.5: qokal·cthol·chedy·qoteedy·qokal (Typ B); P1.7: shedy·sol·shedy (Typ B); P1.9: qokaiin·chkedy·rchey·dair·chey·qokaiin (Typ B); P2.10: chedy·qotal·chedy (Typ B); P2.14: dy·daiin·chdy·dy (Typ B); P2.15: qokeedy·lchedy·qokeedy (Typ B); P2.17: shedy·shedy (Typ A); P2.18: okain·char·okain (Typ B); P2.19: shedy·sheol·keeedy·lkaiin·shedy (Typ B); P2.20: daiin·cheoky·lkedy·ral·shey·daiin (Typ B); P2.21: qokaiin·cheor·sheey·qokaiin (Typ B); P2.23: qokeey·sal·r·aiin·qokeey (Typ B); P2.23: qokeey·lkeey·qokeey (Typ B); P2.26: qokeedy·rshedy·qoteedy·qokeedy (Typ B); P2.28: lchedy·qokeedy·lchedy (Typ B); P2.28: qoty·qoty (Typ A); P2.29: qoteey·raiin·cheol·qoteey (Typ B) · f82v: P.2: shedy·shedy (Typ A); P.3: qotedy·qotedy (Typ A); P.4: chedy·qokey·qokedy·qokol·chedy (Typ B); P.4: chedy·chedy (Typ A); P.5: shedy·lchedy·dol·shedy (Typ B); P.6: qokal·shoky·qokal (Typ B); P.7: rol·qotedy·rol (Typ B); P.15: chedy·cheal·chedy (Typ B); P.16: qokedy·qol·kedy·rshedy·qokedy (Typ B); P.18: qokaiin·chedy·qol·kshey·qotal·shey·qokaiin (Typ B); P.26: qokaiin·shedy·qokaiin (Typ B); P.33: chckhy·dal·chckhy (Typ B) · f83r: P.3: chey·daiin·chey (Typ B); P.10: aiin·shkal·daiin·cthal·s·aiin (Typ B); P.13: s·altedy·s (Typ B); P.14: dal·lchedy·qokaiin·shcthy·dal (Typ B); P.19: shedy·qetal·dal·shedy (Typ B); P.20: qokedy·sol·cheeety·qokedy (Typ B); P.21: qokedy·otedy·sol·chedy·lkedy·qokchedy·qokedy (Typ B); P.27: shckhedy·shckhedy (Typ A); P.42: l·chedy·l (Typ B) · f83v: P1.2: shedy·qokedy·shedy (Typ B); P1.2: qokedy·shedy·qotedar·checthedy·qokedy (Typ B); P1.3: shedy·qotaldy·qokaiin·dair·shedy (Typ B); P1.5: shedy·qotain·chedy·chedol·daiin·otaiin·shedy (Typ B); P1.7: qokal·olkshedy·qokeedy·qokal (Typ B); P2.9: shedal·qokar·shedal (Typ B); P2.11: chedy·chedy (Typ A); P2.12: qol·shedy·qolchedy·qolchdy·qol (Typ B); P2.13: cheol·shey·qokeey·cheol (Typ B); P2.14: qokeey·chal·qokeey (Typ B); P2.16: qokeedy·qokeedy (Typ A); P2.16: qokeedy·saiin·okaiin·chedy·qokeedy (Typ B); P2.26: qol·shol·cheedy·qol (Typ B); P2.28: chedy·qokal·otal·chedy (Typ B); P2.30: sheol·qo·qokal·sheol (Typ B) · f84r: P.2: or·ol·eedy·qokeey·or (Typ B); P.3: qokedy·qokeedy·qokedy (Typ B); P.3: qokedy·chedy·okain·chey·qokedy (Typ B); P.4: shedy·tedy·rol·ol·cheol·shedy (Typ B); P.6: shedy·qokedy·shedy (Typ B); P.6: chckhy·olchey·schey·dal·chckhy (Typ B); P.8: checthy·dar·checthy (Typ B); P.9: okal·y·chey·okal (Typ B); P.9: y·chey·okal·chedy·tor·y (Typ B); P.10: qokeedy·qokeedy (Typ A); P.11: ol·daiin·ol (Typ B); P.13: otedy·qoty·qotedy·ol·okedy·otedy (Typ B); P.16: or·ol·olaiin·oqol·y·qor·or (Typ B); P.19: ar·ar (Typ A); P.19: shedy·qokal·daiin·shedy (Typ B); P.19: daiin·shedy·olkedy·qokedy·qoky·chedy·daiin (Typ B); P.20: tedy·dar·olkedy·qotedy·shckhy·chtol·tedy (Typ B); P.20: dar·olkedy·qotedy·shckhy·chtol·tedy·dar (Typ B); P.21: tedy·ykaiin·shey·cheol·y·tedy (Typ B); P.21: ol·kedy·okedar·ol (Typ B); P.21: ol·keed·ol (Typ B); P.24: shey·dar·shey (Typ B); P.32: chcthy·ol·chcthy (Typ B); P.34: okedy·okedy (Typ A) · f84v: N.1: dar·chdy·dar (Typ B); N.2: s·oiin·okeeey·s (Typ B); P.7: okeedy·saiin·okeedy (Typ B); P.9: daiin·chckhedy·dain·dy·daiin (Typ B); P.10: qokedy·otedy·shedy·qokedy (Typ B); P.10: dol·olkeedy·dol (Typ B); P.12: dol·ol·otedy·okedy·okedy·qokedy·dol (Typ B); P.12: okedy·okedy (Typ A); P.14: qokedy·qokey·dol·y·ol·shedy·qokedy (Typ B); P.15: chedy·daiin·dol·sheedy·chedy (Typ B); P.17: shedy·okar·okedy·shedy (Typ B); P.20: okedy·okey·dy·okedy (Typ B); P.23: chedy·chedy (Typ A); P.26: shedy·qokedy·shedy (Typ B); P.28: qokey·ol·keed·qokedy·qokey (Typ B); P.29: otal·chdy·otal (Typ B); P.33: ol·okaiin·shedy·ol (Typ B); P.33: shedy·ol·shedy (Typ B); P.33: ol·shedy·ol (Typ B) · f85r1: P.2: otedy·dol·oraiin·okshd·okchedy·otedy (Typ B); P.3: otedy·opcheey·ykdair·chy·qotedy·qokchdy·otedy (Typ B); P.4: daiin·qokechy·daiin (Typ B); P.13: ol·s·aiin·ol (Typ B); P.26: dar·saiin·chcphdy·dar (Typ B); P.29a: chdy·chdy (Typ A); P.30: dar·ypchdy·qopol·dar (Typ B); P.32: otar·ytar·otedy·or·aiin·otar (Typ B) · f85r2: C1.1: otedy·opoees·ar·chcthy·otchdy·otedy (Typ B); C1.1: otchedy·olkaiin·odar·aloees·otchedy (Typ B); C1.1: odar·aloees·otchedy·qotedaiin·odar (Typ B); P.5a: ol·lcheol·chol·ol (Typ B); P.6: or·or (Typ A); C2.1: ar·or·air·ol·otees·ar (Typ B); C2.1: ar·ar (Typ A) · {f85v2, fRos}: V1.1: otar·otar (Typ A); V1.1: ol·chdar·otdar·shchs·okos·ol (Typ B); V2.1: ol·r·ar·or·okal·ol (Typ B); V2.1: okal·ol·s·al·al·okal (Typ B); V2.1: ol·s·al·al·okal·air·ol (Typ B); V2.1: al·al (Typ A); V2.1: al·okal·air·ol·ar·ol·al (Typ B); V2.1: ol·ar·ol (Typ B); N2.1: ar·oteedaii·otar·ar (Typ B); N2.1: ol·qota·ol (Typ B); C2.1: al·keody·s·ar·al (Typ B); C2.1: odaiin·okedal·ol·ar·odaiin (Typ B) · f86v3: P1.3: ytaiin·ytaiin (Typ A); P1.4: aiin·yteeey·ar·aiin (Typ B); P1.4: ar·aiin·ar (Typ B); P1.6: aiin·chcthy·ykaiin·ykaiin·chdar·ar·aiin (Typ B); P1.6: ykaiin·ykaiin (Typ A); P2.1: ypchey·shdy·qopcheeody·opchdy·olfchey·ypchey (Typ B); P2.3: daiin·chdy·oteedy·qoty·daiin (Typ B); P2.6: oteey·qoedy·oteey (Typ B); Q.13: chol·kchdy·chol (Typ B) · f86v4: C.1: or·eeedar·odaiin·pcheodar·chdair·or (Typ B); C.2: chedy·tchdy·chetdy·chedy (Typ B); C.2: chedy·qotor·chedy (Typ B); C.3: or·odarchdy·chdy·olcheos·orain·or (Typ B); C.3: otedy·shedy·otedy (Typ B); C.3: aiin·or·aiin (Typ B); C.4: dar·air·dery·doeedey·opchedy·shedaiin·dar (Typ B); C.4: otedy·dain·otey·dam·otedy (Typ B); P.1: ol·ol (Typ A); P.2: ol·ol (Typ A) · f86v5: P.1: opy·ypar·oraiin·ytor·aiin·opy (Typ B); P.2: qokar·shy·qokar (Typ B); P.2: otam·otam (Typ A); P.6: ytaiin·shdam·araiin·ytaiin (Typ B); P.18: oty·oty (Typ A); P.18a: aiin·ytaly·otaiin·ykaiin·otal·ytar·aiin (Typ B); P.19: aiin·okaiin·yteey·ytaiin·qokees·aiin (Typ B); P.19: yteey·ytaiin·qokees·aiin·yteey (Typ B); P.22: otaiin·olkar·otaiin (Typ B); P.30: aiin·chody·chey·ol·teody·aiin (Typ B); P.31: ol·kaiin·ol (Typ B) · f86v6: P.3: chdal·chedy·chor·ar·arody·qokchdy·chdal (Typ B); P.5: qokar·opchey·taiky·qokar (Typ B); P.7: or·aiin·ol·or (Typ B); P.7: or·olkal·or (Typ B); P.11: or·cheeaiin·yteedy·qoko·lchdol·or (Typ B); P.21: tar·oty·teeodaiin·yty·sheey·tar (Typ B); P.23: qokar·olkedy·otor·chedy·qokar (Typ B); P.24: dal·ody·qokeedy·pchedy·ytshy·tody·dal (Typ B); P.34: or·aiiin·oeey·ldaiiin·or (Typ B); P.35: qokaiin·ol·tey·qokaiin (Typ B); P.35: ol·tey·qokaiin·otar·ol (Typ B); P.42: otal·otal (Typ A) · f87r: P.1: saiin·oteodal·saiin (Typ B); P.5: chor·sal·dar·chor (Typ B) · f87v: P.9: s·cheol·s (Typ B); P.12: or·or (Typ A) · f88r: P1.4: cheol·saiin·cheos·cheol (Typ B); P2.7: qoekol·qoekol (Typ A); P2.10: chol·cheor·ol·chor·chol (Typ B); P3.12: qokol·chol·qokol (Typ B); P3.12: chol·qokol·qokol·chol (Typ B); P3.12: qokol·qokol (Typ A); P3.14: qokol·cheol·chody·qokol (Typ B) · f88v: P2.7: qokeody·qoky·chees·cheody·qokeody (Typ B); P2.13: dain·ykeodain·dain (Typ B); P2.15: daiin·sheor·sheedy·daiin (Typ B) · f89r1: P1.2: dal·chedy·qokeody·daldaiin·chodaiin·dal (Typ B); P1.3: chol·qodaiin·chol (Typ B); P1.4: daiin·qokeey·daiin (Typ B); P2.8: daiin·ykeedy·daiin (Typ B); P2.9: dal·s·al·dal (Typ B); P2.9: al·dal·cheody·dain·aldy·al (Typ B) · f89r2: P1.2: daiin·chy·chedaiin·dal·chsyckhol·daiin (Typ B); P1.3: daiin·daiin (Typ A); P2.5: cheol·kol·dam·olcheol·dol·cheol (Typ B); P2.6: okeey·keey·cheky·qokol·okeey (Typ B); P2.7: s·aiin·okeo·daiin·ockhy·s (Typ B); P3.9: daiin·cheok·okeol·daiin (Typ B); P3.9: okeol·daiin·dal·dair·qokeey·okeol (Typ B); P3.9: daiin·dal·dair·qokeey·okeol·daiin (Typ B); P3.10: qokeol·chey·eeeokor·okeey·k·daiin·qokeol (Typ B); P3.12: cheor·sy·sor·cheey·dol·cheor (Typ B); P3.12: cheey·dol·cheor·cheey (Typ B); P3.12: daiin·ycheay·okeey·keeotchey·cthey·daiin (Typ B); P3.14: ain·or·ain (Typ B); P3.14: ol·daiin·qoaiin·ol (Typ B); P3.14: daiin·qoaiin·ol·chkaiin·daiin (Typ B) · f89v1: P1.10: ykeey·ykeey (Typ A); P1.10: dal·chdy·dal (Typ B); P1.11: daiin·cthol·daiin (Typ B); P1.13: shol·ykol·dar·am·shol (Typ B); P1.14: qokol·cheol·qokol (Typ B); P1.15: okol·ycheo·cthody·okol (Typ B) · f89v2: P1.3: chody·cheor·chey·qoaiin·chody (Typ B); P1.4: cheo·l·l·or·cheo (Typ B); P1.4: l·l (Typ A); P2.6: dar·s·ain·ykeody·dar (Typ B); P2.6: dar·okal·dal·doral·dar (Typ B); P2.7: dam·ch·y·por·opodaiin·dam (Typ B); P2.9: daiin·qokor·okeor·otol·sheey·dal·daiin (Typ B); P2.13: y·kam·s·chcthy·ch·y (Typ B); P2.13: dair·r·cho·ol·loy·dair (Typ B) · f90r1: P.8: qodar·oko·ykeey·qokeey·qodar (Typ B) · f90r2: P.2: saiin·ckheo·saiin (Typ B); P.2: s·ykeeody·s (Typ B); P.5a: daiin·qokor·okoiin·daiin (Typ B) · f90v1: P.10: cheos·qkhey·cheos (Typ B) · f90v2: P.2: s·oes·qokoor·s (Typ B) · f93r: P.2: s·oteo·dal·s (Typ B); P.3: dal·dalody·ytchchy·dam·chody·dal (Typ B); P.6: s·cho·s (Typ B); P.11: s·odal·sheo·al·s (Typ B); P.11: al·s·al (Typ B); P.20: os·os (Typ A) · f93v: P.4: chol·chol (Typ A) · f94r: P.7: or·aiin·cheor·kas·or (Typ B) · f94v: P.2: oteey·qekeey·oteey (Typ B); P.3: tam·dy·eedy·qokeey·tam (Typ B); P.6: otor·opchdy·qotar·aral·otor (Typ B) · f95r1: P.2: chdy·chdy (Typ A); P.2: chdy·qokaiin·shdy·qokaiin·chdy (Typ B); P.2: qokaiin·shdy·qokaiin (Typ B); P.2: chdy·kol·chdy (Typ B); P.3: chekaiin·chekaiin (Typ A); P.8: chedy·lchedy·chedy (Typ B); P.10: daiin·chckhy·okaiin·chckhy·daiin (Typ B); P.10: chckhy·okaiin·chckhy (Typ B) · f95r2: P.6: chdy·chdy (Typ A); P.6: qokar·okar·qokar (Typ B) · f95v1: P.10: chedaiin·chedaiin (Typ A) · f95v2: P.2: olor·chdy·ty·olor (Typ B); P.2a: okal·otain·okal (Typ B) · f96r: P.4: or·chor·chkchol·chokchor·s·or (Typ B); P.7: or·ckhor·chkey·ckho·cthy·or (Typ B) · f99r: P1.2: sheol·kol·sheol (Typ B); P1.2: kol·sheol·qoeol·shol·kol (Typ B); P1.4: daiin·okeoly·daiin (Typ B); P2.6: okeol·ctheol·qokey·ckhol·okeol (Typ B); P2.8: qotol·sheol·daiin·qotol (Typ B); P3.10: chey·dol·chey (Typ B); P3.12: ckhey·ckhey (Typ A); P4.16: qokeeo·okeey·qokeey·okesy·qokeeo (Typ B) · f99v: P2.6: qokeol·ctheol·qokeol (Typ B); P3.10: okolaiin·okolaiin (Typ A); P3.11: ol·ol (Typ A); P3.11c: okeol·okeol (Typ A) · f100r: P1.2: daiin·daiin (Typ A); P2.6: chol·cphol·shol·shol·qockhol·chor·chol (Typ B); P2.6: shol·shol (Typ A) · f100v: P.2: cheey·dair·ol·cheol·qoolkeey·chol·cheey (Typ B); P.3: okeol·ches·okeor·okeol (Typ B); P.4: chol·kcheol·qokeol·okol·chol (Typ B) · f101r1: P.4: sheeol·daiin·sheeol (Typ B); P.4: daiin·sheeol·okeol·ctheol·shkeeo·qockheol·daiin (Typ B); P.4: okeey·okeey (Typ A); P.5: cheol·okor·or·aiin·cheol (Typ B); P.6: sho·shody·sho (Typ B); P.7: otaiin·otaiin (Typ A); P.8: daiin·shok·chol·chol·qoky·daiin (Typ B); P.8: chol·chol (Typ A); P.8: daiin·ol·s·al·ydar·daiin (Typ B); P.8: daiin·or·ory·okeey·daiin (Typ B); P.8: daiin·shey·daiin (Typ B); P.9: ykeor·dar·ol·otechy·ykeor (Typ B); P.10: chol·sho·odor·dor·chees·ykeeol·chol (Typ B) · f101v2: P.1: or·or (Typ A); P.1a: or·aiin·or (Typ B); P.1a: or·o·or (Typ B); P.4: daiin·okeey·qok·ykeol·daiin (Typ B); P.4: daiin·qockhy·daiin (Typ B); P.5: daiin·cheeody·cheey·keo·cheol·daiin (Typ B); P.6: daiin·dair·yteol·chor·qockhol·daiin (Typ B); P.8: chol·choly·okeey·dal·qol·shckheol·chol (Typ B); T.9: cheol·ekchey·or·cheol (Typ B) · f102r1: P.6: chol·chol (Typ A) · f102r2: P.2: olaiin·olsho·qokol·olaiin (Typ B); P.4: or·chey·qo·or (Typ B); P.11: cthol·dcthody·cthol (Typ B); P.13: shey·qockhey·dol·shey (Typ B); P.13: dol·shey·dol (Typ B); P.13: oky·oky (Typ A) · f102v1: P1.6: cheol·cheol (Typ A); P1.7: daiin·qkol·cheol·daiin (Typ B) · f102v2: P1.3: okeol·okeol (Typ A); P1.4: ol·or·ol (Typ B); P1.6: aiin·oeees·okear·chey·keey·s·aiin (Typ B); P2.15: okeey·s·ar·chey·okey·okey·okeey (Typ B); P2.15: okey·okey (Typ A); P2.16: or·chey·kor·or (Typ B) · f103r: P.3: ot·kar·ot (Typ B); P.5: shedy·oteey·qokey·lkar·sheeky·okalor·shedy (Typ B); P.7: olshedy·qokeey·okeeody·qoedy·olshedy (Typ B); P.8: okey·chedy·okey (Typ B); P.9: shey·lkaiin·shey (Typ B); P.10: shedy·otaiin·shedy (Typ B); P.18: okaiin·checthy·oteeyl·shedy·okaiin (Typ B); P.18: shedy·okaiin·qokaiin·qokal·shedy (Typ B); P.26: shey·olcheedar·shey (Typ B); P.27: qokeey·lkeeody·sheey·qokeey (Typ B); P.31: okaiin·shckhy·qokal·shdar·shchdy·okaiin (Typ B); P.36: qokeey·shdy·otey·qokeey (Typ B); P.37: qokeedy·qokeedy (Typ A); P.45: qokeedy·qokeedy (Typ A); P.46: qokeey·cheol·chor·ol·shedy·qokeey (Typ B); P.46: ol·shedy·qokeey·qokeey·ol (Typ B); P.46: qokeey·qokeey (Typ A); P.48: qokeey·qokeey (Typ A); P.50: cheey·chey·qokeey·okeey·qokain·cheey (Typ B); P.53: qokeey·chedy·qokeey (Typ B); P.53: qokeey·qokeey (Typ A) · f103v: P.1: qokeey·qokeey (Typ A); P.5: qokaiin·okechdy·qopchdy·qotedy·qokaiin (Typ B); P.7: shedy·shedy (Typ A); P.12: shedy·okeedy·qokeey·lol·shedy (Typ B); P.15: otain·otain (Typ A); P.20: okain·shaikhy·oteal·okain (Typ B); P.23: ar·ar (Typ A); P.24: otain·otain (Typ A); P.36: ol·shey·qokain·ol (Typ B); P.36: shey·qokain·ol·shey (Typ B); P.36a: chey·chey (Typ A); P.39: lshey·lshey (Typ A); P.42: ar·ar (Typ A) · f104r: P.1: qopchedy·ocphedy·qopchedy (Typ B); P.1: qopchedy·shedaiin·oteeo·chey·qopchedy (Typ B); P.5: ol·chl·ol (Typ B); P.7: qodaiin·shedy·chedy·qodaiin (Typ B); P.20: ar·ain·ar (Typ B); P.23: chol·kechdy·okeedal·lkain·chol (Typ B); P.23: chol·keeody·otchor·aiir·chol (Typ B); P.28: or·arorsheey·olkeechy·or (Typ B); P.28: or·char·cheeol·sor·or (Typ B); P.34: qokal·chedy·qokaiin·otaiin·cheody·qokal (Typ B); P.37: okar·oraiin·okar (Typ B); P.39: aiin·alkchdy·qotal·chol·qoar·aiin (Typ B); P.45: otain·ar·chedy·qokaiin·otaiin·otain (Typ B) · f104v: P.11: qokol·qokol (Typ A); P.15: qotcheo·qotcheo (Typ A); P.22: qokchedy·qotchy·qokchedy (Typ B); P.27: sheol·sheol (Typ A); P.27: aiin·chpchs·aiin (Typ B); P.30: ar·ar (Typ A); P.32: lcheedy·lcheedy (Typ A); P.38: or·aiin·cheo·or (Typ B); P.38: aiin·cheo·or·aiin (Typ B); P.39: ar·lkchs·ar (Typ B); P.44: okeey·okeey (Typ A) · f105r: P1.2: cheey·raiin·otchdy·qodos·ches·or·cheey (Typ B); P2.12: chedy·chedy (Typ A); P2.19: al·airody·al (Typ B); P2.25: sheey·yqopchy·airal·sheey (Typ B); P2.33: al·oees·al (Typ B) · f105v: P.2: or·chkar·otaiin·chpor·or (Typ B); P.5: daiin·chedy·daiin (Typ B); P.6: dar·aiin·al·dar (Typ B); P.9: daiin·okairy·otchedy·ockhedy·otchey·daiin (Typ B); P.12: ar·ar (Typ A); P.16: aiin·cpheor·aiin (Typ B); P.26: alkaiin·chs·alkaiin (Typ B); P.30: otair·otair (Typ A); P.30: aiin·s·aiin (Typ B) · f106r: P.2: chedy·chedy (Typ A); P.6: qokeeo·raiin·qokeeo (Typ B); P.10: qokedy·lchedy·qokedy (Typ B); P.11: aiin·cheol·aiin (Typ B); P.11: aiin·cheokey·raiin·chokar·cholky·okeees·aiin (Typ B); P.13: aiin·otchey·pcheo·ror·aiin (Typ B); P.29: okaiin·qokaiin·ar·okaiin (Typ B); P.30: sheo·l·kaiin·shor·sar·ainry·sheo (Typ B); P.39: aiin·cheody·laiiin·chekol·cheey·okchar·aiin (Typ B); P.45: okain·okain (Typ A) · f106v: P.1: kar·alalor·aiin·aly·kar (Typ B); P.3: al·chol·chedy·ytaiin·otar·al (Typ B); P.11: shedy·oteeody·kshedy·qotchdy·qotar·shedy (Typ B); P.12: otal·chdy·qokaiin·chokaiin·chody·qokal·otal (Typ B); P.15: qokchdy·qotshdy·qokchdy (Typ B); P.19: otaiin·otal·chedy·rain·olaiin·otaiin (Typ B); P.25: chol·shar·chol (Typ B); P.29: otaiin·otaiin (Typ A); P.33: chey·ol·aiin·chey (Typ B); P.35: kchedy·shdy·kchedy (Typ B); P.38: qokeey·otchey·qokeey (Typ B); P.43: okeey·qokeedy·okeey (Typ B); P.43: al·al (Typ A); P.44: chey·okal·chey (Typ B) · f107r: P.2: aiin·shedy·oteed·qor·aiin (Typ B); P.11: okaiin·ekar·okaiin (Typ B); P.13: shedy·pshedaiin·otodal·shedy (Typ B); P.17: chey·losaiin·chey (Typ B); P.21: lkaiin·okeeo·lkaiin (Typ B); P.23: chodaiin·shar·chodaiin (Typ B); P.24: kair·lkaiin·qokeeo·kair (Typ B); P.24: lkaiin·qokeeo·kair·dar·aiin·pchod·lkaiin (Typ B); P.28: aiin·chl·cholor·sheees·aiin (Typ B); P.31: kal·shy·kl·al·kal (Typ B); P.36: al·chor·kcheo·rkeey·chaiin·al (Typ B); P.39: cheol·cheol (Typ A); P.40: okal·okal (Typ A); P.46: qokaiin·ol·cheor·aiin·otal·taiin·qokaiin (Typ B); P.46: otal·taiin·qokaiin·otal (Typ B); P.48: lky·otain·ar·kalkal·qotain·oty·lky (Typ B); P.49: okair·chtl·lkaiin·okair (Typ B); P.49: chtl·lkaiin·okair·chtl (Typ B); P.51: ol·cheey·otal·otal·ol (Typ B); P.51: otal·otal (Typ A) · f107v: P.2: daiin·dckhy·ol·daiin (Typ B); P.13: otal·qokaiin·otal (Typ B); P.13: qokaiin·otal·shoeky·qokaiin (Typ B); P.14: qokal·qokal (Typ A); P.16: okal·opchol·okal (Typ B); P.19: okaiin·chkaiin·okaiin (Typ B); P.20: kal·kal (Typ A); P.20: kal·okaiin·chpal·cheody·qopchedy·pchol·kal (Typ B); P.21: kaiin·chol·kchedy·qokol·ain·air·kaiin (Typ B); P.25: kar·kol·kar (Typ B); P.25: al·tody·opchey·oty·al (Typ B); P.26: qokain·cheody·qokain (Typ B); P.38: oteey·oteey (Typ A); P.39: okaiin·odaiin·okaiin (Typ B); P.44: qokeey·qokeey (Typ A); P.46: aiin·chey·qol·aiin (Typ B); P.47: qokeey·okeoteey·qokey·qokey·qokeey (Typ B); P.47: qokey·qokey (Typ A); P.48: chey·qoky·oteey·otain·chey (Typ B) · f108r: P.3: okedy·oteal·lkedal·okedy (Typ B); P.6: qokeey·qokeey (Typ A); P.7: okar·chdy·okar (Typ B); P.16: daiin·dal·daiin (Typ B); P.17: chedy·qokeed·okaiin·chdy·laiin·ofar·chedy (Typ B); P.24: qotedy·qoked·qotedy (Typ B); P.26: qokedy·qokedy (Typ A); P.31: qokedy·qokeedy·qokoy·qotedy·otedy·qokedy (Typ B); P.31: qokedy·qokedy (Typ A); P.32: otedy·okedy·otedy (Typ B); P.33: okedy·okeol·chdy·okar·okedy (Typ B); P.33: okedy·okedy (Typ A); P.37: al·lkair·al (Typ B); P.42: qokeey·qokeedy·qokeey (Typ B); P.42: qokeey·chedal·chedy·qokeey (Typ B); P.45: okeey·keey·lchedy·okeey (Typ B); P.45: qokedy·chedy·dal·kedy·qokedy (Typ B); P.45: dal·kedy·qokedy·dal (Typ B); P.48: qokeedy·qokeedy (Typ A); P.49: lchedy·qokeedy·qokeedy·qokeo·lchedy (Typ B); P.49: qokeedy·qokeedy (Typ A); P.49: lkedy·lkedy (Typ A) · f108v: P.3: lkeedy·chedal·kedy·lkeedy (Typ B); P.8: okeedy·oteedy·qokeedy·okeedy (Typ B); P.8: okeedy·okeedy (Typ A); P.13: qokeey·qokeedy·qokeey (Typ B); P.13: qokeedy·qokeey·raiin·chckhy·okeey·qokeedy (Typ B); P.22: shey·sheey·dain·olsar·sheeo·lkain·shey (Typ B); P.30: qokedy·qokedain·checkhed·qoteedy·otedy·qokedy (Typ B); P.32: qokeedy·oteey·qokedy·qokeedy (Typ B); P.34: qokeedy·chey·qokeey·qokeedy (Typ B); P.35: chal·chal (Typ A); P.35: al·al (Typ A); P.37: qokeedy·qokeedy (Typ A); P.37: qokeedy·chey·qokeedy (Typ B); P.38: chey·lkedain·chey (Typ B); P.39: qokeedy·qokeedy (Typ A); P.39: qokeey·qokeey (Typ A); P.41: qokeedy·okeody·qokey·qokeedy (Typ B); P.42: cheol·keedy·cheol (Typ B); P.43: shey·qokeeor·shey (Typ B); P.44: qokeedy·qokeedy (Typ A); P.45: qokeey·qokeey (Typ A); P.46: lchedy·lchedy (Typ A); P.49: oteey·cheol·teedar·okeedy·qokeedy·checkhy·oteey (Typ B); P.50: qokeeo·okeey·qok·sheedy·charaiin·okeey·qokeeo (Typ B); P.50: okeey·qok·sheedy·charaiin·okeey (Typ B); P.50: okeey·qokeeo·lchey·olkeey·okeey (Typ B); P.51: qokeedy·qokeedy (Typ A); P.51: qokeey·cheal·llchey·daiin·okeey·qokeey (Typ B) · f111r: P.1: shey·ror·am·shey (Typ B); P.2: okeey·okeey (Typ A); P.2: okeey·qaal·shedy·okeey (Typ B); P.2: shedy·okeey·oteey·shedy (Typ B); P.8: daiin·o·chedain·daiin (Typ B); P.9: chedy·chedy (Typ A); P.11: lkeedy·lkeedy (Typ A); P.12: qokeedy·otchedey·lshey·lkeedy·oteey·qokeedy (Typ B); P.18: qokeedy·qokeedy (Typ A); P.20: qokeey·qokeey (Typ A); P.42: chedy·chedyteokain·chedy (Typ B); P.43: okeedy·lkeedy·lkedar·okeedy (Typ B); P.45: ain·ain (Typ A); P.45: lkeey·lkeey (Typ A); P.47: chedy·okeey·chedy (Typ B) · f111v: P.3: chedy·shedal·otedy·oteeo·chedy (Typ B); P.5: chedy·chedy (Typ A); P.7: kain·okeey·l·lcheedy·otal·kain (Typ B); P.13: okaiin·chckhy·cheol·kedy·chetar·okaiin (Typ B); P.16: qokain·sheol·qokain (Typ B); P.19: qokain·shey·qokain (Typ B); P.20: qotain·chedy·qotain (Typ B); P.20: qotain·shcthy·qokshedy·qotain (Typ B); P.21: ain·qol·rar·ain (Typ B); P.24: chedy·lkain·chey·shckhy·qokl·chedy (Typ B); P.27: ol·sheey·tsheey·ol (Typ B); P.27: sheey·tsheey·ol·kar·sheey (Typ B); P.27: qokl·chey·qokl (Typ B); P.31: chey·qokain·chey (Typ B); P.32: chey·tain·chkar·alkar·chey (Typ B); P.32: chey·qol·chedy·okain·chey (Typ B); P.36: ar·ar (Typ A); P.36: ar·ain·olr·ar (Typ B); P.39: chedy·chcthy·qokain·chedy (Typ B); P.39: qokain·chedy·lkeey·shey·qokain (Typ B); P.39: chedy·lkeey·shey·qokain·chedy (Typ B); P.41: chedy·teeedy·lkeey·oteedy·okedy·chedy (Typ B); P.42: chedy·chedy (Typ A); P.49: qokain·okain·chey·qokain (Typ B); P.50: okain·chey·qokeeey·okain (Typ B); P.51: chckhy·okaiin·okal·aiin·choty·chckhy (Typ B) · f112r: P.3: oteedy·oteedy (Typ A); P.11: qokeey·otey·qokeey (Typ B); P.17: cheey·qor·cheo·ral·cheey (Typ B); P.24: otedy·otedy (Typ A); P.27: opchedy·kol·fchdy·opchedy (Typ B); P.32: ar·al·ar (Typ B); P.34: ar·lshdar·okechedy·qokar·ar (Typ B); P.35: ar·ar (Typ A); P.43: aiin·okar·opor·aiin (Typ B) · f112v: P.3: ar·sheey·or·ar (Typ B); P.4: qokeedy·okeey·qokeedy (Typ B); P.8: okar·aiiin·otaiin·okal·okar (Typ B); P.12: oteey·sheeol·qokeedy·qochaiin·oteey (Typ B); P.13: chedy·daiin·chedal·chedy (Typ B); P.16: qokeey·qokeey (Typ A); P.17: cheedy·chykeedy·chdaiin·cheedy (Typ B); P.28: ykeey·qokeeey·ykeey (Typ B); P.37: ar·otaiin·shedy·qokedaiin·ar (Typ B); P.40: daiin·cheolor·o·kaiin·chedy·daiin (Typ B) · f113r: P.2: al·keeos·ched·al (Typ B); P.5: chedy·chedy (Typ A); P.6: aiin·otain·otal·ches·aiin (Typ B); P.11: chor·chor (Typ A); P.32: okaiin·cphoal·otain·okaiin (Typ B); P.33: chear·okain·chear (Typ B); P.38: daiin·sheor·qoteey·daiin (Typ B); P.47: qokaiin·chedal·lkches·ar·okain·qokaiin (Typ B) · f113v: P.10: ar·ar (Typ A); P.15: ar·ar (Typ A); P.22: okaiin·okaiin (Typ A); P.22: okaiin·cheeky·raiin·olal·okaiin (Typ B); P.22: okaiin·cheody·okaiin (Typ B); P.23: al·kar·okain·qokaiin·chokair·okar·al (Typ B); P.26: otaiin·al·otaiin (Typ B); P.29: okaiin·ar·cthey·okaiin (Typ B); P.31: otaiin·otaiin (Typ A); P.33: qokaiin·okal·qofcheol·qokaiin (Typ B); P.40: aiin·otaiin·okeey·lkeeedy·qoeeeey·aiin (Typ B); P.41: aiin·okain·ar·aiin (Typ B); P.42: aiin·aiin (Typ A); P.43: aiin·otaiin·chkain·olar·olchedy·qok·aiin (Typ B); P.46: cheey·lain·al·cheey (Typ B); P.47: shey·qotain·ar·akal·shey (Typ B) · f114r: P1.15: y·dal·oeedy·qokolkchdy·dalol·y (Typ B); P1.16: dair·dair (Typ A); P1.16: dair·chdair·cheoty·otal·cheo·dair (Typ B); P1.17: daiin·daiin (Typ A); P1.20: chedaiin·dalchdy·daiidy·olchedy·chedaiin (Typ B); P1.23: al·taiin·qokedaiin·oeain·al (Typ B); P1.30: qoaiin·ykedy·okair·olkeedy·qoaiin (Typ B); P1.33: aiin·saiin·yteey·aiin (Typ B); P1.33: aiin·al·odaiin·chedal·odain·aiin (Typ B); P2.38: aiin·ar·aiin (Typ B); P2.38: aiin·aiin (Typ A); P2.43: al·chedal·chos·or·al (Typ B) · f114v: P.14: qopchedy·qopchedy (Typ A); P.21: daiin·qokchdy·otedal·daiin (Typ B); P.38: otaiin·qotchey·qoteeody·otaiin (Typ B); P.40: oteey·qotaiin·cheol·oteeey·daiin·oteey (Typ B) · f115r: P.2: qokeeo·qoky·qokeeor·cheody·qokeeo (Typ B); P.3: qol·cheol·chor·od·qol (Typ B); P.7: chedy·qotchy·chedy (Typ B); P.9: cheor·ar·cheor (Typ B); P.11: chedy·chol·chedy (Typ B); P.15: qotain·chody·qotain (Typ B); P.16: qotor·chodar·cheocthy·chdy·qotor (Typ B); P.17: daiin·daiin (Typ A); P.22: cheedy·ykhy·cheedy (Typ B); P.24: ar·aiin·cheey·okeeeo·ar (Typ B); P.25: cheey·qotchedy·qokeeody·choar·cheey (Typ B); P.27: chol·kched·shedy·qokaiin·shey·qoetar·chol (Typ B); P.32: chedy·qotaiin·chety·laiin·chedy (Typ B); P.41: qokain·qokain (Typ A); P.42: qokchedy·qokchedy (Typ A); P.43: otar·ar·otar (Typ B); P.43: ar·otar·ytar·ar (Typ B) · f115v: P.18: chedy·qotal·chedy (Typ B); P.22: qokeedy·chodain·otedain·qokeedy (Typ B); P.22: qokeedy·qokeedy (Typ A); P.25: aiin·olkeeody·qos·aiin (Typ B); P.28: chedy·chol·chedy (Typ B); P.44: qokchey·qokchey (Typ A) · f116r: P.1: shear·ain·or·llory·shear (Typ B); P.2: okeey·okeey (Typ A); P.2: ar·aiiin·oky·char·ar (Typ B); P.6: chedy·otey·chedy (Typ B); P.12: dain·cheey·okeey·otain·oleedy·otal·dain (Typ B); P.17: okeey·lain·okeey (Typ B); P.22: chedy·otar·okalain·shcthy·oteey·dar·chedy (Typ B); P.23: shedy·qokal·shedy (Typ B); P.25: ain·ain (Typ A); P.27: lshedy·orain·chckhy·lkain·chy·pshedy·lshedy (Typ B); Q.32: shey·qor·oiin·shey (Typ B); Q.34: okain·yrshey·qolchey·okain (Typ B); Q.35: qokeey·qokain·qokeey (Typ B); Q.39: qokain·chey·olr·ain·shey·qokain (Typ B); Q.40: shey·qokey·shey (Typ B); Q.41: shar·shar (Typ A); Q.42: qokain·sheckhy·qokain (Typ B); Q.47: dain·choy·qokar·chey·dain (Typ B) · f16v: chkar·chkar in P.6 (sor.chkar.oty.chkar.chol.dairin=) — Typ-A-Paradigmawiederholung (direkte Nebeneinanderstellung ohne Brückentext); H/C/F 3/3; erste attestierte Dopplung des Untersuchungsterminus chkar im Corpus.; f17v: P.6 belegt or·okaiin·or — Typ-B-Rahmendopplung (X·[ZT]·X; X=or, ZT=okaiin): oekor.or.okaiin.or.otaiin.d-{plant}; or an Position 2 und 4, okaiin an Position 3; 3/3 Transkriptoren-Konsens (H+C+F).; f20r: P.13: chor·chor·cheey·tchey= — Paradigma-Wiederholung Typ A (zwei identische chor-Token in unmittelbarer Folge vor Kolophon-Abschluss =); alle H/C/F einig.; f1v P.3 (ckhy·ckho·ckhy); f10r P.8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal); f1r P3.L15 (chol·chol — Typ A, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 4/4); f33v P.6 (chdy·chdy — Typ A); f34r P.5 (shedy·shedy — Typ A); f34r P.13 (qokar·qokar — Typ B)
+- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (Typ A); P2.7: cfhoaiin·cfhoaiin (Typ A); P3.15: chol·chol (Typ A); P3.15: chol·kor·chol (Typ B); P4.23: dar·shear·kaiin·dar (Typ B); P4.24: daiin·far·cthol·daiin (Typ B); P4.26: keey·keey (Typ A) · f1v: P.3: ckhy·ckho·ckhy (Typ B); P.7: dol·cthey·ykol·dol (Typ B); P.7: ykol·dol·dolo·ykol (Typ B); P.8: chol·ky·chol (Typ B); P.8: chol·cthol·chody·chol (Typ B); P.9: dar·shol·dchor·otcho·dar (Typ B) · f2r: P.5: dan·ytchaiin·dan (Typ B); P.10: saiin·saiin (Typ A) · f2v: P.5: daiin·daiin (Typ A); P.6: chol·chor·chol (Typ B) · f3r: P.4: cham·cham (Typ A); P.20: chol·odaiin·chol (Typ B) · f4r: P.8: shol·shol (Typ A); P.12: chaiin·chaiin (Typ A) · f4v: P.3: sho·sho (Typ A) · f5v: P.3: daiin·daiin (Typ A); P.3: daiin·otchor·daiin (Typ B) · f6r: P.2: chor·chor (Typ A); P.7: s·chol·okaiin·s (Typ B) · f6v: P.2: chor·chckhy·qoekchar·cheas·odaiin·kchey·chor (Typ B); P.3: ckhy·chol·oochockhy·chekchoy·ckhy (Typ B); P.16: cthar·cthar (Typ A) · f7r: P.8: choty·qokchy·shol·keey·choty (Typ B) · f7v: P.2: cthy·daiin·qoky·chcphhy·daiin·cthol·cthy (Typ B); P.2: daiin·qoky·chcphhy·daiin (Typ B); P.7: odaiin·odaiin (Typ A); P.7: dol·dol (Typ A); P.7: aiin·aiin (Typ A) · f8r: P1.4: chor·chor (Typ A); P3.19: shol·kaiin·shol (Typ B); P3.19: kaiin·shol·kaiin (Typ B) · f8v: P.5: chol·chol (Typ A); P.5: dar·otchar·etaiin·cthol·dar (Typ B); P.8: chol·chol (Typ A); P.15: chor·cheain·char·cheeky·chor (Typ B); P.15: chor·ry·y·chor (Typ B); P.15: ry·y·chor·ry (Typ B) · f9r: P.9: chodykchy·chodykchy (Typ A) · f9v: P.1: daiin·qopchypcho·qofol·shol·cfhol·daiin (Typ B); P.2: dy·oty·qokaiin·dy (Typ B); P.3: daiin·cthy·otaiin·oky·oeees·daiin (Typ B) · f10r: P.3: dy·dy (Typ A); P.8: chol·cholor·chol (Typ B) · f10v: P.1: daiin·sheo·pcheey·qoty·daiin (Typ B); P.5: daiin·qotchy·qotor·chol·daiin (Typ B) · f11r: P.2: daiin·ytchy·ytchoky·kchol·daiin (Typ B); P.5: shor·shor (Typ A); P.5: daiin·cthy·dy·chodl·daiin (Typ B) · f11v: P.3: dy·dy (Typ A) · f13r: P.1: shol·dy·qopchy·shol (Typ B) · f13v: P.1: otchy·kchod·otol·otchy (Typ B) · f14r: P.10: dy·dy (Typ A); P.10: dy·okchy·dy (Typ B); P.12: chey·teor·chey (Typ B); P.13: kchy·kchy (Typ A) · f14v: P.5: daiin·okchor·chky·qotchy·daiin (Typ B); P.6: dy·dy (Typ A); P.7: dy·dy (Typ A); P.8: daiin·okshody·daiin (Typ B) · f15r: P.1: shey·tchaly·shy·chtols·shey (Typ B); P.5: cthy·daiin·cthy (Typ B) · f15v: P.5: chor·chor (Typ A); P.7: chy·chy (Typ A); P.7: tor·tor (Typ A); P.9: chol·chol (Typ A) · f16v: P.5: ytchy·chyty·chor·chol·ytchy (Typ B); P.6: chkar·oty·chkar (Typ B); P.8: daiin·chol·y·daiin (Typ B); P.9: okaiin·okaiin (Typ A) · f17r: P.10: y·y (Typ A) · f17v: P.6: or·okaiin·or (Typ B); P.13: chol·chol (Typ A) · f18r: P.6: dar·dar (Typ A) · f18v: P.2: qokchy·qokchy (Typ A); P.3: qoky·qoky (Typ A); P.5: om·om (Typ A); P.7: qokol·daiin·qokol (Typ B) · f19r: P.6: daiin·otytchy·daiin (Typ B); P.8: chor·daky·dal·chor (Typ B) · f19v: P.3: daiin·qotol·ytol·daiin (Typ B); P.4: daiin·daiin (Typ A); P.8: oky·chor·ytal·chol·oky (Typ B); P.9: daiin·chor·daiin (Typ B) · f20r: P.5: opchey·opchey (Typ A); P.6: daiin·chy·choiin·daiin (Typ B); P.13: chor·chor (Typ A) · f20v: P.2: chol·choiin·checthy·otol·chol (Typ B) · f21r: P.11: shol·chol·shol (Typ B); P.12: chor·sheey·ysheol·chor (Typ B) · f21v: P.2: qokchy·chody·qotchy·qokchy (Typ B); P.3: qotol·keeees·chotchy·tcho·choty·chor·qotol (Typ B); P.4: daiin·daiin (Typ A) · f22r: P.4: daiin·cfhy·doroiin·ypchol·sy·schor·daiin (Typ B); P.5: daiin·qokchy·dar·daiin (Typ B) · f23r: P.1: daiin·daiin (Typ A); P.2: daiin·chkdain·otchy·lolchor·daiin (Typ B); P.5: chol·dain·chol (Typ B); P.5: dain·chol·ar·ol·ol·dol·dain (Typ B); P.5: ol·ol (Typ A); P.7: qokchol·dar·qokchol (Typ B); P.9: dal·dshe·qokeees·y·oly·daiin·dal (Typ B) · f23v: P.3: daiin·okeeor·daiin (Typ B); P.7: daiin·sol·daiin (Typ B); P.8: dam·chor·olol·dam (Typ B) · f24r: P.16: dal·dam·dal (Typ B); P.18: chol·daiin·chol (Typ B) · f24v: P.3: chcth·chcth (Typ A); P.14: sho·sho (Typ A) · f25r: P.1: daiin·cky·shody·daiin (Typ B); P.3: chain·daiin·chain (Typ B); P.5: cthain·daiin·daiin·cthain (Typ B); P.5: daiin·daiin (Typ A) · f25v: P.2: daiin·s·okeeaiin·daiin (Typ B); P.2: daiin·ckhey·daiin (Typ B); P.3: daiin·shcfhor·daiin (Typ B); P.4: daiin·ckhear·ckhol·daiin (Typ B); P.5: daiin·daiin (Typ A) · f26r: P.4: qokedy·cheos·ytedy·qokedy (Typ B); P.4: ytedy·qokedy·ytedy (Typ B); P.5: eedy·eedy (Typ A); P.9: dy·dy (Typ A) · f26v: P.2: qokedy·otedy·sary·etedy·qokedy (Typ B); P.5: qotedy·qotedy (Typ A); P.6: dar·chedy·sches·or·cheeky·dar (Typ B); P.8: cheeos·ysaiin·okcheey·keody·saiin·cheeos (Typ B) · f27r: P.3: chol·shy·keol·chol (Typ B); P.3: shy·keol·chol·shy (Typ B) · f27v: P.2: dchy·chkar·otchy·shy·shy·dchy (Typ B); P.2: shy·shy (Typ A); P.2: dchy·dshy·kchy·cheo·daidy·dchy (Typ B) · f28r: P.2: otchor·otchor (Typ A); P.3: shor·cthol·cthol·shor (Typ B); P.3: cthol·cthol (Typ A); P.4: otol·chotchy·cthol·otol (Typ B); P.8: daiin·okchey·kol·daiin (Typ B) · f29r: P.6: shor·shor (Typ A) · f29v: P.1: shy·cho·shy (Typ B); P.2: chol·chol (Typ A); P.3: chol·chol (Typ A); P.4: okaiin·cthy·oltchy·cthshot·shot·sho·okaiin (Typ B) · f30r: P.1: chey·shor·chey (Typ B); P.1: shey·tchy·cher·do·shey (Typ B); P.8: rchey·okeal·dcheo·rchey (Typ B); P.11: cheor·chey·cheor (Typ B); P.11: chey·cheor·chey (Typ B); P.12: ckhey·ckhey (Typ A) · f30v: P.2: chy·she·kchor·chory·keor·ol·chy (Typ B); P.3: daiin·cthol·doiin·daiin (Typ B); P.4: daiin·chor·checkhy·qotchod·daiin (Typ B) · f31r: P.3: qokeey·chey·daiin·qokeey (Typ B); P.8: cheol·cheod·qokeody·cheol (Typ B); P.10: okedy·okedy (Typ A) · f31v: P.2: cheody·okeey·kchody·daiin·cheody (Typ B) · f32v: P.2: daiin·odar·chy·daiin (Typ B); P.3: daiin·chckhy·dsho·dain·daiin (Typ B); P.9: daiin·daiin (Typ A); P.9: daiin·ctho·daiin (Typ B); P.9a: daiin·cthaiin·daiin (Typ B) · f33r: P.5: aiin·otaiin·olkor·aiin (Typ B); P.6: okaiin·okaiin (Typ A); P.7: aiin·or·aiin (Typ B) · f33v: P.3: dy·dyky·ckhdy·oky·dam·okar·dy (Typ B); P.3: dy·kam·dy (Typ B); P.5: dy·ty·dy (Typ B); P.5: dy·ykar·cheky·dy (Typ B); P.6: okar·chdy·chdy·oldy·okar (Typ B); P.6: chdy·chdy (Typ A); P.6: chdy·oldy·okar·chdy (Typ B); P.8: dy·dy (Typ A); P.9: or·shkair·shol·or (Typ B) · f34r: P.5: shedy·shedy (Typ A); P.13: qokar·chckhy·chdal·ked·qokar (Typ B) · f34v: P.10: chdy·tedy·kchdy·okeedy·checkhy·chdy (Typ B) · f35r: P.9: chear·aiin·chear (Typ B); P.12: chy·chaiin·chy (Typ B) · f35v: P.12: daiin·daiin (Typ A); P.21: chor·chor (Typ A) · f36v: P.3: s·otaiin·qopchor·otar·otchaiin·s (Typ B); P.6: daiin·cthor·daiin (Typ B) · f37r: P.3: dy·ckhor·oky·dy (Typ B); P.4: daiin·cfhol·dar·chol·daiin (Typ B); P.11: daiin·ckhy·dain·daiin (Typ B) · f37v: P.4: dshor·dytory·dshor (Typ B); P.19a: daiin·daiin (Typ A); P.19b: daiin·qkaiin·qotal·daiin (Typ B); P.20: daiin·daiin (Typ A) · f38r: P.1: oky·choiin·okshol·oly·oky (Typ B); P.2: otaiin·otaiin (Typ A); P.6: daiin·okoy·chochor·daiin (Typ B) · f38v: P.3: daiin·okey·keey·daiin (Typ B); P.3: daiin·dair·daiin (Typ B); P.6: dain·dain (Typ A); P.7: daiin·qol·chy·dain·or·daiin (Typ B) · f39r: P.1: shey·fshy·dy·orain·cheepaiin·ofy·shey (Typ B); P.1: dy·orain·cheepaiin·ofy·shey·koly·dy (Typ B); P.2: dair·dair (Typ A); P.3: dar·shed·qokeedar·chedy·dar (Typ B); P.10: shedy·ar·aiir·okair·ykeols·shedy (Typ B); P.12: aiin·oky·ches·aiin (Typ B); P.14: daiin·shckhy·chekl·ol·daiin (Typ B); P.14: daiin·chedy·ykeey·daiin (Typ B) · f39v: P.1: or·air·sheykaiiin·ofchy·kar·or (Typ B); P.5: or·sheky·kain·otar·or (Typ B); P.8: dar·ald·shek·chek·qokchy·dar (Typ B); P.12: okar·am·okar (Typ B) · f40r: P.5: ar·ar (Typ A); P.9: okaiin·okaiin (Typ A) · f40v: P.16: kedy·lor·ar·okar·qoky·kedy (Typ B) · f41r: P.2: dy·dor·ycheoky·qokeed·chpy·qokedy·dy (Typ B); P.3: qokedy·qokedy (Typ A); P.5: dchedy·tchdy·dchedy (Typ B); P.7: qokedy·chedy·qokedy (Typ B) · f41v: P.2: okedy·okaly·daiin·okedy (Typ B); P.3: qokeody·okey·qokeody (Typ B) · f42r: P2.13: shol·shot·shol (Typ B); P2.13: shol·shol (Typ A); P3.20: shol·chol·shoky·okol·sho·chol·shol (Typ B); P3.20: chol·shoky·okol·sho·chol (Typ B); P3.21: shol·chol·chol·shol (Typ B); P3.21: chol·chol (Typ A) · f42v: P.3: chol·chol (Typ A); P.9: sho·char·chekchey·qokod·sho (Typ B); P.13: daiin·chokeey·daiin (Typ B) · f43r: P.3: yty·yty (Typ A); P.4: ar·ytey·tedy·kar·or·ar (Typ B); P.8: chedy·cheody·shy·qoiiin·sheeeky·chedy (Typ B); P.8: shy·qoiiin·sheeeky·chedy·dain·shy (Typ B); P.12: shedy·qotedy·qokeedy·qokody·okeedy·otedy·shedy (Typ B) · f43v: P.4: qocthedy·qocthedy (Typ A); P.6: shedy·okedal·shedy (Typ B); P.14: chedy·okeedy·chedal·olkey·cheky·choal·chedy (Typ B) · f44r: P.6: qotchy·qotchy (Typ A); P.9: qoky·qotchy·qokchy·qoky (Typ B); P.10: choky·choky (Typ A) · f44v: P.3: cthy·cthy (Typ A); P.8: ol·ol (Typ A); P.11: chol·chol (Typ A) · f45r: P.2: chol·chol (Typ A); P.4: ykeol·ykeol (Typ A); P.8: cthy·qodaiin·cthy (Typ B) · f45v: P.2: okchol·chom·okolor·dy·okchol (Typ B); P.3: qotol·qotol (Typ A); P.6: dy·dy (Typ A) · f46r: P.1: shee·qoteol·daiin·shee (Typ B); P.3: daiin·shor·ykal·chckhy·daiin (Typ B); P.4: chckhy·qokaldy·chekal·chckhy (Typ B); P.4: sheky·sheky (Typ A); P.11: shdy·ocfhedy·qopchdy·ldy·shear·opdar·shdy (Typ B) · f46v: P.7: chedy·chedy (Typ A); P.11: chdam·chcthy·chdam (Typ B) · f47r: P.3: chol·chy·chaiin·ckhey·chol (Typ B); P.6: shol·aiin·shol (Typ B); P.6: shol·shol (Typ A); P.7: chol·chol (Typ A); P.11: daiin·daiin (Typ A) · f47v: P.9: chol·chol (Typ A); P.11: chy·key·chyky·dchy·daiin·chy (Typ B); P.12: chy·chy (Typ A) · f48v: P.7: otedy·shefeeedy·al·shedy·otedy (Typ B); P.10: chdy·chdor·chtol·chdy (Typ B) · f49r: P.1: shol·dy·shor·shol (Typ B); P.1: shor·shol·shtchy·shor (Typ B); P.1: shor·pchor·opchor·shor (Typ B); P.3: dchor·dchor (Typ A); P.10: shor·shor (Typ A) · f49v: P.19: daiin·dy·daiin (Typ B); P.22: dy·chetcho·dy (Typ B); P.24: chor·chokaly·chor (Typ B) · f50r: P.5: qokchdy·qokchdy (Typ A); P.5: qokchdy·okar·ar·y·qokchdy (Typ B); P.5: ar·y·qokchdy·kar·ar (Typ B) · f50v: P.9: otaiin·otaiin (Typ A) · f51r: P.11: otam·otam (Typ A); P.12: pchodal·pchodal (Typ A) · f52r: P.4: oty·dar·oty (Typ B) · f52v: P.9: daiin·ckheol·chol·qokeyl·daiin (Typ B) · f53v: P.4: daiin·qockhor·okchor·daiin (Typ B); P.4: daiin·daiin (Typ A); P.6: chol·ykcheody·chol (Typ B) · f54r: P.2: otchey·otchey (Typ A); P.7: dam·dam (Typ A); P.9: s·s (Typ A); P.10: chol·chol (Typ A); P.11: or·ol·ckhol·chor·chom·dam·or (Typ B); P.11: dam·or·sho·chol·dam (Typ B) · f54v: P.2: n·n (Typ A); P.2: ypchal·cthaldy·ypchal (Typ B); P.4: chol·okaiin·chody·chol (Typ B) · f55r: P.3: chky·okar·chky (Typ B); P.6: kedy·kedy (Typ A) · f55v: P.3: aiin·qool·al·chedy·ear·aiin (Typ B); P.6: daiin·ykair·cheky·daiin (Typ B); P.8: qokaiin·qokaiin (Typ A); P.8: talody·okary·talody (Typ B); P.8: okary·talody·okary (Typ B); P.9: or·or (Typ A) · f56r: P.1: chy·ycho·cphy·chor·chy (Typ B); P.1: chy·chy (Typ A) · f56v: P.2: qoteey·daiin·qoteey (Typ B); P.3: chol·chol (Typ A); P.14: chol·cheo·kchol·chol (Typ B); P.15: chol·chol (Typ A); P.16: chol·chol (Typ A) · f57r: P.2: odaiin·shey·odaiin (Typ B); P.2: shey·odaiin·shey (Typ B); P.4: cheody·qotchody·octhody·okeeody·chteody·cheody (Typ B); P.8: dal·qokedam·dal (Typ B) · f57v: R1.1: v·sa·l·y·soeos·v (Typ B); R1.1: okal·okal (Typ A); R1.1: o·l·shkeal·dydas·o (Typ B); R2.1: tr·y·oldrvxkmf·tr (Typ B); R2.1: tr·yc·oldrvxkmp·tr (Typ B); R2.1: yc·oldrvxkmp·tr·yc (Typ B); R2.1: oldrvxkmp·tr·yc·oldrvxkmp (Typ B); R3.1: o·d·okchod·l·o (Typ B); R3.1: o·lkeeol·dkedar·o (Typ B); R4.1: l·k·x·l (Typ B); R4.1: l·r·ar·o·r·t·l (Typ B); R4.1: r·ar·o·r (Typ B); R4.1: d·y·d (Typ B) · f58r: P.5: otar·otar (Typ A); P.5: char·ar·al·char (Typ B); P.9: daiin·qoar·aiin·arary·sheey·daiin (Typ B); P.14: chal·ykal·okalal·oly·chal (Typ B); P.15: dy·r·chal·qopaiim·cholaly·dy (Typ B); P.27: chear·chear (Typ A); P.31: chol·olekar·otarchol·chol (Typ B) · f58v: P1.1: opaiin·opaiin (Typ A); P1.5: qotaiin·sholy·qotaiin (Typ B); P1.9: qokaiin·qokaiin (Typ A); P1.14: chol·oeear·sho·qotal·chol (Typ B); P1.17: al·al (Typ A); P1.19: ar·ykeain·qokeey·otal·chol·okal·ar (Typ B); P2.23: qokal·daiin·qokal (Typ B); P2.23: qokal·cham·qokal (Typ B); P2.25: ar·qokeos·okal·ar (Typ B) · f66r: R.2: okedy·qokeedy·qokal·okedy (Typ B); R.5: qokeeody·qokeody·qokeody·qokar·sheky·qokeeody (Typ B); R.5: qokeody·qokeody (Typ A); R.11: kardy·kardy (Typ A); R.13: hy·daiin·hy (Typ B); R.13: daiin·hy·daiin (Typ B); R.15: l·l (Typ A); R.15: sheor·sheor (Typ A); R.19: daiin·daiin (Typ A); R.21: keody·chdy·keody (Typ B); R.21: chdy·keody·shedy·shekeefy·chdy (Typ B) · f66v: P.4: dal·ko·dal (Typ B); P.4: dal·chekal·dal (Typ B); P.11: aiin·shekeod·s·aiin (Typ B); P.12: kal·kal (Typ A) · f67r1: P.1: shey·epairody·osaiin·yteeoey·shey (Typ B); P.2: keeodal·keeodal (Typ A); R.1: dar·deeschdy·dar (Typ B); R.1: dar·dar (Typ A); R.1: dar·ar·otar·dar (Typ B); R.1: dar·ykaras·dar (Typ B) · f67r2: P.1: ydaiin·qkoy·ydaiin (Typ B); P.2: ykchey·ykchey (Typ A); P.3: ar·ar (Typ A) · f67v1: Y.1: otch·otch (Typ A) · f68r1: P.1: okchoal·okchoal (Typ A); Y.1: okardy·okardy (Typ A) · f68r2: P.1: otcheoly·dokchy·otcheoly (Typ B); P.4: dcholal·dcholal (Typ A); L.1: okey·okoaiin·okol·oky·oeeeo·r·okey (Typ B) · f68r3: C1.1: oteeody·dacheedy·oteeody (Typ B); R.8: oteey·daiin·dcheeody·oteey (Typ B) · f68v1: C.1: shes·chotey·y·keey·shes (Typ B); C.1: cthody·cthody (Typ A); C.1: dy·dy (Typ A); C.1: shes·ol·keey·shey·chteey·sheely·shes (Typ B); C.2: or·chos·or (Typ B); C.2: s·aly·oteotey·otechs·opain·chear·s (Typ B); C.2: okeeody·okeor·okeeody (Typ B) · f68v2: C.1: otees·cheky·otees (Typ B); C.1: sary·sary (Typ A) · f68v3: P.0: shol·kcheoly·choteol·shol (Typ B); P.1: sheey·qety·sheey (Typ B); P.1: sheey·otchol·chal·sheey (Typ B); O.1: dy·dy (Typ A); I.1: orol·orol (Typ A); B.2: olekeey·dy·olekeey (Typ B); B.2: dy·olekeey·dy (Typ B) · f69r: P.1: shey·opaiin·chey·shey (Typ B) · f69v: C.1: ar·chykar·okair·sh·ar (Typ B); C.1: okar·okar (Typ A); C.2: dy·ykey·chy·dy (Typ B); C.2: chey·dal·ody·airchy·choky·ychey·chey (Typ B); C.3: air·oteody·air (Typ B); C.3: oteey·oteey (Typ A) · f70r1: C.1: s·s (Typ A); C.3: dal·choekeey·dal (Typ B); C.3: dal·cheo·dal (Typ B); C.3: chety·chodalar·chety (Typ B); C.3: chear·aly·chear (Typ B); C.3: chy·oteody·chy (Typ B); C.3: ytar·ytory·ytar (Typ B); C.3: ytory·ytar·ytory (Typ B); I.1: ar·oteos·sheor·al·al·otar·ar (Typ B); I.1: al·al (Typ A) · f70r2: C.1: aiin·aiin (Typ A); C.1: ar·okeear·ar (Typ B); C.1: dcheoky·otai·dcheoky (Typ B); C.1: otchetchar·okear·otchetchar (Typ B); C.4: s·s (Typ A); C.4: oteody·oteody (Typ A); C.4: chey·chey (Typ A); C.4: air·air (Typ A); C.4: al·sho·chotol·d·al (Typ B); I.1: ol·shy·oteo·sal·ol (Typ B); P.2: al·al (Typ A); P.5: dal·chcthy·qetal·ddl·ar·chal·dal (Typ B); P.6: al·yol·al (Typ B); P.7: daiin·daiin (Typ A); P.9: shol·shol (Typ A); P.10a: qokal·shkal·dal·shy·qokal (Typ B) · f70v1: R2.1: daiin·ykeody·oteody·sheo·daiin (Typ B); R2.1: daly·sheal·daly (Typ B) · f70v2: R3.1: chokain·otalal·otcham·chokain (Typ B); R3.1: otalal·otcham·chokain·otalal (Typ B); R2.1: ar·ar (Typ A); R2.1: ar·alos·daim·dy·otar·am·ar (Typ B); R2.1: al·otard·al (Typ B); R1.1: ar·oteey·shal·o·qoteeal·ar (Typ B); R1.1: al·otaiin·al (Typ B) · f71r: R1.1: al·otol·al (Typ B); R1.1: otol·al·shckhey·oteeeodar·oteody·otol (Typ B) · f72r1: R1.1: dar·ar·adal·dar (Typ B); R3.1: aiin·okeor·chol·o·o·teos·aiin (Typ B); R3.1: o·o (Typ A) · f72r2: R1.1: al·okeey·daiin·otar·al (Typ B) · f72r3: R1.1: ches·os·oiin·okeeey·cheey·ches (Typ B); R3.1: am·sheal·otaipchy·oteees·ar·am (Typ B); R3.1: chedy·chedy (Typ A) · f72v2: R1.1: oty·oteos·oty (Typ B); R1.1: olal·olal (Typ A); R3.1: al·al (Typ A) · f72v3: S1.8: ofaiin·ofaiin (Typ A) · f73r: R1.1: cheteey·cheteeeosaiin·chetchody·chedar·ar·cheteey (Typ B); R1.1: ar·cheteey·oteor·ar (Typ B); R2.1: chey·oteas·ohor·opar·chey (Typ B) · f75r: P.1: kchedy·kary·okeey·qokar·shy·kchedy (Typ B); P.4: shey·or·shey (Typ B); P.5: ol·ol (Typ A); P.7: chedy·qokar·chy·lol·chedy (Typ B); P.11: qokeedy·qokain·oly·qokeedy (Typ B); P.12: shey·r·ol·cheey·shey (Typ B); P.12: ol·cheey·shey·dy·ol (Typ B); P.13: qokedy·qokedy (Typ A); P.14: qokain·dy·olshedy·qokain (Typ B); P.14: qokain·chckhy·qokain (Typ B); P.18: qol·shedy·qol (Typ B); P.19: shey·qoky·shey (Typ B); P.20: shey·qor·chey·lchey·lo·ydain·shey (Typ B); P.22: shey·qokain·chedy·or·shey (Typ B); P.22: chedy·or·shey·kar·chedy (Typ B); P.25: qokeedy·shy·dy·qokeedy (Typ B); P.26: dain·ol·sheol·dain (Typ B); P.26: ol·sheol·dain·ol (Typ B); P.30: qokey·qokey (Typ A); P.32: shedy·qokain·dar·chsdy·shedy (Typ B); P.32: shedy·qokar·shedy (Typ B); P.34: otar·otar (Typ A); P.35: qokain·sheety·qokain (Typ B); P.35: dar·dar (Typ A); P.36: dar·dar (Typ A); P.37: qokedy·dy·sheety·qokedy (Typ B); P.38: qokeedy·qokeedy (Typ A); P.38: qokeedy·qokedy·qokedy·qokeedy (Typ B); P.38: qokedy·qokedy (Typ A); P.40: shedy·qokain·shedy (Typ B); P.40: shedy·dal·keedy·r·shedy (Typ B); P.43: oldy·qokain·chkar·otar·oldy (Typ B); P.45: otedy·qotedy·otedy (Typ B); P.46: qokedy·sheol·qokedy (Typ B) · f75v: P1.1: opchedy·qokedy·opchedy (Typ B); P1.2: chckhy·lkar·chckhy (Typ B); P1.5: dar·ody·dchedy·dar (Typ B); P1.6: chey·ol·chey (Typ B); P1.7: tedy·otedy·tedy (Typ B); P1.8: qokedy·qokedy (Typ A); P2.12: kedy·kedy (Typ A); P2.13: sheedy·qokeor·sheedy (Typ B); P2.14: dal·qol·qol·ol·sheedy·cheey·dal (Typ B); P2.14: qol·qol (Typ A); P2.14: ol·sheedy·cheey·dal·ol (Typ B); P2.15: shey·qoin·ol·shey (Typ B); P2.15: ol·shey·ol (Typ B); P2.15: shey·ol·shey (Typ B); P2.18: ol·sheckhy·qokain·ol (Typ B); P2.18: chedy·qol·chedy (Typ B); P2.18: qol·chedy·qol (Typ B); P2.19: qokeey·qokeey (Typ A); P2.20: qokedy·qokedy (Typ A); P2.21: qokain·olshey·qokain (Typ B); P3.28: shey·qol·dy·qokar·shey (Typ B); P3.29: dain·dain (Typ A); P3.33: olkedy·olkedy (Typ A) · f76r: R.4: or·ar·or (Typ B); R.5: sol·chedy·qokeedy·qopchedy·qokeeo·sol (Typ B); R.5: al·al (Typ A); R.7: ain·olkeey·lkar·ain (Typ B); R.11: ar·aiin·ar (Typ B); R.14: qokeey·qokeey (Typ A); R.14: shedy·shedy (Typ A); R.16: shedy·qotaly·dar·sain·shedy (Typ B); R.17: chedy·chedy (Typ A); R.19: chey·qokeey·lchedy·chckhy·chey (Typ B); R.19: chey·ky·chey (Typ B); R.19: chey·qolal·lkl·chey (Typ B); R.19: chey·lchedy·chey (Typ B); R.21: dal·chdy·dal (Typ B); R.22: qokar·shedy·shedy·qokar (Typ B); R.22: shedy·shedy (Typ A); R.22: shedy·qokar·shedy (Typ B); R.24: shy·chedy·rain·chedy·shy (Typ B); R.24: chedy·rain·chedy (Typ B); R.26: shey·qoolkal·shedy·shedy·shey (Typ B); R.26: shedy·shedy (Typ A); R.26: shedy·shey·shedy (Typ B); R.27: chedy·chedy (Typ A); R.28: chol·chdy·talor·ol·alor·chol (Typ B); R.33: chey·lsh·daiin·chey (Typ B); R.37: okedy·otedy·okedy (Typ B); R.37: chedy·okar·chedy (Typ B); R.38: sheey·qockhey·olchdar·sheey (Typ B); R.40: oky·shol·sain·oky (Typ B); R.40: lkar·chedy·lkar (Typ B); R.43: qokedy·qokeedy·qokedy (Typ B); R.45: olchedy·chdol·olchedy (Typ B); R.46: or·or (Typ A) · f76v: P.3: qokeedy·oteedy·chedaiin·chey·qokeedy (Typ B); P.3: oteedy·chedaiin·chey·qokeedy·olkedy·ror·oteedy (Typ B); P.7: otedy·cheolchdy·okeedy·otedy (Typ B); P.8: qokeedy·ochedy·roiin·sheedy·qokeedy (Typ B); P.8: okeedy·olor·okeedy (Typ B); P.11: qokedy·oteedy·shedy·qokedy (Typ B); P.12: chedy·checthy·otedeey·qokol·chedy (Typ B); P.13: sheedy·qol·sheedy (Typ B); P.13: qoteedy·chedy·qotedy·oleeedy·qoteedy (Typ B); P.14: otedy·cthedy·otedy (Typ B); P.20: qokeedy·cheedy·qokeedy (Typ B); P.22: chedy·lal·chedy (Typ B); P.23: shedy·shedy (Typ A); P.27: ain·r·ain (Typ B); P.27: chlaiiin·chlaiiin (Typ A); P.28: sheckhy·cheol·chey·qokeedy·sair·sheckhy (Typ B); P.28: lchedy·lchedy (Typ A); P.32: chedy·qokaiin·chedy (Typ B); P.38: r·al·r (Typ B); P.40: shedy·qoky·daiin·shedy (Typ B); P.41: chedy·qokedy·chedy (Typ B) · f77r: P.1: qopchedy·qopchedy (Typ A); P.3: shedy·chol·shedy (Typ B); P.4: shedaiin·chedy·shedaiin (Typ B); P.5: chedy·lsheedy·qokedy·qolal·chedy (Typ B); P.7: qokeedy·shedy·qotol·shedy·qokaiin·sheety·qokeedy (Typ B); P.7: shedy·qotol·shedy (Typ B); P.9: qoteedy·qoteedy (Typ A); P.10: qol·ar·chees·sheckhedy·qol (Typ B); P.11: qokeedy·lchey·lsheey·qokeedy (Typ B); P.11: qokeedy·qokeedy (Typ A); P.15: chedy·lchedy·olshedy·qokeedy·chedy (Typ B); P.21: qokeedy·qokeedy (Typ A); P.23: qotedy·qotedy (Typ A); P.26: qokaiin·shedy·chedy·qol·chedy·qokaiin (Typ B); P.26: chedy·qol·chedy (Typ B); P.26: qokaiin·qokaiin (Typ A); P.30: shedy·qoeedy·qokaiin·chcphey·qol·ltaiin·shedy (Typ B); P.30: qol·ltaiin·shedy·qol (Typ B); P.34: qokeedy·qotedy·qokeedy (Typ B); P.34: qokeedy·qokeedy (Typ A); P.38: daiin·chlchpsheey·tal·cheol·dam·arotey·daiin (Typ B); P.39: dalo·tain·dary·dalo (Typ B) · f77v: P.1: qotedy·qotedy (Typ A); P.4: ol·chs·ol (Typ B); P.5: shedy·qokal·chedy·qokedy·qol·shedy (Typ B); P.6: dal·shedy·qokeedy·dal (Typ B); P.7: chedy·qokal·shedy·chedy (Typ B); P.8: chedy·qokal·chedy (Typ B); P.18: ol·shedy·doraiin·ol (Typ B); P.18: ol·qoky·ches·ol (Typ B); P.19: daiin·sheekey·qokeedy·daiin (Typ B); P.22: qokain·chedal·fchedy·cheky·sain·chedy·qokain (Typ B); P.27: qokal·chedy·qokaiin·checkhy·qokal (Typ B); P.30: dary·dary (Typ A); P.31: qokedy·lchedy·qokedy (Typ B); P.33: qokedy·qokain·dolcheedy·rolchedy·qokedy (Typ B); P.34: qokal·qokal (Typ A); P.34: qokal·shedy·sholdy·qokal (Typ B) · f78r: P.5: qokedy·qokedy (Typ A); P.5: qokedy·dal·qokedy (Typ B); P.6: qokedy·okar·qokedy (Typ B); P.6: shedy·ykedy·shedy (Typ B); P.11: kedy·qokain·okedy·kedy (Typ B); P.11: dy·qoteedy·dy (Typ B); P.27: dain·oty·qokor·oky·dain (Typ B); P.33: daiin·daiin (Typ A); P.34: lchedy·lchedy (Typ A); P.35: aiin·shes·aiin (Typ B); P.36: aiin·oteedy·ol·aiin (Typ B); P.38: shedy·qol·shedy (Typ B) · f78v: P.1: qokedy·spchy·chedy·rol·dor·ofchedy·qokedy (Typ B); P.2: dal·dal (Typ A); P.2: dal·dol·oty·dal (Typ B); P.3: ol·chey·qotedy·ol (Typ B); P.4: ol·chy·lshdy·lcheckhy·ol (Typ B); P.4: ol·keedy·lcheckhey·lolkedy·kain·ol (Typ B); P.5: ol·eesey·ol (Typ B); P.7: otedy·shedy·qokeedy·qokedy·otar·otedy (Typ B); P.11: qol·chedy·qol (Typ B); P.13: chedy·qokedy·qokey·qol·chedy (Typ B); P.17: qol·sheedy·qol (Typ B); P.18: qol·qol (Typ A); P.20: opchedy·qokain·opchedy (Typ B); P.22: okal·shey·ol·shedy·okal (Typ B); P.25: ol·or·sheckhedy·or·ol (Typ B); P.25: or·sheckhedy·or (Typ B); P.27: ol·ols·sheey·ol (Typ B); P.29: ary·ary (Typ A) · f79r: P.6: ol·olkeey·qokey·sain·ol (Typ B); P.8: qokal·shed·ykchedy·chcthy·yoky·qokal (Typ B); P.12: sal·sal (Typ A); P.14: qol·cheey·chey·dain·chedy·qol (Typ B); P.18: otain·otain (Typ A); P.21: shar·shar (Typ A); P.32: ol·olaiin·shey·daiin·chey·ol (Typ B); P.33: ol·ol (Typ A); P.37: ol·ol (Typ A); P.41: ol·ol (Typ A); P.42: okain·chedy·lkchedy·aiin·okain (Typ B) · f79v: P.4: qokeedy·qokeedy (Typ A); P.5: qokedy·qotol·saiin·ory·qokedy (Typ B); P.6: chedy·qokain·chedy (Typ B); P.7: qokeedy·qol·kedy·qokeedy (Typ B); P.10: pchedy·lsheckhedy·qokeey·qokaiin·olky·opchedy·pchedy (Typ B); P.12: qokedy·qoteedy·qokedy (Typ B); P.14: qokeedy·rol·chey·qokeedy (Typ B); P.15: qokain·olkeey·cheokain·dy·teey·qokain (Typ B); P.16: qol·olkshey·qokeedy·olkeedy·qol (Typ B); P.18: qokeey·teey·oteey·lsheey·qokeey (Typ B); P.19: qokedy·qokedy (Typ A); P.24: qokeey·oteey·qokeey (Typ B); P.28: otalshdy·otalshdy (Typ A); P.32: ol·or·ocheey·ol (Typ B); P.32: ol·ol (Typ A); P.35: ol·otol·dain·otain·ol (Typ B); P.38: qokeey·okeedy·shedy·qokeey (Typ B); P.39: or·or (Typ A); P.40: ol·oiin·qokoin·sheky·qokeedy·qokar·ol (Typ B) · f80r: P.2: qokain·qotain·y·qokain (Typ B); P.2: qotain·y·qokain·okal·qotain (Typ B); P.3: qokal·qokal (Typ A); P.3: qokain·qokar·qokain (Typ B); P.6: qokeedy·qokar·ol·chedy·qokain·shecthy·qokeedy (Typ B); P.7: sheky·shkeol·qokar·sheky (Typ B); P.7: sheky·chetain·ol·olkar·okain·sheky (Typ B); P.9: qokal·qotaiin·chtal·schcthy·qokal (Typ B); P.12: qokal·keol·qoky·qokal (Typ B); P.13: oky·las·oky (Typ B); P.17: olor·checthy·olor (Typ B); P.20: ol·ol (Typ A); P.24: y·y (Typ A); P.25: shedy·qol·shedy (Typ B); P.25: qokaiin·shey·qoty·qokaiin (Typ B); P.25: qokady·n·qokady (Typ B); P.26: qokain·shekaiin·sheckhy·qolshey·qokain (Typ B); P.27: shey·shey (Typ A); P.27: alom·alom (Typ A); P.28: qokain·sheky·qokain (Typ B); P.32: checthy·qokain·qokain·checthy (Typ B); P.32: qokain·qokain (Typ A); P.32: qokain·checthy·qokain (Typ B); P.33: sheckhy·qokar·checkhy·okain·sheckhy (Typ B); P.34: qokain·shckhy·qokolkain·chedy·qokain (Typ B); P.36: qokain·cheey·olkain·shedy·qokain (Typ B); P.37: olkeey·qokal·olkeey (Typ B); P.37: qokal·olkeey·qokal (Typ B); P.39: chey·ral·kir·chey (Typ B) · f80v: P.1: y·y (Typ A); P.4: qol·qol (Typ A); P.8: qokchdy·qokchdy (Typ A); P.9: tal·tal (Typ A); P.9: qokal·dol·checthy·qokal (Typ B); P.16: dy·qotal·dy (Typ B); P.20: ol·cheey·daiin·shey·qokaiin·ol (Typ B); P.21: okal·y·rchey·qokal·olor·aiin·okal (Typ B); P.28: qokain·or·al·chain·qokain (Typ B); P.29: olkain·olkain (Typ A); P.31: ol·oiin·olkain·ol (Typ B); P.31: qokain·olshey·qokain (Typ B); P.35: qol·qol (Typ A); P.35: kain·okiin·ol·kain (Typ B); P.38: rchey·qcthy·rchey (Typ B); P.40: ol·cheeor·olar·chey·tchar·ol (Typ B) · f81r: P.4: ol·ol (Typ A); P.5: ol·ol (Typ A); P.5: ol·aiin·ol (Typ B); P.6: ol·eses·oteey·shor·qokeey·ol (Typ B); P.7: okain·chcthy·otey·okain (Typ B); P.18: shedy·ol·shedy (Typ B); P.22: ol·daiin·ol (Typ B); P.22: ol·chedar·ol (Typ B); P.23: chey·okain·sheckhy·soiin·chey (Typ B); P.31: shedy·ol·lchedy·shedy (Typ B) · f81v: P.2: ol·kain·olkaial·ol (Typ B); P.2: ol·r·ol (Typ B); P.4: dy·ol·kaiin·dain·dy (Typ B); P.5: daiin·otain·chckhy·okeedy·qoky·kar·daiin (Typ B); P.7: daiin·qokeedal·daiin (Typ B); P.12: ytedy·chetedy·lkedey·ytedy (Typ B); P.13: ytedy·ytedy (Typ A); P.15: chedy·ol·sheey·salshcthdy·qofchedy·r·chedy (Typ B); P.17: chedy·ol·shedy·qol·chedy (Typ B); P.18: ol·cheky·ol (Typ B); P.18: qokedy·qokedy (Typ A); P.19: qokar·sheckhy·ckhy·qokar (Typ B); P.19: chy·chy (Typ A); P.21: lshedy·lshedy (Typ A); P.25: chedy·yshchey·ol·chey·qol·chedy (Typ B) · f82r: P1.1: daiin·shckhy·okeeor·cheey·daiin (Typ B); P1.5: qokal·cthol·chedy·qoteedy·qokal (Typ B); P1.9: qokaiin·chkedy·rchey·dairchey·qokaiin (Typ B); P2.10: chedy·qotal·chedy (Typ B); P2.14: dy·daiin·chdy·dy (Typ B); P2.15: qokeedy·lchedy·qokeedy (Typ B); P2.17: shedy·shedy (Typ A); P2.18: okain·char·okain (Typ B); P2.19: shedy·sheol·keeedy·lkaiin·shedy (Typ B); P2.20: daiin·cheoky·lkedy·ral·shey·daiin (Typ B); P2.21: qokaiin·cheor·sheey·qokaiin (Typ B); P2.23: qokeey·sal·raiin·qokeey (Typ B); P2.23: raiin·qokeey·lkeey·qokeey·raiin (Typ B); P2.23: qokeey·lkeey·qokeey (Typ B); P2.24: lor·sheey·ry·lor (Typ B); P2.24: sheey·ry·lor·sheey (Typ B); P2.24: ry·lor·sheey·ry (Typ B); P2.26: qokeedy·rshedy·qoteedy·qokeedy (Typ B); P2.28: lchedy·qokeedy·lchedy (Typ B); P2.28: qoty·qoty (Typ A); P2.29: qoteey·raiin·cheol·qoteey (Typ B) · f82v: P.2: shedy·shedy (Typ A); P.3: qotedy·qotedy (Typ A); P.4: chedy·qokey·qokedy·qokol·chedy (Typ B); P.4: chedy·chedy (Typ A); P.6: qokal·shoky·qokal (Typ B); P.7: rol·qotedy·rol (Typ B); P.10: rol·rol (Typ A); P.11: tedy·tedy (Typ A); P.15: chedy·cheal·chedy (Typ B); P.16: qokedy·qolkedy·rshedy·qokedy (Typ B); P.18: qokain·chedy·qolkshey·qotal·shey·qokain (Typ B); P.23: shedy·shedy (Typ A); P.26: qokain·shedy·qokain (Typ B); P.29: shty·shty (Typ A); P.33: chckhy·dal·chckhy (Typ B) · f83r: P.3: chey·daiin·chey (Typ B); P.7: qoteedy·qoteedy (Typ A); P.14: dal·lchedy·qokaiin·shcthy·dal (Typ B); P.18: shedy·shedy (Typ A); P.19: shedy·qetal·dal·shedy (Typ B); P.20: qokedy·sol·cheeety·qokedy (Typ B); P.21: qokedy·otedy·sol·chedy·lkedy·qokchedy·qokedy (Typ B); P.27: shckhedy·shckhedy (Typ A); P.42: l·chedy·l (Typ B) · f83v: P1.2: shedy·qokedy·shedy (Typ B); P1.2: qokedy·shedy·qotedar·checthedy·qokedy (Typ B); P1.3: shedy·qotaldy·qokaiin·dair·shedy (Typ B); P1.5: shedy·qotain·chedy·chedol·daiin·otaiin·shedy (Typ B); P1.7: qokal·olkshedy·qokeedy·qokal (Typ B); P2.9: shedal·qokar·shedal (Typ B); P2.11: chedy·chedy (Typ A); P2.12: qol·shedy·qolchedy·qolchdy·qol (Typ B); P2.13: cheol·shey·qokeey·cheol (Typ B); P2.14: qokeey·chal·qokeey (Typ B); P2.15: qokaiin·qokaiin (Typ A); P2.15: qokal·qokaoy·qokal (Typ B); P2.15: qokaoy·qokal·qokaoy (Typ B); P2.16: qokeedy·qokeedy (Typ A); P2.16: qokeedy·saiin·okaiin·chedy·qokeedy (Typ B); P2.21: chey·chey (Typ A); P2.26: qol·shol·cheedy·qol (Typ B); P2.28: chedy·qokal·otal·chedy (Typ B); P2.30: sheol·qo·qokal·sheol (Typ B) · f84r: P.3: qokedy·qokeedy·qokedy (Typ B); P.3: qokedy·chedy·okain·chey·qokedy (Typ B); P.4: shedy·tedy·ol·ol·cheol·shedy (Typ B); P.4: ol·ol (Typ A); P.4: olkedy·olkedy (Typ A); P.6: shedy·qokedy·shedy (Typ B); P.6: chckhy·olchey·schey·dal·chckhy (Typ B); P.8: checthy·dar·checthy (Typ B); P.10: qokeedy·qokeedy (Typ A); P.11: ol·ol (Typ A); P.13: qoty·qoty (Typ A); P.15: oroly·oroly (Typ A); P.19: shedy·qokal·daiin·shedy (Typ B); P.19: daiin·shedy·olkedy·qokedy·qoky·chedy·daiin (Typ B); P.20: tedy·dar·olkedy·qotedy·shckhy·chtol·tedy (Typ B); P.20: dar·olkedy·qotedy·shckhy·chtol·tedy·dar (Typ B); P.21: ol·kedy·okedar·ol (Typ B); P.21: ol·keed·ol (Typ B); P.24: shey·dar·shey (Typ B); P.34: okedy·okedy (Typ A) · f84v: N.1: dar·chdy·dar (Typ B); P.7: okeedy·saiin·okeedy (Typ B); P.9: daiin·chckhedy·dain·dy·daiin (Typ B); P.10: qokedy·otedy·shedy·qokedy (Typ B); P.10: dol·olkeedy·dol (Typ B); P.12: dol·ol·otedy·okedy·okedy·qokedy·dol (Typ B); P.12: okedy·okedy (Typ A); P.14: qokedy·qokey·dol·y·ol·shedy·qokedy (Typ B); P.15: chedy·daiin·dol·sheedy·chedy (Typ B); P.17: shedy·okar·okedy·shedy (Typ B); P.20: okedy·okey·dy·okedy (Typ B); P.23: chedy·chedy (Typ A); P.26: shedy·qokedy·shedy (Typ B); P.28: qokey·ol·keed·qokedy·qokey (Typ B); P.29: otal·chdy·otal (Typ B); P.33: ol·okain·shedy·ol (Typ B); P.33: shedy·ol·shedy (Typ B) · f85r1: P.2: otedy·dol·oraiin·okshd·okchedy·otedy (Typ B); P.3: otedy·opcheey·ykdair·chy·qotedy·qokchdy·otedy (Typ B); P.4: daiin·qokechy·daiin (Typ B); P.13: ol·s·aiin·ol (Typ B); P.29a: chdy·chdy (Typ A); P.30: dar·ypchdy·qopol·dar (Typ B); P.32: otar·ytar·otedy·or·aiin·otar (Typ B) · f85r2: C1.1: otedy·opoees·ar·chcthy·otchdy·otedy (Typ B); C1.1: otchedy·olkaiin·odar·aloees·otchedy (Typ B); C1.1: odar·aloees·otchedy·qotedaiin·odar (Typ B); P.5a: ol·lcheol·chol·ol (Typ B); P.6: or·or (Typ A); C2.1: ar·or·air·ol·otees·ar (Typ B); C2.1: ar·ar (Typ A) · {f85v2, fRos}: V1.1: otar·otar (Typ A); V1.1: ol·chdar·otdar·shchs·okos·ol (Typ B); V2.1: ol·r·ar·or·okal·ol (Typ B); V2.1: okal·ol·s·al·al·okal (Typ B); V2.1: ol·s·al·al·okal·air·ol (Typ B); V2.1: al·al (Typ A); V2.1: al·okal·air·ol·ar·ol·al (Typ B); V2.1: ol·ar·ol (Typ B); N2.1: ar·oteedaii·otar·ar (Typ B); N2.1: ol·qota·ol (Typ B); C2.1: al·keody·s·ar·al (Typ B); C2.1: odaiin·okedal·ol·ar·odaiin (Typ B) · f86v3: P1.3: ytaiin·ytaiin (Typ A); P1.4: aiin·yteeey·ar·aiin (Typ B); P1.6: ykaiin·ykaiin (Typ A); P2.1: ypchey·shdy·qopcheeody·opchdy·olfchey·ypchey (Typ B); P2.3: daiin·chdy·oteedy·qoty·daiin (Typ B); P2.6: oteey·qoedy·oteey (Typ B); Q.13: chol·kchdy·chol (Typ B) · f86v4: C.2: chedy·tchdy·chetdy·chedy (Typ B); C.2: chedy·qotor·chedy (Typ B); C.3: or·odarchdy·chdy·olcheos·orain·or (Typ B); C.3: otedy·shedy·otedy (Typ B); C.3: aiin·or·aiin (Typ B); C.4: dar·air·dery·doeedey·opchedy·shedaiin·dar (Typ B); C.4: otedy·dain·otey·dam·otedy (Typ B); P.4: cheockhy·cheockhy (Typ A) · f86v5: P.1: opy·ypar·oraiin·ytor·aiin·opy (Typ B); P.2: qokar·shy·qokar (Typ B); P.2: otam·otam (Typ A); P.6: ytaiin·shdam·araiin·ytaiin (Typ B); P.18: oty·oty (Typ A); P.18a: aiin·ytaly·otaiin·ykaiin·otal·ytar·aiin (Typ B); P.19: aiin·okaiin·yteey·ytaiin·qokees·aiin (Typ B); P.19: yteey·ytaiin·qokees·aiin·yteey (Typ B); P.22: otaiin·olkar·otaiin (Typ B); P.30: aiin·chody·chey·ol·teody·aiin (Typ B); P.31: ol·kaiin·ol (Typ B) · f86v6: P.3: chdal·chedy·chor·ar·arody·qokchdy·chdal (Typ B); P.5: qokar·opchey·taiky·qokar (Typ B); P.7: or·aiin·ol·or (Typ B); P.7: or·olkal·or (Typ B); P.11: or·cheeaiin·yteedy·qoko·lchdol·or (Typ B); P.19: qokaiin·cholkar·qokaiin (Typ B); P.19: cholkar·qokaiin·cholkar (Typ B); P.21: tar·oty·teeodain·yty·sheey·tar (Typ B); P.23: qokar·olkedy·otor·chedy·qokar (Typ B); P.24: dal·ody·qokeedy·pchedy·ytshy·tody·dal (Typ B); P.34: or·aiiin·oeey·ldaiiin·or (Typ B); P.34: ol·kaiiin·ol (Typ B); P.35: qokaiin·ol·tey·qokaiin (Typ B); P.35: ol·tey·qokaiin·otar·ol (Typ B); P.42: otal·otal (Typ A) · f87r: P.1: saiin·oteodal·saiin (Typ B); P.5: chor·sal·dar·chor (Typ B) · f87v: P.9: s·cheol·s (Typ B); P.12: or·or (Typ A) · f88r: P1.4: cheol·saiin·cheos·cheol (Typ B); P2.7: qoekol·qoekol (Typ A); P3.12: qokol·chol·qokol (Typ B); P3.12: chol·qokol·qokol·chol (Typ B); P3.12: qokol·qokol (Typ A); P3.14: qokol·cheol·chody·qokol (Typ B) · f88v: P2.7: qokeody·qoky·chees·cheody·qokeody (Typ B); P2.13: dain·ykeodain·dain (Typ B); P2.15: daiin·sheor·sheedy·daiin (Typ B) · f89r1: P1.2: dal·chedy·qokeody·daldaiin·chodaiin·dal (Typ B); P1.3: chol·qodaiin·chol (Typ B); P1.4: daiin·qokeey·daiin (Typ B); P1.5: daiin·daiin (Typ A); P2.8: daiin·ykeedy·daiin (Typ B); P2.9: dal·s·al·dal (Typ B); P2.9: al·dal·cheody·dain·aldy·al (Typ B) · f89r2: P1.1: daim·qockhy·chaldy·daim (Typ B); P1.2: daiin·chy·chedaiin·dal·chsy·ckhol·daiin (Typ B); P1.3: daiin·daiin (Typ A); P2.4: oeeor·or·oeeor (Typ B); P2.5: cheol·kol·dam·olcheol·dol·cheol (Typ B); P2.6: okeey·keey·cheky·qokol·okeey (Typ B); P2.7: saiin·okeo·daiin·ockhy·s·ockhey·saiin (Typ B); P3.8: shody·shody (Typ A); P3.9: daiin·cheok·o·keol·daiin (Typ B); P3.9: daiin·dal·dair·qokeey·okeol·daiin (Typ B); P3.10: qokeol·chey·eeeokor·okeey·k·daiin·qokeol (Typ B); P3.12: daiin·ycheay·okeey·keeokechy·cthey·daiin (Typ B); P3.13: chey·daiin·chey (Typ B); P3.13: daiin·chey·daiin (Typ B); P3.14: ain·or·ain (Typ B); P3.14: ol·daiin·qoaiin·ol (Typ B); P3.14: daiin·qoaiin·ol·chkaiin·daiin (Typ B) · f89v1: P1.10: ykeey·ykeey (Typ A); P1.10: dal·chdy·dal (Typ B); P1.11: daiin·cthol·daiin (Typ B); P1.13: shol·ykol·dar·am·shol (Typ B); P1.14: qokol·cheol·qokol (Typ B); P1.15: okol·ycheo·cthody·okol (Typ B) · f89v2: P1.3: ch·ch (Typ A); P1.3: chody·cheor·chey·qoaiin·chody (Typ B); P1.4: cheo·l·lor·cheo (Typ B); P2.6: dar·s·iin·in·dar (Typ B); P2.6: dar·dar (Typ A); P2.6: dar·dal·dal·dar (Typ B); P2.6: dal·dal (Typ A); P2.7: opodaiin·opodaiin (Typ A); P2.7: sary·sary (Typ A); P2.7: aiin·aiin (Typ A); P2.13: dair·air·cho·ol·loy·dair (Typ B) · f90r1: P.8: qodar·oko·ykeey·qokeey·qodar (Typ B) · f90r2: P.2: saiin·ckheo·saiin (Typ B); P.2: s·ykeeody·s (Typ B); P.5a: daiin·qokor·okoiin·daiin (Typ B) · f90v1: P.4: cthey·qoky·cthey (Typ B); P.4: qoky·cthey·qoky (Typ B); P.10: cheos·qkhey·cheos (Typ B) · f90v2: P.2: s·oes·qokoor·s (Typ B) · f93r: P.2: s·chol·chotom·cthodar·sheo·s (Typ B); P.2: s·oteodal·s (Typ B); P.6: s·cho·s (Typ B) · f93v: P.4: chol·chol (Typ A) · f94r: P.7: or·aiin·cheor·kas·or (Typ B) · f94v: P.2: oteey·qekeey·oteey (Typ B); P.3: tam·dy·eedy·qokeey·tam (Typ B); P.6: otor·opchdy·qotar·aral·otor (Typ B) · f95r1: P.2: chdy·chdy (Typ A); P.2: chdy·qokaiin·shdy·qokaiin·chdy (Typ B); P.2: qokaiin·shdy·qokaiin (Typ B); P.2: chdy·kol·chdy (Typ B); P.3: chekaiin·chekaiin (Typ A); P.8: chedy·lchedy·chedy (Typ B); P.10: daiin·chckhy·okaiin·chckhy·daiin (Typ B); P.10: chckhy·okaiin·chckhy (Typ B) · f95r2: P.6: chdy·chdy (Typ A); P.6: qokar·okar·qokar (Typ B) · f95v2: P.2: olor·chdy·ty·olor (Typ B); P.2a: okal·otain·okal (Typ B); P.3: daiin·okaiin·qokan·shar·sheky·dy·daiin (Typ B); P.3: dy·daiin·dy (Typ B) · f96r: P.4: or·chor·chkchol·chokchor·s·or (Typ B); P.7: or·ckhor·chkey·ckho·cthy·or (Typ B) · f99r: P1.2: sheol·kol·sheol (Typ B); P1.2: kol·sheol·qoeol·shol·kol (Typ B); P1.4: daiin·okeoly·daiin (Typ B); P2.6: okeol·ctheol·qokey·ckhol·okeol (Typ B); P2.8: qotol·sheol·daiin·qotol (Typ B); P3.12: ckhey·ckhey (Typ A); P4.16: qokeeo·okeey·qokeey·okesy·qokeeo (Typ B); P4.17: sh·sh (Typ A); P4.17: sh·y·sh (Typ B) · f99v: P2.6: qokeol·ctheol·qokeol (Typ B); P3.10: okolaiin·okolaiin (Typ A); P3.11: ol·ol (Typ A); P3.11c: okeol·okeol (Typ A) · f100r: P1.1: sheey·sheey (Typ A); P1.2: daiin·daiin (Typ A); P2.6: chol·cphol·shol·shol·qockhol·chor·chol (Typ B); P2.6: shol·shol (Typ A) · f100v: P.2: cheey·dair·ol·cheol·qoolkeey·chol·cheey (Typ B); P.3: okeol·ches·okeor·okeol (Typ B) · f101r1: P.3: dar·am·dar (Typ B); P.3: am·dar·am (Typ B); P.4: sheeol·daiin·sheeol (Typ B); P.4: daiin·sheeol·okeol·ctheol·shkeeo·qockheol·daiin (Typ B); P.4: okeey·okeey (Typ A); P.5: cheol·okor·or·aiin·cheol (Typ B); P.5: aiin·oteol·or·aiin (Typ B); P.6: sho·shody·sho (Typ B); P.7: otaiin·otaiin (Typ A); P.7: qokchey·qokchey (Typ A); P.8: daiin·shok·chol·chol·qoky·daiin (Typ B); P.8: chol·chol (Typ A); P.8: daiin·ol·s·al·ydar·daiin (Typ B); P.8: daiin·or·ory·okeey·daiin (Typ B); P.8: daiin·shey·daiin (Typ B); P.9: ykeor·dar·ol·otechy·ykeor (Typ B); P.10: olcheeol·kalshey·okeoly·oiin·aiioly·olcheeol (Typ B); P.10: okeoly·oiin·aiioly·olcheeol·kol·shey·okeoly (Typ B); P.10: shey·okeoly·o·aoly·shey (Typ B); P.10: okeoly·o·aoly·shey·okeoly (Typ B) · f101v2: P.1a: or·aiin·or (Typ B); P.1a: or·o·or (Typ B); P.4: daiin·okeey·qok·ykeol·daiin (Typ B); P.4: daiin·qockhy·daiin (Typ B); P.4: chol·do·dar·chol (Typ B); P.4: dar·chol·dy·dar (Typ B); P.5: daiin·cheeody·cheey·keo·cheol·daiin (Typ B); P.6: daiin·dair·yteol·chor·qockhol·daiin (Typ B); P.8: chol·choly·okeey·dal·qol·shckheol·chol (Typ B); T.9: cheol·ekchey·or·cheol (Typ B) · f102r1: P.6: chol·chol (Typ A) · f102r2: P.2: olaiin·olsho·qokol·olaiin (Typ B); P.6: shey·opolkod·odain·sheo·qoeol·shey (Typ B); P.11: cthol·dcthody·cthol (Typ B); P.11: qokeey·qotcho·soefchocphy·qokeey (Typ B); P.11: soefchocphy·qokeey·qotchy·soefchocphy (Typ B); P.13: shey·qockhey·dol·shey (Typ B); P.13: dol·shey·dol (Typ B); P.13: oky·oky (Typ A) · f102v1: P1.7: daiin·qkol·cheol·daiin (Typ B) · f102v2: P1.3: okeol·okeol (Typ A); P1.4: ol·or·ol (Typ B); P1.6: aiin·okear·okear·chey·keey·s·aiin (Typ B); P1.6: okear·okear (Typ A); P2.9: opaiin·deeor·opaiin (Typ B); P2.15: okeey·sar·chey·okey·okey·okeey (Typ B); P2.15: okey·okey (Typ A); P2.16: or·chey·kor·or (Typ B) · f103r: P.1: qoteey·y·qoteey (Typ B); P.1: dy·dy (Typ A); P.2: sal·sal (Typ A); P.3: ot·kar·ot (Typ B); P.5: shedy·oteey·qokey·lkar·sheeky·okalor·shedy (Typ B); P.6: qot·qot (Typ A); P.7: olshedy·qokeey·okeeody·qoedy·olshedy (Typ B); P.8: okey·chedy·okey (Typ B); P.9: shey·lkaiin·shey (Typ B); P.10: shedy·otaiin·shedy (Typ B); P.18: okain·checthy·oteey·lshedy·okain (Typ B); P.26: shey·olcheedar·shey (Typ B); P.27: qokeey·lkeeody·sheey·qokeey (Typ B); P.31: okaiin·shckhy·qokal·shdar·shchdy·okaiin (Typ B); P.36: qokeey·shdy·otey·qokeey (Typ B); P.37: qokeedy·qokeedy (Typ A); P.45: qokeedy·qokeedy (Typ A); P.46: qokeey·cheol·chor·ol·shedy·qokeey (Typ B); P.46: ol·shedy·qokeey·qokeey·ol (Typ B); P.46: qokeey·qokeey (Typ A); P.48: qokeey·qokeey (Typ A); P.50: cheey·chey·qokeey·okeey·qokain·cheey (Typ B); P.53: qokeey·chedy·qokeey (Typ B); P.53: qokeey·qokeey (Typ A) · f103v: P.1: qokeey·qokeey (Typ A); P.5: qokaiin·okechdy·qopchdy·qotedy·qokaiin (Typ B); P.7: shedy·shedy (Typ A); P.12: shedy·okeedy·qokeey·lol·shedy (Typ B); P.15: otain·otain (Typ A); P.20: okain·shaikhy·oteal·okain (Typ B); P.23: ar·ar (Typ A); P.24: otain·otain (Typ A); P.25: oteedy·oteedy (Typ A); P.36a: chey·chey (Typ A); P.39: lshey·lshey (Typ A); P.42: ar·ar (Typ A) · f104r: P.1: qopchedy·ocphedy·qopchedy (Typ B); P.1: qopchedy·shedaiin·oteeo·chey·qopchedy (Typ B); P.5: ol·chl·ol (Typ B); P.7: qodaiin·shedy·chedy·qodaiin (Typ B); P.7: okar·ar·okar (Typ B); P.7: ar·okar·ar (Typ B); P.20: ar·ain·ar (Typ B); P.23: chol·kechdy·okeedal·lkain·chol (Typ B); P.23: chol·keeody·otchor·aiir·chol (Typ B); P.28: or·aror·sheey·olkeechy·or (Typ B); P.28: or·char·cheeol·sor·or (Typ B); P.34: qokal·chedy·qokaiin·otaiin·cheody·qokal (Typ B); P.37: okar·oraiin·okar (Typ B); P.39: aiin·alkchdy·qotal·chol·qoar·aiin (Typ B); P.45: otain·ar·chedy·qokaiin·otaiin·otain (Typ B) · f104v: P.11: qokol·qokol (Typ A); P.15: qotcheo·qotcheo (Typ A); P.22: qokchedy·qotchy·qokchedy (Typ B); P.27: sheol·sheol (Typ A); P.27: aiin·chpchs·aiin (Typ B); P.30: ar·ar (Typ A); P.32: lcheedy·lcheedy (Typ A); P.38: or·aiin·cheo·or (Typ B); P.38: aiin·cheo·or·aiin (Typ B); P.39: ar·lkchs·ar (Typ B); P.44: okeey·okeey (Typ A) · f105r: P1.2: cheey·raiin·otchdy·qodos·ches·or·cheey (Typ B); P1.7: raiin·aiirody·raiin (Typ B); P1.7: aiirody·raiin·aiirody (Typ B); P2.12: chedy·chedy (Typ A); P2.19: al·airody·al (Typ B); P2.25: sheey·yqopchy·airal·sheey (Typ B); P2.27: opair·kechedy·opair (Typ B); P2.27: kechedy·opair·kechedy (Typ B); P2.33: al·oees·al (Typ B) · f105v: P.2: or·chkar·otaiin·chpor·or (Typ B); P.5: daiin·chedy·daiin (Typ B); P.6: dar·aiin·al·dar (Typ B); P.12: ar·ar (Typ A); P.16: aiin·cpheor·aiin (Typ B); P.26: alkaiin·chs·alkaiin (Typ B); P.30: otair·otair (Typ A); P.30: aiin·s·aiin (Typ B) · f106r: P.2: chedy·chedy (Typ A); P.6: qokeeo·raiin·qokeeo (Typ B); P.10: qokedy·lchedy·qokedy (Typ B); P.11: aiin·cheol·aiin (Typ B); P.11: aiin·cheokey·raiin·chokar·cholky·okeees·aiin (Typ B); P.13: aiin·otchey·pcheo·ror·aiin (Typ B); P.29: okaiin·qokaiin·ar·okaiin (Typ B); P.29: char·aiiny·char (Typ B); P.29: aiiny·char·aiiny (Typ B); P.45: okain·okain (Typ A) · f106v: P.1: kar·alalor·aiin·aly·kar (Typ B); P.3: al·cholchedy·ytain·otar·al (Typ B); P.11: shedy·oteeody·kshedy·qotchdy·qotar·shedy (Typ B); P.15: qokchdy·qotshdy·qokchdy (Typ B); P.19: otaiin·otal·chedy·rain·olaiin·otaiin (Typ B); P.25: chol·shar·chol (Typ B); P.31: olcham·olcham (Typ A); P.33: chey·olaiin·chey (Typ B); P.35: kchedy·shdy·kchedy (Typ B); P.38: qokeey·otchey·qokeey (Typ B); P.43: okeey·qokeedy·okeey (Typ B); P.43: al·al (Typ A); P.44: chey·okal·chey (Typ B) · f107r: P.2: aiin·shedy·oteed·qor·aiin (Typ B); P.9: kain·okeey·chedy·okeedy·chdykchedy·chey·kain (Typ B); P.11: okaiin·ekar·okaiin (Typ B); P.13: shedy·pshedaiin·otodal·shedy (Typ B); P.17: chey·losaiin·chey (Typ B); P.18: sheey·fol·rolchy·sheey (Typ B); P.21: lkaiin·okeeo·lkaiin (Typ B); P.22: okair·lldy·okair (Typ B); P.22: lldy·okair·lldy (Typ B); P.23: chodaiin·shar·chodaiin (Typ B); P.24: kair·lkain·qokeeo·kair (Typ B); P.28: aiin·chl·cholor·sheees·aiin (Typ B); P.39: cheol·cheol (Typ A); P.40: okal·okal (Typ A); P.46: qokaiin·ol·cheoraiin·otal·taiin·qokaiin (Typ B); P.46: otal·taiin·qokaiin·otal (Typ B); P.48: kal·kal (Typ A); P.49: okair·chtl·lkaiin·okair (Typ B); P.49: chtl·lkaiin·okair·chtl (Typ B); P.51: ol·cheey·otal·otal·ol (Typ B); P.51: otal·otal (Typ A) · f107v: P.2: daiin·dckhy·ol·daiin (Typ B); P.13: otal·qokaiin·otal (Typ B); P.13: qokaiin·otal·shoeky·qokaiin (Typ B); P.14: qokal·qokal (Typ A); P.16: okal·opchol·okal (Typ B); P.19: okaiin·chkain·okaiin (Typ B); P.21: kaiin·chol·kchedy·qokol·ain·air·kaiin (Typ B); P.25: al·tody·opchey·oty·al (Typ B); P.26: qokain·cheody·qokain (Typ B); P.32: qokam·qokam (Typ A); P.38: oteey·oteey (Typ A); P.39: okaiin·odaiin·okaiin (Typ B); P.44: qokeey·qokeey (Typ A); P.46: aiin·chey·qol·aiin (Typ B); P.47: qokeey·okeoteey·qokey·qokey·qokeey (Typ B); P.47: qokey·qokey (Typ A); P.48: chey·qoky·oteey·otain·chey (Typ B) · f108r: P.3: okedy·oteal·lkedal·okedy (Typ B); P.6: qokeey·qokeey (Typ A); P.7: okar·chdy·okar (Typ B); P.16: daiin·dal·daiin (Typ B); P.17: chedy·qokeed·okain·chdy·laiin·ofar·chedy (Typ B); P.24: qotedy·qoked·qotedy (Typ B); P.26: qokedy·qokedy (Typ A); P.31: qokedy·qokeedy·qokoy·qotedy·otedy·qokedy (Typ B); P.31: qokedy·qokedy (Typ A); P.32: otedy·okedy·otedy (Typ B); P.33: okedy·okeol·chdy·okar·okedy (Typ B); P.33: okedy·okedy (Typ A); P.42: qokeey·qokeedy·qokeey (Typ B); P.42: qokeey·chedal·chedy·qokeey (Typ B); P.45: okeey·keey·lchedy·okeey (Typ B); P.45: qokedy·chedy·dal·kedy·qokedy (Typ B); P.45: dal·kedy·qokedy·dal (Typ B); P.48: qokeedy·qokeedy (Typ A); P.49: lchedy·qokeedy·qokeedy·qokeo·lchedy (Typ B); P.49: qokeedy·qokeedy (Typ A); P.49: lkedy·lkedy (Typ A) · f108v: P.3: lkeedy·chedalkedy·lkeedy (Typ B); P.8: okeedy·oteedy·qokeedy·okeedy (Typ B); P.8: okeedy·okeedy (Typ A); P.13: qokeey·qokeedy·qokeey (Typ B); P.13: qokeedy·qokeey·raiin·chckhy·okeey·qokeedy (Typ B); P.22: shey·sheey·dain·olsar·sheeo·lkain·shey (Typ B); P.30: qokedy·qokedain·checkhed·qoteedy·otedy·qokedy (Typ B); P.32: qokeedy·oteey·qokedy·qokeedy (Typ B); P.34: qokeedy·chey·qokeey·qokeedy (Typ B); P.35: chal·chal (Typ A); P.35: al·al (Typ A); P.37: qokeedy·qokeedy (Typ A); P.37: qokeedy·chey·qokeedy (Typ B); P.38: chey·lkedain·chey (Typ B); P.39: qokeedy·qokeedy (Typ A); P.39: qokeey·qokeey (Typ A); P.41: qokeedy·okeody·qokey·qokeedy (Typ B); P.43: shey·qokeeor·shey (Typ B); P.43: shey·shey (Typ A); P.44: qokeedy·qokeedy (Typ A); P.45: qokeey·qokeey (Typ A); P.46: lchedy·lchedy (Typ A); P.49: oteey·cheol·teedar·okeedy·qokeedy·checkhy·oteey (Typ B); P.50: okeey·qok·sheedy·charain·okeey (Typ B); P.50: okeey·qokeeolchey·olkeey·okeey (Typ B); P.51: qokeedy·qokeedy (Typ A); P.51: qokeey·cheal·llchey·daiin·okeey·qokeey (Typ B) · f111r: P.1: shey·ror·am·shey (Typ B); P.2: okeey·okeey (Typ A); P.2: okeey·qaal·shedy·okeey (Typ B); P.2: shedy·okeey·oteey·shedy (Typ B); P.8: daiin·o·chedain·daiin (Typ B); P.9: chedy·chedy (Typ A); P.11: lkeedy·lkeedy (Typ A); P.12: qokeedy·otchedey·lshey·lkeedy·oteey·qokeedy (Typ B); P.18: qokeedy·qokeedy (Typ A); P.20: qokeey·qokeey (Typ A); P.42: chedy·chedy (Typ A); P.42: chedy·teokain·chedy (Typ B); P.43: okeedy·lkeedy·lkedar·okeedy (Typ B); P.45: ain·ain (Typ A); P.45: lkeey·lkeey (Typ A); P.47: chedy·okeey·chedy (Typ B); P.51: qokal·qokal (Typ A) · f111v: P.2: qokedam·chy·qokedam (Typ B); P.2: chy·qokedam·chy (Typ B); P.3: chedy·shedal·otedy·oteeo·chedy (Typ B); P.5: lol·lol (Typ A); P.7: l·kain·okeey·l (Typ B); P.7: kain·okeey·l·lcheedy·otal·kain (Typ B); P.12: tar·tar (Typ A); P.13: okaiin·chckhy·cheol·kedy·chetar·okaiin (Typ B); P.16: qokain·sheol·qokain (Typ B); P.19: qokain·shey·qokain (Typ B); P.20: qotain·chedy·qotain (Typ B); P.20: qotain·shcthy·qokshedy·qotain (Typ B); P.21: ain·qol·rar·ain (Typ B); P.24: chedy·lkain·chey·shckhy·qokl·chedy (Typ B); P.27: ol·sheey·tsheey·ol (Typ B); P.27: sheey·tsheey·ol·kar·sheey (Typ B); P.27: qokl·chey·qokl (Typ B); P.31: chey·qokain·chey (Typ B); P.32: chey·tain·chkar·alkar·chey (Typ B); P.32: chey·qol·chedy·okain·chey (Typ B); P.36: ar·ar (Typ A); P.36: ar·ain·olr·ar (Typ B); P.39: chedy·chcthy·qokain·chedy (Typ B); P.39: qokain·chedy·lkeey·shey·qokain (Typ B); P.39: chedy·lkeey·shey·qokain·chedy (Typ B); P.42: chedy·chedy (Typ A); P.49: qokain·okain·chey·qokain (Typ B); P.50: okain·chey·qokeeey·okain (Typ B); P.51: chckhy·okain·okalaiin·choty·chckhy (Typ B) · f112r: P.3: oteedy·oteedy (Typ A); P.11: qokeey·otey·qokeey (Typ B); P.17: cheey·qor·cheo·ral·cheey (Typ B); P.17: am·am (Typ A); P.24: otedy·otedy (Typ A); P.27: opchedy·kolfchdy·opchedy (Typ B); P.32: ar·al·ar (Typ B); P.34: opary·opary (Typ A); P.35: ar·ar (Typ A); P.44: ar·ar (Typ A) · f112v: P.3: ar·sheey·or·ar (Typ B); P.4: qokeedy·okeey·qokeedy (Typ B); P.8: okar·aiiin·otaiin·okal·okar (Typ B); P.12: oteey·sheeol·qokeedy·qochaiin·oteey (Typ B); P.13: chedy·daiin·chedal·chedy (Typ B); P.16: qokeey·qokeey (Typ A); P.17: cheedy·chykeedy·chdaiin·cheedy (Typ B); P.28: ykeey·qokeeey·ykeey (Typ B); P.37: ar·otaiin·shedy·qokedaiin·ar (Typ B); P.40: daiin·cheolor·okain·chedy·daiin (Typ B); P.43: oeeal·oeeal (Typ A); P.43: chol·chol (Typ A); P.44a: al·tchedy·oteol·chcthy·alaiin·char·al (Typ B) · f113r: P.1: chedy·chedy (Typ A); P.2: al·keeos·ched·al (Typ B); P.5: chedy·chedy (Typ A); P.6: aiin·otain·otal·ches·aiin (Typ B); P.11: chor·chor (Typ A); P.21: shckhey·lohor·shckhey (Typ B); P.30: opy·opy (Typ A); P.32: okaiin·cphoal·otain·okaiin (Typ B); P.33: chear·okain·chear (Typ B); P.38: daiin·sheor·qoteey·daiin (Typ B); P.47: qokaiin·chedal·lkches·ar·okain·qokaiin (Typ B) · f113v: P.5: al·al (Typ A); P.10: ar·ar (Typ A); P.15: ar·ar (Typ A); P.22: okaiin·okaiin (Typ A); P.22: okaiin·cheeky·ky·raiin·olal·okaiin (Typ B); P.22: okaiin·cheody·okaiin (Typ B); P.23: al·kar·okain·qokaiin·chokair·okar·al (Typ B); P.26: otaiin·al·otaiin (Typ B); P.28: okalchdy·qotol·oky·okalchdy (Typ B); P.28: qotol·oky·okalchdy·qotol (Typ B); P.28: oky·okalchdy·qotol·oky (Typ B); P.29: okaiin·ar·cthey·okaiin (Typ B); P.31: otaiin·otaiin (Typ A); P.33: qokaiin·okal·qofcheol·qokaiin (Typ B); P.40: aiin·otaiin·okeey·lkeeedy·qoeeeey·aiin (Typ B); P.41: aiin·okain·ar·aiin (Typ B); P.43: aiin·otaiin·chkain·olar·olchedy·qok·aiin (Typ B); P.46: cheey·lain·al·cheey (Typ B); P.47: shey·qotain·ar·akal·shey (Typ B) · f114r: P1.11: chocfhdy·chocfhdy (Typ A); P1.15: y·dal·oeedy·qokolkchdy·dalol·y (Typ B); P1.16: dair·dair (Typ A); P1.16: dair·chdair·cheoty·otal·cheo·dair (Typ B); P1.20: chedaiin·dalchdy·daiidy·olchedy·chedaiin (Typ B); P1.23: al·taiin·qokedaiin·oeain·al (Typ B); P1.24: cphy·dair·cphy (Typ B); P1.24: dair·cphy·dair (Typ B); P1.29: otchedy·qoty·otchedy (Typ B); P1.29: qoty·otchedy·qoty (Typ B); P1.33: aiin·al·odaiin·chedal·odain·aiin (Typ B) · f114v: P.14: qopchedy·qopchedy (Typ A); P.24: aiin·am·aiin (Typ B); P.24: am·aiin·am (Typ B); P.38: otaiin·qotchey·qoteeody·otaiin (Typ B); P.40: oteey·qotaiin·cheol·oteeey·daiin·oteey (Typ B) · f115r: P.2: qokeeo·qoky·qokeeor·cheody·qokeeo (Typ B); P.3: qol·cheol·chor·od·qol (Typ B); P.7: chedy·qotchy·chedy (Typ B); P.11: chedy·chol·chedy (Typ B); P.15: qotain·chody·qotain (Typ B); P.16: qotor·chodar·cheocthy·chdy·qotor (Typ B); P.17: daiin·daiin (Typ A); P.19: qotchedy·darailchedy·polchedy·chol·pchody·qotchedy (Typ B); P.22: cheedy·ykhy·cheedy (Typ B); P.22: lkam·ey·lkam (Typ B); P.24: ar·aiin·cheey·okeeeo·ar (Typ B); P.25: cheey·qotchedy·qokeeody·choar·cheey (Typ B); P.27: chol·kched·shedy·qokain·shey·qoetar·chol (Typ B); P.32: chedy·qotaiin·chety·laiin·chedy (Typ B); P.36: chody·chody (Typ A); P.41: qokain·qokain (Typ A); P.42: qokchedy·qokchedy (Typ A); P.43: otar·ar·otar (Typ B) · f115v: P.22: qokeedy·chodain·otedain·qokeedy (Typ B); P.22: qokeedy·qokeedy (Typ A); P.28: chedy·chol·chedy (Typ B); P.44: qokchey·qokchey (Typ A) · f116r: P.1: shear·ain·or·llory·shear (Typ B); P.2: okeey·okeey (Typ A); P.2: ar·aiiin·oky·char·ar (Typ B); P.6: chedy·otey·chedy (Typ B); P.12: dain·cheey·okeey·otain·oleedy·otal·dain (Typ B); P.17: okeey·lain·okeey (Typ B); P.22: chedy·otar·okalain·shcthy·oteey·dar·chedy (Typ B); P.23: shedy·qokal·shedy (Typ B); P.25: ain·ain (Typ A); P.27: lshedy·orain·chckhy·lkain·chy·pshedy·lshedy (Typ B); Q.32: shey·qor·oiin·shey (Typ B); Q.34: okain·yrshey·qolchey·okain (Typ B); Q.35: qokeey·qokain·qokeey (Typ B); Q.39: qokain·chey·olr·ain·shey·qokain (Typ B); Q.40: shey·qokey·shey (Typ B); Q.41: shar·shar (Typ A); Q.42: qokain·sheckhy·qokain (Typ B); Q.47: dain·choy·qokar·chey·dain (Typ B) · f16v: chkar·chkar in P.6 (sor.chkar.oty.chkar.chol.dairin=) — Typ-A-Paradigmawiederholung (direkte Nebeneinanderstellung ohne Brückentext); H/C/F 3/3; erste attestierte Dopplung des Untersuchungsterminus chkar im Corpus.; f17v: P.6 belegt or·okaiin·or — Typ-B-Rahmendopplung (X·[ZT]·X; X=or, ZT=okaiin): oekor.or.okaiin.or.otaiin.d-{plant}; or an Position 2 und 4, okaiin an Position 3; 3/3 Transkriptoren-Konsens (H+C+F).; f20r: P.13: chor·chor·cheey·tchey= — Paradigma-Wiederholung Typ A (zwei identische chor-Token in unmittelbarer Folge vor Kolophon-Abschluss =); alle H/C/F einig.; f1v P.3 (ckhy·ckho·ckhy); f10r P.8 (chor·chor·cholor); f20r P.13 (chor·chor — Typ A); f22v P.7 (ychor·chor·qokchol·chory — Dreistufig-Schema, Typ B); f23r P.7 (qokchol·dar·qokchol — nominale Rahmendopplung, Typ B nominal); f1r P3.L15 (chol·chol — Typ A, 4/4 Transkriptoren); f1r P4.L26 (keey·keey — Typ A, 3/4 Transkriptoren); f1r P4.L23 (dar…dar — Typ B, 4/4); f33v P.6 (chdy·chdy — Typ A); f34r P.5 (shedy·shedy — Typ A); f34r P.13 (qokar·qokar — Typ B)
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -8264,7 +8441,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** shol (apokor.) medial vs. sheol (Vollform) am Zeilenende
 - **Formale Syntax und Bedingung:** Spr. A: shol → Medialposition; Spr. B: sheol → Zeilenende-Finalposition; R17 gilt uneingeschränkt für Quires I–II
-- **Empirische Evidenz:** {f1r, f20v, f22r, f43r, f49r, f49v, f56v, f100r}: shol medial 3× · {f1v, f44v, f47r}: shol medial 4× · {f2r, f6r, f7r, f11v, f13r, f15v, f27r, f35v, f44r, f68v3, f72r1, f81v, f86v3, f87r, f89v1, f93r}: shol medial 2× · {f2v, f3v, f5v, f7v, f9r, f9v, f13v, f17r, f20r, f22v, f23v, f24v, f25v, f27v, f28r, f33v, f35r, f37r, f40v, f42v, f47v, f48r, f51r, f53v, f56r, f69r, f70v1, f72v2, f72v3, f84r, f85v2, f95r2, fRos, f112r, f114r}: shol medial 1× · {f3r, f39r, f77r, f81r, f83r, f93v, f99v, f101v2, f102r1, f105r, f107r, f107v}: shol medial 1×, sheol medial 1× · {f4r, f78v, f108r}: shol medial 3×, sheol medial 1× · {f8r, f8v}: shol medial 5× · f17v: shol medial 1×, sheol final 1× · {f21r, f58v, f70r2, f76r, f80v, f103v, f106v}: shol medial 2×, sheol medial 1× · f42r: shol medial 12× · f46r: shol medial 4×, sheol medial 1× · f58r: shol medial 3×, sheol medial 3× · {f66r, f103r}: shol medial 4×, sheol medial 4× · f72r3: shol medial 1×, sheol medial 3× · f79r: shol medial 3×, sheol medial 5× · {f82v, f86v6, f89r2}: shol medial 2×, sheol medial 3× · f83v: shol medial 1×, sheol final 1×, sheol medial 6× · f87v: sheol final 1× · {f90v1, f101r1}: shol medial 1×, sheol medial 2× · f99r: shol medial 1×, sheol medial 5× · f104v: shol medial 2×, sheol medial 4× · f106r: shol medial 4×, sheol medial 2× · f108v: shol medial 3×, sheol medial 2× · f113r: shol medial 4×, sheol medial 3× · f4r–f10v: shol medial (20+×); f103r: sheol final (8×); Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
+- **Empirische Evidenz:** {f1r, f20v, f22r, f43r, f49r, f49v, f56v, f93r}: shol medial 3× · {f1v, f44v, f47r, f100r}: shol medial 4× · {f2r, f6r, f7r, f11v, f13r, f15v, f27r, f35v, f44r, f68v3, f81v, f86v3, f87r, f89v1}: shol medial 2× · {f2v, f3v, f5v, f7v, f9r, f9v, f13v, f17r, f20r, f22v, f23v, f24v, f25v, f27v, f28r, f33v, f35r, f37r, f39r, f40v, f42v, f47v, f48r, f51r, f53v, f56r, f69r, f70v1, f72v2, f72v3, f81r, f84r, f85v2, f95r2, f99v, fRos, f112r, f114r}: shol medial 1× · {f3r, f72r1, f77r, f80v, f83r, f93v, f101v2, f102r1, f105r, f106v, f107r, f107v}: shol medial 1×, sheol medial 1× · {f4r, f108r}: shol medial 3×, sheol medial 1× · {f8r, f8v}: shol medial 5× · f17v: shol medial 1×, sheol final 1× · {f21r, f58v, f70r2, f76r, f78v, f103v}: shol medial 2×, sheol medial 1× · f42r: shol medial 12× · f46r: shol medial 4×, sheol medial 1× · f58r: shol medial 3×, sheol medial 3× · {f66r, f103r}: shol medial 4×, sheol medial 4× · f72r3: shol medial 1×, sheol medial 3× · f79r: shol medial 3×, sheol medial 5× · f82v: shol medial 2×, sheol medial 2× · f83v: shol medial 1×, sheol final 1×, sheol medial 3× · {f86v6, f89r2}: shol medial 2×, sheol medial 3× · f87v: sheol final 1× · {f90v1, f101r1, f108v}: shol medial 1×, sheol medial 2× · f99r: shol medial 1×, sheol medial 5× · f104v: shol medial 2×, sheol medial 4× · f106r: shol medial 4×, sheol medial 3× · f113r: shol medial 3×, sheol medial 2× · f4r–f10v: shol medial (20+×); f103r: sheol final (8×); Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -8284,7 +8461,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Intensivierungsrhetorik**
 - **Formale Syntax und Bedingung:** ×2 = Emphase; ×3 = absolutes Urteil; ×4 + קַיָאם = rechtskräftiges Urteil; _**Typ E (★★★ Kand.): ABAB-Verflechtung** — A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer Positivterme; Distinkt von Typ A (AA) und Typ B (AXA)_
-- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (×2); P3.15: chol·chol (×2); P4.26: keey·keey (×2) · f3r: P.4: cham·cham (×2) · f4r: P.8: shol·shol (×2); P.12: chaiin·chaiin (×2) · f4v: P.3: sho·sho (×2) · f5v: P.3: daiin·daiin (×2) · f6r: P.2: chor·chor (×2) · f6v: P.16: cthar·cthar (×2) · f7v: P.7: dol·dol (×2) · f8r: P1.4: chor·chor (×2); P3.19: shol·kaiin·shol·kaiin (ABAB) · f8v: P.5: chol·chol (×2); P.8: chol·chol·chol (×3) · f9v: P.7: chol·chol (×2) · {f10r, f11v}: P.3: dy·dy (×2) · f11r: P.5: shor·shor (×2) · f14r: P.10: dy·dy (×2); P.13: kchy·kchy (×2) · f14v: P.6: dy·dy·dy (×3); P.7: dy·dy (×2) · f15v: P.5: chor·chor (×2); P.7: sho·sho (×2); P.9: chol·chol (×2) · f16v: P.9: okaiin·okaiin (×2) · f17v: P.13: chol·chol (×2) · f18r: P.6: dar·dar (×2) · f18v: P.2: qokchy·qokchy (×2); P.3: qoky·qoky (×2) · {f19v, f21v, f53v}: P.4: daiin·daiin (×2) · f20r: P.13: chor·chor (×2) · f23r: P.5: ol·ol (×2) · f24v: P.9: chol·chol (×2); P.14: sho·sho (×2) · {f25r, f25v}: P.5: daiin·daiin (×2) · f26r: P.5: eedy·eedy (×2); P.9: dy·dy (×2) · f26v: P.5: qotedy·qotedy (×2) · f27v: P.2: shy·shy (×2); P.7: sho·sho (×2) · f28r: P.2: otchor·otchor (×2); P.3: cthol·cthol (×2) · f29r: P.6: shor·shor (×2) · f29v: P.2: chol·chol (×2); P.3: chol·chol (×2) · f30r: P.11: cheor·chey·cheor·chey (ABAB); P.12: ckhey·ckhey (×2) · f31r: P.10: okedy·okedy (×2) · f32v: P.9: daiin·daiin (×2) · f33r: P.2: otar·otar (×2); P.6: okaiin·okaiin (×2) · f33v: P.3: dy·dy (×2); P.6: chdy·chdy (×2); P.8: dy·dy (×2) · f34r: P.5: shedy·shedy (×2) · f35v: P.12: daiin·daiin (×2); P.21: chor·chor (×2) · f37v: P.19a: daiin·daiin (×2) · f38r: P.2: otaiin·otaiin (×2) · f38v: P.6: dain·dain (×2) · f40r: P.5: ar·ar (×2); P.9: okaiin·okaiin·okaiin (×3) · f41r: P.3: qokedy·qokedy (×2) · f42r: P2.13: shol·shol (×2); P3.21: chol·chol (×2) · f42v: P.3: chol·chol (×2) · f43r: P.3: yty·yty (×2) · f43v: P.13: am·am (×2) · f44r: P.10: choky·choky (×2) · f44v: P.3: cthy·cthy (×2); P.11: chol·chol (×2) · f45r: P.2: chol·chol (×2); P.4: ykeol·ykeol (×2) · f45v: P.3: qotol·qotol (×2); P.6: dy·dy (×2) · f46r: P.4: sheky·sheky (×2) · f46v: P.3: shdy·shdy (×2); P.7: chedy·chedy (×2) · f47r: P.6: shol·shol (×2); P.7: chol·chol·chol (×3); P.11: daiin·daiin (×2) · f47v: P.9: chol·chol (×2); P.12: cho·cho (×2); P.12: chy·chy (×2) · f48v: P.10: ar·ar (×2) · f49r: P.3: dchor·dchor (×2); P.10: shor·shor (×2) · f50r: P.5: qokchdy·qokchdy (×2) · f50v: P.5: chkedy·chkedy (×2); P.9: otaiin·otaiin (×2) · f54r: P.2: otchey·otchey (×2); P.7: dam·dam (×2); P.9: s·s (×2); P.10: chol·chol (×2) · f55r: P.6: kedy·kedy (×2) · f55v: P.9: or·or (×2) · f56r: P.1: chy·chy (×2); P.2: chy·chy (×2) · f56v: P.3: chol·chol (×2); P.15: chol·chol (×2); P.16: chol·chol (×2) · f57v: R1.1: okal·okal (×2) · f58r: P.5: otar·otar (×2); P.27: chear·chear (×2) · f58v: P1.1: opaiin·opaiin (×2); P1.9: qokaiin·qokaiin (×2); P1.17: al·al (×2) · f66r: R.5: qokeody·qokeody (×2); R.19: daiin·daiin (×2) · f66v: P.12: kal·kal (×2) · f67r1: R.1: dar·dar (×2) · f67r2: P.2: ykchey·ykchey (×2) · f68v1: C.1: otol·otol (×2); C.1: dy·dy (×2); C.1: dair·dair (×2); C.1: shes·shes (×2) · f68v2: C.1: otychdy·otychdy (×2); C.1: ockheey·ockheey (×2); C.1: chy·chy (×2) · f68v3: O.1: dy·dy (×2) · f69v: C.1: okar·okar (×2); C.3: oteey·oteey (×2) · f70r1: C.3: dal·choekeey·dal·choekeey (ABAB); C.3: choekeey·dal·choekeey·dal (ABAB); I.1: al·al (×2) · f70r2: P.7: daiin·daiin (×2); P.9: shol·shol (×2) · f72r1: R1.1: otam·otam (×2); R3.1: o·o (×2) · f72r3: R3.1: chedy·chedy (×2) · f72v2: R1.1: olal·olal (×2); R3.1: al·al (×2) · f75r: P.5: ol·ol (×2); P.13: qokedy·qokedy·qokedy·qokedy (×4+); P.34: otar·otar (×2); P.35: dar·dar (×2); P.36: dar·dar (×2); P.38: qokeedy·qokeedy (×2); P.38: qokedy·qokedy (×2) · f75v: P1.8: qokedy·qokedy (×2); P2.14: qol·qol (×2); P2.15: ol·shey·ol·shey (ABAB); P2.18: chedy·qol·chedy·qol (ABAB); P2.19: qokeey·qokeey (×2); P2.20: qokedy·qokedy (×2); P3.29: daiin·daiin (×2); P3.33: olkedy·olkedy (×2) · f76r: R.5: al·al (×2); R.11: ar·aiin·ar·aiin (ABAB); R.14: qokeey·qokeey (×2); R.14: shedy·shedy (×2); R.17: chedy·chedy (×2); R.21: sheey·sheey (×2); R.22: shedy·shedy (×2); R.26: shedy·shedy (×2); R.46: or·or (×2) · f76v: P.23: shedy·shedy (×2) · f77r: P.1: qopchedy·qopchedy (×2); P.9: qoteedy·qoteedy (×2); P.11: qokeedy·qokeedy (×2); P.21: qokeedy·qokeedy (×2); P.23: qotedy·qotedy (×2); P.26: qokaiin·qokaiin (×2); P.34: qokeedy·qokeedy (×2) · f77v: P.1: qotedy·qotedy (×2); P.30: qokain·qokain (×2); P.34: qokal·qokal (×2) · f78r: P.5: qokedy·qokedy (×2); P.28: ol·ol (×2); P.33: daiin·daiin (×2); P.34: lchedy·lchedy (×2) · f78v: P.2: dal·dal (×2); P.18: qol·qol (×2) · f79r: P.18: otain·otain (×2); P.21: shar·shar (×2); P.37: ol·ol (×2); P.41: ol·ol (×2) · f79v: P.4: qokeedy·qokeedy (×2); P.19: qokedy·qokedy·qokedy (×3); P.32: ol·ol (×2); P.39: or·or (×2) · f80r: P.3: qokal·qokal (×2); P.9: okain·okain (×2); P.32: qokaiin·qokaiin (×2) · f80v: P.4: qol·qol (×2); P.8: qokchdy·qokchdy (×2); P.9: tal·tal (×2); P.29: olkain·olkain (×2); P.35: qol·qol (×2) · f81r: P.4: ol·ol (×2); P.5: ol·ol·ol (×3) · f81v: P.13: ytedy·ytedy (×2); P.18: qokedy·qokedy (×2); P.21: lshedy·lshedy (×2) · f82r: P2.17: shedy·shedy (×2); P2.28: qoty·qoty (×2) · f82v: P.2: shedy·shedy (×2); P.3: qotedy·qotedy (×2); P.4: chedy·chedy (×2) · f83r: P.27: shckhedy·shckhedy (×2) · f83v: P2.11: chedy·chedy (×2); P2.16: qokeedy·qokeedy (×2) · f84r: P.10: qokeedy·qokeedy (×2); P.19: ar·ar (×2); P.34: okedy·okedy (×2) · f84v: P.12: okedy·okedy (×2); P.23: chedy·chedy (×2); P.33: shedy·ol·shedy·ol (ABAB) · f85r1: P.29a: chdy·chdy (×2) · f85r2: P.6: or·or (×2); C2.1: ar·ar (×2) · {f85v2, fRos}: V1.1: otar·otar (×2); V2.1: al·al (×2) · f86v3: P1.3: ytaiin·ytaiin·ytaiin (×3); P1.6: ykaiin·ykaiin (×2) · f86v4: P.1: ol·ol (×2); P.2: ol·ol (×2) · f86v5: P.2: otam·otam (×2); P.18: oty·oty (×2) · f86v6: P.42: otal·otal (×2) · f87v: P.12: or·or (×2) · f88r: P2.7: qoekol·qoekol (×2); P3.12: qokol·qokol (×2) · f89r2: P1.3: daiin·daiin·daiin (×3) · f89v1: P1.10: ykeey·ykeey (×2) · f89v2: P1.4: l·l (×2) · f93r: P.20: os·os (×2) · f93v: P.4: chol·chol (×2) · f95r1: P.2: chdy·chdy (×2); P.3: chekaiin·chekaiin (×2) · f95r2: P.6: chdy·chdy (×2) · f95v1: P.10: chedaiin·chedaiin (×2) · f99r: P3.12: ckhey·ckhey (×2) · f99v: P3.10: okolaiin·okolaiin (×2); P3.11: ol·ol (×2); P3.11c: okeol·okeol (×2) · f100r: P1.2: daiin·daiin (×2); P2.6: shol·shol (×2) · f101r1: P.4: okeey·okeey (×2); P.7: otaiin·otaiin (×2); P.8: chol·chol (×2) · f101v2: P.1: or·or (×2) · f102r1: P.6: chol·chol (×2) · f102r2: P.13: oky·oky (×2) · f102v1: P1.6: cheol·cheol (×2) · f102v2: P1.3: okeol·okeol (×2); P2.15: okey·okey (×2) · f103r: P.37: qokeedy·qokeedy (×2); P.45: qokeedy·qokeedy (×2); P.46: qokeey·qokeey (×2); P.48: qokeey·qokeey (×2); P.53: qokeey·qokeey (×2) · f103v: P.1: qokeey·qokeey (×2); P.7: shedy·shedy (×2); P.15: otain·otain (×2); P.23: ar·ar (×2); P.24: otain·otain (×2); P.36a: chey·chey (×2); P.39: lshey·lshey (×2); P.42: ar·ar (×2) · f104v: P.11: qokol·qokol (×2); P.15: qotcheo·qotcheo (×2); P.27: sheol·sheol·sheol (×3); P.30: ar·ar (×2); P.32: lcheedy·lcheedy (×2); P.44: okeey·okeey (×2) · f105r: P2.12: chedy·chedy (×2) · f105v: P.12: ar·ar (×2); P.30: otair·otair (×2) · f106r: P.2: chedy·chedy (×2); P.45: okain·okain (×2) · f106v: P.29: otaiin·otaiin (×2); P.43: al·al (×2) · f107r: P.39: cheol·cheol (×2); P.40: okal·okal (×2); P.51: otal·otal (×2) · f107v: P.14: qokal·qokal (×2); P.20: kal·kal (×2); P.38: oteey·oteey (×2); P.44: qokeey·qokeey (×2); P.47: qokey·qokey (×2) · f108r: P.6: qokeey·qokeey (×2); P.26: qokedy·qokedy (×2); P.31: qokedy·qokedy (×2); P.33: okedy·okedy (×2); P.48: qokeedy·qokeedy (×2); P.49: qokeedy·qokeedy (×2); P.49: lkedy·lkedy (×2) · f108v: P.8: okeedy·okeedy (×2); P.35: chal·chal (×2); P.35: al·al (×2); P.37: qokeedy·qokeedy (×2); P.39: qokeedy·qokeedy·qokeedy (×3); P.39: qokeey·qokeey (×2); P.44: qokeedy·qokeedy (×2); P.45: qokeey·qokeey (×2); P.46: lchedy·lchedy (×2); P.51: qokeedy·qokeedy (×2) · f111r: P.2: okeey·okeey (×2); P.9: chedy·chedy (×2); P.11: lkeedy·lkeedy (×2); P.18: qokeedy·qokeedy (×2); P.20: qokeey·qokeey (×2); P.45: ain·ain (×2); P.45: lkeey·lkeey (×2) · f111v: P.5: chedy·chedy (×2); P.36: ar·ar (×2); P.42: chedy·chedy (×2) · f112r: P.3: oteedy·oteedy (×2); P.24: otedy·otedy (×2); P.35: ar·ar (×2) · f112v: P.16: qokeey·qokeey (×2) · f113r: P.5: chedy·chedy (×2); P.11: chor·chor (×2) · f113v: P.10: ar·ar (×2); P.15: ar·ar (×2); P.22: okaiin·okaiin (×2); P.31: otaiin·otaiin (×2); P.42: aiin·aiin (×2) · f114r: P1.16: dair·dair (×2); P1.17: daiin·daiin (×2); P2.38: aiin·aiin (×2) · f114v: P.14: qopchedy·qopchedy (×2) · f115r: P.17: daiin·daiin (×2); P.41: qokain·qokain (×2); P.42: qokchedy·qokchedy (×2) · f115v: P.22: qokeedy·qokeedy (×2); P.44: qokchey·qokchey (×2) · f116r: P.2: okeey·okeey (×2); P.25: ain·ain (×2); Q.41: shar·shar (×2) · f10r: dy·dy-Dopplung P.3 (Emphase).; Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4; Zodiak-Register: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung; f30r P.11: cheor·chey·cheor·chey — ABAB-Verflechtung (Typ E, alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_
+- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (×2); P2.7: cfhoaiin·cfhoaiin (×2); P3.15: chol·chol (×2); P4.26: keey·keey (×2) · f2r: P.10: saiin·saiin (×2) · {f2v, f25r, f25v}: P.5: daiin·daiin (×2) · f3r: P.4: cham·cham (×2) · f4r: P.8: shol·shol (×2); P.12: chaiin·chaiin (×2) · f4v: P.3: sho·sho (×2) · f5v: P.3: daiin·daiin (×2) · f6r: P.2: chor·chor (×2) · f6v: P.16: cthar·cthar (×2) · f7v: P.7: odaiin·odaiin (×2); P.7: dol·dol (×2); P.7: aiin·aiin (×2) · f8r: P1.4: chor·chor (×2); P3.19: shol·kaiin·shol·kaiin (ABAB) · f8v: P.5: chol·chol (×2); P.8: chol·chol·chol (×3) · f9r: P.9: chodykchy·chodykchy (×2) · {f10r, f11v}: P.3: dy·dy (×2) · f11r: P.5: shor·shor (×2) · f14r: P.10: dy·dy (×2); P.13: kchy·kchy (×2) · f14v: P.6: dy·dy·dy (×3); P.7: dy·dy (×2) · f15v: P.5: chor·chor (×2); P.7: chy·chy (×2); P.7: tor·tor (×2); P.9: chol·chol (×2) · f16v: P.9: okaiin·okaiin (×2) · f17r: P.10: y·y (×2) · f17v: P.13: chol·chol (×2) · f18r: P.6: dar·dar (×2) · f18v: P.2: qokchy·qokchy (×2); P.3: qoky·qoky (×2); P.5: om·om (×2) · {f19v, f21v, f53v}: P.4: daiin·daiin (×2) · f20r: P.5: opchey·opchey (×2); P.13: chor·chor (×2) · f23r: P.1: daiin·daiin (×2); P.5: ol·ol (×2) · f24v: P.3: chcth·chcth (×2); P.14: sho·sho (×2) · f26r: P.5: eedy·eedy (×2); P.9: dy·dy (×2) · f26v: P.5: qotedy·qotedy (×2) · f27v: P.2: shy·shy (×2) · f28r: P.2: otchor·otchor (×2); P.3: cthol·cthol (×2) · f29r: P.6: shor·shor (×2) · f29v: P.2: chol·chol (×2); P.3: chol·chol (×2) · f30r: P.11: cheor·chey·cheor·chey (ABAB); P.12: ckhey·ckhey (×2) · f31r: P.10: okedy·okedy (×2) · f32v: P.9: daiin·daiin (×2) · f33r: P.6: okaiin·okaiin (×2) · f33v: P.6: chdy·chdy (×2); P.8: dy·dy (×2) · f34r: P.5: shedy·shedy (×2) · f35v: P.12: daiin·daiin (×2); P.21: chor·chor (×2) · f37v: P.19a: daiin·daiin (×2); P.20: daiin·daiin (×2) · f38r: P.2: otaiin·otaiin (×2) · f38v: P.6: dain·dain (×2) · f39r: P.2: dair·dair (×2) · f40r: P.5: ar·ar (×2); P.9: okaiin·okaiin·okaiin (×3) · f41r: P.3: qokedy·qokedy (×2) · f42r: P2.13: shol·shol (×2); P3.21: chol·chol (×2) · f42v: P.3: chol·chol (×2) · f43r: P.3: yty·yty (×2) · f43v: P.4: qocthedy·qocthedy (×2) · f44r: P.6: qotchy·qotchy (×2); P.10: choky·choky (×2) · f44v: P.3: cthy·cthy (×2); P.8: ol·ol (×2); P.11: chol·chol (×2) · f45r: P.2: chol·chol (×2); P.4: ykeol·ykeol (×2) · f45v: P.3: qotol·qotol (×2); P.6: dy·dy (×2) · f46r: P.4: sheky·sheky (×2) · f46v: P.7: chedy·chedy (×2) · f47r: P.6: shol·shol (×2); P.7: chol·chol·chol (×3); P.11: daiin·daiin (×2) · f47v: P.9: chol·chol (×2); P.12: chy·chy (×2) · f49r: P.3: dchor·dchor (×2); P.10: shor·shor (×2) · f50r: P.5: qokchdy·qokchdy (×2) · f50v: P.9: otaiin·otaiin (×2) · f51r: P.11: otam·otam (×2); P.12: pchodal·pchodal (×2) · f54r: P.2: otchey·otchey (×2); P.7: dam·dam (×2); P.9: s·s (×2); P.10: chol·chol (×2) · f54v: P.2: n·n (×2) · f55r: P.6: kedy·kedy (×2) · f55v: P.8: qokaiin·qokaiin (×2); P.8: talody·okary·talody·okary (ABAB); P.9: or·or (×2) · f56r: P.1: chy·chy·chy (×3) · f56v: P.3: chol·chol (×2); P.15: chol·chol (×2); P.16: chol·chol (×2) · f57r: P.2: odaiin·shey·odaiin·shey (ABAB) · f57v: R1.1: okal·okal (×2) · f58r: P.5: otar·otar (×2); P.27: chear·chear (×2) · f58v: P1.1: opaiin·opaiin (×2); P1.9: qokaiin·qokaiin (×2); P1.17: al·al (×2) · f66r: R.5: qokeody·qokeody (×2); R.11: kardy·kardy (×2); R.13: hy·daiin·hy·daiin (ABAB); R.15: l·l (×2); R.15: sheor·sheor (×2); R.19: daiin·daiin (×2) · f66v: P.12: kal·kal (×2) · f67r1: P.2: keeodal·keeodal (×2); R.1: dar·dar (×2) · f67r2: P.2: ykchey·ykchey (×2); P.3: ar·ar (×2) · f67v1: Y.1: otch·otch (×2) · f68r1: P.1: okchoal·okchoal (×2); Y.1: okardy·okardy (×2) · f68r2: P.4: dcholal·dcholal (×2) · f68v1: C.1: cthody·cthody (×2); C.1: dy·dy (×2) · f68v2: C.1: sary·sary (×2) · f68v3: O.1: dy·dy (×2); I.1: orol·orol (×2); B.2: olekeey·dy·olekeey·dy (ABAB) · f69v: C.1: okar·okar (×2); C.3: oteey·oteey (×2) · f70r1: C.1: s·s (×2); C.3: ytar·ytory·ytar·ytory (ABAB); I.1: al·al (×2) · f70r2: C.1: aiin·aiin (×2); C.4: s·s (×2); C.4: oteody·oteody (×2); C.4: chey·chey (×2); C.4: air·air (×2); P.2: al·al (×2); P.7: daiin·daiin (×2); P.9: shol·shol (×2) · f70v2: R2.1: ar·ar (×2) · f72r1: R3.1: o·o (×2) · f72r3: R3.1: chedy·chedy (×2) · f72v2: R1.1: olal·olal (×2); R3.1: al·al (×2) · f72v3: S1.8: ofaiin·ofaiin (×2) · f75r: P.5: ol·ol (×2); P.13: qokedy·qokedy·qokedy·qokedy (×4+); P.30: qokey·qokey (×2); P.34: otar·otar (×2); P.35: dar·dar (×2); P.36: dar·dar (×2); P.38: qokeedy·qokeedy (×2); P.38: qokedy·qokedy (×2) · f75v: P1.8: qokedy·qokedy (×2); P2.12: kedy·kedy (×2); P2.14: qol·qol (×2); P2.15: ol·shey·ol·shey (ABAB); P2.18: chedy·qol·chedy·qol (ABAB); P2.19: qokeey·qokeey (×2); P2.20: qokedy·qokedy (×2); P3.29: dain·dain (×2); P3.33: olkedy·olkedy (×2) · f76r: R.5: al·al (×2); R.14: qokeey·qokeey (×2); R.14: shedy·shedy (×2); R.17: chedy·chedy (×2); R.22: shedy·shedy (×2); R.26: shedy·shedy (×2); R.27: chedy·chedy (×2); R.46: or·or (×2) · f76v: P.23: shedy·shedy (×2); P.27: chlaiiin·chlaiiin (×2); P.28: lchedy·lchedy (×2) · f77r: P.1: qopchedy·qopchedy (×2); P.9: qoteedy·qoteedy (×2); P.11: qokeedy·qokeedy (×2); P.21: qokeedy·qokeedy (×2); P.23: qotedy·qotedy (×2); P.26: qokaiin·qokaiin (×2); P.34: qokeedy·qokeedy (×2) · f77v: P.1: qotedy·qotedy (×2); P.30: dary·dary (×2); P.34: qokal·qokal (×2) · f78r: P.5: qokedy·qokedy (×2); P.33: daiin·daiin (×2); P.34: lchedy·lchedy (×2) · f78v: P.2: dal·dal (×2); P.18: qol·qol (×2); P.29: ary·ary (×2) · f79r: P.12: sal·sal (×2); P.18: otain·otain (×2); P.21: shar·shar (×2); P.33: ol·ol (×2); P.37: ol·ol (×2); P.41: ol·ol (×2) · f79v: P.4: qokeedy·qokeedy (×2); P.19: qokedy·qokedy·qokedy (×3); P.28: otalshdy·otalshdy (×2); P.32: ol·ol (×2); P.39: or·or (×2) · f80r: P.3: qokal·qokal (×2); P.20: ol·ol (×2); P.24: y·y (×2); P.27: shey·shey (×2); P.27: alom·alom (×2); P.32: qokain·qokain (×2); P.37: olkeey·qokal·olkeey·qokal (ABAB) · f80v: P.1: y·y (×2); P.4: qol·qol (×2); P.8: qokchdy·qokchdy (×2); P.9: tal·tal (×2); P.29: olkain·olkain (×2); P.35: qol·qol (×2) · f81r: P.4: ol·ol (×2); P.5: ol·ol·ol (×3) · f81v: P.13: ytedy·ytedy (×2); P.18: qokedy·qokedy (×2); P.19: chy·chy (×2); P.21: lshedy·lshedy (×2) · f82r: P2.17: shedy·shedy (×2); P2.28: qoty·qoty·qoty (×3) · f82v: P.2: shedy·shedy (×2); P.3: qotedy·qotedy (×2); P.4: chedy·chedy (×2); P.10: rol·rol (×2); P.11: tedy·tedy (×2); P.23: shedy·shedy (×2); P.29: shty·shty (×2) · f83r: P.7: qoteedy·qoteedy (×2); P.18: shedy·shedy (×2); P.27: shckhedy·shckhedy (×2) · f83v: P2.11: chedy·chedy (×2); P2.15: qokaiin·qokaiin (×2); P2.15: qokal·qokaoy·qokal·qokaoy (ABAB); P2.16: qokeedy·qokeedy (×2); P2.21: chey·chey (×2) · f84r: P.4: ol·ol (×2); P.4: olkedy·olkedy (×2); P.10: qokeedy·qokeedy (×2); P.11: ol·ol (×2); P.13: qoty·qoty (×2); P.15: oroly·oroly (×2); P.34: okedy·okedy (×2) · f84v: P.12: okedy·okedy (×2); P.23: chedy·chedy·chedy·chedy (×4+) · f85r1: P.29a: chdy·chdy (×2) · f85r2: P.6: or·or (×2); C2.1: ar·ar (×2) · {f85v2, fRos}: V1.1: otar·otar (×2); V2.1: al·al (×2) · f86v3: P1.3: ytaiin·ytaiin·ytaiin (×3); P1.6: ykaiin·ykaiin (×2) · f86v4: P.4: cheockhy·cheockhy (×2) · f86v5: P.2: otam·otam·otam (×3); P.18: oty·oty (×2) · f86v6: P.19: qokaiin·cholkar·qokaiin·cholkar (ABAB); P.42: otal·otal (×2) · f87v: P.12: or·or (×2) · f88r: P2.7: qoekol·qoekol (×2); P3.12: qokol·qokol (×2) · f89r1: P1.5: daiin·daiin (×2) · f89r2: P1.3: daiin·daiin·daiin (×3); P3.8: shody·shody (×2); P3.13: chey·daiin·chey·daiin (ABAB) · f89v1: P1.10: ykeey·ykeey (×2) · f89v2: P1.3: ch·ch (×2); P2.6: dar·dar (×2); P2.6: dal·dal (×2); P2.7: opodaiin·opodaiin (×2); P2.7: sary·sary (×2); P2.7: aiin·aiin (×2) · f90v1: P.4: cthey·qoky·cthey·qoky (ABAB) · f93v: P.4: chol·chol (×2) · f95r1: P.2: chdy·chdy (×2); P.3: chekaiin·chekaiin (×2) · f95r2: P.6: chdy·chdy (×2) · f99r: P3.12: ckhey·ckhey (×2); P4.17: sh·sh (×2) · f99v: P3.10: okolaiin·okolaiin (×2); P3.11: ol·ol (×2); P3.11c: okeol·okeol (×2) · f100r: P1.1: sheey·sheey (×2); P1.2: daiin·daiin (×2); P2.6: shol·shol (×2) · f101r1: P.3: dar·am·dar·am (ABAB); P.4: okeey·okeey (×2); P.7: otaiin·otaiin (×2); P.7: qokchey·qokchey (×2); P.8: chol·chol (×2) · f102r1: P.6: chol·chol (×2) · f102r2: P.13: oky·oky (×2) · f102v2: P1.3: okeol·okeol (×2); P1.6: okear·okear (×2); P2.15: okey·okey (×2) · f103r: P.1: dy·dy (×2); P.2: sal·sal (×2); P.6: qot·qot (×2); P.37: qokeedy·qokeedy (×2); P.45: qokeedy·qokeedy (×2); P.46: qokeey·qokeey (×2); P.48: qokeey·qokeey (×2); P.53: qokeey·qokeey (×2) · f103v: P.1: qokeey·qokeey (×2); P.7: shedy·shedy (×2); P.15: otain·otain (×2); P.23: ar·ar (×2); P.24: otain·otain (×2); P.25: oteedy·oteedy (×2); P.36a: chey·chey (×2); P.39: lshey·lshey (×2); P.42: ar·ar (×2) · f104r: P.7: okar·ar·okar·ar (ABAB) · f104v: P.11: qokol·qokol (×2); P.15: qotcheo·qotcheo (×2); P.27: sheol·sheol·sheol (×3); P.30: ar·ar (×2); P.32: lcheedy·lcheedy (×2); P.44: okeey·okeey (×2) · f105r: P1.7: raiin·aiirody·raiin·aiirody (ABAB); P2.12: chedy·chedy (×2); P2.27: opair·kechedy·opair·kechedy (ABAB) · f105v: P.12: ar·ar (×2); P.30: otair·otair (×2) · f106r: P.2: chedy·chedy (×2); P.29: char·aiiny·char·aiiny (ABAB); P.45: okain·okain (×2) · f106v: P.31: olcham·olcham (×2); P.43: al·al (×2) · f107r: P.22: okair·lldy·okair·lldy (ABAB); P.39: cheol·cheol (×2); P.40: okal·okal (×2); P.48: kal·kal (×2); P.51: otal·otal (×2) · f107v: P.14: qokal·qokal (×2); P.32: qokam·qokam (×2); P.38: oteey·oteey (×2); P.44: qokeey·qokeey (×2); P.47: qokey·qokey (×2) · f108r: P.6: qokeey·qokeey (×2); P.26: qokedy·qokedy (×2); P.31: qokedy·qokedy (×2); P.33: okedy·okedy (×2); P.48: qokeedy·qokeedy (×2); P.49: qokeedy·qokeedy (×2); P.49: lkedy·lkedy (×2) · f108v: P.8: okeedy·okeedy (×2); P.35: chal·chal (×2); P.35: al·al (×2); P.37: qokeedy·qokeedy (×2); P.39: qokeedy·qokeedy·qokeedy (×3); P.39: qokeey·qokeey (×2); P.43: shey·shey (×2); P.44: qokeedy·qokeedy (×2); P.45: qokeey·qokeey (×2); P.46: lchedy·lchedy (×2); P.51: qokeedy·qokeedy (×2) · f111r: P.2: okeey·okeey (×2); P.9: chedy·chedy (×2); P.11: lkeedy·lkeedy (×2); P.18: qokeedy·qokeedy (×2); P.20: qokeey·qokeey (×2); P.42: chedy·chedy (×2); P.45: ain·ain (×2); P.45: lkeey·lkeey·lkeey (×3); P.51: qokal·qokal (×2) · f111v: P.2: qokedam·chy·qokedam·chy (ABAB); P.5: lol·lol (×2); P.12: tar·tar (×2); P.36: ar·ar (×2); P.42: chedy·chedy (×2) · f112r: P.3: oteedy·oteedy (×2); P.17: am·am (×2); P.24: otedy·otedy (×2); P.34: opary·opary (×2); P.35: ar·ar (×2); P.44: ar·ar (×2) · f112v: P.16: qokeey·qokeey (×2); P.43: oeeal·oeeal (×2); P.43: chol·chol (×2) · f113r: P.1: chedy·chedy (×2); P.5: chedy·chedy (×2); P.11: chor·chor (×2); P.30: opy·opy (×2) · f113v: P.5: al·al (×2); P.10: ar·ar (×2); P.15: ar·ar (×2); P.22: okaiin·okaiin (×2); P.31: otaiin·otaiin (×2) · f114r: P1.11: chocfhdy·chocfhdy (×2); P1.16: dair·dair (×2); P1.24: cphy·dair·cphy·dair (ABAB); P1.29: otchedy·qoty·otchedy·qoty (ABAB) · f114v: P.14: qopchedy·qopchedy (×2); P.24: aiin·am·aiin·am (ABAB) · f115r: P.17: daiin·daiin (×2); P.36: chody·chody (×2); P.41: qokain·qokain (×2); P.42: qokchedy·qokchedy (×2) · f115v: P.22: qokeedy·qokeedy (×2); P.44: qokchey·qokchey (×2) · f116r: P.2: okeey·okeey (×2); P.25: ain·ain (×2); Q.41: shar·shar (×2) · f10r: dy·dy-Dopplung P.3 (Emphase).; Doppel: f4r,f6r,f8v P.5,f10r; Tripel: f5v P.3; f8v P.8 (chol·chol·chol, H/C/F/U 4/4) — Tripel; Vierfach: f8r P3.19; daiin·daiin (Doppelurteil): f19v P.4; Zodiak-Register: otam·otam·chotam f72r1 R1 (dreistufige Nominal-Intensivierung) + otaiin·otain f72r1 S1.8 (Kurzform-Paradigmawiederholung); f29r P.6: shor·shor — shor-Dopplung; f30r P.11: cheor·chey·cheor·chey — ABAB-Verflechtung (Typ E, alle H/C/F einig). _Rahmungsvariante (1 Beleg, f24r P.16): dal·dam·dal = doppelte Schwäche rahmt Blutbefund — Sandwich-Analogon zu R15-Typ-B-Dopplung (ex R54, v8.1)_
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -8444,7 +8621,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Kandidat
 - **Name / Fokus:** {plant}-Marker am Paragraphenanfang — neue Strukturvariante in Quire C
 - **Formale Syntax und Bedingung:** Quires A+B: {plant} nie am Paragraphenanfang; Quire C: {plant} in Anfangsposition → Illustration rahmt nachfolgenden Kolophon
-- **Empirische Evidenz:** {f1v, f2r, f2v, f3r, f3v, f4r, f4v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f19r, f19v, f20v, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f36r, f37r, f37v, f38r, f38v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire A) · {f18v, f36v}: {plant}-Marker am Paragraphenanfang (Quire A) · {f26r, f26v, f31r, f33r, f39r, f39v, f41r, f41v, f42r, f42v, f44r, f44v, f45v, f46v, f47r, f47v, f48v, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53r, f53v, f54r, f54v, f55v, f56r, f56v, f57r, f65v, f66v, f67v2, f87r, f87v, f88r, f88v, f89r1, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95v2, f96r, f96v, f99r, f99v, f100r, f101v2, f102r1, f102v1}: Kein {plant}-Marker am Paragraphenanfang (konform Quire B) · f33v: Kein {plant}-Marker in Paragraphenanfangsposition (P.1–P.11); alle Marker in medialer oder terminaler Paragraphenposition — konform mit dem pre-Quire-C-Muster. P.6 realisiert die dokumentierte Schlussformel-Variante (= unmittelbar vor {plant}); strukturell parallel zu f2r P.7, f11v P.6, f13v P.10 u. a. · f34r: {plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E. · {f40r, f40v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire ?) · {f43v, f48r, f89r2, f89v2, f90r1, f102v2}: {plant}-Marker am Paragraphenanfang (Quire B) · f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
+- **Empirische Evidenz:** {f1v, f2r, f2v, f3r, f3v, f4r, f4v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f19r, f19v, f20v, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f36r, f37r, f37v, f38r, f38v}: Kein {plant}-Marker am Paragraphenanfang (konform Quire A) · {f18v, f36v}: {plant}-Marker am Paragraphenanfang (Quire A) · {f26r, f26v, f31r, f33r, f39r, f39v, f40r, f40v, f41r, f41v, f42r, f42v, f44r, f44v, f45v, f46v, f47r, f47v, f48v, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53r, f53v, f54r, f54v, f55v, f56r, f56v, f57r, f65v, f66v, f67v2, f87r, f87v, f88r, f88v, f89r1, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95v2, f96r, f96v, f99r, f99v, f100r, f101v2, f102r1, f102v1}: Kein {plant}-Marker am Paragraphenanfang (konform Quire B) · f33v: Kein {plant}-Marker in Paragraphenanfangsposition (P.1–P.11); alle Marker in medialer oder terminaler Paragraphenposition — konform mit dem pre-Quire-C-Muster. P.6 realisiert die dokumentierte Schlussformel-Variante (= unmittelbar vor {plant}); strukturell parallel zu f2r P.7, f11v P.6, f13v P.10 u. a. · f34r: {plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy= — konform mit dem beobachteten Muster in Quire E. · {f43v, f48r, f89r2, f89v2, f90r1, f102v2}: {plant}-Marker am Paragraphenanfang (Quire B) · f18v P.10: {plant}yko.dshy.dair.ykol.dom= — Anfangspositionierung; 0 Belege in Quires A+B
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A
 
@@ -8634,7 +8811,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **3×daiin-Konzentration** in einer Zeile
 - **Formale Syntax und Bedingung:** 3× daiin-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-Konzentration; Unterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt Zeilendichte; Unterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit
-- **Empirische Evidenz:** {f5v, f38v, f46r}: P.3: 3× daiin · f25v: P.2: 3× daiin · f32v: P.9: 3× daiin · f39r: P.14: 3× daiin · f53v: P.4: 3× daiin · f75v: P3.29: 3× daiin · f89r2: P1.3: 4× daiin; P3.9: 3× daiin · f101r1: P.8: 5× daiin · f101v2: P.4: 3× daiin; P.6: 3× daiin · f30v; f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin (H/C/F/U konsistent)
+- **Empirische Evidenz:** {f5v, f38v, f46r}: P.3: 3× daiin · f25v: P.2: 3× daiin · f32v: P.9: 3× daiin · f39r: P.14: 3× daiin · f53v: P.4: 3× daiin · f89r2: P1.3: 4× daiin; P3.9: 3× daiin · f101r1: P.8: 5× daiin · f101v2: P.4: 3× daiin; P.6: 3× daiin · f30v; f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin (H/C/F/U konsistent)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -8654,7 +8831,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:**; **irregular** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit); **horizontal-bilateral** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe); **vertical** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS); **horizontal-multi** (Interweaved: jede Textzeile neben anderem Pflanzenteil); _Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_; **Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig); **Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal; **Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege); **Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** {f1v, f4v, f27r, f33r, f33v, f38v}: Farbsystem Ebene 1 inaktiv · {f2r, f3r, f3v, f6r, f7r, f7v, f37r, f37v}: Farbsystem Ebene 1 aktiv; RADIX textfrei · {f2v, f23r, f24r, f28v, f30r}: Farbsystem Ebene 1 inaktiv; Layout Typ vertical · f4r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; FOLIA textfrei (Korollar 3) · f5r: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; FOLIA textfrei (Korollar 3) · {f5v, f20r, f31v}: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f6v: Farbsystem Ebene 1 inaktiv; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f8r: Farbsystem Ebene 1 inaktiv; Layout Typ horizontal-multi; RADIX textfrei; FOLIA textfrei (Korollar 3) · f8v: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi; RADIX textfrei · f9r: Farbsystem Ebene 1 aktiv; RADIX textfrei; FOLIA textfrei (Korollar 3) · {f9v, f36r, f36v, f38r}: Farbsystem Ebene 1 inaktiv; RADIX textfrei · {f10r, f14v, f18v, f25v, f30v, f31r, f32v}: Farbsystem Ebene 1 aktiv; Layout Typ irregular · f10v: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11r: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · {f11v, f15r}: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; RADIX textfrei; FOLIA textfrei (Korollar 3) · {f13r, f24v}: Farbsystem Ebene 1 aktiv; Layout Typ vertical; RADIX textfrei; FOLIA textfrei (Korollar 3) · f13v: Farbsystem Ebene 1 inaktiv; Layout Typ vertical; RADIX textfrei; FOLIA textfrei (Korollar 3) · {f14r, f16r, f17v, f18r, f22r, f23v, f26r, f29r}: Farbsystem Ebene 1 aktiv; Layout Typ vertical · f15v: Farbsystem Ebene 1 aktiv; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · {f16v, f19v, f22v, f26v, f27v, f34r}: Farbsystem Ebene 1 aktiv · f17r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi · {f19r, f20v, f21r, f29v}: Farbsystem Ebene 1 inaktiv; Layout Typ irregular · {f21v, f25r}: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei · f28r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral · f32r: Farbsystem Ebene 1 inaktiv; Layout Typ horizontal-multi · f34v: RADIX textfrei; FOLIA textfrei (Korollar 3) · f39r: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; RADIX textfrei · f39v: Farbsystem Ebene 1 inaktiv; FOLIA textfrei (Korollar 3) · f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
+- **Empirische Evidenz:** {f1v, f4v, f27r, f33r, f33v, f38v}: Farbsystem Ebene 1 inaktiv · {f2r, f3r, f3v, f6r, f7r, f7v, f37r, f37v}: Farbsystem Ebene 1 aktiv; RADIX textfrei · {f2v, f23r, f24r, f28v, f30r}: Farbsystem Ebene 1 inaktiv; Layout Typ vertical · f4r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; FOLIA textfrei (Korollar 3) · f5r: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; FOLIA textfrei (Korollar 3) · {f5v, f20r, f31v}: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f6v: Farbsystem Ebene 1 inaktiv; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f8r: Farbsystem Ebene 1 inaktiv; Layout Typ horizontal-multi; RADIX textfrei; FOLIA textfrei (Korollar 3) · f8v: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi; RADIX textfrei · f9r: Farbsystem Ebene 1 aktiv; RADIX textfrei; FOLIA textfrei (Korollar 3) · {f9v, f36r, f36v, f38r}: Farbsystem Ebene 1 inaktiv; RADIX textfrei · {f10r, f14v, f18v, f25v, f30v, f31r, f32v}: Farbsystem Ebene 1 aktiv; Layout Typ irregular · f10v: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11r: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · {f11v, f15r}: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; RADIX textfrei; FOLIA textfrei (Korollar 3) · {f13r, f24v}: Farbsystem Ebene 1 aktiv; Layout Typ vertical; RADIX textfrei; FOLIA textfrei (Korollar 3) · f13v: Farbsystem Ebene 1 inaktiv; Layout Typ vertical; RADIX textfrei; FOLIA textfrei (Korollar 3) · {f14r, f16r, f17v, f18r, f22r, f23v, f26r, f29r}: Farbsystem Ebene 1 aktiv; Layout Typ vertical · f15v: Farbsystem Ebene 1 aktiv; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · {f16v, f19v, f22v, f26v, f27v, f34r}: Farbsystem Ebene 1 aktiv · f17r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi · {f19r, f20v, f21r, f29v}: Farbsystem Ebene 1 inaktiv; Layout Typ irregular · {f21v, f25r}: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei · f28r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral · f32r: Farbsystem Ebene 1 inaktiv; Layout Typ horizontal-multi · f34v: RADIX textfrei; FOLIA textfrei (Korollar 3) · f39r: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; RADIX textfrei · f39v: Farbsystem Ebene 1 inaktiv; FOLIA textfrei (Korollar 3) · f40r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; flos textfrei; FOLIA textfrei (Korollar 3); RADIX textfrei · f40v: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi; flos textfrei; RADIX textfrei · f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -8724,9 +8901,9 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 | Kategorie | Ergebnis |
 | --- | --- |
 | Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren) | 10 / 10 |
-| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 32 / 33 |
+| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 30 / 33 |
 | R1 qo-Nulltest f1r (0 qo- in 260 Token) | 260 / 260 |
-| Fehlschläge (Typ II) | 1 |
+| Fehlschläge (Typ II) | 3 |
 | Falsch-positiv (gesamt) | 0 |
 
 
@@ -8763,7 +8940,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** daiin
 - **Hebräisch:** דִּין
-- **Befund:** ✓ 2× Zeilenanfang in f103r; ✓ 2× Beleg in f57r
+- **Befund:** ✓ 3× Zeilenanfang in f103r; ✓ 2× Beleg in f57r
 - **Kontext:** f57r P.5: qokcho·daiin·cheeodam
 - **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)
 - **Korpus:** B
@@ -8781,7 +8958,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** dal
 - **Hebräisch:** דַּל
-- **Befund:** ✓ 4× Beleg in f103r
+- **Befund:** ✓ 3× Beleg in f103r
 - **Kontext:** pchedal, yshdal, dal (standalone)
 - **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)
 - **Korpus:** B
@@ -8822,7 +8999,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)
 - **Korpus:** A
 
-**Typ II — Interne Kohärenz (32 / 33 · 97%)**
+**Typ II — Interne Kohärenz (30 / 33 · 91%)**
 
 ### Rückwärtstest Typ II: chedy
 
@@ -8837,7 +9014,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** shedy
 - **Hebräisch:** שֶׁ+דִּי
-- **Befund:** ✓ 20× ≥18× Beleg in f103r
+- **Befund:** ✓ 18× ≥18× Beleg in f103r
 - **Kontext:** immer von Konnektoren gefolgt
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** B
@@ -8999,7 +9176,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** shol medial · sheol final (R17 Zodiak)
 - **Hebräisch:** שׁוֹל / שְׁאוֹל
-- **Befund:** ✓ 2× ≥2× Beleg in f72r1; ✓ 1× Beleg in f72r1 (prefix)
+- **Befund:** ✗ 1× in f72r1 — unter Schwelle 2; ✓ 2× Beleg in f72r1 (prefix)
 - **Kontext:** identische Verteilung wie botanische Folios; Zodiak-Register post-v7.4 → Typ II (v8.8)
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** B
@@ -9017,7 +9194,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** otam · otam · chotam (R19/R35)
 - **Hebräisch:** אוֹת+אָם · אוֹת+אָם · כֹּ+אוֹת+אָם
-- **Befund:** ✓ 1× Dopplung in f72r1; ✓ 1× Beleg in f72r1
+- **Befund:** ✗ 0× Dopplung in f72r1 — nicht belegt; ✓ 1× Beleg in f72r1
 - **Kontext:** einfach → ×2 → Komparativ ko+X; exaktes R35-Schema; semantisch kohärent: Zeichen der Mutter im Stier-dunkel-Kontext
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** B
@@ -9026,7 +9203,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** okaly= / okal= Minimalpaar (R52a)
 - **Hebräisch:** עַ+כָּל+יְ / עַ+כָּל
-- **Befund:** ✓ 4× Beleg in f72r2; ✓ 3× Beleg in f72r2
+- **Befund:** ✓ 3× Beleg in f72r2; ✓ 3× Beleg in f72r2
 - **Kontext:** identischer Stamm okal mit und ohne -y-Suffix auf demselben Ring; beweist R52a: -y ist Status-Emphaticus-Marker, kein festes Wortbildungselement
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** B
@@ -9044,7 +9221,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **Vorhersage (EVA):** dar·dar-Dopplung (R36) in kosmologischem Register
 - **Hebräisch:** דַּר·דַּר
-- **Befund:** ✓ 1× Dopplung in f18r; ✓ 1× Paragr. R.17 in f69r; ✓ 2× Paragr. R.22 in f69r
+- **Befund:** ✓ 1× Dopplung in f18r; ✓ 1× Paragr. R.17 in f69r; ✓ 1× Paragr. R.22 in f69r
 - **Kontext:** R43 erfüllt: f18r + f69r = 2 Folios, 3 Gesamtbelege → R36 ★★★ validiert; Typ A (direkt adjacent) erstmals in kosmologischem Register belegt
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** AB
@@ -9137,7 +9314,7 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 | 5 | 50 | 6 % | 3 | 0 | 41 | 6 | 0 | 0 |
 | 6 | 50 | 8 % | 4 | 0 | 44 | 2 | 0 | 1 |
 | 7 | 50 | 16 % | 8 | 0 | 38 | 4 | 0 | 1 |
-| 8 | 50 | 10 % | 5 | 0 | 41 | 4 | 1 | 0 |
+| 8 | 50 | 10 % | 5 | 0 | 40 | 5 | 1 | 0 |
 | 9 | 50 | 4 % | 2 | 0 | 45 | 3 | 1 | 0 |
 | 10 | 50 | 4 % | 2 | 0 | 42 | 6 | 0 | 0 |
 
@@ -9164,9 +9341,9 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 | H synthetisch roh (ohne GPA-1) | 3.94 bit |
 | H Manuskript (Referenz, Landini 2001) | 3.60 bit |
 | H Wort (Entropie) | 5.64 bit |
-| ΔH gesamt (gefiltert − Manuskript) | +0.338 bit |
-| ΔH GPA-1-Bias (roh − Manuskript) | +0.343 bit |
-| ΔH Grammatik (gesamt − Bias) | -0.005 bit |
+| ΔH gesamt (gefiltert − Manuskript) | +0.336 bit |
+| ΔH GPA-1-Bias (roh − Manuskript) | +0.345 bit |
+| ΔH Grammatik (gesamt − Bias) | -0.009 bit |
 | Entropie im Toleranzband (±0.2 bit) | Ja |
 
 
@@ -9174,8 +9351,8 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 
 | Kennzahl | Generiert | Corpus | Δ |
 | --- | --- | --- | --- |
-| ∅ Wortlänge | 6.51 | 5.47 | +1.04 |
-| H Graphem | 3.999 bit | 4.025 bit | -0.026 bit |
+| ∅ Wortlänge | 6.52 | 5.47 | +1.04 |
+| H Graphem | 3.999 bit | 4.022 bit | -0.023 bit |
 
 
 _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und dem echten Corpus. Kein Testkriterium — nur Generator-Diagnose._
@@ -9183,7 +9360,7 @@ _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen
 ### Befund
 
 ✓ **Protokoll BESTANDEN:** Mittlere FP-Rate 8.6 % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.
-✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = -0.005 bit — Toleranzband ±0.2 bit eingehalten. Die Grammatikregeln erklären die statistische Kompression.
+✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = -0.009 bit — Toleranzband ±0.2 bit eingehalten. Die Grammatikregeln erklären die statistische Kompression.
 
 ## IX. Verankerte Referenz-Sequenzen
 
@@ -9925,6 +10102,20 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Signale und Befunde:** massiv attestierte, aber morphologisch bislang nicht zerlegbare Formen ohne gelisteten Kopf-Stamm: okain (363×), qokain (760×), ain (239× standalone), okedy (399×), shek (38×), chl (80×), yky (55×), ockhy (48×) — s. Diskussion in Section C/G; P.7–P.13 mit medialem {plant}-Marker (R16 Typ 2)
 - **Konfidenz-Bewertung:** 2
 
+### Sprache-A-Folio: f40r
+
+- **Folio:** f40r
+- **Pflanze / Inhalt:** Jungfer im Grünen / Schwarzkümmel (Verdauung, Menstruation)
+- **Signale und Befunde:** undefined
+- **Konfidenz-Bewertung:** 3
+
+### Sprache-A-Folio: f40v
+
+- **Folio:** f40v
+- **Pflanze / Inhalt:** Zwiebel, rot und weiß (vegetativ + blühend)
+- **Signale und Befunde:** undefined
+- **Konfidenz-Bewertung:** 3
+
 ## XII. Das Randstern-System
 
 ### Randsterntyp: Rot
@@ -10023,8 +10214,8 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 | Kennzahl | Wert |
 | --- | --- |
-| TopGap-Median | 8 |
-| Top-1-Quote (TopGap > 20) | 39 % |
+| TopGap-Median | 9 |
+| Top-1-Quote (TopGap > 20) | 40 % |
 | Ambiguitätsindex (∅ Kandidaten) | 0.7 |
 | N analysiert | 300 |
 | davon distinkte Typen | 231 |
@@ -10034,16 +10225,16 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 | Regel | Häufigkeit |
 | --- | --- |
-| R40 | 45 |
-| R42 | 21 |
+| R40 | 51 |
+| R42 | 12 |
 | R8 | 6 |
+| R50 | 2 |
 | R4 | 1 |
-| R18 | 1 |
 
 
 ### Phase 1 — Befund
 
-⚠ **Kritisch:** TopGap-Median 8 (≤ 15) — das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.
+⚠ **Kritisch:** TopGap-Median 9 (≤ 15) — das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.
 
 ### Phase 2 — Generativer CUT
 
@@ -10051,9 +10242,9 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 | Kennzahl | Wert |
 | --- | --- |
-| R41-Ablehnungsquote | 2.3 % |
-| ∅ Branch-Count | 0.76 |
-| Tokens mit Verzweigung | 153 |
+| R41-Ablehnungsquote | 1.3 % |
+| ∅ Branch-Count | 0.94 |
+| Tokens mit Verzweigung | 189 |
 | Gekappt (Suchraum > Limit) | 0 |
 
 
@@ -10097,7 +10288,7 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Entzifferungssystem ist ei
 
 **Schwere:** hoch · **Status:** offen
 
-Das Entzifferungssystem beschreibt 59 Grammatikregeln und 378 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
+Das Entzifferungssystem beschreibt 59 Grammatikregeln und 391 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
 
 _Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur. Zweiphasig: Phase 1 (Lexikon-CUT, sofort umsetzbar) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil. Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige EVA-Tokens — auch nicht lexikalisierte — durch grapheme-genaue Anwendung der tatsächlich maschinenlesbar codierten Regeln. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen — bei vollständiger R1–R30-Abdeckung. Zusätzliche Kontrollmetrik (aus OP-B): Distinktquote der 1-Edit-Content-Nachbarn — Anteil der 597 Content-Paare aus der Nachbar-Selbstähnlichkeitsanalyse, die sich in zwei unabhängig bedeutungstragende Lexikoneinträge auflösen (aktuell 26 %). Der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Phase 1 (Lexikon-CUT) ist als interaktives Analysewerkzeug implementiert (siehe CUT-Test-Sektion); aktueller TopGap-Median: 8 (Seed 42, N=300, 231 distinkte Typen). Phase 2 ist mit den formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) implementiert — Regelabdeckung 3/60; alle übrigen Regeln (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken generierte Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab._
 
@@ -10123,7 +10314,7 @@ _Arbeitshypothese: Quire E könnte auf Pflanzen mit magisch-pharmakologischer Do
 
 Bestimmte Glyphen zeigen eine starke Bindung an die Zeilenposition statt an lexikalischen Gehalt: 70,5 % aller `-m`-Token stehen zeilenfinal, 71,0 % aller `p-`-Token zeileninitial. `y-` als Erstglyph ist eine reine Positions-1-Stufe (Pos. 1 = 0,141 → Pos. 2 = 0,030 → Mitte = 0,038). Der lexikonbezogene Randartefakt-Check bestätigt das Muster auf Wortebene: bei mehreren Präfixformen ist der bloße Stamm randneutral, während dieselbe Form mit vorangestelltem Präfix randextrem und fast ausschließlich zeileninitial ist — `chor` 8 % Rand vs. `ychor` 100 %, `qotchor` 86 %, `pchor` 67 %, `tchor` 61 %, `ochor` 67 %; `shol` 10 % vs. `dshol` 80 %, `pshol` 86 %, `tshol` 83 %; `shor` 20 % vs. `dshor` 67 %; `cheol` 9 % vs. `ycheol` 93 %, `pcheol` 67 %; `chol`/`or` 14 % vs. `ychol` 92 %. Spiegelbildlich beim Final-`m`-Allograph: `ram`/`sam`/`oram` 100 % final, `dam` 66 % final (59 von 89 Belegen) — bei `dam` als hochfrequentem Content-Lemma ohne Streichungsurteil.
 
-_Arbeitshypothese: Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag. Entscheidendes Abschlusskriterium ist die Positions-Konfinierung (Anteil der Vorkommen einer Form, die zeileninitial stehen): `ychor` 16/16, `qotchor` 12/14 — nahezu ausschließlich zeileninitial. Ein echtes, frei kombinierendes Proklitikon müsste regelmäßig auch zeilenmedial auftreten; die Konfinierung ist die Signatur eines Randallographen. Remediationspolitik: eine randextreme Präfixform mit randneutralem Stamm wird nicht gestrichen, sondern mit ihrem Stamm zusammengeführt/umgewidmet (merge/umwidmen). Eine Streichung kommt nur infrage, wenn kein Stammbezug besteht und die Belegzahl gering bleibt; hochfrequente Content-Lemmata (z. B. `dam` n=89) erhalten nie ein Streichungsurteil. Das Label-/Marginalienregister (`L.`/`M.`-Loci) sowie Einzeltoken-Zeilen sind aus dem Check ausgeschlossen, da sie trivial randständig sind und für sich kein Allographen-Signal tragen. Live-Nachweis: siehe Randartefakt-Check-Sektion — aktuell 14 Merge/Umwidmen-Kandidaten auf Basis der aktuellen Lexikon-/Korpusdaten. Die betroffenen Lexikoneinträge sind im Lexikon selbst als OP-A-Kandidat markiert (nicht-destruktiv — bestehende Übersetzungen bleiben erhalten, bis OP-A entschieden ist)._
+_Arbeitshypothese: Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag. Entscheidendes Abschlusskriterium ist die Positions-Konfinierung (Anteil der Vorkommen einer Form, die zeileninitial stehen): `ychor` 16/16, `qotchor` 12/14 — nahezu ausschließlich zeileninitial. Ein echtes, frei kombinierendes Proklitikon müsste regelmäßig auch zeilenmedial auftreten; die Konfinierung ist die Signatur eines Randallographen. Remediationspolitik: eine randextreme Präfixform mit randneutralem Stamm wird nicht gestrichen, sondern mit ihrem Stamm zusammengeführt/umgewidmet (merge/umwidmen). Eine Streichung kommt nur infrage, wenn kein Stammbezug besteht und die Belegzahl gering bleibt; hochfrequente Content-Lemmata (z. B. `dam` n=89) erhalten nie ein Streichungsurteil. Das Label-/Marginalienregister (`L.`/`M.`-Loci) sowie Einzeltoken-Zeilen sind aus dem Check ausgeschlossen, da sie trivial randständig sind und für sich kein Allographen-Signal tragen. Live-Nachweis: siehe Randartefakt-Check-Sektion — aktuell 15 Merge/Umwidmen-Kandidaten auf Basis der aktuellen Lexikon-/Korpusdaten. Die betroffenen Lexikoneinträge sind im Lexikon selbst als OP-A-Kandidat markiert (nicht-destruktiv — bestehende Übersetzungen bleiben erhalten, bis OP-A entschieden ist)._
 
 ### OP-B — Nachbar-Selbstähnlichkeit (1-Edit-Content-Nachbarn)
 
@@ -10146,7 +10337,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Entzifferungssystem · Version 9.7.7 · Juli 2026
-Lexikon: 378 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 32/33 (97%)
+Voynich-Manuskript — Formales Entzifferungssystem · Version 9.7.8 · Juli 2026
+Lexikon: 391 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
