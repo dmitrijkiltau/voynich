@@ -18,6 +18,7 @@
   defaultPosition={{ left: 90, top: 140 }}
   {onClose}
   class="folio-detail-dialog"
+  persistSize
 >
   <FolioDetail {folioData} {folioId} />
 </Dialog>

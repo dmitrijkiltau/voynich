@@ -14,6 +14,7 @@
    *   children: import('svelte').Snippet,
    *   class?: string,
    *   tilt?: boolean,
+   *   persistSize?: boolean,
    * }}
    */
   let {
@@ -26,12 +27,13 @@
     children,
     class: className = '',
     tilt = false,
+    persistSize = false,
   } = $props();
 
   /** @type {HTMLDialogElement | null} */
   let dialogEl = $state(null);
 
-  /** @returns {{ left: number, top: number }} */
+  /** @returns {{ left: number, top: number, width?: number, height?: number }} */
   function readPos() {
     try {
       const raw = sessionStorage.getItem(storageKey);
@@ -45,7 +47,29 @@
     if (!dialogEl) return;
     dialogEl.style.left = `${position.left}px`;
     dialogEl.style.top = `${position.top}px`;
+    if (persistSize && position.width) dialogEl.style.width = `${position.width}px`;
+    if (persistSize && position.height) dialogEl.style.height = `${position.height}px`;
     dialogEl.show();
+  });
+
+  $effect(() => {
+    if (!dialogEl || !persistSize) return;
+    /** @type {ReturnType<typeof setTimeout>} */
+    let debounce;
+    const observer = new ResizeObserver(() => {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => {
+        if (!dialogEl) return;
+        position = { ...position, width: dialogEl.offsetWidth, height: dialogEl.offsetHeight };
+        try { sessionStorage.setItem(storageKey, JSON.stringify(position)); }
+        catch { /* silent */ }
+      }, 300);
+    });
+    observer.observe(dialogEl);
+    return () => {
+      clearTimeout(debounce);
+      observer.disconnect();
+    };
   });
 
   let isDragging = $state(false);
@@ -76,7 +100,7 @@
   function endDrag() {
     isDragging = false;
     if (dialogEl) {
-      position = { left: dialogEl.offsetLeft, top: dialogEl.offsetTop };
+      position = { ...position, left: dialogEl.offsetLeft, top: dialogEl.offsetTop };
       try { sessionStorage.setItem(storageKey, JSON.stringify(position)); }
       catch { /* silent */ }
     }

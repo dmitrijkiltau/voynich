@@ -54,6 +54,7 @@
   defaultPosition={{ left: 60, top: 80 }}
   {onClose}
   class="consensus-dialog"
+  persistSize
 >
   {#snippet header()}
     {#if readability}
