@@ -26,6 +26,7 @@ export const TRANSLATOR_CONTENT = {
   folioAreaAriaLabel: 'Folio direkt laden',
   folioLoadAriaLabel: (/** @type {string} */ page) => `Folio ${page} laden`,
   coverageAriaLabel:  (/** @type {number} */ known, /** @type {number} */ total) => `${known} von ${total} Tokens erkannt`,
+  readabilityFolioLabel: (/** @type {number} */ pct, /** @type {number} */ known, /** @type {number} */ total) => `Lesbarkeit (Folio-Konsensus): ${pct} % (${known}/${total} Tokens)`,
   paraCountTitle:     (/** @type {number} */ known, /** @type {number} */ total) => `${known} von ${total} erkannt`,
   tokensAriaLabel:    (/** @type {string} */ id) => `Erkannte Tokens ${id}`,
   glossAriaLabel:     (/** @type {string} */ id) => `Wort-für-Wort-Analyse ${id}`,

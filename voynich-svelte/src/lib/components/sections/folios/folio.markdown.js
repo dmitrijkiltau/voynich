@@ -1,6 +1,7 @@
 import { FOLIO_PAGES } from './folio.data.js';
 import { ST_LABEL } from './folio-register.data.js';
 import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+import { computeFolioReadability } from '$lib/lexicon-lookup.js';
 import { MORPH_LABELS } from './folio-register.data.js';
 
 const _folioModules = import.meta.glob('../../../folios/*.json', { eager: true });
@@ -50,6 +51,11 @@ export function generateFolioMarkdown(folioId, data) {
   if (data?.scanUrl) meta.push(`**Scan:** [Beinecke Digital Library](${data.scanUrl})`);
   if (tr) meta.push(`**Transkription:** [Voynich.nu](${tr})`);
   for (const item of meta) lines.push(`- ${item}`);
+
+  const readability = computeFolioReadability(data);
+  if (readability) {
+    lines.push(`- **Lesbarkeit:** ${readability.pct} % (${readability.known}/${readability.total} Tokens)`);
+  }
 
   const analysis = data?.analysis;
   if (analysis) {

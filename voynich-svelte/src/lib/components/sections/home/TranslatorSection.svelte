@@ -1,11 +1,13 @@
 <script>
-import { STATS, PREFIXES, LEXICON, FOLIO_PAGES, isConf5 } from '$lib';
+import { STATS, FOLIO_PAGES, isConf5 } from '$lib';
 import Box from '$lib/components/Box.svelte';
 import Chip from '$lib/components/Chip.svelte';
 import Button from '$lib/components/Button.svelte';
-import { LEXICON_ALIASES, getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
 import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
+import { lookupWord, lexLookup, computeFolioReadability } from '$lib/lexicon-lookup.js';
+import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
 import { slide } from 'svelte/transition';
+import { page } from '$app/stores';
 import { TRANSLATOR_CONTENT as C } from './translator.content.js';
 import { toStars } from '$lib';
 import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
@@ -41,39 +43,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	}
 
 	// ── Lookup helpers ────────────────────────────────────────────────────────
-
-	/** @param {string} eva */
-	function lexLookup(eva) {
-		return LEXICON.find(e => e.eva === eva)
-			?? LEXICON.find(e => e.eva === LEXICON_ALIASES[eva]);
-	}
-
-	/** @param {string} w */
-	function lookupWord(w) {
-		const wl = w.toLowerCase().trim();
-
-		const direct = lexLookup(wl);
-		if (direct) return {
-			...direct,
-			eva: wl,
-			kind: getLexiconKind(direct),
-			matchType: 'found',
-		};
-		for (const pre of PREFIXES) {
-			if (wl.startsWith(pre.eva) && wl.length > pre.eva.length) {
-				const rest = wl.slice(pre.eva.length);
-				const base = lexLookup(rest);
-				if (base) return {
-					eva: w,
-					heb: pre.heb + base.heb,
-					de: pre.de + ' + ' + base.de,
-					kind: getLexiconKind(base),
-					matchType: 'prefix',
-				};
-			}
-		}
-		return null;
-	}
+	// lexLookup and lookupWord are imported from $lib/lexicon-lookup.js
 
 	// ── Paragraph model ───────────────────────────────────────────────────────
 	// Each non-empty line in `input` is one paragraph.
@@ -118,8 +88,14 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		})
 	);
 
-	const totalWords = $derived(paraResults.reduce((s, p) => s + p.totalCount, 0));
-	const totalKnown = $derived(paraResults.reduce((s, p) => s + p.knownCount, 0));
+	const _totalWords = $derived(paraResults.reduce((s, p) => s + p.totalCount, 0));
+	const _totalKnown = $derived(paraResults.reduce((s, p) => s + p.knownCount, 0));
+
+	const loadedReadability = $derived.by(() => {
+		if (input !== _inputFromLoad || !_inputFromLoad || !loadedFolioId) return null;
+		const data = getLocalFolioData(loadedFolioId);
+		return data ? computeFolioReadability(data) : null;
+	});
 
 	// ── Paragraph/title grouping ──────────────────────────────────────────────
 	// Phrases (P.n) are grouped into paragraphs, and titles (T.n) into their own
@@ -173,7 +149,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	 */
 	function checkWordGrammar(word) {
 		const w = word.toLowerCase().trim();
-		if (LEXICON.some(e => e.eva === w)) return null;
+		if (lexLookup(w)) return null;
 		const { prefixes, root } = stripPrefixes(w);
 		if (!prefixes.length) return null;
 		const r41 = checkR41(prefixes, root);
@@ -249,6 +225,13 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		folioMsg  = C.folioStatus.error(`${pageId} nicht gefunden`);
 		folioType = 'error';
 	}
+
+	$effect(() => {
+		const loadId = $page.url.searchParams.get('load');
+		if (loadId && !loadedFolioId) {
+			fetchFolio(loadId);
+		}
+	});
 </script>
 
 <section class="section" id="translator-tool">
@@ -274,9 +257,6 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 						<div class="input-col-badges">
 							{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
 								<Chip corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
-							{/if}
-							{#if totalWords > 0}
-								<Chip mono title={C.coverageAriaLabel(totalKnown, totalWords)}>{totalKnown}/{totalWords}</Chip>
 							{/if}
 						</div>
 					</header>
@@ -367,6 +347,11 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 							<Chip mono>{C.panels.paragraphCountLabel(analysis.paragraphCount)}</Chip>
 							<Chip mono>{C.panels.titleCountLabel(analysis.titleCount)}</Chip>
 							<Chip mono>{C.panels.phraseCountLabel(analysis.phraseCount)}</Chip>
+							{#if loadedReadability}
+								<Chip mono variant="green" title={C.readabilityFolioLabel(loadedReadability.pct, loadedReadability.known, loadedReadability.total)}>
+									L: {loadedReadability.pct} %
+								</Chip>
+							{/if}
 						</div>
 					</div>
 

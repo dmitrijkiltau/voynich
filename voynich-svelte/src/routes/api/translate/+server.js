@@ -1,51 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON, PREFIXES } from '$lib';
-import { LEXICON_ALIASES, getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
+import { lookupWord } from '$lib/lexicon-lookup.js';
 import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/home/gibberish.utils.js';
 import { version } from '../../../../package.json';
-
-/**
- * @param {string} eva
- * @returns {any | undefined}
- */
-function lexLookup(eva) {
-	return LEXICON.find(e => e.eva === eva)
-		?? LEXICON.find(e => e.eva === LEXICON_ALIASES[eva]);
-}
-
-/**
- * @param {string} w
- * @returns {any | null}
- */
-function lookupWord(w) {
-	const wl = w.toLowerCase().trim();
-
-	const direct = lexLookup(wl);
-	if (direct) {
-		return {
-			...direct,
-			eva: wl,
-			kind: getLexiconKind(direct),
-			matchType: 'found',
-		};
-	}
-	for (const pre of PREFIXES) {
-		if (wl.startsWith(pre.eva) && wl.length > pre.eva.length) {
-			const rest = wl.slice(pre.eva.length);
-			const base = lexLookup(rest);
-			if (base) {
-				return {
-					eva: w,
-					heb: pre.heb + base.heb,
-					de: pre.de + ' + ' + base.de,
-					kind: getLexiconKind(base),
-					matchType: 'prefix',
-				};
-			}
-		}
-	}
-	return null;
-}
 
 /**
  * @param {string} word
@@ -53,7 +9,7 @@ function lookupWord(w) {
  */
 function checkWordGrammar(word) {
 	const w = word.toLowerCase().trim();
-	if (LEXICON.some(e => e.eva === w)) return null;
+	if (lookupWord(w)) return null;
 	const { prefixes, root } = stripPrefixes(w);
 	if (!prefixes.length) return null;
 	const r41 = checkR41(prefixes, root);

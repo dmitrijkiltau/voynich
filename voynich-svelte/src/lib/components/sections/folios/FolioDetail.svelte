@@ -2,6 +2,7 @@
   import { FOLIO_PAGES } from '$lib';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+  import { computeFolioReadability } from '$lib/lexicon-lookup.js';
   import ChipsSection from '../../ChipsSection.svelte';
   import RuleButton from '../../RuleButton.svelte';
 
@@ -64,6 +65,7 @@
   const _transcribers = $derived(_derived?.transcribers ?? []);
   const an = $derived(folioData?.analysis ?? null);
   const ts = $derived(folioData?.textSignals ?? null);
+  const readability = $derived(computeFolioReadability(folioData));
 </script>
 
 <div class="folio-detail">
@@ -95,6 +97,14 @@
 
         <dt>{C.fields.writerHand}</dt>
         <dd>{folioData?.writerHand !== undefined ? folioData.writerHand : '—'}</dd>
+
+        {#if readability}
+          <dt>{C.fields.readability}</dt>
+          <dd>
+            {readability.pct} % <span class="readability-detail">({readability.known}/{readability.total})</span>
+            <a class="readability-link" href="/#translator-tool?load={folioId}" title={C.fields.readabilityLink}>→ Übersetzungstool</a>
+          </dd>
+        {/if}
 
         {#if an?.botanicalId}
           <dt>{C.fields.botanicalId}</dt>
@@ -323,6 +333,23 @@
     & .detail-list dd em {
       font-style: italic;
       color: var(--ink);
+    }
+
+    & .readability-detail {
+      font-size: var(--text-xs);
+      color: var(--ink-f);
+    }
+
+    & .readability-link {
+      display: inline-block;
+      margin-left: .4rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--gold);
+      text-decoration: none;
+      transition: color var(--t-fast);
+
+      &:hover { color: var(--ink); }
     }
 
     & .tr-row {

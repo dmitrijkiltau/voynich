@@ -22,6 +22,8 @@ export const FOLIO_DETAIL_CONTENT = {
     layout:         'Layout',
     signals:        'Signale',
     confidence:     'Konfidenz',
+    readability:    'Lesbarkeit',
+    readabilityLink: 'Im Übersetzungstool öffnen',
     register:       'Register',
     leitterme:      'Leitterme',
     imageText:      'Bild-Text',

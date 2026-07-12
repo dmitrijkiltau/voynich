@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { LACUNA } from '$lib';
 import { deriveParagraphInfo, folioSlug, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+import { computeFolioReadability } from '$lib/lexicon-lookup.js';
 import { mergeAutoRuleEvidence } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { version } from '../../../../../package.json';
 
@@ -79,6 +80,7 @@ export function GET({ params }) {
 		iconographic: iconographic ?? null,
 		transcription: data.transcriptions ?? null,
 		paragraphs,
+		readability: computeFolioReadability(data),
 	}, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
