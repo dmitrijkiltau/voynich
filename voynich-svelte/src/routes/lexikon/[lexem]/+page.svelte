@@ -36,6 +36,7 @@
 
 	const hasFrequency = $derived(!!data?.frequency);
 	const hasCitingRules = $derived(!!data?.citingRules?.length);
+	const neighbors = $derived(data?.neighbors);
 
 	const freqGroups = $derived(() => {
 		if (!data?.frequency) return [];
@@ -327,6 +328,33 @@
 							{/each}
 						</div>
 					{/if}
+				</div>
+			</section>
+		{/if}
+
+		{#if neighbors}
+			<section class="content-section">
+				<h2 class="section-title">Nächste Nachbarn</h2>
+				<p class="section-intro">Häufigste unmittelbare Nachbarn des Lexems im Korpus.</p>
+				<div class="card-row">
+					<div class="card">
+						<h3 class="card-title">Linke Nachbarn</h3>
+						<dl class="detail-list">
+							{#each neighbors.left as n (n.word)}
+								<dt><a href="/lexikon/{n.word}" class="neighbor-link"><Eva>{n.word}</Eva></a></dt>
+								<dd>{n.count}</dd>
+							{/each}
+						</dl>
+					</div>
+					<div class="card">
+						<h3 class="card-title">Rechte Nachbarn</h3>
+						<dl class="detail-list">
+							{#each neighbors.right as n (n.word)}
+								<dt><a href="/lexikon/{n.word}" class="neighbor-link"><Eva>{n.word}</Eva></a></dt>
+								<dd>{n.count}</dd>
+							{/each}
+						</dl>
+					</div>
 				</div>
 			</section>
 		{/if}
@@ -781,6 +809,25 @@
 		color: var(--ink-f);
 		font-size: var(--text-xs);
 		font-family: var(--font-mono);
+	}
+
+	/* ── Neighbors ────────────────────────────────────────── */
+
+	.neighbor-link {
+		text-decoration: none;
+		color: var(--red-dk);
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		& :global(.eva) {
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+			color: inherit;
+			background: none;
+			padding: 0;
+		}
 	}
 
 	/* ── Segmentation ────────────────────────────────────── */

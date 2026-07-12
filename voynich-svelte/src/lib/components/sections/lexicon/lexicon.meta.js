@@ -38,6 +38,14 @@ export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
 /** Tokens that appear at two or more consecutive positions in at least one paragraph (R19 signal). */
 export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
 
+/**
+ * Maps each EVA token to its most frequent immediate neighbours in the corpus.
+ * Structure: eva → { left: { neighbourWord: count, ... }, right: { neighbourWord: count, ... } }
+ * Built from the same folio traversal as TOKEN_INDEX.
+ * @type {Record<string, { left: Record<string, number>, right: Record<string, number> }>}
+ */
+export const NEIGHBOR_INDEX = {};
+
 /** Auto-generated rule evidence: ruleId → folioId → noteText (build-time derived from transcriptions). */
 export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, string>>} */ ({});
 
@@ -170,6 +178,19 @@ for (const mod of Object.values(_folioModules)) {
 				paragraphEnd: acc.paragraphEnd || f.paragraphEnd,
 				paragraphEndPlant: acc.paragraphEndPlant || f.paragraphEndPlant,
 			} : f);
+		}
+
+		// ── NEIGHBOR_INDEX: count immediate left/right neighbours ──
+		for (let i = 0; i < info.tokens.length; i++) {
+			const word = info.tokens[i].word;
+			if (i > 0) {
+				const left = info.tokens[i - 1].word;
+				(NEIGHBOR_INDEX[word] ??= { left: {}, right: {} }).left[left] = (NEIGHBOR_INDEX[word].left[left] ?? 0) + 1;
+			}
+			if (i < info.tokens.length - 1) {
+				const right = info.tokens[i + 1].word;
+				(NEIGHBOR_INDEX[word] ??= { left: {}, right: {} }).right[right] = (NEIGHBOR_INDEX[word].right[right] ?? 0) + 1;
+			}
 		}
 
 		const seenInPara = new Set();

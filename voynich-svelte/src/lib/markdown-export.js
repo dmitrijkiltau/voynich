@@ -10,7 +10,7 @@ import { REFS } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
-import { TOKEN_INDEX } from './components/sections/lexicon/lexicon.meta.js';
+import { TOKEN_INDEX, NEIGHBOR_INDEX } from './components/sections/lexicon/lexicon.meta.js';
 import { createRng } from './components/sections/home/gibberish.utils.js';
 import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './components/sections/validierung/cut.utils.js';
 import { runGenerativeCutProtocol, computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
@@ -182,6 +182,13 @@ export function generateMarkdown() {
     line(`- **Zugehörige Regeln:** ${getLexiconRules(e).join(', ') || '—'}`);
     line(`- **Konfidenz-Bewertung:** ${e.confidenceStars}`);
     if (e.corpusType) line(`- **Korpus:** ${e.corpusType}${e.corpusNote ? ` (${e.corpusNote})` : ''}`);
+    const nn = NEIGHBOR_INDEX[e.eva];
+    if (nn) {
+      const leftStr = Object.entries(nn.left).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w, c]) => `${w} (×${c})`).join(', ');
+      const rightStr = Object.entries(nn.right).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w, c]) => `${w} (×${c})`).join(', ');
+      line(`- **Linke Nachbarn (Top 8):** ${leftStr || '—'}`);
+      line(`- **Rechte Nachbarn (Top 8):** ${rightStr || '—'}`);
+    }
     line();
   }
 

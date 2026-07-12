@@ -229,10 +229,23 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/lexicon/:eva',
 				short: 'Single entry lookup',
-				descHtml: 'Gibt einen einzelnen Lexikoneintrag anhand seines EVA-Namens zurück, angereichert mit allem im kompilierten Stand, das zu diesem Eintrag gehört: <code>data</code> (der Lexikoneintrag samt kompiliertem <code>rulesApplied</code>), <code>frequency</code> (Korpuszählung wie <code>/api/lexicon/frequencies</code>), <code>segmentation</code> (Affix-/Cluster-Zugehörigkeit aus der Standard-Segmentierungsanalyse wie <code>/api/segmentation</code>, oder <code>null</code>), <code>citingRules</code> (Grammatikregeln, deren Diagnose-Tokens dieses EVA zitieren), <code>backtest</code> (live ausgeführtes Rückwärtstest-Ergebnis, falls das EVA eine Vorhersage ist) und <code>alias</code> (Alias-Beziehungen in beide Richtungen). 404 wenn nicht gefunden.',
+				descHtml: 'Gibt einen einzelnen Lexikoneintrag anhand seines EVA-Namens zurück, angereichert mit allem im kompilierten Stand, das zu diesem Eintrag gehört: <code>data</code> (der Lexikoneintrag samt kompiliertem <code>rulesApplied</code>), <code>frequency</code> (Korpuszählung wie <code>/api/lexicon/frequencies</code>), <code>segmentation</code> (Affix-/Cluster-Zugehörigkeit aus der Standard-Segmentierungsanalyse wie <code>/api/segmentation</code>, oder <code>null</code>), <code>citingRules</code> (Grammatikregeln, deren Diagnose-Tokens dieses EVA zitieren), <code>backtest</code> (live ausgeführtes Rückwärtstest-Ergebnis, falls das EVA eine Vorhersage ist), <code>alias</code> (Alias-Beziehungen in beide Richtungen) und <code>neighbors</code> (die 8 häufigsten unmittelbaren linken und rechten Nachbarn im Korpus). 404 wenn nicht gefunden.',
 				params: [
 					{ name: 'eva', in: 'path', type: 'string', required: true, placeholder: 'koldm', desc: 'EVA-Name des Lexikoneintrags.' },
 				],
+				responseExample: {
+					version: '9.7.10',
+					data: { eva: 'koldm', heb: 'כֹּל+דָּם', de: 'alles Blut', confidenceStars: 4 },
+					frequency: { count: 307, folioCount: 87, lineStart: 12, lineEnd: 133 },
+					neighbors: {
+						left: [{ word: 'ot', count: 28 }, { word: 'qo', count: 15 }],
+						right: [{ word: 'dy', count: 56 }, { word: 'shey', count: 12 }],
+					},
+					segmentation: null,
+					citingRules: ['R2', 'R15'],
+					backtest: null,
+					alias: null,
+				},
 				examples: [
 					{ label: 'Direktes Nachschlagen', code: 'curl http://localhost:5173/api/lexicon/koldm\ncurl http://localhost:5173/api/lexicon/qokoldm' },
 				],

@@ -3,7 +3,7 @@ import { error } from '@sveltejs/kit';
 import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
 import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
 import { LEXICON_ALIASES } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { WORD_INDEX, NEIGHBOR_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 
 /**
@@ -119,6 +119,18 @@ export function load({ params }) {
 	/** @type {{ eva: string, de: string }[]} */
 	const secondDegree = [];
 	const seen = new Set([entry.eva]);
+
+	/** @type {{ left: { word: string, count: number }[], right: { word: string, count: number }[] } | null} */
+	const neighbors = (() => {
+		const raw = NEIGHBOR_INDEX[lexem];
+		if (!raw) return null;
+		const sortByCount = (/** @type {[string, number][]} */ entries) =>
+			entries.sort((a, b) => b[1] - a[1]).slice(0, 8).map(([word, count]) => ({ word, count }));
+		return {
+			left: sortByCount(Object.entries(raw.left)),
+			right: sortByCount(Object.entries(raw.right)),
+		};
+	})();
 	firstSet.forEach(eva => seen.add(eva));
 
 	for (const eva of firstSet) {
@@ -149,5 +161,6 @@ export function load({ params }) {
 		citingRules: citingRules.length ? citingRules : null,
 		backtest,
 		alias,
+		neighbors,
 	};
 }
