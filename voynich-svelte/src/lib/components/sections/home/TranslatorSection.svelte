@@ -376,7 +376,14 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 									<span class="para-hd-chevron">{openPhrase === i ? '▼' : '▶'}</span>
 									<span class="para-hd-id">{C.panels.phraseLabel(i + 1)}</span>
 									<span class="para-hd-preview">{p.raw.length > 60 ? p.raw.slice(0, 60) + '…' : p.raw}{p.isColophon ? '=' : ''}</span>
-									<span class="para-hd-cov" title={C.paraCountTitle(p.knownCount, p.totalCount)}>{p.knownCount}/{p.totalCount}</span>
+									{@const ratio = p.totalCount > 0 ? p.knownCount / p.totalCount : 0}
+								<span
+									class="para-hd-cov"
+									class:para-hd-cov--high={ratio >= .8}
+									class:para-hd-cov--mid={ratio >= .5 && ratio < .8}
+									class:para-hd-cov--low={ratio < .5}
+									title={C.paraCountTitle(p.knownCount, p.totalCount)}
+								>{p.knownCount}/{p.totalCount}</span>
 								</Button>
 							{/if}
 
@@ -828,6 +835,24 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		border: 1px solid var(--parch-dk);
 		padding: 0 .35rem;
 		flex-shrink: 0;
+	}
+
+	.para-hd-cov--high {
+		background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
+		border-color: color-mix(in srgb, var(--green) 30%, transparent);
+		color: var(--green);
+	}
+
+	.para-hd-cov--mid {
+		background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
+		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+		color: var(--gold);
+	}
+
+	.para-hd-cov--low {
+		background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
+		border-color: color-mix(in srgb, var(--red) 30%, transparent);
+		color: var(--red);
 	}
 
 	.para-body {
