@@ -1,33 +1,14 @@
 <script>
   import { deriveParagraphInfo, boundaryFlags } from '$lib/eva-utils.js';
   import { lexLookup, computeFolioReadability } from '$lib/lexicon-lookup.js';
-  import { contextPanel } from '$lib/context-panel.svelte.js';
-  import Button from '$lib/components/Button.svelte';
+  import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
+  import LexiconOverlay from './LexiconOverlay.svelte';
 
   let { folioData = null, onClose } = $props();
 
-  /** @type {HTMLDialogElement | null} */
-  let dialogEl = $state(null);
-
-  const STORAGE_POS = 'consensusPosition';
-
-  /** @returns {{ left: number, top: number }} */
-  function readPos() {
-    try {
-      const raw = sessionStorage.getItem(STORAGE_POS);
-      return raw ? JSON.parse(raw) : { left: 60, top: 80 };
-    } catch { return { left: 60, top: 80 }; }
-  }
-
-  let position = $state(readPos());
-
-  $effect(() => {
-    if (!dialogEl) return;
-    dialogEl.style.left = `${position.left}px`;
-    dialogEl.style.top = `${position.top}px`;
-    dialogEl.show();
-  });
+  /** @type {any | null} */
+  let lexiconEntry = $state(null);
 
   const _consensus = $derived(
     folioData?.transcriptions?.paragraphs
@@ -62,57 +43,23 @@
   });
 
   const readability = $derived(folioData ? computeFolioReadability(folioData) : null);
-
-  let isDragging = $state(false);
-  /** @type {{ x: number, y: number }} */
-  let dragStart = $state({ x: 0, y: 0 });
-  /** @type {{ x: number, y: number }} */
-  let dragInitial = $state({ x: 0, y: 0 });
-
-  /** @param {PointerEvent} e */
-  function startDrag(e) {
-    if (!dialogEl) return;
-    isDragging = true;
-    dragStart = { x: e.clientX, y: e.clientY };
-    dragInitial = { x: dialogEl.offsetLeft, y: dialogEl.offsetTop };
-    if (e.currentTarget instanceof Element) {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    }
-  }
-
-  /** @param {PointerEvent} e */
-  function onDrag(e) {
-    if (!isDragging || !dialogEl) return;
-    dialogEl.style.left = `${dragInitial.x + (e.clientX - dragStart.x)}px`;
-    dialogEl.style.top = `${dragInitial.y + (e.clientY - dragStart.y)}px`;
-  }
-
-  function endDrag() {
-    isDragging = false;
-    if (dialogEl) {
-      position = { left: dialogEl.offsetLeft, top: dialogEl.offsetTop };
-      try { sessionStorage.setItem(STORAGE_POS, JSON.stringify(position)); }
-      catch { /* silent */ }
-    }
-  }
 </script>
 
-<dialog
-  bind:this={dialogEl}
+<Dialog
+  title="Konsenstranskription"
+  storageKey="consensusPosition"
+  defaultPosition={{ left: 60, top: 80 }}
+  {onClose}
   class="consensus-dialog"
-  class:dragging={isDragging}
-  onclose={onClose}
-  aria-label="Konsenstranskription"
 >
-  <div class="co-header" role="group" onpointerdown={startDrag} onpointermove={onDrag} onpointerup={endDrag}>
-    <span class="co-title">Konsenstranskription</span>
+  {#snippet header()}
     {#if readability}
-      <span class="co-readability" title="Lesbarkeit: {readability.known} von {readability.total} Tokens erkannt">{readability.pct} %</span>
+      <span title="Lesbarkeit: {readability.known} von {readability.total} Tokens erkannt">{readability.pct} %</span>
     {/if}
-    <Button variant="ghost" size="icon" shape="square" onclick={() => dialogEl?.close()} aria-label="Schließen">✕</Button>
-  </div>
-  <div class="co-body">
-    {#if _consensus.length}
+  {/snippet}
+
+  {#if _consensus.length}
+    <div class="consensus-list">
       {#each _consensus as p, pi (p.id)}
         {#if pi > 0 && _groups[pi].header}
           <div class="consensus-para-spacer"></div>
@@ -127,7 +74,7 @@
                     {@const entry = lexLookup(tok.word)}
                     <Popover id="co-{p.id}-{si}-{j}" hover={true}>
                       {#snippet trigger()}
-                        <button class="consensus-word" onclick={() => contextPanel.openLexicon(entry)}>
+                        <button class="consensus-word" onclick={() => lexiconEntry = entry}>
                           {tok.word}
                         </button>
                       {/snippet}
@@ -148,74 +95,26 @@
           </div>
         </div>
       {/each}
-    {:else}
-      <p class="co-empty">Keine Transkriptionsdaten vorhanden.</p>
-    {/if}
-  </div>
-</dialog>
+    </div>
+  {:else}
+    <p class="co-empty">Keine Transkriptionsdaten vorhanden.</p>
+  {/if}
+</Dialog>
+
+{#if lexiconEntry}
+  <LexiconOverlay entry={lexiconEntry} onClose={() => lexiconEntry = null} />
+{/if}
 
 <style>
-  .consensus-dialog {
-    position: fixed;
-    top: 5rem;
-    left: 1.5rem;
-    width: fit-content;
+  :global(.consensus-dialog) {
     min-width: 360px;
     max-width: min(80vw, 600px);
     max-height: 70dvh;
-    margin: 0;
-    padding: 0;
-    border: 1px solid var(--border);
-    background: var(--parch);
-    box-shadow: var(--shadow-panel);
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    resize: both;
-
-    &.dragging {
-      cursor: grabbing;
-      user-select: none;
-    }
   }
 
-  .co-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: .4rem .6rem;
-    background: var(--parch-dk);
-    cursor: grab;
-    user-select: none;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
-  }
-
-  .co-title {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .08em;
-    color: var(--ink);
-  }
-
-  .co-readability {
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    color: var(--ink-f);
-    letter-spacing: .04em;
-    margin-right: auto;
-    margin-left: 1rem;
-  }
-
-  .co-body {
-    flex: 1;
-    overflow-y: auto;
+  .consensus-list {
     display: grid;
     gap: 0.4em;
-    padding: .5rem .6rem;
-
-    &::-webkit-scrollbar { width: 4px; }
   }
 
   .co-empty {
