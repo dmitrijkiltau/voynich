@@ -1,8 +1,8 @@
 # Audit-Schema
 
-Im folgenden Schema wird alles erklärt, was für das Audit relevant ist. 
-Die Codeblöcke sind Beispiele und umfassen somit nicht alle Regeln und Felder. 
-Alles weitere befindet sich in der Entzifferungssystem-Datei und weiteren Quellen.
+Im folgenden Schema wird alles erklärt, was für das Audit relevant ist. Die Codeblöcke sind Beispiele und 
+umfassen somit nicht alle Regeln und Felder. Alles weitere befindet sich in der Entzifferungssystem-Datei und 
+weiteren Quellen.
 
 ## Hilfsmittel
 
@@ -14,23 +14,51 @@ Drei Quellen, drei klar getrennte Zuständigkeiten. Die Grenze ist verbindlich:
 | **JSON-API** (`https://voynich.kiltau.com/api/…`) | Prüfung gegen den kompilierten Bestandsstand: existiert ein Lexikon-Kandidat schon, welche Regel/Mapping ist definiert, aktuelle Backtest-/OP-Kennzahlen | **Autoritativ für den kompilierten Stand** (versioniert) |
 | **Transkriptionen** (`fXXX[r|v].txt` im Projekt) | Wortlaut/Token-Basis für die Skripte und für Section F (Transkription) | **Autoritativ für den Wortlaut** |
 
-**Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) werden **NIEMALS** aus der API oder der Entzifferungssystem-Datei abgeleitet, sondern **immer** über die Skripte (`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Das gilt auch für den `frequency`-Block in `GET /api/lexicon/:eva` und für `/api/lexicon/frequencies`: Beide dürfen zur Orientierung gelesen werden (z. B. Plausibilisierung vor einem Skriptlauf), sind aber niemals zitierfähig für Attestierung, Erstbeleg, Häufigkeit oder Position in Audit-Dokumenten. Jede in Section B/C/E/F dokumentierte Korpuszahl stammt aus `corpus_grep.py` / `consensus.py` / `extract_tokens.py` / `lexicon_edge_check.py`. `GET /api/folio/:slug` liefert neben den Metadaten zwei Textrepräsentationen: `paragraphs` (abgeleiteter Majority-Vote-Konsens mit Agreement-Scores) und `transcription` (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…). Beide dienen ausschließlich der Sichtprüfung/Bestandskontrolle. Autoritativ für alle Korpus-Aussagen bleiben die lokalen `fXXX[r|v].txt` plus Skripte (vollständiger Korpus, Positionseinheiten-Konventionen, versionsunabhängig reproduzierbar).
+**Verbindliche Regel:** Token-Level-Aussagen (kommt vor / Erstbeleg / wie oft / an welcher Position / R43-Score) 
+werden **NIEMALS** aus der API oder der Entzifferungssystem-Datei abgeleitet, sondern **immer** über die Skripte 
+(`corpus_grep.py`, `consensus.py`, `extract_tokens.py`, `cut.py`). Das gilt auch für den `frequency`-Block in 
+`GET /api/lexicon/:eva` und für `/api/lexicon/frequencies`: Beide dürfen zur Orientierung gelesen werden (z. B. 
+Plausibilisierung vor einem Skriptlauf), sind aber niemals zitierfähig für Attestierung, Erstbeleg, Häufigkeit 
+oder Position in Audit-Dokumenten. Jede in Section B/C/E/F dokumentierte Korpuszahl stammt aus `corpus_grep.
+py` / `consensus.py` / `extract_tokens.py` / `lexicon_edge_check.py`. `GET /api/folio/:slug` liefert neben den 
+Metadaten zwei Textrepräsentationen: `paragraphs` (abgeleiteter Majority-Vote-Konsens mit Agreement-Scores) und 
+`transcription` (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…). Beide dienen ausschließlich der 
+Sichtprüfung/Bestandskontrolle. Autoritativ für alle Korpus-Aussagen bleiben die lokalen `fXXX[r|v].txt` plus 
+Skripte (vollständiger Korpus, Positionseinheiten-Konventionen, versionsunabhängig reproduzierbar).
 
-**Positionseinheit:** Positionsangaben (R60 u. ä.) nennen explizit die Einheit: **Locus-Zeile** oder **Stolfi-Phrase** (`-` = Phrasenende, `=` = Paragraphenende; `extract_tokens.py --positions [--unit phrase]`, `lexicon_edge_check.py --unit phrase`). „Phrasenfinal" heißt: letztes Token vor `-` oder `=`; paragraphenfinale Belege (`=`) werden als solche gekennzeichnet. Die Tokensegmentierung selbst ist von der Einheit unabhängig (`-`/`=` wirken immer als Worttrenner).
+**Konsensschwelle bei n Transkriptor-Layern.** Die Zahl der verfügbaren Layer variiert folioweise (H/C/F als 
+Regelfall, einzelne Folios zusätzlich D/U/G/K/N/T/V — von n=2 bis n=8 im Projektbestand). Zitierfähig 
+(Attestierung, Erstbeleg, R43-Score, Section-B/F- Aussagen) ist ein Locus bei **strikter Mehrheit `⌊n/2⌋+1`** 
+der an diesem Locus verfügbaren Layer — bei n=3 also ≥ 2/3 (bestehende Praxis), bei n=4 ≥ 3/4, bei n=5 ≥ 3/5 
+usw. `consensus.py --folio-report` gibt den Score bereits positionsweise als `X/n` korrekt aus; die Schwelle ist 
+ausschließlich eine Interpretationsregel für diesen Wert. Ein Locus unterhalb der Schwelle (inkl. jedes 
+Gleichstands, z. B. 2/4) gilt als Niedrigkonsens und ist nicht zitierfähig — dieselbe Behandlung wie bislang für 1/3.
 
-**Entzifferungssystem-Datei** (`voynich-entzifferungssystem-*.md`): gerenderter RAG-Export des kompilierten Stands (EVA→Hebräisch, Lexikon, Regeln, Belege, Konfidenz). Kein editierbares Quelldokument. Als Offline-/Überblicksreferenz nutzbar; für punktgenaue Bestandsprüfung ist die API vorzuziehen (versionsgenau, strukturiert).
+**Positionseinheit:** Positionsangaben (R60 u. ä.) nennen explizit die Einheit: **Locus-Zeile** oder 
+**Stolfi-Phrase** (`-` = Phrasenende, `=` = Paragraphenende; `extract_tokens.py --positions [--unit phrase]`, 
+`lexicon_edge_check.py --unit phrase`). „Phrasenfinal" heißt: letztes Token vor `-` oder `=`; paragraphenfinale 
+Belege (`=`) werden als solche gekennzeichnet. Die Tokensegmentierung selbst ist von der Einheit unabhängig 
+(`-`/`=` wirken immer als Worttrenner).
 
-**PetersenRef:** `voynich_petersenref.html` (`ANALYSIS_PETERSEN`) enthält ausschließlich Petersens Identifikation, ohne Zusatz oder Klammernotation.
+**Entzifferungssystem-Datei** (`voynich-entzifferungssystem-*.md`): gerenderter RAG-Export des kompilierten 
+Stands (EVA→Hebräisch, Lexikon, Regeln, Belege, Konfidenz). Kein editierbares Quelldokument. Als 
+Offline-/Überblicksreferenz nutzbar; für punktgenaue Bestandsprüfung ist die API vorzuziehen 
+(versionsgenau, strukturiert).
+
+**PetersenRef:** `voynich_petersenref.html` (`ANALYSIS_PETERSEN`) enthält ausschließlich Petersens 
+Identifikation, ohne Zusatz oder Klammernotation.
 
 Bestimmte Felder werden beim Build automatisch berechnet und dürfen nicht manuell gesetzt werden.
 
-**Automatisch abgeleitete Regeln (niemals manuell setzen):** `R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R41`, `R43`, `R58`, `R60`.
+**Automatisch abgeleitete Regeln (niemals manuell setzen):** `R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, 
+`R38`, `R41`, `R43`, `R58`, `R60`.
 
 ---
 
 ## API-Endpunkte (für den Audit relevant)
 
-Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld; nur mit dem aktuellen Entzifferungssystem-Stand abgleichen. Fehlende Ressourcen → `404`.
+Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld; nur mit dem aktuellen 
+Entzifferungssystem-Stand abgleichen. Fehlende Ressourcen → `404`.
 
 | Endpunkt | Zweck im Audit | Section |
 |---|---|---|
@@ -44,15 +72,23 @@ Basis-URL `https://voynich.kiltau.com`. Alle Antworten tragen ein `version`-Feld
 | `GET /api/gibberish/stats` · `GET /api/gibberish/protocol` | Korpus-Entropie / Multi-Run-Protokoll als OP3-Benchmark. | F |
 | `GET /api/segmentation` | Unabhängige korpusstatistische Gegenprobe für Affix-Kandidaten (Verzweigungsgrad, Support, matchRate gegen die Grammatiktabelle) vor jedem neuen `GRAMMAR_PREFIX`-/`GRAMMAR_SUFFIX`-Eintrag und als Plausibilitätscheck beim Ableitungs-Test. `clusters[].sharedBoundaryTags` ist ein Aggregat-Positionssignal (dominante Phrasen-/Paragraphenende-Rolle je Stamm, ggf. vor `{plant}`) und unterliegt derselben Positionseinheit-Konvention wie oben — kein Ersatz für eine skriptbasierte Positionsprüfung. Aggregatebene generell — ersetzt **keine** skriptbasierte Token-Level-Prüfung. | C, D2 |
 
-**Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), `/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`, `/api/lexicon/frequencies`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere ersetzen sie **keine** Skript-basierte Korpusprüfung. `frequencies` liefert Korpus-Zählungen über die API und kollidiert damit mit der verbindlichen Regel, Token-Level-Aussagen ausschließlich über die Skripte zu treffen; dieselben Zahlen sind als `frequency`-Block in `/api/lexicon/:eva` eingebettet und unterliegen derselben Einschränkung. `analyze` ist redundant zu `translate`/Skripten.
+**Bewusst NICHT im Audit-Workflow** (redundant zu Skripten oder nur Orientierung): `/api/lexicon` (Volldump), 
+`/api/folios` (Lagenindex), `/api/gibberish/run`, `/api/gibberish/analyze`, `/api/translate`, 
+`/api/lexicon/frequencies`. Bei Bedarf ad hoc nutzbar, aber nicht Teil des Audit-Standards — insbesondere 
+ersetzen sie **keine** Skript-basierte Korpusprüfung. `frequencies` liefert Korpus-Zählungen über die API und 
+kollidiert damit mit der verbindlichen Regel, Token-Level-Aussagen ausschließlich über die Skripte zu treffen; 
+dieselben Zahlen sind als `frequency`-Block in `/api/lexicon/:eva` eingebettet und unterliegen derselben 
+Einschränkung. `analyze` ist redundant zu `translate`/Skripten.
 
 ---
 
 ## Schema
 
-Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`-Abschnitte innerhalb eines Blocks werden durch `---` getrennt. `.` steht für: leer / nicht angegeben.
+Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`-Abschnitte innerhalb eines Blocks 
+werden durch `---` getrennt. `.` steht für: leer / nicht angegeben.
 
-`note` (Section C) dient ausschließlich der Disambiguierung und nicht automatisch ableitbaren Einzelhinweisen (z. B. `≠ otchy`, morphologische Unsicherheiten). **NIEMALS** Attestierungs- oder Frequenzinformationen.
+`note` (Section C) dient ausschließlich der Disambiguierung und nicht automatisch ableitbaren Einzelhinweisen 
+(z. B. `≠ otchy`, morphologische Unsicherheiten). **NIEMALS** Attestierungs- oder Frequenzinformationen.
 
 ---
 
@@ -60,16 +96,14 @@ Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`
 
 IMMER wie für eine Dokumentation formulieren und nie als Arbeitsfortschritt oder Zwischenstand.
 
-**Arbeitsablauf — Beobachtung vor Interpretation (verbindlich):** Die morphologische
-Beschreibung wird zuerst und unabhängig von jeder Artbestimmung vorgenommen.
-`ICONOGRAPHIC_PLANT_MORPHOLOGY` wird vollständig und rein deskriptiv ausgefüllt — jede
-der vier Merkmalsachsen (`RADIX`, `FOLIA`, `FLOS_FRUCTUS`, `CAULIS`) einzeln und
-detailgeprüft am Bild (Zoom/Crop auf Blattbasis, Wurzelform, Blüten-/Fruchtstand —
-siehe `folio_crop.py`, `README.md`; nicht aus der Übersicht schließen).
-Erst danach werden `ANALYSIS_BOTANICAL_ID` und `ANALYSIS_ALTERNATIVES` als
-Schlussfolgerung aus dieser Beschreibung abgeleitet — nie umgekehrt.
-Die Feldreihenfolge im Template (`ANALYSIS_*` vor `ICONOGRAPHIC_*`) spiegelt die
-JSON-Objektstruktur, nicht den Analyseablauf.
+**Arbeitsablauf — Beobachtung vor Interpretation (verbindlich):** Die morphologische Beschreibung wird zuerst 
+und unabhängig von jeder Artbestimmung vorgenommen. `ICONOGRAPHIC_PLANT_MORPHOLOGY` wird vollständig und rein 
+deskriptiv ausgefüllt — jede der vier Merkmalsachsen (`RADIX`, `FOLIA`, `FLOS_FRUCTUS`, `CAULIS`) einzeln und 
+detailgeprüft am Bild (Zoom/Crop auf Blattbasis, Wurzelform, Blüten-/Fruchtstand — siehe `folio_crop.py`, 
+`README.md`; nicht aus der Übersicht schließen). Erst danach werden `ANALYSIS_BOTANICAL_ID` und 
+`ANALYSIS_ALTERNATIVES` als Schlussfolgerung aus dieser Beschreibung abgeleitet — nie umgekehrt. Die 
+Feldreihenfolge im Template (`ANALYSIS_*` vor `ICONOGRAPHIC_*`) spiegelt die JSON-Objektstruktur, nicht den 
+Analyseablauf.
 
 ```yaml
 TARGET: FOLIO
@@ -98,11 +132,11 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 ```
 
-**Formatregel (wichtig):** `FIELDS:`/`VALUE:` (Singular) gilt **nur** für die vier Metadatenfelder
-`folio|registerType|languageClass|writerHand`. Alle `ANALYSIS_*`- und `ICONOGRAPHIC_*`-Felder
-kommen **immer als einzelne `KEY: value`-Zeilen** — niemals pipe-separiert in `FIELDS:`/`VALUES:`.
-`VALUES:` (Plural) mit `-`-Bullets wird ausschließlich für `iconographic.rules`,
-`ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder und `ACTION: DELETE` verwendet.
+**Formatregel (wichtig):** `FIELDS:`/`VALUE:` (Singular) gilt **nur** für die vier Metadatenfelder 
+`folio|registerType|languageClass|writerHand`. Alle `ANALYSIS_*`- und `ICONOGRAPHIC_*`-Felder kommen 
+**immer als einzelne `KEY: value`-Zeilen** — niemals pipe-separiert in `FIELDS:`/`VALUES:`. `VALUES:` (Plural) 
+mit `-`-Bullets wird ausschließlich für `iconographic.rules`, `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder und 
+`ACTION: DELETE` verwendet.
 
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`, `COLORING`) sind **reine Darstellungstexte** (keine Regel- oder Analyse-Information).
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`.`REEDS_COLORS` enthält die Farbangaben nach Reeds (z. B. `red`, `green`, `blue`, ...).
@@ -146,19 +180,18 @@ kommen **immer als einzelne `KEY: value`-Zeilen** — niemals pipe-separiert in 
 - Botanische Kandidaten-Diskussion oder Alternativabwägung
 - Hinweise auf Text-Layout-Zonen (FOLIUM-Zone, CAULIS-Marker o. ä.)
 
-Regelbelege und Alternativdiskussionen gehören in `ICONOGRAPHIC_RULES` (pro Regel als Wert)
-bzw. in `ANALYSIS_ALTERNATIVES` / `ANALYSIS_SIGNALS`. Die `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Felder dürfen
+Regelbelege und Alternativdiskussionen gehören in `ICONOGRAPHIC_RULES` (pro Regel als Wert) 
+bzw. in `ANALYSIS_ALTERNATIVES` / `ANALYSIS_SIGNALS`. Die `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Felder dürfen 
 nur wiederholen, was sich am Bild direkt ablesen lässt — ohne analytischen Überbau.
 
-**Merkmalskonvergenz für `ANALYSIS_BOTANICAL_ID`:** Die Haupt-ID muss auf Übereinstimmung
-mehrerer unabhängiger Merkmalsachsen beruhen (Wurzel · Blatt · Blüte/Frucht · Anordnung).
-Ein einzelnes konventionalisiertes Ikonografie-Motiv (z. B. anthropomorphe/zoomorphe
-Wurzel) ist nicht hinreichend für die Haupt-ID und begründet ausschließlich einen
-`ANALYSIS_ALTERNATIVES`-Eintrag. Widerspricht eine Merkmalsachse der Haupt-ID, wird der
-Widerspruch im `note`-Feld des betroffenen `ANALYSIS_ALTERNATIVES`-Eintrags (betroffene Achse +
-Achsen-Score, z. B. `(FOLIA weicht ab — 3/4)`) sowie in der Audit-Zusammenfassung (Section G)
-dokumentiert und `ANALYSIS_STARS` entsprechend gesenkt. **Nicht** in `ANALYSIS_SIGNALS`: dieses Feld
-ist auto-injiziert (s. o.) und wird nie manuell gesetzt.
+**Merkmalskonvergenz für `ANALYSIS_BOTANICAL_ID`:** Die Haupt-ID muss auf Übereinstimmung mehrerer unabhängiger 
+Merkmalsachsen beruhen (Wurzel · Blatt · Blüte/Frucht · Anordnung). Ein einzelnes konventionalisiertes 
+Ikonografie-Motiv (z. B. anthropomorphe/zoomorphe Wurzel) ist nicht hinreichend für die Haupt-ID und begründet 
+ausschließlich einen `ANALYSIS_ALTERNATIVES`-Eintrag. Widerspricht eine Merkmalsachse der Haupt-ID, wird der 
+Widerspruch im `note`-Feld des betroffenen `ANALYSIS_ALTERNATIVES`-Eintrags (betroffene Achse + Achsen-Score, z. 
+B. `(FOLIA weicht ab — 3/4)`) sowie in der Audit-Zusammenfassung (Section G) dokumentiert und `ANALYSIS_STARS` 
+entsprechend gesenkt. **Nicht** in `ANALYSIS_SIGNALS`: dieses Feld ist auto-injiziert (s. o.) und wird nie 
+manuell gesetzt.
 
 ```yaml
 TARGET: FOLIO f2r
@@ -179,28 +212,43 @@ FIELDS: folio|iconographic|registerType
 VALUE: f2r
 ```
 
-`ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte Tokens vorhanden sind.
+`ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte 
+Tokens vorhanden sind.
 
 Die Regeln `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R58`, `R60` in `ICONOGRAPHIC_RULES` werden automatisch aus Transkription und Iconographie-Daten abgeleitet und müssen nicht manuell gepflegt werden. Manuelle Einträge überschreiben die automatische Ableitung. **Nur nicht-automatische Regeln wie `R16` hier eintragen.**
 
-**`corpus`-Feld bei nicht-`checks`-basierten Regeln (z. B. `R16`):** Das `corpus`-Feld (`A`/`B`/`AB`) wird bei Regeln ohne `checks` (u. a. `R16`) manuell gepflegt und **aggregiert die tatsächliche Currier-Zuordnung der zitierenden Folios** — es ist keine linguistische Vorfestlegung, sondern eine Bestandsangabe. Zitiert ein Audit eine solche Regel (`ICONOGRAPHIC_RULES`-Eintrag) auf einem Folio, dessen Currier-Klasse (`languageClass`, lokal `$L=` im Stolfi-Header) nicht im aktuellen `corpus`-Wert der Regel enthalten ist, **muss** das `corpus`-Feld im selben Audit korrigiert werden (`A`→`AB` bzw. `B`→`AB`) — nicht erst nach weiteren Belegen abgewartet werden, da bereits ein einziger gegenläufiger Beleg die bisherige Angabe widerlegt. Diese Korrektur ist eine Metadaten-Berichtigung einer **bestehenden** Regel, keine Neuanlage, und unterliegt daher **nicht** dem Grammatikregel-Moratorium (das ausschließlich neue R-Nummern betrifft). Vor jedem `ICONOGRAPHIC_RULES`-Eintrag für eine nicht-`checks`-Regel prüft das Audit deshalb kurz per `grep '\$L=' fXXX[r|v].txt` (bzw. `languageClass` aus der API) die Currier-Klasse aller bereits in der Regel gelisteten Folios (`folioEvidence`/`folioIds`) gegen die des neu zitierenden Folios.
+**`corpus`-Feld bei nicht-`checks`-basierten Regeln (z. B. `R16`):** Das `corpus`-Feld (`A`/`B`/`AB`) wird bei 
+Regeln ohne `checks` (u. a. `R16`) manuell gepflegt und **aggregiert die tatsächliche Currier-Zuordnung der 
+zitierenden Folios** — es ist keine linguistische Vorfestlegung, sondern eine Bestandsangabe. Zitiert ein Audit 
+eine solche Regel (`ICONOGRAPHIC_RULES`-Eintrag) auf einem Folio, dessen Currier-Klasse (`languageClass`, lokal 
+`$L=` im Stolfi-Header) nicht im aktuellen `corpus`-Wert der Regel enthalten ist, **muss** das `corpus`-Feld im 
+selben Audit korrigiert werden (`A`→`AB` bzw. `B`→`AB`) — nicht erst nach weiteren Belegen abgewartet werden, da bereits ein einziger gegenläufiger Beleg die bisherige Angabe widerlegt. Diese Korrektur ist eine 
+Metadaten-Berichtigung einer **bestehenden** Regel, keine Neuanlage, und unterliegt daher **nicht** dem 
+Grammatikregel-Moratorium (das ausschließlich neue R-Nummern betrifft). Vor jedem `ICONOGRAPHIC_RULES`-Eintrag 
+für eine nicht-`checks`-Regel prüft das Audit deshalb kurz per `grep '\$L=' fXXX[r|v].txt` (bzw. `languageClass` 
+aus der API) die Currier-Klasse aller bereits in der Regel gelisteten Folios (`folioEvidence`/`folioIds`) gegen 
+die des neu zitierenden Folios.
 
 ---
 
 ## C. Lexikon
 
-Neue Einträge müssen korrekte `eva`, (`morph`), `heb` und `de`-Werte enthalten. 
-Alle anderen Felder sind optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. 
-Felder, die nicht gesetzt werden können, sind mit `.` zu kennzeichnen.
+Neue Einträge müssen korrekte `eva`, (`morph`), `heb` und `de`-Werte enthalten. Alle anderen Felder sind 
+optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. Felder, die nicht gesetzt werden 
+können, sind mit `.` zu kennzeichnen.
 
-**Ableitungs-Test (Abgrenzung `STEM_WORDS` vs. Ableitungs-Sektion):** Lässt sich der Eintrag als `morph = <produktives Affix> + <bereits gelisteter Stamm>` schreiben (Affix = eines der produktiven Präfixe `ch-/d-/do-/e-/k-/l-/o-/ol-/p-/qo-/s-/sh-/she-/sho-/t-/y-` bzw. ein produktives Suffix wie `-y/-dy/-al/-o/-m/-s`, Stamm = ein Eintrag in `STEM_WORDS`)?
+**Ableitungs-Test (Abgrenzung `STEM_WORDS` vs. Ableitungs-Sektion):** Lässt sich der Eintrag als 
+`morph = <produktives Affix> + <bereits gelisteter Stamm>` schreiben (Affix = eines der produktiven Präfixe 
+`ch-/d-/do-/e-/k-/l-/o-/ol-/p-/qo-/s-/sh-/she-/sho-/t-/y-` bzw. ein produktives Suffix wie 
+`-y/-dy/-al/-o/-m/-s`, Stamm = ein Eintrag in `STEM_WORDS`)?
 
 - **Ja** → abgeleitete Form. Muss ein `morph`-Feld tragen und in die Sektion ihres Kopfes:
   - reine Präfix-Ableitung → `PREF_<Präfixcluster>` (z. B. `k- + shody` → `PREF_K`)
   - Stamm + Suffix / Stamm + Stamm (Kompositum) → `SYNTAX_<Kopf>` (z. B. `or + -al` → `SYNTAX_OR`)
 - **Nein** (Stamm nicht gelistet, oder Bedeutung nicht kompositionell/idiomatisch verfestigt) → `STEM_WORDS`, **ohne** `morph`-Feld.
 
-**Invariante:** `morph` vorhanden ⟺ Eintrag steht in einer Ableitungs-Sektion. Kein Eintrag darf in `STEM_WORDS` stehen und gleichzeitig aus (Affix + gelistetem Stamm) zerlegbar sein.
+**Invariante:** `morph` vorhanden ⟺ Eintrag steht in einer Ableitungs-Sektion. Kein Eintrag darf 
+in `STEM_WORDS` stehen und gleichzeitig aus (Affix + gelistetem Stamm) zerlegbar sein.
 
 Neue Einträge einfügen (bereits vorhandene `eva`-Werte werden übersprungen):
 
@@ -257,7 +305,8 @@ VALUES:
 - `textFunc`: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`
 - `relatedTo(type|eva)`: nur bei morphologisch verwandten EVA-Formen, z. B. `Vollform` | `Schwesterform` | `Abkürzung` | `Kompaktform` | ...
 
-**Suffixformen-Regel:** Stamm+Suffix und Stamm+Stamm gehen nach `SYNTAX_<Kopf ihrer Wurzel>` (nicht `PREF_*`, nicht `STEM_WORDS`) — analog zu bestehenden `oro`/`ory`/`oraiin` in `SYNTAX_OR`.
+**Suffixformen-Regel:** Stamm+Suffix und Stamm+Stamm gehen nach `SYNTAX_<Kopf ihrer Wurzel>` 
+(nicht `PREF_*`, nicht `STEM_WORDS`) — analog zu bestehenden `oro`/`ory`/`oraiin` in `SYNTAX_OR`.
 
 ---
 
