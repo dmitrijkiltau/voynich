@@ -648,6 +648,9 @@ export const LEXICON = [
 export const LEXICON_ALIASES = /** @type {Record<string,string>} */ ({
 	chol:   "kol",
 	kedy:   "chedy",
+  kal:    "chal",
+  ky:     "chy",
+  key:    "chey",
 	doiin:  "deaiin",
 	doaiin: "deaiin",
 	ykol:   "ychol",
