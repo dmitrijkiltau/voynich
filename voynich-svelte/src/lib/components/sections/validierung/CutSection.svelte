@@ -269,8 +269,8 @@
 			<div class="protocol-body">
 				<div class="stat-cells stat-cells--phase2">
 					<div class="stat-cell">
-						<span class="sc-n">{generativeResult.r41RejectRate} %</span>
-						<span class="lbl-2xs sc-l">{C.phase2.statLabels.r41RejectRate}</span>
+						<span class="sc-n">{generativeResult.rejectRate} %</span>
+						<span class="lbl-2xs sc-l">{C.phase2.statLabels.rejectRate}</span>
 					</div>
 					<div class="stat-cell">
 						<span class="sc-n">{generativeResult.meanBranchCount}</span>
@@ -285,6 +285,16 @@
 						<span class="lbl-2xs sc-l">{C.phase2.statLabels.truncatedCount}</span>
 					</div>
 				</div>
+
+				{#if generativeResult.r41RejectCount || generativeResult.r65RejectCount}
+					<div class="hotspot-row">
+						<span class="lbl-2xs">{C.phase2.rejectBreakdownLabel}</span>
+						<span class="hotspot-badges">
+							<span class="hotspot-badge">R41 ({generativeResult.r41RejectCount})</span>
+							<span class="hotspot-badge">R65 ({generativeResult.r65RejectCount})</span>
+						</span>
+					</div>
+				{/if}
 			</div>
 
 			<div class="results-wrap table-wrap">
@@ -319,7 +329,7 @@
 									<td class="td-eva">{r.candidate.readings[0]}{r.candidate.readings.length > 1 ? ` (+${r.candidate.readings.length - 1})` : ''}</td>
 									<td class="td-n">{r.candidate.branchCount}</td>
 								{:else}
-									<td colspan="6" class="td-rejected">{C.phase2.rejectedLabel}</td>
+									<td colspan="6" class="td-rejected">{r.reject ? C.phase2.rejectedLabel(r.reject) : '—'}</td>
 								{/if}
 							</tr>
 							{#if expandedGenRow === i && r.candidate}
@@ -403,7 +413,6 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 1rem;
-		margin-bottom: 1rem;
 		align-items: stretch;
 	}
 
@@ -426,6 +435,7 @@
 		align-items: center;
 		gap: .5rem;
 		font-size: var(--text-sm);
+		margin-top: 1rem;
 	}
 
 	.hotspot-badges {

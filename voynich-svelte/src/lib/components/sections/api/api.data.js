@@ -63,9 +63,9 @@ export const API_CATEGORIES = [
 						perToken: [{ token: 'qokoldm', candidateCount: 3, topGap: 25, winner: { prefix: 'qo-', root: 'koldm', suffix: '', score: 40, entry: { eva: 'koldm', heb: 'כֹּל+דָּם', de: 'alles Blut', confidenceStars: 4, rulesApplied: ['R2', 'R43'] } }, candidates: [{ prefix: 'qo-', root: 'koldm', suffix: '', score: 40, entry: null }, { prefix: '', root: 'qokoldm', suffix: '', score: -25, entry: null }] }],
 					},
 					phase2: {
-						r41RejectRate: 12.5, meanBranchCount: 1.2, tokensWithBranching: 35, truncatedCount: 2,
-						coverage: { rulesFormalized: ['R2', 'R40', 'R41'], rulesTotal: 52, coverageRatio: 0.058 },
-						perToken: [{ token: 'qokoldm', valid: true, prefixes: ['qo-'], root: 'koldm', r40: 'pass', d1: false, d2: false, branchCount: 0, truncated: false, readings: ['קוֹכֹּלדם'] }],
+						rejectRate: 12.5, r41RejectCount: 30, r65RejectCount: 8, meanBranchCount: 1.2, tokensWithBranching: 35, truncatedCount: 2,
+						coverage: { rulesFormalized: ['R2', 'R40', 'R41', 'R45', 'R65'], rulesTotal: 60, coverageRatio: 0.083 },
+						perToken: [{ token: 'qokoldm', candidate: { prefixes: ['qo-'], root: 'koldm', r40: 'pass', d1: false, d2: false, branchCount: 0, truncated: false, readings: ['קוֹכֹּלדם'] }, reject: null }],
 					},
 				},
 				examples: [

@@ -214,6 +214,24 @@ export function checkR41(prefixes, root) {
 	return { valid: true };
 }
 
+// ── R65 — Glyphen-Positionsklassen (Slot-Determinismus) ──────────────────────
+// Generalisierung von R2 (dort nur für o) auf das Gesamtinventar (s. grammar-rules.data.js
+// R65). Nur die beiden am eindeutigsten belegten Klassen werden hart durchgesetzt
+// (Quantitative Basis: /api/lexicon/frequencies?type=letters, v9.7.11-Audit): q ist zu
+// 99,3 % wortinitial ("Öffner"), e zu 98,7 % wortintern ("Interner Marker", nie am
+// Wortrand). Geprüft wird das VOLLSTÄNDIGE Token, nicht die nach Präfix-Abzug
+// verbleibende Wurzel — die Frequenzbasis wurde über rohe Wortformen erhoben, und
+// reines Präfix-Peeling würde sonst künstlich Buchstaben an den Rand rücken, die dort
+// in den Rohdaten nie standen. Die weichere Schließer-Klasse (n 98,6 %, m 95,6 %,
+// y 87,4 % final) ist statistisch weicher belegt und wird hier nicht durchgesetzt.
+/** @param {string} word */
+export function checkR65(word) {
+	const tokens = tokenize(word);
+	if (tokens.some((t, i) => t === 'q' && i > 0)) return { valid: false, reason: 'q' };
+	if (tokens.length && (tokens[0] === 'e' || tokens[tokens.length - 1] === 'e')) return { valid: false, reason: 'e' };
+	return { valid: true };
+}
+
 // ── Per-word analysis ─────────────────────────────────────────────────────────
 
 /** @param {string} word @param {any[]} lexicon */

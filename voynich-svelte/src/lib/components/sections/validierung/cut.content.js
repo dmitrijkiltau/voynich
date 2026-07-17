@@ -1,7 +1,7 @@
 export const CUT_CONTENT = {
   title: 'CUT-Test — Exklusivitätsmessung',
   intro: 'Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. <strong>Phase 1</strong> bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), <strong>Phase 2</strong> erzeugt Lesarten generativ aus den formalisierten Regeln.',
-  phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie) und R45 (d-Relativpräfix nur vor Konsonant) — ${coverage} der Grammatikregeln. Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`,
+  phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie), R45 (d-Relativpräfix nur vor Konsonant) und R65 (Glyphen-Positionsklassen q/e) — ${coverage} der Grammatikregeln. Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`,
   thresholds: {
     fail:   'Kritisch ≤ 15',
     warn:   'Warnzone 15–20',
@@ -55,11 +55,12 @@ export const CUT_CONTENT = {
     coverageLabel: (/** @type {string[]} */ formalized, /** @type {number} */ total) =>
       `Regelabdeckung: ${formalized.join(', ')} (${formalized.length}/${total})`,
     statLabels: {
-      r41RejectRate: 'R41-Ablehnungsquote',
+      rejectRate: 'Ablehnungsquote (R41/R65)',
       meanBranchCount: '∅ Branch-Count',
       tokensWithBranching: 'Tokens mit Verzweigung',
       truncatedCount: 'Gekappt (Suchraum > Limit)',
     },
+    rejectBreakdownLabel: 'Ablehnungsgründe',
     resultsColumns: {
       num:        '#',
       token:      'Token',
@@ -70,7 +71,8 @@ export const CUT_CONTENT = {
       readings:   'Lesarten',
       branchCount:'Branch-Count',
     },
-    rejectedLabel: '✗ R41 abgelehnt',
+    rejectedLabel: (/** @type {{rule: string, detail?: string}} */ reject) =>
+      reject.rule === 'R65' ? `✗ R65 abgelehnt (${reject.detail})` : '✗ R41 abgelehnt',
     detailHeading: 'Alle generierten Lesarten',
   },
 };

@@ -534,7 +534,9 @@ export function generateMarkdown() {
     line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`);
     line();
     s.push(tbl(['Kennzahl', 'Wert'], [
-      ['R41-Ablehnungsquote', `${_cutGenerative.r41RejectRate} %`],
+      ['Ablehnungsquote (R41/R65)', `${_cutGenerative.rejectRate} %`],
+      ['davon R41', String(_cutGenerative.r41RejectCount)],
+      ['davon R65', String(_cutGenerative.r65RejectCount)],
       ['∅ Branch-Count', String(_cutGenerative.meanBranchCount)],
       ['Tokens mit Verzweigung', String(_cutGenerative.tokensWithBranching)],
       ['Gekappt (Suchraum > Limit)', String(_cutGenerative.truncatedCount)],
@@ -730,7 +732,9 @@ export function generateValidationMarkdown() {
     line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}).`);
     line();
     s.push(tbl(['Kennzahl', 'Wert'], [
-      ['R41-Ablehnungsquote', `${_cutGenerative.r41RejectRate} %`],
+      ['Ablehnungsquote (R41/R65)', `${_cutGenerative.rejectRate} %`],
+      ['davon R41', String(_cutGenerative.r41RejectCount)],
+      ['davon R65', String(_cutGenerative.r65RejectCount)],
       ['∅ Branch-Count', String(_cutGenerative.meanBranchCount)],
       ['Tokens mit Verzweigung', String(_cutGenerative.tokensWithBranching)],
       ['Gekappt (Suchraum > Limit)', String(_cutGenerative.truncatedCount)],

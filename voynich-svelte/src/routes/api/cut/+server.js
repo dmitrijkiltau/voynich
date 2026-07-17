@@ -57,7 +57,9 @@ function buildResponse(seed, sampleSize, perToken) {
 			perToken: perToken ? phase1.perToken : [],
 		},
 		phase2: {
-			r41RejectRate: phase2.r41RejectRate,
+			rejectRate: phase2.rejectRate,
+			r41RejectCount: phase2.r41RejectCount,
+			r65RejectCount: phase2.r65RejectCount,
 			meanBranchCount: phase2.meanBranchCount,
 			tokensWithBranching: phase2.tokensWithBranching,
 			truncatedCount: phase2.truncatedCount,
