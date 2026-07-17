@@ -14,13 +14,16 @@
  * the v9.7.11 letter-frequency audit) — that sub-clause is NOT enforced here, only the
  * two near-absolute classes (q ≥99 % initial, e ≥98 % internal) are, same
  * partial-coverage precedent as R41's own under-enforced sub-clauses.
- * D1/D2 phonotactic flags ride along as informational-only columns (no effect on
- * scoring or the coverage claim). All other rules (R42, R44, R46–R49, …) are NOT
- * enforced — see FORMALIZED_RULES / computeRuleCoverage, surfaced everywhere Phase 2
- * results appear so a wide result never reads as "OP5 closer to closed."
+ * D1/D2 (phonotactic warnings) are also formalized here exactly as their own text
+ * specifies: computed and surfaced as a flag, but — per D1/D2.syntax's explicit
+ * "Konfidenz wird nicht automatisch reduziert" — deliberately NEVER fed into a score
+ * or a rejection; a Warnsystem, not a hard stop. All other rules (R42, R44, R46–R49,
+ * …) are NOT enforced — see FORMALIZED_RULES / computeRuleCoverage, surfaced
+ * everywhere Phase 2 results appear so a wide result never reads as "OP5 closer to
+ * closed."
  *
  * Phase 2 uses a single deterministic prefix segmentation per token (reusing
- * stripPrefixes/checkR41, not searching alternate segmentations) — with only 5 rules
+ * stripPrefixes/checkR41, not searching alternate segmentations) — with only 6 rules
  * formalized, searching more would overclaim rule coverage.
  */
 
@@ -29,7 +32,7 @@ import { transliterateToken } from '../methodology/mapping.utils.js';
 import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
 
 /** Rule IDs with actual executable logic backing this generative path. */
-export const FORMALIZED_RULES = ['R2', 'R40', 'R41', 'R45', 'R65'];
+export const FORMALIZED_RULES = ['R2', 'R40', 'R41', 'R45', 'R65', 'D1/D2'];
 
 const PREFIX_GLOSS = new Map(
 	GRAMMAR_PREFIXES.filter(p => p.mechanical).flatMap(p => p.surfaceForms.map(sf => [sf, p.heb ?? sf]))
