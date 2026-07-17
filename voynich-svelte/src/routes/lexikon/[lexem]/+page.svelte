@@ -1074,7 +1074,7 @@
 		padding: 1rem 1.5rem;
 		border: 2px solid var(--border);
 		background: var(--parch-d);
-		box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+		box-shadow: var(--shadow-sm);
 
 		& :global(.eva) {
 			font-family: var(--font-display);

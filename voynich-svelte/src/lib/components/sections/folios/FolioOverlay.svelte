@@ -41,7 +41,7 @@
     display: flex;
     align-items: center;
     gap: .4rem;
-    z-index: 20;
+    z-index: var(--z-marker);
     user-select: none;
     pointer-events: auto;
   }
@@ -53,7 +53,7 @@
     height: 2em;
     flex-shrink: 0;
     transition: transform var(--t-fast), box-shadow var(--t-fast);
-    box-shadow: 0 0 0 3px rgba(0,0,0,.25);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--dark-bg) 25%, transparent);
     border: 2.5px solid;
     cursor: pointer;
   }
@@ -67,7 +67,7 @@
 
   .overlay:hover .overlay-dot {
     transform: scale(1.35);
-    box-shadow: 0 0 0 4px rgba(0,0,0,.35);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--dark-bg) 35%, transparent);
   }
 
   .overlay--morphology .overlay-dot {
@@ -99,9 +99,9 @@
     font-family: var(--font-smallcaps);
     font-size: 3vw;
     color: #eee;
-    background: rgba(0,0,0,.35);
+    background: color-mix(in srgb, var(--dark-bg) 35%, transparent);
     padding: 0.05em 1em;
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid color-mix(in srgb, var(--dark-text) 12%, transparent);
     white-space: nowrap;
     pointer-events: none;
     backdrop-filter: blur(4px);
@@ -110,9 +110,9 @@
   }
 
   .overlay:hover .overlay-label {
-    background: rgba(0,0,0,.65);
-    color: #fff;
-    border-color: rgba(255,255,255,.25);
+    background: color-mix(in srgb, var(--dark-bg) 65%, transparent);
+    color: white;
+    border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
   }
 
   .overlay-desc {

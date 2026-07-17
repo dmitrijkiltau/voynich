@@ -76,7 +76,7 @@
 		align-items: center;
 		gap: .45rem;
 		padding: .32rem .55rem;
-		background: rgba(255, 255, 255, .4);
+		background: var(--glass-md);
 		border: 1px solid var(--parch-dk);
 		font-size: var(--text-sm);
 		transition: background var(--t-norm), border-color var(--t-norm);
@@ -86,7 +86,7 @@
 		}
 
 		&:hover {
-			background: rgba(255, 255, 255, .75);
+			background: color-mix(in srgb, var(--parch) 70%, transparent);
 			border-color: var(--border);
 		}
 
@@ -95,7 +95,7 @@
 			color: var(--ink-eva);
 			font-size: var(--text-sm);
 			min-width: 3rem;
-			background: rgba(0, 0, 0, .04);
+			background: var(--tint-xs);
 			padding: .05rem .2rem;
 		}
 

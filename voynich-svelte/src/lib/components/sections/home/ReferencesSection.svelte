@@ -116,13 +116,13 @@
 		text-transform: uppercase;
 		color: var(--ink-f);
 		border: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, 0.4);
+		background: var(--glass-md);
 		padding: 0.25rem 0.7rem;
 		cursor: pointer;
 		transition: all var(--t-norm);
 
 		&:hover {
-			background: rgba(255, 255, 255, 0.8);
+			background: var(--glass-xl);
 			color: var(--ink);
 			border-color: var(--border);
 		}

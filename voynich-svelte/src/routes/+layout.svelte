@@ -64,7 +64,7 @@
 		right: 0;
 		height: 3px;
 		z-index: var(--z-progress);
-		background: rgba(0, 0, 0, .06);
+		background: color-mix(in srgb, var(--ink) 6%, transparent);
 		pointer-events: none;
 
 		& .reading-progress-fill {

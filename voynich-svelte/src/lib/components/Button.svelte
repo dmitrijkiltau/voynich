@@ -101,7 +101,7 @@
     font-family: var(--font-smallcaps);
     letter-spacing: .04em;
     border: 1px solid var(--parch-dk);
-    background: rgba(255, 255, 255, .45);
+    background: color-mix(in srgb, var(--parch) 45%, transparent);
     color: var(--ink-l);
     transition: all var(--t-fast);
     user-select: none;
@@ -111,7 +111,7 @@
     }
 
     &:hover:not(:disabled) {
-      background: rgba(255, 255, 255, .9);
+      background: color-mix(in srgb, var(--parch) 90%, transparent);
       border-color: var(--border);
       color: var(--ink);
     }
@@ -165,7 +165,7 @@
     width: 2rem;
     height: 2rem;
     padding: 0;
-    font-size: 1.1rem;
+    font-size: var(--text-md);
     line-height: 1;
   }
 
@@ -191,13 +191,13 @@
 
   /* Default: subtle parchment tint */
   .btn--default {
-    background: rgba(255, 255, 255, .45);
+    background: color-mix(in srgb, var(--parch) 45%, transparent);
     border-color: var(--parch-dk);
     color: var(--ink-l);
   }
 
   .btn--default:hover:not(:disabled) {
-    background: rgba(255, 255, 255, .9);
+    background: color-mix(in srgb, var(--parch) 90%, transparent);
     border-color: var(--border);
     color: var(--ink);
   }
@@ -222,7 +222,7 @@
   }
 
   .btn--outline:hover:not(:disabled) {
-    background: rgba(255, 255, 255, .7);
+    background: color-mix(in srgb, var(--parch) 70%, transparent);
     border-color: var(--border);
     color: var(--ink);
   }

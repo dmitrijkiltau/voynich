@@ -166,7 +166,7 @@
 	.backdrop {
 		position: fixed;
 		inset: 0;
-		background: rgba(0, 0, 0, .35);
+		background: color-mix(in srgb, var(--ink) 35%, transparent);
 		z-index: var(--z-overlay, 200);
 		backdrop-filter: blur(2px);
 	}

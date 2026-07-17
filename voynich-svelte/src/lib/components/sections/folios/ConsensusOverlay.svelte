@@ -189,7 +189,7 @@
     color: var(--green);
     background: color-mix(in srgb, var(--green) 8%, transparent);
     border: none;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     padding: .05rem .2rem;
     cursor: pointer;
     transition: background var(--t-fast);

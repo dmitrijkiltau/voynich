@@ -98,26 +98,6 @@
 		flex-wrap: wrap;
 	}
 
-	.ctrl-label {
-		letter-spacing: .15em;
-	}
-
-	.wc-input {
-		width: 5rem;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--ink);
-		background: rgba(255,255,255,.55);
-		border: 1px solid var(--border);
-		padding: .28rem .5rem;
-		outline: none;
-
-		&:focus {
-			border-color: var(--gold);
-			background: rgba(255,255,255,.8);
-		}
-	}
-
 	.edge-group {
 		margin-bottom: 1.5rem;
 	}
@@ -152,12 +132,6 @@
 		color: var(--ink-f);
 		white-space: nowrap;
 		text-align: center;
-	}
-
-	.td-eva {
-		font-family: var(--font-mono);
-		color: var(--ink-eva);
-		white-space: nowrap;
 	}
 
 	.td-detail {

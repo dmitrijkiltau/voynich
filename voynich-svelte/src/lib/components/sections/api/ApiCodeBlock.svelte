@@ -32,7 +32,7 @@
 		letter-spacing: .06em;
 		padding: .15rem .4rem .1rem;
 		border: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, .7);
+		background: color-mix(in srgb, var(--parch) 70%, transparent);
 		color: var(--ink-f);
 		cursor: pointer;
 		opacity: 0;
@@ -44,7 +44,7 @@
 		}
 
 		&:hover {
-			background: rgba(255, 255, 255, .95);
+			background: color-mix(in srgb, var(--parch) 90%, transparent);
 			color: var(--ink);
 		}
 

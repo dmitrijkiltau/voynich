@@ -195,7 +195,7 @@
 			font-family: var(--font-mono);
 			font-size: var(--text-sm);
 			border: 1px solid var(--border);
-			background: rgba(255, 255, 255, .6);
+			background: var(--glass-lg);
 			color: var(--ink);
 		}
 	}
@@ -211,58 +211,6 @@
 		font-size: var(--text-sm);
 		color: var(--ink-f);
 		margin-right: .15rem;
-	}
-
-	.sort-btn {
-		padding: .18rem .5rem;
-		font-size: var(--text-xs);
-		font-family: var(--font-serif);
-		border: 1px solid var(--border);
-		background: rgba(255, 255, 255, .5);
-		color: var(--ink-l);
-		cursor: pointer;
-		white-space: nowrap;
-		transition: all var(--t-fast);
-
-		&:hover {
-			background: rgba(255, 255, 255, .9);
-			color: var(--ink);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: 1px;
-		}
-	}
-
-	.sort-btn-active {
-		background: var(--parch-d) !important;
-		border-color: var(--parch-dk) !important;
-		color: var(--ink) !important;
-	}
-
-	.order-btn {
-		width: 28px;
-		height: 28px;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-size: var(--text-sm);
-		border: 1px solid var(--border);
-		background: rgba(255, 255, 255, .5);
-		color: var(--ink-l);
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&:hover {
-			background: rgba(255, 255, 255, .9);
-			color: var(--ink);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: 1px;
-		}
 	}
 
 	.loading, .error {
@@ -299,7 +247,7 @@
 	}
 
 	.freq-item.rank-3 {
-		border-top: 2px solid #b87333;
+		border-top: 2px solid var(--copper);
 	}
 
 	.freq-rank {
@@ -322,7 +270,7 @@
 	}
 
 	.freq-item.rank-3 .freq-rank {
-		color: #b87333;
+		color: var(--copper);
 		font-weight: 700;
 	}
 
@@ -343,7 +291,7 @@
 		color: var(--ink-f);
 		background: var(--parch-d);
 		padding: .05rem .45rem;
-		border-radius: 3px;
+		border-radius: var(--radius-sm);
 		white-space: nowrap;
 	}
 
@@ -368,13 +316,13 @@
 		}
 
 		&:hover :global(.eva) {
-			background: rgba(0, 0, 0, .08);
+			background: var(--tint-sm);
 		}
 
 		&:focus-visible {
 			outline: 2px solid var(--red);
 			outline-offset: 2px;
-			border-radius: 2px;
+			border-radius: var(--radius-sm);
 		}
 	}
 
@@ -382,7 +330,7 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 		color: var(--ink-eva);
-		background: rgba(0, 0, 0, .04);
+		background: var(--tint-xs);
 		padding: .05rem .4rem;
 	}
 

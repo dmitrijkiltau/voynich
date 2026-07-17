@@ -182,7 +182,7 @@
 		-webkit-tap-highlight-color: transparent;
 
 		&:hover {
-			background: rgba(255, 255, 255, .5);
+			background: var(--glass-lg);
 		}
 
 		&:focus-visible {
@@ -290,7 +290,7 @@
 
 	.try-it {
 		border: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, .3);
+		background: var(--glass-sm);
 		padding: .8rem;
 	}
 
@@ -316,7 +316,7 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 		color: var(--ink);
-		background: rgba(255, 255, 255, .55);
+		background: var(--glass-lg);
 		border: 1px solid var(--border);
 		padding: .28rem .5rem;
 		min-width: 9rem;
@@ -324,7 +324,7 @@
 
 		&:focus {
 			border-color: var(--gold);
-			background: rgba(255, 255, 255, .8);
+			background: var(--glass-xl);
 		}
 	}
 

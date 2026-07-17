@@ -476,35 +476,6 @@
 </section>
 
 <style>
-	/* ── Intro ──────────────────────────────────────────── */
-
-	.threshold-bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: .3rem .5rem;
-		font-size: var(--text-xs);
-		margin-bottom: 1.2rem;
-	}
-
-	.thr {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-		padding: .18rem .55rem;
-		white-space: nowrap;
-	}
-
-	.thr-fail { background: color-mix(in srgb, var(--red) 10%, transparent); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
-	.thr-warn { background: color-mix(in srgb, var(--gold) 10%, transparent); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
-	.thr-ok   { background: color-mix(in srgb, var(--green) 8%, transparent);  color: var(--green);  border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);  }
-	.thr-hist { color: var(--ink-f); font-style: italic; padding: 0; background: none; border: none; }
-
-	.thr-sep  { color: var(--ink-f); opacity: .5; }
-	.thr-divider { display: inline-block; width: 1px; height: .9rem; background: var(--border); margin: 0 .2rem; vertical-align: middle; }
-
-	/* ── Controls ───────────────────────────────────────── */
-
 	.gib-controls {
 		display: flex;
 		align-items: center;
@@ -513,84 +484,12 @@
 		flex-wrap: wrap;
 	}
 
-	.ctrl-label {
-		letter-spacing: .15em;
-	}
-
-	.wc-input {
-		width: 5rem;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--ink);
-		background: rgba(255,255,255,.55);
-		border: 1px solid var(--border);
-		padding: .28rem .5rem;
-		outline: none;
-
-		&:focus {
-			border-color: var(--gold);
-			background: rgba(255,255,255,.8);
-		}
-	}
-
-	.run-btn {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .12em;
-		text-transform: uppercase;
-		color: var(--parch);
-		background: var(--red);
-		border: 1px solid var(--red);
-		padding: .32rem 1rem;
-		cursor: pointer;
-		transition: all var(--t-norm);
-
-		&:hover, &:focus-visible {
-			background: color-mix(in srgb, var(--red) 85%, black);
-			outline: none;
-		}
-	}
-
-	.run-btn--proto {
-		color: var(--red);
-		background: transparent;
-		border-color: var(--red);
-
-		&:hover, &:focus-visible {
-			background: color-mix(in srgb, var(--red) 8%, transparent);
-		}
-	}
-
-	/* ── Protocol section ───────────────────────────────── */
-
-	.protocol-section {
-		margin-bottom: 2rem;
-		border: 1px solid var(--border);
-		overflow: hidden;
-	}
-
-	.protocol-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: .55rem .9rem;
-		background: var(--parch-d);
-		border-bottom: 1px solid var(--border);
-	}
-
-	.protocol-title {
-		letter-spacing: .12em;
-		color: var(--ink-l);
-	}
-
 	.protocol-body {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0;
 		align-items: start;
 	}
-
-	/* ── Protocol run table ─────────────────────────────── */
 
 	.proto-table {
 		flex: 1 1 380px;
@@ -633,8 +532,6 @@
 		color: var(--ink-f);
 	}
 
-	/* ── Descriptive stats table ────────────────────────── */
-
 	.desc-stats {
 		flex: 0 1 300px;
 		font-size: var(--text-sm);
@@ -657,40 +554,11 @@
 		}
 	}
 
-	.ds-val {
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		text-align: right;
-		white-space: nowrap;
-		padding-right: .8rem;
-	}
-
 	.ds-crit td { background: color-mix(in srgb, var(--red) 5%, transparent); }
 	.ds-crit .ds-val { color: var(--red); font-weight: 600; }
 
 	.ds-abstand { color: var(--ink-f); }
 	.ds-abstand.ds-pos { color: var(--red); font-weight: 600; }
-
-	/* ── Protocol verdict ───────────────────────────────── */
-
-	.proto-verdict {
-		padding: .65rem .9rem;
-		font-size: var(--text-sm);
-		line-height: 1.5;
-		border-top: 1px solid var(--parch-dk);
-		background: color-mix(in srgb, var(--green) 5%, transparent);
-		color: var(--green);
-	}
-
-	.proto-verdict.verdict-fail {
-		background: color-mix(in srgb, var(--red) 6%, transparent);
-		color: var(--red);
-	}
-
-	.proto-verdict.verdict-warn {
-		background: color-mix(in srgb, var(--gold) 6%, transparent);
-		color: var(--gold);
-	}
 
 	.proto-verdict.verdict-entropy-ok {
 		background: color-mix(in srgb, var(--green) 5%, transparent);
@@ -702,34 +570,12 @@
 		color: var(--gold);
 	}
 
-	/* ── Single-run stats grid ──────────────────────────── */
-
 	.stats-grid {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 1rem;
 		margin-bottom: 1.4rem;
 		align-items: stretch;
-	}
-
-	.stat-main {
-		flex: 0 1 220px;
-		text-align: center;
-		margin: 0;
-
-		&.stat-fail { border-color: var(--red); }
-		&.stat-warn { border-color: var(--gold); }
-	}
-
-	.stat-rate {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		color: var(--green);
-		line-height: 1.1;
-		margin: .4rem 0 .2rem;
-
-		&.rate-fail { color: var(--red); }
-		&.rate-warn { color: var(--gold); }
 	}
 
 	.stat-verdict {
@@ -746,32 +592,7 @@
 		gap: .4rem;
 	}
 
-	.stat-cell {
-		display: grid;
-		place-content: center;
-		text-align: center;
-		padding: .4rem .3rem;
-		background: rgba(255,255,255,.3);
-		border: 1px solid var(--parch-dk);
-
-		& .sc-n {
-			display: block;
-			font-family: var(--font-display);
-			font-size: var(--text-xl);
-			color: var(--red);
-			line-height: 1.1;
-		}
-
-		& .sc-n.sc-warn { color: var(--gold); }
-
-		& .sc-l {
-			display: block;
-			letter-spacing: .07em;
-			margin-top: .1rem;
-		}
-	}
-
-	/* ── Results table ──────────────────────────────────── */
+	.stat-cell .sc-n.sc-warn { color: var(--gold); }
 
 	.results-wrap {
 		max-height: 560px;
@@ -790,20 +611,6 @@
 		}
 	}
 
-	.td-n {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		width: 2rem;
-		text-align: center;
-	}
-
-	.td-eva {
-		font-family: var(--font-mono);
-		color: var(--ink-eva);
-		white-space: nowrap;
-	}
-
 	.td-pre {
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
@@ -817,9 +624,7 @@
 		font-size: var(--text-sm);
 	}
 
-	.td-rule { white-space: nowrap; font-size: var(--text-xs); }
 	.td-class { font-size: var(--text-2xs); color: var(--ink-f); white-space: nowrap; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; }
-	.td-stars { white-space: nowrap; }
 
 	.row-ms-invalid td { opacity: .55; }
 	.row-ms-pass    td { background: color-mix(in srgb, var(--green) 4%, transparent); }
@@ -837,23 +642,6 @@
 	.ms-pass    { color: var(--gold); font-weight: 600; }
 	.ms-lex     { color: var(--red); font-size: var(--text-xs); font-style: italic; }
 
-	/* ── Seed control ───────────────────────────────────── */
-
-	.seed-group {
-		display: flex;
-		align-items: center;
-		gap: .3rem;
-	}
-
-	.seed-input {
-		width: 6rem;
-
-		&:disabled {
-			opacity: .6;
-			cursor: not-allowed;
-		}
-	}
-
 	.seed-toggle {
 		font-size: var(--text-sm);
 		line-height: 1;
@@ -864,33 +652,6 @@
 
 		&:hover {
 			background: var(--parch-d);
-		}
-	}
-
-	/* ── Baseline comparison ────────────────────────────── */
-
-	.baseline-section {
-		padding: .55rem .9rem;
-		border-top: 1px solid var(--parch-dk);
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: .4rem .8rem;
-		font-size: var(--text-sm);
-		background: color-mix(in srgb, var(--blue) 4%, transparent);
-	}
-
-	.baseline-date {
-		color: var(--ink-f);
-		font-size: var(--text-xs);
-	}
-
-	.baseline-table {
-		flex: 1 1 100%;
-		font-size: var(--text-sm);
-
-		& td:first-child {
-			color: var(--ink-l);
 		}
 	}
 
@@ -910,8 +671,6 @@
 		padding: 0;
 		border-bottom: 1px solid var(--border);
 	}
-
-	/* ── Corpus validation ──────────────────────────────── */
 
 	.genval-section {
 		padding: .55rem .9rem;
@@ -936,29 +695,6 @@
 		font-style: italic;
 	}
 
-	/* ── Clickable rows ─────────────────────────────────── */
-
-	.row-clickable {
-		cursor: pointer;
-
-		&:hover td {
-			filter: brightness(.97);
-		}
-	}
-
-	/* ── Word detail (expandable) ───────────────────────── */
-
-	.detail-row td {
-		background: var(--parch-d);
-		padding: .6rem .9rem;
-		border-top: 1px solid var(--border);
-	}
-
-	.word-detail {
-		font-size: var(--text-sm);
-		line-height: 1.6;
-	}
-
 	.wd-grid {
 		display: grid;
 		grid-template-columns: auto 1fr;
@@ -972,10 +708,6 @@
 		letter-spacing: .06em;
 	}
 
-	/* ── Print ──────────────────────────────────────────── */
-
-	.print-only { display: none; }
-
 	@media print {
 		#gibberish .gib-controls,
 		#gibberish .single-section,
@@ -983,26 +715,6 @@
 		#gibberish .genval-section,
 		#gibberish .detail-row,
 		#gibberish .no-print { display: none !important; }
-
-		.print-only { display: flex !important; }
-
-		.protocol-section {
-			border: none;
-			margin: 0;
-		}
-
-		.protocol-head {
-			background: none;
-			border-bottom: 1.5px solid #000;
-			padding: 0 0 .4rem;
-			margin-bottom: .6rem;
-		}
-
-		.protocol-title {
-			font-size: var(--text-xs);
-			letter-spacing: .08em;
-			color: #000;
-		}
 
 		.proto-table,
 		.desc-stats {

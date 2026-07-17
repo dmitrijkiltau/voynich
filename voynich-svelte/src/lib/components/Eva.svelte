@@ -12,7 +12,7 @@
 		font-family: var(--font-mono);
 		color: var(--ink-eva);
 		font-size: var(--text-sm);
-		background: rgba(0, 0, 0, .04);
+		background: var(--tint-xs);
 		padding: .05rem .4rem;
 		word-break: break-word;
 	}

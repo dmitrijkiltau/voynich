@@ -245,7 +245,7 @@
 		text-overflow: ellipsis;
 
 		&:hover {
-			background: rgba(0,0,0,.04);
+			background: var(--tint-xs);
 			color: var(--ink);
 		}
 
@@ -276,14 +276,14 @@
 		text-transform: uppercase;
 		color: var(--ink-f);
 		border: 1px solid var(--parch-dk);
-		background: rgba(255,255,255,.3);
+		background: var(--glass-sm);
 		cursor: pointer;
 		transition: all var(--t-norm);
 		text-align: center;
 		text-decoration: none;
 
 		&:hover {
-			background: rgba(255,255,255,.7);
+			background: color-mix(in srgb, var(--parch) 70%, transparent);
 			color: var(--ink);
 			border-color: var(--border);
 		}
@@ -327,12 +327,12 @@
 			font-size: var(--text-md);
 			color: var(--ink-l);
 			border: 1px solid var(--parch-dk);
-			background: rgba(255,255,255,.5);
+			background: var(--glass-md);
 			cursor: pointer;
 			transition: all var(--t-norm);
 
 			&:hover {
-				background: rgba(255,255,255,.8);
+				background: var(--glass-xl);
 				color: var(--ink);
 			}
 		}
@@ -342,7 +342,7 @@
 		display: none;
 		position: fixed;
 		inset: 0;
-		background: rgba(0,0,0,.3);
+		background: color-mix(in srgb, var(--ink) 35%, transparent);
 		z-index: var(--z-sticky);
 
 		@media (max-width: 768px) {
@@ -447,7 +447,7 @@
 		font-family: var(--font-mono);
 		font-size: .88em;
 		color: var(--ink-eva);
-		background: rgba(0,0,0,.05);
+		background: color-mix(in srgb, var(--ink) 5%, transparent);
 		padding: .1em .35em;
 	}
 
@@ -496,7 +496,7 @@
 	}
 
 	.main-content :global(tr:nth-child(even) td) {
-		background: rgba(0,0,0,.02);
+		background: var(--tint-xs);
 	}
 
 	/* Print */

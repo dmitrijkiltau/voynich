@@ -182,7 +182,7 @@
 
 		&:hover {
 			border-color: var(--gold);
-			background: rgba(255, 255, 255, .7);
+			background: color-mix(in srgb, var(--parch) 70%, transparent);
 		}
 
 		& .search-placeholder {
@@ -213,12 +213,12 @@
 		font-size: var(--text-md);
 		color: var(--ink-l);
 		border: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, .5);
+		background: var(--glass-md);
 		cursor: pointer;
 		transition: all var(--t-norm);
 
 		&:hover {
-			background: rgba(255, 255, 255, .8);
+			background: var(--glass-xl);
 			color: var(--ink);
 		}
 
@@ -230,7 +230,7 @@
 		position: fixed;
 		inset: 0;
 		top: var(--nav-h, 52px);
-		background: rgba(0, 0, 0, .25);
+		background: color-mix(in srgb, var(--ink) 25%, transparent);
 		z-index: calc(var(--z-nav) - 1);
 	}
 

@@ -63,7 +63,7 @@
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--ink);
-    background: rgba(255, 255, 255, .65);
+    background: var(--glass-lg);
     border: 1px solid var(--border);
     padding: .3rem .6rem;
     outline: none;
@@ -71,7 +71,7 @@
 
     &:focus {
       border-color: var(--gold);
-      background: rgba(255, 255, 255, .9);
+      background: color-mix(in srgb, var(--parch) 90%, transparent);
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 20%, transparent);
     }
   }

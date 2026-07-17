@@ -146,7 +146,7 @@
 		<input id="seg-branching" class="wc-input" type="number" min="1" step="1" bind:value={minBranchingFactor} />
 		<label class="lbl-2xs ctrl-label" for="seg-support">{C.controls.supportLabel}</label>
 		<input id="seg-support" class="wc-input" type="number" min="1" step="5" bind:value={minSupport} />
-		<button class="run-btn" onclick={runTraining}>
+			<button class="run-btn run-btn--proto" onclick={runTraining}>
 			{training ? C.controls.training : C.controls.train}
 		</button>
 	</div>
@@ -381,44 +381,6 @@
 		flex-wrap: wrap;
 	}
 
-	.ctrl-label {
-		letter-spacing: .15em;
-	}
-
-	.wc-input {
-		width: 5rem;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--ink);
-		background: rgba(255,255,255,.55);
-		border: 1px solid var(--border);
-		padding: .28rem .5rem;
-		outline: none;
-
-		&:focus {
-			border-color: var(--gold);
-			background: rgba(255,255,255,.8);
-		}
-	}
-
-	.run-btn {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .12em;
-		text-transform: uppercase;
-		color: var(--red);
-		background: transparent;
-		border: 1px solid var(--red);
-		padding: .32rem 1rem;
-		cursor: pointer;
-		transition: all var(--t-norm);
-
-		&:hover, &:focus-visible {
-			background: color-mix(in srgb, var(--red) 8%, transparent);
-			outline: none;
-		}
-	}
-
 	.stat-cells {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -431,7 +393,7 @@
 		place-content: center;
 		text-align: center;
 		padding: .4rem .3rem;
-		background: rgba(255,255,255,.3);
+		background: var(--glass-sm);
 		border: 1px solid var(--parch-dk);
 
 		& .sc-n {
@@ -513,12 +475,6 @@
 		text-align: center;
 	}
 
-	.td-eva {
-		font-family: var(--font-mono);
-		color: var(--ink-eva);
-		white-space: nowrap;
-	}
-
 	.affix-subgroup-row {
 		display: flex;
 		flex-wrap: wrap;
@@ -530,7 +486,7 @@
 		flex: 1 1 280px;
 		min-width: 0;
 		border: 1px solid var(--parch-dk);
-		background: rgba(255,255,255,.3);
+		background: var(--glass-sm);
 		padding: .7rem .8rem;
 	}
 
@@ -556,7 +512,7 @@
 
 	.cluster-card {
 		border: 1px solid var(--parch-dk);
-		background: rgba(255,255,255,.3);
+		background: var(--glass-sm);
 		padding: .7rem .8rem;
 	}
 

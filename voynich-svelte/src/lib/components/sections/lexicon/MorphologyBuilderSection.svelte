@@ -375,7 +375,7 @@
   .mb-wrap {
     margin-top: 1.5rem;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, .18);
+    background: var(--glass-sm);
     padding: 1.25rem 1.5rem 1rem;
     container-type: inline-size;
     display: flex;
@@ -523,14 +523,14 @@
     overflow-y: auto;
     border: 1px solid var(--parch-dk);
     padding: .25rem;
-    background: rgba(255,255,255,.2);
+    background: var(--glass-sm);
   }
 
   .ctrl-btn {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--ink);
-    background: rgba(255, 255, 255, .45);
+    background: color-mix(in srgb, var(--parch) 45%, transparent);
     border: 1px solid var(--parch-dk);
     padding: .2rem .45rem .15rem;
     cursor: pointer;
@@ -538,7 +538,7 @@
     line-height: 1.3;
 
     &:hover {
-      background: rgba(255, 255, 255, .8);
+      background: var(--glass-xl);
       border-color: var(--border);
     }
 

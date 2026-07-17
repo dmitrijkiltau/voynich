@@ -89,8 +89,8 @@
 
 		&:hover {
 			border-color: var(--gold);
-			background: rgba(255, 255, 255, .7);
-			box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+			background: color-mix(in srgb, var(--parch) 70%, transparent);
+			box-shadow: var(--shadow-md);
 		}
 
 		& .cmd-placeholder {

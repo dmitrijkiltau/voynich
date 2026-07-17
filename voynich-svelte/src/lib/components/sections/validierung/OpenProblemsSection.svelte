@@ -105,14 +105,14 @@
 		border: 1px solid var(--parch-dk);
 		border-left: 3px solid var(--red);
 		padding: .9rem 1.1rem;
-		background: rgba(255, 255, 255, .25);
+		background: var(--glass-sm);
 
 		&.moratorium {
 			border-left-color: var(--gold);
 		}
 
 		&.is-closed {
-			background: rgba(255, 255, 255, .12);
+			background: var(--glass-xs);
 		}
 	}
 

@@ -15,6 +15,7 @@
   --green:    #1a4a28;
   --ink-eva:  #5a3f1a;    /* EVA / monospace text */
   --red-dk:   #8b0000;    /* ★★★★★ confidence */
+  --copper:   #b87333;    /* rank-3 accent */
 
   /* type scale */
   --text-2xs:  .60rem;   /* badges, micro labels */
@@ -44,13 +45,33 @@
   --site-max:        1200px;
   --context-panel-w: 380px;
 
+  /* glass / overlay tints on parchment */
+  --glass-xs:  color-mix(in srgb, var(--parch) 12%, transparent);
+  --glass-sm:  color-mix(in srgb, var(--parch) 25%, transparent);
+  --glass-md:  color-mix(in srgb, var(--parch) 40%, transparent);
+  --glass-lg:  color-mix(in srgb, var(--parch) 55%, transparent);
+  --glass-xl:  color-mix(in srgb, var(--parch) 80%, transparent);
+  --tint-xs:   color-mix(in srgb, var(--ink) 3%, transparent);
+  --tint-sm:   color-mix(in srgb, var(--ink) 8%, transparent);
+
+  /* dark-surface palette (image viewer, overlays on dark bg) */
+  --dark-bg:       #111;
+  --dark-surface:  #1a1a1a;
+  --dark-border:   #333;
+  --dark-text:     #ddd;
+  --dark-text-dim: #999;
+  --dark-text-mid: #666;
+
   /* z-index scale */
   --z-base:     1;
+  --z-marker:   20;
+  --z-loading:  50;
   --z-sticky:   99;
   --z-sidebar:  100;
   --z-nav:      200;
   --z-overlay:  300;
   --z-progress: 1000;
+  --z-fullscreen: 9999;
 
   /* motion */
   --t-fast:   .12s;

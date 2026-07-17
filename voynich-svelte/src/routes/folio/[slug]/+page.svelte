@@ -124,7 +124,7 @@
   .main-area {
     position: relative;
     overflow: hidden;
-    background: #111;
+    background: var(--dark-bg);
   }
 
 </style>

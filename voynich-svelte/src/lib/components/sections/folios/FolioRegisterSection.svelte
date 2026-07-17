@@ -259,7 +259,7 @@
     flex-direction: column;
     border: 1px solid var(--border);
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--dark-text) 12%, transparent) 0%, transparent 100%);
     margin-bottom: 2rem;
   }
 
@@ -271,7 +271,7 @@
 
     &:last-child { border-bottom: none; }
 
-    &:hover { background: rgba(255,255,255,.22); }
+    &:hover { background: color-mix(in srgb, var(--dark-text) 25%, transparent); }
 
     &.fr-quire--green { border-left-color: color-mix(in srgb, var(--green) 55%, transparent); }
     &.fr-quire--blue  { border-left-color: color-mix(in srgb, var(--blue)  55%, transparent); }

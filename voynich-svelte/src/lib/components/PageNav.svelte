@@ -57,7 +57,7 @@
 		border: 1px solid var(--border);
 		transition: all var(--t-fast);
 		max-width: 45%;
-		background: rgba(255, 255, 255, .4);
+		background: var(--glass-md);
 
 		&:hover {
 			background: color-mix(in srgb, var(--gold) 8%, transparent);

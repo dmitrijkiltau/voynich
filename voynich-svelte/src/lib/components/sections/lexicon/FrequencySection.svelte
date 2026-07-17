@@ -63,13 +63,13 @@
 		font-size: var(--text-sm);
 		font-family: var(--font-serif);
 		border: 1px solid var(--border);
-		background: rgba(255, 255, 255, .5);
+		background: var(--glass-md);
 		color: var(--ink-l);
 		cursor: pointer;
 		transition: all var(--t-fast);
 
 		&:hover {
-			background: rgba(255, 255, 255, .9);
+			background: var(--glass-xl);
 			color: var(--ink);
 		}
 

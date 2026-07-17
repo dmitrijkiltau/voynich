@@ -503,7 +503,7 @@
     vertical-align: top;
   }
   .grid tr:nth-child(even) td {
-    background: rgba(0,0,0,.02);
+    background: var(--tint-xs);
   }
 
   .eva { font-family: var(--font-mono); color: var(--ink-eva); }
@@ -542,7 +542,7 @@
     .doc { padding: 0; max-width: 100%; }
     .toc { display: none !important; }
     .section { break-inside: avoid; }
-    .grid { font-size: .8rem; }
+    .grid { font-size: var(--text-sm); }
     .grid th, .grid td { padding: .25em .5em; }
   }
 </style>

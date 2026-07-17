@@ -34,7 +34,7 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		background: rgba(0, 0, 0, .2);
+		background: color-mix(in srgb, var(--ink) 20%, transparent);
 		z-index: calc(var(--z-nav) - 1);
 
 		&.visible {
@@ -62,7 +62,7 @@
 			transform: translateX(0);
 
 			@media (max-width: 1024px) {
-				box-shadow: -6px 0 30px rgba(0, 0, 0, .15);
+				box-shadow: -6px 0 30px color-mix(in srgb, var(--ink) 15%, transparent);
 			}
 		}
 

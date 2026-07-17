@@ -543,7 +543,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	.tool-area {
 		flex: 1 1 960px;
 		container-type: inline-size;
-		background: rgba(255, 255, 255, .22);
+		background: var(--glass-sm);
 		border: 1px solid var(--border);
 		padding: 1.25rem 1.5rem 1rem;
 		margin: 1rem 0 1.5rem;
@@ -591,7 +591,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		font-family: var(--font-mono);
 		font-size: .93rem;
 		color: var(--ink);
-		background: rgba(255, 255, 255, .55);
+		background: var(--glass-lg);
 		border: 1px solid var(--border);
 		padding: .55rem .75rem;
 		resize: vertical;
@@ -602,7 +602,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 
 		&:focus {
 			border-color: var(--gold);
-			background: rgba(255, 255, 255, .8);
+			background: var(--glass-xl);
 			box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent);
 		}
 
@@ -650,7 +650,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		direction: rtl;
 		line-height: 2.1;
 		color: var(--blue);
-		background: rgba(255, 255, 255, .38);
+		background: var(--glass-sm);
 		border: 1px solid var(--parch-dk);
 		padding: .45rem .75rem;
 		word-break: break-word;
@@ -676,7 +676,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		gap: 0;
 		border: 1px solid var(--parch-dk);
 		overflow: hidden;
-		background: rgba(255, 255, 255, .18);
+		background: var(--glass-sm);
 	}
 
 	.folio-col .col-header {
@@ -740,7 +740,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		flex-wrap: wrap;
 		gap: .25rem;
 		padding: .4rem .6rem;
-		background: rgba(255, 255, 255, .25);
+		background: var(--glass-sm);
 	}
 
 	.folio-para-list {
@@ -749,7 +749,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		gap: .2rem;
 		padding: .4rem .6rem;
 		border-top: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, .12);
+		background: var(--glass-xs);
 	}
 
 	.folio-status {
@@ -758,7 +758,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		font-size: var(--text-xs);
 		color: var(--ink-f);
 		border-top: 1px solid var(--parch-dk);
-		background: rgba(255, 255, 255, .2);
+		background: var(--glass-sm);
 		margin: 0;
 		line-height: 1.4;
 
@@ -795,7 +795,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		font-size: var(--text-xs);
 		letter-spacing: .08em;
 		color: var(--ink-l);
-		background: rgba(0, 0, 0, .035);
+		background: var(--tint-xs);
 		padding: .3rem .75rem;
 		border-bottom: 1px solid var(--parch-dk);
 	}
@@ -844,7 +844,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
 		color: var(--ink-f);
-		background: rgba(0, 0, 0, .04);
+		background: var(--tint-xs);
 		border: 1px solid var(--parch-dk);
 		padding: 0 .35rem;
 		flex-shrink: 0;
@@ -870,7 +870,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 
 	.para-body {
 		padding: .75rem .75rem .9rem;
-		background: rgba(255, 255, 255, .18);
+		background: var(--glass-sm);
 		display: flex;
 		flex-direction: column;
 		gap: .9rem;
@@ -890,7 +890,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		flex-wrap: wrap;
 		gap: .3rem;
 		padding: .35rem .4rem;
-		background: rgba(0, 0, 0, .02);
+		background: var(--tint-xs);
 		border: 1px solid var(--parch-dk);
 		min-height: 2.2rem;
 		align-items: center;
@@ -939,7 +939,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 
 	.gr-flag {
 		font-family: var(--font-mono);
-		font-size: .6rem;
+		font-size: var(--text-2xs);
 		line-height: 1;
 		padding: .08rem .22rem;
 		white-space: nowrap;
@@ -995,7 +995,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 			padding: .3rem .5rem;
 			border-bottom: 1.5px solid var(--border);
 			text-align: left;
-			background: rgba(0, 0, 0, .02);
+		background: var(--tint-xs);
 			white-space: nowrap;
 		}
 
@@ -1006,7 +1006,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		}
 
 		& tr:last-child td  { border-bottom: none; }
-		& tr:hover td       { background: rgba(255, 255, 255, .45); }
+		& tr:hover td       { background: color-mix(in srgb, var(--parch) 45%, transparent); }
 		& tr.row-unknown td { opacity: .6; }
 
 		& .g-eva { font-family: var(--font-mono); color: var(--ink-eva); white-space: nowrap;

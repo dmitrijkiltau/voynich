@@ -170,14 +170,14 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 		color: var(--ink);
-		background: rgba(255, 255, 255, .55);
+		background: var(--glass-lg);
 		border: 1px solid var(--border);
 		padding: .4rem .6rem;
 		outline: none;
 
 		&:focus {
 			border-color: var(--gold);
-			background: rgba(255, 255, 255, .8);
+			background: var(--glass-xl);
 		}
 	}
 
@@ -192,7 +192,7 @@
 		cursor: pointer;
 
 		&:hover {
-			background: rgba(255, 255, 255, .6);
+			background: var(--glass-lg);
 			color: var(--ink);
 		}
 	}
@@ -252,7 +252,7 @@
 		transition: background var(--t-fast);
 
 		&:hover {
-			background: rgba(255, 255, 255, .6);
+			background: var(--glass-lg);
 		}
 
 		&:last-child {

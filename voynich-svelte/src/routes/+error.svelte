@@ -108,14 +108,14 @@
     width: 100%;
     text-align: center;
     padding: 3rem 2rem;
-    background: rgba(255, 255, 255, 0.22);
+    background: var(--glass-sm);
     border: 1px solid var(--border);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--ink) 6%, transparent);
   }
 
   .kicker {
     font-family: var(--font-smallcaps);
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink-f);
@@ -138,13 +138,13 @@
     padding: 0.75rem 1rem;
     margin-bottom: 1rem;
     border: 1px solid var(--parch-dk);
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--glass-sm);
     cursor: pointer;
     transition: background var(--t-fast), border-color var(--t-fast);
     font: inherit;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.35);
+      background: var(--glass-sm);
       border-color: var(--border);
     }
 
@@ -167,7 +167,7 @@
 
   .excerpt-ref {
     font-family: var(--font-smallcaps);
-    font-size: 0.6rem;
+    font-size: var(--text-2xs);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--ink-f);
@@ -209,7 +209,7 @@
     display: inline-block;
     padding: 0.1em 0.35em;
     border: 1px solid var(--parch-dk);
-    background: rgba(255, 255, 255, 0.3);
+    background: var(--glass-sm);
     font-size: 0.75em;
   }
 </style>
