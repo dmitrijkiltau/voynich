@@ -1,10 +1,11 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS, toStars } from '$lib';
-	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
+	import { TOKEN_INDEX, PARAGRAPH_POOL } from '../lexicon/lexicon.meta.js';
 	import { createRng } from '../home/gibberish.utils.js';
 	import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './cut.utils.js';
 	import { runGenerativeCutProtocol, computeRuleCoverage } from './cut-generative.utils.js';
+	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
 	import { CUT_CONTENT as C } from './cut.content.js';
 
@@ -14,11 +15,13 @@
 
 	let protocolResult = $state(/** @type {ReturnType<typeof scoreSampledTokens> | null} */ (null));
 	let generativeResult = $state(/** @type {ReturnType<typeof runGenerativeCutProtocol> | null} */ (null));
+	let sequentialResult = $state(/** @type {ReturnType<typeof runSequentialCutProtocol> | null} */ (null));
 	let protocolDone    = $state(false);
 	let protocolDate    = $state('');
 	let baseline = $state(/** @type {null|{ topGapMedian: number, top1Quote: number, ambiguityIndex: number, sampleSize: number, date: string }} */ (null));
 	let expandedRow = $state(-1);
 	let expandedGenRow = $state(-1);
+	let expandedSeqRow = $state(-1);
 
 	const coverage = computeRuleCoverage(RULES);
 
@@ -31,6 +34,7 @@
 
 		protocolResult = scoreSampledTokens(sampled, LEXICON);
 		generativeResult = runGenerativeCutProtocol(sampled, RULES);
+		sequentialResult = runSequentialCutProtocol(PARAGRAPH_POOL, sampleSize, rng);
 		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 		protocolDone = true;
 
@@ -71,6 +75,10 @@
 
 	function toggleGenRow(/** @type {number} */ i) {
 		expandedGenRow = expandedGenRow === i ? -1 : i;
+	}
+
+	function toggleSeqRow(/** @type {number} */ i) {
+		expandedSeqRow = expandedSeqRow === i ? -1 : i;
 	}
 </script>
 
@@ -353,6 +361,83 @@
 			</div>
 		</div>
 	{/if}
+
+	<!-- ── Phase 2b: Sequenzbasierter CUT (R19/R44) ──────────────────────────── -->
+	{#if protocolDone && sequentialResult}
+		<div class="protocol-section">
+			<div class="protocol-head">
+				<span class="lbl-xs protocol-title">{C.phase2b.title}</span>
+			</div>
+
+			<div class="cut-phase-note">
+				<div class="coverage-badge">{C.phase2b.coverageLabel(SEQUENTIAL_FORMALIZED_RULES, RULES.length)}</div>
+				<p>{@html C.phase2b.noteHtml}</p>
+			</div>
+
+			<div class="protocol-body">
+				<div class="stat-cells stat-cells--phase2">
+					<div class="stat-cell">
+						<span class="sc-n">{sequentialResult.paragraphCount}</span>
+						<span class="lbl-2xs sc-l">{C.phase2b.statLabels.paragraphCount}</span>
+					</div>
+					<div class="stat-cell">
+						<span class="sc-n">{sequentialResult.tokenCount}</span>
+						<span class="lbl-2xs sc-l">{C.phase2b.statLabels.tokenCount}</span>
+					</div>
+					<div class="stat-cell">
+						<span class="sc-n">{sequentialResult.intensificationCount}</span>
+						<span class="lbl-2xs sc-l">{C.phase2b.statLabels.intensificationCount}</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="results-wrap table-wrap">
+				<table class="dt gib-table">
+					<thead>
+						<tr>
+							<th>{C.phase2b.resultsColumns.num}</th>
+							<th>{C.phase2b.resultsColumns.folio}</th>
+							<th>{C.phase2b.resultsColumns.para}</th>
+							<th>{C.phase2b.resultsColumns.words}</th>
+							<th>{C.phase2b.resultsColumns.r19}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each sequentialResult.perParagraph as p, i (i)}
+							{@const hasDetail = p.intensification.length > 0}
+							<tr
+								class="row-clickable"
+								class:row-rejected={!hasDetail}
+								onclick={() => hasDetail && toggleSeqRow(i)}
+								role="button" tabindex="0"
+							>
+								<td class="td-n">{i + 1}</td>
+								<td class="td-eva">{p.folio}</td>
+								<td class="td-eva">{p.para}</td>
+								<td class="td-eva">{p.words.slice(0, 12).join('·')}{p.words.length > 12 ? ` (+${p.words.length - 12})` : ''}</td>
+								<td class="td-n">{p.intensification.length}</td>
+							</tr>
+							{#if expandedSeqRow === i && hasDetail}
+								<tr class="detail-row">
+									<td colspan="5">
+										<div class="word-detail">
+											<strong>{C.phase2b.detail.r19Heading}</strong>
+											{#each p.intensification as hit, hi (hi)}
+												<div class="candidate-row">
+													<span class="cand-rank">{hit.type}</span>
+													<span class="td-eva">{hit.words}</span>
+												</div>
+											{/each}
+										</div>
+									</td>
+								</tr>
+							{/if}
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	{/if}
 </section>
 
 <style>
@@ -368,7 +453,8 @@
 	}
 
 	.cut-phase-note {
-		margin-bottom: .8rem;
+		padding: .9rem;
+		padding-bottom: 0;
 
 		& p {
 			font-size: var(--text-sm);

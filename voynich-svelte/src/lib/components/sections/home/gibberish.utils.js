@@ -157,6 +157,13 @@ export function tokenize(s) {
 }
 
 export const CONSONANT_SET = new Set(['b','c','ch','d','f','g','h','k','l','m','n','p','q','r','s','sh','t']);
+// R50's "ch+[Vokal]+ol (ח-ע-ל) = genuine Benachbarung — nicht von R50 erfasst" exception
+// needs no separate code path: D2 (below) only fires when tokenize() produces two
+// CONSECUTIVE laryngeal tokens, and no vowel grapheme (a, e, i, o, ai, ee, oo) is ever a
+// member of LARYNGEAL_SET — so a vowel between "ch" and "ol" always breaks the adjacency
+// D2 looks for. Verified against all 77 corpus words matching ch+[vowel(s)]+ol (cheol,
+// cheeol, choolkeey, …): none trigger D2 today, so the exception is already vacuously
+// satisfied, not something to special-case.
 export const LARYNGEAL_SET = new Set(['h','ch','aiin']);
 
 /** @param {string} root @returns {{ count: number, tokens: string[] }} */

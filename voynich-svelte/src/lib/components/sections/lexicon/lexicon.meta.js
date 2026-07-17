@@ -9,8 +9,10 @@ import { TESTED } from '../validierung/backtest.data.js';
 import { deriveParagraphInfo, parseEvaLineTokensRetry, boundaryFlags } from '$lib/eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
-// Typ-I backtest predictions that are simple EVA forms (no compound expressions)
-const ANCHOR_SET = new Set(
+// Typ-I backtest predictions that are simple EVA forms (no compound expressions).
+// Exported for reuse by anything that needs the "Rückwärtstest-Anker" exception
+// (e.g. R44's anchor exception, see plan.md).
+export const ANCHOR_SET = new Set(
 	TESTED
 		.filter(e => e.type === 'I' && !/[\s·.]/.test(e.pred))
 		.map(e => e.pred)
@@ -39,6 +41,16 @@ export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
 export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
 
 /**
+ * Ordered per-paragraph word sequences (majority-consensus tokens, same source as
+ * TOKEN_INDEX). Unlike TOKEN_INDEX (a flat, order-less bag keyed by word), this keeps
+ * paragraph order intact — needed for adjacency-based rules (R19, R44) that a flat
+ * token-bag sample can't see. Built during the same folio traversal as TOKEN_INDEX, so
+ * no extra corpus scan.
+ * @type {{ folio: string, para: string, words: string[] }[]}
+ */
+export const PARAGRAPH_POOL = [];
+
+/**
  * Maps each EVA token to its most frequent immediate neighbours in the corpus.
  * Structure: eva → { left: { neighbourWord: count, ... }, right: { neighbourWord: count, ... } }
  * Built from the same folio traversal as TOKEN_INDEX.
@@ -54,6 +66,36 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
  * Combined from AUTO_RULE_EVIDENCE (lexicon.meta.js) and the index.js auto-append logic (R2, R41, R43).
  */
 export const AUTO_DERIVED_RULES = ['R2', 'R7', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
+
+/**
+ * Detects R19 intensification patterns in an ordered word sequence: immediate
+ * word-repetition runs (×2/×3/×4+) and ABAB interleaving of two distinct words.
+ * Standalone/reusable — takes plain word strings (not EvaToken objects) so any
+ * ordered token sequence works, not just a folio paragraph's `info.tokens`
+ * (e.g. a future sequence-aware generative CUT sampler, see plan.md).
+ * @param {string[]} words
+ * @returns {{ words: string, type: '×2' | '×3' | '×4+' | 'ABAB' }[]}
+ */
+export function detectIntensification(words) {
+	/** @type {{ words: string, type: '×2' | '×3' | '×4+' | 'ABAB' }[]} */
+	const entries = [];
+	let runStart = 0;
+	for (let i = 1; i <= words.length; i++) {
+		if (i < words.length && words[i] === words[runStart]) continue;
+		const runLen = i - runStart;
+		if (runLen >= 2) {
+			const type = runLen === 2 ? '×2' : runLen === 3 ? '×3' : '×4+';
+			entries.push({ words: words.slice(runStart, i).join('·'), type });
+		}
+		runStart = i;
+	}
+	for (let i = 0; i + 3 < words.length; i++) {
+		if (words[i] === words[i + 2] && words[i + 1] === words[i + 3] && words[i] !== words[i + 1]) {
+			entries.push({ words: `${words[i]}·${words[i + 1]}·${words[i + 2]}·${words[i + 3]}`, type: 'ABAB' });
+		}
+	}
+	return entries;
+}
 
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
@@ -88,6 +130,10 @@ for (const mod of Object.values(_folioModules)) {
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);
 		const totalCount = Object.keys(variants).length;
+
+		if (info.tokens.length) {
+			PARAGRAPH_POOL.push({ folio, para, words: info.tokens.map(t => t.word) });
+		}
 
 		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
 		// Use the retry helper so transcribers using ! as separator (F/U convention)
@@ -133,24 +179,9 @@ for (const mod of Object.values(_folioModules)) {
 				_repetitionEntries.push({ para, words, type: 'B', runLen: gap + 1 });
 			}
 		}
-		// R19 run-length + ABAB
-		let runStart = 0;
-		for (let i = 1; i <= info.tokens.length; i++) {
-			if (i < info.tokens.length && info.tokens[i].word === info.tokens[runStart].word) continue;
-			const runLen = i - runStart;
-			if (runLen >= 2) {
-				const words = info.tokens.slice(runStart, i).map(t => t.word).join('·');
-				const type = runLen === 2 ? '×2' : runLen === 3 ? '×3' : '×4+';
-				_intensifyEntries.push({ para, words, type });
-			}
-			runStart = i;
-		}
-		for (let i = 0; i + 3 < info.tokens.length; i++) {
-			if (info.tokens[i].word === info.tokens[i + 2].word &&
-			    info.tokens[i + 1].word === info.tokens[i + 3].word &&
-			    info.tokens[i].word !== info.tokens[i + 1].word) {
-				_intensifyEntries.push({ para, words: `${info.tokens[i].word}·${info.tokens[i + 1].word}·${info.tokens[i + 2].word}·${info.tokens[i + 3].word}`, type: 'ABAB' });
-			}
+		// R19 run-length + ABAB — shared detector (see detectIntensification() above).
+		for (const entry of detectIntensification(info.tokens.map(t => t.word))) {
+			_intensifyEntries.push({ para, ...entry });
 		}
 		// R17 shol/sheol positions
 		for (const t of info.tokens) {
