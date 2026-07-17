@@ -118,7 +118,9 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Audit von f41r durchgeführt'
+    'CUT-Test Phase 2b ergänzt: sequenzbasierte Prüfung von R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen',
+    'Generative CUT-Lesarten (Phase 2) um R45 (d-Relativpräfix) und R65 (Glyphen-Positionsklassen q/e) sowie D1/D2-Phonotaktikflags erweitert',
+    'UI-Styles überarbeitet und Code-Redundanzen in Lexikon-, Validierungs- und Folio-Komponenten bereinigt'
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
