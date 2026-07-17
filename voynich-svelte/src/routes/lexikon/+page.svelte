@@ -24,6 +24,7 @@
 	headerKicker={PAGE_KICKER}
 	headerTitle="Lexikon"
 	headerSubtitle="{STATS.lexicon} bestätigte Einträge · Hebräisch-Aramäisch"
+	wide
 >
 	<LexiconFilterSection />
 	<LexiconStemsSection onInsert={evaBar.insert} />

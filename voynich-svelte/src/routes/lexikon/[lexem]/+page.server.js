@@ -3,7 +3,8 @@ import { error } from '@sveltejs/kit';
 import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
 import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
 import { LEXICON_ALIASES } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { WORD_INDEX, NEIGHBOR_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { WORD_INDEX, NEIGHBOR_INDEX, getFullEvidenceFolios } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { lexLookup } from '$lib/lexicon-lookup.js';
 import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 
 /**
@@ -88,6 +89,7 @@ export function load({ params }) {
 	const segmentation = segmentationInfo(lexem);
 	const backtest = backtestInfo(lexem);
 	const alias = aliasInfo(lexem);
+	const evidenceFolios = getFullEvidenceFolios(lexem);
 
 	/** @type {NetEntry[]} */
 	const outgoing = entry.relatedTo
@@ -120,12 +122,15 @@ export function load({ params }) {
 	const secondDegree = [];
 	const seen = new Set([entry.eva]);
 
-	/** @type {{ left: { word: string, count: number }[], right: { word: string, count: number }[] } | null} */
+	/** @type {{ left: { word: string, count: number, href: ?string }[], right: { word: string, count: number, href: ?string }[] } | null} */
 	const neighbors = (() => {
 		const raw = NEIGHBOR_INDEX[lexem];
 		if (!raw) return null;
 		const sortByCount = (/** @type {[string, number][]} */ entries) =>
-			entries.sort((a, b) => b[1] - a[1]).slice(0, 8).map(([word, count]) => ({ word, count }));
+			entries.sort((a, b) => b[1] - a[1]).slice(0, 8).map(([word, count]) => {
+				const target = lexLookup(word);
+				return { word, count, href: target ? '/lexikon/' + target.eva : null };
+			});
 		return {
 			left: sortByCount(Object.entries(raw.left)),
 			right: sortByCount(Object.entries(raw.right)),
@@ -162,5 +167,6 @@ export function load({ params }) {
 		backtest,
 		alias,
 		neighbors,
+		evidenceFolios,
 	};
 }

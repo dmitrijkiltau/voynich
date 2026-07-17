@@ -5,7 +5,6 @@
   import LexiconButton from '$lib/components/LexiconButton.svelte';
   import Button from '$lib/components/Button.svelte';
 
-  const TILT_MAX = 8;
   const CITATION_LIMIT = 4;
 
   /**
@@ -66,43 +65,14 @@
     return out;
   }
 
-  /** @type {HTMLDivElement | null} */
-  let cardEl = $state(null);
-  let tiltX = $state(0);
-  let tiltY = $state(0);
-  let glowX = $state(50);
-  let glowY = $state(50);
 
-  /** @param {PointerEvent} e */
-  function onTiltMove(e) {
-    if (!standalone || !cardEl || e.pointerType === 'touch') return;
-    const rect = cardEl.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    tiltY = (px - .5) * TILT_MAX * 2;
-    tiltX = (.5 - py) * TILT_MAX * 2;
-    glowX = px * 100;
-    glowY = py * 100;
-  }
-
-  function resetTilt() {
-    tiltX = 0;
-    tiltY = 0;
-  }
 </script>
 
 <div
-  bind:this={cardEl}
   class="rule-card"
   class:standalone
   class:embedded={!standalone}
   role="article"
-  style:--rx="{tiltX}deg"
-  style:--ry="{tiltY}deg"
-  style:--gx="{glowX}%"
-  style:--gy="{glowY}%"
-  onpointermove={standalone ? onTiltMove : undefined}
-  onpointerleave={standalone ? resetTilt : undefined}
 >
   <div class="rule-card-head">
     {#if rule.corpus}
@@ -119,7 +89,7 @@
   </div>
 
   <div class="rule-card-art">
-    <a href="/grammatik#{rule.id}" class="rule-id-link">{rule.id}</a>
+    <a href="/grammatik/{rule.id}" class="rule-id-link">{rule.id}</a>
     <div class="rule-card-focus">{@html rule.focus}</div>
   </div>
 
@@ -162,7 +132,7 @@
     {:else}
       <span></span>
     {/if}
-    <a href="/grammatik#{rule.id}" class="panel-action-link" onclick={onNavigate}>Vollständig →</a>
+    <a href="/grammatik/{rule.id}" class="panel-action-link" onclick={onNavigate}>Vollständig →</a>
   </div>
 </div>
 
@@ -175,27 +145,15 @@
     &.standalone {
       padding: .9rem 1rem 1rem;
       background:
-        radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--gold) 10%, transparent) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gold) 10%, transparent) 0%, transparent 60%),
         var(--parch);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-md);
-      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transform-style: preserve-3d;
-      transition: transform var(--t-fast) ease, box-shadow var(--t-fast) ease;
-      will-change: transform;
+      transition: box-shadow var(--t-fast) ease;
 
       &:hover {
         box-shadow: var(--shadow-lg);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        transform: none !important;
-        transition: none;
-      }
-
-      @media (pointer: coarse) {
-        transform: none;
       }
     }
 

@@ -54,8 +54,12 @@
 
 	const verdict = $derived(protocolResult ? op5Verdict(protocolResult.topGapMedian, protocolResult.sampleSize) : null);
 
-	/** @param {{prefix: string, root: string, suffix: string}} c */
+	/** @param {{prefix: string, root: string, suffix: string, connective?: boolean}} c */
 	function formatCandidate(c) {
+		if (c.connective) {
+			const pre = c.prefix ? `[${c.prefix}-]` : '';
+			return `${pre}Ø[-${c.suffix}]`;
+		}
 		const pre = c.prefix ? `[${c.prefix}-]` : '';
 		const suf = c.suffix ? `[-${c.suffix}]` : '';
 		return `${pre}${c.root}${suf}`;
@@ -219,7 +223,7 @@
 								<td class="td-eva">{winner ? formatCandidate(winner) : '—'}</td>
 								<td class="td-n">{winner ? winner.score : '—'}</td>
 								<td class="td-stars">{winner?.entry ? toStars(winner.entry.confidenceStars) : '—'}</td>
-								<td class="td-rule">{winner?.entry?.rulesApplied?.[0] ?? '—'}</td>
+								<td class="td-rule">{winner?.connective ? 'R41' : winner?.entry?.rulesApplied?.[0] ?? '—'}</td>
 							</tr>
 							{#if expandedRow === i}
 								<tr class="detail-row">
@@ -229,11 +233,16 @@
 											{#each r.candidates.slice(0, 10) as c, ci (ci)}
 												<div class="candidate-row">
 													<span class="cand-rank">#{ci + 1}</span>
-													<span class="cand-lex">{c.entry ? '★' : ' '}</span>
+													<span class="cand-lex">{c.connective ? 'R41' : c.entry ? '★' : ' '}</span>
 													<span class="td-eva">{formatCandidate(c)}</span>
 													<span class="cand-score">{c.score}</span>
-													{#if c.entry}
+													{#if c.connective}
+														<span class="cand-gloss">{c.heb} ({c.de})</span>
+													{:else if c.entry}
 														<span class="cand-gloss">{c.entry.heb} ({c.entry.de})</span>
+														{#if c.viaAlias}
+															<span class="cand-alias">[Alias: {c.root} → {c.viaAlias}]</span>
+														{/if}
 													{:else}
 														<span class="cand-gloss cand-nolex">{C.detail.noLexicon}</span>
 													{/if}
@@ -718,9 +727,10 @@
 	}
 
 	.cand-rank { color: var(--ink-f); width: 2rem; }
-	.cand-lex  { color: var(--red-dk); width: 1rem; }
+	.cand-lex  { color: var(--red-dk); width: 2.5rem; }
 	.cand-score { font-family: var(--font-mono); color: var(--ink-l); }
 	.cand-gloss { color: var(--ink-l); }
+	.cand-alias { color: var(--ink-f); font-style: italic; font-size: var(--text-2xs); }
 	.cand-nolex { font-style: italic; color: var(--ink-f); }
 
 	/* ── Print ──────────────────────────────────────────── */

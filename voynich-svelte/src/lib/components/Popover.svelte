@@ -1,5 +1,5 @@
 <script>
-  let { id = crypto.randomUUID(), trigger, children, class: className = '', hover = false } = $props();
+  let { id = crypto.randomUUID(), trigger, children, class: className = '', hover = false, clickToggle = false } = $props();
 
   /** @type {HTMLElement | null} */
   let triggerEl = $state(null);
@@ -18,14 +18,30 @@
     popoverEl.style.left = `${left}px`;
   }
 
-  function show() {
+  export function show() {
     if (!popoverEl) return;
+    cancelHide();
     position();
     popoverEl.showPopover();
   }
 
-  function hide() {
+  export function hide() {
+    cancelHide();
     popoverEl?.hidePopover();
+  }
+
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let hideTimer;
+
+  function cancelHide() {
+    clearTimeout(hideTimer);
+    hideTimer = undefined;
+  }
+
+  /** Grace period so moving the pointer from the trigger to the content doesn't close it mid-hop. */
+  function scheduleHide() {
+    cancelHide();
+    hideTimer = setTimeout(() => popoverEl?.hidePopover(), 200);
   }
 
   /** @param {ToggleEvent} e */
@@ -41,7 +57,8 @@
   role="presentation"
   class="popover-trigger {className}"
   onmouseenter={show}
-  onmouseleave={hide}
+  onmouseleave={scheduleHide}
+  onclick={clickToggle ? show : undefined}
 >
   {@render trigger()}
 </span>
@@ -59,8 +76,11 @@
   bind:this={popoverEl}
   popover="auto"
   {id}
+  role="presentation"
   class="popover-content"
   ontoggle={onToggle}
+  onmouseenter={hover ? cancelHide : undefined}
+  onmouseleave={hover ? scheduleHide : undefined}
 >
   {@render children()}
 </div>
@@ -81,7 +101,7 @@
     background: var(--parch);
     border: 1px solid var(--border);
     padding: .6rem .8rem;
-    max-width: 20rem;
+    max-width: 22rem;
     line-height: 1.5;
     box-shadow: var(--shadow-md);
     position: fixed;

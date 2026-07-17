@@ -33,10 +33,11 @@ export const TRANSLATOR_CONTENT = {
   glossColumns:       { eva: 'EVA', heb: 'Hebräisch', de: 'Bedeutung', conf: 'Konf.', type: 'Typ' },
   unknown:            'unbekannt',
   grammar: {
-    r41Fail: (/** @type {string} */ reason) => `R41-Präfixhierarchie verletzt (${reason})`,
-    r40Cap:  'R40 v2: Basiswurzel ≤ 3 Konsonanten → Deckel',
-    d1:      'D1: Doppelkonsonant (Phonotaktik)',
-    d2:      'D2: Laryngal-Cluster (Phonotaktik)',
+    r41Fail:    (/** @type {string} */ reason) => `R41-Präfixhierarchie verletzt (${reason})`,
+    r40Cap:     'R40 v2: Basiswurzel ≤ 3 Konsonanten → Deckel',
+    d1:         'D1: Doppelkonsonant (Phonotaktik)',
+    d2:         'D2: Laryngal-Cluster (Phonotaktik)',
+    connective: 'R41-Konnektiv: Präfixkette + Relativsuffix, keine lexikalische Wurzel',
   },
   folioStatus: {
     loading: (/** @type {string} */ page) => `Lade ${page} …`,

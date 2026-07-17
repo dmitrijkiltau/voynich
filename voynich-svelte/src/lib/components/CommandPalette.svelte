@@ -56,7 +56,7 @@
 		{ label: 'Lexikon', results: lexResults,
 			/** @param {{ eva: string }} r */ route: (r) => '/lexikon/' + r.eva },
 		{ label: 'Grammatik', results: ruleResults,
-			/** @param {{ id: string }} r */ route: (r) => '/grammatik#' + r.id },
+			/** @param {{ id: string }} r */ route: (r) => '/grammatik/' + r.id },
 	]);
 
 	const flatResults = $derived(

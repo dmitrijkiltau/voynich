@@ -248,8 +248,8 @@
 	.lex-list {
 		container-type: inline-size;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-		gap: .55rem;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: .7rem;
 		align-items: start;
 	}
 

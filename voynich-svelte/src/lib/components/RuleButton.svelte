@@ -1,10 +1,10 @@
 <script>
   import { RULES } from '$lib';
-  import { contextPanel } from '$lib/context-panel.svelte.js';
   import { ruleCards } from '$lib/rule-cards.svelte.js';
   import { page } from '$app/stores';
   import Button from './Button.svelte';
   import Popover from './Popover.svelte';
+  import RuleDetail from './RuleDetail.svelte';
 
   /**
    * @type {{
@@ -20,6 +20,10 @@
   } = $props();
 
   const rule = $derived(RULES.find(r => r.id === id));
+  const isFolioRoute = $derived($page.url.pathname.startsWith('/folio/'));
+
+  /** @type {Popover | undefined} */
+  let popoverRef = $state();
 
   /**
    * @param {{ preventDefault: () => void; }} e
@@ -27,25 +31,28 @@
   function handleClick(e) {
     if ($page.url.pathname.startsWith('/grammatik') || !rule) return;
     e.preventDefault();
-    if ($page.url.pathname.startsWith('/folio/')) ruleCards.open(rule);
-    else contextPanel.openRule(rule);
+    if (isFolioRoute) ruleCards.open(rule);
   }
 </script>
 
 {#if rule}
-  <Popover hover={true}>
+  <Popover hover={true} clickToggle={!isFolioRoute} bind:this={popoverRef}>
     {#snippet trigger()}
-      <Button href={'/grammatik#' + id} variant="filled" tone="danger" size="sm" mono onclick={handleClick} class="btn--rule">
+      <Button href={'/grammatik/' + id} variant="filled" tone="danger" size="sm" mono onclick={handleClick} class="btn--rule">
         {@render children()}
       </Button>
     {/snippet}
-    <span class="rule-popover-focus">{@html rule.focus}</span>
-    {#if note}
-      <span class="rule-popover-note">{note}</span>
+    {#if isFolioRoute}
+      <span class="rule-popover-focus">{@html rule.focus}</span>
+      {#if note}
+        <span class="rule-popover-note">{note}</span>
+      {/if}
+    {:else}
+      <RuleDetail {rule} standalone={false} onNavigate={() => popoverRef?.hide()} />
     {/if}
   </Popover>
 {:else}
-  <Button href={'/grammatik#' + id} variant="filled" tone="danger" size="sm" mono class="btn--rule">
+  <Button href={'/grammatik/' + id} variant="filled" tone="danger" size="sm" mono class="btn--rule">
     {@render children()}
   </Button>
 {/if}

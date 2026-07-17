@@ -142,10 +142,13 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	let loadedParaInfos  = $state(null);
 	let _inputFromLoad   = $state('');
 
+	const R41_RELATIVE_SUFFIXES = ['eedy', 'edy', 'ody', 'dy'];
+
 	/**
 	 * Run grammar checks on a word (R41 prefix hierarchy, R40 root cap, D1/D2).
+	 * Detects R41 connective tokens (prefix chain + relative suffix, no lexical root).
 	 * @param {string} word
-	 * @returns {{ r41: { valid: boolean, reason?: string }, r40: string | null, d1: boolean, d2: boolean, rootCons: number | null, prefixes: string[], root: string } | null}
+	 * @returns {{ r41: { valid: boolean, reason?: string }, r40: string | null, d1: boolean, d2: boolean, rootCons: number | null, prefixes: string[], root: string, connective: boolean } | null}
 	 */
 	function checkWordGrammar(word) {
 		const w = word.toLowerCase().trim();
@@ -153,6 +156,12 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		const { prefixes, root } = stripPrefixes(w);
 		if (!prefixes.length) return null;
 		const r41 = checkR41(prefixes, root);
+
+		// R41 Konnektiv: Präfixkette + Relativsuffix, keine lexikalische Wurzel
+		if (r41.valid && R41_RELATIVE_SUFFIXES.includes(root)) {
+			return { r41, r40: null, d1: false, d2: false, rootCons: null, prefixes, root, connective: true };
+		}
+
 		let r40 = null;
 		let d1 = false;
 		let d2 = false;
@@ -164,7 +173,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 			d1 = tokens.some((t, i) => i > 0 && CONSONANT_SET.has(t) && t === tokens[i - 1]);
 			d2 = tokens.some((t, i) => i > 0 && LARYNGEAL_SET.has(t) && LARYNGEAL_SET.has(tokens[i - 1]));
 		}
-		return { r41, r40, d1, d2, rootCons, prefixes, root };
+		return { r41, r40, d1, d2, rootCons, prefixes, root, connective: false };
 	}
 
 	/**
@@ -435,17 +444,21 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 													<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
 													{#if r.grammar}
 														<span class="tok-grammar">
-															{#if !r.grammar.r41.valid}
-																<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
-															{/if}
-															{#if r.grammar.r40 === 'cap'}
-																<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
-															{/if}
-															{#if r.grammar.d1}
-																<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
-															{/if}
-															{#if r.grammar.d2}
-																<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
+															{#if r.grammar.connective}
+																<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
+															{:else}
+																{#if !r.grammar.r41.valid}
+																	<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
+																{/if}
+																{#if r.grammar.r40 === 'cap'}
+																	<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
+																{/if}
+																{#if r.grammar.d1}
+																	<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
+																{/if}
+																{#if r.grammar.d2}
+																	<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
+																{/if}
 															{/if}
 														</span>
 													{/if}
@@ -932,9 +945,10 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 		white-space: nowrap;
 	}
 
-	.gr-invalid { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
-	.gr-cap     { background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); }
-	.gr-warn    { background: color-mix(in srgb, var(--gold) 8%, transparent); color: var(--gold); }
+	.gr-invalid   { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
+	.gr-cap       { background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); }
+	.gr-warn      { background: color-mix(in srgb, var(--gold) 8%, transparent); color: var(--gold); }
+	.gr-connective { background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--blue); }
 
 	/* Structural marker glyphs in the token row */
 

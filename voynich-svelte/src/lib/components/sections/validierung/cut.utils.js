@@ -14,6 +14,7 @@
 
 import { PREFIX_STRIPPING, GRAMMAR_SUFFIXES } from '../grammar/grammar.data.js';
 import { AUTO_DERIVED_RULES } from '../lexicon/lexicon.meta.js';
+import { LEXICON_ALIASES } from '../lexicon/lexicon.data.js';
 
 const PREFIXES = [...PREFIX_STRIPPING];
 const SUFFIXES = GRAMMAR_SUFFIXES.map(s => s.eva.replace(/^-/, '')).sort((a, b) => b.length - a.length);
@@ -27,9 +28,44 @@ const W_STARS_MULT   = 4;
 const W_RULES_MULT   = 2;
 const W_WORD_FAMILY  = 8;
 const W_CANDIDATE    = -15;
-const W_UNCERTAIN    = -10;
-const W_PREFIX_DOC   = 12;
+const W_UNCERTAIN    = -15;
+const W_PREFIX_DOC   = 15;
 const W_SUFFIX_DOC   = 10;
+
+// ---------------------------------------------------------------------------
+// R41 — Wurzellose Konnektivformel (v9.7.10, s. R41.notes / grammar-rules.data.js R41)
+//
+// Ein Token, das VOLLSTÄNDIG aus der R41-Präfixkette (Relativ d- -> Konj.
+// o-/qo- -> Präp. l-/k- -> Komp. op-/of-) plus genitivisch-relativischem
+// Suffix (-dy/-edy/-eedy/-ody) besteht - OHNE dazwischenliegende lexikalische
+// Basiswurzel - wird kompositionell als funktionaler Konnektiv gelesen statt
+// mit W_ROOT_UNKNOWN bestraft.
+// ---------------------------------------------------------------------------
+/** @type {Map<string, {heb: string, de: string}>} */
+const R41_PREFIX_GLOSS = new Map([
+	['qok', { heb: 'וְכְּ', de: 'und wie' }],
+	['qod', { heb: 'וְדְּ', de: 'und von' }],
+	['qo',  { heb: 'וְ',   de: 'und/auch' }],
+	['o',   { heb: 'עַ',   de: 'auf/bei' }],
+	['l',   { heb: 'לְ',   de: 'zu/für' }],
+	['k',   { heb: 'כְּ',   de: 'wie/als' }],
+	['d',   { heb: 'דְּ',   de: 'von/aus' }],
+	['op',  { heb: 'עַ+פֶּ', de: 'auf/an dem Mund von' }],
+	['of',  { heb: 'עַ+פֶּ', de: 'auf/an dem Mund von' }],
+]);
+const R41_HIERARCHY_ORDER = ['d', 'o', 'qo', 'qod', 'l', 'k', 'qok', 'op', 'of'];
+const R41_RELATIVE_SUFFIXES = ['eedy', 'edy', 'ody', 'dy'];
+/** @type {Map<string, {heb: string, de: string}>} */
+const R41_SUFFIX_GLOSS = new Map([
+	['eedy', { heb: 'אֵדִּי', de: 'von/dessen (e-Variante)' }],
+	['edy',  { heb: 'דִּי',  de: 'von/dessen' }],
+	['ody',  { heb: 'דִּי',  de: 'von/dessen' }],
+	['dy',   { heb: 'דִּي',  de: 'von/dessen' }],
+]);
+const W_CONNECTIVE = 0;
+const W_ALIAS_RESOLVED = 8;
+
+const ALIAS_MAP = new Map(Object.entries(LEXICON_ALIASES));
 
 /**
  * @param {{eva: string}[]} lexicon
@@ -43,9 +79,10 @@ export function buildLexiconIndex(lexicon) {
  * @param {any} entry
  * @param {boolean} hasPrefix
  * @param {boolean} hasSuffix
+ * @param {boolean} [viaAlias]
  * @returns {number}
  */
-export function scoreCandidate(entry, hasPrefix, hasSuffix) {
+export function scoreCandidate(entry, hasPrefix, hasSuffix, viaAlias = false) {
 	let score = 0;
 	if (entry) {
 		score += W_ROOT_KNOWN;
@@ -54,6 +91,7 @@ export function scoreCandidate(entry, hasPrefix, hasSuffix) {
 		if (entry.relatedTo) score += W_WORD_FAMILY;
 		if (entry.candidate) score += W_CANDIDATE;
 		if (entry.uncertain) score += W_UNCERTAIN;
+		if (viaAlias) score += W_ALIAS_RESOLVED;
 	} else {
 		score += W_ROOT_UNKNOWN;
 	}
@@ -63,8 +101,75 @@ export function scoreCandidate(entry, hasPrefix, hasSuffix) {
 }
 
 /**
- * @typedef {{ prefix: string, root: string, suffix: string, score: number, entry: any }} Candidate
+ * @typedef {{ prefix: string, root: string, suffix: string, score: number, entry: any, rules?: string[], heb?: string, de?: string, connective?: boolean, viaAlias?: string }} Candidate
  */
+
+// ---------------------------------------------------------------------------
+// R41 — Konnektiv-Kandidatenerzeugung
+// ---------------------------------------------------------------------------
+
+/**
+ * Try to consume `stem` completely as 1-2 R41-hierarchy prefixes, in valid
+ * order (R41_HIERARCHY_ORDER), with nothing left over.
+ * Returns a list of matched prefix-eva strings or null.
+ * @param {string} stem
+ * @returns {string[] | null}
+ */
+function _matchPrefixChain(stem) {
+	if (!stem) return null;
+	if (R41_PREFIX_GLOSS.has(stem)) return [stem];
+	const ordered = [...R41_PREFIX_GLOSS.keys()].sort((a, b) => b.length - a.length);
+	for (const p1 of ordered) {
+		if (!stem.startsWith(p1)) continue;
+		const rest = stem.slice(p1.length);
+		if (!rest || !R41_PREFIX_GLOSS.has(rest)) continue;
+		const p2 = rest;
+		const i1 = R41_HIERARCHY_ORDER.indexOf(p1);
+		const i2 = R41_HIERARCHY_ORDER.indexOf(p2);
+		if (i1 >= 0 && i2 >= 0 && i1 <= i2) return [p1, p2];
+	}
+	return null;
+}
+
+/**
+ * R41 Nullwurzel-Konnektiv: token == Präfixkette(<=2 Layer) +
+ * Relativ-/Genitiv-Suffix, mit leerem Rest dazwischen. Siehe R41.notes.
+ * @param {string} token
+ * @returns {Candidate[]}
+ */
+function _connectiveCandidates(token) {
+	/** @type {Candidate[]} */
+	const out = [];
+	const seen = new Set();
+	for (const suf of R41_RELATIVE_SUFFIXES) {
+		if (!token.endsWith(suf) || token.length <= suf.length) continue;
+		const stem = token.slice(0, -suf.length);
+		const chain = _matchPrefixChain(stem);
+		if (!chain) continue;
+		const key = `${chain.join(',')}|${suf}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		const prefixDisp = chain.join('-');
+		const prefixGloss = chain.map(p => /** @type {{heb: string, de: string}} */ (R41_PREFIX_GLOSS.get(p)));
+		const suffixGloss = /** @type {{heb: string, de: string}} */ (R41_SUFFIX_GLOSS.get(suf));
+		const heb = prefixGloss.map(g => g.heb).join('') + suffixGloss.heb;
+		const deParts = [...prefixGloss.map(g => g.de), suffixGloss.de];
+		const de = deParts.join('-');
+		const score = W_CONNECTIVE + W_PREFIX_DOC + W_SUFFIX_DOC;
+		out.push({
+			prefix: prefixDisp,
+			root: '',
+			suffix: suf,
+			score,
+			/** @type {string[]} */ rules: ['R41'],
+			entry: false,
+			heb,
+			de,
+			connective: true,
+		});
+	}
+	return out;
+}
 
 /**
  * @param {string} token
@@ -83,10 +188,19 @@ export function generateCandidates(token, lexiconIndex, prefixes = PREFIXES, suf
 		const key = `${prefix}|${root}|${suffix}`;
 		if (seen.has(key) || root.length < MIN_ROOT_LEN) return;
 		seen.add(key);
-		const entry = lexiconIndex.get(root) ?? null;
-		const score = scoreCandidate(entry, !!prefix, !!suffix);
+		let entry = lexiconIndex.get(root) ?? null;
+		/** @type {string | null} */
+		let viaAlias = null;
+		if (!entry) {
+			const canonical = ALIAS_MAP.get(root);
+			if (canonical) {
+				entry = lexiconIndex.get(canonical) ?? null;
+				if (entry) viaAlias = canonical;
+			}
+		}
+		const score = scoreCandidate(entry, !!prefix, !!suffix, !!viaAlias);
 		if (score <= 0 && !entry) return;
-		results.push({ prefix, root, suffix, score, entry });
+		results.push({ prefix, root, suffix, score, entry, viaAlias: viaAlias ?? undefined });
 	}
 
 	tryCandidate('', token, '');
@@ -107,6 +221,16 @@ export function generateCandidates(token, lexiconIndex, prefixes = PREFIXES, suf
 		if (token.endsWith(s) && token.length > s.length) {
 			tryCandidate('', token.slice(0, token.length - s.length), s);
 		}
+	}
+
+	// (e) R41 Nullwurzel-Konnektiv — Präfixkette + Relativ-/Genitiv-Suffix,
+	// kein Rest. Läuft unabhängig von MIN_ROOT_LEN, da hier bewusst kein
+	// Wurzel-Slot existiert (s. R41.notes).
+	for (const cand of _connectiveCandidates(token)) {
+		const key = `R41|${cand.prefix}|${cand.suffix}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		results.push(cand);
 	}
 
 	results.sort((a, b) => b.score - a.score);

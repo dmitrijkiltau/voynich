@@ -21,6 +21,7 @@
 	headerKicker={PAGE_KICKER}
 	headerTitle="Grammatik"
 	headerSubtitle="{RULES.length} Regeln ({RULES.filter(r => !r.candidate).length} validiert)"
+	wide
 >
 	<GrammarSection />
 	<GrammarRulesSection />

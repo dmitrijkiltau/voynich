@@ -1,7 +1,6 @@
 <script>
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import LexiconDetail from '$lib/components/LexiconDetail.svelte';
-	import RuleDetail from '$lib/components/RuleDetail.svelte';
 	import Button from '$lib/components/Button.svelte';
 </script>
 
@@ -12,19 +11,16 @@
 		<Button variant="ghost" size="icon" shape="square" onclick={() => contextPanel.close()} aria-label="Schließen">
 			←
 		</Button>
-		<span class="panel-badge">{contextPanel.type === 'lexicon' ? 'Lexikon' : 'Regel'}</span>
+		<span class="panel-badge">Lexikon</span>
 	</div>
 
 	<div class="panel-body">
 		{#if contextPanel.type === 'lexicon' && contextPanel.data}
 			<LexiconDetail entry={contextPanel.data} onNavigate={() => contextPanel.close()} />
 
-		{:else if contextPanel.type === 'rule' && contextPanel.data}
-			<RuleDetail rule={contextPanel.data} onNavigate={() => contextPanel.close()} />
-
 		{:else}
 			<div class="panel-empty">
-				<p>Wähle ein Wort oder eine Regel im Text aus, um Details zu sehen.</p>
+				<p>Wähle ein Wort im Text aus, um Details zu sehen.</p>
 			</div>
 		{/if}
 	</div>

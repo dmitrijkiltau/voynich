@@ -6,7 +6,8 @@
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { onMount } from 'svelte';
 	import { toStars, starRating } from '$lib';
-	import ChipsSection from '$lib/components/ChipsSection.svelte';
+	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
+	import StatGrid from '$lib/components/StatGrid.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import PageNav from '$lib/components/PageNav.svelte';
@@ -20,12 +21,6 @@
 
 	const entry = () => data?.entry;
 
-	const entryEvidenceFolios = $derived(
-		entry()?.evidence
-			? entry().evidence.split(/,(?![^(]*\))/).map((/** @type {string} */ e) => e.trim())
-			: []
-	);
-
 	const hasNetwork = $derived(
 		!!(data?.outgoing?.length || data?.incoming?.length || data?.secondDegree?.length)
 	);
@@ -37,6 +32,9 @@
 	const hasFrequency = $derived(!!data?.frequency);
 	const hasCitingRules = $derived(!!data?.citingRules?.length);
 	const neighbors = $derived(data?.neighbors);
+	const maxNeighborCount = $derived(
+		neighbors ? Math.max(1, ...neighbors.left.map((/** @type {{count:number}} */ n) => n.count), ...neighbors.right.map((/** @type {{count:number}} */ n) => n.count)) : 1
+	);
 
 	const freqGroups = $derived(() => {
 		if (!data?.frequency) return [];
@@ -150,87 +148,62 @@
 	{/snippet}
 
 	{#if entry()}
-		<div class="card-row">
-			{#if hasLangData}
-				<section>
-					<h2 class="section-title">Sprache, Morphologie &amp; Grammatik</h2>
-					<dl class="detail-list">
-						{#if entry().layer}
-							<dt>Schicht</dt>
-							<dd>{entry().layer}</dd>
-						{/if}
-						{#if entry().register}
-							<dt>Register</dt>
-							<dd>{entry().register}</dd>
-						{/if}
-						{#if entry().textFunc}
-							<dt>Textfunktion</dt>
-							<dd>{entry().textFunc}</dd>
-						{/if}
-						{#if entry().morph}
-							<dt>Morphologie</dt>
-							<dd class="mono">{entry().morph}</dd>
-						{/if}
-						{#if entry().corpusType}
-							<dt>Korpus</dt>
-							<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
-						{/if}
-					</dl>
-					{#if entry().rulesApplied?.length}
-						<div class="card-rules">
-							<h3 class="lbl-xs card-subtitle">Regeln</h3>
-							<div class="chip-row">
-								{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
-									<RuleButton id={ruleId}>{ruleId}</RuleButton>
-								{/each}
-							</div>
-						</div>
-					{/if}
-				</section>
+		<section class="content-section">
+			<StatGrid items={[
+				{ value: toStars(entry().confidenceStars), label: 'Konfidenz', small: true, title: starRating(entry().confidenceStars) },
+				{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
+				{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
+				{ value: entry().anchorFolio.replace(/\s.+/, '').trim(), label: 'Anker-Folio', href: '/folio/' + entry().anchorFolio.replace(/\s.+/, '').trim(), title: entry().anchorFolio },
+			]} />
+
+			{#if entry().isAnchor || entry().uncertain || entry().opACandidate}
+				<div class="token-row">
+					<div class="chip-row">
+						{#if entry().isAnchor}<Chip variant="red">Typ-I-Backtest</Chip>{/if}
+						{#if entry().uncertain}<Chip>unsicher</Chip>{/if}
+						{#if entry().opACandidate}<Chip variant="gold">OP-A-Kandidat</Chip>{/if}
+					</div>
+				</div>
 			{/if}
+		</section>
 
-			<section>
-				<h2 class="section-title">Validierung</h2>
+		{#if hasLangData}
+			<section class="content-section">
+				<h2 class="section-title">Sprache, Morphologie &amp; Grammatik</h2>
 				<dl class="detail-list">
-					<dt>Konfidenz</dt>
-					<dd>
-						<span class="stars" title={starRating(entry().confidenceStars)}>
-							{toStars(entry().confidenceStars)}
-						</span>
-					</dd>
-
-					<dt>R43</dt>
-					<dd class={entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no'}>
-						{entry().rulesApplied.includes('R43') ? '✓ erfüllt' : '✗ nicht erfüllt'}
-					</dd>
-
-					<dt>Anker-Folio</dt>
-					<dd>
-						<FolioButton folio={entry().anchorFolio.replace(/\s.+/, '').trim()}>
-							{entry().anchorFolio}
-						</FolioButton>
-					</dd>
-
-					<dt>Vorkommen</dt>
-					<dd>{entry().folioCount} Folio{entry().folioCount === 1 ? '' : 's'}</dd>
-
-					{#if entry().isAnchor}
-						<dt>Anker</dt>
-						<dd><Chip variant="red">Typ-I-Backtest</Chip></dd>
+					{#if entry().layer}
+						<dt>Schicht</dt>
+						<dd>{entry().layer}</dd>
 					{/if}
-
-					{#if entry().uncertain}
-						<dt>Sicherheit</dt>
-						<dd><Chip>unsicher</Chip></dd>
+					{#if entry().register}
+						<dt>Register</dt>
+						<dd>{entry().register}</dd>
 					{/if}
-
-					{#if entry().opACandidate}
-						<dt>Status</dt>
-						<dd><Chip variant="gold">OP-A-Kandidat</Chip></dd>
+					{#if entry().textFunc}
+						<dt>Textfunktion</dt>
+						<dd>{entry().textFunc}</dd>
+					{/if}
+					{#if entry().morph}
+						<dt>Morphologie</dt>
+						<dd class="mono">{entry().morph}</dd>
+					{/if}
+					{#if entry().corpusType}
+						<dt>Korpus</dt>
+						<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
 					{/if}
 				</dl>
+				{#if entry().rulesApplied?.length}
+					<div class="card-rules">
+						<h3 class="lbl-xs card-subtitle">Regeln</h3>
+						<div class="chip-row">
+							{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
+								<RuleButton id={ruleId}>{ruleId}</RuleButton>
+							{/each}
+						</div>
+					</div>
+				{/if}
 			</section>
-		</div>
+		{/if}
 
 		{#if hasCitingRules}
 			<section class="content-section">
@@ -244,14 +217,26 @@
 			</section>
 		{/if}
 
-		{#if entry().evidence}
+		{#if data.evidenceFolios?.length}
 			<section class="content-section">
-				<h2 class="section-title">Evidenz</h2>
-				<ChipsSection>
-					{#each entryEvidenceFolios as evidence (evidence)}
-						<FolioButton folio={evidence.replace(/\s.+/, '').trim()}>{evidence}</FolioButton>
-					{/each}
-				</ChipsSection>
+				<h2 class="section-title">Evidenz ({data.evidenceFolios.length} {data.evidenceFolios.length === 1 ? 'Folio' : 'Folios'})</h2>
+				<EvidenceGrid groups={data.evidenceFolios}>
+					{#snippet card(group)}
+						<div class="evidence-card-head">
+							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
+							{#if group.firstAttestation}<Chip variant="gold" title="Erste dokumentierte Fundstelle">Erstbeleg</Chip>{/if}
+						</div>
+						<ul class="evidence-rows">
+							{#each group.occurrences as occ, oi (oi)}
+								<li>
+									<span class="ev-pos">{occ.para}</span>
+									<span class="ev-text">{occ.majority.join('/')}</span>
+									<span class="ev-ratio" class:val-ok={occ.agreedCount === occ.totalCount} class:val-partial={occ.agreedCount !== occ.totalCount}>{occ.agreedCount}/{occ.totalCount}</span>
+								</li>
+							{/each}
+						</ul>
+					{/snippet}
+				</EvidenceGrid>
 			</section>
 		{/if}
 
@@ -260,14 +245,9 @@
 				<h2 class="section-title">Korpusstatistik</h2>
 				<div class="card-row">
 					{#each freqGroups() as group (group.title)}
-						<div class="card">
-							<h3 class="card-title">{group.title}</h3>
-							<dl class="detail-list">
-								{#each group.rows as row (row.label)}
-									<dt>{row.label}</dt>
-									<dd>{row.value.toLocaleString()}</dd>
-								{/each}
-							</dl>
+						<div class="stat-group">
+							<h3 class="stat-group-title">{group.title}</h3>
+							<StatGrid compact items={group.rows.map((row) => ({ value: row.value.toLocaleString(), label: row.label }))} />
 						</div>
 					{/each}
 				</div>
@@ -339,21 +319,27 @@
 				<div class="card-row">
 					<div class="card">
 						<h3 class="card-title">Linke Nachbarn</h3>
-						<dl class="detail-list">
+						<div class="neighbor-list">
 							{#each neighbors.left as n (n.word)}
-								<dt><a href="/lexikon/{n.word}" class="neighbor-link"><Eva>{n.word}</Eva></a></dt>
-								<dd>{n.count}</dd>
+								<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
+									<span class="neighbor-word"><Eva>{n.word}</Eva></span>
+									<span class="neighbor-track"><span class="neighbor-fill"></span></span>
+									<span class="neighbor-count">{n.count}</span>
+								</svelte:element>
 							{/each}
-						</dl>
+						</div>
 					</div>
 					<div class="card">
 						<h3 class="card-title">Rechte Nachbarn</h3>
-						<dl class="detail-list">
+						<div class="neighbor-list">
 							{#each neighbors.right as n (n.word)}
-								<dt><a href="/lexikon/{n.word}" class="neighbor-link"><Eva>{n.word}</Eva></a></dt>
-								<dd>{n.count}</dd>
+								<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
+									<span class="neighbor-word"><Eva>{n.word}</Eva></span>
+									<span class="neighbor-track"><span class="neighbor-fill"></span></span>
+									<span class="neighbor-count">{n.count}</span>
+								</svelte:element>
 							{/each}
-						</dl>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -362,40 +348,32 @@
 		{#if data.segmentation}
 			<section class="content-section">
 				<h2 class="section-title">Segmentierung</h2>
-				<div class="card-row card-row--single">
+				<div class="card-row">
 					{#if data.segmentation.asPrefix}
-						<div class="card">
-							<h3 class="card-title">Als Präfix</h3>
-							<dl class="detail-list">
-								<dt>Status</dt>
-								<dd><Chip variant={data.segmentation.asPrefix.confirmed ? 'green' : 'default'}>
-									{data.segmentation.asPrefix.confirmed ? 'bestätigt' : 'Kandidat'}
-								</Chip></dd>
-								<dt>Support</dt>
-								<dd>{data.segmentation.asPrefix.support}</dd>
-								<dt>Branching Factor</dt>
-								<dd>{data.segmentation.asPrefix.branchingFactor}</dd>
-							</dl>
+						<div class="stat-group">
+							<h3 class="stat-group-title">Als Präfix</h3>
+							<StatGrid compact items={[
+								{ value: data.segmentation.asPrefix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
+								{ value: data.segmentation.asPrefix.support, label: 'Support' },
+								{ value: data.segmentation.asPrefix.branchingFactor, label: 'Branching Factor' },
+							]} />
 						</div>
 					{/if}
 
 					{#if data.segmentation.asSuffix}
-						<div class="card">
-							<h3 class="card-title">Als Suffix</h3>
-							<dl class="detail-list">
-								<dt>Status</dt>
-								<dd><Chip variant={data.segmentation.asSuffix.confirmed ? 'green' : 'default'}>
-									{data.segmentation.asSuffix.confirmed ? 'bestätigt' : 'Kandidat'}
-								</Chip></dd>
-								<dt>Support</dt>
-								<dd>{data.segmentation.asSuffix.support}</dd>
-								<dt>Branching Factor</dt>
-								<dd>{data.segmentation.asSuffix.branchingFactor}</dd>
-							</dl>
+						<div class="stat-group">
+							<h3 class="stat-group-title">Als Suffix</h3>
+							<StatGrid compact items={[
+								{ value: data.segmentation.asSuffix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
+								{ value: data.segmentation.asSuffix.support, label: 'Support' },
+								{ value: data.segmentation.asSuffix.branchingFactor, label: 'Branching Factor' },
+							]} />
 						</div>
 					{/if}
+				</div>
 
-					{#if data.segmentation.stemCluster}
+				{#if data.segmentation.stemCluster}
+					<div class="card-row card-row--single">
 						<div class="card">
 							<h3 class="card-title">Stem-Cluster</h3>
 							<dl class="detail-list">
@@ -418,8 +396,8 @@
 								<dd>{data.segmentation.stemCluster.totalSupport}</dd>
 							</dl>
 						</div>
-					{/if}
-				</div>
+					</div>
+				{/if}
 			</section>
 		{/if}
 
@@ -513,7 +491,9 @@
 			</section>
 		{/if}
 
-		<MorphologyBuilderSection entry={entry()} hidePresets />
+		{#if !entry().morph}
+			<MorphologyBuilderSection entry={entry()} hidePresets />
+		{/if}
 
 		<PageNav prev={data.prev} next={data.next} />
 	{/if}
@@ -611,14 +591,6 @@
 		font-family: var(--font-mono);
 	}
 
-	/* ── Stars ───────────────────────────────────────────── */
-
-	.stars {
-		color: var(--red-dk);
-		letter-spacing: .04em;
-		font-size: var(--text-sm);
-	}
-
 	/* ── Cards ───────────────────────────────────────────── */
 
 	.card-row {
@@ -629,10 +601,6 @@
 
 		@media (max-width: 640px) {
 			grid-template-columns: 1fr;
-		}
-
-		& > section {
-			margin-top: 0;
 		}
 	}
 
@@ -660,6 +628,14 @@
 
 	.card-subtitle {
 		margin-top: .6rem;
+	}
+
+	.stat-group-title {
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-sm);
+		letter-spacing: .18em;
+		color: var(--ink-f);
+		margin: 0 0 .6rem;
 	}
 
 	.card-rules {
@@ -695,7 +671,56 @@
 	}
 
 	.val-ok { color: var(--green); }
-	.val-no { color: var(--ink-f); }
+	.val-partial { color: var(--gold); }
+
+	.token-row {
+		margin-top: 1rem;
+	}
+
+	.evidence-card-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: .4rem;
+		margin-bottom: .4rem;
+		padding-bottom: .3rem;
+		border-bottom: 1px dashed var(--parch-dk);
+	}
+
+	.evidence-rows {
+		display: flex;
+		flex-direction: column;
+		gap: .3rem;
+
+		& li {
+			display: flex;
+			align-items: baseline;
+			flex-wrap: wrap;
+			gap: .35rem;
+			font-size: var(--text-xs);
+			line-height: 1.4;
+		}
+	}
+
+	.ev-pos {
+		font-family: var(--font-mono);
+		color: var(--ink-f);
+		flex-shrink: 0;
+	}
+
+	.ev-text {
+		margin-top: .15rem;
+		flex: 1;
+		min-width: 0;
+		font-family: var(--font-serif);
+		color: var(--ink);
+	}
+
+	.ev-ratio {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		flex-shrink: 0;
+	}
 
 	/* ── Content sections ────────────────────────────────── */
 
@@ -813,21 +838,69 @@
 
 	/* ── Neighbors ────────────────────────────────────────── */
 
-	.neighbor-link {
+	.neighbor-list {
+		display: flex;
+		flex-direction: column;
+		gap: .15rem;
+	}
+
+	.neighbor-bar {
+		display: grid;
+		grid-template-columns: 5rem 1fr 2rem;
+		align-items: center;
+		gap: .5rem;
+		padding: .25rem .35rem;
 		text-decoration: none;
-		color: var(--red-dk);
+		color: inherit;
+		border-radius: var(--radius-sm);
+		transition: background var(--t-fast);
 
 		&:hover {
-			text-decoration: underline;
+			background: color-mix(in srgb, var(--gold) 12%, transparent);
 		}
 
 		& :global(.eva) {
 			font-family: var(--font-mono);
 			font-size: var(--text-sm);
-			color: inherit;
+			color: var(--red-dk);
 			background: none;
 			padding: 0;
 		}
+	}
+
+	.neighbor-bar--static {
+		cursor: default;
+
+		&:hover {
+			background: none;
+		}
+
+		& :global(.eva) {
+			color: var(--ink);
+		}
+	}
+
+	.neighbor-track {
+		height: .45rem;
+		background: var(--parch);
+		border-radius: var(--radius-sm);
+		overflow: hidden;
+	}
+
+	.neighbor-fill {
+		display: block;
+		height: 100%;
+		width: var(--pct);
+		background: color-mix(in srgb, var(--red-dk) 70%, var(--gold) 30%);
+		border-radius: var(--radius-sm);
+		transition: width var(--t-norm);
+	}
+
+	.neighbor-count {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		color: var(--ink-f);
+		text-align: right;
 	}
 
 	/* ── Segmentation ────────────────────────────────────── */

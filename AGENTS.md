@@ -478,7 +478,7 @@ If available:
 npm run lint
 ```
 
-There is no `chromium-cli`, but you can use `playwright` to test or test manually.
+Do not run any test server or browser tests. I do the manual testing myself.
 
 ---
 

@@ -1,5 +1,5 @@
 let _open = $state(false);
-/** @type {'lexicon' | 'rule' | null} */
+/** @type {'lexicon' | null} */
 let _type = $state(null);
 /** @type {any} */
 let _data = $state(null);
@@ -16,14 +16,6 @@ export const contextPanel = {
 		_type = 'lexicon';
 		_data = entry;
 		_title = entry.eva;
-		_open = true;
-	},
-
-	/** @param {{ id: string, focus: string, syntax: string, evidence?: string, notes?: string, confidenceStars: number, corpus?: string, r43?: boolean, folioCount?: number, tokens?: string[] }} rule */
-	openRule(rule) {
-		_type = 'rule';
-		_data = rule;
-		_title = rule.id;
 		_open = true;
 	},
 

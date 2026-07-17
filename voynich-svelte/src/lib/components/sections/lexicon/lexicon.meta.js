@@ -654,3 +654,42 @@ export function getLexiconMeta(eva, { hasR40 = false, hasR41 = false } = {}) {
 
 	return { isAnchor, r43, confFloor, computedEvidence, computedAnchorFolio, folioCount: folioIds.length, corpusType, corpusNote };
 }
+
+/**
+ * Classify a folio's average agreed/total ratio for accent styling.
+ * @param {{agreedCount:number, totalCount:number}[]} occurrences
+ * @returns {'strong'|'mixed'|'weak'|null}
+ */
+function occurrenceQuality(occurrences) {
+	if (!occurrences.length) return null;
+	const avg = occurrences.reduce((sum, o) => sum + o.agreedCount / o.totalCount, 0) / occurrences.length;
+	return avg >= 0.8 ? 'strong' : avg >= 0.5 ? 'mixed' : 'weak';
+}
+
+/** @typedef {{ folio: string, occurrences: {para: string, majority: string[], agreedCount: number, totalCount: number}[], firstAttestation: boolean, quality: 'strong'|'mixed'|'weak'|null }} LexiconEvidenceGroup */
+
+/**
+ * Full, untruncated per-folio occurrence data for a lexicon entry, built directly
+ * from TOKEN_INDEX — richer than the compact `entry.evidence` string (@see
+ * getLexiconMeta), which truncates detail beyond the first 3 folios for
+ * markdown-export brevity. For the interactive detail page only; markdown export
+ * keeps using `entry.evidence` unchanged.
+ * @param {string} eva
+ * @returns {LexiconEvidenceGroup[]}
+ */
+export function getFullEvidenceFolios(eva) {
+	const occurrences = (TOKEN_INDEX[eva] ?? []).filter(occ => occ.agreedCount / occ.totalCount > 0.5);
+	/** @type {Record<string, {para: string, majority: string[], agreedCount: number, totalCount: number}[]>} */
+	const byFolio = {};
+	for (const { folio, para, majority, agreedCount, totalCount } of occurrences) {
+		(byFolio[folio] ??= []).push({ para, majority, agreedCount, totalCount });
+	}
+	return Object.keys(byFolio)
+		.sort((a, b) => folioOrder(a) - folioOrder(b))
+		.map((folio, i) => ({
+			folio,
+			occurrences: byFolio[folio],
+			firstAttestation: i === 0,
+			quality: occurrenceQuality(byFolio[folio]),
+		}));
+}
