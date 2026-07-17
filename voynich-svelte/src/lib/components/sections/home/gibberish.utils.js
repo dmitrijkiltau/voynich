@@ -172,12 +172,26 @@ export function analyzeRoot(root) {
 
 // ── Prefix hierarchy & R41 protocol (including v- conjunction) ───────────────
 
+/**
+ * R45: d- is only the Aramaic relative prefix before a consonant (kein Vokalträger);
+ * d- before a vowel grapheme is the root's own initial consonant (e.g. dal, dam) —
+ * see grammar-rules.data.js R45.notes / GRAMMAR_PREFIXES 'd-' fn.
+ * @param {string} rest
+ */
+function _isValidDStrip(rest) {
+	return CONSONANT_SET.has(tokenize(rest)[0]);
+}
+
 /** @param {string} word */
 export function stripPrefixes(word) {
 	const prefixes = [];
 	let rem = word;
 	while (rem.length > 2) {
-		const match = PREFIX_STRIPPING.find(p => rem.startsWith(p) && rem.length > p.length + 1);
+		const match = PREFIX_STRIPPING.find(p => {
+			if (!rem.startsWith(p) || rem.length <= p.length + 1) return false;
+			if (p === 'd' && !_isValidDStrip(rem.slice(p.length))) return false;
+			return true;
+		});
 		if (!match) break;
 		prefixes.push(match);
 		rem = rem.slice(match.length);

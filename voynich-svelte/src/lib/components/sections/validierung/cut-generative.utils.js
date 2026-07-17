@@ -4,14 +4,16 @@
  * Unlike Phase 1 (cut.utils.js, lexicon lookup only), Phase 2 needs no LEXICON entry —
  * it produces a reading for ANY EVA token by mechanically applying only the rules that
  * are actually formalized as code: R41 (prefix hierarchy, gibberish.utils.js), R40
- * (root-length cap, gibberish.utils.js), and R2 (o-position Ayin/Ḥolam, mapping.utils.js).
+ * (root-length cap, gibberish.utils.js), R2 (o-position Ayin/Ḥolam, mapping.utils.js),
+ * and R45 (d- relative prefix only strips before a consonant, gibberish.utils.js
+ * stripPrefixes — d- before a vowel grapheme, e.g. dal/dam, stays part of the root).
  * D1/D2 phonotactic flags ride along as informational-only columns (no effect on
- * scoring or the coverage claim). All other rules (R42, R44–R49, …) are NOT enforced —
- * see FORMALIZED_RULES / computeRuleCoverage, surfaced everywhere Phase 2 results appear
- * so a wide result never reads as "OP5 closer to closed."
+ * scoring or the coverage claim). All other rules (R42, R44, R46–R49, …) are NOT
+ * enforced — see FORMALIZED_RULES / computeRuleCoverage, surfaced everywhere Phase 2
+ * results appear so a wide result never reads as "OP5 closer to closed."
  *
  * Phase 2 uses a single deterministic prefix segmentation per token (reusing
- * stripPrefixes/checkR41, not searching alternate segmentations) — with only 3 rules
+ * stripPrefixes/checkR41, not searching alternate segmentations) — with only 4 rules
  * formalized, searching more would overclaim rule coverage.
  */
 
@@ -20,7 +22,7 @@ import { transliterateToken } from '../methodology/mapping.utils.js';
 import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
 
 /** Rule IDs with actual executable logic backing this generative path. */
-export const FORMALIZED_RULES = ['R2', 'R40', 'R41'];
+export const FORMALIZED_RULES = ['R2', 'R40', 'R41', 'R45'];
 
 const PREFIX_GLOSS = new Map(
 	GRAMMAR_PREFIXES.filter(p => p.mechanical).flatMap(p => p.surfaceForms.map(sf => [sf, p.heb ?? sf]))

@@ -1,7 +1,7 @@
 export const CUT_CONTENT = {
   title: 'CUT-Test — Exklusivitätsmessung',
   intro: 'Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. <strong>Phase 1</strong> bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), <strong>Phase 2</strong> erzeugt Lesarten generativ aus den formalisierten Regeln.',
-  phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) — ${coverage} der Grammatikregeln. Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`,
+  phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie) und R45 (d-Relativpräfix nur vor Konsonant) — ${coverage} der Grammatikregeln. Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`,
   thresholds: {
     fail:   'Kritisch ≤ 15',
     warn:   'Warnzone 15–20',
