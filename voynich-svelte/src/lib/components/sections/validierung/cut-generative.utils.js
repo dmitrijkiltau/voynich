@@ -52,6 +52,22 @@ export function computeRuleCoverage(allRules) {
 }
 
 /**
+ * Union of Phase 2 (per-token) and Phase 2b (sequence-based) formalized rules — the
+ * system-wide total, distinct from computeRuleCoverage()'s Phase-2-only count. Takes
+ * Phase 2b's rule list as a parameter instead of importing cut-sequential.utils.js here,
+ * and is called (not read as a raw export) so STATS.cutRuleCoverage in index.js — itself
+ * reached from here via gibberish.utils.js in a module cycle — never reads FORMALIZED_RULES
+ * before this module has finished evaluating.
+ * @param {string[]} sequentialFormalizedRules
+ * @param {{ id: string }[]} allRules
+ * @returns {string}
+ */
+export function computeTotalRuleCoverage(sequentialFormalizedRules, allRules) {
+	const total = new Set([...FORMALIZED_RULES, ...sequentialFormalizedRules]).size;
+	return `${total}/${allRules.length}`;
+}
+
+/**
  * @typedef {{
  *   prefixes: string[], r41: {valid: boolean, reason?: string}, root: string,
  *   r40: 'cap'|'pass', d1: boolean, d2: boolean, readings: string[],

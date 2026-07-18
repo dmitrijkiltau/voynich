@@ -1,10 +1,11 @@
 import { json } from '@sveltejs/kit';
 import { LEXICON } from '$lib';
-import { TOKEN_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { TOKEN_INDEX, PARAGRAPH_POOL } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { RULES } from '$lib/components/sections/grammar/grammar-rules.data.js';
 import { createRng } from '$lib/components/sections/home/gibberish.utils.js';
 import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
 import { runGenerativeCutProtocol } from '$lib/components/sections/validierung/cut-generative.utils.js';
+import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from '$lib/components/sections/validierung/cut-sequential.utils.js';
 import { version } from '../../../../package.json';
 
 const MIN_SAMPLE = 50;
@@ -12,7 +13,11 @@ const MAX_SAMPLE = 1000;
 const DEFAULT_SAMPLE = 300;
 const CACHE_MAX = 50;
 
-/** @type {Map<string, { phase1: import('$lib/components/sections/validierung/cut.utils.js').CutProtocolResult, phase2: import('$lib/components/sections/validierung/cut-generative.utils.js').GenerativeCutProtocolResult }>} */
+/** @type {Map<string, {
+ *   phase1: import('$lib/components/sections/validierung/cut.utils.js').CutProtocolResult,
+ *   phase2: import('$lib/components/sections/validierung/cut-generative.utils.js').GenerativeCutProtocolResult,
+ *   phase2b: import('$lib/components/sections/validierung/cut-sequential.utils.js').SequentialCutProtocolResult,
+ * }>} */
 const cache = new Map();
 
 /** @param {number} seed @param {number} sampleSize @param {boolean} perToken */
@@ -21,14 +26,18 @@ function buildResponse(seed, sampleSize, perToken) {
 	let cached = cache.get(cacheKey);
 
 	if (!cached) {
+		// Single rng instance carried across all three draws, matching CutSection.svelte's
+		// runProtocol() — Phase 1/2 share a token sample, Phase 2b then continues the same
+		// rng for its paragraph sample, so all three stay reproducible from one seed.
 		const rng = createRng(seed);
 		const pool = buildSamplePool(TOKEN_INDEX);
 		const sampled = seededSample(pool, sampleSize, rng);
 
 		const phase1 = scoreSampledTokens(sampled, LEXICON);
 		const phase2 = runGenerativeCutProtocol(sampled, RULES);
+		const phase2b = runSequentialCutProtocol(PARAGRAPH_POOL, sampleSize, rng);
 
-		cached = { phase1, phase2 };
+		cached = { phase1, phase2, phase2b };
 		cache.set(cacheKey, cached);
 		if (cache.size > CACHE_MAX) {
 			const first = /** @type {string} */ (cache.keys().next().value);
@@ -36,7 +45,7 @@ function buildResponse(seed, sampleSize, perToken) {
 		}
 	}
 
-	const { phase1, phase2 } = cached;
+	const { phase1, phase2, phase2b } = cached;
 
 	return {
 		version,
@@ -65,6 +74,13 @@ function buildResponse(seed, sampleSize, perToken) {
 			truncatedCount: phase2.truncatedCount,
 			coverage: phase2.coverage,
 			perToken: perToken ? phase2.perToken : [],
+		},
+		phase2b: {
+			paragraphCount: phase2b.paragraphCount,
+			tokenCount: phase2b.tokenCount,
+			intensificationCount: phase2b.intensificationCount,
+			coverage: { rulesFormalized: SEQUENTIAL_FORMALIZED_RULES, rulesTotal: RULES.length },
+			perParagraph: perToken ? phase2b.perParagraph : [],
 		},
 	};
 }

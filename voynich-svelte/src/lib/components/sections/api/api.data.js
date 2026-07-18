@@ -48,11 +48,11 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/cut',
 				short: 'Candidate Uniqueness Test (CUT)',
-				descHtml: 'Führt den <strong>Candidate Uniqueness Test (CUT)</strong> aus — Phase 1 (Lexikon-CUT) und Phase 2 (Generativer CUT) über eine gewichtete Stichprobe aus dem Token-Index. Das Ergebnis ist deterministisch für eine gegebene <code>seed</code>-<code>sampleSize</code>-Kombination und wird serverseitig zwischengespeichert.',
+				descHtml: 'Führt den <strong>Candidate Uniqueness Test (CUT)</strong> aus — Phase 1 (Lexikon-CUT), Phase 2 (Generativer CUT) und Phase 2b (Sequenzbasierter CUT, R19) über eine gewichtete Stichprobe aus dem Token-Index bzw. echte Absatzsequenzen. Das Ergebnis ist deterministisch für eine gegebene <code>seed</code>-<code>sampleSize</code>-Kombination und wird serverseitig zwischengespeichert.',
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'Seed für den Mulberry32-PRNG. Gleicher Seed + gleiche sampleSize = identisches Ergebnis (cachebar). Standard: Date.now()' },
-					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 1000, desc: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus). Erlaubter Bereich: 50–1000.' },
-					{ name: 'perToken', in: 'query', type: 'boolean', default: true, desc: 'Wenn false, werden die perToken-Arrays in Phase 1 und Phase 2 ausgelassen (Antwort wird deutlich kleiner).' },
+					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 1000, desc: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus für Phase 1/2; Token-Budget für die Absatzstichprobe in Phase 2b). Erlaubter Bereich: 50–1000.' },
+					{ name: 'perToken', in: 'query', type: 'boolean', default: true, desc: 'Wenn false, werden die perToken-Arrays (Phase 1/2) und das perParagraph-Array (Phase 2b) ausgelassen (Antwort wird deutlich kleiner).' },
 				],
 				responseExample: {
 					meta: { seed: 42, sampleSize: 300, distinctTypeCount: 87, date: '2026-07-04' },
@@ -64,14 +64,19 @@ export const API_CATEGORIES = [
 					},
 					phase2: {
 						rejectRate: 12.5, r41RejectCount: 30, r65RejectCount: 8, meanBranchCount: 1.2, tokensWithBranching: 35, truncatedCount: 2,
-						coverage: { rulesFormalized: ['R2', 'R40', 'R41', 'R45', 'R65'], rulesTotal: 60, coverageRatio: 0.083 },
+						coverage: { rulesFormalized: ['R2', 'R40', 'R41', 'R45', 'R65', 'D1/D2'], rulesTotal: 60, coverageRatio: 0.1 },
 						perToken: [{ token: 'qokoldm', candidate: { prefixes: ['qo-'], root: 'koldm', r40: 'pass', d1: false, d2: false, branchCount: 0, truncated: false, readings: ['קוֹכֹּלדם'] }, reject: null }],
+					},
+					phase2b: {
+						paragraphCount: 48, tokenCount: 302, intensificationCount: 6,
+						coverage: { rulesFormalized: ['R19'], rulesTotal: 60 },
+						perParagraph: [{ folio: 'f1r', para: 'P1', words: ['qokedy', 'qokedy', 'shol'], intensification: [{ words: 'qokedy qokedy', type: '×2' }] }],
 					},
 				},
 				examples: [
 					{ label: 'Standard (Zufalls-Seed, 300 Tokens, inkl. perToken)', code: 'curl http://localhost:5173/api/cut' },
 					{ label: 'Deterministisch (Seed 42, 500 Tokens)', code: "curl 'http://localhost:5173/api/cut?seed=42&sampleSize=500'" },
-					{ label: 'Nur Aggregate (ohne perToken-Arrays)', code: "curl 'http://localhost:5173/api/cut?seed=42&perToken=false'" },
+					{ label: 'Nur Aggregate (ohne perToken/perParagraph-Arrays)', code: "curl 'http://localhost:5173/api/cut?seed=42&perToken=false'" },
 					{ label: 'Fehlerhafter Parameter', code: 'curl http://localhost:5173/api/cut?sampleSize=10\n# → 400 { "error": "sampleSize must be between 50 and 1000" }' },
 				],
 			},
