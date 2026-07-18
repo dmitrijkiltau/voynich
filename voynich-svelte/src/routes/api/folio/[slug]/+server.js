@@ -56,7 +56,7 @@ export function GET({ params }) {
 
 	// Compile the same derived state as the UI and markdown export: merge in
 	// auto-derived rule evidence (manual entries win) and the TOTUS layout note.
-	let iconographic = mergeAutoRuleEvidence(data.iconographic, data.folio);
+	let iconographic = mergeAutoRuleEvidence(data.iconographic ?? {}, data.folio);
 	const totusNote = iconographic ? deriveTotusNote(iconographic.textFreeZones) : null;
 	if (totusNote) {
 		iconographic = { ...iconographic, layoutStructure: [iconographic.layoutStructure, totusNote].filter(Boolean).join(' ') };

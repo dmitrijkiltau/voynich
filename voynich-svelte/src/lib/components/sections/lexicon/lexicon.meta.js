@@ -70,7 +70,7 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
  * their tokens sets are curated per rule, so their citations remain meaningful signal for
  * CUT hotspot statistics (cut.utils.js filters this list out of hotspot counts).
  */
-export const AUTO_DERIVED_RULES = ['R2', 'R7', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
+export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R7', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
 
 /**
  * Detects R19 intensification patterns in an ordered word sequence: immediate
@@ -131,6 +131,9 @@ for (const mod of Object.values(_folioModules)) {
 	/** @type {{ para: string, words: string, type: string }[]} */
 	const _intensifyEntries = [];
 	let _sholMedial = 0, _sheolFinal = 0, _sheolOther = 0;
+	let _tokenTotal = 0, _qoCount = 0;
+	/** @type {Set<string>} */
+	const _qoExamples = new Set();
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);
@@ -138,6 +141,12 @@ for (const mod of Object.values(_folioModules)) {
 
 		if (info.tokens.length) {
 			PARAGRAPH_POOL.push({ folio, para, words: info.tokens.map(t => t.word) });
+		}
+
+		// ── R1: word-initial qo- distribution (per-folio tally) ──
+		for (const tok of info.tokens) {
+			_tokenTotal++;
+			if (tok.word.startsWith('qo')) { _qoCount++; _qoExamples.add(tok.word); }
 		}
 
 		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
@@ -280,6 +289,19 @@ for (const mod of Object.values(_folioModules)) {
 		if (_sheolFinal > 0) parts.push(`sheol final ${_sheolFinal}×`);
 		if (_sheolOther > 0) parts.push(`sheol medial ${_sheolOther}×`);
 		(AUTO_RULE_EVIDENCE['R17'] ??= {})[folio] = parts.join(', ');
+	}
+	// ── R1: qo- ausschließlich Spr. B (im Regelfall) ──
+	// Positive Evidenz nur auf Spr.-B-Folios; Spr.-A-Folios MIT qo- sind R33/R47-Territorium
+	// (emergierende/vollständige Integration) und werden hier bewusst NICHT getaggt.
+	// Spr.-A-Folios OHNE qo- (f1r) liefern den Negativbeleg der Exklusivitätsaussage.
+	if (_tokenTotal > 0) {
+		const lang = FOLIO_LANG[folio];
+		if (lang === 'B' && _qoCount > 0) {
+			const examples = [..._qoExamples].slice(0, 4).join(', ');
+			(AUTO_RULE_EVIDENCE['R1'] ??= {})[folio] = `${_qoCount} von ${_tokenTotal} Token qo-initial (z. B. ${examples})`;
+		} else if (lang === 'A' && _qoCount === 0) {
+			(AUTO_RULE_EVIDENCE['R1'] ??= {})[folio] = `0 qo-Token in ${_tokenTotal} Token (Spr. A) — Negativbeleg`;
+		}
 	}
 
 	// ── Tier 3: R14 (textFreeZones) ──

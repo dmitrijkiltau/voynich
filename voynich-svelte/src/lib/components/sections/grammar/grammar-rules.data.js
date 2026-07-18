@@ -4,7 +4,6 @@ export const RULES = [
     corpus: 'AB',
     focus: '<span class="eva">qo-</span> = <span class="heb-sm">וְ</span> (Vav conjunctive) — ausschließlich Sprache B in Quires A+B',
     syntax: '<code>^qo-</code> (Verbundpräfix) im Regelfall ausschließlich in Spr. B; Spr. A Quire A: absent im Regelfall — f1r 0/260 Tokens; f2r Frühbefund → s. §E + R33; Gilt mit vollem Geltungsbereich nur für Quires A+B — s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)',
-    notes: 'qokedam, qokol, qokeedy (f57r, f103r); f1r Spr. A: 0 Belege in 260 Tokens ★★★★★; Ausnahmen ab Quire C: s. R33 (emergierend) + R47 (Quire H vollständig integriert)',
     confidenceStars: 5,
   },
   {

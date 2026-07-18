@@ -11,7 +11,7 @@ export function GET({ params }) {
 	if (!data) error(404, `Folio ${canonicalSlug} nicht gefunden`);
 
 	const folioId = slugToFolioId(canonicalSlug);
-	const iconographic = mergeAutoRuleEvidence(data.iconographic, folioId);
+	const iconographic = mergeAutoRuleEvidence(data.iconographic ?? {}, folioId);
 
 	const md = generateFolioMarkdown(folioId, { ...data, iconographic });
 
