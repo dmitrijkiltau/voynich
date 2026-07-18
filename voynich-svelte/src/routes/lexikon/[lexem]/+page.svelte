@@ -149,7 +149,7 @@
 
 	{#if entry()}
 		<section class="content-section">
-			<StatGrid items={[
+			<StatGrid variant="card" items={[
 				{ value: toStars(entry().confidenceStars), label: 'Konfidenz', small: true, title: starRating(entry().confidenceStars) },
 				{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
 				{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
@@ -220,7 +220,7 @@
 		{#if data.evidenceFolios?.length}
 			<section class="content-section">
 				<h2 class="section-title">Evidenz ({data.evidenceFolios.length} {data.evidenceFolios.length === 1 ? 'Folio' : 'Folios'})</h2>
-				<EvidenceGrid groups={data.evidenceFolios}>
+				<EvidenceGrid groups={data.evidenceFolios} compact>
 					{#snippet card(group)}
 						<div class="evidence-card-head">
 							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
@@ -352,7 +352,7 @@
 					{#if data.segmentation.asPrefix}
 						<div class="stat-group">
 							<h3 class="stat-group-title">Als Präfix</h3>
-							<StatGrid compact items={[
+							<StatGrid items={[
 								{ value: data.segmentation.asPrefix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
 								{ value: data.segmentation.asPrefix.support, label: 'Support' },
 								{ value: data.segmentation.asPrefix.branchingFactor, label: 'Branching Factor' },
@@ -363,7 +363,7 @@
 					{#if data.segmentation.asSuffix}
 						<div class="stat-group">
 							<h3 class="stat-group-title">Als Suffix</h3>
-							<StatGrid compact items={[
+							<StatGrid items={[
 								{ value: data.segmentation.asSuffix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
 								{ value: data.segmentation.asSuffix.support, label: 'Support' },
 								{ value: data.segmentation.asSuffix.branchingFactor, label: 'Branching Factor' },

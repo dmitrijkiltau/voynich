@@ -10,10 +10,11 @@ import { REFS } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
-import { TOKEN_INDEX, NEIGHBOR_INDEX } from './components/sections/lexicon/lexicon.meta.js';
+import { TOKEN_INDEX, NEIGHBOR_INDEX, PARAGRAPH_POOL } from './components/sections/lexicon/lexicon.meta.js';
 import { createRng } from './components/sections/home/gibberish.utils.js';
 import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './components/sections/validierung/cut.utils.js';
 import { runGenerativeCutProtocol, computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
+import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { SUMMARY_CONTENT } from './components/sections/home/summary.content.js';
 import { METHODOLOGY_CONTENT } from './components/sections/methodology/methodology.content.js';
 import { REFERENCES_CONTENT } from './components/sections/home/references.content.js';
@@ -22,9 +23,13 @@ import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _de
 
 const CUT_SEED = 42;
 const CUT_SAMPLE_SIZE = 300;
-const _cutSample = seededSample(buildSamplePool(TOKEN_INDEX), CUT_SAMPLE_SIZE, createRng(CUT_SEED));
+// Single rng instance carried across both draws, matching CutSection.svelte's runProtocol()
+// so the documented Phase 1/2/2b figures come from the same reproducible Seed-42 run.
+const _cutRng = createRng(CUT_SEED);
+const _cutSample = seededSample(buildSamplePool(TOKEN_INDEX), CUT_SAMPLE_SIZE, _cutRng);
 const _cut = scoreSampledTokens(_cutSample, LEXICON);
 const _cutGenerative = runGenerativeCutProtocol(_cutSample, RULES);
+const _cutSequential = runSequentialCutProtocol(PARAGRAPH_POOL, CUT_SAMPLE_SIZE, _cutRng);
 
 /** @param {string} html */
 function stripHtml(html) {
@@ -490,9 +495,9 @@ export function generateMarkdown() {
   // ── XIII. CUT-Test ──────────────────────────────────────────────
   h(2, 'XIII. CUT-Test — Exklusivitätsmessung (OP5)');
   line();
-  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln.');
+  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln, **Phase 2b** prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen.');
   line();
-  line(`**Seed:** ${CUT_SEED} (reproduzierbar) · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für beide Phasen verwendet.`);
+  line(`**Seed:** ${CUT_SEED} (reproduzierbar) · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für Phase 1 und 2 verwendet, Phase 2b sampelt echte Absatzsequenzen bis zum gleichen Token-Budget.`);
   line();
 
   h(3, 'Phase 1 — Lexikon-CUT: Aggregatmetriken');
@@ -544,6 +549,17 @@ export function generateMarkdown() {
     line();
   }
 
+  h(3, 'Phase 2b — Sequenzbasierter CUT (R19)');
+  line();
+  line(`**Sequenzregeln:** ${SEQUENTIAL_FORMALIZED_RULES.join(', ')} (${SEQUENTIAL_FORMALIZED_RULES.length}/${RULES.length}). Anders als Phase 2 arbeitet dieser Test auf echten, geordneten Absatzsequenzen aus dem Korpus, da R19 inhärent von der Nachbarschaft zweier Tokens abhängt — R19 ist vollständig formalisiert (derselbe korpusvalidierte Detektor wie bei den Auto-Regelnachweisen).`);
+  line();
+  s.push(tbl(['Kennzahl', 'Wert'], [
+    ['Absätze analysiert', String(_cutSequential.paragraphCount)],
+    ['Tokens analysiert', String(_cutSequential.tokenCount)],
+    ['R19-Treffer', String(_cutSequential.intensificationCount)],
+  ]));
+  line();
+
   // ── XIV. Offene Probleme ──────────────────────────────────────
   h(2, 'XIV. Offene Probleme und ungelöste Widersprüche');
   line();
@@ -554,9 +570,9 @@ export function generateMarkdown() {
     line();
     line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
     line();
-    line(p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
+    line(p.problem.replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
-    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
+    line(`_Arbeitshypothese: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
     line();
   }
   // ── XV. Scheol-Verteilungsstatistik ────────────────────────────
@@ -688,7 +704,7 @@ export function generateValidationMarkdown() {
   // ── III. CUT-Test ─────────────────────────────────────────────
   h(2, 'III. CUT-Test — Exklusivitätsmessung (OP5)');
   line();
-  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln.');
+  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln, **Phase 2b** prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen.');
   line();
   line(`**Seed:** ${CUT_SEED} · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen)`);
   line();
@@ -742,6 +758,17 @@ export function generateValidationMarkdown() {
     line();
   }
 
+  h(3, 'Phase 2b — Sequenzbasierter CUT (R19)');
+  line();
+  line(`**Sequenzregeln:** ${SEQUENTIAL_FORMALIZED_RULES.join(', ')} (${SEQUENTIAL_FORMALIZED_RULES.length}/${RULES.length}).`);
+  line();
+  s.push(tbl(['Kennzahl', 'Wert'], [
+    ['Absätze analysiert', String(_cutSequential.paragraphCount)],
+    ['Tokens analysiert', String(_cutSequential.tokenCount)],
+    ['R19-Treffer', String(_cutSequential.intensificationCount)],
+  ]));
+  line();
+
   // ── IV. Offene Probleme ───────────────────────────────────────
   h(2, 'IV. Offene Probleme und ungelöste Widersprüche');
   line();
@@ -752,9 +779,9 @@ export function generateValidationMarkdown() {
     line();
     line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
     line();
-    line(p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
+    line(p.problem.replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
-    line(`_Arbeitshypothese: ${p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
+    line(`_Arbeitshypothese: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
     line();
   }
 

@@ -9,12 +9,13 @@
    * @type {{
    *   groups: { folio: string, quality?: 'strong'|'mixed'|'weak'|null }[],
    *   card: import('svelte').Snippet<[any]>,
+   *   compact?: boolean,
    * }}
    */
-  let { groups, card } = $props();
+  let { groups, card, compact = false } = $props();
 </script>
 
-<div class="evidence-scroll">
+<div class="evidence-scroll" class:compact={compact}>
   <div class="evidence-grid">
     {#each groups as group (group.folio)}
       <div class="evidence-card" data-quality={group.quality ?? null}>
@@ -35,6 +36,8 @@
 
     &::-webkit-scrollbar { width: 5px; }
     &::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--radius-sm); }
+  
+    &.compact { max-height: 40dvh; }
   }
 
   .evidence-grid {

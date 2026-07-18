@@ -53,7 +53,7 @@
 
 	{#if rule()}
 		<section class="content-section">
-			<StatGrid items={[
+			<StatGrid variant="card" items={[
 				{ value: rule().folioCount, label: rule().folioCount === 1 ? 'Folio' : 'Folios' },
 				{ value: data.evidenceRowCount, label: 'Belege' },
 				{ value: rule().r43 ? '✓' : '✗', label: 'R43', valueClass: rule().r43 ? 'val-ok' : 'val-no', title: 'Mehrfachbeleg (≥2 Folios)' },

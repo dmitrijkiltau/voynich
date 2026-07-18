@@ -42,16 +42,16 @@
 					</button>
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
-							<p class="problem-body">{p.problem.replace('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
+							<p class="problem-body">{p.problem.replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
 							{#if ['OP3', 'OP5', 'OP-A', 'OP-B'].includes(p.id)}
 								<details class="problem-hyp">
 									<summary class="hyp-label">{C.workingHypothesisLabel}</summary>
-									{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
+									{p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
 								</details>
 							{:else}
 								<div class="problem-hyp">
 									<span class="hyp-label">{C.workingHypothesisLabel}</span>
-									{p.hypothesis.replace('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replace('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replace('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
+									{p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
 								</div>
 							{/if}
 							{#if p.id === 'OP4'}
