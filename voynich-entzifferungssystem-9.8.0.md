@@ -9161,7 +9161,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **EVA-Präfix:** k-
 - **Hebräisch:** כְּ
-- **Funktion:** Kaf comparationis „wie/als" — produktives Vergleichspräfix; bereits implizit über qok- (וְכְּ „und wie") etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1352 wort-initiale k-Vorkommen
+- **Funktion:** Kaf comparationis „wie/als“ — produktives Vergleichspräfix; bereits implizit über qok- (וְכְּ „und wie“) etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1352 wort-initiale k-Vorkommen
 - **Beispiel (EVA):** undefined
 - **Beispiel (Hebräisch):** undefined
 - **Konfidenz-Bewertung:** 4
@@ -9170,7 +9170,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **EVA-Präfix:** sh-/she-
 - **Hebräisch:** שֶׁ
-- **Funktion:** Mischnische Relativpartikel „der/die/was" — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448
+- **Funktion:** Mischnische Relativpartikel „der/die/was“ — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448
 - **Beispiel (EVA):** dsheor
 - **Beispiel (Hebräisch):** דְּשֶׁאוֹר
 - **Konfidenz-Bewertung:** 3
@@ -9230,14 +9230,14 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 - **EVA-Suffix:** -t
 - **Hebräisch:** תָּם
-- **Funktion:** „vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden; Basisbeleg shot (sho+-t, 3 Folios, voller Konsens), regelmäßig weiter suffigiert (shoty, shotoly)
+- **Funktion:** „vollständig/ganz“ — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden; Basisbeleg shot (sho+-t, 3 Folios, voller Konsens), regelmäßig weiter suffigiert (shoty, shotoly)
 - **Konfidenz-Bewertung:** 3
 
 ### Grammatik-Suffix: -edy
 
 - **EVA-Suffix:** -edy
 - **Hebräisch:** +דִּי
-- **Funktion:** "von/dessen" — e-Vokalhelfer + genitivisch-relativisches -dy; exakte e-Parallele zum bestehenden -ody. Markiert das Wortende der wurzellosen Konnektivformen (qokedy, okedy, qokeedy, chekedy …). Korpus: 1603 Vorkommen / 223 Formen (H-Layer). Von initialem Verbal-/Nominalpräfix unabhängig.
+- **Funktion:** „von/dessen“ — e-Vokalhelfer + genitivisch-relativisches -dy; exakte e-Parallele zum bestehenden -ody. Markiert das Wortende der wurzellosen Konnektivformen (qokedy, okedy, qokeedy, chekedy …). Korpus: 1603 Vorkommen / 223 Formen (H-Layer). Von initialem Verbal-/Nominalpräfix unabhängig.
 - **Konfidenz-Bewertung:** 3
 
 **Verb-Paradigma y+k+[Terminus] — 6 bestätigt + 3 Kandidaten**
@@ -9749,7 +9749,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R45
 - **Status:** Validiert
 - **Name / Fokus:** **Aramäisches d-Relativpräfix** als morphologische Klasse
-- **Formale Syntax und Bedingung:** ^d + Konsonant (kein Vokalträger) → דְּ/דִּי (de-/di-, Relativpräfix „von/dessen/welches"); (a) Kein D1-Flag; (b) Äußerste morphologische Schale in R41-Hierarchie; **Abgrenzung:** d- + Vokalindikator = Basiskonsonant (z. B. dal)
+- **Formale Syntax und Bedingung:** ^d + Konsonant (kein Vokalträger) → דְּ/דִּי (de-/di-, Relativpräfix „von/dessen/welches“); (a) Kein D1-Flag; (b) Äußerste morphologische Schale in R41-Hierarchie; **Abgrenzung:** d- + Vokalindikator = Basiskonsonant (z. B. dal)
 - **Empirische Evidenz:** f22r: dsheor P.7 (3/3 H/C/F): d-Relativpräfix als äußerste morphologische Schale (von dem, was Licht ist); regelkonforme Präfix-Hierarchie nach R41. · f58r: dshodal (P.2), dshor (P.4), dchairam (P.5), dtor (P.34), dtshol (P.38), dchol (P.40) — 6 klare Instanzen; alle durch דְּ-Relativpräfix vollständig aufgelöst; 6 D1-Fehlklassifikationen zurückgezogen
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B
@@ -9889,7 +9889,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Regel-ID:** R61
 - **Status:** Kandidat
 - **Name / Fokus:** **ol+[Ankerwort] — Intensivierungsformel**
-- **Formale Syntax und Bedingung:** ol (עַל = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung"/Konfrontation mit dem genannten Zustand; Positionstendenz: häufig unmittelbar vor {plant}-Marker (Therapie-Direktional); Steigerungsform: qoldar = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung); Register: Spr. A + B; Quire D + E (cross-register, cross-quire)
+- **Formale Syntax und Bedingung:** ol (עַל = über/auf) unmittelbar vor validiertem Ankerwort → „Überwindung“/Konfrontation mit dem genannten Zustand; Positionstendenz: häufig unmittelbar vor {plant}-Marker (Therapie-Direktional); Steigerungsform: qoldar = qo+ol+dar (dreistufiges Präfix, maximale Intensivierung); Register: Spr. A + B; Quire D + E (cross-register, cross-quire)
 - **Empirische Evidenz:** f31v: olteedam P.7 (H/F 2/3): ol- unmittelbar vor teedam (dam-Komplex = Blut) — Intensivierungsformel »über das Blut der Zeit«; einziger ol-Beleg auf diesem Folio; C-Lesart olkeedam als Minderheitslesart (1/3). · olsheol (f31r P.11) = über Scheol; olaiin (f33v P.6) = über das Auge; oldam (f34r P.7 + f34v P.2) = über das Blut; oldar (f34v P.4) = über den Leuchtenden; olchdaiin (f34v P.7) = über Blässe-Urteil — 5 Belege (f31v migriert); Steigerungsform: qoldar (f34v P.4) = qo + ol + dar
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
@@ -9930,7 +9930,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Kandidat
 - **Name / Fokus:** **Glyphen-Positionsklassen** (Slot-Determinismus)
 - **Formale Syntax und Bedingung:** Jedes EVA-Glyph gehört einer Positionsklasse an: **Öffner** (q ≥ 99 % initial), **Schließer** (n ≥ 98 %, m ≥ 96 %, y ≥ 88 % final), **Interner Marker** (e ≥ 98 % intern); Segmentierung MUSS die Positionsklasse respektieren: Randglyphen werden bevorzugt als Affix-/Markerbestandteil gelesen, e-Cluster nie als Wortrand; Generalisierung von R2 (dort nur für o) auf das Gesamtinventar.
-- **Empirische Evidenz:** Quantitative Basis: /api/lexicon/frequencies?type=letters; unabhängige Bestätigung: /api/segmentation (BPE/Trie, matchRate 100 %, 12/12 Präfixe + 8/8 Suffixe der Grammatiktabelle hypothesenfrei wiedergefunden, 0 unbestätigte Kandidaten, Standardparameter)
+- **Empirische Evidenz:** Quantitative Basis: /api/lexicon/frequencies?type=letters; unabhängige Bestätigung: /api/segmentation (BPE/Trie, matchRate 100 %, 12/12 Präfixe + 9/9 Suffixe der Grammatiktabelle hypothesenfrei wiedergefunden, 0 unbestätigte Kandidaten, Standardparameter)
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -10190,7 +10190,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Vorhersage (EVA):** soloiin
 - **Hebräisch:** שׁוֹ+לְ+עַיִן
 - **Befund:** ✓ 1× Paragr. P.11 in f15v
-- **Kontext:** „Arznei für das Auge" — höchste Heilarznei-Präzision im Gesamtkorpus; Gegenstück zu shoiin (f10v)
+- **Kontext:** „Arznei für das Auge“ — höchste Heilarznei-Präzision im Gesamtkorpus; Gegenstück zu shoiin (f10v)
 - **Klasse:** Typ II — Interne Kohärenz
 - **Korpus:** A
 

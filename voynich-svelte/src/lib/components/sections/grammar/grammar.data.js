@@ -45,8 +45,8 @@ export const GRAMMAR_PREFIXES = [
   // segmentation check (high branching factor), but were missing from this
   // display table. mechanical:false (like op-/of-): documents them without
   // activating PREFIX_STRIPPING/R41-class stripping, which is out of scope here.
-  { eva: 'k-', surfaceForms: ['k'], heb: 'כְּ', de: 'wie/als', fn: 'Kaf comparationis „wie/als" — produktives Vergleichspräfix; bereits implizit über qok- (וְכְּ „und wie") etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1352 wort-initiale k-Vorkommen', confidenceStars: 4, class: 'prep', mechanical: false, documented: true },
-  { eva: 'sh-/she-', surfaceForms: ['sh', 'she'], heb: 'שֶׁ', de: 'der/die/was', fn: 'Mischnische Relativpartikel „der/die/was" — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448', ex_eva: 'dsheor', ex_heb: 'דְּשֶׁאוֹר', confidenceStars: 3, class: 'rel', mechanical: false, documented: true },
+  { eva: 'k-', surfaceForms: ['k'], heb: 'כְּ', de: 'wie/als', fn: 'Kaf comparationis „wie/als“ — produktives Vergleichspräfix; bereits implizit über qok- (וְכְּ „und wie“) etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1352 wort-initiale k-Vorkommen', confidenceStars: 4, class: 'prep', mechanical: false, documented: true },
+  { eva: 'sh-/she-', surfaceForms: ['sh', 'she'], heb: 'שֶׁ', de: 'der/die/was', fn: 'Mischnische Relativpartikel „der/die/was“ — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448', ex_eva: 'dsheor', ex_heb: 'דְּשֶׁאוֹר', confidenceStars: 3, class: 'rel', mechanical: false, documented: true },
 ];
 
 /** Flat prefix strings for mechanical stripping (longest-first for greedy matching). */
@@ -88,6 +88,6 @@ export const GRAMMAR_SUFFIXES = [
   { eva: '-ody',  heb: '+דִּי', fn: 'Vokalhelfer + דִּי; Listenregister f57r P.3–P.4',                              confidenceStars: 3 },
   { eva: '-aly',  heb: '+לִי', fn: 'Zodiak-Suffix -aly: Vokalhelfer + lamed + Yod; Sternlabel-Register (R52a)',  confidenceStars: 4 },
   { eva: '-ary',  heb: '+רִי', fn: 'Zodiak-Suffix -ary: Vokalhelfer + resch + Yod; Sternlabel-Register (R52a)',  confidenceStars: 4 },
-  { eva: '-t',    heb: 'תָּם',  fn: '„vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden; Basisbeleg shot (sho+-t, 3 Folios, voller Konsens), regelmäßig weiter suffigiert (shoty, shotoly)', confidenceStars: 3 },
-  { eva: '-edy',  heb: '+דִּי', fn: '"von/dessen" — e-Vokalhelfer + genitivisch-relativisches -dy; exakte e-Parallele zum bestehenden -ody. Markiert das Wortende der wurzellosen Konnektivformen (qokedy, okedy, qokeedy, chekedy …). Korpus: 1603 Vorkommen / 223 Formen (H-Layer). Von initialem Verbal-/Nominalpräfix unabhängig.', confidenceStars: 3 },
+  { eva: '-t',    heb: 'תָּם',  fn: '„vollständig/ganz“ — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden; Basisbeleg shot (sho+-t, 3 Folios, voller Konsens), regelmäßig weiter suffigiert (shoty, shotoly)', confidenceStars: 3 },
+  { eva: '-edy',  heb: '+דִּי', fn: '„von/dessen“ — e-Vokalhelfer + genitivisch-relativisches -dy; exakte e-Parallele zum bestehenden -ody. Markiert das Wortende der wurzellosen Konnektivformen (qokedy, okedy, qokeedy, chekedy …). Korpus: 1603 Vorkommen / 223 Formen (H-Layer). Von initialem Verbal-/Nominalpräfix unabhängig.', confidenceStars: 3 },
 ];

@@ -57,7 +57,7 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
   distinkt/derived/variant/unlexikalisiert und berichtet die Verteilung samt Beispielen.
   Lexikon-Pfad wie oben via `VOYNICH_LEXICON` überschreibbar.
 - **folio_crop.py** `<folio|Bildpfad>` — Detailprüfungs-Helfer für Section-B-Folio-Audits
-  (siehe `README_AUDIT.md` Abschnitt B, „Beobachtung vor Interpretation"): reines
+  (siehe `README_AUDIT.md` Abschnitt B, „Beobachtung vor Interpretation“): reines
   Ausschneiden + Hochskalieren definierter Bildregionen, damit jede morphologische
   Merkmalsachse (RADIX/FOLIA/FLOS_FRUCTUS/CAULIS) einzeln im Detail geprüft werden kann.
   Trifft selbst KEINE botanische Aussage. Zweistufig: `--grid` zeigt eine Übersicht mit

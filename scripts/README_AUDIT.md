@@ -36,7 +36,7 @@ Gleichstands, z. B. 2/4) gilt als Niedrigkonsens und ist nicht zitierfähig — 
 
 **Positionseinheit:** Positionsangaben (R60 u. ä.) nennen explizit die Einheit: **Locus-Zeile** oder 
 **Stolfi-Phrase** (`-` = Phrasenende, `=` = Paragraphenende; `extract_tokens.py --positions [--unit phrase]`, 
-`lexicon_edge_check.py --unit phrase`). „Phrasenfinal" heißt: letztes Token vor `-` oder `=`; paragraphenfinale 
+`lexicon_edge_check.py --unit phrase`). „Phrasenfinal“ heißt: letztes Token vor `-` oder `=`; paragraphenfinale 
 Belege (`=`) werden als solche gekennzeichnet. Die Tokensegmentierung selbst ist von der Einheit unabhängig 
 (`-`/`=` wirken immer als Worttrenner).
 
@@ -176,7 +176,7 @@ mit `-`-Bullets wird ausschließlich für `iconographic.rules`, `ICONOGRAPHIC_PL
 - Regelreferenzen (`R14`, `R60 Korollar 3` usw.)
 - Konfidenz-/Sternbewertungen (`★★★★★`, `✓`)
 - Komparative Analyse oder Differentialdiagnostik
-  (`„spricht gegen Erica, deren Blätter meist in Dreier-/Vierer-Wirteln stehen"`)
+  (`„spricht gegen Erica, deren Blätter meist in Dreier-/Vierer-Wirteln stehen“`)
 - Botanische Kandidaten-Diskussion oder Alternativabwägung
 - Hinweise auf Text-Layout-Zonen (FOLIUM-Zone, CAULIS-Marker o. ä.)
 
@@ -352,7 +352,7 @@ Neue Einträge:
 TARGET: GRAMMAR_SUFFIX
 FIELDS: eva|heb|fn|confidenceStars
 VALUES:
-- -t|תָּם|„vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden|3
+- -t|תָּם|„vollständig/ganz“ — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden|3
 ```
 
 Bestehenden Eintrag aktualisieren:

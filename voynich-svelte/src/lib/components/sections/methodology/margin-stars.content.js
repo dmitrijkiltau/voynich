@@ -7,7 +7,7 @@ export const MARGIN_STARS_CONTENT = {
   schemaTitle: 'Dreischritt-Schema (f103r)',
   schemaDescHtml: 'Die Sternsequenz folgt einem quasi-periodischen Trio <strong>Rot → Leer → Punkt</strong> (viermal vollständig), das einem klassischen medizinischen Dreischritt entspricht:',
   inclusioTitle: 'Strukturelle Inclusio: P.1 ↔ P.52 (f103r)',
-  inclusioParagraphHtml: 'P.1 öffnet mit <span class="eva">pchedal · dal · yshdal</span> (dreifach „der Schwache"). P.52 — markiert mit dem einzigen Sonderstern des Folios — beginnt ebenfalls mit <span class="eva">pchedal</span>. Diese bewusste literarische Rahmung ist ein Kompositionsmerkmal mittelalterlicher Medizintraktate.',
+  inclusioParagraphHtml: 'P.1 öffnet mit <span class="eva">pchedal · dal · yshdal</span> (dreifach „der Schwache“). P.52 — markiert mit dem einzigen Sonderstern des Folios — beginnt ebenfalls mit <span class="eva">pchedal</span>. Diese bewusste literarische Rahmung ist ein Kompositionsmerkmal mittelalterlicher Medizintraktate.',
   folioCompTitle: 'Folio-übergreifender Vergleich',
   schema: {
     red:   { icon: '★', label: '<strong>Rot</strong> — Falleröffnung<br>Anamnese' },

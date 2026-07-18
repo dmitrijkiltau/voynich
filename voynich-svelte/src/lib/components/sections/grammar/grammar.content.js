@@ -35,7 +35,7 @@ export const GRAMMAR_CONTENT = {
       prognosis: 'Prognose (Tod/Heilung)',
     },
   },
-  filterTitle: (/** @type {string} */ eva) => `Im Lexikon nach „${eva}" filtern`,
+  filterTitle: (/** @type {string} */ eva) => `Im Lexikon nach „${eva}“ filtern`,
   columns: {
     evaPrefix:  'EVA-Präfix',
     evaSuffix:  'EVA-Suffix',

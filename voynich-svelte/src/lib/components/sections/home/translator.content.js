@@ -3,7 +3,7 @@ export const TRANSLATOR_CONTENT = {
   intro: 'EVA-Text in das Eingabefeld eingeben (Wörter durch Leerzeichen oder · getrennt; neue Zeile = neue Phrase, = markiert ein Absatzende). Das Tool durchsucht das bestätigte <a href="/lexikon">Lexikon</a>, erkennt Präfixe und zeigt Hebräisch, Wort-für-Wort-Analyse und deutsche Bedeutung an. Unbekannte Wörter werden als solche markiert.',
   methodNote: {
     title: 'Hinweis zur Methodik',
-    text: (/** @type {string} */ lexicon) => `Das Tool arbeitet auf dem bestätigten <a href="/lexikon">Lexikon</a> (${lexicon} Einträge, ★★★ oder höher). Komplexe Komposita und unbekannte Wörter werden als „unbekannt" markiert. Die Ausgabe ist eine <em>Hypothese</em> — keine abgeschlossene Übersetzung.`,
+    text: (/** @type {string} */ lexicon) => `Das Tool arbeitet auf dem bestätigten <a href="/lexikon">Lexikon</a> (${lexicon} Einträge, ★★★ oder höher). Komplexe Komposita und unbekannte Wörter werden als „unbekannt“ markiert. Die Ausgabe ist eine <em>Hypothese</em> — keine abgeschlossene Übersetzung.`,
   },
   inputPlaceholder: "z.B.  daiin · shedy · sar · al · dam\n→ neue Zeile = neue Phrase",
   panels: {

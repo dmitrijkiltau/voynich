@@ -14,7 +14,17 @@ import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS,
 import { computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
+import { getDefaultSegmentationResult } from './components/sections/validierung/segmentation.cache.js';
+import { formatSegmentationMatch } from './components/sections/validierung/segmentation.utils.js';
 import { compareRuleIds } from './eva-utils.js';
+
+// Computed once, eagerly, at module load — same live BPE/Trie segmentation comparison
+// /api/segmentation exposes, so R65.notes' {{SEG_MATCH}} placeholder (below) can never
+// drift from the grammar table's actual size again (see e.g. the -t suffix drift this
+// caught). Costs ~3s once per server start; deliberately not deferred, since R65's
+// evidence is otherwise read directly off RULES (rule.notes) in multiple places that
+// don't each know to trigger/await the segmentation cache themselves.
+const _segMatch = formatSegmentationMatch(getDefaultSegmentationResult().comparison);
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
@@ -22,7 +32,8 @@ import { compareRuleIds } from './eva-utils.js';
 export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 	const meta = getRuleMeta(rule);
 	const folioEvidence = getRuleEvidenceFromFolios(rule.id);
-	const notesFolioCount = citedFoliosFromNotes(rule.notes).length;
+	const notes = rule.notes ? rule.notes.replaceAll('{{SEG_MATCH}}', _segMatch) : rule.notes;
+	const notesFolioCount = citedFoliosFromNotes(notes).length;
 	const status = rule.candidate ? 'kandidat' : 'validiert';
 
 	if (import.meta.env?.DEV && rule.tokens?.length) {
@@ -39,10 +50,11 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 	// Folio-sourced notes first (most granular), then leftover `notes` for not-yet-migrated
 	// folios / non-iconographic rules. Empty-string folio notes are membership-only → skipped.
 	const folioText = folioEvidence.filter(e => e.note).map(e => `${e.folio}: ${e.note}`);
-	const evidence = [...folioText, rule.notes].filter(Boolean).join('; ');
+	const evidence = [...folioText, notes].filter(Boolean).join('; ');
 
 	return {
 		...rule,
+		notes,
 		status,
 		r43: meta.r43,
 		folioIds: meta.folioIds,

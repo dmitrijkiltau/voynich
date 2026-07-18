@@ -53,7 +53,7 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f15r', word: 'ykshol', require: 'paragraph', para: 'P.12' }]) },
   { type: 'II', pred: 'qotchor (Pupillenzeichen)', heb: 'קוֹ+תְּ+כֹּר',  context: 'qotchor·chaiin·chy·kol·daky= — positives Pupillen-Urteil; ophthalmologische Abschlussformel bB2',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f15r', word: 'qotchor', require: 'paragraph', para: 'P.14' }]) },
-  { type: 'II', pred: 'soloiin',            heb: 'שׁוֹ+לְ+עַיִן',        context: '„Arznei für das Auge" — höchste Heilarznei-Präzision im Gesamtkorpus; Gegenstück zu shoiin (f10v)',
+  { type: 'II', pred: 'soloiin',            heb: 'שׁוֹ+לְ+עַיִן',        context: '„Arznei für das Auge“ — höchste Heilarznei-Präzision im Gesamtkorpus; Gegenstück zu shoiin (f10v)',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f15v', word: 'soloiin', require: 'paragraph', para: 'P.11' }]) },
   { type: 'II', pred: 'cthor (vollständige Heilung)', heb: 'כְּ+תֹּר',  context: 'daiin·cthor·chol·chor= — cthor+chor = Heilung der Pupillenpathologie; positiver Abschluss Bifolio bB2',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f15v', word: 'cthor',  require: 'exists', para: 'P.12' }]) },
