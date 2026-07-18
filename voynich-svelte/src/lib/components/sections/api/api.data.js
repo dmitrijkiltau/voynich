@@ -401,7 +401,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/translate',
 				short: 'EVA→Hebrew translation',
-				descHtml: 'Übersetzt EVA-Text ins Hebräische. Ein Satz pro Zeile, Wörter durch Leerzeichen oder <code>·</code> getrennt. Für jedes Wort wird eine Lexikon-Suche (Direkt- und Präfix-Fallback) sowie eine Grammatik-Prüfung (R41/R65/R40/D1/D2) durchgeführt.',
+				descHtml: 'Übersetzt EVA-Text ins Hebräische. Ein Satz pro Zeile, Wörter durch Leerzeichen oder <code>·</code> getrennt. Für jedes Wort wird eine Lexikon-Suche (Direkt- und Präfix-Fallback) sowie eine Grammatik-Prüfung (R41/R65/R40/D1/D2) durchgeführt. Strukturmarker am Wortende werden abgetrennt und als <code>postMarkers</code> zurückgegeben (<code>-</code> = Zeilenende, <code>=</code> = Kolophon); zeilenfinale Prognose-Terme tragen ein <code>r6</code>-Feld (<code>death</code> für sheol/shol, <code>heal</code> für or — Regel gilt für Sprache B).',
 				params: [
 					{ name: 'text', in: 'query', type: 'string', required: true, placeholder: 'qokoldm daiin', desc: 'EVA-Text (URL-kodiert).' },
 				],

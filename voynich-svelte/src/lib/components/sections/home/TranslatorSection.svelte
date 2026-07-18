@@ -4,7 +4,7 @@ import Box from '$lib/components/Box.svelte';
 import Chip from '$lib/components/Chip.svelte';
 import Button from '$lib/components/Button.svelte';
 import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
-import { lookupWord, lexLookup, computeFolioReadability } from '$lib/lexicon-lookup.js';
+import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '$lib/lexicon-lookup.js';
 import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
 import { slide } from 'svelte/transition';
 import { page } from '$app/stores';
@@ -437,6 +437,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 										<span class="lbl-2xs panel-label">{C.panels.tokens}</span>
 										<div class="token-row" role="list" aria-label={C.tokensAriaLabel(p.id)}>
 											{#each p.results as r, j (r.word + '-' + j)}
+												{@const r6 = r6Prognosis(r.word, r.postMarkers)}
 												<span
 													class="tok"
 													class:found={r.lookup?.matchType === 'found'}
@@ -448,25 +449,30 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 												>
 													<span class="tok-eva">{r.word}{r.uncertain ? '·' : ''}</span>
 													<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
-													{#if r.grammar}
+													{#if r.grammar || r6}
 														<span class="tok-grammar">
-															{#if !r.grammar.r65.valid}
-																<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
+															{#if r6}
+																<span class="gr-flag {r6 === 'death' ? 'gr-prog-death' : 'gr-prog-heal'}" title={r6 === 'death' ? C.grammar.r6Death : C.grammar.r6Heal}>R6</span>
 															{/if}
-															{#if r.grammar.connective}
-																<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
-															{:else}
-																{#if !r.grammar.r41.valid}
-																	<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
+															{#if r.grammar}
+																{#if !r.grammar.r65.valid}
+																	<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
 																{/if}
-																{#if r.grammar.r40 === 'cap'}
-																	<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
-																{/if}
-																{#if r.grammar.d1}
-																	<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
-																{/if}
-																{#if r.grammar.d2}
-																	<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
+																{#if r.grammar.connective}
+																	<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
+																{:else}
+																	{#if !r.grammar.r41.valid}
+																		<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
+																	{/if}
+																	{#if r.grammar.r40 === 'cap'}
+																		<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
+																	{/if}
+																	{#if r.grammar.d1}
+																		<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
+																	{/if}
+																	{#if r.grammar.d2}
+																		<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
+																	{/if}
 																{/if}
 															{/if}
 														</span>
@@ -958,6 +964,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.gr-cap       { background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); }
 	.gr-warn      { background: color-mix(in srgb, var(--gold) 8%, transparent); color: var(--gold); }
 	.gr-connective { background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--blue); }
+	.gr-prog-death { background: color-mix(in srgb, var(--red) 8%, transparent); color: var(--red-dk); }
+	.gr-prog-heal  { background: color-mix(in srgb, var(--green) 10%, transparent); color: var(--green); }
 
 	/* Structural marker glyphs in the token row */
 

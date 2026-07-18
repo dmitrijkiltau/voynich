@@ -53,6 +53,21 @@ export function lookupWord(w) {
 }
 
 /**
+ * R6 (Spr. B): Zeilenabschluss-Prognose — sheol/shol = Tod, or = Heilung.
+ * Nur bei vorhandenem Zeilen-/Kolophon-Marker; die Sprach-B-Einschränkung
+ * kommunizieren Aufrufer selbst (freie Eingaben tragen keine Sprachklasse).
+ * @param {string} word
+ * @param {string[]} postMarkers
+ * @returns {'death' | 'heal' | null}
+ */
+export function r6Prognosis(word, postMarkers) {
+	if (!postMarkers.includes('lineEnd') && !postMarkers.includes('colophon')) return null;
+	if (word === 'sheol' || word === 'shol') return 'death';
+	if (word === 'or') return 'heal';
+	return null;
+}
+
+/**
  * Compute the readability ratio for a folio from its consensus reading.
  * Counts every token (including uncertain ones) from deriveParagraphInfo.
  * @param {any} data — folio JSON object

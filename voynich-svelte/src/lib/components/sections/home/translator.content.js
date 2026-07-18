@@ -39,6 +39,8 @@ export const TRANSLATOR_CONTENT = {
     d1:         'D1: Doppelkonsonant (Phonotaktik)',
     d2:         'D2: Laryngal-Cluster (Phonotaktik)',
     connective: 'R41-Konnektiv: Präfixkette + Relativsuffix, keine lexikalische Wurzel',
+    r6Death:    'R6 (Spr. B): sheol/shol am Zeilenabschluss → Todesprognose',
+    r6Heal:     'R6 (Spr. B): or am Zeilenabschluss → Heilungsprognose',
   },
   folioStatus: {
     loading: (/** @type {string} */ page) => `Lade ${page} …`,

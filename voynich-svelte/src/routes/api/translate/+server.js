@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { lookupWord } from '$lib/lexicon-lookup.js';
+import { lookupWord, r6Prognosis } from '$lib/lexicon-lookup.js';
 import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/home/gibberish.utils.js';
 import { version } from '../../../../package.json';
 
@@ -41,11 +41,29 @@ export function GET({ url }) {
 
 	const paraResults = paragraphs.map(para => {
 		const words = para.split(/[\s·,.]+/).map(s => s.trim()).filter(Boolean);
-		const results = words.map(w => ({
-			word: w,
-			lookup: lookupWord(w),
-			grammar: checkWordGrammar(w),
-		}));
+		const results = words.map(w => {
+			// Strukturmarker abtrennen: '-' = Zeilenende, '=' = Kolophon (wie im UI-Translator)
+			let word = w;
+			/** @type {string[]} */
+			const postMarkers = [];
+			while (word.endsWith('-') || word.endsWith('=')) {
+				if (word.endsWith('-')) {
+					word = word.slice(0, -1);
+					if (!postMarkers.includes('lineEnd')) postMarkers.push('lineEnd');
+				}
+				if (word.endsWith('=')) {
+					word = word.slice(0, -1);
+					if (!postMarkers.includes('colophon')) postMarkers.push('colophon');
+				}
+			}
+			return {
+				word,
+				postMarkers,
+				lookup: lookupWord(word),
+				grammar: checkWordGrammar(word),
+				r6: r6Prognosis(word, postMarkers),
+			};
+		});
 		const knownCount = results.filter(r => r.lookup).length;
 		return { raw: para, words: results, knownCount, totalCount: words.length };
 	});
