@@ -207,7 +207,7 @@
 		{#if data.evidenceFolios?.length}
 			<section class="content-section">
 				<h2 class="section-title">Evidenz ({data.evidenceFolios.length} {data.evidenceFolios.length === 1 ? 'Folio' : 'Folios'})</h2>
-				<EvidenceGrid groups={data.evidenceFolios} compact>
+				<EvidenceGrid groups={data.evidenceFolios}>
 					{#snippet card(group)}
 						<div class="evidence-card-head">
 							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
