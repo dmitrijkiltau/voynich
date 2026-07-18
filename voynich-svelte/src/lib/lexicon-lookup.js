@@ -1,9 +1,13 @@
 /**
  * Shared lexicon lookup utilities.
  * Extracted from TranslatorSection.svelte and api/translate to avoid duplication.
- * Imports from raw data files only — no dependency on $lib barrel to prevent circular imports.
+ * Uses the ENRICHED lexicon from the index.js barrel so lookups carry the same
+ * confidenceStars (confFloor-raised), isAnchor and rulesApplied as the lexicon pages.
+ * Cycle-safe: nothing in index.js' import graph imports this module — its only lib
+ * consumers (folio.markdown.js, ConsensusOverlay.svelte) are reached from routes only.
  */
-import { LEXICON as RAW_LEXICON, LEXICON_ALIASES, getLexiconKind } from './components/sections/lexicon/lexicon.data.js';
+import { LEXICON } from './index.js';
+import { LEXICON_ALIASES, getLexiconKind } from './components/sections/lexicon/lexicon.data.js';
 import { PREFIXES } from './components/sections/methodology/mapping.data.js';
 import { deriveParagraphInfo } from './eva-utils.js';
 
@@ -13,8 +17,8 @@ import { deriveParagraphInfo } from './eva-utils.js';
  * @returns {any | undefined}
  */
 export function lexLookup(eva) {
-	return RAW_LEXICON.find(e => e.eva === eva)
-		?? RAW_LEXICON.find(e => e.eva === LEXICON_ALIASES[eva]);
+	return LEXICON.find(e => e.eva === eva)
+		?? LEXICON.find(e => e.eva === LEXICON_ALIASES[eva]);
 }
 
 /**
