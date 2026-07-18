@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import Chip from '$lib/components/Chip.svelte';
+	import StatGrid from '$lib/components/StatGrid.svelte';
 	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
 	import {
 		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
@@ -165,24 +166,12 @@
 	</div>
 
 	{#if comparison}
-		<div class="stat-cells">
-			<div class="stat-cell">
-				<span class="sc-n">{mergeCount}</span>
-				<span class="lbl-2xs sc-l">{C.stats.merges}</span>
-			</div>
-			<div class="stat-cell">
-				<span class="sc-n">{comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length}</span>
-				<span class="lbl-2xs sc-l">{C.stats.confirmed}</span>
-			</div>
-			<div class="stat-cell">
-				<span class="sc-n">{comparison.novelPrefixes.length + comparison.novelSuffixes.length}</span>
-				<span class="lbl-2xs sc-l">{C.stats.novel}</span>
-			</div>
-			<div class="stat-cell">
-				<span class="sc-n">{matchPct}%</span>
-				<span class="lbl-2xs sc-l">{C.stats.matchRate}</span>
-			</div>
-		</div>
+		<StatGrid items={[
+				{ value: mergeCount, label: C.stats.merges },
+				{ value: comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length, label: C.stats.confirmed },
+				{ value: comparison.novelPrefixes.length + comparison.novelSuffixes.length, label: C.stats.novel },
+				{ value: `${matchPct}%`, label: C.stats.matchRate },
+			]} />
 
 		<div class="seg-verdict"
 			class:verdict-ok={verdict === 'ok'}
@@ -282,20 +271,11 @@
 			<h3>{C.stems.title}</h3>
 			<p class="seg-note">{C.stems.intro}</p>
 
-			<div class="stat-cells stat-cells--stems">
-				<div class="stat-cell">
-					<span class="sc-n">{clusters.length}</span>
-					<span class="lbl-2xs sc-l">{C.stems.stats.clusters}</span>
-				</div>
-				<div class="stat-cell">
-					<span class="sc-n">{avgClusterSize}</span>
-					<span class="lbl-2xs sc-l">{C.stems.stats.avgSize}</span>
-				</div>
-				<div class="stat-cell">
-					<span class="sc-n">{suffixCandidateCount}</span>
-					<span class="lbl-2xs sc-l">{C.stems.stats.suffixCandidates}</span>
-				</div>
-			</div>
+		<StatGrid columns={3} items={[
+				{ value: clusters.length, label: C.stems.stats.clusters },
+				{ value: avgClusterSize, label: C.stems.stats.avgSize },
+				{ value: suffixCandidateCount, label: C.stems.stats.suffixCandidates },
+			]} />
 
 			{#if !clusters.length}
 				<p class="seg-empty">{C.stems.empty}</p>
@@ -381,34 +361,8 @@
 		flex-wrap: wrap;
 	}
 
-	.stat-cells {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: .4rem;
+	:global(.stat-grid) {
 		margin-bottom: 1rem;
-	}
-
-	.stat-cell {
-		display: grid;
-		place-content: center;
-		text-align: center;
-		padding: .4rem .3rem;
-		background: var(--glass-sm);
-		border: 1px solid var(--parch-dk);
-
-		& .sc-n {
-			display: block;
-			font-family: var(--font-display);
-			font-size: var(--text-xl);
-			color: var(--red);
-			line-height: 1.1;
-		}
-
-		& .sc-l {
-			display: block;
-			letter-spacing: .07em;
-			margin-top: .1rem;
-		}
 	}
 
 	.seg-verdict {
@@ -498,10 +452,6 @@
 		margin-bottom: .5rem;
 		padding-bottom: .4rem;
 		border-bottom: 1px solid var(--parch-dk);
-	}
-
-	.stat-cells--stems {
-		grid-template-columns: repeat(3, 1fr);
 	}
 
 	.cluster-grid {

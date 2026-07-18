@@ -27,7 +27,7 @@
 <style>
   .evidence-scroll {
     min-height: 30rem;
-    max-height: 70dvh;
+    max-height: 40dvh;
     overflow-y: auto;
     padding-right: .3rem;
     scrollbar-width: thin;

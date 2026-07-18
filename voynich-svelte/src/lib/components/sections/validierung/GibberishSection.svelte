@@ -3,6 +3,7 @@
 	import { LEXICON, STATS } from '$lib';
 	import { generateHapax, analyzeWord, computeRunStats, runProtocol, createRng } from '../home/gibberish.utils.js';
 	import { GIBBERISH_CONTENT as C } from './gibberish.content.js';
+	import StatGrid from '$lib/components/StatGrid.svelte';
 
 	const H_MANUSCRIPT_REF = 3.6;
 	const _evaSet = new Set(LEXICON.map(e => e.eva));
@@ -354,32 +355,14 @@
 				</div>
 			</div>
 
-				<div class="stat-cells">
-					<div class="stat-cell">
-						<span class="sc-n">{stats.passed}</span>
-						<span class="lbl-2xs sc-l">{C.singleTest.statLabels.passedR40}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{stats.lexhits}</span>
-						<span class="lbl-2xs sc-l">{C.singleTest.statLabels.lexHits}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{stats.capped}</span>
-						<span class="lbl-2xs sc-l">{C.singleTest.statLabels.capped}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{stats.invalid}</span>
-						<span class="lbl-2xs sc-l">{C.singleTest.statLabels.invalid}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n sc-warn">{stats.d1count}</span>
-						<span class="lbl-2xs sc-l">{C.singleTest.statLabels.d1}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n sc-warn">{stats.d2count}</span>
-						<span class="lbl-2xs sc-l">{C.singleTest.statLabels.d2}</span>
-					</div>
-				</div>
+			<StatGrid columns={3} items={[
+					{ value: stats.passed, label: C.singleTest.statLabels.passedR40 },
+					{ value: stats.lexhits, label: C.singleTest.statLabels.lexHits },
+					{ value: stats.capped, label: C.singleTest.statLabels.capped },
+					{ value: stats.invalid, label: C.singleTest.statLabels.invalid },
+					{ value: stats.d1count, label: C.singleTest.statLabels.d1, valueClass: 'sc-warn' },
+					{ value: stats.d2count, label: C.singleTest.statLabels.d2, valueClass: 'sc-warn' },
+				]} />
 			</div>
 
 			<div class="results-wrap table-wrap">
@@ -585,14 +568,9 @@
 		line-height: 1.4;
 	}
 
-	.stat-cells {
+	:global(.stat-grid) {
 		flex: 1 1 320px;
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: .4rem;
 	}
-
-	.stat-cell .sc-n.sc-warn { color: var(--gold); }
 
 	.results-wrap {
 		max-height: 560px;

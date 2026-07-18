@@ -7,6 +7,7 @@
 	import { runGenerativeCutProtocol, computeRuleCoverage } from './cut-generative.utils.js';
 	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
+	import StatGrid from '$lib/components/StatGrid.svelte';
 	import { CUT_CONTENT as C } from './cut.content.js';
 
 	let sampleSize   = $state(300);
@@ -147,24 +148,12 @@
 						>{protocolResult.topGapMedian}</div>
 					</div>
 
-					<div class="stat-cells">
-						<div class="stat-cell">
-							<span class="sc-n">{protocolResult.top1Quote} %</span>
-							<span class="lbl-2xs sc-l">{C.protocol.statLabels.top1Quote}</span>
-						</div>
-						<div class="stat-cell">
-							<span class="sc-n">{protocolResult.ambiguityIndex}</span>
-							<span class="lbl-2xs sc-l">{C.protocol.statLabels.ambiguityIndex}</span>
-						</div>
-						<div class="stat-cell">
-							<span class="sc-n">{protocolResult.sampleSize}</span>
-							<span class="lbl-2xs sc-l">{C.protocol.statLabels.sampleSize}</span>
-						</div>
-						<div class="stat-cell">
-							<span class="sc-n">{protocolResult.distinctTypeCount}</span>
-							<span class="lbl-2xs sc-l">{C.protocol.statLabels.distinctTypes}</span>
-						</div>
-					</div>
+					<StatGrid items={[
+						{ value: `${protocolResult.top1Quote} %`, label: C.protocol.statLabels.top1Quote },
+						{ value: protocolResult.ambiguityIndex, label: C.protocol.statLabels.ambiguityIndex },
+						{ value: protocolResult.sampleSize, label: C.protocol.statLabels.sampleSize },
+						{ value: protocolResult.distinctTypeCount, label: C.protocol.statLabels.distinctTypes },
+					]} />
 				</div>
 
 				{#if protocolResult.hotspotRules.length}
@@ -275,24 +264,12 @@
 			</div>
 
 			<div class="protocol-body">
-				<div class="stat-cells stat-cells--phase2">
-					<div class="stat-cell">
-						<span class="sc-n">{generativeResult.rejectRate} %</span>
-						<span class="lbl-2xs sc-l">{C.phase2.statLabels.rejectRate}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{generativeResult.meanBranchCount}</span>
-						<span class="lbl-2xs sc-l">{C.phase2.statLabels.meanBranchCount}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{generativeResult.tokensWithBranching}</span>
-						<span class="lbl-2xs sc-l">{C.phase2.statLabels.tokensWithBranching}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{generativeResult.truncatedCount}</span>
-						<span class="lbl-2xs sc-l">{C.phase2.statLabels.truncatedCount}</span>
-					</div>
-				</div>
+				<StatGrid class="stat-cells--phase2" items={[
+						{ value: `${generativeResult.rejectRate} %`, label: C.phase2.statLabels.rejectRate },
+						{ value: generativeResult.meanBranchCount, label: C.phase2.statLabels.meanBranchCount },
+						{ value: generativeResult.tokensWithBranching, label: C.phase2.statLabels.tokensWithBranching },
+						{ value: generativeResult.truncatedCount, label: C.phase2.statLabels.truncatedCount },
+					]} />
 
 				{#if generativeResult.r41RejectCount || generativeResult.r65RejectCount}
 					<div class="hotspot-row">
@@ -375,20 +352,11 @@
 			</div>
 
 			<div class="protocol-body">
-				<div class="stat-cells stat-cells--phase2">
-					<div class="stat-cell">
-						<span class="sc-n">{sequentialResult.paragraphCount}</span>
-						<span class="lbl-2xs sc-l">{C.phase2b.statLabels.paragraphCount}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{sequentialResult.tokenCount}</span>
-						<span class="lbl-2xs sc-l">{C.phase2b.statLabels.tokenCount}</span>
-					</div>
-					<div class="stat-cell">
-						<span class="sc-n">{sequentialResult.intensificationCount}</span>
-						<span class="lbl-2xs sc-l">{C.phase2b.statLabels.intensificationCount}</span>
-					</div>
-				</div>
+				<StatGrid class="stat-cells--phase2" columns={3} items={[
+						{ value: sequentialResult.paragraphCount, label: C.phase2b.statLabels.paragraphCount },
+						{ value: sequentialResult.tokenCount, label: C.phase2b.statLabels.tokenCount },
+						{ value: sequentialResult.intensificationCount, label: C.phase2b.statLabels.intensificationCount },
+					]} />
 			</div>
 
 			<div class="results-wrap table-wrap">
@@ -502,14 +470,11 @@
 		align-items: stretch;
 	}
 
-	.stat-cells {
+	:global(.stat-grid) {
 		flex: 1 1 320px;
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: .4rem;
 	}
 
-	.stat-cells--phase2 {
+	:global(.stat-cells--phase2) {
 		flex: 1 1 100%;
 	}
 
