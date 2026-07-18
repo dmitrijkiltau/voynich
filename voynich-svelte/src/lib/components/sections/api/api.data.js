@@ -64,7 +64,7 @@ export const API_CATEGORIES = [
 					},
 					phase2: {
 						rejectRate: 12.5, r41RejectCount: 30, r65RejectCount: 8, meanBranchCount: 1.2, tokensWithBranching: 35, truncatedCount: 2,
-						coverage: { rulesFormalized: ['R2', 'R3', 'R4', 'R40', 'R41', 'R45', 'R65', 'D1/D2'], rulesTotal: 60, coverageRatio: 0.133 },
+						coverage: { rulesFormalized: ['R1', 'R2', 'R3', 'R4', 'R40', 'R41', 'R45', 'R65', 'D1/D2'], rulesTotal: 60, coverageRatio: 0.15 },
 						perToken: [{ token: 'qokoldm', candidate: { prefixes: ['qo-'], root: 'koldm', r40: 'pass', d1: false, d2: false, branchCount: 0, truncated: false, readings: ['קוֹכֹּלדם'] }, reject: null }],
 					},
 					phase2b: {
