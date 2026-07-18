@@ -11,7 +11,8 @@ import { deriveBacktestStats } from './components/sections/validierung/backtest.
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
-import { computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
+import { FORMALIZED_RULES } from './components/sections/validierung/cut-generative.utils.js';
+import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
 import { compareRuleIds } from './eva-utils.js';
 
@@ -131,9 +132,12 @@ export const STATS = {
   backtestTotal: String(TESTED.length),
   gibberishRate: '8,6 % (Seed 42)',
   cutTopGapMedian: '7 (Seed 42, N=300)',
+  // Union of Phase 2 (per-token) and Phase 2b (sequence-based, R19) formalized rules —
+  // the system-wide total, distinct from Phase 2's own in-section badge (cut.content.js
+  // phase2.coverageLabel), which intentionally stays scoped to its own 6 rules.
   cutRuleCoverage: (() => {
-    const c = computeRuleCoverage(RULES);
-    return `${c.rulesFormalized.length}/${c.rulesTotal}`;
+    const total = new Set([...FORMALIZED_RULES, ...SEQUENTIAL_FORMALIZED_RULES]).size;
+    return `${total}/${RULES.length}`;
   })(),
   edgeMergeCandidates: (() => {
     const stats = buildEdgeStats();

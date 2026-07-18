@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.7.10 · Juli 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.8.0 · Juli 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,9 +30,11 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.7.10:**
+**Korrekturen in v9.8.0:**
 
-- Audit von f41r durchgeführt
+- CUT-Test Phase 2b ergänzt: sequenzbasierte Prüfung von R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen
+- Generative CUT-Lesarten (Phase 2) um R45 (d-Relativpräfix) und R65 (Glyphen-Positionsklassen q/e) sowie D1/D2-Phonotaktikflags erweitert
+- UI-Styles überarbeitet und Code-Redundanzen in Lexikon-, Validierungs- und Folio-Komponenten bereinigt
 
 ### Kernbefunde
 
@@ -319,6 +321,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** or (×58), s (×38), ar (×25), r (×13), ol (×13), dar (×10), sar (×8), ches (×6)
+- **Rechte Nachbarn (Top 8):** ol (×11), al (×10), okal (×9), okaiin (×9), otar (×8), otaiin (×6), okain (×6), chey (×6)
 
 ### Lexikoneintrag: al
 
@@ -334,6 +338,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ar (×29), or (×10), aiin (×10), al (×10), s (×10), dar (×7), dair (×7), r (×6)
+- **Rechte Nachbarn (Top 8):** al (×10), ar (×8), chedy (×6), s (×6), aiin (×4), ol (×4), dy (×3), dal (×3)
 
 ### Lexikoneintrag: ar
 
@@ -348,6 +354,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** okar (×14), or (×13), ar (×13), otar (×12), ol (×12), s (×10), r (×9), dar (×9)
+- **Rechte Nachbarn (Top 8):** al (×29), aiin (×25), ar (×13), or (×11), am (×8), ol (×8), aiiin (×6), ain (×6)
 
 ### Lexikoneintrag: chaiin
 
@@ -362,6 +370,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R18, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×4), chy (×3), ydy (×1), shtchy (×1), soiin (×1), chaiin (×1), sho (×1), chor (×1)
+- **Rechte Nachbarn (Top 8):** shaiin (×3), chcthy (×2), chy (×2), s (×1), qotaiin (×1), chaiin (×1), el (×1), daiin (×1)
 
 ### Lexikoneintrag: chalal
 
@@ -376,6 +386,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** cheolshy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: cham
 
@@ -390,6 +402,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotcham (×1), chal (×1), cham (×1), s (×1), rcheal (×1), chals (×1), otam (×1), shotaiin (×1)
+- **Rechte Nachbarn (Top 8):** cham (×1), cho (×1), cthol (×1), shan (×1), kedy (×1), kcheor (×1), chody (×1), qokal (×1)
 
 ### Lexikoneintrag: chan
 
@@ -404,6 +418,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** an (×1), otchor (×1), sheody (×1), dor (×1), otaiin (×1), s (×1), okain (×1), soin (×1)
+- **Rechte Nachbarn (Top 8):** saiin (×1), s (×1), dar (×1), chaiin (×1), chain (×1), qotchaiin (×1), daiin (×1), okal (×1)
 
 ### Lexikoneintrag: char
 
@@ -418,6 +434,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** qokal (×3), qokain (×3), chear (×2), ol (×2), aiin (×2), oltchey (×1), yteeay (×1), shar (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×4), ar (×4), or (×2), cheky (×2), otal (×2), otar (×2), aiiny (×2), cfhar (×1)
 
 ### Lexikoneintrag: chdy
 
@@ -432,6 +450,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** okar (×5), chdy (×4), daiin (×4), dar (×4), ol (×4), dal (×3), qokal (×3), shedy (×3)
+- **Rechte Nachbarn (Top 8):** chdy (×4), dair (×3), qokar (×3), qokain (×3), lchedy (×3), kain (×2), okedy (×2), chy (×2)
 
 ### Lexikoneintrag: cheey
 
@@ -446,6 +466,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43, R50
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ol (×11), or (×8), daiin (×5), qol (×5), aiin (×4), r (×3), s (×3), okeeor (×3)
+- **Rechte Nachbarn (Top 8):** daiin (×7), qol (×5), dal (×4), raiin (×4), qokeey (×4), okeey (×3), qokaiin (×3), chey (×3)
 
 ### Lexikoneintrag: cheol
 
@@ -460,6 +482,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ol (×8), s (×4), or (×4), qokal (×4), qokol (×4), aiin (×4), daiin (×3), chol (×3)
+- **Rechte Nachbarn (Top 8):** chol (×6), dy (×4), daiin (×4), dar (×3), dal (×3), otar (×3), ol (×3), kaiin (×3)
 
 ### Lexikoneintrag: chey
 
@@ -471,9 +495,12 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1r (P3.19, P3.20, Erstbeleg), f1v P.5 (H/C/F 3/3), f2r P.13 (H/C/F 3/3), f4v, f5r, f8r, f8v, f9r, f13v, f14r, f17v, f18r, f20r, f20v, f21r, f22r, f24r, f26v, f27r, f29r, f29v, f30r, f31r, f32r, f32v, f33v, f34r, f34v, f37r, f37v, f38r, f42v, f43v, f45v, f46r, f46v, f47r, f48v, f49r, f49v, f51v, f54r, f55r, f55v, f56r, f56v, f58r, f66r, f68r3, f68v1, f68v2, f68v3, f69r, f69v, f70r2, f71v, f72r2, f72v3, f73r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f86v5, f86v6, f88r, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f96v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Aliase:** key
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** daiin (×15), ol (×9), dain (×9), or (×7), qokain (×7), okain (×7), chol (×6), aiin (×6)
+- **Rechte Nachbarn (Top 8):** daiin (×9), qokeedy (×8), qol (×8), qokeey (×7), qokaiin (×7), qokain (×7), kain (×6), keey (×5)
 
 ### Lexikoneintrag: chocthy
 
@@ -488,6 +515,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), otchol (×1), cheor (×1), sheor (×1), cthol (×1), shokaiin (×1), chotaiin (×1), cthy (×1)
+- **Rechte Nachbarn (Top 8):** oschy (×1), otcham (×1), qotchy (×1), s (×1), chol (×1), doiin (×1), qokchy (×1), qoos (×1)
 
 ### Lexikoneintrag: chod
 
@@ -502,6 +531,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotchor (×1), dor (×1), r (×1), orol (×1), cheokorchey (×1), or (×1), ykal (×1), sheety (×1)
+- **Rechte Nachbarn (Top 8):** shoty (×1), qokol (×1), ycthol (×1), qoty (×1), lkchedy (×1), aiin (×1), s (×1), qokeol (×1)
 
 ### Lexikoneintrag: chodar
 
@@ -516,6 +547,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** pol (×1), chyky (×1), s (×1), air (×1), dal (×1), pcheor (×1), oteey (×1), cpheor (×1)
+- **Rechte Nachbarn (Top 8):** shy (×1), aiin (×1), shkol (×1), tam (×1), okaiin (×1), oleees (×1), chom (×1), chochs (×1)
 
 ### Lexikoneintrag: chok
 
@@ -530,6 +563,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×1), soiiin (×1), daiir (×1)
+- **Rechte Nachbarn (Top 8):** choty (×1), qokchy (×1), sheo (×1), o (×1)
 
 ### Lexikoneintrag: chol
 
@@ -544,6 +579,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chol (×23), chor (×9), otol (×7), daiin (×7), cheol (×6), s (×6), or (×6), dor (×5)
+- **Rechte Nachbarn (Top 8):** daiin (×34), chol (×23), dy (×9), cthol (×8), shol (×8), ol (×8), chor (×7), chy (×6)
 
 ### Lexikoneintrag: choly
 
@@ -558,6 +595,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×2), tydlo (×1), s (×1), dchor (×1), r (×1), chkaly (×1), etsees (×1), daiin (×1)
+- **Rechte Nachbarn (Top 8):** cthor (×1), dar (×1), cthy (×1), sarar (×1), kor (×1), dal (×1), ykeeal (×1), yky (×1)
 
 ### Lexikoneintrag: chom
 
@@ -572,6 +611,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dal (×2), qodaiin (×1), olchsy (×1), seees (×1), chodaly (×1), chodaiin (×1), choraiin (×1), ydar (×1)
+- **Rechte Nachbarn (Top 8):** shom (×1), otchom (×1), cheeykam (×1), opydy (×1), okolor (×1), s (×1), dam (×1), chckhchy (×1)
 
 ### Lexikoneintrag: chor
 
@@ -586,6 +627,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R15, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chol (×7), daiin (×7), chor (×6), or (×4), dal (×3), qotchor (×3), ol (×3), dar (×3)
+- **Rechte Nachbarn (Top 8):** daiin (×12), chol (×9), chor (×6), chy (×5), cthy (×4), cheor (×4), or (×4), cheky (×4)
 
 ### Lexikoneintrag: chory
 
@@ -600,6 +643,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otaiin (×1), sy (×1), cphol (×1), tol (×1), qokchol (×1), chodaiin (×1), cheoldain (×1), kchor (×1)
+- **Rechte Nachbarn (Top 8):** chear (×1), chey (×1), keor (×1), daiin (×1), dainy (×1), ytaly (×1)
 
 ### Lexikoneintrag: chotol
 
@@ -614,6 +659,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shotokody (×1), cphod (×1), cthey (×1), chotody (×1), schol (×1), sho (×1), oteody (×1)
+- **Rechte Nachbarn (Top 8):** dal (×1), odaiir (×1), oky (×1), qotchy (×1), d (×1), chedy (×1)
 
 ### Lexikoneintrag: chy
 
@@ -625,9 +672,12 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1r (P3.19, P4.22, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9v, f10r, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f78r, f78v, f79r, f81v, f85r1, f85r2, f85v2, f86v3, f86v6, f88r, f89r2, f90v2, f94r, f95r1, f95v1, f99v, f101r1, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r, fRos
+- **Aliase:** ky
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chol (×6), daiin (×6), chor (×5), chy (×5), ol (×4), qoty (×3), chey (×2), dal (×2)
+- **Rechte Nachbarn (Top 8):** daiin (×9), kchy (×6), chy (×5), cthy (×4), taiin (×4), s (×4), chaiin (×3), chor (×2)
 
 ### Lexikoneintrag: ckhy
 
@@ -642,6 +692,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×3), dao (×1), ckho (×1), shor (×1), eear (×1), shockho (×1), qoair (×1), chekchoy (×1)
+- **Rechte Nachbarn (Top 8):** dal (×2), ckho (×1), shy (×1), daiiny (×1), tchor (×1), chol (×1), okol (×1), chor (×1)
 
 ### Lexikoneintrag: d
 
@@ -656,6 +708,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×3), o (×2), aiin (×2), otedar (×2), oldain (×1), ro (×1), chokaiin (×1), okain (×1)
+- **Rechte Nachbarn (Top 8):** s (×2), dy (×2), dal (×1), oldy (×1), ytaiin (×1), shar (×1), chekeesshy (×1), socfchees (×1)
 
 ### Lexikoneintrag: daiin
 
@@ -670,6 +724,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chol (×34), daiin (×21), ol (×13), chor (×12), shol (×11), dy (×11), qoky (×10), chedy (×10)
+- **Rechte Nachbarn (Top 8):** daiin (×21), chey (×15), dal (×14), cthy (×11), chedy (×10), chckhy (×9), dy (×9), or (×9)
 
 ### Lexikoneintrag: dal
 
@@ -684,6 +740,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** daiin (×14), qokedy (×6), qokal (×5), chey (×5), chedy (×4), cheey (×4), shedy (×4), qokain (×4)
+- **Rechte Nachbarn (Top 8):** shedy (×10), daiin (×9), dy (×7), s (×6), dar (×5), chedy (×5), or (×5), chor (×3)
 
 ### Lexikoneintrag: dam
 
@@ -698,6 +756,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×8), chol (×5), ol (×4), dair (×2), otal (×2), oky (×2), oty (×2), taiin (×2)
+- **Rechte Nachbarn (Top 8):** sochey (×1), qotcham (×1), okor (×1), ykchy (×1), okchol (×1), ytcho (×1), chor (×1), dal (×1)
 
 ### Lexikoneintrag: dar
 
@@ -712,6 +772,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** daiin (×8), qokal (×7), dar (×5), dal (×5), qokain (×5), dy (×4), chedy (×4), olky (×4)
+- **Rechte Nachbarn (Top 8):** aiin (×10), ol (×10), ar (×9), chedy (×8), shey (×7), al (×7), shedy (×6), chey (×5)
 
 ### Lexikoneintrag: darom
 
@@ -726,6 +788,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ykchy (×1), ltedy (×1), opchedy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: dol
 
@@ -740,6 +804,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chol (×5), daiin (×4), ol (×3), qokal (×3), dy (×2), qokchy (×2), dal (×2), qotol (×2)
+- **Rechte Nachbarn (Top 8):** shedy (×4), ol (×4), dar (×3), or (×3), sheey (×3), daiin (×2), dair (×2), shol (×2)
 
 ### Lexikoneintrag: dom
 
@@ -754,6 +820,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dol (×1), dor (×1), ykol (×1), qokchs (×1), ckhy (×1), ckhor (×1), qckheol (×1), okaiin (×1)
+- **Rechte Nachbarn (Top 8):** ol (×1)
 
 ### Lexikoneintrag: dor
 
@@ -768,6 +836,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×2), dy (×2), ol (×2), okeol (×2), kchy (×1), shey (×1), chy (×1), ty (×1)
+- **Rechte Nachbarn (Top 8):** chol (×5), aiin (×3), shey (×3), cheey (×2), daiin (×2), sheey (×2), otchol (×2), shol (×2)
 
 ### Lexikoneintrag: dy
 
@@ -782,6 +852,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** dy (×12), chol (×9), daiin (×9), dal (×7), shol (×5), cheol (×4), cthy (×4), qokedy (×4)
+- **Rechte Nachbarn (Top 8):** dy (×12), daiin (×11), dar (×4), chckhy (×3), shey (×3), chol (×3), dain (×3), qokal (×3)
 
 ### Lexikoneintrag: fol
 
@@ -796,6 +868,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** qopy (×1), shee (×1), sheo (×1), sheey (×1)
+- **Rechte Nachbarn (Top 8):** chpdy (×1), soiin (×1), cfhey (×1), rolchy (×1)
 
 ### Lexikoneintrag: kaiim
 
@@ -810,6 +884,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** y (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: kar
 
@@ -824,6 +900,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chor (×3), shey (×3), chol (×3), al (×2), y (×2), ol (×2), chl (×2), ofchy (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×3), or (×2), ar (×2), am (×2), okain (×2), shedy (×2), cthy (×1), oeeeos (×1)
 
 ### Lexikoneintrag: kol
 
@@ -839,6 +917,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×4), chol (×2), shy (×2), shey (×1), dlssho (×1), ckcheey (×1), ochkchar (×1), daiin (×1)
+- **Rechte Nachbarn (Top 8):** chey (×2), chol (×1), kechy (×1), sheey (×1), toldy (×1), char (×1), shy (×1), ydain (×1)
 
 ### Lexikoneintrag: ocho
 
@@ -853,6 +933,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** daiioam (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), cthy (×1), fchody (×1)
 
 ### Lexikoneintrag: ody
 
@@ -867,6 +949,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** aiin (×4), al (×3), daiin (×2), dal (×2), olkaiin (×2), opokchor (×2), shol (×2), char (×1)
+- **Rechte Nachbarn (Top 8):** shy (×2), rair (×2), osain (×2), qotar (×2), otody (×1), chekeedy (×1), kam (×1), s (×1)
 
 ### Lexikoneintrag: oky
 
@@ -881,6 +965,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** daiin (×3), ar (×3), chol (×2), otaiin (×2), okol (×2), ol (×2), aiiin (×2), qotol (×2)
+- **Rechte Nachbarn (Top 8):** daiin (×3), chol (×3), chor (×2), dam (×2), ytaiin (×2), damo (×1), chokain (×1), oeees (×1)
 
 ### Lexikoneintrag: olom
 
@@ -895,6 +981,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dar (×1), lkain (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: or
 
@@ -909,6 +997,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** ar (×11), daiin (×9), s (×9), r (×7), chol (×5), aiin (×5), dal (×5), or (×5)
+- **Rechte Nachbarn (Top 8):** aiin (×58), ar (×13), ol (×11), al (×10), shedy (×10), cheey (×8), aiiin (×8), chey (×7)
 
 ### Lexikoneintrag: ot
 
@@ -923,6 +1013,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otchol (×1), otam (×1), choikhedy (×1), cheteey (×1), ol (×1), olain (×1), olky (×1), chal (×1)
+- **Rechte Nachbarn (Top 8):** edy (×2), dy (×1), ytaiin (×1), chteokeeiin (×1), dol (×1), otal (×1), shedy (×1), olkchy (×1)
 
 ### Lexikoneintrag: otan
 
@@ -937,6 +1029,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qoaiin (×1), rkar (×1), olan (×1), y (×1)
+- **Rechte Nachbarn (Top 8):** otain (×2), chy (×1), okdy (×1)
 
 ### Lexikoneintrag: otol
 
@@ -951,6 +1045,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** cthor (×2), cthol (×2), chckhy (×2), shedy (×2), ol (×2), okche (×2), chockhy (×2), okaor (×1)
+- **Rechte Nachbarn (Top 8):** chol (×7), daiin (×6), chedy (×5), oty (×4), choky (×2), al (×2), teol (×2), ary (×2)
 
 ### Lexikoneintrag: oty
 
@@ -965,6 +1061,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** dar (×5), otol (×4), qokal (×3), dy (×2), cthor (×2), oiin (×2), chedy (×2), qokar (×2)
+- **Rechte Nachbarn (Top 8):** daiin (×3), dy (×3), shor (×2), chy (×2), shey (×2), qoty (×2), dam (×2), dar (×2)
 
 ### Lexikoneintrag: pcho
 
@@ -979,6 +1077,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** qokedy (×1), chy (×1), ctho (×1)
 
 ### Lexikoneintrag: pol
 
@@ -993,6 +1093,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43, R60
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** schody (×1), sho (×1), pchedy (×1), shedain (×1)
+- **Rechte Nachbarn (Top 8):** chodar (×1), olshy (×1), darair (×1), shedy (×1), shar (×1), olkeeey (×1), ol (×1), or (×1)
 
 ### Lexikoneintrag: qodom
 
@@ -1007,6 +1109,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** cheor (×1)
+- **Rechte Nachbarn (Top 8):** okodaiin (×1)
 
 ### Lexikoneintrag: ram
 
@@ -1021,6 +1125,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthod (×1), lchedy (×1), qokaicheey (×1), qokeedy (×1), otedy (×1), qotchdy (×1), leeo (×1), pchey (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: ry
 
@@ -1035,6 +1141,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×2), sheey (×2), dy (×2), shy (×1), chotain (×1), shdalo (×1), ote (×1), dalkeeey (×1)
+- **Rechte Nachbarn (Top 8):** chodaiin (×1), y (×1), shey (×1), lor (×1)
 
 ### Lexikoneintrag: s
 
@@ -1049,6 +1157,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** ol (×13), daiin (×7), dal (×6), al (×6), cthy (×5), chy (×4), chol (×3), cho (×3)
+- **Rechte Nachbarn (Top 8):** aiin (×38), ar (×10), al (×10), or (×9), y (×7), chol (×6), ain (×5), cheol (×4)
 
 ### Lexikoneintrag: sair
 
@@ -1063,6 +1173,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chey (×2), pcheety (×1), chy (×1), okchey (×1), okey (×1), olalaiin (×1), qokeedy (×1), saltedy (×1)
+- **Rechte Nachbarn (Top 8):** shedy (×2), ol (×2), ogam (×2), y (×1), cheain (×1), chees (×1), okees (×1), chekar (×1)
 
 ### Lexikoneintrag: sam
 
@@ -1077,6 +1189,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dal (×1), ockheo (×1), oteodain (×1), cheeetchol (×1), yteody (×1), lal (×1), tchy (×1), oky (×1)
+- **Rechte Nachbarn (Top 8):** chorly (×1)
 
 ### Lexikoneintrag: sar
 
@@ -1091,6 +1205,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×6), okeey (×3), koary (×1), shcthal (×1), qoain (×1), chcth (×1), qokchdy (×1), chkchy (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×8), al (×6), ain (×5), ol (×3), chor (×2), air (×2), shedy (×2), cheor (×2)
 
 ### Lexikoneintrag: shalom
 
@@ -1105,6 +1221,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** aiin (×1)
+- **Rechte Nachbarn (Top 8):** shaly (×1)
 
 ### Lexikoneintrag: sheeol
 
@@ -1119,6 +1237,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dar (×1), aiin (×1), sain (×1), okaiin (×1), okol (×1), sol (×1), ol (×1), or (×1)
+- **Rechte Nachbarn (Top 8):** skaiiodar (×1), lshedy (×1), qoteedy (×1), qotaiin (×1), qoteshy (×1), ol (×1), sheol (×1), daiin (×1)
 
 ### Lexikoneintrag: shees
 
@@ -1133,6 +1253,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotor (×1), okoiin (×1), qofchedy (×1), dsholy (×1), am (×1), sheody (×1), scheer (×1), ol (×1)
+- **Rechte Nachbarn (Top 8):** otol (×1), ytaly (×1), aiin (×1), chor (×1), dalaiin (×1), daiin (×1), al (×1), okaiin (×1)
 
 ### Lexikoneintrag: sheey
 
@@ -1147,6 +1269,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ol (×10), or (×4), qokain (×4), qol (×4), chor (×3), dar (×3), dol (×3), lor (×3)
+- **Rechte Nachbarn (Top 8):** qokain (×6), qokaiin (×4), qokey (×3), daiin (×3), or (×3), qokal (×3), qol (×3), qokeey (×3)
 
 ### Lexikoneintrag: sheo
 
@@ -1161,6 +1285,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chokain (×1), shkchor (×1), otaiin (×1), pchar (×1), daiin (×1), dar (×1), opal (×1), chok (×1)
+- **Rechte Nachbarn (Top 8):** pcheey (×2), s (×2), pshol (×1), cheory (×1), okeody (×1), ckhaiin (×1), ypchseds (×1), otar (×1)
 
 ### Lexikoneintrag: sheod
 
@@ -1175,6 +1301,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kchor (×1), ockhy (×1), r (×1), okeodof (×1), otor (×1), pcheol (×1), laiin (×1), al (×1)
+- **Rechte Nachbarn (Top 8):** sheodaiin (×1), faimy (×1), shokaiir (×1), ychoopy (×1), qocpheeckhy (×1), oshey (×1), okeeody (×1), shedy (×1)
 
 ### Lexikoneintrag: sheody
 
@@ -1189,6 +1317,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×5), chol (×2), otain (×1), ytar (×1), tsheody (×1), cheop (×1), okeal (×1), yteey (×1)
+- **Rechte Nachbarn (Top 8):** qokedy (×2), chan (×1), olam (×1), ykar (×1), she (×1), sheetchy (×1), qoctheol (×1), shocfhey (×1)
 
 ### Lexikoneintrag: sheol
 
@@ -1203,6 +1333,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×4), qokain (×4), qotol (×2), ytol (×2), ol (×2), shedy (×2), sol (×2), teol (×2)
+- **Rechte Nachbarn (Top 8):** shey (×3), ol (×3), daiin (×3), qokedy (×2), or (×2), qokor (×2), oteey (×2), chdy (×2)
 
 ### Lexikoneintrag: sho
 
@@ -1217,6 +1349,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chodaiin (×3), sho (×2), qokaiin (×2), dain (×2), chol (×2), daiin (×2), chor (×2), ksheody (×2)
+- **Rechte Nachbarn (Top 8):** shol (×5), chol (×4), cthy (×4), ykeey (×3), or (×3), kchol (×3), sho (×2), otor (×2)
 
 ### Lexikoneintrag: shod
 
@@ -1231,6 +1365,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ykaiin (×1), opom (×1), shy (×1), pchodar (×1), okedody (×1), otal (×1), oteeol (×1), chedaiiin (×1)
+- **Rechte Nachbarn (Top 8):** cthoary (×1), chcphy (×1), chary (×1), chocphy (×1), ololdy (×1), qokchy (×1), chedy (×1), daiin (×1)
 
 ### Lexikoneintrag: shol
 
@@ -1245,6 +1381,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chol (×8), sho (×5), shor (×5), shol (×5), daiin (×5), dar (×4), kchol (×3), okol (×2)
+- **Rechte Nachbarn (Top 8):** daiin (×11), shol (×5), dy (×5), kol (×4), chol (×4), okal (×3), cthy (×3), qokol (×3)
 
 ### Lexikoneintrag: shor
 
@@ -1259,6 +1397,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R15, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** daiin (×3), shor (×3), oty (×2), chear (×2), cthol (×2), s (×1), tsheoarom (×1), odal (×1)
+- **Rechte Nachbarn (Top 8):** shol (×5), daiin (×5), cthy (×4), shor (×3), sheor (×3), ol (×3), okol (×2), chor (×2)
 
 ### Lexikoneintrag: shty
 
@@ -1273,6 +1413,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dair (×1), opchedy (×1), shty (×1), qokar (×1), lky (×1)
+- **Rechte Nachbarn (Top 8):** shty (×1), oral (×1), otarar (×1)
 
 ### Lexikoneintrag: sol
 
@@ -1287,6 +1429,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** qokeey (×2), chedy (×2), qokey (×2), cheeody (×1), soocth (×1), chl (×1), daiin (×1), chopdain (×1)
+- **Rechte Nachbarn (Top 8):** shedy (×6), chedy (×5), shey (×4), chey (×4), shol (×2), daiin (×2), sheedy (×2), ol (×2)
 
 ### Lexikoneintrag: sy
 
@@ -1301,6 +1445,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), daraiin (×1), odar (×1), dchol (×1), cheal (×1), shar (×1), koiin (×1), chl (×1)
+- **Rechte Nachbarn (Top 8):** saiin (×2), shol (×1), chol (×1), chory (×1), shydal (×1), shoty (×1), chor (×1), schor (×1)
 
 ### Lexikoneintrag: tal
 
@@ -1315,6 +1461,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R14, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chey (×4), cho (×1), char (×1), sheeetchy (×1), chcthy (×1), olaly (×1), shshy (×1), she (×1)
+- **Rechte Nachbarn (Top 8):** dain (×2), sho (×1), ytal (×1), ar (×1), al (×1), ckshy (×1), dar (×1), dam (×1)
 
 ### Lexikoneintrag: tam
 
@@ -1329,6 +1477,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** chodar (×1), cthey (×1), okey (×1), okshy (×1), sdal (×1), qokeey (×1)
+- **Rechte Nachbarn (Top 8):** aldam (×1), dy (×1)
 
 ### Lexikoneintrag: tolol
 
@@ -1343,6 +1493,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** sh (×1)
 
 ### Lexikoneintrag: tor
 
@@ -1357,6 +1509,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×2), dy (×2), tor (×1), keey (×1), shol (×1), ytcheody (×1), ty (×1), shey (×1)
+- **Rechte Nachbarn (Top 8):** or (×2), chey (×2), sheor (×2), chyty (×1), tor (×1), ols (×1), shody (×1), ockhol (×1)
 
 ### Lexikoneintrag: yaiir
 
@@ -1371,6 +1525,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R42
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** otcham (×1)
+- **Rechte Nachbarn (Top 8):** chy (×1), yteeody (×1)
 
 ### Lexikoneintrag: ytaly
 
@@ -1385,6 +1541,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shees (×1), kees (×1), chory (×1), aiin (×1)
+- **Rechte Nachbarn (Top 8):** cthaiin (×1), fchdy (×1), ylaly (×1), otaiin (×1)
 
 ### Lexikoneintrag: chckhor
 
@@ -1400,6 +1558,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chocthy (×1), otal (×1)
+- **Rechte Nachbarn (Top 8):** aly (×1)
 
 ### Lexikoneintrag: chckhy
 
@@ -1415,6 +1575,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** qokain (×10), daiin (×9), okaiin (×7), chedy (×4), chor (×3), dy (×3), dain (×3), qokar (×3)
+- **Rechte Nachbarn (Top 8):** daiin (×6), saiin (×3), qokal (×3), okaiin (×3), otain (×2), or (×2), shy (×2), dy (×2)
 
 ### Lexikoneintrag: chcthaiin
 
@@ -1430,6 +1592,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** chkcheean (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: cheotol
 
@@ -1445,6 +1609,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), oyshy (×1)
+- **Rechte Nachbarn (Top 8):** otchol (×1), cphoaiin (×1)
 
 ### Lexikoneintrag: chkar
 
@@ -1460,6 +1626,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokain (×2), dorchory (×1), oraiin (×1), sor (×1), oty (×1), dchy (×1), chokor (×1), qokol (×1)
+- **Rechte Nachbarn (Top 8):** s (×1), oty (×1), chol (×1), otchy (×1), chy (×1), otar (×1), ol (×1), otaiin (×1)
 
 ### Lexikoneintrag: chodain
 
@@ -1475,6 +1643,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** odaiin (×1), chody (×1), qotchoiin (×1), qokshey (×1), otodar (×1), qokeey (×1), qoeedy (×1), qokeedy (×1)
+- **Rechte Nachbarn (Top 8):** chdy (×1), chcthy (×1), ykched (×1), otalchdy (×1), otedain (×1)
 
 ### Lexikoneintrag: chotaiin
 
@@ -1490,6 +1660,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), chol (×1), qoky (×1), am (×1), okal (×1), shedaiin (×1), taiin (×1), chody (×1)
+- **Rechte Nachbarn (Top 8):** chocthy (×1), dy (×1), oraiin (×1), aram (×1)
 
 ### Lexikoneintrag: chyky
 
@@ -1505,6 +1677,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chety (×1), qotol (×1), qokol (×1), chololor (×1), key (×1), dar (×1)
+- **Rechte Nachbarn (Top 8):** dchy (×2), sal (×1), chodar (×1), chol (×1)
 
 ### Lexikoneintrag: cphy
 
@@ -1520,6 +1694,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kodaiin (×1), dy (×1), toiin (×1), shfydaiin (×1), opydy (×1), lsheody (×1), podaiir (×1), chtchy (×1)
+- **Rechte Nachbarn (Top 8):** dair (×2), cphodaiils (×1), dals (×1), qotod (×1), shey (×1), qokeey (×1), qoypchol (×1), dan (×1)
 
 ### Lexikoneintrag: daiir
 
@@ -1535,6 +1711,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** keeo (×1), qotchol (×1), char (×1), kol (×1), shol (×1), cheeky (×1), otar (×1), chol (×1)
+- **Rechte Nachbarn (Top 8):** chokchy (×1), om (×1), qokaiin (×1), sheeo (×1), cthody (×1), air (×1), dal (×1), chky (×1)
 
 ### Lexikoneintrag: dainod
 
@@ -1550,6 +1728,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** ychealod (×1)
 
 ### Lexikoneintrag: dair
 
@@ -1565,6 +1745,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** daiin (×3), dal (×3), chdy (×3), dol (×2), dair (×2), cheey (×2), qokeeey (×2), cphy (×2)
+- **Rechte Nachbarn (Top 8):** al (×7), am (×4), or (×3), chey (×3), dam (×2), chody (×2), cthey (×2), dair (×2)
 
 ### Lexikoneintrag: dairam
 
@@ -1580,6 +1762,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** key (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: dairin
 
@@ -1595,6 +1779,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×1), cho (×1), okeey (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: dait
 
@@ -1610,6 +1796,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** oky (×1)
 
 ### Lexikoneintrag: dchal
 
@@ -1625,6 +1813,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otchdal (×1), kchod (×1)
+- **Rechte Nachbarn (Top 8):** dchy (×1), ochdy (×1), daim (×1)
 
 ### Lexikoneintrag: dchar
 
@@ -1640,6 +1830,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43, R45
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** cho (×1), dy (×1)
+- **Rechte Nachbarn (Top 8):** shcthaiin (×1), ykor (×1), otol (×1), chakod (×1)
 
 ### Lexikoneintrag: dchckhy
 
@@ -1655,6 +1847,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ctholdg (×1), ol (×1)
+- **Rechte Nachbarn (Top 8):** shocthy (×1), qoky (×1)
 
 ### Lexikoneintrag: dchm
 
@@ -1670,6 +1864,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dypchy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: dchodaiin
 
@@ -1685,6 +1881,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chody (×1)
+- **Rechte Nachbarn (Top 8):** qotchy (×1), daiin (×1)
 
 ### Lexikoneintrag: dchor
 
@@ -1700,6 +1898,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×1), oteey (×1), y (×1), qotoeey (×1), doiin (×1), cthoiin (×1), cthor (×1), chokchaiin (×1)
+- **Rechte Nachbarn (Top 8):** chol (×2), otcho (×1), choldar (×1), chodey (×1), qoaiin (×1), shaiin (×1), choiin (×1), y (×1)
 
 ### Lexikoneintrag: dchorol
 
@@ -1715,6 +1915,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** sho (×1)
 
 ### Lexikoneintrag: dchy
 
@@ -1730,6 +1932,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dchol (×2), chyky (×2), shy (×2), dady (×1), do (×1), chol (×1), saiin (×1), dain (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×2), daiin (×2), qoky (×2), dey (×1), dain (×1), qokar (×1), qokchol (×1), koky (×1)
 
 ### Lexikoneintrag: ddor
 
@@ -1745,6 +1949,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** oky (×1)
+- **Rechte Nachbarn (Top 8):** chordam (×1)
 
 ### Lexikoneintrag: deaiin
 
@@ -1761,6 +1967,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** yteol (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: dshedy
 
@@ -1776,6 +1984,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** pcheodchy (×1), qoteedy (×1), qopchdy (×1), otchdy (×1)
+- **Rechte Nachbarn (Top 8):** qokedy (×3), tedy (×2), qokal (×2), qoteey (×2), tchey (×1), qotedy (×1), fchedy (×1), ctechy (×1)
 
 ### Lexikoneintrag: dsheor
 
@@ -1791,6 +2001,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chear (×1), shol (×1)
+- **Rechte Nachbarn (Top 8):** ain (×1), ska (×1), cthey (×1)
 
 ### Lexikoneintrag: dsho
 
@@ -1806,6 +2018,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dchokchy (×1), shol (×1), chckhy (×1), oteeo (×1)
+- **Rechte Nachbarn (Top 8):** ytey (×1), dchir (×1), kchrrr (×1), otaiin (×1), dain (×1), cphy (×1), dchor (×1), dal (×1)
 
 ### Lexikoneintrag: dshol
 
@@ -1821,6 +2035,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokchy (×1)
+- **Rechte Nachbarn (Top 8):** shol (×2), keedy (×1), dsy (×1), qokaiin (×1)
 
 ### Lexikoneintrag: dsholdy
 
@@ -1836,6 +2052,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** shol (×1)
+- **Rechte Nachbarn (Top 8):** otchol (×1)
 
 ### Lexikoneintrag: dshor
 
@@ -1851,6 +2069,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otchyd (×1), chokeey (×1), otoldy (×1), schor (×1), dytory (×1)
+- **Rechte Nachbarn (Top 8):** ychy (×1), dshey (×1), dol (×1), ytsho (×1), dytory (×1), daiin (×1), ytchol (×1), cthees (×1)
 
 ### Lexikoneintrag: dshy
 
@@ -1866,6 +2086,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** okchy (×1), zepchy (×1), yka (×1), dchy (×1), kchol (×1), chdshy (×1)
+- **Rechte Nachbarn (Top 8):** dardy (×1), okaiin (×1), opchordy (×1), dair (×1), chor (×1), kchy (×1), oty (×1), daiin (×1)
 
 ### Lexikoneintrag: doky
 
@@ -1881,6 +2103,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** ytol (×1)
+- **Rechte Nachbarn (Top 8):** dy (×1)
 
 ### Lexikoneintrag: eedy
 
@@ -1896,6 +2120,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** shedy (×1), eedy (×1), shes (×1), ol (×1), dy (×1), or (×1)
+- **Rechte Nachbarn (Top 8):** qokeey (×2), eedy (×1), schy (×1), sheol (×1), oky (×1)
 
 ### Lexikoneintrag: eeor
 
@@ -1911,6 +2137,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthar (×1), ychek (×1)
+- **Rechte Nachbarn (Top 8):** chees (×1), cheor (×1)
 
 ### Lexikoneintrag: chakod
 
@@ -1926,6 +2154,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dchar (×1)
+- **Rechte Nachbarn (Top 8):** dly (×1)
 
 ### Lexikoneintrag: chcthy
 
@@ -1941,6 +2171,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×5), qokain (×4), qokal (×3), qokaiin (×3), chaiin (×2), qokar (×2), shedy (×2), okain (×2)
+- **Rechte Nachbarn (Top 8):** qokain (×4), daiin (×2), ctho (×2), lo (×2), chckhy (×2), qoky (×2), shoky (×1), ykykaiin (×1)
 
 ### Lexikoneintrag: cheaiin
 
@@ -1956,6 +2188,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chr (×1), otchol (×1), olor (×1), daiin (×1)
+- **Rechte Nachbarn (Top 8):** cthol (×1), cthey (×1), okchey (×1)
 
 ### Lexikoneintrag: cheal
 
@@ -1971,6 +2205,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokeedy (×2), ol (×2), qody (×1), kchol (×1), tchedar (×1), ykeol (×1), chal (×1), cheekey (×1)
+- **Rechte Nachbarn (Top 8):** shedy (×2), sy (×1), oteold (×1), kedy (×1), cheody (×1), somy (×1), qokey (×1), otal (×1)
 
 ### Lexikoneintrag: chear
 
@@ -1986,6 +2222,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokain (×3), s (×2), dar (×2), or (×2), al (×2), okaiin (×2), y (×1), r (×1)
+- **Rechte Nachbarn (Top 8):** ar (×4), or (×3), char (×2), shor (×2), aiin (×2), ol (×2), cthaiin (×1), een (×1)
 
 ### Lexikoneintrag: chedy
 
@@ -2002,6 +2240,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ol (×24), qol (×22), chedy (×16), qokal (×12), qokain (×12), qokedy (×11), daiin (×10), qokaiin (×10)
+- **Rechte Nachbarn (Top 8):** qokain (×20), qokeey (×19), chedy (×16), qokedy (×14), qol (×14), qokaiin (×12), daiin (×10), qokar (×10)
 
 ### Lexikoneintrag: cheekaiin
 
@@ -2017,6 +2257,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** aiin (×1), okal (×1)
+- **Rechte Nachbarn (Top 8):** okain (×1), okaiin (×1)
 
 ### Lexikoneintrag: cheeol
 
@@ -2032,6 +2274,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** keeor (×1), dar (×1), saiin (×1), ol (×1), otol (×1), sheol (×1), char (×1), cheeo (×1)
+- **Rechte Nachbarn (Top 8):** qokeedy (×2), ctheey (×1), ofchdy (×1), qok (×1), cheody (×1), dair (×1), sor (×1), qokaiin (×1)
 
 ### Lexikoneintrag: cheesees
 
@@ -2047,6 +2291,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qotshy (×1)
+- **Rechte Nachbarn (Top 8):** sheear (×1)
 
 ### Lexikoneintrag: cheeykam
 
@@ -2062,6 +2308,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** chom (×1)
+- **Rechte Nachbarn (Top 8):** okai (×1)
 
 ### Lexikoneintrag: cheor
 
@@ -2077,6 +2325,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** chor (×4), s (×3), chody (×3), ol (×2), sho (×2), okeey (×2), qokol (×2), ar (×2)
+- **Rechte Nachbarn (Top 8):** chey (×5), ol (×4), aiin (×3), chol (×2), os (×2), shey (×2), al (×2), sheedy (×2)
 
 ### Lexikoneintrag: chkeey
 
@@ -2092,6 +2342,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dykchy (×1), sor (×1), chey (×1), cheedy (×1), qokaiin (×1), otar (×1), octheol (×1), ctha (×1)
+- **Rechte Nachbarn (Top 8):** kshy (×1), poiis (×1), okeor (×1), ksho (×1), far (×1), fchedy (×1), ldy (×1), cthody (×1)
 
 ### Lexikoneintrag: chochy
 
@@ -2107,6 +2359,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shckhy (×1), s (×1), cheky (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×2), kchod (×1), cthy (×1)
 
 ### Lexikoneintrag: chodaiin
 
@@ -2122,6 +2376,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), dor (×1), cheor (×1), tchor (×1), chols (×1), ry (×1), dy (×1), qot (×1)
+- **Rechte Nachbarn (Top 8):** sho (×3), cthy (×2), s (×2), chom (×1), ytoiiin (×1), shokchy (×1), chl (×1), okeol (×1)
 
 ### Lexikoneintrag: chodair
 
@@ -2137,6 +2393,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** osh (×1), qoy (×1)
+- **Rechte Nachbarn (Top 8):** ytchy (×1), choky (×1)
 
 ### Lexikoneintrag: chodaly
 
@@ -2152,6 +2410,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kor (×1), cheotar (×1), cho (×1)
+- **Rechte Nachbarn (Top 8):** chom (×1), sal (×1), daiin (×1)
 
 ### Lexikoneintrag: chody
 
@@ -2167,6 +2427,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chol (×4), aiin (×3), dal (×2), dair (×2), okal (×2), qotchy (×2), dar (×2), cheol (×2)
+- **Rechte Nachbarn (Top 8):** cheor (×3), daiin (×3), chol (×2), qokal (×2), cthdy (×2), chedy (×2), qokedy (×2), chey (×2)
 
 ### Lexikoneintrag: chokeos
 
@@ -2182,6 +2444,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qoteeey (×1)
+- **Rechte Nachbarn (Top 8):** chees (×1)
 
 ### Lexikoneintrag: chokshor
 
@@ -2197,6 +2461,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shetey (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), okalal (×1)
 
 ### Lexikoneintrag: cholam
 
@@ -2212,6 +2478,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** ytey (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: cholo
 
@@ -2227,6 +2495,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sho (×1), ckhey (×1), qokal (×1)
+- **Rechte Nachbarn (Top 8):** cheor (×1), cheol (×1)
 
 ### Lexikoneintrag: choor
 
@@ -2242,6 +2512,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** kchoan (×1), okor (×1)
+- **Rechte Nachbarn (Top 8):** dain (×1), ockhy (×1)
 
 ### Lexikoneintrag: choraiin
 
@@ -2258,6 +2530,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** s (×1), qokol (×1), tchols (×1), ydaiin (×1)
+- **Rechte Nachbarn (Top 8):** chom (×1), chekaiphy (×1), cheey (×1)
 
 ### Lexikoneintrag: chotam
 
@@ -2273,6 +2547,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** osal (×1), otam (×1), soteol (×1), laiin (×1), olkchedy (×1)
+- **Rechte Nachbarn (Top 8):** chal (×1), sal (×1)
 
 ### Lexikoneintrag: chotchy
 
@@ -2288,6 +2564,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×1), keeees (×1), chrky (×1), shkol (×1), shor (×1), otol (×1), cho (×1), sho (×1)
+- **Rechte Nachbarn (Top 8):** tcho (×1), shair (×1), cthodol (×1), tchodar (×1), cthol (×1), dchol (×1), choshy (×1), chcthy (×1)
 
 ### Lexikoneintrag: choty
 
@@ -2303,6 +2581,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chok (×1), deeeese (×1), keey (×1), chot (×1), ykychy (×1), cphol (×1), oykshy (×1), qotchey (×1)
+- **Rechte Nachbarn (Top 8):** dain (×2), kaiin (×2), chotey (×1), qokchy (×1), otariin (×1), dy (×1), okchy (×1), tchol (×1)
 
 ### Lexikoneintrag: chseeor
 
@@ -2318,6 +2598,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dor (×1)
+- **Rechte Nachbarn (Top 8):** dy (×1)
 
 ### Lexikoneintrag: chty
 
@@ -2333,6 +2615,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×1), ar (×1), char (×1), o (×1), otchedy (×1), qooldy (×1), daiin (×1), shedy (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), daiiin (×1), os (×1), qotol (×1), saiin (×1), chol (×1), ykees (×1), lchedy (×1)
 
 ### Lexikoneintrag: chykar
 
@@ -2348,6 +2632,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chyd (×1), ar (×1)
+- **Rechte Nachbarn (Top 8):** okair (×1)
 
 ### Lexikoneintrag: chykchy
 
@@ -2363,6 +2649,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shor (×1), qokchol (×1), ykeody (×1)
+- **Rechte Nachbarn (Top 8):** otaiin (×1), okchal (×1)
 
 ### Lexikoneintrag: ckhal
 
@@ -2378,6 +2666,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chaiir (×1), cheor (×1), qooeel (×1), al (×1)
+- **Rechte Nachbarn (Top 8):** cthodam (×1), s (×1), chekaiin (×1), rain (×1)
 
 ### Lexikoneintrag: ckhear
 
@@ -2393,6 +2683,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** ckhol (×1)
 
 ### Lexikoneintrag: ckhol
 
@@ -2408,6 +2700,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), chody (×2), sha (×1), dchey (×1), qokchor (×1), ckhear (×1), shetchy (×1), okaiin (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), ykoaiin (×1), chol (×1), olody (×1), cheey (×1), ol (×1), ykeol (×1), shain (×1)
 
 ### Lexikoneintrag: cphal
 
@@ -2423,6 +2717,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otchy (×1), qokedy (×1)
+- **Rechte Nachbarn (Top 8):** shedy (×1)
 
 ### Lexikoneintrag: cphar
 
@@ -2438,6 +2734,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthaiin (×1), shol (×1), otaiin (×1), lchey (×1)
+- **Rechte Nachbarn (Top 8):** cfhaiin (×1), dan (×1), daiin (×1), ol (×1)
 
 ### Lexikoneintrag: cphary
 
@@ -2453,6 +2751,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** shy (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1)
 
 ### Lexikoneintrag: cphoaiin
 
@@ -2468,6 +2768,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** cheotol (×1)
+- **Rechte Nachbarn (Top 8):** cphey (×1)
 
 ### Lexikoneintrag: cphor
 
@@ -2483,6 +2785,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** koaiin (×1), shor (×1), ksho (×1), soiin (×1), aiin (×1), rchees (×1)
+- **Rechte Nachbarn (Top 8):** qotoy (×1), cphaldy (×1), she (×1), shaiin (×1), qokey (×1), orair (×1)
 
 ### Lexikoneintrag: cphoy
 
@@ -2498,6 +2802,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×1), sh (×1)
+- **Rechte Nachbarn (Top 8):** oydar (×1), daror (×1)
 
 ### Lexikoneintrag: cthaiin
 
@@ -2513,6 +2819,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×2), chear (×1), ytaly (×1), okom (×1), chor (×1), chy (×1), shor (×1), char (×1)
+- **Rechte Nachbarn (Top 8):** cphar (×1), odam (×1), ydaiin (×1), dain (×1), qoctholy (×1), shan (×1), cthol (×1), daiin (×1)
 
 ### Lexikoneintrag: cthal
 
@@ -2528,6 +2836,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dain (×2), yty (×1), cthor (×1), ycthar (×1), char (×1), cphaiin (×1)
+- **Rechte Nachbarn (Top 8):** dar (×1), chky (×1), okal (×1), okol (×1), kal (×1), saiin (×1)
 
 ### Lexikoneintrag: cthar
 
@@ -2543,6 +2853,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R15, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthar (×2), shey (×2), are (×1), roloty (×1), ochy (×1), chean (×1), daiin (×1), otchol (×1)
+- **Rechte Nachbarn (Top 8):** cthar (×2), dan (×1), daiin (×1), cthy (×1), shealy (×1), chotain (×1), ytol (×1), okaiin (×1)
 
 ### Lexikoneintrag: ctheen
 
@@ -2558,6 +2870,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** chokshchy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: ctheor
 
@@ -2573,6 +2887,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthy (×1), tchor (×1), cheol (×1), okeeol (×1)
+- **Rechte Nachbarn (Top 8):** oraiino (×1), ctheol (×1), sor (×1), oral (×1), okey (×1)
 
 ### Lexikoneintrag: cthey
 
@@ -2588,6 +2904,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×3), dair (×2), cphodaiils (×1), dol (×1), qotaiin (×1), ckhoy (×1), ctho (×1), char (×1)
+- **Rechte Nachbarn (Top 8):** chey (×2), qoky (×2), she (×1), ykol (×1), y (×1), keol (×1), choaiin (×1), shol (×1)
 
 ### Lexikoneintrag: cthod
 
@@ -2603,6 +2921,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chey (×1), shaiin (×1), ky (×1)
+- **Rechte Nachbarn (Top 8):** soocth (×1), ram (×1), dar (×1), ykar (×1)
 
 ### Lexikoneintrag: cthodoaly
 
@@ -2618,6 +2938,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** okeol (×1)
+- **Rechte Nachbarn (Top 8):** chor (×1)
 
 ### Lexikoneintrag: cthoiin
 
@@ -2633,6 +2955,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), daiin (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×1), dchor (×1)
 
 ### Lexikoneintrag: cthol
 
@@ -2648,6 +2972,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×8), daiin (×8), chor (×3), far (×1), cham (×1), shol (×1), qotaiin (×1), ytcho (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×6), chol (×4), otol (×2), shor (×2), dy (×2), s (×2), shol (×1), chody (×1)
 
 ### Lexikoneintrag: cthom
 
@@ -2664,6 +2990,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×2), chol (×1), daiin (×1), shol (×1), otam (×1), sham (×1), ykeey (×1), chody (×1)
+- **Rechte Nachbarn (Top 8):** otal (×1), chor (×1), s (×1), dy (×1), oky (×1)
 
 ### Lexikoneintrag: cthor
 
@@ -2679,6 +3007,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×8), chor (×3), chol (×2), okaiin (×2), dain (×1), cthy (×1), ches (×1), choly (×1)
+- **Rechte Nachbarn (Top 8):** chol (×4), otol (×2), shy (×2), oty (×2), daiin (×2), dain (×2), chey (×2), yor (×1)
 
 ### Lexikoneintrag: cthorchy
 
@@ -2694,6 +3024,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** chain (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: cthy
 
@@ -2709,6 +3041,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×11), chol (×5), chy (×4), shor (×4), chor (×4), sho (×4), okaiin (×3), shol (×3)
+- **Rechte Nachbarn (Top 8):** daiin (×7), s (×5), dy (×4), otchy (×2), chor (×2), dain (×2), chol (×2), or (×2)
 
 ### Lexikoneintrag: kaiin
 
@@ -2725,6 +3059,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ol (×9), chol (×4), cheol (×3), o (×2), shol (×2), chey (×2), tol (×2), choty (×2)
+- **Rechte Nachbarn (Top 8):** chey (×4), dain (×2), chdy (×2), otaiin (×2), shey (×2), ol (×2), dar (×1), shoaiin (×1)
 
 ### Lexikoneintrag: kchaiin
 
@@ -2740,6 +3076,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ychekchy (×1), qoty (×1)
+- **Rechte Nachbarn (Top 8):** shear (×1), chos (×1)
 
 ### Lexikoneintrag: kcham
 
@@ -2755,6 +3093,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R40, R41
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** tchor (×1)
+- **Rechte Nachbarn (Top 8):** s (×1)
 
 ### Lexikoneintrag: kchdy
 
@@ -2770,6 +3110,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ychear (×1), keedy (×1), tedy (×1), shedy (×1), qoty (×1), ychdy (×1), yteedy (×1), okaldy (×1)
+- **Rechte Nachbarn (Top 8):** dam (×1), chedy (×1), okeedy (×1), dydy (×1), olky (×1), qokedy (×1), dchedy (×1), okar (×1)
 
 ### Lexikoneintrag: kchey
 
@@ -2785,6 +3127,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** odaiin (×1), dchey (×1), oeesody (×1), chy (×1), taiin (×1), parchdy (×1), y (×1), pchor (×1)
+- **Rechte Nachbarn (Top 8):** chor (×1), otchy (×1), pchy (×1), kchor (×1), chey (×1), kchy (×1), koldy (×1), yteedy (×1)
 
 ### Lexikoneintrag: kchol
 
@@ -2800,6 +3144,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sho (×3), oty (×1), ytey (×1), ytchoky (×1), tshy (×1), shol (×1), qokchy (×1), qokeey (×1)
+- **Rechte Nachbarn (Top 8):** shol (×3), chol (×2), daiin (×2), dar (×1), olty (×1), dpchy (×1), choltaiin (×1), sor (×1)
 
 ### Lexikoneintrag: kchom
 
@@ -2815,6 +3161,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R31, R40, R41
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** sho (×1), ykchy (×1)
+- **Rechte Nachbarn (Top 8):** chor (×1)
 
 ### Lexikoneintrag: kchor
 
@@ -2830,6 +3178,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kchey (×1), olchy (×1), ychy (×1), shy (×1), ychoy (×1), orcho (×1), opchory (×1), qotcho (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×2), chol (×2), shy (×1), sheod (×1), otchar (×1), dal (×1), fchol (×1), dair (×1)
 
 ### Lexikoneintrag: kchorl
 
@@ -2845,6 +3195,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qoky (×1)
+- **Rechte Nachbarn (Top 8):** otchy (×1)
 
 ### Lexikoneintrag: kchy
 
@@ -2860,6 +3212,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×6), kshy (×1), chol (×1), kcho (×1), cheo (×1), chsey (×1), dy (×1), ykchy (×1)
+- **Rechte Nachbarn (Top 8):** qotchol (×2), dor (×1), dal (×1), sho (×1), shody (×1), scheaiin (×1), dy (×1), tchy (×1)
 
 ### Lexikoneintrag: keeod
 
@@ -2875,6 +3229,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dchey (×1), ol (×1)
+- **Rechte Nachbarn (Top 8):** sho (×1), lcheody (×1)
 
 ### Lexikoneintrag: keol
 
@@ -2890,6 +3246,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthey (×1), chol (×1), choy (×1), shy (×1), sho (×1), qoky (×1), tol (×1), otchey (×1)
+- **Rechte Nachbarn (Top 8):** dain (×2), daiin (×2), saiin (×1), chy (×1), chol (×1), chor (×1), okchor (×1), dolaiin (×1)
 
 ### Lexikoneintrag: koaiin
 
@@ -2905,6 +3263,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** cphor (×1), ofyl (×1)
 
 ### Lexikoneintrag: koiin
 
@@ -2920,6 +3280,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** o (×2), qotchy (×1), qoy (×1), aiin (×1)
+- **Rechte Nachbarn (Top 8):** sy (×1), choky (×1), chorody (×1), oteeo (×1), chtodaiin (×1)
 
 ### Lexikoneintrag: koraiin
 
@@ -2935,6 +3297,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** tchy (×1), cthey (×1)
+- **Rechte Nachbarn (Top 8):** okain (×1)
 
 ### Lexikoneintrag: koshet
 
@@ -2950,6 +3314,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** kchy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: ksho
 
@@ -2965,6 +3331,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ycheor (×1), ytychy (×1), chkeey (×1), olkchy (×1)
+- **Rechte Nachbarn (Top 8):** dor (×1), ykshy (×1), foar (×1), keeor (×1), cphor (×1), qodain (×1), shy (×1)
 
 ### Lexikoneintrag: kshody
 
@@ -2980,6 +3348,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sheey (×1), chol (×1)
+- **Rechte Nachbarn (Top 8):** fchoy (×1), qocthy (×1), tsheody (×1), tol (×1)
 
 ### Lexikoneintrag: kshol
 
@@ -2995,6 +3365,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×1), cho (×1), ol (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1), qooiiin (×1), choiin (×1), kshed (×1)
 
 ### Lexikoneintrag: kshy
 
@@ -3010,6 +3382,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shodan (×1), chkeey (×1), sho (×1), y (×1), okcho (×1), shdy (×1), otol (×1), oteey (×1)
+- **Rechte Nachbarn (Top 8):** kchy (×1), ky (×1), shol (×1), daiin (×1), or (×1), qok (×1), chdaly (×1)
 
 ### Lexikoneintrag: ksor
 
@@ -3025,6 +3399,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** shey (×1)
 
 ### Lexikoneintrag: lokaiin
 
@@ -3040,6 +3416,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** okol (×1)
+- **Rechte Nachbarn (Top 8):** shol (×1)
 
 ### Lexikoneintrag: okchol
 
@@ -3055,6 +3433,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotchy (×1), dam (×1), cthy (×1), dy (×1), qoty (×1), otchordy (×1), otchoky (×1), cy (×1)
+- **Rechte Nachbarn (Top 8):** ksh (×1), cthy (×1), daing (×1), shol (×1), chom (×1), s (×1), tchody (×1), do (×1)
 
 ### Lexikoneintrag: lchdy
 
@@ -3070,6 +3450,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** okedy (×1), qokey (×1), chety (×1), qolkchy (×1), qolkey (×1), lcheol (×1), okeody (×1), qoteo (×1)
+- **Rechte Nachbarn (Top 8):** okaiin (×1), qokedy (×1), shedy (×1), soiin (×1), scheer (×1), dchdy (×1), lkor (×1), qokeor (×1)
 
 ### Lexikoneintrag: lchedy
 
@@ -3085,6 +3467,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×8), qokeedy (×6), okedy (×3), qokeey (×3), chey (×3), dal (×3), lchedy (×3), qokedy (×3)
+- **Rechte Nachbarn (Top 8):** chedy (×6), shedy (×4), qokeedy (×4), qokey (×3), chckhy (×3), lchedy (×3), qokaiin (×3), qokedy (×3)
 
 ### Lexikoneintrag: lor
 
@@ -3100,6 +3484,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** checthy (×2), qokeey (×2), cheo (×2), ykeo (×1), kedy (×1), ol (×1), shedy (×1), kaiin (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×5), ar (×3), sheey (×3), cheo (×3), ol (×2), chedy (×2), char (×1), ochey (×1)
 
 ### Lexikoneintrag: lshaiir
 
@@ -3115,6 +3501,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** orair (×1)
 
 ### Lexikoneintrag: lshy
 
@@ -3130,6 +3518,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), qokchaiin (×1), chedy (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1), lodaly (×1), otedy (×1)
 
 ### Lexikoneintrag: lchey
 
@@ -3145,6 +3535,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** chey (×3), qokeedy (×3), qokedy (×2), oteey (×2), olchey (×2), qokeey (×2), ked (×1), or (×1)
+- **Rechte Nachbarn (Top 8):** qokaly (×2), qokeey (×2), okam (×1), todaly (×1), kar (×1), lkeedy (×1), lo (×1), loly (×1)
 
 ### Lexikoneintrag: etaiin
 
@@ -3159,6 +3551,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** —
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 1
+- **Linke Nachbarn (Top 8):** otchar (×1)
+- **Rechte Nachbarn (Top 8):** cthol (×1)
 
 ### Lexikoneintrag: oaiin
 
@@ -3174,6 +3568,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ol (×2), chkoy (×1), okos (×1), or (×1), ykchoaiin (×1), shocho (×1), epaiin (×1), qokeochy (×1)
+- **Rechte Nachbarn (Top 8):** cheky (×2), ol (×2), oar (×1), okshy (×1), shy (×1), shcthy (×1), chaiin (×1), tchor (×1)
 
 ### Lexikoneintrag: oaorar
 
@@ -3189,6 +3585,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** sokar (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: oar
 
@@ -3204,6 +3602,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otodr (×2), oaiin (×1), ofalaiin (×1), chedal (×1), s (×1), otalaiin (×1), saiin (×1), aim (×1)
+- **Rechte Nachbarn (Top 8):** ar (×3), al (×2), aiin (×2), olsy (×1), cheekey (×1), ykaly (×1), ykeol (×1), alys (×1)
 
 ### Lexikoneintrag: ochey
 
@@ -3219,6 +3619,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** lor (×1), shseor (×1), shey (×1), qokear (×1)
+- **Rechte Nachbarn (Top 8):** okey (×1), oly (×1), chol (×1), chekchy (×1), eodal (×1), qokeey (×1), reeey (×1)
 
 ### Lexikoneintrag: ochor
 
@@ -3234,6 +3636,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ytar (×1), shedy (×1)
+- **Rechte Nachbarn (Top 8):** qocheor (×1), daiin (×1), s (×1), chety (×1), sheeod (×1), okchd (×1)
 
 ### Lexikoneintrag: octhor
 
@@ -3249,6 +3653,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** qopolkain (×1)
+- **Rechte Nachbarn (Top 8):** okchdy (×1)
 
 ### Lexikoneintrag: octhos
 
@@ -3264,6 +3670,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** otchy (×1)
+- **Rechte Nachbarn (Top 8):** okaiir (×1)
 
 ### Lexikoneintrag: octhy
 
@@ -3279,6 +3687,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qoschodam (×1), shos (×1), chteor (×1), shedy (×1), qoteey (×1), qokaiin (×1), al (×1), aiin (×1)
+- **Rechte Nachbarn (Top 8):** otedy (×2), dar (×1), dy (×1), oltchey (×1), qotor (×1), dair (×1), sotey (×1)
 
 ### Lexikoneintrag: odaiim
 
@@ -3294,6 +3704,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** otchol (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: odaiin
 
@@ -3309,6 +3721,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** ar (×4), s (×3), chol (×2), okaiin (×2), shey (×2), odsheedy (×2), otar (×2), yky (×2)
+- **Rechte Nachbarn (Top 8):** okal (×4), shey (×4), or (×3), ytaiin (×2), okchdy (×2), olkaiin (×2), okedal (×2), alo (×2)
 
 ### Lexikoneintrag: odaldy
 
@@ -3324,6 +3738,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** opydaiin (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: odol
 
@@ -3339,6 +3755,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ychor (×1)
+- **Rechte Nachbarn (Top 8):** choy (×1), chodaiin (×1)
 
 ### Lexikoneintrag: oeeen
 
@@ -3354,6 +3772,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chey (×1)
 
 ### Lexikoneintrag: oeees
 
@@ -3369,6 +3789,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** oky (×1), shaiin (×1), dyky (×1), ockhoees (×1), odar (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), ykor (×1), deeeod (×1), ol (×1), otechy (×1), aral (×1)
 
 ### Lexikoneintrag: oekor
 
@@ -3384,6 +3806,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** or (×1)
 
 ### Lexikoneintrag: oiin
 
@@ -3399,6 +3823,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ol (×5), qor (×2), okeoly (×2), dain (×1), okchor (×1), otor (×1), olols (×1), sho (×1)
+- **Rechte Nachbarn (Top 8):** cheey (×3), oty (×2), aiioly (×2), chol (×1), chckhy (×1), shol (×1), sho (×1), ol (×1)
 
 ### Lexikoneintrag: oir
 
@@ -3414,6 +3840,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** ychol (×1), ar (×1), or (×1)
+- **Rechte Nachbarn (Top 8):** okor (×1), am (×1)
 
 ### Lexikoneintrag: okaiin
 
@@ -3430,6 +3858,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** aiin (×9), daiin (×8), okaiin (×6), ol (×6), chey (×5), qokain (×4), ain (×3), okal (×3)
+- **Rechte Nachbarn (Top 8):** otaiin (×7), chckhy (×7), okaiin (×6), shedy (×5), daiin (×4), chedy (×4), ol (×4), cthy (×3)
 
 ### Lexikoneintrag: okaiir
 
@@ -3445,6 +3875,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shcthaiin (×1), cthoaiin (×1), qokoldy (×1), dory (×1), octhos (×1), ypchedy (×1)
+- **Rechte Nachbarn (Top 8):** chey (×1), cfhodoral (×1), ykaiil (×1), chodaiin (×1), okeos (×1), opcheedy (×1)
 
 ### Lexikoneintrag: okal
 
@@ -3460,6 +3892,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** aiin (×9), qokaiin (×5), odaiin (×4), shol (×3), al (×3), qokain (×3), okaiin (×3), daiin (×2)
+- **Rechte Nachbarn (Top 8):** chedy (×8), ol (×4), dar (×3), okair (×3), chol (×3), dy (×3), chey (×3), ar (×3)
 
 ### Lexikoneintrag: okam
 
@@ -3475,6 +3909,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** okedy (×2), ar (×2), qokol (×1), lchey (×1), chdar (×1), fchedy (×1), ytodaiin (×1), qokar (×1)
+- **Rechte Nachbarn (Top 8):** chcfhey (×1), chckhey (×1), shear (×1), qokar (×1), chety (×1), chedy (×1)
 
 ### Lexikoneintrag: okchain
 
@@ -3490,6 +3926,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chkoldy (×1)
 
 ### Lexikoneintrag: okchan
 
@@ -3505,6 +3943,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** y (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1)
 
 ### Lexikoneintrag: okchey
 
@@ -3520,6 +3960,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), cthy (×1), chor (×1), s (×1), keody (×1), lkedy (×1), schor (×1), oky (×1)
+- **Rechte Nachbarn (Top 8):** okedy (×2), dain (×2), kokaiin (×1), keey (×1), qokom (×1), deeeese (×1), do (×1), daiin (×1)
 
 ### Lexikoneintrag: okchod
 
@@ -3535,6 +3977,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** d (×1), chockhy (×1)
+- **Rechte Nachbarn (Top 8):** l (×1), qofchol (×1)
 
 ### Lexikoneintrag: okchody
 
@@ -3550,6 +3994,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ytaiin (×1), qockhy (×1), chy (×1)
+- **Rechte Nachbarn (Top 8):** toeoky (×1), oteos (×1), ytar (×1)
 
 ### Lexikoneintrag: okchor
 
@@ -3565,6 +4011,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotchol (×1), tey (×1), okchy (×1), oldy (×1), daiin (×1), dar (×1), choees (×1), okor (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×4), okor (×1), oiin (×1), doaiin (×1), dchy (×1), chky (×1), qotchy (×1), qotol (×1)
 
 ### Lexikoneintrag: okchy
 
@@ -3580,6 +4028,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dy (×2), cthor (×1), qotchol (×1), ykol (×1), otchy (×1), sheal (×1), choty (×1), dykaiin (×1)
+- **Rechte Nachbarn (Top 8):** qokchshy (×2), taiin (×1), okchor (×1), okald (×1), dy (×1), dshy (×1), qoy (×1), cthy (×1)
 
 ### Lexikoneintrag: okeeey
 
@@ -3595,6 +4045,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×2), olcheol (×1), ar (×1), oiin (×1), okay (×1), soiin (×1), qodaiin (×1), qokar (×1)
+- **Rechte Nachbarn (Top 8):** oekchdy (×1), cheey (×1), okeedaly (×1), sol (×1), sheokaiin (×1), kchy (×1), cheo (×1), s (×1)
 
 ### Lexikoneintrag: okeey
 
@@ -3610,6 +4062,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** qokeey (×8), ykeey (×5), chedy (×5), qokeedy (×5), aiin (×5), daiin (×4), okeey (×4), okeeody (×3)
+- **Rechte Nachbarn (Top 8):** qokeey (×9), daiin (×7), okeey (×4), qokeedy (×4), dar (×3), sar (×3), cheor (×2), qokol (×2)
 
 ### Lexikoneintrag: okeodaly
 
@@ -3625,6 +4079,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** oteochor (×1), oteedy (×1)
+- **Rechte Nachbarn (Top 8):** oteey (×1), cheol (×1)
 
 ### Lexikoneintrag: okeom
 
@@ -3640,6 +4096,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** soeom (×1), char (×1), otam (×1), qokos (×1), ar (×1)
+- **Rechte Nachbarn (Top 8):** yteody (×1), cheeor (×1), qokain (×1)
 
 ### Lexikoneintrag: okeor
 
@@ -3655,6 +4113,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokor (×1), oytor (×1), chkeey (×1), cthor (×1), qokaiin (×1), cheeal (×1), qotain (×1), okaldy (×1)
+- **Rechte Nachbarn (Top 8):** sheey (×2), aiin (×2), okaiin (×1), okar (×1), char (×1), ykchol (×1), qokar (×1), qockhey (×1)
 
 ### Lexikoneintrag: okey
 
@@ -3670,6 +4130,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** qokeey (×3), okedy (×2), qokedy (×2), daiin (×2), chol (×2), qokeol (×2), dar (×2), shey (×2)
+- **Rechte Nachbarn (Top 8):** dy (×3), okeeol (×2), okeey (×2), chedy (×2), qokaiin (×1), keody (×1), sair (×1), keey (×1)
 
 ### Lexikoneintrag: okody
 
@@ -3685,6 +4147,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** okedar (×2), dey (×1), aiin (×1), al (×1), chey (×1), olkeeody (×1), chekal (×1), olor (×1)
+- **Rechte Nachbarn (Top 8):** okair (×2), ytody (×1), chodal (×1), otedy (×1), cheody (×1), dal (×1), okchedy (×1), eeedy (×1)
 
 ### Lexikoneintrag: okoiin
 
@@ -3700,6 +4164,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** tar (×1), toeoky (×1), cheor (×1), qokor (×1), chody (×1)
+- **Rechte Nachbarn (Top 8):** shees (×1), dy (×1), chey (×1), okeoy (×1), daiin (×1), choty (×1)
 
 ### Lexikoneintrag: okol
 
@@ -3715,6 +4181,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ar (×3), shor (×2), okar (×2), shoky (×2), qokeol (×2), shoaiin (×1), ckhy (×1), choldar (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), chol (×3), shol (×2), okaiin (×2), oky (×2), sheeor (×2), cheol (×2), chedy (×2)
 
 ### Lexikoneintrag: okor
 
@@ -3730,6 +4198,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** aiin (×2), daiin (×2), cheol (×2), okod (×2), okchor (×1), dam (×1), cthy (×1), oir (×1)
+- **Rechte Nachbarn (Top 8):** chey (×2), or (×2), air (×2), okeo (×2), olytol (×1), oty (×1), choor (×1), shy (×1)
 
 ### Lexikoneintrag: okorory
 
@@ -3745,6 +4215,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** kchy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: oksho
 
@@ -3760,6 +4232,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** o (×1), cheodar (×1)
+- **Rechte Nachbarn (Top 8):** kshoy (×1), dodo (×1), otor (×1), chody (×1)
 
 ### Lexikoneintrag: okshy
 
@@ -3775,6 +4249,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** oaiin (×1), chckhey (×1), choky (×1), shy (×1), qoty (×1), far (×1), qokaiin (×1)
+- **Rechte Nachbarn (Top 8):** qocky (×1), daiin (×1), saiiin (×1), qodar (×1), qokchy (×1), tam (×1), okain (×1), tshor (×1)
 
 ### Lexikoneintrag: okytaiin
 
@@ -3790,6 +4266,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chkchy (×1)
 
 ### Lexikoneintrag: opchol
 
@@ -3805,6 +4283,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dy (×2), qopol (×1), chocphy (×1), okal (×1)
+- **Rechte Nachbarn (Top 8):** qoty (×1), oldam (×1), otol (×1), daiin (×1), ol (×1), okal (×1)
 
 ### Lexikoneintrag: opchor
 
@@ -3820,6 +4300,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×1), pchor (×1), ocphey (×1), qokeedy (×1)
+- **Rechte Nachbarn (Top 8):** dypchy (×1), shor (×1), olkshed (×1), aror (×1)
 
 ### Lexikoneintrag: opchy
 
@@ -3835,6 +4317,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** torshor (×1), sykaiin (×1), shocthy (×1), dalydal (×1), pofochey (×1), daiin (×1), otor (×1), opor (×1)
+- **Rechte Nachbarn (Top 8):** shol (×1), dor (×1), ty (×1), fchol (×1), qopy (×1), s (×1), otchdal (×1), lkeedy (×1)
 
 ### Lexikoneintrag: opsheolaiin
 
@@ -3850,6 +4334,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** ofadain (×1)
+- **Rechte Nachbarn (Top 8):** opydaiin (×1)
 
 ### Lexikoneintrag: opydaiin
 
@@ -3865,6 +4351,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** opcheaiin (×1), fchy (×1), opsheolaiin (×1)
+- **Rechte Nachbarn (Top 8):** saiin (×1), odaldy (×1), podaiir (×1)
 
 ### Lexikoneintrag: oram
 
@@ -3880,6 +4368,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** keey (×1), cheor (×1), otain (×1), dar (×1), shdar (×1), otair (×1), okeedaiin (×1), taim (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: orchey
 
@@ -3895,6 +4385,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthor (×1), chal (×1), otar (×1), sar (×1), qokar (×1)
+- **Rechte Nachbarn (Top 8):** s (×1), qey (×1), qokeey (×1), dy (×1), qotar (×1)
 
 ### Lexikoneintrag: oscheor
 
@@ -3910,6 +4402,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** shy (×1)
 
 ### Lexikoneintrag: otar
 
@@ -3925,6 +4419,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** aiin (×8), otar (×4), qokain (×4), okar (×3), otaiin (×3), ar (×3), cheol (×3), chedy (×3)
+- **Rechte Nachbarn (Top 8):** ar (×12), chedy (×6), ol (×6), otar (×4), aiin (×4), dar (×3), am (×3), otam (×3)
 
 ### Lexikoneintrag: otoaiin
 
@@ -3940,6 +4436,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** tody (×1), ar (×1)
+- **Rechte Nachbarn (Top 8):** shoshy (×1), oteeody (×1)
 
 ### Lexikoneintrag: otorchy
 
@@ -3955,6 +4453,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** keoky (×1)
+- **Rechte Nachbarn (Top 8):** satar (×1)
 
 ### Lexikoneintrag: okar
 
@@ -3970,6 +4470,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** qokar (×6), aiin (×5), daiin (×5), chedy (×4), qokedy (×3), shedy (×3), otain (×3), ar (×2)
+- **Rechte Nachbarn (Top 8):** ar (×14), chdy (×5), ol (×5), okedy (×4), otar (×3), shedy (×3), or (×3), al (×3)
 
 ### Lexikoneintrag: okoldm
 
@@ -3984,6 +4486,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1
+- **Linke Nachbarn (Top 8):** tedy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: olaiin
 
@@ -3999,6 +4503,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** ol (×5), chedy (×2), aiin (×2), olkoai (×2), qor (×1), dar (×1), chdy (×1), ykeeody (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×2), or (×2), cheody (×2), chol (×2), opydm (×1), okar (×1), qotedy (×1), opaldy (×1)
 
 ### Lexikoneintrag: olchdaiin
 
@@ -4014,6 +4520,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** cheky (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×1), or (×1)
 
 ### Lexikoneintrag: oldam
 
@@ -4029,6 +4537,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** opchol (×1), sar (×1), aiin (×1), air (×1), olaiin (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: oldar
 
@@ -4044,6 +4554,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dar (×1), otor (×1), chdaiin (×1), or (×1), orar (×1), ochepchody (×1)
+- **Rechte Nachbarn (Top 8):** ar (×1), qotar (×1), qoldar (×1), chdar (×1), ain (×1)
 
 ### Lexikoneintrag: oldckhy
 
@@ -4059,6 +4571,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dody (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: olsar
 
@@ -4074,6 +4588,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** otshor (×1), dain (×1)
+- **Rechte Nachbarn (Top 8):** sheeo (×1)
 
 ### Lexikoneintrag: olsheol
 
@@ -4089,6 +4605,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** chey (×1)
+- **Rechte Nachbarn (Top 8):** qokchy (×1), qokal (×1), olkedy (×1), olkeol (×1)
 
 ### Lexikoneintrag: olsheor
 
@@ -4104,6 +4622,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** qoked (×1)
+- **Rechte Nachbarn (Top 8):** qoekedy (×1), olchdy (×1)
 
 ### Lexikoneintrag: olshly
 
@@ -4119,6 +4639,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qotchy (×1)
+- **Rechte Nachbarn (Top 8):** shol (×1)
 
 ### Lexikoneintrag: olteedam
 
@@ -4134,6 +4656,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** ches (×1)
 
 ### Lexikoneintrag: olytol
 
@@ -4149,6 +4673,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** okor (×1)
+- **Rechte Nachbarn (Top 8):** dol (×1)
 
 ### Lexikoneintrag: olcheey
 
@@ -4164,6 +4690,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** saiin (×1), cheedy (×1), s (×1), sy (×1), yteor (×1), lsair (×1), okaiin (×1), ltal (×1)
+- **Rechte Nachbarn (Top 8):** chdy (×1), lchedy (×1), qokal (×1), cthey (×1), she (×1), dteodoiin (×1), qokeol (×1), qokeechy (×1)
 
 ### Lexikoneintrag: olchey
 
@@ -4179,6 +4707,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** saiin (×1), ycheos (×1), olol (×1), dain (×1), kain (×1), qokol (×1), qeedeey (×1), qolshy (×1)
+- **Rechte Nachbarn (Top 8):** lchey (×2), cheky (×1), kchedy (×1), daiin (×1), chey (×1), chokchol (×1), qokeedy (×1), qokain (×1)
 
 ### Lexikoneintrag: fochof
 
@@ -4194,6 +4724,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chof (×1)
 
 ### Lexikoneintrag: fshody
 
@@ -4209,6 +4741,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** daram (×1)
 
 ### Lexikoneintrag: paiin
 
@@ -4224,6 +4758,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** okeeey (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), chear (×1), alaiin (×1), sheol (×1), otar (×1), dar (×1), ar (×1), okaiin (×1)
 
 ### Lexikoneintrag: pchedal
 
@@ -4239,6 +4775,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** otedy (×1), shdy (×1), oteey (×1), qopchdy (×1), qokeedar (×1)
 
 ### Lexikoneintrag: pcheol
 
@@ -4254,6 +4792,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dsheedy (×1), kedy (×1), tchdy (×1), otey (×1)
+- **Rechte Nachbarn (Top 8):** shol (×1), sholoiin (×1), lfol (×1), kain (×1), dar (×1), shedy (×1), sheod (×1), cheol (×1)
 
 ### Lexikoneintrag: pchodar
 
@@ -4269,6 +4809,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ror (×1)
+- **Rechte Nachbarn (Top 8):** shod (×1), olchedyo (×1)
 
 ### Lexikoneintrag: pchor
 
@@ -4284,6 +4826,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shedy (×2), cheo (×1), kolsho (×1), shor (×1), qokchedy (×1)
+- **Rechte Nachbarn (Top 8):** otaiin (×1), ypcheey (×1), qodchy (×1), oeeockhy (×1), kchey (×1), opchor (×1), chcphol (×1), or (×1)
 
 ### Lexikoneintrag: pchraiin
 
@@ -4299,6 +4843,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** otchor (×1)
 
 ### Lexikoneintrag: pochaiin
 
@@ -4314,6 +4860,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** cthor (×1)
 
 ### Lexikoneintrag: poraiin
 
@@ -4329,6 +4877,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** she (×1), okal (×1), otar (×1)
 
 ### Lexikoneintrag: pshol
 
@@ -4344,6 +4894,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sheo (×1)
+- **Rechte Nachbarn (Top 8):** dydyd (×1), chor (×1), kain (×1), pchcfhdy (×1), sheo (×1)
 
 ### Lexikoneintrag: pchey
 
@@ -4359,6 +4911,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** pcheey (×1), kedy (×1), shar (×1), shey (×1), orol (×1), rol (×1), ky (×1)
+- **Rechte Nachbarn (Top 8):** ofchey (×1), keodar (×1), keeor (×1), kshey (×1), tchdoltdy (×1), otshey (×1), ksheol (×1), qokeey (×1)
 
 ### Lexikoneintrag: pchdy
 
@@ -4374,6 +4928,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** pchody (×1), dytydy (×1), kchdy (×1), qotyshey (×1), chdy (×1), shedy (×1), chedy (×1), opchedy (×1)
+- **Rechte Nachbarn (Top 8):** kor (×1), kedy (×1), chkaiin (×1), dshaly (×1), rol (×1), tshdy (×1), kolchedy (×1), pal (×1)
 
 ### Lexikoneintrag: qoaiin
 
@@ -4389,6 +4945,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chey (×2), daiin (×2), shody (×1), dchor (×1), olol (×1), okeedy (×1), qokeey (×1), qokeody (×1)
+- **Rechte Nachbarn (Top 8):** or (×2), otan (×1), cholols (×1), chkaiin (×1), cthor (×1), ykchy (×1), yches (×1), qokeey (×1)
 
 ### Lexikoneintrag: qocheor
 
@@ -4404,6 +4962,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** ochor (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1)
 
 ### Lexikoneintrag: qochodaiin
 
@@ -4419,6 +4979,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** shotokody (×1)
 
 ### Lexikoneintrag: qocthol
 
@@ -4434,6 +4996,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** otal (×1)
+- **Rechte Nachbarn (Top 8):** qodaiin (×1), qoky (×1)
 
 ### Lexikoneintrag: qodaiin
 
@@ -4449,6 +5013,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), chol (×2), cheey (×2), otchol (×1), qocthol (×1), qokchol (×1), cthy (×1), qekaiin (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×2), ckhey (×2), chckhy (×2), chom (×1), o (×1), cho (×1), otcholchy (×1), olcheky (×1)
 
 ### Lexikoneintrag: qody
 
@@ -4464,6 +5030,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthey (×1), qokchey (×1), sheo (×1), dal (×1), qochey (×1), cheey (×1), odsheo (×1), shedy (×1)
+- **Rechte Nachbarn (Top 8):** cheal (×1), or (×1), cthochy (×1), chckhy (×1), qoetam (×1), qokal (×1), shar (×1), kesd (×1)
 
 ### Lexikoneintrag: qoeees
 
@@ -4479,6 +5047,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** lcheey (×1), keeody (×1)
+- **Rechte Nachbarn (Top 8):** or (×1), ydaiin (×1), aiin (×1)
 
 ### Lexikoneintrag: qokaiin
 
@@ -4494,6 +5064,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** shedy (×18), chedy (×12), shey (×9), chey (×7), qokeedy (×5), qokaiin (×4), sheedy (×4), qokeey (×4)
+- **Rechte Nachbarn (Top 8):** chedy (×10), ol (×9), shedy (×8), chol (×5), okain (×5), okal (×5), chey (×5), ar (×5)
 
 ### Lexikoneintrag: qokay
 
@@ -4509,6 +5081,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qotchy (×1)
+- **Rechte Nachbarn (Top 8):** qokchy (×1)
 
 ### Lexikoneintrag: qokchaiin
 
@@ -4524,6 +5098,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** chaiin (×1)
+- **Rechte Nachbarn (Top 8):** lshy (×1), cho (×1)
 
 ### Lexikoneintrag: qokcheor
 
@@ -4539,6 +5115,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cho (×1), shey (×1)
+- **Rechte Nachbarn (Top 8):** chekeg (×1), daiiin (×1)
 
 ### Lexikoneintrag: qokcho
 
@@ -4554,6 +5132,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×1), qokaiin (×1), chokchy (×1), qocthy (×1), shodaiin (×1), chody (×1), lkshey (×1)
+- **Rechte Nachbarn (Top 8):** r (×2), cho (×1), rokyd (×1), ky (×1), shol (×1), tcheey (×1), daiin (×1), shko (×1)
 
 ### Lexikoneintrag: qokchol
 
@@ -4569,6 +5149,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokeey (×2), dchy (×1), otshol (×1), chey (×1), shor (×1), kor (×1), chor (×1), ychor (×1)
+- **Rechte Nachbarn (Top 8):** dar (×2), ykchaiin (×1), chykchy (×1), dy (×1), ol (×1), daiin (×1), chory (×1), ytom (×1)
 
 ### Lexikoneintrag: qokchor
 
@@ -4584,6 +5166,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** okadaiin (×1), otchor (×1), chocfhor (×1), olchey (×1)
+- **Rechte Nachbarn (Top 8):** chor (×2), qoschodam (×1), chololor (×1), oly (×1), dl (×1), ckhol (×1), okchy (×1), chockhy (×1)
 
 ### Lexikoneintrag: qokchy
 
@@ -4599,6 +5183,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** qotchy (×4), daiin (×2), shkaiin (×1), choty (×1), qotcho (×1), shochy (×1), chok (×1), ksheo (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), dar (×2), dol (×2), okal (×2), yty (×1), shol (×1), dykchy (×1), cthey (×1)
 
 ### Lexikoneintrag: qokedam
 
@@ -4614,6 +5200,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** dal (×1), qopchedy (×1), chy (×1)
+- **Rechte Nachbarn (Top 8):** chy (×2), dal (×1)
 
 ### Lexikoneintrag: qokeees
 
@@ -4629,6 +5217,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otchy (×1), dshe (×1), aiin (×1)
+- **Rechte Nachbarn (Top 8):** chy (×1), y (×1), okchedy (×1)
 
 ### Lexikoneintrag: qokeey
 
@@ -4644,6 +5234,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×19), shedy (×13), qokeey (×12), okeey (×9), qokeedy (×9), shey (×7), chey (×7), daiin (×5)
+- **Rechte Nachbarn (Top 8):** qokeey (×12), daiin (×10), qokedy (×9), qokeedy (×9), okeey (×8), chey (×4), okain (×4), qotedy (×4)
 
 ### Lexikoneintrag: qokol
 
@@ -4659,6 +5251,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** shol (×3), shody (×3), shedy (×3), sheey (×3), chey (×2), okeey (×2), qokchdy (×2), chedy (×2)
+- **Rechte Nachbarn (Top 8):** daiin (×8), chedy (×7), shedy (×5), chey (×4), chol (×4), cheol (×4), dy (×3), qokaiin (×2)
 
 ### Lexikoneintrag: qokor
 
@@ -4674,6 +5268,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×3), sheol (×2), dain (×1), kor (×1), sal (×1), cheoldy (×1), otedy (×1), oty (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×2), chor (×2), shedy (×2), chol (×1), okeor (×1), y (×1), okal (×1), okaiin (×1)
 
 ### Lexikoneintrag: qokoral
 
@@ -4689,6 +5285,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qotchy (×1)
+- **Rechte Nachbarn (Top 8):** cho (×1)
 
 ### Lexikoneintrag: qokorar
 
@@ -4704,6 +5302,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daikeody (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), sheody (×1)
 
 ### Lexikoneintrag: qokshol
 
@@ -4719,6 +5319,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** daiim (×1)
 
 ### Lexikoneintrag: qokshy
 
@@ -4734,6 +5336,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chkchy (×1), qokeody (×1), tshdol (×1), dair (×1), olshey (×1), qokshdy (×1), okchey (×1)
+- **Rechte Nachbarn (Top 8):** qocthy (×1), qokam (×1), char (×1), qockhom (×1), qopaiin (×1), dchdy (×1), qokeedy (×1), qotal (×1)
 
 ### Lexikoneintrag: qoky
 
@@ -4749,6 +5353,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** shedy (×9), qokeedy (×4), qokedy (×4), okedy (×4), chey (×4), daiin (×3), qokeey (×3), chedy (×3)
+- **Rechte Nachbarn (Top 8):** daiin (×10), chedy (×7), saiin (×5), shedy (×3), chol (×2), chey (×2), qotchy (×2), dar (×2)
 
 ### Lexikoneintrag: qol
 
@@ -4764,6 +5370,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×14), shedy (×10), chey (×8), cheey (×5), sheedy (×4), qol (×4), oteey (×3), qokeedy (×3)
+- **Rechte Nachbarn (Top 8):** chedy (×22), shedy (×10), sheedy (×6), chey (×5), cheey (×5), qol (×4), ol (×4), cheedy (×4)
 
 ### Lexikoneintrag: qoldar
 
@@ -4779,6 +5387,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** oldar (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×1)
 
 ### Lexikoneintrag: qopchaiin
 
@@ -4794,6 +5404,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dol (×1)
+- **Rechte Nachbarn (Top 8):** cthor (×1)
 
 ### Lexikoneintrag: qopchy
 
@@ -4809,6 +5421,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** tchody (×1), dy (×1), dpchy (×1), opchey (×1), daiin (×1), qoedy (×1), shody (×1), chpchy (×1)
+- **Rechte Nachbarn (Top 8):** otshol (×1), shol (×1), otchol (×1), ofchey (×1), raiin (×1), ocfhdy (×1), qoky (×1), qotolchy (×1)
 
 ### Lexikoneintrag: qor
 
@@ -4824,6 +5438,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shey (×3), ar (×2), cheey (×2), qokol (×1), qokshe (×1), daiin (×1), lchar (×1), olchedy (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×4), cheey (×2), chey (×2), oiin (×2), olaiin (×1), cfhar (×1), chain (×1), chol (×1)
 
 ### Lexikoneintrag: qoschodam
 
@@ -4839,6 +5455,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qokchor (×1)
+- **Rechte Nachbarn (Top 8):** octhy (×1)
 
 ### Lexikoneintrag: qotaiin
 
@@ -4854,6 +5472,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×6), cheedy (×3), daiin (×2), shedy (×2), otedy (×2), olkeedy (×2), oteedy (×2), qokeey (×2)
+- **Rechte Nachbarn (Top 8):** qokaiin (×2), shcthy (×2), cheol (×2), chor (×2), chdy (×2), opchedy (×2), otar (×2), cthey (×1)
 
 ### Lexikoneintrag: qotal
 
@@ -4869,6 +5489,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×4), qokeedy (×2), dy (×2), okedy (×2), qkaiin (×1), shdchdy (×1), todalain (×1), qokchy (×1)
+- **Rechte Nachbarn (Top 8):** shedy (×8), chedy (×5), dar (×3), dy (×3), chol (×2), chey (×2), daiin (×1), kaiin (×1)
 
 ### Lexikoneintrag: qotcho
 
@@ -4884,6 +5506,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×1), chaiin (×1), qokeey (×1), otchedain (×1), lpchedy (×1)
+- **Rechte Nachbarn (Top 8):** loeees (×1), ytor (×1), qokchy (×1), kchor (×1), r (×1), chodr (×1), cheol (×1), soefchocphy (×1)
 
 ### Lexikoneintrag: qotchol
 
@@ -4899,6 +5523,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kchy (×2), daiidy (×1), qokchy (×1), daiin (×1), cheey (×1), sheaiin (×1), qotaiin (×1), dshodar (×1)
+- **Rechte Nachbarn (Top 8):** okchor (×1), chy (×1), chol (×1), okchy (×1), daiir (×1), qotoeey (×1), oteos (×1), ty (×1)
 
 ### Lexikoneintrag: qotchor
 
@@ -4914,6 +5540,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qoteey (×1), qokchy (×1), sheor (×1)
+- **Rechte Nachbarn (Top 8):** chor (×3), dy (×2), chod (×1), chaiin (×1), cheor (×1), chy (×1), yky (×1), chkol (×1)
 
 ### Lexikoneintrag: qotchy
 
@@ -4929,6 +5557,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), aiin (×2), qoky (×2), qokeey (×2), pydaiin (×1), ytcheey (×1), dchodaiin (×1), chocthy (×1)
+- **Rechte Nachbarn (Top 8):** qokchy (×4), daiin (×3), qotor (×2), chody (×2), dy (×1), chald (×1), cheey (×1), chol (×1)
 
 ### Lexikoneintrag: qoteedar
 
@@ -4944,6 +5574,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** qokeedy (×1), qotor (×1)
+- **Rechte Nachbarn (Top 8):** s (×1), raral (×1)
 
 ### Lexikoneintrag: qotol
 
@@ -4959,6 +5591,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), shedy (×2), okalchdy (×2), shtaiin (×1), ytor (×1), chcthy (×1), okchor (×1), chor (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), shy (×2), sheol (×2), dol (×2), sheedy (×2), oky (×2), chyky (×1), ytol (×1)
 
 ### Lexikoneintrag: qotor
 
@@ -4974,6 +5608,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotchy (×2), ypcheey (×1), qoty (×1), otaiin (×1), shaiin (×1), chy (×1), okal (×1), chedy (×1)
+- **Rechte Nachbarn (Top 8):** chor (×2), shees (×1), ypchy (×1), otchy (×1), cthyd (×1), chol (×1), shor (×1), ytar (×1)
 
 ### Lexikoneintrag: qoty
 
@@ -4989,6 +5625,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** shey (×3), qoty (×3), oteedy (×3), otchedy (×3), dar (×2), oty (×2), shody (×2), qokey (×2)
+- **Rechte Nachbarn (Top 8):** daiin (×3), chy (×3), qoty (×3), dy (×2), shedy (×2), qokar (×2), qokal (×2), chor (×1)
 
 ### Lexikoneintrag: qokar
 
@@ -5004,6 +5642,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** chedy (×10), shedy (×7), qokeedy (×7), shey (×4), chey (×3), chdy (×3), qokaly (×2), qokeey (×2)
+- **Rechte Nachbarn (Top 8):** shedy (×12), okar (×6), ar (×5), ol (×5), chedy (×4), chckhy (×3), checkhy (×3), al (×3)
 
 ### Lexikoneintrag: qokchey
 
@@ -5019,6 +5659,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokchey (×2), shedy (×2), qokody (×1), qotchey (×1), chy (×1), okchafdy (×1), qoteedy (×1), shes (×1)
+- **Rechte Nachbarn (Top 8):** qokchey (×2), cheody (×1), qocphy (×1), chey (×1), dol (×1), qody (×1), ctheey (×1), qokaiir (×1)
 
 ### Lexikoneintrag: qokchdy
 
@@ -5034,6 +5676,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** qokchdy (×2), qokedy (×2), opchedy (×2), daiin (×2), otedy (×1), ykedy (×1), kechdy (×1), shear (×1)
+- **Rechte Nachbarn (Top 8):** qokal (×3), qokedy (×2), dy (×2), qokaiin (×2), qokchdy (×2), opchedy (×2), qokol (×2), otar (×2)
 
 ### Lexikoneintrag: schol
 
@@ -5049,6 +5693,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dchokchy (×1)
+- **Rechte Nachbarn (Top 8):** saim (×1), dy (×1), choy (×1), chotol (×1)
 
 ### Lexikoneintrag: schor
 
@@ -5064,6 +5710,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sy (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), dshor (×1), okchey (×1)
 
 ### Lexikoneintrag: soin
 
@@ -5079,6 +5727,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qopchar (×1)
+- **Rechte Nachbarn (Top 8):** chan (×1), sheey (×1), okain (×1)
 
 ### Lexikoneintrag: sokar
 
@@ -5094,6 +5744,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** oaorar (×1)
 
 ### Lexikoneintrag: sor
 
@@ -5109,6 +5761,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dkol (×1), chor (×1), kchol (×1), otdy (×1), ydey (×1), okees (×1), qokaly (×1), olchdy (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×5), shy (×3), chey (×3), ol (×3), shey (×2), ar (×2), shedy (×2), ytoldy (×1)
 
 ### Lexikoneintrag: soshy
 
@@ -5124,6 +5778,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** fcholdy (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1), daiin (×1)
 
 ### Lexikoneintrag: shaiin
 
@@ -5139,6 +5795,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chaiin (×3), oked (×2), cpho (×1), kydain (×1), shor (×1), dchor (×1), oshor (×1), or (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×2), or (×2), shokcheey (×1), qoy (×1), daiin (×1), dolar (×1), otar (×1), oeees (×1)
 
 ### Lexikoneintrag: shar
 
@@ -5154,6 +5812,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shar (×2), okar (×2), qoar (×2), chtaiin (×1), keey (×1), cfhodoral (×1), told (×1), d (×1)
+- **Rechte Nachbarn (Top 8):** shar (×2), okaiin (×2), are (×1), shkaiin (×1), char (×1), sy (×1), ytshy (×1), yky (×1)
 
 ### Lexikoneintrag: shdy
 
@@ -5169,6 +5829,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** okal (×2), dal (×2), qokeey (×2), qokaiin (×2), qokeedy (×2), qopy (×1), shoykcho (×1), dy (×1)
+- **Rechte Nachbarn (Top 8):** olkedy (×2), dchd (×1), cho (×1), dal (×1), qopchdy (×1), kshy (×1), otolol (×1), chky (×1)
 
 ### Lexikoneintrag: shos
 
@@ -5184,6 +5846,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×1), shol (×1), cheockhy (×1), dy (×1), ockhody (×1), or (×1), fcheey (×1)
+- **Rechte Nachbarn (Top 8):** cfhol (×1), fshodchy (×1), cheos (×1), octhy (×1), chckhol (×1), alol (×1), otchy (×1), cheol (×1)
 
 ### Lexikoneintrag: shy
 
@@ -5199,6 +5863,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** sor (×3), cthor (×2), chckhy (×2), qotol (×2), chol (×2), daiin (×2), aiin (×2), ody (×2)
+- **Rechte Nachbarn (Top 8):** daiin (×5), cho (×2), dchy (×2), tar (×2), qokal (×2), kol (×2), dksheey (×1), daiiin (×1)
 
 ### Lexikoneintrag: sos
 
@@ -5214,6 +5880,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ytchoy (×1), qofchor (×1), ctho (×1), cheol (×1), ctoiin (×1), g (×1), oteeody (×1)
+- **Rechte Nachbarn (Top 8):** y (×1), ykaiin (×1), odan (×1), okey (×1), todaiin (×1)
 
 ### Lexikoneintrag: sshey
 
@@ -5229,6 +5897,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokal (×1)
+- **Rechte Nachbarn (Top 8):** otam (×1), syshees (×1), kcheol (×1), qol (×1), lshedy (×1), qokedy (×1)
 
 ### Lexikoneintrag: scheey
 
@@ -5244,6 +5914,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** tcheey (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1)
 
 ### Lexikoneintrag: sheaiin
 
@@ -5259,6 +5931,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), oky (×1), s (×1), shor (×1), she (×1), sholy (×1), oly (×1), or (×1)
+- **Rechte Nachbarn (Top 8):** shor (×1), qotchol (×1), otshchor (×1), dotody (×1), shol (×1), tair (×1), okaiin (×1)
 
 ### Lexikoneintrag: sheam
 
@@ -5274,6 +5948,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dain (×1), ol (×1)
+- **Rechte Nachbarn (Top 8):** yteam (×1)
 
 ### Lexikoneintrag: shear
 
@@ -5289,6 +5965,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dar (×2), or (×2), qotchoiin (×1), dal (×1), kchaiin (×1), pchedar (×1), ldy (×1), okam (×1)
+- **Rechte Nachbarn (Top 8):** kaiin (×1), qoty (×1), cheeotaiin (×1), cthor (×1), qokchdy (×1), opdar (×1), sher (×1), oiin (×1)
 
 ### Lexikoneintrag: shedy
 
@@ -5305,6 +5983,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** ol (×22), qokal (×13), qokar (×12), shedy (×10), dal (×10), or (×10), qol (×10), qokain (×10)
+- **Rechte Nachbarn (Top 8):** qokedy (×21), qokaiin (×18), qokeedy (×16), qokeey (×13), qokain (×11), shedy (×10), qol (×10), qokal (×10)
 
 ### Lexikoneintrag: sheor
 
@@ -5320,6 +6000,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shor (×3), s (×2), tol (×2), sain (×2), daiin (×2), tor (×2), oal (×1), okchor (×1)
+- **Rechte Nachbarn (Top 8):** ol (×4), chey (×2), chocthy (×1), sholor (×1), ckhy (×1), dar (×1), shaiin (×1), otol (×1)
 
 ### Lexikoneintrag: shey
 
@@ -5335,6 +6017,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** ol (×9), daiin (×9), dar (×7), qokain (×6), shedy (×5), odaiin (×4), sol (×4), qokaiin (×4)
+- **Rechte Nachbarn (Top 8):** qokain (×17), qokaiin (×9), qokey (×8), daiin (×7), qokeey (×7), qokeedy (×5), ol (×4), qokar (×4)
 
 ### Lexikoneintrag: shody
 
@@ -5350,6 +6034,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×5), aiin (×2), yshey (×1), cfhol (×1), deeo (×1), dar (×1), kcheor (×1), tshy (×1)
+- **Rechte Nachbarn (Top 8):** qokol (×3), okal (×2), qoty (×2), okchoy (×1), koshey (×1), shtaiin (×1), s (×1), qoaiin (×1)
 
 ### Lexikoneintrag: taiin
 
@@ -5365,6 +6051,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×4), al (×2), otal (×2), cheey (×2), okchy (×1), ysho (×1), qotchy (×1), qotchey (×1)
+- **Rechte Nachbarn (Top 8):** ol (×3), y (×2), okaiin (×2), dam (×2), qokaiin (×2), shy (×1), s (×1), chekey (×1)
 
 ### Lexikoneintrag: tcheey
 
@@ -5380,6 +6068,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cheey (×1), sho (×1), shol (×1), qokcho (×1), sykeeeochy (×1)
+- **Rechte Nachbarn (Top 8):** scheey (×1), chkcheean (×1), kol (×1), qokeey (×1), otodaiin (×1)
 
 ### Lexikoneintrag: tchey
 
@@ -5395,6 +6085,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R4, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×2), ycho (×1), ctho (×1), toy (×1), cheey (×1), dy (×1), sho (×1), fcho (×1)
+- **Rechte Nachbarn (Top 8):** chokain (×1), tu (×1), qo (×1), dain (×1), chol (×1), dy (×1), chedy (×1), chckhey (×1)
 
 ### Lexikoneintrag: tchody
 
@@ -5410,6 +6102,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shey (×2), okchol (×1), shy (×1)
+- **Rechte Nachbarn (Top 8):** shocthol (×1), qopchy (×1), shoyty (×1), cthy (×1), qotam (×1), okeeom (×1), qokaiin (×1), podar (×1)
 
 ### Lexikoneintrag: tchol
 
@@ -5425,6 +6119,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×2), chytchy (×1), dolcheey (×1), choty (×1), chy (×1), otchm (×1), chokchy (×1), chotchey (×1)
+- **Rechte Nachbarn (Top 8):** chol (×2), ytor (×1), shor (×1), dar (×1), chcthy (×1), daiin (×1), dy (×1), cthy (×1)
 
 ### Lexikoneintrag: tchor
 
@@ -5440,6 +6136,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ckhy (×1), ytchy (×1), shy (×1), shosaiin (×1), oaiin (×1), vo (×1), ocheodaiin (×1), chorchor (×1)
+- **Rechte Nachbarn (Top 8):** otcham (×1), chodaiin (×1), kcham (×1), ctheod (×1), dor (×1), chor (×1), shor (×1), otaiin (×1)
 
 ### Lexikoneintrag: teor
 
@@ -5455,6 +6153,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chey (×2), dain (×1), tar (×1)
+- **Rechte Nachbarn (Top 8):** chey (×1), shey (×1), otam (×1)
 
 ### Lexikoneintrag: toiin
 
@@ -5470,6 +6170,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** cphy (×1), ol (×1)
 
 ### Lexikoneintrag: told
 
@@ -5485,6 +6187,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** shar (×1)
 
 ### Lexikoneintrag: toror
 
@@ -5500,6 +6204,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kal (×1)
+- **Rechte Nachbarn (Top 8):** dalydal (×1), olaiin (×1)
 
 ### Lexikoneintrag: tshaiin
 
@@ -5515,6 +6221,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** sho (×1)
+- **Rechte Nachbarn (Top 8):** chkaiin (×1)
 
 ### Lexikoneintrag: tshdar
 
@@ -5530,6 +6238,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** shdor (×1)
 
 ### Lexikoneintrag: tsheoarom
 
@@ -5545,6 +6255,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** shor (×1)
 
 ### Lexikoneintrag: tsho
 
@@ -5560,6 +6272,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sho (×1), chol (×1), pchedy (×1)
+- **Rechte Nachbarn (Top 8):** qof (×1), chotshol (×1), daiin (×1), qotshy (×1), lteam (×1)
 
 ### Lexikoneintrag: tshoiin
 
@@ -5575,6 +6289,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** cheor (×1)
 
 ### Lexikoneintrag: tshokeody
 
@@ -5590,6 +6306,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** qokedy (×1)
 
 ### Lexikoneintrag: tshol
 
@@ -5605,6 +6323,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cpheey (×1)
+- **Rechte Nachbarn (Top 8):** schoal (×1), folchol (×1), ykor (×1), shor (×1), kar (×1), dal (×1)
 
 ### Lexikoneintrag: tshy
 
@@ -5620,6 +6340,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shy (×1), dchy (×1), qokchy (×1), lshechy (×1)
+- **Rechte Nachbarn (Top 8):** shody (×1), kchol (×1), oky (×1), cphaiin (×1), qokeedy (×1)
 
 ### Lexikoneintrag: tchy
 
@@ -5635,6 +6357,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otchy (×3), y (×2), ckhochy (×1), cthey (×1), ytey (×1), kchy (×1), chey (×1), dy (×1)
+- **Rechte Nachbarn (Top 8):** koraiin (×1), ckham (×1), kaiin (×1), dar (×1), ky (×1), qotchy (×1), chol (×1), qoky (×1)
 
 ### Lexikoneintrag: ychair
 
@@ -5650,6 +6374,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** cthol (×1)
 
 ### Lexikoneintrag: ychekchy
 
@@ -5665,6 +6391,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** cthy (×1), kchaiin (×1)
 
 ### Lexikoneintrag: ycheol
 
@@ -5680,6 +6408,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kaiin (×1)
+- **Rechte Nachbarn (Top 8):** shol (×1), chol (×1), daid (×1), kain (×1), okal (×1), sholdy (×1), cheol (×1), cheody (×1)
 
 ### Lexikoneintrag: ychody
 
@@ -5695,6 +6425,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chotom (×1), chey (×1)
 
 ### Lexikoneintrag: ychoees
 
@@ -5710,6 +6442,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** ykchy (×1)
 
 ### Lexikoneintrag: ychol
 
@@ -5726,6 +6460,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ychos (×1)
+- **Rechte Nachbarn (Top 8):** chol (×2), ckhor (×1), daiin (×1), oir (×1), dor (×1), okal (×1), chs (×1), olkeeoldy (×1)
 
 ### Lexikoneintrag: ychom
 
@@ -5741,6 +6477,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** cheod (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: ychor
 
@@ -5756,6 +6494,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chor (×2), cthy (×2), chshoty (×1), oky (×1), qokchol (×1), s (×1), ykchey (×1), ar (×1)
 
 ### Lexikoneintrag: ychtaiin
 
@@ -5771,6 +6511,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chor (×1)
 
 ### Lexikoneintrag: ydaiin
 
@@ -5786,6 +6528,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ol (×2), cthaiin (×1), sho (×1), daiin (×1), chy (×1), aldaiin (×1), qkoy (×1), ytolaiin (×1)
+- **Rechte Nachbarn (Top 8):** olchy (×1), cheor (×1), cho (×1), okeey (×1), chckhy (×1), cphom (×1), qockhey (×1), shody (×1)
 
 ### Lexikoneintrag: ydain
 
@@ -5801,6 +6545,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R3, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kol (×1), shotchy (×1), daiin (×1), lo (×1)
+- **Rechte Nachbarn (Top 8):** cphesaiin (×1), yky (×1), cthey (×1), shey (×1)
 
 ### Lexikoneintrag: ydals
 
@@ -5816,6 +6562,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** ckhor (×1)
 
 ### Lexikoneintrag: ydam
 
@@ -5831,6 +6579,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** cheor (×1)
+- **Rechte Nachbarn (Top 8):** shody (×1)
 
 ### Lexikoneintrag: ydl
 
@@ -5846,6 +6596,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** ykcho (×1)
+- **Rechte Nachbarn (Top 8):** dar (×1)
 
 ### Lexikoneintrag: yees
 
@@ -5861,6 +6613,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** ykchol (×1)
 
 ### Lexikoneintrag: yfodain
 
@@ -5876,6 +6630,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** pdychoiin (×1)
+- **Rechte Nachbarn (Top 8):** otyshy (×1)
 
 ### Lexikoneintrag: ykaiin
 
@@ -5891,6 +6647,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R3, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otaiin (×3), or (×2), daiin (×2), chor (×1), cheor (×1), sos (×1), ykor (×1), cthor (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), s (×2), dar (×2), otal (×2), or (×2), shod (×1), cheol (×1), qotchy (×1)
 
 ### Lexikoneintrag: ykair
 
@@ -5906,6 +6664,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), choky (×1), tol (×1), chody (×1), teol (×1), qokeey (×1)
+- **Rechte Nachbarn (Top 8):** ytchdam (×1), y (×1), cheky (×1), shey (×1), paiir (×1), olkchey (×1), xar (×1)
 
 ### Lexikoneintrag: ykam
 
@@ -5921,6 +6681,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ytor (×1), chekeedy (×1), aiin (×1), daiin (×1), ypchedy (×1)
+- **Rechte Nachbarn (Top 8):** s (×1)
 
 ### Lexikoneintrag: ykar
 
@@ -5936,6 +6698,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ar (×3), chol (×2), qokaiin (×2), dy (×1), loees (×1), y (×1), chdy (×1), sheody (×1)
+- **Rechte Nachbarn (Top 8):** ol (×2), or (×2), al (×2), cheky (×1), aiin (×1), chdy (×1), olkedaiin (×1), chef (×1)
 
 ### Lexikoneintrag: ykchaiin
 
@@ -5951,6 +6715,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qokchol (×1)
+- **Rechte Nachbarn (Top 8):** yty (×1)
 
 ### Lexikoneintrag: ykcheor
 
@@ -5966,6 +6732,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dor (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), odal (×1), sheeod (×1)
 
 ### Lexikoneintrag: ykchol
 
@@ -5981,6 +6749,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** yoar (×1), okeor (×1), yees (×1), qokedy (×1), qokaiin (×1)
+- **Rechte Nachbarn (Top 8):** dar (×1), okain (×1), oty (×1), kar (×1), dor (×1), qockhy (×1)
 
 ### Lexikoneintrag: ykcholy
 
@@ -5996,6 +6766,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** qoty (×1)
 
 ### Lexikoneintrag: ykchor
 
@@ -6011,6 +6783,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chaiin (×1), chol (×1), cphaiin (×1)
+- **Rechte Nachbarn (Top 8):** dair (×1), chordy (×1), chor (×1), otchy (×1), chokchy (×1)
 
 ### Lexikoneintrag: ykchy
 
@@ -6026,6 +6800,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dam (×1), shy (×1), ytshy (×1), dytchy (×1), chydy (×1), schar (×1), ychoees (×1), qokchos (×1)
+- **Rechte Nachbarn (Top 8):** kchom (×1), dain (×1), qotey (×1), kchy (×1), ky (×1), dy (×1), chckhy (×1), qol (×1)
 
 ### Lexikoneintrag: ykeechy
 
@@ -6041,6 +6817,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** dy (×1), dchy (×1)
+- **Rechte Nachbarn (Top 8):** okeedy (×1), dchyky (×1), qokeedy (×1)
 
 ### Lexikoneintrag: ykeedy
 
@@ -6056,6 +6834,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), oloy (×1), qokedy (×1), chl (×1), ykeod (×1), dshey (×1), otaiin (×1), chcpheor (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×2), qokeedy (×2), olchedy (×1), chckhy (×1), chekeedy (×1), chees (×1), chet (×1), dar (×1)
 
 ### Lexikoneintrag: ykeor
 
@@ -6072,6 +6852,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cheoees (×1), chees (×1), qekor (×1), qokcheol (×1), otechy (×1)
+- **Rechte Nachbarn (Top 8):** ytaiin (×1), chol (×1), shy (×1), otol (×1), secheeol (×1), dar (×1), dor (×1)
 
 ### Lexikoneintrag: ykoaiin
 
@@ -6087,6 +6869,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ckhol (×1), ypair (×1)
+- **Rechte Nachbarn (Top 8):** s (×1), ydoly (×1)
 
 ### Lexikoneintrag: ykoiin
 
@@ -6102,6 +6886,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** otol (×1)
+- **Rechte Nachbarn (Top 8):** shol (×1), cthor (×1), cheor (×1)
 
 ### Lexikoneintrag: yoar
 
@@ -6117,6 +6903,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** darodsf (×1)
+- **Rechte Nachbarn (Top 8):** ykchol (×1)
 
 ### Lexikoneintrag: yodaiin
 
@@ -6132,6 +6920,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** cthy (×1)
 
 ### Lexikoneintrag: ypchor
 
@@ -6147,6 +6937,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dy (×1), pchor (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), aiin (×1)
 
 ### Lexikoneintrag: yshdal
 
@@ -6162,6 +6954,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** shedy (×1)
+- **Rechte Nachbarn (Top 8):** dal (×1)
 
 ### Lexikoneintrag: ysheol
 
@@ -6177,6 +6971,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sheey (×1)
+- **Rechte Nachbarn (Top 8):** chor (×1), keechey (×1)
 
 ### Lexikoneintrag: ysheor
 
@@ -6192,6 +6988,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** or (×1)
+- **Rechte Nachbarn (Top 8):** chor (×1), ol (×1), cheey (×1), aiin (×1)
 
 ### Lexikoneintrag: ysho
 
@@ -6207,6 +7005,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** taiin (×1), otshy (×1), sho (×1), qokeeol (×1)
 
 ### Lexikoneintrag: ytaiin
 
@@ -6222,6 +7022,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** odaiin (×2), oky (×2), ytaiin (×2), otaiin (×2), ykeor (×1), chol (×1), d (×1), saiin (×1)
+- **Rechte Nachbarn (Top 8):** otar (×2), ytaiin (×2), dar (×1), okchody (×1), ol (×1), qotaiin (×1), dy (×1), qotchol (×1)
 
 ### Lexikoneintrag: ytal
 
@@ -6237,6 +7039,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthor (×1), chor (×1), or (×1), qodal (×1), alchy (×1), tal (×1), alar (×1), alkeain (×1)
+- **Rechte Nachbarn (Top 8):** y (×1), chol (×1), shor (×1), cheodar (×1), dal (×1), ytar (×1), aiin (×1), chor (×1)
 
 ### Lexikoneintrag: ytalar
 
@@ -6252,6 +7056,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** arary (×1)
+- **Rechte Nachbarn (Top 8):** cham (×1)
 
 ### Lexikoneintrag: ytar
 
@@ -6267,6 +7073,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otar (×2), cheolky (×2), ytor (×1), qotor (×1), ok (×1), ytal (×1), dcholy (×1), okchody (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×2), ytory (×2), qokeol (×2), aiin (×2), ytchor (×1), sheody (×1), ochor (×1), olchokal (×1)
 
 ### Lexikoneintrag: ytchar
 
@@ -6296,6 +7104,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R28, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** okeol (×1)
 
 ### Lexikoneintrag: ytchey
 
@@ -6311,6 +7121,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), shocthy (×1), y (×1), qo (×1), ykar (×1), ykeeshy (×1), cth (×1)
+- **Rechte Nachbarn (Top 8):** pshod (×1), cthor (×1), chol (×1), dam (×1), shckhh (×1), keeochy (×1), cheotam (×1), yteey (×1)
 
 ### Lexikoneintrag: ytchody
 
@@ -6326,6 +7138,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** do (×1), daiin (×1), qod (×1), dal (×1)
+- **Rechte Nachbarn (Top 8):** chot (×1), tcholol (×1), dchol (×1), s (×1)
 
 ### Lexikoneintrag: ytchol
 
@@ -6341,6 +7155,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otchyky (×1), dshor (×1), kchedy (×1), oly (×1)
+- **Rechte Nachbarn (Top 8):** otam (×1), deey (×1), shy (×1), qoty (×1), sar (×1)
 
 ### Lexikoneintrag: ytchor
 
@@ -6356,6 +7172,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), osocthor (×1), ytar (×1), shol (×1), cthold (×1), yokor (×1), tsholol (×1), oky (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×1), chor (×1), y (×1), ytaiin (×1), opchory (×1), dary (×1), cthol (×1), saiin (×1)
 
 ### Lexikoneintrag: ytchy
 
@@ -6371,6 +7189,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chodair (×1), cthan (×1), daiin (×1), qodchy (×1), chol (×1), qoteeody (×1), ykshy (×1), orchor (×1)
+- **Rechte Nachbarn (Top 8):** tchor (×1), chey (×1), ytchoky (×1), otchor (×1), chyty (×1), dan (×1), qotshey (×1), chy (×1)
 
 ### Lexikoneintrag: yteam
 
@@ -6386,6 +7206,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R28, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** sheam (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: yteey
 
@@ -6401,6 +7223,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** shedy (×2), ar (×2), aiin (×2), r (×1), orair (×1), oeeed (×1), ochs (×1), opcheey (×1)
+- **Rechte Nachbarn (Top 8):** shody (×1), qokaim (×1), cheody (×1), teol (×1), cthor (×1), okeedy (×1), sheody (×1), chdy (×1)
 
 ### Lexikoneintrag: yteol
 
@@ -6416,6 +7240,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shey (×1), deey (×1), kchedar (×1), shor (×1), dair (×1), oteey (×1)
+- **Rechte Nachbarn (Top 8):** shody (×1), deaiin (×1), okchdy (×1), sheockhey (×1), chor (×1), ykeedy (×1)
 
 ### Lexikoneintrag: ytol
 
@@ -6431,6 +7257,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dor (×1), cthar (×1), dair (×1), qokchy (×1), qotol (×1), olky (×1), shor (×1), chteeor (×1)
+- **Rechte Nachbarn (Top 8):** sheol (×2), dayty (×1), dor (×1), chcthy (×1), doky (×1), daiin (×1), kchy (×1), otary (×1)
 
 ### Lexikoneintrag: ytor
 
@@ -6447,6 +7275,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotcho (×1), tchol (×1), shcthey (×1), ddy (×1), oty (×1), chkol (×1), dchytchy (×1), otcheor (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×2), qotol (×1), dain (×1), ykam (×1), ytar (×1), cheol (×1), s (×1), chdar (×1)
 
 ### Lexikoneintrag: ytsho
 
@@ -6462,6 +7292,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dshor (×1)
+- **Rechte Nachbarn (Top 8):** dain (×1), qockhy (×1)
 
 ### Lexikoneintrag: yty
 
@@ -6477,6 +7309,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dar (×2), qokchy (×1), chy (×1), or (×1), ykchaiin (×1), shokshor (×1), otoldy (×1), kchor (×1)
+- **Rechte Nachbarn (Top 8):** dy (×3), daiin (×2), cthal (×1), darody (×1), dol (×1), yty (×1), oty (×1), oky (×1)
 
 ### Lexikoneintrag: ycheey
 
@@ -6492,6 +7326,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** oky (×1), qokeey (×1), qotar (×1)
+- **Rechte Nachbarn (Top 8):** okay (×1), keeor (×1), kchy (×1), qolshedy (×1), okeedy (×1), tydaiin (×1), keeo (×1), ky (×1)
 
 ### Lexikoneintrag: chokain
 
@@ -6507,6 +7343,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** tchey (×1), oky (×1), cthey (×1), todaiin (×1), otcham (×1), ytaiin (×1), okaiin (×1), chckhy (×1)
+- **Rechte Nachbarn (Top 8):** otalal (×2), sheo (×1), keoky (×1), chol (×1), chocthy (×1), okain (×1), chckhal (×1), otain (×1)
 
 ### Lexikoneintrag: chokcheey
 
@@ -6522,6 +7360,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** sol (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1)
 
 ### Lexikoneintrag: chokchy
 
@@ -6537,6 +7377,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), daiir (×1), orchl (×1), cthy (×1), ky (×1), sotchaiin (×1), daiin (×1), qotchy (×1)
+- **Rechte Nachbarn (Top 8):** cphydy (×1), dor (×1), chol (×1), dy (×1), qokchocthor (×1), chckhol (×1), sho (×1), daiin (×1)
 
 ### Lexikoneintrag: chokeeo
 
@@ -6552,6 +7394,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qokeeen (×1)
+- **Rechte Nachbarn (Top 8):** r (×1)
 
 ### Lexikoneintrag: chokeor
 
@@ -6567,6 +7411,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** dal (×1)
 
 ### Lexikoneintrag: choky
 
@@ -6582,6 +7428,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×3), otol (×2), daiin (×2), saiin (×2), kshor (×1), qoty (×1), doiin (×1), koiin (×1)
+- **Rechte Nachbarn (Top 8):** chol (×4), qotchdy (×2), os (×1), cthy (×1), shol (×1), ykair (×1), okshy (×1), dchy (×1)
 
 ### Lexikoneintrag: daiidal
 
@@ -6597,6 +7445,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dchey (×1)
+- **Rechte Nachbarn (Top 8):** dam (×1)
 
 ### Lexikoneintrag: daiidy
 
@@ -6612,6 +7462,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×1), al (×1), chepchy (×1), checkhy (×1), dalchdy (×1)
+- **Rechte Nachbarn (Top 8):** qotchol (×1), dcheckhey (×1), shol (×1), olchedy (×1)
 
 ### Lexikoneintrag: daiiin
 
@@ -6627,6 +7479,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×2), otol (×1), shy (×1), chty (×1), qotshey (×1), sho (×1), daiin (×1), oky (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×2), chckhoy (×1), chees (×1), daiin (×1), dain (×1), okar (×1), ol (×1), c (×1)
 
 ### Lexikoneintrag: daiim
 
@@ -6642,6 +7496,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokshol (×1), ckheeey (×1), okeeo (×1), aii (×1), ykeeo (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1), sheey (×1)
 
 ### Lexikoneintrag: daiindy
 
@@ -6657,6 +7513,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** char (×1), ore (×1), oteol (×1)
+- **Rechte Nachbarn (Top 8):** ytam (×1), saiin (×1)
 
 ### Lexikoneintrag: daiinol
 
@@ -6672,6 +7530,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: daiity
 
@@ -6687,6 +7547,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dshey (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: dala
 
@@ -6702,6 +7564,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dar (×1)
+- **Rechte Nachbarn (Top 8):** qotolo (×1)
 
 ### Lexikoneintrag: dalchy
 
@@ -6717,6 +7581,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×1), shaly (×1)
+- **Rechte Nachbarn (Top 8):** dyky (×1), oteom (×1), kolky (×1)
 
 ### Lexikoneintrag: daldalol
 
@@ -6732,6 +7598,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** saiinchy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: daldy
 
@@ -6747,6 +7615,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ol (×2), okchal (×1), dais (×1), kair (×1), olkeal (×1), ckhey (×1), dcheeky (×1), sheetey (×1)
+- **Rechte Nachbarn (Top 8):** dalor (×1), otalar (×1), qokair (×1), qotal (×1), chedy (×1), qokeedy (×1), shody (×1), okeor (×1)
 
 ### Lexikoneintrag: dalor
 
@@ -6762,6 +7632,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chy (×1), chckhy (×1), chedy (×1), daldy (×1), oleeam (×1), otalal (×1), raiin (×1), qckhy (×1)
+- **Rechte Nachbarn (Top 8):** shan (×1), dy (×1), aithy (×1), cheol (×1), chy (×1), orar (×1), aiin (×1), olaiin (×1)
 
 ### Lexikoneintrag: dalory
 
@@ -6777,6 +7649,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** ykyka (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: daly
 
@@ -6792,6 +7666,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cheky (×2), chedy (×2), opeol (×2), rokyd (×1), aiiin (×1), dalteoshy (×1), qokchain (×1), dy (×1)
+- **Rechte Nachbarn (Top 8):** cheody (×1), sheet (×1), otchol (×1), okeeor (×1), cheom (×1), ar (×1), dalychs (×1), daiin (×1)
 
 ### Lexikoneintrag: doiir
 
@@ -6807,6 +7683,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chtchor (×1), okol (×1), qotol (×1), okeey (×1), qopdal (×1), cheol (×1)
+- **Rechte Nachbarn (Top 8):** ody (×1), am (×1), cheekdam (×1), ol (×1), yteeo (×1), ofaiin (×1), shekcheor (×1)
 
 ### Lexikoneintrag: dolar
 
@@ -6822,6 +7700,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shaiin (×1), dairal (×1)
+- **Rechte Nachbarn (Top 8):** shy (×1)
 
 ### Lexikoneintrag: doldaiin
 
@@ -6837,6 +7717,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** doldy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: doldy
 
@@ -6852,6 +7734,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sholdy (×1), oteeody (×1)
+- **Rechte Nachbarn (Top 8):** doldaiin (×1), qotedy (×1)
 
 ### Lexikoneintrag: cholar
 
@@ -6867,6 +7751,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** dshor (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×1)
 
 ### Lexikoneintrag: chololy
 
@@ -6882,6 +7768,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qokol (×1)
+- **Rechte Nachbarn (Top 8):** s (×1)
 
 ### Lexikoneintrag: cholor
 
@@ -6897,6 +7785,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** shol (×1), chol (×1), ory (×1), chl (×1)
+- **Rechte Nachbarn (Top 8):** cphol (×1), chol (×1), oty (×1), sheees (×1)
 
 ### Lexikoneintrag: chols
 
@@ -6912,6 +7802,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** pshod (×1), cheol (×1), qokeedy (×1)
+- **Rechte Nachbarn (Top 8):** chodaiin (×1), cho (×1)
 
 ### Lexikoneintrag: chotshol
 
@@ -6927,6 +7819,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** tsho (×1), sho (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1), dam (×1)
 
 ### Lexikoneintrag: koldy
 
@@ -6942,6 +7836,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ol (×2), kchey (×1), chy (×1), otey (×1), chey (×1), okcheey (×1)
+- **Rechte Nachbarn (Top 8):** chetchaiin (×1), tchodaiin (×1)
 
 ### Lexikoneintrag: okoldy
 
@@ -6957,6 +7853,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** oky (×1), otedy (×1), s (×1), okoly (×1), qokeol (×1), dol (×1)
+- **Rechte Nachbarn (Top 8):** ol (×1), otar (×1), qokoly (×1), qkholdy (×1), qokedy (×1)
 
 ### Lexikoneintrag: oraiin
 
@@ -6972,6 +7870,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dol (×2), o (×2), ytchas (×1), oeor (×1), cheos (×1), qoear (×1), sar (×1), kar (×1)
+- **Rechte Nachbarn (Top 8):** chor (×2), okeady (×2), chkar (×1), tchar (×1), okeo (×1), cheam (×1), odain (×1), am (×1)
 
 ### Lexikoneintrag: orair
 
@@ -6987,6 +7887,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** lshaiir (×1), ysheey (×1), shckhy (×1), opair (×1), cheol (×1), cphor (×1)
+- **Rechte Nachbarn (Top 8):** shedy (×1), yteey (×1), oro (×1), karaim (×1), ot (×1), kol (×1)
 
 ### Lexikoneintrag: oral
 
@@ -7002,6 +7904,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** aiir (×2), s (×1), shty (×1), ctheor (×1), lteody (×1), oteedy (×1), al (×1), oto (×1)
+- **Rechte Nachbarn (Top 8):** r (×2), shor (×1), chor (×1), kechdy (×1), odam (×1)
 
 ### Lexikoneintrag: orchaiin
 
@@ -7017,6 +7921,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** shckhy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: oro
 
@@ -7032,6 +7938,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** or (×2), tchar (×1), orair (×1)
+- **Rechte Nachbarn (Top 8):** r (×1), ol (×1)
 
 ### Lexikoneintrag: ory
 
@@ -7047,6 +7955,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** qokes (×1), ykaiin (×1), okaldy (×1), otal (×1), shol (×1), ol (×1), saiin (×1), teol (×1)
+- **Rechte Nachbarn (Top 8):** dal (×1), cholor (×1), qokedy (×1), ctol (×1), okeey (×1), ctheey (×1)
 
 ### Lexikoneintrag: otaiin
 
@@ -7062,6 +7972,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** okaiin (×7), aiin (×6), daiin (×4), otaiin (×4), shedy (×3), qokaiin (×3), chol (×2), or (×2)
+- **Rechte Nachbarn (Top 8):** otal (×7), otain (×5), otaiin (×4), al (×4), shedy (×4), ykaiin (×3), otar (×3), ol (×3)
 
 ### Lexikoneintrag: otaiir
 
@@ -7077,6 +7989,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otol (×1), dair (×1), aildy (×1), ycheey (×1)
+- **Rechte Nachbarn (Top 8):** otchos (×1), otosy (×1), ar (×1), otaiin (×1)
 
 ### Lexikoneintrag: otain
 
@@ -7092,6 +8006,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** otaiin (×5), qokain (×3), shedy (×3), otain (×3), oteey (×3), aiin (×3), chckhy (×2), daiin (×2)
+- **Rechte Nachbarn (Top 8):** ar (×6), shedy (×5), okar (×3), otain (×3), otal (×3), chey (×3), chckhy (×2), ytam (×2)
 
 ### Lexikoneintrag: otal
 
@@ -7107,6 +8023,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** otaiin (×7), daiin (×6), qokaiin (×4), qokedy (×3), otain (×3), qotar (×3), qokal (×3), qokain (×3)
+- **Rechte Nachbarn (Top 8):** chedy (×6), ol (×4), dain (×3), qokal (×3), al (×3), shedy (×3), or (×3), dam (×2)
 
 ### Lexikoneintrag: otalef
 
@@ -7123,6 +8041,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** as (×1)
 
 ### Lexikoneintrag: otam
 
@@ -7138,6 +8058,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×4), otam (×3), otar (×3), aiin (×2), otal (×2), qokaiin (×2), char (×1), cthor (×1)
+- **Rechte Nachbarn (Top 8):** otam (×3), cthom (×1), sham (×1), cham (×1), ot (×1), oteodar (×1), chotam (×1), olaiin (×1)
 
 ### Lexikoneintrag: otchal
 
@@ -7153,6 +8075,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×1), ychear (×1), daiir (×1)
+- **Rechte Nachbarn (Top 8):** ypchaiin (×1), chor (×1), chchsty (×1)
 
 ### Lexikoneintrag: otcham
 
@@ -7168,6 +8092,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** tchor (×1), chopchol (×1), chocthy (×1), otalal (×1), ykchdy (×1), lcheol (×1), shody (×1)
+- **Rechte Nachbarn (Top 8):** chor (×1), yaiir (×1), chokain (×1), ol (×1)
 
 ### Lexikoneintrag: otchdal
 
@@ -7183,6 +8109,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ytshy (×1), opchy (×1)
+- **Rechte Nachbarn (Top 8):** dchal (×1), or (×1)
 
 ### Lexikoneintrag: otcho
 
@@ -7198,6 +8126,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dchor (×1), shy (×1), tchey (×1), qokchod (×1), oty (×1), tesaiin (×1)
+- **Rechte Nachbarn (Top 8):** dar (×3), dain (×1), kchy (×1), r (×1), keey (×1), tchy (×1), qot (×1), lkaiin (×1)
 
 ### Lexikoneintrag: otchody
 
@@ -7213,6 +8143,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sheoldam (×1), chody (×1), tedy (×1), otadal (×1)
+- **Rechte Nachbarn (Top 8):** ol (×1), qotchy (×1), ytchdy (×1), xx (×1), chokchy (×1)
 
 ### Lexikoneintrag: otchol
 
@@ -7228,6 +8160,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** dor (×2), daiin (×2), okchoy (×1), cheotol (×1), chol (×1), dsholdy (×1), qopchy (×1), chodal (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), chol (×2), chal (×2), ol (×2), chocthy (×1), qodaiin (×1), dain (×1), ot (×1)
 
 ### Lexikoneintrag: otchom
 
@@ -7243,6 +8177,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** chom (×1)
+- **Rechte Nachbarn (Top 8):** oporar (×1)
 
 ### Lexikoneintrag: otchor
 
@@ -7258,6 +8194,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), chkoldy (×1), ytchy (×1), pchraiin (×1), oldal (×1), otchor (×1), qotchy (×1), kchol (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×2), chan (×1), ol (×1), choaiin (×1), dy (×1), qokchor (×1), chor (×1), chpchol (×1)
 
 ### Lexikoneintrag: otchy
 
@@ -7273,6 +8211,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthy (×2), ol (×2), otar (×2), qotedy (×2), char (×1), kchey (×1), dain (×1), qotor (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), tchy (×3), otoraiin (×2), chor (×1), qotchody (×1), cheody (×1), cthodyko (×1), kchod (×1)
 
 ### Lexikoneintrag: oteol
 
@@ -7288,6 +8228,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), qokain (×2), otairin (×1), otor (×1), kor (×1), shotol (×1), old (×1), yteody (×1)
+- **Rechte Nachbarn (Top 8):** okan (×1), chol (×1), ain (×1), chekey (×1), okeey (×1), cholkal (×1), qokal (×1), ytedy (×1)
 
 ### Lexikoneintrag: otly
 
@@ -7303,6 +8245,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** ychykchy (×1)
+- **Rechte Nachbarn (Top 8):** kol (×1)
 
 ### Lexikoneintrag: otolam
 
@@ -7318,6 +8262,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: otor
 
@@ -7333,6 +8279,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sho (×2), oqotar (×1), yky (×1), cheo (×1), folchol (×1), fchokshy (×1), oksho (×1), qokaldy (×1)
+- **Rechte Nachbarn (Top 8):** chy (×2), cthory (×1), cfhy (×1), chody (×1), oteol (×1), cheeor (×1), shol (×1), sheol (×1)
 
 ### Lexikoneintrag: otosy
 
@@ -7348,6 +8296,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** otaiir (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: otshol
 
@@ -7363,6 +8313,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** qopchy (×1)
+- **Rechte Nachbarn (Top 8):** dy (×1), qokchol (×1)
 
 ### Lexikoneintrag: otshor
 
@@ -7378,6 +8330,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** olsar (×1)
 
 ### Lexikoneintrag: otytchy
 
@@ -7393,6 +8347,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** daiin (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1)
 
 ### Lexikoneintrag: pchodol
 
@@ -7408,6 +8364,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
+- **Linke Nachbarn (Top 8):** chorchy (×1)
+- **Rechte Nachbarn (Top 8):** chopchal (×1), chor (×1)
 
 ### Lexikoneintrag: pchy
 
@@ -7423,6 +8381,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kchey (×1), kcheol (×1), ytechy (×1)
+- **Rechte Nachbarn (Top 8):** cpharom (×1), schey (×1), otey (×1)
 
 ### Lexikoneintrag: pocheody
 
@@ -7438,6 +8398,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** qopchey (×1)
 
 ### Lexikoneintrag: saiin
 
@@ -7453,6 +8415,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R8, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
+- **Linke Nachbarn (Top 8):** qoky (×5), chckhy (×3), sy (×2), oteey (×2), qokeedy (×2), qokaiin (×2), cheol (×2), cho (×2)
+- **Rechte Nachbarn (Top 8):** shedy (×4), or (×4), ol (×4), chey (×4), shey (×4), chedy (×3), chcphy (×2), ar (×2)
 
 ### Lexikoneintrag: saraiir
 
@@ -7468,6 +8432,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chekedy (×1)
 
 ### Lexikoneintrag: sary
 
@@ -7483,6 +8449,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sary (×2), odaiin (×1), otedy (×1), sal (×1), sy (×1), chokeey (×1), otosey (×1), oteotey (×1)
+- **Rechte Nachbarn (Top 8):** sary (×2), shor (×1), etedy (×1), okoral (×1), yteos (×1), okar (×1)
 
 ### Lexikoneintrag: sheodaiin
 
@@ -7498,6 +8466,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sheod (×1), dal (×1), okaiin (×1), sheedal (×1), sheody (×1)
+- **Rechte Nachbarn (Top 8):** shodaiin (×1), sheokeol (×1), choar (×1), qoteoar (×1)
 
 ### Lexikoneintrag: sheoldam
 
@@ -7513,6 +8483,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** or (×1)
+- **Rechte Nachbarn (Top 8):** otchody (×1)
 
 ### Lexikoneintrag: sheoltey
 
@@ -7528,6 +8500,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** B
+- **Linke Nachbarn (Top 8):** pchshy (×1), okeedy (×1)
+- **Rechte Nachbarn (Top 8):** shopolchedy (×1), cheor (×1)
 
 ### Lexikoneintrag: shoaiin
 
@@ -7543,6 +8517,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kaiin (×1), qoforom (×1), okeey (×1), olkeedy (×1)
+- **Rechte Nachbarn (Top 8):** okol (×1), tchey (×1), ckhhey (×1), cheeody (×1)
 
 ### Lexikoneintrag: olsho
 
@@ -7558,6 +8534,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** s (×1), olaiin (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×1), qokol (×1), lsair (×1)
 
 ### Lexikoneintrag: shockho
 
@@ -7573,6 +8551,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** sho (×1)
+- **Rechte Nachbarn (Top 8):** ckhy (×1)
 
 ### Lexikoneintrag: shocthy
 
@@ -7588,6 +8568,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ykch (×1), dchckhy (×1), shockhy (×1), chokshy (×1), cheol (×1), psheody (×1), dy (×1), okol (×1)
+- **Rechte Nachbarn (Top 8):** tol (×1), opchy (×1), sho (×1), ytchey (×1), otoldy (×1), shor (×1), qodaiin (×1), ykeody (×1)
 
 ### Lexikoneintrag: shoiin
 
@@ -7603,6 +8585,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qotchytor (×1), chopol (×1), chkaiin (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×2), chor (×1), cheody (×1), qotchey (×1), qokar (×1)
 
 ### Lexikoneintrag: shokal
 
@@ -7618,6 +8602,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** skaiin (×1), oteodaiin (×1), dalar (×1), shedy (×1)
+- **Rechte Nachbarn (Top 8):** chockhy (×1), otey (×1), dy (×1), keedy (×1)
 
 ### Lexikoneintrag: shokchy
 
@@ -7633,6 +8619,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** ytchoy (×1), chodaiin (×1), chol (×1), ockhol (×1), tol (×1), otchdy (×1), opchepy (×1)
+- **Rechte Nachbarn (Top 8):** cphody (×1), chor (×1), qokaiin (×1), kol (×1), opaiin (×1), chteey (×1), shckhey (×1)
 
 ### Lexikoneintrag: sholo
 
@@ -7648,6 +8636,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** chor (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: shosaiin
 
@@ -7663,6 +8653,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** opchey (×1), cthscthain (×1), qokeey (×1), otar (×1)
+- **Rechte Nachbarn (Top 8):** r (×1), chocthey (×1), tchor (×1), qokaiin (×1), chckhy (×1)
 
 ### Lexikoneintrag: shot
 
@@ -7678,6 +8670,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthshot (×1), shol (×1), shdy (×1)
+- **Rechte Nachbarn (Top 8):** sho (×1), shol (×1), ytchy (×1)
 
 ### Lexikoneintrag: shotoly
 
@@ -7693,6 +8687,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** chkoldy (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: shoty
 
@@ -7708,6 +8704,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** sy (×1), chod (×1), shor (×1), otchaiin (×1), shan (×1), dain (×1), otaly (×1), oto (×1)
+- **Rechte Nachbarn (Top 8):** dy (×1), chody (×1), qoky (×1), chshy (×1), chkol (×1), s (×1), otey (×1)
 
 ### Lexikoneintrag: sotchaiin
 
@@ -7723,6 +8721,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** chokchy (×1)
 
 ### Lexikoneintrag: sholol
 
@@ -7738,6 +8738,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dair (×1)
+- **Rechte Nachbarn (Top 8):** oldal (×1)
 
 ### Lexikoneintrag: sholor
 
@@ -7753,6 +8755,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** sheor (×1)
+- **Rechte Nachbarn (Top 8):** or (×1)
 
 ### Lexikoneintrag: sholy
 
@@ -7768,6 +8772,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×1), olchy (×1), chofchol (×1), qotaiin (×1)
+- **Rechte Nachbarn (Top 8):** sheaiin (×1), otaly (×1), qotaiin (×1)
 
 ### Lexikoneintrag: aiior
 
@@ -7782,6 +8788,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 1
+- **Linke Nachbarn (Top 8):** ol (×1)
+- **Rechte Nachbarn (Top 8):** oloro (×1)
 
 ### Lexikoneintrag: chain
 
@@ -7797,6 +8805,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×2), dy (×2), s (×1), cho (×1), chan (×1), tochon (×1), qor (×1), chotar (×1)
+- **Rechte Nachbarn (Top 8):** shol (×2), qokain (×2), daiin (×1), dein (×1), deeaiir (×1), cthor (×1), shan (×1), cthorchy (×1)
 
 ### Lexikoneintrag: chal
 
@@ -7809,9 +8819,12 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f3r P.4 (H/C/D/F 4/4, Erstbeleg), f8r P3.20 (H/C/F 3/3), f8v P.12 (H/C/F/U 4/4), f23r, f23v, f42r, f58r, f68v3, f70r2, f71v, f75r, f76r, f77v, f81v, f83v, f84v, f86v6, f103r, f104r, f107r, f108r, f108v, f111r, f111v, f113r, f116r
+- **Aliase:** kal
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chor (×2), odal (×2), otchol (×2), qokain (×2), qokaiin (×2), qokeey (×2), okal (×1), cheeotaiin (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×2), chedy (×2), cham (×1), dy (×1), otchm (×1), chaiin (×1), ykal (×1), qopaiim (×1)
 
 ### Lexikoneintrag: chary
 
@@ -7827,6 +8840,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×1), shod (×1), ety (×1), otaiin (×1), chedy (×1), oraiin (×1)
+- **Rechte Nachbarn (Top 8):** oteory (×1)
 
 ### Lexikoneintrag: chodl
 
@@ -7842,6 +8857,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** dy (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1)
 
 ### Lexikoneintrag: dain
 
@@ -7857,6 +8874,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
+- **Linke Nachbarn (Top 8):** daiin (×8), chol (×5), ol (×4), cheo (×4), chey (×3), dy (×3), otal (×3), qokal (×3)
+- **Rechte Nachbarn (Top 8):** chey (×9), daiin (×6), chedy (×6), al (×4), ol (×4), ar (×3), chckhy (×3), chol (×3)
 
 ### Lexikoneintrag: damo
 
@@ -7872,6 +8891,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** shom (×1), oky (×1), okeey (×1)
+- **Rechte Nachbarn (Top 8):** —
 
 ### Lexikoneintrag: dan
 
@@ -7887,6 +8908,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chol (×2), cthar (×1), okain (×1), ytchaiin (×1), shan (×1), cphar (×1), ytchy (×1), cthy (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×1), ytchaiin (×1), olsaiin (×1), y (×1), dain (×1), ol (×1)
 
 ### Lexikoneintrag: darchor
 
@@ -7902,6 +8925,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** qo (×1)
+- **Rechte Nachbarn (Top 8):** do (×1)
 
 ### Lexikoneintrag: dary
 
@@ -7917,6 +8942,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qokal (×2), chyty (×1), okaldy (×1), ytchor (×1), dytchor (×1), ody (×1), kol (×1), dal (×1)
+- **Rechte Nachbarn (Top 8):** ytoldy (×1), taros (×1), okees (×1), dar (×1), otor (×1), dalo (×1), qotal (×1), dary (×1)
 
 ### Lexikoneintrag: dydyd
 
@@ -7932,6 +8959,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R25
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** pshol (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×1)
 
 ### Lexikoneintrag: keey
 
@@ -7947,6 +8976,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R15, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chey (×5), ol (×4), shol (×2), al (×2), dchey (×2), chol (×2), okeey (×2), ar (×2)
+- **Rechte Nachbarn (Top 8):** qokeey (×3), qokain (×3), dal (×2), daiin (×2), keey (×1), shar (×1), cheo (×1), choty (×1)
 
 ### Lexikoneintrag: pysaiinor
 
@@ -7962,6 +8993,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** ofchar (×1)
 
 ### Lexikoneintrag: shodaiin
 
@@ -7977,6 +9010,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R30, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** al (×1), pcheoldom (×1), chokody (×1), daiin (×1), sheodaiin (×1), shol (×1), todaiin (×1), sheor (×1)
+- **Rechte Nachbarn (Top 8):** chol (×1), qopchor (×1), qoty (×1), oksholshol (×1), chtol (×1), qotchar (×1), qotea (×1), chetshedy (×1)
 
 ### Lexikoneintrag: shodain
 
@@ -7992,6 +9027,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2, R40, R41, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** okan (×1), aiin (×1), ol (×1), ctheos (×1)
+- **Rechte Nachbarn (Top 8):** sckhey (×1), shor (×1), qokar (×1), qokeeam (×1), cheal (×1)
 
 ### Lexikoneintrag: shorodo
 
@@ -8007,6 +9044,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** shy (×1)
 
 ### Lexikoneintrag: shydal
 
@@ -8022,6 +9061,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** sy (×1)
+- **Rechte Nachbarn (Top 8):** chdy (×1)
 
 ### Lexikoneintrag: torshor
 
@@ -8037,6 +9078,8 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
 - **Korpus:** A
+- **Linke Nachbarn (Top 8):** —
+- **Rechte Nachbarn (Top 8):** opchy (×1)
 
 ## V. Grammatik — Präfixe, Suffixe & Schemata
 
@@ -8188,6 +9231,13 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **EVA-Suffix:** -t
 - **Hebräisch:** תָּם
 - **Funktion:** „vollständig/ganz" — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden; Basisbeleg shot (sho+-t, 3 Folios, voller Konsens), regelmäßig weiter suffigiert (shoty, shotoly)
+- **Konfidenz-Bewertung:** 3
+
+### Grammatik-Suffix: -edy
+
+- **EVA-Suffix:** -edy
+- **Hebräisch:** +דִּי
+- **Funktion:** "von/dessen" — e-Vokalhelfer + genitivisch-relativisches -dy; exakte e-Parallele zum bestehenden -ody. Markiert das Wortende der wurzellosen Konnektivformen (qokedy, okedy, qokeedy, chekedy …). Korpus: 1603 Vorkommen / 223 Formen (H-Layer). Von initialem Verbal-/Nominalpräfix unabhängig.
 - **Konfidenz-Bewertung:** 3
 
 **Verb-Paradigma y+k+[Terminus] — 6 bestätigt + 3 Kandidaten**
@@ -8650,7 +9700,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Präfix-Hierarchie-Protokoll**
 - **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):; [d- Relativ (R45)] → [Konj.: o-/qo-] → [Präp.: l-/k-] → [Komp.: op-/of-] → [Basis]; **Ungültig:**; (a) Präp. direkt vor Konj. ohne Basiswurzel-Trennung; (b) > 2 geschichtete Präfixe aus verschiedenen Klassen; (c) sho- + positiver Prognoseterm im selben Token; Die hebräischen Klassen-Pendants ohne EVA-Realisierung (Konj. v-, Präp. b-/m-, Artikel ha-) sind im Korpus nicht belegt (b: 0, v: 9, ha-initial: 6 Vorkommen) und entfallen aus der Slot-Definition.
-- **Empirische Evidenz:** Ausnahme: qo-k--Kombination in Quire C (R33) ist validierte Einzelklasse; illegale Beispiele: l-o-[Wort] (Präp.+Konj.), o-qo-[Wort] (Doppel-Konj.), qo-k-ch-[Wort] (> 2 Präfix-Layer); neu: d-Relativpräfix (R45) bildet äußerste Schale; op-/of- (R48, Quire H) als Koordinatenmarker im astronomischen Register f58r P.26
+- **Empirische Evidenz:** Ausnahme: qo-k--Kombination in Quire C (R33) ist validierte Einzelklasse; illegale Beispiele: l-o-[Wort] (Präp.+Konj.), o-qo-[Wort] (Doppel-Konj.), qo-k-ch-[Wort] (> 2 Präfix-Layer); neu: d-Relativpräfix (R45) bildet äußerste Schale; op-/of- (R48, Quire H) als Koordinatenmarker im astronomischen Register f58r P.26; Korrektur (v9.7.11): qokedy, okedy und qokeedy sind entgegen der vorigen Fassung NICHT wurzellos — sie lösen über LEXICON_ALIASES bzw. bestehende Einträge auf (kedy als Alias von chedy "damit/um zu"; eedy als eigenständiger Eintrag "kein Licht von"); die Wurzellose Konnektivformel (Präfixkette + Relativ-/Genitiv-Suffix -dy/-edy/-ody OHNE lexikalische Basiswurzel, kompositionell als Konjunktions-/Präpositions-Gloss + "von/dessen" gelesen, NICHT lexikalisiert) bleibt als Mechanismus gültig, greift nach Bereinigung der Alias-Lücke im aktuellen Korpus-Sample derzeit aber bei keinem gesicherten Token mehr als führende Lesart (Auffangnetz, s. cut.py R41_PREFIX_GLOSS/_connective_candidates, CUT-Rang stets unterhalb jeder Wurzel-basierten Lesart). Reziproke Kollokation (neighbors v9.7.10) bleibt als unabhängiger Beleg für ein produktives Konnektiv-Register gültig, unabhängig von der Wurzelfrage: Partikel chedy/shedy ⇄ qok-/ok-Formen (shedy→qokedy 21/qokaiin 18/qokeedy 16; qol↔chedy 22/14).
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -9306,30 +10356,30 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 
 | Lauf | Wörter | FP-Rate | ★★★ FP | Lex.-Treffer | ★★ (Deckel) | Ungültig (R41) | D1 | D2 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 50 | 18 % | 9 | 0 | 37 | 4 | 3 | 0 |
-| 2 | 50 | 0 % | 0 | 0 | 49 | 1 | 2 | 0 |
-| 3 | 50 | 8 % | 4 | 0 | 44 | 2 | 1 | 0 |
+| 1 | 50 | 18 % | 9 | 0 | 39 | 2 | 3 | 0 |
+| 2 | 50 | 10 % | 5 | 0 | 45 | 0 | 2 | 0 |
+| 3 | 50 | 12 % | 6 | 0 | 42 | 2 | 1 | 0 |
 | 4 | 50 | 12 % | 6 | 0 | 44 | 0 | 0 | 1 |
-| 5 | 50 | 6 % | 3 | 0 | 41 | 6 | 0 | 0 |
+| 5 | 50 | 12 % | 6 | 0 | 41 | 3 | 0 | 0 |
 | 6 | 50 | 8 % | 4 | 0 | 44 | 2 | 0 | 1 |
-| 7 | 50 | 16 % | 8 | 0 | 38 | 4 | 0 | 1 |
-| 8 | 50 | 10 % | 5 | 0 | 40 | 5 | 1 | 0 |
-| 9 | 50 | 4 % | 2 | 0 | 45 | 3 | 1 | 0 |
-| 10 | 50 | 4 % | 2 | 0 | 42 | 6 | 0 | 0 |
+| 7 | 50 | 16 % | 8 | 0 | 41 | 1 | 0 | 2 |
+| 8 | 50 | 16 % | 8 | 0 | 39 | 3 | 1 | 0 |
+| 9 | 50 | 8 % | 4 | 0 | 44 | 2 | 1 | 0 |
+| 10 | 50 | 6 % | 3 | 0 | 42 | 5 | 0 | 0 |
 
 
 ### Deskriptive Statistik
 
 | Kennzahl | Wert |
 | --- | --- |
-| Mittelwert | 8.6 % |
-| Standardabweichung | ±5.3 % |
-| Minimum | 0 % |
+| Mittelwert | 11.8 % |
+| Standardabweichung | ±3.7 % |
+| Minimum | 6 % |
 | Maximum | 18 % |
-| Läufe über Abbruchschwelle (> 15 %) | 2 / 10 |
-| Läufe in Warnzone (11–15 %) | 1 / 10 |
-| Läufe im Zielkorridor (≤ 10 %) | 7 / 10 |
-| Abstand Mittelwert → Abbruchschwelle (15 %) | -6.4 PP |
+| Läufe über Abbruchschwelle (> 15 %) | 3 / 10 |
+| Läufe in Warnzone (11–15 %) | 3 / 10 |
+| Läufe im Zielkorridor (≤ 10 %) | 4 / 10 |
+| Abstand Mittelwert → Abbruchschwelle (15 %) | -3.2 PP |
 
 
 ### Entropie-Benchmark
@@ -9358,7 +10408,7 @@ _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen
 
 ### Befund
 
-✓ **Protokoll BESTANDEN:** Mittlere FP-Rate 8.6 % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.
+⚠ **Protokoll BESTANDEN MIT WARNUNG:** Mittlere FP-Rate 11.8 % — Warnzone (11–15 %). Systembeobachtung aktiv; keine Sofortmaßnahme erforderlich.
 ✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = -0.009 bit — Toleranzband ±0.2 bit eingehalten. Die Grammatikregeln erklären die statistische Kompression.
 
 ## IX. Verankerte Referenz-Sequenzen
@@ -10212,17 +11262,17 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 
 ## XIII. CUT-Test — Exklusivitätsmessung (OP5)
 
-Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln.
+Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln, **Phase 2b** prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen.
 
-**Seed:** 42 (reproduzierbar) · **Stichprobe:** 300 Tokens (231 distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für beide Phasen verwendet.
+**Seed:** 42 (reproduzierbar) · **Stichprobe:** 300 Tokens (231 distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für Phase 1 und 2 verwendet, Phase 2b sampelt echte Absatzsequenzen bis zum gleichen Token-Budget.
 
 ### Phase 1 — Lexikon-CUT: Aggregatmetriken
 
 | Kennzahl | Wert |
 | --- | --- |
-| TopGap-Median | 9 |
-| Top-1-Quote (TopGap > 20) | 40 % |
-| Ambiguitätsindex (∅ Kandidaten) | 0.7 |
+| TopGap-Median | 15 |
+| Top-1-Quote (TopGap > 20) | 47 % |
+| Ambiguitätsindex (∅ Kandidaten) | 0.8 |
 | N analysiert | 300 |
 | davon distinkte Typen | 231 |
 
@@ -10231,27 +11281,40 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 | Regel | Häufigkeit |
 | --- | --- |
-| R40 | 51 |
-| R42 | 12 |
-| R8 | 6 |
+| R40 | 64 |
+| R42 | 13 |
+| R8 | 7 |
 | R50 | 2 |
 | R4 | 1 |
 
 
 ### Phase 1 — Befund
 
-⚠ **Kritisch:** TopGap-Median 9 (≤ 15) — das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.
+⚠ **Kritisch:** TopGap-Median 15 (≤ 15) — das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.
 
 ### Phase 2 — Generativer CUT
 
-**Regelabdeckung:** R2, R40, R41 (3/60). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.
+**Regelabdeckung:** R2, R40, R41, R45, R65, D1/D2 (6/60). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.
 
 | Kennzahl | Wert |
 | --- | --- |
-| R41-Ablehnungsquote | 1.3 % |
+| Ablehnungsquote (R41/R65) | 1 % |
+| davon R41 | 2 |
+| davon R65 | 1 |
 | ∅ Branch-Count | 0.94 |
 | Tokens mit Verzweigung | 189 |
 | Gekappt (Suchraum > Limit) | 0 |
+
+
+### Phase 2b — Sequenzbasierter CUT (R19)
+
+**Sequenzregeln:** R19 (1/60). Anders als Phase 2 arbeitet dieser Test auf echten, geordneten Absatzsequenzen aus dem Korpus, da R19 inhärent von der Nachbarschaft zweier Tokens abhängt — R19 ist vollständig formalisiert (derselbe korpusvalidierte Detektor wie bei den Auto-Regelnachweisen).
+
+| Kennzahl | Wert |
+| --- | --- |
+| Absätze analysiert | 48 |
+| Tokens analysiert | 302 |
+| R19-Treffer | 6 |
 
 
 ## XIV. Offene Probleme und ungelöste Widersprüche
@@ -10296,7 +11359,7 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Entzifferungssystem ist ei
 
 Das Entzifferungssystem beschreibt 59 Grammatikregeln und 391 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
 
-_Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur. Zweiphasig: Phase 1 (Lexikon-CUT, sofort umsetzbar) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil. Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige EVA-Tokens — auch nicht lexikalisierte — durch grapheme-genaue Anwendung der tatsächlich maschinenlesbar codierten Regeln. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen — bei vollständiger R1–R30-Abdeckung. Zusätzliche Kontrollmetrik (aus OP-B): Distinktquote der 1-Edit-Content-Nachbarn — Anteil der 597 Content-Paare aus der Nachbar-Selbstähnlichkeitsanalyse, die sich in zwei unabhängig bedeutungstragende Lexikoneinträge auflösen (aktuell 26 %). Der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Phase 1 (Lexikon-CUT) ist als interaktives Analysewerkzeug implementiert (siehe CUT-Test-Sektion); aktueller TopGap-Median: 8 (Seed 42, N=300, 231 distinkte Typen). Phase 2 ist mit den formalisierten Regeln R2 (o-Position), R40 (Kurzwurzel-Deckel) und R41 (Präfix-Hierarchie) implementiert — Regelabdeckung 3/60; alle übrigen Regeln (u. a. R42, R44–R49) sind nicht maschinenlesbar codiert und schränken generierte Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab._
+_Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur, dreiteilig: Phase 1 (Lexikon-CUT) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil; Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige EVA-Tokens — auch nicht lexikalisierte — durch graphemgenaue Anwendung der maschinenlesbar codierten Token-Regeln (R2, R40, R41, R45, R65, D1/D2); Phase 2b (Sequenzbasierter CUT) prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten, geordneten Absatzsequenzen, da diese Regel inhärent von der Nachbarschaft zweier Tokens abhängt und sich nicht pro Einzeltoken prüfen lässt. Zusammen decken Phase 2 und Phase 2b 7/60 der Grammatikregeln maschinenlesbar ab. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen — bei vollständiger R1–R30-Abdeckung. Zusätzliche Kontrollmetrik (aus OP-B): Die Distinktquote der 1-Edit-Content-Nachbarn liegt aktuell bei 26 % — der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Aktueller Stand: Phase 1 liefert TopGap-Median 7 (Seed 42, N=300); Phase 2/2b decken zusammen 7/60 der Regeln ab — alle übrigen Regeln (u. a. R42, R44, R46–R49) sind nicht maschinenlesbar codiert und schränken generierte Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab, solange die Regelabdeckung unvollständig ist._
 
 ### OP12 — FOLIUM-Textfreiheit: Regel oder Layout-Artefakt?
 
@@ -10343,7 +11406,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Entzifferungssystem · Version 9.7.10 · Juli 2026
+Voynich-Manuskript — Formales Entzifferungssystem · Version 9.8.0 · Juli 2026
 Lexikon: 391 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

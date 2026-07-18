@@ -8,6 +8,8 @@
 	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import CutPhaseCard from './CutPhaseCard.svelte';
+	import HotspotBadges from './HotspotBadges.svelte';
 	import { CUT_CONTENT as C } from './cut.content.js';
 
 	let sampleSize   = $state(300);
@@ -86,10 +88,6 @@
 <section class="section" id="cut">
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
-	<div class="coverage-badge">{C.phase2.coverageLabel(coverage.rulesFormalized, coverage.rulesTotal)}</div>
-	<div class="cut-phase-note">
-		<p>{@html C.phaseNoteHtml(`${coverage.rulesFormalized.length}/${coverage.rulesTotal}`)}</p>
-	</div>
 	<div class="threshold-bar">
 		<span class="thr thr-fail">{C.thresholds.fail}</span>
 		<span class="thr-sep">·</span>
@@ -129,309 +127,274 @@
 
 	<!-- ── Aggregate protocol ────────────────────────────────────────────────── -->
 	{#if protocolDone && protocolResult && verdict}
-		<div class="protocol-section">
-			<div class="protocol-head">
-				<span class="lbl-xs protocol-title no-print">{C.protocol.title(protocolResult.sampleSize, protocolDate)}</span>
-				<span class="lbl-xs protocol-title print-only">{C.protocol.titlePrint(STATS.version, protocolResult.sampleSize, protocolDate)}</span>
-			</div>
+		<CutPhaseCard
+			title={C.protocol.title(protocolResult.sampleSize, protocolDate)}
+			titlePrint={C.protocol.titlePrint(STATS.version, protocolResult.sampleSize, protocolDate)}
+		>
+			{#if protocolResult}
+				<div class="protocol-body">
+					<div class="stats-grid">
+						<div class="box hl stat-main"
+							class:stat-fail={verdict === 'fail'}
+							class:stat-warn={verdict === 'warn'}
+						>
+							<div class="box-title">{C.protocol.statLabels.topGapMedian}</div>
+							<div class="stat-rate"
+								class:rate-fail={verdict === 'fail'}
+								class:rate-warn={verdict === 'warn'}
+							>{protocolResult.topGapMedian}</div>
+						</div>
 
-			<div class="protocol-body">
-				<div class="stats-grid">
-					<div class="box hl stat-main"
-						class:stat-fail={verdict === 'fail'}
-						class:stat-warn={verdict === 'warn'}
-					>
-						<div class="box-title">{C.protocol.statLabels.topGapMedian}</div>
-						<div class="stat-rate"
-							class:rate-fail={verdict === 'fail'}
-							class:rate-warn={verdict === 'warn'}
-						>{protocolResult.topGapMedian}</div>
+						<StatGrid items={[
+							{ value: `${protocolResult.top1Quote} %`, label: C.protocol.statLabels.top1Quote },
+							{ value: protocolResult.ambiguityIndex, label: C.protocol.statLabels.ambiguityIndex },
+							{ value: protocolResult.sampleSize, label: C.protocol.statLabels.sampleSize },
+							{ value: protocolResult.distinctTypeCount, label: C.protocol.statLabels.distinctTypes },
+						]} />
 					</div>
 
-					<StatGrid items={[
-						{ value: `${protocolResult.top1Quote} %`, label: C.protocol.statLabels.top1Quote },
-						{ value: protocolResult.ambiguityIndex, label: C.protocol.statLabels.ambiguityIndex },
-						{ value: protocolResult.sampleSize, label: C.protocol.statLabels.sampleSize },
-						{ value: protocolResult.distinctTypeCount, label: C.protocol.statLabels.distinctTypes },
-					]} />
+					<HotspotBadges label={C.protocol.hotspotLabel} badges={protocolResult.hotspotRules} />
 				</div>
 
-				{#if protocolResult.hotspotRules.length}
-					<div class="hotspot-row">
-						<span class="lbl-2xs">{C.protocol.hotspotLabel}</span>
-						<span class="hotspot-badges">
-							{#each protocolResult.hotspotRules as r (r.id)}
-								<span class="hotspot-badge">{r.id} ({r.count})</span>
-							{/each}
-						</span>
+				<div class="proto-verdict"
+					class:verdict-fail={verdict === 'fail'}
+					class:verdict-warn={verdict === 'warn'}
+				>
+					{#if verdict === 'fail'}
+						{C.protocol.verdicts.fail(protocolResult.topGapMedian)}
+					{:else if verdict === 'warn'}
+						{C.protocol.verdicts.warn(protocolResult.topGapMedian)}
+					{:else}
+						{C.protocol.verdicts.ok(protocolResult.topGapMedian, protocolResult.sampleSize)}
+					{/if}
+				</div>
+
+				{#if baseline}
+					<div class="baseline-section">
+						<span class="lbl-2xs">{C.baseline.label}</span>
+						<span class="baseline-date">{C.baseline.prevRun} ({baseline.date})</span>
+						<table class="dt baseline-table">
+							<tbody>
+								<tr><td>{C.protocol.statLabels.topGapMedian}</td><td class="ds-val">{baseline.topGapMedian}</td></tr>
+								<tr><td>{C.protocol.statLabels.top1Quote}</td><td class="ds-val">{baseline.top1Quote} %</td></tr>
+								<tr><td>{C.protocol.statLabels.ambiguityIndex}</td><td class="ds-val">{baseline.ambiguityIndex}</td></tr>
+							</tbody>
+						</table>
 					</div>
 				{/if}
-			</div>
 
-			<div class="proto-verdict"
-				class:verdict-fail={verdict === 'fail'}
-				class:verdict-warn={verdict === 'warn'}
-			>
-				{#if verdict === 'fail'}
-					{C.protocol.verdicts.fail(protocolResult.topGapMedian)}
-				{:else if verdict === 'warn'}
-					{C.protocol.verdicts.warn(protocolResult.topGapMedian)}
-				{:else}
-					{C.protocol.verdicts.ok(protocolResult.topGapMedian, protocolResult.sampleSize)}
-				{/if}
-			</div>
-
-			{#if baseline}
-				<div class="baseline-section">
-					<span class="lbl-2xs">{C.baseline.label}</span>
-					<span class="baseline-date">{C.baseline.prevRun} ({baseline.date})</span>
-					<table class="dt baseline-table">
+				<div class="results-wrap table-wrap">
+					<table class="dt gib-table">
+						<thead>
+							<tr>
+								<th>{C.resultsColumns.num}</th>
+								<th>{C.resultsColumns.token}</th>
+								<th>{C.resultsColumns.candidates}</th>
+								<th>{C.resultsColumns.topGap}</th>
+								<th>{C.resultsColumns.best}</th>
+								<th>{C.resultsColumns.score}</th>
+								<th>{C.resultsColumns.stars}</th>
+								<th>{C.resultsColumns.topRule}</th>
+							</tr>
+						</thead>
 						<tbody>
-							<tr><td>{C.protocol.statLabels.topGapMedian}</td><td class="ds-val">{baseline.topGapMedian}</td></tr>
-							<tr><td>{C.protocol.statLabels.top1Quote}</td><td class="ds-val">{baseline.top1Quote} %</td></tr>
-							<tr><td>{C.protocol.statLabels.ambiguityIndex}</td><td class="ds-val">{baseline.ambiguityIndex}</td></tr>
+							{#each protocolResult.perToken as r, i (i)}
+								{@const winner = r.candidates[0]}
+								<tr class="row-clickable" onclick={() => toggleRow(i)} role="button" tabindex="0">
+									<td class="td-n">{i + 1}</td>
+									<td class="td-eva">{r.token}</td>
+									<td class="td-n">{r.metrics.candidateCount}</td>
+									<td class="td-n">{r.metrics.topGap}</td>
+									<td class="td-eva">{winner ? formatCandidate(winner) : '—'}</td>
+									<td class="td-n">{winner ? winner.score : '—'}</td>
+									<td class="td-stars">{winner?.entry ? toStars(winner.entry.confidenceStars) : '—'}</td>
+									<td class="td-rule">{winner?.connective ? 'R41' : winner?.entry?.rulesApplied?.[0] ?? '—'}</td>
+								</tr>
+								{#if expandedRow === i}
+									<tr class="detail-row">
+										<td colspan="8">
+											<div class="word-detail">
+												<strong>{C.detail.heading}</strong>
+												{#each r.candidates.slice(0, 10) as c, ci (ci)}
+													<div class="candidate-row">
+														<span class="cand-rank">#{ci + 1}</span>
+														<span class="cand-lex">{c.connective ? 'R41' : c.entry ? '★' : ' '}</span>
+														<span class="td-eva">{formatCandidate(c)}</span>
+														<span class="cand-score">{c.score}</span>
+														{#if c.connective}
+															<span class="cand-gloss">{c.heb} ({c.de})</span>
+														{:else if c.entry}
+															<span class="cand-gloss">{c.entry.heb} ({c.entry.de})</span>
+															{#if c.viaAlias}
+																<span class="cand-alias">[Alias: {c.root} → {c.viaAlias}]</span>
+															{/if}
+														{:else}
+															<span class="cand-gloss cand-nolex">{C.detail.noLexicon}</span>
+														{/if}
+													</div>
+												{/each}
+											</div>
+										</td>
+									</tr>
+								{/if}
+							{/each}
 						</tbody>
 					</table>
 				</div>
 			{/if}
-
-			<div class="results-wrap table-wrap">
-				<table class="dt gib-table">
-					<thead>
-						<tr>
-							<th>{C.resultsColumns.num}</th>
-							<th>{C.resultsColumns.token}</th>
-							<th>{C.resultsColumns.candidates}</th>
-							<th>{C.resultsColumns.topGap}</th>
-							<th>{C.resultsColumns.best}</th>
-							<th>{C.resultsColumns.score}</th>
-							<th>{C.resultsColumns.stars}</th>
-							<th>{C.resultsColumns.topRule}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each protocolResult.perToken as r, i (i)}
-							{@const winner = r.candidates[0]}
-							<tr class="row-clickable" onclick={() => toggleRow(i)} role="button" tabindex="0">
-								<td class="td-n">{i + 1}</td>
-								<td class="td-eva">{r.token}</td>
-								<td class="td-n">{r.metrics.candidateCount}</td>
-								<td class="td-n">{r.metrics.topGap}</td>
-								<td class="td-eva">{winner ? formatCandidate(winner) : '—'}</td>
-								<td class="td-n">{winner ? winner.score : '—'}</td>
-								<td class="td-stars">{winner?.entry ? toStars(winner.entry.confidenceStars) : '—'}</td>
-								<td class="td-rule">{winner?.connective ? 'R41' : winner?.entry?.rulesApplied?.[0] ?? '—'}</td>
-							</tr>
-							{#if expandedRow === i}
-								<tr class="detail-row">
-									<td colspan="8">
-										<div class="word-detail">
-											<strong>{C.detail.heading}</strong>
-											{#each r.candidates.slice(0, 10) as c, ci (ci)}
-												<div class="candidate-row">
-													<span class="cand-rank">#{ci + 1}</span>
-													<span class="cand-lex">{c.connective ? 'R41' : c.entry ? '★' : ' '}</span>
-													<span class="td-eva">{formatCandidate(c)}</span>
-													<span class="cand-score">{c.score}</span>
-													{#if c.connective}
-														<span class="cand-gloss">{c.heb} ({c.de})</span>
-													{:else if c.entry}
-														<span class="cand-gloss">{c.entry.heb} ({c.entry.de})</span>
-														{#if c.viaAlias}
-															<span class="cand-alias">[Alias: {c.root} → {c.viaAlias}]</span>
-														{/if}
-													{:else}
-														<span class="cand-gloss cand-nolex">{C.detail.noLexicon}</span>
-													{/if}
-												</div>
-											{/each}
-										</div>
-									</td>
-								</tr>
-							{/if}
-						{/each}
-					</tbody>
-				</table>
-			</div>
-		</div>
+		</CutPhaseCard>
 	{/if}
 
 	<!-- ── Phase 2: Generativer CUT ──────────────────────────────────────────── -->
 	{#if protocolDone && generativeResult}
-		<div class="protocol-section">
-			<div class="protocol-head">
-				<span class="lbl-xs protocol-title">{C.phase2.title}</span>
-			</div>
+		<CutPhaseCard
+			title={C.phase2.title}
+			coverageLabel={C.phase2.coverageLabel(coverage.rulesFormalized, coverage.rulesTotal)}
+			noteHtml={C.phaseNoteHtml(`${coverage.rulesFormalized.length}/${coverage.rulesTotal}`)}
+		>
+			{#if generativeResult}
+				<div class="protocol-body">
+					<StatGrid class="stat-cells--phase2" items={[
+							{ value: `${generativeResult.rejectRate} %`, label: C.phase2.statLabels.rejectRate },
+							{ value: generativeResult.meanBranchCount, label: C.phase2.statLabels.meanBranchCount },
+							{ value: generativeResult.tokensWithBranching, label: C.phase2.statLabels.tokensWithBranching },
+							{ value: generativeResult.truncatedCount, label: C.phase2.statLabels.truncatedCount },
+						]} />
 
-			<div class="protocol-body">
-				<StatGrid class="stat-cells--phase2" items={[
-						{ value: `${generativeResult.rejectRate} %`, label: C.phase2.statLabels.rejectRate },
-						{ value: generativeResult.meanBranchCount, label: C.phase2.statLabels.meanBranchCount },
-						{ value: generativeResult.tokensWithBranching, label: C.phase2.statLabels.tokensWithBranching },
-						{ value: generativeResult.truncatedCount, label: C.phase2.statLabels.truncatedCount },
-					]} />
+					<HotspotBadges
+						label={C.phase2.rejectBreakdownLabel}
+						badges={[
+							{ id: 'R41', count: generativeResult.r41RejectCount },
+							{ id: 'R65', count: generativeResult.r65RejectCount },
+						].filter(b => b.count)}
+					/>
+				</div>
 
-				{#if generativeResult.r41RejectCount || generativeResult.r65RejectCount}
-					<div class="hotspot-row">
-						<span class="lbl-2xs">{C.phase2.rejectBreakdownLabel}</span>
-						<span class="hotspot-badges">
-							<span class="hotspot-badge">R41 ({generativeResult.r41RejectCount})</span>
-							<span class="hotspot-badge">R65 ({generativeResult.r65RejectCount})</span>
-						</span>
-					</div>
-				{/if}
-			</div>
-
-			<div class="results-wrap table-wrap">
-				<table class="dt gib-table">
-					<thead>
-						<tr>
-							<th>{C.phase2.resultsColumns.num}</th>
-							<th>{C.phase2.resultsColumns.token}</th>
-							<th>{C.phase2.resultsColumns.prefixes}</th>
-							<th>{C.phase2.resultsColumns.root}</th>
-							<th>{C.phase2.resultsColumns.r40}</th>
-							<th>{C.phase2.resultsColumns.d1d2}</th>
-							<th>{C.phase2.resultsColumns.readings}</th>
-							<th>{C.phase2.resultsColumns.branchCount}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each generativeResult.perToken as r, i (i)}
-							<tr
-								class="row-clickable"
-								class:row-rejected={!r.candidate}
-								onclick={() => r.candidate && toggleGenRow(i)}
-								role="button" tabindex="0"
-							>
-								<td class="td-n">{i + 1}</td>
-								<td class="td-eva">{r.token}</td>
-								{#if r.candidate}
-									<td class="td-eva">{r.candidate.prefixes.join('+') || '—'}</td>
-									<td class="td-eva">{r.candidate.root}</td>
-									<td class="td-rule">{r.candidate.r40}</td>
-									<td class="td-rule">{r.candidate.d1 ? 'D1 ' : ''}{r.candidate.d2 ? 'D2' : ''}{!r.candidate.d1 && !r.candidate.d2 ? '—' : ''}</td>
-									<td class="td-eva">{r.candidate.readings[0]}{r.candidate.readings.length > 1 ? ` (+${r.candidate.readings.length - 1})` : ''}</td>
-									<td class="td-n">{r.candidate.branchCount}</td>
-								{:else}
-									<td colspan="6" class="td-rejected">{r.reject ? C.phase2.rejectedLabel(r.reject) : '—'}</td>
-								{/if}
+				<div class="results-wrap table-wrap">
+					<table class="dt gib-table">
+						<thead>
+							<tr>
+								<th>{C.phase2.resultsColumns.num}</th>
+								<th>{C.phase2.resultsColumns.token}</th>
+								<th>{C.phase2.resultsColumns.prefixes}</th>
+								<th>{C.phase2.resultsColumns.root}</th>
+								<th>{C.phase2.resultsColumns.r40}</th>
+								<th>{C.phase2.resultsColumns.d1d2}</th>
+								<th>{C.phase2.resultsColumns.readings}</th>
+								<th>{C.phase2.resultsColumns.branchCount}</th>
 							</tr>
-							{#if expandedGenRow === i && r.candidate}
-								<tr class="detail-row">
-									<td colspan="8">
-										<div class="word-detail">
-											<strong>{C.phase2.detailHeading}</strong>
-											{#each r.candidate.readings as reading, ri (ri)}
-												<div class="candidate-row">
-													<span class="cand-rank">#{ri + 1}</span>
-													<span class="td-eva">{reading}</span>
-												</div>
-											{/each}
-										</div>
-									</td>
+						</thead>
+						<tbody>
+							{#each generativeResult.perToken as r, i (i)}
+								<tr
+									class="row-clickable"
+									class:row-rejected={!r.candidate}
+									onclick={() => r.candidate && toggleGenRow(i)}
+									role="button" tabindex="0"
+								>
+									<td class="td-n">{i + 1}</td>
+									<td class="td-eva">{r.token}</td>
+									{#if r.candidate}
+										<td class="td-eva">{r.candidate.prefixes.join('+') || '—'}</td>
+										<td class="td-eva">{r.candidate.root}</td>
+										<td class="td-rule">{r.candidate.r40}</td>
+										<td class="td-rule">{r.candidate.d1 ? 'D1 ' : ''}{r.candidate.d2 ? 'D2' : ''}{!r.candidate.d1 && !r.candidate.d2 ? '—' : ''}</td>
+										<td class="td-eva">{r.candidate.readings[0]}{r.candidate.readings.length > 1 ? ` (+${r.candidate.readings.length - 1})` : ''}</td>
+										<td class="td-n">{r.candidate.branchCount}</td>
+									{:else}
+										<td colspan="6" class="td-rejected">{r.reject ? C.phase2.rejectedLabel(r.reject) : '—'}</td>
+									{/if}
 								</tr>
-							{/if}
-						{/each}
-					</tbody>
-				</table>
-			</div>
-		</div>
+								{#if expandedGenRow === i && r.candidate}
+									<tr class="detail-row">
+										<td colspan="8">
+											<div class="word-detail">
+												<strong>{C.phase2.detailHeading}</strong>
+												{#each r.candidate.readings as reading, ri (ri)}
+													<div class="candidate-row">
+														<span class="cand-rank">#{ri + 1}</span>
+														<span class="td-eva">{reading}</span>
+													</div>
+												{/each}
+											</div>
+										</td>
+									</tr>
+								{/if}
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
+		</CutPhaseCard>
 	{/if}
 
 	<!-- ── Phase 2b: Sequenzbasierter CUT (R19/R44) ──────────────────────────── -->
 	{#if protocolDone && sequentialResult}
-		<div class="protocol-section">
-			<div class="protocol-head">
-				<span class="lbl-xs protocol-title">{C.phase2b.title}</span>
-			</div>
+		<CutPhaseCard
+			title={C.phase2b.title}
+			coverageLabel={C.phase2b.coverageLabel(SEQUENTIAL_FORMALIZED_RULES, RULES.length)}
+			noteHtml={C.phase2b.noteHtml}
+		>
+			{#if sequentialResult}
+				<div class="protocol-body">
+					<StatGrid class="stat-cells--phase2" columns={3} items={[
+							{ value: sequentialResult.paragraphCount, label: C.phase2b.statLabels.paragraphCount },
+							{ value: sequentialResult.tokenCount, label: C.phase2b.statLabels.tokenCount },
+							{ value: sequentialResult.intensificationCount, label: C.phase2b.statLabels.intensificationCount },
+						]} />
+				</div>
 
-			<div class="cut-phase-note">
-				<div class="coverage-badge">{C.phase2b.coverageLabel(SEQUENTIAL_FORMALIZED_RULES, RULES.length)}</div>
-				<p>{@html C.phase2b.noteHtml}</p>
-			</div>
-
-			<div class="protocol-body">
-				<StatGrid class="stat-cells--phase2" columns={3} items={[
-						{ value: sequentialResult.paragraphCount, label: C.phase2b.statLabels.paragraphCount },
-						{ value: sequentialResult.tokenCount, label: C.phase2b.statLabels.tokenCount },
-						{ value: sequentialResult.intensificationCount, label: C.phase2b.statLabels.intensificationCount },
-					]} />
-			</div>
-
-			<div class="results-wrap table-wrap">
-				<table class="dt gib-table">
-					<thead>
-						<tr>
-							<th>{C.phase2b.resultsColumns.num}</th>
-							<th>{C.phase2b.resultsColumns.folio}</th>
-							<th>{C.phase2b.resultsColumns.para}</th>
-							<th>{C.phase2b.resultsColumns.words}</th>
-							<th>{C.phase2b.resultsColumns.r19}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each sequentialResult.perParagraph as p, i (i)}
-							{@const hasDetail = p.intensification.length > 0}
-							<tr
-								class="row-clickable"
-								class:row-rejected={!hasDetail}
-								onclick={() => hasDetail && toggleSeqRow(i)}
-								role="button" tabindex="0"
-							>
-								<td class="td-n">{i + 1}</td>
-								<td class="td-eva">{p.folio}</td>
-								<td class="td-eva">{p.para}</td>
-								<td class="td-eva">{p.words.slice(0, 12).join('·')}{p.words.length > 12 ? ` (+${p.words.length - 12})` : ''}</td>
-								<td class="td-n">{p.intensification.length}</td>
+				<div class="results-wrap table-wrap">
+					<table class="dt gib-table">
+						<thead>
+							<tr>
+								<th>{C.phase2b.resultsColumns.num}</th>
+								<th>{C.phase2b.resultsColumns.folio}</th>
+								<th>{C.phase2b.resultsColumns.para}</th>
+								<th>{C.phase2b.resultsColumns.words}</th>
+								<th>{C.phase2b.resultsColumns.r19}</th>
 							</tr>
-							{#if expandedSeqRow === i && hasDetail}
-								<tr class="detail-row">
-									<td colspan="5">
-										<div class="word-detail">
-											<strong>{C.phase2b.detail.r19Heading}</strong>
-											{#each p.intensification as hit, hi (hi)}
-												<div class="candidate-row">
-													<span class="cand-rank">{hit.type}</span>
-													<span class="td-eva">{hit.words}</span>
-												</div>
-											{/each}
-										</div>
-									</td>
+						</thead>
+						<tbody>
+							{#each sequentialResult.perParagraph as p, i (i)}
+								{@const hasDetail = p.intensification.length > 0}
+								<tr
+									class="row-clickable"
+									class:row-rejected={!hasDetail}
+									onclick={() => hasDetail && toggleSeqRow(i)}
+									role="button" tabindex="0"
+								>
+									<td class="td-n">{i + 1}</td>
+									<td class="td-eva">{p.folio}</td>
+									<td class="td-eva">{p.para}</td>
+									<td class="td-eva">{p.words.slice(0, 12).join('·')}{p.words.length > 12 ? ` (+${p.words.length - 12})` : ''}</td>
+									<td class="td-n">{p.intensification.length}</td>
 								</tr>
-							{/if}
-						{/each}
-					</tbody>
-				</table>
-			</div>
-		</div>
+								{#if expandedSeqRow === i && hasDetail}
+									<tr class="detail-row">
+										<td colspan="5">
+											<div class="word-detail">
+												<strong>{C.phase2b.detail.r19Heading}</strong>
+												{#each p.intensification as hit, hi (hi)}
+													<div class="candidate-row">
+														<span class="cand-rank">{hit.type}</span>
+														<span class="td-eva">{hit.words}</span>
+													</div>
+												{/each}
+											</div>
+										</td>
+									</tr>
+								{/if}
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/if}
+		</CutPhaseCard>
 	{/if}
 </section>
 
 <style>
-	.coverage-badge {
-		display: inline-block;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
-		background: color-mix(in srgb, var(--gold) 8%, transparent);
-		border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
-		padding: .18rem .55rem;
-		margin-bottom: .6rem;
-	}
-
-	.cut-phase-note {
-		padding: .9rem;
-		padding-bottom: 0;
-
-		& p {
-			font-size: var(--text-sm);
-			line-height: 1.6;
-			color: var(--ink-l);
-			font-style: italic;
-		}
-	}
-
 	/* ── Controls ───────────────────────────────────────── */
 
 	.cut-controls {
@@ -476,32 +439,6 @@
 
 	:global(.stat-cells--phase2) {
 		flex: 1 1 100%;
-	}
-
-	/* ── Hotspot badges ─────────────────────────────────── */
-
-	.hotspot-row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: .5rem;
-		font-size: var(--text-sm);
-		margin-top: 1rem;
-	}
-
-	.hotspot-badges {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .35rem;
-	}
-
-	.hotspot-badge {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		background: color-mix(in srgb, var(--gold) 10%, transparent);
-		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
-		padding: .15rem .5rem;
-		white-space: nowrap;
 	}
 
 	/* ── Results table ──────────────────────────────────── */
@@ -558,9 +495,7 @@
 
 	@media print {
 		#cut .cut-controls,
-		#cut .cut-phase-note,
 		#cut .baseline-section,
-		#cut .detail-row,
-		#cut .no-print { display: none !important; }
+		#cut .detail-row { display: none !important; }
 	}
 </style>

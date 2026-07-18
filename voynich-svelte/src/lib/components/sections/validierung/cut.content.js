@@ -16,8 +16,8 @@ export const CUT_CONTENT = {
     protocolRepeat: 'CUT-Protokoll ↺',
   },
   protocol: {
-    title: (/** @type {number} */ n, /** @type {string} */ date) => `CUT-Protokoll · ${n} Tokens · ${date}`,
-    titlePrint: (/** @type {string} */ version, /** @type {number} */ n, /** @type {string} */ date) => `CUT-Test · v${version} · ${n} Tokens · ${date}`,
+    title: (/** @type {number} */ n, /** @type {string} */ date) => `Phase 1 — Lexikon-CUT · ${n} Tokens · ${date}`,
+    titlePrint: (/** @type {string} */ version, /** @type {number} */ n, /** @type {string} */ date) => `CUT-Test · v${version} · Phase 1 — Lexikon-CUT · ${n} Tokens · ${date}`,
     statLabels: {
       topGapMedian:  'TopGap-Median',
       top1Quote:     'Top-1-Quote (TopGap > 20)',
