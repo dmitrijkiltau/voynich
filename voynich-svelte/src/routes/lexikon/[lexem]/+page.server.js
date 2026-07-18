@@ -1,4 +1,4 @@
-import { LEXICON, RULES } from '$lib/index.js';
+import { LEXICON } from '$lib/index.js';
 import { error } from '@sveltejs/kit';
 import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
 import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
@@ -84,7 +84,6 @@ export function load({ params }) {
 	const prev = idx > 0 ? LEXICON[idx - 1] : null;
 	const next = idx < LEXICON.length - 1 ? LEXICON[idx + 1] : null;
 
-	const citingRules = RULES.filter((/** @type {{ tokens?: string[] }} */ r) => r.tokens?.includes(lexem)).map((/** @type {{ id: string }} */ r) => r.id);
 	const frequency = WORD_INDEX[lexem] ?? null;
 	const segmentation = segmentationInfo(lexem);
 	const backtest = backtestInfo(lexem);
@@ -163,7 +162,6 @@ export function load({ params }) {
 		secondDegree,
 		frequency,
 		segmentation,
-		citingRules: citingRules.length ? citingRules : null,
 		backtest,
 		alias,
 		neighbors,

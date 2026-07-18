@@ -20,6 +20,7 @@ export const RULES = [
     corpus: 'AB',
     focus: 'y-initiale Wörter = Imperfekt 3. Sg. Mask.',
     syntax: '<code>^y</code> → Yiqtol 3. Sg. Mask.',
+    tokens: ['ykal', 'ykaiin', 'yshey', 'ycho', 'yto', 'ycheey', 'ydain'],
     confidenceStars: 5,
   },
   {
@@ -27,7 +28,7 @@ export const RULES = [
     corpus: 'AB',
     focus: 't-initiale Wörter = Imperfekt 3. Sg. Fem. / 2. Sg.',
     syntax: '<code>^t</code> → Yiqtol 3. Sg. Fem. / 2. Sg.',
-    notes: 'taiir; tsheoarom',
+    tokens: ['taiin', 'tchey', 'tchor', 'teor', 'toiin', 'told', 'toror', 'tshaiin', 'tsheoarom', 'tsho', 'tshoiin', 'tshol', 'tshy', 'tchy'],
     confidenceStars: 4,
   },
   {

@@ -30,7 +30,6 @@
 	);
 
 	const hasFrequency = $derived(!!data?.frequency);
-	const hasCitingRules = $derived(!!data?.citingRules?.length);
 	const neighbors = $derived(data?.neighbors);
 	const maxNeighborCount = $derived(
 		neighbors ? Math.max(1, ...neighbors.left.map((/** @type {{count:number}} */ n) => n.count), ...neighbors.right.map((/** @type {{count:number}} */ n) => n.count)) : 1
@@ -202,18 +201,6 @@
 						</div>
 					</div>
 				{/if}
-			</section>
-		{/if}
-
-		{#if hasCitingRules}
-			<section class="content-section">
-				<h2 class="section-title">Zitierende Regeln</h2>
-				<p class="section-intro">Grammatikregeln, die dieses Lexem als diagnostisches Beispiel verwenden.</p>
-				<div class="chip-row">
-					{#each data.citingRules as ruleId ('cite-' + ruleId)}
-						<RuleButton id={ruleId}>{ruleId}</RuleButton>
-					{/each}
-				</div>
 			</section>
 		{/if}
 

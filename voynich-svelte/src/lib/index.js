@@ -65,6 +65,17 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 	};
 });
 
+// eva → rule IDs that list it in their diagnostic `tokens` array. Single source of
+// truth for diagnostic-token citations: RULES' tokens arrays (grammar-rules.data.js) —
+// lexicon.data.js must not duplicate these in rulesApplied.
+const _TOKEN_RULES = /** @type {Map<string, string[]>} */ (new Map());
+for (const rule of _RAW_RULES) {
+	for (const tok of rule.tokens ?? []) {
+		if (!_TOKEN_RULES.has(tok)) _TOKEN_RULES.set(tok, []);
+		/** @type {string[]} */ (_TOKEN_RULES.get(tok)).push(rule.id);
+	}
+}
+
 // Merge folio-derived metadata into each lexicon entry.
 // Manual values in components/sections/lexicon/lexicon.data.js act as fallbacks/overrides:
 // - isAnchor        → always from Typ-I backtest
@@ -74,7 +85,8 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 // - candidate       → always computed, based on R43 membership in rulesApplied (candidate = !R43)
 // - rulesApplied    → auto-appended (never removed): R2 when eva contains 'o', R19 when consecutive
 //                   in corpus, R41 when morph contains a prefix morpheme (/\b[a-z]+-\s*\+/),
-//                   R43 when ≥2 folio JSONs contain the token (meta.r43); sorted numerically,
+//                   R43 when ≥2 folio JSONs contain the token (meta.r43), plus every rule whose
+//                   diagnostic `tokens` array contains the eva (_TOKEN_RULES); sorted numerically,
 //                   manual rules preserved.
 export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 	const hasR40 = (entry.rulesApplied ?? []).includes('R40');
@@ -85,6 +97,7 @@ export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 	if (hasR41) rules.add('R41');
 	if (CONSECUTIVE_TOKENS.has(entry.eva)) rules.add('R19');
 	if (meta.r43) rules.add('R43');
+	for (const id of _TOKEN_RULES.get(entry.eva) ?? []) rules.add(id);
 	return {
 		...entry,
 		isAnchor: meta.isAnchor,

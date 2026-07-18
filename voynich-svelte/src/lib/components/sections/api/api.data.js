@@ -64,7 +64,7 @@ export const API_CATEGORIES = [
 					},
 					phase2: {
 						rejectRate: 12.5, r41RejectCount: 30, r65RejectCount: 8, meanBranchCount: 1.2, tokensWithBranching: 35, truncatedCount: 2,
-						coverage: { rulesFormalized: ['R2', 'R40', 'R41', 'R45', 'R65', 'D1/D2'], rulesTotal: 60, coverageRatio: 0.1 },
+						coverage: { rulesFormalized: ['R2', 'R3', 'R4', 'R40', 'R41', 'R45', 'R65', 'D1/D2'], rulesTotal: 60, coverageRatio: 0.133 },
 						perToken: [{ token: 'qokoldm', candidate: { prefixes: ['qo-'], root: 'koldm', r40: 'pass', d1: false, d2: false, branchCount: 0, truncated: false, readings: ['קוֹכֹּלדם'] }, reject: null }],
 					},
 					phase2b: {
@@ -379,7 +379,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/folio/:slug',
 				short: 'Single folio page',
-				descHtml: 'Gibt den kompilierten Stand einer Folioseite zurück — denselben, den auch die UI und der Markdown-Export (<code>/folio/:slug.md</code>) anzeigen, nicht nur die Rohdaten aus dem JSON: <code>iconographic.rules</code> enthält zusätzlich automatisch abgeleitete Regelbelege (manuelle Einträge haben Vorrang), <code>iconographic.layoutStructure</code> enthält den automatisch abgeleiteten TOTUS-Hinweis, wenn alle vier Pflanzenzonen textfrei sind. Neben den Metadaten liefert die Antwort zwei Textrepräsentationen: <code>paragraphs</code> (abgeleiteter Majority-Vote-Konsens mit Tokens, Agreement-Scores) und <code>transcription</code> (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…) — beide dienen ausschließlich der Sichtprüfung, für Korpus-Aussagen bleiben trotzdem ausschließlich die lokalen Skripte maßgeblich. 404 wenn kein JSON existiert; <code>lacuna: true</code> für physikalisch fehlende Folios.',
+				descHtml: 'Gibt den kompilierten Stand einer Folioseite zurück — denselben, den auch die UI und der Markdown-Export (<code>/folio/:slug.md</code>) anzeigen, nicht nur die Rohdaten aus dem JSON: <code>iconographic.rules</code> enthält zusätzlich automatisch abgeleitete Regelbelege — aus strukturellen Generatoren und aus Diagnose-Token-Vorkommen der Regeln (manuelle Einträge haben Vorrang), <code>iconographic.layoutStructure</code> enthält den automatisch abgeleiteten TOTUS-Hinweis, wenn alle vier Pflanzenzonen textfrei sind. Neben den Metadaten liefert die Antwort zwei Textrepräsentationen: <code>paragraphs</code> (abgeleiteter Majority-Vote-Konsens mit Tokens, Agreement-Scores) und <code>transcription</code> (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…) — beide dienen ausschließlich der Sichtprüfung, für Korpus-Aussagen bleiben trotzdem ausschließlich die lokalen Skripte maßgeblich. 404 wenn kein JSON existiert; <code>lacuna: true</code> für physikalisch fehlende Folios.',
 				params: [
 					{ name: 'slug', in: 'path', type: 'string', required: true, placeholder: 'f103r', desc: 'Folio-Slug, z.B. f103r.' },
 				],

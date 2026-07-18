@@ -54,11 +54,9 @@
       "radix"
     ],
     "layoutType": null,
-    "rules": [
-      "R14",
-      "R16",
-      "R60"
-    ],
+    "rules": {
+      "R16": ""
+    },
     "plantMorphology": {
       "radix": "Dünnes Bündel drahtartiger Wurzelfasern, dunkel überarbeitet; textfrei.",
       "caulis": "Ein gerader Hauptstängel in heller Farbgebung mit zwei symmetrischen, schräg abzweigenden Astpaaren.",

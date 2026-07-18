@@ -6,6 +6,7 @@
  */
 
 import { TESTED } from '../validierung/backtest.data.js';
+import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { deriveParagraphInfo, parseEvaLineTokensRetry, boundaryFlags } from '$lib/eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
@@ -64,6 +65,10 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
 /**
  * Rule IDs that are automatically derived at build time and must not be set manually.
  * Combined from AUTO_RULE_EVIDENCE (lexicon.meta.js) and the index.js auto-append logic (R2, R41, R43).
+ * Note: index.js additionally auto-appends any rule whose diagnostic `tokens` array contains
+ * the entry's eva (see _TOKEN_RULES there). Those rules are deliberately NOT listed here —
+ * their tokens sets are curated per rule, so their citations remain meaningful signal for
+ * CUT hotspot statistics (cut.utils.js filters this list out of hotspot counts).
  */
 export const AUTO_DERIVED_RULES = ['R2', 'R7', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
 
@@ -423,6 +428,30 @@ function folioOrder(/** @type {string} */ id) {
 	return m ? parseInt(m[1]) * 2 + (m[2] === 'r' ? 0 : 1) : 9999;
 }
 
+// ── Token-derived rule evidence ──────────────────────────────────────────────
+// ruleId → folioId → noteText, built from each rule's diagnostic `tokens` array ×
+// TOKEN_INDEX (majority-agreed occurrences only, same threshold as getRuleMeta).
+// Third evidence tier after manual iconographic.rules notes and AUTO_RULE_EVIDENCE —
+// merged by getRuleEvidenceFromFolios (rule pages) and mergeAutoRuleEvidence (folio
+// page / API / markdown export) so both sides of the folio↔rule relation stay in sync.
+export const TOKEN_RULE_EVIDENCE = /** @type {Record<string, Record<string, string>>} */ ({});
+for (const rule of _RAW_RULES) {
+	if (!rule.tokens?.length) continue;
+	/** @type {Map<string, string[]>} */
+	const byFolio = new Map();
+	for (const tok of rule.tokens) {
+		for (const occ of (TOKEN_INDEX[tok] ?? [])) {
+			if (occ.agreedCount / occ.totalCount <= 0.5) continue;
+			const notes = byFolio.get(occ.folio) ?? [];
+			notes.push(`${occ.para}: ${tok} (${occ.agreedCount}/${occ.totalCount})`);
+			byFolio.set(occ.folio, notes);
+		}
+	}
+	for (const [folio, notes] of byFolio) {
+		(TOKEN_RULE_EVIDENCE[rule.id] ??= {})[folio] = notes.join('; ');
+	}
+}
+
 // ── Rule folio index ─────────────────────────────────────────────────────────
 
 /** Maps rule ID → folio IDs that explicitly cite it in iconographic.rules */
@@ -444,10 +473,16 @@ for (const [ruleId, folioMap] of Object.entries(AUTO_RULE_EVIDENCE)) {
 }
 
 /**
- * Collects per-folio evidence snippets for a rule, sourced directly from each folio's
- * `iconographic.rules[ruleId]` note. Folio-authored replacement for the legacy `notes`
- * field in components/sections/grammar/grammar-rules.data.js. Membership = key presence; empty-string notes are
- * membership-only (counted for folioCount, omitted from evidence text).
+ * Collects per-folio evidence snippets for a rule, sourced from (in priority order):
+ * 1. each folio's manually-authored `iconographic.rules[ruleId]` note — folio-authored
+ *    replacement for the legacy `notes` field in grammar-rules.data.js;
+ * 2. `AUTO_RULE_EVIDENCE[ruleId]`, built from rule-specific structural pattern detection
+ *    during the folio traversal above (R11, R15, R19, ...);
+ * 3. `TOKEN_RULE_EVIDENCE[ruleId]`, derived from the rule's diagnostic `tokens` array —
+ *    for rules whose evidence is simply "diagnostic token X occurs here" (e.g. R4's
+ *    t-initial forms), this needs no per-rule detection code or manual tagging at all.
+ * Membership = key presence; empty-string manual notes are membership-only (counted for
+ * folioCount, omitted from evidence text).
  * @param {string} ruleId
  * @returns {{ folio: string, note: string }[]}
  */
@@ -459,10 +494,10 @@ export function getRuleEvidenceFromFolios(ruleId) {
 		if (note === undefined) continue;
 		out.push({ folio: /** @type {string} */ (data.folio), note: note || '' });
 	}
-	// Append auto-rule evidence for folios without a manual note
-	const autoMap = AUTO_RULE_EVIDENCE[ruleId];
-	if (autoMap) {
-		for (const [folio, note] of Object.entries(autoMap)) {
+	// Append auto-generated, then token-derived evidence for folios without a manual note
+	for (const map of [AUTO_RULE_EVIDENCE[ruleId], TOKEN_RULE_EVIDENCE[ruleId]]) {
+		if (!map) continue;
+		for (const [folio, note] of Object.entries(map)) {
 			if (!out.some(e => e.folio === folio)) {
 				out.push({ folio, note });
 			}
@@ -473,9 +508,10 @@ export function getRuleEvidenceFromFolios(ruleId) {
 
 /**
  * Merges auto-derived rule evidence into a folio's `iconographic.rules` (manual entries
- * always win). Returns a new object when evidence was added; returns `iconographic`
- * unchanged otherwise — never mutates the input, since callers may hold a reference to
- * a cached, eagerly-imported JSON module shared across requests.
+ * always win, then AUTO_RULE_EVIDENCE generators, then TOKEN_RULE_EVIDENCE — same
+ * priority as getRuleEvidenceFromFolios). Returns a new object when evidence was added;
+ * returns `iconographic` unchanged otherwise — never mutates the input, since callers
+ * may hold a reference to a cached, eagerly-imported JSON module shared across requests.
  * @param {any} iconographic
  * @param {string} folioId short folio id as stored in a folio JSON's own `folio` field, e.g. "f5v"
  * @returns {any}
@@ -483,10 +519,12 @@ export function getRuleEvidenceFromFolios(ruleId) {
 export function mergeAutoRuleEvidence(iconographic, folioId) {
 	if (!iconographic) return iconographic;
 	let rules = iconographic.rules;
-	for (const [ruleId, folios] of Object.entries(AUTO_RULE_EVIDENCE)) {
-		const note = folios[folioId];
-		if (note && !rules?.[ruleId]) {
-			rules = { ...rules, [ruleId]: note };
+	for (const source of [AUTO_RULE_EVIDENCE, TOKEN_RULE_EVIDENCE]) {
+		for (const [ruleId, folios] of Object.entries(source)) {
+			const note = folios[folioId];
+			if (note && !rules?.[ruleId]) {
+				rules = { ...rules, [ruleId]: note };
+			}
 		}
 	}
 	return rules === iconographic.rules ? iconographic : { ...iconographic, rules };
