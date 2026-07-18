@@ -34,6 +34,7 @@ export const TRANSLATOR_CONTENT = {
   unknown:            'unbekannt',
   grammar: {
     r41Fail:    (/** @type {string} */ reason) => `R41-Präfixhierarchie verletzt (${reason})`,
+    r65Fail:    (/** @type {string} */ reason) => `R65-Glyphen-Positionsklasse verletzt (${reason === 'q' ? 'q nicht wortinitial' : 'e am Wortrand'})`,
     r40Cap:     'R40 v2: Basiswurzel ≤ 3 Konsonanten → Deckel',
     d1:         'D1: Doppelkonsonant (Phonotaktik)',
     d2:         'D2: Laryngal-Cluster (Phonotaktik)',

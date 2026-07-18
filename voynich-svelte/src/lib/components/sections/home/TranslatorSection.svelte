@@ -10,7 +10,7 @@ import { slide } from 'svelte/transition';
 import { page } from '$app/stores';
 import { TRANSLATOR_CONTENT as C } from './translator.content.js';
 import { toStars } from '$lib';
-import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
 
 	let { input = $bindable('') } = $props();
 
@@ -145,21 +145,27 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 	const R41_RELATIVE_SUFFIXES = ['eedy', 'edy', 'ody', 'dy'];
 
 	/**
-	 * Run grammar checks on a word (R41 prefix hierarchy, R40 root cap, D1/D2).
+	 * Run grammar checks on a word (R41 prefix hierarchy, R65 glyph position classes,
+	 * R40 root cap, D1/D2).
 	 * Detects R41 connective tokens (prefix chain + relative suffix, no lexical root).
 	 * @param {string} word
-	 * @returns {{ r41: { valid: boolean, reason?: string }, r40: string | null, d1: boolean, d2: boolean, rootCons: number | null, prefixes: string[], root: string, connective: boolean } | null}
+	 * @returns {{ r41: { valid: boolean, reason?: string }, r65: { valid: boolean, reason?: string }, r40: string | null, d1: boolean, d2: boolean, rootCons: number | null, prefixes: string[], root: string, connective: boolean } | null}
 	 */
 	function checkWordGrammar(word) {
 		const w = word.toLowerCase().trim();
 		if (lexLookup(w)) return null;
+		// R65 prüft das vollständige Token (Frequenzbasis über rohe Wortformen erhoben)
+		const r65 = checkR65(w);
 		const { prefixes, root } = stripPrefixes(w);
-		if (!prefixes.length) return null;
+		if (!prefixes.length && r65.valid) return null;
+		if (!prefixes.length) {
+			return { r41: { valid: true }, r65, r40: null, d1: false, d2: false, rootCons: null, prefixes: [], root: w, connective: false };
+		}
 		const r41 = checkR41(prefixes, root);
 
 		// R41 Konnektiv: Präfixkette + Relativsuffix, keine lexikalische Wurzel
 		if (r41.valid && R41_RELATIVE_SUFFIXES.includes(root)) {
-			return { r41, r40: null, d1: false, d2: false, rootCons: null, prefixes, root, connective: true };
+			return { r41, r65, r40: null, d1: false, d2: false, rootCons: null, prefixes, root, connective: true };
 		}
 
 		let r40 = null;
@@ -173,7 +179,7 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 			d1 = tokens.some((t, i) => i > 0 && CONSONANT_SET.has(t) && t === tokens[i - 1]);
 			d2 = tokens.some((t, i) => i > 0 && LARYNGEAL_SET.has(t) && LARYNGEAL_SET.has(tokens[i - 1]));
 		}
-		return { r41, r40, d1, d2, rootCons, prefixes, root, connective: false };
+		return { r41, r65, r40, d1, d2, rootCons, prefixes, root, connective: false };
 	}
 
 	/**
@@ -444,6 +450,9 @@ import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } fr
 													<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
 													{#if r.grammar}
 														<span class="tok-grammar">
+															{#if !r.grammar.r65.valid}
+																<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
+															{/if}
 															{#if r.grammar.connective}
 																<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
 															{:else}

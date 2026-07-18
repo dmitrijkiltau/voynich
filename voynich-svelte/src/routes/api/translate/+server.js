@@ -1,17 +1,21 @@
 import { json } from '@sveltejs/kit';
 import { lookupWord } from '$lib/lexicon-lookup.js';
-import { stripPrefixes, checkR41, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/home/gibberish.utils.js';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/home/gibberish.utils.js';
 import { version } from '../../../../package.json';
 
 /**
  * @param {string} word
- * @returns {{ r41: { valid: boolean, reason?: string }, r40: string | null, d1: boolean, d2: boolean, rootCons: number | null, prefixes: string[], root: string } | null}
+ * @returns {{ r41: { valid: boolean, reason?: string }, r65: { valid: boolean, reason?: string }, r40: string | null, d1: boolean, d2: boolean, rootCons: number | null, prefixes: string[], root: string } | null}
  */
 function checkWordGrammar(word) {
 	const w = word.toLowerCase().trim();
 	if (lookupWord(w)) return null;
+	const r65 = checkR65(w);
 	const { prefixes, root } = stripPrefixes(w);
-	if (!prefixes.length) return null;
+	if (!prefixes.length && r65.valid) return null;
+	if (!prefixes.length) {
+		return { r41: { valid: true }, r65, r40: null, d1: false, d2: false, rootCons: null, prefixes: [], root: w };
+	}
 	const r41 = checkR41(prefixes, root);
 	let r40 = null;
 	let d1 = false;
@@ -24,7 +28,7 @@ function checkWordGrammar(word) {
 		d1 = tokens.some((t, i) => i > 0 && CONSONANT_SET.has(t) && t === tokens[i - 1]);
 		d2 = tokens.some((t, i) => i > 0 && LARYNGEAL_SET.has(t) && LARYNGEAL_SET.has(tokens[i - 1]));
 	}
-	return { r41, r40, d1, d2, rootCons, prefixes, root };
+	return { r41, r65, r40, d1, d2, rootCons, prefixes, root };
 }
 
 export function GET({ url }) {
