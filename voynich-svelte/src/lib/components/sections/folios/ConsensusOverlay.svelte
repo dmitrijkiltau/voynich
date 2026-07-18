@@ -5,6 +5,7 @@
   import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
   import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
+  import LexemPopover from '$lib/components/LexemPopover.svelte';
   import Button from '$lib/components/Button.svelte';
   import Chip from '$lib/components/Chip.svelte';
 
@@ -99,17 +100,13 @@
                 {#each seg as { tok }, j (j)}
                   {#if lexLookup(tok.word)}
                     {@const entry = lexLookup(tok.word)}
-                    <Popover id="co-{p.id}-{si}-{j}" hover={true}>
+                    <LexemPopover id="co-{p.id}-{si}-{j}" {entry}>
                       {#snippet trigger()}
                         <button class="consensus-word" onclick={() => openLexicon(entry)}>
                           {tok.word}
                         </button>
                       {/snippet}
-                      <span class="popover-de">{entry.de}</span>
-                      {#if entry.heb}
-                        <span class="popover-heb">{entry.heb}</span>
-                      {/if}
-                    </Popover>
+                    </LexemPopover>
                   {:else}
                     <span class="consensus-unknown">{tok.word}</span>
                   {/if}
@@ -212,21 +209,5 @@
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--ink-f);
-  }
-
-  .popover-de {
-    display: block;
-    font-style: italic;
-    line-height: 1.4;
-  }
-
-  .popover-heb {
-    display: block;
-    font-family: var(--font-hebrew);
-    font-size: var(--text-lg);
-    direction: rtl;
-    margin-top: .25rem;
-    line-height: 1.3;
-    color: var(--blue);
   }
 </style>

@@ -10,8 +10,7 @@ export const RULES = [
     id: 'R2',
     corpus: 'AB',
     focus: '<strong>o-Positionsdetermination</strong>',
-    syntax: '<code>^o</code> → <span class="heb-sm">עַ</span> (Ayin, konsonantisch) — ausnahmslos; <code>[wortintern]o</code> → <span class="heb-sm">ֹ</span> (Ḥolam, Vokalmarker) — ausnahmslos; Kein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant <em>oder</em> Vokalmarker); <strong>Negativtest:</strong> 0 Gegenbeispiele in 140+ Einträgen',
-    notes: 'Wortanfang → Ayin: okol, okoldm, okaiin, odol, okaiin, otor, otam, okchan; wortintern → Ḥolam: qokol (קוֹ+כֹּל), okoldm (עַל+כֹּל+דָּם), sokar, ytor, ychor, shol; Negativtest (v7.5): 0 Gegenbeispiele in 140+ Lexikoneinträgen ✓',
+    syntax: '<code>^o</code> → <span class="heb-sm">עַ</span> (Ayin, konsonantisch) — ausnahmslos; <code>[wortintern]o</code> → <span class="heb-sm">ֹ</span> (Ḥolam, Vokalmarker) — ausnahmslos; Kein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant <em>oder</em> Vokalmarker)',
     confidenceStars: 4,
   },
   {

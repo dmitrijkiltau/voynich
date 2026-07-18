@@ -7,6 +7,7 @@
 	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import LexiconButton from '$lib/components/LexiconButton.svelte';
+	import LexemPopover from '$lib/components/LexemPopover.svelte';
 	import PageNav from '$lib/components/PageNav.svelte';
 	import { GRAMMAR_RULES_CONTENT as C } from '$lib/components/sections/grammar/grammar-rules.content.js';
 	import { parseSyntax } from '$lib/components/sections/grammar/grammar.meta.js';
@@ -123,7 +124,7 @@
 				<h2 class="section-title">Zitiert im Lexikon</h2>
 				<div class="chip-row">
 					{#each data.citingLexicon as entry (entry.eva)}
-						<LexiconButton eva={entry.eva}>{entry.eva}</LexiconButton>
+						<LexemPopover {entry} />
 					{/each}
 				</div>
 			</section>

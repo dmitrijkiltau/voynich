@@ -134,6 +134,11 @@ for (const mod of Object.values(_folioModules)) {
 	let _tokenTotal = 0, _qoCount = 0;
 	/** @type {Set<string>} */
 	const _qoExamples = new Set();
+	let _oInitialCount = 0, _oInternalCount = 0;
+	/** @type {Set<string>} */
+	const _oInitialExamples = new Set();
+	/** @type {Set<string>} */
+	const _oInternalExamples = new Set();
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);
@@ -143,10 +148,13 @@ for (const mod of Object.values(_folioModules)) {
 			PARAGRAPH_POOL.push({ folio, para, words: info.tokens.map(t => t.word) });
 		}
 
-		// ── R1: word-initial qo- distribution (per-folio tally) ──
+		// ── R1 (qo-Verteilung) + R2 (o-Position) per-folio tallies ──
+		// Char-level o checks are safe: no EVA digraph contains 'o'.
 		for (const tok of info.tokens) {
 			_tokenTotal++;
 			if (tok.word.startsWith('qo')) { _qoCount++; _qoExamples.add(tok.word); }
+			if (tok.word.startsWith('o')) { _oInitialCount++; _oInitialExamples.add(tok.word); }
+			if (tok.word.slice(1).includes('o')) { _oInternalCount++; _oInternalExamples.add(tok.word); }
 		}
 
 		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
@@ -289,6 +297,15 @@ for (const mod of Object.values(_folioModules)) {
 		if (_sheolFinal > 0) parts.push(`sheol final ${_sheolFinal}×`);
 		if (_sheolOther > 0) parts.push(`sheol medial ${_sheolOther}×`);
 		(AUTO_RULE_EVIDENCE['R17'] ??= {})[folio] = parts.join(', ');
+	}
+	// ── R2: o-Positionsdetermination (^o = Ayin, wortintern o = Ḥolam) ──
+	// Reine Positionsverteilung — sprachunabhängig (Corpus AB), keine Ausnahmen zu schonen.
+	// Die hebräischen Lesarten selbst bleiben kuratierte notes (Mapping-Ebene, s. `or` → אוֹר).
+	if (_oInitialCount > 0 || _oInternalCount > 0) {
+		const parts = [];
+		if (_oInitialCount > 0) parts.push(`^o: ${_oInitialCount} Token (z. B. ${[..._oInitialExamples].slice(0, 3).join(', ')})`);
+		if (_oInternalCount > 0) parts.push(`o wortintern: ${_oInternalCount} Token (z. B. ${[..._oInternalExamples].slice(0, 3).join(', ')})`);
+		(AUTO_RULE_EVIDENCE['R2'] ??= {})[folio] = parts.join('; ');
 	}
 	// ── R1: qo- ausschließlich Spr. B (im Regelfall) ──
 	// Positive Evidenz nur auf Spr.-B-Folios; Spr.-A-Folios MIT qo- sind R33/R47-Territorium
