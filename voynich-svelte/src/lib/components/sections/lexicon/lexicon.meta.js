@@ -7,6 +7,7 @@
 
 import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
+import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
 import { deriveParagraphInfo, parseEvaLineTokensRetry, boundaryFlags } from '$lib/eva-utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
@@ -70,7 +71,7 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
  * their tokens sets are curated per rule, so their citations remain meaningful signal for
  * CUT hotspot statistics (cut.utils.js filters this list out of hotspot counts).
  */
-export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R7', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
+export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
 
 /**
  * Detects R19 intensification patterns in an ordered word sequence: immediate
@@ -465,6 +466,63 @@ export function buildFolioRangeStr(/** @type {string[]} */ ids) {
 function folioOrder(/** @type {string} */ id) {
 	const m = id.match(/^f(\d+)([rv])/);
 	return m ? parseInt(m[1]) * 2 + (m[2] === 'r' ? 0 : 1) : 9999;
+}
+
+// ── R6: Zeilenabschluss-Prognose (Spr. B) ────────────────────────────────────
+// sheol/shol zeilen-/paragraphenfinal → Todesprognose; or → Heilungsprognose.
+// Paragraphenfinale Treffer sind mit '=' markiert. Nur Sprache B (corpus 'B') —
+// zeilenfinales sheol in Spr. A ist R34-Evidenz, nicht R6.
+{
+	/** @type {Map<string, { death: string[], heal: string[] }>} */
+	const _r6ByFolio = new Map();
+	for (const w of ['sheol', 'shol', 'or']) {
+		for (const occ of (TOKEN_INDEX[w] ?? [])) {
+			if (occ.agreedCount / occ.totalCount <= 0.5) continue;
+			if (FOLIO_LANG[occ.folio] !== 'B') continue;
+			const isFinal = occ.paragraphEnd || occ.lineEnd || occ.phraseEnd;
+			if (!isFinal) continue;
+			const slot = _r6ByFolio.get(occ.folio) ?? { death: [], heal: [] };
+			const label = `${w} ${occ.para}${occ.paragraphEnd ? '=' : ''}`;
+			(w === 'or' ? slot.heal : slot.death).push(label);
+			_r6ByFolio.set(occ.folio, slot);
+		}
+	}
+	for (const [folio, { death, heal }] of _r6ByFolio) {
+		const parts = [];
+		if (death.length) parts.push(`Todesprognose zeilenfinal: ${death.join(', ')}`);
+		if (heal.length) parts.push(`Heilungsprognose zeilenfinal: ${heal.join(', ')}`);
+		(AUTO_RULE_EVIDENCE['R6'] ??= {})[folio] = parts.join('; ');
+	}
+}
+
+// ── R8: -aiin-Suffix = עַיִן (Auge) ──────────────────────────────────────────
+// Diagnose-Menge direkt aus den kuratierten heb-Lesarten des Lexikons abgeleitet:
+// eva endet auf -iin (deckt -aiin und die kontrahierte Form -oiin ab; das bloße
+// Lemma 'aiin' ist als Nicht-Suffix ausgenommen) UND die punktbereinigte
+// heb-Lesart enthält עין. Schließt דין (daiin, Urteil) und חיין (chaiin, Leben)
+// korrekt aus. Single Source für die Folio-Evidenz hier UND den R8-Auto-Append
+// in index.js — keine manuellen R8-Tags in lexicon.data.js nötig.
+export const R8_AUGE_TOKENS = new Set(
+	_RAW_LEXICON_DATA
+		.filter((/** @type {any} */ e) => e.eva.endsWith('iin') && e.eva !== 'aiin'
+			&& e.heb && e.heb.replace(/[֑-ׇ]/g, '').includes('עין'))
+		.map((/** @type {any} */ e) => e.eva)
+);
+{
+	/** @type {Map<string, { count: number, examples: Set<string> }>} */
+	const _r8ByFolio = new Map();
+	for (const eva of R8_AUGE_TOKENS) {
+		for (const occ of (TOKEN_INDEX[eva] ?? [])) {
+			if (occ.agreedCount / occ.totalCount <= 0.5) continue;
+			const s = _r8ByFolio.get(occ.folio) ?? { count: 0, examples: new Set() };
+			s.count++;
+			s.examples.add(eva);
+			_r8ByFolio.set(occ.folio, s);
+		}
+	}
+	for (const [folio, { count, examples }] of _r8ByFolio) {
+		(AUTO_RULE_EVIDENCE['R8'] ??= {})[folio] = `-aiin=עַיִן: ${count}× (z. B. ${[...examples].slice(0, 4).join(', ')})`;
+	}
 }
 
 // ── Token-derived rule evidence ──────────────────────────────────────────────

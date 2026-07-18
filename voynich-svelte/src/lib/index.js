@@ -10,7 +10,7 @@ import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validieru
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
-         citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios } from './components/sections/lexicon/lexicon.meta.js';
+         citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios, R8_AUGE_TOKENS } from './components/sections/lexicon/lexicon.meta.js';
 import { computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
@@ -83,8 +83,9 @@ for (const rule of _RAW_RULES) {
 // - evidence        → always computed string
 // - confidenceStars → max(manual, confFloor) — computed can only raise, never lower
 // - candidate       → always computed, based on R43 membership in rulesApplied (candidate = !R43)
-// - rulesApplied    → auto-appended (never removed): R2 when eva contains 'o', R19 when consecutive
-//                   in corpus, R41 when morph contains a prefix morpheme (/\b[a-z]+-\s*\+/),
+// - rulesApplied    → auto-appended (never removed): R2 when eva contains 'o', R8 when in
+//                   R8_AUGE_TOKENS (-iin suffix + עין in heb, see lexicon.meta.js), R19 when
+//                   consecutive in corpus, R41 when morph contains a prefix morpheme (/\b[a-z]+-\s*\+/),
 //                   R43 when ≥2 folio JSONs contain the token (meta.r43), plus every rule whose
 //                   diagnostic `tokens` array contains the eva (_TOKEN_RULES); sorted numerically,
 //                   manual rules preserved.
@@ -94,6 +95,7 @@ export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 	const meta = getLexiconMeta(entry.eva, { hasR40, hasR41 });
 	const rules = new Set(/** @type {string[]} */ (entry.rulesApplied ?? []));
 	if (entry.eva.includes('o')) rules.add('R2');
+	if (R8_AUGE_TOKENS.has(entry.eva)) rules.add('R8');
 	if (hasR41) rules.add('R41');
 	if (CONSECUTIVE_TOKENS.has(entry.eva)) rules.add('R19');
 	if (meta.r43) rules.add('R43');

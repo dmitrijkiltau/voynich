@@ -34,7 +34,6 @@ export const RULES = [
     corpus: 'B',
     focus: 'Zeilenabschluss-Prognose: <span class="eva">sheol/shol</span> = Tod; <span class="eva">or</span> = Heilung',
     syntax: 'Gilt für Sprache B (vgl. R17); Zeilenende: <span class="eva">sheol</span>/<span class="eva">shol</span> → Todesprognose; Zeilenende: or → Heilungsprognose',
-    notes: 'f103r: 8× sheol am Zeilenende; P.17 endet or·aiin',
     confidenceStars: 4,
   },
   {
@@ -42,15 +41,13 @@ export const RULES = [
     corpus: 'AB',
     focus: '<span class="eva">daiin</span> am Zeilenanfang = Paragraphen-Öffner',
     syntax: '<code>^daiin</code> in Zeilenposition 1 → Paragrapheneröffnungspartikel',
-    notes: '3× Zeilenanfang f103r; f57r P.5; f10v: 8×',
     confidenceStars: 4,
   },
   {
     id: 'R8',
     corpus: 'AB',
     focus: '<span class="eva">-aiin</span> als Suffix = <span class="heb-sm">עַיִן</span> (Auge) diagnostisch',
-    syntax: 'Suffix <code>-aiin</code> → <span class="heb-sm">עַיִן</span> (Auge) — diagnostische Funktion',
-    notes: 'okaiin, qokaiin je 10–11×',
+    syntax: 'Suffix <code>-aiin</code> → <span class="heb-sm">עַיִן</span> (Auge) — diagnostische Funktion; kontrahierte Oberflächenform <code>-oiin</code> (o+aiin) eingeschlossen; Abgrenzung: <span class="eva">daiin</span> (דִּין, Urteil) und <span class="eva">chaiin</span> (חַיִּין, Leben) sind keine עַיִן-Formen',
     confidenceStars: 4,
   },
   {
