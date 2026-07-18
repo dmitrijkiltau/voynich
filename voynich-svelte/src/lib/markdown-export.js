@@ -260,19 +260,28 @@ export function generateMarkdown() {
     line(`- **Status:** ${r.status === 'kandidat' ? 'Kandidat' : 'Validiert'}`);
     line(`- **Name / Fokus:** ${stripHtml(r.focus)}`);
     line(`- **Formale Syntax und Bedingung:** ${stripHtml(r.syntax)}`);
-    const _evGroups = new Map();
-    for (const ev of r.folioEvidence) {
-      const list = _evGroups.get(ev.note);
-      if (list) list.push(ev.folio);
-      else _evGroups.set(ev.note, [ev.folio]);
+    {
+      const _evByFolio = new Map();
+      for (const ev of r.folioEvidence) {
+        const list = _evByFolio.get(ev.folio);
+        if (list) list.push(ev.note);
+        else _evByFolio.set(ev.folio, [ev.note]);
+      }
+      const _evParts = [];
+      let _idx = 0;
+      for (const [folio, notes] of _evByFolio) {
+        if (_idx < 20) {
+          const joined = notes.join('; ');
+          const limited = notes.length <= 3 ? joined : notes.slice(0, 3).join('; ') + ' …';
+          _evParts.push(`${folio}: ${stripHtml(limited)}`);
+        } else {
+          _evParts.push(folio);
+        }
+        _idx++;
+      }
+      if (r.notes) _evParts.push(stripHtml(r.notes));
+      line(`- **Empirische Evidenz:** ${_evParts.join(' · ')}`);
     }
-    const _evParts = [];
-    for (const [note, folios] of _evGroups) {
-      const s = folios.length === 1 ? folios[0] : `{${folios.join(', ')}}`;
-      _evParts.push(`${s}: ${stripHtml(note)}`);
-    }
-    if (r.notes) _evParts.push(stripHtml(r.notes));
-    line(`- **Empirische Evidenz:** ${_evParts.join(' · ')}`);
     line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
     if (r.corpus) line(`- **Korpus:** ${r.corpus}`);
     line();
