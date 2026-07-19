@@ -42,7 +42,7 @@ export function GET({ url }) {
 		`- [Sprache A](${origin}/folios#language-a): 10/10 Ankerwörter je Folio — 100 %`,
 		'',
 		'## Offene Probleme',
-		...OPEN_PROBLEMS.map(p => `- ${p.title} (${p.severity}): ${p.problem}`),
+		...OPEN_PROBLEMS.map(p => `- ${p.title} (${p.severity}): ${p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}`),
 		'',
 		'## Referenzen',
 		...REFS.slice(0, 30).map(r => `- [${r.title}] (${r.folio}): ${r.note}`),

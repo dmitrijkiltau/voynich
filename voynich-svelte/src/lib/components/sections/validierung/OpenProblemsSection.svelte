@@ -42,7 +42,7 @@
 					</button>
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
-							<p class="problem-body">{p.problem.replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
+							<p class="problem-body">{p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
 							{#if ['OP3', 'OP5', 'OP-A', 'OP-B'].includes(p.id)}
 								<details class="problem-hyp">
 									<summary class="hyp-label">{C.workingHypothesisLabel}</summary>

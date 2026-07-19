@@ -110,7 +110,9 @@ export function buildDocumentData() {
     anchorFolios: ANCHOR_FOLIOS,
     openProblems: OPEN_PROBLEMS.map(p => ({
       ...p,
-      problem: p.problem.replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)),
+      problem: p.problem
+        .replaceAll('{{RULE_COUNT}}', String(STATS.rules))
+        .replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)),
       hypothesis: p.hypothesis
         .replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian)
         .replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage)

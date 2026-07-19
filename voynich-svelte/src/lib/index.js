@@ -147,11 +147,7 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'R1 (qo-Präfix = Vav) in die formalisierten CUT-Regeln aufgenommen; automatisch abgeleitete Regelzitate aus dem Lexikon bereinigt',
-    'Grammatikregeln R3 und R4 samt zugehöriger Lexikoneinträge korrigiert',
-    'Lexem-Popover mit Lexikon-Vorschau im Konsens-Overlay und auf Grammatikregel-Seiten ergänzt',
-    'CUT-API liefert jetzt auch Phase-2b-Ergebnisse; API-Dokumentation entsprechend erweitert',
-    'Offene Probleme mit CUT-Hotspot-Badges verknüpft; CUT-Phasen als eigene Karten dargestellt'
+    'Regelkorrekturen: R16, R17, R20, R30, R31, R34, R37, R38, R39, R58'
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

@@ -579,7 +579,7 @@ export function generateMarkdown() {
     line();
     line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
     line();
-    line(p.problem.replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
+    line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
     line(`_Arbeitshypothese: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
     line();
@@ -788,7 +788,7 @@ export function generateValidationMarkdown() {
     line();
     line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
     line();
-    line(p.problem.replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
+    line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
     line(`_Arbeitshypothese: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
     line();
