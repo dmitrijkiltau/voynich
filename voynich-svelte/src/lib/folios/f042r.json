@@ -1,5 +1,49 @@
 {
   "folio": "f42r",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "analysis": {
+    "contentLabel": "Doppelpflanze (großblättrig grün + dreiteilig rot)",
+    "botanicalId": "Arum sagittarium",
+    "alternatives": [
+      {
+        "taxon": "Ranunculus sp.",
+        "note": "ELV/Grolier-Club-Referenz „Ranunculus?“ statt Petersen; RADIX faserig konvergent, FOLIA nicht sagittat-gelappt — 1/4"
+      },
+      {
+        "taxon": "Trifolium/Oxalis sp.",
+        "note": "zweite, eigenständige Pflanze desselben Folios — dreiteiliges Blatt, RADIX/CAULIS konvergent; kein Petersen-Bezug, da Petersen nur eine ID pro Folio führt"
+      }
+    ],
+    "petersenRef": "Arum sagittarium",
+    "pharmacology": "Möglicher Fieber-/Wärme-Bezug (cham, char, chy mehrfach im Fließtext) — Register unsicher, keine eindeutige Diagnose-/Prognose-Formel identifiziert",
+    "confidenceStars": 1
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix",
+      "folia"
+    ],
+    "layoutType": "horizontal-multi",
+    "rules": {
+      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): {plant}-Marker auf verschiedenen Höhen, hier zwei separaten Pflanzen desselben Folios zugeordnet — P1 (Z.1–5) begleitet Wurzel/Stängel der großblättrigen Pflanze, P2 (Z.7–14) den Bereich der Stängelkreuzung beider Pflanzen (rote Farbfassung an der Blattbasis der großen Pflanze), P3 (Z.16–22) den unteren Bereich mit dreiteiligem Blatt und Wurzel der kleinen Pflanze. H/C/F/G einig."
+    },
+    "illustrationType": "Zwei separate Pflanzen auf einem Folio — eine großblättrige Pflanze mit langem, an der Kreuzungsstelle im Vordergrund liegendem Stängel, und eine kleinere, dreiteilig belaubte Pflanze, deren Stängel an derselben Stelle hinter dem der großen Pflanze verläuft; die Wurzeln beider Pflanzen berühren sich nur minimal im oberen Seitenbereich.",
+    "plantMorphology": {
+      "radix": "Zwei getrennte Wurzelsysteme, die sich nur an einem Punkt minimal berühren. Die größere Pflanze zeigt eine braun lavierte, verzweigt-faserige Wurzel im oberen Blattbereich. Die kleinere Pflanze zeigt eine unkolorierte (beige/pergamentfarbene), schwächere Wurzel mit wenigen dünnen Würzelchen im unteren Seitenbereich.",
+      "caulis": "Zwei einzelne, unverzweigte, knotenlose Stängel. Der Stängel der großen Pflanze verläuft nahezu gerade und liegt an der Kreuzungsstelle mit der kleinen Pflanze im Vordergrund. Der Stängel der kleinen Pflanze ist leicht gekrümmt/gewellt und verläuft an derselben Stelle hinter dem Stängel der großen Pflanze.",
+      "folia": "Große Pflanze — ein einzelnes, großes, asymmetrisch-lanzettliches Blatt mit spitz zulaufender Spitze und mehreren parallel auslaufenden, hell ausgesparten Blattadern, grün laviert, mit rötlicher Farbfassung am Blattansatz. Kleine Pflanze — ein dreiteiliges Blatt aus drei gerundet-gelappten, rot lavierten Segmenten an einem gemeinsamen Blattstiel.",
+      "flosFructus": "Keine eigenständige Blüten- oder Fruchtstruktur erkennbar; die rötliche Farbfassung am Blattansatz der großen Pflanze bleibt ohne klar abgrenzbare Organform.",
+      "coloring": "Großes Blatt grün laviert mit hell ausgesparten Adern; Wurzel der großen Pflanze braun laviert; kleines Blatt vollständig rot laviert; Stängel und Wurzel der kleinen Pflanze unkoloriert.",
+      "reedsColors": [
+        "red",
+        "green"
+      ]
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f042r_tr.txt",
     "date": "1998-12-12",
