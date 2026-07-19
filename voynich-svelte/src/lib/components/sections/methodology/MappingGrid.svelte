@@ -1,6 +1,20 @@
 <script>
 	let { MAPPING, onInsert = undefined } = $props();
 
+	let copiedEva = $state('');
+	/** @type {ReturnType<typeof setTimeout> | undefined} */
+	let copyTimer;
+
+	/** @param {{ eva: string, heb: string }} m */
+	async function copyHeb(m) {
+		try {
+			await navigator.clipboard.writeText(m.heb);
+			copiedEva = m.eva;
+			clearTimeout(copyTimer);
+			copyTimer = setTimeout(() => { copiedEva = ''; }, 1200);
+		} catch { /* clipboard unavailable */ }
+	}
+
 	/** @type {Record<string, string>} */
 	const GROUP_LABELS = {
 		cons:     'Konsonanten',
@@ -27,20 +41,21 @@
 			<div class="group-label lbl-xs">{GROUP_LABELS[group] ?? group}</div>
 			<div class="mgrid">
 				{#each entries as m (m.eva)}
-					<button
-						class="mcell"
-						class:clickable={!!onInsert}
-						role={onInsert ? 'button' : undefined}
-						tabindex={onInsert ? 0 : undefined}
-						title={onInsert ? `In Eingabe einfügen: ${m.eva}` : undefined}
-						onclick={onInsert ? () => onInsert(m.eva) : undefined}
-						onkeydown={onInsert ? (e) => (e.key === 'Enter' || e.key === ' ') && onInsert(m.eva) : undefined}
-					>
-						<span class="e">{m.eva}</span>
+					<div class="mcell">
+						{#if onInsert}
+							<button class="e" title={`In Eingabe einfügen: ${m.eva}`} onclick={() => onInsert(m.eva)}>{m.eva}</button>
+						{:else}
+							<span class="e">{m.eva}</span>
+						{/if}
 						<span class="arr">→</span>
-						<span class="h">{m.heb}</span>
+						<button
+							class="h"
+							class:copied={copiedEva === m.eva}
+							title={`Kopieren: ${m.heb}`}
+							onclick={() => copyHeb(m)}
+						>{copiedEva === m.eva ? '✓' : m.heb}</button>
 						<span class="g">{m.name}</span>
-					</button>
+					</div>
 				{/each}
 			</div>
 		</div>
@@ -79,24 +94,26 @@
 		background: var(--glass-md);
 		border: 1px solid var(--parch-dk);
 		font-size: var(--text-sm);
-		transition: background var(--t-norm), border-color var(--t-norm);
-
-		&.clickable {
-			cursor: pointer;
-		}
-
-		&:hover {
-			background: color-mix(in srgb, var(--parch) 70%, transparent);
-			border-color: var(--border);
-		}
 
 		& .e {
 			font-family: var(--font-mono);
 			color: var(--ink-eva);
 			font-size: var(--text-sm);
 			min-width: 3rem;
+			text-align: left;
 			background: var(--tint-xs);
+			border: 1px solid transparent;
 			padding: .05rem .2rem;
+			transition: background var(--t-norm), border-color var(--t-norm);
+		}
+
+		& button.e {
+			cursor: pointer;
+
+			&:hover {
+				background: var(--tint-sm);
+				border-color: var(--border);
+			}
 		}
 
 		& .arr { color: var(--border); font-size: var(--text-xs); }
@@ -107,6 +124,22 @@
 			color: var(--blue);
 			min-width: 2rem;
 			text-align: center;
+			background: transparent;
+			border: 1px solid transparent;
+			padding: 0 .15rem;
+			cursor: pointer;
+			transition: background var(--t-norm), border-color var(--t-norm);
+
+			&:hover {
+				background: var(--tint-xs);
+				border-color: var(--border);
+			}
+
+			&.copied {
+				color: var(--green);
+				font-family: var(--font-mono);
+				font-size: var(--text-sm);
+			}
 		}
 
 		& .g {

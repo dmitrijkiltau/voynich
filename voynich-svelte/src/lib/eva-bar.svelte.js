@@ -11,4 +11,8 @@ export const evaBar = {
 		const cur = _text;
 		_text = cur + (cur && !cur.endsWith(' ') ? ' ' : '') + word + ' ';
 	},
+	/** @param {string} ch — append without word-boundary spaces (graphemes compose words) */
+	insertChar(ch) {
+		_text += ch;
+	},
 };

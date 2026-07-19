@@ -6,6 +6,7 @@ import Button from '$lib/components/Button.svelte';
 import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '$lib/lexicon-lookup.js';
 import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
+import { MAPPING } from '$lib/components/sections/methodology/mapping.data.js';
 import { slide } from 'svelte/transition';
 import { page } from '$app/stores';
 import { TRANSLATOR_CONTENT as C } from './translator.content.js';
@@ -45,6 +46,18 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	// ── Lookup helpers ────────────────────────────────────────────────────────
 	// lexLookup and lookupWord are imported from $lib/lexicon-lookup.js
 
+	/**
+	 * Fallback for lone EVA graphemes (e.g. inserted from the mapping grid):
+	 * shows the character mapping instead of [x?]. Deliberately not part of
+	 * lookupWord — readability stats and the API must keep lexicon semantics.
+	 * @param {string} w
+	 * @returns {{ eva: string, heb: string, de: string, matchType: 'grapheme' } | null}
+	 */
+	function graphemeLookup(w) {
+		const m = MAPPING.find(e => e.eva === w);
+		return m ? { eva: w, heb: m.heb, de: m.name, matchType: 'grapheme' } : null;
+	}
+
 	// ── Paragraph model ───────────────────────────────────────────────────────
 	// Each non-empty line in `input` is one paragraph.
 
@@ -75,13 +88,14 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 				const match = lt?.word === wordText;
 				return {
 					word: wordText,
-					lookup: lookupWord(wordText),
+					lookup: lookupWord(wordText) ?? graphemeLookup(wordText),
 					grammar: checkWordGrammar(wordText),
 					postMarkers: match ? (lt?.postMarkers ?? []) : extraMarkers,
 					uncertain: match ? (lt?.uncertain ?? false) : false,
 				};
 			});
-			const knownCount = results.filter(r => r.lookup).length;
+			// Grapheme fallbacks don't count as known — coverage means lexicon-known words.
+			const knownCount = results.filter(r => r.lookup && r.lookup.matchType !== 'grapheme').length;
 			const isLineEnd = results.some(r => r.postMarkers.includes('lineEnd'));
 			const isColophon = results.some(r => r.postMarkers.includes('colophon'));
 			return { id: loadedInfo?.id ?? `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length, isLineEnd, isColophon };
@@ -442,6 +456,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 													class="tok"
 													class:found={r.lookup?.matchType === 'found'}
 													class:prefix={r.lookup?.matchType === 'prefix'}
+													class:grapheme={r.lookup?.matchType === 'grapheme'}
 													class:unknown={!r.lookup}
 													class:tok--uncertain={r.uncertain}
 													role="listitem"
@@ -925,6 +940,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 		&.found   { background: color-mix(in srgb, var(--green) 7%, transparent);   border-color: color-mix(in srgb, var(--green) 25%, transparent); }
 		&.prefix  { background: color-mix(in srgb, var(--gold) 9%, transparent); border-color: color-mix(in srgb, var(--gold) 28%, transparent); }
+		&.grapheme { background: var(--tint-xs); border-color: var(--parch-dk); color: var(--ink-l); }
 		&.unknown { background: color-mix(in srgb, var(--red) 5%, transparent);  border-color: color-mix(in srgb, var(--red) 20%, transparent); }
 
 		&.tok--uncertain { opacity: .72; }

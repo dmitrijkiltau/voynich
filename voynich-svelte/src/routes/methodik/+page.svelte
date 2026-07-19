@@ -44,7 +44,7 @@
 	</section>
 
 	<MethodologySection />
-	<MappingSection onInsert={evaBar.insert} />
+	<MappingSection onInsert={evaBar.insertChar} />
 	<WordClassesSection />
 	<MarginStarsSection />
 </PageShell>
