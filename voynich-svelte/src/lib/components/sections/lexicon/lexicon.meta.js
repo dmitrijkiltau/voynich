@@ -71,7 +71,7 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
  * their tokens sets are curated per rule, so their citations remain meaningful signal for
  * CUT hotspot statistics (cut.utils.js filters this list out of hotspot counts).
  */
-export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
+export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R14', 'R15', 'R17', 'R19', 'R24', 'R34', 'R38', 'R41', 'R43', 'R58', 'R60'];
 
 /**
  * Detects R19 intensification patterns in an ordered word sequence: immediate
@@ -578,6 +578,55 @@ export const R8_AUGE_TOKENS = new Set(
 	for (const [folio, { labels, viol }] of _r10ByFolio) {
 		(AUTO_RULE_EVIDENCE['R10'] ??= {})[folio] =
 			labels.join('; ') + (viol ? '' : ' — 0× chedy/shedy (Exklusion hält)');
+	}
+}
+
+// ── R24: shol·dy·[…]·shol — Emphase-Dopplung mit Genitiv-Brücke ──────────────
+// Mustersuche korpusweit; jeder Beleg trägt die Sprachklasse, damit der
+// Cross-Corpus-Grenzbefund f49r P.1 sichtbar bleibt statt still mitzuzählen.
+// Bewusst KEINE Konsenszahl im Label: TOKEN_INDEX aggregiert pro Paragraph und
+// würde beim doppelt vorkommenden shol den unstrittigen Slot spiegeln (f49r:
+// erster Slot nur H-Lage, C/F lesen chol — kuratiert in R24.syntax vermerkt).
+// Brücke zwischen dy und zweitem shol: ≤3 Wörter; ein Beleg pro Paragraph.
+{
+	/** @type {Map<string, string[]>} */
+	const _r24ByFolio = new Map();
+	for (const p of PARAGRAPH_POOL) {
+		const w = p.words;
+		for (let i = 0; i + 2 < w.length; i++) {
+			if (w[i] !== 'shol' || w[i + 1] !== 'dy') continue;
+			let j = -1;
+			for (let k = i + 2; k < w.length && k - i - 2 <= 3; k++) {
+				if (w[k] === 'shol') { j = k; break; }
+			}
+			if (j < 0) continue;
+			const lang = FOLIO_LANG[p.folio] ? `Spr. ${FOLIO_LANG[p.folio]}` : 'Spr. ?';
+			const list = _r24ByFolio.get(p.folio) ?? [];
+			list.push(`${p.para}: ${w.slice(i, j + 1).join('·')} (${lang})`);
+			_r24ByFolio.set(p.folio, list);
+			break;
+		}
+	}
+	for (const [folio, labels] of _r24ByFolio) {
+		(AUTO_RULE_EVIDENCE['R24'] ??= {})[folio] = labels.join('; ');
+	}
+}
+
+// ── R34: sheol (Vollform) paragraphenfinal in Spr. A (ab Quire C) ────────────
+// Kandidatenregel mit aktuell genau 1 Beleg (f17v P.13) — der Generator existiert
+// primär als Frühwarnsystem: taucht in einem künftigen Folio-JSON ein weiterer
+// Spr.-A-paragraphenfinaler sheol auf, erscheint er sofort als Beleg (Validierung
+// bei ≥2). Mediale sheol-Einzelvorkommen in Spr. A (f3r, f4r) sind R17-Domäne
+// und zählen bewusst nicht.
+{
+	for (const p of PARAGRAPH_POOL) {
+		if (FOLIO_LANG[p.folio] !== 'A') continue;
+		if (p.words.at(-1) !== 'sheol') continue;
+		const occ = (TOKEN_INDEX['sheol'] ?? []).find(o => o.folio === p.folio && o.para === p.para);
+		const cons = occ ? ` (${occ.agreedCount}/${occ.totalCount})` : '';
+		const prev = (AUTO_RULE_EVIDENCE['R34'] ??= {})[p.folio];
+		const label = `${p.para}: sheol paragraphenfinal${cons}`;
+		AUTO_RULE_EVIDENCE['R34'][p.folio] = prev ? `${prev}; ${label}` : label;
 	}
 }
 
