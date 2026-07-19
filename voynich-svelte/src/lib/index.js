@@ -10,7 +10,8 @@ import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validieru
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
-         citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios, R8_AUGE_TOKENS } from './components/sections/lexicon/lexicon.meta.js';
+         citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios,
+         R8_AUGE_TOKENS } from './components/sections/lexicon/lexicon.meta.js';
 import { computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';

@@ -71,7 +71,7 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
  * their tokens sets are curated per rule, so their citations remain meaningful signal for
  * CUT hotspot statistics (cut.utils.js filters this list out of hotspot counts).
  */
-export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R9', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
+export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
 
 /**
  * Detects R19 intensification patterns in an ordered word sequence: immediate
@@ -552,6 +552,32 @@ export const R8_AUGE_TOKENS = new Set(
 	}
 	for (const [folio, { count, examples }] of _r8ByFolio) {
 		(AUTO_RULE_EVIDENCE['R8'] ??= {})[folio] = `-aiin=עַיִן: ${count}× (z. B. ${[...examples].slice(0, 4).join(', ')})`;
+	}
+}
+
+// ── R10: -ody-Listenregister (Spr. B) ────────────────────────────────────────
+// Listenparagraph = ≥3 Wörter, davon ≥50 % -ody-final (Dominanz-Lesart; die lose
+// Lesart „Paragraph enthält ≥1 -ody-Wort" ist korpusweit falsifiziert: 95/794
+// solcher Paragraphen enthalten chedy/shedy). Unter der Dominanz-Lesart gilt die
+// Exklusion strikt (0 Verletzungen) — Verletzungen würden explizit ausgewiesen.
+{
+	const _r10Excl = new Set(['chedy', 'shedy']);
+	/** @type {Map<string, { labels: string[], viol: boolean }>} */
+	const _r10ByFolio = new Map();
+	for (const p of PARAGRAPH_POOL) {
+		if (FOLIO_LANG[p.folio] !== 'B') continue;
+		if (p.words.length < 3) continue;
+		const odyN = p.words.filter(w => w.endsWith('ody')).length;
+		if (odyN / p.words.length < 0.5) continue;
+		const hasExcl = p.words.some(w => _r10Excl.has(w));
+		const s = _r10ByFolio.get(p.folio) ?? { labels: [], viol: false };
+		s.labels.push(`${p.para}: ${odyN}/${p.words.length} -ody${hasExcl ? ' — VERLETZUNG: enthält chedy/shedy' : ''}`);
+		s.viol ||= hasExcl;
+		_r10ByFolio.set(p.folio, s);
+	}
+	for (const [folio, { labels, viol }] of _r10ByFolio) {
+		(AUTO_RULE_EVIDENCE['R10'] ??= {})[folio] =
+			labels.join('; ') + (viol ? '' : ' — 0× chedy/shedy (Exklusion hält)');
 	}
 }
 

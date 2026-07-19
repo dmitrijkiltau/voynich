@@ -61,8 +61,7 @@ export const RULES = [
     id: 'R10',
     corpus: 'B',
     focus: '<span class="eva">-ody</span>-Paragraphen = eigenständiges Listenregister',
-    syntax: 'Paragraphen mit <code>-ody</code>-Endwörtern: nie mit <span class="eva">chedy</span>/<span class="eva">shedy</span> kombiniert',
-    notes: 'f57r P.3–P.4: strikte Exklusion',
+    syntax: 'Listenparagraph: ≥3 Wörter, davon ≥50 % <code>-ody</code>-final — nie mit <span class="eva">chedy</span>/<span class="eva">shedy</span> kombiniert; Abgrenzung: einzelne <code>-ody</code>-Wörter in Fließtext-Paragraphen fallen NICHT unter die Regel (dort ist Koexistenz mit <span class="eva">chedy</span>/<span class="eva">shedy</span> belegt)',
     confidenceStars: 3,
   },
   {
@@ -70,7 +69,7 @@ export const RULES = [
     corpus: 'AB',
     focus: 'Paragraphen-Ende mit <span class="eva">=</span> = Abschlussformel',
     tokens: ['kaiim', 'chckhan'],
-    syntax: 'Token <code>X=</code> in Finalposition → Kolophon-Abschluss; <em>Sektionsabschluss-Variante: <span class="eva">odaiim=</span> (עַ+דִּינִים, Plural-Intensiv) in Final-Kolophon — eigenständige Regel bei 2+ Belegen zu erheben (ex R57, v8.1)</em>',
+    syntax: 'Token <code>X=</code> in Finalposition → Kolophon-Abschluss',
     confidenceStars: 5,
   },
   {
