@@ -1,5 +1,48 @@
 {
   "folio": "f41v",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Doldengewächs mit fein zerteiltem Laub (Wilde-Möhre-Typ)",
+    "botanicalId": "Daucus sp.",
+    "alternatives": [
+      {
+        "taxon": "Tanacetum vulgare",
+        "note": "Petersen \"Tansy?\"; FOLIA konvergent, FLOS als Scheibenköpfchen-Dolde statt echtem Doldenschirm abweichend, Farbgebung blau statt gelb — 2/4"
+      },
+      {
+        "taxon": "Apiaceae indet.",
+        "note": "alternative Gattung derselben Familie bei zu enger Artzuordnung; gleiche Achsenkonvergenz wie Hauptlesart — 3/4"
+      }
+    ],
+    "petersenRef": "Fern, Maidenham fern???, Tansy?",
+    "pharmacology": "harntreibend, karminativ, wurmtreibend (Daucus-Samen); allgemein verdauungsfördernd (Umbellifer-Lesart)",
+    "confidenceStars": 2
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "flos",
+      "folia"
+    ],
+    "layoutType": "horizontal-bilateral",
+    "illustrationType": "Eine zentrierte, ganzseitige Pflanze ohne Hintergrundornamentik.",
+    "plantMorphology": {
+      "radix": "Zwei annähernd birnenförmige, rotbraun lavierte Wurzelkörper, die sich unmittelbar unter dem Stängelansatz X-förmig überkreuzen; jeder Körper verjüngt sich nach unten in einen dünnen, geschwungenen, fadenförmigen Ausläufer bis zum unteren Blattrand; ein Ausläufer trägt einen kleinen zusätzlichen rundlichen Nebenkörper.",
+      "caulis": "Mehrere dünne, blasse Stängellinien, die von einem gemeinsamen Ansatzpunkt oberhalb der Wurzelkreuzung fächerartig nach oben divergieren; die äußeren Linien tragen je ein Blattbüschel, die mittleren Linien laufen unverzweigt bis zum Blütenstand durch.",
+      "folia": "Sechs bis acht fächerartig um den Stängelansatz verteilte, tief fiederteilige Blätter; jedes Blatt in schmale, gerundete, kraus gewellte Lappen zerteilt, kräftig grün laviert mit dunkelgrüner Kontur.",
+      "flosFructus": "Ein dichtes, aus dünnen hellen Stielchen fächerartig radial aufsteigendes Bündel kleiner ovaler Elemente in mehreren gestaffelten Reihen; jedes Element dunkelblau laviert mit goldbrauner Kontur; die Gesamtform bildet einen breiten, halbrunden Schirm am oberen Stängelende.",
+      "coloring": "Blütenelemente dunkelblau mit goldbrauner Kontur; Laub kräftig grün; Wurzelkörper rotbraun; Stängellinien unkoloriert.",
+      "reedsColors": [
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    "layoutStructure": "Text in zwei Kolumnen beidseitig des zentralen Stängels; jeder Paragraph gliedert sich in ein linkes Segment, den medialen {plant}-Marker und ein rechtes Segment. Der Textblock liegt unterhalb der Blattmasse auf Höhe des Stängelansatzes und der Wurzelkrone; die rechte Kolumne setzt sich nach unten bis in die obere Wurzelzone neben dem rechten Wurzelkörper fort. Blütenkopf und Blattmasse darüber tragen keine Textzeilen."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f041v_tr.txt",
     "date": "1998-12-27",

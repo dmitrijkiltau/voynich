@@ -19,7 +19,7 @@
 	let { sectionId, title, tables, isDerived, onInsert, matchChipFn, searchFields, useLayerFilter = false } = $props();
 
 	/** @type {Record<string, { col: string, dir: 1|-1 }>} */
-	let sortStates = $state(
+	let sortStates = $derived(
 		Object.fromEntries(tables.map((table) => [table.id, { col: '', dir: 1 }]))
 	);
 

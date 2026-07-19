@@ -87,6 +87,7 @@ export const PREF_CH = [
   { eva: "chckhor",   morph: "ch- + k- + chor", heb: "חֶכְּחֹר",        de: "wie das Loch-/Pupillenzeichen",          relatedTo: { type: "Parallelform", eva: "chckhy" }, rulesApplied: [] },
   { eva: "chckhy",    morph: "ch- + k- + chy",  heb: "חֶכָּהִי",        de: "Blässe-Hitze-Zeichen",                   rulesApplied: [] },
   { eva: "chcthaiin", morph: "ch- + cthaiin",   heb: "חְכְּתַּעַיִן",      de: "wie die vollständige Augen-Heilung",     register: "medizinisch", relatedTo: { type: "Vollform", eva: "cthaiin" }, rulesApplied: [] },
+  { eva: "chdal",     morph: "ch- + dal",       heb: "חְדַּל",         de: "wie schwach / wie der Erschöpfte", rulesApplied: [] },
   { eva: "cheotol",   morph: "ch- + eotol",     heb: "ח + [עַ+תֹּל]",  de: "wie die Abhängigkeit / wie die Hängung", relatedTo: { type: "Basisform", eva: "otol" }, uncertain: true, rulesApplied: ["R42"] },
   { eva: "chkar",     morph: "ch- + kar",       heb: "חֲקַר",         de: "er untersucht",                          rulesApplied: [] },
   { eva: "chodain",   morph: "k- + dain",       heb: "כְּ+דָּן",        de: "wie der Richter",                        rulesApplied: [] },
@@ -213,6 +214,7 @@ export const PREF_L = [
   { eva: "lchdy",   morph: "l- + chdy",           heb: "לְחֶדְוָה",     de: "zur Freude hin",                 rulesApplied: [] },
   { eva: "lchedy",  morph: "l- + k- + dy",        heb: "לְכְּדֵי",      de: "um zu / bis zur Grenze",         rulesApplied: [] },
   { eva: "lchey",   morph: "l- + chey",           heb: "לְחֵי",       de: "zum Leben / für das Leben",      rulesApplied: [] },
+  { eva: "lkol",    morph: "l- + kol",            heb: "לְכֹל",       de: "zu allem / für alles", rulesApplied: [] },
   { eva: "lor",     morph: "l- + or",             heb: "לְאוֹר",      de: "zum Licht / zur Heilung",        rulesApplied: [] },
   { eva: "lshaiir", morph: "l- + s- + aiin + ir", heb: "לְשׂעַיִןאִיר",  de: "für Augenlicht-Glanz",           rulesApplied: [] },
   { eva: "lshy",    morph: "l- + shy",            heb: "לְ+שֵׁי",      de: "für die Gabe / für sein Wesen",  rulesApplied: [] },
@@ -567,6 +569,7 @@ export const SYNTAX_SAR = [
 export const SYNTAX_SHEOL = [
   { eva: "sheodaiin", morph: "sheol + daiin",     heb: "שְׁאוֹדִּין",  de: "Todesurteil",              rulesApplied: [] },
   { eva: "sheoldam",  morph: "sheol + dam",       heb: "שְׁאוֹלדָּם",  de: "tödlicher Blutverlust",    rulesApplied: [] },
+  { eva: "sheols",    morph: "sheol + -s",        heb: "שְׁאוֹלְשׁ",   de: "Scheol, das / Todes-bezogen", note: "Relativpartikel, analog chols", relatedTo: { type: "Basisform", eva: "sheol" }, rulesApplied: [] },
   { eva: "sheoltey",  morph: "sheol + ta + -y",   heb: "שְׁאוֹלטַיְ",  de: "Scheol des Tau-Zeichens",  rulesApplied: [] },
   { eva: "shoaiin",   morph: "sheol + aiin",      heb: "שְׁאוֹלעַיִן", de: "Scheol des Auges",         textFunc: "Diagnose", rulesApplied: ["R40"] },
 ];
