@@ -45,13 +45,94 @@ function splitPipe(s) {
   return parts;
 }
 
-/** Parse a FIELDS header line into [{name, subFields|null}] */
-function parseFieldDefs(fieldsStr) {
-  return splitPipe(fieldsStr).map(f => {
-    const m = f.match(/^(\w+)\(([^)]+)\)$/);
-    if (m) return { name: m[1], subFields: m[2].split('|') };
-    return { name: f, subFields: null };
-  });
+// ── Keyed audit format ────────────────────────────────────────────────────────
+// Every segment is TARGET / ACTION / ENTRIES (or CHECKS / KEYS), entries are
+// `- key: value` bullets with `key: value` continuation lines. No positional
+// pipe values, no FIELDS headers, unknown fields are omitted (never `.`).
+
+let FORMAT_WARNINGS = 0;
+
+function formatWarn(msg) {
+  FORMAT_WARNINGS++;
+  console.warn(`⚠ ${msg}`);
+}
+
+const ENTRY_KEY_RE = /^([A-Za-z_][\w-]*):\s*(.*)$/;
+
+/**
+ * Parse one `---` segment of the keyed format into
+ * { target, action, entries, checks, keys }.
+ * `- key: value` starts an entry; subsequent `key: value` lines extend it.
+ * TARGET/ACTION/ENTRIES/CHECKS/KEYS reset the collector state.
+ */
+function parseSegment(sub) {
+  const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
+  let target = null, action = null, mode = null, cur = null;
+  const entries = [], checks = [], keys = [];
+
+  for (const line of lines) {
+    if (line.startsWith('TARGET:'))  { target = line.slice(7).trim(); mode = null; cur = null; continue; }
+    if (line.startsWith('ACTION:'))  { action = line.slice(7).trim().toUpperCase(); mode = null; cur = null; continue; }
+    if (/^ENTRIES:\s*$/.test(line))  { mode = 'entries'; cur = null; continue; }
+    if (/^CHECKS:\s*$/.test(line))   { mode = 'checks'; cur = null; continue; }
+    if (line.startsWith('KEYS:'))    { keys.push(...line.slice(5).split(',').map(s => s.trim()).filter(Boolean)); mode = null; cur = null; continue; }
+
+    if (mode && line.startsWith('-')) {
+      cur = {};
+      (mode === 'entries' ? entries : checks).push(cur);
+      const rest = line.replace(/^-\s*/, '');
+      if (rest) {
+        const m = rest.match(ENTRY_KEY_RE);
+        if (m) cur[m[1]] = m[2].trim();
+        else formatWarn(`entry bullet is not "key: value": "- ${rest}"`);
+      }
+      continue;
+    }
+    if (mode && cur) {
+      const m = line.match(ENTRY_KEY_RE);
+      if (m) { cur[m[1]] = m[2].trim(); continue; }
+      formatWarn(`line inside ENTRIES is not "key: value": "${line}"`);
+      continue;
+    }
+  }
+  return { target, action, entries, checks, keys };
+}
+
+/**
+ * Validate + coerce raw string entries against a field spec.
+ * spec: { fields: {name: 'string'|'int'|'bool'|'list'|'related'}, required: [..], label }
+ * Unknown keys warn (with the allowed list) and are dropped; missing required
+ * keys drop the whole entry with a warning.
+ */
+function coerceEntries(rawEntries, spec, { required = [] } = {}) {
+  const out = [];
+  for (const raw of rawEntries) {
+    const entry = {};
+    for (const [key, val] of Object.entries(raw)) {
+      const type = spec.fields[key];
+      if (!type) {
+        formatWarn(`${spec.label}: unknown field "${key}" — allowed: ${Object.keys(spec.fields).join(', ')}`);
+        continue;
+      }
+      if (val === '' || val === '.') continue;
+      if      (type === 'int')     entry[key] = parseInt(val, 10) || 0;
+      else if (type === 'bool')    { if (val.toLowerCase() === 'true') entry[key] = true; }
+      else if (type === 'list')    entry[key] = val.split(',').map(s => s.trim()).filter(Boolean);
+      else if (type === 'related') {
+        const [t, eva] = val.split('|').map(s => s.trim());
+        if (t && eva) entry[key] = { type: t, eva };
+        else formatWarn(`${spec.label}: relatedTo needs "Typ|eva", got "${val}"`);
+      }
+      else entry[key] = val;
+    }
+    const missing = required.filter(k => !(k in entry));
+    if (missing.length) {
+      formatWarn(`${spec.label}: entry ${JSON.stringify(raw)} missing required field(s): ${missing.join(', ')} — skipping`);
+      continue;
+    }
+    out.push(entry);
+  }
+  return out;
 }
 
 /** "f5v" → "f005v", "f72r1" → "f072r1" */
@@ -109,14 +190,11 @@ function splitIntoGroups(block) {
 
 function detectType(block) {
   if (/^TARGET:\s*FOLIO\b/m.test(block)
-      || /^FIELDS:\s*folio\|/m.test(block)
       || /^ICONOGRAPHIC_/m.test(block)
       || /^ANALYSIS_/m.test(block)) return 'folio';
   const targets = [...block.matchAll(/^TARGET:\s*(\S+)/gm)].map(m => m[1]);
-  const fieldsLine = (block.match(/^FIELDS:\s*(.+)$/m) || [])[1] || '';
-  if (targets.some(t => /^OP(\d+|-[A-Za-z0-9]+)$/.test(t))) return 'open-problem';
-  if (targets.includes('NEW') && /\bproblem\b/.test(fieldsLine) && /\bhypothesis\b/.test(fieldsLine)) return 'open-problem';
-  if (targets.some(t => t === 'NEW' || /^R\d+$/.test(t))) return 'rules';
+  if (targets.some(t => t === 'OPEN_PROBLEMS' || /^OP(\d+|-[A-Za-z0-9]+)$/.test(t))) return 'open-problem';
+  if (targets.some(t => t === 'RULES' || /^R\d+$/.test(t))) return 'rules';
   if (targets.some(t => t === 'STEM_WORDS' || t === 'ALIAS'
                      || /^PREF_/.test(t) || /^SYNTAX_/.test(t))) return 'lexicon';
   if (targets.some(t => t === 'BACKTEST')) return 'backtest';
@@ -163,47 +241,51 @@ const ANALYSIS_KEY_MAP = {
   ANALYSIS_STARS:       'confidenceStars',
 };
 
+const FOLIO_META_KEY_MAP = {
+  REGISTER_TYPE:  'registerType',
+  LANGUAGE_CLASS: 'languageClass',
+  WRITER_HAND:    'writerHand',
+};
+
 function parseFolioBlock(block) {
   const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
   const entry = {};
   const iconographic = {};
   const analysis = {};
-  let fieldDefs = [];
   let collectingKey = null;
-  let collectingValues = false;
   let action = 'upsert';
-  let fieldsToDelete = [];
+  const fieldsToDelete = [];
 
   for (const line of lines) {
     if (line.startsWith('TARGET:')) {
-      // Support "TARGET: FOLIO f001r" — extract folio ID from the TARGET line itself
+      // "TARGET: FOLIO f001r" — the folio ID lives in the TARGET line
       const m = line.match(/^TARGET:\s*FOLIO\s+(\S+)/i);
       if (m) entry.folio = m[1];
+      else formatWarn(`folio: TARGET needs a folio ID ("TARGET: FOLIO f2r"), got "${line}"`);
       continue;
     }
     if (line.startsWith('ACTION:')) {
       const a = line.slice('ACTION:'.length).trim().toUpperCase();
       if (a === 'DELETE') action = 'delete';
-      // REPLACE is treated as upsert; deepMerge handles array→object conversion
+      // NEW/UPDATE/REPLACE are all upserts; deepMerge handles the rest
       continue;
     }
-    if (line.startsWith('FIELDS:')) {
-      const fieldsStr = line.slice('FIELDS:'.length).trim();
-      if (action === 'delete') fieldsToDelete = fieldsStr.split('|').map(s => s.trim()).slice(1);
-      fieldDefs = parseFieldDefs(fieldsStr);
-      continue;
-    }
-    if (line === 'VALUES:') { collectingValues = true; collectingKey = null; continue; }
-    if (line.startsWith('VALUE:')) {
-      const rawVal = line.slice('VALUE:'.length).trim();
-      const vals = splitPipe(rawVal);
-      fieldDefs.forEach(({ name }, i) => {
-        const v = (vals[i] ?? '').trim();
-        if (!v || v === '.') return;
-        entry[name] = name === 'writerHand' || name === 'confidenceStars' ? parseInt(v, 10) : v;
-      });
+    if (line.startsWith('KEYS:')) {
+      for (const k of line.slice('KEYS:'.length).split(',').map(s => s.trim()).filter(Boolean)) {
+        if (k === 'folio') { formatWarn('folio: "folio" cannot be deleted via KEYS — skipping'); continue; }
+        fieldsToDelete.push(k);
+      }
       collectingKey = null;
-      collectingValues = false;
+      continue;
+    }
+
+    // Folio metadata as keyed lines (REGISTER_TYPE / LANGUAGE_CLASS / WRITER_HAND)
+    const metaMatch = line.match(/^(REGISTER_TYPE|LANGUAGE_CLASS|WRITER_HAND):\s*(.*)/);
+    if (metaMatch) {
+      collectingKey = null;
+      const key = FOLIO_META_KEY_MAP[metaMatch[1]];
+      const val = metaMatch[2].trim();
+      if (val && val !== '.') entry[key] = key === 'writerHand' ? parseInt(val, 10) : val;
       continue;
     }
 
@@ -222,7 +304,10 @@ function parseFolioBlock(block) {
           return m ? { taxon: m[1].trim(), note: m[2].trim() } : { taxon: item };
         });
       } else if (rawKey === 'ANALYSIS_STARS') {
-        analysis[anaKey] = val === '.' ? null : (val ? val.length : undefined);
+        // Accepts both `★★★★` (glyph count) and `4` (integer)
+        analysis[anaKey] = val === '.' ? null
+          : /^\d+$/.test(val) ? parseInt(val, 10)
+          : (val ? val.length : undefined);
       } else {
         analysis[anaKey] = val === '.' ? null : (val || undefined);
       }
@@ -238,10 +323,14 @@ function parseFolioBlock(block) {
       if (!icoKey) { console.warn(`⚠ Unknown ICONOGRAPHIC key: ${rawKey}`); continue; }
 
       if (rawKey === 'RULES') {
-        // Comma-separated IDs → membership-only object keys (new schema)
-        iconographic.rules = Object.fromEntries(
-          val.split(',').map(r => r.trim()).filter(Boolean).map(r => [r, ''])
-        );
+        iconographic.rules ??= {};
+        if (val) {
+          // Same-line form: comma-separated IDs → membership-only object keys
+          for (const r of val.split(',').map(s => s.trim()).filter(Boolean)) iconographic.rules[r] = '';
+        } else {
+          // Bullet form follows: `- R16: Belegtext`
+          collectingKey = 'rules';
+        }
       } else if (rawKey === 'PLANT_MORPHOLOGY') {
         iconographic.plantMorphology = {};
         collectingKey = 'plantMorphology';
@@ -272,32 +361,35 @@ function parseFolioBlock(block) {
       continue;
     }
 
-    if (line.startsWith('-') && (collectingKey || collectingValues)) {
+    if (line.startsWith('-') && collectingKey) {
       const content = line.slice(1).trim();
       if (collectingKey === 'plantMorphology') {
+        let known = false;
         for (const [k, v] of Object.entries(PLANT_MORPH_MAP)) {
           if (content.startsWith(k + ':')) {
             const morphVal = content.slice(k.length + 1).trim();
             iconographic.plantMorphology[v] = k === 'REEDS_COLORS'
               ? morphVal.split(',').map(s => s.trim()).filter(Boolean)
               : morphVal;
+            known = true;
             break;
           }
         }
-      } else if (collectingValues && fieldDefs.length === 1 && fieldDefs[0].name === 'iconographic.rules') {
+        if (!known) formatWarn(`folio: unknown PLANT_MORPHOLOGY subfield in "- ${content}" — allowed: ${Object.keys(PLANT_MORPH_MAP).join(', ')}`);
+      } else if (collectingKey === 'rules') {
         const colonIdx = content.indexOf(':');
         if (colonIdx !== -1) {
           const key = content.slice(0, colonIdx).trim();
           const val = content.slice(colonIdx + 1).trim();
-          if (!iconographic.rules) iconographic.rules = {};
           iconographic.rules[key] = val;
+        } else {
+          iconographic.rules[content] = '';
         }
       }
       continue;
     }
-    // Any non-list, non-ICO/ANALYSIS line resets the collectors
+    // Any non-list, non-ICO/ANALYSIS line resets the collector
     collectingKey = null;
-    collectingValues = false;
   }
 
   if (action === 'delete') return { action, folio: entry.folio ?? null, fieldsToDelete };
@@ -380,71 +472,47 @@ function formatLexEntry(entry) {
   return '  { ' + fields.map(k => `${k}: ${fmtLexVal(entry[k])}`).join(', ') + ' },';
 }
 
-function parseLexiconValue(fieldDefs, valStr) {
-  const vals  = splitPipe(valStr);
-  const entry = {};
-  fieldDefs.forEach(({ name, subFields }, i) => {
-    const v = (vals[i] ?? '').trim();
-    if (!v || v === '.' || v === 'false') return;
-    if (subFields) {
-      const inner = v.replace(/^\(|\)$/g, '');
-      const parts = inner.split('|');
-      const obj   = {};
-      subFields.forEach((sf, j) => { if (parts[j]) obj[sf] = parts[j]; });
-      entry[name] = obj;
-    } else if (name === 'rulesApplied') {
-      entry[name] = v.split(',').map(r => r.trim()).filter(Boolean);
-    } else if (name === 'uncertain') {
-      entry[name] = v === 'true';
-    } else if (name === 'confidenceStars') {
-      entry[name] = parseInt(v, 10) || 0;
-    } else {
-      entry[name] = v;
-    }
-  });
-  if (!('rulesApplied' in entry)) entry.rulesApplied = [];
-  return entry;
-}
+const LEX_SPEC = {
+  label: 'lexicon',
+  fields: {
+    eva: 'string', morph: 'string', heb: 'string', de: 'string', layer: 'string',
+    confidenceStars: 'int', register: 'string', textFunc: 'string', note: 'string',
+    relatedTo: 'related', uncertain: 'bool', rulesApplied: 'list',
+  },
+};
+
+const ALIAS_SPEC = { label: 'alias', fields: { eva: 'string', aliasFor: 'string' } };
 
 function parseLexiconBlock(block) {
   const results = [];
   for (const sub of block.split(/^---$/m)) {
-    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let target = null, fieldDefs = [], isAlias = false, action = 'insert';
-    const entries = [];
-    let collectingValues = false;
+    const { target, action: rawAction, entries: rawEntries } = parseSegment(sub);
+    if (!target) continue;
+    const action = rawAction === 'UPDATE' ? 'update' : rawAction === 'DELETE' ? 'delete' : 'insert';
 
-    for (const line of lines) {
-      if (line.startsWith('TARGET:')) {
-        target = line.slice('TARGET:'.length).trim();
-        isAlias = target === 'ALIAS';
-        continue;
-      }
-      if (line.startsWith('ACTION:')) {
-        const a = line.slice('ACTION:'.length).trim().toUpperCase();
-        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
-        continue;
-      }
-      if (line.startsWith('FIELDS:')) {
-        fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim());
-        continue;
-      }
-      if (line === 'VALUES:') { collectingValues = true; continue; }
-      if (collectingValues && line.startsWith('-')) {
-        const valStr = line.slice(1).trim();
-        if (action === 'delete') {
-          const eva = valStr.split('|')[0].trim();
-          if (eva) entries.push({ eva });
-        } else if (isAlias) {
-          const [eva, aliasFor] = valStr.split('|').map(s => s.trim());
-          if (eva && aliasFor) entries.push({ eva, aliasFor });
-        } else {
-          const entry = parseLexiconValue(fieldDefs, valStr);
-          if (entry.eva) entries.push(entry);
+    let entries;
+    if (action === 'delete') {
+      entries = coerceEntries(rawEntries, target === 'ALIAS' ? ALIAS_SPEC : LEX_SPEC, { required: ['eva'] })
+        .map(e => ({ eva: e.eva }));
+    } else if (target === 'ALIAS') {
+      entries = coerceEntries(rawEntries, ALIAS_SPEC, { required: ['eva', 'aliasFor'] });
+    } else {
+      const required = action === 'update' ? ['eva'] : ['eva', 'heb', 'de'];
+      entries = coerceEntries(rawEntries, LEX_SPEC, { required });
+      if (action === 'insert') {
+        for (const e of entries) {
+          e.rulesApplied ??= [];
+          // Morph-Invariante: Ableitungs-Sektionen brauchen morph, STEM_WORDS nie
+          if (target === 'STEM_WORDS' && e.morph) {
+            formatWarn(`lexicon: "${e.eva}" in STEM_WORDS trägt ein morph-Feld — Ableitungen gehören in PREF_*/SYNTAX_*`);
+          }
+          if (/^(PREF_|SYNTAX_)/.test(target) && !e.morph) {
+            formatWarn(`lexicon: "${e.eva}" in ${target} braucht ein morph-Feld`);
+          }
         }
       }
     }
-    if (target && entries.length) results.push({ target, action, entries });
+    if (entries.length) results.push({ target, action, entries });
   }
   return results;
 }
@@ -499,6 +567,7 @@ function updateLexEntryInSrc(src, arrayName, updateEntry) {
         const em = line.match(/\beva:\s*"([^"]+)"/);
         if (em && em[1] === eva) {
           let newLine = line;
+          const remaining = { ...fieldsToUpdate };
           for (const [field, value] of Object.entries(fieldsToUpdate)) {
             const re = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             let rx;
@@ -507,7 +576,16 @@ function updateLexEntryInSrc(src, arrayName, updateEntry) {
             else if (typeof value === 'boolean')            rx = new RegExp(`(\\b${re}:\\s*)(?:true|false)`);
             else                                            rx = new RegExp(`(\\b${re}:\\s*)"[^"]*"`);
             const formatted = fmtLexVal(value);
-            if (rx.test(newLine)) newLine = newLine.replace(rx, (_, prefix) => `${prefix}${formatted}`);
+            if (rx.test(newLine)) {
+              newLine = newLine.replace(rx, (_, prefix) => `${prefix}${formatted}`);
+              delete remaining[field];
+            }
+          }
+          // Fields the entry does not have yet are appended before the closing `},`
+          if (Object.keys(remaining).length && /\},\s*$/.test(newLine)) {
+            const add = LEX_FIELD_ORDER.filter(k => k in remaining)
+              .map(k => `${k}: ${fmtLexVal(remaining[k])}`).join(', ');
+            newLine = newLine.replace(/\s*\},\s*$/, `, ${add} },`);
           }
           if (newLine !== line) updated = true;
           out.push(newLine);
@@ -701,52 +779,35 @@ function applyLexiconBlocks(lexBlocks) {
 // RULES (Section D)
 // ═══════════════════════════════════════════════════════════════════════════════
 
+const RULE_SPEC = {
+  label: 'rules',
+  fields: { id: 'string', focus: 'string', syntax: 'string', notes: 'string', confidenceStars: 'int' },
+};
+
 function parseRulesBlock(block) {
   const newRules = [];
   const updates  = [];
   const deletes  = [];
 
   for (const sub of block.split(/^---$/m)) {
-    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let target = null, fieldDefs = [], collectingValues = false, action = 'insert';
+    const { target, action: rawAction, entries: rawEntries } = parseSegment(sub);
+    if (!target) continue;
+    const action = rawAction === 'DELETE' ? 'delete' : rawAction === 'UPDATE' ? 'update' : 'insert';
 
-    for (const line of lines) {
-      if (line.startsWith('TARGET:')) { target = line.slice('TARGET:'.length).trim(); continue; }
-      if (line.startsWith('ACTION:')) {
-        const a = line.slice('ACTION:'.length).trim().toUpperCase();
-        action = a === 'DELETE' ? 'delete' : a === 'UPDATE' ? 'update' : 'insert';
-        continue;
-      }
-      if (line.startsWith('FIELDS:')) {
-        fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim());
-        continue;
-      }
-      if (line === 'VALUES:') { collectingValues = true; continue; }
-
-      // Same `VALUES:` + `-` bullet convention as Lexicon/Backtest blocks (one bullet
-      // per rule; `NEW` may list several). `name/focus`/`evidence` are the FIELDS-line
-      // aliases for the actual object keys `focus`/`notes` (kept for backward-compat
-      // with older audit output that used those names).
-      if (collectingValues && line.startsWith('-')) {
-        const vals = splitPipe(line.slice(1).trim());
-        const entryFields = {};
-        fieldDefs.forEach(({ name }, i) => {
-          const v = (vals[i] ?? '').trim();
-          if (!v || v === '.') return;
-          const realName = name === 'name/focus' ? 'focus' : name === 'evidence' ? 'notes' : name;
-          entryFields[realName] = realName === 'confidenceStars' ? parseInt(v, 10) : v;
-        });
-        if (target === 'NEW') {
-          if (entryFields.id) newRules.push(entryFields);
-        } else if (target && /^R\d+$/.test(target) && action === 'update') {
-          if (Object.keys(entryFields).length) updates.push({ id: target, fields: entryFields });
-        }
-        continue;
-      }
+    if (target === 'RULES') {
+      newRules.push(...coerceEntries(rawEntries, RULE_SPEC, { required: ['id', 'focus', 'syntax'] }));
+      continue;
     }
-
-    if (target && /^R\d+$/.test(target) && action === 'delete') {
+    if (!/^R\d+$/.test(target)) continue;
+    if (action === 'delete') {
       if (!deletes.includes(target)) deletes.push(target);
+    } else if (action === 'update') {
+      for (const fields of coerceEntries(rawEntries, RULE_SPEC)) {
+        if ('id' in fields) { formatWarn(`rules: bei ACTION: UPDATE steht die Regel-ID im TARGET, nicht als Feld — "id" wird ignoriert`); delete fields.id; }
+        if (Object.keys(fields).length) updates.push({ id: target, fields });
+      }
+    } else {
+      formatWarn(`rules: TARGET: ${target} braucht ACTION: UPDATE oder DELETE (Neuanlagen über TARGET: RULES)`);
     }
   }
   return { newRules, updates, deletes };
@@ -931,47 +992,49 @@ function applyRulesBlocks(parsed) {
 // BACKTEST (Section F) — appends Type II entries to backtest-data.js
 // ═══════════════════════════════════════════════════════════════════════════════
 
+const BACKTEST_SPEC = {
+  label: 'backtest',
+  fields: { pred: 'string', heb: 'string', result: 'string', context: 'string', corpus: 'string' },
+};
+
+const BACKTEST_CHECK_SPEC = {
+  label: 'backtest-check',
+  fields: { pred: 'string', folio: 'string', require: 'string', match: 'string', min: 'int', para: 'string' },
+};
+
+const CHECK_REQUIRES = new Set(['exists', 'lineEnd', 'lineStart', 'colophon', 'terminal', 'consecutive', 'count', 'paragraph']);
+
 function parseBacktestBlock(block) {
   const entries = [], updateEntries = [], deleteEntries = [];
-  // checks: pred → [{folio, word, require, match?}]
-  /** @type {Record<string, {folio:string,word:string,require:string,match?:string}[]>} */
+  /** @type {Record<string, {folio:string,word:string,require:string,match?:string,min?:number,para?:string}[]>} */
   const checksMap = {};
 
   for (const sub of block.split(/^---$/m)) {
-    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let fieldDefs = [], collectingValues = false, collectingChecks = false, action = 'insert';
-    for (const line of lines) {
-      if (line.startsWith('TARGET:')) { collectingValues = false; collectingChecks = false; continue; }
-      if (line.startsWith('ACTION:')) {
-        const a = line.slice('ACTION:'.length).trim().toUpperCase();
-        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
+    const { target, action: rawAction, entries: rawEntries, checks: rawChecks } = parseSegment(sub);
+    if (target !== 'BACKTEST') continue;
+    const action = rawAction === 'UPDATE' ? 'update' : rawAction === 'DELETE' ? 'delete' : 'insert';
+
+    if (action === 'delete') {
+      for (const e of coerceEntries(rawEntries, BACKTEST_SPEC, { required: ['pred'] })) deleteEntries.push(e.pred);
+    } else {
+      const required = action === 'update' ? ['pred'] : ['pred', 'heb', 'result', 'context'];
+      for (const entry of coerceEntries(rawEntries, BACKTEST_SPEC, { required })) {
+        (action === 'update' ? updateEntries : entries).push(entry);
+      }
+    }
+
+    for (const c of coerceEntries(rawChecks, BACKTEST_CHECK_SPEC, { required: ['pred', 'folio', 'require'] })) {
+      if (!CHECK_REQUIRES.has(c.require)) {
+        formatWarn(`backtest-check: unbekanntes require "${c.require}" — erlaubt: ${[...CHECK_REQUIRES].join(', ')}`);
         continue;
       }
-      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); collectingChecks = false; continue; }
-      if (line === 'VALUES:') { collectingValues = true; collectingChecks = false; continue; }
-      if (line === 'CHECKS:') { collectingChecks = true; collectingValues = false; continue; }
-      if (collectingValues && line.startsWith('-')) {
-        if (action === 'delete') {
-          const pred = line.slice(1).trim().split('|')[0].trim();
-          if (pred) deleteEntries.push(pred);
-        } else {
-          const vals = splitPipe(line.slice(1).trim());
-          const entry = {};
-          fieldDefs.forEach(({ name }, i) => { const v = (vals[i] ?? '').trim(); if (v && v !== '.') entry[name] = v; });
-          if (entry.pred) {
-            if (action === 'update') updateEntries.push(entry);
-            else entries.push(entry);
-          }
-        }
-      }
-      if (collectingChecks && line.startsWith('-')) {
-        // Format: - pred|folio|require[|match]
-        const parts = line.slice(1).trim().split('|').map(s => s.trim());
-        const [pred, folio, require_, match] = parts;
-        if (pred && folio && require_) {
-          (checksMap[pred] ??= []).push({ folio, word: pred, require: require_, ...(match ? { match } : {}) });
-        }
-      }
+      if (c.require === 'count' && !c.min)      { formatWarn(`backtest-check "${c.pred}": require: count braucht min`); continue; }
+      if (c.require === 'paragraph' && !c.para) { formatWarn(`backtest-check "${c.pred}": require: paragraph braucht para`); continue; }
+      const { pred, ...rest } = c;
+      (checksMap[pred] ??= []).push({ folio: rest.folio, word: pred, require: rest.require,
+        ...(rest.match ? { match: rest.match } : {}),
+        ...(rest.min ? { min: rest.min } : {}),
+        ...(rest.para ? { para: rest.para } : {}) });
     }
   }
   return { entries, updateEntries, deleteEntries, checksMap };
@@ -1035,7 +1098,7 @@ function deleteBacktestEntryFromSrc(src, pred) {
  * Add checks to an existing TESTED entry that does not yet have a `checks` field.
  * Entries that already have `checks:` on the next line are skipped with a warning.
  * @param {string} src
- * @param {Record<string, {folio:string,word:string,require:string,match?:string}[]>} checksMap
+ * @param {Record<string, {folio:string,word:string,require:string,match?:string,min?:number,para?:string}[]>} checksMap
  */
 function applyBacktestChecks(src, checksMap) {
   if (!Object.keys(checksMap).length) return { src, results: [], warnings: [] };
@@ -1067,6 +1130,8 @@ function applyBacktestChecks(src, checksMap) {
         const body = line.replace(/\s*\},\s*$/, '');
         const fmt = newChecks.map(c => {
           const parts = [`folio: '${c.folio}'`, `word: '${c.word}'`, `require: '${c.require}'`];
+          if (c.min)   parts.push(`min: ${c.min}`);
+          if (c.para)  parts.push(`para: '${c.para}'`);
           if (c.match) parts.push(`match: '${c.match}'`);
           return `{ ${parts.join(', ')} }`;
         }).join(', ');
@@ -1145,46 +1210,28 @@ function applyBacktestEntries({ entries, updateEntries, deleteEntries = [], chec
 // OPEN PROBLEM (Section F)
 // ═══════════════════════════════════════════════════════════════════════════════
 
+const OPEN_PROBLEM_SPEC = {
+  label: 'open-problem',
+  fields: { id: 'string', title: 'string', severity: 'string', problem: 'string', hypothesis: 'string', status: 'string' },
+};
+
 function parseOpenProblemBlock(block) {
   const results = [];
   const newEntries = [];
   for (const sub of block.split(/^---$/m)) {
-    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let target = null, fieldDefs = [], action = 'update', collectingValues = false;
-    const values = {};
+    const { target, action: rawAction, entries: rawEntries } = parseSegment(sub);
+    if (!target) continue;
+    const action = rawAction === 'UPDATE' ? 'update' : rawAction === 'DELETE' ? 'delete' : 'insert';
 
-    for (const line of lines) {
-      if (line.startsWith('TARGET:')) { target = line.slice('TARGET:'.length).trim(); continue; }
-      if (line.startsWith('ACTION:')) {
-        const a = line.slice('ACTION:'.length).trim().toUpperCase();
-        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
-        continue;
-      }
-      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
-      if (line === 'VALUES:') { collectingValues = true; continue; }
-
-      if (target === 'NEW' && collectingValues && line.startsWith('-')) {
-        const vals = splitPipe(line.slice(1).trim());
-        const entry = {};
-        fieldDefs.forEach(({ name }, i) => {
-          const v = (vals[i] ?? '').trim();
-          if (!v || v === '.') return;
-          entry[name] = v;
-        });
-        if (entry.id) newEntries.push(entry);
-        continue;
-      }
-
-      if (collectingValues && line.startsWith('-')) {
-        const valStr = line.slice(1).trim();
-        const vals = splitPipe(valStr);
-        fieldDefs.forEach(({ name }, i) => {
-          const v = (vals[i] ?? '').trim();
-          if (v && v !== '.') values[name] = v;
-        });
-      }
+    if (target === 'OPEN_PROBLEMS') {
+      newEntries.push(...coerceEntries(rawEntries, OPEN_PROBLEM_SPEC, { required: ['id', 'title', 'problem'] }));
+      continue;
     }
-    if (target && target !== 'NEW' && Object.keys(values).length) results.push({ target, action, values });
+    for (const values of coerceEntries(rawEntries, OPEN_PROBLEM_SPEC)) {
+      if ('id' in values) { formatWarn('open-problem: bei Status-Updates steht die OP-Nummer im TARGET, nicht als Feld — "id" wird ignoriert'); delete values.id; }
+      if (Object.keys(values).length) results.push({ target, action, values });
+    }
+    if (action === 'delete' && !rawEntries.length) results.push({ target, action, values: {} });
   }
   return { results, newEntries };
 }
@@ -1291,14 +1338,9 @@ function applyOpenProblemBlocks({ results, newEntries }) {
       warnings.push(`open problem "${target}" not found — skipping`);
       continue;
     }
-    // Map audit field names → data file field names
-    const mapped = {};
-    for (const [k, v] of Object.entries(values)) {
-      mapped[k === 'text' ? 'problem' : k] = v;
-    }
-    const { src: newSrc, updated } = updateOpenProblemInSrc(src, target, mapped);
+    const { src: newSrc, updated } = updateOpenProblemInSrc(src, target, values);
     src = newSrc;
-    if (updated) updateResults.push({ id: target, fields: Object.keys(mapped) });
+    if (updated) updateResults.push({ id: target, fields: Object.keys(values) });
     else warnings.push(`Could not update "${target}" — no fields matched`);
   }
   for (const w of warnings) console.warn(`⚠ ${w}`);
@@ -1365,11 +1407,21 @@ function updateGrammarEntryInSrc(src, arrayName, updateEntry) {
         const em = line.match(/\beva:\s*'([^']+)'/);
         if (em && em[1] === eva) {
           let newLine = line;
+          const remaining = { ...fieldsToUpdate };
           for (const [field, value] of Object.entries(fieldsToUpdate)) {
             const re = field.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const rx = new RegExp(`(\\b${re}:\\s*)'[^']*'`);
+            const rx = new RegExp(`(\\b${re}:\\s*)(?:'[^']*'|null|\\d+)`);
             const formatted = fmtGrammarVal(value);
-            if (rx.test(newLine)) newLine = newLine.replace(rx, (_, prefix) => `${prefix}${formatted}`);
+            if (rx.test(newLine)) {
+              newLine = newLine.replace(rx, (_, prefix) => `${prefix}${formatted}`);
+              delete remaining[field];
+            }
+          }
+          // Fields the entry does not have yet are appended before the closing `},`
+          if (Object.keys(remaining).length && /\},\s*$/.test(newLine)) {
+            const add = GRAMMAR_FIELD_ORDER.filter(k => k in remaining)
+              .map(k => `${k}: ${fmtGrammarVal(remaining[k])}`).join(', ');
+            newLine = newLine.replace(/\s*\},\s*$/, `, ${add} },`);
           }
           if (newLine !== line) updated = true;
           out.push(newLine);
@@ -1406,45 +1458,26 @@ function deleteGrammarEntryInSrc(src, arrayName, eva) {
   return { src: out.join('\n'), deleted };
 }
 
+const GRAMMAR_SPEC = {
+  label: 'grammar',
+  fields: { eva: 'string', heb: 'string', fn: 'string', ex_eva: 'string', ex_heb: 'string', confidenceStars: 'int' },
+};
+
 function parseGrammarBlock(block) {
   const results = [];
   for (const sub of block.split(/^---$/m)) {
-    const lines = sub.split('\n').map(l => l.trim()).filter(Boolean);
-    let target = null, fieldDefs = [], action = 'insert';
-    const entries = [];
-    let collectingValues = false;
+    const { target, action: rawAction, entries: rawEntries } = parseSegment(sub);
+    if (!target) continue;
+    const action = rawAction === 'UPDATE' ? 'update' : rawAction === 'DELETE' ? 'delete' : 'insert';
 
-    for (const line of lines) {
-      if (line.startsWith('TARGET:')) { target = line.slice('TARGET:'.length).trim(); continue; }
-      if (line.startsWith('ACTION:')) {
-        const a = line.slice('ACTION:'.length).trim().toUpperCase();
-        action = a === 'UPDATE' ? 'update' : a === 'DELETE' ? 'delete' : 'insert';
-        continue;
-      }
-      if (line.startsWith('FIELDS:')) { fieldDefs = parseFieldDefs(line.slice('FIELDS:'.length).trim()); continue; }
-      if (line === 'VALUES:') { collectingValues = true; continue; }
-      if (collectingValues && line.startsWith('-')) {
-        const valStr = line.slice(1).trim();
-        if (action === 'delete') {
-          const eva = valStr.split('|')[0].trim();
-          if (eva) entries.push({ eva });
-        } else {
-          const vals = splitPipe(valStr);
-          const entry = {};
-          fieldDefs.forEach(({ name }, i) => {
-            const v = (vals[i] ?? '').trim();
-            if (!v || v === '.') return;
-            if (name === 'confidenceStars') {
-              entry[name] = parseInt(v, 10) || 0;
-            } else {
-              entry[name] = v;
-            }
-          });
-          if (entry.eva) entries.push(entry);
-        }
-      }
+    let entries;
+    if (action === 'delete') {
+      entries = coerceEntries(rawEntries, GRAMMAR_SPEC, { required: ['eva'] }).map(e => ({ eva: e.eva }));
+    } else {
+      const required = action === 'update' ? ['eva'] : ['eva', 'heb', 'fn'];
+      entries = coerceEntries(rawEntries, GRAMMAR_SPEC, { required });
     }
-    if (target && entries.length) results.push({ target, action, entries });
+    if (entries.length) results.push({ target, action, entries });
   }
   return results;
 }
@@ -1557,8 +1590,8 @@ let text;
 try { text = readFileSync(resolve(process.cwd(), fileArg), 'utf-8'); }
 catch (e) { console.error(`Cannot read "${fileArg}": ${e.message}`); process.exit(1); }
 
-// Normalize quotation marks: German open „ → " (English open), straight " → " (English close)
-text = text.replace(/„/g, '"').replace(/"/g, '"').replace(/['‚]/g, "'");
+// Werte werden unverändert übernommen — deutsche Anführungszeichen („…“) sind in den
+// Datendateien Standard; Escaping übernehmen die fmt*-Funktionen.
 
 // Each extracted block may contain multiple TARGET sections separated by `---`.
 // Split and group them so each type is processed in one pass.
@@ -1771,9 +1804,13 @@ for (const block of blocks) {
 }
 
 if (!hasWork) {
-  console.error('No recognizable audit blocks found. Expected TARGET: FOLIO/STEM_WORDS/PREF_*/R*/OP* blocks.');
+  console.error('No recognizable audit blocks found. Expected TARGET: FOLIO <id> / STEM_WORDS / PREF_* / SYNTAX_* / ALIAS / RULES / R* / GRAMMAR_* / BACKTEST / OPEN_PROBLEMS / OP* blocks.');
   process.exit(1);
 }
 
+if (FORMAT_WARNINGS) {
+  console.warn(`\n⚠ ${FORMAT_WARNINGS} Format-Warnung(en) — Audit-Blöcke prüfen (siehe README_AUDIT.md).`);
+  process.exitCode = 1;
+}
 if (DRY) console.log('\n=== DRY RUN — pass --write to apply ===');
 else      console.log('\nDone. Run "node scripts/sort-lexicon.js --write" to sort lexicon entries.');

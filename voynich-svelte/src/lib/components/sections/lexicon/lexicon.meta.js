@@ -71,7 +71,7 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
  * their tokens sets are curated per rule, so their citations remain meaningful signal for
  * CUT hotspot statistics (cut.utils.js filters this list out of hotspot counts).
  */
-export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
+export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R9', 'R11', 'R14', 'R15', 'R17', 'R19', 'R38', 'R41', 'R43', 'R58', 'R60'];
 
 /**
  * Detects R19 intensification patterns in an ordered word sequence: immediate
@@ -140,6 +140,8 @@ for (const mod of Object.values(_folioModules)) {
 	const _oInitialExamples = new Set();
 	/** @type {Set<string>} */
 	const _oInternalExamples = new Set();
+	/** @type {Map<string, { opener: number, colo: number, total: number }>} R9: word → Anker-Tally */
+	const _r9Tally = new Map();
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
 		const info = deriveParagraphInfo(para, variants);
@@ -156,6 +158,23 @@ for (const mod of Object.values(_folioModules)) {
 			if (tok.word.startsWith('qo')) { _qoCount++; _qoExamples.add(tok.word); }
 			if (tok.word.startsWith('o')) { _oInitialCount++; _oInitialExamples.add(tok.word); }
 			if (tok.word.slice(1).includes('o')) { _oInternalCount++; _oInternalExamples.add(tok.word); }
+		}
+
+		// ── R9: Anker-Positions-Tally (Absatzeröffner / Kolophon-final) ──
+		// Wortlänge ≥2 schließt Glyphen-Schlüsselspalten (z. B. f49v) aus;
+		// Einzeltoken-Zeilen zählen einfach (nur als Öffner, kein Doppelzählen).
+		if (info.tokens.length) {
+			const _r9Bump = (/** @type {string} */ w, /** @type {'opener'|'colo'|'total'} */ key) => {
+				if (w.length < 2) return;
+				const s = _r9Tally.get(w) ?? { opener: 0, colo: 0, total: 0 };
+				s[key]++;
+				_r9Tally.set(w, s);
+			};
+			for (const tok of info.tokens) _r9Bump(tok.word, 'total');
+			_r9Bump(info.tokens[0].word, 'opener');
+			if (info.isColophon && info.tokens.length > 1) {
+				_r9Bump(/** @type {string} */ (info.tokens.at(-1)?.word), 'colo');
+			}
 		}
 
 		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
@@ -298,6 +317,17 @@ for (const mod of Object.values(_folioModules)) {
 		if (_sheolFinal > 0) parts.push(`sheol final ${_sheolFinal}×`);
 		if (_sheolOther > 0) parts.push(`sheol medial ${_sheolOther}×`);
 		(AUTO_RULE_EVIDENCE['R17'] ??= {})[folio] = parts.join(', ');
+	}
+	// ── R9: Refrain-Wörter in Anker-Position (≥3× Öffner/Kolophon pro Folio) ──
+	{
+		const parts = [];
+		for (const [w, s] of _r9Tally) {
+			const anchor = s.opener + s.colo;
+			if (anchor >= 3) parts.push(`${w} — ${anchor}× Anker (${s.opener} Öffner, ${s.colo} Kolophon), ${s.total}× gesamt`);
+		}
+		if (parts.length) {
+			(AUTO_RULE_EVIDENCE['R9'] ??= {})[folio] = parts.join('; ');
+		}
 	}
 	// ── R2: o-Positionsdetermination (^o = Ayin, wortintern o = Ḥolam) ──
 	// Reine Positionsverteilung — sprachunabhängig (Corpus AB), keine Ausnahmen zu schonen.

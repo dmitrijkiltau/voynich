@@ -84,8 +84,30 @@ Einschränkung. `analyze` ist redundant zu `translate`/Skripten.
 
 ## Schema
 
-Alle Import-Blöcke werden als Markdown-Codeblöcke ausgegeben. Mehrere `TARGET`-Abschnitte innerhalb eines Blocks 
-werden durch `---` getrennt. `.` steht für: leer / nicht angegeben.
+Alle Import-Blöcke werden als Markdown-Codeblöcke (` ```yaml `) ausgegeben. Für alle Sektionen gilt **eine**
+einheitliche Blockgrammatik:
+
+```yaml
+TARGET: STEM_WORDS        # Ziel, z. B. STEM_WORDS · RULES · R41 · BACKTEST · OP3 · FOLIO f2r
+ACTION: NEW               # NEW (Default, darf entfallen) | UPDATE | DELETE
+ENTRIES:
+- feld: Wert              # ein Eintrag = ein `-`-Bullet …
+  feld2: Wert             # … Folgezeilen `feld: Wert` gehören zum selben Eintrag
+- feld: Wert              # nächster Eintrag
+```
+
+**Verbindliche Formatregeln:**
+
+- Ein Eintrag = ein `-`-Bullet mit `feld: Wert`-Zeilen. Die Feldreihenfolge ist frei.
+- **Nicht gesetzte oder unbekannte Felder werden weggelassen.** Es gibt keine Platzhalter — kein `.`, keine
+  leeren Werte, kein „alle Felder aufzählen".
+- Bei `ACTION: UPDATE` nur den Schlüssel des Eintrags (`eva` / `pred`) plus die tatsächlich geänderten Felder angeben.
+- Mehrere `TARGET`-Abschnitte innerhalb eines Blocks werden durch `---` getrennt.
+- Abweichungen von der Sektion B: Folio-Blöcke nutzen benannte `KEY: value`-Zeilen statt `ENTRIES:` (siehe dort);
+  Backtest-Blöcke kennen zusätzlich `CHECKS:`.
+- Der Import (`node scripts/import-audit.js <datei>`) läuft ohne `--write` als Dry-Run und meldet
+  Format-Warnungen: unbekannte Feldnamen werden mit Liste der erlaubten Felder verworfen, Einträge ohne
+  Pflichtfelder komplett übersprungen.
 
 `note` (Section C) dient ausschließlich der Disambiguierung und nicht automatisch ableitbaren Einzelhinweisen 
 (z. B. `≠ otchy`, morphologische Unsicherheiten). **NIEMALS** Attestierungs- oder Frequenzinformationen.
@@ -106,9 +128,10 @@ Feldreihenfolge im Template (`ANALYSIS_*` vor `ICONOGRAPHIC_*`) spiegelt die JSO
 Analyseablauf.
 
 ```yaml
-TARGET: FOLIO
-FIELDS: folio|registerType|languageClass|writerHand
-VALUE: f2r|herbal|A|1
+TARGET: FOLIO f2r
+REGISTER_TYPE: herbal
+LANGUAGE_CLASS: A
+WRITER_HAND: 1
 ANALYSIS_CONTENT: Kornblume (Augenwasser)
 ANALYSIS_BOTANICAL_ID: Centaurea cyanus
 ANALYSIS_ALTERNATIVES: Papaver rhoeas(Blattform weicht ab)|Taxon2
@@ -132,16 +155,15 @@ ICONOGRAPHIC_PLANT_MORPHOLOGY:
 ICONOGRAPHIC_LAYOUT_STRUCTURE: ...
 ```
 
-**Formatregel (wichtig):** `FIELDS:`/`VALUE:` (Singular) gilt **nur** für die vier Metadatenfelder 
-`folio|registerType|languageClass|writerHand`. Alle `ANALYSIS_*`- und `ICONOGRAPHIC_*`-Felder kommen 
-**immer als einzelne `KEY: value`-Zeilen** — niemals pipe-separiert in `FIELDS:`/`VALUES:`. `VALUES:` (Plural) 
-mit `-`-Bullets wird ausschließlich für `iconographic.rules`, `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder und 
-`ACTION: DELETE` verwendet.
+**Formatregel (wichtig):** Die Folio-ID steht **immer im `TARGET`** (`TARGET: FOLIO f2r`). Alle Felder — die
+Metadaten `REGISTER_TYPE`/`LANGUAGE_CLASS`/`WRITER_HAND` ebenso wie `ANALYSIS_*` und `ICONOGRAPHIC_*` — kommen
+als einzelne `KEY: value`-Zeilen. `-`-Bullets gibt es nur unterhalb von `ICONOGRAPHIC_PLANT_MORPHOLOGY:` und
+`ICONOGRAPHIC_RULES:` (jeweils ohne Wert auf der Schlüsselzeile). Nicht gesetzte Felder werden weggelassen.
 
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`-Subfelder (`RADIX`, `CAULIS`, `FOLIA`, `FLOS_FRUCTUS`, `COLORING`) sind **reine Darstellungstexte** (keine Regel- oder Analyse-Information).
 - `ICONOGRAPHIC_PLANT_MORPHOLOGY`.`REEDS_COLORS` enthält die Farbangaben nach Reeds (z. B. `red`, `green`, `blue`, ...).
 - `ANALYSIS_CONTENT` potenzieller Pflanzenname, enthält jedoch NIE die botanische ID, diese liegt in `ANALYSIS_BOTANICAL_ID`.
-- `ANALYSIS_STARS` wird nur bei Folios manuell gesetzt und ist ebenfalls eine Ganzzahl (1-5).
+- `ANALYSIS_STARS` wird nur bei Folios manuell gesetzt; Wert als Sterne (`★★★★`) oder Ganzzahl (1–5).
 - `ANALYSIS_SIGNALS` wird beim Build **automatisch aus `consensus.py` injiziert** (Korpus-Signale des
   Folios) und **niemals manuell gesetzt oder überschrieben** — analog zu den automatisch abgeleiteten
   Regeln in `ICONOGRAPHIC_RULES` und dem TOTUS-Hinweis in `ICONOGRAPHIC_LAYOUT_STRUCTURE`. Der
@@ -195,21 +217,20 @@ manuell gesetzt.
 
 ```yaml
 TARGET: FOLIO f2r
-ACTION: REPLACE
-FIELDS: iconographic.rules
-VALUES:
+ICONOGRAPHIC_RULES:
 - R16: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente.
 ```
 
-Negativ-Befunde (`applicable=false`) werden NICHT als `ICONOGRAPHIC_RULES`-Eintrag geführt.
+Regel-Einträge werden in die bestehenden `iconographic.rules` gemergt (Belegtext nach dem `:`; nur Regel-ID
+ohne `:` ist ebenfalls zulässig). Negativ-Befunde (`applicable=false`) werden NICHT als
+`ICONOGRAPHIC_RULES`-Eintrag geführt.
 
-Felder entfernen:
+Felder entfernen (`KEYS:` listet die zu löschenden Top-Level-Felder der Folio-JSON):
 
 ```yaml
-TARGET: FOLIO
+TARGET: FOLIO f2r
 ACTION: DELETE
-FIELDS: folio|iconographic|registerType
-VALUE: f2r
+KEYS: iconographic, registerType
 ```
 
 `ICONOGRAPHIC_HAS_PLANT_MARKER`: nur `true` setzen, wenn in der Transkription explizit als `{plant}` markierte 
@@ -234,8 +255,8 @@ die des neu zitierenden Folios.
 ## C. Lexikon
 
 Neue Einträge müssen korrekte `eva`, (`morph`), `heb` und `de`-Werte enthalten. Alle anderen Felder sind 
-optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. Felder, die nicht gesetzt werden 
-können, sind mit `.` zu kennzeichnen.
+optional, jedoch korrekt zu setzen (siehe andere Einträge), wenn bekannt. **Nicht bekannte Felder werden 
+weggelassen** — nie mit Platzhaltern gefüllt.
 
 **Ableitungs-Test (Abgrenzung `STEM_WORDS` vs. Ableitungs-Sektion):** Lässt sich der Eintrag als 
 `morph = <produktives Affix> + <bereits gelisteter Stamm>` schreiben (Affix = eines der produktiven Präfixe 
@@ -250,35 +271,53 @@ können, sind mit `.` zu kennzeichnen.
 **Invariante:** `morph` vorhanden ⟺ Eintrag steht in einer Ableitungs-Sektion. Kein Eintrag darf 
 in `STEM_WORDS` stehen und gleichzeitig aus (Affix + gelistetem Stamm) zerlegbar sein.
 
-Neue Einträge einfügen (bereits vorhandene `eva`-Werte werden übersprungen):
+Neue Einträge einfügen (bereits vorhandene `eva`-Werte werden übersprungen). Minimalform — nur die
+Pflichtfelder plus das, was tatsächlich bekannt ist:
 
 ```yaml
 TARGET: STEM_WORDS
-FIELDS: eva|heb|de|layer|rulesApplied|register|textFunc|note|relatedTo(type|eva)
-VALUES:
-- aiin|עַיִן|Auge / Quelle|Mischna-Hebräisch|R42|.|.|.|.
-- chom|חֹם|Wärme / Hitze|Mischna-Hebräisch|R42|medizinisch|.|.|(Schwesterform|cham)
+ENTRIES:
+- eva: aiin
+  heb: עַיִן
+  de: Auge / Quelle
+  layer: Mischna-Hebräisch
+  rulesApplied: R42
+- eva: chom
+  heb: חֹם
+  de: Wärme / Hitze
+  layer: Mischna-Hebräisch
+  rulesApplied: R42
+  register: medizinisch
+  relatedTo: Schwesterform|cham
 ---
 TARGET: PREF_D
-FIELDS: eva|morph|heb|de|rulesApplied|uncertain|register|textFunc|note|relatedTo(type|eva)
-VALUES:
-- daid|d- + ai + d-|דַּאִידַּ|? / dauerhaft|.|true|.|.|.|.
-- daiir|d- + ir|דַּאִיר|der Leuchtende|.|.|.|.|.|(Vollform|dair)
+ENTRIES:
+- eva: daid
+  morph: d- + ai + d-
+  heb: דַּאִידַּ
+  de: ? / dauerhaft
+  uncertain: true
+- eva: daiir
+  morph: d- + ir
+  heb: דַּאִיר
+  de: der Leuchtende
+  relatedTo: Vollform|dair
 ---
 TARGET: ALIAS
-FIELDS: eva|aliasFor
-VALUES:
-- chol|kol
+ENTRIES:
+- eva: chol
+  aliasFor: kol
 ```
 
-Bestehende Einträge aktualisieren (`ACTION: UPDATE`, Schlüssel: `eva`, nur geänderte Felder):
+Bestehende Einträge aktualisieren (`ACTION: UPDATE`, Schlüssel: `eva`, **nur** die geänderten Felder):
 
 ```yaml
 TARGET: STEM_WORDS
 ACTION: UPDATE
-FIELDS: eva|de|note
-VALUES:
-- aiin|Auge / Quelle / Brunnen|CAULIS-Marker
+ENTRIES:
+- eva: aiin
+  de: Auge / Quelle / Brunnen
+  note: CAULIS-Marker
 ```
 
 Einträge entfernen (`ACTION: DELETE`, Schlüssel: `eva`):
@@ -286,24 +325,24 @@ Einträge entfernen (`ACTION: DELETE`, Schlüssel: `eva`):
 ```yaml
 TARGET: STEM_WORDS
 ACTION: DELETE
-VALUES:
-- aiin
+ENTRIES:
+- eva: aiin
 ---
 TARGET: ALIAS
 ACTION: DELETE
-VALUES:
-- chol
+ENTRIES:
+- eva: chol
 ```
 
 **Erlaubte `TARGET`-Werte:** `STEM_WORDS` | `PREF_[CH|D|DO|E|K|L|O|OL|P|QO|S|SH|SHE|SHO|T|Y]` | `SYNTAX_[CHOK|DAIIN|DAL|DOL|KOL|OR|OT|PCHO|SAR|SHEOL|SHO|SHOL]` | `SYNTAX_MISC` | `ALIAS`
 
-**Felder:**
+**Felder** (erlaubt: `eva`, `morph`, `heb`, `de`, `layer`, `confidenceStars`, `register`, `textFunc`, `note`, `relatedTo`, `uncertain`, `rulesApplied`):
 - `de`: nur deutsche Bedeutung, keine morphologische Analyse oder Kontextinformationen
-- `rulesApplied`: nur manuell bestätigte Regeln. Die automatisch eingetragenen Regeln (`R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R41`, `R43`, `R58`, `R60`) NIE hier aufführen.
-- `uncertain`: nur für Präfixe bei uneindeutiger morphologischer Analyse
+- `rulesApplied`: kommagetrennte Liste (`R42, R16`), nur manuell bestätigte Regeln. Die automatisch eingetragenen Regeln (`R2`, `R7`, `R11`, `R14`, `R15`, `R17`, `R19`, `R38`, `R41`, `R43`, `R58`, `R60`) NIE hier aufführen.
+- `uncertain`: nur für Präfixe bei uneindeutiger morphologischer Analyse; nur mit Wert `true` angeben, sonst weglassen
 - `register`: `medizinisch` | `balneologisch` | `botanisch` | `astronomisch` | `pharmakologisch` | `ikonographisch` | `Pigment` | `Zutaten` | `temporal`
 - `textFunc`: `Kolophon` | `Schlussformel` | `Eröffnungsterm` | `CAULIS-Marker` | `Diagnosesiegel` | `Heilungszeichen` | `Warnsignal` | `Prognose` | `Diagnose` | `Ringstruktur` | `FLOS-Block` | `Zeilenabschluss` | `Scheol-Block`
-- `relatedTo(type|eva)`: nur bei morphologisch verwandten EVA-Formen, z. B. `Vollform` | `Schwesterform` | `Abkürzung` | `Kompaktform` | ...
+- `relatedTo`: Wert im Format `Typ|eva` (z. B. `Vollform|dair`), nur bei morphologisch verwandten EVA-Formen; Typ z. B. `Vollform` | `Schwesterform` | `Abkürzung` | `Kompaktform` | ...
 
 **Suffixformen-Regel:** Stamm+Suffix und Stamm+Stamm gehen nach `SYNTAX_<Kopf ihrer Wurzel>` 
 (nicht `PREF_*`, nicht `STEM_WORDS`) — analog zu bestehenden `oro`/`ory`/`oraiin` in `SYNTAX_OR`.
@@ -312,13 +351,16 @@ VALUES:
 
 ## D. Grammatikregeln
 
-Neue Regeln:
+Neue Regeln (Pflichtfelder: `id`, `focus`, `syntax`; erlaubt zusätzlich: `notes`, `confidenceStars`):
 
 ```yaml
-TARGET: NEW
-FIELDS: id|name/focus|syntax|confidenceStars
-VALUES:
-- R9|Refrain-Wörter — Anker-Position (3–5× pro Folio)|3–5× pro Folio in definierter Anker-Position|4
+TARGET: RULES
+ACTION: NEW
+ENTRIES:
+- id: R9
+  focus: Refrain-Wörter — Anker-Position (3–5× pro Folio)
+  syntax: 3–5× pro Folio in definierter Anker-Position
+  confidenceStars: 4
 ```
 
 Regel entfernen:
@@ -328,14 +370,14 @@ TARGET: R9
 ACTION: DELETE
 ```
 
-Bestehende Regel aktualisieren (`ACTION: UPDATE`, Schlüssel: die Regel-ID im `TARGET`; nur geänderte Felder setzen, `.` für unverändert):
+Bestehende Regel aktualisieren (`ACTION: UPDATE`; die Regel-ID steht im `TARGET`, **nur** geänderte Felder angeben):
 
 ```yaml
 TARGET: R41
 ACTION: UPDATE
-FIELDS: name/focus|syntax|confidenceStars|notes
-VALUES:
-- .|<neue Syntax>|.|<neue Notiz>
+ENTRIES:
+- syntax: <neue Syntax>
+  notes: <neue Notiz>
 ```
 
 `notes` ist das einzige Feld, das manuell gepflegte Evidenz ohne anderen Ort in der
@@ -346,23 +388,25 @@ Feld.
 
 ## D2. Grammatik-Präfixe / Suffixe
 
-Neue Einträge:
+Neue Einträge (Pflichtfelder: `eva`, `heb`, `fn`):
 
 ```yaml
 TARGET: GRAMMAR_SUFFIX
-FIELDS: eva|heb|fn|confidenceStars
-VALUES:
-- -t|תָּם|„vollständig/ganz“ — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden|3
+ENTRIES:
+- eva: -t
+  heb: תָּם
+  fn: „vollständig/ganz“ — wortfinales Vollständigkeits-Suffix; von initialem Verbalpräfix t- (Imperfekt) zu unterscheiden
+  confidenceStars: 3
 ```
 
-Bestehenden Eintrag aktualisieren:
+Bestehenden Eintrag aktualisieren (Schlüssel: `eva`, nur geänderte Felder):
 
 ```yaml
 TARGET: GRAMMAR_PREFIX
 ACTION: UPDATE
-FIELDS: eva|fn
-VALUES:
-- t-|Imperfekt 3. Pers. Sg. Fem. / 2. Pers. (aktualisierte Beschreibung)
+ENTRIES:
+- eva: t-
+  fn: Imperfekt 3. Pers. Sg. Fem. / 2. Pers. (aktualisierte Beschreibung)
 ```
 
 Eintrag entfernen:
@@ -370,8 +414,8 @@ Eintrag entfernen:
 ```yaml
 TARGET: GRAMMAR_SUFFIX
 ACTION: DELETE
-VALUES:
-- -t
+ENTRIES:
+- eva: -t
 ```
 
 **Erlaubte `TARGET`-Werte:** `GRAMMAR_SUFFIX` | `GRAMMAR_PREFIX`
@@ -392,23 +436,26 @@ Nur bei tatsächlichem Korpusfund (verifiziert über die Skripte). Der Import f�
 CHECKS sind ausschließlich für Tokens gedacht, die als neue Backtest-Einträge hinzukommen — nicht als Attestierungsnachweis für bereits im Korpus bekannte Wörter.
 Vor dem Anlegen: `GET /api/backtest` prüfen, ob `pred` schon in `entries` steht (sonst `ACTION: UPDATE` statt Neueintrag).
 
-Neue Einträge:
+Neue Einträge (Pflichtfelder: `pred`, `heb`, `result`, `context`):
 
 ```yaml
 TARGET: BACKTEST
-FIELDS: pred|heb|result|context
-VALUES:
-- shoiin|שׁוֹ+עַיִן|✓ f10v P4 + P6|Doppelbeleg auf demselben Folio
+ENTRIES:
+- pred: shoiin
+  heb: שׁוֹ+עַיִן
+  result: ✓ f10v P4 + P6
+  context: Doppelbeleg auf demselben Folio
 ```
 
-Aktualisieren (`ACTION: UPDATE`, Schlüssel: `pred`):
+Aktualisieren (`ACTION: UPDATE`, Schlüssel: `pred`, nur geänderte Felder):
 
 ```yaml
 TARGET: BACKTEST
 ACTION: UPDATE
-FIELDS: pred|result|context
-VALUES:
-- shoiin|✓ f10v P4 + P6 + f7r P.7|Dreifachbeleg
+ENTRIES:
+- pred: shoiin
+  result: ✓ f10v P4 + P6 + f7r P.7
+  context: Dreifachbeleg
 ```
 
 Entfernen (`ACTION: DELETE`, Schlüssel: `pred`):
@@ -416,22 +463,34 @@ Entfernen (`ACTION: DELETE`, Schlüssel: `pred`):
 ```yaml
 TARGET: BACKTEST
 ACTION: DELETE
-VALUES:
-- shoiin
+ENTRIES:
+- pred: shoiin
 ```
 
-Automatisierte Constraints hinzufügen (`CHECKS:`):
+Automatisierte Constraints hinzufügen (`CHECKS:`; Pflichtfelder: `pred`, `folio`, `require`):
 
 ```yaml
 TARGET: BACKTEST
 CHECKS:
-- sheol|f103r|lineEnd
-- daiin|f103r|lineStart
-- daiin|f57r|exists
-- dam|f57r|lineEnd|suffix
+- pred: sheol
+  folio: f103r
+  require: lineEnd
+- pred: daiin
+  folio: f57r
+  require: exists
+- pred: dam
+  folio: f57r
+  require: lineEnd
+  match: suffix
+- pred: chedy
+  folio: f103r
+  require: count
+  min: 10
+- pred: sheoldam
+  folio: f3r
+  require: paragraph
+  para: P.9
 ```
-
-**`CHECKS:`-Format:** `pred|folio|require[|match][|min][|para]`
 
 | `require` | Bedeutung |
 |---|---|
@@ -450,30 +509,34 @@ CHECKS:
 
 ---
 
-## F. Open Problems (Status-Update)
-
-Nur Bestands-Updates (keine neuen Open Problems über das Audit-Schema).
+## F. Open Problems
 
 Kennzahlen für Status-Begründungen abrufen: **OP5/CUT** → `GET /api/cut` (Verdict, TopGap-Median, Hotspot-Regeln); **OP3/Entropie** → `GET /api/gibberish/stats` und `GET /api/gibberish/protocol`. Der Einzeltoken-CUT bleibt bei `cut.py`.
+
+Status-Update eines bestehenden Open Problems (`TARGET`: die OP-Nummer, z. B. `OP3`, `OP5`, `OP-A`; Felder: `status`, `problem`, `hypothesis` — nur die geänderten angeben):
 
 ```yaml
 TARGET: OP3
 ACTION: UPDATE
-FIELDS: status|text
-VALUES:
-- teilweise offen|Begründung des neuen Status
+ENTRIES:
+- status: teilweise offen
+  problem: Begründung des neuen Status
 ```
 
-- `TARGET`: OP-Nummer (`OP3`, `OP5`, usw.)
-- `FIELDS`: `status` und/oder `text`
-- `ACTION`: nur `UPDATE` unterstützt
+Neues Open Problem anlegen (Pflichtfelder: `id`, `title`, `problem`; zusätzlich erlaubt: `severity`, `hypothesis`, `status`). Zurückhaltend einsetzen — nur wenn das Audit einen tatsächlich neuen, eigenständigen Problemkomplex belegt, der sich keinem bestehenden OP zuordnen lässt:
 
-Der `text`-Wert ersetzt das `problem`-Feld des Open Problems. Das `hypothesis`-Feld bleibt separat und kann über `FIELDS: status|text|hypothesis` mit einem dritten Pipe-Wert aktualisiert werden.VALUES:
-- teilweise offen|Begründung des neuen Status
+```yaml
+TARGET: OPEN_PROBLEMS
+ACTION: NEW
+ENTRIES:
+- id: OP14
+  title: Kurztitel des Problems
+  severity: mittel
+  problem: Beschreibung des offenen Problems
+  hypothesis: Arbeitshypothese
+  status: offen
 ```
 
-- `TARGET`: OP-Nummer (`OP3`, `OP5`, usw.)
-- `FIELDS`: `status` und/oder `text`
-- `ACTION`: nur `UPDATE` unterstützt
-
-Der `text`-Wert ersetzt das `problem`-Feld des Open Problems. Das `hypothesis`-Feld bleibt separat und kann über `FIELDS: status|text|hypothesis` mit einem dritten Pipe-Wert aktualisiert werden.
+- `severity`: `hoch` | `mittel` | `niedrig-mittel` (bestehende Praxis)
+- `status`: z. B. `offen` | `teilweise offen` | `ausstehend` | `geprüft/entlastet`
+- `ACTION: DELETE` wird für Open Problems nicht unterstützt.
