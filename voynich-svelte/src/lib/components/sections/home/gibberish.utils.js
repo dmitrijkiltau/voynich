@@ -1,4 +1,4 @@
-import { toStars } from '$lib';
+import { toStars } from '$lib/star-utils.js';
 import { PREFIX_STRIPPING, REL_CLASS, CONJ_CLASS, PREP_CLASS } from '$lib/components/sections/grammar/grammar.data.js';
 import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
 

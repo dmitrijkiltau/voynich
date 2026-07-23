@@ -9,6 +9,8 @@ import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
 import { deriveParagraphInfo, parseEvaLineTokensRetry, boundaryFlags } from '$lib/eva-utils.js';
+import { stripPrefixes, checkR41 } from '../home/gibberish.utils.js';
+import { REL_CLASS, CONJ_CLASS, PREP_CLASS } from '../grammar/grammar.data.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions).
@@ -103,6 +105,12 @@ export function detectIntensification(words) {
 	return entries;
 }
 
+// ── R41: hebräische Klassen-Pendants ohne EVA-Realisierung — korpusweite Live-Zählung ──
+// Wortinitiale Belege für b- (Präp.), v- (Konj.) und ha- (Artikel) über alle Folios;
+// füllt R41.syntax' {{R41_PREFIX_COUNTS}}-Platzhalter (siehe index.js), damit die
+// Zahlen nie wieder stillschweigend vom tatsächlichen Korpusstand abdriften können.
+let _r41BInitial = 0, _r41VInitial = 0, _r41HaInitial = 0;
+
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
@@ -158,6 +166,9 @@ for (const mod of Object.values(_folioModules)) {
 			if (tok.word.startsWith('qo')) { _qoCount++; _qoExamples.add(tok.word); }
 			if (tok.word.startsWith('o')) { _oInitialCount++; _oInitialExamples.add(tok.word); }
 			if (tok.word.slice(1).includes('o')) { _oInternalCount++; _oInternalExamples.add(tok.word); }
+			if (tok.word.startsWith('b')) _r41BInitial++;
+			if (tok.word.startsWith('v')) _r41VInitial++;
+			if (tok.word.startsWith('ha')) _r41HaInitial++;
 		}
 
 		// ── R9: Anker-Positions-Tally (Absatzeröffner / Kolophon-final) ──
@@ -402,6 +413,9 @@ for (const mod of Object.values(_folioModules)) {
 	}
 }
 
+/** Live corpus counts backing R41.syntax' {{R41_PREFIX_COUNTS}} placeholder (see index.js). */
+export const R41_PREFIX_COUNTS = `b: ${_r41BInitial}, v: ${_r41VInitial}, ha-initial: ${_r41HaInitial}`;
+
 // ── Corpus totals ─────────────────────────────────────────────────────────────
 // Count distinct A- and B-folios across all loaded JSONs (for 20 % threshold).
 
@@ -627,6 +641,50 @@ export const R8_AUGE_TOKENS = new Set(
 		const prev = (AUTO_RULE_EVIDENCE['R34'] ??= {})[p.folio];
 		const label = `${p.para}: sheol paragraphenfinal${cons}`;
 		AUTO_RULE_EVIDENCE['R34'][p.folio] = prev ? `${prev}; ${label}` : label;
+	}
+}
+
+// ── R41: Präfix-Hierarchie-Protokoll — Konformität geschichteter Präfixketten ────
+// Nutzt dieselbe stripPrefixes/checkR41-Logik wie der Gibberish-Validator
+// (gibberish.utils.js) — single source of truth für R41, keine Parallel-Implementierung.
+// stripPrefixes() strippt mechanisch auch y-/t- (Imperfekt-Subjektmarker, R3/R4-Domäne);
+// die sind nicht Teil von R41s eigener Hierarchie (Rel/Konj/Präp/Komp, s. R41.syntax) und
+// werden vor checkR41 herausgefiltert — sonst zählte z. B. otoaiin (o-t-o-) fälschlich als
+// 3 geschichtete R41-Layer statt als 1 Konj.-Präfix + Verbmarker.
+// Nur Tokens mit ≥2 geschichteten R41-Präfixen testen die Ordnungsregel wirklich (ein
+// einzelnes Präfix hat naturgemäß keine Reihenfolge zu verletzen); jede Verletzung wird
+// unabhängig von der Präfixzahl gemeldet, da Klausel (c) bereits bei 1 Präfix greifen kann.
+// Ein Wort pro Paragraph (Erstvorkommen), analog TOKEN_INDEX-Granularität.
+{
+	const _isR41Class = (/** @type {string} */ p) => REL_CLASS.has(p) || CONJ_CLASS.has(p) || PREP_CLASS.has(p);
+	/** @type {Map<string, { valid: string[], violations: string[] }>} */
+	const _r41ByFolio = new Map();
+	for (const p of PARAGRAPH_POOL) {
+		const seen = new Set();
+		for (const word of p.words) {
+			if (seen.has(word)) continue;
+			seen.add(word);
+			const { prefixes: rawPrefixes, root } = stripPrefixes(word);
+			const prefixes = rawPrefixes.filter(_isR41Class);
+			if (!prefixes.length) continue;
+			const check = checkR41(prefixes, root);
+			const s = _r41ByFolio.get(p.folio) ?? { valid: [], violations: [] };
+			if (!check.valid) {
+				s.violations.push(`${p.para}: ${word} (${prefixes.join('-')}-, Grund ${check.reason})`);
+			} else if (prefixes.length >= 2) {
+				s.valid.push(`${word} (${prefixes.join('-')}-)`);
+			}
+			_r41ByFolio.set(p.folio, s);
+		}
+	}
+	for (const [folio, { valid, violations }] of _r41ByFolio) {
+		const parts = [];
+		if (valid.length) {
+			const examples = valid.slice(0, 4).join(', ') + (valid.length > 4 ? ' …' : '');
+			parts.push(`${valid.length}× korrekt geschichtete Präfixkette (${examples})`);
+		}
+		if (violations.length) parts.push(`VERLETZUNG: ${violations.join('; ')}`);
+		if (parts.length) (AUTO_RULE_EVIDENCE['R41'] ??= {})[folio] = parts.join('; ');
 	}
 }
 
