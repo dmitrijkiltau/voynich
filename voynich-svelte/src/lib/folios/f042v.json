@@ -1,5 +1,37 @@
 {
   "folio": "f42v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "analysis": {
+    "petersenRef": "(ELV:) Ranuncularia [illeg.]",
+    "confidenceStars": 2
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "folia",
+      "radix"
+    ],
+    "layoutType": "horizontal-multi",
+    "rules": {
+      "R16": "Typ 1 (Horizontal-Dreisegment): P.4, P.5 und P.6 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe und gliedern den Paragraphen in drei Textsegmente (Diagnose–Brücke–Prognose-Muster)."
+    },
+    "illustrationType": "Eine zentrierte, ganzseitige Einzelpflanze ohne Hintergrundornamentik.",
+    "plantMorphology": {
+      "radix": "Kurzer Wurzelansatz mit mehreren kräftig ockerbraun kolorierten Hauptsträngen, die fächerartig auslaufen und spitz zulaufen; zusätzlich feine, unkolorierte Härchen, die seitlich von den Hauptsträngen abzweigen. Keine Verdickung, Knolle oder verholzte Struktur.",
+      "caulis": "Zweiteilig unterschiedlich behandelt. Unterer Abschnitt (Wurzel bis Blattansatz): dünn, im Blattansatzbereich leicht gebogen, vollständig unkoloriert. Oberer Abschnitt (Blattansatz bis Kapsel): ebenfalls dünn und unverzweigt, trägt jedoch dieselbe beige Washfarbe wie die Kapsel.",
+      "folia": "Sieben einfache, ganzrandige, lanzettliche Blätter, an mehreren eng benachbarten Punkten im Übergang zwischen unterem und oberem Stängelabschnitt büschelig ansetzend; Spitze und Basis jeweils gleichmäßig verjüngt, kein Zahn oder Einschnitt am Rand.",
+      "flosFructus": "Eine einzelne, unkolorierte (beige) sternförmige Struktur am oberen Stängelende mit sechs bis acht schmalen, spitzen Strahlen; im Zentrum eine mandelförmige Fassung mit zwei dunkelbraunen, rundlich-dreieckigen Körpern nebeneinander. Keine Blütenblatt-Farbgebung.",
+      "coloring": "Blätter kräftig grün; Wurzel-Hauptstränge ockerbraun, Wurzelhärchen unkoloriert; unterer Stängel unkoloriert; oberer Stängel und Kapsel einheitlich beige.",
+      "reedsColors": [
+        "tan",
+        "green"
+      ]
+    },
+    "layoutStructure": "Zwei zweispaltige Textblöcke flankieren die Pflanze. Der obere (P.1–P.7) liegt auf Höhe von oberem Stängelabschnitt und Kapsel, endet aber oberhalb der Blätter. Der untere (P.9–P.15, T.15) beginnt unmittelbar am Blattansatz und reicht bis zur Mitte des unteren Stängelabschnitts; die untere Hälfte des unteren Stängelabschnitts sowie die Wurzel selbst bleiben durchgehend textfrei. Die Blattzone trägt in ihrer gesamten Höhe keinen flankierenden Text."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f042v_tr.txt",
     "date": "1998-12-12",

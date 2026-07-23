@@ -565,6 +565,7 @@ export const SYNTAX_PCHO = [
 export const SYNTAX_SAR = [
   { eva: "saiin",   morph: "sar + aiin",  heb: "שַׂעַיִן",  de: "Augenarzt",              rulesApplied: [] },
   { eva: "saraiir", morph: "sar + ir",    heb: "שַׂראִיר", de: "Arzt des Leuchtenden",   rulesApplied: [] },
+  { eva: "sarar",   morph: "sar + ar",    heb: "שַׂראוֹר", de: "Arzt des Lichts",        register: "medizinisch", relatedTo: { type: "Parallelform", eva: "saraiir" }, rulesApplied: [] },
   { eva: "sary",    morph: "sar + -y",    heb: "שַׂרִי",   de: "mein Arzt / Apotheker",  rulesApplied: [] },
 ];
 
