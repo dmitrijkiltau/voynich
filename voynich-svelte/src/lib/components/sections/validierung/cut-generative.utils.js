@@ -94,7 +94,7 @@ export function generateGenerativeCandidate(token, maxReadings = 64) {
 	if (!r65.valid) return { candidate: null, reject: { rule: 'R65', detail: /** @type {'q'|'e'} */ (r65.reason) } };
 
 	const { prefixes, root } = stripPrefixes(token);
-	const r41 = checkR41(prefixes, root);
+	const r41 = checkR41(prefixes);
 	if (!r41.valid) return { candidate: null, reject: { rule: 'R41' } };
 
 	const { count, tokens: rootGraphemes } = analyzeRoot(root);

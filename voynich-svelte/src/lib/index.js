@@ -11,7 +11,7 @@ import { deriveBacktestStats } from './components/sections/validierung/backtest.
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios,
-         R8_AUGE_TOKENS, R41_PREFIX_COUNTS } from './components/sections/lexicon/lexicon.meta.js';
+         R8_AUGE_TOKENS } from './components/sections/lexicon/lexicon.meta.js';
 import { computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
@@ -27,10 +27,6 @@ import { compareRuleIds } from './eva-utils.js';
 // don't each know to trigger/await the segmentation cache themselves.
 const _segMatch = formatSegmentationMatch(getDefaultSegmentationResult().comparison);
 
-// rule.syntax placeholders → live-computed replacement value. Same drift-proofing as
-// {{SEG_MATCH}} below, just for the `syntax` field (R41's b-/v-/ha-initial corpus counts).
-const _SYNTAX_PLACEHOLDERS = { '{{R41_PREFIX_COUNTS}}': R41_PREFIX_COUNTS };
-
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
 // not token frequency (unlike lexicon entries).
@@ -38,10 +34,6 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 	const meta = getRuleMeta(rule);
 	const folioEvidence = getRuleEvidenceFromFolios(rule.id);
 	const notes = rule.notes ? rule.notes.replaceAll('{{SEG_MATCH}}', _segMatch) : rule.notes;
-	let syntax = rule.syntax;
-	for (const [placeholder, value] of Object.entries(_SYNTAX_PLACEHOLDERS)) {
-		if (syntax?.includes(placeholder)) syntax = syntax.replaceAll(placeholder, value);
-	}
 	const notesFolioCount = citedFoliosFromNotes(notes).length;
 	const status = rule.candidate ? 'kandidat' : 'validiert';
 
@@ -63,7 +55,6 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 
 	return {
 		...rule,
-		syntax,
 		notes,
 		status,
 		r43: meta.r43,
@@ -156,7 +147,9 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Regelkorrekturen: R16, R17, R20, R30, R31, R34, R37, R38, R39, R58'
+    'R41-Regel-Audit: Präfix-Hierarchie-Protokoll auf sein eigenes Slotinventar (d-/o-/qo-/l-) beschränkt — p-, y-, t-, sh-/she- zählen nicht mehr als R41-Schale; Kriterium (b) korrigiert (Doppelbesetzung einer Klasse statt Schalenzahl); lexikonbewusster Segmentierungsstopp',
+    'Neues offenes Problem OP14: divergierende Präfix-Inventare zwischen Regelwerk, Grammatiktabelle und Segmentierer',
+    'OP-A um quantitativen Nachweis aus dem R41-Regel-Audit erweitert'
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

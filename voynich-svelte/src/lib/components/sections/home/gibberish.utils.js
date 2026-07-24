@@ -1,8 +1,10 @@
 import { toStars } from '$lib/star-utils.js';
 import { PREFIX_STRIPPING, REL_CLASS, CONJ_CLASS, PREP_CLASS } from '$lib/components/sections/grammar/grammar.data.js';
 import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
+import { LEXICON as _RAW_LEXICON } from '$lib/components/sections/lexicon/lexicon.data.js';
 
 const WORD_CLASS_MAP = buildWordClassMap();
+const _LEXICON_EVA_SET = new Set(_RAW_LEXICON.map((/** @type {any} */ e) => e.eva));
 
 // ── Markov transition matrix for Hebrew-phonetic EVA structures ───────────────
 
@@ -194,6 +196,12 @@ export function stripPrefixes(word) {
 	const prefixes = [];
 	let rem = word;
 	while (rem.length > 2) {
+		// Lexikonbewusster Stopp (v9.9.2-Audit): sobald der verbleibende Rest selbst ein
+		// Lexikoneintrag ist, nicht weiterstrippen — sonst z. B. polaiin → p-o-l-+aiin
+		// statt p-+olaiin, obwohl olaiin ("über das Auge") bereits ein Eintrag ist. Gilt
+		// auch für den ersten Durchlauf: olaiin selbst darf nicht in o-+l-+aiin zerlegt
+		// werden, nur weil o-/l- mechanisch strippbar wären.
+		if (_LEXICON_EVA_SET.has(rem)) break;
 		const match = PREFIX_STRIPPING.find(p => {
 			if (!rem.startsWith(p) || rem.length <= p.length + 1) return false;
 			if (p === 'd' && !_isValidDStrip(rem.slice(p.length))) return false;
@@ -206,18 +214,56 @@ export function stripPrefixes(word) {
 	return { prefixes, root: rem };
 }
 
-/** @param {string[]} prefixes @param {string} root */
-export function checkR41(prefixes, root) {
-	if (prefixes.length > 2) return { valid: false, reason: 'b' };
-	for (let i = 0; i < prefixes.length; i++) {
-		if (i > 0 && REL_CLASS.has(prefixes[i]))
-			return { valid: false, reason: 'd' };
-		if (i < prefixes.length - 1 && PREP_CLASS.has(prefixes[i]) && CONJ_CLASS.has(prefixes[i + 1]))
-			return { valid: false, reason: 'a' };
+// R41's own slot inventory is narrower than the general mechanical PREFIX_STRIPPING set:
+// only d- (rel), o-/qo-/qok-/qod- (conj) and l- (prep) occupy an R41 hierarchy slot (k-/
+// op-/of- are documented R41 slots too but never mechanically stripped today — see
+// grammar.data.js GRAMMAR_PREFIXES mechanical:false). y-/t- are R3/R4 verbal prefixes and
+// p- is an OP-A Randallograph candidate (71.0% line-initial vs. 14.8% baseline) — neither
+// belongs to R41's class system, so both are excluded here even though stripPrefixes()
+// still peels them off for the general morphological breakdown (e.g. R40 root length).
+// See grammar-rules.data.js R41.syntax (v9.9.2 audit correction) for the rationale.
+const R41_EXCLUDED_PREFIXES = new Set(['p']);
+const R41_CLASS_ORDER = { rel: 0, conj: 1, prep: 2, comp: 3 };
+
+/**
+ * Classifies a single mechanically-stripped prefix (as returned by stripPrefixes()) into
+ * its R41 hierarchy slot, or null if it doesn't occupy one (R3/R4 verbal y-/t-, the OP-A
+ * Randallograph candidate p-, or anything else outside R41's inventory). Exported so
+ * callers can filter a raw prefix list down to its R41-relevant subsequence without
+ * duplicating the class logic (e.g. for reporting the actual prefix substrings, not just
+ * their classes — see r41Chain() below for the class-only view checkR41() uses).
+ * @param {string} prefix
+ */
+export function classifyR41Prefix(prefix) {
+	if (R41_EXCLUDED_PREFIXES.has(prefix)) return null;
+	if (REL_CLASS.has(prefix)) return 'rel';
+	if (CONJ_CLASS.has(prefix)) return 'conj';
+	if (PREP_CLASS.has(prefix)) return 'prep';
+	return null;
+}
+
+/**
+ * The subsequence of `prefixes` (as returned by stripPrefixes()) that actually occupies
+ * an R41 hierarchy slot — same filtering checkR41 applies internally, exposed so callers
+ * can report chain depth without duplicating the class logic.
+ * @param {string[]} prefixes
+ */
+export function r41Chain(prefixes) {
+	return /** @type {('rel'|'conj'|'prep'|'comp')[]} */ (prefixes.map(classifyR41Prefix).filter(Boolean));
+}
+
+/** @param {string[]} prefixes */
+export function checkR41(prefixes) {
+	const chain = r41Chain(prefixes);
+	if (chain.some((c, i) => c === 'rel' && i > 0)) return { valid: false, reason: 'c' };
+	const seen = new Set();
+	for (const c of chain) {
+		if (seen.has(c)) return { valid: false, reason: 'b' };
+		seen.add(c);
 	}
-	const POS_VOCAB = ['or','chaiin','okal'];
-	if (prefixes.some(p => p.startsWith('sh')) && POS_VOCAB.some(v => root.includes(v)))
-		return { valid: false, reason: 'c' };
+	for (let i = 1; i < chain.length; i++) {
+		if (R41_CLASS_ORDER[chain[i]] < R41_CLASS_ORDER[chain[i - 1]]) return { valid: false, reason: 'a' };
+	}
 	return { valid: true };
 }
 
@@ -252,7 +298,7 @@ export function analyzeWord(word, lexicon) {
 	}
 
 	const { prefixes, root } = stripPrefixes(word);
-	const r41 = checkR41(prefixes, root);
+	const r41 = checkR41(prefixes);
 
 	if (!r41.valid) {
 		return { word, inLexicon: false, prefixes, root, rootCons: 0,

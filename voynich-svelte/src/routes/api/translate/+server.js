@@ -16,7 +16,7 @@ function checkWordGrammar(word) {
 	if (!prefixes.length) {
 		return { r41: { valid: true }, r65, r40: null, d1: false, d2: false, rootCons: null, prefixes: [], root: w };
 	}
-	const r41 = checkR41(prefixes, root);
+	const r41 = checkR41(prefixes);
 	let r40 = null;
 	let d1 = false;
 	let d2 = false;

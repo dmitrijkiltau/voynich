@@ -175,7 +175,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		if (!prefixes.length) {
 			return { r41: { valid: true }, r65, r40: null, d1: false, d2: false, rootCons: null, prefixes: [], root: w, connective: false };
 		}
-		const r41 = checkR41(prefixes, root);
+		const r41 = checkR41(prefixes);
 
 		// R41 Konnektiv: Präfixkette + Relativsuffix, keine lexikalische Wurzel
 		if (r41.valid && R41_RELATIVE_SUFFIXES.includes(root)) {
