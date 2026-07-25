@@ -18,9 +18,9 @@ export const OPEN_PROBLEMS_CONTENT = {
     ausstehend: 'ausstehend',
     moratorium: 'Moratorium aktiv',
     gelöst:     'gelöst',
-    geschlossen: 'geschlossen (v9.4.4)',
-    'teilweise offen': 'teilweise offen (v9.5.6)',
-    'geprüft/entlastet': 'geprüft / entlastet (v9.6.4)',
+    geschlossen: 'geschlossen',
+    'teilweise offen': 'teilweise offen',
+    'geprüft/entlastet': 'geprüft / entlastet',
   },
   op4CtaTitle: 'Aufruf zur Blindvalidierung',
   op4CtaHtml:

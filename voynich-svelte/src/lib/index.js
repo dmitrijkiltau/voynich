@@ -147,9 +147,9 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'R41-Regel-Audit: Präfix-Hierarchie-Protokoll auf sein eigenes Slotinventar (d-/o-/qo-/l-) beschränkt — p-, y-, t-, sh-/she- zählen nicht mehr als R41-Schale; Kriterium (b) korrigiert (Doppelbesetzung einer Klasse statt Schalenzahl); lexikonbewusster Segmentierungsstopp',
-    'Neues offenes Problem OP14: divergierende Präfix-Inventare zwischen Regelwerk, Grammatiktabelle und Segmentierer',
-    'OP-A um quantitativen Nachweis aus dem R41-Regel-Audit erweitert'
+    'OP14-Nachaudit: Präfix-Inventar app-seitig vereinheitlicht (GRAMMAR_PREFIXES als alleinige Quelle für Segmentierer, R41-Prüfung und Grammatiktabelle) — l-/k- als getrennte, sequentielle Slots statt einer Präp.-Klasse; op-/of- als äußerster Wrapper und mechanisch aktiv statt in o-+p- zerfallend; qok-/qod- als eigenständige Präfixe entfernt (lösen als qo-+k-/qo-+d- auf)',
+    'R41 (Präfix-Hierarchie-Protokoll) auf fünf Slotklassen erweitert (Komp./Relativ/Konj./Präp./Komparativ); k- neu mit lexikon-/galgenbedingtem Guard gestrippt',
+    'OP14-Status auf "teilweise offen" gesetzt — verbleibend offen: Python-Audit-Skripte (cut.py) noch nicht auf dasselbe Inventar umgestellt'
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

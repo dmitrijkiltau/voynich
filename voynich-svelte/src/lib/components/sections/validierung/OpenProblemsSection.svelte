@@ -43,7 +43,7 @@
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
 							<p class="problem-body">{p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
-							{#if ['OP3', 'OP5', 'OP-A', 'OP-B'].includes(p.id)}
+							{#if ['OP3', 'OP5', 'OP14', 'OP-A', 'OP-B'].includes(p.id)}
 								<details class="problem-hyp">
 									<summary class="hyp-label">{C.workingHypothesisLabel}</summary>
 									{p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}

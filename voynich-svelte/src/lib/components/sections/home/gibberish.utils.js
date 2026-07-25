@@ -1,5 +1,5 @@
 import { toStars } from '$lib/star-utils.js';
-import { PREFIX_STRIPPING, REL_CLASS, CONJ_CLASS, PREP_CLASS } from '$lib/components/sections/grammar/grammar.data.js';
+import { PREFIX_STRIPPING, R41_SLOT, R41_RELATIV_SLOT } from '$lib/components/sections/grammar/grammar.data.js';
 import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
 import { LEXICON as _RAW_LEXICON } from '$lib/components/sections/lexicon/lexicon.data.js';
 
@@ -191,6 +191,19 @@ function _isValidDStrip(rest) {
 	return CONSONANT_SET.has(tokenize(rest)[0]);
 }
 
+// k-/ch- before a vowel is frequently the root's own initial consonant, not the
+// comparative prefix (lkeedy 39x vs. leedy 0x vs. lcheedy 9x — corpus evidence, v9.9.3
+// OP14 correction): only strip k- when the remainder is already an established lexicon
+// word, or is itself followed by a Currier gallows cluster (a strong signal the
+// remainder is a genuine bound stem, not a vowel-fronted root). See grammar.data.js
+// GRAMMAR_PREFIXES 'k-' note.
+const _K_GALLOWS_FOLLOW = ['ch', 'sh', 'ct', 'ck', 'cp', 'cf'];
+
+/** @param {string} rest */
+function _isValidKStrip(rest) {
+	return _LEXICON_EVA_SET.has(rest) || _K_GALLOWS_FOLLOW.some(g => rest.startsWith(g));
+}
+
 /** @param {string} word */
 export function stripPrefixes(word) {
 	const prefixes = [];
@@ -205,6 +218,7 @@ export function stripPrefixes(word) {
 		const match = PREFIX_STRIPPING.find(p => {
 			if (!rem.startsWith(p) || rem.length <= p.length + 1) return false;
 			if (p === 'd' && !_isValidDStrip(rem.slice(p.length))) return false;
+			if (p === 'k' && !_isValidKStrip(rem.slice(p.length))) return false;
 			return true;
 		});
 		if (!match) break;
@@ -214,55 +228,50 @@ export function stripPrefixes(word) {
 	return { prefixes, root: rem };
 }
 
-// R41's own slot inventory is narrower than the general mechanical PREFIX_STRIPPING set:
-// only d- (rel), o-/qo-/qok-/qod- (conj) and l- (prep) occupy an R41 hierarchy slot (k-/
-// op-/of- are documented R41 slots too but never mechanically stripped today — see
-// grammar.data.js GRAMMAR_PREFIXES mechanical:false). y-/t- are R3/R4 verbal prefixes and
-// p- is an OP-A Randallograph candidate (71.0% line-initial vs. 14.8% baseline) — neither
-// belongs to R41's class system, so both are excluded here even though stripPrefixes()
-// still peels them off for the general morphological breakdown (e.g. R40 root length).
-// See grammar-rules.data.js R41.syntax (v9.9.2 audit correction) for the rationale.
-const R41_EXCLUDED_PREFIXES = new Set(['p']);
-const R41_CLASS_ORDER = { rel: 0, conj: 1, prep: 2, comp: 3 };
-
 /**
  * Classifies a single mechanically-stripped prefix (as returned by stripPrefixes()) into
- * its R41 hierarchy slot, or null if it doesn't occupy one (R3/R4 verbal y-/t-, the OP-A
- * Randallograph candidate p-, or anything else outside R41's inventory). Exported so
- * callers can filter a raw prefix list down to its R41-relevant subsequence without
- * duplicating the class logic (e.g. for reporting the actual prefix substrings, not just
- * their classes — see r41Chain() below for the class-only view checkR41() uses).
+ * its R41 hierarchy slot number, or null if it doesn't occupy one (R3/R4 verbal y-/t-,
+ * the OP-A Randallograph candidate p-, sh-/she-, or anything else outside R41's
+ * inventory — see grammar.data.js GRAMMAR_PREFIXES' r41Slot field, the single source
+ * for this since the v9.9.3 OP14 correction). Exported so callers can filter a raw
+ * prefix list down to its R41-relevant subsequence without duplicating this lookup.
  * @param {string} prefix
+ * @returns {number | null}
  */
 export function classifyR41Prefix(prefix) {
-	if (R41_EXCLUDED_PREFIXES.has(prefix)) return null;
-	if (REL_CLASS.has(prefix)) return 'rel';
-	if (CONJ_CLASS.has(prefix)) return 'conj';
-	if (PREP_CLASS.has(prefix)) return 'prep';
-	return null;
+	return R41_SLOT[prefix] ?? null;
 }
 
 /**
- * The subsequence of `prefixes` (as returned by stripPrefixes()) that actually occupies
- * an R41 hierarchy slot — same filtering checkR41 applies internally, exposed so callers
- * can report chain depth without duplicating the class logic.
+ * The subsequence of `prefixes` (as returned by stripPrefixes()), converted to R41 slot
+ * numbers — same filtering checkR41 applies internally, exposed so callers can report
+ * chain depth without duplicating the lookup.
  * @param {string[]} prefixes
+ * @returns {number[]}
  */
 export function r41Chain(prefixes) {
-	return /** @type {('rel'|'conj'|'prep'|'comp')[]} */ (prefixes.map(classifyR41Prefix).filter(Boolean));
+	return prefixes.map(classifyR41Prefix).filter(/** @returns {s is number} */ (s) => s !== null);
 }
 
-/** @param {string[]} prefixes */
+/**
+ * R41: prefix slots must appear in non-decreasing order (0 = outermost, e.g. the
+ * op-/of- Kompositum wrapper) with no slot occupied twice, and the Relativ slot (d-)
+ * may only be preceded by the Kompositum wrapper — never by anything from a slot in
+ * between. Slot numbers and membership come entirely from grammar.data.js's
+ * GRAMMAR_PREFIXES (r41Slot field) — see R41.syntax for the criteria this implements.
+ * @param {string[]} prefixes
+ */
 export function checkR41(prefixes) {
 	const chain = r41Chain(prefixes);
-	if (chain.some((c, i) => c === 'rel' && i > 0)) return { valid: false, reason: 'c' };
+	if (chain.some((s, i) => s === R41_RELATIV_SLOT && chain.slice(0, i).some(prior => prior >= R41_RELATIV_SLOT)))
+		return { valid: false, reason: 'c' };
 	const seen = new Set();
-	for (const c of chain) {
-		if (seen.has(c)) return { valid: false, reason: 'b' };
-		seen.add(c);
+	for (const s of chain) {
+		if (seen.has(s)) return { valid: false, reason: 'b' };
+		seen.add(s);
 	}
 	for (let i = 1; i < chain.length; i++) {
-		if (R41_CLASS_ORDER[chain[i]] < R41_CLASS_ORDER[chain[i - 1]]) return { valid: false, reason: 'a' };
+		if (chain[i] < chain[i - 1]) return { valid: false, reason: 'a' };
 	}
 	return { valid: true };
 }

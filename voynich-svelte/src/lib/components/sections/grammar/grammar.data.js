@@ -1,53 +1,79 @@
 /**
- * @typedef {'conj'|'rel'|'prep'|'verb'} PrefixClass
+ * @typedef {'comp'|'rel'|'conj'|'prep'|'compar'|'verb'|'nominal'|'nominalisierer'} PrefixClass
  * @typedef {{
  *   eva: string, surfaceForms: string[], heb: string|null, de: string|null, fn: string|null,
  *   ex_eva?: string, ex_heb?: string, confidenceStars: number|null, class: PrefixClass,
  *   mechanical: boolean, documented: boolean, compound?: boolean, needsContent?: boolean,
- *   hebShort?: string,
+ *   hebShort?: string, r41Slot?: number,
  * }} PrefixEntry
  */
 
 /**
  * Single canonical prefix table. Everything else on this page (PREFIX_STRIPPING,
- * REL_CLASS/CONJ_CLASS/PREP_CLASS, GRAMMAR_PREFIXES_DISPLAY, and mapping.data.js's
+ * R41_SLOT/R41_RELATIV_SLOT, GRAMMAR_PREFIXES_DISPLAY, and mapping.data.js's
  * PREFIXES) is derived from this array — do not hand-maintain a parallel list.
+ * This is also the single source for R41's own slot inventory (OP14 correction,
+ * v9.9.3): before this, the mechanical stripping list, R41's class checks and this
+ * display table were three independently drifting lists.
  *
- * - `mechanical`: participates in greedy stripping (PREFIX_STRIPPING) and R41 class
- *   checks (REL_CLASS/CONJ_CLASS/PREP_CLASS).
+ * - `mechanical`: participates in greedy stripping (PREFIX_STRIPPING).
  * - `documented`: appears in the rich display tables (GrammarSection, markdown
  *   "V. Grammatik", LexiconFilterSection, MorphologyBuilderSection).
- * - `compound`: a multi-morpheme stripping convenience (e.g. qok- = qo- + onset),
- *   not an independently attested morpheme — kept atomic so checkR41 doesn't
- *   misinterpret its tail consonant as a standalone prefix.
+ * - `compound`: a multi-morpheme stripping convenience, not an independently attested
+ *   morpheme (unused since v9.9.3 — qok-/qod- were the only cases and are now derived
+ *   as qo-+k-/qo-+d-, see the two-slot chain that already falls out of r41Slot).
  * - `needsContent`: no sourced Hebrew gloss exists anywhere yet (do not invent one).
+ * - `r41Slot`: R41 hierarchy position (0 = outermost), only set when this entry
+ *   occupies an R41 shell. Two entries may legitimately share a slot (e.g. `o-`/`qo-`
+ *   both fill the "Konjunktion" slot) — checkR41 treats occupying the same slot twice
+ *   in one word as the "double occupancy" violation (criterion b), regardless of which
+ *   surface forms were used. Entries without `r41Slot` are mechanically stripped (if
+ *   `mechanical: true`) but never counted as an R41 shell — this is how `y-`/`t-`
+ *   (R3/R4 verbal prefixes) and `p-` (OP-A Randallograph candidate) are excluded.
  * @type {PrefixEntry[]}
  */
 export const GRAMMAR_PREFIXES = [
-  { eva: 'qo-', surfaceForms: ['qo'], heb: 'וְ', de: 'und/auch', fn: 'Vav conjunctive „und/auch“', ex_eva: 'qokedam', ex_heb: 'וְכְּדָּם', confidenceStars: 4, class: 'conj', mechanical: true, documented: true },
-  { eva: 'qok-', surfaceForms: ['qok'], heb: 'וְכְּ', de: 'und wie', fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, compound: true },
-  { eva: 'qod-', surfaceForms: ['qod'], heb: 'וְדְּ', de: 'und von', fn: null, confidenceStars: null, class: 'conj', mechanical: true, documented: false, compound: true },
-  { eva: 'o-', surfaceForms: ['o'], heb: 'עַ', de: 'auf/bei', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4, class: 'conj', mechanical: true, documented: true },
-  { eva: 'l-', surfaceForms: ['l'], heb: 'לְ', de: 'zu/für', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4, class: 'prep', mechanical: true, documented: true },
+  // op-/of- occupies the OUTERMOST R41 slot (0), not the innermost as originally assumed:
+  // corpus check finds 0 instances of anything preceding it (dop-/lop-/oop-/kop- = 0), and
+  // its line-initial position rate (11.4 %) is unremarkable — unlike blank p- (70.9 %, see
+  // that entry's OP-A note), confirming op-/of- is a genuine bound unit, not p-/f- plus a
+  // stray o-. Mechanical since v9.9.3 (was documented-only before): "op"/"of" are 2 chars,
+  // sorted ahead of the 1-char "o" in PREFIX_STRIPPING's longest-first order, so o-initial
+  // words are unaffected.
+  { eva: 'op-/of-', surfaceForms: ['op', 'of'], heb: 'עַ+פֶּ', de: 'auf', fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47), aber korpusweit verteilt statt auf Quire H beschränkt (343 Belege / 125 Folios, Schwerpunkt Rezeptteil f103–f116)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'comp', mechanical: true, documented: true, r41Slot: 0 },
   // heb carries both allomorphs (rich grammar detail); hebShort is the single-form
   // reading used in the simpler Zeichenmapping prefix legend (mapping.data.js).
-  { eva: 'd-', surfaceForms: ['d'], heb: 'דְּ/דִּי', hebShort: 'דְּ', de: 'von/aus', fn: 'Aramäisches Relativpräfix „von/dessen/welches“ (R45) — äußerste morphol. Schale; kein D1-Flag wenn d- vor Konsonant', ex_eva: 'dsholdy', ex_heb: 'דְּשׁוֹל+דִּי', confidenceStars: 5, class: 'rel', mechanical: true, documented: true },
-  { eva: 'p-', surfaceForms: ['p'], heb: 'פְּ', de: 'Pe-Präfix', fn: 'Pe-Präfix (Nominalkonstrukt)', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 3, class: 'prep', mechanical: true, documented: true },
-  // op-/of- is a semantic display gloss for a two-step decomposition (o- then p-), NOT a
-  // fused mechanical prefix — o-/p- already strip and validate correctly on their own via
-  // checkR41. Keep mechanical:false; do not add this to CONJ_CLASS. (of- only partially
-  // decomposes since there is no independent mechanical f- entry — pre-existing, left as-is.)
-  { eva: 'op-/of-', surfaceForms: ['op', 'of'], heb: 'עַ+פֶּ', de: 'auf', fn: 'Ayin+Pe: „auf/an dem Mund/Öffnung von“ — astronomischer Koordinatenmarker (R41-Erweiterung per R47)', ex_eva: 'opcheear', ex_heb: 'עַ+פֶּ+כְּ+אֵר', confidenceStars: 3, class: 'conj', mechanical: false, documented: true },
+  { eva: 'd-', surfaceForms: ['d'], heb: 'דְּ/דִּי', hebShort: 'דְּ', de: 'von/aus', fn: 'Aramäisches Relativpräfix „von/dessen/welches“ (R45) — äußerste der inneren Schalen (darf nur vom Kompositum-Wrapper op-/of- umschlossen werden); kein D1-Flag wenn d- vor Konsonant', ex_eva: 'dsholdy', ex_heb: 'דְּשׁוֹל+דִּי', confidenceStars: 5, class: 'rel', mechanical: true, documented: true, r41Slot: 1 },
+  { eva: 'qo-', surfaceForms: ['qo'], heb: 'וְ', de: 'und/auch', fn: 'Vav conjunctive „und/auch“', ex_eva: 'qokedam', ex_heb: 'וְכְּדָּם', confidenceStars: 4, class: 'conj', mechanical: true, documented: true, r41Slot: 2 },
+  { eva: 'o-', surfaceForms: ['o'], heb: 'עַ', de: 'auf/bei', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4, class: 'conj', mechanical: true, documented: true, r41Slot: 2 },
+  { eva: 'l-', surfaceForms: ['l'], heb: 'לְ', de: 'zu/für', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4, class: 'prep', mechanical: true, documented: true, r41Slot: 3 },
+  // k- gets its OWN slot (4), sequential after — not merged into — the Präposition slot:
+  // l- vor k- 127:2 im Korpus, qo- vor k- 310:0 (beide strikt), k-/t- komplementär (0
+  // gestapelte kt-/tk-/okt-/qokt-Belege). Guarded (not `frei`, see stripPrefixes'
+  // _isValidKStrip): k-/ch- vor Vokal ist oft Stamm-Allograph (lkeedy 39 vs. leedy 0 vs.
+  // lcheedy 9), also nur strippen, wenn der Rest bereits ein Lexikoneintrag ist oder ein
+  // Currier-Galgen folgt (ch/sh/ct/ck/cp/cf) — sonst bleibt k Teil der Basiswurzel.
+  { eva: 'k-', surfaceForms: ['k'], heb: 'כְּ', de: 'wie/als', fn: 'Kaf comparationis „wie/als“ — produktives Vergleichspräfix, eigener Slot nach der Präposition; bereits implizit über die alte qok--Schreibung (וְכְּ „und wie“, jetzt als qo-+k- gelesen) etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1145–1352 wort-initiale k-Vorkommen (transkriptorabhängig)', confidenceStars: 4, class: 'compar', mechanical: true, documented: true, r41Slot: 4 },
+  // BLANKES wortinitiales p-/f- ist OP-A-Randallograph-Kandidat (71,0 % / 31,0 %
+  // zeileninitial gegen 14,8 % Baseline) — bewusst KEIN r41Slot. Nicht mit dem
+  // op-/of--Wrapper verwechseln: dort ist dasselbe p/f Teil einer positionsunauffälligen
+  // Einheit (11,4 % zeileninitial). OP-A bleibt offen: keine automatische Vorab-Normalisierung,
+  // p- wird weiterhin mechanisch gestrippt (für R40-Wurzellänge etc.), nur nicht als R41-Schale gezählt.
+  { eva: 'p-', surfaceForms: ['p'], heb: 'פְּ', de: 'Pe-Präfix', fn: 'Pe-Präfix (Nominalkonstrukt), zusätzlich OP-A-Randallograph-Kandidat', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 3, class: 'nominal', mechanical: true, documented: true },
   { eva: 'y-', surfaceForms: ['y'], heb: 'יְ', de: 'Imperfekt 3.Sg.m.', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
   { eva: 't-', surfaceForms: ['t'], heb: 'תָּ', de: 'Imperfekt 3.Sg.f./2.Sg.', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
-  // k-/sh-/she- are long-productive in the lexicon derivation system (PREF_K,
-  // PREF_SH/PREF_SHE — README_AUDIT §C) and independently confirmed by the
-  // segmentation check (high branching factor), but were missing from this
-  // display table. mechanical:false (like op-/of-): documents them without
-  // activating PREFIX_STRIPPING/R41-class stripping, which is out of scope here.
-  { eva: 'k-', surfaceForms: ['k'], heb: 'כְּ', de: 'wie/als', fn: 'Kaf comparationis „wie/als“ — produktives Vergleichspräfix; bereits implizit über qok- (וְכְּ „und wie“) etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1352 wort-initiale k-Vorkommen', confidenceStars: 4, class: 'prep', mechanical: false, documented: true },
-  { eva: 'sh-/she-', surfaceForms: ['sh', 'she'], heb: 'שֶׁ', de: 'der/die/was', fn: 'Mischnische Relativpartikel „der/die/was“ — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448', ex_eva: 'dsheor', ex_heb: 'דְּשֶׁאוֹר', confidenceStars: 3, class: 'rel', mechanical: false, documented: true },
+  // sh-/she- is long-productive in the lexicon derivation system (PREF_SH/PREF_SHE —
+  // README_AUDIT §C) and independently confirmed by the segmentation check (high
+  // branching factor), but mechanical:false: 0 R41-Auslösungen historisch, kept
+  // documentation-only until there's a concrete stripping test case.
+  { eva: 'sh-/she-', surfaceForms: ['sh', 'she'], heb: 'שֶׁ', de: 'der/die/was', fn: 'Mischnische Relativpartikel „der/die/was“ — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448', ex_eva: 'dsheor', ex_heb: 'דְּשֶׁאוֹר', confidenceStars: 3, class: 'nominalisierer', mechanical: false, documented: true },
 ];
+
+// Bewusst NICHT enthalten (seit v9.9.3): die fusionierten Formen qok-/qod-. Sie waren nur
+// nötig, solange k- keine eigene Schale hatte und der Folgekonsonant sonst als eigenständiges
+// Präfix fehlgelesen worden wäre. Mit k-/d- als eigenen r41Slot-Einträgen lösen sie sich von
+// selbst als qo-+k- bzw. qo-+d- auf (Empirie: 21/22 qod--Typen lösen als qo-+belegte
+// d…-Form auf, qok- durchweg als qo-+k-).
 
 /** Flat prefix strings for mechanical stripping (longest-first for greedy matching). */
 export const PREFIX_STRIPPING = GRAMMAR_PREFIXES
@@ -55,10 +81,28 @@ export const PREFIX_STRIPPING = GRAMMAR_PREFIXES
   .flatMap(p => p.surfaceForms)
   .sort((a, b) => b.length - a.length);
 
-/** Prefix classification sets for grammar rule checking (R41 protocol). */
-export const REL_CLASS  = new Set(GRAMMAR_PREFIXES.filter(p => p.mechanical && p.class === 'rel').flatMap(p => p.surfaceForms));
-export const CONJ_CLASS = new Set(GRAMMAR_PREFIXES.filter(p => p.mechanical && p.class === 'conj').flatMap(p => p.surfaceForms));
-export const PREP_CLASS = new Set(GRAMMAR_PREFIXES.filter(p => p.mechanical && p.class === 'prep').flatMap(p => p.surfaceForms));
+/**
+ * R41 hierarchy slot per mechanically-stripped surface form (0 = outermost). Only
+ * entries with `mechanical: true` and a set `r41Slot` participate in R41's
+ * ordering/double-occupancy checks (see checkR41 in gibberish.utils.js) — everything
+ * else (y-/t- verbal, p- OP-A Randallograph candidate, sh-/she- inactive) is either
+ * stripped-but-ignored-by-R41 or not stripped at all.
+ * @type {Record<string, number>}
+ */
+export const R41_SLOT = Object.fromEntries(
+  GRAMMAR_PREFIXES
+    .filter(p => p.mechanical && p.r41Slot != null)
+    .flatMap(p => p.surfaceForms.map(sf => [sf, /** @type {number} */ (p.r41Slot)]))
+);
+
+/**
+ * The R41 slot number reserved for the Relativ class (d-) — R45 requires it to be the
+ * outermost of the "inner" shells (may only be preceded by the Kompositum wrapper,
+ * slot 0). Looked up dynamically so it stays correct if the inventory's slot numbering
+ * ever changes, instead of a second hardcoded constant.
+ * @type {number}
+ */
+export const R41_RELATIV_SLOT = /** @type {number} */ (GRAMMAR_PREFIXES.find(p => p.class === 'rel')?.r41Slot ?? -1);
 
 /**
  * Rich display rows only (excludes compound stripping shortcuts and content-less entries)

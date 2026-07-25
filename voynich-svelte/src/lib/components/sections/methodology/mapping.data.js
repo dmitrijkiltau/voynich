@@ -38,8 +38,8 @@ import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
 
 // Morphological prefix table (sorted longest-first for greedy matching).
 // Derived from the canonical GRAMMAR_PREFIXES (grammar.data.js) — do not hand-maintain
-// a parallel list here. Excludes non-mechanical display-only entries (e.g. op-/of-,
-// k-, sh-/she-).
+// a parallel list here. Excludes non-mechanical display-only entries (sh-/she-; op-/of-
+// and k- became mechanical in v9.9.3's OP14 correction and are included here now).
 export const PREFIXES = GRAMMAR_PREFIXES
   .filter(p => p.mechanical && p.heb && p.de)
   .flatMap(p => p.surfaceForms.map(sf => ({ eva: sf, heb: p.hebShort ?? p.heb, de: p.de })))

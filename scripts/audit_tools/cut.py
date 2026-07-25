@@ -11,6 +11,10 @@ Phase 1 requires only the project lexicon (lexicon.data.js).
 Phase 2 (generative CUT) additionally requires a grapheme table EVA → Hebrew;
 see audit.txt §3 for the architecture.
 
+R41-Präfixinventar (v9.9.3, OP14): eigenständig in Python gepflegt (R41_INVENTORY),
+BEWUSST getrennt von prefix-inventory-data.js der Svelte-App — cut.py bleibt ein
+unabhängiger Prüfer, dessen Urteil der Konsistenztest gegen die App abgleicht.
+
 Usage:
   python3 cut.py <token...>              # analyze specific tokens
   python3 cut.py --sample N             # N random H-layer corpus tokens
@@ -42,7 +46,11 @@ DEFAULT_LEXICON = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
 # Sorted longest-first so greedy matching tries the most specific prefix first.
 # ---------------------------------------------------------------------------
 _BASE_PREFIXES = [
-    'qo', 'she', 'sho', 'do', 'ol', 'yt',
+    # qok-/qod- BEWUSST entfernt (OP14, v9.9.3): sie sind keine eigenen Morpheme,
+    # sondern leiten sich als qo-k- bzw. qo-d- über die R41-Chain (unten) ab.
+    # op-/of- als einschalige R41-Schalen (Slot 0) ergänzt — es gibt keine
+    # PREF_OP-Sektion, aus der der Parser sie dynamisch zöge.
+    'qo', 'she', 'sho', 'do', 'ol', 'yt', 'op', 'of',
     'ch', 'sh', 'y', 't', 'k', 'd', 'e', 'l', 'o', 'p', 's',
 ]
 
@@ -64,22 +72,103 @@ W_ROOT_UNKNOWN   = -25   # root not found anywhere in lexicon
 MIN_ROOT_LEN = 2          # roots shorter than this are implausible
 
 # ---------------------------------------------------------------------------
+# R41 — Präfix-Inventar (OP14, v9.9.3).
+#
+# EIGENSTÄNDIG hier in Python gepflegt und BEWUSST getrennt vom
+# prefix-inventory-data.js der Svelte-App. cut.py ist ein unabhängiger Prüfer:
+# eine zweite, separat gepflegte Inventarliste ist genau das, was den
+# Konsistenztest (inventory_consistency.py) aussagekräftig macht — eine geteilte
+# Datei würde den Abgleich zirkulär machen. Divergenz zwischen beiden wird vom
+# Test LAUT gemeldet, nicht mehr still übersehen (das frühere, gedriftete
+# R41_HIERARCHY_ORDER/R41_MAX_PREFIX_LAYERS war der Anlass für OP14).
+#
+# Struktur:  eva -> (klasse, slot, heb, de)
+#   slot   0 = ÄUSSERSTE Schale, aufsteigend zur Basis. Eine gültige Kette hat
+#          STRENG steigende Slots (außen -> innen); das erzwingt zugleich, dass
+#          keine Slot-Klasse doppelt besetzt wird und dass d- (Relativ) nur von
+#          op-/of- (Wrapper) überholt werden darf (= R41 (b)/(c), R45).
+#   Nur R41-Schalen stehen hier. p-/y-/t- sind KEINE R41-Schalen (Verbal R3/R4
+#   bzw. Pe-Nominal/OP-A) und werden vom allgemeinen Präfix-Stripper behandelt,
+#   nicht von dieser Tabelle.
+# ---------------------------------------------------------------------------
+R41_INVENTORY = {
+    # eva    (klasse,          slot, heb,       de)
+    'op': ('kompositum',   0, 'עַ+פֶּ', 'auf/an der Öffnung von'),  # R48, äußerer Wrapper
+    'of': ('kompositum',   0, 'עַ+פֶּ', 'auf/an der Öffnung von'),  # = op- (Pe schwach)
+    'd':  ('relativ',      1, 'דְּ',    'von/dessen'),              # R45, äußerste innere Schale
+    'qo': ('konjunktion',  2, 'וְ',     'und/auch'),
+    'o':  ('konjunktion',  2, 'עַ',     'auf/bei'),
+    'l':  ('praeposition', 3, 'לְ',     'zu/für'),
+    'k':  ('komparativ',   4, 'כְּ',     'wie/als'),                # Kaf comparationis (R33), eigener Slot
+}
+
+# qok-/qod- sind NICHT eingetragen: qok- = qo-(2)+k-(4), qod- = qo-(2)+d-(1)
+# leiten sich über die Slot-Ordnung ab (s. _r41_chain / _match_prefix_chain).
+
+# eva -> (heb, de), abgeleitet aus R41_INVENTORY (Anzeige der Konnektiv-Lesart).
+R41_PREFIX_GLOSS = {eva: (heb, de) for eva, (_kl, _sl, heb, de) in R41_INVENTORY.items()}
+
+def _r41_slot(eva):
+    """R41-Slot einer Präfix-eva, oder None wenn keine R41-Schale."""
+    e = R41_INVENTORY.get(eva)
+    return e[1] if e else None
+
+# Längste zuerst: 'eedy' vor 'edy', sonst matcht 'edy' fälschlich innerhalb
+# von 'eedy' und lässt ein 'e' als Wurzelrest übrig (qokeedy -> 'qoke' statt 'qok').
+R41_RELATIVE_SUFFIXES = ['eedy', 'edy', 'ody', 'dy']
+R41_SUFFIX_GLOSS = {
+    'eedy': ('אֵדִּי', 'von/dessen'),   # e-Variante von -edy
+    'edy':  ('דִּי',  'von/dessen'),
+    'ody':  ('דִּי',  'von/dessen'),
+    'dy':   ('דִּי',  'von/dessen'),
+}
+
+W_CONNECTIVE     = 0    # R41-Nullwurzel-Konnektiv: reines Auffangnetz — trägt selbst
+                         # keinen Bonus, lebt nur vom generellen Präfix-/Suffix-Bonus;
+                         # muss unter JEDER Lesart mit echter (auch aliasierter) Wurzel liegen
+W_ALIAS_RESOLVED = 8    # Bonus wenn die Wurzel über LEXICON_ALIASES auf einen
+                         # etablierten Eintrag zurückgeführt wird (v9.7.10+)
+
+# ---------------------------------------------------------------------------
 # Lexicon parser
 # ---------------------------------------------------------------------------
 # Regex for JS object literals that contain eva: "..." (allows multi-line).
-# We extract one object body at a time to avoid cross-entry contamination.
-_ENTRY_RE     = re.compile(r'\{([^{}]*eva:\s*"[^"]*"[^{}]*)\}', re.S)
+# Allows ONE level of nested {...} (e.g. relatedTo: { type: "...", eva: "..." }) —
+# without this, any entry containing a nested object silently vanishes from the
+# index (affected 87 entries incl. 'chy', 'chey'-siblings, 'al', 'ar', ... as of
+# v9.7.10 lexicon.data.js).
+_ENTRY_RE     = re.compile(
+    r'\{((?:[^{}]|\{[^{}]*\})*?eva:\s*"[^"]*"(?:[^{}]|\{[^{}]*\})*)\}', re.S
+)
 _EVA_RE       = re.compile(r'eva:\s*"([^"]+)"')
 _MORPH_RE     = re.compile(r'morph:\s*"([^"]*)"')
+_HEB_RE       = re.compile(r'heb:\s*"([^"]*)"')
+_DE_RE        = re.compile(r'de:\s*"([^"]*)"')
 _RULES_RE     = re.compile(r'rulesApplied:\s*\[([^\]]*)\]')
 _RELATED_RE   = re.compile(r'relatedTo\s*:')
 _UNCERTAIN_RE = re.compile(r'\buncertain\s*:\s*true')
 _ARRAY_RE     = re.compile(r'export const (\w+)\s*=\s*\[', re.S)
+# LEXICON_ALIASES is an object literal, not an array: export const LEXICON_ALIASES = ({ k: "v", ... });
+_ALIAS_BLOCK_RE = re.compile(r'export const LEXICON_ALIASES\s*=.*?\(\{(.*?)\}\)', re.S)
+_ALIAS_PAIR_RE  = re.compile(r'(\w+)\s*:\s*"([^"]+)"')
 
 
 def _parse_rule_ids(raw):
     """Parse ["R3", "R8", ...] body → list of rule id strings."""
     return [r.strip().strip('"\'') for r in raw.split(',') if r.strip().strip('"\'')]
+
+
+def load_aliases(path):
+    """
+    Parse the LEXICON_ALIASES object block (alias-eva -> canonical-eva).
+    Returns dict {aliasEva: canonicalEva}, or {} if the block is absent
+    (older lexicon.data.js versions without v9.7.10+ alias support).
+    """
+    src = Path(path).read_text(encoding='utf-8')
+    m = _ALIAS_BLOCK_RE.search(src)
+    if not m:
+        return {}
+    return {a: c for a, c in _ALIAS_PAIR_RE.findall(m.group(1))}
 
 
 def load_lexicon(path):
@@ -118,10 +207,14 @@ def load_lexicon(path):
             if eva in index:
                 continue  # first occurrence wins (dedup)
             morph_m = _MORPH_RE.search(body)
+            heb_m   = _HEB_RE.search(body)
+            de_m    = _DE_RE.search(body)
             rules_m = _RULES_RE.search(body)
             index[eva] = {
                 'eva': eva,
                 'morph': morph_m.group(1) if morph_m else '',
+                'heb': heb_m.group(1) if heb_m else '',
+                'de': de_m.group(1) if de_m else '',
                 'rulesApplied': _parse_rule_ids(rules_m.group(1)) if rules_m else [],
                 'uncertain': bool(_UNCERTAIN_RE.search(body)),
                 'hasRelated': bool(_RELATED_RE.search(body)),
@@ -135,13 +228,25 @@ def load_lexicon(path):
 # Scoring
 # ---------------------------------------------------------------------------
 
-def _score(root, prefix, suffix, index):
+def _score(root, prefix, suffix, index, aliases=None):
     """
     Score a single decomposition (prefix + root + suffix).
-    Returns (score: float, rules: list[str], entry_or_None).
+    If `root` isn't a direct index hit, fall back to LEXICON_ALIASES
+    (v9.7.10+): root -> canonical eva -> index entry. This is what lets
+    e.g. 'qokedy' resolve via qo- + kedy(alias of chedy) instead of
+    falling back to the R41 nullroot-connective reading.
+    Returns (score: float, rules: list[str], entry_or_None, resolvedVia).
     """
     score = 0.0
     entry = index.get(root)
+    resolved_via = None
+
+    if entry is None and aliases:
+        canonical = aliases.get(root)
+        if canonical:
+            entry = index.get(canonical)
+            if entry:
+                resolved_via = canonical
 
     if entry:
         score += W_ROOT_KNOWN
@@ -153,6 +258,8 @@ def _score(root, prefix, suffix, index):
             score += W_WORD_FAMILY
         if entry['uncertain']:
             score += W_UNCERTAIN
+        if resolved_via:
+            score += W_ALIAS_RESOLVED
     else:
         score += W_ROOT_UNKNOWN
         rules = []
@@ -162,14 +269,125 @@ def _score(root, prefix, suffix, index):
     if suffix:
         score += W_SUFFIX_DOC
 
-    return score, (entry['rulesApplied'] if entry else []), entry
+    return score, (entry['rulesApplied'] if entry else []), entry, resolved_via
+
+
+# ---------------------------------------------------------------------------
+# R41 — Wurzellose Konnektivformel: Kandidatenerzeugung
+# ---------------------------------------------------------------------------
+
+_R41_ORDERED = sorted(R41_INVENTORY, key=len, reverse=True)  # längste zuerst
+
+
+def _match_prefix_chain(stem):
+    """
+    Consume `stem` COMPLETELY as a valid R41-shell chain (nothing left over),
+    greedily longest-first, enforcing strictly increasing slots (outer->inner).
+    Returns the matched prefix-eva list (e.g. ['qo', 'k']) or None.
+
+    Slot-Logik (v9.9.3) ersetzt die frühere feste R41_HIERARCHY_ORDER-Liste:
+    strikt steigende Slots verbieten automatisch Doppelbesetzung (o+qo, beide
+    Slot 2) und erzwingen d- außen (Slot 1, nur von op-/of- Slot 0 überholbar).
+    qok-/qod- fallen so als qo-k-/qo-d- heraus, ohne Eigen-Eintrag.
+    """
+    if not stem:
+        return None
+    rest, chain, last_slot = stem, [], -1
+    while rest:
+        hit = None
+        for p in _R41_ORDERED:
+            if not rest.startswith(p):
+                continue
+            slot = R41_INVENTORY[p][1]
+            if slot > last_slot:               # strikt steigend
+                hit, hit_slot = p, slot
+                break
+        if hit is None:
+            break
+        chain.append(hit)
+        last_slot = hit_slot
+        rest = rest[len(hit):]
+    return chain if (chain and rest == '') else None
+
+
+def _r41_chain_prefixes(token):
+    """
+    Generator: yield (chain, remainder) for every prefix of `token` that is a
+    valid slot-ordered R41-shell sequence of AT LEAST TWO shells, leaving a
+    non-empty remainder (>= MIN_ROOT_LEN) as the candidate root.
+
+    Deckt die OP14-Mehrschalen-Lesarten im Haupt-Scoringpfad ab, z.B.
+    qokchedy -> (['qo','k'], 'chedy'), ohne qok- als Pseudo-Morphem zu führen.
+    Einschalige Präfixe bleiben dem einfachen Single-Prefix-Loop überlassen.
+    Das Scoring entscheidet danach, welche Zerlegung dominiert.
+    """
+    stack = [([], token, -1)]
+    while stack:
+        chain, rest, last_slot = stack.pop()
+        for p in _R41_ORDERED:
+            if not rest.startswith(p):
+                continue
+            slot = R41_INVENTORY[p][1]
+            if slot <= last_slot:              # strikt steigend
+                continue
+            rem = rest[len(p):]
+            new_chain = chain + [p]
+            if len(new_chain) >= 2 and len(rem) >= MIN_ROOT_LEN:
+                yield new_chain, rem
+            if rem:
+                stack.append((new_chain, rem, slot))
+
+
+def _connective_candidates(token):
+    """
+    R41 Nullwurzel-Konnektiv (v9.7.10, Slot-Logik v9.9.3): token == vollständige
+    R41-Schalenkette (slot-gültig, beliebige Tiefe) + Relativ-/Genitiv-Suffix,
+    mit leerem Rest dazwischen. Siehe R41.notes.
+    Returns a list of candidate dicts (same shape as generate_candidates'
+    normal path) — zero or one entry (one reading per matching suffix cut).
+    """
+    out = []
+    seen = set()
+    for suf in R41_RELATIVE_SUFFIXES:
+        if not token.endswith(suf) or len(token) <= len(suf):
+            continue
+        stem = token[:-len(suf)]
+        chain = _match_prefix_chain(stem)
+        if chain is None:
+            continue
+        key = (tuple(chain), suf)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        prefix_disp = '-'.join(chain)   # z.B. 'o-k' — fmt_human ergänzt den [..-]-Rahmen selbst
+        heb = ''.join(R41_PREFIX_GLOSS[p][0] for p in chain) + R41_SUFFIX_GLOSS[suf][0]
+        de_parts = [R41_PREFIX_GLOSS[p][1] for p in chain] + [R41_SUFFIX_GLOSS[suf][1]]
+        de = '-'.join(de_parts)
+        if suf == 'eedy':
+            de += ' (e-Variante)'
+        morph = f"{prefix_disp}- + Ø + -{suf}  [Konnektiv, wurzellos, R41]"
+
+        out.append({
+            'prefix': prefix_disp,
+            'root': '',
+            'suffix': suf,
+            'score': float(W_CONNECTIVE + W_PREFIX_DOC + W_SUFFIX_DOC),
+            'rules': ['R41'],
+            'lexiconEntry': False,
+            'heb': heb,
+            'de': de,
+            'morph': morph,
+            'connective': True,
+        })
+    return out
 
 
 # ---------------------------------------------------------------------------
 # Candidate generation
 # ---------------------------------------------------------------------------
 
-def generate_candidates(token, index, prefixes, suffixes):
+def generate_candidates(token, index, prefixes, suffixes, aliases=None):
     """
     For an EVA token, return a sorted list of candidate decompositions.
     Each candidate: {prefix, root, suffix, score, rules, lexiconEntry, heb, de, morph}
@@ -182,13 +400,15 @@ def generate_candidates(token, index, prefixes, suffixes):
         if key in seen or len(root) < MIN_ROOT_LEN:
             return
         seen.add(key)
-        sc, rules, entry = _score(root, prefix, suffix, index)
+        sc, rules, entry, resolved_via = _score(root, prefix, suffix, index, aliases)
         if sc <= 0 and not entry:
             return
         morph_label = (
             entry['morph'] if entry and entry['morph']
             else f"[{prefix}-]{root}[-{suffix}]".replace('[-]', '').replace('[]-', '')
         )
+        if resolved_via:
+            morph_label = f"{morph_label}  [Alias: {root} → {resolved_via}]"
         results.append({
             'prefix': prefix,
             'root': root,
@@ -196,6 +416,7 @@ def generate_candidates(token, index, prefixes, suffixes):
             'score': sc,
             'rules': rules,
             'lexiconEntry': entry is not None,
+            'viaAlias': resolved_via,
             'heb': entry.get('heb', '') if entry else '',
             'de': entry.get('de', '') if entry else '',
             'morph': morph_label,
@@ -213,10 +434,31 @@ def generate_candidates(token, index, prefixes, suffixes):
                 if rem.endswith(s) and len(rem) > len(s):
                     _try(p, rem[:-len(s)], s)
 
+    # (b') R41-Mehrschalen-Chain (OP14, v9.9.3): qo-k-, o-l-, d-o-, ... vor
+    # einer Wurzel, in slot-gültiger Reihenfolge. Ersetzt das frühere
+    # qok-/qod-Einzel-Stripping durch kompositionelle Zerlegung. Display-Präfix
+    # ist die gefügte Kette ('qo-k'), das Root-Scoring bleibt unverändert.
+    for chain, rem in _r41_chain_prefixes(token):
+        disp = '-'.join(chain)
+        _try(disp, rem, '')
+        for s in suffixes:
+            if rem.endswith(s) and len(rem) > len(s):
+                _try(disp, rem[:-len(s)], s)
+
     # (c) Suffix stripping only
     for s in suffixes:
         if token.endswith(s) and len(token) > len(s):
             _try('', token[:-len(s)], s)
+
+    # (e) R41 Nullwurzel-Konnektiv — Präfixkette + Relativ-/Genitiv-Suffix,
+    # kein Rest. Läuft unabhängig von MIN_ROOT_LEN, da hier bewusst kein
+    # Wurzel-Slot existiert (s. R41.notes).
+    for cand in _connective_candidates(token):
+        key = ('R41', cand['prefix'], cand['suffix'])
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append(cand)
 
     results.sort(key=lambda x: x['score'], reverse=True)
     return results
@@ -247,15 +489,18 @@ def fmt_human(token, candidates, metrics):
              f'TopGap: {metrics["topGap"]}  '
              f'Ambiguität: {metrics["ambiguity"]}']
     for i, c in enumerate(candidates[:10]):
-        lex  = '★' if c['lexiconEntry'] else ' '
+        lex  = 'R41' if c.get('connective') else ('★' if c['lexiconEntry'] else ' ')
         pre  = f'[{c["prefix"]}-]' if c['prefix'] else ''
         suf  = f'[-{c["suffix"]}]' if c['suffix'] else ''
+        root = c['root'] if c['root'] else 'Ø'
         de   = c['de'][:44] + '…' if len(c['de']) > 44 else c['de']
         heb  = f'  {c["heb"]}' if c['heb'] else ''
-        line = (f'  #{i+1:2d} {lex} {pre}{c["root"]}{suf:<22s}'
+        line = (f'  #{i+1:2d} {lex:>3s} {pre}{root}{suf:<22s}'
                 f'  {c["score"]:6.1f}{heb}')
         if de:
             line += f'  ({de})'
+        if c.get('viaAlias'):
+            line += f'  [Alias → {c["viaAlias"]}]'
         lines.append(line)
         if c['rules']:
             lines.append(f'        Regeln: {", ".join(c["rules"])}')
@@ -274,6 +519,8 @@ def fmt_json(token, candidates, metrics):
                 'score': round(c['score'], 2),
                 'rules': c['rules'],
                 'lexiconEntry': c['lexiconEntry'],
+                'connective': c.get('connective', False),
+                'viaAlias': c.get('viaAlias'),
                 'heb': c['heb'],
                 'de': c['de'],
             }
@@ -351,7 +598,8 @@ def main():
         print('Use --lexicon PATH or set VOYNICH_LEXICON.', file=sys.stderr)
         sys.exit(1)
     index, dyn_prefixes = load_lexicon(a.lexicon)
-    print(f'[CUT] Lexikon geladen: {len(index)} Einträge  |  {a.lexicon}', file=sys.stderr)
+    aliases = load_aliases(a.lexicon)
+    print(f'[CUT] Lexikon geladen: {len(index)} Einträge, {len(aliases)} Aliase  |  {a.lexicon}', file=sys.stderr)
 
     # Merge prefix lists; sort longest-first
     all_prefix_set = set(_BASE_PREFIXES) | dyn_prefixes
@@ -382,7 +630,7 @@ def main():
     results = []
     json_out = []
     for token in tokens:
-        cands   = generate_candidates(token, index, prefixes, suffixes)
+        cands   = generate_candidates(token, index, prefixes, suffixes, aliases)
         metrics = compute_metrics(cands)
         results.append((token, cands, metrics))
         if a.as_json:

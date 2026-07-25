@@ -635,10 +635,12 @@ export const R8_AUGE_TOKENS = new Set(
 // Nutzt dieselbe stripPrefixes/checkR41-Logik wie der Gibberish-Validator und der
 // Translator (gibberish.utils.js) — single source of truth für R41, keine Parallel-
 // Implementierung. checkR41() filtert intern bereits auf R41s eigenes Slot-Inventar
-// (Rel/Konj/Präp — s. classifyR41Prefix); y-/t- (R3/R4-Verbalpräfixe) und p- (OP-A-
-// Randallograph-Kandidat) zählen dort nicht als R41-Schale. classifyR41Prefix wird hier
-// nur zusätzlich genutzt, um für die Beleg-Anzeige die tatsächlichen Präfix-Strings statt
-// nur ihrer Klassen zu behalten (v9.9.2-Regel-Audit, s. R41.syntax/notes).
+// (s. grammar.data.js GRAMMAR_PREFIXES r41Slot / R41_SLOT); y-/t- (R3/R4-Verbalpräfixe)
+// und p- (OP-A-Randallograph-Kandidat) zählen dort nicht als R41-Schale. classifyR41Prefix
+// wird hier nur zusätzlich genutzt, um für die Beleg-Anzeige die tatsächlichen Präfix-
+// Strings statt nur ihrer Slotnummern zu behalten (v9.9.3-Regel-Audit, s. R41.syntax/notes).
+// Wichtig: Vergleich explizit gegen `null`, nicht Truthiness — Slot 0 (op-/of-, die
+// äußerste Schale) ist ein gültiger, aber falsy Rückgabewert.
 // Nur Tokens mit ≥2 geschichteten R41-Präfixen testen die Ordnungsregel wirklich (ein
 // einzelnes Präfix hat naturgemäß keine Reihenfolge zu verletzen); jede Verletzung wird
 // unabhängig von der Präfixzahl gemeldet, da Klausel (c) bereits bei 1 Präfix greifen kann.
@@ -652,7 +654,7 @@ export const R8_AUGE_TOKENS = new Set(
 			if (seen.has(word)) continue;
 			seen.add(word);
 			const { prefixes: rawPrefixes } = stripPrefixes(word);
-			const prefixes = rawPrefixes.filter(pfx => classifyR41Prefix(pfx));
+			const prefixes = rawPrefixes.filter(pfx => classifyR41Prefix(pfx) !== null);
 			if (!prefixes.length) continue;
 			const check = checkR41(rawPrefixes);
 			const s = _r41ByFolio.get(p.folio) ?? { valid: [], violations: [] };

@@ -32,8 +32,10 @@ import { transliterateToken } from '../methodology/mapping.utils.js';
 import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
 
 /** Rule IDs with actual executable logic backing this generative path.
- * R1: qo-/qok-/qod- are mechanical prefixes glossed as Vav (וְ) — only the reading
- * component; R1's distribution clause (nur Spr. B) is NOT machine-enforced here.
+ * R1: qo- is a mechanical prefix glossed as Vav (וְ) — only the reading component;
+ * R1's distribution clause (nur Spr. B) is NOT machine-enforced here. qok-/qod- are no
+ * longer separate entries since v9.9.3 (OP14 correction) — they resolve as qo- followed
+ * by the now-independent k-/d- prefixes instead of a fused compound.
  * R3/R4: word-initial y-/t- are mechanical verb prefixes (GRAMMAR_PREFIXES) — stripped
  * position-exactly, R41-constrained, and glossed as Imperfekt (יְ/תָּ) in every reading. */
 export const FORMALIZED_RULES = ['R1', 'R2', 'R3', 'R4', 'R40', 'R41', 'R45', 'R65', 'D1/D2'];
