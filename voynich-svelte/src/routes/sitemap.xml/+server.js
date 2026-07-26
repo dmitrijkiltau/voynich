@@ -3,33 +3,23 @@ export function GET({ url }) {
 	const origin = url.origin;
 	const lastmod = new Date().toISOString().slice(0, 10);
 
-	const pages = [
-		{ loc: `${origin}/`,                                    changefreq: 'daily',  priority: '1.0' },
-		{ loc: `${origin}/folios`,                              changefreq: 'daily',  priority: '0.9' },
-		{ loc: `${origin}/lexikon`,                             changefreq: 'weekly', priority: '0.9' },
-		{ loc: `${origin}/grammatik`,                           changefreq: 'weekly', priority: '0.8' },
-		{ loc: `${origin}/methodik`,                            changefreq: 'weekly', priority: '0.8' },
-		{ loc: `${origin}/validierung`,                         changefreq: 'weekly', priority: '0.8' },
-		{ loc: `${origin}/voynich-entzifferungssystem`,                     changefreq: 'daily',  priority: '0.8' },
-		{ loc: `${origin}/voynich-entzifferungssystem.md`,                  changefreq: 'daily',  priority: '0.7' },
-		{ loc: `${origin}/llms.txt`,                            changefreq: 'daily',  priority: '0.6' },
-		{ loc: `${origin}/folio-sitemap.xml`,                   changefreq: 'daily',  priority: '0.6' },
-		{ loc: `${origin}/lexikon-sitemap.xml`,                 changefreq: 'weekly', priority: '0.6' },
+	const sitemaps = [
+		`${origin}/pages-sitemap.xml`,
+		`${origin}/folio-sitemap.xml`,
+		`${origin}/lexikon-sitemap.xml`,
 	];
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemaps
 	.map(
-		(p) => `  <url>
-    <loc>${p.loc}</loc>
+		(loc) => `  <sitemap>
+    <loc>${loc}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${p.changefreq}</changefreq>
-    <priority>${p.priority}</priority>
-  </url>`
+  </sitemap>`
 	)
 	.join('\n')}
-</urlset>
+</sitemapindex>
 `;
 
 	return new Response(body, {
