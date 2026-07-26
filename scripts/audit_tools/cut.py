@@ -310,32 +310,51 @@ def _match_prefix_chain(stem):
     return chain if (chain and rest == '') else None
 
 
-def _r41_chain_prefixes(token):
+_NONR41_PREFIXES = {'y', 't', 'p'}   # y-/t- (Verbal R3/R4) + p- (Pe-Nominal/OP-A):
+                                     # KEINE R41-Schalen, für die R41-Ordnung transparent.
+                                     # Deckt genau die Nicht-R41-Präfixe der App-Präfixliste
+                                     # v9.9.3 ab (op/of/qo/d/o/l/k + p/y/t).
+_CHAIN_STRIP = sorted(set(R41_INVENTORY) | _NONR41_PREFIXES, key=len, reverse=True)
+_CHAIN_CAP = 5                  # Sicherung gegen pathologische Tiefe
+
+
+def _documented_chains(token):
     """
     Generator: yield (chain, remainder) for every prefix of `token` that is a
-    valid slot-ordered R41-shell sequence of AT LEAST TWO shells, leaving a
-    non-empty remainder (>= MIN_ROOT_LEN) as the candidate root.
+    valid sequence of AT LEAST TWO documented prefixes, remainder >= MIN_ROOT_LEN.
 
-    Deckt die OP14-Mehrschalen-Lesarten im Haupt-Scoringpfad ab, z.B.
-    qokchedy -> (['qo','k'], 'chedy'), ohne qok- als Pseudo-Morphem zu führen.
-    Einschalige Präfixe bleiben dem einfachen Single-Prefix-Loop überlassen.
-    Das Scoring entscheidet danach, welche Zerlegung dominiert.
+    R41-Schalen (op/of, d, qo, o, l, k) müssen slot-gültig sein: strikt steigende
+    Slots (verbietet Doppelbesetzung UND Reihenfolgeverstoß), d- nur als äußerste
+    Schale bzw. hinter op-/of- (R45). Nicht-R41-Präfixe y-/t- (Verbal) und p-
+    (Nominal) sind für die R41-Ordnung TRANSPARENT und dürfen an beliebiger Stelle
+    stehen — App-Modell v9.9.3: o-t-, t-o-l-, o-y-t-, qo-p- sind alle gültig
+    (otochor -> o-t-ochor, qopchedy -> qo-p-chedy; beides fand die frühere
+    R41-only-Kette nicht: OP14-Divergenz). Einschalige Präfixe bleiben dem
+    Single-Prefix-Loop überlassen; das Scoring wählt danach.
     """
-    stack = [([], token, -1)]
+    stack = [([], token, -1)]   # (chain, rest, max_r41_slot)
     while stack:
-        chain, rest, last_slot = stack.pop()
-        for p in _R41_ORDERED:
-            if not rest.startswith(p):
+        chain, rest, max_slot = stack.pop()
+        if len(chain) >= _CHAIN_CAP:
+            continue
+        for p in _CHAIN_STRIP:
+            if not rest.startswith(p) or len(rest) - len(p) < 1:
                 continue
-            slot = R41_INVENTORY[p][1]
-            if slot <= last_slot:              # strikt steigend
-                continue
-            rem = rest[len(p):]
+            if p in R41_INVENTORY:
+                slot = R41_INVENTORY[p][1]
+                if slot <= max_slot:                        # (a) Ordnung / (b) Doppelbesetzung
+                    continue
+                if p == 'd' and any(c not in ('op', 'of') for c in chain):
+                    continue                                # (c)/R45: d- nur äußerste (nach op/of)
+                new_max = slot
+            else:                                           # Verbal y-/t-: transparent
+                new_max = max_slot
             new_chain = chain + [p]
+            rem = rest[len(p):]
             if len(new_chain) >= 2 and len(rem) >= MIN_ROOT_LEN:
                 yield new_chain, rem
             if rem:
-                stack.append((new_chain, rem, slot))
+                stack.append((new_chain, rem, new_max))
 
 
 def _connective_candidates(token):
@@ -397,7 +416,14 @@ def generate_candidates(token, index, prefixes, suffixes, aliases=None):
 
     def _try(prefix, root, suffix):
         key = (prefix, root, suffix)
-        if key in seen or len(root) < MIN_ROOT_LEN:
+        if key in seen:
+            return
+        # MIN_ROOT_LEN filtert implausibel kurze WURZELN nach Präfixabtrennung.
+        # Ein Rest, der SELBST ein (auch aliasierter) Lexikoneintrag ist, bleibt
+        # aber immer Kandidat — sonst fehlen kurze Einträge wie 's' (248x) / 'd'.
+        if len(root) < MIN_ROOT_LEN and not (
+            root in index or (aliases and aliases.get(root) in index)
+        ):
             return
         seen.add(key)
         sc, rules, entry, resolved_via = _score(root, prefix, suffix, index, aliases)
@@ -434,11 +460,11 @@ def generate_candidates(token, index, prefixes, suffixes, aliases=None):
                 if rem.endswith(s) and len(rem) > len(s):
                     _try(p, rem[:-len(s)], s)
 
-    # (b') R41-Mehrschalen-Chain (OP14, v9.9.3): qo-k-, o-l-, d-o-, ... vor
-    # einer Wurzel, in slot-gültiger Reihenfolge. Ersetzt das frühere
-    # qok-/qod-Einzel-Stripping durch kompositionelle Zerlegung. Display-Präfix
-    # ist die gefügte Kette ('qo-k'), das Root-Scoring bleibt unverändert.
-    for chain, rem in _r41_chain_prefixes(token):
+    # (b') Dokumentierte Mehrpräfix-Kette (OP14, v9.9.3): R41-Schalen (slot-
+    # gültig) plus transparente Verbalpräfixe y-/t-, z.B. qo-k-, o-l-k-, o-t-,
+    # t-o-l-, vor einer Wurzel. Schließt die gemischte R41+Verbal-Lücke
+    # (otochor -> o-t-ochor). Display-Präfix ist die gefügte Kette ('o-t').
+    for chain, rem in _documented_chains(token):
         disp = '-'.join(chain)
         _try(disp, rem, '')
         for s in suffixes:
