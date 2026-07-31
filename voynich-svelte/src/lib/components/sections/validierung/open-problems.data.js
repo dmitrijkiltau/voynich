@@ -3,9 +3,9 @@ export const OPEN_PROBLEMS = [
     id: 'OP1',
     title: 'Wortlängenverteilung',
     severity: 'hoch',
-    problem: 'Die Wortlängenverteilung im Voynich-Corpus ist zu schmal für freie semitische Morphologie. Semitische Sprachen erlauben agglutinative Konstrukte mit variablen Wortlängen; das Voynich-Profil zeigt eine auffällig rigide Konzentration auf 4–8 EVA-Zeichen.',
-    hypothesis: 'Mögliche Erklärungen: (a) systematisches Abbreviatursystem, das Konsonanten weglässt; (b) grammatikalisiertes Register-System mit stark reduzierten Formen; (c) feste Slot-Grammatik als bewusste Kodierungsstrategie.',
-    status: 'offen',
+    problem: 'Ursprüngliche These: Die Wortlängenverteilung sei zu schmal für freie semitische Morphologie (rigide Konzentration auf 4–8 EVA-Zeichen). Skaleninvariant gegen echte semitische Referenzen (Mischna, WLC) geprüft: Der Voynich-Variationskoeffizient (0,347) liegt im Bereich der Referenzen (0,326–0,363) und darunter — nicht enger. Das genannte 4–8-Fenster fasst weniger Tokens (79,69 %) als jedes gleich breite Fenster in den semitischen Referenzen. Details, Kennzahlen und Methode: siehe Wortlängen-Validierung.',
+    hypothesis: 'Erklärungsansätze (a) Abbreviatursystem und (b) registerbedingt reduzierte Formen entfallen, da keine Enge zu erklären ist. (c) Feste Slot-Grammatik bleibt als Beschreibung der Morphemstruktur bestehen, wird von der Längenverteilung aber weder gestützt noch gefordert. Zwei Restbefunde bleiben offen, sind aber nicht Teil von OP1: Voynich-Wörter sind im Konsonantenskelett ~13 % kürzer als mischnische, und 3,64 % der Tokens sind einbuchstabig (Frage der Wortabtrennung, nicht der Längenverteilung).',
+    status: 'geprüft/entlastet',
   },
   {
     id: 'OP2',

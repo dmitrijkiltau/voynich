@@ -1,0 +1,76 @@
+// Audit OP1 (v9.9.4) — Wortlängenverteilung gegen Mischna, WLC und
+// italienische/lateinische Kontrolle. Statische Messergebnisse einer externen
+// Analyse (op1_length_test.py, lokale Stolfi-Transkription +
+// Sefaria-/WLC-/Wikisource-/Perseus-Referenzkorpora); nicht aus LEXICON/STATS
+// ableitbar, daher als Datenkonstanten hinterlegt. Quellcode und Rohdaten:
+// siehe Download-Link in WordLengthSection.svelte.
+
+export const DIST_STATS = [
+  { label: 'Voynich H-Layer — EVA-Glyphen', n: '37.049', mean: '5,05', sd: '1,75', cv: '0,347', qcd: '0,200', skew: '+0,088', kurt: '+0,245', h: '2,836', highlight: 'voynich' },
+  { label: 'Voynich C-Layer — EVA-Glyphen', n: '17.617', mean: '5,01', sd: '1,75', cv: '0,349', qcd: '–', skew: '+0,212', kurt: '+0,521', h: '2,836' },
+  { label: 'Voynich F-Layer — EVA-Glyphen', n: '32.353', mean: '5,08', sd: '1,63', cv: '0,320', qcd: '–', skew: '+0,058', kurt: '+0,121', h: '2,738' },
+  { label: 'Voynich H-Layer — hebr. Buchstaben', n: '37.049', mean: '3,48', sd: '1,24', cv: '0,356', qcd: '–', skew: '+0,297', kurt: '+0,078', h: '2,336' },
+  { label: 'WLC Hebräisch — Token, Buchstaben', n: '284.635', mean: '3,92', sd: '1,28', cv: '0,326', qcd: '0,250', skew: '+0,393', kurt: '−0,094', h: '2,345', highlight: 'ref' },
+  { label: 'WLC Hebräisch — Stamm ohne Proklitika', n: '284.635', mean: '3,45', sd: '1,22', cv: '0,353', qcd: '0,143', skew: '+0,334', kurt: '−0,065', h: '2,308', highlight: 'ref' },
+  { label: 'WLC Hebräisch — Proklitika je Wort', n: '284.635', mean: '0,43', sd: '0,54', cv: '1,248', qcd: '1,000', skew: '+0,700', kurt: '−0,643', h: '1,094', highlight: 'ref' },
+  { label: 'WLC Aramäisch — Token, Buchstaben', n: '4.948', mean: '4,07', sd: '1,48', cv: '0,363', qcd: '0,250', skew: '+0,548', kurt: '+0,168', h: '2,519', highlight: 'ref' },
+  { label: 'Mischna (Sefaria) — Token, Buchstaben', n: '187.055', mean: '4,02', sd: '1,33', cv: '0,331', qcd: '0,250', skew: '+0,409', kurt: '−0,080', h: '2,409', highlight: 'ref' },
+  { label: 'Kontrolle Italienisch — Dante, Commedia (Vers, ca. 1321)', n: '97.187', mean: '4,14', sd: '2,25', cv: '0,544', qcd: '0,500', skew: '+0,702', kurt: '+0,101', h: '3,059', highlight: 'control' },
+  { label: 'Kontrolle Italienisch — Boccaccio, Decameron (Prosa, ca. 1350)', n: '258.763', mean: '4,56', sd: '2,60', cv: '0,571', qcd: '0,500', skew: '+0,799', kurt: '+0,338', h: '3,246', highlight: 'control' },
+  { label: 'Kontrolle Latein — Caesar, De bello Gallico', n: '51.316', mean: '6,18', sd: '2,92', cv: '0,473', qcd: '0,333', skew: '+0,367', kurt: '−0,427', h: '3,477', highlight: 'control' },
+  { label: 'Kontrolle Latein — Vergil, Aeneis', n: '63.795', mean: '5,76', sd: '2,21', cv: '0,384', qcd: '0,273', skew: '+0,225', kurt: '−0,232', h: '3,144', highlight: 'control' },
+];
+
+export const WINDOW_CONCENTRATION = [
+  { label: 'Voynich H-Layer — EVA-Glyphen', best3: '4–6: 63,19 %', best5: '3–7: 84,43 %' },
+  { label: 'Voynich H-Layer — hebr. Buchstaben', best3: '2–4: 76,68 %', best5: '2–6: 95,22 %' },
+  { label: 'WLC Hebräisch — Token, Buchstaben', best3: '3–5: 74,27 %', best5: '2–6: 97,32 %', highlight: 'ref' },
+  { label: 'WLC Hebräisch — Stamm ohne Proklitika', best3: '2–4: 77,72 %', best5: '2–6: 96,08 %', highlight: 'ref' },
+  { label: 'WLC Hebräisch — Proklitika je Wort', best3: '0–2: 99,98 %', best5: '0–4: 100,00 %', highlight: 'ref' },
+  { label: 'WLC Aramäisch — Token, Buchstaben', best3: '3–5: 67,56 %', best5: '2–6: 94,24 %', highlight: 'ref' },
+  { label: 'Mischna — Token, Buchstaben', best3: '3–5: 72,81 %', best5: '2–6: 96,38 %', highlight: 'ref' },
+  { label: 'Kontrolle Italienisch — Dante, Commedia', best3: '2–4: 49,22 %', best5: '2–6: 75,86 %', highlight: 'control' },
+  { label: 'Kontrolle Italienisch — Boccaccio, Decameron', best3: '2–4: 44,32 %', best5: '2–6: 70,30 %', highlight: 'control' },
+  { label: 'Kontrolle Latein — Caesar', best3: '5–7: 36,49 %', best5: '4–8: 56,03 %', highlight: 'control' },
+  { label: 'Kontrolle Latein — Vergil', best3: '5–7: 50,13 %', best5: '4–8: 72,25 %', highlight: 'control' },
+];
+
+export const LENGTH_HISTOGRAM = {
+  columns: ['Voynich EVA', 'Voynich hebr.', 'Mischna', 'WLC Hebr.'],
+  rows: [
+    { length: '1', values: ['2,11', '3,64', '0,05', '0,00'] },
+    { length: '2', values: ['6,23', '19,26', '13,26', '14,73'] },
+    { length: '3', values: ['9,47', '28,52', '23,47', '23,79'] },
+    { length: '4', values: ['18,04', '28,91', '29,37', '30,81'] },
+    { length: '5', values: ['25,27', '14,82', '19,98', '19,67'] },
+    { length: '6', values: ['19,88', '3,72', '10,31', '8,32'] },
+    { length: '7', values: ['11,77', '0,90', '2,81', '2,21'] },
+    { length: '8', values: ['4,73', '0,15', '0,63', '0,37'] },
+    { length: '≥ 9', values: ['2,50', '0,05', '0,13', '0,09'] },
+  ],
+};
+
+export const BINOMIAL_FIT = [
+  { label: 'Voynich — EVA-Glyphen', fit: 'Binomial(11; 0,459)', tvd: '0,0509' },
+  { label: 'Voynich — hebr. Buchstaben', fit: 'Binomial(6; 0,579)', tvd: '0,0460' },
+  { label: 'Mischna', fit: 'Binomial(8; 0,378) + 1', tvd: '0,0396', highlight: 'ref' },
+  { label: 'WLC Hebräisch', fit: 'Binomial(7; 0,417) + 1', tvd: '0,0505', highlight: 'ref' },
+];
+
+export const AFFIX_DEPTH = {
+  columns: ['Voynich (R41-Kette, Obergrenze)', 'WLC Hebräisch (Proklitika)'],
+  rows: [
+    { label: 'Mittel je Wort', values: ['0,81', '0,43'] },
+    { label: 'sd', values: ['0,89', '0,54'] },
+    { label: 'Maximaltiefe', values: ['5', '4'] },
+    { label: 'Verteilung 0/1/2/3/4/5', values: ['18.010 / 8.840 / 9.542 / 606 / 49 / 2', '168.457 / 110.388 / 5.732 / 57 / 1 / –'] },
+  ],
+};
+
+export const SOURCES = [
+  { name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' },
+  { name: 'Mischna, Ausgabe Vilna 1913 (Sefaria)', license: 'Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
+  { name: 'Vergil, Aeneis / Caesar, De bello Gallico (Perseus Digital Library)', license: 'CC BY-SA 4.0', href: 'https://github.com/PerseusDL/canonical-latinLit' },
+  { name: 'Dante, Divina Commedia (Wikisource)', license: 'CC BY-SA 4.0', href: 'https://it.wikisource.org/wiki/Divina_Commedia' },
+  { name: 'Boccaccio, Decameron, Ausgabe Vittore Branca (Biblioteca-italiana, Sapienza Roma)', license: 'Public Domain', href: 'https://github.com/pasta41/decameron' },
+];

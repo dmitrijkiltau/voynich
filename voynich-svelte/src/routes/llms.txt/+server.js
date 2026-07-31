@@ -19,7 +19,7 @@ export function GET({ url }) {
 		`- [Lexikon](${origin}/lexikon): ${STATS.lexicon} bestätigte Wörter + Kandidaten, mit EVA-Transkription, Morphologie, Belegen`,
 		`- [Grammatik](${origin}/grammatik): ${RULES.length} Grammatikregeln (${STATS.validatedRules} validiert), Wortarten, Morphologie, Paradigmen`,
 		`- [Methodik](${origin}/methodik): Zeichenmapping, Wortklassen, Randsterne`,
-		`- [Validierung](${origin}/validierung): Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test, Offene Probleme`,
+		`- [Validierung](${origin}/validierung): Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test, Wortlänge, Offene Probleme`,
 		`- [Entzifferungssystem](${origin}/voynich-entzifferungssystem): Vollständiges Entzifferungssystem-Dokument (HTML)`,
 		`- [Entzifferungssystem (Markdown)](${origin}/voynich-entzifferungssystem.md): Entzifferungssystem als Markdown (text/plain)`,
 		'',

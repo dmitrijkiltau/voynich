@@ -147,9 +147,7 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'OP14-Nachaudit: Präfix-Inventar app-seitig vereinheitlicht (GRAMMAR_PREFIXES als alleinige Quelle für Segmentierer, R41-Prüfung und Grammatiktabelle) — l-/k- als getrennte, sequentielle Slots statt einer Präp.-Klasse; op-/of- als äußerster Wrapper und mechanisch aktiv statt in o-+p- zerfallend; qok-/qod- als eigenständige Präfixe entfernt (lösen als qo-+k-/qo-+d- auf)',
-    'R41 (Präfix-Hierarchie-Protokoll) auf fünf Slotklassen erweitert (Komp./Relativ/Konj./Präp./Komparativ); k- neu mit lexikon-/galgenbedingtem Guard gestrippt',
-    'OP14-Status auf "teilweise offen" gesetzt — verbleibend offen: Python-Audit-Skripte (cut.py) noch nicht auf dasselbe Inventar umgestellt'
+    'OP1-Audit: Wortlängenverteilung gegen Mischna, WLC und lateinische Kontrolle skaleninvariant geprüft — neue Wortlängen-Validierung (Validierung-Seite) mit Kennzahlen-, Fensterkonzentrations-, Histogramm-, Binomialfit- und Affigierungstiefe-Tabellen; OP1 auf "geprüft/entlastet" gesetzt und gekürzt, verlinkt auf die neue Sektion'
   ],
   date: 'Juli 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

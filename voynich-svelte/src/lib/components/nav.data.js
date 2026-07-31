@@ -40,6 +40,7 @@ export const NAV_TREE = [
 			{ label: 'Segmentierung', href: '/validierung#segmentation' },
 			{ label: 'Edge-Check', href: '/validierung#edge-check' },
 			{ label: 'Gibberish-Test', href: '/validierung#gibberish' },
+			{ label: 'Wortlänge', href: '/validierung#word-length' },
 			{ label: 'Offene Probleme', href: '/validierung#open-problems' },
 		],
 	},

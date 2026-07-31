@@ -60,6 +60,9 @@
 									{@html C.op4CtaHtml}
 								</div>
 							{/if}
+							{#if p.id === 'OP1'}
+								<p class="op1-link">{@html C.op1LinkHtml}</p>
+							{/if}
 						</div>
 					{/if}
 				</div>
@@ -223,6 +226,11 @@
 		letter-spacing: .08em;
 		color: var(--ink-f);
 		margin-right: .3rem;
+	}
+
+	.op1-link {
+		margin-top: .5rem;
+		font-size: var(--text-sm);
 	}
 
 	.op4-cta {

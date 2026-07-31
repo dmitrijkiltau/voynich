@@ -1,12 +1,13 @@
 <script>
 	import { STATS, pageTitle } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
-import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
-import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
-import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
-import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
-import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
-import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
+	import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
+	import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
+	import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
+	import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
+	import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
+	import WordLengthSection from '$lib/components/sections/validierung/WordLengthSection.svelte';
+	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
 	const navItems = getSectionNavItems('/validierung');
@@ -18,7 +19,7 @@ import OpenProblemsSection from '$lib/components/sections/validierung/OpenProble
 	<title>{pageTitle('Validierung')}</title>
 	<meta
 		name="description"
-		content="Falsifikationsprotokolle des Voynich-Entzifferungssystems: Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test und offene Probleme. {STATS.backtestFraction} Rückwärtstest-Übereinstimmung."
+		content="Falsifikationsprotokolle des Voynich-Entzifferungssystems: Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test, Wortlängen-Validierung und offene Probleme. {STATS.backtestFraction} Rückwärtstest-Übereinstimmung."
 	/>
 </svelte:head>
 
@@ -27,7 +28,7 @@ import OpenProblemsSection from '$lib/components/sections/validierung/OpenProble
 	{navItems}
 	headerKicker="Empirische Validierung"
 	headerTitle="Validierung"
-	headerSubtitle="Rückwärtstest · CUT-Test · Edge-Check · Gibberish-Test · Offene Probleme"
+	headerSubtitle="Rückwärtstest · CUT-Test · Edge-Check · Gibberish-Test · Wortlänge · Offene Probleme"
 	footerSubtitle="Rückwärtstest: {STATS.backtestFraction} · Lexikon: {STATS.lexicon} Einträge · {STATS.rules} Grammatikregeln"
 >
 	<BacktestSection />
@@ -35,5 +36,6 @@ import OpenProblemsSection from '$lib/components/sections/validierung/OpenProble
 	<SegmentationSection />
 	<EdgeCheckSection />
 	<GibberishSection />
+	<WordLengthSection />
 	<OpenProblemsSection />
 </PageShell>
