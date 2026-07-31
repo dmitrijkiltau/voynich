@@ -11,12 +11,16 @@
 
 {#snippet renderItem(/** @type {typeof REFS[number]} */ ref)}
 	<div class="ref-item">
-		<h3>{ref.id} · {ref.folio} — {ref.title}{#if ref.badge} <span class="new-badge">{ref.badge}</span>{/if}</h3>
 		<Box variant={ref.color} class="ref-card">
+			<div class="ref-head">
+				<span class="ref-folio">{ref.folio}</span>
+				<h3>{ref.title}{#if ref.badge} <span class="new-badge">{ref.badge}</span>{/if}</h3>
+			</div>
+
 			{#if ref.sides}
 				<div class="antonym-grid">
 					{#each ref.sides as side (side.eva)}
-						<div>
+						<div class="side">
 							<div class="layer-eva">{side.eva}</div>
 							<div class="layer-heb">{side.heb}</div>
 							<div class="layer-en">{side.de}</div>
@@ -59,6 +63,26 @@
 <style>
 	.screen-view {
 		@media print { display: none; }
+
+		/*
+		 * Bleed the carousel's right edge out past the reading column into the
+		 * page's own right gutter (and beyond, to the viewport edge on wide
+		 * screens), so peeking cards aren't clipped by an inner content box —
+		 * only the true viewport edge cuts them off. The left edge is untouched:
+		 * the first card still starts flush with the rest of the page content.
+		 * Gutter math mirrors .main-content in _utilities.css (max-width 1100px,
+		 * padding 2.5rem / 1.8rem / 1rem at its own breakpoints).
+		 */
+		margin-inline: calc(-1 * (max(0px, (100vw - 1100px) / 2) + 2.5rem));
+		position: relative;
+
+		@media (max-width: 1100px) {
+			margin-inline: -1.8rem;
+		}
+
+		@media (max-width: 768px) {
+			margin-inline: -1rem;
+		}
 	}
 
 	.print-view {
@@ -75,30 +99,66 @@
 		flex: 1 1 480px;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
+		justify-content: flex-start;
 
-		:global(.ref-card) {
+		:global(.box.ref-card) {
 			position: relative;
 			display: flex;
 			flex-direction: column;
+			padding: 0;
+			overflow: hidden;
+		}
+	}
+
+	.ref-head {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 0 .7rem;
+		padding: .85rem 1.3rem .75rem;
+		background: var(--glass-sm);
+		border-bottom: 1px solid var(--parch-dk);
+
+		& .ref-folio {
+			font-family: var(--font-mono);
+			font-size: var(--text-xs);
+			color: var(--gold);
+			white-space: nowrap;
+		}
+
+		& h3 {
+			font-family: var(--font-display);
+			font-size: var(--text-md);
+			font-weight: 400;
+			letter-spacing: normal;
+			text-transform: none;
+			color: var(--red);
+			margin: 0;
+			line-height: 1.3;
 		}
 	}
 
 	.antonym-grid {
-		flex: 1;
-		justify-content: center;
 		display: flex;
 		flex-direction: column;
-		gap: 3rem;
+		gap: 1.2rem;
+		padding: 1.1rem 1.3rem;
+
+		& .side + .side {
+			padding-top: 1.1rem;
+			border-top: 1px dashed var(--parch-dk);
+		}
 	}
 
 	.antonym-single {
+		padding: 1.1rem 1.3rem;
 		margin-top: auto;
 	}
 
 	.ref-footer {
 		margin-top: auto;
-		padding-top: 0.75rem;
+		padding: .75rem 1.3rem 1.1rem;
+		border-top: 1px solid var(--parch-dk);
 	}
 
 	.ref-note {

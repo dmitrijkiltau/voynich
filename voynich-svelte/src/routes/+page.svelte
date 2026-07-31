@@ -2,10 +2,14 @@
 	import { STATS, pageTitle } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import HeroSection from '$lib/components/sections/home/HeroSection.svelte';
-	import SummarySection from '$lib/components/sections/home/SummarySection.svelte';
-	import ThreePillarsSection from '$lib/components/sections/home/ThreePillarsSection.svelte';
+	import StatsBarSection from '$lib/components/sections/home/StatsBarSection.svelte';
+	import ManuscriptOverviewSection from '$lib/components/sections/home/ManuscriptOverviewSection.svelte';
+	import HistorySection from '$lib/components/sections/home/HistorySection.svelte';
+	import AssumptionsSection from '$lib/components/sections/home/AssumptionsSection.svelte';
 	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
 	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
+	import MethodicalCareSection from '$lib/components/sections/home/MethodicalCareSection.svelte';
+	import ExploreMoreSection from '$lib/components/sections/home/ExploreMoreSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 
 	$effect(() => {
@@ -35,8 +39,12 @@
 <PageShell
 	{hero}
 >
-	<TranslatorSection bind:input={evaBar.text} />
-	<ThreePillarsSection />
+	<StatsBarSection />
+	<ManuscriptOverviewSection />
+	<HistorySection />
+	<AssumptionsSection />
 	<ReferencesSection onInsert={evaBar.insert} />
-	<SummarySection />
+	<TranslatorSection bind:input={evaBar.text} />
+	<MethodicalCareSection />
+	<ExploreMoreSection />
 </PageShell>
