@@ -76,6 +76,8 @@ export function GET({ params }) {
 		languageClass: data.languageClass ?? null,
 		writerHand: data.writerHand ?? null,
 		scanUrl: data.scanUrl ?? null,
+		starSide: data.starSide ?? 'left',
+		stars: data.stars ?? null,
 		analysis: data.analysis ?? null,
 		iconographic: iconographic ?? null,
 		transcription: data.transcriptions ?? null,
