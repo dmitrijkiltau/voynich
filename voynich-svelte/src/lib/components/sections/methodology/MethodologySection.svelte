@@ -2,7 +2,10 @@
   import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology.data.js';
   import { isConf5, toStars } from '$lib';
   import Box from '$lib/components/Box.svelte';
-  import { METHODOLOGY_CONTENT as C } from './methodology.content.js';
+  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { methodologyContent } from './methodology.content.js';
+
+  const C = $derived(methodologyContent(getLocale()));
 </script>
 
 <section class="section" id="methodology">

@@ -1,8 +1,12 @@
 <script>
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
-  import { FOLIO_PAGES, LACUNA, STATS } from '$lib';
+  import { FOLIO_PAGES, LACUNA, getStats } from '$lib';
+  import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
+  import { pick, ERROR_QUIPS } from '$lib/i18n/messages.js';
   import Button from '$lib/components/Button.svelte';
+
+  const S = $derived(getStats(getLocale()));
 
   const folioGlob = /** @type {Record<string, {default?: any}>} */ (
     import.meta.glob('../lib/folios/*.json', { eager: true })
@@ -18,20 +22,14 @@
   const status = $derived($page.status || 404);
 
   const errorTitle = $derived(
-    status === 404 ? 'Seite nicht gefunden' :
-    status === 500 ? 'Serverfehler' :
-    'Fehler'
+    status === 404 ? tt('error.notFound.title') :
+    status === 500 ? tt('error.server.title') :
+    'Error'
   );
 
-  const MESSAGES = [
-    'Diese Seite existiert nicht. Wie eine Lücke im Manuskript.',
-    'Die angefragte Route konnte nicht gefunden werden. Vielleicht ist sie in einer anderen Lage verborgen?',
-    'Diese Seite ist nicht entzifferbar. Wie ein Folio in unbekannter Schrift.',
-    'Hier klafft eine Lücke im Codex. Diese Seite ist nicht überliefert.',
-    'Nicht gefunden. Vielleicht hilft die Suche, oder ein Blick in ein benachbartes Folio.',
-  ];
+  const quips = $derived(ERROR_QUIPS.map((q) => pick(q, getLocale())));
 
-  let message = $state(MESSAGES[Math.floor(Math.random() * MESSAGES.length)]);
+  const message = $derived(quips[Math.floor(Math.random() * quips.length)] ?? '');
 
   function pickRandomParagraph() {
     const candidates = FOLIO_PAGES
@@ -64,16 +62,16 @@
 </script>
 
 <svelte:head>
-  <title>{status} · {errorTitle} — Voynich Entzifferungssystem {STATS.version}</title>
+  <title>{status} · {errorTitle} — {tt('brand.pageSuffix')} {S.version}</title>
 </svelte:head>
 
 <main class="error-page">
   <div class="error-card">
-    <p class="kicker">Voynich Entzifferungssystem</p>
+    <p class="kicker">{tt('brand.system')}</p>
     <h1>{status} · {errorTitle}</h1>
 
     {#if excerpt}
-      <button class="excerpt-block" onclick={reshuffleExcerpt} title="Neues Zitat">
+      <button class="excerpt-block" onclick={reshuffleExcerpt} title={tt('error.quote')}>
         <span class="excerpt-text">{excerpt.text}</span>
         <span class="excerpt-ref">{excerpt.folioId} · {excerpt.paraId}</span>
       </button>
@@ -84,14 +82,14 @@
     <p class="message">{message}</p>
 
     <div class="nav-actions">
-      <Button href="/">Startseite</Button>
-      <Button href="/folios">Folios</Button>
-      <Button href="/lexikon">Lexikon</Button>
-      <Button href="/grammatik">Grammatik</Button>
-      <Button variant="ghost" onclick={randomFolio}>Zum Folio</Button>
+      <Button href={link('/')}>{tt('error.home')}</Button>
+      <Button href={link('/folios')}>{tt('nav.folios')}</Button>
+      <Button href={link('/lexicon')}>{tt('nav.lexicon')}</Button>
+      <Button href={link('/grammar')}>{tt('nav.grammar')}</Button>
+      <Button variant="ghost" onclick={randomFolio}>{tt('error.toFolio')}</Button>
     </div>
 
-    <p class="search-hint">Oder mit <kbd class="kbd">⌘K</kbd> durchsuchen</p>
+    <p class="search-hint">{tt('error.search.hint')}</p>
   </div>
 </main>
 

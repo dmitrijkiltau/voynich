@@ -1,4 +1,45 @@
 /**
+ * Bilingual API documentation source. Every localizable string is stored as
+ * `{ en, de }`. `resolveApiData(locale)` returns a deep copy in which all of
+ * those fields are collapsed to plain strings, matching the resolved shapes
+ * the UI and the Markdown export consume.
+ *
+ * @typedef {{ en: string, de: string }} L10n
+ *
+ * @typedef {{
+ *   name: string,
+ *   in: 'path' | 'query',
+ *   type: 'string' | 'number' | 'boolean',
+ *   required?: boolean,
+ *   default?: string | number | boolean,
+ *   placeholder?: L10n,
+ *   min?: number,
+ *   max?: number,
+ *   desc: L10n,
+ * }} ApiParamSource
+ *
+ * @typedef {{ label: L10n, code: string }} ApiExampleSource
+ *
+ * @typedef {{
+ *   id: string,
+ *   method: 'GET',
+ *   path: string,
+ *   short: L10n,
+ *   descHtml: L10n,
+ *   params?: ApiParamSource[],
+ *   responseExample?: Record<string, unknown>,
+ *   examples?: ApiExampleSource[],
+ * }} ApiEndpointSource
+ *
+ * @typedef {{
+ *   id: string,
+ *   label: L10n,
+ *   desc: L10n,
+ *   color: 'red' | 'blue' | 'green' | 'gold' | 'default',
+ *   badge: L10n,
+ *   endpoints: ApiEndpointSource[],
+ * }} ApiCategorySource
+ *
  * @typedef {{
  *   name: string,
  *   in: 'path' | 'query',
@@ -34,25 +75,28 @@
  * }} ApiCategory
  */
 
-/** @type {ApiCategory[]} */
+/** @type {ApiCategorySource[]} */
 export const API_CATEGORIES = [
 	{
 		id: 'core-tests',
-		label: 'Kern-Tests',
-		desc: 'Statistische Tests zur Validierung der Morphologie-Hypothese',
+		label: { en: 'Core tests', de: 'Kern-Tests' },
+		desc: { en: 'Statistical tests validating the morphology hypothesis', de: 'Statistische Tests zur Validierung der Morphologie-Hypothese' },
 		color: 'red',
-		badge: 'Kern-Test',
+		badge: { en: 'Core test', de: 'Kern-Test' },
 		endpoints: [
 			{
 				id: 'api-cut',
 				method: 'GET',
 				path: '/api/cut',
-				short: 'Candidate Uniqueness Test (CUT)',
-				descHtml: 'Führt den <strong>Candidate Uniqueness Test (CUT)</strong> aus — den zentralen Test der Morphologie-Hypothese: Er prüft, ob die vorgeschlagene Präfix-/Suffix-Segmentierung tatsächlich eindeutige Lesarten liefert oder ob konkurrierende Zerlegungen ebenso plausibel wären. Drei Phasen laufen dafür nacheinander: Phase 1 (Lexikon-CUT) und Phase 2 (Generativer CUT) über eine gewichtete Stichprobe aus dem Token-Index, Phase 2b (Sequenzbasierter CUT, R19) über echte Absatzsequenzen. Das Ergebnis ist für eine gegebene <code>seed</code>-<code>sampleSize</code>-Kombination deterministisch und wird serverseitig zwischengespeichert.',
+				short: { en: 'Candidate Uniqueness Test (CUT)', de: 'Candidate Uniqueness Test (CUT)' },
+				descHtml: {
+					en: 'Runs the <strong>Candidate Uniqueness Test (CUT)</strong> — the central test of the morphology hypothesis: it checks whether the proposed prefix/suffix segmentation actually yields unique readings, or whether competing segmentations would be equally plausible. Three phases run in sequence: phase 1 (lexicon CUT) and phase 2 (generative CUT) over a weighted sample from the token index, phase 2b (sequence-based CUT, R19) over real paragraph sequences. The result is deterministic for a given <code>seed</code>/<code>sampleSize</code> combination and is cached server-side.',
+					de: 'Führt den <strong>Candidate Uniqueness Test (CUT)</strong> aus — den zentralen Test der Morphologie-Hypothese: Er prüft, ob die vorgeschlagene Präfix-/Suffix-Segmentierung tatsächlich eindeutige Lesarten liefert oder ob konkurrierende Zerlegungen ebenso plausibel wären. Drei Phasen laufen dafür nacheinander: Phase 1 (Lexikon-CUT) und Phase 2 (Generativer CUT) über eine gewichtete Stichprobe aus dem Token-Index, Phase 2b (Sequenzbasierter CUT, R19) über echte Absatzsequenzen. Das Ergebnis ist für eine gegebene <code>seed</code>-<code>sampleSize</code>-Kombination deterministisch und wird serverseitig zwischengespeichert.',
+				},
 				params: [
-					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'Seed für den Mulberry32-PRNG. Gleicher Seed + gleiche sampleSize = identisches Ergebnis (cachebar). Standard: Date.now()' },
-					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 1000, desc: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus für Phase 1/2; Token-Budget für die Absatzstichprobe in Phase 2b). Erlaubter Bereich: 50–1000.' },
-					{ name: 'perToken', in: 'query', type: 'boolean', default: true, desc: 'Wenn false, werden die perToken-Arrays (Phase 1/2) und das perParagraph-Array (Phase 2b) ausgelassen (Antwort wird deutlich kleiner).' },
+					{ name: 'seed', in: 'query', type: 'number', placeholder: { en: 'e.g. 42', de: 'z. B. 42' }, desc: { en: 'Seed for the Mulberry32 PRNG. Same seed + same sampleSize = identical result (cacheable). Default: Date.now()', de: 'Seed für den Mulberry32-PRNG. Gleicher Seed + gleiche sampleSize = identisches Ergebnis (cachebar). Standard: Date.now()' } },
+					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 1000, desc: { en: 'Number of tokens to draw (weighted sample from the corpus for phase 1/2; token budget for the paragraph sample in phase 2b). Allowed range: 50–1000.', de: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus für Phase 1/2; Token-Budget für die Absatzstichprobe in Phase 2b). Erlaubter Bereich: 50–1000.' } },
+					{ name: 'perToken', in: 'query', type: 'boolean', default: true, desc: { en: 'If false, the perToken arrays (phase 1/2) and the perParagraph array (phase 2b) are omitted (response becomes much smaller).', de: 'Wenn false, werden die perToken-Arrays (Phase 1/2) und das perParagraph-Array (Phase 2b) ausgelassen (Antwort wird deutlich kleiner).' } },
 				],
 				responseExample: {
 					meta: { seed: 42, sampleSize: 300, distinctTypeCount: 87, date: '2026-07-04' },
@@ -74,18 +118,21 @@ export const API_CATEGORIES = [
 					},
 				},
 				examples: [
-					{ label: 'Standard (Zufalls-Seed, 300 Tokens, inkl. perToken)', code: 'curl http://localhost:5173/api/cut' },
-					{ label: 'Deterministisch (Seed 42, 500 Tokens)', code: "curl 'http://localhost:5173/api/cut?seed=42&sampleSize=500'" },
-					{ label: 'Nur Aggregate (ohne perToken/perParagraph-Arrays)', code: "curl 'http://localhost:5173/api/cut?seed=42&perToken=false'" },
-					{ label: 'Fehlerhafter Parameter', code: 'curl http://localhost:5173/api/cut?sampleSize=10\n# → 400 { "error": "sampleSize must be between 50 and 1000" }' },
+					{ label: { en: 'Standard (random seed, 300 tokens, incl. perToken)', de: 'Standard (Zufalls-Seed, 300 Tokens, inkl. perToken)' }, code: 'curl http://localhost:5173/api/cut' },
+					{ label: { en: 'Deterministic (seed 42, 500 tokens)', de: 'Deterministisch (Seed 42, 500 Tokens)' }, code: "curl 'http://localhost:5173/api/cut?seed=42&sampleSize=500'" },
+					{ label: { en: 'Aggregates only (without perToken/perParagraph arrays)', de: 'Nur Aggregate (ohne perToken/perParagraph-Arrays)' }, code: "curl 'http://localhost:5173/api/cut?seed=42&perToken=false'" },
+					{ label: { en: 'Invalid parameter', de: 'Fehlerhafter Parameter' }, code: 'curl http://localhost:5173/api/cut?sampleSize=10\n# → 400 { "error": "sampleSize must be between 50 and 1000" }' },
 				],
 			},
 			{
 				id: 'api-entropy',
 				method: 'GET',
 				path: '/api/entropy',
-				short: 'OP3 entropy audit (saved results)',
-				descHtml: 'Liefert die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong>: die Konditionalentropie H2 (und H1) des Voynich-Manuskripts (H-Layer, wortintern) im Vergleich zur WLC-Referenz (Hebräisch + Aramäisch, je voll vokalisiert / nur Niqqud / unvokalisiert) sowie einen Generator-Kontrollwert aus <code>/api/gibberish/protocol</code> (Ø 3 Seeds). Die Werte stammen aus dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Das Manuskript liegt mit H2 = 2,122 bit rund 1,22 bit unter dem vokalisierten WLC; Vokalmarkierung allein erklärt die niedrige Entropie also nicht hinreichend. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+				short: { en: 'OP3 entropy audit (saved results)', de: 'OP3-Entropie-Audit (gespeicherte Ergebnisse)' },
+				descHtml: {
+					en: 'Returns the <strong>saved results of the OP3 entropy audit</strong>: the conditional entropy H2 (and H1) of the Voynich manuscript (H layer, word-internal) compared with the WLC reference (Hebrew + Aramaic, each fully vocalized / only Niqqud / unvocalized), plus a generator control value from <code>/api/gibberish/protocol</code> (Ø 3 seeds). The values come from the reproducible entropy toolkit (<code>op3_entropy_test.py</code>) — <strong>static measurements, not computed live</strong>. Key finding: with H2 = 2.122 bit the manuscript lies about 1.22 bit below the vocalized WLC; vowel marking alone therefore does not sufficiently explain the low entropy. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
+					de: 'Liefert die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong>: die Konditionalentropie H2 (und H1) des Voynich-Manuskripts (H-Layer, wortintern) im Vergleich zur WLC-Referenz (Hebräisch + Aramäisch, je voll vokalisiert / nur Niqqud / unvokalisiert) sowie einen Generator-Kontrollwert aus <code>/api/gibberish/protocol</code> (Ø 3 Seeds). Die Werte stammen aus dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Das Manuskript liegt mit H2 = 2,122 bit rund 1,22 bit unter dem vokalisierten WLC; Vokalmarkierung allein erklärt die niedrige Entropie also nicht hinreichend. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+				},
 				responseExample: {
 					version: '9.9.6',
 					title: 'Konditionalentropie H2 (OP3-Audit)',
@@ -114,15 +161,18 @@ export const API_CATEGORIES = [
 					},
 				},
 				examples: [
-					{ label: 'Gespeicherte OP3-Entropie-Kennzahlen abrufen', code: 'curl http://localhost:5173/api/entropy' },
+					{ label: { en: 'Fetch saved OP3 entropy metrics', de: 'Gespeicherte OP3-Entropie-Kennzahlen abrufen' }, code: 'curl http://localhost:5173/api/entropy' },
 				],
 			},
 			{
 				id: 'api-word-length',
 				method: 'GET',
 				path: '/api/word-length',
-				short: 'OP1 word-length audit (saved results)',
-				descHtml: 'Liefert die <strong>gespeicherten Ergebnisse des OP1-Wortlängen-Audits</strong>: vergleicht die Wortlängenverteilung des Voynich-Manuskripts (H-/C-/F-Layer, EVA und hebr. Buchstaben) mit semitischen Referenzen (Mischna, WLC Hebräisch/Aramäisch) und italienisch/lateinischen Kontrolltexten — je mit Kennzahlen (n, Mittel, sd, CV, QCD, Schiefe, ExKurt, Entropie H), Fensterkonzentration, Längenhistogramm, verschobenem Binomialfit (TVD) und Affigierungstiefe. Gemessen mit dem reproduzierbaren OP1-Toolkit (<code>op1_length_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Der Voynich-Variationskoeffizient (CV 0,347) liegt im Bereich der Referenzen (0,326–0,363), und das 4–8-Glyphen-Fenster deckt 79,69 % aller Tokens ab. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+				short: { en: 'OP1 word-length audit (saved results)', de: 'OP1-Wortlängen-Audit (gespeicherte Ergebnisse)' },
+				descHtml: {
+					en: 'Returns the <strong>saved results of the OP1 word-length audit</strong>: compares the word-length distribution of the Voynich manuscript (H/C/F layers, EVA and Hebrew letters) with Semitic references (Mishnah, WLC Hebrew/Aramaic) and Italian/Latin control texts — each with metrics (n, mean, sd, CV, QCD, skewness, excess kurtosis, entropy H), window concentration, length histogram, shifted binomial fit (TVD), and affixation depth. Measured with the reproducible OP1 toolkit (<code>op1_length_test.py</code>) — <strong>static measurements, not computed live</strong>. Key finding: the Voynich coefficient of variation (CV 0.347) lies within the reference range (0.326–0.363), and the 4–8 glyph window covers 79.69% of all tokens. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
+					de: 'Liefert die <strong>gespeicherten Ergebnisse des OP1-Wortlängen-Audits</strong>: vergleicht die Wortlängenverteilung des Voynich-Manuskripts (H-/C-/F-Layer, EVA und hebr. Buchstaben) mit semitischen Referenzen (Mischna, WLC Hebräisch/Aramäisch) und italienisch/lateinischen Kontrolltexten — je mit Kennzahlen (n, Mittel, sd, CV, QCD, Schiefe, ExKurt, Entropie H), Fensterkonzentration, Längenhistogramm, verschobenem Binomialfit (TVD) und Affigierungstiefe. Gemessen mit dem reproduzierbaren OP1-Toolkit (<code>op1_length_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Der Voynich-Variationskoeffizient (CV 0,347) liegt im Bereich der Referenzen (0,326–0,363), und das 4–8-Glyphen-Fenster deckt 79,69 % aller Tokens ab. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+				},
 				responseExample: {
 					version: '9.9.6',
 					title: 'Wortlängenverteilung (OP1-Audit)',
@@ -184,20 +234,23 @@ export const API_CATEGORIES = [
 					},
 				},
 				examples: [
-					{ label: 'Gespeicherte OP1-Wortlängen-Kennzahlen abrufen', code: 'curl http://localhost:5173/api/word-length' },
+					{ label: { en: 'Fetch saved OP1 word-length metrics', de: 'Gespeicherte OP1-Wortlängen-Kennzahlen abrufen' }, code: 'curl http://localhost:5173/api/word-length' },
 				],
 			},
 			{
 				id: 'api-gibberish-protocol',
 				method: 'GET',
 				path: '/api/gibberish/protocol',
-				short: 'Multi-run gibberish protocol',
-				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus — einen Kontrolltest, der prüft, wie leicht zufällig erzeugte Pseudo-Wörter fälschlich als gültige Lexikoneinträge durchgehen würden: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+				short: { en: 'Multi-run gibberish protocol', de: 'Mehrläufiges Gibberish-Protokoll' },
+				descHtml: {
+					en: 'Runs the multi-run <strong>gibberish test (GPA-1)</strong> — a control test that checks how easily randomly generated pseudo-words would pass as valid lexicon entries: in <code>runCount</code> runs it generates <code>wordCount</code> pseudo-words each via a Markov chain, checks them against the lexicon (false-positive rate) and computes entropy metrics for validation — H1 (unigram entropy, <code>graphH</code>/<code>graphH_raw</code>) and H2 (conditional entropy, <code>graphH2</code>; OP3 benchmark against the manuscript reference 2.122 bit). The result is deterministic for <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+					de: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus — einen Kontrolltest, der prüft, wie leicht zufällig erzeugte Pseudo-Wörter fälschlich als gültige Lexikoneinträge durchgehen würden: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+				},
 				params: [
-					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'PRNG-Seed. Gleicher Seed + gleiche Parameter = identisches Ergebnis. Standard: Date.now()' },
-					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: 'Pseudo-Wörter pro Durchlauf. Bereich: 10–500.' },
-					{ name: 'runCount', in: 'query', type: 'number', default: 10, min: 1, max: 100, desc: 'Anzahl der Durchläufe. Bereich: 1–100.' },
-					{ name: 'perWord', in: 'query', type: 'boolean', default: false, desc: 'Wenn true, werden die generierten Wörter pro Durchlauf als vollständige Analyse-Objekte ausgegeben (sonst nur String-Array).' },
+					{ name: 'seed', in: 'query', type: 'number', placeholder: { en: 'e.g. 42', de: 'z. B. 42' }, desc: { en: 'PRNG seed. Same seed + same parameters = identical result. Default: Date.now()', de: 'PRNG-Seed. Gleicher Seed + gleiche Parameter = identisches Ergebnis. Standard: Date.now()' } },
+					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: { en: 'Pseudo-words per run. Range: 10–500.', de: 'Pseudo-Wörter pro Durchlauf. Bereich: 10–500.' } },
+					{ name: 'runCount', in: 'query', type: 'number', default: 10, min: 1, max: 100, desc: { en: 'Number of runs. Range: 1–100.', de: 'Anzahl der Durchläufe. Bereich: 1–100.' } },
+					{ name: 'perWord', in: 'query', type: 'boolean', default: false, desc: { en: 'If true, the generated words are output per run as full analysis objects (otherwise only a string array).', de: 'Wenn true, werden die generierten Wörter pro Durchlauf als vollständige Analyse-Objekte ausgegeben (sonst nur String-Array).' } },
 				],
 				responseExample: {
 					meta: { seed: 42, wordCount: 50, runCount: 10 },
@@ -216,20 +269,23 @@ export const API_CATEGORIES = [
 					},
 				},
 				examples: [
-					{ label: 'Standard (Seed 42, 50 Wörter, 10 Durchläufe)', code: "curl 'http://localhost:5173/api/gibberish/protocol?seed=42'" },
-					{ label: 'Mit perWord-Analyse', code: "curl 'http://localhost:5173/api/gibberish/protocol?seed=42&perWord=true'" },
+					{ label: { en: 'Standard (seed 42, 50 words, 10 runs)', de: 'Standard (Seed 42, 50 Wörter, 10 Durchläufe)' }, code: "curl 'http://localhost:5173/api/gibberish/protocol?seed=42'" },
+					{ label: { en: 'With perWord analysis', de: 'Mit perWord-Analyse' }, code: "curl 'http://localhost:5173/api/gibberish/protocol?seed=42&perWord=true'" },
 				],
 			},
 			{
 				id: 'api-gibberish-run',
 				method: 'GET',
 				path: '/api/gibberish/run',
-				short: 'Single gibberish run',
-				descHtml: 'Führt einen einzelnen <strong>Gibberish-Test (GPA-1)</strong> Durchlauf aus: Generiert <code>wordCount</code> Pseudo-Wörter und gibt die aggregierte Statistik zurück. Gedacht für schnelle Einzeltests.',
+				short: { en: 'Single gibberish run', de: 'Einzelner Gibberish-Durchlauf' },
+				descHtml: {
+					en: 'Runs a single <strong>gibberish test (GPA-1)</strong> pass: generates <code>wordCount</code> pseudo-words and returns the aggregated statistics. Intended for quick single tests.',
+					de: 'Führt einen einzelnen <strong>Gibberish-Test (GPA-1)</strong> Durchlauf aus: Generiert <code>wordCount</code> Pseudo-Wörter und gibt die aggregierte Statistik zurück. Gedacht für schnelle Einzeltests.',
+				},
 				params: [
-					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'PRNG-Seed. Standard: Date.now()' },
-					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: 'Anzahl der zu generierenden Pseudo-Wörter. Bereich: 10–500.' },
-					{ name: 'perWord', in: 'query', type: 'boolean', default: true, desc: 'Wenn true, werden die generierten Wörter als vollständige Analyse-Objekte ausgegeben (sonst nur String-Array).' },
+					{ name: 'seed', in: 'query', type: 'number', placeholder: { en: 'e.g. 42', de: 'z. B. 42' }, desc: { en: 'PRNG seed. Default: Date.now()', de: 'PRNG-Seed. Standard: Date.now()' } },
+					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: { en: 'Number of pseudo-words to generate. Range: 10–500.', de: 'Anzahl der zu generierenden Pseudo-Wörter. Bereich: 10–500.' } },
+					{ name: 'perWord', in: 'query', type: 'boolean', default: true, desc: { en: 'If true, the generated words are output as full analysis objects (otherwise only a string array).', de: 'Wenn true, werden die generierten Wörter als vollständige Analyse-Objekte ausgegeben (sonst nur String-Array).' } },
 				],
 				responseExample: {
 					meta: { seed: 42, wordCount: 50 },
@@ -239,17 +295,20 @@ export const API_CATEGORIES = [
 					},
 				},
 				examples: [
-					{ label: 'Einzeltest (Seed 42, 100 Wörter)', code: "curl 'http://localhost:5173/api/gibberish/run?seed=42&wordCount=100'" },
+					{ label: { en: 'Single test (seed 42, 100 words)', de: 'Einzeltest (Seed 42, 100 Wörter)' }, code: "curl 'http://localhost:5173/api/gibberish/run?seed=42&wordCount=100'" },
 				],
 			},
 			{
 				id: 'api-gibberish-analyze',
 				method: 'GET',
 				path: '/api/gibberish/analyze',
-				short: 'Analyze single EVA word',
-				descHtml: 'Analysiert ein einzelnes <strong>EVA-Wort</strong>: Prüft auf Lexikon-Zugehörigkeit, führt Präfix-Stripping durch, validiert R40/R41 und ermittelt D1/D2-Phonotaktik-Flags. Gedacht für schnelle Wort-Analysen ohne UI.',
+				short: { en: 'Analyze single EVA word', de: 'Einzelnes EVA-Wort analysieren' },
+				descHtml: {
+					en: 'Analyzes a single <strong>EVA word</strong>: checks lexicon membership, performs prefix stripping, validates R40/R41 and determines D1/D2 phonotactics flags. Intended for quick word analyses without a UI.',
+					de: 'Analysiert ein einzelnes <strong>EVA-Wort</strong>: Prüft auf Lexikon-Zugehörigkeit, führt Präfix-Stripping durch, validiert R40/R41 und ermittelt D1/D2-Phonotaktik-Flags. Gedacht für schnelle Wort-Analysen ohne UI.',
+				},
 				params: [
-					{ name: 'word', in: 'query', type: 'string', required: true, placeholder: 'qokoldm', desc: 'EVA-Wort, das analysiert werden soll.' },
+					{ name: 'word', in: 'query', type: 'string', required: true, placeholder: { en: 'qokoldm', de: 'qokoldm' }, desc: { en: 'EVA word to analyze.', de: 'EVA-Wort, das analysiert werden soll.' } },
 				],
 				responseExample: {
 					word: {
@@ -260,37 +319,43 @@ export const API_CATEGORIES = [
 					},
 				},
 				examples: [
-					{ label: 'Analyse eines bekannten Lexems', code: "curl 'http://localhost:5173/api/gibberish/analyze?word=qokoldm'" },
+					{ label: { en: 'Analyze a known lexeme', de: 'Analyse eines bekannten Lexems' }, code: "curl 'http://localhost:5173/api/gibberish/analyze?word=qokoldm'" },
 				],
 			},
 			{
 				id: 'api-gibberish-stats',
 				method: 'GET',
 				path: '/api/gibberish/stats',
-				short: 'Corpus statistics',
-				descHtml: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie (H1, <code>graphEntropy</code>), Konditionalentropie (H2, <code>conditionalEntropy</code> — OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit, siehe <code>/api/entropy</code>) und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
+				short: { en: 'Corpus statistics', de: 'Korpus-Statistiken' },
+				descHtml: {
+					en: 'Returns corpus statistics: mean word length, grapheme entropy (H1, <code>graphEntropy</code>), conditional entropy (H2, <code>conditionalEntropy</code> — OP3 benchmark against the manuscript reference 2.122 bit, see <code>/api/entropy</code>) and total number of lexicon entries. No parameters required.',
+					de: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie (H1, <code>graphEntropy</code>), Konditionalentropie (H2, <code>conditionalEntropy</code> — OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit, siehe <code>/api/entropy</code>) und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
+				},
 				responseExample: {
 					stats: { meanLength: 5.4, graphEntropy: 3.6, conditionalEntropy: 2.81, wordCount: 486 },
 				},
 				examples: [
-					{ label: 'Korpus-Statistiken abrufen', code: 'curl http://localhost:5173/api/gibberish/stats' },
+					{ label: { en: 'Fetch corpus statistics', de: 'Korpus-Statistiken abrufen' }, code: 'curl http://localhost:5173/api/gibberish/stats' },
 				],
 			},
 			{
 				id: 'api-segmentation',
 				method: 'GET',
 				path: '/api/segmentation',
-				short: 'Statistical morpheme segmentation',
-				descHtml: 'Lernt Wortbausteine rein aus der Korpus-Häufigkeit (frequenzgewichtetes Byte-Pair-Encoding + Trie-Verzweigungsgrad), gleicht die gefundenen Präfix-/Suffix-Kandidaten gegen die von Hand erschlossene Grammatiktabelle ab und clustert die verbleibenden Stämme per Jaccard-Ähnlichkeit (vollständige Verkettung) zu Stammfamilien. Vor dem Clustering werden suffix-dominante Einheiten (z.B. <code>dy</code>, <code>ol</code>, <code>ey</code> — gebundener Suffixanteil ≥ <code>suffixDominance</code>) als Funktions-Morphem-Hub erkannt und ausgeschlossen (Suffix-Dominanz-Vorfilter, Section-C-Test 1), sonst verschmelzen sie über die Jaccard-Kette unabhängige Stammfamilien zu einem Cluster. Zusätzlich zu Präfix-/Suffix-Kontext fließt die dominante Positionsrolle jedes Wortes (Phrasen-/Paragraphenende, ggf. unmittelbar vor einer <code>{plant}</code>-Illustration — <code>@phraseEnd</code>, <code>@paragraphEnd</code>, <code>@phraseEndPlant</code>, <code>@lineEndPlant</code>, <code>@paragraphEndPlant</code>) als Kontextmerkmal ins Clustering ein. Das BPE-Training wird serverseitig pro <code>numMerges</code> zwischengespeichert.',
+				short: { en: 'Statistical morpheme segmentation', de: 'Statistische Morphemsegmentierung' },
+				descHtml: {
+					en: 'Learns word building blocks purely from corpus frequency (frequency-weighted byte-pair encoding + trie branching factor), matches the discovered prefix/suffix candidates against the manually derived grammar table and clusters the remaining stems by Jaccard similarity (complete linkage) into stem families. Before clustering, suffix-dominant units (e.g. <code>dy</code>, <code>ol</code>, <code>ey</code> — bound suffix share ≥ <code>suffixDominance</code>) are recognized as function-morpheme hubs and excluded (suffix-dominance prefilter, section-C test 1), otherwise they would merge independent stem families into one cluster via the Jaccard chain. In addition to prefix/suffix context, the dominant positional role of each word (phrase/paragraph end, possibly immediately before a <code>{plant}</code> illustration — <code>@phraseEnd</code>, <code>@paragraphEnd</code>, <code>@phraseEndPlant</code>, <code>@lineEndPlant</code>, <code>@paragraphEndPlant</code>) flows into the clustering as a context feature. BPE training is cached server-side per <code>numMerges</code>.',
+					de: 'Lernt Wortbausteine rein aus der Korpus-Häufigkeit (frequenzgewichtetes Byte-Pair-Encoding + Trie-Verzweigungsgrad), gleicht die gefundenen Präfix-/Suffix-Kandidaten gegen die von Hand erschlossene Grammatiktabelle ab und clustert die verbleibenden Stämme per Jaccard-Ähnlichkeit (vollständige Verkettung) zu Stammfamilien. Vor dem Clustering werden suffix-dominante Einheiten (z.B. <code>dy</code>, <code>ol</code>, <code>ey</code> — gebundener Suffixanteil ≥ <code>suffixDominance</code>) als Funktions-Morphem-Hub erkannt und ausgeschlossen (Suffix-Dominanz-Vorfilter, Section-C-Test 1), sonst verschmelzen sie über die Jaccard-Kette unabhängige Stammfamilien zu einem Cluster. Zusätzlich zu Präfix-/Suffix-Kontext fließt die dominante Positionsrolle jedes Wortes (Phrasen-/Paragraphenende, ggf. unmittelbar vor einer <code>{plant}</code>-Illustration — <code>@phraseEnd</code>, <code>@paragraphEnd</code>, <code>@phraseEndPlant</code>, <code>@lineEndPlant</code>, <code>@paragraphEndPlant</code>) als Kontextmerkmal ins Clustering ein. Das BPE-Training wird serverseitig pro <code>numMerges</code> zwischengespeichert.',
+				},
 				params: [
-					{ name: 'numMerges', in: 'query', type: 'number', default: 250, min: 10, max: 2000, desc: 'Anzahl der BPE-Merge-Schritte. Bereich: 10–2000.' },
-					{ name: 'minBranchingFactor', in: 'query', type: 'number', default: 5, desc: 'Mindest-Verzweigungsgrad, damit ein Präfix-/Suffix-Kandidat als statistisch auffällig gilt.' },
-					{ name: 'minSupport', in: 'query', type: 'number', default: 10, desc: 'Mindest-Beleghäufigkeit für einen Kandidaten.' },
-					{ name: 'minSimilarity', in: 'query', type: 'number', default: 0.3, min: 0.05, max: 1, desc: 'Jaccard-Schwelle für das Stammfamilien-Clustering (vollständige Verkettung).' },
-					{ name: 'minStemSupport', in: 'query', type: 'number', default: 15, desc: 'Mindest-Beleghäufigkeit eines Stamms, um am Clustering teilzunehmen.' },
-					{ name: 'excludeSuffixDominant', in: 'query', type: 'boolean', default: true, desc: 'Schließt suffix-dominante Kandidatstämme (Suffix-Dominanz-Vorfilter) vom Clustering aus.' },
-					{ name: 'suffixDominance', in: 'query', type: 'number', default: 0.8, min: 0, max: 1, desc: 'Schwellwert für den gebundenen Suffixanteil, ab dem ein Stamm als suffix-dominant gilt (nur bei excludeSuffixDominant=true).' },
-					{ name: 'detail', in: 'query', type: 'boolean', default: false, desc: 'Wenn true, werden die vollständigen novelPrefixes/novelSuffixes/suffixCandidates-Arrays ausgegeben (können in die Hunderte gehen); sonst nur die Zähler.' },
+					{ name: 'numMerges', in: 'query', type: 'number', default: 250, min: 10, max: 2000, desc: { en: 'Number of BPE merge steps. Range: 10–2000.', de: 'Anzahl der BPE-Merge-Schritte. Bereich: 10–2000.' } },
+					{ name: 'minBranchingFactor', in: 'query', type: 'number', default: 5, desc: { en: 'Minimum branching factor for a prefix/suffix candidate to count as statistically conspicuous.', de: 'Mindest-Verzweigungsgrad, damit ein Präfix-/Suffix-Kandidat als statistisch auffällig gilt.' } },
+					{ name: 'minSupport', in: 'query', type: 'number', default: 10, desc: { en: 'Minimum attestation count for a candidate.', de: 'Mindest-Beleghäufigkeit für einen Kandidaten.' } },
+					{ name: 'minSimilarity', in: 'query', type: 'number', default: 0.3, min: 0.05, max: 1, desc: { en: 'Jaccard threshold for the stem-family clustering (complete linkage).', de: 'Jaccard-Schwelle für das Stammfamilien-Clustering (vollständige Verkettung).' } },
+					{ name: 'minStemSupport', in: 'query', type: 'number', default: 15, desc: { en: 'Minimum attestation count of a stem to participate in clustering.', de: 'Mindest-Beleghäufigkeit eines Stamms, um am Clustering teilzunehmen.' } },
+					{ name: 'excludeSuffixDominant', in: 'query', type: 'boolean', default: true, desc: { en: 'Excludes suffix-dominant candidate stems (suffix-dominance prefilter) from clustering.', de: 'Schließt suffix-dominante Kandidatstämme (Suffix-Dominanz-Vorfilter) vom Clustering aus.' } },
+					{ name: 'suffixDominance', in: 'query', type: 'number', default: 0.8, min: 0, max: 1, desc: { en: 'Threshold for the bound suffix share above which a stem counts as suffix-dominant (only when excludeSuffixDominant=true).', de: 'Schwellwert für den gebundenen Suffixanteil, ab dem ein Stamm als suffix-dominant gilt (nur bei excludeSuffixDominant=true).' } },
+					{ name: 'detail', in: 'query', type: 'boolean', default: false, desc: { en: 'If true, the full novelPrefixes/novelSuffixes/suffixCandidates arrays are output (can run into the hundreds); otherwise only the counters.', de: 'Wenn true, werden die vollständigen novelPrefixes/novelSuffixes/suffixCandidates-Arrays ausgegeben (können in die Hunderte gehen); sonst nur die Zähler.' } },
 				],
 				responseExample: {
 					meta: {
@@ -307,43 +372,49 @@ export const API_CATEGORIES = [
 					clusters: [{ stems: ['ch', 'cho', 'ed'], totalSupport: 566, sharedPrefixes: ['qo', 'o'], sharedSuffixes: ['dy'], sharedBoundaryTags: ['@phraseEnd'], exampleWords: ['qokedy', 'ochedy'] }],
 				},
 				examples: [
-					{ label: 'Standard (250 Merges, Zähler statt voller Novel-Listen)', code: 'curl http://localhost:5173/api/segmentation' },
-					{ label: 'Mit vollständigen Novel-Kandidaten', code: "curl 'http://localhost:5173/api/segmentation?detail=true'" },
-					{ label: 'Strengeres Clustering', code: "curl 'http://localhost:5173/api/segmentation?minSimilarity=0.5&minStemSupport=25'" },
-					{ label: 'Fehlerhafter Parameter', code: 'curl http://localhost:5173/api/segmentation?numMerges=5\n# → 400 { "error": "numMerges must be between 10 and 2000" }' },
+					{ label: { en: 'Standard (250 merges, counters instead of full novel lists)', de: 'Standard (250 Merges, Zähler statt voller Novel-Listen)' }, code: 'curl http://localhost:5173/api/segmentation' },
+					{ label: { en: 'With full novel candidates', de: 'Mit vollständigen Novel-Kandidaten' }, code: "curl 'http://localhost:5173/api/segmentation?detail=true'" },
+					{ label: { en: 'Stricter clustering', de: 'Strengeres Clustering' }, code: "curl 'http://localhost:5173/api/segmentation?minSimilarity=0.5&minStemSupport=25'" },
+					{ label: { en: 'Invalid parameter', de: 'Fehlerhafter Parameter' }, code: 'curl http://localhost:5173/api/segmentation?numMerges=5\n# → 400 { "error": "numMerges must be between 10 and 2000" }' },
 				],
 			},
 		],
 	},
 	{
 		id: 'lexicon',
-		label: 'Lexikon',
-		desc: 'Zugriff auf das Voynich-Lexikon mit Filter- und Suchfunktionen',
+		label: { en: 'Lexicon', de: 'Lexikon' },
+		desc: { en: 'Access to the Voynich lexicon with filter and search functions', de: 'Zugriff auf das Voynich-Lexikon mit Filter- und Suchfunktionen' },
 		color: 'blue',
-		badge: 'Lexikon',
+		badge: { en: 'Lexicon', de: 'Lexikon' },
 		endpoints: [
 			{
 				id: 'api-lexicon',
 				method: 'GET',
 				path: '/api/lexicon',
-				short: 'Full enriched lexicon',
-				descHtml: 'Gibt das vollständige, angereicherte Lexikon als Array zurück — dieselbe Datenbasis, die auch die Lexikon-Seite der Anwendung anzeigt. Jeder Eintrag enthält u.a. <code>eva</code> (Transkription), <code>heb</code> (hebräische Lesart), <code>de</code> (deutsche Übersetzung), <code>confidenceStars</code>, <code>rulesApplied</code> (angewandte Grammatikregeln), <code>isAnchor</code> und <code>evidence</code>.',
+				short: { en: 'Full enriched lexicon', de: 'Vollständiges angereichertes Lexikon' },
+				descHtml: {
+					en: 'Returns the full, enriched lexicon as an array — the same data basis the lexicon page of the application shows. Each entry contains among others <code>eva</code> (transcription), <code>heb</code> (Hebrew reading), <code>de</code> (German translation), <code>confidenceStars</code>, <code>rulesApplied</code> (applied grammar rules), <code>isAnchor</code> and <code>evidence</code>.',
+					de: 'Gibt das vollständige, angereicherte Lexikon als Array zurück — dieselbe Datenbasis, die auch die Lexikon-Seite der Anwendung anzeigt. Jeder Eintrag enthält u.a. <code>eva</code> (Transkription), <code>heb</code> (hebräische Lesart), <code>de</code> (deutsche Übersetzung), <code>confidenceStars</code>, <code>rulesApplied</code> (angewandte Grammatikregeln), <code>isAnchor</code> und <code>evidence</code>.',
+				},
 				params: [
-					{ name: 'fields', in: 'query', type: 'string', placeholder: 'eva,heb,de', desc: 'Komma-separierte Feldliste zum Filtern (z.B. eva,heb,de).' },
-					{ name: 'minStars', in: 'query', type: 'number', min: 1, max: 5, placeholder: 'z. B. 3', desc: 'Minimale confidenceStars (z.B. 3).' },
+					{ name: 'fields', in: 'query', type: 'string', placeholder: { en: 'eva,heb,de', de: 'eva,heb,de' }, desc: { en: 'Comma-separated field list for filtering (e.g. eva,heb,de).', de: 'Komma-separierte Feldliste zum Filtern (z.B. eva,heb,de).' } },
+					{ name: 'minStars', in: 'query', type: 'number', min: 1, max: 5, placeholder: { en: 'e.g. 3', de: 'z. B. 3' }, desc: { en: 'Minimum confidenceStars (e.g. 3).', de: 'Minimale confidenceStars (z.B. 3).' } },
 				],
 				examples: [
-					{ label: 'Gefiltert nach Feldern & Konfidenz', code: "curl 'http://localhost:5173/api/lexicon?fields=eva,heb,de&minStars=5'\ncurl http://localhost:5173/api/lexicon?fields=eva,heb" },
+					{ label: { en: 'Filtered by fields & confidence', de: 'Gefiltert nach Feldern & Konfidenz' }, code: "curl 'http://localhost:5173/api/lexicon?fields=eva,heb,de&minStars=5'\ncurl http://localhost:5173/api/lexicon?fields=eva,heb" },
 				],
 			},
 			{
 				id: 'api-lexicon-eva',
 				method: 'GET',
 				path: '/api/lexicon/:eva',
-				short: 'Single entry lookup',
-				descHtml: 'Gibt einen einzelnen Lexikoneintrag anhand seines EVA-Namens zurück, angereichert mit allem im kompilierten Stand, das zu diesem Eintrag gehört: <code>data</code> (der Lexikoneintrag samt kompiliertem <code>rulesApplied</code>), <code>frequency</code> (Korpuszählung wie <code>/api/lexicon/frequencies</code>), <code>segmentation</code> (Affix-/Cluster-Zugehörigkeit aus der Standard-Segmentierungsanalyse wie <code>/api/segmentation</code>, oder <code>null</code>), <code>citingRules</code> (Grammatikregeln, deren Diagnose-Tokens dieses EVA zitieren), <code>backtest</code> (live ausgeführtes Rückwärtstest-Ergebnis, falls das EVA eine Vorhersage ist), <code>alias</code> (Alias-Beziehungen in beide Richtungen) und <code>neighbors</code> (die 8 häufigsten unmittelbaren linken und rechten Nachbarn im Korpus). 404 wenn nicht gefunden.',
+				short: { en: 'Single entry lookup', de: 'Einzeleintrag nachschlagen' },
+				descHtml: {
+					en: 'Returns a single lexicon entry by its EVA name, enriched with everything in the compiled snapshot that belongs to this entry: <code>data</code> (the lexicon entry including compiled <code>rulesApplied</code>), <code>frequency</code> (corpus count like <code>/api/lexicon/frequencies</code>), <code>segmentation</code> (affix/cluster membership from the standard segmentation analysis like <code>/api/segmentation</code>, or <code>null</code>), <code>citingRules</code> (grammar rules whose diagnostic tokens cite this EVA), <code>backtest</code> (live executed backtest result if the EVA is a prediction), <code>alias</code> (alias relationships in both directions) and <code>neighbors</code> (the 8 most frequent immediate left and right neighbors in the corpus). 404 if not found.',
+					de: 'Gibt einen einzelnen Lexikoneintrag anhand seines EVA-Namens zurück, angereichert mit allem im kompilierten Stand, das zu diesem Eintrag gehört: <code>data</code> (der Lexikoneintrag samt kompiliertem <code>rulesApplied</code>), <code>frequency</code> (Korpuszählung wie <code>/api/lexicon/frequencies</code>), <code>segmentation</code> (Affix-/Cluster-Zugehörigkeit aus der Standard-Segmentierungsanalyse wie <code>/api/segmentation</code>, oder <code>null</code>), <code>citingRules</code> (Grammatikregeln, deren Diagnose-Tokens dieses EVA zitieren), <code>backtest</code> (live ausgeführtes Rückwärtstest-Ergebnis, falls das EVA eine Vorhersage ist), <code>alias</code> (Alias-Beziehungen in beide Richtungen) und <code>neighbors</code> (die 8 häufigsten unmittelbaren linken und rechten Nachbarn im Korpus). 404 wenn nicht gefunden.',
+				},
 				params: [
-					{ name: 'eva', in: 'path', type: 'string', required: true, placeholder: 'koldm', desc: 'EVA-Name des Lexikoneintrags.' },
+					{ name: 'eva', in: 'path', type: 'string', required: true, placeholder: { en: 'koldm', de: 'koldm' }, desc: { en: 'EVA name of the lexicon entry.', de: 'EVA-Name des Lexikoneintrags.' } },
 				],
 				responseExample: {
 					version: '9.7.10',
@@ -359,42 +430,48 @@ export const API_CATEGORIES = [
 					alias: null,
 				},
 				examples: [
-					{ label: 'Direktes Nachschlagen', code: 'curl http://localhost:5173/api/lexicon/koldm\ncurl http://localhost:5173/api/lexicon/qokoldm' },
+					{ label: { en: 'Direct lookup', de: 'Direktes Nachschlagen' }, code: 'curl http://localhost:5173/api/lexicon/koldm\ncurl http://localhost:5173/api/lexicon/qokoldm' },
 				],
 			},
 			{
 				id: 'api-lexicon-search',
 				method: 'GET',
 				path: '/api/lexicon/search',
-				short: 'Substring search',
-				descHtml: 'Durchsucht das Lexikon per Substring-Match auf <code>eva</code>, <code>heb</code>, <code>de</code>. Gibt alle Treffer als Array zurück.',
+				short: { en: 'Substring search', de: 'Substring-Suche' },
+				descHtml: {
+					en: 'Searches the lexicon by substring match on <code>eva</code>, <code>heb</code>, <code>de</code>. Returns all hits as an array.',
+					de: 'Durchsucht das Lexikon per Substring-Match auf <code>eva</code>, <code>heb</code>, <code>de</code>. Gibt alle Treffer als Array zurück.',
+				},
 				params: [
-					{ name: 'q', in: 'query', type: 'string', required: true, placeholder: 'koldm', desc: 'Suchbegriff (case-insensitive).' },
+					{ name: 'q', in: 'query', type: 'string', required: true, placeholder: { en: 'koldm', de: 'koldm' }, desc: { en: 'Search term (case-insensitive).', de: 'Suchbegriff (case-insensitive).' } },
 				],
 				examples: [
-					{ label: 'Substring-Suche', code: "curl 'http://localhost:5173/api/lexicon/search?q=koldm'\ncurl 'http://localhost:5173/api/lexicon/search?q=blut'" },
+					{ label: { en: 'Substring search', de: 'Substring-Suche' }, code: "curl 'http://localhost:5173/api/lexicon/search?q=koldm'\ncurl 'http://localhost:5173/api/lexicon/search?q=blut'" },
 				],
 			},
 			{
 				id: 'api-lexicon-frequencies',
 				method: 'GET',
 				path: '/api/lexicon/frequencies',
-				short: 'Word/letter frequency index',
-				descHtml: 'Gibt Häufigkeitslisten aus dem Korpus zurück: <code>type=words</code> für ganze Wortformen — mit Positionszählern je Vorkommen: <code>lineStart</code>/<code>lineEnd</code> (Zeilen-/Locus-Einheit wie "P1.3"), <code>phraseStart</code>/<code>phraseEnd</code> (Stolfi-Phrasengrenze <code>-</code>) und <code>paragraphEnd</code> (Stolfi-Paragraphengrenze <code>=</code>), sowie deren <code>*Plant</code>-Varianten (<code>lineEndPlant</code>, <code>phraseEndPlant</code>, <code>paragraphEndPlant</code>) für Grenzen unmittelbar vor einer <code>{plant}</code>-Illustrationsmarkierung — plus Folio-Anzahl; <code>type=letters</code> für Buchstabenkombinationen jeder Länge (aus einem einmalig beim Modul-Load berechneten Index).',
+				short: { en: 'Word/letter frequency index', de: 'Wort-/Buchstaben-Häufigkeitsindex' },
+				descHtml: {
+					en: 'Returns frequency lists from the corpus: <code>type=words</code> for whole word forms — with positional counters per occurrence: <code>lineStart</code>/<code>lineEnd</code> (line/locus unit like "P1.3"), <code>phraseStart</code>/<code>phraseEnd</code> (Stolfi phrase boundary <code>-</code>) and <code>paragraphEnd</code> (Stolfi paragraph boundary <code>=</code>), plus their <code>*Plant</code> variants (<code>lineEndPlant</code>, <code>phraseEndPlant</code>, <code>paragraphEndPlant</code>) for boundaries immediately before a <code>{plant}</code> illustration marker — plus folio count; <code>type=letters</code> for letter combinations of any length (from an index computed once at module load).',
+					de: 'Gibt Häufigkeitslisten aus dem Korpus zurück: <code>type=words</code> für ganze Wortformen — mit Positionszählern je Vorkommen: <code>lineStart</code>/<code>lineEnd</code> (Zeilen-/Locus-Einheit wie "P1.3"), <code>phraseStart</code>/<code>phraseEnd</code> (Stolfi-Phrasengrenze <code>-</code>) und <code>paragraphEnd</code> (Stolfi-Paragraphengrenze <code>=</code>), sowie deren <code>*Plant</code>-Varianten (<code>lineEndPlant</code>, <code>phraseEndPlant</code>, <code>paragraphEndPlant</code>) für Grenzen unmittelbar vor einer <code>{plant}</code>-Illustrationsmarkierung — plus Folio-Anzahl; <code>type=letters</code> für Buchstabenkombinationen jeder Länge (aus einem einmalig beim Modul-Load berechneten Index).',
+				},
 				params: [
-					{ name: 'type', in: 'query', type: 'string', default: 'words', desc: 'words oder letters.' },
-					{ name: 'min', in: 'query', type: 'number', default: 1, desc: 'Mindest-Gesamthäufigkeit.' },
-					{ name: 'limit', in: 'query', type: 'number', default: 1000, max: 10000, desc: 'Maximale Anzahl Ergebnisse.' },
-					{ name: 'maxLength', in: 'query', type: 'number', desc: 'Maximale Wortlänge (nur type=words).' },
-					{ name: 'length', in: 'query', type: 'number', default: 1, desc: 'Exakte Länge der Buchstabenkombination (nur type=letters).' },
-					{ name: 'minLineStart', in: 'query', type: 'number', default: 0, desc: 'Mindestanzahl zeilen-initialer Vorkommen (nur type=words).' },
-					{ name: 'minLineEnd', in: 'query', type: 'number', default: 0, desc: 'Mindestanzahl zeilen-finaler Vorkommen (nur type=words).' },
-					{ name: 'minPrefix', in: 'query', type: 'number', default: 0, desc: 'Mindestanzahl wort-initialer Vorkommen der Buchstabenkombination (nur type=letters).' },
-					{ name: 'minSuffix', in: 'query', type: 'number', default: 0, desc: 'Mindestanzahl wort-finaler Vorkommen der Buchstabenkombination (nur type=letters).' },
-					{ name: 'minWord', in: 'query', type: 'number', default: 0, desc: 'Mindestanzahl als eigenständiges Wort (nur type=letters).' },
-					{ name: 'search', in: 'query', type: 'string', desc: 'Substring-Filter.' },
-					{ name: 'sort', in: 'query', type: 'string', desc: 'Sortierfeld. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, folioCount, item. type=letters: total, prefix, suffix, word, item.' },
-					{ name: 'order', in: 'query', type: 'string', default: 'desc', desc: 'asc oder desc.' },
+					{ name: 'type', in: 'query', type: 'string', default: 'words', desc: { en: 'words or letters.', de: 'words oder letters.' } },
+					{ name: 'min', in: 'query', type: 'number', default: 1, desc: { en: 'Minimum total frequency.', de: 'Mindest-Gesamthäufigkeit.' } },
+					{ name: 'limit', in: 'query', type: 'number', default: 1000, max: 10000, desc: { en: 'Maximum number of results.', de: 'Maximale Anzahl Ergebnisse.' } },
+					{ name: 'maxLength', in: 'query', type: 'number', desc: { en: 'Maximum word length (only type=words).', de: 'Maximale Wortlänge (nur type=words).' } },
+					{ name: 'length', in: 'query', type: 'number', default: 1, desc: { en: 'Exact length of the letter combination (only type=letters).', de: 'Exakte Länge der Buchstabenkombination (nur type=letters).' } },
+					{ name: 'minLineStart', in: 'query', type: 'number', default: 0, desc: { en: 'Minimum number of line-initial occurrences (only type=words).', de: 'Mindestanzahl zeilen-initialer Vorkommen (nur type=words).' } },
+					{ name: 'minLineEnd', in: 'query', type: 'number', default: 0, desc: { en: 'Minimum number of line-final occurrences (only type=words).', de: 'Mindestanzahl zeilen-finaler Vorkommen (nur type=words).' } },
+					{ name: 'minPrefix', in: 'query', type: 'number', default: 0, desc: { en: 'Minimum number of word-initial occurrences of the letter combination (only type=letters).', de: 'Mindestanzahl wort-initialer Vorkommen der Buchstabenkombination (nur type=letters).' } },
+					{ name: 'minSuffix', in: 'query', type: 'number', default: 0, desc: { en: 'Minimum number of word-final occurrences of the letter combination (only type=letters).', de: 'Mindestanzahl wort-finaler Vorkommen der Buchstabenkombination (nur type=letters).' } },
+					{ name: 'minWord', in: 'query', type: 'number', default: 0, desc: { en: 'Minimum number as a standalone word (only type=letters).', de: 'Mindestanzahl als eigenständiges Wort (nur type=letters).' } },
+					{ name: 'search', in: 'query', type: 'string', desc: { en: 'Substring filter.', de: 'Substring-Filter.' } },
+					{ name: 'sort', in: 'query', type: 'string', desc: { en: 'Sort field. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, folioCount, item. type=letters: total, prefix, suffix, word, item.', de: 'Sortierfeld. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, folioCount, item. type=letters: total, prefix, suffix, word, item.' } },
+					{ name: 'order', in: 'query', type: 'string', default: 'desc', desc: { en: 'asc or desc.', de: 'asc oder desc.' } },
 				],
 				responseExample: {
 					version: '9.7.5', type: 'words', total: 1,
@@ -407,128 +484,177 @@ export const API_CATEGORIES = [
 					}],
 				},
 				examples: [
-					{ label: 'Häufigste Wörter', code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=words&limit=10'" },
-					{ label: 'Buchstabenkombinationen der Länge 2', code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=letters&length=2&limit=20'" },
+					{ label: { en: 'Most frequent words', de: 'Häufigste Wörter' }, code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=words&limit=10'" },
+					{ label: { en: 'Letter combinations of length 2', de: 'Buchstabenkombinationen der Länge 2' }, code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=letters&length=2&limit=20'" },
 				],
 			},
 		],
 	},
 	{
 		id: 'grammar',
-		label: 'Grammatik',
-		desc: 'EVA→Hebräisch-Mapping und Grammatikregeln',
+		label: { en: 'Grammar', de: 'Grammatik' },
+		desc: { en: 'EVA→Hebrew mapping and grammar rules', de: 'EVA→Hebräisch-Mapping und Grammatikregeln' },
 		color: 'green',
-		badge: 'Grammatik',
+		badge: { en: 'Grammar', de: 'Grammatik' },
 		endpoints: [
 			{
 				id: 'api-mapping',
 				method: 'GET',
 				path: '/api/mapping',
-				short: 'EVA→Hebrew character mapping',
-				descHtml: 'Gibt die zugrundeliegende EVA→Hebräisch-Zeichentabelle zurück — die Basis für Transliteration und Übersetzung in der gesamten Anwendung — sowie die Liste bekannter Präfixe.',
+				short: { en: 'EVA→Hebrew character mapping', de: 'EVA→Hebräisch-Zeichenmapping' },
+				descHtml: {
+					en: 'Returns the underlying EVA→Hebrew character table — the basis for transliteration and translation throughout the application — as well as the list of known prefixes.',
+					de: 'Gibt die zugrundeliegende EVA→Hebräisch-Zeichentabelle zurück — die Basis für Transliteration und Übersetzung in der gesamten Anwendung — sowie die Liste bekannter Präfixe.',
+				},
 				params: [
-					{ name: 'group', in: 'query', type: 'string', placeholder: 'cons', desc: 'Filter nach Gruppe: cons, vowel, digraph, compound.' },
+					{ name: 'group', in: 'query', type: 'string', placeholder: { en: 'cons', de: 'cons' }, desc: { en: 'Filter by group: cons, vowel, digraph, compound.', de: 'Filter nach Gruppe: cons, vowel, digraph, compound.' } },
 				],
 				examples: [
-					{ label: 'Vollständiges Mapping / gefiltert nach Gruppe', code: "curl http://localhost:5173/api/mapping\ncurl 'http://localhost:5173/api/mapping?group=cons'" },
+					{ label: { en: 'Full mapping / filtered by group', de: 'Vollständiges Mapping / gefiltert nach Gruppe' }, code: "curl http://localhost:5173/api/mapping\ncurl 'http://localhost:5173/api/mapping?group=cons'" },
 				],
 			},
 			{
 				id: 'api-rules',
 				method: 'GET',
 				path: '/api/rules',
-				short: 'All grammar rules',
-				descHtml: 'Gibt alle Grammatikregeln der Morphologie-Hypothese als Array zurück, angereichert mit Folio-Belegstellen, Validierungsstatus und R43-Metadaten.',
+				short: { en: 'All grammar rules', de: 'Alle Grammatikregeln' },
+				descHtml: {
+					en: 'Returns all grammar rules of the morphology hypothesis as an array, enriched with folio attestations, validation status and R43 metadata.',
+					de: 'Gibt alle Grammatikregeln der Morphologie-Hypothese als Array zurück, angereichert mit Folio-Belegstellen, Validierungsstatus und R43-Metadaten.',
+				},
 				params: [
-					{ name: 'status', in: 'query', type: 'string', placeholder: 'validiert', desc: 'Filter: validiert oder kandidat.' },
+					{ name: 'status', in: 'query', type: 'string', placeholder: { en: 'validiert', de: 'validiert' }, desc: { en: 'Filter: validiert or kandidat.', de: 'Filter: validiert oder kandidat.' } },
 				],
 				examples: [
-					{ label: 'Alle Regeln / gefiltert nach Status', code: "curl http://localhost:5173/api/rules\ncurl 'http://localhost:5173/api/rules?status=validiert'" },
+					{ label: { en: 'All rules / filtered by status', de: 'Alle Regeln / gefiltert nach Status' }, code: "curl http://localhost:5173/api/rules\ncurl 'http://localhost:5173/api/rules?status=validiert'" },
 				],
 			},
 			{
 				id: 'api-rules-id',
 				method: 'GET',
 				path: '/api/rules/:id',
-				short: 'Single rule by ID',
-				descHtml: 'Gibt eine einzelne Grammatikregel anhand ihrer ID zurück (z.B. R1, R42). Case-insensitive. 404 wenn nicht gefunden.',
+				short: { en: 'Single rule by ID', de: 'Einzelne Regel nach ID' },
+				descHtml: {
+					en: 'Returns a single grammar rule by its ID (e.g. R1, R42). Case-insensitive. 404 if not found.',
+					de: 'Gibt eine einzelne Grammatikregel anhand ihrer ID zurück (z.B. R1, R42). Case-insensitive. 404 wenn nicht gefunden.',
+				},
 				params: [
-					{ name: 'id', in: 'path', type: 'string', required: true, placeholder: 'R1', desc: 'Regel-ID, case-insensitive.' },
+					{ name: 'id', in: 'path', type: 'string', required: true, placeholder: { en: 'R1', de: 'R1' }, desc: { en: 'Rule ID, case-insensitive.', de: 'Regel-ID, case-insensitive.' } },
 				],
 				examples: [
-					{ label: 'Regel nach ID', code: 'curl http://localhost:5173/api/rules/R1\ncurl http://localhost:5173/api/rules/r40' },
+					{ label: { en: 'Rule by ID', de: 'Regel nach ID' }, code: 'curl http://localhost:5173/api/rules/R1\ncurl http://localhost:5173/api/rules/r40' },
 				],
 			},
 		],
 	},
 	{
 		id: 'folios',
-		label: 'Folios',
-		desc: 'Transkriptionsdaten der Folioseiten',
+		label: { en: 'Folios', de: 'Folios' },
+		desc: { en: 'Transcription data of the folio pages', de: 'Transkriptionsdaten der Folioseiten' },
 		color: 'gold',
-		badge: 'Folios',
+		badge: { en: 'Folios', de: 'Folios' },
 		endpoints: [
 			{
 				id: 'api-folios',
 				method: 'GET',
 				path: '/api/folios',
-				short: 'Folio pages by quire',
-				descHtml: 'Gibt alle Folioseiten gruppiert nach Lage (Quire) zurück. Jeder Eintrag enthält das Lagelabel und die Seiten-IDs.',
+				short: { en: 'Folio pages by quire', de: 'Folioseiten nach Lage' },
+				descHtml: {
+					en: 'Returns all folio pages grouped by quire. Each entry contains the quire label and the page IDs.',
+					de: 'Gibt alle Folioseiten gruppiert nach Lage (Quire) zurück. Jeder Eintrag enthält das Lagelabel und die Seiten-IDs.',
+				},
 				params: [
-					{ name: 'lang', in: 'query', type: 'string', placeholder: 'A', desc: 'Filter: A (Quires 1–7) oder B (Quires 7–20).' },
+					{ name: 'lang', in: 'query', type: 'string', placeholder: { en: 'A', de: 'A' }, desc: { en: 'Filter: A (quires 1–7) or B (quires 7–20).', de: 'Filter: A (Quires 1–7) oder B (Quires 7–20).' } },
 				],
 				examples: [
-					{ label: 'Alle Folios / gefiltert nach Sprache', code: "curl http://localhost:5173/api/folios\ncurl 'http://localhost:5173/api/folios?lang=A'" },
+					{ label: { en: 'All folios / filtered by language', de: 'Alle Folios / gefiltert nach Sprache' }, code: "curl http://localhost:5173/api/folios\ncurl 'http://localhost:5173/api/folios?lang=A'" },
 				],
 			},
 			{
 				id: 'api-folio-slug',
 				method: 'GET',
 				path: '/api/folio/:slug',
-				short: 'Single folio page',
-				descHtml: 'Gibt den kompilierten Stand einer Folioseite zurück — denselben, den auch die UI und der Markdown-Export (<code>/folio/:slug.md</code>) anzeigen, nicht nur die Rohdaten aus dem JSON: <code>iconographic.rules</code> enthält zusätzlich automatisch abgeleitete Regelbelege — aus strukturellen Generatoren und aus Diagnose-Token-Vorkommen der Regeln (manuelle Einträge haben Vorrang), <code>iconographic.layoutStructure</code> enthält den automatisch abgeleiteten TOTUS-Hinweis, wenn alle vier Pflanzenzonen textfrei sind. Neben den Metadaten liefert die Antwort zwei Textrepräsentationen: <code>paragraphs</code> (abgeleiteter Majority-Vote-Konsens mit Tokens, Agreement-Scores) und <code>transcription</code> (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…) — beide dienen ausschließlich der Sichtprüfung, für Korpus-Aussagen bleiben trotzdem ausschließlich die lokalen Skripte maßgeblich. <code>starSide</code> (<code>left</code> als Default, oder <code>right</code>) gibt die Seite der Marginalsterne an; <code>stars</code> (Marginalsterne je Absatz mit <code>points</code> und <code>color</code>) ist <code>null</code>, außer bei Folios mit Astronomie-/Sternen-Diagrammen. 404 wenn kein JSON existiert; <code>lacuna: true</code> für physikalisch fehlende Folios.',
+				short: { en: 'Single folio page', de: 'Einzelne Folioseite' },
+				descHtml: {
+					en: 'Returns the compiled snapshot of a folio page — the same one the UI and the Markdown export (<code>/folio/:slug.md</code>) show, not just the raw JSON data: <code>iconographic.rules</code> additionally contains automatically derived rule attestations — from structural generators and from diagnostic token occurrences of the rules (manual entries take precedence), <code>iconographic.layoutStructure</code> contains the automatically derived TOTUS hint when all four plant zones are text-free. Besides the metadata, the response provides two text representations: <code>paragraphs</code> (derived majority-vote consensus with tokens, agreement scores) and <code>transcription</code> (raw interlinear mirror of voynich.nu, multilayered H/C/F/…) — both serve purely for visual inspection; for corpus statements only the local scripts remain authoritative. <code>starSide</code> (<code>left</code> as default, or <code>right</code>) gives the side of the margin stars; <code>stars</code> (margin stars per paragraph with <code>points</code> and <code>color</code>) is <code>null</code> except for folios with astronomy/star diagrams. 404 if no JSON exists; <code>lacuna: true</code> for physically missing folios.',
+					de: 'Gibt den kompilierten Stand einer Folioseite zurück — denselben, den auch die UI und der Markdown-Export (<code>/folio/:slug.md</code>) anzeigen, nicht nur die Rohdaten aus dem JSON: <code>iconographic.rules</code> enthält zusätzlich automatisch abgeleitete Regelbelege — aus strukturellen Generatoren und aus Diagnose-Token-Vorkommen der Regeln (manuelle Einträge haben Vorrang), <code>iconographic.layoutStructure</code> enthält den automatisch abgeleiteten TOTUS-Hinweis, wenn alle vier Pflanzenzonen textfrei sind. Neben den Metadaten liefert die Antwort zwei Textrepräsentationen: <code>paragraphs</code> (abgeleiteter Majority-Vote-Konsens mit Tokens, Agreement-Scores) und <code>transcription</code> (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…) — beide dienen ausschließlich der Sichtprüfung, für Korpus-Aussagen bleiben trotzdem ausschließlich die lokalen Skripte maßgeblich. <code>starSide</code> (<code>left</code> als Default, oder <code>right</code>) gibt die Seite der Marginalsterne an; <code>stars</code> (Marginalsterne je Absatz mit <code>points</code> und <code>color</code>) ist <code>null</code>, außer bei Folios mit Astronomie-/Sternen-Diagrammen. 404 wenn kein JSON existiert; <code>lacuna: true</code> für physikalisch fehlende Folios.',
+				},
 				params: [
-					{ name: 'slug', in: 'path', type: 'string', required: true, placeholder: 'f103r', desc: 'Folio-Slug, z.B. f103r.' },
+					{ name: 'slug', in: 'path', type: 'string', required: true, placeholder: { en: 'f103r', de: 'f103r' }, desc: { en: 'Folio slug, e.g. f103r.', de: 'Folio-Slug, z.B. f103r.' } },
 				],
 				examples: [
-					{ label: 'Folioseite abrufen', code: 'curl http://localhost:5173/api/folio/f103r\ncurl http://localhost:5173/api/folio/f57r' },
+					{ label: { en: 'Fetch a folio page', de: 'Folioseite abrufen' }, code: 'curl http://localhost:5173/api/folio/f103r\ncurl http://localhost:5173/api/folio/f57r' },
 				],
 			},
 		],
 	},
 	{
 		id: 'services',
-		label: 'Dienste',
-		desc: 'Übersetzung und Rückwärtstest',
+		label: { en: 'Services', de: 'Dienste' },
+		desc: { en: 'Translation and backtest', de: 'Übersetzung und Rückwärtstest' },
 		color: 'default',
-		badge: 'Dienst',
+		badge: { en: 'Service', de: 'Dienst' },
 		endpoints: [
 			{
 				id: 'api-translate',
 				method: 'GET',
 				path: '/api/translate',
-				short: 'EVA→Hebrew translation',
-				descHtml: 'Übersetzt EVA-Text ins Hebräische. Ein Satz pro Zeile, Wörter durch Leerzeichen oder <code>·</code> getrennt. Für jedes Wort wird eine Lexikon-Suche (Direkt- und Präfix-Fallback) sowie eine Grammatik-Prüfung (R41/R65/R40/D1/D2) durchgeführt. Strukturmarker am Wortende werden abgetrennt und als <code>postMarkers</code> zurückgegeben (<code>-</code> = Zeilenende, <code>=</code> = Kolophon); zeilenfinale Prognose-Terme tragen ein <code>r6</code>-Feld (<code>death</code> für sheol/shol, <code>heal</code> für or — Regel gilt für Sprache B).',
+				short: { en: 'EVA→Hebrew translation', de: 'EVA→Hebräisch-Übersetzung' },
+				descHtml: {
+					en: 'Translates EVA text into Hebrew. One sentence per line, words separated by spaces or <code>·</code>. For each word a lexicon lookup (direct and prefix fallback) as well as a grammar check (R41/R65/R40/D1/D2) is performed. Structural markers at the end of words are stripped and returned as <code>postMarkers</code> (<code>-</code> = line end, <code>=</code> = colophon); line-final prognosis terms carry an <code>r6</code> field (<code>death</code> for sheol/shol, <code>heal</code> for or — rule applies to language B).',
+					de: 'Übersetzt EVA-Text ins Hebräische. Ein Satz pro Zeile, Wörter durch Leerzeichen oder <code>·</code> getrennt. Für jedes Wort wird eine Lexikon-Suche (Direkt- und Präfix-Fallback) sowie eine Grammatik-Prüfung (R41/R65/R40/D1/D2) durchgeführt. Strukturmarker am Wortende werden abgetrennt und als <code>postMarkers</code> zurückgegeben (<code>-</code> = Zeilenende, <code>=</code> = Kolophon); zeilenfinale Prognose-Terme tragen ein <code>r6</code>-Feld (<code>death</code> für sheol/shol, <code>heal</code> für or — Regel gilt für Sprache B).',
+				},
 				params: [
-					{ name: 'text', in: 'query', type: 'string', required: true, placeholder: 'qokoldm daiin', desc: 'EVA-Text (URL-kodiert).' },
+					{ name: 'text', in: 'query', type: 'string', required: true, placeholder: { en: 'qokoldm daiin', de: 'qokoldm daiin' }, desc: { en: 'EVA text (URL-encoded).', de: 'EVA-Text (URL-kodiert).' } },
 				],
 				examples: [
-					{ label: 'EVA-Text übersetzen', code: "curl 'http://localhost:5173/api/translate?text=qokoldm+daiin'\ncurl 'http://localhost:5173/api/translate?text=sheol+daiin'" },
+					{ label: { en: 'Translate EVA text', de: 'EVA-Text übersetzen' }, code: "curl 'http://localhost:5173/api/translate?text=qokoldm+daiin'\ncurl 'http://localhost:5173/api/translate?text=sheol+daiin'" },
 				],
 			},
 			{
 				id: 'api-backtest',
 				method: 'GET',
 				path: '/api/backtest',
-				short: 'Backtest check runner',
-				descHtml: 'Führt den vollständigen Rückwärtstest aus — den Härtetest der Morphologie-Hypothese gegen echte Belege: Prüft alle Typ-I-Vorhersagen (an bereits transkribierten Folios) und Typ-II-Vorhersagen (vorab prognostizierte, zum Zeitpunkt der Vorhersage noch unbeobachtete Wortformen) gegen die Folio-Transkriptionen. Gibt aggregierte Statistiken (Pass-Quote pro Typ) und optional die Einzelergebnisse pro Vorhersage zurück. Ergebnis wird serverseitig gecached.',
+				short: { en: 'Backtest check runner', de: 'Rückwärtstest-Ausführung' },
+				descHtml: {
+					en: 'Runs the complete backtest — the stress test of the morphology hypothesis against real attestations: checks all type-I predictions (on already transcribed folios) and type-II predictions (previously predicted word forms that were still unobserved at the time of prediction) against the folio transcriptions. Returns aggregated statistics (pass rate per type) and optionally the individual results per prediction. The result is cached server-side.',
+					de: 'Führt den vollständigen Rückwärtstest aus — den Härtetest der Morphologie-Hypothese gegen echte Belege: Prüft alle Typ-I-Vorhersagen (an bereits transkribierten Folios) und Typ-II-Vorhersagen (vorab prognostizierte, zum Zeitpunkt der Vorhersage noch unbeobachtete Wortformen) gegen die Folio-Transkriptionen. Gibt aggregierte Statistiken (Pass-Quote pro Typ) und optional die Einzelergebnisse pro Vorhersage zurück. Ergebnis wird serverseitig gecached.',
+				},
 				params: [
-					{ name: 'perEntry', in: 'query', type: 'boolean', default: false, desc: 'Wenn true, werden die Einzelergebnisse pro Vorhersage mit aufgelistet.' },
+					{ name: 'perEntry', in: 'query', type: 'boolean', default: false, desc: { en: 'If true, the individual results per prediction are listed.', de: 'Wenn true, werden die Einzelergebnisse pro Vorhersage mit aufgelistet.' } },
 				],
 				examples: [
-					{ label: 'Rückwärtstest ausführen', code: 'curl http://localhost:5173/api/backtest\ncurl \'http://localhost:5173/api/backtest?perEntry=true\'' },
+					{ label: { en: 'Run the backtest', de: 'Rückwärtstest ausführen' }, code: 'curl http://localhost:5173/api/backtest\ncurl \'http://localhost:5173/api/backtest?perEntry=true\'' },
 				],
 			},
 		],
 	},
 ];
+
+/**
+ * Deep copy of the API documentation with all bilingual strings resolved to
+ * plain strings for the given locale. Matching resolved shapes: ApiCategory,
+ * ApiEndpoint, ApiParam, ApiExample.
+ *
+ * @param {'en'|'de'} locale
+ * @returns {ApiCategory[]}
+ */
+export function resolveApiData(locale) {
+	return API_CATEGORIES.map((cat) => ({
+		...cat,
+		label: cat.label[locale],
+		desc: cat.desc[locale],
+		badge: cat.badge[locale],
+		endpoints: cat.endpoints.map((ep) => ({
+			...ep,
+			short: ep.short[locale],
+			descHtml: ep.descHtml[locale],
+			params: ep.params?.map((p) => ({
+				...p,
+				desc: p.desc[locale],
+				placeholder: p.placeholder ? p.placeholder[locale] : undefined,
+			})),
+			examples: ep.examples?.map((ex) => ({ ...ex, label: ex.label[locale] })),
+		})),
+	}));
+}

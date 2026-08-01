@@ -1,5 +1,6 @@
 import { STATS } from '$lib';
-import { API_CATEGORIES } from '$lib/components/sections/api/api.data.js';
+import { resolveApiData } from '$lib/components/sections/api/api.data.js';
+import { t } from '$lib/i18n/messages.js';
 
 /**
  * @param {string} html
@@ -24,32 +25,34 @@ function code(val) {
 /** @type {import('./$types').RequestHandler} */
 export function GET({ url }) {
   const origin = url.origin;
+  const locale = url.pathname.startsWith('/de') ? 'de' : 'en';
+  const API_CATEGORIES = resolveApiData(locale);
   /** @type {string[]} */
   const lines = [];
   const L = (/** @type {string} */ s = '') => lines.push(s);
 
-  L(`# Voynich-Manuskript — JSON-API`);
+  L(`# ${t(locale, 'md.api.title')}`);
   L(`> Version ${STATS.version} (${STATS.date})`);
   L();
-  L('Diese Seite beschreibt alle JSON-Endpunkte der Voynich-Entzifferungssystem-API in einem für LLM-basierte Retrieval-Systeme optimierten Format.');
+  L(t(locale, 'md.api.intro'));
   L();
-  L('## Übersicht');
+  L(`## ${t(locale, 'md.api.overview')}`);
   L();
-  L(`Basis-URL: \`${origin}\``);
+  L(`${t(locale, 'md.api.baseUrl')}: \`${origin}\``);
   L();
-  L('| Kategorie | Endpunkte | Beschreibung |');
+  L(`| ${t(locale, 'md.api.category')} | ${t(locale, 'md.api.endpoints')} | ${t(locale, 'md.api.description')} |`);
   L('|---|---|---|');
   for (const cat of API_CATEGORIES) {
     L(`| **${cat.label}** | ${cat.endpoints.length} | ${cat.desc} |`);
   }
   L();
-  L('## Allgemeine Hinweise');
+  L(`## ${t(locale, 'md.api.general')}`);
   L();
-  L('- **CORS:** Alle Endpunkte setzen `Access-Control-Allow-Origin: *`.');
-  L('- **Content-Type:** `application/json; charset=utf-8`');
-  L('- **Fehler:** `400` bei ungültigen Parametern, `500` bei internen Fehlern. Das Fehlerobjekt enthält ein `error`-Feld.');
-  L('- **Caching:** Deterministische Endpunkte (`/api/cut`, `/api/gibberish/protocol`, `/api/gibberish/run`) cachen Ergebnisse pro `(seed, parameter)`-Kombination in einem In-Memory-Cache (max. 50 Einträge).');
-  L('- **Determinismus:** Gleicher `seed` + gleiche Parameter = identisches Ergebnis (cachebar).');
+  L(`- **CORS:** ${locale === 'de' ? 'Alle Endpunkte setzen `Access-Control-Allow-Origin: *`.' : 'All endpoints set `Access-Control-Allow-Origin: *`.'}`);
+  L(`- **Content-Type:** \`application/json; charset=utf-8\``);
+  L(`- **Fehler/Errors:** ${locale === 'de' ? '`400` bei ungültigen Parametern, `500` bei internen Fehlern. Das Fehlerobjekt enthält ein `error`-Feld.' : '`400` on invalid parameters, `500` on internal errors. The error object contains an `error` field.'}`);
+  L(`- **Caching:** ${locale === 'de' ? 'Deterministische Endpunkte (`/api/cut`, `/api/gibberish/protocol`, `/api/gibberish/run`) cachen Ergebnisse pro `(seed, parameter)`-Kombination in einem In-Memory-Cache (max. 50 Einträge).' : 'Deterministic endpoints (`/api/cut`, `/api/gibberish/protocol`, `/api/gibberish/run`) cache results per `(seed, parameter)` combination in an in-memory cache (max. 50 entries).'}`);
+  L(`- **Determinismus/Determinism:** ${locale === 'de' ? 'Gleicher `seed` + gleiche Parameter = identisches Ergebnis (cachebar).' : 'Same `seed` + same parameters = identical result (cacheable).'}`);
   L();
 
   for (const cat of API_CATEGORIES) {
@@ -67,12 +70,12 @@ export function GET({ url }) {
       L();
 
       if (ep.params?.length) {
-        L('**Parameter:**');
+        L(`**${t(locale, 'md.api.parameters')}:**`);
         L();
-        L('| Name | Typ | In | Erforderlich | Standard | Beschreibung |');
+        L(`| ${t(locale, 'md.api.name')} | ${t(locale, 'md.api.type')} | ${t(locale, 'md.api.in')} | ${t(locale, 'md.api.required')} | ${t(locale, 'md.api.default')} | ${t(locale, 'md.api.description')} |`);
         L('|---|---|---|---|---|---|');
         for (const p of ep.params) {
-          const req = p.required ? 'ja' : 'nein';
+          const req = p.required ? t(locale, 'md.api.required.yes') : t(locale, 'md.api.required.no');
           const def = p.default !== undefined ? String(p.default) : '—';
           L(`| \`${p.name}\` | ${p.type} | ${p.in} | ${req} | ${def} | ${p.desc} |`);
         }
@@ -80,14 +83,14 @@ export function GET({ url }) {
       }
 
       if (ep.responseExample) {
-        L('**Response (Beispiel):**');
+        L(`**${t(locale, 'md.api.response.example')}:**`);
         L();
         L(code(ep.responseExample));
         L();
       }
 
       if (ep.examples?.length) {
-        L('**Beispiele:**');
+        L(`**${t(locale, 'md.api.examples')}:**`);
         L();
         for (const ex of ep.examples) {
           L(`- _${ex.label}:_\n  \`\`\`\n  ${ex.code}\n  \`\`\``);
@@ -99,7 +102,7 @@ export function GET({ url }) {
 
   L('---');
   L();
-  L(`Erzeugt am ${STATS.date} aus Voynich-Entzifferungssystem v${STATS.version}.`);
+  L(t(locale, 'md.api.generated', { date: STATS.date, version: STATS.version }));
 
   return new Response(lines.join('\n'), {
     headers: {

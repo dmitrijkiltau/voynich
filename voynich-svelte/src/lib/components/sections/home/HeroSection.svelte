@@ -1,5 +1,8 @@
 <script>
-  import { HERO_CONTENT as C } from './hero.content.js';
+  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { heroContent } from './hero.content.js';
+
+  const C = $derived(heroContent(getLocale()));
 
   let { children = null } = $props();
 

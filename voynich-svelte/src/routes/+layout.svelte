@@ -1,22 +1,30 @@
 <script>
 	import '../app.css';
 	import { goto } from '$app/navigation';
+	import { browser } from '$app/environment';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
 	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
 	import LandingHeader from '$lib/components/LandingHeader.svelte';
+	import SeoLinks from '$lib/components/SeoLinks.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
+	import { setLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
-	let { children } = $props();
+	let { data, children } = $props();
 
 	function onTranslate() {
 		const el = document.getElementById('translator-tool');
 		if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-		else goto('/#translator-tool');
+		else goto(link('/#translator-tool'));
 	}
 
 	let scrollProgress = $state(0);
 	let paletteOpen = $state(false);
+
+	$effect(() => {
+		setLocale(data.locale);
+		if (browser) document.documentElement.lang = data.locale;
+	});
 
 	$effect(() => {
 		function updateProgress() {
@@ -42,7 +50,9 @@
 
 </script>
 
-<div class="reading-progress" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin="0" aria-valuemax="100" aria-label="Lesefortschritt">
+<SeoLinks />
+
+<div class="reading-progress" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin="0" aria-valuemax="100" aria-label={tt('layout.readingProgress')}>
 	<div class="reading-progress-fill" style="width: {scrollProgress}%"></div>
 </div>
 

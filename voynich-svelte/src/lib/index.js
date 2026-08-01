@@ -158,11 +158,6 @@ export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodi
 
 export const PAGE_KICKER = `Voynich-Manuskript · Version ${version}`;
 
-/** @param {string} title */
-export function pageTitle(title) {
-  return `${title} — Voynich Entzifferungssystem ${version}`;
-}
-
 export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
@@ -199,3 +194,37 @@ export const STATS = {
 
 export const PAGE_FOOTER_SUBTITLE =
   `Lexikon: ${STATS.lexicon} Einträge · Grammatikregeln: ${STATS.rules} · Rückwärtstest: ${STATS.backtestFraction}`;
+
+/** @param {'en'|'de'} locale @returns {string} */
+export function pageKicker(locale) {
+  return locale === 'de'
+    ? `Voynich-Manuskript · Version ${version}`
+    : `Voynich Manuscript · Version ${version}`;
+}
+
+/** @param {'en'|'de'} locale @param {string} title @returns {string} */
+export function pageTitle(locale, title) {
+  return locale === 'de'
+    ? `${title} — Voynich Entzifferungssystem ${version}`
+    : `${title} — Voynich Manuscript Decipherment System ${version}`;
+}
+
+/** @param {'en'|'de'} locale @returns {string} */
+export function pageFooterSubtitle(locale) {
+  const s = getStats(locale);
+  return locale === 'de'
+    ? `Lexikon: ${s.lexicon} Einträge · Grammatikregeln: ${s.rules} · Rückwärtstest: ${s.backtestFraction}`
+    : `Lexicon: ${s.lexicon} entries · Grammar rules: ${s.rules} · Backwards test: ${s.backtestFraction}`;
+}
+
+/** @param {'en'|'de'} locale @returns {typeof STATS & { backtestFraction: string, gibberishRate: string, cutTopGapMedian: string }} */
+export function getStats(locale) {
+  if (locale === 'de') return STATS;
+  return {
+    ...STATS,
+    date: 'August 2026',
+    backtestFraction: `Type I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Type II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
+    gibberishRate: '8.6% (seed 42)',
+    cutTopGapMedian: '7 (seed 42, N=300)',
+  };
+}

@@ -1,10 +1,11 @@
 <script>
 	import { pageTitle } from '$lib';
+	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { onMount } from 'svelte';
 	import PageFooter from '$lib/components/PageFooter.svelte';
 	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
 	import EndpointCard from '$lib/components/sections/api/EndpointCard.svelte';
-	import { API_CATEGORIES } from '$lib/components/sections/api/api.data.js';
+	import { resolveApiData } from '$lib/components/sections/api/api.data.js';
 
 	/** @type {string} */
 	let activeEndpoint = $state('');
@@ -12,10 +13,12 @@
 	/** @type {string} */
 	let filterText = $state('');
 
+	const categories = $derived(resolveApiData(getLocale()));
+
 	const filteredCategories = $derived.by(() => {
 		const q = filterText.trim().toLowerCase();
-		if (!q) return API_CATEGORIES;
-		return API_CATEGORIES.map((cat) => ({
+		if (!q) return categories;
+		return categories.map((cat) => ({
 			...cat,
 			endpoints: cat.endpoints.filter(
 				(ep) => ep.path.toLowerCase().includes(q) || ep.short.toLowerCase().includes(q) || cat.label.toLowerCase().includes(q)
@@ -23,7 +26,7 @@
 		})).filter((cat) => cat.endpoints.length > 0);
 	});
 
-	const totalEndpoints = API_CATEGORIES.reduce((n, cat) => n + cat.endpoints.length, 0);
+	const totalEndpoints = $derived(categories.reduce((n, cat) => n + cat.endpoints.length, 0));
 
 	/** @param {string} id */
 	function scrollToSection(id) {
@@ -86,29 +89,29 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle('API')}</title>
-	<meta name="description" content="JSON-API für das Voynich-Manuskript — alle Endpunkte dokumentiert, mit Live-Test direkt im Browser." />
+	<title>{pageTitle(getLocale(), tt('api.page.title'))}</title>
+	<meta name="description" content={tt('api.page.desc')} />
 </svelte:head>
 
 <div class="api-shell">
-	<aside class="api-sidebar" aria-label="API-Endpunkte">
+	<aside class="api-sidebar" aria-label={tt('api.endpoints.sub')}>
 		<ApiSidebar categories={filteredCategories} {activeEndpoint} bind:filterText onSelect={scrollToSection} />
 	</aside>
 
 	<main class="api-main">
 		<section class="api-overview" id="api-overview">
 			<h1 class="overview-title">API</h1>
-			<p class="overview-sub">{totalEndpoints} JSON-Endpunkte — dokumentiert und live testbar</p>
+			<p class="overview-sub">{totalEndpoints} {tt('api.endpoints.sub')}</p>
 
-			<p class="overview-intro">Die Voynich-Entzifferungssystem-Anwendung stellt JSON-API-Endpunkte zur Verfügung. Alle Endpunkte geben <code>Content-Type: application/json</code> zurück und setzen <code>Access-Control-Allow-Origin: *</code>. Jeder Endpunkt kann direkt in dieser Dokumentation ausgeführt werden — ohne externes Tool.</p>
+			<p class="overview-intro">{@html tt('api.overview.intro')}</p>
 
-			<h2 class="ep-h">Allgemeine Hinweise</h2>
+			<h2 class="ep-h">{tt('api.general')}</h2>
 			<table class="dt api-table">
 				<tbody>
-					<tr><td>CORS</td><td>Alle Endpunkte setzen <code>Access-Control-Allow-Origin: *</code>.</td></tr>
-					<tr><td>Caching</td><td>Deterministische Endpunkte (<code>/api/cut</code>, <code>/api/gibberish/protocol</code>, <code>/api/gibberish/run</code>) cachen Ergebnisse pro <code>(seed, parameter)</code>-Kombination in einem In-Memory-Cache (max. 50 Einträge).</td></tr>
-					<tr><td>Content-Type</td><td><code>application/json; charset=utf-8</code></td></tr>
-					<tr><td>Fehler</td><td><code>400</code> bei ungültigen Parametern, <code>500</code> bei internen Fehlern. Das Fehlerobjekt enthält ein <code>error</code>-Feld.</td></tr>
+					<tr><td>CORS</td><td>{@html tt('api.generalTable.cors')}</td></tr>
+					<tr><td>Caching</td><td>{@html tt('api.generalTable.caching')}</td></tr>
+					<tr><td>Content-Type</td><td>{@html tt('api.generalTable.contentType')}</td></tr>
+					<tr><td>{tt('api.generalTable.errors.label')}</td><td>{@html tt('api.generalTable.errors')}</td></tr>
 				</tbody>
 			</table>
 		</section>
@@ -121,7 +124,7 @@
 				{/each}
 			</section>
 		{:else}
-			<p class="no-results">Keine Endpunkte gefunden für „{filterText}“.</p>
+			<p class="no-results">{tt('api.noResults', { q: filterText })}</p>
 		{/each}
 
 		<PageFooter />

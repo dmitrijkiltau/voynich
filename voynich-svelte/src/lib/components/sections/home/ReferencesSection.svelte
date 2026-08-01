@@ -5,7 +5,10 @@
 	import Carousel from '$lib/components/Carousel.svelte';
 	import { isConf5, toStars } from '$lib';
 	import { folioSlug } from '$lib/eva-utils.js';
-	import { REFERENCES_CONTENT as C } from './references.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { referencesContent } from './references.content.js';
+
+	const C = $derived(referencesContent(getLocale()));
 
 	let { onInsert } = $props();
 

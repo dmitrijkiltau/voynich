@@ -15,10 +15,11 @@ import { createRng } from './components/sections/home/gibberish.utils.js';
 import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './components/sections/validierung/cut.utils.js';
 import { runGenerativeCutProtocol, computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
-import { SUMMARY_CONTENT } from './components/sections/home/summary.content.js';
-import { METHODOLOGY_CONTENT } from './components/sections/methodology/methodology.content.js';
-import { REFERENCES_CONTENT } from './components/sections/home/references.content.js';
-import { WORD_CLASSES_CONTENT } from './components/sections/methodology/word-classes.content.js';
+import { summaryContent } from './components/sections/home/summary.content.js';
+import { methodologyContent } from './components/sections/methodology/methodology.content.js';
+import { referencesContent } from './components/sections/home/references.content.js';
+import { wordClassesContent } from './components/sections/methodology/word-classes.content.js';
+import { docChrome } from './components/sections/decipherment/doc.chrome.js';
 import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _derivedStats, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
 
 const CUT_SEED = 42;
@@ -52,41 +53,41 @@ function tbl(headers, rows) {
   ].join('\n') + '\n';
 }
 
-const _MD_SECTIONS = [
-  { id: 'abstract',        label: 'Zusammenfassung' },
-  { id: 'methodology',     label: 'Methodik' },
-  { id: 'mapping',         label: 'Zeichenmapping' },
-  { id: 'lexicon',         label: 'Lexikon' },
-  { id: 'grammar',         label: 'Grammatik' },
-  { id: 'rules',           label: 'Grammatikregeln' },
-  { id: 'backwards-test',  label: 'Rückwärtstest' },
-  { id: 'gibberish',       label: 'Gibberish-Test' },
-  { id: 'references',      label: 'Referenzen' },
-  { id: 'word-classes',    label: 'Wortklassen' },
-  { id: 'language-a',      label: 'Sprache A' },
-  { id: 'margin-stars',    label: 'Randsterne' },
-  { id: 'cut',             label: 'CUT-Test' },
-  { id: 'open-problems',   label: 'Offene Probleme' },
+const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
+/** @type {Array<keyof import('./components/sections/decipherment/doc.chrome.js').DocChrome['sections']>} */
+const _SECTIONS = [
+  'abstract', 'methodology', 'mapping', 'lexicon', 'grammar', 'rules',
+  'backwardsTest', 'gibberish', 'references', 'wordClasses', 'languageA',
+  'marginStars', 'cut', 'openProblems',
 ];
-const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'];
-const TOC = _MD_SECTIONS.map((s, i) => `${_ROM[i]}. ${s.label}`);
 
-export function generateMarkdown() {
+/**
+ * Generate the full decipherment-system document as Markdown.
+ * @param {'en'|'de'} [locale]
+ */
+export function generateMarkdown(locale = 'de') {
+  const L = docChrome(locale);
+  const SC = summaryContent(locale);
+  const MC = methodologyContent(locale);
+  const RC = referencesContent(locale);
+  const WC = wordClassesContent(locale);
+
   const s = /** @type {string[]} */([]);
   const line = (t = '') => s.push(t);
   const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
+  const TOC = _SECTIONS.map((id, i) => `${_ROM[i]}. ${L.sections[id]}`);
 
   // ── Title ──────────────────────────────────────────────────────
-  h(1, 'Voynich-Manuskript — Formales Entzifferungssystem');
-  line(`**EVA → Hebräisch-Aramäisch · Version ${STATS.version} · ${STATS.date}**`);
+  h(1, L.title);
+  line(`**${L.subtitle(STATS.version, STATS.date)}**`);
   line();
-  line(`Sprachen A & B · Folios ${STATS.foliosAll}`);
+  line(L.languages(STATS.foliosAll));
   line();
   line('---');
   line();
 
   // ── TOC ────────────────────────────────────────────────────────
-  h(2, 'Inhaltsangabe');
+  h(2, L.toc);
   line();
   for (const item of TOC) line(`- ${item}`);
   line();
@@ -94,43 +95,43 @@ export function generateMarkdown() {
   line();
 
   // ── I. Zusammenfassung ─────────────────────────────────────────
-  h(2, `I. ${SUMMARY_CONTENT.title}`);
+  h(2, `I. ${SC.title}`);
   line();
-  line(SUMMARY_CONTENT.abstract);
+  line(SC.abstract);
   line();
-  line(SUMMARY_CONTENT.hypothesis);
+  line(SC.hypothesis);
   line();
-  line(`**Korrekturen in v${STATS.version}:**`);
+  line(L.corrections(STATS.version));
   line();
   for (const change of STATS.changelog) line(`- ${change}`);
   line();
-  h(3, 'Kernbefunde');
+  h(3, L.keyFindings);
   line();
-  s.push(tbl(['Eigenschaft', 'Wert'], [
-    ['Identifizierte Sprache', 'Mischna-Hebräisch / Jüdisch-Aramäisch'],
-    ['Texttyp', 'Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis)'],
-    ['Analysierte Folios', STATS.foliosAll],
-    ['Bestätigte Wörter', `${STATS.lexicon} (★★★ oder höher)`],
-    ['Rückwärtstest', `Typ I (genuine Vorhersagen): ${_numI} (${_pctI}%) · Typ II (interne Kohärenz): ${_numII} (${_pctII}%) · 0 Falsch-Positive`],
-    ['Sprache A Anker', `${STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
-    ['Grammatikregeln', `${RULES.length} (${STATS.validatedRules} validiert + ${RULES.length - STATS.validatedRules} Kandidaten)`],
+  s.push(tbl([L.sumProp, L.sumValue], [
+    [L.identifiedLanguage, L.mishnaHebrew],
+    [L.textType, L.textTypeValue],
+    [L.analyzedFolios, STATS.foliosAll],
+    [L.confirmedWords, `${STATS.lexicon} (★★★ oder höher)`],
+    [L.backtestRow, `Typ I (genuine Vorhersagen): ${_numI} (${_pctI}%) · Typ II (interne Kohärenz): ${_numII} (${_pctII}%) · 0 Falsch-Positive`],
+    [L.langAAnchor, `${STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
+    [L.grammarRulesRow, `${RULES.length} (${STATS.validatedRules} validiert + ${RULES.length - STATS.validatedRules} Kandidaten)`],
   ]));
   line();
 
   // ── II. Methodik ───────────────────────────────────────────────
-  h(2, `II. ${METHODOLOGY_CONTENT.title}`);
+  h(2, `II. ${MC.title}`);
   line();
-  h(3, METHODOLOGY_CONTENT.backwardsTest.title);
+  h(3, MC.backwardsTest.title);
   line();
-  line(METHODOLOGY_CONTENT.backwardsTest.description);
+  line(MC.backwardsTest.description);
   line();
-  h(3, METHODOLOGY_CONTENT.confidence.title);
+  h(3, MC.confidence.title);
   line();
   s.push(tbl(
-    [METHODOLOGY_CONTENT.confidence.confidenceStars, METHODOLOGY_CONTENT.confidence.label, METHODOLOGY_CONTENT.confidence.criteria],
+    [MC.confidence.confidenceStars, MC.confidence.label, MC.confidence.criteria],
     CONFIDENCE_SCALE.map(c => [c.confidenceStars, c.label, c.criteria])));
   line();
-  h(3, METHODOLOGY_CONTENT.anchorFolios.title);
+  h(3, MC.anchorFolios.title);
   line();
   for (const anchor of ANCHOR_FOLIOS) {
     line(`**${anchor.folio} — ${anchor.subtitle}:** ${anchor.desc}`);
@@ -139,127 +140,127 @@ export function generateMarkdown() {
   }
 
   // ── III. Zeichenmapping ────────────────────────────────────────
-  h(2, 'III. Zeichenmapping EVA → Hebräisch');
+  h(2, `III. ${L.mappingTitle}`);
   line();
-  line('Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeichen ist eindeutig einem hebräischen Äquivalent zugeordnet.');
+  line(L.mappingIntro);
   line();
   for (const m of MAPPING) {
-    h(3, `Zeichenmapping: ${m.eva}`);
+    h(3, L.mappingEntryTitle(m.eva));
     line();
-    line(`- **EVA-Zeichen:** ${m.eva}`);
-    line(`- **Hebräisches Zeichen:** ${m.heb}`);
-    line(`- **Name / Funktion:** ${m.name}`);
+    line(`- **${L.evaChar}:** ${m.eva}`);
+    line(`- **${L.hebChar}:** ${m.heb}`);
+    line(`- **${L.colNameFn}:** ${m.name}`);
     line();
   }
-  line('**Morphologische Präfixe** — greedy-sortiert (längste zuerst):');
+  line(L.morphPrefixesNote);
   line();
   for (const p of PREFIXES) {
-    h(3, `Morphologisches Präfix: ${p.eva}`);
+    h(3, L.morphPrefixTitle(p.eva));
     line();
-    line(`- **EVA-Präfix:** ${p.eva}`);
-    line(`- **Hebräisch:** ${p.heb}`);
-    line(`- **Bedeutung / Funktion:** ${p.de}`);
+    line(`- **${L.evaPrefix}:** ${p.eva}`);
+    line(`- **${L.hebrewCol}:** ${p.heb}`);
+    line(`- **${L.meaningFn}:** ${p.de}`);
     line();
   }
-  line('**R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.');
+  line(L.r2ext);
   line();
 
   // ── IV. Lexikon ────────────────────────────────────────────────
-  h(2, `IV. Bestätigtes Lexikon (${STATS.lexicon} Einträge)`);
+  h(2, `IV. ${L.lexiconTitle(STATS.lexicon)}`);
   line();
-  line('Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.');
+  line(L.lexiconIntro);
   line();
 
   for (const e of _allLexEntries) {
     const typLabel = e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43 Kandidat)' : '');
-    h(3, `Lexikoneintrag: ${e.eva}`);
+    h(3, L.lexiconEntryTitle(e.eva));
     line();
-    line(`- **Wort (EVA-Transkription):** ${e.eva}`);
-    line(`- **Hebräische Entsprechung:** ${e.heb}`);
-    line(`- **Typ:** ${typLabel}`);
-    if (e.morph) line(`- **Morphologie:** ${e.morph}`);
-    line(`- **Bedeutung:** ${_ragDe(e)}`);
-    line(`- **Linguistischer Kontext:** ${_ragContext(e)}`);
-    line(`- **Sprachschicht:** ${e.layer || 'Nicht zugewiesen / Unbekannt'}`);
-    line(`- **Anker-Status:** ${e.isAnchor ? 'Anker-Typ I' : 'Kein Anker'}`);
-    line(`- **Folio-Referenz:** ${e.evidence || e.anchorFolio || '—'}`);
-    if (_ALIAS_REVERSE[e.eva]?.length) line(`- **Aliase:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
-    line(`- **Zugehörige Regeln:** ${getLexiconRules(e).join(', ') || '—'}`);
-    line(`- **Konfidenz-Bewertung:** ${e.confidenceStars}`);
-    if (e.corpusType) line(`- **Korpus:** ${e.corpusType}${e.corpusNote ? ` (${e.corpusNote})` : ''}`);
+    line(`- **${L.wordEva}:** ${e.eva}`);
+    line(`- **${L.hebrewEquivalent}:** ${e.heb}`);
+    line(`- **${L.typCol}:** ${typLabel}`);
+    if (e.morph) line(`- **${L.morphology}:** ${e.morph}`);
+    line(`- **${L.meaningCol}:** ${_ragDe(e)}`);
+    line(`- **${L.linguisticContext}:** ${_ragContext(e)}`);
+    line(`- **${L.layerCol}:** ${e.layer || L.notAssigned}`);
+    line(`- **${L.anchorStatus}:** ${e.isAnchor ? L.anchorTypeI : L.noAnchor}`);
+    line(`- **${L.folioRef}:** ${e.evidence || e.anchorFolio || '—'}`);
+    if (_ALIAS_REVERSE[e.eva]?.length) line(`- **${L.aliasesCol}:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
+    line(`- **${L.relatedRules}:** ${getLexiconRules(e).join(', ') || '—'}`);
+    line(`- **${L.confidenceCol}:** ${e.confidenceStars}`);
+    if (e.corpusType) line(`- **${L.corpusCol}:** ${e.corpusType}${e.corpusNote ? ` (${e.corpusNote})` : ''}`);
     const nn = NEIGHBOR_INDEX[e.eva];
     if (nn) {
       const leftStr = Object.entries(nn.left).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w, c]) => `${w} (×${c})`).join(', ');
       const rightStr = Object.entries(nn.right).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w, c]) => `${w} (×${c})`).join(', ');
-      line(`- **Linke Nachbarn (Top 8):** ${leftStr || '—'}`);
-      line(`- **Rechte Nachbarn (Top 8):** ${rightStr || '—'}`);
+      line(`- **${L.leftNeighbors}:** ${leftStr || '—'}`);
+      line(`- **${L.rightNeighbors}:** ${rightStr || '—'}`);
     }
     line();
   }
 
   // ── V. Grammatik ──────────────────────────────────────────────
-  h(2, 'V. Grammatik — Präfixe, Suffixe & Schemata');
+  h(2, `V. ${L.grammarTitle}`);
   line();
-  line('**Präfix-System**');
+  line(L.prefixSystemNote);
   line();
   for (const r of GRAMMAR_PREFIXES) {
-    h(3, `Grammatik-Präfix: ${r.eva}`);
+    h(3, L.grammarPrefixTitle(r.eva));
     line();
-    line(`- **EVA-Präfix:** ${r.eva}`);
-    line(`- **Hebräisch:** ${r.heb}`);
-    line(`- **Funktion:** ${r.fn}`);
-    line(`- **Beispiel (EVA):** ${r.ex_eva}`);
-    line(`- **Beispiel (Hebräisch):** ${r.ex_heb}`);
-    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
+    line(`- **${L.evaPrefix}:** ${r.eva}`);
+    line(`- **${L.hebrewCol}:** ${r.heb}`);
+    line(`- **${L.fnCol}:** ${r.fn}`);
+    line(`- **${L.exampleEva}:** ${r.ex_eva}`);
+    line(`- **${L.exampleHeb}:** ${r.ex_heb}`);
+    line(`- **${L.confidenceCol}:** ${r.confidenceStars}`);
     line();
   }
-  line('**Suffix-System**');
+  line(L.suffixSystemNote);
   line();
   for (const r of GRAMMAR_SUFFIXES) {
-    h(3, `Grammatik-Suffix: ${r.eva}`);
+    h(3, L.grammarSuffixTitle(r.eva));
     line();
-    line(`- **EVA-Suffix:** ${r.eva}`);
-    line(`- **Hebräisch:** ${r.heb}`);
-    line(`- **Funktion:** ${r.fn}`);
-    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
+    line(`- **${L.evaSuffix}:** ${r.eva}`);
+    line(`- **${L.hebrewCol}:** ${r.heb}`);
+    line(`- **${L.fnCol}:** ${r.fn}`);
+    line(`- **${L.confidenceCol}:** ${r.confidenceStars}`);
     line();
   }
-  line('**Verb-Paradigma y+k+[Terminus] — 6 bestätigt + 3 Kandidaten**');
+  line(`**${L.verbParadigmTitle}**`);
   line();
   for (const r of VERB_PARADIGM) {
-    h(3, `Verb-Paradigma: ${r.eva}`);
+    h(3, L.verbParadigmEntryTitle(r.eva));
     line();
-    line(`- **EVA:** ${r.eva}`);
-    line(`- **Hebräisch:** ${r.heb}`);
-    line(`- **Bedeutung:** ${r.de}`);
-    line(`- **Erstbeleg:** ${r.folio}`);
-    if (r.negative) line(`- **Prognose-Typ:** Negativ (Scheol-Richtung)`);
-    line(`- **Status:** ${r.candidate ? 'R43 Kandidat' : 'Bestätigt'}`);
-    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
+    line(`- **${L.evaCol}:** ${r.eva}`);
+    line(`- **${L.hebrewCol}:** ${r.heb}`);
+    line(`- **${L.meaningCol}:** ${r.de}`);
+    line(`- **${L.firstAttestation}:** ${r.folio}`);
+    if (r.negative) line(`- **${L.prognosisType}:** ${L.negativePrognosis}`);
+    line(`- **${L.statusCol}:** ${r.candidate ? L.r43Candidate : L.confirmedCol}`);
+    line(`- **${L.confidenceCol}:** ${r.confidenceStars}`);
     line();
   }
-  h(3, 'Prognose-Schemata');
+  h(3, L.prognosisSchemas);
   line();
-  line('**Quire A (Kräuter, Sprache A):** Symptom (links) ‡ {plant} ‡ Therapie (rechts) → sheol/or (Prognose) → = (Kolophon)');
+  line(L.quireA('plant'));
   line();
-  line('**Quire T / Sprache B:** daiin (Urteil) → shedy+X → Befund (ckhy/dal/dam) → lchedy (Therapieziel) → sheol/or (Prognose)');
+  line(L.quireT);
   line();
 
   // ── VI. Grammatikregeln ───────────────────────────────────────
-  h(2, 'VI. Grammatikregeln');
+  h(2, `VI. ${L.sections.rules}`);
   line();
   const candidates = RULES.length - STATS.validatedRules;
   const fiveStars = RULES.filter(r => r.confidenceStars === 5).length;
   const ratio = candidates > 0 ? (STATS.validatedRules / candidates).toFixed(2).replace('.', ',') : '—';
-  line(`${RULES.length} Regeln gesamt: **${STATS.validatedRules} validiert** (≥ 2 unabhängige Belege) + **${candidates} Kandidaten** · ${fiveStars} Regeln ★★★★★ · Verhältnis ${ratio}:1 (Ziel ≥ 1,5:1)`);
+  line(L.rulesIntro(RULES.length, STATS.validatedRules, candidates, fiveStars, ratio));
   line();
   for (const r of RULES) {
-    h(3, `Regel ${r.id}`);
+    h(3, L.ruleTitle(r.id));
     line();
-    line(`- **Regel-ID:** ${r.id}`);
-    line(`- **Status:** ${r.status === 'kandidat' ? 'Kandidat' : 'Validiert'}`);
-    line(`- **Name / Fokus:** ${stripHtml(r.focus)}`);
-    line(`- **Formale Syntax und Bedingung:** ${stripHtml(r.syntax)}`);
+    line(`- **${L.ruleId}:** ${r.id}`);
+    line(`- **${L.statusCol}:** ${r.status === 'kandidat' ? L.ruleStatusCandidate : L.ruleStatusValidated}`);
+    line(`- **${L.nameFocus}:** ${stripHtml(r.focus)}`);
+    line(`- **${L.formalSyntax}:** ${stripHtml(r.syntax)}`);
     {
       const _evByFolio = new Map();
       for (const ev of r.folioEvidence) {
@@ -280,13 +281,13 @@ export function generateMarkdown() {
         _idx++;
       }
       if (r.notes) _evParts.push(stripHtml(r.notes));
-      line(`- **Empirische Evidenz:** ${_evParts.join(' · ')}`);
+      line(`- **${L.empiricalEvidence}:** ${_evParts.join(' · ')}`);
     }
-    line(`- **Konfidenz-Bewertung:** ${r.confidenceStars}`);
-    if (r.corpus) line(`- **Korpus:** ${r.corpus}`);
+    line(`- **${L.confidenceCol}:** ${r.confidenceStars}`);
+    if (r.corpus) line(`- **${L.corpusCol}:** ${r.corpus}`);
     line();
   }
-  line('**Zurückgezogene Regeln:**');
+  line(`**${L.retiredRules}**`);
   line();
   for (const rr of RETIRED_RULES) {
     line(`- **${rr.id}:** ${rr.reason}`);
@@ -294,51 +295,51 @@ export function generateMarkdown() {
   line();
 
   // ── VII. Rückwärtstest ────────────────────────────────────────
-  h(2, 'VII. Rückwärtstest-Statistik');
+  h(2, `VII. ${L.backtestTitle}`);
   line();
-  line(`${STATS.backtestTotal} hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.`);
+  line(L.backtestIntro(STATS.backtestTotal));
   line();
-  s.push(tbl(['Kategorie', 'Ergebnis'], _derivedStats.map(st => [st.label, st.num])));
+  s.push(tbl([L.colCategory, L.colResult], _derivedStats.map(st => [st.label, st.num])));
   line();
-  line(`**Typ I — Genuine Vorhersagen (${_numI} · ${_pctI}%)**`);
+  line(`**${L.typeI(_numI, _pctI)}**`);
   line();
   for (const t of TESTED.filter(t => t.type === 'I')) {
-    h(3, `Rückwärtstest Typ I: ${t.pred}`);
+    h(3, L.backtestEntryI(t.pred));
     line();
-    line(`- **Vorhersage (EVA):** ${t.pred}`);
-    line(`- **Hebräisch:** ${t.heb}`);
+    line(`- **${L.predictionEva}:** ${t.pred}`);
+    line(`- **${L.hebrewCol}:** ${t.heb}`);
     const resultI = t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
-    const snapshotI = t.result ? ' _(Snapshot v7.4)_' : '';
-    line(`- **Befund:** ${resultI}${snapshotI}`);
-    line(`- **Kontext:** ${t.context}`);
-    line(`- **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)`);
+    const snapshotI = t.result ? L.snapshot : '';
+    line(`- **${L.finding}:** ${resultI}${snapshotI}`);
+    line(`- **${L.colContext}:** ${t.context}`);
+    line(`- **${L.colClass}:** ${L.typeIClass}`);
     const corpusI = t.corpus ?? deriveCheckCorpus(t.checks);
-    if (corpusI) line(`- **Korpus:** ${corpusI}`);
+    if (corpusI) line(`- **${L.corpusCol}:** ${corpusI}`);
     line();
   }
-  line(`**Typ II — Interne Kohärenz (${_numII} · ${_pctII}%)**`);
+  line(`**${L.typeII(_numII, _pctII)}**`);
   line();
   for (const t of TESTED.filter(t => t.type === 'II')) {
-    h(3, `Rückwärtstest Typ II: ${t.pred}`);
+    h(3, L.backtestEntryII(t.pred));
     line();
-    line(`- **Vorhersage (EVA):** ${t.pred}`);
-    line(`- **Hebräisch:** ${t.heb}`);
-    line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
-    line(`- **Kontext:** ${t.context}`);
-    line(`- **Klasse:** Typ II — Interne Kohärenz`);
+    line(`- **${L.predictionEva}:** ${t.pred}`);
+    line(`- **${L.hebrewCol}:** ${t.heb}`);
+    line(`- **${L.finding}:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
+    line(`- **${L.colContext}:** ${t.context}`);
+    line(`- **${L.colClass}:** ${L.typeIIClass}`);
     const corpusII = t.corpus ?? deriveCheckCorpus(t.checks);
-    if (corpusII) line(`- **Korpus:** ${corpusII}`);
+    if (corpusII) line(`- **${L.corpusCol}:** ${corpusII}`);
     line();
   }
 
   // ── VIII. Gibberish-Test ────────────────────────────────────────────
-  h(2, 'VIII. Gibberish-Test');
+  h(2, `VIII. ${L.gibberishTitle}`);
   line();
-  line('Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Zielkorridor: ≤ 10 % strukturelle Falsch-Positive.');
+  line(L.gibberishIntro);
   line();
-  line('**Seed:** 42 (vollständig reproduzierbar — jeder identische Lauf erzeugt exakt dieselben Pseudowörter)');
+  line(L.gibberishSeed);
   line();
-  line('**Parameter:** 10 Läufe × 50 Wörter/Lauf · GPA-1 Hapax-Filter aktiv · Abbruchschwelle > 15 % · Warnzone 11–15 % · Zielkorridor ≤ 10 %');
+  line(L.gibberishParams);
   line();
 
   {
@@ -355,80 +356,80 @@ export function generateMarkdown() {
     const deltaH_grammatik = +(deltaH_total - deltaH_bias).toFixed(3);
     const entropyAligned = Math.abs(deltaH_grammatik) <= 0.2;
 
-    h(3, 'Protokoll — Einzelläufe');
+    h(3, L.protocolTitle);
     line();
     s.push(tbl(
-      ['Lauf', 'Wörter', 'FP-Rate', '★★★ FP', 'Lex.-Treffer', '★★ (Deckel)', 'Ungültig (R41)', 'D1', 'D2'],
+      [L.colRun, L.colWords, L.colFpRate, '★★★ FP', L.colLexHits, L.cappedCol, L.colInvalid, 'D1', 'D2'],
       r.runs.map(run => [run.run, run.total, `${run.fpRate} %`, run.passed, run.lexhits, run.capped, run.invalid, run.d1count, run.d2count]),
     ));
     line();
 
-    h(3, 'Deskriptive Statistik');
+    h(3, L.descStats);
     line();
-    s.push(tbl(['Kennzahl', 'Wert'], [
-      ['Mittelwert', `${r.mean.toFixed(1)} %`],
-      ['Standardabweichung', `±${r.sd.toFixed(1)} %`],
-      ['Minimum', `${r.min} %`],
-      ['Maximum', `${r.max} %`],
-      ['Läufe über Abbruchschwelle (> 15 %)', `${overAbbruch} / 10`],
-      ['Läufe in Warnzone (11–15 %)', `${inWarnzone} / 10`],
-      ['Läufe im Zielkorridor (≤ 10 %)', `${inZielkorr} / 10`],
-      ['Abstand Mittelwert → Abbruchschwelle (15 %)', `${abstand} PP`],
+    s.push(tbl([L.colMetric, L.colValue], [
+      [L.mean, `${r.mean.toFixed(1)} %`],
+      [L.stdDev, `±${r.sd.toFixed(1)} %`],
+      [L.minimum, `${r.min} %`],
+      [L.maximum, `${r.max} %`],
+      [L.runsOverAbort, `${overAbbruch} / 10`],
+      [L.runsInWarn, `${inWarnzone} / 10`],
+      [L.runsInTarget, `${inZielkorr} / 10`],
+      [L.distanceMean, `${abstand} PP`],
     ]));
     line();
 
-    h(3, 'Entropie-Benchmark');
+    h(3, L.entropyBenchmark);
     line();
-    s.push(tbl(['Kennzahl', 'Wert'], [
-      ['H synthetisch (Graphem, GPA-1 gefiltert)', `${r.meanGraphH.toFixed(2)} bit`],
-      ['H synthetisch roh (ohne GPA-1)', `${r.meanGraphH_raw.toFixed(2)} bit`],
-      ['H Manuskript (Referenz, Landini 2001)', '3.60 bit'],
-      ['H Wort (Entropie)', `${r.meanWordH.toFixed(2)} bit`],
-      ['ΔH gesamt (gefiltert − Manuskript)', `${deltaH_total >= 0 ? '+' : ''}${deltaH_total} bit`],
-      ['ΔH GPA-1-Bias (roh − Manuskript)', `${deltaH_bias >= 0 ? '+' : ''}${deltaH_bias} bit`],
-      ['ΔH Grammatik (gesamt − Bias)', `${deltaH_grammatik >= 0 ? '+' : ''}${deltaH_grammatik} bit`],
-      ['Entropie im Toleranzband (±0.2 bit)', entropyAligned ? 'Ja' : 'Nein'],
-      ['H2 synthetisch (Graphem, Konditionalentropie)', `${r.meanGraphH2.toFixed(2)} bit`],
-      ['H2 Manuskript (Referenz)', '2.122 bit'],
-      ['ΔH2 (synthetisch − Manuskript)', `${(+r.meanGraphH2 - 2.122) >= 0 ? '+' : ''}${(+r.meanGraphH2 - 2.122).toFixed(3)} bit`],
+    s.push(tbl([L.colMetric, L.colValue], [
+      [L.hSynthetic, `${r.meanGraphH.toFixed(2)} bit`],
+      [L.hSyntheticRaw, `${r.meanGraphH_raw.toFixed(2)} bit`],
+      [L.hManuscript, '3.60 bit'],
+      [L.hWord, `${r.meanWordH.toFixed(2)} bit`],
+      [L.deltaHTotalRow, `${deltaH_total >= 0 ? '+' : ''}${deltaH_total} bit`],
+      [L.deltaHBiasRow, `${deltaH_bias >= 0 ? '+' : ''}${deltaH_bias} bit`],
+      [L.deltaHGrammarRow, `${deltaH_grammatik >= 0 ? '+' : ''}${deltaH_grammatik} bit`],
+      [L.entropyBand, entropyAligned ? L.yes : L.no],
+      [L.h2Synthetic, `${r.meanGraphH2.toFixed(2)} bit`],
+      [L.h2Manuscript, '2.122 bit'],
+      [L.deltaH2Row, `${(+r.meanGraphH2 - 2.122) >= 0 ? '+' : ''}${(+r.meanGraphH2 - 2.122).toFixed(3)} bit`],
     ]));
     line();
 
-    h(3, 'Generator-Validierung');
+    h(3, L.genValidation);
     line();
-    s.push(tbl(['Kennzahl', 'Generiert', 'Corpus', 'Δ'], [
-      ['∅ Wortlänge', r.genValidation.genMeanLength.toFixed(2), r.genValidation.corpusMeanLength.toFixed(2), `${r.genValidation.lengthDelta >= 0 ? '+' : ''}${r.genValidation.lengthDelta.toFixed(2)}`],
-      ['H Graphem', `${r.genValidation.genEntropy.toFixed(3)} bit`, `${r.genValidation.corpusEntropy.toFixed(3)} bit`, `${r.genValidation.entropyDelta >= 0 ? '+' : ''}${r.genValidation.entropyDelta.toFixed(3)} bit`],
+    s.push(tbl([L.colMetric, L.colGenerated, L.colCorpus, L.colDelta], [
+      [L.meanWordLength, r.genValidation.genMeanLength.toFixed(2), r.genValidation.corpusMeanLength.toFixed(2), `${r.genValidation.lengthDelta >= 0 ? '+' : ''}${r.genValidation.lengthDelta.toFixed(2)}`],
+      [L.hGrapheme, `${r.genValidation.genEntropy.toFixed(3)} bit`, `${r.genValidation.corpusEntropy.toFixed(3)} bit`, `${r.genValidation.entropyDelta >= 0 ? '+' : ''}${r.genValidation.entropyDelta.toFixed(3)} bit`],
     ]));
     line();
-    line('_Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und dem echten Corpus. Kein Testkriterium — nur Generator-Diagnose._');
+    line(L.genNote);
     line();
 
-    h(3, 'Befund');
+    h(3, L.verdict);
     line();
     if (failProtocol) {
-      line(`⚠ **Protokoll NICHT BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Abbruchschwelle 15 % überschritten. Weitere Verschärfung von R40 v2 oder zusätzliche Regeln erforderlich.`);
+      line(L.verdictFail(r.mean.toFixed(1)));
     } else if (warnProtocol) {
-      line(`⚠ **Protokoll BESTANDEN MIT WARNUNG:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Warnzone (11–15 %). Systembeobachtung aktiv; keine Sofortmaßnahme erforderlich.`);
+      line(L.verdictWarn(r.mean.toFixed(1)));
     } else {
-      line(`✓ **Protokoll BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)} % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.`);
+      line(L.verdictOk(r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)));
     }
     if (entropyAligned) {
-      line(`✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = ${deltaH_grammatik} bit — Toleranzband ±0.2 bit eingehalten. Die Grammatikregeln erklären die statistische Kompression.`);
+      line(L.entropyOk(String(deltaH_grammatik)));
     } else {
-      line(`⚠ **Entropie-Validierung AUSSTEHEND:** ΔH Grammatik = ${deltaH_grammatik} bit — Toleranzband ±0.2 bit nicht erreicht.`);
+      line(L.entropyPending(String(deltaH_grammatik)));
     }
   }
   line();
 
   // ── IX. Referenz-Sequenzen ───────────────────────────────────
-  h(2, 'IX. Verankerte Referenz-Sequenzen');
+  h(2, `IX. ${L.refsTitle}`);
   line();
-  line(REFERENCES_CONTENT.intro);
+  line(RC.intro);
   line();
   for (const ref of REFS) {
     const badge = ('badge' in ref && ref.badge) ? ` (${ref.badge})` : '';
-    h(3, `${ref.id} · ${ref.folio} — ${ref.title}${badge}`);
+    h(3, L.refEntryTitle(ref.id, ref.folio, ref.title, badge));
     line();
     if (ref.sides) {
       for (const side of ref.sides) {
@@ -449,224 +450,230 @@ export function generateMarkdown() {
   }
 
   // ── X. Wortklassen ───────────────────────────────────────────
-  h(2, 'X. Wortklassen-System');
+  h(2, `X. ${L.wordClassesTitle}`);
   line();
-  line(WORD_CLASSES_CONTENT.intro);
+  line(WC.intro);
   line();
   for (const c of CLASSES) {
-    h(3, `Wortklasse: ${c.cls}`);
+    h(3, L.classEntryTitle(c.cls));
     line();
-    line(`- **Klasse:** ${c.cls}`);
-    line(`- **Beispielwörter:** ${c.words}`);
-    line(`- **Syntaktische Funktion:** ${c.fn}`);
+    line(`- **${L.colClass}:** ${c.cls}`);
+    line(`- **${L.colExampleWords}:** ${c.words}`);
+    line(`- **${L.colSynFn}:** ${c.fn}`);
     line();
   }
 
   // ── XI. Sprache A ──────────────────────────────────────────────
-  h(2, `XI. Sprache A — Quires A–D (${STATS.foliosA})`);
+  h(2, `XI. ${L.languageATitle(STATS.foliosA)}`);
   line();
   for (const c of COMPARISON) {
-    h(3, `Sprachvergleich — ${c.feature}`);
+    h(3, L.comparisonEntryTitle(c.feature));
     line();
-    line(`- **Merkmal:** ${c.feature}`);
-    line(`- **Sprache B:** ${c.langB}`);
-    line(`- **Sprache A:** ${c.langA}`);
+    line(`- **${L.colFeature}:** ${c.feature}`);
+    line(`- **${L.colLangB}:** ${c.langB}`);
+    line(`- **${L.colLangA}:** ${c.langA}`);
     line();
   }
   for (const f of LANG_A_FOLIOS) {
-    h(3, `Sprache-A-Folio: ${f.folio}`);
+    h(3, L.langAFolioTitle(f.folio));
     line();
-    line(`- **Folio:** ${f.folio}`);
-    line(`- **Pflanze / Inhalt:** ${f.plant}`);
-    line(`- **Signale und Befunde:** ${f.signal}`);
-    line(`- **Konfidenz-Bewertung:** ${f.confidenceStars}`);
+    line(`- **${L.colFolio}:** ${f.folio}`);
+    line(`- **${L.colPlant}:** ${f.plant}`);
+    line(`- **${L.colSignals}:** ${f.signal}`);
+    line(`- **${L.confidenceCol}:** ${f.confidenceStars}`);
     line();
   }
 
   // ── XII. Randsterne ────────────────────────────────────────────
-  h(2, 'XII. Das Randstern-System');
+  h(2, `XII. ${L.marginStarsTitle}`);
   line();
   for (const st of STAR_TYPES) {
-    h(3, `Randsterntyp: ${st.type}`);
+    h(3, L.starTypeTitle(st.type));
     line();
-    line(`- **Typ-Bezeichnung:** ${st.type}`);
-    line(`- **Morphologie:** ${st.morph}`);
-    line(`- **Funktion / Bedeutung:** ${st.fn}`);
-    line(`- **Konfidenz-Bewertung:** ${st.confidenceStars}`);
+    line(`- **${L.typeDesignation}:** ${st.type}`);
+    line(`- **${L.colMorphology}:** ${st.morph}`);
+    line(`- **${L.fnMeaning}:** ${st.fn}`);
+    line(`- **${L.confidenceCol}:** ${st.confidenceStars}`);
     line();
   }
   for (const f of STAR_FOLIOS) {
-    h(3, `Randstern-Folio: ${f.folio}`);
+    h(3, L.starFolioTitle(f.folio));
     line();
-    line(`- **Folio:** ${f.folio}`);
-    line(`- **Strukturprinzip:** ${f.principle}`);
-    line(`- **Notiz:** ${f.note}`);
+    line(`- **${L.colFolio}:** ${f.folio}`);
+    line(`- **${L.colPrinciple}:** ${f.principle}`);
+    line(`- **${L.colNote}:** ${f.note}`);
     line();
   }
 
   // ── XIII. CUT-Test ──────────────────────────────────────────────
-  h(2, 'XIII. CUT-Test — Exklusivitätsmessung (OP5)');
+  h(2, `XIII. ${L.cutTitle}`);
   line();
-  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln, **Phase 2b** prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen.');
+  line(L.cutIntro);
   line();
-  line(`**Seed:** ${CUT_SEED} (reproduzierbar) · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex — dieselbe Stichprobe wird für Phase 1 und 2 verwendet, Phase 2b sampelt echte Absatzsequenzen bis zum gleichen Token-Budget.`);
+  line(L.cutSeed(CUT_SEED, _cut.sampleSize, _cut.distinctTypeCount));
   line();
 
-  h(3, 'Phase 1 — Lexikon-CUT: Aggregatmetriken');
+  h(3, L.phase1Title);
   line();
-  s.push(tbl(['Kennzahl', 'Wert'], [
-    ['TopGap-Median', String(_cut.topGapMedian)],
-    ['Top-1-Quote (TopGap > 20)', `${_cut.top1Quote} %`],
-    ['Ambiguitätsindex (∅ Kandidaten)', String(_cut.ambiguityIndex)],
-    ['N analysiert', String(_cut.sampleSize)],
-    ['davon distinkte Typen', String(_cut.distinctTypeCount)],
+  s.push(tbl([L.colMetric, L.colValue], [
+    [L.colTopGap, String(_cut.topGapMedian)],
+    [L.colTop1Quote, `${_cut.top1Quote} %`],
+    [L.colAmbiguity, String(_cut.ambiguityIndex)],
+    [L.colN, String(_cut.sampleSize)],
+    [L.colDistinctTypes, String(_cut.distinctTypeCount)],
   ]));
   line();
 
   if (_cut.hotspotRules.length) {
-    h(3, 'Hotspot-Regeln (gewinnende Kandidaten, ohne Auto-Regeln)');
+    h(3, L.hotspotRules);
     line();
-    s.push(tbl(['Regel', 'Häufigkeit'], _cut.hotspotRules.map(r => [r.id, r.count])));
+    s.push(tbl([L.colRule, L.colFrequency], _cut.hotspotRules.map(r => [r.id, r.count])));
     line();
   }
 
-  h(3, 'Phase 1 — Befund');
+  h(3, L.phase1Finding);
   line();
   {
     const cutVerdict = op5Verdict(_cut.topGapMedian, _cut.sampleSize);
     if (cutVerdict === 'fail') {
-      line(`⚠ **Kritisch:** TopGap-Median ${_cut.topGapMedian} (≤ 15) — das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.`);
+      line(L.phase1VerdictFail(_cut.topGapMedian));
     } else if (cutVerdict === 'warn') {
-      line(`⚠ **Warnzone:** TopGap-Median ${_cut.topGapMedian} (15–20) — Tendenz zur Eindeutigkeit, aber noch kein klarer Zielkorridor.`);
+      line(L.phase1VerdictWarn(_cut.topGapMedian));
     } else {
-      line(`✓ **Phase-1-Zielkorridor erreicht:** TopGap-Median ${_cut.topGapMedian} (> 20, N=${_cut.sampleSize} ≥ 300). OP5 gilt erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.`);
+      line(L.phase1VerdictOk(_cut.topGapMedian, _cut.sampleSize));
     }
   }
   line();
 
-  h(3, 'Phase 2 — Generativer CUT');
+  h(3, L.phase2Title);
   line();
   {
     const coverage = computeRuleCoverage(RULES);
-    line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.`);
+    line(L.phase2Coverage(coverage.rulesFormalized.join(', '), coverage.rulesFormalized.length, coverage.rulesTotal));
     line();
-    s.push(tbl(['Kennzahl', 'Wert'], [
-      ['Ablehnungsquote (R41/R65)', `${_cutGenerative.rejectRate} %`],
-      ['davon R41', String(_cutGenerative.r41RejectCount)],
-      ['davon R65', String(_cutGenerative.r65RejectCount)],
-      ['∅ Branch-Count', String(_cutGenerative.meanBranchCount)],
-      ['Tokens mit Verzweigung', String(_cutGenerative.tokensWithBranching)],
-      ['Gekappt (Suchraum > Limit)', String(_cutGenerative.truncatedCount)],
+    s.push(tbl([L.colMetric, L.colValue], [
+      [L.colRejectRate, `${_cutGenerative.rejectRate} %`],
+      [L.colOfR41, String(_cutGenerative.r41RejectCount)],
+      [L.colOfR65, String(_cutGenerative.r65RejectCount)],
+      [L.colMeanBranch, String(_cutGenerative.meanBranchCount)],
+      [L.colTokensBranching, String(_cutGenerative.tokensWithBranching)],
+      [L.colTruncated, String(_cutGenerative.truncatedCount)],
     ]));
     line();
   }
 
-  h(3, 'Phase 2b — Sequenzbasierter CUT (R19)');
+  h(3, L.phase2bTitle);
   line();
-  line(`**Sequenzregeln:** ${SEQUENTIAL_FORMALIZED_RULES.join(', ')} (${SEQUENTIAL_FORMALIZED_RULES.length}/${RULES.length}). Anders als Phase 2 arbeitet dieser Test auf echten, geordneten Absatzsequenzen aus dem Korpus, da R19 inhärent von der Nachbarschaft zweier Tokens abhängt — R19 ist vollständig formalisiert (derselbe korpusvalidierte Detektor wie bei den Auto-Regelnachweisen).`);
+  line(L.phase2bIntro(SEQUENTIAL_FORMALIZED_RULES.join(', '), SEQUENTIAL_FORMALIZED_RULES.length, RULES.length));
   line();
-  s.push(tbl(['Kennzahl', 'Wert'], [
-    ['Absätze analysiert', String(_cutSequential.paragraphCount)],
-    ['Tokens analysiert', String(_cutSequential.tokenCount)],
-    ['R19-Treffer', String(_cutSequential.intensificationCount)],
+  s.push(tbl([L.colMetric, L.colValue], [
+    [L.colParagraphs, String(_cutSequential.paragraphCount)],
+    [L.colTokens, String(_cutSequential.tokenCount)],
+    [L.colR19Hits, String(_cutSequential.intensificationCount)],
   ]));
   line();
 
   // ── XIV. Offene Probleme ──────────────────────────────────────
-  h(2, 'XIV. Offene Probleme und ungelöste Widersprüche');
+  h(2, `XIV. ${L.openProblemsTitle}`);
   line();
-  line('Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Entzifferungssystem ist eine **starke Lesehypothese**, keine bewiesene Entzifferung.');
+  line(L.openProblemsIntro);
   line();
   for (const p of OPEN_PROBLEMS) {
-    h(3, `${p.id} — ${p.title}`);
+    h(3, L.problemTitle(p.id, p.title));
     line();
-    line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
+    line(`**${L.colSeverity}:** ${p.severity} · **${L.colStatus}:** ${p.status}`);
     line();
     line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
-    line(`_Arbeitshypothese: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
+    line(`_${L.colWorkingHyp}: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
     line();
   }
   // ── XV. Scheol-Verteilungsstatistik ────────────────────────────
-  h(2, 'XV. Scheol-Verteilungsstatistik');
+  h(2, `XV. ${L.scheolTitle}`);
   line();
-  line('Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (eingeführt v7.5):');
+  line(L.scheolIntro);
   line();
-  s.push(tbl(['Strukturposition', 'sheol/shol-Vorkommen', 'Andere Lexeme'], [
-    ['Zeilenende / Kolophon-Final', '>85 % aller Belege', 'or, dom, kaiim'],
-    ['Zeilenmitte (medial)', '<15 % — immer in Kompositum', '—'],
-    ['Zeilenanfang', '0 %', '—'],
+  s.push(tbl([L.colStructPos, L.colSheol, L.colOtherLex], [
+    [L.rowLineEnd, L.rowLineEndShare, 'or, dom, kaiim'],
+    [L.rowLineMid, L.rowLineMidShare, '—'],
+    [L.rowLineStart, '0 %', '—'],
   ]));
   line();
 
   // ── Footer ─────────────────────────────────────────────────────
   line('---');
   line();
-  line(`Voynich-Manuskript — Formales Entzifferungssystem · Version ${STATS.version} · ${STATS.date}`);
-  line(`Lexikon: ${STATS.lexicon} Einträge · Grammatikregeln: ${STATS.rules} · Rückwärtstest: ${STATS.backtestFraction}`);
+  line(`${L.title} · Version ${STATS.version} · ${STATS.date}`);
+  line(L.footerStats(STATS.lexicon, STATS.rules, STATS.backtestFraction));
   line();
-  line('_Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._');
+  line(`_${L.docNote}_`);
 
   return s.join('\n');
 }
 
-export function generateValidationMarkdown() {
+/**
+ * Generate the validation-protocols document as Markdown.
+ * @param {'en'|'de'} [locale]
+ */
+export function generateValidationMarkdown(locale = 'de') {
+  const L = docChrome(locale);
+
   const s = /** @type {string[]} */([]);
   const line = (t = '') => s.push(t);
   const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
 
-  h(1, 'Voynich-Manuskript — Validierungsprotokolle');
-  line(`**EVA → Hebräisch-Aramäisch · Version ${STATS.version} · ${STATS.date}**`);
+  h(1, L.validationTitle);
+  line(`**${L.subtitle(STATS.version, STATS.date)}**`);
   line();
   line('---');
   line();
 
   // ── I. Rückwärtstest ──────────────────────────────────────────
-  h(2, 'I. Rückwärtstest-Statistik');
+  h(2, `I. ${L.backtestTitle}`);
   line();
-  line(`${STATS.backtestTotal} hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.`);
+  line(L.backtestDescription(STATS.backtestTotal));
   line();
-  s.push(tbl(['Kategorie', 'Ergebnis'], _derivedStats.map(st => [st.label, st.num])));
+  s.push(tbl([L.colCategory, L.colResult], _derivedStats.map(st => [st.label, st.num])));
   line();
-  line(`**Typ I — Genuine Vorhersagen (${_numI} · ${_pctI}%)**`);
+  line(`**${L.typeI(_numI, _pctI)}**`);
   line();
   for (const t of TESTED.filter(t => t.type === 'I')) {
-    h(3, `Rückwärtstest Typ I: ${t.pred}`);
+    h(3, L.backtestEntryI(t.pred));
     line();
-    line(`- **Vorhersage (EVA):** ${t.pred}`);
-    line(`- **Hebräisch:** ${t.heb}`);
+    line(`- **${L.predictionEva}:** ${t.pred}`);
+    line(`- **${L.hebrewCol}:** ${t.heb}`);
     const resultI = t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
-    const snapshotI = t.result ? ' _(Snapshot v7.4)_' : '';
-    line(`- **Befund:** ${resultI}${snapshotI}`);
-    line(`- **Kontext:** ${t.context}`);
-    line(`- **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)`);
+    const snapshotI = t.result ? L.snapshot : '';
+    line(`- **${L.finding}:** ${resultI}${snapshotI}`);
+    line(`- **${L.colContext}:** ${t.context}`);
+    line(`- **${L.colClass}:** ${L.typeIClass}`);
     const corpusI = t.corpus ?? deriveCheckCorpus(t.checks);
-    if (corpusI) line(`- **Korpus:** ${corpusI}`);
+    if (corpusI) line(`- **${L.corpusCol}:** ${corpusI}`);
     line();
   }
-  line(`**Typ II — Interne Kohärenz (${_numII} · ${_pctII}%)**`);
+  line(`**${L.typeII(_numII, _pctII)}**`);
   line();
   for (const t of TESTED.filter(t => t.type === 'II')) {
-    h(3, `Rückwärtstest Typ II: ${t.pred}`);
+    h(3, L.backtestEntryII(t.pred));
     line();
-    line(`- **Vorhersage (EVA):** ${t.pred}`);
-    line(`- **Hebräisch:** ${t.heb}`);
-    line(`- **Befund:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
-    line(`- **Kontext:** ${t.context}`);
-    line(`- **Klasse:** Typ II — Interne Kohärenz`);
+    line(`- **${L.predictionEva}:** ${t.pred}`);
+    line(`- **${L.hebrewCol}:** ${t.heb}`);
+    line(`- **${L.finding}:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
+    line(`- **${L.colContext}:** ${t.context}`);
+    line(`- **${L.colClass}:** ${L.typeIIClass}`);
     const corpusII = t.corpus ?? deriveCheckCorpus(t.checks);
-    if (corpusII) line(`- **Korpus:** ${corpusII}`);
+    if (corpusII) line(`- **${L.corpusCol}:** ${corpusII}`);
     line();
   }
 
   // ── II. Gibberish-Test ────────────────────────────────────────
-  h(2, 'II. Gibberish-Test');
+  h(2, `II. ${L.gibberishTitle}`);
   line();
-  line('Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Zielkorridor: ≤ 10 % strukturelle Falsch-Positive.');
+  line(L.gibberishIntro);
   line();
-  line('**Seed:** 42 (vollständig reproduzierbar)');
+  line(L.gibberishSeed);
   line();
-  line('**Parameter:** 10 Läufe × 50 Wörter/Lauf · GPA-1 Hapax-Filter aktiv · Abbruchschwelle > 15 % · Warnzone 11–15 % · Zielkorridor ≤ 10 %');
+  line(L.gibberishParams);
   line();
 
   {
@@ -679,128 +686,128 @@ export function generateValidationMarkdown() {
     const failProtocol = r.mean > 15;
     const warnProtocol = !failProtocol && r.mean > 10;
 
-    h(3, 'Protokoll — Einzelläufe');
+    h(3, L.protocolTitle);
     line();
     s.push(tbl(
-      ['Lauf', 'Wörter', 'FP-Rate', '★★★ FP', 'Lex.-Treffer', '★★ (Deckel)', 'Ungültig (R41)', 'D1', 'D2'],
+      [L.colRun, L.colWords, L.colFpRate, '★★★ FP', L.colLexHits, L.cappedCol, L.colInvalid, 'D1', 'D2'],
       r.runs.map(run => [run.run, run.total, `${run.fpRate} %`, run.passed, run.lexhits, run.capped, run.invalid, run.d1count, run.d2count]),
     ));
     line();
 
-    h(3, 'Deskriptive Statistik');
+    h(3, L.descStats);
     line();
-    s.push(tbl(['Kennzahl', 'Wert'], [
-      ['Mittelwert', `${r.mean.toFixed(1)} %`],
-      ['Standardabweichung', `±${r.sd.toFixed(1)} %`],
-      ['Minimum', `${r.min} %`],
-      ['Maximum', `${r.max} %`],
-      ['Läufe über Abbruchschwelle (> 15 %)', `${overAbbruch} / 10`],
-      ['Läufe in Warnzone (11–15 %)', `${inWarnzone} / 10`],
-      ['Läufe im Zielkorridor (≤ 10 %)', `${inZielkorr} / 10`],
-      ['Abstand Mittelwert → Abbruchschwelle (15 %)', `${abstand} PP`],
+    s.push(tbl([L.colMetric, L.colValue], [
+      [L.mean, `${r.mean.toFixed(1)} %`],
+      [L.stdDev, `±${r.sd.toFixed(1)} %`],
+      [L.minimum, `${r.min} %`],
+      [L.maximum, `${r.max} %`],
+      [L.runsOverAbort, `${overAbbruch} / 10`],
+      [L.runsInWarn, `${inWarnzone} / 10`],
+      [L.runsInTarget, `${inZielkorr} / 10`],
+      [L.distanceMean, `${abstand} PP`],
     ]));
     line();
 
-    h(3, 'Befund');
+    h(3, L.verdict);
     line();
     if (failProtocol) {
-      line(`⚠ **Protokoll NICHT BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Abbruchschwelle 15 % überschritten.`);
+      line(L.verdictFail(r.mean.toFixed(1)));
     } else if (warnProtocol) {
-      line(`⚠ **Protokoll BESTANDEN MIT WARNUNG:** Mittlere FP-Rate ${r.mean.toFixed(1)} % — Warnzone (11–15 %).`);
+      line(L.verdictWarn(r.mean.toFixed(1)));
     } else {
-      line(`✓ **Protokoll BESTANDEN:** Mittlere FP-Rate ${r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)} % — Zielkorridor ≤ 10 % erreicht.`);
+      line(L.verdictOk(r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)));
     }
   }
   line();
 
   // ── III. CUT-Test ─────────────────────────────────────────────
-  h(2, 'III. CUT-Test — Exklusivitätsmessung (OP5)');
+  h(2, `III. ${L.cutTitle}`);
   line();
-  line('Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln, **Phase 2b** prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen.');
+  line(L.cutIntro);
   line();
-  line(`**Seed:** ${CUT_SEED} · **Stichprobe:** ${_cut.sampleSize} Tokens (${_cut.distinctTypeCount} distinkte Typen)`);
+  line(L.cutSeedShort(CUT_SEED, _cut.sampleSize, _cut.distinctTypeCount));
   line();
 
-  h(3, 'Phase 1 — Lexikon-CUT: Aggregatmetriken');
+  h(3, L.phase1Title);
   line();
-  s.push(tbl(['Kennzahl', 'Wert'], [
-    ['TopGap-Median', String(_cut.topGapMedian)],
-    ['Top-1-Quote (TopGap > 20)', `${_cut.top1Quote} %`],
-    ['Ambiguitätsindex (∅ Kandidaten)', String(_cut.ambiguityIndex)],
-    ['N analysiert', String(_cut.sampleSize)],
-    ['davon distinkte Typen', String(_cut.distinctTypeCount)],
+  s.push(tbl([L.colMetric, L.colValue], [
+    [L.colTopGap, String(_cut.topGapMedian)],
+    [L.colTop1Quote, `${_cut.top1Quote} %`],
+    [L.colAmbiguity, String(_cut.ambiguityIndex)],
+    [L.colN, String(_cut.sampleSize)],
+    [L.colDistinctTypes, String(_cut.distinctTypeCount)],
   ]));
   line();
 
   if (_cut.hotspotRules.length) {
-    h(3, 'Hotspot-Regeln (gewinnende Kandidaten, ohne Auto-Regeln)');
+    h(3, L.hotspotRules);
     line();
-    s.push(tbl(['Regel', 'Häufigkeit'], _cut.hotspotRules.map(r => [r.id, r.count])));
+    s.push(tbl([L.colRule, L.colFrequency], _cut.hotspotRules.map(r => [r.id, r.count])));
     line();
   }
 
-  h(3, 'Phase 1 — Befund');
+  h(3, L.phase1Finding);
   line();
   {
     const cutVerdict = op5Verdict(_cut.topGapMedian, _cut.sampleSize);
     if (cutVerdict === 'fail') {
-      line(`⚠ **Kritisch:** TopGap-Median ${_cut.topGapMedian} (≤ 15) — das Regelwerk erzwingt keine eindeutige Lesart.`);
+      line(L.phase1VerdictFail(_cut.topGapMedian));
     } else if (cutVerdict === 'warn') {
-      line(`⚠ **Warnzone:** TopGap-Median ${_cut.topGapMedian} (15–20) — Tendenz zur Eindeutigkeit.`);
+      line(L.phase1VerdictWarn(_cut.topGapMedian));
     } else {
-      line(`✓ **Phase-1-Zielkorridor erreicht:** TopGap-Median ${_cut.topGapMedian} (> 20, N=${_cut.sampleSize} ≥ 300).`);
+      line(L.phase1VerdictOk(_cut.topGapMedian, _cut.sampleSize));
     }
   }
   line();
 
-  h(3, 'Phase 2 — Generativer CUT');
+  h(3, L.phase2Title);
   line();
   {
     const coverage = computeRuleCoverage(RULES);
-    line(`**Regelabdeckung:** ${coverage.rulesFormalized.join(', ')} (${coverage.rulesFormalized.length}/${coverage.rulesTotal}).`);
+    line(L.phase2Coverage(coverage.rulesFormalized.join(', '), coverage.rulesFormalized.length, coverage.rulesTotal));
     line();
-    s.push(tbl(['Kennzahl', 'Wert'], [
-      ['Ablehnungsquote (R41/R65)', `${_cutGenerative.rejectRate} %`],
-      ['davon R41', String(_cutGenerative.r41RejectCount)],
-      ['davon R65', String(_cutGenerative.r65RejectCount)],
-      ['∅ Branch-Count', String(_cutGenerative.meanBranchCount)],
-      ['Tokens mit Verzweigung', String(_cutGenerative.tokensWithBranching)],
-      ['Gekappt (Suchraum > Limit)', String(_cutGenerative.truncatedCount)],
+    s.push(tbl([L.colMetric, L.colValue], [
+      [L.colRejectRate, `${_cutGenerative.rejectRate} %`],
+      [L.colOfR41, String(_cutGenerative.r41RejectCount)],
+      [L.colOfR65, String(_cutGenerative.r65RejectCount)],
+      [L.colMeanBranch, String(_cutGenerative.meanBranchCount)],
+      [L.colTokensBranching, String(_cutGenerative.tokensWithBranching)],
+      [L.colTruncated, String(_cutGenerative.truncatedCount)],
     ]));
     line();
   }
 
-  h(3, 'Phase 2b — Sequenzbasierter CUT (R19)');
+  h(3, L.phase2bTitle);
   line();
-  line(`**Sequenzregeln:** ${SEQUENTIAL_FORMALIZED_RULES.join(', ')} (${SEQUENTIAL_FORMALIZED_RULES.length}/${RULES.length}).`);
+  line(L.phase2bIntro(SEQUENTIAL_FORMALIZED_RULES.join(', '), SEQUENTIAL_FORMALIZED_RULES.length, RULES.length));
   line();
-  s.push(tbl(['Kennzahl', 'Wert'], [
-    ['Absätze analysiert', String(_cutSequential.paragraphCount)],
-    ['Tokens analysiert', String(_cutSequential.tokenCount)],
-    ['R19-Treffer', String(_cutSequential.intensificationCount)],
+  s.push(tbl([L.colMetric, L.colValue], [
+    [L.colParagraphs, String(_cutSequential.paragraphCount)],
+    [L.colTokens, String(_cutSequential.tokenCount)],
+    [L.colR19Hits, String(_cutSequential.intensificationCount)],
   ]));
   line();
 
   // ── IV. Offene Probleme ───────────────────────────────────────
-  h(2, 'IV. Offene Probleme und ungelöste Widersprüche');
+  h(2, `IV. ${L.openProblemsTitle}`);
   line();
-  line('Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen.');
+  line(L.openProblemsIntroShort);
   line();
   for (const p of OPEN_PROBLEMS) {
-    h(3, `${p.id} — ${p.title}`);
+    h(3, L.problemTitle(p.id, p.title));
     line();
-    line(`**Schwere:** ${p.severity} · **Status:** ${p.status}`);
+    line(`**${L.colSeverity}:** ${p.severity} · **${L.colStatus}:** ${p.status}`);
     line();
     line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
-    line(`_Arbeitshypothese: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
+    line(`_${L.colWorkingHyp}: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
     line();
   }
 
   // ── Footer ─────────────────────────────────────────────────────
   line('---');
   line();
-  line(`Voynich-Manuskript — Validierungsprotokolle · Version ${STATS.version} · ${STATS.date}`);
+  line(L.validationFooter(STATS.version, STATS.date));
   line();
 
   return s.join('\n');

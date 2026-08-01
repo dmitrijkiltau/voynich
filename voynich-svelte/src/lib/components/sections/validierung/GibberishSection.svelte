@@ -2,8 +2,11 @@
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
 	import { generateHapax, analyzeWord, computeRunStats, runProtocol, createRng } from '../home/gibberish.utils.js';
-	import { GIBBERISH_CONTENT as C } from './gibberish.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { gibberishContent } from './gibberish.content.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+
+	const C = $derived(gibberishContent(getLocale()));
 
 	const H_MANUSCRIPT_REF = 3.6;
 	const H2_MANUSCRIPT_REF = 2.122;

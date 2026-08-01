@@ -1,38 +1,43 @@
 <script>
   import { goto } from '$app/navigation';
-  import { STATS, PAGE_FOOTER_SUBTITLE } from '$lib';
+  import { getStats, pageFooterSubtitle } from '$lib';
   import { FOOTER_CONTENT as C } from '$lib/components/footer.content.js';
+  import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
+  import { pick } from '$lib/i18n/messages.js';
   import Button from '$lib/components/Button.svelte';
 
-  let { subtitle = PAGE_FOOTER_SUBTITLE, disclaimer = '' } = $props();
+  let { subtitle = '', disclaimer = '' } = $props();
+
+  const S = $derived(getStats(getLocale()));
+  const resolvedSubtitle = $derived(subtitle || pageFooterSubtitle(getLocale()));
 
   function exportMarkdown() {
-    window.open('/voynich-entzifferungssystem.md', '_blank');
+    window.open(link('/decipherment-system.md'), '_blank');
   }
 </script>
 
 <footer class="page-footer">
 	<div class="footer-actions">
-		<Button variant="outline" size="xs" onclick={() => goto('/voynich-entzifferungssystem#print')} title="Exportieren oder drucken">
-			Drucken
+		<Button variant="outline" size="xs" onclick={() => goto(link('/decipherment-system#print'))} title={tt('footer.export.title')}>
+			{tt('footer.print')}
 		</Button>
-		<Button variant="outline" size="xs" onclick={exportMarkdown} title="Markdown-Export in neuem Tab öffnen">
-			Markdown
+		<Button variant="outline" size="xs" onclick={exportMarkdown} title={tt('footer.markdown.title')}>
+			{tt('footer.markdown')}
 		</Button>
-		<Button variant="outline" size="xs" onclick={() => goto('/api')} title="REST-API-Endpunkte">
-			API
+		<Button variant="outline" size="xs" onclick={() => goto(link('/api'))} title={tt('footer.api.title')}>
+			{tt('footer.api')}
 		</Button>
 	</div>
 
-	<p class="footer-ordering">{@html C.orderingHtml}</p>
-	<p>Voynich-Manuskript Entzifferungssystem · Version {STATS.version} · {STATS.date}</p>
-	{#if subtitle}
-		<p>{@html subtitle}</p>
+	<p class="footer-ordering">{@html pick(C.orderingHtml, getLocale())}</p>
+	<p>{tt('footer.titleLine')} · Version {S.version} · {S.date}</p>
+	{#if resolvedSubtitle}
+		<p>{@html resolvedSubtitle}</p>
 	{/if}
 	{#if disclaimer}
 		<p class="disclaimer">{@html disclaimer}</p>
 	{/if}
-	<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">{C.legalLink}</a>
+	<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">{pick(C.legalLink, getLocale())}</a>
 </footer>
 
 <style>

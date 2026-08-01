@@ -6,7 +6,7 @@ export function GET({ url }) {
 	const sitemaps = [
 		`${origin}/pages-sitemap.xml`,
 		`${origin}/folio-sitemap.xml`,
-		`${origin}/lexikon-sitemap.xml`,
+		`${origin}/lexicon-sitemap.xml`,
 	];
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>

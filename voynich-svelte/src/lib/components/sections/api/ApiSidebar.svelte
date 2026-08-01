@@ -1,4 +1,6 @@
 <script>
+	import { tt } from '$lib/i18n/locale.svelte.js';
+
 	/** @type {{
 	 *   categories: import('./api.data.js').ApiCategory[],
 	 *   activeEndpoint: string,
@@ -14,14 +16,14 @@
 		<input
 			class="search-input"
 			type="search"
-			placeholder="Endpunkte durchsuchen…"
+			placeholder={tt('api.sidebar.search')}
 			bind:value={filterText}
-			aria-label="Endpunkte durchsuchen"
+			aria-label={tt('api.sidebar.search')}
 		/>
 	</div>
 
 	<button class="ov-item" class:active={activeEndpoint === ''} onclick={() => onSelect('')} type="button">
-		Übersicht
+		{tt('api.sidebar.overview')}
 	</button>
 
 	<nav class="sidebar-nav">
@@ -41,7 +43,7 @@
 				{/each}
 			</div>
 		{:else}
-			<p class="nav-empty">Keine Endpunkte gefunden.</p>
+			<p class="nav-empty">{tt('api.sidebar.empty')}</p>
 		{/each}
 	</nav>
 </div>

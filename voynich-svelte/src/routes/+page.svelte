@@ -1,5 +1,6 @@
 <script>
-	import { STATS, pageTitle } from '$lib';
+	import { pageTitle } from '$lib';
+	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import HeroSection from '$lib/components/sections/home/HeroSection.svelte';
 	import StatsBarSection from '$lib/components/sections/home/StatsBarSection.svelte';
@@ -25,11 +26,8 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle('Entzifferungsanalyse des Voynich-Manuskripts: EVA → Hebräisch-Aramäisch')}</title>
-	<meta
-		name="description"
-		content="Formales Zeichenmapping des Voynich-Manuskripts (EVA → Mischna-Hebräisch / Jüdisch-Aramäisch): {STATS.lexicon} bestätigte Lexeme, {STATS.rules} Grammatikregeln, Rückwärtstest {STATS.backtest}. Transparenter, falsifizierbarer Entzifferungsansatz."
-	/>
+	<title>{pageTitle(getLocale(), tt('page.home.title'))}</title>
+	<meta name="description" content={tt('page.home.desc')} />
 </svelte:head>
 
 {#snippet hero()}

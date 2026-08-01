@@ -1,13 +1,17 @@
 <script>
 	import { STATS } from '$lib';
 	import { page } from '$app/stores';
-	import { NAV_TREE } from '$lib/components/nav.data.js';
+	import { getNavTree } from '$lib/components/nav.data.js';
+	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
+	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
 
 	let menuOpen = $state(false);
 
-	const NAV_ROUTES = NAV_TREE.filter((item) => item.href !== '/');
+	const NAV_ROUTES = $derived(getNavTree(getLocale()).filter((item) => item.href !== link('/')));
 
-	/** @param {import('./nav.data.js').NavItem} item */
+	/**
+	 * @param {{ label: string, href: string, match?: string }} item
+	 */
 	function isActive(item) {
 		const path = $page.url.pathname;
 		if (path === item.href || path.startsWith(item.href + '/')) return true;
@@ -22,12 +26,12 @@
 
 <header class="site-header">
 	<div class="header-inner">
-		<a href="/" class="brand">
+		<a href={link('/')} class="brand">
 			<span class="brand-name">Voynich</span>
 			<span class="brand-badge">v{STATS.version}</span>
 		</a>
 
-		<nav class="header-nav" class:open={menuOpen} aria-label="Hauptnavigation">
+		<nav class="header-nav" class:open={menuOpen} aria-label={tt('header.nav')}>
 			{#each NAV_ROUTES as item (item.href)}
 				<a
 					href={item.href}
@@ -40,14 +44,15 @@
 		</nav>
 
 		<div class="header-actions">
-			<button class="search-btn" onclick={openPalette} aria-label="Suche öffnen">
-				<span class="search-placeholder">Suche…</span>
+			<button class="search-btn" onclick={openPalette} aria-label={tt('header.search.open')}>
+				<span class="search-placeholder">{tt('header.search')}…</span>
 				<kbd class="search-kbd">⌘K</kbd>
 			</button>
+			<LanguageSwitcher />
 			<button
 				class="menu-toggle"
 				onclick={() => (menuOpen = !menuOpen)}
-				aria-label="Navigation öffnen/schließen"
+				aria-label={tt('header.nav.toggle')}
 				aria-expanded={menuOpen}
 			>
 				{menuOpen ? '✕' : '☰'}

@@ -4,8 +4,11 @@
 	import Box from '$lib/components/Box.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
-	import { WORD_CLASSES_CONTENT as C } from './word-classes.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { wordClassesContent } from './word-classes.content.js';
 	import { LEXICON } from '$lib';
+
+	const C = $derived(wordClassesContent(getLocale()));
 
 	/** @type {{ onLinkFilter?: (eva: string) => void }} */
 	let { onLinkFilter = undefined } = $props();

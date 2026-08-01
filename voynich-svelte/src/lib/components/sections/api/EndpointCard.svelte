@@ -4,8 +4,11 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import ApiCodeBlock from './ApiCodeBlock.svelte';
-	import { ENDPOINT_CARD_CONTENT as C } from './endpoint-card.content.js';
+	import { endpointCardContent } from './endpoint-card.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
+
+	const C = $derived(endpointCardContent(getLocale()));
 
 	/** @type {{
 	 *   endpoint: import('./api.data.js').ApiEndpoint,
