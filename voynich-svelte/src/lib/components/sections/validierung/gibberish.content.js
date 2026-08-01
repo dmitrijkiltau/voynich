@@ -39,6 +39,9 @@ export const GIBBERISH_CONTENT = {
       deltaHTotal:    'ΔH gesamt (GPA1 − Manuskript)',
       deltaHBias:     'ΔH GPA-1-Bias (roh − Manuskript)',
       deltaHGrammatik: 'ΔH Grammatik (gesamt − Bias)',
+      graphH2:        'H2 synthetisch (Graphem, Konditionalentropie)',
+      h2Manuscript:   'H2 Manuskript (Referenz)',
+      deltaH2:        'ΔH2 synthetisch − Manuskript',
     },
     verdicts: {
       fail: (/** @type {string} */ mean) => `⚠ Mittlere ★★★+-Rate ${mean} % — Abbruchschwelle 15 % überschritten. Weitere Verschärfung von R40 v2 oder zusätzliche Regeln erforderlich.`,
@@ -46,7 +49,7 @@ export const GIBBERISH_CONTENT = {
       ok:   (/** @type {string} */ mean) => `✓ Mittlere ★★★+-Rate ${mean} % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.`,
     },
     verdictsEntropy: {
-      ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) liegt die Restabweichung im Toleranzband (±0.2 bit). Die Grammatikregeln R1–R${ruleCount} erklären die statistische Kompression vollständig (H1). Die Konditionalentropie (H2) bleibt mit 2,080 bit unter dem Referenzwert — OP3 ist teilweise offen (v9.5.6).`,
+      ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) liegt die Restabweichung im Toleranzband (±0.2 bit). Die Grammatikregeln R1–R${ruleCount} erklären die statistische Kompression vollständig (H1). Die Konditionalentropie (H2) liegt synthetisch bei ${h2.toFixed(2)} bit gegen ${h2Ref.toFixed(3)} bit Manuskript-Referenz — OP3 ist teilweise offen (v9.5.6).`,
       warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) verbleibt eine signifikante Abweichung. Zusätzliche, bisher unmodellierte Restriktionen wahrscheinlich (OP3 offen).`,
     },
   },

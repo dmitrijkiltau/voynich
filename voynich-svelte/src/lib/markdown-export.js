@@ -388,6 +388,9 @@ export function generateMarkdown() {
       ['ΔH GPA-1-Bias (roh − Manuskript)', `${deltaH_bias >= 0 ? '+' : ''}${deltaH_bias} bit`],
       ['ΔH Grammatik (gesamt − Bias)', `${deltaH_grammatik >= 0 ? '+' : ''}${deltaH_grammatik} bit`],
       ['Entropie im Toleranzband (±0.2 bit)', entropyAligned ? 'Ja' : 'Nein'],
+      ['H2 synthetisch (Graphem, Konditionalentropie)', `${r.meanGraphH2.toFixed(2)} bit`],
+      ['H2 Manuskript (Referenz)', '2.080 bit'],
+      ['ΔH2 (synthetisch − Manuskript)', `${(+r.meanGraphH2 - 2.08) >= 0 ? '+' : ''}${(+r.meanGraphH2 - 2.08).toFixed(3)} bit`],
     ]));
     line();
 

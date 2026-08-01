@@ -6,6 +6,7 @@
 	import StatGrid from '$lib/components/StatGrid.svelte';
 
 	const H_MANUSCRIPT_REF = 3.6;
+	const H2_MANUSCRIPT_REF = 2.08;
 	const _evaSet = new Set(LEXICON.map(e => e.eva));
 	const _hapax  = (/** @type {() => number} */ rng) => generateHapax(_evaSet, rng);
 	const _analyze = (/** @type {string} */ w) => analyzeWord(w, LEXICON);
@@ -17,7 +18,7 @@
 	let seedLocked   = $state(false);
 	let results      = $state(/** @type {ReturnType<typeof analyzeWord>[]} */ ([]));
 	let tested       = $state(false);
-	/** @type {{ run: number, total: number, fpRate: number, passed: number, lexhits: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, wordH: number, graphH_raw: number }[]} */
+	/** @type {{ run: number, total: number, fpRate: number, passed: number, lexhits: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, graphH2: number, wordH: number, graphH_raw: number }[]} */
 	let runs         = $state([]);
 	let protocolDone = $state(false);
 	let protocolDate = $state('');
@@ -74,6 +75,7 @@
 		const failProtocol = mean > 15;
 		const warnProtocol = !failProtocol && mean > 10;
 		const meanGraphH     = runs.reduce((a, r) => a + (r.graphH ?? 0), 0) / runs.length;
+		const meanGraphH2    = runs.reduce((a, r) => a + (r.graphH2 ?? 0), 0) / runs.length;
 		const meanGraphH_raw = runs.reduce((a, r) => a + (r.graphH_raw ?? 0), 0) / runs.length;
 		const meanWordH      = runs.reduce((a, r) => a + r.wordH, 0) / runs.length;
 		const meanD1         = runs.reduce((a, r) => a + r.d1count, 0) / runs.length;
@@ -83,14 +85,15 @@
 		const deltaH_total     = +(meanGraphH - H_MANUSCRIPT_REF).toFixed(3);
 		const deltaH_bias      = +(meanGraphH_raw - H_MANUSCRIPT_REF).toFixed(3);
 		const deltaH_grammatik = +(deltaH_total - deltaH_bias).toFixed(3);
+		const deltaH2          = +(meanGraphH2 - H2_MANUSCRIPT_REF).toFixed(3);
 		const entropyAligned   = Math.abs(deltaH_grammatik) <= 0.2;
 		return {
 			mean: mean.toFixed(1), sd: sd.toFixed(1), min, max,
 			overAbbruch, inWarnzone, inZielkorr, abstand,
 			failProtocol, warnProtocol,
 			totalWords: runs.reduce((a, r) => a + r.total, 0),
-			meanGraphH, meanGraphH_raw, meanWordH, meanD1, meanD2, totalD1, totalD2,
-			deltaH_total, deltaH_bias, deltaH_grammatik, entropyAligned,
+			meanGraphH, meanGraphH2, meanGraphH_raw, meanWordH, meanD1, meanD2, totalD1, totalD2,
+			deltaH_total, deltaH_bias, deltaH_grammatik, deltaH2, entropyAligned,
 		};
 	})() : null);
 
@@ -274,6 +277,22 @@
 								{(protocolStats.deltaH_grammatik >= 0 ? '+' : '')}{protocolStats.deltaH_grammatik} bit
 							</td>
 						</tr>
+						<tr class="ds-sep"><td colspan="2"></td></tr>
+						<tr>
+							<td>{C.protocol.descRows.graphH2}</td>
+							<td class="ds-val">{(+protocolStats.meanGraphH2).toFixed(2)} bit</td>
+						</tr>
+						<tr>
+							<td>{C.protocol.descRows.h2Manuscript}</td>
+							<td class="ds-val">{H2_MANUSCRIPT_REF.toFixed(3)} bit</td>
+						</tr>
+						<tr>
+							<td>{C.protocol.descRows.deltaH2}</td>
+							<td class="ds-val ds-abstand"
+									class:ds-pos={protocolStats.deltaH2 > 0}>
+								{(protocolStats.deltaH2 >= 0 ? '+' : '')}{protocolStats.deltaH2} bit
+							</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -295,7 +314,7 @@
 				class:verdict-entropy-warn={!protocolStats.entropyAligned}
 			>
 				{#if protocolStats.entropyAligned}
-					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, STATS.rules)}
+					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, STATS.rules, protocolStats.meanGraphH2, H2_MANUSCRIPT_REF)}
 				{:else}
 					{C.protocol.verdictsEntropy.warn(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias)}
 				{/if}

@@ -26,7 +26,7 @@ function buildResponse(seed, wordCount, runCount, perWord) {
 		}
 	}
 
-	const { runs, mean, sd, min, max, meanGraphH, meanGraphH_raw, meanWordH, genValidation } = result;
+	const { runs, mean, sd, min, max, meanGraphH, meanGraphH2, meanGraphH_raw, meanWordH, genValidation } = result;
 
 	return {
 		version,
@@ -37,10 +37,11 @@ function buildResponse(seed, wordCount, runCount, perWord) {
 			min,
 			max,
 			meanGraphH,
+			meanGraphH2,
 			meanGraphH_raw,
 			meanWordH,
 			genValidation,
-			runs: runs.map((/** @type {{ run: number, fpRate: number, total: number, lexhits: number, passed: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, wordH: number, graphH_raw: number, words: string[] }} */ r) => ({
+			runs: runs.map((/** @type {{ run: number, fpRate: number, total: number, lexhits: number, passed: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, graphH2: number, wordH: number, graphH_raw: number, words: string[] }} */ r) => ({
 				run: r.run,
 				fpRate: r.fpRate,
 				total: r.total,
@@ -51,6 +52,7 @@ function buildResponse(seed, wordCount, runCount, perWord) {
 				d1count: r.d1count,
 				d2count: r.d2count,
 				graphH: r.graphH,
+				graphH2: r.graphH2,
 				wordH: r.wordH,
 				graphH_raw: r.graphH_raw,
 				words: perWord ? r.words.map((/** @type {string} */ w) => analyzeWord(w, LEXICON)) : r.words,

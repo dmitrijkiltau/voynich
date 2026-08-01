@@ -381,18 +381,59 @@ export function computeWordEntropy(words) {
 	return { H: +H.toFixed(3) };
 }
 
+/**
+ * Second-order conditional entropy H(X₂|X₁) in bits over consecutive grapheme
+ * token pairs (bigrams within words) — OP3's H2 benchmark. Measures how
+ * predictable the next grapheme is given the previous one; in contrast to
+ * computeGraphemeEntropy (H1, unigram) it captures the positional/slot
+ * predictability of the token sequence. The conditioning marginal P(X₁) is
+ * estimated from bigram counts only, so word-final graphemes (which have no
+ * successor) never bias the conditioning distribution.
+ * @param {string[]} words
+ * @returns {{ H: number, bigramCount: number }}
+ */
+export function computeConditionalEntropy(words) {
+	/** @type {Map<string, number>} */
+	const bi = new Map();
+	let bigramTotal = 0;
+	for (const w of words) {
+		const toks = tokenize(w);
+		for (let i = 0; i < toks.length - 1; i++) {
+			const key = toks[i] + '\u0000' + toks[i + 1];
+			bi.set(key, (bi.get(key) ?? 0) + 1);
+			bigramTotal++;
+		}
+	}
+	/** @type {Map<string, number>} */
+	const rowSums = new Map();
+	for (const [key, count] of bi) {
+		const first = key.slice(0, key.indexOf('\u0000'));
+		rowSums.set(first, (rowSums.get(first) ?? 0) + count);
+	}
+	if (bigramTotal === 0) return { H: 0, bigramCount: 0 };
+	let H = 0;
+	for (const [key, count] of bi) {
+		const first = key.slice(0, key.indexOf('\u0000'));
+		const px1 = (rowSums.get(first) ?? 0) / bigramTotal;
+		const pxy = count / bigramTotal;
+		H -= pxy * Math.log2(pxy / px1);
+	}
+	return { H: +H.toFixed(3), bigramCount: bigramTotal };
+}
+
 // ── Corpus statistics for generator validation ───────────────────────────────
 
 /**
  * @param {{ eva: string }[]} lexicon
- * @returns {{ meanLength: number, graphEntropy: number, wordCount: number }}
+ * @returns {{ meanLength: number, graphEntropy: number, conditionalEntropy: number, wordCount: number }}
  */
 export function computeCorpusStats(lexicon) {
 	const words = lexicon.map(e => e.eva);
 	const lengths = words.map(w => w.length);
 	const meanLength = lengths.reduce((a, b) => a + b, 0) / lengths.length;
 	const { H: graphEntropy } = computeGraphemeEntropy(words);
-	return { meanLength, graphEntropy, wordCount: words.length };
+	const { H: conditionalEntropy } = computeConditionalEntropy(words);
+	return { meanLength, graphEntropy, conditionalEntropy, wordCount: words.length };
 }
 
 /**
@@ -433,10 +474,11 @@ export function runProtocol(lexicon, wordCount = 50, runCount = 10, seed = null)
 		const rawWords = words.map(r => r.word);
 		const { total, passed, lexhits, capped, invalid, d1count, d2count, fpRate } = computeRunStats(words);
 		const { H: graphH } = computeGraphemeEntropy(rawWords);
+		const { H: graphH2 } = computeConditionalEntropy(rawWords);
 		const { H: wordH } = computeWordEntropy(rawWords);
 		const rawUnfiltered = Array.from({ length: wordCount }, () => generateWord(rng));
 		const { H: graphH_raw } = computeGraphemeEntropy(rawUnfiltered);
-		return { run: i + 1, total, fpRate, passed, lexhits, capped, invalid, d1count, d2count, graphH, wordH, graphH_raw, words: rawWords };
+		return { run: i + 1, total, fpRate, passed, lexhits, capped, invalid, d1count, d2count, graphH, graphH2, wordH, graphH_raw, words: rawWords };
 	});
 	const rates = allRuns.map(r => r.fpRate);
 	const mean  = rates.reduce((a, b) => a + b, 0) / rates.length;
@@ -444,9 +486,10 @@ export function runProtocol(lexicon, wordCount = 50, runCount = 10, seed = null)
 	const min   = Math.min(...rates);
 	const max   = Math.max(...rates);
 	const meanGraphH     = +(allRuns.reduce((a, r) => a + r.graphH, 0) / allRuns.length).toFixed(3);
+	const meanGraphH2    = +(allRuns.reduce((a, r) => a + r.graphH2, 0) / allRuns.length).toFixed(3);
 	const meanGraphH_raw = +(allRuns.reduce((a, r) => a + r.graphH_raw, 0) / allRuns.length).toFixed(3);
 	const meanWordH      = +(allRuns.reduce((a, r) => a + r.wordH, 0) / allRuns.length).toFixed(3);
 	const allGenerated = allRuns.flatMap(r => r.words);
 	const genValidation = validateGenerator(allGenerated, lexicon);
-	return { runs: allRuns, mean, sd, min, max, meanGraphH, meanGraphH_raw, meanWordH, genValidation };
+	return { runs: allRuns, mean, sd, min, max, meanGraphH, meanGraphH2, meanGraphH_raw, meanWordH, genValidation };
 }

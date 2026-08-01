@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { LEXICON } from '$lib';
-import { createRng, generateHapax, analyzeWord, computeRunStats, computeGraphemeEntropy, computeWordEntropy } from '$lib/components/sections/home/gibberish.utils.js';
+import { createRng, generateHapax, analyzeWord, computeRunStats, computeGraphemeEntropy, computeConditionalEntropy, computeWordEntropy } from '$lib/components/sections/home/gibberish.utils.js';
 import { version } from '../../../../../package.json';
 
 const MIN_WORDS = 10;
@@ -22,9 +22,10 @@ function buildResponse(seed, wordCount, perWord) {
 		const rawStrings = words.map(r => r.word);
 		const stats = computeRunStats(words);
 		const { H: graphH } = computeGraphemeEntropy(rawStrings);
+		const { H: graphH2 } = computeConditionalEntropy(rawStrings);
 		const { H: wordH } = computeWordEntropy(rawStrings);
 
-		cached = { stats: { ...stats, graphH, wordH }, words };
+		cached = { stats: { ...stats, graphH, graphH2, wordH }, words };
 		cache.set(cacheKey, cached);
 		if (cache.size > CACHE_MAX) {
 			const first = /** @type {string} */ (cache.keys().next().value);
@@ -47,6 +48,7 @@ function buildResponse(seed, wordCount, perWord) {
 			d1count: stats.d1count,
 			d2count: stats.d2count,
 			graphH: stats.graphH,
+			graphH2: stats.graphH2,
 			wordH: stats.wordH,
 			words: perWord ? words : words.map((/** @type {{ word: string }} */ w) => w.word),
 		},

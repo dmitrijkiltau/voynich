@@ -85,7 +85,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/gibberish/protocol',
 				short: 'Multi-run gibberish protocol',
-				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung. Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,080 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'PRNG-Seed. Gleicher Seed + gleiche Parameter = identisches Ergebnis. Standard: Date.now()' },
 					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: 'Pseudo-Wörter pro Durchlauf. Bereich: 10–500.' },
@@ -96,15 +96,15 @@ export const API_CATEGORIES = [
 					meta: { seed: 42, wordCount: 50, runCount: 10 },
 					protocol: {
 						mean: 8.6, sd: 3.2, min: 4.0, max: 14.0,
-						meanGraphH: 3.55, meanGraphH_raw: 3.82, meanWordH: 8.12,
+						meanGraphH: 3.55, meanGraphH2: 2.54, meanGraphH_raw: 3.82, meanWordH: 8.12,
 						genValidation: {
 							lengthDelta: -0.2, entropyDelta: 0.05,
 							genMeanLength: 5.2, corpusMeanLength: 5.4,
 							genEntropy: 3.65, corpusEntropy: 3.60,
 						},
 						runs: [
-							{ run: 1, fpRate: 8.0, total: 50, lexhits: 4, passed: 0, capped: 2, invalid: 1, d1count: 3, d2count: 1, graphH: 3.55, wordH: 8.10 },
-							{ run: 2, fpRate: 6.0, total: 50, lexhits: 3, passed: 0, capped: 1, invalid: 0, d1count: 2, d2count: 1, graphH: 3.61, wordH: 8.22 },
+							{ run: 1, fpRate: 8.0, total: 50, lexhits: 4, passed: 0, capped: 2, invalid: 1, d1count: 3, d2count: 1, graphH: 3.55, graphH2: 2.57, wordH: 8.10 },
+							{ run: 2, fpRate: 6.0, total: 50, lexhits: 3, passed: 0, capped: 1, invalid: 0, d1count: 2, d2count: 1, graphH: 3.61, graphH2: 2.64, wordH: 8.22 },
 						],
 					},
 				},
@@ -128,7 +128,7 @@ export const API_CATEGORIES = [
 					meta: { seed: 42, wordCount: 50 },
 					run: {
 						fpRate: 8.0, total: 50, lexhits: 4, passed: 0, capped: 2, invalid: 1,
-						d1count: 3, d2count: 1, graphH: 3.55, wordH: 8.10,
+						d1count: 3, d2count: 1, graphH: 3.55, graphH2: 2.57, wordH: 8.10,
 					},
 				},
 				examples: [
@@ -161,9 +161,9 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/gibberish/stats',
 				short: 'Corpus statistics',
-				descHtml: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
+				descHtml: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie (H1, <code>graphEntropy</code>), Konditionalentropie (H2, <code>conditionalEntropy</code> — OP3-Benchmark gegen die Manuskript-Referenz 2,080 bit) und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
 				responseExample: {
-					stats: { meanLength: 5.4, graphEntropy: 3.6, wordCount: 486 },
+					stats: { meanLength: 5.4, graphEntropy: 3.6, conditionalEntropy: 2.81, wordCount: 486 },
 				},
 				examples: [
 					{ label: 'Korpus-Statistiken abrufen', code: 'curl http://localhost:5173/api/gibberish/stats' },
