@@ -1,60 +1,16 @@
 <script>
-	import { PAGE_KICKER, pageTitle } from '$lib';
+	import { pageTitle } from '$lib';
 	import { onMount } from 'svelte';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import ApiCategorySection from '$lib/components/sections/api/ApiCategorySection.svelte';
+	import PageFooter from '$lib/components/PageFooter.svelte';
+	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
+	import EndpointCard from '$lib/components/sections/api/EndpointCard.svelte';
 	import { API_CATEGORIES } from '$lib/components/sections/api/api.data.js';
-
-	const navItems = API_CATEGORIES.map((cat) => ({ id: cat.id, label: cat.label }));
-
-	let activeSection = $state('core-tests');
 
 	/** @type {string} */
 	let activeEndpoint = $state('');
 
 	/** @type {string} */
 	let filterText = $state('');
-
-	/**
-	 * @param {string} id
-	 */
-	function toggleEndpoint(id) {
-		if (activeEndpoint === id) {
-			activeEndpoint = '';
-			history.replaceState(null, '', window.location.pathname);
-		} else {
-			activeEndpoint = id;
-			history.replaceState(null, '', `#${id}`);
-			requestAnimationFrame(() => {
-				document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-			});
-		}
-	}
-
-	/**
-	 * @param {string} id
-	 * @param {string} catId
-	 */
-	function openEndpoint(id, catId) {
-		activeEndpoint = id;
-		activeSection = catId;
-		history.replaceState(null, '', `#${id}`);
-		requestAnimationFrame(() => {
-			document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-		});
-	}
-
-	onMount(() => {
-		const hash = window.location.hash.slice(1);
-		if (!hash) return;
-		for (const cat of API_CATEGORIES) {
-			if (cat.endpoints.some((ep) => ep.id === hash)) {
-				activeEndpoint = hash;
-				activeSection = cat.id;
-				return;
-			}
-		}
-	});
 
 	const filteredCategories = $derived.by(() => {
 		const q = filterText.trim().toLowerCase();
@@ -68,6 +24,65 @@
 	});
 
 	const totalEndpoints = API_CATEGORIES.reduce((n, cat) => n + cat.endpoints.length, 0);
+
+	/** @param {string} id */
+	function scrollToSection(id) {
+		activeEndpoint = id;
+		history.replaceState(null, '', id ? `#${id}` : window.location.pathname);
+		document.getElementById(id || 'api-overview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	}
+
+	onMount(() => {
+		const hash = window.location.hash.slice(1);
+		if (hash) {
+			activeEndpoint = hash;
+			requestAnimationFrame(() => {
+				document.getElementById(hash)?.scrollIntoView({ block: 'start' });
+			});
+		}
+	});
+
+	$effect(() => {
+		const ids = filteredCategories.flatMap((cat) => cat.endpoints.map((ep) => ep.id));
+		const targets = /** @type {HTMLElement[]} */ (
+			['api-overview', ...ids].map((id) => document.getElementById(id)).filter(Boolean)
+		);
+		if (!targets.length) return;
+
+		// Deterministic scrollspy: pick the last section whose top has passed the
+		// detection line. Avoids the flicker an IntersectionObserver threshold
+		// causes when two short sections are briefly in-band at the same time.
+		function updateActive() {
+			const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+			const line = navH + 32;
+			let current = targets[0];
+			for (const el of targets) {
+				if (el.getBoundingClientRect().top - line <= 0) current = el;
+				else break;
+			}
+			activeEndpoint = current.id === 'api-overview' ? '' : current.id;
+			const hash = current.id === 'api-overview' ? '' : `#${current.id}`;
+			if (window.location.hash !== hash) history.replaceState(null, '', hash || window.location.pathname);
+		}
+
+		let ticking = false;
+		function onScroll() {
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(() => {
+				updateActive();
+				ticking = false;
+			});
+		}
+
+		updateActive();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		return () => {
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+		};
+	});
 </script>
 
 <svelte:head>
@@ -75,241 +90,125 @@
 	<meta name="description" content="JSON-API für das Voynich-Manuskript — alle Endpunkte dokumentiert, mit Live-Test direkt im Browser." />
 </svelte:head>
 
-<PageShell
-	bind:activeSection
-	{navItems}
-	headerKicker={PAGE_KICKER}
-	headerTitle="API"
-	headerSubtitle="{totalEndpoints} JSON-Endpunkte — dokumentiert und live testbar"
->
-	<section class="api-intro">
-		<p>Die Voynich-Entzifferungssystem-Anwendung stellt JSON-API-Endpunkte zur Verfügung. Alle Endpunkte geben <code>Content-Type: application/json</code> zurück und setzen <code>Access-Control-Allow-Origin: *</code>. Jeder Endpunkt kann direkt in dieser Dokumentation ausgeführt werden — ohne externes Tool.</p>
+<div class="api-shell">
+	<aside class="api-sidebar" aria-label="API-Endpunkte">
+		<ApiSidebar categories={filteredCategories} {activeEndpoint} bind:filterText onSelect={scrollToSection} />
+	</aside>
 
-		<div class="filter-row">
-			<input
-				class="filter-input"
-				type="search"
-				placeholder="Endpunkte durchsuchen (Pfad oder Beschreibung)…"
-				bind:value={filterText}
-				aria-label="Endpunkte durchsuchen"
-			/>
-			{#if filterText}
-				<button class="filter-clear" onclick={() => (filterText = '')} type="button">Zurücksetzen</button>
-			{/if}
-		</div>
+	<main class="api-main">
+		<section class="api-overview" id="api-overview">
+			<h1 class="overview-title">API</h1>
+			<p class="overview-sub">{totalEndpoints} JSON-Endpunkte — dokumentiert und live testbar</p>
 
-		<div class="overview">
-			{#each filteredCategories as cat (cat.id)}
-				<div class="ov-col">
-					<div class="ov-head ov-head--{cat.color}">
-						{cat.label}
-					</div>
-					<div class="ov-body">
-						{#each cat.endpoints as ep (ep.id)}
-							<button class="ov-item" onclick={() => openEndpoint(ep.id, cat.id)}>
-								<span class="http-method http-method--sm">{ep.method}</span>
-								<span class="ov-path"><code>{ep.path}</code></span>
-								<span class="ov-desc">{ep.short}</span>
-							</button>
-						{/each}
-					</div>
-				</div>
-			{:else}
-				<p class="ov-empty">Keine Endpunkte gefunden für „{filterText}“.</p>
-			{/each}
-		</div>
-	</section>
+			<p class="overview-intro">Die Voynich-Entzifferungssystem-Anwendung stellt JSON-API-Endpunkte zur Verfügung. Alle Endpunkte geben <code>Content-Type: application/json</code> zurück und setzen <code>Access-Control-Allow-Origin: *</code>. Jeder Endpunkt kann direkt in dieser Dokumentation ausgeführt werden — ohne externes Tool.</p>
 
-	{#each filteredCategories as cat (cat.id)}
-		<ApiCategorySection category={cat} {activeEndpoint} onToggleEndpoint={toggleEndpoint} />
-	{/each}
+			<h2 class="ep-h">Allgemeine Hinweise</h2>
+			<table class="dt api-table">
+				<tbody>
+					<tr><td>CORS</td><td>Alle Endpunkte setzen <code>Access-Control-Allow-Origin: *</code>.</td></tr>
+					<tr><td>Caching</td><td>Deterministische Endpunkte (<code>/api/cut</code>, <code>/api/gibberish/protocol</code>, <code>/api/gibberish/run</code>) cachen Ergebnisse pro <code>(seed, parameter)</code>-Kombination in einem In-Memory-Cache (max. 50 Einträge).</td></tr>
+					<tr><td>Content-Type</td><td><code>application/json; charset=utf-8</code></td></tr>
+					<tr><td>Fehler</td><td><code>400</code> bei ungültigen Parametern, <code>500</code> bei internen Fehlern. Das Fehlerobjekt enthält ein <code>error</code>-Feld.</td></tr>
+				</tbody>
+			</table>
+		</section>
 
-	<div class="api-footer">
-		<h3 class="ep-h">Allgemeine Hinweise</h3>
-		<table class="dt api-table">
-			<tbody>
-				<tr><td>CORS</td><td>Alle Endpunkte setzen <code>Access-Control-Allow-Origin: *</code>.</td></tr>
-				<tr><td>Caching</td><td>Deterministische Endpunkte (<code>/api/cut</code>, <code>/api/gibberish/protocol</code>, <code>/api/gibberish/run</code>) cachen Ergebnisse pro <code>(seed, parameter)</code>-Kombination in einem In-Memory-Cache (max. 50 Einträge).</td></tr>
-				<tr><td>Content-Type</td><td><code>application/json; charset=utf-8</code></td></tr>
-				<tr><td>Fehler</td><td><code>400</code> bei ungültigen Parametern, <code>500</code> bei internen Fehlern. Das Fehlerobjekt enthält ein <code>error</code>-Feld.</td></tr>
-			</tbody>
-		</table>
-	</div>
-</PageShell>
+		{#each filteredCategories as cat (cat.id)}
+			<section class="cat-section" id={cat.id}>
+				<h2 class="cat-heading">{cat.label}</h2>
+				{#each cat.endpoints as ep (ep.id)}
+					<EndpointCard endpoint={ep} badgeVariant={cat.color} badgeLabel={cat.badge} />
+				{/each}
+			</section>
+		{:else}
+			<p class="no-results">Keine Endpunkte gefunden für „{filterText}“.</p>
+		{/each}
+
+		<PageFooter />
+	</main>
+</div>
 
 <style>
-	.api-intro {
+	.api-shell {
+		display: grid;
+		grid-template-columns: var(--sidebar-w) 1fr;
+		min-height: 100dvh;
+
+		@media (max-width: 768px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.api-sidebar {
+		position: sticky;
+		top: var(--nav-h);
+		height: calc(100dvh - var(--nav-h));
+		background: var(--parch-d);
+		border-right: 1px solid var(--border);
+		z-index: var(--z-sidebar);
+
+		@media (max-width: 768px) {
+			position: static;
+			height: auto;
+			max-height: 60dvh;
+		}
+	}
+
+	.api-main {
+		min-width: 0;
+		padding: 3rem 3.5rem 2rem;
+		max-width: calc(var(--content-max) + 7rem);
+
+		@media (max-width: 1100px) { padding: 2rem 2rem 1.5rem; }
+		@media (max-width: 768px)  { padding: 1.5rem 1rem 1rem; }
+	}
+
+	.api-overview {
+		scroll-margin-top: 1.5rem;
 		margin-bottom: 2.5rem;
 
-		& > p {
+		& .overview-title {
+			font-family: var(--font-display);
+			font-size: var(--text-2xl);
+			font-weight: 400;
+			color: var(--red);
+			margin: 0 0 .3rem;
+		}
+
+		& .overview-sub {
+			font-family: var(--font-smallcaps);
 			font-size: var(--text-xs);
-			color: var(--ink-l);
-			line-height: 1.7;
-			margin-bottom: 1.4rem;
-
-			& code {
-				font-family: var(--font-mono);
-				font-size: var(--text-mono);
-				color: var(--ink-eva);
-			}
+			letter-spacing: .08em;
+			color: var(--ink-f);
+			margin-bottom: 1.6rem;
 		}
 	}
 
-	/* ── Filter ─────────────────────────────────────── */
-
-	.filter-row {
-		display: flex;
-		align-items: center;
-		gap: .6rem;
-		margin-bottom: 1.2rem;
-	}
-
-	.filter-input {
-		flex: 1 1 auto;
-		max-width: 26rem;
-		font-family: var(--font-mono);
+	.overview-intro {
 		font-size: var(--text-sm);
-		color: var(--ink);
-		background: var(--glass-lg);
-		border: 1px solid var(--border);
-		padding: .4rem .6rem;
-		outline: none;
-
-		&:focus {
-			border-color: var(--gold);
-			background: var(--glass-xl);
-		}
-	}
-
-	.filter-clear {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-		color: var(--ink-f);
-		background: transparent;
-		border: 1px solid var(--parch-dk);
-		padding: .35rem .6rem;
-		cursor: pointer;
-
-		&:hover {
-			background: var(--glass-lg);
-			color: var(--ink);
-		}
-	}
-
-	/* ── Overview grid ─────────────────────────────── */
-
-	.overview {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-		gap: .75rem;
-	}
-
-	.ov-empty {
-		grid-column: 1 / -1;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		font-style: italic;
-		padding: 1rem 0;
-	}
-
-	.ov-col {
-		border: 1px solid var(--border);
-		background: var(--parch-d);
-	}
-
-	.ov-head {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .1em;
-		padding: .45rem .6rem .35rem;
-		color: var(--parch);
-	}
-
-	.ov-head--red   { background: var(--red); }
-	.ov-head--blue  { background: var(--blue); }
-	.ov-head--green { background: var(--green); }
-	.ov-head--gold  { background: var(--gold); }
-	.ov-head--default { background: var(--ink-f); }
-
-	.ov-body {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.ov-item {
-		display: block;
-		width: 100%;
-		padding: .45rem .6rem;
-		text-align: left;
-		text-decoration: none;
-		border: none;
-		border-bottom: 1px solid var(--parch-dk);
-		background: transparent;
-		font: inherit;
-		line-height: 1.5;
-		cursor: pointer;
-		transition: background var(--t-fast);
-
-		&:hover {
-			background: var(--glass-lg);
-		}
-
-		&:last-child {
-			border-bottom: none;
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: -2px;
-		}
-	}
-
-	.ov-path {
-		display: block;
+		color: var(--ink-l);
+		line-height: 1.7;
+		margin-bottom: 1.4rem;
 
 		& code {
 			font-family: var(--font-mono);
-			font-size: var(--text-sm);
+			font-size: var(--text-mono);
 			color: var(--ink-eva);
+			background: color-mix(in srgb, var(--ink) 7%, transparent);
+			border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+			border-radius: var(--radius-sm);
+			padding: .1em .4em;
 		}
-	}
-
-	.ov-desc {
-		display: block;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		line-height: 1.4;
-		margin-top: .1rem;
-	}
-
-	/* ── HTTP method badge (overview only; EndpointCard has its own) ─ */
-
-	.http-method--sm {
-		font-family: var(--font-mono);
-		font-weight: 700;
-		color: var(--parch);
-		background: var(--green);
-		font-size: var(--text-mono);
-		padding: .08rem .35rem;
-		letter-spacing: .05em;
-		display: inline-block;
-	}
-
-	/* ── Footer ─────────────────────────────────────── */
-
-	.api-footer {
-		margin-top: 2rem;
-		padding-top: 1.2rem;
-		border-top: 1px solid var(--border);
 	}
 
 	.ep-h {
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
 		letter-spacing: .12em;
+		text-transform: uppercase;
 		color: var(--ink-f);
 		margin-bottom: .5rem;
+		margin-top: 1.6rem;
 	}
 
 	.api-table {
@@ -327,6 +226,10 @@
 			font-family: var(--font-mono);
 			font-size: var(--text-mono);
 			color: var(--ink-eva);
+			background: color-mix(in srgb, var(--ink) 7%, transparent);
+			border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+			border-radius: var(--radius-sm);
+			padding: .1em .4em;
 		}
 
 		& td:first-child {
@@ -337,5 +240,33 @@
 			white-space: nowrap;
 			width: 6rem;
 		}
+	}
+
+	.cat-section {
+		scroll-margin-top: 1.5rem;
+		margin-bottom: 3rem;
+	}
+
+	.cat-heading {
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		font-weight: 400;
+		color: var(--ink);
+		margin: 0 0 1.4rem;
+		padding-bottom: .5rem;
+		border-bottom: 1px solid var(--parch-dk);
+	}
+
+	.cat-section :global(.endpoint + .endpoint) {
+		margin-top: 2.4rem;
+		padding-top: 2.4rem;
+		border-top: 1px solid var(--parch-dk);
+	}
+
+	.no-results {
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		font-style: italic;
+		padding: 1rem 0;
 	}
 </style>

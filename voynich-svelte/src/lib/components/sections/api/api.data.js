@@ -48,7 +48,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/cut',
 				short: 'Candidate Uniqueness Test (CUT)',
-				descHtml: 'Führt den <strong>Candidate Uniqueness Test (CUT)</strong> aus — Phase 1 (Lexikon-CUT), Phase 2 (Generativer CUT) und Phase 2b (Sequenzbasierter CUT, R19) über eine gewichtete Stichprobe aus dem Token-Index bzw. echte Absatzsequenzen. Das Ergebnis ist deterministisch für eine gegebene <code>seed</code>-<code>sampleSize</code>-Kombination und wird serverseitig zwischengespeichert.',
+				descHtml: 'Führt den <strong>Candidate Uniqueness Test (CUT)</strong> aus — den zentralen Test der Morphologie-Hypothese: Er prüft, ob die vorgeschlagene Präfix-/Suffix-Segmentierung tatsächlich eindeutige Lesarten liefert oder ob konkurrierende Zerlegungen ebenso plausibel wären. Drei Phasen laufen dafür nacheinander: Phase 1 (Lexikon-CUT) und Phase 2 (Generativer CUT) über eine gewichtete Stichprobe aus dem Token-Index, Phase 2b (Sequenzbasierter CUT, R19) über echte Absatzsequenzen. Das Ergebnis ist für eine gegebene <code>seed</code>-<code>sampleSize</code>-Kombination deterministisch und wird serverseitig zwischengespeichert.',
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'Seed für den Mulberry32-PRNG. Gleicher Seed + gleiche sampleSize = identisches Ergebnis (cachebar). Standard: Date.now()' },
 					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 1000, desc: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus für Phase 1/2; Token-Budget für die Absatzstichprobe in Phase 2b). Erlaubter Bereich: 50–1000.' },
@@ -85,7 +85,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/entropy',
 				short: 'OP3 entropy audit (saved results)',
-				descHtml: 'Gibt die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong> (Konditionalentropie H2) zurück: H1/H2 für das Voynich-Manuskript (H-Layer, wortintern), die WLC-Referenz (Hebräisch + Aramäisch, jeweils drei Vokalisierungsstufen: voll / nur Niqqud / unvokalisiert) und den Generator-Kontrollwert (<code>/api/gibberish/protocol</code>, Ø 3 Seeds). Gemessen mit dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Manuskript-H2 liegt bei 2,122 bit (Abstand zum vokalisierten WLC 1,22 bit); Vokalmarkierung erklärt die niedrige H2-Entropie damit nicht hinreichend. <code>toolkit.downloadUrl</code> verweist absolut auf den Toolkit-Download (Origin der Anfrage + <code>/downloads/entropy-validation.zip</code>). Keine Parameter erforderlich.',
+				descHtml: 'Liefert die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong>: die Konditionalentropie H2 (und H1) des Voynich-Manuskripts (H-Layer, wortintern) im Vergleich zur WLC-Referenz (Hebräisch + Aramäisch, je voll vokalisiert / nur Niqqud / unvokalisiert) sowie einen Generator-Kontrollwert aus <code>/api/gibberish/protocol</code> (Ø 3 Seeds). Die Werte stammen aus dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Das Manuskript liegt mit H2 = 2,122 bit rund 1,22 bit unter dem vokalisierten WLC; Vokalmarkierung allein erklärt die niedrige Entropie also nicht hinreichend. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
 				responseExample: {
 					version: '9.9.6',
 					title: 'Konditionalentropie H2 (OP3-Audit)',
@@ -122,7 +122,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/word-length',
 				short: 'OP1 word-length audit (saved results)',
-				descHtml: 'Gibt die <strong>gespeicherten Ergebnisse des OP1-Wortlängen-Audits</strong> (Wortlängenverteilung) zurück: Kennzahlen je Verteilung (n, Mittel, sd, CV, QCD, Schiefe, ExKurt, H) für Voynich H-/C-/F-Layer und hebr. Buchstaben, die semitischen Referenzen (Mischna, WLC hebräisch/aramäisch) und die italienischen/lateinischen Kontrolltexte; dazu Fensterkonzentration, Längenhistogramm, verschobener Binomialfit (TVD), Affigierungstiefe und verbleibende Restbefunde. Gemessen mit dem reproduzierbaren OP1-Toolkit (<code>op1_length_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Voynich-CV 0,347 liegt im Bereich der Referenzen (0,326–0,363); das 4–8-Fenster fasst 79,69 % der Tokens. <code>toolkit.downloadUrl</code> verweist absolut auf den Toolkit-Download (Origin der Anfrage + <code>/downloads/word-length-validation.zip</code>). Keine Parameter erforderlich.',
+				descHtml: 'Liefert die <strong>gespeicherten Ergebnisse des OP1-Wortlängen-Audits</strong>: vergleicht die Wortlängenverteilung des Voynich-Manuskripts (H-/C-/F-Layer, EVA und hebr. Buchstaben) mit semitischen Referenzen (Mischna, WLC Hebräisch/Aramäisch) und italienisch/lateinischen Kontrolltexten — je mit Kennzahlen (n, Mittel, sd, CV, QCD, Schiefe, ExKurt, Entropie H), Fensterkonzentration, Längenhistogramm, verschobenem Binomialfit (TVD) und Affigierungstiefe. Gemessen mit dem reproduzierbaren OP1-Toolkit (<code>op1_length_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Der Voynich-Variationskoeffizient (CV 0,347) liegt im Bereich der Referenzen (0,326–0,363), und das 4–8-Glyphen-Fenster deckt 79,69 % aller Tokens ab. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
 				responseExample: {
 					version: '9.9.6',
 					title: 'Wortlängenverteilung (OP1-Audit)',
@@ -192,7 +192,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/gibberish/protocol',
 				short: 'Multi-run gibberish protocol',
-				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus — einen Kontrolltest, der prüft, wie leicht zufällig erzeugte Pseudo-Wörter fälschlich als gültige Lexikoneinträge durchgehen würden: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'PRNG-Seed. Gleicher Seed + gleiche Parameter = identisches Ergebnis. Standard: Date.now()' },
 					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: 'Pseudo-Wörter pro Durchlauf. Bereich: 10–500.' },
@@ -327,7 +327,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/lexicon',
 				short: 'Full enriched lexicon',
-				descHtml: 'Gibt das vollständige, angereicherte Lexikon als Array zurück. Ein Eintrag enthält u.a. <code>eva</code>, <code>heb</code>, <code>de</code>, <code>confidenceStars</code>, <code>rulesApplied</code>, <code>isAnchor</code>, <code>evidence</code>.',
+				descHtml: 'Gibt das vollständige, angereicherte Lexikon als Array zurück — dieselbe Datenbasis, die auch die Lexikon-Seite der Anwendung anzeigt. Jeder Eintrag enthält u.a. <code>eva</code> (Transkription), <code>heb</code> (hebräische Lesart), <code>de</code> (deutsche Übersetzung), <code>confidenceStars</code>, <code>rulesApplied</code> (angewandte Grammatikregeln), <code>isAnchor</code> und <code>evidence</code>.',
 				params: [
 					{ name: 'fields', in: 'query', type: 'string', placeholder: 'eva,heb,de', desc: 'Komma-separierte Feldliste zum Filtern (z.B. eva,heb,de).' },
 					{ name: 'minStars', in: 'query', type: 'number', min: 1, max: 5, placeholder: 'z. B. 3', desc: 'Minimale confidenceStars (z.B. 3).' },
@@ -425,7 +425,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/mapping',
 				short: 'EVA→Hebrew character mapping',
-				descHtml: 'Gibt das EVA→Hebräisch-Zeichenmapping (Tabelle aller definierten Zeichen) sowie die Präfixliste zurück.',
+				descHtml: 'Gibt die zugrundeliegende EVA→Hebräisch-Zeichentabelle zurück — die Basis für Transliteration und Übersetzung in der gesamten Anwendung — sowie die Liste bekannter Präfixe.',
 				params: [
 					{ name: 'group', in: 'query', type: 'string', placeholder: 'cons', desc: 'Filter nach Gruppe: cons, vowel, digraph, compound.' },
 				],
@@ -438,7 +438,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/rules',
 				short: 'All grammar rules',
-				descHtml: 'Gibt alle Grammatikregeln (angereichert mit Folio-Metadaten, Status, R43 etc.) als Array zurück.',
+				descHtml: 'Gibt alle Grammatikregeln der Morphologie-Hypothese als Array zurück, angereichert mit Folio-Belegstellen, Validierungsstatus und R43-Metadaten.',
 				params: [
 					{ name: 'status', in: 'query', type: 'string', placeholder: 'validiert', desc: 'Filter: validiert oder kandidat.' },
 				],
@@ -521,7 +521,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/backtest',
 				short: 'Backtest check runner',
-				descHtml: 'Führt den vollständigen Rückwärtstest aus: Prüft alle Typ-I- und Typ-II-Vorhersagen gegen die Folio-Transkriptionen. Gibt aggregierte Statistiken (pass-Quote pro Typ) und optional die Einzelergebnisse pro Eintrag zurück. Ergebnis wird serverseitig gecached.',
+				descHtml: 'Führt den vollständigen Rückwärtstest aus — den Härtetest der Morphologie-Hypothese gegen echte Belege: Prüft alle Typ-I-Vorhersagen (an bereits transkribierten Folios) und Typ-II-Vorhersagen (vorab prognostizierte, zum Zeitpunkt der Vorhersage noch unbeobachtete Wortformen) gegen die Folio-Transkriptionen. Gibt aggregierte Statistiken (Pass-Quote pro Typ) und optional die Einzelergebnisse pro Vorhersage zurück. Ergebnis wird serverseitig gecached.',
 				params: [
 					{ name: 'perEntry', in: 'query', type: 'boolean', default: false, desc: 'Wenn true, werden die Einzelergebnisse pro Vorhersage mit aufgelistet.' },
 				],

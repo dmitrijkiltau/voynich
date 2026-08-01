@@ -1,5 +1,4 @@
 <script>
-	import { slide } from 'svelte/transition';
 	import { untrack } from 'svelte';
 	import { STATS } from '$lib';
 	import Chip from '$lib/components/Chip.svelte';
@@ -12,10 +11,8 @@
 	 *   endpoint: import('./api.data.js').ApiEndpoint,
 	 *   badgeVariant: 'default' | 'red' | 'blue' | 'green' | 'gold',
 	 *   badgeLabel: string,
-	 *   isOpen: boolean,
-	 *   onToggle: () => void,
 	 * }} */
-	let { endpoint, badgeVariant, badgeLabel, isOpen, onToggle } = $props();
+	let { endpoint, badgeVariant, badgeLabel } = $props();
 
 	let values = $state(
 		untrack(() => Object.fromEntries((endpoint.params ?? []).map((p) => [p.name, p.default !== undefined ? String(p.default) : ''])))
@@ -67,100 +64,95 @@
 	}
 </script>
 
-<div class="endpoint" id={endpoint.id}>
-	<button class="endpoint-head" onclick={onToggle} aria-expanded={isOpen}>
+<article class="endpoint" id={endpoint.id}>
+	<header class="endpoint-head">
 		<span class="http-method">{endpoint.method}</span>
-		<code class="endpoint-path">{endpoint.path}</code>
+		<h3 class="endpoint-path">{endpoint.path}</h3>
 		<Chip variant={badgeVariant}>{badgeLabel}</Chip>
-		<span class="ep-arrow">{isOpen ? '▾' : '▸'}</span>
-	</button>
+	</header>
 
-	{#if isOpen}
-		<div class="endpoint-body" transition:slide={{ duration: 200 }}>
-			<p class="endpoint-desc">{@html endpoint.descHtml}</p>
+	<p class="endpoint-desc">{@html endpoint.descHtml}</p>
 
-			{#if endpoint.params?.length}
-				<h3 class="ep-h">{C.paramsHeading}</h3>
-				<table class="dt api-table">
-					<thead><tr><th>{C.paramsTable.param}</th><th>{C.paramsTable.type}</th><th>{C.paramsTable.default}</th><th>{C.paramsTable.desc}</th></tr></thead>
-					<tbody>
-						{#each endpoint.params as p (p.name)}
-							<tr>
-								<td><code>{p.in === 'path' ? `:${p.name}` : p.name}</code></td>
-								<td>{p.type}{p.required ? ` ${C.paramsTable.required}` : ''}</td>
-								<td>{p.default !== undefined ? `${p.default}` : '—'}</td>
-								<td>{p.desc}</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			{/if}
+	{#if endpoint.responseExample}
+		<h4 class="ep-h">{C.responseHeading}</h4>
+		<ApiCodeBlock code={JSON.stringify({ version: STATS.version, ...endpoint.responseExample }, null, 2)} />
+	{/if}
 
-			{#if endpoint.responseExample}
-				<h3 class="ep-h">{C.responseHeading}</h3>
-				<ApiCodeBlock code={JSON.stringify({ version: STATS.version, ...endpoint.responseExample }, null, 2)} />
-			{/if}
+	{#if endpoint.params?.length}
+		<h4 class="ep-h">{C.paramsHeading}</h4>
+		<table class="dt api-table">
+			<thead><tr><th>{C.paramsTable.param}</th><th>{C.paramsTable.type}</th><th>{C.paramsTable.default}</th><th>{C.paramsTable.desc}</th></tr></thead>
+			<tbody>
+				{#each endpoint.params as p (p.name)}
+					<tr>
+						<td><code>{p.in === 'path' ? `:${p.name}` : p.name}</code></td>
+						<td>{p.type}{p.required ? ` ${C.paramsTable.required}` : ''}</td>
+						<td>{p.default !== undefined ? `${p.default}` : '—'}</td>
+						<td>{p.desc}</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	{/if}
 
-			{#if endpoint.examples?.length}
-				<h3 class="ep-h">{C.examplesHeading}</h3>
-				<div class="examples">
-					{#each endpoint.examples as ex (ex.label)}
-						<div class="example">
-							<strong>{ex.label}</strong>
-							<ApiCodeBlock code={ex.code} />
-						</div>
-					{/each}
+	{#if endpoint.examples?.length}
+		<h4 class="ep-h">{C.examplesHeading}</h4>
+		<div class="examples">
+			{#each endpoint.examples as ex (ex.label)}
+				<div class="example">
+					<strong>{ex.label}</strong>
+					<ApiCodeBlock code={ex.code} lang="bash" />
 				</div>
-			{/if}
-
-			<h3 class="ep-h">{C.tryHeading}</h3>
-			<div class="try-it">
-				{#if endpoint.params?.length}
-					<div class="try-fields">
-						{#each endpoint.params as p (p.name)}
-							<label class="try-field">
-								<span class="lbl-xs try-label">{p.in === 'path' ? `:${p.name}` : p.name}{p.required ? ' *' : ''}</span>
-								{#if p.type === 'boolean'}
-									<select class="try-input" bind:value={values[p.name]}>
-										<option value="">—</option>
-										<option value="true">true</option>
-										<option value="false">false</option>
-									</select>
-								{:else if p.type === 'number'}
-									<input class="try-input" type="number" min={p.min} max={p.max} placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
-								{:else}
-									<input class="try-input" type="text" placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
-								{/if}
-							</label>
-						{/each}
-					</div>
-				{/if}
-
-				<div class="try-actions">
-					<Button variant="filled" tone="primary" size="sm" onclick={runTry} disabled={trying || missingRequired}>
-						{trying ? C.tryRunning : C.tryButton}
-					</Button>
-					<code class="try-url">{previewUrl}</code>
-				</div>
-
-				{#if missingRequired}
-					<p class="try-hint">{C.tryHint}</p>
-				{/if}
-
-				{#if tryError}
-					<p class="try-error">{tryError}</p>
-				{/if}
-
-				{#if result}
-					<div class="try-result">
-						<span class="status-badge" class:status-ok={result.ok} class:status-err={!result.ok}>{result.status}</span>
-						<ApiCodeBlock code={result.body} />
-					</div>
-				{/if}
-			</div>
+			{/each}
 		</div>
 	{/if}
-</div>
+
+	<h4 class="ep-h">{C.tryHeading}</h4>
+	<div class="try-it">
+		{#if endpoint.params?.length}
+			<div class="try-fields">
+				{#each endpoint.params as p (p.name)}
+					<label class="try-field">
+						<span class="lbl-xs try-label">{p.in === 'path' ? `:${p.name}` : p.name}{p.required ? ' *' : ''}</span>
+						{#if p.type === 'boolean'}
+							<select class="try-input" bind:value={values[p.name]}>
+								<option value="">—</option>
+								<option value="true">true</option>
+								<option value="false">false</option>
+							</select>
+						{:else if p.type === 'number'}
+							<input class="try-input" type="number" min={p.min} max={p.max} placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
+						{:else}
+							<input class="try-input" type="text" placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
+						{/if}
+					</label>
+				{/each}
+			</div>
+		{/if}
+
+		<div class="try-actions">
+			<Button variant="filled" tone="primary" size="sm" onclick={runTry} disabled={trying || missingRequired}>
+				{trying ? C.tryRunning : C.tryButton}
+			</Button>
+			<code class="try-url">{previewUrl}</code>
+		</div>
+
+		{#if missingRequired}
+			<p class="try-hint">{C.tryHint}</p>
+		{/if}
+
+		{#if tryError}
+			<p class="try-error">{tryError}</p>
+		{/if}
+
+		{#if result}
+			<div class="try-result">
+				<span class="status-badge" class:status-ok={result.ok} class:status-err={!result.ok}>{result.status}</span>
+				<ApiCodeBlock code={result.body} />
+			</div>
+		{/if}
+	</div>
+</article>
 
 <style>
 	.endpoint {
@@ -170,25 +162,9 @@
 	.endpoint-head {
 		display: flex;
 		align-items: center;
-		gap: .7rem;
-		padding: .75rem .8rem;
-		width: 100%;
-		text-align: left;
-		border: none;
-		background: transparent;
-		font: inherit;
-		cursor: pointer;
-		transition: background var(--t-fast);
-		-webkit-tap-highlight-color: transparent;
-
-		&:hover {
-			background: var(--glass-lg);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: -2px;
-		}
+		gap: .8rem;
+		flex-wrap: wrap;
+		margin-bottom: 1rem;
 	}
 
 	.http-method {
@@ -197,38 +173,35 @@
 		font-weight: 700;
 		color: var(--parch);
 		background: var(--green);
-		padding: .15rem .55rem;
+		padding: .2rem .6rem;
 		letter-spacing: .05em;
 		display: inline-block;
-	}
-
-	.ep-arrow {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		margin-left: auto;
 		flex-shrink: 0;
 	}
 
 	.endpoint-path {
 		font-family: var(--font-mono);
-		font-size: var(--text-base);
-		color: var(--ink-eva);
-	}
-
-	.endpoint-body {
-		padding: 0 .8rem 1rem;
+		font-size: var(--text-lg);
+		font-weight: 400;
+		color: var(--ink);
+		margin: 0;
+		word-break: break-word;
 	}
 
 	.endpoint-desc {
-		font-size: var(--text-xs);
+		font-size: var(--text-sm);
 		color: var(--ink-l);
-		line-height: 1.7;
+		line-height: 1.75;
 		margin-bottom: 0;
 
 		& :global(code) {
 			font-family: var(--font-mono);
 			font-size: var(--text-mono);
 			color: var(--ink-eva);
+			background: color-mix(in srgb, var(--ink) 7%, transparent);
+			border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+			border-radius: var(--radius-sm);
+			padding: .1em .4em;
 		}
 	}
 
@@ -236,9 +209,10 @@
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
 		letter-spacing: .12em;
+		text-transform: uppercase;
 		color: var(--ink-f);
 		margin-bottom: .5rem;
-		margin-top: 1.2rem;
+		margin-top: 1.6rem;
 	}
 
 	.api-table {
@@ -266,6 +240,10 @@
 			font-family: var(--font-mono);
 			font-size: var(--text-mono);
 			color: var(--ink-eva);
+			background: color-mix(in srgb, var(--ink) 7%, transparent);
+			border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+			border-radius: var(--radius-sm);
+			padding: .1em .4em;
 		}
 	}
 
@@ -282,6 +260,7 @@
 			& strong {
 				display: block;
 				margin-bottom: .25rem;
+				font-family: var(--font-mono);
 			}
 		}
 	}
@@ -308,7 +287,8 @@
 	}
 
 	.try-label {
-		letter-spacing: .1em;
+		font-family: var(--font-mono);
+		letter-spacing: .04em;
 		color: var(--ink-f);
 	}
 

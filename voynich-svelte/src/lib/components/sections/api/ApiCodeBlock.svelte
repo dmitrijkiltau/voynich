@@ -1,8 +1,12 @@
 <script>
-	/** @type {{ code: string }} */
-	let { code } = $props();
+	import { highlightJson, highlightBash } from './api-syntax-highlight.js';
+
+	/** @type {{ code: string, lang?: 'json' | 'bash' }} */
+	let { code, lang = 'json' } = $props();
 
 	let copied = $state(false);
+
+	const highlighted = $derived(lang === 'bash' ? highlightBash(code) : highlightJson(code));
 
 	async function copy() {
 		try {
@@ -14,8 +18,14 @@
 </script>
 
 <div class="code-block-wrapper">
-	<button class="copy-btn" onclick={copy} type="button">{copied ? 'copied' : 'copy'}</button>
-	<pre class="api-code">{code}</pre>
+	<button class="copy-btn" onclick={copy} type="button" aria-label={copied ? 'Kopiert' : 'In Zwischenablage kopieren'} title={copied ? 'Kopiert' : 'Kopieren'}>
+		{#if copied}
+			<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+		{:else}
+			<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+		{/if}
+	</button>
+	<pre class="api-code"><code>{@html highlighted}</code></pre>
 </div>
 
 <style>
@@ -25,32 +35,35 @@
 
 	.copy-btn {
 		position: absolute;
-		top: .3rem;
-		right: .3rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .06em;
-		padding: .15rem .4rem .1rem;
-		border: 1px solid var(--parch-dk);
-		background: color-mix(in srgb, var(--parch) 70%, transparent);
-		color: var(--ink-f);
+		top: .55rem;
+		right: .55rem;
+		display: grid;
+		place-content: center;
+		width: 1.6rem;
+		height: 1.6rem;
+		padding: 0;
+		border: none;
+		background: transparent;
+		color: var(--dark-text-dim);
 		cursor: pointer;
 		opacity: 0;
-		transition: opacity var(--t-fast), background var(--t-fast);
+		transition: opacity var(--t-fast), color var(--t-fast);
 		z-index: 1;
 
-		.code-block-wrapper:hover & {
-			opacity: 1;
+		.code-block-wrapper:hover &,
+		.code-block-wrapper:focus-within & {
+			opacity: .55;
 		}
 
-		&:hover {
-			background: color-mix(in srgb, var(--parch) 90%, transparent);
-			color: var(--ink);
+		.code-block-wrapper:hover &:hover,
+		&:focus-visible {
+			opacity: 1;
+			color: var(--dark-text);
 		}
 
 		&:focus-visible {
 			opacity: 1;
-			outline: 2px solid var(--red);
+			outline: 2px solid var(--gold);
 			outline-offset: 1px;
 		}
 	}
@@ -59,14 +72,26 @@
 		max-height: 30rem;
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
-		line-height: 1.6;
-		color: var(--ink-eva);
-		background: var(--parch-d);
-		border: 1px solid var(--parch-dk);
-		padding: .7rem .9rem;
+		line-height: 1.65;
+		color: var(--dark-text-dim);
+		background: var(--dark-surface);
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-sm);
+		padding: .8rem 2.2rem .8rem 1rem;
 		overflow-x: auto;
 		white-space: pre;
 		tab-size: 2;
 		margin: 0;
+
+		& code {
+			font-family: inherit;
+		}
+
+		& :global(.tok-key) { color: var(--gold); }
+		& :global(.tok-string) { color: color-mix(in srgb, var(--green) 55%, white); }
+		& :global(.tok-number) { color: color-mix(in srgb, var(--blue) 60%, white); }
+		& :global(.tok-bool),
+		& :global(.tok-null) { color: color-mix(in srgb, var(--red) 55%, white); }
+		& :global(.tok-comment) { color: var(--dark-text-mid); font-style: italic; }
 	}
 </style>
