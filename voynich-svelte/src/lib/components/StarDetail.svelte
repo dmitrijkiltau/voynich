@@ -7,7 +7,7 @@
    * Detail popover content for a folio margin star.
    *
    * @typedef {Object} Props
-   * @property {{ para: string, points: number, color: 'red'|'beige'|'hollow'|'dot'|'dot-red'|'dot-beige'|'core-red'|'core-beige', loop?: boolean }} star
+   * @property {{ para: string, points: number, color: 'red'|'beige'|'hollow'|'dot'|'core-red-dot'|'core-beige-dot'|'core-red'|'core-beige', loop?: boolean }} star
    */
   let { star } = $props();
 
@@ -16,8 +16,8 @@
     if (s.loop) return 'Sonderstern';
     if (s.color === 'hollow') return 'Leer';
     if (s.color === 'dot') return 'Punkt';
-    if (s.color === 'dot-red') return 'Rot gefüllte Mitte, Punkt';
-    if (s.color === 'dot-beige') return 'Beige gefüllte Mitte, Punkt';
+    if (s.color === 'core-red-dot') return 'Rot gefüllte Mitte, Punkt';
+    if (s.color === 'core-beige-dot') return 'Beige gefüllte Mitte, Punkt';
     if (s.color === 'core-red') return 'Rot gefüllte Mitte';
     if (s.color === 'core-beige') return 'Beige gefüllte Mitte';
     if (s.color === 'red') return 'Rot gefüllt';

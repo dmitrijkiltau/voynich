@@ -19,8 +19,8 @@
     { "para": "P.40", "points": 8, "color": "core-beige" },
     { "para": "P.42", "points": 7, "color": "hollow" },
     { "para": "P.44", "points": 7, "color": "red" },
-    { "para": "P.48", "points": 8, "color": "dot-beige" },
-    { "para": "P.52", "points": 8, "color": "dot-beige", "loop": true }
+    { "para": "P.48", "points": 8, "color": "core-beige-dot" },
+    { "para": "P.52", "points": 8, "color": "core-beige-dot", "loop": true }
   ],
   "transcriptions": {
     "source": "https://voynich.nu/q20/f103r_tr.txt",

@@ -3,7 +3,7 @@
    * Randstern marker for a folio paragraph.
    *
    * @typedef {Object} Props
-   * @property {{ para: string, points: number, color: 'red'|'beige'|'hollow'|'dot'|'dot-red'|'dot-beige'|'core-red'|'core-beige', loop?: boolean }} star
+   * @property {{ para: string, points: number, color: 'red'|'beige'|'hollow'|'dot'|'core-red-dot'|'core-beige-dot'|'core-red'|'core-beige', loop?: boolean }} star
    */
   let { star } = $props();
 
@@ -31,12 +31,12 @@
   const isSolid = $derived(star.color === 'red' || star.color === 'beige');
   const isDot = $derived(star.color === 'dot');
   const isCore = $derived(star.color === 'core-red' || star.color === 'core-beige');
-  const isCoreDot = $derived(star.color === 'dot-red' || star.color === 'dot-beige');
+  const isCoreDot = $derived(star.color === 'core-red-dot' || star.color === 'core-beige-dot');
 
   const fillColor = $derived(
-    star.color === 'red' || star.color === 'core-red' || star.color === 'dot-red'
+    star.color === 'red' || star.color === 'core-red' || star.color === 'core-red-dot'
       ? 'var(--red)'
-      : star.color === 'beige' || star.color === 'core-beige' || star.color === 'dot-beige'
+      : star.color === 'beige' || star.color === 'core-beige' || star.color === 'core-beige-dot'
         ? 'var(--parch-dk)'
         : null
   );
