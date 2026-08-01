@@ -164,12 +164,14 @@ export const PREF_K = [
   { eva: "ckhal",     morph: "k- + hal",                heb: "כְּהַל",         de: "Nachlassen des Fiebers",                                     rulesApplied: [] },
   { eva: "ckhear",    morph: "k- + k- + or",            heb: "כְּכְּאֵר",        de: "wie das Licht",                                              rulesApplied: [] },
   { eva: "ckhol",     morph: "k- + k- + hol",           heb: "כְּכֹּל",         de: "vollständig wie alles",                                      note: "Intensiv",                                  rulesApplied: [] },
+  { eva: "ckhy",      morph: "k- + k- + y",             heb: "כְּ+כִּי",        de: "wie seine Blässe / Trübheit",                                layer: "Mischna-Hebräisch", relatedTo: { type: "Variante", eva: "kchy" }, rulesApplied: [] },
   { eva: "cphal",     morph: "k- + palal",              heb: "כְּפָּלַל",        de: "wie Gebet / Urteil",                                         rulesApplied: [] },
   { eva: "cphar",     morph: "k- + par",                heb: "כְּפַּר",         de: "Sühne / Bedeckung",                                          rulesApplied: [] },
   { eva: "cphary",    morph: "k- + par + -y",           heb: "כְּפַּריְ",        de: "wie sein Sühnopfer / wie seine Expiation",                   rulesApplied: [] },
   { eva: "cphoaiin",  morph: "k- + pho + aiin",         heb: "כְּפְּעַיִן",       de: "wie der Atemweg des Auges",                                  rulesApplied: [] },
   { eva: "cphor",     morph: "k- + p- + or",            heb: "כְּפְּאֹר",        de: "wie der Mund des Lichts",                                    rulesApplied: [] },
   { eva: "cphoy",     morph: "k- + p- + cho",           heb: "כְּפְּהוֹ",        de: "wie sein Atemweg / wie sein Mund",                           rulesApplied: [] },
+  { eva: "cphy",      morph: "k- + p- + y",             heb: "כְּ+פְּי",        de: "wie der Atem des Lebens",                                    register: "medizinisch", relatedTo: { type: "Parallelform", eva: "opchy" }, rulesApplied: [] },
   { eva: "cthaiin",   morph: "k- + t- + aiin",          heb: "כְּתַּעַיִן",       de: "vollständige Augen-Heilung",                                 rulesApplied: [] },
   { eva: "cthal",     morph: "k- + t- + chal",          heb: "כְּתַּחַל",        de: "wie vollständig",                                            rulesApplied: [] },
   { eva: "cthar",     morph: "k- + t- + char",          heb: "כְּתַּחַר",        de: "wie vollständiges Fieber",                                   rulesApplied: [] },
@@ -207,8 +209,6 @@ export const PREF_K = [
   { eva: "ksor",      morph: "k- + shar",               heb: "כֵּשָׁר",         de: "denn/wie passend/gesund",                                    rulesApplied: [] },
   { eva: "lokaiin",   morph: "l- + ok + aiin",          heb: "לְ+עֹק+עַיִן",    de: "zur Augen-Last hin",                                         rulesApplied: [] },
   { eva: "okchol",    morph: "o- + k- + chol",          heb: "עַ+כְּ+חֹל",      de: "auf wie die Augensalbe",                                     rulesApplied: [] },
-  { eva: "ckhy",      morph: "k- + k- + y",             heb: "כְּ+כִּי",        de: "wie seine Blässe / Trübheit",                                layer: "Mischna-Hebräisch", relatedTo: { type: "Variante", eva: "kchy" }, rulesApplied: [] },
-  { eva: "cphy",      morph: "k- + p- + y",             heb: "כְּ+פְּי",        de: "wie der Atem des Lebens",                                    register: "medizinisch", relatedTo: { type: "Parallelform", eva: "opchy" }, rulesApplied: [] },
 ];
 
 export const PREF_L = [
