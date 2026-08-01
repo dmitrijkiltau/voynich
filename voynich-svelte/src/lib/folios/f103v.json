@@ -1,5 +1,22 @@
 {
   "folio": "f103v",
+  "starSide": "left",
+  "stars": [
+    { "para": "P.1", "points": 7, "color": "core-red" },
+    { "para": "P.5", "points": 7, "color": "hollow" },
+    { "para": "P.9", "points": 7, "color": "core-red" },
+    { "para": "P.12", "points": 7, "color": "dot" },
+    { "para": "P.14", "points": 7, "color": "core-red" },
+    { "para": "P.17", "points": 7, "color": "dot" },
+    { "para": "P.20", "points": 7, "color": "core-red" },
+    { "para": "P.21", "points": 7, "color": "core-beige-dot" },
+    { "para": "P.27", "points": 7, "color": "core-red" },
+    { "para": "P.29", "points": 8, "color": "core-beige-dot" },
+    { "para": "P.32", "points": 8, "color": "core-red" },
+    { "para": "P.36", "points": 8, "color": "core-beige" },
+    { "para": "P.37", "points": 7, "color": "core-red" },
+    { "para": "P.41", "points": 8, "color": "core-beige" }
+  ],
   "transcriptions": {
     "source": "https://voynich.nu/q20/f103v_tr.txt",
     "date": "1998-12-19",
