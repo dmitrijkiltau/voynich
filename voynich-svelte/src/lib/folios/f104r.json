@@ -1,5 +1,21 @@
 {
   "folio": "f104r",
+  "starSide": "left",
+  "stars": [
+    { "para": "P.2", "points": 7, "color": "red", "loop": true },
+    { "para": "P.5", "points": 7, "color": "core-beige", "loop": true },
+    { "para": "P.10", "points": 8, "color": "red", "loop": true },
+    { "para": "P.12", "points": 7, "color": "red", "loop": true },
+    { "para": "P.16", "points": 7, "color": "core-beige", "loop": true },
+    { "para": "P.19", "points": 8, "color": "red", "loop": true },
+    { "para": "P.22", "points": 8, "color": "core-beige", "loop": true },
+    { "para": "P.27", "points": 7, "color": "red", "loop": true },
+    { "para": "P.31", "points": 9, "color": "core-beige-dot", "loop": true },
+    { "para": "P.34", "points": 9, "color": "core-red", "loop": true },
+    { "para": "P.36", "points": 7, "color": "core-beige", "loop": true },
+    { "para": "P.39", "points": 7, "color": "core-red", "loop": true },
+    { "para": "P.43", "points": 8, "color": "core-beige", "loop": true }
+  ],
   "transcriptions": {
     "source": "https://voynich.nu/q20/f104r_tr.txt",
     "date": "1998-12-19",
