@@ -33,6 +33,7 @@ export const LEXICON_CONTENT = {
     corpus:            'Korpus',
   },
   noResults:      'Keine Einträge gefunden.',
+  loadingMore:    'Lade weitere Einträge …',
   candidateBadge: 'Kand.',
   opACandidateBadge: 'OP-A',
   opACandidateTitle: 'Randartefakt-Kandidat — siehe OP-A (Positions-Konfinierung), Status offen',

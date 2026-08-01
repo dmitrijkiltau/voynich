@@ -18,10 +18,15 @@
 	 */
 	let { sectionId, title, tables, isDerived, onInsert, matchChipFn, searchFields, useLayerFilter = false } = $props();
 
+	const PAGE_SIZE = 60;
+
 	/** @type {Record<string, { col: string, dir: 1|-1 }>} */
 	let sortStates = $derived(
 		Object.fromEntries(tables.map((table) => [table.id, { col: '', dir: 1 }]))
 	);
+
+	/** @type {Record<string, number>} */
+	let visibleCounts = $state({});
 
 	/** @type {Record<string, string[]>} */
 	const ALIAS_REVERSE = {};
@@ -71,7 +76,7 @@
 	}
 
 	/** @param {{ id: string, rows: any[] }} table */
-	function rowsFor(table) {
+	function computeRows(table) {
 		const { col, dir } = sortStates[table.id];
 		let rows = applyBaseFilters(table.rows);
 
@@ -88,6 +93,54 @@
 			return av < bv ? -dir : av > bv ? dir : 0;
 		});
 	}
+
+	/** @type {Record<string, any[]>} */
+	let filteredRows = $derived.by(() =>
+		Object.fromEntries(tables.map((table) => [table.id, computeRows(table)]))
+	);
+
+	// Filters/search/sort narrowed the results — restart pagination at PAGE_SIZE.
+	$effect(() => {
+		void filteredRows;
+		visibleCounts = {};
+	});
+
+	/** @param {string} tableId */
+	function showMore(tableId) {
+		visibleCounts[tableId] = (visibleCounts[tableId] ?? PAGE_SIZE) + PAGE_SIZE;
+	}
+
+	/** @param {HTMLElement} node @param {string} tableId */
+	function loadMoreOnScroll(node, tableId) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0]?.isIntersecting) showMore(tableId);
+			},
+			{ root: node.closest('.lex-list'), rootMargin: '200px' }
+		);
+		observer.observe(node);
+		return {
+			destroy() {
+				observer.disconnect();
+			},
+		};
+	}
+
+	// Printing expects the full list, not just the paginated slice on screen.
+	$effect(() => {
+		const expandForPrint = () => {
+			visibleCounts = Object.fromEntries(tables.map((table) => [table.id, Infinity]));
+		};
+		const collapseAfterPrint = () => {
+			visibleCounts = {};
+		};
+		window.addEventListener('beforeprint', expandForPrint);
+		window.addEventListener('afterprint', collapseAfterPrint);
+		return () => {
+			window.removeEventListener('beforeprint', expandForPrint);
+			window.removeEventListener('afterprint', collapseAfterPrint);
+		};
+	});
 </script>
 
 <section class="section" id={sectionId}>
@@ -95,7 +148,9 @@
 
 	<div class="lex-content">
 		{#each tables as table ('table-' + table.id)}
-			{@const rows = rowsFor(table)}
+			{@const rows = filteredRows[table.id]}
+			{@const visibleCount = visibleCounts[table.id] ?? PAGE_SIZE}
+			{@const visibleRows = rows.slice(0, visibleCount)}
 			{#if rows.length > 0}
 				<div id={table.id} class="lexicon-group">
 					<div class="group-header">
@@ -123,11 +178,16 @@
 					</div>
 
 					<div class="lex-list">
-						{#each rows as entry, i ('entry-' + entry.eva + '-' + i)}
+						{#each visibleRows as entry, i ('entry-' + entry.eva + '-' + i)}
 							<LexiconCard {entry} {isDerived} {onInsert} aliasReverse={ALIAS_REVERSE} />
 						{/each}
 						{#if rows.length === 0}
 							<p class="no-results">{C.noResults}</p>
+						{/if}
+						{#if rows.length > visibleCount}
+							<p class="scroll-sentinel hidden-print" use:loadMoreOnScroll={table.id}>
+								{C.loadingMore}
+							</p>
 						{/if}
 					</div>
 				</div>
@@ -206,6 +266,33 @@
 		color: var(--ink-f);
 		font-size: var(--text-xs);
 		margin: 0;
+	}
+
+	.scroll-sentinel {
+		grid-column: 1 / -1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: .5rem;
+		padding: .8rem;
+		margin: 0;
+		font-style: italic;
+		color: var(--ink-f);
+		font-size: var(--text-xs);
+
+		&::before {
+			content: '';
+			width: 1em;
+			height: 1em;
+			border: 2px solid var(--border);
+			border-top-color: var(--ink-f);
+			border-radius: 50%;
+			animation: sentinel-spin .7s linear infinite;
+		}
+	}
+
+	@keyframes sentinel-spin {
+		to { transform: rotate(360deg); }
 	}
 
 	@media print {

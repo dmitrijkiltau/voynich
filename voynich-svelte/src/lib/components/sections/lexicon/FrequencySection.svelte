@@ -2,14 +2,41 @@
 	import FrequencyPanel from './FrequencyPanel.svelte';
 
 	let activeTab = $state('words');
+	let visible = $state(false);
 
 	const TABS = [
 		{ id: 'words', label: 'Wörter' },
 		{ id: 'letters', label: 'Buchstaben' },
 	];
+
+	/** @param {HTMLElement} node */
+	function loadWhenVisible(node) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0]?.isIntersecting) {
+					visible = true;
+					observer.disconnect();
+				}
+			},
+			{ rootMargin: '400px' }
+		);
+		observer.observe(node);
+		return {
+			destroy() {
+				observer.disconnect();
+			},
+		};
+	}
+
+	// Printing needs the panels mounted even if the section was never scrolled into view.
+	$effect(() => {
+		const expandForPrint = () => { visible = true; };
+		window.addEventListener('beforeprint', expandForPrint);
+		return () => window.removeEventListener('beforeprint', expandForPrint);
+	});
 </script>
 
-<section class="section" id="lexicon-frequencies">
+<section class="section" id="lexicon-frequencies" use:loadWhenVisible>
 	<h2>Häufigkeiten</h2>
 	<p class="intro">Häufigste EVA-Wörter und Buchstabenkombinationen im gesamten Korpus (gewichtet nach Paragraphen-Vorkommen). Bigramme und Trigramme sind Buchstabenkombinationen ab Länge 2 bzw. 3.</p>
 
@@ -23,16 +50,20 @@
 		{/each}
 	</div>
 
-	<div class="panels">
-		<div class="panel" class:panel-active={activeTab === 'words'}>
-			<h3 class="panel-title">Wörter</h3>
-			<FrequencyPanel type="words" />
+	{#if visible}
+		<div class="panels">
+			<div class="panel" class:panel-active={activeTab === 'words'}>
+				<h3 class="panel-title">Wörter</h3>
+				<FrequencyPanel type="words" />
+			</div>
+			<div class="panel" class:panel-active={activeTab === 'letters'}>
+				<h3 class="panel-title">Buchstaben</h3>
+				<FrequencyPanel type="letters" />
+			</div>
 		</div>
-		<div class="panel" class:panel-active={activeTab === 'letters'}>
-			<h3 class="panel-title">Buchstaben</h3>
-			<FrequencyPanel type="letters" />
-		</div>
-	</div>
+	{:else}
+		<p class="loading">Lade Daten…</p>
+	{/if}
 </section>
 
 <style>
@@ -115,6 +146,12 @@
 		@container (min-width: 768px) {
 			display: none;
 		}
+	}
+
+	.loading {
+		font-style: italic;
+		color: var(--ink-f);
+		font-size: var(--text-xs);
 	}
 
 	@media print {
