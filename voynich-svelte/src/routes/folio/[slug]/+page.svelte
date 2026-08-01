@@ -12,6 +12,8 @@
   import { deriveStatus } from '$lib/eva-utils.js';
   import { ST_LABEL } from '$lib/components/sections/folios/folio-register.data.js';
   import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
+  import { SvelteURLSearchParams } from 'svelte/reactivity';
 
   let { data } = $props();
 
@@ -56,10 +58,25 @@
     return { left: 520 + (index % 6) * 26, top: 260 + (index % 6) * 26 };
   }
 
-  function toggleConsensus() {
-    consensusOpen = !consensusOpen;
-    try { sessionStorage.setItem(STORAGE_OPEN, String(consensusOpen)); }
+  /**
+   * @param {boolean} open
+   */
+  function setConsensusOpen(open) {
+    consensusOpen = open;
+    try { sessionStorage.setItem(STORAGE_OPEN, String(open)); }
     catch { /* silent */ }
+    if (!open) {
+      const params = new SvelteURLSearchParams($page.url.search);
+      if (params.get('consensus') === '1') {
+        params.delete('consensus');
+        const qs = params.toString();
+        goto($page.url.pathname + (qs ? `?${qs}` : ''), { replaceState: true });
+      }
+    }
+  }
+
+  function toggleConsensus() {
+    setConsensusOpen(!consensusOpen);
   }
 
   function toggleFolioDetail() {
@@ -94,7 +111,7 @@
     </FolioImageViewer>
 
     {#if consensusOpen}
-      <ConsensusOverlay folioData={data.folioData} folioId={data.folioId} onClose={() => { consensusOpen = false; try { sessionStorage.setItem(STORAGE_OPEN, 'false'); } catch { /* silent */ } }} />
+      <ConsensusOverlay folioData={data.folioData} folioId={data.folioId} onClose={() => { setConsensusOpen(false); }} />
     {/if}
 
     {#each lexiconCards.all as card, i (card.id)}

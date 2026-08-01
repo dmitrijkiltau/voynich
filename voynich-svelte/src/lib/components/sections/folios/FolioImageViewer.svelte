@@ -1,5 +1,8 @@
 <script>
   import FolioOverlay from './FolioOverlay.svelte';
+  import DrawingLayer from './DrawingLayer.svelte';
+  import DrawingToolbar from './DrawingToolbar.svelte';
+  import { createDrawingStore } from './drawing-store.svelte.js';
   import Button from '$lib/components/Button.svelte';
   import { goto } from '$app/navigation';
 
@@ -74,6 +77,42 @@
     rotate = (rotate + 90) % 360;
   }
 
+  /* ── Drawing mode ────────────────────── */
+  let drawMode = $state(false);
+  let drawingStore = createDrawingStore('');
+  /** @type {[number, number] | null} */
+  let drawingHover = $state(null);
+
+  $effect(() => {
+    drawingStore.reload(folioId);
+  });
+
+  /** @param {boolean} on */
+  function setDrawMode(on) {
+    drawMode = on;
+    if (!on) drawingHover = null;
+  }
+
+  /**
+   * Converts a client-space pointer to image pixel coordinates by inverting the
+   * rotate-container (center origin) then the pan/zoom layer.
+   * @param {number} clientX
+   * @param {number} clientY
+   * @returns {[number, number]}
+   */
+  function toImageCoords(clientX, clientY) {
+    if (!canvasEl) return [0, 0];
+    const rect = canvasEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const rad = (-rotate * Math.PI) / 180;
+    const dx = clientX - cx;
+    const dy = clientY - cy;
+    const px = dx * Math.cos(rad) - dy * Math.sin(rad) + cx;
+    const py = dx * Math.sin(rad) + dy * Math.cos(rad) + cy;
+    return [(px - rect.left - panX) / zoom, (py - rect.top - panY) / zoom];
+  }
+
   const overlays = $derived(folioData?.overlays ?? []);
 
   const overlayDescriptions = $derived.by(() => {
@@ -136,7 +175,18 @@
 
   /** @param {PointerEvent} e */
   function onPointerDown(e) {
-    if (e.button !== 0) return;
+    if (drawMode && e.button === 0) {
+      if (drawingStore.drawing) return;
+      if (e.currentTarget instanceof Element) {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      const pt = toImageCoords(e.clientX, e.clientY);
+      drawingHover = pt;
+      drawingStore.startStroke(pt);
+      return;
+    }
+    if (e.button !== 0 && e.button !== 1) return;
+    if (e.button === 1) e.preventDefault();
     pinchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     if (pinchPointers.size === 2 && !isPinching) {
@@ -159,6 +209,14 @@
 
   /** @param {PointerEvent} e */
   function onPointerMove(e) {
+    if (drawMode) {
+      const pt = toImageCoords(e.clientX, e.clientY);
+      drawingHover = pt;
+      if (drawingStore.drawing) {
+        drawingStore.addPoint(pt);
+        return;
+      }
+    }
     if (isPinching && pinchPointers.size === 2) {
       pinchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const p = [...pinchPointers.values()];
@@ -176,6 +234,10 @@
 
   /** @param {PointerEvent} e */
   function onPointerUp(e) {
+    if (drawingStore.drawing) {
+      drawingStore.endStroke();
+      return;
+    }
     pinchPointers.delete(e.pointerId);
     if (pinchPointers.size < 2) isPinching = false;
     if (pinchPointers.size === 0) isDragging = false;
@@ -183,6 +245,10 @@
 
   /** @param {PointerEvent} e */
   function onPointerCancel(e) {
+    if (drawingStore.drawing) {
+      drawingStore.endStroke();
+      return;
+    }
     pinchPointers.delete(e.pointerId);
     isPinching = false;
     isDragging = false;
@@ -195,7 +261,13 @@
 
   /** @param {MouseEvent} e */
   function onDblClick(e) {
+    if (drawMode) return;
     zoomAtPoint(e.clientX, e.clientY, 2);
+  }
+
+  /** @param {MouseEvent} e */
+  function onAuxClick(e) {
+    if (e.button === 1) e.preventDefault();
   }
 
   function zoomIn() {
@@ -232,6 +304,8 @@
     else if (e.key === '0') { e.preventDefault(); resetView(); }
     else if (e.key === 'r') { e.preventDefault(); cycleRotation(); }
     else if (e.key === 'f') { e.preventDefault(); toggleFullscreen(); }
+    else if (e.key === 'd' || e.key === 'D') { e.preventDefault(); setDrawMode(!drawMode); }
+    else if (e.key === 'Escape' && drawMode) { e.preventDefault(); setDrawMode(false); }
     else if (e.key === 'Escape' && fullscreen) { e.preventDefault(); document.exitFullscreen(); }
   }
 
@@ -277,8 +351,10 @@
 
     <div
       class="viewer-canvas-inner"
-      class:cursor-grab={!isDragging}
+      class:cursor-grab={!isDragging && !drawMode}
       class:cursor-grabbing={isDragging}
+      class:cursor-crosshair={drawMode && drawingStore.tool !== 'eraser'}
+      class:cursor-eraser={drawMode && drawingStore.tool === 'eraser'}
       role="img"
       aria-label="Folio {folioId}"
       tabindex="-1"
@@ -288,6 +364,7 @@
       onpointerup={onPointerUp}
       onpointercancel={onPointerCancel}
       ondblclick={onDblClick}
+      onmousedown={onAuxClick}
     >
       {#if imageUrl}
         <div class="rotate-container" style="transform: rotate({rotate}deg);">
@@ -302,8 +379,15 @@
               onerror={onImageError}
               draggable="false"
             />
+            {#if imageLoaded && drawingStore.visible}
+              <DrawingLayer
+                store={drawingStore}
+                imageEl={imageEl}
+                hoverPt={drawingHover}
+              />
+            {/if}
             {#if imageLoaded}
-              <div class="overlays-layer">
+              <div class="overlays-layer" class:overlays-layer--readonly={drawMode}>
                 {#each filteredOverlays as overlay (overlay.id)}
                   <FolioOverlay
                     overlay={overlay}
@@ -343,6 +427,9 @@
         {#if folioData?.analysis?.confidenceStars}
           <span class="vi-stars">{folioData.analysis.confidenceStars}★</span>
         {/if}
+        {#if drawingStore.loaded && drawingStore.strokes.length > 0}
+          <span class="vi-draw-count" title="Zeichnungen auf diesem Folio">✎ {drawingStore.strokes.length}</span>
+        {/if}
         <span class="vi-zoom">{Math.round(zoom * 100)}%</span>
       </div>
     {/if}
@@ -358,10 +445,27 @@
         <Button variant="ghost" size="icon" shape="square" tone="default" onclick={cycleRotation} title="Drehen {rotate}°" aria-label="Bild drehen">
           ↻
         </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          shape="square"
+          tone="default"
+          active={drawMode}
+          activeVariant="soft"
+          onclick={() => { setDrawMode(!drawMode); }}
+          title="Zeichenmodus ({drawMode ? 'aktiv' : 'aus'}) — Taste D"
+          aria-label="Zeichenmodus umschalten"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </Button>
         {#if children}
           {@render children()}
         {/if}
       </div>
+    {/if}
+
+    {#if imageLoaded && drawMode}
+      <DrawingToolbar store={drawingStore} onClose={() => { setDrawMode(false); }} />
     {/if}
 
     {#if (imageLoaded || imageFailed) && (prev || next)}
@@ -424,6 +528,8 @@
 
   .cursor-grab { cursor: grab; }
   .cursor-grabbing { cursor: grabbing; }
+  .cursor-crosshair { cursor: crosshair; }
+  .cursor-eraser { cursor: cell; }
 
   .rotate-container {
     position: absolute;
@@ -457,6 +563,14 @@
     left: 0;
     width: 0;
     height: 0;
+    pointer-events: none;
+  }
+
+  .overlays-layer--readonly {
+    pointer-events: none;
+  }
+
+  .overlays-layer--readonly :global(.overlay) {
     pointer-events: none;
   }
 
@@ -527,6 +641,13 @@
     font-family: var(--font-mono);
     font-size: var(--text-mono);
     color: var(--dark-text-mid);
+    white-space: nowrap;
+  }
+
+  .vi-draw-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    color: color-mix(in srgb, var(--gold) 80%, white);
     white-space: nowrap;
   }
 
@@ -620,6 +741,18 @@
       background: color-mix(in srgb, var(--dark-text) 15%, transparent);
       color: white;
       border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
+    }
+  }
+
+  .viewer-controls :global(.btn--active) {
+    background: color-mix(in srgb, var(--gold) 28%, transparent);
+    border-color: color-mix(in srgb, var(--gold) 60%, white);
+    color: white;
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--gold) 38%, transparent);
+      border-color: color-mix(in srgb, var(--gold) 70%, white);
+      color: white;
     }
   }
 
