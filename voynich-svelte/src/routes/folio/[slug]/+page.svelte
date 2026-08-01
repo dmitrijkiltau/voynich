@@ -11,6 +11,7 @@
 
   import { deriveStatus } from '$lib/eva-utils.js';
   import { ST_LABEL } from '$lib/components/sections/folios/folio-register.data.js';
+  import { page } from '$app/stores';
 
   let { data } = $props();
 
@@ -23,8 +24,18 @@
     catch { return false; }
   }
 
-  let consensusOpen = $state(readOpen(STORAGE_OPEN));
+  let consensusOpen = $state(readOpen(STORAGE_OPEN) || $page.url.searchParams.get('consensus') === '1');
   let folioDetailOpen = $state(readOpen(STORAGE_OPEN_DETAIL));
+
+  // Opening the consensus transcription via ?consensus=1 persists the choice so
+  // prev/next folio navigation keeps the overlay open. Runs only when the URL
+  // changes, so it can never override a manual in-session toggle.
+  $effect(() => {
+    if ($page.url.searchParams.get('consensus') === '1') {
+      try { sessionStorage.setItem(STORAGE_OPEN, 'true'); }
+      catch { /* silent */ }
+    }
+  });
 
   const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
   const imageUrl = $derived(`/folios/images/${data.slug}.webp`);

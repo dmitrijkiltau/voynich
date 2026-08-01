@@ -95,7 +95,7 @@
 
   .popover-content {
     font-family: var(--font-serif);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     text-align: start;
     color: var(--ink);
     background: var(--parch);

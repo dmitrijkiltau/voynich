@@ -249,7 +249,7 @@
 
     & .action-btn {
       font-family: var(--font-mono);
-      font-size: var(--text-2xs);
+      font-size: var(--text-mono);
       padding: 2px 8px;
       text-decoration: none;
       transition: background var(--t-fast), color var(--t-fast);
@@ -296,7 +296,7 @@
       display: grid;
       grid-template-columns: auto 1fr;
       gap: .35rem .75rem;
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
     }
 
     & .detail-list dt {
@@ -326,7 +326,7 @@
 
     & .tr-siglen {
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-mono);
       color: var(--ink);
       font-weight: 600;
       flex-shrink: 0;
@@ -335,7 +335,7 @@
 
     & .tr-label {
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-mono);
       color: var(--ink-f);
       line-height: 1.35;
       word-break: break-word;
@@ -365,7 +365,7 @@
 
     & .ico-key {
       font-family: var(--font-smallcaps);
-      font-size: var(--text-2xs);
+      font-size: var(--text-xs);
       letter-spacing: .1em;
       text-transform: uppercase;
       color: var(--ink-f);
@@ -373,7 +373,7 @@
 
     & .ico-val {
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-mono);
       color: var(--ink-l);
       line-height: 1.5;
     }
@@ -386,7 +386,7 @@
 
     & .ico-bullet {
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-mono);
       color: var(--ink-l);
       line-height: 1.5;
     }
@@ -405,7 +405,7 @@
 
     & .morph-key {
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-mono);
       color: var(--ink);
       font-weight: 700;
       letter-spacing: .04em;
@@ -416,7 +416,7 @@
 
     & .morph-val {
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-mono);
       color: var(--ink-l);
       line-height: 1.4;
     }
@@ -429,7 +429,7 @@
 
     & .ico-r60-label {
       font-family: var(--font-mono);
-      font-size: var(--text-xs);
+      font-size: var(--text-mono);
       color: var(--gold);
       font-weight: 700;
       letter-spacing: .06em;
@@ -438,7 +438,7 @@
 
     & .ico-r60-val {
       font-family: var(--font-mono);
-      font-size: var(--text-2xs);
+      font-size: var(--text-mono);
       color: var(--ink-f);
       line-height: 1.4;
     }

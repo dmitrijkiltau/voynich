@@ -93,7 +93,7 @@
 		padding: .32rem .55rem;
 		background: var(--glass-md);
 		border: 1px solid var(--parch-dk);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 
 		& .e {
 			font-family: var(--font-mono);
@@ -120,7 +120,7 @@
 
 		& .h {
 			font-family: var(--font-hebrew);
-			font-size: var(--text-md);
+			font-size: var(--text-base);
 			color: var(--blue);
 			min-width: 2rem;
 			text-align: center;
@@ -145,7 +145,7 @@
 		& .g {
 			color: var(--ink-l);
 			font-style: italic;
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			min-width: 0;
 			overflow: hidden;
 			text-overflow: ellipsis;

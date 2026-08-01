@@ -8,7 +8,7 @@
 {#if input.trim() && !hidden}
 <div class="eva-bar" transition:slide={{ duration: 180, axis: 'y' }}>
   <div class="eva-bar-inner">
-    <span class="lbl-2xs bar-label" aria-hidden="true">EVA</span>
+    <span class="lbl-xs bar-label" aria-hidden="true">EVA</span>
     <input
       class="bar-input"
       type="text"

@@ -4,16 +4,37 @@
 	import Box from '$lib/components/Box.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
 	import { isConf5, toStars } from '$lib';
+	import { folioSlug } from '$lib/eva-utils.js';
 	import { REFERENCES_CONTENT as C } from './references.content.js';
 
 	let { onInsert } = $props();
+
+	/**
+	 * Split a folio label part like "f57r P.9" into the folio token and the
+	 * remaining phrase text ("P.9"), so each folio can be linked separately.
+	 * @param {string} part
+	 * @returns {{ folio: string, phrase: string }}
+	 */
+	function splitFolioPart(part) {
+		const m = part.trim().match(/^(f\d+[a-z]?\d*)(.*)$/i);
+		return m ? { folio: m[1], phrase: m[2].trim() } : { folio: '', phrase: part.trim() };
+	}
 </script>
 
 {#snippet renderItem(/** @type {typeof REFS[number]} */ ref)}
 	<div class="ref-item">
 		<Box variant={ref.color} class="ref-card">
 			<div class="ref-head">
-				<span class="ref-folio">{ref.folio}</span>
+				<span class="ref-folio">
+					{#each ref.folio.split('/') as part, i (i)}
+						{@const sp = splitFolioPart(part)}
+						{#if i > 0}<span class="ref-folio-sep">/</span>{/if}
+						{#if sp.folio}
+							<a class="ref-folio-link" href={`/folio/${folioSlug(sp.folio)}?consensus=1`} title={`Folio ${sp.folio} — Konsenstranskription öffnen`}>{sp.folio}</a>
+						{/if}
+						{#if sp.phrase}<span class="ref-folio-phrase">{sp.phrase}</span>{/if}
+					{/each}
+				</span>
 				<h3>{ref.title}{#if ref.badge} <span class="new-badge">{ref.badge}</span>{/if}</h3>
 			</div>
 
@@ -39,7 +60,7 @@
 					{ref.note}
 					{#if ref.confidenceStars}<span class={isConf5(ref.confidenceStars) ? 'conf5' : 'conf'}>{toStars(ref.confidenceStars)}</span>{/if}
 				</p>
-				<button class="ref-insert-btn" onclick={() => onInsert(ref.insert)}>{C.insertButton}</button>
+				<button class="ref-insert-btn" onclick={() => { onInsert(ref.insert); document.getElementById('translator-tool')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{C.insertButton}</button>
 			</div>
 		</Box>
 	</div>
@@ -121,14 +142,41 @@
 
 		& .ref-folio {
 			font-family: var(--font-mono);
-			font-size: var(--text-xs);
+			font-size: var(--text-mono);
 			color: var(--gold);
 			white-space: nowrap;
 		}
 
+		& .ref-folio-link {
+			color: var(--gold);
+			text-decoration: underline;
+			text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent);
+			text-underline-offset: 2px;
+			transition: color var(--t-fast), text-decoration-color var(--t-fast);
+
+			&:hover {
+				color: var(--ink);
+				text-decoration-color: var(--gold);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--gold);
+				outline-offset: 2px;
+			}
+		}
+
+		& .ref-folio-phrase {
+			color: var(--ink-f);
+		}
+
+		& .ref-folio-sep {
+			color: var(--ink-f);
+			padding-inline: .3rem;
+		}
+
 		& h3 {
 			font-family: var(--font-display);
-			font-size: var(--text-md);
+			font-size: var(--text-base);
 			font-weight: 400;
 			letter-spacing: normal;
 			text-transform: none;
@@ -163,7 +211,7 @@
 
 	.ref-note {
 		margin: 0;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 	}
 
@@ -171,7 +219,7 @@
 		display: block;
 		margin-top: 0.7rem;
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--ink-f);

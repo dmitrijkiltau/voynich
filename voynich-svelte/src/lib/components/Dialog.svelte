@@ -229,7 +229,7 @@
 
     & .dlg-title {
       font-family: var(--font-smallcaps);
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
       letter-spacing: .06em;
       color: var(--ink);
       white-space: nowrap;
@@ -239,7 +239,7 @@
       display: inline-flex;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: var(--text-2xs);
+      font-size: var(--text-mono);
       color: var(--ink-f);
       letter-spacing: .04em;
       margin-right: auto;

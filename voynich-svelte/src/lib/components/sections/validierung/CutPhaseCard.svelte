@@ -28,7 +28,7 @@
 	.coverage-badge {
 		display: inline-block;
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
 		background: color-mix(in srgb, var(--gold) 8%, transparent);
 		border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
@@ -41,7 +41,7 @@
 		padding-bottom: 0;
 
 		& p {
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			line-height: 1.6;
 			color: var(--ink-l);
 			font-style: italic;

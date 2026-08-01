@@ -260,17 +260,17 @@
     gap: .25rem;
   }
 
-  .lex-note {
-    margin: 0;
-    font-size: var(--text-xs);
-    color: var(--ink-f);
-    font-style: italic;
-    line-height: 1.4;
-  }
+	.lex-note {
+		margin: 0;
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		font-style: italic;
+		line-height: 1.4;
+	}
 
   .related-link {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     color: var(--ink);
     text-decoration: underline dotted var(--ink-f);
   }
@@ -286,7 +286,7 @@
   }
 
   .lex-evidence {
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     font-family: var(--font-mono);
     color: var(--ink-f);
   }

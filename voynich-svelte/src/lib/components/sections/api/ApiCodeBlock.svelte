@@ -28,7 +28,7 @@
 		top: .3rem;
 		right: .3rem;
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		letter-spacing: .06em;
 		padding: .15rem .4rem .1rem;
 		border: 1px solid var(--parch-dk);
@@ -58,7 +58,7 @@
 	.api-code {
 		max-height: 30rem;
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		line-height: 1.6;
 		color: var(--ink-eva);
 		background: var(--parch-d);

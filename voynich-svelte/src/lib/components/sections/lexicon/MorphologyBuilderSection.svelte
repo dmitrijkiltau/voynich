@@ -267,7 +267,7 @@
 		<div class="controls">
 
 			<div class="ctrl-group">
-				<span class="ctrl-lbl lbl-2xs">{C.controls.shell1}</span>
+				<span class="ctrl-lbl lbl-xs">{C.controls.shell1}</span>
 				<div class="ctrl-buttons">
 					{#each SHELL1_OPTS as opt (opt.val)}
 						{#if opt.desc}
@@ -285,7 +285,7 @@
 			</div>
 
 			<div class="ctrl-group">
-				<span class="ctrl-lbl lbl-2xs">{C.controls.shell2}</span>
+				<span class="ctrl-lbl lbl-xs">{C.controls.shell2}</span>
 				<div class="ctrl-buttons">
 					{#each SHELL2_OPTS as opt (opt.val)}
 						{#if opt.desc}
@@ -303,7 +303,7 @@
 			</div>
 
 			<div class="ctrl-group">
-				<span class="ctrl-lbl lbl-2xs">{C.controls.verbPrefix}</span>
+				<span class="ctrl-lbl lbl-xs">{C.controls.verbPrefix}</span>
 				<div class="ctrl-buttons">
 					{#each VERB_PREFIX_OPTS as opt (opt.val)}
 						{#if opt.desc}
@@ -332,7 +332,7 @@
 
 			{#if !hidePresets}
 			<div class="ctrl-group ctrl-group--wide">
-				<span class="ctrl-lbl lbl-2xs">{C.controls.root}</span>
+				<span class="ctrl-lbl lbl-xs">{C.controls.root}</span>
 				<div class="ctrl-buttons ctrl-buttons--scroll">
 					{#each ROOT_OPTS as w (w.eva)}
 						<Popover id="mb-root-{w.eva}" hover={true}>
@@ -347,7 +347,7 @@
 			{/if}
 
 			<div class="ctrl-group">
-				<span class="ctrl-lbl lbl-2xs">{C.controls.suffix}</span>
+				<span class="ctrl-lbl lbl-xs">{C.controls.suffix}</span>
 				<div class="ctrl-buttons">
 					{#each SUFFIX_OPTS as opt (opt.val)}
 						{#if opt.desc}
@@ -366,7 +366,7 @@
 
 		</div>
 
-		<p class="mb-note lbl-2xs">{C.note}</p>
+		<p class="mb-note lbl-xs">{C.note}</p>
 	</div>
 </section>
 
@@ -409,7 +409,7 @@
 
   .slot-lbl {
     font-family: var(--font-smallcaps);
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     letter-spacing: .12em;
     text-transform: uppercase;
     line-height: 1;
@@ -423,7 +423,7 @@
     line-height: 1.2;
   }
 
-  .slot-val--root { font-size: var(--text-md); }
+  .slot-val--root { font-size: var(--text-base); }
 
   .slot--sch1  { border-color: color-mix(in srgb, var(--blue)  65%, transparent); }
   .slot--sch1 .slot-lbl, .slot--sch1 .slot-val { color: var(--blue); }
@@ -482,7 +482,7 @@
   .result-de {
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: var(--text-md);
+    font-size: var(--text-base);
     color: color-mix(in srgb, var(--parch) 65%, var(--parch-dk) 35%);
     margin-top: .3rem;
     line-height: 1.5;
@@ -528,7 +528,7 @@
 
   .ctrl-btn {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     color: var(--ink);
     background: color-mix(in srgb, var(--parch) 45%, transparent);
     border: 1px solid var(--parch-dk);

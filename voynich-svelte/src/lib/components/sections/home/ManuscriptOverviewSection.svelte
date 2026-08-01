@@ -70,7 +70,7 @@
 
   dd {
     font-family: var(--font-serif);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--ink);
     margin: 0;
     line-height: 1.4;

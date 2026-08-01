@@ -40,7 +40,7 @@
 		margin-top: 4rem;
 		padding-top: 2rem;
 		border-top: 1px solid var(--parch-dk);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		text-align: center;
 		line-height: 1.7;
@@ -63,7 +63,7 @@
 
 	.legal-link {
 		display: inline-block;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		text-decoration: none;
 

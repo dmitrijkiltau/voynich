@@ -117,7 +117,7 @@
 
   .overlay-desc {
     font-family: var(--font-serif);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     line-height: 1.5;
     margin: 0;
   }

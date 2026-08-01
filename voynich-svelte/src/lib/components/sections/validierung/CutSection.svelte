@@ -98,7 +98,7 @@
 
 	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
 	<div class="cut-controls">
-		<label class="lbl-2xs ctrl-label" for="cut-sample-input">{C.controls.sampleLabel}</label>
+		<label class="lbl-xs ctrl-label" for="cut-sample-input">{C.controls.sampleLabel}</label>
 		<input
 			id="cut-sample-input"
 			class="wc-input"
@@ -106,7 +106,7 @@
 			min="50" max="1000" step="50"
 			bind:value={sampleSize}
 		/>
-		<label class="lbl-2xs ctrl-label" for="cut-seed-input">{C.controls.seedLabel}</label>
+		<label class="lbl-xs ctrl-label" for="cut-seed-input">{C.controls.seedLabel}</label>
 		<div class="seed-group">
 			<input
 				id="cut-seed-input"
@@ -171,7 +171,7 @@
 
 				{#if baseline}
 					<div class="baseline-section">
-						<span class="lbl-2xs">{C.baseline.label}</span>
+						<span class="lbl-xs">{C.baseline.label}</span>
 						<span class="baseline-date">{C.baseline.prevRun} ({baseline.date})</span>
 						<table class="dt baseline-table">
 							<tbody>
@@ -406,7 +406,7 @@
 	}
 
 	.seed-toggle {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		line-height: 1;
 		padding: .45em .5rem .4em;
 		background: transparent;
@@ -450,7 +450,7 @@
 	}
 
 	.gib-table {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		width: 100%;
 
 		& thead th {
@@ -488,7 +488,7 @@
 	.cand-lex  { color: var(--red-dk); width: 2.5rem; }
 	.cand-score { font-family: var(--font-mono); color: var(--ink-l); }
 	.cand-gloss { color: var(--ink-l); }
-	.cand-alias { color: var(--ink-f); font-style: italic; font-size: var(--text-2xs); }
+	.cand-alias { color: var(--ink-f); font-style: italic; font-size: var(--text-xs); }
 	.cand-nolex { font-style: italic; color: var(--ink-f); }
 
 	/* ── Print ──────────────────────────────────────────── */

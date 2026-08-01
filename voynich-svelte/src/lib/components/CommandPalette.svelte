@@ -219,7 +219,7 @@
 	.palette-empty {
 		padding: 1.5rem 1rem;
 		color: var(--ink-f);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		text-align: center;
 
 		& .eva-hint {
@@ -244,7 +244,7 @@
 	.palette-group-label {
 		padding: .35rem .75rem .15rem;
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		letter-spacing: .12em;
 		color: var(--ink-f);
 		opacity: .6;
@@ -260,7 +260,7 @@
 		border: none;
 		background: transparent;
 		color: var(--ink);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		cursor: pointer;
 		text-align: left;
 		transition: background var(--t-fast);

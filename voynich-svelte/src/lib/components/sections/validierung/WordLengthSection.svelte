@@ -138,24 +138,24 @@
 	</a>
 	<p class="wl-note">{C.reproduction.downloadNote}</p>
 
-	<span class="lbl-2xs wl-sources-title">{C.reproduction.sourcesTitle}</span>
+	<span class="lbl-xs wl-sources-title">{C.reproduction.sourcesTitle}</span>
 	<ul class="wl-sources">
 		{#each SOURCES as s (s.name)}
-			<li><a href={s.href}>{s.name}</a> — {s.license}</li>
+			<li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> — {s.license}</li>
 		{/each}
 	</ul>
 </section>
 
 <style>
 	.wl-corpus-note {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		font-style: italic;
 		color: var(--ink-l);
 		margin-bottom: 1.2rem;
 	}
 
 	.wl-table {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 
 		& td:first-child {
 			white-space: normal;
@@ -165,7 +165,7 @@
 
 	.td-n {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		text-align: right;
 		white-space: nowrap;
 	}
@@ -175,13 +175,13 @@
 	.wl-voynich td  { background: color-mix(in srgb, var(--gold) 6%, transparent); }
 
 	.wl-note {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		margin: .5rem 0 1.5rem;
 	}
 
 	.wl-remaining {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink);
 		margin: 0 0 1.2rem;
 		padding-left: 1.2rem;
@@ -220,7 +220,7 @@
 	}
 
 	.wl-sources {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		margin: .4rem 0 0;
 		padding-left: 1.2rem;

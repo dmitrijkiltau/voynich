@@ -78,7 +78,7 @@
 		</table>
 
 		<Box variant="green" title={C.exclTitle} class="excl-box">
-			<p style="margin:0;font-size:var(--text-sm)">{@html C.exclIntroHtml}</p>
+			<p style="margin:0;font-size:var(--text-xs)">{@html C.exclIntroHtml}</p>
 			<ul class="excl-list">
 				<li><Eva>-ody</Eva>-Absätze und <Eva>chedy/shedy</Eva> nie im selben Paragraphen (f57r)</li>
 				<li><Eva>sheol</Eva> dominant am Zeilenende; <Eva>daiin</Eva> dominant am Zeilenanfang</li>
@@ -98,7 +98,7 @@
 	.excl-list {
 		padding-left: 1.2rem;
 		margin-top: .4rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 
 		& li {
 			margin-bottom: .2rem;
@@ -153,7 +153,7 @@
 
 	.lex-count {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		margin-top: .2rem;
 	}

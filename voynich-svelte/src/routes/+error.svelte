@@ -167,7 +167,7 @@
 
   .excerpt-ref {
     font-family: var(--font-smallcaps);
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--ink-f);
@@ -198,7 +198,7 @@
 
   .search-hint {
     font-family: var(--font-smallcaps);
-    font-size: 0.65rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--ink-f);
@@ -210,6 +210,6 @@
     padding: 0.1em 0.35em;
     border: 1px solid var(--parch-dk);
     background: var(--glass-sm);
-    font-size: 0.75em;
+    font-size: var(--text-xs);
   }
 </style>

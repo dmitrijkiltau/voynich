@@ -35,11 +35,11 @@
 	<p class="edge-note">{C.note}</p>
 
 	<div class="edge-controls">
-		<label class="lbl-2xs ctrl-label" for="edge-threshold">{C.controls.thresholdLabel}</label>
+		<label class="lbl-xs ctrl-label" for="edge-threshold">{C.controls.thresholdLabel}</label>
 		<input id="edge-threshold" class="wc-input" type="number" min="0.1" max="0.95" step="0.05" bind:value={threshold} />
-		<label class="lbl-2xs ctrl-label" for="edge-mincount">{C.controls.minCountLabel}</label>
+		<label class="lbl-xs ctrl-label" for="edge-mincount">{C.controls.minCountLabel}</label>
 		<input id="edge-mincount" class="wc-input" type="number" min="1" step="1" bind:value={minCount} />
-		<label class="lbl-2xs ctrl-label" for="edge-protect">{C.controls.protectMinCountLabel}</label>
+		<label class="lbl-xs ctrl-label" for="edge-protect">{C.controls.protectMinCountLabel}</label>
 		<input id="edge-protect" class="wc-input" type="number" min="1" step="5" bind:value={protectMinCount} />
 	</div>
 
@@ -84,7 +84,7 @@
 
 <style>
 	.edge-note {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		font-style: italic;
 		color: var(--ink-l);
 		margin-bottom: .8rem;
@@ -103,7 +103,7 @@
 	}
 
 	.edge-empty {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		font-style: italic;
 	}
@@ -115,7 +115,7 @@
 	}
 
 	.edge-table {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		width: 100%;
 
 		& thead th {
@@ -128,7 +128,7 @@
 
 	.td-n {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		white-space: nowrap;
 		text-align: center;

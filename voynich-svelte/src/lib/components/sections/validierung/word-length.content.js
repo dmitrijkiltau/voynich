@@ -8,7 +8,7 @@ export const WORD_LENGTH_CONTENT = {
     { value: '0,347', label: 'CV Voynich H-Layer (EVA)' },
     { value: '0,331', label: 'CV Mischna' },
     { value: '0,326 / 0,363', label: 'CV WLC Hebr. / Aram.' },
-    { value: '79,69 %', label: '4–8-Fenster (Voynich) — schwächer als jede Referenz' },
+    { value: '79,69 %', label: '4–8-Fenster (Voynich)' },
   ],
   distStats: {
     title: 'Kennzahlen (Token-Ebene)',

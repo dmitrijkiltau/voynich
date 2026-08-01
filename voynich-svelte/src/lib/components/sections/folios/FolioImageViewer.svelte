@@ -502,7 +502,7 @@
 
   .filter-btn {
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     padding: 2px 6px;
     border: 1px solid #555;
     background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
@@ -525,7 +525,7 @@
   /* ── Zoom indicator ───────────────────── */
   .vi-zoom {
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     color: var(--dark-text-mid);
     white-space: nowrap;
   }
@@ -576,21 +576,21 @@
 
   .vi-plant-name {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     color: #aaa;
     margin-left: .25rem;
   }
 
   .vi-stars {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     color: var(--gold);
     margin-left: auto;
   }
 
   .status-badge {
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     padding: 1px 6px;
     flex-shrink: 0;
   }
@@ -648,7 +648,7 @@
   }
 
   .nav-arrow {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     line-height: 1;
   }
 </style>

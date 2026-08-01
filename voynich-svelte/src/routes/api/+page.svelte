@@ -142,14 +142,14 @@
 		margin-bottom: 2.5rem;
 
 		& > p {
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			color: var(--ink-l);
 			line-height: 1.7;
 			margin-bottom: 1.4rem;
 
 			& code {
 				font-family: var(--font-mono);
-				font-size: var(--text-xs);
+				font-size: var(--text-mono);
 				color: var(--ink-eva);
 			}
 		}
@@ -207,7 +207,7 @@
 
 	.ov-empty {
 		grid-column: 1 / -1;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		font-style: italic;
 		padding: 1rem 0;
@@ -277,7 +277,7 @@
 
 	.ov-desc {
 		display: block;
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		line-height: 1.4;
 		margin-top: .1rem;
@@ -290,7 +290,7 @@
 		font-weight: 700;
 		color: var(--parch);
 		background: var(--green);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		padding: .08rem .35rem;
 		letter-spacing: .05em;
 		display: inline-block;
@@ -313,7 +313,7 @@
 	}
 
 	.api-table {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		width: 100%;
 
 		& td {
@@ -325,13 +325,13 @@
 
 		& code {
 			font-family: var(--font-mono);
-			font-size: var(--text-xs);
+			font-size: var(--text-mono);
 			color: var(--ink-eva);
 		}
 
 		& td:first-child {
 			font-family: var(--font-smallcaps);
-			font-size: var(--text-2xs);
+			font-size: var(--text-xs);
 			letter-spacing: .1em;
 			color: var(--ink-f);
 			white-space: nowrap;

@@ -215,7 +215,7 @@
 		width: 1.2rem;
 		aspect-ratio: 1;
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		line-height: 1;
 		color: var(--ink-f);
 		background: none;
@@ -262,7 +262,7 @@
 
 	.card-de {
 		font-family: var(--font-serif);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink);
 		line-height: 1.4;
 	}
@@ -285,14 +285,14 @@
 	}
 
 	.de-note {
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		font-style: italic;
 		line-height: 1.4;
 	}
 
 	.de-related {
-		font-size: var(--text-2xs);
+		font-size: var(--text-sm);
 		color: var(--ink-f);
 		font-style: italic;
 		line-height: 1.4;
@@ -323,7 +323,7 @@
 	}
 
 	.lex-evidence {
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		font-family: var(--font-mono);
 		color: var(--ink-f);
 		line-height: 1.5;

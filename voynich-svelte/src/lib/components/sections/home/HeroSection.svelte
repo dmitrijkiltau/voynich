@@ -83,13 +83,13 @@
 		& .cmd-placeholder {
 			flex: 1;
 			text-align: left;
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			color: var(--ink-f);
 		}
 
 		& .cmd-kbd {
 			font-family: var(--font-mono);
-			font-size: var(--text-xs);
+			font-size: var(--text-mono);
       line-height: 1;
 			color: var(--ink-f);
 			background: var(--parch);

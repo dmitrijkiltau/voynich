@@ -68,7 +68,7 @@
 
     & .kpi-meta {
       font-family: var(--font-serif);
-      font-size: var(--text-2xs);
+      font-size: var(--text-xs);
       color: var(--ink-f);
       line-height: 1.4;
       text-align: center;

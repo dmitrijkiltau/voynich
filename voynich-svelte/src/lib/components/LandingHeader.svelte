@@ -98,14 +98,14 @@
 
 	.brand-name {
 		font-family: var(--font-display);
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--red);
 		line-height: 1;
 	}
 
 	.brand-badge {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		background: var(--parch);
 		border: 1px solid var(--parch-dk);
@@ -194,7 +194,7 @@
 
 		& .search-kbd {
 			font-family: var(--font-mono);
-			font-size: var(--text-2xs);
+			font-size: var(--text-mono);
 			line-height: 1;
 			color: var(--ink-f);
 			background: var(--parch-d);
@@ -210,7 +210,7 @@
 		height: 36px;
 		align-items: center;
 		justify-content: center;
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--ink-l);
 		border: 1px solid var(--parch-dk);
 		background: var(--glass-md);

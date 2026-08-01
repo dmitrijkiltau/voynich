@@ -83,7 +83,7 @@
 	</div>
 
 	<Box variant="hl" title={C.verbParadigm.title} class="reveal">
-		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{@html C.verbParadigm.intro}</p>
+		<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{@html C.verbParadigm.intro}</p>
 		<div class="table-wrap">
 			<table class="dt" style="margin-top:.4rem">
 				<thead>
@@ -111,61 +111,61 @@
 	</Box>
 
 	<Box variant="hl" title={C.prognosisA.title} class="reveal">
-		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{C.prognosisA.intro}</p>
+		<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisA.intro}</p>
 		<div class="schema">
 			<div class="schema-step">
 				<span class="heb-sm">דָּם·כְּהִי·חַם</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisA.steps.symptom}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisA.steps.symptom}</span>
 			</div>
 			<span class="schema-arrow">‡</span>
 			<div class="schema-step" style="background:color-mix(in srgb, var(--blue) 6%, transparent);border-color:var(--blue)">
 				<span class="heb-sm">{'{'+'plant}'}</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisA.steps.separator}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisA.steps.separator}</span>
 			</div>
 			<span class="schema-arrow">‡</span>
 			<div class="schema-step">
 				<span class="heb-sm">שַׂם·חֲקַר</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisA.steps.therapy}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisA.steps.therapy}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step" style="background:color-mix(in srgb, var(--red) 8%, transparent);border-color:var(--red)">
 				<span class="heb-sm">שְאוֹל·אוֹר</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisA.steps.prognosis}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisA.steps.prognosis}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step" style="background:color-mix(in srgb, var(--gold) 8%, transparent)">
 				<span class="heb-sm">= / קַיָּם</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisA.steps.colon}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisA.steps.colon}</span>
 			</div>
 		</div>
 	</Box>
 
 	<Box variant="hl" title={C.prognosisT.title} class="reveal">
-		<p style="margin-bottom:.5rem;font-size:var(--text-sm)">{C.prognosisT.intro}</p>
+		<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisT.intro}</p>
 		<div class="schema">
 			<div class="schema-step">
 				<span class="heb-sm">דִּין</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisT.steps.verdict}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisT.steps.verdict}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step">
 				<span class="heb-sm">שֶׁ+Symptom</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisT.steps.condition}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisT.steps.condition}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step">
 				<span class="heb-sm">כְּהִי · דַּל · דָּם</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisT.steps.finding}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisT.steps.finding}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step">
 				<span class="heb-sm">לְכְּדֵי</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisT.steps.goal}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisT.steps.goal}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step" style="background:color-mix(in srgb, var(--red) 8%, transparent);border-color:var(--red)">
 				<span class="heb-sm">שְׁאוֹל · אוֹר</span>
-				<span class="lbl-2xs lbl">{@html C.prognosisT.steps.prognosis}</span>
+				<span class="lbl-xs lbl">{@html C.prognosisT.steps.prognosis}</span>
 			</div>
 		</div>
 	</Box>
@@ -201,7 +201,7 @@
 
   .filter-hint {
     font-family: var(--font-smallcaps);
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     letter-spacing: .08em;
     font-weight: normal;
     color: var(--ink-f);

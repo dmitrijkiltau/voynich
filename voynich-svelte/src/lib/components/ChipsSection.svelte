@@ -9,7 +9,7 @@
 </script>
 
 <div class="chips-section">
-	{#if label}<span class="lbl-2xs">{label}</span>{/if}
+	{#if label}<span class="lbl-xs">{label}</span>{/if}
 	<div class="chips-row">
 		{@render children()}
 	</div>

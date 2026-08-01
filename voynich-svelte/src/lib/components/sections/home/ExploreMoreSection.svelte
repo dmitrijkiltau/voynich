@@ -36,7 +36,7 @@
     background: var(--parch-d);
     border: 1px solid var(--border);
     font-family: var(--font-smallcaps);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     letter-spacing: .06em;
     color: var(--red);
     text-decoration: none;

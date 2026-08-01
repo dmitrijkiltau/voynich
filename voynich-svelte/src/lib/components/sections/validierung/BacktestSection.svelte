@@ -149,7 +149,7 @@
 		}
 
 		& .hs-sub {
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			color: var(--ink-f);
 			margin-top: .1rem;
 		}
@@ -166,7 +166,7 @@
 		display: flex;
 		align-items: center;
 		gap: .8rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 	}
 
 	.stat-label {
@@ -205,7 +205,7 @@
 	.type-badge {
 		display: inline-block;
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		padding: .1rem .5rem;
 		margin-left: .5rem;
 		vertical-align: middle;
@@ -215,13 +215,20 @@
 	}
 
 	.type-note {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		margin-bottom: .8rem;
 	}
 
 	.tested-wrap {
 		margin-bottom: 2rem;
+		max-height: 40rem;
+		overflow-y: auto;
+
+		& thead {
+			position: sticky;
+			top: 0;
+		}
 
 		& td:first-child {
 			max-width: 360px;
@@ -231,7 +238,7 @@
 
 	.result-cell {
 		color: var(--green);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 	}
 
 	.not-found td {
@@ -248,7 +255,7 @@
 	.ac-badge {
 		text-decoration: none;
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		padding: 0 5px;
 		line-height: 1.65;
 		border: 1px solid transparent;
@@ -277,7 +284,7 @@
 	.snapshot-badge {
 		display: inline-block;
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		font-weight: 600;
 		padding: .05em .35em;
 		margin-left: .4em;
@@ -290,7 +297,7 @@
 	.corpus-badge {
 		display: inline-block;
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		font-weight: 700;
 		padding: .05em .35em;
 		border: 1px solid;

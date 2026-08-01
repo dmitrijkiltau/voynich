@@ -141,7 +141,7 @@
 
           & p {
             margin-bottom: 0.5rem;
-            font-size: var(--text-sm);
+            font-size: var(--text-xs);
           }
 
           & .layer-eva-heb {
@@ -156,7 +156,7 @@
         & .anchor-gloss {
           font-style: italic;
           color: var(--ink-l);
-          font-size: var(--text-sm);
+          font-size: var(--text-xs);
           border-left: 2px solid var(--gold);
           padding-left: 0.7rem;
           margin-top: 0.3rem;

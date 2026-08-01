@@ -85,7 +85,7 @@
 						<tr><td>Zeilenanfang</td><td><strong>0 %</strong></td><td>—</td></tr>
 					</tbody>
 				</table>
-				<p style="margin:.6rem 0 0;font-size:var(--text-sm);color:var(--ink-f)">{C.scheolNote}</p>
+				<p style="margin:.6rem 0 0;font-size:var(--text-xs);color:var(--ink-f)">{C.scheolNote}</p>
 			</div>
 		</Box>
 	</div>
@@ -95,7 +95,7 @@
 	:global(.audit-note) {
 		margin-bottom: 1.5rem;
 	}
-	:global(.audit-note) p { margin: 0; font-size: var(--text-sm); }
+	:global(.audit-note) p { margin: 0; font-size: var(--text-xs); }
 
 	.problem-list {
 		display: flex;
@@ -162,7 +162,7 @@
 
 	.problem-id {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		background: var(--parch-dk);
 		padding: .1rem .35rem;
@@ -177,7 +177,7 @@
 
 	.badge {
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		letter-spacing: .07em;
 		padding: .15rem .45rem;
 	}
@@ -196,13 +196,13 @@
 	.status-geprüft\/entlastet { background: color-mix(in srgb, var(--green) 10%, transparent); color: color-mix(in srgb, var(--green) 70%, var(--ink)); }
 
 	.problem-body {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink);
 		margin-bottom: .5rem;
 	}
 
 	.problem-hyp {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		border-left: 2px solid var(--parch-dk);
 		padding-left: .7rem;
@@ -230,7 +230,7 @@
 
 	.op1-link {
 		margin-top: .5rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 	}
 
 	.op4-cta {
@@ -245,7 +245,7 @@
 		& strong {
 			display: block;
 			font-family: var(--font-display);
-			font-size: var(--text-md);
+			font-size: var(--text-base);
 			color: var(--red);
 			margin-bottom: .4rem;
 		}

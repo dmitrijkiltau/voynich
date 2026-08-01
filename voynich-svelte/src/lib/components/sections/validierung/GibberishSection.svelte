@@ -123,7 +123,7 @@
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 
-	<p style="font-size:var(--text-sm);color:var(--ink-f);font-style:italic">Zur Entropie-Messung siehe OP3 unter Offene Probleme.</p>
+	<p style="font-size:var(--text-xs);color:var(--ink-f);font-style:italic">Zur Entropie-Messung siehe OP3 unter Offene Probleme.</p>
 
 	<div class="threshold-bar">
 			<span class="thr thr-fail">{C.thresholds.abort}</span>
@@ -137,7 +137,7 @@
 
 	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
 	<div class="gib-controls">
-		<label class="lbl-2xs ctrl-label" for="wc-input">{C.controls.wordsLabel}</label>
+		<label class="lbl-xs ctrl-label" for="wc-input">{C.controls.wordsLabel}</label>
 		<input
 			id="wc-input"
 			class="wc-input"
@@ -145,7 +145,7 @@
 			min="10" max="200" step="10"
 			bind:value={wordCount}
 		/>
-		<label class="lbl-2xs ctrl-label" for="seed-input">{C.controls.seedLabel}</label>
+		<label class="lbl-xs ctrl-label" for="seed-input">{C.controls.seedLabel}</label>
 		<div class="seed-group">
 			<input
 				id="seed-input"
@@ -303,7 +303,7 @@
 
 			{#if baseline}
 				<div class="baseline-section">
-					<span class="lbl-2xs">{C.baseline.label}</span>
+					<span class="lbl-xs">{C.baseline.label}</span>
 					<span class="baseline-date">{C.baseline.prevRun} ({baseline.date})</span>
 					<table class="dt baseline-table">
 						<tbody>
@@ -318,7 +318,7 @@
 
 			{#if genValidation}
 				<div class="genval-section">
-					<span class="lbl-2xs">{C.corpusValidation.title}</span>
+					<span class="lbl-xs">{C.corpusValidation.title}</span>
 					<table class="dt genval-table">
 						<tbody>
 							<tr><td>{C.corpusValidation.length}</td><td class="ds-val">{genValidation.genMeanLength} (Corpus: {genValidation.corpusMeanLength}, Δ{genValidation.lengthDelta >= 0 ? '+' : ''}{genValidation.lengthDelta})</td></tr>
@@ -476,13 +476,13 @@
 
 	.proto-table {
 		flex: 1 1 380px;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		border-right: 1px solid var(--parch-dk);
 	}
 
 	.td-run {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		width: 2.5rem;
 		text-align: center;
@@ -503,11 +503,11 @@
 
 	.proto-mean td {
 		background: var(--parch-d);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		border-top: 1px solid var(--border);
 	}
 
-	.proto-mean .td-rate { font-size: var(--text-sm); }
+	.proto-mean .td-rate { font-size: var(--text-xs); }
 
 	.mean-note {
 		font-size: var(--text-xs);
@@ -517,12 +517,12 @@
 
 	.desc-stats {
 		flex: 0 1 300px;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		align-self: stretch;
 
 		& thead th {
 			font-family: var(--font-smallcaps);
-			font-size: var(--text-2xs);
+			font-size: var(--text-xs);
 			letter-spacing: .1em;
 			text-transform: uppercase;
 			color: var(--ink-f);
@@ -533,7 +533,7 @@
 
 		& td:first-child {
 			color: var(--ink-l);
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 		}
 	}
 
@@ -562,7 +562,7 @@
 	}
 
 	.stat-verdict {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		font-style: italic;
 		color: var(--ink-l);
 		line-height: 1.4;
@@ -579,7 +579,7 @@
 	}
 
 	.gib-table {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 
 		& thead th {
 			position: sticky;
@@ -591,7 +591,7 @@
 
 	.td-pre {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		white-space: nowrap;
 	}
@@ -602,7 +602,7 @@
 		font-size: var(--text-sm);
 	}
 
-	.td-class { font-size: var(--text-2xs); color: var(--ink-f); white-space: nowrap; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; }
+	.td-class { font-size: var(--text-xs); color: var(--ink-f); white-space: nowrap; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; }
 
 	.row-ms-invalid td { opacity: .55; }
 	.row-ms-pass    td { background: color-mix(in srgb, var(--green) 4%, transparent); }
@@ -613,7 +613,7 @@
 	.flag-invalid { color: var(--red); font-weight: 600; }
 	.flag-warn    { color: var(--gold); font-weight: 600; }
 	.flag-na      { color: var(--ink-f); }
-	.flag-lex     { color: var(--red); font-size: var(--text-2xs); font-style: italic; }
+	.flag-lex     { color: var(--red); font-size: var(--text-xs); font-style: italic; }
 
 	.ms-invalid { color: var(--red); font-size: var(--text-xs); }
 	.ms-cap     { color: var(--ink-f); }
@@ -621,7 +621,7 @@
 	.ms-lex     { color: var(--red); font-size: var(--text-xs); font-style: italic; }
 
 	.seed-toggle {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		line-height: 1;
 		padding: .45em .5rem 0.4em;
 		background: transparent;
@@ -653,12 +653,12 @@
 	.genval-section {
 		padding: .55rem .9rem;
 		border-top: 1px solid var(--parch-dk);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		background: color-mix(in srgb, var(--ink-f) 3%, transparent);
 	}
 
 	.genval-table {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		margin-top: .3rem;
 
 		& td:first-child {
@@ -696,7 +696,7 @@
 
 		.proto-table,
 		.desc-stats {
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			break-inside: avoid;
 		}
 
@@ -718,7 +718,7 @@
 			border-left: 3px solid currentColor;
 			padding-left: .6rem;
 			margin-top: .6rem;
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 		}
 
 		.proto-row.zone-fail td { background: none; }

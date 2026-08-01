@@ -119,7 +119,7 @@
 					<div class="try-fields">
 						{#each endpoint.params as p (p.name)}
 							<label class="try-field">
-								<span class="lbl-2xs try-label">{p.in === 'path' ? `:${p.name}` : p.name}{p.required ? ' *' : ''}</span>
+								<span class="lbl-xs try-label">{p.in === 'path' ? `:${p.name}` : p.name}{p.required ? ' *' : ''}</span>
 								{#if p.type === 'boolean'}
 									<select class="try-input" bind:value={values[p.name]}>
 										<option value="">—</option>
@@ -193,7 +193,7 @@
 
 	.http-method {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		font-weight: 700;
 		color: var(--parch);
 		background: var(--green);
@@ -211,7 +211,7 @@
 
 	.endpoint-path {
 		font-family: var(--font-mono);
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--ink-eva);
 	}
 
@@ -220,14 +220,14 @@
 	}
 
 	.endpoint-desc {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-l);
 		line-height: 1.7;
 		margin-bottom: 0;
 
 		& :global(code) {
 			font-family: var(--font-mono);
-			font-size: var(--text-xs);
+			font-size: var(--text-mono);
 			color: var(--ink-eva);
 		}
 	}
@@ -242,12 +242,12 @@
 	}
 
 	.api-table {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		width: 100%;
 
 		& th {
 			font-family: var(--font-smallcaps);
-			font-size: var(--text-2xs);
+			font-size: var(--text-xs);
 			letter-spacing: .1em;
 			color: var(--ink-f);
 			text-align: left;
@@ -264,7 +264,7 @@
 
 		& code {
 			font-family: var(--font-mono);
-			font-size: var(--text-xs);
+			font-size: var(--text-mono);
 			color: var(--ink-eva);
 		}
 	}
@@ -275,7 +275,7 @@
 		gap: .8rem;
 
 		& .example {
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			color: var(--ink-l);
 			line-height: 1.7;
 
@@ -337,7 +337,7 @@
 
 	.try-url {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		overflow-wrap: anywhere;
 	}
@@ -364,7 +364,7 @@
 
 	.status-badge {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		font-weight: 700;
 		padding: .1rem .5rem;
 		border: 1px solid var(--border);

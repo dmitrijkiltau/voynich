@@ -209,7 +209,7 @@
   }
 
   .rule-card-focus {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     font-weight: 600;
     line-height: 1.4;
     color: var(--ink);
@@ -217,7 +217,7 @@
 
   .rule-card-text {
     font-family: var(--font-serif);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     line-height: 1.6;
     padding: .55rem .7rem;
     border-left: 3px solid var(--border);
@@ -240,13 +240,13 @@
 
   /* ── Citation list ────────────────────────────────── */
 
-  .citation-list {
-    & li {
-      margin: 0;
-      padding: 0 0 0 .9rem;
-      position: relative;
-      font-size: var(--text-xs);
-      line-height: 1.5;
+	.citation-list {
+		& li {
+			margin: 0;
+			padding: 0 0 0 .9rem;
+			position: relative;
+			font-size: var(--text-xs);
+			line-height: 1.5;
 
       &::before {
         content: '·';
@@ -287,7 +287,7 @@
   }
 
   .rule-evidence {
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     font-family: var(--font-mono);
     color: var(--ink-f);
   }

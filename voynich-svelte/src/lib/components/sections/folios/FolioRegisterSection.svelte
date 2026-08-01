@@ -127,7 +127,7 @@
 
     & .fr-pct-label {
       font-family: var(--font-smallcaps);
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
       letter-spacing: .1em;
       color: var(--ink-f);
     }
@@ -179,14 +179,14 @@
     justify-content: space-between;
     position: relative;
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     color: var(--ink-f);
 
     & .fr-bar-mark {
       position: absolute;
       transform: translateX(-50%);
       color: var(--gold);
-      font-size: var(--text-2xs);
+      font-size: var(--text-xs);
     }
   }
 
@@ -218,7 +218,7 @@
 
     & .fr-stat-l {
       font-family: var(--font-smallcaps);
-      font-size: var(--text-2xs);
+      font-size: var(--text-xs);
       letter-spacing: .1em;
       color: var(--ink-f);
     }
@@ -322,7 +322,7 @@
 
   .fr-fraction {
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     color: var(--ink-f);
     flex-shrink: 0;
     white-space: nowrap;
@@ -429,7 +429,7 @@
     display: block;
     padding: 1px 2px 2px;
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     line-height: 1.3;
     white-space: nowrap;
     color: inherit;
@@ -448,7 +448,7 @@
       flex: 1 1 80px;
       padding: .6rem .4rem;
 
-      & .fr-stat-n { font-size: var(--text-md); }
+      & .fr-stat-n { font-size: var(--text-base); }
     }
   }
 </style>

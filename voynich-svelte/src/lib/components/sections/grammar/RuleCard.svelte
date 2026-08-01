@@ -79,7 +79,7 @@
 
 	.rule-id-chip {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		font-weight: 700;
 		letter-spacing: .02em;
 		color: var(--parch);
@@ -116,7 +116,7 @@
 
 	.rule-tile-focus {
 		font-family: var(--font-serif);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		font-weight: 600;
 		line-height: 1.4;
 		color: var(--ink);
@@ -145,7 +145,7 @@
 	}
 
 	.rule-evidence {
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		font-family: var(--font-mono);
 		color: var(--ink-f);
 	}

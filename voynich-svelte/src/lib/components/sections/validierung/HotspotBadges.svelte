@@ -8,7 +8,7 @@
 
 {#if badges.length}
 	<div class="hotspot-row">
-		<span class="lbl-2xs">{label}</span>
+		<span class="lbl-xs">{label}</span>
 		<span class="hotspot-badges">
 			{#each badges as b (b.id)}
 				<span class="hotspot-badge">{b.id} ({b.count})</span>
@@ -23,7 +23,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: .5rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		margin-top: 1rem;
 	}
 
@@ -35,7 +35,7 @@
 
 	.hotspot-badge {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		background: color-mix(in srgb, var(--gold) 10%, transparent);
 		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
 		padding: .15rem .5rem;

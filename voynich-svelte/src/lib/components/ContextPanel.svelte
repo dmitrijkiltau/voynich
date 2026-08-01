@@ -83,7 +83,7 @@
 
 	.panel-badge {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		padding: .15rem .4rem;
 		background: color-mix(in srgb, var(--gold) 15%, transparent);
 		color: color-mix(in srgb, var(--gold) 80%, var(--ink));
@@ -110,7 +110,7 @@
 		& p {
 			font-style: italic;
 			color: var(--ink-f);
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			text-align: center;
 		}
 	}

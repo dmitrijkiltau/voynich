@@ -184,7 +184,7 @@
 
 	.min-filter {
 		& label {
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			color: var(--ink-f);
 		}
 
@@ -208,7 +208,7 @@
 	}
 
 	.sort-label {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		margin-right: .15rem;
 	}
@@ -216,7 +216,7 @@
 	.loading, .error {
 		font-style: italic;
 		color: var(--ink-f);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 	}
 
 	.error {
@@ -252,7 +252,7 @@
 
 	.freq-rank {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		min-width: 2rem;
 		text-align: right;
@@ -287,7 +287,7 @@
 
 	.freq-count {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		background: var(--parch-d);
 		padding: .05rem .45rem;

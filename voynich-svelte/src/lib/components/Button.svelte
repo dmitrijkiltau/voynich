@@ -142,7 +142,7 @@
 
   .btn--2xs {
     padding: .15rem .3rem .1rem;
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
   }
 
   .btn--xs {
@@ -157,7 +157,7 @@
 
   .btn--md {
     padding: .4rem .65rem .35rem;
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     letter-spacing: .06em;
   }
 
@@ -165,7 +165,7 @@
     width: 2rem;
     height: 2rem;
     padding: 0;
-    font-size: var(--text-md);
+    font-size: var(--text-base);
     line-height: 1;
   }
 

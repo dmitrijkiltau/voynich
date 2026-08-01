@@ -67,7 +67,7 @@
 
 	.nav-arrow {
 		flex-shrink: 0;
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--ink-f);
 	}
 

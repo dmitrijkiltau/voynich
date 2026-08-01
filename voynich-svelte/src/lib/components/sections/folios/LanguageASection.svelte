@@ -78,13 +78,13 @@
 <style>
 	.folio-cell > :global(.chip) {
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		width: fit-content;
 	}
 
 	.feature-cell {
 		color: var(--ink-f);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		white-space: nowrap;
 	}
 
@@ -110,7 +110,7 @@
 	}
 
 	.conclusion-intro {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-l);
 		line-height: 1.6;
 		margin: 0 0 1rem;
@@ -130,7 +130,7 @@
 		padding: .65rem .9rem;
 		background: color-mix(in srgb, var(--parch) 70%, transparent);
 		border: 1px solid color-mix(in srgb, var(--green) 25%, var(--border));
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		line-height: 1.55;
 		color: var(--ink-l);
 

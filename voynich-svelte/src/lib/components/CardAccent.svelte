@@ -32,13 +32,13 @@
 
     & h3 {
       font-family: var(--font-display);
-      font-size: var(--text-md);
+      font-size: var(--text-base);
       font-weight: 400;
       color: var(--red);
       margin: 0 0 .35rem;
     }
 
-    &[data-title-size='sm'] h3 { font-size: var(--text-md); }
+    &[data-title-size='sm'] h3 { font-size: var(--text-base); }
     &[data-title-size='md'] h3 { font-size: var(--text-lg); }
     &[data-title-size='lg'] h3 { font-size: var(--text-xl); }
 
@@ -47,7 +47,7 @@
 
     & :global(p) {
       font-family: var(--font-serif);
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
       color: var(--ink);
       line-height: 1.55;
       margin: 0;

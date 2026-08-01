@@ -533,7 +533,7 @@
 	.header-de {
 		font-family: var(--font-display);
 		font-style: italic;
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--ink-l);
 		margin-bottom: 1rem;
 	}
@@ -619,7 +619,7 @@
 
 	.stat-group-title {
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		letter-spacing: .18em;
 		color: var(--ink-f);
 		margin: 0 0 .6rem;
@@ -637,7 +637,7 @@
 		display: grid;
 		grid-template-columns: auto 1fr;
 		gap: .4rem .8rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 
 		& dt {
 			color: var(--ink-f);
@@ -705,7 +705,7 @@
 
 	.ev-ratio {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		flex-shrink: 0;
 	}
 
@@ -722,7 +722,7 @@
 	}
 
 	.section-intro {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		margin-bottom: .75rem;
 		max-width: 68ch;
@@ -735,7 +735,7 @@
 	}
 
 	.note-text {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		line-height: 1.75;
 		color: var(--ink-l);
 		max-width: 68ch;
@@ -771,7 +771,7 @@
 		align-items: center;
 		gap: .5rem;
 		padding: .3rem .5rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		border-bottom: 1px solid var(--border);
 
 		&:last-child {
@@ -781,7 +781,7 @@
 
 	.bt-check-icon {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		width: 1.2rem;
 		text-align: center;
 		flex-shrink: 0;
@@ -813,13 +813,13 @@
 
 	.bt-check-min {
 		color: var(--ink-f);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		font-family: var(--font-mono);
 	}
 
 	.bt-check-para {
 		color: var(--ink-f);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		font-family: var(--font-mono);
 	}
 
@@ -1022,7 +1022,7 @@
 
 	.net-card-morph {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		max-width: 18ch;
 		overflow: hidden;
@@ -1042,7 +1042,7 @@
 
 	.net-type {
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		letter-spacing: .06em;
 		white-space: nowrap;
@@ -1075,7 +1075,7 @@
 
 	.net-focus-morph {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		margin-top: .3rem;
 	}

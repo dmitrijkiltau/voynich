@@ -19,14 +19,13 @@
   --copper:   #b87333;    /* rank-3 accent */
 
   /* type scale */
-  --text-2xs:  .60rem;   /* badges, micro labels */
-  --text-xs:   .72rem;   /* smallcaps labels, nav, table headers */
-  --text-sm:   .82rem;   /* notes, captions, data cells */
-  --text-base: 1.05rem;  /* body */
-  --text-md:   1.1rem;   /* elevated body */
-  --text-lg:   1.25rem;  /* sub-headings, card titles */
-  --text-xl:   1.5rem;   /* section headings */
-  --text-2xl:  2.4rem;   /* page title */
+  --text-xs:   .875rem;  /* smallcaps labels, badges, table headers (min 14px) */
+  --text-sm:   .9375rem; /* notes, captions, data cells (min 15px) */
+  --text-mono: .8125rem; /* Courier Prime small text (13px; reads larger than serif) */
+  --text-base: 1.0625rem;/* body */
+  --text-lg:   1.375rem; /* sub-headings, card titles */
+  --text-xl:   1.75rem;  /* section headings */
+  --text-2xl:  2.5rem;   /* page title */
 
   /* typography */
   --font-serif:     'Crimson Text', Georgia, serif;

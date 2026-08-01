@@ -204,7 +204,7 @@
 		padding: .8rem;
 		font-style: italic;
 		color: var(--ink-f);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		margin: 0;
 	}
 

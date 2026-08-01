@@ -5,7 +5,7 @@
 
 <div class="stat-cell">
   <span class="sc-n {valueClass}">{value}</span>
-  <span class="lbl-2xs sc-l">{label}</span>
+  <span class="lbl-xs sc-l">{label}</span>
 </div>
 
 <style>

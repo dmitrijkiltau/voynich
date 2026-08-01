@@ -140,7 +140,7 @@
   .co-empty {
     font-style: italic;
     color: var(--ink-f);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
   }
 
   /* ── Consensus transcription ─────────────────────── */
@@ -153,7 +153,7 @@
 
   .consensus-para {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     color: var(--ink);
     font-weight: 600;
     flex-shrink: 0;
@@ -182,7 +182,7 @@
 
   .consensus-word {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     color: var(--green);
     background: color-mix(in srgb, var(--green) 8%, transparent);
     border: none;
@@ -198,7 +198,7 @@
 
   .consensus-plant {
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-mono);
     color: var(--ink-f);
     padding: .1rem .35rem;
     background: color-mix(in srgb, var(--ink-f) 10%, transparent);
@@ -207,7 +207,7 @@
 
   .consensus-unknown {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: var(--text-mono);
     color: var(--ink-f);
   }
 </style>

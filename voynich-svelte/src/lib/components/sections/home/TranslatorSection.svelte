@@ -282,7 +282,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 				<!-- Col 1: Input -->
 				<div class="input-col">
 					<header class="col-header">
-						<span class="lbl-2xs panel-label" id="lbl-input">{C.panels.input}</span>
+						<span class="lbl-xs panel-label" id="lbl-input">{C.panels.input}</span>
 						<div class="input-col-badges">
 							{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
 								<Chip corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
@@ -315,7 +315,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 				<!-- Col 2: Folio loader -->
 				<div class="folio-col" aria-label={C.folioAreaAriaLabel}>
 					<header class="col-header">
-						<span class="lbl-2xs panel-label" id="lbl-folio">{C.panels.folio}</span>
+						<span class="lbl-xs panel-label" id="lbl-folio">{C.panels.folio}</span>
 					</header>
 
 					<div class="folio-keyboard" role="navigation" aria-labelledby="lbl-folio">
@@ -371,7 +371,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 					<!-- Accordion control bar -->
 					<div class="para-acc-bar">
-						<span class="lbl-2xs panel-label">{C.panels.analysis}</span>
+						<span class="lbl-xs panel-label">{C.panels.analysis}</span>
 						<div class="para-acc-chips">
 							<Chip mono>{C.panels.paragraphCountLabel(analysis.paragraphCount)}</Chip>
 							<Chip mono>{C.panels.titleCountLabel(analysis.titleCount)}</Chip>
@@ -422,7 +422,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 									<!-- Hebrew -->
 									<div class="para-subsec">
-										<span class="lbl-2xs panel-label" id="lbl-heb-{i}">{C.panels.hebrew}</span>
+										<span class="lbl-xs panel-label" id="lbl-heb-{i}">{C.panels.hebrew}</span>
 										<div
 											class="result-heb"
 											aria-labelledby="lbl-heb-{i}"
@@ -436,7 +436,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 									<!-- German -->
 									<div class="para-subsec">
-										<span class="lbl-2xs panel-label" id="lbl-de-{i}">{C.panels.german}</span>
+										<span class="lbl-xs panel-label" id="lbl-de-{i}">{C.panels.german}</span>
 										<div
 											class="result-de"
 											aria-labelledby="lbl-de-{i}"
@@ -448,7 +448,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 									<!-- Token analysis -->
 									<div class="para-subsec">
-										<span class="lbl-2xs panel-label">{C.panels.tokens}</span>
+										<span class="lbl-xs panel-label">{C.panels.tokens}</span>
 										<div class="token-row" role="list" aria-label={C.tokensAriaLabel(p.id)}>
 											{#each p.results as r, j (r.word + '-' + j)}
 												{@const r6 = r6Prognosis(r.word, r.postMarkers)}
@@ -508,7 +508,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 									<!-- Word-for-word table -->
 									<div class="para-subsec">
-										<span class="lbl-2xs panel-label">{C.panels.gloss}</span>
+										<span class="lbl-xs panel-label">{C.panels.gloss}</span>
 										<div class="table-wrap">
 											<table class="gloss-table" aria-label={C.glossAriaLabel(p.id)}>
 												<thead>
@@ -527,7 +527,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 															<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
 															<td class="g-de">{r.lookup ? r.lookup.de : C.unknown}</td>
 															<td class="g-st" class:g5={r.lookup && isConf5(r.lookup.confidenceStars)}>{r.lookup ? toStars(r.lookup.confidenceStars) : '—'}</td>
-															<td class="lbl-2xs g-kind">
+															<td class="lbl-xs g-kind">
 																{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
 																{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
 																{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title="Zeilenende">↵</span>{/if}
@@ -564,7 +564,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
     & :global(.method-note) {
       margin-top: 0;
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
     }
   }
 
@@ -619,7 +619,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.eva-input {
 		width: 100%;
 		font-family: var(--font-mono);
-		font-size: .93rem;
+		font-size: var(--text-sm);
 		color: var(--ink);
 		background: var(--glass-lg);
 		border: 1px solid var(--border);
@@ -690,7 +690,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.result-de {
 		font-family: var(--font-serif);
 		font-style: italic;
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--ink-l);
 		padding: .45rem 0 .45rem .75rem;
 		border-left: 2px solid var(--gold);
@@ -737,7 +737,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.folio-group-label {
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		letter-spacing: .08em;
 		text-transform: uppercase;
 		color: var(--ink-l);
@@ -750,7 +750,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 		&::after {
 			content: '▶';
-			font-size: var(--text-2xs);
+			font-size: var(--text-xs);
 			opacity: .4;
 			transition: transform var(--t-fast);
 			flex-shrink: 0;
@@ -785,7 +785,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.folio-status {
 		padding: .3rem .7rem;
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		border-top: 1px solid var(--parch-dk);
 		background: var(--glass-sm);
@@ -843,7 +843,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	}
 
 	.para-hd-chevron {
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		flex-shrink: 0;
 		width: 1ch;
@@ -852,7 +852,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.para-hd-id {
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		letter-spacing: .04em;
 		color: var(--gold);
 		font-weight: 700;
@@ -862,7 +862,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.para-hd-preview {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		flex: 1;
 		overflow: hidden;
@@ -872,7 +872,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.para-hd-cov {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		background: var(--tint-xs);
 		border: 1px solid var(--parch-dk);
@@ -949,13 +949,13 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.tok-eva {
 		font-family: var(--font-mono);
 		color: var(--ink-f);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		line-height: 1.2;
 	}
 
 	.tok-heb {
 		font-family: var(--font-hebrew);
-		font-size: .9rem;
+		font-size: var(--text-sm);
 		color: var(--blue);
 		line-height: 1.3;
 	}
@@ -970,7 +970,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.gr-flag {
 		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
+		font-size: var(--text-mono);
 		line-height: 1;
 		padding: .08rem .22rem;
 		white-space: nowrap;
@@ -988,7 +988,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.tok-mrk {
 		display: inline-flex;
 		align-items: center;
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		line-height: 1;
 		opacity: .55;
 		user-select: none;
@@ -1003,7 +1003,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.g-mrk {
 		margin-left: .25rem;
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		opacity: .6;
 		cursor: default;
 
@@ -1017,11 +1017,11 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.gloss-table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 
 		& th {
 			font-family: var(--font-smallcaps);
-			font-size: var(--text-2xs);
+			font-size: var(--text-xs);
 			letter-spacing: .1em;
 			text-transform: uppercase;
 			color: var(--ink-f);
@@ -1045,7 +1045,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		& .g-eva { font-family: var(--font-mono); color: var(--ink-eva); white-space: nowrap;
 			&.g-eva--uncertain { opacity: .72; font-style: italic; }
 		}
-		& .g-heb { font-family: var(--font-hebrew); font-size: .98rem; color: var(--blue); }
+		& .g-heb { font-family: var(--font-hebrew); font-size: var(--text-sm); color: var(--blue); }
 		& .g-de  { font-style: italic; color: var(--ink-l); }
 		& .g-st  {
 			color: var(--gold);

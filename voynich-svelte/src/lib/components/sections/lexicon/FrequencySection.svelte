@@ -41,7 +41,7 @@
 	}
 
 	.intro {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		margin-bottom: 1rem;
 		max-width: 48rem;
@@ -60,7 +60,7 @@
 
 	.tab-btn {
 		padding: .35rem .85rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		font-family: var(--font-serif);
 		border: 1px solid var(--border);
 		background: var(--glass-md);

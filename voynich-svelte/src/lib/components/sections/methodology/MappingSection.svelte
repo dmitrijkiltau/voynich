@@ -13,7 +13,7 @@
     <div class="mapping-intro">
       <p>{C.intro}</p>
       <Box variant="red" title={C.specialRule.title}>
-        <p style="margin:0;font-size:var(--text-sm)">{@html C.specialRule.text}</p>
+        <p style="margin:0;font-size:var(--text-xs)">{@html C.specialRule.text}</p>
       </Box>
     </div>
     <MappingGrid {MAPPING} {onInsert} />

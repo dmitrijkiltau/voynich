@@ -443,7 +443,7 @@
     margin: 0 0 .5rem;
   }
   .doc-meta {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--ink-f);
     margin: .15rem 0;
   }
@@ -467,7 +467,7 @@
     column-gap: 2rem;
     margin: 0;
     padding-left: 1.2rem;
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     line-height: 1.8;
   }
   .toc a {
@@ -484,7 +484,7 @@
     border-collapse: collapse;
     width: 100%;
     margin: .8rem 0;
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     font-family: var(--font-serif);
   }
   .grid th {
@@ -511,7 +511,7 @@
   .folio { font-family: var(--font-mono); font-size: .9em; white-space: nowrap; }
   .stars { font-size: .85em; white-space: nowrap; text-align: center; }
   .id { font-family: var(--font-mono); font-size: .9em; white-space: nowrap; }
-  .meta { font-size: var(--text-sm); color: var(--ink-f); }
+  .meta { font-size: var(--text-xs); color: var(--ink-f); }
 
   .problem {
     margin: 1rem 0;
@@ -530,7 +530,7 @@
     padding-top: 1.5rem;
     border-top: 1px solid var(--parch-dk);
     text-align: center;
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--ink-f);
     line-height: 1.7;
   }
@@ -542,7 +542,7 @@
     .doc { padding: 0; max-width: 100%; }
     .toc { display: none !important; }
     .section { break-inside: avoid; }
-    .grid { font-size: var(--text-sm); }
+    .grid { font-size: var(--text-xs); }
     .grid th, .grid td { padding: .25em .5em; }
   }
 </style>

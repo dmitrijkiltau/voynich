@@ -141,11 +141,11 @@
 	<p class="seg-note">{C.note}</p>
 
 	<div class="seg-controls">
-		<label class="lbl-2xs ctrl-label" for="seg-merges">{C.controls.mergesLabel}</label>
+		<label class="lbl-xs ctrl-label" for="seg-merges">{C.controls.mergesLabel}</label>
 		<input id="seg-merges" class="wc-input" type="number" min="10" max="2000" step="10" bind:value={numMerges} />
-		<label class="lbl-2xs ctrl-label" for="seg-branching">{C.controls.branchingLabel}</label>
+		<label class="lbl-xs ctrl-label" for="seg-branching">{C.controls.branchingLabel}</label>
 		<input id="seg-branching" class="wc-input" type="number" min="1" step="1" bind:value={minBranchingFactor} />
-		<label class="lbl-2xs ctrl-label" for="seg-support">{C.controls.supportLabel}</label>
+		<label class="lbl-xs ctrl-label" for="seg-support">{C.controls.supportLabel}</label>
 		<input id="seg-support" class="wc-input" type="number" min="1" step="5" bind:value={minSupport} />
 			<button class="run-btn run-btn--proto" onclick={runTraining}>
 			{training ? C.controls.training : C.controls.train}
@@ -153,14 +153,14 @@
 	</div>
 
 	<div class="seg-controls">
-		<label class="lbl-2xs ctrl-label" for="seg-similarity">{C.stems.controls.similarityLabel}</label>
+		<label class="lbl-xs ctrl-label" for="seg-similarity">{C.stems.controls.similarityLabel}</label>
 		<input id="seg-similarity" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={minSimilarity} />
-		<label class="lbl-2xs ctrl-label" for="seg-stem-support">{C.stems.controls.stemSupportLabel}</label>
+		<label class="lbl-xs ctrl-label" for="seg-stem-support">{C.stems.controls.stemSupportLabel}</label>
 		<input id="seg-stem-support" class="wc-input" type="number" min="1" step="5" bind:value={minStemSupport} />
-		<label class="lbl-2xs ctrl-label" for="seg-exclude-suffix-dominant">{C.stems.controls.excludeSuffixDominantLabel}</label>
+		<label class="lbl-xs ctrl-label" for="seg-exclude-suffix-dominant">{C.stems.controls.excludeSuffixDominantLabel}</label>
 		<input id="seg-exclude-suffix-dominant" type="checkbox" bind:checked={excludeSuffixDominant} />
 		{#if excludeSuffixDominant}
-			<label class="lbl-2xs ctrl-label" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
+			<label class="lbl-xs ctrl-label" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
 			<input id="seg-suffix-dominance" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={suffixDominanceThreshold} />
 		{/if}
 	</div>
@@ -291,7 +291,7 @@
 							</div>
 
 							<div class="cluster-row">
-								<span class="lbl-2xs cluster-label">{C.stems.columns.stems}</span>
+								<span class="lbl-xs cluster-label">{C.stems.columns.stems}</span>
 								<div class="chip-wrap">
 									{#each cluster.stems.slice(0, expanded ? undefined : stemLimit) as stem (stem)}
 										<Chip mono>{stem}</Chip>
@@ -306,7 +306,7 @@
 
 							{#if cluster.sharedPrefixes.length}
 								<div class="cluster-row">
-									<span class="lbl-2xs cluster-label">{C.stems.columns.prefixes}</span>
+									<span class="lbl-xs cluster-label">{C.stems.columns.prefixes}</span>
 									<div class="chip-wrap">
 										{#each cluster.sharedPrefixes as p (p)}<Chip variant="blue" mono>{p}-</Chip>{/each}
 									</div>
@@ -315,7 +315,7 @@
 
 							{#if cluster.sharedSuffixes.length}
 								<div class="cluster-row">
-									<span class="lbl-2xs cluster-label">{C.stems.columns.suffixes}</span>
+									<span class="lbl-xs cluster-label">{C.stems.columns.suffixes}</span>
 									<div class="chip-wrap">
 										{#each cluster.sharedSuffixes as s (s)}<Chip variant="gold" mono>-{s}</Chip>{/each}
 									</div>
@@ -324,7 +324,7 @@
 
 							{#if cluster.sharedBoundaryTags.length}
 								<div class="cluster-row">
-									<span class="lbl-2xs cluster-label">{C.stems.columns.boundaryTags}</span>
+									<span class="lbl-xs cluster-label">{C.stems.columns.boundaryTags}</span>
 									<div class="chip-wrap">
 										{#each cluster.sharedBoundaryTags as t (t)}<Chip variant="red" mono>{t}</Chip>{/each}
 									</div>
@@ -332,7 +332,7 @@
 							{/if}
 
 							<div class="cluster-row">
-								<span class="lbl-2xs cluster-label">{C.stems.columns.examples}</span>
+								<span class="lbl-xs cluster-label">{C.stems.columns.examples}</span>
 								<span class="cluster-examples">{cluster.exampleWords.join(', ')}</span>
 							</div>
 						</div>
@@ -347,7 +347,7 @@
 
 <style>
 	.seg-note {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		font-style: italic;
 		color: var(--ink-l);
 		margin-bottom: .8rem;
@@ -367,7 +367,7 @@
 
 	.seg-verdict {
 		padding: .65rem .9rem;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		line-height: 1.5;
 		border: 1px solid var(--parch-dk);
 		margin-bottom: 1.5rem;
@@ -390,7 +390,7 @@
 	}
 
 	.seg-empty {
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		color: var(--ink-f);
 		font-style: italic;
 	}
@@ -401,7 +401,7 @@
 	   still filling the card (width:100% of the now-bordered .affix-subgroup). */
 	.seg-table {
 		table-layout: fixed;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		width: 100%;
 
 		& thead th {
@@ -423,7 +423,7 @@
 
 	.td-n {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		white-space: nowrap;
 		text-align: center;
@@ -478,7 +478,7 @@
 
 	.cluster-support {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		white-space: nowrap;
 	}
@@ -507,14 +507,14 @@
 
 	.cluster-examples {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-l);
 		line-height: 1.5;
 	}
 
 	.expand-btn {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		background: transparent;
 		border: 1px dashed var(--border);

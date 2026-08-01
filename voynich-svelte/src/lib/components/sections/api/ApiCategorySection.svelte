@@ -33,7 +33,7 @@
 
 	.cat-heading {
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		letter-spacing: .08em;
 		color: var(--ink);
 		padding: .65rem .8rem;

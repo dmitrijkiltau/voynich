@@ -161,7 +161,7 @@
 	.rule-focus {
 		font-family: var(--font-display);
 		font-style: italic;
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--ink-l);
 		max-width: 42rem;
 		margin-bottom: 1rem;
@@ -191,7 +191,7 @@
 	.stars {
 		color: var(--ink-f);
 		letter-spacing: .04em;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 
 		&.conf5 { color: var(--red-dk); }
 	}
@@ -243,7 +243,7 @@
 
 	.evidence-count {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		color: var(--ink-f);
 		white-space: nowrap;
 	}
@@ -260,7 +260,7 @@
 			align-items: baseline;
 			flex-wrap: wrap;
 			gap: .35rem;
-			font-size: var(--text-sm);
+			font-size: var(--text-xs);
 			line-height: 1.4;
 		}
 	}
@@ -281,7 +281,7 @@
 
 	.ev-ratio {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
+		font-size: var(--text-mono);
 		flex-shrink: 0;
 	}
 
@@ -297,7 +297,7 @@
 		padding-top: .6rem;
 		border-top: 1px dashed var(--parch-dk);
 		font-family: var(--font-serif);
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		line-height: 1.55;
 		color: var(--ink);
 	}

@@ -114,7 +114,7 @@
 <div class="app-shell">
 	<aside class="sidebar" class:open={menuOpen} aria-label="Seitennavigation">
 		<div class="sidebar-brand">
-			<div class="lbl-2xs brand-kicker">Voynich-Manuskript</div>
+			<div class="lbl-xs brand-kicker">Voynich-Manuskript</div>
 			<div class="brand-name">{title}</div>
 			{#if subtitle}<div class="brand-sub">{subtitle}</div>{/if}
 		</div>
@@ -205,14 +205,14 @@
 
 		& .brand-name {
 			font-family: var(--font-display);
-			font-size: 1.15rem;
+			font-size: var(--text-base);
 			color: var(--red);
 			line-height: 1.3;
 		}
 
 		& .brand-sub {
 			font-family: var(--font-smallcaps);
-			font-size: var(--text-2xs);
+			font-size: var(--text-xs);
 			letter-spacing: .1em;
 			color: var(--ink-f);
 			margin-top: .25rem;
@@ -271,7 +271,7 @@
 		width: 100%;
 		padding: .45rem .8rem;
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		letter-spacing: .12em;
 		text-transform: uppercase;
 		color: var(--ink-f);
@@ -309,7 +309,7 @@
 
 		& .mobile-title {
 			font-family: var(--font-display);
-			font-size: var(--text-md);
+			font-size: var(--text-base);
 			color: var(--red);
 			flex: 1;
 			overflow: hidden;
@@ -324,7 +324,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			font-size: var(--text-md);
+			font-size: var(--text-base);
 			color: var(--ink-l);
 			border: 1px solid var(--parch-dk);
 			background: var(--glass-md);
@@ -374,7 +374,7 @@
 		border-bottom: 1.5px solid var(--border);
 		position: relative;
 
-		@media (max-width: 768px) { font-size: 1.6rem; }
+		@media (max-width: 768px) { font-size: var(--text-xl); }
 	}
 
 	.main-content :global(h2) {
@@ -391,7 +391,7 @@
 
 	.main-content :global(h3) {
 		font-family: var(--font-serif);
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		font-weight: 600;
 		color: var(--ink-l);
 		margin: 1.8rem 0 .5rem;
@@ -474,7 +474,7 @@
 		border-collapse: collapse;
 		width: 100%;
 		margin: 1.2rem 0;
-		font-size: var(--text-sm);
+		font-size: var(--text-xs);
 		font-family: var(--font-serif);
 	}
 

@@ -97,7 +97,7 @@ h2 {
 
 h3 {
   font-family: var(--font-smallcaps);
-  font-size: .75rem;
+  font-size: var(--text-xs);
   letter-spacing: .15em;
   text-transform: uppercase;
   color: var(--ink-f);
@@ -130,7 +130,7 @@ ul li {
     left: -1.05rem;
     top: 0.15rem;
     color: var(--gold);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
   }
 }
 
@@ -161,7 +161,7 @@ hr.rule {
   background: var(--parch-d);
   border: 1px solid var(--border);
   padding: 1.1rem 1.5rem;
-  font-size: .95rem;
+  font-size: var(--text-xs);
 
   &.hl  { border-left: 3px solid var(--gold); background: linear-gradient(to right, color-mix(in srgb, var(--parch-d) 60%, transparent), var(--parch-d)); }
   &.red { border-left: 3px solid var(--red); }
@@ -179,7 +179,7 @@ hr.rule {
 table.dt {
   width: 100%;
   border-collapse: collapse;
-  font-size: .88rem;
+  font-size: var(--text-xs);
 
   & thead tr {
     background: var(--parch-d);
@@ -216,7 +216,7 @@ table.dt {
 
 .heb-sm {
   font-family: var(--font-hebrew);
-  font-size: .95rem;
+  font-size: var(--text-sm);
   direction: rtl;
   unicode-bidi: isolate;
   display: inline-block;
@@ -229,7 +229,7 @@ table.dt {
 
 .new-badge {
   font-family: var(--font-smallcaps);
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   letter-spacing: .1em;
   text-transform: uppercase;
   background: var(--green);
@@ -243,7 +243,7 @@ table.dt {
 
 .layer-eva {
   font-family: var(--font-mono);
-  font-size: .9rem;
+  font-size: var(--text-sm);
   color: var(--ink-eva);
   word-spacing: .3em;
   line-height: 1.9;
@@ -252,7 +252,7 @@ table.dt {
 
 .layer-heb {
   font-family: var(--font-hebrew);
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   color: var(--blue);
   direction: rtl;
   line-height: 2;
@@ -337,7 +337,7 @@ section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   border: 1px solid var(--border);
   background: var(--glass-md);
   color: var(--ink-l);
@@ -359,7 +359,7 @@ section {
 
 .note-cell {
   color: var(--ink-f);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
 }
 
 .folio-cell {
@@ -397,7 +397,7 @@ section {
 
 .schema-arrow {
   color: var(--ink-f);
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   flex-shrink: 0;
   opacity: .55;
 }

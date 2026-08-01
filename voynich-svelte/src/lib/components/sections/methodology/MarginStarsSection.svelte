@@ -43,22 +43,22 @@
 		<div class="schema">
 			<div class="schema-step schema-step--red">
 				<span class="star-icon star-icon--red">{C.schema.red.icon}</span>
-				<span class="lbl-2xs lbl">{@html C.schema.red.label}</span>
+				<span class="lbl-xs lbl">{@html C.schema.red.label}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step">
 				<span class="star-icon">{C.schema.empty.icon}</span>
-				<span class="lbl-2xs lbl">{@html C.schema.empty.label}</span>
+				<span class="lbl-xs lbl">{@html C.schema.empty.label}</span>
 			</div>
 			<span class="schema-arrow">→</span>
 			<div class="schema-step schema-step--gold">
 				<span class="star-icon star-icon--gold">{C.schema.dot.icon}</span>
-				<span class="lbl-2xs lbl">{@html C.schema.dot.label}</span>
+				<span class="lbl-xs lbl">{@html C.schema.dot.label}</span>
 			</div>
 		</div>
 
 		<Box variant="blue" title={C.inclusioTitle} class="inclusio">
-			<p style="margin:0;font-size:var(--text-sm)">{@html C.inclusioParagraphHtml}</p>
+			<p style="margin:0;font-size:var(--text-xs)">{@html C.inclusioParagraphHtml}</p>
 		</Box>
 
 		<h3>{C.folioCompTitle}</h3>
@@ -102,7 +102,7 @@
 	}
 
 	.star-icon {
-		font-size: var(--text-md);
+		font-size: var(--text-base);
 		color: var(--ink-f);
 
 		&.star-icon--red  { color: var(--red); }

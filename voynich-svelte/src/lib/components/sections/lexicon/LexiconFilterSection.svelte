@@ -51,7 +51,7 @@
 			</ChipsSection>
 
 			<div class="filter-field">
-				<label class="lbl-2xs" for="lex-layer">{C.filter.layer}</label>
+				<label class="lbl-xs" for="lex-layer">{C.filter.layer}</label>
 				<select id="lex-layer" class="filter-select" bind:value={lexiconFilter.filterLayer}>
 					<option value="">{C.filter.layerAll}</option>
 					{#each LAYERS as layer (layer)}
@@ -137,7 +137,7 @@
 		flex-shrink: 0;
 		padding: .28rem .45rem;
 		font-family: var(--font-smallcaps);
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		letter-spacing: .08em;
 		text-transform: uppercase;
 		color: var(--ink-f);

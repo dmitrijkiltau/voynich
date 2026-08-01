@@ -62,7 +62,7 @@
 
   .milestone p {
     font-family: var(--font-serif);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     color: var(--ink);
     line-height: 1.6;
     margin: 0;
