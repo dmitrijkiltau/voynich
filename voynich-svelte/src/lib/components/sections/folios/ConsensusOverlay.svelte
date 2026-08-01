@@ -126,9 +126,9 @@
 </Dialog>
 
 <style>
-  :global(.consensus-dialog) {
+  :global(.app-dialog.consensus-dialog) {
     min-width: 360px;
-    max-width: min(80vw, 600px);
+    max-width: 80vw;
     max-height: 70dvh;
   }
 
