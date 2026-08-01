@@ -105,8 +105,47 @@ R41_INVENTORY = {
 # qok-/qod- sind NICHT eingetragen: qok- = qo-(2)+k-(4), qod- = qo-(2)+d-(1)
 # leiten sich über die Slot-Ordnung ab (s. _r41_chain / _match_prefix_chain).
 
+# ---------------------------------------------------------------------------
+# R66 — c-Bank-Ligatur (v9.9.6, live bestätigt: /api/rules/R66, confidenceStars 4).
+#
+# cth/ckh/cph/cfh basisinitial (wortinitial ODER unmittelbar nach vollständiger
+# R41-Kette) = derselbe Komparativ-Slot wie k- (Slot 4), NICHT als eigener
+# R41_INVENTORY-Flachstring behandelbar: anders als op/of/d/qo/o/l/k (1:1-
+# Buchstabenverbrauch) verbraucht das Cluster 3 Zeichen (c,X,h), gibt aber nur
+# 2 davon (c,h) als Präfix aus — der Galgenkonsonant X bleibt ERSTER
+# Wurzelkonsonant und wird nach dem Stripping vor den Rest zurückgesetzt.
+# Eigene Struktur, eigene Helper (_cxh_step) statt Aufnahme in R41_INVENTORY/
+# _R41_ORDERED, sonst würde generisches len(p)-Stripping den Galgenkonsonanten
+# verschlucken. heb-Werte identisch zu /api/mapping?group=compound (v9.9.6).
+# ---------------------------------------------------------------------------
+_CXH_EXPANSION = {'cth': 't', 'ckh': 'k', 'cph': 'p', 'cfh': 'f'}
+R41_CXH_INVENTORY = {
+    'cth': ('komparativ', 4, 'כְּ+ת/ט', 'wie/als (Bank-Ligatur R66, Galgen t)'),
+    'ckh': ('komparativ', 4, 'כְּ+כ',   'wie/als (Bank-Ligatur R66, Galgen k)'),
+    'cph': ('komparativ', 4, 'כְּ+פּ',   'wie/als (Bank-Ligatur R66, Galgen p)'),
+    'cfh': ('komparativ', 4, 'כְּ+פ/ף', 'wie/als (Bank-Ligatur R66, Galgen f)'),
+}
+_R41_KOMPARATIV_SLOT = R41_INVENTORY['k'][1]   # = 4; zentrale Slot-Konstante statt Magic Number
+
 # eva -> (heb, de), abgeleitet aus R41_INVENTORY (Anzeige der Konnektiv-Lesart).
 R41_PREFIX_GLOSS = {eva: (heb, de) for eva, (_kl, _sl, heb, de) in R41_INVENTORY.items()}
+R41_PREFIX_GLOSS.update({eva: (heb, de) for eva, (_kl, _sl, heb, de) in R41_CXH_INVENTORY.items()})
+
+
+def _cxh_step(rest, last_slot):
+    """
+    R66: prüft, ob `rest` mit einem basisinitialen c-Bank-Cluster beginnt UND
+    der Komparativ-Slot (4) an dieser Stelle noch frei ist (slot > last_slot,
+    identische Slot-Disziplin wie die R41-Kette). Falls ja: c+h werden als
+    Präfix verbraucht, der Galgenkonsonant wird vor den Rest zurückgesetzt.
+    Returns (label, neuer_rest, slot=4) oder None.
+    """
+    if _R41_KOMPARATIV_SLOT <= last_slot:
+        return None
+    for cxh, gallows in _CXH_EXPANSION.items():
+        if rest.startswith(cxh) and len(rest) > len(cxh):
+            return cxh, gallows + rest[len(cxh):], _R41_KOMPARATIV_SLOT
+    return None
 
 def _r41_slot(eva):
     """R41-Slot einer Präfix-eva, oder None wenn keine R41-Schale."""
@@ -303,6 +342,10 @@ def _match_prefix_chain(stem):
                 hit, hit_slot = p, slot
                 break
         if hit is None:
+            # R66: c-Bank-Cluster wuerde hier einen Galgenkonsonanten in `rest`
+            # zuruecklassen -> fuer die wurzellose Konnektiv-Formel (die einen
+            # LEEREN Rest nach der Kette voraussetzt) strukturell nie passend.
+            # Bewusst NICHT versucht (anders als in _documented_chains).
             break
         chain.append(hit)
         last_slot = hit_slot
@@ -355,6 +398,17 @@ def _documented_chains(token):
                 yield new_chain, rem
             if rem:
                 stack.append((new_chain, rem, new_max))
+        # R66: c-Bank-Cluster als zusätzlicher (nicht-flacher) Kettenschritt —
+        # separat von _CHAIN_STRIP, da _cxh_step den Galgenkonsonanten anders
+        # als ein simples len(p)-Stripping vor den Rest zurücksetzt.
+        cxh_hit = _cxh_step(rest, max_slot)
+        if cxh_hit:
+            label, rem, slot = cxh_hit
+            new_chain = chain + [label]
+            if len(new_chain) >= 2 and len(rem) >= MIN_ROOT_LEN:
+                yield new_chain, rem
+            if rem:
+                stack.append((new_chain, rem, slot))
 
 
 def _connective_candidates(token):
@@ -459,6 +513,20 @@ def generate_candidates(token, index, prefixes, suffixes, aliases=None):
             for s in suffixes:
                 if rem.endswith(s) and len(rem) > len(s):
                     _try(p, rem[:-len(s)], s)
+
+    # (b'') R66 — c-Bank-Ligatur als EINZIGER Präfixschritt (kein Prefix davor):
+    # cth/ckh/cph/cfh wortinitial = Komparativ-Slot wie k-, Galgenkonsonant
+    # bleibt erster Wurzelkonsonant (_cxh_step setzt ihn vor `rem` zurück).
+    # _documented_chains verlangt >=2 Kettenglieder, deckt den Einzelschritt
+    # also NICHT ab — deshalb hier separat, analog zum einfachen Präfix-Loop (b).
+    cxh_hit = _cxh_step(token, -1)
+    if cxh_hit:
+        label, rem, _slot = cxh_hit
+        if len(rem) >= 1:
+            _try(label, rem, '')
+            for s in suffixes:
+                if rem.endswith(s) and len(rem) > len(s):
+                    _try(label, rem[:-len(s)], s)
 
     # (b') Dokumentierte Mehrpräfix-Kette (OP14, v9.9.3): R41-Schalen (slot-
     # gültig) plus transparente Verbalpräfixe y-/t-, z.B. qo-k-, o-l-k-, o-t-,

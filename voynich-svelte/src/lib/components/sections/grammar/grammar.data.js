@@ -54,6 +54,12 @@ export const GRAMMAR_PREFIXES = [
   // lcheedy 9), also nur strippen, wenn der Rest bereits ein Lexikoneintrag ist oder ein
   // Currier-Galgen folgt (ch/sh/ct/ck/cp/cf) — sonst bleibt k Teil der Basiswurzel.
   { eva: 'k-', surfaceForms: ['k'], heb: 'כְּ', de: 'wie/als', fn: 'Kaf comparationis „wie/als“ — produktives Vergleichspräfix, eigener Slot nach der Präposition; bereits implizit über die alte qok--Schreibung (וְכְּ „und wie“, jetzt als qo-+k- gelesen) etabliert und Basis der PREF_K-Ableitungssektion; Segmentierung: Verzweigungsgrad 84, Support 485; Korpus: 1145–1352 wort-initiale k-Vorkommen (transkriptorabhängig)', confidenceStars: 4, class: 'compar', mechanical: true, documented: true, r41Slot: 4 },
+  // c- shares k-'s Komparativ slot (R66, grammar-rules.data.js): the c-Bank-Ligatur reads
+  // c as the SAME כְּ comparative prefix as k-, just orthographically fused with the
+  // following gallows consonant + silent h into one glyph (cth/ckh/cph/cfh — BANK_CLUSTERS,
+  // gibberish.utils.js). Guarded like k- (_isValidCStrip): only strip when the remainder
+  // still starts with the gallows+h sequence — otherwise c stays part of the base root.
+  { eva: 'c-', surfaceForms: ['c'], heb: 'כְּ', de: 'wie/als', fn: 'Kaf comparationis „wie/als“ — Bank-Ligatur-Variante von k- (R66): c + Galgenkonsonant + stummes h wird als EIN Zeichen geschrieben, aber wie k- als Vergleichspräfix vor dem Galgenkonsonanten als erstem Wurzelkonsonanten gelesen', ex_eva: 'cthol', ex_heb: 'כְּתוֹל', confidenceStars: 4, class: 'compar', mechanical: true, documented: true, r41Slot: 4 },
   // BLANKES wortinitiales p-/f- ist OP-A-Randallograph-Kandidat (71,0 % / 31,0 %
   // zeileninitial gegen 14,8 % Baseline) — bewusst KEIN r41Slot. Nicht mit dem
   // op-/of--Wrapper verwechseln: dort ist dasselbe p/f Teil einer positionsunauffälligen

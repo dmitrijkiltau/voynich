@@ -211,6 +211,18 @@ function _isValidKStrip(rest) {
 	return _LEXICON_EVA_SET.has(rest) || _K_GALLOWS_FOLLOW.some(g => rest.startsWith(g));
 }
 
+// R66's c-Bank-Ligatur reads a basisinitial c + Galgenkonsonant + h as c- (comparative
+// prefix, same R41 slot as k-) + the gallows consonant as the root's first consonant, h
+// silent — but only when the remainder is actually one of the four Bank-Ligatur gallows+h
+// sequences (derived from BANK_CLUSTERS so this can't drift from the tokenizer's own
+// definition); otherwise c is just the root's own initial consonant.
+const _C_GALLOWS_FOLLOW = BANK_CLUSTERS.map(c => c.slice(1));
+
+/** @param {string} rest */
+function _isValidCStrip(rest) {
+	return _C_GALLOWS_FOLLOW.some(g => rest.startsWith(g));
+}
+
 /** @param {string} word */
 export function stripPrefixes(word) {
 	const prefixes = [];
@@ -222,10 +234,23 @@ export function stripPrefixes(word) {
 		// auch für den ersten Durchlauf: olaiin selbst darf nicht in o-+l-+aiin zerlegt
 		// werden, nur weil o-/l- mechanisch strippbar wären.
 		if (_LEXICON_EVA_SET.has(rem)) break;
+		// R66: a basisinitial c-Bank-Ligatur strips as ONE step — the whole 3-char cluster
+		// (c + Galgenkonsonant + silent h) is consumed together, only 'c' is recorded as the
+		// R41 Komparativ prefix. Must happen before the generic single-char loop below: the
+		// Galgenkonsonant left behind (t/k/p) would otherwise be mistaken for its own
+		// mechanical prefix (t-/k-) on the next iteration — e.g. cthres would wrongly become
+		// c-+t-+hres instead of c-+thres.
+		const bankCluster = BANK_CLUSTERS.find(c => rem.startsWith(c));
+		if (bankCluster && rem.length > bankCluster.length + 1) {
+			prefixes.push('c');
+			rem = rem.slice(bankCluster.length);
+			continue;
+		}
 		const match = PREFIX_STRIPPING.find(p => {
 			if (!rem.startsWith(p) || rem.length <= p.length + 1) return false;
 			if (p === 'd' && !_isValidDStrip(rem.slice(p.length))) return false;
 			if (p === 'k' && !_isValidKStrip(rem.slice(p.length))) return false;
+			if (p === 'c' && !_isValidCStrip(rem.slice(p.length))) return false;
 			return true;
 		});
 		if (!match) break;
