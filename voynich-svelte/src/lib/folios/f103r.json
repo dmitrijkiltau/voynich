@@ -1,5 +1,27 @@
 {
   "folio": "f103r",
+  "starSide": "left",
+  "stars": [
+    { "para": "P.1", "points": 7, "color": "red" },
+    { "para": "P.5", "points": 8, "color": "hollow" },
+    { "para": "P.8", "points": 8, "color": "dot" },
+    { "para": "P.9", "points": 6, "color": "red" },
+    { "para": "P.13", "points": 8, "color": "core-beige" },
+    { "para": "P.16", "points": 8, "color": "red" },
+    { "para": "P.18", "points": 7, "color": "core-beige" },
+    { "para": "P.21", "points": 7, "color": "hollow" },
+    { "para": "P.24", "points": 7, "color": "red" },
+    { "para": "P.27", "points": 7, "color": "core-beige" },
+    { "para": "P.30", "points": 8, "color": "dot" },
+    { "para": "P.33", "points": 7, "color": "red" },
+    { "para": "P.35", "points": 7, "color": "core-beige" },
+    { "para": "P.37", "points": 7, "color": "red" },
+    { "para": "P.40", "points": 8, "color": "core-beige" },
+    { "para": "P.42", "points": 7, "color": "hollow" },
+    { "para": "P.44", "points": 7, "color": "red" },
+    { "para": "P.48", "points": 8, "color": "dot-beige" },
+    { "para": "P.52", "points": 8, "color": "dot-beige", "loop": true }
+  ],
   "transcriptions": {
     "source": "https://voynich.nu/q20/f103r_tr.txt",
     "date": "1998-12-19",

@@ -8,6 +8,8 @@
   import LexemPopover from '$lib/components/LexemPopover.svelte';
   import Button from '$lib/components/Button.svelte';
   import Chip from '$lib/components/Chip.svelte';
+  import Star from '$lib/components/Star.svelte';
+  import StarDetail from '$lib/components/StarDetail.svelte';
 
   let { folioData = null, folioId = '', onClose } = $props();
 
@@ -15,6 +17,16 @@
   function openLexicon(entry) {
     lexiconCards.open(LEXICON.find(e => e.eva === entry.eva) ?? entry);
   }
+
+  const _starMap = $derived(
+    new Map(
+      (folioData?.stars ?? []).map(
+        /** @param {{ para: string, points: number }} s */
+        s => [s.para, s]
+      )
+    )
+  );
+  const starSide = $derived(folioData?.starSide ?? 'left');
 
   const _consensus = $derived(
     folioData?.transcriptions?.paragraphs
@@ -33,7 +45,12 @@
             }
           }
           if (current.length) segments.push(current);
-          return { id: para, segments, isColophon: flags.at(-1)?.paragraphEnd ?? false };
+          return {
+            id: para,
+            segments,
+            isColophon: flags.at(-1)?.paragraphEnd ?? false,
+            star: _starMap.get(para) ?? null,
+          };
         })
       : []
   );
@@ -87,13 +104,30 @@
   {/snippet}
 
   {#if _consensus.length}
+    {#snippet starPopover(/** @type {any} */ s)}
+      {#if s}
+        <Popover hover={true}>
+          {#snippet trigger()}
+            <Star star={s} />
+          {/snippet}
+          <StarDetail star={s} />
+        </Popover>
+      {/if}
+    {/snippet}
+
     <div class="consensus-list">
       {#each _consensus as p, pi (p.id)}
         {#if pi > 0 && _groups[pi].header}
           <div class="consensus-para-spacer"></div>
         {/if}
         <div class="consensus-row">
+          {#if starSide !== 'right'}
+            <span class="consensus-star">{@render starPopover(p.star)}</span>
+          {/if}
           <span class="consensus-para">{p.id}</span>
+          {#if starSide === 'right'}
+            <span class="consensus-star">{@render starPopover(p.star)}</span>
+          {/if}
           <div class="consensus-body">
             {#each p.segments as seg, si (si)}
               <div class="consensus-words">
@@ -160,6 +194,16 @@
     min-width: 4.5ch;
   }
 
+  .consensus-star {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-self: center;
+    transform: translateY(-.1em);
+    width: 1.5em;
+    justify-content: center;
+    line-height: 1;
+  }
+
   .consensus-para-spacer {
     height: 1em;
   }
@@ -183,6 +227,7 @@
   .consensus-word {
     font-family: var(--font-mono);
     font-size: var(--text-mono);
+    line-height: 1.4;
     color: var(--green);
     background: color-mix(in srgb, var(--green) 8%, transparent);
     border: none;
