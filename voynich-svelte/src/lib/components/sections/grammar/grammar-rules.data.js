@@ -381,7 +381,7 @@ export const RULES = [
     corpus: 'B',
     focus: '<strong>Determinans-y im Zodiak-Sternlabel-Register</strong>',
     syntax: 'Suffixe <span class="eva">-y</span>, <span class="eva">-dy</span>, <span class="eva">-ody</span> (~47 % der Labels) → aramäischer Status Emphaticus (Suffixartikel); Optional: nackter Kernstamm existiert parallel (<span class="eva">okal=</span> neben <span class="eva">okaly=</span>); Zusatz-Varianten: <span class="eva">-ary</span>, <span class="eva">-aly</span>; Alle resultierenden Kernstämme morphologisch intakt nach Suffix-Abzug',
-    notes: 'f71r (53 %: 8/15), f71v (47 %: 7/15), f72r1 (40 %: 6/15), f72r2 (47 %: 14/30) — 4 Folios · 75 Labels · 35 Belege; Minimalpaar-Kontrolle: <span class="eva">okal=</span> (3×: S1.3, S1.5, S1.12) vs. <span class="eva">okaly=</span> (2×: S1.4, S1.12) in f72r2 — Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug',
+    notes: 'Minimalpaar-Kontrolle: <span class="eva">okal=</span> (3×: S1.3, S1.5, S1.12) vs. <span class="eva">okaly=</span> (2×: S1.4, S1.12) in f72r2 — Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug',
     confidenceStars: 4,
   },
   {

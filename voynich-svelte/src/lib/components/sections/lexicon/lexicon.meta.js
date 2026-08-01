@@ -72,7 +72,7 @@ export const AUTO_RULE_EVIDENCE = /** @type {Record<string, Record<string, strin
  * their tokens sets are curated per rule, so their citations remain meaningful signal for
  * CUT hotspot statistics (cut.utils.js filters this list out of hotspot counts).
  */
-export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R14', 'R15', 'R17', 'R19', 'R24', 'R34', 'R38', 'R41', 'R43', 'R58', 'R60'];
+export const AUTO_DERIVED_RULES = ['R1', 'R2', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R14', 'R15', 'R17', 'R19', 'R24', 'R34', 'R38', 'R41', 'R43', 'R52a', 'R58', 'R60'];
 
 /**
  * Detects R19 intensification patterns in an ordered word sequence: immediate
@@ -132,6 +132,8 @@ for (const mod of Object.values(_folioModules)) {
 	const _repetitionEntries = [];
 	/** @type {{ para: string, words: string, type: string }[]} */
 	const _intensifyEntries = [];
+	/** @type {{ para: string, word: string, suffixed: boolean }[]} */
+	const _starLabels = [];
 	let _sholMedial = 0, _sheolFinal = 0, _sheolOther = 0;
 	let _tokenTotal = 0, _qoCount = 0;
 	/** @type {Set<string>} */
@@ -203,6 +205,13 @@ for (const mod of Object.values(_folioModules)) {
 		}
 		if (info.tokens.length > 0 && info.tokens[0].word === 'daiin') {
 			_daiinStarts.push({ para });
+		}
+
+		// R52a: Zodiak-Sternlabel (S.N-Paragraphen) — Determinans-Suffix -y/-dy/-ody/-ary/-aly
+		// auf dem letzten Token vor '=' (Labels sind teils Kompositum, z. B. "char.oroj=").
+		if (/^S\d/.test(para) && info.tokens.length > 0) {
+			const word = /** @type {string} */ (info.tokens.at(-1)?.word);
+			_starLabels.push({ para, word, suffixed: word.endsWith('y') });
 		}
 
 		// R15 Typ A + Typ B (gaps 1–5)
@@ -291,6 +300,14 @@ for (const mod of Object.values(_folioModules)) {
 	if (_daiinStarts.length) {
 		const paras = _daiinStarts.map(p => p.para).join(', ');
 		(AUTO_RULE_EVIDENCE['R7'] ??= {})[folio] = `${_daiinStarts.length}× daiin am Zeilenanfang (${paras})`;
+	}
+	if (_starLabels.length) {
+		const suffixed = _starLabels.filter(l => l.suffixed);
+		const pct = Math.round((suffixed.length / _starLabels.length) * 100);
+		const examples = suffixed.slice(0, 3).map(l => `${l.para}: ${l.word}=`).join(', ');
+		(AUTO_RULE_EVIDENCE['R52a'] ??= {})[folio] =
+			`${suffixed.length}/${_starLabels.length} Sternlabels (${pct} %) tragen Determinans-Suffix -y/-dy/-ody` +
+			(examples ? ` (z. B. ${examples})` : '') + '.';
 	}
 	if (_repetitionEntries.length) {
 		const seen = new Set();
@@ -813,14 +830,16 @@ const FOLIO_CITATION_RE = /^(f\d{3}[rv]\d*)\b/;
 
 /**
  * Extracts the distinct folio IDs cited in a rule's `notes` string
- * (only items that begin with a folio ID — e.g. "f18v P.10: …").
- * Items without a folio prefix (e.g. morphological example lists as in R2)
- * are ignored, as they are not folio attestations.
+ * (only items that begin with a folio ID — e.g. "f18v P.10: …", or a
+ * comma-separated list of such items within one `;`-clause, e.g.
+ * "f71r (53 %: 8/15), f71v (47 %: 7/15)"). Items without a folio prefix
+ * (e.g. morphological example lists as in R2) are ignored, as they are
+ * not folio attestations.
  * @param {string} notes
  * @returns {string[]}
  */
 export function citedFoliosFromNotes(notes) {
-	const items = (notes ?? '').split(';').map(s => s.trim());
+	const items = (notes ?? '').split(';').flatMap(s => s.split(',')).map(s => s.trim());
 	/** @type {string[]} */
 	const folios = [];
 	for (const item of items) {
