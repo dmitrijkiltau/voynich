@@ -6,7 +6,7 @@
 	import StatGrid from '$lib/components/StatGrid.svelte';
 
 	const H_MANUSCRIPT_REF = 3.6;
-	const H2_MANUSCRIPT_REF = 2.08;
+	const H2_MANUSCRIPT_REF = 2.122;
 	const _evaSet = new Set(LEXICON.map(e => e.eva));
 	const _hapax  = (/** @type {() => number} */ rng) => generateHapax(_evaSet, rng);
 	const _analyze = (/** @type {string} */ w) => analyzeWord(w, LEXICON);

@@ -81,11 +81,43 @@ export const API_CATEGORIES = [
 				],
 			},
 			{
+				id: 'api-entropy',
+				method: 'GET',
+				path: '/api/entropy',
+				short: 'OP3 entropy audit (saved results)',
+				descHtml: 'Gibt die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong> (Konditionalentropie H2) zurück: H1/H2 für das Voynich-Manuskript (H-Layer, wortintern), die WLC-Referenz (Hebräisch + Aramäisch, jeweils drei Vokalisierungsstufen: voll / nur Niqqud / unvokalisiert) und den Generator-Kontrollwert (<code>/api/gibberish/protocol</code>, Ø 3 Seeds). Gemessen mit dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Manuskript-H2 liegt bei 2,122 bit (Abstand zum vokalisierten WLC 1,22 bit); Vokalmarkierung erklärt die niedrige H2-Entropie damit nicht hinreichend. Keine Parameter erforderlich.',
+				responseExample: {
+					version: '9.9.5',
+					title: 'Konditionalentropie H2 (OP3-Audit)',
+					method: 'Methode: Konditionalentropie H(cᵢ|cᵢ₋₁), ausschließlich wortintern …',
+					headline: [
+						{ value: '2,122 bit', label: 'Voynich H-Layer H2' },
+						{ value: '3,338 bit', label: 'WLC Hebr. vokalisiert (Niqqud) H2' },
+						{ value: '3,896 bit', label: 'WLC Hebr. unvokalisiert H2' },
+						{ value: '+0,33 bit', label: 'Generator-Abstand zum Manuskript' },
+					],
+					stats: [
+						{ label: 'Voynich H-Layer — EVA (wortintern)', h1: '3,860', h2: '2,122', highlight: 'voynich' },
+						{ label: 'WLC Hebräisch — vokalisiert (Niqqud, ohne Kantillation)', h1: '4,833', h2: '3,338', highlight: 'ref' },
+						{ label: 'WLC Hebräisch — unvokalisiert', h1: '4,232', h2: '3,896', highlight: 'ref' },
+						{ label: 'WLC Aramäisch — vokalisiert (Niqqud)', h1: '4,757', h2: '3,150', highlight: 'ref' },
+						{ label: 'WLC Aramäisch — unvokalisiert', h1: '4,242', h2: '3,647', highlight: 'ref' },
+						{ label: 'Generator /api/gibberish/protocol (Ø 3 Seeds)', h1: '3,811', h2: '2,451', highlight: 'control' },
+					],
+					note: 'Niqqud-Vokalisierung senkt H2 im Referenzkorpus um 0,56 bit (3,896 → 3,338). …',
+					sources: [{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' }],
+					toolkitNote: 'Reproduzierbar via Entropie-Toolkit (op3_entropy_test.py, fetch_wlc.py, stolfi.py): scripts/entropy_validation/, Download /downloads/entropy-validation.zip.',
+				},
+				examples: [
+					{ label: 'Gespeicherte OP3-Entropie-Kennzahlen abrufen', code: 'curl http://localhost:5173/api/entropy' },
+				],
+			},
+			{
 				id: 'api-gibberish-protocol',
 				method: 'GET',
 				path: '/api/gibberish/protocol',
 				short: 'Multi-run gibberish protocol',
-				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,080 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+				descHtml: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', placeholder: 'z. B. 42', desc: 'PRNG-Seed. Gleicher Seed + gleiche Parameter = identisches Ergebnis. Standard: Date.now()' },
 					{ name: 'wordCount', in: 'query', type: 'number', default: 50, min: 10, max: 500, desc: 'Pseudo-Wörter pro Durchlauf. Bereich: 10–500.' },
@@ -161,7 +193,7 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/gibberish/stats',
 				short: 'Corpus statistics',
-				descHtml: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie (H1, <code>graphEntropy</code>), Konditionalentropie (H2, <code>conditionalEntropy</code> — OP3-Benchmark gegen die Manuskript-Referenz 2,080 bit) und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
+				descHtml: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie (H1, <code>graphEntropy</code>), Konditionalentropie (H2, <code>conditionalEntropy</code> — OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit, siehe <code>/api/entropy</code>) und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
 				responseExample: {
 					stats: { meanLength: 5.4, graphEntropy: 3.6, conditionalEntropy: 2.81, wordCount: 486 },
 				},
