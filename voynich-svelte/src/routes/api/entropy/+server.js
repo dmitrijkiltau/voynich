@@ -10,7 +10,7 @@ import { version } from '../../../../package.json';
  * Abfrage gegen /api/gibberish/protocol). Statische Messergebnisse — nicht live
  * berechnet und nicht aus LEXICON/STATS ableitbar.
  */
-export function GET() {
+export function GET({ url }) {
 	return json(
 		{
 			version,
@@ -20,8 +20,12 @@ export function GET() {
 			stats: ENTROPY_STATS,
 			note: ENTROPY_CONTENT.stats.note,
 			sources: SOURCES,
-			toolkitNote:
-				'Reproduzierbar via Entropie-Toolkit (op3_entropy_test.py, fetch_wlc.py, stolfi.py): scripts/entropy_validation/, Download /downloads/entropy-validation.zip.',
+			toolkit: {
+				name: 'Entropie-Toolkit',
+				downloadUrl: `${url.origin}/downloads/entropy-validation.zip`,
+				scripts: ['op3_entropy_test.py', 'fetch_wlc.py', 'stolfi.py'],
+				note: 'Reproduzierbare Analyse (op3_entropy_test.py); WLC-Referenzkorpus nicht enthalten — Download per Skript (fetch_wlc.py), siehe Toolkit-README.',
+			},
 		},
 		{
 			headers: { 'Access-Control-Allow-Origin': '*' },

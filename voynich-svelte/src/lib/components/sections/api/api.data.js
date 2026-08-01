@@ -85,9 +85,9 @@ export const API_CATEGORIES = [
 				method: 'GET',
 				path: '/api/entropy',
 				short: 'OP3 entropy audit (saved results)',
-				descHtml: 'Gibt die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong> (Konditionalentropie H2) zurück: H1/H2 für das Voynich-Manuskript (H-Layer, wortintern), die WLC-Referenz (Hebräisch + Aramäisch, jeweils drei Vokalisierungsstufen: voll / nur Niqqud / unvokalisiert) und den Generator-Kontrollwert (<code>/api/gibberish/protocol</code>, Ø 3 Seeds). Gemessen mit dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Manuskript-H2 liegt bei 2,122 bit (Abstand zum vokalisierten WLC 1,22 bit); Vokalmarkierung erklärt die niedrige H2-Entropie damit nicht hinreichend. Keine Parameter erforderlich.',
+				descHtml: 'Gibt die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong> (Konditionalentropie H2) zurück: H1/H2 für das Voynich-Manuskript (H-Layer, wortintern), die WLC-Referenz (Hebräisch + Aramäisch, jeweils drei Vokalisierungsstufen: voll / nur Niqqud / unvokalisiert) und den Generator-Kontrollwert (<code>/api/gibberish/protocol</code>, Ø 3 Seeds). Gemessen mit dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Manuskript-H2 liegt bei 2,122 bit (Abstand zum vokalisierten WLC 1,22 bit); Vokalmarkierung erklärt die niedrige H2-Entropie damit nicht hinreichend. <code>toolkit.downloadUrl</code> verweist absolut auf den Toolkit-Download (Origin der Anfrage + <code>/downloads/entropy-validation.zip</code>). Keine Parameter erforderlich.',
 				responseExample: {
-					version: '9.9.5',
+					version: '9.9.6',
 					title: 'Konditionalentropie H2 (OP3-Audit)',
 					method: 'Methode: Konditionalentropie H(cᵢ|cᵢ₋₁), ausschließlich wortintern …',
 					headline: [
@@ -106,10 +106,85 @@ export const API_CATEGORIES = [
 					],
 					note: 'Niqqud-Vokalisierung senkt H2 im Referenzkorpus um 0,56 bit (3,896 → 3,338). …',
 					sources: [{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' }],
-					toolkitNote: 'Reproduzierbar via Entropie-Toolkit (op3_entropy_test.py, fetch_wlc.py, stolfi.py): scripts/entropy_validation/, Download /downloads/entropy-validation.zip.',
+					toolkit: {
+						name: 'Entropie-Toolkit',
+						downloadUrl: 'https://voynich.kiltau.com/downloads/entropy-validation.zip',
+						scripts: ['op3_entropy_test.py', 'fetch_wlc.py', 'stolfi.py'],
+						note: 'Reproduzierbare Analyse (op3_entropy_test.py); WLC-Referenzkorpus nicht enthalten — Download per Skript (fetch_wlc.py), siehe Toolkit-README.',
+					},
 				},
 				examples: [
 					{ label: 'Gespeicherte OP3-Entropie-Kennzahlen abrufen', code: 'curl http://localhost:5173/api/entropy' },
+				],
+			},
+			{
+				id: 'api-word-length',
+				method: 'GET',
+				path: '/api/word-length',
+				short: 'OP1 word-length audit (saved results)',
+				descHtml: 'Gibt die <strong>gespeicherten Ergebnisse des OP1-Wortlängen-Audits</strong> (Wortlängenverteilung) zurück: Kennzahlen je Verteilung (n, Mittel, sd, CV, QCD, Schiefe, ExKurt, H) für Voynich H-/C-/F-Layer und hebr. Buchstaben, die semitischen Referenzen (Mischna, WLC hebräisch/aramäisch) und die italienischen/lateinischen Kontrolltexte; dazu Fensterkonzentration, Längenhistogramm, verschobener Binomialfit (TVD), Affigierungstiefe und verbleibende Restbefunde. Gemessen mit dem reproduzierbaren OP1-Toolkit (<code>op1_length_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Voynich-CV 0,347 liegt im Bereich der Referenzen (0,326–0,363); das 4–8-Fenster fasst 79,69 % der Tokens. <code>toolkit.downloadUrl</code> verweist absolut auf den Toolkit-Download (Origin der Anfrage + <code>/downloads/word-length-validation.zip</code>). Keine Parameter erforderlich.',
+				responseExample: {
+					version: '9.9.6',
+					title: 'Wortlängenverteilung (OP1-Audit)',
+					corpusNote: '226 lokale Stolfi-Transkriptionen (224 Folios), H-/C-/F-Layer, …',
+					method: 'Methode: EVA-Tokens über stolfi.tokenize() …',
+					headline: [
+						{ value: '0,347', label: 'CV Voynich H-Layer (EVA)' },
+						{ value: '0,331', label: 'CV Mischna' },
+						{ value: '0,326 / 0,363', label: 'CV WLC Hebr. / Aram.' },
+						{ value: '79,69 %', label: '4–8-Fenster (Voynich)' },
+					],
+					distStats: {
+						columns: ['Verteilung', 'n', 'Mittel', 'sd', 'CV', 'QCD', 'Schiefe', 'ExKurt', 'H (bit)'],
+						rows: [
+							{ label: 'Voynich H-Layer — EVA-Glyphen', n: '37.049', mean: '5,05', sd: '1,75', cv: '0,347', qcd: '0,200', skew: '+0,088', kurt: '+0,245', h: '2,836', highlight: 'voynich' },
+							{ label: 'WLC Hebräisch — Token, Buchstaben', n: '284.635', mean: '3,92', sd: '1,28', cv: '0,326', qcd: '0,250', skew: '+0,393', kurt: '−0,094', h: '2,345', highlight: 'ref' },
+							{ label: 'Mischna (Sefaria) — Token, Buchstaben', n: '187.055', mean: '4,02', sd: '1,33', cv: '0,331', qcd: '0,250', skew: '+0,409', kurt: '−0,080', h: '2,409', highlight: 'ref' },
+						],
+						note: 'Der Variationskoeffizient (CV) des Voynich-Korpus liegt oberhalb des mischnischen …',
+					},
+					windowConcentration: {
+						columns: ['Verteilung', 'bestes 3er-Fenster', 'bestes 5er-Fenster'],
+						rows: [
+							{ label: 'Voynich H-Layer — EVA-Glyphen', best3: '4–6: 63,19 %', best5: '3–7: 84,43 %' },
+							{ label: 'WLC Hebräisch — Token, Buchstaben', best3: '3–5: 74,27 %', best5: '2–6: 97,32 %', highlight: 'ref' },
+						],
+						note: 'Das in OP1 genannte Fenster 4–8 EVA-Glyphen fasst 79,69 % der Tokens …',
+					},
+					lengthHistogram: {
+						columns: ['Voynich EVA', 'Voynich hebr.', 'Mischna', 'WLC Hebr.'],
+						rows: [
+							{ length: '1', values: ['2,11', '3,64', '0,05', '0,00'] },
+							{ length: '5', values: ['25,27', '14,82', '19,98', '19,67'] },
+						],
+					},
+					binomialFit: {
+						columns: ['Verteilung', 'Fit', 'TVD'],
+						rows: [
+							{ label: 'Voynich — EVA-Glyphen', fit: 'Binomial(11; 0,459)', tvd: '0,0509' },
+							{ label: 'Mischna', fit: 'Binomial(8; 0,378) + 1', tvd: '0,0396', highlight: 'ref' },
+						],
+						note: 'Die oft zitierte Binomialnähe …',
+					},
+					affixDepth: {
+						columns: ['Voynich (R41-Kette, Obergrenze)', 'WLC Hebräisch (Proklitika)'],
+						rows: [
+							{ label: 'Mittel je Wort', values: ['0,81', '0,43'] },
+							{ label: 'Maximaltiefe', values: ['5', '4'] },
+						],
+						note: 'Voynich-Werte sind eine Obergrenze …',
+					},
+					remaining: ['Im Konsonantenskelett sind Voynich-Wörter im Mittel 0,54 Buchstaben (≈13 %) kürzer als mischnische.', '3,64 % der Tokens sind einbuchstabig …'],
+					sources: [{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' }],
+					toolkit: {
+						name: 'OP1-Toolkit',
+						downloadUrl: 'https://voynich.kiltau.com/downloads/word-length-validation.zip',
+						scripts: ['op1_length_test.py', 'fetch_all.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_italian.py', 'fetch_latin.py', 'stolfi.py'],
+						note: 'Reproduzierbare Analyse (op1_length_test.py); Referenzkorpora nicht enthalten — Download per Skript (fetch_*.py), siehe Toolkit-README.',
+					},
+				},
+				examples: [
+					{ label: 'Gespeicherte OP1-Wortlängen-Kennzahlen abrufen', code: 'curl http://localhost:5173/api/word-length' },
 				],
 			},
 			{
