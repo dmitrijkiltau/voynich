@@ -144,7 +144,14 @@ export function generateHapax(evaSet, rng = Math.random) {
 
 // ── Tokenizer & consonant analysis ───────────────────────────────────────────
 
-const MULTI = ['aiin', 'sh', 'ch', 'ee', 'ii', 'oo', 'ai'];
+// R66: c + Galgenkonsonant (t/k/p/f) + h is paleographically ONE glyph (grammar-rules.data.js
+// R66.syntax), not a three-way c/t/h decomposition — without this, tokenize() would split
+// e.g. "cth" into three separate consonant tokens, and D2 (LARYNGEAL_SET below) would then
+// misflag every Bank-cluster word as a ch+h laryngeal adjacency, since h here carries no
+// sound of its own.
+export const BANK_CLUSTERS = ['cth', 'ckh', 'cph', 'cfh'];
+
+const MULTI = [...BANK_CLUSTERS, 'aiin', 'sh', 'ch', 'ee', 'ii', 'oo', 'ai'];
 
 /** @param {string} s @returns {string[]} */
 export function tokenize(s) {
@@ -158,7 +165,7 @@ export function tokenize(s) {
 	return toks;
 }
 
-export const CONSONANT_SET = new Set(['b','c','ch','d','f','g','h','k','l','m','n','p','q','r','s','sh','t']);
+export const CONSONANT_SET = new Set(['b','c','ch','d','f','g','h','k','l','m','n','p','q','r','s','sh','t', ...BANK_CLUSTERS]);
 // R50's "ch+[Vokal]+ol (ח-ע-ל) = genuine Benachbarung — nicht von R50 erfasst" exception
 // needs no separate code path: D2 (below) only fires when tokenize() produces two
 // CONSECUTIVE laryngeal tokens, and no vowel grapheme (a, e, i, o, ai, ee, oo) is ever a

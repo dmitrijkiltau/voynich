@@ -477,6 +477,13 @@ export const RULES = [
     notes: 'Quantitative Basis: /api/lexicon/frequencies?type=letters; unabhängige Bestätigung: /api/segmentation (BPE/Trie, {{SEG_MATCH}}, Standardparameter)',
     confidenceStars: 3,
   },
+  {
+    id: 'R66',
+    focus: '<strong>c-Bank-Ligatur</strong> — cth/ckh/cph/cfh als basisinitiale Einheit',
+    syntax: 'Cluster <span class="eva">c</span> + Galgenkonsonant (<span class="eva">t/k/p/f</span>) + <span class="eva">h</span> bildet EINE Zeicheneinheit (Zeichenmapping, Gruppe compound; mechanisch als ein Token, keine Dreier-Zerlegung; Lesung: <span class="eva">c</span> = <span class="heb-sm">כְּ</span> (Komparativ-Präfix, R41-Slot Komparativ), Galgenkonsonant = erster Wurzelkonsonant, <span class="eva">h</span> ohne Lautwert (Bestandteil der Bank); Positionsbedingung -- der Cluster steht basisinitial, d. h. wortinitial oder unmittelbar nach vollständiger Präfixkette; Korpus H-Layer 2 049 von 2 111 Vorkommen (97,1 %); Abgrenzung -- <span class="eva">c</span> + <span class="eva">t/k/p/f</span> OHNE nachfolgendes <span class="eva">h</span> ist kein Bank-Cluster und wird nach Einzelzeichen zerlegt (ca. 60 Vorkommen); Morphologie-Notation im Lexikon einheitlich <code>k- + X- + Rest</code>.',
+    notes: 'Paläografische Basis -- f68r2.S.0 Sternlabel, dieselbe Glyphe bei vier Transkriptoren als cth (H), !tey (R), c!hy + {gallows lands on 2nd \'ch\'} (Grove), s!hy + {gallows lands on \'sh\'} (Stolfi); die Bank-Notation stammt von den Transkriptoren selbst. 62 wurzelinterne Restfälle (2,9 %) sind überwiegend Varianten ohne Vokalindikator (qcthy/qckhy/qcthey gegen qocthy/qockhy) sowie Doppelcluster (ckhcfhhy, cthachcthy, cpheckhy) -- kein eigenes Muster, keine Gegenevidenz zur Positionsbedingung.',
+    confidenceStars: 4,
+  },
 ];
 
 /**
@@ -486,10 +493,10 @@ export const RULES = [
  */
 export const RETIRED_RULES = [
   { id: 'R5',  reason: 'Zurückgezogen — die angenommene -ody/chedy-shedy-Exklusion ließ sich nicht als eigenständige Regel halten.' },
+  { id: 'R12', reason: 'Zurückgezogen — Trägersatz-Muster (P.n Relativsatz → P.(n+1) Hauptsatz mit sar) ruht auf 1 genuine Absatzpaar (f103r P.1→P.2) und 1 Einzel-Beleg (f57r P.9, kein Paar). Relativsatz-Erkennung nicht formalisierbar.' },
   { id: 'R26', reason: 'Entfernt (keine Dokumentation erhalten; vor v8.0 zurückgezogen).' },
   { id: 'R27', reason: 'Entfernt (keine Dokumentation erhalten; vor v8.0 zurückgezogen).' },
   { id: 'R32', reason: 'In R25 integriert (v8.1) — dydyd-Fusion gilt als Intensitätsvariante der dy-Genitivkette.' },
   { id: 'R54', reason: 'In R19 integriert (v8.1) — dal·dam·dal-Sandwich als Rahmungsvariante der Intensivierungsrhetorik.' },
   { id: 'R57', reason: 'In R11 integriert (v8.1) — odaiim= als Plural-Intensiv-Variante des Kolophon-Abschlusses.' },
-  { id: 'R12', reason: 'Zurückgezogen — Trägersatz-Muster (P.n Relativsatz → P.(n+1) Hauptsatz mit sar) ruht auf 1 genuine Absatzpaar (f103r P.1→P.2) und 1 Einzel-Beleg (f57r P.9, kein Paar). Relativsatz-Erkennung nicht formalisierbar.' },
 ];

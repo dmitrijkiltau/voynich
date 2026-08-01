@@ -11,7 +11,7 @@ import { deriveBacktestStats } from './components/sections/validierung/backtest.
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios,
-         R8_AUGE_TOKENS } from './components/sections/lexicon/lexicon.meta.js';
+         R8_AUGE_TOKENS, countBankClusterOccurrences } from './components/sections/lexicon/lexicon.meta.js';
 import { computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
@@ -26,6 +26,26 @@ import { compareRuleIds } from './eva-utils.js';
 // evidence is otherwise read directly off RULES (rule.notes) in multiple places that
 // don't each know to trigger/await the segmentation cache themselves.
 const _segMatch = formatSegmentationMatch(getDefaultSegmentationResult().comparison);
+
+// DEV-only drift guard: R66.syntax (grammar-rules.data.js) cites a hand-counted corpus
+// total ("… von 2 111 Vorkommen …") for its c-Bank-Ligatur clusters (BANK_CLUSTERS,
+// gibberish.utils.js) — warn if the live corpus count drifts far from that, the same
+// role checkRuleEvidenceDrift plays for folio citations below. Not auto-substituted into
+// the rule text itself — see countBankClusterOccurrences' own comment for why.
+if (import.meta.env?.DEV) {
+	const r66 = _RAW_RULES.find(r => r.id === 'R66');
+	const cited = r66?.syntax.match(/von ([\d ]+) Vorkommen/);
+	if (cited) {
+		const citedTotal = parseInt(cited[1].replace(/\s/g, ''), 10);
+		const liveTotal = countBankClusterOccurrences();
+		if (Math.abs(liveTotal - citedTotal) / citedTotal > 0.1) {
+			console.warn(
+				`[RULES] R66: zitierte Korpusgröße (${citedTotal} Vorkommen) driftet von der ` +
+				`live berechneten Zahl (${liveTotal}) um mehr als 10 % ab — Text ggf. veraltet.`
+			);
+		}
+	}
+}
 
 // Enrich RULES with auto-derived folio metadata (folioIds, folioCount, r43).
 // confidenceStars stays manual — rule confidence reflects structural validation depth,
@@ -147,8 +167,7 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'OP3-Audit: Konditionalentropie H2 gegen selbst geladenen WLC-Referenztext gemessen (25 Bücher, OSIS-XML, reproduzierbares Toolkit) statt gegen zitierte Werte — neue Entropie-Sektion (Validierung-Seite) mit Kennzahlen-Tabelle; OP3-Hypothese aktualisiert, Gibberish-Test verlinkt jetzt direkt auf die neue Sektion',
-    'Startseite überarbeitet: neue Abschnitte „Was ist das Voynich-Manuskript?" (Kurzfakten), Geschichte des Manuskripts (Zeitleiste), Grundannahmen des Entzifferungssystems, Methodische Sorgfalt und Weiterführende Bereiche ergänzen Hero, Beispiele, Übersetzungstool und aktuellen Stand',
+    'Verbesserung der Grammatikregeln und der Lexikonzuordnung mithilfe von c-Bank-Ligatur-Clustern und der Zählung von Vorkommen',
 	],
   date: 'August 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

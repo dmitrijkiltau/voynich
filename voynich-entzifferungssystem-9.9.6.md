@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.9.5 · August 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.9.6 · August 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,10 +30,9 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.9.5:**
+**Korrekturen in v9.9.6:**
 
-- OP3-Audit: Konditionalentropie H2 gegen selbst geladenen WLC-Referenztext gemessen (25 Bücher, OSIS-XML, reproduzierbares Toolkit) statt gegen zitierte Werte — neue Entropie-Sektion (Validierung-Seite) mit Kennzahlen-Tabelle; OP3-Hypothese aktualisiert, Gibberish-Test verlinkt jetzt direkt auf die neue Sektion
-- Startseite überarbeitet: neue Abschnitte „Was ist das Voynich-Manuskript?" (Kurzfakten), Geschichte des Manuskripts (Zeitleiste), Grundannahmen des Entzifferungssystems, Methodische Sorgfalt und Weiterführende Bereiche ergänzen Hero, Beispiele, Übersetzungstool und aktuellen Stand
+- Verbesserung der Grammatikregeln und der Lexikonzuordnung mithilfe von c-Bank-Ligatur-Clustern und der Zählung von Vorkommen
 
 ### Kernbefunde
 
@@ -45,7 +44,7 @@ Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäi
 | Bestätigte Wörter | 396 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 30 / 33 (91%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f38v, f42r/v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
-| Grammatikregeln | 59 (47 validiert + 12 Kandidaten) |
+| Grammatikregeln | 60 (48 validiert + 12 Kandidaten) |
 
 
 ## II. Methodik
@@ -244,6 +243,30 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 - **EVA-Zeichen:** aiin
 - **Hebräisches Zeichen:** עַיִן
 - **Name / Funktion:** Auge-Suffix
+
+### Zeichenmapping: cth
+
+- **EVA-Zeichen:** cth
+- **Hebräisches Zeichen:** כְּת
+- **Name / Funktion:** c-Bank + Tav (Galgenkonsonant, h stumm)
+
+### Zeichenmapping: ckh
+
+- **EVA-Zeichen:** ckh
+- **Hebräisches Zeichen:** כְּכ
+- **Name / Funktion:** c-Bank + Kaf (Galgenkonsonant, h stumm)
+
+### Zeichenmapping: cph
+
+- **EVA-Zeichen:** cph
+- **Hebräisches Zeichen:** כְּפּ
+- **Name / Funktion:** c-Bank + Pe stark (Galgenkonsonant, h stumm)
+
+### Zeichenmapping: cfh
+
+- **EVA-Zeichen:** cfh
+- **Hebräisches Zeichen:** כְּפ
+- **Name / Funktion:** c-Bank + Pe schwach (Galgenkonsonant, h stumm)
 
 **Morphologische Präfixe** — greedy-sortiert (längste zuerst):
 
@@ -683,22 +706,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×6), daiin (×6), chor (×5), chy (×5), ol (×4), qoty (×3), chey (×2), dal (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×9), kchy (×6), chy (×5), cthy (×4), taiin (×4), s (×4), chaiin (×3), chor (×2)
-
-### Lexikoneintrag: ckhy
-
-- **Wort (EVA-Transkription):** ckhy
-- **Hebräische Entsprechung:** כְּהִי
-- **Typ:** Stammwort
-- **Bedeutung:** Blässe / Trübheit
-- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
-- **Sprachschicht:** Mischna-Hebräisch
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f58v, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
-- **Zugehörige Regeln:** R43
-- **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** daiin (×3), dao (×1), ckho (×1), shor (×1), eear (×1), shockho (×1), qoair (×1), chekchoy (×1)
-- **Rechte Nachbarn (Top 8):** dal (×2), ckho (×1), shy (×1), daiiny (×1), tchor (×1), chol (×1), okol (×1), chor (×1)
 
 ### Lexikoneintrag: d
 
@@ -1701,23 +1708,6 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chety (×1), qotol (×1), qokol (×1), chololor (×1), key (×1), dar (×1)
 - **Rechte Nachbarn (Top 8):** dchy (×2), sal (×1), chodar (×1), chol (×1)
-
-### Lexikoneintrag: cphy
-
-- **Wort (EVA-Transkription):** cphy
-- **Hebräische Entsprechung:** חְ+פְּ+חַי
-- **Typ:** Ableitung
-- **Morphologie:** ch- + p- + chy
-- **Bedeutung:** wie der Atem des Lebens ≈
-- **Linguistischer Kontext:** medizinisch / 19 Folios; Erstbeleg f1r; parallel zu opchy/qopchy; c-Schreibung statt ch- ungeklärt / Parallelform: opchy
-- **Sprachschicht:** Nicht zugewiesen / Unbekannt
-- **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.3 (H/C/F 3/3), f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f93v, f114r
-- **Zugehörige Regeln:** R41, R43
-- **Konfidenz-Bewertung:** 5
-- **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** kodaiin (×1), dy (×1), toiin (×1), shfydaiin (×1), opydy (×1), lsheody (×1), podaiir (×1), chtchy (×1)
-- **Rechte Nachbarn (Top 8):** dair (×2), cphodaiils (×1), dals (×1), qotod (×1), shey (×1), qokeey (×1), qoypchol (×1), dan (×1)
 
 ### Lexikoneintrag: daiir
 
@@ -2730,7 +2720,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** ckhol
 - **Hebräische Entsprechung:** כְּכֹּל
 - **Typ:** Ableitung
-- **Morphologie:** ck- + hol
+- **Morphologie:** k- + k- + hol
 - **Bedeutung:** vollständig wie alles
 - **Linguistischer Kontext:** Intensiv
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -3002,7 +2992,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Wort (EVA-Transkription):** cthol
 - **Hebräische Entsprechung:** כְּתהֹל
 - **Typ:** Ableitung
-- **Morphologie:** k- + t- + h + ol
+- **Morphologie:** k- + t- + ol
 - **Bedeutung:** Vollständigkeits-Marker
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -3474,6 +3464,40 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotchy (×1), dam (×1), cthy (×1), dy (×1), qoty (×1), otchordy (×1), otchoky (×1), cy (×1)
 - **Rechte Nachbarn (Top 8):** ksh (×1), cthy (×1), daing (×1), shol (×1), chom (×1), s (×1), tchody (×1), do (×1)
+
+### Lexikoneintrag: ckhy
+
+- **Wort (EVA-Transkription):** ckhy
+- **Hebräische Entsprechung:** כְּ+כִּי
+- **Typ:** Ableitung
+- **Morphologie:** k- + k- + y
+- **Bedeutung:** wie seine Blässe / Trübheit
+- **Linguistischer Kontext:** Variante: kchy
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f58v, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** daiin (×3), dao (×1), ckho (×1), shor (×1), eear (×1), shockho (×1), qoair (×1), chekchoy (×1)
+- **Rechte Nachbarn (Top 8):** dal (×2), ckho (×1), shy (×1), daiiny (×1), tchor (×1), chol (×1), okol (×1), chor (×1)
+
+### Lexikoneintrag: cphy
+
+- **Wort (EVA-Transkription):** cphy
+- **Hebräische Entsprechung:** כְּ+פְּי
+- **Typ:** Ableitung
+- **Morphologie:** k- + p- + y
+- **Bedeutung:** wie der Atem des Lebens
+- **Linguistischer Kontext:** medizinisch / Parallelform: opchy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.3 (H/C/F 3/3), f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f93v, f114r
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** kodaiin (×1), dy (×1), toiin (×1), shfydaiin (×1), opydy (×1), lsheody (×1), podaiir (×1), chtchy (×1)
+- **Rechte Nachbarn (Top 8):** dair (×2), cphodaiils (×1), dals (×1), qotod (×1), shey (×1), qokeey (×1), qoypchol (×1), dan (×1)
 
 ### Lexikoneintrag: lchdy
 
@@ -9456,7 +9480,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-59 Regeln gesamt: **47 validiert** (≥ 2 unabhängige Belege) + **12 Kandidaten** · 7 Regeln ★★★★★ · Verhältnis 3,92:1 (Ziel ≥ 1,5:1)
+60 Regeln gesamt: **48 validiert** (≥ 2 unabhängige Belege) + **12 Kandidaten** · 7 Regeln ★★★★★ · Verhältnis 4,00:1 (Ziel ≥ 1,5:1)
 
 ### Regel R1
 
@@ -10048,15 +10072,24 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
+### Regel R66
+
+- **Regel-ID:** R66
+- **Status:** Validiert
+- **Name / Fokus:** **c-Bank-Ligatur** — cth/ckh/cph/cfh als basisinitiale Einheit
+- **Formale Syntax und Bedingung:** Cluster c + Galgenkonsonant (t/k/p/f) + h bildet EINE Zeicheneinheit (Zeichenmapping, Gruppe compound; mechanisch als ein Token, keine Dreier-Zerlegung; Lesung: c = כְּ (Komparativ-Präfix, R41-Slot Komparativ), Galgenkonsonant = erster Wurzelkonsonant, h ohne Lautwert (Bestandteil der Bank); Positionsbedingung -- der Cluster steht basisinitial, d. h. wortinitial oder unmittelbar nach vollständiger Präfixkette; Korpus H-Layer 2 049 von 2 111 Vorkommen (97,1 %); Abgrenzung -- c + t/k/p/f OHNE nachfolgendes h ist kein Bank-Cluster und wird nach Einzelzeichen zerlegt (ca. 60 Vorkommen); Morphologie-Notation im Lexikon einheitlich k- + X- + Rest.
+- **Empirische Evidenz:** Paläografische Basis -- f68r2.S.0 Sternlabel, dieselbe Glyphe bei vier Transkriptoren als cth (H), !tey (R), c!hy + {gallows lands on 2nd 'ch'} (Grove), s!hy + {gallows lands on 'sh'} (Stolfi); die Bank-Notation stammt von den Transkriptoren selbst. 62 wurzelinterne Restfälle (2,9 %) sind überwiegend Varianten ohne Vokalindikator (qcthy/qckhy/qcthey gegen qocthy/qockhy) sowie Doppelcluster (ckhcfhhy, cthachcthy, cpheckhy) -- kein eigenes Muster, keine Gegenevidenz zur Positionsbedingung.
+- **Konfidenz-Bewertung:** 4
+
 **Zurückgezogene Regeln:**
 
 - **R5:** Zurückgezogen — die angenommene -ody/chedy-shedy-Exklusion ließ sich nicht als eigenständige Regel halten.
+- **R12:** Zurückgezogen — Trägersatz-Muster (P.n Relativsatz → P.(n+1) Hauptsatz mit sar) ruht auf 1 genuine Absatzpaar (f103r P.1→P.2) und 1 Einzel-Beleg (f57r P.9, kein Paar). Relativsatz-Erkennung nicht formalisierbar.
 - **R26:** Entfernt (keine Dokumentation erhalten; vor v8.0 zurückgezogen).
 - **R27:** Entfernt (keine Dokumentation erhalten; vor v8.0 zurückgezogen).
 - **R32:** In R25 integriert (v8.1) — dydyd-Fusion gilt als Intensitätsvariante der dy-Genitivkette.
 - **R54:** In R19 integriert (v8.1) — dal·dam·dal-Sandwich als Rahmungsvariante der Intensivierungsrhetorik.
 - **R57:** In R11 integriert (v8.1) — odaiim= als Plural-Intensiv-Variante des Kolophon-Abschlusses.
-- **R12:** Zurückgezogen — Trägersatz-Muster (P.n Relativsatz → P.(n+1) Hauptsatz mit sar) ruht auf 1 genuine Absatzpaar (f103r P.1→P.2) und 1 Einzel-Beleg (f57r P.9, kein Paar). Relativsatz-Erkennung nicht formalisierbar.
 
 ## VII. Rückwärtstest-Statistik
 
@@ -10510,8 +10543,8 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 | ΔH Grammatik (gesamt − Bias) | -0.009 bit |
 | Entropie im Toleranzband (±0.2 bit) | Ja |
 | H2 synthetisch (Graphem, Konditionalentropie) | 2.33 bit |
-| H2 Manuskript (Referenz) | 2.080 bit |
-| ΔH2 (synthetisch − Manuskript) | +0.254 bit |
+| H2 Manuskript (Referenz) | 2.122 bit |
+| ΔH2 (synthetisch − Manuskript) | +0.212 bit |
 
 
 ### Generator-Validierung
@@ -10519,7 +10552,7 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 | Kennzahl | Generiert | Corpus | Δ |
 | --- | --- | --- | --- |
 | ∅ Wortlänge | 6.52 | 5.47 | +1.05 |
-| H Graphem | 3.999 bit | 4.023 bit | -0.024 bit |
+| H Graphem | 3.999 bit | 3.979 bit | +0.020 bit |
 
 
 _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und dem echten Corpus. Kein Testkriterium — nur Generator-Diagnose._
@@ -11306,12 +11339,19 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 
 ## XII. Das Randstern-System
 
-### Randsterntyp: Rot
+### Randsterntyp: Rot gefüllt
 
-- **Typ-Bezeichnung:** Rot
-- **Morphologie:** Gefüllte rote Mitte, 6–8 Zacken
+- **Typ-Bezeichnung:** Rot gefüllt
+- **Morphologie:** Gefüllte Zacken und Mitte
 - **Funktion / Bedeutung:** Falleröffnung / Akutphase
 - **Konfidenz-Bewertung:** 3
+
+### Randsterntyp: Beige gefüllt
+
+- **Typ-Bezeichnung:** Beige gefüllt
+- **Morphologie:** Gefüllte Zacken und Mitte
+- **Funktion / Bedeutung:** Zweite Foliohälfte (ab P.27 f103r); schwerste Fälle
+- **Konfidenz-Bewertung:** 2
 
 ### Randsterntyp: Leer
 
@@ -11327,17 +11367,38 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Funktion / Bedeutung:** Abschlussnotiz / Prognose (stärkstes sheol·chalal)
 - **Konfidenz-Bewertung:** 3
 
-### Randsterntyp: Beige
+### Randsterntyp: Rot gefüllte Mitte
 
-- **Typ-Bezeichnung:** Beige
-- **Morphologie:** Pergamentfarbene Mitte
-- **Funktion / Bedeutung:** Zweite Foliohälfte (ab P.27 f103r); schwerste Fälle
+- **Typ-Bezeichnung:** Rot gefüllte Mitte
+- **Morphologie:** Zacken leer, Mitte rot
+- **Funktion / Bedeutung:** Falleröffnung / Akutphase (Zacken leer)
+- **Konfidenz-Bewertung:** 3
+
+### Randsterntyp: Beige gefüllte Mitte
+
+- **Typ-Bezeichnung:** Beige gefüllte Mitte
+- **Morphologie:** Zacken leer, Mitte beige
+- **Funktion / Bedeutung:** Zweite Foliohälfte (ab P.27 f103r); schwerste Fälle (Zacken leer)
+- **Konfidenz-Bewertung:** 2
+
+### Randsterntyp: Rot gefüllte Mitte, Punkt
+
+- **Typ-Bezeichnung:** Rot gefüllte Mitte, Punkt
+- **Morphologie:** Zacken leer, Mitte rot, Punkt
+- **Funktion / Bedeutung:** Falleröffnung mit Prognose-Abschluss (Zacken leer)
+- **Konfidenz-Bewertung:** 3
+
+### Randsterntyp: Beige gefüllte Mitte, Punkt
+
+- **Typ-Bezeichnung:** Beige gefüllte Mitte, Punkt
+- **Morphologie:** Zacken leer, Mitte beige, Punkt
+- **Funktion / Bedeutung:** Schwerste Fälle mit Prognose-Abschluss (ab P.27 f103r, Zacken leer)
 - **Konfidenz-Bewertung:** 2
 
 ### Randsterntyp: Sonderstern
 
 - **Typ-Bezeichnung:** Sonderstern
-- **Morphologie:** 8 Zacken + Schleife
+- **Morphologie:** Mit Schleife
 - **Funktion / Bedeutung:** Registerabschluss (f103r P.52, f114v P.1)
 - **Konfidenz-Bewertung:** 3
 
@@ -11425,21 +11486,21 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 ### Phase 2 — Generativer CUT
 
-**Regelabdeckung:** R1, R2, R3, R4, R40, R41, R45, R65, D1/D2 (9/59). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.
+**Regelabdeckung:** R1, R2, R3, R4, R40, R41, R45, R65, D1/D2 (9/60). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.
 
 | Kennzahl | Wert |
 | --- | --- |
 | Ablehnungsquote (R41/R65) | 0.7 % |
 | davon R41 | 1 |
 | davon R65 | 1 |
-| ∅ Branch-Count | 0.99 |
-| Tokens mit Verzweigung | 198 |
+| ∅ Branch-Count | 0.94 |
+| Tokens mit Verzweigung | 196 |
 | Gekappt (Suchraum > Limit) | 0 |
 
 
 ### Phase 2b — Sequenzbasierter CUT (R19)
 
-**Sequenzregeln:** R19 (1/59). Anders als Phase 2 arbeitet dieser Test auf echten, geordneten Absatzsequenzen aus dem Korpus, da R19 inhärent von der Nachbarschaft zweier Tokens abhängt — R19 ist vollständig formalisiert (derselbe korpusvalidierte Detektor wie bei den Auto-Regelnachweisen).
+**Sequenzregeln:** R19 (1/60). Anders als Phase 2 arbeitet dieser Test auf echten, geordneten Absatzsequenzen aus dem Korpus, da R19 inhärent von der Nachbarschaft zweier Tokens abhängt — R19 ist vollständig formalisiert (derselbe korpusvalidierte Detektor wie bei den Auto-Regelnachweisen).
 
 | Kennzahl | Wert |
 | --- | --- |
@@ -11488,9 +11549,9 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Entzifferungssystem ist ei
 
 **Schwere:** hoch · **Status:** offen
 
-Das Entzifferungssystem beschreibt 59 Grammatikregeln und 396 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
+Das Entzifferungssystem beschreibt 60 Grammatikregeln und 396 Lexikoneinträge, misst aber nicht, ob das Regelwerk für ein gegebenes EVA-Token genau eine dominante Lesart erzwingt oder mehrere gleichwertige Ableitungen zulässt. Solange diese Messung fehlt, bleibt die wissenschaftliche Kernfrage offen: Hat das Modell genug Zwang, um als Entzifferungsmodell zu gelten — oder ist es ein interpretativer Rahmen mit hoher Freiheit?
 
-_Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur, dreiteilig: Phase 1 (Lexikon-CUT) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil; Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige EVA-Tokens — auch nicht lexikalisierte — durch graphemgenaue Anwendung der maschinenlesbar codierten Token-Regeln (R1 [qo-Vav-Lesart], R2, R3/R4 [Imperfekt-Präfixe y-/t-], R40, R41, R45, R65, D1/D2); Phase 2b (Sequenzbasierter CUT) prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten, geordneten Absatzsequenzen, da diese Regel inhärent von der Nachbarschaft zweier Tokens abhängt und sich nicht pro Einzeltoken prüfen lässt. Zusammen decken Phase 2 und Phase 2b 10/59 der Grammatikregeln maschinenlesbar ab. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen — bei vollständiger R1–R30-Abdeckung. Zusätzliche Kontrollmetrik (aus OP-B): Die Distinktquote der 1-Edit-Content-Nachbarn liegt aktuell bei 26 % — der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Aktueller Stand: Phase 1 liefert TopGap-Median 7 (Seed 42, N=300); Phase 2/2b decken zusammen 10/59 der Regeln ab — alle übrigen Regeln (u. a. R42, R44, R46–R49) sind nicht maschinenlesbar codiert und schränken generierte Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab, solange die Regelabdeckung unvollständig ist._
+_Arbeitshypothese: Implementierung eines Candidate Uniqueness Test (CUT) als eigenständiges Analysewerkzeug auf Basis der Stolfi-Infrastruktur, dreiteilig: Phase 1 (Lexikon-CUT) leitet Kandidaten durch Präfix-/Suffix-Stripping aus dem vorhandenen Lexikon ab und bewertet sie nach Regelerfüllung, Konfidenzsternen und Morphologieprofil; Phase 2 (Generativer CUT) erzeugt Lesarten für beliebige EVA-Tokens — auch nicht lexikalisierte — durch graphemgenaue Anwendung der maschinenlesbar codierten Token-Regeln (R1 [qo-Vav-Lesart], R2, R3/R4 [Imperfekt-Präfixe y-/t-], R40, R41, R45, R65, D1/D2); Phase 2b (Sequenzbasierter CUT) prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten, geordneten Absatzsequenzen, da diese Regel inhärent von der Nachbarschaft zweier Tokens abhängt und sich nicht pro Einzeltoken prüfen lässt. Zusammen decken Phase 2 und Phase 2b 10/60 der Grammatikregeln maschinenlesbar ab. Kennzahlen: Top-1-Quote (Anteil Tokens mit klar dominanter Lesart), mittlerer Top1/Top2-Abstand (TopGap), Ambiguitätsindex (mittlere Kandidatenzahl) und Hotspot-Regeln (Regeln, die systematisch Mehrdeutigkeit erzeugen). OP5 gilt als geschlossen, wenn Phase-2-Ergebnisse für ≥ 300 Tokens mit TopGap-Median > 20 Punkten vorliegen — bei vollständiger R1–R30-Abdeckung. Zusätzliche Kontrollmetrik (aus OP-B): Die Distinktquote der 1-Edit-Content-Nachbarn liegt aktuell bei 26 % — der CUT muss rechtfertigen, warum Ein-Galgen-Tausch-Paare (z. B. `kshy`/`kchy`, `chor`/`cthor`) als distinkte Lesarten statt als Übergenerierung auf minimalen Graphvarianten gelten. Aktueller Stand: Phase 1 liefert TopGap-Median 7 (Seed 42, N=300); Phase 2/2b decken zusammen 10/60 der Regeln ab — alle übrigen Regeln (u. a. R42, R44, R46–R49) sind nicht maschinenlesbar codiert und schränken generierte Kandidaten nicht ein. Ein rechnerisch hoher Anteil eindeutiger generativer Lesarten schließt OP5 damit nicht ab, solange die Regelabdeckung unvollständig ist._
 
 ### OP12 — FOLIUM-Textfreiheit: Regel oder Layout-Artefakt?
 
@@ -11545,7 +11606,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Entzifferungssystem · Version 9.9.5 · August 2026
-Lexikon: 396 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
+Voynich-Manuskript — Formales Entzifferungssystem · Version 9.9.6 · August 2026
+Lexikon: 396 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

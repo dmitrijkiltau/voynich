@@ -13,25 +13,31 @@ export const MAPPING = [
   { eva: 'l',    heb: 'ל',    name: 'Lamed',                  group: 'cons' },
   { eva: 'm',    heb: 'מ',    name: 'Mem',                    group: 'cons' },
   { eva: 'n',    heb: 'נ',    name: 'Nun',                    group: 'cons' },
-  { eva: 'p',    heb: 'פּ',   name: 'Pe (stark)',             group: 'cons' },
+  { eva: 'p',    heb: 'פּ',   name: 'Pe (stark)',              group: 'cons' },
   { eva: 'q',    heb: 'ק',    name: 'Qof',                    group: 'cons' },
   { eva: 'r',    heb: 'ר',    name: 'Reš',                    group: 'cons' },
-  { eva: 's',    heb: 'שׂ/ס', name: 'Sin / Samech',           group: 'cons' },
-  { eva: 't',    heb: 'ת/ט',  name: 'Tav / Ṭet',             group: 'cons' },
-  { eva: 'y',    heb: 'יְ/וֹ', name: 'Yod-Vav / Verb-Präfix', group: 'cons' },
+  { eva: 's',    heb: 'שׂ/ס', name: 'Sin / Samech',            group: 'cons' },
+  { eva: 't',    heb: 'ת/ט',  name: 'Tav / Ṭet',              group: 'cons' },
+  { eva: 'y',    heb: 'יְ/וֹ', name: 'Yod-Vav / Verb-Präfix',   group: 'cons' },
   // Vokalmarker
   { eva: 'e',    heb: 'ֶ',    name: 'Vokal: Segol',           group: 'vowel' },
   { eva: 'ee',   heb: 'ֵ',    name: 'Vokal: Ṣere',            group: 'vowel' },
-  { eva: 'i',    heb: 'י',    name: 'Yod / Ḥiriq',            group: 'vowel' },
+  { eva: 'i',    heb: 'י',   name: 'Yod / Ḥiriq',            group: 'vowel' },
   { eva: 'ii',   heb: 'יִ',   name: 'Yod + Ḥiriq',            group: 'vowel' },
   { eva: 'o',    heb: 'ע/ֹ',  name: 'Ayin / Ḥolam',           group: 'vowel' },
   { eva: 'oo',   heb: 'וֹ',   name: 'Vav Ḥolam',              group: 'vowel' },
   // Digraphen
-  { eva: 'ch',   heb: 'כ/ח',  name: 'Kaf / Ḥet',             group: 'digraph' },
+  { eva: 'ch',   heb: 'כ/ח', name: 'Kaf / Ḥet',              group: 'digraph' },
   { eva: 'sh',   heb: 'שׁ',   name: 'Šin',                    group: 'digraph' },
   // Ligaturen & Composite
   { eva: 'ai',   heb: 'ַי',   name: 'Patach + Yod',           group: 'compound' },
   { eva: 'aiin', heb: 'עַיִן', name: 'Auge-Suffix',            group: 'compound' },
+  // c-Bank-Ligatur (R66, grammar-rules.data.js): c-Komparativpräfix + Galgenkonsonant
+  // als erster Wurzelkonsonant, h stumm (Bestandteil der Bank, nicht mitgelesen).
+  { eva: 'cth',  heb: 'כְּת',  name: 'c-Bank + Tav (Galgenkonsonant, h stumm)', group: 'compound' },
+  { eva: 'ckh',  heb: 'כְּכ',  name: 'c-Bank + Kaf (Galgenkonsonant, h stumm)', group: 'compound' },
+  { eva: 'cph',  heb: 'כְּפּ',  name: 'c-Bank + Pe stark (Galgenkonsonant, h stumm)', group: 'compound' },
+  { eva: 'cfh',  heb: 'כְּפ',  name: 'c-Bank + Pe schwach (Galgenkonsonant, h stumm)', group: 'compound' },
 ];
 
 import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';

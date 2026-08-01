@@ -9,7 +9,7 @@ import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
 import { deriveParagraphInfo, parseEvaLineTokensRetry, boundaryFlags } from '$lib/eva-utils.js';
-import { stripPrefixes, checkR41, classifyR41Prefix } from '../home/gibberish.utils.js';
+import { stripPrefixes, checkR41, classifyR41Prefix, BANK_CLUSTERS } from '../home/gibberish.utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions).
@@ -824,6 +824,30 @@ export function getRuleMeta(rule) {
 
 	const folioIds = [...folioSet].sort((a, b) => _extFolioOrder(a) - _extFolioOrder(b));
 	return { r43: folioIds.length >= 2, folioIds, folioCount: folioIds.length };
+}
+
+/**
+ * Live corpus occurrence count for R66's c-Bank-Ligatur clusters (BANK_CLUSTERS —
+ * cth/ckh/cph/cfh, gibberish.utils.js), weighted by paragraph occurrence (TOKEN_INDEX,
+ * same weighting NGRAM_INDEX/frequencies API use) rather than distinct word types.
+ *
+ * Used only as a DEV-time drift guard (see index.js) against R66's hand-authored
+ * "2 111 Vorkommen" claim (grammar-rules.data.js) — NOT substituted into the rule text
+ * itself. The further basisinitial-vs-wurzelintern split (97,1 % / 2,9 %) needs
+ * paleographic/morphological judgment a mechanical scan can't safely reproduce: a "cluster
+ * immediately follows a mechanically strippable prefix (stripPrefixes())" heuristic was
+ * tried and landed at ~50 % basisinitial, wildly off the documented figure, because common
+ * word onsets like ch-/sh- aren't strippable prefixes in stripPrefixes' R41 sense even
+ * though they plausibly still count as "basisinitial" in R66's own (looser) reading.
+ * Automating a wrong split would be worse than leaving it hand-authored.
+ * @returns {number}
+ */
+export function countBankClusterOccurrences() {
+	let total = 0;
+	for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
+		if (BANK_CLUSTERS.some(c => word.includes(c))) total += occurrences.length;
+	}
+	return total;
 }
 
 const FOLIO_CITATION_RE = /^(f\d{3}[rv]\d*)\b/;
