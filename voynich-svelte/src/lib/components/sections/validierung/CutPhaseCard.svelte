@@ -7,7 +7,7 @@
 </script>
 
 <div class="protocol-section">
-	<div class="protocol-head">
+	<div class="protocol-head protocol-head--wrap">
 		<span class="lbl-xs protocol-title" class:no-print={!!titlePrint}>{title}</span>
 		{#if titlePrint}
 			<span class="lbl-xs protocol-title print-only">{titlePrint}</span>

@@ -70,6 +70,18 @@ export const GIBBERISH_CONTENT = {
     protocol:       '10-Lauf-Protokoll',
     protocolRepeat: '10-Lauf-Protokoll ↺',
   },
+  summary: {
+    kicker: 'Schnellstatus',
+    mean: '10-Lauf-Mittel',
+    inTarget: 'Läufe im Ziel',
+    criticalRuns: 'Kritische Läufe',
+    entropy: 'ΔH Grammatik',
+    entropyAligned: 'im Toleranzband',
+    entropyDrift: 'außerhalb Toleranz',
+    noteFail: 'Abbruchschwelle verletzt',
+    noteWarn: 'Warnzone aktiv',
+    noteOk: 'Zielkorridor stabil',
+  },
   singleTest: {
     rateTitle:    'Falsch-Positiv-Rate (★★★+)',
     verdictAbort: '⚠ Abbruchschwelle überschritten',
@@ -124,4 +136,5 @@ export const GIBBERISH_CONTENT = {
     d1:           'D1 Doppelkons.',
     d2:           'D2 Laryngal-Doppel',
   },
+  tableHint: 'Zeile mit Enter oder Leertaste aufklappen.',
 };

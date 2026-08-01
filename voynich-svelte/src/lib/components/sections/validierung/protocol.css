@@ -109,6 +109,22 @@
 	color: var(--ink-l);
 }
 
+.protocol-head.protocol-head--wrap {
+	flex-wrap: wrap;
+	gap: .3rem .7rem;
+}
+
+.protocol-body.protocol-body--stack {
+	display: flex;
+	flex-direction: column;
+	gap: .9rem;
+}
+
+.protocol-body.protocol-body--spaced {
+	display: flex;
+	gap: .9rem;
+}
+
 /* Stats */
 .stat-main {
 	flex: 0 1 220px;

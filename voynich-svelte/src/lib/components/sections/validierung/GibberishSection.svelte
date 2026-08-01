@@ -116,6 +116,13 @@
 		expandedRow = expandedRow === i ? -1 : i;
 	}
 
+	/** @param {KeyboardEvent} event @param {number} i */
+	function onRowKeydown(event, i) {
+		if (event.key !== 'Enter' && event.key !== ' ') return;
+		event.preventDefault();
+		toggleRow(i);
+	}
+
 	/** @param {{ valid: boolean, reason?: string }} r41 */
 	function r41Reason(r41) {
 		return r41.reason ?? '?';
@@ -126,7 +133,7 @@
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 
-	<p style="font-size:var(--text-xs);color:var(--ink-f);font-style:italic">Zur Entropie-Messung siehe OP3 unter Offene Probleme.</p>
+	<p class="gib-note">Zur Entropie-Messung siehe OP3 unter Offene Probleme.</p>
 
 	<div class="threshold-bar">
 			<span class="thr thr-fail">{C.thresholds.abort}</span>
@@ -170,15 +177,47 @@
 		</button>
 	</div>
 
+	{#if protocolDone && protocolStats}
+		<div class="gib-summary">
+			<StatGrid columns={4} items={[
+				{
+					value: `${protocolStats.mean} %`,
+					label: C.summary.mean,
+					valueClass: protocolStats.failProtocol ? 'sc-fail' : protocolStats.warnProtocol ? 'sc-warn' : 'sc-ok',
+				},
+				{ value: `${protocolStats.inZielkorr} / 10`, label: C.summary.inTarget },
+				{
+					value: `${protocolStats.overAbbruch} / 10`,
+					label: C.summary.criticalRuns,
+					valueClass: protocolStats.overAbbruch > 0 ? 'sc-fail' : '',
+				},
+				{
+					value: `${(protocolStats.deltaH_grammatik >= 0 ? '+' : '')}${protocolStats.deltaH_grammatik} bit`,
+					label: `${C.summary.entropy} — ${protocolStats.entropyAligned ? C.summary.entropyAligned : C.summary.entropyDrift}`,
+					valueClass: protocolStats.entropyAligned ? 'sc-ok' : 'sc-warn',
+				},
+			]} />
+			<p class="summary-note">
+				{#if protocolStats.failProtocol}
+					{C.summary.noteFail}
+				{:else if protocolStats.warnProtocol}
+					{C.summary.noteWarn}
+				{:else}
+					{C.summary.noteOk}
+				{/if}
+			</p>
+		</div>
+	{/if}
+
 	<!-- ── 10-Lauf-Protokoll ─────────────────────────────────────────────────── -->
 	{#if protocolDone && protocolStats}
 		<div class="protocol-section">
-			<div class="protocol-head">
+			<div class="protocol-head protocol-head--wrap">
 				<span class="lbl-xs protocol-title no-print">{C.protocol.title(wordCount, protocolDate)}</span>
 				<span class="lbl-xs protocol-title print-only">{C.protocol.titlePrint(STATS.version, wordCount, protocolDate)}</span>
 			</div>
 
-			<div class="protocol-body">
+			<div class="protocol-body protocol-body--spaced">
 				<table class="dt proto-table">
 					<thead>
 						<tr>
@@ -385,6 +424,7 @@
 			</div>
 
 			<div class="results-wrap table-wrap">
+				<p class="table-hint">{C.tableHint}</p>
 				<table class="dt gib-table">
 					<thead>
 						<tr>
@@ -402,7 +442,14 @@
 					</thead>
 					<tbody>
 						{#each results as r, i (i)}
-							<tr class="row-{starsClass(r)} row-clickable" onclick={() => toggleRow(i)} role="button" tabindex="0">
+							<tr
+								class="row-{starsClass(r)} row-clickable"
+								onclick={() => toggleRow(i)}
+								onkeydown={(event) => onRowKeydown(event, i)}
+								role="button"
+								tabindex="0"
+								aria-expanded={expandedRow === i}
+							>
 								<td class="td-n">{i + 1}</td>
 								<td class="td-eva">{r.word}</td>
 								<td class="td-pre">{r.prefixes.length ? r.prefixes.join('+') : '—'}</td>
@@ -478,12 +525,32 @@
 </section>
 
 <style>
+	.gib-note {
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		font-style: italic;
+	}
+
 	.gib-controls {
 		display: flex;
 		align-items: center;
 		gap: .7rem;
 		margin-bottom: 1.4rem;
 		flex-wrap: wrap;
+	}
+
+	.gib-summary {
+		margin-bottom: 1.4rem;
+		padding-bottom: .8rem;
+		border-bottom: 1px solid var(--parch-dk);
+	}
+
+	.summary-note {
+		margin-top: .5rem;
+		margin-bottom: 0;
+		font-size: var(--text-xs);
+		color: var(--ink-l);
+		font-style: italic;
 	}
 
 	.protocol-body {
@@ -535,9 +602,10 @@
 	}
 
 	.desc-stats {
-		flex: 0 1 300px;
+		flex: 1 1 300px;
 		font-size: var(--text-xs);
 		align-self: stretch;
+		border-collapse: collapse;
 
 		& thead th {
 			font-family: var(--font-smallcaps);
@@ -548,6 +616,14 @@
 			background: var(--parch-d);
 			text-align: left;
 			padding: .4rem .7rem;
+		}
+
+		& tbody tr:nth-child(even):not(.ds-sep) {
+			background: color-mix(in srgb, var(--ink-f) 3%, transparent);
+		}
+
+		& td {
+			padding: .3rem .7rem;
 		}
 
 		& td:first-child {
@@ -595,6 +671,15 @@
 		max-height: 560px;
 		overflow-y: auto;
 		border: 1px solid var(--parch-dk);
+	}
+
+	.table-hint {
+		padding: .5rem .7rem;
+		font-size: var(--text-xs);
+		font-style: italic;
+		color: var(--ink-f);
+		border-bottom: 1px solid var(--parch-dk);
+		margin-bottom: 0;
 	}
 
 	.gib-table {
@@ -705,12 +790,51 @@
 		letter-spacing: .06em;
 	}
 
+	@media (max-width: 860px) {
+		.proto-table,
+		.desc-stats {
+			flex: 1 1 100%;
+			border-right: none;
+			border-top: 1px solid var(--parch-dk);
+		}
+
+		.gib-table th:nth-child(3),
+		.gib-table td:nth-child(3),
+		.gib-table th:nth-child(5),
+		.gib-table td:nth-child(5) {
+			display: none;
+		}
+	}
+
+	@media (max-width: 620px) {
+		.summary-row {
+			gap: 1rem .8rem;
+		}
+
+		.gib-controls {
+			align-items: stretch;
+		}
+
+		.proto-table th:nth-child(8),
+		.proto-table td:nth-child(8),
+		.proto-table th:nth-child(9),
+		.proto-table td:nth-child(9),
+		.gib-table th:nth-child(6),
+		.gib-table td:nth-child(6),
+		.gib-table th:nth-child(9),
+		.gib-table td:nth-child(9) {
+			display: none;
+		}
+	}
+
 	@media print {
 		#gibberish .gib-controls,
 		#gibberish .single-section,
 		#gibberish .baseline-section,
 		#gibberish .genval-section,
 		#gibberish .detail-row,
+		#gibberish .gib-summary,
+		#gibberish .table-hint,
 		#gibberish .no-print { display: none !important; }
 
 		.proto-table,

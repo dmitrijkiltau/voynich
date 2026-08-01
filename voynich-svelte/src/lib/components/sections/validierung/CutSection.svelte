@@ -83,6 +83,14 @@
 	function toggleSeqRow(/** @type {number} */ i) {
 		expandedSeqRow = expandedSeqRow === i ? -1 : i;
 	}
+
+	/** @param {KeyboardEvent} event @param {boolean} canToggle @param {() => void} onToggle */
+	function onRowKeydown(event, canToggle, onToggle) {
+		if (!canToggle) return;
+		if (event.key !== 'Enter' && event.key !== ' ') return;
+		event.preventDefault();
+		onToggle();
+	}
 </script>
 
 <section class="section" id="cut">
@@ -132,7 +140,7 @@
 			titlePrint={C.protocol.titlePrint(STATS.version, protocolResult.sampleSize, protocolDate)}
 		>
 			{#if protocolResult}
-				<div class="protocol-body">
+				<div class="protocol-body protocol-body--spaced">
 					<div class="stats-grid">
 						<div class="box hl stat-main"
 							class:stat-fail={verdict === 'fail'}
@@ -184,7 +192,8 @@
 				{/if}
 
 				<div class="results-wrap table-wrap">
-					<table class="dt gib-table">
+					<p class="table-hint">{C.tableHint}</p>
+					<table class="dt gib-table cut-table cut-table--phase1">
 						<thead>
 							<tr>
 								<th>{C.resultsColumns.num}</th>
@@ -200,7 +209,14 @@
 						<tbody>
 							{#each protocolResult.perToken as r, i (i)}
 								{@const winner = r.candidates[0]}
-								<tr class="row-clickable" onclick={() => toggleRow(i)} role="button" tabindex="0">
+								<tr
+									class="row-clickable"
+									onclick={() => toggleRow(i)}
+									onkeydown={(event) => onRowKeydown(event, true, () => toggleRow(i))}
+									role="button"
+									tabindex="0"
+									aria-expanded={expandedRow === i}
+								>
 									<td class="td-n">{i + 1}</td>
 									<td class="td-eva">{r.token}</td>
 									<td class="td-n">{r.metrics.candidateCount}</td>
@@ -271,7 +287,8 @@
 				</div>
 
 				<div class="results-wrap table-wrap">
-					<table class="dt gib-table">
+					<p class="table-hint">{C.tableHint}</p>
+					<table class="dt gib-table cut-table cut-table--phase2">
 						<thead>
 							<tr>
 								<th>{C.phase2.resultsColumns.num}</th>
@@ -290,7 +307,9 @@
 									class="row-clickable"
 									class:row-rejected={!r.candidate}
 									onclick={() => r.candidate && toggleGenRow(i)}
+									onkeydown={(event) => onRowKeydown(event, !!r.candidate, () => toggleGenRow(i))}
 									role="button" tabindex="0"
+									aria-expanded={expandedGenRow === i && !!r.candidate}
 								>
 									<td class="td-n">{i + 1}</td>
 									<td class="td-eva">{r.token}</td>
@@ -345,7 +364,8 @@
 				</div>
 
 				<div class="results-wrap table-wrap">
-					<table class="dt gib-table">
+					<p class="table-hint">{C.tableHint}</p>
+					<table class="dt gib-table cut-table cut-table--phase2b">
 						<thead>
 							<tr>
 								<th>{C.phase2b.resultsColumns.num}</th>
@@ -362,7 +382,9 @@
 									class="row-clickable"
 									class:row-rejected={!hasDetail}
 									onclick={() => hasDetail && toggleSeqRow(i)}
+									onkeydown={(event) => onRowKeydown(event, hasDetail, () => toggleSeqRow(i))}
 									role="button" tabindex="0"
+									aria-expanded={expandedSeqRow === i && hasDetail}
 								>
 									<td class="td-n">{i + 1}</td>
 									<td class="td-eva">{p.folio}</td>
@@ -449,6 +471,15 @@
 		border-top: 1px solid var(--parch-dk);
 	}
 
+	.table-hint {
+		padding: .5rem .7rem;
+		font-size: var(--text-xs);
+		font-style: italic;
+		color: var(--ink-f);
+		border-bottom: 1px solid var(--parch-dk);
+		margin-bottom: 0;
+	}
+
 	.gib-table {
 		font-size: var(--text-xs);
 		width: 100%;
@@ -474,6 +505,32 @@
 		font-style: italic;
 	}
 
+	@media (max-width: 860px) {
+		.cut-table--phase1 th:nth-child(3),
+		.cut-table--phase1 td:nth-child(3),
+		.cut-table--phase1 th:nth-child(8),
+		.cut-table--phase1 td:nth-child(8),
+		.cut-table--phase2 th:nth-child(3),
+		.cut-table--phase2 td:nth-child(3),
+		.cut-table--phase2 th:nth-child(6),
+		.cut-table--phase2 td:nth-child(6) {
+			display: none;
+		}
+	}
+
+	@media (max-width: 620px) {
+		.cut-table--phase1 th:nth-child(4),
+		.cut-table--phase1 td:nth-child(4),
+		.cut-table--phase1 th:nth-child(7),
+		.cut-table--phase1 td:nth-child(7),
+		.cut-table--phase2 th:nth-child(7),
+		.cut-table--phase2 td:nth-child(7),
+		.cut-table--phase2b th:nth-child(3),
+		.cut-table--phase2b td:nth-child(3) {
+			display: none;
+		}
+	}
+
 	/* ── Detail row (expandable candidate list) ─────────── */
 
 	.candidate-row {
@@ -496,6 +553,7 @@
 	@media print {
 		#cut .cut-controls,
 		#cut .baseline-section,
+		#cut .table-hint,
 		#cut .detail-row { display: none !important; }
 	}
 </style>

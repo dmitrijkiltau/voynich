@@ -50,6 +50,7 @@ export const CUT_CONTENT = {
     heading: 'Rangliste der Kandidaten',
     noLexicon: '— (kein Lexikoneintrag)',
   },
+  tableHint: 'Zeile mit Enter oder Leertaste aufklappen.',
   phase2: {
     title: 'Phase 2 — Generativer CUT',
     coverageLabel: (/** @type {string[]} */ formalized, /** @type {number} */ total) =>
