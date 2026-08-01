@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.9.3 · Juli 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.9.4 · Juli 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,11 +30,10 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.9.3:**
+**Korrekturen in v9.9.4:**
 
-- OP14-Nachaudit: Präfix-Inventar app-seitig vereinheitlicht (GRAMMAR_PREFIXES als alleinige Quelle für Segmentierer, R41-Prüfung und Grammatiktabelle) — l-/k- als getrennte, sequentielle Slots statt einer Präp.-Klasse; op-/of- als äußerster Wrapper und mechanisch aktiv statt in o-+p- zerfallend; qok-/qod- als eigenständige Präfixe entfernt (lösen als qo-+k-/qo-+d- auf)
-- R41 (Präfix-Hierarchie-Protokoll) auf fünf Slotklassen erweitert (Komp./Relativ/Konj./Präp./Komparativ); k- neu mit lexikon-/galgenbedingtem Guard gestrippt
-- OP14-Status auf "teilweise offen" gesetzt — verbleibend offen: Python-Audit-Skripte (cut.py) noch nicht auf dasselbe Inventar umgestellt
+- OP1-Audit: Wortlängenverteilung gegen Mischna, WLC und lateinische Kontrolle skaleninvariant geprüft — neue Wortlängen-Validierung (Validierung-Seite) mit Kennzahlen-, Fensterkonzentrations-, Histogramm-, Binomialfit- und Affigierungstiefe-Tabellen; OP1 auf "geprüft/entlastet" gesetzt und gekürzt, verlinkt auf die neue Sektion
+- Startseite überarbeitet: neue Abschnitte „Was ist das Voynich-Manuskript?" (Kurzfakten), Geschichte des Manuskripts (Zeitleiste), Grundannahmen des Entzifferungssystems, Methodische Sorgfalt und Weiterführende Bereiche ergänzen Hero, Beispiele, Übersetzungstool und aktuellen Stand
 
 ### Kernbefunde
 
@@ -10531,30 +10530,6 @@ _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen
 
 Die am besten verifizierten Sequenzen des Korpus — als Orientierungshilfe beim Übersetzen.
 
-### 1 · f57r P.9 — Die stärkste Ankersequenz
-
-EVA: `sar · al · daiindy`
-Heb: שַׂר עַל דִּין דִּי
-DE: „Arzt über — das Urteil dessen“
-
-_Drei unabhängig bestätigte Wörter + aramäischer Genitiv-Suffix in natürlicher Wortfolge. 5_
-
-### 2 · f103r P.23 — Fünf-Wort-Prognose
-
-EVA: `daiin · sheckhy · lchedy · chckhy · shol`
-Heb: שְׁאוֹל · כְּכְּהִי · לְכְּדֵי · שֶׁכְּהִי · דִּין
-DE: „Das Urteil: [der,] der Blässe zeigt — um [sie] zu behandeln — wie Blässe — Scheol.“
-
-_Vollständiges hippokratisches Prognose-Schema in fünf Wörtern. 5_
-
-### 3 · f103r P.17 — Binäre Prognose-Formel
-
-EVA: `… or · aiin`
-Heb: אַיִן · אוֹר
-DE: „Licht — Nichts.“
-
-_Zeilenende-Formel: binäre Prognose (Heilung oder Ausweg-los), identisch mit hippokratisch-arabischem Prognostikon-Schema._
-
 ### 4 · f6v/f7v — Direktionales Antonymenpaar
 
 **EVA:** `lor`
@@ -10566,14 +10541,6 @@ Heb: לְשׁוֹל
 „zum Tod / zu Scheol“
 
 _Identische l-Direktional-Morphologie, entgegengesetzte Semantik. Hauptneufund v5.2. 5_
-
-### 5 · f103r P.42 — Sterbens-Terminologie
-
-EVA: `tshey · sheol · cheolshy · chalal`
-Heb: חָלָל · [כְּעוֹלְשִׁי] · שְׁאוֹל · תְּשֵׁי
-DE: „Erschöpfung — Scheol — [wie die Last] — der Sterbende.“
-
-_Dreifache Prognose: Erschöpfung → Tod → Patient im Sterben. chalal erscheint ausschließlich nach sheol._
 
 ### 6 · f11r P.6 / f11v P.6 — Pupillenheilung & positiver Kolophon
 
@@ -10635,6 +10602,14 @@ f18v Schlusskolophon P.10: „Er wird sich erholen — von der Gabe — der Leuc
 
 _f18r: Centaurea montana — stärkstes Schlusskolophon in Quire C; dar·dar (R36-Erstbeleg), doldaiin (Krankheits-Urteil, Corpus-Erstbeleg). f18v: Dracunculus vulgaris — erste zoomorphe Begleitfigur im botanischen Corpus; ykam/ytor Auferstehungsverben; qokchy·qokchy R37-Erstbeleg. 4_
 
+### 1 · f57r P.9 — Die stärkste Ankersequenz
+
+EVA: `sar · al · daiindy`
+Heb: שַׂר עַל דִּין דִּי
+DE: „Arzt über — das Urteil dessen“
+
+_Drei unabhängig bestätigte Wörter + aramäischer Genitiv-Suffix in natürlicher Wortfolge. 5_
+
 ### 11 · f72r1 — Stier-dunkel · R19/R35 Intensivierung & R52a Minimalpaar
 
 **EVA:** `otam · otam · chotam`
@@ -10646,6 +10621,30 @@ Heb: עַ+כָּל / עַ+כָּל+יְ
 „auf allem“ neben „auf allem (det.)“ — R52a-Minimalpaar: Determinans-y optional (f72r2 S1)
 
 _Erstes vollständiges Zodiak-Register: R17 ★★★★ (5. Register), R19/R35 ★★★ (Zodiak-Erstbeleg), R50 ★★★★ (2. Register), R52a ★★★★ (4 Folios · 75 Labels · 47%). alef/otalef = erste ikonographische Buchstabenreferenz im Zodiak-Corpus. 4_
+
+### 3 · f103r P.17 — Binäre Prognose-Formel
+
+EVA: `… or · aiin`
+Heb: אַיִן · אוֹר
+DE: „Licht — Nichts.“
+
+_Zeilenende-Formel: binäre Prognose (Heilung oder Ausweg-los), identisch mit hippokratisch-arabischem Prognostikon-Schema._
+
+### 2 · f103r P.23 — Fünf-Wort-Prognose
+
+EVA: `daiin · sheckhy · lchedy · chckhy · shol`
+Heb: שְׁאוֹל · כְּכְּהִי · לְכְּדֵי · שֶׁכְּהִי · דִּין
+DE: „Das Urteil: [der,] der Blässe zeigt — um [sie] zu behandeln — wie Blässe — Scheol.“
+
+_Vollständiges hippokratisches Prognose-Schema in fünf Wörtern. 5_
+
+### 5 · f103r P.42 — Sterbens-Terminologie
+
+EVA: `tshey · sheol · cheolshy · chalal`
+Heb: חָלָל · [כְּעוֹלְשִׁי] · שְׁאוֹל · תְּשֵׁי
+DE: „Erschöpfung — Scheol — [wie die Last] — der Sterbende.“
+
+_Dreifache Prognose: Erschöpfung → Tod → Patient im Sterben. chalal erscheint ausschließlich nach sheol._
 
 ## X. Wortklassen-System
 
@@ -11452,11 +11451,11 @@ Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (ein
 
 ### OP1 — Wortlängenverteilung
 
-**Schwere:** hoch · **Status:** offen
+**Schwere:** hoch · **Status:** geprüft/entlastet
 
-Die Wortlängenverteilung im Voynich-Corpus ist zu schmal für freie semitische Morphologie. Semitische Sprachen erlauben agglutinative Konstrukte mit variablen Wortlängen; das Voynich-Profil zeigt eine auffällig rigide Konzentration auf 4–8 EVA-Zeichen.
+Ursprüngliche These: Die Wortlängenverteilung sei zu schmal für freie semitische Morphologie (rigide Konzentration auf 4–8 EVA-Zeichen). Skaleninvariant gegen echte semitische Referenzen (Mischna, WLC) geprüft: Der Voynich-Variationskoeffizient (0,347) liegt im Bereich der Referenzen (0,326–0,363) und darunter — nicht enger. Das genannte 4–8-Fenster fasst weniger Tokens (79,69 %) als jedes gleich breite Fenster in den semitischen Referenzen. Details, Kennzahlen und Methode: siehe Wortlängen-Validierung.
 
-_Arbeitshypothese: Mögliche Erklärungen: (a) systematisches Abbreviatursystem, das Konsonanten weglässt; (b) grammatikalisiertes Register-System mit stark reduzierten Formen; (c) feste Slot-Grammatik als bewusste Kodierungsstrategie._
+_Arbeitshypothese: Erklärungsansätze (a) Abbreviatursystem und (b) registerbedingt reduzierte Formen entfallen, da keine Enge zu erklären ist. (c) Feste Slot-Grammatik bleibt als Beschreibung der Morphemstruktur bestehen, wird von der Längenverteilung aber weder gestützt noch gefordert. Zwei Restbefunde bleiben offen, sind aber nicht Teil von OP1: Voynich-Wörter sind im Konsonantenskelett ~13 % kürzer als mischnische, und 3,64 % der Tokens sind einbuchstabig (Frage der Wortabtrennung, nicht der Längenverteilung)._
 
 ### OP2 — Buchstaben-Slot-Grammatik
 
@@ -11508,11 +11507,11 @@ _Arbeitshypothese: Quire E könnte auf Pflanzen mit magisch-pharmakologischer Do
 
 ### OP14 — Divergierende Präfix-Inventare zwischen Regelwerk, Grammatiktabelle und Segmentierer
 
-**Schwere:** mittel · **Status:** teilweise offen
+**Schwere:** mittel · **Status:** geprüft/entlastet
 
 Drei Stellen definierten unterschiedliche Präfix-Inventare: R41 nannte vier Slotklassen (d-; o-/qo-; l-/k- gemeinsam; op-/of-), die GRAMMAR_PREFIX-Tabelle zehn Einträge (davon einige mechanical:false), und die mechanische Segmentierung eine eigene Neun-Einträge-Liste. Folgen (App-Seite, seit v9.9.3 behoben): k- wurde nie als Präfix gelesen, obwohl R41-Slot und Tabelleneintrag vorhanden (1.145–1.352 wortinitiale k-Belege, transkriptorabhängig); op-/of- wurde nie als Einheit erkannt, sondern zu o- + p- zerlegt bzw. bei f- gar nicht; p-, y-, t- wurden als R41-Schalen mitgezählt, obwohl sie in R41 keinen Slot haben; qok-/qod- waren nur im Segmentierer definiert; zwei unabhängige Prüfpfade innerhalb der App (die automatisch erzeugte Regel-Beleglage vs. der /api/gibberish/analyze-Endpunkt) konnten für dasselbe Wort gegenteilige Urteile liefern (ytoldy, otochor, oqotar). Zusätzlich zeigte ein Korpus-Nachaudit: l- und k- sind strikt sequentielle, keine gemeinsame Slots (l- vor k- 127:2, qo- vor k- 310:0, k-/t- komplementär: 0 gestapelte Belege), und op-/of- ist der äußerste Wrapper, nicht die innerste Schale (Positionsbindung 11,4 % gegen blankes p- 70,9 % — op-/of- ist damit kein Randallograph).
 
-_Arbeitshypothese: Umgesetzt (v9.9.3, App-Seite): GRAMMAR_PREFIXES (grammar.data.js) ist jetzt die alleinige, handgepflegte Quelle mit Klassenzuordnung und R41-Hierarchieposition (r41Slot) — mechanische Stripliste, R41-Prüfung (checkR41) und Grammatik-Anzeigetabelle leiten sich vollständig daraus ab, keine Parallelliste mehr. k- und op-/of- sind jetzt mechanisch aktiv (k- guarded: nur bei etabliertem Rest oder folgendem Currier-Galgen, da k-/ch- vor Vokal oft Stamm-Allograph ist — lkeedy 39× vs. leedy 0× vs. lcheedy 9×); k- hat einen eigenen Slot nach der Präposition; op-/of- besetzt die äußerste Schale; qok-/qod- sind als Einträge entfallen und lösen sich als qo-+k-/qo-+d- auf; die beiden Prüfpfade sind zu einer Funktion zusammengeführt. Damit sind alle drei ursprünglichen Teilfragen empirisch beantwortet: (1) p- bleibt eigenständige OP-A-Frage, klar von op-/of- getrennt; (2) k- ist eigenständig segmentierbar, aber lexikalisch guarded, nicht bedingungslos frei; (3) op-/of- ist korpusweit verteilt (343 Belege / 125 Folios, Schwerpunkt Rezeptteil f103–f116 39,1 %, nur ~14 % in f58/f6x/f7x) statt auf Quire H beschränkt — R41/R48 sollten diese Eingrenzung nicht mehr als exklusiv darstellen. Verbleibend offen (daher "teilweise offen" statt geschlossen): Eine unabhängige Skript-Reimplementierung des Regelwerks außerhalb der App wurde inzwischen ebenfalls auf das korrigierte Fünf-Slot-Modell umgestellt (eigenständig gepflegt, bewusst nicht auf eine gemeinsame Datei mit der App zusammengeführt, damit ein Abgleich beider Seiten aussagekräftig bleibt). Ein Stichprobenvergleich zeigt aber reale Restdivergenz: für Wörter mit gemischten R41-/Verbalpräfix-Ketten (z. B. otochor: o- + t- + ochor) liefert die App eine gültige Lesart, während das unabhängige Skript keinen Kandidaten findet, weil es — anders als die App — nur einschalige Präfixe oder reine R41-Ketten verkettet, keine Mischketten. Ob das eine Lücke im Skript oder eine gewollte Scope-Grenze ist, ist ungeklärt; eine formale Konsistenzprüfung zwischen beiden Seiten steht noch aus._
+_Arbeitshypothese: Umgesetzt (v9.9.3): GRAMMAR_PREFIXES (grammar.data.js) ist die alleinige, handgepflegte App-Quelle mit Klassenzuordnung und R41-Hierarchieposition (r41Slot) — mechanische Stripliste, R41-Prüfung (checkR41) und Grammatik-Anzeigetabelle leiten sich vollständig daraus ab, keine Parallelliste mehr. k- und op-/of- sind jetzt mechanisch aktiv (k- guarded: nur bei etabliertem Rest oder folgendem Currier-Galgen, da k-/ch- vor Vokal oft Stamm-Allograph ist — lkeedy 39× vs. leedy 0× vs. lcheedy 9×); qok-/qod- sind als Einträge entfallen und lösen sich als qo-+k-/qo-+d- auf. Die drei ursprünglichen Teilfragen sind empirisch beantwortet: (1) p- bleibt eigenständige OP-A-Frage, klar von op-/of- getrennt; (2) k- ist eigenständig segmentierbar, aber lexikalisch guarded, nicht bedingungslos frei; (3) op-/of- ist korpusweit verteilt (343 Belege / 125 Folios, Schwerpunkt Rezeptteil f103–f116) statt auf Quire H beschränkt. Die unabhängige Skript-Reimplementierung außerhalb der App wurde ebenfalls auf das Fünf-Slot-Modell umgestellt und um gemischte R41-/Verbalpräfix-Ketten erweitert (otochor → o-t-ochor wird jetzt auf beiden Seiten gefunden) — die zuvor beobachtete Restdivergenz ist damit behoben. Ein Konsistenzcheck vergleicht seither beide Seiten und meldet AGREE/BENIGN/DIVERGENCE statt stiller Abweichung; ein Lauf gegen die gezielte Divergenz-Wortliste ergab 0 DIVERGENCE. BENIGN-Fälle (App gültig, aber Wurzel nicht lexikalisch scorebar — oder App ungültig und vom Skript korrekt ebenfalls nicht gefunden) sind eine verstandene, akzeptierte Differenz aus dem grundsätzlichen Unterschied zwischen der binären Gültigkeitsprüfung der App und dem lexikalischen Scoring-Ansatz des Skripts, kein Fehler. Vorbehalt: Der bislang gefahrene Konsistenzlauf deckt die gezielte Wortliste plus eine Stichprobe der häufigsten Korpus-Typen ab, nicht die vollständige Typenliste (~7.994 Types) — ein Lauf über die komplette Liste steht für abschließende Sicherheit noch aus._
 
 ### OP-A — Randglyphen-Affinität (Zeilenposition)
 
@@ -11543,7 +11542,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Entzifferungssystem · Version 9.9.3 · Juli 2026
+Voynich-Manuskript — Formales Entzifferungssystem · Version 9.9.4 · Juli 2026
 Lexikon: 396 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
