@@ -133,7 +133,7 @@
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 
-	<p class="gib-note">Zur Entropie-Messung siehe OP3 unter Offene Probleme.</p>
+	<p class="gib-note">Zur Entropie-Messung siehe <a href="/validierung#entropy">OP3-Audit</a>.</p>
 
 	<div class="threshold-bar">
 			<span class="thr thr-fail">{C.thresholds.abort}</span>

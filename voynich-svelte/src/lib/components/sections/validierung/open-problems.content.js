@@ -23,6 +23,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     'geprüft/entlastet': 'geprüft / entlastet',
   },
   op1LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung#word-length">Wortlängen-Validierung</a>.',
+  op3LinkHtml: 'Kennzahlen, Tabelle und Methode: <a href="/validierung#entropy">Entropie-Audit</a>.',
   op4CtaTitle: 'Aufruf zur Blindvalidierung',
   op4CtaHtml:
     '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das Entzifferungssystem-Dokument ist als Markdown-Export zugänglich.</p>',

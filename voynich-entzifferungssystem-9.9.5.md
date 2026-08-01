@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.9.4 · Juli 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.9.5 · August 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,9 +30,9 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.9.4:**
+**Korrekturen in v9.9.5:**
 
-- OP1-Audit: Wortlängenverteilung gegen Mischna, WLC und lateinische Kontrolle skaleninvariant geprüft — neue Wortlängen-Validierung (Validierung-Seite) mit Kennzahlen-, Fensterkonzentrations-, Histogramm-, Binomialfit- und Affigierungstiefe-Tabellen; OP1 auf "geprüft/entlastet" gesetzt und gekürzt, verlinkt auf die neue Sektion
+- OP3-Audit: Konditionalentropie H2 gegen selbst geladenen WLC-Referenztext gemessen (25 Bücher, OSIS-XML, reproduzierbares Toolkit) statt gegen zitierte Werte — neue Entropie-Sektion (Validierung-Seite) mit Kennzahlen-Tabelle; OP3-Hypothese aktualisiert, Gibberish-Test verlinkt jetzt direkt auf die neue Sektion
 - Startseite überarbeitet: neue Abschnitte „Was ist das Voynich-Manuskript?" (Kurzfakten), Geschichte des Manuskripts (Zeitleiste), Grundannahmen des Entzifferungssystems, Methodische Sorgfalt und Weiterführende Bereiche ergänzen Hero, Beispiele, Übersetzungstool und aktuellen Stand
 
 ### Kernbefunde
@@ -9934,7 +9934,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Determinans-y im Zodiak-Sternlabel-Register**
 - **Formale Syntax und Bedingung:** Suffixe -y, -dy, -ody (~47 % der Labels) → aramäischer Status Emphaticus (Suffixartikel); Optional: nackter Kernstamm existiert parallel (okal= neben okaly=); Zusatz-Varianten: -ary, -aly; Alle resultierenden Kernstämme morphologisch intakt nach Suffix-Abzug
-- **Empirische Evidenz:** f71r (53 %: 8/15), f71v (47 %: 7/15), f72r1 (40 %: 6/15), f72r2 (47 %: 14/30) — 4 Folios · 75 Labels · 35 Belege; Minimalpaar-Kontrolle: okal= (3×: S1.3, S1.5, S1.12) vs. okaly= (2×: S1.4, S1.12) in f72r2 — Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug
+- **Empirische Evidenz:** f70v1: 7/15 Sternlabels (47 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S2.1: dy=, S2.5: otaly=, S2.8: okolshy=). · f70v2: 11/29 Sternlabels (38 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S2.1: oty=, S2.2: ody=, S2.4: okaly=). · f71r: 7/15 Sternlabels (47 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.3: oteoaldy=, S1.5: okeoaly=, S1.6: otaleky=). · f71v: 6/15 Sternlabels (40 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.2: chfaly=, S1.4: otchody=, S1.5: olcphy=). · f72r1: 8/15 Sternlabels (53 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.1: oshodody=, S1.2: dainy=, S1.3: ary=). · f72r2: 13/29 Sternlabels (45 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S0.1: ofchdady=, S0.2: oklairdy=, S0.4: okairy=). · f72r3: 8/30 Sternlabels (27 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.3: olalsy=, S1.8: aloly=, S1.11: ofsholdy=). · f72v1: 19/30 Sternlabels (63 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.1: oeeoty=, S1.2: octhy=, S1.3: oteoly=). · f72v2: 15/30 Sternlabels (50 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.1: oeedey=, S1.5: ocsesy=, S1.6: okeory=). · f72v3: 18/30 Sternlabels (60 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.3: orchey=, S1.5: okey=, S1.6: otcheody=). · f73r: 18/30 Sternlabels (60 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S0.1: otoly=, S0.2: chockhy=, S0.3: okedy=). · f73v: 17/30 Sternlabels (57 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S0.2: oteody=, S0.3: oteody=, S0.4: cheody=). · Minimalpaar-Kontrolle: okal= (3×: S1.3, S1.5, S1.12) vs. okaly= (2×: S1.4, S1.12) in f72r2 — Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B
 
@@ -10509,6 +10509,9 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 | ΔH GPA-1-Bias (roh − Manuskript) | +0.345 bit |
 | ΔH Grammatik (gesamt − Bias) | -0.009 bit |
 | Entropie im Toleranzband (±0.2 bit) | Ja |
+| H2 synthetisch (Graphem, Konditionalentropie) | 2.33 bit |
+| H2 Manuskript (Referenz) | 2.080 bit |
+| ΔH2 (synthetisch − Manuskript) | +0.254 bit |
 
 
 ### Generator-Validierung
@@ -10530,7 +10533,7 @@ _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen
 
 Die am besten verifizierten Sequenzen des Korpus — als Orientierungshilfe beim Übersetzen.
 
-### 4 · f6v/f7v — Direktionales Antonymenpaar
+### 1 · f6v/f7v — Direktionales Antonymenpaar
 
 **EVA:** `lor`
 Heb: לְאוֹר
@@ -10540,9 +10543,9 @@ Heb: לְאוֹר
 Heb: לְשׁוֹל
 „zum Tod / zu Scheol“
 
-_Identische l-Direktional-Morphologie, entgegengesetzte Semantik. Hauptneufund v5.2. 5_
+_Identische l-Direktional-Morphologie, entgegengesetzte Semantik. Hauptneufund v5.2. lor ist breit bezeugt (27 Folios); lshol bislang nur als Einzelbeleg (f7v) attestiert. 4_
 
-### 6 · f11r P.6 / f11v P.6 — Pupillenheilung & positiver Kolophon
+### 2 · f11r P.6 / f11v P.6 — Pupillenheilung & positiver Kolophon
 
 **EVA:** `odl · chaiin · ykchor · dair`
 Heb: דְּ+אִיר · יְ+כְּ+חֹר · חַיִּין · עַ+דַּל
@@ -10552,9 +10555,9 @@ Heb: דְּ+אִיר · יְ+כְּ+חֹר · חַיִּין · עַ+דַּל
 Heb: שׁ+כֹּ+לֵד · דּוֹר · יְ+כְּ+אוֹר
 „Er wird wie Licht heilen — Generation — [Schlussformel].“
 
-_Erster Beleg von ykchor (er heilt die Pupille — 4. Verb im y+k+[Terminus]-Paradigma) und von ycheor= als positivem Schluss-Kolophon. f11v (Borago-Typ) ist das positivste Prognosefolio in Quire B. 5_
+_Erster Beleg von ykchor (er heilt die Pupille — 4. Verb im y+k+[Terminus]-Paradigma) und von ycheor= als positivem Schluss-Kolophon. f11v (Borago-Typ) ist das positivste Prognosefolio in Quire B. odl (9 Belege/4 Folios) ist noch nicht als eigener Lexikoneintrag formalisiert. schold an f11v P.6 ist ein 2/4-Segmentierungs-Gleichstand (H/F: schold; C/U: s + chold) — beide Lesarten derzeit gleich gut bezeugt. 3_
 
-### 7 · f14r P.8 / f14v P.8 — y+k-Paradigma & Blut-Triade
+### 3 · f14r P.8 / f14v P.8 — y+k-Paradigma & Blut-Triade
 
 **EVA:** `ykaiin`
 Heb: יְ+כְּ+עַיִן
@@ -10566,7 +10569,7 @@ Heb: דֶּוֶה · דְּ+אִיר · דָּם
 
 _ykaiin vervollständigt das y+k+[Terminus]-Paradigma auf fünf klinische Verbformen (Leben, Licht, Pupille, Blässe, Auge). Die Blut-Triade dol·dair·dam (f14v P.8) ist der erste dam-Beleg in Quire B und verbindet f14v mit f3r (Blutpflanze). 5_
 
-### 8 · f15r / f15v — Bifolio bB2 Abschluss
+### 4 · f15r / f15v — Bifolio bB2 Abschluss
 
 **EVA:** `qotchor · chaiin · chy · kol · daky=`
 Heb: קוֹ+תְּ+כֹּר · חַיִּין · כְּהִי · כֹּל · דַּכִּי=
@@ -10576,9 +10579,9 @@ f15r Kolophon: „Zeichen der Pupille — Leben — Blässe — alles — Reinhe
 Heb: דִּין · כְּ+תֹּר · כֹּל · כֹּר=
 f15v Kolophon: „Urteil — vollständige Heilung — alles — Pupille“ (positiv)
 
-_soloiin (f15v P.11) = „Arznei für das Auge“ — therapeutisch präzisestes Kompositum im Gesamtkorpus. ykshol (f15r P.12) = erster negativer y+k+Terminus — Paradigma mit 6 Gliedern + Kandidat ykair. Bifolio bB2 (f10r/f10v/f15r/f15v) schließt konsistentes ophthalmologisches Programm ab. 5_
+_soloiin (f15v P.11) = „Arznei für das Auge“ — therapeutisch präzisestes Kompositum im Gesamtkorpus. ykshol (f15r P.12) = erster negativer y+k+Terminus — Paradigma mit 6 Gliedern + Kandidat ykair. Bifolio bB2 (f10r/f10v/f15r/f15v) schließt konsistentes ophthalmologisches Programm ab. qotchor unterliegt einer laufenden OP-A-Prüfung zur Präfix-Klassifikation; Übersetzung bis zur Entscheidung unverändert gültig. 5_
 
-### 9 · f16r / f16v — Bifolio bB1 · Quire-B-Abschluss
+### 5 · f16r / f16v — Bifolio bB1 · Quire-B-Abschluss
 
 **EVA:** `saiin · ytaiin=`
 Heb: יְ+תָּ+עַיִן · שַׂעַיִן
@@ -10588,9 +10591,9 @@ f16r Mini-Kolophon: „Augenarzt — er wird das Auge heilen“ (positiv)
 Heb: שׂ+אוֹ+כְּ+אָר · עַ+אַ+אוֹר+אָר
 f16v Quire-Kolophon: „Heilungs-Arzt des Lichts — auf das Licht der Heilung“ (positiv)
 
-_tchor (תְּ+חֹר) — fem. Pupillen-Heilungsverb, zwei Belege in bB1 bestätigt ★★★★. chkar·chkar (f16v P.6) — erste Doppel-Untersuchungsformel im Corpus. Bifolio bB1 (f9r/f9v/f16r/f16v) vollständig — Quire B abgeschlossen; erster rein positiver Quire-Abschluss im analysierten Corpus. 5_
+_tchor (תְּ+חֹר) — fem. Pupillen-Heilungsverb, zwei Belege in bB1 bestätigt ★★★★. chkar·chkar (f16v P.6) — erste Doppel-Untersuchungsformel im Corpus. Bifolio bB1 (f9r/f9v/f16r/f16v) vollständig — Quire B abgeschlossen; erster rein positiver Quire-Abschluss im analysierten Corpus. sokar und oaorar sind bislang ausschließlich auf f16v selbst belegt (Kandidatenstatus ★★, weitere Attestierung ausstehend). 3_
 
-### 10 · f18r / f18v — Bifolio bC2 · Quire C
+### 6 · f18r / f18v — Bifolio bC2 · Quire C
 
 **EVA:** `or · shaiin · cthor · cthal · okal · dar=`
 Heb: אוֹר · שַׁ+עַיִן · כְּ+תֹּר · כְּ+תַּ+חַל · עַ+כָּל · דַּר=
@@ -10600,17 +10603,17 @@ f18r Schlusskolophon P.13: „Licht des Auges — vollständige Heilung — wie 
 Heb: יְ+כוֹ · דְּ+שֵׁי · דְּ+אִיר · יְ+כֹּל · דּוֹם=
 f18v Schlusskolophon P.10: „Er wird sich erholen — von der Gabe — der Leuchtende — er heilt alles — Stille/Ende.“ (positiv-neutral, R39-Erstbeleg dom= in Spr. A)
 
-_f18r: Centaurea montana — stärkstes Schlusskolophon in Quire C; dar·dar (R36-Erstbeleg), doldaiin (Krankheits-Urteil, Corpus-Erstbeleg). f18v: Dracunculus vulgaris — erste zoomorphe Begleitfigur im botanischen Corpus; ykam/ytor Auferstehungsverben; qokchy·qokchy R37-Erstbeleg. 4_
+_f18r: Centaurea montana — stärkstes Schlusskolophon in Quire C; dar·dar (R36-Erstbeleg), doldaiin (Krankheits-Urteil, Corpus-Erstbeleg). f18v: Dracunculus vulgaris — erste zoomorphe Begleitfigur im botanischen Corpus; ykam/ytor Auferstehungsverben; qokchy·qokchy R37-Erstbeleg. R39 (dom=) trägt noch Kandidatenstatus (R43-Frist offen). yko (5 Belege/2 Folios) ist noch nicht als eigener Lexikoneintrag formalisiert. 3_
 
-### 1 · f57r P.9 — Die stärkste Ankersequenz
+### 7 · f57r P.9 — Die stärkste Ankersequenz
 
 EVA: `sar · al · daiindy`
 Heb: שַׂר עַל דִּין דִּי
 DE: „Arzt über — das Urteil dessen“
 
-_Drei unabhängig bestätigte Wörter + aramäischer Genitiv-Suffix in natürlicher Wortfolge. 5_
+_Drei unabhängig bestätigte Wörter + aramäischer Genitiv-Suffix in natürlicher Wortfolge. sar und al sind an dieser Stelle mehrheitskonsentiert; daiindy wird an f57r P.9 nur von einer von drei Transkriptor-Schichten (F) so gelesen (H/C: unsicheres Zeichen an derselben Position) — an f100r (4/4) und f105r (3/3) liegt für das Wort selbst Mehrheitskonsens vor. 4_
 
-### 11 · f72r1 — Stier-dunkel · R19/R35 Intensivierung & R52a Minimalpaar
+### 8 · f72r1 — Stier-dunkel · R19/R35 Intensivierung & R52a Minimalpaar
 
 **EVA:** `otam · otam · chotam`
 Heb: אוֹת+אָם · אוֹת+אָם · כֹּ+אוֹת+אָם
@@ -10622,7 +10625,7 @@ Heb: עַ+כָּל / עַ+כָּל+יְ
 
 _Erstes vollständiges Zodiak-Register: R17 ★★★★ (5. Register), R19/R35 ★★★ (Zodiak-Erstbeleg), R50 ★★★★ (2. Register), R52a ★★★★ (4 Folios · 75 Labels · 47%). alef/otalef = erste ikonographische Buchstabenreferenz im Zodiak-Corpus. 4_
 
-### 3 · f103r P.17 — Binäre Prognose-Formel
+### 9 · f103r P.17 — Binäre Prognose-Formel
 
 EVA: `… or · aiin`
 Heb: אַיִן · אוֹר
@@ -10630,15 +10633,15 @@ DE: „Licht — Nichts.“
 
 _Zeilenende-Formel: binäre Prognose (Heilung oder Ausweg-los), identisch mit hippokratisch-arabischem Prognostikon-Schema._
 
-### 2 · f103r P.23 — Fünf-Wort-Prognose
+### 10 · f103r P.23 — Fünf-Wort-Prognose
 
 EVA: `daiin · sheckhy · lchedy · chckhy · shol`
 Heb: שְׁאוֹל · כְּכְּהִי · לְכְּדֵי · שֶׁכְּהִי · דִּין
 DE: „Das Urteil: [der,] der Blässe zeigt — um [sie] zu behandeln — wie Blässe — Scheol.“
 
-_Vollständiges hippokratisches Prognose-Schema in fünf Wörtern. 5_
+_Vollständiges hippokratisches Prognose-Schema in fünf Wörtern. sheckhy (124 Belege/19 Folios) ist trotz breiter Attestierung noch nicht formal ins Lexikon aufgenommen — vorrangiger Formalisierungskandidat. 4_
 
-### 5 · f103r P.42 — Sterbens-Terminologie
+### 11 · f103r P.42 — Sterbens-Terminologie
 
 EVA: `tshey · sheol · cheolshy · chalal`
 Heb: חָלָל · [כְּעוֹלְשִׁי] · שְׁאוֹל · תְּשֵׁי
@@ -11469,9 +11472,9 @@ _Arbeitshypothese: Das System kodiert möglicherweise feste grammatische Funktio
 
 **Schwere:** hoch · **Status:** teilweise offen
 
-Die in v9.4.4 dokumentierte Schließung betrifft die Unigramm-Entropie (H1) gegen einen manuskript-kalibrierten Generator und ist für diese Kenngröße methodisch zirkulär. Eine unabhängige Messung der Konditionalentropie zweiter Ordnung (H2) gegen eine externe Sprachreferenz (Hebräisch, Westminster Leningrad Codex, konsonantisch und vokalisiert) zeigt: Niqqud-Vokalisierung senkt H2 im Referenzkorpus um 0,515 bit (3,787 auf 3,272 bit); Voynichese liegt mit 2,080 bit auch unterhalb des vokalisierten Referenzwerts (Abstand 1,192 bit). Vokalmarkierung erklärt die niedrige H2-Entropie des Voynich-Textes damit nicht hinreichend. Arbeitshypothese: Die positionelle Vorhersagbarkeit des Slot-Systems (R41) ist der wahrscheinlichere Erklärungsmechanismus, bislang aber nicht durch eine direkte H2-Messung am Markov-Generator gegen den hier ermittelten Referenzwert (2,080 bit) bestätigt. Folgeaufgabe: H2-Messung des R1–R59-Generators gegen Manuskript und Hebräisch-Referenz.
+Die in v9.4.4 dokumentierte Schließung betrifft die Unigramm-Entropie (H1) gegen einen manuskript-kalibrierten Generator und ist für diese Kenngröße methodisch zirkulär. Die Konditionalentropie zweiter Ordnung (H2) wurde gegen den selbst geladenen WLC-Referenztext gemessen (Hebräisch + Aramäisch, 25 Bücher, OSIS-XML, reproduzierbares Toolkit) statt gegen zitierte Werte: Niqqud-Vokalisierung senkt H2 im Referenzkorpus um 0,56 bit (3,896 auf 3,338 bit); Voynichese liegt mit 2,122 bit auch unterhalb des vokalisierten Referenzwerts (Abstand 1,22 bit). Vokalmarkierung erklärt die niedrige H2-Entropie des Voynich-Textes damit nicht hinreichend. Details, Kennzahlen und Methode: siehe Entropie-Audit.
 
-_Arbeitshypothese: Kontrolliertes Experiment mit stochastischem Markov-Generator (EVA-Bigramm-Gewichtung) auf Basis der Grammatikregeln R1–R59: H synthetisch mit GPA-1-Filter = 3,96 bit; H synthetisch ohne GPA-1 (Rohwert) = 3,97 bit; H Manuskript (Referenz, Landini 2001) = 3,60 bit. ΔH gesamt = +0,364 bit; ΔH GPA-1-Bias = +0,371 bit; ΔH Grammatik (gesamt − Bias) = −0,007 bit. Die gesamte Entropie-Abweichung zwischen Generator und Manuskript (+0,37 bit) ist ein GPA-1-Artefakt: Der Hapax-Filter eliminiert hochfrequente Anker-Tokens (daiin, chor, shol u. a.), die die Manuskript-Häufigkeitsverteilung schief halten. Nach Abzug dieses Bias gilt ΔH_Grammatik = −0,007 bit — innerhalb des Toleranzbands von ±0,2 bit und statistisch Null. Schlussfolgerung: Die Grammatikregeln R1–R59 mit ihrem restriktiven Morphem-Slot-System (R41) sind hinreichend, um die statistische Kompression des Manuskripts vollständig zu reproduzieren. Weder ein Abbreviatursystem noch zusätzliche Vokal-Restriktionsgesetze sind als Zusatzerklärung erforderlich. Die niedrige Manuskript-Entropie ist ein direktes Resultat der Slot-Grammatik, keine kodikologische Überformung._
+_Arbeitshypothese: Die positionelle Vorhersagbarkeit des Slot-Systems (R41) bleibt der wahrscheinlichere Erklärungsmechanismus für die niedrige Manuskript-H2. Der Generator (/api/gibberish/protocol, 3 Seeds), der R1–R59 informell nachbildet, reproduziert den Abstand nicht: seine H2 (2,447–2,454 bit) liegt stabil ~0,33 bit über der Manuskript-H2 — plausibel erklärt durch die aktuell nur ~15 % maschinenlesbar abgebildete Regelbasis (siehe OP5), keine Widerlegung der Slot-Hypothese. Zusatzbefund: Wird bei der WLC-Messung Kantillation mitgezählt (volle Vokalisierung statt nur Niqqud), fällt der Vokalisierungseffekt deutlich kleiner aus (0,21 statt 0,56 bit) — die engere Niqqud-Definition ist die, die zur bisherigen OP3-Zahl passt; das Toolkit macht diese bislang implizite Wahl jetzt explizit._
 
 ### OP4 — Fehlende unabhängige Blindvalidierung
 
@@ -11499,11 +11502,11 @@ _Arbeitshypothese: Theoretische Reflexion: Wenn FOLIUM-Textfreiheit ein Artefakt
 
 ### OP13 — Quire-E-Zoomorphie-Hypothese
 
-**Schwere:** mittel · **Status:** offen
+**Schwere:** mittel · **Status:** geprüft/entlastet
 
 Quire E eröffnet mit f33r (Mandragora officinarum, humanoid) als zoomorpher Wurzel-Darstellung. f34v wurde zunächst als zoomorphe Bryonia gedeutet (Bryonia-Paar-Hypothese); der f34r-Audit zeigt jedoch eine fibrös-knollige Wurzel ohne zoomorphe Ausformung und eine Umbellifere (Seseli libanotis). Frage: Bleibt f33r ein isolierter Zoomorphie-Beleg in Quire E, oder setzt sich das Muster in f35r/f35v und weiteren Folios fort?
 
-_Arbeitshypothese: Quire E könnte auf Pflanzen mit magisch-pharmakologischer Doppelfunktion fokussieren, deren Wurzeln in menschliche oder tierische Formen wachsen — bestätigt bislang nur für f33r (Mandragora). Die Bryonia-Deutung für f34v ist widerlegt. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) könnte als Quire-E-spezifische Erweiterung formal werden. Prüfen: f35r/f35v auf zoomorphe Elemente._
+_Arbeitshypothese: Vollständige Prüfung aller 16 Folio-Seiten von Quire E (bE1–bE4: f33r/v, f34r/v, f35r/v, f36r/v, f37r/v, f38r/v, f39r/v, f40r/v) auf zoomorphe/anthropomorphe Wurzelmorphologie abgeschlossen. Nur f33r (Mandragora officinarum) zeigt eine figürliche Wurzeldarstellung. Alle übrigen 15 Seiten zeigen ausschließlich botanisch-naturalistische Wurzelformen (faserig, knollig, fingerartig verzweigt, radiär, zwiebelförmig) ohne erkennbare Kopf-, Rumpf- oder Gliedmaßenstruktur — auch dort, wo die Beschreibung „fingerartige Fortsätze" nennt (f36v, f37r, f37v), handelt es sich bildlich um schlanke Wurzelverzweigungen ohne humanoide Gesamtform. f35r/f35v (bislang offener Prüfpunkt der Arbeitshypothese) sowie f36r/v–f40r/v bestätigen: f33r bleibt ein isolierter Zoomorphie-Beleg innerhalb von Quire E. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) bleibt auf den Mandragora-Einzelbeleg beschränkt und wird NICHT als Quire-E-weite Erweiterung formalisiert._
 
 ### OP14 — Divergierende Präfix-Inventare zwischen Regelwerk, Grammatiktabelle und Segmentierer
 
@@ -11542,7 +11545,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Entzifferungssystem · Version 9.9.4 · Juli 2026
+Voynich-Manuskript — Formales Entzifferungssystem · Version 9.9.5 · August 2026
 Lexikon: 396 Einträge · Grammatikregeln: 59 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

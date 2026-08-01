@@ -147,10 +147,10 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'OP1-Audit: Wortlängenverteilung gegen Mischna, WLC und lateinische Kontrolle skaleninvariant geprüft — neue Wortlängen-Validierung (Validierung-Seite) mit Kennzahlen-, Fensterkonzentrations-, Histogramm-, Binomialfit- und Affigierungstiefe-Tabellen; OP1 auf "geprüft/entlastet" gesetzt und gekürzt, verlinkt auf die neue Sektion',
+    'OP3-Audit: Konditionalentropie H2 gegen selbst geladenen WLC-Referenztext gemessen (25 Bücher, OSIS-XML, reproduzierbares Toolkit) statt gegen zitierte Werte — neue Entropie-Sektion (Validierung-Seite) mit Kennzahlen-Tabelle; OP3-Hypothese aktualisiert, Gibberish-Test verlinkt jetzt direkt auf die neue Sektion',
     'Startseite überarbeitet: neue Abschnitte „Was ist das Voynich-Manuskript?" (Kurzfakten), Geschichte des Manuskripts (Zeitleiste), Grundannahmen des Entzifferungssystems, Methodische Sorgfalt und Weiterführende Bereiche ergänzen Hero, Beispiele, Übersetzungstool und aktuellen Stand',
 	],
-  date: 'Juli 2026',
+  date: 'August 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
   rules: RULES.length,
   validatedRules: RULES.filter(r => !r.candidate).length,

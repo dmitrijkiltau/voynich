@@ -41,6 +41,7 @@ export const NAV_TREE = [
 			{ label: 'Edge-Check', href: '/validierung#edge-check' },
 			{ label: 'Gibberish-Test', href: '/validierung#gibberish' },
 			{ label: 'Wortlänge', href: '/validierung#word-length' },
+			{ label: 'Entropie', href: '/validierung#entropy' },
 			{ label: 'Offene Probleme', href: '/validierung#open-problems' },
 		],
 	},
