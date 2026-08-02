@@ -22,7 +22,7 @@
  *
  * @typedef {{
  *   id: string,
- *   method: 'GET',
+ *   method: 'GET' | 'POST',
  *   path: string,
  *   short: L10n,
  *   descHtml: L10n,
@@ -56,7 +56,7 @@
  *
  * @typedef {{
  *   id: string,
- *   method: 'GET',
+ *   method: 'GET' | 'POST',
  *   path: string,
  *   short: string,
  *   descHtml: string,

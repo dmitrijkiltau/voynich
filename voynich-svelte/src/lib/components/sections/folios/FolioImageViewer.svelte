@@ -585,13 +585,13 @@
     justify-content: center;
     gap: .75rem;
     z-index: var(--z-loading);
-    color: #888;
+    color: var(--dark-text-dim);
   }
 
   .loading-spinner {
     width: 2rem;
     height: 2rem;
-    border: 2.5px solid #444;
+    border: 2.5px solid var(--dark-border);
     border-top-color: var(--dark-text-dim);
     border-radius: 50%;
     animation: spin .7s linear infinite;
@@ -619,16 +619,16 @@
     font-family: var(--font-mono);
     font-size: var(--text-mono);
     padding: 2px 6px;
-    border: 1px solid #555;
+    border: 1px solid var(--dark-border);
     background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
-    color: #777;
+    color: var(--dark-text-mid);
     cursor: pointer;
     text-transform: uppercase;
     letter-spacing: .06em;
     transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
   }
 
-  .filter-btn:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: #ccc; }
+  .filter-btn:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: var(--dark-text-dim); }
 
   .filter-btn--active { color: var(--dark-text); }
 
@@ -658,7 +658,7 @@
     flex-direction: column;
     align-items: center;
     gap: .5rem;
-    color: #888;
+    color: var(--dark-text-dim);
     font-family: var(--font-display);
     z-index: var(--z-loading);
   }
@@ -671,7 +671,7 @@
   .fallback-msg {
     font-size: var(--text-sm);
     font-family: var(--font-mono);
-    color: #555;
+    color: var(--dark-text-mid);
   }
 
   /* ── Info Bar ─────────────────────────── */
@@ -699,7 +699,7 @@
   .vi-plant-name {
     font-family: var(--font-mono);
     font-size: var(--text-mono);
-    color: #aaa;
+    color: var(--dark-text-dim);
     margin-left: .25rem;
   }
 
@@ -718,9 +718,9 @@
   }
 
   .status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
-  .status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: #ccc; }
-  .status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border: 1px dashed #555; color: var(--dark-text-dim); }
-  .status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border: 1px solid #444; color: #888; }
+  .status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--dark-text-dim); }
+  .status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border: 1px dashed var(--dark-border); color: var(--dark-text-dim); }
+  .status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-dim); }
   .status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-mid); }
 
   /* ── Controls ─────────────────────────── */
@@ -735,7 +735,7 @@
 
   .viewer-controls :global(.btn) {
     background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
-    color: #bbb;
+    color: var(--dark-text-dim);
     border-color: color-mix(in srgb, var(--dark-text) 10%, transparent);
 
     &:hover:not(:disabled) {
@@ -771,7 +771,7 @@
   }
 
   .viewer-nav :global(.btn) {
-    color: #bbb;
+    color: var(--dark-text-dim);
     gap: .4rem;
     padding: .3rem .5rem;
 

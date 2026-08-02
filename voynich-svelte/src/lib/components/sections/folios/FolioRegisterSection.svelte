@@ -147,7 +147,7 @@
 
     & .fpgb-done {
       height: 100%;
-      background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 85%, #fff));
+      background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 85%, var(--parch-50)));
       transition: width var(--t-slower) ease;
       flex-shrink: 0;
     }

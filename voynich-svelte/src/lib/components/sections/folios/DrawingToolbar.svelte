@@ -193,7 +193,7 @@
 
   .draw-toolbar :global(.btn) {
     background: color-mix(in srgb, var(--dark-surface) 70%, transparent);
-    color: #bbb;
+    color: var(--dark-text-dim);
     border-color: color-mix(in srgb, var(--dark-text) 12%, transparent);
 
     &:hover:not(:disabled) {

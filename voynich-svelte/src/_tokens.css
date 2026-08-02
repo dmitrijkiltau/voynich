@@ -1,17 +1,25 @@
 /* ── DESIGN TOKENS ───────────────────────────────────── */
 
 :root {
-  /* palette */
-  --ink:      #1a1208;
-  --ink-l:    #3d2e14;
-  --ink-f:    #6a5535;
-  --parch-l:  #fffaf0;
-  --parch:    #f4ead5;
-  --parch-d:  #e8d8b8;
-  --parch-dk: #d4be96;
+  /* parchment scale */
+  --parch-50:   #fdfbf7;
+  --parch-100:  #f8f4e6;
+  --parch-200:  #f0e6d2; /* main background */
+  --parch-300:  #e3d2b3; /* borders and dividers */
+  --parch-800:  #5c4a3d; /* secondary text */
+  --parch-900:  #3e3226; /* main text */
+
+  /* palette (aliases onto the parchment scale) */
+  --ink:      var(--parch-900);
+  --ink-l:    var(--parch-800);
+  --ink-f:    #8b7a5c;  /* faint tertiary text */
+  --parch-l:  var(--parch-100);
+  --parch:    var(--parch-200);
+  --parch-d:  var(--parch-300);
+  --parch-dk: #d3bb8d;  /* darker divider between --parch-300 and shadows */
   --red:      #7a1c1c;
   --gold:     #9a7a2a;
-  --border:   #c4a86a;
+  --border:   var(--parch-300);
   --blue:     #1c3d5a;
   --green:    #1a4a28;
   --ink-eva:  #5a3f1a;    /* EVA / monospace text */
@@ -21,7 +29,7 @@
   /* type scale */
   --text-xs:   .875rem;  /* smallcaps labels, badges, table headers (min 14px) */
   --text-sm:   .9375rem; /* notes, captions, data cells (min 15px) */
-  --text-mono: .8125rem; /* JetBrains Mono small text (13px) */
+  --text-mono: .875rem;  /* JetBrains Mono small text (14px) */
   --text-base: 1.0625rem;/* body */
   --text-lg:   1.375rem; /* sub-headings, card titles */
   --text-xl:   1.75rem;  /* section headings */
@@ -33,6 +41,20 @@
   --font-smallcaps: 'IM Fell English SC', serif;
   --font-hebrew:    'Noto Serif Hebrew', serif;
   --font-mono:      'JetBrains Mono', ui-monospace, monospace;
+
+  /* code / method accents */
+  --method-get-bg:    #dcfce7;
+  --method-get-text:  #166534;
+  --method-get-border: #bbf7d0;
+  --method-post-bg:   #fef08a;
+  --method-post-text: #854d0e;
+  --method-post-border: #fde047;
+
+  /* code block syntax highlighting (dark ink surface) */
+  --tok-key:   #a3b8c2;  /* keys */
+  --tok-str:   #d4a373;  /* strings */
+  --tok-num:   #8cb369;  /* numbers */
+  --tok-bool:  #e07a5f;  /* booleans / null */
 
   /* layout */
   --sidebar-w:       240px;
@@ -54,13 +76,13 @@
   --tint-xs:   color-mix(in srgb, var(--ink) 3%, transparent);
   --tint-sm:   color-mix(in srgb, var(--ink) 8%, transparent);
 
-  /* dark-surface palette (image viewer, overlays on dark bg) */
-  --dark-bg:       #111;
-  --dark-surface:  #1a1a1a;
-  --dark-border:   #333;
-  --dark-text:     #ddd;
-  --dark-text-dim: #999;
-  --dark-text-mid: #666;
+  /* dark-surface palette (image viewer, overlays, code blocks on warm ink) */
+  --dark-bg:       #261c14;
+  --dark-surface:  #2e241a;
+  --dark-border:   #4a3b2a;
+  --dark-text:     #e8dcc7;
+  --dark-text-dim: #b7a68c;
+  --dark-text-mid: #8a7d66;
 
   /* z-index scale */
   --z-base:     1;

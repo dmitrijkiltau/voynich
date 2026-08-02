@@ -71,7 +71,7 @@
 <article class="endpoint" id={endpoint.id}>
 	<div class="endpoint-grid">
 		<header class="endpoint-head">
-			<span class="http-method">{endpoint.method}</span>
+			<span class="http-method" class:method-get={endpoint.method === 'GET'} class:method-post={endpoint.method === 'POST'}>{endpoint.method}</span>
 			<h3 class="endpoint-path">{endpoint.path}</h3>
 			<Chip variant={badgeVariant}>{badgeLabel}</Chip>
 		</header>
@@ -222,12 +222,25 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
 		font-weight: 700;
-		color: var(--parch);
-		background: var(--green);
-		padding: .2rem .6rem;
 		letter-spacing: .05em;
 		display: inline-block;
 		flex-shrink: 0;
+		padding: .2rem .6rem;
+		border: 1px solid var(--parch-dk);
+		background: var(--parch-d);
+		color: var(--ink-l);
+	}
+
+	.http-method.method-get {
+		background: var(--method-get-bg);
+		color: var(--method-get-text);
+		border-color: var(--method-get-border);
+	}
+
+	.http-method.method-post {
+		background: var(--method-post-bg);
+		color: var(--method-post-text);
+		border-color: var(--method-post-border);
 	}
 
 	.endpoint-path {

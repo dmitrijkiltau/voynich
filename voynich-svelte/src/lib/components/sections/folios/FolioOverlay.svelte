@@ -98,7 +98,7 @@
     display: block;
     font-family: var(--font-smallcaps);
     font-size: 3vw;
-    color: #eee;
+    color: var(--dark-text);
     background: color-mix(in srgb, var(--dark-bg) 35%, transparent);
     padding: 0.05em 1em;
     border: 1px solid color-mix(in srgb, var(--dark-text) 12%, transparent);

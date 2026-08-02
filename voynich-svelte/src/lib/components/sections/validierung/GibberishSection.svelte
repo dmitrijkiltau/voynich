@@ -870,7 +870,7 @@
 
 		.proto-verdict {
 			background: none !important;
-			border-top: 1px solid #ccc;
+			border-top: 1px solid var(--parch-dk);
 			border-left: 3px solid currentColor;
 			padding-left: .6rem;
 			margin-top: .6rem;
