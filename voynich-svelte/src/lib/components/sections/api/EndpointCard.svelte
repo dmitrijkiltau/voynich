@@ -68,92 +68,98 @@
 </script>
 
 <article class="endpoint" id={endpoint.id}>
-	<header class="endpoint-head">
-		<span class="http-method">{endpoint.method}</span>
-		<h3 class="endpoint-path">{endpoint.path}</h3>
-		<Chip variant={badgeVariant}>{badgeLabel}</Chip>
-	</header>
+	<div class="endpoint-grid">
+		<header class="endpoint-head">
+			<span class="http-method">{endpoint.method}</span>
+			<h3 class="endpoint-path">{endpoint.path}</h3>
+			<Chip variant={badgeVariant}>{badgeLabel}</Chip>
+		</header>
 
-	<p class="endpoint-desc">{@html endpoint.descHtml}</p>
+		<div class="endpoint-main">
+			<p class="endpoint-desc">{@html endpoint.descHtml}</p>
 
-	{#if endpoint.responseExample}
-		<h4 class="ep-h">{C.responseHeading}</h4>
-		<ApiCodeBlock code={JSON.stringify({ version: STATS.version, ...endpoint.responseExample }, null, 2)} />
-	{/if}
+			{#if endpoint.responseExample}
+				<h4 class="ep-h">{C.responseHeading}</h4>
+				<ApiCodeBlock code={JSON.stringify({ version: STATS.version, ...endpoint.responseExample }, null, 2)} />
+			{/if}
 
-	{#if endpoint.params?.length}
-		<h4 class="ep-h">{C.paramsHeading}</h4>
-		<table class="dt api-table">
-			<thead><tr><th>{C.paramsTable.param}</th><th>{C.paramsTable.type}</th><th>{C.paramsTable.default}</th><th>{C.paramsTable.desc}</th></tr></thead>
-			<tbody>
-				{#each endpoint.params as p (p.name)}
-					<tr>
-						<td><code>{p.in === 'path' ? `:${p.name}` : p.name}</code></td>
-						<td>{p.type}{p.required ? ` ${C.paramsTable.required}` : ''}</td>
-						<td>{p.default !== undefined ? `${p.default}` : '—'}</td>
-						<td>{p.desc}</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	{/if}
+			{#if endpoint.params?.length}
+				<h4 class="ep-h">{C.paramsHeading}</h4>
+				<table class="dt api-table">
+					<thead><tr><th>{C.paramsTable.param}</th><th>{C.paramsTable.type}</th><th>{C.paramsTable.default}</th><th>{C.paramsTable.desc}</th></tr></thead>
+					<tbody>
+						{#each endpoint.params as p (p.name)}
+							<tr>
+								<td><code>{p.in === 'path' ? `:${p.name}` : p.name}</code></td>
+								<td>{p.type}{p.required ? ` ${C.paramsTable.required}` : ''}</td>
+								<td>{p.default !== undefined ? `${p.default}` : '—'}</td>
+								<td>{p.desc}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			{/if}
+		</div>
 
-	{#if endpoint.examples?.length}
-		<h4 class="ep-h">{C.examplesHeading}</h4>
-		<div class="examples">
-			{#each endpoint.examples as ex (ex.label)}
-				<div class="example">
-					<strong>{ex.label}</strong>
-					<ApiCodeBlock code={ex.code} lang="bash" />
+		<aside class="endpoint-aside">
+			{#if endpoint.examples?.length}
+				<h4 class="ep-h">{C.examplesHeading}</h4>
+				<div class="examples">
+					{#each endpoint.examples as ex (ex.label)}
+						<div class="example">
+							<strong>{ex.label}</strong>
+							<ApiCodeBlock code={ex.code} lang="bash" />
+						</div>
+					{/each}
 				</div>
-			{/each}
-		</div>
-	{/if}
+			{/if}
 
-	<h4 class="ep-h">{C.tryHeading}</h4>
-	<div class="try-it">
-		{#if endpoint.params?.length}
-			<div class="try-fields">
-				{#each endpoint.params as p (p.name)}
-					<label class="try-field">
-						<span class="lbl-xs try-label">{p.in === 'path' ? `:${p.name}` : p.name}{p.required ? ' *' : ''}</span>
-						{#if p.type === 'boolean'}
-							<select class="try-input" bind:value={values[p.name]}>
-								<option value="">—</option>
-								<option value="true">true</option>
-								<option value="false">false</option>
-							</select>
-						{:else if p.type === 'number'}
-							<input class="try-input" type="number" min={p.min} max={p.max} placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
-						{:else}
-							<input class="try-input" type="text" placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
-						{/if}
-					</label>
-				{/each}
+			<h4 class="ep-h">{C.tryHeading}</h4>
+			<div class="try-it">
+				{#if endpoint.params?.length}
+					<div class="try-fields">
+						{#each endpoint.params as p (p.name)}
+							<label class="try-field">
+								<span class="lbl-xs try-label">{p.in === 'path' ? `:${p.name}` : p.name}{p.required ? ' *' : ''}</span>
+								{#if p.type === 'boolean'}
+									<select class="try-input" bind:value={values[p.name]}>
+										<option value="">—</option>
+										<option value="true">true</option>
+										<option value="false">false</option>
+									</select>
+								{:else if p.type === 'number'}
+									<input class="try-input" type="number" min={p.min} max={p.max} placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
+								{:else}
+									<input class="try-input" type="text" placeholder={p.placeholder ?? ''} bind:value={values[p.name]} />
+								{/if}
+							</label>
+						{/each}
+					</div>
+				{/if}
+
+				<div class="try-actions">
+					<Button variant="filled" tone="primary" size="sm" onclick={runTry} disabled={trying || missingRequired}>
+						{trying ? C.tryRunning : C.tryButton}
+					</Button>
+					<code class="try-url">{previewUrl}</code>
+				</div>
+
+				{#if missingRequired}
+					<p class="try-hint">{C.tryHint}</p>
+				{/if}
+
+				{#if tryError}
+					<p class="try-error">{tryError}</p>
+				{/if}
+
+				{#if result}
+					<div class="try-result">
+						<span class="status-badge" class:status-ok={result.ok} class:status-err={!result.ok}>{result.status}</span>
+						<ApiCodeBlock code={result.body} />
+					</div>
+				{/if}
 			</div>
-		{/if}
-
-		<div class="try-actions">
-			<Button variant="filled" tone="primary" size="sm" onclick={runTry} disabled={trying || missingRequired}>
-				{trying ? C.tryRunning : C.tryButton}
-			</Button>
-			<code class="try-url">{previewUrl}</code>
-		</div>
-
-		{#if missingRequired}
-			<p class="try-hint">{C.tryHint}</p>
-		{/if}
-
-		{#if tryError}
-			<p class="try-error">{tryError}</p>
-		{/if}
-
-		{#if result}
-			<div class="try-result">
-				<span class="status-badge" class:status-ok={result.ok} class:status-err={!result.ok}>{result.status}</span>
-				<ApiCodeBlock code={result.body} />
-			</div>
-		{/if}
+		</aside>
 	</div>
 </article>
 
@@ -162,7 +168,48 @@
 		scroll-margin-top: 1.5rem;
 	}
 
+	.endpoint-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 40rem) minmax(0, 40rem);
+		grid-template-areas:
+			'head .'
+			'main aside';
+		column-gap: 2.5rem;
+		row-gap: 1rem;
+		align-items: start;
+
+		@media (max-width: 1200px) {
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				'head'
+				'main'
+				'aside';
+		}
+	}
+
+	.endpoint-main {
+		grid-area: main;
+		min-width: 0;
+	}
+
+	.endpoint-aside {
+		grid-area: aside;
+		min-width: 0;
+		position: sticky;
+		top: calc(var(--nav-h) + 1.5rem);
+
+		& > .ep-h:first-child {
+			margin-top: 0;
+		}
+
+		@media (max-width: 1200px) {
+			position: static;
+			margin-top: 1rem;
+		}
+	}
+
 	.endpoint-head {
+		grid-area: head;
 		display: flex;
 		align-items: center;
 		gap: .8rem;

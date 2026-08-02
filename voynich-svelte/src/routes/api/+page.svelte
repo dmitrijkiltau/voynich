@@ -160,7 +160,7 @@
 	.api-main {
 		min-width: 0;
 		padding: 3rem 3.5rem 2rem;
-		max-width: calc(var(--content-max) + 7rem);
+		max-width: calc(var(--content-max) + 36rem);
 
 		@media (max-width: 1100px) { padding: 2rem 2rem 1.5rem; }
 		@media (max-width: 768px)  { padding: 1.5rem 1rem 1rem; }
