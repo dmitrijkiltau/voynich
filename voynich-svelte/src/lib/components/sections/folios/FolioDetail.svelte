@@ -7,6 +7,7 @@
 
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
   import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+  import { pick } from '$lib/i18n/messages.js';
   import { folioDetailContent } from './folio-detail.content.js';
 
   let {
@@ -89,7 +90,7 @@
       <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
       <dl class="detail-list">
         <dt>{C.fields.registerType}</dt>
-        <dd>{folioData?.registerType ? (REGISTER_LABEL[folioData.registerType] ?? folioData.registerType) : '—'}</dd>
+        <dd>{folioData?.registerType ? pick(REGISTER_LABEL[folioData.registerType] ?? folioData.registerType, getLocale()) : '—'}</dd>
 
         <dt>{C.fields.languageClass}</dt>
         <dd>{folioData?.languageClass ? tt('folioDetail.currier', { class: folioData.languageClass }) : '—'}</dd>
@@ -187,7 +188,7 @@
               <div class="morph-grid">
                 {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
                   <div class="morph-row">
-                    <span class="morph-key">{MORPH_LABELS[key] ?? key.toUpperCase()}</span>
+                    <span class="morph-key">{pick(MORPH_LABELS[key] ?? key.toUpperCase(), getLocale())}</span>
                     <span class="morph-val">{val}</span>
                   </div>
                 {/each}

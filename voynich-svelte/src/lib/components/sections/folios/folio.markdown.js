@@ -3,6 +3,7 @@ import { ST_LABEL } from './folio-register.data.js';
 import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
 import { computeFolioReadability } from '$lib/lexicon-lookup.js';
 import { MORPH_LABELS } from './folio-register.data.js';
+import { pick } from '$lib/i18n/messages.js';
 
 const _folioModules = import.meta.glob('../../../folios/*.json', { eager: true });
 
@@ -99,7 +100,7 @@ export function generateFolioMarkdown(folioId, data) {
     if (ico.plantMorphology) {
       lines.push('**Pflanzenmorphologie:**');
       for (const [key, val] of Object.entries(ico.plantMorphology)) {
-        const label = MORPH_LABELS[key] ?? key.toUpperCase();
+        const label = pick(MORPH_LABELS[key] ?? key.toUpperCase(), 'de');
         lines.push(`- **${label}:** ${val}`);
       }
       lines.push('');

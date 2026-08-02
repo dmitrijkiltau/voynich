@@ -6,7 +6,7 @@ import { CLASSES } from './components/sections/methodology/word-classes.data.js'
 import { COMPARISON } from './components/sections/folios/language-a.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
-import { REFS } from './components/sections/home/references.data.js';
+import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
@@ -20,6 +20,7 @@ import { methodologyContent } from './components/sections/methodology/methodolog
 import { referencesContent } from './components/sections/home/references.content.js';
 import { wordClassesContent } from './components/sections/methodology/word-classes.content.js';
 import { docChrome } from './components/sections/decipherment/doc.chrome.js';
+import { pick } from './i18n/messages.js';
 import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _derivedStats, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
 
 const CUT_SEED = 42;
@@ -72,6 +73,8 @@ export function generateMarkdown(locale = 'de') {
   const RC = referencesContent(locale);
   const WC = wordClassesContent(locale);
 
+  const refs = refsForLocale(locale);
+
   const s = /** @type {string[]} */([]);
   const line = (t = '') => s.push(t);
   const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
@@ -103,7 +106,7 @@ export function generateMarkdown(locale = 'de') {
   line();
   line(L.corrections(STATS.version));
   line();
-  for (const change of STATS.changelog) line(`- ${change}`);
+  for (const change of STATS.changelog) line(`- ${pick(change, locale)}`);
   line();
   h(3, L.keyFindings);
   line();
@@ -427,7 +430,7 @@ export function generateMarkdown(locale = 'de') {
   line();
   line(RC.intro);
   line();
-  for (const ref of REFS) {
+  for (const ref of refs) {
     const badge = ('badge' in ref && ref.badge) ? ` (${ref.badge})` : '';
     h(3, L.refEntryTitle(ref.id, ref.folio, ref.title, badge));
     line();
@@ -441,7 +444,7 @@ export function generateMarkdown(locale = 'de') {
     } else {
       line(`EVA: \`${ref.eva}\``);
       line(`Heb: ${ref.heb}`);
-      line(`DE: ${ref.de}`);
+      line(ref.de);
       line();
     }
     const starsStr = ref.confidenceStars ? ` ${ref.confidenceStars}` : '';

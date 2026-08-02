@@ -10,6 +10,7 @@ import { MAPPING } from '$lib/components/sections/methodology/mapping.data.js';
 import { slide } from 'svelte/transition';
 import { page } from '$app/stores';
 import { getLocale } from '$lib/i18n/locale.svelte.js';
+import { pick } from '$lib/i18n/messages.js';
 import { translatorContent } from './translator.content.js';
 import { toStars } from '$lib';
 import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
@@ -322,9 +323,9 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 					</header>
 
 					<div class="folio-keyboard" role="navigation" aria-labelledby="lbl-folio">
-						{#each FOLIO_PAGES as group (group.label)}
-							<details class="folio-group">
-								<summary class="folio-group-label">{group.label}</summary>
+					{#each FOLIO_PAGES as group (group.q)}
+						<details class="folio-group">
+							<summary class="folio-group-label">{pick(group.label, getLocale())}</summary>
 								<div class="folio-btns">
 									{#each group.pages as page (page)}
 										<Button

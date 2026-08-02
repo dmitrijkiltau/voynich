@@ -1,6 +1,6 @@
 import { getStats, STATS, RULES, LEXICON, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
 import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
-import { REFS } from '$lib/components/sections/home/references.data.js';
+import { refsForLocale } from '$lib/components/sections/home/references.data.js';
 import { linkFor } from '$lib/i18n/link.js';
 
 const M = {
@@ -50,7 +50,7 @@ const M = {
 		en: () => `Analyzed folios: ${STATS.foliosAnalyzed} / ${STATS.foliosTotal} (${STATS.folioCoverage}%)`,
 		de: () => `Analysierte Folios: ${STATS.foliosAnalyzed} / ${STATS.foliosTotal} (${STATS.folioCoverage}%)`,
 	},
-	folioGroups: { en: () => `Folio groups: ${FOLIO_SECTIONS.join(', ')}`, de: () => `Foliogruppen: ${FOLIO_SECTIONS.join(', ')}` },
+	folioGroups: { en: () => `Folio groups: ${FOLIO_SECTIONS.map(s => s.en).join(', ')}`, de: () => `Foliogruppen: ${FOLIO_SECTIONS.map(s => s.de).join(', ')}` },
 	allFolios: { en: '## All folios', de: '## Alle Folios' },
 	resources: { en: '## Important resources', de: '## Wichtige Ressourcen' },
 	grammarRules: { en: () => `Grammar rules: ${RULES.filter((/** @type {any} */ r) => !r.candidate).length} validated rules`, de: () => `Grammatikregeln: ${RULES.filter((/** @type {any} */ r) => !r.candidate).length} validierte Regeln` },
@@ -76,6 +76,7 @@ export function GET({ url }) {
 	const link = (canonical) => linkFor(locale, canonical);
 
 	const folioLinks = FOLIO_PAGES.flatMap(p => p.pages.map(id => `[${id}](${origin}${link('/folio/')}${id})`)).join(', ');
+	const refs = refsForLocale(locale);
 
 	const body = [
 		pick(M.title),
@@ -116,8 +117,8 @@ export function GET({ url }) {
 		...OPEN_PROBLEMS.map(p => `- ${p.title} (${p.severity}): ${p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}`),
 		'',
 		pick(M.references),
-		...REFS.slice(0, 30).map(r => `- ${r.title} (${r.folio}): ${r.note}`),
-		REFS.length > 30 ? pick(M.moreRefs)(REFS.length - 30) : '',
+		...refs.slice(0, 30).map(r => `- ${r.title} (${r.folio}): ${r.note}`),
+		refs.length > 30 ? pick(M.moreRefs)(refs.length - 30) : '',
 	].filter(Boolean).join('\n');
 
 	return new Response(body, {

@@ -154,7 +154,16 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
 const _compact     = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 
-export const FOLIO_SECTIONS = ['Kräuter A', 'Kräuter B', 'Astronomisch', 'Zodiak', 'Biologisch', 'Pharmazeutisch', 'Rezepte'];
+/** @type {Array<{ de: string, en: string }>} */
+export const FOLIO_SECTIONS = [
+  { de: 'Kräuter A',     en: 'Herbal A' },
+  { de: 'Kräuter B',     en: 'Herbal B' },
+  { de: 'Astronomisch',  en: 'Astronomical' },
+  { de: 'Zodiak',        en: 'Zodiac' },
+  { de: 'Biologisch',    en: 'Biological' },
+  { de: 'Pharmazeutisch', en: 'Pharmaceutical' },
+  { de: 'Rezepte',       en: 'Recipes' },
+];
 
 export const PAGE_KICKER = `Voynich-Manuskript · Version ${version}`;
 
@@ -162,7 +171,10 @@ export const STATS = {
   version,
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
-    'Verbesserung der Grammatikregeln und der Lexikonzuordnung mithilfe von c-Bank-Ligatur-Clustern und der Zählung von Vorkommen',
+    {
+      de: 'Verbesserung der Grammatikregeln und der Lexikonzuordnung mithilfe von c-Bank-Ligatur-Clustern und der Zählung von Vorkommen',
+      en: 'Improved grammar rules and lexicon mapping using c-bank ligature clusters and occurrence counting',
+    },
 	],
   date: 'August 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,

@@ -96,21 +96,23 @@ export const totals = (() => {
   };
 })();
 
-export const REGISTER_LABEL = /** @type {Record<string,string>} */ ({
-  herbal:             'Herbal',
-  'herbal-schematic': 'Herbal (schematisch)',
-  astronomical:       'Astronomisch',
-  zodiac:             'Zodiak',
-  balneological:      'Balneologisch',
-  pharmaceutical:     'Pharmazeutisch',
-  declarative:        'Deklarativ',
-  cosmological:       'Kosmologisch',
-});
+/** @type {Record<string, { de: string, en: string }>} */
+export const REGISTER_LABEL = {
+  herbal:             { de: 'Herbal',                 en: 'Herbal' },
+  'herbal-schematic': { de: 'Herbal (schematisch)',   en: 'Herbal (schematic)' },
+  astronomical:       { de: 'Astronomisch',           en: 'Astronomical' },
+  zodiac:             { de: 'Zodiak',                 en: 'Zodiac' },
+  balneological:      { de: 'Balneologisch',          en: 'Balneological' },
+  pharmaceutical:     { de: 'Pharmazeutisch',         en: 'Pharmaceutical' },
+  declarative:        { de: 'Deklarativ',             en: 'Declarative' },
+  cosmological:       { de: 'Kosmologisch',           en: 'Cosmological' },
+};
 
-export const MORPH_LABELS = /** @type {Record<string,string>} */ ({
-  radix:       'RADIX',
-  caulis:      'CAULIS',
-  folia:       'FOLIA',
-  flosFructus: 'FLOS/FRUCTUS',
-  coloring:    'Färbung',
-});
+/** @type {Record<string, { de: string, en: string }>} */
+export const MORPH_LABELS = {
+  radix:       { de: 'RADIX',        en: 'RADIX' },
+  caulis:      { de: 'CAULIS',       en: 'CAULIS' },
+  folia:       { de: 'FOLIA',        en: 'FOLIA' },
+  flosFructus: { de: 'FLOS/FRUCTUS', en: 'FLOS/FRUCTUS' },
+  coloring:    { de: 'Färbung',      en: 'Coloration' },
+};

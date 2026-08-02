@@ -6,7 +6,7 @@ import { CLASSES } from './components/sections/methodology/word-classes.data.js'
 import { COMPARISON } from './components/sections/folios/language-a.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
-import { REFS } from './components/sections/home/references.data.js';
+import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
@@ -23,8 +23,9 @@ function limitFolios(s, max = 3) {
 /**
  * Shared data preparation for the Voynich document page and markdown export.
  * Returns a normalized data object consumed by both renderers.
+ * @param {'en'|'de'} [locale]
  */
-export function buildDocumentData() {
+export function buildDocumentData(locale = 'de') {
   const lexicalEntries = _allLexEntries.map(e => ({
     eva: e.eva,
     heb: e.heb,
@@ -94,7 +95,7 @@ export function buildDocumentData() {
       overAbbruch, inWarnzone, inZielkorr, abstandRaw,
       deltaH_total, deltaH_bias, deltaH_grammatik,
     },
-    refs: REFS.map(ref => ({
+    refs: refsForLocale(locale).map(ref => ({
       id: ref.id, folio: ref.folio, title: ref.title,
       badge: ('badge' in ref && ref.badge) ? ` (${ref.badge})` : '',
       heb: ref.sides ? ref.sides.map(s => `${s.heb}: ${s.de}`).join('; ') : (ref.heb || ''),

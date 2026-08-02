@@ -3,6 +3,7 @@
   import { quires, totals } from './folio-register.data.js';
   import { folioRegisterContent } from './folio-register.content.js';
   import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+  import { pick } from '$lib/i18n/messages.js';
 
   const C = $derived(folioRegisterContent(getLocale()));
 </script>
@@ -65,7 +66,7 @@
           <div class="fr-quire-meta">
             <span class="fr-roman">{q.roman}</span>
             {#if q.glyph}<span class="fr-glyph">{q.glyph}</span>{/if}
-            <span class="fr-quire-label">{q.label}</span>
+            <span class="fr-quire-label">{pick(q.label, getLocale())}</span>
           </div>
           <span class="fr-fraction">{q.transcribed}/{q.analyzable}</span>
         </div>

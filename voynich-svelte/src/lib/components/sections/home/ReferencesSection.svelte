@@ -1,5 +1,5 @@
 <script>
-	import { REFS } from './references.data.js';
+	import { refsForLocale } from './references.data.js';
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
@@ -9,6 +9,7 @@
 	import { referencesContent } from './references.content.js';
 
 	const C = $derived(referencesContent(getLocale()));
+	const refs = $derived(refsForLocale(getLocale()));
 
 	let { onInsert } = $props();
 
@@ -24,7 +25,7 @@
 	}
 </script>
 
-{#snippet renderItem(/** @type {typeof REFS[number]} */ ref)}
+{#snippet renderItem(/** @type {ReturnType<typeof refsForLocale>[number]} */ ref)}
 	<div class="ref-item">
 		<Box variant={ref.color} class="ref-card">
 			<div class="ref-head">
@@ -74,11 +75,11 @@
 	<p>{C.intro}</p>
 
 	<div class="screen-view">
-		<Carousel items={REFS} {renderItem} />
+		<Carousel items={refs} {renderItem} />
 	</div>
 
 	<div class="print-view">
-		{#each REFS as ref (ref.id)}
+		{#each refs as ref (ref.id)}
 			{@render renderItem(ref)}
 		{/each}
 	</div>

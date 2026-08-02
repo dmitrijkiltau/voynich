@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { FOLIO_PAGES } from '$lib';
+import { pick } from '$lib/i18n/messages.js';
 import { version } from '../../../../package.json';
 
 /** @param {URL} url */
@@ -24,7 +25,10 @@ export function GET({ url }) {
 		}
 	}
 
-	return json({ version, count: data.length, data }, {
+	// Keep the API payload shape stable: `label` stays a plain string (German).
+	const payload = data.map(q => ({ ...q, label: pick(q.label, 'de') }));
+
+	return json({ version, count: payload.length, data: payload }, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }
