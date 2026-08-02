@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { goto } from '$app/navigation';
 	import { browser } from '$app/environment';
+	import { page } from '$app/stores';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
 	import CookieConsent from '$lib/components/CookieConsent.svelte';
@@ -21,6 +22,8 @@
 
 	let scrollProgress = $state(0);
 	let paletteOpen = $state(false);
+
+	const isFolioDetail = $derived($page.url.pathname.startsWith('/folio/'));
 
 	$effect(() => {
 		setLocale(data.locale);
@@ -67,7 +70,9 @@
 
 <FloatingEvaBar bind:input={evaBar.text} hidden={evaBar.hidden} {onTranslate} />
 
-<CookieConsent />
+{#if !isFolioDetail}
+	<CookieConsent />
+{/if}
 
 <style>
 	.reading-progress {
