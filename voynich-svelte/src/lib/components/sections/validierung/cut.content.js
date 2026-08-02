@@ -31,6 +31,53 @@ export const CUT_CONTENT = {
       warn: (/** @type {number} */ m) => `⚠ TopGap-Median ${m} — Warnzone (15–20): Tendenz zur Eindeutigkeit, aber noch kein klarer Zielkorridor.`,
       ok:   (/** @type {number} */ m, /** @type {number} */ n) => `✓ Phase-1-Zielkorridor erreicht (TopGap-Median ${m} > 20, N=${n} ≥ 300) — erfüllt das Phase-1-Kriterium. OP5 gilt erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.`,
     },
+    // Diese Rohmetrik vermischt Abdeckung (Tokens ohne Lesart) und Buchungsredundanz
+    // (mehrfache Ableitungen derselben Morphemkette) mit echter Mehrdeutigkeit —
+    // siehe OP5-Audit 2026-08-01. Referenzkennzahl für OP5 ist die kollabierte
+    // Exklusivitätsquote unten, nicht dieser TopGap-Median.
+    rawCaveat: '↓ Diese Rohmetrik vermischt Abdeckung und Buchungsredundanz mit echter Mehrdeutigkeit — die maßgebliche OP5-Kennzahl ist die Exklusivitätsquote nach Lesarten-Kollaps unten.',
+  },
+  // Lesarten-Kollaps (OP5-Audit 2026-08-01): Mehrfache Ableitungen derselben
+  // Morphemkette fassen sich zu einer Lesart zusammen, bevor TopGap/Exklusivität
+  // gemessen werden — Kandidaten ohne jede Lesart zählen als Abdeckungslücke,
+  // nicht als Mehrdeutigkeit. Siehe cut.utils.js collapseReadings/classifyReading.
+  collapsed: {
+    heading: 'Lesarten-Kollaps (nach Morphemketten-Identität) — OP5-Referenzkennzahl',
+    thresholds: {
+      fail:   'Kritisch < 60 %',
+      warn:   'Warnzone 60–80 %',
+      target: 'Zielkorridor ≥ 80 % bei TopGap > 20 (N ≥ 1000)',
+    },
+    statLabels: {
+      coverage:         'Abdeckung (≥ 1 Lesart)',
+      exclusivityRate:  'Exklusivitätsquote',
+      topGapMedian:     'TopGap-Median (kollabiert)',
+      top1Quote:        'Top-1-Quote (kollabiert)',
+      ambiguityIndex:   'Ambiguitätsindex (kollabiert)',
+    },
+    classLabels: {
+      EINDEUTIG:          'eindeutig',
+      GLOSSENGLEICH:      'glossengleich',
+      KONNEKTIV_FALLBACK: 'konnektiv-fallback',
+      ECHT:               'echt konkurrierend',
+    },
+    verdicts: {
+      fail: (/** @type {number} */ r) => `⚠ Exklusivitätsquote ${r} % — kritisch (< 60 %): auch nach Kollaps konkurrieren zu viele Lesarten.`,
+      warn: (/** @type {number} */ r, /** @type {number} */ m) => `⚠ Exklusivitätsquote ${r} % / TopGap-Median ${m} — noch unter dem OP5-Zielkorridor (≥ 80 % bei > 20).`,
+      ok:   (/** @type {number} */ r, /** @type {number} */ m) => `✓ Zielkorridor erreicht (Exklusivitätsquote ${r} % ≥ 80, TopGap-Median ${m} > 20).`,
+    },
+    // Separat von fail/warn/ok oben: die Rate kann den Zielkorridor treffen, auch
+    // wenn N (noch) unter der OP5-Mindestgröße liegt — dann ist die Zahl gut, aber
+    // noch nicht zitierfähig. Beide Aussagen dürfen nicht in einem Verdict vermischt
+    // werden (siehe OP5-Audit 2026-08-01, Reproduzierbarkeits-Korrektur). Als
+    // {prefix, minN, suffix}-Teile statt fertigem String, damit die Zahlen im
+    // Template als eigene Mono-Spans gerendert werden können.
+    notCitable: {
+      prefix: 'Noch nicht zitierfähig: N=',
+      mid: ' analysierbar liegt unter der OP5-Mindestgröße von ',
+      minN: '1000',
+      suffix: '.',
+    },
   },
   baseline: {
     label:   'Vergleich',

@@ -283,6 +283,168 @@ export function seededSample(pool, n, rng = Math.random) {
 	return arr.slice(0, take);
 }
 
+// ---------------------------------------------------------------------------
+// Lesarten-Kollaps (OP5-Audit 2026-08-01, port of scripts/audit_tools/cut.py
+// collapse_readings/classify). Two derivations that resolve to the same
+// morpheme chain are a bookkeeping duplicate, not a competing reading — e.g.
+// `l-` + `chedy` (morph "k- + dy") collapses onto `lchedy` (morph "l- + k- +
+// dy"), and `op-chey` re-merges with `o-p-chey` instead of scoring as two
+// candidates. Stage 1 only (mechanical, morph-field driven) — cut.py's stage 2
+// (declared allomorphy) is a judgment call and intentionally not ported here.
+// ---------------------------------------------------------------------------
+
+const PREFIX_ATOMS = new Set(['op', 'of', 'qo', 'd', 'o', 'l', 'k', 'y', 't', 'p']);
+const PREFIX_ATOMS_ORD = [...PREFIX_ATOMS].sort((a, b) => b.length - a.length);
+
+/**
+ * 'ol' -> ['o','l'], 'yt' -> ['y','t']; unrecognized strings pass through unchanged.
+ * @param {string} p
+ * @returns {string[]}
+ */
+function atomizePrefix(p) {
+	if (!p) return [];
+	if (PREFIX_ATOMS.has(p)) return [p];
+	let rest = p;
+	const out = [];
+	while (rest) {
+		const atom = PREFIX_ATOMS_ORD.find(a => rest.startsWith(a));
+		if (!atom) return [p];
+		out.push(atom);
+		rest = rest.slice(atom.length);
+	}
+	return out;
+}
+
+/**
+ * Re-merge o+p / o+f back into the R41 shell op-/of- (Slot 0, R48) so
+ * `op-chey` and `o-p-chey` collapse onto the same chain instead of competing.
+ * @param {string[]} parts
+ * @returns {string[]}
+ */
+function remergeAtoms(parts) {
+	const out = [];
+	let i = 0;
+	while (i < parts.length) {
+		if (i + 1 < parts.length && parts[i] === 'o' && (parts[i + 1] === 'p' || parts[i + 1] === 'f')) {
+			out.push('o' + parts[i + 1]);
+			i += 2;
+		} else {
+			out.push(parts[i]);
+			i += 1;
+		}
+	}
+	return out;
+}
+
+/**
+ * Resolve a root recursively via its `morph` field into individual morphemes.
+ * @param {string} root
+ * @param {Map<string, any>} lexiconIndex
+ * @param {Map<string, string>} aliasMap
+ * @param {number} [depth]
+ * @returns {string[]}
+ */
+function expandRoot(root, lexiconIndex, aliasMap, depth = 0) {
+	if (!root) return [];
+	const entry = lexiconIndex.get(root) ?? lexiconIndex.get(aliasMap.get(root) ?? '');
+	if (!entry || depth > 3) return [root];
+	const morph = entry.morph ?? '';
+	if (!morph.includes('+')) return [entry.eva];
+	const parts = [];
+	for (const raw of morph.split('+')) {
+		const seg = raw.trim().replace(/^-+|-+$/g, '');
+		if (!seg || seg === 'Ø') continue;
+		for (const a of atomizePrefix(seg)) {
+			if (a !== entry.eva && lexiconIndex.has(a)) {
+				parts.push(...expandRoot(a, lexiconIndex, aliasMap, depth + 1));
+			} else {
+				parts.push(a);
+			}
+		}
+	}
+	return parts.length ? parts : [entry.eva];
+}
+
+/**
+ * Canonical morpheme chain of a candidate (Stage 1). Two candidates with the
+ * same chain are the same reading.
+ * @param {Candidate} cand
+ * @param {Map<string, any>} lexiconIndex
+ * @param {Map<string, string>} aliasMap
+ * @returns {string}
+ */
+function morphChain(cand, lexiconIndex, aliasMap) {
+	const parts = [
+		...atomizePrefix(cand.prefix),
+		...expandRoot(cand.root, lexiconIndex, aliasMap),
+	];
+	if (cand.suffix) parts.push(cand.suffix);
+	return remergeAtoms(parts.filter(Boolean)).join('·');
+}
+
+const GLOSS_STOP = new Set([
+	'der', 'die', 'das', 'dem', 'den', 'und', 'von', 'auf', 'zu', 'für', 'wie',
+	'als', 'ein', 'eine', 'im', 'in', 'am', 'bei', 'kurzform', 'basisform',
+	'langform', 'variante',
+]);
+
+/**
+ * Content words of a gloss (bracketed asides stripped), for the glossengleich check.
+ * @param {string} [de]
+ * @returns {Set<string>}
+ */
+function glossTokens(de) {
+	const cleaned = (de ?? '').replace(/\([^)]*\)/g, ' ');
+	const words = cleaned.toLowerCase().split(/[^\wäöüßÄÖÜ]+/).filter(w => w.length > 2 && !GLOSS_STOP.has(w));
+	return new Set(words);
+}
+
+/**
+ * Collapse candidates with an identical morpheme chain into one reading (the
+ * highest-scoring representative wins). Order stays score-descending.
+ * @param {Candidate[]} candidates
+ * @param {Map<string, any>} lexiconIndex
+ * @param {Map<string, string>} aliasMap
+ * @returns {Candidate[]}
+ */
+export function collapseReadings(candidates, lexiconIndex, aliasMap) {
+	/** @type {Map<string, Candidate>} */
+	const best = new Map();
+	/** @type {string[]} */
+	const order = [];
+	for (const c of candidates) {
+		const key = morphChain(c, lexiconIndex, aliasMap);
+		const existing = best.get(key);
+		if (!existing) {
+			best.set(key, c);
+			order.push(key);
+		} else if (c.score > existing.score) {
+			best.set(key, c);
+		}
+	}
+	return order.map(k => /** @type {Candidate} */ (best.get(k))).sort((a, b) => b.score - a.score);
+}
+
+/**
+ * @typedef {'OHNE_LESART' | 'EINDEUTIG' | 'GLOSSENGLEICH' | 'KONNEKTIV_FALLBACK' | 'ECHT'} ReadingClass
+ */
+
+/**
+ * Classify the residual ambiguity of an (already collapsed) candidate list.
+ * @param {Candidate[]} candidates
+ * @returns {ReadingClass}
+ */
+export function classifyReading(candidates) {
+	if (candidates.length === 0) return 'OHNE_LESART';
+	if (candidates.length === 1) return 'EINDEUTIG';
+	const [a, b] = candidates;
+	if (a.root === '' || b.root === '') return 'KONNEKTIV_FALLBACK';
+	const deA = glossTokens(a.entry?.de ?? a.de);
+	const deB = glossTokens(b.entry?.de ?? b.de);
+	for (const w of deA) if (deB.has(w)) return 'GLOSSENGLEICH';
+	return 'ECHT';
+}
+
 /**
  * @typedef {{ token: string, candidates: Candidate[], metrics: { candidateCount: number, topGap: number } }} TokenResult
  * @typedef {{
@@ -293,8 +455,67 @@ export function seededSample(pool, n, rng = Math.random) {
  *   top1Quote: number,
  *   ambiguityIndex: number,
  *   hotspotRules: { id: string, count: number }[],
+ *   coverage: number,
+ *   readableSampleSize: number,
+ *   exclusivityRate: number,
+ *   topGapMedianCollapsed: number,
+ *   top1QuoteCollapsed: number,
+ *   ambiguityIndexCollapsed: number,
+ *   classes: Record<ReadingClass, number>,
  * }} CutProtocolResult
  */
+
+/**
+ * Median TopGap over the collapsed, analyzable (readable) tokens, plus the
+ * coverage/exclusivity split — see collapseReadings/classifyReading above.
+ * @param {TokenResult[]} perToken
+ * @param {Map<string, any>} lexiconIndex
+ * @param {Map<string, string>} aliasMap
+ * @returns {{
+ *   coverage: number, readableSampleSize: number, exclusivityRate: number,
+ *   topGapMedianCollapsed: number, top1QuoteCollapsed: number,
+ *   ambiguityIndexCollapsed: number, classes: Record<ReadingClass, number>,
+ * }}
+ */
+function computeCollapsedMetrics(perToken, lexiconIndex, aliasMap) {
+	/** @type {Record<ReadingClass, number>} */
+	const classes = { OHNE_LESART: 0, EINDEUTIG: 0, GLOSSENGLEICH: 0, KONNEKTIV_FALLBACK: 0, ECHT: 0 };
+	/** @type {number[]} */
+	const readableGaps = [];
+	/** @type {number[]} */
+	const readableCandidateCounts = [];
+	let exclusive = 0;
+
+	for (const t of perToken) {
+		const collapsed = collapseReadings(t.candidates, lexiconIndex, aliasMap);
+		const cls = classifyReading(collapsed);
+		classes[cls] += 1;
+		if (cls === 'OHNE_LESART') continue;
+		if (cls !== 'ECHT') exclusive += 1;
+		const m = computeMetrics(collapsed);
+		readableGaps.push(m.topGap);
+		readableCandidateCounts.push(m.candidateCount);
+	}
+
+	const sortedGaps = readableGaps.slice().sort((a, b) => a - b);
+	const mid = Math.floor(sortedGaps.length / 2);
+	const topGapMedianCollapsed = sortedGaps.length === 0 ? 0
+		: sortedGaps.length % 2 ? sortedGaps[mid]
+		: (sortedGaps[mid - 1] + sortedGaps[mid]) / 2;
+
+	const nr = readableGaps.length;
+	return {
+		coverage: perToken.length ? +(nr / perToken.length * 100).toFixed(0) : 0,
+		readableSampleSize: nr,
+		exclusivityRate: nr ? +(exclusive / nr * 100).toFixed(0) : 0,
+		topGapMedianCollapsed: +topGapMedianCollapsed.toFixed(1),
+		top1QuoteCollapsed: nr ? +(readableGaps.filter(g => g > 20).length / nr * 100).toFixed(0) : 0,
+		ambiguityIndexCollapsed: nr
+			? +(readableCandidateCounts.reduce((a, c) => a + c, 0) / nr).toFixed(1)
+			: 0,
+		classes,
+	};
+}
 
 /**
  * Scores an already-sampled token array (extracted from runCutProtocol so callers that
@@ -338,6 +559,8 @@ export function scoreSampledTokens(sampled, lexicon) {
 		.slice(0, 5)
 		.map(([id, count]) => ({ id, count }));
 
+	const collapsedMetrics = computeCollapsedMetrics(perToken, lexiconIndex, ALIAS_MAP);
+
 	return {
 		perToken,
 		sampleSize: perToken.length,
@@ -346,6 +569,7 @@ export function scoreSampledTokens(sampled, lexicon) {
 		top1Quote: +top1Quote.toFixed(0),
 		ambiguityIndex: +ambiguityIndex.toFixed(1),
 		hotspotRules,
+		...collapsedMetrics,
 	};
 }
 
@@ -373,4 +597,33 @@ export function op5Verdict(topGapMedian, sampleSize) {
 	if (topGapMedian <= 15) return 'fail';
 	if (topGapMedian > 20 && sampleSize >= 300) return 'ok';
 	return 'warn';
+}
+
+/**
+ * OP5's revised closure condition part (a), evaluated on the metric alone —
+ * post-collapse exclusivityRate/topGapMedian over analyzable (readable)
+ * tokens (see open-problems.data.js OP5 hypothesis, 2026-08-01 audit).
+ * Deliberately independent of sample size: a small-N run can still show a
+ * genuinely strong or weak rate, it just isn't citable yet — see
+ * `op5CollapsedCitable` for that separate, orthogonal check.
+ * @param {number} exclusivityRate
+ * @param {number} topGapMedianCollapsed
+ * @returns {'ok' | 'warn' | 'fail'}
+ */
+export function op5VerdictCollapsed(exclusivityRate, topGapMedianCollapsed) {
+	if (exclusivityRate >= 80 && topGapMedianCollapsed > 20) return 'ok';
+	if (exclusivityRate < 60 || topGapMedianCollapsed <= 15) return 'fail';
+	return 'warn';
+}
+
+/**
+ * OP5's revised closure condition part (a)'s N-requirement: the audit's
+ * three-part condition needs readableSampleSize >= 1000 before the rate
+ * above is citable as an OP5 status, independent of whether that rate is
+ * good or bad.
+ * @param {number} readableSampleSize
+ * @returns {boolean}
+ */
+export function op5CollapsedCitable(readableSampleSize) {
+	return readableSampleSize >= 1000;
 }

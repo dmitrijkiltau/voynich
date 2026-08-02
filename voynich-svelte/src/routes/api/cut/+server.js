@@ -3,7 +3,7 @@ import { LEXICON } from '$lib';
 import { TOKEN_INDEX, PARAGRAPH_POOL } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { RULES } from '$lib/components/sections/grammar/grammar-rules.data.js';
 import { createRng } from '$lib/components/sections/home/gibberish.utils.js';
-import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
+import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from '$lib/components/sections/validierung/cut.utils.js';
 import { runGenerativeCutProtocol } from '$lib/components/sections/validierung/cut-generative.utils.js';
 import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from '$lib/components/sections/validierung/cut-sequential.utils.js';
 import { version } from '../../../../package.json';
@@ -11,6 +11,7 @@ import { version } from '../../../../package.json';
 const MIN_SAMPLE = 50;
 const MAX_SAMPLE = 1000;
 const DEFAULT_SAMPLE = 300;
+const DEFAULT_SEED = 42;
 const CACHE_MAX = 50;
 
 /** @type {Map<string, {
@@ -63,6 +64,18 @@ function buildResponse(seed, sampleSize, perToken) {
 			distinctTypeCount: phase1.distinctTypeCount,
 			hotspotRules: phase1.hotspotRules,
 			verdict: op5Verdict(phase1.topGapMedian, phase1.sampleSize),
+			// Lesarten-Kollaps (OP5-Audit 2026-08-01): coverage/exclusivityRate are
+			// measured over analyzable tokens only, separately from the raw
+			// topGapMedian above — see cut.utils.js collapseReadings/classifyReading.
+			coverage: phase1.coverage,
+			readableSampleSize: phase1.readableSampleSize,
+			exclusivityRate: phase1.exclusivityRate,
+			topGapMedianCollapsed: phase1.topGapMedianCollapsed,
+			top1QuoteCollapsed: phase1.top1QuoteCollapsed,
+			ambiguityIndexCollapsed: phase1.ambiguityIndexCollapsed,
+			classes: phase1.classes,
+			verdictCollapsed: op5VerdictCollapsed(phase1.exclusivityRate, phase1.topGapMedianCollapsed),
+			collapsedCitable: op5CollapsedCitable(phase1.readableSampleSize),
 			perToken: perToken ? phase1.perToken : [],
 		},
 		phase2: {
@@ -110,7 +123,10 @@ function parseParams(url) {
 			return json({ error: 'seed must be a number' }, { status: 400 });
 		}
 	} else {
-		seed = Date.now();
+		// Fixed default (OP5-Audit 2026-08-01): a timestamp default made every
+		// unparameterized call non-reproducible and non-citable — three calls
+		// within one minute previously returned different verdicts.
+		seed = DEFAULT_SEED;
 	}
 
 	const perToken = url.searchParams.get('perToken') !== 'false';

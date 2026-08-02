@@ -3,7 +3,7 @@
 	import { LEXICON, STATS, toStars } from '$lib';
 	import { TOKEN_INDEX, PARAGRAPH_POOL } from '../lexicon/lexicon.meta.js';
 	import { createRng } from '../home/gibberish.utils.js';
-	import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './cut.utils.js';
+	import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from './cut.utils.js';
 	import { runGenerativeCutProtocol, computeRuleCoverage } from './cut-generative.utils.js';
 	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
@@ -25,7 +25,7 @@
 	let sequentialResult = $state(/** @type {ReturnType<typeof runSequentialCutProtocol> | null} */ (null));
 	let protocolDone    = $state(false);
 	let protocolDate    = $state('');
-	let baseline = $state(/** @type {null|{ topGapMedian: number, top1Quote: number, ambiguityIndex: number, sampleSize: number, date: string }} */ (null));
+	let baseline = $state(/** @type {null|{ topGapMedian: number, top1Quote: number, ambiguityIndex: number, sampleSize: number, date: string, coverage: number, exclusivityRate: number, topGapMedianCollapsed: number }} */ (null));
 	let expandedRow = $state(-1);
 	let expandedGenRow = $state(-1);
 	let expandedSeqRow = $state(-1);
@@ -57,6 +57,9 @@
 				ambiguityIndex: protocolResult.ambiguityIndex,
 				sampleSize: protocolResult.sampleSize,
 				date: protocolDate,
+				coverage: protocolResult.coverage,
+				exclusivityRate: protocolResult.exclusivityRate,
+				topGapMedianCollapsed: protocolResult.topGapMedianCollapsed,
 			}));
 		} catch (_e) { /* sessionStorage may be unavailable */ }
 	}
@@ -64,6 +67,10 @@
 	onMount(() => runProtocol());
 
 	const verdict = $derived(protocolResult ? op5Verdict(protocolResult.topGapMedian, protocolResult.sampleSize) : null);
+	const verdictCollapsed = $derived(protocolResult
+		? op5VerdictCollapsed(protocolResult.exclusivityRate, protocolResult.topGapMedianCollapsed)
+		: null);
+	const collapsedCitable = $derived(protocolResult ? op5CollapsedCitable(protocolResult.readableSampleSize) : true);
 
 	$effect(() => {
 		if (!verdict) return;
@@ -187,6 +194,64 @@
 					{/if}
 				</div>
 
+				<p class="raw-caveat">{C.protocol.rawCaveat}</p>
+
+				<div class="collapsed-heading">{C.collapsed.heading}</div>
+				<div class="threshold-bar">
+					<span class="thr thr-fail">{C.collapsed.thresholds.fail}</span>
+					<span class="thr-sep">·</span>
+					<span class="thr thr-warn">{C.collapsed.thresholds.warn}</span>
+					<span class="thr-sep">·</span>
+					<span class="thr thr-ok">{C.collapsed.thresholds.target}</span>
+				</div>
+
+				<div class="protocol-body protocol-body--spaced collapsed-body">
+					<div class="stats-grid">
+						<div class="box hl stat-main"
+							class:stat-fail={verdictCollapsed === 'fail'}
+							class:stat-warn={verdictCollapsed === 'warn'}
+						>
+							<div class="box-title">{C.collapsed.statLabels.exclusivityRate}</div>
+							<div class="stat-rate"
+								class:rate-fail={verdictCollapsed === 'fail'}
+								class:rate-warn={verdictCollapsed === 'warn'}
+							>{protocolResult.exclusivityRate} %</div>
+						</div>
+
+						<StatGrid columns={2} items={[
+							{ value: `${protocolResult.coverage} % (N=${protocolResult.readableSampleSize})`, label: C.collapsed.statLabels.coverage, small: true },
+							{ value: protocolResult.topGapMedianCollapsed, label: C.collapsed.statLabels.topGapMedian },
+							{ value: `${protocolResult.top1QuoteCollapsed} %`, label: C.collapsed.statLabels.top1Quote },
+							{ value: protocolResult.ambiguityIndexCollapsed, label: C.collapsed.statLabels.ambiguityIndex },
+						]} />
+					</div>
+
+					<p class="class-breakdown">
+						{#each Object.entries(C.collapsed.classLabels) as [key, label], i (key)}
+							{#if i > 0}<span class="breakdown-sep"> · </span>{/if}{label} <span class="mono-num">{protocolResult.classes[/** @type {keyof typeof protocolResult.classes} */ (key)]}</span>
+						{/each}
+					</p>
+				</div>
+
+				<div class="proto-verdict"
+					class:verdict-fail={verdictCollapsed === 'fail'}
+					class:verdict-warn={verdictCollapsed === 'warn'}
+				>
+					{#if verdictCollapsed === 'fail'}
+						{C.collapsed.verdicts.fail(protocolResult.exclusivityRate)}
+					{:else if verdictCollapsed === 'warn'}
+						{C.collapsed.verdicts.warn(protocolResult.exclusivityRate, protocolResult.topGapMedianCollapsed)}
+					{:else}
+						{C.collapsed.verdicts.ok(protocolResult.exclusivityRate, protocolResult.topGapMedianCollapsed)}
+					{/if}
+				</div>
+
+				{#if !collapsedCitable}
+					<div class="citability-note">
+						{C.collapsed.notCitable.prefix}<span class="mono-num">{protocolResult.readableSampleSize}</span>{C.collapsed.notCitable.mid}<span class="mono-num">{C.collapsed.notCitable.minN}</span>{C.collapsed.notCitable.suffix}
+					</div>
+				{/if}
+
 				{#if baseline}
 					<div class="baseline-section">
 						<span class="lbl-xs">{C.baseline.label}</span>
@@ -196,6 +261,11 @@
 								<tr><td>{C.protocol.statLabels.topGapMedian}</td><td class="ds-val">{baseline.topGapMedian}</td></tr>
 								<tr><td>{C.protocol.statLabels.top1Quote}</td><td class="ds-val">{baseline.top1Quote} %</td></tr>
 								<tr><td>{C.protocol.statLabels.ambiguityIndex}</td><td class="ds-val">{baseline.ambiguityIndex}</td></tr>
+								{#if baseline.coverage !== undefined}
+									<tr><td>{C.collapsed.statLabels.coverage}</td><td class="ds-val">{baseline.coverage} %</td></tr>
+									<tr><td>{C.collapsed.statLabels.exclusivityRate}</td><td class="ds-val">{baseline.exclusivityRate} %</td></tr>
+									<tr><td>{C.collapsed.statLabels.topGapMedian}</td><td class="ds-val">{baseline.topGapMedianCollapsed}</td></tr>
+								{/if}
 							</tbody>
 						</table>
 					</div>
@@ -471,6 +541,51 @@
 
 	:global(.stat-cells--phase2) {
 		flex: 1 1 100%;
+	}
+
+	.raw-caveat {
+		padding: .5rem .9rem 0;
+		font-size: var(--text-xs);
+		font-style: italic;
+		color: var(--ink-f);
+		margin: 0;
+	}
+
+	.collapsed-heading {
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		letter-spacing: .1em;
+		color: var(--red-dk);
+		padding: .9rem .9rem 0;
+	}
+
+	.collapsed-body {
+		border-top: 1px solid var(--parch-dk);
+	}
+
+	.class-breakdown {
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+		margin: .6rem 0 0;
+	}
+
+	.breakdown-sep {
+		color: var(--ink-f);
+		opacity: .5;
+	}
+
+	.mono-num {
+		font-family: var(--font-mono);
+		color: var(--ink-l);
+	}
+
+	.citability-note {
+		padding: .5rem .9rem;
+		font-size: var(--text-xs);
+		font-style: italic;
+		color: var(--ink-f);
+		background: color-mix(in srgb, var(--ink-f) 5%, transparent);
+		border-top: 1px solid var(--parch-dk);
 	}
 
 	/* ── Results table ──────────────────────────────────── */
