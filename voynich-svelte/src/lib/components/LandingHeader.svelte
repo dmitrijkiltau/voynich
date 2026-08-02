@@ -3,11 +3,16 @@
 	import { page } from '$app/stores';
 	import { getNavTree } from '$lib/components/nav.data.js';
 	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
+	import { sidebar } from '$lib/sidebar.svelte.js';
 	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
+	import ValidationSidebar from '$lib/components/sections/validierung/ValidationSidebar.svelte';
+	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
 
 	let menuOpen = $state(false);
 
 	const NAV_ROUTES = $derived(getNavTree(getLocale()).filter((item) => item.href !== link('/')));
+
+	const hasSidebar = $derived(sidebar.page === 'validation' || sidebar.page === 'api');
 
 	/**
 	 * @param {{ label: string, href: string, match?: string }} item
@@ -31,7 +36,7 @@
 			<span class="brand-badge">v{STATS.version}</span>
 		</a>
 
-		<nav class="header-nav" class:open={menuOpen} aria-label={tt('header.nav')}>
+		<nav class="header-nav" class:open={menuOpen} class:has-sidebar={hasSidebar} aria-label={tt('header.nav')}>
 			{#each NAV_ROUTES as item (item.href)}
 				<a
 					href={item.href}
@@ -41,6 +46,28 @@
 					onclick={() => (menuOpen = false)}
 				>{item.label}</a>
 			{/each}
+
+			{#if menuOpen && sidebar.page === 'validation'}
+				<div class="mobile-sidebar">
+					<div class="mobile-sidebar-heading">{tt('page.validation.title')}</div>
+					<ValidationSidebar
+						items={sidebar.items}
+						activeSection={sidebar.active}
+						bind:filterText={sidebar.filter}
+						onSelect={(id) => { sidebar.onSelect(id); menuOpen = false; }}
+					/>
+				</div>
+			{:else if menuOpen && sidebar.page === 'api'}
+				<div class="mobile-sidebar">
+					<div class="mobile-sidebar-heading">{tt('api.page.title')}</div>
+					<ApiSidebar
+						categories={sidebar.categories}
+						activeEndpoint={sidebar.active}
+						bind:filterText={sidebar.filter}
+						onSelect={(id) => { sidebar.onSelect(id); menuOpen = false; }}
+					/>
+				</div>
+			{/if}
 		</nav>
 
 		<div class="header-actions">
@@ -139,7 +166,38 @@
 			z-index: var(--z-nav);
 
 			&.open { display: flex; }
+
+			&.open.has-sidebar {
+				height: calc(100dvh - var(--nav-h, 52px));
+				overflow: hidden;
+			}
 		}
+	}
+
+	.mobile-sidebar {
+		display: flex;
+		flex-direction: column;
+		flex: 1 1 auto;
+		min-height: 0;
+		overflow: hidden;
+		padding-top: .4rem;
+
+		& :global(.val-sidebar-inner),
+		& :global(.api-sidebar-inner) {
+			height: 100%;
+		}
+
+		@media (min-width: 769px) { display: none; }
+	}
+
+	.mobile-sidebar-heading {
+		flex-shrink: 0;
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		letter-spacing: .12em;
+		text-transform: uppercase;
+		color: var(--ink-f);
+		padding: .4rem 1.2rem .2rem;
 	}
 
 	.nav-link {

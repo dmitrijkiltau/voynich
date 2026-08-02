@@ -13,17 +13,12 @@
 	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
+	import { sidebar } from '$lib/sidebar.svelte.js';
 
 	/** @typedef {{ level: 'pass'|'warn'|'fail'|'neutral'|'pending', label: string }} ValidationStatus */
 
 	const S = $derived(getStats(getLocale()));
 	const navItems = $derived(getSectionNavItems(getLocale(), '/validation'));
-
-	/** @type {string} */
-	let activeSection = $state('');
-
-	/** @type {string} */
-	let filterText = $state('');
 
 	// Word-Length and Entropy expose no runtime verdict (static reference tables) —
 	// default them to a neutral badge instead of leaving them stuck on "pending".
@@ -45,7 +40,7 @@
 	});
 
 	const filteredItems = $derived.by(() => {
-		const q = filterText.trim().toLowerCase();
+		const q = sidebar.filter.trim().toLowerCase();
 		if (!q) return items;
 		return items.filter((item) => item.label.toLowerCase().includes(q));
 	});
@@ -59,15 +54,25 @@
 
 	/** @param {string} id */
 	function scrollToSection(id) {
-		activeSection = id;
+		sidebar.active = id;
 		history.replaceState(null, '', id ? `#${id}` : window.location.pathname);
 		document.getElementById(id || 'val-overview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 	}
 
+	$effect(() => {
+		sidebar.page = 'validation';
+		sidebar.onSelect = scrollToSection;
+		return () => { sidebar.page = null; };
+	});
+
+	$effect(() => {
+		sidebar.items = filteredItems;
+	});
+
 	onMount(() => {
 		const hash = window.location.hash.slice(1);
 		if (hash) {
-			activeSection = hash;
+			sidebar.active = hash;
 			requestAnimationFrame(() => {
 				document.getElementById(hash)?.scrollIntoView({ block: 'start' });
 			});
@@ -91,7 +96,7 @@
 				if (el.getBoundingClientRect().top - line <= 0) current = el;
 				else break;
 			}
-			activeSection = current.id === 'val-overview' ? '' : current.id;
+			sidebar.active = current.id === 'val-overview' ? '' : current.id;
 			const hash = current.id === 'val-overview' ? '' : `#${current.id}`;
 			if (window.location.hash !== hash) history.replaceState(null, '', hash || window.location.pathname);
 		}
@@ -123,7 +128,7 @@
 
 <div class="val-shell">
 	<aside class="val-sidebar" aria-label={tt('page.validation.title')}>
-		<ValidationSidebar items={filteredItems} {activeSection} bind:filterText onSelect={scrollToSection} />
+		<ValidationSidebar items={filteredItems} activeSection={sidebar.active} bind:filterText={sidebar.filter} onSelect={scrollToSection} />
 	</aside>
 
 	<main class="val-main">
@@ -159,7 +164,7 @@
 		</section>
 
 		{#if !filteredItems.length}
-			<p class="no-results">{tt('val.noResults', { q: filterText })}</p>
+			<p class="no-results">{tt('val.noResults', { q: sidebar.filter })}</p>
 		{:else}
 			{#if visibleIds.has('backwards-test')}<BacktestSection onStatus={statusHandler('backwards-test')} />{/if}
 			{#if visibleIds.has('cut')}<CutSection onStatus={statusHandler('cut')} />{/if}
@@ -195,9 +200,7 @@
 		z-index: var(--z-sidebar);
 
 		@media (max-width: 768px) {
-			position: static;
-			height: auto;
-			max-height: 60dvh;
+			display: none;
 		}
 	}
 

@@ -6,17 +6,12 @@
 	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
 	import EndpointCard from '$lib/components/sections/api/EndpointCard.svelte';
 	import { resolveApiData } from '$lib/components/sections/api/api.data.js';
-
-	/** @type {string} */
-	let activeEndpoint = $state('');
-
-	/** @type {string} */
-	let filterText = $state('');
+	import { sidebar } from '$lib/sidebar.svelte.js';
 
 	const categories = $derived(resolveApiData(getLocale()));
 
 	const filteredCategories = $derived.by(() => {
-		const q = filterText.trim().toLowerCase();
+		const q = sidebar.filter.trim().toLowerCase();
 		if (!q) return categories;
 		return categories.map((cat) => ({
 			...cat,
@@ -30,15 +25,25 @@
 
 	/** @param {string} id */
 	function scrollToSection(id) {
-		activeEndpoint = id;
+		sidebar.active = id;
 		history.replaceState(null, '', id ? `#${id}` : window.location.pathname);
 		document.getElementById(id || 'api-overview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 	}
 
+	$effect(() => {
+		sidebar.page = 'api';
+		sidebar.onSelect = scrollToSection;
+		return () => { sidebar.page = null; };
+	});
+
+	$effect(() => {
+		sidebar.categories = filteredCategories;
+	});
+
 	onMount(() => {
 		const hash = window.location.hash.slice(1);
 		if (hash) {
-			activeEndpoint = hash;
+			sidebar.active = hash;
 			requestAnimationFrame(() => {
 				document.getElementById(hash)?.scrollIntoView({ block: 'start' });
 			});
@@ -63,7 +68,7 @@
 				if (el.getBoundingClientRect().top - line <= 0) current = el;
 				else break;
 			}
-			activeEndpoint = current.id === 'api-overview' ? '' : current.id;
+			sidebar.active = current.id === 'api-overview' ? '' : current.id;
 			const hash = current.id === 'api-overview' ? '' : `#${current.id}`;
 			if (window.location.hash !== hash) history.replaceState(null, '', hash || window.location.pathname);
 		}
@@ -95,7 +100,7 @@
 
 <div class="api-shell">
 	<aside class="api-sidebar" aria-label={tt('api.endpoints.sub')}>
-		<ApiSidebar categories={filteredCategories} {activeEndpoint} bind:filterText onSelect={scrollToSection} />
+		<ApiSidebar categories={filteredCategories} activeEndpoint={sidebar.active} bind:filterText={sidebar.filter} onSelect={scrollToSection} />
 	</aside>
 
 	<main class="api-main">
@@ -124,7 +129,7 @@
 				{/each}
 			</section>
 		{:else}
-			<p class="no-results">{tt('api.noResults', { q: filterText })}</p>
+			<p class="no-results">{tt('api.noResults', { q: sidebar.filter })}</p>
 		{/each}
 
 		<PageFooter />
@@ -151,9 +156,7 @@
 		z-index: var(--z-sidebar);
 
 		@media (max-width: 768px) {
-			position: static;
-			height: auto;
-			max-height: 60dvh;
+			display: none;
 		}
 	}
 
