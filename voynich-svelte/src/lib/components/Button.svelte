@@ -2,7 +2,7 @@
   /**
    * @typedef {{
    *   variant?: 'default' | 'ghost' | 'outline' | 'filled' | 'link',
-   *   size?: '2xs' | 'xs' | 'sm' | 'md' | 'icon',
+   *   size?: '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'icon',
    *   shape?: 'default' | 'square' | 'pill',
    *   tone?: 'default' | 'primary' | 'danger' | 'success' | 'warning' | 'info',
    *   mono?: boolean,
@@ -94,16 +94,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .3rem;
+    gap: .5rem;
     white-space: nowrap;
     cursor: pointer;
     line-height: 1;
     font-family: var(--font-ui);
-    letter-spacing: .04em;
-    border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--parch) 45%, transparent);
-    color: var(--ink-l);
+    font-size: var(--text-btn);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border: 1px solid var(--parch-300);
+    border-radius: var(--radius-btn);
+    background: var(--parch-100);
+    color: var(--ink);
     transition: all var(--t-fast);
     user-select: none;
 
@@ -112,8 +115,8 @@
     }
 
     &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--parch) 90%, transparent);
-      border-color: var(--border);
+      background: var(--parch-300);
+      border-color: var(--parch-300);
       color: var(--ink);
     }
 
@@ -142,24 +145,25 @@
   /* ── Sizes ───────────────────────────────── */
 
   .btn--2xs {
-    padding: .15rem .3rem .1rem;
-    font-size: var(--text-xs);
+    padding: .25rem .625rem;
+    font-size: var(--text-2xs);
   }
 
   .btn--xs {
-    padding: .2rem .4rem .15rem;
-    font-size: var(--text-xs);
+    padding: .375rem .75rem;
+    font-size: var(--text-2xs);
   }
 
   .btn--sm {
-    padding: .3rem .4rem 0.2rem;
-    font-size: var(--text-xs);
+    padding: .5rem 1rem;
   }
 
   .btn--md {
-    padding: .4rem .65rem .35rem;
-    font-size: var(--text-xs);
-    letter-spacing: .06em;
+    padding: .625rem 1rem;
+  }
+
+  .btn--lg {
+    padding: .875rem 1.5rem;
   }
 
   .btn--icon {
@@ -186,6 +190,9 @@
 
   .btn--mono {
     font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    text-transform: none;
+    letter-spacing: 0;
   }
 
   /* ── Base Variants ───────────────────────── */
@@ -219,30 +226,30 @@
 
   /* Filled: solid color */
   .btn--filled {
-    color: var(--parch);
+    color: var(--parch-50);
     border-color: transparent;
     box-shadow: var(--shadow-sm);
   }
 
   .btn--filled:hover:not(:disabled) {
-    filter: brightness(0.9);
-    color: var(--red);
+    filter: brightness(0.92);
+    color: var(--parch-50);
   }
 
-  /* Link: underline text */
+  /* Link: seal text, underline on hover */
   .btn--link {
     background: transparent;
     border-color: transparent;
-    color: var(--ink-f);
+    color: var(--red);
     padding: 0;
-    text-decoration: underline;
-    text-underline-offset: 2px;
   }
 
   .btn--link:hover:not(:disabled) {
-    color: var(--ink);
+    color: var(--red-dk);
     background: transparent;
     border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* ── Tone colors (CSS variables for filled/outline) ──────────────── */
@@ -253,6 +260,11 @@
 
   .btn--red.btn--filled {
     background: var(--red);
+  }
+
+  .btn--red.btn--filled:hover:not(:disabled) {
+    filter: none;
+    background: var(--red-dk);
   }
 
   .btn--red.btn--outline {
@@ -324,12 +336,12 @@
   .btn--active-filled {
     background: var(--btn-tone, var(--red));
     border-color: var(--btn-tone, var(--red));
-    color: var(--parch);
+    color: var(--parch-50);
   }
 
   .btn--active-filled:hover:not(:disabled) {
-    filter: brightness(0.9);
-    color: var(--parch);
+    filter: brightness(0.92);
+    color: var(--parch-50);
   }
 
   .btn--active-outline {

@@ -3,6 +3,7 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { lexiconContent } from './lexicon.content.js';
 	import { lexiconFilter } from './lexicon-filter.svelte.js';
+	import Button from '$lib/components/Button.svelte';
 	import LexiconCard from './LexiconCard.svelte';
 
 	/**
@@ -168,14 +169,17 @@
 						<div class="sort-bar hidden-print">
 							{#each table.sortCols as col ('sort-' + col.key)}
 								{@const s = sortStates[table.id]}
-								<button
+								<Button
 									type="button"
-									class="sort-btn"
-									class:sort-btn-active={s.col === col.key}
+									variant="default"
+									tone="primary"
+									size="xs"
+									active={s.col === col.key}
+									activeVariant="soft"
 									onclick={() => toggleSort(table.id, col.key)}
 								>
 									{col.label}{#if s.col === col.key}<span class="sort-icon" aria-hidden="true">{s.dir === 1 ? ' ▲' : ' ▼'}</span>{/if}
-								</button>
+								</Button>
 							{/each}
 						</div>
 					</div>

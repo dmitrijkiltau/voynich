@@ -1,5 +1,6 @@
 <script>
 	import Eva from '$lib/components/Eva.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import { LEXICON } from '$lib';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { tt } from '$lib/i18n/locale.svelte.js';
@@ -102,15 +103,18 @@
 	<div class="sort-bar">
 		<span class="sort-label">{tt('freq.sort')}</span>
 		{#each sortFields() as key ('sort-field-' + key)}
-			<button
-				class="sort-btn"
-				class:sort-btn-active={sortField === key}
+			<Button
+				variant="default"
+				tone="primary"
+				size="xs"
+				active={sortField === key}
+				activeVariant="soft"
 				onclick={() => { sortField = key; }}
-			>{tt('freq.col.' + key)}</button>
+			>{tt('freq.col.' + key)}</Button>
 		{/each}
-		<button class="order-btn" onclick={toggleOrder} aria-label={tt('freq.toggleOrder')}>
+		<Button size="icon" variant="default" onclick={toggleOrder} aria-label={tt('freq.toggleOrder')}>
 			{sortOrder === 'desc' ? '↓' : '↑'}
-		</button>
+		</Button>
 	</div>
 </div>
 

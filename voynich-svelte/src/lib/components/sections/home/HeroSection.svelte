@@ -1,5 +1,6 @@
 <script>
   import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import Button from '$lib/components/Button.svelte';
   import { heroContent } from './hero.content.js';
 
   const C = $derived(heroContent(getLocale()));
@@ -23,7 +24,7 @@
 
   <div class="hero-ctas">
     {#each C.ctas as cta (cta.href)}
-      <a href={cta.href} class:cta-primary={cta.primary} class:cta-secondary={!cta.primary}>{cta.label}</a>
+      <Button href={cta.href} size="lg" variant={cta.primary ? 'filled' : 'outline'} tone={cta.primary ? 'primary' : 'default'}>{cta.label}</Button>
     {/each}
   </div>
 
@@ -107,44 +108,5 @@
     justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
-
-    & .cta-primary,
-    & .cta-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      font-family: var(--font-serif);
-      font-size: var(--text-xs);
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      padding: .9rem 1.6rem;
-      border-radius: var(--radius-md);
-      text-decoration: none;
-      transition: all var(--t-norm);
-
-      &:is(.cta-primary) {
-        background: var(--red);
-        color: var(--parch-l);
-        box-shadow: var(--shadow-md);
-
-        &:hover {
-          background: var(--red-dk);
-          box-shadow: var(--shadow-lg);
-        }
-      }
-
-      &:is(.cta-secondary) {
-        border: 1px solid var(--border);
-        color: var(--ink);
-        background: var(--parch-l);
-
-        &:hover {
-          background: var(--parch);
-          border-color: var(--red);
-          color: var(--red);
-        }
-      }
-    }
   }
 </style>

@@ -4,6 +4,7 @@
 	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
 	import { sidebar } from '$lib/sidebar.svelte.js';
 	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import ValidationSidebar from '$lib/components/sections/validierung/ValidationSidebar.svelte';
 	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
 
@@ -70,13 +71,15 @@
 		</nav>
 
 		<div class="header-actions">
-			<button class="search-btn" onclick={openPalette} aria-label={tt('header.search.open')}>
-				<svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-					<circle cx="8.5" cy="8.5" r="6" />
-					<line x1="13.2" y1="13.2" x2="18" y2="18" stroke-linecap="round" />
-				</svg>
+			<Button class="search-btn" variant="outline" tone="warning" shape="pill" onclick={openPalette} aria-label={tt('header.search.open')}>
+				{#snippet icon()}
+					<svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+						<circle cx="8.5" cy="8.5" r="6" />
+						<line x1="13.2" y1="13.2" x2="18" y2="18" stroke-linecap="round" />
+					</svg>
+				{/snippet}
 				<span class="search-placeholder">{tt('header.search')}</span>
-			</button>
+			</Button>
 			<LanguageSwitcher />
 			<button
 				class="menu-toggle"
@@ -251,37 +254,17 @@
 		flex-shrink: 0;
 	}
 
-	.search-btn {
-		display: inline-flex;
-		align-items: center;
-		gap: .4rem;
-		padding: .35rem .75rem .25rem;
-		background: transparent;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-full);
-		cursor: pointer;
-		transition: all var(--t-norm);
-		font-family: var(--font-ui);
+	.search-icon {
+		width: 14px;
+		height: 14px;
+		flex-shrink: 0;
+	}
 
-		&:hover {
-			border-color: var(--gold);
-			background: var(--parch);
-		}
+	.search-placeholder {
+		font-size: var(--text-xs);
+		letter-spacing: .06em;
 
-		& .search-icon {
-			width: 14px;
-			height: 14px;
-			color: var(--ink-f);
-			flex-shrink: 0;
-		}
-
-		& .search-placeholder {
-			font-size: var(--text-xs);
-			letter-spacing: .06em;
-			color: var(--ink-f);
-
-			@media (max-width: 480px) { display: none; }
-		}
+		@media (max-width: 480px) { display: none; }
 	}
 
 	.menu-toggle {

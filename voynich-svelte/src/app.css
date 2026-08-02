@@ -452,64 +452,6 @@ section {
 	gap: .3rem;
 }
 
-/* ── SHARED COMPONENT UTILITIES ──────────────────────── */
-
-/* Sort / filter toggle buttons — used in LexiconListSection, FrequencyPanel */
-
-.sort-btn {
-  padding: .18rem .5rem;
-  font-size: var(--text-xs);
-  font-family: var(--font-serif);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--glass-md);
-  color: var(--ink-l);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all var(--t-fast);
-
-  &:hover {
-    background: var(--glass-xl);
-    color: var(--ink);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 1px;
-  }
-}
-
-.sort-btn-active {
-  background: var(--parch-d) !important;
-  border-color: var(--parch-dk) !important;
-  color: var(--ink) !important;
-}
-
-.order-btn {
-  width: 28px;
-  height: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--text-xs);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--glass-md);
-  color: var(--ink-l);
-  cursor: pointer;
-  transition: all var(--t-fast);
-
-  &:hover {
-    background: var(--glass-xl);
-    color: var(--ink);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 1px;
-  }
-}
-
 /* Table cell types shared across multiple sections */
 
 .note-cell {

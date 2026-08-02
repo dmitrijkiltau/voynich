@@ -33,7 +33,7 @@
 				placeholder={C.filter.searchPlaceholder}
 			/>
 			{#if hasActiveFilter}
-				<button type="button" class="filter-clear" onclick={lexiconFilter.clearAll} title={C.filter.clearAll}>✕</button>
+				<Button variant="outline" size="xs" onclick={lexiconFilter.clearAll} title={C.filter.clearAll}>✕</Button>
 			{/if}
 		</div>
 
@@ -137,26 +137,6 @@
 		&::-webkit-search-cancel-button { cursor: pointer; }
 	}
 
-	.filter-clear {
-		flex-shrink: 0;
-		padding: .28rem .45rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-		text-transform: uppercase;
-		color: var(--ink-f);
-		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-md);
-		background: transparent;
-		cursor: pointer;
-		white-space: nowrap;
-		transition: all var(--t-fast);
-
-		&:hover {
-			color: var(--red);
-			border-color: var(--red);
-		}
-	}
 
 	.filter-chips {
 		display: flex;

@@ -47,34 +47,6 @@
 	}
 }
 
-.run-btn {
-	font-family: var(--font-smallcaps);
-	font-size: var(--text-xs);
-	letter-spacing: .12em;
-	text-transform: uppercase;
-	color: var(--parch);
-	background: var(--red);
-	border: 1px solid var(--red);
-	padding: .32rem 1rem;
-	cursor: pointer;
-	transition: all var(--t-norm);
-
-	&:hover, &:focus-visible {
-		background: color-mix(in srgb, var(--red) 85%, black);
-		outline: none;
-	}
-
-	&.run-btn--proto {
-		color: var(--red);
-		background: transparent;
-		border-color: var(--red);
-
-		&:hover, &:focus-visible {
-			background: color-mix(in srgb, var(--red) 8%, transparent);
-		}
-	}
-}
-
 .seed-group {
 	display: flex;
 	align-items: center;

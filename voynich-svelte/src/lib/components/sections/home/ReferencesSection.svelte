@@ -2,6 +2,7 @@
 	import { refsForLocale } from './references.data.js';
 	// @ts-ignore
 	import Box from '$lib/components/Box.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
 	import { isConf5, toStars } from '$lib';
 	import { folioSlug } from '$lib/eva-utils.js';
@@ -64,7 +65,7 @@
 					{ref.note}
 					{#if ref.confidenceStars}<span class={isConf5(ref.confidenceStars) ? 'conf5' : 'conf'}>{toStars(ref.confidenceStars)}</span>{/if}
 				</p>
-				<button class="ref-insert-btn" onclick={() => { onInsert(ref.insert); document.getElementById('translator-tool')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{C.insertButton}</button>
+				<Button class="ref-insert-btn" variant="outline" size="xs" onclick={() => { onInsert(ref.insert); document.getElementById('translator-tool')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{C.insertButton}</Button>
 			</div>
 		</Box>
 	</div>
@@ -219,24 +220,7 @@
 		color: var(--ink-f);
 	}
 
-	.ref-insert-btn {
-		display: block;
+	:global(.ref-insert-btn) {
 		margin-top: 0.7rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--ink-f);
-		border: 1px solid var(--parch-dk);
-		background: var(--glass-md);
-		padding: 0.25rem 0.7rem;
-		cursor: pointer;
-		transition: all var(--t-norm);
-
-		&:hover {
-			background: var(--glass-xl);
-			color: var(--ink);
-			border-color: var(--border);
-		}
 	}
 </style>

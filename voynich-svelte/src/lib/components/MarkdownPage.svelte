@@ -2,6 +2,7 @@
 	import { pushState, replaceState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { tt } from '$lib/i18n/locale.svelte.js';
+	import Button from '$lib/components/Button.svelte';
 
 	/** @type {{ html: string, headings: Array<{depth: number, text: string, id: string}>, title: string, subtitle?: string, mdUrl: string }} */
 	let { html, headings, title, subtitle = '', mdUrl } = $props();
@@ -135,12 +136,12 @@
 		{/if}
 
 		<div class="sidebar-actions">
-			<button class="action-btn" onclick={() => window.print()} title={tt('footer.export.title')}>
+			<Button variant="outline" size="xs" fullWidth onclick={() => window.print()} title={tt('footer.export.title')}>
 				{tt('footer.print')}
-			</button>
-			<a class="action-btn" href={mdUrl} title={tt('md.markdownTitle')}>
+			</Button>
+			<Button variant="outline" size="xs" fullWidth href={mdUrl} title={tt('md.markdownTitle')}>
 				Markdown
-			</a>
+			</Button>
 		</div>
 	</aside>
 
@@ -266,30 +267,6 @@
 		padding: 1rem 1rem 0;
 		border-top: 1px solid var(--parch-dk);
 		margin-top: auto;
-	}
-
-	.action-btn {
-		display: block;
-		width: 100%;
-		padding: .45rem .8rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .12em;
-		text-transform: uppercase;
-		color: var(--ink-f);
-		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-md);
-		background: var(--glass-sm);
-		cursor: pointer;
-		transition: all var(--t-norm);
-		text-align: center;
-		text-decoration: none;
-
-		&:hover {
-			background: color-mix(in srgb, var(--parch) 70%, transparent);
-			color: var(--ink);
-			border-color: var(--border);
-		}
 	}
 
 	/* ── Mobile header ──────────────────────────────────── */

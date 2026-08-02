@@ -5,6 +5,7 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { gibberishContent } from './gibberish.content.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
@@ -177,17 +178,17 @@
 				bind:value={seed}
 				disabled={!seedLocked}
 			/>
-			<button class="seed-toggle" onclick={() => seedLocked = !seedLocked}
+			<Button variant="outline" size="xs" onclick={() => seedLocked = !seedLocked}
 				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
 				{seedLocked ? '🔒' : '🔮'}
-			</button>
+			</Button>
 		</div>
-		<button class="run-btn" onclick={runTest}>
+		<Button variant="filled" tone="danger" onclick={runTest}>
 			{tested ? C.controls.singleRepeat : C.controls.single}
-		</button>
-		<button class="run-btn run-btn--proto" onclick={runAndStoreProtocol}>
+		</Button>
+		<Button variant="outline" tone="danger" onclick={runAndStoreProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
-		</button>
+		</Button>
 	</div>
 
 	{#if protocolDone && protocolStats}
@@ -736,19 +737,6 @@
 	.ms-cap     { color: var(--ink-f); }
 	.ms-pass    { color: var(--gold); font-weight: 600; }
 	.ms-lex     { color: var(--red); font-size: var(--text-xs); font-style: italic; }
-
-	.seed-toggle {
-		font-size: var(--text-xs);
-		line-height: 1;
-		padding: .45em .5rem 0.4em;
-		background: transparent;
-		border: 1px solid var(--border);
-		cursor: pointer;
-
-		&:hover {
-			background: var(--parch-d);
-		}
-	}
 
 	.ds-delta {
 		display: inline-block;

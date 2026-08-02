@@ -45,7 +45,7 @@
 		{#if hasFilter}
 			<div class="filter-meta">
 				<span class="filter-count">{filteredRules.length} / {RULES.length}</span>
-				<button type="button" class="filter-clear" onclick={clearFilters}>✕</button>
+				<Button variant="ghost" size="icon" onclick={clearFilters}>✕</Button>
 			</div>
 		{/if}
 	</div>
@@ -80,17 +80,6 @@
 	.filter-count {
 		font-size: var(--text-xs);
 		color: var(--ink-f);
-	}
-
-	.filter-clear {
-		all: unset;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		cursor: pointer;
-		line-height: 1;
-		padding: .15em .3em;
-
-		&:hover { color: var(--ink); }
 	}
 
 	.rules-grid {

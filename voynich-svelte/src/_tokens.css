@@ -19,17 +19,18 @@
   --parch:    var(--parch-200);
   --parch-d:  var(--parch-300);
   --parch-dk: var(--parch-400);  /* darker divider between --parch-300 and shadows */
-  --red:      #7a1c1c;
+  --red:      #8b261d;    /* seal red accent */
   --gold:     #9a7a2a;
   --border:   var(--parch-300);
   --blue:     #1c3d5a;
   --green:    #1a4a28;
   --ink-eva:  #5a3f1a;    /* EVA / monospace text */
-  --red-dk:   #8b0000;    /* ★★★★★ confidence */
+  --red-dk:   #6b1d16;    /* ★★★★★ confidence / seal hover */
   --copper:   #b87333;    /* rank-3 accent */
 
   /* type scale */
   --text-2xs:  .6875rem; /* micro UI labels (11px) */
+  --text-btn:  .75rem;   /* buttons (12px) */
   --text-xs:   .875rem;  /* smallcaps labels, badges, table headers (min 14px) */
   --text-sm:   .9375rem; /* notes, captions, data cells (min 15px) */
   --text-mono: .875rem;  /* JetBrains Mono small text (14px) */
@@ -107,6 +108,7 @@
 
   /* radii */
   --radius-sm: 3px;
+  --radius-btn: 4px;
   --radius-md: 5px;
   --radius-lg: 10px;
   --radius-full: 999px;

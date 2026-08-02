@@ -1,5 +1,6 @@
 <script>
 	import FrequencyPanel from './FrequencyPanel.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
 	let activeTab = $state('words');
@@ -43,11 +44,14 @@
 
 	<div class="tab-bar">
 		{#each TABS as tab ('tab-btn-' + tab.id)}
-			<button
-				class="tab-btn"
-				class:tab-btn-active={activeTab === tab.id}
+			<Button
+				variant="default"
+				tone="primary"
+				size="xs"
+				active={activeTab === tab.id}
+				activeVariant="soft"
 				onclick={() => { activeTab = tab.id; }}
-			>{tab.label()}</button>
+			>{tab.label()}</Button>
 		{/each}
 	</div>
 
@@ -88,34 +92,6 @@
 		@container (min-width: 768px) {
 			display: none;
 		}
-	}
-
-	.tab-btn {
-		padding: .35rem .85rem;
-		font-size: var(--text-xs);
-		font-family: var(--font-serif);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-md);
-		background: var(--glass-md);
-		color: var(--ink-l);
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&:hover {
-			background: var(--glass-xl);
-			color: var(--ink);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: 1px;
-		}
-	}
-
-	.tab-btn-active {
-		background: var(--parch-l) !important;
-		border-color: var(--parch-dk) !important;
-		color: var(--ink) !important;
 	}
 
 	.panels {

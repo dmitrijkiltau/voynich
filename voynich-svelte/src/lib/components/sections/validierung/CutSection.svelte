@@ -8,6 +8,7 @@
 	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import CutPhaseCard from './CutPhaseCard.svelte';
 	import HotspotBadges from './HotspotBadges.svelte';
 	import { CUT_CONTENT as C } from './cut.content.js';
@@ -140,14 +141,14 @@
 				bind:value={seed}
 				disabled={!seedLocked}
 			/>
-			<button class="seed-toggle" onclick={() => seedLocked = !seedLocked}
+			<Button variant="outline" size="xs" onclick={() => seedLocked = !seedLocked}
 				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
 				{seedLocked ? '🔒' : '🔮'}
-			</button>
+			</Button>
 		</div>
-		<button class="run-btn run-btn--proto" onclick={runProtocol}>
+		<Button variant="outline" tone="danger" onclick={runProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
-		</button>
+		</Button>
 	</div>
 
 	<!-- ── Aggregate protocol ────────────────────────────────────────────────── -->
@@ -505,19 +506,6 @@
 		gap: .7rem;
 		margin-bottom: .8rem;
 		flex-wrap: wrap;
-	}
-
-	.seed-toggle {
-		font-size: var(--text-xs);
-		line-height: 1;
-		padding: .45em .5rem .4em;
-		background: transparent;
-		border: 1px solid var(--border);
-		cursor: pointer;
-
-		&:hover {
-			background: var(--parch-d);
-		}
 	}
 
 	/* ── Protocol section ───────────────────────────────── */
