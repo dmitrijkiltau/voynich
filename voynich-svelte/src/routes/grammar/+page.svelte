@@ -1,32 +1,5 @@
 <script>
-	import { RULES, pageKicker, pageTitle } from '$lib';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import GrammarRulesSection from '$lib/components/sections/grammar/GrammarRulesSection.svelte';
-	import GrammarSection from '$lib/components/sections/grammar/GrammarSection.svelte';
-	import { getSectionNavItems } from '$lib/components/nav.data.js';
-
-	const navItems = $derived(getSectionNavItems(getLocale(), '/grammar'));
-
-	let activeSection = $state('grammar');
+	import GrammarPage from '$lib/components/pages/GrammarPage.svelte';
 </script>
 
-<svelte:head>
-	<title>{pageTitle(getLocale(), tt('page.grammar.title'))}</title>
-	<meta name="description" content={tt('page.grammar.desc')} />
-</svelte:head>
-
-<PageShell
-	bind:activeSection
-	{navItems}
-	headerKicker={pageKicker(getLocale())}
-	headerTitle={tt('page.grammar.title')}
-	headerSubtitle={tt('page.grammar.subtitle', {
-		rules: RULES.length,
-		validated: RULES.filter((/** @type {any} */ r) => !r.candidate).length,
-	})}
-	wide
->
-	<GrammarSection />
-	<GrammarRulesSection />
-</PageShell>
+<GrammarPage />

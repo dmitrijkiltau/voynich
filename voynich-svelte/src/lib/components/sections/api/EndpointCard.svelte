@@ -4,6 +4,7 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import ApiCodeBlock from './ApiCodeBlock.svelte';
+	import DataTable from '$lib/components/DataTable.svelte';
 	import { endpointCardContent } from './endpoint-card.content.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
@@ -85,7 +86,7 @@
 
 			{#if endpoint.params?.length}
 				<h4 class="ep-h">{C.paramsHeading}</h4>
-				<table class="dt api-table">
+				<DataTable class="def-table">
 					<thead><tr><th>{C.paramsTable.param}</th><th>{C.paramsTable.type}</th><th>{C.paramsTable.default}</th><th>{C.paramsTable.desc}</th></tr></thead>
 					<tbody>
 						{#each endpoint.params as p (p.name)}
@@ -97,7 +98,7 @@
 							</tr>
 						{/each}
 					</tbody>
-				</table>
+				</DataTable>
 			{/if}
 		</div>
 
@@ -243,58 +244,6 @@
 		color: var(--ink-l);
 		line-height: 1.75;
 		margin-bottom: 0;
-
-		& :global(code) {
-			font-family: var(--font-mono);
-			font-size: var(--text-mono);
-			color: var(--ink-eva);
-			background: color-mix(in srgb, var(--ink) 7%, transparent);
-			border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-			border-radius: var(--radius-sm);
-			padding: .1em .4em;
-		}
-	}
-
-	.ep-h {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .12em;
-		text-transform: uppercase;
-		color: var(--ink-f);
-		margin-bottom: .5rem;
-		margin-top: 1.6rem;
-	}
-
-	.api-table {
-		font-size: var(--text-xs);
-		width: 100%;
-
-		& th {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .1em;
-			color: var(--ink-f);
-			text-align: left;
-			padding: .35rem .6rem .35rem 0;
-			border-bottom: 1px solid var(--border);
-		}
-
-		& td {
-			padding: .35rem .6rem .35rem 0;
-			vertical-align: top;
-			line-height: 1.6;
-			color: var(--ink-l);
-		}
-
-		& code {
-			font-family: var(--font-mono);
-			font-size: var(--text-mono);
-			color: var(--ink-eva);
-			background: color-mix(in srgb, var(--ink) 7%, transparent);
-			border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-			border-radius: var(--radius-sm);
-			padding: .1em .4em;
-		}
 	}
 
 	.examples {
