@@ -210,7 +210,8 @@
     gap: .1rem;
     padding: .8rem .6rem;
     border: 1px solid var(--parch-dk);
-    background: var(--parch-d);
+    border-radius: var(--radius-lg);
+    background: var(--parch-l);
     text-align: center;
 
     & .fr-stat-n {
@@ -261,6 +262,7 @@
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
     overflow: hidden;
     background: linear-gradient(180deg, color-mix(in srgb, var(--dark-text) 12%, transparent) 0%, transparent 100%);
     margin-bottom: 2rem;
@@ -376,6 +378,7 @@
     cursor: pointer;
     transition: transform var(--t-fast), box-shadow var(--t-fast), opacity var(--t-norm);
     border: 1px solid transparent;
+    border-radius: var(--radius-md);
     overflow: hidden;
 
     &:hover { transform: translateY(-3px); z-index: 1; }
@@ -403,13 +406,13 @@
     }
 
     &.fr-chip--none {
-      background: var(--parch-d);
+      background: var(--parch-l);
       border-color: color-mix(in srgb, var(--parch-dk) 50%, transparent);
       opacity: .45;
     }
 
     &.fr-chip--lacuna {
-      background: var(--parch-d);
+      background: var(--parch-l);
       border-color: color-mix(in srgb, var(--border) 30%, transparent);
       border-style: dashed;
       opacity: .25;

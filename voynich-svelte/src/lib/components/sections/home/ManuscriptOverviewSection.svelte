@@ -47,9 +47,10 @@
     flex-direction: column;
     gap: .6rem;
     padding: 1.2rem 1.4rem;
-    background: var(--parch-d);
+    background: var(--parch-l);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--red);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     margin: 0;
   }
 

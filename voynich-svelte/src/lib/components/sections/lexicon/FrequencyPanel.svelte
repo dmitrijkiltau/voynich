@@ -183,6 +183,7 @@
 			font-family: var(--font-mono);
 			font-size: var(--text-sm);
 			border: 1px solid var(--border);
+			border-radius: var(--radius-sm);
 			background: var(--glass-lg);
 			color: var(--ink);
 		}
@@ -277,7 +278,7 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
 		color: var(--ink-f);
-		background: var(--parch-d);
+		background: var(--parch-l);
 		padding: .05rem .45rem;
 		border-radius: var(--radius-sm);
 		white-space: nowrap;
@@ -304,7 +305,7 @@
 		}
 
 		&:hover :global(.eva) {
-			background: var(--tint-sm);
+			background: var(--tint-xs);
 		}
 
 		&:focus-visible {

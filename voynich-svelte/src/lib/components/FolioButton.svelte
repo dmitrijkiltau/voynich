@@ -16,6 +16,6 @@
   } = $props();
 </script>
 
-<Button href={'/folio/' + folioSlug(folio)} variant="ghost" size="sm" {mono}>
+<Button href={'/folio/' + folioSlug(folio)} variant="ghost" {mono}>
   {@render children()}
 </Button>

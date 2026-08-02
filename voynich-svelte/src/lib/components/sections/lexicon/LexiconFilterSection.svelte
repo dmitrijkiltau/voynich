@@ -101,7 +101,8 @@
 		padding: .8rem 1rem;
 		margin-bottom: 1.2rem;
 		border: 1px solid var(--parch-dk);
-		background: var(--parch-d);
+		border-radius: var(--radius-lg);
+		background: var(--parch-l);
 	}
 
 	.filter-row {
@@ -122,6 +123,7 @@
 		font-size: var(--text-sm);
 		font-family: var(--font-mono);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
 		background: var(--parch);
 		color: var(--ink);
 		outline: none;
@@ -144,6 +146,7 @@
 		text-transform: uppercase;
 		color: var(--ink-f);
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-md);
 		background: transparent;
 		cursor: pointer;
 		white-space: nowrap;
@@ -173,6 +176,7 @@
 		font-size: var(--text-xs);
 		font-family: var(--font-serif);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
 		background: var(--parch);
 		color: var(--ink);
 		outline: none;

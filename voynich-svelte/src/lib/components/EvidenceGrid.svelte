@@ -45,9 +45,10 @@
 
   .evidence-card {
     padding: .6rem .75rem;
-    background: var(--parch-d);
+    background: var(--parch-l);
     border: 1px solid var(--border);
     border-top: 3px solid var(--border);
+    border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
     transition: box-shadow var(--t-fast) ease;
 
     &[data-quality='strong'] { border-top-color: color-mix(in srgb, var(--green) 65%, transparent); }

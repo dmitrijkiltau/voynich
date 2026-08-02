@@ -18,10 +18,10 @@
       spellcheck="false"
       autocomplete="off"
     />
-    <Button variant="filled" tone="danger" size="sm" onclick={onTranslate}>
+    <Button variant="filled" tone="danger" onclick={onTranslate}>
       {tt('evaBar.translate')}
     </Button>
-    <Button variant="ghost" tone="danger" size="sm" onclick={() => (input = '')} aria-label={tt('evaBar.clear')}>
+    <Button variant="ghost" tone="danger" onclick={() => (input = '')} aria-label={tt('evaBar.clear')}>
       ✕
     </Button>
   </div>

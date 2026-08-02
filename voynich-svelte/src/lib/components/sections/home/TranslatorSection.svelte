@@ -398,11 +398,9 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 							{#if paraResults.length > 1}
 								<Button
 									variant="ghost"
-									size="sm"
 									fullWidth
 									active={openPhrase === i}
 									activeVariant="soft"
-									tone="default"
 									onclick={() => { openPhrase = openPhrase === i ? -1 : i; }}
 									aria-expanded={openPhrase === i}
 								>
@@ -579,6 +577,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		container-type: inline-size;
 		background: var(--glass-sm);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
 		padding: 1.25rem 1.5rem 1rem;
 		margin: 1rem 0 1.5rem;
 	}
@@ -627,6 +626,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		color: var(--ink);
 		background: var(--glass-lg);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
 		padding: .55rem .75rem;
 		resize: vertical;
 		min-height: 100px;
@@ -686,6 +686,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		color: var(--blue);
 		background: var(--glass-sm);
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-md);
 		padding: .45rem .75rem;
 		word-break: break-word;
 		overflow: auto;
@@ -709,12 +710,13 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		flex-direction: column;
 		gap: 0;
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-md);
 		overflow: hidden;
 		background: var(--glass-sm);
 	}
 
 	.folio-col .col-header {
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-bottom: 1px solid var(--parch-dk);
 		padding: .38rem .7rem;
 		margin-bottom: 0;
@@ -745,7 +747,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		letter-spacing: .08em;
 		text-transform: uppercase;
 		color: var(--ink-l);
-		background: var(--parch-d);
+		background: var(--parch-l);
 		padding: .3rem .6rem;
 		display: flex;
 		justify-content: space-between;
@@ -805,6 +807,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.para-accordion {
 		margin-top: 1.1rem;
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-md);
 		overflow: hidden;
 	}
 
@@ -814,7 +817,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		justify-content: space-between;
 		gap: .75rem;
 		padding: .38rem .75rem;
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-bottom: 1px solid var(--parch-dk);
 	}
 
@@ -926,6 +929,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		padding: .35rem .4rem;
 		background: var(--tint-xs);
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-md);
 		min-height: 2.2rem;
 		align-items: center;
 	}

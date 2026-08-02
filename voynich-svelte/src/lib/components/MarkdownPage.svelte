@@ -170,7 +170,7 @@
 		top: 0;
 		height: 100dvh;
 		overflow-y: auto;
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-right: 1px solid var(--border);
 		display: flex;
 		flex-direction: column;
@@ -239,6 +239,7 @@
 		letter-spacing: .06em;
 		color: var(--ink-l);
 		border-left: 2px solid transparent;
+		border-radius: 0 var(--radius-md) var(--radius-md) 0;
 		cursor: pointer;
 		transition: all var(--t-norm);
 		white-space: nowrap;
@@ -277,6 +278,7 @@
 		text-transform: uppercase;
 		color: var(--ink-f);
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-md);
 		background: var(--glass-sm);
 		cursor: pointer;
 		transition: all var(--t-norm);
@@ -300,7 +302,7 @@
 		right: 0;
 		height: var(--nav-h);
 		z-index: var(--z-nav);
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-bottom: 1px solid var(--border);
 		align-items: center;
 		padding: 0 1rem;
@@ -328,6 +330,7 @@
 			font-size: var(--text-base);
 			color: var(--ink-l);
 			border: 1px solid var(--parch-dk);
+			border-radius: var(--radius-full);
 			background: var(--glass-md);
 			cursor: pointer;
 			transition: all var(--t-norm);
@@ -367,7 +370,7 @@
 	.main-content :global(h1) {
 		font-family: var(--font-display);
 		font-size: var(--text-2xl);
-		font-weight: 400;
+		font-weight: 700;
 		color: var(--red);
 		line-height: 1.2;
 		margin: 0 0 1.2rem;
@@ -381,7 +384,7 @@
 	.main-content :global(h2) {
 		font-family: var(--font-display);
 		font-size: var(--text-xl);
-		font-weight: 400;
+		font-weight: 700;
 		color: var(--ink);
 		margin: 3rem 0 1rem;
 		padding-bottom: .35rem;

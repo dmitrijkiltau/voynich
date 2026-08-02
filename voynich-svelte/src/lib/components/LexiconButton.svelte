@@ -15,6 +15,6 @@
   } = $props();
 </script>
 
-<Button href={'/lexikon/' + encodeURIComponent(eva)} variant="ghost" size="sm" {mono}>
+<Button href={'/lexikon/' + encodeURIComponent(eva)} variant="ghost" {mono}>
   {@render children()}
 </Button>

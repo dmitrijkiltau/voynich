@@ -29,8 +29,7 @@
     }
 
     & .subtitle {
-      font-family: var(--font-display);
-      font-style: italic;
+      font-family: var(--font-ui);
       font-size: var(--text-base);
       color: var(--ink-l);
     }

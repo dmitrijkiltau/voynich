@@ -95,6 +95,7 @@
 		font-size: var(--text-xs);
 		font-family: var(--font-serif);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
 		background: var(--glass-md);
 		color: var(--ink-l);
 		cursor: pointer;
@@ -112,7 +113,7 @@
 	}
 
 	.tab-btn-active {
-		background: var(--parch-d) !important;
+		background: var(--parch-l) !important;
 		border-color: var(--parch-dk) !important;
 		color: var(--ink) !important;
 	}

@@ -5,9 +5,10 @@
 	import { linkFor } from '$lib/i18n/link.js';
 	import { persistLocale } from '$lib/i18n/persistence.js';
 
-	/** @param {string} next */
-	function switchLang(next) {
-		if (next === getLocale()) return;
+	const other = $derived(getLocale() === 'en' ? 'de' : 'en');
+
+	function switchLang() {
+		const next = other;
 		const u = $page.url;
 		persistLocale(/** @type {'en'|'de'} */ (next));
 		setLocale(/** @type {'en'|'de'} */ (next));
@@ -15,48 +16,38 @@
 	}
 </script>
 
-<div class="lang-switcher" role="group" aria-label={tt('header.lang')}>
-	{#each ['en', 'de'] as l (l)}
-		<button
-			type="button"
-			class="lang-btn"
-			class:lang-btn--active={getLocale() === l}
-			aria-pressed={getLocale() === l}
-			aria-label={tt(`lang.${l}`)}
-			onclick={() => switchLang(l)}
-		>{l === 'en' ? 'EN' : 'DE'}</button>
-	{/each}
-</div>
+<button
+	type="button"
+	class="lang-switch"
+	title={tt('lang.switchTo', { lang: tt(`lang.${other}`) })}
+	aria-label={tt('lang.switchTo', { lang: tt(`lang.${other}`) })}
+	onclick={switchLang}
+>{getLocale() === 'en' ? 'EN' : 'DE'}</button>
 
 <style>
-	.lang-switcher {
+	.lang-switch {
+		appearance: none;
 		display: inline-flex;
 		align-items: center;
-		gap: .2rem;
-		padding: .15rem;
-		border: 1px solid var(--parch-dk);
-		background: var(--glass-md);
-	}
-
-	.lang-btn {
-		appearance: none;
-		border: none;
-		background: none;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-mono);
+		justify-content: center;
+		font-family: var(--font-ui);
+		font-size: var(--text-xs);
 		letter-spacing: .08em;
-		color: var(--ink-f);
-		padding: .2rem .45rem;
+		color: var(--parch-l);
+		background: var(--red);
+		border: 1px solid var(--red);
+		border-radius: var(--radius-full);
+		padding: .35rem .75rem .25rem;
 		cursor: pointer;
 		transition: all var(--t-fast);
 
 		&:hover {
-			color: var(--ink);
+			filter: brightness(1.1);
 		}
-	}
 
-	.lang-btn--active {
-		color: var(--red);
-		background: var(--parch);
+		&:focus-visible {
+			outline: 2px solid var(--red);
+			outline-offset: 2px;
+		}
 	}
 </style>

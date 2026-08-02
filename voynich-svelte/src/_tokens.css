@@ -6,17 +6,19 @@
   --parch-100:  #f8f4e6;
   --parch-200:  #f0e6d2; /* main background */
   --parch-300:  #e3d2b3; /* borders and dividers */
+  --parch-400:  #cca97e;
+  --parch-700:  #785f4c;
   --parch-800:  #5c4a3d; /* secondary text */
   --parch-900:  #3e3226; /* main text */
 
   /* palette (aliases onto the parchment scale) */
   --ink:      var(--parch-900);
   --ink-l:    var(--parch-800);
-  --ink-f:    #8b7a5c;  /* faint tertiary text */
+  --ink-f:    var(--parch-700);  /* faint tertiary text */
   --parch-l:  var(--parch-100);
   --parch:    var(--parch-200);
   --parch-d:  var(--parch-300);
-  --parch-dk: #d3bb8d;  /* darker divider between --parch-300 and shadows */
+  --parch-dk: var(--parch-400);  /* darker divider between --parch-300 and shadows */
   --red:      #7a1c1c;
   --gold:     #9a7a2a;
   --border:   var(--parch-300);
@@ -27,10 +29,12 @@
   --copper:   #b87333;    /* rank-3 accent */
 
   /* type scale */
+  --text-2xs:  .6875rem; /* micro UI labels (11px) */
   --text-xs:   .875rem;  /* smallcaps labels, badges, table headers (min 14px) */
   --text-sm:   .9375rem; /* notes, captions, data cells (min 15px) */
   --text-mono: .875rem;  /* JetBrains Mono small text (14px) */
   --text-base: 1.0625rem;/* body */
+  --text-md:   1.25rem;  /* brand / app name (20px) */
   --text-lg:   1.375rem; /* sub-headings, card titles */
   --text-xl:   1.75rem;  /* section headings */
   --text-2xl:  2.5rem;   /* page title */
@@ -41,6 +45,7 @@
   --font-smallcaps: 'IM Fell English SC', serif;
   --font-hebrew:    'Noto Serif Hebrew', serif;
   --font-mono:      'JetBrains Mono', ui-monospace, monospace;
+  --font-ui:        'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* code / method accents */
   --method-get-bg:    #dcfce7;
@@ -58,7 +63,7 @@
 
   /* layout */
   --sidebar-w:       240px;
-  --nav-h:           52px;
+  --nav-h:           80px;
   --bp-sm:           480px;
   --bp-md:           768px;
   --bp-lg:           1024px;
@@ -74,14 +79,13 @@
   --glass-lg:  color-mix(in srgb, var(--parch) 55%, transparent);
   --glass-xl:  color-mix(in srgb, var(--parch) 80%, transparent);
   --tint-xs:   color-mix(in srgb, var(--ink) 3%, transparent);
-  --tint-sm:   color-mix(in srgb, var(--ink) 8%, transparent);
 
   /* dark-surface palette (image viewer, overlays, code blocks on warm ink) */
-  --dark-bg:       #261c14;
-  --dark-surface:  #2e241a;
+  --dark-bg:       #261c14; /* ink.dark */
+  --dark-surface:  #2f231a; /* ink.card */
   --dark-border:   #4a3b2a;
-  --dark-text:     #e8dcc7;
-  --dark-text-dim: #b7a68c;
+  --dark-text:     #e8dcc7; /* ink.light */
+  --dark-text-dim: #a3927d; /* ink.muted */
   --dark-text-mid: #8a7d66;
 
   /* z-index scale */
@@ -104,6 +108,8 @@
   /* radii */
   --radius-sm: 3px;
   --radius-md: 5px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
 
   /* shadows */
   --shadow-sm:    0 1px 3px rgba(0, 0, 0, .07);

@@ -43,9 +43,10 @@
     align-items: center;
     gap: .25rem;
     padding: 1.2rem .8rem;
-    background: var(--parch-d);
+    background: var(--parch-l);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--red);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
     transition: all var(--t-norm);
     will-change: transform, box-shadow;
@@ -53,10 +54,12 @@
     &:hover {
       transform: scale(1.02);
       box-shadow: var(--shadow-md);
+      border-color: var(--gold);
     }
 
     & .kpi-value {
       font-family: var(--font-display);
+      font-weight: 700;
       font-size: var(--text-2xl);
       color: var(--red);
       line-height: 1;

@@ -24,8 +24,9 @@
 <style>
   .card-accent {
     padding: 1rem 1.2rem;
-    background: var(--parch-d);
+    background: var(--parch-l);
     border-left: 3px solid var(--red);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
 
     &[data-variant='gold'] { border-left-color: var(--gold); }
     &[data-variant='green'] { border-left-color: var(--green); }

@@ -36,8 +36,10 @@
     justify-content: center;
     text-align: center;
     padding: 1rem;
-    background: var(--parch-d);
+    background: var(--parch-l);
     border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     font-family: var(--font-smallcaps);
     font-size: var(--text-xs);
     letter-spacing: .06em;
@@ -49,6 +51,7 @@
       background: var(--parch);
       border-color: var(--gold);
       box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
   }
 </style>

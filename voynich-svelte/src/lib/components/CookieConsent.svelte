@@ -145,9 +145,9 @@
 		</a>
 
 		<footer class="cc-actions">
-			<Button variant="outline" size="sm" onclick={acceptAll}>{tt('cookie.acceptAll')}</Button>
-			<Button variant="outline" size="sm" onclick={() => saveSelection(categories)}>{tt('cookie.saveSelection')}</Button>
-			<Button variant="outline" size="sm" onclick={rejectAll}>{tt('cookie.rejectAll')}</Button>
+			<Button variant="outline" onclick={acceptAll}>{tt('cookie.acceptAll')}</Button>
+			<Button variant="outline" onclick={() => saveSelection(categories)}>{tt('cookie.saveSelection')}</Button>
+			<Button variant="outline" onclick={rejectAll}>{tt('cookie.rejectAll')}</Button>
 		</footer>
 	</div>
 {/if}

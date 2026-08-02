@@ -76,7 +76,7 @@
 		color: var(--dark-text);
 		background: var(--dark-surface);
 		border: 1px solid var(--dark-border);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius-md);
 		padding: .8rem 2.2rem .8rem 1rem;
 		overflow-x: auto;
 		white-space: pre;
@@ -85,11 +85,11 @@
 
 		&::-webkit-scrollbar { width: 8px; height: 8px; }
 		&::-webkit-scrollbar-track {
-			background: rgba(0, 0, 0, .2);
+			background: #1c150f;
 			border-radius: 4px;
 		}
 		&::-webkit-scrollbar-thumb {
-			background: var(--dark-text-dim);
+			background: var(--parch-800);
 			border-radius: 4px;
 		}
 		&::-webkit-scrollbar-thumb:hover {

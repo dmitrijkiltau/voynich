@@ -67,20 +67,22 @@
     place-items: center;
     gap: .25rem;
     padding: 1.2rem .8rem;
-    background: var(--parch-d);
+    background: var(--parch-l);
     border: 1px solid var(--border);
-    border-top: 3px solid var(--red);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
     text-decoration: none;
     transition: transform var(--t-norm), box-shadow var(--t-norm);
 
     &:hover {
       transform: scale(1.02);
       box-shadow: var(--shadow-md);
+      border-color: var(--gold);
     }
 
     .compact & {
       padding: .7rem .5rem;
-      border-top-width: 2px;
+      border-radius: var(--radius-md);
     }
   }
 

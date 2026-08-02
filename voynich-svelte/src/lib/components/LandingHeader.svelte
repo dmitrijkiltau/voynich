@@ -1,5 +1,4 @@
 <script>
-	import { STATS } from '$lib';
 	import { page } from '$app/stores';
 	import { getNavTree } from '$lib/components/nav.data.js';
 	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
@@ -33,7 +32,7 @@
 	<div class="header-inner">
 		<a href={link('/')} class="brand">
 			<span class="brand-name">Voynich</span>
-			<span class="brand-badge">v{STATS.version}</span>
+			<span class="brand-tagline">{tt('header.brand.tagline')}</span>
 		</a>
 
 		<nav class="header-nav" class:open={menuOpen} class:has-sidebar={hasSidebar} aria-label={tt('header.nav')}>
@@ -72,8 +71,11 @@
 
 		<div class="header-actions">
 			<button class="search-btn" onclick={openPalette} aria-label={tt('header.search.open')}>
-				<span class="search-placeholder">{tt('header.search')}…</span>
-				<kbd class="search-kbd">⌘K</kbd>
+				<svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<circle cx="8.5" cy="8.5" r="6" />
+					<line x1="13.2" y1="13.2" x2="18" y2="18" stroke-linecap="round" />
+				</svg>
+				<span class="search-placeholder">{tt('header.search')}</span>
 			</button>
 			<LanguageSwitcher />
 			<button
@@ -97,7 +99,7 @@
 		position: sticky;
 		top: 0;
 		z-index: var(--z-nav);
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-bottom: 1px solid var(--border);
 		backdrop-filter: blur(8px);
 	}
@@ -122,34 +124,39 @@
 
 	.brand {
 		display: flex;
-		align-items: center;
-		gap: .45rem;
+		flex-direction: column;
+		gap: 0;
 		text-decoration: none;
 		flex-shrink: 0;
+		line-height: 1.15;
 	}
 
 	.brand-name {
-		font-family: var(--font-display);
-		font-size: var(--text-base);
-		color: var(--red);
-		line-height: 1;
+		font-family: var(--font-serif);
+		font-weight: 700;
+		font-size: var(--text-md);
+		line-height: 28px;
+		color: var(--ink);
 	}
 
-	.brand-badge {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		background: var(--parch);
-		border: 1px solid var(--parch-dk);
-		padding: .1rem .35rem;
-		letter-spacing: .03em;
+	.brand-tagline {
+		font-family: var(--font-ui);
+		font-size: var(--text-2xs);
+		font-weight: 500;
+		line-height: 17px;
+		letter-spacing: .1em;
+		text-transform: uppercase;
+		color: var(--ink-l);
+		margin-top: -.25rem;
+
+		@media (max-width: 768px) { display: none; }
 	}
 
 	.header-nav {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: .2rem;
+		gap: 2rem;
 
 		@media (max-width: 768px) {
 			display: none;
@@ -159,7 +166,7 @@
 			right: 0;
 			flex-direction: column;
 			align-items: stretch;
-			background: var(--parch-d);
+			background: var(--parch-l);
 			border-bottom: 1px solid var(--border);
 			padding: .5rem;
 			gap: .2rem;
@@ -201,28 +208,40 @@
 	}
 
 	.nav-link {
-		font-family: var(--font-smallcaps);
+		font-family: var(--font-ui);
 		font-size: var(--text-xs);
-		letter-spacing: .1em;
-		color: var(--ink-l);
+		font-weight: 500;
+		line-height: 20px;
+		color: var(--ink);
 		text-decoration: none;
-		padding: .35rem .7rem;
-		transition: background var(--t-norm), color var(--t-norm);
+		padding: .25rem 0;
+		border-bottom: 2px solid transparent;
+		transition: color var(--t-norm), border-color var(--t-norm);
 
 		&:hover {
-			background: var(--parch);
-			color: var(--ink);
+			color: var(--red);
+			border-bottom-color: var(--red);
 		}
 
 		@media (max-width: 768px) {
 			padding: .6rem 1rem;
+			border-bottom: none;
+			border-radius: var(--radius-md);
+
+			&:hover { background: var(--parch); border-bottom-color: transparent; }
 		}
 	}
 
 	.nav-link-active {
-		background: var(--parch);
+		background: transparent;
 		color: var(--red);
 		font-weight: 600;
+		border-bottom-color: var(--red);
+
+		@media (max-width: 768px) {
+			background: var(--parch);
+			border-bottom-color: transparent;
+		}
 	}
 
 	.header-actions {
@@ -235,35 +254,33 @@
 	.search-btn {
 		display: inline-flex;
 		align-items: center;
-		gap: .5rem;
-		padding: .3rem .65rem;
-		background: var(--parch);
+		gap: .4rem;
+		padding: .35rem .75rem .25rem;
+		background: transparent;
 		border: 1px solid var(--border);
+		border-radius: var(--radius-full);
 		cursor: pointer;
 		transition: all var(--t-norm);
-		font-family: var(--font-serif);
+		font-family: var(--font-ui);
 
 		&:hover {
 			border-color: var(--gold);
-			background: color-mix(in srgb, var(--parch) 70%, transparent);
+			background: var(--parch);
+		}
+
+		& .search-icon {
+			width: 14px;
+			height: 14px;
+			color: var(--ink-f);
+			flex-shrink: 0;
 		}
 
 		& .search-placeholder {
 			font-size: var(--text-xs);
+			letter-spacing: .06em;
 			color: var(--ink-f);
 
 			@media (max-width: 480px) { display: none; }
-		}
-
-		& .search-kbd {
-			font-family: var(--font-mono);
-			font-size: var(--text-mono);
-			line-height: 1;
-			color: var(--ink-f);
-			background: var(--parch-d);
-			border: 1px solid var(--parch-dk);
-			padding: .65em .5rem 0.5em;
-			white-space: nowrap;
 		}
 	}
 
@@ -276,6 +293,7 @@
 		font-size: var(--text-base);
 		color: var(--ink-l);
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-full);
 		background: var(--glass-md);
 		cursor: pointer;
 		transition: all var(--t-norm);

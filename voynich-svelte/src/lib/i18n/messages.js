@@ -38,6 +38,7 @@ export const MESSAGES = {
 
 	// ── Header / search ──────────────────────────────────────────
 	'header.nav': { en: 'Main navigation', de: 'Hauptnavigation' },
+	'header.brand.tagline': { en: 'Research Framework', de: 'Forschungs-Framework' },
 	'header.search': { en: 'Search', de: 'Suche' },
 	'header.search.open': { en: 'Open search', de: 'Suche öffnen' },
 	'header.nav.toggle': { en: 'Toggle navigation', de: 'Navigation öffnen/schließen' },

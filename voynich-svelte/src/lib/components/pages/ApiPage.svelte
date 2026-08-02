@@ -153,7 +153,7 @@
 		position: sticky;
 		top: var(--nav-h);
 		height: calc(100dvh - var(--nav-h));
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-right: 1px solid var(--border);
 		z-index: var(--z-sidebar);
 
@@ -179,7 +179,7 @@
 	.cat-heading {
 		font-family: var(--font-display);
 		font-size: var(--text-xl);
-		font-weight: 400;
+		font-weight: 700;
 		color: var(--ink);
 		margin: 0 0 1.4rem;
 		padding-bottom: .5rem;

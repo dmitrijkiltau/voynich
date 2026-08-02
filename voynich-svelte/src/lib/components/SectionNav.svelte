@@ -73,7 +73,6 @@
           variant="ghost"
           size="xs"
           active={activeSection === item.id}
-          activeVariant="filled"
           tone="primary"
           onclick={() => handleNav(item.id)}
         >

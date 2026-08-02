@@ -98,9 +98,10 @@
     white-space: nowrap;
     cursor: pointer;
     line-height: 1;
-    font-family: var(--font-smallcaps);
+    font-family: var(--font-ui);
     letter-spacing: .04em;
     border: 1px solid var(--parch-dk);
+    border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--parch) 45%, transparent);
     color: var(--ink-l);
     transition: all var(--t-fast);
@@ -189,18 +190,7 @@
 
   /* ── Base Variants ───────────────────────── */
 
-  /* Default: subtle parchment tint */
-  .btn--default {
-    background: color-mix(in srgb, var(--parch) 45%, transparent);
-    border-color: var(--parch-dk);
-    color: var(--ink-l);
-  }
-
-  .btn--default:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--parch) 90%, transparent);
-    border-color: var(--border);
-    color: var(--ink);
-  }
+  /* Default variant needs no rule: it's identical to the base .btn look. */
 
   /* Ghost: minimal, transparent */
   .btn--ghost {
@@ -231,6 +221,7 @@
   .btn--filled {
     color: var(--parch);
     border-color: transparent;
+    box-shadow: var(--shadow-sm);
   }
 
   .btn--filled:hover:not(:disabled) {
@@ -246,17 +237,12 @@
     padding: 0;
     text-decoration: underline;
     text-underline-offset: 2px;
-    font-family: var(--font-smallcaps);
   }
 
   .btn--link:hover:not(:disabled) {
     color: var(--ink);
     background: transparent;
     border-color: transparent;
-  }
-
-  .btn--link.btn--mono {
-    font-family: var(--font-mono);
   }
 
   /* ── Tone colors (CSS variables for filled/outline) ──────────────── */
@@ -380,30 +366,5 @@
   .btn--active-accent-left:hover:not(:disabled) {
     background: color-mix(in srgb, var(--btn-tone, var(--red)) 10%, transparent);
     color: var(--btn-tone, var(--red));
-  }
-
-  /* Default active (legacy compat) */
-  .btn--active.btn--default {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
-  }
-
-  .btn--active.btn--default:hover:not(:disabled) {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
-  }
-
-  .btn--active.btn--ghost {
-    background: transparent;
-    border-color: transparent;
-    color: var(--ink);
-  }
-
-  .btn--active.btn--ghost:hover:not(:disabled) {
-    background: transparent;
-    border-color: transparent;
-    color: var(--ink);
   }
 </style>

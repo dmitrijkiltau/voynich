@@ -437,20 +437,19 @@
 
     {#if imageLoaded || imageFailed}
       <div class="viewer-controls">
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={resetView} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFullscreen} title={tt('viewer.fullscreen')} aria-label={tt('viewer.fullscreen.aria')}>
+        <Button variant="ghost" size="icon" shape="square" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={resetView} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={toggleFullscreen} title={tt('viewer.fullscreen')} aria-label={tt('viewer.fullscreen.aria')}>
           {fullscreen ? '⛶' : '⛶'}
         </Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>
+        <Button variant="ghost" size="icon" shape="square" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>
           ↻
         </Button>
         <Button
           variant="ghost"
           size="icon"
           shape="square"
-          tone="default"
           active={drawMode}
           activeVariant="soft"
           onclick={() => { setDrawMode(!drawMode); }}

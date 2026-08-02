@@ -139,7 +139,7 @@
 				{/if}
 
 				<div class="try-actions">
-					<Button variant="filled" tone="primary" size="sm" onclick={runTry} disabled={trying || missingRequired}>
+					<Button variant="filled" tone="primary" onclick={runTry} disabled={trying || missingRequired}>
 						{trying ? C.tryRunning : C.tryButton}
 					</Button>
 					<code class="try-url">{previewUrl}</code>
@@ -227,7 +227,8 @@
 		flex-shrink: 0;
 		padding: .2rem .6rem;
 		border: 1px solid var(--parch-dk);
-		background: var(--parch-d);
+		border-radius: var(--radius-sm);
+		background: var(--parch-l);
 		color: var(--ink-l);
 	}
 
@@ -281,6 +282,7 @@
 
 	.try-it {
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-lg);
 		background: var(--glass-sm);
 		padding: .8rem;
 	}
@@ -310,6 +312,7 @@
 		color: var(--ink);
 		background: var(--glass-lg);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
 		padding: .28rem .5rem;
 		min-width: 9rem;
 		outline: none;
@@ -360,6 +363,7 @@
 		font-weight: 700;
 		padding: .1rem .5rem;
 		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
 	}
 
 	.status-ok {

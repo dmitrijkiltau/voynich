@@ -196,7 +196,7 @@
 		position: sticky;
 		top: var(--nav-h);
 		height: calc(100dvh - var(--nav-h));
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-right: 1px solid var(--border);
 		z-index: var(--z-sidebar);
 
@@ -226,8 +226,9 @@
 		font-size: var(--text-xs);
 		letter-spacing: .06em;
 		padding: .18rem .55rem;
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-full);
 		color: var(--ink-l);
 	}
 
