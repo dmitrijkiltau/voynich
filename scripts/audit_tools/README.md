@@ -66,6 +66,41 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
   ein benanntes `--preset` (`--list-presets` zeigt alle). `--scale`/`--maxdim` steuern die
   Hochskalierung (LANCZOS), `--sharpen`/`--contrast` für feine Tuschelinien. Ausgabe nach
   `/tmp/crop_<folio>_<region>.jpg` (bzw. `--out PATH`).
+- **cut.py** `<token...>` — Candidate Uniqueness Test (Phase 1: Lexikon-CUT): erzeugt alle
+  plausiblen Lesarten eines EVA-Tokens via Präfix-/Suffix-Stripping und Lexikon-Abgleich,
+  bewertet sie nach Scoring-Tabelle (audit.txt §3) und misst die Exklusivität der besten
+  Ableitung. Implementiert OP5 Phase 1.
+  `--sample N` (N H-Layer-Corpus-Tokens), `--seed S` (Default 42 — **ohne festen Seed ist
+  keine CUT-Zahl reproduzierbar und damit nicht zitierfähig**), `--json` (maschinenlesbare
+  Ausgabe im CUT-Format), `--report` (Gesamtbericht), `--lexicon PATH` / `VOYNICH_LEXICON`
+  für alternativen Lexikon-Pfad.
+  **Lesarten-Kollaps `--collapse`:** fasst Ableitungen mit identischer Morphemkette zu
+  EINER Lesart zusammen (`l-`+`chedy` = `lchedy`; `op-chey` = `o-p-chey`). Ohne diesen
+  Schritt zählt eine bloße Doppelbuchung als Mehrdeutigkeit und erzeugt kleine bis
+  0er-TopGaps. Für jede OP5-Aussage einschalten. `--allomorphs` schaltet zusätzlich
+  Stufe 2 zu (deklarierte `relatedTo`-Allomorphie mit Glossenüberlappung) —
+  Ermessensschritt, deshalb separat.
+  **Report:** weist Abdeckung (Anteil Tokens mit ≥ 1 Lesart) und Exklusivität getrennt
+  aus. Tokens ohne jede Lesart gehen **nicht** mehr als TopGap 0 in den Median ein —
+  das ist ein Abdeckungs-, kein Mehrdeutigkeitsproblem. Zusätzlich: Exklusivitätsquote
+  und Aufschlüsselung der Restambiguität in eindeutig / glossengleich /
+  Konnektiv-Fallback / echt konkurrierend.
+  `--seeds K` (Stabilitätslauf über K Seeds, weist die Streuung der Kennzahlen aus),
+  `--dump-ambiguous` (echt konkurrierende Lesarten einzeln).
+  Beispiel: `python3 cut.py --sample 1000 --seed 42 --collapse --report`
+- **inventory_consistency.py** — OP14-Konsistenzwächter: gleicht das EIGENSTÄNDIGE
+  R41-Präfixinventar in `cut.py` gegen die Svelte-App (`/api/gibberish/analyze`) ab.
+  Die getrennte Pflege beider Inventare ist Absicht — eine geteilte Datei würde den
+  Abgleich zirkulär machen; dieser Test macht Drift LAUT sichtbar. Verglichen wird,
+  ob `cut.py` die von der App gefundene Lesart (prefixes + root) überhaupt
+  **enumeriert** — nicht, welche Lesart am höchsten punktet. Klassen: `AGREE`
+  (Lesart enumeriert), `BENIGN` (App-Wurzel nicht im Lexikon, also nicht scorebar,
+  oder korrekt verworfen), `DIVERGENCE` (App valid MIT lexikalischer Wurzel, aber
+  `cut.py` enumeriert sie nicht — echte Lücke, muss untersucht werden).
+  `--n N` (Korpusstichprobe der häufigsten Types, Default 80), `--cut PATH` /
+  `VOYNICH_CUT`, `--lexicon PATH` / `VOYNICH_LEXICON`, `--delay` (API-Drosselung).
+  Nach jeder Änderung an `R41_INVENTORY`, `_documented_chains` oder der
+  App-Präfixliste laufen lassen; Sollzustand ist `DIVERGENCE: 0`.
 ## Konventionen (implementiert)
 - Token-Split auf `. - =` (`-` = Phrasenende, `=` = Paragraphenende; für die reine Tokenisierung wirken beide als Worttrenner — kein Token wird über eine Phrasen- oder Paragraphengrenze verschmolzen); Strip von `! { } * & ,`; `{…}`-Inline-Kommentare wirken als Worttrenner (z.B. {plant}, {figure}, {star}, {root}, {fold}, {gap}, {pond}, {label …}, {Grove's #N}) — Ausnahme: {.} (Grove's "detachable initials") und {&Buchstaben}-Ligaturcodes (z.B. {&T}, {&S}, {&K}) gehören zum Wort und werden nur entfernt, ohne zu trennen.
 - Standalone-Matching, keine Substring-Treffer (ersetzt das
@@ -73,13 +108,6 @@ via Umgebungsvariable `VOYNICH_CORPUS`).
 - Folio-Angaben flexibel: `f4v`, `f04v`, `4v`, `f72r2`.
 - Manuskript-Reihenfolge für Erstbeleg-Bestimmung.
 - Format-Variante "Text auf Folgezeile" wird automatisch erkannt.
-- **cut.py** `<token...>` — Candidate Uniqueness Test (Phase 1: Lexikon-CUT): erzeugt alle
-  plausiblen Lesarten eines EVA-Tokens via Präfix-/Suffix-Stripping und Lexikon-Abgleich,
-  bewertet sie nach Scoring-Tabelle (audit.txt §3) und misst die Exklusivität der besten
-  Ableitung. `--sample N` (N H-Layer-Corpus-Tokens zufällig, benötigt Stolfi-Corpus),
-  `--json` (maschinenlesbare Ausgabe im CUT-Format), `--report` (Gesamtbericht mit
-  TopGap-Median, Top-1-Quote, Hotspot-Regeln). `--lexicon PATH` / `VOYNICH_LEXICON`
-  für alternativen Lexikon-Pfad. Implementiert OP5 Phase 1.
 ## Bekannte Grenzen
 - Der positionsbasierte Konsens verschiebt sich bei abweichender
   Tokenisierung zwischen Layern — für R43 die präsenzbasierte Metrik nutzen.

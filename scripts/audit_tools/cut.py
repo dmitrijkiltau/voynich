@@ -15,11 +15,21 @@ R41-Präfixinventar (v9.9.3, OP14): eigenständig in Python gepflegt (R41_INVENT
 BEWUSST getrennt von prefix-inventory-data.js der Svelte-App — cut.py bleibt ein
 unabhängiger Prüfer, dessen Urteil der Konsistenztest gegen die App abgleicht.
 
+Lesarten-Kollaps (v9.9.7, OP5): Mehrere Ableitungen, die auf DIESELBE Morphemkette
+hinauslaufen (l-+chedy vs. lchedy; op-chey vs. o-p-chey), sind eine Lesart und keine
+Mehrdeutigkeit. `--collapse` fasst sie vor der Messung zusammen; der Report weist
+Abdeckung, Exklusivität und Restambiguität getrennt aus, statt sie in einem
+TopGap-Median zu vermischen.
+
 Usage:
   python3 cut.py <token...>              # analyze specific tokens
   python3 cut.py --sample N             # N random H-layer corpus tokens
+  python3 cut.py --seed S               # deterministic sample (default: 42)
+  python3 cut.py --collapse             # Lesarten-Kollaps vor der Messung (OP5)
   python3 cut.py --json                 # machine-readable JSON output
   python3 cut.py --report               # aggregate metrics (TopGap median, hotspot rules)
+  python3 cut.py --seeds K              # Stabilitätslauf über K Seeds (nur Kennzahlen)
+  python3 cut.py --dump-ambiguous       # Restambiguität einzeln auflisten
   python3 cut.py --lexicon PATH         # override lexicon.data.js path
 
 Environment:
@@ -559,6 +569,185 @@ def generate_candidates(token, index, prefixes, suffixes, aliases=None):
 
 
 # ---------------------------------------------------------------------------
+# Lesarten-Kollaps (OP5, v9.9.7)
+#
+# Der TopGap misst bisher die Exklusivität der ABLEITUNG, nicht die der LESART.
+# Zwei Ableitungen, die dieselbe Morphemkette ergeben, sind aber keine
+# Mehrdeutigkeit, sondern eine Doppelbuchung:
+#   l- + chedy ("k- + dy")          == lchedy ("l- + k- + dy")
+#   op-chey (Schale, Slot 0)        == o-p-chey (o + transparentes p)
+# Ohne Kollaps erzeugen solche Paare kleine oder sogar 0er-TopGaps und drücken
+# den Median, ohne dass eine echte Lesartenkonkurrenz vorliegt.
+#
+# Stufe 1 (mechanisch): Morphemketten-Identität, abgeleitet aus dem morph-Feld.
+# Stufe 2 (Ermessen):   deklarierte Allomorphie (relatedTo Kurzform/Langform/
+#                       Variante/Schwesterform) MIT Glossenüberlappung.
+# Stufe 2 wird nur mit --allomorphs zugeschaltet und bleibt in der Ausgabe
+# getrennt ausgewiesen.
+# ---------------------------------------------------------------------------
+_PREFIX_ATOMS = {'op', 'of', 'qo', 'd', 'o', 'l', 'k', 'y', 't', 'p'}
+_PREFIX_ATOMS_ORD = sorted(_PREFIX_ATOMS, key=len, reverse=True)
+
+_REL_RE = re.compile(
+    r'eva:\s*"([^"]+)"(?:[^{}]|\{[^{}]*\})*?relatedTo:\s*\{\s*type:\s*"([^"]+)",'
+    r'\s*eva:\s*"([^"]+)"'
+)
+_ALLO_TYPES = {'Kurzform', 'Langform', 'Variante', 'Schwesterform'}
+_GLOSS_STOP = {
+    'der', 'die', 'das', 'dem', 'den', 'und', 'von', 'auf', 'zu', 'für', 'wie',
+    'als', 'ein', 'eine', 'im', 'in', 'am', 'bei', 'kurzform', 'basisform',
+    'langform', 'variante',
+}
+
+
+def _atomize(p):
+    """'ol' -> ['o','l'], 'yt' -> ['y','t']; 'she'/'ch' bleiben unzerlegt."""
+    if not p or p in _PREFIX_ATOMS:
+        return [p] if p else []
+    rest, out = p, []
+    while rest:
+        for a in _PREFIX_ATOMS_ORD:
+            if rest.startswith(a):
+                out.append(a)
+                rest = rest[len(a):]
+                break
+        else:
+            return [p]          # nicht vollständig zerlegbar -> unverändert
+    return out
+
+
+def _remerge(parts):
+    """o+p / o+f wieder zur R41-Schale op-/of- zusammenziehen (Slot 0, R48).
+    Ohne diesen Schritt konkurrieren 'op-chey' und 'o-p-chey' als zwei
+    Ableitungen derselben Lesart (TopGap 0)."""
+    out, i = [], 0
+    while i < len(parts):
+        if i + 1 < len(parts) and parts[i] == 'o' and parts[i + 1] in ('p', 'f'):
+            out.append('o' + parts[i + 1])
+            i += 2
+        else:
+            out.append(parts[i])
+            i += 1
+    return out
+
+
+def _expand_root(root, index, aliases, depth=0):
+    """Wurzel über ihr morph-Feld rekursiv in Einzelmorpheme auflösen."""
+    if not root:
+        return []
+    entry = index.get(root)
+    if entry is None and aliases:
+        entry = index.get(aliases.get(root, ''))
+    if entry is None or depth > 3:
+        return [root]
+    morph = entry.get('morph') or ''
+    if '+' not in morph:
+        return [entry['eva']]
+    parts = []
+    for raw in morph.split('+'):
+        seg = raw.strip().strip('-').strip()
+        if not seg or seg == 'Ø':
+            continue
+        for a in _atomize(seg):
+            if a != entry['eva'] and a in index:
+                parts.extend(_expand_root(a, index, aliases, depth + 1))
+            else:
+                parts.append(a)
+    return parts or [entry['eva']]
+
+
+def morph_chain(cand, index, aliases=None):
+    """Kanonische Morphemkette eines Kandidaten (Stufe 1)."""
+    parts = []
+    if cand['prefix']:
+        for p in cand['prefix'].split('-'):
+            parts.extend(_atomize(p))
+    parts.extend(_expand_root(cand['root'], index, aliases))
+    if cand['suffix']:
+        parts.append(cand['suffix'])
+    return tuple(_remerge([x for x in parts if x]))
+
+
+def gloss_tokens(de):
+    """Inhaltswörter einer Glosse (Klammerzusätze entfallen)."""
+    de = re.sub(r'\([^)]*\)', ' ', de or '')
+    return {w for w in re.split(r'[^\wäöüßÄÖÜ]+', de.lower())
+            if len(w) > 2 and w not in _GLOSS_STOP}
+
+
+def load_allomorphs(path, index):
+    """
+    Stufe 2: relatedTo-Paare vom Typ Kurzform/Langform/Variante/Schwesterform,
+    die ZUSÄTZLICH eine Glossenüberlappung zeigen (ar/or, al/ol, d/dy).
+    Returns dict {eva: kanonischer Repräsentant}.
+    """
+    src = Path(path).read_text(encoding='utf-8')
+    pairs = []
+    for eva, typ, other in _REL_RE.findall(src):
+        if typ not in _ALLO_TYPES:
+            continue
+        e1, e2 = index.get(eva), index.get(other)
+        if e1 and e2 and (gloss_tokens(e1['de']) & gloss_tokens(e2['de'])):
+            pairs.append((eva, other))
+
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, b in pairs:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[max(ra, rb)] = min(ra, rb)
+    return {k: find(k) for k in list(parent)}
+
+
+def collapse_readings(candidates, index, aliases=None, allo_map=None):
+    """
+    Kandidaten mit identischer Morphemkette zu EINER Lesart zusammenfassen
+    (der höchstbewertete Vertreter gewinnt). Reihenfolge bleibt scoreabsteigend.
+    """
+    best, order = {}, []
+    for c in candidates:
+        key = morph_chain(c, index, aliases)
+        if allo_map:
+            key = tuple(allo_map.get(x, x) for x in key)
+        if key not in best:
+            best[key] = c
+            order.append(key)
+        elif c['score'] > best[key]['score']:
+            best[key] = c
+    out = [best[k] for k in order]
+    out.sort(key=lambda x: x['score'], reverse=True)
+    return out
+
+
+def classify(candidates):
+    """
+    Restambiguität einordnen (nach Kollaps):
+      OHNE_LESART        – kein Kandidat (Abdeckungsproblem, NICHT Mehrdeutigkeit)
+      EINDEUTIG          – genau eine Lesart
+      GLOSSENGLEICH      – zwei Lesarten, überlappende Bedeutung
+      KONNEKTIV_FALLBACK – R41-Nullwurzel konkurriert mit lexikalischer Wurzel
+      ECHT               – konkurrierende Lesarten mit verschiedener Bedeutung
+    """
+    if not candidates:
+        return 'OHNE_LESART'
+    if len(candidates) == 1:
+        return 'EINDEUTIG'
+    a, b = candidates[0], candidates[1]
+    if a['root'] == '' or b['root'] == '':
+        return 'KONNEKTIV_FALLBACK'
+    if gloss_tokens(a['de']) & gloss_tokens(b['de']):
+        return 'GLOSSENGLEICH'
+    return 'ECHT'
+
+
+# ---------------------------------------------------------------------------
 # Metrics
 # ---------------------------------------------------------------------------
 
@@ -628,28 +817,127 @@ def fmt_json(token, candidates, metrics):
 # Aggregate report
 # ---------------------------------------------------------------------------
 
-def print_report(results):
-    gaps   = [m['topGap'] for _, _, m in results]
-    counts = [m['candidateCount'] for _, _, m in results]
+def _median(xs):
+    xs = sorted(xs)
+    return xs[len(xs) // 2] if xs else 0.0
+
+
+def report_metrics(results, raw_results=None):
+    """
+    Kennzahlen für OP5, GETRENNT nach Abdeckung und Exklusivität.
+
+    Tokens ohne jede Lesart gingen früher mit TopGap 0 in den Median ein und
+    wurden damit als maximal mehrdeutig gewertet, obwohl sie überhaupt keine
+    konkurrierende Lesart erzeugen. Das ist ein Abdeckungsproblem und wird hier
+    nicht mehr in die Exklusivitätskennzahl verrechnet.
+
+    `raw_results` (optional): dieselben Tokens OHNE Lesarten-Kollaps. Nur damit
+    lässt sich die frühere Kennzahl echt danebenstellen — der Median über die
+    bereits kollabierten Kandidaten ist NICHT der Altwert und darf auch nicht
+    so beschriftet werden.
+    """
+    n = len(results)
+    readable = [(t, c, m) for t, c, m in results if c]
+    nr = len(readable)
+    # Pro VORKOMMEN klassifizieren, nicht pro Typ — Mehrfachbelege eines Tokens
+    # sind eigene Sample-Ziehungen und dürfen nicht zusammenfallen.
+    cls = [classify(c) for _, c, _ in results]
+    counts = {k: cls.count(k)
+              for k in ('EINDEUTIG', 'GLOSSENGLEICH', 'KONNEKTIV_FALLBACK', 'ECHT')}
+    exclusive = counts['EINDEUTIG'] + counts['GLOSSENGLEICH'] + counts['KONNEKTIV_FALLBACK']
+
     rule_freq = {}
-    for _, cands, _ in results:
-        for r in (cands[0]['rules'] if cands else []):
+    for _, cands, _ in readable:
+        for r in cands[0]['rules']:
             rule_freq[r] = rule_freq.get(r, 0) + 1
 
-    gaps_sorted = sorted(gaps)
-    median_gap  = gaps_sorted[len(gaps_sorted) // 2] if gaps_sorted else 0.0
-    avg_count   = sum(counts) / len(counts) if counts else 0.0
-    top1_pct    = sum(1 for g in gaps if g > 20) / len(gaps) * 100 if gaps else 0.0
-    top1_q      = f'{top1_pct:.0f}%  (Ziel OP5: TopGap-Median > 20, ≥ 300 Tokens)'
+    out = {
+        'tokens': n,
+        'readable': nr,
+        'coverage': round(nr / n * 100, 1) if n else 0.0,
+        'topGapMedianAll': _median([m['topGap'] for _, _, m in results]),
+        'topGapMedianReadable': _median([m['topGap'] for _, _, m in readable]),
+        'top1QuoteReadable': round(
+            sum(1 for _, _, m in readable if m['topGap'] > 20) / nr * 100) if nr else 0,
+        'exclusivityRate': round(exclusive / nr * 100) if nr else 0,
+        'ambiguityIndex': round(sum(m['candidateCount'] for _, _, m in readable) / nr, 2)
+                          if nr else 0.0,
+        'topGapMedianAmbiguous': _median(
+            [m['topGap'] for (_, c, m), k in zip(results, cls) if k == 'ECHT']),
+        'classes': counts,
+        'hotspotRules': sorted(rule_freq.items(), key=lambda x: -x[1])[:5],
+    }
+    if raw_results is not None:
+        raw_readable = [(t, c, m) for t, c, m in raw_results if c]
+        out['rawTopGapMedianAll'] = _median([m['topGap'] for _, _, m in raw_results])
+        out['rawTopGapMedianReadable'] = _median([m['topGap'] for _, _, m in raw_readable])
+        out['collapsedAway'] = sum(
+            rm['candidateCount'] - cm['candidateCount']
+            for (_, _, rm), (_, _, cm) in zip(raw_results, results))
+    return out
 
-    print('\n=== REPORT ===')
-    print(f'  Tokens analysiert:    {len(results)}')
-    print(f'  TopGap-Median:        {median_gap:.1f}')
-    print(f'  Top-1-Quote (>20 Pt): {top1_q}')
-    print(f'  Ø Kandidatenzahl:     {avg_count:.1f}')
-    if rule_freq:
-        hotspots = sorted(rule_freq.items(), key=lambda x: -x[1])[:5]
-        print(f'  Hotspot-Regeln:       {", ".join(f"{r}({n})" for r, n in hotspots)}')
+
+def print_report(results, collapsed=False, raw_results=None):
+    r = report_metrics(results, raw_results)
+    mode = 'nach Lesarten-Kollaps' if collapsed else 'OHNE Kollaps (--collapse empfohlen)'
+    print(f'\n=== REPORT ({mode}) ===')
+    print(f'  Tokens analysiert:        {r["tokens"]}')
+    print(f'  Abdeckung (≥1 Lesart):    {r["readable"]}/{r["tokens"]} = {r["coverage"]:.0f} %')
+    print(f'  ohne Lesart:              {r["tokens"] - r["readable"]}'
+          f'  (Abdeckungsproblem, nicht Mehrdeutigkeit)')
+    print('  --- Exklusivität (nur analysierbare Tokens) ---')
+    print(f'  TopGap-Median:            {r["topGapMedianReadable"]:.1f}   (Ziel OP5: > 20)')
+    print(f'  Top-1-Quote (>20 Pt):     {r["top1QuoteReadable"]} %')
+    print(f'  Exklusivitätsquote:       {r["exclusivityRate"]} %   (Ziel OP5: ≥ 80)')
+    print(f'  Ambiguitätsindex:         {r["ambiguityIndex"]}')
+    c = r['classes']
+    print(f'  davon eindeutig {c["EINDEUTIG"]} · glossengleich {c["GLOSSENGLEICH"]} · '
+          f'Konnektiv-Fallback {c["KONNEKTIV_FALLBACK"]} · echt konkurrierend {c["ECHT"]}')
+    print(f'  TopGap-Median nur echt:   {r["topGapMedianAmbiguous"]:.1f}')
+    if 'rawTopGapMedianAll' in r:
+        print('  --- Altkennzahl zum Vergleich (ohne Kollaps, alle Tokens) ---')
+        print(f'  TopGap-Median alt:        {r["rawTopGapMedianAll"]:.1f}'
+              f'   (analysierbar, ohne Kollaps: {r["rawTopGapMedianReadable"]:.1f})')
+        print(f'  redundante Ableitungen entfernt: {r["collapsedAway"]}')
+    else:
+        print(f'  Median über alle Tokens inkl. der ohne Lesart: '
+              f'{r["topGapMedianAll"]:.1f}  (nicht maßgeblich)')
+    if r['hotspotRules']:
+        print('  Hotspot-Regeln:           ' +
+              ', '.join(f'{k}({v})' for k, v in r['hotspotRules']))
+
+
+def print_stability(runs):
+    """Streuung der Kennzahlen über mehrere Seeds — Reproduzierbarkeitsnachweis."""
+    def span(key):
+        vs = [x[key] for x in runs]
+        return min(vs), _median(vs), max(vs), max(vs) - min(vs)
+    print(f'\n=== STABILITÄT über {len(runs)} Seeds ===')
+    keys = [('topGapMedianReadable', 'TopGap-Median (analysierbar)'),
+            ('exclusivityRate',      'Exklusivitätsquote %'),
+            ('coverage',             'Abdeckung %')]
+    if 'rawTopGapMedianAll' in runs[0]:
+        keys.insert(0, ('rawTopGapMedianAll', 'TopGap-Median alt (ohne Kollaps)'))
+    else:
+        keys.insert(0, ('topGapMedianAll', 'TopGap-Median (alle Tokens)'))
+    for key, label in keys:
+        lo, md, hi, sp = span(key)
+        print(f'  {label:<30} min {lo:.0f} / median {md:.0f} / max {hi:.0f}   Spanne {sp:.0f}')
+
+
+def print_ambiguous(results):
+    print('\n--- echt konkurrierende Lesarten ---')
+    seen = set()
+    for token, cands, m in results:
+        if classify(cands) != 'ECHT' or token in seen:
+            continue
+        seen.add(token)
+        a, b = cands[0], cands[1]
+        def f(c):
+            return (f'[{c["prefix"]}-]' if c['prefix'] else '') + (c['root'] or 'Ø') + \
+                   (f'[-{c["suffix"]}]' if c['suffix'] else '')
+        print(f'  {token:<12} TopGap {m["topGap"]:>5}  '
+              f'{f(a):<20} {a["de"][:30]:<32} || {f(b):<20} {b["de"][:30]}')
 
 
 # ---------------------------------------------------------------------------
@@ -674,6 +962,19 @@ def main():
     ap.add_argument('tokens', nargs='*', help='EVA tokens to analyze')
     ap.add_argument('--sample', type=int, metavar='N',
                     help='sample N random H-layer tokens from corpus (requires stolfi.py + corpus)')
+    ap.add_argument('--seed', type=int, default=42, metavar='S',
+                    help='Seed für --sample (Default 42; ohne festen Seed ist keine '
+                         'CUT-Zahl reproduzierbar oder zitierfähig)')
+    ap.add_argument('--collapse', action='store_true',
+                    help='Lesarten-Kollaps: Ableitungen mit identischer Morphemkette '
+                         'zu einer Lesart zusammenfassen (OP5)')
+    ap.add_argument('--allomorphs', action='store_true',
+                    help='Kollaps-Stufe 2: zusätzlich deklarierte Allomorphie '
+                         '(relatedTo Kurzform/Variante) zusammenfassen — Ermessensschritt')
+    ap.add_argument('--seeds', type=int, metavar='K',
+                    help='Stabilitätslauf über K Seeds (1..K), nur Kennzahlen')
+    ap.add_argument('--dump-ambiguous', action='store_true', dest='dump_ambiguous',
+                    help='echt konkurrierende Lesarten einzeln auflisten')
     ap.add_argument('--json', action='store_true', dest='as_json',
                     help='machine-readable JSON output (one object per token, array if multiple)')
     ap.add_argument('--report', action='store_true',
@@ -685,6 +986,9 @@ def main():
     if not a.tokens and not a.sample:
         ap.print_help()
         sys.exit(0)
+    if a.seeds and not a.sample:
+        print('Error: --seeds benötigt --sample N.', file=sys.stderr)
+        sys.exit(1)
 
     # Load lexicon
     if not os.path.exists(a.lexicon):
@@ -700,8 +1004,12 @@ def main():
     prefixes = sorted(all_prefix_set, key=len, reverse=True)
     suffixes = sorted(_KNOWN_SUFFIXES, key=len, reverse=True)
 
-    # Collect tokens
-    tokens = list(a.tokens)
+    allo_map = load_allomorphs(a.lexicon, index) if a.allomorphs else None
+    if allo_map:
+        print(f'[CUT] Allomorphie-Kollaps (Stufe 2): {len(allo_map)} Formen.', file=sys.stderr)
+
+    # Corpus-Pool für --sample (einmal laden, auch für den Stabilitätslauf)
+    pool = None
     if a.sample:
         try:
             import stolfi
@@ -710,34 +1018,58 @@ def main():
                 for _, _, tr, text in stolfi.iter_locus_lines(path):
                     if tr == 'H':
                         pool.extend(t for t in stolfi.tokenize(text) if stolfi.is_certain(t))
-            sample = random.sample(pool, min(a.sample, len(pool)))
-            tokens += sample
-            print(f'[CUT] Sample: {len(sample)} Tokens aus Corpus.', file=sys.stderr)
         except ImportError:
             print('Warning: stolfi.py nicht gefunden — --sample übersprungen.', file=sys.stderr)
+
+    def _sample(seed):
+        """Deterministische Stichprobe — eigener Random-State, kein globaler Seed."""
+        return random.Random(seed).sample(pool, min(a.sample, len(pool)))
+
+    def _analyze(tokens):
+        """Returns (results, raw_results). raw_results ist None ohne --collapse."""
+        out, raw = [], []
+        for token in tokens:
+            cands = generate_candidates(token, index, prefixes, suffixes, aliases)
+            if a.collapse:
+                raw.append((token, cands, compute_metrics(cands)))
+                cands = collapse_readings(cands, index, aliases, allo_map)
+            out.append((token, cands, compute_metrics(cands)))
+        return out, (raw if a.collapse else None)
+
+    # Stabilitätslauf: nur Kennzahlen über K Seeds
+    if a.seeds:
+        if not pool:
+            sys.exit(1)
+        runs = [report_metrics(*_analyze(_sample(s))) for s in range(1, a.seeds + 1)]
+        print_stability(runs)
+        return
+
+    # Collect tokens
+    tokens = list(a.tokens)
+    if pool:
+        sample = _sample(a.seed)
+        tokens += sample
+        print(f'[CUT] Sample: {len(sample)} Tokens aus Corpus (Seed {a.seed}).',
+              file=sys.stderr)
 
     if not tokens:
         print('Keine Tokens angegeben.', file=sys.stderr)
         sys.exit(1)
 
     # Analyze
-    results = []
-    json_out = []
-    for token in tokens:
-        cands   = generate_candidates(token, index, prefixes, suffixes, aliases)
-        metrics = compute_metrics(cands)
-        results.append((token, cands, metrics))
-        if a.as_json:
-            json_out.append(fmt_json(token, cands, metrics))
-        else:
-            print(fmt_human(token, cands, metrics))
-
+    results, raw_results = _analyze(tokens)
     if a.as_json:
+        json_out = [fmt_json(t, c, m) for t, c, m in results]
         payload = json_out[0] if len(json_out) == 1 else json_out
         print(json.dumps(payload, ensure_ascii=False, indent=2))
+    else:
+        for t, c, m in results:
+            print(fmt_human(t, c, m))
 
     if a.report:
-        print_report(results)
+        print_report(results, collapsed=a.collapse, raw_results=raw_results)
+    if a.dump_ambiguous:
+        print_ambiguous(results)
 
 
 if __name__ == '__main__':
