@@ -1,4 +1,4 @@
-import { STATS, RULES, LEXICON, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
+import { getStats, STATS, RULES, LEXICON, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
 import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 import { REFS } from '$lib/components/sections/home/references.data.js';
 import { linkFor } from '$lib/i18n/link.js';
@@ -18,32 +18,34 @@ const M = {
 		],
 	},
 	pages: { en: '## Pages', de: '## Seiten' },
-	home: { en: 'Home: translator, summary, three-pillars overview, references', de: 'Startseite: Übersetzer, Zusammenfassung, Drei-Säulen-Übersicht, Referenzen' },
+	home: { en: 'Home: hypothesis & KPIs, stats bar, manuscript overview, history, assumptions, references, translator, methodological care, explore further', de: 'Startseite: Hypothese & KPIs, Entzifferungssystem in Zahlen, Manuskriptüberblick, Geschichte, Grundannahmen, Referenzen, Übersetzer, methodische Sorgfalt, weiterführende Bereiche' },
 	foliosLine: {
 		en: (/** @type {number} */ n) => `Folio register — ${n} recorded folios, ${STATS.foliosAnalyzed} analyzed (${STATS.folioCoverage}%)`,
 		de: (/** @type {number} */ n) => `Folioregister — ${n} erfasste Folios, ${STATS.foliosAnalyzed} analysiert (${STATS.folioCoverage}%)`,
 	},
 	lexiconLine: {
-		en: () => `${STATS.lexicon} confirmed words + candidates, with EVA transcription, morphology, evidence`,
-		de: () => `${STATS.lexicon} bestätigte Wörter + Kandidaten, mit EVA-Transkription, Morphologie, Belegen`,
+		en: () => `${STATS.lexicon} confirmed words + candidates (overview & filter), stem words, derived words, word/letter frequencies`,
+		de: () => `${STATS.lexicon} bestätigte Wörter + Kandidaten (Übersicht & Filter), Stammwörter, abgeleitete Wörter, Wort-/Buchstabenfrequenzen`,
 	},
 	grammarLine: {
-		en: () => `${RULES.length} grammar rules (${STATS.validatedRules} validated), word classes, morphology, paradigms`,
-		de: () => `${RULES.length} Grammatikregeln (${STATS.validatedRules} validiert), Wortarten, Morphologie, Paradigmen`,
+		en: () => `${RULES.length} grammar rules (${STATS.validatedRules} validated), prefixes, suffixes, verb paradigm`,
+		de: () => `${RULES.length} Grammatikregeln (${STATS.validatedRules} validiert), Präfixe, Suffixe, Verbparadigma`,
 	},
 	methodologyLine: { en: 'Character mapping, word classes, margin stars', de: 'Zeichenmapping, Wortklassen, Randsterne' },
 	validationLine: {
-		en: 'Backtest, CUT test, edge check, gibberish test, word length, open problems',
-		de: 'Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test, Wortlänge, Offene Probleme',
+		en: 'Backtest, CUT test, segmentation, edge check, gibberish test, word length, entropy, open problems',
+		de: 'Rückwärtstest, CUT-Test, Segmentierung, Edge-Check, Gibberish-Test, Wortlänge, Entropie, Offene Probleme',
 	},
 	systemLine: { en: 'Complete decipherment-system document (HTML)', de: 'Vollständiges Entzifferungssystem-Dokument (HTML)' },
 	systemMdLine: { en: 'Decipherment system as Markdown (text/plain)', de: 'Entzifferungssystem als Markdown (text/plain)' },
+	apiHtml: { en: 'API documentation — REST endpoint reference with request/response examples', de: 'API-Dokumentation — REST-Endpunkt-Referenz mit Request-/Response-Beispielen' },
+	apiMd: { en: 'API documentation as Markdown (text/plain)', de: 'API-Dokumentation als Markdown (text/plain)' },
 	stats: { en: '## Statistics', de: '## Statistik' },
 	versionStat: { en: (/** @type {string} */ v, /** @type {string} */ d) => `Version: ${v} (${d})`, de: (/** @type {string} */ v, /** @type {string} */ d) => `Version: ${v} (${d})` },
 	lexiconStat: { en: () => `${LEXICON.filter((/** @type {any} */ e) => !e.candidate).length} confirmed words`, de: () => `${LEXICON.filter((/** @type {any} */ e) => !e.candidate).length} bestätigte Wörter` },
 	grammarStat: { en: () => `Grammar rules: ${RULES.length} (${STATS.validatedRules} validated)`, de: () => `Grammatikregeln: ${RULES.length} (${STATS.validatedRules} validiert)` },
-	backtestStat: { en: () => `Backtest: ${STATS.backtest} — ${STATS.backtestFraction}`, de: () => `Rückwärtstest: ${STATS.backtest} — ${STATS.backtestFraction}` },
-	gibberishStat: { en: () => `Gibberish rate: ${STATS.gibberishRate}`, de: () => `Gibberish-Rate: ${STATS.gibberishRate}` },
+	backtestStat: { en: (/** @type {any} */ s) => `Backtest: ${s.backtest} — ${s.backtestFraction}`, de: (/** @type {any} */ s) => `Rückwärtstest: ${s.backtest} — ${s.backtestFraction}` },
+	gibberishStat: { en: (/** @type {any} */ s) => `Gibberish rate: ${s.gibberishRate}`, de: (/** @type {any} */ s) => `Gibberish-Rate: ${s.gibberishRate}` },
 	foliosStat: {
 		en: () => `Analyzed folios: ${STATS.foliosAnalyzed} / ${STATS.foliosTotal} (${STATS.folioCoverage}%)`,
 		de: () => `Analysierte Folios: ${STATS.foliosAnalyzed} / ${STATS.foliosTotal} (${STATS.folioCoverage}%)`,
@@ -51,7 +53,6 @@ const M = {
 	folioGroups: { en: () => `Folio groups: ${FOLIO_SECTIONS.join(', ')}`, de: () => `Foliogruppen: ${FOLIO_SECTIONS.join(', ')}` },
 	allFolios: { en: '## All folios', de: '## Alle Folios' },
 	resources: { en: '## Important resources', de: '## Wichtige Ressourcen' },
-	systemDoc: { en: () => `Decipherment-system document: complete, versioned Markdown file`, de: () => `Entzifferungssystem-Dokument: Vollständiges Entzifferungssystem als versionierte Markdown-Datei` },
 	grammarRules: { en: () => `Grammar rules: ${RULES.filter((/** @type {any} */ r) => !r.candidate).length} validated rules`, de: () => `Grammatikregeln: ${RULES.filter((/** @type {any} */ r) => !r.candidate).length} validierte Regeln` },
 	backtestRes: {
 		en: () => `Backtest: ${STATS.backtestTotal} tested words, 0 false positives`,
@@ -67,6 +68,7 @@ const M = {
 export function GET({ url }) {
 	const origin = url.origin;
 	const locale = url.pathname.startsWith('/de') ? 'de' : 'en';
+	const S = getStats(locale);
 
 	/** @param {{ en: any, de: any }} pair */
 	const pick = (pair) => pair[locale];
@@ -90,13 +92,15 @@ export function GET({ url }) {
 		`- [${pick(M.validationLine)}](${origin}${link('/validation')})`,
 		`- [${pick(M.systemLine)}](${origin}${link('/decipherment-system')})`,
 		`- [${pick(M.systemMdLine)}](${origin}${link('/decipherment-system.md')})`,
+		`- [${pick(M.apiHtml)}](${origin}${link('/api')})`,
+		`- [${pick(M.apiMd)}](${origin}${link('/api.md')})`,
 		'',
 		pick(M.stats),
 		`- ${pick(M.versionStat)(STATS.version, STATS.date)}`,
 		`- ${pick(M.lexiconStat)()}`,
 		`- ${pick(M.grammarStat)()}`,
-		`- ${pick(M.backtestStat)()}`,
-		`- ${pick(M.gibberishStat)()}`,
+		`- ${pick(M.backtestStat)(S)}`,
+		`- ${pick(M.gibberishStat)(S)}`,
 		`- ${pick(M.foliosStat)()}`,
 		`- ${pick(M.folioGroups)()}`,
 		'',
@@ -104,7 +108,6 @@ export function GET({ url }) {
 		folioLinks,
 		'',
 		pick(M.resources),
-		`- [${pick(M.systemDoc)(STATS.version)}](${origin}${link('/decipherment-system')}-${STATS.version}.md)`,
 		`- [${pick(M.grammarRules)()}](${origin}${link('/grammar')}#grammar-rules)`,
 		`- [${pick(M.backtestRes)()}](${origin}${link('/validation')}#backwards-test)`,
 		`- [${pick(M.languageA)}](${origin}${link('/folios')}#language-a)`,
@@ -113,7 +116,7 @@ export function GET({ url }) {
 		...OPEN_PROBLEMS.map(p => `- ${p.title} (${p.severity}): ${p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}`),
 		'',
 		pick(M.references),
-		...REFS.slice(0, 30).map(r => `- [${r.title}] (${r.folio}): ${r.note}`),
+		...REFS.slice(0, 30).map(r => `- ${r.title} (${r.folio}): ${r.note}`),
 		REFS.length > 30 ? pick(M.moreRefs)(REFS.length - 30) : '',
 	].filter(Boolean).join('\n');
 

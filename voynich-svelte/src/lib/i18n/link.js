@@ -36,12 +36,17 @@ for (const [key, pair] of Object.entries(FILES)) {
 	SEGMENT_TO_KEY[pair.de] = key;
 }
 
+/** @type {Set<string>} */
+const FILE_KEYS = new Set(Object.keys(FILES));
+
 /**
  * @param {string} canonical
  * @param {'en'|'de'} locale
+ * @param {boolean} isFile
  * @returns {string}
  */
-function slugFor(canonical, locale) {
+function pathFor(canonical, locale, isFile) {
+	if (isFile) return FILES[canonical]?.[locale] ?? canonical;
 	return SLUGS[canonical]?.[locale] ?? canonical;
 }
 
@@ -67,9 +72,10 @@ export function linkFor(locale, path) {
 	if (segments[0] === 'de' || segments[0] === 'en') segments.shift();
 
 	const translated = segments.map((seg) => {
-		// File routes carry their own extension (api.md is language-neutral).
-		if (SEGMENT_TO_KEY[seg]) return slugFor(SEGMENT_TO_KEY[seg], locale);
-		return seg;
+		const key = SEGMENT_TO_KEY[seg];
+		if (!key) return seg;
+		// Known file routes keep their extension; unknown files (api.md) are language-neutral.
+		return pathFor(key, locale, seg.endsWith('.md') && FILE_KEYS.has(key));
 	});
 
 	const prefix = locale === 'de' ? '/de' : '';
@@ -104,7 +110,11 @@ export function canonicalize(pathname) {
 	const [pathPart, hash = ''] = String(pathname ?? '/').split('#');
 	const segments = pathPart.split('/').filter(Boolean);
 	if (segments[0] === 'de' || segments[0] === 'en') segments.shift();
-	const canonical = segments.map((seg) => SEGMENT_TO_KEY[seg] ? slugFor(SEGMENT_TO_KEY[seg], DEFAULT_LOCALE) : seg);
+	const canonical = segments.map((seg) => {
+		const key = SEGMENT_TO_KEY[seg];
+		if (!key) return seg;
+		return pathFor(key, DEFAULT_LOCALE, seg.endsWith('.md') && FILE_KEYS.has(key));
+	});
 	const joined = canonical.length ? '/' + canonical.join('/') : '/';
 	return hash ? `${joined}#${hash}` : joined;
 }
