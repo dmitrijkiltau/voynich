@@ -2,6 +2,7 @@
 	import Eva from '$lib/components/Eva.svelte';
 	import { LEXICON } from '$lib';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
+	import { tt } from '$lib/i18n/locale.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
 
 	/** @type {{ type: 'words' | 'letters' }} */
@@ -26,29 +27,16 @@
 	let lengthBound = $state(/** @type {number | null} */ (null));
 
 	const WORD_SORT_FIELDS = [
-		{ key: 'count', label: 'Vorkommen' },
-		{ key: 'lineStart', label: 'Zeilenstart' },
-		{ key: 'lineEnd', label: 'Zeilenende' },
-		{ key: 'phraseStart', label: 'Phrasenanfang' },
-		{ key: 'phraseEnd', label: 'Phrasenende' },
-		{ key: 'paragraphEnd', label: 'Paragraphenende' },
-		{ key: 'phraseEndPlant', label: 'Phrasenende/Pflanze' },
-		{ key: 'lineEndPlant', label: 'Zeilenende/Pflanze' },
-		{ key: 'paragraphEndPlant', label: 'Paragraphenende/Pflanze' },
-		{ key: 'folioCount', label: 'Folios' },
-		{ key: 'item', label: 'Alphabet' },
+		'count', 'lineStart', 'lineEnd', 'phraseStart', 'phraseEnd', 'paragraphEnd',
+		'phraseEndPlant', 'lineEndPlant', 'paragraphEndPlant', 'folioCount', 'item',
 	];
 
 	const NGRAM_SORT_FIELDS = [
-		{ key: 'total', label: 'Vorkommen' },
-		{ key: 'prefix', label: 'Präfix' },
-		{ key: 'suffix', label: 'Suffix' },
-		{ key: 'word', label: 'Als Wort' },
-		{ key: 'item', label: 'Alphabet' },
+		'total', 'prefix', 'suffix', 'word', 'item',
 	];
 
 	const sortFields = () => type === 'words' ? WORD_SORT_FIELDS : NGRAM_SORT_FIELDS;
-	const lengthLabel = () => type === 'words' ? 'Max. Länge' : 'Länge';
+	const lengthLabel = () => tt(type === 'words' ? 'freq.maxLength' : 'freq.length');
 
 	async function loadData() {
 		loading = true;
@@ -61,7 +49,7 @@
 				params.set(type === 'words' ? 'maxLength' : 'length', String(lengthFilter));
 			}
 			const res = await fetch(`/api/lexicon/frequencies?${params}`);
-			if (!res.ok) throw new Error((await res.json()).error || 'Fehler beim Laden');
+			if (!res.ok) throw new Error((await res.json()).error || tt('freq.error'));
 			const json = await res.json();
 			data = json.data;
 			lengthBound = type === 'words' ? json.meta.longestWordLength : json.meta.maxUsefulNgramLength;
@@ -93,7 +81,7 @@
 <div class="filter-row">
 	<div class="min-filter">
 		<label>
-			Min. Vorkommen:
+			{tt('freq.minCount')}
 			<input type="number" bind:value={minCount} min="1" max="10000" />
 		</label>
 	</div>
@@ -112,22 +100,22 @@
 	</div>
 
 	<div class="sort-bar">
-		<span class="sort-label">Sortieren:</span>
-		{#each sortFields() as field ('sort-field-' + field.key)}
+		<span class="sort-label">{tt('freq.sort')}</span>
+		{#each sortFields() as key ('sort-field-' + key)}
 			<button
 				class="sort-btn"
-				class:sort-btn-active={sortField === field.key}
-				onclick={() => { sortField = field.key; }}
-			>{field.label}</button>
+				class:sort-btn-active={sortField === key}
+				onclick={() => { sortField = key; }}
+			>{tt('freq.col.' + key)}</button>
 		{/each}
-		<button class="order-btn" onclick={toggleOrder} aria-label="Reihenfolge umkehren">
+		<button class="order-btn" onclick={toggleOrder} aria-label={tt('freq.toggleOrder')}>
 			{sortOrder === 'desc' ? '↓' : '↑'}
 		</button>
 	</div>
 </div>
 
 {#if loading}
-	<p class="loading">Lade Daten…</p>
+	<p class="loading">{tt('freq.loading')}</p>
 {:else if error}
 	<p class="error">{error}</p>
 {:else}
@@ -152,19 +140,19 @@
 					</span>
 					<span class="freq-meta">
 						{#if type === 'words'}
-							{entry.folioCount} Folios
-							{entry.lineStart > 0 ? ` · ${entry.lineStart.toLocaleString()} am Zeilenstart` : ''}
-							{entry.lineEnd > 0 ? ` · ${entry.lineEnd.toLocaleString()} am Zeilenende` : ''}
-							{entry.phraseStart > 0 ? ` · ${entry.phraseStart.toLocaleString()} am Phrasenanfang` : ''}
-							{entry.phraseEnd > 0 ? ` · ${entry.phraseEnd.toLocaleString()} am Phrasenende` : ''}
-							{entry.paragraphEnd > 0 ? ` · ${entry.paragraphEnd.toLocaleString()} am Paragraphenende` : ''}
-							{entry.phraseEndPlant > 0 ? ` · ${entry.phraseEndPlant.toLocaleString()} Phrasenende vor {plant}` : ''}
-							{entry.lineEndPlant > 0 ? ` · ${entry.lineEndPlant.toLocaleString()} Zeilenende vor {plant}` : ''}
-							{entry.paragraphEndPlant > 0 ? ` · ${entry.paragraphEndPlant.toLocaleString()} Paragraphenende vor {plant}` : ''}
+							{tt('freq.meta.folios', { n: entry.folioCount.toLocaleString() })}
+							{entry.lineStart > 0 ? ` · ${tt('freq.meta.lineStart', { n: entry.lineStart.toLocaleString() })}` : ''}
+							{entry.lineEnd > 0 ? ` · ${tt('freq.meta.lineEnd', { n: entry.lineEnd.toLocaleString() })}` : ''}
+							{entry.phraseStart > 0 ? ` · ${tt('freq.meta.phraseStart', { n: entry.phraseStart.toLocaleString() })}` : ''}
+							{entry.phraseEnd > 0 ? ` · ${tt('freq.meta.phraseEnd', { n: entry.phraseEnd.toLocaleString() })}` : ''}
+							{entry.paragraphEnd > 0 ? ` · ${tt('freq.meta.paragraphEnd', { n: entry.paragraphEnd.toLocaleString() })}` : ''}
+							{entry.phraseEndPlant > 0 ? ` · ${tt('freq.meta.phraseEndPlant', { n: entry.phraseEndPlant.toLocaleString() })}` : ''}
+							{entry.lineEndPlant > 0 ? ` · ${tt('freq.meta.lineEndPlant', { n: entry.lineEndPlant.toLocaleString() })}` : ''}
+							{entry.paragraphEndPlant > 0 ? ` · ${tt('freq.meta.paragraphEndPlant', { n: entry.paragraphEndPlant.toLocaleString() })}` : ''}
 						{:else}
-							{entry.prefix > 0 ? `${entry.prefix.toLocaleString()} als Präfix` : ''}
-							{entry.suffix > 0 ? `${entry.prefix > 0 ? ' · ' : ''}${entry.suffix.toLocaleString()} als Suffix` : ''}
-							{entry.word > 0 ? `${(entry.prefix > 0 || entry.suffix > 0) ? ' · ' : ''}${entry.word.toLocaleString()} als Wort` : ''}
+							{entry.prefix > 0 ? `${tt('freq.meta.asPrefix', { n: entry.prefix.toLocaleString() })}` : ''}
+							{entry.suffix > 0 ? `${entry.prefix > 0 ? ' · ' : ''}${tt('freq.meta.asSuffix', { n: entry.suffix.toLocaleString() })}` : ''}
+							{entry.word > 0 ? `${(entry.prefix > 0 || entry.suffix > 0) ? ' · ' : ''}${tt('freq.meta.asWord', { n: entry.word.toLocaleString() })}` : ''}
 						{/if}
 					</span>
 				</div>

@@ -1,5 +1,6 @@
 <script>
   import { slide } from 'svelte/transition';
+  import { tt } from '$lib/i18n/locale.svelte.js';
   import Button from './Button.svelte';
 
   let { input = $bindable(''), onTranslate, hidden = false } = $props();
@@ -13,14 +14,14 @@
       class="bar-input"
       type="text"
       bind:value={input}
-      aria-label="EVA-Eingabe (schwebend)"
+      aria-label={tt('evaBar.inputAria')}
       spellcheck="false"
       autocomplete="off"
     />
     <Button variant="filled" tone="danger" size="sm" onclick={onTranslate}>
-      Übersetzen ↑
+      {tt('evaBar.translate')}
     </Button>
-    <Button variant="ghost" tone="danger" size="sm" onclick={() => (input = '')} aria-label="Eingabe löschen">
+    <Button variant="ghost" tone="danger" size="sm" onclick={() => (input = '')} aria-label={tt('evaBar.clear')}>
       ✕
     </Button>
   </div>

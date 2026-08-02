@@ -2,16 +2,17 @@
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import LexiconDetail from '$lib/components/LexiconDetail.svelte';
 	import Button from '$lib/components/Button.svelte';
+	import { tt } from '$lib/i18n/locale.svelte.js';
 </script>
 
 <div class="panel-overlay" class:visible={contextPanel.open} onclick={() => contextPanel.close()} aria-hidden="true"></div>
 
-<aside class="context-panel" class:open={contextPanel.open} aria-label="Kontext-Panel">
+<aside class="context-panel" class:open={contextPanel.open} aria-label={tt('contextPanel.aria')}>
 	<div class="panel-header">
-		<Button variant="ghost" size="icon" shape="square" onclick={() => contextPanel.close()} aria-label="Schließen">
+		<Button variant="ghost" size="icon" shape="square" onclick={() => contextPanel.close()} aria-label={tt('common.close')}>
 			←
 		</Button>
-		<span class="panel-badge">Lexikon</span>
+		<span class="panel-badge">{tt('common.lexicon')}</span>
 	</div>
 
 	<div class="panel-body">
@@ -20,7 +21,7 @@
 
 		{:else}
 			<div class="panel-empty">
-				<p>Wähle ein Wort im Text aus, um Details zu sehen.</p>
+				<p>{tt('contextPanel.empty')}</p>
 			</div>
 		{/if}
 	</div>

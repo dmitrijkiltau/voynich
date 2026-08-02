@@ -1,8 +1,10 @@
 <script>
   import { folioSlug } from '$lib/eva-utils.js';
-  import { quires, totals, ST_LABEL } from './folio-register.data.js';
-  import { FOLIO_REGISTER_CONTENT as C } from './folio-register.content.js';
+  import { quires, totals } from './folio-register.data.js';
+  import { folioRegisterContent } from './folio-register.content.js';
+  import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 
+  const C = $derived(folioRegisterContent(getLocale()));
 </script>
 
 <section id="folio-register">
@@ -12,7 +14,7 @@
       <span class="fr-pct-value">{totals.pctAnalyzed.toFixed(1)}&thinsp;%</span>
       <span class="fr-pct-label">{C.hero.progressLabel}</span>
     </div>
-    <div class="fr-global-bar" title="Erstanalyse: {totals.pctAnalyzed.toFixed(1)} %">
+    <div class="fr-global-bar" title={C.hero.progressLabel + ': ' + totals.pctAnalyzed.toFixed(1) + ' %'}>
       <div class="fpgb-done"      style="width:{totals.pctDone}%"     ></div>
       <div class="fpgb-confirmed" style="width:{totals.pctConfirmed}%"></div>
       <div class="fpgb-partial"   style="width:{totals.pctPartial}%"  ></div>
@@ -82,7 +84,7 @@
               class="fr-chip fr-chip--{p.st}"
               href={p.st !== 'lacuna' ? '/folio/' + folioSlug(p.id) : ''}
               tabindex={p.st === 'lacuna' ? -1 : 0}
-              title="{p.id} · {p.st === 'lacuna' ? C.chipTitleLacuna : ST_LABEL[p.st]}"
+              title="{p.id} · {p.st === 'lacuna' ? C.chipTitleLacuna : (tt('status.' + p.st) || C.statCards[p.st])}"
               onclick={(e) => { if (p.st === 'lacuna') e.preventDefault(); }}
             >
               {#if p.st !== 'lacuna'}

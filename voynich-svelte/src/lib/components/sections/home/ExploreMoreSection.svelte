@@ -1,5 +1,8 @@
 <script>
-  import { EXPLORE_MORE_CONTENT as C } from './explore-more.content.js';
+  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { exploreMoreContent } from './explore-more.content.js';
+
+  const C = $derived(exploreMoreContent(getLocale()));
 </script>
 
 <section class="section explore-more" id="weiterfuehrend">

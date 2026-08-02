@@ -1,12 +1,16 @@
 <script>
 	import { STEM_WORDS } from '$lib';
-	import { LEXICON_CONTENT as C } from './lexicon.content.js';
-	import { LEXICON_STEMS_CONTENT as S } from './lexicon-stems.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { lexiconContent } from './lexicon.content.js';
+	import { lexiconStemsContent } from './lexicon-stems.content.js';
 	import LexiconListSection from './LexiconListSection.svelte';
 
 	let { onInsert } = $props();
 
-	const TABLES = [
+	const C = $derived(lexiconContent(getLocale()));
+	const S = $derived(lexiconStemsContent(getLocale()));
+
+	const TABLES = $derived.by(() => [
 		{
 			id: 'stems',
 			title: C.tables.stems,
@@ -27,7 +31,7 @@
 				{ key: 'confidenceStars', label: C.columns.confidenceStars },
 			],
 		},
-	];
+	]);
 
 	/** @param {any} entry @param {string} chip */
 	function matchChipFn(entry, chip) {

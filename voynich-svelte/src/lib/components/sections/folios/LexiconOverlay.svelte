@@ -2,6 +2,7 @@
   import Dialog from '$lib/components/Dialog.svelte';
   import LexiconDetail from '$lib/components/LexiconDetail.svelte';
   import Button from '$lib/components/Button.svelte';
+  import { tt } from '$lib/i18n/locale.svelte.js';
 
   /**
    * @type {{
@@ -16,8 +17,8 @@
 </script>
 
 <Dialog
-  title="Lexikon"
-  ariaLabel="Lexikon: {entry.eva}"
+  title={tt('common.lexicon')}
+  ariaLabel={tt('overlay.lexicon.aria', { eva: entry.eva })}
   storageKey="lexiconOverlayPosition:{entry.eva}"
   {defaultPosition}
   {onClose}
@@ -29,8 +30,8 @@
       variant="ghost" size="icon" shape="square"
       active={pinned} activeVariant="soft" tone="primary"
       onclick={onTogglePin}
-      title={pinned ? 'Lösen' : 'Anheften'}
-      aria-label={pinned ? 'Karte lösen' : 'Karte anheften'}
+      title={pinned ? tt('overlay.unpin') : tt('overlay.pin')}
+      aria-label={pinned ? tt('overlay.unpin.aria') : tt('overlay.pin.aria')}
       aria-pressed={pinned}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill={pinned ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

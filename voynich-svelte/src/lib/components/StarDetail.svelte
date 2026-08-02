@@ -2,6 +2,7 @@
   import Star from '$lib/components/Star.svelte';
   import { STAR_TYPES } from '$lib/components/sections/methodology/margin-stars.data.js';
   import { toStars } from '$lib';
+  import { tt } from '$lib/i18n/locale.svelte.js';
 
   /**
    * Detail popover content for a folio margin star.
@@ -10,6 +11,22 @@
    * @property {{ para: string, points: number, color: 'red'|'beige'|'hollow'|'dot'|'core-red-dot'|'core-beige-dot'|'core-red'|'core-beige', loop?: boolean }} star
    */
   let { star } = $props();
+
+  /** @type {Record<string, string>} */
+  const STAR_TYPE_MESSAGE = {
+    hollow: 'starDetail.hollow',
+    dot: 'starDetail.dot',
+    'core-red-dot': 'starDetail.coreRedDot',
+    'core-beige-dot': 'starDetail.coreBeigeDot',
+    'core-red': 'starDetail.coreRed',
+    'core-beige': 'starDetail.coreBeige',
+    red: 'starDetail.red',
+    beige: 'starDetail.beige',
+  };
+
+  const typeLabel = $derived(
+    tt(star.loop ? 'starDetail.loop' : (STAR_TYPE_MESSAGE[star.color] ?? 'starDetail.fallback'))
+  );
 
   /** @param {Props['star']} s */
   function typeName(s) {
@@ -32,8 +49,8 @@
   <div class="star-detail-head">
     <span class="star-detail-preview"><Star star={star} /></span>
     <div class="star-detail-title">
-      <strong>{star.para}, {star.points} Zacken</strong>
-      <span class="star-detail-type">{type?.type ?? typeName(star)}</span>
+      <strong>{star.para}, {tt('starDetail.points', { n: star.points })}</strong>
+      <span class="star-detail-type">{typeLabel}</span>
     </div>
   </div>
   {#if type}

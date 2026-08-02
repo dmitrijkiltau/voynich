@@ -1,6 +1,9 @@
 <script>
+  import { getLocale } from '$lib/i18n/locale.svelte.js';
   import CardAccent from '$lib/components/CardAccent.svelte';
-  import { ASSUMPTIONS_CONTENT as C } from './assumptions.content.js';
+  import { assumptionsContent } from './assumptions.content.js';
+
+  const C = $derived(assumptionsContent(getLocale()));
 </script>
 
 <section class="section assumptions" id="grundannahmen">

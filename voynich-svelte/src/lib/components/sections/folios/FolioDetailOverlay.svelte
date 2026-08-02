@@ -1,6 +1,7 @@
 <script>
   import Dialog from '$lib/components/Dialog.svelte';
   import FolioDetail from './FolioDetail.svelte';
+  import { tt } from '$lib/i18n/locale.svelte.js';
 
   /**
    * @type {{
@@ -13,7 +14,7 @@
 </script>
 
 <Dialog
-  title="Folio-Details"
+  title={tt('folio.details')}
   storageKey="folioDetailPosition"
   defaultPosition={{ left: 90, top: 140 }}
   {onClose}

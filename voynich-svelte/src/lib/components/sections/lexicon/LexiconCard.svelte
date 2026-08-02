@@ -4,7 +4,8 @@
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import { toStars } from '$lib';
-	import { LEXICON_CONTENT as C } from './lexicon.content.js';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { lexiconContent } from './lexicon.content.js';
 	import { getLexiconRules } from './lexicon.data.js';
 
 	/**
@@ -22,6 +23,7 @@
 		aliasReverse,
 	} = $props();
 
+	const C = $derived(lexiconContent(getLocale()));
 	const rules = $derived(getLexiconRules(entry));
 	const morphParts = $derived(isDerived && entry.morph ? entry.morph.split(' + ') : []);
 	const hasCtx = $derived(!!(entry.register || entry.textFunc || (!isDerived && entry.layer)));
@@ -50,7 +52,7 @@
 			<div class="lex-word-head">
 				<a
 					class="lex-eva"
-					href="/lexikon/{encodeURIComponent(entry.eva)}"
+					href={link('/lexikon/' + encodeURIComponent(entry.eva))}
 				>{entry.eva}</a>
 				<button
 					class="eva-insert-btn"
@@ -111,7 +113,7 @@
 		</div>
 
 		{#if entry.folioCount > 0 || entry.anchorFolio}
-			<span class="lex-evidence" title={entry.evidence || entry.anchorFolio}>{entry.anchorFolio}{#if entry.folioCount > 1}<span class="lex-evidence-more">&nbsp;+{entry.folioCount - 1} weitere</span>{/if}</span>
+			<span class="lex-evidence" title={entry.evidence || entry.anchorFolio}>{entry.anchorFolio}{#if entry.folioCount > 1}<span class="lex-evidence-more"> {tt('lexDetail.more', { n: entry.folioCount - 1 })}</span>{/if}</span>
 		{/if}
 	</div>
 </div>

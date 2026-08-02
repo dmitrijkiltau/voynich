@@ -1,5 +1,6 @@
 <script>
   import Button from '$lib/components/Button.svelte';
+  import { tt } from '$lib/i18n/locale.svelte.js';
 
   const TILT_MAX = 6;
 
@@ -148,7 +149,7 @@
     {#if header}
       <span class="dlg-header-extra">{@render header()}</span>
     {/if}
-    <Button variant="ghost" size="icon" shape="square" onclick={() => dialogEl?.close()} aria-label="Schließen" class="btn-close">✕</Button>
+    <Button variant="ghost" size="icon" shape="square" onclick={() => dialogEl?.close()} aria-label={tt('common.close')} class="btn-close">✕</Button>
   </div>
   <div class="dlg-body">
     {@render children()}

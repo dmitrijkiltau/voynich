@@ -19,7 +19,7 @@
   <p>{@html C.frameworkHtml()}</p>
 
   <button class="cmd-bar" onclick={openPalette}>
-		<span class="cmd-placeholder">Springe zu Folio (z. B. f4v), suche ein Lexem oder eine Grammatikregel …</span>
+		<span class="cmd-placeholder">{C.cmdPlaceholder}</span>
 		<kbd class="cmd-kbd">⌘K</kbd>
 	</button>
 

@@ -2,7 +2,8 @@
   import { toStars } from '$lib';
   import Chip from '$lib/components/Chip.svelte';
   import RuleButton from '$lib/components/RuleButton.svelte';
-  import { LEXICON_CONTENT as C } from '$lib/components/sections/lexicon/lexicon.content.js';
+  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+  import { lexiconContent } from '$lib/components/sections/lexicon/lexicon.content.js';
 
   const TILT_MAX = 8;
 
@@ -19,6 +20,8 @@
    * }}
    */
   let { entry, onNavigate, standalone = true } = $props();
+
+  const C = $derived(lexiconContent(getLocale()));
 
   /** @type {HTMLDivElement | null} */
   let cardEl = $state(null);
@@ -73,7 +76,7 @@
   </div>
 
   <div class="lex-card-art">
-    <a href={'/lexikon/' + encodeURIComponent(entry.eva)} class="lex-eva-link">{entry.eva}</a>
+    <a href={link('/lexikon/' + encodeURIComponent(entry.eva))} class="lex-eva-link">{entry.eva}</a>
     {#if entry.heb}
       <div class="lex-card-heb">{entry.heb}</div>
     {/if}
@@ -106,18 +109,18 @@
         <p class="lex-note">{entry.note}</p>
       {/if}
       {#if entry.relatedTo}
-        <a href={'/lexikon/' + entry.relatedTo.eva} class="related-link">→ {entry.relatedTo.type}: {entry.relatedTo.eva}</a>
+        <a href={link('/lexikon/' + entry.relatedTo.eva)} class="related-link">→ {entry.relatedTo.type}: {entry.relatedTo.eva}</a>
       {/if}
     </div>
   {/if}
 
   <div class="lex-card-footer">
     {#if entry.anchorFolio}
-      <span class="lex-evidence">{entry.anchorFolio}{#if (entry.folioCount ?? 0) > 1}<span class="lex-evidence-more">&nbsp;+{(entry.folioCount ?? 0) - 1} weitere</span>{/if}</span>
+      <span class="lex-evidence">{entry.anchorFolio}{#if (entry.folioCount ?? 0) > 1}<span class="lex-evidence-more"> {tt('lexDetail.more', { n: (entry.folioCount ?? 0) - 1 })}</span>{/if}</span>
     {:else}
       <span></span>
     {/if}
-    <a href={'/lexikon/' + encodeURIComponent(entry.eva)} class="panel-action-link" onclick={onNavigate}>Vollständig →</a>
+    <a href={link('/lexikon/' + encodeURIComponent(entry.eva))} class="panel-action-link" onclick={onNavigate}>{tt('lexDetail.full')}</a>
   </div>
 </div>
 

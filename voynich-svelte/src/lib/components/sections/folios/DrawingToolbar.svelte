@@ -1,6 +1,7 @@
 <script>
   import Button from '$lib/components/Button.svelte';
-  import { DRAW_COLORS, DRAW_COLOR_LABELS } from './drawing-store.svelte.js';
+  import { DRAW_COLORS } from './drawing-store.svelte.js';
+  import { tt } from '$lib/i18n/locale.svelte.js';
 
   /**
    * @type {{
@@ -9,6 +10,11 @@
    * }}
    */
   let { store, onClose } = $props();
+
+  /** @param {string} key */
+  function colorLabel(key) {
+    return tt('draw.colorName.' + key);
+  }
 
   /** @param {Event} e */
   function onWidthInput(e) {
@@ -20,15 +26,15 @@
 </script>
 
 <div class="draw-toolbar">
-  <div class="dt-group" role="group" aria-label="Werkzeug">
+  <div class="dt-group" role="group" aria-label={tt('draw.tools')}>
     <Button
       variant="ghost"
       size="icon"
       shape="square"
       active={store.tool === 'pen'}
       activeVariant="soft"
-      title="Stift"
-      aria-label="Stift"
+      title={tt('draw.pen')}
+      aria-label={tt('draw.pen')}
       onclick={() => store.setTool('pen')}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
@@ -39,8 +45,8 @@
       shape="square"
       active={store.tool === 'highlighter'}
       activeVariant="soft"
-      title="Marker"
-      aria-label="Marker"
+      title={tt('draw.highlighter')}
+      aria-label={tt('draw.highlighter')}
       onclick={() => store.setTool('highlighter')}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
@@ -51,8 +57,8 @@
       shape="square"
       active={store.tool === 'eraser'}
       activeVariant="soft"
-      title="Radiergummi (löscht ganze Striche)"
-      aria-label="Radiergummi"
+      title={tt('draw.eraser.tip')}
+      aria-label={tt('draw.eraser')}
       onclick={() => store.setTool('eraser')}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M7 21 19.2 8.8a2 2 0 0 0 0-2.8l-1-1a2 2 0 0 0-2.8 0L3 17v4h4z"/></svg>
@@ -61,14 +67,14 @@
 
   <div class="dt-sep"></div>
 
-  <div class="dt-group dt-colors" role="group" aria-label="Farbe">
+  <div class="dt-group dt-colors" role="group" aria-label={tt('draw.color')}>
     {#each DRAW_COLORS as key (key)}
       <button
         type="button"
         class="swatch swatch--{key}"
         class:swatch--active={store.color === key}
-        title={DRAW_COLOR_LABELS[key]}
-        aria-label="Farbe {DRAW_COLOR_LABELS[key]}"
+        title={colorLabel(key)}
+        aria-label={tt('draw.color.aria', { color: colorLabel(key) })}
         aria-pressed={store.color === key}
         onclick={() => store.setColor(key)}
       ></button>
@@ -77,7 +83,7 @@
 
   <div class="dt-sep"></div>
 
-  <div class="dt-width" title="Strichbreite">
+  <div class="dt-width" title={tt('draw.width')}>
     <div class="dt-width-row">
       <input
         type="number"
@@ -87,7 +93,7 @@
         oninput={onWidthInput}
         onchange={onWidthInput}
         class="dt-width-num"
-        aria-label="Strichbreite als Zahl"
+        aria-label={tt('draw.width.aria')}
       />
       <input
         type="range"
@@ -95,7 +101,7 @@
         max="60"
         value={store.width}
         oninput={onWidthInput}
-        aria-label="Strichbreite"
+        aria-label={tt('draw.width')}
       />
       <span class="dt-dot-slot" aria-hidden="true">
         <span
@@ -108,14 +114,14 @@
 
   <div class="dt-sep"></div>
 
-  <div class="dt-group" role="group" aria-label="Bearbeiten">
+  <div class="dt-group" role="group" aria-label={tt('draw.edit')}>
     <Button
       variant="ghost"
       size="icon"
       shape="square"
       disabled={!store.canUndo}
-      title="Rückgängig"
-      aria-label="Rückgängig"
+      title={tt('draw.undo')}
+      aria-label={tt('draw.undo')}
       onclick={() => store.undo()}
     >↺</Button>
     <Button
@@ -123,8 +129,8 @@
       size="icon"
       shape="square"
       disabled={!store.canRedo}
-      title="Wiederholen"
-      aria-label="Wiederholen"
+      title={tt('draw.redo')}
+      aria-label={tt('draw.redo')}
       onclick={() => store.redo()}
     >↻</Button>
     <Button
@@ -132,8 +138,8 @@
       size="icon"
       shape="square"
       disabled={store.strokes.length === 0}
-      title="Alle Zeichnungen löschen"
-      aria-label="Alle Zeichnungen löschen"
+      title={tt('draw.clear')}
+      aria-label={tt('draw.clear')}
       onclick={() => store.clear()}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
@@ -144,8 +150,8 @@
       shape="square"
       active={!store.visible}
       activeVariant="soft"
-      title={store.visible ? 'Zeichnungen ausblenden' : 'Zeichnungen einblenden'}
-      aria-label="Zeichnungen ausblenden oder einblenden"
+      title={store.visible ? tt('draw.hide') : tt('draw.show')}
+      aria-label={tt('draw.toggle')}
       onclick={() => store.toggleVisible()}
     >
       {#if store.visible}
@@ -162,8 +168,8 @@
     variant="ghost"
     size="icon"
     shape="square"
-    title="Zeichenmodus beenden"
-    aria-label="Zeichenmodus beenden"
+    title={tt('draw.exit')}
+    aria-label={tt('draw.exit')}
     onclick={onClose}
   >
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

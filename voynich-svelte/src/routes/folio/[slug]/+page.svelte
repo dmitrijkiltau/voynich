@@ -10,10 +10,10 @@
   import { ruleCards } from '$lib/rule-cards.svelte.js';
 
   import { deriveStatus } from '$lib/eva-utils.js';
-  import { ST_LABEL } from '$lib/components/sections/folios/folio-register.data.js';
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
+  import { tt } from '$lib/i18n/locale.svelte.js';
 
   let { data } = $props();
 
@@ -87,8 +87,8 @@
 </script>
 
 <svelte:head>
-  <title>Folio {data.folioId} · Voynich Entzifferungssystem {STATS.version}</title>
-  <meta name="description" content="Voynich-Manuskript Folio {data.folioId} — Transkription, Übersetzung und Analyse." />
+  <title>{tt('folio.title', { id: data.folioId, brand: tt('brand.system') + ' ' + STATS.version })}</title>
+  <meta name="description" content={tt('folio.meta.desc', { id: data.folioId })} />
 </svelte:head>
 
 <div class="app-shell">
@@ -98,14 +98,14 @@
       folioId={data.folioId}
       folioData={data.folioData}
       {status}
-      statusLabel={ST_LABEL[status]}
+      statusLabel={tt('status.' + status)}
       prev={data.prev}
       next={data.next}
     >
-      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleConsensus} title="Konsenstranskription" aria-label="Konsenstranskription einblenden">
+      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleConsensus} title={tt('folio.consensus')} aria-label={tt('folio.consensus.aria')}>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
       </Button>
-      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFolioDetail} title="Folio-Details" aria-label="Folio-Details öffnen">
+      <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFolioDetail} title={tt('folio.details')} aria-label={tt('folio.details.aria')}>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
       </Button>
     </FolioImageViewer>

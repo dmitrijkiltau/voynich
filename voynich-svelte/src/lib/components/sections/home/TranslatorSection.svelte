@@ -9,9 +9,12 @@ import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js
 import { MAPPING } from '$lib/components/sections/methodology/mapping.data.js';
 import { slide } from 'svelte/transition';
 import { page } from '$app/stores';
-import { TRANSLATOR_CONTENT as C } from './translator.content.js';
+import { getLocale } from '$lib/i18n/locale.svelte.js';
+import { translatorContent } from './translator.content.js';
 import { toStars } from '$lib';
 import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
+
+	const C = $derived(translatorContent(getLocale()));
 
 	let { input = $bindable('') } = $props();
 
@@ -497,10 +500,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 													<span class="tok-mrk tok-mrk--plant" aria-hidden="true" title={"{plant}"}>✿</span>
 												{/if}
 												{#if r.postMarkers.includes('lineEnd')}
-													<span class="tok-mrk tok-mrk--line-end" aria-hidden="true" title="Zeilenende (-)">↵</span>
+													<span class="tok-mrk tok-mrk--line-end" aria-hidden="true" title={C.markLineEnd}>↵</span>
 												{/if}
 												{#if r.postMarkers.includes('colophon')}
-													<span class="tok-mrk tok-mrk--colophon" aria-hidden="true" title="Kolophon (=)">⊢</span>
+													<span class="tok-mrk tok-mrk--colophon" aria-hidden="true" title={C.markColophon}>⊢</span>
 												{/if}
 											{/each}
 										</div>
@@ -530,8 +533,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 															<td class="lbl-xs g-kind">
 																{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
 																{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
-																{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title="Zeilenende">↵</span>{/if}
-																{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title="Kolophon">⊢</span>{/if}
+																{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title={C.markLineEnd}>↵</span>{/if}
+																{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title={C.markColophon}>⊢</span>{/if}
 															</td>
 														</tr>
 													{/each}

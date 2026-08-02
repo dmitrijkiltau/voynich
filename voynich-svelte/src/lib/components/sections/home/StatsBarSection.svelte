@@ -1,6 +1,9 @@
 <script>
+  import { getLocale } from '$lib/i18n/locale.svelte.js';
   import { STATS } from '$lib';
-  import { STATS_BAR_CONTENT as C } from './stats-bar.content.js';
+  import { statsBarContent } from './stats-bar.content.js';
+
+  const C = $derived(statsBarContent(getLocale()));
 </script>
 
 <section class="section stats-bar" id="zahlen">

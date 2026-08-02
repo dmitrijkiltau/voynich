@@ -1,6 +1,6 @@
 <script>
   import { page } from '$app/stores';
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
   import { summaryContent } from '$lib/components/sections/home/summary.content.js';
   import { methodologyContent } from '$lib/components/sections/methodology/methodology.content.js';
   import { gibberishContent } from '$lib/components/sections/validierung/gibberish.content.js';
@@ -72,7 +72,7 @@
         <tr><td>{L.identifiedLanguage}</td><td>{L.mishnaHebrew}</td></tr>
         <tr><td>{L.textType}</td><td>{L.textTypeValue}</td></tr>
         <tr><td>{L.analyzedFolios}</td><td>{data.foliosAll}</td></tr>
-        <tr><td>{L.confirmedWords}</td><td>{data.lexiconCount} (★★★ oder höher)</td></tr>
+        <tr><td>{L.confirmedWords}</td><td>{data.lexiconCount} ({tt('doc.starsOrHigher')})</td></tr>
         <tr><td>{L.backtestRow}</td><td>{L.backtestRowValue(data.numI, data.pctI, data.numII, data.pctII)}</td></tr>
         <tr><td>{L.grammarRulesRow}</td><td>{L.grammarRulesRowValue(data.rules.filter(r => r.corpus).length, data.rules.length - data.rules.filter(r => r.corpus).length)}</td></tr>
       </tbody>

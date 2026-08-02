@@ -10,6 +10,7 @@
   import Chip from '$lib/components/Chip.svelte';
   import Star from '$lib/components/Star.svelte';
   import StarDetail from '$lib/components/StarDetail.svelte';
+  import { tt, link } from '$lib/i18n/locale.svelte.js';
 
   let { folioData = null, folioId = '', onClose } = $props();
 
@@ -69,7 +70,7 @@
 </script>
 
 <Dialog
-  title="Konsenstranskription"
+  title={tt('overlay.consensus.title')}
   storageKey="consensusPosition"
   defaultPosition={{ left: 60, top: 80 }}
   {onClose}
@@ -82,15 +83,15 @@
         {#snippet trigger()}
           <Chip variant="gold">{readability.pct} %</Chip>
         {/snippet}
-        <span>Lesbarkeit: {readability.known} von {readability.total} Tokens erkannt</span>
+        <span>{tt('overlay.consensus.readability', { known: readability.known, total: readability.total })}</span>
       </Popover>
     {/if}
     <Popover hover={true}>
       {#snippet trigger()}
         <Button
-          href="/#translator-tool?load={folioId}"
+          href={link(`/#translator-tool?load=${folioId}`)}
           variant="ghost" size="icon" shape="square"
-          aria-label="Im Übersetzungstool öffnen"
+          aria-label={tt('overlay.consensus.openTranslator')}
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -99,7 +100,7 @@
           </svg>
         </Button>
       {/snippet}
-      <span>Im Übersetzungstool öffnen</span>
+      <span>{tt('overlay.consensus.openTranslator')}</span>
     </Popover>
   {/snippet}
 
@@ -155,7 +156,7 @@
       {/each}
     </div>
   {:else}
-    <p class="co-empty">Keine Transkriptionsdaten vorhanden.</p>
+    <p class="co-empty">{tt('overlay.consensus.empty')}</p>
   {/if}
 </Dialog>
 

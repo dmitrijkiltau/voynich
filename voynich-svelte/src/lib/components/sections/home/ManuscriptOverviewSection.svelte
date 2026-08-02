@@ -1,5 +1,8 @@
 <script>
-  import { MANUSCRIPT_OVERVIEW_CONTENT as C } from './manuscript-overview.content.js';
+  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { manuscriptOverviewContent } from './manuscript-overview.content.js';
+
+  const C = $derived(manuscriptOverviewContent(getLocale()));
 </script>
 
 <section class="section manuscript-overview" id="manuskript">

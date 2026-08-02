@@ -3,17 +3,19 @@
 	import { STATS } from '$lib/index.js';
 	import Box from '$lib/components/Box.svelte';
 	import { slide } from 'svelte/transition';
-	import { OPEN_PROBLEMS_CONTENT as C } from './open-problems.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { openProblemsContent } from './open-problems.content.js';
 
 	/** @type {Record<string, boolean>} */
 	let openState = $state(
 		Object.fromEntries(OPEN_PROBLEMS.map(p => [p.id, p.status !== 'gelöst']))
 	);
 
+	const C = $derived(openProblemsContent(getLocale()));
 	/** @type {Record<string, string>} */
-	const severityLabels = C.severity;
+	const severityLabels = $derived(C.severity);
 	/** @type {Record<string, string>} */
-	const statusLabels = C.status;
+	const statusLabels = $derived(C.status);
 
 	/** @param {string} id */
 	function toggle(id) {
@@ -83,9 +85,9 @@
 						</tr>
 					</thead>
 					<tbody>
-						<tr><td>Zeilenende / Kolophon-Final</td><td><strong>&gt;85 % aller Belege</strong></td><td>or, dom, kaiim</td></tr>
-						<tr><td>Zeilenmitte (medial)</td><td>&lt;15 % — immer in Kompositum</td><td>—</td></tr>
-						<tr><td>Zeilenanfang</td><td><strong>0 %</strong></td><td>—</td></tr>
+						{#each C.scheolRows as row, ri (ri)}
+							<tr>{#each row as cell (ri + '-' + cell)}<td>{@html cell}</td>{/each}</tr>
+						{/each}
 					</tbody>
 				</table>
 				<p style="margin:.6rem 0 0;font-size:var(--text-xs);color:var(--ink-f)">{C.scheolNote}</p>

@@ -1,6 +1,7 @@
 <script>
 	import { pushState, replaceState } from '$app/navigation';
 	import { page } from '$app/stores';
+	import { tt } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ html: string, headings: Array<{depth: number, text: string, id: string}>, title: string, subtitle?: string, mdUrl: string }} */
 	let { html, headings, title, subtitle = '', mdUrl } = $props();
@@ -102,7 +103,7 @@
 
 <header class="mobile-header">
 	<span class="mobile-title">{title}</span>
-	<button class="menu-toggle" onclick={() => menuOpen = !menuOpen} aria-label="Navigation öffnen/schließen">
+	<button class="menu-toggle" onclick={() => menuOpen = !menuOpen} aria-label={tt('md.navToggle')}>
 		{menuOpen ? '✕' : '☰'}
 	</button>
 </header>
@@ -112,9 +113,9 @@
 {/if}
 
 <div class="app-shell">
-	<aside class="sidebar" class:open={menuOpen} aria-label="Seitennavigation">
+	<aside class="sidebar" class:open={menuOpen} aria-label={tt('md.sidebarAria')}>
 		<div class="sidebar-brand">
-			<div class="lbl-xs brand-kicker">Voynich-Manuskript</div>
+			<div class="lbl-xs brand-kicker">{tt('brand.manuscript')}</div>
 			<div class="brand-name">{title}</div>
 			{#if subtitle}<div class="brand-sub">{subtitle}</div>{/if}
 		</div>
@@ -134,10 +135,10 @@
 		{/if}
 
 		<div class="sidebar-actions">
-			<button class="action-btn" onclick={() => window.print()} title="Exportieren oder drucken">
-				Drucken
+			<button class="action-btn" onclick={() => window.print()} title={tt('footer.export.title')}>
+				{tt('footer.print')}
 			</button>
-			<a class="action-btn" href={mdUrl} title="Rohe Markdown-Datei öffnen">
+			<a class="action-btn" href={mdUrl} title={tt('md.markdownTitle')}>
 				Markdown
 			</a>
 		</div>

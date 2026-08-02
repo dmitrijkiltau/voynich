@@ -89,9 +89,6 @@ async function writeDrawings(payload) {
 /** Color keys resolved to token-derived swatches at render time. */
 export const DRAW_COLORS = ['red', 'blue', 'green', 'gold', 'parch'];
 
-/** @type {Record<string, string>} */
-export const DRAW_COLOR_LABELS = { red: 'Rot', blue: 'Blau', green: 'Grün', gold: 'Gold', parch: 'Weiß' };
-
 /** @returns {string | null} */
 function storedColor() {
 	if (typeof localStorage === 'undefined') return null;

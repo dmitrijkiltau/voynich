@@ -4,6 +4,7 @@
   import FolioButton from '$lib/components/FolioButton.svelte';
   import LexiconButton from '$lib/components/LexiconButton.svelte';
   import Button from '$lib/components/Button.svelte';
+  import { link, tt } from '$lib/i18n/locale.svelte.js';
 
   const CITATION_LIMIT = 4;
 
@@ -81,7 +82,7 @@
       <span></span>
     {/if}
     <div class="rule-card-head-right">
-      {#if rule.status === 'kandidat'}<Chip>Kand.</Chip>{/if}
+      {#if rule.status === 'kandidat'}<Chip>{tt('ruleDetail.candidate')}</Chip>{/if}
       {#if rule.confidenceStars}
         <span class="rule-conf" class:conf5={rule.confidenceStars === 5}>{toStars(rule.confidenceStars)}</span>
       {/if}
@@ -89,7 +90,7 @@
   </div>
 
   <div class="rule-card-art">
-    <a href="/grammatik/{rule.id}" class="rule-id-link">{rule.id}</a>
+    <a href={link('/grammatik/' + rule.id)} class="rule-id-link">{rule.id}</a>
     <div class="rule-card-focus">{@html rule.focus}</div>
   </div>
 
@@ -119,7 +120,7 @@
         </ul>
         {#if ruleCitations.length > CITATION_LIMIT}
           <Button variant="link" size="xs" onclick={() => citationsExpanded = !citationsExpanded}>
-            {citationsExpanded ? '▲ weniger' : `+${ruleCitations.length - CITATION_LIMIT} weitere`}
+            {citationsExpanded ? tt('ruleDetail.less') : tt('ruleDetail.more', { n: ruleCitations.length - CITATION_LIMIT })}
           </Button>
         {/if}
       {/if}
@@ -128,11 +129,11 @@
 
   <div class="rule-card-footer">
     {#if rule.folioCount}
-      <span class="rule-evidence">{rule.folioCount} {rule.folioCount === 1 ? 'Folio' : 'Folios'}</span>
+      <span class="rule-evidence">{rule.folioCount} {rule.folioCount === 1 ? tt('ruleDetail.folio') : tt('ruleDetail.folios')}</span>
     {:else}
       <span></span>
     {/if}
-    <a href="/grammatik/{rule.id}" class="panel-action-link" onclick={onNavigate}>Vollständig →</a>
+    <a href={link('/grammatik/' + rule.id)} class="panel-action-link" onclick={onNavigate}>{tt('ruleDetail.full')}</a>
   </div>
 </div>
 

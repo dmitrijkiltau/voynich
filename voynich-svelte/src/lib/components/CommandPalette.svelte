@@ -1,6 +1,7 @@
 <script>
 	import { FOLIO_PAGES, LEXICON, RULES } from '$lib';
 	import { goto } from '$app/navigation';
+	import { tt, link } from '$lib/i18n/locale.svelte.js';
 
 	let { open = $bindable(false) } = $props();
 
@@ -51,16 +52,16 @@
 	);
 
 	const groups = $derived([
-		{ label: 'Folia', results: folioResults,
-			/** @param {string} r */ route: (r) => '/folio/' + r },
-		{ label: 'Lexikon', results: lexResults,
-			/** @param {{ eva: string }} r */ route: (r) => '/lexikon/' + r.eva },
-		{ label: 'Grammatik', results: ruleResults,
-			/** @param {{ id: string }} r */ route: (r) => '/grammatik/' + r.id },
+		{ type: 'folio', label: tt('palette.group.folios'), results: folioResults,
+			/** @param {string} r */ route: (r) => link('/folio/' + r) },
+		{ type: 'lexicon', label: tt('palette.group.lexicon'), results: lexResults,
+			/** @param {{ eva: string }} r */ route: (r) => link('/lexikon/' + r.eva) },
+		{ type: 'grammar', label: tt('palette.group.grammar'), results: ruleResults,
+			/** @param {{ id: string }} r */ route: (r) => link('/grammatik/' + r.id) },
 	]);
 
 	const flatResults = $derived(
-		groups.flatMap(g => g.results.map(r => ({ type: g.label, route: g.route(r), item: r })))
+		groups.flatMap(g => g.results.map(r => ({ type: g.type, route: g.route(r), item: r })))
 	);
 
 	const totalResults = $derived(flatResults.length);
@@ -107,16 +108,16 @@
 
 {#if open}
 	<div class="backdrop" onclick={close} role="presentation"></div>
-	<div class="palette" role="dialog" aria-label="Befehlspalette">
+	<div class="palette" role="dialog" aria-label={tt('palette.title')}>
 		<div class="palette-input-wrap">
 			<input
 				class="palette-input"
 				type="text"
-				placeholder="Suche Folia, Lexikon, Grammatik …"
+				placeholder={tt('palette.placeholder')}
 				onkeydown={onKeydown}
 				oninput={onInput}
 				bind:this={inputEl}
-				aria-label="Suche"
+				aria-label={tt('palette.search')}
 				spellcheck="false"
 				autocomplete="off"
 			/>
@@ -125,9 +126,9 @@
 
 		{#if query.trim() && totalResults === 0}
 			<div class="palette-empty">
-				Keine Ergebnisse.
+				{tt('palette.noResults')}
 				{#if isEva}
-					<span class="eva-hint">Drücke Enter zur Übersetzung →</span>
+					<span class="eva-hint">{tt('palette.enterTranslate')}</span>
 				{/if}
 			</div>
 		{/if}
@@ -139,7 +140,7 @@
 						<div class="palette-group">
 							<div class="palette-group-label">{group.label}</div>
 							{#each group.results as result, idx ('result-' + i + '-' + idx)}
-								{@const globalIdx = flatResults.findIndex(r => r.item === result && r.type === group.label)}
+								{@const globalIdx = flatResults.findIndex(r => r.item === result && r.type === group.type)}
 								<button
 									class="palette-item"
 									class:palette-item--active={globalIdx === selectedIdx}
@@ -147,10 +148,10 @@
 									onmouseenter={() => selectedIdx = globalIdx}
 								>
 									<span class="palette-item-primary">
-										{group.label === 'Folia' ? result : group.label === 'Lexikon' ? result.eva : result.id}
+										{group.type === 'folio' ? result : group.type === 'lexicon' ? result.eva : result.id}
 									</span>
 									<span class="palette-item-secondary">
-										{group.label === 'Folia' ? null : group.label === 'Lexikon' ? result.de : result.title}
+										{group.type === 'folio' ? null : group.type === 'lexicon' ? result.de : result.title}
 									</span>
 								</button>
 							{/each}

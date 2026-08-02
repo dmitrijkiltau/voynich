@@ -1,13 +1,15 @@
 <script>
 	import { STEM_WORDS, LEXICON_DERIVED } from '$lib';
 	import { getLexiconRules } from './lexicon.data.js';
-	import { LEXICON_CONTENT as C } from './lexicon.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { lexiconContent } from './lexicon.content.js';
 	import { lexiconFilter } from './lexicon-filter.svelte.js';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 
 	const ALL_ENTRIES = /** @type {any[]} */ ([...STEM_WORDS, ...LEXICON_DERIVED]);
+	const C = $derived(lexiconContent(getLocale()));
 	const LAYERS = [...new Set(STEM_WORDS.map((/** @type {any} */ e) => e.layer).filter(Boolean))].sort();
 	const ALL_RULES = [...new Set(ALL_ENTRIES.flatMap((/** @type {any} */ e) => getLexiconRules(e)))]
 		.sort((a, b) => parseInt(a.replace(/\D/g, ''), 10) - parseInt(b.replace(/\D/g, ''), 10));

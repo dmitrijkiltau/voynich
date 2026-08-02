@@ -5,7 +5,7 @@
 	import Carousel from '$lib/components/Carousel.svelte';
 	import { isConf5, toStars } from '$lib';
 	import { folioSlug } from '$lib/eva-utils.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { referencesContent } from './references.content.js';
 
 	const C = $derived(referencesContent(getLocale()));
@@ -33,7 +33,7 @@
 						{@const sp = splitFolioPart(part)}
 						{#if i > 0}<span class="ref-folio-sep">/</span>{/if}
 						{#if sp.folio}
-							<a class="ref-folio-link" href={`/folio/${folioSlug(sp.folio)}?consensus=1`} title={`Folio ${sp.folio} — Konsenstranskription öffnen`}>{sp.folio}</a>
+							<a class="ref-folio-link" href={`/folio/${folioSlug(sp.folio)}?consensus=1`} title={tt('references.consensusTip', { folio: sp.folio })}>{sp.folio}</a>
 						{/if}
 						{#if sp.phrase}<span class="ref-folio-phrase">{sp.phrase}</span>{/if}
 					{/each}

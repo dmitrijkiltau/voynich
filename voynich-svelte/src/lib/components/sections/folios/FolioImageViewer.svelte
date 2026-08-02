@@ -5,6 +5,7 @@
   import { createDrawingStore } from './drawing-store.svelte.js';
   import Button from '$lib/components/Button.svelte';
   import { goto } from '$app/navigation';
+  import { tt } from '$lib/i18n/locale.svelte.js';
 
   /**
    * @type {{
@@ -338,14 +339,14 @@
     {#if isLoading}
       <div class="viewer-loading">
         <span class="loading-spinner"></span>
-        <span class="loading-msg">Lade Bild …</span>
+        <span class="loading-msg">{tt('viewer.loading')}</span>
       </div>
     {/if}
 
     {#if imageFailed}
       <div class="viewer-fallback">
         <span class="fallback-id">{folioId}</span>
-        <span class="fallback-msg">Folio-Bild nicht verfügbar</span>
+        <span class="fallback-msg">{tt('viewer.fallback')}</span>
       </div>
     {/if}
 
@@ -356,7 +357,7 @@
       class:cursor-crosshair={drawMode && drawingStore.tool !== 'eraser'}
       class:cursor-eraser={drawMode && drawingStore.tool === 'eraser'}
       role="img"
-      aria-label="Folio {folioId}"
+      aria-label={tt('viewer.imageAria', { id: folioId })}
       tabindex="-1"
       onwheel={onWheel}
       onpointerdown={onPointerDown}
@@ -372,7 +373,7 @@
             <img
               bind:this={imageEl}
               src={imageUrl}
-              alt="Folio {folioId}"
+              alt={tt('viewer.imageAria', { id: folioId })}
               class="folio-image"
               class:loaded={imageLoaded}
               onload={onImageLoad}
@@ -408,8 +409,8 @@
             class="filter-btn filter-btn--{type}"
             class:filter-btn--active={activeOverlayTypes.includes(type)}
             onclick={() => toggleOverlayType(type)}
-            title="Markierungen «{type}» {activeOverlayTypes.includes(type) ? 'ausblenden' : 'einblenden'}"
-            aria-label="Markierungen «{type}» {activeOverlayTypes.includes(type) ? 'ausblenden' : 'einblenden'}"
+            title={tt(activeOverlayTypes.includes(type) ? 'viewer.filter.hide' : 'viewer.filter.show', { type })}
+            aria-label={tt(activeOverlayTypes.includes(type) ? 'viewer.filter.hide' : 'viewer.filter.show', { type })}
           >{type.slice(0, 3)}</button>
         {/each}
       </div>
@@ -428,7 +429,7 @@
           <span class="vi-stars">{folioData.analysis.confidenceStars}★</span>
         {/if}
         {#if drawingStore.loaded && drawingStore.strokes.length > 0}
-          <span class="vi-draw-count" title="Zeichnungen auf diesem Folio">✎ {drawingStore.strokes.length}</span>
+          <span class="vi-draw-count" title={tt('viewer.drawings')}>✎ {drawingStore.strokes.length}</span>
         {/if}
         <span class="vi-zoom">{Math.round(zoom * 100)}%</span>
       </div>
@@ -436,13 +437,13 @@
 
     {#if imageLoaded || imageFailed}
       <div class="viewer-controls">
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomOut} title="Herauszoomen" aria-label="Herauszoomen">−</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomIn} title="Hineinzoomen" aria-label="Hineinzoomen">+</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={resetView} title="Zurücksetzen" aria-label="Ansicht zurücksetzen">↺</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFullscreen} title="Vollbild" aria-label="Vollbild umschalten">
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={resetView} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFullscreen} title={tt('viewer.fullscreen')} aria-label={tt('viewer.fullscreen.aria')}>
           {fullscreen ? '⛶' : '⛶'}
         </Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={cycleRotation} title="Drehen {rotate}°" aria-label="Bild drehen">
+        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>
           ↻
         </Button>
         <Button
@@ -453,8 +454,8 @@
           active={drawMode}
           activeVariant="soft"
           onclick={() => { setDrawMode(!drawMode); }}
-          title="Zeichenmodus ({drawMode ? 'aktiv' : 'aus'}) — Taste D"
-          aria-label="Zeichenmodus umschalten"
+          title={tt('viewer.drawMode', { state: drawMode ? tt('viewer.drawMode.active') : tt('viewer.drawMode.inactive') })}
+          aria-label={tt('viewer.drawMode.toggle')}
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
         </Button>

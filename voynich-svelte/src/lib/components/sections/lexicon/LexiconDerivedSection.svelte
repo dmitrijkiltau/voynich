@@ -1,12 +1,16 @@
 <script>
 	import { LEXICON_DERIVED } from '$lib';
-	import { LEXICON_CONTENT as C } from './lexicon.content.js';
-	import { LEXICON_DERIVED_CONTENT as S } from './lexicon-derived.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { lexiconContent } from './lexicon.content.js';
+	import { lexiconDerivedContent } from './lexicon-derived.content.js';
 	import LexiconListSection from './LexiconListSection.svelte';
 
 	let { onInsert } = $props();
 
-	const TABLES = [
+	const C = $derived(lexiconContent(getLocale()));
+	const S = $derived(lexiconDerivedContent(getLocale()));
+
+	const TABLES = $derived.by(() => [
 		{
 			id: 'derived',
 			title: C.tables.derived,
@@ -25,7 +29,7 @@
 				{ key: 'confidenceStars', label: C.columns.confidenceStars },
 			],
 		},
-	];
+	]);
 
 	/** @param {any} entry @param {string} chip */
 	function matchChipFn(entry, chip) {

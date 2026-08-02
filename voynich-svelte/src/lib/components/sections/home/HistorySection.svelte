@@ -1,5 +1,8 @@
 <script>
-  import { HISTORY_CONTENT as C } from './history.content.js';
+  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { historyContent } from './history.content.js';
+
+  const C = $derived(historyContent(getLocale()));
 </script>
 
 <section class="section history" id="geschichte">

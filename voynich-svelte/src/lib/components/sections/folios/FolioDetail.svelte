@@ -6,12 +6,15 @@
   import RuleButton from '../../RuleButton.svelte';
 
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
-  import { FOLIO_DETAIL_CONTENT as C } from './folio-detail.content.js';
+  import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+  import { folioDetailContent } from './folio-detail.content.js';
 
   let {
     folioData = null,
     folioId = '',
   } = $props();
+
+  const C = $derived(folioDetailContent(getLocale()));
 
   /** @param {Record<string, Record<string, string>>} lines */
   function deriveTranscribersInfo(lines) {
@@ -48,8 +51,8 @@
       const isAll = paras.length === total;
       const paraStr = isAll ? `${paras[0]}–${paras[total - 1]}` : paras.join('/');
       const div = [...new Set(siglen.flatMap((/** @type {string} */ s) => [...(divTokens[s] ?? [])]))].slice(0, 5);
-      let label = isAll ? `${paraStr} (alle Paragraphen), n=${siglen.length}` : `${paraStr} (${paras.length} von ${total})`;
-      if (div.length) label += ` — abweichend: ${div.join(', ')}`;
+      let label = isAll ? `${paraStr} (${tt('folioDetail.allParagraphs')}), n=${siglen.length}` : `${paraStr} (${paras.length} ${tt('folioDetail.of')} ${total})`;
+      if (div.length) label += ` — ${tt('folioDetail.deviating', { words: div.join(', ') })}`;
       return { siglen, label };
     });
     return { transcribers };
@@ -89,7 +92,7 @@
         <dd>{folioData?.registerType ? (REGISTER_LABEL[folioData.registerType] ?? folioData.registerType) : '—'}</dd>
 
         <dt>{C.fields.languageClass}</dt>
-        <dd>{folioData?.languageClass ? 'Currier ' + folioData.languageClass : '—'}</dd>
+        <dd>{folioData?.languageClass ? tt('folioDetail.currier', { class: folioData.languageClass }) : '—'}</dd>
 
         <dt>{C.fields.writerHand}</dt>
         <dd>{folioData?.writerHand !== undefined ? folioData.writerHand : '—'}</dd>
@@ -172,7 +175,7 @@
           {#if ico.r60}
             <div class="ico-r60">
               <span class="ico-r60-label">R60</span>
-              <span class="ico-r60-val">{ico.r60.applicable ? 'aktiv' : 'nicht aktiv'} — {ico.r60.note}</span>
+              <span class="ico-r60-val">{ico.r60.applicable ? tt('folioDetail.r60.active') : tt('folioDetail.r60.inactive')} — {ico.r60.note}</span>
             </div>
           {/if}
         </div>

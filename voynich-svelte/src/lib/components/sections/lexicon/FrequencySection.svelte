@@ -1,12 +1,13 @@
 <script>
 	import FrequencyPanel from './FrequencyPanel.svelte';
+	import { tt } from '$lib/i18n/locale.svelte.js';
 
 	let activeTab = $state('words');
 	let visible = $state(false);
 
 	const TABS = [
-		{ id: 'words', label: 'Wörter' },
-		{ id: 'letters', label: 'Buchstaben' },
+		{ id: 'words', label: () => tt('freq.tab.words') },
+		{ id: 'letters', label: () => tt('freq.tab.letters') },
 	];
 
 	/** @param {HTMLElement} node */
@@ -37,8 +38,8 @@
 </script>
 
 <section class="section" id="lexicon-frequencies" use:loadWhenVisible>
-	<h2>Häufigkeiten</h2>
-	<p class="intro">Häufigste EVA-Wörter und Buchstabenkombinationen im gesamten Korpus (gewichtet nach Paragraphen-Vorkommen). Bigramme und Trigramme sind Buchstabenkombinationen ab Länge 2 bzw. 3.</p>
+	<h2>{tt('freq.title')}</h2>
+	<p class="intro">{tt('freq.intro')}</p>
 
 	<div class="tab-bar">
 		{#each TABS as tab ('tab-btn-' + tab.id)}
@@ -46,23 +47,23 @@
 				class="tab-btn"
 				class:tab-btn-active={activeTab === tab.id}
 				onclick={() => { activeTab = tab.id; }}
-			>{tab.label}</button>
+			>{tab.label()}</button>
 		{/each}
 	</div>
 
 	{#if visible}
 		<div class="panels">
 			<div class="panel" class:panel-active={activeTab === 'words'}>
-				<h3 class="panel-title">Wörter</h3>
+				<h3 class="panel-title">{tt('freq.tab.words')}</h3>
 				<FrequencyPanel type="words" />
 			</div>
 			<div class="panel" class:panel-active={activeTab === 'letters'}>
-				<h3 class="panel-title">Buchstaben</h3>
+				<h3 class="panel-title">{tt('freq.tab.letters')}</h3>
 				<FrequencyPanel type="letters" />
 			</div>
 		</div>
 	{:else}
-		<p class="loading">Lade Daten…</p>
+		<p class="loading">{tt('freq.loading')}</p>
 	{/if}
 </section>
 

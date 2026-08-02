@@ -1,6 +1,7 @@
 <script>
 	import { getLexiconRules, LEXICON_ALIASES } from './lexicon.data.js';
-	import { LEXICON_CONTENT as C } from './lexicon.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { lexiconContent } from './lexicon.content.js';
 	import { lexiconFilter } from './lexicon-filter.svelte.js';
 	import LexiconCard from './LexiconCard.svelte';
 
@@ -17,6 +18,8 @@
 	 * }}
 	 */
 	let { sectionId, title, tables, isDerived, onInsert, matchChipFn, searchFields, useLayerFilter = false } = $props();
+
+	const C = $derived(lexiconContent(getLocale()));
 
 	const PAGE_SIZE = 60;
 

@@ -12,6 +12,7 @@
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import PageNav from '$lib/components/PageNav.svelte';
 	import MorphologyBuilderSection from '$lib/components/sections/lexicon/MorphologyBuilderSection.svelte';
+	import { tt, link } from '$lib/i18n/locale.svelte.js';
 
 	let { data } = $props();
 
@@ -42,26 +43,26 @@
 		const groups = [];
 
 		const stats = [];
-		if (f.count) stats.push({ label: 'Vorkommen', value: f.count });
+		if (f.count) stats.push({ label: tt('lexPage.occurrence'), value: f.count });
 		if (f.folioCount) stats.push({ label: 'Folios', value: f.folioCount });
-		if (stats.length) groups.push({ title: 'Statistiken', rows: stats });
+		if (stats.length) groups.push({ title: tt('lexPage.statistics'), rows: stats });
 
 		const lines = [];
-		if (f.lineStart) lines.push({ label: 'Zeilenstart', value: f.lineStart });
-		if (f.lineEnd) lines.push({ label: 'Zeilenende', value: f.lineEnd });
-		if (f.lineEndPlant) lines.push({ label: 'davon vor Pflanze', value: f.lineEndPlant });
-		if (lines.length) groups.push({ title: 'Zeilen', rows: lines });
+		if (f.lineStart) lines.push({ label: tt('lexPage.req.lineStart'), value: f.lineStart });
+		if (f.lineEnd) lines.push({ label: tt('lexPage.req.lineEnd'), value: f.lineEnd });
+		if (f.lineEndPlant) lines.push({ label: tt('lexPage.beforePlant'), value: f.lineEndPlant });
+		if (lines.length) groups.push({ title: tt('lexPage.lines'), rows: lines });
 
 		const phrases = [];
-		if (f.phraseStart) phrases.push({ label: 'Phrasenanfang', value: f.phraseStart });
-		if (f.phraseEnd) phrases.push({ label: 'Phrasenende', value: f.phraseEnd });
-		if (f.phraseEndPlant) phrases.push({ label: 'davon vor Pflanze', value: f.phraseEndPlant });
-		if (phrases.length) groups.push({ title: 'Phrasen', rows: phrases });
+		if (f.phraseStart) phrases.push({ label: tt('freq.col.phraseStart'), value: f.phraseStart });
+		if (f.phraseEnd) phrases.push({ label: tt('freq.col.phraseEnd'), value: f.phraseEnd });
+		if (f.phraseEndPlant) phrases.push({ label: tt('lexPage.beforePlant'), value: f.phraseEndPlant });
+		if (phrases.length) groups.push({ title: tt('lexPage.phrases'), rows: phrases });
 
 		const paras = [];
-		if (f.paragraphEnd) paras.push({ label: 'Paragraphenende', value: f.paragraphEnd });
-		if (f.paragraphEndPlant) paras.push({ label: 'davon vor Pflanze', value: f.paragraphEndPlant });
-		if (paras.length) groups.push({ title: 'Paragraphen', rows: paras });
+		if (f.paragraphEnd) paras.push({ label: tt('freq.col.paragraphEnd'), value: f.paragraphEnd });
+		if (f.paragraphEndPlant) paras.push({ label: tt('lexPage.beforePlant'), value: f.paragraphEndPlant });
+		if (paras.length) groups.push({ title: tt('lexPage.paragraphs'), rows: paras });
 
 		return groups;
 	});
@@ -70,34 +71,20 @@
 	 * @param {string} require
 	 */
 	function checkLabel(require) {
-		/** @type {Record<string, string>} */
-		const map = {
-			exists: 'Vorkommen',
-			lineEnd: 'Zeilenende',
-			lineStart: 'Zeilenstart',
-			colophon: 'Kolophon',
-			plant: 'Pflanzen-Annotation',
-			terminal: 'Abschluss',
-			consecutive: 'Aufeinanderfolgend',
-			count: 'Mindestanzahl',
-			paragraph: 'Absatz',
-		};
-		return map[require] ?? require;
+		return tt('lexPage.req.' + require);
 	}
 
 	/**
 	 * @param {string} match
 	 */
 	function matchLabel(match) {
-		/** @type {Record<string, string>} */
-		const map = { exact: 'exakt', suffix: 'Suffix', prefix: 'Präfix', contains: 'Enthält' };
-		return map[match] ?? match;
+		return tt('lexPage.match.' + match);
 	}
 </script>
 
 <svelte:head>
-	<title>{entry()?.eva ?? 'Lexem'} — Lexikon · Voynich Entzifferungssystem {STATS.version}</title>
-	<meta name="description" content="Lexikon-Eintrag {entry()?.eva ?? 'unbekannt'}: {entry()?.de ?? ''} — Hebräisch {entry()?.heb ?? ''}" />
+	<title>{tt('lexPage.meta.title', { eva: entry()?.eva ?? '—', brand: tt('brand.system'), version: STATS.version })}</title>
+	<meta name="description" content={tt('lexPage.meta.desc', { eva: entry()?.eva ?? '—', de: entry()?.de ?? '', heb: entry()?.heb ?? '' })} />
 </svelte:head>
 
 <PageShell
@@ -107,15 +94,15 @@
 		{#if entry()}
 			<header class="page-header">
 				<div class="header-top">
-					<span class="kicker">Lexikon-Eintrag</span>
+					<span class="kicker">{tt('lexPage.title')}</span>
 					{#if entry().candidate}
-						<span class="badge badge--candidate">Kandidat</span>
+						<span class="badge badge--candidate">{tt('lexPage.candidate')}</span>
 					{/if}
 					{#if entry().uncertain}
-						<span class="badge badge--uncertain" title="Semantik unsicher">?</span>
+						<span class="badge badge--uncertain" title={tt('lexPage.uncertain')}>?</span>
 					{/if}
 					{#if entry().opACandidate}
-						<Chip variant="gold" title="Randartefakt-Kandidat — siehe OP-A">OP-A</Chip>
+						<Chip variant="gold" title={tt('lexPage.opACandidateTitle')}>OP-A</Chip>
 					{/if}
 					{#if entry().isAnchor}
 						<Chip variant="red">Anker I</Chip>
@@ -138,10 +125,10 @@
 		{:else}
 			<header class="page-header">
 				<div class="header-top">
-					<span class="kicker">Lexikon-Eintrag</span>
+					<span class="kicker">{tt('lexPage.title')}</span>
 				</div>
-				<h1>Lexem nicht gefunden</h1>
-				<div class="header-de">Dieser Eintrag existiert nicht im Lexikon.</div>
+				<h1>{tt('lexPage.notFound')}</h1>
+				<div class="header-de">{tt('lexPage.notFoundBody')}</div>
 			</header>
 		{/if}
 	{/snippet}
@@ -149,18 +136,18 @@
 	{#if entry()}
 		<section class="content-section">
 			<StatGrid variant="card" items={[
-				{ value: toStars(entry().confidenceStars), label: 'Konfidenz', small: true, title: starRating(entry().confidenceStars) },
+				{ value: toStars(entry().confidenceStars), label: tt('lexPage.confidence'), small: true, title: starRating(entry().confidenceStars) },
 				{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
 				{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
-				{ value: entry().anchorFolio.replace(/\s.+/, '').trim(), label: 'Anker-Folio', href: '/folio/' + entry().anchorFolio.replace(/\s.+/, '').trim(), title: entry().anchorFolio },
+				{ value: entry().anchorFolio.replace(/\s.+/, '').trim(), label: tt('lexPage.anchorFolio'), href: link('/folio/' + entry().anchorFolio.replace(/\s.+/, '').trim()), title: entry().anchorFolio },
 			]} />
 
 			{#if entry().isAnchor || entry().uncertain || entry().opACandidate}
 				<div class="token-row">
 					<div class="chip-row">
-						{#if entry().isAnchor}<Chip variant="red">Typ-I-Backtest</Chip>{/if}
-						{#if entry().uncertain}<Chip>unsicher</Chip>{/if}
-						{#if entry().opACandidate}<Chip variant="gold">OP-A-Kandidat</Chip>{/if}
+						{#if entry().isAnchor}<Chip variant="red">{tt('lexPage.typeI')}</Chip>{/if}
+						{#if entry().uncertain}<Chip>{tt('lexPage.uncertain')}</Chip>{/if}
+						{#if entry().opACandidate}<Chip variant="gold">{tt('lexPage.opACandidate')}</Chip>{/if}
 					</div>
 				</div>
 			{/if}
@@ -168,32 +155,32 @@
 
 		{#if hasLangData}
 			<section class="content-section">
-				<h2 class="section-title">Sprache, Morphologie &amp; Grammatik</h2>
+				<h2 class="section-title">{tt('lexPage.langMorphGrammar')}</h2>
 				<dl class="detail-list">
 					{#if entry().layer}
-						<dt>Schicht</dt>
+						<dt>{tt('lexPage.layer')}</dt>
 						<dd>{entry().layer}</dd>
 					{/if}
 					{#if entry().register}
-						<dt>Register</dt>
+						<dt>{tt('lexPage.register')}</dt>
 						<dd>{entry().register}</dd>
 					{/if}
 					{#if entry().textFunc}
-						<dt>Textfunktion</dt>
+						<dt>{tt('lexPage.textFunc')}</dt>
 						<dd>{entry().textFunc}</dd>
 					{/if}
 					{#if entry().morph}
-						<dt>Morphologie</dt>
+						<dt>{tt('lexPage.morphology')}</dt>
 						<dd class="mono">{entry().morph}</dd>
 					{/if}
 					{#if entry().corpusType}
-						<dt>Korpus</dt>
+						<dt>{tt('lexPage.corpus')}</dt>
 						<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
 					{/if}
 				</dl>
 				{#if entry().rulesApplied?.length}
 					<div class="card-rules">
-						<h3 class="lbl-xs card-subtitle">Regeln</h3>
+						<h3 class="lbl-xs card-subtitle">{tt('lexPage.rules')}</h3>
 						<div class="chip-row">
 							{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
 								<RuleButton id={ruleId}>{ruleId}</RuleButton>
@@ -206,12 +193,12 @@
 
 		{#if data.evidenceFolios?.length}
 			<section class="content-section">
-				<h2 class="section-title">Evidenz ({data.evidenceFolios.length} {data.evidenceFolios.length === 1 ? 'Folio' : 'Folios'})</h2>
+				<h2 class="section-title">{tt('lexPage.evidence', { n: data.evidenceFolios.length, folio: data.evidenceFolios.length === 1 ? 'folio' : 'folios' })}</h2>
 				<EvidenceGrid groups={data.evidenceFolios}>
 					{#snippet card(group)}
 						<div class="evidence-card-head">
 							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
-							{#if group.firstAttestation}<Chip variant="gold" title="Erste dokumentierte Fundstelle">Erstbeleg</Chip>{/if}
+							{#if group.firstAttestation}<Chip variant="gold" title={tt('lexPage.firstAttestation')}>{tt('lexPage.firstAttested')}</Chip>{/if}
 						</div>
 						<ul class="evidence-rows">
 							{#each group.occurrences as occ, oi (oi)}
@@ -229,7 +216,7 @@
 
 		{#if hasFrequency}
 			<section class="content-section">
-				<h2 class="section-title">Korpusstatistik</h2>
+				<h2 class="section-title">{tt('lexPage.corpusStats')}</h2>
 				<div class="card-row">
 					{#each freqGroups() as group (group.title)}
 						<div class="stat-group">
@@ -243,37 +230,37 @@
 
 		{#if data.backtest}
 			<section class="content-section">
-				<h2 class="section-title">Backtest-Vorhersage</h2>
+				<h2 class="section-title">{tt('lexPage.backtestPrediction')}</h2>
 				<div class="card">
 					<div class="backtest-header">
 						<Chip variant={data.backtest.type === 'I' ? 'red' : 'blue'}>
-							Typ {data.backtest.type}
+							{tt('lexPage.type')} {data.backtest.type}
 						</Chip>
 						{#if data.backtest.pass !== null}
 							<Chip variant={data.backtest.pass ? 'green' : 'gold'}>
-								{data.backtest.pass ? '✓ bestanden' : '✗ nicht bestanden'}
+								{data.backtest.pass ? '✓ ' + tt('lexPage.passed') : '✗ ' + tt('lexPage.failed')}
 							</Chip>
 						{/if}
 					</div>
 
 					<dl class="detail-list">
-						<dt>Vorhersage</dt>
+						<dt>{tt('lexPage.prediction')}</dt>
 						<dd class="mono">{data.backtest.heb}</dd>
 
 						{#if data.backtest.context}
-							<dt>Kontext</dt>
+							<dt>{tt('lexPage.context')}</dt>
 							<dd>{data.backtest.context}</dd>
 						{/if}
 
 						{#if data.backtest.result}
-							<dt>Ergebnis</dt>
+							<dt>{tt('lexPage.result')}</dt>
 							<dd>{data.backtest.result}</dd>
 						{/if}
 					</dl>
 
 					{#if data.backtest.checks?.length}
 						<div class="bt-checks">
-							<h3 class="bt-checks-title">Prüfungen</h3>
+							<h3 class="bt-checks-title">{tt('lexPage.checks')}</h3>
 							{#each data.backtest.checks as check, ci ('check-' + ci)}
 								<div class="bt-check" class:bt-check--pass={check.pass} class:bt-check--fail={!check.pass}>
 									<span class="bt-check-icon">{check.pass ? '✓' : '✗'}</span>
@@ -301,11 +288,11 @@
 
 		{#if neighbors}
 			<section class="content-section">
-				<h2 class="section-title">Nächste Nachbarn</h2>
-				<p class="section-intro">Häufigste unmittelbare Nachbarn des Lexems im Korpus.</p>
+				<h2 class="section-title">{tt('lexPage.neighbors')}</h2>
+				<p class="section-intro">{tt('lexPage.neighborsIntro')}</p>
 				<div class="card-row">
 					<div class="card">
-						<h3 class="card-title">Linke Nachbarn</h3>
+						<h3 class="card-title">{tt('lexPage.leftNeighbors')}</h3>
 						<div class="neighbor-list">
 							{#each neighbors.left as n (n.word)}
 								<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
@@ -317,7 +304,7 @@
 						</div>
 					</div>
 					<div class="card">
-						<h3 class="card-title">Rechte Nachbarn</h3>
+						<h3 class="card-title">{tt('lexPage.rightNeighbors')}</h3>
 						<div class="neighbor-list">
 							{#each neighbors.right as n (n.word)}
 								<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
@@ -334,14 +321,14 @@
 
 		{#if data.segmentation}
 			<section class="content-section">
-				<h2 class="section-title">Segmentierung</h2>
+				<h2 class="section-title">{tt('lexPage.segmentation')}</h2>
 				<div class="card-row">
 					{#if data.segmentation.asPrefix}
 						<div class="stat-group">
-							<h3 class="stat-group-title">Als Präfix</h3>
+							<h3 class="stat-group-title">{tt('lexPage.asPrefix')}</h3>
 							<StatGrid items={[
-								{ value: data.segmentation.asPrefix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
-								{ value: data.segmentation.asPrefix.support, label: 'Support' },
+								{ value: data.segmentation.asPrefix.confirmed ? tt('lexPage.confirmed') : tt('lexPage.candidate'), label: tt('lexPage.status'), small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
+								{ value: data.segmentation.asPrefix.support, label: tt('lexPage.support') },
 								{ value: data.segmentation.asPrefix.branchingFactor, label: 'Branching Factor' },
 							]} />
 						</div>
@@ -349,10 +336,10 @@
 
 					{#if data.segmentation.asSuffix}
 						<div class="stat-group">
-							<h3 class="stat-group-title">Als Suffix</h3>
+							<h3 class="stat-group-title">{tt('lexPage.asSuffix')}</h3>
 							<StatGrid items={[
-								{ value: data.segmentation.asSuffix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
-								{ value: data.segmentation.asSuffix.support, label: 'Support' },
+								{ value: data.segmentation.asSuffix.confirmed ? tt('lexPage.confirmed') : tt('lexPage.candidate'), label: tt('lexPage.status'), small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
+								{ value: data.segmentation.asSuffix.support, label: tt('lexPage.support') },
 								{ value: data.segmentation.asSuffix.branchingFactor, label: 'Branching Factor' },
 							]} />
 						</div>
@@ -362,24 +349,24 @@
 				{#if data.segmentation.stemCluster}
 					<div class="card-row card-row--single">
 						<div class="card">
-							<h3 class="card-title">Stem-Cluster</h3>
+							<h3 class="card-title">{tt('lexPage.stemCluster')}</h3>
 							<dl class="detail-list">
-								<dt>Stems</dt>
+								<dt>{tt('lexPage.stems')}</dt>
 								<dd class="seg-stems">
 									{#each data.segmentation.stemCluster.stems as stem, si ('stem-' + stem)}
-										<a href="/lexikon/{stem}" class="seg-stem-link"><Eva>{stem}</Eva></a>
+										<a href={link('/lexikon/' + stem)} class="seg-stem-link"><Eva>{stem}</Eva></a>
 										{#if si < data.segmentation.stemCluster.stems.length - 1}<span class="seg-sep">, </span>{/if}
 									{/each}
 								</dd>
 								{#if data.segmentation.stemCluster.sharedPrefixes.length}
-									<dt>Gemeinsame Präfixe</dt>
+									<dt>{tt('lexPage.sharedPrefixes')}</dt>
 									<dd class="mono">{data.segmentation.stemCluster.sharedPrefixes.join(', ')}</dd>
 								{/if}
 								{#if data.segmentation.stemCluster.sharedSuffixes.length}
-									<dt>Gemeinsame Suffixe</dt>
+									<dt>{tt('lexPage.sharedSuffixes')}</dt>
 									<dd class="mono">{data.segmentation.stemCluster.sharedSuffixes.join(', ')}</dd>
 								{/if}
-								<dt>Gesamt-Support</dt>
+								<dt>{tt('lexPage.totalSupport')}</dt>
 								<dd>{data.segmentation.stemCluster.totalSupport}</dd>
 							</dl>
 						</div>
@@ -390,25 +377,25 @@
 
 		{#if entry().note}
 			<section class="content-section">
-				<h2 class="section-title">Anmerkung</h2>
+				<h2 class="section-title">{tt('lexPage.note')}</h2>
 				<p class="note-text">{entry().note}</p>
 			</section>
 		{/if}
 
 		{#if data.alias}
 			<section class="content-section">
-				<h2 class="section-title">Alias</h2>
+				<h2 class="section-title">{tt('lexPage.alias')}</h2>
 				<div class="card">
 					<dl class="detail-list">
 						{#if data.alias.aliasFor}
-							<dt>Alias von</dt>
-							<dd><a href="/lexikon/{data.alias.aliasFor}" class="alias-link"><Eva>{data.alias.aliasFor}</Eva></a></dd>
+							<dt>{tt('lexPage.aliasOf')}</dt>
+							<dd><a href={link('/lexikon/' + data.alias.aliasFor)} class="alias-link"><Eva>{data.alias.aliasFor}</Eva></a></dd>
 						{/if}
 						{#if data.alias.aliases.length}
-							<dt>Aliase</dt>
+							<dt>{tt('lexPage.aliases')}</dt>
 							<dd class="alias-list">
 								{#each data.alias.aliases as alias, ai ('alias-' + alias)}
-									<a href="/lexikon/{alias}" class="alias-link"><Eva>{alias}</Eva></a>
+									<a href={link('/lexikon/' + alias)} class="alias-link"><Eva>{alias}</Eva></a>
 									{#if ai < data.alias.aliases.length - 1}<span class="seg-sep">, </span>{/if}
 								{/each}
 							</dd>
@@ -420,14 +407,14 @@
 
 		{#if hasNetwork}
 			<section class="content-section">
-				<h2 class="section-title">Wortnetz</h2>
+				<h2 class="section-title">{tt('lexPage.wordNetwork')}</h2>
 
 				<div class="net-graph">
 					<div class="net-col net-col--in">
 						{#if data.incoming?.length}
 							{#each data.incoming as rel (rel.eva)}
 								<div class="net-conn">
-									<a href="/lexikon/{rel.eva}" class="net-card net-card--in">
+									<a href={link('/lexikon/' + rel.eva)} class="net-card net-card--in">
 										<Eva>{rel.eva}</Eva>
 										{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
 										{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
@@ -453,7 +440,7 @@
 							<div class="net-conn">
 								<span class="net-arr" aria-hidden="true">→</span>
 								<span class="net-type">{rel.type}</span>
-								<a href="/lexikon/{rel.eva}" class="net-card net-card--out">
+								<a href={link('/lexikon/' + rel.eva)} class="net-card net-card--out">
 									<Eva>{rel.eva}</Eva>
 									{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
 									{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
@@ -465,7 +452,7 @@
 
 				{#if data.secondDegree?.length}
 					<div class="net-second">
-						<span class="net-second-label">Weitere</span>
+						<span class="net-second-label">{tt('lexPage.more')}</span>
 						<div class="net-second-chips">
 							{#each data.secondDegree as rel (rel.eva)}
 								<a href="/lexikon/{rel.eva}" class="net-chip" title={rel.de}>
