@@ -1,15 +1,12 @@
 <script>
   import { getLocale } from '$lib/i18n/locale.svelte.js';
   import Button from '$lib/components/Button.svelte';
+  import CommandPalette from '$lib/components/CommandPalette.svelte';
   import { heroContent } from './hero.content.js';
 
   const C = $derived(heroContent(getLocale()));
 
   let { children = null } = $props();
-
-	function openPalette() {
-		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
-	}
 </script>
 
 <header class="hero">
@@ -17,10 +14,9 @@
 
   <p class="hero-intro">{@html C.introHtml}</p>
 
-  <button class="cmd-bar" onclick={openPalette}>
-		<span class="cmd-placeholder">{C.cmdPlaceholder}</span>
-		<kbd class="cmd-kbd">⌘K</kbd>
-	</button>
+  <div class="hero-search">
+    <CommandPalette variant="inline" placeholder={C.cmdPlaceholder} />
+  </div>
 
   <div class="hero-ctas">
     {#each C.ctas as cta (cta.href)}
@@ -34,73 +30,54 @@
 <style>
   .hero {
     text-align: center;
-    padding: 2.75rem 0 2rem;
-    margin-bottom: 1.5rem;
+    padding: 4rem 0;
+
+    @media (min-width: 768px) {
+      padding: 6rem 0;
+    }
   }
 
   .hero h1 {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
     font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 1rem;
-    color: var(--red);
-    max-width: 560px;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+    max-width: 720px;
     margin-left: auto;
     margin-right: auto;
+
+    @media (min-width: 480px) {
+      font-size: var(--text-3xl);
+    }
+
+    @media (min-width: 768px) {
+      font-size: var(--text-4xl);
+    }
   }
 
   .hero p {
     font-family: var(--font-serif);
     font-size: var(--text-base);
-    color: var(--ink);
+    color: var(--ink-l);
     line-height: 1.65;
     max-width: 680px;
     margin: 0 auto .8rem;
+
+    @media (min-width: 768px) {
+      font-size: var(--text-md);
+    }
   }
 
   .hero p:last-of-type {
-    margin-bottom: 1.8rem;
+    margin-bottom: 2.5rem;
   }
 
-	.cmd-bar {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
+	.hero-search {
 		width: min(540px, 90%);
-		padding: .75rem 1rem;
-		background: var(--parch-l);
-		border: 1.5px solid var(--border);
-		border-radius: var(--radius-lg);
-		cursor: pointer;
-		transition: all var(--t-norm);
-		font-family: var(--font-serif);
 		margin: 1.2rem auto;
-
-		&:hover {
-			border-color: var(--gold);
-			background: color-mix(in srgb, var(--parch) 70%, transparent);
-			box-shadow: var(--shadow-md);
-		}
-
-		& .cmd-placeholder {
-			flex: 1;
-			text-align: left;
-			font-size: var(--text-xs);
-			color: var(--ink-f);
-		}
-
-		& .cmd-kbd {
-			font-family: var(--font-mono);
-			font-size: var(--text-mono);
-      line-height: 1;
-			color: var(--ink-f);
-			background: var(--parch);
-			border: 1px solid var(--parch-dk);
-			border-radius: var(--radius-sm);
-			padding: .65em .5rem 0.5em;
-			white-space: nowrap;
-		}
 	}
 
   .hero-ctas {
