@@ -1,5 +1,57 @@
 {
   "folio": "f43r",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Mutterkraut",
+    "botanicalId": "Tanacetum parthenium",
+    "alternatives": [
+      {
+        "taxon": "Aster amellus",
+        "note": "FOLIA ungegliedert, RADIX-Bündel besser gedeckt — 3/4"
+      },
+      {
+        "taxon": "Anthemis arvensis",
+        "note": "Petersen"
+      },
+      {
+        "taxon": "Gnaphalium sp.",
+        "note": "Petersen"
+      },
+      {
+        "taxon": "Filipendula vulgaris",
+        "note": "nur RADIX-Bündel gedeckt, FLOS und FOLIA weichen ab"
+      }
+    ],
+    "petersenRef": "Antemum Gnaphalium",
+    "pharmacology": "Fieber- und Kopfschmerzmittel, Frauenheilkunde",
+    "confidenceStars": 3
+  },
+  "iconographic": {
+    "hasRedStructure": true,
+    "textFreeZones": [
+      "radix",
+      "caulis",
+      "folia",
+      "flos_fructus"
+    ],
+    "layoutType": "irregular",
+    "illustrationType": "Eine ganzseitige Pflanze im unteren Seitendrittel, seitenbreit angelegt, ohne Hintergrundornamentik; der gesamte Text steht darüber.",
+    "plantMorphology": {
+      "radix": "Dichtes, seitenbreites Bündel aus etwa vierzig langen, schlanken, unverzweigten und gleichmäßig verjüngten Wurzeln. Die Wurzeln stehen in zwei übereinandergesetzten Lagen; die untere Lage beginnt jeweils auf halber Höhe der oberen. Einzelne Wurzeln kreuzen einander. Die Ansatzzone bildet eine waagerechte Linie mit kleinen gerundeten Anschwellungen unter den Stängelbasen. Farbe rötlich bis orangebraun, in Längsstrichen aufgetragen, die Umrisslinie bleibt sichtbar.",
+      "caulis": "Neun schlanke, annähernd parallele, senkrecht aufsteigende Stängel aus der gemeinsamen Ansatzzone. Sie stehen teils vor, teils hinter der Blattmasse und verdecken einander abschnittsweise. Im unteren Abschnitt unverzweigt, im oberen Abschnitt in mehrere dünne Nebenachsen aufgespalten. Die Stängelmitte trägt einen durchgehenden blauen Farbstreifen zwischen den beiden Umrisslinien.",
+      "folia": "Dichte, gewölbte Blattmasse über der gesamten Stängelreihe. Von jedem Stängelende gehen mehrere bogenförmig überhängende braune Achsen aus, an denen die Blätter ansitzen. Blattspreiten oval bis lanzettlich, ganzrandig, mit ausgezogener Spitze und sichtbarem Mittelnerv, einzeln und wechselständig entlang der Achse angeordnet. Ein Teil der Spreiten ist grün ausgemalt, ein Teil bleibt unkoloriert; grüne und weiße Spreiten wechseln unregelmäßig.",
+      "flosFructus": "Zehn gestielte Köpfe oberhalb der Blattmasse, in Zweier- und Dreiergruppen zusammenstehend, einzelne freistehend. Jeder Kopf besteht aus einer ovalen, gelb ausgemalten und mit dunklen Punkten besetzten Mittelfläche, umgeben von einem Kranz aus acht bis zehn kurzen, gerundeten, unkolorierten Lappen. Unter jedem Kopf sitzt ein deutlich größerer, kugelig geschlossener Körper, dessen Innenraum im oberen Bereich mit fortlaufenden Zickzacklinien gefüllt ist. Von dessen Unterseite führt ein dünner Stiel abwärts.",
+      "coloring": "Wurzeln rötlich-orange in Längsstrichen, Stängel mit blauem Mittelstreifen, Blätter teilweise grün flächig, Blütenmitte gelb, Randlappen und Kugelkörper unkoloriert.",
+      "reedsColors": [
+        "tan",
+        "red",
+        "blue"
+      ]
+    },
+    "layoutStructure": "Drei durch Leerzeilen getrennte Textblöcke im oberen Seitendrittel (P.1–P.6, P.7–P.9, P.10–P.14), jeder mit kurzer Schlusszeile. Die Pflanze steht geschlossen darunter und wird von keiner Textzeile durchsetzt."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f043r_tr.txt",
     "date": "1998-12-27",

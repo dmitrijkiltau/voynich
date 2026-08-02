@@ -89,6 +89,10 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f8v', word: 'lokaiin', require: 'exists' }, { folio: 'f103r', word: 'lokaiin', require: 'exists' }]) },
   { type: 'II', pred: 'oram', heb: 'עַרָם', result: '✓ f33v P.11', context: 'Kolophon-terminal; finales Token vor =-Marker; C/H/U 3/4',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f33v', word: 'oram', require: 'colophon' }, { folio: 'f33v', word: 'oram', require: 'terminal' }]) },
+  { type: 'II', pred: 'ytam', heb: 'יְ+תָּם', result: '✓ f43r P.5 phrasenfinal', context: 'Abschlussform des Paragraphenblocks, korpusweit 7 von 13 H-Belegen an Phrasen- oder Paragraphengrenze',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f43r', word: 'ytam', require: 'lineEnd' }]) },
+  { type: 'II', pred: 'odain', heb: 'עַ+דָּן', result: '✓ f43r P.9 paragraphenfinal', context: 'Parallelbildung zu chodain, dort mit derselben Stammbasis dain',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f43r', word: 'odain', require: 'colophon' }]) },
 ];
 
 export const STATS = [
