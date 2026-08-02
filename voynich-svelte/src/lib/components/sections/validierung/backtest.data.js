@@ -93,6 +93,8 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f43r', word: 'ytam', require: 'lineEnd' }]) },
   { type: 'II', pred: 'odain', heb: 'עַ+דָּן', result: '✓ f43r P.9 paragraphenfinal', context: 'Parallelbildung zu chodain, dort mit derselben Stammbasis dain',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f43r', word: 'odain', require: 'colophon' }]) },
+  { type: 'II', pred: 'chedal', heb: 'כְּדַּל', result: '✓ f43v P.14 (5/5)', context: 'präfixlose Basisform der bereits gelisteten Erweiterung pchedal (p- + k- + dal); korpusweit 24 H-Layer-Belege über 19 Folios',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f43v', word: 'chedal', require: 'exists' }]) },
 ];
 
 export const STATS = [

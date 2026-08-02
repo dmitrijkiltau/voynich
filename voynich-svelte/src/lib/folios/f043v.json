@@ -1,5 +1,54 @@
 {
   "folio": "f43v",
+  "registerType": "herbal",
+  "languageClass": "B",
+  "writerHand": 2,
+  "analysis": {
+    "contentLabel": "Natterwurz/Schlangenwurz (adstringierendes Wundkraut); zweite, hakenblättrige Pflanze auf derselben Seite",
+    "botanicalId": "Persicaria bistorta",
+    "alternatives": [
+      {
+        "taxon": "Polygonum sp.",
+        "note": "weitere Gattungsfassung bei gleicher Achsenkonvergenz — 3/4"
+      },
+      {
+        "taxon": "Dracunculus vulgaris",
+        "note": "allein aus dem zoomorphen Wurzelmotiv ableitbar — 1/4"
+      },
+      {
+        "taxon": "Taxon indet.",
+        "note": "zweite, rechte Pflanze; Hakenblattform in mehreren Größenstufen ohne konvergenten Kandidaten — 0/4"
+      }
+    ],
+    "petersenRef": "polygonum?, Bistorta?",
+    "pharmacology": "adstringierend, blutstillend; Rhizom-Dekokt gegen Durchfall und Entzündungen der Mundschleimhaut",
+    "confidenceStars": 2
+  },
+  "iconographic": {
+    "hasPlantMarker": true,
+    "hasRedStructure": false,
+    "textFreeZones": [
+      "radix",
+      "caulis",
+      "folia",
+      "flos"
+    ],
+    "layoutType": "irregular",
+    "illustrationType": "Zwei vollständige, nebeneinander gestellte Pflanzen ohne Hintergrundornamentik; die linke schlank und hochaufragend, die rechte breit ausladend.",
+    "plantMorphology": {
+      "radix": "Zwei getrennte Wurzelsysteme. Links ein kräftig ockerbraun lavierter, bandförmiger Körper in drei übereinanderliegenden Windungen, der nach unten in einen dünn auslaufenden Fortsatz übergeht; das obere Ende ist als Tierkopf mit rundem Auge, spitz zulaufender Schnauze und aufgestellten Bögen ausgeführt, aus dem der Stängel austritt; entlang beider Außenkanten eine durchgehende Reihe feiner Borstenstriche, in den Windungen längliche unkolorierte Aussparungen mit kurzer Querschraffur. Rechts eine breite, blass olivgrüne Wurzelkrone, aus der ein dichtes Büschel von etwa fünfundzwanzig langen, schmalen, leicht gewellten Fasern nach unten und seitlich ausläuft; die Fasern teils mit blassgrünem Wisch laviert, teils nur als Federstrich ausgeführt; keine Verdickung, Knolle oder Verholzung.",
+      "caulis": "Links ein einzelner, unverzweigter dünner Stängel, der aus dem Kopfende des Wurzelkörpers senkrecht aufsteigt, blassgrün laviert ist, in zwei Höhen seitliche Blattansätze trägt und ohne Verzweigung bis zum endständigen Kopf durchläuft. Rechts sechs bis acht dünne, beige-ockerfarbene Stängellinien, die fächerartig aus einem gemeinsamen Ansatzpunkt oberhalb der Wurzelkrone divergieren; die äußeren biegen flach zur Seite aus, die mittleren steigen steil auf, im oberen Abschnitt verzweigen sich alle mehrfach gabelig.",
+      "folia": "Links schmal-lanzettliche, ganzrandige Blätter mit spitzem Ende, in zwei Gruppen zu je drei bis vier Stück handförmig aus einem gemeinsamen Ansatz abstehend; Flächen kräftig grün ausgemalt, die Mittelrippe als heller unkolorierter Streifen ausgespart, Randkontur in brauner Tusche vorgezeichnet. Rechts dickliche, sichelförmig zurückgebogene Blätter, deren Spitze zu einem geschlossenen Häkchen einrollt; die Kontur ist durchgehend fein gekerbt-gebuchtet, die Fläche flächig dunkelgrün ausgemalt mit einzelnen unkolorierten Aufhellungen entlang der Innenkante. Dieselbe Hakenform erscheint in mehreren Größenstufen: als große Einzelblätter an den Stängelgabeln, als mittelgroße Blätter unmittelbar daneben und als stark verkleinerte, ring- bis kommaförmige Blättchen, die in Reihen die Blüten-/Fruchtkörper begleiten.",
+      "flosFructus": "Links ein einzelner endständiger Kopf am Stängelende: eine gedrungene, cremeweiß belassene Kuppel mit unregelmäßig verteilten dunklen Punkten, umgeben von einem Kranz kleiner rundlicher Lappen und hinterfangen von zwei bis drei spitzen, grün lavierten Hüllblättern. Rechts sechs bis sieben gestielte, länglich-eiförmige Körper in Dreiergruppen an den Enden der gegabelten Stängel; Flächen blaugrau laviert, Umriss glatt und ohne eigene Bewehrung. Jeder Körper wird beidseits von zwei Reihen der stark verkleinerten Hakenblättchen begleitet, zwischen denen gerade Federstriche nach außen weisen.",
+      "coloring": "Deckendes Grün für die Blattflächen beider Pflanzen; blassgrüne Lasur für Wurzelfasern und linken Stängel; Ockerbraun für den linken Wurzelkörper; Beige-Ocker für die rechten Stängel; Blaugrau für die Blüten-/Fruchtkörper. Konturen durchgehend in brauner Tusche, stellenweise von der Kolorierung überdeckt, stellenweise über sie hinausreichend.",
+      "reedsColors": [
+        "blue",
+        "green",
+        "tan"
+      ]
+    },
+    "layoutStructure": "Ein zusammenhängender Textblock von sechzehn Zeilen füllt das obere Seitendrittel über die volle Schriftspiegelbreite. P.1–P.14 laufen ohne Aussparung durch. P.15 und P.16 sind gegenüber dem linken Schriftspiegelrand deutlich eingerückt und tragen einen initialen {plant}-Marker, da der Blütenkopf der linken Pflanze von links in ihre Zeilenhöhe hineinragt. Unterhalb der letzten Zeile beginnt die Illustrationszone, die die untere Seitenhälfte einnimmt."
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f043v_tr.txt",
     "date": "1998-12-19",

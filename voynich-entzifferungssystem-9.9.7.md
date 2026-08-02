@@ -41,8 +41,8 @@ Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäi
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 396 (★★★ oder höher) |
-| Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 30 / 33 (91%) · 0 Falsch-Positive |
+| Bestätigte Wörter | 400 (★★★ oder höher) |
+| Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 33 / 36 (92%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f38v, f42r/v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 60 (48 validiert + 12 Kandidaten) |
 
@@ -338,7 +338,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (396 Einträge)
+## IV. Bestätigtes Lexikon (400 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -985,6 +985,22 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×3), ar (×3), chol (×2), otaiin (×2), okol (×2), ol (×2), aiiin (×2), qotol (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×3), chol (×3), chor (×2), dam (×2), ytaiin (×2), damo (×1), chokain (×1), oeees (×1)
+
+### Lexikoneintrag: ol
+
+- **Wort (EVA-Transkription):** ol
+- **Hebräische Entsprechung:** עַל
+- **Typ:** Stammwort
+- **Bedeutung:** auf / über / betreffend
+- **Linguistischer Kontext:** Gegenstück zur bereits im Eintrag al deklarierten Variantenrelation / Variante: al
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1r P3.11 (H/C/N 3/5, Erstbeleg), f1v P.1 (H/C/F 3/3), f3r (P.9, P.19), f4r, f4v, f6r, f7v, f13v, f15v, f17v, f18r, f20r, f21r, f22r, f23r, f23v, f24r, f25v, f26r, f30r, f30v, f32r, f32v, f34r, f34v, f35v, f37r, f39r, f39v, f40r, f40v, f41v, f42v, f43v, f44r, f44v, f45v, f47r, f48v, f50v, f54r, f55r, f55v, f58r, f58v, f66r, f67r1, f67v2, f68v1, f68v3, f69r, f70r1, f70r2, f70v2, f72r2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f94v, f95r1, f95r2, f95v1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r, fRos
+- **Zugehörige Regeln:** R2, R19, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB
+- **Linke Nachbarn (Top 8):** ol (×14), r (×13), qokain (×13), or (×11), aiin (×11), dar (×10), qokaiin (×9), daiin (×9)
+- **Rechte Nachbarn (Top 8):** chedy (×24), shedy (×22), ol (×14), s (×13), daiin (×13), aiin (×13), ar (×12), cheey (×11)
 
 ### Lexikoneintrag: olom
 
@@ -2259,6 +2275,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokain (×3), s (×2), dar (×2), or (×2), al (×2), okaiin (×2), y (×1), r (×1)
 - **Rechte Nachbarn (Top 8):** ar (×4), or (×3), char (×2), shor (×2), aiin (×2), ol (×2), cthaiin (×1), een (×1)
+
+### Lexikoneintrag: chedal
+
+- **Wort (EVA-Transkription):** chedal
+- **Hebräische Entsprechung:** כְּדַּל
+- **Typ:** Ableitung
+- **Morphologie:** k- + dal
+- **Bedeutung:** wie der Schwache / dem Schwachen gemäß
+- **Linguistischer Kontext:** medizinisch / Vollform: pchedal
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f31v P.6 (H/C/F 3/3, Erstbeleg), f43v P.14 (H/C/F/G/U 5/5), f58v P1.12 (H/U 2/2), f70r2, f72r1, f76v, f77v, f103r, f104r, f104v, f105v, f108r, f108v, f112r, f112v, f113r, f114r, f114v
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** okeedy (×2), qokaiin (×2), qop (×1), qokey (×1), ar (×1), oteey (×1), lsheedy (×1), qokain (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×4), oteedy (×2), eeecfhy (×1), olkey (×1), dy (×1), oar (×1), fchedy (×1), okeeey (×1)
 
 ### Lexikoneintrag: chedy
 
@@ -3809,6 +3842,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ar (×4), s (×3), chol (×2), okaiin (×2), shey (×2), odsheedy (×2), otar (×2), yky (×2)
 - **Rechte Nachbarn (Top 8):** okal (×4), shey (×4), or (×3), ytaiin (×2), okchdy (×2), olkaiin (×2), okedal (×2), alo (×2)
+
+### Lexikoneintrag: odain
+
+- **Wort (EVA-Transkription):** odain
+- **Hebräische Entsprechung:** עַ+דָּן
+- **Typ:** Ableitung
+- **Morphologie:** o- + dain
+- **Bedeutung:** beim Richter / über den Richter
+- **Linguistischer Kontext:** Schwesterform: chodain
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f2v P.1 (C/D/F/U 4/5, Erstbeleg), f24r P.2 (H/F 2/3), f43r (P.9, P.14), f43v, f57r, f85r2, f102r2, f102v1, f104v, f106r, f107v, f114r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** otaiin (×1), char (×1), cheey (×1), choteey (×1), oraiin (×1), ckhey (×1), qokain (×1), qodain (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×2), chor (×1), okaiikhal (×1), chckheey (×1), cheop (×1), yteey (×1), an (×1), sheo (×1)
 
 ### Lexikoneintrag: odaldy
 
@@ -7179,6 +7229,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linke Nachbarn (Top 8):** arary (×1)
 - **Rechte Nachbarn (Top 8):** cham (×1)
 
+### Lexikoneintrag: ytam
+
+- **Wort (EVA-Transkription):** ytam
+- **Hebräische Entsprechung:** יְ+תָּם
+- **Typ:** Ableitung
+- **Morphologie:** y- + tam
+- **Bedeutung:** es wird vollständig / es wird vollendet
+- **Linguistischer Kontext:** Stammform: tam
+- **Sprachschicht:** Mischna-Hebräisch
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f33v P.2 (H/C/F/U 4/4, Erstbeleg), f43r P.5 (H/C/F/G/U 5/5), f48v (P.9, P.11), f51v, f54v, f58r, f86v3, f86v5, f105r
+- **Zugehörige Regeln:** R41, R43
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** otain (×2), chdy (×1), otoldy (×1), ykal (×1), saiin (×1), qodal (×1), dam (×1), cho (×1)
+- **Rechte Nachbarn (Top 8):** otam (×1), otedy (×1), or (×1), okal (×1), choty (×1), dam (×1)
+
 ### Lexikoneintrag: ytar
 
 - **Wort (EVA-Transkription):** ytar
@@ -9613,7 +9680,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose; **Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:; ↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓; _Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_; **Farbcode (dreistufig ★★★★★):**; Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege); Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege); Ebene 3: Grün = prescribiert (Text vorhanden); _Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
-- **Empirische Evidenz:** f2r: RADIX textfrei · f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt. · f3r: RADIX textfrei · f3v: RADIX textfrei · f4r: FOLIA textfrei · f5r: FOLIA textfrei · f5v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · f6r: RADIX textfrei · f6v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · f7r: RADIX textfrei · f7v: RADIX textfrei · f8r: RADIX textfrei; FOLIA textfrei · f8v: RADIX textfrei · f9r: RADIX textfrei; FOLIA textfrei · f9v: RADIX textfrei · f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus. · f10v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f11r: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f11v: RADIX textfrei; FOLIA textfrei · f13r: RADIX textfrei; FOLIA textfrei · f13v · f15r · f15v · f20r · f21v · f24v · f25r · f27r · f27v · f31v · f34r · f34v · f36r · f36v · f37r · f37v · f38r · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v
+- **Empirische Evidenz:** f2r: RADIX textfrei · f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt. · f3r: RADIX textfrei · f3v: RADIX textfrei · f4r: FOLIA textfrei · f5r: FOLIA textfrei · f5v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · f6r: RADIX textfrei · f6v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · f7r: RADIX textfrei · f7v: RADIX textfrei · f8r: RADIX textfrei; FOLIA textfrei · f8v: RADIX textfrei · f9r: RADIX textfrei; FOLIA textfrei · f9v: RADIX textfrei · f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus. · f10v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f11r: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f11v: RADIX textfrei; FOLIA textfrei · f13r: RADIX textfrei; FOLIA textfrei · f13v · f15r · f15v · f20r · f21v · f24v · f25r · f27r · f27v · f31v · f34r · f34v · f36r · f36v · f37r · f37v · f38r · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -10033,7 +10100,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:**; **irregular** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit); **horizontal-bilateral** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe); **vertical** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS); **horizontal-multi** (Interweaved: jede Textzeile neben anderem Pflanzenteil); _Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_; **Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig); **Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal; **Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege); **Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
-- **Empirische Evidenz:** f1v: Farbsystem Ebene 1 inaktiv · f2r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f2v: Farbsystem Ebene 1 inaktiv; Layout Typ vertical · f3r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f3v: Farbsystem Ebene 1 aktiv; RADIX textfrei · f4r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; FOLIA textfrei (Korollar 3) · f4v: Farbsystem Ebene 1 inaktiv · f5r: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; FOLIA textfrei (Korollar 3) · f5v: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f6r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f6v: Farbsystem Ebene 1 inaktiv; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f7r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f7v: Farbsystem Ebene 1 aktiv; RADIX textfrei · f8r: Farbsystem Ebene 1 inaktiv; Layout Typ horizontal-multi; RADIX textfrei; FOLIA textfrei (Korollar 3) · f8v: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi; RADIX textfrei · f9r: Farbsystem Ebene 1 aktiv; RADIX textfrei; FOLIA textfrei (Korollar 3) · f9v: Farbsystem Ebene 1 inaktiv; RADIX textfrei · f10r: Farbsystem Ebene 1 aktiv; Layout Typ irregular · f10v: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11r: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
+- **Empirische Evidenz:** f1v: Farbsystem Ebene 1 inaktiv · f2r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f2v: Farbsystem Ebene 1 inaktiv; Layout Typ vertical · f3r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f3v: Farbsystem Ebene 1 aktiv; RADIX textfrei · f4r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; FOLIA textfrei (Korollar 3) · f4v: Farbsystem Ebene 1 inaktiv · f5r: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; FOLIA textfrei (Korollar 3) · f5v: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f6r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f6v: Farbsystem Ebene 1 inaktiv; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f7r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f7v: Farbsystem Ebene 1 aktiv; RADIX textfrei · f8r: Farbsystem Ebene 1 inaktiv; Layout Typ horizontal-multi; RADIX textfrei; FOLIA textfrei (Korollar 3) · f8v: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi; RADIX textfrei · f9r: Farbsystem Ebene 1 aktiv; RADIX textfrei; FOLIA textfrei (Korollar 3) · f9v: Farbsystem Ebene 1 inaktiv; RADIX textfrei · f10r: Farbsystem Ebene 1 aktiv; Layout Typ irregular · f10v: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11r: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -10108,12 +10175,12 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 
 ## VII. Rückwärtstest-Statistik
 
-43 hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.
+46 hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.
 
 | Kategorie | Ergebnis |
 | --- | --- |
 | Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren) | 10 / 10 |
-| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 30 / 33 |
+| Typ II — Interne Kohärenz (post-hoc-Entdeckungen) | 33 / 36 |
 | R1 qo-Nulltest f1r (0 qo- in 260 Token) | 260 / 260 |
 | Fehlschläge (Typ II) | 3 |
 | Falsch-positiv (gesamt) | 0 |
@@ -10211,7 +10278,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Klasse:** Typ I — Genuine Vorhersage (eingefrorener Prä-Analyse-Snapshot, Stand v7.4)
 - **Korpus:** A
 
-**Typ II — Interne Kohärenz (30 / 33 · 91%)**
+**Typ II — Interne Kohärenz (33 / 36 · 92%)**
 
 ### Rückwärtstest Typ II: chedy
 
@@ -10507,6 +10574,33 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Kontext:** Kolophon-terminal; finales Token vor =-Marker; C/H/U 3/4
 - **Klasse:** Typ II — Interne Kohärenz
 
+### Rückwärtstest Typ II: ytam
+
+- **Vorhersage (EVA):** ytam
+- **Hebräisch:** יְ+תָּם
+- **Befund:** ✓ f43r P.5 phrasenfinal
+- **Kontext:** Abschlussform des Paragraphenblocks, korpusweit 7 von 13 H-Belegen an Phrasen- oder Paragraphengrenze
+- **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
+
+### Rückwärtstest Typ II: odain
+
+- **Vorhersage (EVA):** odain
+- **Hebräisch:** עַ+דָּן
+- **Befund:** ✓ f43r P.9 paragraphenfinal
+- **Kontext:** Parallelbildung zu chodain, dort mit derselben Stammbasis dain
+- **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
+
+### Rückwärtstest Typ II: chedal
+
+- **Vorhersage (EVA):** chedal
+- **Hebräisch:** כְּדַּל
+- **Befund:** ✓ f43v P.14 (5/5)
+- **Kontext:** präfixlose Basisform der bereits gelisteten Erweiterung pchedal (p- + k- + dal); korpusweit 24 H-Layer-Belege über 19 Folios
+- **Klasse:** Typ II — Interne Kohärenz
+- **Korpus:** B
+
 ## VIII. Gibberish-Test
 
 Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Zielkorridor: ≤ 10 % strukturelle Falsch-Positive.
@@ -10566,8 +10660,8 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 
 | Kennzahl | Generiert | Corpus | Δ |
 | --- | --- | --- | --- |
-| ∅ Wortlänge | 6.52 | 5.47 | +1.05 |
-| H Graphem | 3.999 bit | 3.979 bit | +0.020 bit |
+| ∅ Wortlänge | 6.52 | 5.46 | +1.06 |
+| H Graphem | 3.999 bit | 3.981 bit | +0.018 bit |
 
 
 _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und dem echten Corpus. Kein Testkriterium — nur Generator-Diagnose._
@@ -11352,6 +11446,20 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 - **Signale und Befunde:** undefined
 - **Konfidenz-Bewertung:** 1
 
+### Sprache-A-Folio: f43r
+
+- **Folio:** f43r
+- **Pflanze / Inhalt:** Mutterkraut
+- **Signale und Befunde:** undefined
+- **Konfidenz-Bewertung:** 3
+
+### Sprache-A-Folio: f43v
+
+- **Folio:** f43v
+- **Pflanze / Inhalt:** Natterwurz/Schlangenwurz (adstringierendes Wundkraut); zweite, hakenblättrige Pflanze auf derselben Seite
+- **Signale und Befunde:** undefined
+- **Konfidenz-Bewertung:** 2
+
 ## XII. Das Randstern-System
 
 ### Randsterntyp: Rot gefüllt
@@ -11489,7 +11597,7 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 | Regel | Häufigkeit |
 | --- | --- |
-| R40 | 74 |
+| R40 | 68 |
 | R42 | 13 |
 | R4 | 2 |
 | R50 | 2 |
@@ -11598,7 +11706,7 @@ _Arbeitshypothese: Umgesetzt (v9.9.3): GRAMMAR_PREFIXES (grammar.data.js) ist di
 
 Bestimmte Glyphen zeigen eine starke Bindung an die Zeilenposition statt an lexikalischen Gehalt: 70,5 % aller `-m`-Token stehen zeilenfinal, 71,0 % aller `p-`-Token zeileninitial. `y-` als Erstglyph ist eine reine Positions-1-Stufe (Pos. 1 = 0,141 → Pos. 2 = 0,030 → Mitte = 0,038). Der lexikonbezogene Randartefakt-Check bestätigt das Muster auf Wortebene: bei mehreren Präfixformen ist der bloße Stamm randneutral, während dieselbe Form mit vorangestelltem Präfix randextrem und fast ausschließlich zeileninitial ist — `chor` 8 % Rand vs. `ychor` 100 %, `qotchor` 86 %, `pchor` 67 %, `tchor` 61 %, `ochor` 67 %; `shol` 10 % vs. `dshol` 80 %, `pshol` 86 %, `tshol` 83 %; `shor` 20 % vs. `dshor` 67 %; `cheol` 9 % vs. `ycheol` 93 %, `pcheol` 67 %; `chol`/`or` 14 % vs. `ychol` 92 %. Spiegelbildlich beim Final-`m`-Allograph: `ram`/`sam`/`oram` 100 % final, `dam` 66 % final (59 von 89 Belegen) — bei `dam` als hochfrequentem Content-Lemma ohne Streichungsurteil. Zusätzlicher quantitativer Nachweis aus dem R41-Regel-Audit (v9.9.2): Der Zeileninitial-Anteil je Initialglyph trennt Randallographen und echte Präfixe sauber — p 71,0 % (Faktor 4,8), t 41,7 % (2,8), y 38,7 % (2,6), f 31,0 % (2,1) gegen o 15,1 % (1,0) und l 6,7 % (0,5) bei einer Baseline von 14,8 % (H-Layer, 37.097 Tokens, 5.489 Zeilen). Über alle p-/f-initialen R41-Verletzungstypen mit Korpusbeleg stehen 116 von 135 Vorkommen zeileninitial (85,9 %; Label-/Marginalien-Loci ausgeschlossen), und 58 von 104 p-initialen Typen haben ein korpusbelegtes p-loses Gegenstück, meist um Größenordnungen häufiger (pokeey/okeey 168x, pokain/okain 139x, pokar/okar 127x, potol/otol 87x). Die OP-A-Normalisierung ist damit nicht nur lexikonrelevant, sondern zwingende Vorstufe jeder Präfixsegmentierung.
 
-_Arbeitshypothese: Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag. Entscheidendes Abschlusskriterium ist die Positions-Konfinierung (Anteil der Vorkommen einer Form, die zeileninitial stehen): `ychor` 16/16, `qotchor` 12/14 — nahezu ausschließlich zeileninitial. Ein echtes, frei kombinierendes Proklitikon müsste regelmäßig auch zeilenmedial auftreten; die Konfinierung ist die Signatur eines Randallographen. Remediationspolitik: eine randextreme Präfixform mit randneutralem Stamm wird nicht gestrichen, sondern mit ihrem Stamm zusammengeführt/umgewidmet (merge/umwidmen). Eine Streichung kommt nur infrage, wenn kein Stammbezug besteht und die Belegzahl gering bleibt; hochfrequente Content-Lemmata (z. B. `dam` n=89) erhalten nie ein Streichungsurteil. Das Label-/Marginalienregister (`L.`/`M.`-Loci) sowie Einzeltoken-Zeilen sind aus dem Check ausgeschlossen, da sie trivial randständig sind und für sich kein Allographen-Signal tragen. Live-Nachweis: siehe Randartefakt-Check-Sektion — aktuell 15 Merge/Umwidmen-Kandidaten auf Basis der aktuellen Lexikon-/Korpusdaten. Die betroffenen Lexikoneinträge sind im Lexikon selbst als OP-A-Kandidat markiert (nicht-destruktiv — bestehende Übersetzungen bleiben erhalten, bis OP-A entschieden ist)._
+_Arbeitshypothese: Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag. Entscheidendes Abschlusskriterium ist die Positions-Konfinierung (Anteil der Vorkommen einer Form, die zeileninitial stehen): `ychor` 16/16, `qotchor` 12/14 — nahezu ausschließlich zeileninitial. Ein echtes, frei kombinierendes Proklitikon müsste regelmäßig auch zeilenmedial auftreten; die Konfinierung ist die Signatur eines Randallographen. Remediationspolitik: eine randextreme Präfixform mit randneutralem Stamm wird nicht gestrichen, sondern mit ihrem Stamm zusammengeführt/umgewidmet (merge/umwidmen). Eine Streichung kommt nur infrage, wenn kein Stammbezug besteht und die Belegzahl gering bleibt; hochfrequente Content-Lemmata (z. B. `dam` n=89) erhalten nie ein Streichungsurteil. Das Label-/Marginalienregister (`L.`/`M.`-Loci) sowie Einzeltoken-Zeilen sind aus dem Check ausgeschlossen, da sie trivial randständig sind und für sich kein Allographen-Signal tragen. Live-Nachweis: siehe Randartefakt-Check-Sektion — aktuell 17 Merge/Umwidmen-Kandidaten auf Basis der aktuellen Lexikon-/Korpusdaten. Die betroffenen Lexikoneinträge sind im Lexikon selbst als OP-A-Kandidat markiert (nicht-destruktiv — bestehende Übersetzungen bleiben erhalten, bis OP-A entschieden ist)._
 
 ### OP-B — Nachbar-Selbstähnlichkeit (1-Edit-Content-Nachbarn)
 
@@ -11622,6 +11730,6 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 ---
 
 Voynich-Manuskript — Formales Entzifferungssystem · Version 9.9.7 · August 2026
-Lexikon: 396 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 30/33 (91%)
+Lexikon: 400 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 33/36 (92%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
