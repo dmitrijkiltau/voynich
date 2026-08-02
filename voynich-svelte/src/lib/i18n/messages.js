@@ -500,6 +500,33 @@ export const MESSAGES = {
 	'footer.titleLine': { en: 'Voynich Manuscript Decipherment System', de: 'Voynich-Manuskript Entzifferungssystem' },
 	'footer.legal': { en: 'Legal notice & privacy', de: 'Impressum & Datenschutz' },
 
+	// ── Cookie consent ───────────────────────────────────────────
+	'cookie.title': { en: 'Cookies & privacy', de: 'Cookies & Datenschutz' },
+	'cookie.text': {
+		en: 'This site only sets technically necessary cookies, for example to remember your language preference (Voynich Lang). The optional categories below are reserved for future features and stay disabled by default.',
+		de: 'Diese Seite setzt ausschließlich technisch notwendige Cookies, etwa um Ihre Sprachwahl zu merken (Voynich-Lang). Die optionalen Kategorien unten sind für künftige Funktionen reserviert und bleiben standardmäßig deaktiviert.',
+	},
+	'cookie.acceptAll': { en: 'Accept all', de: 'Alle akzeptieren' },
+	'cookie.saveSelection': { en: 'Save selection', de: 'Auswahl speichern' },
+	'cookie.rejectAll': { en: 'Reject all', de: 'Alle ablehnen' },
+	'cookie.necessary': { en: 'Necessary', de: 'Notwendig' },
+	'cookie.necessaryDesc': {
+		en: 'Required for core functionality, such as your language preference.',
+		de: 'Erforderlich für die Grundfunktionen, etwa Ihre Sprachwahl.',
+	},
+	'cookie.necessaryAlwaysOn': { en: 'always on', de: 'immer aktiv' },
+	'cookie.analytics': { en: 'Analytics', de: 'Analyse' },
+	'cookie.analyticsDesc': {
+		en: 'Anonymous usage statistics. No such cookies are currently set.',
+		de: 'Anonyme Nutzungsstatistiken. Derzeit werden keine solchen Cookies gesetzt.',
+	},
+	'cookie.comfort': { en: 'Comfort', de: 'Komfort' },
+	'cookie.comfortDesc': {
+		en: 'Additional interface preferences. No such cookies are currently set.',
+		de: 'Weitere Oberflächenpräferenzen. Derzeit werden keine solchen Cookies gesetzt.',
+	},
+	'cookie.ariaIcon': { en: 'Cookie settings', de: 'Cookie-Einstellungen' },
+
 	// ── Decipherment-system document ─────────────────────────────
 	'doc.title': { en: 'Decipherment system document v{v}', de: 'Entzifferungssystem-Dokument v{v}' },
 	'doc.heading': { en: 'Voynich Manuscript — Formal Decipherment System', de: 'Voynich-Manuskript — Formales Entzifferungssystem' },

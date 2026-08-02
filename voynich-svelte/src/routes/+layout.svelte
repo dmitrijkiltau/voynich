@@ -4,6 +4,7 @@
 	import { browser } from '$app/environment';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
+	import CookieConsent from '$lib/components/CookieConsent.svelte';
 	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
 	import LandingHeader from '$lib/components/LandingHeader.svelte';
 	import SeoLinks from '$lib/components/SeoLinks.svelte';
@@ -65,6 +66,8 @@
 {@render children()}
 
 <FloatingEvaBar bind:input={evaBar.text} hidden={evaBar.hidden} {onTranslate} />
+
+<CookieConsent />
 
 <style>
 	.reading-progress {
