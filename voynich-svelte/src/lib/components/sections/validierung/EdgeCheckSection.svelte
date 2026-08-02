@@ -4,6 +4,9 @@
 	import { buildEdgeStats, runEdgeCheck } from './edge-check.utils.js';
 	import { EDGE_CHECK_CONTENT as C } from './edge-check.content.js';
 
+	/** @type {{ onStatus?: (status: { level: 'neutral', label: string }) => void }} */
+	let { onStatus } = $props();
+
 	// Expensive corpus scan — independent of the threshold controls below, so it
 	// runs once per mount instead of on every keystroke (see runEdgeCheck below,
 	// which is cheap and reactive).
@@ -17,6 +20,10 @@
 	const rows = $derived(runEdgeCheck(lexiconEvas, stats, { threshold, minCount, protectMinCount }));
 	const initialRows = $derived(rows.filter(r => r.tags.includes('INITIAL')));
 	const finalRows = $derived(rows.filter(r => r.tags.includes('FINAL')));
+
+	$effect(() => {
+		onStatus?.({ level: 'neutral', label: `${rows.length}` });
+	});
 
 	/** @param {import('./edge-check.utils.js').EdgeRow['verdict']} verdict */
 	function verdictVariant(verdict) {

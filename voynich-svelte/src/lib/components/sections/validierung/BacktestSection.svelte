@@ -5,12 +5,25 @@
 	import Eva from '$lib/components/Eva.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
+	import { tt } from '$lib/i18n/locale.svelte.js';
+
+	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	let { onStatus } = $props();
 
 	const { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, statRows: derivedStats } =
 		deriveBacktestStats(TESTED, STATS);
 
 	const typeI  = typeIWithAuto.map(({ t }) => t);
 	const typeII = typeIIWithAuto.map(({ t }) => t);
+
+	// Type I (frozen, pre-analysis predictions) is the load-bearing claim — any
+	// regression there is a real failure. Type II (post-hoc coherence) already
+	// documents historical non-matches as expected/accepted, so a partial pctII
+	// is a warning, not a failure (see BACKTEST_CONTENT.typeII.noteHtml).
+	$effect(() => {
+		const level = pctI < 100 ? 'fail' : pctII < 100 ? 'warn' : 'pass';
+		onStatus?.({ level, label: tt(`val.status.${level}`) });
+	});
 </script>
 
 <section class="section" id="backwards-test">

@@ -11,6 +11,10 @@
 	import CutPhaseCard from './CutPhaseCard.svelte';
 	import HotspotBadges from './HotspotBadges.svelte';
 	import { CUT_CONTENT as C } from './cut.content.js';
+	import { tt } from '$lib/i18n/locale.svelte.js';
+
+	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	let { onStatus } = $props();
 
 	let sampleSize   = $state(300);
 	let seed         = $state(Date.now());
@@ -60,6 +64,12 @@
 	onMount(() => runProtocol());
 
 	const verdict = $derived(protocolResult ? op5Verdict(protocolResult.topGapMedian, protocolResult.sampleSize) : null);
+
+	$effect(() => {
+		if (!verdict) return;
+		const level = verdict === 'ok' ? 'pass' : verdict;
+		onStatus?.({ level, label: tt(`val.status.${level}`) });
+	});
 
 	/** @param {{prefix: string, root: string, suffix: string, connective?: boolean}} c */
 	function formatCandidate(c) {
@@ -153,7 +163,7 @@
 							>{protocolResult.topGapMedian}</div>
 						</div>
 
-						<StatGrid items={[
+						<StatGrid columns={2} items={[
 							{ value: `${protocolResult.top1Quote} %`, label: C.protocol.statLabels.top1Quote },
 							{ value: protocolResult.ambiguityIndex, label: C.protocol.statLabels.ambiguityIndex },
 							{ value: protocolResult.sampleSize, label: C.protocol.statLabels.sampleSize },
@@ -449,14 +459,14 @@
 	/* ── Stats grid ─────────────────────────────────────── */
 
 	.stats-grid {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem;
+		display: grid;
+		grid-template-columns: minmax(180px, 220px) 1fr;
 		align-items: stretch;
-	}
+		gap: 1rem;
 
-	:global(.stat-grid) {
-		flex: 1 1 320px;
+		@media (max-width: 620px) {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	:global(.stat-cells--phase2) {

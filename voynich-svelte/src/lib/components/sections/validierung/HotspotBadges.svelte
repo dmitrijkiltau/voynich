@@ -20,6 +20,7 @@
 <style>
 	.hotspot-row {
 		display: flex;
+		flex: 1 1 100%;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: .5rem;

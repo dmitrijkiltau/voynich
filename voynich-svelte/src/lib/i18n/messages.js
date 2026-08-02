@@ -436,6 +436,38 @@ export const MESSAGES = {
 	'api.sidebar.empty': { en: 'No endpoints found.', de: 'Keine Endpunkte gefunden.' },
 	'api.noResults': { en: 'No endpoints found for “{q}”.', de: 'Keine Endpunkte gefunden für „{q}“.' },
 
+	// ── Validation page ───────────────────────────────────────────
+	'val.sidebar.search': { en: 'Search checks…', de: 'Prüfungen durchsuchen…' },
+	'val.sidebar.overview': { en: 'Overview', de: 'Übersicht' },
+	'val.sidebar.empty': { en: 'No checks found.', de: 'Keine Prüfungen gefunden.' },
+	'val.noResults': { en: 'No checks found for “{q}”.', de: 'Keine Prüfungen gefunden für „{q}“.' },
+	'val.status.pass': { en: 'PASS', de: 'PASS' },
+	'val.status.warn': { en: 'WARN', de: 'WARN' },
+	'val.status.fail': { en: 'FAIL', de: 'FAIL' },
+	'val.status.pending': { en: '…', de: '…' },
+	'val.overview.intro': {
+		en: 'Eight independent falsification protocols check the decipherment system against the manuscript, a control corpus, and its own grammar. Each runs client-side and is reproducible with a fixed seed — see the check itself for method and parameters.',
+		de: 'Acht unabhängige Falsifikationsprotokolle prüfen das Entzifferungssystem gegen das Manuskript, ein Kontrollkorpus und die eigene Grammatik. Jede Prüfung läuft clientseitig und ist mit festem Seed reproduzierbar — Methode und Parameter siehe jeweilige Prüfung.',
+	},
+	'val.overview.checksLabel': { en: 'checks', de: 'Prüfungen' },
+	'val.overview.legendTitle': { en: 'Status legend', de: 'Status-Legende' },
+	'val.overview.legend.pass': {
+		en: 'Result within the defined tolerance.',
+		de: 'Ergebnis innerhalb der definierten Toleranzgrenze.',
+	},
+	'val.overview.legend.warn': {
+		en: 'Below the target threshold but not critical — worth watching.',
+		de: 'Unter dem Zielwert, aber nicht kritisch — zu beobachten.',
+	},
+	'val.overview.legend.fail': {
+		en: 'Threshold exceeded — finding needs review.',
+		de: 'Schwelle überschritten — Befund muss geprüft werden.',
+	},
+	'val.overview.legend.neutral': {
+		en: 'Reference data or a candidate count, no pass/fail criterion.',
+		de: 'Referenzdaten oder Kandidatenzahl, kein Bestehen-Kriterium.',
+	},
+
 	// ── Markdown / API doc chrome ────────────────────────────────
 	'md.api.title': { en: 'Voynich manuscript — JSON API', de: 'Voynich-Manuskript — JSON-API' },
 	'md.api.intro': {

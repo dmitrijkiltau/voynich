@@ -6,10 +6,17 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { openProblemsContent } from './open-problems.content.js';
 
+	/** @type {{ onStatus?: (status: { level: 'neutral', label: string }) => void }} */
+	let { onStatus } = $props();
+
 	/** @type {Record<string, boolean>} */
 	let openState = $state(
 		Object.fromEntries(OPEN_PROBLEMS.map(p => [p.id, p.status !== 'gelöst']))
 	);
+
+	$effect(() => {
+		onStatus?.({ level: 'neutral', label: `${OPEN_PROBLEMS.filter(p => p.status === 'offen').length}` });
+	});
 
 	const C = $derived(openProblemsContent(getLocale()));
 	/** @type {Record<string, string>} */

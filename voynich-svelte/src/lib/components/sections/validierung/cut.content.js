@@ -20,8 +20,8 @@ export const CUT_CONTENT = {
     titlePrint: (/** @type {string} */ version, /** @type {number} */ n, /** @type {string} */ date) => `CUT-Test · v${version} · Phase 1 — Lexikon-CUT · ${n} Tokens · ${date}`,
     statLabels: {
       topGapMedian:  'TopGap-Median',
-      top1Quote:     'Top-1-Quote (TopGap > 20)',
-      ambiguityIndex:'Ambiguitätsindex (∅ Kandidaten)',
+      top1Quote:     'Top-1-Quote (TopGap > 20)',
+      ambiguityIndex:'Ambiguitätsindex (∅ Kandidaten)',
       sampleSize:    'N analysiert',
       distinctTypes: 'davon distinkte Typen',
     },

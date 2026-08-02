@@ -10,6 +10,10 @@
 	} from './segmentation.utils.js';
 	import { SEGMENTATION_CONTENT as C } from './segmentation.content.js';
   import { SvelteSet } from 'svelte/reactivity';
+	import { tt } from '$lib/i18n/locale.svelte.js';
+
+	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	let { onStatus } = $props();
 
 	// No dedicated corpus scan — TOKEN_INDEX (lexicon.meta.js) is already computed
 	// once at module load and shared with CutSection.svelte/the frequencies API.
@@ -78,6 +82,12 @@
 		if (matchPct >= 70) return 'ok';
 		if (matchPct >= 40) return 'warn';
 		return 'fail';
+	});
+
+	$effect(() => {
+		if (!comparison) return;
+		const level = verdict === 'ok' ? 'pass' : verdict;
+		onStatus?.({ level, label: tt(`val.status.${level}`) });
 	});
 
 	const AFFIX_ROW_LIMIT = 15;
@@ -361,7 +371,7 @@
 		flex-wrap: wrap;
 	}
 
-	:global(.stat-grid) {
+	:global(.stat-grid:not(:last-child)) {
 		margin-bottom: 1rem;
 	}
 

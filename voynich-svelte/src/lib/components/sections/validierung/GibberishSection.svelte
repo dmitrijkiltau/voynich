@@ -5,6 +5,10 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { gibberishContent } from './gibberish.content.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import { tt } from '$lib/i18n/locale.svelte.js';
+
+	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	let { onStatus } = $props();
 
 	const C = $derived(gibberishContent(getLocale()));
 
@@ -99,6 +103,12 @@
 			deltaH_total, deltaH_bias, deltaH_grammatik, deltaH2, entropyAligned,
 		};
 	})() : null);
+
+	$effect(() => {
+		if (!protocolStats) return;
+		const level = protocolStats.failProtocol ? 'fail' : protocolStats.warnProtocol ? 'warn' : 'pass';
+		onStatus?.({ level, label: tt(`val.status.${level}`) });
+	});
 
 	/** @param {ReturnType<typeof analyzeWord>} r */
 	function starsClass(r) {
