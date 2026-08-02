@@ -20,12 +20,17 @@ function buildResponse(perEntry) {
 
 	const { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, statRows } = cached;
 
-	const entries = perEntry
-		? [
-				...typeIWithAuto.map((/** @type {{ t: any, auto: import('$lib/components/sections/validierung/backtest.runner.js').CheckResult[] }} */ { t, auto }) => ({ type: t.type, pred: t.pred, heb: t.heb, context: t.context, result: t.result, checks: auto })),
-				...typeIIWithAuto.map((/** @type {{ t: any, auto: import('$lib/components/sections/validierung/backtest.runner.js').CheckResult[] }} */ { t, auto }) => ({ type: t.type, pred: t.pred, heb: t.heb, context: t.context, result: t.result, checks: auto })),
-			]
-		: [];
+	/** @param {{ t: any, auto: import('$lib/components/sections/validierung/backtest.runner.js').CheckResult[] }} item */
+	const toEntry = ({ t, auto }) => ({
+		type: t.type,
+		pred: t.pred,
+		heb: t.heb,
+		context: t.context,
+		result: t.result,
+		...(perEntry ? { checks: auto } : {}),
+	});
+
+	const entries = [...typeIWithAuto.map(toEntry), ...typeIIWithAuto.map(toEntry)];
 
 	return {
 		version,
