@@ -135,7 +135,7 @@
 
 	{#if entry()}
 		<section class="content-section">
-			<StatGrid variant="card" items={[
+			<StatGrid tone="light" items={[
 				{ value: toStars(entry().confidenceStars), label: tt('lexPage.confidence'), small: true, title: starRating(entry().confidenceStars) },
 				{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
 				{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },

@@ -4,8 +4,21 @@
   import { folioRegisterContent } from './folio-register.content.js';
   import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
+  import StatGrid from '$lib/components/StatGrid.svelte';
 
   const C = $derived(folioRegisterContent(getLocale()));
+
+  const statItems = $derived([
+    totals.totalDone
+      ? { value: totals.totalDone, label: C.statCards.done, tone: /** @type {const} */ ('gold') }
+      : null,
+    { value: totals.totalConfirmed, label: C.statCards.confirmed, tone: /** @type {const} */ ('gold') },
+    { value: totals.totalTranscribed, label: C.statCards.partial, valueClass: 'val-partial' },
+    { value: totals.totalNone, label: C.statCards.none, valueClass: 'val-no' },
+    totals.totalLacuna
+      ? { value: totals.totalLacuna, label: C.statCards.lacuna, valueClass: 'val-no', dim: true }
+      : null,
+  ].filter(item => item !== null));
 </script>
 
 <section id="folio-register">
@@ -29,32 +42,7 @@
   </div>
 
   <!-- ── Stat cards ─────────────────────────────────── -->
-  <div class="fr-stat-cards">
-    {#if totals.totalDone}
-      <div class="fr-stat-card fr-stat-card--done">
-        <span class="fr-stat-n">{totals.totalDone}</span>
-        <span class="fr-stat-l">{C.statCards.done}</span>
-      </div>
-    {/if}
-    <div class="fr-stat-card fr-stat-card--confirmed">
-      <span class="fr-stat-n">{totals.totalConfirmed}</span>
-      <span class="fr-stat-l">{C.statCards.confirmed}</span>
-    </div>
-    <div class="fr-stat-card fr-stat-card--partial">
-      <span class="fr-stat-n">{totals.totalTranscribed}</span>
-      <span class="fr-stat-l">{C.statCards.partial}</span>
-    </div>
-    <div class="fr-stat-card fr-stat-card--none">
-      <span class="fr-stat-n">{totals.totalNone}</span>
-      <span class="fr-stat-l">{C.statCards.none}</span>
-    </div>
-    {#if totals.totalLacuna}
-      <div class="fr-stat-card fr-stat-card--lacuna">
-        <span class="fr-stat-n">{totals.totalLacuna}</span>
-        <span class="fr-stat-l">{C.statCards.lacuna}</span>
-      </div>
-    {/if}
-  </div>
+  <StatGrid class="fr-stat-cards" items={statItems} columns={5} compact />
 
   <!-- ── Quire grid ─────────────────────────────────── -->
   <div class="fr-quires">
@@ -195,65 +183,8 @@
 
   /* ── Stat cards ───────────────────────────────────── */
 
-  .fr-stat-cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem;
+  :global(.fr-stat-cards) {
     margin-bottom: 1.5rem;
-  }
-
-  .fr-stat-card {
-    flex: 1 1 100px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: .1rem;
-    padding: .8rem .6rem;
-    border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-lg);
-    background: var(--parch-l);
-    text-align: center;
-
-    & .fr-stat-n {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      line-height: 1;
-    }
-
-    & .fr-stat-l {
-      font-family: var(--font-smallcaps);
-      font-size: var(--text-xs);
-      letter-spacing: .1em;
-      color: var(--ink-f);
-    }
-
-    &.fr-stat-card--done {
-      border-color: color-mix(in srgb, var(--gold) 80%, transparent);
-      background: color-mix(in srgb, var(--gold) 12%, var(--parch));
-
-      & .fr-stat-n { color: var(--gold); }
-    }
-
-    &.fr-stat-card--confirmed {
-      border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-      background: color-mix(in srgb, var(--gold) 8%, var(--parch));
-
-      & .fr-stat-n { color: color-mix(in srgb, var(--gold) 85%, var(--ink)); }
-    }
-
-    &.fr-stat-card--partial {
-      & .fr-stat-n { color: color-mix(in srgb, var(--gold) 60%, var(--ink-f)); }
-    }
-
-    &.fr-stat-card--none {
-      & .fr-stat-n { color: var(--ink-f); }
-    }
-
-    &.fr-stat-card--lacuna {
-      opacity: .6;
-
-      & .fr-stat-n { color: var(--ink-f); }
-    }
   }
 
   /* ── Quire grid ───────────────────────────────────── */
@@ -447,14 +378,5 @@
 
   @media (max-width: 680px) {
     .fr-quire-label { display: none; }
-
-    .fr-stat-cards { gap: .4rem; }
-
-    .fr-stat-card {
-      flex: 1 1 80px;
-      padding: .6rem .4rem;
-
-      & .fr-stat-n { font-size: var(--text-base); }
-    }
   }
 </style>

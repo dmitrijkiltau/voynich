@@ -118,26 +118,6 @@
 /* Stats */
 .stat-main {
 	flex: 0 1 220px;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	text-align: center;
-	margin: 0;
-
-	&.stat-fail { border-color: var(--red); }
-	&.stat-warn { border-color: var(--gold); }
-}
-
-.stat-rate {
-	font-family: var(--font-mono);
-	font-weight: 700;
-	font-size: var(--text-2xl);
-	color: var(--green);
-	line-height: 1.1;
-	margin: 0 0 .2rem;
-
-	&.rate-fail { color: var(--red); }
-	&.rate-warn { color: var(--gold); }
 }
 
 /* Verdict banners */

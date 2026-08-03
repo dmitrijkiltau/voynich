@@ -1,7 +1,7 @@
 <script>
 	import { STATS, TESTED } from './backtest.data.js';
 	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
-	import CardAccent from '$lib/components/CardAccent.svelte';
+	import StatCard from '$lib/components/StatCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
@@ -33,14 +33,8 @@
 		<p>{@html C.introHtml((typeI.length + typeII.length).toString())}</p>
 
 		<div class="headline-stats">
-			<CardAccent variant="gold" class="hs-card" title={numI} titleSize="lg">
-				<div class="hs-label">{C.typeI.title}</div>
-				<div class="hs-sub">{pctI} % {C.noFpSuffix}</div>
-			</CardAccent>
-			<CardAccent variant="green" class="hs-card" title={numII} titleSize="lg">
-				<div class="hs-label">{C.typeII.title}</div>
-				<div class="hs-sub">{pctII} % {C.noFpSuffix}</div>
-			</CardAccent>
+			<StatCard class="hs-card" tone="gold" size="lg" value={numI} label={C.typeI.title} sub={`${pctI} % ${C.noFpSuffix}`} />
+			<StatCard class="hs-card" tone="green" size="lg" value={numII} label={C.typeII.title} sub={`${pctII} % ${C.noFpSuffix}`} />
 		</div>
 
 		<div class="stat-bars">
@@ -150,22 +144,8 @@
 		flex-wrap: wrap;
 	}
 
-	:global(.card-accent.hs-card) {
+	:global(.stat-card.hs-card) {
 		flex: 1;
-
-		& .hs-label {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .08em;
-			color: var(--ink-l);
-			margin-top: .2rem;
-		}
-
-		& .hs-sub {
-			font-size: var(--text-xs);
-			color: var(--ink-f);
-			margin-top: .1rem;
-		}
 	}
 
 	.stat-bars {

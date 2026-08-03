@@ -41,6 +41,7 @@
   --text-2xl:  2.5rem;   /* page title */
   --text-3xl:  3rem;     /* hero title (tablet) */
   --text-4xl:  3.75rem;  /* hero title (desktop) */
+  --text-kpi:  2.25rem;  /* stat/KPI card value (36px) */
 
   /* typography */
   --font-serif:     'Lora', Georgia, serif;

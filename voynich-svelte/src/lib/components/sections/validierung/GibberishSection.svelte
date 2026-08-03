@@ -5,6 +5,7 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { gibberishContent } from './gibberish.content.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import StatCard from '$lib/components/StatCard.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
@@ -124,6 +125,11 @@
 		if (rate > 15) return 'zone-fail';
 		if (rate > 10) return 'zone-warn';
 		return 'zone-ok';
+	}
+
+	/** @param {number} rate */
+	function rateTone(rate) {
+		return rate > 15 ? 'red' : rate > 10 ? 'gold' : 'green';
 	}
 
 	function toggleRow(/** @type {number} */ i) {
@@ -407,25 +413,14 @@
 	{#if tested && stats}
 		<div class="single-section">
 			<div class="stats-grid">
-			<div class="box hl stat-main"
-				class:stat-fail={stats.fpRate > 15}
-				class:stat-warn={stats.fpRate > 10 && stats.fpRate <= 15}
-			>
-				<div class="box-title">{C.singleTest.rateTitle}</div>
-				<div class="stat-rate"
-					class:rate-fail={stats.fpRate > 15}
-					class:rate-warn={stats.fpRate > 10 && stats.fpRate <= 15}
-				>{stats.fpRate} %</div>
-				<div class="stat-verdict">
-					{#if stats.fpRate > 15}
-						{C.singleTest.verdictAbort}
-					{:else if stats.fpRate > 10}
-						{C.singleTest.verdictWarn}
-					{:else}
-						{C.singleTest.verdictOk}
-					{/if}
-				</div>
-			</div>
+			<StatCard
+				class="stat-main"
+				tone={rateTone(stats.fpRate)}
+				size="lg"
+				value={`${stats.fpRate} %`}
+				label={C.singleTest.rateTitle}
+				sub={stats.fpRate > 15 ? C.singleTest.verdictAbort : stats.fpRate > 10 ? C.singleTest.verdictWarn : C.singleTest.verdictOk}
+			/>
 
 			<StatGrid columns={3} items={[
 					{ value: stats.passed, label: C.singleTest.statLabels.passedR40 },
@@ -668,13 +663,6 @@
 		gap: 1rem;
 		margin-bottom: 1.4rem;
 		align-items: stretch;
-	}
-
-	.stat-verdict {
-		font-size: var(--text-xs);
-		font-style: italic;
-		color: var(--ink-l);
-		line-height: 1.4;
 	}
 
 	:global(.stat-grid) {
