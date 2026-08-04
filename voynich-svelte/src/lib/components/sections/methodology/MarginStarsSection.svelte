@@ -1,6 +1,6 @@
 <script>
 	import { STAR_TYPES, FOLIOS } from './margin-stars.data.js';
-	import Box from '$lib/components/Box.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import { toStars } from '$lib';
 	import { MARGIN_STARS_CONTENT as C } from './margin-stars.content.js';
 </script>
@@ -10,9 +10,9 @@
 	<p>{C.intro}</p>
 
 	<div class="randstern">
-		<Box variant="hl" title={C.orRuleTitle} class="or-rule">
+		<InfoCard tone="gold" title={C.orRuleTitle} class="or-rule">
 			<p style="margin:0">{@html C.orRuleTextHtml}</p>
-		</Box>
+		</InfoCard>
 
 		<h3>{C.starTypesTitle}</h3>
 		<div class="table-wrap">
@@ -57,9 +57,9 @@
 			</div>
 		</div>
 
-		<Box variant="blue" title={C.inclusioTitle} class="inclusio">
+		<InfoCard tone="blue" title={C.inclusioTitle} class="inclusio">
 			<p style="margin:0;font-size:var(--text-xs)">{@html C.inclusioParagraphHtml}</p>
-		</Box>
+		</InfoCard>
 
 		<h3>{C.folioCompTitle}</h3>
 		<div class="table-wrap">

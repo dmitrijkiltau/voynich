@@ -8,7 +8,7 @@
 	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
 	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
-	import CardAccent from '$lib/components/CardAccent.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
 	const S = $derived(getStats(getLocale()));
@@ -39,9 +39,9 @@
 
 		<div class="intro-grid">
 			{#each C.blocks as item (item.title)}
-				<CardAccent title={item.title}>
+				<InfoCard title={item.title} tone="red">
 					<p>{@html item.desc}</p>
-				</CardAccent>
+				</InfoCard>
 			{/each}
 		</div>
 	</section>

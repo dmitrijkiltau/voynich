@@ -1,6 +1,6 @@
 <script>
 	import { isConf5, toStars } from '$lib';
-	import Box from '$lib/components/Box.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar.data.js';
 	import { GRAMMAR_CONTENT as C } from './grammar.content.js';
@@ -82,7 +82,7 @@
 		</div>
 	</div>
 
-	<Box variant="hl" title={C.verbParadigm.title} class="reveal">
+	<InfoCard tone="gold" title={C.verbParadigm.title} class="reveal">
 		<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{@html C.verbParadigm.intro}</p>
 		<div class="table-wrap">
 			<table class="dt" style="margin-top:.4rem">
@@ -108,9 +108,9 @@
 				</tbody>
 			</table>
 		</div>
-	</Box>
+	</InfoCard>
 
-	<Box variant="hl" title={C.prognosisA.title} class="reveal">
+	<InfoCard tone="gold" title={C.prognosisA.title} class="reveal">
 		<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisA.intro}</p>
 		<div class="schema">
 			<div class="schema-step">
@@ -138,9 +138,9 @@
 				<span class="lbl-xs lbl">{@html C.prognosisA.steps.colon}</span>
 			</div>
 		</div>
-	</Box>
+	</InfoCard>
 
-	<Box variant="hl" title={C.prognosisT.title} class="reveal">
+	<InfoCard tone="gold" title={C.prognosisT.title} class="reveal">
 		<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisT.intro}</p>
 		<div class="schema">
 			<div class="schema-step">
@@ -168,7 +168,7 @@
 				<span class="lbl-xs lbl">{@html C.prognosisT.steps.prognosis}</span>
 			</div>
 		</div>
-	</Box>
+	</InfoCard>
 </section>
 
 <style>

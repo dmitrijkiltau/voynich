@@ -1,6 +1,6 @@
 <script>
 	import { STATS, isConf5, toStars, COMPARISON, FOLIOS, CONCLUSION } from '$lib';
-	import Box from '$lib/components/Box.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import { LANG_A_CONTENT as C } from './language-a.content.js';
 </script>
@@ -9,7 +9,7 @@
 	<h2>{C.title(STATS.foliosA)}</h2>
 
 	<div class="sprache-a">
-		<Box variant="hl" title={C.comparisonTitle}>
+		<InfoCard tone="gold" title={C.comparisonTitle}>
 			<div class="table-wrap">
 				<table class="dt comparison-table">
 					<colgroup>
@@ -35,7 +35,7 @@
 					</tbody>
 				</table>
 			</div>
-		</Box>
+		</InfoCard>
 
 		<h3>{C.corpusTitle}</h3>
 		<div class="table-wrap">

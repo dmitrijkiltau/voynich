@@ -1,6 +1,6 @@
 <script>
   import { MAPPING } from '$lib';
-  import Box from '$lib/components/Box.svelte';
+  import InfoCard from '$lib/components/InfoCard.svelte';
   import MappingGrid from './MappingGrid.svelte';
   import { MAPPING_CONTENT as C } from './mapping.content.js';
 
@@ -12,9 +12,9 @@
   <div class="mapping">
     <div class="mapping-intro">
       <p>{C.intro}</p>
-      <Box variant="red" title={C.specialRule.title}>
+      <InfoCard tone="red" title={C.specialRule.title}>
         <p style="margin:0;font-size:var(--text-xs)">{@html C.specialRule.text}</p>
-      </Box>
+      </InfoCard>
     </div>
     <MappingGrid {MAPPING} {onInsert} />
   </div>

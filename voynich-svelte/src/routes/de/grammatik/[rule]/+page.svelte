@@ -2,7 +2,7 @@
 	import { STATS, toStars } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import Chip from '$lib/components/Chip.svelte';
-	import CardAccent from '$lib/components/CardAccent.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
@@ -75,9 +75,9 @@
 
 		<section class="content-section">
 			<h2 class="section-title">{C.columns.syntax}</h2>
-			<CardAccent variant="gold">
+			<InfoCard tone="gold">
 				<p>{@html parseSyntax(rule().syntax)}</p>
-			</CardAccent>
+			</InfoCard>
 		</section>
 
 		{#if hasEvidence || data.manualEvidenceNote}

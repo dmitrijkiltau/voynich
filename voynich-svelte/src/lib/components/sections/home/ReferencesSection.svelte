@@ -1,7 +1,6 @@
 <script>
 	import { refsForLocale } from './references.data.js';
-	// @ts-ignore
-	import Box from '$lib/components/Box.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
 	import { isConf5, toStars } from '$lib';
@@ -28,7 +27,7 @@
 
 {#snippet renderItem(/** @type {ReturnType<typeof refsForLocale>[number]} */ ref)}
 	<div class="ref-item">
-		<Box variant={ref.color} class="ref-card">
+		<InfoCard tone={ref.color} class="ref-card">
 			<div class="ref-head">
 				<span class="ref-folio">
 					{#each ref.folio.split('/') as part, i (i)}
@@ -67,7 +66,7 @@
 				</p>
 				<Button class="ref-insert-btn" variant="outline" size="xs" onclick={() => { onInsert(ref.insert); document.getElementById('translator-tool')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>{C.insertButton}</Button>
 			</div>
-		</Box>
+		</InfoCard>
 	</div>
 {/snippet}
 
@@ -127,7 +126,7 @@
 		flex-direction: column;
 		justify-content: flex-start;
 
-		:global(.box.ref-card) {
+		:global(.info-card.ref-card) {
 			position: relative;
 			display: flex;
 			flex-direction: column;

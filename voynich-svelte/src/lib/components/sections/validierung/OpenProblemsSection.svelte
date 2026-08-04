@@ -1,7 +1,7 @@
 <script>
 	import { OPEN_PROBLEMS } from './open-problems.data.js';
 	import { STATS } from '$lib/index.js';
-	import Box from '$lib/components/Box.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import { slide } from 'svelte/transition';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { openProblemsContent } from './open-problems.content.js';
@@ -35,9 +35,9 @@
 	<p>{C.intro}</p>
 
 	<div class="open-problems">
-		<Box variant="red" title={C.auditNote.title} class="audit-note">
+		<InfoCard tone="red" title={C.auditNote.title} class="audit-note">
 			<p>{@html C.auditNote.textHtml}</p>
-		</Box>
+		</InfoCard>
 
 		<div class="problem-list">
 			{#each OPEN_PROBLEMS as p (p.id)}
@@ -81,7 +81,7 @@
 			{/each}
 		</div>
 
-		<Box variant="blue" title={C.scheolBoxTitle} class="scheol-stat">
+		<InfoCard tone="blue" title={C.scheolBoxTitle} class="scheol-stat">
 			<div class="table-wrap">
 				<table class="dt">
 					<thead>
@@ -99,7 +99,7 @@
 				</table>
 				<p style="margin:.6rem 0 0;font-size:var(--text-xs);color:var(--ink-f)">{C.scheolNote}</p>
 			</div>
-		</Box>
+		</InfoCard>
 	</div>
 </section>
 

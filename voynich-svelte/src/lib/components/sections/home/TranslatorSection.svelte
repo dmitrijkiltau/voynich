@@ -1,6 +1,6 @@
 <script>
 import { STATS, FOLIO_PAGES, isConf5 } from '$lib';
-import Box from '$lib/components/Box.svelte';
+import InfoCard from '$lib/components/InfoCard.svelte';
 import Chip from '$lib/components/Chip.svelte';
 import Button from '$lib/components/Button.svelte';
 import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
@@ -275,9 +275,9 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			<p class="dropcap">{@html C.intro}</p>
 		</div>
 		
-		<Box variant="red" title={C.methodNote.title} class="method-note">
+		<InfoCard tone="red" title={C.methodNote.title} class="method-note">
 			<p style="margin:0">{@html C.methodNote.text(STATS.lexicon.toString())}</p>
-		</Box>
+		</InfoCard>
 
 		<div class="tool-area" aria-label={C.title}>
 			<!-- ── Top grid: Input | Folio ── -->

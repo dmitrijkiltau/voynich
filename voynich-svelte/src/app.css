@@ -164,28 +164,6 @@ hr.rule {
 	overflow-x: auto;
 }
 
-/* ── CALLOUT BOXES ───────────────────────────────────── */
-
-* + .box { margin-top: 1rem; }
-
-.box {
-  background: var(--parch-d);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 1.1rem 1.5rem;
-  font-size: var(--text-xs);
-
-  &.hl  { border-left: 3px solid var(--gold); background: linear-gradient(to right, color-mix(in srgb, var(--parch-d) 60%, transparent), var(--parch-d)); }
-  &.red { border-left: 3px solid var(--red); }
-  &.blue  { border-left: 3px solid var(--blue); }
-  &.green { border-left: 3px solid var(--green); }
-
-  & .box-title {
-    letter-spacing: .15em;
-    margin-bottom: .5rem;
-  }
-}
-
 /* ── DATA TABLES ─────────────────────────────────────── */
 
 table.dt {

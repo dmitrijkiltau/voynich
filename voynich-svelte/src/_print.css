@@ -27,7 +27,7 @@
 	h2 { break-after: avoid; }
 	h3 { break-after: avoid; }
 
-	.box { break-inside: avoid; }
+	.info-card { break-inside: avoid; }
 	table { break-inside: avoid; }
 
 	table.dt tr:hover td,

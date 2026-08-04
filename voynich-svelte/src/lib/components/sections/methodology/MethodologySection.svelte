@@ -1,7 +1,7 @@
 <script>
   import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology.data.js';
   import { isConf5, toStars } from '$lib';
-  import Box from '$lib/components/Box.svelte';
+  import InfoCard from '$lib/components/InfoCard.svelte';
   import { getLocale } from '$lib/i18n/locale.svelte.js';
   import { methodologyContent } from './methodology.content.js';
 
@@ -50,7 +50,7 @@
         <div class="anchor-grid">
           {#each ANCHOR_FOLIOS as anchor (anchor.folio)}
             <div class="anchor-card">
-              <Box variant="blue" title="{anchor.folio} — {anchor.subtitle}">
+              <InfoCard tone="blue" title="{anchor.folio} — {anchor.subtitle}">
                 <p>{anchor.desc}</p>
                 {#if anchor.eva}
                   <div class="layer-eva-heb">
@@ -59,7 +59,7 @@
                   </div>
                   <div class="anchor-gloss">{anchor.gloss}</div>
                 {/if}
-              </Box>
+              </InfoCard>
             </div>
           {/each}
         </div>
