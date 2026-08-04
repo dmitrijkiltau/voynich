@@ -41,8 +41,6 @@
     }
   }
 
-  :global(* + .info-card) { margin-top: 1rem; }
-
   .info-card--gold  { background: color-mix(in srgb, var(--gold) 12%, var(--parch));  border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
   .info-card--green { background: color-mix(in srgb, var(--green) 12%, var(--parch)); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
   .info-card--red   { background: color-mix(in srgb, var(--red) 12%, var(--parch));   border-color: color-mix(in srgb, var(--red) 45%, transparent); }

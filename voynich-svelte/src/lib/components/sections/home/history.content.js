@@ -5,6 +5,7 @@
 export const HISTORY_CONTENT = {
   de: {
     title: 'Geschichte des Manuskripts',
+    description: 'Von den Pergamentwerkstätten des 15. Jahrhunderts bis zur digitalen Analyse im 21. Jahrhundert.',
     milestones: [
       {
         years: '1404–1438',
@@ -40,6 +41,7 @@ export const HISTORY_CONTENT = {
   },
   en: {
     title: 'History of the manuscript',
+    description: 'From 15th-century parchment workshops to digital analysis in the 21st century.',
     milestones: [
       {
         years: '1404–1438',

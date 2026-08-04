@@ -149,7 +149,7 @@
 		line-height: 17px;
 		letter-spacing: .1em;
 		text-transform: uppercase;
-		color: var(--ink-l);
+		color: var(--ink-f);
 		margin-top: -.25rem;
 
 		@media (max-width: 768px) { display: none; }

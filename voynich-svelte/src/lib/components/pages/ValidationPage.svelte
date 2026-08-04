@@ -134,7 +134,6 @@
 
 	<main class="val-main">
 		<section class="page-overview" id="val-overview">
-			<div class="lbl-xs overview-kicker">{tt('page.validation.kicker')}</div>
 			<h1 class="overview-title">{tt('page.validation.title')}</h1>
 			<p class="overview-sub">{tt('page.validation.subtitle')}</p>
 

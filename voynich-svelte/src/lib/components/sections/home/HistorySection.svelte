@@ -6,7 +6,10 @@
 </script>
 
 <section class="section history" id="geschichte">
-  <h2>{C.title}</h2>
+  <div class="section-heading">
+    <h2>{C.title}</h2>
+    <p class="section-heading-desc">{C.description}</p>
+  </div>
 
   <ol class="timeline">
     {#each C.milestones as milestone (milestone.years)}

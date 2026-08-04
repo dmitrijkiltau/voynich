@@ -7,7 +7,10 @@
 </script>
 
 <section class="section assumptions" id="grundannahmen">
-  <h2>{C.title}</h2>
+  <div class="section-heading">
+    <h2>{C.title}</h2>
+    <p class="section-heading-desc">{C.description}</p>
+  </div>
 
   <div class="assumptions-grid">
     {#each C.cards as card (card.title)}

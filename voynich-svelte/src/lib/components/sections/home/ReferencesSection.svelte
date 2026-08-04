@@ -71,8 +71,10 @@
 {/snippet}
 
 <section class="section" id="references">
-	<h2>{C.title}</h2>
-	<p>{C.intro}</p>
+	<div class="section-heading">
+		<h2>{C.title}</h2>
+		<p class="section-heading-desc">{C.intro}</p>
+	</div>
 
 	<div class="screen-view">
 		<Carousel items={refs} {renderItem} />

@@ -268,7 +268,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 </script>
 
 <section class="section" id="translator-tool">
-	<h2>{C.title}</h2>
+	<h2 class="tool-title">{C.title}</h2>
 
 	<div class="tool">
 		<div class="tool-intro">
@@ -554,6 +554,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 </section>
 
 <style>
+	.tool-title {
+		text-align: center;
+	}
+
   .tool {
     display: flex;
 		justify-content: space-between;

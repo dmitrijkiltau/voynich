@@ -46,8 +46,8 @@
 
   /* typography */
   --font-serif:     'Lora', Georgia, serif;
-  --font-display:   'IM Fell English', serif;
-  --font-smallcaps: 'IM Fell English SC', serif;
+  --font-display:   'Lora', Georgia, serif;
+  --font-smallcaps: 'Lora', Georgia, serif;
   --font-hebrew:    'Noto Serif Hebrew', serif;
   --font-mono:      'JetBrains Mono', ui-monospace, monospace;
   --font-ui:        'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
