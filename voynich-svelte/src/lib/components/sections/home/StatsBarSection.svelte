@@ -22,10 +22,9 @@
 <style>
   .stats-bar {
     margin-inline: calc(-1 * (max(0px, (100vw - 1200px) / 2) + 2.5rem));
-    padding: 3rem calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
+    padding-inline: calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
     background: var(--parch-l);
     border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
 
     @media (max-width: 1200px) {
       margin-inline: -1.8rem;

@@ -67,6 +67,7 @@
   --tok-bool:  #e07a5f;  /* booleans / null */
 
   /* layout */
+  --section-pad-block: clamp(4rem, 3rem + 2vw, 6rem);
   --sidebar-w:       240px;
   --nav-h:           80px;
   --bp-sm:           480px;

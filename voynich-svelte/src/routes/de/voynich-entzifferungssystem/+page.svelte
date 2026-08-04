@@ -551,7 +551,6 @@
   @media print {
     .doc { padding: 0; max-width: 100%; }
     .toc { display: none !important; }
-    .section { break-inside: avoid; }
     .grid { font-size: var(--text-xs); }
     .grid th, .grid td { padding: .25em .5em; }
   }
