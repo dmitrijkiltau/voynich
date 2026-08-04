@@ -91,16 +91,16 @@
 		min-width: 0;
 		box-sizing: border-box;
 		scroll-snap-align: start;
-		scroll-margin-inline-start: calc(max(0px, (100vw - 1100px) / 2) + 2.5rem);
+		scroll-margin-inline-start: calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
 		display: flex;
 		flex-direction: column;
 
 		&.is-first {
-			margin-inline-start: calc(max(0px, (100vw - 1100px) / 2) + 2.5rem);
+			margin-inline-start: calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
 		}
 
 		&.is-last {
-			margin-inline-end: calc(max(0px, (100vw - 1100px) / 2) + 2.5rem);
+			margin-inline-end: calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
 		}
 
 		&::scroll-marker {

@@ -96,13 +96,13 @@
 		 * screens), so peeking cards aren't clipped by an inner content box —
 		 * only the true viewport edge cuts them off. The left edge is untouched:
 		 * the first card still starts flush with the rest of the page content.
-		 * Gutter math mirrors .main-content in _utilities.css (max-width 1100px,
+		 * Gutter math mirrors .main-content in _utilities.css (max-width 1200px,
 		 * padding 2.5rem / 1.8rem / 1rem at its own breakpoints).
 		 */
-		margin-inline: calc(-1 * (max(0px, (100vw - 1100px) / 2) + 2.5rem));
+		margin-inline: calc(-1 * (max(0px, (100vw - 1200px) / 2) + 2.5rem));
 		position: relative;
 
-		@media (max-width: 1100px) {
+		@media (max-width: 1200px) {
 			margin-inline: -1.8rem;
 		}
 

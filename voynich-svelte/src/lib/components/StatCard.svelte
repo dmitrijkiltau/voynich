@@ -63,7 +63,7 @@
     text-align: center;
     padding: 1rem;
     border-radius: var(--radius-lg);
-    background: var(--parch-l);
+    background: var(--parch-200);
     border: 1px solid var(--border);
     text-decoration: none;
     color: inherit;
@@ -86,7 +86,7 @@
   }
 
   .stat-card--light {
-    background: var(--parch-50);
+    background: var(--parch-100);
     border-color: var(--border);
     box-shadow: var(--shadow-sm);
   }
@@ -132,7 +132,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: .06em;
-    color: var(--ink-l);
+    color: var(--ink);
   }
 
   .stat-card-sub {

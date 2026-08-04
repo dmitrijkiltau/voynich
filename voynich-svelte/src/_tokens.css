@@ -4,17 +4,18 @@
   /* parchment scale */
   --parch-50:   #fdfbf7;
   --parch-100:  #f8f4e6;
-  --parch-200:  #f0e6d2; /* main background */
+  --parch-200:  #f4eddc; /* main background */
   --parch-300:  #e3d2b3; /* borders and dividers */
   --parch-400:  #cca97e;
-  --parch-700:  #785f4c;
-  --parch-800:  #5c4a3d; /* secondary text */
+  --parch-600:  #785f4c;
+  --parch-700:  #362f28;
+  --parch-800:  #261c14; /* secondary text */
   --parch-900:  #3e3226; /* main text */
 
   /* palette (aliases onto the parchment scale) */
   --ink:      var(--parch-900);
   --ink-l:    var(--parch-800);
-  --ink-f:    var(--parch-700);  /* faint tertiary text */
+  --ink-f:    var(--parch-600);  /* faint tertiary text */
   --parch-l:  var(--parch-100);
   --parch:    var(--parch-200);
   --parch-d:  var(--parch-300);

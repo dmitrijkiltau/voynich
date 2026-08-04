@@ -25,11 +25,11 @@
 
 .main-content {
 	min-width: 0;
-	max-width: 1100px;
+	max-width: 1200px;
 	margin-inline: auto;
 	padding: 0 2.5rem 6rem;
 
-	@media (max-width: 1100px) { padding: 0 1.8rem 5rem; }
+	@media (max-width: 1200px) { padding: 0 1.8rem 5rem; }
 	@media (max-width: 768px)  { padding: 0 1rem 4rem; }
 
 	&.wide {

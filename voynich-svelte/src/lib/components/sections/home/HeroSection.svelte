@@ -45,7 +45,7 @@
     letter-spacing: -.01em;
     margin-bottom: 1.5rem;
     color: var(--ink);
-    max-width: 720px;
+    max-width: 900px;
     margin-left: auto;
     margin-right: auto;
 
@@ -63,7 +63,7 @@
     font-size: var(--text-base);
     color: var(--ink-l);
     line-height: 1.65;
-    max-width: 680px;
+    max-width: 760px;
     margin: 0 auto .8rem;
 
     @media (min-width: 768px) {
@@ -76,7 +76,7 @@
   }
 
 	.hero-search {
-		width: min(540px, 90%);
+		width: min(640px, 90%);
 		margin: 1.2rem auto;
 	}
 
