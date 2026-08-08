@@ -31,7 +31,7 @@
 	:global(.detail-header) {
 		display: grid;
 		place-items: center;
-		margin: 6rem 0;
+		margin: 6rem auto;
 		text-align: center;
 
 		& .header-top {
