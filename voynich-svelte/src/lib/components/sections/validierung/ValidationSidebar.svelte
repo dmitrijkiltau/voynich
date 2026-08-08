@@ -158,36 +158,36 @@
 			background: color-mix(in srgb, var(--ink) 6%, transparent);
 			border-left-color: var(--gold);
 		}
-	}
 
-	.val-label {
-		flex: 1 1 auto;
-		min-width: 0;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .06em;
-		color: var(--ink-l);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+		& .val-label {
+			flex: 1 1 auto;
+			min-width: 0;
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			letter-spacing: .06em;
+			color: var(--ink-l);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
 
-	.val-item.active .val-label {
-		color: var(--ink);
-	}
+		&.active .val-label {
+			color: var(--ink);
+		}
 
-	.val-badge {
-		flex-shrink: 0;
-		font-family: var(--font-mono);
-		font-size: .6875rem;
-		font-weight: 700;
-		letter-spacing: .04em;
-		white-space: nowrap;
-	}
+		& .val-badge {
+			flex-shrink: 0;
+			font-family: var(--font-mono);
+			font-size: .6875rem;
+			font-weight: 700;
+			letter-spacing: .04em;
+			white-space: nowrap;
+		}
 
-	.val-badge--pass    { color: var(--green); }
-	.val-badge--warn    { color: var(--gold); }
-	.val-badge--fail    { color: var(--red); }
-	.val-badge--neutral { color: var(--ink-f); font-weight: 400; }
-	.val-badge--pending { color: var(--ink-f); font-weight: 400; }
+		& .val-badge.val-badge--pass    { color: var(--green); }
+		& .val-badge.val-badge--warn    { color: var(--gold); }
+		& .val-badge.val-badge--fail    { color: var(--red); }
+		& .val-badge.val-badge--neutral { color: var(--ink-f); font-weight: 400; }
+		& .val-badge.val-badge--pending { color: var(--ink-f); font-weight: 400; }
+	}
 </style>

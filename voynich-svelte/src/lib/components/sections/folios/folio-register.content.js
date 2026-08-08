@@ -1,6 +1,12 @@
 /**
  * Folio-register section content, localized.
- * @typedef {{ hero: { progressLabel: string }, statCards: Record<string,string>, legend: Record<string,string>, chipTitleLacuna: string }} RegisterContent
+ * @typedef {{
+ *   hero: { progressLabel: string },
+ *   statCards: Record<string,string>,
+ *   legend: Record<string,string>,
+ *   filter: { status: string, all: string, search: string, none: string, clear: string, expandAll: string, collapseAll: string },
+ *   chipTitleLacuna: string,
+ * }} RegisterContent
  */
 
 /** @type {Record<'de'|'en', RegisterContent>} */
@@ -23,6 +29,15 @@ export const FOLIO_REGISTER_CONTENT = {
 			none:      'Ausstehend',
 			lacuna:    'Nicht erhalten (Lacuna)',
 		},
+		filter: {
+			status:      'Status filtern',
+			all:         'Alle',
+			search:      'Folio suchen …',
+			none:        'Keine Folios gefunden',
+			clear:       'Filter zurücksetzen',
+			expandAll:   'Alle aufklappen',
+			collapseAll: 'Alle einklappen',
+		},
 		chipTitleLacuna: 'Folio fehlt im Manuskript',
 	},
 	en: {
@@ -42,6 +57,15 @@ export const FOLIO_REGISTER_CONTENT = {
 			partial:   'Transcribed',
 			none:      'Pending',
 			lacuna:    'Not preserved (Lacuna)',
+		},
+		filter: {
+			status:      'Filter by status',
+			all:         'All',
+			search:      'Search folio …',
+			none:        'No folios found',
+			clear:       'Clear filter',
+			expandAll:   'Expand all',
+			collapseAll: 'Collapse all',
 		},
 		chipTitleLacuna: 'Folio missing in the manuscript',
 	},

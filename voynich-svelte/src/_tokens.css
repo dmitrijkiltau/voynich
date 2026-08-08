@@ -1,42 +1,77 @@
 /* ── DESIGN TOKENS ───────────────────────────────────── */
 
 :root {
-  /* palette */
-  --ink:      #1a1208;
-  --ink-l:    #3d2e14;
-  --ink-f:    #6a5535;
-  --parch-l:  #fffaf0;
-  --parch:    #f4ead5;
-  --parch-d:  #e8d8b8;
-  --parch-dk: #d4be96;
-  --red:      #7a1c1c;
+  /* parchment scale */
+  --parch-50:   #fdfbf7;
+  --parch-100:  #f8f4e6;
+  --parch-200:  #f4eddc; /* main background */
+  --parch-300:  #e3d2b3; /* borders and dividers */
+  --parch-400:  #cca97e;
+  --parch-600:  #785f4c;
+  --parch-700:  #362f28;
+  --parch-800:  #261c14; /* secondary text */
+  --parch-900:  #3e3226; /* main text */
+
+  /* palette (aliases onto the parchment scale) */
+  --ink:      var(--parch-900);
+  --ink-l:    var(--parch-800);
+  --ink-f:    var(--parch-600);  /* faint tertiary text */
+  --parch-l:  var(--parch-100);
+  --parch:    var(--parch-200);
+  --parch-d:  var(--parch-300);
+  --parch-dk: var(--parch-400);  /* darker divider between --parch-300 and shadows */
+  --red:      #8b261d;    /* seal red accent */
   --gold:     #9a7a2a;
-  --border:   #c4a86a;
+  --border:   var(--parch-300);
   --blue:     #1c3d5a;
   --green:    #1a4a28;
   --ink-eva:  #5a3f1a;    /* EVA / monospace text */
-  --red-dk:   #8b0000;    /* ★★★★★ confidence */
+  --red-dk:   #6b1d16;    /* ★★★★★ confidence / seal hover */
   --copper:   #b87333;    /* rank-3 accent */
+  --violet:   #5b3a72;    /* folio section cluster accent (Zodiac) */
+  --teal:     #2e6b64;    /* folio section cluster accent (Pharmaceutical) */
 
   /* type scale */
+  --text-2xs:  .6875rem; /* micro UI labels (11px) */
+  --text-btn:  .75rem;   /* buttons (12px) */
   --text-xs:   .875rem;  /* smallcaps labels, badges, table headers (min 14px) */
   --text-sm:   .9375rem; /* notes, captions, data cells (min 15px) */
-  --text-mono: .8125rem; /* Courier Prime small text (13px; reads larger than serif) */
+  --text-mono: .875rem;  /* JetBrains Mono small text (14px) */
   --text-base: 1.0625rem;/* body */
+  --text-md:   1.25rem;  /* brand / app name (20px) */
   --text-lg:   1.375rem; /* sub-headings, card titles */
   --text-xl:   1.75rem;  /* section headings */
   --text-2xl:  2.5rem;   /* page title */
+  --text-3xl:  3rem;     /* hero title (tablet) */
+  --text-4xl:  3.75rem;  /* hero title (desktop) */
+  --text-kpi:  2.25rem;  /* stat/KPI card value (36px) */
 
   /* typography */
-  --font-serif:     'Crimson Text', Georgia, serif;
-  --font-display:   'IM Fell English', serif;
-  --font-smallcaps: 'IM Fell English SC', serif;
+  --font-serif:     'Lora', Georgia, serif;
+  --font-display:   'Lora', Georgia, serif;
+  --font-smallcaps: 'Lora', Georgia, serif;
   --font-hebrew:    'Noto Serif Hebrew', serif;
-  --font-mono:      'Courier Prime', Courier, monospace;
+  --font-mono:      'JetBrains Mono', ui-monospace, monospace;
+  --font-ui:        'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* code / method accents */
+  --method-get-bg:    #dcfce7;
+  --method-get-text:  #166534;
+  --method-get-border: #bbf7d0;
+  --method-post-bg:   #fef08a;
+  --method-post-text: #854d0e;
+  --method-post-border: #fde047;
+
+  /* code block syntax highlighting (dark ink surface) */
+  --tok-key:   #a3b8c2;  /* keys */
+  --tok-str:   #d4a373;  /* strings */
+  --tok-num:   #8cb369;  /* numbers */
+  --tok-bool:  #e07a5f;  /* booleans / null */
 
   /* layout */
+  --section-pad-block: clamp(4rem, 3rem + 2vw, 6rem);
   --sidebar-w:       240px;
-  --nav-h:           52px;
+  --nav-h:           80px;
   --bp-sm:           480px;
   --bp-md:           768px;
   --bp-lg:           1024px;
@@ -52,15 +87,14 @@
   --glass-lg:  color-mix(in srgb, var(--parch) 55%, transparent);
   --glass-xl:  color-mix(in srgb, var(--parch) 80%, transparent);
   --tint-xs:   color-mix(in srgb, var(--ink) 3%, transparent);
-  --tint-sm:   color-mix(in srgb, var(--ink) 8%, transparent);
 
-  /* dark-surface palette (image viewer, overlays on dark bg) */
-  --dark-bg:       #111;
-  --dark-surface:  #1a1a1a;
-  --dark-border:   #333;
-  --dark-text:     #ddd;
-  --dark-text-dim: #999;
-  --dark-text-mid: #666;
+  /* dark-surface palette (image viewer, overlays, code blocks on warm ink) */
+  --dark-bg:       #261c14; /* ink.dark */
+  --dark-surface:  #2f231a; /* ink.card */
+  --dark-border:   #4a3b2a;
+  --dark-text:     #e8dcc7; /* ink.light */
+  --dark-text-dim: #a3927d; /* ink.muted */
+  --dark-text-mid: #8a7d66;
 
   /* z-index scale */
   --z-base:     1;
@@ -81,7 +115,10 @@
 
   /* radii */
   --radius-sm: 3px;
+  --radius-btn: 4px;
   --radius-md: 5px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
 
   /* shadows */
   --shadow-sm:    0 1px 3px rgba(0, 0, 0, .07);

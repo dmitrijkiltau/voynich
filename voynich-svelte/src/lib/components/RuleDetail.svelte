@@ -161,148 +161,148 @@
     &.embedded {
       height: 100%;
     }
-  }
 
-  .rule-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .4rem;
-  }
+    & .rule-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem;
+    }
 
-  .rule-card-head-right {
-    display: flex;
-    align-items: center;
-    gap: .3rem;
-  }
+    & .rule-card-head-right {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
 
-  .rule-conf {
-    color: var(--ink-f);
-    font-size: var(--text-xs);
-    letter-spacing: .02em;
-    white-space: nowrap;
+    & .rule-conf {
+      color: var(--ink-f);
+      font-size: var(--text-xs);
+      letter-spacing: .02em;
+      white-space: nowrap;
 
-    &.conf5 { color: var(--red-dk); }
-  }
+      &.conf5 { color: var(--red-dk); }
+    }
 
-  .rule-card-art {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .3rem;
-    padding: .6rem .8rem .7rem;
-    background: color-mix(in srgb, var(--parch-d) 60%, transparent);
-    border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-sm);
-    text-align: center;
-  }
+    & .rule-card-art {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .3rem;
+      padding: .6rem .8rem .7rem;
+      background: color-mix(in srgb, var(--parch-d) 60%, transparent);
+      border: 1px solid var(--parch-dk);
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
 
-  .rule-id-link {
-    font-family: var(--font-mono);
-    font-size: var(--text-xl);
-    font-weight: bold;
-    color: var(--red);
-    text-decoration: none;
-    line-height: 1.2;
+    & .rule-id-link {
+      font-family: var(--font-mono);
+      font-size: var(--text-xl);
+      font-weight: bold;
+      color: var(--red);
+      text-decoration: none;
+      line-height: 1.2;
 
-    &:hover { text-decoration: underline dotted var(--red); }
-  }
+      &:hover { text-decoration: underline dotted var(--red); }
+    }
 
-  .rule-card-focus {
-    font-size: var(--text-xs);
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--ink);
-  }
+    & .rule-card-focus {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
 
-  .rule-card-text {
-    font-family: var(--font-serif);
-    font-size: var(--text-xs);
-    line-height: 1.6;
-    padding: .55rem .7rem;
-    border-left: 3px solid var(--border);
-    background: color-mix(in srgb, var(--parch-d) 45%, transparent);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    color: var(--ink);
-  }
+    & .rule-card-text {
+      font-family: var(--font-serif);
+      font-size: var(--text-xs);
+      line-height: 1.6;
+      padding: .55rem .7rem;
+      border-left: 3px solid var(--border);
+      background: color-mix(in srgb, var(--parch-d) 45%, transparent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--ink);
+    }
 
-  .rule-card-meta {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem;
-  }
+    & .rule-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
 
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem;
-  }
+    & .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem;
+    }
 
-  /* ── Citation list ────────────────────────────────── */
+    /* ── Citation list ────────────────────────────────── */
 
-	.citation-list {
-		& li {
-			margin: 0;
-			padding: 0 0 0 .9rem;
-			position: relative;
-			font-size: var(--text-xs);
-			line-height: 1.5;
+    & .citation-list {
+      & li {
+        margin: 0;
+        padding: 0 0 0 .9rem;
+        position: relative;
+        font-size: var(--text-xs);
+        line-height: 1.5;
 
-      &::before {
-        content: '·';
-        position: absolute;
-        left: 0;
-        color: var(--ink-f);
-        font-weight: 700;
-      }
+        &::before {
+          content: '·';
+          position: absolute;
+          left: 0;
+          color: var(--ink-f);
+          font-weight: 700;
+        }
 
-      &.has-folio {
-        display: flex;
-        align-items: flex-start;
-        gap: .35rem;
-        padding-left: 0;
+        &.has-folio {
+          display: flex;
+          align-items: flex-start;
+          gap: .35rem;
+          padding-left: 0;
 
-        &::before { display: none; }
+          &::before { display: none; }
 
-        & :global(.chip) {
-          flex-shrink: 0;
-          min-width: 3.2rem;
+          & :global(.chip) {
+            flex-shrink: 0;
+            min-width: 3.2rem;
+          }
         }
       }
+
+      &.is-collapsed li:nth-child(n+5) {
+        display: none;
+      }
     }
 
-    &.is-collapsed li:nth-child(n+5) {
-      display: none;
+    & .rule-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding-top: .5rem;
+      margin-top: auto;
+      border-top: 1px dashed var(--border);
     }
-  }
 
-  .rule-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    padding-top: .5rem;
-    margin-top: auto;
-    border-top: 1px dashed var(--border);
-  }
+    & .rule-evidence {
+      font-size: var(--text-mono);
+      font-family: var(--font-mono);
+      color: var(--ink-f);
+    }
 
-  .rule-evidence {
-    font-size: var(--text-mono);
-    font-family: var(--font-mono);
-    color: var(--ink-f);
-  }
+    & .panel-action-link {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .08em;
+      color: var(--red);
+      text-decoration: none;
+      white-space: nowrap;
 
-  .panel-action-link {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .08em;
-    color: var(--red);
-    text-decoration: none;
-    white-space: nowrap;
-
-    &:hover {
-      text-decoration: underline;
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 </style>

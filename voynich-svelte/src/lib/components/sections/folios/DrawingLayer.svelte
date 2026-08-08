@@ -77,36 +77,36 @@
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
+
+    &.stroke--pen { stroke-opacity: .95; }
+    &.stroke--highlighter { stroke-opacity: .35; }
+
+    &.stroke--red   { stroke: color-mix(in srgb, var(--red)   55%, white); }
+    &.stroke--blue  { stroke: color-mix(in srgb, var(--blue)  60%, white); }
+    &.stroke--green { stroke: color-mix(in srgb, var(--green) 60%, white); }
+    &.stroke--gold  { stroke: color-mix(in srgb, var(--gold)  70%, white); }
+    &.stroke--parch { stroke: var(--parch-l); }
   }
-
-  .stroke--pen { stroke-opacity: .95; }
-  .stroke--highlighter { stroke-opacity: .35; }
-
-  .stroke--red   { stroke: color-mix(in srgb, var(--red)   55%, white); }
-  .stroke--blue  { stroke: color-mix(in srgb, var(--blue)  60%, white); }
-  .stroke--green { stroke: color-mix(in srgb, var(--green) 60%, white); }
-  .stroke--gold  { stroke: color-mix(in srgb, var(--gold)  70%, white); }
-  .stroke--parch { stroke: var(--parch-l); }
 
   .cursor-preview {
     fill: none;
     stroke-width: 1.5;
     pointer-events: none;
-  }
 
-  .cursor-preview--highlighter {
-    fill: color-mix(in srgb, var(--dark-text) 10%, transparent);
-  }
+    &.cursor-preview--highlighter {
+      fill: color-mix(in srgb, var(--dark-text) 10%, transparent);
+    }
 
-  .cursor-preview--eraser {
-    stroke: color-mix(in srgb, var(--dark-text) 70%, transparent);
-    stroke-dasharray: 3 3;
-    fill: color-mix(in srgb, var(--dark-text) 6%, transparent);
-  }
+    &.cursor-preview--eraser {
+      stroke: color-mix(in srgb, var(--dark-text) 70%, transparent);
+      stroke-dasharray: 3 3;
+      fill: color-mix(in srgb, var(--dark-text) 6%, transparent);
+    }
 
-  .cursor-preview--red   { stroke: color-mix(in srgb, var(--red)   55%, white); }
-  .cursor-preview--blue  { stroke: color-mix(in srgb, var(--blue)  60%, white); }
-  .cursor-preview--green { stroke: color-mix(in srgb, var(--green) 60%, white); }
-  .cursor-preview--gold  { stroke: color-mix(in srgb, var(--gold)  70%, white); }
-  .cursor-preview--parch { stroke: var(--parch-l); }
+    &.cursor-preview--red   { stroke: color-mix(in srgb, var(--red)   55%, white); }
+    &.cursor-preview--blue  { stroke: color-mix(in srgb, var(--blue)  60%, white); }
+    &.cursor-preview--green { stroke: color-mix(in srgb, var(--green) 60%, white); }
+    &.cursor-preview--gold  { stroke: color-mix(in srgb, var(--gold)  70%, white); }
+    &.cursor-preview--parch { stroke: var(--parch-l); }
+  }
 </style>

@@ -2,13 +2,14 @@
 	/**
 	 * @type {{
 	 *   label?: string,
+	 *   class?: string,
 	 *   children: import('svelte').Snippet,
 	 * }}
 	 */
-	let { label = '', children } = $props();
+	let { label = '', class: className = '', children } = $props();
 </script>
 
-<div class="chips-section">
+<div class="chips-section {className}">
 	{#if label}<span class="lbl-xs">{label}</span>{/if}
 	<div class="chips-row">
 		{@render children()}

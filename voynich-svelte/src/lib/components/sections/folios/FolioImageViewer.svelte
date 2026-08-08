@@ -437,20 +437,19 @@
 
     {#if imageLoaded || imageFailed}
       <div class="viewer-controls">
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={resetView} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={toggleFullscreen} title={tt('viewer.fullscreen')} aria-label={tt('viewer.fullscreen.aria')}>
+        <Button variant="ghost" size="icon" shape="square" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={resetView} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={toggleFullscreen} title={tt('viewer.fullscreen')} aria-label={tt('viewer.fullscreen.aria')}>
           {fullscreen ? '⛶' : '⛶'}
         </Button>
-        <Button variant="ghost" size="icon" shape="square" tone="default" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>
+        <Button variant="ghost" size="icon" shape="square" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>
           ↻
         </Button>
         <Button
           variant="ghost"
           size="icon"
           shape="square"
-          tone="default"
           active={drawMode}
           activeVariant="soft"
           onclick={() => { setDrawMode(!drawMode); }}
@@ -501,14 +500,14 @@
     background: var(--dark-bg);
     position: relative;
     overflow: hidden;
-  }
 
-  .viewer-wrapper:focus { outline: none; }
+    &:focus { outline: none; }
 
-  .viewer-wrapper--fullscreen {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-fullscreen);
+    &.viewer-wrapper--fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-fullscreen);
+    }
   }
 
   .viewer-canvas {
@@ -565,14 +564,14 @@
     width: 0;
     height: 0;
     pointer-events: none;
-  }
 
-  .overlays-layer--readonly {
-    pointer-events: none;
-  }
+    &.overlays-layer--readonly {
+      pointer-events: none;
+    }
 
-  .overlays-layer--readonly :global(.overlay) {
-    pointer-events: none;
+    &.overlays-layer--readonly :global(.overlay) {
+      pointer-events: none;
+    }
   }
 
   /* ── Loading ─────────────────────────── */
@@ -585,13 +584,13 @@
     justify-content: center;
     gap: .75rem;
     z-index: var(--z-loading);
-    color: #888;
+    color: var(--dark-text-dim);
   }
 
   .loading-spinner {
     width: 2rem;
     height: 2rem;
-    border: 2.5px solid #444;
+    border: 2.5px solid var(--dark-border);
     border-top-color: var(--dark-text-dim);
     border-radius: 50%;
     animation: spin .7s linear infinite;
@@ -619,23 +618,23 @@
     font-family: var(--font-mono);
     font-size: var(--text-mono);
     padding: 2px 6px;
-    border: 1px solid #555;
+    border: 1px solid var(--dark-border);
     background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
-    color: #777;
+    color: var(--dark-text-mid);
     cursor: pointer;
     text-transform: uppercase;
     letter-spacing: .06em;
     transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+
+    &:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: var(--dark-text-dim); }
+
+    &.filter-btn--active { color: var(--dark-text); }
+
+    &.filter-btn--active.filter-btn--morphology { border-color: color-mix(in srgb, var(--red) 60%, white); background: color-mix(in srgb, var(--red) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
+    &.filter-btn--active.filter-btn--layout     { border-color: color-mix(in srgb, var(--blue) 60%, white); background: color-mix(in srgb, var(--blue) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
+    &.filter-btn--active.filter-btn--text       { border-color: color-mix(in srgb, var(--green) 60%, white); background: color-mix(in srgb, var(--green) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
+    &.filter-btn--active.filter-btn--signal     { border-color: color-mix(in srgb, var(--gold) 60%, white); background: color-mix(in srgb, var(--gold) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
   }
-
-  .filter-btn:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: #ccc; }
-
-  .filter-btn--active { color: var(--dark-text); }
-
-  .filter-btn--active.filter-btn--morphology { border-color: color-mix(in srgb, var(--red) 60%, white); background: color-mix(in srgb, var(--red) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-  .filter-btn--active.filter-btn--layout     { border-color: color-mix(in srgb, var(--blue) 60%, white); background: color-mix(in srgb, var(--blue) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-  .filter-btn--active.filter-btn--text       { border-color: color-mix(in srgb, var(--green) 60%, white); background: color-mix(in srgb, var(--green) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-  .filter-btn--active.filter-btn--signal     { border-color: color-mix(in srgb, var(--gold) 60%, white); background: color-mix(in srgb, var(--gold) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
 
   /* ── Zoom indicator ───────────────────── */
   .vi-zoom {
@@ -658,7 +657,7 @@
     flex-direction: column;
     align-items: center;
     gap: .5rem;
-    color: #888;
+    color: var(--dark-text-dim);
     font-family: var(--font-display);
     z-index: var(--z-loading);
   }
@@ -671,7 +670,7 @@
   .fallback-msg {
     font-size: var(--text-sm);
     font-family: var(--font-mono);
-    color: #555;
+    color: var(--dark-text-mid);
   }
 
   /* ── Info Bar ─────────────────────────── */
@@ -699,7 +698,7 @@
   .vi-plant-name {
     font-family: var(--font-mono);
     font-size: var(--text-mono);
-    color: #aaa;
+    color: var(--dark-text-dim);
     margin-left: .25rem;
   }
 
@@ -715,13 +714,13 @@
     font-size: var(--text-mono);
     padding: 1px 6px;
     flex-shrink: 0;
-  }
 
-  .status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
-  .status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: #ccc; }
-  .status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border: 1px dashed #555; color: var(--dark-text-dim); }
-  .status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border: 1px solid #444; color: #888; }
-  .status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-mid); }
+    &.status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
+    &.status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--dark-text-dim); }
+    &.status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border: 1px dashed var(--dark-border); color: var(--dark-text-dim); }
+    &.status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-dim); }
+    &.status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-mid); }
+  }
 
   /* ── Controls ─────────────────────────── */
   .viewer-controls {
@@ -731,29 +730,29 @@
     display: flex;
     gap: 2px;
     z-index: var(--z-loading);
-  }
 
-  .viewer-controls :global(.btn) {
-    background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
-    color: #bbb;
-    border-color: color-mix(in srgb, var(--dark-text) 10%, transparent);
+    & :global(.btn) {
+      background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
+      color: var(--dark-text-dim);
+      border-color: color-mix(in srgb, var(--dark-text) 10%, transparent);
 
-    &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--dark-text) 15%, transparent);
-      color: white;
-      border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--dark-text) 15%, transparent);
+        color: white;
+        border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
+      }
     }
-  }
 
-  .viewer-controls :global(.btn--active) {
-    background: color-mix(in srgb, var(--gold) 28%, transparent);
-    border-color: color-mix(in srgb, var(--gold) 60%, white);
-    color: white;
-
-    &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--gold) 38%, transparent);
-      border-color: color-mix(in srgb, var(--gold) 70%, white);
+    & :global(.btn--active) {
+      background: color-mix(in srgb, var(--gold) 28%, transparent);
+      border-color: color-mix(in srgb, var(--gold) 60%, white);
       color: white;
+
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--gold) 38%, transparent);
+        border-color: color-mix(in srgb, var(--gold) 70%, white);
+        color: white;
+      }
     }
   }
 
@@ -771,7 +770,7 @@
   }
 
   .viewer-nav :global(.btn) {
-    color: #bbb;
+    color: var(--dark-text-dim);
     gap: .4rem;
     padding: .3rem .5rem;
 

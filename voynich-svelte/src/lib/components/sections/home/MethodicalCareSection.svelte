@@ -1,17 +1,16 @@
 <script>
   import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import CardAccent from '$lib/components/CardAccent.svelte';
+  import Section from '$lib/components/Section.svelte';
   import { methodicalCareContent } from './methodical-care.content.js';
 
   const C = $derived(methodicalCareContent(getLocale()));
 </script>
 
-<section class="section methodical-care" id="methodische-sorgfalt">
-  <CardAccent title={C.title} variant="gold" titleSize="lg">
-    <p>{@html C.bodyHtml}</p>
-    <a href={C.link} class="care-link">{C.linkLabel}</a>
-  </CardAccent>
-</section>
+<Section id="methodische-sorgfalt" tint={true}>
+  <h2>{C.title}</h2>
+  <p>{@html C.bodyHtml}</p>
+  <a href={C.link} class="care-link">{C.linkLabel}</a>
+</Section>
 
 <style>
   .care-link {

@@ -25,18 +25,33 @@
 
 .main-content {
 	min-width: 0;
-	max-width: 1100px;
-	margin-inline: auto;
-	padding: 0 2.5rem 6rem;
+}
 
-	@media (max-width: 1100px) { padding: 0 1.8rem 5rem; }
-	@media (max-width: 768px)  { padding: 0 1rem 4rem; }
+@media print {
+	.main-content { padding: 0; }
+}
+
+/* ── SECTION INNER ───────────────────────────────
+   Caps a section's inner content to the site's 1200px reading column.
+   Section.svelte applies this to its own .section-inner; raw
+   `<section class="section">` blocks should wrap their content in a
+   matching .section-inner. Add `.wide` to raise the cap to
+   min(96vw, 1600px) instead of 1200px. */
+
+.section-inner {
+	max-width: 1200px;
+	margin-inline: auto;
 
 	&.wide {
 		max-width: min(96vw, 1600px);
 	}
 }
 
-@media print {
-	.main-content { padding: 0; }
+/* ── CONTENT WIDTH ───────────────────────────────
+   Caps a block to the site's 1200px reading column. Use directly on
+   content that sits in .main-content but isn't a section. */
+
+.content-width {
+	max-width: 1200px;
+	margin-inline: auto;
 }

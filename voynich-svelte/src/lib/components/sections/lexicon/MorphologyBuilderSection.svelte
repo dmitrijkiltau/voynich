@@ -2,9 +2,8 @@
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { STEM_WORDS } from '$lib';
 	import { MORPHOLOGY_BUILDER_CONTENT as C } from './morphology-builder.content.js';
-	import Button from '$lib/components/Button.svelte';
-	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import Popover from '$lib/components/Popover.svelte';
+	import Section from '$lib/components/Section.svelte';
 
 	// ── Slot state ─────────────────────────────────────────────────────────────
 	let shell1   = $state('d-');
@@ -210,9 +209,7 @@
 
 </script>
 
-<section class="section" id="morphology">
-	<h2>{C.title}</h2>
-	<p>{C.intro}</p>
+<Section id="morphology" title={C.title} description={C.intro} wide>
 
 	<div class="mb-wrap">
 
@@ -256,11 +253,14 @@
 		</div>
 
 		{#if !hidePresets}
-		<ChipsSection label={C.controls.examples}>
-			{#each EXAMPLES as ex (ex.label)}
-				<Button mono onclick={() => loadPreset(ex)}>{ex.label}</Button>
-			{/each}
-		</ChipsSection>
+		<div class="ctrl-group">
+			<span class="ctrl-lbl lbl-xs">{C.controls.examples}</span>
+			<div class="ctrl-buttons">
+				{#each EXAMPLES as ex (ex.label)}
+					<button class="ctrl-btn" onclick={() => loadPreset(ex)}>{ex.label}</button>
+				{/each}
+			</div>
+		</div>
 		{/if}
 
 		<!-- ── Controls ── -->
@@ -271,7 +271,7 @@
 				<div class="ctrl-buttons">
 					{#each SHELL1_OPTS as opt (opt.val)}
 						{#if opt.desc}
-							<Popover id="mb-shell1-{opt.val}" hover={true}>
+							<Popover id="mb-shell1-{opt.val}" hover={true} theme="dark">
 								{#snippet trigger()}
 									<button class="ctrl-btn" class:active={shell1 === opt.val} onclick={() => shell1 = opt.val}>{opt.label}</button>
 								{/snippet}
@@ -289,7 +289,7 @@
 				<div class="ctrl-buttons">
 					{#each SHELL2_OPTS as opt (opt.val)}
 						{#if opt.desc}
-							<Popover id="mb-shell2-{opt.val}" hover={true}>
+							<Popover id="mb-shell2-{opt.val}" hover={true} theme="dark">
 								{#snippet trigger()}
 									<button class="ctrl-btn" class:active={shell2 === opt.val} onclick={() => shell2 = opt.val}>{opt.label}</button>
 								{/snippet}
@@ -307,7 +307,7 @@
 				<div class="ctrl-buttons">
 					{#each VERB_PREFIX_OPTS as opt (opt.val)}
 						{#if opt.desc}
-							<Popover id="mb-vp-{opt.val}" hover={true}>
+							<Popover id="mb-vp-{opt.val}" hover={true} theme="dark">
 								{#snippet trigger()}
 									<button class="ctrl-btn" class:active={verbPre === opt.val} onclick={() => verbPre = opt.val}>{opt.label}</button>
 								{/snippet}
@@ -320,22 +320,28 @@
 				</div>
 			</div>
 
-			<ChipsSection label={C.controls.modifier}>
-				<Button variant="green" mono active={modifier === 'none'} onclick={() => modifier = 'none'}>{C.controls.none}</Button>
-				<Button variant="green" mono active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</Button>
-			</ChipsSection>
+			<div class="ctrl-group">
+				<span class="ctrl-lbl lbl-xs">{C.controls.modifier}</span>
+				<div class="ctrl-buttons">
+					<button class="ctrl-btn" class:active={modifier === 'none'} onclick={() => modifier = 'none'}>{C.controls.none}</button>
+					<button class="ctrl-btn" class:active={modifier === 'k-'}   onclick={() => modifier = 'k-'}>k-</button>
+				</div>
+			</div>
 
-			<ChipsSection label={C.controls.chPre}>
-				<Button variant="green" mono active={chPre === 'none'} onclick={() => chPre = 'none'}>{C.controls.none}</Button>
-				<Button variant="green" mono active={chPre === 'ch-'}  onclick={() => chPre = 'ch-'}>ch-</Button>
-			</ChipsSection>
+			<div class="ctrl-group">
+				<span class="ctrl-lbl lbl-xs">{C.controls.chPre}</span>
+				<div class="ctrl-buttons">
+					<button class="ctrl-btn" class:active={chPre === 'none'} onclick={() => chPre = 'none'}>{C.controls.none}</button>
+					<button class="ctrl-btn" class:active={chPre === 'ch-'}  onclick={() => chPre = 'ch-'}>ch-</button>
+				</div>
+			</div>
 
 			{#if !hidePresets}
 			<div class="ctrl-group ctrl-group--wide">
 				<span class="ctrl-lbl lbl-xs">{C.controls.root}</span>
 				<div class="ctrl-buttons ctrl-buttons--scroll">
 					{#each ROOT_OPTS as w (w.eva)}
-						<Popover id="mb-root-{w.eva}" hover={true}>
+						<Popover id="mb-root-{w.eva}" hover={true} theme="dark">
 							{#snippet trigger()}
 								<button class="ctrl-btn" class:active={root === w.eva} onclick={() => root = w.eva}>{w.eva}</button>
 							{/snippet}
@@ -351,7 +357,7 @@
 				<div class="ctrl-buttons">
 					{#each SUFFIX_OPTS as opt (opt.val)}
 						{#if opt.desc}
-							<Popover id="mb-suffix-{opt.val}" hover={true}>
+							<Popover id="mb-suffix-{opt.val}" hover={true} theme="dark">
 								{#snippet trigger()}
 									<button class="ctrl-btn" class:active={suffix === opt.val} onclick={() => suffix = opt.val}>{opt.label}</button>
 								{/snippet}
@@ -368,14 +374,16 @@
 
 		<p class="mb-note lbl-xs">{C.note}</p>
 	</div>
-</section>
+</Section>
 
 <style>
-  /* ── Outer wrapper ─────────────────────────────────── */
+  /* ── Dark lab panel ────────────────────────────────── */
   .mb-wrap {
     margin-top: 1.5rem;
-    border: 1px solid var(--border);
-    background: var(--glass-sm);
+    border: 1px solid var(--dark-border);
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border-radius: var(--radius-lg);
     padding: 1.25rem 1.5rem 1rem;
     container-type: inline-size;
     display: flex;
@@ -392,71 +400,57 @@
   }
 
   .slot {
+    --slot-accent: var(--gold);
     display: flex;
     flex-direction: column;
     align-items: center;
     min-width: 4.2rem;
     padding: .35rem .65rem .4rem;
-    border-width: 2px;
-    border-style: solid;
+    border: 2px solid var(--slot-accent);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--slot-accent) 8%, var(--dark-surface));
+    color: var(--slot-accent);
     transition: opacity var(--t-norm);
-  }
 
-  .slot--empty {
-    opacity: .28;
-    border-style: dashed;
-  }
+    &.slot--empty {
+      opacity: .3;
+      border-style: dashed;
+      background: transparent;
+    }
 
-  .slot-lbl {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    line-height: 1;
-    margin-bottom: .25rem;
-  }
+    & .slot-lbl {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: .25rem;
+      opacity: .85;
+    }
 
-  .slot-val {
-    font-family: var(--font-mono);
-    font-size: var(--text-base);
-    font-weight: 700;
-    line-height: 1.2;
-  }
+    & .slot-val {
+      font-family: var(--font-mono);
+      font-size: var(--text-base);
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
-  .slot-val--root { font-size: var(--text-base); }
+    & .slot-val--root { font-size: var(--text-base); }
 
-  .slot--sch1  { border-color: color-mix(in srgb, var(--blue)  65%, transparent); }
-  .slot--sch1 .slot-lbl, .slot--sch1 .slot-val { color: var(--blue); }
-
-  .slot--sch2  { border-color: color-mix(in srgb, var(--green) 65%, transparent); }
-  .slot--sch2 .slot-lbl, .slot--sch2 .slot-val { color: var(--green); }
-
-  .slot--praf  { border-color: color-mix(in srgb, var(--gold)  70%, transparent); }
-  .slot--praf .slot-lbl, .slot--praf .slot-val { color: var(--gold); }
-
-  .slot--mod   { border-color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%); }
-  .slot--mod .slot-lbl, .slot--mod .slot-val {
-    color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%);
-  }
-
-  .slot--ch   { border-color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%); }
-  .slot--ch .slot-lbl, .slot--ch .slot-val {
-    color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%);
-  }
-
-  .slot--wurzel { border-color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%); }
-  .slot--wurzel .slot-lbl, .slot--wurzel .slot-val {
-    color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%);
-  }
-
-  .slot--suff  { border-color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%); }
-  .slot--suff .slot-lbl, .slot--suff .slot-val {
-    color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%);
+    &.slot--sch1  { --slot-accent: color-mix(in srgb, var(--blue)  72%, var(--dark-text)); }
+    &.slot--sch2  { --slot-accent: color-mix(in srgb, var(--green) 65%, var(--dark-text)); }
+    &.slot--praf  { --slot-accent: color-mix(in srgb, var(--gold)  75%, var(--dark-text)); }
+    &.slot--mod   { --slot-accent: color-mix(in srgb, color-mix(in srgb, var(--green) 65%, var(--dark-text)) 55%, color-mix(in srgb, var(--gold) 75%, var(--dark-text)) 45%); }
+    &.slot--ch    { --slot-accent: color-mix(in srgb, color-mix(in srgb, var(--green) 65%, var(--dark-text)) 40%, color-mix(in srgb, var(--gold) 75%, var(--dark-text)) 60%); }
+    &.slot--wurzel{ --slot-accent: color-mix(in srgb, color-mix(in srgb, var(--blue)  72%, var(--dark-text)) 30%, color-mix(in srgb, var(--green) 65%, var(--dark-text)) 70%); }
+    &.slot--suff  { --slot-accent: color-mix(in srgb, color-mix(in srgb, var(--red)   62%, var(--dark-text)) 45%, color-mix(in srgb, var(--gold) 75%, var(--dark-text)) 55%); }
   }
 
   /* ── Result display ────────────────────────────────── */
   .result-box {
-    background: color-mix(in srgb, var(--ink) 72%, transparent);
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-md);
     padding: .85rem 1.5rem .8rem;
     text-align: center;
   }
@@ -464,7 +458,7 @@
   .result-heb {
     font-family: var(--font-hebrew);
     font-size: 2rem;
-    color: color-mix(in srgb, var(--parch) 80%, var(--gold) 20%);
+    color: color-mix(in srgb, var(--gold) 45%, var(--dark-text));
     direction: rtl;
     line-height: 1.9;
     letter-spacing: .04em;
@@ -474,7 +468,7 @@
   .result-eva {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
-    color: color-mix(in srgb, var(--parch) 40%, transparent);
+    color: var(--dark-text-dim);
     letter-spacing: .05em;
     margin-top: -.1rem;
   }
@@ -483,7 +477,7 @@
     font-family: var(--font-serif);
     font-style: italic;
     font-size: var(--text-base);
-    color: color-mix(in srgb, var(--parch) 65%, var(--parch-dk) 35%);
+    color: var(--dark-text-mid);
     margin-top: .3rem;
     line-height: 1.5;
   }
@@ -510,7 +504,7 @@
     grid-column: 1 / -1;
   }
 
-  .ctrl-lbl { color: var(--ink-f); }
+  .ctrl-lbl { color: var(--dark-text-mid); }
 
   .ctrl-buttons {
     display: flex;
@@ -521,43 +515,45 @@
   .ctrl-buttons--scroll {
     max-height: 10rem;
     overflow-y: auto;
-    border: 1px solid var(--parch-dk);
+    border: 1px solid var(--dark-border);
     padding: .25rem;
-    background: var(--glass-sm);
+    background: color-mix(in srgb, var(--dark-text) 3%, var(--dark-bg));
   }
 
   .ctrl-btn {
     font-family: var(--font-mono);
     font-size: var(--text-mono);
-    color: var(--ink);
-    background: color-mix(in srgb, var(--parch) 45%, transparent);
-    border: 1px solid var(--parch-dk);
+    color: var(--dark-text-dim);
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-border);
     padding: .2rem .45rem .15rem;
     cursor: pointer;
     transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
     line-height: 1.3;
 
     &:hover {
-      background: var(--glass-xl);
-      border-color: var(--border);
+      background: color-mix(in srgb, var(--dark-text) 8%, transparent);
+      border-color: color-mix(in srgb, var(--dark-text) 28%, transparent);
+      color: var(--dark-text);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--gold);
+      outline: 2px solid color-mix(in srgb, var(--gold) 65%, var(--dark-text));
       outline-offset: 1px;
     }
 
     &.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--parch);
+      background: color-mix(in srgb, var(--gold) 18%, var(--dark-surface));
+      border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+      color: color-mix(in srgb, var(--gold) 75%, var(--dark-text));
+      font-weight: 600;
     }
   }
 
   /* ── Footnote ──────────────────────────────────────── */
   .mb-note {
-    color: var(--ink-f);
-    opacity: .6;
+    color: var(--dark-text-mid);
+    opacity: .7;
   }
 
   /* ── Print ─────────────────────────────────────────── */

@@ -38,7 +38,7 @@
 {#if rule}
   <Popover hover={true} clickToggle={!isFolioRoute} bind:this={popoverRef}>
     {#snippet trigger()}
-      <Button href={'/grammatik/' + id} variant="filled" tone="danger" size="sm" mono onclick={handleClick} class="btn--rule">
+      <Button href={'/grammatik/' + id} variant="filled" tone="danger" mono onclick={handleClick} class="btn--rule">
         {@render children()}
       </Button>
     {/snippet}
@@ -52,7 +52,7 @@
     {/if}
   </Popover>
 {:else}
-  <Button href={'/grammatik/' + id} variant="filled" tone="danger" size="sm" mono class="btn--rule">
+  <Button href={'/grammatik/' + id} variant="filled" tone="danger" mono class="btn--rule">
     {@render children()}
   </Button>
 {/if}

@@ -1,7 +1,7 @@
 <script>
 	import { CLASSES } from './word-classes.data.js';
-	// @ts-ignore
-	import Box from '$lib/components/Box.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
@@ -26,7 +26,7 @@
 	}
 </script>
 
-<section class="section" id="word-classes">
+<Section id="word-classes">
 	<h2>{C.title}</h2>
 	<p>{C.intro}</p>
 
@@ -80,16 +80,16 @@
 			</tbody>
 		</table>
 
-		<Box variant="green" title={C.exclTitle} class="excl-box">
+		<InfoCard tone="green" title={C.exclTitle} class="excl-box">
 			<p style="margin:0;font-size:var(--text-xs)">{@html C.exclIntroHtml}</p>
 			<ul class="excl-list">
 				<li><Eva>-ody</Eva>-Absätze und <Eva>chedy/shedy</Eva> nie im selben Paragraphen (f57r)</li>
 				<li><Eva>sheol</Eva> dominant am Zeilenende; <Eva>daiin</Eva> dominant am Zeilenanfang</li>
 				<li><Eva>chalal</Eva> ausschließlich <em>nach</em> <Eva>sheol</Eva>, nie davor</li>
 			</ul>
-		</Box>
+		</InfoCard>
 	</div>
-</section>
+</Section>
 
 <style>
 

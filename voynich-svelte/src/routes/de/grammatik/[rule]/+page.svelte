@@ -1,8 +1,10 @@
 <script>
 	import { STATS, toStars } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
+	import Section from '$lib/components/Section.svelte';
+	import DetailHeader from '$lib/components/DetailHeader.svelte';
 	import Chip from '$lib/components/Chip.svelte';
-	import CardAccent from '$lib/components/CardAccent.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
@@ -11,6 +13,7 @@
 	import PageNav from '$lib/components/PageNav.svelte';
 	import { GRAMMAR_RULES_CONTENT as C } from '$lib/components/sections/grammar/grammar-rules.content.js';
 	import { parseSyntax } from '$lib/components/sections/grammar/grammar.meta.js';
+	import { SvelteMap } from 'svelte/reactivity';
 
 	let { data } = $props();
 
@@ -18,6 +21,29 @@
 
 	const rule = () => data?.rule;
 	const hasEvidence = $derived((data?.evidenceRows?.length ?? 0) > 0);
+
+	const evidenceTitle = $derived(
+		hasEvidence
+			? `${C.columns.evidence} (${data.evidenceRowCount} ${data.evidenceRowCount === 1 ? 'Beleg' : 'Belege'} · ${data.evidenceRows.length} ${data.evidenceRows.length === 1 ? 'Folio' : 'Folios'})`
+			: C.columns.evidence
+	);
+
+	/**
+	 * Zebra tint across the rendered detail sections: every second section,
+	 * beginning with the stats band, is tinted.
+	 * @returns {Map<string, boolean>}
+	 */
+	const sectionTint = $derived(() => {
+		/** @type {string[]} */
+		const visible = [];
+		if (rule()) visible.push('stats', 'syntax');
+		if (rule() && (hasEvidence || data?.manualEvidenceNote)) visible.push('evidence');
+		if (rule() && data?.citingLexicon?.length) visible.push('citing');
+		/** @type {Map<string, boolean>} */
+		const tint = new SvelteMap();
+		visible.forEach((id, i) => tint.set(id, i % 2 === 0));
+		return tint;
+	});
 </script>
 
 <svelte:head>
@@ -28,128 +54,105 @@
 <PageShell bind:activeSection>
 	{#snippet hero()}
 		{#if rule()}
-			<header class="page-header">
-				<div class="header-top">
-					<span class="kicker">Regel</span>
+			<DetailHeader kicker="Regel">
+				{#snippet badges()}
 					{#if rule().corpus}<Chip corpus={rule().corpus}>{rule().corpus}</Chip>{/if}
 					{#if rule().status === 'kandidat'}<span class="badge badge--candidate">Kandidat</span>{/if}
-				</div>
+				{/snippet}
 
 				<h1 class="rule-id">{rule().id}</h1>
 				<div class="rule-focus">{@html rule().focus}</div>
 
-				<div class="header-footer">
+				{#snippet footer()}
 					<span class="stars {rule().confidenceStars === 5 ? 'conf5' : ''}" title="Konfidenz">{toStars(rule().confidenceStars ?? 0)}</span>
-				</div>
-			</header>
+				{/snippet}
+			</DetailHeader>
 		{:else}
-			<header class="page-header">
-				<div class="header-top">
-					<span class="kicker">Regel</span>
-				</div>
+			<DetailHeader kicker="Regel">
 				<h1 class="rule-id">Regel nicht gefunden</h1>
-			</header>
+			</DetailHeader>
 		{/if}
 	{/snippet}
 
 	{#if rule()}
-		<section class="content-section">
-			<StatGrid variant="card" items={[
-				{ value: rule().folioCount, label: rule().folioCount === 1 ? 'Folio' : 'Folios' },
-				{ value: data.evidenceRowCount, label: 'Belege' },
-				{ value: rule().r43 ? '✓' : '✗', label: 'R43', valueClass: rule().r43 ? 'val-ok' : 'val-no', title: 'Mehrfachbeleg (≥2 Folios)' },
-				{ value: rule().status === 'kandidat' ? 'Kandidat' : 'Validiert', label: 'Status', small: true },
-			]} />
+	<Section tint={sectionTint().get('stats')}>
+		<StatGrid items={[
+			{ value: rule().folioCount, label: rule().folioCount === 1 ? 'Folio' : 'Folios' },
+			{ value: data.evidenceRowCount, label: 'Belege' },
+			{ value: rule().r43 ? '✓' : '✗', label: 'R43', valueClass: rule().r43 ? 'val-ok' : 'val-no', title: 'Mehrfachbeleg (≥2 Folios)' },
+			{ value: rule().status === 'kandidat' ? 'Kandidat' : 'Validiert', label: 'Status', small: true },
+		]} />
 
-			{#if rule().tokens?.length}
-				<div class="token-row">
-					<span class="token-row-label">Diagnostische Tokens</span>
-					<div class="chip-row">
-						{#each rule().tokens as token (token)}
-							<LexiconButton eva={token} mono>{token}</LexiconButton>
-						{/each}
-					</div>
-				</div>
-			{/if}
-		</section>
-
-		<section class="content-section">
-			<h2 class="section-title">{C.columns.syntax}</h2>
-			<CardAccent variant="gold">
-				<p>{@html parseSyntax(rule().syntax)}</p>
-			</CardAccent>
-		</section>
-
-		{#if hasEvidence || data.manualEvidenceNote}
-			<section class="content-section">
-				<h2 class="section-title">
-					{C.columns.evidence}
-					{#if hasEvidence}({data.evidenceRowCount} {data.evidenceRowCount === 1 ? 'Beleg' : 'Belege'} · {data.evidenceRows.length} {data.evidenceRows.length === 1 ? 'Folio' : 'Folios'}){/if}
-				</h2>
-
-				{#if hasEvidence}
-					<EvidenceGrid groups={data.evidenceRows}>
-						{#snippet card(group)}
-							<div class="evidence-card-head">
-								<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
-								{#if group.rows.length > 1}<span class="evidence-count">{group.rows.length}×</span>{/if}
-							</div>
-							{#if group.rows.length}
-								<ul class="evidence-rows">
-									{#each group.rows as row, ri (ri)}
-										<li>
-											{#if row.label}<span class="ev-pos">{row.label}</span>{/if}
-											<span class="ev-text">{@html row.text}</span>
-											{#if row.agreed !== undefined}
-												<span class="ev-ratio" class:val-ok={row.agreed === row.total} class:val-partial={row.agreed !== row.total}>{row.agreed}/{row.total}</span>
-											{/if}
-										</li>
-									{/each}
-								</ul>
-							{:else}
-								<p class="evidence-membership">nur Vorkommen</p>
-							{/if}
-						{/snippet}
-					</EvidenceGrid>
-				{/if}
-
-				{#if data.manualEvidenceNote}
-					<p class="evidence-note">{@html data.manualEvidenceNote}</p>
-				{/if}
-			</section>
-		{/if}
-
-		{#if data.citingLexicon?.length}
-			<section class="content-section">
-				<h2 class="section-title">Zitiert im Lexikon</h2>
+		{#if rule().tokens?.length}
+			<div class="token-row">
+				<span class="token-row-label">Diagnostische Tokens</span>
 				<div class="chip-row">
-					{#each data.citingLexicon as entry (entry.eva)}
-						<LexemPopover {entry} />
+					{#each rule().tokens as token (token)}
+						<LexiconButton eva={token} mono>{token}</LexiconButton>
 					{/each}
 				</div>
-			</section>
+			</div>
 		{/if}
+	</Section>
 
+	<Section title={C.columns.syntax} position="left" tint={sectionTint().get('syntax')}>
+		<InfoCard tone="gold">
+			<p>{@html parseSyntax(rule().syntax)}</p>
+		</InfoCard>
+	</Section>
+
+	{#if hasEvidence || data.manualEvidenceNote}
+		<Section title={evidenceTitle} position="left" tint={sectionTint().get('evidence')}>
+
+			{#if hasEvidence}
+				<EvidenceGrid groups={data.evidenceRows}>
+					{#snippet card(group)}
+						<div class="evidence-card-head">
+							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
+							{#if group.rows.length > 1}<span class="evidence-count">{group.rows.length}×</span>{/if}
+						</div>
+						{#if group.rows.length}
+							<ul class="evidence-rows">
+								{#each group.rows as row, ri (ri)}
+									<li>
+										{#if row.label}<span class="ev-pos">{row.label}</span>{/if}
+										<span class="ev-text">{@html row.text}</span>
+										{#if row.agreed !== undefined}
+											<span class="ev-ratio" class:val-ok={row.agreed === row.total} class:val-partial={row.agreed !== row.total}>{row.agreed}/{row.total}</span>
+										{/if}
+									</li>
+								{/each}
+							</ul>
+						{:else}
+							<p class="evidence-membership">nur Vorkommen</p>
+						{/if}
+					{/snippet}
+				</EvidenceGrid>
+			{/if}
+
+			{#if data.manualEvidenceNote}
+				<p class="evidence-note">{@html data.manualEvidenceNote}</p>
+			{/if}
+		</Section>
+	{/if}
+
+	{#if data.citingLexicon?.length}
+		<Section title="Zitiert im Lexikon" position="left" tint={sectionTint().get('citing')}>
+			<div class="chip-row">
+				{#each data.citingLexicon as entry (entry.eva)}
+					<LexemPopover {entry} />
+				{/each}
+			</div>
+		</Section>
+	{/if}
+
+	<div class="content-width">
 		<PageNav prev={data.prev} next={data.next} />
+	</div>
 	{/if}
 </PageShell>
 
 <style>
-	.header-top {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: .5rem;
-		margin-bottom: 1.5rem;
-	}
-
-	.page-header {
-		display: grid;
-		place-items: center;
-		margin: 6rem 0;
-		text-align: center;
-	}
-
 	.rule-id {
 		font-family: var(--font-mono);
 		font-size: var(--text-2xl);
@@ -167,43 +170,12 @@
 		margin-bottom: 1rem;
 	}
 
-	.header-footer {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: .5rem;
-	}
-
-	.badge {
-		display: inline-flex;
-		align-items: center;
-		padding: .15rem .6rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-	}
-
-	.badge--candidate {
-		color: var(--gold);
-		border: 1px solid var(--gold);
-	}
-
 	.stars {
 		color: var(--ink-f);
 		letter-spacing: .04em;
 		font-size: var(--text-xs);
 
 		&.conf5 { color: var(--red-dk); }
-	}
-
-	.content-section {
-		margin-bottom: 2rem;
-	}
-
-	.section-title {
-		margin-bottom: .75rem;
-		padding-bottom: .35rem;
-		border-bottom: 1px solid var(--parch-dk);
 	}
 
 	.chip-row {

@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
 	import {
 		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
@@ -157,9 +158,9 @@
 		<input id="seg-branching" class="wc-input" type="number" min="1" step="1" bind:value={minBranchingFactor} />
 		<label class="lbl-xs ctrl-label" for="seg-support">{C.controls.supportLabel}</label>
 		<input id="seg-support" class="wc-input" type="number" min="1" step="5" bind:value={minSupport} />
-			<button class="run-btn run-btn--proto" onclick={runTraining}>
+			<Button variant="outline" tone="danger" onclick={runTraining}>
 			{training ? C.controls.training : C.controls.train}
-		</button>
+		</Button>
 	</div>
 
 	<div class="seg-controls">

@@ -8,6 +8,8 @@
 	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import StatCard from '$lib/components/StatCard.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import CutPhaseCard from './CutPhaseCard.svelte';
 	import HotspotBadges from './HotspotBadges.svelte';
 	import { CUT_CONTENT as C } from './cut.content.js';
@@ -78,6 +80,11 @@
 		onStatus?.({ level, label: tt(`val.status.${level}`) });
 	});
 
+	/** @param {'ok'|'warn'|'fail'|null} v */
+	function verdictTone(v) {
+		return v === 'fail' ? 'red' : v === 'warn' ? 'gold' : 'green';
+	}
+
 	/** @param {{prefix: string, root: string, suffix: string, connective?: boolean}} c */
 	function formatCandidate(c) {
 		if (c.connective) {
@@ -140,14 +147,14 @@
 				bind:value={seed}
 				disabled={!seedLocked}
 			/>
-			<button class="seed-toggle" onclick={() => seedLocked = !seedLocked}
+			<Button variant="outline" size="xs" onclick={() => seedLocked = !seedLocked}
 				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
 				{seedLocked ? '🔒' : '🔮'}
-			</button>
+			</Button>
 		</div>
-		<button class="run-btn run-btn--proto" onclick={runProtocol}>
+		<Button variant="outline" tone="danger" onclick={runProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
-		</button>
+		</Button>
 	</div>
 
 	<!-- ── Aggregate protocol ────────────────────────────────────────────────── -->
@@ -159,16 +166,13 @@
 			{#if protocolResult}
 				<div class="protocol-body protocol-body--spaced">
 					<div class="stats-grid">
-						<div class="box hl stat-main"
-							class:stat-fail={verdict === 'fail'}
-							class:stat-warn={verdict === 'warn'}
-						>
-							<div class="box-title">{C.protocol.statLabels.topGapMedian}</div>
-							<div class="stat-rate"
-								class:rate-fail={verdict === 'fail'}
-								class:rate-warn={verdict === 'warn'}
-							>{protocolResult.topGapMedian}</div>
-						</div>
+						<StatCard
+							class="stat-main"
+							tone={verdictTone(verdict)}
+							size="lg"
+							value={protocolResult.topGapMedian}
+							label={C.protocol.statLabels.topGapMedian}
+						/>
 
 						<StatGrid columns={2} items={[
 							{ value: `${protocolResult.top1Quote} %`, label: C.protocol.statLabels.top1Quote },
@@ -207,16 +211,13 @@
 
 				<div class="protocol-body protocol-body--spaced collapsed-body">
 					<div class="stats-grid">
-						<div class="box hl stat-main"
-							class:stat-fail={verdictCollapsed === 'fail'}
-							class:stat-warn={verdictCollapsed === 'warn'}
-						>
-							<div class="box-title">{C.collapsed.statLabels.exclusivityRate}</div>
-							<div class="stat-rate"
-								class:rate-fail={verdictCollapsed === 'fail'}
-								class:rate-warn={verdictCollapsed === 'warn'}
-							>{protocolResult.exclusivityRate} %</div>
-						</div>
+						<StatCard
+							class="stat-main"
+							tone={verdictTone(verdictCollapsed)}
+							size="lg"
+							value={`${protocolResult.exclusivityRate} %`}
+							label={C.collapsed.statLabels.exclusivityRate}
+						/>
 
 						<StatGrid columns={2} items={[
 							{ value: `${protocolResult.coverage} % (N=${protocolResult.readableSampleSize})`, label: C.collapsed.statLabels.coverage, small: true },
@@ -505,19 +506,6 @@
 		gap: .7rem;
 		margin-bottom: .8rem;
 		flex-wrap: wrap;
-	}
-
-	.seed-toggle {
-		font-size: var(--text-xs);
-		line-height: 1;
-		padding: .45em .5rem .4em;
-		background: transparent;
-		border: 1px solid var(--border);
-		cursor: pointer;
-
-		&:hover {
-			background: var(--parch-d);
-		}
 	}
 
 	/* ── Protocol section ───────────────────────────────── */

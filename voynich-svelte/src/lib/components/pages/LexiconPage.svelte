@@ -26,7 +26,6 @@
 	headerKicker={pageKicker(getLocale())}
 	headerTitle={tt('page.lexicon.title')}
 	headerSubtitle={tt('page.lexicon.subtitle', { count: S.lexicon })}
-	wide
 >
 	<LexiconFilterSection />
 	<LexiconStemsSection onInsert={evaBar.insert} />

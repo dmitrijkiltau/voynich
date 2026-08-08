@@ -38,71 +38,67 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-top: 3rem;
 		padding-top: 1.5rem;
-		border-top: 1px solid var(--parch-dk);
 
 		&:not(:has(.nav-link:not(:first-child))) {
 			justify-content: end;
 		}
-	}
 
-	.nav-link {
-		display: flex;
-		align-items: center;
-		gap: .6rem;
-		text-decoration: none;
-		color: var(--ink);
-		padding: .5rem .75rem;
-		border: 1px solid var(--border);
-		transition: all var(--t-fast);
-		max-width: 45%;
-		background: var(--glass-md);
+		& .nav-link {
+			display: flex;
+			align-items: center;
+			gap: .6rem;
+			text-decoration: none;
+			color: var(--ink);
+			padding: .5rem .75rem;
+			border: 1px solid var(--border);
+			transition: all var(--t-fast);
+			max-width: 45%;
+			background: var(--glass-md);
 
-		&:hover {
-			background: color-mix(in srgb, var(--gold) 8%, transparent);
-			border-color: var(--gold);
+			&:hover {
+				background: color-mix(in srgb, var(--gold) 8%, transparent);
+				border-color: var(--gold);
+			}
+
+			@media (max-width: 480px) {
+				max-width: 100%;
+				flex: 1;
+			}
 		}
-	}
 
-	.nav-arrow {
-		flex-shrink: 0;
-		font-size: var(--text-base);
-		color: var(--ink-f);
-	}
+		& .nav-arrow {
+			flex-shrink: 0;
+			font-size: var(--text-base);
+			color: var(--ink-f);
+		}
 
-	.nav-body {
-		display: flex;
-		flex-direction: column;
-		gap: .15rem;
-		min-width: 0;
-	}
+		& .nav-body {
+			display: flex;
+			flex-direction: column;
+			gap: .15rem;
+			min-width: 0;
 
-	.nav-body--right {
-		align-items: flex-end;
-	}
+			&.nav-body--right {
+				align-items: flex-end;
+			}
+		}
 
-	.nav-label {
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+		& .nav-label {
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
 
-	.nav-subtitle {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		max-width: 100%;
-	}
-
-	@media (max-width: 480px) {
-		.nav-link {
+		& .nav-subtitle {
+			font-size: var(--text-xs);
+			color: var(--ink-f);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 			max-width: 100%;
-			flex: 1;
 		}
 	}
 </style>

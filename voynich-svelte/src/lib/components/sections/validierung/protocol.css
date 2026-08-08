@@ -47,34 +47,6 @@
 	}
 }
 
-.run-btn {
-	font-family: var(--font-smallcaps);
-	font-size: var(--text-xs);
-	letter-spacing: .12em;
-	text-transform: uppercase;
-	color: var(--parch);
-	background: var(--red);
-	border: 1px solid var(--red);
-	padding: .32rem 1rem;
-	cursor: pointer;
-	transition: all var(--t-norm);
-
-	&:hover, &:focus-visible {
-		background: color-mix(in srgb, var(--red) 85%, black);
-		outline: none;
-	}
-
-	&.run-btn--proto {
-		color: var(--red);
-		background: transparent;
-		border-color: var(--red);
-
-		&:hover, &:focus-visible {
-			background: color-mix(in srgb, var(--red) 8%, transparent);
-		}
-	}
-}
-
 .seed-group {
 	display: flex;
 	align-items: center;
@@ -146,26 +118,6 @@
 /* Stats */
 .stat-main {
 	flex: 0 1 220px;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	text-align: center;
-	margin: 0;
-
-	&.stat-fail { border-color: var(--red); }
-	&.stat-warn { border-color: var(--gold); }
-}
-
-.stat-rate {
-	font-family: var(--font-mono);
-	font-weight: 700;
-	font-size: var(--text-2xl);
-	color: var(--green);
-	line-height: 1.1;
-	margin: 0 0 .2rem;
-
-	&.rate-fail { color: var(--red); }
-	&.rate-warn { color: var(--gold); }
 }
 
 /* Verdict banners */

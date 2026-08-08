@@ -19,7 +19,7 @@ export const STATS_BAR_CONTENT = {
         value: (/** @type {{ validatedRules: number }} */ s) => String(s.validatedRules),
         label: 'Grammatikregeln',
         meta: (/** @type {{ validatedRules: number, rules: number }} */ s) =>
-          `${s.validatedRules} validiert · + ${s.rules - s.validatedRules} Kandidaten mit Bestätigungsfrist`,
+          `${s.validatedRules} validiert · + ${s.rules - s.validatedRules} Kandidaten`,
       },
       {
         href: linkFor('de', '/validierung#backwards-test'),
@@ -51,7 +51,7 @@ export const STATS_BAR_CONTENT = {
         value: (/** @type {{ validatedRules: number }} */ s) => String(s.validatedRules),
         label: 'Grammar rules',
         meta: (/** @type {{ validatedRules: number, rules: number }} */ s) =>
-          `${s.validatedRules} validated · + ${s.rules - s.validatedRules} candidates under confirmation`,
+          `${s.validatedRules} validated · + ${s.rules - s.validatedRules} candidates`,
       },
       {
         href: linkFor('en', '/validation#backwards-test'),

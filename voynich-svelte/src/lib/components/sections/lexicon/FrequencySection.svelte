@@ -1,5 +1,6 @@
 <script>
 	import FrequencyPanel from './FrequencyPanel.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
 	let activeTab = $state('words');
@@ -38,33 +39,38 @@
 </script>
 
 <section class="section" id="lexicon-frequencies" use:loadWhenVisible>
-	<h2>{tt('freq.title')}</h2>
-	<p class="intro">{tt('freq.intro')}</p>
+	<div class="section-inner wide">
+		<h2>{tt('freq.title')}</h2>
+		<p class="intro">{tt('freq.intro')}</p>
 
-	<div class="tab-bar">
-		{#each TABS as tab ('tab-btn-' + tab.id)}
-			<button
-				class="tab-btn"
-				class:tab-btn-active={activeTab === tab.id}
-				onclick={() => { activeTab = tab.id; }}
-			>{tab.label()}</button>
-		{/each}
-	</div>
-
-	{#if visible}
-		<div class="panels">
-			<div class="panel" class:panel-active={activeTab === 'words'}>
-				<h3 class="panel-title">{tt('freq.tab.words')}</h3>
-				<FrequencyPanel type="words" />
-			</div>
-			<div class="panel" class:panel-active={activeTab === 'letters'}>
-				<h3 class="panel-title">{tt('freq.tab.letters')}</h3>
-				<FrequencyPanel type="letters" />
-			</div>
+		<div class="tab-bar">
+			{#each TABS as tab ('tab-btn-' + tab.id)}
+				<Button
+					variant="default"
+					tone="primary"
+					size="xs"
+					active={activeTab === tab.id}
+					activeVariant="soft"
+					onclick={() => { activeTab = tab.id; }}
+				>{tab.label()}</Button>
+			{/each}
 		</div>
-	{:else}
-		<p class="loading">{tt('freq.loading')}</p>
-	{/if}
+
+		{#if visible}
+			<div class="panels">
+				<div class="panel" class:panel-active={activeTab === 'words'}>
+					<h3 class="panel-title">{tt('freq.tab.words')}</h3>
+					<FrequencyPanel type="words" />
+				</div>
+				<div class="panel" class:panel-active={activeTab === 'letters'}>
+					<h3 class="panel-title">{tt('freq.tab.letters')}</h3>
+					<FrequencyPanel type="letters" />
+				</div>
+			</div>
+		{:else}
+			<p class="loading">{tt('freq.loading')}</p>
+		{/if}
+	</div>
 </section>
 
 <style>
@@ -88,33 +94,6 @@
 		@container (min-width: 768px) {
 			display: none;
 		}
-	}
-
-	.tab-btn {
-		padding: .35rem .85rem;
-		font-size: var(--text-xs);
-		font-family: var(--font-serif);
-		border: 1px solid var(--border);
-		background: var(--glass-md);
-		color: var(--ink-l);
-		cursor: pointer;
-		transition: all var(--t-fast);
-
-		&:hover {
-			background: var(--glass-xl);
-			color: var(--ink);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: 1px;
-		}
-	}
-
-	.tab-btn-active {
-		background: var(--parch-d) !important;
-		border-color: var(--parch-dk) !important;
-		color: var(--ink) !important;
 	}
 
 	.panels {

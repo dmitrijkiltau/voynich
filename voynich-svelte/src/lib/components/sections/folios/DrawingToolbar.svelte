@@ -193,7 +193,7 @@
 
   .draw-toolbar :global(.btn) {
     background: color-mix(in srgb, var(--dark-surface) 70%, transparent);
-    color: #bbb;
+    color: var(--dark-text-dim);
     border-color: color-mix(in srgb, var(--dark-text) 12%, transparent);
 
     &:hover:not(:disabled) {
@@ -234,22 +234,22 @@
     border: 1px solid color-mix(in srgb, var(--dark-text) 30%, transparent);
     cursor: pointer;
     transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
-  }
 
-  .swatch:hover {
-    transform: scale(1.15);
-  }
+    &:hover {
+      transform: scale(1.15);
+    }
 
-  .swatch--red   { background: color-mix(in srgb, var(--red)   55%, white); }
-  .swatch--blue  { background: color-mix(in srgb, var(--blue)  60%, white); }
-  .swatch--green { background: color-mix(in srgb, var(--green) 60%, white); }
-  .swatch--gold  { background: color-mix(in srgb, var(--gold)  70%, white); }
-  .swatch--parch { background: var(--parch-l); }
+    &.swatch--red   { background: color-mix(in srgb, var(--red)   55%, white); }
+    &.swatch--blue  { background: color-mix(in srgb, var(--blue)  60%, white); }
+    &.swatch--green { background: color-mix(in srgb, var(--green) 60%, white); }
+    &.swatch--gold  { background: color-mix(in srgb, var(--gold)  70%, white); }
+    &.swatch--parch { background: var(--parch-l); }
 
-  .swatch--active {
-    outline: 2px solid white;
-    outline-offset: 1px;
-    border-color: transparent;
+    &.swatch--active {
+      outline: 2px solid white;
+      outline-offset: 1px;
+      border-color: transparent;
+    }
   }
 
   .dt-width {
@@ -302,11 +302,11 @@
     border-radius: 50%;
     flex-shrink: 0;
     transition: width var(--t-fast), height var(--t-fast);
-  }
 
-  .dt-dot--red   { background: color-mix(in srgb, var(--red)   55%, white); }
-  .dt-dot--blue  { background: color-mix(in srgb, var(--blue)  60%, white); }
-  .dt-dot--green { background: color-mix(in srgb, var(--green) 60%, white); }
-  .dt-dot--gold  { background: color-mix(in srgb, var(--gold)  70%, white); }
-  .dt-dot--parch { background: var(--parch-l); }
+    &.dt-dot--red   { background: color-mix(in srgb, var(--red)   55%, white); }
+    &.dt-dot--blue  { background: color-mix(in srgb, var(--blue)  60%, white); }
+    &.dt-dot--green { background: color-mix(in srgb, var(--green) 60%, white); }
+    &.dt-dot--gold  { background: color-mix(in srgb, var(--gold)  70%, white); }
+    &.dt-dot--parch { background: var(--parch-l); }
+  }
 </style>

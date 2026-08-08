@@ -13,6 +13,7 @@ export const TRANSLATOR_CONTENT = {
       text: (/** @type {string} */ lexicon) => `Das Tool arbeitet auf dem bestätigten <a href="${linkFor('de', '/lexikon')}">Lexikon</a> (${lexicon} Einträge, ★★★ oder höher). Komplexe Komposita und unbekannte Wörter werden als „unbekannt“ markiert. Die Ausgabe ist eine <em>Hypothese</em> — keine abgeschlossene Übersetzung.`,
     },
     inputPlaceholder: "z.B.  daiin · shedy · sar · al · dam\n→ neue Zeile = neue Phrase",
+    coverageLabel:    'erkannte Tokens',
     panels: {
       input:               'EVA-Eingabe',
       folio:               'Folio laden',
@@ -67,6 +68,7 @@ export const TRANSLATOR_CONTENT = {
       text: (/** @type {string} */ lexicon) => `The tool works on the confirmed <a href="${linkFor('en', '/lexicon')}">lexicon</a> (${lexicon} entries, ★★★ or higher). Complex compounds and unknown words are marked as \u201Cunknown\u201D. The output is a <em>hypothesis</em> — not a finished translation.`,
     },
     inputPlaceholder: "e.g.  daiin · shedy · sar · al · dam\n→ new line = new phrase",
+    coverageLabel:    'recognized tokens',
     panels: {
       input:               'EVA input',
       folio:               'Load folio',

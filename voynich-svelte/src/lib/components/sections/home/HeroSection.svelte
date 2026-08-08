@@ -1,14 +1,12 @@
 <script>
   import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import Button from '$lib/components/Button.svelte';
+  import CommandPalette from '$lib/components/CommandPalette.svelte';
   import { heroContent } from './hero.content.js';
 
   const C = $derived(heroContent(getLocale()));
 
   let { children = null } = $props();
-
-	function openPalette() {
-		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
-	}
 </script>
 
 <header class="hero">
@@ -16,16 +14,13 @@
 
   <p class="hero-intro">{@html C.introHtml}</p>
 
-  <p>{@html C.frameworkHtml()}</p>
-
-  <button class="cmd-bar" onclick={openPalette}>
-		<span class="cmd-placeholder">{C.cmdPlaceholder}</span>
-		<kbd class="cmd-kbd">⌘K</kbd>
-	</button>
+  <div class="hero-search">
+    <CommandPalette variant="inline" placeholder={C.cmdPlaceholder} />
+  </div>
 
   <div class="hero-ctas">
     {#each C.ctas as cta (cta.href)}
-      <a href={cta.href} class:cta-primary={cta.primary} class:cta-secondary={!cta.primary}>{cta.label}</a>
+      <Button href={cta.href} size="lg" variant={cta.primary ? 'filled' : 'outline'} tone={cta.primary ? 'primary' : 'default'}>{cta.label}</Button>
     {/each}
   </div>
 
@@ -35,71 +30,54 @@
 <style>
   .hero {
     text-align: center;
-    padding: 5rem 0 3rem;
-    margin-bottom: 2rem;
+    padding: 4rem 1.8rem;
+
+    @media (min-width: 768px) {
+      padding: 6rem 2.5rem;
+    }
   }
 
   .hero h1 {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
-    font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 1.2rem;
-    color: var(--red);
-    max-width: 560px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+    max-width: 900px;
     margin-left: auto;
     margin-right: auto;
+
+    @media (min-width: 480px) {
+      font-size: var(--text-3xl);
+    }
+
+    @media (min-width: 768px) {
+      font-size: var(--text-4xl);
+    }
   }
 
   .hero p {
     font-family: var(--font-serif);
     font-size: var(--text-base);
-    color: var(--ink);
+    color: var(--ink-l);
     line-height: 1.65;
-    max-width: 680px;
-    margin: 0 auto 1rem;
+    max-width: 760px;
+    margin: 0 auto .8rem;
+
+    @media (min-width: 768px) {
+      font-size: var(--text-md);
+    }
   }
 
   .hero p:last-of-type {
     margin-bottom: 2.5rem;
   }
 
-	.cmd-bar {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		width: min(540px, 90%);
-		padding: .75rem 1rem;
-		background: var(--parch-d);
-		border: 1.5px solid var(--border);
-		cursor: pointer;
-		transition: all var(--t-norm);
-		font-family: var(--font-serif);
-		margin: 1.5rem auto;
-
-		&:hover {
-			border-color: var(--gold);
-			background: color-mix(in srgb, var(--parch) 70%, transparent);
-			box-shadow: var(--shadow-md);
-		}
-
-		& .cmd-placeholder {
-			flex: 1;
-			text-align: left;
-			font-size: var(--text-xs);
-			color: var(--ink-f);
-		}
-
-		& .cmd-kbd {
-			font-family: var(--font-mono);
-			font-size: var(--text-mono);
-      line-height: 1;
-			color: var(--ink-f);
-			background: var(--parch);
-			border: 1px solid var(--parch-dk);
-			padding: .65em .5rem 0.5em;
-			white-space: nowrap;
-		}
+	.hero-search {
+		width: min(640px, 90%);
+		margin: 1.2rem auto;
 	}
 
   .hero-ctas {
@@ -107,35 +85,5 @@
     justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
-
-    & .cta-primary,
-    & .cta-secondary {
-      display: inline-block;
-      font-family: var(--font-smallcaps);
-      font-size: var(--text-xs);
-      letter-spacing: .1em;
-      padding: .6rem 1.2rem;
-      text-decoration: none;
-      transition: all var(--t-norm);
-
-      &:is(.cta-primary) {
-        background: var(--red);
-        color: var(--parch);
-
-        &:hover {
-          background: var(--red-dk);
-        }
-      }
-
-      &:is(.cta-secondary) {
-        border: 1px solid var(--border);
-        color: var(--red);
-
-        &:hover {
-          background: var(--parch);
-          border-color: var(--red);
-        }
-      }
-    }
   }
 </style>

@@ -1,7 +1,7 @@
 import { Marked } from 'marked';
 
 /** @param {string} text — raw heading text (may contain HTML from marked inline parsing) */
-function slugify(text) {
+export function slugify(text) {
 	return text
 		.replace(/<[^>]+>/g, '')
 		.toLowerCase()

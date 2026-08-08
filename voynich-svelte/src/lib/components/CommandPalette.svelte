@@ -3,11 +3,23 @@
 	import { goto } from '$app/navigation';
 	import { tt, link } from '$lib/i18n/locale.svelte.js';
 
-	let { open = $bindable(false) } = $props();
+	/**
+	 * @typedef {{
+	 *   open?: boolean,
+	 *   variant?: 'modal' | 'inline',
+	 *   placeholder?: string,
+	 * }}
+	 */
+	let { open = $bindable(false), variant = 'modal', placeholder = undefined } = $props();
+
+	const inline = $derived(variant === 'inline');
+	const popId = 'cmdk-results-' + Math.random().toString(36).slice(2);
 
 	let query = $state('');
 	let selectedIdx = $state(0);
 	let inputEl = $state(/** @type {HTMLInputElement | null} */ (null));
+	let wrapEl = $state(/** @type {HTMLDivElement | null} */ (null));
+	let popEl = $state(/** @type {HTMLDivElement | null} */ (null));
 
 	const allFolios = $derived(
 		FOLIO_PAGES.flatMap(q => q.pages)
@@ -66,10 +78,16 @@
 
 	const totalResults = $derived(flatResults.length);
 
-	function close() { open = false; query = ''; selectedIdx = 0; }
+	function close() {
+		if (!inline) open = false;
+		query = '';
+		selectedIdx = 0;
+		if (inputEl) inputEl.value = '';
+		if (popEl?.matches(':popover-open')) popEl.hidePopover();
+	}
 
 	function onKeydown(/** @type {KeyboardEvent} */ e) {
-		if (e.key === 'Escape') { close(); return; }
+		if (e.key === 'Escape') { close(); inputEl?.blur(); return; }
 
 		if (e.key === 'ArrowDown') {
 			e.preventDefault();
@@ -99,69 +117,117 @@
 		selectedIdx = 0;
 	}
 
+	function selectResult(/** @type {{ route: string }} */ result) {
+		goto(result.route);
+		close();
+	}
+
+	function positionPopover() {
+		if (!wrapEl || !popEl) return;
+		const r = wrapEl.getBoundingClientRect();
+		popEl.style.top = `${r.bottom + 10}px`;
+		popEl.style.left = `${r.left}px`;
+		popEl.style.width = `${r.width}px`;
+	}
+
 	$effect(() => {
-		if (open && inputEl) {
+		if (open && inputEl && !inline) {
 			inputEl.focus();
+		}
+	});
+
+	// Both variants share one results popover, anchored below whichever
+	// input is currently mounted — shown purely by query length, native
+	// popover handles outside-click / Escape light-dismiss.
+	$effect(() => {
+		if (!popEl) return;
+		if (query.trim().length > 0 && wrapEl) {
+			positionPopover();
+			if (!popEl.matches(':popover-open')) popEl.showPopover();
+		} else if (popEl.matches(':popover-open')) {
+			popEl.hidePopover();
 		}
 	});
 </script>
 
-{#if open}
-	<div class="backdrop" onclick={close} role="presentation"></div>
-	<div class="palette" role="dialog" aria-label={tt('palette.title')}>
-		<div class="palette-input-wrap">
-			<input
-				class="palette-input"
-				type="text"
-				placeholder={tt('palette.placeholder')}
-				onkeydown={onKeydown}
-				oninput={onInput}
-				bind:this={inputEl}
-				aria-label={tt('palette.search')}
-				spellcheck="false"
-				autocomplete="off"
-			/>
-			<kbd class="palette-hint">ESC</kbd>
+{#snippet searchIcon()}
+	<svg class="palette-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+		<circle cx="8.5" cy="8.5" r="6" />
+		<line x1="13.2" y1="13.2" x2="18" y2="18" stroke-linecap="round" />
+	</svg>
+{/snippet}
+
+{#snippet inputRow()}
+	<div class="palette-input-wrap" bind:this={wrapEl}>
+		{@render searchIcon()}
+		<input
+			class="palette-input"
+			type="text"
+			placeholder={placeholder ?? tt('palette.placeholder')}
+			onkeydown={onKeydown}
+			oninput={onInput}
+			bind:this={inputEl}
+			aria-label={tt('palette.search')}
+			spellcheck="false"
+			autocomplete="off"
+		/>
+		<kbd class="palette-hint">{inline ? '⌘K' : 'ESC'}</kbd>
+	</div>
+{/snippet}
+
+{#snippet resultsInner()}
+	{#if query.trim() && totalResults === 0}
+		<div class="palette-empty">
+			{tt('palette.noResults')}
+			{#if isEva}
+				<span class="eva-hint">{tt('palette.enterTranslate')}</span>
+			{/if}
 		</div>
+	{/if}
 
-		{#if query.trim() && totalResults === 0}
-			<div class="palette-empty">
-				{tt('palette.noResults')}
-				{#if isEva}
-					<span class="eva-hint">{tt('palette.enterTranslate')}</span>
+	{#if flatResults.length > 0}
+		<div class="palette-results">
+			{#each groups as group, i ('group-' + i)}
+				{#if group.results.length > 0}
+					<div class="palette-group">
+						<div class="palette-group-label">{group.label}</div>
+						{#each group.results as result, idx ('result-' + i + '-' + idx)}
+							{@const globalIdx = flatResults.findIndex(r => r.item === result && r.type === group.type)}
+							<button
+								class="palette-item"
+								class:palette-item--active={globalIdx === selectedIdx}
+								onclick={() => selectResult({ route: group.route(result) })}
+								onmouseenter={() => selectedIdx = globalIdx}
+							>
+								<span class="palette-item-primary">
+									{group.type === 'folio' ? result : group.type === 'lexicon' ? result.eva : result.id}
+								</span>
+								<span class="palette-item-secondary">
+									{group.type === 'folio' ? null : group.type === 'lexicon' ? result.de : result.title}
+								</span>
+							</button>
+						{/each}
+					</div>
 				{/if}
-			</div>
-		{/if}
+			{/each}
+		</div>
+	{/if}
+{/snippet}
 
-		{#if flatResults.length > 0}
-			<div class="palette-results">
-				{#each groups as group, i ('group-' + i)}
-					{#if group.results.length > 0}
-						<div class="palette-group">
-							<div class="palette-group-label">{group.label}</div>
-							{#each group.results as result, idx ('result-' + i + '-' + idx)}
-								{@const globalIdx = flatResults.findIndex(r => r.item === result && r.type === group.type)}
-								<button
-									class="palette-item"
-									class:palette-item--active={globalIdx === selectedIdx}
-									onclick={() => { goto(group.route(result)); close(); }}
-									onmouseenter={() => selectedIdx = globalIdx}
-								>
-									<span class="palette-item-primary">
-										{group.type === 'folio' ? result : group.type === 'lexicon' ? result.eva : result.id}
-									</span>
-									<span class="palette-item-secondary">
-										{group.type === 'folio' ? null : group.type === 'lexicon' ? result.de : result.title}
-									</span>
-								</button>
-							{/each}
-						</div>
-					{/if}
-				{/each}
-			</div>
-		{/if}
+{#if inline}
+	<div class="palette palette--inline">
+		{@render inputRow()}
+	</div>
+{:else if open}
+	<div class="backdrop" onclick={close} role="presentation"></div>
+	<div class="palette palette--modal" role="dialog" aria-label={tt('palette.title')}>
+		{@render inputRow()}
 	</div>
 {/if}
+
+<div class="palette-pop" popover="auto" bind:this={popEl} id={popId} role="presentation">
+	{@render resultsInner()}
+</div>
 
 <style>
 	.backdrop {
@@ -172,127 +238,197 @@
 		backdrop-filter: blur(2px);
 	}
 
-	.palette {
+	.palette--modal {
 		position: fixed;
 		top: 50%;
 		left: 50%;
 		transform: translate(-50%, -50%);
 		width: min(90vw, 560px);
-		max-height: min(70vh, 480px);
-		background: var(--parch);
-		border: 1px solid var(--border);
-		box-shadow: var(--shadow-xl);
 		z-index: calc(var(--z-overlay, 200) + 1);
-		display: flex;
-		flex-direction: column;
-		overflow: hidden;
+	}
+
+	.palette--inline {
+		position: relative;
+		width: 100%;
 	}
 
 	.palette-input-wrap {
 		display: flex;
 		align-items: center;
-		gap: .5rem;
-		padding: .75rem 1rem;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.palette-input {
-		flex: 1;
-		min-width: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-base);
-		color: var(--ink);
-		background: transparent;
-		border: none;
-		outline: none;
-		padding: .25rem 0;
-	}
-
-	.palette-hint {
-		flex-shrink: 0;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
+		gap: .75rem;
+		padding: .95rem 1.25rem;
+		background: var(--parch-l);
+		border: 1.5px solid var(--border);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-sm) inset;
 		color: var(--ink-f);
-		opacity: .55;
-		letter-spacing: .08em;
-	}
+		transition: all var(--t-norm);
 
-	.palette-empty {
-		padding: 1.5rem 1rem;
-		color: var(--ink-f);
-		font-size: var(--text-xs);
-		text-align: center;
+		&:focus-within {
+			border-color: var(--gold);
+			box-shadow: var(--shadow-md);
+		}
 
-		& .eva-hint {
-			display: block;
-			margin-top: .4rem;
+		& .palette-search-icon {
+			flex-shrink: 0;
+			width: 1.1rem;
+			height: 1.1rem;
+			color: var(--ink-f);
+		}
+
+		& .palette-input {
+			flex: 1;
+			min-width: 0;
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+			color: var(--ink);
+			background: transparent;
+			border: none;
+			outline: none;
+			padding: .25rem 0;
+
+			&::placeholder { color: var(--ink-f); }
+		}
+
+		& .palette-hint {
+			flex-shrink: 0;
+			font-family: var(--font-smallcaps);
 			font-size: var(--text-xs);
-			font-style: italic;
-			color: var(--gold);
+			color: var(--ink-f);
+			opacity: .55;
+			letter-spacing: .08em;
 		}
 	}
 
-	.palette-results {
-		flex: 1;
+	/*
+	 * No `display` here on purpose — the UA popover stylesheet supplies
+	 * `display: none` while closed; declaring it here for the base state
+	 * would win over that rule and leave the (empty, but still laid out
+	 * and painted) box visible even when `:popover-open` is false.
+	 */
+	.palette-pop {
+		position: fixed;
+		inset: unset;
+		top: 0;
+		left: 0;
+		margin: 0;
+		flex-direction: column;
+		gap: .3rem;
+		max-height: min(60vh, 420px);
 		overflow-y: auto;
-		padding: .25rem 0;
-	}
+		background: var(--parch-l);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-xl);
+		padding: .6rem;
+		scrollbar-width: thin;
+		scrollbar-color: var(--parch-dk) transparent;
 
-	.palette-group {
-		& + .palette-group { border-top: 1px solid var(--border); }
-	}
-
-	.palette-group-label {
-		padding: .35rem .75rem .15rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .12em;
-		color: var(--ink-f);
-		opacity: .6;
-	}
-
-	.palette-item {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: .5rem;
-		width: 100%;
-		padding: .45rem .75rem;
-		border: none;
-		background: transparent;
-		color: var(--ink);
-		font-size: var(--text-xs);
-		cursor: pointer;
-		text-align: left;
-		transition: background var(--t-fast);
-
-		&:hover,
-		&.palette-item--active {
-			background: color-mix(in srgb, var(--gold) 12%, transparent);
+		&:popover-open {
+			display: flex;
 		}
 
-		&:focus-visible {
-			outline: 2px solid var(--gold);
-			outline-offset: -2px;
+		&::-webkit-scrollbar { width: 6px; }
+		&::-webkit-scrollbar-track { background: transparent; }
+		&::-webkit-scrollbar-thumb {
+			background: var(--parch-dk);
+			border-radius: var(--radius-full);
 		}
-	}
 
-	.palette-item-primary {
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+		&::backdrop {
+			background: transparent;
+		}
 
-	.palette-item-secondary {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		opacity: .7;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		max-width: 40%;
-		flex-shrink: 0;
+		& .palette-empty {
+			padding: 1.25rem 1rem;
+			color: var(--ink-f);
+			font-size: var(--text-xs);
+			text-align: center;
+
+			& .eva-hint {
+				display: block;
+				margin-top: .4rem;
+				font-size: var(--text-xs);
+				font-style: italic;
+				color: var(--gold);
+			}
+		}
+
+		& .palette-results {
+			display: flex;
+			flex-direction: column;
+			gap: .3rem;
+		}
+
+		& .palette-group {
+			display: flex;
+			flex-direction: column;
+			gap: .05rem;
+
+			& + .palette-group {
+				margin-top: .2rem;
+				padding-top: .5rem;
+				border-top: 1px solid var(--border);
+			}
+		}
+
+		& .palette-group-label {
+			padding: .2rem .6rem .35rem;
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-2xs);
+			letter-spacing: .14em;
+			color: var(--gold);
+			opacity: .85;
+		}
+
+		& .palette-item {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: .75rem;
+			width: 100%;
+			padding: .6rem .75rem;
+			border: none;
+			border-radius: var(--radius-md);
+			background: transparent;
+			color: var(--ink);
+			font-size: var(--text-xs);
+			cursor: pointer;
+			text-align: left;
+			transition: background var(--t-fast), color var(--t-fast);
+
+			&:hover,
+			&.palette-item--active {
+				background: color-mix(in srgb, var(--red) 8%, transparent);
+
+				& .palette-item-primary { color: var(--red-dk); }
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--gold);
+				outline-offset: -2px;
+			}
+		}
+
+		& .palette-item-primary {
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+			color: var(--ink);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			transition: color var(--t-fast);
+		}
+
+		& .palette-item-secondary {
+			font-size: var(--text-xs);
+			color: var(--ink-f);
+			opacity: .8;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			max-width: 45%;
+			flex-shrink: 0;
+		}
 	}
 </style>

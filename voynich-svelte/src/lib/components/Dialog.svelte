@@ -16,6 +16,7 @@
    *   class?: string,
    *   tilt?: boolean,
    *   persistSize?: boolean,
+   *   theme?: 'light' | 'dark',
    * }}
    */
   let {
@@ -29,6 +30,7 @@
     class: className = '',
     tilt = false,
     persistSize = false,
+    theme = 'light',
   } = $props();
 
   /** @type {HTMLDialogElement | null} */
@@ -135,6 +137,7 @@
   class="app-dialog {className}"
   class:dragging={isDragging}
   class:tilt-enabled={tilt}
+  class:app-dialog--dark={theme === 'dark'}
   onclose={onClose}
   aria-label={ariaLabel}
   style:--rx="{tiltX}deg"
@@ -210,66 +213,98 @@
         transform: none;
       }
     }
-  }
 
-  .dlg-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: .5rem;
-    padding: .3rem .6rem;
-    background: var(--parch-dk);
-    cursor: grab;
-    user-select: none;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
+    &.app-dialog--dark {
+      background: var(--dark-surface);
+      border-color: var(--dark-border);
+      box-shadow: var(--shadow-xl), 0 0 32px rgba(0, 0, 0, .45);
 
-    &:active {
-      cursor: grabbing;
-    }
+      & .dlg-header {
+        background: color-mix(in srgb, var(--dark-text) 6%, var(--dark-surface));
+        border-bottom-color: var(--dark-border);
 
-    & .dlg-title {
-      font-family: var(--font-smallcaps);
-      font-size: var(--text-xs);
-      letter-spacing: .06em;
-      color: var(--ink);
-      white-space: nowrap;
-    }
+        & .dlg-title { color: var(--dark-text); }
 
-    & .dlg-header-extra {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      color: var(--ink-f);
-      letter-spacing: .04em;
-      margin-right: auto;
-      margin-left: 1rem;
+        & .dlg-header-extra { color: var(--dark-text-mid); }
 
-      &:has(:global(.btn)) {
-        margin-right: 0;
-        margin-left: auto;
+        & :global(.btn) {
+          color: var(--dark-text-dim);
+          border-color: var(--dark-border);
+
+          &:hover:not(:disabled) {
+            color: white;
+            background: color-mix(in srgb, var(--dark-text) 12%, transparent);
+            border-color: color-mix(in srgb, var(--dark-text) 30%, transparent);
+          }
+        }
+      }
+
+      & .dlg-body {
+        scrollbar-color: var(--dark-border) transparent;
+
+        &::-webkit-scrollbar-thumb { background: var(--dark-border); }
       }
     }
 
-    & :global(.btn.btn-close) {
-      padding-top: 0.25em;
+    & .dlg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .5rem;
+      padding: .3rem .6rem;
+      background: var(--parch-dk);
+      cursor: grab;
+      user-select: none;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+
+      &:active {
+        cursor: grabbing;
+      }
+
+      & .dlg-title {
+        font-family: var(--font-smallcaps);
+        font-size: var(--text-xs);
+        letter-spacing: .06em;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      & .dlg-header-extra {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: var(--text-mono);
+        color: var(--ink-f);
+        letter-spacing: .04em;
+        margin-right: auto;
+        margin-left: 1rem;
+
+        &:has(:global(.btn)) {
+          margin-right: 0;
+          margin-left: auto;
+        }
+      }
+
+      & :global(.btn.btn-close) {
+        padding-top: 0.25em;
+      }
     }
-  }
 
-  .dlg-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: .65rem .8rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+    & .dlg-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: .65rem .8rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
 
-    &::-webkit-scrollbar { width: 5px; }
-    &::-webkit-scrollbar-track { background: transparent; }
+      &::-webkit-scrollbar { width: 5px; }
+      &::-webkit-scrollbar-track { background: transparent; }
 
-    &::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: var(--radius-sm);
+      &::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: var(--radius-sm);
+      }
     }
   }
 </style>

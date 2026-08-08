@@ -71,7 +71,7 @@
 <article class="endpoint" id={endpoint.id}>
 	<div class="endpoint-grid">
 		<header class="endpoint-head">
-			<span class="http-method">{endpoint.method}</span>
+			<span class="http-method" class:method-get={endpoint.method === 'GET'} class:method-post={endpoint.method === 'POST'}>{endpoint.method}</span>
 			<h3 class="endpoint-path">{endpoint.path}</h3>
 			<Chip variant={badgeVariant}>{badgeLabel}</Chip>
 		</header>
@@ -139,7 +139,7 @@
 				{/if}
 
 				<div class="try-actions">
-					<Button variant="filled" tone="primary" size="sm" onclick={runTry} disabled={trying || missingRequired}>
+					<Button variant="filled" tone="primary" onclick={runTry} disabled={trying || missingRequired}>
 						{trying ? C.tryRunning : C.tryButton}
 					</Button>
 					<code class="try-url">{previewUrl}</code>
@@ -216,27 +216,41 @@
 		gap: .8rem;
 		flex-wrap: wrap;
 		margin-bottom: 1rem;
-	}
 
-	.http-method {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		font-weight: 700;
-		color: var(--parch);
-		background: var(--green);
-		padding: .2rem .6rem;
-		letter-spacing: .05em;
-		display: inline-block;
-		flex-shrink: 0;
-	}
+		& .http-method {
+			font-family: var(--font-mono);
+			font-size: var(--text-mono);
+			font-weight: 700;
+			letter-spacing: .05em;
+			display: inline-block;
+			flex-shrink: 0;
+			padding: .2rem .6rem;
+			border: 1px solid var(--parch-dk);
+			border-radius: var(--radius-sm);
+			background: var(--parch-l);
+			color: var(--ink-l);
+		}
 
-	.endpoint-path {
-		font-family: var(--font-mono);
-		font-size: var(--text-lg);
-		font-weight: 400;
-		color: var(--ink);
-		margin: 0;
-		word-break: break-word;
+		& .http-method.method-get {
+			background: var(--method-get-bg);
+			color: var(--method-get-text);
+			border-color: var(--method-get-border);
+		}
+
+		& .http-method.method-post {
+			background: var(--method-post-bg);
+			color: var(--method-post-text);
+			border-color: var(--method-post-border);
+		}
+
+		& .endpoint-path {
+			font-family: var(--font-mono);
+			font-size: var(--text-lg);
+			font-weight: 400;
+			color: var(--ink);
+			margin: 0;
+			word-break: break-word;
+		}
 	}
 
 	.endpoint-desc {
@@ -268,6 +282,7 @@
 
 	.try-it {
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-lg);
 		background: var(--glass-sm);
 		padding: .8rem;
 	}
@@ -297,6 +312,7 @@
 		color: var(--ink);
 		background: var(--glass-lg);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
 		padding: .28rem .5rem;
 		min-width: 9rem;
 		outline: none;
@@ -347,6 +363,7 @@
 		font-weight: 700;
 		padding: .1rem .5rem;
 		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
 	}
 
 	.status-ok {

@@ -93,6 +93,7 @@
 		padding: .32rem .55rem;
 		background: var(--glass-md);
 		border: 1px solid var(--parch-dk);
+		border-radius: var(--radius-md);
 		font-size: var(--text-xs);
 
 		& .e {
@@ -111,7 +112,7 @@
 			cursor: pointer;
 
 			&:hover {
-				background: var(--tint-sm);
+				background: var(--tint-xs);
 				border-color: var(--border);
 			}
 		}

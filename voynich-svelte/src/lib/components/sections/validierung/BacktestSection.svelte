@@ -1,7 +1,7 @@
 <script>
 	import { STATS, TESTED } from './backtest.data.js';
 	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
-	import CardAccent from '$lib/components/CardAccent.svelte';
+	import StatCard from '$lib/components/StatCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
@@ -33,14 +33,8 @@
 		<p>{@html C.introHtml((typeI.length + typeII.length).toString())}</p>
 
 		<div class="headline-stats">
-			<CardAccent variant="gold" class="hs-card" title={numI} titleSize="lg">
-				<div class="hs-label">{C.typeI.title}</div>
-				<div class="hs-sub">{pctI} % {C.noFpSuffix}</div>
-			</CardAccent>
-			<CardAccent variant="green" class="hs-card" title={numII} titleSize="lg">
-				<div class="hs-label">{C.typeII.title}</div>
-				<div class="hs-sub">{pctII} % {C.noFpSuffix}</div>
-			</CardAccent>
+			<StatCard class="hs-card" tone="gold" size="lg" value={numI} label={C.typeI.title} sub={`${pctI} % ${C.noFpSuffix}`} />
+			<StatCard class="hs-card" tone="green" size="lg" value={numII} label={C.typeII.title} sub={`${pctII} % ${C.noFpSuffix}`} />
 		</div>
 
 		<div class="stat-bars">
@@ -150,22 +144,8 @@
 		flex-wrap: wrap;
 	}
 
-	:global(.card-accent.hs-card) {
+	:global(.stat-card.hs-card) {
 		flex: 1;
-
-		& .hs-label {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .08em;
-			color: var(--ink-l);
-			margin-top: .2rem;
-		}
-
-		& .hs-sub {
-			font-size: var(--text-xs);
-			color: var(--ink-f);
-			margin-top: .1rem;
-		}
 	}
 
 	.stat-bars {
@@ -180,35 +160,35 @@
 		align-items: center;
 		gap: .8rem;
 		font-size: var(--text-xs);
-	}
 
-	.stat-label {
-		min-width: 340px;
-		color: var(--ink-l);
+		& .stat-label {
+			min-width: 340px;
+			color: var(--ink-l);
 
-		@media (max-width: 768px) {
-			min-width: 160px;
+			@media (max-width: 768px) {
+				min-width: 160px;
+			}
 		}
-	}
 
-	.stat-bar-wrap {
-		flex: 1;
-		background: var(--parch-dk);
-		height: 8px;
-		overflow: hidden;
-	}
+		& .stat-bar-wrap {
+			flex: 1;
+			background: var(--parch-dk);
+			height: 8px;
+			overflow: hidden;
+		}
 
-	.stat-bar {
-		height: 100%;
-		transition: width var(--t-slower) ease;
-	}
+		& .stat-bar {
+			height: 100%;
+			transition: width var(--t-slower) ease;
+		}
 
-	.stat-num {
-		color: var(--ink-f);
-		min-width: 4.5rem;
-		text-align: right;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
+		& .stat-num {
+			color: var(--ink-f);
+			min-width: 4.5rem;
+			text-align: right;
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+		}
 	}
 
 	:global(.no-fp) {
@@ -317,23 +297,23 @@
 		line-height: 1.6;
 		margin-left: .4em;
 		vertical-align: middle;
-	}
 
-	.corpus-A {
-		color: var(--blue);
-		background: color-mix(in srgb, var(--blue) 10%, var(--parch));
-		border-color: color-mix(in srgb, var(--blue) 30%, transparent);
-	}
+		&.corpus-A {
+			color: var(--blue);
+			background: color-mix(in srgb, var(--blue) 10%, var(--parch));
+			border-color: color-mix(in srgb, var(--blue) 30%, transparent);
+		}
 
-	.corpus-B {
-		color: var(--green);
-		background: color-mix(in srgb, var(--green) 10%, var(--parch));
-		border-color: color-mix(in srgb, var(--green) 30%, transparent);
-	}
+		&.corpus-B {
+			color: var(--green);
+			background: color-mix(in srgb, var(--green) 10%, var(--parch));
+			border-color: color-mix(in srgb, var(--green) 30%, transparent);
+		}
 
-	.corpus-AB {
-		color: var(--gold);
-		background: color-mix(in srgb, var(--gold) 12%, var(--parch));
-		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+		&.corpus-AB {
+			color: var(--gold);
+			background: color-mix(in srgb, var(--gold) 12%, var(--parch));
+			border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+		}
 	}
 </style>

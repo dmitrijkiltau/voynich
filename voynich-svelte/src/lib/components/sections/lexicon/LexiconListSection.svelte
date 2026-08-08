@@ -3,6 +3,7 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { lexiconContent } from './lexicon.content.js';
 	import { lexiconFilter } from './lexicon-filter.svelte.js';
+	import Button from '$lib/components/Button.svelte';
 	import LexiconCard from './LexiconCard.svelte';
 
 	/**
@@ -147,55 +148,60 @@
 </script>
 
 <section class="section" id={sectionId}>
-	<h2>{title}</h2>
+	<div class="section-inner wide">
+		<h2>{title}</h2>
 
-	<div class="lex-content">
-		{#each tables as table ('table-' + table.id)}
-			{@const rows = filteredRows[table.id]}
-			{@const visibleCount = visibleCounts[table.id] ?? PAGE_SIZE}
-			{@const visibleRows = rows.slice(0, visibleCount)}
-			{#if rows.length > 0}
-				<div id={table.id} class="lexicon-group">
-					<div class="group-header">
-						<h3>
-							{table.title}
-							{#if rows.length !== table.rows.length}
-								<span class="filter-count">({rows.length} / {table.rows.length})</span>
-							{:else}
-								<span class="filter-count">({rows.length})</span>
-							{/if}
-						</h3>
-						<div class="sort-bar hidden-print">
-							{#each table.sortCols as col ('sort-' + col.key)}
-								{@const s = sortStates[table.id]}
-								<button
-									type="button"
-									class="sort-btn"
-									class:sort-btn-active={s.col === col.key}
-									onclick={() => toggleSort(table.id, col.key)}
-								>
-									{col.label}{#if s.col === col.key}<span class="sort-icon" aria-hidden="true">{s.dir === 1 ? ' ▲' : ' ▼'}</span>{/if}
-								</button>
+		<div class="lex-content">
+			{#each tables as table ('table-' + table.id)}
+				{@const rows = filteredRows[table.id]}
+				{@const visibleCount = visibleCounts[table.id] ?? PAGE_SIZE}
+				{@const visibleRows = rows.slice(0, visibleCount)}
+				{#if rows.length > 0}
+					<div id={table.id} class="lexicon-group">
+						<div class="group-header">
+							<h3>
+								{table.title}
+								{#if rows.length !== table.rows.length}
+									<span class="filter-count">({rows.length} / {table.rows.length})</span>
+								{:else}
+									<span class="filter-count">({rows.length})</span>
+								{/if}
+							</h3>
+							<div class="sort-bar hidden-print">
+								{#each table.sortCols as col ('sort-' + col.key)}
+									{@const s = sortStates[table.id]}
+									<Button
+										type="button"
+										variant="default"
+										tone="primary"
+										size="xs"
+										active={s.col === col.key}
+										activeVariant="soft"
+										onclick={() => toggleSort(table.id, col.key)}
+									>
+										{col.label}{#if s.col === col.key}<span class="sort-icon" aria-hidden="true">{s.dir === 1 ? ' ▲' : ' ▼'}</span>{/if}
+									</Button>
+								{/each}
+							</div>
+						</div>
+
+						<div class="lex-list">
+							{#each visibleRows as entry, i ('entry-' + entry.eva + '-' + i)}
+								<LexiconCard {entry} {isDerived} {onInsert} aliasReverse={ALIAS_REVERSE} />
 							{/each}
+							{#if rows.length === 0}
+								<p class="no-results">{C.noResults}</p>
+							{/if}
+							{#if rows.length > visibleCount}
+								<p class="scroll-sentinel hidden-print" use:loadMoreOnScroll={table.id}>
+									{C.loadingMore}
+								</p>
+							{/if}
 						</div>
 					</div>
-
-					<div class="lex-list">
-						{#each visibleRows as entry, i ('entry-' + entry.eva + '-' + i)}
-							<LexiconCard {entry} {isDerived} {onInsert} aliasReverse={ALIAS_REVERSE} />
-						{/each}
-						{#if rows.length === 0}
-							<p class="no-results">{C.noResults}</p>
-						{/if}
-						{#if rows.length > visibleCount}
-							<p class="scroll-sentinel hidden-print" use:loadMoreOnScroll={table.id}>
-								{C.loadingMore}
-							</p>
-						{/if}
-					</div>
-				</div>
-			{/if}
-		{/each}
+				{/if}
+			{/each}
+		</div>
 	</div>
 </section>
 

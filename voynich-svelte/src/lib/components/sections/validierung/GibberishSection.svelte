@@ -5,6 +5,8 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { gibberishContent } from './gibberish.content.js';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import StatCard from '$lib/components/StatCard.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
@@ -125,6 +127,11 @@
 		return 'zone-ok';
 	}
 
+	/** @param {number} rate */
+	function rateTone(rate) {
+		return rate > 15 ? 'red' : rate > 10 ? 'gold' : 'green';
+	}
+
 	function toggleRow(/** @type {number} */ i) {
 		expandedRow = expandedRow === i ? -1 : i;
 	}
@@ -177,17 +184,17 @@
 				bind:value={seed}
 				disabled={!seedLocked}
 			/>
-			<button class="seed-toggle" onclick={() => seedLocked = !seedLocked}
+			<Button variant="outline" size="xs" onclick={() => seedLocked = !seedLocked}
 				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
 				{seedLocked ? '🔒' : '🔮'}
-			</button>
+			</Button>
 		</div>
-		<button class="run-btn" onclick={runTest}>
+		<Button variant="filled" tone="danger" onclick={runTest}>
 			{tested ? C.controls.singleRepeat : C.controls.single}
-		</button>
-		<button class="run-btn run-btn--proto" onclick={runAndStoreProtocol}>
+		</Button>
+		<Button variant="outline" tone="danger" onclick={runAndStoreProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
-		</button>
+		</Button>
 	</div>
 
 	{#if protocolDone && protocolStats}
@@ -406,25 +413,14 @@
 	{#if tested && stats}
 		<div class="single-section">
 			<div class="stats-grid">
-			<div class="box hl stat-main"
-				class:stat-fail={stats.fpRate > 15}
-				class:stat-warn={stats.fpRate > 10 && stats.fpRate <= 15}
-			>
-				<div class="box-title">{C.singleTest.rateTitle}</div>
-				<div class="stat-rate"
-					class:rate-fail={stats.fpRate > 15}
-					class:rate-warn={stats.fpRate > 10 && stats.fpRate <= 15}
-				>{stats.fpRate} %</div>
-				<div class="stat-verdict">
-					{#if stats.fpRate > 15}
-						{C.singleTest.verdictAbort}
-					{:else if stats.fpRate > 10}
-						{C.singleTest.verdictWarn}
-					{:else}
-						{C.singleTest.verdictOk}
-					{/if}
-				</div>
-			</div>
+			<StatCard
+				class="stat-main"
+				tone={rateTone(stats.fpRate)}
+				size="lg"
+				value={`${stats.fpRate} %`}
+				label={C.singleTest.rateTitle}
+				sub={stats.fpRate > 15 ? C.singleTest.verdictAbort : stats.fpRate > 10 ? C.singleTest.verdictWarn : C.singleTest.verdictOk}
+			/>
 
 			<StatGrid columns={3} items={[
 					{ value: stats.passed, label: C.singleTest.statLabels.passedR40 },
@@ -669,13 +665,6 @@
 		align-items: stretch;
 	}
 
-	.stat-verdict {
-		font-size: var(--text-xs);
-		font-style: italic;
-		color: var(--ink-l);
-		line-height: 1.4;
-	}
-
 	:global(.stat-grid) {
 		flex: 1 1 320px;
 	}
@@ -736,19 +725,6 @@
 	.ms-cap     { color: var(--ink-f); }
 	.ms-pass    { color: var(--gold); font-weight: 600; }
 	.ms-lex     { color: var(--red); font-size: var(--text-xs); font-style: italic; }
-
-	.seed-toggle {
-		font-size: var(--text-xs);
-		line-height: 1;
-		padding: .45em .5rem 0.4em;
-		background: transparent;
-		border: 1px solid var(--border);
-		cursor: pointer;
-
-		&:hover {
-			background: var(--parch-d);
-		}
-	}
 
 	.ds-delta {
 		display: inline-block;
@@ -870,7 +846,7 @@
 
 		.proto-verdict {
 			background: none !important;
-			border-top: 1px solid #ccc;
+			border-top: 1px solid var(--parch-dk);
 			border-left: 3px solid currentColor;
 			padding-left: .6rem;
 			margin-top: .6rem;

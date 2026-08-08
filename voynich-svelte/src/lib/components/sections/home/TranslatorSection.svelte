@@ -1,8 +1,9 @@
 <script>
 import { STATS, FOLIO_PAGES, isConf5 } from '$lib';
-import Box from '$lib/components/Box.svelte';
+import InfoCard from '$lib/components/InfoCard.svelte';
 import Chip from '$lib/components/Chip.svelte';
 import Button from '$lib/components/Button.svelte';
+import Section from '$lib/components/Section.svelte';
 import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '$lib/lexicon-lookup.js';
 import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
@@ -108,6 +109,12 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	const _totalWords = $derived(paraResults.reduce((s, p) => s + p.totalCount, 0));
 	const _totalKnown = $derived(paraResults.reduce((s, p) => s + p.knownCount, 0));
+
+	const _coverage = $derived.by(() => ({
+		total: _totalWords,
+		known: _totalKnown,
+		pct: _totalWords > 0 ? (_totalKnown / _totalWords) * 100 : 0,
+	}));
 
 	const loadedReadability = $derived.by(() => {
 		if (input !== _inputFromLoad || !_inputFromLoad || !loadedFolioId) return null;
@@ -267,331 +274,390 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	});
 </script>
 
-<section class="section" id="translator-tool">
-	<h2>{C.title}</h2>
+<Section id="translator-tool">
+	<h2 class="tool-title">{C.title}</h2>
 
-	<div class="tool">
-		<div class="tool-intro">
-			<p class="dropcap">{@html C.intro}</p>
+	<div class="tr-lab">
+		<!-- ── Intro + methodology ─────────────────────────── -->
+		<div class="tr-meta">
+			<p class="tr-intro">{@html C.intro}</p>
+			<InfoCard dark tone="gold" title={C.methodNote.title} class="tr-method-note">
+				<p style="margin:0">{@html C.methodNote.text(STATS.lexicon.toString())}</p>
+			</InfoCard>
 		</div>
-		
-		<Box variant="red" title={C.methodNote.title} class="method-note">
-			<p style="margin:0">{@html C.methodNote.text(STATS.lexicon.toString())}</p>
-		</Box>
 
-		<div class="tool-area" aria-label={C.title}>
-			<!-- ── Top grid: Input | Folio ── -->
-			<div class="top-grid">
+		<!-- ── Workbench: input | folio ────────────────────── -->
+		<div class="tr-workbench" aria-label={C.title}>
 
-				<!-- Col 1: Input -->
-				<div class="input-col">
-					<header class="col-header">
-						<span class="lbl-xs panel-label" id="lbl-input">{C.panels.input}</span>
-						<div class="input-col-badges">
-							{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
-								<Chip corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
-							{/if}
-						</div>
-					</header>
-					<div class="textarea-wrap">
-						<textarea
-							class="eva-input"
-							bind:value={input}
-							placeholder={C.inputPlaceholder}
-							rows="6"
-							aria-labelledby="lbl-input"
-						></textarea>
-						{#if input}
-							<div class="clear-btn-wrap">
-								<Button variant="ghost" tone="danger" size="icon" shape="square" onclick={() => input = ''} aria-label={C.clearAriaLabel} title={C.clearAriaLabel}>
-									✕
-								</Button>
-							</div>
+			<!-- Col 1: Input -->
+			<div class="input-col">
+				<header class="col-header">
+					<span class="lbl-xs panel-label" id="lbl-input">{C.panels.input}</span>
+					<div class="input-col-badges">
+						{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
+							<Chip dark corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
 						{/if}
 					</div>
-					<div class="example-btns" role="group" aria-label={C.examplesAriaLabel}>
-						{#each EXAMPLES as ex (ex.label)}
-							<Button variant="ghost" size="xs" mono onclick={() => input = ex.text} title={ex.text}>{ex.label}</Button>
-						{/each}
-					</div>
-				</div>
-
-				<!-- Col 2: Folio loader -->
-				<div class="folio-col" aria-label={C.folioAreaAriaLabel}>
-					<header class="col-header">
-						<span class="lbl-xs panel-label" id="lbl-folio">{C.panels.folio}</span>
-					</header>
-
-					<div class="folio-keyboard" role="navigation" aria-labelledby="lbl-folio">
-					{#each FOLIO_PAGES as group (group.q)}
-						<details class="folio-group">
-							<summary class="folio-group-label">{pick(group.label, getLocale())}</summary>
-								<div class="folio-btns">
-									{#each group.pages as page (page)}
-										<Button
-											variant="ghost"
-											size="xs"
-											mono
-											active={loadedFolioId === page && input === _inputFromLoad && Boolean(_inputFromLoad)}
-											activeVariant="soft"
-											tone="warning"
-											onclick={() => fetchFolio(page)}
-											aria-label={C.folioLoadAriaLabel(page)}
-										>{page}</Button>
-									{/each}
-								</div>
-							</details>
-						{/each}
-					</div>
-
-					{#if input === _inputFromLoad && _inputFromLoad && loadedParaInfos?.length}
-						<div class="folio-para-list">
-							{#each loadedParaInfos as info, i (info.id)}
-								<Button
-									variant="ghost"
-									size="2xs"
-									mono
-									active={openPhrase === i}
-									activeVariant="soft"
-									tone="warning"
-									onclick={() => { openPhrase = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}
-								>{info.id}</Button>
-							{/each}
-						</div>
-					{/if}
-
-					{#if folioMsg}
-						<p class="folio-status" class:ok={folioType === 'ok'} class:error={folioType === 'error'}>
-							{folioMsg}
-						</p>
+				</header>
+				<div class="textarea-wrap">
+					<textarea
+						class="eva-input"
+						bind:value={input}
+						placeholder={C.inputPlaceholder}
+						rows="6"
+						aria-labelledby="lbl-input"
+					></textarea>
+					{#if input}
+						<button class="tr-clear" onclick={() => input = ''} aria-label={C.clearAriaLabel} title={C.clearAriaLabel}>✕</button>
 					{/if}
 				</div>
+				<div class="example-btns" role="group" aria-label={C.examplesAriaLabel}>
+					{#each EXAMPLES as ex (ex.label)}
+						<Button variant="ghost" size="xs" mono dark onclick={() => input = ex.text} title={ex.text}>{ex.label}</Button>
+					{/each}
+				</div>
+			</div>
 
+			<!-- Col 2: Folio loader -->
+			<div class="folio-col" aria-label={C.folioAreaAriaLabel}>
+				<header class="col-header">
+					<span class="lbl-xs panel-label" id="lbl-folio">{C.panels.folio}</span>
+				</header>
+
+				<div class="folio-keyboard" role="navigation" aria-labelledby="lbl-folio">
+				{#each FOLIO_PAGES as group (group.q)}
+					<details class="folio-group">
+						<summary class="folio-group-label">{pick(group.label, getLocale())}</summary>
+							<div class="folio-btns">
+								{#each group.pages as page (page)}
+									<Button
+										variant="ghost"
+										size="xs"
+										mono
+										dark
+										active={loadedFolioId === page && input === _inputFromLoad && Boolean(_inputFromLoad)}
+										activeVariant="soft"
+										tone="warning"
+										onclick={() => fetchFolio(page)}
+										aria-label={C.folioLoadAriaLabel(page)}
+									>{page}</Button>
+								{/each}
+							</div>
+						</details>
+					{/each}
+				</div>
+
+				{#if input === _inputFromLoad && _inputFromLoad && loadedParaInfos?.length}
+					<div class="folio-para-list">
+						{#each loadedParaInfos as info, i (info.id)}
+							<Button
+								variant="ghost"
+								size="2xs"
+								mono
+								dark
+								active={openPhrase === i}
+								activeVariant="soft"
+								tone="warning"
+								onclick={() => { openPhrase = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}
+							>{info.id}</Button>
+						{/each}
+					</div>
+				{/if}
+
+				{#if folioMsg}
+					<p class="folio-status" class:ok={folioType === 'ok'} class:error={folioType === 'error'}>
+						{folioMsg}
+					</p>
+				{/if}
+			</div>
+
+		</div>
+
+		{#if paraResults.length > 0}
+			<!-- ── Coverage summary ─────────────────────────── -->
+			<div
+				class="tr-summary"
+				class:tr-summary--high={_coverage.pct >= 80}
+				class:tr-summary--mid={_coverage.pct >= 50 && _coverage.pct < 80}
+				class:tr-summary--low={_coverage.pct < 50}
+			>
+				<div class="tr-sum-left">
+					<span class="tr-sum-value">{_coverage.pct.toFixed(1)}&thinsp;%</span>
+					<span class="tr-sum-label">{C.coverageLabel}</span>
+				</div>
+				<div class="tr-sum-bar" title={C.coverageAriaLabel(_coverage.known, _coverage.total)}>
+					<span class="tr-sum-bar-fill" style="width:{_coverage.pct}%"></span>
+				</div>
+				<span class="tr-sum-frac">{_coverage.known}/{_coverage.total}</span>
+				{#if loadedReadability}
+					<span
+						class="tr-sum-read"
+						title={C.readabilityFolioLabel(loadedReadability.pct, loadedReadability.known, loadedReadability.total)}
+					>L&thinsp;{loadedReadability.pct}&thinsp;%</span>
+				{/if}
 			</div>
 
 			<!-- ── Paragraph accordion ── -->
-			{#if paraResults.length > 0}
-				<div class="para-accordion" bind:this={accordionEl}>
+			<div class="para-accordion" bind:this={accordionEl}>
 
-					<!-- Accordion control bar -->
-					<div class="para-acc-bar">
-						<span class="lbl-xs panel-label">{C.panels.analysis}</span>
-						<div class="para-acc-chips">
-							<Chip mono>{C.panels.paragraphCountLabel(analysis.paragraphCount)}</Chip>
-							<Chip mono>{C.panels.titleCountLabel(analysis.titleCount)}</Chip>
-							<Chip mono>{C.panels.phraseCountLabel(analysis.phraseCount)}</Chip>
-							{#if loadedReadability}
-								<Chip mono variant="green" title={C.readabilityFolioLabel(loadedReadability.pct, loadedReadability.known, loadedReadability.total)}>
-									L: {loadedReadability.pct} %
-								</Chip>
-							{/if}
-						</div>
+				<!-- Accordion control bar -->
+				<div class="para-acc-bar">
+					<span class="lbl-xs panel-label">{C.panels.analysis}</span>
+					<div class="para-acc-chips">
+						<Chip dark mono>{C.panels.paragraphCountLabel(analysis.paragraphCount)}</Chip>
+						<Chip dark mono>{C.panels.titleCountLabel(analysis.titleCount)}</Chip>
+						<Chip dark mono>{C.panels.phraseCountLabel(analysis.phraseCount)}</Chip>
 					</div>
-
-					{#each paraResults as p, i (i)}
-						{#if analysis.groupHeaders[i]}
-							<div class="para-group-hd">{analysis.groupHeaders[i]}</div>
-						{/if}
-						<div class="para-item">
-
-							<!-- Accordion header (only when multiple phrases) -->
-							{#if paraResults.length > 1}
-								<Button
-									variant="ghost"
-									size="sm"
-									fullWidth
-									active={openPhrase === i}
-									activeVariant="soft"
-									tone="default"
-									onclick={() => { openPhrase = openPhrase === i ? -1 : i; }}
-									aria-expanded={openPhrase === i}
-								>
-									<span class="para-hd-chevron">{openPhrase === i ? '▼' : '▶'}</span>
-									<span class="para-hd-id">{C.panels.phraseLabel(i + 1)}</span>
-									<span class="para-hd-preview">{p.raw.length > 60 ? p.raw.slice(0, 60) + '…' : p.raw}{p.isColophon ? '=' : ''}</span>
-									{@const ratio = p.totalCount > 0 ? p.knownCount / p.totalCount : 0}
-								<span
-									class="para-hd-cov"
-									class:para-hd-cov--high={ratio >= .8}
-									class:para-hd-cov--mid={ratio >= .5 && ratio < .8}
-									class:para-hd-cov--low={ratio < .5}
-									title={C.paraCountTitle(p.knownCount, p.totalCount)}
-								>{p.knownCount}/{p.totalCount}</span>
-								</Button>
-							{/if}
-
-							<!-- Accordion body -->
-							{#if paraResults.length === 1 || openPhrase === i}
-								<div class="para-body" transition:slide={{ duration: 150 }}>
-
-									<!-- Hebrew -->
-									<div class="para-subsec">
-										<span class="lbl-xs panel-label" id="lbl-heb-{i}">{C.panels.hebrew}</span>
-										<div
-											class="result-heb"
-											aria-labelledby="lbl-heb-{i}"
-											aria-live="polite"
-											lang="he"
-											dir="rtl"
-										>
-											{p.results.map(r => r.lookup ? r.lookup.heb : `[${r.word}?]`).join('  ·  ')}
-										</div>
-									</div>
-
-									<!-- German -->
-									<div class="para-subsec">
-										<span class="lbl-xs panel-label" id="lbl-de-{i}">{C.panels.german}</span>
-										<div
-											class="result-de"
-											aria-labelledby="lbl-de-{i}"
-											aria-live="polite"
-										>
-											{p.results.map(r => r.lookup ? r.lookup.de : '???').join(' | ')}
-										</div>
-									</div>
-
-									<!-- Token analysis -->
-									<div class="para-subsec">
-										<span class="lbl-xs panel-label">{C.panels.tokens}</span>
-										<div class="token-row" role="list" aria-label={C.tokensAriaLabel(p.id)}>
-											{#each p.results as r, j (r.word + '-' + j)}
-												{@const r6 = r6Prognosis(r.word, r.postMarkers)}
-												<span
-													class="tok"
-													class:found={r.lookup?.matchType === 'found'}
-													class:prefix={r.lookup?.matchType === 'prefix'}
-													class:grapheme={r.lookup?.matchType === 'grapheme'}
-													class:unknown={!r.lookup}
-													class:tok--uncertain={r.uncertain}
-													role="listitem"
-													title={r.lookup ? r.lookup.de : C.unknown}
-												>
-													<span class="tok-eva">{r.word}{r.uncertain ? '·' : ''}</span>
-													<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
-													{#if r.grammar || r6}
-														<span class="tok-grammar">
-															{#if r6}
-																<span class="gr-flag {r6 === 'death' ? 'gr-prog-death' : 'gr-prog-heal'}" title={r6 === 'death' ? C.grammar.r6Death : C.grammar.r6Heal}>R6</span>
-															{/if}
-															{#if r.grammar}
-																{#if !r.grammar.r65.valid}
-																	<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
-																{/if}
-																{#if r.grammar.connective}
-																	<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
-																{:else}
-																	{#if !r.grammar.r41.valid}
-																		<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
-																	{/if}
-																	{#if r.grammar.r40 === 'cap'}
-																		<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
-																	{/if}
-																	{#if r.grammar.d1}
-																		<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
-																	{/if}
-																	{#if r.grammar.d2}
-																		<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
-																	{/if}
-																{/if}
-															{/if}
-														</span>
-													{/if}
-												</span>
-												{#if r.postMarkers.includes('plant')}
-													<span class="tok-mrk tok-mrk--plant" aria-hidden="true" title={"{plant}"}>✿</span>
-												{/if}
-												{#if r.postMarkers.includes('lineEnd')}
-													<span class="tok-mrk tok-mrk--line-end" aria-hidden="true" title={C.markLineEnd}>↵</span>
-												{/if}
-												{#if r.postMarkers.includes('colophon')}
-													<span class="tok-mrk tok-mrk--colophon" aria-hidden="true" title={C.markColophon}>⊢</span>
-												{/if}
-											{/each}
-										</div>
-									</div>
-
-									<!-- Word-for-word table -->
-									<div class="para-subsec">
-										<span class="lbl-xs panel-label">{C.panels.gloss}</span>
-										<div class="table-wrap">
-											<table class="gloss-table" aria-label={C.glossAriaLabel(p.id)}>
-												<thead>
-													<tr>
-														<th scope="col">{C.glossColumns.eva}</th>
-														<th scope="col">{C.glossColumns.heb}</th>
-														<th scope="col">{C.glossColumns.de}</th>
-														<th scope="col">{C.glossColumns.conf}</th>
-														<th scope="col">{C.glossColumns.type}</th>
-													</tr>
-												</thead>
-												<tbody>
-													{#each p.results as r, j ('g-' + p.id + '-' + r.word + '-' + j)}
-														<tr class:row-unknown={!r.lookup}>
-															<td class="g-eva" class:g-eva--uncertain={r.uncertain}>{r.word}</td>
-															<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
-															<td class="g-de">{r.lookup ? r.lookup.de : C.unknown}</td>
-															<td class="g-st" class:g5={r.lookup && isConf5(r.lookup.confidenceStars)}>{r.lookup ? toStars(r.lookup.confidenceStars) : '—'}</td>
-															<td class="lbl-xs g-kind">
-																{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
-																{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
-																{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title={C.markLineEnd}>↵</span>{/if}
-																{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title={C.markColophon}>⊢</span>{/if}
-															</td>
-														</tr>
-													{/each}
-												</tbody>
-											</table>
-										</div>
-									</div>
-
-								</div>
-							{/if}
-						</div>
-					{/each}
-
 				</div>
-			{/if}
-		</div>
+
+				{#each paraResults as p, i (i)}
+					{#if analysis.groupHeaders[i]}
+						<div class="para-group-hd">{analysis.groupHeaders[i]}</div>
+					{/if}
+					<div class="para-item">
+
+						<!-- Accordion header (only when multiple phrases) -->
+						{#if paraResults.length > 1}
+							<Button
+								variant="ghost"
+								fullWidth
+								dark
+								tone="warning"
+								active={openPhrase === i}
+								activeVariant="soft"
+								onclick={() => { openPhrase = openPhrase === i ? -1 : i; }}
+								aria-expanded={openPhrase === i}
+							>
+								<span class="para-hd-chevron">{openPhrase === i ? '▼' : '▶'}</span>
+								<span class="para-hd-id">{C.panels.phraseLabel(i + 1)}</span>
+								<span class="para-hd-preview">{p.raw.length > 60 ? p.raw.slice(0, 60) + '…' : p.raw}{p.isColophon ? '=' : ''}</span>
+								{@const ratio = p.totalCount > 0 ? p.knownCount / p.totalCount : 0}
+							<span
+								class="para-hd-cov"
+								class:para-hd-cov--high={ratio >= .8}
+								class:para-hd-cov--mid={ratio >= .5 && ratio < .8}
+								class:para-hd-cov--low={ratio < .5}
+								title={C.paraCountTitle(p.knownCount, p.totalCount)}
+							>{p.knownCount}/{p.totalCount}</span>
+							</Button>
+						{/if}
+
+						<!-- Accordion body -->
+						{#if paraResults.length === 1 || openPhrase === i}
+							<div class="para-body" transition:slide={{ duration: 150 }}>
+
+								<!-- Hebrew -->
+								<div class="para-subsec">
+									<span class="lbl-xs panel-label" id="lbl-heb-{i}">{C.panels.hebrew}</span>
+									<div
+										class="result-heb"
+										aria-labelledby="lbl-heb-{i}"
+										aria-live="polite"
+										lang="he"
+										dir="rtl"
+									>
+										{p.results.map(r => r.lookup ? r.lookup.heb : `[${r.word}?]`).join('  ·  ')}
+									</div>
+								</div>
+
+								<!-- German -->
+								<div class="para-subsec">
+									<span class="lbl-xs panel-label" id="lbl-de-{i}">{C.panels.german}</span>
+									<div
+										class="result-de"
+										aria-labelledby="lbl-de-{i}"
+										aria-live="polite"
+									>
+										{p.results.map(r => r.lookup ? r.lookup.de : '???').join(' | ')}
+									</div>
+								</div>
+
+								<!-- Token analysis -->
+								<div class="para-subsec">
+									<span class="lbl-xs panel-label">{C.panels.tokens}</span>
+									<div class="token-row" role="list" aria-label={C.tokensAriaLabel(p.id)}>
+										{#each p.results as r, j (r.word + '-' + j)}
+											{@const r6 = r6Prognosis(r.word, r.postMarkers)}
+											<span
+												class="tok"
+												class:found={r.lookup?.matchType === 'found'}
+												class:prefix={r.lookup?.matchType === 'prefix'}
+												class:grapheme={r.lookup?.matchType === 'grapheme'}
+												class:unknown={!r.lookup}
+												class:tok--uncertain={r.uncertain}
+												role="listitem"
+												title={r.lookup ? r.lookup.de : C.unknown}
+											>
+												<span class="tok-eva">{r.word}{r.uncertain ? '·' : ''}</span>
+												<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
+												{#if r.grammar || r6}
+													<span class="tok-grammar">
+														{#if r6}
+															<span class="gr-flag {r6 === 'death' ? 'gr-prog-death' : 'gr-prog-heal'}" title={r6 === 'death' ? C.grammar.r6Death : C.grammar.r6Heal}>R6</span>
+														{/if}
+														{#if r.grammar}
+															{#if !r.grammar.r65.valid}
+																<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
+															{/if}
+															{#if r.grammar.connective}
+																<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
+															{:else}
+																{#if !r.grammar.r41.valid}
+																	<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
+																{/if}
+																{#if r.grammar.r40 === 'cap'}
+																	<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
+																{/if}
+																{#if r.grammar.d1}
+																	<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
+																{/if}
+																{#if r.grammar.d2}
+																	<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
+																{/if}
+															{/if}
+														{/if}
+													</span>
+												{/if}
+											</span>
+											{#if r.postMarkers.includes('plant')}
+												<span class="tok-mrk tok-mrk--plant" aria-hidden="true" title={"{plant}"}>✿</span>
+											{/if}
+											{#if r.postMarkers.includes('lineEnd')}
+												<span class="tok-mrk tok-mrk--line-end" aria-hidden="true" title={C.markLineEnd}>↵</span>
+											{/if}
+											{#if r.postMarkers.includes('colophon')}
+												<span class="tok-mrk tok-mrk--colophon" aria-hidden="true" title={C.markColophon}>⊢</span>
+											{/if}
+										{/each}
+									</div>
+								</div>
+
+								<!-- Word-for-word table -->
+								<div class="para-subsec">
+									<span class="lbl-xs panel-label">{C.panels.gloss}</span>
+									<div class="table-wrap">
+										<table class="gloss-table" aria-label={C.glossAriaLabel(p.id)}>
+											<thead>
+												<tr>
+													<th scope="col">{C.glossColumns.eva}</th>
+													<th scope="col">{C.glossColumns.heb}</th>
+													<th scope="col">{C.glossColumns.de}</th>
+													<th scope="col">{C.glossColumns.conf}</th>
+													<th scope="col">{C.glossColumns.type}</th>
+												</tr>
+											</thead>
+											<tbody>
+												{#each p.results as r, j ('g-' + p.id + '-' + r.word + '-' + j)}
+													<tr class:row-unknown={!r.lookup}>
+														<td class="g-eva" class:g-eva--uncertain={r.uncertain}>{r.word}</td>
+														<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
+														<td class="g-de">{r.lookup ? r.lookup.de : C.unknown}</td>
+														<td class="g-st" class:g5={r.lookup && isConf5(r.lookup.confidenceStars)}>{r.lookup ? toStars(r.lookup.confidenceStars) : '—'}</td>
+														<td class="lbl-xs g-kind">
+															{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
+															{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
+															{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title={C.markLineEnd}>↵</span>{/if}
+															{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title={C.markColophon}>⊢</span>{/if}
+														</td>
+													</tr>
+												{/each}
+											</tbody>
+										</table>
+									</div>
+								</div>
+
+							</div>
+						{/if}
+					</div>
+				{/each}
+
+			</div>
+		{/if}
 	</div>
-</section>
+</Section>
 
 <style>
-  .tool {
-    display: flex;
-		justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0 2rem;
-
-    & > .tool-intro, & > :global(.method-note) {
-      flex: 0 1 480px;
-    }
-
-    & :global(.method-note) {
-      margin-top: 0;
-      font-size: var(--text-xs);
-    }
-  }
-
-	/* ── Shell ─────────────────────────────────────────── */
-
-	.tool-area {
-		flex: 1 1 960px;
-		container-type: inline-size;
-		background: var(--glass-sm);
-		border: 1px solid var(--border);
-		padding: 1.25rem 1.5rem 1rem;
-		margin: 1rem 0 1.5rem;
+	.tool-title {
+		text-align: center;
 	}
 
-	/* ── Top grid ─────────────────────────────────────── */
+	/* ── Dark lab panel ───────────────────────────────── */
 
-	.top-grid {
+	.tr-lab {
+		margin-top: .5rem;
+		padding: 1.25rem 1.4rem 1.1rem;
+		background: var(--dark-bg);
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-lg);
+		color: var(--dark-text);
+		container-type: inline-size;
+
+		& :global(a) {
+			color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+			text-decoration-color: color-mix(in srgb, var(--gold) 40%, transparent);
+
+			&:hover, &:focus-visible {
+				color: var(--dark-text);
+				text-decoration-color: var(--dark-border);
+			}
+		}
+	}
+
+	/* ── Intro / methodology ──────────────────────────── */
+
+	.tr-meta {
 		display: grid;
-		grid-template-columns: 1fr minmax(220px, 320px);
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+		gap: 1.4rem 2rem;
+		align-items: start;
+		padding-bottom: 1.2rem;
+		margin-bottom: 1.2rem;
+		border-bottom: 1px solid var(--dark-border);
+
+		@container (max-width: 760px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.tr-intro {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+		color: var(--dark-text-dim);
+
+		&::first-letter {
+			float: left;
+			font-family: var(--font-display);
+			font-size: 3.2rem;
+			line-height: .8;
+			margin: .08rem .22rem 0 0;
+			color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+		}
+	}
+
+	:global(.tr-method-note) {
+		margin: 0;
+		font-size: var(--text-xs);
+	}
+
+	/* ── Panel labels ─────────────────────────────────── */
+
+	.panel-label {
+		letter-spacing: .16em;
+		color: var(--dark-text-dim);
+	}
+
+	/* ── Workbench grid ───────────────────────────────── */
+
+	.tr-workbench {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
 		gap: 1.2rem;
 		align-items: start;
+		margin-bottom: 1.2rem;
 
-		@container (max-width: 680px) {
+		@container (max-width: 760px) {
 			grid-template-columns: 1fr;
 		}
 	}
@@ -600,17 +666,18 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: .5rem;
 		margin-bottom: .4rem;
 		min-height: 1.4rem;
 	}
 
-	/* ── Panel labels ─────────────────────────────────── */
+	/* ── EVA input ────────────────────────────────────── */
 
-	.panel-label {
-		letter-spacing: .16em;
+	.input-col {
+		display: flex;
+		flex-direction: column;
+		gap: .45rem;
 	}
-
-	/* ── Coverage + folio badges ─────────────────────── */
 
 	.input-col-badges {
 		display: flex;
@@ -618,15 +685,14 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		gap: .3rem;
 	}
 
-	/* ── EVA input ────────────────────────────────────── */
-
 	.eva-input {
 		width: 100%;
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
-		color: var(--ink);
-		background: var(--glass-lg);
-		border: 1px solid var(--border);
+		color: var(--dark-text);
+		background: var(--dark-surface);
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
 		padding: .55rem .75rem;
 		resize: vertical;
 		min-height: 100px;
@@ -635,15 +701,58 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		transition: border-color var(--t-norm), background var(--t-norm);
 
 		&:focus {
-			border-color: var(--gold);
-			background: var(--glass-xl);
+			border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+			background: color-mix(in srgb, var(--dark-text) 4%, var(--dark-surface));
 			box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent);
 		}
 
 		&::placeholder {
-			color: var(--ink-f);
-			opacity: .55;
+			color: var(--dark-text-mid);
+			opacity: .65;
 			font-style: italic;
+		}
+	}
+
+	/* ── Textarea wrapper / clear ─────────────────────── */
+
+	.textarea-wrap {
+		position: relative;
+
+		& .tr-clear {
+			position: absolute;
+			top: .35rem;
+			right: .35rem;
+			display: grid;
+			place-content: center;
+			width: 1.6rem;
+			height: 1.6rem;
+			padding: 0;
+			border: 1px solid transparent;
+			border-radius: var(--radius-md);
+			background: transparent;
+			color: var(--dark-text-mid);
+			font-family: var(--font-ui);
+			font-size: var(--text-sm);
+			line-height: 1;
+			cursor: pointer;
+			opacity: 0;
+			transition: opacity var(--t-norm), color var(--t-fast), background var(--t-fast), border-color var(--t-fast);
+
+			&:hover, &:focus-visible {
+				background: color-mix(in srgb, var(--red) 16%, transparent);
+				border-color: color-mix(in srgb, var(--red) 45%, transparent);
+				color: color-mix(in srgb, var(--red) 75%, var(--dark-text));
+			}
+
+			&:focus-visible {
+				outline: 2px solid color-mix(in srgb, var(--gold) 65%, var(--dark-text));
+				outline-offset: 1px;
+			}
+		}
+
+		&:hover .tr-clear,
+		&:focus-within .tr-clear {
+			opacity: 1;
 		}
 	}
 
@@ -653,26 +762,6 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		display: flex;
 		flex-wrap: wrap;
 		gap: .3rem;
-		margin-top: .6rem;
-	}
-
-	/* ── Textarea wrapper ───────────────────── */
-
-	.textarea-wrap {
-		position: relative;
-
-		& .clear-btn-wrap {
-			position: absolute;
-			top: .4rem;
-			right: .4rem;
-			opacity: 0;
-			transition: opacity var(--t-norm);
-		}
-
-		&:hover .clear-btn-wrap,
-		&:focus-within .clear-btn-wrap {
-			opacity: 1;
-		}
 	}
 
 	/* ── Hebrew / German output ───────────────────────── */
@@ -683,9 +772,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		font-size: var(--text-xl);
 		direction: rtl;
 		line-height: 2.1;
-		color: var(--blue);
-		background: var(--glass-sm);
-		border: 1px solid var(--parch-dk);
+		color: color-mix(in srgb, var(--blue) 70%, var(--dark-text));
+		background: color-mix(in srgb, var(--dark-text) 4%, var(--dark-bg));
+		border: 1px solid color-mix(in srgb, var(--blue) 32%, transparent);
+		border-radius: var(--radius-md);
 		padding: .45rem .75rem;
 		word-break: break-word;
 		overflow: auto;
@@ -695,9 +785,9 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		font-family: var(--font-serif);
 		font-style: italic;
 		font-size: var(--text-base);
-		color: var(--ink-l);
+		color: var(--dark-text-dim);
 		padding: .45rem 0 .45rem .75rem;
-		border-left: 2px solid var(--gold);
+		border-left: 2px solid color-mix(in srgb, var(--gold) 60%, transparent);
 		min-height: 1.8rem;
 		line-height: 1.5;
 	}
@@ -708,15 +798,16 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		display: flex;
 		flex-direction: column;
 		gap: 0;
-		border: 1px solid var(--parch-dk);
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
 		overflow: hidden;
-		background: var(--glass-sm);
+		background: var(--dark-surface);
 	}
 
 	.folio-col .col-header {
-		background: var(--parch-d);
-		border-bottom: 1px solid var(--parch-dk);
-		padding: .38rem .7rem;
+		background: color-mix(in srgb, var(--dark-text) 6%, var(--dark-surface));
+		border-bottom: 1px solid var(--dark-border);
+		padding: .4rem .7rem;
 		margin-bottom: 0;
 	}
 
@@ -734,7 +825,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	}
 
 	.folio-group {
-		border-bottom: 1px solid var(--parch-dk);
+		border-bottom: 1px solid var(--dark-border);
 
 		&:last-child { border-bottom: none; }
 	}
@@ -744,27 +835,28 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		font-size: var(--text-xs);
 		letter-spacing: .08em;
 		text-transform: uppercase;
-		color: var(--ink-l);
-		background: var(--parch-d);
+		color: var(--dark-text-dim);
+		background: color-mix(in srgb, var(--dark-text) 3%, var(--dark-surface));
 		padding: .3rem .6rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
+		cursor: pointer;
 		transition: background var(--t-fast);
 
 		&::after {
-			content: '▶';
+			content: '▸';
 			font-size: var(--text-xs);
-			opacity: .4;
+			opacity: .45;
 			transition: transform var(--t-fast);
 			flex-shrink: 0;
 		}
 
 		.folio-group[open] &::after { transform: rotate(90deg); }
-		&:hover { background: var(--parch-dk); }
+		&:hover { background: color-mix(in srgb, var(--dark-text) 7%, var(--dark-surface)); }
 
 		&:focus-visible {
-			outline: 2px solid var(--gold);
+			outline: 2px solid color-mix(in srgb, var(--gold) 65%, var(--dark-text));
 			outline-offset: -2px;
 		}
 	}
@@ -774,7 +866,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		flex-wrap: wrap;
 		gap: .25rem;
 		padding: .4rem .6rem;
-		background: var(--glass-sm);
+		background: var(--dark-bg);
 	}
 
 	.folio-para-list {
@@ -782,29 +874,107 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		flex-wrap: wrap;
 		gap: .2rem;
 		padding: .4rem .6rem;
-		border-top: 1px solid var(--parch-dk);
-		background: var(--glass-xs);
+		border-top: 1px solid var(--dark-border);
+		background: color-mix(in srgb, var(--dark-text) 3%, var(--dark-surface));
 	}
 
 	.folio-status {
 		padding: .3rem .7rem;
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
-		color: var(--ink-f);
-		border-top: 1px solid var(--parch-dk);
-		background: var(--glass-sm);
+		color: var(--dark-text-dim);
+		border-top: 1px solid var(--dark-border);
+		background: var(--dark-surface);
 		margin: 0;
 		line-height: 1.4;
 
-		&.ok    { color: var(--green); }
-		&.error { color: var(--red); }
+		&.ok    { color: color-mix(in srgb, var(--green) 62%, var(--dark-text)); }
+		&.error { color: color-mix(in srgb, var(--red) 62%, var(--dark-text)); }
+	}
+
+	/* ── Coverage summary ─────────────────────────────── */
+
+	.tr-summary {
+		display: grid;
+		grid-template-columns: auto minmax(7rem, 1fr) auto auto;
+		align-items: center;
+		gap: .4rem .9rem;
+		padding: .7rem .8rem;
+		margin-bottom: 1.2rem;
+		background: var(--dark-surface);
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
+
+		@container (max-width: 620px) {
+			grid-template-columns: auto 1fr auto;
+			& .tr-sum-read { grid-column: 2 / -1; }
+		}
+	}
+
+	.tr-sum-left {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: .15rem;
+		min-width: 4.6rem;
+	}
+
+	.tr-sum-value {
+		font-family: var(--font-mono);
+		font-weight: 700;
+		font-size: var(--text-xl);
+		line-height: 1;
+	}
+
+	.tr-sum-label {
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-2xs);
+		letter-spacing: .1em;
+		text-transform: uppercase;
+		color: var(--dark-text-mid);
+	}
+
+	.tr-sum-bar {
+		position: relative;
+		height: 10px;
+		background: var(--dark-bg);
+		border: 1px solid var(--dark-border);
+		overflow: hidden;
+	}
+
+	.tr-sum-bar-fill {
+		display: block;
+		height: 100%;
+		background: color-mix(in srgb, var(--gold) 55%, var(--dark-text));
+		transition: width var(--t-slower) ease;
+	}
+
+	.tr-summary--high .tr-sum-value { color: color-mix(in srgb, var(--green) 60%, var(--dark-text)); }
+	.tr-summary--high .tr-sum-bar-fill { background: color-mix(in srgb, var(--green) 60%, var(--dark-text)); }
+
+	.tr-summary--low .tr-sum-value { color: color-mix(in srgb, var(--red) 62%, var(--dark-text)); }
+	.tr-summary--low .tr-sum-bar-fill { background: color-mix(in srgb, var(--red) 62%, var(--dark-text)); }
+
+	.tr-sum-frac {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: var(--dark-text-dim);
+		white-space: nowrap;
+	}
+
+	.tr-sum-read {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+		white-space: nowrap;
+		cursor: default;
 	}
 
 	/* ── Paragraph accordion ─────────────────────────── */
 
 	.para-accordion {
-		margin-top: 1.1rem;
-		border: 1px solid var(--parch-dk);
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
 		overflow: hidden;
 	}
 
@@ -813,14 +983,16 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		align-items: center;
 		justify-content: space-between;
 		gap: .75rem;
-		padding: .38rem .75rem;
-		background: var(--parch-d);
-		border-bottom: 1px solid var(--parch-dk);
+		padding: .4rem .75rem;
+		background: color-mix(in srgb, var(--dark-text) 6%, var(--dark-surface));
+		border-bottom: 1px solid var(--dark-border);
 	}
 
 	.para-acc-chips {
 		display: flex;
 		align-items: center;
+		justify-content: flex-end;
+		flex-wrap: wrap;
 		gap: .3rem;
 	}
 
@@ -828,14 +1000,14 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
 		letter-spacing: .08em;
-		color: var(--ink-l);
-		background: var(--tint-xs);
+		color: var(--dark-text-mid);
+		background: color-mix(in srgb, var(--dark-text) 3%, transparent);
 		padding: .3rem .75rem;
-		border-bottom: 1px solid var(--parch-dk);
+		border-bottom: 1px solid var(--dark-border);
 	}
 
 	.para-item {
-		border-bottom: 1px solid color-mix(in srgb, var(--parch-dk) 70%, transparent);
+		border-bottom: 1px solid color-mix(in srgb, var(--dark-border) 70%, transparent);
 
 		&:last-child { border-bottom: none; }
 
@@ -848,7 +1020,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.para-hd-chevron {
 		font-size: var(--text-xs);
-		color: var(--ink-f);
+		color: var(--dark-text-mid);
 		flex-shrink: 0;
 		width: 1ch;
 		line-height: 1;
@@ -858,7 +1030,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
 		letter-spacing: .04em;
-		color: var(--gold);
+		color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
 		font-weight: 700;
 		flex-shrink: 0;
 		white-space: nowrap;
@@ -867,7 +1039,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.para-hd-preview {
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
-		color: var(--ink-f);
+		color: var(--dark-text-dim);
 		flex: 1;
 		overflow: hidden;
 		white-space: nowrap;
@@ -877,38 +1049,38 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.para-hd-cov {
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
-		color: var(--ink-f);
-		background: var(--tint-xs);
-		border: 1px solid var(--parch-dk);
+		color: var(--dark-text-dim);
+		background: color-mix(in srgb, var(--dark-text) 8%, transparent);
+		border: 1px solid var(--dark-border);
 		padding: 0 .35rem;
 		flex-shrink: 0;
-	}
 
-	.para-hd-cov--high {
-		background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--green) 30%, transparent);
-		color: var(--green);
-	}
+		&.para-hd-cov--high {
+			background: color-mix(in srgb, var(--green) 16%, transparent);
+			border-color: color-mix(in srgb, var(--green) 40%, transparent);
+			color: color-mix(in srgb, var(--green) 62%, var(--dark-text));
+		}
 
-	.para-hd-cov--mid {
-		background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
-		color: var(--gold);
-	}
+		&.para-hd-cov--mid {
+			background: color-mix(in srgb, var(--gold) 18%, transparent);
+			border-color: color-mix(in srgb, var(--gold) 42%, transparent);
+			color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+		}
 
-	.para-hd-cov--low {
-		background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--red) 30%, transparent);
-		color: var(--red);
+		&.para-hd-cov--low {
+			background: color-mix(in srgb, var(--red) 16%, transparent);
+			border-color: color-mix(in srgb, var(--red) 40%, transparent);
+			color: color-mix(in srgb, var(--red) 62%, var(--dark-text));
+		}
 	}
 
 	.para-body {
-		padding: .75rem .75rem .9rem;
-		background: var(--glass-sm);
+		padding: .8rem .85rem .95rem;
+		background: var(--dark-surface);
 		display: flex;
 		flex-direction: column;
 		gap: .9rem;
-		border-top: 1px solid color-mix(in srgb, var(--parch-dk) 60%, transparent);
+		border-top: 1px solid color-mix(in srgb, var(--dark-border) 60%, transparent);
 	}
 
 	.para-subsec {
@@ -923,9 +1095,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		display: flex;
 		flex-wrap: wrap;
 		gap: .3rem;
-		padding: .35rem .4rem;
-		background: var(--tint-xs);
-		border: 1px solid var(--parch-dk);
+		padding: .4rem;
+		background: color-mix(in srgb, var(--dark-text) 3%, var(--dark-bg));
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
 		min-height: 2.2rem;
 		align-items: center;
 	}
@@ -942,17 +1115,17 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 		&:hover { transform: translateY(-1px); }
 
-		&.found   { background: color-mix(in srgb, var(--green) 7%, transparent);   border-color: color-mix(in srgb, var(--green) 25%, transparent); }
-		&.prefix  { background: color-mix(in srgb, var(--gold) 9%, transparent); border-color: color-mix(in srgb, var(--gold) 28%, transparent); }
-		&.grapheme { background: var(--tint-xs); border-color: var(--parch-dk); color: var(--ink-l); }
-		&.unknown { background: color-mix(in srgb, var(--red) 5%, transparent);  border-color: color-mix(in srgb, var(--red) 20%, transparent); }
+		&.found   { background: color-mix(in srgb, var(--green) 15%, transparent); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
+		&.prefix  { background: color-mix(in srgb, var(--gold) 17%, transparent); border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
+		&.grapheme { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border-color: var(--dark-border); }
+		&.unknown { background: color-mix(in srgb, var(--red) 14%, transparent);  border-color: color-mix(in srgb, var(--red) 32%, transparent); }
 
 		&.tok--uncertain { opacity: .72; }
 	}
 
 	.tok-eva {
 		font-family: var(--font-mono);
-		color: var(--ink-f);
+		color: var(--dark-text);
 		font-size: var(--text-mono);
 		line-height: 1.2;
 	}
@@ -960,7 +1133,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.tok-heb {
 		font-family: var(--font-hebrew);
 		font-size: var(--text-sm);
-		color: var(--blue);
+		color: color-mix(in srgb, var(--blue) 70%, var(--dark-text));
 		line-height: 1.3;
 	}
 
@@ -980,12 +1153,12 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		white-space: nowrap;
 	}
 
-	.gr-invalid   { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
-	.gr-cap       { background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); }
-	.gr-warn      { background: color-mix(in srgb, var(--gold) 8%, transparent); color: var(--gold); }
-	.gr-connective { background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--blue); }
-	.gr-prog-death { background: color-mix(in srgb, var(--red) 8%, transparent); color: var(--red-dk); }
-	.gr-prog-heal  { background: color-mix(in srgb, var(--green) 10%, transparent); color: var(--green); }
+	.gr-invalid   { background: color-mix(in srgb, var(--red) 18%, transparent); color: color-mix(in srgb, var(--red) 62%, var(--dark-text)); }
+	.gr-cap       { background: color-mix(in srgb, var(--gold) 18%, transparent); color: color-mix(in srgb, var(--gold) 70%, var(--dark-text)); }
+	.gr-warn      { background: color-mix(in srgb, var(--gold) 13%, transparent); color: color-mix(in srgb, var(--gold) 65%, var(--dark-text)); }
+	.gr-connective { background: color-mix(in srgb, var(--blue) 16%, transparent); color: color-mix(in srgb, var(--blue) 70%, var(--dark-text)); }
+	.gr-prog-death { background: color-mix(in srgb, var(--red) 14%, transparent); color: color-mix(in srgb, var(--red) 62%, var(--dark-text)); }
+	.gr-prog-heal  { background: color-mix(in srgb, var(--green) 17%, transparent); color: color-mix(in srgb, var(--green) 62%, var(--dark-text)); }
 
 	/* Structural marker glyphs in the token row */
 
@@ -998,9 +1171,9 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		user-select: none;
 		flex-shrink: 0;
 
-		&.tok-mrk--plant    { color: var(--green); opacity: .7; font-size: var(--text-xs); }
-		&.tok-mrk--line-end { color: var(--ink-f); }
-		&.tok-mrk--colophon { color: var(--gold);  opacity: .8; }
+		&.tok-mrk--plant    { color: color-mix(in srgb, var(--green) 62%, var(--dark-text)); opacity: .7; font-size: var(--text-xs); }
+		&.tok-mrk--line-end { color: var(--dark-text-mid); }
+		&.tok-mrk--colophon { color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));  opacity: .8; }
 	}
 
 	/* Marker glyphs in the type column */
@@ -1011,9 +1184,9 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		opacity: .6;
 		cursor: default;
 
-		&.g-mrk--plant    { color: var(--green); }
-		&.g-mrk--line-end { color: var(--ink-f); }
-		&.g-mrk--colophon { color: var(--gold); }
+		&.g-mrk--plant    { color: color-mix(in srgb, var(--green) 62%, var(--dark-text)); }
+		&.g-mrk--line-end { color: var(--dark-text-mid); }
+		&.g-mrk--colophon { color: color-mix(in srgb, var(--gold) 70%, var(--dark-text)); }
 	}
 
 	/* ── Gloss table ──────────────────────────────────── */
@@ -1028,39 +1201,45 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			font-size: var(--text-xs);
 			letter-spacing: .1em;
 			text-transform: uppercase;
-			color: var(--ink-f);
+			color: var(--dark-text-dim);
 			padding: .3rem .5rem;
-			border-bottom: 1.5px solid var(--border);
+			border-bottom: 1.5px solid var(--dark-border);
 			text-align: left;
-		background: var(--tint-xs);
+			background: color-mix(in srgb, var(--dark-text) 5%, var(--dark-surface));
 			white-space: nowrap;
 		}
 
 		& td {
 			padding: .28rem .5rem;
-			border-bottom: 1px solid var(--parch-dk);
+			border-bottom: 1px solid var(--dark-border);
 			vertical-align: baseline;
 		}
 
 		& tr:last-child td  { border-bottom: none; }
-		& tr:hover td       { background: color-mix(in srgb, var(--parch) 45%, transparent); }
+		& tr:hover td       { background: color-mix(in srgb, var(--dark-text) 4%, transparent); }
 		& tr.row-unknown td { opacity: .6; }
 
-		& .g-eva { font-family: var(--font-mono); color: var(--ink-eva); white-space: nowrap;
+		& .g-eva { font-family: var(--font-mono); color: var(--dark-text); white-space: nowrap;
 			&.g-eva--uncertain { opacity: .72; font-style: italic; }
 		}
-		& .g-heb { font-family: var(--font-hebrew); font-size: var(--text-sm); color: var(--blue); }
-		& .g-de  { font-style: italic; color: var(--ink-l); }
+		& .g-heb { font-family: var(--font-hebrew); font-size: var(--text-sm); color: color-mix(in srgb, var(--blue) 70%, var(--dark-text)); }
+		& .g-de  { font-style: italic; color: var(--dark-text-dim); }
 		& .g-st  {
-			color: var(--gold);
+			color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
 			font-size: var(--text-xs);
 			white-space: nowrap;
-			&.g5 { color: var(--red-dk); }
+			&.g5 { color: color-mix(in srgb, var(--red) 62%, var(--dark-text)); }
 		}
 		& .g-kind {
 			letter-spacing: .08em;
 			white-space: nowrap;
 		}
+	}
+
+	/* ── Mobile ───────────────────────────────────────── */
+
+	@container (max-width: 480px) {
+		.tr-lab { padding: 1rem; }
 	}
 
 	@media print {

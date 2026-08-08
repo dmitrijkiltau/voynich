@@ -1,48 +1,16 @@
 @font-face {
-  font-family: 'IM Fell English';
-  src: url('/fonts/IMFellEnglish-Regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'Lora';
+  src: url('/fonts/Lora-Variable.ttf') format('truetype');
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'IM Fell English';
-  src: url('/fonts/IMFellEnglish-Italic.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'Lora';
+  src: url('/fonts/Lora-Italic-Variable.ttf') format('truetype');
+  font-weight: 400 600;
   font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'IM Fell English SC';
-  src: url('/fonts/IMFellEnglishSC-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Crimson Text';
-  src: url('/fonts/CrimsonText-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Crimson Text';
-  src: url('/fonts/CrimsonText-Italic.ttf') format('truetype');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Crimson Text';
-  src: url('/fonts/CrimsonText-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -71,32 +39,64 @@
 }
 
 @font-face {
-  font-family: 'Courier Prime';
-  src: url('/fonts/CourierPrime-Regular.ttf') format('truetype');
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Courier Prime';
-  src: url('/fonts/CourierPrime-Italic.ttf') format('truetype');
-  font-weight: 400;
-  font-style: italic;
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Courier Prime';
-  src: url('/fonts/CourierPrime-Bold.ttf') format('truetype');
+  font-family: 'Inter';
+  src: url('/fonts/Inter-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Courier Prime';
-  src: url('/fonts/CourierPrime-BoldItalic.ttf') format('truetype');
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-BoldItalic.ttf') format('truetype');
   font-weight: 700;
   font-style: italic;
   font-display: swap;

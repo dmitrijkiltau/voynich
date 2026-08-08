@@ -16,7 +16,7 @@
   }
 </script>
 
-<footer class="page-footer">
+<footer class="page-footer content-width">
 	<div class="footer-actions">
 		<Button variant="outline" size="xs" onclick={() => goto(link('/decipherment-system#print'))} title={tt('footer.export.title')}>
 			{tt('footer.print')}
@@ -42,40 +42,38 @@
 
 <style>
 	.page-footer {
-		margin-top: 4rem;
-		padding-top: 2rem;
-		border-top: 1px solid var(--parch-dk);
+		padding: 2rem 1.8rem;
 		font-size: var(--text-xs);
 		color: var(--ink-f);
 		text-align: center;
 		line-height: 1.7;
 
 		& p { margin-bottom: .3rem; }
-	}
 
-	.footer-actions {
-		display: flex;
-		justify-content: center;
-		gap: .4rem;
-		margin-bottom: 1.2rem;
-	}
+		& .footer-actions {
+			display: flex;
+			justify-content: center;
+			gap: .4rem;
+			margin-bottom: 1.2rem;
 
-	.footer-ordering {
-		font-style: italic;
-		color: var(--ink-l);
-		margin-bottom: .6rem;
-	}
+			@media print {
+				display: none !important;
+			}
+		}
 
-	.legal-link {
-		display: inline-block;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		text-decoration: none;
+		& .footer-ordering {
+			font-style: italic;
+			color: var(--ink-l);
+			margin-bottom: .6rem;
+		}
 
-		&:hover { color: var(--ink); }
-	}
+		& .legal-link {
+			display: inline-block;
+			font-size: var(--text-xs);
+			color: var(--ink-f);
+			text-decoration: none;
 
-	@media print {
-		.footer-actions { display: none !important; }
+			&:hover { color: var(--ink); }
+		}
 	}
 </style>

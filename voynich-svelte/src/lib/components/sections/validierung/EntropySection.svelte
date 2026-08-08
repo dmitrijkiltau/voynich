@@ -86,8 +86,9 @@
 		font-size: var(--text-xs);
 		letter-spacing: .06em;
 		padding: .5rem 1rem;
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
 		color: var(--ink);
 		text-decoration: none;
 

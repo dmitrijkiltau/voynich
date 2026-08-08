@@ -8,7 +8,8 @@
 	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
 	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
-	import CardAccent from '$lib/components/CardAccent.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
 	const S = $derived(getStats(getLocale()));
@@ -34,17 +35,17 @@
 		backtest: S.backtestFraction,
 	})}
 >
-	<section class="methodik-intro">
+	<Section class="methodik-intro">
 		<p>{C.lead}</p>
 
 		<div class="intro-grid">
 			{#each C.blocks as item (item.title)}
-				<CardAccent title={item.title}>
+				<InfoCard title={item.title} tone="red">
 					<p>{@html item.desc}</p>
-				</CardAccent>
+				</InfoCard>
 			{/each}
 		</div>
-	</section>
+	</Section>
 
 	<MethodologySection />
 	<MappingSection onInsert={evaBar.insertChar} />
@@ -53,17 +54,17 @@
 </PageShell>
 
 <style>
-	.methodik-intro {
+	:global(.methodik-intro) {
 		margin-bottom: 3rem;
 		padding-bottom: 2rem;
-	}
 
-	.methodik-intro > p {
-		font-family: var(--font-serif);
-		font-size: var(--text-base);
-		color: var(--ink);
-		line-height: 1.65;
-		margin-bottom: 1.2rem;
+		& > p {
+			font-family: var(--font-serif);
+			font-size: var(--text-base);
+			color: var(--ink);
+			line-height: 1.65;
+			margin-bottom: 1.2rem;
+		}
 	}
 
 	.intro-grid {

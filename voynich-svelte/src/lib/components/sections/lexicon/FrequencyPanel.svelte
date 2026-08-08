@@ -1,5 +1,6 @@
 <script>
 	import Eva from '$lib/components/Eva.svelte';
+	import Button from '$lib/components/Button.svelte';
 	import { LEXICON } from '$lib';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { tt } from '$lib/i18n/locale.svelte.js';
@@ -102,15 +103,18 @@
 	<div class="sort-bar">
 		<span class="sort-label">{tt('freq.sort')}</span>
 		{#each sortFields() as key ('sort-field-' + key)}
-			<button
-				class="sort-btn"
-				class:sort-btn-active={sortField === key}
+			<Button
+				variant="default"
+				tone="primary"
+				size="xs"
+				active={sortField === key}
+				activeVariant="soft"
 				onclick={() => { sortField = key; }}
-			>{tt('freq.col.' + key)}</button>
+			>{tt('freq.col.' + key)}</Button>
 		{/each}
-		<button class="order-btn" onclick={toggleOrder} aria-label={tt('freq.toggleOrder')}>
+		<Button size="icon" variant="default" onclick={toggleOrder} aria-label={tt('freq.toggleOrder')}>
 			{sortOrder === 'desc' ? '↓' : '↑'}
-		</button>
+		</Button>
 	</div>
 </div>
 
@@ -183,6 +187,7 @@
 			font-family: var(--font-mono);
 			font-size: var(--text-sm);
 			border: 1px solid var(--border);
+			border-radius: var(--radius-sm);
 			background: var(--glass-lg);
 			color: var(--ink);
 		}
@@ -224,42 +229,42 @@
 		gap: .5rem;
 		padding: .3rem .5rem;
 		border-bottom: 1px solid var(--border);
-	}
 
-	.freq-item.rank-1 {
-		border-top: 2px solid var(--gold);
-	}
+		&.rank-1 {
+			border-top: 2px solid var(--gold);
 
-	.freq-item.rank-2 {
-		border-top: 2px solid var(--ink-l);
-	}
+			& .freq-rank {
+				color: var(--gold);
+				font-weight: 700;
+			}
+		}
 
-	.freq-item.rank-3 {
-		border-top: 2px solid var(--copper);
-	}
+		&.rank-2 {
+			border-top: 2px solid var(--ink-l);
 
-	.freq-rank {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		min-width: 2rem;
-		text-align: right;
-		flex-shrink: 0;
-	}
+			& .freq-rank {
+				color: var(--ink-l);
+				font-weight: 700;
+			}
+		}
 
-	.freq-item.rank-1 .freq-rank {
-		color: var(--gold);
-		font-weight: 700;
-	}
+		&.rank-3 {
+			border-top: 2px solid var(--copper);
 
-	.freq-item.rank-2 .freq-rank {
-		color: var(--ink-l);
-		font-weight: 700;
-	}
+			& .freq-rank {
+				color: var(--copper);
+				font-weight: 700;
+			}
+		}
 
-	.freq-item.rank-3 .freq-rank {
-		color: var(--copper);
-		font-weight: 700;
+		& .freq-rank {
+			font-family: var(--font-mono);
+			font-size: var(--text-mono);
+			color: var(--ink-f);
+			min-width: 2rem;
+			text-align: right;
+			flex-shrink: 0;
+		}
 	}
 
 	.freq-body {
@@ -277,7 +282,7 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
 		color: var(--ink-f);
-		background: var(--parch-d);
+		background: var(--parch-l);
 		padding: .05rem .45rem;
 		border-radius: var(--radius-sm);
 		white-space: nowrap;
@@ -304,7 +309,7 @@
 		}
 
 		&:hover :global(.eva) {
-			background: var(--tint-sm);
+			background: var(--tint-xs);
 		}
 
 		&:focus-visible {

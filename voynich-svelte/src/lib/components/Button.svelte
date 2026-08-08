@@ -2,10 +2,11 @@
   /**
    * @typedef {{
    *   variant?: 'default' | 'ghost' | 'outline' | 'filled' | 'link',
-   *   size?: '2xs' | 'xs' | 'sm' | 'md' | 'icon',
+   *   size?: '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'icon',
    *   shape?: 'default' | 'square' | 'pill',
    *   tone?: 'default' | 'primary' | 'danger' | 'success' | 'warning' | 'info',
    *   mono?: boolean,
+   *   dark?: boolean,
    *   active?: boolean,
    *   activeVariant?: 'filled' | 'outline' | 'soft' | 'accent-left',
    *   fullWidth?: boolean,
@@ -27,6 +28,7 @@
     shape = 'default',
     tone = 'default',
     mono = false,
+    dark = false,
     active = false,
     activeVariant = 'filled',
     fullWidth = false,
@@ -58,6 +60,7 @@
     const hasTone = variant === 'filled' || variant === 'outline' || (active && (activeVariant === 'filled' || activeVariant === 'soft' || activeVariant === 'outline'));
     if (hasTone) parts.push(`btn--${_toneColor}`);
     if (mono) parts.push('btn--mono');
+    if (dark) parts.push('btn--dark');
     if (active) parts.push('btn--active', `btn--active-${activeVariant}`);
     if (fullWidth) parts.push('btn--full');
     return [...parts, extraClass].join(' ');
@@ -94,15 +97,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .3rem;
+    gap: .5rem;
     white-space: nowrap;
     cursor: pointer;
     line-height: 1;
-    font-family: var(--font-smallcaps);
-    letter-spacing: .04em;
-    border: 1px solid var(--parch-dk);
-    background: color-mix(in srgb, var(--parch) 45%, transparent);
-    color: var(--ink-l);
+    font-family: var(--font-ui);
+    font-size: var(--text-btn);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border: 1px solid var(--parch-300);
+    border-radius: var(--radius-btn);
+    background: var(--parch-100);
+    color: var(--ink);
     transition: all var(--t-fast);
     user-select: none;
 
@@ -111,8 +118,8 @@
     }
 
     &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--parch) 90%, transparent);
-      border-color: var(--border);
+      background: var(--parch-300);
+      border-color: var(--parch-300);
       color: var(--ink);
     }
 
@@ -141,24 +148,25 @@
   /* ── Sizes ───────────────────────────────── */
 
   .btn--2xs {
-    padding: .15rem .3rem .1rem;
-    font-size: var(--text-xs);
+    padding: .25rem .625rem;
+    font-size: var(--text-2xs);
   }
 
   .btn--xs {
-    padding: .2rem .4rem .15rem;
-    font-size: var(--text-xs);
+    padding: .375rem .75rem;
+    font-size: var(--text-2xs);
   }
 
   .btn--sm {
-    padding: .3rem .4rem 0.2rem;
-    font-size: var(--text-xs);
+    padding: .5rem 1rem;
   }
 
   .btn--md {
-    padding: .4rem .65rem .35rem;
-    font-size: var(--text-xs);
-    letter-spacing: .06em;
+    padding: .625rem 1rem;
+  }
+
+  .btn--lg {
+    padding: .875rem 1.5rem;
   }
 
   .btn--icon {
@@ -185,22 +193,14 @@
 
   .btn--mono {
     font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    text-transform: none;
+    letter-spacing: 0;
   }
 
   /* ── Base Variants ───────────────────────── */
 
-  /* Default: subtle parchment tint */
-  .btn--default {
-    background: color-mix(in srgb, var(--parch) 45%, transparent);
-    border-color: var(--parch-dk);
-    color: var(--ink-l);
-  }
-
-  .btn--default:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--parch) 90%, transparent);
-    border-color: var(--border);
-    color: var(--ink);
-  }
+  /* Default variant needs no rule: it's identical to the base .btn look. */
 
   /* Ghost: minimal, transparent */
   .btn--ghost {
@@ -229,34 +229,30 @@
 
   /* Filled: solid color */
   .btn--filled {
-    color: var(--parch);
+    color: var(--parch-50);
     border-color: transparent;
+    box-shadow: var(--shadow-sm);
   }
 
   .btn--filled:hover:not(:disabled) {
-    filter: brightness(0.9);
-    color: var(--red);
+    filter: brightness(0.92);
+    color: var(--parch-50);
   }
 
-  /* Link: underline text */
+  /* Link: seal text, underline on hover */
   .btn--link {
     background: transparent;
     border-color: transparent;
-    color: var(--ink-f);
+    color: var(--red);
     padding: 0;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    font-family: var(--font-smallcaps);
   }
 
   .btn--link:hover:not(:disabled) {
-    color: var(--ink);
+    color: var(--red-dk);
     background: transparent;
     border-color: transparent;
-  }
-
-  .btn--link.btn--mono {
-    font-family: var(--font-mono);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* ── Tone colors (CSS variables for filled/outline) ──────────────── */
@@ -267,6 +263,11 @@
 
   .btn--red.btn--filled {
     background: var(--red);
+  }
+
+  .btn--red.btn--filled:hover:not(:disabled) {
+    filter: none;
+    background: var(--red-dk);
   }
 
   .btn--red.btn--outline {
@@ -338,12 +339,12 @@
   .btn--active-filled {
     background: var(--btn-tone, var(--red));
     border-color: var(--btn-tone, var(--red));
-    color: var(--parch);
+    color: var(--parch-50);
   }
 
   .btn--active-filled:hover:not(:disabled) {
-    filter: brightness(0.9);
-    color: var(--parch);
+    filter: brightness(0.92);
+    color: var(--parch-50);
   }
 
   .btn--active-outline {
@@ -382,28 +383,35 @@
     color: var(--btn-tone, var(--red));
   }
 
-  /* Default active (legacy compat) */
-  .btn--active.btn--default {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
-  }
+  /* ── Dark surface variant ─────────────────── */
 
-  .btn--active.btn--default:hover:not(:disabled) {
-    background: var(--red);
-    border-color: var(--red);
-    color: white;
-  }
+  .btn--dark {
+    &:focus-visible {
+      outline-color: color-mix(in srgb, var(--gold) 65%, var(--dark-text));
+    }
 
-  .btn--active.btn--ghost {
-    background: transparent;
-    border-color: transparent;
-    color: var(--ink);
-  }
+    &.btn--ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--dark-text-mid);
 
-  .btn--active.btn--ghost:hover:not(:disabled) {
-    background: transparent;
-    border-color: transparent;
-    color: var(--ink);
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--dark-text) 8%, transparent);
+        border-color: transparent;
+        color: var(--dark-text);
+      }
+    }
+
+    &.btn--active-soft {
+      background: color-mix(in srgb, var(--btn-tone, var(--gold)) 16%, transparent);
+      border-color: color-mix(in srgb, var(--btn-tone, var(--gold)) 45%, transparent);
+      color: color-mix(in srgb, var(--btn-tone, var(--gold)) 65%, var(--dark-text));
+
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--btn-tone, var(--gold)) 24%, transparent);
+        border-color: color-mix(in srgb, var(--btn-tone, var(--gold)) 60%, transparent);
+        color: color-mix(in srgb, var(--btn-tone, var(--gold)) 75%, var(--dark-text));
+      }
+    }
   }
 </style>

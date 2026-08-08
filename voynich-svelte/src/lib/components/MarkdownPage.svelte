@@ -2,6 +2,7 @@
 	import { pushState, replaceState } from '$app/navigation';
 	import { page } from '$app/stores';
 	import { tt } from '$lib/i18n/locale.svelte.js';
+	import Button from '$lib/components/Button.svelte';
 
 	/** @type {{ html: string, headings: Array<{depth: number, text: string, id: string}>, title: string, subtitle?: string, mdUrl: string }} */
 	let { html, headings, title, subtitle = '', mdUrl } = $props();
@@ -135,12 +136,12 @@
 		{/if}
 
 		<div class="sidebar-actions">
-			<button class="action-btn" onclick={() => window.print()} title={tt('footer.export.title')}>
+			<Button variant="outline" size="xs" fullWidth onclick={() => window.print()} title={tt('footer.export.title')}>
 				{tt('footer.print')}
-			</button>
-			<a class="action-btn" href={mdUrl} title={tt('md.markdownTitle')}>
+			</Button>
+			<Button variant="outline" size="xs" fullWidth href={mdUrl} title={tt('md.markdownTitle')}>
 				Markdown
-			</a>
+			</Button>
 		</div>
 	</aside>
 
@@ -170,7 +171,7 @@
 		top: 0;
 		height: 100dvh;
 		overflow-y: auto;
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-right: 1px solid var(--border);
 		display: flex;
 		flex-direction: column;
@@ -191,102 +192,80 @@
 
 			&.open { transform: translateX(0); }
 		}
-	}
 
-	.sidebar-brand {
-		padding: 0 1.4rem 1.4rem;
-		border-bottom: 1px solid var(--border);
-		margin-bottom: 1rem;
-		text-align: center;
+		& .sidebar-brand {
+			padding: 0 1.4rem 1.4rem;
+			border-bottom: 1px solid var(--border);
+			margin-bottom: 1rem;
+			text-align: center;
 
-		& .brand-kicker {
-			letter-spacing: .2em;
-			margin-bottom: .4rem;
+			& .brand-kicker {
+				letter-spacing: .2em;
+				margin-bottom: .4rem;
+			}
+
+			& .brand-name {
+				font-family: var(--font-display);
+				font-size: var(--text-base);
+				color: var(--red);
+				line-height: 1.3;
+			}
+
+			& .brand-sub {
+				font-family: var(--font-smallcaps);
+				font-size: var(--text-xs);
+				letter-spacing: .1em;
+				color: var(--ink-f);
+				margin-top: .25rem;
+			}
 		}
 
-		& .brand-name {
-			font-family: var(--font-display);
-			font-size: var(--text-base);
-			color: var(--red);
-			line-height: 1.3;
+		& .sidebar-nav {
+			display: flex;
+			flex-direction: column;
+			gap: .1rem;
+			padding: 0 .8rem;
+			flex: 1;
+			overflow-y: auto;
 		}
 
-		& .brand-sub {
+		& .nav-item {
+			display: block;
+			width: 100%;
+			text-align: left;
+			padding: .5rem .8rem;
 			font-family: var(--font-smallcaps);
 			font-size: var(--text-xs);
-			letter-spacing: .1em;
-			color: var(--ink-f);
-			margin-top: .25rem;
-		}
-	}
+			letter-spacing: .06em;
+			color: var(--ink-l);
+			border-left: 2px solid transparent;
+			border-radius: 0 var(--radius-md) var(--radius-md) 0;
+			cursor: pointer;
+			transition: all var(--t-norm);
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
 
-	.sidebar-nav {
-		display: flex;
-		flex-direction: column;
-		gap: .1rem;
-		padding: 0 .8rem;
-		flex: 1;
-		overflow-y: auto;
-	}
+			&:hover {
+				background: var(--tint-xs);
+				color: var(--ink);
+			}
 
-	.nav-item {
-		display: block;
-		width: 100%;
-		text-align: left;
-		padding: .5rem .8rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .06em;
-		color: var(--ink-l);
-		border-left: 2px solid transparent;
-		cursor: pointer;
-		transition: all var(--t-norm);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-
-		&:hover {
-			background: var(--tint-xs);
-			color: var(--ink);
+			&.active {
+				background: color-mix(in srgb, var(--red) 7%, transparent);
+				color: var(--red);
+				border-left-color: var(--red);
+				padding-left: .6rem;
+			}
 		}
 
-		&.active {
-			background: color-mix(in srgb, var(--red) 7%, transparent);
-			color: var(--red);
-			border-left-color: var(--red);
-			padding-left: .6rem;
-		}
-	}
-
-	.sidebar-actions {
-		display: flex;
-		flex-direction: column;
-		gap: .4rem;
-		padding: 1rem 1rem 0;
-		border-top: 1px solid var(--parch-dk);
-		margin-top: auto;
-	}
-
-	.action-btn {
-		display: block;
-		width: 100%;
-		padding: .45rem .8rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .12em;
-		text-transform: uppercase;
-		color: var(--ink-f);
-		border: 1px solid var(--parch-dk);
-		background: var(--glass-sm);
-		cursor: pointer;
-		transition: all var(--t-norm);
-		text-align: center;
-		text-decoration: none;
-
-		&:hover {
-			background: color-mix(in srgb, var(--parch) 70%, transparent);
-			color: var(--ink);
-			border-color: var(--border);
+		& .sidebar-actions {
+			display: flex;
+			flex-direction: column;
+			gap: .4rem;
+			padding: 1rem 1rem 0;
+			border-top: 1px solid var(--parch-dk);
+			margin-top: auto;
 		}
 	}
 
@@ -300,7 +279,7 @@
 		right: 0;
 		height: var(--nav-h);
 		z-index: var(--z-nav);
-		background: var(--parch-d);
+		background: var(--parch-l);
 		border-bottom: 1px solid var(--border);
 		align-items: center;
 		padding: 0 1rem;
@@ -328,6 +307,7 @@
 			font-size: var(--text-base);
 			color: var(--ink-l);
 			border: 1px solid var(--parch-dk);
+			border-radius: var(--radius-full);
 			background: var(--glass-md);
 			cursor: pointer;
 			transition: all var(--t-norm);
@@ -367,7 +347,7 @@
 	.main-content :global(h1) {
 		font-family: var(--font-display);
 		font-size: var(--text-2xl);
-		font-weight: 400;
+		font-weight: 700;
 		color: var(--red);
 		line-height: 1.2;
 		margin: 0 0 1.2rem;
@@ -381,7 +361,7 @@
 	.main-content :global(h2) {
 		font-family: var(--font-display);
 		font-size: var(--text-xl);
-		font-weight: 400;
+		font-weight: 700;
 		color: var(--ink);
 		margin: 3rem 0 1rem;
 		padding-bottom: .35rem;

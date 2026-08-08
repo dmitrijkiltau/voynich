@@ -77,10 +77,10 @@
   {#if folioData?.scanUrl || tr}
     <div class="folio-detail-bar">
       {#if folioData?.scanUrl}
-        <a class="action-btn" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">{C.scanLink}</a>
+        <a class="folio-link" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">{C.scanLink}</a>
       {/if}
       {#if tr}
-        <a class="action-btn action-btn--tr" href={tr} target="_blank" rel="noopener noreferrer">{C.transcriptionLink}</a>
+        <a class="folio-link folio-link--tr" href={tr} target="_blank" rel="noopener noreferrer">{C.transcriptionLink}</a>
       {/if}
     </div>
   {/if}
@@ -251,7 +251,7 @@
       border-bottom: 1px solid var(--parch-dk);
     }
 
-    & .action-btn {
+    & .folio-link {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
       padding: 2px 8px;
@@ -263,7 +263,7 @@
 
       &:hover { background: color-mix(in srgb, var(--gold) 28%, var(--parch)); color: var(--ink); }
 
-      &.action-btn--tr {
+      &.folio-link--tr {
         border-color: color-mix(in srgb, var(--border) 80%, transparent);
         background: color-mix(in srgb, var(--parch-d) 80%, var(--parch));
 

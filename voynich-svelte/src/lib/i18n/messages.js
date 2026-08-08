@@ -38,6 +38,7 @@ export const MESSAGES = {
 
 	// ── Header / search ──────────────────────────────────────────
 	'header.nav': { en: 'Main navigation', de: 'Hauptnavigation' },
+	'header.brand.tagline': { en: 'Research Framework', de: 'Forschungs-Framework' },
 	'header.search': { en: 'Search', de: 'Suche' },
 	'header.search.open': { en: 'Open search', de: 'Suche öffnen' },
 	'header.nav.toggle': { en: 'Toggle navigation', de: 'Navigation öffnen/schließen' },
@@ -117,6 +118,7 @@ export const MESSAGES = {
 		de: 'Voynich-Manuskript Folio {id} — Transkription, Übersetzung und Analyse.',
 	},
 	'folio.title': { en: 'Folio {id} · {brand}', de: 'Folio {id} · {brand}' },
+	'folio.preview.open': { en: 'Open folio', de: 'Folio öffnen' },
 
 	// ── Folio image viewer ───────────────────────────────────────
 	'viewer.loading': { en: 'Loading image …', de: 'Lade Bild …' },

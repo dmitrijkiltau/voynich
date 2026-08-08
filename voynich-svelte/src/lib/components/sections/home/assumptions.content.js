@@ -5,6 +5,7 @@
 export const ASSUMPTIONS_CONTENT = {
   de: {
     title: 'Grundannahmen des Entzifferungssystems',
+    description: 'Die methodischen Leitplanken, auf denen das gesamte Entzifferungssystem aufbaut — von der Grundhypothese bis zur botanischen Prüfmethode.',
     cards: [
       {
         title: 'Grundhypothese',
@@ -30,6 +31,7 @@ export const ASSUMPTIONS_CONTENT = {
   },
   en: {
     title: 'Core assumptions of the decipherment system',
+    description: 'The methodological guardrails underlying the entire decipherment system — from the core hypothesis to the botanical verification method.',
     cards: [
       {
         title: 'Underlying hypothesis',

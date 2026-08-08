@@ -5,6 +5,7 @@
 export const HISTORY_CONTENT = {
   de: {
     title: 'Geschichte des Manuskripts',
+    description: 'Von den Pergamentwerkstätten des 15. Jahrhunderts bis zur digitalen Analyse im 21. Jahrhundert.',
     milestones: [
       {
         years: '1404–1438',
@@ -31,7 +32,7 @@ export const HISTORY_CONTENT = {
           'Nach Voynichs Tod verbleibt das Manuskript zunächst bei Ethel Voynich, später im Nachlass ihrer Sekretärin, bevor es über den Antiquar H. P. Kraus weitergegeben wird.',
       },
       {
-        years: '1969 bis heute',
+        years: '1969–heute',
         title: 'Beinecke Library, Yale',
         textHtml:
           'Übergabe an die Beinecke Rare Book & Manuscript Library der Yale University. Die digitalisierten Seiten zählen seither zu den meistaufgerufenen Beständen der Bibliothek — entziffert ist der Text bis heute nicht.',
@@ -40,6 +41,7 @@ export const HISTORY_CONTENT = {
   },
   en: {
     title: 'History of the manuscript',
+    description: 'From 15th-century parchment workshops to digital analysis in the 21st century.',
     milestones: [
       {
         years: '1404–1438',
@@ -66,7 +68,7 @@ export const HISTORY_CONTENT = {
           'After Voynich\u2019s death the manuscript stays first with Ethel Voynich, later in the estate of her secretary, before being passed on through the antiquarian H. P. Kraus.',
       },
       {
-        years: '1969 to today',
+        years: '1969–today',
         title: 'Beinecke Library, Yale',
         textHtml:
           'Transfer to the Beinecke Rare Book & Manuscript Library at Yale University. The digitized pages have since counted among the library\u2019s most-viewed holdings — the text remains undeciphered to this day.',
