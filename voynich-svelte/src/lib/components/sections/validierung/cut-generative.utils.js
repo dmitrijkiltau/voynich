@@ -38,7 +38,7 @@ import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
  * by the now-independent k-/d- prefixes instead of a fused compound.
  * R3/R4: word-initial y-/t- are mechanical verb prefixes (GRAMMAR_PREFIXES) — stripped
  * position-exactly, R41-constrained, and glossed as Imperfekt (יְ/תָּ) in every reading. */
-export const FORMALIZED_RULES = ['R1', 'R2', 'R3', 'R4', 'R40', 'R41', 'R45', 'R65', 'D1/D2'];
+export const FORMALIZED_RULES = ['R1', 'R2', 'R3', 'R4', 'R40', 'R41', 'R45', 'R65', 'D1-D2'];
 
 const PREFIX_GLOSS = new Map(
 	GRAMMAR_PREFIXES.filter(p => p.mechanical).flatMap(p => p.surfaceForms.map(sf => [sf, p.heb ?? sf]))

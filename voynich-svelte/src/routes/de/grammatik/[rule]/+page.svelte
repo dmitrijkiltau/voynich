@@ -57,7 +57,6 @@
 			<DetailHeader kicker="Regel">
 				{#snippet badges()}
 					{#if rule().corpus}<Chip corpus={rule().corpus}>{rule().corpus}</Chip>{/if}
-					{#if rule().status === 'kandidat'}<span class="badge badge--candidate">Kandidat</span>{/if}
 				{/snippet}
 
 				<h1 class="rule-id">{rule().id}</h1>
@@ -154,9 +153,10 @@
 
 <style>
 	.rule-id {
-		font-family: var(--font-mono);
+		font-family: var(--font-display);
 		font-size: var(--text-2xl);
-		font-weight: bold;
+		font-weight: 700;
+		letter-spacing: .04em;
 		color: var(--red);
 		margin: 0 0 .55rem;
 	}

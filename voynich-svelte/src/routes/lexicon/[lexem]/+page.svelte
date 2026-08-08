@@ -5,6 +5,7 @@
 	import DetailHeader from '$lib/components/DetailHeader.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import Chip from '$lib/components/Chip.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { onMount } from 'svelte';
 	import { toStars, starRating } from '$lib';
@@ -120,9 +121,6 @@
 		{#if entry()}
 			<DetailHeader kicker={tt('lexPage.title')}>
 				{#snippet badges()}
-					{#if entry().candidate}
-						<span class="badge badge--candidate">{tt('lexPage.candidate')}</span>
-					{/if}
 					{#if entry().uncertain}
 						<span class="badge badge--uncertain" title={tt('lexPage.uncertain')}>?</span>
 					{/if}
@@ -157,7 +155,7 @@
 
 	{#if entry()}
 	<Section tint={sectionTint().get('stats')}>
-		<StatGrid items={[
+		<StatGrid tone="light" items={[
 			{ value: toStars(entry().confidenceStars), label: tt('lexPage.confidence'), small: true, title: starRating(entry().confidenceStars) },
 			{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
 			{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
@@ -240,7 +238,7 @@
 				{#each freqGroups() as group (group.title)}
 					<div class="stat-group">
 						<h3 class="stat-group-title">{group.title}</h3>
-						<StatGrid compact items={group.rows.map((row) => ({ value: row.value.toLocaleString(), label: row.label }))} />
+						<StatGrid compact tone="light" items={group.rows.map((row) => ({ value: row.value.toLocaleString(), label: row.label }))} />
 					</div>
 				{/each}
 			</div>
@@ -249,7 +247,7 @@
 
 	{#if data.backtest}
 		<Section title={tt('lexPage.backtestPrediction')} position="left" tint={sectionTint().get('backtest')}>
-			<div class="card">
+			<InfoCard>
 				<div class="backtest-header">
 					<Chip variant={data.backtest.type === 'I' ? 'red' : 'blue'}>
 						{tt('lexPage.type')} {data.backtest.type}
@@ -300,7 +298,7 @@
 						{/each}
 					</div>
 				{/if}
-			</div>
+			</InfoCard>
 		</Section>
 	{/if}
 
@@ -308,8 +306,7 @@
 		<Section title={tt('lexPage.neighbors')} position="left" tint={sectionTint().get('neighbors')}>
 			<p class="section-intro">{tt('lexPage.neighborsIntro')}</p>
 			<div class="card-row">
-				<div class="card">
-					<h3 class="card-title">{tt('lexPage.leftNeighbors')}</h3>
+				<InfoCard title={tt('lexPage.leftNeighbors')} tone="light">
 					<div class="neighbor-list">
 						{#each neighbors.left as n (n.word)}
 							<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
@@ -319,9 +316,8 @@
 							</svelte:element>
 						{/each}
 					</div>
-				</div>
-				<div class="card">
-					<h3 class="card-title">{tt('lexPage.rightNeighbors')}</h3>
+				</InfoCard>
+				<InfoCard title={tt('lexPage.rightNeighbors')} tone="light">
 					<div class="neighbor-list">
 						{#each neighbors.right as n (n.word)}
 							<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
@@ -331,7 +327,7 @@
 							</svelte:element>
 						{/each}
 					</div>
-				</div>
+				</InfoCard>
 			</div>
 		</Section>
 	{/if}
@@ -342,7 +338,7 @@
 				{#if data.segmentation.asPrefix}
 					<div class="stat-group">
 						<h3 class="stat-group-title">{tt('lexPage.asPrefix')}</h3>
-						<StatGrid items={[
+						<StatGrid tone="light" items={[
 							{ value: data.segmentation.asPrefix.confirmed ? tt('lexPage.confirmed') : tt('lexPage.candidate'), label: tt('lexPage.status'), small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
 							{ value: data.segmentation.asPrefix.support, label: tt('lexPage.support') },
 							{ value: data.segmentation.asPrefix.branchingFactor, label: 'Branching Factor' },
@@ -353,7 +349,7 @@
 				{#if data.segmentation.asSuffix}
 					<div class="stat-group">
 						<h3 class="stat-group-title">{tt('lexPage.asSuffix')}</h3>
-						<StatGrid items={[
+						<StatGrid tone="light" items={[
 							{ value: data.segmentation.asSuffix.confirmed ? tt('lexPage.confirmed') : tt('lexPage.candidate'), label: tt('lexPage.status'), small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
 							{ value: data.segmentation.asSuffix.support, label: tt('lexPage.support') },
 							{ value: data.segmentation.asSuffix.branchingFactor, label: 'Branching Factor' },
@@ -364,8 +360,7 @@
 
 			{#if data.segmentation.stemCluster}
 				<div class="card-row card-row--single">
-					<div class="card">
-						<h3 class="card-title">{tt('lexPage.stemCluster')}</h3>
+					<InfoCard title={tt('lexPage.stemCluster')}>
 						<dl class="detail-list">
 							<dt>{tt('lexPage.stems')}</dt>
 							<dd class="seg-stems">
@@ -385,7 +380,7 @@
 							<dt>{tt('lexPage.totalSupport')}</dt>
 							<dd>{data.segmentation.stemCluster.totalSupport}</dd>
 						</dl>
-					</div>
+					</InfoCard>
 				</div>
 			{/if}
 		</Section>
@@ -399,7 +394,7 @@
 
 	{#if data.alias}
 		<Section title={tt('lexPage.alias')} position="left" tint={sectionTint().get('alias')}>
-			<div class="card">
+			<InfoCard>
 				<dl class="detail-list">
 					{#if data.alias.aliasFor}
 						<dt>{tt('lexPage.aliasOf')}</dt>
@@ -415,7 +410,7 @@
 						</dd>
 					{/if}
 				</dl>
-			</div>
+			</InfoCard>
 		</Section>
 	{/if}
 
@@ -492,12 +487,11 @@
 	/* ── Header ──────────────────────────────────────────── */
 
 	h1 {
-		margin: 0 0 .55rem;
-
 		& :global(.eva) {
 			font-family: var(--font-display);
 			font-size: var(--text-2xl);
-			font-weight: 400;
+			font-weight: 700;
+			line-height: 1;
 			color: var(--red);
 			background: none;
 			padding: 0;
@@ -551,20 +545,6 @@
 		@media (min-width: 641px) {
 			grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
 		}
-	}
-
-	.card {
-		padding: 1.25rem 1.5rem;
-		border: 1px solid var(--parch-dk);
-		background: var(--parch-d);
-	}
-
-	.card-title {
-		letter-spacing: .18em;
-		margin-top: 0;
-		margin-bottom: .8rem;
-		padding-bottom: .4rem;
-		border-bottom: 1px solid var(--parch-dk);
 	}
 
 	.card-subtitle {

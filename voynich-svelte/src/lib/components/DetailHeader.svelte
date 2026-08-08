@@ -63,11 +63,6 @@
 			letter-spacing: .08em;
 		}
 
-		& .badge--candidate {
-			color: var(--gold);
-			border: 1px solid var(--gold);
-		}
-
 		& .badge--uncertain {
 			color: var(--ink-f);
 			border: 1px solid var(--parch-dk);

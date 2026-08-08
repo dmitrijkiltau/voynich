@@ -308,7 +308,7 @@ export const RULES = [
     confidenceStars: 3,
   },
   {
-    id: 'D1/D2',
+    id: 'D1-D2',
     candidate: true,
     corpus: 'AB',
     focus: '⚠ <strong>Phonotaktische Warnsignale</strong> (Warnsystem, kein Hard Stop)',
