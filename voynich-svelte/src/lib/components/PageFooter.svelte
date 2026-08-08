@@ -42,7 +42,7 @@
 
 <style>
 	.page-footer {
-		padding: 2rem 1.8rem;
+		padding: 2rem 1.8rem 5rem;
 		font-size: var(--text-xs);
 		color: var(--ink-f);
 		text-align: center;
