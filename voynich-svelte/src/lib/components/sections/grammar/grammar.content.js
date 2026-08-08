@@ -1,17 +1,18 @@
 export const GRAMMAR_CONTENT = {
   title: 'Grammatik — Präfixe, Suffixe & Schemata',
   intro: 'Die wichtigsten morphologischen Regeln für das Lesen von EVA-Sequenzen.',
-  prefixSystem: {
-    title: 'Präfix-System',
-    filterHint: '— Zeile anklicken filtert Lexikon',
-  },
-  suffixSystem: {
-    title: 'Suffix-System',
-    filterHint: '— Zeile anklicken filtert Lexikon',
+  tabs: {
+    prefix: 'Präfix-System',
+    suffix: 'Suffix-System',
+    schemata: 'Schemata',
   },
   verbParadigm: {
     title: 'Verb-Paradigma y+k+[Terminus] — 6 bestätigt + 1 Kandidat ★★ provisorisch (f16r, R43)',
     intro: 'Alle klinischen Ankerbegriffe erhalten eine Verbform durch Präfix-Schichtung <span class="eva">y</span> + <span class="eva">k</span> + Terminus (fünf positiv, ein negativ, ein Kandidat):',
+    legend: {
+      negative: 'Negativ (ungünstige Prognose)',
+      candidate: 'Kandidat — provisorisch, geringe Beleglage',
+    },
   },
   prognosisA: {
     title: 'Prognose-Schema Quire A (Kräuter, Spr. A)',
@@ -35,15 +36,17 @@ export const GRAMMAR_CONTENT = {
       prognosis: 'Prognose (Tod/Heilung)',
     },
   },
-  filterTitle: (/** @type {string} */ eva) => `Im Lexikon nach „${eva}“ filtern`,
   columns: {
+    eva:        'EVA',
     evaPrefix:  'EVA-Präfix',
-    evaSuffix:  'EVA-Suffix',
     heb:        'Hebräisch',
-    fn:         'Funktion',
+    fn:         'Kernfunktion',
     example:    'Beispiel',
     confidence: 'Konf.',
     de:         'Bedeutung',
     folio:      'Erstbeleg',
+  },
+  detail: {
+    example: 'Beispiel-Übersetzung',
   },
 };
