@@ -10,6 +10,7 @@
 	import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
 	import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
 	import WordLengthSection from '$lib/components/sections/validierung/WordLengthSection.svelte';
+	import SlotGrammarSection from '$lib/components/sections/validierung/SlotGrammarSection.svelte';
 	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import DataTable from '$lib/components/DataTable.svelte';
@@ -26,6 +27,7 @@
 	/** @type {Record<string, ValidationStatus>} */
 	let statuses = $state({
 		'word-length': { level: 'neutral', label: '—' },
+		'slot-grammar': { level: 'neutral', label: '—' },
 		'entropy': { level: 'neutral', label: '—' },
 	});
 
@@ -172,6 +174,7 @@
 			{#if visibleIds.has('edge-check')}<EdgeCheckSection onStatus={statusHandler('edge-check')} />{/if}
 			{#if visibleIds.has('gibberish')}<GibberishSection onStatus={statusHandler('gibberish')} />{/if}
 			{#if visibleIds.has('word-length')}<WordLengthSection />{/if}
+			{#if visibleIds.has('slot-grammar')}<SlotGrammarSection />{/if}
 			{#if visibleIds.has('entropy')}<EntropySection />{/if}
 			{#if visibleIds.has('open-problems')}<OpenProblemsSection onStatus={statusHandler('open-problems')} />{/if}
 		{/if}

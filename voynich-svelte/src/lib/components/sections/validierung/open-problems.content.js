@@ -29,6 +29,7 @@ export const OPEN_PROBLEMS_CONTENT = {
       'geprüft/entlastet': 'geprüft / entlastet',
     },
     op1LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung#word-length">Wortlängen-Validierung</a>.',
+    op2LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung#slot-grammar">Slot-Grammatik-Audit</a>.',
     op3LinkHtml: 'Kennzahlen, Tabelle und Methode: <a href="/validierung#entropy">Entropie-Audit</a>.',
     op4CtaTitle: 'Aufruf zur Blindvalidierung',
     op4CtaHtml:
@@ -71,6 +72,7 @@ export const OPEN_PROBLEMS_CONTENT = {
       'geprüft/entlastet': 'checked / cleared',
     },
     op1LinkHtml: 'Key figures, tables and method: <a href="/validation#word-length">Word-length validation</a>.',
+    op2LinkHtml: 'Key figures, tables and method: <a href="/validation#slot-grammar">Slot-grammar audit</a>.',
     op3LinkHtml: 'Key figures, table and method: <a href="/validation#entropy">Entropy audit</a>.',
     op4CtaTitle: 'Call for blind validation',
     op4CtaHtml:

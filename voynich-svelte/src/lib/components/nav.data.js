@@ -44,6 +44,7 @@ const NAV_TREE_RAW = [
 			{ labelKey: 'nav.validation-edge-check', href: '/validation#edge-check' },
 			{ labelKey: 'nav.validation-gibberish', href: '/validation#gibberish' },
 			{ labelKey: 'nav.validation-word-length', href: '/validation#word-length' },
+			{ labelKey: 'nav.validation-slot-grammar', href: '/validation#slot-grammar' },
 			{ labelKey: 'nav.validation-entropy', href: '/validation#entropy' },
 			{ labelKey: 'nav.validation-open-problems', href: '/validation#open-problems' },
 		],

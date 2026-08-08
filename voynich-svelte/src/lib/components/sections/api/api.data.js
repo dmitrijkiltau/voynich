@@ -238,6 +238,65 @@ export const API_CATEGORIES = [
 				],
 			},
 			{
+				id: 'api-slot-grammar',
+				method: 'GET',
+				path: '/api/slot-grammar',
+				short: { en: 'OP2 slot-grammar audit (saved results)', de: 'OP2-Slot-Grammatik-Audit (gespeicherte Ergebnisse)' },
+				descHtml: {
+					en: 'Returns the <strong>saved results of the OP2 slot-grammar audit</strong>: how strongly EVA glyphs are bound to word positions (INI/MED/FIN), on the glyph level (<code>I(Glyph;Position)</code>) and, length-stratified, on the word/root level — calibrated against two independent Hebrew references, Biblical Hebrew (WLC) and Mishnaic Hebrew (Sefaria, the project\'s core-hypothesis target language). Includes a second, independent measure (restrictiveness of a formal slot-constraint model) for cross-checking. Measured with the reproducible slot toolkit (<code>op2_slots.py</code>, <code>op2_model.py</code>, <code>op2_mishnah.py</code> among others) — <strong>static measurements, not computed live</strong>. Key finding: word-level binding is 2.4–2.5× the Hebrew references and robust across both measures; root-level binding is unsettled — mutual information and restrictiveness disagree there. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
+					de: 'Liefert die <strong>gespeicherten Ergebnisse des OP2-Slot-Grammatik-Audits</strong>: wie stark EVA-Glyphen an Wortpositionen gebunden sind (INI/MED/FIN), auf Glyphebene (<code>I(Glyph;Position)</code>) und, längen-stratifiziert, auf Wort-/Wurzelebene — kalibriert gegen zwei unabhängige hebräische Referenzen, Biblisches Hebräisch (WLC) und Mischna-Hebräisch (Sefaria, die Zielsprache der Grundhypothese). Enthält zusätzlich ein zweites, unabhängiges Maß (Restriktivität eines formalen Slot-Constraint-Modells) zur Gegenprobe. Gemessen mit dem reproduzierbaren Slot-Toolkit (<code>op2_slots.py</code>, <code>op2_model.py</code>, <code>op2_mishnah.py</code> u. a.) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Die Wortebenen-Bindung liegt beim 2,4- bis 2,5-Fachen der hebräischen Referenzen und ist über beide Maße robust; die Wurzelebene ist nicht entschieden — MI und Restriktivität widersprechen sich dort. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+				},
+				responseExample: {
+					version: '9.10.0',
+					title: 'Slot-Grammatik-Positionsbindung (OP2-Audit)',
+					method: 'Methode: Glyph = Einheit der projekteigenen Mapping-Tabelle (longest-match-first) …',
+					headline: [
+						{ value: '0,713 bit', label: 'I(Glyph;Position), Glyphebene' },
+						{ value: '2,4–2,5×', label: 'Faktor Voynich/Referenz, Wortebene' },
+						{ value: '41,7 %', label: 'Restriktivität Volltoken (Mischna 68,6 %)' },
+						{ value: 'offen', label: 'Wurzelebene — MI und Restriktivität widersprüchlich' },
+					],
+					glyphPositions: {
+						columns: ['Glyph', 'Gruppe', 'N', 'INI %', 'MED %', 'FIN %', 'KL (bit)'],
+						rows: [
+							{ glyph: 'q', group: 'cons', n: 5025, ini: '99,4', med: '0,6', fin: '0,0', kl: '2,074', single: 'INI' },
+							{ glyph: 'aiin', group: 'compound', n: 1859, ini: '0,1', med: '0,8', fin: '99,1', kl: '2,044', single: 'FIN' },
+							{ glyph: 'e', group: 'vowel', n: 8893, ini: '0,5', med: '99,1', fin: '0,3', kl: '0,806', single: 'MED' },
+						],
+						note: 'I(Glyph;Position) = 0,713 bit bei H(Pos) = 1,450 bit …',
+					},
+					miStrata: {
+						columns: ['Länge', 'Voyn. voll', 'Voyn. Wz.', 'Misch. voll', 'Misch. Wz.', 'WLC voll', 'WLC Wz.'],
+						rows: [
+							{ length: '3', voynFull: '0,871', voynRoot: '0,833', mishFull: '0,313', mishRoot: '0,397', wlcFull: '0,326', wlcRoot: '0,318' },
+							{ length: 'gepoolt', voynFull: '0,785', voynRoot: '0,685', mishFull: '0,323', mishRoot: '0,368', wlcFull: '0,312', wlcRoot: '0,294', pooled: true },
+						],
+						note: 'Faktor Voynich/Mischna: Vollwort 2,43× · Wurzel 1,86× …',
+					},
+					restrictiveness: {
+						columns: ['Ebene', 'n', 'Cov %', 'Restr %', 'Cov/Restr'],
+						rows: [
+							{ label: 'Voynich Volltoken', n: '27 493', cov: '98,9', restr: '41,7', ratio: '2,37', highlight: 'voynich' },
+							{ label: 'Mischna Vollwörter', n: '162 094', cov: '100,0', restr: '68,6', ratio: '1,46', highlight: 'ref' },
+						],
+						note: 'Restriktivität = Durchlassquote zufälliger Umstellungen desselben Glyph-Multisets …',
+					},
+					sources: [
+						{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' },
+						{ name: 'Mischna, Vilna-Ausgabe 1913 (Sefaria-Export)', license: 'Text: Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
+					],
+					toolkit: {
+						name: 'Slot-Toolkit',
+						downloadUrl: 'https://voynich.kiltau.com/downloads/slot-validation.zip',
+						scripts: ['op2_slots.py', 'op2_strip.py', 'op2_hebrew.py', 'op2_hebrew2.py', 'op2_fix.py', 'op2_mishnah.py', 'op2_model.py', 'op2_ch.py', 'stolfi.py', 'cut.py'],
+						note: 'Reproduzierbare Analyse (op2_*.py); WLC- und Mischna-Referenzkorpora nicht enthalten — Download per Skript (fetch_wlc_zip.py, fetch_mishnah.py), siehe Toolkit-README.',
+					},
+				},
+				examples: [
+					{ label: { en: 'Fetch saved OP2 slot-grammar metrics', de: 'Gespeicherte OP2-Slot-Grammatik-Kennzahlen abrufen' }, code: 'curl http://localhost:5173/api/slot-grammar' },
+				],
+			},
+			{
 				id: 'api-gibberish-protocol',
 				method: 'GET',
 				path: '/api/gibberish/protocol',

@@ -1,0 +1,550 @@
+{
+ "voynich_full": {
+  "n": 27493,
+  "glyphs": 30,
+  "mean_slots": 2.2333333333333334,
+  "coverage": 0.9893791146837376,
+  "restrictiveness": 0.41744262175826574,
+  "ratio": 2.3700960637811224,
+  "grammar": {
+   "a": [
+    "INI",
+    "MED"
+   ],
+   "ai": [
+    "INI",
+    "MED"
+   ],
+   "aiin": [
+    "FIN"
+   ],
+   "c": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "cfh": [
+    "INI",
+    "MED"
+   ],
+   "ch": [
+    "INI",
+    "MED"
+   ],
+   "ckh": [
+    "INI",
+    "MED"
+   ],
+   "cph": [
+    "INI",
+    "MED"
+   ],
+   "cth": [
+    "INI",
+    "MED"
+   ],
+   "d": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "e": [
+    "MED"
+   ],
+   "ee": [
+    "INI",
+    "MED"
+   ],
+   "f": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "g": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "h": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "i": [
+    "INI",
+    "MED"
+   ],
+   "ii": [
+    "MED"
+   ],
+   "k": [
+    "INI",
+    "MED"
+   ],
+   "l": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "m": [
+    "FIN",
+    "MED"
+   ],
+   "n": [
+    "FIN",
+    "MED"
+   ],
+   "o": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "oo": [
+    "INI",
+    "MED"
+   ],
+   "p": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "q": [
+    "INI"
+   ],
+   "r": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "s": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "sh": [
+    "INI",
+    "MED"
+   ],
+   "t": [
+    "INI",
+    "MED"
+   ],
+   "y": [
+    "FIN",
+    "INI",
+    "MED"
+   ]
+  }
+ },
+ "voynich_root": {
+  "n": 6464,
+  "glyphs": 30,
+  "mean_slots": 2.533333333333333,
+  "coverage": 0.9989170792079208,
+  "restrictiveness": 0.8824644183168316,
+  "ratio": 1.1319630100363764,
+  "grammar": {
+   "a": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ai": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "aiin": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "c": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "cfh": [
+    "FIN",
+    "MED"
+   ],
+   "ch": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ckh": [
+    "FIN",
+    "MED"
+   ],
+   "cph": [
+    "FIN",
+    "MED"
+   ],
+   "cth": [
+    "FIN",
+    "MED"
+   ],
+   "d": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "e": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ee": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "f": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "g": [
+    "FIN"
+   ],
+   "h": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "i": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ii": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "k": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "l": [
+    "FIN",
+    "MED"
+   ],
+   "m": [
+    "FIN",
+    "MED"
+   ],
+   "n": [
+    "FIN",
+    "MED"
+   ],
+   "o": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "oo": [
+    "FIN",
+    "MED"
+   ],
+   "p": [
+    "FIN",
+    "MED"
+   ],
+   "q": [
+    "INI",
+    "MED"
+   ],
+   "r": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "s": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "sh": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "t": [
+    "FIN",
+    "MED"
+   ],
+   "y": [
+    "FIN",
+    "MED"
+   ]
+  }
+ },
+ "hebrew_full": {
+  "n": 257447,
+  "glyphs": 27,
+  "mean_slots": 2.4444444444444446,
+  "coverage": 0.9999961157053685,
+  "restrictiveness": 0.7027077417876301,
+  "ratio": 1.4230611906472832,
+  "grammar": {
+   "א": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ב": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ג": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ד": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ה": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ו": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ז": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ח": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ט": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "י": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ך": [
+    "FIN"
+   ],
+   "כ": [
+    "INI",
+    "MED"
+   ],
+   "ל": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ם": [
+    "FIN"
+   ],
+   "מ": [
+    "INI",
+    "MED"
+   ],
+   "ן": [
+    "FIN"
+   ],
+   "נ": [
+    "INI",
+    "MED"
+   ],
+   "ס": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ע": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ף": [
+    "FIN"
+   ],
+   "פ": [
+    "INI",
+    "MED"
+   ],
+   "ץ": [
+    "FIN"
+   ],
+   "צ": [
+    "INI",
+    "MED"
+   ],
+   "ק": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ר": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ש": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ת": [
+    "FIN",
+    "INI",
+    "MED"
+   ]
+  }
+ },
+ "hebrew_root": {
+  "n": 217062,
+  "glyphs": 27,
+  "mean_slots": 2.6296296296296298,
+  "coverage": 0.9999953930213488,
+  "restrictiveness": 0.8501911896140273,
+  "ratio": 1.1762006066839272,
+  "grammar": {
+   "א": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ב": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ג": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ד": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ה": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ו": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ז": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ח": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ט": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "י": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ך": [
+    "FIN"
+   ],
+   "כ": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ל": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ם": [
+    "FIN"
+   ],
+   "מ": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ן": [
+    "FIN"
+   ],
+   "נ": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ס": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ע": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ף": [
+    "FIN"
+   ],
+   "פ": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ץ": [
+    "FIN"
+   ],
+   "צ": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ק": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ר": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ש": [
+    "FIN",
+    "INI",
+    "MED"
+   ],
+   "ת": [
+    "FIN",
+    "INI",
+    "MED"
+   ]
+  }
+ }
+}

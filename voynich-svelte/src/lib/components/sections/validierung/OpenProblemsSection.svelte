@@ -72,6 +72,9 @@
 							{#if p.id === 'OP1'}
 								<p class="op1-link">{@html C.op1LinkHtml}</p>
 							{/if}
+							{#if p.id === 'OP2'}
+								<p class="op1-link">{@html C.op2LinkHtml}</p>
+							{/if}
 							{#if p.id === 'OP3'}
 								<p class="op1-link">{@html C.op3LinkHtml}</p>
 							{/if}

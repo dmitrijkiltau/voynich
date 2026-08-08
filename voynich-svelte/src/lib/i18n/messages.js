@@ -33,6 +33,7 @@ export const MESSAGES = {
 	'nav.validation-edge-check': { en: 'Edge check', de: 'Edge-Check' },
 	'nav.validation-gibberish': { en: 'Gibberish test', de: 'Gibberish-Test' },
 	'nav.validation-word-length': { en: 'Word length', de: 'Wortlänge' },
+	'nav.validation-slot-grammar': { en: 'Slot grammar', de: 'Slot-Grammatik' },
 	'nav.validation-entropy': { en: 'Entropy', de: 'Entropie' },
 	'nav.validation-open-problems': { en: 'Open problems', de: 'Offene Probleme' },
 
