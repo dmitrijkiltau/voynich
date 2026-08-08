@@ -4,6 +4,7 @@
 	 *   variant?: 'default' | 'red' | 'blue' | 'green' | 'gold',
 	 *   corpus?: 'A' | 'B' | 'AB',
 	 *   mono?: boolean,
+	 *   dark?: boolean,
 	 *   title?: string,
 	 *   children: import('svelte').Snippet,
 	 * }}
@@ -12,6 +13,7 @@
 		variant = 'default',
 		corpus = undefined,
 		mono = false,
+		dark = false,
 		title = '',
 		children,
 	} = $props();
@@ -22,6 +24,7 @@
 <span
 	class="chip {chipClass()}"
 	class:chip--mono={mono}
+	class:chip--dark={dark}
 	{title}
 >{@render children()}</span>
 
@@ -73,6 +76,43 @@
 			border-color: color-mix(in srgb, var(--gold) 35%, transparent);
 			color: var(--gold);
 			font-weight: 600;
+		}
+
+		/* ── Dark surface variant ───────────────────────── */
+
+		&.chip--dark {
+			background: var(--dark-surface);
+			border-color: var(--dark-border);
+			color: var(--dark-text-dim);
+			font-weight: 400;
+
+			&.chip--red {
+				background: color-mix(in srgb, var(--red) 18%, var(--dark-surface));
+				border-color: color-mix(in srgb, var(--red) 45%, transparent);
+				color: color-mix(in srgb, var(--red) 62%, var(--dark-text));
+				font-weight: 600;
+			}
+
+			&.chip--blue {
+				background: color-mix(in srgb, var(--blue) 18%, var(--dark-surface));
+				border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+				color: color-mix(in srgb, var(--blue) 65%, var(--dark-text));
+				font-weight: 600;
+			}
+
+			&.chip--green {
+				background: color-mix(in srgb, var(--green) 20%, var(--dark-surface));
+				border-color: color-mix(in srgb, var(--green) 45%, transparent);
+				color: color-mix(in srgb, var(--green) 62%, var(--dark-text));
+				font-weight: 600;
+			}
+
+			&.chip--gold {
+				background: color-mix(in srgb, var(--gold) 22%, var(--dark-surface));
+				border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+				color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+				font-weight: 600;
+			}
 		}
 	}
 </style>

@@ -6,6 +6,7 @@
    *   shape?: 'default' | 'square' | 'pill',
    *   tone?: 'default' | 'primary' | 'danger' | 'success' | 'warning' | 'info',
    *   mono?: boolean,
+   *   dark?: boolean,
    *   active?: boolean,
    *   activeVariant?: 'filled' | 'outline' | 'soft' | 'accent-left',
    *   fullWidth?: boolean,
@@ -27,6 +28,7 @@
     shape = 'default',
     tone = 'default',
     mono = false,
+    dark = false,
     active = false,
     activeVariant = 'filled',
     fullWidth = false,
@@ -58,6 +60,7 @@
     const hasTone = variant === 'filled' || variant === 'outline' || (active && (activeVariant === 'filled' || activeVariant === 'soft' || activeVariant === 'outline'));
     if (hasTone) parts.push(`btn--${_toneColor}`);
     if (mono) parts.push('btn--mono');
+    if (dark) parts.push('btn--dark');
     if (active) parts.push('btn--active', `btn--active-${activeVariant}`);
     if (fullWidth) parts.push('btn--full');
     return [...parts, extraClass].join(' ');
@@ -378,5 +381,37 @@
   .btn--active-accent-left:hover:not(:disabled) {
     background: color-mix(in srgb, var(--btn-tone, var(--red)) 10%, transparent);
     color: var(--btn-tone, var(--red));
+  }
+
+  /* ── Dark surface variant ─────────────────── */
+
+  .btn--dark {
+    &:focus-visible {
+      outline-color: color-mix(in srgb, var(--gold) 65%, var(--dark-text));
+    }
+
+    &.btn--ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--dark-text-mid);
+
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--dark-text) 8%, transparent);
+        border-color: transparent;
+        color: var(--dark-text);
+      }
+    }
+
+    &.btn--active-soft {
+      background: color-mix(in srgb, var(--btn-tone, var(--gold)) 16%, transparent);
+      border-color: color-mix(in srgb, var(--btn-tone, var(--gold)) 45%, transparent);
+      color: color-mix(in srgb, var(--btn-tone, var(--gold)) 65%, var(--dark-text));
+
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--btn-tone, var(--gold)) 24%, transparent);
+        border-color: color-mix(in srgb, var(--btn-tone, var(--gold)) 60%, transparent);
+        color: color-mix(in srgb, var(--btn-tone, var(--gold)) 75%, var(--dark-text));
+      }
+    }
   }
 </style>
