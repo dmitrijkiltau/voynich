@@ -13,6 +13,7 @@
 	import PageNav from '$lib/components/PageNav.svelte';
 	import { GRAMMAR_RULES_CONTENT as C } from '$lib/components/sections/grammar/grammar-rules.content.js';
 	import { parseSyntax } from '$lib/components/sections/grammar/grammar.meta.js';
+	import { SvelteMap } from 'svelte/reactivity';
 
 	let { data } = $props();
 
@@ -20,6 +21,29 @@
 
 	const rule = () => data?.rule;
 	const hasEvidence = $derived((data?.evidenceRows?.length ?? 0) > 0);
+
+	const evidenceTitle = $derived(
+		hasEvidence
+			? `${C.columns.evidence} (${data.evidenceRowCount} ${data.evidenceRowCount === 1 ? 'Beleg' : 'Belege'} · ${data.evidenceRows.length} ${data.evidenceRows.length === 1 ? 'Folio' : 'Folios'})`
+			: C.columns.evidence
+	);
+
+	/**
+	 * Zebra tint across the rendered detail sections: every second section,
+	 * beginning with the stats band, is tinted.
+	 * @returns {Map<string, boolean>}
+	 */
+	const sectionTint = $derived(() => {
+		/** @type {string[]} */
+		const visible = [];
+		if (rule()) visible.push('stats', 'syntax');
+		if (rule() && (hasEvidence || data?.manualEvidenceNote)) visible.push('evidence');
+		if (rule() && data?.citingLexicon?.length) visible.push('citing');
+		/** @type {Map<string, boolean>} */
+		const tint = new SvelteMap();
+		visible.forEach((id, i) => tint.set(id, i % 2 === 0));
+		return tint;
+	});
 </script>
 
 <svelte:head>
@@ -51,7 +75,7 @@
 	{/snippet}
 
 	{#if rule()}
-	<Section tint>
+	<Section tint={sectionTint().get('stats')}>
 		<StatGrid items={[
 			{ value: rule().folioCount, label: rule().folioCount === 1 ? 'Folio' : 'Folios' },
 			{ value: data.evidenceRowCount, label: 'Belege' },
@@ -71,66 +95,61 @@
 		{/if}
 	</Section>
 
+	<Section title={C.columns.syntax} position="left" tint={sectionTint().get('syntax')}>
+		<InfoCard tone="gold">
+			<p>{@html parseSyntax(rule().syntax)}</p>
+		</InfoCard>
+	</Section>
+
+	{#if hasEvidence || data.manualEvidenceNote}
+		<Section title={evidenceTitle} position="left" tint={sectionTint().get('evidence')}>
+
+			{#if hasEvidence}
+				<EvidenceGrid groups={data.evidenceRows}>
+					{#snippet card(group)}
+						<div class="evidence-card-head">
+							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
+							{#if group.rows.length > 1}<span class="evidence-count">{group.rows.length}×</span>{/if}
+						</div>
+						{#if group.rows.length}
+							<ul class="evidence-rows">
+								{#each group.rows as row, ri (ri)}
+									<li>
+										{#if row.label}<span class="ev-pos">{row.label}</span>{/if}
+										<span class="ev-text">{@html row.text}</span>
+										{#if row.agreed !== undefined}
+											<span class="ev-ratio" class:val-ok={row.agreed === row.total} class:val-partial={row.agreed !== row.total}>{row.agreed}/{row.total}</span>
+										{/if}
+									</li>
+								{/each}
+							</ul>
+						{:else}
+							<p class="evidence-membership">nur Vorkommen</p>
+						{/if}
+					{/snippet}
+				</EvidenceGrid>
+			{/if}
+
+			{#if data.manualEvidenceNote}
+				<p class="evidence-note">{@html data.manualEvidenceNote}</p>
+			{/if}
+		</Section>
+	{/if}
+
+	{#if data.citingLexicon?.length}
+		<Section title="Zitiert im Lexikon" position="left" tint={sectionTint().get('citing')}>
+			<div class="chip-row">
+				{#each data.citingLexicon as entry (entry.eva)}
+					<LexemPopover {entry} />
+				{/each}
+			</div>
+		</Section>
+	{/if}
+
 	<div class="content-width">
-		<section class="content-section">
-			<h2 class="section-title">{C.columns.syntax}</h2>
-			<InfoCard tone="gold">
-				<p>{@html parseSyntax(rule().syntax)}</p>
-			</InfoCard>
-		</section>
-
-		{#if hasEvidence || data.manualEvidenceNote}
-			<section class="content-section">
-				<h2 class="section-title">
-					{C.columns.evidence}
-					{#if hasEvidence}({data.evidenceRowCount} {data.evidenceRowCount === 1 ? 'Beleg' : 'Belege'} · {data.evidenceRows.length} {data.evidenceRows.length === 1 ? 'Folio' : 'Folios'}){/if}
-				</h2>
-
-				{#if hasEvidence}
-					<EvidenceGrid groups={data.evidenceRows}>
-						{#snippet card(group)}
-							<div class="evidence-card-head">
-								<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
-								{#if group.rows.length > 1}<span class="evidence-count">{group.rows.length}×</span>{/if}
-							</div>
-							{#if group.rows.length}
-								<ul class="evidence-rows">
-									{#each group.rows as row, ri (ri)}
-										<li>
-											{#if row.label}<span class="ev-pos">{row.label}</span>{/if}
-											<span class="ev-text">{@html row.text}</span>
-											{#if row.agreed !== undefined}
-												<span class="ev-ratio" class:val-ok={row.agreed === row.total} class:val-partial={row.agreed !== row.total}>{row.agreed}/{row.total}</span>
-											{/if}
-										</li>
-									{/each}
-								</ul>
-							{:else}
-								<p class="evidence-membership">nur Vorkommen</p>
-							{/if}
-						{/snippet}
-					</EvidenceGrid>
-				{/if}
-
-				{#if data.manualEvidenceNote}
-					<p class="evidence-note">{@html data.manualEvidenceNote}</p>
-				{/if}
-			</section>
-		{/if}
-
-		{#if data.citingLexicon?.length}
-			<section class="content-section">
-				<h2 class="section-title">Zitiert im Lexikon</h2>
-				<div class="chip-row">
-					{#each data.citingLexicon as entry (entry.eva)}
-						<LexemPopover {entry} />
-					{/each}
-				</div>
-			</section>
-		{/if}
-
 		<PageNav prev={data.prev} next={data.next} />
 	</div>
+
 	{/if}
 </PageShell>
 
@@ -158,16 +177,6 @@
 		font-size: var(--text-xs);
 
 		&.conf5 { color: var(--red-dk); }
-	}
-
-	.content-section {
-		margin-bottom: 2rem;
-	}
-
-	.section-title {
-		margin-bottom: .75rem;
-		padding-bottom: .35rem;
-		border-bottom: 1px solid var(--parch-dk);
 	}
 
 	.chip-row {

@@ -38,9 +38,7 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-top: 3rem;
 		padding-top: 1.5rem;
-		border-top: 1px solid var(--parch-dk);
 
 		&:not(:has(.nav-link:not(:first-child))) {
 			justify-content: end;

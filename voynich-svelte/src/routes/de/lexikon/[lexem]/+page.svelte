@@ -14,6 +14,7 @@
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import PageNav from '$lib/components/PageNav.svelte';
 	import MorphologyBuilderSection from '$lib/components/sections/lexicon/MorphologyBuilderSection.svelte';
+	import { SvelteMap } from 'svelte/reactivity';
 
 	let { data } = $props();
 
@@ -36,6 +37,29 @@
 	const maxNeighborCount = $derived(
 		neighbors ? Math.max(1, ...neighbors.left.map((/** @type {{count:number}} */ n) => n.count), ...neighbors.right.map((/** @type {{count:number}} */ n) => n.count)) : 1
 	);
+
+	/**
+	 * Zebra tint across the rendered detail sections: every second section,
+	 * beginning with the stats band, is tinted.
+	 * @returns {Map<string, boolean>}
+	 */
+	const sectionTint = $derived(() => {
+		/** @type {string[]} */
+		const visible = [];
+		if (entry()) visible.push('stats', 'lang');
+		if (data?.evidenceFolios?.length) visible.push('evidence');
+		if (data?.frequency) visible.push('frequency');
+		if (data?.backtest) visible.push('backtest');
+		if (data?.neighbors) visible.push('neighbors');
+		if (data?.segmentation) visible.push('segmentation');
+		if (entry()?.note) visible.push('note');
+		if (data?.alias) visible.push('alias');
+		if (hasNetwork) visible.push('network');
+		/** @type {Map<string, boolean>} */
+		const tint = new SvelteMap();
+		visible.forEach((id, i) => tint.set(id, i % 2 === 0));
+		return tint;
+	});
 
 	const freqGroups = $derived(() => {
 		if (!data?.frequency) return [];
@@ -145,7 +169,7 @@
 	{/snippet}
 
 	{#if entry()}
-	<Section tint>
+	<Section tint={sectionTint().get('stats')}>
 		<StatGrid items={[
 			{ value: toStars(entry().confidenceStars), label: 'Konfidenz', small: true, title: starRating(entry().confidenceStars) },
 			{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
@@ -164,320 +188,309 @@
 		{/if}
 	</Section>
 
-	<section class="content-width">
-		{#if hasLangData}
-			<section class="content-section">
-				<h2 class="section-title">Sprache, Morphologie &amp; Grammatik</h2>
+	{#if hasLangData}
+		<Section title="Sprache, Morphologie &amp; Grammatik" position="left" tint={sectionTint().get('lang')}>
+			<dl class="detail-list">
+				{#if entry().layer}
+					<dt>Schicht</dt>
+					<dd>{entry().layer}</dd>
+				{/if}
+				{#if entry().register}
+					<dt>Register</dt>
+					<dd>{entry().register}</dd>
+				{/if}
+				{#if entry().textFunc}
+					<dt>Textfunktion</dt>
+					<dd>{entry().textFunc}</dd>
+				{/if}
+				{#if entry().morph}
+					<dt>Morphologie</dt>
+					<dd class="mono">{entry().morph}</dd>
+				{/if}
+				{#if entry().corpusType}
+					<dt>Korpus</dt>
+					<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
+				{/if}
+			</dl>
+			{#if entry().rulesApplied?.length}
+				<div class="card-rules">
+					<h3 class="lbl-xs card-subtitle">Regeln</h3>
+					<div class="chip-row">
+						{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
+							<RuleButton id={ruleId}>{ruleId}</RuleButton>
+						{/each}
+					</div>
+				</div>
+			{/if}
+		</Section>
+	{/if}
+
+	{#if data.evidenceFolios?.length}
+		<Section title={`Evidenz (${data.evidenceFolios.length} ${data.evidenceFolios.length === 1 ? 'Folio' : 'Folios'})`} position="left" tint={sectionTint().get('evidence')}>
+			<EvidenceGrid groups={data.evidenceFolios}>
+				{#snippet card(group)}
+					<div class="evidence-card-head">
+						<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
+						{#if group.firstAttestation}<Chip variant="gold" title="Erste dokumentierte Fundstelle">Erstbeleg</Chip>{/if}
+					</div>
+					<ul class="evidence-rows">
+						{#each group.occurrences as occ, oi (oi)}
+							<li>
+								<span class="ev-pos">{occ.para}</span>
+								<span class="ev-text">{occ.majority.join('/')}</span>
+								<span class="ev-ratio" class:val-ok={occ.agreedCount === occ.totalCount} class:val-partial={occ.agreedCount !== occ.totalCount}>{occ.agreedCount}/{occ.totalCount}</span>
+							</li>
+						{/each}
+					</ul>
+				{/snippet}
+			</EvidenceGrid>
+		</Section>
+	{/if}
+
+	{#if hasFrequency}
+		<Section title="Korpusstatistik" position="left" tint={sectionTint().get('frequency')}>
+			<div class="card-row">
+				{#each freqGroups() as group (group.title)}
+					<div class="stat-group">
+						<h3 class="stat-group-title">{group.title}</h3>
+						<StatGrid compact items={group.rows.map((row) => ({ value: row.value.toLocaleString(), label: row.label }))} />
+					</div>
+				{/each}
+			</div>
+		</Section>
+	{/if}
+
+	{#if data.backtest}
+		<Section title="Backtest-Vorhersage" position="left" tint={sectionTint().get('backtest')}>
+			<div class="card">
+				<div class="backtest-header">
+					<Chip variant={data.backtest.type === 'I' ? 'red' : 'blue'}>
+						Typ {data.backtest.type}
+					</Chip>
+					{#if data.backtest.pass !== null}
+						<Chip variant={data.backtest.pass ? 'green' : 'gold'}>
+							{data.backtest.pass ? '✓ bestanden' : '✗ nicht bestanden'}
+						</Chip>
+					{/if}
+				</div>
+
 				<dl class="detail-list">
-					{#if entry().layer}
-						<dt>Schicht</dt>
-						<dd>{entry().layer}</dd>
+					<dt>Vorhersage</dt>
+					<dd class="mono">{data.backtest.heb}</dd>
+
+					{#if data.backtest.context}
+						<dt>Kontext</dt>
+						<dd>{data.backtest.context}</dd>
 					{/if}
-					{#if entry().register}
-						<dt>Register</dt>
-						<dd>{entry().register}</dd>
-					{/if}
-					{#if entry().textFunc}
-						<dt>Textfunktion</dt>
-						<dd>{entry().textFunc}</dd>
-					{/if}
-					{#if entry().morph}
-						<dt>Morphologie</dt>
-						<dd class="mono">{entry().morph}</dd>
-					{/if}
-					{#if entry().corpusType}
-						<dt>Korpus</dt>
-						<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
+
+					{#if data.backtest.result}
+						<dt>Ergebnis</dt>
+						<dd>{data.backtest.result}</dd>
 					{/if}
 				</dl>
-				{#if entry().rulesApplied?.length}
-					<div class="card-rules">
-						<h3 class="lbl-xs card-subtitle">Regeln</h3>
-						<div class="chip-row">
-							{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
-								<RuleButton id={ruleId}>{ruleId}</RuleButton>
-							{/each}
-						</div>
+
+				{#if data.backtest.checks?.length}
+					<div class="bt-checks">
+						<h3 class="bt-checks-title">Prüfungen</h3>
+						{#each data.backtest.checks as check, ci ('check-' + ci)}
+							<div class="bt-check" class:bt-check--pass={check.pass} class:bt-check--fail={!check.pass}>
+								<span class="bt-check-icon">{check.pass ? '✓' : '✗'}</span>
+								<span class="bt-check-folio">
+									<FolioButton folio={check.folio}>{check.folio}</FolioButton>
+								</span>
+								<span class="bt-check-word mono">{check.word}</span>
+								<span class="bt-check-req">{checkLabel(check.require)}</span>
+								{#if check.match && check.match !== 'exact'}
+									<span class="bt-check-match">({matchLabel(check.match)})</span>
+								{/if}
+								{#if check.min}
+									<span class="bt-check-min">min {check.min}</span>
+								{/if}
+								{#if check.para}
+									<span class="bt-check-para">{check.para}</span>
+								{/if}
+							</div>
+						{/each}
 					</div>
 				{/if}
-			</section>
-		{/if}
+			</div>
+		</Section>
+	{/if}
 
-		{#if data.evidenceFolios?.length}
-			<section class="content-section">
-				<h2 class="section-title">Evidenz ({data.evidenceFolios.length} {data.evidenceFolios.length === 1 ? 'Folio' : 'Folios'})</h2>
-				<EvidenceGrid groups={data.evidenceFolios}>
-					{#snippet card(group)}
-						<div class="evidence-card-head">
-							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
-							{#if group.firstAttestation}<Chip variant="gold" title="Erste dokumentierte Fundstelle">Erstbeleg</Chip>{/if}
-						</div>
-						<ul class="evidence-rows">
-							{#each group.occurrences as occ, oi (oi)}
-								<li>
-									<span class="ev-pos">{occ.para}</span>
-									<span class="ev-text">{occ.majority.join('/')}</span>
-									<span class="ev-ratio" class:val-ok={occ.agreedCount === occ.totalCount} class:val-partial={occ.agreedCount !== occ.totalCount}>{occ.agreedCount}/{occ.totalCount}</span>
-								</li>
-							{/each}
-						</ul>
-					{/snippet}
-				</EvidenceGrid>
-			</section>
-		{/if}
-
-		{#if hasFrequency}
-			<section class="content-section">
-				<h2 class="section-title">Korpusstatistik</h2>
-				<div class="card-row">
-					{#each freqGroups() as group (group.title)}
-						<div class="stat-group">
-							<h3 class="stat-group-title">{group.title}</h3>
-							<StatGrid compact items={group.rows.map((row) => ({ value: row.value.toLocaleString(), label: row.label }))} />
-						</div>
-					{/each}
-				</div>
-			</section>
-		{/if}
-
-		{#if data.backtest}
-			<section class="content-section">
-				<h2 class="section-title">Backtest-Vorhersage</h2>
+	{#if neighbors}
+		<Section title="Nächste Nachbarn" position="left" tint={sectionTint().get('neighbors')}>
+			<p class="section-intro">Am häufigsten links und rechts vom untersuchten Token auftretende Wörter.</p>
+			<div class="card-row">
 				<div class="card">
-					<div class="backtest-header">
-						<Chip variant={data.backtest.type === 'I' ? 'red' : 'blue'}>
-							Typ {data.backtest.type}
-						</Chip>
-						{#if data.backtest.pass !== null}
-							<Chip variant={data.backtest.pass ? 'green' : 'gold'}>
-								{data.backtest.pass ? '✓ bestanden' : '✗ nicht bestanden'}
-							</Chip>
-						{/if}
-					</div>
-
-					<dl class="detail-list">
-						<dt>Vorhersage</dt>
-						<dd class="mono">{data.backtest.heb}</dd>
-
-						{#if data.backtest.context}
-							<dt>Kontext</dt>
-							<dd>{data.backtest.context}</dd>
-						{/if}
-
-						{#if data.backtest.result}
-							<dt>Ergebnis</dt>
-							<dd>{data.backtest.result}</dd>
-						{/if}
-					</dl>
-
-					{#if data.backtest.checks?.length}
-						<div class="bt-checks">
-							<h3 class="bt-checks-title">Prüfungen</h3>
-							{#each data.backtest.checks as check, ci ('check-' + ci)}
-								<div class="bt-check" class:bt-check--pass={check.pass} class:bt-check--fail={!check.pass}>
-									<span class="bt-check-icon">{check.pass ? '✓' : '✗'}</span>
-									<span class="bt-check-folio">
-										<FolioButton folio={check.folio}>{check.folio}</FolioButton>
-									</span>
-									<span class="bt-check-word mono">{check.word}</span>
-									<span class="bt-check-req">{checkLabel(check.require)}</span>
-									{#if check.match && check.match !== 'exact'}
-										<span class="bt-check-match">({matchLabel(check.match)})</span>
-									{/if}
-									{#if check.min}
-										<span class="bt-check-min">min {check.min}</span>
-									{/if}
-									{#if check.para}
-										<span class="bt-check-para">{check.para}</span>
-									{/if}
-								</div>
-							{/each}
-						</div>
-					{/if}
-				</div>
-			</section>
-		{/if}
-
-		{#if neighbors}
-			<section class="content-section">
-				<h2 class="section-title">Nächste Nachbarn</h2>
-				<p class="section-intro">Häufigste unmittelbare Nachbarn des Lexems im Korpus.</p>
-				<div class="card-row">
-					<div class="card">
-						<h3 class="card-title">Linke Nachbarn</h3>
-						<div class="neighbor-list">
-							{#each neighbors.left as n (n.word)}
-								<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
-									<span class="neighbor-word"><Eva>{n.word}</Eva></span>
-									<span class="neighbor-track"><span class="neighbor-fill"></span></span>
-									<span class="neighbor-count">{n.count}</span>
-								</svelte:element>
-							{/each}
-						</div>
-					</div>
-					<div class="card">
-						<h3 class="card-title">Rechte Nachbarn</h3>
-						<div class="neighbor-list">
-							{#each neighbors.right as n (n.word)}
-								<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
-									<span class="neighbor-word"><Eva>{n.word}</Eva></span>
-									<span class="neighbor-track"><span class="neighbor-fill"></span></span>
-									<span class="neighbor-count">{n.count}</span>
-								</svelte:element>
-							{/each}
-						</div>
+					<h3 class="card-title">Linke Nachbarn</h3>
+					<div class="neighbor-list">
+						{#each neighbors.left as n (n.word)}
+							<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
+								<span class="neighbor-word"><Eva>{n.word}</Eva></span>
+								<span class="neighbor-track"><span class="neighbor-fill"></span></span>
+								<span class="neighbor-count">{n.count}</span>
+							</svelte:element>
+						{/each}
 					</div>
 				</div>
-			</section>
-		{/if}
-
-		{#if data.segmentation}
-			<section class="content-section">
-				<h2 class="section-title">Segmentierung</h2>
-				<div class="card-row">
-					{#if data.segmentation.asPrefix}
-						<div class="stat-group">
-							<h3 class="stat-group-title">Als Präfix</h3>
-							<StatGrid items={[
-								{ value: data.segmentation.asPrefix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
-								{ value: data.segmentation.asPrefix.support, label: 'Support' },
-								{ value: data.segmentation.asPrefix.branchingFactor, label: 'Branching Factor' },
-							]} />
-						</div>
-					{/if}
-
-					{#if data.segmentation.asSuffix}
-						<div class="stat-group">
-							<h3 class="stat-group-title">Als Suffix</h3>
-							<StatGrid items={[
-								{ value: data.segmentation.asSuffix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
-								{ value: data.segmentation.asSuffix.support, label: 'Support' },
-								{ value: data.segmentation.asSuffix.branchingFactor, label: 'Branching Factor' },
-							]} />
-						</div>
-					{/if}
+				<div class="card">
+					<h3 class="card-title">Rechte Nachbarn</h3>
+					<div class="neighbor-list">
+						{#each neighbors.right as n (n.word)}
+							<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
+								<span class="neighbor-word"><Eva>{n.word}</Eva></span>
+								<span class="neighbor-track"><span class="neighbor-fill"></span></span>
+								<span class="neighbor-count">{n.count}</span>
+							</svelte:element>
+						{/each}
+					</div>
 				</div>
+			</div>
+		</Section>
+	{/if}
 
-				{#if data.segmentation.stemCluster}
-					<div class="card-row card-row--single">
-						<div class="card">
-							<h3 class="card-title">Stem-Cluster</h3>
-							<dl class="detail-list">
-								<dt>Stems</dt>
-								<dd class="seg-stems">
-									{#each data.segmentation.stemCluster.stems as stem, si ('stem-' + stem)}
-										<a href="/lexikon/{stem}" class="seg-stem-link"><Eva>{stem}</Eva></a>
-										{#if si < data.segmentation.stemCluster.stems.length - 1}<span class="seg-sep">, </span>{/if}
-									{/each}
-								</dd>
-								{#if data.segmentation.stemCluster.sharedPrefixes.length}
-									<dt>Gemeinsame Präfixe</dt>
-									<dd class="mono">{data.segmentation.stemCluster.sharedPrefixes.join(', ')}</dd>
-								{/if}
-								{#if data.segmentation.stemCluster.sharedSuffixes.length}
-									<dt>Gemeinsame Suffixe</dt>
-									<dd class="mono">{data.segmentation.stemCluster.sharedSuffixes.join(', ')}</dd>
-								{/if}
-								<dt>Gesamt-Support</dt>
-								<dd>{data.segmentation.stemCluster.totalSupport}</dd>
-							</dl>
-						</div>
+
+	{#if data.segmentation}
+		<Section title="Segmentierung" position="left" tint={sectionTint().get('segmentation')}>
+			<div class="card-row">
+				{#if data.segmentation.asPrefix}
+					<div class="stat-group">
+						<h3 class="stat-group-title">Als Präfix</h3>
+						<StatGrid items={[
+							{ value: data.segmentation.asPrefix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
+							{ value: data.segmentation.asPrefix.support, label: 'Support' },
+							{ value: data.segmentation.asPrefix.branchingFactor, label: 'Branching Factor' },
+						]} />
 					</div>
 				{/if}
-			</section>
-		{/if}
 
-		{#if entry().note}
-			<section class="content-section">
-				<h2 class="section-title">Anmerkung</h2>
-				<p class="note-text">{entry().note}</p>
-			</section>
-		{/if}
+				{#if data.segmentation.asSuffix}
+					<div class="stat-group">
+						<h3 class="stat-group-title">Als Suffix</h3>
+						<StatGrid items={[
+							{ value: data.segmentation.asSuffix.confirmed ? 'bestätigt' : 'Kandidat', label: 'Status', small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
+							{ value: data.segmentation.asSuffix.support, label: 'Support' },
+							{ value: data.segmentation.asSuffix.branchingFactor, label: 'Branching Factor' },
+						]} />
+					</div>
+				{/if}
+			</div>
 
-		{#if data.alias}
-			<section class="content-section">
-				<h2 class="section-title">Alias</h2>
-				<div class="card">
-					<dl class="detail-list">
-						{#if data.alias.aliasFor}
-							<dt>Alias von</dt>
-							<dd><a href="/lexikon/{data.alias.aliasFor}" class="alias-link"><Eva>{data.alias.aliasFor}</Eva></a></dd>
-						{/if}
-						{#if data.alias.aliases.length}
-							<dt>Aliase</dt>
-							<dd class="alias-list">
-								{#each data.alias.aliases as alias, ai ('alias-' + alias)}
-									<a href="/lexikon/{alias}" class="alias-link"><Eva>{alias}</Eva></a>
-									{#if ai < data.alias.aliases.length - 1}<span class="seg-sep">, </span>{/if}
+			{#if data.segmentation.stemCluster}
+				<div class="card-row card-row--single">
+					<div class="card">
+						<h3 class="card-title">Stem-Cluster</h3>
+						<dl class="detail-list">
+							<dt>Stems</dt>
+							<dd class="seg-stems">
+								{#each data.segmentation.stemCluster.stems as stem, si ('stem-' + stem)}
+									<a href="/lexikon/{stem}" class="seg-stem-link"><Eva>{stem}</Eva></a>
+									{#if si < data.segmentation.stemCluster.stems.length - 1}<span class="seg-sep">, </span>{/if}
 								{/each}
 							</dd>
-						{/if}
-					</dl>
+							{#if data.segmentation.stemCluster.sharedPrefixes.length}
+								<dt>Gemeinsame Präfixe</dt>
+								<dd class="mono">{data.segmentation.stemCluster.sharedPrefixes.join(', ')}</dd>
+							{/if}
+							{#if data.segmentation.stemCluster.sharedSuffixes.length}
+								<dt>Gemeinsame Suffixe</dt>
+								<dd class="mono">{data.segmentation.stemCluster.sharedSuffixes.join(', ')}</dd>
+							{/if}
+							<dt>Gesamt-Support</dt>
+							<dd>{data.segmentation.stemCluster.totalSupport}</dd>
+						</dl>
+					</div>
 				</div>
-			</section>
-		{/if}
+			{/if}
+		</Section>
+	{/if}
 
-		{#if hasNetwork}
-			<section class="content-section">
-				<h2 class="section-title">Wortnetz</h2>
+	{#if entry().note}
+		<Section title="Anmerkung" position="left" tint={sectionTint().get('note')}>
+			<p class="note-text">{entry().note}</p>
+		</Section>
+	{/if}
 
-				<div class="net-graph">
-					<div class="net-col net-col--in">
-						{#if data.incoming?.length}
-							{#each data.incoming as rel (rel.eva)}
-								<div class="net-conn">
-									<a href="/lexikon/{rel.eva}" class="net-card net-card--in">
-										<Eva>{rel.eva}</Eva>
-										{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
-										{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
-									</a>
-									<span class="net-type">{rel.type}</span>
-									<span class="net-arr" aria-hidden="true">→</span>
-								</div>
+	{#if data.alias}
+		<Section title="Alias" position="left" tint={sectionTint().get('alias')}>
+			<div class="card">
+				<dl class="detail-list">
+					{#if data.alias.aliasFor}
+						<dt>Alias von</dt>
+						<dd><a href="/lexikon/{data.alias.aliasFor}" class="alias-link"><Eva>{data.alias.aliasFor}</Eva></a></dd>
+					{/if}
+					{#if data.alias.aliases.length}
+						<dt>Aliase</dt>
+						<dd class="alias-list">
+							{#each data.alias.aliases as alias, ai ('alias-' + alias)}
+								<a href="/lexikon/{alias}" class="alias-link"><Eva>{alias}</Eva></a>
+								{#if ai < data.alias.aliases.length - 1}<span class="seg-sep">, </span>{/if}
 							{/each}
-						{/if}
-					</div>
+						</dd>
+					{/if}
+				</dl>
+			</div>
+		</Section>
+	{/if}
 
-					<div class="net-focus">
-						<Eva>{entry().eva}</Eva>
-						{#if entry().morph}
-							<div class="net-focus-morph">{entry().morph}</div>
-						{/if}
-						<div class="net-focus-heb">{entry().heb}</div>
-						<div class="net-focus-de">{entry().de}</div>
-					</div>
+	{#if hasNetwork}
+		<Section title="Wortnetz" position="left" tint={sectionTint().get('network')}>
 
-					<div class="net-col net-col--out">
-						{#each data.outgoing as rel (rel.eva)}
+			<div class="net-graph">
+				<div class="net-col net-col--in">
+					{#if data.incoming?.length}
+						{#each data.incoming as rel (rel.eva)}
 							<div class="net-conn">
-								<span class="net-arr" aria-hidden="true">→</span>
-								<span class="net-type">{rel.type}</span>
-								<a href="/lexikon/{rel.eva}" class="net-card net-card--out">
+								<a href="/lexikon/{rel.eva}" class="net-card net-card--in">
 									<Eva>{rel.eva}</Eva>
 									{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
 									{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
 								</a>
+								<span class="net-type">{rel.type}</span>
+								<span class="net-arr" aria-hidden="true">→</span>
 							</div>
+						{/each}
+					{/if}
+				</div>
+
+				<div class="net-focus">
+					<Eva>{entry().eva}</Eva>
+					{#if entry().morph}
+						<div class="net-focus-morph">{entry().morph}</div>
+					{/if}
+					<div class="net-focus-heb">{entry().heb}</div>
+					<div class="net-focus-de">{entry().de}</div>
+				</div>
+
+				<div class="net-col net-col--out">
+					{#each data.outgoing as rel (rel.eva)}
+						<div class="net-conn">
+							<span class="net-arr" aria-hidden="true">→</span>
+							<span class="net-type">{rel.type}</span>
+							<a href="/lexikon/{rel.eva}" class="net-card net-card--out">
+								<Eva>{rel.eva}</Eva>
+								{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
+								{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
+							</a>
+						</div>
+					{/each}
+				</div>
+			</div>
+
+			{#if data.secondDegree?.length}
+				<div class="net-second">
+					<span class="net-second-label">Weitere</span>
+					<div class="net-second-chips">
+						{#each data.secondDegree as rel (rel.eva)}
+							<a href="/lexikon/{rel.eva}" class="net-chip" title={rel.de}>
+								<Eva>{rel.eva}</Eva>
+							</a>
 						{/each}
 					</div>
 				</div>
-
-				{#if data.secondDegree?.length}
-					<div class="net-second">
-						<span class="net-second-label">Weitere</span>
-						<div class="net-second-chips">
-							{#each data.secondDegree as rel (rel.eva)}
-								<a href="/lexikon/{rel.eva}" class="net-chip" title={rel.de}>
-									<Eva>{rel.eva}</Eva>
-								</a>
-							{/each}
-						</div>
-					</div>
-				{/if}
-			</section>
-		{/if}
-
-	</section>
+			{/if}
+		</Section>
+	{/if}
 
 	{#if !entry().morph}
 		<MorphologyBuilderSection entry={entry()} hidePresets />
@@ -665,16 +678,6 @@
 	}
 
 	/* ── Content sections ────────────────────────────────── */
-
-	.content-section {
-		margin-bottom: 2rem;
-	}
-
-	.section-title {
-		margin-bottom: .75rem;
-		padding-bottom: .35rem;
-		border-bottom: 1px solid var(--parch-dk);
-	}
 
 	.section-intro {
 		font-size: var(--text-xs);
