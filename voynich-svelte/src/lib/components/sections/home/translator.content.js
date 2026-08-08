@@ -51,13 +51,11 @@ export const TRANSLATOR_CONTENT = {
       connective: 'R41-Konnektiv: Präfixkette + Relativsuffix, keine lexikalische Wurzel',
       r6Death:    'R6 (Spr. B): sheol/shol am Zeilenabschluss → Todesprognose',
       r6Heal:     'R6 (Spr. B): or am Zeilenabschluss → Heilungsprognose',
+      wordClass:  (/** @type {string} */ cls) => `Semantische Wortklasse: ${cls}`,
     },
     folioStatus: {
-      loading: (/** @type {string} */ page) => `Lade ${page} …`,
-      local:   (/** @type {string} */ page, /** @type {number} */ n) => `${page} — ${n} Abs. (lokal)`,
-      network: (/** @type {string} */ page, /** @type {number} */ n, /** @type {number} */ wc) => `${page} — ${n} Abs. · ${wc} Wörter (Netz)`,
-      newTab:  (/** @type {string} */ page) => `${page} — Transkription in neuem Tab geöffnet`,
-      error:   (/** @type {string} */ msg) => `Fehler: ${msg}`,
+      local: (/** @type {string} */ page, /** @type {number} */ n) => `${page} — ${n} Abs. (lokal)`,
+      error: (/** @type {string} */ msg) => `Fehler: ${msg}`,
     },
   },
   en: {
@@ -106,13 +104,11 @@ export const TRANSLATOR_CONTENT = {
       connective: 'R41 connective: prefix chain + relative suffix, no lexical root',
       r6Death:    'R6 (speech B): sheol/shol at line end → death prognosis',
       r6Heal:     'R6 (speech B): or at line end → healing prognosis',
+      wordClass:  (/** @type {string} */ cls) => `Semantic word class: ${cls}`,
     },
     folioStatus: {
-      loading: (/** @type {string} */ page) => `Loading ${page} …`,
-      local:   (/** @type {string} */ page, /** @type {number} */ n) => `${page} — ${n} para. (local)`,
-      network: (/** @type {string} */ page, /** @type {number} */ n, /** @type {number} */ wc) => `${page} — ${n} para. · ${wc} words (network)`,
-      newTab:  (/** @type {string} */ page) => `${page} — transcription opened in new tab`,
-      error:   (/** @type {string} */ msg) => `Error: ${msg}`,
+      local: (/** @type {string} */ page, /** @type {number} */ n) => `${page} — ${n} para. (local)`,
+      error: (/** @type {string} */ msg) => `Error: ${msg}`,
     },
   },
 };

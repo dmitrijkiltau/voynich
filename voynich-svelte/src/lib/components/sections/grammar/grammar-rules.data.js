@@ -500,3 +500,23 @@ export const RETIRED_RULES = [
   { id: 'R54', reason: 'In R19 integriert (v8.1) — dal·dam·dal-Sandwich als Rahmungsvariante der Intensivierungsrhetorik.' },
   { id: 'R57', reason: 'In R11 integriert (v8.1) — odaiim= als Plural-Intensiv-Variante des Kolophon-Abschlusses.' },
 ];
+
+/**
+ * Flat word → matching-rule lookup, built from RULES entries that carry an
+ * explicit `tokens` list (word-for-word consumers, e.g. the translator tool).
+ * R40 is excluded: its `tokens` are Rückwärtstest-Anker (backward-test
+ * exception evidence), not exemplars of the rule's grammatical claim.
+ * @returns {Record<string, { id: string, focus: string }[]>}
+ */
+export function buildTokenRuleMap() {
+  /** @type {Record<string, { id: string, focus: string }[]>} */
+  const map = {};
+  for (const rule of RULES) {
+    if (!rule.tokens || rule.id === 'R40') continue;
+    const focus = rule.focus.replace(/<[^>]+>/g, '').trim();
+    for (const w of rule.tokens) {
+      (map[w] ??= []).push({ id: rule.id, focus });
+    }
+  }
+  return map;
+}

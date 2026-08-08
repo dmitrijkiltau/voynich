@@ -7,35 +7,21 @@ import Section from '$lib/components/Section.svelte';
 import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '$lib/lexicon-lookup.js';
 import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
+import { buildTokenRuleMap } from '$lib/components/sections/grammar/grammar-rules.data.js';
 import { MAPPING } from '$lib/components/sections/methodology/mapping.data.js';
+import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
 import { slide } from 'svelte/transition';
 import { page } from '$app/stores';
 import { getLocale } from '$lib/i18n/locale.svelte.js';
 import { pick } from '$lib/i18n/messages.js';
 import { translatorContent } from './translator.content.js';
+import { EXAMPLES } from './translator.data.js';
 import { toStars } from '$lib';
 import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
 
 	const C = $derived(translatorContent(getLocale()));
 
 	let { input = $bindable('') } = $props();
-
-	const EXAMPLES = [
-		{ label: 'f103r P.23', text: 'daiin sheckhy lchedy chckhy shol' },
-		{ label: 'f57r P.5',   text: 'qokcho daiin cheeodam' },
-		{ label: 'f57r P.9',   text: 'sar al daiindy qokaiin taiir' },
-		{ label: 'f103r P.17', text: 'or aiin sheol daiin' },
-		{ label: 'f103r P.42', text: 'tshey sheol chalal' },
-		{ label: 'f6v/f7v',    text: 'lor lshol kaiim' },
-		{ label: 'f13r P.1',   text: 'torshor opchy shol dy qopchy shol' },
-		{ label: 'f20r P.13',  text: 'chor chor cheey tchey' },
-		{ label: 'f77r P.21',  text: 'cheeol daiin sheol' },
-		{ label: 'f21r P.7',   text: 'shoeor cheor chokeody cho cthor shy' },
-		{ label: 'f21v P.6',   text: 'sho tsho chotshol chol todaiin daiin' },
-		{ label: 'f72r1 R1',   text: 'otam otam chotam daiin sheol' },
-		{ label: 'f23r P.6',   text: 'tshol daiidal daiin dal' },
-		{ label: 'f23v P.6',   text: 'tshol otshor olsar' },
-	];
 
 	// ── Folio JSON eager-load (shared pattern with FolioRegister) ────────────
 	const _folios = /** @type {Record<string, any>} */ (
@@ -50,6 +36,13 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	// ── Lookup helpers ────────────────────────────────────────────────────────
 	// lexLookup and lookupWord are imported from $lib/lexicon-lookup.js
+
+	// Curated semantic word classes (methodology/word-classes.data.js), shared
+	// with the CUT-generative validator's analyzeWord().
+	const WORD_CLASS_MAP = buildWordClassMap();
+
+	// Grammar rules with an explicit token exemplar list (grammar-rules.data.js).
+	const TOKEN_RULE_MAP = buildTokenRuleMap();
 
 	/**
 	 * Fallback for lone EVA graphemes (e.g. inserted from the mapping grid):
@@ -95,6 +88,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 					word: wordText,
 					lookup: lookupWord(wordText) ?? graphemeLookup(wordText),
 					grammar: checkWordGrammar(wordText),
+					wordClass: WORD_CLASS_MAP[wordText.toLowerCase().trim()] ?? null,
+					matchedRules: TOKEN_RULE_MAP[wordText.toLowerCase().trim()] ?? [],
 					postMarkers: match ? (lt?.postMarkers ?? []) : extraMarkers,
 					uncertain: match ? (lt?.uncertain ?? false) : false,
 				};
@@ -116,8 +111,13 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		pct: _totalWords > 0 ? (_totalKnown / _totalWords) * 100 : 0,
 	}));
 
+	// True while the textarea still matches the last loaded folio (i.e. the
+	// user has not edited it since), so `loadedFolioId`/`loadedParaInfos`
+	// remain valid to read from.
+	const isLoadedInput = $derived.by(() => input === _inputFromLoad && Boolean(_inputFromLoad));
+
 	const loadedReadability = $derived.by(() => {
-		if (input !== _inputFromLoad || !_inputFromLoad || !loadedFolioId) return null;
+		if (!isLoadedInput || !loadedFolioId) return null;
 		const data = getLocalFolioData(loadedFolioId);
 		return data ? computeFolioReadability(data) : null;
 	});
@@ -129,7 +129,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	// loaded folio structure to source that marker from, every phrase closes its
 	// own paragraph.
 	const analysis = $derived.by(() => {
-		const usingLoadedStructure = Boolean(input === _inputFromLoad && _inputFromLoad && loadedParaInfos?.length);
+		const usingLoadedStructure = isLoadedInput && Boolean(loadedParaInfos?.length);
 		let closed = true;
 		let paraNum = 0;
 		let titleNum = 0;
@@ -294,7 +294,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 				<header class="col-header">
 					<span class="lbl-xs panel-label" id="lbl-input">{C.panels.input}</span>
 					<div class="input-col-badges">
-						{#if input === _inputFromLoad && _inputFromLoad && loadedFolioId}
+						{#if isLoadedInput && loadedFolioId}
 							<Chip dark corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
 						{/if}
 					</div>
@@ -335,7 +335,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 										size="xs"
 										mono
 										dark
-										active={loadedFolioId === page && input === _inputFromLoad && Boolean(_inputFromLoad)}
+										active={loadedFolioId === page && isLoadedInput}
 										activeVariant="soft"
 										tone="warning"
 										onclick={() => fetchFolio(page)}
@@ -347,7 +347,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 					{/each}
 				</div>
 
-				{#if input === _inputFromLoad && _inputFromLoad && loadedParaInfos?.length}
+				{#if isLoadedInput && loadedParaInfos?.length}
 					<div class="folio-para-list">
 						{#each loadedParaInfos as info, i (info.id)}
 							<Button
@@ -490,11 +490,17 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 											>
 												<span class="tok-eva">{r.word}{r.uncertain ? '·' : ''}</span>
 												<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
-												{#if r.grammar || r6}
+												{#if r.grammar || r6 || r.wordClass || r.matchedRules.length}
 													<span class="tok-grammar">
 														{#if r6}
 															<span class="gr-flag {r6 === 'death' ? 'gr-prog-death' : 'gr-prog-heal'}" title={r6 === 'death' ? C.grammar.r6Death : C.grammar.r6Heal}>R6</span>
 														{/if}
+														{#if r.wordClass}
+															<span class="gr-flag gr-class" title={C.grammar.wordClass(r.wordClass)}>WKL</span>
+														{/if}
+														{#each r.matchedRules as mr (mr.id)}
+															<span class="gr-flag gr-rule" title={mr.focus}>{mr.id}</span>
+														{/each}
 														{#if r.grammar}
 															{#if !r.grammar.r65.valid}
 																<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
@@ -555,6 +561,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 														<td class="g-st" class:g5={r.lookup && isConf5(r.lookup.confidenceStars)}>{r.lookup ? toStars(r.lookup.confidenceStars) : '—'}</td>
 														<td class="lbl-xs g-kind">
 															{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
+															{#if r.wordClass}<span class="g-class" title={C.grammar.wordClass(r.wordClass)}>· {r.wordClass}</span>{/if}
+															{#each r.matchedRules as mr (mr.id)}<span class="g-class g-rule" title={mr.focus}>· {mr.id}</span>{/each}
 															{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
 															{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title={C.markLineEnd}>↵</span>{/if}
 															{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title={C.markColophon}>⊢</span>{/if}
@@ -1157,6 +1165,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	.gr-cap       { background: color-mix(in srgb, var(--gold) 18%, transparent); color: color-mix(in srgb, var(--gold) 70%, var(--dark-text)); }
 	.gr-warn      { background: color-mix(in srgb, var(--gold) 13%, transparent); color: color-mix(in srgb, var(--gold) 65%, var(--dark-text)); }
 	.gr-connective { background: color-mix(in srgb, var(--blue) 16%, transparent); color: color-mix(in srgb, var(--blue) 70%, var(--dark-text)); }
+	.gr-class      { background: color-mix(in srgb, var(--violet) 18%, transparent); color: color-mix(in srgb, var(--violet) 75%, var(--dark-text)); }
+	.gr-rule       { background: color-mix(in srgb, var(--teal) 18%, transparent); color: color-mix(in srgb, var(--teal) 75%, var(--dark-text)); }
 	.gr-prog-death { background: color-mix(in srgb, var(--red) 14%, transparent); color: color-mix(in srgb, var(--red) 62%, var(--dark-text)); }
 	.gr-prog-heal  { background: color-mix(in srgb, var(--green) 17%, transparent); color: color-mix(in srgb, var(--green) 62%, var(--dark-text)); }
 
@@ -1233,6 +1243,14 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		& .g-kind {
 			letter-spacing: .08em;
 			white-space: nowrap;
+		}
+		& .g-class {
+			margin-left: .3rem;
+			letter-spacing: normal;
+			color: color-mix(in srgb, var(--violet) 75%, var(--dark-text));
+			cursor: default;
+
+			&.g-rule { color: color-mix(in srgb, var(--teal) 75%, var(--dark-text)); }
 		}
 	}
 
