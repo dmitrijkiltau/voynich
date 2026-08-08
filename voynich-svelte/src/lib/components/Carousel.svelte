@@ -34,56 +34,6 @@
 		scroll-marker-group: after;
 
 		&::-webkit-scrollbar { display: none; }
-
-		/*
-		 * No `position` override here — `position: absolute` made these vanish
-		 * entirely in two separate attempts (with `translate` and with
-		 * `inset`+auto-margins alike), so the common factor is `position` itself,
-		 * not the centering technique. Left as UA default placement; only
-		 * appearance is styled.
-		 */
-		&::scroll-button(left),
-		&::scroll-button(right) {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: 2rem;
-			height: 2rem;
-			font-family: var(--font-serif);
-			font-size: var(--text-lg);
-			color: var(--red);
-			background: var(--glass-lg);
-			border: 1px solid var(--border);
-			cursor: pointer;
-			transition: all var(--t-norm);
-			z-index: 1;
-
-			&:hover { background: var(--parch); border-color: var(--gold); }
-			&:disabled { opacity: .3; cursor: default; }
-		}
-
-		&::scroll-button(left) {
-			content: '‹';
-      position: absolute;
-			bottom: 0;
-      left: calc(50% - 8rem);
-		}
-
-		&::scroll-button(right) {
-			content: '›';
-      position: absolute;
-			bottom: 0;
-      left: calc(50% + 6rem);
-		}
-
-		&::scroll-marker-group {
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			gap: .4rem;
-			margin-top: 1rem;
-      padding-bottom: 0.9rem;
-		}
 	}
 
 	.carousel-item {
