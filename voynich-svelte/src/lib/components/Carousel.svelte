@@ -52,17 +52,5 @@
 		&.is-last {
 			margin-inline-end: calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
 		}
-
-		&::scroll-marker {
-			content: '';
-			width: .45rem;
-			height: .45rem;
-			border-radius: 50%;
-			background: var(--parch-dk);
-			transition: background var(--t-norm);
-
-			&:hover { background: var(--ink-l); }
-			&:target-current { background: var(--ink-f); }
-		}
 	}
 </style>

@@ -605,7 +605,7 @@
 
 	/* ── Responsive ───────────────────────────────────── */
 
-	@media (max-width: var(--bp-md)) {
+	@media (max-width: 768px) {
 		.grid-header {
 			display: none;
 		}
