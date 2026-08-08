@@ -28,6 +28,8 @@
   --ink-eva:  #5a3f1a;    /* EVA / monospace text */
   --red-dk:   #6b1d16;    /* ★★★★★ confidence / seal hover */
   --copper:   #b87333;    /* rank-3 accent */
+  --violet:   #5b3a72;    /* folio section cluster accent (Zodiac) */
+  --teal:     #2e6b64;    /* folio section cluster accent (Pharmaceutical) */
 
   /* type scale */
   --text-2xs:  .6875rem; /* micro UI labels (11px) */

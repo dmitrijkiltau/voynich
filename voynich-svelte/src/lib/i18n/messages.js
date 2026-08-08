@@ -118,6 +118,7 @@ export const MESSAGES = {
 		de: 'Voynich-Manuskript Folio {id} — Transkription, Übersetzung und Analyse.',
 	},
 	'folio.title': { en: 'Folio {id} · {brand}', de: 'Folio {id} · {brand}' },
+	'folio.preview.open': { en: 'Open folio', de: 'Folio öffnen' },
 
 	// ── Folio image viewer ───────────────────────────────────────
 	'viewer.loading': { en: 'Loading image …', de: 'Lade Bild …' },

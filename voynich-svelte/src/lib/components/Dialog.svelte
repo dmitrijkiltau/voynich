@@ -16,6 +16,7 @@
    *   class?: string,
    *   tilt?: boolean,
    *   persistSize?: boolean,
+   *   theme?: 'light' | 'dark',
    * }}
    */
   let {
@@ -29,6 +30,7 @@
     class: className = '',
     tilt = false,
     persistSize = false,
+    theme = 'light',
   } = $props();
 
   /** @type {HTMLDialogElement | null} */
@@ -135,6 +137,7 @@
   class="app-dialog {className}"
   class:dragging={isDragging}
   class:tilt-enabled={tilt}
+  class:app-dialog--dark={theme === 'dark'}
   onclose={onClose}
   aria-label={ariaLabel}
   style:--rx="{tiltX}deg"
@@ -208,6 +211,38 @@
 
       @media (pointer: coarse) {
         transform: none;
+      }
+    }
+
+    &.app-dialog--dark {
+      background: var(--dark-surface);
+      border-color: var(--dark-border);
+      box-shadow: var(--shadow-xl), 0 0 32px rgba(0, 0, 0, .45);
+
+      & .dlg-header {
+        background: color-mix(in srgb, var(--dark-text) 6%, var(--dark-surface));
+        border-bottom-color: var(--dark-border);
+
+        & .dlg-title { color: var(--dark-text); }
+
+        & .dlg-header-extra { color: var(--dark-text-mid); }
+
+        & :global(.btn) {
+          color: var(--dark-text-dim);
+          border-color: var(--dark-border);
+
+          &:hover:not(:disabled) {
+            color: white;
+            background: color-mix(in srgb, var(--dark-text) 12%, transparent);
+            border-color: color-mix(in srgb, var(--dark-text) 30%, transparent);
+          }
+        }
+      }
+
+      & .dlg-body {
+        scrollbar-color: var(--dark-border) transparent;
+
+        &::-webkit-scrollbar-thumb { background: var(--dark-border); }
       }
     }
 

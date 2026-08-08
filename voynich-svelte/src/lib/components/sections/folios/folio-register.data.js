@@ -96,6 +96,54 @@ export const totals = (() => {
   };
 })();
 
+/** Flat list of every folio page with its derived status. */
+export const allPages = quires.flatMap(q => q.pages);
+
+/**
+ * The manuscript divided into section clusters (Herbal, Astronomical, Zodiac,
+ * Biological, Cosmological, Pharmaceutical, Recipes/Stars), each grouping its
+ * quires. Stats are aggregated across the cluster's folios.
+ */
+export const SECTION_CLUSTERS = [
+  { id: 'herbal',         label: { de: 'Kräuter',          en: 'Herbal' },          hue: 'green',  glyph: '✿', qs: ['q01','q02','q03','q04','q05','q06','q07'] },
+  { id: 'astronomical',   label: { de: 'Astronomisch',     en: 'Astronomical' },    hue: 'blue',   glyph: '☽', qs: ['q08'] },
+  { id: 'zodiac',         label: { de: 'Zodiak',           en: 'Zodiac' },          hue: 'violet', glyph: '✦', qs: ['q09'] },
+  { id: 'biological',     label: { de: 'Biologisch',       en: 'Biological' },      hue: 'gold',   glyph: '◎', qs: ['q10','q11','q12','q13'] },
+  { id: 'cosmological',   label: { de: 'Kosmologisch',     en: 'Cosmological' },    hue: 'red',    glyph: '⊕', qs: ['q14'] },
+  { id: 'pharmaceutical', label: { de: 'Pharmazeutisch',   en: 'Pharmaceutical' },  hue: 'teal',   glyph: '⚗', qs: ['q15','q16','q17','q18','q19'] },
+  { id: 'recipes',        label: { de: 'Rezepte/Sterne',   en: 'Recipes/Stars' },   hue: 'red',    glyph: '★', qs: ['q20'] },
+].map(cluster => {
+  const memberQuires = cluster.qs.flatMap(q => {
+    const match = quires.find(x => x.q === q);
+    return match ? [match] : [];
+  });
+  const pages = memberQuires.flatMap(q => q.pages);
+  const done      = pages.filter(p => p.st === 'done').length;
+  const confirmed = pages.filter(p => p.st === 'confirmed').length;
+  const partial   = pages.filter(p => p.st === 'partial').length;
+  const lacuna    = pages.filter(p => p.st === 'lacuna').length;
+  const analyzable = pages.length - lacuna;
+  return {
+    ...cluster,
+    quires: memberQuires,
+    pages,
+    done,
+    confirmed,
+    partial,
+    lacuna,
+    analyzable,
+    transcribed: done + confirmed + partial,
+    pctDone:      analyzable ? (done      / analyzable) * 100 : 0,
+    pctConfirmed: analyzable ? (confirmed / analyzable) * 100 : 0,
+    pctPartial:   analyzable ? (partial   / analyzable) * 100 : 0,
+  };
+});
+
+/** @param {string} pageId @returns {any} */
+export function getFolioPageData(pageId) {
+  return getFolioData(pageId);
+}
+
 /** @type {Record<string, { de: string, en: string }>} */
 export const REGISTER_LABEL = {
   herbal:             { de: 'Herbal',                 en: 'Herbal' },

@@ -17,6 +17,7 @@
    *   size?: 'md' | 'lg',
    *   compact?: boolean,
    *   dim?: boolean,
+   *   dark?: boolean,
    *   href?: string,
    *   title?: string,
    *   class?: string,
@@ -34,13 +35,14 @@
     size = 'md',
     compact = false,
     dim = false,
+    dark = false,
     href = '',
     title = '',
     class: className = '',
   } = $props();
 
   const classes = $derived(
-    ['stat-card', `stat-card--${tone}`, `stat-card--${size}`, className]
+    ['stat-card', `stat-card--${tone}`, `stat-card--${size}`, className, dark ? 'stat-card--dark' : '']
       .filter(Boolean)
       .join(' ')
   );
@@ -110,6 +112,55 @@
       & .stat-card-value { color: var(--blue); }
     }
 
+    &.stat-card--dark {
+      background: var(--dark-surface);
+      border-color: var(--dark-border);
+      box-shadow: none;
+
+      & .stat-card-value {
+        color: var(--dark-text);
+      }
+
+      & .stat-card-label {
+        color: var(--dark-text-dim);
+      }
+
+      & .stat-card-sub {
+        color: var(--dark-text-mid);
+      }
+
+      &.stat-card--light {
+        background: color-mix(in srgb, var(--dark-text) 6%, var(--dark-surface));
+        border-color: var(--dark-border);
+      }
+
+      &.stat-card--gold {
+        background: color-mix(in srgb, var(--gold) 20%, var(--dark-surface));
+        border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+        & .stat-card-value { color: color-mix(in srgb, var(--gold) 70%, var(--dark-text)); }
+      }
+      &.stat-card--green {
+        background: color-mix(in srgb, var(--green) 30%, var(--dark-surface));
+        border-color: color-mix(in srgb, var(--green) 55%, transparent);
+        & .stat-card-value { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
+      }
+      &.stat-card--red {
+        background: color-mix(in srgb, var(--red) 28%, var(--dark-surface));
+        border-color: color-mix(in srgb, var(--red) 55%, transparent);
+        & .stat-card-value { color: color-mix(in srgb, var(--red) 55%, var(--dark-text)); }
+      }
+      &.stat-card--blue {
+        background: color-mix(in srgb, var(--blue) 30%, var(--dark-surface));
+        border-color: color-mix(in srgb, var(--blue) 55%, transparent);
+        & .stat-card-value { color: color-mix(in srgb, var(--blue) 55%, var(--dark-text)); }
+      }
+
+      &:where(a):hover {
+        border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+        box-shadow: 0 2px 12px color-mix(in srgb, var(--gold) 18%, transparent);
+      }
+    }
+
     & .stat-card-value {
       display: block;
       font-family: var(--font-mono);
@@ -154,4 +205,10 @@
   .val-partial, .sc-warn { color: var(--gold) !important; }
   .sc-fail                { color: var(--red) !important; }
   .val-no                 { color: var(--ink-f) !important; }
+
+  /* Dark surface needs the pass/warn/fail accents lightened for contrast. */
+  .stat-card--dark .val-ok,      .stat-card--dark .sc-ok   { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)) !important; }
+  .stat-card--dark .val-partial, .stat-card--dark .sc-warn { color: color-mix(in srgb, var(--gold) 60%, var(--dark-text)) !important; }
+  .stat-card--dark .sc-fail                { color: color-mix(in srgb, var(--red) 55%, var(--dark-text)) !important; }
+  .stat-card--dark .val-no                 { color: var(--dark-text-mid) !important; }
 </style>
