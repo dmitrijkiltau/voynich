@@ -42,9 +42,7 @@
 
 <style>
 	.page-footer {
-		margin-top: 4rem;
 		padding: 2rem 1.8rem;
-		border-top: 1px solid var(--parch-dk);
 		font-size: var(--text-xs);
 		color: var(--ink-f);
 		text-align: center;
