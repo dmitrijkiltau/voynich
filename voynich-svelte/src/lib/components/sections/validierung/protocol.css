@@ -1,6 +1,80 @@
 /* ── SHARED PROTOCOL UI ───────────────────────────────── */
 /* Used by CutSection, GibberishSection, EdgeCheckSection, SegmentationSection */
 
+/* ── SHARED STATIC-REFERENCE-TABLE UI ────────────────────── */
+/* Used by StaticReferenceSection.svelte (WordLength, SlotGrammar, Entropy) */
+
+.ref-table {
+	font-size: var(--text-xs);
+
+	& td:first-child {
+		white-space: normal;
+		min-width: 11rem;
+	}
+
+	& th:not(:first-child) {
+		text-align: right;
+	}
+}
+
+/* Unlike .td-n (fixed 2rem, for single-digit counts in the protocol tables
+   above), these cells hold longer values — percentages, slash-separated
+   multi-value strings, formulas — so width is left to content instead of
+   being capped, which forces wrapping even with free space in the table. */
+.ref-td-n {
+	font-family: var(--font-mono);
+	font-size: var(--text-mono);
+	color: var(--ink-f);
+	white-space: nowrap;
+	text-align: right;
+}
+
+.ref-note {
+	font-size: var(--text-xs);
+	color: var(--ink-f);
+	margin: .5rem 0 1.5rem;
+}
+
+.ref-method {
+	font-size: var(--text-xs);
+	color: var(--ink-f);
+	border-top: 1px solid var(--parch-dk);
+	padding-top: .7rem;
+	margin-bottom: 1.5rem;
+}
+
+.ref-download {
+	display: inline-block;
+	font-family: var(--font-smallcaps);
+	font-size: var(--text-xs);
+	letter-spacing: .06em;
+	padding: .5rem 1rem;
+	background: var(--parch-l);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	color: var(--ink);
+	text-decoration: none;
+
+	&:hover {
+		background: var(--parch-dk);
+	}
+}
+
+.ref-sources-title {
+	display: block;
+	margin-top: 1.2rem;
+	color: var(--ink-f);
+}
+
+.ref-sources {
+	font-size: var(--text-xs);
+	color: var(--ink-f);
+	margin: .4rem 0 0;
+	padding-left: 1.2rem;
+
+	& li { margin-bottom: .3rem; }
+}
+
 /* Threshold bar */
 .threshold-bar {
 	display: flex;

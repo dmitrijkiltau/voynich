@@ -133,14 +133,6 @@
 		}
 	}
 
-	.td-n {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		white-space: nowrap;
-		text-align: center;
-	}
-
 	.td-detail {
 		font-size: var(--text-xs);
 		color: var(--ink-l);

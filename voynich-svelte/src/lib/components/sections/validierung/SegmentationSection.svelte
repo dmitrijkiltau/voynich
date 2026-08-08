@@ -432,14 +432,6 @@
 		overflow-y: auto;
 	}
 
-	.td-n {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		white-space: nowrap;
-		text-align: center;
-	}
-
 	.affix-subgroup-row {
 		display: flex;
 		flex-wrap: wrap;

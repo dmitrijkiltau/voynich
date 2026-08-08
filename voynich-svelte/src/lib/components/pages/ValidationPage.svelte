@@ -258,10 +258,4 @@
 	.legend-badge--warn    { color: var(--gold); }
 	.legend-badge--fail    { color: var(--red); }
 	.legend-badge--neutral { color: var(--ink-f); font-weight: 400; }
-
-	:global(.val-main .section + .section) {
-		margin-top: 3rem;
-		padding-top: 3rem;
-		border-top: 1px solid var(--parch-dk);
-	}
 </style>
