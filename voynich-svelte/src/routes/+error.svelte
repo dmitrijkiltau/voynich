@@ -201,13 +201,4 @@
     text-transform: uppercase;
     color: var(--ink-f);
   }
-
-  .kbd {
-    font-family: var(--font-smallcaps);
-    display: inline-block;
-    padding: 0.1em 0.35em;
-    border: 1px solid var(--parch-dk);
-    background: var(--glass-sm);
-    font-size: var(--text-xs);
-  }
 </style>
