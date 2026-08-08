@@ -1,5 +1,5 @@
 <script>
-  let { id = crypto.randomUUID(), trigger, children, class: className = '', hover = false, clickToggle = false } = $props();
+  let { id = crypto.randomUUID(), trigger, children, class: className = '', hover = false, clickToggle = false, theme = 'light' } = $props();
 
   /** @type {HTMLElement | null} */
   let triggerEl = $state(null);
@@ -78,6 +78,7 @@
   {id}
   role="presentation"
   class="popover-content"
+  class:popover-content--dark={theme === 'dark'}
   ontoggle={onToggle}
   onmouseenter={hover ? cancelHide : undefined}
   onmouseleave={hover ? scheduleHide : undefined}
@@ -113,5 +114,12 @@
 
   .popover-content::backdrop {
     background: transparent;
+  }
+
+  .popover-content--dark {
+    color: var(--dark-text-dim);
+    background: var(--dark-bg);
+    border-color: var(--dark-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .45);
   }
 </style>
