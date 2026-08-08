@@ -1,7 +1,6 @@
 <script>
 	import { untrack } from 'svelte';
 	import { STATS } from '$lib';
-	import Chip from '$lib/components/Chip.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import ApiCodeBlock from './ApiCodeBlock.svelte';
 	import DataTable from '$lib/components/DataTable.svelte';
@@ -71,9 +70,9 @@
 <article class="endpoint" id={endpoint.id}>
 	<div class="endpoint-grid">
 		<header class="endpoint-head">
-			<span class="http-method" class:method-get={endpoint.method === 'GET'} class:method-post={endpoint.method === 'POST'}>{endpoint.method}</span>
+			<span class="ep-badge ep-badge--{badgeVariant}">{badgeLabel}</span>
+			<span class="ep-badge ep-badge--{endpoint.method === 'GET' ? 'green' : 'gold'}">{endpoint.method}</span>
 			<h3 class="endpoint-path">{endpoint.path}</h3>
-			<Chip variant={badgeVariant}>{badgeLabel}</Chip>
 		</header>
 
 		<div class="endpoint-main">
@@ -155,7 +154,7 @@
 
 				{#if result}
 					<div class="try-result">
-						<span class="status-badge" class:status-ok={result.ok} class:status-err={!result.ok}>{result.status}</span>
+						<span class="ep-badge" class:ep-badge--green={result.ok} class:ep-badge--red={!result.ok}>{result.status}</span>
 						<ApiCodeBlock code={result.body} />
 					</div>
 				{/if}
@@ -171,9 +170,9 @@
 
 	.endpoint-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 40rem) minmax(0, 40rem);
+		grid-template-columns: 3fr 4fr;
 		grid-template-areas:
-			'head .'
+			'head head'
 			'main aside';
 		column-gap: 2.5rem;
 		row-gap: 1rem;
@@ -217,32 +216,6 @@
 		flex-wrap: wrap;
 		margin-bottom: 1rem;
 
-		& .http-method {
-			font-family: var(--font-mono);
-			font-size: var(--text-mono);
-			font-weight: 700;
-			letter-spacing: .05em;
-			display: inline-block;
-			flex-shrink: 0;
-			padding: .2rem .6rem;
-			border: 1px solid var(--parch-dk);
-			border-radius: var(--radius-sm);
-			background: var(--parch-l);
-			color: var(--ink-l);
-		}
-
-		& .http-method.method-get {
-			background: var(--method-get-bg);
-			color: var(--method-get-text);
-			border-color: var(--method-get-border);
-		}
-
-		& .http-method.method-post {
-			background: var(--method-post-bg);
-			color: var(--method-post-text);
-			border-color: var(--method-post-border);
-		}
-
 		& .endpoint-path {
 			font-family: var(--font-mono);
 			font-size: var(--text-lg);
@@ -251,6 +224,48 @@
 			margin: 0;
 			word-break: break-word;
 		}
+	}
+
+	/* ── Badges (method / category / status) ───────────
+	   shared look across endpoint header and try-it result ── */
+
+	.ep-badge {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		font-weight: 700;
+		letter-spacing: .03em;
+		display: inline-block;
+		flex-shrink: 0;
+		padding: .1rem .5rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		color: var(--ink-l);
+		background: var(--parch-l);
+		border-color: var(--parch-dk);
+	}
+
+	.ep-badge--red {
+		color: var(--red);
+		border-color: color-mix(in srgb, var(--red) 40%, transparent);
+		background: color-mix(in srgb, var(--red) 8%, transparent);
+	}
+
+	.ep-badge--blue {
+		color: var(--blue);
+		border-color: color-mix(in srgb, var(--blue) 40%, transparent);
+		background: color-mix(in srgb, var(--blue) 8%, transparent);
+	}
+
+	.ep-badge--green {
+		color: var(--green);
+		border-color: color-mix(in srgb, var(--green) 40%, transparent);
+		background: color-mix(in srgb, var(--green) 8%, transparent);
+	}
+
+	.ep-badge--gold {
+		color: var(--gold);
+		border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+		background: color-mix(in srgb, var(--gold) 8%, transparent);
 	}
 
 	.endpoint-desc {
@@ -283,7 +298,7 @@
 	.try-it {
 		border: 1px solid var(--parch-dk);
 		border-radius: var(--radius-lg);
-		background: var(--glass-sm);
+		background: var(--parch-l);
 		padding: .8rem;
 	}
 
@@ -310,9 +325,9 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-sm);
 		color: var(--ink);
-		background: var(--glass-lg);
+		background: var(--parch);
 		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius-md);
 		padding: .28rem .5rem;
 		min-width: 9rem;
 		outline: none;
@@ -355,27 +370,6 @@
 		flex-direction: column;
 		gap: .4rem;
 		align-items: flex-start;
-	}
-
-	.status-badge {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		font-weight: 700;
-		padding: .1rem .5rem;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-sm);
-	}
-
-	.status-ok {
-		color: var(--green);
-		border-color: color-mix(in srgb, var(--green) 40%, transparent);
-		background: color-mix(in srgb, var(--green) 8%, transparent);
-	}
-
-	.status-err {
-		color: var(--red);
-		border-color: color-mix(in srgb, var(--red) 40%, transparent);
-		background: color-mix(in srgb, var(--red) 8%, transparent);
 	}
 
 	.try-result :global(.code-block-wrapper) {

@@ -1,4 +1,5 @@
 <script>
+	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 
 	/**
@@ -17,7 +18,7 @@
 	let { id, title, intro, headline, methodNote, downloadHref, reproduction, sources, children } = $props();
 </script>
 
-<section class="section" {id}>
+<Section {id}>
 	<h2>{title}</h2>
 	<p>{@html intro}</p>
 
@@ -39,4 +40,4 @@
 			<li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> — {s.license}</li>
 		{/each}
 	</ul>
-</section>
+</Section>

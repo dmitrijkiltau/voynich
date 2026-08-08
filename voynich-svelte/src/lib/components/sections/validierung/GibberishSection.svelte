@@ -4,6 +4,7 @@
 	import { generateHapax, analyzeWord, computeRunStats, runProtocol, createRng } from '../home/gibberish.utils.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { gibberishContent } from './gibberish.content.js';
+	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Button from '$lib/components/Button.svelte';
@@ -149,7 +150,7 @@
 	}
 </script>
 
-<section class="section" id="gibberish">
+<Section id="gibberish">
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 
@@ -531,7 +532,7 @@
 			</div>
 		</div>
 	{/if}
-</section>
+</Section>
 
 <style>
 	.gib-note {
@@ -817,14 +818,14 @@
 	}
 
 	@media print {
-		#gibberish .gib-controls,
-		#gibberish .single-section,
-		#gibberish .baseline-section,
-		#gibberish .genval-section,
-		#gibberish .detail-row,
-		#gibberish .gib-summary,
-		#gibberish .table-hint,
-		#gibberish .no-print { display: none !important; }
+		:global(#gibberish) .gib-controls,
+		:global(#gibberish) .single-section,
+		:global(#gibberish) .baseline-section,
+		:global(#gibberish) .genval-section,
+		:global(#gibberish) .detail-row,
+		:global(#gibberish) .gib-summary,
+		:global(#gibberish) .table-hint,
+		:global(#gibberish) .no-print { display: none !important; }
 
 		.proto-table,
 		.desc-stats {

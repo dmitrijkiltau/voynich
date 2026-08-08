@@ -7,6 +7,7 @@
 	import { runGenerativeCutProtocol, computeRuleCoverage } from './cut-generative.utils.js';
 	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
+	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Button from '$lib/components/Button.svelte';
@@ -126,7 +127,7 @@
 	}
 </script>
 
-<section class="section" id="cut">
+<Section id="cut">
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 	<div class="threshold-bar">
@@ -512,7 +513,7 @@
 		</CutPhaseCard>
 	{/if}
 	</TabPanel>
-</section>
+</Section>
 
 <style>
 	/* ── Controls ───────────────────────────────────────── */
@@ -681,9 +682,9 @@
 	/* ── Print ──────────────────────────────────────────── */
 
 	@media print {
-		#cut .cut-controls,
-		#cut .baseline-section,
-		#cut .table-hint,
-		#cut .detail-row { display: none !important; }
+		:global(#cut) .cut-controls,
+		:global(#cut) .baseline-section,
+		:global(#cut) .table-hint,
+		:global(#cut) .detail-row { display: none !important; }
 	}
 </style>

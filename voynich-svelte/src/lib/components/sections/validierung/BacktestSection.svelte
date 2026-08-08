@@ -1,6 +1,7 @@
 <script>
 	import { STATS, TESTED } from './backtest.data.js';
 	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
+	import Section from '$lib/components/Section.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
@@ -34,7 +35,7 @@
 	});
 </script>
 
-<section class="section" id="backwards-test">
+<Section id="backwards-test">
 	<h2>{C.title}</h2>
 
 	<div class="backtest">
@@ -148,7 +149,7 @@
 			</div>
 		</TabPanel>
 	</div>
-</section>
+</Section>
 
 <style>
 	.headline-stats {

@@ -1,5 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
+	import Section from '$lib/components/Section.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import Button from '$lib/components/Button.svelte';
@@ -154,7 +155,7 @@
 	}
 </script>
 
-<section class="section" id="segmentation">
+<Section id="segmentation">
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 	<p class="seg-note">{C.note}</p>
@@ -365,7 +366,7 @@
 
 		<p class="seg-footnote">{C.methodologyFootnote}</p>
 	{/if}
-</section>
+</Section>
 
 <style>
 	.seg-note {

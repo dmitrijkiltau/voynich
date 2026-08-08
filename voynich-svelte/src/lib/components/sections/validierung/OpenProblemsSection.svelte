@@ -1,6 +1,7 @@
 <script>
 	import { OPEN_PROBLEMS } from './open-problems.data.js';
 	import { STATS } from '$lib/index.js';
+	import Section from '$lib/components/Section.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
 	import { slide } from 'svelte/transition';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
@@ -30,7 +31,7 @@
 	}
 </script>
 
-<section class="section" id="open-problems">
+<Section id="open-problems">
 	<h2>{C.title}</h2>
 	<p>{C.intro}</p>
 
@@ -104,7 +105,7 @@
 			</div>
 		</InfoCard>
 	</div>
-</section>
+</Section>
 
 <style>
 	:global(.audit-note) {

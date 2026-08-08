@@ -3,6 +3,7 @@
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { onMount } from 'svelte';
 	import PageFooter from '$lib/components/PageFooter.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import ValidationSidebar from '$lib/components/sections/validierung/ValidationSidebar.svelte';
 	import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
 	import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
@@ -16,6 +17,7 @@
 	import DataTable from '$lib/components/DataTable.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 	import { sidebar } from '$lib/sidebar.svelte.js';
+	import { restoreScrollFromHash, scrollToSection, watchSectionScroll } from '$lib/section-scrollspy.svelte.js';
 
 	/** @typedef {{ level: 'pass'|'warn'|'fail'|'neutral'|'pending', label: string }} ValidationStatus */
 
@@ -56,15 +58,13 @@
 	}
 
 	/** @param {string} id */
-	function scrollToSection(id) {
-		sidebar.active = id;
-		history.replaceState(null, '', id ? `#${id}` : window.location.pathname);
-		document.getElementById(id || 'val-overview')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	function selectSection(id) {
+		scrollToSection(id, 'val-overview');
 	}
 
 	$effect(() => {
 		sidebar.page = 'validation';
-		sidebar.onSelect = scrollToSection;
+		sidebar.onSelect = selectSection;
 		return () => { sidebar.page = null; };
 	});
 
@@ -72,56 +72,9 @@
 		sidebar.items = filteredItems;
 	});
 
-	onMount(() => {
-		const hash = window.location.hash.slice(1);
-		if (hash) {
-			sidebar.active = hash;
-			requestAnimationFrame(() => {
-				document.getElementById(hash)?.scrollIntoView({ block: 'start' });
-			});
-		}
-	});
+	onMount(restoreScrollFromHash);
 
-	$effect(() => {
-		const ids = navItems.map((item) => item.id);
-		const targets = /** @type {HTMLElement[]} */ (
-			['val-overview', ...ids].map((id) => document.getElementById(id)).filter(Boolean)
-		);
-		if (!targets.length) return;
-
-		// Deterministic scrollspy — see ApiPage for the same
-		// last-section-past-the-line approach.
-		function updateActive() {
-			const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
-			const line = navH + 32;
-			let current = targets[0];
-			for (const el of targets) {
-				if (el.getBoundingClientRect().top - line <= 0) current = el;
-				else break;
-			}
-			sidebar.active = current.id === 'val-overview' ? '' : current.id;
-			const hash = current.id === 'val-overview' ? '' : `#${current.id}`;
-			if (window.location.hash !== hash) history.replaceState(null, '', hash || window.location.pathname);
-		}
-
-		let ticking = false;
-		function onScroll() {
-			if (ticking) return;
-			ticking = true;
-			requestAnimationFrame(() => {
-				updateActive();
-				ticking = false;
-			});
-		}
-
-		updateActive();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		window.addEventListener('resize', onScroll);
-		return () => {
-			window.removeEventListener('scroll', onScroll);
-			window.removeEventListener('resize', onScroll);
-		};
-	});
+	watchSectionScroll(() => navItems.map((item) => item.id), 'val-overview');
 </script>
 
 <svelte:head>
@@ -131,11 +84,11 @@
 
 <div class="val-shell">
 	<aside class="val-sidebar" aria-label={tt('page.validation.title')}>
-		<ValidationSidebar items={filteredItems} activeSection={sidebar.active} bind:filterText={sidebar.filter} onSelect={scrollToSection} />
+		<ValidationSidebar items={filteredItems} activeSection={sidebar.active} bind:filterText={sidebar.filter} onSelect={selectSection} />
 	</aside>
 
 	<main class="val-main">
-		<section class="page-overview" id="val-overview">
+		<Section id="val-overview">
 			<h1 class="overview-title">{tt('page.validation.title')}</h1>
 			<p class="overview-sub">{tt('page.validation.subtitle')}</p>
 
@@ -163,7 +116,7 @@
 				lexicon: S.lexicon,
 				rules: S.rules,
 			})}</p>
-		</section>
+		</Section>
 
 		{#if !filteredItems.length}
 			<p class="no-results">{tt('val.noResults', { q: sidebar.filter })}</p>
@@ -209,11 +162,11 @@
 
 	.val-main {
 		min-width: 0;
-		padding: 3rem 3.5rem 2rem;
-		max-width: calc(var(--content-max) + 7rem);
 
-		@media (max-width: 1100px) { padding: 2rem 2rem 1.5rem; }
-		@media (max-width: 768px)  { padding: 1.5rem 1rem 1rem; }
+		/* Anchor-jump breathing room — Section itself doesn't set this. */
+		:global(.section-outer) {
+			scroll-margin-top: 1.5rem;
+		}
 	}
 
 	.overview-summary {

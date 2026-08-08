@@ -1,5 +1,6 @@
 <script>
 	import { LEXICON } from '$lib';
+	import Section from '$lib/components/Section.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
@@ -44,7 +45,7 @@
 	const pct = ratio => `${Math.round(ratio * 100)}%`;
 </script>
 
-<section class="section" id="edge-check">
+<Section id="edge-check">
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 	<p class="edge-note">{C.note}</p>
@@ -96,7 +97,7 @@
 			{/if}
 		</TabPanel>
 	{/each}
-</section>
+</Section>
 
 <style>
 	.edge-note {

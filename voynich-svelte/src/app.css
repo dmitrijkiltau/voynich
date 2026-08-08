@@ -262,12 +262,9 @@ table.val-legend-table {
   }
 }
 
-/* ── PAGE OVERVIEW (hero block) ────────────────────── */
-
-.page-overview {
-  scroll-margin-top: 1.5rem;
-  margin-bottom: 2.5rem;
-}
+/* ── PAGE OVERVIEW (hero block) ──────────────────────
+   The wrapping section itself is a <Section> now (see ValidationPage/
+   ApiPage) — only the inner typography lives here. */
 
 .overview-title {
   font-family: var(--font-display);
@@ -313,7 +310,10 @@ table.val-legend-table {
   font-size: var(--text-xs);
   color: var(--ink-f);
   font-style: italic;
-  padding: 1rem 0;
+  padding: 1rem 2.5rem;
+
+  @media (max-width: 1200px) { padding-inline: 1.8rem; }
+  @media (max-width: 768px)  { padding-inline: 1rem; }
 }
 
 /* ── INLINE TYPOGRAPHY ───────────────────────────────── */
