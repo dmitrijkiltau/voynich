@@ -172,8 +172,8 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Verbesserung der Grammatikregeln und der Lexikonzuordnung mithilfe von c-Bank-Ligatur-Clustern und der Zählung von Vorkommen',
-      en: 'Improved grammar rules and lexicon mapping using c-bank ligature clusters and occurrence counting',
+      de: 'Komplettes Redesign; neue Farbpalette, neue Typografie, neue Layouts, neue Komponenten',
+      en: 'Complete redesign; new color palette, new typography, new layouts, new components',
     },
 	],
   date: 'August 2026',
