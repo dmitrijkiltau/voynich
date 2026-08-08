@@ -30,10 +30,10 @@
 <style>
   .hero {
     text-align: center;
-    padding: 4rem 0;
+    padding: 4rem 1.8rem;
 
     @media (min-width: 768px) {
-      padding: 6rem 0;
+      padding: 6rem 2.5rem;
     }
   }
 
