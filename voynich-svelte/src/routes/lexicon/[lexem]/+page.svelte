@@ -1,6 +1,7 @@
 <script>
 	import { STATS } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import DetailHeader from '$lib/components/DetailHeader.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import Chip from '$lib/components/Chip.svelte';
@@ -131,26 +132,26 @@
 	{/snippet}
 
 	{#if entry()}
-	<section class="content-width">
-		<section class="content-section">
-			<StatGrid tone="light" items={[
-				{ value: toStars(entry().confidenceStars), label: tt('lexPage.confidence'), small: true, title: starRating(entry().confidenceStars) },
-				{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
-				{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
-				{ value: entry().anchorFolio.replace(/\s.+/, '').trim(), label: tt('lexPage.anchorFolio'), href: link('/folio/' + entry().anchorFolio.replace(/\s.+/, '').trim()), title: entry().anchorFolio },
-			]} />
+	<Section tint>
+		<StatGrid items={[
+			{ value: toStars(entry().confidenceStars), label: tt('lexPage.confidence'), small: true, title: starRating(entry().confidenceStars) },
+			{ value: entry().folioCount, label: entry().folioCount === 1 ? 'Folio' : 'Folios' },
+			{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
+			{ value: entry().anchorFolio.replace(/\s.+/, '').trim(), label: tt('lexPage.anchorFolio'), href: link('/folio/' + entry().anchorFolio.replace(/\s.+/, '').trim()), title: entry().anchorFolio },
+		]} />
 
-			{#if entry().isAnchor || entry().uncertain || entry().opACandidate}
-				<div class="token-row">
-					<div class="chip-row">
-						{#if entry().isAnchor}<Chip variant="red">{tt('lexPage.typeI')}</Chip>{/if}
-						{#if entry().uncertain}<Chip>{tt('lexPage.uncertain')}</Chip>{/if}
-						{#if entry().opACandidate}<Chip variant="gold">{tt('lexPage.opACandidate')}</Chip>{/if}
-					</div>
+		{#if entry().isAnchor || entry().uncertain || entry().opACandidate}
+			<div class="token-row">
+				<div class="chip-row">
+					{#if entry().isAnchor}<Chip variant="red">{tt('lexPage.typeI')}</Chip>{/if}
+					{#if entry().uncertain}<Chip>{tt('lexPage.uncertain')}</Chip>{/if}
+					{#if entry().opACandidate}<Chip variant="gold">{tt('lexPage.opACandidate')}</Chip>{/if}
 				</div>
-			{/if}
-		</section>
+			</div>
+		{/if}
+	</Section>
 
+	<section class="content-width">
 		{#if hasLangData}
 			<section class="content-section">
 				<h2 class="section-title">{tt('lexPage.langMorphGrammar')}</h2>

@@ -1,6 +1,7 @@
 <script>
 	import { STATS, toStars } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import DetailHeader from '$lib/components/DetailHeader.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
@@ -50,27 +51,27 @@
 	{/snippet}
 
 	{#if rule()}
-	<div class="content-width">
-		<section class="content-section">
-			<StatGrid tone="light" items={[
-				{ value: rule().folioCount, label: rule().folioCount === 1 ? 'Folio' : 'Folios' },
-				{ value: data.evidenceRowCount, label: 'Belege' },
-				{ value: rule().r43 ? '✓' : '✗', label: 'R43', valueClass: rule().r43 ? 'val-ok' : 'val-no', title: 'Mehrfachbeleg (≥2 Folios)' },
-				{ value: rule().status === 'kandidat' ? 'Kandidat' : 'Validiert', label: 'Status', small: true },
-			]} />
+	<Section tint>
+		<StatGrid items={[
+			{ value: rule().folioCount, label: rule().folioCount === 1 ? 'Folio' : 'Folios' },
+			{ value: data.evidenceRowCount, label: 'Belege' },
+			{ value: rule().r43 ? '✓' : '✗', label: 'R43', valueClass: rule().r43 ? 'val-ok' : 'val-no', title: 'Mehrfachbeleg (≥2 Folios)' },
+			{ value: rule().status === 'kandidat' ? 'Kandidat' : 'Validiert', label: 'Status', small: true },
+		]} />
 
-			{#if rule().tokens?.length}
-				<div class="token-row">
-					<span class="token-row-label">Diagnostische Tokens</span>
-					<div class="chip-row">
-						{#each rule().tokens as token (token)}
-							<LexiconButton eva={token} mono>{token}</LexiconButton>
-						{/each}
-					</div>
+		{#if rule().tokens?.length}
+			<div class="token-row">
+				<span class="token-row-label">Diagnostische Tokens</span>
+				<div class="chip-row">
+					{#each rule().tokens as token (token)}
+						<LexiconButton eva={token} mono>{token}</LexiconButton>
+					{/each}
 				</div>
-			{/if}
-		</section>
+			</div>
+		{/if}
+	</Section>
 
+	<div class="content-width">
 		<section class="content-section">
 			<h2 class="section-title">{C.columns.syntax}</h2>
 			<InfoCard tone="gold">
