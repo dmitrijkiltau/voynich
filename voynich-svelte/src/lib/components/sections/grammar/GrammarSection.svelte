@@ -87,204 +87,206 @@
 </script>
 
 <section class="section" id="grammar">
-	<h2>{C.title}</h2>
-	<p>{C.intro}</p>
+	<div class="section-inner wide">
+		<h2>{C.title}</h2>
+		<p>{C.intro}</p>
 
-	<div class="tabs" role="tablist" aria-label={C.title} tabindex="-1" onkeydown={onTabKeydown}>
-		{#each TABS as tab (tab.id)}
-			<button
-				class="tab {activeTab === tab.id ? 'active' : ''}"
-				role="tab"
-				id="grammar-tab-{tab.id}"
-				aria-selected={activeTab === tab.id}
-				aria-controls="grammar-panel-{tab.id}"
-				tabindex={activeTab === tab.id ? 0 : -1}
-				onclick={() => (activeTab = tab.id)}
-			>{tab.label} <span class="tab-count">{tab.count}</span></button>
-		{/each}
-	</div>
+		<div class="tabs" role="tablist" aria-label={C.title} tabindex="-1" onkeydown={onTabKeydown}>
+			{#each TABS as tab (tab.id)}
+				<button
+					class="tab {activeTab === tab.id ? 'active' : ''}"
+					role="tab"
+					id="grammar-tab-{tab.id}"
+					aria-selected={activeTab === tab.id}
+					aria-controls="grammar-panel-{tab.id}"
+					tabindex={activeTab === tab.id ? 0 : -1}
+					onclick={() => (activeTab = tab.id)}
+				>{tab.label} <span class="tab-count">{tab.count}</span></button>
+			{/each}
+		</div>
 
-	<div
-		class="tab-panel"
-		id="grammar-panel-prefix"
-		role="tabpanel"
-		aria-labelledby="grammar-tab-prefix"
-		hidden={activeTab !== 'prefix'}
-	>
-		<div class="data-grid grid-5">
-			<div class="grid-header">
-				<div>{C.columns.eva}</div>
-				<div>{C.columns.heb}</div>
-				<div>{C.columns.fn}</div>
-				<div>{C.columns.example}</div>
-				<div>{C.columns.confidence}</div>
+		<div
+			class="tab-panel"
+			id="grammar-panel-prefix"
+			role="tabpanel"
+			aria-labelledby="grammar-tab-prefix"
+			hidden={activeTab !== 'prefix'}
+		>
+			<div class="data-grid grid-5">
+				<div class="grid-header">
+					<div>{C.columns.eva}</div>
+					<div>{C.columns.heb}</div>
+					<div>{C.columns.fn}</div>
+					<div>{C.columns.example}</div>
+					<div>{C.columns.confidence}</div>
+				</div>
+
+				{#each GRAMMAR_PREFIXES as row (row.eva)}
+					{@const detail = buildDetail(row)}
+					<details class="row">
+						<summary>
+							<div class="cell cell-eva"><Eva>{row.eva}</Eva></div>
+							<div class="cell cell-heb"><span class="heb-sm">{row.heb}</span></div>
+							<div class="cell cell-fn">{@html linkifyRules(detail.short)}</div>
+							<div class="cell cell-ex">{#if row.ex_eva}<Eva>{row.ex_eva}</Eva>{:else}—{/if}</div>
+							<div class="cell cell-conf"><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'} title={starRating(row.confidenceStars)}>{toStars(row.confidenceStars)}</span></div>
+						</summary>
+						<div class="row-details">
+							{#if detail.stats.length}
+								<div class="detail-stats">
+									{#each detail.stats as block (block.label)}
+										<span class="detail-label">{block.label}</span>
+										<dl class="detail-list">
+											{#each block.lines as line (line)}
+												<div>{line}</div>
+											{/each}
+										</dl>
+									{/each}
+								</div>
+							{/if}
+							{#if detail.content}
+								<div class="detail-content">{@html linkifyRules(detail.content)}</div>
+							{/if}
+							{#if detail.example}
+								<div class="detail-example-col">
+									<span class="detail-label">{C.detail.example}</span>
+									<div class="detail-example">
+										<span class="heb-sm">{detail.example.heb}</span>
+										<div class="detail-example-de">{detail.example.de}</div>
+									</div>
+								</div>
+							{/if}
+						</div>
+					</details>
+				{/each}
 			</div>
 
-			{#each GRAMMAR_PREFIXES as row (row.eva)}
-				{@const detail = buildDetail(row)}
-				<details class="row">
-					<summary>
+			<InfoCard tone="gold" title={C.verbParadigm.title} class="reveal">
+				<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{@html C.verbParadigm.intro}</p>
+				<div class="table-wrap">
+					<table class="dt" style="margin-top:.4rem">
+						<thead>
+							<tr>
+								<th>{C.columns.evaPrefix}</th>
+								<th>{C.columns.heb}</th>
+								<th>{C.columns.de}</th>
+								<th>{C.columns.folio}</th>
+								<th>{C.columns.confidence}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each VERB_PARADIGM as row (row.eva)}
+								<tr class={row.negative ? 'row-negative' : row.candidate ? 'row-candidate' : ''}>
+									<td><Eva>{row.eva}</Eva></td>
+									<td><span class="heb-sm">{row.heb}</span></td>
+									<td class="meaning">{row.de}</td>
+									<td>{row.folio}</td>
+									<td><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'} title={starRating(row.confidenceStars)}>{toStars(row.confidenceStars)}</span></td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				<div class="legend">
+					<span class="legend-item legend-negative">{C.verbParadigm.legend.negative}</span>
+					<span class="legend-item legend-candidate">{C.verbParadigm.legend.candidate}</span>
+				</div>
+			</InfoCard>
+		</div>
+
+		<div
+			class="tab-panel"
+			id="grammar-panel-suffix"
+			role="tabpanel"
+			aria-labelledby="grammar-tab-suffix"
+			hidden={activeTab !== 'suffix'}
+		>
+			<div class="data-grid grid-4">
+				<div class="grid-header">
+					<div>{C.columns.eva}</div>
+					<div>{C.columns.heb}</div>
+					<div>{C.columns.fn}</div>
+					<div>{C.columns.confidence}</div>
+				</div>
+
+				{#each GRAMMAR_SUFFIXES as row (row.eva)}
+					<div class="row row-static">
 						<div class="cell cell-eva"><Eva>{row.eva}</Eva></div>
 						<div class="cell cell-heb"><span class="heb-sm">{row.heb}</span></div>
-						<div class="cell cell-fn">{@html linkifyRules(detail.short)}</div>
-						<div class="cell cell-ex">{#if row.ex_eva}<Eva>{row.ex_eva}</Eva>{:else}—{/if}</div>
+						<div class="cell cell-fn">{@html linkifyRules(row.fn)}</div>
 						<div class="cell cell-conf"><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'} title={starRating(row.confidenceStars)}>{toStars(row.confidenceStars)}</span></div>
-					</summary>
-					<div class="row-details">
-						{#if detail.stats.length}
-							<div class="detail-stats">
-								{#each detail.stats as block (block.label)}
-									<span class="detail-label">{block.label}</span>
-									<dl class="detail-list">
-										{#each block.lines as line (line)}
-											<div>{line}</div>
-										{/each}
-									</dl>
-								{/each}
-							</div>
-						{/if}
-						{#if detail.content}
-							<div class="detail-content">{@html linkifyRules(detail.content)}</div>
-						{/if}
-						{#if detail.example}
-							<div class="detail-example-col">
-								<span class="detail-label">{C.detail.example}</span>
-								<div class="detail-example">
-									<span class="heb-sm">{detail.example.heb}</span>
-									<div class="detail-example-de">{detail.example.de}</div>
-								</div>
-							</div>
-						{/if}
 					</div>
-				</details>
-			{/each}
+				{/each}
+			</div>
 		</div>
 
-		<InfoCard tone="gold" title={C.verbParadigm.title} class="reveal">
-			<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{@html C.verbParadigm.intro}</p>
-			<div class="table-wrap">
-				<table class="dt" style="margin-top:.4rem">
-					<thead>
-						<tr>
-							<th>{C.columns.evaPrefix}</th>
-							<th>{C.columns.heb}</th>
-							<th>{C.columns.de}</th>
-							<th>{C.columns.folio}</th>
-							<th>{C.columns.confidence}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each VERB_PARADIGM as row (row.eva)}
-							<tr class={row.negative ? 'row-negative' : row.candidate ? 'row-candidate' : ''}>
-								<td><Eva>{row.eva}</Eva></td>
-								<td><span class="heb-sm">{row.heb}</span></td>
-								<td class="meaning">{row.de}</td>
-								<td>{row.folio}</td>
-								<td><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'} title={starRating(row.confidenceStars)}>{toStars(row.confidenceStars)}</span></td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
-			</div>
-			<div class="legend">
-				<span class="legend-item legend-negative">{C.verbParadigm.legend.negative}</span>
-				<span class="legend-item legend-candidate">{C.verbParadigm.legend.candidate}</span>
-			</div>
-		</InfoCard>
-	</div>
-
-	<div
-		class="tab-panel"
-		id="grammar-panel-suffix"
-		role="tabpanel"
-		aria-labelledby="grammar-tab-suffix"
-		hidden={activeTab !== 'suffix'}
-	>
-		<div class="data-grid grid-4">
-			<div class="grid-header">
-				<div>{C.columns.eva}</div>
-				<div>{C.columns.heb}</div>
-				<div>{C.columns.fn}</div>
-				<div>{C.columns.confidence}</div>
-			</div>
-
-			{#each GRAMMAR_SUFFIXES as row (row.eva)}
-				<div class="row row-static">
-					<div class="cell cell-eva"><Eva>{row.eva}</Eva></div>
-					<div class="cell cell-heb"><span class="heb-sm">{row.heb}</span></div>
-					<div class="cell cell-fn">{@html linkifyRules(row.fn)}</div>
-					<div class="cell cell-conf"><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'} title={starRating(row.confidenceStars)}>{toStars(row.confidenceStars)}</span></div>
+		<div
+			class="tab-panel"
+			id="grammar-panel-schemata"
+			role="tabpanel"
+			aria-labelledby="grammar-tab-schemata"
+			hidden={activeTab !== 'schemata'}
+		>
+			<InfoCard tone="gold" title={C.prognosisA.title} class="reveal">
+				<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisA.intro}</p>
+				<div class="schema">
+					<div class="schema-step">
+						<span class="heb-sm">דָּם·כְּהִי·חַם</span>
+						<span class="lbl-xs lbl">{@html C.prognosisA.steps.symptom}</span>
+					</div>
+					<span class="schema-arrow">‡</span>
+					<div class="schema-step" style="background:color-mix(in srgb, var(--blue) 6%, transparent);border-color:var(--blue)">
+						<span class="heb-sm">{'{'+'plant}'}</span>
+						<span class="lbl-xs lbl">{@html C.prognosisA.steps.separator}</span>
+					</div>
+					<span class="schema-arrow">‡</span>
+					<div class="schema-step">
+						<span class="heb-sm">שַׂם·חֲקַר</span>
+						<span class="lbl-xs lbl">{@html C.prognosisA.steps.therapy}</span>
+					</div>
+					<span class="schema-arrow">→</span>
+					<div class="schema-step" style="background:color-mix(in srgb, var(--red) 8%, transparent);border-color:var(--red)">
+						<span class="heb-sm">שְאוֹל·אוֹר</span>
+						<span class="lbl-xs lbl">{@html C.prognosisA.steps.prognosis}</span>
+					</div>
+					<span class="schema-arrow">→</span>
+					<div class="schema-step" style="background:color-mix(in srgb, var(--gold) 8%, transparent)">
+						<span class="heb-sm">= / קַיָּם</span>
+						<span class="lbl-xs lbl">{@html C.prognosisA.steps.colon}</span>
+					</div>
 				</div>
-			{/each}
+			</InfoCard>
+
+			<InfoCard tone="gold" title={C.prognosisT.title} class="reveal">
+				<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisT.intro}</p>
+				<div class="schema">
+					<div class="schema-step">
+						<span class="heb-sm">דִּין</span>
+						<span class="lbl-xs lbl">{@html C.prognosisT.steps.verdict}</span>
+					</div>
+					<span class="schema-arrow">→</span>
+					<div class="schema-step">
+						<span class="heb-sm">שֶׁ+Symptom</span>
+						<span class="lbl-xs lbl">{@html C.prognosisT.steps.condition}</span>
+					</div>
+					<span class="schema-arrow">→</span>
+					<div class="schema-step">
+						<span class="heb-sm">כְּהִי · דַּל · דָּם</span>
+						<span class="lbl-xs lbl">{@html C.prognosisT.steps.finding}</span>
+					</div>
+					<span class="schema-arrow">→</span>
+					<div class="schema-step">
+						<span class="heb-sm">לְכְּדֵי</span>
+						<span class="lbl-xs lbl">{@html C.prognosisT.steps.goal}</span>
+					</div>
+					<span class="schema-arrow">→</span>
+					<div class="schema-step" style="background:color-mix(in srgb, var(--red) 8%, transparent);border-color:var(--red)">
+						<span class="heb-sm">שְׁאוֹל · אוֹר</span>
+						<span class="lbl-xs lbl">{@html C.prognosisT.steps.prognosis}</span>
+					</div>
+				</div>
+			</InfoCard>
 		</div>
-	</div>
-
-	<div
-		class="tab-panel"
-		id="grammar-panel-schemata"
-		role="tabpanel"
-		aria-labelledby="grammar-tab-schemata"
-		hidden={activeTab !== 'schemata'}
-	>
-		<InfoCard tone="gold" title={C.prognosisA.title} class="reveal">
-			<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisA.intro}</p>
-			<div class="schema">
-				<div class="schema-step">
-					<span class="heb-sm">דָּם·כְּהִי·חַם</span>
-					<span class="lbl-xs lbl">{@html C.prognosisA.steps.symptom}</span>
-				</div>
-				<span class="schema-arrow">‡</span>
-				<div class="schema-step" style="background:color-mix(in srgb, var(--blue) 6%, transparent);border-color:var(--blue)">
-					<span class="heb-sm">{'{'+'plant}'}</span>
-					<span class="lbl-xs lbl">{@html C.prognosisA.steps.separator}</span>
-				</div>
-				<span class="schema-arrow">‡</span>
-				<div class="schema-step">
-					<span class="heb-sm">שַׂם·חֲקַר</span>
-					<span class="lbl-xs lbl">{@html C.prognosisA.steps.therapy}</span>
-				</div>
-				<span class="schema-arrow">→</span>
-				<div class="schema-step" style="background:color-mix(in srgb, var(--red) 8%, transparent);border-color:var(--red)">
-					<span class="heb-sm">שְאוֹל·אוֹר</span>
-					<span class="lbl-xs lbl">{@html C.prognosisA.steps.prognosis}</span>
-				</div>
-				<span class="schema-arrow">→</span>
-				<div class="schema-step" style="background:color-mix(in srgb, var(--gold) 8%, transparent)">
-					<span class="heb-sm">= / קַיָּם</span>
-					<span class="lbl-xs lbl">{@html C.prognosisA.steps.colon}</span>
-				</div>
-			</div>
-		</InfoCard>
-
-		<InfoCard tone="gold" title={C.prognosisT.title} class="reveal">
-			<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisT.intro}</p>
-			<div class="schema">
-				<div class="schema-step">
-					<span class="heb-sm">דִּין</span>
-					<span class="lbl-xs lbl">{@html C.prognosisT.steps.verdict}</span>
-				</div>
-				<span class="schema-arrow">→</span>
-				<div class="schema-step">
-					<span class="heb-sm">שֶׁ+Symptom</span>
-					<span class="lbl-xs lbl">{@html C.prognosisT.steps.condition}</span>
-				</div>
-				<span class="schema-arrow">→</span>
-				<div class="schema-step">
-					<span class="heb-sm">כְּהִי · דַּל · דָּם</span>
-					<span class="lbl-xs lbl">{@html C.prognosisT.steps.finding}</span>
-				</div>
-				<span class="schema-arrow">→</span>
-				<div class="schema-step">
-					<span class="heb-sm">לְכְּדֵי</span>
-					<span class="lbl-xs lbl">{@html C.prognosisT.steps.goal}</span>
-				</div>
-				<span class="schema-arrow">→</span>
-				<div class="schema-step" style="background:color-mix(in srgb, var(--red) 8%, transparent);border-color:var(--red)">
-					<span class="heb-sm">שְׁאוֹל · אוֹר</span>
-					<span class="lbl-xs lbl">{@html C.prognosisT.steps.prognosis}</span>
-				</div>
-			</div>
-		</InfoCard>
 	</div>
 </section>
 

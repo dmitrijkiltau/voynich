@@ -39,36 +39,38 @@
 </script>
 
 <section class="section" id="lexicon-frequencies" use:loadWhenVisible>
-	<h2>{tt('freq.title')}</h2>
-	<p class="intro">{tt('freq.intro')}</p>
+	<div class="section-inner wide">
+		<h2>{tt('freq.title')}</h2>
+		<p class="intro">{tt('freq.intro')}</p>
 
-	<div class="tab-bar">
-		{#each TABS as tab ('tab-btn-' + tab.id)}
-			<Button
-				variant="default"
-				tone="primary"
-				size="xs"
-				active={activeTab === tab.id}
-				activeVariant="soft"
-				onclick={() => { activeTab = tab.id; }}
-			>{tab.label()}</Button>
-		{/each}
-	</div>
-
-	{#if visible}
-		<div class="panels">
-			<div class="panel" class:panel-active={activeTab === 'words'}>
-				<h3 class="panel-title">{tt('freq.tab.words')}</h3>
-				<FrequencyPanel type="words" />
-			</div>
-			<div class="panel" class:panel-active={activeTab === 'letters'}>
-				<h3 class="panel-title">{tt('freq.tab.letters')}</h3>
-				<FrequencyPanel type="letters" />
-			</div>
+		<div class="tab-bar">
+			{#each TABS as tab ('tab-btn-' + tab.id)}
+				<Button
+					variant="default"
+					tone="primary"
+					size="xs"
+					active={activeTab === tab.id}
+					activeVariant="soft"
+					onclick={() => { activeTab = tab.id; }}
+				>{tab.label()}</Button>
+			{/each}
 		</div>
-	{:else}
-		<p class="loading">{tt('freq.loading')}</p>
-	{/if}
+
+		{#if visible}
+			<div class="panels">
+				<div class="panel" class:panel-active={activeTab === 'words'}>
+					<h3 class="panel-title">{tt('freq.tab.words')}</h3>
+					<FrequencyPanel type="words" />
+				</div>
+				<div class="panel" class:panel-active={activeTab === 'letters'}>
+					<h3 class="panel-title">{tt('freq.tab.letters')}</h3>
+					<FrequencyPanel type="letters" />
+				</div>
+			</div>
+		{:else}
+			<p class="loading">{tt('freq.loading')}</p>
+		{/if}
+	</div>
 </section>
 
 <style>

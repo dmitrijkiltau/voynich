@@ -14,7 +14,6 @@
    *   hero?: import('svelte').Snippet,
    *   footerSubtitle?: string,
    *   footerDisclaimer?: string,
-   *   wide?: boolean,
    *   children?: import('svelte').Snippet,
    * }} */
   let {
@@ -31,13 +30,12 @@
     hero,
     footerSubtitle = '',
     footerDisclaimer = '',
-    wide = false,
     children,
   } = $props();
 </script>
 
 <div class="app-shell no-sidebar">
-  <main class="main-content" class:wide>
+  <main class="main-content">
     {#if hero}
       {@render hero()}
     {:else}

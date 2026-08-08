@@ -25,7 +25,6 @@
 		rules: RULES.length,
 		validated: RULES.filter((/** @type {any} */ r) => !r.candidate).length,
 	})}
-	wide
 >
 	<GrammarSection />
 	<GrammarRulesSection />

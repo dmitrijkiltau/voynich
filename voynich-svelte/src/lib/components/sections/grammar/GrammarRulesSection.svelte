@@ -23,37 +23,39 @@
 </script>
 
 <section class="section" id="grammar-rules">
-	<h2>{C.title}</h2>
+	<div class="section-inner wide">
+		<h2>{C.title}</h2>
 
-	<p>{@html C.introHtml(RULES.length, STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
+		<p>{@html C.introHtml(RULES.length, STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
 
-	<div class="rules-filter hidden-print">
-		<ChipsSection label="Korpus">
-			{#each CORPUS_CHIPS as { corpus, variant } (corpus)}
-				<Button {variant} active={filterCorpus === corpus} onclick={() => { filterCorpus = filterCorpus === corpus ? '' : corpus; }}>
-					{corpus}
-				</Button>
+		<div class="rules-filter hidden-print">
+			<ChipsSection label="Korpus">
+				{#each CORPUS_CHIPS as { corpus, variant } (corpus)}
+					<Button {variant} active={filterCorpus === corpus} onclick={() => { filterCorpus = filterCorpus === corpus ? '' : corpus; }}>
+						{corpus}
+					</Button>
+				{/each}
+			</ChipsSection>
+			<ChipsSection label="Konfidenz">
+				{#each STAR_OPTIONS as s (s)}
+					<Button active={filterStars === s} onclick={() => { filterStars = filterStars === s ? 0 : s; }}>
+						{'★'.repeat(s)}{'☆'.repeat(5 - s)}
+					</Button>
+				{/each}
+			</ChipsSection>
+			{#if hasFilter}
+				<div class="filter-meta">
+					<span class="filter-count">{filteredRules.length} / {RULES.length}</span>
+					<Button variant="ghost" size="icon" onclick={clearFilters}>✕</Button>
+				</div>
+			{/if}
+		</div>
+
+		<div class="rules-grid">
+			{#each filteredRules as r (r.id)}
+				<RuleCard rule={r} />
 			{/each}
-		</ChipsSection>
-		<ChipsSection label="Konfidenz">
-			{#each STAR_OPTIONS as s (s)}
-				<Button active={filterStars === s} onclick={() => { filterStars = filterStars === s ? 0 : s; }}>
-					{'★'.repeat(s)}{'☆'.repeat(5 - s)}
-				</Button>
-			{/each}
-		</ChipsSection>
-		{#if hasFilter}
-			<div class="filter-meta">
-				<span class="filter-count">{filteredRules.length} / {RULES.length}</span>
-				<Button variant="ghost" size="icon" onclick={clearFilters}>✕</Button>
-			</div>
-		{/if}
-	</div>
-
-	<div class="rules-grid">
-		{#each filteredRules as r (r.id)}
-			<RuleCard rule={r} />
-		{/each}
+		</div>
 	</div>
 </section>
 

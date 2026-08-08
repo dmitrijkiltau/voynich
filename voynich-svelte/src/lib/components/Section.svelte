@@ -13,6 +13,7 @@
 	 * @property {boolean} [borderTop] - add a top border in addition to the default bottom border
 	 * @property {string} [paddingTop]
 	 * @property {string} [paddingBottom]
+	 * @property {boolean} [wide] - raise the inner-content cap from 1200px to min(96vw, 1600px)
 	 * @property {string} [class]
 	 * @property {import('svelte').Snippet} [children]
 	 */
@@ -28,6 +29,7 @@
 		borderTop = false,
 		paddingTop,
 		paddingBottom,
+		wide = false,
 		class: className = '',
 		children,
 	} = $props();
@@ -57,7 +59,7 @@
 	style:padding-bottom={paddingBottom}
 	style:background={background}
 >
-	<div class="section-inner {className}">
+	<div class="section-inner {className}" class:wide>
 		{#if title}
 			<div class="section-heading" class:left={position === 'left'}>
 				<h2 class="section-title">
@@ -115,10 +117,7 @@
 		}
 	}
 
-	.section-inner {
-		max-width: 1200px;
-		margin-inline: auto;
-	}
+	/* .section-inner width is provided by the global rule in _utilities.css. */
 
 	.section-heading.left {
 		max-width: none;
