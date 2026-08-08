@@ -3,6 +3,8 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import Button from '$lib/components/Button.svelte';
+	import Tabs from '$lib/components/Tabs.svelte';
+	import TabPanel from '$lib/components/TabPanel.svelte';
 	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
 	import {
 		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
@@ -15,6 +17,12 @@
 
 	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
 	let { onStatus } = $props();
+
+	const TABS = [
+		{ id: 'affixes', label: C.tabs.affixes },
+		{ id: 'stems', label: C.stems.title },
+	];
+	let activeTab = $state('affixes');
 
 	// No dedicated corpus scan — TOKEN_INDEX (lexicon.meta.js) is already computed
 	// once at module load and shared with CutSection.svelte/the frequencies API.
@@ -163,130 +171,133 @@
 		</Button>
 	</div>
 
-	<div class="seg-controls">
-		<label class="lbl-xs ctrl-label" for="seg-similarity">{C.stems.controls.similarityLabel}</label>
-		<input id="seg-similarity" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={minSimilarity} />
-		<label class="lbl-xs ctrl-label" for="seg-stem-support">{C.stems.controls.stemSupportLabel}</label>
-		<input id="seg-stem-support" class="wc-input" type="number" min="1" step="5" bind:value={minStemSupport} />
-		<label class="lbl-xs ctrl-label" for="seg-exclude-suffix-dominant">{C.stems.controls.excludeSuffixDominantLabel}</label>
-		<input id="seg-exclude-suffix-dominant" type="checkbox" bind:checked={excludeSuffixDominant} />
-		{#if excludeSuffixDominant}
-			<label class="lbl-xs ctrl-label" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
-			<input id="seg-suffix-dominance" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={suffixDominanceThreshold} />
-		{/if}
-	</div>
-
 	{#if comparison}
-		<StatGrid items={[
-				{ value: mergeCount, label: C.stats.merges },
-				{ value: comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length, label: C.stats.confirmed },
-				{ value: comparison.novelPrefixes.length + comparison.novelSuffixes.length, label: C.stats.novel },
-				{ value: `${matchPct}%`, label: C.stats.matchRate },
-			]} />
+		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="seg" />
 
-		<div class="seg-verdict"
-			class:verdict-ok={verdict === 'ok'}
-			class:verdict-warn={verdict === 'warn'}
-			class:verdict-fail={verdict === 'fail'}
-		>
-			{#if verdict === 'ok'}{C.verdicts.ok(matchPct)}
-			{:else if verdict === 'warn'}{C.verdicts.warn(matchPct)}
-			{:else}{C.verdicts.fail(matchPct)}{/if}
-		</div>
+		<TabPanel id="affixes" active={activeTab} idPrefix="seg">
+			<StatGrid items={[
+					{ value: mergeCount, label: C.stats.merges },
+					{ value: comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length, label: C.stats.confirmed },
+					{ value: comparison.novelPrefixes.length + comparison.novelSuffixes.length, label: C.stats.novel },
+					{ value: `${matchPct}%`, label: C.stats.matchRate },
+				]} />
 
-		{#each groups as group (group.key)}
-			<div class="seg-group">
-				<h3>{group.label}</h3>
-				{#if !group.prefixes.length && !group.suffixes.length}
-					<p class="seg-empty">{C.empty}</p>
-				{:else}
-					<div class="affix-subgroup-row">
-						{#each [
-							{ posKey: 'prefix', label: C.positionGroups.prefix, list: group.prefixes },
-							{ posKey: 'suffix', label: C.positionGroups.suffix, list: group.suffixes },
-						] as sub (sub.posKey)}
-							{#if sub.list.length}
-								{@const expandKey = `${group.key}-${sub.posKey}`}
-								{@const expanded = expandedAffixGroups.has(expandKey)}
-								<div class="affix-subgroup">
-									<div class="affix-subgroup-head">
-										<span class="lbl-xs">{sub.label}</span>
-										<Chip variant={group.variant} mono>{sub.list.length}</Chip>
-									</div>
-									<div class="affix-table-scroll table-wrap">
-										<table class="dt seg-table">
-											<thead>
-												<tr>
-													<th>{C.columns.form}</th>
-													<th>{C.columns.branching}</th>
-													<th>{C.columns.support}</th>
-												</tr>
-											</thead>
-											<tbody>
-												{#each sub.list.slice(0, expanded ? undefined : AFFIX_ROW_LIMIT) as c (c.form)}
-													<tr>
-														<td class="td-eva">{sub.posKey === 'prefix' ? `${c.form}-` : `-${c.form}`}</td>
-														<td class="td-n">{c.branchingFactor}</td>
-														<td class="td-n">{c.support}</td>
-													</tr>
-												{/each}
-											</tbody>
-										</table>
-									</div>
-									{#if sub.list.length > AFFIX_ROW_LIMIT}
-										<button class="expand-btn" onclick={() => toggleAffixGroup(expandKey)}>
-											{expanded ? C.less : C.more(sub.list.length - AFFIX_ROW_LIMIT)}
-										</button>
-									{/if}
-								</div>
-							{/if}
-						{/each}
-					</div>
-				{/if}
+			<div class="seg-verdict"
+				class:verdict-ok={verdict === 'ok'}
+				class:verdict-warn={verdict === 'warn'}
+				class:verdict-fail={verdict === 'fail'}
+			>
+				{#if verdict === 'ok'}{C.verdicts.ok(matchPct)}
+				{:else if verdict === 'warn'}{C.verdicts.warn(matchPct)}
+				{:else}{C.verdicts.fail(matchPct)}{/if}
 			</div>
-		{/each}
 
-		<div class="seg-group">
-			<h3>{C.groups.unconfirmed}</h3>
-			{#if !comparison.unconfirmedPrefixes.length && !comparison.unconfirmedSuffixes.length}
-				<p class="seg-empty">{C.empty}</p>
-			{:else}
-				<div class="affix-subgroup-row">
-					{#if comparison.unconfirmedPrefixes.length}
-						<div class="affix-subgroup">
-							<div class="affix-subgroup-head">
-								<span class="lbl-xs">{C.positionGroups.prefix}</span>
-								<Chip variant="red" mono>{comparison.unconfirmedPrefixes.length}</Chip>
-							</div>
-							<div class="chip-wrap">
-								{#each comparison.unconfirmedPrefixes as p (p)}<Chip variant="red" mono>{p}-</Chip>{/each}
-							</div>
-						</div>
-					{/if}
-					{#if comparison.unconfirmedSuffixes.length}
-						<div class="affix-subgroup">
-							<div class="affix-subgroup-head">
-								<span class="lbl-xs">{C.positionGroups.suffix}</span>
-								<Chip variant="red" mono>{comparison.unconfirmedSuffixes.length}</Chip>
-							</div>
-							<div class="chip-wrap">
-								{#each comparison.unconfirmedSuffixes as s (s)}<Chip variant="red" mono>-{s}</Chip>{/each}
-							</div>
+			{#each groups as group (group.key)}
+				<div class="seg-group">
+					<h3>{group.label}</h3>
+					{#if !group.prefixes.length && !group.suffixes.length}
+						<p class="seg-empty">{C.empty}</p>
+					{:else}
+						<div class="affix-subgroup-row">
+							{#each [
+								{ posKey: 'prefix', label: C.positionGroups.prefix, list: group.prefixes },
+								{ posKey: 'suffix', label: C.positionGroups.suffix, list: group.suffixes },
+							] as sub (sub.posKey)}
+								{#if sub.list.length}
+									{@const expandKey = `${group.key}-${sub.posKey}`}
+									{@const expanded = expandedAffixGroups.has(expandKey)}
+									<div class="affix-subgroup">
+										<div class="affix-subgroup-head">
+											<span class="lbl-xs">{sub.label}</span>
+											<Chip variant={group.variant} mono>{sub.list.length}</Chip>
+										</div>
+										<div class="affix-table-scroll table-wrap">
+											<table class="dt seg-table">
+												<thead>
+													<tr>
+														<th>{C.columns.form}</th>
+														<th>{C.columns.branching}</th>
+														<th>{C.columns.support}</th>
+													</tr>
+												</thead>
+												<tbody>
+													{#each sub.list.slice(0, expanded ? undefined : AFFIX_ROW_LIMIT) as c (c.form)}
+														<tr>
+															<td class="td-eva">{sub.posKey === 'prefix' ? `${c.form}-` : `-${c.form}`}</td>
+															<td class="td-n">{c.branchingFactor}</td>
+															<td class="td-n">{c.support}</td>
+														</tr>
+													{/each}
+												</tbody>
+											</table>
+										</div>
+										{#if sub.list.length > AFFIX_ROW_LIMIT}
+											<button class="expand-btn" onclick={() => toggleAffixGroup(expandKey)}>
+												{expanded ? C.less : C.more(sub.list.length - AFFIX_ROW_LIMIT)}
+											</button>
+										{/if}
+									</div>
+								{/if}
+							{/each}
 						</div>
 					{/if}
 				</div>
-			{/if}
-		</div>
+			{/each}
 
-		<div class="seg-group">
-			<h3>{C.stems.title}</h3>
+			<div class="seg-group">
+				<h3>{C.groups.unconfirmed}</h3>
+				{#if !comparison.unconfirmedPrefixes.length && !comparison.unconfirmedSuffixes.length}
+					<p class="seg-empty">{C.empty}</p>
+				{:else}
+					<div class="affix-subgroup-row">
+						{#if comparison.unconfirmedPrefixes.length}
+							<div class="affix-subgroup">
+								<div class="affix-subgroup-head">
+									<span class="lbl-xs">{C.positionGroups.prefix}</span>
+									<Chip variant="red" mono>{comparison.unconfirmedPrefixes.length}</Chip>
+								</div>
+								<div class="chip-wrap">
+									{#each comparison.unconfirmedPrefixes as p (p)}<Chip variant="red" mono>{p}-</Chip>{/each}
+								</div>
+							</div>
+						{/if}
+						{#if comparison.unconfirmedSuffixes.length}
+							<div class="affix-subgroup">
+								<div class="affix-subgroup-head">
+									<span class="lbl-xs">{C.positionGroups.suffix}</span>
+									<Chip variant="red" mono>{comparison.unconfirmedSuffixes.length}</Chip>
+								</div>
+								<div class="chip-wrap">
+									{#each comparison.unconfirmedSuffixes as s (s)}<Chip variant="red" mono>-{s}</Chip>{/each}
+								</div>
+							</div>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		</TabPanel>
+
+		<TabPanel id="stems" active={activeTab} idPrefix="seg">
+			<div class="seg-controls">
+				<label class="lbl-xs ctrl-label" for="seg-similarity">{C.stems.controls.similarityLabel}</label>
+				<input id="seg-similarity" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={minSimilarity} />
+				<label class="lbl-xs ctrl-label" for="seg-stem-support">{C.stems.controls.stemSupportLabel}</label>
+				<input id="seg-stem-support" class="wc-input" type="number" min="1" step="5" bind:value={minStemSupport} />
+				<label class="lbl-xs ctrl-label" for="seg-exclude-suffix-dominant">{C.stems.controls.excludeSuffixDominantLabel}</label>
+				<input id="seg-exclude-suffix-dominant" type="checkbox" bind:checked={excludeSuffixDominant} />
+				{#if excludeSuffixDominant}
+					<label class="lbl-xs ctrl-label" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
+					<input id="seg-suffix-dominance" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={suffixDominanceThreshold} />
+				{/if}
+			</div>
+
 			<p class="seg-note">{C.stems.intro}</p>
 
-		<StatGrid columns={3} items={[
-				{ value: clusters.length, label: C.stems.stats.clusters },
-				{ value: avgClusterSize, label: C.stems.stats.avgSize },
-				{ value: suffixCandidateCount, label: C.stems.stats.suffixCandidates },
-			]} />
+			<StatGrid columns={3} items={[
+					{ value: clusters.length, label: C.stems.stats.clusters },
+					{ value: avgClusterSize, label: C.stems.stats.avgSize },
+					{ value: suffixCandidateCount, label: C.stems.stats.suffixCandidates },
+				]} />
 
 			{#if !clusters.length}
 				<p class="seg-empty">{C.stems.empty}</p>
@@ -350,7 +361,7 @@
 					{/each}
 				</div>
 			{/if}
-		</div>
+		</TabPanel>
 
 		<p class="seg-footnote">{C.methodologyFootnote}</p>
 	{/if}

@@ -1,5 +1,9 @@
 export const BACKTEST_CONTENT = {
   title: 'Rückwärtstest-Statistik',
+  tabs: {
+    typeI: 'Typ I',
+    typeII: 'Typ II',
+  },
   introHtml: (/** @type {string} */ count) => `${count} hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. <strong>Typ I</strong> sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), <strong>Typ II</strong> post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.`,
   typeI: {
     title: 'Typ I — Echte Vorhersagen',

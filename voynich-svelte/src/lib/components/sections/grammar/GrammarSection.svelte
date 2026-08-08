@@ -2,6 +2,8 @@
 	import { isConf5, toStars, starRating } from '$lib';
 	import InfoCard from '$lib/components/InfoCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
+	import Tabs from '$lib/components/Tabs.svelte';
+	import TabPanel from '$lib/components/TabPanel.svelte';
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar.data.js';
 	import { GRAMMAR_DETAIL } from './grammar-detail.data.js';
 	import { GRAMMAR_CONTENT as C } from './grammar.content.js';
@@ -16,24 +18,6 @@
 
 	/** @type {'prefix' | 'suffix' | 'schemata'} */
 	let activeTab = $state('prefix');
-
-	/** Focuses and activates the tab at `index`, wrapping around the ends (WAI-ARIA tablist pattern). @param {number} index */
-	function focusTab(index) {
-		const wrapped = (index + TABS.length) % TABS.length;
-		activeTab = TABS[wrapped].id;
-		document.getElementById(`grammar-tab-${TABS[wrapped].id}`)?.focus();
-	}
-
-	/** @param {KeyboardEvent} e */
-	function onTabKeydown(e) {
-		const current = TABS.findIndex(t => t.id === activeTab);
-		if (e.key === 'ArrowRight') focusTab(current + 1);
-		else if (e.key === 'ArrowLeft') focusTab(current - 1);
-		else if (e.key === 'Home') focusTab(0);
-		else if (e.key === 'End') focusTab(TABS.length - 1);
-		else return;
-		e.preventDefault();
-	}
 
 	/**
 	 * Splits a Kernfunktion string on its "gloss — elaboration" convention so
@@ -91,27 +75,9 @@
 		<h2>{C.title}</h2>
 		<p>{C.intro}</p>
 
-		<div class="tabs" role="tablist" aria-label={C.title} tabindex="-1" onkeydown={onTabKeydown}>
-			{#each TABS as tab (tab.id)}
-				<button
-					class="tab {activeTab === tab.id ? 'active' : ''}"
-					role="tab"
-					id="grammar-tab-{tab.id}"
-					aria-selected={activeTab === tab.id}
-					aria-controls="grammar-panel-{tab.id}"
-					tabindex={activeTab === tab.id ? 0 : -1}
-					onclick={() => (activeTab = tab.id)}
-				>{tab.label} <span class="tab-count">{tab.count}</span></button>
-			{/each}
-		</div>
+		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="grammar" />
 
-		<div
-			class="tab-panel"
-			id="grammar-panel-prefix"
-			role="tabpanel"
-			aria-labelledby="grammar-tab-prefix"
-			hidden={activeTab !== 'prefix'}
-		>
+		<TabPanel id="prefix" active={activeTab} idPrefix="grammar">
 			<div class="data-grid grid-5">
 				<div class="grid-header">
 					<div>{C.columns.eva}</div>
@@ -192,15 +158,9 @@
 					<span class="legend-item legend-candidate">{C.verbParadigm.legend.candidate}</span>
 				</div>
 			</InfoCard>
-		</div>
+		</TabPanel>
 
-		<div
-			class="tab-panel"
-			id="grammar-panel-suffix"
-			role="tabpanel"
-			aria-labelledby="grammar-tab-suffix"
-			hidden={activeTab !== 'suffix'}
-		>
+		<TabPanel id="suffix" active={activeTab} idPrefix="grammar">
 			<div class="data-grid grid-4">
 				<div class="grid-header">
 					<div>{C.columns.eva}</div>
@@ -218,15 +178,9 @@
 					</div>
 				{/each}
 			</div>
-		</div>
+		</TabPanel>
 
-		<div
-			class="tab-panel"
-			id="grammar-panel-schemata"
-			role="tabpanel"
-			aria-labelledby="grammar-tab-schemata"
-			hidden={activeTab !== 'schemata'}
-		>
+		<TabPanel id="schemata" active={activeTab} idPrefix="grammar">
 			<InfoCard tone="gold" title={C.prognosisA.title} class="reveal">
 				<p style="margin-bottom:.5rem;font-size:var(--text-xs)">{C.prognosisA.intro}</p>
 				<div class="schema">
@@ -286,65 +240,11 @@
 					</div>
 				</div>
 			</InfoCard>
-		</div>
+		</TabPanel>
 	</div>
 </section>
 
 <style>
-	/* ── Tabs ─────────────────────────────────────────── */
-
-	.tabs {
-		display: flex;
-		gap: .25rem;
-		border-bottom: 2px solid var(--parch-d);
-		margin-bottom: 1rem;
-	}
-
-	.tab {
-		padding: .5rem 1rem;
-		background: none;
-		border: none;
-		border-bottom: 2px solid transparent;
-		margin-bottom: -2px;
-		font-family: var(--font-ui);
-		font-size: var(--text-base);
-		font-weight: 600;
-		color: var(--ink-f);
-		cursor: pointer;
-		transition: color var(--t-fast), border-color var(--t-fast);
-
-		&:hover {
-			color: var(--ink);
-		}
-
-		&.active {
-			color: var(--ink);
-			border-bottom-color: var(--red);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: -2px;
-		}
-	}
-
-	.tab-count {
-		font-size: var(--text-2xs);
-		font-weight: 600;
-		color: var(--ink-f);
-		opacity: .7;
-	}
-
-	.tab-panel {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-
-		&[hidden] {
-			display: none;
-		}
-	}
-
 	/* ── Data grid ────────────────────────────────────── */
 
 	.data-grid {
@@ -641,14 +541,6 @@
 	}
 
 	@media print {
-		.tabs {
-			display: none;
-		}
-
-		.tab-panel[hidden] {
-			display: block !important;
-		}
-
 		details.row[open] {
 			box-shadow: none;
 		}

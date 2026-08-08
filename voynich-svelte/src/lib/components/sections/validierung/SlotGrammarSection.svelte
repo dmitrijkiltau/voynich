@@ -1,7 +1,16 @@
 <script>
+	import Tabs from '$lib/components/Tabs.svelte';
+	import TabPanel from '$lib/components/TabPanel.svelte';
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import { SLOT_GRAMMAR_CONTENT as C } from './slot-grammar.content.js';
 	import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCES } from './slot-grammar.data.js';
+
+	const TABS = [
+		{ id: 'glyph', label: C.tabs.glyph },
+		{ id: 'word', label: C.tabs.word },
+		{ id: 'restr', label: C.tabs.restr },
+	];
+	let activeTab = $state('glyph');
 </script>
 
 <StaticReferenceSection
@@ -14,72 +23,80 @@
 	reproduction={C.reproduction}
 	sources={SOURCES}
 >
-	<h3>{C.glyphPositions.title}</h3>
-	<div class="table-wrap">
-		<table class="dt ref-table">
-			<thead>
-				<tr>{#each C.glyphPositions.columns as col (col)}<th>{col}</th>{/each}</tr>
-			</thead>
-			<tbody>
-				{#each GLYPH_POSITIONS as r (r.glyph)}
-					<tr class:sg-single={r.single}>
-						<td><code>{r.glyph}</code>{#if r.single}<span class="sg-single-badge">{r.single}</span>{/if}</td>
-						<td>{r.group}</td>
-						<td class="ref-td-n">{r.n}</td>
-						<td class="ref-td-n">{r.ini}</td>
-						<td class="ref-td-n">{r.med}</td>
-						<td class="ref-td-n">{r.fin}</td>
-						<td class="ref-td-n"><strong>{r.kl}</strong></td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</div>
-	<p class="ref-note">{C.glyphPositions.note}</p>
+	<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="sg" />
 
-	<h3>{C.miStrata.title}</h3>
-	<div class="table-wrap">
-		<table class="dt ref-table">
-			<thead>
-				<tr>{#each C.miStrata.columns as col (col)}<th>{col}</th>{/each}</tr>
-			</thead>
-			<tbody>
-				{#each MI_STRATA as r (r.length)}
-					<tr class:sg-pooled={r.pooled}>
-						<td>{r.length}</td>
-						<td class="ref-td-n">{r.voynFull}</td>
-						<td class="ref-td-n">{r.voynRoot}</td>
-						<td class="ref-td-n">{r.mishFull}</td>
-						<td class="ref-td-n">{r.mishRoot}</td>
-						<td class="ref-td-n">{r.wlcFull}</td>
-						<td class="ref-td-n">{r.wlcRoot}</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</div>
-	<p class="ref-note">{C.miStrata.note}</p>
+	<TabPanel id="glyph" active={activeTab} idPrefix="sg">
+		<h3>{C.glyphPositions.title}</h3>
+		<div class="table-wrap">
+			<table class="dt ref-table">
+				<thead>
+					<tr>{#each C.glyphPositions.columns as col (col)}<th>{col}</th>{/each}</tr>
+				</thead>
+				<tbody>
+					{#each GLYPH_POSITIONS as r (r.glyph)}
+						<tr class:sg-single={r.single}>
+							<td><code>{r.glyph}</code>{#if r.single}<span class="sg-single-badge">{r.single}</span>{/if}</td>
+							<td>{r.group}</td>
+							<td class="ref-td-n">{r.n}</td>
+							<td class="ref-td-n">{r.ini}</td>
+							<td class="ref-td-n">{r.med}</td>
+							<td class="ref-td-n">{r.fin}</td>
+							<td class="ref-td-n"><strong>{r.kl}</strong></td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<p class="ref-note">{C.glyphPositions.note}</p>
+	</TabPanel>
 
-	<h3>{C.restrictiveness.title}</h3>
-	<div class="table-wrap">
-		<table class="dt ref-table">
-			<thead>
-				<tr>{#each C.restrictiveness.columns as col (col)}<th>{col}</th>{/each}</tr>
-			</thead>
-			<tbody>
-				{#each RESTRICTIVENESS as r (r.label)}
-					<tr class:sg-voynich={r.highlight === 'voynich'} class:sg-ref={r.highlight === 'ref'}>
-						<td>{r.label}</td>
-						<td class="ref-td-n">{r.n}</td>
-						<td class="ref-td-n">{r.cov}</td>
-						<td class="ref-td-n"><strong>{r.restr}</strong></td>
-						<td class="ref-td-n">{r.ratio}</td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</div>
-	<p class="ref-note">{C.restrictiveness.note}</p>
+	<TabPanel id="word" active={activeTab} idPrefix="sg">
+		<h3>{C.miStrata.title}</h3>
+		<div class="table-wrap">
+			<table class="dt ref-table">
+				<thead>
+					<tr>{#each C.miStrata.columns as col (col)}<th>{col}</th>{/each}</tr>
+				</thead>
+				<tbody>
+					{#each MI_STRATA as r (r.length)}
+						<tr class:sg-pooled={r.pooled}>
+							<td>{r.length}</td>
+							<td class="ref-td-n">{r.voynFull}</td>
+							<td class="ref-td-n">{r.voynRoot}</td>
+							<td class="ref-td-n">{r.mishFull}</td>
+							<td class="ref-td-n">{r.mishRoot}</td>
+							<td class="ref-td-n">{r.wlcFull}</td>
+							<td class="ref-td-n">{r.wlcRoot}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<p class="ref-note">{C.miStrata.note}</p>
+	</TabPanel>
+
+	<TabPanel id="restr" active={activeTab} idPrefix="sg">
+		<h3>{C.restrictiveness.title}</h3>
+		<div class="table-wrap">
+			<table class="dt ref-table">
+				<thead>
+					<tr>{#each C.restrictiveness.columns as col (col)}<th>{col}</th>{/each}</tr>
+				</thead>
+				<tbody>
+					{#each RESTRICTIVENESS as r (r.label)}
+						<tr class:sg-voynich={r.highlight === 'voynich'} class:sg-ref={r.highlight === 'ref'}>
+							<td>{r.label}</td>
+							<td class="ref-td-n">{r.n}</td>
+							<td class="ref-td-n">{r.cov}</td>
+							<td class="ref-td-n"><strong>{r.restr}</strong></td>
+							<td class="ref-td-n">{r.ratio}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<p class="ref-note">{C.restrictiveness.note}</p>
+	</TabPanel>
 </StaticReferenceSection>
 
 <style>

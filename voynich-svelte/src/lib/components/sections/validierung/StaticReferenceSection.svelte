@@ -21,7 +21,7 @@
 	<h2>{title}</h2>
 	<p>{@html intro}</p>
 
-	<StatGrid columns={4} items={headline} />
+	<StatGrid columns={4} items={headline} small />
 
 	{@render children?.()}
 

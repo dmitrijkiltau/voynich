@@ -3,12 +3,20 @@
 	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
+	import Tabs from '$lib/components/Tabs.svelte';
+	import TabPanel from '$lib/components/TabPanel.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
 	let { onStatus } = $props();
+
+	const TABS = [
+		{ id: 'typeI', label: C.tabs.typeI },
+		{ id: 'typeII', label: C.tabs.typeII },
+	];
+	let activeTab = $state('typeI');
 
 	const { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, statRows: derivedStats } =
 		deriveBacktestStats(TESTED, STATS);
@@ -49,90 +57,96 @@
 			{/each}
 		</div>
 
-		<h3>{C.typeI.title} <span class="type-badge type-i">{numI} · {pctI}%</span></h3>
-		<p class="type-note">{@html C.typeI.noteHtml(typeI.length.toString())}</p>
-		<div class="tested-wrap table-wrap">
-			<table class="dt">
-				<thead>
-					<tr>
-						<th>{C.columns.prediction}</th>
-						<th>{C.columns.heb}</th>
-						<th>{C.columns.result}</th>
-						<th>{C.columns.context}</th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each typeIWithAuto as { t, auto } (t.pred)}
-						{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
-						<tr>
-							<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
-							<td><span class="heb-sm">{t.heb}</span></td>
-							<td class="result-cell">
-								{#if auto.length}
-									<span class="ac-row">
-										{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
-											<a
-												href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
-												class="ac-badge"
-												class:ac-pass={r.pass === true}
-												class:ac-fail={r.pass === false}
-												class:ac-pending={r.pass === null}
-												title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</a>
-										{/each}
-									</span>
-								{:else}
-									{t.result ?? ''}<span class="snapshot-badge">Snapshot v7.4</span>
-								{/if}
-							</td>
-							<td class="note-cell">{t.context}</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</div>
+		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="backtest" />
 
-		<h3>{C.typeII.title} <span class="type-badge type-ii">{numII} · {pctII}%</span></h3>
-		<p class="type-note">{@html C.typeII.noteHtml(typeII.length.toString())}</p>
-		<div class="tested-wrap table-wrap">
-			<table class="dt">
-				<thead>
-					<tr>
-						<th>{C.columns.prediction}</th>
-						<th>{C.columns.heb}</th>
-						<th>{C.columns.result}</th>
-						<th>{C.columns.context}</th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each typeIIWithAuto as { t, auto } (t.pred)}
-						{@const allFail = auto.length > 0 && auto.every(r => r.pass === false)}
-						{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
-						<tr class:not-found={allFail || (!auto.length && t.result?.startsWith('✗'))}>
-							<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
-							<td><span class="heb-sm">{t.heb}</span></td>
-							<td class="result-cell">
-								{#if auto.length}
-									<span class="ac-row">
-										{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
-											<a
-												href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
-												class="ac-badge"
-												class:ac-pass={r.pass === true}
-												class:ac-fail={r.pass === false}
-												class:ac-pending={r.pass === null}
-												title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</a>
-										{/each}
-									</span>
-								{:else}
-									{t.result ?? ''}
-								{/if}
-							</td>
-							<td class="note-cell">{t.context}</td>
+		<TabPanel id="typeI" active={activeTab} idPrefix="backtest">
+			<h3>{C.typeI.title} <span class="type-badge type-i">{numI} · {pctI}%</span></h3>
+			<p class="type-note">{@html C.typeI.noteHtml(typeI.length.toString())}</p>
+			<div class="tested-wrap table-wrap">
+				<table class="dt">
+					<thead>
+						<tr>
+							<th>{C.columns.prediction}</th>
+							<th>{C.columns.heb}</th>
+							<th>{C.columns.result}</th>
+							<th>{C.columns.context}</th>
 						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</div>
+					</thead>
+					<tbody>
+						{#each typeIWithAuto as { t, auto } (t.pred)}
+							{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
+							<tr>
+								<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
+								<td><span class="heb-sm">{t.heb}</span></td>
+								<td class="result-cell">
+									{#if auto.length}
+										<span class="ac-row">
+											{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
+												<a
+													href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+													class="ac-badge"
+													class:ac-pass={r.pass === true}
+													class:ac-fail={r.pass === false}
+													class:ac-pending={r.pass === null}
+													title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</a>
+											{/each}
+										</span>
+									{:else}
+										{t.result ?? ''}<span class="snapshot-badge">Snapshot v7.4</span>
+									{/if}
+								</td>
+								<td class="note-cell">{t.context}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</TabPanel>
+
+		<TabPanel id="typeII" active={activeTab} idPrefix="backtest">
+			<h3>{C.typeII.title} <span class="type-badge type-ii">{numII} · {pctII}%</span></h3>
+			<p class="type-note">{@html C.typeII.noteHtml(typeII.length.toString())}</p>
+			<div class="tested-wrap table-wrap">
+				<table class="dt">
+					<thead>
+						<tr>
+							<th>{C.columns.prediction}</th>
+							<th>{C.columns.heb}</th>
+							<th>{C.columns.result}</th>
+							<th>{C.columns.context}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each typeIIWithAuto as { t, auto } (t.pred)}
+							{@const allFail = auto.length > 0 && auto.every(r => r.pass === false)}
+							{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
+							<tr class:not-found={allFail || (!auto.length && t.result?.startsWith('✗'))}>
+								<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
+								<td><span class="heb-sm">{t.heb}</span></td>
+								<td class="result-cell">
+									{#if auto.length}
+										<span class="ac-row">
+											{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
+												<a
+													href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+													class="ac-badge"
+													class:ac-pass={r.pass === true}
+													class:ac-fail={r.pass === false}
+													class:ac-pending={r.pass === null}
+													title={r.message}>{r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} {r.message}</a>
+											{/each}
+										</span>
+									{:else}
+										{t.result ?? ''}
+									{/if}
+								</td>
+								<td class="note-cell">{t.context}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</TabPanel>
 	</div>
 </section>
 

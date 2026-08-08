@@ -1,5 +1,12 @@
 export const WORD_LENGTH_CONTENT = {
   title: 'Wortlängenverteilung (OP1-Audit)',
+  tabs: {
+    dist: 'Kennzahlen',
+    window: 'Fensterkonzentration',
+    hist: 'Histogramm',
+    binom: 'Binomialfit',
+    affix: 'Affigierung',
+  },
   intro:
     'OP1 behauptete eine rigide, zu schmale Wortlängenverteilung für freie semitische Morphologie. Skaleninvariant gegen echte semitische Referenzen gemessen (Mischna, Westminster Leningrad Codex) trifft das nicht zu: das Voynich-Korpus ist gleich weit oder weiter gestreut als die Referenzen, nicht enger. Der Befund entlastet OP1 — Details siehe <a href="/validierung#open-problems">Offene Probleme</a>.',
   corpusNote:

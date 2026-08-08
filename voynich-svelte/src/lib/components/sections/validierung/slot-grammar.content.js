@@ -1,5 +1,10 @@
 export const SLOT_GRAMMAR_CONTENT = {
   title: 'Slot-Grammatik-Positionsbindung (OP2-Audit)',
+  tabs: {
+    glyph: 'Glyphebene',
+    word: 'Wortebene',
+    restr: 'Restriktivität',
+  },
   intro:
     'OP2 fragt, ob bestimmte EVA-Glyphen statistisch an feste Wortpositionen gebunden sind (Tiltman/Stolfi-Slot-Grammatik) und ob das durch die dokumentierte Präfix-/Suffix-Morphologie (R41) hinreichend erklärt wird. Auf Glyphebene sind 49 % der Positionsentropie aus der Glyph-Identität vorhersagbar; auf Wortebene liegt die Bindung 2,4- bis 2,5-fach über zwei unabhängigen hebräischen Referenzen — Mischna-Hebräisch (die Zielsprache der Grundhypothese) und Biblisches Hebräisch (WLC). Nach lexikalisch konditioniertem Strip der bestätigten Affixe bleibt auf Wortebene nur rund 13 % der Bindung erklärt. Auf Wurzelebene ist der Befund nicht entschieden: die beiden Maße widersprechen sich. Details siehe <a href="/validierung#open-problems">Offene Probleme</a>.',
   headline: [

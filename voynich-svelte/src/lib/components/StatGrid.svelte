@@ -24,10 +24,11 @@
    *   tone?: 'default' | 'light' | 'gold' | 'green' | 'red' | 'blue',
    *   compact?: boolean,
    *   columns?: number,
+   *   small?: boolean,
    *   class?: string,
    * }}
    */
-  let { items, tone = 'default', compact = false, columns = 4, class: className = '' } = $props();
+  let { items, tone = 'default', compact = false, columns = 4, small = false, class: className = '' } = $props();
 
   // Never reserve more grid columns than there are cells to fill — a fixed
   // column count on a group with fewer items leaves dead space or (in a
@@ -37,7 +38,7 @@
 
 <div class="stat-grid {className}" class:compact style="grid-template-columns: repeat({effectiveColumns}, 1fr)">
   {#each items as item, i (item.label + i)}
-    <StatCard tone={item.tone ?? tone} {...item} {compact} />
+    <StatCard tone={item.tone ?? tone} small={item.small ?? small} {...item} {compact} />
   {/each}
 </div>
 

@@ -10,6 +10,8 @@
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Button from '$lib/components/Button.svelte';
+	import Tabs from '$lib/components/Tabs.svelte';
+	import TabPanel from '$lib/components/TabPanel.svelte';
 	import CutPhaseCard from './CutPhaseCard.svelte';
 	import HotspotBadges from './HotspotBadges.svelte';
 	import { CUT_CONTENT as C } from './cut.content.js';
@@ -17,6 +19,13 @@
 
 	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
 	let { onStatus } = $props();
+
+	const TABS = [
+		{ id: 'phase1', label: C.tabs.phase1 },
+		{ id: 'phase2', label: C.tabs.phase2 },
+		{ id: 'phase2b', label: C.tabs.phase2b },
+	];
+	let activeTab = $state('phase1');
 
 	let sampleSize   = $state(300);
 	let seed         = $state(Date.now());
@@ -157,7 +166,10 @@
 		</Button>
 	</div>
 
+	<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="cut" />
+
 	<!-- ── Aggregate protocol ────────────────────────────────────────────────── -->
+	<TabPanel id="phase1" active={activeTab} idPrefix="cut">
 	{#if protocolDone && protocolResult && verdict}
 		<CutPhaseCard
 			title={C.protocol.title(protocolResult.sampleSize, protocolDate)}
@@ -341,8 +353,10 @@
 			{/if}
 		</CutPhaseCard>
 	{/if}
+	</TabPanel>
 
 	<!-- ── Phase 2: Generativer CUT ──────────────────────────────────────────── -->
+	<TabPanel id="phase2" active={activeTab} idPrefix="cut">
 	{#if protocolDone && generativeResult}
 		<CutPhaseCard
 			title={C.phase2.title}
@@ -427,8 +441,10 @@
 			{/if}
 		</CutPhaseCard>
 	{/if}
+	</TabPanel>
 
 	<!-- ── Phase 2b: Sequenzbasierter CUT (R19/R44) ──────────────────────────── -->
+	<TabPanel id="phase2b" active={activeTab} idPrefix="cut">
 	{#if protocolDone && sequentialResult}
 		<CutPhaseCard
 			title={C.phase2b.title}
@@ -495,6 +511,7 @@
 			{/if}
 		</CutPhaseCard>
 	{/if}
+	</TabPanel>
 </section>
 
 <style>

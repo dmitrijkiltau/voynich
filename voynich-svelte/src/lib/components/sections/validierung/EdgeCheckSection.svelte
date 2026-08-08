@@ -1,11 +1,19 @@
 <script>
 	import { LEXICON } from '$lib';
 	import Chip from '$lib/components/Chip.svelte';
+	import Tabs from '$lib/components/Tabs.svelte';
+	import TabPanel from '$lib/components/TabPanel.svelte';
 	import { buildEdgeStats, runEdgeCheck } from './edge-check.utils.js';
 	import { EDGE_CHECK_CONTENT as C } from './edge-check.content.js';
 
 	/** @type {{ onStatus?: (status: { level: 'neutral', label: string }) => void }} */
 	let { onStatus } = $props();
+
+	const TABS = [
+		{ id: 'initial', label: C.groups.initial },
+		{ id: 'final', label: C.groups.final },
+	];
+	let activeTab = $state('initial');
 
 	// Expensive corpus scan — independent of the threshold controls below, so it
 	// runs once per mount instead of on every keystroke (see runEdgeCheck below,
@@ -50,9 +58,10 @@
 		<input id="edge-protect" class="wc-input" type="number" min="1" step="5" bind:value={protectMinCount} />
 	</div>
 
-	{#each [{ label: C.groups.initial, list: initialRows }, { label: C.groups.final, list: finalRows }] as group (group.label)}
-		<div class="edge-group">
-			<h3>{group.label}</h3>
+	<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="edge" />
+
+	{#each [{ id: 'initial', list: initialRows }, { id: 'final', list: finalRows }] as group (group.id)}
+		<TabPanel id={group.id} active={activeTab} idPrefix="edge">
 			{#if !group.list.length}
 				<p class="edge-empty">{C.empty}</p>
 			{:else}
@@ -85,7 +94,7 @@
 					</table>
 				</div>
 			{/if}
-		</div>
+		</TabPanel>
 	{/each}
 </section>
 
@@ -103,10 +112,6 @@
 		gap: .7rem;
 		margin-bottom: 1.2rem;
 		flex-wrap: wrap;
-	}
-
-	.edge-group {
-		margin-bottom: 1.5rem;
 	}
 
 	.edge-empty {
