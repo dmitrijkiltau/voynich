@@ -65,49 +65,49 @@
     display: grid;
     gap: .25rem;
     min-width: 13rem;
-  }
 
-  .star-detail-head {
-    display: flex;
-    align-items: center;
-    gap: .6rem;
-  }
+    & .star-detail-head {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
 
-  .star-detail-preview {
-    display: inline-flex;
-    font-size: 2.4em;
-    line-height: 1;
-  }
+    & .star-detail-preview {
+      display: inline-flex;
+      font-size: 2.4em;
+      line-height: 1;
+    }
 
-  .star-detail-title {
-    display: grid;
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    color: var(--ink);
-    line-height: 1.2;
-  }
+    & .star-detail-title {
+      display: grid;
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      color: var(--ink);
+      line-height: 1.2;
+    }
 
-  .star-detail-type {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .04em;
-    color: var(--red);
-  }
+    & .star-detail-type {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .04em;
+      color: var(--red);
+    }
 
-  .star-detail-line {
-    margin: 0;
-    font-size: var(--text-sm);
-  }
+    & .star-detail-line {
+      margin: 0;
+      font-size: var(--text-sm);
 
-  .star-detail-line--fn {
-    color: var(--ink-f);
-  }
+      &.star-detail-line--fn {
+        color: var(--ink-f);
+      }
+    }
 
-  .star-detail-conf {
-    margin: 0;
-  }
+    & .star-detail-conf {
+      margin: 0;
 
-  .conf-stars {
-    color: var(--gold);
+      & .conf-stars {
+        color: var(--gold);
+      }
+    }
   }
 </style>

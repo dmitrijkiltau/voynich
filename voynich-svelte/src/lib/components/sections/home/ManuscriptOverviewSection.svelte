@@ -1,11 +1,12 @@
 <script>
   import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import Section from '$lib/components/Section.svelte';
   import { manuscriptOverviewContent } from './manuscript-overview.content.js';
 
   const C = $derived(manuscriptOverviewContent(getLocale()));
 </script>
 
-<section class="section manuscript-overview" id="manuskript">
+<Section id="manuskript">
   <h2>{C.title}</h2>
 
   <div class="overview-grid">
@@ -20,7 +21,7 @@
       {/each}
     </dl>
   </div>
-</section>
+</Section>
 
 <style>
   .overview-grid {

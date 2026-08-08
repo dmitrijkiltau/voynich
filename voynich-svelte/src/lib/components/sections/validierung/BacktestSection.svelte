@@ -160,35 +160,35 @@
 		align-items: center;
 		gap: .8rem;
 		font-size: var(--text-xs);
-	}
 
-	.stat-label {
-		min-width: 340px;
-		color: var(--ink-l);
+		& .stat-label {
+			min-width: 340px;
+			color: var(--ink-l);
 
-		@media (max-width: 768px) {
-			min-width: 160px;
+			@media (max-width: 768px) {
+				min-width: 160px;
+			}
 		}
-	}
 
-	.stat-bar-wrap {
-		flex: 1;
-		background: var(--parch-dk);
-		height: 8px;
-		overflow: hidden;
-	}
+		& .stat-bar-wrap {
+			flex: 1;
+			background: var(--parch-dk);
+			height: 8px;
+			overflow: hidden;
+		}
 
-	.stat-bar {
-		height: 100%;
-		transition: width var(--t-slower) ease;
-	}
+		& .stat-bar {
+			height: 100%;
+			transition: width var(--t-slower) ease;
+		}
 
-	.stat-num {
-		color: var(--ink-f);
-		min-width: 4.5rem;
-		text-align: right;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
+		& .stat-num {
+			color: var(--ink-f);
+			min-width: 4.5rem;
+			text-align: right;
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+		}
 	}
 
 	:global(.no-fp) {
@@ -297,23 +297,23 @@
 		line-height: 1.6;
 		margin-left: .4em;
 		vertical-align: middle;
-	}
 
-	.corpus-A {
-		color: var(--blue);
-		background: color-mix(in srgb, var(--blue) 10%, var(--parch));
-		border-color: color-mix(in srgb, var(--blue) 30%, transparent);
-	}
+		&.corpus-A {
+			color: var(--blue);
+			background: color-mix(in srgb, var(--blue) 10%, var(--parch));
+			border-color: color-mix(in srgb, var(--blue) 30%, transparent);
+		}
 
-	.corpus-B {
-		color: var(--green);
-		background: color-mix(in srgb, var(--green) 10%, var(--parch));
-		border-color: color-mix(in srgb, var(--green) 30%, transparent);
-	}
+		&.corpus-B {
+			color: var(--green);
+			background: color-mix(in srgb, var(--green) 10%, var(--parch));
+			border-color: color-mix(in srgb, var(--green) 30%, transparent);
+		}
 
-	.corpus-AB {
-		color: var(--gold);
-		background: color-mix(in srgb, var(--gold) 12%, var(--parch));
-		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+		&.corpus-AB {
+			color: var(--gold);
+			background: color-mix(in srgb, var(--gold) 12%, var(--parch));
+			border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+		}
 	}
 </style>

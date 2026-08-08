@@ -5,6 +5,7 @@
   import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
   import StatGrid from '$lib/components/StatGrid.svelte';
+  import Section from '$lib/components/Section.svelte';
 
   const C = $derived(folioRegisterContent(getLocale()));
 
@@ -21,7 +22,7 @@
   ].filter(item => item !== null));
 </script>
 
-<section id="folio-register">
+<Section id="folio-register">
   <!-- ── Progress hero ──────────────────────────────── -->
   <div class="fr-progress">
     <div class="fr-pct-hero">
@@ -92,7 +93,7 @@
       </div>
     {/each}
   </div>
-</section>
+</Section>
 
 <style>
   /* ── Progress hero ────────────────────────────────── */
@@ -213,81 +214,81 @@
     &.fr-quire--blue  { border-left-color: color-mix(in srgb, var(--blue)  55%, transparent); }
     &.fr-quire--gold  { border-left-color: color-mix(in srgb, var(--gold)  55%, transparent); }
     &.fr-quire--red   { border-left-color: color-mix(in srgb, var(--red)   55%, transparent); }
-  }
 
-  .fr-quire-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .5rem;
-    margin-bottom: .3rem;
-  }
-
-  .fr-quire-meta {
-    display: flex;
-    align-items: baseline;
-    gap: .35rem;
-    min-width: 0;
-  }
-
-  .fr-roman {
-    font-family: var(--font-display);
-    font-size: var(--text-xs);
-    color: var(--ink-l);
-    flex-shrink: 0;
-    min-width: 2ch;
-  }
-
-  .fr-glyph {
-    font-size: var(--text-xs);
-    color: var(--ink-f);
-    flex-shrink: 0;
-    line-height: 1;
-    opacity: .75;
-  }
-
-  .fr-quire-label {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .05em;
-    color: var(--ink-f);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .fr-fraction {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    color: var(--ink-f);
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
-  .fr-qbar {
-    height: 3px;
-    background: var(--parch-d);
-    border: 1px solid var(--parch-dk);
-    display: flex;
-    overflow: hidden;
-    margin-bottom: .4rem;
-
-    & .fr-qb-done {
-      height: 100%;
-      background: var(--gold);
-      flex-shrink: 0;
+    & .fr-quire-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .3rem;
     }
 
-    & .fr-qb-confirmed {
-      height: 100%;
-      background: color-mix(in srgb, var(--gold) 65%, var(--parch-d));
-      flex-shrink: 0;
+    & .fr-quire-meta {
+      display: flex;
+      align-items: baseline;
+      gap: .35rem;
+      min-width: 0;
     }
 
-    & .fr-qb-partial {
-      height: 100%;
-      background: color-mix(in srgb, var(--gold) 38%, var(--parch-d));
+    & .fr-roman {
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      color: var(--ink-l);
       flex-shrink: 0;
+      min-width: 2ch;
+    }
+
+    & .fr-glyph {
+      font-size: var(--text-xs);
+      color: var(--ink-f);
+      flex-shrink: 0;
+      line-height: 1;
+      opacity: .75;
+    }
+
+    & .fr-quire-label {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .05em;
+      color: var(--ink-f);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    & .fr-fraction {
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      color: var(--ink-f);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    & .fr-qbar {
+      height: 3px;
+      background: var(--parch-d);
+      border: 1px solid var(--parch-dk);
+      display: flex;
+      overflow: hidden;
+      margin-bottom: .4rem;
+
+      & .fr-qb-done {
+        height: 100%;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+
+      & .fr-qb-confirmed {
+        height: 100%;
+        background: color-mix(in srgb, var(--gold) 65%, var(--parch-d));
+        flex-shrink: 0;
+      }
+
+      & .fr-qb-partial {
+        height: 100%;
+        background: color-mix(in srgb, var(--gold) 38%, var(--parch-d));
+        flex-shrink: 0;
+      }
     }
   }
 
@@ -350,28 +351,28 @@
       text-decoration: line-through;
       cursor: default;
     }
-  }
 
-  .fr-chip-img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 5 / 6;
-    object-fit: cover;
-    object-position: center 10%;
-    transform: scale(1.25);
-    z-index: 0;
-  }
+    & .fr-chip-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 5 / 6;
+      object-fit: cover;
+      object-position: center 10%;
+      transform: scale(1.25);
+      z-index: 0;
+    }
 
-  .fr-chip-label {
-    display: block;
-    padding: 1px 2px 2px;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    line-height: 1.3;
-    white-space: nowrap;
-    color: inherit;
-    font-weight: inherit;
-    z-index: 1;
+    & .fr-chip-label {
+      display: block;
+      padding: 1px 2px 2px;
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      line-height: 1.3;
+      white-space: nowrap;
+      color: inherit;
+      font-weight: inherit;
+      z-index: 1;
+    }
   }
 
   /* ── Mobile ───────────────────────────────────────── */

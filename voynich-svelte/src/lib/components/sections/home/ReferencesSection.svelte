@@ -2,6 +2,7 @@
 	import { refsForLocale } from './references.data.js';
 	import ReferenceCard from './ReferenceCard.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { referencesContent } from './references.content.js';
 
@@ -17,12 +18,7 @@
 	</div>
 {/snippet}
 
-<section class="section references-section" id="references">
-	<div class="section-heading">
-		<h2>{C.title}</h2>
-		<p class="section-heading-desc">{C.intro}</p>
-	</div>
-
+<Section id="references" title={C.title} description={C.intro} tint>
 	<div class="screen-view">
 		<Carousel items={refs} {renderItem} />
 	</div>
@@ -32,7 +28,7 @@
 			{@render renderItem(ref)}
 		{/each}
 	</div>
-</section>
+</Section>
 
 <style>
 	.screen-view {
@@ -74,21 +70,5 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-start;
-	}
-
-	.references-section {
-		margin-inline: calc(-1 * (max(0px, (100vw - 1200px) / 2) + 2.5rem));
-		padding-inline: calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
-		background: var(--parch-l);
-
-		@media (max-width: 1200px) {
-			margin-inline: -1.8rem;
-			padding-inline: 1.8rem;
-		}
-
-		@media (max-width: 768px) {
-			margin-inline: -1rem;
-			padding-inline: 1rem;
-		}
 	}
 </style>

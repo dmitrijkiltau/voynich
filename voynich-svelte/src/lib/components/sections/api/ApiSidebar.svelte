@@ -173,34 +173,34 @@
 			background: color-mix(in srgb, var(--ink) 6%, transparent);
 			border-left-color: var(--gold);
 		}
-	}
 
-	.ep-method {
-		font-family: var(--font-mono);
-		font-size: .6875rem;
-		font-weight: 700;
-		letter-spacing: .04em;
-		flex-shrink: 0;
-	}
+		& .ep-method {
+			font-family: var(--font-mono);
+			font-size: .6875rem;
+			font-weight: 700;
+			letter-spacing: .04em;
+			flex-shrink: 0;
+		}
 
-	.ep-item--red   .ep-method { color: var(--red); }
-	.ep-item--blue  .ep-method { color: var(--blue); }
-	.ep-item--green .ep-method { color: var(--green); }
-	.ep-item--gold  .ep-method { color: var(--gold); }
-	.ep-item--default .ep-method { color: var(--ink-f); }
+		&.ep-item--red   .ep-method { color: var(--red); }
+		&.ep-item--blue  .ep-method { color: var(--blue); }
+		&.ep-item--green .ep-method { color: var(--green); }
+		&.ep-item--gold  .ep-method { color: var(--gold); }
+		&.ep-item--default .ep-method { color: var(--ink-f); }
 
-	.ep-path {
-		flex: 1 1 auto;
-		min-width: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-l);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+		& .ep-path {
+			flex: 1 1 auto;
+			min-width: 0;
+			font-family: var(--font-mono);
+			font-size: var(--text-mono);
+			color: var(--ink-l);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
 
-	.ep-item.active .ep-path {
-		color: var(--ink);
+		&.active .ep-path {
+			color: var(--ink);
+		}
 	}
 </style>

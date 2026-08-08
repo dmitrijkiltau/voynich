@@ -1,16 +1,17 @@
 <script>
   import { getLocale } from "$lib/i18n/locale.svelte.js";
   import { historyContent } from "./history.content.js";
+  import Section from "$lib/components/Section.svelte";
 
   const C = $derived(historyContent(getLocale()));
 </script>
 
-<section class="section history" id="geschichte">
-  <div class="section-heading">
-    <h2>{C.title}</h2>
-    <p class="section-heading-desc">{C.description}</p>
-  </div>
-
+<Section
+  id="geschichte"
+  title={C.title}
+  description={C.description}
+  background="color-mix(in srgb, var(--parch-l) 40%, transparent)"
+>
   <ol class="timeline">
     {#each C.milestones as milestone (milestone.years)}
       <li class="milestone">
@@ -20,25 +21,9 @@
       </li>
     {/each}
   </ol>
-</section>
+</Section>
 
 <style>
-  .history {
-    margin-inline: calc(-1 * (max(0px, (100vw - 1200px) / 2) + 2.5rem));
-    padding-inline: calc(max(0px, (100vw - 1200px) / 2) + 2.5rem);
-    background: color-mix(in srgb, var(--parch-l) 40%, transparent);
-
-    @media (max-width: 1200px) {
-      margin-inline: -1.8rem;
-      padding-inline: 1.8rem;
-    }
-
-    @media (max-width: 768px) {
-      margin-inline: -1rem;
-      padding-inline: 1rem;
-    }
-  }
-
   .timeline {
     display: flex;
     flex-direction: column;

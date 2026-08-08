@@ -229,42 +229,42 @@
 		gap: .5rem;
 		padding: .3rem .5rem;
 		border-bottom: 1px solid var(--border);
-	}
 
-	.freq-item.rank-1 {
-		border-top: 2px solid var(--gold);
-	}
+		&.rank-1 {
+			border-top: 2px solid var(--gold);
 
-	.freq-item.rank-2 {
-		border-top: 2px solid var(--ink-l);
-	}
+			& .freq-rank {
+				color: var(--gold);
+				font-weight: 700;
+			}
+		}
 
-	.freq-item.rank-3 {
-		border-top: 2px solid var(--copper);
-	}
+		&.rank-2 {
+			border-top: 2px solid var(--ink-l);
 
-	.freq-rank {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		min-width: 2rem;
-		text-align: right;
-		flex-shrink: 0;
-	}
+			& .freq-rank {
+				color: var(--ink-l);
+				font-weight: 700;
+			}
+		}
 
-	.freq-item.rank-1 .freq-rank {
-		color: var(--gold);
-		font-weight: 700;
-	}
+		&.rank-3 {
+			border-top: 2px solid var(--copper);
 
-	.freq-item.rank-2 .freq-rank {
-		color: var(--ink-l);
-		font-weight: 700;
-	}
+			& .freq-rank {
+				color: var(--copper);
+				font-weight: 700;
+			}
+		}
 
-	.freq-item.rank-3 .freq-rank {
-		color: var(--copper);
-		font-weight: 700;
+		& .freq-rank {
+			font-family: var(--font-mono);
+			font-size: var(--text-mono);
+			color: var(--ink-f);
+			min-width: 2rem;
+			text-align: right;
+			flex-shrink: 0;
+		}
 	}
 
 	.freq-body {

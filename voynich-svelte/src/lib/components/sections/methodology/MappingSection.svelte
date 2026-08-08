@@ -1,13 +1,14 @@
 <script>
   import { MAPPING } from '$lib';
   import InfoCard from '$lib/components/InfoCard.svelte';
+  import Section from '$lib/components/Section.svelte';
   import MappingGrid from './MappingGrid.svelte';
   import { MAPPING_CONTENT as C } from './mapping.content.js';
 
   let { onInsert = undefined } = $props();
 </script>
 
-<section class="section" id="mapping">
+<Section id="mapping">
   <h2>{C.title}</h2>
   <div class="mapping">
     <div class="mapping-intro">
@@ -18,7 +19,7 @@
     </div>
     <MappingGrid {MAPPING} {onInsert} />
   </div>
-</section>
+</Section>
 
 <style>
   .mapping {

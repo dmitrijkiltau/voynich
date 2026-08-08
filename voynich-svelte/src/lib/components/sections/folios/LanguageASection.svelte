@@ -1,11 +1,12 @@
 <script>
 	import { STATS, isConf5, toStars, COMPARISON, FOLIOS, CONCLUSION } from '$lib';
 	import InfoCard from '$lib/components/InfoCard.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import { LANG_A_CONTENT as C } from './language-a.content.js';
 </script>
 
-<section class="section" id="language-a">
+<Section id="language-a">
 	<h2>{C.title(STATS.foliosA)}</h2>
 
 	<div class="sprache-a">
@@ -73,7 +74,7 @@
 			</div>
 		</div>
 	</div>
-</section>
+</Section>
 
 <style>
 	.folio-cell > :global(.chip) {

@@ -1,6 +1,7 @@
 <script>
 	import { STATS } from '$lib';
 	import PageShell from '$lib/components/PageShell.svelte';
+	import DetailHeader from '$lib/components/DetailHeader.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
@@ -105,9 +106,8 @@
 >
 	{#snippet hero()}
 		{#if entry()}
-			<header class="page-header">
-				<div class="header-top">
-					<span class="kicker">Lexikon-Eintrag</span>
+			<DetailHeader kicker="Lexikon-Eintrag">
+				{#snippet badges()}
 					{#if entry().candidate}
 						<span class="badge badge--candidate">Kandidat</span>
 					{/if}
@@ -120,33 +120,31 @@
 					{#if entry().isAnchor}
 						<Chip variant="red">Anker I</Chip>
 					{/if}
-				</div>
+				{/snippet}
 
 				<h1><Eva>{entry().eva}</Eva></h1>
 				<div class="header-heb">{entry().heb}</div>
 				<div class="header-de">{entry().de}</div>
 
-				<div class="header-footer">
+				{#snippet footer()}
 					{#if entry().layer}
 						<span class="header-tag">{entry().layer}</span>
 					{/if}
 					{#if entry().register}
 						<span class="header-tag">{entry().register}</span>
 					{/if}
-				</div>
-			</header>
+				{/snippet}
+			</DetailHeader>
 		{:else}
-			<header class="page-header">
-				<div class="header-top">
-					<span class="kicker">Lexikon-Eintrag</span>
-				</div>
+			<DetailHeader kicker="Lexikon-Eintrag">
 				<h1>Lexem nicht gefunden</h1>
 				<div class="header-de">Dieser Eintrag existiert nicht im Lexikon.</div>
-			</header>
+			</DetailHeader>
 		{/if}
 	{/snippet}
 
 	{#if entry()}
+	<section class="content-width">
 		<section class="content-section">
 			<StatGrid tone="light" items={[
 				{ value: toStars(entry().confidenceStars), label: 'Konfidenz', small: true, title: starRating(entry().confidenceStars) },
@@ -478,46 +476,32 @@
 			</section>
 		{/if}
 
-		{#if !entry().morph}
-			<MorphologyBuilderSection entry={entry()} hidePresets />
-		{/if}
+	</section>
 
+	{#if !entry().morph}
+		<MorphologyBuilderSection entry={entry()} hidePresets />
+	{/if}
+
+	<div class="content-width">
 		<PageNav prev={data.prev} next={data.next} />
+	</div>
 	{/if}
 </PageShell>
 
 <style>
 	/* ── Header ──────────────────────────────────────────── */
 
-	.header-top {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: .75rem;
-		margin-bottom: 1.5rem;
+	h1 {
+		margin: 0 0 .55rem;
 
-		& .kicker {
-			letter-spacing: .22em;
-		}
-	}
-
-	.page-header {
-		display: grid;
-    place-items: center;
-		margin: 6rem 0;
-
-		& h1 {
-			margin: 0 0 .55rem;
-
-			& :global(.eva) {
-				font-family: var(--font-display);
-				font-size: var(--text-2xl);
-				font-weight: 400;
-				color: var(--red);
-				background: none;
-				padding: 0;
-				letter-spacing: .04em;
-			}
+		& :global(.eva) {
+			font-family: var(--font-display);
+			font-size: var(--text-2xl);
+			font-weight: 400;
+			color: var(--red);
+			background: none;
+			padding: 0;
+			letter-spacing: .04em;
 		}
 	}
 
@@ -538,14 +522,6 @@
 		margin-bottom: 1rem;
 	}
 
-	.header-footer {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: .5rem;
-	}
-
 	.header-tag {
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
@@ -554,28 +530,6 @@
 		padding: .15rem .6rem;
 		border: 1px solid var(--parch-dk);
 		background: var(--parch-d);
-	}
-
-	/* ── Badges ──────────────────────────────────────────── */
-
-	.badge {
-		display: inline-flex;
-		align-items: center;
-		padding: .15rem .6rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-	}
-
-	.badge--candidate {
-		color: var(--gold);
-		border: 1px solid var(--gold);
-	}
-
-	.badge--uncertain {
-		color: var(--ink-f);
-		border: 1px solid var(--parch-dk);
-		font-family: var(--font-mono);
 	}
 
 	/* ── Cards ───────────────────────────────────────────── */

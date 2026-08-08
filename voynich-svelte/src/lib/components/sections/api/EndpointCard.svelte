@@ -216,41 +216,41 @@
 		gap: .8rem;
 		flex-wrap: wrap;
 		margin-bottom: 1rem;
-	}
 
-	.http-method {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		font-weight: 700;
-		letter-spacing: .05em;
-		display: inline-block;
-		flex-shrink: 0;
-		padding: .2rem .6rem;
-		border: 1px solid var(--parch-dk);
-		border-radius: var(--radius-sm);
-		background: var(--parch-l);
-		color: var(--ink-l);
-	}
+		& .http-method {
+			font-family: var(--font-mono);
+			font-size: var(--text-mono);
+			font-weight: 700;
+			letter-spacing: .05em;
+			display: inline-block;
+			flex-shrink: 0;
+			padding: .2rem .6rem;
+			border: 1px solid var(--parch-dk);
+			border-radius: var(--radius-sm);
+			background: var(--parch-l);
+			color: var(--ink-l);
+		}
 
-	.http-method.method-get {
-		background: var(--method-get-bg);
-		color: var(--method-get-text);
-		border-color: var(--method-get-border);
-	}
+		& .http-method.method-get {
+			background: var(--method-get-bg);
+			color: var(--method-get-text);
+			border-color: var(--method-get-border);
+		}
 
-	.http-method.method-post {
-		background: var(--method-post-bg);
-		color: var(--method-post-text);
-		border-color: var(--method-post-border);
-	}
+		& .http-method.method-post {
+			background: var(--method-post-bg);
+			color: var(--method-post-text);
+			border-color: var(--method-post-border);
+		}
 
-	.endpoint-path {
-		font-family: var(--font-mono);
-		font-size: var(--text-lg);
-		font-weight: 400;
-		color: var(--ink);
-		margin: 0;
-		word-break: break-word;
+		& .endpoint-path {
+			font-family: var(--font-mono);
+			font-size: var(--text-lg);
+			font-weight: 400;
+			color: var(--ink);
+			margin: 0;
+			word-break: break-word;
+		}
 	}
 
 	.endpoint-desc {

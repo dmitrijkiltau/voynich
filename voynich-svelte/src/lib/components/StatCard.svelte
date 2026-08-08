@@ -83,39 +83,70 @@
     &.dim {
       opacity: .6;
     }
-  }
 
-  .stat-card--light {
-    background: var(--parch-100);
-    border-color: var(--border);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .stat-card--gold  { background: color-mix(in srgb, var(--gold) 12%, var(--parch));  border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
-  .stat-card--green { background: color-mix(in srgb, var(--green) 12%, var(--parch)); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
-  .stat-card--red   { background: color-mix(in srgb, var(--red) 12%, var(--parch));   border-color: color-mix(in srgb, var(--red) 45%, transparent); }
-  .stat-card--blue  { background: color-mix(in srgb, var(--blue) 12%, var(--parch));  border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
-
-  .stat-card-value {
-    display: block;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: var(--text-kpi);
-    color: var(--red);
-    line-height: 1.1;
-    margin-bottom: .25rem;
-
-    &.stat-card-value--text {
-      font-size: var(--text-lg);
+    &.stat-card--light {
+      background: var(--parch-100);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
     }
 
-    .stat-card--lg & { font-size: var(--text-2xl); }
-    .compact & { font-size: var(--text-lg); margin-bottom: .15rem; }
-  }
+    &.stat-card--gold  {
+      background: color-mix(in srgb, var(--gold) 12%, var(--parch));
+      border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+      & .stat-card-value { color: var(--gold); }
+    }
+    &.stat-card--green {
+      background: color-mix(in srgb, var(--green) 12%, var(--parch));
+      border-color: color-mix(in srgb, var(--green) 45%, transparent);
+      & .stat-card-value { color: var(--green); }
+    }
+    &.stat-card--red   {
+      background: color-mix(in srgb, var(--red) 12%, var(--parch));
+      border-color: color-mix(in srgb, var(--red) 45%, transparent);
+    }
+    &.stat-card--blue  {
+      background: color-mix(in srgb, var(--blue) 12%, var(--parch));
+      border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+      & .stat-card-value { color: var(--blue); }
+    }
 
-  .stat-card--gold  .stat-card-value { color: var(--gold); }
-  .stat-card--green .stat-card-value { color: var(--green); }
-  .stat-card--blue  .stat-card-value { color: var(--blue); }
+    & .stat-card-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--text-kpi);
+      color: var(--red);
+      line-height: 1.1;
+      margin-bottom: .25rem;
+
+      &.stat-card-value--text {
+        font-size: var(--text-lg);
+      }
+
+      .stat-card--lg & { font-size: var(--text-2xl); }
+      .compact & { font-size: var(--text-lg); margin-bottom: .15rem; }
+    }
+
+    & .stat-card-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: var(--text-2xs);
+      line-height: 1.35;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ink);
+    }
+
+    & .stat-card-sub {
+      display: block;
+      margin-top: .25rem;
+      font-size: var(--text-2xs);
+      line-height: 1.4;
+      font-style: italic;
+      color: var(--ink-f);
+    }
+  }
 
   /* Pass/warn/fail semantics — the two naming families already in use
      across the app map onto the same colors. */
@@ -123,24 +154,4 @@
   .val-partial, .sc-warn { color: var(--gold) !important; }
   .sc-fail                { color: var(--red) !important; }
   .val-no                 { color: var(--ink-f) !important; }
-
-  .stat-card-label {
-    display: block;
-    font-family: var(--font-ui);
-    font-size: var(--text-2xs);
-    line-height: 1.35;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--ink);
-  }
-
-  .stat-card-sub {
-    display: block;
-    margin-top: .25rem;
-    font-size: var(--text-2xs);
-    line-height: 1.4;
-    font-style: italic;
-    color: var(--ink-f);
-  }
 </style>

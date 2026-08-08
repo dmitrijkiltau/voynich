@@ -2,13 +2,14 @@
   import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './methodology.data.js';
   import { isConf5, toStars } from '$lib';
   import InfoCard from '$lib/components/InfoCard.svelte';
+  import Section from '$lib/components/Section.svelte';
   import { getLocale } from '$lib/i18n/locale.svelte.js';
   import { methodologyContent } from './methodology.content.js';
 
   const C = $derived(methodologyContent(getLocale()));
 </script>
 
-<section class="section" id="methodology">
+<Section id="methodology">
   <h2>{C.title}</h2>
 
   <div class="methodology">
@@ -66,10 +67,10 @@
       </div>
     </div>
   </div>
-</section>
+</Section>
 
 <style>
-  #methodology {
+  :global(#methodology > .section-inner) {
     container-type: inline-size;
 
     & .methodology-grid {

@@ -160,154 +160,154 @@
     &.embedded {
       height: 100%;
     }
-  }
 
-  .lex-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .4rem;
-  }
+    & .lex-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem;
+    }
 
-  .lex-card-head-right {
-    display: flex;
-    align-items: center;
-    gap: .3rem;
-  }
+    & .lex-card-head-right {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
 
-  .lex-conf {
-    color: var(--ink-f);
-    font-size: var(--text-xs);
-    letter-spacing: .02em;
-    white-space: nowrap;
+    & .lex-conf {
+      color: var(--ink-f);
+      font-size: var(--text-xs);
+      letter-spacing: .02em;
+      white-space: nowrap;
 
-    &.conf5 { color: var(--red-dk); }
-  }
+      &.conf5 { color: var(--red-dk); }
+    }
 
-  .lex-card-art {
-    display: grid;
-    place-content: center;
-    gap: .3rem;
-    padding: .6rem .6rem .7rem;
-    background: color-mix(in srgb, var(--parch-d) 60%, transparent);
-    border: 1px solid var(--parch-dk);
-    border-radius: var(--radius-sm);
-    aspect-ratio: 16 / 9;
-    text-align: center;
-  }
+    & .lex-card-art {
+      display: grid;
+      place-content: center;
+      gap: .3rem;
+      padding: .6rem .6rem .7rem;
+      background: color-mix(in srgb, var(--parch-d) 60%, transparent);
+      border: 1px solid var(--parch-dk);
+      border-radius: var(--radius-sm);
+      aspect-ratio: 16 / 9;
+      text-align: center;
+    }
 
-  .lex-eva-link {
-    font-family: var(--font-mono);
-    font-size: var(--text-xl);
-    font-weight: bold;
-    color: var(--red);
-    text-decoration: none;
-    line-height: 1.2;
+    & .lex-eva-link {
+      font-family: var(--font-mono);
+      font-size: var(--text-xl);
+      font-weight: bold;
+      color: var(--red);
+      text-decoration: none;
+      line-height: 1.2;
 
-    &:hover { text-decoration: underline dotted var(--red); }
-  }
+      &:hover { text-decoration: underline dotted var(--red); }
+    }
 
-  .lex-card-heb {
-    font-family: var(--font-hebrew);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    color: var(--blue);
-    direction: rtl;
-    line-height: 1.3;
-  }
+    & .lex-card-heb {
+      font-family: var(--font-hebrew);
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--blue);
+      direction: rtl;
+      line-height: 1.3;
+    }
 
-  .lex-card-typeline {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .25rem;
-  }
+    & .lex-card-typeline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .25rem;
+    }
 
-  .lex-card-text {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem;
-    padding: .55rem .7rem;
-    background: color-mix(in srgb, var(--parch-d) 45%, transparent);
-    border-left: 3px solid var(--border);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  }
+    & .lex-card-text {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      padding: .55rem .7rem;
+      background: color-mix(in srgb, var(--parch-d) 45%, transparent);
+      border-left: 3px solid var(--border);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
 
-  .lex-de {
-    margin: 0;
-    font-size: var(--text-base);
-    color: var(--ink);
-    line-height: 1.45;
-    font-style: italic;
-  }
+    & .lex-de {
+      margin: 0;
+      font-size: var(--text-base);
+      color: var(--ink);
+      line-height: 1.45;
+      font-style: italic;
+    }
 
-  .lex-morph {
-    margin: 0;
-    font-size: var(--text-xs);
-    color: var(--ink-f);
-  }
+    & .lex-morph {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--ink-f);
+    }
 
-  .mono {
-    font-family: var(--font-mono);
-  }
+    & .mono {
+      font-family: var(--font-mono);
+    }
 
-  .lex-card-meta {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem;
-  }
+    & .lex-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
 
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem;
-  }
+    & .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem;
+    }
 
-	.lex-note {
-		margin: 0;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		font-style: italic;
-		line-height: 1.4;
-	}
+    & .lex-note {
+      margin: 0;
+      font-size: var(--text-xs);
+      color: var(--ink-f);
+      font-style: italic;
+      line-height: 1.4;
+    }
 
-  .related-link {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    color: var(--ink);
-    text-decoration: underline dotted var(--ink-f);
-  }
+    & .related-link {
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      color: var(--ink);
+      text-decoration: underline dotted var(--ink-f);
+    }
 
-  .lex-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5rem;
-    padding-top: .5rem;
-    margin-top: auto;
-    border-top: 1px dashed var(--border);
-  }
+    & .lex-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding-top: .5rem;
+      margin-top: auto;
+      border-top: 1px dashed var(--border);
+    }
 
-  .lex-evidence {
-    font-size: var(--text-mono);
-    font-family: var(--font-mono);
-    color: var(--ink-f);
-  }
+    & .lex-evidence {
+      font-size: var(--text-mono);
+      font-family: var(--font-mono);
+      color: var(--ink-f);
+    }
 
-  .lex-evidence-more {
-    color: var(--ink-f);
-  }
+    & .lex-evidence-more {
+      color: var(--ink-f);
+    }
 
-  .panel-action-link {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .08em;
-    color: var(--red);
-    text-decoration: none;
-    white-space: nowrap;
+    & .panel-action-link {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .08em;
+      color: var(--red);
+      text-decoration: none;
+      white-space: nowrap;
 
-    &:hover {
-      text-decoration: underline;
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 </style>

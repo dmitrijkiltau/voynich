@@ -128,96 +128,96 @@
 
 		&.is-closed {
 			background: var(--glass-xs);
+
+			& .problem-header {
+				margin-bottom: 0;
+			}
 		}
-	}
 
-	.problem-header {
-		appearance: none;
-		background: none;
-		border: none;
-		padding: 0;
-		font: inherit;
-		color: inherit;
-		text-align: left;
-		width: 100%;
-		cursor: pointer;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: .4rem .6rem;
-		margin-bottom: .5rem;
+		& .problem-header {
+			appearance: none;
+			background: none;
+			border: none;
+			padding: 0;
+			font: inherit;
+			color: inherit;
+			text-align: left;
+			width: 100%;
+			cursor: pointer;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: .4rem .6rem;
+			margin-bottom: .5rem;
 
-		&:focus-visible {
-			outline: 2px solid var(--gold);
-			outline-offset: 3px;
+			&:focus-visible {
+				outline: 2px solid var(--gold);
+				outline-offset: 3px;
+			}
 		}
-	}
 
-	.is-closed .problem-header {
-		margin-bottom: 0;
-	}
+		& .chevron {
+			margin-left: auto;
+			flex-shrink: 0;
+			width: .45rem;
+			height: .45rem;
+			border-right: 1.5px solid var(--ink-f);
+			border-bottom: 1.5px solid var(--ink-f);
+			transform: rotate(-45deg);
+			transition: transform 180ms ease;
 
-	.chevron {
-		margin-left: auto;
-		flex-shrink: 0;
-		width: .45rem;
-		height: .45rem;
-		border-right: 1.5px solid var(--ink-f);
-		border-bottom: 1.5px solid var(--ink-f);
-		transform: rotate(-45deg);
-		transition: transform 180ms ease;
-
-		&.open {
-			transform: rotate(45deg);
+			&.open {
+				transform: rotate(45deg);
+			}
 		}
-	}
 
-	.problem-id {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		background: var(--parch-dk);
-		padding: .1rem .35rem;
-	}
+		& .problem-id {
+			font-family: var(--font-mono);
+			font-size: var(--text-mono);
+			color: var(--ink-f);
+			background: var(--parch-dk);
+			padding: .1rem .35rem;
+		}
 
-	.problem-title {
-		font-weight: 600;
-		font-size: var(--text-base);
-		flex: 1;
-		min-width: 120px;
-	}
+		& .problem-title {
+			font-weight: 600;
+			font-size: var(--text-base);
+			flex: 1;
+			min-width: 120px;
+		}
 
-	.badge {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .07em;
-		padding: .15rem .45rem;
-	}
+		& .badge {
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			letter-spacing: .07em;
+			padding: .15rem .45rem;
+		}
 
-	.severity-hoch            { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
-	.severity-mittel          { background: color-mix(in srgb, var(--gold) 18%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
-	.severity-strukturell     { background: color-mix(in srgb, var(--ink-f) 12%, transparent); color: var(--ink-f); }
-	.severity-niedrig-mittel  { background: color-mix(in srgb, var(--gold) 10%, transparent); color: color-mix(in srgb, var(--gold) 70%, var(--ink)); }
+		& .severity-hoch            { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
+		& .severity-mittel          { background: color-mix(in srgb, var(--gold) 18%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
+		& .severity-strukturell     { background: color-mix(in srgb, var(--ink-f) 12%, transparent); color: var(--ink-f); }
+		& .severity-niedrig-mittel  { background: color-mix(in srgb, var(--gold) 10%, transparent); color: color-mix(in srgb, var(--gold) 70%, var(--ink)); }
 
-	.status-offen      { background: color-mix(in srgb, var(--red) 10%, transparent); color: var(--red); }
-	.status-ausstehend { background: color-mix(in srgb, var(--gold) 12%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
-	.status-moratorium { background: color-mix(in srgb, var(--gold) 18%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
-	.status-gelöst     { background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 80%, var(--ink)); }
-	.status-geschlossen  { background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 80%, var(--ink)); }
-	.status-teilweise-offen { background: color-mix(in srgb, var(--gold) 14%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
-	.status-geprüft\/entlastet { background: color-mix(in srgb, var(--green) 10%, transparent); color: color-mix(in srgb, var(--green) 70%, var(--ink)); }
+		& .status-offen      { background: color-mix(in srgb, var(--red) 10%, transparent); color: var(--red); }
+		& .status-ausstehend { background: color-mix(in srgb, var(--gold) 12%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
+		& .status-moratorium { background: color-mix(in srgb, var(--gold) 18%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
+		& .status-gelöst     { background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 80%, var(--ink)); }
+		& .status-geschlossen  { background: color-mix(in srgb, var(--green) 12%, transparent); color: color-mix(in srgb, var(--green) 80%, var(--ink)); }
+		& .status-teilweise-offen { background: color-mix(in srgb, var(--gold) 14%, transparent); color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
+		& .status-geprüft\/entlastet { background: color-mix(in srgb, var(--green) 10%, transparent); color: color-mix(in srgb, var(--green) 70%, var(--ink)); }
 
-	.problem-body {
-		font-size: var(--text-xs);
-		color: var(--ink);
-		margin-bottom: .5rem;
-	}
+		& .problem-body {
+			font-size: var(--text-xs);
+			color: var(--ink);
+			margin-bottom: .5rem;
+		}
 
-	.problem-hyp {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		border-left: 2px solid var(--parch-dk);
-		padding-left: .7rem;
+		& .problem-hyp {
+			font-size: var(--text-xs);
+			color: var(--ink-f);
+			border-left: 2px solid var(--parch-dk);
+			padding-left: .7rem;
+		}
 	}
 
 	details.problem-hyp {

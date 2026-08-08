@@ -1,11 +1,12 @@
 <script>
 	import { STAR_TYPES, FOLIOS } from './margin-stars.data.js';
 	import InfoCard from '$lib/components/InfoCard.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import { toStars } from '$lib';
 	import { MARGIN_STARS_CONTENT as C } from './margin-stars.content.js';
 </script>
 
-<section class="section" id="margin-stars">
+<Section id="margin-stars">
 	<h2>{C.title}</h2>
 	<p>{C.intro}</p>
 
@@ -83,7 +84,7 @@
 			</table>
 		</div>
 	</div>
-</section>
+</Section>
 
 <style>
 	:global(.or-rule) {

@@ -65,6 +65,7 @@ details > summary {
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -395,12 +396,16 @@ pre code {
 	position: relative;
 	padding-block: var(--section-pad-block);
 
+	/* .main-content has no max-width; this just cancels its fixed gutter
+	   (see Section.svelte, which uses the same fixed values) so the border
+	   reaches the true viewport edge. Only correct for a direct .main-content
+	   child — nest it inside a width-capped wrapper and the offset is wrong. */
 	&::after {
 		content: '';
 		position: absolute;
 		bottom: 0;
-		left: calc(-1 * (max(0px, (100vw - 1200px) / 2) + 2.5rem));
-		right: calc(-1 * (max(0px, (100vw - 1200px) / 2) + 2.5rem));
+		left: -2.5rem;
+		right: -2.5rem;
 		border-bottom: 1px solid var(--border);
 
 		@media (max-width: 1200px) {
@@ -421,7 +426,7 @@ section {
 	}
 }
 
-.section + .section {
+:is(.section, .section-outer) + :is(.section, .section-outer) {
 	margin-top: 0;
 }
 

@@ -400,58 +400,72 @@
     border-width: 2px;
     border-style: solid;
     transition: opacity var(--t-norm);
-  }
 
-  .slot--empty {
-    opacity: .28;
-    border-style: dashed;
-  }
+    &.slot--empty {
+      opacity: .28;
+      border-style: dashed;
+    }
 
-  .slot-lbl {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    line-height: 1;
-    margin-bottom: .25rem;
-  }
+    & .slot-lbl {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
 
-  .slot-val {
-    font-family: var(--font-mono);
-    font-size: var(--text-base);
-    font-weight: 700;
-    line-height: 1.2;
-  }
+    & .slot-val {
+      font-family: var(--font-mono);
+      font-size: var(--text-base);
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
-  .slot-val--root { font-size: var(--text-base); }
+    & .slot-val--root { font-size: var(--text-base); }
 
-  .slot--sch1  { border-color: color-mix(in srgb, var(--blue)  65%, transparent); }
-  .slot--sch1 .slot-lbl, .slot--sch1 .slot-val { color: var(--blue); }
+    &.slot--sch1  {
+      border-color: color-mix(in srgb, var(--blue)  65%, transparent);
+      & .slot-lbl, & .slot-val { color: var(--blue); }
+    }
 
-  .slot--sch2  { border-color: color-mix(in srgb, var(--green) 65%, transparent); }
-  .slot--sch2 .slot-lbl, .slot--sch2 .slot-val { color: var(--green); }
+    &.slot--sch2  {
+      border-color: color-mix(in srgb, var(--green) 65%, transparent);
+      & .slot-lbl, & .slot-val { color: var(--green); }
+    }
 
-  .slot--praf  { border-color: color-mix(in srgb, var(--gold)  70%, transparent); }
-  .slot--praf .slot-lbl, .slot--praf .slot-val { color: var(--gold); }
+    &.slot--praf  {
+      border-color: color-mix(in srgb, var(--gold)  70%, transparent);
+      & .slot-lbl, & .slot-val { color: var(--gold); }
+    }
 
-  .slot--mod   { border-color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%); }
-  .slot--mod .slot-lbl, .slot--mod .slot-val {
-    color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%);
-  }
+    &.slot--mod   {
+      border-color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%);
+      & .slot-lbl, & .slot-val {
+        color: color-mix(in srgb, var(--green) 55%, var(--gold) 45%);
+      }
+    }
 
-  .slot--ch   { border-color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%); }
-  .slot--ch .slot-lbl, .slot--ch .slot-val {
-    color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%);
-  }
+    &.slot--ch   {
+      border-color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%);
+      & .slot-lbl, & .slot-val {
+        color: color-mix(in srgb, var(--green) 40%, var(--gold) 60%);
+      }
+    }
 
-  .slot--wurzel { border-color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%); }
-  .slot--wurzel .slot-lbl, .slot--wurzel .slot-val {
-    color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%);
-  }
+    &.slot--wurzel {
+      border-color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%);
+      & .slot-lbl, & .slot-val {
+        color: color-mix(in srgb, var(--blue) 30%, var(--green) 70%);
+      }
+    }
 
-  .slot--suff  { border-color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%); }
-  .slot--suff .slot-lbl, .slot--suff .slot-val {
-    color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%);
+    &.slot--suff  {
+      border-color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%);
+      & .slot-lbl, & .slot-val {
+        color: color-mix(in srgb, var(--red) 45%, var(--gold) 55%);
+      }
+    }
   }
 
   /* ── Result display ────────────────────────────────── */

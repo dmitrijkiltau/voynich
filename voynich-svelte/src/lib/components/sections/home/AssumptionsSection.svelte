@@ -1,17 +1,13 @@
 <script>
   import { getLocale } from '$lib/i18n/locale.svelte.js';
   import InfoCard from '$lib/components/InfoCard.svelte';
+  import Section from '$lib/components/Section.svelte';
   import { assumptionsContent } from './assumptions.content.js';
 
   const C = $derived(assumptionsContent(getLocale()));
 </script>
 
-<section class="section assumptions" id="grundannahmen">
-  <div class="section-heading">
-    <h2>{C.title}</h2>
-    <p class="section-heading-desc">{C.description}</p>
-  </div>
-
+<Section id="grundannahmen" title={C.title} description={C.description}>
   <div class="assumptions-grid">
     {#each C.cards as card (card.title)}
       <InfoCard title={card.title} tone="red">
@@ -19,7 +15,7 @@
       </InfoCard>
     {/each}
   </div>
-</section>
+</Section>
 
 <style>
   .assumptions-grid {

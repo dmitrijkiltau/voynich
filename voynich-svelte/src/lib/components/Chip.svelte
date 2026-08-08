@@ -42,38 +42,37 @@
 		border-radius: var(--radius-full);
 		background: var(--parch-l);
 		color: var(--ink-l);
+
+		&.chip--mono { font-family: var(--font-mono); }
+
+		/* ── Variant colors ──────────────────────────── */
+
+		&.chip--red {
+			background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
+			border-color: color-mix(in srgb, var(--red) 30%, transparent);
+			color: var(--red);
+			font-weight: 600;
+		}
+
+		&.chip--blue {
+			background: color-mix(in srgb, var(--blue) 10%, var(--parch-d));
+			border-color: color-mix(in srgb, var(--blue) 30%, transparent);
+			color: var(--blue);
+			font-weight: 600;
+		}
+
+		&.chip--green {
+			background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
+			border-color: color-mix(in srgb, var(--green) 30%, transparent);
+			color: var(--green);
+			font-weight: 600;
+		}
+
+		&.chip--gold {
+			background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
+			border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+			color: var(--gold);
+			font-weight: 600;
+		}
 	}
-
-	.chip--mono { font-family: var(--font-mono); }
-
-	/* ── Variant colors ──────────────────────────── */
-
-	.chip--red {
-		background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--red) 30%, transparent);
-		color: var(--red);
-		font-weight: 600;
-	}
-
-	.chip--blue {
-		background: color-mix(in srgb, var(--blue) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--blue) 30%, transparent);
-		color: var(--blue);
-		font-weight: 600;
-	}
-
-	.chip--green {
-		background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--green) 30%, transparent);
-		color: var(--green);
-		font-weight: 600;
-	}
-
-	.chip--gold {
-		background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
-		color: var(--gold);
-		font-weight: 600;
-	}
-
 </style>

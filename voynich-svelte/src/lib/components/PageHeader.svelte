@@ -1,16 +1,18 @@
 <script>
+  import Section from "./Section.svelte";
+
   let { kicker, title, subtitle, children } = $props();
 </script>
 
-<header class="page-header">
+<Section class="page-header">
   <div class="lbl-xs kicker">{kicker}</div>
   <h1>{title}</h1>
   <p class="subtitle">{subtitle}</p>
   {@render children?.()}
-</header>
+</Section>
 
 <style>
-  .page-header {
+  :global(.page-header) {
     text-align: center;
     padding: 6rem 0;
 

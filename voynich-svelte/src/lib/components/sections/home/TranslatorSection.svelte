@@ -3,6 +3,7 @@ import { STATS, FOLIO_PAGES, isConf5 } from '$lib';
 import InfoCard from '$lib/components/InfoCard.svelte';
 import Chip from '$lib/components/Chip.svelte';
 import Button from '$lib/components/Button.svelte';
+import Section from '$lib/components/Section.svelte';
 import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
 import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '$lib/lexicon-lookup.js';
 import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
@@ -267,7 +268,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	});
 </script>
 
-<section class="section" id="translator-tool">
+<Section id="translator-tool">
 	<h2 class="tool-title">{C.title}</h2>
 
 	<div class="tool">
@@ -551,7 +552,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			{/if}
 		</div>
 	</div>
-</section>
+</Section>
 
 <style>
 	.tool-title {
@@ -889,24 +890,24 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		border: 1px solid var(--parch-dk);
 		padding: 0 .35rem;
 		flex-shrink: 0;
-	}
 
-	.para-hd-cov--high {
-		background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--green) 30%, transparent);
-		color: var(--green);
-	}
+		&.para-hd-cov--high {
+			background: color-mix(in srgb, var(--green) 10%, var(--parch-d));
+			border-color: color-mix(in srgb, var(--green) 30%, transparent);
+			color: var(--green);
+		}
 
-	.para-hd-cov--mid {
-		background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--gold) 35%, transparent);
-		color: var(--gold);
-	}
+		&.para-hd-cov--mid {
+			background: color-mix(in srgb, var(--gold) 12%, var(--parch-d));
+			border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+			color: var(--gold);
+		}
 
-	.para-hd-cov--low {
-		background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
-		border-color: color-mix(in srgb, var(--red) 30%, transparent);
-		color: var(--red);
+		&.para-hd-cov--low {
+			background: color-mix(in srgb, var(--red) 10%, var(--parch-d));
+			border-color: color-mix(in srgb, var(--red) 30%, transparent);
+			color: var(--red);
+		}
 	}
 
 	.para-body {

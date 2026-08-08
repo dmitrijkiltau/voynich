@@ -1,11 +1,12 @@
 <script>
   import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import Section from '$lib/components/Section.svelte';
   import { exploreMoreContent } from './explore-more.content.js';
 
   const C = $derived(exploreMoreContent(getLocale()));
 </script>
 
-<section class="section explore-more" id="weiterfuehrend">
+<Section id="weiterfuehrend">
   <h2>{C.title}</h2>
 
   <div class="tiles-grid">
@@ -13,7 +14,7 @@
       <a href={tile.href} class="tile">{tile.label}</a>
     {/each}
   </div>
-</section>
+</Section>
 
 <style>
   .tiles-grid {

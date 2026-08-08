@@ -500,14 +500,14 @@
     background: var(--dark-bg);
     position: relative;
     overflow: hidden;
-  }
 
-  .viewer-wrapper:focus { outline: none; }
+    &:focus { outline: none; }
 
-  .viewer-wrapper--fullscreen {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-fullscreen);
+    &.viewer-wrapper--fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-fullscreen);
+    }
   }
 
   .viewer-canvas {
@@ -564,14 +564,14 @@
     width: 0;
     height: 0;
     pointer-events: none;
-  }
 
-  .overlays-layer--readonly {
-    pointer-events: none;
-  }
+    &.overlays-layer--readonly {
+      pointer-events: none;
+    }
 
-  .overlays-layer--readonly :global(.overlay) {
-    pointer-events: none;
+    &.overlays-layer--readonly :global(.overlay) {
+      pointer-events: none;
+    }
   }
 
   /* ── Loading ─────────────────────────── */
@@ -625,16 +625,16 @@
     text-transform: uppercase;
     letter-spacing: .06em;
     transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+
+    &:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: var(--dark-text-dim); }
+
+    &.filter-btn--active { color: var(--dark-text); }
+
+    &.filter-btn--active.filter-btn--morphology { border-color: color-mix(in srgb, var(--red) 60%, white); background: color-mix(in srgb, var(--red) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
+    &.filter-btn--active.filter-btn--layout     { border-color: color-mix(in srgb, var(--blue) 60%, white); background: color-mix(in srgb, var(--blue) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
+    &.filter-btn--active.filter-btn--text       { border-color: color-mix(in srgb, var(--green) 60%, white); background: color-mix(in srgb, var(--green) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
+    &.filter-btn--active.filter-btn--signal     { border-color: color-mix(in srgb, var(--gold) 60%, white); background: color-mix(in srgb, var(--gold) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
   }
-
-  .filter-btn:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: var(--dark-text-dim); }
-
-  .filter-btn--active { color: var(--dark-text); }
-
-  .filter-btn--active.filter-btn--morphology { border-color: color-mix(in srgb, var(--red) 60%, white); background: color-mix(in srgb, var(--red) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-  .filter-btn--active.filter-btn--layout     { border-color: color-mix(in srgb, var(--blue) 60%, white); background: color-mix(in srgb, var(--blue) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-  .filter-btn--active.filter-btn--text       { border-color: color-mix(in srgb, var(--green) 60%, white); background: color-mix(in srgb, var(--green) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-  .filter-btn--active.filter-btn--signal     { border-color: color-mix(in srgb, var(--gold) 60%, white); background: color-mix(in srgb, var(--gold) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
 
   /* ── Zoom indicator ───────────────────── */
   .vi-zoom {
@@ -714,13 +714,13 @@
     font-size: var(--text-mono);
     padding: 1px 6px;
     flex-shrink: 0;
-  }
 
-  .status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
-  .status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--dark-text-dim); }
-  .status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border: 1px dashed var(--dark-border); color: var(--dark-text-dim); }
-  .status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-dim); }
-  .status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-mid); }
+    &.status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
+    &.status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--dark-text-dim); }
+    &.status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border: 1px dashed var(--dark-border); color: var(--dark-text-dim); }
+    &.status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-dim); }
+    &.status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-mid); }
+  }
 
   /* ── Controls ─────────────────────────── */
   .viewer-controls {
@@ -730,29 +730,29 @@
     display: flex;
     gap: 2px;
     z-index: var(--z-loading);
-  }
 
-  .viewer-controls :global(.btn) {
-    background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
-    color: var(--dark-text-dim);
-    border-color: color-mix(in srgb, var(--dark-text) 10%, transparent);
+    & :global(.btn) {
+      background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
+      color: var(--dark-text-dim);
+      border-color: color-mix(in srgb, var(--dark-text) 10%, transparent);
 
-    &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--dark-text) 15%, transparent);
-      color: white;
-      border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--dark-text) 15%, transparent);
+        color: white;
+        border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
+      }
     }
-  }
 
-  .viewer-controls :global(.btn--active) {
-    background: color-mix(in srgb, var(--gold) 28%, transparent);
-    border-color: color-mix(in srgb, var(--gold) 60%, white);
-    color: white;
-
-    &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--gold) 38%, transparent);
-      border-color: color-mix(in srgb, var(--gold) 70%, white);
+    & :global(.btn--active) {
+      background: color-mix(in srgb, var(--gold) 28%, transparent);
+      border-color: color-mix(in srgb, var(--gold) 60%, white);
       color: white;
+
+      &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--gold) 38%, transparent);
+        border-color: color-mix(in srgb, var(--gold) 70%, white);
+        color: white;
+      }
     }
   }
 

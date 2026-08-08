@@ -25,18 +25,23 @@
 
 .main-content {
 	min-width: 0;
-	max-width: 1200px;
-	margin-inline: auto;
-	padding: 0 2.5rem 6rem;
-
-	@media (max-width: 1200px) { padding: 0 1.8rem 5rem; }
-	@media (max-width: 768px)  { padding: 0 1rem 4rem; }
 
 	&.wide {
 		max-width: min(96vw, 1600px);
+		margin-inline: auto;
 	}
 }
 
 @media print {
 	.main-content { padding: 0; }
+}
+
+/* ── CONTENT WIDTH ───────────────────────────────
+   Caps a block to the site's 1200px reading column. Use directly on
+   content that sits in .main-content but isn't wrapped by Section
+   (which caps its own .section-inner the same way). */
+
+.content-width {
+	max-width: 1200px;
+	margin-inline: auto;
 }

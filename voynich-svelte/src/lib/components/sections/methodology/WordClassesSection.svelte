@@ -1,6 +1,7 @@
 <script>
 	import { CLASSES } from './word-classes.data.js';
 	import InfoCard from '$lib/components/InfoCard.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
@@ -25,7 +26,7 @@
 	}
 </script>
 
-<section class="section" id="word-classes">
+<Section id="word-classes">
 	<h2>{C.title}</h2>
 	<p>{C.intro}</p>
 
@@ -88,7 +89,7 @@
 			</ul>
 		</InfoCard>
 	</div>
-</section>
+</Section>
 
 <style>
 
