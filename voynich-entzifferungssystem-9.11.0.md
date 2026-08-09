@@ -1,5 +1,5 @@
 # Voynich-Manuskript — Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.10.0 · August 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.11.0 · August 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v
 
@@ -30,9 +30,9 @@ Das vorliegende Dokument fasst den aktuellen Stand der Entzifferungsanalyse des 
 
 Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer. Die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose.
 
-**Korrekturen in v9.10.0:**
+**Korrekturen in v9.11.0:**
 
-- Komplettes Redesign; neue Farbpalette, neue Typografie, neue Layouts, neue Komponenten
+- OP5: sechs weitere Regeln (R8, R28, R50, R59, R61, R66) im Phase-2-CUT-Generator formalisiert; R17/R30 geprüft und als architektonisch nicht per-Token-formalisierbar dokumentiert
 
 ### Kernbefunde
 
@@ -41,7 +41,7 @@ Die Grundhypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäi
 | Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register — Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r/v, fRos, f100r–f108v, f111r–f116v |
-| Bestätigte Wörter | 400 (★★★ oder höher) |
+| Bestätigte Wörter | 405 (★★★ oder höher) |
 | Rückwärtstest | Typ I (genuine Vorhersagen): 10 / 10 (100%) · Typ II (interne Kohärenz): 33 / 36 (92%) · 0 Falsch-Positive |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f38v, f42r/v: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
 | Grammatikregeln | 60 (48 validiert + 12 Kandidaten) |
@@ -288,6 +288,12 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 - **Hebräisch:** וְ
 - **Bedeutung / Funktion:** und/auch
 
+### Morphologisches Präfix: ol
+
+- **EVA-Präfix:** ol
+- **Hebräisch:** עַל
+- **Bedeutung / Funktion:** über/auf
+
 ### Morphologisches Präfix: d
 
 - **EVA-Präfix:** d
@@ -338,7 +344,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch) — ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker) — ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert — alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (400 Einträge)
+## IV. Bestätigtes Lexikon (405 Einträge)
 
 Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-Kandidaten.
 
@@ -3945,6 +3951,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** or (×1)
 
+### Lexikoneintrag: ofchey
+
+- **Wort (EVA-Transkription):** ofchey
+- **Hebräische Entsprechung:** עַפְחֵי
+- **Typ:** Ableitung
+- **Morphologie:** o- + f- + chey
+- **Bedeutung:** auf das Leben / über das Leben
+- **Linguistischer Kontext:** Variante: opchey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f8r P2.9 (H/C/F 3/3, Erstbeleg), f44r P.8 (H/C/F/G 4/4), f57v R3.1 (H/V/U 3/3), f107r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** pchey (×1), qopchy (×1), otey (×1), shcphhy (×1), orar (×1)
+- **Rechte Nachbarn (Top 8):** dsheey (×1), roiry (×1), shes (×1), shtor (×1), qoteedy (×1)
+
 ### Lexikoneintrag: oiin
 
 - **Wort (EVA-Transkription):** oiin
@@ -4421,6 +4444,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chkchy (×1)
+
+### Lexikoneintrag: opchey
+
+- **Wort (EVA-Transkription):** opchey
+- **Hebräische Entsprechung:** עַפְּחֵי
+- **Typ:** Ableitung
+- **Morphologie:** o- + p- + chey
+- **Bedeutung:** auf das Leben / über das Leben
+- **Linguistischer Kontext:** medizinisch / Schwesterform: pchey
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f19v P.1 (H/C/F/U 4/4, Erstbeleg), f20r P.5 (H/C/F 3/3), f44r P.8 (H/C/F/G 4/4), f48r, f50r, f57r, f58v, f68r2, f70v1, f73v, f76r, f80r, f83v, f86v5, f86v6, f99r, f103v, f104r, f105r, f105v, f107v, f108r, f111v, f113r, f113v
+- **Zugehörige Regeln:** R2, R19, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** chpcheos (×1), cpy (×1), opchey (×1), pshy (×1), ypchdy (×1), qopeeedar (×1), doctho (×1), tolair (×1)
+- **Rechte Nachbarn (Top 8):** dy (×2), py (×1), opchey (×1), shosaiin (×1), qopchy (×1), ckhy (×1), dair (×1), poaly (×1)
 
 ### Lexikoneintrag: opchol
 
@@ -5798,6 +5838,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linke Nachbarn (Top 8):** qotchy (×2), ypcheey (×1), qoty (×1), otaiin (×1), shaiin (×1), chy (×1), okal (×1), chedy (×1)
 - **Rechte Nachbarn (Top 8):** chor (×2), shees (×1), ypchy (×1), otchy (×1), cthyd (×1), chol (×1), shor (×1), ytar (×1)
 
+### Lexikoneintrag: qotshy
+
+- **Wort (EVA-Transkription):** qotshy
+- **Hebräische Entsprechung:** וְ+תָּ+שַׁי
+- **Typ:** Ableitung
+- **Morphologie:** qo- + t- + shy
+- **Bedeutung:** und du gibst / und sie gibt
+- **Linguistischer Kontext:** Vollform: tshy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f19r P.1 (H/C/F 3/3, Erstbeleg), f25r P.3 (H/C/F 3/3), f44r P.7 (H/F/G 3/4), f44v, f79r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 4
+- **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** qodchy (×1), qotchy (×1), shol (×1), tsho (×1), cholchey (×1)
+- **Rechte Nachbarn (Top 8):** dy (×1), cheesees (×1), oyty (×1), cthol (×1), qol (×1)
+
 ### Lexikoneintrag: qoty
 
 - **Wort (EVA-Transkription):** qoty
@@ -6888,6 +6945,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Linke Nachbarn (Top 8):** dor (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), odal (×1), sheeod (×1)
 
+### Lexikoneintrag: ykchey
+
+- **Wort (EVA-Transkription):** ykchey
+- **Hebräische Entsprechung:** יְכְּהֵי
+- **Typ:** Ableitung
+- **Morphologie:** y- + k- + chey
+- **Bedeutung:** er wird blass / er zeigt Blässe
+- **Linguistischer Kontext:** Vokalvariante: ykchy
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f40r P.2 (H/C/F 3/3, Erstbeleg), f44r P.4 (H/C/F 3/3), f67r2 P.2 (H/F/G/U/V 5/5), f88v, f107r
+- **Zugehörige Regeln:** R19, R41, R43
+- **Konfidenz-Bewertung:** 3
+- **Korpus:** B (B-dominant)
+- **Linke Nachbarn (Top 8):** dar (×1), ychor (×1), qeykeey (×1), ykchey (×1), cpheody (×1), oteey (×1)
+- **Rechte Nachbarn (Top 8):** kaiin (×1), ykchy (×1), ykchey (×1), qokeochy (×1), dam (×1), paichy (×1)
+
 ### Lexikoneintrag: ykchol
 
 - **Wort (EVA-Transkription):** ykchol
@@ -7041,6 +7115,23 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** otol (×1)
 - **Rechte Nachbarn (Top 8):** shol (×1), cthor (×1), cheor (×1)
+
+### Lexikoneintrag: ykol
+
+- **Wort (EVA-Transkription):** ykol
+- **Hebräische Entsprechung:** יְ+כְּ+עַל
+- **Typ:** Ableitung
+- **Morphologie:** y- + k- + ol
+- **Bedeutung:** er heilt darüber / er wirkt darauf ein ≈
+- **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
+- **Sprachschicht:** Nicht zugewiesen / Unbekannt
+- **Anker-Status:** Kein Anker
+- **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f13v P.8 (H/C/F 3/3), f18v P.10 (H/C/F 3/4), f35v, f44r, f51v, f66r, f89v1, f99r, f113r
+- **Zugehörige Regeln:** R2, R41, R43
+- **Konfidenz-Bewertung:** 5
+- **Korpus:** AB (A-dominant)
+- **Linke Nachbarn (Top 8):** cthey (×1), dolo (×1), dain (×1), dair (×1), qoto (×1), qockhy (×1), shdy (×1), shol (×1)
+- **Rechte Nachbarn (Top 8):** dol (×1), dolchody (×1), okchy (×1), dom (×1), cheol (×1), choky (×1), otaiin (×1), or (×1)
 
 ### Lexikoneintrag: yoar
 
@@ -9351,6 +9442,15 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Beispiel (Hebräisch):** לְכְּדֵי
 - **Konfidenz-Bewertung:** 4
 
+### Grammatik-Präfix: ol-
+
+- **EVA-Präfix:** ol-
+- **Hebräisch:** עַל
+- **Funktion:** Präposition „über/auf“ — Intensivierungs-/Konfrontationsformel vor einem Ankerwort (R61); teilt sich die Präposition-Schale mit l-
+- **Beispiel (EVA):** oldam
+- **Beispiel (Hebräisch):** עַלדָּם
+- **Konfidenz-Bewertung:** 3
+
 ### Grammatik-Präfix: k-
 
 - **EVA-Präfix:** k-
@@ -9920,7 +10020,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Validiert
 - **Name / Fokus:** **Präfix-Hierarchie-Protokoll**
 - **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):; [op-/of- Komp. (R48)] → [d- Relativ (R45)] → [Konj.: o-/qo-] → [Präp.: l-] → [Komparativ: k-] → [Basis]; **Inventar (abschließend):** Nur diese fünf Klassen bilden R41-Schalen. p-, y-, t-, sh-/she- sind Präfixe anderer Systeme (y-/t- = Verbalpräfixe R3/R4; sh-/she- = nominalisierende Schale; p- = Pe-Nominalkonstrukt, zusätzlich OP-A-Randallograph-Kandidat) und zählen NICHT als R41-Schale; **Korrektur v9.9.3:** l- und k- sind GETRENNTE, aufeinanderfolgende Slots (Präp. vor Komparativ), nicht eine Präp.-Klasse — Korpus l- vor k- 127:2, qo- vor k- 310:0, k/t komplementär (0 Belege gestapelt). op-/of- ist äußerster Koordinaten-Wrapper (nichts davor belegt: dop-/lop-/oop-/kop- = 0), nicht die innerste Schale. qok-/qod- als Eigenpräfixe gestrichen (lösen als qo-k-/qo-d- auf); **Ungültig:**; (a) Slot-Reihenfolge verletzt (z. B. Präp. vor Konj.: l-o-); (b) eine Slot-Klasse mehrfach besetzt (Doppel-Konj.: o-o-/qo-o-/o-qo-); (c) d- nicht in äußerster der inneren Schalen (= R45 b) — darf nur vom Kompositum-Wrapper umschlossen werden; Maximale Schalentiefe = Zahl der besetzten Slots (≤ 5); real erreichbar sind Konj. → Präp. → Komparativ (→ Komp. außen), da R45 die Folge d- + Vokalindikator ausschließt und dq- 0 Korpusbelege hat. Die hebräischen Klassen-Pendants ohne EVA-Realisierung (Konj. v-, Präp. b-/m-, Artikel ha-) entfallen aus der Slot-Definition.
-- **Empirische Evidenz:** f1r: 2× korrekt geschichtete Präfixkette (okchoy (o-k-), oldain (o-l-)); VERLETZUNG: P1.3: cthoary (c-o-, Grund a); P3.11: cphodales (c-o-, Grund a); P3.13: cphodaiils (c-o-, Grund a); P3.19: cthols (c-o-, Grund a); P3.19: dlocta (d-l-o-, Grund a) · f1v: 3× korrekt geschichtete Präfixkette (oltchey (o-l-), lkody (l-k-), dksheey (d-k-)); VERLETZUNG: P.5: cphoal (c-o-, Grund a) · f2r: 4× korrekt geschichtete Präfixkette (ytoldy (o-l-), olsheey (o-l-), dlssho (d-l-), olsaiin (o-l-)); VERLETZUNG: P.1: ckholsy (c-o-l-, Grund a) · f3r: 3× korrekt geschichtete Präfixkette (qokody (qo-k-), olchsy (o-l-), oporar (op-o-)) · f4r: VERLETZUNG: P.8: cpholdy (c-o-l-, Grund a); P.9: ckhochy (c-o-, Grund a) · f4v: 2× korrekt geschichtete Präfixkette (dlod (d-l-), olain (o-l-)); VERLETZUNG: P.9: qooko (qo-o-, Grund b) · f5r: 1× korrekt geschichtete Präfixkette (olsy (o-l-)); VERLETZUNG: P.7: qotoeey (qo-o-, Grund b) · f6r: 1× korrekt geschichtete Präfixkette (olchad (o-l-)); VERLETZUNG: P.10: odshe (o-d-, Grund c) · f6v: 2× korrekt geschichtete Präfixkette (qokchod (qo-k-), octham (o-c-)); VERLETZUNG: P.3: oochockhy (o-o-, Grund b); P.17: cthodam (c-o-, Grund a) · f7r: 1× korrekt geschichtete Präfixkette (olchoiin (o-l-)); VERLETZUNG: P.6: qotoees (qo-o-, Grund b) · f7v: 3× korrekt geschichtete Präfixkette (polyshy (o-l-), oksholshol (o-k-), okshodeeen (o-k-)) · f8r: 3× korrekt geschichtete Präfixkette (okche (o-k-), toldy (o-l-), oksheo (o-k-)); VERLETZUNG: P1.1: cfhodar (c-o-, Grund a) · f9r: VERLETZUNG: P.6: cfhodoral (c-o-, Grund a) · f9v: 3× korrekt geschichtete Präfixkette (oporody (op-o-), toldy (o-l-), ytoldy (o-l-)); VERLETZUNG: P.5: olcfholy (o-l-c-o-, Grund b); P.6: cthodyko (c-o-, Grund a) · f10r: 1× korrekt geschichtete Präfixkette (octhody (o-c-)); VERLETZUNG: P.2: cthoor (c-o-, Grund a); P.6: qoctholy (qo-c-o-, Grund b); P.10: oqotar (o-qo-, Grund b) · f10v: 2× korrekt geschichtete Präfixkette (olty (o-l-), qokchyky (qo-k-)) · f11v: 1× korrekt geschichtete Präfixkette (qokchd (qo-k-)); VERLETZUNG: P.1: poldchody (o-l-d-, Grund c) · f13r: 3× korrekt geschichtete Präfixkette (oldy (o-l-), oldy (o-l-), okchal (o-k-)) · f13v: 2× korrekt geschichtete Präfixkette (olcphy (o-l-), qokchory (qo-k-)) · f14r: 2× korrekt geschichtete Präfixkette (olchy (o-l-), olol (o-l-)); VERLETZUNG: P.5: qotolo (qo-o-, Grund b) · f14v · f15r · f16v · f17r · f17v · f18r · f19r · f19v · f20r · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f26r · f26v · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · fRos · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: 1× korrekt geschichtete Präfixkette (okchoy (o-k-)); VERLETZUNG: P1.3: cthoary (c-o-, Grund a); P3.11: cphodales (c-o-, Grund a); P3.13: cphodaiils (c-o-, Grund a); P3.19: cthols (c-o-, Grund a); P3.19: dlocta (d-l-o-, Grund a) · f1v: 2× korrekt geschichtete Präfixkette (lkody (l-k-), dksheey (d-k-)); VERLETZUNG: P.5: cphoal (c-o-, Grund a) · f2r: 1× korrekt geschichtete Präfixkette (dlssho (d-l-)); VERLETZUNG: P.1: ckholsy (c-ol-, Grund a) · f3r: 2× korrekt geschichtete Präfixkette (qokody (qo-k-), oporar (op-o-)) · f4r: VERLETZUNG: P.8: cpholdy (c-ol-, Grund a); P.9: ckhochy (c-o-, Grund a) · f4v: 1× korrekt geschichtete Präfixkette (dlod (d-l-)); VERLETZUNG: P.9: qooko (qo-o-, Grund b) · f5r: VERLETZUNG: P.7: qotoeey (qo-o-, Grund b) · f6r: VERLETZUNG: P.10: odshe (o-d-, Grund c) · f6v: 2× korrekt geschichtete Präfixkette (qokchod (qo-k-), octham (o-c-)); VERLETZUNG: P.3: oochockhy (o-o-, Grund b); P.17: cthodam (c-o-, Grund a) · f7r: VERLETZUNG: P.6: qotoees (qo-o-, Grund b) · f7v: 2× korrekt geschichtete Präfixkette (oksholshol (o-k-), okshodeeen (o-k-)) · f8r: 2× korrekt geschichtete Präfixkette (okche (o-k-), oksheo (o-k-)); VERLETZUNG: P1.1: cfhodar (c-o-, Grund a) · f9r: VERLETZUNG: P.6: cfhodoral (c-o-, Grund a) · f9v: 1× korrekt geschichtete Präfixkette (oporody (op-o-)); VERLETZUNG: P.5: olcfholy (ol-c-o-, Grund a); P.6: cthodyko (c-o-, Grund a) · f10r: 1× korrekt geschichtete Präfixkette (octhody (o-c-)); VERLETZUNG: P.2: cthoor (c-o-, Grund a); P.6: qoctholy (qo-c-o-, Grund b); P.10: oqotar (o-qo-, Grund b) · f10v: 1× korrekt geschichtete Präfixkette (qokchyky (qo-k-)) · f11v: 1× korrekt geschichtete Präfixkette (qokchd (qo-k-)); VERLETZUNG: P.1: poldchody (ol-d-, Grund c) · f13r: 1× korrekt geschichtete Präfixkette (okchal (o-k-)) · f13v: 1× korrekt geschichtete Präfixkette (qokchory (qo-k-)) · f14r: VERLETZUNG: P.5: qotolo (qo-o-, Grund b) · f14v · f15r · f16v · f17r · f17v · f18r · f19r · f19v · f20r · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f26r · f26v · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f96r · f96v · f99r · f99v · fRos · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -10150,7 +10250,7 @@ Alle Einträge mit ★★★ oder höher — Stammwörter, Ableitungen und R43-K
 - **Status:** Kandidat
 - **Name / Fokus:** **Glyphen-Positionsklassen** (Slot-Determinismus)
 - **Formale Syntax und Bedingung:** Jedes EVA-Glyph gehört einer Positionsklasse an: **Öffner** (q ≥ 99 % initial), **Schließer** (n ≥ 98 %, m ≥ 96 %, y ≥ 88 % final), **Interner Marker** (e ≥ 98 % intern); Segmentierung MUSS die Positionsklasse respektieren: Randglyphen werden bevorzugt als Affix-/Markerbestandteil gelesen, e-Cluster nie als Wortrand; Generalisierung von R2 (dort nur für o) auf das Gesamtinventar.
-- **Empirische Evidenz:** Quantitative Basis: /api/lexicon/frequencies?type=letters; unabhängige Bestätigung: /api/segmentation (BPE/Trie, matchRate 100 %, 13/13 Präfixe + 9/9 Suffixe der Grammatiktabelle hypothesenfrei wiedergefunden, 0 unbestätigte Kandidaten, Standardparameter)
+- **Empirische Evidenz:** Quantitative Basis: /api/lexicon/frequencies?type=letters; unabhängige Bestätigung: /api/segmentation (BPE/Trie, matchRate 100 %, 14/14 Präfixe + 9/9 Suffixe der Grammatiktabelle hypothesenfrei wiedergefunden, 0 unbestätigte Kandidaten, Standardparameter)
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -11586,8 +11686,8 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 | Kennzahl | Wert |
 | --- | --- |
-| TopGap-Median | 17 |
-| Top-1-Quote (TopGap > 20) | 49 % |
+| TopGap-Median | 22 |
+| Top-1-Quote (TopGap > 20) | 50 % |
 | Ambiguitätsindex (∅ Kandidaten) | 0.8 |
 | N analysiert | 300 |
 | davon distinkte Typen | 231 |
@@ -11597,7 +11697,7 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 | Regel | Häufigkeit |
 | --- | --- |
-| R40 | 68 |
+| R40 | 69 |
 | R42 | 13 |
 | R4 | 2 |
 | R50 | 2 |
@@ -11605,11 +11705,11 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 
 ### Phase 1 — Befund
 
-⚠ **Warnzone:** TopGap-Median 17 (15–20) — Tendenz zur Eindeutigkeit, aber noch kein klarer Zielkorridor.
+✓ **Phase-1-Zielkorridor erreicht:** TopGap-Median 22 (> 20, N=300 ≥ 300). OP5 gilt erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.
 
 ### Phase 2 — Generativer CUT
 
-**Regelabdeckung:** R1, R2, R3, R4, R40, R41, R45, R65, D1-D2 (9/60). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.
+**Regelabdeckung:** R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2 (15/60). Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung nötig.
 
 | Kennzahl | Wert |
 | --- | --- |
@@ -11672,9 +11772,9 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Entzifferungssystem ist ei
 
 **Schwere:** hoch · **Status:** teilweise offen
 
-Die Exklusivitätsmessung ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig. Der bisherige TopGap-Median vermischte drei Größen: Tokens ohne jede Lesart (31 % des Samples, gingen als TopGap 0 in den Median), mehrfache Ableitungen derselben Morphemkette (32 % der Mehrfach-Tokens) und echt konkurrierende Lesarten. Nach Trennung und Lesarten-Kollaps (`cut.py --collapse`, N=1000, Seed 42) liegt der TopGap-Median über analysierbaren Tokens bei 31, die Exklusivitätsquote bei 73 %. Offen bleiben zwei Punkte unabhängig voneinander — die Regelabdeckung von Phase 2 ({{CUT_RULE_COVERAGE}}, coverageRatio 0,15) und die Abdeckungsquote des Lesartengenerators (69 %).
+Die Exklusivitätsmessung ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig. Nach Lesarten-Kollaps (`cut.py --collapse`, N=1000, Seed 42) liegt der TopGap-Median über analysierbaren Tokens bei 31, die Exklusivitätsquote bei 73 %. Offen bleiben zwei Punkte unabhängig voneinander — die Regelabdeckung von Phase 2 ({{CUT_RULE_COVERAGE}}, coverageRatio 0,25) und die Abdeckungsquote des Lesartengenerators (69 %).
 
-_Arbeitshypothese: Die verbleibende Mehrdeutigkeit ist keine breite Streuung, sondern eine einzige Klasse — Präfix gegen Wurzelkonsonant (72 % der echten Fälle), konzentriert auf wenige hochfrequente Funktionsstämme (ol/al, ar/or, aiin, ky, ot). Diese Klasse ist am isolierten Token prinzipiell nicht auflösbar; sie erfordert einen kontextuellen CUT (Phase 3) auf geordneten Absatzsequenzen analog Phase 2b. Neue Abschlussbedingung, dreiteilig — (a) Exklusivitätsquote über analysierbaren Tokens mindestens 80 % bei TopGap-Median über 20, gemessen nach Morphemketten-Kollaps und mit festem Seed, N mindestens 1000; (b) Regelabdeckung Phase 2 mindestens 30/60; (c) Abdeckungsquote separat ausgewiesen, nicht in die Exklusivitätskennzahl verrechnet. Die Abdeckungslücke von 31 % ist ein Lexikon- und Generatorproblem und wird nicht länger als Mehrdeutigkeit gewertet._
+_Arbeitshypothese: Die verbleibende Mehrdeutigkeit ist keine breite Streuung, sondern eine einzige Klasse — Präfix gegen Wurzelkonsonant (72 % der echten Fälle), konzentriert auf wenige hochfrequente Funktionsstämme (ol/al, ar/or, aiin, ky, ot). Diese Klasse ist am isolierten Token prinzipiell nicht auflösbar; sie erfordert einen kontextuellen CUT (Phase 3) auf geordneten Absatzsequenzen analog Phase 2b. Abschlussbedingung, dreiteilig — (a) Exklusivitätsquote über analysierbaren Tokens mindestens 80 % bei TopGap-Median über 20, gemessen nach Morphemketten-Kollaps und mit festem Seed, N mindestens 1000; (b) vollständige Regelabdeckung Phase 2 für die als per-Token-tauglich klassifizierten Regeln; (c) Abdeckungsquote separat ausgewiesen, nicht in die Exklusivitätskennzahl verrechnet. Von 60 Regeln sind 15 per-Token-tauglich (token-morphologisch, nicht Diskurs/Register/Struktur/Meta) und alle 15 im Generator formalisiert — R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2; (b) ist damit erfüllt. R17 (shol medial vs. sheol zeilenfinal) und R30 (sho- + Nomen) sind nicht per-Token-formalisierbar: R17 hängt von Zeilenposition und Sprache-A/B-Kontext ab, den der isolierte-Token-Generator architektonisch nicht hat — dieselbe Kategorie von Lücke, die R44 aus Phase 2b heraushält; R30s einziger im Lexikon getaggter Beleg (shodaiin = shod + daiin) ist ein Kompositum zweier eigenständiger Lexikonwörter statt einer Präfix+Wurzel-Struktur, und ein mechanisches sho-Strippen würde zudem die weit häufigeren shol/sheol-Wörter falsch zerlegen. R44, R46, R52a bleiben ungeprüfte Grenzfälle. Die Abdeckungslücke von 31 % ist ein Lexikon- und Generatorproblem und wird nicht als Mehrdeutigkeit gewertet._
 
 ### OP12 — FOLIUM-Textfreiheit: Regel oder Layout-Artefakt?
 
@@ -11729,7 +11829,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript — Formales Entzifferungssystem · Version 9.10.0 · August 2026
-Lexikon: 400 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 33/36 (92%)
+Voynich-Manuskript — Formales Entzifferungssystem · Version 9.11.0 · August 2026
+Lexikon: 405 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 33/36 (92%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

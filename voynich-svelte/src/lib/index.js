@@ -172,10 +172,10 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Komplettes Redesign; neue Farbpalette, neue Typografie, neue Layouts, neue Komponenten',
-      en: 'Complete redesign; new color palette, new typography, new layouts, new components',
+      de: 'OP5: sechs weitere Regeln (R8, R28, R50, R59, R61, R66) im Phase-2-CUT-Generator formalisiert; R17/R30 geprüft und als architektonisch nicht per-Token-formalisierbar dokumentiert',
+      en: 'OP5: six more rules (R8, R28, R50, R59, R61, R66) formalized in the Phase 2 CUT generator; R17/R30 evaluated and documented as not per-token-formalizable by architecture',
     },
-	],
+  ],
   date: 'August 2026',
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
   rules: RULES.length,
@@ -187,7 +187,7 @@ export const STATS = {
   cutTopGapMedian: '7 (Seed 42, N=300)',
   // Union of Phase 2 (per-token) and Phase 2b (sequence-based, R19) formalized rules —
   // the system-wide total, distinct from Phase 2's own in-section badge (cut.content.js
-  // phase2.coverageLabel), which intentionally stays scoped to its own 6 rules.
+  // phase2.coverageLabel), which intentionally stays scoped to its own 15 rules.
   cutRuleCoverage: computeTotalRuleCoverage(SEQUENTIAL_FORMALIZED_RULES, RULES),
   edgeMergeCandidates: (() => {
     const stats = buildEdgeStats();

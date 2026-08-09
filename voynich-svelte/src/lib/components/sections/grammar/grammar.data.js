@@ -47,6 +47,13 @@ export const GRAMMAR_PREFIXES = [
   { eva: 'qo-', surfaceForms: ['qo'], heb: 'וְ', de: 'und/auch', fn: 'Vav conjunctive „und/auch“', ex_eva: 'qokedam', ex_heb: 'וְכְּדָּם', confidenceStars: 4, class: 'conj', mechanical: true, documented: true, r41Slot: 2 },
   { eva: 'o-', surfaceForms: ['o'], heb: 'עַ', de: 'auf/bei', fn: 'Ayin „auf/bei/von“', ex_eva: 'okol', ex_heb: 'עַכֹּל', confidenceStars: 4, class: 'conj', mechanical: true, documented: true, r41Slot: 2 },
   { eva: 'l-', surfaceForms: ['l'], heb: 'לְ', de: 'zu/für', fn: 'Lamed „zu/für/nach“', ex_eva: 'lchedy', ex_heb: 'לְכְּדֵי', confidenceStars: 4, class: 'prep', mechanical: true, documented: true, r41Slot: 3 },
+  // ol- (R61): its own bound preposition עַל ("über/auf"), sharing l-'s Präposition slot (3) —
+  // same "two allomorphs, one slot" precedent as o-/qo- sharing slot 2 above. Two characters,
+  // so PREFIX_STRIPPING's longest-first sort already checks it ahead of the generic
+  // single-char 'o'/'l' entries with no extra guard code needed (no other 2-char mechanical
+  // prefix shares its leading substring). All four corpus examples backing R61 in
+  // lexicon.data.js (olaiin, olchdaiin, olsheor, olytol) begin with this exact 'ol' unit.
+  { eva: 'ol-', surfaceForms: ['ol'], heb: 'עַל', de: 'über/auf', fn: 'Präposition „über/auf“ — Intensivierungs-/Konfrontationsformel vor einem Ankerwort (R61); teilt sich die Präposition-Schale mit l-', ex_eva: 'oldam', ex_heb: 'עַלדָּם', confidenceStars: 3, class: 'prep', mechanical: true, documented: true, r41Slot: 3 },
   // k- gets its OWN slot (4), sequential after — not merged into — the Präposition slot:
   // l- vor k- 127:2 im Korpus, qo- vor k- 310:0 (beide strikt), k-/t- komplementär (0
   // gestapelte kt-/tk-/okt-/qokt-Belege). Guarded (not `frei`, see stripPrefixes'
