@@ -24,13 +24,14 @@
 	const S = $derived(getStats(getLocale()));
 	const navItems = $derived(getSectionNavItems(getLocale(), '/validation'));
 
-	// Word-Length and Entropy expose no runtime verdict (static reference tables) —
-	// default them to a neutral badge instead of leaving them stuck on "pending".
+	// Word-Length, Slot-Grammar and Entropy expose no runtime verdict (static
+	// reference tables) — default them to a neutral badge referencing their open
+	// problem instead of leaving them stuck on "pending".
 	/** @type {Record<string, ValidationStatus>} */
 	let statuses = $state({
-		'word-length': { level: 'neutral', label: '—' },
-		'slot-grammar': { level: 'neutral', label: '—' },
-		'entropy': { level: 'neutral', label: '—' },
+		'word-length': { level: 'neutral', label: 'OP1' },
+		'slot-grammar': { level: 'neutral', label: 'OP2' },
+		'entropy': { level: 'neutral', label: 'OP3' },
 	});
 
 	const items = $derived(navItems.map((item) => ({

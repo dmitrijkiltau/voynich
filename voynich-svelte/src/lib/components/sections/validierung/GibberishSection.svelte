@@ -200,7 +200,7 @@
 
 	{#if protocolDone && protocolStats}
 		<div class="gib-summary">
-			<StatGrid columns={4} items={[
+			<StatGrid columns={4} tone="light" items={[
 				{
 					value: `${protocolStats.mean} %`,
 					label: C.summary.mean,
@@ -423,7 +423,7 @@
 				sub={stats.fpRate > 15 ? C.singleTest.verdictAbort : stats.fpRate > 10 ? C.singleTest.verdictWarn : C.singleTest.verdictOk}
 			/>
 
-			<StatGrid columns={3} items={[
+			<StatGrid columns={3} tone="light" items={[
 					{ value: stats.passed, label: C.singleTest.statLabels.passedR40 },
 					{ value: stats.lexhits, label: C.singleTest.statLabels.lexHits },
 					{ value: stats.capped, label: C.singleTest.statLabels.capped },

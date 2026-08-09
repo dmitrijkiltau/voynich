@@ -187,7 +187,7 @@
 							label={C.protocol.statLabels.topGapMedian}
 						/>
 
-						<StatGrid columns={2} items={[
+						<StatGrid columns={2} tone="light" items={[
 							{ value: `${protocolResult.top1Quote} %`, label: C.protocol.statLabels.top1Quote },
 							{ value: protocolResult.ambiguityIndex, label: C.protocol.statLabels.ambiguityIndex },
 							{ value: protocolResult.sampleSize, label: C.protocol.statLabels.sampleSize },
@@ -232,7 +232,7 @@
 							label={C.collapsed.statLabels.exclusivityRate}
 						/>
 
-						<StatGrid columns={2} items={[
+						<StatGrid columns={2} tone="light" items={[
 							{ value: `${protocolResult.coverage} % (N=${protocolResult.readableSampleSize})`, label: C.collapsed.statLabels.coverage, small: true },
 							{ value: protocolResult.topGapMedianCollapsed, label: C.collapsed.statLabels.topGapMedian },
 							{ value: `${protocolResult.top1QuoteCollapsed} %`, label: C.collapsed.statLabels.top1Quote },
@@ -366,7 +366,7 @@
 		>
 			{#if generativeResult}
 				<div class="protocol-body">
-					<StatGrid class="stat-cells--phase2" items={[
+					<StatGrid class="stat-cells--phase2" tone="light" items={[
 							{ value: `${generativeResult.rejectRate} %`, label: C.phase2.statLabels.rejectRate },
 							{ value: generativeResult.meanBranchCount, label: C.phase2.statLabels.meanBranchCount },
 							{ value: generativeResult.tokensWithBranching, label: C.phase2.statLabels.tokensWithBranching },
@@ -454,7 +454,7 @@
 		>
 			{#if sequentialResult}
 				<div class="protocol-body">
-					<StatGrid class="stat-cells--phase2" columns={3} items={[
+					<StatGrid class="stat-cells--phase2" columns={3} tone="light" items={[
 							{ value: sequentialResult.paragraphCount, label: C.phase2b.statLabels.paragraphCount },
 							{ value: sequentialResult.tokenCount, label: C.phase2b.statLabels.tokenCount },
 							{ value: sequentialResult.intensificationCount, label: C.phase2b.statLabels.intensificationCount },

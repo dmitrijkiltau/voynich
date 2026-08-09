@@ -176,7 +176,7 @@
 		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="seg" />
 
 		<TabPanel id="affixes" active={activeTab} idPrefix="seg">
-			<StatGrid items={[
+			<StatGrid tone="light" items={[
 					{ value: mergeCount, label: C.stats.merges },
 					{ value: comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length, label: C.stats.confirmed },
 					{ value: comparison.novelPrefixes.length + comparison.novelSuffixes.length, label: C.stats.novel },
@@ -294,7 +294,7 @@
 
 			<p class="seg-note">{C.stems.intro}</p>
 
-			<StatGrid columns={3} items={[
+			<StatGrid columns={3} tone="light" items={[
 					{ value: clusters.length, label: C.stems.stats.clusters },
 					{ value: avgClusterSize, label: C.stems.stats.avgSize },
 					{ value: suffixCandidateCount, label: C.stems.stats.suffixCandidates },
