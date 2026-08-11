@@ -27,7 +27,7 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f103r', word: 'chedy', require: 'count', min: 10 }]) },
   { type: 'II', pred: 'shedy',              heb: 'שֶׁ+דִּי',            context: 'immer von Konnektoren gefolgt',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f103r', word: 'shedy', require: 'count', min: 18 }]) },
-  { type: 'II', pred: 'ckhy',               heb: 'כְּהִי',             context: '4 unabhängige Belege',
+  { type: 'II', pred: 'ckhy',               heb: 'כְּהִי',             context: '4 unabhängige Belege + f44v P.9 (R43 3/3; Segmentierungsvarianz zwischen Transkriptoren an dieser Position)',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'ckhy', require: 'exists' }]) },
   { type: 'II', pred: 'taiir',              heb: 'תָּאִיר',            context: 'taiir·sheedy·lchedy·ckheedy',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f57r', word: 'tai', require: 'lineStart', match: 'prefix' }]) },
