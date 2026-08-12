@@ -1,5 +1,10 @@
 {
   "folio": "f45r",
+  "iconographic": {
+    "rules": {
+      "R28": "P.6: ytchody (3/3); P.9: ytaiin (4/4)"
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f045r_tr.txt",
     "date": "1998-12-07",

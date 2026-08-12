@@ -214,14 +214,15 @@ export const PREF_K = [
 ];
 
 export const PREF_L = [
-  { eva: "lchdy",   morph: "l- + chdy",           heb: "לְחֶדְוָה",     de: "zur Freude hin",                 rulesApplied: [] },
-  { eva: "lchedy",  morph: "l- + k- + dy",        heb: "לְכְּדֵי",      de: "um zu / bis zur Grenze",         rulesApplied: [] },
-  { eva: "lchey",   morph: "l- + chey",           heb: "לְחֵי",       de: "zum Leben / für das Leben",      rulesApplied: [] },
-  { eva: "lchor",   morph: "l- + chor",           heb: "לְחֹר",       de: "zur Pupille hin / zur Öffnung", rulesApplied: [] },
-  { eva: "lkol",    morph: "l- + kol",            heb: "לְכֹל",       de: "zu allem / für alles",           rulesApplied: [] },
-  { eva: "lor",     morph: "l- + or",             heb: "לְאוֹר",      de: "zum Licht / zur Heilung",        rulesApplied: [] },
-  { eva: "lshaiir", morph: "l- + s- + aiin + ir", heb: "לְשׂעַיִןאִיר",  de: "für Augenlicht-Glanz",           rulesApplied: [] },
-  { eva: "lshy",    morph: "l- + shy",            heb: "לְ+שֵׁי",      de: "für die Gabe / für sein Wesen",  rulesApplied: [] },
+  { eva: "lchar",   morph: "l- + char",           heb: "לְ+חַר",      de: "zum Fieber hin / wegen der Hitze", register: "medizinisch", rulesApplied: [] },
+  { eva: "lchdy",   morph: "l- + chdy",           heb: "לְחֶדְוָה",     de: "zur Freude hin",                   rulesApplied: [] },
+  { eva: "lchedy",  morph: "l- + k- + dy",        heb: "לְכְּדֵי",      de: "um zu / bis zur Grenze",           rulesApplied: [] },
+  { eva: "lchey",   morph: "l- + chey",           heb: "לְחֵי",       de: "zum Leben / für das Leben",        rulesApplied: [] },
+  { eva: "lchor",   morph: "l- + chor",           heb: "לְחֹר",       de: "zur Pupille hin / zur Öffnung",    rulesApplied: [] },
+  { eva: "lkol",    morph: "l- + kol",            heb: "לְכֹל",       de: "zu allem / für alles",             rulesApplied: [] },
+  { eva: "lor",     morph: "l- + or",             heb: "לְאוֹר",      de: "zum Licht / zur Heilung",          rulesApplied: [] },
+  { eva: "lshaiir", morph: "l- + s- + aiin + ir", heb: "לְשׂעַיִןאִיר",  de: "für Augenlicht-Glanz",             rulesApplied: [] },
+  { eva: "lshy",    morph: "l- + shy",            heb: "לְ+שֵׁי",      de: "für die Gabe / für sein Wesen",    rulesApplied: [] },
 ];
 
 export const PREF_O = [
@@ -237,6 +238,7 @@ export const PREF_O = [
   { eva: "odaiim",      morph: "o- + daiin + -im",        heb: "עַדִּינִים",    de: "auf den kollektiven Urteilen",           rulesApplied: [] },
   { eva: "odaiin",      morph: "o- + daiin",              heb: "עַדִּין",      de: "auf das Urteil",                         rulesApplied: [] },
   { eva: "odain",       morph: "o- + dain",               heb: "עַ+דָּן",      de: "beim Richter / über den Richter",        layer: "Mischna-Hebräisch", relatedTo: { type: "Schwesterform", eva: "chodain" }, rulesApplied: [] },
+  { eva: "odal",        morph: "o- + dal",                heb: "עַדַּל",       de: "über den Schwachen / betreffend die Schwäche", relatedTo: { type: "Erweiterung", eva: "odaldy" }, rulesApplied: [] },
   { eva: "odaldy",      morph: "o- + dal + -dy",          heb: "עַדַּלדִּי",     de: "über die Schwäche dessen",               rulesApplied: [] },
   { eva: "odol",        morph: "o- + dol",                heb: "עַדָּוֶה",      de: "auf die Krankheit",                      rulesApplied: [] },
   { eva: "oeeen",       morph: "o- + een",                heb: "עַאֵין",      de: "auf das Fehlen / Nichts",                note: "Emphase",                              rulesApplied: [] },
@@ -252,6 +254,7 @@ export const PREF_O = [
   { eva: "okar",        morph: "o- + k- + ar",            heb: "עַכְּאוֹר",     de: "auf das Licht",                          note: "k-Infix-Lesart (parallel okaiin)", rulesApplied: [] },
   { eva: "okchain",     morph: "o- + k- + chaiin",        heb: "עַכְּחַיִּין",    de: "hin zu Leben / auf Leben hin",           rulesApplied: [] },
   { eva: "okchan",      morph: "o- + k- + chan",          heb: "עַכְּחָן",      de: "auf / für die Gnade",                    textFunc: "Prognose",                         rulesApplied: [] },
+  { eva: "okchar",      morph: "o- + k- + char",          heb: "עַ+כְּ+חַר",    de: "wie das Fieber / entsprechend der Hitze", register: "medizinisch", relatedTo: { type: "Schwesterform", eva: "okchol" }, rulesApplied: [] },
   { eva: "okchey",      morph: "o- + k- + chey",          heb: "עַכְּכֵי",      de: "über/durch wie-denn",                    relatedTo: { type: "Stamm", eva: "kchey" },   uncertain: true, rulesApplied: [] },
   { eva: "okchod",      morph: "o- + k- + chod",          heb: "עַכְּחֹד",      de: "auf die Schärfe / Akutheit",             register: "medizinisch",                      rulesApplied: [] },
   { eva: "okchody",     morph: "o- + k- + chody",         heb: "עַ+כֹּ+דִּי",    de: "auf das, was von ihm ist",               relatedTo: { type: "Parallelform", eva: "okchor" }, rulesApplied: [] },
@@ -513,6 +516,7 @@ export const SYNTAX_DAIIN = [
 export const SYNTAX_DAL = [
   { eva: "dala",      morph: "dal + -a",        heb: "דַּלָּ",      de: "Schwäche",                     relatedTo: { type: "Femininum", eva: "dal" }, rulesApplied: [] },
   { eva: "dalchy",    morph: "dal + k- + chy",  heb: "דַּלכְּהִי",   de: "die Schwäche der Blässe",      rulesApplied: [] },
+  { eva: "daldaiin",  morph: "dal + daiin",     heb: "דַּל+דִּין",  de: "Urteil über den Geschwächten", register: "medizinisch", rulesApplied: [] },
   { eva: "daldalol",  morph: "dal + dal + ol",  heb: "דַּלדַּלעוֹל", de: "doppelte Schwäche des Joches", rulesApplied: [] },
   { eva: "daldy",     morph: "dal + -dy",       heb: "דַּלדִּי",    de: "Schwäche dessen / des Geschwächten", register: "medizinisch", relatedTo: { type: "Schwesterform", eva: "daly" }, rulesApplied: [] },
   { eva: "dalor",     morph: "dal + or",        heb: "דַּלאוֹר",   de: "schwaches Augenlicht",         rulesApplied: [] },
@@ -542,6 +546,7 @@ export const SYNTAX_OR = [
   { eva: "orair",     morph: "or + aiin + ar",  heb: "אוֹרעַיִןאַר",  de: "Licht-Auge-Licht",                                 textFunc: "Ringstruktur", rulesApplied: [] },
   { eva: "oral",      morph: "or + -al",        heb: "אֹרעַל",      de: "Licht darüber / auf das Licht",                    relatedTo: { type: "Vollform", eva: "qokoral" }, rulesApplied: [] },
   { eva: "orchaiin",  morph: "or + k- + aiin",  heb: "אֹרכְּעַיִין",   de: "Licht-wie-Auge",                                   rulesApplied: [] },
+  { eva: "orchor",    morph: "or + chor",       heb: "אוֹר+חֹר",    de: "Licht der Pupille", register: "medizinisch", note: "f45v P.11 nur über `!`-Verschmelzung belegt (H liest or.chor getrennt); ≠ ychor", rulesApplied: [] },
   { eva: "oro",       morph: "or + -o",         heb: "אֹראֹ",       de: "Licht-Palindrom / maximale Heilungs-Affirmation",  rulesApplied: [] },
   { eva: "ory",       morph: "or + -y",         heb: "אוֹריְ",      de: "sein Licht / er erleuchtet",                       rulesApplied: [] },
 ];
@@ -555,6 +560,7 @@ export const SYNTAX_OT = [
   { eva: "otam",    morph: "ot + tam",                heb: "אוֹתתָּם / אוֹתאָם", de: "Zeichen der Vollständigkeit / der Mutter",       note: "registerabhängig", rulesApplied: [] },
   { eva: "otchal",  morph: "ot + chal",               heb: "אוֹת+חַל",        de: "Zeichen des Geltens / Befund-Zeichen",            rulesApplied: [] },
   { eva: "otcham",  morph: "ot + cham",               heb: "אוֹת+חַם",        de: "Zeichen der Entzündung",                          relatedTo: { type: "Parallelform", eva: "otchom" }, rulesApplied: [] },
+  { eva: "otchar",  morph: "ot + char",               heb: "אוֹת+חַר",        de: "Fieberzeichen",                                   register: "medizinisch", relatedTo: { type: "Schwesterform", eva: "otchor" }, rulesApplied: [] },
   { eva: "otchdal", morph: "ot + k- + dal",           heb: "אוֹתכְּדַּל",        de: "Zeichen der Schwäche",                            rulesApplied: [] },
   { eva: "otcho",   morph: "ot + cho",                heb: "אוֹתכֹּ",          de: "das Zeichen des [Atems]", textFunc: "Kolophon",   rulesApplied: [] },
   { eva: "otchody", morph: "ot + k- + dy",            heb: "אוֹתכֹּדִּי",        de: "das ganze Zeichen davon",                         rulesApplied: [] },

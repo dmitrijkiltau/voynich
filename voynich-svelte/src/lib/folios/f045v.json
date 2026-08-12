@@ -1,5 +1,13 @@
 {
   "folio": "f45v",
+  "iconographic": {
+    "rules": {
+      "R3": "P.1: ykchy (4/4); P.9: ychor (3/3)",
+      "R8": "P.1: opchaiin (4/4); P.5: choiin (4/4)",
+      "R28": "P.6: ytchdy (4/4); P.7: ytchom (3/3); P.10: ytchor (2/3); P.11: ytchy (3/3)",
+      "R45": "P.7: dshy (3/3); P.10: dshor (3/3); P.11: dcholdy (3/3)"
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f045v_tr.txt",
     "date": "1998-12-07",
