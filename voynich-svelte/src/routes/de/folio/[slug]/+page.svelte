@@ -2,7 +2,7 @@
   import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import LexiconOverlay from '$lib/components/sections/folios/LexiconOverlay.svelte';
   import RuleOverlay from '$lib/components/sections/folios/RuleOverlay.svelte';
-  import FolioDetailOverlay from '$lib/components/sections/folios/FolioDetailOverlay.svelte';
+  import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import Button from '$lib/components/Button.svelte';
   import { LACUNA, STATS } from '$lib';
@@ -18,7 +18,6 @@
   let { data } = $props();
 
   const STORAGE_OPEN = 'consensusOpen';
-  const STORAGE_OPEN_DETAIL = 'folioDetailOpen';
 
   /** @param {string} key @returns {boolean} */
   function readOpen(key) {
@@ -27,7 +26,6 @@
   }
 
   let consensusOpen = $state(readOpen(STORAGE_OPEN) || $page.url.searchParams.get('consensus') === '1');
-  let folioDetailOpen = $state(readOpen(STORAGE_OPEN_DETAIL));
 
   // Opening the consensus transcription via ?consensus=1 persists the choice so
   // prev/next folio navigation keeps the overlay open. Runs only when the URL
@@ -78,12 +76,6 @@
   function toggleConsensus() {
     setConsensusOpen(!consensusOpen);
   }
-
-  function toggleFolioDetail() {
-    folioDetailOpen = !folioDetailOpen;
-    try { sessionStorage.setItem(STORAGE_OPEN_DETAIL, String(folioDetailOpen)); }
-    catch { /* silent */ }
-  }
 </script>
 
 <svelte:head>
@@ -102,11 +94,11 @@
       prev={data.prev}
       next={data.next}
     >
+      {#snippet side()}
+        <FolioDetail folioData={data.folioData} folioId={data.folioId} />
+      {/snippet}
       <Button variant="ghost" size="icon" shape="square" onclick={toggleConsensus} title="Konsenstranskription" aria-label="Konsenstranskription einblenden">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
-      </Button>
-      <Button variant="ghost" size="icon" shape="square" onclick={toggleFolioDetail} title="Folio-Details" aria-label="Folio-Details öffnen">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
       </Button>
     </FolioImageViewer>
 
@@ -133,17 +125,13 @@
         onTogglePin={() => ruleCards.togglePin(card.id)}
       />
     {/each}
-
-    {#if folioDetailOpen}
-      <FolioDetailOverlay folioData={data.folioData} folioId={data.folioId} onClose={() => { folioDetailOpen = false; try { sessionStorage.setItem(STORAGE_OPEN_DETAIL, 'false'); } catch { /* silent */ } }} />
-    {/if}
   </div>
 </div>
 
 <style>
   .app-shell {
     display: grid;
-    min-height: calc(100dvh - 3.3rem);
+    min-height: calc(100dvh - var(--nav-h));
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     overflow: hidden;
@@ -154,5 +142,4 @@
     overflow: hidden;
     background: var(--dark-bg);
   }
-
 </style>

@@ -85,62 +85,60 @@
     </div>
   {/if}
 
-  <div class="detail-grid">
+  <section class="detail-section">
+    <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
+    <dl class="detail-list">
+      <dt>{C.fields.registerType}</dt>
+      <dd>{folioData?.registerType ? pick(REGISTER_LABEL[folioData.registerType] ?? folioData.registerType, getLocale()) : '—'}</dd>
+
+      <dt>{C.fields.languageClass}</dt>
+      <dd>{folioData?.languageClass ? tt('folioDetail.currier', { class: folioData.languageClass }) : '—'}</dd>
+
+      <dt>{C.fields.writerHand}</dt>
+      <dd>{folioData?.writerHand !== undefined ? folioData.writerHand : '—'}</dd>
+
+      {#if an?.botanicalId}
+        <dt>{C.fields.botanicalId}</dt>
+        <dd><em>{an.botanicalId}</em></dd>
+      {/if}
+
+      {#if an?.alternatives?.length}
+        <dt>{C.fields.alternatives}</dt>
+        <dd>
+          {#each an.alternatives as alt, i (alt.taxon)}
+            <em>{alt.taxon}</em>{#if i < an.alternatives.length - 1}, {/if}
+          {/each}
+        </dd>
+      {/if}
+
+      {#if an?.petersenRef}
+        <dt>{C.fields.petersen}</dt>
+        <dd>{an.petersenRef}</dd>
+      {/if}
+
+      {#if an?.pharmacology}
+        <dt>{C.fields.pharmacology}</dt>
+        <dd>{an.pharmacology}</dd>
+      {/if}
+    </dl>
+  </section>
+
+  {#if _transcribers.length}
     <section class="detail-section">
-      <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
+      <h2 class="lbl-xs section-title">{C.sections.transcribers}</h2>
       <dl class="detail-list">
-        <dt>{C.fields.registerType}</dt>
-        <dd>{folioData?.registerType ? pick(REGISTER_LABEL[folioData.registerType] ?? folioData.registerType, getLocale()) : '—'}</dd>
-
-        <dt>{C.fields.languageClass}</dt>
-        <dd>{folioData?.languageClass ? tt('folioDetail.currier', { class: folioData.languageClass }) : '—'}</dd>
-
-        <dt>{C.fields.writerHand}</dt>
-        <dd>{folioData?.writerHand !== undefined ? folioData.writerHand : '—'}</dd>
-
-        {#if an?.botanicalId}
-          <dt>{C.fields.botanicalId}</dt>
-          <dd><em>{an.botanicalId}</em></dd>
-        {/if}
-
-        {#if an?.alternatives?.length}
-          <dt>{C.fields.alternatives}</dt>
-          <dd>
-            {#each an.alternatives as alt, i (alt.taxon)}
-              <em>{alt.taxon}</em>{#if i < an.alternatives.length - 1}, {/if}
-            {/each}
-          </dd>
-        {/if}
-
-        {#if an?.petersenRef}
-          <dt>{C.fields.petersen}</dt>
-          <dd>{an.petersenRef}</dd>
-        {/if}
-
-        {#if an?.pharmacology}
-          <dt>{C.fields.pharmacology}</dt>
-          <dd>{an.pharmacology}</dd>
-        {/if}
+        <dt>{C.fields.siglen}</dt>
+        <dd>
+          {#each _transcribers as t (t.siglen.join('-'))}
+            <div class="tr-row">
+              <span class="tr-siglen">{t.siglen.join(' · ')}</span>
+              <span class="tr-label">{t.label}</span>
+            </div>
+          {/each}
+        </dd>
       </dl>
     </section>
-
-    {#if _transcribers.length}
-      <section class="detail-section">
-        <h2 class="lbl-xs section-title">{C.sections.transcribers}</h2>
-        <dl class="detail-list">
-          <dt>{C.fields.siglen}</dt>
-          <dd>
-            {#each _transcribers as t (t.siglen.join('-'))}
-              <div class="tr-row">
-                <span class="tr-siglen">{t.siglen.join(' · ')}</span>
-                <span class="tr-label">{t.label}</span>
-              </div>
-            {/each}
-          </dd>
-        </dl>
-      </section>
-    {/if}
-  </div>
+  {/if}
 
   {#if folioRules.length}
     <section class="detail-section full-width">
@@ -165,7 +163,9 @@
               <span class="ico-val">{ico.illustrationType}</span>
             </div>
           {/if}
+        </div>
 
+        <div class="ico-col">
           {#if layoutText}
             <div class="ico-field">
               <span class="ico-key">{C.fields.layout}</span>
@@ -180,30 +180,28 @@
             </div>
           {/if}
         </div>
-
-        <div class="ico-col">
-          {#if ico.plantMorphology}
-            <div class="ico-field">
-              <span class="ico-key">{C.fields.plantMorph}</span>
-              <div class="morph-grid">
-                {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
-                  <div class="morph-row">
-                    <span class="morph-key">{pick(MORPH_LABELS[key] ?? key.toUpperCase(), getLocale())}</span>
-                    <span class="morph-val">{val}</span>
-                  </div>
-                {/each}
-              </div>
-            </div>
-          {/if}
-
-          {#if an?.signals}
-            <div class="ico-field">
-              <span class="ico-key">{C.fields.signals}</span>
-              <span class="ico-val">{an.signals}</span>
-            </div>
-          {/if}
-        </div>
       </div>
+
+      {#if ico.plantMorphology}
+        <div class="ico-field ico-field--full">
+          <span class="ico-key">{C.fields.plantMorph}</span>
+          <div class="morph-grid">
+            {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
+              <div class="morph-row">
+                <span class="morph-key">{pick(MORPH_LABELS[key] ?? key.toUpperCase(), getLocale())}</span>
+                <span class="morph-val">{val}</span>
+              </div>
+            {/each}
+          </div>
+        </div>
+      {/if}
+
+      {#if an?.signals}
+        <div class="ico-field ico-field--full">
+          <span class="ico-key">{C.fields.signals}</span>
+          <span class="ico-val">{an.signals}</span>
+        </div>
+      {/if}
     </section>
   {/if}
 
@@ -240,15 +238,19 @@
 
 <style>
   .folio-detail {
-    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+    align-items: start;
+    color: var(--dark-text);
 
     & .folio-detail-bar {
+      grid-column: 1 / -1;
       display: flex;
       align-items: center;
       gap: .5rem;
-      margin-bottom: 1.5rem;
       padding-bottom: .75rem;
-      border-bottom: 1px solid var(--parch-dk);
+      border-bottom: 1px solid var(--dark-border);
     }
 
     & .folio-link {
@@ -258,31 +260,21 @@
       text-decoration: none;
       transition: background var(--t-fast), color var(--t-fast);
       border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-      background: color-mix(in srgb, var(--gold) 14%, var(--parch));
-      color: var(--ink-l);
+      background: color-mix(in srgb, var(--gold) 14%, var(--dark-surface));
+      color: var(--dark-text-dim);
 
-      &:hover { background: color-mix(in srgb, var(--gold) 28%, var(--parch)); color: var(--ink); }
+      &:hover { background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface)); color: var(--dark-text); }
 
       &.folio-link--tr {
-        border-color: color-mix(in srgb, var(--border) 80%, transparent);
-        background: color-mix(in srgb, var(--parch-d) 80%, var(--parch));
+        border-color: color-mix(in srgb, var(--dark-border) 80%, transparent);
+        background: color-mix(in srgb, var(--dark-border) 40%, var(--dark-surface));
 
-        &:hover { background: var(--parch-d); color: var(--ink); }
-      }
-    }
-
-    & .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-
-      @container (max-width: 640px) {
-        grid-template-columns: 1fr;
+        &:hover { background: var(--dark-surface); color: var(--dark-text); }
       }
     }
 
     & .detail-section {
-      margin: 2rem 0;
+      margin: 0;
 
       &.full-width {
         grid-column: 1 / -1;
@@ -293,7 +285,7 @@
       letter-spacing: .2em;
       margin-bottom: .75rem;
       padding-bottom: .35rem;
-      border-bottom: 1px solid var(--parch-dk);
+      border-bottom: 1px solid var(--dark-border);
     }
 
     & .detail-list {
@@ -304,7 +296,7 @@
     }
 
     & .detail-list dt {
-      color: var(--ink-f);
+      color: var(--dark-text-dim);
       font-family: var(--font-smallcaps);
       letter-spacing: .08em;
       white-space: nowrap;
@@ -318,7 +310,7 @@
 
     & .detail-list dd em {
       font-style: italic;
-      color: var(--ink);
+      color: var(--dark-text);
     }
 
     & .tr-row {
@@ -331,7 +323,7 @@
     & .tr-siglen {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--ink);
+      color: var(--dark-text);
       font-weight: 600;
       flex-shrink: 0;
       min-width: 5ch;
@@ -340,7 +332,7 @@
     & .tr-label {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--ink-f);
+      color: var(--dark-text-dim);
       line-height: 1.35;
       word-break: break-word;
     }
@@ -349,10 +341,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
-
-      @container (max-width: 640px) {
-        grid-template-columns: 1fr;
-      }
     }
 
     & .ico-col {
@@ -365,6 +353,10 @@
       display: flex;
       flex-direction: column;
       gap: .15rem;
+
+      &.ico-field--full {
+        margin-top: 1.5rem;
+      }
     }
 
     & .ico-key {
@@ -372,13 +364,13 @@
       font-size: var(--text-xs);
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: var(--ink-f);
+      color: var(--dark-text-mid);
     }
 
     & .ico-val {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--ink-l);
+      color: var(--dark-text-dim);
       line-height: 1.5;
     }
 
@@ -391,7 +383,7 @@
     & .ico-bullet {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--ink-l);
+      color: var(--dark-text-dim);
       line-height: 1.5;
     }
 
@@ -410,7 +402,7 @@
     & .morph-key {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--ink);
+      color: var(--dark-text);
       font-weight: 700;
       letter-spacing: .04em;
       flex: 0 0 6rem;
@@ -421,7 +413,7 @@
     & .morph-val {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--ink-l);
+      color: var(--dark-text-dim);
       line-height: 1.4;
     }
 
@@ -443,7 +435,7 @@
     & .ico-r60-val {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--ink-f);
+      color: var(--dark-text-dim);
       line-height: 1.4;
     }
 

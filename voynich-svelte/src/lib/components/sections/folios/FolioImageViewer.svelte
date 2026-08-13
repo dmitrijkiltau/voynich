@@ -17,6 +17,7 @@
    *   prev: { href: string, label: string } | null,
    *   next: { href: string, label: string } | null,
    *   children?: import('svelte').Snippet,
+   *   side?: import('svelte').Snippet,
    * }}
    */
   let {
@@ -28,6 +29,7 @@
     prev = null,
     next = null,
     children,
+    side,
   } = $props();
 
   const MIN_ZOOM = 0.25;
@@ -43,6 +45,7 @@
 
   let canvasEl = $state(/** @type {HTMLElement|null} */ (null));
   let imageEl = $state(/** @type {HTMLImageElement|null} */ (null));
+  let detailEl = $state(/** @type {HTMLElement|null} */ (null));
 
   /** @type {{ x: number, y: number }} */
   let dragStart = $state({ x: 0, y: 0 });
@@ -146,9 +149,10 @@
       const iw = imageEl.naturalWidth;
       const ih = imageEl.naturalHeight;
       if (!cw || !ch || !iw || !ih) return;
-      const z = Math.min(cw / iw, ch / ih, 1.5);
+      const detailW = detailEl?.offsetWidth ?? 0;
+      const z = Math.min(Math.max((cw - detailW) / iw, 0.1), ch / ih, 1.5);
       zoom = z;
-      panX = (cw - iw * z) / 2;
+      panX = (cw - iw * z - detailW) / 2;
       panY = (ch - ih * z) / 2;
     });
   }
@@ -336,70 +340,78 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div bind:this={wrapperEl} class="viewer-wrapper" class:viewer-wrapper--fullscreen={fullscreen} role="application" onkeydown={onKeyDown}>
   <div class="viewer-canvas" bind:this={canvasEl}>
-    {#if isLoading}
-      <div class="viewer-loading">
-        <span class="loading-spinner"></span>
-        <span class="loading-msg">{tt('viewer.loading')}</span>
-      </div>
-    {/if}
-
-    {#if imageFailed}
-      <div class="viewer-fallback">
-        <span class="fallback-id">{folioId}</span>
-        <span class="fallback-msg">{tt('viewer.fallback')}</span>
-      </div>
-    {/if}
-
-    <div
-      class="viewer-canvas-inner"
-      class:cursor-grab={!isDragging && !drawMode}
-      class:cursor-grabbing={isDragging}
-      class:cursor-crosshair={drawMode && drawingStore.tool !== 'eraser'}
-      class:cursor-eraser={drawMode && drawingStore.tool === 'eraser'}
-      role="img"
-      aria-label={tt('viewer.imageAria', { id: folioId })}
-      tabindex="-1"
-      onwheel={onWheel}
-      onpointerdown={onPointerDown}
-      onpointermove={onPointerMove}
-      onpointerup={onPointerUp}
-      onpointercancel={onPointerCancel}
-      ondblclick={onDblClick}
-      onmousedown={onAuxClick}
-    >
-      {#if imageUrl}
-        <div class="rotate-container" style="transform: rotate({rotate}deg);">
-          <div class="pan-layer" style="transform: translate({panX}px, {panY}px) scale({zoom}); transform-origin: 0 0;">
-            <img
-              bind:this={imageEl}
-              src={imageUrl}
-              alt={tt('viewer.imageAria', { id: folioId })}
-              class="folio-image"
-              class:loaded={imageLoaded}
-              onload={onImageLoad}
-              onerror={onImageError}
-              draggable="false"
-            />
-            {#if imageLoaded && drawingStore.visible}
-              <DrawingLayer
-                store={drawingStore}
-                imageEl={imageEl}
-                hoverPt={drawingHover}
-              />
-            {/if}
-            {#if imageLoaded}
-              <div class="overlays-layer" class:overlays-layer--readonly={drawMode}>
-                {#each filteredOverlays as overlay (overlay.id)}
-                  <FolioOverlay
-                    overlay={overlay}
-                    description={overlayDescriptions[overlay.id] ?? ''}
-                  />
-                {/each}
-              </div>
-            {/if}
-          </div>
+      {#if isLoading}
+        <div class="viewer-loading">
+          <span class="loading-spinner"></span>
+          <span class="loading-msg">{tt('viewer.loading')}</span>
         </div>
       {/if}
+
+      {#if imageFailed}
+        <div class="viewer-fallback">
+          <span class="fallback-id">{folioId}</span>
+          <span class="fallback-msg">{tt('viewer.fallback')}</span>
+        </div>
+      {/if}
+
+      <div
+        class="viewer-canvas-inner"
+        class:cursor-grab={!isDragging && !drawMode}
+        class:cursor-grabbing={isDragging}
+        class:cursor-crosshair={drawMode && drawingStore.tool !== 'eraser'}
+        class:cursor-eraser={drawMode && drawingStore.tool === 'eraser'}
+        role="img"
+        aria-label={tt('viewer.imageAria', { id: folioId })}
+        tabindex="-1"
+        onwheel={onWheel}
+        onpointerdown={onPointerDown}
+        onpointermove={onPointerMove}
+        onpointerup={onPointerUp}
+        onpointercancel={onPointerCancel}
+        ondblclick={onDblClick}
+        onmousedown={onAuxClick}
+      >
+        {#if imageUrl}
+          <div class="rotate-container" style="transform: rotate({rotate}deg);">
+            <div class="pan-layer" style="transform: translate({panX}px, {panY}px) scale({zoom}); transform-origin: 0 0;">
+              <div class="pan-content">
+                <img
+                  bind:this={imageEl}
+                  src={imageUrl}
+                  alt={tt('viewer.imageAria', { id: folioId })}
+                  class="folio-image"
+                  class:loaded={imageLoaded}
+                  onload={onImageLoad}
+                  onerror={onImageError}
+                  draggable="false"
+                />
+                {#if side}
+                  <div class="detail-anchor" bind:this={detailEl} style="transform: scale({1 / zoom}); transform-origin: 0 0;">
+                    {@render side()}
+                  </div>
+                {/if}
+              </div>
+              {#if imageLoaded && drawingStore.visible}
+                <DrawingLayer
+                  store={drawingStore}
+                  imageEl={imageEl}
+                  hoverPt={drawingHover}
+                />
+              {/if}
+              {#if imageLoaded}
+                <div class="overlays-layer" class:overlays-layer--readonly={drawMode}>
+                  {#each filteredOverlays as overlay (overlay.id)}
+                    <FolioOverlay
+                      overlay={overlay}
+                      description={overlayDescriptions[overlay.id] ?? ''}
+                    />
+                  {/each}
+                </div>
+              {/if}
+            </div>
+          </div>
+        {/if}
+      </div>
     </div>
 
     {#if imageLoaded && overlayTypes.length > 1}
@@ -488,7 +500,6 @@
         {/if}
       </div>
     {/if}
-  </div>
 </div>
 
 <style>
@@ -508,6 +519,21 @@
       inset: 0;
       z-index: var(--z-fullscreen);
     }
+  }
+
+  .pan-content {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: max-content;
+  }
+
+  .detail-anchor {
+    flex-shrink: 0;
+    width: clamp(320px, 50vw, 800px);
+    padding-left: 1.5rem;
+    pointer-events: auto;
   }
 
   .viewer-canvas {
