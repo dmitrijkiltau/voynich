@@ -1,5 +1,8 @@
 {
   "folio": "f45v",
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
   "iconographic": {
     "rules": {
       "R3": "P.1: ykchy (4/4); P.9: ychor (3/3)",

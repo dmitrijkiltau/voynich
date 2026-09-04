@@ -95,6 +95,8 @@ export const TESTED = [
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f43r', word: 'odain', require: 'colophon' }]) },
   { type: 'II', pred: 'chedal', heb: 'כְּדַּל', result: '✓ f43v P.14 (5/5)', context: 'präfixlose Basisform der bereits gelisteten Erweiterung pchedal (p- + k- + dal); korpusweit 24 H-Layer-Belege über 19 Folios',
     checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f43v', word: 'chedal', require: 'exists' }]) },
+  { type: 'II', pred: 'otytam', heb: 'אוֹת+תָּם', result: '✓ f45v P.5 (3/4) + f86v6 P.31 (2/2)', context: 'Vollständigkeitsterm tam im ot-Kompositum; auf f45v phrasenfinal (Grenztyp -)',
+    checks: /** @type {BacktestCheck[]} */ ([{ folio: 'f45v', word: 'otytam', require: 'lineEnd' }, { folio: 'f86v6', word: 'otytam', require: 'exists' }]) },
 ];
 
 export const STATS = [
