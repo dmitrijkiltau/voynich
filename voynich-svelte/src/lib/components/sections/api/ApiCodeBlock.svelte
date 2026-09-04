@@ -85,12 +85,12 @@
 
 		&::-webkit-scrollbar { width: 8px; height: 8px; }
 		&::-webkit-scrollbar-track {
-			background: #1c150f;
-			border-radius: 4px;
+			background: var(--dark-bg);
+			border-radius: var(--radius-btn);
 		}
 		&::-webkit-scrollbar-thumb {
 			background: var(--parch-800);
-			border-radius: 4px;
+			border-radius: var(--radius-btn);
 		}
 		&::-webkit-scrollbar-thumb:hover {
 			background: var(--dark-text);

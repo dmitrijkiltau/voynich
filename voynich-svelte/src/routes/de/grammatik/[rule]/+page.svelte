@@ -4,7 +4,6 @@
 	import Section from '$lib/components/Section.svelte';
 	import DetailHeader from '$lib/components/DetailHeader.svelte';
 	import Chip from '$lib/components/Chip.svelte';
-	import InfoCard from '$lib/components/InfoCard.svelte';
 	import FolioButton from '$lib/components/FolioButton.svelte';
 	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
@@ -95,9 +94,7 @@
 	</Section>
 
 	<Section title={C.columns.syntax} position="left" tint={sectionTint().get('syntax')}>
-		<InfoCard tone="gold">
-			<p>{@html parseSyntax(rule().syntax)}</p>
-		</InfoCard>
+		<p>{@html parseSyntax(rule().syntax)}</p>
 	</Section>
 
 	{#if hasEvidence || data.manualEvidenceNote}

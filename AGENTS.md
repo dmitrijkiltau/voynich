@@ -39,6 +39,8 @@ All code changes must happen inside:
 
 ## MUST
 
+- Always write code and comments in english.
+
 ### Styling
 
 Always use modern, widely available CSS 2026 baseline features, especially CSS nesting.
@@ -150,7 +152,7 @@ components in extra containers unless required for layout.
 Preferred:
 
 ```svelte
-  <ThreePillarsSection />
+  <StatsBarSection />
   <ReferencesSection />
 ```
 
@@ -159,7 +161,7 @@ Avoid:
 ```svelte
   <section>
     <div>
-      <ThreePillarsSection />
+      <StatsBarSection />
     </div>
   </section>
 ```
@@ -262,19 +264,33 @@ Do not duplicate Markdown generation logic elsewhere.
 
 ## Homepage Intro Updates
 
-Three distinct, non-redundant homepage sections — keep their roles separate when editing:
+Homepage sections (rendered in order by `src/routes/+page.svelte`), each with its own content file — keep their roles separate when editing:
 
 ```text
-  @voynich-svelte/src/lib/components/sections/home/hero.content.js            → HERO_CONTENT
-  @voynich-svelte/src/lib/components/sections/home/summary.content.js        → SUMMARY_CONTENT
-  @voynich-svelte/src/lib/components/sections/home/three-pillars.content.js  → THREE_PILLARS_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/hero.content.js                → HERO_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/stats-bar.content.js           → STATS_BAR_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/manuscript-overview.content.js → MANUSCRIPT_OVERVIEW_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/history.content.js             → HISTORY_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/assumptions.content.js         → ASSUMPTIONS_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/references.content.js         → chrome; data in references.data.js → REFS
+  @voynich-svelte/src/lib/components/sections/home/translator.content.js         → chrome; examples in translator.data.js → EXAMPLES
+  @voynich-svelte/src/lib/components/sections/home/methodical-care.content.js     → METHODICAL_CARE_CONTENT
+  @voynich-svelte/src/lib/components/sections/home/explore-more.content.js        → EXPLORE_MORE_CONTENT
 ```
 
-* `hero.content.js` — the headline hypothesis + flagship KPIs (lexicon, rules, backtest, false positives).
-* `summary.content.js` — a short intro plus the *other* key numbers (folios analyzed, CUT coverage, edge-check candidates, open problems), each linked to its section.
-* `three-pillars.content.js` — the reason this project exists: three methodological differentiators, each linked to its route.
+* `hero.content.js` — the headline hypothesis + CTAs.
+* `stats-bar.content.js` — flagship KPIs (lexicon, rules, backtest, false positives), each linked to its section.
+* `manuscript-overview.content.js` — codicological background facts about the manuscript itself, not the decipherment.
+* `history.content.js` — the manuscript's provenance/history timeline.
+* `assumptions.content.js` — the methodological premises the decipherment system builds on.
+* `references.content.js` / `references.data.js` — the bibliography.
+* `translator.content.js` / `translator.data.js` — the interactive EVA→Hebrew translator tool and its quick-fill examples.
+* `methodical-care.content.js` — epistemic-honesty framing (strong hypothesis, not proven decipherment) + link to open problems.
+* `explore-more.content.js` — closing link tiles into the rest of the site.
 
-Do not let these three duplicate the same numbers or arguments — pick whichever file matches the new content's role.
+`summary.content.js` (`SUMMARY_CONTENT`) is **not** rendered on the homepage — it supplies the intro/stats text for the Markdown export (`markdown-export.js`) and the `/decipherment-system` document only.
+
+Do not let these sections duplicate the same numbers or arguments — pick whichever file matches the new content's role.
 
 ---
 
@@ -306,19 +322,13 @@ If missing:
 
 ### Step 3
 
-Update:
+If it's a new page, register it in:
 
 ```text
   @voynich-svelte/src/lib/components/sections/folios/folio.data.js
 ```
 
-Modify:
-
-```js
-  FOLIO_DATA
-```
-
-with correct status.
+Add the folio ID to its quire's `pages` array in `FOLIO_PAGES` (or to `LACUNA` if the page is physically missing from the manuscript — no JSON file in that case). Status (transcribed/analyzed/translated) is derived automatically at runtime from the folio JSON's content — see `folio-register.data.js` — it is never set manually.
 
 ---
 

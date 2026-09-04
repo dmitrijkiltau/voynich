@@ -677,23 +677,18 @@ export const LEXICON = [
 
 // ALIAS -> CANONICAL
 export const LEXICON_ALIASES = /** @type {Record<string,string>} */ ({
-	chol:   "kol",
 	kedy:   "chedy",
   kal:    "chal",
   ky:     "chy",
   key:    "chey",
 	doiin:  "deaiin",
 	doaiin: "deaiin",
-	ykol:   "ychol",
-	ol:     "al",
 	keaiin: "kaiin",
 	chetom: "cthom",
 	yteor:  "ytor",
 	otalif: "otalef",
-	ytam:   "ytom",
 	ycheor: "ykeor",
 	okain:   "okaiin",
-	shdy:    "shedy",
 	chorain: "choraiin",
 	choaiin:  "kaiin",
 });

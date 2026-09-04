@@ -178,7 +178,7 @@
 		& .val-badge {
 			flex-shrink: 0;
 			font-family: var(--font-mono);
-			font-size: .6875rem;
+			font-size: var(--text-2xs);
 			font-weight: 700;
 			letter-spacing: .04em;
 			white-space: nowrap;

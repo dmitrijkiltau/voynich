@@ -186,7 +186,7 @@
   }
 
   .btn--pill {
-    border-radius: 100vmax;
+    border-radius: var(--radius-full);
   }
 
   /* ── Mono (EVA / code font) ──────────────── */

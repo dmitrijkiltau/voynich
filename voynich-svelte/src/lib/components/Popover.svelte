@@ -120,6 +120,6 @@
     color: var(--dark-text-dim);
     background: var(--dark-bg);
     border-color: var(--dark-border);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, .45);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--ink) 45%, transparent);
   }
 </style>
