@@ -1,5 +1,39 @@
 {
   "folio": "f85r1",
+  "page": {
+    "rene": "NA",
+    "stolfi": "p165"
+  },
+  "leaves": [
+    "f85"
+  ],
+  "panels": [
+    "f85r1"
+  ],
+  "bifolio": {
+    "id": "bN1",
+    "leaves": [
+      "f85",
+      "f86"
+    ]
+  },
+  "quire": {
+    "rene": "N",
+    "beinecke": "XIV"
+  },
+  "languageClass": "B",
+  "writerHand": 3,
+  "subsets": {
+    "rene": "T",
+    "stolfi": "unk"
+  },
+  "subject": "unknown (text only)",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "04:18:22",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q14/f085r1_tr.txt",
     "date": "1998-12-19",

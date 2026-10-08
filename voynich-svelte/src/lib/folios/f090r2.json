@@ -1,5 +1,38 @@
 {
   "folio": "f90r2",
+  "page": {
+    "rene": "OJ",
+    "stolfi": "p186"
+  },
+  "leaves": [
+    "f90"
+  ],
+  "panels": [
+    "f90r2"
+  ],
+  "bifolio": {
+    "id": "bO1",
+    "leaves": [
+      "f87",
+      "f90"
+    ]
+  },
+  "quire": {
+    "rene": "O",
+    "beinecke": "XV"
+  },
+  "languageClass": "A",
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "04:36:06",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q15/f090r2_tr.txt",
     "date": "1998-12-10",

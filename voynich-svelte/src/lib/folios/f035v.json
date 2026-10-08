@@ -1,8 +1,43 @@
 {
   "folio": "f35v",
+  "page": {
+    "rene": "EF",
+    "stolfi": "p068"
+  },
+  "leaves": [
+    "f35"
+  ],
+  "panels": [
+    "f35v"
+  ],
+  "bifolio": {
+    "id": "bE3",
+    "leaves": [
+      "f35",
+      "f38"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "red"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:30:40",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006143/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Rankenpflanze mit traubigen Beeren-/Gallenständen (unsichere Bestimmung)",

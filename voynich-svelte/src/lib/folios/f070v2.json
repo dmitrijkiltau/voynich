@@ -1,5 +1,44 @@
 {
   "folio": "f70v2",
+  "page": {
+    "rene": "JE",
+    "stolfi": "p133",
+    "reeds": "135"
+  },
+  "leaves": [
+    "f70"
+  ],
+  "panels": [
+    "f70v2"
+  ],
+  "bifolio": {
+    "id": "bJ1",
+    "leaves": [
+      "f69",
+      "f70"
+    ]
+  },
+  "quire": {
+    "rene": "J",
+    "beinecke": "X"
+  },
+  "subsets": {
+    "rene": "Z",
+    "stolfi": "zod"
+  },
+  "subject": "zodiac",
+  "colors": [
+    "green",
+    "blue",
+    "red (sparingly",
+    "mouths)",
+    "yellow (stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-11-02",
+    "time": "07:51:57",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q10/f070v2_tr.txt",
     "date": "1998-12-11",

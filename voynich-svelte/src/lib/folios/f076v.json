@@ -1,5 +1,42 @@
 {
   "folio": "f76v",
+  "page": {
+    "rene": "MD",
+    "stolfi": "p148"
+  },
+  "leaves": [
+    "f76"
+  ],
+  "panels": [
+    "f76v"
+  ],
+  "bifolio": {
+    "id": "bM2",
+    "leaves": [
+      "f76",
+      "f83"
+    ]
+  },
+  "quire": {
+    "rene": "M",
+    "beinecke": "XIII"
+  },
+  "languageClass": "B",
+  "writerHand": 2,
+  "subsets": {
+    "rene": "B",
+    "stolfi": "bio"
+  },
+  "subject": "biological",
+  "colors": [
+    "blue",
+    "red (rouge spots)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "03:37:26",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q13/f076v_tr.txt",
     "date": "1998-12-11",

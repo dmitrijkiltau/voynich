@@ -1,5 +1,41 @@
 {
   "folio": "f68v2",
+  "page": {
+    "rene": "II",
+    "stolfi": "p127"
+  },
+  "leaves": [
+    "f68"
+  ],
+  "panels": [
+    "f68v2"
+  ],
+  "bifolio": {
+    "id": "bI1",
+    "leaves": [
+      "f67",
+      "f68"
+    ]
+  },
+  "quire": {
+    "rene": "I",
+    "beinecke": "IX"
+  },
+  "subsets": {
+    "rene": "A",
+    "stolfi": "cos"
+  },
+  "subject": "astronomical",
+  "colors": [
+    "blue (lozenge star)",
+    "yellow (windmill)",
+    "blue (some stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-20",
+    "time": "01:48:08",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q09/f068v2_tr.txt",
     "date": "1998-12-27",

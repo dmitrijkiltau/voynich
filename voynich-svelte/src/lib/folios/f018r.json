@@ -1,8 +1,43 @@
 {
   "folio": "f18r",
+  "page": {
+    "rene": "CC",
+    "stolfi": "p033"
+  },
+  "leaves": [
+    "f18"
+  ],
+  "panels": [
+    "f18r"
+  ],
+  "bifolio": {
+    "id": "bC2",
+    "leaves": [
+      "f18",
+      "f23"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "b",
+    "red"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:10:17",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006108/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Berg-Flockenblume",

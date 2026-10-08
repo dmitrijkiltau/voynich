@@ -1,5 +1,37 @@
 {
   "folio": "f73v",
+  "page": {
+    "rene": "LB",
+    "stolfi": "p144"
+  },
+  "leaves": [
+    "f73"
+  ],
+  "panels": [
+    "f73v"
+  ],
+  "bifolio": {
+    "id": "bL1",
+    "leaves": [
+      "f73",
+      "f74"
+    ]
+  },
+  "quire": {
+    "rene": "L",
+    "beinecke": "XII"
+  },
+  "subsets": {
+    "rene": "Z",
+    "stolfi": "zod"
+  },
+  "subject": "zodiac",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "03:27:54",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q12/f073v_tr.txt",
     "date": "1998-12-11",

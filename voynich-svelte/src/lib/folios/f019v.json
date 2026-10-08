@@ -1,8 +1,43 @@
 {
   "folio": "f19v",
+  "page": {
+    "rene": "CF",
+    "stolfi": "p036"
+  },
+  "leaves": [
+    "f19"
+  ],
+  "panels": [
+    "f19v"
+  ],
+  "bifolio": {
+    "id": "bC3",
+    "leaves": [
+      "f19",
+      "f22"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:10:50",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006111/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Teufelsabbiss (Wundbehandlung / Antiinflammatorisch)",

@@ -1,5 +1,40 @@
 {
   "folio": "f112v",
+  "page": {
+    "rene": "TP",
+    "stolfi": "p226"
+  },
+  "leaves": [
+    "f112"
+  ],
+  "panels": [
+    "f112v"
+  ],
+  "bifolio": {
+    "id": "bT5",
+    "leaves": [
+      "f107",
+      "f112"
+    ]
+  },
+  "quire": {
+    "rene": "T",
+    "beinecke": "XVIII"
+  },
+  "languageClass": "B",
+  "subsets": {
+    "rene": "S",
+    "stolfi": "str"
+  },
+  "colors": [
+    "red (stars)",
+    "yellow (stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "07:51:17",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q20/f112v_tr.txt",
     "date": "1998-12-19",

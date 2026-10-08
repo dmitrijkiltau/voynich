@@ -1,5 +1,43 @@
 {
   "folio": "f2r",
+  "page": {
+    "rene": "AC",
+    "stolfi": "p003"
+  },
+  "leaves": [
+    "f2"
+  ],
+  "panels": [
+    "f2r"
+  ],
+  "bifolio": {
+    "id": "bA2",
+    "leaves": [
+      "f2",
+      "f7"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "red"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "00:46:36",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +68,6 @@
       "y": 20
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006078/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Kornblume (Augenwasser)",

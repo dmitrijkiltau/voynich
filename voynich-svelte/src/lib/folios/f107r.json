@@ -1,5 +1,41 @@
 {
   "folio": "f107r",
+  "page": {
+    "rene": "TI",
+    "stolfi": "p219"
+  },
+  "leaves": [
+    "f107"
+  ],
+  "panels": [
+    "f107r"
+  ],
+  "bifolio": {
+    "id": "bT5",
+    "leaves": [
+      "f107",
+      "f112"
+    ]
+  },
+  "quire": {
+    "rene": "T",
+    "beinecke": "XVIII"
+  },
+  "languageClass": "B",
+  "subsets": {
+    "rene": "S",
+    "stolfi": "str"
+  },
+  "subject": "unknown (text only)",
+  "colors": [
+    "red (stars)",
+    "yellow (stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "05:58:59",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q20/f107r_tr.txt",
     "date": "1998-12-19",

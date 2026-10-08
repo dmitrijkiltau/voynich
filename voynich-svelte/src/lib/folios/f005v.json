@@ -1,5 +1,44 @@
 {
   "folio": "f5v",
+  "page": {
+    "rene": "AJ",
+    "stolfi": "p010"
+  },
+  "leaves": [
+    "f5"
+  ],
+  "panels": [
+    "f5v"
+  ],
+  "bifolio": {
+    "id": "bA4",
+    "leaves": [
+      "f4",
+      "f5"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "green",
+    "b"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:18:21",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +69,6 @@
       "y": 75
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006085/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Echte Nelkenwurz (Adstringens)",

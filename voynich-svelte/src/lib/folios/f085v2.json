@@ -1,5 +1,45 @@
 {
   "folio": "f85v2",
+  "page": {
+    "rene": "NC+ND+NE+NF+NG+NH",
+    "stolfi": "p169"
+  },
+  "leaves": [
+    "f85",
+    "f86"
+  ],
+  "panels": [
+    "f85v2",
+    "f86r4",
+    "f86r6",
+    "f85v1",
+    "f86r3",
+    "f86r5"
+  ],
+  "bifolio": {
+    "id": "bN1",
+    "leaves": [
+      "f85",
+      "f86"
+    ]
+  },
+  "quire": {
+    "rene": "N",
+    "beinecke": "XIV"
+  },
+  "languageClass": "B",
+  "writerHand": 3,
+  "subsets": {
+    "rene": "C",
+    "stolfi": "cos"
+  },
+  "subject": "cosmological",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-12-27",
+    "time": "19:21:19",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q14/f085v2_tr.txt",
     "date": "1998-12-29",

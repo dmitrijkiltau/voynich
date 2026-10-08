@@ -1,5 +1,40 @@
 {
   "folio": "f58r",
+  "page": {
+    "rene": "HC",
+    "stolfi": "p113"
+  },
+  "leaves": [
+    "f58"
+  ],
+  "panels": [
+    "f58r"
+  ],
+  "bifolio": {
+    "id": "bH2",
+    "leaves": [
+      "f58",
+      "f65"
+    ]
+  },
+  "quire": {
+    "rene": "H",
+    "beinecke": "VIII"
+  },
+  "languageClass": "A",
+  "subsets": {
+    "rene": "T",
+    "stolfi": "str"
+  },
+  "subject": "stars",
+  "colors": [
+    "yellow (stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "02:38:46",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q08/f058r_tr.txt",
     "date": "1998-12-19",

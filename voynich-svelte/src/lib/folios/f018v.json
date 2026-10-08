@@ -1,8 +1,42 @@
 {
   "folio": "f18v",
+  "page": {
+    "rene": "CD",
+    "stolfi": "p034"
+  },
+  "leaves": [
+    "f18"
+  ],
+  "panels": [
+    "f18v"
+  ],
+  "bifolio": {
+    "id": "bC2",
+    "leaves": [
+      "f18",
+      "f23"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:10:35",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006109/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Drachenwurz",

@@ -1,8 +1,43 @@
 {
   "folio": "f24r",
+  "page": {
+    "rene": "CO",
+    "stolfi": "p045"
+  },
+  "leaves": [
+    "f24"
+  ],
+  "panels": [
+    "f24r"
+  ],
+  "bifolio": {
+    "id": "bC1",
+    "leaves": [
+      "f17",
+      "f24"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:13:06",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006120/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Taubenkropf-Leimkraut",

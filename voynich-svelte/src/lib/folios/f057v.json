@@ -1,5 +1,41 @@
 {
   "folio": "f57v",
+  "page": {
+    "rene": "HB",
+    "stolfi": "p112"
+  },
+  "leaves": [
+    "f57"
+  ],
+  "panels": [
+    "f57v"
+  ],
+  "bifolio": {
+    "id": "bH1",
+    "leaves": [
+      "f57",
+      "f66"
+    ]
+  },
+  "quire": {
+    "rene": "H",
+    "beinecke": "VIII"
+  },
+  "languageClass": "B",
+  "writerHand": 2,
+  "subsets": {
+    "rene": "C",
+    "stolfi": "cos"
+  },
+  "subject": "cosmological",
+  "colors": [
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "02:36:50",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q08/f057v_tr.txt",
     "date": "1998-12-24",

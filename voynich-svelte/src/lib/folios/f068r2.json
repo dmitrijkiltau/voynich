@@ -1,5 +1,40 @@
 {
   "folio": "f68r2",
+  "page": {
+    "rene": "IF",
+    "stolfi": "p124"
+  },
+  "leaves": [
+    "f68"
+  ],
+  "panels": [
+    "f68r2"
+  ],
+  "bifolio": {
+    "id": "bI1",
+    "leaves": [
+      "f67",
+      "f68"
+    ]
+  },
+  "quire": {
+    "rene": "I",
+    "beinecke": "IX"
+  },
+  "subsets": {
+    "rene": "A",
+    "stolfi": "cos"
+  },
+  "subject": "astronomical",
+  "colors": [
+    "yellow (most stars)",
+    "blue (some stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-20",
+    "time": "01:11:17",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q09/f068r2_tr.txt",
     "date": "1998-12-27",

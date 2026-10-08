@@ -1,8 +1,44 @@
 {
   "folio": "f34r",
+  "page": {
+    "rene": "EC",
+    "stolfi": "p065"
+  },
+  "leaves": [
+    "f34"
+  ],
+  "panels": [
+    "f34r"
+  ],
+  "bifolio": {
+    "id": "bE2",
+    "leaves": [
+      "f34",
+      "f39"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "blue",
+    "red-brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:20:21",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006140/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Krätzkraut / Grindkraut",

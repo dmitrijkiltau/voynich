@@ -1,5 +1,39 @@
 {
   "folio": "f76r",
+  "page": {
+    "rene": "MC",
+    "stolfi": "p147"
+  },
+  "leaves": [
+    "f76"
+  ],
+  "panels": [
+    "f76r"
+  ],
+  "bifolio": {
+    "id": "bM2",
+    "leaves": [
+      "f76",
+      "f83"
+    ]
+  },
+  "quire": {
+    "rene": "M",
+    "beinecke": "XIII"
+  },
+  "languageClass": "B",
+  "writerHand": 2,
+  "subsets": {
+    "rene": "B",
+    "stolfi": "bio"
+  },
+  "subject": "unknown (text only)",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "03:36:15",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q13/f076r_tr.txt",
     "date": "1998-12-19",

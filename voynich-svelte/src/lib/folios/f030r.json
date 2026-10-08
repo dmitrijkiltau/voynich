@@ -1,8 +1,43 @@
 {
   "folio": "f30r",
+  "page": {
+    "rene": "DK",
+    "stolfi": "p057"
+  },
+  "leaves": [
+    "f30"
+  ],
+  "panels": [
+    "f30r"
+  ],
+  "bifolio": {
+    "id": "bD3",
+    "leaves": [
+      "f27",
+      "f30"
+    ]
+  },
+  "quire": {
+    "rene": "D",
+    "beinecke": "IV"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:18:46",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006132/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Salomonssiegel",

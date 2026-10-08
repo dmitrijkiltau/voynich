@@ -1,5 +1,43 @@
 {
   "folio": "f6v",
+  "page": {
+    "rene": "AL",
+    "stolfi": "p012"
+  },
+  "leaves": [
+    "f6"
+  ],
+  "panels": [
+    "f6v"
+  ],
+  "bifolio": {
+    "id": "bA5",
+    "leaves": [
+      "f3",
+      "f6"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "b"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "01:12:53",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +68,6 @@
       "y": 70
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006087/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Blaue Distel",

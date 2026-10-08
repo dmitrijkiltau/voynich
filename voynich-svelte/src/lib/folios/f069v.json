@@ -1,5 +1,40 @@
 {
   "folio": "f69v",
+  "page": {
+    "rene": "JB",
+    "stolfi": "p130"
+  },
+  "leaves": [
+    "f69"
+  ],
+  "panels": [
+    "f69v"
+  ],
+  "bifolio": {
+    "id": "bJ1",
+    "leaves": [
+      "f69",
+      "f70"
+    ]
+  },
+  "quire": {
+    "rene": "J",
+    "beinecke": "X"
+  },
+  "subsets": {
+    "rene": "C",
+    "stolfi": "cos"
+  },
+  "subject": "cosmological",
+  "colors": [
+    "blue",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-20",
+    "time": "04:22:18",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q10/f069v_tr.txt",
     "date": "1998-12-11",

@@ -1,8 +1,44 @@
 {
   "folio": "f35r",
+  "page": {
+    "rene": "EE",
+    "stolfi": "p067"
+  },
+  "leaves": [
+    "f35"
+  ],
+  "panels": [
+    "f35r"
+  ],
+  "bifolio": {
+    "id": "bE3",
+    "leaves": [
+      "f35",
+      "f38"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "green",
+    "brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:30:26",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006142/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Knollenwurzelpflanze mit traubigen Blütenständen (unsichere Bestimmung)",

@@ -1,5 +1,38 @@
 {
   "folio": "f58v",
+  "page": {
+    "rene": "HD",
+    "stolfi": "p114"
+  },
+  "leaves": [
+    "f58"
+  ],
+  "panels": [
+    "f58v"
+  ],
+  "bifolio": {
+    "id": "bH2",
+    "leaves": [
+      "f58",
+      "f65"
+    ]
+  },
+  "quire": {
+    "rene": "H",
+    "beinecke": "VIII"
+  },
+  "languageClass": "A",
+  "subsets": {
+    "rene": "T",
+    "stolfi": "str"
+  },
+  "subject": "stars",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "02:40:27",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q08/f058v_tr.txt",
     "date": "1998-12-27",

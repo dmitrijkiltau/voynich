@@ -1,8 +1,43 @@
 {
   "folio": "f41r",
+  "page": {
+    "rene": "FA",
+    "stolfi": "p079"
+  },
+  "leaves": [
+    "f41"
+  ],
+  "panels": [
+    "f41r"
+  ],
+  "bifolio": {
+    "id": "bF1",
+    "leaves": [
+      "f41",
+      "f48"
+    ]
+  },
+  "quire": {
+    "rene": "F",
+    "beinecke": "VI"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:50:55",
+    "editor": "stolfi"
+  },
   "analysis": {
     "contentLabel": "Blattgemüse (Salat-/Wegwarten-Typ)",
     "botanicalId": "Lactuca sp.",

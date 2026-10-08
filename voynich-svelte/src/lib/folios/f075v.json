@@ -1,5 +1,43 @@
 {
   "folio": "f75v",
+  "page": {
+    "rene": "MB",
+    "stolfi": "p146"
+  },
+  "leaves": [
+    "f75"
+  ],
+  "panels": [
+    "f75v"
+  ],
+  "bifolio": {
+    "id": "bM1",
+    "leaves": [
+      "f75",
+      "f84"
+    ]
+  },
+  "quire": {
+    "rene": "M",
+    "beinecke": "XIII"
+  },
+  "languageClass": "B",
+  "writerHand": 2,
+  "subsets": {
+    "rene": "B",
+    "stolfi": "bio"
+  },
+  "subject": "biological",
+  "colors": [
+    "green",
+    "blue (in awnings",
+    "tubes)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "07:50:19",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q13/f075v_tr.txt",
     "date": "1998-12-24",

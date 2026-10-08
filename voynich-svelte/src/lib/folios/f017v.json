@@ -1,8 +1,43 @@
 {
   "folio": "f17v",
+  "page": {
+    "rene": "CB",
+    "stolfi": "p032"
+  },
+  "leaves": [
+    "f17"
+  ],
+  "panels": [
+    "f17v"
+  ],
+  "bifolio": {
+    "id": "bC1",
+    "leaves": [
+      "f17",
+      "f24"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "02:33:08",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006107/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Schwarze Zaunrübe",

@@ -1,8 +1,42 @@
 {
   "folio": "f40v",
+  "page": {
+    "rene": "EP",
+    "stolfi": "p078"
+  },
+  "leaves": [
+    "f40"
+  ],
+  "panels": [
+    "f40v"
+  ],
+  "bifolio": {
+    "id": "bE1",
+    "leaves": [
+      "f33",
+      "f40"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "20:33:17",
+    "editor": "stolfi"
+  },
   "analysis": {
     "contentLabel": "Zwiebel, rot und weiß (vegetativ + blühend)",
     "botanicalId": "Allium cepa",

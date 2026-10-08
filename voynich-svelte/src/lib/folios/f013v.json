@@ -1,8 +1,43 @@
 {
   "folio": "f13v",
+  "page": {
+    "rene": "BH",
+    "stolfi": "p024"
+  },
+  "leaves": [
+    "f13"
+  ],
+  "panels": [
+    "f13v"
+  ],
+  "bifolio": {
+    "id": "bB4",
+    "leaves": [
+      "f12",
+      "f13"
+    ]
+  },
+  "quire": {
+    "rene": "B",
+    "beinecke": "II"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "01:49:45",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006099/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Schachtelhalm-Typ (Equisetum)",

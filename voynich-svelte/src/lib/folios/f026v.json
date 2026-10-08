@@ -1,8 +1,43 @@
 {
   "folio": "f26v",
+  "page": {
+    "rene": "DD",
+    "stolfi": "p050"
+  },
+  "leaves": [
+    "f26"
+  ],
+  "panels": [
+    "f26v"
+  ],
+  "bifolio": {
+    "id": "bD2",
+    "leaves": [
+      "f26",
+      "f31"
+    ]
+  },
+  "quire": {
+    "rene": "D",
+    "beinecke": "IV"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:13:53",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006125/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Kornblume",

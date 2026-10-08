@@ -1,8 +1,44 @@
 {
   "folio": "f39r",
+  "page": {
+    "rene": "EM",
+    "stolfi": "p075"
+  },
+  "leaves": [
+    "f39"
+  ],
+  "panels": [
+    "f39r"
+  ],
+  "bifolio": {
+    "id": "bE2",
+    "leaves": [
+      "f34",
+      "f39"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "tan",
+    "brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:42:11",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006150/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Herbstzeitlose (oder Safran)",

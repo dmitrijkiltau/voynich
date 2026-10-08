@@ -1,8 +1,43 @@
 {
   "folio": "f39v",
+  "page": {
+    "rene": "EN",
+    "stolfi": "p076"
+  },
+  "leaves": [
+    "f39"
+  ],
+  "panels": [
+    "f39v"
+  ],
+  "bifolio": {
+    "id": "bE2",
+    "leaves": [
+      "f34",
+      "f39"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "b"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:42:32",
+    "editor": "stolfi"
+  },
   "analysis": {
     "contentLabel": "Primula (?)",
     "botanicalId": null,

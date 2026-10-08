@@ -1,5 +1,40 @@
 {
   "folio": "f69r",
+  "page": {
+    "rene": "JA",
+    "stolfi": "p129"
+  },
+  "leaves": [
+    "f69"
+  ],
+  "panels": [
+    "f69r"
+  ],
+  "bifolio": {
+    "id": "bJ1",
+    "leaves": [
+      "f69",
+      "f70"
+    ]
+  },
+  "quire": {
+    "rene": "J",
+    "beinecke": "X"
+  },
+  "subsets": {
+    "rene": "C",
+    "stolfi": "cos"
+  },
+  "subject": "cosmological",
+  "colors": [
+    "green-blue (pipes)",
+    "yellow (stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-20",
+    "time": "03:49:20",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q10/f069r_tr.txt",
     "date": "1998-12-27",

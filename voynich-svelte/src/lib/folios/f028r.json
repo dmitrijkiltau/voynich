@@ -1,8 +1,43 @@
 {
   "folio": "f28r",
+  "page": {
+    "rene": "DG",
+    "stolfi": "p053"
+  },
+  "leaves": [
+    "f28"
+  ],
+  "panels": [
+    "f28r"
+  ],
+  "bifolio": {
+    "id": "bD4",
+    "leaves": [
+      "f28",
+      "f29"
+    ]
+  },
+  "quire": {
+    "rene": "D",
+    "beinecke": "IV"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:14:22",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006128/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Großer Wegerich (Augenwasser)",

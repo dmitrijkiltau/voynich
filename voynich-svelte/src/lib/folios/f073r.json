@@ -1,5 +1,42 @@
 {
   "folio": "f73r",
+  "page": {
+    "rene": "LA",
+    "stolfi": "p143"
+  },
+  "leaves": [
+    "f73"
+  ],
+  "panels": [
+    "f73r"
+  ],
+  "bifolio": {
+    "id": "bL1",
+    "leaves": [
+      "f73",
+      "f74"
+    ]
+  },
+  "quire": {
+    "rene": "L",
+    "beinecke": "XII"
+  },
+  "subsets": {
+    "rene": "Z",
+    "stolfi": "zod"
+  },
+  "subject": "zodiac",
+  "colors": [
+    "green (center)",
+    "yellow (stars)",
+    "red (lips",
+    "some mouths)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "03:27:32",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q12/f073r_tr.txt",
     "date": "1998-12-10",

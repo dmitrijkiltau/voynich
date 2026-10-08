@@ -1,5 +1,42 @@
 {
   "folio": "f67v2",
+  "page": {
+    "rene": "IC",
+    "stolfi": "p121"
+  },
+  "leaves": [
+    "f67"
+  ],
+  "panels": [
+    "f67v2"
+  ],
+  "bifolio": {
+    "id": "bI1",
+    "leaves": [
+      "f67",
+      "f68"
+    ]
+  },
+  "quire": {
+    "rene": "I",
+    "beinecke": "IX"
+  },
+  "subsets": {
+    "rene": "C",
+    "stolfi": "cos"
+  },
+  "subject": "cosmological",
+  "colors": [
+    "green",
+    "red",
+    "yellow",
+    "blue"
+  ],
+  "lastEdited": {
+    "date": "1998-10-28",
+    "time": "23:38:37",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q09/f067v2_tr.txt",
     "date": "1998-12-26",

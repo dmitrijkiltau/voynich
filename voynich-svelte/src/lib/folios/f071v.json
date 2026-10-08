@@ -1,5 +1,40 @@
 {
   "folio": "f71v",
+  "page": {
+    "rene": "KB",
+    "stolfi": "p136"
+  },
+  "leaves": [
+    "f71"
+  ],
+  "panels": [
+    "f71v"
+  ],
+  "bifolio": {
+    "id": "bK1",
+    "leaves": [
+      "f71",
+      "f72"
+    ]
+  },
+  "quire": {
+    "rene": "K",
+    "beinecke": "XI"
+  },
+  "subsets": {
+    "rene": "Z",
+    "stolfi": "zod"
+  },
+  "subject": "zodiac",
+  "colors": [
+    "red (lots)",
+    "green (some)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-29",
+    "time": "18:31:33",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q11/f071v_tr.txt",
     "date": "1998-12-19",

@@ -1,8 +1,43 @@
 {
   "folio": "f21r",
+  "page": {
+    "rene": "CI",
+    "stolfi": "p039"
+  },
+  "leaves": [
+    "f21"
+  ],
+  "panels": [
+    "f21r"
+  ],
+  "bifolio": {
+    "id": "bC4",
+    "leaves": [
+      "f20",
+      "f21"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:11:39",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006114/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Sand-Thymian",

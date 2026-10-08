@@ -1,8 +1,44 @@
 {
   "folio": "f37r",
+  "page": {
+    "rene": "EI",
+    "stolfi": "p071"
+  },
+  "leaves": [
+    "f37"
+  ],
+  "panels": [
+    "f37r"
+  ],
+  "bifolio": {
+    "id": "bE4",
+    "leaves": [
+      "f36",
+      "f37"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "green",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:32:32",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006146/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Baldrian/Holunder-artige Pflanze (unsichere Bestimmung)",

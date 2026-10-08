@@ -1,5 +1,43 @@
 {
   "folio": "f5r",
+  "page": {
+    "rene": "AI",
+    "stolfi": "p009"
+  },
+  "leaves": [
+    "f5"
+  ],
+  "panels": [
+    "f5r"
+  ],
+  "bifolio": {
+    "id": "bA4",
+    "leaves": [
+      "f4",
+      "f5"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "b"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "01:07:10",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +68,6 @@
       "y": 85
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006084/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Alpenveilchen (Augenmittel)",

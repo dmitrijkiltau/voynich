@@ -1,5 +1,38 @@
 {
   "folio": "f70r2",
+  "page": {
+    "rene": "JD",
+    "stolfi": "p132"
+  },
+  "leaves": [
+    "f70"
+  ],
+  "panels": [
+    "f70r2",
+    "f70r3"
+  ],
+  "bifolio": {
+    "id": "bJ1",
+    "leaves": [
+      "f69",
+      "f70"
+    ]
+  },
+  "quire": {
+    "rene": "J",
+    "beinecke": "X"
+  },
+  "subsets": {
+    "rene": "C",
+    "stolfi": "cos"
+  },
+  "subject": "astronomical",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-10-20",
+    "time": "05:35:19",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q10/f070r2_tr.txt",
     "date": "1998-12-09",

@@ -1,8 +1,44 @@
 {
   "folio": "f24v",
+  "page": {
+    "rene": "CP",
+    "stolfi": "p046"
+  },
+  "leaves": [
+    "f24"
+  ],
+  "panels": [
+    "f24v"
+  ],
+  "bifolio": {
+    "id": "bC1",
+    "leaves": [
+      "f17",
+      "f24"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "green",
+    "brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:13:11",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006121/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Physalis-Typ / Scabiosa",

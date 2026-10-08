@@ -1,5 +1,40 @@
 {
   "folio": "f68v1",
+  "page": {
+    "rene": "IJ",
+    "stolfi": "p128"
+  },
+  "leaves": [
+    "f68"
+  ],
+  "panels": [
+    "f68v1"
+  ],
+  "bifolio": {
+    "id": "bI1",
+    "leaves": [
+      "f67",
+      "f68"
+    ]
+  },
+  "quire": {
+    "rene": "I",
+    "beinecke": "IX"
+  },
+  "subsets": {
+    "rene": "A",
+    "stolfi": "cos"
+  },
+  "subject": "astronomical",
+  "colors": [
+    "blue (vanes)",
+    "yellow (stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-12-26",
+    "time": "16:38:12",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q09/f068v1_tr.txt",
     "date": "1998-12-26",

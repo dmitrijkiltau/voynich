@@ -1,8 +1,44 @@
 {
   "folio": "f43r",
+  "page": {
+    "rene": "FE",
+    "stolfi": "p083"
+  },
+  "leaves": [
+    "f43"
+  ],
+  "panels": [
+    "f43r"
+  ],
+  "bifolio": {
+    "id": "bF3",
+    "leaves": [
+      "f43",
+      "f46"
+    ]
+  },
+  "quire": {
+    "rene": "F",
+    "beinecke": "VI"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "tan",
+    "red",
+    "blue"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:52:19",
+    "editor": "stolfi"
+  },
   "analysis": {
     "contentLabel": "Mutterkraut",
     "botanicalId": "Tanacetum parthenium",

@@ -1,5 +1,43 @@
 {
   "folio": "f55v",
+  "page": {
+    "rene": "GN",
+    "stolfi": "p108"
+  },
+  "leaves": [
+    "f55"
+  ],
+  "panels": [
+    "f55v"
+  ],
+  "bifolio": {
+    "id": "bG2",
+    "leaves": [
+      "f50",
+      "f55"
+    ]
+  },
+  "quire": {
+    "rene": "G",
+    "beinecke": "VII"
+  },
+  "languageClass": "B",
+  "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "blue",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "22:42:22",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q07/f055v_tr.txt",
     "date": "1998-12-08",

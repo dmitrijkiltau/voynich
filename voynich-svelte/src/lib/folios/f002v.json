@@ -1,5 +1,42 @@
 {
   "folio": "f2v",
+  "page": {
+    "rene": "AD",
+    "stolfi": "p004"
+  },
+  "leaves": [
+    "f2"
+  ],
+  "panels": [
+    "f2v"
+  ],
+  "bifolio": {
+    "id": "bA2",
+    "leaves": [
+      "f2",
+      "f7"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "00:49:47",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +67,6 @@
       "y": 30
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006079/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Seerose",

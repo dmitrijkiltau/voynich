@@ -1,8 +1,43 @@
 {
   "folio": "f33r",
+  "page": {
+    "rene": "EA",
+    "stolfi": "p063"
+  },
+  "leaves": [
+    "f33"
+  ],
+  "panels": [
+    "f33r"
+  ],
+  "bifolio": {
+    "id": "bE1",
+    "leaves": [
+      "f33",
+      "f40"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "tan",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:20:03",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006138/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": null,

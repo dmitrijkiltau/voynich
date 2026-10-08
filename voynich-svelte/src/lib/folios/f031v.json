@@ -1,8 +1,42 @@
 {
   "folio": "f31v",
+  "page": {
+    "rene": "DN",
+    "stolfi": "p060"
+  },
+  "leaves": [
+    "f31"
+  ],
+  "panels": [
+    "f31v"
+  ],
+  "bifolio": {
+    "id": "bD2",
+    "leaves": [
+      "f26",
+      "f31"
+    ]
+  },
+  "quire": {
+    "rene": "D",
+    "beinecke": "IV"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:19:22",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006135/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Wurzelpflanze mit massivem Pfahlwurzelstock (mögliche Blut-/Hautindikation)",

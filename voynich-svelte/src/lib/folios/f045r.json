@@ -1,8 +1,44 @@
 {
   "folio": "f45r",
+  "page": {
+    "rene": "FI",
+    "stolfi": "p087"
+  },
+  "leaves": [
+    "f45"
+  ],
+  "panels": [
+    "f45r"
+  ],
+  "bifolio": {
+    "id": "bF4",
+    "leaves": [
+      "f44",
+      "f45"
+    ]
+  },
+  "quire": {
+    "rene": "F",
+    "beinecke": "VI"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "tan",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:54:02",
+    "editor": "stolfi"
+  },
   "iconographic": {
     "rules": {
       "R28": "P.6: ytchody (3/3); P.9: ytaiin (4/4)"

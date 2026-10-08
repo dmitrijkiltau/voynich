@@ -1,8 +1,43 @@
 {
   "folio": "f16v",
+  "page": {
+    "rene": "BN",
+    "stolfi": "p030"
+  },
+  "leaves": [
+    "f16"
+  ],
+  "panels": [
+    "f16v"
+  ],
+  "bifolio": {
+    "id": "bB1",
+    "leaves": [
+      "f9",
+      "f16"
+    ]
+  },
+  "quire": {
+    "rene": "B",
+    "beinecke": "II"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "blue"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "02:01:56",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006105/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Alpen-Mannstreu (Eryngium alpinum)",

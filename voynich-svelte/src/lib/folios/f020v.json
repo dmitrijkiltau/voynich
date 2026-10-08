@@ -1,8 +1,42 @@
 {
   "folio": "f20v",
+  "page": {
+    "rene": "CH",
+    "stolfi": "p038"
+  },
+  "leaves": [
+    "f20"
+  ],
+  "panels": [
+    "f20v"
+  ],
+  "bifolio": {
+    "id": "bC4",
+    "leaves": [
+      "f20",
+      "f21"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:11:32",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006113/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Skabiosen-Flockenblume",

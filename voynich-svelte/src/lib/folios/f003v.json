@@ -1,5 +1,44 @@
 {
   "folio": "f3v",
+  "page": {
+    "rene": "AF",
+    "stolfi": "p006"
+  },
+  "leaves": [
+    "f3"
+  ],
+  "panels": [
+    "f3v"
+  ],
+  "bifolio": {
+    "id": "bA3",
+    "leaves": [
+      "f3",
+      "f6"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "b",
+    "green",
+    "red"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "00:54:41",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +69,6 @@
       "y": 25
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006081/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Karde",

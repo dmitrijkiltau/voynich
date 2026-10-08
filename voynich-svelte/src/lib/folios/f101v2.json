@@ -1,5 +1,39 @@
 {
   "folio": "f101v2",
+  "page": {
+    "rene": "SG",
+    "stolfi": "p205"
+  },
+  "leaves": [
+    "f101"
+  ],
+  "panels": [
+    "f101v2",
+    "f101v1"
+  ],
+  "bifolio": {
+    "id": "bS2",
+    "leaves": [
+      "f100",
+      "f101"
+    ]
+  },
+  "quire": {
+    "rene": "S",
+    "beinecke": "XVII"
+  },
+  "languageClass": "A",
+  "subsets": {
+    "rene": "P",
+    "stolfi": "pha"
+  },
+  "subject": "pharmaceutical",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-10-28",
+    "time": "09:43:29",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q19/f101v2_tr.txt",
     "date": "1998-12-19",

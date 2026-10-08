@@ -1,5 +1,42 @@
 {
   "folio": "f10v",
+  "page": {
+    "rene": "BD",
+    "stolfi": "p020"
+  },
+  "leaves": [
+    "f10"
+  ],
+  "panels": [
+    "f10v"
+  ],
+  "bifolio": {
+    "id": "bB2",
+    "leaves": [
+      "f10",
+      "f15"
+    ]
+  },
+  "quire": {
+    "rene": "B",
+    "beinecke": "II"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "b"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "01:34:57",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +67,6 @@
       "y": 15
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006095/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Convolvulus / Glockenblume",

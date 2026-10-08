@@ -1,8 +1,43 @@
 {
   "folio": "f32r",
+  "page": {
+    "rene": "DO",
+    "stolfi": "p061"
+  },
+  "leaves": [
+    "f32"
+  ],
+  "panels": [
+    "f32r"
+  ],
+  "bifolio": {
+    "id": "bD1",
+    "leaves": [
+      "f25",
+      "f32"
+    ]
+  },
+  "quire": {
+    "rene": "D",
+    "beinecke": "IV"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:19:39",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006136/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Blaublütige Augenpflanze (Pupillendiagnose und Scheol-Prognose)",

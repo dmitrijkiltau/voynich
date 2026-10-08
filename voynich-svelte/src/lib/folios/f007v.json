@@ -1,5 +1,43 @@
 {
   "folio": "f7v",
+  "page": {
+    "rene": "AN",
+    "stolfi": "p014"
+  },
+  "leaves": [
+    "f7"
+  ],
+  "panels": [
+    "f7v"
+  ],
+  "bifolio": {
+    "id": "bA2",
+    "leaves": [
+      "f2",
+      "f7"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "01:17:29",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +68,6 @@
       "y": 15
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006089/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Lungenkraut",

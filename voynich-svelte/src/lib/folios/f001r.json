@@ -1,5 +1,42 @@
 {
   "folio": "f1r",
+  "page": {
+    "rene": "AA",
+    "stolfi": "p001"
+  },
+  "leaves": [
+    "f1"
+  ],
+  "panels": [
+    "f1r"
+  ],
+  "bifolio": {
+    "id": "bA1",
+    "leaves": [
+      "f1",
+      "f8"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "declarative",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "T",
+    "stolfi": "unk"
+  },
+  "subject": "unknown (text only)",
+  "colors": [
+    "red"
+  ],
+  "lastEdited": {
+    "date": "1998-10-30",
+    "time": "13:32:59",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "illustration",
@@ -10,9 +47,6 @@
       "desc": "Dreispaltige Tabelle (A–Z, Voynich-Zeichen, versetzte dritte Spalte) nach Reeds (1994)"
     }
   ],
-  "registerType": "declarative",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006076/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Kein botanischer Bezug — deklarativer Prosatext",

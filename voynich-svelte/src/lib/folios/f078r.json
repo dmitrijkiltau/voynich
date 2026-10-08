@@ -1,5 +1,43 @@
 {
   "folio": "f78r",
+  "page": {
+    "rene": "MG",
+    "stolfi": "p151"
+  },
+  "leaves": [
+    "f78"
+  ],
+  "panels": [
+    "f78r"
+  ],
+  "bifolio": {
+    "id": "bM4",
+    "leaves": [
+      "f78",
+      "f81"
+    ]
+  },
+  "quire": {
+    "rene": "M",
+    "beinecke": "XIII"
+  },
+  "languageClass": "B",
+  "writerHand": 2,
+  "subsets": {
+    "rene": "B",
+    "stolfi": "bio"
+  },
+  "subject": "biological",
+  "colors": [
+    "b",
+    "red",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "02:42:44",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q13/f078r_tr.txt",
     "date": "1998-12-11",

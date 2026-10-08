@@ -1,8 +1,43 @@
 {
   "folio": "f40r",
+  "page": {
+    "rene": "EO",
+    "stolfi": "p077"
+  },
+  "leaves": [
+    "f40"
+  ],
+  "panels": [
+    "f40r"
+  ],
+  "bifolio": {
+    "id": "bE1",
+    "leaves": [
+      "f33",
+      "f40"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "chartreuse"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:42:45",
+    "editor": "stolfi"
+  },
   "analysis": {
     "contentLabel": "Jungfer im Grünen / Schwarzkümmel (Verdauung, Menstruation)",
     "botanicalId": "Nigella damascena",

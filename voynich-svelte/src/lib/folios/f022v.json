@@ -1,8 +1,44 @@
 {
   "folio": "f22v",
+  "page": {
+    "rene": "CL",
+    "stolfi": "p042"
+  },
+  "leaves": [
+    "f22"
+  ],
+  "panels": [
+    "f22v"
+  ],
+  "bifolio": {
+    "id": "bC3",
+    "leaves": [
+      "f19",
+      "f22"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "green",
+    "brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:12:12",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006117/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Weißer Germer (Veratrum album)",

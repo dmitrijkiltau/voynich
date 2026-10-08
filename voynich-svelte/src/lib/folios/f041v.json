@@ -1,8 +1,44 @@
 {
   "folio": "f41v",
+  "page": {
+    "rene": "FB",
+    "stolfi": "p080"
+  },
+  "leaves": [
+    "f41"
+  ],
+  "panels": [
+    "f41v"
+  ],
+  "bifolio": {
+    "id": "bF1",
+    "leaves": [
+      "f41",
+      "f48"
+    ]
+  },
+  "quire": {
+    "rene": "F",
+    "beinecke": "VI"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "green",
+    "b"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:51:21",
+    "editor": "stolfi"
+  },
   "analysis": {
     "contentLabel": "Doldengewächs mit fein zerteiltem Laub (Wilde-Möhre-Typ)",
     "botanicalId": "Daucus sp.",

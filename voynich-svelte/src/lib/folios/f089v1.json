@@ -1,5 +1,42 @@
 {
   "folio": "f89v1",
+  "page": {
+    "rene": "OH",
+    "stolfi": "p184"
+  },
+  "leaves": [
+    "f89"
+  ],
+  "panels": [
+    "f89v1"
+  ],
+  "bifolio": {
+    "id": "bO2",
+    "leaves": [
+      "f88",
+      "f89"
+    ]
+  },
+  "quire": {
+    "rene": "O",
+    "beinecke": "XV"
+  },
+  "languageClass": "A",
+  "subsets": {
+    "rene": "P",
+    "stolfi": "pha"
+  },
+  "subject": "pharmaceutical",
+  "colors": [
+    "blue",
+    "green",
+    "brown"
+  ],
+  "lastEdited": {
+    "date": "1998-10-28",
+    "time": "09:06:36",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q15/f089v1_tr.txt",
     "date": "1998-12-11",

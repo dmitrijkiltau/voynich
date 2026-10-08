@@ -1,8 +1,44 @@
 {
   "folio": "f19r",
+  "page": {
+    "rene": "CE",
+    "stolfi": "p035"
+  },
+  "leaves": [
+    "f19"
+  ],
+  "panels": [
+    "f19r"
+  ],
+  "bifolio": {
+    "id": "bC3",
+    "leaves": [
+      "f19",
+      "f22"
+    ]
+  },
+  "quire": {
+    "rene": "C",
+    "beinecke": "III"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "blue",
+    "green",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:10:44",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006110/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Kornblume (Augenwasser-Pharmakologie)",

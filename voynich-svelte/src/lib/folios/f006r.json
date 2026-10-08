@@ -1,5 +1,44 @@
 {
   "folio": "f6r",
+  "page": {
+    "rene": "AK",
+    "stolfi": "p011"
+  },
+  "leaves": [
+    "f6"
+  ],
+  "panels": [
+    "f6r"
+  ],
+  "bifolio": {
+    "id": "bA5",
+    "leaves": [
+      "f3",
+      "f6"
+    ]
+  },
+  "quire": {
+    "rene": "A",
+    "beinecke": "I"
+  },
+  "registerType": "herbal",
+  "languageClass": "A",
+  "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "red",
+    "green",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "01:11:32",
+    "editor": "stolfi"
+  },
   "overlays": [
     {
       "id": "radix",
@@ -30,9 +69,6 @@
       "y": 90
     }
   ],
-  "registerType": "herbal",
-  "languageClass": "A",
-  "writerHand": 1,
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006086/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Schlafmohn",

@@ -1,5 +1,38 @@
 {
   "folio": "f66r",
+  "page": {
+    "rene": "HG",
+    "stolfi": "p117"
+  },
+  "leaves": [
+    "f66"
+  ],
+  "panels": [
+    "f66r"
+  ],
+  "bifolio": {
+    "id": "bH1",
+    "leaves": [
+      "f57",
+      "f66"
+    ]
+  },
+  "quire": {
+    "rene": "H",
+    "beinecke": "VIII"
+  },
+  "languageClass": "B",
+  "subsets": {
+    "rene": "T",
+    "stolfi": "unk"
+  },
+  "subject": "unknown (text only)",
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-12-25",
+    "time": "04:43:06",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q08/f066r_tr.txt",
     "date": "1998-12-27",

@@ -1,5 +1,36 @@
 {
   "folio": "f116v",
+  "page": {
+    "rene": "TX",
+    "stolfi": "p234"
+  },
+  "leaves": [
+    "f116"
+  ],
+  "panels": [
+    "f116v"
+  ],
+  "bifolio": {
+    "id": "bT1",
+    "leaves": [
+      "f103",
+      "f116"
+    ]
+  },
+  "quire": {
+    "rene": "T",
+    "beinecke": "XVIII"
+  },
+  "subsets": {
+    "rene": "S",
+    "stolfi": "xxx"
+  },
+  "colors": null,
+  "lastEdited": {
+    "date": "1998-12-04",
+    "time": "02:40:59",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q20/f116v_tr.txt",
     "date": "1998-12-19",

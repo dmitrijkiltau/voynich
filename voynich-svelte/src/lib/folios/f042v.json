@@ -1,8 +1,43 @@
 {
   "folio": "f42v",
+  "page": {
+    "rene": "FD",
+    "stolfi": "p082"
+  },
+  "leaves": [
+    "f42"
+  ],
+  "panels": [
+    "f42v"
+  ],
+  "bifolio": {
+    "id": "bF2",
+    "leaves": [
+      "f42",
+      "f47"
+    ]
+  },
+  "quire": {
+    "rene": "F",
+    "beinecke": "VI"
+  },
   "registerType": "herbal",
   "languageClass": "A",
   "writerHand": 1,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "hea"
+  },
+  "subject": "herbal",
+  "colors": [
+    "tan",
+    "green"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:52:01",
+    "editor": "stolfi"
+  },
   "analysis": {
     "petersenRef": "(ELV:) Ranuncularia [illeg.]",
     "confidenceStars": 2

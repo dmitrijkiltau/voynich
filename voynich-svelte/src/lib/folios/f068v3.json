@@ -1,5 +1,41 @@
 {
   "folio": "f68v3",
+  "page": {
+    "rene": "IH",
+    "stolfi": "p126"
+  },
+  "leaves": [
+    "f68"
+  ],
+  "panels": [
+    "f68v4",
+    "f68v3"
+  ],
+  "bifolio": {
+    "id": "bI1",
+    "leaves": [
+      "f67",
+      "f68"
+    ]
+  },
+  "quire": {
+    "rene": "I",
+    "beinecke": "IX"
+  },
+  "subsets": {
+    "rene": "C",
+    "stolfi": "cos"
+  },
+  "subject": "cosmological",
+  "colors": [
+    "blue (spickling)",
+    "yellow (stars)"
+  ],
+  "lastEdited": {
+    "date": "1998-10-09",
+    "time": "03:13:51",
+    "editor": "stolfi"
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q09/f068v3_tr.txt",
     "date": "1998-12-26",

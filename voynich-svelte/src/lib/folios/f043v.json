@@ -1,8 +1,44 @@
 {
   "folio": "f43v",
+  "page": {
+    "rene": "FF",
+    "stolfi": "p084"
+  },
+  "leaves": [
+    "f43"
+  ],
+  "panels": [
+    "f43v"
+  ],
+  "bifolio": {
+    "id": "bF3",
+    "leaves": [
+      "f43",
+      "f46"
+    ]
+  },
+  "quire": {
+    "rene": "F",
+    "beinecke": "VI"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "b",
+    "green",
+    "tan"
+  ],
+  "lastEdited": {
+    "date": "1998-10-07",
+    "time": "19:52:37",
+    "editor": "stolfi"
+  },
   "analysis": {
     "contentLabel": "Natterwurz/Schlangenwurz (adstringierendes Wundkraut); zweite, hakenblättrige Pflanze auf derselben Seite",
     "botanicalId": "Persicaria bistorta",

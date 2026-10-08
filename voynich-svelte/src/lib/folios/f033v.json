@@ -1,8 +1,44 @@
 {
   "folio": "f33v",
+  "page": {
+    "rene": "EB",
+    "stolfi": "p064"
+  },
+  "leaves": [
+    "f33"
+  ],
+  "panels": [
+    "f33v"
+  ],
+  "bifolio": {
+    "id": "bE1",
+    "leaves": [
+      "f33",
+      "f40"
+    ]
+  },
+  "quire": {
+    "rene": "E",
+    "beinecke": "V"
+  },
   "registerType": "herbal",
   "languageClass": "B",
   "writerHand": 2,
+  "subsets": {
+    "rene": "H",
+    "stolfi": "heb"
+  },
+  "subject": "herbal",
+  "colors": [
+    "green",
+    "tan",
+    "blue"
+  ],
+  "lastEdited": {
+    "date": "1998-10-10",
+    "time": "03:20:11",
+    "editor": "stolfi"
+  },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006139/full/full/0/default.jpg",
   "analysis": {
     "contentLabel": "Skabiose / Wiesen-Witwenblume",
