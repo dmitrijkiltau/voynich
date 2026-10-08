@@ -1,3 +1,5 @@
+import { folioSlug } from '$lib/eva-utils.js';
+
 // Folio pages — grouped by quire.
 // `label` is a bilingual { de, en } object; resolve via `pick(label, locale)`.
 export const FOLIO_PAGES = [
@@ -33,3 +35,35 @@ export const LACUNA = new Set([
   'f91r', 'f91v', 'f92r', 'f92v',
   'f97r', 'f97v', 'f98r', 'f98v',
 ]);
+
+// Foldout pages share one scan per photographed panel spread, so their image
+// file name differs from the page slug. Pages listed here map to that scan;
+// all other pages use `/folios/{images,thumbs}/<folioSlug>.webp` directly.
+/** @type {Record<string, string>} */
+export const FOLIO_IMAGES = {
+  f67r1: 'f067r', f67r2: 'f067r',
+  f67v1: 'f067v', f67v2: 'f067v',
+  f68r1: 'f068r', f68r2: 'f068r', f68r3: 'f068r',
+  f68v1: 'f068v', f68v2: 'f068v', f68v3: 'f068v',
+  f69v: 'f069v_f070r', f70r1: 'f069v_f070r', f70r2: 'f069v_f070r',
+  f70v1: 'f070v_p2', f70v2: 'f070v_p1',
+  f71v: 'f071v_f072r', f72r1: 'f071v_f072r', f72r2: 'f071v_f072r', f72r3: 'f071v_f072r',
+  f72v1: 'f072v1_2', f72v2: 'f072v1_2',
+  f85r2: 'f085r2_f086v4_6', f86v4: 'f085r2_f086v4_6', f86v6: 'f085r2_f086v4_6',
+  f85v2: 'fRos',
+  f86v3: 'f086v5_3', f86v5: 'f086v5_3',
+  f88v: 'f088v_f089r', f89r1: 'f088v_f089r', f89r2: 'f088v_f089r',
+  f89v2: 'f089v2_f090r', f90r1: 'f089v2_f090r', f90r2: 'f089v2_f090r',
+  f94v: 'f094v_f095r', f95r1: 'f094v_f095r', f95r2: 'f094v_f095r',
+  f100v: 'f100v_f101r', f101r1: 'f100v_f101r',
+  f102r1: 'f102r1_2_3', f102r2: 'f102r1_2_3',
+};
+
+/**
+ * Image file base name (without extension) for a folio page ID.
+ * @param {string} pageId - e.g. "f70r1"
+ * @returns {string} - e.g. "f069v_f070r"
+ */
+export function folioImageName(pageId) {
+  return FOLIO_IMAGES[pageId] ?? folioSlug(pageId);
+}

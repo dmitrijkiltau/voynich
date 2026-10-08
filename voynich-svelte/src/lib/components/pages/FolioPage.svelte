@@ -11,6 +11,7 @@
   import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
+  import { folioImageName } from '$lib/components/sections/folios/folio.data.js';
   import LexiconOverlay from '$lib/components/sections/folios/LexiconOverlay.svelte';
   import RuleOverlay from '$lib/components/sections/folios/RuleOverlay.svelte';
 
@@ -42,7 +43,7 @@
   const compact = new MediaQuery('max-width: 768px');
 
   const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
-  const imageUrl = $derived(`/folios/images/${data.slug}.webp`);
+  const imageUrl = $derived(`/folios/images/${folioImageName(data.folioId)}.webp`);
 
   /* ── Consensus overlay ───────────────── */
 

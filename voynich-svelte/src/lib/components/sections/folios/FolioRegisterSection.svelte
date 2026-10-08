@@ -1,6 +1,6 @@
 <script>
   import { SvelteSet } from 'svelte/reactivity';
-  import { folioSlug } from '$lib/eva-utils.js';
+  import { folioImageName } from './folio.data.js';
   import { SECTION_CLUSTERS, totals } from './folio-register.data.js';
   import { folioRegisterContent } from './folio-register.content.js';
   import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
@@ -203,7 +203,7 @@
                           {#if p.st !== 'lacuna'}
                             <img
                               class="fr-chip-img"
-                              src="/folios/thumbs/{folioSlug(p.id)}.webp"
+                              src="/folios/thumbs/{folioImageName(p.id)}.webp"
                               alt=""
                               loading="lazy"
                               onerror={(e) => { const img = /** @type {HTMLImageElement} */ (e.target); img.style.display = 'none'; }}

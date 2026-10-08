@@ -1,6 +1,7 @@
 <script>
   import Dialog from '$lib/components/Dialog.svelte';
   import { folioSlug } from '$lib/eva-utils.js';
+  import { folioImageName } from './folio.data.js';
   import { getFolioPageData, REGISTER_LABEL } from './folio-register.data.js';
   import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
@@ -15,7 +16,7 @@
 
   const data = $derived(getFolioPageData(page.id));
   const slug = $derived(folioSlug(page.id));
-  const imageUrl = $derived(`/folios/images/${slug}.webp`);
+  const imageUrl = $derived(`/folios/images/${folioImageName(page.id)}.webp`);
   const plantName = $derived(data?.analysis?.contentLabel ?? '');
   const register = $derived(
     data?.registerType ? pick(REGISTER_LABEL[data.registerType] ?? data.registerType, getLocale()) : ''
