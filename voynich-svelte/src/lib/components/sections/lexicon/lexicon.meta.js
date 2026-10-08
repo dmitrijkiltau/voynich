@@ -37,7 +37,7 @@ const _folioModules = /** @type {Record<string, any>} */ (
  */
 export const TOKEN_INDEX = {};
 
-/** Maps folio ID → Currier language class: 'A', 'B', or null (unknown/transitional q05). */
+/** Maps folio ID → Currier language class: 'A', 'B', or null (unclassified by Currier). */
 export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
 
 /** Tokens that appear at two or more consecutive positions in at least one paragraph (R19 signal). */
@@ -110,17 +110,11 @@ for (const mod of Object.values(_folioModules)) {
 	if (!paragraphs) continue;
 	const folio = /** @type {string} */ (data.folio);
 
-	const langClass = /** @type {string} */ (data.languageClass ?? '');
-	const _numMatch = folio.match(/^f(\d+)/);
-	const folioNum = _numMatch ? parseInt(_numMatch[1], 10) : null;
-	// langClass is now a short code ("A", "B", "AB") or a legacy long form or empty
-	FOLIO_LANG[folio] = langClass === 'A' || langClass.includes('Sprache A') ? 'A'
-	                  : langClass === 'B' || langClass.includes('Sprache B') ? 'B'
-	                  : langClass === 'AB'                                    ? 'A' // treat AB as A for corpus split
-	                  : folioNum === null                                     ? null
-	                  : folioNum <= 32                                        ? 'A'
-	                  : folioNum <= 40                                        ? null
-	                  :                                                         'B';
+	// languageClass is Currier's classification ("A", "B", "AB"); absent where Currier left it unclassified
+	const langClass = /** @type {string | undefined} */ (data.languageClass);
+	FOLIO_LANG[folio] = langClass === 'A' || langClass === 'AB' ? 'A' // treat AB as A for corpus split
+	                  : langClass === 'B'                        ? 'B'
+	                  :                                            null;
 
 	/** @type {{ para: string, colophonToken: string, agreed: number, total: number }[]} */
 	const _colophonParas = [];

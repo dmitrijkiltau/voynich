@@ -29,6 +29,35 @@
   const paragraphCount = $derived(paragraphs ? Object.keys(paragraphs).length : 0);
   const transcribers = $derived(paragraphs ? groupTranscribers(paragraphs) : []);
 
+  /**
+   * Join per-source values as "AA (Rene) · p001 (Stolfi)"; unknown values are skipped.
+   * @param {Record<string, string | null> | undefined} sources
+   */
+  function attributed(sources) {
+    if (!sources) return null;
+    return Object.entries(sources)
+      .filter(([, v]) => v)
+      .map(([src, v]) => `${v} (${src[0].toUpperCase()}${src.slice(1)})`)
+      .join(' · ');
+  }
+
+  const codicology = $derived.by(() => {
+    if (!folioData) return [];
+    const { page, leaves, panels, bifolio, quire, subsets, subject, colors, lastEdited } = folioData;
+    const rows = [
+      [C.fields.page, attributed(page)],
+      [C.fields.leaves, leaves?.join(' + ')],
+      [C.fields.panels, panels?.join(', ')],
+      [C.fields.bifolio, bifolio && `${bifolio.id} = ${bifolio.leaves.join(' + ')}`],
+      [C.fields.quire, attributed(quire)],
+      [C.fields.subsets, attributed(subsets)],
+      [C.fields.subject, subject],
+      [C.fields.colors, colors?.length && `${colors.join(', ')} (Reeds)`],
+      [C.fields.lastEdited, lastEdited && `${lastEdited.date} ${lastEdited.time} (${lastEdited.editor})`],
+    ];
+    return /** @type {[string, string][]} */ (rows.filter(([, value]) => value));
+  });
+
   const folioRules = $derived(
     folioId ? RULES.filter(r => r.folioIds?.includes(folioId)).sort((a, b) => compareRuleIds(a.id, b.id)) : []
   );
@@ -98,6 +127,18 @@
       {/if}
     </dl>
   </section>
+
+  {#if codicology.length}
+    <section>
+      <h2 class="lbl-xs section-title">{C.sections.codicology}</h2>
+      <dl class="detail-list">
+        {#each codicology as [label, value] (label)}
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        {/each}
+      </dl>
+    </section>
+  {/if}
 
   {#if transcribers.length}
     <section>
