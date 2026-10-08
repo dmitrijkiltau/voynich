@@ -11,6 +11,7 @@
 	import SeoLinks from '$lib/components/SeoLinks.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 	import { setLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { canonicalize } from '$lib/i18n/link.js';
 
 	let { data, children } = $props();
 
@@ -23,7 +24,7 @@
 	let scrollProgress = $state(0);
 	let paletteOpen = $state(false);
 
-	const isFolioDetail = $derived($page.url.pathname.startsWith('/folio/'));
+	const isFolioDetail = $derived(canonicalize($page.url.pathname).startsWith('/folio/'));
 
 	$effect(() => {
 		setLocale(data.locale);

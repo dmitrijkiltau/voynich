@@ -1,15 +1,20 @@
 import { FOLIO_PAGES } from '$lib/index.js';
 import { getFolioData, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
 import { mergeAutoRuleEvidence } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { linkFor, localeFromPath } from '$lib/i18n/link.js';
 import { error, redirect } from '@sveltejs/kit';
+
+const ALL_FOLIOS = FOLIO_PAGES.flatMap(q => q.pages);
 
 /** @type {import('./$types').PageServerLoad} */
 export function load({ params, url }) {
 	const { slug } = params;
+	// Links stay in the language tree of the requested page (same rule as the root layout).
+	const locale = localeFromPath(url.pathname);
 	const canonicalSlug = expandFolioSlug(slug);
 
 	if (slug !== canonicalSlug) {
-		redirect(301, url.origin + '/folio/' + canonicalSlug);
+		redirect(301, url.origin + linkFor(locale, `/folio/${canonicalSlug}`));
 	}
 
 	const rawData = getFolioData(canonicalSlug);
@@ -19,19 +24,15 @@ export function load({ params, url }) {
 	const folioId = slugToFolioId(canonicalSlug);
 	const data = { ...rawData, iconographic: mergeAutoRuleEvidence(rawData.iconographic ?? {}, folioId) };
 
-	const allFolios = FOLIO_PAGES.flatMap(q => q.pages);
-	const idx = allFolios.indexOf(folioId);
-	let prev = null;
-	let next = null;
+	/** @param {string | undefined} id */
+	const navLink = id => (id ? { href: linkFor(locale, `/folio/${expandFolioSlug(id)}`), label: `Folio ${id}` } : null);
+	const idx = ALL_FOLIOS.indexOf(folioId);
 
-	if (idx > 0) {
-		const id = allFolios[idx - 1];
-		prev = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id, subtitle: null };
-	}
-	if (idx < allFolios.length - 1) {
-		const id = allFolios[idx + 1];
-		next = { href: '/folio/' + expandFolioSlug(id), label: 'Folio ' + id, subtitle: null };
-	}
-
-	return { folioData: data, folioId, slug: canonicalSlug, prev, next };
+	return {
+		folioData: data,
+		folioId,
+		slug: canonicalSlug,
+		prev: idx > 0 ? navLink(ALL_FOLIOS[idx - 1]) : null,
+		next: idx >= 0 ? navLink(ALL_FOLIOS[idx + 1]) : null,
+	};
 }

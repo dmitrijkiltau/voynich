@@ -40,6 +40,7 @@ All code changes must happen inside:
 ## MUST
 
 - Always write code and comments in english.
+- Never run the development server.
 
 ### Styling
 

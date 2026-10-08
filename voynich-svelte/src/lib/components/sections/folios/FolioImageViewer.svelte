@@ -5,17 +5,27 @@
   import { createDrawingStore } from './drawing-store.svelte.js';
   import Button from '$lib/components/Button.svelte';
   import { goto } from '$app/navigation';
+  import { SvelteMap } from 'svelte/reactivity';
   import { tt } from '$lib/i18n/locale.svelte.js';
 
   /**
+   * @typedef {{ x: number, y: number }} Point
+   * @typedef {{ href: string, label: string }} NavLink
+   */
+
+  /**
+   * Pan/zoom/rotate viewer for a folio scan with marker overlays, a drawing
+   * layer and prev/next navigation. When `side` is given it is rendered next to
+   * the scan inside the pan layer (counter-scaled, so its text size stays
+   * constant); compact layouts render the details outside the viewer instead.
+   *
    * @type {{
    *   imageUrl: string,
    *   folioId: string,
    *   folioData: any,
    *   status: string,
-   *   statusLabel: string,
-   *   prev: { href: string, label: string } | null,
-   *   next: { href: string, label: string } | null,
+   *   prev: NavLink | null,
+   *   next: NavLink | null,
    *   children?: import('svelte').Snippet,
    *   side?: import('svelte').Snippet,
    * }}
@@ -25,65 +35,63 @@
     folioId = '',
     folioData = null,
     status = '',
-    statusLabel = '',
     prev = null,
     next = null,
     children,
     side,
   } = $props();
 
-  const MIN_ZOOM = 0.25;
+  const MIN_ZOOM = 0.05;
   const MAX_ZOOM = 10;
+  const MAX_FIT_ZOOM = 1.5;
+  const BUTTON_ZOOM_STEP = 1.4;
+  const WHEEL_ZOOM_SPEED = 0.0015;
+  const WHEEL_MAX_DELTA = 100;
+  const WHEEL_LINE_HEIGHT = 16;
+  const OVERLAY_TYPES = ['morphology', 'layout', 'text', 'signal'];
+  /** Pointer-downs on these keep their native behavior instead of starting a pan. */
+  const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role="button"]';
 
+  let canvasEl = $state(/** @type {HTMLElement | null} */ (null));
+  let imageEl = $state(/** @type {HTMLImageElement | null} */ (null));
+  let wrapperEl = $state(/** @type {HTMLElement | null} */ (null));
+  let detailEl = $state(/** @type {HTMLElement | null} */ (null));
+
+  /* ── View transform ──────────────────── */
   let zoom = $state(1);
   let panX = $state(0);
   let panY = $state(0);
-  let isDragging = $state(false);
-  let imageLoaded = $state(false);
-  let imageFailed = $state(false);
+  let rotate = $state(0);
+  /** True while the view matches the last fit — resizes then refit automatically. */
+  let fitted = true;
+
+  /* ── Image loading ───────────────────── */
+  let loadedUrl = $state('');
+  let failedUrl = $state('');
+  const imageLoaded = $derived(!!imageUrl && loadedUrl === imageUrl);
+  const imageFailed = $derived(!!imageUrl && failedUrl === imageUrl);
+  const isLoading = $derived(!!imageUrl && !imageLoaded && !imageFailed);
+
+  /* ── Fullscreen ──────────────────────── */
+  /** Native fullscreen where supported, otherwise a fixed-position CSS fallback (e.g. iOS Safari). */
   let fullscreen = $state(false);
 
-  let canvasEl = $state(/** @type {HTMLElement|null} */ (null));
-  let imageEl = $state(/** @type {HTMLImageElement|null} */ (null));
-  let detailEl = $state(/** @type {HTMLElement|null} */ (null));
+  /* ── Overlays ────────────────────────── */
+  let activeOverlayTypes = $state([...OVERLAY_TYPES]);
+  const overlays = $derived(folioData?.overlays ?? []);
+  const overlayTypes = $derived([...new Set(overlays.map(/** @param {any} o */ o => o.type))]);
+  const visibleOverlays = $derived(overlays.filter(/** @param {any} o */ o => activeOverlayTypes.includes(o.type)));
+  const overlayDescriptions = $derived.by(() => {
+    const morphology = folioData?.iconographic?.plantMorphology ?? {};
+    /** @type {Record<string, string>} */
+    const result = {};
+    for (const o of overlays) result[o.id] = morphology[o.id] ?? o.desc ?? '';
+    return result;
+  });
 
-  /** @type {{ x: number, y: number }} */
-  let dragStart = $state({ x: 0, y: 0 });
-  /** @type {{ x: number, y: number }} */
-  let dragPan = $state({ x: 0, y: 0 });
-
-  /* ── Pinch zoom ──────────────────────── */
-  /** @type {Map<number, { x: number, y: number }>} */
-  let pinchPointers = new SvelteMap();
-  let isPinching = $state(false);
-  let initialPinchDist = $state(0);
-  let initialPinchZoom = $state(1);
-  let initialPinchCenter = $state({ x: 0, y: 0 });
-  let initialPan = $state({ x: 0, y: 0 });
-
-  /* ── Overlay type filter ─────────────── */
-  /** @type {string[]} */
-  let activeOverlayTypes = $state(['morphology', 'layout', 'text', 'signal']);
-
-  /** @param {string} type */
-  function toggleOverlayType(type) {
-    if (activeOverlayTypes.includes(type)) {
-      activeOverlayTypes = activeOverlayTypes.filter(t => t !== type);
-    } else {
-      activeOverlayTypes = [...activeOverlayTypes, type];
-    }
-  }
-
-  /* ── Rotation ────────────────────────── */
-  let rotate = $state(0);
-
-  function cycleRotation() {
-    rotate = (rotate + 90) % 360;
-  }
-
-  /* ── Drawing mode ────────────────────── */
+  /* ── Drawing ─────────────────────────── */
+  const drawingStore = createDrawingStore('');
   let drawMode = $state(false);
-  let drawingStore = createDrawingStore('');
   /** @type {[number, number] | null} */
   let drawingHover = $state(null);
 
@@ -91,55 +99,70 @@
     drawingStore.reload(folioId);
   });
 
-  /** @param {boolean} on */
-  function setDrawMode(on) {
-    drawMode = on;
-    if (!on) drawingHover = null;
+  /* ── Info bar ────────────────────────── */
+  const plantName = $derived(folioData?.analysis?.contentLabel ?? '');
+  const confidenceStars = $derived(folioData?.analysis?.confidenceStars ?? null);
+  const strokeCount = $derived(drawingStore.loaded ? drawingStore.strokes.length : 0);
+
+  /* ── Coordinate helpers ──────────────── */
+
+  /** @param {number} z */
+  function clampZoom(z) {
+    return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z));
   }
 
   /**
-   * Converts a client-space pointer to image pixel coordinates by inverting the
-   * rotate-container (center origin) then the pan/zoom layer.
+   * Converts a client-space point into the canvas-local frame of the pan layer
+   * by undoing the center-origin rotation. Zooming and panning in this frame
+   * keep the point under the pointer stable at any rotation.
    * @param {number} clientX
    * @param {number} clientY
-   * @returns {[number, number]}
+   * @returns {Point}
    */
-  function toImageCoords(clientX, clientY) {
-    if (!canvasEl) return [0, 0];
+  function toLocal(clientX, clientY) {
+    if (!canvasEl) return { x: 0, y: 0 };
     const rect = canvasEl.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const dx = clientX - rect.left - cx;
+    const dy = clientY - rect.top - cy;
     const rad = (-rotate * Math.PI) / 180;
-    const dx = clientX - cx;
-    const dy = clientY - cy;
-    const px = dx * Math.cos(rad) - dy * Math.sin(rad) + cx;
-    const py = dx * Math.sin(rad) + dy * Math.cos(rad) + cy;
-    return [(px - rect.left - panX) / zoom, (py - rect.top - panY) / zoom];
+    return {
+      x: dx * Math.cos(rad) - dy * Math.sin(rad) + cx,
+      y: dx * Math.sin(rad) + dy * Math.cos(rad) + cy,
+    };
   }
 
-  const overlays = $derived(folioData?.overlays ?? []);
+  /** @param {Point} p @returns {Point} local point -> image pixel coordinates */
+  function localToImage(p) {
+    return { x: (p.x - panX) / zoom, y: (p.y - panY) / zoom };
+  }
 
-  const overlayDescriptions = $derived.by(() => {
-    /** @type {Record<string, string>} */
-    const result = {};
-    const pm = folioData?.iconographic?.plantMorphology ?? {};
-    for (const o of overlays) {
-      if (pm[o.id]) result[o.id] = pm[o.id];
-      else if (o.desc) result[o.id] = o.desc;
-    }
-    return result;
-  });
+  /** @param {PointerEvent} e @returns {[number, number]} */
+  function eventToImage(e) {
+    const { x, y } = localToImage(toLocal(e.clientX, e.clientY));
+    return [x, y];
+  }
 
-  const filteredOverlays = $derived(overlays.filter(/** @param {any} o */ o => activeOverlayTypes.includes(o.type)));
+  /**
+   * Zooms so that the image point under `anchor` (canvas-local) stays put.
+   * @param {Point} anchor
+   * @param {number} nextZoom
+   */
+  function zoomAround(anchor, nextZoom) {
+    const z = clampZoom(nextZoom);
+    const img = localToImage(anchor);
+    panX = anchor.x - img.x * z;
+    panY = anchor.y - img.y * z;
+    zoom = z;
+    fitted = false;
+  }
 
-  const overlayTypes = $derived([...new Set(overlays.map(/** @param {any} o */ o => o.type))]);
-
-  const isLoading = $derived(!imageLoaded && !imageFailed && !!imageUrl);
-
-  import { ST_LABEL } from './folio-register.data.js';
-  import { SvelteMap } from 'svelte/reactivity';
-
-  const plantName = $derived(folioData?.analysis?.contentLabel ?? '');
+  /** @param {number} factor */
+  function zoomAtCenter(factor) {
+    if (!canvasEl) return;
+    zoomAround({ x: canvasEl.clientWidth / 2, y: canvasEl.clientHeight / 2 }, zoom * factor);
+  }
 
   function fitToScreen() {
     requestAnimationFrame(() => {
@@ -149,91 +172,114 @@
       const iw = imageEl.naturalWidth;
       const ih = imageEl.naturalHeight;
       if (!cw || !ch || !iw || !ih) return;
+      // A quarter turn swaps the on-screen footprint of the scan.
+      const quarterTurn = rotate % 180 !== 0;
+      const [fitW, fitH] = quarterTurn ? [ih, iw] : [iw, ih];
       const detailW = detailEl?.offsetWidth ?? 0;
-      const z = Math.min(Math.max((cw - detailW) / iw, 0.1), ch / ih, 1.5);
+      const z = Math.min(Math.max((cw - detailW) / fitW, MIN_ZOOM), ch / fitH, MAX_FIT_ZOOM);
       zoom = z;
       panX = (cw - iw * z - detailW) / 2;
       panY = (ch - ih * z) / 2;
+      fitted = true;
     });
   }
 
-  /** @param {number} cx @param {number} cy @param {number} factor */
-  function zoomAtPoint(cx, cy, factor) {
+  // Keep a fitted view fitted when the canvas changes size (orientation change,
+  // fullscreen, compact/wide layout switch). A manually zoomed view is left alone.
+  $effect(() => {
     if (!canvasEl) return;
-    const rect = canvasEl.getBoundingClientRect();
-    const cxRel = cx - rect.left;
-    const cyRel = cy - rect.top;
-    const imgX = (cxRel - panX) / zoom;
-    const imgY = (cyRel - panY) / zoom;
-    const newZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom * factor));
-    panX = cxRel - imgX * newZoom;
-    panY = cyRel - imgY * newZoom;
-    zoom = newZoom;
+    const observer = new ResizeObserver(() => {
+      if (fitted) fitToScreen();
+    });
+    observer.observe(canvasEl);
+    return () => observer.disconnect();
+  });
+
+  /* ── Pointer gestures ────────────────── */
+
+  /** @type {Map<number, Point>} active pointers by id, in client coordinates */
+  const pointers = new SvelteMap();
+  /** @type {{ start: Point, pan: Point } | null} */
+  let drag = null;
+  /** @type {{ dist: number, zoom: number, anchor: Point } | null} */
+  let pinch = null;
+  let isDragging = $state(false);
+
+  /** @returns {{ center: Point, dist: number }} canvas-local center and client distance of two pointers */
+  function pinchMetrics() {
+    const [a, b] = [...pointers.values()];
+    return {
+      center: toLocal((a.x + b.x) / 2, (a.y + b.y) / 2),
+      dist: Math.hypot(b.x - a.x, b.y - a.y),
+    };
   }
 
-  /** @param {WheelEvent} e */
-  function onWheel(e) {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-    zoomAtPoint(e.clientX, e.clientY, factor);
+  /** @param {Point} client */
+  function startDrag(client) {
+    pinch = null;
+    drag = { start: toLocal(client.x, client.y), pan: { x: panX, y: panY } };
+    isDragging = true;
+  }
+
+  function startPinch() {
+    const { center, dist } = pinchMetrics();
+    drag = null;
+    isDragging = false;
+    pinch = { dist, zoom, anchor: localToImage(center) };
+  }
+
+  function endGestures() {
+    pointers.clear();
+    drag = null;
+    pinch = null;
+    isDragging = false;
   }
 
   /** @param {PointerEvent} e */
   function onPointerDown(e) {
-    if (drawMode && e.button === 0) {
-      if (drawingStore.drawing) return;
-      if (e.currentTarget instanceof Element) {
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }
-      const pt = toImageCoords(e.clientX, e.clientY);
-      drawingHover = pt;
-      drawingStore.startStroke(pt);
-      return;
-    }
     if (e.button !== 0 && e.button !== 1) return;
     if (e.button === 1) e.preventDefault();
-    pinchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    // Capturing here would retarget the click away from links/buttons in the
+    // detail panel and the overlay markers.
+    if (e.target instanceof Element && e.target.closest(INTERACTIVE)) return;
+    if (e.currentTarget instanceof Element) e.currentTarget.setPointerCapture(e.pointerId);
 
-    if (pinchPointers.size === 2 && !isPinching) {
-      const p = [...pinchPointers.values()];
-      isDragging = false;
-      isPinching = true;
-      initialPinchDist = dist(p[0], p[1]);
-      initialPinchZoom = zoom;
-      initialPinchCenter = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
-      initialPan = { x: panX, y: panY };
-    } else if (pinchPointers.size === 1) {
-      isDragging = true;
-      dragStart = { x: e.clientX, y: e.clientY };
-      dragPan = { x: panX, y: panY };
-      if (e.currentTarget instanceof Element) {
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }
+    if (drawMode && e.button === 0) {
+      if (drawingStore.drawing) return;
+      drawingHover = eventToImage(e);
+      drawingStore.startStroke(drawingHover);
+      return;
     }
+
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) startDrag({ x: e.clientX, y: e.clientY });
+    else if (pointers.size === 2) startPinch();
   }
 
   /** @param {PointerEvent} e */
   function onPointerMove(e) {
     if (drawMode) {
-      const pt = toImageCoords(e.clientX, e.clientY);
-      drawingHover = pt;
+      drawingHover = eventToImage(e);
       if (drawingStore.drawing) {
-        drawingStore.addPoint(pt);
+        drawingStore.addPoint(drawingHover);
         return;
       }
     }
-    if (isPinching && pinchPointers.size === 2) {
-      pinchPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      const p = [...pinchPointers.values()];
-      const newDist = dist(p[0], p[1]);
-      const newCenter = { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 };
-      const factor = initialPinchDist > 0 ? newDist / initialPinchDist : 1;
-      zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, initialPinchZoom * factor));
-      panX = initialPan.x + (newCenter.x - initialPinchCenter.x);
-      panY = initialPan.y + (newCenter.y - initialPinchCenter.y);
-    } else if (isDragging) {
-      panX = dragPan.x + (e.clientX - dragStart.x);
-      panY = dragPan.y + (e.clientY - dragStart.y);
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pinch && pointers.size === 2) {
+      const { center, dist } = pinchMetrics();
+      const z = clampZoom(pinch.dist > 0 ? pinch.zoom * (dist / pinch.dist) : pinch.zoom);
+      zoom = z;
+      panX = center.x - pinch.anchor.x * z;
+      panY = center.y - pinch.anchor.y * z;
+      fitted = false;
+    } else if (drag) {
+      const p = toLocal(e.clientX, e.clientY);
+      panX = drag.pan.x + (p.x - drag.start.x);
+      panY = drag.pan.y + (p.y - drag.start.y);
+      fitted = false;
     }
   }
 
@@ -243,321 +289,353 @@
       drawingStore.endStroke();
       return;
     }
-    pinchPointers.delete(e.pointerId);
-    if (pinchPointers.size < 2) isPinching = false;
-    if (pinchPointers.size === 0) isDragging = false;
+    pointers.delete(e.pointerId);
+    // Lifting one finger of a pinch hands over to a drag with the remaining one.
+    const [remaining] = pointers.values();
+    if (remaining) startDrag(remaining);
+    else endGestures();
   }
 
-  /** @param {PointerEvent} e */
-  function onPointerCancel(e) {
-    if (drawingStore.drawing) {
-      drawingStore.endStroke();
-      return;
-    }
-    pinchPointers.delete(e.pointerId);
-    isPinching = false;
-    isDragging = false;
+  function onPointerCancel() {
+    if (drawingStore.drawing) drawingStore.endStroke();
+    endGestures();
   }
 
-  /** @param {{ x: number, y: number }} a @param {{ x: number, y: number }} b */
-  function dist(a, b) {
-    return Math.hypot(b.x - a.x, b.y - a.y);
+  function onPointerLeave() {
+    if (!drawingStore.drawing) drawingHover = null;
+  }
+
+  /** @param {WheelEvent} e */
+  function onWheel(e) {
+    e.preventDefault();
+    const delta = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? WHEEL_LINE_HEIGHT : 1);
+    const clamped = Math.max(-WHEEL_MAX_DELTA, Math.min(WHEEL_MAX_DELTA, delta));
+    zoomAround(toLocal(e.clientX, e.clientY), zoom * Math.exp(-clamped * WHEEL_ZOOM_SPEED));
+  }
+
+  /** @param {MouseEvent} e prevents middle-click autoscroll so middle-drag can pan */
+  function onMouseDown(e) {
+    if (e.button === 1) e.preventDefault();
   }
 
   /** @param {MouseEvent} e */
   function onDblClick(e) {
     if (drawMode) return;
-    zoomAtPoint(e.clientX, e.clientY, 2);
+    zoomAround(toLocal(e.clientX, e.clientY), zoom * 2);
   }
 
-  /** @param {MouseEvent} e */
-  function onAuxClick(e) {
-    if (e.button === 1) e.preventDefault();
+  /* ── Commands ────────────────────────── */
+
+  const zoomIn = () => zoomAtCenter(BUTTON_ZOOM_STEP);
+  const zoomOut = () => zoomAtCenter(1 / BUTTON_ZOOM_STEP);
+
+  function cycleRotation() {
+    rotate = (rotate + 90) % 360;
+    if (fitted) fitToScreen();
   }
 
-  function zoomIn() {
-    if (!canvasEl) return;
-    const rect = canvasEl.getBoundingClientRect();
-    zoomAtPoint(rect.left + rect.width / 2, rect.top + rect.height / 2, 1.4);
+  /** @param {boolean} on */
+  function setDrawMode(on) {
+    drawMode = on;
+    endGestures();
+    if (!on) drawingHover = null;
   }
 
-  function zoomOut() {
-    if (!canvasEl) return;
-    const rect = canvasEl.getBoundingClientRect();
-    zoomAtPoint(rect.left + rect.width / 2, rect.top + rect.height / 2, 1 / 1.4);
+  /** @param {string} type */
+  function toggleOverlayType(type) {
+    activeOverlayTypes = activeOverlayTypes.includes(type)
+      ? activeOverlayTypes.filter(t => t !== type)
+      : [...activeOverlayTypes, type];
   }
 
-  function resetView() {
-    fitToScreen();
-  }
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      canvasEl?.requestFullscreen();
+  async function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (fullscreen) {
+      fullscreen = false;
     } else {
-      document.exitFullscreen();
+      try {
+        if (!wrapperEl?.requestFullscreen) throw new Error('Fullscreen API unavailable');
+        await wrapperEl.requestFullscreen();
+      } catch {
+        fullscreen = true;
+      }
     }
   }
+
+  function onFullscreenChange() {
+    fullscreen = !!wrapperEl && document.fullscreenElement === wrapperEl;
+  }
+
+  /** @param {EventTarget | null} target */
+  function isEditable(target) {
+    return target instanceof HTMLElement
+      && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+  }
+
+  /** @type {Record<string, () => void>} */
+  const SHORTCUTS = {
+    ArrowLeft: () => prev && goto(prev.href),
+    ArrowRight: () => next && goto(next.href),
+    '+': zoomIn,
+    '=': zoomIn,
+    '-': zoomOut,
+    _: zoomOut,
+    0: fitToScreen,
+    r: cycleRotation,
+    f: toggleFullscreen,
+    d: () => setDrawMode(!drawMode),
+    D: () => setDrawMode(!drawMode),
+  };
 
   /** @param {KeyboardEvent} e */
   function onKeyDown(e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'ArrowLeft' && prev) { e.preventDefault(); goto(prev.href); }
-    else if (e.key === 'ArrowRight' && next) { e.preventDefault(); goto(next.href); }
-    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomIn(); }
-    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomOut(); }
-    else if (e.key === '0') { e.preventDefault(); resetView(); }
-    else if (e.key === 'r') { e.preventDefault(); cycleRotation(); }
-    else if (e.key === 'f') { e.preventDefault(); toggleFullscreen(); }
-    else if (e.key === 'd' || e.key === 'D') { e.preventDefault(); setDrawMode(!drawMode); }
-    else if (e.key === 'Escape' && drawMode) { e.preventDefault(); setDrawMode(false); }
-    else if (e.key === 'Escape' && fullscreen) { e.preventDefault(); document.exitFullscreen(); }
+    if (e.ctrlKey || e.metaKey || e.altKey || isEditable(e.target)) return;
+    if (e.key === 'Escape') {
+      if (drawMode) setDrawMode(false);
+      else if (fullscreen) toggleFullscreen();
+      else return;
+      e.preventDefault();
+      return;
+    }
+    const action = SHORTCUTS[e.key];
+    if (!action) return;
+    e.preventDefault();
+    action();
   }
 
-  $effect(() => {
-    if (document.fullscreenElement === canvasEl) {
-      fullscreen = true;
-    } else {
-      fullscreen = false;
-    }
-  });
-
-  let wrapperEl = $state(/** @type {HTMLElement|null} */(null));
+  /* ── Image events ────────────────────── */
 
   function onImageLoad() {
-    imageLoaded = true;
-    imageFailed = false;
+    loadedUrl = imageUrl;
+    failedUrl = '';
     fitToScreen();
-    wrapperEl?.focus();
+    wrapperEl?.focus({ preventScroll: true });
   }
 
   function onImageError() {
-    imageLoaded = false;
-    imageFailed = true;
+    failedUrl = imageUrl;
   }
 </script>
 
+<svelte:document onfullscreenchange={onFullscreenChange} />
+
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div bind:this={wrapperEl} class="viewer-wrapper" class:viewer-wrapper--fullscreen={fullscreen} role="application" onkeydown={onKeyDown}>
+<div
+  bind:this={wrapperEl}
+  class="viewer"
+  class:viewer--fullscreen={fullscreen}
+  role="application"
+  aria-label={tt('viewer.imageAria', { id: folioId })}
+  tabindex="-1"
+  onkeydown={onKeyDown}
+>
   <div class="viewer-canvas" bind:this={canvasEl}>
-      {#if isLoading}
-        <div class="viewer-loading">
-          <span class="loading-spinner"></span>
-          <span class="loading-msg">{tt('viewer.loading')}</span>
-        </div>
-      {/if}
+    {#if isLoading}
+      <div class="viewer-status">
+        <span class="loading-spinner"></span>
+        <span class="status-msg">{tt('viewer.loading')}</span>
+      </div>
+    {:else if imageFailed}
+      <div class="viewer-status">
+        <span class="fallback-id">{folioId}</span>
+        <span class="status-msg">{tt('viewer.fallback')}</span>
+      </div>
+    {/if}
 
-      {#if imageFailed}
-        <div class="viewer-fallback">
-          <span class="fallback-id">{folioId}</span>
-          <span class="fallback-msg">{tt('viewer.fallback')}</span>
-        </div>
-      {/if}
-
-      <div
-        class="viewer-canvas-inner"
-        class:cursor-grab={!isDragging && !drawMode}
-        class:cursor-grabbing={isDragging}
-        class:cursor-crosshair={drawMode && drawingStore.tool !== 'eraser'}
-        class:cursor-eraser={drawMode && drawingStore.tool === 'eraser'}
-        role="img"
-        aria-label={tt('viewer.imageAria', { id: folioId })}
-        tabindex="-1"
-        onwheel={onWheel}
-        onpointerdown={onPointerDown}
-        onpointermove={onPointerMove}
-        onpointerup={onPointerUp}
-        onpointercancel={onPointerCancel}
-        ondblclick={onDblClick}
-        onmousedown={onAuxClick}
-      >
-        {#if imageUrl}
-          <div class="rotate-container" style="transform: rotate({rotate}deg);">
-            <div class="pan-layer" style="transform: translate({panX}px, {panY}px) scale({zoom}); transform-origin: 0 0;">
-              <div class="pan-content">
-                <img
-                  bind:this={imageEl}
-                  src={imageUrl}
-                  alt={tt('viewer.imageAria', { id: folioId })}
-                  class="folio-image"
-                  class:loaded={imageLoaded}
-                  onload={onImageLoad}
-                  onerror={onImageError}
-                  draggable="false"
-                />
-                {#if side}
-                  <div class="detail-anchor" bind:this={detailEl} style="transform: scale({1 / zoom}); transform-origin: 0 0;">
-                    {@render side()}
-                  </div>
-                {/if}
-              </div>
-              {#if imageLoaded && drawingStore.visible}
-                <DrawingLayer
-                  store={drawingStore}
-                  imageEl={imageEl}
-                  hoverPt={drawingHover}
-                />
-              {/if}
-              {#if imageLoaded}
-                <div class="overlays-layer" class:overlays-layer--readonly={drawMode}>
-                  {#each filteredOverlays as overlay (overlay.id)}
-                    <FolioOverlay
-                      overlay={overlay}
-                      description={overlayDescriptions[overlay.id] ?? ''}
-                    />
-                  {/each}
+    <div
+      class="viewer-stage"
+      class:viewer-stage--dragging={isDragging}
+      class:viewer-stage--draw={drawMode}
+      class:viewer-stage--erase={drawMode && drawingStore.tool === 'eraser'}
+      role="presentation"
+      onwheel={onWheel}
+      onpointerdown={onPointerDown}
+      onpointermove={onPointerMove}
+      onpointerup={onPointerUp}
+      onpointercancel={onPointerCancel}
+      onpointerleave={onPointerLeave}
+      onmousedown={onMouseDown}
+      ondblclick={onDblClick}
+    >
+      {#if imageUrl}
+        <div class="rotate-layer" style:rotate="{rotate}deg">
+          <div
+            class="pan-layer"
+            style:translate="{panX}px {panY}px"
+            style:scale={zoom}
+            style:--zoom={zoom}
+          >
+            <div class="pan-content">
+              <img
+                bind:this={imageEl}
+                src={imageUrl}
+                alt={tt('viewer.imageAria', { id: folioId })}
+                class="folio-image"
+                class:folio-image--loaded={imageLoaded}
+                onload={onImageLoad}
+                onerror={onImageError}
+                draggable="false"
+              />
+              {#if side}
+                <div class="detail-anchor" bind:this={detailEl}>
+                  {@render side()}
                 </div>
               {/if}
             </div>
+            {#if imageLoaded}
+              {#if drawingStore.visible}
+                <DrawingLayer store={drawingStore} {imageEl} hoverPt={drawingHover} />
+              {/if}
+              <div class="overlays-layer" inert={drawMode}>
+                {#each visibleOverlays as overlay (overlay.id)}
+                  <FolioOverlay {overlay} description={overlayDescriptions[overlay.id]} />
+                {/each}
+              </div>
+            {/if}
           </div>
-        {/if}
-      </div>
+        </div>
+      {/if}
+    </div>
+  </div>
+
+  <header class="viewer-top">
+    <div class="viewer-info">
+      <span class="info-folio-id">{folioId}</span>
+      {#if status}
+        <span class="status-badge status-badge--{status}">{tt('status.' + status)}</span>
+      {/if}
+      {#if plantName}
+        <span class="info-text info-plant">{plantName}</span>
+      {/if}
+      {#if confidenceStars}
+        <span class="info-text info-stars">{confidenceStars}★</span>
+      {/if}
+      {#if strokeCount}
+        <span class="info-text info-strokes" title={tt('viewer.drawings')}>✎ {strokeCount}</span>
+      {/if}
+      <span class="info-text">{Math.round(zoom * 100)}%</span>
     </div>
 
     {#if imageLoaded && overlayTypes.length > 1}
-      <div class="viewer-overlay-filters">
-        {#each overlayTypes as type ('overlay-filter-' + type)}
+      <div class="overlay-filters">
+        {#each overlayTypes as type (type)}
+          {@const active = activeOverlayTypes.includes(type)}
+          {@const label = tt(active ? 'viewer.filter.hide' : 'viewer.filter.show', { type })}
           <button
+            type="button"
             class="filter-btn filter-btn--{type}"
-            class:filter-btn--active={activeOverlayTypes.includes(type)}
+            class:filter-btn--active={active}
+            aria-pressed={active}
+            title={label}
+            aria-label={label}
             onclick={() => toggleOverlayType(type)}
-            title={tt(activeOverlayTypes.includes(type) ? 'viewer.filter.hide' : 'viewer.filter.show', { type })}
-            aria-label={tt(activeOverlayTypes.includes(type) ? 'viewer.filter.hide' : 'viewer.filter.show', { type })}
           >{type.slice(0, 3)}</button>
         {/each}
       </div>
     {/if}
+  </header>
 
-    {#if imageLoaded || imageFailed}
-      <div class="viewer-info-bar">
-        <span class="vi-folio-id">{folioId}</span>
-        {#if status}
-          <span class="status-badge status-badge--{status}">{statusLabel || (ST_LABEL[status] ?? status)}</span>
-        {/if}
-        {#if plantName}
-          <span class="vi-plant-name">{plantName}</span>
-        {/if}
-        {#if folioData?.analysis?.confidenceStars}
-          <span class="vi-stars">{folioData.analysis.confidenceStars}★</span>
-        {/if}
-        {#if drawingStore.loaded && drawingStore.strokes.length > 0}
-          <span class="vi-draw-count" title={tt('viewer.drawings')}>✎ {drawingStore.strokes.length}</span>
-        {/if}
-        <span class="vi-zoom">{Math.round(zoom * 100)}%</span>
-      </div>
-    {/if}
-
-    {#if imageLoaded || imageFailed}
-      <div class="viewer-controls">
-        <Button variant="ghost" size="icon" shape="square" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
-        <Button variant="ghost" size="icon" shape="square" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
-        <Button variant="ghost" size="icon" shape="square" onclick={resetView} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
-        <Button variant="ghost" size="icon" shape="square" onclick={toggleFullscreen} title={tt('viewer.fullscreen')} aria-label={tt('viewer.fullscreen.aria')}>
-          {fullscreen ? '⛶' : '⛶'}
-        </Button>
-        <Button variant="ghost" size="icon" shape="square" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>
-          ↻
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          shape="square"
-          active={drawMode}
-          activeVariant="soft"
-          onclick={() => { setDrawMode(!drawMode); }}
-          title={tt('viewer.drawMode', { state: drawMode ? tt('viewer.drawMode.active') : tt('viewer.drawMode.inactive') })}
-          aria-label={tt('viewer.drawMode.toggle')}
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-        </Button>
-        {#if children}
-          {@render children()}
-        {/if}
-      </div>
-    {/if}
-
+  <div class="viewer-bottom">
     {#if imageLoaded && drawMode}
-      <DrawingToolbar store={drawingStore} onClose={() => { setDrawMode(false); }} />
+      <DrawingToolbar store={drawingStore} onClose={() => setDrawMode(false)} />
     {/if}
 
-    {#if (imageLoaded || imageFailed) && (prev || next)}
-      <div class="viewer-nav">
+    <div class="viewer-controls">
+      <Button variant="ghost" size="icon" shape="square" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
+      <Button variant="ghost" size="icon" shape="square" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
+      <Button variant="ghost" size="icon" shape="square" onclick={fitToScreen} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
+      <Button
+        variant="ghost" size="icon" shape="square"
+        active={fullscreen} activeVariant="soft"
+        onclick={toggleFullscreen}
+        title={tt('viewer.fullscreen')}
+        aria-label={tt('viewer.fullscreen.aria')}
+        aria-pressed={fullscreen}
+      >
+        {#if fullscreen}
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+        {:else}
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        {/if}
+      </Button>
+      <Button variant="ghost" size="icon" shape="square" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>↻</Button>
+      <Button
+        variant="ghost" size="icon" shape="square"
+        active={drawMode} activeVariant="soft"
+        disabled={!imageLoaded}
+        onclick={() => setDrawMode(!drawMode)}
+        title={tt('viewer.drawMode', { state: tt(drawMode ? 'viewer.drawMode.active' : 'viewer.drawMode.inactive') })}
+        aria-label={tt('viewer.drawMode.toggle')}
+        aria-pressed={drawMode}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+      </Button>
+      {@render children?.()}
+    </div>
+
+    {#if prev || next}
+      <nav class="viewer-nav">
         {#if prev}
           <Button variant="ghost" size="lg" href={prev.href} rel="prev" aria-label={prev.label}>
-            <span class="nav-arrow">←</span>
-            <span class="nav-label">{prev.label}</span>
+            <span class="nav-arrow" aria-hidden="true">←</span>
+            <span>{prev.label}</span>
           </Button>
-        {:else}
-          <span></span>
         {/if}
         {#if next}
-          <Button variant="ghost" size="lg" href={next.href} rel="next" aria-label={next.label}>
-            <span class="nav-label">{next.label}</span>
-            <span class="nav-arrow">→</span>
+          <Button variant="ghost" size="lg" href={next.href} rel="next" aria-label={next.label} class="nav-next">
+            <span>{next.label}</span>
+            <span class="nav-arrow" aria-hidden="true">→</span>
           </Button>
-        {:else}
-          <span></span>
         {/if}
-      </div>
+      </nav>
     {/if}
+  </div>
 </div>
 
 <style>
-  .viewer-wrapper {
-    width: 100%;
-    height: 100%;
+  .viewer {
+    position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--dark-bg);
-    position: relative;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+    background: var(--dark-bg);
 
     &:focus { outline: none; }
 
-    &.viewer-wrapper--fullscreen {
+    &.viewer--fullscreen {
       position: fixed;
       inset: 0;
       z-index: var(--z-fullscreen);
     }
   }
 
-  .pan-content {
-    position: relative;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    width: max-content;
-  }
-
-  .detail-anchor {
-    flex-shrink: 0;
-    width: clamp(320px, 50vw, 800px);
-    padding-left: 1.5rem;
-    pointer-events: auto;
-  }
-
+  /* ── Canvas ───────────────────────────── */
   .viewer-canvas {
-    flex: 1;
     position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--dark-bg);
   }
 
-  .viewer-canvas-inner {
+  .viewer-stage {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    cursor: grab;
+    /* All touch gestures are handled by the viewer itself (pan, pinch zoom). */
+    touch-action: none;
+    user-select: none;
+
+    &.viewer-stage--dragging { cursor: grabbing; }
+    &.viewer-stage--draw { cursor: crosshair; }
+    &.viewer-stage--erase { cursor: cell; }
   }
 
-  .cursor-grab { cursor: grab; }
-  .cursor-grabbing { cursor: grabbing; }
-  .cursor-crosshair { cursor: crosshair; }
-  .cursor-eraser { cursor: cell; }
-
-  .rotate-container {
+  .rotate-layer {
     position: absolute;
     inset: 0;
     transform-origin: center;
@@ -569,18 +647,32 @@
     transform-origin: 0 0;
   }
 
+  .pan-content {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+  }
+
   .folio-image {
     display: block;
     max-width: none;
     opacity: 0;
-    transition: opacity .2s;
-    user-select: none;
+    transition: opacity var(--t-slow);
     -webkit-user-drag: none;
     pointer-events: none;
+
+    &.folio-image--loaded { opacity: 1; }
   }
 
-  .folio-image.loaded {
-    opacity: 1;
+  /* Counter-scaled so the details read at their natural size at any zoom. */
+  .detail-anchor {
+    flex-shrink: 0;
+    width: clamp(320px, 50vw, 800px);
+    padding-left: 1.5rem;
+    transform: scale(calc(1 / var(--zoom)));
+    transform-origin: 0 0;
+    pointer-events: auto;
   }
 
   .overlays-layer {
@@ -589,28 +681,17 @@
     left: 0;
     width: 0;
     height: 0;
-    pointer-events: none;
-
-    &.overlays-layer--readonly {
-      pointer-events: none;
-    }
-
-    &.overlays-layer--readonly :global(.overlay) {
-      pointer-events: none;
-    }
   }
 
-  /* ── Loading ─────────────────────────── */
-  .viewer-loading {
-    position: absolute;
-    inset: 0;
+  /* ── Loading / fallback ───────────────── */
+  .viewer-status {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: .75rem;
     z-index: var(--z-loading);
     color: var(--dark-text-dim);
+    pointer-events: none;
   }
 
   .loading-spinner {
@@ -618,144 +699,144 @@
     height: 2rem;
     border: 2.5px solid var(--dark-border);
     border-top-color: var(--dark-text-dim);
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     animation: spin .7s linear infinite;
   }
 
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .loading-msg {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--dark-text-mid);
-  }
-
-  /* ── Overlay type filter ─────────────── */
-  .viewer-overlay-filters {
-    position: absolute;
-    top: 2.25rem;
-    right: .75rem;
-    display: flex;
-    gap: 3px;
-    z-index: var(--z-loading);
-  }
-
-  .filter-btn {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    padding: 2px 6px;
-    border: 1px solid var(--dark-border);
-    background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
-    color: var(--dark-text-mid);
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
-
-    &:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: var(--dark-text-dim); }
-
-    &.filter-btn--active { color: var(--dark-text); }
-
-    &.filter-btn--active.filter-btn--morphology { border-color: color-mix(in srgb, var(--red) 60%, white); background: color-mix(in srgb, var(--red) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-    &.filter-btn--active.filter-btn--layout     { border-color: color-mix(in srgb, var(--blue) 60%, white); background: color-mix(in srgb, var(--blue) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-    &.filter-btn--active.filter-btn--text       { border-color: color-mix(in srgb, var(--green) 60%, white); background: color-mix(in srgb, var(--green) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-    &.filter-btn--active.filter-btn--signal     { border-color: color-mix(in srgb, var(--gold) 60%, white); background: color-mix(in srgb, var(--gold) 20%, color-mix(in srgb, var(--dark-bg) 55%, transparent)); }
-  }
-
-  /* ── Zoom indicator ───────────────────── */
-  .vi-zoom {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    color: var(--dark-text-mid);
-    white-space: nowrap;
-  }
-
-  .vi-draw-count {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    color: color-mix(in srgb, var(--gold) 80%, white);
-    white-space: nowrap;
-  }
-
-  /* ── Fallback ────────────────────────── */
-  .viewer-fallback {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: .5rem;
-    color: var(--dark-text-dim);
-    font-family: var(--font-display);
-    z-index: var(--z-loading);
-  }
+  @keyframes spin { to { rotate: 360deg; } }
 
   .fallback-id {
-    font-size: 3rem;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
     letter-spacing: .06em;
   }
 
-  .fallback-msg {
-    font-size: var(--text-sm);
+  .status-msg {
     font-family: var(--font-mono);
+    font-size: var(--text-sm);
     color: var(--dark-text-mid);
   }
 
-  /* ── Info Bar ─────────────────────────── */
-  .viewer-info-bar {
+  /* ── Top bar: info + overlay filters ──── */
+  .viewer-top {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0 0 auto;
+    z-index: var(--z-loading);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: .5rem;
+    justify-content: space-between;
+    gap: .35rem .75rem;
     padding: .5rem .75rem;
     background: linear-gradient(180deg, color-mix(in srgb, var(--dark-bg) 60%, transparent) 0%, transparent 100%);
-    z-index: var(--z-loading);
     pointer-events: none;
   }
 
-  .vi-folio-id {
+  .viewer-info {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .info-folio-id {
     font-family: var(--font-display);
     font-size: var(--text-lg);
     color: var(--dark-text);
     letter-spacing: .04em;
   }
 
-  .vi-plant-name {
+  .info-text {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    color: var(--dark-text-mid);
+    white-space: nowrap;
+  }
+
+  .info-plant {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--dark-text-dim);
+  }
+
+  .info-stars { color: var(--gold); }
+
+  .info-strokes { color: color-mix(in srgb, var(--gold) 80%, white); }
+
+  .status-badge {
+    flex-shrink: 0;
+    padding: 1px 6px;
     font-family: var(--font-mono);
     font-size: var(--text-mono);
     color: var(--dark-text-dim);
-    margin-left: .25rem;
+    border: 1px solid var(--dark-border);
+
+    &.status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border-color: color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
+    &.status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
+    &.status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border-style: dashed; }
+    &.status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); }
+    &.status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); color: var(--dark-text-mid); }
   }
 
-  .vi-stars {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    color: var(--gold);
-    margin-left: auto;
-  }
-
-  .status-badge {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    padding: 1px 6px;
-    flex-shrink: 0;
-
-    &.status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
-    &.status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); color: var(--dark-text-dim); }
-    &.status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border: 1px dashed var(--dark-border); color: var(--dark-text-dim); }
-    &.status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-dim); }
-    &.status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border: 1px solid var(--dark-border); color: var(--dark-text-mid); }
-  }
-
-  /* ── Controls ─────────────────────────── */
-  .viewer-controls {
-    position: absolute;
-    bottom: 3.5rem;
-    right: .75rem;
+  .overlay-filters {
     display: flex;
-    gap: 2px;
+    gap: 3px;
+    margin-left: auto;
+    pointer-events: auto;
+  }
+
+  .filter-btn {
+    --filter-color: var(--dark-text);
+    --filter-bg: color-mix(in srgb, var(--dark-bg) 55%, transparent);
+
+    padding: 2px 6px;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--dark-text-mid);
+    background: var(--filter-bg);
+    border: 1px solid var(--dark-border);
+    cursor: pointer;
+    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+
+    &:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: var(--dark-text-dim); }
+
+    &.filter-btn--morphology { --filter-color: var(--red); }
+    &.filter-btn--layout     { --filter-color: var(--blue); }
+    &.filter-btn--text       { --filter-color: var(--green); }
+    &.filter-btn--signal     { --filter-color: var(--gold); }
+
+    &.filter-btn--active {
+      color: var(--dark-text);
+      border-color: color-mix(in srgb, var(--filter-color) 60%, white);
+      background: color-mix(in srgb, var(--filter-color) 20%, var(--filter-bg));
+    }
+  }
+
+  /* ── Bottom: controls + prev/next ─────── */
+  .viewer-bottom {
+    position: absolute;
+    inset: auto 0 0;
     z-index: var(--z-loading);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .5rem;
+    padding: .5rem .75rem;
+    background: linear-gradient(0deg, color-mix(in srgb, var(--dark-bg) 60%, transparent) 0%, transparent 100%);
+    pointer-events: none;
+
+    & > :global(*) { pointer-events: auto; }
+  }
+
+  .viewer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
 
     & :global(.btn) {
       background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
@@ -777,32 +858,42 @@
       &:hover:not(:disabled) {
         background: color-mix(in srgb, var(--gold) 38%, transparent);
         border-color: color-mix(in srgb, var(--gold) 70%, white);
-        color: white;
+      }
+    }
+
+    /* Comfortable touch targets */
+    @media (pointer: coarse) {
+      & :global(.btn--icon) {
+        width: 2.75rem;
+        height: 2.75rem;
       }
     }
   }
 
-  /* ── Nav ──────────────────────────────── */
   .viewer-nav {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
     display: flex;
+    align-self: stretch;
     justify-content: space-between;
-    padding: .5rem .75rem;
-    background: linear-gradient(0deg, color-mix(in srgb, var(--dark-bg) 60%, transparent) 0%, transparent 100%);
-    z-index: var(--z-loading);
-  }
 
-  .viewer-nav :global(.btn) {
-    color: var(--dark-text-dim);
-    gap: .4rem;
-    padding: .3rem .5rem;
+    /* Spans the full width: only the links themselves may block the canvas. */
+    pointer-events: none;
 
-    &:hover:not(:disabled) {
-      color: white;
-      background: color-mix(in srgb, var(--dark-text) 8%, transparent);
+    & :global(.btn) {
+      pointer-events: auto;
+      gap: .4rem;
+      padding: .3rem .5rem;
+      color: var(--dark-text-dim);
+
+      &:hover:not(:disabled) {
+        color: white;
+        background: color-mix(in srgb, var(--dark-text) 8%, transparent);
+      }
+    }
+
+    & :global(.nav-next) { margin-left: auto; }
+
+    @media (pointer: coarse) {
+      & :global(.btn) { padding: .6rem .75rem; }
     }
   }
 

@@ -3,6 +3,7 @@
   import { tt } from '$lib/i18n/locale.svelte.js';
 
   const TILT_MAX = 6;
+  const VIEWPORT_MARGIN = 8;
 
   /**
    * @type {{
@@ -46,13 +47,25 @@
 
   let position = $state(readPos());
 
+  /**
+   * Keeps the dialog inside the viewport, e.g. a position stored on a wider
+   * screen or a cascade offset that would open off-screen on a phone.
+   * @param {{ left: number, top: number }} pos
+   */
+  function placeInViewport({ left, top }) {
+    if (!dialogEl) return;
+    const maxLeft = window.innerWidth - dialogEl.offsetWidth - VIEWPORT_MARGIN;
+    const maxTop = window.innerHeight - dialogEl.offsetHeight - VIEWPORT_MARGIN;
+    dialogEl.style.left = `${Math.max(VIEWPORT_MARGIN, Math.min(left, maxLeft))}px`;
+    dialogEl.style.top = `${Math.max(VIEWPORT_MARGIN, Math.min(top, maxTop))}px`;
+  }
+
   $effect(() => {
     if (!dialogEl) return;
-    dialogEl.style.left = `${position.left}px`;
-    dialogEl.style.top = `${position.top}px`;
     if (persistSize && position.width) dialogEl.style.width = `${position.width}px`;
     if (persistSize && position.height) dialogEl.style.height = `${position.height}px`;
     dialogEl.show();
+    placeInViewport(position);
   });
 
   $effect(() => {
@@ -101,8 +114,10 @@
   }
 
   function endDrag() {
+    if (!isDragging) return;
     isDragging = false;
     if (dialogEl) {
+      placeInViewport({ left: dialogEl.offsetLeft, top: dialogEl.offsetTop });
       position = { ...position, left: dialogEl.offsetLeft, top: dialogEl.offsetTop };
       try { sessionStorage.setItem(storageKey, JSON.stringify(position)); }
       catch { /* silent */ }
@@ -147,7 +162,7 @@
   onpointermove={tilt ? onTiltMove : undefined}
   onpointerleave={tilt ? resetTilt : undefined}
 >
-  <div class="dlg-header" role="group" onpointerdown={startDrag} onpointermove={onDrag} onpointerup={endDrag}>
+  <div class="dlg-header" role="group" onpointerdown={startDrag} onpointermove={onDrag} onpointerup={endDrag} onpointercancel={endDrag}>
     <span class="dlg-title">{title}</span>
     {#if header}
       <span class="dlg-header-extra">{@render header()}</span>
@@ -255,6 +270,7 @@
       background: var(--parch-dk);
       cursor: grab;
       user-select: none;
+      touch-action: none;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
 

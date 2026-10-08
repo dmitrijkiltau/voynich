@@ -177,18 +177,18 @@
 </div>
 
 <style>
+  /* Placement is up to the parent (FolioImageViewer stacks it above its controls). */
   .draw-toolbar {
-    position: absolute;
-    right: .75rem;
-    bottom: 7rem;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
     gap: .35rem;
+    max-width: 100%;
     padding: .35rem .5rem;
     background: color-mix(in srgb, var(--dark-bg) 85%, transparent);
     border: 1px solid var(--dark-border);
     backdrop-filter: blur(6px);
-    z-index: var(--z-loading);
   }
 
   .draw-toolbar :global(.btn) {

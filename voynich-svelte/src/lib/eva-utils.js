@@ -503,6 +503,72 @@ export function boundaryFlags(tokens) {
 	});
 }
 
+// ── Transcriber grouping ────────────────────────────────────────────────────
+
+/**
+ * @typedef {{
+ *   siglen: string[],
+ *   paras: string[],
+ *   isAll: boolean,
+ *   diverging: string[],
+ * }} TranscriberGroup
+ */
+
+/**
+ * Groups siglen that transcribed the same set of paragraphs and collects the
+ * words where each group diverges from the paragraph majority reading.
+ * Groups are ordered by coverage (most paragraphs first).
+ * @param {Record<string, Record<string, string>>} paragraphs  paragraph id -> (siglen -> raw EVA line)
+ * @param {number} [maxDiverging] cap on diverging words reported per group
+ * @returns {TranscriberGroup[]}
+ */
+export function groupTranscribers(paragraphs, maxDiverging = 5) {
+	const total = Object.keys(paragraphs).length;
+
+	/** @type {Map<string, string[]>} */
+	const parasBySiglum = new Map();
+	/** @type {Map<string, Set<string>>} */
+	const divergingBySiglum = new Map();
+
+	for (const [para, variants] of Object.entries(paragraphs)) {
+		for (const s of Object.keys(variants)) {
+			parasBySiglum.set(s, [...(parasBySiglum.get(s) ?? []), para]);
+		}
+		if (Object.keys(variants).length < 2) continue;
+
+		const majority = new Set(deriveParagraphInfo(para, variants).tokens.map(t => t.word));
+		for (const [s, line] of Object.entries(variants)) {
+			for (const { word } of parseEvaLineTokens(line)) {
+				if (majority.has(word)) continue;
+				if (!divergingBySiglum.has(s)) divergingBySiglum.set(s, new Set());
+				divergingBySiglum.get(s)?.add(word);
+			}
+		}
+	}
+
+	/** @type {Map<string, { siglen: string[], paras: string[] }>} */
+	const groups = new Map();
+	for (const [s, paras] of parasBySiglum) {
+		const key = paras.join('|');
+		const group = groups.get(key) ?? { siglen: [], paras };
+		group.siglen.push(s);
+		groups.set(key, group);
+	}
+
+	return [...groups.values()]
+		.sort((a, b) => b.paras.length - a.paras.length)
+		.map(({ siglen, paras }) => {
+			const sorted = siglen.toSorted();
+			const diverging = new Set(sorted.flatMap(s => [...(divergingBySiglum.get(s) ?? [])]));
+			return {
+				siglen: sorted,
+				paras,
+				isAll: paras.length === total,
+				diverging: [...diverging].slice(0, maxDiverging),
+			};
+		});
+}
+
 // ── Folio utilities ─────────────────────────────────────────────────────────
 
 /**

@@ -165,6 +165,11 @@
     min-width: 360px;
     max-width: 80vw;
     max-height: 70dvh;
+
+    @media (max-width: 480px) {
+      min-width: 0;
+      max-width: calc(100vw - 1rem);
+    }
   }
 
   .consensus-list {

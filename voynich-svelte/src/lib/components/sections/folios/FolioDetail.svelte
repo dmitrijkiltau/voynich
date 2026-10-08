@@ -1,91 +1,67 @@
 <script>
   import { FOLIO_PAGES, RULES } from '$lib';
-  import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-  import { deriveParagraphInfo, parseEvaLineTokens, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+  import { groupTranscribers, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
   import ChipsSection from '../../ChipsSection.svelte';
   import RuleButton from '../../RuleButton.svelte';
-
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
   import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
   import { folioDetailContent } from './folio-detail.content.js';
 
-  let {
-    folioData = null,
-    folioId = '',
-  } = $props();
+  /**
+   * @type {{
+   *   folioData: any,
+   *   folioId: string,
+   * }}
+   */
+  let { folioData = null, folioId = '' } = $props();
 
   const C = $derived(folioDetailContent(getLocale()));
 
-  /** @param {Record<string, Record<string, string>>} lines */
-  function deriveTranscribersInfo(lines) {
-    const paragraphs = Object.keys(lines);
-    const total = paragraphs.length;
-    /** @type {Record<string, string[]>} */
-    const siglenParas = {};
-    for (const [para, variants] of Object.entries(lines)) {
-      for (const s of Object.keys(variants)) { (siglenParas[s] ??= []).push(para); }
-    }
-    /** @type {Record<string, SvelteSet<string>>} */
-    const divTokens = {};
-    for (const [para, variants] of Object.entries(lines)) {
-      if (Object.keys(variants).length < 2) continue;
-      const info = deriveParagraphInfo(para, variants);
-      const majorityWords = new Set(info.tokens.map(t => t.word));
-      for (const [s, line] of Object.entries(variants)) {
-        for (const tok of parseEvaLineTokens(line)) {
-          if (!majorityWords.has(tok.word)) {
-            (divTokens[s] ??= new SvelteSet()).add(tok.word);
-          }
-        }
-      }
-    }
-    const groups = new SvelteMap();
-    for (const [s, paras] of Object.entries(siglenParas)) {
-      const key = paras.join('|');
-      if (!groups.has(key)) groups.set(key, { siglen: [], paras });
-      groups?.get(key)?.siglen.push(s);
-    }
-    const sorted = [...groups.values()].sort((a, b) => b.paras.length - a.paras.length);
-    const transcribers = sorted.map(({ siglen, paras }) => {
-      siglen.sort();
-      const isAll = paras.length === total;
-      const paraStr = isAll ? `${paras[0]}–${paras[total - 1]}` : paras.join('/');
-      const div = [...new Set(siglen.flatMap((/** @type {string} */ s) => [...(divTokens[s] ?? [])]))].slice(0, 5);
-      let label = isAll ? `${paraStr} (${tt('folioDetail.allParagraphs')}), n=${siglen.length}` : `${paraStr} (${paras.length} ${tt('folioDetail.of')} ${total})`;
-      if (div.length) label += ` — ${tt('folioDetail.deviating', { words: div.join(', ') })}`;
-      return { siglen, label };
-    });
-    return { transcribers };
-  }
-
   const quire = $derived(findQuire(folioId, FOLIO_PAGES));
-  const tr = $derived(quire ? trUrl(folioId, quire.q) : null);
+  const transcriptionUrl = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
+  const analysis = $derived(folioData?.analysis ?? null);
+  const textSignals = $derived(folioData?.textSignals ?? null);
   const layoutText = $derived([ico?.layoutStructure, deriveTotusNote(ico?.textFreeZones)].filter(Boolean).join(' '));
-  const _lines = $derived(folioData?.transcriptions?.paragraphs ?? null);
-  const _derived = $derived(_lines ? deriveTranscribersInfo(_lines) : null);
-  const _transcribers = $derived(_derived?.transcribers ?? []);
-  const an = $derived(folioData?.analysis ?? null);
-  const ts = $derived(folioData?.textSignals ?? null);
+
+  const paragraphs = $derived(folioData?.transcriptions?.paragraphs ?? null);
+  const paragraphCount = $derived(paragraphs ? Object.keys(paragraphs).length : 0);
+  const transcribers = $derived(paragraphs ? groupTranscribers(paragraphs) : []);
+
   const folioRules = $derived(
     folioId ? RULES.filter(r => r.folioIds?.includes(folioId)).sort((a, b) => compareRuleIds(a.id, b.id)) : []
   );
+
+  /** @param {import('$lib/eva-utils.js').TranscriberGroup} group */
+  function transcriberLabel({ siglen, paras, isAll, diverging }) {
+    const label = isAll
+      ? `${paras[0]}–${paras.at(-1)} (${tt('folioDetail.allParagraphs')}), n=${siglen.length}`
+      : `${paras.join('/')} (${paras.length} ${tt('folioDetail.of')} ${paragraphCount})`;
+    return diverging.length ? `${label} — ${tt('folioDetail.deviating', { words: diverging.join(', ') })}` : label;
+  }
 </script>
 
+{#snippet field(/** @type {string} */ label, /** @type {string} */ value)}
+  <div class="field">
+    <span class="field-key">{label}</span>
+    <span class="field-val">{value}</span>
+  </div>
+{/snippet}
+
 <div class="folio-detail">
-  {#if folioData?.scanUrl || tr}
-    <div class="folio-detail-bar">
+  {#if folioData?.scanUrl || transcriptionUrl}
+    <div class="source-links">
       {#if folioData?.scanUrl}
-        <a class="folio-link" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">{C.scanLink}</a>
+        <a class="source-link" href={folioData.scanUrl} target="_blank" rel="noopener noreferrer">{C.scanLink}</a>
       {/if}
-      {#if tr}
-        <a class="folio-link folio-link--tr" href={tr} target="_blank" rel="noopener noreferrer">{C.transcriptionLink}</a>
+      {#if transcriptionUrl}
+        <a class="source-link source-link--muted" href={transcriptionUrl} target="_blank" rel="noopener noreferrer">{C.transcriptionLink}</a>
       {/if}
     </div>
   {/if}
 
-  <section class="detail-section">
+  <section>
     <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
     <dl class="detail-list">
       <dt>{C.fields.registerType}</dt>
@@ -95,44 +71,44 @@
       <dd>{folioData?.languageClass ? tt('folioDetail.currier', { class: folioData.languageClass }) : '—'}</dd>
 
       <dt>{C.fields.writerHand}</dt>
-      <dd>{folioData?.writerHand !== undefined ? folioData.writerHand : '—'}</dd>
+      <dd>{folioData?.writerHand ?? '—'}</dd>
 
-      {#if an?.botanicalId}
+      {#if analysis?.botanicalId}
         <dt>{C.fields.botanicalId}</dt>
-        <dd><em>{an.botanicalId}</em></dd>
+        <dd><em>{analysis.botanicalId}</em></dd>
       {/if}
 
-      {#if an?.alternatives?.length}
+      {#if analysis?.alternatives?.length}
         <dt>{C.fields.alternatives}</dt>
         <dd>
-          {#each an.alternatives as alt, i (alt.taxon)}
-            <em>{alt.taxon}</em>{#if i < an.alternatives.length - 1}, {/if}
+          {#each analysis.alternatives as alt, i (alt.taxon)}
+            {#if i > 0}, {/if}<em>{alt.taxon}</em>
           {/each}
         </dd>
       {/if}
 
-      {#if an?.petersenRef}
+      {#if analysis?.petersenRef}
         <dt>{C.fields.petersen}</dt>
-        <dd>{an.petersenRef}</dd>
+        <dd>{analysis.petersenRef}</dd>
       {/if}
 
-      {#if an?.pharmacology}
+      {#if analysis?.pharmacology}
         <dt>{C.fields.pharmacology}</dt>
-        <dd>{an.pharmacology}</dd>
+        <dd>{analysis.pharmacology}</dd>
       {/if}
     </dl>
   </section>
 
-  {#if _transcribers.length}
-    <section class="detail-section">
+  {#if transcribers.length}
+    <section>
       <h2 class="lbl-xs section-title">{C.sections.transcribers}</h2>
       <dl class="detail-list">
         <dt>{C.fields.siglen}</dt>
-        <dd>
-          {#each _transcribers as t (t.siglen.join('-'))}
-            <div class="tr-row">
-              <span class="tr-siglen">{t.siglen.join(' · ')}</span>
-              <span class="tr-label">{t.label}</span>
+        <dd class="transcribers">
+          {#each transcribers as group (group.siglen.join('-'))}
+            <div class="transcriber">
+              <span class="transcriber-siglen">{group.siglen.join(' · ')}</span>
+              <span class="mono-text">{transcriberLabel(group)}</span>
             </div>
           {/each}
         </dd>
@@ -141,7 +117,7 @@
   {/if}
 
   {#if folioRules.length}
-    <section class="detail-section full-width">
+    <section class="full-width">
       <h2 class="lbl-xs section-title">{C.sections.rules}</h2>
       <ChipsSection>
         {#each folioRules as rule (rule.id)}
@@ -152,86 +128,70 @@
   {/if}
 
   {#if ico}
-    <section class="detail-section full-width">
+    <section class="full-width stack">
       <h2 class="lbl-xs section-title">{C.sections.iconographic}</h2>
 
-      <div class="ico-grid">
-        <div class="ico-col">
+      {#if ico.illustrationType || layoutText || ico.r60}
+        <div class="field-grid">
           {#if ico.illustrationType}
-            <div class="ico-field">
-              <span class="ico-key">{C.fields.illuType}</span>
-              <span class="ico-val">{ico.illustrationType}</span>
-            </div>
-          {/if}
-        </div>
-
-        <div class="ico-col">
-          {#if layoutText}
-            <div class="ico-field">
-              <span class="ico-key">{C.fields.layout}</span>
-              <span class="ico-val">{layoutText}</span>
-            </div>
+            {@render field(C.fields.illuType, ico.illustrationType)}
           {/if}
 
-          {#if ico.r60}
-            <div class="ico-r60">
-              <span class="ico-r60-label">R60</span>
-              <span class="ico-r60-val">{ico.r60.applicable ? tt('folioDetail.r60.active') : tt('folioDetail.r60.inactive')} — {ico.r60.note}</span>
+          {#if layoutText || ico.r60}
+            <div class="stack">
+              {#if layoutText}
+                {@render field(C.fields.layout, layoutText)}
+              {/if}
+              {#if ico.r60}
+                <div class="inline-row">
+                  <span class="r60-label">R60</span>
+                  <span class="mono-text">{tt(ico.r60.applicable ? 'folioDetail.r60.active' : 'folioDetail.r60.inactive')} — {ico.r60.note}</span>
+                </div>
+              {/if}
             </div>
           {/if}
-        </div>
-      </div>
-
-      {#if ico.plantMorphology}
-        <div class="ico-field ico-field--full">
-          <span class="ico-key">{C.fields.plantMorph}</span>
-          <div class="morph-grid">
-            {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
-              <div class="morph-row">
-                <span class="morph-key">{pick(MORPH_LABELS[key] ?? key.toUpperCase(), getLocale())}</span>
-                <span class="morph-val">{val}</span>
-              </div>
-            {/each}
-          </div>
         </div>
       {/if}
 
-      {#if an?.signals}
-        <div class="ico-field ico-field--full">
-          <span class="ico-key">{C.fields.signals}</span>
-          <span class="ico-val">{an.signals}</span>
+      {#if ico.plantMorphology}
+        <div class="field">
+          <span class="field-key">{C.fields.plantMorph}</span>
+          <dl class="morph-list">
+            {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
+              <div class="inline-row">
+                <dt class="morph-key">{pick(MORPH_LABELS[key] ?? key.toUpperCase(), getLocale())}</dt>
+                <dd class="mono-text">{val}</dd>
+              </div>
+            {/each}
+          </dl>
         </div>
+      {/if}
+
+      {#if analysis?.signals}
+        {@render field(C.fields.signals, analysis.signals)}
       {/if}
     </section>
   {/if}
 
-  {#if ts}
-    <section class="detail-section full-width">
+  {#if textSignals}
+    <section class="full-width stack">
       <h2 class="lbl-xs section-title">{C.sections.textSignals}</h2>
-      <div class="ts-grid">
-        {#if ts.registerEinordnung}
-          <div class="ico-field">
-            <span class="ico-key">{C.fields.register}</span>
-            <span class="ico-val">{ts.registerEinordnung}</span>
-          </div>
-        {/if}
-        {#if ts.leitterme?.length}
-          <div class="ico-field">
-            <span class="ico-key">{C.fields.leitterme}</span>
-            <div class="ico-bullets">
-              {#each ts.leitterme as item (item)}
-                <span class="ico-bullet">· {item}</span>
-              {/each}
-            </div>
-          </div>
-        {/if}
-        {#if ts.bildTextKohärenz}
-          <div class="ico-field">
-            <span class="ico-key">{C.fields.imageText}</span>
-            <span class="ico-val">{ts.bildTextKohärenz}</span>
-          </div>
-        {/if}
-      </div>
+      {#if textSignals.registerEinordnung}
+        {@render field(C.fields.register, textSignals.registerEinordnung)}
+      {/if}
+      {#if textSignals.leitterme?.length}
+        <div class="field">
+          <span class="field-key">{C.fields.leitterme}</span>
+          <ul class="bullets">
+            {#each textSignals.leitterme as item (item)}
+              <li class="mono-text">{item}</li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
+      {#if textSignals.bildTextKohärenz}
+        {@render field(C.fields.imageText, textSignals.bildTextKohärenz)}
+      {/if}
     </section>
   {/if}
 </div>
@@ -239,127 +199,132 @@
 <style>
   .folio-detail {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
     gap: 2rem 1.5rem;
     align-items: start;
     color: var(--dark-text);
 
-    & .folio-detail-bar {
+    & .full-width {
       grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      padding-bottom: .75rem;
-      border-bottom: 1px solid var(--dark-border);
     }
 
-    & .folio-link {
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      padding: 2px 8px;
-      text-decoration: none;
-      transition: background var(--t-fast), color var(--t-fast);
-      border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-      background: color-mix(in srgb, var(--gold) 14%, var(--dark-surface));
-      color: var(--dark-text-dim);
-
-      &:hover { background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface)); color: var(--dark-text); }
-
-      &.folio-link--tr {
-        border-color: color-mix(in srgb, var(--dark-border) 80%, transparent);
-        background: color-mix(in srgb, var(--dark-border) 40%, var(--dark-surface));
-
-        &:hover { background: var(--dark-surface); color: var(--dark-text); }
-      }
-    }
-
-    & .detail-section {
-      margin: 0;
-
-      &.full-width {
-        grid-column: 1 / -1;
-      }
-    }
-
-    & .section-title {
-      letter-spacing: .2em;
-      margin-bottom: .75rem;
-      padding-bottom: .35rem;
-      border-bottom: 1px solid var(--dark-border);
-    }
-
-    & .detail-list {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: .35rem .75rem;
-      font-size: var(--text-xs);
-    }
-
-    & .detail-list dt {
-      color: var(--dark-text-dim);
-      font-family: var(--font-smallcaps);
-      letter-spacing: .08em;
-      white-space: nowrap;
-    }
-
-    & .detail-list dd {
-      margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    & .detail-list dd em {
-      font-style: italic;
-      color: var(--dark-text);
-    }
-
-    & .tr-row {
-      display: flex;
-      gap: .45rem;
-      align-items: baseline;
-      margin-bottom: .1rem;
-    }
-
-    & .tr-siglen {
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      color: var(--dark-text);
-      font-weight: 600;
-      flex-shrink: 0;
-      min-width: 5ch;
-    }
-
-    & .tr-label {
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      color: var(--dark-text-dim);
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    & .ico-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    & .ico-col {
+    & .stack {
       display: flex;
       flex-direction: column;
       gap: 1rem;
     }
 
-    & .ico-field {
-      display: flex;
-      flex-direction: column;
-      gap: .15rem;
+    & .section-title {
+      letter-spacing: .2em;
+      margin: 0 0 .75rem;
+      padding-bottom: .35rem;
+      border-bottom: 1px solid var(--dark-border);
+    }
 
-      &.ico-field--full {
-        margin-top: 1.5rem;
+    /* The stack gap already separates the title from its content. */
+    & .stack > .section-title { margin-bottom: 0; }
+
+    /* Shared small monospace body text */
+    & .mono-text {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      color: var(--dark-text-dim);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    /* ── Source links ─────────────────────── */
+    & .source-links {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding-bottom: .75rem;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    & .source-link {
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      padding: .25rem .5rem;
+      text-decoration: none;
+      color: var(--dark-text-dim);
+      border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+      background: color-mix(in srgb, var(--gold) 14%, var(--dark-surface));
+      transition: background var(--t-fast), color var(--t-fast);
+
+      &:hover {
+        color: var(--dark-text);
+        background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
+      }
+
+      &.source-link--muted {
+        border-color: color-mix(in srgb, var(--dark-border) 80%, transparent);
+        background: color-mix(in srgb, var(--dark-border) 40%, var(--dark-surface));
+
+        &:hover { background: var(--dark-surface); }
       }
     }
 
-    & .ico-key {
+    /* ── Definition list (base data, transcribers) ── */
+    & .detail-list {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .35rem .75rem;
+      margin: 0;
+      font-size: var(--text-xs);
+
+      & dt {
+        color: var(--dark-text-dim);
+        font-family: var(--font-smallcaps);
+        letter-spacing: .08em;
+        white-space: nowrap;
+      }
+
+      & dd {
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      & em { font-style: italic; }
+    }
+
+    & .transcribers {
+      display: flex;
+      flex-direction: column;
+      gap: .1rem;
+    }
+
+    & .transcriber {
+      display: flex;
+      gap: .45rem;
+      align-items: baseline;
+    }
+
+    & .transcriber-siglen {
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      font-weight: 600;
+      flex-shrink: 0;
+      min-width: 5ch;
+    }
+
+    /* ── Stacked key / value fields ───────── */
+    & .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+      gap: 1rem 1.5rem;
+    }
+
+    & .field {
+      display: flex;
+      flex-direction: column;
+      gap: .15rem;
+    }
+
+    & .field-key {
       font-family: var(--font-smallcaps);
       font-size: var(--text-xs);
       letter-spacing: .1em;
@@ -367,82 +332,49 @@
       color: var(--dark-text-mid);
     }
 
-    & .ico-val {
+    & .field-val {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
       color: var(--dark-text-dim);
       line-height: 1.5;
     }
 
-    & .ico-bullets {
+    & .inline-row {
       display: flex;
-      flex-direction: column;
-      gap: .08rem;
+      align-items: baseline;
+      gap: .5rem;
     }
 
-    & .ico-bullet {
+    & .r60-label {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--dark-text-dim);
-      line-height: 1.5;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--gold);
+      flex-shrink: 0;
     }
 
-    & .morph-grid {
+    & .morph-list {
       display: flex;
       flex-direction: column;
       gap: .4rem;
-    }
-
-    & .morph-row {
-      display: flex;
-      gap: .5rem;
-      align-items: flex-start;
+      margin: 0;
     }
 
     & .morph-key {
+      flex: 0 0 6rem;
       font-family: var(--font-mono);
       font-size: var(--text-mono);
-      color: var(--dark-text);
       font-weight: 700;
       letter-spacing: .04em;
-      flex: 0 0 6rem;
-      flex-shrink: 0;
-      padding-top: .04rem;
     }
 
-    & .morph-val {
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      color: var(--dark-text-dim);
-      line-height: 1.4;
-    }
+    & .bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
 
-    & .ico-r60 {
-      display: flex;
-      align-items: baseline;
-      gap: .4rem;
-    }
-
-    & .ico-r60-label {
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      color: var(--gold);
-      font-weight: 700;
-      letter-spacing: .06em;
-      flex-shrink: 0;
-    }
-
-    & .ico-r60-val {
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      color: var(--dark-text-dim);
-      line-height: 1.4;
-    }
-
-    & .ts-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      & li::before { content: '· '; }
     }
   }
 </style>

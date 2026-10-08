@@ -2,6 +2,10 @@
   import Popover from '$lib/components/Popover.svelte';
 
   /**
+   * Marker on the folio scan. Positioned in image space (rem) inside the
+   * viewer's pan layer and counter-scaled by its `--zoom`, so markers keep a
+   * constant, tappable on-screen size at every zoom level.
+   *
    * @type {{
    *   overlay: { id: string, type: string, label: string, x: number, y: number, desc?: string },
    *   description?: string,
@@ -14,10 +18,11 @@
 </script>
 
 <button
+  type="button"
   class="overlay overlay--{overlay.type}"
-  style="left: {overlay.x}rem; top: {overlay.y}rem"
+  style:left="{overlay.x}rem"
+  style:top="{overlay.y}rem"
   popovertarget="folio-overlay-{overlay.id}"
-  onpointerdown={e => e.stopPropagation()}
 >
   <Popover id="folio-overlay-{overlay.id}" hover={true}>
     {#snippet trigger()}
@@ -26,35 +31,46 @@
       </span>
       <span class="overlay-label">{overlay.label}</span>
     {/snippet}
-    {#if description}
-      <p class="overlay-desc">{description}</p>
-    {:else}
-      <p class="overlay-desc">{overlay.label}</p>
-    {/if}
+    <p class="overlay-desc">{description || overlay.label}</p>
   </Popover>
 </button>
 
 <style>
   .overlay {
+    --marker-color: var(--gold);
+
     position: absolute;
-    transform: translate(-50%, -50%);
+    z-index: var(--z-marker);
     display: flex;
     align-items: center;
     gap: .4rem;
-    z-index: var(--z-marker);
+    padding: 0;
+    font: inherit;
+    font-size: var(--text-xs);
+    background: none;
+    border: none;
+    transform-origin: 0 0;
+    transform: scale(calc(1 / var(--zoom, 1))) translate(-50%, -50%);
     user-select: none;
     pointer-events: auto;
+    cursor: pointer;
+
+    &.overlay--morphology { --marker-color: var(--red); }
+    &.overlay--layout     { --marker-color: var(--blue); }
+    &.overlay--text       { --marker-color: var(--green); }
+    &.overlay--signal     { --marker-color: var(--gold); }
 
     & .overlay-dot {
       display: grid;
       place-content: center;
-      width: 2em;
-      height: 2em;
+      width: 1.75em;
+      height: 1.75em;
       flex-shrink: 0;
-      transition: transform var(--t-fast), box-shadow var(--t-fast);
+      color: var(--marker-color);
+      background: color-mix(in srgb, var(--marker-color) 20%, var(--parch));
+      border: 2.5px solid color-mix(in srgb, var(--marker-color) 60%, white);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--dark-bg) 25%, transparent);
-      border: 2.5px solid;
-      cursor: pointer;
+      transition: transform var(--t-fast), box-shadow var(--t-fast);
     }
 
     & .overlay-dot-inner {
@@ -64,61 +80,37 @@
       opacity: .35;
     }
 
-    &:hover .overlay-dot {
-      transform: scale(1.35);
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--dark-bg) 35%, transparent);
-    }
-
-    &.overlay--morphology .overlay-dot {
-      border-color: color-mix(in srgb, var(--red) 60%, white);
-      background: color-mix(in srgb, var(--red) 20%, var(--parch));
-      color: var(--red);
-    }
-
-    &.overlay--layout .overlay-dot {
-      border-color: color-mix(in srgb, var(--blue) 60%, white);
-      background: color-mix(in srgb, var(--blue) 20%, var(--parch));
-      color: var(--blue);
-    }
-
-    &.overlay--text .overlay-dot {
-      border-color: color-mix(in srgb, var(--green) 60%, white);
-      background: color-mix(in srgb, var(--green) 20%, var(--parch));
-      color: var(--green);
-    }
-
-    &.overlay--signal .overlay-dot {
-      border-color: color-mix(in srgb, var(--gold) 60%, white);
-      background: color-mix(in srgb, var(--gold) 20%, var(--parch));
-      color: var(--gold);
-    }
-
     & .overlay-label {
       display: block;
+      margin-left: .5em;
+      padding: .05em 1em;
       font-family: var(--font-smallcaps);
-      font-size: 3vw;
       color: var(--dark-text);
-      background: color-mix(in srgb, var(--dark-bg) 35%, transparent);
-      padding: 0.05em 1em;
-      border: 1px solid color-mix(in srgb, var(--dark-text) 12%, transparent);
       white-space: nowrap;
-      pointer-events: none;
+      background: color-mix(in srgb, var(--dark-bg) 35%, transparent);
+      border: 1px solid color-mix(in srgb, var(--dark-text) 12%, transparent);
       backdrop-filter: blur(4px);
       transition: background var(--t-fast), color var(--t-fast);
-      margin-left: 0.5em;
     }
 
-    &:hover .overlay-label {
-      background: color-mix(in srgb, var(--dark-bg) 65%, transparent);
-      color: white;
-      border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
+    &:is(:hover, :focus-visible) {
+      & .overlay-dot {
+        transform: scale(1.35);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--dark-bg) 35%, transparent);
+      }
+
+      & .overlay-label {
+        color: white;
+        background: color-mix(in srgb, var(--dark-bg) 65%, transparent);
+        border-color: color-mix(in srgb, var(--dark-text) 25%, transparent);
+      }
     }
 
     & .overlay-desc {
+      margin: 0;
       font-family: var(--font-serif);
       font-size: var(--text-xs);
       line-height: 1.5;
-      margin: 0;
     }
   }
 </style>
