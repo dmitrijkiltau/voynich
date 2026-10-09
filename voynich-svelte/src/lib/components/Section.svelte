@@ -14,7 +14,7 @@
 	 * @property {string} [paddingTop]
 	 * @property {string} [paddingBottom]
 	 * @property {boolean} [wide] - raise the inner-content cap from 1200px to min(96vw, 1600px)
-	 * @property {boolean} [full] - drop the inner-content cap entirely (full viewport width minus the section gutter)
+	 * @property {boolean} [full] - drop the inner-content cap and the side gutter — content runs edge to edge
 	 * @property {string} [class]
 	 * @property {import('svelte').Snippet} [children]
 	 */
@@ -54,6 +54,7 @@
 <section
 	class="section-outer"
 	class:tint
+	class:full
 	class:border-top={borderTop}
 	id={sectionId}
 	aria-label={ariaLabel}
@@ -112,6 +113,10 @@
 
 		&.tint {
 			background: var(--parch-l);
+		}
+
+		&.full {
+			padding-inline: 0;
 		}
 
 		&.border-top {

@@ -199,7 +199,7 @@
   ].filter(Boolean).join(' · ');
 </script>
 
-<Section id="folio-register" full>
+<Section id="folio-register" full paddingTop="0" paddingBottom="0">
   <div class="fr-lab" style:--fr-toolbar-h="{toolbarHeight}px">
 
     <!-- ── Progress + status filters ──────────────────── -->
@@ -348,13 +348,15 @@
                             onclick={(e) => openPreview(e, p)}
                           >
                             {#if p.st !== 'lacuna'}
-                              <img
-                                class="fr-chip-img"
-                                src="/folios/thumbs/{folioImageName(p.id)}.webp"
-                                alt=""
-                                loading="lazy"
-                                onerror={(e) => { const img = /** @type {HTMLImageElement} */ (e.target); img.style.display = 'none'; }}
-                              >
+                              <span class="fr-chip-thumb">
+                                <img
+                                  class="fr-chip-img"
+                                  src="/folios/thumbs/{folioImageName(p.id)}.webp"
+                                  alt=""
+                                  loading="lazy"
+                                  onerror={(e) => { const thumb = /** @type {HTMLImageElement} */ (e.target).parentElement; if (thumb) thumb.style.display = 'none'; }}
+                                >
+                              </span>
                             {/if}
                             <span class="fr-chip-label">{p.label}</span>
                             {#if size === 'l' && p.name}
@@ -389,10 +391,11 @@
 
   .fr-lab {
     background: var(--dark-bg);
-    border: 1px solid var(--dark-border);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem 1.5rem 1rem;
+    border-block: 1px solid var(--dark-border);
+    padding: 1.5rem 2.5rem 1.5rem;
     color: var(--dark-text);
+
+    @media (max-width: 1200px) { padding-inline: 1.8rem; }
   }
 
   /* ── Progress hero ────────────────────────────────── */
@@ -931,9 +934,10 @@
     font-family: var(--font-mono);
     display: inline-flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     min-width: 0;
     padding: 0;
+    color: var(--dark-text-dim);
     cursor: pointer;
     transition: transform var(--t-fast), box-shadow var(--t-fast), opacity var(--t-norm);
     border: 1px solid transparent;
@@ -998,41 +1002,44 @@
       pointer-events: none;
     }
 
+    /* Clips the zoomed scan so its cropped margins never spill over the caption. */
+    & .fr-chip-thumb {
+      display: block;
+      aspect-ratio: 5 / 6;
+      overflow: hidden;
+    }
+
     & .fr-chip-img {
       display: block;
       width: 100%;
-      aspect-ratio: 5 / 6;
+      height: 100%;
       object-fit: cover;
       object-position: center 10%;
       transform: scale(1.25);
-      z-index: 0;
-    }
-
-    & .fr-chip-name {
-      display: block;
-      width: 100%;
-      padding: 0 .4rem .3rem;
-      font-family: var(--font-serif);
-      font-size: var(--text-2xs);
-      line-height: 1.3;
-      color: var(--dark-text-dim);
-      text-align: center;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      z-index: 1;
     }
 
     & .fr-chip-label {
       display: block;
-      padding: 1px 2px 2px;
+      padding: .15rem .25rem;
       font-family: var(--font-mono);
       font-size: var(--text-mono);
       line-height: 1.3;
+      text-align: center;
       white-space: nowrap;
-      color: inherit;
-      font-weight: inherit;
-      z-index: 1;
+      color: var(--dark-text);
+    }
+
+    & .fr-chip-name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      padding: 0 .4rem .35rem;
+      font-family: var(--font-serif);
+      font-size: var(--text-2xs);
+      line-height: 1.3;
+      text-align: center;
+      overflow: hidden;
     }
   }
 
