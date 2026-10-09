@@ -1,21 +1,34 @@
 <script>
+  import { tick } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
+  import { page } from '$app/state';
   import { folioImageName } from './folio.data.js';
-  import { SECTION_CLUSTERS, totals } from './folio-register.data.js';
+  import { SECTION_CLUSTERS, allPages, totals } from './folio-register.data.js';
   import { folioRegisterContent } from './folio-register.content.js';
-  import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
-  import StatGrid from '$lib/components/StatGrid.svelte';
   import Section from '$lib/components/Section.svelte';
   import FolioPreview from './FolioPreview.svelte';
+
+  /** @typedef {(typeof allPages)[number]} RegisterPage */
+  /** @typedef {'all' | 'A' | 'B'} LangFilter */
+  /** @typedef {'s' | 'm' | 'l'} ThumbSize */
 
   const C = $derived(folioRegisterContent(getLocale()));
   const clusters = SECTION_CLUSTERS;
 
   const STATUSES = /** @type {const} */ (['done', 'confirmed', 'partial', 'none', 'lacuna']);
+  const LANGS = /** @type {LangFilter[]} */ (['all', 'A', 'B']);
+  const SIZES = /** @type {ThumbSize[]} */ (['s', 'm', 'l']);
+
+  /** Folios per status — the status cards double as filters, so they count exactly what they select. */
+  const STATUS_COUNT = Object.fromEntries(STATUSES.map(st => [st, allPages.filter(p => p.st === st).length]));
+  const STATUS_CARDS = STATUSES.filter(st => STATUS_COUNT[st] > 0);
 
   const STORAGE_COLLAPSED = 'folioClusterCollapsed';
   const STORAGE_STATUS = 'folioStatusFilter';
+  const STORAGE_LANG = 'folioLangFilter';
+  const STORAGE_SIZE = 'folioThumbSize';
 
   /** @returns {Set<string>} */
   function readCollapsed() {
@@ -26,16 +39,32 @@
     return new SvelteSet();
   }
 
-  /** @returns {string} */
-  function readStatusFilter() {
-    try { return sessionStorage.getItem(STORAGE_STATUS) ?? 'all'; }
-    catch { return 'all'; }
+  /** @param {string} key @param {string} fallback @returns {string} */
+  function readStored(key, fallback) {
+    try { return sessionStorage.getItem(key) ?? fallback; }
+    catch { return fallback; }
+  }
+
+  /** `?lang=A|B` (e.g. from the Language A vs B section) wins over the stored choice. @returns {LangFilter} */
+  function readLangFilter() {
+    const param = page.url.searchParams.get('lang');
+    const value = param === 'A' || param === 'B' ? param : readStored(STORAGE_LANG, 'all');
+    return LANGS.includes(/** @type {LangFilter} */ (value)) ? /** @type {LangFilter} */ (value) : 'all';
+  }
+
+  /** @returns {ThumbSize} */
+  function readSize() {
+    const value = readStored(STORAGE_SIZE, 'm');
+    return SIZES.includes(/** @type {ThumbSize} */ (value)) ? /** @type {ThumbSize} */ (value) : 'm';
   }
 
   let collapsed = $state(readCollapsed());
-  let statusFilter = $state(readStatusFilter());
+  let statusFilter = $state(readStored(STORAGE_STATUS, 'all'));
+  let langFilter = $state(readLangFilter());
+  let size = $state(readSize());
   let search = $state('');
-  /** @type {{ id: string, label: string, st: string } | null} */
+  let toolbarHeight = $state(0);
+  /** @type {RegisterPage | null} */
   let previewPage = $state(null);
   /** @type {HTMLElement | null} */
   let previewAnchor = $state(null);
@@ -48,23 +77,40 @@
   });
 
   $effect(() => {
-    try { sessionStorage.setItem(STORAGE_STATUS, statusFilter); }
-    catch { /* silent */ }
+    try {
+      sessionStorage.setItem(STORAGE_STATUS, statusFilter);
+      sessionStorage.setItem(STORAGE_LANG, langFilter);
+      sessionStorage.setItem(STORAGE_SIZE, size);
+    } catch { /* silent */ }
   });
 
-  const hasActiveFilter = $derived(statusFilter !== 'all' || search.trim() !== '');
+  const query = $derived(search.trim().toLowerCase());
+  const hasActiveFilter = $derived(statusFilter !== 'all' || langFilter !== 'all' || query !== '');
 
-  /** @param {{ id: string, st: string }} p */
+  /** @param {RegisterPage} p */
   function matches(p) {
-    const statusOk = statusFilter === 'all' || p.st === statusFilter;
-    const q = search.trim().toLowerCase();
-    const searchOk = !q || p.id.toLowerCase().includes(q);
-    return statusOk && searchOk;
+    if (statusFilter !== 'all' && p.st !== statusFilter) return false;
+    if (langFilter !== 'all' && p.lang !== langFilter) return false;
+    if (!query) return true;
+    return p.id.toLowerCase().includes(query)
+      || p.name.toLowerCase().includes(query)
+      || p.taxon.toLowerCase().includes(query);
   }
 
-  const matchingTotal = $derived(
-    clusters.reduce((sum, c) => sum + c.pages.filter(matches).length, 0)
+  const matchingTotal = $derived(allPages.filter(matches).length);
+
+  /** Folios the preview can step through, in register order. */
+  const navigable = $derived(
+    clusters.flatMap(c => c.pages
+      .filter(p => p.st !== 'lacuna' && matches(p))
+      .map(p => ({ id: p.id, cluster: c.id })))
   );
+
+  function clearFilters() {
+    statusFilter = 'all';
+    langFilter = 'all';
+    search = '';
+  }
 
   /** @param {string} id */
   function toggleCluster(id) {
@@ -80,12 +126,63 @@
     collapsed = new SvelteSet(clusters.map(c => c.id));
   }
 
+  /** @param {string} id */
+  const chipDomId = (id) => `fr-chip-${id}`;
+
+  /** @param {string} id */
+  async function jumpToCluster(id) {
+    collapsed.delete(id);
+    await tick();
+    document.getElementById(`fr-cluster-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /**
+   * Expands the folio's cluster, scrolls its chip into view and opens the
+   * preview on it — by clicking the chip, so the native popover invoker logic
+   * (open, or re-anchor when already open) stays in one place.
+   * @param {string} id
+   * @param {string} clusterId
+   * @param {ScrollLogicalPosition} block
+   */
+  async function reveal(id, clusterId, block) {
+    collapsed.delete(clusterId);
+    await tick();
+    const chip = document.getElementById(chipDomId(id));
+    if (!chip) return;
+    chip.scrollIntoView({ behavior: 'smooth', block });
+    chip.focus({ preventScroll: true });
+    chip.click();
+  }
+
+  /** @param {-1 | 1} dir */
+  function step(dir) {
+    if (!previewPage || !navigable.length) return;
+    const i = navigable.findIndex(n => n.id === previewPage?.id);
+    const next = navigable[(i + dir + navigable.length) % navigable.length];
+    reveal(next.id, next.cluster, 'nearest');
+  }
+
+  // ← / → flip through the visible folios while the preview is open.
+  $effect(() => {
+    if (!previewOpen) return;
+    /** @param {KeyboardEvent} e */
+    const onKey = (e) => {
+      if (e.target instanceof HTMLInputElement || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(e.key === 'ArrowRight' ? 1 : -1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   /**
    * Chips are native invokers of the preview popover (toggle action). Clicking
    * the open chip again closes it; clicking another chip while it is open
    * cancels the native toggle and just re-anchors it with the new folio.
    * @param {MouseEvent} e
-   * @param {{ id: string, label: string, st: string }} p
+   * @param {RegisterPage} p
    */
   function openPreview(e, p) {
     if (p.st === 'lacuna') return;
@@ -94,60 +191,89 @@
     previewAnchor = /** @type {HTMLElement} */ (e.currentTarget);
   }
 
-  const statItems = $derived([
-    totals.totalDone
-      ? { value: totals.totalDone, label: C.statCards.done, tone: /** @type {const} */ ('gold'), dark: true }
-      : null,
-    { value: totals.totalConfirmed, label: C.statCards.confirmed, tone: /** @type {const} */ ('gold'), dark: true },
-    { value: totals.totalTranscribed, label: C.statCards.partial, valueClass: 'val-partial', dark: true },
-    { value: totals.totalNone, label: C.statCards.none, valueClass: 'val-no', dark: true },
-    totals.totalLacuna
-      ? { value: totals.totalLacuna, label: C.statCards.lacuna, valueClass: 'val-no', dim: true, dark: true }
-      : null,
-  ].filter(item => item !== null));
+  /** @param {RegisterPage} p */
+  const chipTitle = (p) => [
+    p.id,
+    p.st === 'lacuna' ? C.chipTitleLacuna : (tt('status.' + p.st) || C.statCards[p.st]),
+    p.name,
+  ].filter(Boolean).join(' · ');
 </script>
 
-<Section id="folio-register" wide>
-  <div class="fr-lab">
+<Section id="folio-register" full>
+  <div class="fr-lab" style:--fr-toolbar-h="{toolbarHeight}px">
 
-    <!-- ── Progress hero ──────────────────────────────── -->
-    <div class="fr-progress">
-      <div class="fr-pct-hero">
-        <span class="fr-pct-value">{totals.pctAnalyzed.toFixed(1)}&thinsp;%</span>
-        <span class="fr-pct-label">{C.hero.progressLabel}</span>
+    <!-- ── Progress + status filters ──────────────────── -->
+    <div class="fr-head">
+      <div class="fr-progress">
+        <div class="fr-pct-hero">
+          <span class="fr-pct-value">{totals.pctAnalyzed.toFixed(1)}&thinsp;%</span>
+          <span class="fr-pct-label">{C.hero.progressLabel}</span>
+        </div>
+        <div class="fr-global-bar" title={C.hero.progressLabel + ': ' + totals.pctAnalyzed.toFixed(1) + ' %'}>
+          <div class="fpgb-done"      style="width:{totals.pctDone}%"     ></div>
+          <div class="fpgb-confirmed" style="width:{totals.pctConfirmed}%"></div>
+          <div class="fpgb-partial"   style="width:{totals.pctPartial}%"  ></div>
+          <div class="fpgb-tick" style="left:{totals.pctDone + totals.pctConfirmed}%"></div>
+        </div>
+        <div class="fr-bar-labels">
+          <span>0 %</span>
+          <span class="fr-bar-mark" style="left:{totals.pctDone + totals.pctConfirmed}%">{(totals.pctDone + totals.pctConfirmed).toFixed(0)} %</span>
+          <span>100 %</span>
+        </div>
       </div>
-      <div class="fr-global-bar" title={C.hero.progressLabel + ': ' + totals.pctAnalyzed.toFixed(1) + ' %'}>
-        <div class="fpgb-done"      style="width:{totals.pctDone}%"     ></div>
-        <div class="fpgb-confirmed" style="width:{totals.pctConfirmed}%"></div>
-        <div class="fpgb-partial"   style="width:{totals.pctPartial}%"  ></div>
-        <div class="fpgb-tick" style="left:{totals.pctDone + totals.pctConfirmed}%"></div>
-      </div>
-      <div class="fr-bar-labels">
-        <span>0 %</span>
-        <span class="fr-bar-mark" style="left:{totals.pctDone + totals.pctConfirmed}%">{(totals.pctDone + totals.pctConfirmed).toFixed(0)} %</span>
-        <span>100 %</span>
+
+      <div class="fr-status-cards" role="group" aria-label={C.filter.status}>
+        {#each STATUS_CARDS as st (st)}
+          <button
+            class="fr-status-card fr-status-card--{st}"
+            aria-pressed={statusFilter === st}
+            onclick={() => { statusFilter = statusFilter === st ? 'all' : st; }}
+          >
+            <span class="fr-status-value">{STATUS_COUNT[st]}</span>
+            <span class="fr-status-label"><span class="fr-legend-dot fr-legend-dot--{st}"></span>{C.legend[st]}</span>
+          </button>
+        {/each}
       </div>
     </div>
 
-    <!-- ── Stat cards ─────────────────────────────────── -->
-    <StatGrid class="fr-stat-cards" items={statItems} columns={5} compact />
+    <!-- ── Manuscript overview map ────────────────────── -->
+    <nav class="fr-map" aria-label={C.map.label}>
+      {#each clusters as c (c.id)}
+        <div class="fr-map-seg fr-map-seg--{c.hue}" style:flex-grow={c.pages.length}>
+          <button class="fr-map-head" title="{pick(c.label, getLocale())} — {C.map.hint}" onclick={() => jumpToCluster(c.id)}>
+            {#if c.glyph}<span class="fr-map-glyph" aria-hidden="true">{c.glyph}</span>{/if}
+            <span class="fr-map-name">{pick(c.label, getLocale())}</span>
+          </button>
+          <div class="fr-map-cells">
+            {#each c.pages as p (p.id)}
+              <button
+                class="fr-map-cell fr-map-cell--{p.st}"
+                class:fr-map-cell--dimmed={hasActiveFilter && !matches(p)}
+                class:fr-map-cell--current={previewOpen && previewPage?.id === p.id}
+                tabindex="-1"
+                disabled={p.st === 'lacuna' || (hasActiveFilter && !matches(p))}
+                title={chipTitle(p)}
+                aria-label={p.id}
+                onclick={() => reveal(p.id, c.id, 'center')}
+              ></button>
+            {/each}
+          </div>
+        </div>
+      {/each}
+    </nav>
 
-    <!-- ── Filter bar ─────────────────────────────────── -->
-    <div class="fr-filter-bar">
-      <div class="fr-filter-status" role="group" aria-label={C.filter.status}>
-        <button
-          class="fr-filter-btn"
-          class:fr-filter-btn--active={statusFilter === 'all'}
-          onclick={() => { statusFilter = 'all'; }}
-        >{C.filter.all}</button>
-        {#each STATUSES as st (st)}
-          <button
-            class="fr-filter-btn fr-filter-btn--{st}"
-            class:fr-filter-btn--active={statusFilter === st}
-            onclick={() => { statusFilter = statusFilter === st ? 'all' : st; }}
-          >{C.statCards[st]}</button>
+    <!-- ── Sticky toolbar ─────────────────────────────── -->
+    <div class="fr-toolbar" bind:offsetHeight={toolbarHeight}>
+      <div class="fr-seg" role="group" aria-label={C.filter.language}>
+        <span class="fr-seg-label">{C.filter.language}</span>
+        {#each LANGS as lang (lang)}
+          <button aria-pressed={langFilter === lang} onclick={() => { langFilter = lang; }}>
+            {lang === 'all' ? C.filter.all : lang}
+          </button>
         {/each}
       </div>
+      <a class="fr-compare" href={link('/grammar#language-a-b')}>{C.filter.compare}</a>
+
       <input
         class="fr-filter-search"
         type="search"
@@ -155,24 +281,28 @@
         aria-label={C.filter.search}
         bind:value={search}
       >
-      <div class="fr-filter-actions">
+
+      <span class="fr-count" aria-live="polite">{C.filter.count(matchingTotal, allPages.length)}</span>
+      {#if hasActiveFilter}
+        <button class="fr-filter-action" onclick={clearFilters}>{C.filter.clear}</button>
+      {/if}
+
+      <div class="fr-toolbar-end">
+        <div class="fr-seg" role="group" aria-label={C.filter.size}>
+          {#each SIZES as s (s)}
+            <button aria-pressed={size === s} title={C.filter.size} onclick={() => { size = s; }}>{C.filter.sizes[s]}</button>
+          {/each}
+        </div>
         <button class="fr-filter-action" onclick={expandAll}>{C.filter.expandAll}</button>
         <button class="fr-filter-action" onclick={collapseAll}>{C.filter.collapseAll}</button>
       </div>
     </div>
 
-    <!-- ── Legend ─────────────────────────────────────── -->
-    <div class="fr-legend">
-      {#each STATUSES as st (st)}
-        <span class="fr-legend-item"><span class="fr-legend-dot fr-legend-dot--{st}"></span>{C.legend[st]}</span>
-      {/each}
-    </div>
-
     <!-- ── Cluster grid ───────────────────────────────── -->
-    <div class="fr-clusters">
+    <div class="fr-clusters fr-clusters--{size}">
       {#each clusters as c (c.id)}
         {#if !hasActiveFilter || c.pages.some(matches)}
-          <div class="fr-cluster fr-cluster--{c.hue}" class:fr-cluster--collapsed={collapsed.has(c.id)}>
+          <div id="fr-cluster-{c.id}" class="fr-cluster fr-cluster--{c.hue}" class:fr-cluster--collapsed={collapsed.has(c.id)}>
 
             <!-- Cluster header -->
             <button
@@ -197,37 +327,44 @@
             {#if !collapsed.has(c.id)}
               <div class="fr-cluster-body">
                 {#each c.quires as q (q.q)}
-                  <div class="fr-quire-row">
-                    <div class="fr-quire-meta">
-                      <span class="fr-roman">{q.roman}</span>
-                      <span class="fr-fraction">{q.transcribed}/{q.analyzable}</span>
+                  {#if !hasActiveFilter || q.pages.some(matches)}
+                    <div class="fr-quire-row">
+                      <div class="fr-quire-meta">
+                        <span class="fr-roman">{pick(q.label, getLocale())}</span>
+                        <span class="fr-fraction">{q.transcribed}/{q.analyzable}</span>
+                      </div>
+                      <div class="fr-chips">
+                        {#each q.pages as p (p.id)}
+                          <button
+                            id={chipDomId(p.id)}
+                            class="fr-chip fr-chip--{p.st}"
+                            class:fr-chip--dimmed={!matches(p)}
+                            class:fr-chip--current={previewOpen && previewPage?.id === p.id}
+                            disabled={p.st === 'lacuna' || !matches(p)}
+                            tabindex={p.st === 'lacuna' ? -1 : 0}
+                            title={chipTitle(p)}
+                            popovertarget={p.st === 'lacuna' ? undefined : PREVIEW_ID}
+                            aria-expanded={previewOpen && previewPage?.id === p.id}
+                            onclick={(e) => openPreview(e, p)}
+                          >
+                            {#if p.st !== 'lacuna'}
+                              <img
+                                class="fr-chip-img"
+                                src="/folios/thumbs/{folioImageName(p.id)}.webp"
+                                alt=""
+                                loading="lazy"
+                                onerror={(e) => { const img = /** @type {HTMLImageElement} */ (e.target); img.style.display = 'none'; }}
+                              >
+                            {/if}
+                            <span class="fr-chip-label">{p.label}</span>
+                            {#if size === 'l' && p.name}
+                              <span class="fr-chip-name">{p.name}</span>
+                            {/if}
+                          </button>
+                        {/each}
+                      </div>
                     </div>
-                    <div class="fr-chips">
-                      {#each q.pages as p (p.id)}
-                        <button
-                          class="fr-chip fr-chip--{p.st}"
-                          class:fr-chip--dimmed={!matches(p)}
-                          disabled={p.st === 'lacuna' || !matches(p)}
-                          tabindex={p.st === 'lacuna' ? -1 : 0}
-                          title="{p.id} · {p.st === 'lacuna' ? C.chipTitleLacuna : (tt('status.' + p.st) || C.statCards[p.st])}"
-                          popovertarget={p.st === 'lacuna' ? undefined : PREVIEW_ID}
-                          aria-expanded={previewOpen && previewPage?.id === p.id}
-                          onclick={(e) => openPreview(e, p)}
-                        >
-                          {#if p.st !== 'lacuna'}
-                            <img
-                              class="fr-chip-img"
-                              src="/folios/thumbs/{folioImageName(p.id)}.webp"
-                              alt=""
-                              loading="lazy"
-                              onerror={(e) => { const img = /** @type {HTMLImageElement} */ (e.target); img.style.display = 'none'; }}
-                            >
-                          {/if}
-                          <span class="fr-chip-label">{p.label}</span>
-                        </button>
-                      {/each}
-                    </div>
-                  </div>
+                  {/if}
                 {/each}
               </div>
             {/if}
@@ -239,11 +376,11 @@
     {#if hasActiveFilter && matchingTotal === 0}
       <div class="fr-empty">
         <span class="fr-empty-msg">{C.filter.none}</span>
-        <button class="fr-empty-reset" onclick={() => { statusFilter = 'all'; search = ''; }}>{C.filter.clear}</button>
+        <button class="fr-empty-reset" onclick={clearFilters}>{C.filter.clear}</button>
       </div>
     {/if}
 
-    <FolioPreview id={PREVIEW_ID} page={previewPage} anchor={previewAnchor} bind:open={previewOpen} />
+    <FolioPreview id={PREVIEW_ID} page={previewPage} anchor={previewAnchor} bind:open={previewOpen} onStep={step} />
   </div>
 </Section>
 
@@ -261,9 +398,7 @@
   /* ── Progress hero ────────────────────────────────── */
 
   .fr-progress {
-    padding: 0 0 1rem;
-    border-bottom: 1px solid var(--dark-border);
-    margin-bottom: 1.25rem;
+    min-width: 0;
   }
 
   .fr-pct-hero {
@@ -344,61 +479,244 @@
     }
   }
 
-  /* ── Stat cards ───────────────────────────────────── */
 
-  :global(.fr-stat-cards) {
+  /* ── Head: progress + status cards ────────────────── */
+
+  .fr-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.25rem;
     margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--dark-border);
+
+    @media (max-width: 1000px) { grid-template-columns: 1fr; }
   }
 
-  /* ── Filter bar ───────────────────────────────────── */
+  .fr-status-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: .5rem;
+  }
 
-  .fr-filter-bar {
+  .fr-status-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+    padding: .6rem .8rem;
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-md);
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--t-fast), border-color var(--t-fast);
+
+    &:hover { border-color: color-mix(in srgb, var(--dark-text) 30%, transparent); }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    &[aria-pressed='true'] {
+      background: color-mix(in srgb, var(--gold) 16%, var(--dark-surface));
+      border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+    }
+
+    & .fr-status-value {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1;
+      color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+    }
+
+    & .fr-status-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      color: var(--dark-text-dim);
+    }
+
+    &.fr-status-card--partial .fr-status-value,
+    &.fr-status-card--none .fr-status-value { color: var(--dark-text-dim); }
+
+    &.fr-status-card--lacuna .fr-status-value { color: var(--dark-text-mid); }
+  }
+
+  /* ── Manuscript overview map ──────────────────────── */
+
+  .fr-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .35rem;
+    margin-bottom: 1rem;
+  }
+
+  .fr-map-seg {
+    flex: 1 1 0;
+    min-width: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+
+    --seg-accent: var(--dark-border);
+
+    &.fr-map-seg--green  { --seg-accent: color-mix(in srgb, var(--green)  70%, var(--dark-text)); }
+    &.fr-map-seg--blue   { --seg-accent: color-mix(in srgb, var(--blue)   65%, var(--dark-text)); }
+    &.fr-map-seg--violet { --seg-accent: color-mix(in srgb, var(--violet) 65%, var(--dark-text)); }
+    &.fr-map-seg--gold   { --seg-accent: color-mix(in srgb, var(--gold)   80%, var(--dark-text)); }
+    &.fr-map-seg--red    { --seg-accent: color-mix(in srgb, var(--red)    70%, var(--dark-text)); }
+    &.fr-map-seg--teal   { --seg-accent: color-mix(in srgb, var(--teal)   70%, var(--dark-text)); }
+  }
+
+  .fr-map-head {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    min-width: 0;
+    padding: 0 0 .2rem;
+    border: none;
+    border-bottom: 2px solid var(--seg-accent);
+    background: transparent;
+    color: var(--dark-text-dim);
+    font-family: var(--font-smallcaps);
+    font-size: var(--text-2xs);
+    letter-spacing: .06em;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--t-fast);
+
+    &:hover,
+    &:focus-visible { color: var(--dark-text); }
+
+    & .fr-map-glyph { flex-shrink: 0; opacity: .8; }
+
+    & .fr-map-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .fr-map-cells {
+    display: flex;
+    gap: 1px;
+    height: 1.75rem;
+  }
+
+  .fr-map-cell {
+    flex: 1 1 0;
+    min-width: 2px;
+    padding: 0;
+    border: none;
+    border-radius: 1px;
+    cursor: pointer;
+    transition: opacity var(--t-norm), transform var(--t-fast), background var(--t-fast);
+
+    &:hover:not(:disabled) {
+      transform: scaleY(1.25);
+      background: var(--dark-text);
+    }
+
+    &:disabled { cursor: default; }
+
+    &.fr-map-cell--done      { background: var(--gold); }
+    &.fr-map-cell--confirmed { background: color-mix(in srgb, var(--gold) 60%, var(--dark-surface)); }
+    &.fr-map-cell--partial   { background: color-mix(in srgb, var(--gold) 22%, var(--dark-surface)); }
+    &.fr-map-cell--none      { background: color-mix(in srgb, var(--dark-text) 8%, var(--dark-surface)); }
+    &.fr-map-cell--lacuna    { background: transparent; outline: 1px dashed var(--dark-border); outline-offset: -1px; }
+
+    &.fr-map-cell--dimmed { opacity: .15; }
+
+    &.fr-map-cell--current {
+      background: var(--dark-text);
+      transform: scaleY(1.25);
+    }
+  }
+
+  /* ── Sticky toolbar ───────────────────────────────── */
+
+  .fr-toolbar {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: var(--z-sticky);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .6rem;
-    padding: .6rem .75rem;
+    gap: .5rem .75rem;
+    padding: .55rem .75rem;
+    margin-bottom: .75rem;
     background: var(--dark-surface);
     border: 1px solid var(--dark-border);
     border-radius: var(--radius-md);
-    margin-bottom: .6rem;
+    box-shadow: var(--shadow-md);
   }
 
-  .fr-filter-status {
+  .fr-toolbar-end {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px;
+    align-items: center;
+    gap: .5rem;
+    margin-left: auto;
   }
 
-  .fr-filter-btn {
+  .fr-seg {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+
+    & .fr-seg-label {
+      padding: 2px 8px 2px 10px;
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .05em;
+      color: var(--dark-text-mid);
+    }
+
+    & button {
+      min-width: 2rem;
+      padding: 2px 10px;
+      border: none;
+      background: transparent;
+      color: var(--dark-text-mid);
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      cursor: pointer;
+      transition: background var(--t-fast), color var(--t-fast);
+
+      &:hover { color: var(--dark-text); }
+
+      &[aria-pressed='true'] {
+        color: var(--dark-text);
+        background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
+      }
+    }
+
+    & > * + * { border-left: 1px solid var(--dark-border); }
+  }
+
+  .fr-compare {
     font-family: var(--font-smallcaps);
     font-size: var(--text-xs);
     letter-spacing: .05em;
-    padding: 2px 10px;
-    border: 1px solid var(--dark-border);
-    background: transparent;
-    color: var(--dark-text-mid);
-    cursor: pointer;
-    border-radius: var(--radius-full);
-    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    color: color-mix(in srgb, var(--gold) 75%, var(--dark-text));
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--t-fast);
 
-    &:hover { color: var(--dark-text); border-color: color-mix(in srgb, var(--dark-text) 30%, transparent); }
-
-    &.fr-filter-btn--active {
-      color: var(--dark-text);
-      background: color-mix(in srgb, var(--dark-text) 10%, transparent);
-      border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-    }
-
-    &.fr-filter-btn--done.fr-filter-btn--active      { border-color: color-mix(in srgb, var(--gold) 70%, transparent); }
-    &.fr-filter-btn--confirmed.fr-filter-btn--active { border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
-    &.fr-filter-btn--partial.fr-filter-btn--active   { border-color: color-mix(in srgb, var(--gold) 35%, transparent); border-style: dashed; }
-    &.fr-filter-btn--none.fr-filter-btn--active      { border-color: var(--dark-border); }
-    &.fr-filter-btn--lacuna.fr-filter-btn--active    { border-color: var(--dark-border); border-style: dashed; }
+    &:hover { color: var(--dark-text); }
   }
 
   .fr-filter-search {
-    flex: 1 1 12rem;
+    flex: 1 1 14rem;
     min-width: 9rem;
     font-family: var(--font-mono);
     font-size: var(--text-mono);
@@ -412,10 +730,11 @@
     &:focus { outline: none; border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
   }
 
-  .fr-filter-actions {
-    display: flex;
-    gap: 3px;
-    margin-left: auto;
+  .fr-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    color: var(--dark-text-dim);
+    white-space: nowrap;
   }
 
   .fr-filter-action {
@@ -423,6 +742,7 @@
     font-size: var(--text-mono);
     padding: 2px 8px;
     border: 1px solid var(--dark-border);
+    border-radius: var(--radius-sm);
     background: transparent;
     color: var(--dark-text-mid);
     cursor: pointer;
@@ -431,24 +751,7 @@
     &:hover { color: var(--dark-text); border-color: color-mix(in srgb, var(--dark-text) 30%, transparent); }
   }
 
-  /* ── Legend ───────────────────────────────────────── */
-
-  .fr-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .4rem 1rem;
-    padding: .45rem .25rem;
-    margin-bottom: .75rem;
-  }
-
-  .fr-legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    color: var(--dark-text-mid);
-  }
+  /* ── Status dots (status cards) ───────────────────── */
 
   .fr-legend-dot {
     width: 9px;
@@ -466,13 +769,19 @@
   /* ── Clusters ─────────────────────────────────────── */
 
   .fr-clusters {
+    --fr-chip-min: 7.5rem;
+
     display: flex;
     flex-direction: column;
     gap: .5rem;
     margin-bottom: 1rem;
+
+    &.fr-clusters--s { --fr-chip-min: 5rem; }
+    &.fr-clusters--l { --fr-chip-min: 11rem; }
   }
 
   .fr-cluster {
+    scroll-margin-top: calc(var(--nav-h) + var(--fr-toolbar-h, 0px) + .5rem);
     border: 1px solid var(--dark-border);
     border-left: 3px solid transparent;
     border-radius: var(--radius-md);
@@ -614,7 +923,7 @@
 
   .fr-chips {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--fr-chip-min), 1fr));
     gap: .5em;
   }
 
@@ -630,6 +939,18 @@
     border: 1px solid transparent;
     border-radius: var(--radius-md);
     overflow: hidden;
+    scroll-margin-block: calc(var(--nav-h) + var(--fr-toolbar-h, 0px) + .5rem) .5rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    &.fr-chip--current {
+      outline: 2px solid color-mix(in srgb, var(--gold) 80%, var(--dark-text));
+      outline-offset: 2px;
+      transform: translateY(-3px);
+    }
 
     &:hover:not(:disabled) { transform: translateY(-3px); z-index: 1; }
 
@@ -687,6 +1008,21 @@
       z-index: 0;
     }
 
+    & .fr-chip-name {
+      display: block;
+      width: 100%;
+      padding: 0 .4rem .3rem;
+      font-family: var(--font-serif);
+      font-size: var(--text-2xs);
+      line-height: 1.3;
+      color: var(--dark-text-dim);
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
     & .fr-chip-label {
       display: block;
       padding: 1px 2px 2px;
@@ -741,5 +1077,7 @@
     .fr-cluster-range { display: none; }
 
     .fr-cluster-bar { max-width: none; }
+
+    .fr-toolbar-end { margin-left: 0; }
   }
 </style>

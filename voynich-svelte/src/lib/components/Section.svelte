@@ -14,6 +14,7 @@
 	 * @property {string} [paddingTop]
 	 * @property {string} [paddingBottom]
 	 * @property {boolean} [wide] - raise the inner-content cap from 1200px to min(96vw, 1600px)
+	 * @property {boolean} [full] - drop the inner-content cap entirely (full viewport width minus the section gutter)
 	 * @property {string} [class]
 	 * @property {import('svelte').Snippet} [children]
 	 */
@@ -30,6 +31,7 @@
 		paddingTop,
 		paddingBottom,
 		wide = false,
+		full = false,
 		class: className = '',
 		children,
 	} = $props();
@@ -59,7 +61,7 @@
 	style:padding-bottom={paddingBottom}
 	style:background={background}
 >
-	<div class="section-inner {className}" class:wide>
+	<div class="section-inner {className}" class:wide class:full>
 		{#if title}
 			<div class="section-heading" class:left={position === 'left'}>
 				<h2 class="section-title">

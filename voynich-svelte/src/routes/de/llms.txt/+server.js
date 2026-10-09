@@ -111,7 +111,7 @@ export function GET({ url }) {
 		pick(M.resources),
 		`- [${pick(M.grammarRules)()}](${origin}${link('/grammar')}#grammar-rules)`,
 		`- [${pick(M.backtestRes)()}](${origin}${link('/validation')}#backwards-test)`,
-		`- [${pick(M.languageA)}](${origin}${link('/folios')}#language-a)`,
+		`- [${pick(M.languageA)}](${origin}${link('/grammar')}#language-a-b)`,
 		'',
 		pick(M.openProblems),
 		...OPEN_PROBLEMS.map(p => `- ${p.title} (${p.severity}): ${p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}`),

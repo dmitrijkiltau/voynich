@@ -4,6 +4,7 @@
 	import PageShell from '$lib/components/PageShell.svelte';
 	import GrammarRulesSection from '$lib/components/sections/grammar/GrammarRulesSection.svelte';
 	import GrammarSection from '$lib/components/sections/grammar/GrammarSection.svelte';
+	import LanguageComparisonSection from '$lib/components/sections/grammar/LanguageComparisonSection.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
 	const navItems = $derived(getSectionNavItems(getLocale(), '/grammar'));
@@ -28,4 +29,5 @@
 >
 	<GrammarSection />
 	<GrammarRulesSection />
+	<LanguageComparisonSection />
 </PageShell>

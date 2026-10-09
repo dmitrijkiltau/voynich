@@ -36,7 +36,7 @@
    Section.svelte applies this to its own .section-inner; raw
    `<section class="section">` blocks should wrap their content in a
    matching .section-inner. Add `.wide` to raise the cap to
-   min(96vw, 1600px) instead of 1200px. */
+   min(96vw, 1600px) instead of 1200px, or `.full` to drop it. */
 
 .section-inner {
 	max-width: 1200px;
@@ -44,6 +44,10 @@
 
 	&.wide {
 		max-width: min(96vw, 1600px);
+	}
+
+	&.full {
+		max-width: none;
 	}
 }
 

@@ -7,7 +7,8 @@
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar.data.js';
 	import { GRAMMAR_DETAIL } from './grammar-detail.data.js';
 	import { GRAMMAR_CONTENT as C } from './grammar.content.js';
-	import { RULES } from './grammar-rules.data.js';
+	import { linkifyRules } from './rule-links.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ id: 'prefix' | 'suffix' | 'schemata', label: string, count: number }[]} */
 	const TABS = [
@@ -52,22 +53,6 @@
 			?? (row.ex_eva && row.ex_heb ? { eva: row.ex_eva, heb: row.ex_heb, de: row.de ?? '' } : null);
 		return { short, example, stats: ov?.stats ?? [], content: ov?.content ?? rest };
 	}
-
-	const RULE_IDS = new Set(RULES.map((/** @type {{ id: string }} */ r) => r.id));
-
-	/**
-	 * Turns rule-code mentions (e.g. "R45", "R52a") into links to their
-	 * detail page — only for known ids, so an unrecognized "R…" token is
-	 * left as plain text rather than becoming a dead link.
-	 * @param {string} [text]
-	 * @returns {string}
-	 */
-	function linkifyRules(text) {
-		if (!text) return '';
-		return text.replace(/\bR\d+[a-z]?\b/g, (id) =>
-			RULE_IDS.has(id) ? `<a class="rule-link" href="/grammatik/${id}">${id}</a>` : id
-		);
-	}
 </script>
 
 <section class="section" id="grammar">
@@ -93,7 +78,7 @@
 						<summary>
 							<div class="cell cell-eva"><Eva>{row.eva}</Eva></div>
 							<div class="cell cell-heb"><span class="heb-sm">{row.heb}</span></div>
-							<div class="cell cell-fn">{@html linkifyRules(detail.short)}</div>
+							<div class="cell cell-fn">{@html linkifyRules(detail.short, getLocale())}</div>
 							<div class="cell cell-ex">{#if row.ex_eva}<Eva>{row.ex_eva}</Eva>{:else}—{/if}</div>
 							<div class="cell cell-conf"><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'} title={starRating(row.confidenceStars)}>{toStars(row.confidenceStars)}</span></div>
 						</summary>
@@ -111,7 +96,7 @@
 								</div>
 							{/if}
 							{#if detail.content}
-								<div class="detail-content">{@html linkifyRules(detail.content)}</div>
+								<div class="detail-content">{@html linkifyRules(detail.content, getLocale())}</div>
 							{/if}
 							{#if detail.example}
 								<div class="detail-example-col">
@@ -173,7 +158,7 @@
 					<div class="row row-static">
 						<div class="cell cell-eva"><Eva>{row.eva}</Eva></div>
 						<div class="cell cell-heb"><span class="heb-sm">{row.heb}</span></div>
-						<div class="cell cell-fn">{@html linkifyRules(row.fn)}</div>
+						<div class="cell cell-fn">{@html linkifyRules(row.fn, getLocale())}</div>
 						<div class="cell cell-conf"><span class={isConf5(row.confidenceStars) ? 'conf5' : 'conf'} title={starRating(row.confidenceStars)}>{toStars(row.confidenceStars)}</span></div>
 					</div>
 				{/each}

@@ -20,9 +20,10 @@
    *   page: { id: string, label: string, st: string } | null,
    *   anchor: HTMLElement | null,
    *   open?: boolean,
+   *   onStep?: (dir: -1 | 1) => void,
    * }}
    */
-  let { id, page, anchor, open = $bindable(false) } = $props();
+  let { id, page, anchor, open = $bindable(false), onStep } = $props();
 
   /** @type {HTMLDivElement | null} */
   let popoverEl = $state(null);
@@ -139,6 +140,12 @@
       <div class="fp-head">
         <span class="fp-id">{page.id}</span>
         <span class="fp-status fp-status--{page.st}">{statusLabel}</span>
+        {#if onStep}
+          <span class="fp-step">
+            <button type="button" aria-label={tt('folio.preview.prev')} title={tt('folio.preview.prev')} onclick={() => onStep(-1)}>‹</button>
+            <button type="button" aria-label={tt('folio.preview.next')} title={tt('folio.preview.next')} onclick={() => onStep(1)}>›</button>
+          </span>
+        {/if}
       </div>
 
       {#if plantName || botanicalId}
@@ -262,6 +269,34 @@
     &.fp-status--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border-color: var(--dark-border); border-style: dashed; color: var(--dark-text-dim); }
     &.fp-status--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border-color: var(--dark-border); color: var(--dark-text-dim); }
     &.fp-status--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border-color: var(--dark-border); color: var(--dark-text-mid); }
+  }
+
+  .fp-step {
+    display: inline-flex;
+    gap: 2px;
+    margin-left: auto;
+
+    & button {
+      display: grid;
+      place-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      padding: 0;
+      border: 1px solid var(--dark-border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--dark-text-dim);
+      font-size: var(--text-base);
+      line-height: 1;
+      cursor: pointer;
+      transition: color var(--t-fast), border-color var(--t-fast);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--dark-text);
+        border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+      }
+    }
   }
 
   .fp-ident {

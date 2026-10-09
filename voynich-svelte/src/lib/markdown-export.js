@@ -3,7 +3,7 @@ import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PA
 import { TESTED } from './components/sections/validierung/backtest.data.js';
 import { runChecks, deriveCheckCorpus } from './components/sections/validierung/backtest.runner.js';
 import { CLASSES } from './components/sections/methodology/word-classes.data.js';
-import { COMPARISON } from './components/sections/folios/language-a.data.js';
+import { CONCLUSION, comparisonRows } from './components/sections/grammar/language-comparison.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
@@ -469,12 +469,15 @@ export function generateMarkdown(locale = 'de') {
   // ── XI. Sprache A ──────────────────────────────────────────────
   h(2, `XI. ${L.languageATitle(STATS.foliosA)}`);
   line();
-  for (const c of COMPARISON) {
+  line(`**${pick(CONCLUSION.verdict, locale)}** ${pick(CONCLUSION.summary, locale)} ${pick(CONCLUSION.unity, locale)}`);
+  line();
+  for (const c of comparisonRows(locale)) {
     h(3, L.comparisonEntryTitle(c.feature));
     line();
     line(`- **${L.colFeature}:** ${c.feature}`);
-    line(`- **${L.colLangB}:** ${c.langB}`);
     line(`- **${L.colLangA}:** ${c.langA}`);
+    line(`- **${L.colLangB}:** ${c.langB}`);
+    if (c.note) line(`- ${c.note}`);
     line();
   }
   for (const f of LANG_A_FOLIOS) {

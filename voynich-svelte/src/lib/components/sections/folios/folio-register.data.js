@@ -50,8 +50,27 @@ export const ST_LABEL = /** @type {Record<string,string>} */ ({
   lacuna:    'nicht erhalten',
 });
 
+/**
+ * One folio as the register shows it: status plus the few facts the register
+ * filters and searches by (Currier language, identified plant/content).
+ * @param {string} pageId
+ * @returns {{ id: string, label: string, st: string, lang: 'A' | 'B' | null, name: string, taxon: string }}
+ */
+function registerPage(pageId) {
+  const data = LACUNA.has(pageId) ? null : getFolioData(pageId);
+  const lang = data?.languageClass;
+  return {
+    id:    pageId,
+    label: pageId.slice(1),
+    st:    st(pageId),
+    lang:  lang === 'A' || lang === 'B' ? lang : null,
+    name:  data?.analysis?.contentLabel ?? '',
+    taxon: data?.analysis?.botanicalId ?? '',
+  };
+}
+
 export const quires = FOLIO_PAGES.map((q, i) => {
-  const pages      = q.pages.map(p => ({ id: p, label: p.slice(1), st: st(p) }));
+  const pages      = q.pages.map(registerPage);
   const done       = pages.filter(p => p.st === 'done').length;
   const confirmed  = pages.filter(p => p.st === 'confirmed').length;
   const partial    = pages.filter(p => p.st === 'partial').length;
@@ -98,6 +117,14 @@ export const totals = (() => {
 
 /** Flat list of every folio page with its derived status. */
 export const allPages = quires.flatMap(q => q.pages);
+
+/** Folio and first-analysis counts per Currier language. */
+export const LANGUAGE_TOTALS = Object.fromEntries(
+  /** @type {const} */ (['A', 'B']).map(lang => {
+    const pages = allPages.filter(p => p.lang === lang);
+    return [lang, { total: pages.length, analyzed: pages.filter(p => p.st === 'done' || p.st === 'confirmed').length }];
+  })
+);
 
 /**
  * The manuscript divided into section clusters (Herbal, Astronomical, Zodiac,

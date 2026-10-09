@@ -9,10 +9,7 @@ import { linkFor } from '$lib/i18n/link.js';
 const NAV_TREE_RAW = [
 	{ labelKey: 'nav.home', href: '/' },
 	{
-		labelKey: 'nav.folios', href: '/folios', match: '/folio', children: [
-			{ labelKey: 'nav.folio-register', href: '/folios#folio-register' },
-			{ labelKey: 'nav.language-a', href: '/folios#language-a' },
-		],
+		labelKey: 'nav.folios', href: '/folios', match: '/folio',
 	},
 	{
 		labelKey: 'nav.lexicon', href: '/lexicon', children: [
@@ -26,6 +23,7 @@ const NAV_TREE_RAW = [
 		labelKey: 'nav.grammar', href: '/grammar', children: [
 			{ labelKey: 'nav.grammar-grammar', href: '/grammar#grammar' },
 			{ labelKey: 'nav.grammar-rules', href: '/grammar#grammar-rules' },
+			{ labelKey: 'nav.grammar-languages', href: '/grammar#language-a-b' },
 		],
 	},
 	{

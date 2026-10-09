@@ -4,7 +4,6 @@
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import FolioRegisterSection from '$lib/components/sections/folios/FolioRegisterSection.svelte';
-  import LanguageASection from '$lib/components/sections/folios/LanguageASection.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
 	const navItems = $derived(getSectionNavItems(getLocale(), '/folios'));
@@ -30,5 +29,4 @@
 	})}
 >
 	<FolioRegisterSection />
-	<LanguageASection />
 </PageShell>

@@ -3,7 +3,7 @@ import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PA
 import { TESTED } from './components/sections/validierung/backtest.data.js';
 import { runChecks } from './components/sections/validierung/backtest.runner.js';
 import { CLASSES } from './components/sections/methodology/word-classes.data.js';
-import { COMPARISON } from './components/sections/folios/language-a.data.js';
+import { comparisonRows } from './components/sections/grammar/language-comparison.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
@@ -103,7 +103,7 @@ export function buildDocumentData(locale = 'de') {
       note: ref.note || null,
     })),
     classes: CLASSES,
-    comparison: COMPARISON,
+    comparison: comparisonRows(locale),
     langAFolios: LANG_A_FOLIOS,
     starTypes: STAR_TYPES,
     starFolios: STAR_FOLIOS,

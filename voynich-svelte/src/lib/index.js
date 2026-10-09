@@ -4,7 +4,7 @@ import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from './compon
 import { FOLIO_PAGES, LACUNA } from './components/sections/folios/folio.data.js';
 import { totals as _folioTotals } from './components/sections/folios/folio-register.data.js';
 import { RULES as _RAW_RULES, RETIRED_RULES } from './components/sections/grammar/grammar-rules.data.js';
-import { COMPARISON, CONCLUSION } from './components/sections/folios/language-a.data.js';
+import { COMPARISON, CONCLUSION } from './components/sections/grammar/language-comparison.data.js';
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
