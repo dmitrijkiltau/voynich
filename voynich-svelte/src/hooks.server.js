@@ -33,7 +33,7 @@ const OLD_ROOT_REDIRECTS = [
 const KNOWN_PAGE_PREFIXES = [
 	'/folios', '/lexicon', '/lexikon', '/grammar', '/grammatik',
 	'/methodology', '/methodik', '/validation', '/validierung',
-	'/decipherment-system', '/voynich-entzifferungssystem', '/api', '/folio',
+	'/decipherment-system', '/voynich-entzifferungssystem', '/api', '/folio', '/bifolio',
 ];
 const KNOWN_PAGE_EXACT = [
 	'/api.md', '/validation.md', '/validierung.md',

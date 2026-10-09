@@ -4,7 +4,7 @@
   import ChipsSection from '../../ChipsSection.svelte';
   import RuleButton from '../../RuleButton.svelte';
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
-  import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
   import { folioDetailContent } from './folio-detail.content.js';
 
@@ -134,7 +134,13 @@
       <dl class="detail-list">
         {#each codicology as [label, value] (label)}
           <dt>{label}</dt>
-          <dd>{value}</dd>
+          <dd>
+            {#if label === C.fields.bifolio && folioData?.bifolio?.id}
+              <a class="inline-link" href={link(`/bifolio/${folioData.bifolio.id}?page=${folioId}`)} title={tt('folio.bifolio')}>{value} →</a>
+            {:else}
+              {value}
+            {/if}
+          </dd>
         {/each}
       </dl>
     </section>
@@ -330,6 +336,14 @@
       }
 
       & em { font-style: italic; }
+    }
+
+    & .inline-link {
+      color: var(--dark-text);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+
+      &:hover { color: white; border-bottom-color: var(--gold); }
     }
 
     & .transcribers {

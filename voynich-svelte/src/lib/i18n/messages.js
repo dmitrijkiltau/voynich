@@ -120,6 +120,19 @@ export const MESSAGES = {
 	},
 	'folio.title': { en: 'Folio {id} · {brand}', de: 'Folio {id} · {brand}' },
 	'folio.preview.open': { en: 'Open folio', de: 'Folio öffnen' },
+	'folio.bifolio': { en: 'Bifolio view (recto, verso, sheet)', de: 'Bifolio-Ansicht (recto, verso, Bogen)' },
+
+	// ── Bifolio page ─────────────────────────────────────────────
+	'bifolio.title': { en: 'Bifolio {id} ({leaves}) · {brand}', de: 'Bifolio {id} ({leaves}) · {brand}' },
+	'bifolio.meta.desc': {
+		en: 'Voynich manuscript bifolio {id} ({leaves}) — both leaves recto and verso, the unfolded sheet, and its reading order under current codicological hypotheses.',
+		de: 'Voynich-Manuskript Bifolio {id} ({leaves}) — beide Blätter recto und verso, der aufgefaltete Bogen und seine Lesefolge nach aktuellen kodikologischen Hypothesen.',
+	},
+	'bifolio.turnLeaf': { en: 'Turn leaf {leaf}', de: 'Blatt {leaf} wenden' },
+	'bifolio.opening': { en: 'Opening {n} of {total}', de: 'Öffnung {n} von {total}' },
+	'bifolio.skipped': { en: '{n} openings of other bifolios', de: '{n} Öffnungen anderer Bifolios' },
+	'bifolio.quire.aria': { en: 'Quire diagram {quire}', de: 'Lagendiagramm {quire}' },
+	'bifolio.quire.position': { en: 'Bifolio {n} of {total} in this quire', de: 'Bifolio {n} von {total} in dieser Lage' },
 
 	// ── Folio image viewer ───────────────────────────────────────
 	'viewer.loading': { en: 'Loading image …', de: 'Lade Bild …' },

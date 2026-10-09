@@ -4,7 +4,7 @@
   import { MediaQuery } from 'svelte/reactivity';
   import { LACUNA, STATS } from '$lib';
   import { deriveStatus } from '$lib/eva-utils.js';
-  import { tt } from '$lib/i18n/locale.svelte.js';
+  import { link, tt } from '$lib/i18n/locale.svelte.js';
   import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
   import { ruleCards } from '$lib/rule-cards.svelte.js';
   import Button from '$lib/components/Button.svelte';
@@ -44,6 +44,9 @@
 
   const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
   const imageUrl = $derived(`/folios/images/${folioImageName(data.folioId)}.webp`);
+  const bifolioHref = $derived(
+    data.folioData?.bifolio?.id ? link(`/bifolio/${data.folioData.bifolio.id}?page=${data.folioId}`) : null,
+  );
 
   /* ── Consensus overlay ───────────────── */
 
@@ -128,6 +131,16 @@
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
     </Button>
+    {#if bifolioHref}
+      <Button
+        variant="ghost" size="icon" shape="square"
+        href={bifolioHref}
+        title={tt('folio.bifolio')}
+        aria-label={tt('folio.bifolio')}
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+      </Button>
+    {/if}
   </FolioImageViewer>
 
   {#if compact.current}

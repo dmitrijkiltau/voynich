@@ -36,6 +36,15 @@ export const LACUNA = new Set([
   'f97r', 'f97v', 'f98r', 'f98v',
 ]);
 
+// Bifolios lost as a whole sheet inside a surviving quire (no folio JSON).
+// Only used to draw the original quire structure; leaves listed outer → inner.
+export const LOST_BIFOLIOS = [
+  { q: 'q08', leaves: ['f59', 'f64'] },
+  { q: 'q08', leaves: ['f60', 'f63'] },
+  { q: 'q08', leaves: ['f61', 'f62'] },
+  { q: 'q20', leaves: ['f109', 'f110'] },
+];
+
 // Foldout pages share one scan per photographed panel spread, so their image
 // file name differs from the page slug. Pages listed here map to that scan;
 // all other pages use `/folios/{images,thumbs}/<folioSlug>.webp` directly.
