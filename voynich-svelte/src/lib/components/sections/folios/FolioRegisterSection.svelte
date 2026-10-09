@@ -37,6 +37,10 @@
   let search = $state('');
   /** @type {{ id: string, label: string, st: string } | null} */
   let previewPage = $state(null);
+  /** @type {HTMLElement | null} */
+  let previewAnchor = $state(null);
+  let previewOpen = $state(false);
+  const PREVIEW_ID = 'folio-preview';
 
   $effect(() => {
     try { sessionStorage.setItem(STORAGE_COLLAPSED, JSON.stringify([...collapsed])); }
@@ -76,10 +80,18 @@
     collapsed = new SvelteSet(clusters.map(c => c.id));
   }
 
-  /** @param {{ id: string, label: string, st: string }} p */
-  function openPreview(p) {
+  /**
+   * Chips are native invokers of the preview popover (toggle action). Clicking
+   * the open chip again closes it; clicking another chip while it is open
+   * cancels the native toggle and just re-anchors it with the new folio.
+   * @param {MouseEvent} e
+   * @param {{ id: string, label: string, st: string }} p
+   */
+  function openPreview(e, p) {
     if (p.st === 'lacuna') return;
+    if (previewOpen && previewPage?.id !== p.id) e.preventDefault();
     previewPage = p;
+    previewAnchor = /** @type {HTMLElement} */ (e.currentTarget);
   }
 
   const statItems = $derived([
@@ -95,7 +107,7 @@
   ].filter(item => item !== null));
 </script>
 
-<Section id="folio-register">
+<Section id="folio-register" wide>
   <div class="fr-lab">
 
     <!-- ── Progress hero ──────────────────────────────── -->
@@ -198,7 +210,9 @@
                           disabled={p.st === 'lacuna' || !matches(p)}
                           tabindex={p.st === 'lacuna' ? -1 : 0}
                           title="{p.id} · {p.st === 'lacuna' ? C.chipTitleLacuna : (tt('status.' + p.st) || C.statCards[p.st])}"
-                          onclick={() => openPreview(p)}
+                          popovertarget={p.st === 'lacuna' ? undefined : PREVIEW_ID}
+                          aria-expanded={previewOpen && previewPage?.id === p.id}
+                          onclick={(e) => openPreview(e, p)}
                         >
                           {#if p.st !== 'lacuna'}
                             <img
@@ -229,9 +243,7 @@
       </div>
     {/if}
 
-    {#if previewPage}
-      <FolioPreview page={previewPage} onClose={() => { previewPage = null; }} />
-    {/if}
+    <FolioPreview id={PREVIEW_ID} page={previewPage} anchor={previewAnchor} bind:open={previewOpen} />
   </div>
 </Section>
 
@@ -601,8 +613,8 @@
   /* ── Folio chips ──────────────────────────────────── */
 
   .fr-chips {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
     gap: .5em;
   }
 
@@ -611,7 +623,7 @@
     display: inline-flex;
     flex-direction: column;
     align-items: center;
-    width: 131px;
+    min-width: 0;
     padding: 0;
     cursor: pointer;
     transition: transform var(--t-fast), box-shadow var(--t-fast), opacity var(--t-norm);

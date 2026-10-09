@@ -1,94 +1,246 @@
 <script>
-  import Dialog from '$lib/components/Dialog.svelte';
   import { folioSlug } from '$lib/eva-utils.js';
   import { folioImageName } from './folio.data.js';
   import { getFolioPageData, REGISTER_LABEL } from './folio-register.data.js';
-  import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+  import { folioDetailContent } from './folio-detail.content.js';
+  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
+  import { STAR_COUNT } from '$lib/star-utils.js';
+
+  const GAP = 8;
+  const VIEWPORT_MARGIN = 8;
 
   /**
+   * Native `popover="auto"` anchored next to the clicked folio chip. The chips
+   * are its invokers (`popovertarget={id}`), so clicking another chip is not a
+   * light dismiss — the content just swaps and the popover moves.
+   *
    * @type {{
-   *   page: { id: string, label: string, st: string },
-   *   onClose?: () => void,
+   *   id: string,
+   *   page: { id: string, label: string, st: string } | null,
+   *   anchor: HTMLElement | null,
+   *   open?: boolean,
    * }}
    */
-  let { page, onClose } = $props();
+  let { id, page, anchor, open = $bindable(false) } = $props();
 
-  const data = $derived(getFolioPageData(page.id));
-  const slug = $derived(folioSlug(page.id));
-  const imageUrl = $derived(`/folios/images/${folioImageName(page.id)}.webp`);
+  /** @type {HTMLDivElement | null} */
+  let popoverEl = $state(null);
+
+  const F = $derived(folioDetailContent(getLocale()).fields);
+
+  const data = $derived(page ? getFolioPageData(page.id) : null);
+  const slug = $derived(page ? folioSlug(page.id) : '');
+  const imageUrl = $derived(page ? `/folios/images/${folioImageName(page.id)}.webp` : '');
+  const statusLabel = $derived(page ? (tt('status.' + page.st) || page.st) : '');
+  const href = $derived(link('/folio/' + slug));
+  const bifolioHref = $derived(data?.bifolio?.id ? link(`/bifolio/${data.bifolio.id}?page=${page?.id}`) : '');
+
+  // Identification — only analyzed folios carry it.
   const plantName = $derived(data?.analysis?.contentLabel ?? '');
-  const register = $derived(
-    data?.registerType ? pick(REGISTER_LABEL[data.registerType] ?? data.registerType, getLocale()) : ''
-  );
+  const botanicalId = $derived(data?.analysis?.botanicalId ?? '');
   const stars = $derived(data?.analysis?.confidenceStars ?? 0);
-  const statusLabel = $derived(tt('status.' + page.st) || page.st);
-  const href = $derived('/folio/' + slug);
+
+  // Codicological facts — available for (nearly) every transcribed folio.
+  const subjectKey = $derived(data?.registerType ?? data?.subject ?? '');
+  const subject = $derived(subjectKey ? pick(REGISTER_LABEL[subjectKey] ?? subjectKey, getLocale()) : '');
+  const language = $derived(
+    [
+      data?.languageClass ? tt('folioDetail.currier', { class: data.languageClass }) : '',
+      data?.writerHand ? tt('folio.preview.hand', { n: data.writerHand }) : '',
+    ].filter(Boolean).join(' · ')
+  );
+  const quire = $derived(
+    [data?.quire?.beinecke, data?.bifolio?.id].filter(Boolean).join(' · ')
+  );
+  const text = $derived.by(() => {
+    const keys = Object.keys(data?.transcriptions?.paragraphs ?? {});
+    const paragraphs = keys.filter(k => k.startsWith('P')).length;
+    const labels = keys.filter(k => k.startsWith('L')).length;
+    return [
+      paragraphs ? tt(paragraphs === 1 ? 'folio.preview.paragraph' : 'folio.preview.paragraphs', { n: paragraphs }) : '',
+      labels ? tt(labels === 1 ? 'folio.preview.label' : 'folio.preview.labels', { n: labels }) : '',
+    ].filter(Boolean).join(' · ');
+  });
+
+  const facts = $derived(
+    /** @type {[string, string][]} */ ([
+      [F.subject, subject],
+      [tt('folio.preview.language'), language],
+      [F.quire, quire],
+      [F.text, text],
+    ]).filter(([, value]) => value)
+  );
+
+  /** Beside the chip (right, else left), else below/above it; always clamped to the viewport. */
+  function position() {
+    if (!anchor || !popoverEl) return;
+    const a = anchor.getBoundingClientRect();
+    const pw = popoverEl.offsetWidth;
+    const ph = popoverEl.offsetHeight;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    let left;
+    let top;
+    if (a.right + GAP + pw <= vw - VIEWPORT_MARGIN) {
+      left = a.right + GAP;
+      top = a.top;
+    } else if (a.left - GAP - pw >= VIEWPORT_MARGIN) {
+      left = a.left - GAP - pw;
+      top = a.top;
+    } else {
+      left = a.left + (a.width - pw) / 2;
+      top = a.bottom + GAP + ph <= vh - VIEWPORT_MARGIN ? a.bottom + GAP : a.top - GAP - ph;
+    }
+
+    popoverEl.style.left = `${Math.max(VIEWPORT_MARGIN, Math.min(left, vw - pw - VIEWPORT_MARGIN))}px`;
+    popoverEl.style.top = `${Math.max(VIEWPORT_MARGIN, Math.min(top, vh - ph - VIEWPORT_MARGIN))}px`;
+  }
+
+  /** @param {ToggleEvent} e */
+  function onToggle(e) {
+    open = e.newState === 'open';
+    if (open) position();
+  }
+
+  // Re-anchor when the content or anchor changes while open (runs after the DOM update).
+  $effect(() => {
+    void page;
+    void anchor;
+    if (open) position();
+  });
+
+  // Follow the anchor while the page scrolls or the viewport resizes.
+  $effect(() => {
+    if (!open) return;
+    window.addEventListener('scroll', position, { capture: true, passive: true });
+    window.addEventListener('resize', position, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', position, { capture: true });
+      window.removeEventListener('resize', position);
+    };
+  });
 </script>
 
-<Dialog
-  title={page.id}
-  storageKey="folioPreviewPosition"
-  defaultPosition={{ left: 140, top: 160 }}
-  onClose={onClose}
-  theme="dark"
-  class="folio-preview-dialog"
+<div
+  bind:this={popoverEl}
+  {id}
+  popover="auto"
+  class="folio-preview"
+  aria-label={page?.id}
+  ontoggle={onToggle}
 >
-  <div class="fp-grid">
+  {#if page}
     <div class="fp-image">
-      <img src={imageUrl} alt={page.id} loading="eager">
+      <img src={imageUrl} alt={page.id} loading="eager" onload={position}>
     </div>
     <div class="fp-meta">
-      <span class="fp-id">{page.id}</span>
-      <span class="fp-status fp-status--{page.st}">{statusLabel}</span>
-      {#if register}
-        <span class="fp-register">{register}</span>
+      <div class="fp-head">
+        <span class="fp-id">{page.id}</span>
+        <span class="fp-status fp-status--{page.st}">{statusLabel}</span>
+      </div>
+
+      {#if plantName || botanicalId}
+        <div class="fp-ident">
+          {#if plantName}<span class="fp-plant">{plantName}</span>{/if}
+          {#if botanicalId}<span class="fp-taxon">{botanicalId}</span>{/if}
+          {#if stars}
+            <span class="fp-stars" title="{stars}/{STAR_COUNT}">
+              {'★'.repeat(stars)}<span class="fp-stars-empty">{'★'.repeat(STAR_COUNT - stars)}</span>
+            </span>
+          {/if}
+        </div>
       {/if}
-      {#if plantName}
-        <span class="fp-plant">{plantName}</span>
+
+      {#if facts.length}
+        <dl class="fp-facts">
+          {#each facts as [label, value] (label)}
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          {/each}
+        </dl>
       {/if}
-      {#if stars}
-        <span class="fp-stars">{stars}★</span>
-      {/if}
-      <a class="fp-open" href={href}>{tt('folio.preview.open')} →</a>
+
+      <div class="fp-links">
+        <a class="fp-open" href={href}>{tt('folio.preview.open')} →</a>
+        {#if bifolioHref}
+          <a class="fp-secondary" href={bifolioHref} title={tt('folio.bifolio')}>{F.bifolio} →</a>
+        {/if}
+      </div>
     </div>
-  </div>
-</Dialog>
+  {/if}
+</div>
 
 <style>
-  :global(.app-dialog.folio-preview-dialog) {
-    min-width: 320px;
-    max-width: min(92vw, 460px);
-    max-height: min(80dvh, 560px);
+  .folio-preview {
+    position: fixed;
+    inset: unset;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: max-content;
+    max-width: min(92vw, 34rem);
+    max-height: min(80dvh, 35rem);
+    overflow: auto;
+    padding: .65rem;
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-md);
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    box-shadow: var(--shadow-xl), 0 0 32px color-mix(in srgb, var(--ink) 45%, transparent);
+    opacity: 1;
+    scale: 1;
+    transition: opacity var(--t-fast) ease, scale var(--t-fast) ease, overlay var(--t-fast) allow-discrete, display var(--t-fast) allow-discrete;
+
+    &:popover-open {
+      display: flex;
+      gap: .75rem;
+      align-items: stretch;
+    }
+
+    @starting-style {
+      opacity: 0;
+      scale: .97;
+    }
+
+    &:not(:popover-open) {
+      opacity: 0;
+      scale: .97;
+    }
+
+    &::backdrop {
+      background: transparent;
+    }
   }
 
-  .fp-grid {
-    display: flex;
-    gap: .75rem;
-    align-items: stretch;
-  }
-
+  /* Keeps the scan's own aspect ratio; the meta column stretches to its height instead. */
   .fp-image {
     flex: 0 0 9.5rem;
-    overflow: hidden;
+    align-self: flex-start;
     border: 1px solid var(--dark-border);
     background: color-mix(in srgb, var(--dark-text) 5%, var(--dark-surface));
 
     & img {
       display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 12%;
+      height: auto;
     }
   }
 
   .fp-meta {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: .3rem;
+    gap: .55rem;
     min-width: 0;
+    flex: 1;
+  }
+
+  .fp-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
   }
 
   .fp-id {
@@ -112,49 +264,97 @@
     &.fp-status--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); border-color: var(--dark-border); color: var(--dark-text-mid); }
   }
 
-  .fp-register {
-    font-family: var(--font-smallcaps);
-    font-size: var(--text-xs);
-    letter-spacing: .08em;
-    color: var(--dark-text-dim);
+  .fp-ident {
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+    padding-left: .55rem;
+    border-left: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
   }
 
   .fp-plant {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    color: var(--dark-text-mid);
-    line-height: 1.4;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-family: var(--font-serif);
+    font-size: var(--text-sm);
+    color: var(--dark-text);
+    line-height: 1.3;
+  }
+
+  .fp-taxon {
+    font-family: var(--font-serif);
+    font-size: var(--text-xs);
+    font-style: italic;
+    color: var(--dark-text-dim);
   }
 
   .fp-stars {
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
+    font-size: var(--text-xs);
+    letter-spacing: .1em;
     color: var(--gold);
+
+    & .fp-stars-empty { color: var(--dark-border); }
   }
 
-  .fp-open {
+  .fp-facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .2rem .65rem;
+    margin: 0;
+    font-size: var(--text-mono);
+
+    & dt {
+      font-family: var(--font-smallcaps);
+      letter-spacing: .06em;
+      color: var(--dark-text-mid);
+    }
+
+    & dd {
+      margin: 0;
+      font-family: var(--font-mono);
+      color: var(--dark-text-dim);
+      white-space: nowrap;
+    }
+  }
+
+  .fp-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem 1rem;
     margin-top: auto;
     padding-top: .5rem;
+    border-top: 1px solid var(--dark-border);
+  }
+
+  .fp-open,
+  .fp-secondary {
     font-family: var(--font-smallcaps);
     font-size: var(--text-xs);
     letter-spacing: .06em;
-    color: color-mix(in srgb, var(--gold) 75%, var(--dark-text));
     text-decoration: none;
     transition: color var(--t-fast);
 
     &:hover { color: white; }
   }
 
+  .fp-open { color: color-mix(in srgb, var(--gold) 75%, var(--dark-text)); }
+
+  .fp-secondary { color: var(--dark-text-mid); }
+
   @media (max-width: 480px) {
-    .fp-grid {
+    .folio-preview:popover-open {
       flex-direction: column;
 
       & .fp-image {
         flex-basis: auto;
-        height: 12rem;
+        align-self: center;
+
+        & img {
+          width: auto;
+          max-height: 14rem;
+        }
       }
+
+      & .fp-facts dd { white-space: normal; }
     }
   }
 </style>

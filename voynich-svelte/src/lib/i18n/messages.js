@@ -120,6 +120,12 @@ export const MESSAGES = {
 	},
 	'folio.title': { en: 'Folio {id} · {brand}', de: 'Folio {id} · {brand}' },
 	'folio.preview.open': { en: 'Open folio', de: 'Folio öffnen' },
+	'folio.preview.hand': { en: 'Hand {n}', de: 'Hand {n}' },
+	'folio.preview.language': { en: 'Language', de: 'Sprache' },
+	'folio.preview.paragraph': { en: '{n} paragraph', de: '{n} Absatz' },
+	'folio.preview.paragraphs': { en: '{n} paragraphs', de: '{n} Absätze' },
+	'folio.preview.label': { en: '{n} label', de: '{n} Label' },
+	'folio.preview.labels': { en: '{n} labels', de: '{n} Labels' },
 	'folio.bifolio': { en: 'Bifolio view (recto, verso, sheet)', de: 'Bifolio-Ansicht (recto, verso, Bogen)' },
 
 	// ── Bifolio page ─────────────────────────────────────────────
