@@ -147,7 +147,7 @@
   {/if}
 
   {#if transcribers.length}
-    <section>
+    <section class="full-width">
       <h2 class="lbl-xs section-title">{C.sections.transcribers}</h2>
       <dl class="detail-list">
         <dt>{C.fields.siglen}</dt>
@@ -250,6 +250,11 @@
     gap: 2rem 1.5rem;
     align-items: start;
     color: var(--dark-text);
+
+    /* Grid gap handles spacing; cancel the global `section + section` margin. */
+    & > section + section {
+      margin-top: 0;
+    }
 
     & .full-width {
       grid-column: 1 / -1;
