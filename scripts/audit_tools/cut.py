@@ -7,9 +7,9 @@ For a given EVA token, generates all plausible readings via prefix/suffix
 stripping + lexicon lookup, scores them, and reports the dominant candidate
 together with ambiguity metrics (TopGap, candidateCount).
 
-Phase 1 requires only the project lexicon (lexicon.data.js).
-Phase 2 (generative CUT) additionally requires a grapheme table EVA → Hebrew;
-see audit.txt §3 for the architecture.
+Phase 1 requires only the project lexicon (loaded via lexicon_source.py from
+/api/lexicon?raw=true). Phase 2 (generative CUT) additionally requires a grapheme
+table EVA → Hebrew.
 
 R41-Präfixinventar (v9.9.3, OP14): eigenständig in Python gepflegt (R41_INVENTORY),
 BEWUSST getrennt von prefix-inventory-data.js der Svelte-App — cut.py bleibt ein
@@ -30,24 +30,14 @@ Usage:
   python3 cut.py --report               # aggregate metrics (TopGap median, hotspot rules)
   python3 cut.py --seeds K              # Stabilitätslauf über K Seeds (nur Kennzahlen)
   python3 cut.py --dump-ambiguous       # Restambiguität einzeln auflisten
-  python3 cut.py --lexicon PATH         # override lexicon.data.js path
+  python3 cut.py --lexicon SRC          # lexicon URL or saved JSON response
 
 Environment:
-  VOYNICH_LEXICON  path to lexicon.data.js (overrides default auto-detection)
+  VOYNICH_LEXICON  lexicon URL or saved JSON response (see lexicon_source.py)
   VOYNICH_CORPUS   corpus root for --sample (default: /mnt/project, see stolfi.py)
 """
-import os, re, sys, json, random, argparse
-from pathlib import Path
-
-# ---------------------------------------------------------------------------
-# Path resolution
-# ---------------------------------------------------------------------------
-SCRIPT_DIR = Path(__file__).resolve().parent
-_DEFAULT_LEXICON = (
-    SCRIPT_DIR / '..' / '..' / 'voynich-svelte' / 'src' / 'lib'
-    / 'components' / 'sections' / 'lexicon' / 'lexicon.data.js'
-).resolve()
-DEFAULT_LEXICON = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
+import re, sys, json, random, argparse
+import lexicon_source
 
 # ---------------------------------------------------------------------------
 # Prefix / suffix catalogs
@@ -179,97 +169,36 @@ W_ALIAS_RESOLVED = 8    # Bonus wenn die Wurzel über LEXICON_ALIASES auf einen
                          # etablierten Eintrag zurückgeführt wird (v9.7.10+)
 
 # ---------------------------------------------------------------------------
-# Lexicon parser
+# Lexicon
 # ---------------------------------------------------------------------------
-# Regex for JS object literals that contain eva: "..." (allows multi-line).
-# Allows ONE level of nested {...} (e.g. relatedTo: { type: "...", eva: "..." }) —
-# without this, any entry containing a nested object silently vanishes from the
-# index (affected 87 entries incl. 'chy', 'chey'-siblings, 'al', 'ar', ... as of
-# v9.7.10 lexicon.data.js).
-_ENTRY_RE     = re.compile(
-    r'\{((?:[^{}]|\{[^{}]*\})*?eva:\s*"[^"]*"(?:[^{}]|\{[^{}]*\})*)\}', re.S
-)
-_EVA_RE       = re.compile(r'eva:\s*"([^"]+)"')
-_MORPH_RE     = re.compile(r'morph:\s*"([^"]*)"')
-_HEB_RE       = re.compile(r'heb:\s*"([^"]*)"')
-_DE_RE        = re.compile(r'de:\s*"([^"]*)"')
-_RULES_RE     = re.compile(r'rulesApplied:\s*\[([^\]]*)\]')
-_RELATED_RE   = re.compile(r'relatedTo\s*:')
-_UNCERTAIN_RE = re.compile(r'\buncertain\s*:\s*true')
-_ARRAY_RE     = re.compile(r'export const (\w+)\s*=\s*\[', re.S)
-# LEXICON_ALIASES is an object literal, not an array: export const LEXICON_ALIASES = ({ k: "v", ... });
-_ALIAS_BLOCK_RE = re.compile(r'export const LEXICON_ALIASES\s*=.*?\(\{(.*?)\}\)', re.S)
-_ALIAS_PAIR_RE  = re.compile(r'(\w+)\s*:\s*"([^"]+)"')
 
-
-def _parse_rule_ids(raw):
-    """Parse ["R3", "R8", ...] body → list of rule id strings."""
-    return [r.strip().strip('"\'') for r in raw.split(',') if r.strip().strip('"\'')]
-
-
-def load_aliases(path):
+def load_lexicon(lexicon):
     """
-    Parse the LEXICON_ALIASES object block (alias-eva -> canonical-eva).
-    Returns dict {aliasEva: canonicalEva}, or {} if the block is absent
-    (older lexicon.data.js versions without v9.7.10+ alias support).
-    """
-    src = Path(path).read_text(encoding='utf-8')
-    m = _ALIAS_BLOCK_RE.search(src)
-    if not m:
-        return {}
-    return {a: c for a, c in _ALIAS_PAIR_RE.findall(m.group(1))}
-
-
-def load_lexicon(path):
-    """
-    Parse lexicon.data.js.
+    Build the scoring index from a lexicon_source.load() result.
     Returns (index, dynamic_prefixes) where:
       index            – dict {eva: entry_dict}
-      dynamic_prefixes – set of lowercase prefix strings from PREF_* array names
-    Each entry_dict has: eva, morph, rulesApplied, uncertain, hasRelated, arrayName
+      dynamic_prefixes – set of lowercase prefix strings from PREF_* section names
+    Each entry_dict has: eva, morph, heb, de, rulesApplied, uncertain, hasRelated,
+    relatedTo, arrayName
     """
-    src = Path(path).read_text(encoding='utf-8')
-
-    # Record array start positions so we know which array each entry belongs to.
-    array_spans = []
-    for m in _ARRAY_RE.finditer(src):
-        array_spans.append((m.start(), m.group(1)))
-    array_spans.append((len(src), '__END__'))
-
     index = {}
     dynamic_prefixes = set()
-
-    for i, (arr_start, arr_name) in enumerate(array_spans[:-1]):
-        arr_end = array_spans[i + 1][0]
-        segment = src[arr_start:arr_end]
-
-        if arr_name.startswith('PREF_'):
+    for e in lexicon['entries']:
+        section = e.get('section') or ''
+        if section.startswith('PREF_'):
             # e.g. PREF_Y → prefix 'y'
-            dynamic_prefixes.add(arr_name[len('PREF_'):].lower())
-
-        for em in _ENTRY_RE.finditer(segment):
-            body = em.group(1)
-            eva_m = _EVA_RE.search(body)
-            if not eva_m:
-                continue
-            eva = eva_m.group(1)
-            if eva in index:
-                continue  # first occurrence wins (dedup)
-            morph_m = _MORPH_RE.search(body)
-            heb_m   = _HEB_RE.search(body)
-            de_m    = _DE_RE.search(body)
-            rules_m = _RULES_RE.search(body)
-            index[eva] = {
-                'eva': eva,
-                'morph': morph_m.group(1) if morph_m else '',
-                'heb': heb_m.group(1) if heb_m else '',
-                'de': de_m.group(1) if de_m else '',
-                'rulesApplied': _parse_rule_ids(rules_m.group(1)) if rules_m else [],
-                'uncertain': bool(_UNCERTAIN_RE.search(body)),
-                'hasRelated': bool(_RELATED_RE.search(body)),
-                'arrayName': arr_name,
-            }
-
+            dynamic_prefixes.add(section[len('PREF_'):].lower())
+        index[e['eva']] = {
+            'eva': e['eva'],
+            'morph': e.get('morph') or '',
+            'heb': e.get('heb') or '',
+            'de': e.get('de') or '',
+            'rulesApplied': list(e.get('rulesApplied') or []),
+            'uncertain': e.get('uncertain') is True,
+            'hasRelated': bool(e.get('relatedTo')),
+            'relatedTo': e.get('relatedTo'),
+            'arrayName': section,
+        }
     return index, dynamic_prefixes
 
 
@@ -588,10 +517,6 @@ def generate_candidates(token, index, prefixes, suffixes, aliases=None):
 _PREFIX_ATOMS = {'op', 'of', 'qo', 'd', 'o', 'l', 'k', 'y', 't', 'p'}
 _PREFIX_ATOMS_ORD = sorted(_PREFIX_ATOMS, key=len, reverse=True)
 
-_REL_RE = re.compile(
-    r'eva:\s*"([^"]+)"(?:[^{}]|\{[^{}]*\})*?relatedTo:\s*\{\s*type:\s*"([^"]+)",'
-    r'\s*eva:\s*"([^"]+)"'
-)
 _ALLO_TYPES = {'Kurzform', 'Langform', 'Variante', 'Schwesterform'}
 _GLOSS_STOP = {
     'der', 'die', 'das', 'dem', 'den', 'und', 'von', 'auf', 'zu', 'für', 'wie',
@@ -675,17 +600,18 @@ def gloss_tokens(de):
             if len(w) > 2 and w not in _GLOSS_STOP}
 
 
-def load_allomorphs(path, index):
+def load_allomorphs(index):
     """
     Stufe 2: relatedTo-Paare vom Typ Kurzform/Langform/Variante/Schwesterform,
     die ZUSÄTZLICH eine Glossenüberlappung zeigen (ar/or, al/ol, d/dy).
     Returns dict {eva: kanonischer Repräsentant}.
     """
-    src = Path(path).read_text(encoding='utf-8')
     pairs = []
-    for eva, typ, other in _REL_RE.findall(src):
-        if typ not in _ALLO_TYPES:
+    for eva, entry in index.items():
+        rel = entry['relatedTo']
+        if not isinstance(rel, dict) or rel.get('type') not in _ALLO_TYPES:
             continue
+        other = rel.get('eva')
         e1, e2 = index.get(eva), index.get(other)
         if e1 and e2 and (gloss_tokens(e1['de']) & gloss_tokens(e2['de'])):
             pairs.append((eva, other))
@@ -956,7 +882,7 @@ def main():
             '  %(prog)s choly daiin chor\n'
             '  %(prog)s --sample 30 --report\n'
             '  %(prog)s --json choly daiin\n'
-            '  %(prog)s --lexicon /path/to/lexicon.data.js chor\n'
+            '  %(prog)s --lexicon lexicon.json chor\n'
         ),
     )
     ap.add_argument('tokens', nargs='*', help='EVA tokens to analyze')
@@ -979,8 +905,7 @@ def main():
                     help='machine-readable JSON output (one object per token, array if multiple)')
     ap.add_argument('--report', action='store_true',
                     help='print aggregate report after token analysis')
-    ap.add_argument('--lexicon', default=DEFAULT_LEXICON,
-                    help=f'path to lexicon.data.js (default: {DEFAULT_LEXICON})')
+    lexicon_source.add_argument(ap)
     a = ap.parse_args()
 
     if not a.tokens and not a.sample:
@@ -991,20 +916,22 @@ def main():
         sys.exit(1)
 
     # Load lexicon
-    if not os.path.exists(a.lexicon):
-        print(f'Error: lexicon not found at {a.lexicon}', file=sys.stderr)
-        print('Use --lexicon PATH or set VOYNICH_LEXICON.', file=sys.stderr)
+    try:
+        lexicon = lexicon_source.load(a.lexicon)
+    except Exception as exc:
+        print(f'Error: lexicon could not be loaded from {a.lexicon}: {exc}', file=sys.stderr)
+        print('Use --lexicon URL|PATH or set VOYNICH_LEXICON.', file=sys.stderr)
         sys.exit(1)
-    index, dyn_prefixes = load_lexicon(a.lexicon)
-    aliases = load_aliases(a.lexicon)
-    print(f'[CUT] Lexikon geladen: {len(index)} Einträge, {len(aliases)} Aliase  |  {a.lexicon}', file=sys.stderr)
+    index, dyn_prefixes = load_lexicon(lexicon)
+    aliases = lexicon['aliases']
+    print(f'[CUT] Lexikon geladen: {len(index)} Einträge, {len(aliases)} Aliase  |  {a.lexicon} (v{lexicon["version"]})', file=sys.stderr)
 
     # Merge prefix lists; sort longest-first
     all_prefix_set = set(_BASE_PREFIXES) | dyn_prefixes
     prefixes = sorted(all_prefix_set, key=len, reverse=True)
     suffixes = sorted(_KNOWN_SUFFIXES, key=len, reverse=True)
 
-    allo_map = load_allomorphs(a.lexicon, index) if a.allomorphs else None
+    allo_map = load_allomorphs(index) if a.allomorphs else None
     if allo_map:
         print(f'[CUT] Allomorphie-Kollaps (Stufe 2): {len(allo_map)} Formen.', file=sys.stderr)
 

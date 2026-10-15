@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { LACUNA } from '$lib';
-import { deriveParagraphInfo, folioSlug, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, tokenSigners, folioSlug, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
 import { computeFolioReadability } from '$lib/lexicon-lookup.js';
 import { mergeAutoRuleEvidence } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { version } from '../../../../../package.json';
@@ -10,6 +10,9 @@ const _folioModules = /** @type {Record<string, any>} */ (
 );
 
 /**
+ * Consensus paragraphs, each token enriched with its presence-based agreement:
+ * `signers` (siglen reading it), `agreedCount` and `citable` (strict majority,
+ * agreedCount > totalCount / 2 — ties are not citable).
  * @param {any} data
  * @returns {import('$lib/eva-utils.js').ParagraphInfo[] | null}
  */
@@ -33,7 +36,20 @@ function extractParaInfos(data) {
 			const [lb, nb, ib] = parseKey(b);
 			return la.localeCompare(lb) || na - nb || ia - ib;
 		})
-		.map(([id, variants]) => deriveParagraphInfo(id, /** @type {Record<string, string>} */ (variants)));
+		.map(([id, raw]) => {
+			const variants = /** @type {Record<string, string>} */ (raw);
+			const info = deriveParagraphInfo(id, variants);
+			const signers = tokenSigners(info, variants);
+			return {
+				...info,
+				tokens: info.tokens.map((tok, i) => ({
+					...tok,
+					signers: signers[i],
+					agreedCount: signers[i].length,
+					citable: signers[i].length > info.totalCount / 2,
+				})),
+			};
+		});
 }
 
 export function GET({ params }) {

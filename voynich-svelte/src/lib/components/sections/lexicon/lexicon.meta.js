@@ -8,7 +8,7 @@
 import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
-import { deriveParagraphInfo, parseEvaLineTokensRetry, boundaryFlags } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, tokenSigners, boundaryFlags } from '$lib/eva-utils.js';
 import { stripPrefixes, checkR41, classifyR41Prefix, BANK_CLUSTERS } from '../home/gibberish.utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
@@ -174,13 +174,8 @@ for (const mod of Object.values(_folioModules)) {
 			}
 		}
 
-		// Build a word-set per siglen for accurate agreedCount (not limited to eligible set).
-		// Use the retry helper so transcribers using ! as separator (F/U convention)
-		// are counted as agreeing with the majority tokenization.
-		const siglenWordSets = Object.entries(variants).map(([s, line]) => ({
-			s,
-			words: new Set(parseEvaLineTokensRetry(line, info.tokens.length).map(t => t.word)),
-		}));
+		// Per-token signers for accurate agreedCount (not limited to eligible set).
+		const signers = tokenSigners(info, variants);
 
 		for (let i = 1; i < info.tokens.length; i++) {
 			if (info.tokens[i].word === info.tokens[i - 1].word) CONSECUTIVE_TOKENS.add(info.tokens[i].word);
@@ -271,10 +266,10 @@ for (const mod of Object.values(_folioModules)) {
 		}
 
 		const seenInPara = new Set();
-		for (const tok of info.tokens) {
+		for (const [i, tok] of info.tokens.entries()) {
 			if (seenInPara.has(tok.word)) continue;
 			seenInPara.add(tok.word);
-			const majority = siglenWordSets.filter(({ words }) => words.has(tok.word)).map(({ s }) => s);
+			const majority = signers[i];
 			(TOKEN_INDEX[tok.word] ??= []).push({
 				folio, para, majority, agreedCount: majority.length, totalCount,
 				.../** @type {import('$lib/eva-utils.js').BoundaryFlags} */ (wordFlags.get(tok.word)),
@@ -569,7 +564,7 @@ export const R8_AUGE_TOKENS = new Set(
 
 // ── R10: -ody-Listenregister (Spr. B) ────────────────────────────────────────
 // Listenparagraph = ≥3 Wörter, davon ≥50 % -ody-final (Dominanz-Lesart; die lose
-// Lesart „Paragraph enthält ≥1 -ody-Wort" ist korpusweit falsifiziert: 95/794
+// Lesart „Paragraph enthält ≥1 -ody-Wort“ ist korpusweit falsifiziert: 95/794
 // solcher Paragraphen enthalten chedy/shedy). Unter der Dominanz-Lesart gilt die
 // Exklusion strikt (0 Verletzungen) — Verletzungen würden explizit ausgewiesen.
 {

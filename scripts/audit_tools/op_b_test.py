@@ -2,42 +2,19 @@
 # -*- coding: utf-8 -*-
 """OP-B-Falsifikationstest: klassifiziert adjazente 1-Edit-Content-Nachbarn
 gegen die eigene Lexikon-Morphologie (STEM/PREF/SYNTAX + relatedTo + Aliase)."""
-import os, sys, re, collections
-from pathlib import Path
+import sys, collections
 sys.path.insert(0, "/mnt/project")
 import stolfi
+import lexicon_source
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-_DEFAULT_LEXICON = (
-    SCRIPT_DIR / '..' / '..' / 'voynich-svelte' / 'src' / 'lib'
-    / 'components' / 'sections' / 'lexicon' / 'lexicon.data.js'
-).resolve()
-LEX = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
-
-# ---------- Lexikon parsen ----------
+# ---------- Lexikon laden (VOYNICH_LEXICON, siehe lexicon_source.py) ----------
+_lexicon = lexicon_source.load()
+alias = _lexicon['aliases']
 entries = {}   # eva -> dict(de, heb, morph, rel_eva, rel_type)
-alias = {}
-txt = open(LEX, encoding="utf-8").read()
-
-# Aliase
-am = re.search(r"LEXICON_ALIASES[^{]*\{(.*?)\}\)", txt, re.S)
-if am:
-    for k, v in re.findall(r'([A-Za-z]+)\s*:\s*"([^"]+)"', am.group(1)):
-        alias[k] = v
-
-def field(obj, name):
-    m = re.search(rf'\b{name}:\s*"((?:[^"\\]|\\.)*)"', obj)
-    return m.group(1) if m else None
-
-for line in txt.splitlines():
-    if "eva:" not in line: continue
-    eva = field(line, "eva")
-    if not eva: continue
-    rel_eva = rel_type = None
-    rm = re.search(r'relatedTo:\s*\{\s*type:\s*"([^"]+)"\s*,\s*eva:\s*"([^"]+)"', line)
-    if rm: rel_type, rel_eva = rm.group(1), rm.group(2)
-    entries[eva] = dict(de=field(line, "de"), heb=field(line, "heb"),
-                        morph=field(line, "morph"), rel_eva=rel_eva, rel_type=rel_type)
+for e in _lexicon['entries']:
+    rel = e.get('relatedTo') if isinstance(e.get('relatedTo'), dict) else {}
+    entries[e['eva']] = dict(de=e.get('de'), heb=e.get('heb'), morph=e.get('morph'),
+                             rel_eva=rel.get('eva'), rel_type=rel.get('type'))
 
 def canon(tok):
     return alias.get(tok, tok)

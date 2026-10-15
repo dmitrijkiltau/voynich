@@ -462,6 +462,23 @@ export function deriveParagraphInfo(id, variants) {
 		isLineEnd, isColophon, hasPlant };
 }
 
+/**
+ * Presence-based per-token agreement: for each consensus token of `info`, the siglen
+ * whose own reading of the paragraph contains that word (position-independent, so a
+ * diverging tokenization elsewhere in the line doesn't cost agreement). Uses the
+ * !-separator retry so F/U-style '!' word breaks still count as agreeing.
+ * @param {ParagraphInfo} info  result of deriveParagraphInfo() for the same variants
+ * @param {Record<string, string>} variants  siglen -> raw EVA line
+ * @returns {string[][]}  signers per token, index-aligned with info.tokens
+ */
+export function tokenSigners(info, variants) {
+	const wordSets = Object.entries(variants).map(([s, line]) => ({
+		s,
+		words: new Set(parseEvaLineTokensRetry(line, info.tokens.length).map(t => t.word)),
+	}));
+	return info.tokens.map(tok => wordSets.filter(({ words }) => words.has(tok.word)).map(({ s }) => s));
+}
+
 // ── Structural boundary flags ──────────────────────────────────────────────
 
 /**

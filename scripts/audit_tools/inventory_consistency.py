@@ -28,12 +28,13 @@ Nutzung:
   python3 inventory_consistency.py                # Golden-Wörter + Korpusstichprobe
   python3 inventory_consistency.py --n 120        # Stichprobengröße
   python3 inventory_consistency.py --cut PATH     # cut.py-Pfad
-  python3 inventory_consistency.py --lexicon PATH
+  python3 inventory_consistency.py --lexicon SRC  # Lexikon-URL oder gespeicherte JSON-Antwort
 Exit-Code 1, sobald mindestens eine DIVERGENCE auftritt (CI-Gate).
 """
 import os, sys, json, time, argparse, importlib.util, urllib.request, urllib.parse
 from collections import Counter
 from pathlib import Path
+import lexicon_source
 
 API = "https://voynich.kiltau.com/api/gibberish/analyze"
 
@@ -49,11 +50,14 @@ GOLDEN = [
 ]
 
 
-def load_cut(cut_path, lex_path):
+def load_cut(cut_path, lex_source):
+    # cut.py imports lexicon_source from its own directory
+    sys.path.insert(0, str(Path(cut_path).resolve().parent))
     spec = importlib.util.spec_from_file_location("cut_mod", cut_path)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    idx, dyn = m.load_lexicon(lex_path)
-    al = m.load_aliases(lex_path)
+    lexicon = lexicon_source.load(lex_source)
+    idx, dyn = m.load_lexicon(lexicon)
+    al = lexicon['aliases']
     pref = sorted(set(m._BASE_PREFIXES) | dyn, key=len, reverse=True)
     suf = sorted(m._KNOWN_SUFFIXES, key=len, reverse=True)
     return m, idx, al, pref, suf
@@ -120,7 +124,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=80, help="Korpusstichprobe (häufigste Types)")
     ap.add_argument("--cut", default=os.environ.get("VOYNICH_CUT", "cut.py"))
-    ap.add_argument("--lexicon", default=os.environ.get("VOYNICH_LEXICON", "lexicon_data.js"))
+    lexicon_source.add_argument(ap)
     ap.add_argument("--delay", type=float, default=0.05)
     a = ap.parse_args()
 

@@ -3,13 +3,13 @@
 """
 lexicon_audit.py - phantom & first-attestation audit for all lexicon entries.
 
-Parses the eva fields from lexicon.data.js (STEM_WORDS, PREF_*, ...) and verifies
+Loads all lexicon entries (lexicon_source.py, /api/lexicon?raw=true) and verifies
 each entry via standalone corpus grep:
   - total occurrence count + H-layer count
   - first-attestation folio (manuscript order)
   - PHANTOM flag for 0 standalone attestations
-Note: evidence/anchorFolio are derived at build time per the lexicon.data.js
-header - this script provides the target values directly from the corpus.
+Note: evidence/anchorFolio are derived at build time in the app - this script
+provides the target values directly from the corpus.
 
 Usage:
   python3 lexicon_audit.py                       # all entries
@@ -18,49 +18,29 @@ Usage:
   python3 lexicon_audit.py --tsv > audit.tsv
 
 Environment:
-  VOYNICH_LEXICON  path to lexicon.data.js (overrides default auto-detection)
+  VOYNICH_LEXICON  lexicon URL or saved JSON response (see lexicon_source.py)
 """
-import os, re, argparse
-from pathlib import Path
+import argparse
 import stolfi
+import lexicon_source
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-_DEFAULT_LEXICON = (
-    SCRIPT_DIR / '..' / '..' / 'voynich-svelte' / 'src' / 'lib'
-    / 'components' / 'sections' / 'lexicon' / 'lexicon.data.js'
-).resolve()
-LEXICON = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
-ENTRY_RE = re.compile(r'\{\s*eva:\s*"([^"]+)"(.*?)\}', re.S)
-STARS_RE = re.compile(r'confidenceStars:\s*(\d)')
-
-def parse_lexicon(path):
-    src = open(path, encoding="utf-8").read()
-    entries = []
-    for m in ENTRY_RE.finditer(src):
-        eva, rest = m.group(1), m.group(2)
-        sm = STARS_RE.search(rest)
-        entries.append((eva, int(sm.group(1)) if sm else None))
-    # do not audit aliases twice
-    seen, out = set(), []
-    for eva, stars in entries:
-        if eva not in seen:
-            seen.add(eva); out.append((eva, stars))
-    return out
+def parse_lexicon(source):
+    """[(eva, confidenceStars | None)] in lexicon order, one row per eva."""
+    return [(e['eva'], e.get('confidenceStars')) for e in lexicon_source.load(source)['entries']]
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Audit all lexicon entries in lexicon.data.js against the corpus "
+        description="Audit all lexicon entries against the corpus "
                     "(occurrence counts, first attestation, phantom detection).",
         epilog="Examples:\n"
                "  %(prog)s\n"
                "  %(prog)s --only-phantoms\n"
                "  %(prog)s --min-stars 4\n"
                "  %(prog)s --tsv > audit.tsv\n"
-               "  %(prog)s --lexicon /path/to/lexicon.data.js",
+               "  %(prog)s --lexicon lexicon.json",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    ap.add_argument("--lexicon", default=LEXICON,
-                     help=f"path to lexicon.data.js (default: {LEXICON})")
+    lexicon_source.add_argument(ap)
     ap.add_argument("--only-phantoms", action="store_true",
                      help="show only entries with zero standalone attestations")
     ap.add_argument("--min-stars", type=int, default=0,

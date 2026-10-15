@@ -14,44 +14,29 @@ Hintergrund: OP-A zeigt, dass Randallographen (Currier-Galgen initial,
 Final-`m`, `y`-Prothese) eine orthographische Schicht ueber der Linguistik
 bilden, kein lexikalisches Signal. Ein Lexikoneintrag, der ueberwiegend nur
 aus Randpositionen belegt ist, ist verdaechtig, ein Randartefakt und kein
-eigenstaendiges Morphem zu sein -> Kandidat fuer Streichung/Umwidmung
-(siehe scripts/README_AUDIT.md, Abschnitt H).
+eigenstaendiges Morphem zu sein -> OP-A-Kandidat.
 
-Schwelle (siehe audit.txt, M2): > 60 % Randpositionsanteil bei ausreichender
-Belegzahl (Rauschfilter via --min-count).
+Schwelle (M2): > 60 % Randpositionsanteil bei ausreichender Belegzahl
+(Rauschfilter via --min-count).
 
 Usage:
   python3 lexicon_edge_check.py                       # alle Kandidaten > 60%
   python3 lexicon_edge_check.py --threshold 0.5
   python3 lexicon_edge_check.py --min-count 10
   python3 lexicon_edge_check.py --tsv > edge_check.tsv
-  python3 lexicon_edge_check.py --lexicon /path/to/lexicon.data.js
+  python3 lexicon_edge_check.py --lexicon lexicon.json
 
 Environment:
-  VOYNICH_LEXICON  path to lexicon.data.js (overrides default auto-detection)
+  VOYNICH_LEXICON  Lexikon-URL oder gespeicherte JSON-Antwort (siehe lexicon_source.py)
 """
-import os, re, argparse
-from pathlib import Path
+import argparse
 import stolfi
-
-SCRIPT_DIR = Path(__file__).resolve().parent
-_DEFAULT_LEXICON = (
-    SCRIPT_DIR / '..' / '..' / 'voynich-svelte' / 'src' / 'lib'
-    / 'components' / 'sections' / 'lexicon' / 'lexicon.data.js'
-).resolve()
-LEXICON = os.environ.get('VOYNICH_LEXICON', str(_DEFAULT_LEXICON))
-ENTRY_RE = re.compile(r'\{\s*eva:\s*"([^"]+)"(.*?)\}', re.S)
+import lexicon_source
 
 
-def parse_lexicon(path):
-    src = open(path, encoding="utf-8").read()
-    seen, out = set(), []
-    for m in ENTRY_RE.finditer(src):
-        eva = m.group(1)
-        if eva not in seen:
-            seen.add(eva)
-            out.append(eva)
-    return out
+def parse_lexicon(source):
+    """All lexicon eva values in lexicon order, one per entry."""
+    return [e['eva'] for e in lexicon_source.load(source)['entries']]
 
 
 def _units_of_line(text, unit):
@@ -119,8 +104,7 @@ def main():
                "  %(prog)s --tsv > edge_check.tsv\n",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    ap.add_argument("--lexicon", default=LEXICON,
-                     help=f"Pfad zu lexicon.data.js (default: {LEXICON})")
+    lexicon_source.add_argument(ap)
     ap.add_argument("--transcriptor", default="H")
     ap.add_argument("--unit", choices=["line", "phrase"], default="line",
                      help="Positionseinheit: 'line' = Locus-Zeile (historisch), "

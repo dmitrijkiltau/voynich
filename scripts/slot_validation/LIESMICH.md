@@ -18,7 +18,7 @@ eine einzige ZIP-Datei, deshalb liegt diesem Toolkit ein eigenes
 `fetch_wlc_zip.py` bei statt des Pro-Buch-XML-Fetchers.
 
 Ebenfalls beigelegt: `stolfi.py` und `cut.py`, kopiert aus
-`scripts/audit_tools/` (projekteigener Code, siehe „Requirements" für die
+`scripts/audit_tools/` (projekteigener Code, siehe „Requirements“ für die
 Lizenzfrage) — für dieses Toolkit muss nichts manuell kopiert werden.
 
 ## Ablauf
@@ -65,7 +65,7 @@ python3 op2_model.py                     # -> op2_step4.json
 `op2_fix.py` und `op2_mishnah.py` enthalten die korrigierten/endgültigen
 Zahlen für den Schritt-2/3-Vergleich — die ursprünglichen Ergebnisse von
 `op2_strip.py` und `op2_hebrew.py` erwiesen sich als verzerrt (siehe
-„Bekannte Vorbehalte") und bleiben nur als Nachvollziehbarkeits-Spur
+„Bekannte Vorbehalte“) und bleiben nur als Nachvollziehbarkeits-Spur
 erhalten, nicht als zitierfähige aktuelle Zahlen.
 
 ## Was gemessen wird
@@ -115,7 +115,7 @@ Projektcode liegt bei:
 - **`stolfi.py`** — projekteigene Korpusbibliothek (Stolfi-Interlinear-
   Parser), kopiert aus `scripts/audit_tools/stolfi.py`. Liest das
   Transkriptionskorpus aus `VOYNICH_CORPUS` (Umgebungsvariable) oder
-  standardmäßig aus dem eigenen Verzeichnis; siehe „Transkriptionskorpus"
+  standardmäßig aus dem eigenen Verzeichnis; siehe „Transkriptionskorpus“
   unten.
 - **`cut.py`** — projekteigenes R41-Präfix-/Suffix-Inventar und
   Ketten-Strip-Logik (`_CHAIN_STRIP`, `R41_INVENTORY`, `_KNOWN_SUFFIXES`,
@@ -133,7 +133,7 @@ Projektcode liegt bei:
   `op2_mishnah.py`.
 
 Zwei Referenzkorpora müssen vor den Analyseskripten trotzdem noch geladen
-werden (nicht beigelegt — siehe „Ablauf" oben und „Referenzkorpora" unten):
+werden (nicht beigelegt — siehe „Ablauf“ oben und „Referenzkorpora“ unten):
 
 - **`morphhb.zip`** — `python3 fetch_wlc_zip.py --out morphhb.zip`.
 - **`mishnah/`-Ordner** — `python3 fetch_mishnah.py --out mishnah`, 62

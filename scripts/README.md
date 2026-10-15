@@ -2,9 +2,11 @@
 
 Helper scripts for the `voynich-svelte/` project are located in the `scripts/` directory. They can be run using Node.js. Scripts that have a `--write` option will actually modify files; without it, they will only perform a dry run and print the intended changes to the console.
 
+The Python audit toolkit lives in `audit_tools/` (see its own `README.md`).
+
 ## Audit import
 
-`import-audit.js` converts the code-block output of an AI audit session (as described in `README_AUDIT.md`) directly into data-file changes. It handles all three output sections in one pass and auto-detects which section each code block belongs to.
+`import-audit.js` converts the code-block output of an audit session (format described in `README_AUDIT.md`) directly into data-file changes. It auto-detects the section of each block and handles all sections in one pass.
 
 ```bash
   node scripts/import-audit.js audit.txt          # dry-run
@@ -12,65 +14,39 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
   node scripts/sort-lexicon.js --write            # sort afterwards (if lexicon changed)
 ```
 
-**Input** — save the AI response to a plain text or Markdown file. The script extracts fenced code blocks automatically; if there are no fences it treats the whole file as one block.
+**Input** — save the audit response to a plain text or Markdown file. The script extracts fenced code blocks automatically; if there are no fences it treats the whole file as one block.
 
 **Detected block types:**
 
-| Type | Detection | Target |
+| Type | Detection | Target file |
 |---|---|---|
-| Folio (Section B) | `FIELDS: folio\|…`, `ICONOGRAPHIC_` or `ANALYSIS_` prefix | `folios/*.json` |
-| Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `components/sections/lexicon/lexicon.data.js` |
-| Rules (Section D) | `TARGET: NEW` or `TARGET: R\d+` | `grammar-rules.data.js` |
-| Grammar (Section D2) | `TARGET: GRAMMAR_SUFFIX` or `TARGET: GRAMMAR_PREFIX` | `grammar.data.js` |
-| Backtest (Section E) | `TARGET: BACKTEST` | `components/sections/validierung/backtest.data.js` |
-| Open Problem (Section F) | `TARGET: OP\d+` | `components/sections/validierung/open-problems.data.js` |
+| Folio (Section B) | `TARGET: FOLIO …`, or `ICONOGRAPHIC_` / `ANALYSIS_` lines | `lib/folios/*.json` |
+| Lexicon (Section C) | `TARGET: STEM_WORDS`, `PREF_*`, `SYNTAX_*`, `ALIAS` | `lexicon/lexicon.data.js` |
+| Rules (Section D) | `TARGET: RULES` or `TARGET: R\d+` | `grammar/grammar-rules.data.js` |
+| Grammar (Section D2) | `TARGET: GRAMMAR_PREFIX` or `TARGET: GRAMMAR_SUFFIX` | `grammar/grammar.data.js` |
+| Backtest (Section E) | `TARGET: BACKTEST` | `validierung/backtest.data.js` |
+| Open Problem (Section F) | `TARGET: OPEN_PROBLEMS` or `TARGET: OP<n>` / `OP-<x>` | `validierung/open-problems.data.js` |
 
-**Folio block format (schema v1.1):**
+Paths are relative to `voynich-svelte/src/lib/components/sections/` unless noted otherwise.
 
-```
-TARGET: FOLIO
-FIELDS: folio|registerType|languageClass|writerHand
-VALUE: f2r|herbal|A|1
-ANALYSIS_CONTENT: Kornblume (Augenwasser)
-ANALYSIS_BOTANICAL_ID: Centaurea cyanus
-ANALYSIS_ALTERNATIVES: Papaver rhoeas(Blattform weicht ab)|Taxon2
-ANALYSIS_PETERSEN: Centaurea cyanus (Plant 4)
-ANALYSIS_PHARMACOLOGY: Augenwasser, entzündungshemmend
-ANALYSIS_SIGNALS: ytoain=, saiin, aiin 8+ Komposita
-ANALYSIS_STARS: ★★★★★
-ICONOGRAPHIC_HAS_PLANT_MARKER: true
-ICONOGRAPHIC_HAS_RED_STRUCTURE: true
-ICONOGRAPHIC_TEXT_FREE_ZONES: radix,folia
-ICONOGRAPHIC_LAYOUT_TYPE: vertical
-ICONOGRAPHIC_RULES: R14,R16,R38,R60
-ICONOGRAPHIC_ILLUSTRATION_TYPE: Eine zentrierte, ganzseitige Pflanze.
-ICONOGRAPHIC_PLANT_MORPHOLOGY:
-- RADIX: …
-- CAULIS: …
-- FOLIA: …
-- FLOS_FRUCTUS: …
-- COLORING: …
-- REEDS_COLORS: …
-ICONOGRAPHIC_LAYOUT_STRUCTURE: …
-ICONOGRAPHIC_R60: applicable=true|Orangebraunes Rhizom → Ebene 1 aktiv
-```
+**Format** — every segment is `TARGET` / `ACTION` / `ENTRIES` (or `CHECKS` / `KEYS`); entries are `- key: value` bullets with `key: value` continuation lines. Segments within one block are separated by `---`. Folio blocks use `KEY: value` lines instead of `ENTRIES`.
 
-`ANALYSIS_*` fields update the `analysis` sub-object; `ICONOGRAPHIC_*` fields update `iconographic`. Both are deep-merged into the existing file. `ANALYSIS_ALTERNATIVES` is a `|`-separated list of taxon names, each with an optional `(note)` suffix; each item becomes `{ taxon: "…" }` or `{ taxon: "…", note: "…" }`. `ICONOGRAPHIC_LAYOUT_TYPE` accepts `vertical` | `horizontal-bilateral` | `horizontal-multi` | `irregular` (a warning is printed for any other value, but it is still written). `ICONOGRAPHIC_R60` uses `applicable=true|note text` or `applicable=false|note text`.
+**Validation** — unknown fields are dropped with a warning listing the allowed fields; entries missing a required field are skipped. A summary of format warnings is printed at the end.
 
-**Rules blocks** support two modes (both use `VALUES:` + `-` bullet lines, one bullet per rule):
-- `TARGET: NEW` — adds new rules.
-- `TARGET: R13` + `ACTION: UPDATE` — updates `focus`/`syntax`/`notes`/`confidenceStars` of an existing rule (`name/focus` and `evidence` are accepted as aliases for `focus`/`notes` in `FIELDS`). If the target rule doesn't have a given field yet (e.g. `notes`), it is inserted in canonical order rather than skipped.
+**Actions:**
+- No `ACTION` (or `NEW`): entries are inserted; duplicates (matched by `eva` / `pred` / `id`) are skipped with a warning.
+- `ACTION: UPDATE`: only the given fields are replaced. The key (`eva` for lexicon and grammar, `pred` for backtest, the rule or OP ID in `TARGET`) identifies the entry and is never modified. For rules, fields the entry doesn't have yet (e.g. `notes`) are inserted in canonical order.
+- `ACTION: DELETE`: the entry is removed; only the key is needed. Rules are deleted via `TARGET: R<n>` without `ENTRIES`. Open problems cannot be deleted.
 
-**Lexicon and backtest blocks** support an optional `ACTION` line:
-- Without it: new entries are inserted; duplicates (matched by `eva` / `pred`) are skipped with a warning.
-- With `ACTION: UPDATE`: existing entries are updated in-place; only the specified fields are replaced. The key field (`eva` for lexicon, `pred` for backtest) identifies the entry and is never modified.
-- With `ACTION: DELETE`: existing entries are removed entirely. Only the key field is needed in each `VALUES` line (`eva` for lexicon/alias, `pred` for backtest).
+**Folio blocks:**
+- `ANALYSIS_*` lines update the `analysis` sub-object, `ICONOGRAPHIC_*` lines update `iconographic`, `REGISTER_TYPE` updates the top-level field. Everything is deep-merged into the existing file; transcriptions are never touched.
+- `ANALYSIS_ALTERNATIVES` is a `|`-separated list of taxa with an optional `(note)` suffix; each item becomes `{ taxon }` or `{ taxon, note }`.
+- `ICONOGRAPHIC_RULES:` takes `- R<n>: evidence` bullets that are merged into `iconographic.rules`.
+- `ICONOGRAPHIC_LAYOUT_TYPE` accepts `vertical` | `horizontal-bilateral` | `horizontal-multi` | `irregular` (other values are written with a warning).
+- `ACTION: DELETE` with `KEYS: a, b` removes top-level fields (`folio` itself cannot be removed).
+- Only the keys in `FOLIO_FIELD_ORDER` are written, in that order; unknown keys in the existing JSON are dropped with a warning.
 
-**Rules blocks** also support `ACTION: DELETE` on individual rule targets (`TARGET: R9` + `ACTION: DELETE`) to remove a rule object entirely. No `FIELDS` or `VALUE` line is needed.
-
-**Folio blocks** support `ACTION: DELETE` to remove specific top-level fields from a folio JSON (e.g. `iconographic`). List `folio` as the first field in `FIELDS` (identifier) followed by the fields to remove; `VALUE` needs only the folio ID.
-
-**Folio blocks** enforce a strict schema: only the fields in `FOLIO_FIELD_ORDER` (`folio`, `registerType`, `languageClass`, `writerHand`, `scanUrl`, `analysis`, `iconographic`, `transcriptions`) are written. Any unrecognised fields in the existing JSON are dropped with a warning.
+**Backtest blocks** additionally accept `CHECKS:` bullets (`pred`, `folio`, `require`, optional `match` / `min` / `para`). Entries that already have `checks` are skipped.
 
 ## Lexicon
 
@@ -96,6 +72,6 @@ To reorganize all non-stem entries into properly-named `PREF_` / `SYNTAX_` array
   node scripts/reorganize-lexicon.js --min-size=3 --write
 ```
 
-## Folio analysis
+## Folio data
 
-Folio JSON files live in `voynich-svelte/src/lib/folios/`. "Empty" folios only contain `folio` + `transcriptions`; the import script adds analysis metadata without touching the transcriptions.
+Folio JSON files live in `voynich-svelte/src/lib/folios/`. Codicological metadata (`page`, `quire`, `bifolio`, `languageClass`, `writerHand`, `subject`, `colors`, …) and the multi-layer `transcriptions` come from the voynich.nu interlinear headers; the audit import only adds `analysis`, `iconographic` and, where needed, `registerType`.

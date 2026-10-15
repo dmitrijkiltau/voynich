@@ -1,6 +1,19 @@
 import { json } from '@sveltejs/kit';
 import { LEXICON } from '$lib';
+import * as LEXICON_DATA from '$lib/components/sections/lexicon/lexicon.data.js';
 import { version } from '../../../../package.json';
+
+const { LEXICON: RAW_LEXICON, LEXICON_ALIASES } = LEXICON_DATA;
+
+// eva → name of the lexicon.data.js array it is defined in (STEM_WORDS, PREF_*, SYNTAX_*).
+// First definition wins, matching how LEXICON itself is assembled.
+const SECTION_BY_EVA = /** @type {Map<string, string>} */ (new Map());
+for (const [name, value] of Object.entries(LEXICON_DATA)) {
+	if (!/^(STEM_WORDS|PREF_|SYNTAX_)/.test(name) || !Array.isArray(value)) continue;
+	for (const entry of value) {
+		if (!SECTION_BY_EVA.has(entry.eva)) SECTION_BY_EVA.set(entry.eva, name);
+	}
+}
 
 /** @param {URL} url */
 function parseFilters(url) {
@@ -9,6 +22,7 @@ function parseFilters(url) {
 	return {
 		minStars: minStars ? parseInt(minStars, 10) : null,
 		fields: fields ? fields.split(',').map(s => s.trim()) : null,
+		raw: url.searchParams.get('raw') === 'true',
 	};
 }
 
@@ -29,14 +43,19 @@ function pickFields(entries, fields) {
 }
 
 export function GET({ url }) {
-	const { minStars, fields } = parseFilters(url);
+	const { minStars, fields, raw } = parseFilters(url);
 
-	let data = LEXICON;
+	// raw: the entries exactly as maintained in lexicon.data.js (manual rulesApplied and
+	// confidenceStars, no build-time enrichment) — for external tools that must not see
+	// auto-derived values.
+	/** @type {any[]} */
+	let data = (raw ? RAW_LEXICON : LEXICON)
+		.map((/** @type {{ eva: string }} */ e) => ({ ...e, section: SECTION_BY_EVA.get(e.eva) ?? null }));
 	if (minStars !== null && !isNaN(minStars)) {
-		data = data.filter((/** @type {{ confidenceStars?: number }} */ e) => (e.confidenceStars ?? 0) >= minStars);
+		data = data.filter(e => (e.confidenceStars ?? 0) >= minStars);
 	}
 
-	return json({ version, count: data.length, data: pickFields(data, fields) }, {
+	return json({ version, count: data.length, data: pickFields(data, fields), aliases: LEXICON_ALIASES }, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }
