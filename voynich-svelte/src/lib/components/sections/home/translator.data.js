@@ -1,3 +1,6 @@
+import { FOLIO_PAGES } from '../folios/folio.data.js';
+import { folioSlug } from '$lib/eva-utils.js';
+
 /**
  * Example EVA sequences shown as quick-fill buttons in the translator tool.
  * Folio labels are locale-independent (manuscript references), so this data
@@ -21,3 +24,36 @@ export const EXAMPLES = [
 	{ label: 'f23r P.6',   text: 'tshol daiidal daiin dal' },
 	{ label: 'f23v P.6',   text: 'tshol otshor olsar' },
 ];
+
+// ── Loadable folios ─────────────────────────────────────────────────────────
+// Folio JSONs are eager-loaded once and shared by the translator page and the
+// homepage launcher, so both only offer folios that actually carry text.
+
+const _folios = /** @type {Record<string, any>} */ (
+	import.meta.glob('../../../folios/*.json', { eager: true })
+);
+
+/**
+ * Raw folio JSON for a page ID, or null if no file exists.
+ * @param {string} pageId
+ * @returns {any}
+ */
+export function getLocalFolioData(pageId) {
+	const mod = _folios[`../../../folios/${folioSlug(pageId)}.json`];
+	return mod ? (mod.default ?? mod) : null;
+}
+
+/** @param {string} pageId */
+function hasTranscription(pageId) {
+	const paras = getLocalFolioData(pageId)?.transcriptions?.paragraphs;
+	return Boolean(paras) && Object.keys(paras).some(id => !/^L/i.test(id));
+}
+
+/**
+ * FOLIO_PAGES reduced to folios with a loadable transcription; empty quires
+ * are dropped.
+ * @type {Array<{ q: string, label: { de: string, en: string }, pages: string[] }>}
+ */
+export const LOADABLE_FOLIO_GROUPS = FOLIO_PAGES
+	.map(g => ({ ...g, pages: g.pages.filter(hasTranscription) }))
+	.filter(g => g.pages.length > 0);

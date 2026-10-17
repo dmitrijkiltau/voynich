@@ -11,6 +11,7 @@ export const MESSAGES = {
 	'nav.home': { en: 'Home', de: 'Startseite' },
 	'nav.folios': { en: 'Folios', de: 'Folios' },
 	'nav.lexicon': { en: 'Lexicon', de: 'Lexikon' },
+	'nav.translator': { en: 'Translator', de: 'Übersetzer' },
 	'nav.grammar': { en: 'Grammar', de: 'Grammatik' },
 	'nav.methodology': { en: 'Methodology', de: 'Methodik' },
 	'nav.validation': { en: 'Validation', de: 'Validierung' },
@@ -65,7 +66,7 @@ export const MESSAGES = {
 	'palette.group.grammar': { en: 'Grammar', de: 'Grammatik' },
 
 	// ── Floating EVA bar ─────────────────────────────────────────
-	'evaBar.translate': { en: 'Translate ↑', de: 'Übersetzen ↑' },
+	'evaBar.translate': { en: 'Translate →', de: 'Übersetzen →' },
 	'evaBar.inputAria': { en: 'EVA input (floating)', de: 'EVA-Eingabe (schwebend)' },
 	'evaBar.clear': { en: 'Clear input', de: 'Eingabe löschen' },
 
@@ -364,6 +365,15 @@ export const MESSAGES = {
 	'page.lexicon.desc': {
 		en: 'Complete lexicon of the Voynich manuscript with Hebrew-Aramaic entries, EVA transcription, confidence levels and morphological analysis.',
 		de: 'Vollständiges Lexikon des Voynich-Manuskripts mit hebräisch-aramäischen Einträgen, EVA-Transkription, Konfidenzstufen und morphologischer Analyse.',
+	},
+	'page.translator.title': { en: 'Translator', de: 'Übersetzer' },
+	'page.translator.desc': {
+		en: 'Interactive EVA → Hebrew-Aramaic translator for the Voynich manuscript: lexicon lookup, prefix analysis, grammar flags and word-by-word gloss for any folio.',
+		de: 'Interaktiver EVA → Hebräisch-Aramäisch-Übersetzer für das Voynich-Manuskript: Lexikonabgleich, Präfixanalyse, Grammatik-Flags und Wort-für-Wort-Glosse für jedes Folio.',
+	},
+	'page.translator.subtitle': {
+		en: 'EVA → Hebrew-Aramaic · {lexicon} confirmed lexicon entries',
+		de: 'EVA → Hebräisch-Aramäisch · {lexicon} bestätigte Lexikoneinträge',
 	},
 	'page.grammar.title': { en: 'Grammar', de: 'Grammatik' },
 	'page.grammar.desc': {

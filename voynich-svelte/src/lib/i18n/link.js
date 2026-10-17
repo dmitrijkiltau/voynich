@@ -15,6 +15,7 @@ const SLUGS = {
 	methodology: { en: 'methodology', de: 'methodik' },
 	validation: { en: 'validation', de: 'validierung' },
 	system: { en: 'decipherment-system', de: 'voynich-entzifferungssystem' },
+	translator: { en: 'translator', de: 'uebersetzer' },
 };
 
 /** @type {Record<string, { en: string, de: string }>} */
@@ -63,7 +64,8 @@ export function linkFor(locale, path) {
 	const raw = String(path ?? '/');
 	if (raw.startsWith('http') || raw.startsWith('#')) return raw;
 
-	const [pathPart, hash = ''] = raw.split('#');
+	const [pathAndQuery, hash = ''] = raw.split('#');
+	const [pathPart, query = ''] = pathAndQuery.split('?');
 	const clean = pathPart || '/';
 	const segments = clean.split('/').filter(Boolean);
 
@@ -80,7 +82,7 @@ export function linkFor(locale, path) {
 
 	const prefix = locale === 'de' ? '/de' : '';
 	const joined = translated.length ? '/' + translated.join('/') : '/';
-	const out = prefix + joined;
+	const out = prefix + joined + (query ? `?${query}` : '');
 	return hash ? `${out}#${hash}` : out;
 }
 

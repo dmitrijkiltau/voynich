@@ -172,8 +172,20 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'OP5: sechs weitere Regeln (R8, R28, R50, R59, R61, R66) im Phase-2-CUT-Generator formalisiert; R17/R30 geprüft und als architektonisch nicht per-Token-formalisierbar dokumentiert',
-      en: 'OP5: six more rules (R8, R28, R50, R59, R61, R66) formalized in the Phase 2 CUT generator; R17/R30 evaluated and documented as not per-token-formalizable by architecture',
+      de: 'Übersetzer hat jetzt eine eigene Seite (/de/uebersetzer) mit Folio-Seitenleiste, Folio-Filter und „Alle aufklappen“',
+      en: 'The translator now has its own page (/translator) with a folio sidebar, folio filter and “expand all”',
+    },
+    {
+      de: 'Startseite: kompakter Übersetzer-Einstieg — Eingabe, Beispiel oder Folio öffnet direkt den Übersetzer',
+      en: 'Homepage: compact translator launcher — input, example or folio opens the translator directly',
+    },
+    {
+      de: 'Behoben: „Im Übersetzer öffnen“ auf Folio-Seiten lud das Folio nicht',
+      en: 'Fixed: “Open in translator” on folio pages did not load the folio',
+    },
+    {
+      de: 'Behoben: Folio-Auswahl bot Folios ohne Transkription an (f91–f98, f101v1)',
+      en: 'Fixed: folio picker offered folios without a transcription (f91–f98, f101v1)',
     },
   ],
   date: 'August 2026',

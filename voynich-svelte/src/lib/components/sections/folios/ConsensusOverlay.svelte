@@ -89,7 +89,7 @@
     <Popover hover={true}>
       {#snippet trigger()}
         <Button
-          href={link(`/#translator-tool?load=${folioId}`)}
+          href={link(`/translator?load=${folioId}`)}
           variant="ghost" size="icon" shape="square"
           aria-label={tt('overlay.consensus.openTranslator')}
         >

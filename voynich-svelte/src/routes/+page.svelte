@@ -7,7 +7,7 @@
 	import ManuscriptOverviewSection from '$lib/components/sections/home/ManuscriptOverviewSection.svelte';
 	import HistorySection from '$lib/components/sections/home/HistorySection.svelte';
 	import AssumptionsSection from '$lib/components/sections/home/AssumptionsSection.svelte';
-	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
+	import TranslatorLauncherSection from '$lib/components/sections/home/TranslatorLauncherSection.svelte';
 	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
 	import MethodicalCareSection from '$lib/components/sections/home/MethodicalCareSection.svelte';
 	import ExploreMoreSection from '$lib/components/sections/home/ExploreMoreSection.svelte';
@@ -42,7 +42,7 @@
 	<HistorySection />
 	<AssumptionsSection />
 	<ReferencesSection onInsert={evaBar.insert} />
-	<TranslatorSection bind:input={evaBar.text} />
+	<TranslatorLauncherSection bind:input={evaBar.text} />
 	<MethodicalCareSection />
 	<ExploreMoreSection />
 </PageShell>

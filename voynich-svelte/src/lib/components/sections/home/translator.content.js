@@ -1,7 +1,7 @@
 import { linkFor } from '$lib/i18n/link.js';
 
 /**
- * Bilingual translator content for the homepage. Resolve via
+ * Bilingual translator content (homepage launcher + /translator page). Resolve via
  * {@link translatorContent}.
  */
 export const TRANSLATOR_CONTENT = {
@@ -53,9 +53,17 @@ export const TRANSLATOR_CONTENT = {
       r6Heal:     'R6 (Spr. B): or am Zeilenabschluss → Heilungsprognose',
       wordClass:  (/** @type {string} */ cls) => `Semantische Wortklasse: ${cls}`,
     },
+    folioFilterPlaceholder: 'Folio filtern, z.B. f21v',
+    folioFilterAriaLabel:   'Folio-Liste filtern',
+    folioNoMatch:           'Kein Folio gefunden',
+    expandAll:              'Alle aufklappen',
+    collapseAll:            'Alle zuklappen',
+    launcher: {
+      submit: 'Übersetzen',
+    },
     folioStatus: {
       local: (/** @type {string} */ page, /** @type {number} */ n) => `${page} — ${n} Abs. (lokal)`,
-      error: (/** @type {string} */ msg) => `Fehler: ${msg}`,
+      error: (/** @type {string} */ page) => `Fehler: ${page} nicht gefunden`,
     },
   },
   en: {
@@ -106,9 +114,17 @@ export const TRANSLATOR_CONTENT = {
       r6Heal:     'R6 (speech B): or at line end → healing prognosis',
       wordClass:  (/** @type {string} */ cls) => `Semantic word class: ${cls}`,
     },
+    folioFilterPlaceholder: 'Filter folios, e.g. f21v',
+    folioFilterAriaLabel:   'Filter folio list',
+    folioNoMatch:           'No folio found',
+    expandAll:              'Expand all',
+    collapseAll:            'Collapse all',
+    launcher: {
+      submit: 'Translate',
+    },
     folioStatus: {
       local: (/** @type {string} */ page, /** @type {number} */ n) => `${page} — ${n} para. (local)`,
-      error: (/** @type {string} */ msg) => `Error: ${msg}`,
+      error: (/** @type {string} */ page) => `Error: ${page} not found`,
     },
   },
 };

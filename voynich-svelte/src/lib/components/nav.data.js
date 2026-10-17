@@ -11,6 +11,7 @@ const NAV_TREE_RAW = [
 	{
 		labelKey: 'nav.folios', href: '/folios', match: '/folio',
 	},
+	{ labelKey: 'nav.translator', href: '/translator' },
 	{
 		labelKey: 'nav.lexicon', href: '/lexicon', children: [
 			{ labelKey: 'nav.lexicon-overview', href: '/lexicon#lexicon-filter' },

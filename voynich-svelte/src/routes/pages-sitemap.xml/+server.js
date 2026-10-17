@@ -11,6 +11,7 @@ export function GET({ url }) {
 	const pagePairs = [
 		{ en: '/', de: '/de', changefreq: 'daily', priority: '1.0' },
 		{ en: '/folios', de: '/de/folios', changefreq: 'daily', priority: '0.9' },
+		{ en: '/translator', de: '/de/uebersetzer', changefreq: 'weekly', priority: '0.9' },
 		{ en: '/lexicon', de: '/de/lexikon', changefreq: 'weekly', priority: '0.9' },
 		{ en: '/grammar', de: '/de/grammatik', changefreq: 'weekly', priority: '0.8' },
 		{ en: '/methodology', de: '/de/methodik', changefreq: 'weekly', priority: '0.8' },

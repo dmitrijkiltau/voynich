@@ -1,38 +1,29 @@
 <script>
-import { STATS, FOLIO_PAGES, isConf5 } from '$lib';
+import { STATS, isConf5 } from '$lib';
 import InfoCard from '$lib/components/InfoCard.svelte';
 import Chip from '$lib/components/Chip.svelte';
 import Button from '$lib/components/Button.svelte';
 import Section from '$lib/components/Section.svelte';
-import { folioSlug, deriveParagraphInfo } from '$lib/eva-utils.js';
+import { deriveParagraphInfo } from '$lib/eva-utils.js';
 import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '$lib/lexicon-lookup.js';
 import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
 import { buildTokenRuleMap } from '$lib/components/sections/grammar/grammar-rules.data.js';
 import { MAPPING } from '$lib/components/sections/methodology/mapping.data.js';
 import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
 import { slide } from 'svelte/transition';
-import { page } from '$app/stores';
+import { untrack } from 'svelte';
+import { page } from '$app/state';
+import { goto } from '$app/navigation';
 import { getLocale } from '$lib/i18n/locale.svelte.js';
 import { pick } from '$lib/i18n/messages.js';
 import { translatorContent } from './translator.content.js';
-import { EXAMPLES } from './translator.data.js';
+import { EXAMPLES, LOADABLE_FOLIO_GROUPS, getLocalFolioData } from './translator.data.js';
 import { toStars } from '$lib';
 import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
 
 	const C = $derived(translatorContent(getLocale()));
 
 	let { input = $bindable('') } = $props();
-
-	// ── Folio JSON eager-load (shared pattern with FolioRegister) ────────────
-	const _folios = /** @type {Record<string, any>} */ (
-		import.meta.glob('../../../folios/*.json', { eager: true })
-	);
-
-	/** @param {string} pageId @returns {any} */
-	function getLocalFolioData(pageId) {
-		const mod = _folios[`../../../folios/${folioSlug(pageId)}.json`];
-		return mod ? (mod.default ?? mod) : null;
-	}
 
 	// ── Lookup helpers ────────────────────────────────────────────────────────
 	// lexLookup and lookupWord are imported from $lib/lexicon-lookup.js
@@ -55,6 +46,19 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		const m = MAPPING.find(e => e.eva === w);
 		return m ? { eva: w, heb: m.heb, de: m.name, matchType: 'grapheme' } : null;
 	}
+
+	// ── Folio loader state ────────────────────────────────────────────────────
+
+	let folioMsg      = $state('');
+	let folioType     = $state('');
+	let loadedFolioId = $state('');
+	let folioFilter   = $state('');
+
+	// Rich paragraph infos from the last JSON-loaded folio.
+	// Only valid while `input` matches `_inputFromLoad` (i.e. user has not edited the textarea).
+	/** @type {import('$lib/eva-utils.js').ParagraphInfo[] | null} */
+	let loadedParaInfos = $state(null);
+	let _inputFromLoad  = $state('');
 
 	// ── Paragraph model ───────────────────────────────────────────────────────
 	// Each non-empty line in `input` is one paragraph.
@@ -98,7 +102,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			const knownCount = results.filter(r => r.lookup && r.lookup.matchType !== 'grapheme').length;
 			const isLineEnd = results.some(r => r.postMarkers.includes('lineEnd'));
 			const isColophon = results.some(r => r.postMarkers.includes('colophon'));
-			return { id: loadedInfo?.id ?? `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length, isLineEnd, isColophon };
+			const ratio = words.length > 0 ? knownCount / words.length : 0;
+			return { id: loadedInfo?.id ?? `P.${i + 1}`, raw: para, words, results, knownCount, totalCount: words.length, ratio, isLineEnd, isColophon };
 		})
 	);
 
@@ -114,7 +119,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	// True while the textarea still matches the last loaded folio (i.e. the
 	// user has not edited it since), so `loadedFolioId`/`loadedParaInfos`
 	// remain valid to read from.
-	const isLoadedInput = $derived.by(() => input === _inputFromLoad && Boolean(_inputFromLoad));
+	const isLoadedInput = $derived(input === _inputFromLoad && Boolean(_inputFromLoad));
 
 	const loadedReadability = $derived.by(() => {
 		if (!isLoadedInput || !loadedFolioId) return null;
@@ -150,22 +155,35 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		return { groupHeaders, paragraphCount, titleCount, phraseCount };
 	});
 
+	// ── Folio browser filter ──────────────────────────────────────────────────
+
+	const filteredFolioGroups = $derived.by(() => {
+		const q = folioFilter.trim().toLowerCase();
+		if (!q) return LOADABLE_FOLIO_GROUPS;
+		return LOADABLE_FOLIO_GROUPS
+			.map(g => ({ ...g, pages: g.pages.filter(p => p.toLowerCase().includes(q)) }))
+			.filter(g => g.pages.length > 0);
+	});
+
 	// ── Accordion state ───────────────────────────────────────────────────────
-	// Index of the currently open phrase; -1 = all collapsed.
+	// Index of the currently open phrase; -1 = all collapsed. `expandAll`
+	// overrides it and opens every phrase.
 	let openPhrase = $state(0);
+	let expandAll  = $state(false);
 	let accordionEl = $state(/** @type {HTMLElement | null} */ (null));
 
-	// ── Folio loader ──────────────────────────────────────────────────────────
+	/** @param {number} i */
+	const isOpen = (i) => paraResults.length === 1 || expandAll || openPhrase === i;
 
-	let folioMsg     = $state('');
-	let folioType    = $state('');
-	let loadedFolioId = $state('');
-
-	// Rich paragraph infos from the last JSON-loaded folio.
-	// Only valid while `input` matches `_inputFromLoad` (i.e. user has not edited the textarea).
-	/** @type {import('$lib/eva-utils.js').ParagraphInfo[] | null} */
-	let loadedParaInfos  = $state(null);
-	let _inputFromLoad   = $state('');
+	/** @param {number} i */
+	function togglePhrase(i) {
+		if (expandAll) {
+			expandAll = false;
+			openPhrase = -1;
+			return;
+		}
+		openPhrase = openPhrase === i ? -1 : i;
+	}
 
 	const R41_RELATIVE_SUFFIXES = ['eedy', 'edy', 'ody', 'dy'];
 
@@ -179,7 +197,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	function checkWordGrammar(word) {
 		const w = word.toLowerCase().trim();
 		if (lexLookup(w)) return null;
-		// R65 prüft das vollständige Token (Frequenzbasis über rohe Wortformen erhoben)
+		// R65 checks the full token (frequency base collected over raw word forms)
 		const r65 = checkR65(w);
 		const { prefixes, root } = stripPrefixes(w);
 		if (!prefixes.length && r65.valid) return null;
@@ -188,7 +206,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		}
 		const r41 = checkR41(prefixes);
 
-		// R41 Konnektiv: Präfixkette + Relativsuffix, keine lexikalische Wurzel
+		// R41 connective: prefix chain + relative suffix, no lexical root
 		if (r41.valid && R41_RELATIVE_SUFFIXES.includes(root)) {
 			return { r41, r65, r40: null, d1: false, d2: false, rootCons: null, prefixes, root, connective: true };
 		}
@@ -243,40 +261,57 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	/** @param {string} pageId */
 	function fetchFolio(pageId) {
 		const localData = getLocalFolioData(pageId);
-		if (localData) {
-			const infos = extractParaInfosFromJson(localData);
-			if (infos?.length) {
-				const text = infos.map(info => info.tokens.map(t => {
+		const infos = localData ? extractParaInfosFromJson(localData) : null;
+		if (infos?.length) {
+			const text = infos.map(info => info.tokens.map(t => {
 				let w = t.word;
 				if (t.postMarkers.includes('lineEnd')) w += '-';
 				if (t.postMarkers.includes('colophon')) w += '=';
 				return w;
 			}).join(' ')).join('\n');
-				_inputFromLoad = text;
-				input = text;
-				loadedParaInfos = infos;
-				loadedFolioId = pageId;
-				openPhrase = 0;
-				folioMsg  = C.folioStatus.local(pageId, infos.length);
-				folioType = 'ok';
-				return;
-			}
+			_inputFromLoad = text;
+			input = text;
+			loadedParaInfos = infos;
+			loadedFolioId = pageId;
+			openPhrase = 0;
+			expandAll = false;
+			folioMsg  = C.folioStatus.local(pageId, infos.length);
+			folioType = 'ok';
+			return;
 		}
-		folioMsg  = C.folioStatus.error(`${pageId} nicht gefunden`);
+		folioMsg  = C.folioStatus.error(pageId);
 		folioType = 'error';
 	}
 
-	$effect(() => {
-		const loadId = $page.url.searchParams.get('load');
-		if (loadId && !loadedFolioId) {
-			fetchFolio(loadId);
+	/**
+	 * Folio buttons navigate to `?load=<id>` so the loaded folio is reflected
+	 * in the URL (shareable, back-button aware); the effect below does the load.
+	 * @param {string} pageId
+	 */
+	function selectFolio(pageId) {
+		if (page.url.searchParams.get('load') === pageId) {
+			fetchFolio(pageId);
+			return;
 		}
+		const url = new URL(page.url);
+		url.searchParams.delete('q');
+		url.searchParams.set('load', pageId);
+		goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+	}
+
+	// React to `?load=<folio>` and `?q=<eva text>` whenever the URL changes
+	// (initial visit, launcher submits, in-page folio selection).
+	$effect(() => {
+		const load = page.url.searchParams.get('load');
+		const q = page.url.searchParams.get('q');
+		untrack(() => {
+			if (load) fetchFolio(load);
+			else if (q) input = q;
+		});
 	});
 </script>
 
-<Section id="translator-tool">
-	<h2 class="tool-title">{C.title}</h2>
-
+<Section id="translator-tool" wide>
 	<div class="tr-lab">
 		<!-- ── Intro + methodology ─────────────────────────── -->
 		<div class="tr-meta">
@@ -286,66 +321,295 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			</InfoCard>
 		</div>
 
-		<!-- ── Workbench: input | folio ────────────────────── -->
+		<!-- ── Workbench: main (input + results) | folio browser ── -->
 		<div class="tr-workbench" aria-label={C.title}>
 
-			<!-- Col 1: Input -->
-			<div class="input-col">
-				<header class="col-header">
-					<span class="lbl-xs panel-label" id="lbl-input">{C.panels.input}</span>
-					<div class="input-col-badges">
+			<div class="tr-main">
+				<!-- Input -->
+				<div class="input-col">
+					<header class="col-header">
+						<span class="lbl-xs panel-label" id="lbl-input">{C.panels.input}</span>
 						{#if isLoadedInput && loadedFolioId}
 							<Chip dark corpus={getLocalFolioData(loadedFolioId)?.languageClass}>{loadedFolioId}</Chip>
 						{/if}
+					</header>
+					<div class="textarea-wrap">
+						<textarea
+							class="eva-input"
+							bind:value={input}
+							placeholder={C.inputPlaceholder}
+							rows="6"
+							spellcheck="false"
+							autocomplete="off"
+							aria-labelledby="lbl-input"
+						></textarea>
+						{#if input}
+							<button class="tr-clear" onclick={() => input = ''} aria-label={C.clearAriaLabel} title={C.clearAriaLabel}>✕</button>
+						{/if}
 					</div>
-				</header>
-				<div class="textarea-wrap">
-					<textarea
-						class="eva-input"
-						bind:value={input}
-						placeholder={C.inputPlaceholder}
-						rows="6"
-						aria-labelledby="lbl-input"
-					></textarea>
-					{#if input}
-						<button class="tr-clear" onclick={() => input = ''} aria-label={C.clearAriaLabel} title={C.clearAriaLabel}>✕</button>
-					{/if}
+					<div class="example-btns" role="group" aria-label={C.examplesAriaLabel}>
+						{#each EXAMPLES as ex (ex.label)}
+							<Button variant="ghost" size="xs" mono dark active={input === ex.text} activeVariant="soft" tone="warning" onclick={() => input = ex.text} title={ex.text}>{ex.label}</Button>
+						{/each}
+					</div>
 				</div>
-				<div class="example-btns" role="group" aria-label={C.examplesAriaLabel}>
-					{#each EXAMPLES as ex (ex.label)}
-						<Button variant="ghost" size="xs" mono dark onclick={() => input = ex.text} title={ex.text}>{ex.label}</Button>
-					{/each}
-				</div>
+
+				{#if paraResults.length > 0}
+					<!-- ── Coverage summary ─────────────────────────── -->
+					<div
+						class="tr-summary"
+						class:tr-summary--high={_coverage.pct >= 80}
+						class:tr-summary--mid={_coverage.pct >= 50 && _coverage.pct < 80}
+						class:tr-summary--low={_coverage.pct < 50}
+					>
+						<div class="tr-sum-left">
+							<span class="tr-sum-value">{_coverage.pct.toFixed(1)}&thinsp;%</span>
+							<span class="tr-sum-label">{C.coverageLabel}</span>
+						</div>
+						<div class="tr-sum-bar" title={C.coverageAriaLabel(_coverage.known, _coverage.total)}>
+							<span class="tr-sum-bar-fill" style="width:{_coverage.pct}%"></span>
+						</div>
+						<span class="tr-sum-frac">{_coverage.known}/{_coverage.total}</span>
+						{#if loadedReadability}
+							<span
+								class="tr-sum-read"
+								title={C.readabilityFolioLabel(loadedReadability.pct, loadedReadability.known, loadedReadability.total)}
+							>L&thinsp;{loadedReadability.pct}&thinsp;%</span>
+						{/if}
+					</div>
+
+					<!-- ── Paragraph accordion ── -->
+					<div class="para-accordion" bind:this={accordionEl}>
+
+						<!-- Accordion control bar -->
+						<div class="para-acc-bar">
+							<span class="lbl-xs panel-label">{C.panels.analysis}</span>
+							<div class="para-acc-chips">
+								<Chip dark mono>{C.panels.paragraphCountLabel(analysis.paragraphCount)}</Chip>
+								<Chip dark mono>{C.panels.titleCountLabel(analysis.titleCount)}</Chip>
+								<Chip dark mono>{C.panels.phraseCountLabel(analysis.phraseCount)}</Chip>
+								{#if paraResults.length > 1}
+									<Button variant="ghost" size="2xs" dark onclick={() => { expandAll = !expandAll; if (!expandAll) openPhrase = -1; }}>
+										{expandAll ? C.collapseAll : C.expandAll}
+									</Button>
+								{/if}
+							</div>
+						</div>
+
+						{#each paraResults as p, i (i)}
+							{#if analysis.groupHeaders[i]}
+								<div class="para-group-hd">{analysis.groupHeaders[i]}</div>
+							{/if}
+							<div class="para-item">
+
+								<!-- Accordion header (only when multiple phrases) -->
+								{#if paraResults.length > 1}
+									<Button
+										variant="ghost"
+										fullWidth
+										dark
+										tone="warning"
+										active={isOpen(i)}
+										activeVariant="soft"
+										onclick={() => togglePhrase(i)}
+										aria-expanded={isOpen(i)}
+									>
+										<span class="para-hd-chevron">{isOpen(i) ? '▼' : '▶'}</span>
+										<span class="para-hd-id">{isLoadedInput ? p.id : C.panels.phraseLabel(i + 1)}</span>
+										<span class="para-hd-preview">{p.raw}{p.isColophon ? '=' : ''}</span>
+										<span
+											class="para-hd-cov"
+											class:para-hd-cov--high={p.ratio >= .8}
+											class:para-hd-cov--mid={p.ratio >= .5 && p.ratio < .8}
+											class:para-hd-cov--low={p.ratio < .5}
+											title={C.paraCountTitle(p.knownCount, p.totalCount)}
+										>{p.knownCount}/{p.totalCount}</span>
+									</Button>
+								{/if}
+
+								<!-- Accordion body -->
+								{#if isOpen(i)}
+									<div class="para-body" transition:slide={{ duration: 150 }}>
+
+										<div class="para-reading">
+											<!-- Hebrew -->
+											<div class="para-subsec">
+												<span class="lbl-xs panel-label" id="lbl-heb-{i}">{C.panels.hebrew}</span>
+												<div
+													class="result-heb"
+													aria-labelledby="lbl-heb-{i}"
+													aria-live="polite"
+													lang="he"
+													dir="rtl"
+												>
+													{p.results.map(r => r.lookup ? r.lookup.heb : `[${r.word}?]`).join('  ·  ')}
+												</div>
+											</div>
+
+											<!-- German -->
+											<div class="para-subsec">
+												<span class="lbl-xs panel-label" id="lbl-de-{i}">{C.panels.german}</span>
+												<div
+													class="result-de"
+													aria-labelledby="lbl-de-{i}"
+													aria-live="polite"
+												>
+													{p.results.map(r => r.lookup ? r.lookup.de : '???').join(' | ')}
+												</div>
+											</div>
+										</div>
+
+										<!-- Token analysis -->
+										<div class="para-subsec">
+											<span class="lbl-xs panel-label">{C.panels.tokens}</span>
+											<div class="token-row" role="list" aria-label={C.tokensAriaLabel(p.id)}>
+												{#each p.results as r, j (r.word + '-' + j)}
+													{@const r6 = r6Prognosis(r.word, r.postMarkers)}
+													<span
+														class="tok"
+														class:found={r.lookup?.matchType === 'found'}
+														class:prefix={r.lookup?.matchType === 'prefix'}
+														class:grapheme={r.lookup?.matchType === 'grapheme'}
+														class:unknown={!r.lookup}
+														class:tok--uncertain={r.uncertain}
+														role="listitem"
+														title={r.lookup ? r.lookup.de : C.unknown}
+													>
+														<span class="tok-eva">{r.word}{r.uncertain ? '·' : ''}</span>
+														<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
+														{#if r.grammar || r6 || r.wordClass || r.matchedRules.length}
+															<span class="tok-grammar">
+																{#if r6}
+																	<span class="gr-flag {r6 === 'death' ? 'gr-prog-death' : 'gr-prog-heal'}" title={r6 === 'death' ? C.grammar.r6Death : C.grammar.r6Heal}>R6</span>
+																{/if}
+																{#if r.wordClass}
+																	<span class="gr-flag gr-class" title={C.grammar.wordClass(r.wordClass)}>WKL</span>
+																{/if}
+																{#each r.matchedRules as mr (mr.id)}
+																	<span class="gr-flag gr-rule" title={mr.focus}>{mr.id}</span>
+																{/each}
+																{#if r.grammar}
+																	{#if !r.grammar.r65.valid}
+																		<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
+																	{/if}
+																	{#if r.grammar.connective}
+																		<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
+																	{:else}
+																		{#if !r.grammar.r41.valid}
+																			<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
+																		{/if}
+																		{#if r.grammar.r40 === 'cap'}
+																			<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
+																		{/if}
+																		{#if r.grammar.d1}
+																			<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
+																		{/if}
+																		{#if r.grammar.d2}
+																			<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
+																		{/if}
+																	{/if}
+																{/if}
+															</span>
+														{/if}
+													</span>
+													{#if r.postMarkers.includes('plant')}
+														<span class="tok-mrk tok-mrk--plant" aria-hidden="true" title={"{plant}"}>✿</span>
+													{/if}
+													{#if r.postMarkers.includes('lineEnd')}
+														<span class="tok-mrk tok-mrk--line-end" aria-hidden="true" title={C.markLineEnd}>↵</span>
+													{/if}
+													{#if r.postMarkers.includes('colophon')}
+														<span class="tok-mrk tok-mrk--colophon" aria-hidden="true" title={C.markColophon}>⊢</span>
+													{/if}
+												{/each}
+											</div>
+										</div>
+
+										<!-- Word-for-word table -->
+										<div class="para-subsec">
+											<span class="lbl-xs panel-label">{C.panels.gloss}</span>
+											<div class="table-wrap">
+												<table class="gloss-table" aria-label={C.glossAriaLabel(p.id)}>
+													<thead>
+														<tr>
+															<th scope="col">{C.glossColumns.eva}</th>
+															<th scope="col">{C.glossColumns.heb}</th>
+															<th scope="col">{C.glossColumns.de}</th>
+															<th scope="col">{C.glossColumns.conf}</th>
+															<th scope="col">{C.glossColumns.type}</th>
+														</tr>
+													</thead>
+													<tbody>
+														{#each p.results as r, j ('g-' + p.id + '-' + r.word + '-' + j)}
+															<tr class:row-unknown={!r.lookup}>
+																<td class="g-eva" class:g-eva--uncertain={r.uncertain}>{r.word}</td>
+																<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
+																<td class="g-de">{r.lookup ? r.lookup.de : C.unknown}</td>
+																<td class="g-st" class:g5={r.lookup && isConf5(r.lookup.confidenceStars)}>{r.lookup ? toStars(r.lookup.confidenceStars) : '—'}</td>
+																<td class="lbl-xs g-kind">
+																	{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
+																	{#if r.wordClass}<span class="g-class" title={C.grammar.wordClass(r.wordClass)}>· {r.wordClass}</span>{/if}
+																	{#each r.matchedRules as mr (mr.id)}<span class="g-class g-rule" title={mr.focus}>· {mr.id}</span>{/each}
+																	{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
+																	{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title={C.markLineEnd}>↵</span>{/if}
+																	{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title={C.markColophon}>⊢</span>{/if}
+																</td>
+															</tr>
+														{/each}
+													</tbody>
+												</table>
+											</div>
+										</div>
+
+									</div>
+								{/if}
+							</div>
+						{/each}
+
+					</div>
+				{/if}
 			</div>
 
-			<!-- Col 2: Folio loader -->
-			<div class="folio-col" aria-label={C.folioAreaAriaLabel}>
+			<!-- Folio browser (sticky sidebar) -->
+			<aside class="folio-col" aria-label={C.folioAreaAriaLabel}>
 				<header class="col-header">
 					<span class="lbl-xs panel-label" id="lbl-folio">{C.panels.folio}</span>
 				</header>
 
-				<div class="folio-keyboard" role="navigation" aria-labelledby="lbl-folio">
-				{#each FOLIO_PAGES as group (group.q)}
-					<details class="folio-group">
-						<summary class="folio-group-label">{pick(group.label, getLocale())}</summary>
+				<input
+					class="folio-filter"
+					type="search"
+					bind:value={folioFilter}
+					placeholder={C.folioFilterPlaceholder}
+					aria-label={C.folioFilterAriaLabel}
+					spellcheck="false"
+					autocomplete="off"
+				/>
+
+				<nav class="folio-keyboard" aria-labelledby="lbl-folio">
+					{#each filteredFolioGroups as group (group.q)}
+						<details class="folio-group" open={Boolean(folioFilter.trim()) || group.pages.includes(loadedFolioId)}>
+							<summary class="folio-group-label">{pick(group.label, getLocale())}</summary>
 							<div class="folio-btns">
-								{#each group.pages as page (page)}
+								{#each group.pages as folioId (folioId)}
 									<Button
 										variant="ghost"
 										size="xs"
 										mono
 										dark
-										active={loadedFolioId === page && isLoadedInput}
+										active={loadedFolioId === folioId && isLoadedInput}
 										activeVariant="soft"
 										tone="warning"
-										onclick={() => fetchFolio(page)}
-										aria-label={C.folioLoadAriaLabel(page)}
-									>{page}</Button>
+										onclick={() => selectFolio(folioId)}
+										aria-label={C.folioLoadAriaLabel(folioId)}
+									>{folioId}</Button>
 								{/each}
 							</div>
 						</details>
+					{:else}
+						<p class="folio-empty">{C.folioNoMatch}</p>
 					{/each}
-				</div>
+				</nav>
 
 				{#if isLoadedInput && loadedParaInfos?.length}
 					<div class="folio-para-list">
@@ -355,10 +619,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 								size="2xs"
 								mono
 								dark
-								active={openPhrase === i}
+								active={isOpen(i)}
 								activeVariant="soft"
 								tone="warning"
-								onclick={() => { openPhrase = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }}
+								onclick={() => { expandAll = false; openPhrase = i; accordionEl?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
 							>{info.id}</Button>
 						{/each}
 					</div>
@@ -369,226 +633,13 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 						{folioMsg}
 					</p>
 				{/if}
-			</div>
+			</aside>
 
 		</div>
-
-		{#if paraResults.length > 0}
-			<!-- ── Coverage summary ─────────────────────────── -->
-			<div
-				class="tr-summary"
-				class:tr-summary--high={_coverage.pct >= 80}
-				class:tr-summary--mid={_coverage.pct >= 50 && _coverage.pct < 80}
-				class:tr-summary--low={_coverage.pct < 50}
-			>
-				<div class="tr-sum-left">
-					<span class="tr-sum-value">{_coverage.pct.toFixed(1)}&thinsp;%</span>
-					<span class="tr-sum-label">{C.coverageLabel}</span>
-				</div>
-				<div class="tr-sum-bar" title={C.coverageAriaLabel(_coverage.known, _coverage.total)}>
-					<span class="tr-sum-bar-fill" style="width:{_coverage.pct}%"></span>
-				</div>
-				<span class="tr-sum-frac">{_coverage.known}/{_coverage.total}</span>
-				{#if loadedReadability}
-					<span
-						class="tr-sum-read"
-						title={C.readabilityFolioLabel(loadedReadability.pct, loadedReadability.known, loadedReadability.total)}
-					>L&thinsp;{loadedReadability.pct}&thinsp;%</span>
-				{/if}
-			</div>
-
-			<!-- ── Paragraph accordion ── -->
-			<div class="para-accordion" bind:this={accordionEl}>
-
-				<!-- Accordion control bar -->
-				<div class="para-acc-bar">
-					<span class="lbl-xs panel-label">{C.panels.analysis}</span>
-					<div class="para-acc-chips">
-						<Chip dark mono>{C.panels.paragraphCountLabel(analysis.paragraphCount)}</Chip>
-						<Chip dark mono>{C.panels.titleCountLabel(analysis.titleCount)}</Chip>
-						<Chip dark mono>{C.panels.phraseCountLabel(analysis.phraseCount)}</Chip>
-					</div>
-				</div>
-
-				{#each paraResults as p, i (i)}
-					{#if analysis.groupHeaders[i]}
-						<div class="para-group-hd">{analysis.groupHeaders[i]}</div>
-					{/if}
-					<div class="para-item">
-
-						<!-- Accordion header (only when multiple phrases) -->
-						{#if paraResults.length > 1}
-							<Button
-								variant="ghost"
-								fullWidth
-								dark
-								tone="warning"
-								active={openPhrase === i}
-								activeVariant="soft"
-								onclick={() => { openPhrase = openPhrase === i ? -1 : i; }}
-								aria-expanded={openPhrase === i}
-							>
-								<span class="para-hd-chevron">{openPhrase === i ? '▼' : '▶'}</span>
-								<span class="para-hd-id">{C.panels.phraseLabel(i + 1)}</span>
-								<span class="para-hd-preview">{p.raw.length > 60 ? p.raw.slice(0, 60) + '…' : p.raw}{p.isColophon ? '=' : ''}</span>
-								{@const ratio = p.totalCount > 0 ? p.knownCount / p.totalCount : 0}
-							<span
-								class="para-hd-cov"
-								class:para-hd-cov--high={ratio >= .8}
-								class:para-hd-cov--mid={ratio >= .5 && ratio < .8}
-								class:para-hd-cov--low={ratio < .5}
-								title={C.paraCountTitle(p.knownCount, p.totalCount)}
-							>{p.knownCount}/{p.totalCount}</span>
-							</Button>
-						{/if}
-
-						<!-- Accordion body -->
-						{#if paraResults.length === 1 || openPhrase === i}
-							<div class="para-body" transition:slide={{ duration: 150 }}>
-
-								<!-- Hebrew -->
-								<div class="para-subsec">
-									<span class="lbl-xs panel-label" id="lbl-heb-{i}">{C.panels.hebrew}</span>
-									<div
-										class="result-heb"
-										aria-labelledby="lbl-heb-{i}"
-										aria-live="polite"
-										lang="he"
-										dir="rtl"
-									>
-										{p.results.map(r => r.lookup ? r.lookup.heb : `[${r.word}?]`).join('  ·  ')}
-									</div>
-								</div>
-
-								<!-- German -->
-								<div class="para-subsec">
-									<span class="lbl-xs panel-label" id="lbl-de-{i}">{C.panels.german}</span>
-									<div
-										class="result-de"
-										aria-labelledby="lbl-de-{i}"
-										aria-live="polite"
-									>
-										{p.results.map(r => r.lookup ? r.lookup.de : '???').join(' | ')}
-									</div>
-								</div>
-
-								<!-- Token analysis -->
-								<div class="para-subsec">
-									<span class="lbl-xs panel-label">{C.panels.tokens}</span>
-									<div class="token-row" role="list" aria-label={C.tokensAriaLabel(p.id)}>
-										{#each p.results as r, j (r.word + '-' + j)}
-											{@const r6 = r6Prognosis(r.word, r.postMarkers)}
-											<span
-												class="tok"
-												class:found={r.lookup?.matchType === 'found'}
-												class:prefix={r.lookup?.matchType === 'prefix'}
-												class:grapheme={r.lookup?.matchType === 'grapheme'}
-												class:unknown={!r.lookup}
-												class:tok--uncertain={r.uncertain}
-												role="listitem"
-												title={r.lookup ? r.lookup.de : C.unknown}
-											>
-												<span class="tok-eva">{r.word}{r.uncertain ? '·' : ''}</span>
-												<span class="tok-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '?'}</span>
-												{#if r.grammar || r6 || r.wordClass || r.matchedRules.length}
-													<span class="tok-grammar">
-														{#if r6}
-															<span class="gr-flag {r6 === 'death' ? 'gr-prog-death' : 'gr-prog-heal'}" title={r6 === 'death' ? C.grammar.r6Death : C.grammar.r6Heal}>R6</span>
-														{/if}
-														{#if r.wordClass}
-															<span class="gr-flag gr-class" title={C.grammar.wordClass(r.wordClass)}>WKL</span>
-														{/if}
-														{#each r.matchedRules as mr (mr.id)}
-															<span class="gr-flag gr-rule" title={mr.focus}>{mr.id}</span>
-														{/each}
-														{#if r.grammar}
-															{#if !r.grammar.r65.valid}
-																<span class="gr-flag gr-invalid" title={C.grammar.r65Fail(r.grammar.r65.reason ?? '')}>R65</span>
-															{/if}
-															{#if r.grammar.connective}
-																<span class="gr-flag gr-connective" title={C.grammar.connective}>KON</span>
-															{:else}
-																{#if !r.grammar.r41.valid}
-																	<span class="gr-flag gr-invalid" title={C.grammar.r41Fail(r.grammar.r41.reason ?? '')}>R41</span>
-																{/if}
-																{#if r.grammar.r40 === 'cap'}
-																	<span class="gr-flag gr-cap" title={C.grammar.r40Cap}>R40</span>
-																{/if}
-																{#if r.grammar.d1}
-																	<span class="gr-flag gr-warn" title={C.grammar.d1}>D1</span>
-																{/if}
-																{#if r.grammar.d2}
-																	<span class="gr-flag gr-warn" title={C.grammar.d2}>D2</span>
-																{/if}
-															{/if}
-														{/if}
-													</span>
-												{/if}
-											</span>
-											{#if r.postMarkers.includes('plant')}
-												<span class="tok-mrk tok-mrk--plant" aria-hidden="true" title={"{plant}"}>✿</span>
-											{/if}
-											{#if r.postMarkers.includes('lineEnd')}
-												<span class="tok-mrk tok-mrk--line-end" aria-hidden="true" title={C.markLineEnd}>↵</span>
-											{/if}
-											{#if r.postMarkers.includes('colophon')}
-												<span class="tok-mrk tok-mrk--colophon" aria-hidden="true" title={C.markColophon}>⊢</span>
-											{/if}
-										{/each}
-									</div>
-								</div>
-
-								<!-- Word-for-word table -->
-								<div class="para-subsec">
-									<span class="lbl-xs panel-label">{C.panels.gloss}</span>
-									<div class="table-wrap">
-										<table class="gloss-table" aria-label={C.glossAriaLabel(p.id)}>
-											<thead>
-												<tr>
-													<th scope="col">{C.glossColumns.eva}</th>
-													<th scope="col">{C.glossColumns.heb}</th>
-													<th scope="col">{C.glossColumns.de}</th>
-													<th scope="col">{C.glossColumns.conf}</th>
-													<th scope="col">{C.glossColumns.type}</th>
-												</tr>
-											</thead>
-											<tbody>
-												{#each p.results as r, j ('g-' + p.id + '-' + r.word + '-' + j)}
-													<tr class:row-unknown={!r.lookup}>
-														<td class="g-eva" class:g-eva--uncertain={r.uncertain}>{r.word}</td>
-														<td class="g-heb" lang="he" dir="rtl">{r.lookup ? r.lookup.heb : '—'}</td>
-														<td class="g-de">{r.lookup ? r.lookup.de : C.unknown}</td>
-														<td class="g-st" class:g5={r.lookup && isConf5(r.lookup.confidenceStars)}>{r.lookup ? toStars(r.lookup.confidenceStars) : '—'}</td>
-														<td class="lbl-xs g-kind">
-															{r.lookup ? (r.lookup.kind ?? getLexiconKind(r.lookup)) : '—'}
-															{#if r.wordClass}<span class="g-class" title={C.grammar.wordClass(r.wordClass)}>· {r.wordClass}</span>{/if}
-															{#each r.matchedRules as mr (mr.id)}<span class="g-class g-rule" title={mr.focus}>· {mr.id}</span>{/each}
-															{#if r.postMarkers.includes('plant')}<span class="g-mrk g-mrk--plant" title={"{plant}"}>✿</span>{/if}
-															{#if r.postMarkers.includes('lineEnd')}<span class="g-mrk g-mrk--line-end" title={C.markLineEnd}>↵</span>{/if}
-															{#if r.postMarkers.includes('colophon')}<span class="g-mrk g-mrk--colophon" title={C.markColophon}>⊢</span>{/if}
-														</td>
-													</tr>
-												{/each}
-											</tbody>
-										</table>
-									</div>
-								</div>
-
-							</div>
-						{/if}
-					</div>
-				{/each}
-
-			</div>
-		{/if}
 	</div>
 </Section>
 
 <style>
-	.tool-title {
-		text-align: center;
-	}
-
 	/* ── Dark lab panel ───────────────────────────────── */
 
 	.tr-lab {
@@ -660,14 +711,22 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.tr-workbench {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+		grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
 		gap: 1.2rem;
 		align-items: start;
-		margin-bottom: 1.2rem;
 
 		@container (max-width: 760px) {
 			grid-template-columns: 1fr;
+
+			& .folio-col { order: -1; position: static; }
 		}
+	}
+
+	.tr-main {
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+		min-width: 0;
 	}
 
 	.col-header {
@@ -687,12 +746,6 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		gap: .45rem;
 	}
 
-	.input-col-badges {
-		display: flex;
-		align-items: center;
-		gap: .3rem;
-	}
-
 	.eva-input {
 		width: 100%;
 		font-family: var(--font-mono);
@@ -703,7 +756,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		border-radius: var(--radius-md);
 		padding: .55rem .75rem;
 		resize: vertical;
-		min-height: 100px;
+		min-height: 140px;
 		line-height: 1.7;
 		outline: none;
 		transition: border-color var(--t-norm), background var(--t-norm);
@@ -803,6 +856,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	/* ── Folio panel ──────────────────────────────────── */
 
 	.folio-col {
+		position: sticky;
+		top: calc(var(--nav-h) + 1rem);
 		display: flex;
 		flex-direction: column;
 		gap: 0;
@@ -819,9 +874,20 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		margin-bottom: 0;
 	}
 
-	@keyframes pulse {
-		0%, 100% { opacity: 1; }
-		50%       { opacity: .35; }
+	.folio-filter {
+		margin: .5rem .6rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: var(--dark-text);
+		background: var(--dark-bg);
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
+		padding: .3rem .55rem;
+		outline: none;
+		transition: border-color var(--t-norm);
+
+		&:focus { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+		&::placeholder { color: var(--dark-text-mid); opacity: .65; }
 	}
 
 	.folio-keyboard {
@@ -829,7 +895,16 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		flex-direction: column;
 		gap: 0;
 		overflow: auto;
-		max-height: 260px;
+		max-height: min(55vh, 480px);
+		border-top: 1px solid var(--dark-border);
+	}
+
+	.folio-empty {
+		margin: 0;
+		padding: .6rem .7rem;
+		font-size: var(--text-xs);
+		color: var(--dark-text-mid);
+		font-style: italic;
 	}
 
 	.folio-group {
@@ -878,6 +953,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	}
 
 	.folio-para-list {
+		max-height: 9rem;
+		overflow: auto;
 		display: flex;
 		flex-wrap: wrap;
 		gap: .2rem;
@@ -908,7 +985,6 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		align-items: center;
 		gap: .4rem .9rem;
 		padding: .7rem .8rem;
-		margin-bottom: 1.2rem;
 		background: var(--dark-surface);
 		border: 1px solid var(--dark-border);
 		border-radius: var(--radius-md);
@@ -1089,6 +1165,12 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		flex-direction: column;
 		gap: .9rem;
 		border-top: 1px solid color-mix(in srgb, var(--dark-border) 60%, transparent);
+	}
+
+	.para-reading {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: .9rem 1.2rem;
 	}
 
 	.para-subsec {

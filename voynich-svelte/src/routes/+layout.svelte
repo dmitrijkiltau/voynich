@@ -16,9 +16,7 @@
 	let { data, children } = $props();
 
 	function onTranslate() {
-		const el = document.getElementById('translator-tool');
-		if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-		else goto(link('/#translator-tool'));
+		goto(link('/translator'));
 	}
 
 	let scrollProgress = $state(0);
