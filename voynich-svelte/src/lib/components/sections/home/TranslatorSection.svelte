@@ -311,7 +311,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	});
 </script>
 
-<Section id="translator-tool" wide>
+<Section id="translator-tool" full paddingTop="0" paddingBottom="0">
 	<div class="tr-lab">
 		<!-- ── Intro + methodology ─────────────────────────── -->
 		<div class="tr-meta">
@@ -643,11 +643,8 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	/* ── Dark lab panel ───────────────────────────────── */
 
 	.tr-lab {
-		margin-top: .5rem;
-		padding: 1.25rem 1.4rem 1.1rem;
+		padding: 1.5rem 2.5rem;
 		background: var(--dark-bg);
-		border: 1px solid var(--dark-border);
-		border-radius: var(--radius-lg);
 		color: var(--dark-text);
 		container-type: inline-size;
 
@@ -711,7 +708,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.tr-workbench {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+		grid-template-columns: minmax(0, 1fr) minmax(320px, 442px);
 		gap: 1.2rem;
 		align-items: start;
 
@@ -857,7 +854,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	.folio-col {
 		position: sticky;
-		top: calc(var(--nav-h) + 1rem);
+		top: calc(var(--nav-h) + var(--tool-bar-h, 0px) + 1rem);
 		display: flex;
 		flex-direction: column;
 		gap: 0;
@@ -895,7 +892,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		flex-direction: column;
 		gap: 0;
 		overflow: auto;
-		max-height: min(55vh, 480px);
+		max-height: min(36vh, 300px);
 		border-top: 1px solid var(--dark-border);
 	}
 
@@ -920,10 +917,14 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		text-transform: uppercase;
 		color: var(--dark-text-dim);
 		background: color-mix(in srgb, var(--dark-text) 3%, var(--dark-surface));
-		padding: .3rem .6rem;
+		padding: .25rem .6rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
+		gap: .5rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 		cursor: pointer;
 		transition: background var(--t-fast);
 
@@ -1337,6 +1338,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	}
 
 	/* ── Mobile ───────────────────────────────────────── */
+
+	@media (max-width: 1200px) {
+		.tr-lab { padding-inline: 1.8rem; }
+	}
 
 	@container (max-width: 480px) {
 		.tr-lab { padding: 1rem; }

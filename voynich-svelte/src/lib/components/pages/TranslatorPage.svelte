@@ -1,7 +1,7 @@
 <script>
-	import { STATS, pageKicker, pageTitle } from '$lib';
+	import { STATS, pageTitle } from '$lib';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import PageShell from '$lib/components/PageShell.svelte';
+	import ToolShell from '$lib/components/ToolShell.svelte';
 	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 
@@ -17,10 +17,9 @@
 	<meta name="description" content={tt('page.translator.desc')} />
 </svelte:head>
 
-<PageShell
-	headerKicker={pageKicker(getLocale())}
-	headerTitle={tt('page.translator.title')}
-	headerSubtitle={tt('page.translator.subtitle', { lexicon: STATS.lexicon })}
+<ToolShell
+	title={tt('page.translator.title')}
+	subtitle={tt('page.translator.subtitle', { lexicon: STATS.lexicon })}
 >
 	<TranslatorSection bind:input={evaBar.text} />
-</PageShell>
+</ToolShell>

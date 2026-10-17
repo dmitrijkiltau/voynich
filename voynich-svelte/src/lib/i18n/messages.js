@@ -372,8 +372,8 @@ export const MESSAGES = {
 		de: 'Interaktiver EVA → Hebräisch-Aramäisch-Übersetzer für das Voynich-Manuskript: Lexikonabgleich, Präfixanalyse, Grammatik-Flags und Wort-für-Wort-Glosse für jedes Folio.',
 	},
 	'page.translator.subtitle': {
-		en: 'EVA → Hebrew-Aramaic · {lexicon} confirmed lexicon entries',
-		de: 'EVA → Hebräisch-Aramäisch · {lexicon} bestätigte Lexikoneinträge',
+		en: 'EVA → Hebrew-Aramaic · {lexicon} lexicon entries',
+		de: 'EVA → Hebräisch-Aramäisch · {lexicon} Lexikoneinträge',
 	},
 	'page.grammar.title': { en: 'Grammar', de: 'Grammatik' },
 	'page.grammar.desc': {

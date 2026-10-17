@@ -8,11 +8,23 @@
   import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
   import Section from '$lib/components/Section.svelte';
+  import Button from '$lib/components/Button.svelte';
   import FolioPreview from './FolioPreview.svelte';
 
   /** @typedef {(typeof allPages)[number]} RegisterPage */
   /** @typedef {'all' | 'A' | 'B'} LangFilter */
   /** @typedef {'s' | 'm' | 'l'} ThumbSize */
+
+  /**
+   * `toolbar` is bound by the page to receive the filter/view toolbar snippet,
+   * so it can render inside the page's ToolShell bar while still driving this
+   * section's state.
+   * @type {{ toolbar?: import('svelte').Snippet }}
+   */
+  // eslint-disable-next-line no-useless-assignment -- the bound value is read by the parent
+  let { toolbar = $bindable() } = $props();
+  // eslint-disable-next-line no-useless-assignment -- hands the snippet up to the page
+  toolbar = filterToolbar;
 
   const C = $derived(folioRegisterContent(getLocale()));
   const clusters = SECTION_CLUSTERS;
@@ -63,7 +75,6 @@
   let langFilter = $state(readLangFilter());
   let size = $state(readSize());
   let search = $state('');
-  let toolbarHeight = $state(0);
   /** @type {RegisterPage | null} */
   let previewPage = $state(null);
   /** @type {HTMLElement | null} */
@@ -199,8 +210,50 @@
   ].filter(Boolean).join(' · ');
 </script>
 
+<!-- Filter/view toolbar: rendered by the page inside its ToolShell bar (see `toolbar` prop). -->
+{#snippet filterToolbar()}
+  <div class="fr-toolbar">
+    <div class="fr-seg" role="group" aria-label={C.filter.language}>
+      <span class="fr-seg-label">{C.filter.language}</span>
+      {#each LANGS as lang (lang)}
+        <button aria-pressed={langFilter === lang} onclick={() => { langFilter = lang; }}>
+          {lang === 'all' ? C.filter.all : lang}
+        </button>
+      {/each}
+    </div>
+    <a class="fr-compare" href={link('/grammar#language-a-b')}>{C.filter.compare}</a>
+
+    <input
+      class="fr-filter-search"
+      type="search"
+      placeholder={C.filter.search}
+      aria-label={C.filter.search}
+      bind:value={search}
+    >
+
+    <span class="fr-count" aria-live="polite">{C.filter.count(matchingTotal, allPages.length)}</span>
+    {#if hasActiveFilter}
+      <button class="fr-filter-action" onclick={clearFilters}>{C.filter.clear}</button>
+    {/if}
+
+    <div class="fr-toolbar-end">
+      <div class="fr-seg" role="group" aria-label={C.filter.size}>
+        {#each SIZES as s (s)}
+          <button aria-pressed={size === s} title={C.filter.size} onclick={() => { size = s; }}>{C.filter.sizes[s]}</button>
+        {/each}
+      </div>
+      <Button variant="ghost" size="icon" shape="square" dark onclick={expandAll} title={C.filter.expandAll} aria-label={C.filter.expandAll}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+      </Button>
+      <Button variant="ghost" size="icon" shape="square" dark onclick={collapseAll} title={C.filter.collapseAll} aria-label={C.filter.collapseAll}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
+      </Button>
+    </div>
+  </div>
+{/snippet}
+
 <Section id="folio-register" full paddingTop="0" paddingBottom="0">
-  <div class="fr-lab" style:--fr-toolbar-h="{toolbarHeight}px">
+  <div class="fr-lab">
 
     <!-- ── Progress + status filters ──────────────────── -->
     <div class="fr-head">
@@ -261,42 +314,6 @@
         </div>
       {/each}
     </nav>
-
-    <!-- ── Sticky toolbar ─────────────────────────────── -->
-    <div class="fr-toolbar" bind:offsetHeight={toolbarHeight}>
-      <div class="fr-seg" role="group" aria-label={C.filter.language}>
-        <span class="fr-seg-label">{C.filter.language}</span>
-        {#each LANGS as lang (lang)}
-          <button aria-pressed={langFilter === lang} onclick={() => { langFilter = lang; }}>
-            {lang === 'all' ? C.filter.all : lang}
-          </button>
-        {/each}
-      </div>
-      <a class="fr-compare" href={link('/grammar#language-a-b')}>{C.filter.compare}</a>
-
-      <input
-        class="fr-filter-search"
-        type="search"
-        placeholder={C.filter.search}
-        aria-label={C.filter.search}
-        bind:value={search}
-      >
-
-      <span class="fr-count" aria-live="polite">{C.filter.count(matchingTotal, allPages.length)}</span>
-      {#if hasActiveFilter}
-        <button class="fr-filter-action" onclick={clearFilters}>{C.filter.clear}</button>
-      {/if}
-
-      <div class="fr-toolbar-end">
-        <div class="fr-seg" role="group" aria-label={C.filter.size}>
-          {#each SIZES as s (s)}
-            <button aria-pressed={size === s} title={C.filter.size} onclick={() => { size = s; }}>{C.filter.sizes[s]}</button>
-          {/each}
-        </div>
-        <button class="fr-filter-action" onclick={expandAll}>{C.filter.expandAll}</button>
-        <button class="fr-filter-action" onclick={collapseAll}>{C.filter.collapseAll}</button>
-      </div>
-    </div>
 
     <!-- ── Cluster grid ───────────────────────────────── -->
     <div class="fr-clusters fr-clusters--{size}">
@@ -643,22 +660,15 @@
     }
   }
 
-  /* ── Sticky toolbar ───────────────────────────────── */
+  /* ── Toolbar (rendered inside the page's tool bar) ── */
 
   .fr-toolbar {
-    position: sticky;
-    top: var(--nav-h);
-    z-index: var(--z-sticky);
+    flex: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: .5rem .75rem;
-    padding: .55rem .75rem;
-    margin-bottom: .75rem;
-    background: var(--dark-surface);
-    border: 1px solid var(--dark-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    min-width: 0;
   }
 
   .fr-toolbar-end {
@@ -784,7 +794,7 @@
   }
 
   .fr-cluster {
-    scroll-margin-top: calc(var(--nav-h) + var(--fr-toolbar-h, 0px) + .5rem);
+    scroll-margin-top: calc(var(--nav-h) + var(--tool-bar-h, 0px) + .5rem);
     border: 1px solid var(--dark-border);
     border-left: 3px solid transparent;
     border-radius: var(--radius-md);
@@ -943,7 +953,7 @@
     border: 1px solid transparent;
     border-radius: var(--radius-md);
     overflow: hidden;
-    scroll-margin-block: calc(var(--nav-h) + var(--fr-toolbar-h, 0px) + .5rem) .5rem;
+    scroll-margin-block: calc(var(--nav-h) + var(--tool-bar-h, 0px) + .5rem) .5rem;
 
     &:focus-visible {
       outline: 2px solid var(--gold);
