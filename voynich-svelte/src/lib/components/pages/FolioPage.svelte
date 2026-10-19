@@ -5,13 +5,11 @@
   import { LACUNA, STATS } from '$lib';
   import { deriveStatus } from '$lib/eva-utils.js';
   import { link, tt } from '$lib/i18n/locale.svelte.js';
-  import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
   import Button from '$lib/components/Button.svelte';
   import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import { folioImageName } from '$lib/components/sections/folios/folio.data.js';
-  import LexiconOverlay from '$lib/components/sections/folios/LexiconOverlay.svelte';
 
   /**
    * @typedef {{ href: string, label: string }} NavLink
@@ -31,9 +29,6 @@
   let { data } = $props();
 
   const CONSENSUS_STORAGE_KEY = 'consensusOpen';
-  const CASCADE_STEPS = 6;
-  const CASCADE_OFFSET = 26;
-  const LEXICON_CARD_ORIGIN = { left: 440, top: 110 };
 
   // Keep in sync with the compact breakpoint in the component styles. On compact
   // screens the details leave the pan layer and follow the viewer in page flow.
@@ -77,24 +72,6 @@
       url.searchParams.delete('consensus');
       goto(url, { replaceState: true, noScroll: true, keepFocus: true });
     }
-  }
-
-  /* ── Lexicon cards ───────────────────── */
-
-  // Unpinned cards belong to the folio they were opened on.
-  $effect(() => {
-    void data.folioId;
-    lexiconCards.pruneUnpinned();
-  });
-
-  /**
-   * Staggers stacked cards so each new one stays visible.
-   * @param {number} index
-   * @param {{ left: number, top: number }} origin
-   */
-  function cascade(index, origin) {
-    const offset = (index % CASCADE_STEPS) * CASCADE_OFFSET;
-    return { left: origin.left + offset, top: origin.top + offset };
   }
 </script>
 
@@ -149,16 +126,6 @@
 {#if consensusOpen}
   <ConsensusOverlay folioData={data.folioData} folioId={data.folioId} onClose={() => setConsensusOpen(false)} />
 {/if}
-
-{#each lexiconCards.all as card, i (card.id)}
-  <LexiconOverlay
-    entry={card.entry}
-    pinned={card.pinned}
-    defaultPosition={cascade(i, LEXICON_CARD_ORIGIN)}
-    onClose={() => lexiconCards.close(card.id)}
-    onTogglePin={() => lexiconCards.togglePin(card.id)}
-  />
-{/each}
 <style>
   .folio-page {
     display: grid;

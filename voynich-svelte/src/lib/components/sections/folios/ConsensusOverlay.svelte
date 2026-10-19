@@ -1,8 +1,6 @@
 <script>
   import { deriveParagraphInfo, boundaryFlags } from '$lib/eva-utils.js';
   import { lexLookup, computeFolioReadability } from '$lib/lexicon-lookup.js';
-  import { LEXICON } from '$lib';
-  import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
   import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
   import LexemPopover from '$lib/components/LexemPopover.svelte';
@@ -47,11 +45,6 @@
     });
     return () => cancelAnimationFrame(frame);
   });
-
-  /** @param {{ eva: string }} entry */
-  function openLexicon(entry) {
-    lexiconCards.open(LEXICON.find(e => e.eva === entry.eva) ?? entry);
-  }
 
   const _starMap = $derived(
     new Map(
@@ -171,7 +164,7 @@
                     {@const entry = lexLookup(tok.word)}
                     <LexemPopover id="co-{p.id}-{si}-{j}" {entry}>
                       {#snippet trigger()}
-                        <button class="consensus-word" class:consensus-word--hit={p.id === targetLocus && tok.word === targetWord} onclick={() => openLexicon(entry)}>
+                        <button type="button" class="consensus-word" class:consensus-word--hit={p.id === targetLocus && tok.word === targetWord}>
                           {tok.word}
                         </button>
                       {/snippet}

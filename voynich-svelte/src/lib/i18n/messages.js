@@ -196,11 +196,6 @@ export const MESSAGES = {
 	'overlay.consensus.readability': { en: 'Readability: {known} of {total} tokens recognized', de: 'Lesbarkeit: {known} von {total} Tokens erkannt' },
 	'overlay.consensus.openTranslator': { en: 'Open in translation tool', de: 'Im Übersetzungstool öffnen' },
 	'overlay.consensus.empty': { en: 'No transcription data available.', de: 'Keine Transkriptionsdaten vorhanden.' },
-	'overlay.lexicon.aria': { en: 'Lexicon: {eva}', de: 'Lexikon: {eva}' },
-	'overlay.pin': { en: 'Pin', de: 'Anheften' },
-	'overlay.unpin': { en: 'Unpin', de: 'Lösen' },
-	'overlay.pin.aria': { en: 'Pin card', de: 'Karte anheften' },
-	'overlay.unpin.aria': { en: 'Unpin card', de: 'Karte lösen' },
 
 	// ── Folio detail panel ───────────────────────────────────────
 	'folioDetail.r60.active': { en: 'active', de: 'aktiv' },
