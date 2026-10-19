@@ -28,7 +28,7 @@ Jede API-Antwort trägt `version` — nur mit dem aktuellen Stand abgleichen.
 | `languageClass`, `writerHand` | Currier-Klasse und Schreiberhand | übernehmen, nie setzen |
 | `subject` | Thema laut Seitenkopf | `REGISTER_TYPE` nur setzen, wenn abweichend oder fehlend |
 | `colors` | Farbangaben nach Reeds | übernehmen, nie setzen |
-| `page`, `leaves`, `panels`, `bifolio`, `quire`, `subsets`, `lastEdited`, `scanUrl` | Kodikologie und Quellen | übernehmen, nie setzen |
+| `page`, `leaves`, `panels`, `bifolio`, `quire`, `subsets`, `voynichNuLastEdited`, `scanUrl` | Kodikologie und Quellen (`voynichNuLastEdited` = Bearbeitungsstempel der voynich.nu-Quelldatei, nicht des Folios) | übernehmen, nie setzen |
 | `transcription` | alle Transkriptor-Layer (H/C/F/…) je Paragraph | Sichtprüfung |
 | `paragraphs` | Mehrheitskonsens je Paragraph; jedes Token mit `uncertain`, Markern, `signers`, `agreedCount` und `citable` | Lesung des Folios und Zitierfähigkeit |
 | `iconographic.rules` | bestehende und automatisch abgeleitete Regelbelege | nur fehlende, nicht-automatische Regeln ergänzen |

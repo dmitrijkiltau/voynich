@@ -228,7 +228,7 @@ const PLANT_MORPH_MAP = {
 
 const FOLIO_FIELD_ORDER = [
   'folio', 'page', 'leaves', 'panels', 'bifolio', 'quire',
-  'registerType', 'languageClass', 'writerHand', 'subsets', 'subject', 'colors', 'lastEdited',
+  'registerType', 'languageClass', 'writerHand', 'subsets', 'subject', 'colors', 'voynichNuLastEdited',
   'scanUrl', 'starSide', 'stars', 'analysis', 'iconographic', 'transcriptions', 'overlays',
 ];
 

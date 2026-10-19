@@ -43,7 +43,8 @@
 
   const codicology = $derived.by(() => {
     if (!folioData) return [];
-    const { page, leaves, panels, bifolio, quire, subsets, subject, colors, lastEdited } = folioData;
+    // voynichNuLastEdited is deliberately not shown: it stamps the voynich.nu source file, not the folio.
+    const { page, leaves, panels, bifolio, quire, subsets, subject, colors } = folioData;
     const rows = [
       [C.fields.page, attributed(page)],
       [C.fields.leaves, leaves?.join(' + ')],
@@ -53,7 +54,6 @@
       [C.fields.subsets, attributed(subsets)],
       [C.fields.subject, subject],
       [C.fields.colors, colors?.length && `${colors.join(', ')} (Reeds)`],
-      [C.fields.lastEdited, lastEdited && `${lastEdited.date} ${lastEdited.time} (${lastEdited.editor})`],
     ];
     return /** @type {[string, string][]} */ (rows.filter(([, value]) => value));
   });

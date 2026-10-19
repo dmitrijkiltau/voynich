@@ -99,7 +99,7 @@ export function GET({ params }) {
 		subsets: data.subsets ?? null,
 		subject: data.subject ?? null,
 		colors: data.colors ?? null,
-		lastEdited: data.lastEdited ?? null,
+		voynichNuLastEdited: data.voynichNuLastEdited ?? null,
 		scanUrl: data.scanUrl ?? null,
 		starSide: data.starSide ?? 'left',
 		stars: data.stars ?? null,
