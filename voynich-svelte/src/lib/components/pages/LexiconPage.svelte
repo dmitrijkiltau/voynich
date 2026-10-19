@@ -1,18 +1,21 @@
 <script>
-	import { getStats, pageKicker, pageTitle } from '$lib';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import LexiconFilterSection from '$lib/components/sections/lexicon/LexiconFilterSection.svelte';
-	import LexiconStemsSection from '$lib/components/sections/lexicon/LexiconStemsSection.svelte';
-	import LexiconDerivedSection from '$lib/components/sections/lexicon/LexiconDerivedSection.svelte';
+	import { page } from '$app/state';
+	import { getStats, pageTitle } from '$lib';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import ToolShell from '$lib/components/ToolShell.svelte';
+	import LexiconBrowserSection from '$lib/components/sections/lexicon/LexiconBrowserSection.svelte';
 	import FrequencySection from '$lib/components/sections/lexicon/FrequencySection.svelte';
+	import { lexiconContent } from '$lib/components/sections/lexicon/lexicon.content.js';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
-	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
 	const S = $derived(getStats(getLocale()));
-	const navItems = $derived(getSectionNavItems(getLocale(), '/lexicon'));
+	const C = $derived(lexiconContent(getLocale()));
 
-	let activeSection = $state('lexicon-filter');
+	/** `?view=frequencies` switches to the corpus frequency tables; the entry browser is the default. */
+	const view = $derived(page.url.searchParams.get('view') === 'frequencies' ? 'frequencies' : 'entries');
+
+	/** Search toolbar supplied by the browser, rendered in the bar. @type {import('svelte').Snippet | undefined} */
+	let toolbar = $state();
 </script>
 
 <svelte:head>
@@ -20,15 +23,52 @@
 	<meta name="description" content={tt('page.lexicon.desc')} />
 </svelte:head>
 
-<PageShell
-	bind:activeSection
-	{navItems}
-	headerKicker={pageKicker(getLocale())}
-	headerTitle={tt('page.lexicon.title')}
-	headerSubtitle={tt('page.lexicon.subtitle', { count: S.lexicon })}
+{#snippet actions()}
+	<nav class="lx-views" aria-label={C.views.label}>
+		<a href={link('/lexicon')} aria-current={view === 'entries' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.entries}</a>
+		<a href={link('/lexicon?view=frequencies')} aria-current={view === 'frequencies' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.frequencies}</a>
+	</nav>
+	{#if view === 'entries'}{@render toolbar?.()}{/if}
+{/snippet}
+
+<ToolShell
+	title={tt('page.lexicon.title')}
+	subtitle={tt('page.lexicon.subtitle', { count: S.lexicon })}
+	{actions}
 >
-	<LexiconFilterSection />
-	<LexiconStemsSection onInsert={evaBar.insert} />
-	<LexiconDerivedSection onInsert={evaBar.insert} />
-	<FrequencySection />
-</PageShell>
+	{#if view === 'entries'}
+		<LexiconBrowserSection bind:toolbar onInsert={evaBar.insert} />
+	{:else}
+		<FrequencySection />
+	{/if}
+</ToolShell>
+
+<style>
+	/* Auto margin pins the switch to the start of the bar's actions, so it stays put when the search toolbar is absent. */
+	.lx-views {
+		display: inline-flex;
+		margin-right: auto;
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-full);
+		overflow: hidden;
+
+		& a {
+			padding: 2px 12px;
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			letter-spacing: .05em;
+			color: var(--dark-text-mid);
+			text-decoration: none;
+			transition: background var(--t-fast), color var(--t-fast);
+
+			&:hover { color: var(--dark-text); }
+
+			&[aria-current='page'] {
+				color: var(--dark-text);
+				background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
+			}
+
+			& + a { border-left: 1px solid var(--dark-border); }
+		}
+	}
+</style>

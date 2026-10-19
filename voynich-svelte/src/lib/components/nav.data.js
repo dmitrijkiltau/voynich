@@ -12,14 +12,7 @@ const NAV_TREE_RAW = [
 		labelKey: 'nav.folios', href: '/folios', match: '/folio',
 	},
 	{ labelKey: 'nav.translator', href: '/translator' },
-	{
-		labelKey: 'nav.lexicon', href: '/lexicon', children: [
-			{ labelKey: 'nav.lexicon-overview', href: '/lexicon#lexicon-filter' },
-			{ labelKey: 'nav.lexicon-stems', href: '/lexicon#lexicon-stems' },
-			{ labelKey: 'nav.lexicon-derived', href: '/lexicon#lexicon-derived' },
-			{ labelKey: 'nav.lexicon-frequencies', href: '/lexicon#lexicon-frequencies' },
-		],
-	},
+	{ labelKey: 'nav.lexicon', href: '/lexicon' },
 	{
 		labelKey: 'nav.grammar', href: '/grammar', children: [
 			{ labelKey: 'nav.grammar-grammar', href: '/grammar#grammar' },

@@ -1,37 +1,69 @@
 import { SvelteSet } from 'svelte/reactivity';
 
-let searchText = $state('');
-let filter = $state('');
-let filterSfxChip = $state('');
-let filterLayer = $state('');
-let filterRulesSet = $state.raw(/** @type {SvelteSet<string>} */ (new SvelteSet()));
-let filterStarsSet = $state.raw(/** @type {SvelteSet<number>} */ (new SvelteSet()));
-let filterCorpus = $state(/** @type {'A' | 'B' | 'AB' | ''} */ (''));
+/**
+ * Lexicon browser state. Module-level on purpose: filters, sort and the
+ * selected entry survive navigating to an entry page and back.
+ *
+ * @typedef {import('./lexicon-browser.utils.js').EntryKind} EntryKind
+ * @typedef {import('./lexicon-browser.utils.js').EntryStatus} EntryStatus
+ * @typedef {import('./lexicon-browser.utils.js').EntryFlag} EntryFlag
+ * @typedef {import('./lexicon-browser.utils.js').SortCol} SortCol
+ */
+
+let query = $state('');
+let kind = $state(/** @type {'' | EntryKind} */ (''));
+let status = $state(/** @type {'' | EntryStatus} */ (''));
+let corpus = $state('');
+let layer = $state('');
+let prefix = $state('');
+let suffix = $state('');
+const stars = /** @type {SvelteSet<number>} */ (new SvelteSet());
+const rules = /** @type {SvelteSet<string>} */ (new SvelteSet());
+const flags = /** @type {SvelteSet<EntryFlag>} */ (new SvelteSet());
+let sort = $state(/** @type {{ col: SortCol, dir: 1 | -1 }} */ ({ col: '', dir: 1 }));
+let selected = $state('');
 
 function clearAll() {
-	searchText = '';
-	filter = '';
-	filterSfxChip = '';
-	filterLayer = '';
-	filterRulesSet.clear();
-	filterStarsSet.clear();
-	filterCorpus = '';
+	query = '';
+	kind = '';
+	status = '';
+	corpus = '';
+	layer = '';
+	prefix = '';
+	suffix = '';
+	stars.clear();
+	rules.clear();
+	flags.clear();
+}
+
+/** Number of active filters (search included), for the "clear" affordance. */
+function activeCount() {
+	return [query.trim(), kind, status, corpus, layer, prefix, suffix].filter(Boolean).length
+		+ stars.size + rules.size + flags.size;
 }
 
 export const lexiconFilter = {
-	get searchText() { return searchText; },
-	set searchText(v) { searchText = v; },
-	get filter() { return filter; },
-	set filter(v) { filter = v; },
-	get filterSfxChip() { return filterSfxChip; },
-	set filterSfxChip(v) { filterSfxChip = v; },
-	get filterLayer() { return filterLayer; },
-	set filterLayer(v) { filterLayer = v; },
-	get filterRulesSet() { return filterRulesSet; },
-	set filterRulesSet(v) { filterRulesSet = v; },
-	get filterStarsSet() { return filterStarsSet; },
-	set filterStarsSet(v) { filterStarsSet = v; },
-	get filterCorpus() { return filterCorpus; },
-	set filterCorpus(v) { filterCorpus = v; },
+	get query() { return query; },
+	set query(v) { query = v; },
+	get kind() { return kind; },
+	set kind(v) { kind = v; },
+	get status() { return status; },
+	set status(v) { status = v; },
+	get corpus() { return corpus; },
+	set corpus(v) { corpus = v; },
+	get layer() { return layer; },
+	set layer(v) { layer = v; },
+	get prefix() { return prefix; },
+	set prefix(v) { prefix = v; },
+	get suffix() { return suffix; },
+	set suffix(v) { suffix = v; },
+	get stars() { return stars; },
+	get rules() { return rules; },
+	get flags() { return flags; },
+	get sort() { return sort; },
+	set sort(v) { sort = v; },
+	get selected() { return selected; },
+	set selected(v) { selected = v; },
 	clearAll,
+	activeCount,
 };

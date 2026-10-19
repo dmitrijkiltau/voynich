@@ -16,10 +16,6 @@ export const MESSAGES = {
 	'nav.methodology': { en: 'Methodology', de: 'Methodik' },
 	'nav.validation': { en: 'Validation', de: 'Validierung' },
 
-	'nav.lexicon-overview': { en: 'Overview', de: 'Übersicht' },
-	'nav.lexicon-stems': { en: 'Stem words', de: 'Stammwörter' },
-	'nav.lexicon-derived': { en: 'Derived words', de: 'Abgeleitete Wörter' },
-	'nav.lexicon-frequencies': { en: 'Frequencies', de: 'Häufigkeiten' },
 	'nav.grammar-grammar': { en: 'Grammar', de: 'Grammatik' },
 	'nav.grammar-rules': { en: 'Grammar rules', de: 'Grammatikregeln' },
 	'nav.grammar-languages': { en: 'Language A vs B', de: 'Sprache A vs. B' },
@@ -302,6 +298,7 @@ export const MESSAGES = {
 	'freq.length': { en: 'Length:', de: 'Länge:' },
 	'freq.sort': { en: 'Sort:', de: 'Sortieren:' },
 	'freq.toggleOrder': { en: 'Reverse order', de: 'Reihenfolge umkehren' },
+	'freq.showEntry': { en: 'Open lexicon entry', de: 'Lexikon-Eintrag öffnen' },
 	'freq.error': { en: 'Error loading', de: 'Fehler beim Laden' },
 	'freq.col.count': { en: 'Occurrences', de: 'Vorkommen' },
 	'freq.col.lineStart': { en: 'Line start', de: 'Zeilenstart' },

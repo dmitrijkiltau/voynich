@@ -43,6 +43,12 @@
 </div>
 
 <style>
+  /* Both properties inherit, so every scroll area inside the tool (lists, side panels) gets a thin dark scrollbar. */
+  .tool-shell {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--dark-text) 22%, transparent) transparent;
+  }
+
   .tool-bar {
     position: sticky;
     top: var(--nav-h);

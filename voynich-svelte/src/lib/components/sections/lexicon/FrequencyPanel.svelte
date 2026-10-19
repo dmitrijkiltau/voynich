@@ -1,17 +1,10 @@
 <script>
-	import Eva from '$lib/components/Eva.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import { LEXICON } from '$lib';
-	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import { tt } from '$lib/i18n/locale.svelte.js';
-  import { SvelteURLSearchParams } from 'svelte/reactivity';
+	import { link, tt } from '$lib/i18n/locale.svelte.js';
+	import { SvelteURLSearchParams } from 'svelte/reactivity';
+	import { RECORD_BY_EVA } from './lexicon-browser.utils.js';
 
 	/** @type {{ type: 'words' | 'letters' }} */
 	let { type } = $props();
-
-	/** @type {Record<string, any>} */
-	const LEXICON_MAP = {};
-	for (const e of LEXICON) LEXICON_MAP[/** @type {{ eva: string }} */ (e).eva] = e;
 
 	/** @type {any[]} */
 	let data = $state([]);
@@ -79,255 +72,225 @@
 	}
 </script>
 
-<div class="filter-row">
-	<div class="min-filter">
-		<label>
-			{tt('freq.minCount')}
-			<input type="number" bind:value={minCount} min="1" max="10000" />
-		</label>
-	</div>
+<div class="fq-controls">
+	<label class="fq-field">
+		{tt('freq.minCount')}
+		<input type="number" bind:value={minCount} min="1" max="10000" />
+	</label>
 
-	<div class="min-filter">
-		<label>
-			{lengthLabel()}:
-			<input
-				type="number"
-				min="1"
-				max={lengthBound ?? undefined}
-				value={lengthFilter ?? (type === 'words' ? lengthBound : 1) ?? ''}
-				oninput={(e) => { lengthFilter = e.currentTarget.valueAsNumber || null; }}
-			/>
-		</label>
-	</div>
+	<label class="fq-field">
+		{lengthLabel()}
+		<input
+			type="number"
+			min="1"
+			max={lengthBound ?? undefined}
+			value={lengthFilter ?? (type === 'words' ? lengthBound : 1) ?? ''}
+			oninput={(e) => { lengthFilter = e.currentTarget.valueAsNumber || null; }}
+		/>
+	</label>
 
-	<div class="sort-bar">
-		<span class="sort-label">{tt('freq.sort')}</span>
-		{#each sortFields() as key ('sort-field-' + key)}
-			<Button
-				variant="default"
-				tone="primary"
-				size="xs"
-				active={sortField === key}
-				activeVariant="soft"
-				onclick={() => { sortField = key; }}
-			>{tt('freq.col.' + key)}</Button>
-		{/each}
-		<Button size="icon" variant="default" onclick={toggleOrder} aria-label={tt('freq.toggleOrder')}>
-			{sortOrder === 'desc' ? '↓' : '↑'}
-		</Button>
-	</div>
+	<label class="fq-field fq-field--sort">
+		{tt('freq.sort')}
+		<select value={sortField} onchange={(e) => { sortField = e.currentTarget.value; }}>
+			{#each sortFields() as key ('sort-field-' + key)}
+				<option value={key}>{tt('freq.col.' + key)}</option>
+			{/each}
+		</select>
+	</label>
+	<button class="fq-order" onclick={toggleOrder} aria-label={tt('freq.toggleOrder')} title={tt('freq.toggleOrder')}>
+		{sortOrder === 'desc' ? '↓' : '↑'}
+	</button>
 </div>
 
 {#if loading}
-	<p class="loading">{tt('freq.loading')}</p>
+	<p class="fq-status">{tt('freq.loading')}</p>
 {:else if error}
-	<p class="error">{error}</p>
+	<p class="fq-status fq-status--error">{error}</p>
 {:else}
-	<div class="freq-list">
+	<ol class="fq-list">
 		{#each data as entry, i ('freq-' + entry.item)}
-			<div class="freq-item {rankClass(i)}">
-				<span class="freq-rank">{i + 1}</span>
-				<div class="freq-body">
-					<span class="freq-title">
-						{#if type === 'words'}
-							{#if LEXICON_MAP[entry.item]}
-								<button class="word-btn" onclick={() => contextPanel.openLexicon(LEXICON_MAP[entry.item])}>
-									<Eva>{entry.item}</Eva>
-								</button>
-							{:else}
-								<Eva>{entry.item}</Eva>
-							{/if}
-						{:else}
-							<code class="ngram">{entry.item}</code>
-						{/if}
-						<span class="freq-count">{entry.count?.toLocaleString() ?? entry.total?.toLocaleString()}</span>
-					</span>
-					<span class="freq-meta">
-						{#if type === 'words'}
-							{tt('freq.meta.folios', { n: entry.folioCount.toLocaleString() })}
-							{entry.lineStart > 0 ? ` · ${tt('freq.meta.lineStart', { n: entry.lineStart.toLocaleString() })}` : ''}
-							{entry.lineEnd > 0 ? ` · ${tt('freq.meta.lineEnd', { n: entry.lineEnd.toLocaleString() })}` : ''}
-							{entry.phraseStart > 0 ? ` · ${tt('freq.meta.phraseStart', { n: entry.phraseStart.toLocaleString() })}` : ''}
-							{entry.phraseEnd > 0 ? ` · ${tt('freq.meta.phraseEnd', { n: entry.phraseEnd.toLocaleString() })}` : ''}
-							{entry.paragraphEnd > 0 ? ` · ${tt('freq.meta.paragraphEnd', { n: entry.paragraphEnd.toLocaleString() })}` : ''}
-							{entry.phraseEndPlant > 0 ? ` · ${tt('freq.meta.phraseEndPlant', { n: entry.phraseEndPlant.toLocaleString() })}` : ''}
-							{entry.lineEndPlant > 0 ? ` · ${tt('freq.meta.lineEndPlant', { n: entry.lineEndPlant.toLocaleString() })}` : ''}
-							{entry.paragraphEndPlant > 0 ? ` · ${tt('freq.meta.paragraphEndPlant', { n: entry.paragraphEndPlant.toLocaleString() })}` : ''}
-						{:else}
-							{entry.prefix > 0 ? `${tt('freq.meta.asPrefix', { n: entry.prefix.toLocaleString() })}` : ''}
-							{entry.suffix > 0 ? `${entry.prefix > 0 ? ' · ' : ''}${tt('freq.meta.asSuffix', { n: entry.suffix.toLocaleString() })}` : ''}
-							{entry.word > 0 ? `${(entry.prefix > 0 || entry.suffix > 0) ? ' · ' : ''}${tt('freq.meta.asWord', { n: entry.word.toLocaleString() })}` : ''}
-						{/if}
-					</span>
-				</div>
-			</div>
+			<li class="fq-item {rankClass(i)}">
+				<span class="fq-rank">{i + 1}</span>
+				<span class="fq-main">
+					{#if type === 'words' && RECORD_BY_EVA.has(entry.item)}
+						<a
+							class="fq-word fq-word--known"
+							href={link('/lexicon/' + encodeURIComponent(entry.item))}
+							title={tt('freq.showEntry')}
+						>{entry.item}</a>
+					{:else}
+						<span class="fq-word">{entry.item}</span>
+					{/if}
+					<span class="fq-count">{entry.count?.toLocaleString() ?? entry.total?.toLocaleString()}</span>
+				</span>
+				<span class="fq-meta">
+					{#if type === 'words'}
+						{tt('freq.meta.folios', { n: entry.folioCount.toLocaleString() })}
+						{entry.lineStart > 0 ? ` · ${tt('freq.meta.lineStart', { n: entry.lineStart.toLocaleString() })}` : ''}
+						{entry.lineEnd > 0 ? ` · ${tt('freq.meta.lineEnd', { n: entry.lineEnd.toLocaleString() })}` : ''}
+						{entry.phraseStart > 0 ? ` · ${tt('freq.meta.phraseStart', { n: entry.phraseStart.toLocaleString() })}` : ''}
+						{entry.phraseEnd > 0 ? ` · ${tt('freq.meta.phraseEnd', { n: entry.phraseEnd.toLocaleString() })}` : ''}
+						{entry.paragraphEnd > 0 ? ` · ${tt('freq.meta.paragraphEnd', { n: entry.paragraphEnd.toLocaleString() })}` : ''}
+						{entry.phraseEndPlant > 0 ? ` · ${tt('freq.meta.phraseEndPlant', { n: entry.phraseEndPlant.toLocaleString() })}` : ''}
+						{entry.lineEndPlant > 0 ? ` · ${tt('freq.meta.lineEndPlant', { n: entry.lineEndPlant.toLocaleString() })}` : ''}
+						{entry.paragraphEndPlant > 0 ? ` · ${tt('freq.meta.paragraphEndPlant', { n: entry.paragraphEndPlant.toLocaleString() })}` : ''}
+					{:else}
+						{entry.prefix > 0 ? `${tt('freq.meta.asPrefix', { n: entry.prefix.toLocaleString() })}` : ''}
+						{entry.suffix > 0 ? `${entry.prefix > 0 ? ' · ' : ''}${tt('freq.meta.asSuffix', { n: entry.suffix.toLocaleString() })}` : ''}
+						{entry.word > 0 ? `${(entry.prefix > 0 || entry.suffix > 0) ? ' · ' : ''}${tt('freq.meta.asWord', { n: entry.word.toLocaleString() })}` : ''}
+					{/if}
+				</span>
+			</li>
 		{/each}
-	</div>
+	</ol>
 {/if}
 
 <style>
-	.filter-row {
+	/* Rendered inside a FrequencySection panel (flex column): controls on top, the list fills the rest. */
+	.fq-controls {
 		display: flex;
 		flex-wrap: wrap;
-		gap: .75rem 1.5rem;
-		margin-bottom: 1rem;
-		align-items: flex-end;
+		align-items: center;
+		gap: .5rem 1rem;
+		padding: .55rem .75rem;
+		border-bottom: 1px solid var(--dark-border);
 	}
 
-	.min-filter {
-		& label {
-			font-size: var(--text-xs);
-			color: var(--ink-f);
-		}
+	.fq-field {
+		display: inline-flex;
+		align-items: center;
+		gap: .4rem;
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		letter-spacing: .04em;
+		color: var(--dark-text-mid);
+		white-space: nowrap;
 
-		& input {
-			width: 5rem;
-			margin-left: .5rem;
-			padding: .2rem .4rem;
-			font-family: var(--font-mono);
-			font-size: var(--text-sm);
-			border: 1px solid var(--border);
+		& input,
+		& select {
+			padding: 2px 6px;
+			border: 1px solid var(--dark-border);
 			border-radius: var(--radius-sm);
-			background: var(--glass-lg);
-			color: var(--ink);
-		}
-	}
-
-	.sort-bar {
-		display: flex;
-		align-items: center;
-		gap: .25rem;
-		flex-wrap: wrap;
-	}
-
-	.sort-label {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		margin-right: .15rem;
-	}
-
-	.loading, .error {
-		font-style: italic;
-		color: var(--ink-f);
-		font-size: var(--text-xs);
-	}
-
-	.error {
-		color: var(--red);
-	}
-
-	.freq-list {
-		display: grid;
-		gap: .25rem;
-		max-height: 32rem;
-		overflow-y: auto;
-	}
-
-	.freq-item {
-		display: flex;
-		align-items: center;
-		gap: .5rem;
-		padding: .3rem .5rem;
-		border-bottom: 1px solid var(--border);
-
-		&.rank-1 {
-			border-top: 2px solid var(--gold);
-
-			& .freq-rank {
-				color: var(--gold);
-				font-weight: 700;
-			}
-		}
-
-		&.rank-2 {
-			border-top: 2px solid var(--ink-l);
-
-			& .freq-rank {
-				color: var(--ink-l);
-				font-weight: 700;
-			}
-		}
-
-		&.rank-3 {
-			border-top: 2px solid var(--copper);
-
-			& .freq-rank {
-				color: var(--copper);
-				font-weight: 700;
-			}
-		}
-
-		& .freq-rank {
+			background: var(--dark-bg);
+			color: var(--dark-text);
 			font-family: var(--font-mono);
 			font-size: var(--text-mono);
-			color: var(--ink-f);
-			min-width: 2rem;
-			text-align: right;
-			flex-shrink: 0;
+			letter-spacing: 0;
+
+			&:focus { outline: none; border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
 		}
+
+		& input { width: 4.5rem; }
+		& select { color-scheme: dark; cursor: pointer; }
 	}
 
-	.freq-body {
+	.fq-field--sort { margin-left: auto; }
+
+	.fq-order {
+		display: grid;
+		place-content: center;
+		width: 1.7rem;
+		height: 1.7rem;
+		margin-left: -.6rem;
+		padding: 0;
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--dark-text-dim);
+		font-size: var(--text-sm);
+		cursor: pointer;
+		transition: color var(--t-fast), border-color var(--t-fast);
+
+		&:hover,
+		&:focus-visible { color: var(--dark-text); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+	}
+
+	.fq-status {
+		margin: 0;
+		padding: 1.5rem 1rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: var(--dark-text-mid);
+		text-align: center;
+
+		&.fq-status--error { color: color-mix(in srgb, var(--red) 45%, var(--dark-text)); }
+	}
+
+	.fq-list {
 		flex: 1;
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	/* Off-screen rows skip layout and paint — up to 500 rows per list. */
+	.fq-item {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 3rem;
+		display: grid;
+		grid-template-columns: 2.4rem minmax(0, 1fr);
+		column-gap: .5rem;
+		row-gap: .1rem;
+		padding: .4rem .75rem .45rem 0;
+		border-bottom: 1px solid color-mix(in srgb, var(--dark-border) 55%, transparent);
+
+		&.rank-1 .fq-rank { color: var(--gold); font-weight: 700; }
+		&.rank-2 .fq-rank { color: var(--dark-text); font-weight: 700; }
+		&.rank-3 .fq-rank { color: var(--copper); font-weight: 700; }
+	}
+
+	.fq-rank {
+		grid-row: span 2;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		line-height: 1.9;
+		color: var(--dark-text-mid);
+		text-align: right;
+	}
+
+	.fq-main {
+		display: inline-flex;
+		align-items: baseline;
+		gap: .6rem;
 		min-width: 0;
 	}
 
-	.freq-title {
-		display: inline-flex;
-		align-items: center;
-		gap: .5rem;
-	}
-
-	.freq-count {
+	.fq-word {
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
-		color: var(--ink-f);
-		background: var(--parch-l);
-		padding: .05rem .45rem;
-		border-radius: var(--radius-sm);
-		white-space: nowrap;
-	}
+		font-weight: 600;
+		color: var(--dark-text);
+		overflow-wrap: anywhere;
 
-	.freq-meta {
-		display: block;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		margin-top: .1rem;
-	}
+		&.fq-word--known {
+			color: color-mix(in srgb, var(--gold) 55%, var(--dark-text));
+			text-decoration: underline dotted color-mix(in srgb, var(--gold) 45%, transparent);
+			text-underline-offset: 3px;
+			transition: color var(--t-fast);
 
-	.word-btn {
-		font: inherit;
-		color: inherit;
-		padding: 0;
-		border: none;
-		background: none;
-		cursor: pointer;
-		display: inline;
-
-		& :global(.eva) {
-			transition: background var(--t-fast);
-		}
-
-		&:hover :global(.eva) {
-			background: var(--tint-xs);
-		}
-
-		&:focus-visible {
-			outline: 2px solid var(--red);
-			outline-offset: 2px;
-			border-radius: var(--radius-sm);
+			&:hover,
+			&:focus-visible { color: var(--dark-text); outline: none; }
 		}
 	}
 
-	.ngram {
+	.fq-count {
 		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--ink-eva);
-		background: var(--tint-xs);
-		padding: .05rem .4rem;
+		font-size: var(--text-2xs);
+		color: var(--dark-text-dim);
+	}
+
+	.fq-meta {
+		font-size: var(--text-xs);
+		line-height: 1.45;
+		color: var(--dark-text-mid);
 	}
 
 	@media print {
-		.filter-row { display: none; }
+		.fq-controls { display: none; }
+		.fq-list { overflow: visible; }
+		.fq-item { content-visibility: visible; }
 	}
 </style>

@@ -1,3 +1,31 @@
+<script module>
+  /**
+   * Replace semicolons outside parentheses with line breaks.
+   * @param {string} s
+   * @returns {string}
+   */
+  export function brAfterSemicolon(s) {
+    let depth = 0;
+    let inTag = false;
+    let lastPlain = '';
+    let out = '';
+    for (const ch of s) {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      else if (ch === ';' && depth === 0 && !inTag) {
+        if (lastPlain !== ':') out += ';';
+        out += '<br>';
+        continue;
+      }
+      if (ch === '<') inTag = true;
+      else if (ch === '>') inTag = false;
+      else if (!inTag) lastPlain = ch;
+      out += ch;
+    }
+    return out;
+  }
+</script>
+
 <script>
   import { toStars } from '$lib';
   import Chip from '$lib/components/Chip.svelte';
@@ -39,33 +67,6 @@
     if (m) return { folio: m[1], text: m[2] };
     return { folio: null, text: citation };
   }
-
-  /**
-   * Replace semicolons outside parentheses with line breaks.
-   * @param {string} s
-   * @returns {string}
-   */
-  function brAfterSemicolon(s) {
-    let depth = 0;
-    let inTag = false;
-    let lastPlain = '';
-    let out = '';
-    for (const ch of s) {
-      if (ch === '(') depth++;
-      else if (ch === ')') depth--;
-      else if (ch === ';' && depth === 0 && !inTag) {
-        if (lastPlain !== ':') out += ';';
-        out += '<br>';
-        continue;
-      }
-      if (ch === '<') inTag = true;
-      else if (ch === '>') inTag = false;
-      else if (!inTag) lastPlain = ch;
-      out += ch;
-    }
-    return out;
-  }
-
 
 </script>
 

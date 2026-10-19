@@ -1,142 +1,140 @@
 <script>
 	import FrequencyPanel from './FrequencyPanel.svelte';
-	import Button from '$lib/components/Button.svelte';
+	import Section from '$lib/components/Section.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
-	let activeTab = $state('words');
-	let visible = $state(false);
+	/** @typedef {'words' | 'letters'} FrequencyType */
 
-	const TABS = [
-		{ id: 'words', label: () => tt('freq.tab.words') },
-		{ id: 'letters', label: () => tt('freq.tab.letters') },
-	];
+	const TYPES = /** @type {FrequencyType[]} */ (['words', 'letters']);
 
-	/** @param {HTMLElement} node */
-	function loadWhenVisible(node) {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				if (entries[0]?.isIntersecting) {
-					visible = true;
-					observer.disconnect();
-				}
-			},
-			{ rootMargin: '400px' }
-		);
-		observer.observe(node);
-		return {
-			destroy() {
-				observer.disconnect();
-			},
-		};
-	}
-
-	// Printing needs the panels mounted even if the section was never scrolled into view.
-	$effect(() => {
-		const expandForPrint = () => { visible = true; };
-		window.addEventListener('beforeprint', expandForPrint);
-		return () => window.removeEventListener('beforeprint', expandForPrint);
-	});
+	/** Narrow screens show one panel at a time. */
+	let activeType = $state(/** @type {FrequencyType} */ ('words'));
 </script>
 
-<section class="section" id="lexicon-frequencies" use:loadWhenVisible>
-	<div class="section-inner wide">
-		<h2>{tt('freq.title')}</h2>
-		<p class="intro">{tt('freq.intro')}</p>
-
-		<div class="tab-bar">
-			{#each TABS as tab ('tab-btn-' + tab.id)}
-				<Button
-					variant="default"
-					tone="primary"
-					size="xs"
-					active={activeTab === tab.id}
-					activeVariant="soft"
-					onclick={() => { activeTab = tab.id; }}
-				>{tab.label()}</Button>
-			{/each}
+<!-- Mounted only while the lexicon page's "Frequencies" view is active, so the data is fetched on demand. -->
+<Section id="lexicon-frequencies" full paddingTop="0" paddingBottom="0">
+	<div class="fq-lab">
+		<div class="fq-head">
+			<p class="fq-intro">{tt('freq.intro')}</p>
+			<div class="fq-seg" role="group" aria-label={tt('freq.title')}>
+				{#each TYPES as type (type)}
+					<button aria-pressed={activeType === type} onclick={() => { activeType = type; }}>{tt('freq.tab.' + type)}</button>
+				{/each}
+			</div>
 		</div>
 
-		{#if visible}
-			<div class="panels">
-				<div class="panel" class:panel-active={activeTab === 'words'}>
-					<h3 class="panel-title">{tt('freq.tab.words')}</h3>
-					<FrequencyPanel type="words" />
+		<div class="fq-panels">
+			{#each TYPES as type (type)}
+				<!-- div, not section: the global `section + section` spacing rule (app.css) would offset the second panel. -->
+				<div class="fq-panel" class:fq-panel--active={activeType === type} role="region" aria-labelledby="fq-title-{type}">
+					<h2 id="fq-title-{type}" class="fq-panel-title">{tt('freq.tab.' + type)}</h2>
+					<FrequencyPanel {type} />
 				</div>
-				<div class="panel" class:panel-active={activeTab === 'letters'}>
-					<h3 class="panel-title">{tt('freq.tab.letters')}</h3>
-					<FrequencyPanel type="letters" />
-				</div>
-			</div>
-		{:else}
-			<p class="loading">{tt('freq.loading')}</p>
-		{/if}
+			{/each}
+		</div>
 	</div>
-</section>
+</Section>
 
 <style>
-	#lexicon-frequencies {
-		container-type: inline-size;
+	.fq-lab {
+		padding: 1.25rem 2.5rem 2rem;
+		background: var(--dark-bg);
+		color: var(--dark-text);
+
+		@media (max-width: 1200px) { padding-inline: 1.8rem; }
+		@media (max-width: 760px) { padding: 1rem; }
 	}
 
-	.intro {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		margin-bottom: 1rem;
-		max-width: 48rem;
-	}
-
-	.tab-bar {
+	.fq-head {
 		display: flex;
-		gap: .25rem;
-		margin-bottom: .75rem;
 		flex-wrap: wrap;
-
-		@container (min-width: 768px) {
-			display: none;
-		}
+		align-items: center;
+		justify-content: space-between;
+		gap: .75rem 1.5rem;
+		margin-bottom: 1rem;
 	}
 
-	.panels {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 2rem;
-
-		@container (min-width: 768px) {
-			grid-template-columns: 1fr 1fr;
-		}
+	.fq-intro {
+		margin: 0;
+		max-width: 60rem;
+		font-size: var(--text-sm);
+		line-height: 1.55;
+		color: var(--dark-text-dim);
 	}
 
-	.panel {
+	.fq-seg {
 		display: none;
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-full);
+		overflow: hidden;
+
+		@media (max-width: 900px) { display: inline-flex; }
+
+		& button {
+			padding: 2px 12px;
+			border: none;
+			background: transparent;
+			color: var(--dark-text-mid);
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			letter-spacing: .05em;
+			cursor: pointer;
+			transition: background var(--t-fast), color var(--t-fast);
+
+			&:hover { color: var(--dark-text); }
+
+			&[aria-pressed='true'] {
+				color: var(--dark-text);
+				background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
+			}
+
+			& + button { border-left: 1px solid var(--dark-border); }
+		}
+	}
+
+	.fq-panels {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+
+		@media (max-width: 900px) { grid-template-columns: minmax(0, 1fr); }
+	}
+
+	/* Each panel fills the viewport below the tool bar; its list scrolls inside it. */
+	.fq-panel {
+		display: flex;
+		flex-direction: column;
+		height: calc(100dvh - var(--nav-h) - var(--tool-bar-h, 0px) - 2.5rem);
+		min-height: 24rem;
 		min-width: 0;
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
+		background: var(--dark-surface);
+		overflow: hidden;
 
-		@container (min-width: 768px) {
-			display: block;
-		}
-	}
-
-	.panel-active {
-		display: block;
-	}
-
-	.panel-title {
-		font-size: var(--text-lg);
-		margin-bottom: .5rem;
-
-		@container (min-width: 768px) {
+		@media (max-width: 900px) {
 			display: none;
+
+			&.fq-panel--active { display: flex; }
 		}
 	}
 
-	.loading {
-		font-style: italic;
-		color: var(--ink-f);
-		font-size: var(--text-xs);
+	.fq-panel-title {
+		margin: 0;
+		padding: .5rem .75rem;
+		border-bottom: 1px solid var(--dark-border);
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-sm);
+		font-weight: 400;
+		letter-spacing: .08em;
+		color: var(--dark-text-dim);
+
+		@media (max-width: 900px) { display: none; }
 	}
 
 	@media print {
-		.tab-bar { display: none; }
-		.panels { grid-template-columns: 1fr 1fr; }
-		.panel { display: block; }
+		.fq-seg { display: none; }
+		.fq-panels { grid-template-columns: 1fr 1fr; }
+		.fq-panel { display: flex; height: auto; }
 	}
 </style>

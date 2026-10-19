@@ -18,7 +18,7 @@
  *
  * - `mechanical`: participates in greedy stripping (PREFIX_STRIPPING).
  * - `documented`: appears in the rich display tables (GrammarSection, markdown
- *   "V. Grammatik", LexiconFilterSection, MorphologyBuilderSection).
+ *   "V. Grammatik", the lexicon browser's prefix facet, MorphologyBuilderSection).
  * - `compound`: a multi-morpheme stripping convenience, not an independently attested
  *   morpheme (unused since v9.9.3 — qok-/qod- were the only cases and are now derived
  *   as qo-+k-/qo-+d-, see the two-slot chain that already falls out of r41Slot).
