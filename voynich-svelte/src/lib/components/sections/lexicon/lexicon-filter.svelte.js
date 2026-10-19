@@ -36,6 +36,15 @@ function clearAll() {
 	flags.clear();
 }
 
+/**
+ * Snapshot of the filters in the shape queryLexicon() expects. Shared by the
+ * browser and the entry page, which steps through the same result list.
+ * @returns {import('./lexicon-browser.utils.js').BrowserFilters}
+ */
+function currentFilters() {
+	return { query, kind, status, stars, corpus, layer, prefix, suffix, rules, flags };
+}
+
 /** Number of active filters (search included), for the "clear" affordance. */
 function activeCount() {
 	return [query.trim(), kind, status, corpus, layer, prefix, suffix].filter(Boolean).length
@@ -66,4 +75,5 @@ export const lexiconFilter = {
 	set selected(v) { selected = v; },
 	clearAll,
 	activeCount,
+	currentFilters,
 };

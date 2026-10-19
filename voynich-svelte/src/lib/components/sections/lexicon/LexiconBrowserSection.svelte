@@ -2,13 +2,13 @@
 	import { tick, untrack } from 'svelte';
 	import { toStars } from '$lib';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-	import { folioSlug } from '$lib/eva-utils.js';
+	import { page } from '$app/state';
 	import Section from '$lib/components/Section.svelte';
-	import { brAfterSemicolon } from '$lib/components/RuleDetail.svelte';
+	import LexiconEntrySummary from './LexiconEntrySummary.svelte';
 	import { lexiconContent } from './lexicon.content.js';
 	import { lexiconFilter as F } from './lexicon-filter.svelte.js';
 	import {
-		queryLexicon, splitEvidence, RECORD_BY_EVA, RULE_BY_ID, TOTALS, LAYERS, RULE_IDS,
+		queryLexicon, RECORD_BY_EVA, TOTALS, LAYERS, RULE_IDS,
 		PREFIX_CHIPS, SUFFIX_CHIPS, CORPUS_TYPES, STAR_LEVELS, FLAGS,
 	} from './lexicon-browser.utils.js';
 
@@ -28,30 +28,17 @@
 
 	const C = $derived(lexiconContent(getLocale()));
 
-	const result = $derived(queryLexicon({
-		query: F.query,
-		kind: F.kind,
-		status: F.status,
-		stars: F.stars,
-		corpus: F.corpus,
-		layer: F.layer,
-		prefix: F.prefix,
-		suffix: F.suffix,
-		rules: F.rules,
-		flags: F.flags,
-	}, F.sort));
+	const result = $derived(queryLexicon(F.currentFilters(), F.sort));
 	const rows = $derived(result.rows);
 	const counts = $derived(result.counts);
 	const activeFilters = $derived(F.activeCount());
 
 	const selected = $derived(F.selected ? RECORD_BY_EVA.get(F.selected) ?? null : null);
 	const selectedIndex = $derived(selected ? rows.indexOf(selected) : -1);
-	const evidence = $derived(selected ? splitEvidence(selected.entry.evidence) : []);
 	/** Row that takes Tab focus (roving tabindex): the selection, else the first result. */
 	const focusEva = $derived(selectedIndex >= 0 ? F.selected : rows[0]?.eva ?? '');
 
 	let facetsOpen = $state(false);
-	let inserted = $state(false);
 	/** @type {HTMLInputElement | null} */
 	let searchEl = $state(null);
 	/** @type {HTMLElement | null} */
@@ -84,7 +71,6 @@
 	/** @param {string} eva */
 	function select(eva) {
 		F.selected = F.selected === eva ? '' : eva;
-		inserted = false;
 	}
 
 	/**
@@ -107,7 +93,6 @@
 	 */
 	async function show(eva, focusRow = false) {
 		F.selected = eva;
-		inserted = false;
 		await tick();
 		const el = document.getElementById(rowId(eva));
 		el?.scrollIntoView({ block: 'nearest' });
@@ -121,20 +106,15 @@
 		step(e.key === 'ArrowDown' ? 1 : -1, focusRow);
 	}
 
-	const INSERTED_FEEDBACK_MS = 2000;
-	/** @type {ReturnType<typeof setTimeout> | undefined} */
-	let insertedTimer;
-
-	/** Inserts the selected word; the "inserted" confirmation fades back after a moment, restarting on every insert. */
-	function insertSelected() {
-		if (!selected) return;
-		onInsert(selected.eva);
-		inserted = true;
-		clearTimeout(insertedTimer);
-		insertedTimer = setTimeout(() => { inserted = false; }, INSERTED_FEEDBACK_MS);
-	}
-
-	$effect(() => () => clearTimeout(insertedTimer));
+	// `?rule=R40` (e.g. "Open in lexicon" on a rule page) starts from exactly that rule's entries.
+	$effect(() => {
+		const rule = page.url.searchParams.get('rule');
+		if (!rule || !RULE_IDS.includes(rule)) return;
+		untrack(() => {
+			F.clearAll();
+			F.rules.add(rule);
+		});
+	});
 
 	/**
 	 * Single-select facet: clicking the active value clears it.
@@ -371,8 +351,6 @@
 		<!-- ── Detail pane ──────────────────────────────── -->
 		<aside class="lx-pane" bind:this={paneEl}>
 			{#if selected}
-				{@const e = selected.entry}
-				{@const related = e.relatedTo ? RECORD_BY_EVA.get(e.relatedTo.eva) : null}
 				<div class="lx-pane-head">
 					<span class="lx-pane-pos">
 						{#if selectedIndex >= 0}{selectedIndex + 1} / {rows.length}{:else}{C.pane.filteredOut}{/if}
@@ -384,97 +362,13 @@
 					</span>
 				</div>
 
-				<header class="lx-entry">
-					<div class="lx-entry-tags">
-						{#if selected.corpus}<span class="lx-tag lx-tag--{selected.corpus}">{selected.corpus}</span>{/if}
-						<span class="lx-tag">{C.pane.kind[selected.kind]}</span>
-						{#if selected.status === 'candidate'}<span class="lx-tag lx-tag--candidate">{C.facets.statuses.candidate}</span>{/if}
-						<span class="lx-entry-stars" class:lx-entry-stars--5={selected.stars >= 5} title="{selected.stars}/5">{toStars(selected.stars)}</span>
-					</div>
-					<h2 class="lx-entry-eva">{selected.eva}</h2>
-					{#if e.heb}<p class="lx-entry-heb" dir="rtl" lang="he">{e.heb}</p>{/if}
-					<p class="lx-entry-de">{e.de ?? '—'}{#if e.uncertain}<span class="lx-entry-uncertain" title={C.uncertainTitle}>?</span>{/if}</p>
-					{#if e.morph}<p class="lx-entry-morph">{e.morph}</p>{/if}
-					{#if e.register || e.textFunc}
-						<div class="lx-entry-tags">
-							{#if e.register}<span class="lx-tag lx-tag--register">{e.register}</span>{/if}
-							{#if e.textFunc}<span class="lx-tag">{e.textFunc}</span>{/if}
-						</div>
-					{/if}
-					{#if e.note}<p class="lx-entry-note">{e.note}</p>{/if}
-				</header>
-
-				<div class="lx-pane-actions">
-					<button class="lx-insert" onclick={insertSelected}>{inserted ? C.pane.inserted : C.pane.insert}</button>
-					<a class="lx-open" href={link('/lexicon/' + encodeURIComponent(selected.eva))}>{tt('lexDetail.full')}</a>
-				</div>
-
-				{#if selected.rules.length}
-					<div class="lx-block">
-						<h3 class="lx-block-title">{C.pane.rules}<span class="lx-block-count">{selected.rules.length}</span></h3>
-						{#key selected.eva}
-							{#each selected.rules as id (id)}
-								{@const rule = RULE_BY_ID.get(id)}
-								{#if rule}
-									<details class="lx-rule">
-										<summary>
-											<span class="lx-rule-id">{id}</span>
-											<span class="lx-rule-focus">{@html rule.focus}</span>
-										</summary>
-										<div class="lx-rule-body">
-											<div class="lx-rule-syntax">{@html brAfterSemicolon(rule.syntax)}</div>
-											<a class="lx-open" href={link('/grammar/' + id)}>{tt('ruleDetail.full')}</a>
-										</div>
-									</details>
-								{:else}
-									<a class="lx-rule lx-rule--plain" href={link('/grammar/' + id)}><span class="lx-rule-id">{id}</span></a>
-								{/if}
-							{/each}
-						{/key}
-					</div>
-				{/if}
-
-				{#if e.relatedTo || selected.layer || selected.flags.length || selected.aliases.length}
-					<dl class="lx-facts">
-						{#if e.relatedTo}
-							<dt>{C.pane.related}</dt>
-							<dd>
-								{e.relatedTo.type}:
-								{#if related}
-									<button class="lx-link-eva" onclick={() => show(e.relatedTo.eva)}>{e.relatedTo.eva}</button>
-								{:else}
-									<a class="lx-link-eva" href={link('/lexicon/' + encodeURIComponent(e.relatedTo.eva))}>{e.relatedTo.eva}</a>
-								{/if}
-							</dd>
-						{/if}
-						{#if selected.layer}
-							<dt>{C.pane.layer}</dt>
-							<dd>{selected.layer}</dd>
-						{/if}
-						{#if selected.flags.length}
-							<dt>{C.pane.flags}</dt>
-							<dd>{selected.flags.map((f) => C.facets.flagNames[f]).join(' · ')}</dd>
-						{/if}
-						{#if selected.aliases.length}
-							<dt>{C.pane.aliases}</dt>
-							<dd class="lx-mono">{selected.aliases.join(', ')}</dd>
-						{/if}
-					</dl>
-				{/if}
-
-				{#if evidence.length}
-					<div class="lx-block">
-						<h3 class="lx-block-title">{C.pane.evidence}<span class="lx-block-count">{C.pane.folios(selected.folios)}</span></h3>
-						<ul class="lx-evidence">
-							{#each evidence as ev, i (i)}
-								<li class:lx-evidence-detailed={!!ev.detail}>
-									{#if ev.folio}<a href={link('/folio/' + folioSlug(ev.folio))}>{ev.folio}</a>{/if}
-									{#if ev.detail}<span>{ev.detail}</span>{/if}
-								</li>
-							{/each}
-						</ul>
-					</div>
-				{/if}
+				<LexiconEntrySummary
+					record={selected}
+					{onInsert}
+					openHref={link('/lexicon/' + encodeURIComponent(selected.eva))}
+					openLabel={tt('lexDetail.full')}
+					onRelated={(eva) => show(eva)}
+				/>
 			{:else}
 				<h2 class="lx-pane-title">{C.pane.overview}</h2>
 				<dl class="lx-totals">
@@ -977,317 +871,6 @@
 			}
 
 			&:disabled { opacity: .35; cursor: default; }
-		}
-	}
-
-	/* Entry header: word, Hebrew, gloss — the sidebar's own typography, no nested card. */
-	.lx-entry {
-		display: flex;
-		flex-direction: column;
-		gap: .45rem;
-		padding-left: .8rem;
-		border-left: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
-	}
-
-	.lx-entry-tags {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: .3rem;
-	}
-
-	.lx-tag {
-		padding: 0 7px;
-		border: 1px solid var(--dark-border);
-		border-radius: var(--radius-full);
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		line-height: 1.6;
-		color: var(--dark-text-dim);
-
-		&.lx-tag--A  { border-color: color-mix(in srgb, var(--blue) 70%, var(--dark-text-mid)); color: color-mix(in srgb, var(--blue) 40%, var(--dark-text)); }
-		&.lx-tag--B  { border-color: color-mix(in srgb, var(--green) 70%, var(--dark-text-mid)); color: color-mix(in srgb, var(--green) 40%, var(--dark-text)); }
-		&.lx-tag--AB { border-color: color-mix(in srgb, var(--gold) 70%, var(--dark-border)); color: color-mix(in srgb, var(--gold) 65%, var(--dark-text)); }
-		&.lx-tag--candidate { border-style: dashed; }
-		&.lx-tag--register { border-color: color-mix(in srgb, var(--red) 60%, var(--dark-border)); }
-	}
-
-	.lx-entry-stars {
-		margin-left: auto;
-		font-size: var(--text-xs);
-		letter-spacing: .05em;
-		color: color-mix(in srgb, var(--gold) 70%, var(--dark-text-mid));
-
-		&.lx-entry-stars--5 { color: color-mix(in srgb, var(--gold) 80%, var(--dark-text)); }
-	}
-
-	.lx-entry-eva {
-		margin: .2rem 0 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-xl);
-		font-weight: 600;
-		line-height: 1.15;
-		color: color-mix(in srgb, var(--gold) 60%, var(--dark-text));
-		overflow-wrap: anywhere;
-	}
-
-	.lx-entry-heb {
-		margin: 0;
-		font-family: var(--font-hebrew);
-		font-size: var(--text-lg);
-		line-height: 1.3;
-		color: var(--dark-text);
-		text-align: left;
-	}
-
-	.lx-entry-de {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-size: var(--text-base);
-		font-style: italic;
-		line-height: 1.45;
-		color: var(--dark-text);
-	}
-
-	.lx-entry-uncertain {
-		margin-left: .25em;
-		font-family: var(--font-mono);
-		font-style: normal;
-		color: var(--dark-text-mid);
-	}
-
-	.lx-entry-morph {
-		margin: 0;
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		color: var(--dark-text-dim);
-	}
-
-	.lx-entry-note {
-		margin: 0;
-		font-size: var(--text-xs);
-		font-style: italic;
-		line-height: 1.45;
-		color: var(--dark-text-dim);
-	}
-
-	.lx-pane-actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: .5rem 1rem;
-	}
-
-	.lx-insert {
-		padding: 3px 12px;
-		border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-		border-radius: var(--radius-sm);
-		background: color-mix(in srgb, var(--gold) 14%, transparent);
-		color: var(--dark-text);
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		cursor: pointer;
-		transition: background var(--t-fast);
-
-		&:hover { background: color-mix(in srgb, var(--gold) 28%, transparent); }
-		&:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
-	}
-
-	.lx-open {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .06em;
-		color: color-mix(in srgb, var(--gold) 75%, var(--dark-text));
-		text-decoration: none;
-		white-space: nowrap;
-		transition: color var(--t-fast);
-
-		&:hover { color: var(--dark-text); }
-	}
-
-	/* ── Pane blocks: rules, evidence ─────────────────── */
-
-	.lx-block {
-		display: flex;
-		flex-direction: column;
-		gap: .3rem;
-	}
-
-	.lx-block-title {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: .5rem;
-		margin: 0 0 .2rem;
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		font-weight: 400;
-		letter-spacing: .08em;
-		color: var(--dark-text-mid);
-	}
-
-	.lx-block-count {
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		letter-spacing: 0;
-	}
-
-	/* Rules expand in place — the full text stays readable inside the pane instead of a clipped popover. */
-	.lx-rule {
-		border: 1px solid var(--dark-border);
-		border-radius: var(--radius-sm);
-		background: var(--dark-surface);
-		transition: border-color var(--t-fast);
-
-		&[open] { border-color: color-mix(in srgb, var(--gold) 40%, var(--dark-border)); }
-
-		& summary {
-			display: flex;
-			align-items: baseline;
-			gap: .55rem;
-			padding: .35rem .55rem;
-			list-style: none;
-			cursor: pointer;
-
-			&::-webkit-details-marker { display: none; }
-
-			&::after {
-				content: '▾';
-				margin-left: auto;
-				font-size: var(--text-2xs);
-				color: var(--dark-text-mid);
-				transition: transform var(--t-fast);
-			}
-
-			&:hover .lx-rule-focus { color: var(--dark-text); }
-			&:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-		}
-
-		&:not([open]) summary::after { transform: rotate(-90deg); }
-
-		&.lx-rule--plain {
-			display: flex;
-			padding: .35rem .55rem;
-			text-decoration: none;
-		}
-	}
-
-	.lx-rule-id {
-		flex-shrink: 0;
-		min-width: 2.4rem;
-		font-family: var(--font-mono);
-		font-size: var(--text-2xs);
-		font-weight: 600;
-		color: color-mix(in srgb, var(--red) 45%, var(--dark-text));
-	}
-
-	.lx-rule-focus {
-		min-width: 0;
-		font-size: var(--text-xs);
-		line-height: 1.4;
-		color: var(--dark-text-dim);
-		transition: color var(--t-fast);
-
-		.lx-rule:not([open]) & {
-			display: -webkit-box;
-			-webkit-box-orient: vertical;
-			-webkit-line-clamp: 2;
-			line-clamp: 2;
-			overflow: hidden;
-		}
-	}
-
-	.lx-rule-body {
-		display: flex;
-		flex-direction: column;
-		gap: .5rem;
-		padding: .1rem .55rem .55rem calc(2.4rem + 1.1rem);
-	}
-
-	.lx-rule-syntax {
-		font-size: var(--text-xs);
-		line-height: 1.55;
-		color: var(--dark-text-dim);
-		overflow-wrap: anywhere;
-
-		& :global(strong) { color: var(--dark-text); font-weight: 600; }
-		& :global(em) { color: var(--dark-text); }
-	}
-
-	.lx-evidence {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .25rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-
-		& li {
-			display: inline-flex;
-			align-items: baseline;
-			gap: .35rem;
-			font-family: var(--font-mono);
-			font-size: var(--text-2xs);
-			color: var(--dark-text-mid);
-
-			&.lx-evidence-detailed { flex-basis: 100%; }
-		}
-
-		& a {
-			padding: 0 6px;
-			border: 1px solid var(--dark-border);
-			border-radius: var(--radius-sm);
-			color: var(--dark-text-dim);
-			text-decoration: none;
-			transition: color var(--t-fast), border-color var(--t-fast);
-
-			&:hover,
-			&:focus-visible {
-				color: var(--dark-text);
-				border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-			}
-		}
-	}
-
-	.lx-link-eva {
-		padding: 0;
-		border: none;
-		background: none;
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
-		text-decoration: underline dotted;
-		text-underline-offset: 3px;
-		cursor: pointer;
-
-		&:hover { color: var(--dark-text); }
-	}
-
-	.lx-facts {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: .3rem .75rem;
-		margin: 0;
-		font-size: var(--text-xs);
-
-		& dt {
-			font-family: var(--font-smallcaps);
-			letter-spacing: .06em;
-			color: var(--dark-text-mid);
-		}
-
-		& dd {
-			margin: 0;
-			min-width: 0;
-			color: var(--dark-text-dim);
-			line-height: 1.45;
-		}
-
-		& .lx-mono {
-			font-family: var(--font-mono);
-			font-size: var(--text-2xs);
-			overflow-wrap: anywhere;
 		}
 	}
 

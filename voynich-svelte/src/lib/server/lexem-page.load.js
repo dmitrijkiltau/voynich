@@ -3,7 +3,7 @@ import { error } from '@sveltejs/kit';
 import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
 import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
 import { LEXICON_ALIASES } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { WORD_INDEX, NEIGHBOR_INDEX, getFullEvidenceFolios } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { WORD_INDEX, NEIGHBOR_INDEX, PARAGRAPH_POOL, getFullEvidenceFolios } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { lexLookup } from '$lib/lexicon-lookup.js';
 import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 import { linkFor } from '$lib/i18n/link.js';
@@ -18,9 +18,95 @@ import { folioSlug } from '$lib/eva-utils.js';
 /** Prev/next walk the lexicon alphabetically, not in data-file order. */
 const ALPHABETICAL = [...LEXICON].sort((a, b) => a.eva.localeCompare(b.eva));
 
+/** @typedef {{ eva: string, de: string, heb: string }} FamilyMember */
+
+/** @type {Map<string, any>} */
+const BY_EVA = new Map(LEXICON.map(e => [e.eva, e]));
+
 /**
- * @typedef {{ eva: string, type: string, de: string, morph?: ?string }} NetEntry
+ * Base entries an entry is built on, read off its morphological analysis
+ * ("d- + qo- + k- + chol + -dy" → chol): parts that are neither prefixes (x-)
+ * nor suffixes (-x), resolved through the lexicon and its aliases.
+ * @param {any} entry
+ * @returns {string[]}
  */
+function basesOf(entry) {
+	return [...new Set(String(entry.morph ?? '').split('+')
+		.map(p => p.trim())
+		.filter(p => p && !p.endsWith('-') && !p.startsWith('-'))
+		.map(p => (BY_EVA.has(p) ? p : LEXICON_ALIASES[p] ?? null))
+		.filter(b => b && b !== entry.eva))];
+}
+
+/** eva → its bases, and base → entries built on it (computed once per server start). */
+const BASES = new Map(LEXICON.map(e => [e.eva, basesOf(e)]));
+/** @type {Map<string, string[]>} */
+const DERIVED_FROM = new Map();
+for (const [eva, bases] of BASES) {
+	for (const b of bases) {
+		if (!DERIVED_FROM.has(b)) DERIVED_FROM.set(b, []);
+		/** @type {string[]} */ (DERIVED_FROM.get(b)).push(eva);
+	}
+}
+
+const SIBLING_LIMIT = 24;
+
+/** @param {string} eva @returns {FamilyMember} */
+function member(eva) {
+	const e = BY_EVA.get(eva);
+	return { eva, de: e?.de ?? '', heb: e?.heb ?? '' };
+}
+
+/**
+ * Word family from the morphological analyses: bases, derived forms, entries
+ * sharing a base, and entries whose `relatedTo` points here.
+ * @param {any} entry
+ */
+function familyInfo(entry) {
+	const bases = BASES.get(entry.eva) ?? [];
+	const derived = DERIVED_FROM.get(entry.eva) ?? [];
+	const exclude = new Set([entry.eva, ...bases, ...derived]);
+	const siblings = [...new Set(bases.flatMap(b => DERIVED_FROM.get(b) ?? []))].filter(e => !exclude.has(e));
+	const variants = LEXICON.filter(e => e.relatedTo?.eva === entry.eva && e.eva !== entry.eva)
+		.map(e => ({ ...member(e.eva), type: e.relatedTo.type }));
+	if (!bases.length && !derived.length && !siblings.length && !variants.length) return null;
+	return {
+		bases: bases.map(member),
+		derived: derived.sort((a, b) => a.localeCompare(b)).map(member),
+		siblings: siblings.sort((a, b) => a.localeCompare(b)).slice(0, SIBLING_LIMIT).map(member),
+		siblingTotal: siblings.length,
+		variants,
+	};
+}
+
+const CONCORDANCE_LIMIT = 300;
+const CONTEXT_WORDS = 5;
+
+/**
+ * Keyword-in-context lines from the consensus transcription (PARAGRAPH_POOL, one
+ * entry per line locus, corpus order). Capped, and without per-row links (the
+ * page builds them), to keep the payload small.
+ * @param {string} eva
+ */
+function concordanceInfo(eva) {
+	/** @type {{ folio: string, locus: string, left: string, right: string }[]} */
+	const rows = [];
+	let total = 0;
+	for (const { folio, para, words } of PARAGRAPH_POOL) {
+		for (let i = 0; i < words.length; i++) {
+			if (words[i] !== eva) continue;
+			total++;
+			if (rows.length >= CONCORDANCE_LIMIT) continue;
+			rows.push({
+				folio,
+				locus: para,
+				left: words.slice(Math.max(0, i - CONTEXT_WORDS), i).join(' '),
+				right: words.slice(i + 1, i + 1 + CONTEXT_WORDS).join(' '),
+			});
+		}
+	}
+	return total ? { total, rows } : null;
+}
 
 /**
  * @param {string} eva
@@ -74,14 +160,6 @@ function backtestInfo(eva) {
 	};
 }
 
-/** @param {string} eva */
-function aliasInfo(eva) {
-	const aliasFor = LEXICON_ALIASES[eva] ?? null;
-	const aliases = Object.entries(LEXICON_ALIASES).filter(([, target]) => target === eva).map(([alias]) => alias);
-	if (!aliasFor && !aliases.length) return null;
-	return { aliasFor, aliases };
-}
-
 /** @param {import('@sveltejs/kit').ServerLoadEvent<{ lexem: string }>} event */
 export function load({ params, locals }) {
 	const { lexem } = params;
@@ -105,39 +183,9 @@ export function load({ params, locals }) {
 	const frequency = WORD_INDEX[lexem] ?? null;
 	const segmentation = segmentationInfo(lexem);
 	const backtest = backtestInfo(lexem);
-	const alias = aliasInfo(lexem);
 	const evidenceFolios = getFullEvidenceFolios(lexem);
-
-	/** @type {NetEntry[]} */
-	const outgoing = entry.relatedTo
-		? entry.relatedTo.eva.split('+')
-			.map((/** @type {string} */ part) => part.trim())
-			.flatMap((/** @type {string} */ eva) => {
-				const target = LEXICON.find(e => e.eva === eva);
-				return target ? [{ eva, type: entry.relatedTo.type, de: target.de, morph: target.morph ?? null }] : [];
-			})
-		: [];
-
-	/** @type {NetEntry[]} */
-	const incoming = LEXICON.filter(
-		e => e.relatedTo?.eva === entry.eva && e.eva !== entry.eva
-	).map(e => ({
-		eva: e.eva,
-		type: e.relatedTo.type,
-		de: e.de,
-		morph: e.morph ?? null,
-	}));
-
-	const firstSet = new Set();
-	outgoing.forEach(e => firstSet.add(e.eva));
-	incoming.forEach(e => firstSet.add(e.eva));
-
-	const lexiconMap = /** @type {Record<string, any>} */ ({});
-	LEXICON.forEach(e => { lexiconMap[e.eva] = e; });
-
-	/** @type {{ eva: string, de: string }[]} */
-	const secondDegree = [];
-	const seen = new Set([entry.eva]);
+	const family = familyInfo(entry);
+	const concordance = concordanceInfo(lexem);
 
 	/** @type {{ left: { word: string, count: number, href: ?string }[], right: { word: string, count: number, href: ?string }[] } | null} */
 	const neighbors = (() => {
@@ -153,37 +201,19 @@ export function load({ params, locals }) {
 			right: sortByCount(Object.entries(raw.right)),
 		};
 	})();
-	firstSet.forEach(eva => seen.add(eva));
-
-	for (const eva of firstSet) {
-		const rel = lexiconMap[eva];
-		if (!rel) continue;
-		if (rel.relatedTo && !seen.has(rel.relatedTo.eva)) {
-			seen.add(rel.relatedTo.eva);
-			const t = lexiconMap[rel.relatedTo.eva];
-			secondDegree.push({ eva: rel.relatedTo.eva, de: t?.de ?? '' });
-		}
-		for (const e of LEXICON) {
-			if (e.relatedTo?.eva === eva && !seen.has(e.eva)) {
-				seen.add(e.eva);
-				secondDegree.push({ eva: e.eva, de: e.de });
-			}
-		}
-	}
 
 	return {
 		entry,
 		anchorFolio,
 		prev: prev ? { href: linkFor(locale, '/lexicon/' + prev.eva), label: prev.eva, subtitle: prev.de } : null,
 		next: next ? { href: linkFor(locale, '/lexicon/' + next.eva), label: next.eva, subtitle: next.de } : null,
-		outgoing,
-		incoming,
-		secondDegree,
+		position: { index: idx, total: ALPHABETICAL.length },
 		frequency,
 		segmentation,
 		backtest,
-		alias,
 		neighbors,
 		evidenceFolios,
+		family,
+		concordance,
 	};
 }

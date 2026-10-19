@@ -1,277 +1,341 @@
 <script>
-	import { STATS } from '$lib';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import DetailHeader from '$lib/components/DetailHeader.svelte';
-	import Eva from '$lib/components/Eva.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import { contextPanel } from '$lib/context-panel.svelte.js';
 	import { onMount } from 'svelte';
-	import { toStars, starRating } from '$lib';
-	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
+	import { STATS } from '$lib';
+	import ToolShell from '$lib/components/ToolShell.svelte';
+	import ToolPager from '$lib/components/ToolPager.svelte';
+	import ToolPanel from '$lib/components/ToolPanel.svelte';
+	import ToolDossier from '$lib/components/ToolDossier.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
-	import FolioButton from '$lib/components/FolioButton.svelte';
-	import RuleButton from '$lib/components/RuleButton.svelte';
-	import PageNav from '$lib/components/PageNav.svelte';
+	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
+	import Chip from '$lib/components/Chip.svelte';
+	import LexiconEntrySummary from '$lib/components/sections/lexicon/LexiconEntrySummary.svelte';
 	import MorphologyBuilderSection from '$lib/components/sections/lexicon/MorphologyBuilderSection.svelte';
-	import { tt, link } from '$lib/i18n/locale.svelte.js';
-	import { SvelteMap } from 'svelte/reactivity';
+	import { morphologyBuilderContent } from '$lib/components/sections/lexicon/morphology-builder.content.js';
+	import { queryLexicon, RECORD_BY_EVA } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
+	import { lexiconFilter as F } from '$lib/components/sections/lexicon/lexicon-filter.svelte.js';
+	import { contextPanel } from '$lib/context-panel.svelte.js';
+	import { evaBar } from '$lib/eva-bar.svelte.js';
+	import { folioSlug } from '$lib/eva-utils.js';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/**
-	 * Lexicon entry page, shared by /lexicon/[lexem] and /de/lexikon/[lexem].
+	 * Lexicon entry page, shared by /lexicon/[lexem] and /de/lexikon/[lexem]: a
+	 * dossier with the entry summary in a sticky sidebar and compact panels for
+	 * concordance, evidence, corpus statistics, neighbours, word family,
+	 * segmentation, backtest and the morphology builder.
 	 * @type {{ data: Awaited<ReturnType<typeof import('$lib/server/lexem-page.load.js').load>> }}
 	 */
 	let { data } = $props();
 
-	let activeSection = $state('lexicon');
+	const CONCORDANCE_PAGE = 50;
+
+	const entry = $derived(data.entry);
+	const record = $derived(RECORD_BY_EVA.get(data.entry.eva));
+	const MB = $derived(morphologyBuilderContent(getLocale()));
 
 	onMount(() => contextPanel.close());
 
-	const entry = () => data?.entry;
-
-	const hasNetwork = $derived(
-		!!(data?.outgoing?.length || data?.incoming?.length || data?.secondDegree?.length)
-	);
-
-	const hasLangData = $derived(
-		!!(entry()?.layer || entry()?.register || entry()?.textFunc || entry()?.morph || entry()?.corpusType || entry()?.rulesApplied?.length)
-	);
-
-	const hasFrequency = $derived(!!data?.frequency);
-	const neighbors = $derived(data?.neighbors);
-	const maxNeighborCount = $derived(
-		neighbors ? Math.max(1, ...neighbors.left.map((/** @type {{count:number}} */ n) => n.count), ...neighbors.right.map((/** @type {{count:number}} */ n) => n.count)) : 1
-	);
-
-	/**
-	 * Zebra tint across the rendered detail sections: every second section,
-	 * beginning with the stats band, is tinted.
-	 * @returns {Map<string, boolean>}
-	 */
-	const sectionTint = $derived(() => {
-		/** @type {string[]} */
-		const visible = [];
-		if (entry()) visible.push('stats', 'lang');
-		if (data?.evidenceFolios?.length) visible.push('evidence');
-		if (data?.frequency) visible.push('frequency');
-		if (data?.backtest) visible.push('backtest');
-		if (data?.neighbors) visible.push('neighbors');
-		if (data?.segmentation) visible.push('segmentation');
-		if (entry()?.note) visible.push('note');
-		if (data?.alias) visible.push('alias');
-		if (hasNetwork) visible.push('network');
-		/** @type {Map<string, boolean>} */
-		const tint = new SvelteMap();
-		visible.forEach((id, i) => tint.set(id, i % 2 === 0));
-		return tint;
+	// Returning to the lexicon browser shows this entry selected.
+	$effect(() => {
+		F.selected = data.entry.eva;
 	});
 
-	const freqGroups = $derived(() => {
-		if (!data?.frequency) return [];
+	// ── Pager: step through the browser's current results when the entry is among them ──
+	// Client-only (module state differs between server and browser), so the server's
+	// alphabetical prev/next renders first and the filtered order takes over after mount.
+	let mounted = $state(false);
+	onMount(() => { mounted = true; });
+
+	const browserRows = $derived(mounted ? queryLexicon(F.currentFilters(), F.sort).rows : null);
+	const browserIndex = $derived(browserRows ? browserRows.findIndex((r) => r.eva === data.entry.eva) : -1);
+
+	/** @param {import('$lib/components/sections/lexicon/lexicon-browser.utils.js').BrowserRecord | undefined} r */
+	const recordLink = (r) => (r ? { href: link('/lexicon/' + encodeURIComponent(r.eva)), label: r.eva, title: r.entry.de } : null);
+	/** @param {{ href: string, label: string, subtitle: string } | null} p */
+	const serverLink = (p) => (p ? { href: p.href, label: p.label, title: p.subtitle } : null);
+
+	const pagerState = $derived(
+		browserRows && browserIndex >= 0
+			? {
+				prev: recordLink(browserRows[browserIndex - 1]),
+				next: recordLink(browserRows[browserIndex + 1]),
+				position: `${browserIndex + 1} / ${browserRows.length}`,
+				filtered: F.activeCount() > 0 || F.sort.col !== '',
+			}
+			: {
+				prev: serverLink(data.prev),
+				next: serverLink(data.next),
+				position: `${data.position.index + 1} / ${data.position.total}`,
+				filtered: false,
+			}
+	);
+
+	// ── Overview figures ──
+	const overview = $derived([
+		...(data.frequency ? [{ value: data.frequency.count.toLocaleString(), label: tt('lexPage.occurrence') }] : []),
+		{ value: entry.folioCount, label: tt(entry.folioCount === 1 ? 'common.folio' : 'common.folios') },
+		...(data.anchorFolio ? [{ value: data.anchorFolio.id, label: tt('lexPage.anchorFolio'), href: data.anchorFolio.href, title: entry.anchorFolio }] : []),
+		{ value: entry.rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry.rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
+	]);
+
+	// ── Corpus position (boundary statistics) ──
+	const freqGroups = $derived.by(() => {
 		const f = data.frequency;
-		/** @type {{ title: string, rows: { label: string, value: number }[]}[]} */
-		const groups = [];
-
-		const stats = [];
-		if (f.count) stats.push({ label: tt('lexPage.occurrence'), value: f.count });
-		if (f.folioCount) stats.push({ label: tt('common.folios'), value: f.folioCount });
-		if (stats.length) groups.push({ title: tt('lexPage.statistics'), rows: stats });
-
-		const lines = [];
-		if (f.lineStart) lines.push({ label: tt('lexPage.req.lineStart'), value: f.lineStart });
-		if (f.lineEnd) lines.push({ label: tt('lexPage.req.lineEnd'), value: f.lineEnd });
-		if (f.lineEndPlant) lines.push({ label: tt('lexPage.beforePlant'), value: f.lineEndPlant });
-		if (lines.length) groups.push({ title: tt('lexPage.lines'), rows: lines });
-
-		const phrases = [];
-		if (f.phraseStart) phrases.push({ label: tt('freq.col.phraseStart'), value: f.phraseStart });
-		if (f.phraseEnd) phrases.push({ label: tt('freq.col.phraseEnd'), value: f.phraseEnd });
-		if (f.phraseEndPlant) phrases.push({ label: tt('lexPage.beforePlant'), value: f.phraseEndPlant });
-		if (phrases.length) groups.push({ title: tt('lexPage.phrases'), rows: phrases });
-
-		const paras = [];
-		if (f.paragraphEnd) paras.push({ label: tt('freq.col.paragraphEnd'), value: f.paragraphEnd });
-		if (f.paragraphEndPlant) paras.push({ label: tt('lexPage.beforePlant'), value: f.paragraphEndPlant });
-		if (paras.length) groups.push({ title: tt('lexPage.paragraphs'), rows: paras });
-
-		return groups;
+		if (!f) return [];
+		/** @type {{ title: string, rows: { label: string, value: number }[] }[]} */
+		const groups = [
+			{ title: tt('lexPage.lines'), rows: [
+				{ label: tt('lexPage.req.lineStart'), value: f.lineStart },
+				{ label: tt('lexPage.req.lineEnd'), value: f.lineEnd },
+				{ label: tt('lexPage.beforePlant'), value: f.lineEndPlant },
+			] },
+			{ title: tt('lexPage.phrases'), rows: [
+				{ label: tt('freq.col.phraseStart'), value: f.phraseStart },
+				{ label: tt('freq.col.phraseEnd'), value: f.phraseEnd },
+				{ label: tt('lexPage.beforePlant'), value: f.phraseEndPlant },
+			] },
+			{ title: tt('lexPage.paragraphs'), rows: [
+				{ label: tt('freq.col.paragraphEnd'), value: f.paragraphEnd },
+				{ label: tt('lexPage.beforePlant'), value: f.paragraphEndPlant },
+			] },
+		];
+		return groups
+			.map((g) => ({ ...g, rows: g.rows.filter((r) => r.value) }))
+			.filter((g) => g.rows.length);
 	});
 
-	/**
-	 * @param {string} require
-	 */
-	function checkLabel(require) {
-		return tt('lexPage.req.' + require);
-	}
+	// ── Neighbours ──
+	const maxNeighborCount = $derived(
+		data.neighbors
+			? Math.max(1, ...data.neighbors.left.map((n) => n.count), ...data.neighbors.right.map((n) => n.count))
+			: 1
+	);
 
-	/**
-	 * @param {string} match
-	 */
-	function matchLabel(match) {
-		return tt('lexPage.match.' + match);
-	}
+	// ── Concordance: render in pages, the list can run to hundreds of lines ──
+	let concordanceShown = $state(CONCORDANCE_PAGE);
+	$effect(() => {
+		void data.entry.eva;
+		concordanceShown = CONCORDANCE_PAGE;
+	});
+	const concordanceRows = $derived(data.concordance ? data.concordance.rows.slice(0, concordanceShown) : []);
+	const concordanceMeta = $derived(
+		!data.concordance
+			? ''
+			: data.concordance.rows.length < data.concordance.total
+				? tt('lexPage.concordanceCapped', { shown: data.concordance.rows.length, n: data.concordance.total })
+				: tt('lexPage.concordanceCount', { n: data.concordance.total })
+	);
+
+	/** @param {string} folio */
+	const folioHref = (folio) => link('/folio/' + folioSlug(folio));
 </script>
 
 <svelte:head>
-	<title>{tt('lexPage.meta.title', { eva: entry()?.eva ?? '—', brand: tt('brand.system'), version: STATS.version })}</title>
-	<meta name="description" content={tt('lexPage.meta.desc', { eva: entry()?.eva ?? '—', de: entry()?.de ?? '', heb: entry()?.heb ?? '' })} />
+	<title>{tt('lexPage.meta.title', { eva: entry.eva, brand: tt('brand.system'), version: STATS.version })}</title>
+	<meta name="description" content={tt('lexPage.meta.desc', { eva: entry.eva, de: entry.de ?? '', heb: entry.heb ?? '' })} />
 </svelte:head>
 
-<PageShell
-	bind:activeSection
->
-	{#snippet hero()}
-		{#if entry()}
-			<DetailHeader kicker={tt('lexPage.title')}>
-				{#snippet badges()}
-					{#if entry().uncertain}
-						<span class="badge badge--uncertain" title={tt('lexPage.uncertain')}>?</span>
-					{/if}
-					{#if entry().opACandidate}
-						<Chip variant="gold" title={tt('lexPage.opACandidateTitle')}>OP-A</Chip>
-					{/if}
-					{#if entry().isAnchor}
-						<Chip variant="red">{tt('lexPage.anchorBadge')}</Chip>
-					{/if}
-				{/snippet}
+{#snippet pager()}
+	<ToolPager
+		backHref={link('/lexicon')}
+		backLabel={tt('common.lexicon')}
+		prev={pagerState.prev}
+		next={pagerState.next}
+		position={pagerState.position}
+		positionTitle={tt(pagerState.filtered ? 'pager.positionTitle' : 'pager.positionTitlePlain')}
+	/>
+{/snippet}
 
-				<h1><Eva>{entry().eva}</Eva></h1>
-				<div class="header-heb">{entry().heb}</div>
-				<div class="header-de">{entry().de}</div>
-
-				{#snippet footer()}
-					{#if entry().layer}
-						<span class="header-tag">{entry().layer}</span>
-					{/if}
-					{#if entry().register}
-						<span class="header-tag">{entry().register}</span>
-					{/if}
-				{/snippet}
-			</DetailHeader>
-		{:else}
-			<DetailHeader kicker={tt('lexPage.title')}>
-				<h1>{tt('lexPage.notFound')}</h1>
-				<div class="header-de">{tt('lexPage.notFoundBody')}</div>
-			</DetailHeader>
-		{/if}
-	{/snippet}
-
-	{#if entry()}
-	<Section tint={sectionTint().get('stats')}>
-		<StatGrid tone="light" items={[
-			{ value: toStars(entry().confidenceStars), label: tt('lexPage.confidence'), small: true, title: starRating(entry().confidenceStars) },
-			{ value: entry().folioCount, label: tt(entry().folioCount === 1 ? 'common.folio' : 'common.folios') },
-			{ value: entry().rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry().rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },
-			...(data.anchorFolio ? [{ value: data.anchorFolio.id, label: tt('lexPage.anchorFolio'), href: data.anchorFolio.href, title: entry().anchorFolio }] : []),
-		]} />
-
-		{#if entry().isAnchor || entry().uncertain || entry().opACandidate}
-			<div class="token-row">
-				<div class="chip-row">
-					{#if entry().isAnchor}<Chip variant="red">{tt('lexPage.typeI')}</Chip>{/if}
-					{#if entry().uncertain}<Chip>{tt('lexPage.uncertain')}</Chip>{/if}
-					{#if entry().opACandidate}<Chip variant="gold">{tt('lexPage.opACandidate')}</Chip>{/if}
-				</div>
-			</div>
-		{/if}
-	</Section>
-
-	{#if hasLangData}
-		<Section title={tt('lexPage.langMorphGrammar')} position="left" tint={sectionTint().get('lang')}>
-			<dl class="detail-list">
-				{#if entry().layer}
-					<dt>{tt('lexPage.layer')}</dt>
-					<dd>{entry().layer}</dd>
-				{/if}
-				{#if entry().register}
-					<dt>{tt('lexPage.register')}</dt>
-					<dd>{entry().register}</dd>
-				{/if}
-				{#if entry().textFunc}
-					<dt>{tt('lexPage.textFunc')}</dt>
-					<dd>{entry().textFunc}</dd>
-				{/if}
-				{#if entry().morph}
-					<dt>{tt('lexPage.morphology')}</dt>
-					<dd class="mono">{entry().morph}</dd>
-				{/if}
-				{#if entry().corpusType}
-					<dt>{tt('lexPage.corpus')}</dt>
-					<dd>{entry().corpusType}{entry().corpusNote ? ' — ' + entry().corpusNote : ''}</dd>
-				{/if}
-			</dl>
-			{#if entry().rulesApplied?.length}
-				<div class="card-rules">
-					<h3 class="lbl-xs card-subtitle">{tt('lexPage.rules')}</h3>
-					<div class="chip-row">
-						{#each entry().rulesApplied as ruleId ('rule-' + ruleId)}
-							<RuleButton id={ruleId}>{ruleId}</RuleButton>
-						{/each}
-					</div>
-				</div>
-			{/if}
-		</Section>
-	{/if}
-
-	{#if data.evidenceFolios?.length}
-		<Section title={tt('lexPage.evidence', { n: data.evidenceFolios.length, folio: data.evidenceFolios.length === 1 ? 'folio' : 'folios' })} position="left" tint={sectionTint().get('evidence')}>
-			<EvidenceGrid groups={data.evidenceFolios}>
-				{#snippet card(group)}
-					<div class="evidence-card-head">
-						<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
-						{#if group.firstAttestation}<Chip variant="gold" title={tt('lexPage.firstAttestation')}>{tt('lexPage.firstAttested')}</Chip>{/if}
-					</div>
-					<ul class="evidence-rows">
-						{#each group.occurrences as occ, oi (oi)}
-							<li>
-								<span class="ev-pos">{occ.para}</span>
-								<span class="ev-text">{occ.majority.join('/')}</span>
-								<span class="ev-ratio" class:val-ok={occ.agreedCount === occ.totalCount} class:val-partial={occ.agreedCount !== occ.totalCount}>{occ.agreedCount}/{occ.totalCount}</span>
-							</li>
-						{/each}
-					</ul>
-				{/snippet}
-			</EvidenceGrid>
-		</Section>
-	{/if}
-
-	{#if hasFrequency}
-		<Section title={tt('lexPage.corpusStats')} position="left" tint={sectionTint().get('frequency')}>
-			<div class="card-row">
-				{#each freqGroups() as group (group.title)}
-					<div class="stat-group">
-						<h3 class="stat-group-title">{group.title}</h3>
-						<StatGrid compact tone="light" items={group.rows.map((row) => ({ value: row.value.toLocaleString(), label: row.label }))} />
-					</div>
+{#snippet familyGroup(/** @type {string} */ label, /** @type {{ eva: string, de: string, type?: string }[]} */ members, /** @type {number} */ total)}
+	{#if members.length}
+		<div class="family-group">
+			<h3 class="sub-title">{label}<span class="sub-count">{total}</span></h3>
+			<ul class="family-list">
+				{#each members as m (m.eva)}
+					<li>
+						<a class="family-chip" href={link('/lexicon/' + encodeURIComponent(m.eva))} title={m.de}>
+							<span class="family-eva">{m.eva}</span>
+							{#if m.type}<span class="family-type">{m.type}</span>{/if}
+						</a>
+					</li>
 				{/each}
-			</div>
-		</Section>
+			</ul>
+		</div>
 	{/if}
+{/snippet}
 
-	{#if data.backtest}
-		<Section title={tt('lexPage.backtestPrediction')} position="left" tint={sectionTint().get('backtest')}>
-			<InfoCard>
-				<div class="backtest-header">
-					<Chip variant={data.backtest.type === 'I' ? 'red' : 'blue'}>
-						{tt('lexPage.type')} {data.backtest.type}
-					</Chip>
+<ToolShell title={tt('lexPage.title')} actions={pager}>
+	<ToolDossier>
+		{#snippet side()}
+			{#if record}
+				<LexiconEntrySummary
+					{record}
+					heading="h1"
+					onInsert={evaBar.insert}
+					openHref={link('/lexicon')}
+					openLabel={tt('lexPage.showInLexicon')}
+					showEvidence={false}
+				/>
+			{/if}
+		{/snippet}
+
+		<StatGrid items={overview} dark />
+
+		{#if data.concordance}
+			<ToolPanel id="concordance" title={tt('lexPage.concordance')} meta={concordanceMeta} intro={tt('lexPage.concordanceIntro')}>
+				<ol class="kwic">
+					{#each concordanceRows as row, i (i)}
+						<li class="kwic-row">
+							<a class="kwic-locus" href={folioHref(row.folio) + '?consensus=1'}>{row.folio} <span>{row.locus}</span></a>
+							<span class="kwic-left">{row.left}</span>
+							<span class="kwic-key">{entry.eva}</span>
+							<span class="kwic-right">{row.right}</span>
+						</li>
+					{/each}
+				</ol>
+				{#if concordanceShown < data.concordance.rows.length}
+					<button class="more-btn" onclick={() => { concordanceShown += CONCORDANCE_PAGE * 2; }}>
+						{tt('lexPage.showMore', { n: Math.min(CONCORDANCE_PAGE * 2, data.concordance.rows.length - concordanceShown) })}
+					</button>
+				{/if}
+			</ToolPanel>
+		{/if}
+
+		{#if data.evidenceFolios?.length}
+			<ToolPanel
+				id="evidence"
+				title={tt('lexPage.evidence', { n: data.evidenceFolios.length, folio: tt(data.evidenceFolios.length === 1 ? 'common.folio' : 'common.folios') })}
+			>
+				<EvidenceGrid groups={data.evidenceFolios} dark>
+					{#snippet card(group)}
+						<div class="ev-head">
+							<a class="ev-folio" href={folioHref(group.folio)}>{group.folio}</a>
+							{#if group.firstAttestation}<Chip variant="gold" dark title={tt('lexPage.firstAttestation')}>{tt('lexPage.firstAttested')}</Chip>{/if}
+						</div>
+						<ul class="ev-rows">
+							{#each group.occurrences as occ, oi (oi)}
+								<li>
+									<span class="ev-pos">{occ.para}</span>
+									<span class="ev-text">{occ.majority.join('/')}</span>
+									<span class="ev-ratio" class:ev-ratio--ok={occ.agreedCount === occ.totalCount}>{occ.agreedCount}/{occ.totalCount}</span>
+								</li>
+							{/each}
+						</ul>
+					{/snippet}
+				</EvidenceGrid>
+			</ToolPanel>
+		{/if}
+
+		{#if freqGroups.length}
+			<ToolPanel id="corpus-position" title={tt('lexPage.corpusStats')}>
+				<div class="stat-groups">
+					{#each freqGroups as group (group.title)}
+						<div>
+							<h3 class="sub-title">{group.title}</h3>
+							<StatGrid compact dark items={group.rows.map((row) => ({ value: row.value.toLocaleString(), label: row.label }))} />
+						</div>
+					{/each}
+				</div>
+			</ToolPanel>
+		{/if}
+
+		{#if data.neighbors}
+			<ToolPanel id="neighbors" title={tt('lexPage.neighbors')} intro={tt('lexPage.neighborsIntro')}>
+				<div class="neighbor-cols">
+					{#each [{ title: tt('lexPage.leftNeighbors'), list: data.neighbors.left }, { title: tt('lexPage.rightNeighbors'), list: data.neighbors.right }] as side (side.title)}
+						<div>
+							<h3 class="sub-title">{side.title}</h3>
+							<div class="neighbor-list">
+								{#each side.list as n (n.word)}
+									<svelte:element
+										this={n.href ? 'a' : 'div'}
+										href={n.href ?? undefined}
+										class="neighbor-bar"
+										class:neighbor-bar--static={!n.href}
+										style:--pct="{(n.count / maxNeighborCount) * 100}%"
+									>
+										<span class="neighbor-word">{n.word}</span>
+										<span class="neighbor-track"><span class="neighbor-fill"></span></span>
+										<span class="neighbor-count">{n.count}</span>
+									</svelte:element>
+								{/each}
+							</div>
+						</div>
+					{/each}
+				</div>
+			</ToolPanel>
+		{/if}
+
+		{#if data.family}
+			<ToolPanel id="family" title={tt('lexPage.family')} intro={tt('lexPage.familyIntro')}>
+				<div class="family">
+					{@render familyGroup(tt('lexPage.family.bases'), data.family.bases, data.family.bases.length)}
+					{@render familyGroup(tt('lexPage.family.derived'), data.family.derived, data.family.derived.length)}
+					{@render familyGroup(tt('lexPage.family.siblings'), data.family.siblings, data.family.siblingTotal)}
+					{@render familyGroup(tt('lexPage.family.variants'), data.family.variants, data.family.variants.length)}
+				</div>
+			</ToolPanel>
+		{/if}
+
+		{#if data.segmentation}
+			<ToolPanel id="segmentation" title={tt('lexPage.segmentation')}>
+				<div class="stat-groups">
+					{#each [{ title: tt('lexPage.asPrefix'), seg: data.segmentation.asPrefix }, { title: tt('lexPage.asSuffix'), seg: data.segmentation.asSuffix }] as part (part.title)}
+						{#if part.seg}
+							<div>
+								<h3 class="sub-title">{part.title}</h3>
+								<StatGrid compact dark items={[
+									{ value: part.seg.confirmed ? tt('lexPage.confirmed') : tt('lexPage.candidate'), label: tt('lexPage.status'), small: true, valueClass: part.seg.confirmed ? 'val-ok' : 'val-partial' },
+									{ value: part.seg.support, label: tt('lexPage.support') },
+									{ value: part.seg.branchingFactor, label: tt('lexPage.branchingFactor') },
+								]} />
+							</div>
+						{/if}
+					{/each}
+				</div>
+
+				{#if data.segmentation.stemCluster}
+					<h3 class="sub-title sub-title--spaced">{tt('lexPage.stemCluster')}</h3>
+					<dl class="facts">
+						<dt>{tt('lexPage.stems')}</dt>
+						<dd class="mono">
+							{#each data.segmentation.stemCluster.stems as stem, si (stem)}
+								<a class="eva-link" href={link('/lexicon/' + encodeURIComponent(stem))}>{stem}</a>{#if si < data.segmentation.stemCluster.stems.length - 1}, {/if}
+							{/each}
+						</dd>
+						{#if data.segmentation.stemCluster.sharedPrefixes.length}
+							<dt>{tt('lexPage.sharedPrefixes')}</dt>
+							<dd class="mono">{data.segmentation.stemCluster.sharedPrefixes.join(', ')}</dd>
+						{/if}
+						{#if data.segmentation.stemCluster.sharedSuffixes.length}
+							<dt>{tt('lexPage.sharedSuffixes')}</dt>
+							<dd class="mono">{data.segmentation.stemCluster.sharedSuffixes.join(', ')}</dd>
+						{/if}
+						<dt>{tt('lexPage.totalSupport')}</dt>
+						<dd>{data.segmentation.stemCluster.totalSupport}</dd>
+					</dl>
+				{/if}
+			</ToolPanel>
+		{/if}
+
+		{#if data.backtest}
+			<ToolPanel id="backtest" title={tt('lexPage.backtestPrediction')}>
+				<div class="backtest-tags">
+					<Chip variant={data.backtest.type === 'I' ? 'red' : 'blue'} dark>{tt('lexPage.type')} {data.backtest.type}</Chip>
 					{#if data.backtest.pass !== null}
-						<Chip variant={data.backtest.pass ? 'green' : 'gold'}>
+						<Chip variant={data.backtest.pass ? 'green' : 'gold'} dark>
 							{data.backtest.pass ? '✓ ' + tt('lexPage.passed') : '✗ ' + tt('lexPage.failed')}
 						</Chip>
 					{/if}
 				</div>
 
-				<dl class="detail-list">
+				<dl class="facts">
 					<dt>{tt('lexPage.prediction')}</dt>
 					<dd class="mono">{data.backtest.heb}</dd>
-
 					{#if data.backtest.context}
 						<dt>{tt('lexPage.context')}</dt>
 						<dd>{data.backtest.context}</dd>
 					{/if}
-
 					{#if data.backtest.result}
 						<dt>{tt('lexPage.result')}</dt>
 						<dd>{data.backtest.result}</dd>
@@ -279,790 +343,371 @@
 				</dl>
 
 				{#if data.backtest.checks?.length}
-					<div class="bt-checks">
-						<h3 class="bt-checks-title">{tt('lexPage.checks')}</h3>
-						{#each data.backtest.checks as check, ci ('check-' + ci)}
-							<div class="bt-check" class:bt-check--pass={check.pass} class:bt-check--fail={!check.pass}>
-								<span class="bt-check-icon">{check.pass ? '✓' : '✗'}</span>
-								<span class="bt-check-folio">
-									<FolioButton folio={check.folio}>{check.folio}</FolioButton>
-								</span>
-								<span class="bt-check-word mono">{check.word}</span>
-								<span class="bt-check-req">{checkLabel(check.require)}</span>
-								{#if check.match && check.match !== 'exact'}
-									<span class="bt-check-match">({matchLabel(check.match)})</span>
-								{/if}
-								{#if check.min}
-									<span class="bt-check-min">min {check.min}</span>
-								{/if}
-								{#if check.para}
-									<span class="bt-check-para">{check.para}</span>
-								{/if}
-							</div>
+					<h3 class="sub-title sub-title--spaced">{tt('lexPage.checks')}</h3>
+					<ul class="checks">
+						{#each data.backtest.checks as check, ci (ci)}
+							<li class="check" class:check--pass={check.pass}>
+								<span class="check-icon">{check.pass ? '✓' : '✗'}</span>
+								<a class="ev-folio" href={folioHref(check.folio)}>{check.folio}</a>
+								<span class="mono">{check.word}</span>
+								<span>{tt('lexPage.req.' + check.require)}</span>
+								{#if check.match && check.match !== 'exact'}<span class="check-dim">({tt('lexPage.match.' + check.match)})</span>{/if}
+								{#if check.min}<span class="check-dim">min {check.min}</span>{/if}
+								{#if check.para}<span class="check-dim">{check.para}</span>{/if}
+							</li>
 						{/each}
-					</div>
+					</ul>
 				{/if}
-			</InfoCard>
-		</Section>
-	{/if}
+			</ToolPanel>
+		{/if}
 
-	{#if neighbors}
-		<Section title={tt('lexPage.neighbors')} position="left" tint={sectionTint().get('neighbors')}>
-			<p class="section-intro">{tt('lexPage.neighborsIntro')}</p>
-			<div class="card-row">
-				<InfoCard title={tt('lexPage.leftNeighbors')}>
-					<div class="neighbor-list">
-						{#each neighbors.left as n (n.word)}
-							<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
-								<span class="neighbor-word"><Eva>{n.word}</Eva></span>
-								<span class="neighbor-track"><span class="neighbor-fill"></span></span>
-								<span class="neighbor-count">{n.count}</span>
-							</svelte:element>
-						{/each}
-					</div>
-				</InfoCard>
-				<InfoCard title={tt('lexPage.rightNeighbors')}>
-					<div class="neighbor-list">
-						{#each neighbors.right as n (n.word)}
-							<svelte:element this={n.href ? 'a' : 'div'} href={n.href ?? undefined} class="neighbor-bar" class:neighbor-bar--static={!n.href} style="--pct: {(n.count / maxNeighborCount) * 100}%">
-								<span class="neighbor-word"><Eva>{n.word}</Eva></span>
-								<span class="neighbor-track"><span class="neighbor-fill"></span></span>
-								<span class="neighbor-count">{n.count}</span>
-							</svelte:element>
-						{/each}
-					</div>
-				</InfoCard>
-			</div>
-		</Section>
-	{/if}
-
-	{#if data.segmentation}
-		<Section title={tt('lexPage.segmentation')} position="left" tint={sectionTint().get('segmentation')}>
-			<div class="card-row">
-				{#if data.segmentation.asPrefix}
-					<div class="stat-group">
-						<h3 class="stat-group-title">{tt('lexPage.asPrefix')}</h3>
-						<StatGrid tone="light" items={[
-							{ value: data.segmentation.asPrefix.confirmed ? tt('lexPage.confirmed') : tt('lexPage.candidate'), label: tt('lexPage.status'), small: true, valueClass: data.segmentation.asPrefix.confirmed ? 'val-ok' : 'val-partial' },
-							{ value: data.segmentation.asPrefix.support, label: tt('lexPage.support') },
-							{ value: data.segmentation.asPrefix.branchingFactor, label: tt('lexPage.branchingFactor') },
-						]} />
-					</div>
-				{/if}
-
-				{#if data.segmentation.asSuffix}
-					<div class="stat-group">
-						<h3 class="stat-group-title">{tt('lexPage.asSuffix')}</h3>
-						<StatGrid tone="light" items={[
-							{ value: data.segmentation.asSuffix.confirmed ? tt('lexPage.confirmed') : tt('lexPage.candidate'), label: tt('lexPage.status'), small: true, valueClass: data.segmentation.asSuffix.confirmed ? 'val-ok' : 'val-partial' },
-							{ value: data.segmentation.asSuffix.support, label: tt('lexPage.support') },
-							{ value: data.segmentation.asSuffix.branchingFactor, label: tt('lexPage.branchingFactor') },
-						]} />
-					</div>
-				{/if}
-			</div>
-
-			{#if data.segmentation.stemCluster}
-				<div class="card-row card-row--single">
-					<InfoCard title={tt('lexPage.stemCluster')}>
-						<dl class="detail-list">
-							<dt>{tt('lexPage.stems')}</dt>
-							<dd class="seg-stems">
-								{#each data.segmentation.stemCluster.stems as stem, si ('stem-' + stem)}
-									<a href={link('/lexicon/' + stem)} class="seg-stem-link"><Eva>{stem}</Eva></a>
-									{#if si < data.segmentation.stemCluster.stems.length - 1}<span class="seg-sep">, </span>{/if}
-								{/each}
-							</dd>
-							{#if data.segmentation.stemCluster.sharedPrefixes.length}
-								<dt>{tt('lexPage.sharedPrefixes')}</dt>
-								<dd class="mono">{data.segmentation.stemCluster.sharedPrefixes.join(', ')}</dd>
-							{/if}
-							{#if data.segmentation.stemCluster.sharedSuffixes.length}
-								<dt>{tt('lexPage.sharedSuffixes')}</dt>
-								<dd class="mono">{data.segmentation.stemCluster.sharedSuffixes.join(', ')}</dd>
-							{/if}
-							<dt>{tt('lexPage.totalSupport')}</dt>
-							<dd>{data.segmentation.stemCluster.totalSupport}</dd>
-						</dl>
-					</InfoCard>
-				</div>
-			{/if}
-		</Section>
-	{/if}
-
-	{#if entry().note}
-		<Section title={tt('lexPage.note')} position="left" tint={sectionTint().get('note')}>
-			<p class="note-text">{entry().note}</p>
-		</Section>
-	{/if}
-
-	{#if data.alias}
-		<Section title={tt('lexPage.alias')} position="left" tint={sectionTint().get('alias')}>
-			<InfoCard>
-				<dl class="detail-list">
-					{#if data.alias.aliasFor}
-						<dt>{tt('lexPage.aliasOf')}</dt>
-						<dd><a href={link('/lexicon/' + data.alias.aliasFor)} class="alias-link"><Eva>{data.alias.aliasFor}</Eva></a></dd>
-					{/if}
-					{#if data.alias.aliases.length}
-						<dt>{tt('lexPage.aliases')}</dt>
-						<dd class="alias-list">
-							{#each data.alias.aliases as alias, ai ('alias-' + alias)}
-								<a href={link('/lexicon/' + alias)} class="alias-link"><Eva>{alias}</Eva></a>
-								{#if ai < data.alias.aliases.length - 1}<span class="seg-sep">, </span>{/if}
-							{/each}
-						</dd>
-					{/if}
-				</dl>
-			</InfoCard>
-		</Section>
-	{/if}
-
-	{#if hasNetwork}
-		<Section title={tt('lexPage.wordNetwork')} position="left" tint={sectionTint().get('network')}>
-
-			<div class="net-graph">
-				<div class="net-col net-col--in">
-					{#if data.incoming?.length}
-						{#each data.incoming as rel (rel.eva)}
-							<div class="net-conn">
-								<a href={link('/lexicon/' + rel.eva)} class="net-card net-card--in">
-									<Eva>{rel.eva}</Eva>
-									{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
-									{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
-								</a>
-								<span class="net-type">{rel.type}</span>
-								<span class="net-arr" aria-hidden="true">→</span>
-							</div>
-						{/each}
-					{/if}
-				</div>
-
-				<div class="net-focus">
-					<Eva>{entry().eva}</Eva>
-					{#if entry().morph}
-						<div class="net-focus-morph">{entry().morph}</div>
-					{/if}
-					<div class="net-focus-heb">{entry().heb}</div>
-					<div class="net-focus-de">{entry().de}</div>
-				</div>
-
-				<div class="net-col net-col--out">
-					{#each data.outgoing as rel (rel.eva)}
-						<div class="net-conn">
-							<span class="net-arr" aria-hidden="true">→</span>
-							<span class="net-type">{rel.type}</span>
-							<a href={link('/lexicon/' + rel.eva)} class="net-card net-card--out">
-								<Eva>{rel.eva}</Eva>
-								{#if rel.morph}<span class="net-card-morph">{rel.morph}</span>{/if}
-								{#if rel.de}<span class="net-card-de">{rel.de}</span>{/if}
-							</a>
-						</div>
-					{/each}
-				</div>
-			</div>
-
-			{#if data.secondDegree?.length}
-				<div class="net-second">
-					<span class="net-second-label">{tt('lexPage.more')}</span>
-					<div class="net-second-chips">
-						{#each data.secondDegree as rel (rel.eva)}
-							<a href={link('/lexicon/' + rel.eva)} class="net-chip" title={rel.de}>
-								<Eva>{rel.eva}</Eva>
-							</a>
-						{/each}
-					</div>
-				</div>
-			{/if}
-		</Section>
-	{/if}
-
-	{#if !entry().morph}
-		<MorphologyBuilderSection entry={entry()} hidePresets />
-	{/if}
-
-	<div class="content-width">
-		<PageNav prev={data.prev} next={data.next} />
-	</div>
-	{/if}
-</PageShell>
+		{#if !entry.morph}
+			<ToolPanel id="morphology" title={MB.title} intro={MB.intro}>
+				<MorphologyBuilderSection {entry} hidePresets bare />
+			</ToolPanel>
+		{/if}
+	</ToolDossier>
+</ToolShell>
 
 <style>
-	/* ── Header ──────────────────────────────────────────── */
+	/* ── Shared bits inside panels ────────────────────── */
 
-	h1 {
-		& :global(.eva) {
-			font-family: var(--font-display);
-			font-size: var(--text-2xl);
-			font-weight: 700;
-			line-height: 1;
-			color: var(--red);
-			background: none;
-			padding: 0;
-			letter-spacing: .04em;
-		}
-	}
-
-	.header-heb {
-		font-family: var(--font-hebrew);
-		font-size: 1.45rem;
-		direction: rtl;
-		color: var(--ink);
-		line-height: 1.4;
-		margin-bottom: .4rem;
-	}
-
-	.header-de {
-		font-family: var(--font-display);
-		font-style: italic;
-		font-size: var(--text-base);
-		color: var(--ink-l);
-		margin-bottom: 1rem;
-	}
-
-	.header-tag {
+	.sub-title {
+		display: flex;
+		align-items: baseline;
+		gap: .5rem;
+		margin: 0 0 .45rem;
 		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
-		color: var(--ink-f);
-		letter-spacing: .1em;
-		padding: .15rem .6rem;
-		border: 1px solid var(--parch-dk);
-		background: var(--parch-d);
+		font-weight: 400;
+		letter-spacing: .08em;
+		color: var(--dark-text-mid);
+
+		&.sub-title--spaced { margin-top: 1rem; }
 	}
 
-	/* ── Cards ───────────────────────────────────────────── */
+	.sub-count {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		letter-spacing: 0;
+	}
 
-	.card-row {
+	.mono {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+	}
+
+	.stat-groups {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1.25rem;
-		margin-bottom: 2rem;
-
-		@media (max-width: 640px) {
-			grid-template-columns: 1fr;
-		}
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem 1.5rem;
 	}
 
-	.card-row--single {
-		grid-template-columns: 1fr;
-
-		@media (min-width: 641px) {
-			grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-		}
-	}
-
-	.card-subtitle {
-		margin-top: .6rem;
-	}
-
-	.stat-group-title {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .18em;
-		color: var(--ink-f);
-		margin: 0 0 .6rem;
-	}
-
-	.card-rules {
-		margin-top: .8rem;
-		padding-top: .6rem;
-		border-top: 1px solid var(--parch-dk);
-	}
-
-	/* ── Detail list ─────────────────────────────────────── */
-
-	.detail-list {
+	.facts {
 		display: grid;
 		grid-template-columns: auto 1fr;
-		gap: .4rem .8rem;
-		font-size: var(--text-xs);
+		gap: .35rem 1rem;
+		margin: 0;
+		font-size: var(--text-sm);
 
 		& dt {
-			color: var(--ink-f);
 			font-family: var(--font-smallcaps);
-			letter-spacing: .08em;
-			white-space: nowrap;
-			padding-top: .05rem;
+			font-size: var(--text-xs);
+			letter-spacing: .06em;
+			color: var(--dark-text-mid);
 		}
 
 		& dd {
 			margin: 0;
-			display: flex;
-
-			&.mono {
-				font-family: var(--font-mono);
-			}
+			min-width: 0;
+			color: var(--dark-text);
+			overflow-wrap: anywhere;
 		}
 	}
 
-	.val-ok { color: var(--green); }
-	.val-partial { color: var(--gold); }
+	.eva-link {
+		color: color-mix(in srgb, var(--gold) 60%, var(--dark-text));
+		text-decoration: none;
 
-	.token-row {
-		margin-top: 1rem;
+		&:hover { color: var(--dark-text); text-decoration: underline dotted; }
 	}
 
-	.evidence-card-head {
+	.more-btn {
+		margin-top: .6rem;
+		padding: 3px 12px;
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--dark-text-dim);
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		cursor: pointer;
+		transition: color var(--t-fast), border-color var(--t-fast);
+
+		&:hover { color: var(--dark-text); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+	}
+
+	/* ── Concordance (keyword in context) ─────────────── */
+
+	.kwic {
+		max-height: 32rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		container-type: inline-size;
+	}
+
+	.kwic-row {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: baseline;
+		gap: .6rem;
+		padding: .25rem .25rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: var(--dark-text-dim);
+
+		& + .kwic-row { border-top: 1px solid color-mix(in srgb, var(--dark-border) 55%, transparent); }
+
+		@container (max-width: 520px) {
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+			& .kwic-locus { grid-column: 1 / -1; }
+		}
+	}
+
+	.kwic-locus {
+		font-size: var(--text-2xs);
+		color: color-mix(in srgb, var(--gold) 60%, var(--dark-text));
+		text-decoration: none;
+		white-space: nowrap;
+
+		& span { color: var(--dark-text-mid); }
+		&:hover, &:hover span { color: var(--dark-text); }
+	}
+
+	/* Left context is clipped from its start, so the words next to the keyword stay visible. */
+	.kwic-left {
+		direction: rtl;
+		text-align: right;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.kwic-key {
+		padding: 0 .3rem;
+		border-radius: var(--radius-sm);
+		background: color-mix(in srgb, var(--gold) 22%, transparent);
+		color: var(--dark-text);
+		font-weight: 600;
+	}
+
+	.kwic-right {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* ── Evidence cards ───────────────────────────────── */
+
+	.ev-head {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: .4rem;
 		margin-bottom: .4rem;
 		padding-bottom: .3rem;
-		border-bottom: 1px dashed var(--parch-dk);
+		border-bottom: 1px dashed var(--dark-border);
 	}
 
-	.evidence-rows {
+	.ev-folio {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		font-weight: 600;
+		color: color-mix(in srgb, var(--gold) 60%, var(--dark-text));
+		text-decoration: none;
+
+		&:hover { color: var(--dark-text); }
+	}
+
+	.ev-rows {
 		display: flex;
 		flex-direction: column;
 		gap: .3rem;
+		max-height: 8rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-y: auto;
 
 		& li {
 			display: flex;
 			align-items: baseline;
-			flex-wrap: wrap;
-			gap: .35rem;
+			gap: .4rem;
 			font-size: var(--text-xs);
-			line-height: 1.4;
 		}
 	}
 
 	.ev-pos {
-		font-family: var(--font-mono);
-		color: var(--ink-f);
 		flex-shrink: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: var(--dark-text-mid);
 	}
 
 	.ev-text {
-		margin-top: .15rem;
 		flex: 1;
 		min-width: 0;
-		font-family: var(--font-serif);
-		color: var(--ink);
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: var(--dark-text-dim);
 	}
 
 	.ev-ratio {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
 		flex-shrink: 0;
-	}
-
-	/* ── Content sections ────────────────────────────────── */
-
-	.section-intro {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		margin-bottom: .75rem;
-		max-width: 68ch;
-	}
-
-	.chip-row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .35rem;
-	}
-
-	.note-text {
-		font-size: var(--text-xs);
-		line-height: 1.75;
-		color: var(--ink-l);
-		max-width: 68ch;
-	}
-
-	.mono {
 		font-family: var(--font-mono);
-		font-size: var(--text-sm);
+		font-size: var(--text-2xs);
+		color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+
+		&.ev-ratio--ok { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
 	}
 
-	/* ── Backtest ────────────────────────────────────────── */
+	/* ── Neighbours ───────────────────────────────────── */
 
-	.backtest-header {
-		display: flex;
-		align-items: center;
-		gap: .5rem;
-		margin-bottom: .8rem;
+	.neighbor-cols {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem 1.5rem;
 	}
-
-	.bt-checks {
-		margin-top: .8rem;
-		border-top: 1px solid var(--parch-dk);
-		padding-top: .6rem;
-	}
-
-	.bt-checks-title {
-		letter-spacing: .12em;
-		margin-bottom: .5rem;
-	}
-
-	.bt-check {
-		display: flex;
-		align-items: center;
-		gap: .5rem;
-		padding: .3rem .5rem;
-		font-size: var(--text-xs);
-		border-bottom: 1px solid var(--border);
-
-		&:last-child {
-			border-bottom: none;
-		}
-	}
-
-	.bt-check-icon {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		width: 1.2rem;
-		text-align: center;
-		flex-shrink: 0;
-	}
-
-	.bt-check--pass .bt-check-icon { color: var(--green); }
-	.bt-check--fail .bt-check-icon { color: var(--red-dk); }
-
-	.bt-check-folio {
-		flex-shrink: 0;
-	}
-
-	.bt-check-word {
-		color: var(--red-dk);
-	}
-
-	.bt-check-req {
-		color: var(--ink-f);
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .06em;
-	}
-
-	.bt-check-match {
-		color: var(--ink-f);
-		font-size: var(--text-xs);
-		font-style: italic;
-	}
-
-	.bt-check-min {
-		color: var(--ink-f);
-		font-size: var(--text-mono);
-		font-family: var(--font-mono);
-	}
-
-	.bt-check-para {
-		color: var(--ink-f);
-		font-size: var(--text-mono);
-		font-family: var(--font-mono);
-	}
-
-	/* ── Neighbors ────────────────────────────────────────── */
 
 	.neighbor-list {
 		display: flex;
 		flex-direction: column;
-		gap: .15rem;
+		gap: .2rem;
 	}
 
 	.neighbor-bar {
 		display: grid;
-		grid-template-columns: 5rem 1fr 2rem;
+		grid-template-columns: minmax(5rem, 8rem) 1fr 2.5rem;
 		align-items: center;
-		gap: .5rem;
-		padding: .25rem .35rem;
-		text-decoration: none;
-		color: inherit;
+		gap: .6rem;
+		padding: .15rem .3rem;
 		border-radius: var(--radius-sm);
+		text-decoration: none;
 		transition: background var(--t-fast);
 
-		&:hover {
-			background: color-mix(in srgb, var(--gold) 12%, transparent);
-		}
-
-		& :global(.eva) {
-			font-family: var(--font-mono);
-			font-size: var(--text-sm);
-			color: var(--red-dk);
-			background: none;
-			padding: 0;
-		}
+		&:hover:not(.neighbor-bar--static) { background: color-mix(in srgb, var(--dark-text) 6%, transparent); }
 	}
 
-	.neighbor-bar--static {
-		cursor: default;
+	.neighbor-word {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: color-mix(in srgb, var(--gold) 60%, var(--dark-text));
+		overflow: hidden;
+		text-overflow: ellipsis;
 
-		&:hover {
-			background: none;
-		}
-
-		& :global(.eva) {
-			color: var(--ink);
-		}
+		.neighbor-bar--static & { color: var(--dark-text-dim); }
 	}
 
 	.neighbor-track {
-		height: .45rem;
-		background: var(--parch);
-		border-radius: var(--radius-sm);
+		height: 6px;
+		border-radius: var(--radius-full);
+		background: color-mix(in srgb, var(--dark-text) 8%, transparent);
 		overflow: hidden;
 	}
 
 	.neighbor-fill {
 		display: block;
-		height: 100%;
 		width: var(--pct);
-		background: color-mix(in srgb, var(--red-dk) 70%, var(--gold) 30%);
-		border-radius: var(--radius-sm);
-		transition: width var(--t-norm);
+		height: 100%;
+		background: color-mix(in srgb, var(--gold) 65%, var(--dark-surface));
 	}
 
 	.neighbor-count {
 		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--ink-f);
+		font-size: var(--text-2xs);
+		color: var(--dark-text-mid);
 		text-align: right;
 	}
 
-	/* ── Segmentation ────────────────────────────────────── */
+	/* ── Word family ──────────────────────────────────── */
 
-	.seg-stems {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-	}
-
-	.seg-stem-link {
-		text-decoration: none;
-		color: var(--red-dk);
-
-		&:hover {
-			text-decoration: underline;
-		}
-
-		& :global(.eva) {
-			font-family: var(--font-mono);
-			font-size: var(--text-sm);
-			color: inherit;
-			background: none;
-			padding: 0;
-		}
-	}
-
-	.seg-sep {
-		color: var(--ink-f);
-		font-size: var(--text-xs);
-	}
-
-	/* ── Alias ───────────────────────────────────────────── */
-
-	.alias-link {
-		text-decoration: none;
-		color: var(--red-dk);
-
-		&:hover {
-			text-decoration: underline;
-		}
-
-		& :global(.eva) {
-			font-family: var(--font-mono);
-			font-size: var(--text-sm);
-			color: inherit;
-			background: none;
-			padding: 0;
-		}
-	}
-
-	.alias-list {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-	}
-
-	/* ── Wortnetz ────────────────────────────────────────── */
-
-	.net-graph {
+	.family {
 		display: grid;
-		grid-template-columns: 1fr auto 1fr;
-		gap: .6rem 1rem;
-		align-items: center;
-		padding: 1.75rem 1rem;
-		border: 1px solid var(--parch-dk);
-		background: var(--parch);
-		margin-bottom: 1rem;
-
-		@media (max-width: 600px) {
-			grid-template-columns: 1fr;
-			padding: 1.25rem .75rem;
-		}
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem 1.5rem;
 	}
 
-	.net-col {
-		display: flex;
-		flex-direction: column;
-		gap: .55rem;
-	}
-
-	.net-col--in {
-		align-items: flex-end;
-
-		@media (max-width: 600px) {
-			align-items: flex-start;
-		}
-	}
-
-	.net-col--out {
-		align-items: flex-start;
-	}
-
-	.net-conn {
-		display: flex;
-		align-items: center;
-		gap: .4rem;
-	}
-
-	.net-card {
-		display: inline-flex;
-		flex-direction: column;
-		text-decoration: none;
-		color: inherit;
-		padding: .45rem .7rem;
-		border: 1px solid var(--parch-dk);
-		background: var(--parch-d);
-		transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
-		min-width: 0;
-
-		&:hover {
-			border-color: var(--border);
-			box-shadow: var(--shadow-sm);
-		}
-
-		&:hover :global(.eva) {
-			text-decoration: underline;
-		}
-	}
-
-	.net-card--in {
-		align-items: flex-end;
-
-		@media (max-width: 600px) {
-			align-items: flex-start;
-		}
-	}
-
-	.net-card--out {
-		align-items: flex-start;
-	}
-
-	.net-card-morph {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		max-width: 18ch;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.net-card-de {
-		font-size: var(--text-xs);
-		color: var(--ink-l);
-		font-style: italic;
-		max-width: 18ch;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.net-type {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		letter-spacing: .06em;
-		white-space: nowrap;
-	}
-
-	.net-arr {
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		color: var(--border);
-		flex-shrink: 0;
-		line-height: 1;
-	}
-
-	.net-focus {
-		text-align: center;
-		padding: 1rem 1.5rem;
-		border: 2px solid var(--border);
-		background: var(--parch-d);
-		box-shadow: var(--shadow-sm);
-
-		& :global(.eva) {
-			font-family: var(--font-display);
-			font-size: var(--text-xl);
-			color: var(--red);
-			background: none;
-			padding: 0;
-			letter-spacing: .04em;
-		}
-	}
-
-	.net-focus-morph {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		color: var(--ink-f);
-		margin-top: .3rem;
-	}
-
-	.net-focus-heb {
-		font-family: var(--font-hebrew);
-		font-size: var(--text-sm);
-		color: var(--ink-l);
-		direction: rtl;
-		margin-top: .3rem;
-	}
-
-	.net-focus-de {
-		font-family: var(--font-display);
-		font-style: italic;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		margin-top: .2rem;
-	}
-
-	/* ── Second-degree connections ───────────────────────── */
-
-	.net-second {
-		display: flex;
-		align-items: baseline;
-		gap: .75rem;
-		flex-wrap: wrap;
-		padding: .5rem 0 0;
-	}
-
-	.net-second-label {
-		color: var(--ink-f);
-		letter-spacing: .12em;
-		white-space: nowrap;
-		flex-shrink: 0;
-	}
-
-	.net-second-chips {
+	.family-list {
 		display: flex;
 		flex-wrap: wrap;
 		gap: .3rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	.net-chip {
+	.family-chip {
+		display: inline-flex;
+		align-items: baseline;
+		gap: .35rem;
+		padding: 1px 8px;
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-sm);
 		text-decoration: none;
-		color: inherit;
-		opacity: .6;
-		transition: opacity var(--t-fast) ease;
+		transition: border-color var(--t-fast);
 
-		& :global(.eva) {
-			font-size: var(--text-xs);
-		}
-
-		&:hover {
-			opacity: 1;
-			text-decoration: underline;
-		}
+		&:hover,
+		&:focus-visible { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
 	}
 
-	/* ── Print ───────────────────────────────────────────── */
+	.family-eva {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: color-mix(in srgb, var(--gold) 60%, var(--dark-text));
+	}
 
+	.family-type {
+		font-size: var(--text-2xs);
+		color: var(--dark-text-mid);
+	}
+
+	/* ── Backtest ─────────────────────────────────────── */
+
+	.backtest-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .3rem;
+		margin-bottom: .8rem;
+	}
+
+	.checks {
+		display: flex;
+		flex-direction: column;
+		gap: .25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.check {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: .5rem;
+		font-size: var(--text-xs);
+		color: var(--dark-text);
+	}
+
+	.check-icon {
+		font-family: var(--font-mono);
+		color: color-mix(in srgb, var(--red) 55%, var(--dark-text));
+
+		.check--pass & { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
+	}
+
+	.check-dim { color: var(--dark-text-mid); }
 </style>

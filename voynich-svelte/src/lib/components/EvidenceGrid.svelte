@@ -9,12 +9,14 @@
    * @type {{
    *   groups: { folio: string, quality?: 'strong'|'mixed'|'weak'|null }[],
    *   card: import('svelte').Snippet<[any]>,
+   *   dark?: boolean,
    * }}
+   * `dark` restyles the cards for dark tool surfaces and lets the grid shrink to its content.
    */
-  let { groups, card } = $props();
+  let { groups, card, dark = false } = $props();
 </script>
 
-<div class="evidence-scroll">
+<div class="evidence-scroll" class:evidence-scroll--dark={dark}>
   <div class="evidence-grid">
     {#each groups as group (group.folio)}
       <div class="evidence-card" data-quality={group.quality ?? null}>
@@ -56,5 +58,26 @@
     &[data-quality='weak']   { border-top-color: color-mix(in srgb, var(--red-dk) 55%, transparent); }
 
     &:hover { box-shadow: var(--shadow-sm); }
+  }
+
+  .evidence-scroll--dark {
+    min-height: 0;
+    max-height: 28rem;
+    scrollbar-color: color-mix(in srgb, var(--dark-text) 22%, transparent) transparent;
+
+    &::-webkit-scrollbar-thumb { background: var(--dark-border); }
+
+    & .evidence-card {
+      background: var(--dark-bg);
+      border-color: var(--dark-border);
+      color: var(--dark-text-dim);
+
+      &:not([data-quality]) { border-top-color: var(--dark-border); }
+      &[data-quality='strong'] { border-top-color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
+      &[data-quality='mixed']  { border-top-color: color-mix(in srgb, var(--gold) 75%, var(--dark-text)); }
+      &[data-quality='weak']   { border-top-color: color-mix(in srgb, var(--red) 55%, var(--dark-text)); }
+
+      &:hover { box-shadow: none; background: color-mix(in srgb, var(--dark-text) 4%, var(--dark-bg)); }
+    }
   }
 </style>

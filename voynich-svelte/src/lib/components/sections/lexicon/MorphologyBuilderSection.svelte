@@ -1,7 +1,8 @@
 <script>
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 	import { STEM_WORDS } from '$lib';
-	import { MORPHOLOGY_BUILDER_CONTENT as C } from './morphology-builder.content.js';
+	import { morphologyBuilderContent } from './morphology-builder.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import Popover from '$lib/components/Popover.svelte';
 	import Section from '$lib/components/Section.svelte';
 
@@ -15,7 +16,14 @@
 	let suffix   = $state('-dy');
 
 	// ── Props ─────────────────────────────────────────────────────────────────
-	let { entry = null, hidePresets = false } = $props();
+	/**
+	 * `bare` renders just the builder, without its own Section wrapper and heading —
+	 * for hosts that already frame it (e.g. a panel on the lexicon entry page).
+	 * @type {{ entry?: any, hidePresets?: boolean, bare?: boolean }}
+	 */
+	let { entry = null, hidePresets = false, bare = false } = $props();
+
+	const C = $derived(morphologyBuilderContent(getLocale()));
 
 	/**
 	 * Parse a morph string like "d- + qo- + k- + chaiin + -dy" into builder slots.
@@ -209,9 +217,8 @@
 
 </script>
 
-<Section id="morphology" title={C.title} description={C.intro} wide>
-
-	<div class="mb-wrap">
+{#snippet builder()}
+	<div class="mb-wrap" class:mb-wrap--bare={bare}>
 
 		<!-- ── Slot strip ── -->
 		<div class="slot-strip" aria-hidden="true">
@@ -374,7 +381,15 @@
 
 		<p class="mb-note lbl-xs">{C.note}</p>
 	</div>
-</Section>
+{/snippet}
+
+{#if bare}
+	{@render builder()}
+{:else}
+	<Section id="morphology" title={C.title} description={C.intro} wide>
+		{@render builder()}
+	</Section>
+{/if}
 
 <style>
   /* ── Dark lab panel ────────────────────────────────── */
@@ -389,6 +404,14 @@
     display: flex;
     flex-direction: column;
     gap: .6rem;
+
+    &.mb-wrap--bare {
+      margin-top: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
+    }
   }
 
   /* ── Slot strip ────────────────────────────────────── */

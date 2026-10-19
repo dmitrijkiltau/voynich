@@ -1,235 +1,186 @@
 <script>
 	import { STATS, toStars } from '$lib';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import DetailHeader from '$lib/components/DetailHeader.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import FolioButton from '$lib/components/FolioButton.svelte';
+	import ToolShell from '$lib/components/ToolShell.svelte';
+	import ToolPager from '$lib/components/ToolPager.svelte';
+	import ToolPanel from '$lib/components/ToolPanel.svelte';
+	import ToolDossier from '$lib/components/ToolDossier.svelte';
 	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import LexiconButton from '$lib/components/LexiconButton.svelte';
-	import LexemPopover from '$lib/components/LexemPopover.svelte';
-	import PageNav from '$lib/components/PageNav.svelte';
+	import RuleSummary from '$lib/components/sections/grammar/RuleSummary.svelte';
 	import { grammarRulesContent } from '$lib/components/sections/grammar/grammar-rules.content.js';
-	import { parseSyntax } from '$lib/components/sections/grammar/grammar.meta.js';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import { SvelteMap } from 'svelte/reactivity';
+	import { parseSyntax, linkRuleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
+	import { RULE_BY_ID } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
+	import { folioSlug } from '$lib/eva-utils.js';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/**
-	 * Grammar rule page, shared by /grammar/[rule] and /de/grammatik/[rule].
+	 * Grammar rule page, shared by /grammar/[rule] and /de/grammatik/[rule]: a
+	 * dossier with the rule summary in a sticky sidebar and compact panels for
+	 * syntax, evidence and the lexicon entries citing the rule.
 	 * @type {{ data: Awaited<ReturnType<typeof import('$lib/server/rule-page.load.js').load>> }}
 	 */
 	let { data } = $props();
 
 	const C = $derived(grammarRulesContent(getLocale()));
+	const rule = $derived(data.rule);
 
-	let activeSection = $state('grammar');
+	/** @param {string} id */
+	const ruleHref = (id) => (RULE_BY_ID.has(id) ? link('/grammar/' + id) : null);
 
-	const rule = () => data?.rule;
-	const hasEvidence = $derived((data?.evidenceRows?.length ?? 0) > 0);
-
-	const evidenceTitle = $derived(
-		hasEvidence
-			? `${C.columns.evidence} (${data.evidenceRowCount} ${tt(data.evidenceRowCount === 1 ? 'rulePage.citation' : 'rulePage.citations')} · ${data.evidenceRows.length} ${tt(data.evidenceRows.length === 1 ? 'common.folio' : 'common.folios')})`
-			: C.columns.evidence
+	const evidenceMeta = $derived(
+		`${data.evidenceRowCount} ${tt(data.evidenceRowCount === 1 ? 'rulePage.citation' : 'rulePage.citations')} · ${data.evidenceRows.length} ${tt(data.evidenceRows.length === 1 ? 'common.folio' : 'common.folios')}`
 	);
 
-	/**
-	 * Zebra tint across the rendered detail sections: every second section,
-	 * beginning with the stats band, is tinted.
-	 * @returns {Map<string, boolean>}
-	 */
-	const sectionTint = $derived(() => {
-		/** @type {string[]} */
-		const visible = [];
-		if (rule()) visible.push('stats', 'syntax');
-		if (rule() && (hasEvidence || data?.manualEvidenceNote)) visible.push('evidence');
-		if (rule() && data?.citingLexicon?.length) visible.push('citing');
-		/** @type {Map<string, boolean>} */
-		const tint = new SvelteMap();
-		visible.forEach((id, i) => tint.set(id, i % 2 === 0));
-		return tint;
-	});
+	/** @param {{ href: string, label: string, subtitle: string } | null} p */
+	const pagerLink = (p) => (p ? { href: p.href, label: p.label, title: p.subtitle } : null);
 </script>
 
 <svelte:head>
-	<title>{tt('rulePage.meta.title', { id: rule()?.id ?? '—', brand: tt('brand.system'), version: STATS.version })}</title>
-	<meta name="description" content={tt('rulePage.meta.desc', { id: rule()?.id ?? '—', focus: rule() ? rule().focus.replace(/<[^>]+>/g, '') : '' })} />
+	<title>{tt('rulePage.meta.title', { id: rule.id, brand: tt('brand.system'), version: STATS.version })}</title>
+	<meta name="description" content={tt('rulePage.meta.desc', { id: rule.id, focus: rule.focus.replace(/<[^>]+>/g, '') })} />
 </svelte:head>
 
-<PageShell bind:activeSection>
-	{#snippet hero()}
-		{#if rule()}
-			<DetailHeader kicker={tt('rulePage.kicker')}>
-				{#snippet badges()}
-					{#if rule().corpus}<Chip corpus={rule().corpus}>{rule().corpus}</Chip>{/if}
-				{/snippet}
+{#snippet pager()}
+	<ToolPager
+		backHref={link('/grammar#grammar-rules')}
+		backLabel={tt('page.grammar.title')}
+		prev={pagerLink(data.prev)}
+		next={pagerLink(data.next)}
+		position="{data.position.index + 1} / {data.position.total}"
+		positionTitle={tt('pager.positionTitlePlain')}
+	/>
+{/snippet}
 
-				<h1 class="rule-id">{rule().id}</h1>
-				<div class="rule-focus">{@html rule().focus}</div>
+<ToolShell title={tt('rulePage.kicker')} actions={pager}>
+	<ToolDossier>
+		{#snippet side()}
+			<RuleSummary {rule} evidenceRowCount={data.evidenceRowCount} citingCount={data.citingLexicon.length} related={data.related} />
+		{/snippet}
 
-				{#snippet footer()}
-					<span class="stars {rule().confidenceStars === 5 ? 'conf5' : ''}" title={tt('lexPage.confidence')}>{toStars(rule().confidenceStars ?? 0)}</span>
-				{/snippet}
-			</DetailHeader>
-		{:else}
-			<DetailHeader kicker={tt('rulePage.kicker')}>
-				<h1 class="rule-id">{tt('rulePage.notFound')}</h1>
-			</DetailHeader>
-		{/if}
-	{/snippet}
+			<ToolPanel id="rule-syntax" title={C.columns.syntax}>
+				<div class="rule-prose">{@html linkRuleRefs(parseSyntax(rule.syntax), ruleHref, rule.id)}</div>
+			</ToolPanel>
 
-	{#if rule()}
-	<Section tint={sectionTint().get('stats')}>
-		<StatGrid items={[
-			{ value: rule().folioCount, label: tt(rule().folioCount === 1 ? 'common.folio' : 'common.folios') },
-			{ value: data.evidenceRowCount, label: tt('rulePage.citationsLabel') },
-			{ value: rule().r43 ? '✓' : '✗', label: 'R43', valueClass: rule().r43 ? 'val-ok' : 'val-no', title: tt('rulePage.r43Title') },
-			{ value: tt(rule().status === 'kandidat' ? 'rulePage.candidate' : 'rulePage.validated'), label: tt('lexPage.status'), small: true },
-		]} />
+			{#if data.evidenceRows.length || data.manualEvidenceNote}
+				<ToolPanel id="rule-evidence" title={C.columns.evidence} meta={data.evidenceRows.length ? evidenceMeta : ''}>
+					{#if data.evidenceRows.length}
+						<EvidenceGrid groups={data.evidenceRows} dark>
+							{#snippet card(group)}
+								<div class="ev-head">
+									<a class="ev-folio" href={link('/folio/' + folioSlug(group.folio))}>{group.folio}</a>
+									{#if group.rows.length > 1}<span class="ev-count">{group.rows.length}×</span>{/if}
+								</div>
+								{#if group.rows.length}
+									<ul class="ev-rows">
+										{#each group.rows as row, ri (ri)}
+											<li>
+												{#if row.label}<span class="ev-pos">{row.label}</span>{/if}
+												<span class="ev-text">{@html row.text}</span>
+												{#if row.agreed !== undefined}
+													<span class="ev-ratio" class:ev-ratio--ok={row.agreed === row.total}>{row.agreed}/{row.total}</span>
+												{/if}
+											</li>
+										{/each}
+									</ul>
+								{:else}
+									<p class="ev-membership">{tt('rulePage.membershipOnly')}</p>
+								{/if}
+							{/snippet}
+						</EvidenceGrid>
+					{/if}
 
-		{#if rule().tokens?.length}
-			<div class="token-row">
-				<span class="token-row-label">{tt('rulePage.tokens')}</span>
-				<div class="chip-row">
-					{#each rule().tokens as token (token)}
-						<LexiconButton eva={token} mono>{token}</LexiconButton>
-					{/each}
-				</div>
-			</div>
-		{/if}
-	</Section>
+					{#if data.manualEvidenceNote}
+						<div class="rule-prose rule-note">{@html linkRuleRefs(data.manualEvidenceNote, ruleHref, rule.id)}</div>
+					{/if}
+				</ToolPanel>
+			{/if}
 
-	<Section title={C.columns.syntax} position="left" tint={sectionTint().get('syntax')}>
-		<p>{@html parseSyntax(rule().syntax)}</p>
-	</Section>
-
-	{#if hasEvidence || data.manualEvidenceNote}
-		<Section title={evidenceTitle} position="left" tint={sectionTint().get('evidence')}>
-
-			{#if hasEvidence}
-				<EvidenceGrid groups={data.evidenceRows}>
-					{#snippet card(group)}
-						<div class="evidence-card-head">
-							<FolioButton folio={group.folio} mono>{group.folio}</FolioButton>
-							{#if group.rows.length > 1}<span class="evidence-count">{group.rows.length}×</span>{/if}
-						</div>
-						{#if group.rows.length}
-							<ul class="evidence-rows">
-								{#each group.rows as row, ri (ri)}
-									<li>
-										{#if row.label}<span class="ev-pos">{row.label}</span>{/if}
-										<span class="ev-text">{@html row.text}</span>
-										{#if row.agreed !== undefined}
-											<span class="ev-ratio" class:val-ok={row.agreed === row.total} class:val-partial={row.agreed !== row.total}>{row.agreed}/{row.total}</span>
-										{/if}
-									</li>
-								{/each}
-							</ul>
-						{:else}
-							<p class="evidence-membership">{tt('rulePage.membershipOnly')}</p>
-						{/if}
+			{#if data.citingLexicon.length}
+				<ToolPanel id="rule-citing" title={tt('rulePage.citingLexicon')} meta={tt('rulePage.entries', { n: data.citingLexicon.length })}>
+					{#snippet actions()}
+						<a class="panel-link" href={link('/lexicon?rule=' + encodeURIComponent(rule.id))}>{tt('rulePage.openInLexicon')}</a>
 					{/snippet}
-				</EvidenceGrid>
+					<ol class="cite-list">
+						{#each data.citingLexicon as e (e.eva)}
+							<li class="cite-item">
+								<a class="cite-row" class:cite-row--candidate={e.candidate} href={link('/lexicon/' + encodeURIComponent(e.eva))}>
+									<span class="cite-eva">{e.eva}</span>
+									<span class="cite-heb" dir="rtl" lang="he">{e.heb}</span>
+									<span class="cite-de">{e.de}</span>
+									<span class="cite-stars">{toStars(e.stars)}</span>
+								</a>
+							</li>
+						{/each}
+					</ol>
+				</ToolPanel>
 			{/if}
-
-			{#if data.manualEvidenceNote}
-				<p class="evidence-note">{@html data.manualEvidenceNote}</p>
-			{/if}
-		</Section>
-	{/if}
-
-	{#if data.citingLexicon?.length}
-		<Section title={tt('rulePage.citingLexicon')} position="left" tint={sectionTint().get('citing')}>
-			<div class="chip-row">
-				{#each data.citingLexicon as entry (entry.eva)}
-					<LexemPopover {entry} />
-				{/each}
-			</div>
-		</Section>
-	{/if}
-
-	<div class="content-width">
-		<PageNav prev={data.prev} next={data.next} />
-	</div>
-
-	{/if}
-</PageShell>
+	</ToolDossier>
+</ToolShell>
 
 <style>
-	.rule-id {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: 700;
-		letter-spacing: .04em;
-		color: var(--red);
-		margin: 0 0 .55rem;
+	/* ── Rule prose (syntax, notes) ───────────────────── */
+
+	.rule-prose {
+		font-size: var(--text-sm);
+		line-height: 1.65;
+		color: var(--dark-text);
+		overflow-wrap: anywhere;
+
+		& :global(strong) { font-weight: 600; }
+		& :global(em) { color: var(--dark-text); }
+
+		& :global(a.rule-ref) {
+			color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+			text-decoration: underline dotted;
+			text-underline-offset: 2px;
+
+			&:hover { color: var(--dark-text); }
+		}
 	}
 
-	.rule-focus {
-		font-family: var(--font-display);
-		font-style: italic;
-		font-size: var(--text-base);
-		color: var(--ink-l);
-		max-width: 42rem;
-		margin-bottom: 1rem;
-	}
-
-	.stars {
-		color: var(--ink-f);
-		letter-spacing: .04em;
+	.rule-note {
+		margin-top: .9rem;
+		padding-top: .7rem;
+		border-top: 1px dashed var(--dark-border);
 		font-size: var(--text-xs);
-
-		&.conf5 { color: var(--red-dk); }
+		color: var(--dark-text-dim);
 	}
 
-	.chip-row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .3rem;
-	}
+	/* ── Evidence cards ───────────────────────────────── */
 
-	.val-ok { color: var(--green); }
-	.val-partial { color: var(--gold); }
-
-	.token-row {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: .6rem;
-		margin-top: 1rem;
-	}
-
-	.token-row-label {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-		color: var(--ink-f);
-		white-space: nowrap;
-	}
-
-	.evidence-card-head {
+	.ev-head {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: .4rem;
 		margin-bottom: .4rem;
 		padding-bottom: .3rem;
-		border-bottom: 1px dashed var(--parch-dk);
+		border-bottom: 1px dashed var(--dark-border);
 	}
 
-	.evidence-count {
+	.ev-folio {
 		font-family: var(--font-mono);
 		font-size: var(--text-mono);
-		color: var(--ink-f);
-		white-space: nowrap;
+		font-weight: 600;
+		color: color-mix(in srgb, var(--gold) 60%, var(--dark-text));
+		text-decoration: none;
+
+		&:hover { color: var(--dark-text); }
 	}
 
-	.evidence-rows {
-		max-height: 8rem;
+	.ev-count {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: var(--dark-text-mid);
+	}
+
+	.ev-rows {
 		display: flex;
 		flex-direction: column;
 		gap: .3rem;
+		max-height: 8rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 		overflow-y: auto;
 
 		& li {
@@ -243,39 +194,115 @@
 	}
 
 	.ev-pos {
-		font-family: var(--font-mono);
-		color: var(--ink-f);
 		flex-shrink: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: var(--dark-text-mid);
 	}
 
 	.ev-text {
-		margin-top: .15rem;
 		flex: 1;
 		min-width: 0;
-		font-family: var(--font-serif);
-		color: var(--ink);
+		color: var(--dark-text-dim);
 	}
 
 	.ev-ratio {
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
 		flex-shrink: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
+
+		&.ev-ratio--ok { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
 	}
 
-	.evidence-membership {
+	.ev-membership {
 		margin: 0;
 		font-size: var(--text-xs);
-		color: var(--ink-f);
 		font-style: italic;
+		color: var(--dark-text-mid);
 	}
 
-	.evidence-note {
-		margin-top: .8rem;
-		padding-top: .6rem;
-		border-top: 1px dashed var(--parch-dk);
-		font-family: var(--font-serif);
+	/* ── Citing entries ───────────────────────────────── */
+
+	.panel-link {
+		font-family: var(--font-smallcaps);
 		font-size: var(--text-xs);
-		line-height: 1.55;
-		color: var(--ink);
+		letter-spacing: .06em;
+		color: color-mix(in srgb, var(--gold) 75%, var(--dark-text));
+		text-decoration: none;
+		white-space: nowrap;
+
+		&:hover { color: var(--dark-text); }
+	}
+
+	.cite-list {
+		max-height: 28rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		container-type: inline-size;
+	}
+
+	/* Off-screen rows skip layout and paint — R43 is cited by 400+ entries. */
+	.cite-item {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 2rem;
+
+		& + .cite-item { border-top: 1px solid color-mix(in srgb, var(--dark-border) 55%, transparent); }
+	}
+
+	.cite-row {
+		display: grid;
+		grid-template-columns: minmax(5.5rem, 9rem) minmax(4rem, 8rem) minmax(0, 1fr) 4.6rem;
+		align-items: baseline;
+		gap: .75rem;
+		padding: .3rem .5rem;
+		color: var(--dark-text-dim);
+		text-decoration: none;
+		transition: background var(--t-fast);
+
+		&:hover { background: color-mix(in srgb, var(--dark-text) 5%, transparent); }
+		&:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+		@container (max-width: 480px) {
+			grid-template-columns: minmax(5rem, 1fr) minmax(0, 1.4fr);
+
+			& .cite-heb, & .cite-stars { display: none; }
+		}
+	}
+
+	.cite-eva {
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		font-weight: 600;
+		color: color-mix(in srgb, var(--gold) 55%, var(--dark-text));
+		overflow-wrap: anywhere;
+
+		.cite-row--candidate & { font-weight: 400; color: var(--dark-text-dim); }
+	}
+
+	.cite-heb {
+		font-family: var(--font-hebrew);
+		font-size: var(--text-sm);
+		color: var(--dark-text);
+		text-align: right;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.cite-de {
+		font-size: var(--text-sm);
+		line-height: 1.35;
+		color: var(--dark-text);
+	}
+
+	.cite-stars {
+		font-size: var(--text-2xs);
+		letter-spacing: .05em;
+		color: color-mix(in srgb, var(--gold) 70%, var(--dark-text-mid));
+		white-space: nowrap;
 	}
 </style>

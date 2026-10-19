@@ -27,6 +27,43 @@ export function parseSyntax(syntax) {
 	return result;
 }
 
+/** Rule ids as they appear in rule prose: R40, R52a … */
+export const RULE_REF_RE = /\bR\d+[a-z]?\b/g;
+
+/**
+ * Rule ids mentioned in a rule text (HTML allowed), in order of first mention.
+ * @param {string | null | undefined} text
+ * @returns {string[]}
+ */
+export function ruleRefs(text) {
+	return [...new Set(String(text ?? '').replace(/<[^>]+>/g, ' ').match(RULE_REF_RE) ?? [])];
+}
+
+/**
+ * Turns rule ids mentioned in rule prose (HTML allowed) into links. Only text
+ * outside tags and outside existing links is touched; unknown ids and `selfId`
+ * stay plain text.
+ * @param {string | null | undefined} html
+ * @param {(id: string) => string | null} hrefFor link target, or null for ids that should stay plain
+ * @param {string} [selfId]
+ * @returns {string}
+ */
+export function linkRuleRefs(html, hrefFor, selfId = '') {
+	let inLink = 0;
+	return String(html ?? '').split(/(<[^>]+>)/).map((part) => {
+		if (part.startsWith('<')) {
+			if (/^<a[\s>]/i.test(part)) inLink++;
+			else if (/^<\/a>/i.test(part)) inLink = Math.max(0, inLink - 1);
+			return part;
+		}
+		if (inLink) return part;
+		return part.replace(RULE_REF_RE, (id) => {
+			const href = id === selfId ? null : hrefFor(id);
+			return href ? `<a class="rule-ref" href="${href}">${id}</a>` : id;
+		});
+	}).join('');
+}
+
 /**
  * Split a string on top-level "; " separators (semicolons not nested inside
  * parentheses) — same depth-tracking approach as parseSyntax(), but collects
