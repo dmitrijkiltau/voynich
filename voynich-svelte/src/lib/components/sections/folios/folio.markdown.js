@@ -27,11 +27,14 @@ export function slugToFolioId(slug) {
   return m ? `f${parseInt(m[1])}${m[2]}` : slug;
 }
 
-/** @param {string} slug e.g. "f1v" → "f001v" */
+/** @param {string} slug e.g. "f1v" → "f001v", "fros" → "fRos" */
 export function expandFolioSlug(slug) {
   const m = slug.match(/^f0*(\d+)(.*)$/);
-  if (!m) return slug;
-  return `f${m[1].padStart(3, '0')}${m[2]}`;
+  if (m) return `f${m[1].padStart(3, '0')}${m[2]}`;
+  // Non-numeric page IDs ("fRos"): resolve to the JSON file name case-insensitively.
+  const suffix = `/${slug.toLowerCase()}.json`;
+  const key = Object.keys(_folioModules).find(k => k.toLowerCase().endsWith(suffix));
+  return key ? key.slice(key.lastIndexOf('/') + 1, -'.json'.length) : slug;
 }
 
 /** @param {string} folioId @param {any} data */

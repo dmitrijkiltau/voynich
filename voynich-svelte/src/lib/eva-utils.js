@@ -15,6 +15,21 @@ export function folioSlug(pageId) {
 	return m ? `${m[1]}${m[2].padStart(3, '0')}${m[3]}` : pageId;
 }
 
+// Page IDs without a leaf number, mapped to the first leaf side they cover
+// ("fRos" spans f85v + f86r), so numeric sorting and range grouping place them correctly.
+/** @type {Record<string, string>} */
+const FOLIO_SORT_ALIASES = { fRos: 'f85v' };
+
+/**
+ * Leaf-numbered stand-in for a page ID, for sorting/grouping only — never for links or lookups.
+ * E.g. "fRos" -> "f85v"; all other IDs are returned unchanged.
+ * @param {string} pageId
+ * @returns {string}
+ */
+export function folioSortId(pageId) {
+	return FOLIO_SORT_ALIASES[pageId] ?? pageId;
+}
+
 // ── Rich token parser ──────────────────────────────────────────────────────
 
 /**
@@ -605,12 +620,10 @@ export function findQuire(folioId, folioPages) {
  * Build a voynich.nu transliteration URL for a folio.
  * @param {string} pageId
  * @param {string} quire
- * @returns {string|null}
+ * @returns {string}
  */
 export function trUrl(pageId, quire) {
-	const m = pageId.match(/^f(\d+)(.*)$/);
-	if (!m) return null;
-	return `https://voynich.nu/${quire}/f${m[1].padStart(3, '0')}${m[2]}_tr.txt`;
+	return `https://voynich.nu/${quire}/${folioSlug(pageId)}_tr.txt`;
 }
 
 /**

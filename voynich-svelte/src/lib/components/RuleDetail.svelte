@@ -63,7 +63,7 @@
    * @returns {{ folio: string | null, text: string }}
    */
   function parseCitationFolio(citation) {
-    const m = citation.match(/^(f\d+[rv]):\s*([\s\S]*)/);
+    const m = citation.match(/^(f\d+[rv]\d*|fRos):\s*([\s\S]*)/);
     if (m) return { folio: m[1], text: m[2] };
     return { folio: null, text: citation };
   }

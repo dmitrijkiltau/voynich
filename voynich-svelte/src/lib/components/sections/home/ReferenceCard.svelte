@@ -26,7 +26,7 @@
 	 * @returns {{ folio: string, phrase: string }}
 	 */
 	function splitFolioPart(part) {
-		const m = part.trim().match(/^(f\d+[a-z]?\d*)(.*)$/i);
+		const m = part.trim().match(/^(f\d+[a-z]?\d*|fRos)(.*)$/i);
 		return m ? { folio: m[1], phrase: m[2].trim() } : { folio: '', phrase: part.trim() };
 	}
 </script>

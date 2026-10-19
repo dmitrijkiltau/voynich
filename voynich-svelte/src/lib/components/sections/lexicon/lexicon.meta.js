@@ -8,7 +8,7 @@
 import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
-import { deriveParagraphInfo, tokenSigners, boundaryFlags } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, tokenSigners, boundaryFlags, folioSortId } from '$lib/eva-utils.js';
 import { stripPrefixes, checkR41, classifyR41Prefix, BANK_CLUSTERS } from '../home/gibberish.utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
@@ -451,7 +451,7 @@ for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
 
 /** Extended sort key: handles multi-page suffixes (f67r1, f67r2 …) and places non-numeric IDs last. */
 function _extFolioOrder(/** @type {string} */ id) {
-	const m = id.match(/^f(\d+)([rv])(\d*)$/);
+	const m = folioSortId(id).match(/^f(\d+)([rv])(\d*)$/);
 	if (!m) return 999999;
 	return parseInt(m[1]) * 10000 + (m[2] === 'r' ? 0 : 5000) + parseInt(m[3] || '0');
 }
@@ -476,8 +476,8 @@ export function buildFolioRangeStr(/** @type {string[]} */ ids) {
 	for (let i = 1; i < ids.length; i++) {
 		const prev = ids[i - 1];
 		const curr = ids[i];
-		const pn = parseInt((prev.match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
-		const cn = parseInt((curr.match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
+		const pn = parseInt((folioSortId(prev).match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
+		const cn = parseInt((folioSortId(curr).match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
 		if (!isNaN(pn) && !isNaN(cn) && cn <= pn + 1) {
 			run.push(curr);
 		} else {
@@ -501,7 +501,7 @@ export function buildFolioRangeStr(/** @type {string[]} */ ids) {
 
 /** Sort key for folio IDs: f1r < f1v < f2r < f2v … */
 function folioOrder(/** @type {string} */ id) {
-	const m = id.match(/^f(\d+)([rv])/);
+	const m = folioSortId(id).match(/^f(\d+)([rv])/);
 	return m ? parseInt(m[1]) * 2 + (m[2] === 'r' ? 0 : 1) : 9999;
 }
 
@@ -839,7 +839,7 @@ export function countBankClusterOccurrences() {
 	return total;
 }
 
-const FOLIO_CITATION_RE = /^(f\d{3}[rv]\d*)\b/;
+const FOLIO_CITATION_RE = /^(f\d{3}[rv]\d*|fRos)\b/;
 
 /**
  * Extracts the distinct folio IDs cited in a rule's `notes` string

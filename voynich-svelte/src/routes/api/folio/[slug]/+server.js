@@ -9,6 +9,9 @@ const _folioModules = /** @type {Record<string, any>} */ (
 	import.meta.glob('../../../../lib/folios/*.json', { eager: true })
 );
 
+// Slugs are matched case-insensitively ("fros" → fRos.json).
+const _folioModulesByKey = new Map(Object.entries(_folioModules).map(([k, mod]) => [k.toLowerCase(), mod]));
+
 /**
  * Consensus paragraphs, each token enriched with its presence-based agreement:
  * `signers` (siglen reading it), `agreedCount` and `citable` (strict majority,
@@ -62,7 +65,7 @@ export function GET({ params }) {
 	}
 
 	const key = `../../../../lib/folios/${folioSlug(slug)}.json`;
-	const mod = _folioModules[key];
+	const mod = _folioModulesByKey.get(key);
 	if (!mod) {
 		return json({ error: 'not found' }, { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
 	}
