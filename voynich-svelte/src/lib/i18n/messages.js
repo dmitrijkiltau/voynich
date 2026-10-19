@@ -275,7 +275,7 @@ export const MESSAGES = {
 	'lexPage.match.contains': { en: 'contains', de: 'Enthält' },
 	'lexPage.showInLexicon': { en: 'Show in lexicon', de: 'Im Lexikon zeigen' },
 	'lexPage.concordance': { en: 'Concordance', de: 'Konkordanz' },
-	'lexPage.concordanceIntro': { en: 'Every consensus-transcription line containing the word, in corpus order. The locus opens the folio with its consensus transcription.', de: 'Jede Zeile der Konsens-Transkription mit diesem Wort, in Korpusreihenfolge. Der Lokus öffnet das Folio mit seiner Konsens-Transkription.' },
+	'lexPage.concordanceIntro': { en: 'Every consensus-transcription line containing the word, in corpus order. The locus opens the folio at that line of its consensus transcription.', de: 'Jede Zeile der Konsens-Transkription mit diesem Wort, in Korpusreihenfolge. Der Lokus öffnet das Folio an dieser Zeile seiner Konsens-Transkription.' },
 	'lexPage.concordanceCount': { en: '{n} occurrences', de: '{n} Vorkommen' },
 	'lexPage.concordanceCapped': { en: 'first {shown} of {n} occurrences', de: 'erste {shown} von {n} Vorkommen' },
 	'lexPage.showMore': { en: 'Show {n} more', de: '{n} weitere zeigen' },

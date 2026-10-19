@@ -128,6 +128,14 @@
 
 	/** @param {string} folio */
 	const folioHref = (folio) => link('/folio/' + folioSlug(folio));
+
+	/**
+	 * Folio page with the consensus transcription open, scrolled to the line
+	 * (#locus-…) and the word marked in it (see ConsensusOverlay).
+	 * @param {{ folio: string, locus: string }} row
+	 */
+	const lineHref = (row) =>
+		`${folioHref(row.folio)}?consensus=1&word=${encodeURIComponent(data.entry.eva)}#locus-${encodeURIComponent(row.locus)}`;
 </script>
 
 <svelte:head>
@@ -186,7 +194,7 @@
 				<ol class="kwic">
 					{#each concordanceRows as row, i (i)}
 						<li class="kwic-row">
-							<a class="kwic-locus" href={folioHref(row.folio) + '?consensus=1'}>{row.folio} <span>{row.locus}</span></a>
+							<a class="kwic-locus" href={lineHref(row)}>{row.folio} <span>{row.locus}</span></a>
 							<span class="kwic-left">{row.left}</span>
 							<span class="kwic-key">{entry.eva}</span>
 							<span class="kwic-right">{row.right}</span>
