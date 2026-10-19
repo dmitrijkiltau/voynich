@@ -1,9 +1,8 @@
 <script>
   import { RULES } from '$lib';
-  import { ruleCards } from '$lib/rule-cards.svelte.js';
   import { page } from '$app/stores';
   import Button from './Button.svelte';
-  import { link } from '$lib/i18n/locale.svelte.js';
+  import { link, tt } from '$lib/i18n/locale.svelte.js';
   import { canonicalize } from '$lib/i18n/link.js';
   import Popover from './Popover.svelte';
   import RuleDetail from './RuleDetail.svelte';
@@ -31,17 +30,18 @@
   let popoverRef = $state();
 
   /**
+   * On the grammar pages the chip navigates; everywhere else a click toggles the
+   * popover (touch devices have no hover), whose link leads to the full rule.
    * @param {{ preventDefault: () => void; }} e
    */
   function handleClick(e) {
     if (path.startsWith('/grammar') || !rule) return;
     e.preventDefault();
-    if (isFolioRoute) ruleCards.open(rule);
   }
 </script>
 
 {#if rule}
-  <Popover hover={true} clickToggle={!isFolioRoute} bind:this={popoverRef}>
+  <Popover hover={true} clickToggle={true} bind:this={popoverRef}>
     {#snippet trigger()}
       <Button {href} variant="filled" tone="danger" mono onclick={handleClick} class="btn--rule">
         {@render children()}
@@ -52,6 +52,7 @@
       {#if note}
         <span class="rule-popover-note">{note}</span>
       {/if}
+      <a class="rule-popover-link" {href} onclick={() => popoverRef?.hide()}>{tt('ruleDetail.full')}</a>
     {:else}
       <RuleDetail {rule} standalone={false} onNavigate={() => popoverRef?.hide()} />
     {/if}
@@ -80,5 +81,18 @@
     color: var(--ink-f);
     font-style: italic;
     line-height: 1.4;
+  }
+
+  .rule-popover-link {
+    display: inline-block;
+    margin-top: .45rem;
+    font-family: var(--font-smallcaps);
+    font-size: var(--text-xs);
+    letter-spacing: .06em;
+    color: var(--red);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible { text-decoration: underline; }
   }
 </style>

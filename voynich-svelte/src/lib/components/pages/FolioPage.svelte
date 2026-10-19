@@ -6,14 +6,12 @@
   import { deriveStatus } from '$lib/eva-utils.js';
   import { link, tt } from '$lib/i18n/locale.svelte.js';
   import { lexiconCards } from '$lib/lexicon-cards.svelte.js';
-  import { ruleCards } from '$lib/rule-cards.svelte.js';
   import Button from '$lib/components/Button.svelte';
   import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
   import { folioImageName } from '$lib/components/sections/folios/folio.data.js';
   import LexiconOverlay from '$lib/components/sections/folios/LexiconOverlay.svelte';
-  import RuleOverlay from '$lib/components/sections/folios/RuleOverlay.svelte';
 
   /**
    * @typedef {{ href: string, label: string }} NavLink
@@ -36,7 +34,6 @@
   const CASCADE_STEPS = 6;
   const CASCADE_OFFSET = 26;
   const LEXICON_CARD_ORIGIN = { left: 440, top: 110 };
-  const RULE_CARD_ORIGIN = { left: 520, top: 260 };
 
   // Keep in sync with the compact breakpoint in the component styles. On compact
   // screens the details leave the pan layer and follow the viewer in page flow.
@@ -82,13 +79,12 @@
     }
   }
 
-  /* ── Lexicon / rule cards ────────────── */
+  /* ── Lexicon cards ───────────────────── */
 
   // Unpinned cards belong to the folio they were opened on.
   $effect(() => {
     void data.folioId;
     lexiconCards.pruneUnpinned();
-    ruleCards.pruneUnpinned();
   });
 
   /**
@@ -163,17 +159,6 @@
     onTogglePin={() => lexiconCards.togglePin(card.id)}
   />
 {/each}
-
-{#each ruleCards.all as card, i (card.id)}
-  <RuleOverlay
-    rule={card.entry}
-    pinned={card.pinned}
-    defaultPosition={cascade(i, RULE_CARD_ORIGIN)}
-    onClose={() => ruleCards.close(card.id)}
-    onTogglePin={() => ruleCards.togglePin(card.id)}
-  />
-{/each}
-
 <style>
   .folio-page {
     display: grid;

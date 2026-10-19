@@ -197,8 +197,6 @@ export const MESSAGES = {
 	'overlay.consensus.openTranslator': { en: 'Open in translation tool', de: 'Im Übersetzungstool öffnen' },
 	'overlay.consensus.empty': { en: 'No transcription data available.', de: 'Keine Transkriptionsdaten vorhanden.' },
 	'overlay.lexicon.aria': { en: 'Lexicon: {eva}', de: 'Lexikon: {eva}' },
-	'overlay.rule.title': { en: 'Rule', de: 'Regel' },
-	'overlay.rule.aria': { en: 'Rule: {id}', de: 'Regel: {id}' },
 	'overlay.pin': { en: 'Pin', de: 'Anheften' },
 	'overlay.unpin': { en: 'Unpin', de: 'Lösen' },
 	'overlay.pin.aria': { en: 'Pin card', de: 'Karte anheften' },
