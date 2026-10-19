@@ -2,7 +2,6 @@
   import Button from '$lib/components/Button.svelte';
   import { tt } from '$lib/i18n/locale.svelte.js';
 
-  const TILT_MAX = 6;
   const VIEWPORT_MARGIN = 8;
 
   /**
@@ -15,7 +14,6 @@
    *   header?: import('svelte').Snippet,
    *   children: import('svelte').Snippet,
    *   class?: string,
-   *   tilt?: boolean,
    *   persistSize?: boolean,
    *   theme?: 'light' | 'dark',
    * }}
@@ -29,7 +27,6 @@
     header,
     children,
     class: className = '',
-    tilt = false,
     persistSize = false,
     theme = 'light',
   } = $props();
@@ -123,44 +120,15 @@
       catch { /* silent */ }
     }
   }
-
-  let tiltX = $state(0);
-  let tiltY = $state(0);
-  let glowX = $state(50);
-  let glowY = $state(50);
-
-  /** @param {PointerEvent} e */
-  function onTiltMove(e) {
-    if (!dialogEl || e.pointerType === 'touch') return;
-    const rect = dialogEl.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    tiltX = (.5 - py) * TILT_MAX * 2;
-    tiltY = (px - .5) * TILT_MAX * 2;
-    glowX = px * 100;
-    glowY = py * 100;
-  }
-
-  function resetTilt() {
-    tiltX = 0;
-    tiltY = 0;
-  }
 </script>
 
 <dialog
   bind:this={dialogEl}
   class="app-dialog {className}"
   class:dragging={isDragging}
-  class:tilt-enabled={tilt}
   class:app-dialog--dark={theme === 'dark'}
   onclose={onClose}
   aria-label={ariaLabel}
-  style:--rx="{tiltX}deg"
-  style:--ry="{tiltY}deg"
-  style:--gx="{glowX}%"
-  style:--gy="{glowY}%"
-  onpointermove={tilt ? onTiltMove : undefined}
-  onpointerleave={tilt ? resetTilt : undefined}
 >
   <div class="dlg-header" role="group" onpointerdown={startDrag} onpointermove={onDrag} onpointerup={endDrag} onpointercancel={endDrag}>
     <span class="dlg-title">{title}</span>
@@ -206,27 +174,6 @@
     &.dragging {
       cursor: grabbing;
       user-select: none;
-    }
-
-    &.tilt-enabled {
-      background:
-        radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--gold) 12%, transparent) 0%, transparent 65%),
-        var(--parch);
-      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transform-style: preserve-3d;
-      transition: opacity var(--t-slow) ease, scale var(--t-slow) ease, transform var(--t-fast) ease, box-shadow var(--t-fast) ease, overlay var(--t-slow) allow-discrete, display var(--t-slow) allow-discrete;
-
-      &:hover {
-        box-shadow: var(--shadow-xl), 0 2px 40px color-mix(in srgb, var(--gold) 12%, transparent);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        transform: none !important;
-      }
-
-      @media (pointer: coarse) {
-        transform: none;
-      }
     }
 
     &.app-dialog--dark {
