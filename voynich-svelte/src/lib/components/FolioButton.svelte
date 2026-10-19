@@ -1,6 +1,7 @@
 <script>
   import { folioSlug } from '$lib/eva-utils.js';
   import Button from './Button.svelte';
+  import { link } from '$lib/i18n/locale.svelte.js';
 
   /**
    * @type {{
@@ -16,6 +17,6 @@
   } = $props();
 </script>
 
-<Button href={'/folio/' + folioSlug(folio)} variant="ghost" {mono}>
+<Button href={link('/folio/' + folioSlug(folio))} variant="ghost" {mono}>
   {@render children()}
 </Button>

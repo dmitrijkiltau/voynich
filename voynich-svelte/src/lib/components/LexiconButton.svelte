@@ -1,5 +1,6 @@
 <script>
   import Button from './Button.svelte';
+  import { link } from '$lib/i18n/locale.svelte.js';
 
   /**
    * @type {{
@@ -15,6 +16,6 @@
   } = $props();
 </script>
 
-<Button href={'/lexikon/' + encodeURIComponent(eva)} variant="ghost" {mono}>
+<Button href={link('/lexicon/' + encodeURIComponent(eva))} variant="ghost" {mono}>
   {@render children()}
 </Button>

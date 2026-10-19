@@ -8,7 +8,7 @@
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
 	let { onStatus } = $props();
@@ -84,7 +84,7 @@
 										<span class="ac-row">
 											{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
 												<a
-													href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+													href={link('/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1')))}
 													class="ac-badge"
 													class:ac-pass={r.pass === true}
 													class:ac-fail={r.pass === false}
@@ -129,7 +129,7 @@
 										<span class="ac-row">
 											{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
 												<a
-													href={'/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1'))}
+													href={link('/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]).*/, '$1')))}
 													class="ac-badge"
 													class:ac-pass={r.pass === true}
 													class:ac-fail={r.pass === false}

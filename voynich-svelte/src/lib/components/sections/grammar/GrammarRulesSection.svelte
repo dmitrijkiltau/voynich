@@ -3,8 +3,11 @@
 	import Button from '$lib/components/Button.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import RuleCard from './RuleCard.svelte';
-	import { GRAMMAR_RULES_CONTENT as C } from './grammar-rules.content.js';
+	import { grammarRulesContent } from './grammar-rules.content.js';
 	import { CORPUS_CHIPS } from './grammar.meta.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+
+	const C = $derived(grammarRulesContent(getLocale()));
 
 	const STAR_OPTIONS = [...new Set(RULES.map(r => r.confidenceStars))].sort((a, b) => a - b);
 

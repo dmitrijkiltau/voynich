@@ -3,7 +3,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import { isConf5, toStars } from '$lib';
 	import { folioSlug } from '$lib/eva-utils.js';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/**
 	 * Anchored reference sequence card — used by ReferencesSection for both
@@ -38,7 +38,7 @@
 				{@const sp = splitFolioPart(part)}
 				{#if i > 0}<span class="ref-folio-sep">/</span>{/if}
 				{#if sp.folio}
-					<a class="ref-folio-link" href={`/folio/${folioSlug(sp.folio)}?consensus=1`} title={tt('references.consensusTip', { folio: sp.folio })}>{sp.folio}</a>
+					<a class="ref-folio-link" href={link(`/folio/${folioSlug(sp.folio)}?consensus=1`)} title={tt('references.consensusTip', { folio: sp.folio })}>{sp.folio}</a>
 				{/if}
 				{#if sp.phrase}<span class="ref-folio-phrase">{sp.phrase}</span>{/if}
 			{/each}

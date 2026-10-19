@@ -3,6 +3,8 @@
   import { ruleCards } from '$lib/rule-cards.svelte.js';
   import { page } from '$app/stores';
   import Button from './Button.svelte';
+  import { link } from '$lib/i18n/locale.svelte.js';
+  import { canonicalize } from '$lib/i18n/link.js';
   import Popover from './Popover.svelte';
   import RuleDetail from './RuleDetail.svelte';
 
@@ -20,7 +22,10 @@
   } = $props();
 
   const rule = $derived(RULES.find(r => r.id === id));
-  const isFolioRoute = $derived($page.url.pathname.startsWith('/folio/'));
+  // Canonical (English, unprefixed) path, so the checks hold on /de/… routes too.
+  const path = $derived(canonicalize($page.url.pathname));
+  const isFolioRoute = $derived(path.startsWith('/folio/'));
+  const href = $derived(link('/grammar/' + id));
 
   /** @type {Popover | undefined} */
   let popoverRef = $state();
@@ -29,7 +34,7 @@
    * @param {{ preventDefault: () => void; }} e
    */
   function handleClick(e) {
-    if ($page.url.pathname.startsWith('/grammatik') || !rule) return;
+    if (path.startsWith('/grammar') || !rule) return;
     e.preventDefault();
     if (isFolioRoute) ruleCards.open(rule);
   }
@@ -38,7 +43,7 @@
 {#if rule}
   <Popover hover={true} clickToggle={!isFolioRoute} bind:this={popoverRef}>
     {#snippet trigger()}
-      <Button href={'/grammatik/' + id} variant="filled" tone="danger" mono onclick={handleClick} class="btn--rule">
+      <Button {href} variant="filled" tone="danger" mono onclick={handleClick} class="btn--rule">
         {@render children()}
       </Button>
     {/snippet}
@@ -52,7 +57,7 @@
     {/if}
   </Popover>
 {:else}
-  <Button href={'/grammatik/' + id} variant="filled" tone="danger" mono class="btn--rule">
+  <Button {href} variant="filled" tone="danger" mono class="btn--rule">
     {@render children()}
   </Button>
 {/if}

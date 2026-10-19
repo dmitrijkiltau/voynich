@@ -70,6 +70,8 @@ export const MESSAGES = {
 	'common.close': { en: 'Close', de: 'Schließen' },
 	'common.loading': { en: 'Loading…', de: 'Lade …' },
 	'common.lexicon': { en: 'Lexicon', de: 'Lexikon' },
+	'common.folio': { en: 'Folio', de: 'Folio' },
+	'common.folios': { en: 'Folios', de: 'Folios' },
 
 	// ── Context panel ────────────────────────────────────────────
 	'contextPanel.aria': { en: 'Context panel', de: 'Kontext-Panel' },
@@ -215,11 +217,13 @@ export const MESSAGES = {
 	'lexPage.candidate': { en: 'Candidate', de: 'Kandidat' },
 	'lexPage.notFound': { en: 'Lexem not found', de: 'Lexem nicht gefunden' },
 	'lexPage.notFoundBody': { en: 'This entry does not exist in the lexicon.', de: 'Dieser Eintrag existiert nicht im Lexikon.' },
+	'lexPage.notFoundId': { en: 'Lexeme "{eva}" not found', de: 'Lexem „{eva}“ nicht gefunden' },
 	'lexPage.meta.title': { en: '{eva} — Lexicon · {brand} {version}', de: '{eva} — Lexikon · {brand} {version}' },
 	'lexPage.meta.desc': { en: 'Lexicon entry {eva}: {de} — Hebrew {heb}', de: 'Lexikon-Eintrag {eva}: {de} — Hebräisch {heb}' },
 	'lexPage.confidence': { en: 'Confidence', de: 'Konfidenz' },
 	'lexPage.anchorFolio': { en: 'Anchor folio', de: 'Anker-Folio' },
 	'lexPage.typeI': { en: 'Type-I backtest', de: 'Typ-I-Backtest' },
+	'lexPage.anchorBadge': { en: 'Anchor I', de: 'Anker I' },
 	'lexPage.uncertain': { en: 'uncertain', de: 'unsicher' },
 	'lexPage.opACandidate': { en: 'OP-A candidate', de: 'OP-A-Kandidat' },
 	'lexPage.opACandidateTitle': { en: 'Margin-artifact candidate — see OP-A', de: 'Randartefakt-Kandidat — siehe OP-A' },
@@ -263,6 +267,7 @@ export const MESSAGES = {
 	'lexPage.sharedPrefixes': { en: 'Shared prefixes', de: 'Gemeinsame Präfixe' },
 	'lexPage.sharedSuffixes': { en: 'Shared suffixes', de: 'Gemeinsame Suffixe' },
 	'lexPage.totalSupport': { en: 'Total support', de: 'Gesamt-Support' },
+	'lexPage.branchingFactor': { en: 'Branching factor', de: 'Verzweigungsfaktor' },
 	'lexPage.note': { en: 'Note', de: 'Anmerkung' },
 	'lexPage.alias': { en: 'Alias', de: 'Alias' },
 	'lexPage.aliasOf': { en: 'Alias of', de: 'Alias von' },
@@ -283,6 +288,22 @@ export const MESSAGES = {
 	'lexPage.match.prefix': { en: 'prefix', de: 'Präfix' },
 	'lexPage.match.contains': { en: 'contains', de: 'Enthält' },
 	'lexPage.minOccurrences': { en: 'Minimum count', de: 'Mindestanzahl' },
+
+	// ── Grammar rule page ────────────────────────────────────────
+	'rulePage.kicker': { en: 'Rule', de: 'Regel' },
+	'rulePage.notFound': { en: 'Rule not found', de: 'Regel nicht gefunden' },
+	'rulePage.notFoundId': { en: 'Rule "{id}" not found', de: 'Regel „{id}“ nicht gefunden' },
+	'rulePage.meta.title': { en: '{id} — Grammar · {brand} {version}', de: '{id} — Grammatik · {brand} {version}' },
+	'rulePage.meta.desc': { en: 'Grammar rule {id}: {focus}', de: 'Grammatikregel {id}: {focus}' },
+	'rulePage.citation': { en: 'citation', de: 'Beleg' },
+	'rulePage.citations': { en: 'citations', de: 'Belege' },
+	'rulePage.citationsLabel': { en: 'Citations', de: 'Belege' },
+	'rulePage.r43Title': { en: 'Multiple attestation (≥ 2 folios)', de: 'Mehrfachbeleg (≥ 2 Folios)' },
+	'rulePage.validated': { en: 'Validated', de: 'Validiert' },
+	'rulePage.candidate': { en: 'Candidate', de: 'Kandidat' },
+	'rulePage.tokens': { en: 'Diagnostic tokens', de: 'Diagnostische Tokens' },
+	'rulePage.membershipOnly': { en: 'occurrence only', de: 'nur Vorkommen' },
+	'rulePage.citingLexicon': { en: 'Cited in the lexicon', de: 'Zitiert im Lexikon' },
 
 	// ── Frequency section / panel ────────────────────────────────
 	'freq.title': { en: 'Frequencies', de: 'Häufigkeiten' },

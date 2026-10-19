@@ -2,6 +2,7 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import { toStars } from '$lib';
 	import { parseSyntax } from './grammar.meta.js';
+	import { link } from '$lib/i18n/locale.svelte.js';
 
 	/**
 	 * @type {{
@@ -17,7 +18,7 @@
 <div class="rule-tile" role="article">
 	<div class="rule-strip">
 		<div class="rule-strip-left">
-			<a class="rule-id-chip" href="/grammatik/{rule.id}">{rule.id}</a>
+			<a class="rule-id-chip" href={link('/grammar/' + rule.id)}>{rule.id}</a>
 			{#if rule.corpus}<Chip corpus={rule.corpus}>{rule.corpus}</Chip>{/if}
 			{#if rule.status === 'kandidat'}<Chip variant="gold">Kandidat</Chip>{/if}
 		</div>
