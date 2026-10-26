@@ -5,17 +5,22 @@
 	import ToolShell from '$lib/components/ToolShell.svelte';
 	import LexiconBrowserSection from '$lib/components/sections/lexicon/LexiconBrowserSection.svelte';
 	import FrequencySection from '$lib/components/sections/lexicon/FrequencySection.svelte';
+	import GlyphPositionSection from '$lib/components/sections/lexicon/GlyphPositionSection.svelte';
 	import { lexiconContent } from '$lib/components/sections/lexicon/lexicon.content.js';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 
 	const S = $derived(getStats(getLocale()));
 	const C = $derived(lexiconContent(getLocale()));
 
-	/** `?view=frequencies` switches to the corpus frequency tables; the entry browser is the default. */
-	const view = $derived(page.url.searchParams.get('view') === 'frequencies' ? 'frequencies' : 'entries');
+	const VIEWS = /** @type {const} */ (['entries', 'frequencies', 'positions']);
+
+	/** `?view=frequencies` / `?view=positions` switch to the corpus statistics; the entry browser is the default. */
+	const view = $derived(VIEWS.find((v) => v === page.url.searchParams.get('view')) ?? 'entries');
 
 	/** Search toolbar supplied by the browser, rendered in the bar. @type {import('svelte').Snippet | undefined} */
 	let toolbar = $state();
+	/** Filter controls supplied by the glyph position view, rendered in the bar. @type {import('svelte').Snippet | undefined} */
+	let positionsToolbar = $state();
 </script>
 
 <svelte:head>
@@ -27,8 +32,10 @@
 	<nav class="lx-views" aria-label={C.views.label}>
 		<a href={link('/lexicon')} aria-current={view === 'entries' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.entries}</a>
 		<a href={link('/lexicon?view=frequencies')} aria-current={view === 'frequencies' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.frequencies}</a>
+		<a href={link('/lexicon?view=positions')} aria-current={view === 'positions' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.positions}</a>
 	</nav>
 	{#if view === 'entries'}{@render toolbar?.()}{/if}
+	{#if view === 'positions'}{@render positionsToolbar?.()}{/if}
 {/snippet}
 
 <ToolShell
@@ -38,8 +45,10 @@
 >
 	{#if view === 'entries'}
 		<LexiconBrowserSection bind:toolbar onInsert={evaBar.insert} />
-	{:else}
+	{:else if view === 'frequencies'}
 		<FrequencySection />
+	{:else}
+		<GlyphPositionSection bind:toolbar={positionsToolbar} />
 	{/if}
 </ToolShell>
 

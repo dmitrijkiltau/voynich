@@ -345,6 +345,43 @@ export const MESSAGES = {
 	'freq.meta.asSuffix': { en: '{n} as suffix', de: '{n} als Suffix' },
 	'freq.meta.asWord': { en: '{n} as word', de: '{n} als Wort' },
 
+	// ── Glyph position section ───────────────────────────────────
+	'pos.title': { en: 'Where EVA glyphs occur within words', de: 'Wo EVA-Glyphen im Wort stehen' },
+	'pos.intro': {
+		en: 'Position profile of every glyph from the beginning to the end of the word. Each panel is scaled to its own peak: height shows relative position, colour the glyph\'s overall frequency.',
+		de: 'Positionsprofil jeder Glyphe vom Wortanfang bis zum Wortende. Jedes Panel ist auf sein eigenes Maximum skaliert: Die Höhe zeigt die relative Position, die Farbe die Gesamthäufigkeit der Glyphe.',
+	},
+	'pos.length': { en: 'Word length:', de: 'Wortlänge:' },
+	'pos.length.all': { en: 'All', de: 'Alle' },
+	'pos.length.hint': { en: '{n} words with {len} glyphs', de: '{n} Wörter mit {len} Glyphen' },
+	'pos.lang': { en: 'Currier language:', de: 'Currier-Sprache:' },
+	'pos.lang.all': { en: 'A + B', de: 'A + B' },
+	'pos.uncertain': { en: 'Include uncertain readings', de: 'Unsichere Lesungen einbeziehen' },
+	'pos.summary': { en: '{words} words · {glyphs} glyphs', de: '{words} Wörter · {glyphs} Glyphen' },
+	'pos.occurrences': { en: '{n} occurrences', de: '{n} Vorkommen' },
+	'pos.axis.start': { en: 'Beginning', de: 'Anfang' },
+	'pos.axis.end': { en: 'End', de: 'Ende' },
+	'pos.axis.slot': { en: 'Glyph {i}', de: 'Glyphe {i}' },
+	'pos.bin': { en: '{glyph} · position {i}/{bins}: {n} ({pct} %)', de: '{glyph} · Position {i}/{bins}: {n} ({pct} %)' },
+	'pos.chartLabel': {
+		en: 'Position profile of {glyph}: {n} occurrences, {share} % of all glyphs',
+		de: 'Positionsprofil von {glyph}: {n} Vorkommen, {share} % aller Glyphen',
+	},
+	'pos.legend': { en: 'Colour = overall glyph frequency', de: 'Farbe = Gesamthäufigkeit der Glyphe' },
+	'pos.empty': { en: 'No words match the current filter.', de: 'Keine Wörter für den aktuellen Filter.' },
+	'pos.note.position': {
+		en: 'Position = glyph index / (word length − 1), binned into {bins} equal intervals; first and last glyph map to the endpoints, single-glyph words to the middle. A single word length shows one bin per glyph slot. Every word occurrence counts — word types are not deduplicated.',
+		de: 'Position = Glyphenindex / (Wortlänge − 1), aufgeteilt in {bins} gleiche Intervalle; erste und letzte Glyphe liegen an den Endpunkten, Ein-Glyphen-Wörter in der Mitte. Eine einzelne Wortlänge zeigt eine Spalte je Glyphenplatz. Jedes Wortvorkommen zählt — Wortformen werden nicht dedupliziert.',
+	},
+	'pos.note.groups': {
+		en: 'Glyph groups cfh, ckh, cph, cth, ch and sh use longest match; all other letters count separately. This is a counting convention, not a decipherment. Source: consensus reading of all transcriptions in the folio data.',
+		de: 'Die Glyphengruppen cfh, ckh, cph, cth, ch und sh werden per längster Übereinstimmung gezählt, alle anderen Buchstaben einzeln. Das ist eine Zählkonvention, keine Entzifferung. Quelle: Konsenslesung aller Transkriptionen der Folio-Daten.',
+	},
+	'pos.note.font': {
+		en: 'Glyph font: EVA Hand 1, © Gabriel Landini 1998.',
+		de: 'Glyphen-Schrift: EVA Hand 1, © Gabriel Landini 1998.',
+	},
+
 	// ── References section ───────────────────────────────────────
 	'references.consensusTip': { en: 'Folio {folio} — open consensus transcription', de: 'Folio {folio} — Konsenstranskription öffnen' },
 

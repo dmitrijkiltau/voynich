@@ -53,6 +53,7 @@
   --font-hebrew:    'Noto Serif Hebrew', serif;
   --font-mono:      'JetBrains Mono', ui-monospace, monospace;
   --font-ui:        'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-voynich:   'EVA Hand 1', 'JetBrains Mono', monospace; /* expects lowercase EVA, see toVoynichFont() */
 
   /* code block syntax highlighting (dark ink surface) */
   --tok-key:   #a3b8c2;  /* keys */
@@ -87,6 +88,15 @@
   --dark-text:     #e8dcc7; /* ink.light */
   --dark-text-dim: #a3927d; /* ink.muted */
   --dark-text-mid: #8a7d66;
+
+  /* sequential heat ramp on dark surfaces (low → high), lightness rises monotonically */
+  --heat-1: #874034;
+  --heat-2: #a2452c;
+  --heat-3: #bf532a;
+  --heat-4: #d66c2d;
+  --heat-5: #e48c3a;
+  --heat-6: #edb158;
+  --heat-7: #f4d690;
 
   /* z-index scale */
   --z-base:     1;

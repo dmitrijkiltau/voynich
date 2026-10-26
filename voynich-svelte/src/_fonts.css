@@ -101,3 +101,13 @@
   font-style: italic;
   font-display: swap;
 }
+
+/* EVA Hand 1 — Voynich glyph font. © Gabriel Landini 1998: free, not public
+   domain; redistributed unmodified with its readme (EVA1.TXT), author credited. */
+@font-face {
+  font-family: 'EVA Hand 1';
+  src: url('/fonts/EVA1.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

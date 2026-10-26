@@ -549,6 +549,33 @@ export const API_CATEGORIES = [
 					{ label: { en: 'Letter combinations of length 2', de: 'Buchstabenkombinationen der Länge 2' }, code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=letters&length=2&limit=20'" },
 				],
 			},
+			{
+				id: 'api-lexicon-positions',
+				method: 'GET',
+				path: '/api/lexicon/positions',
+				short: { en: 'Glyph position profile within words', de: 'Glyphen-Positionsprofil im Wort' },
+				descHtml: {
+					en: 'Returns, for every EVA glyph, how often it occurs at each relative position within words (beginning → end). Words are split into glyphs with cfh, ckh, cph, cth, ch and sh as longest-match groups; every consensus token counts (no deduplication). Position = glyph index / (word length − 1), split into <code>bins</code> equal intervals; a single word length (<code>minLength</code> = <code>maxLength</code>) defaults to one bin per glyph slot. <code>meta.lengthHistogram</code> counts words per glyph length under the current <code>lang</code>/<code>uncertain</code> filter.',
+					de: 'Gibt für jede EVA-Glyphe zurück, wie oft sie an jeder relativen Position im Wort steht (Anfang → Ende). Wörter werden in Glyphen zerlegt, cfh, ckh, cph, cth, ch und sh als Gruppen per längster Übereinstimmung; jedes Konsens-Token zählt (keine Deduplizierung). Position = Glyphenindex / (Wortlänge − 1), aufgeteilt in <code>bins</code> gleiche Intervalle; eine einzelne Wortlänge (<code>minLength</code> = <code>maxLength</code>) nutzt standardmäßig eine Spalte je Glyphenplatz. <code>meta.lengthHistogram</code> zählt Wörter je Glyphenlänge unter dem aktuellen <code>lang</code>-/<code>uncertain</code>-Filter.',
+				},
+				params: [
+					{ name: 'minLength', in: 'query', type: 'number', default: 1, desc: { en: 'Minimum word length in glyphs.', de: 'Minimale Wortlänge in Glyphen.' } },
+					{ name: 'maxLength', in: 'query', type: 'number', desc: { en: 'Maximum word length in glyphs (default: longest word).', de: 'Maximale Wortlänge in Glyphen (Standard: längstes Wort).' } },
+					{ name: 'bins', in: 'query', type: 'number', default: 15, max: 30, desc: { en: 'Number of position bins (2–30). Default 15, or the word length for a single length.', de: 'Anzahl der Positionsintervalle (2–30). Standard 15, bei einer einzelnen Länge die Wortlänge.' } },
+					{ name: 'lang', in: 'query', type: 'string', default: 'all', desc: { en: 'Currier language: all, A or B (AB folios count as A).', de: 'Currier-Sprache: all, A oder B (AB-Folios zählen als A).' } },
+					{ name: 'uncertain', in: 'query', type: 'number', default: 0, desc: { en: '1 includes tokens whose consensus reading is uncertain.', de: '1 bezieht Tokens mit unsicherer Konsenslesung ein.' } },
+				],
+				responseExample: {
+					version: '9.12.0',
+					params: { minLength: 5, maxLength: 5, bins: 5, lang: 'B', uncertain: false },
+					meta: { wordCount: 5132, glyphCount: 25660, longestWordLength: 13, lengthHistogram: { 1: 412, 2: 1630, 3: 3220 } },
+					data: [{ glyph: 'y', count: 2847, share: 11.095, bins: [272, 8, 4, 8, 2555] }],
+				},
+				examples: [
+					{ label: { en: 'All words, 15 bins', de: 'Alle Wörter, 15 Intervalle' }, code: "curl 'http://localhost:5173/api/lexicon/positions'" },
+					{ label: { en: 'Five-glyph words in Currier B', de: 'Fünf-Glyphen-Wörter in Currier B' }, code: "curl 'http://localhost:5173/api/lexicon/positions?minLength=5&maxLength=5&lang=B'" },
+				],
+			},
 		],
 	},
 	{

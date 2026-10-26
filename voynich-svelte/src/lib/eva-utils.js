@@ -666,3 +666,25 @@ export function compareRuleIds(a, b) {
 	return (parseInt(a.replace(/\D/g, ''), 10) || 0) - (parseInt(b.replace(/\D/g, ''), 10) || 0);
 }
 
+
+/**
+ * Prepare an EVA string for display in the EVA Hand 1 font (--font-voynich).
+ * The font maps lowercase EVA letters onto their glyphs, so bench ligatures
+ * (ch, sh, cth, ckh, cph, cfh) join on their own. Uppercase letters are not
+ * EVA: the font uses them to join a glyph to the next one, so input is lowercased
+ * to avoid accidental joins. Transcription markup (alternatives, comments,
+ * uncertainty markers, inline annotations) has no glyph and is dropped; word
+ * separators become spaces, since '.' and '-' render as glyphs in the font.
+ * @param {string} eva
+ * @returns {string}
+ */
+export function toVoynichFont(eva) {
+	return eva
+		.toLowerCase()
+		.replace(/<[^>]*>|\{[^}]*\}/g, '')
+		.replace(/\[([^:\]]*)(?::[^\]]*)?\]/g, '$1')
+		.replace(/[.,\-=]+/g, ' ')
+		.replace(/[^a-z ]/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
