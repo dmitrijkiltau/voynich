@@ -31,6 +31,7 @@ export const MESSAGES = {
 	'nav.validation-word-length': { en: 'Word length', de: 'Wortlänge' },
 	'nav.validation-slot-grammar': { en: 'Slot grammar', de: 'Slot-Grammatik' },
 	'nav.validation-entropy': { en: 'Entropy', de: 'Entropie' },
+	'nav.validation-zipf': { en: 'Zipf', de: 'Zipf' },
 	'nav.validation-open-problems': { en: 'Open problems', de: 'Offene Probleme' },
 
 	// ── Header / search ──────────────────────────────────────────
@@ -304,8 +305,8 @@ export const MESSAGES = {
 	// ── Frequency section / panel ────────────────────────────────
 	'freq.title': { en: 'Frequencies', de: 'Häufigkeiten' },
 	'freq.intro': {
-		en: 'Most frequent EVA words and letter combinations in the whole corpus (weighted by paragraph occurrences). Bigrams and trigrams are letter combinations of length 2 or 3.',
-		de: 'Häufigste EVA-Wörter und Buchstabenkombinationen im gesamten Korpus (gewichtet nach Paragraphen-Vorkommen). Bigramme und Trigramme sind Buchstabenkombinationen ab Länge 2 bzw. 3.',
+		en: 'Most frequent EVA words and letter combinations in the whole corpus (every occurrence counts, including repeats within a line). Bigrams and trigrams are letter combinations of length 2 or 3.',
+		de: 'Häufigste EVA-Wörter und Buchstabenkombinationen im gesamten Korpus (jedes Vorkommen zählt, auch Wiederholungen innerhalb einer Zeile). Bigramme und Trigramme sind Buchstabenkombinationen ab Länge 2 bzw. 3.',
 	},
 	'freq.tab.words': { en: 'Words', de: 'Wörter' },
 	'freq.tab.letters': { en: 'Letters', de: 'Buchstaben' },
@@ -345,33 +346,51 @@ export const MESSAGES = {
 	'freq.meta.asSuffix': { en: '{n} as suffix', de: '{n} als Suffix' },
 	'freq.meta.asWord': { en: '{n} as word', de: '{n} als Wort' },
 
-	// ── Glyph position section ───────────────────────────────────
-	'pos.title': { en: 'Where EVA glyphs occur within words', de: 'Wo EVA-Glyphen im Wort stehen' },
-	'pos.intro': {
+	// ── Position profile section ─────────────────────────────────
+	'pos.unit': { en: 'Profile:', de: 'Profil:' },
+	'pos.unit.glyphs': { en: 'Glyphs in words', de: 'Glyphen im Wort' },
+	'pos.unit.words': { en: 'Words in lines', de: 'Wörter in der Zeile' },
+	'pos.title.glyphs': { en: 'Where EVA glyphs occur within words', de: 'Wo EVA-Glyphen im Wort stehen' },
+	'pos.title.words': { en: 'Where EVA words occur within lines', de: 'Wo EVA-Wörter in der Zeile stehen' },
+	'pos.intro.glyphs': {
 		en: 'Position profile of every glyph from the beginning to the end of the word. Each panel is scaled to its own peak: height shows relative position, colour the glyph\'s overall frequency.',
 		de: 'Positionsprofil jeder Glyphe vom Wortanfang bis zum Wortende. Jedes Panel ist auf sein eigenes Maximum skaliert: Die Höhe zeigt die relative Position, die Farbe die Gesamthäufigkeit der Glyphe.',
 	},
-	'pos.length': { en: 'Word length:', de: 'Wortlänge:' },
+	'pos.intro.words': {
+		en: 'Position profile of the most frequent words from the beginning to the end of a text line, ranked by frequency. Each panel is scaled to its own peak: height shows relative position, colour the word\'s overall frequency.',
+		de: 'Positionsprofil der häufigsten Wörter vom Zeilenanfang bis zum Zeilenende, nach Häufigkeit geordnet. Jedes Panel ist auf sein eigenes Maximum skaliert: Die Höhe zeigt die relative Position, die Farbe die Gesamthäufigkeit des Wortes.',
+	},
+	'pos.length.glyphs': { en: 'Word length:', de: 'Wortlänge:' },
+	'pos.length.words': { en: 'Line length:', de: 'Zeilenlänge:' },
 	'pos.length.all': { en: 'All', de: 'Alle' },
-	'pos.length.hint': { en: '{n} words with {len} glyphs', de: '{n} Wörter mit {len} Glyphen' },
+	'pos.length.hint.glyphs': { en: '{n} words with {len} glyphs', de: '{n} Wörter mit {len} Glyphen' },
+	'pos.length.hint.words': { en: '{n} lines with {len} words', de: '{n} Zeilen mit {len} Wörtern' },
+	'pos.limit': { en: 'Words:', de: 'Wörter:' },
 	'pos.lang': { en: 'Currier language:', de: 'Currier-Sprache:' },
 	'pos.lang.all': { en: 'A + B', de: 'A + B' },
 	'pos.uncertain': { en: 'Include uncertain readings', de: 'Unsichere Lesungen einbeziehen' },
-	'pos.summary': { en: '{words} words · {glyphs} glyphs', de: '{words} Wörter · {glyphs} Glyphen' },
+	'pos.summary.glyphs': { en: '{seq} words · {units} glyphs', de: '{seq} Wörter · {units} Glyphen' },
+	'pos.summary.words': { en: '{seq} lines · {units} words', de: '{seq} Zeilen · {units} Wörter' },
 	'pos.occurrences': { en: '{n} occurrences', de: '{n} Vorkommen' },
 	'pos.axis.start': { en: 'Beginning', de: 'Anfang' },
 	'pos.axis.end': { en: 'End', de: 'Ende' },
-	'pos.axis.slot': { en: 'Glyph {i}', de: 'Glyphe {i}' },
-	'pos.bin': { en: '{glyph} · position {i}/{bins}: {n} ({pct} %)', de: '{glyph} · Position {i}/{bins}: {n} ({pct} %)' },
+	'pos.axis.slot.glyphs': { en: 'Glyph {i}', de: 'Glyphe {i}' },
+	'pos.axis.slot.words': { en: 'Word {i}', de: 'Wort {i}' },
+	'pos.bin': { en: '{item} · position {i}/{bins}: {n} ({pct} %)', de: '{item} · Position {i}/{bins}: {n} ({pct} %)' },
 	'pos.chartLabel': {
-		en: 'Position profile of {glyph}: {n} occurrences, {share} % of all glyphs',
-		de: 'Positionsprofil von {glyph}: {n} Vorkommen, {share} % aller Glyphen',
+		en: 'Position profile of {item}: {n} occurrences, {share} % of all counted items',
+		de: 'Positionsprofil von {item}: {n} Vorkommen, {share} % aller gezählten Einheiten',
 	},
-	'pos.legend': { en: 'Colour = overall glyph frequency', de: 'Farbe = Gesamthäufigkeit der Glyphe' },
-	'pos.empty': { en: 'No words match the current filter.', de: 'Keine Wörter für den aktuellen Filter.' },
-	'pos.note.position': {
+	'pos.legend.glyphs': { en: 'Colour = overall glyph frequency', de: 'Farbe = Gesamthäufigkeit der Glyphe' },
+	'pos.legend.words': { en: 'Colour = overall word frequency', de: 'Farbe = Gesamthäufigkeit des Wortes' },
+	'pos.empty': { en: 'Nothing matches the current filter.', de: 'Nichts entspricht dem aktuellen Filter.' },
+	'pos.note.position.glyphs': {
 		en: 'Position = glyph index / (word length − 1), binned into {bins} equal intervals; first and last glyph map to the endpoints, single-glyph words to the middle. A single word length shows one bin per glyph slot. Every word occurrence counts — word types are not deduplicated.',
 		de: 'Position = Glyphenindex / (Wortlänge − 1), aufgeteilt in {bins} gleiche Intervalle; erste und letzte Glyphe liegen an den Endpunkten, Ein-Glyphen-Wörter in der Mitte. Eine einzelne Wortlänge zeigt eine Spalte je Glyphenplatz. Jedes Wortvorkommen zählt — Wortformen werden nicht dedupliziert.',
+	},
+	'pos.note.position.words': {
+		en: 'Position = word index / (line length − 1), binned into {bins} equal intervals; first and last word map to the endpoints, single-word lines to the middle. A single line length shows one bin per word slot. Only running-text lines count (paragraph loci); labels, radial and circular text are excluded. Excluded uncertain words keep their slot, so the positions of their neighbours do not shift.',
+		de: 'Position = Wortindex / (Zeilenlänge − 1), aufgeteilt in {bins} gleiche Intervalle; erstes und letztes Wort liegen an den Endpunkten, Ein-Wort-Zeilen in der Mitte. Eine einzelne Zeilenlänge zeigt eine Spalte je Wortplatz. Gezählt werden nur Fließtextzeilen (Paragraphen-Loci); Labels, radialer und kreisförmiger Text sind ausgeschlossen. Ausgeschlossene unsichere Wörter behalten ihren Platz, die Positionen ihrer Nachbarn verschieben sich also nicht.',
 	},
 	'pos.note.groups': {
 		en: 'Glyph groups cfh, ckh, cph, cth, ch and sh use longest match; all other letters count separately. This is a counting convention, not a decipherment. Source: consensus reading of all transcriptions in the folio data.',

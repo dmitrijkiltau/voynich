@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { FOLIO_LANG } from '$lib/components/sections/lexicon/lexicon.meta.js';
-import { DEFAULT_BINS, aggregateGlyphPositions, tokenizeGlyphs } from '$lib/components/sections/lexicon/glyph-position.utils.js';
+import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, aggregatePositions, tokenizeGlyphs } from '$lib/components/sections/lexicon/position-profile.utils.js';
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
 import { version } from '../../../../../package.json';
 
@@ -8,10 +8,12 @@ const _folioModules = /** @type {Record<string, any>} */ (
 	import.meta.glob('../../../../lib/folios/*.json', { eager: true })
 );
 
-// Every consensus token of the corpus, split into glyphs once at module load.
-// Repeated word occurrences all count — word types are not deduplicated.
-/** @type {import('$lib/components/sections/lexicon/glyph-position.utils.js').GlyphWord[]} */
-const WORDS = [];
+/** @typedef {import('$lib/components/sections/lexicon/position-profile.utils.js').PositionSequence} PositionSequence */
+
+// Both scopes are built once at module load from the consensus tokens. Repeated
+// occurrences all count — word types are not deduplicated.
+/** @type {Record<'glyphs' | 'words', PositionSequence[]>} */
+const SEQUENCES = { glyphs: [], words: [] };
 
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
@@ -20,13 +22,25 @@ for (const mod of Object.values(_folioModules)) {
 	const lang = FOLIO_LANG[data.folio] ?? null;
 
 	for (const [para, variants] of Object.entries(paragraphs)) {
-		for (const tok of deriveParagraphInfo(para, variants).tokens) {
-			if (tok.word) WORDS.push({ glyphs: tokenizeGlyphs(tok.word), lang, uncertain: tok.uncertain });
+		const tokens = deriveParagraphInfo(para, variants).tokens.filter((t) => t.word);
+
+		for (const tok of tokens) {
+			const glyphs = tokenizeGlyphs(tok.word);
+			SEQUENCES.glyphs.push({ units: glyphs, lang, uncertain: glyphs.map(() => tok.uncertain) });
+		}
+
+		// Running-text lines only (P loci) — labels, radial and circular text have no line flow.
+		if (para.startsWith('P') && tokens.length) {
+			SEQUENCES.words.push({ units: tokens.map((t) => t.word), lang, uncertain: tokens.map((t) => t.uncertain) });
 		}
 	}
 }
 
-const LONGEST_WORD = WORDS.reduce((max, w) => Math.max(max, w.glyphs.length), 0);
+const LONGEST = {
+	glyphs: SEQUENCES.glyphs.reduce((max, s) => Math.max(max, s.units.length), 0),
+	words: SEQUENCES.words.reduce((max, s) => Math.max(max, s.units.length), 0),
+};
+const UNITS = ['glyphs', 'words'];
 const LANGS = ['all', 'A', 'B'];
 
 /**
@@ -41,37 +55,45 @@ function parseIntParam(raw, def, min, max) {
 	return Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : def;
 }
 
-export function GET({ url }) {
-	const lang = /** @type {'all' | 'A' | 'B'} */ (url.searchParams.get('lang') || 'all');
-	if (!LANGS.includes(lang)) {
-		return json({ error: `Unknown lang "${lang}". Use all, A or B.` }, {
-			status: 400, headers: { 'Access-Control-Allow-Origin': '*' },
-		});
-	}
+/** @param {string} message */
+function badRequest(message) {
+	return json({ error: message }, { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } });
+}
 
-	const minLength = parseIntParam(url.searchParams.get('minLength'), 1, 1, LONGEST_WORD);
-	const maxLength = parseIntParam(url.searchParams.get('maxLength'), LONGEST_WORD, minLength, LONGEST_WORD);
-	// A single word length gets one bin per glyph slot; mixed lengths use relative position.
+export function GET({ url }) {
+	const unit = /** @type {'glyphs' | 'words'} */ (url.searchParams.get('unit') || 'glyphs');
+	if (!UNITS.includes(unit)) return badRequest(`Unknown unit "${unit}". Use glyphs or words.`);
+	const lang = /** @type {'all' | 'A' | 'B'} */ (url.searchParams.get('lang') || 'all');
+	if (!LANGS.includes(lang)) return badRequest(`Unknown lang "${lang}". Use all, A or B.`);
+
+	const longest = LONGEST[unit];
+	const minLength = parseIntParam(url.searchParams.get('minLength'), 1, 1, longest);
+	const maxLength = parseIntParam(url.searchParams.get('maxLength'), longest, minLength, longest);
+	// A single sequence length gets one bin per slot; mixed lengths use relative position.
 	const defaultBins = minLength === maxLength ? Math.max(2, minLength) : DEFAULT_BINS;
 	const bins = parseIntParam(url.searchParams.get('bins'), defaultBins, 2, 30);
 	const uncertain = url.searchParams.get('uncertain') === '1';
+	// Glyphs: the full inventory, alphabetical. Words: the most frequent ones, by rank.
+	const limit = unit === 'words' ? parseIntParam(url.searchParams.get('limit'), DEFAULT_WORD_LIMIT, 1, 200) : undefined;
+	const sort = unit === 'words' ? 'count' : 'alpha';
 
-	const { wordCount, glyphCount, rows } = aggregateGlyphPositions(WORDS, { minLength, maxLength, bins, lang, uncertain });
+	const sequences = SEQUENCES[unit];
+	const { sequenceCount, unitCount, rows } = aggregatePositions(sequences, { minLength, maxLength, bins, lang, uncertain, sort, limit });
 
-	// Words per glyph length under the current language/uncertainty filter — lets the
+	// Sequences per length under the current language/uncertainty filter — lets the
 	// client label its length choices without a second request.
 	/** @type {Record<number, number>} */
 	const lengthHistogram = {};
-	for (const w of WORDS) {
-		if (lang !== 'all' && w.lang !== lang) continue;
-		if (!uncertain && w.uncertain) continue;
-		lengthHistogram[w.glyphs.length] = (lengthHistogram[w.glyphs.length] ?? 0) + 1;
+	for (const s of sequences) {
+		if (lang !== 'all' && s.lang !== lang) continue;
+		if (!uncertain && s.uncertain.every(Boolean)) continue;
+		lengthHistogram[s.units.length] = (lengthHistogram[s.units.length] ?? 0) + 1;
 	}
 
 	return json({
 		version,
-		params: { minLength, maxLength, bins, lang, uncertain },
-		meta: { wordCount, glyphCount, longestWordLength: LONGEST_WORD, lengthHistogram },
+		params: { unit, minLength, maxLength, bins, lang, uncertain, ...(limit ? { limit } : {}) },
+		meta: { sequenceCount, unitCount, longestSequence: longest, lengthHistogram },
 		data: rows,
 	}, {
 		headers: { 'Access-Control-Allow-Origin': '*' },

@@ -1,0 +1,56 @@
+# Zipf-Toolkit — Rang-Häufigkeits-Referenzkurven, reproduzierbar
+
+Berechnet die statischen hebräischen Referenzkurven des Zipf-Abschnitts der
+Validierungsseite: Rang-Häufigkeits-Statistik des Westminster Leningrad Codex
+(WLC) und der Mischna, auf die Größe des Voynich-Korpus abgestimmt. Die
+Voynich-Kurven (gesamt, Currier A, Currier B) und die Generator-Kontrolle
+berechnet die Website live (`/api/zipf`) aus den aktuellen Transkriptionsdaten.
+
+## Ablauf
+
+```bash
+# 1. Referenzkorpora laden (gedrosselt, mit Fortschrittsanzeige)
+python3 fetch_wlc.py --out reference_corpora/wlc --delay 0.3
+python3 fetch_mishnah.py --out reference_corpora/mishnah --delay 0.4
+
+# 2. Referenzstatistik berechnen
+python3 zipf_reference.py --wlc reference_corpora/wlc --mishnah reference_corpora/mishnah --json zipf.json
+```
+
+Nur die Python-Standardbibliothek wird benötigt. Wer das OP1-Toolkit
+(`word-length-validation.zip`) bereits nutzt, kann `--wlc` / `--mishnah` auf
+dessen vorhandene `reference_corpora/`-Ordner zeigen lassen.
+
+## Methode
+
+- **Tokens:** konsonantische orthografische Wörter wie geschrieben, Proklitika
+  (ו, ה, ב, כ, ל, מ, ש) angehängt; Niqqud und Kantillation entfernt. WLC: nur
+  hebräische Abschnitte (morph-Attribut `H…`). Mischna: bereinigt wie im
+  OP1-Toolkit (HTML-Tags, Kopfzeilen, Bibelverweise und Abkürzungen entfernt).
+- **Größenabgleich:** rund 38.000 Tokens je Korpus, als gleich große
+  zusammenhängende Blöcke aus der Mitte jedes Buchs/Traktats (kürzere Bücher
+  gehen vollständig ein). Typenzahl,
+  Hapax-Anteil und das Kurvenende hängen stark von der Korpusgröße ab; das
+  Voynich-Konsenskorpus hat rund 39.000 Tokens.
+- **Zipf-Exponent α:** Kleinste-Quadrate-Anpassung von ln(Häufigkeit) auf
+  ln(Rang) über die Ränge 1–1000, beschränkt auf Typen mit mindestens zwei
+  Vorkommen (das Hapax-Plateau würde die Steigung sonst abflachen). R² ist die
+  Güte dieser Anpassung.
+- **Kurve:** relative Häufigkeit (Anzahl / Tokens) an logarithmisch
+  verteilten Rängen (Schrittfaktor 1,12) plus letzter Rang.
+
+Diese Definitionen müssen mit der Laufzeit-Implementierung der Website
+identisch bleiben, sonst sind Live- und Referenzkurven nicht vergleichbar.
+
+## Grenzen
+
+Das Zipf'sche Gesetz gilt für fast alle natürlichen Sprachen, aber auch für
+viele nicht-sprachliche Prozesse. Eine Zipf-artige Kurve ist daher ein
+notwendiges, kein hinreichendes Sprachmerkmal: Sie schließt einfache
+gedächtnislose Generatoren aus, identifiziert aber keine Sprache. Unterschiede
+in α und Type-Token-Verhältnis spiegeln vor allem Morphologie und Orthografie
+(Hebräisch schreibt z. B. Proklitika an das Wort, was die Zahl der Worttypen
+vervielfacht).
+
+Lizenzen und Quellenangaben der Referenzkorpora siehe `NOTICES.md`; der
+Toolkit-Code selbst steht unter MIT-Lizenz (`LICENSE`).

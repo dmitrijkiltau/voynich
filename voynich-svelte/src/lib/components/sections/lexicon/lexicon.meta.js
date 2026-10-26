@@ -40,6 +40,20 @@ export const TOKEN_INDEX = {};
 /** Maps folio ID → Currier language class: 'A', 'B', or null (unclassified by Currier). */
 export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
 
+/**
+ * Per-word tallies over every token occurrence (not deduplicated per locus like
+ * TOKEN_INDEX): total count plus how many of those occurrences sit at each
+ * structural boundary. Feeds WORD_INDEX.
+ * @type {Record<string, { count: number } & Record<keyof import('$lib/eva-utils.js').BoundaryFlags, number>>}
+ */
+const _TOKEN_TALLY = {};
+
+const BOUNDARY_FIELDS = /** @type {const} */ ([
+	'lineStart', 'lineEnd', 'lineEndPlant',
+	'phraseStart', 'phraseEnd', 'phraseEndPlant',
+	'paragraphEnd', 'paragraphEndPlant',
+]);
+
 /** Tokens that appear at two or more consecutive positions in at least one paragraph (R19 signal). */
 export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
 
@@ -234,6 +248,13 @@ for (const mod of Object.values(_folioModules)) {
 		}
 
 		const flags = boundaryFlags(info.tokens);
+		for (let i = 0; i < info.tokens.length; i++) {
+			const tally = (_TOKEN_TALLY[info.tokens[i].word] ??= /** @type {any} */ (
+				Object.fromEntries([['count', 0], ...BOUNDARY_FIELDS.map((f) => [f, 0])])
+			));
+			tally.count++;
+			for (const field of BOUNDARY_FIELDS) if (flags[i][field]) tally[field]++;
+		}
 		/** @type {Map<string, import('$lib/eva-utils.js').BoundaryFlags>} */
 		const wordFlags = new Map();
 		for (let i = 0; i < info.tokens.length; i++) {
@@ -425,25 +446,19 @@ export const TOTAL_A = _totalA;
 export const TOTAL_B = _totalB;
 
 // ── Word frequency index ──────────────────────────────────────────────────────
-// Derived from TOKEN_INDEX rather than a separate folio scan — TOKEN_INDEX already
-// carries the per-occurrence boundary flags (lineStart/lineEnd, phraseStart/phraseEnd,
-// paragraphEnd and their *Plant variants; see eva-utils.js's boundaryFlags()) computed
-// once at module load. Shared by /api/lexicon/frequencies and the per-entry lexicon API.
-
-const BOUNDARY_FIELDS = /** @type {const} */ ([
-	'lineStart', 'lineEnd', 'lineEndPlant',
-	'phraseStart', 'phraseEnd', 'phraseEndPlant',
-	'paragraphEnd', 'paragraphEndPlant',
-]);
+// Counts every token occurrence (repeats within one locus included), with per-occurrence
+// boundary counters (lineStart/lineEnd, phraseStart/phraseEnd, paragraphEnd and their
+// *Plant variants; see eva-utils.js's boundaryFlags()) tallied during the folio traversal
+// above; folioCount comes from TOKEN_INDEX. Shared by /api/lexicon/frequencies and the
+// per-entry lexicon API.
 
 /** @type {Record<string, { count: number, folioCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number }>} */
 export const WORD_INDEX = {};
 
 for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
-	const entry = /** @type {any} */ ({ count: occurrences.length, folioCount: new Set(occurrences.map(o => o.folio)).size });
-	for (const field of BOUNDARY_FIELDS) {
-		entry[field] = occurrences.reduce((n, o) => n + (/** @type {any} */ (o)[field] ? 1 : 0), 0);
-	}
+	const tally = _TOKEN_TALLY[word];
+	const entry = /** @type {any} */ ({ count: tally.count, folioCount: new Set(occurrences.map(o => o.folio)).size });
+	for (const field of BOUNDARY_FIELDS) entry[field] = tally[field];
 	WORD_INDEX[word] = entry;
 }
 

@@ -1,21 +1,38 @@
 <script>
 	import Section from '$lib/components/Section.svelte';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { link, tt } from '$lib/i18n/locale.svelte.js';
 	import { toVoynichFont } from '$lib/eva-utils.js';
-	import { DEFAULT_BINS, FREQUENCY_BANDS, frequencyBand } from './glyph-position.utils.js';
+	import { RECORD_BY_EVA } from './lexicon-browser.utils.js';
+	import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, FREQUENCY_BANDS, frequencyBand } from './position-profile.utils.js';
 
-	/** @typedef {import('./glyph-position.utils.js').GlyphPositionRow} GlyphPositionRow */
+	/** @typedef {import('./position-profile.utils.js').PositionRow} PositionRow */
+	/** @typedef {import('./position-profile.utils.js').PositionUnit} PositionUnit */
 	/** @typedef {{ id: string, label: string, min: number, max: number | null }} LengthOption */
 
-	/** Exact word lengths 2–9 cover nearly the whole corpus; longer words are pooled. */
-	const LENGTH_OPTIONS = /** @type {LengthOption[]} */ ([
-		{ id: 'all', label: '', min: 1, max: null },
-		...[2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ id: String(n), label: String(n), min: n, max: n })),
-		{ id: '10+', label: '10+', min: 10, max: null },
-	]);
+	/**
+	 * @param {number} from
+	 * @param {number} to - last exact length; longer sequences are pooled as "to+1 +"
+	 * @returns {LengthOption[]}
+	 */
+	function lengthOptions(from, to) {
+		const exact = Array.from({ length: to - from + 1 }, (_, k) => from + k);
+		return [
+			{ id: 'all', label: '', min: 1, max: null },
+			...exact.map((n) => ({ id: String(n), label: String(n), min: n, max: n })),
+			{ id: `${to + 1}+`, label: `${to + 1}+`, min: to + 1, max: null },
+		];
+	}
 
+	/** Exact lengths cover the bulk of each distribution (words: 2–9 glyphs, lines: 4–12 words). */
+	const LENGTH_OPTIONS = /** @type {Record<PositionUnit, LengthOption[]>} */ ({
+		glyphs: lengthOptions(2, 9),
+		words: lengthOptions(4, 12),
+	});
+
+	const UNIT_OPTIONS = /** @type {const} */ (['glyphs', 'words']);
 	const LANG_OPTIONS = /** @type {const} */ (['all', 'A', 'B']);
+	const LIMIT_OPTIONS = [20, DEFAULT_WORD_LIMIT, 60];
 
 	/**
 	 * `toolbar` is bound by the page to receive the filter controls snippet, so
@@ -32,29 +49,32 @@
 	const W = 300;
 	const H = 60;
 
+	let unit = $state(/** @type {PositionUnit} */ ('glyphs'));
 	let lengthId = $state('all');
 	let lang = $state(/** @type {'all' | 'A' | 'B'} */ ('all'));
 	let uncertain = $state(false);
+	let limit = $state(DEFAULT_WORD_LIMIT);
 
-	/** @type {GlyphPositionRow[]} */
+	/** @type {PositionRow[]} */
 	let rows = $state([]);
-	let meta = $state(/** @type {{ wordCount: number, glyphCount: number, lengthHistogram: Record<number, number> } | null} */ (null));
-	let bins = $state(DEFAULT_BINS);
+	let meta = $state(/** @type {{ sequenceCount: number, unitCount: number, lengthHistogram: Record<number, number> } | null} */ (null));
+	/** Scope and bins of the data currently shown — lags behind the controls while a request is pending. */
+	let shown = $state(/** @type {{ unit: PositionUnit, bins: number, slotMode: boolean }} */ ({ unit: 'glyphs', bins: DEFAULT_BINS, slotMode: false }));
 	let loading = $state(true);
 	let error = $state('');
 
-	const lengthOption = $derived(LENGTH_OPTIONS.find((o) => o.id === lengthId) ?? LENGTH_OPTIONS[0]);
-	/** A single word length plots glyph slots instead of relative position. */
-	const slotMode = $derived(lengthOption.min === lengthOption.max);
+	const lengthOption = $derived(LENGTH_OPTIONS[unit].find((o) => o.id === lengthId) ?? LENGTH_OPTIONS[unit][0]);
 
 	/** Guards against out-of-order responses when filters change quickly. */
 	let requestId = 0;
 
 	async function loadData() {
 		const id = ++requestId;
-		const params = new SvelteURLSearchParams({ lang, minLength: String(lengthOption.min) });
-		if (lengthOption.max != null) params.set('maxLength', String(lengthOption.max));
+		const option = lengthOption;
+		const params = new SvelteURLSearchParams({ unit, lang, minLength: String(option.min) });
+		if (option.max != null) params.set('maxLength', String(option.max));
 		if (uncertain) params.set('uncertain', '1');
+		if (unit === 'words') params.set('limit', String(limit));
 
 		loading = true;
 		error = '';
@@ -65,7 +85,7 @@
 			if (id !== requestId) return;
 			rows = json.data;
 			meta = json.meta;
-			bins = json.params.bins;
+			shown = { unit: json.params.unit, bins: json.params.bins, slotMode: option.min === option.max };
 		} catch (e) {
 			if (id !== requestId) return;
 			error = /** @type {Error} */ (e).message;
@@ -78,6 +98,13 @@
 	$effect(() => {
 		loadData();
 	});
+
+	/** @param {PositionUnit} next */
+	function selectUnit(next) {
+		if (next === unit) return;
+		unit = next;
+		lengthId = 'all';
+	}
 
 	/** @param {number} i @param {number} n */
 	function binX(i, n) {
@@ -96,30 +123,40 @@
 
 	/** @param {LengthOption} option */
 	function lengthHint(option) {
-		if (!meta || option.min !== option.max) return undefined;
-		return tt('pos.length.hint', { n: (meta.lengthHistogram[option.min] ?? 0).toLocaleString(), len: option.min });
+		if (!meta || option.min !== option.max || shown.unit !== unit) return undefined;
+		return tt(`pos.length.hint.${unit}`, { n: (meta.lengthHistogram[option.min] ?? 0).toLocaleString(), len: option.min });
 	}
 
 	/** @param {number} share */
 	const formatShare = (share) => share.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-	const legend = $derived(
-		[...FREQUENCY_BANDS, null].map((upper, i) => {
-			const lower = FREQUENCY_BANDS[i - 1];
+	const legend = $derived.by(() => {
+		const bands = FREQUENCY_BANDS[shown.unit];
+		return [...bands, null].map((upper, i) => {
+			const lower = bands[i - 1];
 			if (lower == null) return `< ${upper} %`;
 			if (upper == null) return `≥ ${lower} %`;
 			return `${lower}–${upper} %`;
-		}),
-	);
+		});
+	});
 </script>
 
 <!-- Filter controls: rendered by the page inside its ToolShell bar (see `toolbar` prop). -->
 {#snippet controlsToolbar()}
 	<div class="gp-controls">
 		<div class="gp-field">
-			<span id="gp-length-label">{tt('pos.length')}</span>
+			<span id="gp-unit-label">{tt('pos.unit')}</span>
+			<div class="gp-seg gp-seg--text" role="group" aria-labelledby="gp-unit-label">
+				{#each UNIT_OPTIONS as option (option)}
+					<button aria-pressed={unit === option} onclick={() => selectUnit(option)}>{tt(`pos.unit.${option}`)}</button>
+				{/each}
+			</div>
+		</div>
+
+		<div class="gp-field">
+			<span id="gp-length-label">{tt(`pos.length.${unit}`)}</span>
 			<div class="gp-seg" role="group" aria-labelledby="gp-length-label">
-				{#each LENGTH_OPTIONS as option (option.id)}
+				{#each LENGTH_OPTIONS[unit] as option (option.id)}
 					<button
 						aria-pressed={lengthId === option.id}
 						title={lengthHint(option)}
@@ -128,6 +165,17 @@
 				{/each}
 			</div>
 		</div>
+
+		{#if unit === 'words'}
+			<div class="gp-field">
+				<span id="gp-limit-label">{tt('pos.limit')}</span>
+				<div class="gp-seg" role="group" aria-labelledby="gp-limit-label">
+					{#each LIMIT_OPTIONS as option (option)}
+						<button aria-pressed={limit === option} onclick={() => { limit = option; }}>{option}</button>
+					{/each}
+				</div>
+			</div>
+		{/if}
 
 		<div class="gp-field">
 			<span id="gp-lang-label">{tt('pos.lang')}</span>
@@ -146,17 +194,17 @@
 		</label>
 
 		{#if meta}
-			<span class="gp-summary">{tt('pos.summary', { words: meta.wordCount.toLocaleString(), glyphs: meta.glyphCount.toLocaleString() })}</span>
+			<span class="gp-summary">{tt(`pos.summary.${shown.unit}`, { seq: meta.sequenceCount.toLocaleString(), units: meta.unitCount.toLocaleString() })}</span>
 		{/if}
 	</div>
 {/snippet}
 
-<!-- Mounted only while the lexicon page's "Glyph positions" view is active, so the data is fetched on demand. -->
+<!-- Mounted only while the lexicon page's "Positions" view is active, so the data is fetched on demand. -->
 <Section id="lexicon-positions" full paddingTop="0" paddingBottom="0">
 	<div class="gp-lab">
 		<div class="gp-head">
-			<h2 class="gp-title">{tt('pos.title')}</h2>
-			<p class="gp-intro">{tt('pos.intro')}</p>
+			<h2 class="gp-title">{tt(`pos.title.${shown.unit}`)}</h2>
+			<p class="gp-intro">{tt(`pos.intro.${shown.unit}`)}</p>
 		</div>
 
 		{#if error}
@@ -166,12 +214,21 @@
 		{:else if !rows.length}
 			<p class="gp-status">{tt('pos.empty')}</p>
 		{:else}
-			<div class="gp-grid" class:gp-grid--loading={loading} style:--gp-rows={Math.ceil(rows.length / 2)}>
-				{#each rows as row (row.glyph)}
+			<div
+				class="gp-grid"
+				class:gp-grid--loading={loading}
+				class:gp-grid--words={shown.unit === 'words'}
+				style:--gp-rows={Math.ceil(rows.length / 2)}
+			>
+				{#each rows as row (row.item)}
 					<figure class="gp-panel">
-						<figcaption class="gp-glyph">
-							<span class="gp-voy" aria-hidden="true">{toVoynichFont(row.glyph)}</span>
-							<span class="gp-eva">{row.glyph}</span>
+						<figcaption class="gp-label">
+							<span class="gp-voy" aria-hidden="true">{toVoynichFont(row.item)}</span>
+							{#if shown.unit === 'words' && RECORD_BY_EVA.has(row.item)}
+								<a class="gp-eva gp-eva--known" href={link('/lexicon/' + encodeURIComponent(row.item))} title={tt('freq.showEntry')}>{row.item}</a>
+							{:else}
+								<span class="gp-eva">{row.item}</span>
+							{/if}
 						</figcaption>
 						<div class="gp-plot">
 							<div class="gp-stats">
@@ -182,16 +239,16 @@
 								viewBox="0 0 {W} {H}"
 								preserveAspectRatio="none"
 								role="img"
-								aria-label={tt('pos.chartLabel', { glyph: row.glyph, n: row.count.toLocaleString(), share: formatShare(row.share) })}
+								aria-label={tt('pos.chartLabel', { item: row.item, n: row.count.toLocaleString(), share: formatShare(row.share) })}
 							>
-								<path class="gp-area" d={areaPath(row.bins)} style:fill="var(--heat-{frequencyBand(row.share) + 1})" />
+								<path class="gp-area" d={areaPath(row.bins)} style:fill="var(--heat-{frequencyBand(row.share, shown.unit) + 1})" />
 								{#each row.bins as count, i (i)}
 									{@const step = W / Math.max(1, row.bins.length - 1)}
 									<rect class="gp-hit" x={binX(i, row.bins.length) - step / 2} y="0" width={step} height={H}>
 										<title>{tt('pos.bin', {
-											glyph: row.glyph,
+											item: row.item,
 											i: i + 1,
-											bins,
+											bins: shown.bins,
 											n: count.toLocaleString(),
 											pct: formatShare(row.count ? (count / row.count) * 100 : 0),
 										})}</title>
@@ -199,8 +256,8 @@
 								{/each}
 							</svg>
 							<div class="gp-axis" aria-hidden="true">
-								<span>{slotMode ? tt('pos.axis.slot', { i: 1 }) : tt('pos.axis.start')}</span>
-								<span>{slotMode ? tt('pos.axis.slot', { i: bins }) : tt('pos.axis.end')}</span>
+								<span>{shown.slotMode ? tt(`pos.axis.slot.${shown.unit}`, { i: 1 }) : tt('pos.axis.start')}</span>
+								<span>{shown.slotMode ? tt(`pos.axis.slot.${shown.unit}`, { i: shown.bins }) : tt('pos.axis.end')}</span>
 							</div>
 						</div>
 					</figure>
@@ -208,7 +265,7 @@
 			</div>
 
 			<div class="gp-legend">
-				<span class="gp-legend-title">{tt('pos.legend')}</span>
+				<span class="gp-legend-title">{tt(`pos.legend.${shown.unit}`)}</span>
 				<ol class="gp-ramp">
 					{#each legend as label, i (label)}
 						<li><span class="gp-swatch" style:background="var(--heat-{i + 1})"></span>{label}</li>
@@ -217,8 +274,8 @@
 			</div>
 
 			<div class="gp-notes">
-				<p>{tt('pos.note.position', { bins: DEFAULT_BINS })}</p>
-				<p>{tt('pos.note.groups')}</p>
+				<p>{tt(`pos.note.position.${shown.unit}`, { bins: DEFAULT_BINS })}</p>
+				{#if shown.unit === 'glyphs'}<p>{tt('pos.note.groups')}</p>{/if}
 				<p>{tt('pos.note.font')}</p>
 			</div>
 		{/if}
@@ -313,6 +370,12 @@
 
 			& + button { border-left: 1px solid var(--dark-border); }
 		}
+
+		&.gp-seg--text button {
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-xs);
+			letter-spacing: .04em;
+		}
 	}
 
 	.gp-summary {
@@ -360,11 +423,12 @@
 		border-bottom: 1px solid color-mix(in srgb, var(--dark-border) 55%, transparent);
 	}
 
-	.gp-glyph {
+	.gp-label {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: .1rem;
+		min-width: 0;
 	}
 
 	.gp-voy {
@@ -379,6 +443,21 @@
 		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
 		color: var(--dark-text-dim);
+
+		&.gp-eva--known {
+			color: color-mix(in srgb, var(--gold) 55%, var(--dark-text));
+			text-decoration: underline dotted color-mix(in srgb, var(--gold) 45%, transparent);
+			text-underline-offset: 3px;
+
+			&:hover,
+			&:focus-visible { color: var(--dark-text); outline: none; }
+		}
+	}
+
+	/* Whole words need a wider, smaller label than single glyphs. */
+	.gp-grid--words {
+		& .gp-panel { grid-template-columns: 7rem minmax(0, 1fr); }
+		& .gp-voy { font-size: var(--text-md); }
 	}
 
 	.gp-plot {

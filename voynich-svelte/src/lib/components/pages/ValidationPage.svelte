@@ -13,6 +13,7 @@
 	import WordLengthSection from '$lib/components/sections/validierung/WordLengthSection.svelte';
 	import SlotGrammarSection from '$lib/components/sections/validierung/SlotGrammarSection.svelte';
 	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
+	import ZipfSection from '$lib/components/sections/validierung/ZipfSection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import DataTable from '$lib/components/DataTable.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
@@ -130,6 +131,7 @@
 			{#if visibleIds.has('word-length')}<WordLengthSection />{/if}
 			{#if visibleIds.has('slot-grammar')}<SlotGrammarSection />{/if}
 			{#if visibleIds.has('entropy')}<EntropySection />{/if}
+			{#if visibleIds.has('zipf')}<ZipfSection onStatus={statusHandler('zipf')} />{/if}
 			{#if visibleIds.has('open-problems')}<OpenProblemsSection onStatus={statusHandler('open-problems')} />{/if}
 		{/if}
 

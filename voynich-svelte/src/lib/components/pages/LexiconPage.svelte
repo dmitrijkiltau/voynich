@@ -5,7 +5,7 @@
 	import ToolShell from '$lib/components/ToolShell.svelte';
 	import LexiconBrowserSection from '$lib/components/sections/lexicon/LexiconBrowserSection.svelte';
 	import FrequencySection from '$lib/components/sections/lexicon/FrequencySection.svelte';
-	import GlyphPositionSection from '$lib/components/sections/lexicon/GlyphPositionSection.svelte';
+	import PositionProfileSection from '$lib/components/sections/lexicon/PositionProfileSection.svelte';
 	import { lexiconContent } from '$lib/components/sections/lexicon/lexicon.content.js';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 
@@ -19,7 +19,7 @@
 
 	/** Search toolbar supplied by the browser, rendered in the bar. @type {import('svelte').Snippet | undefined} */
 	let toolbar = $state();
-	/** Filter controls supplied by the glyph position view, rendered in the bar. @type {import('svelte').Snippet | undefined} */
+	/** Filter controls supplied by the positions view, rendered in the bar. @type {import('svelte').Snippet | undefined} */
 	let positionsToolbar = $state();
 </script>
 
@@ -48,7 +48,7 @@
 	{:else if view === 'frequencies'}
 		<FrequencySection />
 	{:else}
-		<GlyphPositionSection bind:toolbar={positionsToolbar} />
+		<PositionProfileSection bind:toolbar={positionsToolbar} />
 	{/if}
 </ToolShell>
 

@@ -9,7 +9,7 @@ export const LEXICON_CONTENT = {
       label:       'Ansicht',
       entries:     'Einträge',
       frequencies: 'Häufigkeiten',
-      positions:   'Glyphenpositionen',
+      positions:   'Positionen',
     },
     toolbar: {
       search:      'EVA, Hebräisch, Bedeutung, Morph. …',
@@ -82,7 +82,7 @@ export const LEXICON_CONTENT = {
       label:       'View',
       entries:     'Entries',
       frequencies: 'Frequencies',
-      positions:   'Glyph positions',
+      positions:   'Positions',
     },
     toolbar: {
       search:      'EVA, Hebrew, meaning, morph. …',

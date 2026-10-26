@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { TOKEN_INDEX, WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
 import { version } from '../../../../../package.json';
 
@@ -93,8 +93,7 @@ function wordFrequencies(min, limit, maxLength, minLineStart, minLineEnd, search
 const NGRAM_INDEX = {};
 let LONGEST_WORD_LENGTH = 0;
 
-for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
-	const weight = occurrences.length;
+for (const [word, { count: weight }] of Object.entries(WORD_INDEX)) {
 	LONGEST_WORD_LENGTH = Math.max(LONGEST_WORD_LENGTH, word.length);
 
 	for (let n = 1; n <= word.length; n++) {
