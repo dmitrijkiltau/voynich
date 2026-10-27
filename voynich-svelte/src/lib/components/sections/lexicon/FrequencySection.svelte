@@ -16,7 +16,7 @@
 	<div class="fq-lab">
 		<div class="fq-head">
 			<p class="fq-intro">{tt('freq.intro')}</p>
-			<div class="fq-seg" role="group" aria-label={tt('freq.title')}>
+			<div class="seg fq-seg" role="group" aria-label={tt('freq.title')}>
 				{#each TYPES as type (type)}
 					<button aria-pressed={activeType === type} onclick={() => { activeType = type; }}>{tt('freq.tab.' + type)}</button>
 				{/each}
@@ -64,32 +64,8 @@
 
 	.fq-seg {
 		display: none;
-		border: 1px solid var(--dark-border);
-		border-radius: var(--radius-full);
-		overflow: hidden;
 
 		@media (max-width: 900px) { display: inline-flex; }
-
-		& button {
-			padding: 2px 12px;
-			border: none;
-			background: transparent;
-			color: var(--dark-text-mid);
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .05em;
-			cursor: pointer;
-			transition: background var(--t-fast), color var(--t-fast);
-
-			&:hover { color: var(--dark-text); }
-
-			&[aria-pressed='true'] {
-				color: var(--dark-text);
-				background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
-			}
-
-			& + button { border-left: 1px solid var(--dark-border); }
-		}
 	}
 
 	.fq-panels {

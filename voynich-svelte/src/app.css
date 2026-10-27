@@ -430,6 +430,61 @@ section {
 	margin-top: 0;
 }
 
+/* ── SEGMENTED CONTROL ──────────────────────────────── */
+
+/* Pill of mutually exclusive options on dark tool surfaces. Items are links
+   (`aria-current`) or toggle buttons (`aria-pressed`). `overflow: clip` instead
+   of `hidden` keeps the pill from shrinking below its content inside flex bars. */
+.seg {
+	display: inline-flex;
+	flex-wrap: wrap;
+	border: 1px solid var(--dark-border);
+	border-radius: var(--radius-full);
+	overflow: clip;
+
+	& > :is(a, button) {
+		padding: 2px 12px;
+		border: none;
+		background: transparent;
+		color: var(--dark-text-mid);
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		letter-spacing: .05em;
+		white-space: nowrap;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background var(--t-fast), color var(--t-fast);
+
+		&:hover { color: var(--dark-text); }
+
+		&:is([aria-current='page'], [aria-pressed='true']) {
+			color: var(--dark-text);
+			background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
+		}
+	}
+
+	/* Optional leading label inside the pill. */
+	& > .seg-label {
+		align-self: center;
+		padding: 2px 8px 2px 10px;
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		letter-spacing: .05em;
+		color: var(--dark-text-mid);
+	}
+
+	& > * + * { border-left: 1px solid var(--dark-border); }
+
+	/* Compact variant for numeric/code options. */
+	&.seg--mono > :is(a, button) {
+		min-width: 2rem;
+		padding-inline: 10px;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		letter-spacing: normal;
+	}
+}
+
 /* ── BADGE UNCERTAIN ────────────────────────────────── */
 
 .badge-uncertain {

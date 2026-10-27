@@ -146,7 +146,7 @@
 	<div class="gp-controls">
 		<div class="gp-field">
 			<span id="gp-unit-label">{tt('pos.unit')}</span>
-			<div class="gp-seg gp-seg--text" role="group" aria-labelledby="gp-unit-label">
+			<div class="seg" role="group" aria-labelledby="gp-unit-label">
 				{#each UNIT_OPTIONS as option (option)}
 					<button aria-pressed={unit === option} onclick={() => selectUnit(option)}>{tt(`pos.unit.${option}`)}</button>
 				{/each}
@@ -155,7 +155,7 @@
 
 		<div class="gp-field">
 			<span id="gp-length-label">{tt(`pos.length.${unit}`)}</span>
-			<div class="gp-seg" role="group" aria-labelledby="gp-length-label">
+			<div class="seg seg--mono" role="group" aria-labelledby="gp-length-label">
 				{#each LENGTH_OPTIONS[unit] as option (option.id)}
 					<button
 						aria-pressed={lengthId === option.id}
@@ -169,7 +169,7 @@
 		{#if unit === 'words'}
 			<div class="gp-field">
 				<span id="gp-limit-label">{tt('pos.limit')}</span>
-				<div class="gp-seg" role="group" aria-labelledby="gp-limit-label">
+				<div class="seg seg--mono" role="group" aria-labelledby="gp-limit-label">
 					{#each LIMIT_OPTIONS as option (option)}
 						<button aria-pressed={limit === option} onclick={() => { limit = option; }}>{option}</button>
 					{/each}
@@ -179,7 +179,7 @@
 
 		<div class="gp-field">
 			<span id="gp-lang-label">{tt('pos.lang')}</span>
-			<div class="gp-seg" role="group" aria-labelledby="gp-lang-label">
+			<div class="seg seg--mono" role="group" aria-labelledby="gp-lang-label">
 				{#each LANG_OPTIONS as option (option)}
 					<button aria-pressed={lang === option} onclick={() => { lang = option; }}>
 						{option === 'all' ? tt('pos.lang.all') : option}
@@ -340,41 +340,6 @@
 		& input {
 			accent-color: var(--gold);
 			cursor: pointer;
-		}
-	}
-
-	.gp-seg {
-		display: inline-flex;
-		flex-wrap: wrap;
-		border: 1px solid var(--dark-border);
-		border-radius: var(--radius-full);
-		overflow: hidden;
-
-		& button {
-			min-width: 2rem;
-			padding: 2px 10px;
-			border: none;
-			background: transparent;
-			color: var(--dark-text-mid);
-			font-family: var(--font-mono);
-			font-size: var(--text-2xs);
-			cursor: pointer;
-			transition: background var(--t-fast), color var(--t-fast);
-
-			&:hover { color: var(--dark-text); }
-
-			&[aria-pressed='true'] {
-				color: var(--dark-text);
-				background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
-			}
-
-			& + button { border-left: 1px solid var(--dark-border); }
-		}
-
-		&.gp-seg--text button {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .04em;
 		}
 	}
 

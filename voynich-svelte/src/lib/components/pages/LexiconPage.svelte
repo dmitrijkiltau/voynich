@@ -29,7 +29,7 @@
 </svelte:head>
 
 {#snippet actions()}
-	<nav class="lx-views" aria-label={C.views.label}>
+	<nav class="seg lx-views" aria-label={C.views.label}>
 		<a href={link('/lexicon')} aria-current={view === 'entries' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.entries}</a>
 		<a href={link('/lexicon?view=frequencies')} aria-current={view === 'frequencies' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.frequencies}</a>
 		<a href={link('/lexicon?view=positions')} aria-current={view === 'positions' ? 'page' : undefined} data-sveltekit-noscroll>{C.views.positions}</a>
@@ -55,29 +55,6 @@
 <style>
 	/* Auto margin pins the switch to the start of the bar's actions, so it stays put when the search toolbar is absent. */
 	.lx-views {
-		display: inline-flex;
 		margin-right: auto;
-		border: 1px solid var(--dark-border);
-		border-radius: var(--radius-full);
-		overflow: hidden;
-
-		& a {
-			padding: 2px 12px;
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .05em;
-			color: var(--dark-text-mid);
-			text-decoration: none;
-			transition: background var(--t-fast), color var(--t-fast);
-
-			&:hover { color: var(--dark-text); }
-
-			&[aria-current='page'] {
-				color: var(--dark-text);
-				background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
-			}
-
-			& + a { border-left: 1px solid var(--dark-border); }
-		}
 	}
 </style>

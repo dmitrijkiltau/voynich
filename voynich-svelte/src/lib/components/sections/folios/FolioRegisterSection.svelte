@@ -213,8 +213,8 @@
 <!-- Filter/view toolbar: rendered by the page inside its ToolShell bar (see `toolbar` prop). -->
 {#snippet filterToolbar()}
   <div class="fr-toolbar">
-    <div class="fr-seg" role="group" aria-label={C.filter.language}>
-      <span class="fr-seg-label">{C.filter.language}</span>
+    <div class="seg seg--mono" role="group" aria-label={C.filter.language}>
+      <span class="seg-label">{C.filter.language}</span>
       {#each LANGS as lang (lang)}
         <button aria-pressed={langFilter === lang} onclick={() => { langFilter = lang; }}>
           {lang === 'all' ? C.filter.all : lang}
@@ -237,7 +237,7 @@
     {/if}
 
     <div class="fr-toolbar-end">
-      <div class="fr-seg" role="group" aria-label={C.filter.size}>
+      <div class="seg seg--mono" role="group" aria-label={C.filter.size}>
         {#each SIZES as s (s)}
           <button aria-pressed={size === s} title={C.filter.size} onclick={() => { size = s; }}>{C.filter.sizes[s]}</button>
         {/each}
@@ -677,43 +677,6 @@
     align-items: center;
     gap: .5rem;
     margin-left: auto;
-  }
-
-  .fr-seg {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--dark-border);
-    border-radius: var(--radius-full);
-    overflow: hidden;
-
-    & .fr-seg-label {
-      padding: 2px 8px 2px 10px;
-      font-family: var(--font-smallcaps);
-      font-size: var(--text-xs);
-      letter-spacing: .05em;
-      color: var(--dark-text-mid);
-    }
-
-    & button {
-      min-width: 2rem;
-      padding: 2px 10px;
-      border: none;
-      background: transparent;
-      color: var(--dark-text-mid);
-      font-family: var(--font-mono);
-      font-size: var(--text-mono);
-      cursor: pointer;
-      transition: background var(--t-fast), color var(--t-fast);
-
-      &:hover { color: var(--dark-text); }
-
-      &[aria-pressed='true'] {
-        color: var(--dark-text);
-        background: color-mix(in srgb, var(--gold) 28%, var(--dark-surface));
-      }
-    }
-
-    & > * + * { border-left: 1px solid var(--dark-border); }
   }
 
   .fr-compare {
