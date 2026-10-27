@@ -7,12 +7,12 @@
 // siehe Download-Link in EntropySection.svelte.
 
 export const ENTROPY_STATS = [
-  { label: 'Voynich H-Layer — EVA (wortintern)', h1: '3,860', h2: '2,122', highlight: 'voynich' },
-  { label: 'WLC Hebräisch — vokalisiert (Niqqud, ohne Kantillation)', h1: '4,833', h2: '3,338', highlight: 'ref' },
-  { label: 'WLC Hebräisch — unvokalisiert', h1: '4,232', h2: '3,896', highlight: 'ref' },
-  { label: 'WLC Aramäisch — vokalisiert (Niqqud)', h1: '4,757', h2: '3,150', highlight: 'ref' },
-  { label: 'WLC Aramäisch — unvokalisiert', h1: '4,242', h2: '3,647', highlight: 'ref' },
-  { label: 'Generator /api/gibberish/protocol (Ø 3 Seeds)', h1: '3,811', h2: '2,451', highlight: 'control' },
+  { label: 'Voynich H-Layer — EVA (wortintern)', h1: '3,860', h2: '2,122', highlight: 'voynich', corpus: 'voynich' },
+  { label: 'WLC Hebräisch — vokalisiert (Niqqud, ohne Kantillation)', h1: '4,833', h2: '3,338', highlight: 'ref', corpus: 'wlc' },
+  { label: 'WLC Hebräisch — unvokalisiert', h1: '4,232', h2: '3,896', highlight: 'ref', corpus: 'wlc' },
+  { label: 'WLC Aramäisch — vokalisiert (Niqqud)', h1: '4,757', h2: '3,150', highlight: 'ref', corpus: 'wlc' },
+  { label: 'WLC Aramäisch — unvokalisiert', h1: '4,242', h2: '3,647', highlight: 'ref', corpus: 'wlc' },
+  { label: 'Generator /api/gibberish/protocol (Ø 3 Seeds)', h1: '3,811', h2: '2,451', highlight: 'control', corpus: 'control' },
 ];
 
 export const SOURCES = [

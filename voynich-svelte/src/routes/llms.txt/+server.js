@@ -110,7 +110,7 @@ export function GET({ url }) {
 		'',
 		pick(M.resources),
 		`- [${pick(M.grammarRules)()}](${origin}${link('/grammar')}#grammar-rules)`,
-		`- [${pick(M.backtestRes)()}](${origin}${link('/validation')}#backwards-test)`,
+		`- [${pick(M.backtestRes)()}](${origin}${link('/validation?check=backwards-test')})`,
 		`- [${pick(M.languageA)}](${origin}${link('/grammar')}#language-a-b)`,
 		'',
 		pick(M.openProblems),

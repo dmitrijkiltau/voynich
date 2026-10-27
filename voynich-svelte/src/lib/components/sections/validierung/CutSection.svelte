@@ -14,11 +14,13 @@
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import CutPhaseCard from './CutPhaseCard.svelte';
-	import HotspotBadges from './HotspotBadges.svelte';
+	import HotspotChart from './HotspotChart.svelte';
+	import ThresholdScale from './ThresholdScale.svelte';
+	import { THRESHOLDS } from './validation.data.js';
 	import { CUT_CONTENT as C } from './cut.content.js';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
-	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
 	const TABS = [
@@ -85,9 +87,9 @@
 	const collapsedCitable = $derived(protocolResult ? op5CollapsedCitable(protocolResult.readableSampleSize) : true);
 
 	$effect(() => {
-		if (!verdict) return;
+		if (!verdict || !protocolResult) return;
 		const level = verdict === 'ok' ? 'pass' : verdict;
-		onStatus?.({ level, label: tt(`val.status.${level}`) });
+		onStatus?.({ level, label: tt(`val.status.${level}`), value: protocolResult.topGapMedian, display: String(protocolResult.topGapMedian) });
 	});
 
 	/** @param {'ok'|'warn'|'fail'|null} v */
@@ -130,12 +132,14 @@
 <Section id="cut">
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
-	<div class="threshold-bar">
-		<span class="thr thr-fail">{C.thresholds.fail}</span>
-		<span class="thr-sep">·</span>
-		<span class="thr thr-warn">{C.thresholds.warn}</span>
-		<span class="thr-sep">·</span>
-		<span class="thr thr-ok">{C.thresholds.target}</span>
+	<div class="cut-scale">
+		<ThresholdScale
+			tone="light"
+			scale={THRESHOLDS.cut}
+			value={protocolResult?.topGapMedian}
+			valueLabel={protocolResult ? `${C.protocol.statLabels.topGapMedian} ${protocolResult.topGapMedian}` : ''}
+			labels={{ fail: C.thresholds.fail, warn: C.thresholds.warn, pass: C.thresholds.target }}
+		/>
 	</div>
 
 	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
@@ -195,7 +199,7 @@
 						]} />
 					</div>
 
-					<HotspotBadges label={C.protocol.hotspotLabel} badges={protocolResult.hotspotRules} />
+					<HotspotChart label={C.protocol.hotspotLabel} rules={protocolResult.hotspotRules} total={protocolResult.sampleSize} />
 				</div>
 
 				<div class="proto-verdict"
@@ -214,12 +218,14 @@
 				<p class="raw-caveat">{C.protocol.rawCaveat}</p>
 
 				<div class="collapsed-heading">{C.collapsed.heading}</div>
-				<div class="threshold-bar">
-					<span class="thr thr-fail">{C.collapsed.thresholds.fail}</span>
-					<span class="thr-sep">·</span>
-					<span class="thr thr-warn">{C.collapsed.thresholds.warn}</span>
-					<span class="thr-sep">·</span>
-					<span class="thr thr-ok">{C.collapsed.thresholds.target}</span>
+				<div class="cut-scale">
+					<ThresholdScale
+						tone="light"
+						scale={THRESHOLDS.cutExclusivity}
+						value={protocolResult.exclusivityRate}
+						valueLabel={`${C.collapsed.statLabels.exclusivityRate} ${protocolResult.exclusivityRate} %`}
+						labels={{ fail: C.collapsed.thresholds.fail, warn: C.collapsed.thresholds.warn, pass: C.collapsed.thresholds.target }}
+					/>
 				</div>
 
 				<div class="protocol-body protocol-body--spaced collapsed-body">
@@ -373,12 +379,12 @@
 							{ value: generativeResult.truncatedCount, label: C.phase2.statLabels.truncatedCount },
 						]} />
 
-					<HotspotBadges
+					<HotspotChart
 						label={C.phase2.rejectBreakdownLabel}
-						badges={[
+						rules={[
 							{ id: 'R41', count: generativeResult.r41RejectCount },
 							{ id: 'R65', count: generativeResult.r65RejectCount },
-						].filter(b => b.count)}
+						].filter(r => r.count)}
 					/>
 				</div>
 
@@ -516,6 +522,13 @@
 </Section>
 
 <style>
+	/* Same inset as the protocol cards' content, so the scale lines up inside and outside them. */
+	.cut-scale {
+		max-width: 40rem;
+		padding: .9rem .9rem 0;
+		margin-bottom: 1.2rem;
+	}
+
 	/* ── Controls ───────────────────────────────────────── */
 
 	.cut-controls {

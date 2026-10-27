@@ -30,16 +30,17 @@ const NAV_TREE_RAW = [
 	},
 	{
 		labelKey: 'nav.validation', href: '/validation', children: [
-			{ labelKey: 'nav.validation-backwards-test', href: '/validation#backwards-test' },
-			{ labelKey: 'nav.validation-cut', href: '/validation#cut' },
-			{ labelKey: 'nav.validation-segmentation', href: '/validation#segmentation' },
-			{ labelKey: 'nav.validation-edge-check', href: '/validation#edge-check' },
-			{ labelKey: 'nav.validation-gibberish', href: '/validation#gibberish' },
-			{ labelKey: 'nav.validation-word-length', href: '/validation#word-length' },
-			{ labelKey: 'nav.validation-slot-grammar', href: '/validation#slot-grammar' },
-			{ labelKey: 'nav.validation-entropy', href: '/validation#entropy' },
-			{ labelKey: 'nav.validation-zipf', href: '/validation#zipf' },
-			{ labelKey: 'nav.validation-open-problems', href: '/validation#open-problems' },
+			// One view per check (?check=…), in CHECK_GROUPS order (validation.data.js).
+			{ labelKey: 'nav.validation-backwards-test', href: '/validation?check=backwards-test' },
+			{ labelKey: 'nav.validation-cut', href: '/validation?check=cut' },
+			{ labelKey: 'nav.validation-gibberish', href: '/validation?check=gibberish' },
+			{ labelKey: 'nav.validation-segmentation', href: '/validation?check=segmentation' },
+			{ labelKey: 'nav.validation-edge-check', href: '/validation?check=edge-check' },
+			{ labelKey: 'nav.validation-slot-grammar', href: '/validation?check=slot-grammar' },
+			{ labelKey: 'nav.validation-word-length', href: '/validation?check=word-length' },
+			{ labelKey: 'nav.validation-entropy', href: '/validation?check=entropy' },
+			{ labelKey: 'nav.validation-zipf', href: '/validation?check=zipf' },
+			{ labelKey: 'nav.validation-open-problems', href: '/validation?check=open-problems' },
 		],
 	},
 ];
@@ -61,7 +62,8 @@ export function getNavTree(locale) {
 /**
  * Leitet die SectionNav-Items ({id, label}) eines Routen-Eintrags
  * aus dessen NAV_TREE-Kindern ab, damit Header-Navigation und
- * In-Page-Nav nicht getrennt gepflegt werden müssen.
+ * In-Page-Nav nicht getrennt gepflegt werden müssen. Kinder adressieren
+ * ihren Abschnitt per Anker (`#id`) oder als eigene Ansicht (`?check=id`).
  * @param {'en'|'de'} locale
  * @param {string} canonicalHref canonical English href (e.g. "/lexicon")
  * @returns {Array<{id: string, label: string}>}
@@ -69,6 +71,6 @@ export function getNavTree(locale) {
 export function getSectionNavItems(locale, canonicalHref) {
 	const entry = NAV_TREE_RAW.find((item) => item.href === canonicalHref);
 	return (entry?.children ?? [])
-		.filter((child) => child.href.includes('#'))
-		.map((child) => ({ id: child.href.split('#')[1], label: t(locale, child.labelKey) }));
+		.map((child) => ({ id: child.href.split(/#|\?check=/)[1], label: t(locale, child.labelKey) }))
+		.filter((item) => item.id);
 }

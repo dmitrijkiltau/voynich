@@ -1,16 +1,19 @@
 <script>
 	import { STATS, TESTED } from './backtest.data.js';
-	import { deriveBacktestStats, deriveCheckCorpus } from './backtest.runner.js';
+	import { tick } from 'svelte';
+	import { deriveBacktestStats, deriveCheckCorpus, predictionStatus } from './backtest.runner.js';
+	import { backtestLevel } from './validation.data.js';
 	import Section from '$lib/components/Section.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
+	import PredictionGrid from './PredictionGrid.svelte';
 	import { BACKTEST_CONTENT as C } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
 	import { link, tt } from '$lib/i18n/locale.svelte.js';
 
-	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
 	const TABS = [
@@ -25,13 +28,37 @@
 	const typeI  = typeIWithAuto.map(({ t }) => t);
 	const typeII = typeIIWithAuto.map(({ t }) => t);
 
-	// Type I (frozen, pre-analysis predictions) is the load-bearing claim — any
-	// regression there is a real failure. Type II (post-hoc coherence) already
-	// documents historical non-matches as expected/accepted, so a partial pctII
-	// is a warning, not a failure (see BACKTEST_CONTENT.typeII.noteHtml).
+	/** @param {import('./backtest.runner.js').TestedWithAuto[]} list */
+	const gridCells = (list) => list.map(({ t, auto }) => ({
+		eva: t.pred,
+		heb: t.heb,
+		status: predictionStatus(t, auto),
+		summary: auto.length
+			? C.grid.summaryAuto(auto.filter((r) => r.pass === true).length, auto.length)
+			: C.grid.summarySnapshot(t.result ?? ''),
+	}));
+
+	const GRID_GROUPS = [
+		{ id: 'typeI', title: C.tabs.typeI, meta: `${numI} · ${pctI} %`, items: gridCells(typeIWithAuto) },
+		{ id: 'typeII', title: C.tabs.typeII, meta: `${numII} · ${pctII} %`, items: gridCells(typeIIWithAuto) },
+	];
+
+	/** Table row picked in the grid, as `<tab>-<index>`. */
+	let selectedRow = $state('');
+
+	/** @param {string} tab @param {number} index */
+	async function selectPrediction(tab, index) {
+		activeTab = tab;
+		selectedRow = `${tab}-${index}`;
+		await tick();
+		document.getElementById(`bt-row-${selectedRow}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+
+	// See backtestLevel and BACKTEST_CONTENT.typeII.noteHtml for why a partial
+	// Type II rate only warns.
 	$effect(() => {
-		const level = pctI < 100 ? 'fail' : pctII < 100 ? 'warn' : 'pass';
-		onStatus?.({ level, label: tt(`val.status.${level}`) });
+		const level = backtestLevel(pctI, pctII);
+		onStatus?.({ level, label: tt(`val.status.${level}`), value: pctI, display: `${pctI} %` });
 	});
 </script>
 
@@ -58,6 +85,9 @@
 			{/each}
 		</div>
 
+		<h3 class="grid-title">{C.grid.title}</h3>
+		<PredictionGrid groups={GRID_GROUPS} legend={C.grid.legend} onSelect={selectPrediction} />
+
 		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="backtest" />
 
 		<TabPanel id="typeI" active={activeTab} idPrefix="backtest">
@@ -74,9 +104,9 @@
 						</tr>
 					</thead>
 					<tbody>
-						{#each typeIWithAuto as { t, auto } (t.pred)}
+						{#each typeIWithAuto as { t, auto }, i (t.pred)}
 							{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
-							<tr>
+							<tr id="bt-row-typeI-{i}" class:is-selected={selectedRow === `typeI-${i}`}>
 								<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
 								<td><span class="heb-sm">{t.heb}</span></td>
 								<td class="result-cell">
@@ -118,10 +148,9 @@
 						</tr>
 					</thead>
 					<tbody>
-						{#each typeIIWithAuto as { t, auto } (t.pred)}
-							{@const allFail = auto.length > 0 && auto.every(r => r.pass === false)}
+						{#each typeIIWithAuto as { t, auto }, i (t.pred)}
 							{@const corpus = t.corpus ?? deriveCheckCorpus(t.checks)}
-							<tr class:not-found={allFail || (!auto.length && t.result?.startsWith('✗'))}>
+							<tr id="bt-row-typeII-{i}" class:not-found={predictionStatus(t, auto) === 'fail'} class:is-selected={selectedRow === `typeII-${i}`}>
 								<td><Eva>{t.pred}</Eva>{#if corpus}<span class="corpus-badge corpus-{corpus}">{corpus}</span>{/if}</td>
 								<td><span class="heb-sm">{t.heb}</span></td>
 								<td class="result-cell">
@@ -247,6 +276,17 @@
 	.result-cell {
 		color: var(--green);
 		font-size: var(--text-xs);
+	}
+
+	.grid-title {
+		margin-top: 1.6rem;
+		font-size: var(--text-sm);
+		font-weight: 400;
+		color: var(--ink-l);
+	}
+
+	tr.is-selected td {
+		background: color-mix(in srgb, var(--gold) 16%, transparent);
 	}
 
 	.not-found td {

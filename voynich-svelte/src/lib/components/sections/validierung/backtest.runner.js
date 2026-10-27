@@ -145,6 +145,20 @@ export function runChecks(checks) {
 }
 
 /**
+ * Outcome of one backtest prediction. Entries with `checks` pass when every
+ * check passes and fail when any check fails (otherwise a check is still
+ * pending); entries without checks follow the ✓/✗ of their snapshot `result`.
+ * @param {any} t
+ * @param {CheckResult[]} auto
+ * @returns {'pass' | 'fail' | 'pending'}
+ */
+export function predictionStatus(t, auto) {
+	if (!auto.length) return t.result?.startsWith('✓') ? 'pass' : 'fail';
+	if (auto.every(r => r.pass === true)) return 'pass';
+	return auto.some(r => r.pass === false) ? 'fail' : 'pending';
+}
+
+/**
  * @typedef {{ t: any, auto: CheckResult[] }} TestedWithAuto
  * @typedef {{ label: string, pct: number, num: string, color: string }} StatRow
  */
@@ -167,11 +181,7 @@ export function runChecks(checks) {
  */
 export function deriveBacktestStats(tested, manualStats) {
 	/** @param {any} t @param {CheckResult[]} auto */
-	function passes(t, auto) {
-		return auto.length > 0
-			? auto.every(r => r.pass === true)
-			: (t.result?.startsWith('✓') ?? false);
-	}
+	const passes = (t, auto) => predictionStatus(t, auto) === 'pass';
 
 	const typeIWithAuto  = tested.filter(t => t.type === 'I') .map(t => ({ t, auto: runChecks(t.checks) }));
 	const typeIIWithAuto = tested.filter(t => t.type === 'II').map(t => ({ t, auto: runChecks(t.checks) }));

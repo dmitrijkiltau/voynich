@@ -4,11 +4,12 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { zipfContent } from './zipf.content.js';
 	import { ZIPF_REFERENCE, SOURCES } from './zipf.data.js';
+	import { CORPUS_COLORS, zipfLevel } from './validation.data.js';
 
 	/** @typedef {import('./zipf.utils.js').ZipfStats} ZipfStats */
 	/** @typedef {'voynich' | 'voynichA' | 'voynichB' | 'wlc' | 'mishnah' | 'control'} SeriesKey */
 
-	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
 	const C = $derived(zipfContent(getLocale()));
@@ -20,17 +21,13 @@
 	 * @type {{ key: SeriesKey, color: string, dash: string }[]}
 	 */
 	const SERIES = [
-		{ key: 'voynich', color: 'var(--red)', dash: '' },
+		{ key: 'voynich', color: CORPUS_COLORS.voynich, dash: '' },
 		{ key: 'voynichA', color: 'var(--copper)', dash: '7 3' },
 		{ key: 'voynichB', color: 'var(--violet)', dash: '2 3' },
-		{ key: 'wlc', color: 'var(--blue)', dash: '' },
-		{ key: 'mishnah', color: 'var(--teal)', dash: '10 4 2 4' },
-		{ key: 'control', color: 'var(--ink-f)', dash: '4 4' },
+		{ key: 'wlc', color: CORPUS_COLORS.wlc, dash: '' },
+		{ key: 'mishnah', color: CORPUS_COLORS.mishnah, dash: '10 4 2 4' },
+		{ key: 'control', color: CORPUS_COLORS.control, dash: '4 4' },
 	];
-
-	/** Natural-language band for the status badge: α near 1 with a clean log-log fit. */
-	const ALPHA_BAND = /** @type {const} */ ([0.8, 1.2]);
-	const MIN_R2 = 0.95;
 
 	// Plot geometry in viewBox units.
 	const W = 720;
@@ -61,8 +58,8 @@
 	$effect(() => {
 		const v = live?.voynich;
 		if (!v) return;
-		const level = v.alpha >= ALPHA_BAND[0] && v.alpha <= ALPHA_BAND[1] && v.r2 >= MIN_R2 ? 'pass' : 'warn';
-		onStatus?.({ level, label: `α ${v.alpha.toFixed(2)}` });
+		const label = `α ${v.alpha.toFixed(2)}`;
+		onStatus?.({ level: zipfLevel(v.alpha, v.r2), label, value: v.alpha, display: label });
 	});
 
 	// Axis domains in log10 units, over all series (not just visible ones) so the

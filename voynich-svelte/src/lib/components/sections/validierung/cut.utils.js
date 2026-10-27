@@ -15,6 +15,7 @@
 import { PREFIX_STRIPPING, GRAMMAR_SUFFIXES } from '../grammar/grammar.data.js';
 import { AUTO_DERIVED_RULES } from '../lexicon/lexicon.meta.js';
 import { LEXICON_ALIASES } from '../lexicon/lexicon.data.js';
+import { THRESHOLDS, zoneLevel } from './validation.data.js';
 
 const PREFIXES = [...PREFIX_STRIPPING];
 const SUFFIXES = GRAMMAR_SUFFIXES.map(s => s.eva.replace(/^-/, '')).sort((a, b) => b.length - a.length);
@@ -594,9 +595,9 @@ export function runCutProtocol(lexicon, tokenIndex, sampleSize = 300, rng = Math
  * @returns {'ok' | 'warn' | 'fail'}
  */
 export function op5Verdict(topGapMedian, sampleSize) {
-	if (topGapMedian <= 15) return 'fail';
-	if (topGapMedian > 20 && sampleSize >= 300) return 'ok';
-	return 'warn';
+	const level = zoneLevel(THRESHOLDS.cut, topGapMedian);
+	if (level === 'pass') return sampleSize >= THRESHOLDS.cut.minSampleSize ? 'ok' : 'warn';
+	return level;
 }
 
 /**
@@ -611,9 +612,10 @@ export function op5Verdict(topGapMedian, sampleSize) {
  * @returns {'ok' | 'warn' | 'fail'}
  */
 export function op5VerdictCollapsed(exclusivityRate, topGapMedianCollapsed) {
-	if (exclusivityRate >= 80 && topGapMedianCollapsed > 20) return 'ok';
-	if (exclusivityRate < 60 || topGapMedianCollapsed <= 15) return 'fail';
-	return 'warn';
+	const rate = zoneLevel(THRESHOLDS.cutExclusivity, exclusivityRate);
+	const gap = zoneLevel(THRESHOLDS.cut, topGapMedianCollapsed);
+	if (rate === 'fail' || gap === 'fail') return 'fail';
+	return rate === 'pass' && gap === 'pass' ? 'ok' : 'warn';
 }
 
 /**

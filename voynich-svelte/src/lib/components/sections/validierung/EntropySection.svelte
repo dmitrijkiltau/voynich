@@ -2,6 +2,20 @@
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import { ENTROPY_CONTENT as C } from './entropy.content.js';
 	import { ENTROPY_STATS, SOURCES } from './entropy.data.js';
+	import DotPlot from './DotPlot.svelte';
+	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
+
+	const CORPORA = Object.fromEntries(Object.entries(C.chart.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }]));
+	const MEASURES = { h1: { label: C.chart.measures.h1, hollow: true }, h2: { label: C.chart.measures.h2 } };
+
+	const ROWS = ENTROPY_STATS.map((r) => ({
+		label: r.label,
+		emphasis: r.highlight === 'voynich',
+		points: [
+			{ entity: r.corpus, measure: 'h1', value: parseFigure(r.h1) },
+			{ entity: r.corpus, measure: 'h2', value: parseFigure(r.h2) },
+		],
+	}));
 </script>
 
 <StaticReferenceSection
@@ -15,6 +29,7 @@
 	sources={SOURCES}
 >
 	<h3>{C.stats.title}</h3>
+	<DotPlot rows={ROWS} entities={CORPORA} measures={MEASURES} connect step={0.5} axisLabel={C.chart.axis} ariaLabel={C.chart.aria} />
 	<div class="table-wrap">
 		<table class="dt ref-table">
 			<thead>

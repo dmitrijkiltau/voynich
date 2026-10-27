@@ -6,13 +6,23 @@ export const SLOT_GRAMMAR_CONTENT = {
     restr: 'Restriktivität',
   },
   intro:
-    'OP2 fragt, ob bestimmte EVA-Glyphen statistisch an feste Wortpositionen gebunden sind (Tiltman/Stolfi-Slot-Grammatik) und ob das durch die dokumentierte Präfix-/Suffix-Morphologie (R41) hinreichend erklärt wird. Auf Glyphebene sind 49 % der Positionsentropie aus der Glyph-Identität vorhersagbar; auf Wortebene liegt die Bindung 2,4- bis 2,5-fach über zwei unabhängigen hebräischen Referenzen — Mischna-Hebräisch (die Zielsprache der Grundhypothese) und Biblisches Hebräisch (WLC). Nach lexikalisch konditioniertem Strip der bestätigten Affixe bleibt auf Wortebene nur rund 13 % der Bindung erklärt. Auf Wurzelebene ist der Befund nicht entschieden: die beiden Maße widersprechen sich. Details siehe <a href="/validierung#open-problems">Offene Probleme</a>.',
+    'OP2 fragt, ob bestimmte EVA-Glyphen statistisch an feste Wortpositionen gebunden sind (Tiltman/Stolfi-Slot-Grammatik) und ob das durch die dokumentierte Präfix-/Suffix-Morphologie (R41) hinreichend erklärt wird. Auf Glyphebene sind 49 % der Positionsentropie aus der Glyph-Identität vorhersagbar; auf Wortebene liegt die Bindung 2,4- bis 2,5-fach über zwei unabhängigen hebräischen Referenzen — Mischna-Hebräisch (die Zielsprache der Grundhypothese) und Biblisches Hebräisch (WLC). Nach lexikalisch konditioniertem Strip der bestätigten Affixe bleibt auf Wortebene nur rund 13 % der Bindung erklärt. Auf Wurzelebene ist der Befund nicht entschieden: die beiden Maße widersprechen sich. Details siehe <a href="/validierung?check=open-problems">Offene Probleme</a>.',
   headline: [
     { value: '0,713 bit', label: 'I(Glyph;Position), Glyphebene' },
     { value: '2,4–2,5×', label: 'Faktor Voynich/Referenz, Wortebene' },
     { value: '41,7 %', label: 'Restriktivität Volltoken (Mischna 68,6 %)' },
     { value: 'offen', label: 'Wurzelebene — MI und Restriktivität widersprüchlich' },
   ],
+  positionChart: {
+    positions: ['Wortanfang', 'Wortmitte', 'Wortende'],
+    metaLabel: 'KL (bit)',
+    aria: 'Positionsanteile der am stärksten gebundenen Glyphen an Wortanfang, -mitte und -ende',
+  },
+  miChart: {
+    axis: 'I(Glyph;Position) in bit, Volltoken',
+    aria: 'Positionsbindung je Wortlänge: Voynich deutlich über Mischna und WLC',
+    corpora: { voynich: 'Voynich', mishnah: 'Mischna', wlc: 'WLC' },
+  },
   glyphPositions: {
     title: 'Glyphebene — Positionsbindung',
     columns: ['Glyph', 'Gruppe', 'N', 'INI %', 'MED %', 'FIN %', 'KL (bit)'],

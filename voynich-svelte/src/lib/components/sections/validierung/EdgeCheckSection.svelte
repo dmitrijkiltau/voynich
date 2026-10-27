@@ -4,10 +4,10 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
-	import { buildEdgeStats, runEdgeCheck } from './edge-check.utils.js';
+	import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './edge-check.utils.js';
 	import { EDGE_CHECK_CONTENT as C } from './edge-check.content.js';
 
-	/** @type {{ onStatus?: (status: { level: 'neutral', label: string }) => void }} */
+	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
 	const TABS = [
@@ -31,7 +31,8 @@
 	const finalRows = $derived(rows.filter(r => r.tags.includes('FINAL')));
 
 	$effect(() => {
-		onStatus?.({ level: 'neutral', label: `${rows.length}` });
+		const count = edgeCandidateSummary(rows).mergeCandidateCount;
+		onStatus?.({ level: 'neutral', label: `${count}`, value: count, display: `${count}` });
 	});
 
 	/** @param {import('./edge-check.utils.js').EdgeRow['verdict']} verdict */
@@ -66,12 +67,14 @@
 			{#if !group.list.length}
 				<p class="edge-empty">{C.empty}</p>
 			{:else}
+				<p class="edge-hint">{C.profileHint}</p>
 				<div class="results-wrap table-wrap">
 					<table class="dt edge-table">
 						<thead>
 							<tr>
 								<th>{C.columns.eva}</th>
 								<th>{C.columns.total}</th>
+								<th>{C.columns.profile}</th>
 								<th>{C.columns.initial}</th>
 								<th>{C.columns.final}</th>
 								<th>{C.columns.confine}</th>
@@ -84,6 +87,18 @@
 								<tr>
 									<td class="td-eva">{r.eva}</td>
 									<td class="td-n">{r.total}</td>
+									<td class="td-profile">
+										<span class="edge-profile" role="img" aria-label="{C.columns.initial} {pct(r.initialRatio)} · {C.columns.final} {pct(r.finalRatio)}">
+											<span class="ep-side ep-side--initial">
+												<span class="ep-bar" style:width="{r.initialRatio * 100}%"></span>
+												<span class="ep-threshold" style:right="{threshold * 100}%"></span>
+											</span>
+											<span class="ep-side ep-side--final">
+												<span class="ep-bar" style:width="{r.finalRatio * 100}%"></span>
+												<span class="ep-threshold" style:left="{threshold * 100}%"></span>
+											</span>
+										</span>
+									</td>
 									<td class="td-n">{r.initial} ({pct(r.initialRatio)})</td>
 									<td class="td-n">{r.final} ({pct(r.finalRatio)})</td>
 									<td class="td-n">{pct(r.initialRatio)}</td>
@@ -100,6 +115,51 @@
 </Section>
 
 <style>
+	.edge-hint {
+		margin: .6rem 0 .3rem;
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+	}
+
+	/* Diverging profile: word-start share grows left from the centre, word-end share right. */
+	.edge-profile {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2px;
+		width: 9rem;
+		height: .75rem;
+	}
+
+	.ep-side {
+		position: relative;
+		display: flex;
+		background: var(--tint-xs);
+
+		&.ep-side--initial {
+			justify-content: flex-end;
+			border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+
+			& .ep-bar { background: var(--chart-pos-1); border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+		}
+
+		&.ep-side--final {
+			border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+
+			& .ep-bar { background: var(--chart-pos-3); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+		}
+	}
+
+	.ep-bar {
+		height: 100%;
+	}
+
+	.ep-threshold {
+		position: absolute;
+		inset-block: -2px;
+		width: 2px;
+		background: var(--ink);
+	}
+
 	.edge-note {
 		font-size: var(--text-xs);
 		font-style: italic;

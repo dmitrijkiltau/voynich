@@ -14,6 +14,7 @@ export const EDGE_CHECK_CONTENT = {
   columns: {
     eva: 'Form',
     total: 'n',
+    profile: 'Randprofil',
     initial: 'initial',
     final: 'final',
     confine: 'Konfinierung',
@@ -25,5 +26,6 @@ export const EDGE_CHECK_CONTENT = {
     'REVIEW (geschuetzt)': 'Review (geschützt)',
     'Kandidat': 'Kandidat',
   },
+  profileHint: 'Randprofil: links Anteil am Wortanfang, rechts am Wortende · Strich = Schwelle',
   empty: 'Keine Kandidaten über der aktuellen Schwelle.',
 };

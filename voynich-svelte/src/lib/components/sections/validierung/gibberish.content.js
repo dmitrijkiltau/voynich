@@ -7,6 +7,7 @@ export const GIBBERISH_CONTENT = {
   de: {
     title: 'Gibberish-Test',
     intro: 'Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Zielkorridor: ≤ 10 % strukturelle Falsch-Positive · aktueller Testwert: <strong>8,6 %</strong> (Seed 42, reproduzierbar).',
+    entropyNoteHtml: 'Zur Entropie-Messung siehe <a href="/validierung?check=entropy">OP3-Audit</a>.',
     thresholds: {
       abort:      'Abbruch > 15 %',
       warn:       'Warnzone 11–15 %',
@@ -28,6 +29,13 @@ export const GIBBERISH_CONTENT = {
         d2:        'D2',
       },
       meanNote:  'Mittelwert über 10 Läufe',
+      chart: {
+        aria:   'Falsch-Positiv-Rate je Lauf über Ziel-, Warn- und Abbruchzone',
+        axis:   'Falsch-Positiv-Rate',
+        mean:   (/** @type {string} */ m) => `∅ ${m} %`,
+        run:    (/** @type {number} */ n) => `Lauf ${n}`,
+        detail: (/** @type {number} */ fp, /** @type {number} */ total) => `${fp} von ${total} Pseudowörtern falsch-positiv`,
+      },
       descStats: 'Deskriptive Statistik',
       descRows: {
         mean:      'Mittelwert',
@@ -147,6 +155,7 @@ export const GIBBERISH_CONTENT = {
   en: {
     title: 'Gibberish test',
     intro: 'Falsification tool: randomly generated pseudowords with Voynich-like character statistics are checked against the grammar rules. If too many of them passed, the rule system would be arbitrary. Target corridor: ≤ 10 % structural false positives · current test value: <strong>8.6 %</strong> (seed 42, reproducible).',
+    entropyNoteHtml: 'For the entropy measurement see the <a href="/validation?check=entropy">OP3 audit</a>.',
     thresholds: {
       abort:      'Abort > 15 %',
       warn:       'Warning zone 11–15 %',
@@ -168,6 +177,13 @@ export const GIBBERISH_CONTENT = {
         d2:        'D2',
       },
       meanNote:  'Mean over 10 runs',
+      chart: {
+        aria:   'False-positive rate per run across the target, warning and abort zones',
+        axis:   'False-positive rate',
+        mean:   (/** @type {string} */ m) => `∅ ${m} %`,
+        run:    (/** @type {number} */ n) => `Run ${n}`,
+        detail: (/** @type {number} */ fp, /** @type {number} */ total) => `${fp} of ${total} pseudowords false-positive`,
+      },
       descStats: 'Descriptive statistics',
       descRows: {
         mean:      'Mean',

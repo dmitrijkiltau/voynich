@@ -17,6 +17,7 @@ import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/c
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
 import { getDefaultSegmentationResult } from './components/sections/validierung/segmentation.cache.js';
 import { formatSegmentationMatch } from './components/sections/validierung/segmentation.utils.js';
+import { RELEASE_SNAPSHOT as _SNAP } from './components/sections/validierung/validation.data.js';
 import { compareRuleIds } from './eva-utils.js';
 
 // Computed once, eagerly, at module load — same live BPE/Trie segmentation comparison
@@ -153,6 +154,14 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
   deriveBacktestStats(TESTED, BACKTEST_STATS);
 const _compact     = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
+const _gibberishRate = {
+  de: `${String(_SNAP.gibberish.meanRate).replace('.', ',')} % (Seed ${_SNAP.seed})`,
+  en: `${_SNAP.gibberish.meanRate}% (seed ${_SNAP.seed})`,
+};
+const _cutTopGapMedian = {
+  de: `${_SNAP.cut.topGapMedian} (Seed ${_SNAP.seed}, N=${_SNAP.cut.sampleSize})`,
+  en: `${_SNAP.cut.topGapMedian} (seed ${_SNAP.seed}, N=${_SNAP.cut.sampleSize})`,
+};
 
 /** @type {Array<{ de: string, en: string }>} */
 export const FOLIO_SECTIONS = [
@@ -195,8 +204,10 @@ export const STATS = {
   backtest: '100%',
   backtestFraction: `Typ I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Typ II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
   backtestTotal: String(TESTED.length),
-  gibberishRate: '8,6 % (Seed 42)',
-  cutTopGapMedian: '7 (Seed 42, N=300)',
+  backtestPctI: _btPctI,
+  backtestPctII: _btPctII,
+  gibberishRate: _gibberishRate.de,
+  cutTopGapMedian: _cutTopGapMedian.de,
   // Union of Phase 2 (per-token) and Phase 2b (sequence-based, R19) formalized rules —
   // the system-wide total, distinct from Phase 2's own in-section badge (cut.content.js
   // phase2.coverageLabel), which intentionally stays scoped to its own 15 rules.
@@ -248,7 +259,7 @@ export function getStats(locale) {
     ...STATS,
     date: 'August 2026',
     backtestFraction: `Type I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Type II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
-    gibberishRate: '8.6% (seed 42)',
-    cutTopGapMedian: '7 (seed 42, N=300)',
+    gibberishRate: _gibberishRate.en,
+    cutTopGapMedian: _cutTopGapMedian.en,
   };
 }

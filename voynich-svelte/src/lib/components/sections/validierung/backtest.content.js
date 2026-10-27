@@ -14,5 +14,11 @@ export const BACKTEST_CONTENT = {
     noteHtml: (/** @type {string} */ count) => `Diese ${count} Wörter wurden <em>während</em> der Folioanalyse erstmals identifiziert. Sie belegen interne Systemkonsistenz, aber keine externe Vorhersagekraft. 29 bestätigt, 3 historische Fehlschläge (nicht im Datensatz).`,
   },
   noFpSuffix: '· 0 Falsch-Positive',
+  grid: {
+    title: 'Alle Vorhersagen auf einen Blick — ein Feld je Vorhersage, anklicken springt zur Tabellenzeile',
+    legend: { pass: 'bestätigt', fail: 'nicht (vollständig) bestätigt', pending: 'Prüfung ausstehend' },
+    summaryAuto: (/** @type {number} */ passed, /** @type {number} */ total) => `${passed} von ${total} Belegen bestätigt`,
+    summarySnapshot: (/** @type {string} */ result) => `${result} · Snapshot v7.4`,
+  },
   columns: { prediction: 'Vorhersage', heb: 'Hebräisch', result: 'Befund', context: 'Kontext' },
 };

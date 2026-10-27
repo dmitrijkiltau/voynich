@@ -2,6 +2,9 @@
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
+	import DotPlot from './DotPlot.svelte';
+	import LineChart from './LineChart.svelte';
+	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
 	import { WORD_LENGTH_CONTENT as C } from './word-length.content.js';
 	import {
 		DIST_STATS,
@@ -20,6 +23,23 @@
 		{ id: 'affix', label: C.tabs.affix },
 	];
 	let activeTab = $state('dist');
+
+	const CORPORA = Object.fromEntries(Object.entries(C.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }]));
+
+	const CV_ROWS = DIST_STATS.filter((r) => r.chart !== false).map((r) => ({
+		label: r.label,
+		emphasis: r.highlight === 'voynich',
+		points: [{ entity: r.corpus, value: parseFigure(r.cv) }],
+	}));
+
+	// EVA glyph counts are a different unit than letters: same corpus colour, dashed.
+	const HIST_SERIES = LENGTH_HISTOGRAM.columns.map((label, i) => ({
+		key: label,
+		label,
+		color: CORPUS_COLORS[LENGTH_HISTOGRAM.series[i].corpus],
+		dash: LENGTH_HISTOGRAM.series[i].glyphs ? '6 4' : '',
+		values: LENGTH_HISTOGRAM.rows.map((r) => parseFigure(r.values[i])),
+	}));
 </script>
 
 <StaticReferenceSection
@@ -38,6 +58,7 @@
 
 	<TabPanel id="dist" active={activeTab} idPrefix="wl">
 		<h3>{C.distStats.title}</h3>
+		<DotPlot rows={CV_ROWS} entities={CORPORA} step={0.05} axisLabel={C.cvChart.axis} ariaLabel={C.cvChart.aria} />
 		<div class="table-wrap">
 			<table class="dt ref-table">
 				<thead>
@@ -86,6 +107,14 @@
 
 	<TabPanel id="hist" active={activeTab} idPrefix="wl">
 		<h3>{C.histogram.title}</h3>
+		<LineChart
+			categories={LENGTH_HISTOGRAM.rows.map((r) => r.length)}
+			series={HIST_SERIES}
+			xLabel={C.histChart.xLabel}
+			yLabel={C.histChart.yLabel}
+			unit="%"
+			ariaLabel={C.histChart.aria}
+		/>
 		<div class="table-wrap">
 			<table class="dt ref-table">
 				<thead>

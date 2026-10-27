@@ -4,6 +4,9 @@
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import { SLOT_GRAMMAR_CONTENT as C } from './slot-grammar.content.js';
 	import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCES } from './slot-grammar.data.js';
+	import PositionBars from './PositionBars.svelte';
+	import DotPlot from './DotPlot.svelte';
+	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
 
 	const TABS = [
 		{ id: 'glyph', label: C.tabs.glyph },
@@ -11,6 +14,25 @@
 		{ id: 'restr', label: C.tabs.restr },
 	];
 	let activeTab = $state('glyph');
+
+	const POSITION_ROWS = GLYPH_POSITIONS.map((r) => ({
+		label: r.glyph,
+		shares: [r.ini, r.med, r.fin].map(parseFigure),
+		meta: r.kl,
+		badge: r.single,
+	}));
+
+	const CORPORA = Object.fromEntries(Object.entries(C.miChart.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }]));
+
+	const MI_ROWS = MI_STRATA.map((r) => ({
+		label: r.pooled ? r.length : `${C.miStrata.columns[0]} ${r.length}`,
+		emphasis: r.pooled,
+		points: [
+			{ entity: 'voynich', value: parseFigure(r.voynFull) },
+			{ entity: 'mishnah', value: parseFigure(r.mishFull) },
+			{ entity: 'wlc', value: parseFigure(r.wlcFull) },
+		],
+	}));
 </script>
 
 <StaticReferenceSection
@@ -27,6 +49,12 @@
 
 	<TabPanel id="glyph" active={activeTab} idPrefix="sg">
 		<h3>{C.glyphPositions.title}</h3>
+		<PositionBars
+			rows={POSITION_ROWS}
+			positions={C.positionChart.positions}
+			metaLabel={C.positionChart.metaLabel}
+			ariaLabel={C.positionChart.aria}
+		/>
 		<div class="table-wrap">
 			<table class="dt ref-table">
 				<thead>
@@ -52,6 +80,7 @@
 
 	<TabPanel id="word" active={activeTab} idPrefix="sg">
 		<h3>{C.miStrata.title}</h3>
+		<DotPlot rows={MI_ROWS} entities={CORPORA} step={0.1} axisLabel={C.miChart.axis} ariaLabel={C.miChart.aria} />
 		<div class="table-wrap">
 			<table class="dt ref-table">
 				<thead>

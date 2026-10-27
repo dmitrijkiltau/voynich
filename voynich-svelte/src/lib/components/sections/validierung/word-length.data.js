@@ -5,20 +5,22 @@
 // ableitbar, daher als Datenkonstanten hinterlegt. Quellcode und Rohdaten:
 // siehe Download-Link in WordLengthSection.svelte.
 
+// corpus: chart colour (one per corpus across all charts) · chart: false keeps a
+// row out of the CV chart (proclitics per word is a different measure).
 export const DIST_STATS = [
-  { label: 'Voynich H-Layer — EVA-Glyphen', n: '37.049', mean: '5,05', sd: '1,75', cv: '0,347', qcd: '0,200', skew: '+0,088', kurt: '+0,245', h: '2,836', highlight: 'voynich' },
-  { label: 'Voynich C-Layer — EVA-Glyphen', n: '17.617', mean: '5,01', sd: '1,75', cv: '0,349', qcd: '–', skew: '+0,212', kurt: '+0,521', h: '2,836' },
-  { label: 'Voynich F-Layer — EVA-Glyphen', n: '32.353', mean: '5,08', sd: '1,63', cv: '0,320', qcd: '–', skew: '+0,058', kurt: '+0,121', h: '2,738' },
-  { label: 'Voynich H-Layer — hebr. Buchstaben', n: '37.049', mean: '3,48', sd: '1,24', cv: '0,356', qcd: '–', skew: '+0,297', kurt: '+0,078', h: '2,336' },
-  { label: 'WLC Hebräisch — Token, Buchstaben', n: '284.635', mean: '3,92', sd: '1,28', cv: '0,326', qcd: '0,250', skew: '+0,393', kurt: '−0,094', h: '2,345', highlight: 'ref' },
-  { label: 'WLC Hebräisch — Stamm ohne Proklitika', n: '284.635', mean: '3,45', sd: '1,22', cv: '0,353', qcd: '0,143', skew: '+0,334', kurt: '−0,065', h: '2,308', highlight: 'ref' },
-  { label: 'WLC Hebräisch — Proklitika je Wort', n: '284.635', mean: '0,43', sd: '0,54', cv: '1,248', qcd: '1,000', skew: '+0,700', kurt: '−0,643', h: '1,094', highlight: 'ref' },
-  { label: 'WLC Aramäisch — Token, Buchstaben', n: '4.948', mean: '4,07', sd: '1,48', cv: '0,363', qcd: '0,250', skew: '+0,548', kurt: '+0,168', h: '2,519', highlight: 'ref' },
-  { label: 'Mischna (Sefaria) — Token, Buchstaben', n: '187.055', mean: '4,02', sd: '1,33', cv: '0,331', qcd: '0,250', skew: '+0,409', kurt: '−0,080', h: '2,409', highlight: 'ref' },
-  { label: 'Kontrolle Italienisch — Dante, Commedia (Vers, ca. 1321)', n: '97.187', mean: '4,14', sd: '2,25', cv: '0,544', qcd: '0,500', skew: '+0,702', kurt: '+0,101', h: '3,059', highlight: 'control' },
-  { label: 'Kontrolle Italienisch — Boccaccio, Decameron (Prosa, ca. 1350)', n: '258.763', mean: '4,56', sd: '2,60', cv: '0,571', qcd: '0,500', skew: '+0,799', kurt: '+0,338', h: '3,246', highlight: 'control' },
-  { label: 'Kontrolle Latein — Caesar, De bello Gallico', n: '51.316', mean: '6,18', sd: '2,92', cv: '0,473', qcd: '0,333', skew: '+0,367', kurt: '−0,427', h: '3,477', highlight: 'control' },
-  { label: 'Kontrolle Latein — Vergil, Aeneis', n: '63.795', mean: '5,76', sd: '2,21', cv: '0,384', qcd: '0,273', skew: '+0,225', kurt: '−0,232', h: '3,144', highlight: 'control' },
+  { label: 'Voynich H-Layer — EVA-Glyphen', n: '37.049', mean: '5,05', sd: '1,75', cv: '0,347', qcd: '0,200', skew: '+0,088', kurt: '+0,245', h: '2,836', highlight: 'voynich', corpus: 'voynich' },
+  { label: 'Voynich C-Layer — EVA-Glyphen', n: '17.617', mean: '5,01', sd: '1,75', cv: '0,349', qcd: '–', skew: '+0,212', kurt: '+0,521', h: '2,836', corpus: 'voynich' },
+  { label: 'Voynich F-Layer — EVA-Glyphen', n: '32.353', mean: '5,08', sd: '1,63', cv: '0,320', qcd: '–', skew: '+0,058', kurt: '+0,121', h: '2,738', corpus: 'voynich' },
+  { label: 'Voynich H-Layer — hebr. Buchstaben', n: '37.049', mean: '3,48', sd: '1,24', cv: '0,356', qcd: '–', skew: '+0,297', kurt: '+0,078', h: '2,336', corpus: 'voynich' },
+  { label: 'WLC Hebräisch — Token, Buchstaben', n: '284.635', mean: '3,92', sd: '1,28', cv: '0,326', qcd: '0,250', skew: '+0,393', kurt: '−0,094', h: '2,345', highlight: 'ref', corpus: 'wlc' },
+  { label: 'WLC Hebräisch — Stamm ohne Proklitika', n: '284.635', mean: '3,45', sd: '1,22', cv: '0,353', qcd: '0,143', skew: '+0,334', kurt: '−0,065', h: '2,308', highlight: 'ref', corpus: 'wlc' },
+  { label: 'WLC Hebräisch — Proklitika je Wort', n: '284.635', mean: '0,43', sd: '0,54', cv: '1,248', qcd: '1,000', skew: '+0,700', kurt: '−0,643', h: '1,094', highlight: 'ref', corpus: 'wlc', chart: false },
+  { label: 'WLC Aramäisch — Token, Buchstaben', n: '4.948', mean: '4,07', sd: '1,48', cv: '0,363', qcd: '0,250', skew: '+0,548', kurt: '+0,168', h: '2,519', highlight: 'ref', corpus: 'wlc' },
+  { label: 'Mischna (Sefaria) — Token, Buchstaben', n: '187.055', mean: '4,02', sd: '1,33', cv: '0,331', qcd: '0,250', skew: '+0,409', kurt: '−0,080', h: '2,409', highlight: 'ref', corpus: 'mishnah' },
+  { label: 'Kontrolle Italienisch — Dante, Commedia (Vers, ca. 1321)', n: '97.187', mean: '4,14', sd: '2,25', cv: '0,544', qcd: '0,500', skew: '+0,702', kurt: '+0,101', h: '3,059', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Italienisch — Boccaccio, Decameron (Prosa, ca. 1350)', n: '258.763', mean: '4,56', sd: '2,60', cv: '0,571', qcd: '0,500', skew: '+0,799', kurt: '+0,338', h: '3,246', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Latein — Caesar, De bello Gallico', n: '51.316', mean: '6,18', sd: '2,92', cv: '0,473', qcd: '0,333', skew: '+0,367', kurt: '−0,427', h: '3,477', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Latein — Vergil, Aeneis', n: '63.795', mean: '5,76', sd: '2,21', cv: '0,384', qcd: '0,273', skew: '+0,225', kurt: '−0,232', h: '3,144', highlight: 'control', corpus: 'control' },
 ];
 
 export const WINDOW_CONCENTRATION = [
@@ -37,6 +39,9 @@ export const WINDOW_CONCENTRATION = [
 
 export const LENGTH_HISTOGRAM = {
   columns: ['Voynich EVA', 'Voynich hebr.', 'Mischna', 'WLC Hebr.'],
+  // Chart identity per column; glyphs: EVA glyph counts, a different unit than
+  // letters, so drawn dashed in the corpus colour.
+  series: [{ corpus: 'voynich', glyphs: true }, { corpus: 'voynich' }, { corpus: 'mishnah' }, { corpus: 'wlc' }],
   rows: [
     { length: '1', values: ['2,11', '3,64', '0,05', '0,00'] },
     { length: '2', values: ['6,23', '19,26', '13,26', '14,73'] },

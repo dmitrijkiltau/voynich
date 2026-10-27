@@ -8,7 +8,7 @@ export const WORD_LENGTH_CONTENT = {
     affix: 'Affigierung',
   },
   intro:
-    'OP1 behauptete eine rigide, zu schmale Wortlängenverteilung für freie semitische Morphologie. Skaleninvariant gegen echte semitische Referenzen gemessen (Mischna, Westminster Leningrad Codex) trifft das nicht zu: das Voynich-Korpus ist gleich weit oder weiter gestreut als die Referenzen, nicht enger. Der Befund entlastet OP1 — Details siehe <a href="/validierung#open-problems">Offene Probleme</a>.',
+    'OP1 behauptete eine rigide, zu schmale Wortlängenverteilung für freie semitische Morphologie. Skaleninvariant gegen echte semitische Referenzen gemessen (Mischna, Westminster Leningrad Codex) trifft das nicht zu: das Voynich-Korpus ist gleich weit oder weiter gestreut als die Referenzen, nicht enger. Der Befund entlastet OP1 — Details siehe <a href="/validierung?check=open-problems">Offene Probleme</a>.',
   corpusNote:
     '226 lokale Stolfi-Transkriptionen (224 Folios), H-/C-/F-Layer, gegen 62 Traktate der Kern-Mischna (Sefaria-Export), WLC (hebräisch/aramäisch getrennt), italienische (Dante, Boccaccio) und lateinische Kontrolltexte (Vergil, Caesar).',
   headline: [
@@ -17,6 +17,16 @@ export const WORD_LENGTH_CONTENT = {
     { value: '0,326 / 0,363', label: 'CV WLC Hebr. / Aram.' },
     { value: '79,69 %', label: '4–8-Fenster (Voynich)' },
   ],
+  corpora: { voynich: 'Voynich', wlc: 'WLC (Hebr./Aram.)', mishnah: 'Mischna', control: 'Kontrollen (Ital./Lat.)' },
+  cvChart: {
+    axis: 'Variationskoeffizient CV (sd / Mittel)',
+    aria: 'Variationskoeffizient der Wortlänge je Korpus: Voynich liegt bei den semitischen Referenzen, nicht bei den Kontrollen',
+  },
+  histChart: {
+    xLabel: 'Länge',
+    yLabel: 'Anteil der Tokens',
+    aria: 'Wortlängenverteilung je Korpus als Linien, Voynich in hebräischen Buchstaben neben Mischna und WLC',
+  },
   distStats: {
     title: 'Kennzahlen (Token-Ebene)',
     columns: ['Verteilung', 'n', 'Mittel', 'sd', 'CV', 'QCD', 'Schiefe', 'ExKurt', 'H (bit)'],

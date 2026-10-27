@@ -1,10 +1,13 @@
 <script>
-	import { getStats, pageTitle } from '$lib';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import PageFooter from '$lib/components/PageFooter.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import ValidationSidebar from '$lib/components/sections/validierung/ValidationSidebar.svelte';
+	import { STATS, getStats, pageTitle } from '$lib';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import ToolShell from '$lib/components/ToolShell.svelte';
+	import ToolDossier from '$lib/components/ToolDossier.svelte';
+	import ToolPager from '$lib/components/ToolPager.svelte';
+	import ValidationBoard from '$lib/components/sections/validierung/ValidationBoard.svelte';
 	import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
 	import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
 	import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
@@ -15,30 +18,114 @@
 	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
 	import ZipfSection from '$lib/components/sections/validierung/ZipfSection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
+	import {
+		CHECK_GROUPS, CHECK_SCALES, RELEASE_SNAPSHOT, THRESHOLDS, backtestLevel, zipfLevel, zoneLevel,
+	} from '$lib/components/sections/validierung/validation.data.js';
+	import { op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
+	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
+	import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
+	import { WORD_LENGTH_CONTENT } from '$lib/components/sections/validierung/word-length.content.js';
+	import { SLOT_GRAMMAR_CONTENT } from '$lib/components/sections/validierung/slot-grammar.content.js';
+	import { ENTROPY_CONTENT } from '$lib/components/sections/validierung/entropy.content.js';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 	import { sidebar } from '$lib/sidebar.svelte.js';
-	import { restoreScrollFromHash, scrollToSection, watchSectionScroll } from '$lib/section-scrollspy.svelte.js';
 
-	/** @typedef {{ level: 'pass'|'warn'|'fail'|'neutral'|'pending', label: string }} ValidationStatus */
+	/** @typedef {import('$lib/components/sections/validierung/validation.data.js').ValidationStatus} ValidationStatus */
 
 	const S = $derived(getStats(getLocale()));
 	const navItems = $derived(getSectionNavItems(getLocale(), '/validation'));
 
-	// Word-Length, Slot-Grammar and Entropy expose no runtime verdict (static
-	// reference tables) — default them to a neutral badge referencing their open
-	// problem instead of leaving them stuck on "pending".
-	/** @type {Record<string, ValidationStatus>} */
-	let statuses = $state({
-		'word-length': { level: 'neutral', label: 'OP1' },
-		'slot-grammar': { level: 'neutral', label: 'OP2' },
-		'entropy': { level: 'neutral', label: 'OP3' },
-	});
+	/**
+	 * Reference audits without a runtime verdict: their lead figure and the open
+	 * problem they address.
+	 * @type {Record<string, { op: string, headline: { value: string, label: string } }>}
+	 */
+	const REFERENCE = {
+		'word-length': { op: 'OP1', headline: WORD_LENGTH_CONTENT.headline[0] },
+		'slot-grammar': { op: 'OP2', headline: SLOT_GRAMMAR_CONTENT.headline[0] },
+		'entropy': { op: 'OP3', headline: ENTROPY_CONTENT.headline[0] },
+	};
 
-	const items = $derived(navItems.map((item) => ({
-		...item,
-		status: statuses[item.id] ?? { level: 'pending', label: tt('val.status.pending') },
+	/** @param {'pass'|'warn'|'fail'} level */
+	const verdict = (level) => ({ level, label: tt(`val.status.${level}`) });
+
+	/**
+	 * Overview values before a check has run in this session: verdicts derived
+	 * from the current data files where that is cheap, the release snapshot for
+	 * the seeded client-side protocols, the lead figure for reference audits.
+	 * @returns {Record<string, ValidationStatus>}
+	 */
+	function initialStatuses() {
+		const cut = op5Verdict(RELEASE_SNAPSHOT.cut.topGapMedian, RELEASE_SNAPSHOT.cut.sampleSize);
+		const gibberishRate = RELEASE_SNAPSHOT.gibberish.meanRate;
+		const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
+		const edge = Number(STATS.edgeMergeCandidates);
+		const open = OPEN_PROBLEMS.filter((p) => p.status === 'offen').length;
+
+		return {
+			'backwards-test': {
+				...verdict(backtestLevel(STATS.backtestPctI, STATS.backtestPctII)),
+				value: STATS.backtestPctI, display: `${STATS.backtestPctI} %`, source: 'data',
+			},
+			'cut': {
+				...verdict(cut === 'ok' ? 'pass' : cut),
+				value: RELEASE_SNAPSHOT.cut.topGapMedian, display: String(RELEASE_SNAPSHOT.cut.topGapMedian), source: 'snapshot',
+			},
+			'gibberish': {
+				...verdict(zoneLevel(THRESHOLDS.gibberish, gibberishRate)),
+				value: gibberishRate, display: `${gibberishRate} %`, source: 'snapshot',
+			},
+			'segmentation': {
+				...verdict(zoneLevel(THRESHOLDS.segmentation, segPct)),
+				value: segPct, display: `${segPct} %`, source: 'data',
+			},
+			'edge-check': { level: 'neutral', label: `${edge}`, value: edge, display: `${edge}`, source: 'data' },
+			...Object.fromEntries(Object.entries(REFERENCE).map(([id, r]) => [
+				id, /** @type {ValidationStatus} */ ({ level: 'neutral', label: r.op, display: r.headline.value, source: 'reference' }),
+			])),
+			'open-problems': { level: 'neutral', label: `${open}`, value: open, display: `${open}`, source: 'data' },
+		};
+	}
+
+	/** Results of checks run (or fetched) in this session — override the initial values. @type {Record<string, ValidationStatus>} */
+	let computed = $state({});
+
+	/** @type {Record<string, ValidationStatus>} */
+	const statuses = $derived({ ...initialStatuses(), ...computed });
+
+	/** @param {string} id */
+	function statusHandler(id) {
+		return (/** @type {ValidationStatus} */ status) => { computed[id] = { ...status, source: 'live' }; };
+	}
+
+	/** @type {ValidationStatus} */
+	const PENDING = $derived({ level: 'pending', label: tt('val.status.pending') });
+
+	const items = $derived(navItems.map((item) => ({ ...item, status: statuses[item.id] ?? PENDING })));
+
+	/** @param {string} id */
+	const checkHref = (id) => link(`/validation?check=${id}`);
+
+	const boardGroups = $derived(CHECK_GROUPS.map((group) => ({
+		id: group.id,
+		label: tt(`val.group.${group.id}`),
+		items: group.checks.flatMap((id) => {
+			const item = items.find((i) => i.id === id);
+			if (!item) return [];
+			return [{
+				id,
+				label: item.label,
+				href: checkHref(id),
+				status: item.status,
+				caption: REFERENCE[id]?.headline.label ?? tt(`val.metric.${id}`),
+				source: tt(`val.source.${item.status.source ?? 'pending'}`, { seed: RELEASE_SNAPSHOT.seed }),
+				scale: CHECK_SCALES[id],
+			}];
+		}),
 	})));
+
+	const VERDICT_LEVELS = /** @type {const} */ (['pass', 'warn', 'fail']);
+	const LEGEND_LEVELS = /** @type {const} */ ([...VERDICT_LEVELS, 'neutral']);
 
 	const summaryCounts = $derived.by(() => {
 		const counts = { pass: 0, warn: 0, fail: 0, neutral: 0, pending: 0 };
@@ -46,172 +133,247 @@
 		return counts;
 	});
 
-	const filteredItems = $derived.by(() => {
-		const q = sidebar.filter.trim().toLowerCase();
-		if (!q) return items;
-		return items.filter((item) => item.label.toLowerCase().includes(q));
+	// A legacy `#id` anchor (old links, copied section links) selects its check
+	// too — only after hydration, since the server never sees the hash.
+	let mounted = $state(false);
+
+	/** Selected check from `?check=` (or a legacy anchor); empty = overview. */
+	const activeId = $derived.by(() => {
+		const id = page.url.searchParams.get('check') ?? (mounted ? page.url.hash.slice(1) : '');
+		return navItems.some((item) => item.id === id) ? id : '';
+	});
+	const activeIndex = $derived(navItems.findIndex((item) => item.id === activeId));
+	const activeItem = $derived(navItems[activeIndex]);
+	const prevItem = $derived(navItems[activeIndex - 1]);
+	const nextItem = $derived(activeIndex >= 0 ? navItems[activeIndex + 1] : undefined);
+
+	onMount(() => {
+		mounted = true;
+
+		// Zipf's verdict needs the corpus curve from the API; fetch it once so the
+		// board has a value without opening the check.
+		fetch('/api/zipf')
+			.then((res) => (res.ok ? res.json() : null))
+			.then((data) => {
+				const v = data?.series?.voynich;
+				if (!v || computed.zipf) return;
+				const label = `α ${v.alpha.toFixed(2)}`;
+				computed.zipf = { level: zipfLevel(v.alpha, v.r2), label, value: v.alpha, display: label, source: 'data' };
+			})
+			.catch(() => { /* the board keeps the pending state */ });
 	});
 
-	const visibleIds = $derived(new Set(filteredItems.map((item) => item.id)));
-
-	/** @param {string} id */
-	function statusHandler(id) {
-		return (/** @type {ValidationStatus} */ status) => { statuses[id] = status; };
-	}
-
-	/** @param {string} id */
-	function selectSection(id) {
-		scrollToSection(id, 'val-overview');
-	}
-
+	// The header's burger menu renders the check list on mobile.
 	$effect(() => {
 		sidebar.page = 'validation';
-		sidebar.onSelect = selectSection;
+		sidebar.onSelect = (id) => goto(id ? checkHref(id) : link('/validation'));
 		return () => { sidebar.page = null; };
 	});
 
 	$effect(() => {
-		sidebar.items = filteredItems;
+		const q = sidebar.filter.trim().toLowerCase();
+		sidebar.items = q ? items.filter((item) => item.label.toLowerCase().includes(q)) : items;
 	});
 
-	onMount(restoreScrollFromHash);
-
-	watchSectionScroll(() => navItems.map((item) => item.id), 'val-overview');
+	$effect(() => {
+		sidebar.active = activeId;
+	});
 </script>
 
 <svelte:head>
-	<title>{pageTitle(getLocale(), tt('page.validation.title'))}</title>
+	<title>{pageTitle(getLocale(), activeItem ? `${activeItem.label} · ${tt('page.validation.title')}` : tt('page.validation.title'))}</title>
 	<meta name="description" content={tt('page.validation.desc')} />
 </svelte:head>
 
-<div class="val-shell">
-	<aside class="val-sidebar" aria-label={tt('page.validation.title')}>
-		<ValidationSidebar items={filteredItems} activeSection={sidebar.active} bind:filterText={sidebar.filter} onSelect={selectSection} />
-	</aside>
+{#snippet pager()}
+	<ToolPager
+		backHref={link('/validation')}
+		backLabel={tt('val.sidebar.overview')}
+		prev={prevItem ? { href: checkHref(prevItem.id), label: prevItem.label } : null}
+		next={nextItem ? { href: checkHref(nextItem.id), label: nextItem.label } : null}
+		position="{activeIndex + 1} / {navItems.length}"
+		positionTitle={tt('val.pager.position', { n: activeIndex + 1, total: navItems.length })}
+	/>
+{/snippet}
 
-	<main class="val-main">
-		<Section id="val-overview">
-			<h1 class="overview-title">{tt('page.validation.title')}</h1>
-			<p class="overview-sub">{tt('page.validation.subtitle')}</p>
+<ToolShell
+	title={tt('page.validation.title')}
+	subtitle={activeItem?.label ?? tt('val.overview.subtitle', { count: navItems.length })}
+	actions={activeItem ? pager : undefined}
+	footerSubtitle={tt('page.validation.footer', {
+		backtest: S.backtestFraction,
+		lexicon: S.lexicon,
+		rules: S.rules,
+	})}
+>
+	{#if activeItem}
+		<ToolDossier>
+			{#snippet side()}
+				<div class="val-side">
+					<ValidationBoard groups={boardGroups} {activeId} compact />
+				</div>
+			{/snippet}
 
-			<p class="overview-intro">{tt('val.overview.intro')}</p>
+			<div class="val-sheet">
+				{#if activeId === 'backwards-test'}<BacktestSection onStatus={statusHandler('backwards-test')} />
+				{:else if activeId === 'cut'}<CutSection onStatus={statusHandler('cut')} />
+				{:else if activeId === 'gibberish'}<GibberishSection onStatus={statusHandler('gibberish')} />
+				{:else if activeId === 'segmentation'}<SegmentationSection onStatus={statusHandler('segmentation')} />
+				{:else if activeId === 'edge-check'}<EdgeCheckSection onStatus={statusHandler('edge-check')} />
+				{:else if activeId === 'slot-grammar'}<SlotGrammarSection />
+				{:else if activeId === 'word-length'}<WordLengthSection />
+				{:else if activeId === 'entropy'}<EntropySection />
+				{:else if activeId === 'zipf'}<ZipfSection onStatus={statusHandler('zipf')} />
+				{:else if activeId === 'open-problems'}<OpenProblemsSection onStatus={statusHandler('open-problems')} />
+				{/if}
+			</div>
+		</ToolDossier>
+	{:else}
+		<div class="val-overview">
+			<p class="val-intro">{tt('val.overview.intro')}</p>
 
-			<div class="overview-summary">
-				<span class="sum-item">{items.length} {tt('val.overview.checksLabel')}</span>
-				{#if summaryCounts.pass}<span class="sum-item sum-pass">{summaryCounts.pass} {tt('val.status.pass')}</span>{/if}
-				{#if summaryCounts.warn}<span class="sum-item sum-warn">{summaryCounts.warn} {tt('val.status.warn')}</span>{/if}
-				{#if summaryCounts.fail}<span class="sum-item sum-fail">{summaryCounts.fail} {tt('val.status.fail')}</span>{/if}
+			<div class="val-summary">
+				{#each VERDICT_LEVELS as level (level)}
+					{#if summaryCounts[level]}
+						<span class="val-pill val-pill--{level}">{summaryCounts[level]} {tt(`val.status.${level}`)}</span>
+					{/if}
+				{/each}
 			</div>
 
-			<h2 class="ov-h">{tt('val.overview.legendTitle')}</h2>
-			<DataTable class="val-legend-table">
-				<tbody>
-					<tr><td><span class="legend-badge legend-badge--pass">{tt('val.status.pass')}</span></td><td>{tt('val.overview.legend.pass')}</td></tr>
-					<tr><td><span class="legend-badge legend-badge--warn">{tt('val.status.warn')}</span></td><td>{tt('val.overview.legend.warn')}</td></tr>
-					<tr><td><span class="legend-badge legend-badge--fail">{tt('val.status.fail')}</span></td><td>{tt('val.overview.legend.fail')}</td></tr>
-					<tr><td><span class="legend-badge legend-badge--neutral">—</span></td><td>{tt('val.overview.legend.neutral')}</td></tr>
-				</tbody>
-			</DataTable>
+			<ValidationBoard groups={boardGroups} />
 
-			<p class="overview-footer">{tt('page.validation.footer', {
-				backtest: S.backtestFraction,
-				lexicon: S.lexicon,
-				rules: S.rules,
-			})}</p>
-		</Section>
-
-		{#if !filteredItems.length}
-			<p class="no-results">{tt('val.noResults', { q: sidebar.filter })}</p>
-		{:else}
-			{#if visibleIds.has('backwards-test')}<BacktestSection onStatus={statusHandler('backwards-test')} />{/if}
-			{#if visibleIds.has('cut')}<CutSection onStatus={statusHandler('cut')} />{/if}
-			{#if visibleIds.has('segmentation')}<SegmentationSection onStatus={statusHandler('segmentation')} />{/if}
-			{#if visibleIds.has('edge-check')}<EdgeCheckSection onStatus={statusHandler('edge-check')} />{/if}
-			{#if visibleIds.has('gibberish')}<GibberishSection onStatus={statusHandler('gibberish')} />{/if}
-			{#if visibleIds.has('word-length')}<WordLengthSection />{/if}
-			{#if visibleIds.has('slot-grammar')}<SlotGrammarSection />{/if}
-			{#if visibleIds.has('entropy')}<EntropySection />{/if}
-			{#if visibleIds.has('zipf')}<ZipfSection onStatus={statusHandler('zipf')} />{/if}
-			{#if visibleIds.has('open-problems')}<OpenProblemsSection onStatus={statusHandler('open-problems')} />{/if}
-		{/if}
-
-		<PageFooter />
-	</main>
-</div>
+			<section class="val-legend" aria-labelledby="val-legend-title">
+				<h2 id="val-legend-title" class="val-legend-title">{tt('val.overview.legendTitle')}</h2>
+				<dl>
+					{#each LEGEND_LEVELS as level (level)}
+						<div class="val-legend-row">
+							<dt class="val-legend-badge val-legend-badge--{level}">{level === 'neutral' ? '—' : tt(`val.status.${level}`)}</dt>
+							<dd>{tt(`val.overview.legend.${level}`)}</dd>
+						</div>
+					{/each}
+				</dl>
+			</section>
+		</div>
+	{/if}
+</ToolShell>
 
 <style>
-	.val-shell {
-		display: grid;
-		grid-template-columns: var(--sidebar-w) 1fr;
-		min-height: 100dvh;
+	.val-overview {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		padding: 1.25rem 2.5rem 2rem;
+		color: var(--dark-text);
 
-		@media (max-width: 768px) {
-			grid-template-columns: 1fr;
-		}
+		@media (max-width: 1200px) { padding-inline: 1.8rem; }
+		@media (max-width: 900px) { padding: 1rem; }
 	}
 
-	.val-sidebar {
-		position: sticky;
-		top: var(--nav-h);
-		height: calc(100dvh - var(--nav-h));
-		background: var(--parch-l);
-		border-right: 1px solid var(--border);
-		z-index: var(--z-sidebar);
-
-		@media (max-width: 768px) {
-			display: none;
-		}
+	.val-intro {
+		margin: 0;
+		max-width: 60rem;
+		font-size: var(--text-sm);
+		line-height: 1.6;
+		color: var(--dark-text-dim);
 	}
 
-	.val-main {
-		min-width: 0;
-
-		/* Anchor-jump breathing room — Section itself doesn't set this. */
-		:global(.section-outer) {
-			scroll-margin-top: 1.5rem;
-		}
-	}
-
-	.overview-summary {
+	.val-summary {
 		display: flex;
 		flex-wrap: wrap;
 		gap: .5rem;
-		margin-bottom: 1.6rem;
 	}
 
-	.sum-item {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .06em;
-		padding: .18rem .55rem;
-		background: var(--parch-l);
-		border: 1px solid var(--border);
+	.val-pill {
+		padding: .18rem .6rem;
+		border: 1px solid var(--dark-border);
 		border-radius: var(--radius-full);
-		color: var(--ink-l);
-	}
-
-	.sum-pass { color: var(--green); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
-	.sum-warn { color: var(--gold);  border-color: color-mix(in srgb, var(--gold) 35%, transparent); }
-	.sum-fail { color: var(--red);   border-color: color-mix(in srgb, var(--red) 30%, transparent); }
-
-	.ov-h {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .12em;
-		text-transform: uppercase;
-		color: var(--ink-f);
-		margin-bottom: .5rem;
-	}
-
-	.legend-badge {
 		font-family: var(--font-mono);
 		font-size: var(--text-2xs);
 		font-weight: 700;
 		letter-spacing: .04em;
+		color: var(--dark-text-dim);
+
+		&.val-pill--pass { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
+		&.val-pill--warn { color: color-mix(in srgb, var(--gold) 75%, var(--dark-text)); }
+		&.val-pill--fail { color: color-mix(in srgb, var(--red) 70%, var(--dark-text)); }
 	}
 
-	.legend-badge--pass    { color: var(--green); }
-	.legend-badge--warn    { color: var(--gold); }
-	.legend-badge--fail    { color: var(--red); }
-	.legend-badge--neutral { color: var(--ink-f); font-weight: 400; }
+	.val-legend {
+		padding-top: 1rem;
+		border-top: 1px solid var(--dark-border);
+
+		& dl {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+			gap: .4rem 1.5rem;
+			margin: 0;
+		}
+	}
+
+	.val-legend-title {
+		margin: 0 0 .5rem;
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-xs);
+		font-weight: 400;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+		color: var(--dark-text-dim);
+	}
+
+	.val-legend-row {
+		display: flex;
+		align-items: baseline;
+		gap: .6rem;
+
+		& dd {
+			margin: 0;
+			font-size: var(--text-xs);
+			line-height: 1.45;
+			color: var(--dark-text-mid);
+		}
+	}
+
+	.val-legend-badge {
+		flex-shrink: 0;
+		min-width: 2.6rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		font-weight: 700;
+		letter-spacing: .04em;
+
+		&.val-legend-badge--pass { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
+		&.val-legend-badge--warn { color: color-mix(in srgb, var(--gold) 75%, var(--dark-text)); }
+		&.val-legend-badge--fail { color: color-mix(in srgb, var(--red) 70%, var(--dark-text)); }
+		&.val-legend-badge--neutral { color: var(--dark-text-dim); font-weight: 400; }
+	}
+
+	/* The board list duplicates the bar's pager and the burger menu on narrow screens. */
+	.val-side {
+		@media (max-width: 900px) { display: none; }
+		@media print { display: none; }
+	}
+
+	/*
+	 * The checks keep their parchment styling (tables, protocols, print layout)
+	 * on a light sheet inside the dark tool frame.
+	 */
+	.val-sheet {
+		min-width: 0;
+		border: 1px solid var(--dark-border);
+		border-radius: var(--radius-md);
+		background: var(--parch);
+		color: var(--ink);
+
+		& :global(section.section-outer) {
+			padding-inline: 1.8rem;
+			border-bottom: none;
+
+			@media (max-width: 480px) { padding-inline: 1rem; }
+		}
+
+		@media print {
+			border: none;
+			background: none;
+		}
+	}
 </style>

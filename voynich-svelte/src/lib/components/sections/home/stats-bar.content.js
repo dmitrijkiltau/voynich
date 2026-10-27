@@ -22,13 +22,13 @@ export const STATS_BAR_CONTENT = {
           `${s.validatedRules} validiert · + ${s.rules - s.validatedRules} Kandidaten`,
       },
       {
-        href: linkFor('de', '/validierung#backwards-test'),
+        href: linkFor('de', '/validierung?check=backwards-test'),
         value: (/** @type {{ backtest: string }} */ s) => s.backtest,
         label: 'Rückwärtstest Typ I',
         meta: '10 / 10 · Genuine Prä-Analyse-Vorhersagen',
       },
       {
-        href: linkFor('de', '/validierung#backwards-test'),
+        href: linkFor('de', '/validierung?check=backwards-test'),
         value: '0',
         label: 'Falsch-Positive',
         meta: (/** @type {{ backtestTotal: string }} */ s) => `${s.backtestTotal} kontrollierte Rückwärtstests`,
@@ -54,13 +54,13 @@ export const STATS_BAR_CONTENT = {
           `${s.validatedRules} validated · + ${s.rules - s.validatedRules} candidates`,
       },
       {
-        href: linkFor('en', '/validation#backwards-test'),
+        href: linkFor('en', '/validation?check=backwards-test'),
         value: (/** @type {{ backtest: string }} */ s) => s.backtest,
         label: 'Backward test type I',
         meta: '10 / 10 · genuine pre-analysis predictions',
       },
       {
-        href: linkFor('en', '/validation#backwards-test'),
+        href: linkFor('en', '/validation?check=backwards-test'),
         value: '0',
         label: 'False positives',
         meta: (/** @type {{ backtestTotal: string }} */ s) => `${s.backtestTotal} controlled backward tests`,

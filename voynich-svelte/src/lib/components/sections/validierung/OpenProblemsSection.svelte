@@ -3,11 +3,12 @@
 	import { STATS } from '$lib/index.js';
 	import Section from '$lib/components/Section.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
+	import ProblemMatrix from './ProblemMatrix.svelte';
 	import { slide } from 'svelte/transition';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { openProblemsContent } from './open-problems.content.js';
 
-	/** @type {{ onStatus?: (status: { level: 'neutral', label: string }) => void }} */
+	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
 	/** @type {Record<string, boolean>} */
@@ -16,7 +17,8 @@
 	);
 
 	$effect(() => {
-		onStatus?.({ level: 'neutral', label: `${OPEN_PROBLEMS.filter(p => p.status === 'offen').length}` });
+		const open = OPEN_PROBLEMS.filter(p => p.status === 'offen').length;
+		onStatus?.({ level: 'neutral', label: `${open}`, value: open, display: `${open}` });
 	});
 
 	const C = $derived(openProblemsContent(getLocale()));
@@ -24,6 +26,22 @@
 	const severityLabels = $derived(C.severity);
 	/** @type {Record<string, string>} */
 	const statusLabels = $derived(C.status);
+
+	/** Matrix filter; null = any. @type {string | null} */
+	let severityFilter = $state(null);
+	/** @type {string | null} */
+	let statusFilter = $state(null);
+
+	const visibleProblems = $derived(OPEN_PROBLEMS.filter((p) =>
+		(severityFilter == null || p.severity === severityFilter) && (statusFilter == null || p.status === statusFilter)));
+
+	/** Matrix axes: only values that occur, in the order of their labels. */
+	const severityAxis = $derived(Object.entries(/** @type {Record<string, string>} */ (C.severityShort))
+		.filter(([key]) => OPEN_PROBLEMS.some((p) => p.severity === key))
+		.map(([key, label]) => ({ key, label })));
+	const statusAxis = $derived(Object.entries(statusLabels)
+		.filter(([key]) => OPEN_PROBLEMS.some((p) => p.status === key))
+		.map(([key, label]) => ({ key, label })));
 
 	/** @param {string} id */
 	function toggle(id) {
@@ -40,8 +58,24 @@
 			<p>{@html C.auditNote.textHtml}</p>
 		</InfoCard>
 
+		<ProblemMatrix
+			items={OPEN_PROBLEMS}
+			severities={severityAxis}
+			statuses={statusAxis}
+			bind:severity={severityFilter}
+			bind:status={statusFilter}
+			labels={C.matrix}
+		/>
+
+		<p class="filter-state" aria-live="polite">
+			{C.matrix.showing(visibleProblems.length, OPEN_PROBLEMS.length)}
+			{#if severityFilter != null || statusFilter != null}
+				<button type="button" class="filter-reset" onclick={() => { severityFilter = null; statusFilter = null; }}>{C.matrix.showAll}</button>
+			{/if}
+		</p>
+
 		<div class="problem-list">
-			{#each OPEN_PROBLEMS as p (p.id)}
+			{#each visibleProblems as p (p.id)}
 				<div class="problem-card" class:moratorium={p.status === 'moratorium'} class:is-closed={!openState[p.id]}>
 					<button class="problem-header" onclick={() => toggle(p.id)} aria-expanded={openState[p.id]}>
 						<span class="problem-id">{p.id}</span>
@@ -101,7 +135,7 @@
 						{/each}
 					</tbody>
 				</table>
-				<p style="margin:.6rem 0 0;font-size:var(--text-xs);color:var(--ink-f)">{C.scheolNote}</p>
+				<p class="scheol-note">{C.scheolNote}</p>
 			</div>
 		</InfoCard>
 	</div>
@@ -112,6 +146,35 @@
 		margin-bottom: 1.5rem;
 	}
 	:global(.audit-note) p { margin: 0; font-size: var(--text-xs); }
+
+	.filter-state {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: .3rem .9rem;
+		margin: 0 0 1rem;
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+	}
+
+	.filter-reset {
+		padding: 0;
+		border: none;
+		background: none;
+		font: inherit;
+		color: var(--ink-l);
+		text-decoration: underline;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible { color: var(--ink); }
+	}
+
+	.scheol-note {
+		margin: .6rem 0 0;
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+	}
 
 	.problem-list {
 		display: flex;

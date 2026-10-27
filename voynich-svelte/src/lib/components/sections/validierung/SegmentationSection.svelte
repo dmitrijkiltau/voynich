@@ -15,8 +15,9 @@
 	import { SEGMENTATION_CONTENT as C } from './segmentation.content.js';
   import { SvelteSet } from 'svelte/reactivity';
 	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { THRESHOLDS, zoneLevel } from './validation.data.js';
 
-	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
 	const TABS = [
@@ -89,15 +90,14 @@
 	const comparison = $derived(candidates ? compareToGrammar(candidates, { minBranchingFactor, minSupport }) : null);
 	const matchPct = $derived(comparison ? Math.round(comparison.matchRate * 100) : 0);
 	const verdict = $derived.by(() => {
-		if (matchPct >= 70) return 'ok';
-		if (matchPct >= 40) return 'warn';
-		return 'fail';
+		const level = zoneLevel(THRESHOLDS.segmentation, matchPct);
+		return level === 'pass' ? 'ok' : level;
 	});
 
 	$effect(() => {
 		if (!comparison) return;
 		const level = verdict === 'ok' ? 'pass' : verdict;
-		onStatus?.({ level, label: tt(`val.status.${level}`) });
+		onStatus?.({ level, label: tt(`val.status.${level}`), value: matchPct, display: `${matchPct} %` });
 	});
 
 	const AFFIX_ROW_LIMIT = 15;

@@ -98,6 +98,19 @@
   --heat-6: #edb158;
   --heat-7: #f4d690;
 
+  /* chart series on parchment, one colour per corpus across all charts — validated
+     against --parch-200 (lightness band, chroma, CVD and normal-vision separation
+     over all pairs); the control corpus stays the neutral de-emphasis ink */
+  --chart-voynich: #c2412d;
+  --chart-wlc:     #2f6db8;
+  --chart-mishnah: #1a8f6c;
+  --chart-control: var(--ink-f);
+
+  /* ordinal ramp on parchment for word positions (initial → medial → final) */
+  --chart-pos-1: #7ea8de;
+  --chart-pos-2: #4a7ec4;
+  --chart-pos-3: #1d4a87;
+
   /* z-index scale */
   --z-base:     1;
   --z-marker:   20;

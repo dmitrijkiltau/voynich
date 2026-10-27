@@ -8,10 +8,16 @@
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Button from '$lib/components/Button.svelte';
+	import ThresholdScale from './ThresholdScale.svelte';
+	import StripChart from './StripChart.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { THRESHOLDS, zoneLevel } from './validation.data.js';
 
-	/** @type {{ onStatus?: (status: { level: 'pass'|'warn'|'fail', label: string }) => void }} */
+	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
+
+	/** @param {number} rate */
+	const rateLevel = (rate) => zoneLevel(THRESHOLDS.gibberish, rate);
 
 	const C = $derived(gibberishContent(getLocale()));
 
@@ -77,13 +83,14 @@
 		const sd   = Math.sqrt(rates.map(r => (r - mean) ** 2).reduce((a, b) => a + b, 0) / n);
 		const min  = Math.min(...rates);
 		const max  = Math.max(...rates);
-		const overAbbruch  = rates.filter(r => r > 15).length;
-		const inWarnzone   = rates.filter(r => r > 10 && r <= 15).length;
-		const inZielkorr   = rates.filter(r => r <= 10).length;
-		const abstandRaw   = mean - 15;
+		const levels       = rates.map(r => rateLevel(r));
+		const overAbbruch  = levels.filter(l => l === 'fail').length;
+		const inWarnzone   = levels.filter(l => l === 'warn').length;
+		const inZielkorr   = levels.filter(l => l === 'pass').length;
+		const abstandRaw   = mean - THRESHOLDS.gibberish.abort;
 		const abstand      = (abstandRaw >= 0 ? '+' : '') + abstandRaw.toFixed(1);
-		const failProtocol = mean > 15;
-		const warnProtocol = !failProtocol && mean > 10;
+		const failProtocol = rateLevel(mean) === 'fail';
+		const warnProtocol = rateLevel(mean) === 'warn';
 		const meanGraphH     = runs.reduce((a, r) => a + (r.graphH ?? 0), 0) / runs.length;
 		const meanGraphH2    = runs.reduce((a, r) => a + (r.graphH2 ?? 0), 0) / runs.length;
 		const meanGraphH_raw = runs.reduce((a, r) => a + (r.graphH_raw ?? 0), 0) / runs.length;
@@ -110,7 +117,7 @@
 	$effect(() => {
 		if (!protocolStats) return;
 		const level = protocolStats.failProtocol ? 'fail' : protocolStats.warnProtocol ? 'warn' : 'pass';
-		onStatus?.({ level, label: tt(`val.status.${level}`) });
+		onStatus?.({ level, label: tt(`val.status.${level}`), value: Number(protocolStats.mean), display: `${protocolStats.mean} %` });
 	});
 
 	/** @param {ReturnType<typeof analyzeWord>} r */
@@ -121,16 +128,23 @@
 		return 'ms-cap';
 	}
 
+	/** Run row picked in the strip chart. */
+	let selectedRun = $state(-1);
+
+	/** @param {number} i */
+	function selectRun(i) {
+		selectedRun = i;
+		document.getElementById(`gib-run-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+
 	/** @param {number} rate */
 	function rateZone(rate) {
-		if (rate > 15) return 'zone-fail';
-		if (rate > 10) return 'zone-warn';
-		return 'zone-ok';
+		return { fail: 'zone-fail', warn: 'zone-warn', pass: 'zone-ok' }[rateLevel(rate)];
 	}
 
 	/** @param {number} rate */
 	function rateTone(rate) {
-		return rate > 15 ? 'red' : rate > 10 ? 'gold' : 'green';
+		return /** @type {const} */ ({ fail: 'red', warn: 'gold', pass: 'green' })[rateLevel(rate)];
 	}
 
 	function toggleRow(/** @type {number} */ i) {
@@ -154,16 +168,17 @@
 	<h2>{C.title}</h2>
 	<p>{@html C.intro}</p>
 
-	<p class="gib-note">Zur Entropie-Messung siehe <a href="/validierung#entropy">OP3-Audit</a>.</p>
+	<p class="gib-note">{@html C.entropyNoteHtml}</p>
 
-	<div class="threshold-bar">
-			<span class="thr thr-fail">{C.thresholds.abort}</span>
-			<span class="thr-sep">·</span>
-			<span class="thr thr-warn">{C.thresholds.warn}</span>
-			<span class="thr-sep">·</span>
-			<span class="thr thr-ok">{C.thresholds.target}</span>
-			<span class="thr-divider"></span>
-			<span class="thr thr-hist">{C.thresholds.historical}</span>
+	<div class="gib-scale">
+		<ThresholdScale
+			tone="light"
+			scale={THRESHOLDS.gibberish}
+			value={protocolStats ? Number(protocolStats.mean) : null}
+			valueLabel={protocolStats ? C.protocol.chart.mean(protocolStats.mean) : ''}
+			labels={{ pass: C.thresholds.target, warn: C.thresholds.warn, fail: C.thresholds.abort }}
+		/>
+		<p class="gib-hist">{C.thresholds.historical}</p>
 	</div>
 
 	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
@@ -239,6 +254,16 @@
 			</div>
 
 			<div class="protocol-body protocol-body--spaced">
+				<StripChart
+					scale={THRESHOLDS.gibberish}
+					points={runs.map((r) => ({ value: r.fpRate, label: C.protocol.chart.run(r.run), detail: C.protocol.chart.detail(r.passed + r.lexhits, r.total) }))}
+					mean={Number(protocolStats.mean)}
+					meanLabel={C.protocol.chart.mean(protocolStats.mean)}
+					axisLabel={C.protocol.chart.axis}
+					ariaLabel={C.protocol.chart.aria}
+					onSelect={selectRun}
+				/>
+
 				<table class="dt proto-table">
 					<thead>
 						<tr>
@@ -255,7 +280,7 @@
 					</thead>
 					<tbody>
 						{#each runs as r, i (i)}
-							<tr class="proto-row {rateZone(r.fpRate)}">
+							<tr id="gib-run-{i}" class="proto-row {rateZone(r.fpRate)}" class:is-selected={selectedRun === i}>
 								<td class="td-run">{r.run}</td>
 								<td class="td-n">{r.total}</td>
 								<td class="td-rate"><strong>{r.fpRate} %</strong></td>
@@ -420,7 +445,7 @@
 				size="lg"
 				value={`${stats.fpRate} %`}
 				label={C.singleTest.rateTitle}
-				sub={stats.fpRate > 15 ? C.singleTest.verdictAbort : stats.fpRate > 10 ? C.singleTest.verdictWarn : C.singleTest.verdictOk}
+				sub={{ fail: C.singleTest.verdictAbort, warn: C.singleTest.verdictWarn, pass: C.singleTest.verdictOk }[rateLevel(stats.fpRate)]}
 			/>
 
 			<StatGrid columns={3} tone="light" items={[
@@ -535,6 +560,22 @@
 </Section>
 
 <style>
+	/* Outranks the zone tints (.proto-row.zone-* td) so the picked run stands out. */
+	.proto-row.is-selected td {
+		background: color-mix(in srgb, var(--gold) 16%, transparent);
+	}
+
+	.gib-scale {
+		max-width: 40rem;
+		margin-bottom: 1.2rem;
+	}
+
+	.gib-hist {
+		margin: .35rem 0 0;
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+	}
+
 	.gib-note {
 		font-size: var(--text-xs);
 		color: var(--ink-f);

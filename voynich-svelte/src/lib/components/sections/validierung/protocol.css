@@ -75,31 +75,6 @@
 	& li { margin-bottom: .3rem; }
 }
 
-/* Threshold bar */
-.threshold-bar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: .3rem .5rem;
-	font-size: var(--text-xs);
-	margin-bottom: 1.2rem;
-  padding: .9rem .9rem 0;
-}
-
-.thr {
-	font-family: var(--font-smallcaps);
-	font-size: var(--text-xs);
-	letter-spacing: .08em;
-	padding: .18rem .55rem;
-	white-space: nowrap;
-
-	&.thr-fail { background: color-mix(in srgb, var(--red) 10%, transparent); color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 25%, transparent); }
-	&.thr-warn { background: color-mix(in srgb, var(--gold) 10%, transparent); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
-	&.thr-ok   { background: color-mix(in srgb, var(--green) 8%, transparent);  color: var(--green);  border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);  }
-}
-
-.thr-sep { color: var(--ink-f); opacity: .5; }
-
 /* Controls */
 .ctrl-label {
 	letter-spacing: .15em;
