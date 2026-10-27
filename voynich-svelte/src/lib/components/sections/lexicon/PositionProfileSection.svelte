@@ -204,7 +204,7 @@
 	<div class="gp-lab">
 		<div class="gp-head">
 			<h2 class="gp-title">{tt(`pos.title.${shown.unit}`)}</h2>
-			<p class="gp-intro">{tt(`pos.intro.${shown.unit}`)}</p>
+			<p class="tool-intro">{tt(`pos.intro.${shown.unit}`)}</p>
 		</div>
 
 		{#if error}
@@ -302,14 +302,6 @@
 		font-size: var(--text-lg);
 		font-weight: 400;
 		color: var(--dark-text);
-	}
-
-	.gp-intro {
-		margin: 0;
-		max-width: 60rem;
-		font-size: var(--text-sm);
-		line-height: 1.55;
-		color: var(--dark-text-dim);
 	}
 
 	/* ── Controls (rendered inside the page's tool bar) ── */

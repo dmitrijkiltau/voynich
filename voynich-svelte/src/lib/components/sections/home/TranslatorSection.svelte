@@ -315,7 +315,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	<div class="tr-lab">
 		<!-- ── Intro + methodology ─────────────────────────── -->
 		<div class="tr-meta">
-			<p class="tr-intro">{@html C.intro}</p>
+			<p class="tool-intro">{@html C.intro}</p>
 			<InfoCard dark tone="gold" title={C.methodNote.title} class="tr-method-note">
 				<p style="margin:0">{@html C.methodNote.text(STATS.lexicon.toString())}</p>
 			</InfoCard>
@@ -672,23 +672,6 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 		@container (max-width: 760px) {
 			grid-template-columns: 1fr;
-		}
-	}
-
-	.tr-intro {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-size: var(--text-sm);
-		line-height: 1.65;
-		color: var(--dark-text-dim);
-
-		&::first-letter {
-			float: left;
-			font-family: var(--font-display);
-			font-size: 3.2rem;
-			line-height: .8;
-			margin: .08rem .22rem 0 0;
-			color: color-mix(in srgb, var(--gold) 70%, var(--dark-text));
 		}
 	}
 

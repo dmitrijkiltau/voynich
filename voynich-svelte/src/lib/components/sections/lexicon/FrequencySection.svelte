@@ -15,7 +15,7 @@
 <Section id="lexicon-frequencies" full paddingTop="0" paddingBottom="0">
 	<div class="fq-lab">
 		<div class="fq-head">
-			<p class="fq-intro">{tt('freq.intro')}</p>
+			<p class="tool-intro">{tt('freq.intro')}</p>
 			<div class="seg fq-seg" role="group" aria-label={tt('freq.title')}>
 				{#each TYPES as type (type)}
 					<button aria-pressed={activeType === type} onclick={() => { activeType = type; }}>{tt('freq.tab.' + type)}</button>
@@ -52,14 +52,6 @@
 		justify-content: space-between;
 		gap: .75rem 1.5rem;
 		margin-bottom: 1rem;
-	}
-
-	.fq-intro {
-		margin: 0;
-		max-width: 60rem;
-		font-size: var(--text-sm);
-		line-height: 1.55;
-		color: var(--dark-text-dim);
 	}
 
 	.fq-seg {

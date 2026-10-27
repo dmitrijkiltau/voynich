@@ -430,6 +430,17 @@ section {
 	margin-top: 0;
 }
 
+/* ── TOOL INTRO ─────────────────────────────────────── */
+
+/* Short explanatory paragraph at the top of a dark tool view. */
+.tool-intro {
+	margin: 0;
+	max-width: 60rem;
+	font-size: var(--text-sm);
+	line-height: 1.55;
+	color: var(--dark-text-dim);
+}
+
 /* ── SEGMENTED CONTROL ──────────────────────────────── */
 
 /* Pill of mutually exclusive options on dark tool surfaces. Items are links
