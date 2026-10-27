@@ -101,10 +101,13 @@
   /* chart series on parchment, one colour per corpus across all charts — validated
      against --parch-200 (lightness band, chroma, CVD and normal-vision separation
      over all pairs); the control corpus stays the neutral de-emphasis ink */
-  --chart-voynich: #c2412d;
-  --chart-wlc:     #2f6db8;
-  --chart-mishnah: #1a8f6c;
-  --chart-control: var(--ink-f);
+  --chart-voynich:  #c2412d;
+  --chart-wlc:      #2f6db8;
+  --chart-mishnah:  #1a8f6c;
+  --chart-medieval: #6020d0;
+  --chart-targum:   #b82898;
+  --chart-arabic:   #7a3458;
+  --chart-control:  var(--ink-f);
 
   /* ordinal ramp on parchment for word positions (initial → medial → final) */
   --chart-pos-1: #7ea8de;

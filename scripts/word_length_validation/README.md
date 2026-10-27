@@ -63,7 +63,7 @@ python3 fetch_latin.py    --out reference_corpora/latin    --delay 0.3
 
 `fetch_all.py --skip <name>` skips a single source — practical when one of
 them is blocked by a firewall or simply not needed. Any source name
-(`wlc`, `mishnah`, `italian`, `latin`) can be skipped.
+(`wlc`, `mishnah`, `italian`, `latin`, `extra`) can be skipped.
 
 ## Throttling
 
@@ -143,8 +143,39 @@ fetch_wlc.py            WLC (Hebrew/Aramaic, OSIS-XML)
 fetch_mishnah.py        Mishnah (62 tractates, Sefaria)
 fetch_italian.py        Dante + Boccaccio
 fetch_latin.py          Vergil + Caesar
-fetch_all.py            runs all four sequentially
+fetch_extra.py          extended reference corpora (see below)
+reference_texts.py      loaders/cleaning for the extended corpora
+fetch_all.py            runs all five sequentially
 op1_length_test.py      analysis: metrics, window concentration
 LICENSE                 MIT license for the code in this directory
 NOTICES.md              attribution texts for the reference corpora
 ```
+
+## Extended reference corpora
+
+`fetch_extra.py` downloads further reference texts into `reference_corpora/`;
+`reference_texts.py` loads them (same cleaning in all three toolkits). Every
+analysis script picks them up automatically from `--extra`
+(default `reference_corpora`) and skips any source that is missing.
+
+```bash
+python3 fetch_extra.py --out reference_corpora --delay 0.3
+python3 fetch_extra.py --only onkelos naibbe     # single sources
+```
+
+| Folder | Text | Role |
+|---|---|---|
+| `mishneh_torah/` | Maimonides, Mishneh Torah (12th c.), 88 books | medieval Hebrew, close in time to the manuscript |
+| `onkelos/` | Targum Onkelos, 5 books, Yemenite vocalization | Aramaic sample 16x larger than WLC's |
+| `judeo_arabic/` | Maimonides, Guide for the Perplexed, Judeo-Arabic original | Arabic language in Hebrew script |
+| `arabic/` | Ibn al-Bayṭār, al-Jāmiʿ (13th c., pharmacology) | Arabic language in Arabic script |
+| `latin_medieval/` | Macer Floridus (verse herbal, 11th c.), Gesta Romanorum (prose, 14th c.) | medieval Latin control |
+| `hawaiian/` | Baibala Hemolele (1868) | natural-language control with very low conditional entropy |
+| `naibbe/` | Naibbe ciphertext of Pliny, Naturalis historia | cipher control in EVA |
+
+Judeo-Arabic against Arabic separates script from language; Judeo-Arabic
+against Hebrew separates language from script. In Judeo-Arabic the geresh
+(ד׳, ת׳, …) marks Arabic letters and is removed without discarding the word;
+in Hebrew texts a geresh or gershayim marks an abbreviation and the word is
+skipped. See `reference_texts.py` for all cleaning rules and `NOTICES.md` for
+licenses (OpenITI is CC BY-NC-SA 4.0).

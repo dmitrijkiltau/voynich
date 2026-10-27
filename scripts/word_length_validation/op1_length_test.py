@@ -16,7 +16,9 @@ Measurement levels
 Reference: WLC (openscriptures/morphhb, OSIS-XML), Hebrew and Aramaic
 sections separated via the morph attribute (H.../A...). Optional control
 reference: any Latin TEI file (non-Semitic, shows that the metrics are
-discriminative at all).
+discriminative at all). Extended corpora (Mishneh Torah, Targum Onkelos,
+Arabic in Arabic and Hebrew script, medieval Latin, Hawaiian, Naibbe
+ciphertext) via fetch_extra.py / reference_texts.py, folder --extra.
 
 Usage
   python3 op1_length_test.py --wlc DIR [--latin FILE ...] [--json OUT]
@@ -42,6 +44,8 @@ from collections import Counter
 
 sys.path.insert(0, os.environ.get('VOYNICH_TOOLS', os.path.dirname(os.path.abspath(__file__))))
 import stolfi  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference_texts as rt  # noqa: E402
 
 # --------------------------------------------------------------------------
 # EVA -> Hebrew letters (consonant skeleton)
@@ -251,10 +255,12 @@ def main():
     ap.add_argument('--latin', nargs='*',
                      default=sorted(glob.glob('reference_corpora/latin/*.xml')),
                      help='TEI-XML as control reference')
+    ap.add_argument('--extra', default='reference_corpora',
+                     help='base folder of the extended corpora (see fetch_extra.py)')
     ap.add_argument('--layers', default='H,C,F')
     ap.add_argument('--json', help='write results as JSON')
     ap.add_argument('--skip', nargs='*', default=[],
-                     help='skip references, e.g. --skip mishnah italian')
+                     help='skip references, e.g. --skip mishnah italian extra')
     args = ap.parse_args()
 
     def present(path):
@@ -299,6 +305,30 @@ def main():
         for p in args.latin:
             if present(p):
                 rows.append(stats(latin_words(p), f'Control {os.path.basename(p)}'))
+
+    if 'extra' not in args.skip:
+        x = args.extra
+        extra = [
+            (rt.sefaria_parts(os.path.join(x, 'mishneh_torah')),
+             'Mishneh Torah (medieval Hebrew) token - letters'),
+            (rt.sefaria_parts(os.path.join(x, 'onkelos')),
+             'Targum Onkelos (Aramaic) token - letters'),
+            (rt.sefaria_parts(os.path.join(x, 'judeo_arabic'), judeo_arabic=True),
+             'Judeo-Arabic - Guide, Munk 1856 token - letters'),
+            (rt.arabic_parts(os.path.join(x, 'arabic')),
+             'Arabic - Ibn al-Baytar, al-Jamic token - letters'),
+            (rt.latin_script_parts([os.path.join(x, 'latin_medieval', 'macer_floridus.txt')]),
+             'Control medieval Latin - Macer Floridus (verse, 11th c.)'),
+            (rt.latin_script_parts([os.path.join(x, 'latin_medieval', 'gesta_romanorum.txt')]),
+             'Control medieval Latin - Gesta Romanorum (prose, 14th c.)'),
+            (rt.hawaiian_parts(os.path.join(x, 'hawaiian', 'haw1868_vpl.txt')),
+             'Control Hawaiian - Baibala Hemolele (1868)'),
+            (rt.naibbe_parts(os.path.join(x, 'naibbe', 'nathist_ciphertext.txt')),
+             'Control Naibbe cipher - Pliny ciphertext, EVA glyphs'),
+        ]
+        for parts, label in extra:
+            if parts:
+                rows.append(stats([len(w) for w in rt.flat(parts)], label))
 
     if not rows:
         print('No data found. Run fetch_all.py first or specify paths with '

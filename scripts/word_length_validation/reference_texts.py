@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Loaders for the extended reference corpora (see fetch_extra.py), shared by
+op1_length_test.py, op3_entropy_test.py and zipf_reference.py.
+
+Every loader returns a list of parts (book, tractate, chapter file), each part
+a list of cleaned orthographic words as strings - lengths, character entropy
+and rank-frequency are then computed by the calling script with its own
+conventions. A missing folder/file yields an empty list.
+
+Cleaning conventions
+  Hebrew script   Sefaria txt exports: HTML tags removed first, header lines
+                  (Latin script: titles, URLs, 'Chapter N') skipped,
+                  parenthesized Bible references removed, maqaf and sof pasuq
+                  are word boundaries. Abbreviations (gershayim, or a
+                  trailing geresh in Hebrew) are skipped, like in the Mishnah
+                  loader. In Judeo-Arabic the geresh is NOT an abbreviation
+                  mark but a diacritic on the preceding letter (d' = dhal,
+                  t' = tha, ...): it is removed and the word kept.
+  Arabic          OpenITI mARkdown: metadata, page/milestone tags and markup
+                  removed; harakat, tatweel and dagger alif stripped
+                  (consonantal orthography, proclitics attached as written).
+  Latin script    lower-cased letter runs; digits and punctuation dropped.
+  Naibbe          EVA-like ciphertext, plain a-z tokens (same unit as the
+                  Voynich EVA side).
+"""
+import glob
+import os
+import re
+
+HEB_LETTER = 'א-ת'
+HEB_POINTS = '֑-ׇ'
+NIQQUD_ONLY = re.compile(r'[^א-תְ-ׇֽֿׁׂ]')
+ALL_POINTS = re.compile(f'[{HEB_POINTS}]')
+HEB_WORD = re.compile(f'^[{HEB_LETTER}{HEB_POINTS}]+$')
+TAG_RE = re.compile(r'<[^>]*>')
+PAREN_RE = re.compile(r'\([^)]*\)')
+LATIN_RE = re.compile(r'[A-Za-z]')
+# maqaf (05BE), paseq (05C0), sof pasuq (05C3) separate words
+HEB_SEPARATORS = re.compile(r'[\s־׀׃]+')
+GERSHAYIM = ('"', '״')
+GERESH = ("'", '׳', '’')
+
+
+def _hebrew_script_words(line, judeo_arabic, vocalized):
+    out = []
+    for tok in HEB_SEPARATORS.split(line):
+        tok = re.sub(f'^[^{HEB_LETTER}]+', '', tok)
+        tok = re.sub(f"[^{HEB_LETTER}{HEB_POINTS}'׳’]+$", '', tok)
+        if not tok or any(g in tok for g in GERSHAYIM):
+            continue
+        if judeo_arabic:
+            tok = re.sub("['׳’]", '', tok)
+        elif any(g in tok for g in GERESH):
+            continue
+        if not HEB_WORD.match(tok):
+            continue
+        tok = NIQQUD_ONLY.sub('', tok) if vocalized else ALL_POINTS.sub('', tok)
+        if tok:
+            out.append(tok)
+    return out
+
+
+def sefaria_parts(directory, vocalized=False, judeo_arabic=False):
+    """Hebrew-script words per file of a Sefaria txt export folder.
+    vocalized=True keeps the true vowel points (niqqud, no cantillation) -
+    only meaningful for vocalized editions such as the Onkelos Taj text."""
+    parts = []
+    for path in sorted(glob.glob(os.path.join(directory, '*.txt'))):
+        words = []
+        for line in open(path, encoding='utf-8'):
+            line = TAG_RE.sub(' ', line)
+            if LATIN_RE.search(line):
+                continue
+            words.extend(_hebrew_script_words(PAREN_RE.sub(' ', line), judeo_arabic, vocalized))
+        if words:
+            parts.append(words)
+    return parts
+
+
+AR_MARKUP = re.compile(r'PageV\d+P\d+|ms\d+|@[A-Z]+\d*')
+AR_LETTERS = re.compile(r'[ء-غف-يـً-ْٰ]+')
+AR_STRIP = re.compile(r'[ـً-ْٰ]')
+
+
+def arabic_parts(directory):
+    """Consonantal Arabic words per OpenITI file (header block skipped)."""
+    parts = []
+    for path in sorted(glob.glob(os.path.join(directory, '*.txt'))):
+        words = []
+        lines = open(path, encoding='utf-8').read().split('#META#Header#End#')[-1].splitlines()
+        for line in lines:
+            for tok in AR_LETTERS.findall(AR_MARKUP.sub(' ', line)):
+                tok = AR_STRIP.sub('', tok)
+                if tok:
+                    words.append(tok)
+        if words:
+            parts.append(words)
+    return parts
+
+
+LATIN_WORD = re.compile(r'[a-zà-ÿ]+')
+
+
+def latin_script_parts(paths):
+    """Lower-cased letter runs, one part per file (Macer, Gesta, ...)."""
+    parts = []
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding='utf-8').read().lower()
+        s = re.sub(r'\bcap\.\s*\d+\.', ' ', s)          # Gesta chapter numbers
+        words = LATIN_WORD.findall(s)
+        if words:
+            parts.append(words)
+    return parts
+
+
+VPL_REF = re.compile(r'^[1-4A-Z]{3} \d+:\d+ ')
+
+
+def hawaiian_parts(path):
+    """Hawaiian Bible (eBible VPL: 'GEN 1:1 text'), one part per book."""
+    if not os.path.exists(path):
+        return []
+    books = {}
+    for line in open(path, encoding='utf-8'):
+        if not VPL_REF.match(line):
+            continue
+        book = line[:3]
+        books.setdefault(book, []).extend(LATIN_WORD.findall(VPL_REF.sub('', line).lower()))
+    return [w for w in books.values() if w]
+
+
+EVA_TOKEN = re.compile(r'^[a-z]+$')
+
+
+def naibbe_parts(path):
+    """Naibbe ciphertext tokens (EVA-like), a single part."""
+    if not os.path.exists(path):
+        return []
+    words = [t for t in open(path, encoding='utf-8').read().split() if EVA_TOKEN.match(t)]
+    return [words] if words else []
+
+
+def flat(parts):
+    return [w for p in parts for w in p]

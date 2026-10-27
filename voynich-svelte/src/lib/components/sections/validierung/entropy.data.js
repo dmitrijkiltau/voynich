@@ -1,6 +1,8 @@
 // Audit OP3 (v9.9.5) — Konditionalentropie H2 gegen selbst geladenen WLC-
 // Referenztext (25 Bücher, OSIS-XML, entropy_validation-Toolkit), statt
-// gegen zitierte Zahlen. Statische Messergebnisse einer externen Analyse
+// gegen zitierte Zahlen; erweitert um Mischne Tora, Targum Onkelos, Arabisch
+// (arabische und hebräische Schrift), Mittellatein, Hawaiisch und die
+// Naibbe-Chiffre (fetch_extra.py / reference_texts.py). Statische Messergebnisse einer externen Analyse
 // (op3_entropy_test.py, lokale Stolfi-Transkription + WLC-Referenzkorpus,
 // Generator-Abfrage gegen /api/gibberish/protocol); nicht aus LEXICON/STATS
 // ableitbar, daher als Datenkonstanten hinterlegt. Quellcode und Rohdaten:
@@ -12,9 +14,25 @@ export const ENTROPY_STATS = [
   { label: 'WLC Hebräisch — unvokalisiert', h1: '4,232', h2: '3,896', highlight: 'ref', corpus: 'wlc' },
   { label: 'WLC Aramäisch — vokalisiert (Niqqud)', h1: '4,757', h2: '3,150', highlight: 'ref', corpus: 'wlc' },
   { label: 'WLC Aramäisch — unvokalisiert', h1: '4,242', h2: '3,647', highlight: 'ref', corpus: 'wlc' },
+  { label: 'Mischne Tora — unvokalisiert', h1: '4,273', h2: '3,896', highlight: 'ref', corpus: 'medieval' },
+  { label: 'Targum Onkelos — vokalisiert (Niqqud, jemenitischer Taj)', h1: '4,649', h2: '3,165', highlight: 'ref', corpus: 'targum' },
+  { label: 'Targum Onkelos — unvokalisiert', h1: '4,187', h2: '3,779', highlight: 'ref', corpus: 'targum' },
+  { label: 'Judäo-Arabisch — Führer der Unschlüssigen (hebr. Schrift)', h1: '4,195', h2: '3,783', highlight: 'ref', corpus: 'arabic' },
+  { label: 'Arabisch — Ibn al-Baiṭār, al-Ǧāmiʿ (unvokalisiert)', h1: '4,507', h2: '3,839', highlight: 'ref', corpus: 'arabic' },
   { label: 'Generator /api/gibberish/protocol (Ø 3 Seeds)', h1: '3,811', h2: '2,451', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Mittellatein — Macer Floridus (Vers)', h1: '4,066', h2: '3,150', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Mittellatein — Gesta Romanorum (Prosa)', h1: '4,020', h2: '3,160', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Hawaiisch — Bibel 1868', h1: '3,355', h2: '2,573', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Naibbe-Chiffre — Plinius-Chiffretext (EVA)', h1: '3,868', h2: '2,001', highlight: 'control', corpus: 'control' },
 ];
 
 export const SOURCES = [
   { name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' },
+  { name: 'Maimonides, Mischne Tora (Wikisource, über Sefaria-Export)', license: 'CC BY-SA', href: 'https://github.com/Sefaria/Sefaria-Export' },
+  { name: 'Targum Onkelos, vokalisiert nach dem jemenitischen Taj (Wikisource, über Sefaria-Export)', license: 'CC BY-SA', href: 'https://github.com/Sefaria/Sefaria-Export' },
+  { name: 'Maimonides, Führer der Unschlüssigen, judäo-arabisches Original, Ausgabe Munk, Paris 1856 (Sefaria-Export)', license: 'Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
+  { name: 'Ibn al-Baiṭār, al-Ǧāmiʿ li-mufradāt al-adwiya wa-l-aġḏiya (OpenITI)', license: 'CC BY-NC-SA 4.0', href: 'https://github.com/OpenITI/0650AH' },
+  { name: 'Macer Floridus, De viribus herbarum / Gesta Romanorum, Ausgabe Oesterley 1872 (lateinische Wikisource)', license: 'CC BY-SA 4.0', href: 'https://la.wikisource.org/wiki/De_viribus_herbarum' },
+  { name: 'Baibala Hemolele, Hawaiische Bibel 1868 (eBible.org)', license: 'Public Domain', href: 'https://ebible.org/find/details.php?id=haw1868' },
+  { name: 'Naibbe-Chiffre, Chiffretext von Plinius, Naturalis historia (Greshko 2025, Cryptologia)', license: 'MIT (modifiziert, Zitierpflicht)', href: 'https://github.com/greshko/naibbe-cipher' },
 ];

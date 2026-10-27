@@ -21,6 +21,11 @@ same `<w>`-parsing approach as op1_length_test.py. "Vocalized" = consonants
 the existing NIQQUD range \\u0591-\\u05C7 used throughout this toolkit).
 "Unvocalized" = consonants only.
 
+Extended corpora (Mishneh Torah, Targum Onkelos vocalized and unvocalized,
+Arabic in Arabic and Hebrew script, medieval Latin, Hawaiian, Naibbe
+ciphertext) are loaded via reference_texts.py from --extra (see
+fetch_extra.py); missing sources are skipped.
+
 Optional third comparison: the project's own grammar-informed pseudo-word
 generator, queried live from /api/gibberish/protocol. This part needs
 network access to voynich.kiltau.com and is skipped with --no-generator or
@@ -42,7 +47,9 @@ import urllib.request
 from collections import Counter
 
 sys.path.insert(0, os.environ.get('VOYNICH_TOOLS', os.path.dirname(os.path.abspath(__file__))))
-import scripts.entropy_validation.stolfi as stolfi  # noqa: E402
+import stolfi  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference_texts as rt  # noqa: E402
 
 # --------------------------------------------------------------------------
 # Entropy core - shared by all three sides (manuscript / WLC / generator)
@@ -178,6 +185,9 @@ def main():
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--wlc', default='reference_corpora/wlc',
                      help='folder with WLC OSIS-XML files (see fetch_wlc.py)')
+    ap.add_argument('--extra', default='reference_corpora',
+                     help='base folder of the extended corpora (see fetch_extra.py); '
+                          'missing sources are skipped')
     ap.add_argument('--layers', default='H', help='Voynich transcriptor layers, comma-separated')
     ap.add_argument('--no-generator', action='store_true',
                      help='skip the live /api/gibberish/protocol comparison (offline-only run)')
@@ -205,6 +215,31 @@ def main():
     else:
         print(f'WLC folder not found: {args.wlc} - run fetch_wlc.py first. '
               'Continuing without Hebrew reference.', file=sys.stderr)
+
+    x = args.extra
+    extra = [
+        (rt.sefaria_parts(os.path.join(x, 'mishneh_torah')),
+         'Mishneh Torah - unvocalized (consonants only)'),
+        (rt.sefaria_parts(os.path.join(x, 'onkelos'), vocalized=True),
+         'Targum Onkelos - niqqud only (Yemenite Taj)'),
+        (rt.sefaria_parts(os.path.join(x, 'onkelos')),
+         'Targum Onkelos - unvocalized (consonants only)'),
+        (rt.sefaria_parts(os.path.join(x, 'judeo_arabic'), judeo_arabic=True),
+         'Judeo-Arabic - Guide, Munk 1856 (Hebrew letters)'),
+        (rt.arabic_parts(os.path.join(x, 'arabic')),
+         'Arabic - Ibn al-Baytar, al-Jamic (unvocalized)'),
+        (rt.latin_script_parts([os.path.join(x, 'latin_medieval', 'macer_floridus.txt')]),
+         'Control medieval Latin - Macer Floridus (verse)'),
+        (rt.latin_script_parts([os.path.join(x, 'latin_medieval', 'gesta_romanorum.txt')]),
+         'Control medieval Latin - Gesta Romanorum (prose)'),
+        (rt.hawaiian_parts(os.path.join(x, 'hawaiian', 'haw1868_vpl.txt')),
+         'Control Hawaiian - Baibala Hemolele (1868)'),
+        (rt.naibbe_parts(os.path.join(x, 'naibbe', 'nathist_ciphertext.txt')),
+         'Control Naibbe cipher - Pliny ciphertext (EVA)'),
+    ]
+    for parts, label in extra:
+        if parts:
+            rows.append(dict(label=label, **h1_h2(rt.flat(parts))))
 
     gen_meta = []
     if not args.no_generator:

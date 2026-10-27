@@ -107,9 +107,11 @@ details on the interlinear format and its licensing status).
 common.py               shared download/progress/throttling utilities (from OP1 toolkit)
 stolfi.py                Voynich corpus access (tokenizer, locus parser) — project code
 fetch_wlc.py             WLC (Hebrew/Aramaic, OSIS-XML) — from OP1 toolkit
-op3_entropy_test.py      analysis: H1/H2 for manuscript, WLC (3 vocalization levels), generator
+fetch_extra.py           extended reference corpora (see below) — shared with OP1/Zipf toolkits
+reference_texts.py       loaders/cleaning for the extended corpora — shared with OP1/Zipf toolkits
+op3_entropy_test.py      analysis: H1/H2 for manuscript, WLC (3 vocalization levels), extended corpora, generator
 LICENSE                  MIT license for the code in this directory
-NOTICES.md               attribution text for the WLC reference corpus
+NOTICES.md               attribution texts for the reference corpora
 ```
 
 ## Known caveat
@@ -119,3 +121,32 @@ The live generator comparison depends on the current state of
 formalized in it at query time (see OP5) — its H2 value is expected to
 change as rule coverage grows, unlike the manuscript/WLC numbers, which are
 fixed reference measurements.
+
+## Extended reference corpora
+
+`fetch_extra.py` downloads further reference texts into `reference_corpora/`;
+`reference_texts.py` loads them (same cleaning in all three toolkits). Every
+analysis script picks them up automatically from `--extra`
+(default `reference_corpora`) and skips any source that is missing.
+
+```bash
+python3 fetch_extra.py --out reference_corpora --delay 0.3
+python3 fetch_extra.py --only onkelos naibbe     # single sources
+```
+
+| Folder | Text | Role |
+|---|---|---|
+| `mishneh_torah/` | Maimonides, Mishneh Torah (12th c.), 88 books | medieval Hebrew, close in time to the manuscript |
+| `onkelos/` | Targum Onkelos, 5 books, Yemenite vocalization | Aramaic sample 16x larger than WLC's |
+| `judeo_arabic/` | Maimonides, Guide for the Perplexed, Judeo-Arabic original | Arabic language in Hebrew script |
+| `arabic/` | Ibn al-Bayṭār, al-Jāmiʿ (13th c., pharmacology) | Arabic language in Arabic script |
+| `latin_medieval/` | Macer Floridus (verse herbal, 11th c.), Gesta Romanorum (prose, 14th c.) | medieval Latin control |
+| `hawaiian/` | Baibala Hemolele (1868) | natural-language control with very low conditional entropy |
+| `naibbe/` | Naibbe ciphertext of Pliny, Naturalis historia | cipher control in EVA |
+
+Judeo-Arabic against Arabic separates script from language; Judeo-Arabic
+against Hebrew separates language from script. In Judeo-Arabic the geresh
+(ד׳, ת׳, …) marks Arabic letters and is removed without discarding the word;
+in Hebrew texts a geresh or gershayim marks an abbreviation and the word is
+skipped. See `reference_texts.py` for all cleaning rules and `NOTICES.md` for
+licenses (OpenITI is CC BY-NC-SA 4.0).

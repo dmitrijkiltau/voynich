@@ -112,9 +112,11 @@ Lizenzstatus im README jenes Toolkits).
 common.py               gemeinsame Download-/Fortschritts-/Drosselungswerkzeuge (aus OP1-Toolkit)
 stolfi.py                Voynich-Korpuszugriff (Tokenizer, Loci-Parser) — Projektcode
 fetch_wlc.py             WLC (Hebräisch/Aramäisch, OSIS-XML) — aus OP1-Toolkit
-op3_entropy_test.py      Analyse: H1/H2 für Manuskript, WLC (3 Vokalisierungsstufen), Generator
+fetch_extra.py           erweiterte Referenzkorpora (siehe unten) — gemeinsam mit OP1-/Zipf-Toolkit
+reference_texts.py       Einlesen/Bereinigen der erweiterten Korpora — gemeinsam mit OP1-/Zipf-Toolkit
+op3_entropy_test.py      Analyse: H1/H2 für Manuskript, WLC (3 Vokalisierungsstufen), erweiterte Korpora, Generator
 LICENSE                  MIT-Lizenz für den Code in diesem Verzeichnis
-NOTICES.md               Attributionstext für das WLC-Referenzkorpus
+NOTICES.md               Attributionstexte für die Referenzkorpora
 ```
 
 ## Bekannter Vorbehalt
@@ -125,3 +127,32 @@ zum Abfragezeitpunkt darin maschinenlesbar abgebildet sind (siehe OP5) —
 sein H2-Wert wird sich mit wachsender Regelabdeckung voraussichtlich
 ändern, anders als die Manuskript-/WLC-Zahlen, die feste Referenzmessungen
 sind.
+
+## Erweiterte Referenzkorpora
+
+`fetch_extra.py` lädt weitere Referenztexte nach `reference_corpora/`;
+`reference_texts.py` liest sie ein (in allen drei Toolkits gleich bereinigt).
+Jedes Analyseskript nimmt sie automatisch über `--extra` mit (Standard
+`reference_corpora`) und überspringt fehlende Quellen.
+
+```bash
+python3 fetch_extra.py --out reference_corpora --delay 0.3
+python3 fetch_extra.py --only onkelos naibbe     # einzelne Quellen
+```
+
+| Ordner | Text | Rolle |
+|---|---|---|
+| `mishneh_torah/` | Maimonides, Mischne Tora (12. Jh.), 88 Bücher | mittelalterliches Hebräisch, zeitlich nah am Manuskript |
+| `onkelos/` | Targum Onkelos, 5 Bücher, jemenitische Vokalisierung | aramäische Stichprobe, 16-mal größer als die der WLC |
+| `judeo_arabic/` | Maimonides, Führer der Unschlüssigen, judäo-arabisches Original | arabische Sprache in hebräischer Schrift |
+| `arabic/` | Ibn al-Baiṭār, al-Ǧāmiʿ (13. Jh., Pharmakologie) | arabische Sprache in arabischer Schrift |
+| `latin_medieval/` | Macer Floridus (Kräuterbuch in Versen, 11. Jh.), Gesta Romanorum (Prosa, 14. Jh.) | mittellateinische Kontrolle |
+| `hawaiian/` | Baibala Hemolele (1868) | natürlichsprachige Kontrolle mit sehr niedriger Konditionalentropie |
+| `naibbe/` | Naibbe-Chiffretext von Plinius, Naturalis historia | Chiffre-Kontrolle in EVA |
+
+Judäo-Arabisch gegen Arabisch trennt Schrift von Sprache, Judäo-Arabisch gegen
+Hebräisch Sprache von Schrift. Im Judäo-Arabischen markiert der Geresch
+(ד׳, ת׳, …) arabische Buchstaben und wird entfernt, ohne das Wort zu verwerfen;
+in hebräischen Texten markieren Geresch und Gerschajim Abkürzungen, das Wort
+wird übersprungen. Alle Bereinigungsregeln stehen in `reference_texts.py`,
+Lizenzen in `NOTICES.md` (OpenITI: CC BY-NC-SA 4.0).

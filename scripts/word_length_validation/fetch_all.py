@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download all reference corpora for the OP1 test in one go.
 
-Runs the four fetch_*.py scripts sequentially (not in parallel - this is
+Runs the five fetch_*.py scripts sequentially (not in parallel - this is
 intentional, so multiple sources are never queried at the same time). Each
 script additionally throttles its own requests individually.
 
@@ -21,6 +21,7 @@ STEPS = [
     ("mishnah", "fetch_mishnah.py"),
     ("italian", "fetch_italian.py"),
     ("latin", "fetch_latin.py"),
+    ("extra", "fetch_extra.py"),
 ]
 
 
@@ -41,8 +42,9 @@ def main():
             print(f"\n=== {script} (skipped) ===")
             continue
         print(f"\n=== {script} ===")
-        cmd = [sys.executable, os.path.join(HERE, script),
-               "--out", os.path.join(args.out, name)]
+        # fetch_extra.py fans out into one subfolder per source itself
+        out = args.out if name == "extra" else os.path.join(args.out, name)
+        cmd = [sys.executable, os.path.join(HERE, script), "--out", out]
         if script != "fetch_italian.py":
             cmd += ["--delay", str(args.delay)]
         result = subprocess.run(cmd)
@@ -56,7 +58,7 @@ def main():
           f"--mishnah {args.out}/mishnah "
           f"--italian-verse {args.out}/italian/dante_commedia.txt "
           f"--italian-prose {args.out}/italian/boccaccio_decameron.txt "
-          f"--latin {args.out}/latin/*.xml")
+          f"--latin {args.out}/latin/*.xml --extra {args.out}")
 
 
 if __name__ == "__main__":

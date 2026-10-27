@@ -14,7 +14,7 @@ import { version } from '../../../../package.json';
  * Gespeicherte Ergebnisse des OP1-Wortlängen-Audits (Wortlängenverteilung).
  * Gemessen mit dem reproduzierbaren OP1-Toolkit (scripts/word_length_validation/
  * op1_length_test.py, lokale Stolfi-Transkription + Sefaria-/WLC-/Wikisource-/
- * Perseus-Referenzkorpora). Statische Messergebnisse — nicht live berechnet und
+ * Perseus-/OpenITI-/eBible-Referenzkorpora und Naibbe-Chiffretext). Statische Messergebnisse — nicht live berechnet und
  * nicht aus LEXICON/STATS ableitbar.
  */
 export function GET({ url }) {
@@ -51,7 +51,7 @@ export function GET({ url }) {
 			toolkit: {
 				name: 'OP1-Toolkit',
 				downloadUrl: `${url.origin}/downloads/word-length-validation.zip`,
-				scripts: ['op1_length_test.py', 'fetch_all.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_italian.py', 'fetch_latin.py', 'stolfi.py'],
+				scripts: ['op1_length_test.py', 'fetch_all.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_italian.py', 'fetch_latin.py', 'fetch_extra.py', 'reference_texts.py', 'stolfi.py'],
 				note: 'Reproduzierbare Analyse (op1_length_test.py); Referenzkorpora nicht enthalten — Download per Skript (fetch_*.py), siehe Toolkit-README.',
 			},
 		},

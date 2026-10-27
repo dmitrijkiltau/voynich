@@ -31,6 +31,10 @@ import json
 import math
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import reference_texts as rt  # noqa: E402
 
 SAMPLE_SIZE = 38000
 FIT_MAX_RANK = 1000
@@ -133,12 +137,24 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--wlc', default='reference_corpora/wlc')
     ap.add_argument('--mishnah', default='reference_corpora/mishnah')
+    ap.add_argument('--extra', default='reference_corpora',
+                    help='base folder of the extended corpora (see fetch_extra.py)')
     ap.add_argument('--json', default='zipf.json')
     args = ap.parse_args()
 
+    x = args.extra
+    sources = (
+        ('wlc', wlc_books, args.wlc),
+        ('mishnah', mishnah_tractates, args.mishnah),
+        ('mishnehTorah', rt.sefaria_parts, os.path.join(x, 'mishneh_torah')),
+        ('onkelos', rt.sefaria_parts, os.path.join(x, 'onkelos')),
+        ('arabic', rt.arabic_parts, os.path.join(x, 'arabic')),
+        ('judeoArabic', lambda p: rt.sefaria_parts(p, judeo_arabic=True), os.path.join(x, 'judeo_arabic')),
+        ('naibbe', rt.naibbe_parts, os.path.join(x, 'naibbe', 'nathist_ciphertext.txt')),
+    )
     out = {'sampleSize': SAMPLE_SIZE, 'fitMaxRank': FIT_MAX_RANK, 'series': {}}
-    for key, loader, path in (('wlc', wlc_books, args.wlc), ('mishnah', mishnah_tractates, args.mishnah)):
-        parts = loader(path)
+    for key, loader, path in sources:
+        parts = loader(path) if os.path.exists(path) else []
         if not parts:
             print(f'{key}: no data in {path}, skipped')
             continue

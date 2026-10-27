@@ -54,3 +54,32 @@ vervielfacht).
 
 Lizenzen und Quellenangaben der Referenzkorpora siehe `NOTICES.md`; der
 Toolkit-Code selbst steht unter MIT-Lizenz (`LICENSE`).
+
+## Erweiterte Referenzkorpora
+
+`fetch_extra.py` lädt weitere Referenztexte nach `reference_corpora/`;
+`reference_texts.py` liest sie ein (in allen drei Toolkits gleich bereinigt).
+Jedes Analyseskript nimmt sie automatisch über `--extra` mit (Standard
+`reference_corpora`) und überspringt fehlende Quellen.
+
+```bash
+python3 fetch_extra.py --out reference_corpora --delay 0.3
+python3 fetch_extra.py --only onkelos naibbe     # einzelne Quellen
+```
+
+| Ordner | Text | Rolle |
+|---|---|---|
+| `mishneh_torah/` | Maimonides, Mischne Tora (12. Jh.), 88 Bücher | mittelalterliches Hebräisch, zeitlich nah am Manuskript |
+| `onkelos/` | Targum Onkelos, 5 Bücher, jemenitische Vokalisierung | aramäische Stichprobe, 16-mal größer als die der WLC |
+| `judeo_arabic/` | Maimonides, Führer der Unschlüssigen, judäo-arabisches Original | arabische Sprache in hebräischer Schrift |
+| `arabic/` | Ibn al-Baiṭār, al-Ǧāmiʿ (13. Jh., Pharmakologie) | arabische Sprache in arabischer Schrift |
+| `latin_medieval/` | Macer Floridus (Kräuterbuch in Versen, 11. Jh.), Gesta Romanorum (Prosa, 14. Jh.) | mittellateinische Kontrolle |
+| `hawaiian/` | Baibala Hemolele (1868) | natürlichsprachige Kontrolle mit sehr niedriger Konditionalentropie |
+| `naibbe/` | Naibbe-Chiffretext von Plinius, Naturalis historia | Chiffre-Kontrolle in EVA |
+
+Judäo-Arabisch gegen Arabisch trennt Schrift von Sprache, Judäo-Arabisch gegen
+Hebräisch Sprache von Schrift. Im Judäo-Arabischen markiert der Geresch
+(ד׳, ת׳, …) arabische Buchstaben und wird entfernt, ohne das Wort zu verwerfen;
+in hebräischen Texten markieren Geresch und Gerschajim Abkürzungen, das Wort
+wird übersprungen. Alle Bereinigungsregeln stehen in `reference_texts.py`,
+Lizenzen in `NOTICES.md` (OpenITI: CC BY-NC-SA 4.0).

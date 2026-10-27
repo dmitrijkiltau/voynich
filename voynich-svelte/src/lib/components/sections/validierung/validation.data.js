@@ -180,5 +180,8 @@ export const CORPUS_COLORS = {
 	voynich: 'var(--chart-voynich)',
 	wlc: 'var(--chart-wlc)',
 	mishnah: 'var(--chart-mishnah)',
+	medieval: 'var(--chart-medieval)',
+	targum: 'var(--chart-targum)',
+	arabic: 'var(--chart-arabic)',
 	control: 'var(--chart-control)',
 };

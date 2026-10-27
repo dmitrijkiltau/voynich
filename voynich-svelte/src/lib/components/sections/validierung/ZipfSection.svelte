@@ -7,7 +7,7 @@
 	import { CORPUS_COLORS, zipfLevel } from './validation.data.js';
 
 	/** @typedef {import('./zipf.utils.js').ZipfStats} ZipfStats */
-	/** @typedef {'voynich' | 'voynichA' | 'voynichB' | 'wlc' | 'mishnah' | 'control'} SeriesKey */
+	/** @typedef {'voynich' | 'voynichA' | 'voynichB' | 'wlc' | 'mishnah' | 'mishnehTorah' | 'onkelos' | 'arabic' | 'judeoArabic' | 'control' | 'naibbe'} SeriesKey */
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
@@ -26,8 +26,19 @@
 		{ key: 'voynichB', color: 'var(--violet)', dash: '2 3' },
 		{ key: 'wlc', color: CORPUS_COLORS.wlc, dash: '' },
 		{ key: 'mishnah', color: CORPUS_COLORS.mishnah, dash: '10 4 2 4' },
+		{ key: 'mishnehTorah', color: CORPUS_COLORS.medieval, dash: '' },
+		{ key: 'onkelos', color: CORPUS_COLORS.targum, dash: '' },
+		{ key: 'arabic', color: CORPUS_COLORS.arabic, dash: '' },
+		{ key: 'judeoArabic', color: CORPUS_COLORS.arabic, dash: '6 3' },
 		{ key: 'control', color: CORPUS_COLORS.control, dash: '4 4' },
+		{ key: 'naibbe', color: CORPUS_COLORS.control, dash: '1 3' },
 	];
+
+	/** Static reference corpora (natural-language texts), styled as references in the table. */
+	const REFERENCE_KEYS = new Set(['wlc', 'mishnah', 'mishnehTorah', 'onkelos', 'arabic', 'judeoArabic']);
+
+	// Extended Semitic references for the findings: α and type/token range.
+	const EXTENDED = [ZIPF_REFERENCE.mishnehTorah, ZIPF_REFERENCE.onkelos, ZIPF_REFERENCE.arabic, ZIPF_REFERENCE.judeoArabic];
 
 	// Plot geometry in viewBox units.
 	const W = 720;
@@ -214,6 +225,10 @@
 			ttrVoynich: live.voynich.types / live.voynich.tokens,
 			ttrWlc: ZIPF_REFERENCE.wlc.types / ZIPF_REFERENCE.wlc.tokens,
 			ttrMishnah: ZIPF_REFERENCE.mishnah.types / ZIPF_REFERENCE.mishnah.tokens,
+			extendedAlpha: [Math.min(...EXTENDED.map((s) => s.alpha)), Math.max(...EXTENDED.map((s) => s.alpha))],
+			extendedTtr: [Math.min(...EXTENDED.map((s) => s.types / s.tokens)), Math.max(...EXTENDED.map((s) => s.types / s.tokens))],
+			naibbe: ZIPF_REFERENCE.naibbe.alpha,
+			ttrNaibbe: ZIPF_REFERENCE.naibbe.types / ZIPF_REFERENCE.naibbe.tokens,
 		})}</p>
 	{/if}
 
@@ -226,7 +241,7 @@
 			<tbody>
 				{#each SERIES as s (s.key)}
 					{@const st = stats[s.key]}
-					<tr class:zf-voynich={s.key.startsWith('voynich')} class:zf-ref={s.key === 'wlc' || s.key === 'mishnah'} class:zf-control={s.key === 'control'}>
+					<tr class:zf-voynich={s.key.startsWith('voynich')} class:zf-ref={REFERENCE_KEYS.has(s.key)} class:zf-control={s.key === 'control' || s.key === 'naibbe'}>
 						<td><span class="zf-swatch" style:background={s.color}></span>{C.series[s.key]}</td>
 						{#if st}
 							<td class="ref-td-n">{fmt(st.tokens)}</td>

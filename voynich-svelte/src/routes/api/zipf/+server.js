@@ -71,7 +71,7 @@ export function GET({ url }) {
 		series: { ...VOYNICH, control: controlSeries(seed) },
 		reference: ZIPF_REFERENCE,
 		sources: SOURCES,
-		toolkit: { downloadUrl: `${url.origin}/downloads/zipf-validation.zip`, scripts: ['zipf_reference.py', 'fetch_wlc.py', 'fetch_mishnah.py'] },
+		toolkit: { downloadUrl: `${url.origin}/downloads/zipf-validation.zip`, scripts: ['zipf_reference.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_extra.py', 'reference_texts.py'] },
 	}, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
