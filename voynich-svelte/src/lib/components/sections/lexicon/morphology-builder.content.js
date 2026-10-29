@@ -26,7 +26,7 @@ export const MORPHOLOGY_BUILDER_CONTENT = {
       suffix:     'Suffix',
       none:       'Keines',
     },
-    note: 'EVA näherungsweise — Vokalhelfer und Phonemassimilation nicht abgebildet.',
+    note: 'EVA näherungsweise: Vokalhelfer und Phonemassimilation nicht abgebildet.',
   },
   en: {
     title: 'Morphology builder',
@@ -51,7 +51,7 @@ export const MORPHOLOGY_BUILDER_CONTENT = {
       suffix:     'Suffix',
       none:       'None',
     },
-    note: 'EVA approximate — vowel helpers and phoneme assimilation are not modelled.',
+    note: 'EVA approximate: vowel helpers and phoneme assimilation are not modelled.',
   },
 };
 

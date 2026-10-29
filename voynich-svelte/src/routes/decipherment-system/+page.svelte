@@ -98,7 +98,7 @@
 
     <h3>{MC.anchorFolios.title}</h3>
     {#each data.anchorFolios as anchor ('anchor-' + anchor.folio)}
-      <p><strong>{anchor.folio} — {anchor.subtitle}:</strong> {anchor.desc}</p>
+      <p><strong>{anchor.folio} · {anchor.subtitle}:</strong> {anchor.desc}</p>
       {#if anchor.eva}
         <p><code>{anchor.eva}</code> = {anchor.heb} {anchor.gloss}</p>
       {/if}
@@ -249,12 +249,12 @@
 
     <h3>{L.typeI(data.numI, data.pctI)}</h3>
     {#each data.tested.filter(t => t.type === 'I') as t ('tested-I-' + t.pred)}
-      <p><strong>{t.pred}</strong> → {t.heb} — {t.result}</p>
+      <p><strong>{t.pred}</strong> → {t.heb}: {t.result}</p>
     {/each}
 
     <h3>{L.typeII(data.numII, data.pctII)}</h3>
     {#each data.tested.filter(t => t.type === 'II') as t ('tested-II-' + t.pred)}
-      <p><strong>{t.pred}</strong> → {t.heb} — {t.result}</p>
+      <p><strong>{t.pred}</strong> → {t.heb}: {t.result}</p>
     {/each}
   </section>
 
@@ -405,7 +405,7 @@
 
     {#each data.openProblems as p ('open-problem-' + p.id)}
       <div class="problem">
-        <h3>{p.id} — {p.title}</h3>
+        <h3>{p.id}: {p.title}</h3>
         <p class="meta"><strong>{L.colSeverity}:</strong> {p.severity} · <strong>{L.colStatus}:</strong> {p.status}</p>
         <p>{p.problem}</p>
         <p class="hypothesis"><em>{L.colWorkingHyp}: {p.hypothesis}</em></p>

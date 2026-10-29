@@ -67,7 +67,7 @@
     const label = isAll
       ? `${paras[0]}–${paras.at(-1)} (${tt('folioDetail.allParagraphs')}), n=${siglen.length}`
       : `${paras.join('/')} (${paras.length} ${tt('folioDetail.of')} ${paragraphCount})`;
-    return diverging.length ? `${label} — ${tt('folioDetail.deviating', { words: diverging.join(', ') })}` : label;
+    return diverging.length ? `${label}: ${tt('folioDetail.deviating', { words: diverging.join(', ') })}` : label;
   }
 </script>
 
@@ -192,7 +192,7 @@
               {#if ico.r60}
                 <div class="inline-row">
                   <span class="r60-label">R60</span>
-                  <span class="mono-text">{tt(ico.r60.applicable ? 'folioDetail.r60.active' : 'folioDetail.r60.inactive')} — {ico.r60.note}</span>
+                  <span class="mono-text">{tt(ico.r60.applicable ? 'folioDetail.r60.active' : 'folioDetail.r60.inactive')}: {ico.r60.note}</span>
                 </div>
               {/if}
             </div>

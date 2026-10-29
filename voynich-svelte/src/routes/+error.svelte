@@ -63,7 +63,7 @@
 </script>
 
 <svelte:head>
-  <title>{status} · {errorTitle} — {tt('brand.pageSuffix')} {S.version}</title>
+  <title>{status} · {errorTitle} · {tt('brand.pageSuffix')} {S.version}</title>
 </svelte:head>
 
 <main class="error-page">

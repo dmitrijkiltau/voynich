@@ -60,13 +60,13 @@ export const GIBBERISH_CONTENT = {
         deltaH2:        'ΔH2 synthetisch − Manuskript',
       },
       verdicts: {
-        fail: (/** @type {string} */ mean) => `⚠ Mittlere ★★★+-Rate ${mean} % — kritisch (> 15 %). Weitere Verschärfung von R40 v2 oder zusätzliche Regeln erforderlich.`,
-        warn: (/** @type {string} */ mean) => `⚠ Mittlere ★★★+-Rate ${mean} % — Warnzone (11–15 %). Systembeobachtung aktiv; keine Sofortmaßnahme erforderlich.`,
-        ok:   (/** @type {string} */ mean) => `✓ Mittlere ★★★+-Rate ${mean} % — Ziel erreicht (≤ 10 %). R40 v2 ist ausreichend gehärtet.`,
+        fail: (/** @type {string} */ mean) => `⚠ Mittlere ★★★+-Rate ${mean} %, kritisch (> 15 %). Weitere Verschärfung von R40 v2 oder zusätzliche Regeln erforderlich.`,
+        warn: (/** @type {string} */ mean) => `⚠ Mittlere ★★★+-Rate ${mean} %, Warnzone (11–15 %). Wird beobachtet, keine Sofortmaßnahme nötig.`,
+        ok:   (/** @type {string} */ mean) => `✓ Mittlere ★★★+-Rate ${mean} %, Ziel erreicht (≤ 10 %). R40 v2 ist ausreichend gehärtet.`,
       },
       verdictsEntropy: {
-        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) liegt die Restabweichung im Toleranzband (±0.2 bit): Die Generatorwörter treffen die Zeichenhäufigkeiten des Manuskripts (H1). Das sagt wenig über die Regeln R1–R${ruleCount}, denn H1 hängt nur an den Einzelzeichen. Die Konditionalentropie (H2) liegt synthetisch bei ${h2.toFixed(2)} bit gegen ${h2Ref.toFixed(3)} bit Manuskript-Referenz — die Regeln reproduzieren die sequentielle Kompression nicht (OP3, OP17 offen).`,
-        warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) verbleibt eine signifikante Abweichung. Zusätzliche, bisher unmodellierte Restriktionen wahrscheinlich (OP3 offen).`,
+        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH Grammatik = ${dg} bit. Nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) liegt die Restabweichung im Toleranzband (±0.2 bit): Die Generatorwörter treffen die Zeichenhäufigkeiten des Manuskripts (H1). Das sagt wenig über die Regeln R1–R${ruleCount}, denn H1 hängt nur an den Einzelzeichen. Die Konditionalentropie (H2) liegt synthetisch bei ${h2.toFixed(2)} bit gegen ${h2Ref.toFixed(3)} bit Manuskript-Referenz. Die Regeln reproduzieren die sequentielle Kompression nicht (OP3, OP17 offen).`,
+        warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH Grammatik = ${dg} bit. Nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) verbleibt eine signifikante Abweichung. Zusätzliche, bisher unmodellierte Restriktionen wahrscheinlich (OP3 offen).`,
       },
     },
     controls: {
@@ -95,7 +95,7 @@ export const GIBBERISH_CONTENT = {
     singleTest: {
       rateTitle:    'Falsch-Positiv-Rate (★★★+)',
       verdictAbort: '⚠ Kritisch',
-      verdictWarn:  '⚠ Warnzone — Systembeobachtung',
+      verdictWarn:  '⚠ Warnzone, wird beobachtet',
       verdictOk:    '✓ Ziel erreicht',
       statLabels: {
         passedR40: '★★★ R40-pass',
@@ -132,11 +132,11 @@ export const GIBBERISH_CONTENT = {
       length:    '∅ Wortlänge',
       entropy:   'H Graphem',
       reference: 'Lexikon',
-      note:      'Abweichung von den Worttypen des Lexikons (jeder Eintrag einmal), nicht vom Token-Korpus; kein Testkriterium — nur Generator-Diagnose.',
+      note:      'Abweichung von den Worttypen des Lexikons (jeder Eintrag einmal), nicht vom Token-Korpus; kein Testkriterium, nur Generator-Diagnose.',
     },
     controlCompare: {
       title:   'Voynich-ähnliche Kontrollen',
-      intro:   'Der Generator erzeugt Wörter, die dem Manuskript wenig ähneln: länger als Voynich-Wörter und kaum je eine echte Voynich-Wortform. Dieselbe Prüfung läuft deshalb auch auf Voynich-ähnlichen Texten ohne Botschaft — sinnfreiem Markov-Text 2. Ordnung, auf alle Korpus-Tokens trainiert, und Naibbe-Chiffretext eines lateinischen Plinius-Textes. Wie beim Generator werden Lexikonwörter neu gezogen (GPA-1), Seed und Wortzahl sind dieselben; der Gesamtstatus folgt der höchsten Rate.',
+      intro:   'Der Generator erzeugt Wörter, die dem Manuskript wenig ähneln: länger als Voynich-Wörter und kaum je eine echte Voynich-Wortform. Dieselbe Prüfung läuft deshalb auch auf Voynich-ähnlichen Texten ohne Botschaft: sinnfreiem Markov-Text 2. Ordnung, auf alle Korpus-Tokens trainiert, und Naibbe-Chiffretext eines lateinischen Plinius-Textes. Wie beim Generator werden Lexikonwörter neu gezogen (GPA-1), Seed und Wortzahl sind dieselben; der Gesamtstatus folgt der höchsten Rate.',
       columns: ['Kontrolltext', 'FP-Rate ∅', 'σ', 'Min–Max', 'Status'],
       rows: {
         generator: 'Pseudowort-Generator',
@@ -215,13 +215,13 @@ export const GIBBERISH_CONTENT = {
         deltaH2:        'ΔH2 synthetic − manuscript',
       },
       verdicts: {
-        fail: (/** @type {string} */ mean) => `⚠ Mean ★★★+ rate ${mean} % — critical (> 15 %). Further tightening of R40 v2 or additional rules required.`,
-        warn: (/** @type {string} */ mean) => `⚠ Mean ★★★+ rate ${mean} % — warning zone (11–15 %). System observation active; no immediate action required.`,
-        ok:   (/** @type {string} */ mean) => `✓ Mean ★★★+ rate ${mean} % — target met (≤ 10 %). R40 v2 is sufficiently hardened.`,
+        fail: (/** @type {string} */ mean) => `⚠ Mean ★★★+ rate ${mean} %, critical (> 15 %). Further tightening of R40 v2 or additional rules required.`,
+        warn: (/** @type {string} */ mean) => `⚠ Mean ★★★+ rate ${mean} %, warning zone (11–15 %). Under observation, no immediate action needed.`,
+        ok:   (/** @type {string} */ mean) => `✓ Mean ★★★+ rate ${mean} %, target met (≤ 10 %). R40 v2 is sufficiently hardened.`,
       },
       verdictsEntropy: {
-        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH grammar = ${dg} bit — after deducting the GPA-1 bias (${dh >= 0 ? '+' : ''}${dh} bit) the residual deviation lies within the tolerance band (±0.2 bit): the generated words match the manuscript's character frequencies (H1). That says little about the rules R1–R${ruleCount}, because H1 depends on single characters only. The conditional entropy (H2) is ${h2.toFixed(2)} bit synthetically versus ${h2Ref.toFixed(3)} bit manuscript reference — the rules do not reproduce the sequential compression (OP3, OP17 open).`,
-        warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH grammar = ${dg} bit — after deducting the GPA-1 bias (${dh >= 0 ? '+' : ''}${dh} bit) a significant deviation remains. Additional, as-yet-unmodeled restrictions are likely (OP3 open).`,
+        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH grammar = ${dg} bit. After deducting the GPA-1 bias (${dh >= 0 ? '+' : ''}${dh} bit) the residual deviation lies within the tolerance band (±0.2 bit): the generated words match the manuscript's character frequencies (H1). That says little about the rules R1–R${ruleCount}, because H1 depends on single characters only. The conditional entropy (H2) is ${h2.toFixed(2)} bit synthetically versus ${h2Ref.toFixed(3)} bit manuscript reference. The rules do not reproduce the sequential compression (OP3, OP17 open).`,
+        warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH grammar = ${dg} bit. After deducting the GPA-1 bias (${dh >= 0 ? '+' : ''}${dh} bit) a significant deviation remains. Additional, as-yet-unmodeled restrictions are likely (OP3 open).`,
       },
     },
     controls: {
@@ -250,7 +250,7 @@ export const GIBBERISH_CONTENT = {
     singleTest: {
       rateTitle:    'False-positive rate (★★★+)',
       verdictAbort: '⚠ Critical',
-      verdictWarn:  '⚠ Warning zone — system observation',
+      verdictWarn:  '⚠ Warning zone, under observation',
       verdictOk:    '✓ Target met',
       statLabels: {
         passedR40: '★★★ R40-pass',
@@ -287,11 +287,11 @@ export const GIBBERISH_CONTENT = {
       length:    '∅ word length',
       entropy:   'H grapheme',
       reference: 'Lexicon',
-      note:      'Deviation from the lexicon\'s word types (each entry once), not from the token corpus; no test criterion — generator diagnostics only.',
+      note:      'Deviation from the lexicon\'s word types (each entry once), not from the token corpus; no test criterion, generator diagnostics only.',
     },
     controlCompare: {
       title:   'Voynich-like controls',
-      intro:   'The generator produces words that look little like the manuscript: longer than Voynich words and hardly ever a real Voynich word form. The same check therefore also runs on Voynich-like texts without a message — meaningless order-2 Markov text trained on all corpus tokens, and Naibbe ciphertext of a Latin Pliny text. As with the generator, lexicon words are redrawn (GPA-1), seed and word count are the same; the overall status follows the highest rate.',
+      intro:   'The generator produces words that look little like the manuscript: longer than Voynich words and hardly ever a real Voynich word form. The same check therefore also runs on Voynich-like texts without a message: meaningless order-2 Markov text trained on all corpus tokens, and Naibbe ciphertext of a Latin Pliny text. As with the generator, lexicon words are redrawn (GPA-1), seed and word count are the same; the overall status follows the highest rate.',
       columns: ['Control text', 'Mean FP rate', 'σ', 'Min–max', 'Status'],
       rows: {
         generator: 'Pseudo-word generator',

@@ -25,7 +25,7 @@ export function GET({ url }) {
 				name: 'Entropie-Toolkit',
 				downloadUrl: `${url.origin}/downloads/entropy-validation.zip`,
 				scripts: ['op3_entropy_test.py', 'fetch_wlc.py', 'fetch_extra.py', 'reference_texts.py', 'stolfi.py'],
-				note: 'Reproduzierbare Analyse (op3_entropy_test.py); Referenzkorpora nicht enthalten — Download per Skript (fetch_wlc.py, fetch_extra.py), siehe Toolkit-README.',
+				note: 'Reproduzierbare Analyse (op3_entropy_test.py); Referenzkorpora nicht enthalten, Download per Skript (fetch_wlc.py, fetch_extra.py), siehe Toolkit-README.',
 			},
 		},
 		{

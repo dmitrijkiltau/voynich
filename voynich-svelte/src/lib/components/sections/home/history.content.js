@@ -11,7 +11,7 @@ export const HISTORY_CONTENT = {
         years: '1404–1438',
         title: 'Entstehung des Pergaments',
         textHtml:
-          'Radiokarbondatierung von vier Pergamentproben (Folios 8, 26, 47, 68) an der University of Arizona (2009) ergibt übereinstimmend diesen Zeitraum. Tinten- und Pigmentanalysen bestätigen Materialien, die zum frühen 15. Jahrhundert passen — eine moderne Fälschung gilt damit als unwahrscheinlich. Stilistische Merkmale der Illustrationen deuten auf einen Entstehungsort in Norditalien.',
+          'Radiokarbondatierung von vier Pergamentproben (Folios 8, 26, 47, 68) an der University of Arizona (2009) ergibt übereinstimmend diesen Zeitraum. Tinten- und Pigmentanalysen passen zum frühen 15. Jahrhundert. Eine moderne Fälschung gilt damit als unwahrscheinlich. Stilistische Merkmale der Illustrationen deuten auf einen Entstehungsort in Norditalien.',
       },
       {
         years: '1576–1612',
@@ -35,7 +35,7 @@ export const HISTORY_CONTENT = {
         years: '1969–heute',
         title: 'Beinecke Library, Yale',
         textHtml:
-          'Übergabe an die Beinecke Rare Book & Manuscript Library der Yale University. Die digitalisierten Seiten zählen seither zu den meistaufgerufenen Beständen der Bibliothek — entziffert ist der Text bis heute nicht.',
+          'Übergabe an die Beinecke Rare Book & Manuscript Library der Yale University. Die digitalisierten Seiten zählen seither zu den meistaufgerufenen Beständen der Bibliothek. Entziffert ist der Text bis heute nicht.',
       },
     ],
   },
@@ -47,7 +47,7 @@ export const HISTORY_CONTENT = {
         years: '1404–1438',
         title: 'Creation of the parchment',
         textHtml:
-          'Radiocarbon dating of four parchment samples (folios 8, 26, 47, 68) at the University of Arizona (2009) consistently yields this period. Ink and pigment analyses confirm materials consistent with the early 15th century — a modern forgery is therefore considered unlikely. Stylistic features of the illustrations point to a place of origin in northern Italy.',
+          'Radiocarbon dating of four parchment samples (folios 8, 26, 47, 68) at the University of Arizona (2009) consistently yields this period. Ink and pigment analyses fit the early 15th century. A modern forgery is therefore unlikely. Stylistic features of the illustrations point to a place of origin in northern Italy.',
       },
       {
         years: '1576–1612',
@@ -71,7 +71,7 @@ export const HISTORY_CONTENT = {
         years: '1969–today',
         title: 'Beinecke Library, Yale',
         textHtml:
-          'Transfer to the Beinecke Rare Book & Manuscript Library at Yale University. The digitized pages have since counted among the library\u2019s most-viewed holdings — the text remains undeciphered to this day.',
+          'Transfer to the Beinecke Rare Book & Manuscript Library at Yale University. The digitized pages have since counted among the library\u2019s most-viewed holdings. The text remains undeciphered.',
       },
     ],
   },

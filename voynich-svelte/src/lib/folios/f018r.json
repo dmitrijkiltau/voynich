@@ -59,8 +59,8 @@
     "textFreeZones": [],
     "layoutType": "vertical",
     "rules": {
-      "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant} — zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
-      "R36": "P.6: dar.dar — direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A."
+      "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant}: zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
+      "R36": "P.6: dar.dar: direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A."
     },
     "plantMorphology": {
       "radix": "Faserig-strahlende Wurzel in goldbraun-ockerfarbener Pigmentierung, mehrfach gabelig verzweigt.",

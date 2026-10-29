@@ -49,7 +49,7 @@
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006076/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Kein botanischer Bezug — deklarativer Prosatext",
+    "contentLabel": "Kein botanischer Bezug, deklarativer Prosatext",
     "botanicalId": null,
     "alternatives": [],
     "petersenRef": null,
@@ -58,7 +58,7 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "illustrationType": "Reiner Prosatext ohne Kräuterbild — Haskama-Typ: vier Absätze (P1–P4) mit rechtsbündigen Titeln (T1–T4) und roten Großinitialen &252/&253 (P2/P3)",
+    "illustrationType": "Reiner Prosatext ohne Kräuterbild; Haskama-Typ: vier Absätze (P1–P4) mit rechtsbündigen Titeln (T1–T4) und roten Großinitialen &252/&253 (P2/P3)",
     "hasPlantMarker": false,
     "hasRedStructure": false,
     "textFreeZones": [],

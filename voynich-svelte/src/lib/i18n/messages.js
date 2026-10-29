@@ -122,8 +122,8 @@ export const MESSAGES = {
 	'folio.details': { en: 'Folio details', de: 'Folio-Details' },
 	'folio.details.aria': { en: 'Open folio details', de: 'Folio-Details öffnen' },
 	'folio.meta.desc': {
-		en: 'Voynich manuscript folio {id} — transcription, translation and analysis.',
-		de: 'Voynich-Manuskript Folio {id} — Transkription, Übersetzung und Analyse.',
+		en: 'Voynich manuscript folio {id}: transcription, translation and analysis.',
+		de: 'Voynich-Manuskript Folio {id}: Transkription, Übersetzung und Analyse.',
 	},
 	'folio.title': { en: 'Folio {id} · {brand}', de: 'Folio {id} · {brand}' },
 	'folio.preview.open': { en: 'Open folio', de: 'Folio öffnen' },
@@ -140,8 +140,8 @@ export const MESSAGES = {
 	// ── Bifolio page ─────────────────────────────────────────────
 	'bifolio.title': { en: 'Bifolio {id} ({leaves}) · {brand}', de: 'Bifolio {id} ({leaves}) · {brand}' },
 	'bifolio.meta.desc': {
-		en: 'Voynich manuscript bifolio {id} ({leaves}) — both leaves recto and verso, the unfolded sheet, and its reading order under current codicological hypotheses.',
-		de: 'Voynich-Manuskript Bifolio {id} ({leaves}) — beide Blätter recto und verso, der aufgefaltete Bogen und seine Lesefolge nach aktuellen kodikologischen Hypothesen.',
+		en: 'Voynich manuscript bifolio {id} ({leaves}): both leaves recto and verso, the unfolded sheet and its reading order under current codicological hypotheses.',
+		de: 'Voynich-Manuskript Bifolio {id} ({leaves}): beide Blätter recto und verso, der aufgefaltete Bogen und seine Lesefolge nach aktuellen kodikologischen Hypothesen.',
 	},
 	'bifolio.turnLeaf': { en: 'Turn leaf {leaf}', de: 'Blatt {leaf} wenden' },
 	'bifolio.opening': { en: 'Opening {n} of {total}', de: 'Öffnung {n} von {total}' },
@@ -164,7 +164,7 @@ export const MESSAGES = {
 	'viewer.fullscreen.aria': { en: 'Toggle fullscreen', de: 'Vollbild umschalten' },
 	'viewer.rotate': { en: 'Rotate {deg}°', de: 'Drehen {deg}°' },
 	'viewer.rotate.aria': { en: 'Rotate image', de: 'Bild drehen' },
-	'viewer.drawMode': { en: 'Drawing mode ({state}) — press D', de: 'Zeichenmodus ({state}) — Taste D' },
+	'viewer.drawMode': { en: 'Drawing mode ({state}), key D', de: 'Zeichenmodus ({state}), Taste D' },
 	'viewer.drawMode.active': { en: 'active', de: 'aktiv' },
 	'viewer.drawMode.inactive': { en: 'off', de: 'aus' },
 	'viewer.drawMode.toggle': { en: 'Toggle drawing mode', de: 'Zeichenmodus umschalten' },
@@ -218,8 +218,8 @@ export const MESSAGES = {
 	'lexPage.title': { en: 'Lexicon entry', de: 'Lexikon-Eintrag' },
 	'lexPage.candidate': { en: 'Candidate', de: 'Kandidat' },
 	'lexPage.notFoundId': { en: 'Lexeme "{eva}" not found', de: 'Lexem „{eva}“ nicht gefunden' },
-	'lexPage.meta.title': { en: '{eva} — Lexicon · {brand} {version}', de: '{eva} — Lexikon · {brand} {version}' },
-	'lexPage.meta.desc': { en: 'Lexicon entry {eva}: {de} — Hebrew {heb}', de: 'Lexikon-Eintrag {eva}: {de} — Hebräisch {heb}' },
+	'lexPage.meta.title': { en: '{eva} · Lexicon · {brand} {version}', de: '{eva} · Lexikon · {brand} {version}' },
+	'lexPage.meta.desc': { en: 'Lexicon entry {eva}: {de} (Hebrew {heb})', de: 'Lexikon-Eintrag {eva}: {de} (Hebräisch {heb})' },
 	'lexPage.confidence': { en: 'Confidence', de: 'Konfidenz' },
 	'lexPage.anchorFolio': { en: 'Anchor folio', de: 'Anker-Folio' },
 	'lexPage.evidence': { en: 'Evidence ({n} {folio})', de: 'Evidenz ({n} {folio})' },
@@ -284,7 +284,7 @@ export const MESSAGES = {
 	// ── Grammar rule page ────────────────────────────────────────
 	'rulePage.kicker': { en: 'Rule', de: 'Regel' },
 	'rulePage.notFoundId': { en: 'Rule "{id}" not found', de: 'Regel „{id}“ nicht gefunden' },
-	'rulePage.meta.title': { en: '{id} — Grammar · {brand} {version}', de: '{id} — Grammatik · {brand} {version}' },
+	'rulePage.meta.title': { en: '{id} · Grammar · {brand} {version}', de: '{id} · Grammatik · {brand} {version}' },
 	'rulePage.meta.desc': { en: 'Grammar rule {id}: {focus}', de: 'Grammatikregel {id}: {focus}' },
 	'rulePage.citation': { en: 'citation', de: 'Beleg' },
 	'rulePage.citations': { en: 'citations', de: 'Belege' },
@@ -386,8 +386,8 @@ export const MESSAGES = {
 	'pos.legend.words': { en: 'Colour = overall word frequency', de: 'Farbe = Gesamthäufigkeit des Wortes' },
 	'pos.empty': { en: 'Nothing matches the current filter.', de: 'Nichts entspricht dem aktuellen Filter.' },
 	'pos.note.position.glyphs': {
-		en: 'Position = glyph index / (word length − 1), binned into {bins} equal intervals; first and last glyph map to the endpoints, single-glyph words to the middle. A single word length shows one bin per glyph slot. Every word occurrence counts — word types are not deduplicated.',
-		de: 'Position = Glyphenindex / (Wortlänge − 1), aufgeteilt in {bins} gleiche Intervalle; erste und letzte Glyphe liegen an den Endpunkten, Ein-Glyphen-Wörter in der Mitte. Eine einzelne Wortlänge zeigt eine Spalte je Glyphenplatz. Jedes Wortvorkommen zählt — Wortformen werden nicht dedupliziert.',
+		en: 'Position = glyph index / (word length − 1), binned into {bins} equal intervals; first and last glyph map to the endpoints, single-glyph words to the middle. A single word length shows one bin per glyph slot. Every word occurrence counts; word types are not deduplicated.',
+		de: 'Position = Glyphenindex / (Wortlänge − 1), aufgeteilt in {bins} gleiche Intervalle; erste und letzte Glyphe liegen an den Endpunkten, Ein-Glyphen-Wörter in der Mitte. Eine einzelne Wortlänge zeigt eine Spalte je Glyphenplatz. Jedes Wortvorkommen zählt; Wortformen werden nicht dedupliziert.',
 	},
 	'pos.note.position.words': {
 		en: 'Position = word index / (line length − 1), binned into {bins} equal intervals; first and last word map to the endpoints, single-word lines to the middle. A single line length shows one bin per word slot. Only running-text lines count (paragraph loci); labels, radial and circular text are excluded. Excluded uncertain words keep their slot, so the positions of their neighbours do not shift.',
@@ -403,7 +403,7 @@ export const MESSAGES = {
 	},
 
 	// ── References section ───────────────────────────────────────
-	'references.consensusTip': { en: 'Folio {folio} — open consensus transcription', de: 'Folio {folio} — Konsenstranskription öffnen' },
+	'references.consensusTip': { en: 'Folio {folio}: open consensus transcription', de: 'Folio {folio}: Konsenstranskription öffnen' },
 
 	// ── Page nav ─────────────────────────────────────────────────
 	'pageNav.aria': { en: 'Page navigation', de: 'Seitennavigation' },
@@ -486,8 +486,8 @@ export const MESSAGES = {
 		de: 'Hebräisches Lesemodell · {rules} Regeln ({validated} intern geprüft)',
 	},
 	'page.methodology.subtitle': {
-		en: 'Hebrew reading model — EVA → Hebrew-Aramaic, foundations & formal mapping',
-		de: 'Hebräisches Lesemodell — EVA → Hebräisch-Aramäisch, Grundlagen & formales Mapping',
+		en: 'Hebrew reading model: EVA → Hebrew-Aramaic, foundations & formal mapping',
+		de: 'Hebräisches Lesemodell: EVA → Hebräisch-Aramäisch, Grundlagen & formales Mapping',
 	},
 	'page.methodology.footer': {
 		en: 'Lexicon: {lexicon} entries · {rules} grammar rules · Backtest match: {backtest}',
@@ -509,13 +509,13 @@ export const MESSAGES = {
 	// ── API page ─────────────────────────────────────────────────
 	'api.page.title': { en: 'API', de: 'API' },
 	'api.page.desc': {
-		en: 'JSON API for the Voynich manuscript — every endpoint documented, live-testable directly in the browser.',
-		de: 'JSON-API für das Voynich-Manuskript — alle Endpunkte dokumentiert, mit Live-Test direkt im Browser.',
+		en: 'JSON API for the Voynich manuscript. Every endpoint is documented and testable in the browser.',
+		de: 'JSON-API für das Voynich-Manuskript. Alle Endpunkte dokumentiert und im Browser testbar.',
 	},
-	'api.endpoints.sub': { en: 'JSON endpoints — documented and live-testable', de: 'JSON-Endpunkte — dokumentiert und live testbar' },
+	'api.endpoints.sub': { en: 'JSON endpoints, documented and live-testable', de: 'JSON-Endpunkte, dokumentiert und live testbar' },
 	'api.overview.intro': {
-		en: 'The Voynich decipherment system application provides JSON API endpoints. All endpoints return <code>Content-Type: application/json</code> and set <code>Access-Control-Allow-Origin: *</code>. Every endpoint can be executed directly in this documentation — without an external tool.',
-		de: 'Die Voynich-Entzifferungssystem-Anwendung stellt JSON-API-Endpunkte zur Verfügung. Alle Endpunkte geben <code>Content-Type: application/json</code> zurück und setzen <code>Access-Control-Allow-Origin: *</code>. Jeder Endpunkt kann direkt in dieser Dokumentation ausgeführt werden — ohne externes Tool.',
+		en: 'The application provides JSON API endpoints. All return <code>Content-Type: application/json</code> and set <code>Access-Control-Allow-Origin: *</code>. Every endpoint runs directly in this documentation, no external tool needed.',
+		de: 'Die Anwendung stellt JSON-API-Endpunkte bereit. Alle geben <code>Content-Type: application/json</code> zurück und setzen <code>Access-Control-Allow-Origin: *</code>. Jeder Endpunkt läuft direkt in dieser Dokumentation, ohne externes Tool.',
 	},
 	'api.general': { en: 'General notes', de: 'Allgemeine Hinweise' },
 	'api.generalTable.errors.label': { en: 'Errors', de: 'Fehler' },
@@ -549,22 +549,22 @@ export const MESSAGES = {
 	'val.status.fail': { en: 'Critical', de: 'Kritisch' },
 	'val.status.pending': { en: '…', de: '…' },
 	'val.overview.intro': {
-		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The checks after it test the Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” there means internal consistency — it does not show that a reading beats the controls; that question is answered by the model comparison.',
-		de: 'Der Modellvergleich stellt konkurrierende Erklärungen des Manuskripts nebeneinander, gemessen mit denselben Kennzahlen. Die Prüfungen danach testen das hebräische Lesemodell gegen das Manuskript, Kontrollkorpora und die eigene Grammatik; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar. „Ziel erreicht“ zeigt dort innere Stimmigkeit — nicht, dass eine Lesung die Kontrollen schlägt; diese Frage beantwortet der Modellvergleich.',
+		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The checks after it test the Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” there means internal consistency, not that a reading beats the controls. That question is answered by the model comparison.',
+		de: 'Der Modellvergleich stellt konkurrierende Erklärungen des Manuskripts nebeneinander, gemessen mit denselben Kennzahlen. Die Prüfungen danach testen das hebräische Lesemodell gegen das Manuskript, Kontrollkorpora und die eigene Grammatik; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar. „Ziel erreicht“ zeigt dort innere Stimmigkeit, nicht, dass eine Lesung die Kontrollen schlägt. Diese Frage beantwortet der Modellvergleich.',
 	},
 	'val.overview.checksLabel': { en: 'checks', de: 'Prüfungen' },
 	'val.overview.legendTitle': { en: 'Status legend', de: 'Status-Legende' },
 	'val.overview.legend.pass': {
-		en: 'Internal criterion met — says nothing about whether a reading beats the controls.',
-		de: 'Internes Kriterium erfüllt — sagt nichts darüber, ob eine Lesung die Kontrollen schlägt.',
+		en: 'Internal criterion met. Says nothing about whether a reading beats the controls.',
+		de: 'Internes Kriterium erfüllt. Sagt nichts darüber, ob eine Lesung die Kontrollen schlägt.',
 	},
 	'val.overview.legend.warn': {
-		en: 'Between target and critical threshold — worth watching.',
-		de: 'Zwischen Ziel und kritischer Schwelle — zu beobachten.',
+		en: 'Between target and critical threshold. Worth watching.',
+		de: 'Zwischen Ziel und kritischer Schwelle. Zu beobachten.',
 	},
 	'val.overview.legend.fail': {
-		en: 'Critical threshold reached — finding needs review.',
-		de: 'Kritische Schwelle erreicht — Befund muss geprüft werden.',
+		en: 'Critical threshold reached. Finding needs review.',
+		de: 'Kritische Schwelle erreicht. Befund muss geprüft werden.',
 	},
 	'val.overview.legend.neutral': {
 		en: 'Reference data or a candidate count, no pass/fail criterion.',
@@ -594,7 +594,7 @@ export const MESSAGES = {
 	'val.source.pending': { en: 'Not run yet', de: 'Noch nicht ausgeführt' },
 
 	// ── Markdown / API doc chrome ────────────────────────────────
-	'md.api.title': { en: 'Voynich manuscript — JSON API', de: 'Voynich-Manuskript — JSON-API' },
+	'md.api.title': { en: 'Voynich manuscript: JSON API', de: 'Voynich-Manuskript: JSON-API' },
 	'md.api.intro': {
 		en: 'This page documents every JSON endpoint of the Voynich decipherment system API in a format optimized for LLM-based retrieval systems.',
 		de: 'Diese Seite beschreibt alle JSON-Endpunkte der Voynich-Entzifferungssystem-API in einem für LLM-basierte Retrieval-Systeme optimierten Format.',
@@ -654,20 +654,20 @@ export const MESSAGES = {
 
 	// ── Decipherment-system document ─────────────────────────────
 	'doc.title': { en: 'Decipherment system document v{v}', de: 'Entzifferungssystem-Dokument v{v}' },
-	'doc.heading': { en: 'Voynich Manuscript — Formal Decipherment System', de: 'Voynich-Manuskript — Formales Entzifferungssystem' },
+	'doc.heading': { en: 'Voynich Manuscript: Formal Decipherment System', de: 'Voynich-Manuskript: Formales Entzifferungssystem' },
 	'doc.meta.eva': { en: 'EVA → Hebrew-Aramaic · Version {v} · {date}', de: 'EVA → Hebräisch-Aramäisch · Version {v} · {date}' },
 	'doc.meta.folios': { en: 'Languages A & B · Folios {folios}', de: 'Sprachen A & B · Folios {folios}' },
 	'doc.toc': { en: 'Table of contents', de: 'Inhaltsangabe' },
 	'doc.sec.abstract': { en: 'Summary', de: 'Zusammenfassung' },
 	'doc.sec.mapping': { en: 'Character mapping EVA → Hebrew', de: 'Zeichenmapping EVA → Hebräisch' },
 	'doc.sec.lexicon': { en: 'Confirmed lexicon ({n} entries)', de: 'Bestätigtes Lexikon ({n} Einträge)' },
-	'doc.sec.grammar': { en: 'Grammar — prefixes, suffixes & schemata', de: 'Grammatik — Präfixe, Suffixe & Schemata' },
+	'doc.sec.grammar': { en: 'Grammar: prefixes, suffixes & schemata', de: 'Grammatik: Präfixe, Suffixe & Schemata' },
 	'doc.sec.rules': { en: 'Grammar rules', de: 'Grammatikregeln' },
 	'doc.sec.backtest': { en: 'Backtest statistics', de: 'Rückwärtstest-Statistik' },
 	'doc.sec.gibberish': { en: 'Gibberish test', de: 'Gibberish-Test' },
 	'doc.sec.references': { en: 'Anchored reference sequences', de: 'Verankerte Referenz-Sequenzen' },
 	'doc.sec.wordClasses': { en: 'Word-class system', de: 'Wortklassen-System' },
-	'doc.sec.languageA': { en: 'Language A — Quires A–D ({n})', de: 'Sprache A — Quires A–D ({n})' },
+	'doc.sec.languageA': { en: 'Language A: Quires A–D ({n})', de: 'Sprache A: Quires A–D ({n})' },
 	'doc.sec.marginStars': { en: 'The margin-star system', de: 'Das Randstern-System' },
 	'doc.sec.openProblems': { en: 'Open problems and unresolved contradictions', de: 'Offene Probleme und ungelöste Widersprüche' },
 	'doc.keyFindings': { en: 'Key findings', de: 'Kernbefunde' },
@@ -760,8 +760,8 @@ export const ERROR_QUIPS = [
 		de: 'Hier klafft eine Lücke im Codex. Diese Seite ist nicht überliefert.',
 	},
 	{
-		en: 'Not found. Maybe the search helps — or a look at a neighboring folio.',
-		de: 'Nicht gefunden. Vielleicht hilft die Suche, oder ein Blick in ein benachbartes Folio.',
+		en: 'Not found. Try the search or a neighboring folio.',
+		de: 'Nicht gefunden. Die Suche oder ein benachbartes Folio hilft vielleicht weiter.',
 	},
 ];
 

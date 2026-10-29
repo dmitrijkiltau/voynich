@@ -31,8 +31,8 @@ export const COMPARISON = [
     feature: { de: 'Kernvokabular', en: 'Core vocabulary' },
     verdict: 'shared',
     shared: {
-      de: 'Identisch — alle 10 Sprache-A-Ankerwörter auf jedem Folio bestätigt (f1r: 10/10 ★★★★★).',
-      en: 'Identical — all 10 Language-A anchor words confirmed on every folio (f1r: 10/10 ★★★★★).',
+      de: 'Identisch: alle 10 Sprache-A-Ankerwörter auf jedem Folio bestätigt (f1r: 10/10 ★★★★★).',
+      en: 'Identical: all 10 Language-A anchor words confirmed on every folio (f1r: 10/10 ★★★★★).',
     },
     eva: { shared: ['sheol', 'daiin', 'dal', 'ckhy', 'dam', 'sar', 'or'] },
   },
@@ -61,8 +61,8 @@ export const COMPARISON = [
       en: 'Density varies with the register: low in zodiac/cosmology, highest in balneology (f75–f86, avg. 21.1 %).',
     },
     note: {
-      de: 'Kein Kernmerkmal von Sprache B, sondern ein Registereffekt (R62): Er ist in Sprache B am stärksten ausgeprägt, weil dort die balneologischen Folios konzentriert sind. Auch in Sprache A folgt der Anstieg der zunehmenden Konnektiv- und Registerdichte, nicht einem Dialektwechsel — 13 Belege in f17r/f17v (~5 %), 8–10 in f18r/f18v (~4–5 %), ~18 in f19r/f19v (~10 %, Quire-H-äquivalent, R33-Erweiterung); qo-Präfix-Dopplung ab f18v (R37); y+t-Verb-Litanei f19v P.12 (R49); Vollintegration in bC4 (f20–f21), konsistent in bC3 (f22–f23) und bC1 (f24) — Quire C f17–f24 vollständig.',
-      en: 'Not a core feature of Language B but a register effect (R62): it is most pronounced in Language B because that is where the balneological folios are concentrated. In Language A, too, the rise tracks increasing connective and register density rather than a change of dialect — 13 tokens in f17r/f17v (~5 %), 8–10 in f18r/f18v (~4–5 %), ~18 in f19r/f19v (~10 %, on par with quire H, R33 extension); qo- prefix doubling from f18v (R37); y+t verb litany f19v P.12 (R49); fully integrated in bC4 (f20–f21), consistent in bC3 (f22–f23) and bC1 (f24) — quire C f17–f24 complete.',
+      de: 'Kein Kernmerkmal von Sprache B, sondern ein Registereffekt (R62): Er ist in Sprache B am stärksten ausgeprägt, weil dort die balneologischen Folios konzentriert sind. Auch in Sprache A folgt der Anstieg der zunehmenden Konnektiv- und Registerdichte, nicht einem Dialektwechsel: 13 Belege in f17r/f17v (~5 %), 8–10 in f18r/f18v (~4–5 %), ~18 in f19r/f19v (~10 %, Quire-H-äquivalent, R33-Erweiterung); qo-Präfix-Dopplung ab f18v (R37); y+t-Verb-Litanei f19v P.12 (R49); Vollintegration in bC4 (f20–f21), konsistent in bC3 (f22–f23) und bC1 (f24). Quire C f17–f24 ist vollständig.',
+      en: 'Not a core feature of Language B but a register effect (R62): it is most pronounced in Language B because that is where the balneological folios are concentrated. In Language A, too, the rise tracks increasing connective and register density rather than a change of dialect: 13 tokens in f17r/f17v (~5 %), 8–10 in f18r/f18v (~4–5 %), ~18 in f19r/f19v (~10 %, on par with quire H, R33 extension); qo- prefix doubling from f18v (R37); y+t verb litany f19v P.12 (R49); fully integrated in bC4 (f20–f21), consistent in bC3 (f22–f23) and bC1 (f24). Quire C f17–f24 is complete.',
     },
     rules: ['R1', 'R33', 'R37', 'R49', 'R62', 'R63', 'R64'],
   },
@@ -85,8 +85,8 @@ export const COMPARISON = [
     langB: { de: 'Eigene Schlussformeln.', en: 'Its own closing formulas.' },
     eva: { a: ['kaiim=', 'dom=', 'daiin=', 'chckhan='], b: ['cphedom=', 'daiin·cheeodam'] },
     note: {
-      de: 'Die Kolophon-Konvention selbst ist identisch — nur das Formelinventar unterscheidet sich.',
-      en: 'The colophon convention itself is identical — only the inventory of formulas differs.',
+      de: 'Die Kolophon-Konvention selbst ist identisch, nur das Formelinventar unterscheidet sich.',
+      en: 'The colophon convention itself is identical; only the inventory of formulas differs.',
     },
     rules: ['R23'],
   },
@@ -106,8 +106,8 @@ export const CONCLUSION = {
     en: 'Language A and Language B are dialectal variants of one and the same system.',
   },
   summary: {
-    de: 'Beide gehören zum selben Mischna-Hebräisch/Aramäisch-System. Sie unterscheiden sich in der Vokalfärbung — A hat eine höhere o-Frequenz (Ḥolam), B mehr e-Vokale (Segol/Ṣere) —, nicht im Aufbau der Texte.',
-    en: 'Both belong to the same Mishnaic Hebrew/Aramaic system. They differ in vowel coloring — A has a higher o frequency (ḥolam), B more e vowels (segol/ṣere) — not in how the texts are built.',
+    de: 'Beide gehören zum selben Mischna-Hebräisch/Aramäisch-System. Sie unterscheiden sich in der Vokalfärbung (A hat mehr o, also Ḥolam; B mehr e-Vokale, also Segol/Ṣere), nicht im Aufbau der Texte.',
+    en: 'Both belong to the same Mishnaic Hebrew/Aramaic system. They differ in vowel coloring (A has more o, i.e. ḥolam; B more e vowels, i.e. segol/ṣere), not in how the texts are built.',
   },
   /** @type {L10n[]} */
   shared: [
@@ -123,8 +123,8 @@ export const CONCLUSION = {
     { de: 'Formelinventar der Kolophone', en: 'Inventory of colophon formulas' },
   ],
   unity: {
-    de: 'Die Quire-Grenze A → B (f8v → f9r) ist textlich unsichtbar — identische Ankerverteilung auf beiden Seiten. Das Werk ist als Einheit konzipiert.',
-    en: 'The boundary between quires A and B (f8v → f9r) is invisible in the text — the anchor words are distributed identically on both sides. The work was conceived as a unit.',
+    de: 'Die Quire-Grenze A → B (f8v → f9r) ist textlich unsichtbar: Die Ankerwörter verteilen sich auf beiden Seiten gleich. Das Werk ist als Einheit konzipiert.',
+    en: 'The boundary between quires A and B (f8v → f9r) is invisible in the text: the anchor words are distributed identically on both sides. The work was conceived as a unit.',
   },
 };
 
@@ -157,8 +157,8 @@ export const EVIDENCE = [
     title: { de: 'Bifolio bD1 (f25r–f25v)', en: 'Bifolio bD1 (f25r–f25v)' },
     bifolios: ['bD1'],
     body: {
-      de: 'daiin-reichstes Bifolio im Korpus — 4 Doppelurteile + 3× daiin in einer Zeile (f25v P.2, R58 ★★★ Kand.); <span class="eva">orchaiin=</span> ★★★★ (neue Kolophon-Formel); <em>Urtica dioica</em> (f25r) + <em>Chelidonium majus</em> mit Drachen-Motiv (f25v).',
-      en: 'The most daiin-rich bifolio in the corpus — 4 double verdicts + 3× daiin in one line (f25v P.2, R58 ★★★ cand.); <span class="eva">orchaiin=</span> ★★★★ (new colophon formula); <em>Urtica dioica</em> (f25r) + <em>Chelidonium majus</em> with dragon motif (f25v).',
+      de: 'daiin-reichstes Bifolio im Korpus: 4 Doppelurteile + 3× daiin in einer Zeile (f25v P.2, R58 ★★★ Kand.); <span class="eva">orchaiin=</span> ★★★★ (neue Kolophon-Formel); <em>Urtica dioica</em> (f25r) + <em>Chelidonium majus</em> mit Drachen-Motiv (f25v).',
+      en: 'The most daiin-rich bifolio in the corpus: 4 double verdicts + 3× daiin in one line (f25v P.2, R58 ★★★ cand.); <span class="eva">orchaiin=</span> ★★★★ (new colophon formula); <em>Urtica dioica</em> (f25r) + <em>Chelidonium majus</em> with dragon motif (f25v).',
     },
   },
   {
@@ -184,8 +184,8 @@ export const EVIDENCE = [
     title: { de: 'Bifolio bD4 vollständig (f28r–f29v)', en: 'Bifolio bD4 complete (f28r–f29v)' },
     bifolios: ['bD4'],
     body: {
-      de: 'Ophthalmologischer Bogen — f28r: Diagnose Sehverlust (<em>Plantago major</em>, <span class="eva">ytchol·yteol·deaiin=</span>); f28v: Therapie Augenlicht (<em>Agrimonia eupatoria</em>, <span class="eva">sor·dar=</span> Heilerkolophon); f29r: Begleittherapie Blässe/Fieber (<em>Rumex crispus</em>, R15 Typ C Erstbeleg <span class="eva">shor·chor·sho</span>, shocthy + cheeol ★★★ validiert); f29v: Pharmakopöe Augenpflanzen (<em>Echium vulgare</em>, R35 + ytchor ★★★★ + R59 ★★★ validiert).',
-      en: 'Ophthalmological sheet — f28r: diagnosis of vision loss (<em>Plantago major</em>, <span class="eva">ytchol·yteol·deaiin=</span>); f28v: therapy for eyesight (<em>Agrimonia eupatoria</em>, <span class="eva">sor·dar=</span> healer colophon); f29r: accompanying therapy for pallor/fever (<em>Rumex crispus</em>, R15 type C first attestation <span class="eva">shor·chor·sho</span>, shocthy + cheeol ★★★ validated); f29v: pharmacopoeia of eye plants (<em>Echium vulgare</em>, R35 + ytchor ★★★★ + R59 ★★★ validated).',
+      de: 'Ophthalmologischer Bogen. f28r: Diagnose Sehverlust (<em>Plantago major</em>, <span class="eva">ytchol·yteol·deaiin=</span>); f28v: Therapie Augenlicht (<em>Agrimonia eupatoria</em>, <span class="eva">sor·dar=</span> Heilerkolophon); f29r: Begleittherapie Blässe/Fieber (<em>Rumex crispus</em>, R15 Typ C Erstbeleg <span class="eva">shor·chor·sho</span>, shocthy + cheeol ★★★ validiert); f29v: Pharmakopöe Augenpflanzen (<em>Echium vulgare</em>, R35 + ytchor ★★★★ + R59 ★★★ validiert).',
+      en: 'Ophthalmological sheet. f28r: diagnosis of vision loss (<em>Plantago major</em>, <span class="eva">ytchol·yteol·deaiin=</span>); f28v: therapy for eyesight (<em>Agrimonia eupatoria</em>, <span class="eva">sor·dar=</span> healer colophon); f29r: accompanying therapy for pallor/fever (<em>Rumex crispus</em>, R15 type C first attestation <span class="eva">shor·chor·sho</span>, shocthy + cheeol ★★★ validated); f29v: pharmacopoeia of eye plants (<em>Echium vulgare</em>, R35 + ytchor ★★★★ + R59 ★★★ validated).',
     },
   },
   {
@@ -193,8 +193,8 @@ export const EVIDENCE = [
     title: { de: 'Quire A Retroanalyse vollständig (f1v–f10r)', en: 'Quire A retro-analysis complete (f1v–f10r)' },
     bifolios: [],
     body: {
-      de: '9 neue Pflanzenteil-Positionskarten. Farbcode-Belege 11 + 12 (f2r + f7r rote Wurzeln). f10r Oval-Strukturen = 3. Nicht-Wurzel-Rot-Beleg → Ebene 2 ★★★★★. FOLIUM-Textfreiheit (R60 Korollar 3): 21/21 Folios ohne Text in der Blattzone — unabhängig von der Blattfarbe. Therapeutisches Profil Quire A: Augenmittel + Atemwegspflanzen + Blutstillung.',
-      en: '9 new plant-part position maps. Color-code attestations 11 + 12 (f2r + f7r red roots). f10r oval structures = 3rd non-root red attestation → level 2 ★★★★★. FOLIUM text-freedom (R60 corollary 3): 21/21 folios without text in the leaf zone — regardless of leaf color. Therapeutic profile of quire A: eye remedies + respiratory plants + hemostasis.',
+      de: '9 neue Pflanzenteil-Positionskarten. Farbcode-Belege 11 + 12 (f2r + f7r rote Wurzeln). f10r Oval-Strukturen = 3. Nicht-Wurzel-Rot-Beleg → Ebene 2 ★★★★★. FOLIUM-Textfreiheit (R60 Korollar 3): 21/21 Folios ohne Text in der Blattzone, unabhängig von der Blattfarbe. Therapeutisches Profil Quire A: Augenmittel + Atemwegspflanzen + Blutstillung.',
+      en: '9 new plant-part position maps. Color-code attestations 11 + 12 (f2r + f7r red roots). f10r oval structures = 3rd non-root red attestation → level 2 ★★★★★. FOLIUM text-freedom (R60 corollary 3): 21/21 folios without text in the leaf zone, regardless of leaf color. Therapeutic profile of quire A: eye remedies + respiratory plants + hemostasis.',
     },
   },
 ];

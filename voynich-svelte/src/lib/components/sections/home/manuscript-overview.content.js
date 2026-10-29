@@ -6,7 +6,7 @@ export const MANUSCRIPT_OVERVIEW_CONTENT = {
   de: {
     title: 'Was ist das Voynich-Manuskript?',
     bodyHtml:
-      'Ein handgeschriebener Codex aus Pergament mit rund 240 erhaltenen Seiten, ursprünglich vermutlich 272 Seiten in 20 Lagen. Enthalten sind botanische Abschnitte mit über 100 nicht identifizierten Pflanzenzeichnungen, astronomisch-astrologische Diagramme mit Tierkreiszeichen, balneologische Illustrationen mit badenden Figuren in Röhrensystemen, kosmologische Faltseiten, pharmazeutische Abschnitte sowie ein durchgehender Textabschnitt ohne Illustrationen. Der gesamte Text ist in einer bislang nicht sicher entzifferten Schrift aus etwa 20 bis 25 wiederkehrenden Zeichen verfasst — bekannt als „Voynichese“.',
+      'Ein handgeschriebener Codex aus Pergament mit rund 240 erhaltenen Seiten, ursprünglich vermutlich 272 Seiten in 20 Lagen. Enthalten sind botanische Abschnitte mit über 100 nicht identifizierten Pflanzenzeichnungen, astronomisch-astrologische Diagramme mit Tierkreiszeichen, balneologische Illustrationen mit badenden Figuren in Röhrensystemen, kosmologische Faltseiten, pharmazeutische Abschnitte sowie ein durchgehender Textabschnitt ohne Illustrationen. Der gesamte Text steht in einer unentzifferten Schrift aus etwa 20 bis 25 wiederkehrenden Zeichen, dem „Voynichese“.',
     facts: [
       { label: 'Signatur', value: 'Beinecke MS 408' },
       { label: 'Aufbewahrungsort', value: 'Yale University, Beinecke Rare Book & Manuscript Library' },
@@ -20,7 +20,7 @@ export const MANUSCRIPT_OVERVIEW_CONTENT = {
   en: {
     title: 'What is the Voynich Manuscript?',
     bodyHtml:
-      'A handwritten parchment codex of around 240 surviving pages, originally an estimated 272 pages in 20 quires. It contains botanical sections with over 100 unidentified plant drawings, astronomical-astrological diagrams with zodiac signs, balneological illustrations of bathing figures in tube systems, cosmological fold-out pages, pharmaceutical sections, and a continuous text section without illustrations. The entire text is written in a script that has not yet been reliably deciphered, made of about 20 to 25 recurring signs — known as \u201CVoynichese\u201D.',
+      'A handwritten parchment codex of around 240 surviving pages, originally an estimated 272 pages in 20 quires. It contains botanical sections with over 100 unidentified plant drawings, astronomical-astrological diagrams with zodiac signs, balneological illustrations of bathing figures in tube systems, cosmological fold-out pages, pharmaceutical sections, and a continuous text section without illustrations. The entire text is written in an undeciphered script of about 20 to 25 recurring signs, known as \u201CVoynichese\u201D.',
     facts: [
       { label: 'Shelfmark', value: 'Beinecke MS 408' },
       { label: 'Location', value: 'Yale University, Beinecke Rare Book & Manuscript Library' },

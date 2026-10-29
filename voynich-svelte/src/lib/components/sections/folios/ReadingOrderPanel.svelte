@@ -39,7 +39,7 @@
     {#each keys as key (key)}
       {@const src = READING_SOURCES[key]}
       {#if src}
-        <a href={src.url} target="_blank" rel="noopener noreferrer" title="{src.title} — {src.venue}">{src.label} ↗</a>
+        <a href={src.url} target="_blank" rel="noopener noreferrer" title="{src.title}, {src.venue}">{src.label} ↗</a>
       {/if}
     {/each}
   </span>

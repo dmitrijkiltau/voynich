@@ -65,9 +65,9 @@
     ],
     "layoutType": "vertical",
     "rules": {
-      "R50": "P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens) — strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50.",
-      "R55": "P.5 oro= (4/4 Konsens) — or-Palindrom in unmittelbarer Kolophon-Finalposition; R55-Beleg.",
-      "R56": "P.14 sho.sho (4/4 Konsens, Positionen 3 und 4) — direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg."
+      "R50": "P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens): strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50.",
+      "R55": "P.5 oro= (4/4 Konsens): or-Palindrom in unmittelbarer Kolophon-Finalposition; R55-Beleg.",
+      "R56": "P.14 sho.sho (4/4 Konsens, Positionen 3 und 4): direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg."
     },
     "plantMorphology": {
       "radix": "Büscheliges Wurzelsystem mit mehreren fingerförmigen Einzelwurzeln; orange-terrakottafarben; vollständig textfrei.",

@@ -13,7 +13,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     },
     workingHypothesisLabel: 'Arbeitshypothese:',
     matrix: {
-      caption:  'Probleme nach Schwere und Status — Zeile, Spalte oder Zelle anklicken filtert die Liste',
+      caption:  'Probleme nach Schwere und Status. Zeile, Spalte oder Zelle anklicken filtert die Liste',
       corner:   'Schwere ↓ · Status →',
       total:    'Summe',
       showAll:  'Alle anzeigen',
@@ -60,7 +60,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     },
     workingHypothesisLabel: 'Working hypothesis:',
     matrix: {
-      caption:  'Problems by severity and status — click a row, column or cell to filter the list',
+      caption:  'Problems by severity and status. Click a row, column or cell to filter the list',
       corner:   'Severity ↓ · Status →',
       total:    'Total',
       showAll:  'Show all',

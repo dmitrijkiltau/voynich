@@ -49,7 +49,7 @@
     ],
     "petersenRef": "Plant 23 (Petersen)",
     "pharmacology": "Diuretisch, hämostyptisch; Kieselsäure-reich (Bindegewebestärkung, Wundheilung); Harnwegserkrankungen",
-    "signals": "{plant}×11 — Quire-B-Rekord (Korrektur von 9×; H/C/F einig); Doppelblock-Layout (P.1–P.5 Apex-Zone / P.6–P.10 CAULIS-Zone); qoky·daiin= Minikolophon P.5; dal={plant} P.10 (Kolophon-terminaler {plant}-Marker)",
+    "signals": "{plant}×11: Quire-B-Rekord (Korrektur von 9×; H/C/F einig); Doppelblock-Layout (P.1–P.5 Apex-Zone / P.6–P.10 CAULIS-Zone); qoky·daiin= Minikolophon P.5; dal={plant} P.10 (Kolophon-terminaler {plant}-Marker)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -68,7 +68,7 @@
       "radix": "Diffus-fibroses Wurzelsystem (hellbraun/beige), beide Stängel verbindend; textfrei; kein Terracotta-Rot.",
       "caulis": "Zwei aufrechte Stängel mit gleichmäßiger Quirl-Segmentstruktur an den Knoten; linker Stängel höher mit terminaler Blütenstruktur, rechter kürzer ohne Blüte.",
       "folia": "Schuppenförmige bis schnabelartige Quirlblätter an jedem Stängelknoten (grün mit hellbraunen Bereichen); textfrei.",
-      "flosFructus": "Terminale Blütenstruktur am linken Stängel — blau-violette Perianthblätter mit hakenförmigen Fortsätzen und zentralem Kolben; mehrere blaue Einzelknoten entlang des Stängeloberteils.",
+      "flosFructus": "Terminale Blütenstruktur am linken Stängel: blau-violette Perianthblätter mit hakenförmigen Fortsätzen und zentralem Kolben; mehrere blaue Einzelknoten entlang des Stängeloberteils.",
       "coloring": "Wurzel hellbraun/beige; Stängel hellgrün; Blätter grün-hellbraun; Blüten blau-violett (Reeds: blue, green).",
       "reedsColors": [
         "blue",

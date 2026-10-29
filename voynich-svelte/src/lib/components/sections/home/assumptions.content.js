@@ -5,7 +5,7 @@
 export const ASSUMPTIONS_CONTENT = {
   de: {
     title: 'Methodische Grundsätze',
-    description: 'Die Regeln, nach denen jedes Modell geprüft wird — unabhängig davon, welche Erklärung es vertritt.',
+    description: 'Die Regeln, nach denen jedes Modell geprüft wird, gleich welche Erklärung es vertritt.',
     cards: [
       {
         title: 'Konkurrierende Modelle',
@@ -20,18 +20,18 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Vorregistrierung',
         textHtml:
-          'Bei vorregistrierten Tests stehen Design, Texte und Entscheidungsregel fest, bevor gemessen wird, und sind über einen Hash eingefroren. Ergebnisse werden auch dann veröffentlicht, wenn sie gegen ein Modell sprechen — auch gegen das hebräische.',
+          'Bei vorregistrierten Tests stehen Design, Texte und Entscheidungsregel fest, bevor gemessen wird, und sind über einen Hash eingefroren. Ergebnisse werden auch veröffentlicht, wenn sie gegen ein Modell sprechen, das hebräische eingeschlossen.',
       },
       {
         title: 'Bildanalyse unabhängig vom Text',
         textHtml:
-          'Botanische Analysen folgen einer festen Reihenfolge: zuerst unabhängige Bildbeobachtung entlang aller morphologischen Merkmale, danach eigene botanische Kandidaten. Ein Abgleich mit der bekannten Petersen-Referenzliste erfolgt ausschließlich am Ende, zu Vergleichszwecken — niemals als Ausgangshypothese.',
+          'Botanische Analysen folgen einer festen Reihenfolge: zuerst unabhängige Bildbeobachtung entlang aller morphologischen Merkmale, danach eigene botanische Kandidaten. Die Petersen-Referenzliste wird erst am Ende zum Vergleich herangezogen, nie als Ausgangshypothese.',
       },
     ],
   },
   en: {
     title: 'Methodological principles',
-    description: 'The rules every model is tested by — whichever explanation it stands for.',
+    description: 'The rules every model is tested by, whichever explanation it stands for.',
     cards: [
       {
         title: 'Competing models',
@@ -46,12 +46,12 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Pre-registration',
         textHtml:
-          'For pre-registered tests, design, texts and decision rule are fixed before measuring and frozen by a hash. Results are published even when they count against a model — including the Hebrew one.',
+          'For pre-registered tests, design, texts and decision rule are fixed before measuring and frozen by a hash. Results are published even when they count against a model, the Hebrew one included.',
       },
       {
         title: 'Image analysis independent of the text',
         textHtml:
-          'Botanical analyses follow a fixed order: first independent image observation along all morphological features, then one\u2019s own botanical candidates. A comparison with the known Petersen reference list happens only at the end, for comparison purposes — never as a starting hypothesis.',
+          'Botanical analyses follow a fixed order: first independent image observation along all morphological features, then one\u2019s own botanical candidates. The Petersen reference list is consulted only at the end, for comparison, never as a starting hypothesis.',
       },
     ],
   },

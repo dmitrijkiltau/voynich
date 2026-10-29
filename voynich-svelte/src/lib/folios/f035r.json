@@ -52,8 +52,8 @@
       }
     ],
     "petersenRef": "Leonurus? orchid root? (Petersen, ohne Bindung)",
-    "pharmacology": "Unsicher — je nach Identifikation entweder krampflösend/kardiotonisch (Leonurus) oder als Knollendroge in mittelalterlicher Pharmakopöe (Orchis-Salep-Tradition) einsetzbar; keine textinterne Bestätigung auf diesem Folio.",
-    "signals": "{plant}-Marker in P.1–P.10 durchgehend terminal (P.8 zusätzlich mit Kolophon-`=`); P.11–P.14 mit medialem {plant} gefolgt von kurzem Nachsegment (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-); P.15 schließt mit ytain= (Kolophon-Finale); Corpus-Erstbelege auf diesem Folio: cthoo, shetchy, scheey, shcheaiin, qokchaiin, lodaly, chetchaiin; shetchy (Erstbeleg f35r, 2. Beleg f86v4) morphologisch unklar (kein etabliertes et-/shet-Morphem) — kein Lexikoneintrag trotz Mehrfolio-Attestierung; chetchaiin, lodaly, shcheaiin, cthoo bleiben Einzelfolio-Hapaxe.",
+    "pharmacology": "Unsicher: je nach Identifikation entweder krampflösend/kardiotonisch (Leonurus) oder als Knollendroge in mittelalterlicher Pharmakopöe (Orchis-Salep-Tradition) einsetzbar; keine textinterne Bestätigung auf diesem Folio.",
+    "signals": "{plant}-Marker in P.1–P.10 durchgehend terminal (P.8 zusätzlich mit Kolophon-`=`); P.11–P.14 mit medialem {plant} gefolgt von kurzem Nachsegment (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-); P.15 schließt mit ytain= (Kolophon-Finale); Corpus-Erstbelege auf diesem Folio: cthoo, shetchy, scheey, shcheaiin, qokchaiin, lodaly, chetchaiin; shetchy (Erstbeleg f35r, 2. Beleg f86v4) morphologisch unklar (kein etabliertes et-/shet-Morphem); kein Lexikoneintrag trotz Mehrfolio-Attestierung; chetchaiin, lodaly, shcheaiin, cthoo bleiben Einzelfolio-Hapaxe.",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -73,7 +73,7 @@
     },
     "layoutStructure": "Paragraphen P.1–P.10 umschließen die Illustration einzeilig mit terminalem {plant}; P.11–P.14 folgen als Fortsetzungszeilen mit medialem {plant} und kurzem Nachsegment; P.15 bildet die abschließende Kolophonzeile (ytain=).",
     "rules": {
-      "R16": "Typ 1 (Horizontal-Zweisegment, Variante mit Nachsegment): P.11–P.14 zeigen durchgehend die Struktur [Diagnose-Segment]-{plant}[Nachsegment] (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-) auf vergleichbarer Zeilenhöhe der Fortsetzungszone; P.1–P.10 realisieren dagegen den einfacheren Typ mit rein terminalem {plant} (X-{plant} bzw. X={plant} in P.8) — beide Subtypen koexistieren auf demselben Folio, vergleichbar mit f13v/f32r."
+      "R16": "Typ 1 (Horizontal-Zweisegment, Variante mit Nachsegment): P.11–P.14 zeigen durchgehend die Struktur [Diagnose-Segment]-{plant}[Nachsegment] (dair.aldy.n- / chetchaiin- / oteey.taiin- / shol.qotaiin-) auf vergleichbarer Zeilenhöhe der Fortsetzungszone; P.1–P.10 realisieren dagegen den einfacheren Typ mit rein terminalem {plant} (X-{plant} bzw. X={plant} in P.8); beide Subtypen koexistieren auf demselben Folio, vergleichbar mit f13v/f32r."
     }
   },
   "transcriptions": {

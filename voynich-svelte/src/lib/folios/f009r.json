@@ -70,7 +70,7 @@
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006092/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Pflanze mit dunkelrot gepunkteter Ährenblüte und tief fingerförmig gelappten Blättern (Arbeitshypothese: Sauerampfer / Rumex; botanische Bestimmung unsicher — Blattform passt nicht eindeutig zu Rumex)",
+    "contentLabel": "Pflanze mit dunkelrot gepunkteter Ährenblüte und tief fingerförmig gelappten Blättern (Arbeitshypothese: Sauerampfer / Rumex; botanische Bestimmung unsicher; Blattform passt nicht eindeutig zu Rumex)",
     "botanicalId": null,
     "alternatives": [],
     "petersenRef": "Plant 16 (Petersen)",
@@ -101,7 +101,7 @@
         "green"
       ]
     },
-    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile), H/C/F einig — R16-Typ-2-Beleg."
+    "layoutStructure": "9 Paragraphen (P.1–P.9) + Titelzeile T.10 (ytchas.oraiin.chkar=, kein {plant}-Marker); zwei Textblöcke (oberer ~5 Zeilen P.1–P.5, unterer ~3,9 Zeilen P.6–P.9, Stolfi). P.1–P.5/P.7/P.9: je 1 {plant}-Marker (R14 Ebene 1). P.6 + P.8: je 2 {plant}-Marker auf unterschiedlicher Höhe (Ährenhöhe + Blatthöhe der Folgezeile), H/C/F einig; R16-Typ-2-Beleg."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f009r_tr.txt",

@@ -4,7 +4,7 @@ import { refsForLocale } from '$lib/components/sections/home/references.data.js'
 import { linkFor } from '$lib/i18n/link.js';
 
 const M = {
-	title: { en: '# Voynich Manuscript — Decipherment Analysis', de: '# Voynich-Manuskript — Entzifferungsanalyse' },
+	title: { en: '# Voynich Manuscript: Decipherment Analysis', de: '# Voynich-Manuskript: Entzifferungsanalyse' },
 	version: { en: (/** @type {string} */ v, /** @type {string} */ d) => `> Version ${v} (${d})`, de: (/** @type {string} */ v, /** @type {string} */ d) => `> Version ${v} (${d})` },
 	hypothesis: {
 		en: [
@@ -20,8 +20,8 @@ const M = {
 	pages: { en: '## Pages', de: '## Seiten' },
 	home: { en: 'Home: hypothesis & KPIs, stats bar, manuscript overview, history, assumptions, references, translator, methodological care, explore further', de: 'Startseite: Hypothese & KPIs, Entzifferungssystem in Zahlen, Manuskriptüberblick, Geschichte, Grundannahmen, Referenzen, Übersetzer, methodische Sorgfalt, weiterführende Bereiche' },
 	foliosLine: {
-		en: (/** @type {number} */ n) => `Folio register — ${n} recorded folios, ${STATS.foliosAnalyzed} analyzed (${STATS.folioCoverage}%)`,
-		de: (/** @type {number} */ n) => `Folioregister — ${n} erfasste Folios, ${STATS.foliosAnalyzed} analysiert (${STATS.folioCoverage}%)`,
+		en: (/** @type {number} */ n) => `Folio register: ${n} recorded folios, ${STATS.foliosAnalyzed} analyzed (${STATS.folioCoverage}%)`,
+		de: (/** @type {number} */ n) => `Folioregister: ${n} erfasste Folios, ${STATS.foliosAnalyzed} analysiert (${STATS.folioCoverage}%)`,
 	},
 	lexiconLine: {
 		en: () => `${STATS.lexicon} confirmed words + candidates (overview & filter), stem words, derived words, word/letter frequencies`,
@@ -38,13 +38,13 @@ const M = {
 	},
 	systemLine: { en: 'Complete decipherment-system document (HTML)', de: 'Vollständiges Entzifferungssystem-Dokument (HTML)' },
 	systemMdLine: { en: 'Decipherment system as Markdown (text/plain)', de: 'Entzifferungssystem als Markdown (text/plain)' },
-	apiHtml: { en: 'API documentation — REST endpoint reference with request/response examples', de: 'API-Dokumentation — REST-Endpunkt-Referenz mit Request-/Response-Beispielen' },
+	apiHtml: { en: 'API documentation: REST endpoint reference with request/response examples', de: 'API-Dokumentation: REST-Endpunkt-Referenz mit Request-/Response-Beispielen' },
 	apiMd: { en: 'API documentation as Markdown (text/plain)', de: 'API-Dokumentation als Markdown (text/plain)' },
 	stats: { en: '## Statistics', de: '## Statistik' },
 	versionStat: { en: (/** @type {string} */ v, /** @type {string} */ d) => `Version: ${v} (${d})`, de: (/** @type {string} */ v, /** @type {string} */ d) => `Version: ${v} (${d})` },
 	lexiconStat: { en: () => `${LEXICON.filter((/** @type {any} */ e) => !e.candidate).length} confirmed words`, de: () => `${LEXICON.filter((/** @type {any} */ e) => !e.candidate).length} bestätigte Wörter` },
 	grammarStat: { en: () => `Grammar rules: ${RULES.length} (${STATS.validatedRules} validated)`, de: () => `Grammatikregeln: ${RULES.length} (${STATS.validatedRules} validiert)` },
-	backtestStat: { en: (/** @type {any} */ s) => `Backtest: ${s.backtest} — ${s.backtestFraction}`, de: (/** @type {any} */ s) => `Rückwärtstest: ${s.backtest} — ${s.backtestFraction}` },
+	backtestStat: { en: (/** @type {any} */ s) => `Backtest: ${s.backtest} · ${s.backtestFraction}`, de: (/** @type {any} */ s) => `Rückwärtstest: ${s.backtest} · ${s.backtestFraction}` },
 	gibberishStat: { en: (/** @type {any} */ s) => `Gibberish rate: ${s.gibberishRate}`, de: (/** @type {any} */ s) => `Gibberish-Rate: ${s.gibberishRate}` },
 	foliosStat: {
 		en: () => `Analyzed folios: ${STATS.foliosAnalyzed} / ${STATS.foliosTotal} (${STATS.folioCoverage}%)`,
@@ -58,7 +58,7 @@ const M = {
 		en: () => `Backtest: ${STATS.backtestTotal} tested words, 0 false positives`,
 		de: () => `Rückwärtstest: ${STATS.backtestTotal} getestete Wörter, 0 Falsch-Positive`,
 	},
-	languageA: { en: 'Language A: 10/10 anchor words per folio — 100%', de: 'Sprache A: 10/10 Ankerwörter je Folio — 100 %' },
+	languageA: { en: 'Language A: 10/10 anchor words per folio, 100%', de: 'Sprache A: 10/10 Ankerwörter je Folio, 100 %' },
 	openProblems: { en: '## Open problems', de: '## Offene Probleme' },
 	references: { en: '## References', de: '## Referenzen' },
 	moreRefs: { en: (/** @type {number} */ n) => `... and ${n} more`, de: (/** @type {number} */ n) => `... und ${n} weitere` },

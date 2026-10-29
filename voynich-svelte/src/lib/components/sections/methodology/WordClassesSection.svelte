@@ -61,7 +61,7 @@
 											class:found={inLexicon(w)}
 											class:unknown={!inLexicon(w)}
 											onclick={() => onLinkFilter(w.replace(/[·\s]/g, ''))}
-											title={inLexicon(w) ? `${w} — ${lexLookup.get(w.replace(/[·\s]/g, ''))?.de ?? ''}` : `${w} (nicht im Lexikon)`}
+											title={inLexicon(w) ? `${w}: ${lexLookup.get(w.replace(/[·\s]/g, ''))?.de ?? ''}` : `${w} (nicht im Lexikon)`}
 										><Eva>{w}</Eva></button>
 									{/each}
 								</div>

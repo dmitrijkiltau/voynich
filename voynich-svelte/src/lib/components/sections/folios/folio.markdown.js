@@ -43,7 +43,7 @@ export function generateFolioMarkdown(folioId, data) {
   const tr = quire ? trUrl(folioId, quire.q) : null;
   const lines = [];
 
-  lines.push(`# Folio ${folioId} — Voynich-Manuskript`);
+  lines.push(`# Folio ${folioId} · Voynich-Manuskript`);
   lines.push('');
 
   const status = deriveStatus(data);
@@ -118,7 +118,7 @@ export function generateFolioMarkdown(folioId, data) {
 
     if (ico.r60) {
       const r60 = ico.r60;
-      lines.push(`**R60:** ${r60.applicable ? 'aktiv' : 'nicht aktiv'} — ${r60.note}`);
+      lines.push(`**R60:** ${r60.applicable ? 'aktiv' : 'nicht aktiv'}; ${r60.note}`);
     }
   }
 

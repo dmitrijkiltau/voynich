@@ -55,7 +55,7 @@
     ],
     "petersenRef": "Campanula, Rapunculus, Convolvulus orectus? (Plant 62); ELV Grolier Club: Malva?",
     "pharmacology": "Bitteres Diagnostikum, Blässe-/Todesregister (Schlusskolophon ol.sho.chy=, Rückwärtstest Typ II Gentiana)",
-    "signals": "kcheodaiin Erstbeleg P.1 (4/4 Konsens, Zweitbeleg ausschließlich f113r); shal Erstbeleg P.6 (3/4 H/C/F, 51 Korpusbelege auf zahlreichen Folios — breite R43-Basis); dchcthy Erstbeleg P.6 (Folio-exklusiv, 4/4 Konsens, d-Relativform zu chcthy); otshchor Erstbeleg P.7 (Folio-exklusiv, 4/4 Konsens); cphos Minderheitslesart C in P.7 (Mehrheit H/F/U: cphor); R58 bestätigt P.9 (otchol.daiin.daiin.ctho.daiin.qotaiin, H/C/F/U-Konsens); Paragraphenzählung springt P.7→P.9 (kein P.8 in der Transkription); C-Layer-Totalausfall in P.9 (Platzhalterzeile %%%); P.9a als eingeschobener Zusatzparagraph",
+    "signals": "kcheodaiin Erstbeleg P.1 (4/4 Konsens, Zweitbeleg ausschließlich f113r); shal Erstbeleg P.6 (3/4 H/C/F, 51 Korpusbelege auf zahlreichen Folios; breite R43-Basis); dchcthy Erstbeleg P.6 (Folio-exklusiv, 4/4 Konsens, d-Relativform zu chcthy); otshchor Erstbeleg P.7 (Folio-exklusiv, 4/4 Konsens); cphos Minderheitslesart C in P.7 (Mehrheit H/F/U: cphor); R58 bestätigt P.9 (otchol.daiin.daiin.ctho.daiin.qotaiin, H/C/F/U-Konsens); Paragraphenzählung springt P.7→P.9 (kein P.8 in der Transkription); C-Layer-Totalausfall in P.9 (Platzhalterzeile %%%); P.9a als eingeschobener Zusatzparagraph",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -65,10 +65,10 @@
     "textFreeZones": [],
     "layoutType": "irregular",
     "rules": {
-      "R16": "P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe — Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4)."
+      "R16": "P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe: Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4)."
     },
     "plantMorphology": {
-      "radix": "Zweifarbige Pfahlwurzel — oberer Wurzelansatz orange-terrakottafarben, darunter olivgrün mit feiner vertikaler Faserzeichnung; mehrere dünne Nebenwurzeln zweigen seitlich ab.",
+      "radix": "Zweifarbige Pfahlwurzel: oberer Wurzelansatz orange-terrakottafarben, darunter olivgrün mit feiner vertikaler Faserzeichnung; mehrere dünne Nebenwurzeln zweigen seitlich ab.",
       "caulis": "Schlanker, hellgrüner Stängel, glatt, im oberen Bereich ohne sichtbare Verzweigungsknoten.",
       "folia": "Tief gezähnte, sternförmige dunkelgrüne Blätter, wechselständig am unteren Stängeldrittel angeordnet, in der Größe nach oben abnehmend.",
       "flosFructus": "Drei tiefblaue, trichterförmige Blüten mit je fünf spitzen Kronlappen an kurzen Seitenstielen; mehrere geschlossene Knospen entlang der zentralen Blütenähre.",

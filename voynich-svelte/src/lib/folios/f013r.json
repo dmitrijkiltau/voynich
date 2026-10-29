@@ -46,7 +46,7 @@
     "alternatives": [],
     "petersenRef": null,
     "pharmacology": "Schleimlösend, Expektorans; Atemwegserkrankungen (Bronchitis, chronischer Husten); antimikrobiell durch Inulin und Alantolacton",
-    "signals": "torshor P.1 (Corpus-Erstbeleg, 3/3 Transkriptoren); pchy-Komposita 4× (opchy, qopchy×2, dpchy) — Atemweg-Dichte; shol×2 P.1; {plant}×3 (P.7–P.9); Doppelkolophon: otchor= P.4, okorory= P.10",
+    "signals": "torshor P.1 (Corpus-Erstbeleg, 3/3 Transkriptoren); pchy-Komposita 4× (opchy, qopchy×2, dpchy): Atemweg-Dichte; shol×2 P.1; {plant}×3 (P.7–P.9); Doppelkolophon: otchor= P.4, okorory= P.10",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -59,7 +59,7 @@
     ],
     "layoutType": "vertical",
     "rules": {
-      "R16": "Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang) — Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens."
+      "R16": "Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang): Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens."
     },
     "plantMorphology": {
       "radix": "Große, rund-ovale Hauptknolle (Terracotta/Orange-Rot) mit lateralen Ausläufern und abstehenden Faserwurzeln; textfrei.",

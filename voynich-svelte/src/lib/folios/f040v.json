@@ -43,15 +43,15 @@
     "alternatives": [
       {
         "taxon": "Allium sp.",
-        "note": "allg. Lauch/Zwiebel; Dolde + rot/weiße Zwiebeln konvergent, Artabgrenzung offen — 3/4"
+        "note": "allg. Lauch/Zwiebel; Dolde + rot/weiße Zwiebeln konvergent, Artabgrenzung offen; 3/4"
       },
       {
         "taxon": "Cirsium tuberosum",
-        "note": "nur bei Kompositen-Lesart des Kopfes; Wurzel als Knolle statt Zwiebel, Kopf als Kapitulum statt Dolde — 2/4"
+        "note": "nur bei Kompositen-Lesart des Kopfes; Wurzel als Knolle statt Zwiebel, Kopf als Kapitulum statt Dolde; 2/4"
       },
       {
         "taxon": "Helianthus tuberosus",
-        "note": "Petersen; Knollencluster + Kopf konvergent, jedoch neuweltlich/präkolumbianisch — anachron"
+        "note": "Petersen; Knollencluster + Kopf konvergent, jedoch neuweltlich/präkolumbianisch; anachron"
       }
     ],
     "petersenRef": "Thistle, Jerusalem artichoke, Helianthus tuberosus",
@@ -66,7 +66,7 @@
       "radix"
     ],
     "layoutType": "horizontal-multi",
-    "illustrationType": "Eine ganzseitige Darstellung zweier Exemplare desselben Zwiebelgewächses in zwei Zuständen — links das kleinere, rein vegetative Exemplar (Zwiebeln + Blätter, ohne Blütenschaft), rechts das größere, blühende Exemplar (Zwiebeln + Blätter + Schaft + Dolde); ohne Hintergrundornamentik.",
+    "illustrationType": "Eine ganzseitige Darstellung zweier Exemplare desselben Zwiebelgewächses in zwei Zuständen: links das kleinere, rein vegetative Exemplar (Zwiebeln + Blätter, ohne Blütenschaft), rechts das größere, blühende Exemplar (Zwiebeln + Blätter + Schaft + Dolde); ohne Hintergrundornamentik.",
     "plantMorphology": {
       "radix": "Zwei Büschel rundlicher, zwiebelförmiger Wurzelkörper, abwechselnd rotbraun und cremeweiß, an dünnen, radial vom Ansatz ausstrahlenden Stielen hängend; das linke Büschel kleiner (wenige Zwiebeln), das rechte größer (etwa sechs bis sieben Zwiebeln).",
       "caulis": "Das rechte Exemplar mit einem grünen, kräftigen, weitgehend blattlosen Schaft, der vom Zwiebelansatz bis zur endständigen Dolde aufsteigt. Das linke Exemplar mit einem blasseren, dünneren, hell-weißlichen Stängel mit kahlen Seitenästen und schwachem grünem Streifen, ohne Blütenschaft.",
@@ -82,7 +82,7 @@
     },
     "layoutStructure": "Text überwiegend als linksseitige Kolumne, die von oben (Doldenhöhe) nach unten entlang der Pflanzen verläuft; P.1–P.11 schließen je mit einem terminalen {plant}-Marker am Pflanzenrand. Die unteren Paragraphen P.13–P.18 tragen je einen medialen {plant}-Marker, der die Zeile in ein linkes und ein rechtes Textsegment teilt; P.12 schließt paragraphenfinal (=). Eine zentrierte Titelzeile (T.19) steht am unteren Rand. Die Dolde oben und die Zwiebelbüschel unten sind textfrei.",
     "rules": {
-      "R16": "Kombiniertes Layout — P.1–P.11 sowie T.19 tragen je einen terminalen {plant}-Marker auf vergleichbarer Höhe entlang des rechten Pflanzen-/Blütenrands (Typ 1, Horizontal-Mehrsegment, terminal; analog zum in f31r/f39r belegten Muster). P.13–P.18 tragen je einen medialen {plant}-Marker, der die Zeile am Stängel-/Wurzelansatz in ein linkes und ein rechtes Textsegment teilt (analog zum in f39v belegten Muster, hier in der unteren Wurzelzone statt am Zentralstängel). Folio realisiert damit beide Subtypen auf unterschiedlichen Höhenniveaus (vgl. f32r/f13v). 18 {plant}-Marker gesamt, alle drei Transkriptoren (H/C/F) stimmen in der Markerverteilung überein."
+      "R16": "Kombiniertes Layout: P.1–P.11 sowie T.19 tragen je einen terminalen {plant}-Marker auf vergleichbarer Höhe entlang des rechten Pflanzen-/Blütenrands (Typ 1, Horizontal-Mehrsegment, terminal; analog zum in f31r/f39r belegten Muster). P.13–P.18 tragen je einen medialen {plant}-Marker, der die Zeile am Stängel-/Wurzelansatz in ein linkes und ein rechtes Textsegment teilt (analog zum in f39v belegten Muster, hier in der unteren Wurzelzone statt am Zentralstängel). Folio realisiert damit beide Subtypen auf unterschiedlichen Höhenniveaus (vgl. f32r/f13v). 18 {plant}-Marker gesamt, alle drei Transkriptoren (H/C/F) stimmen in der Markerverteilung überein."
     }
   },
   "transcriptions": {

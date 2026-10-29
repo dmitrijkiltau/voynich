@@ -55,9 +55,9 @@
     "textFreeZones": [],
     "layoutType": "vertical",
     "rules": {
-      "R16": "{plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral) — Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.",
+      "R16": "{plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral): Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.",
       "R21": "Doppelkolophon: P.7 chckhy= (Blässe-Hitze-Diagnoseformel) und P.13 ykeody= (Heil-Urteil-Formel); beide H/C/F 3/3 vollständig einig. P.13 einziger Paragraph mit kolophon-terminalem {plant}-Marker nach dem =-Zeichen.",
-      "R25": "P.10: dol.dy.dy-{plant} — dy×2 (Emphase-Genitiv; H/C/F 3/3 einig)."
+      "R25": "P.10: dol.dy.dy-{plant}: dy×2 (Emphase-Genitiv; H/C/F 3/3 einig)."
     },
     "plantMorphology": {
       "radix": "Horizontal ausgebreitete, kreisförmig aufgerollte Wurzelstruktur mit ringförmig alternierenden orange-beigen Segmenten; im unteren Bildbereich platziert; kein Textbezug.",

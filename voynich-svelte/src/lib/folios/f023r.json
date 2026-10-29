@@ -50,7 +50,7 @@
     ],
     "petersenRef": "Plant 42 (Petersen)",
     "pharmacology": null,
-    "signals": "Drei-Kolophon-Architektur: P.3, P.5 und P.11 tragen terminales =-Zeichen; strukturelle Entsprechung zu f17r (Quire C). tshol in P.6 an initialer Position (H/C/F 3/3). R15 Typ-B-Rahmendopplung: qokchol·dar·qokchol in P.7 (H/C/F 3/3). daiidal in P.6 (H/C 2/3; F liest daindal). ytom in P.5 (H allein; C: ytym, F: ytam — Lesedivergenz). dalory in P.11 als Kolophonterm mit =-Abschluss (H/C/F 3/3).",
+    "signals": "Drei-Kolophon-Architektur: P.3, P.5 und P.11 tragen terminales =-Zeichen; strukturelle Entsprechung zu f17r (Quire C). tshol in P.6 an initialer Position (H/C/F 3/3). R15 Typ-B-Rahmendopplung: qokchol·dar·qokchol in P.7 (H/C/F 3/3). daiidal in P.6 (H/C 2/3; F liest daindal). ytom in P.5 (H allein; C: ytym, F: ytam; Lesedivergenz). dalory in P.11 als Kolophonterm mit =-Abschluss (H/C/F 3/3).",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -60,7 +60,7 @@
     "textFreeZones": [],
     "layoutType": "vertical",
     "rules": {
-      "R16": "P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile) — Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen."
+      "R16": "P.9 trägt zwei {plant}-Marker (dy-{plant} in der ersten Zeile, oly-{plant} am Zeilenende der Fortsetzungszeile); P.10 zeigt zwei {plant}-Marker (s-{plant} in der ersten Zeile, {plant}dar am Beginn der Fortsetzungszeile): Typ-1-Horizontal-Mehrsegment-Variante über je zwei physische Zeilen."
     },
     "plantMorphology": {
       "radix": "Horizontal, walzenförmiges Rhizom in blassem Beige-Braun, an beiden Enden zu spiralförmigen Ornamenten auslaufend; kurze, feine Wurzelhaare zeigen nach unten.",

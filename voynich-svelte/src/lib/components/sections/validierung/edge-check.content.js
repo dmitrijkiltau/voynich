@@ -4,8 +4,8 @@
  */
 export const EDGE_CHECK_CONTENT = {
   de: {
-    title: 'Randartefakt-Prüfung — Positions-Konfinierung (OP-A)',
-    intro: 'Misst pro Lexikoneintrag, wie stark seine Vorkommen an den Zeilenrand (initial/final) gebunden sind. Extreme Randbindung bei randneutralem Stamm deutet auf einen Randallographen statt auf ein eigenständiges Lexem — solche Formen werden mit ihrem Stamm zusammengeführt, nicht gestrichen.',
+    title: 'Randartefakt-Prüfung: Positions-Konfinierung (OP-A)',
+    intro: 'Misst pro Lexikoneintrag, wie stark seine Vorkommen an den Zeilenrand (initial/final) gebunden sind. Extreme Randbindung bei randneutralem Stamm deutet auf einen Randallographen statt auf ein eigenständiges Lexem. Solche Formen werden mit ihrem Stamm zusammengeführt, nicht gestrichen.',
     note: 'Basis: Mehrheits-Konsens-Tokens über alle Transkriptoren.',
     controls: {
       thresholdLabel: 'Min. Randanteil',
@@ -33,15 +33,15 @@ export const EDGE_CHECK_CONTENT = {
     },
     details: {
       merge: (/** @type {string} */ prefix, /** @type {string} */ stem, /** @type {number} */ stemPct) =>
-        `Präfix '${prefix}-' auf randneutralem Stamm '${stem}' (Stamm-Rand=${stemPct}%) — Randallograph-Verdacht, keine Streichung`,
-      protected: (/** @type {number} */ n) => `hochfrequentes Content-Lemma (n=${n}) — kein Streichungsurteil`,
+        `Präfix '${prefix}-' auf randneutralem Stamm '${stem}' (Stamm-Rand=${stemPct}%): Randallograph-Verdacht, keine Streichung`,
+      protected: (/** @type {number} */ n) => `hochfrequentes Content-Lemma (n=${n}), kein Streichungsurteil`,
     },
     profileHint: 'Randprofil: links Anteil am Zeilenanfang, rechts am Zeilenende · Strich = Min. Randanteil',
     empty: 'Keine Kandidaten über der aktuellen Schwelle.',
   },
   en: {
-    title: 'Edge-artifact check — positional confinement (OP-A)',
-    intro: 'Measures for each lexicon entry how strongly its occurrences are bound to the line edge (initial/final). Extreme edge binding on an edge-neutral stem points to an edge allograph rather than an independent lexeme — such forms are merged with their stem, not deleted.',
+    title: 'Edge-artifact check: positional confinement (OP-A)',
+    intro: 'Measures for each lexicon entry how strongly its occurrences are bound to the line edge (initial/final). Extreme edge binding on an edge-neutral stem points to an edge allograph rather than an independent lexeme. Such forms are merged with their stem, not deleted.',
     note: 'Basis: majority-consensus tokens across all transcribers.',
     controls: {
       thresholdLabel: 'Min. edge share',
@@ -69,8 +69,8 @@ export const EDGE_CHECK_CONTENT = {
     },
     details: {
       merge: (/** @type {string} */ prefix, /** @type {string} */ stem, /** @type {number} */ stemPct) =>
-        `Prefix '${prefix}-' on edge-neutral stem '${stem}' (stem edge=${stemPct}%) — suspected edge allograph, no deletion`,
-      protected: (/** @type {number} */ n) => `high-frequency content lemma (n=${n}) — no deletion verdict`,
+        `Prefix '${prefix}-' on edge-neutral stem '${stem}' (stem edge=${stemPct}%): suspected edge allograph, no deletion`,
+      protected: (/** @type {number} */ n) => `high-frequency content lemma (n=${n}), no deletion verdict`,
     },
     profileHint: 'Edge profile: left share at line start, right at line end · tick = min. edge share',
     empty: 'No candidates above the current threshold.',

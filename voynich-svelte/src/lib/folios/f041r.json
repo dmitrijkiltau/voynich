@@ -44,19 +44,19 @@
     "alternatives": [
       {
         "taxon": "Cichorium intybus",
-        "note": "RADIX kräftige verholzte Pfahlwurzel konvergent — Projektpräzedenz f10r; FOLIA gezähnt/gebuchtet statt rundgeschlauft abweichend — 3/4"
+        "note": "RADIX kräftige verholzte Pfahlwurzel konvergent, Projektpräzedenz f10r; FOLIA gezähnt/gebuchtet statt rundgeschlauft abweichend; 3/4"
       },
       {
         "taxon": "Cnicus benedictus",
-        "note": "RADIX/CAULIS/FLOS konvergent; FOLIA im Vergleich zu f46v deutlich schwächer/gar nicht bestachelt — 2/4"
+        "note": "RADIX/CAULIS/FLOS konvergent; FOLIA im Vergleich zu f46v deutlich schwächer/gar nicht bestachelt; 2/4"
       },
       {
         "taxon": "Carduus sp.",
-        "note": "wie Cnicus, FOLIA-Konflikt im Vergleich am stärksten ausgeprägt — 2/4"
+        "note": "wie Cnicus, FOLIA-Konflikt im Vergleich am stärksten ausgeprägt; 2/4"
       }
     ],
     "petersenRef": "Thistle",
-    "pharmacology": "Blattgemüse — verdauungsfördernd; mild beruhigend/schlaffördernd (Lactuca-Lesart) bzw. leberwirksam (Cichorium-Lesart)",
+    "pharmacology": "Blattgemüse: verdauungsfördernd; mild beruhigend/schlaffördernd (Lactuca-Lesart) bzw. leberwirksam (Cichorium-Lesart)",
     "confidenceStars": 2
   },
   "iconographic": {
@@ -68,7 +68,7 @@
     ],
     "layoutType": "horizontal-multi",
     "rules": {
-      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): P.6 trägt zwei {plant}-Marker auf verschiedenen Höhen — ytey-{plant}chkchod- (Zeile 1) und {plant}ypchedpy… (Zeile 2); je ein Marker pro Blatthöhe der Folgezeilen. H/C/F/G einig."
+      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): P.6 trägt zwei {plant}-Marker auf verschiedenen Höhen: ytey-{plant}chkchod- (Zeile 1) und {plant}ypchedpy… (Zeile 2); je ein Marker pro Blatthöhe der Folgezeilen. H/C/F/G einig."
     },
     "illustrationType": "Eine ganzseitige Einzelpflanze mit aufrechtem Zentralstamm; der Text ist auf mehreren Höhen zwischen die bilateral gestellten Blätter eingeschoben.",
     "plantMorphology": {

@@ -50,7 +50,7 @@
         "taxon": "Borago officinalis"
       }
     ],
-    "petersenRef": "Mentha sp. (Plant 61 — Mentastrum n. O'Neill, Rosenmüntz, Prunella vulgaris)",
+    "petersenRef": "Mentha sp. (Plant 61; Mentastrum n. O'Neill, Rosenmüntz, Prunella vulgaris)",
     "pharmacology": "Ophthalmologikum (Pupillenerkrankung); mittelalterliche Indikation: Trübung und Schaudiagnose der Pupille (schor), Scheol-Terminus (ytsho), Blässe-Diagnosekolophon (qotchy.qokchy.daiin=).",
     "signals": "schor P.4 (3/3, R43 erfüllt via f22r+f42v); ytsho P.4 (3/3, Corpus-Erstbeleg, R28); choddal P.4 (3/3, Folio-Hapax); dcheodain P.3 (3/3, Folio-Hapax); dshodar P.2 (3/3, Folio-Hapax); shykeody P.1 (3/3, Folio-Hapax); dchoty P.17 (3/3, Folio-Hapax); chokeol P.17 (3/3, Corpus-Erstbeleg); qotchy.qokchy.daiin= P.5 (Blässe-Kolophon); P.19 da!n={plant} (H/C) / da-r={plant} (F): R38-Schlussformel-Variante; Minderheitslesart P.1: fchoiin (H 1/3) vs. fchaiin (C/F 2/3); C-Problemlesung P.13: otd!o!r!ol; qotchol P.2 (H/C 2/3) vs. qotchof (F 1/3)",
     "confidenceStars": 3
@@ -62,7 +62,7 @@
     "textFreeZones": [],
     "layoutType": "horizontal-multi",
     "rules": {
-      "R16": "P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan — vergleichbar mit f13v.",
+      "R16": "P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan, vergleichbar mit f13v.",
       "R28": "P.4 ytsho = y- + t- + sho (Scheol-Stamm); H/C/F 3/3 einig; Corpus-Erstbeleg; Position unmittelbar vor {plant}-Marker in Diagnoseposition (schor.dshor.ytsho.dain-{plant})."
     },
     "plantMorphology": {

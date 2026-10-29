@@ -23,7 +23,7 @@ export const ZIPF_CONTENT = {
   de: {
     title: 'Rang-Häufigkeit (Zipf)',
     intro:
-      'Natürliche Sprachen folgen dem Zipf\'schen Gesetz: Die Häufigkeit eines Wortes fällt etwa umgekehrt proportional zu seinem Rang, im doppelt-logarithmischen Diagramm also nahezu auf einer Geraden. Verglichen wird das Voynich-Korpus mit gleich großen Referenzkorpora — Hebräisch (WLC, Mischna, Mischne Tora), Aramäisch (Targum Onkelos), Arabisch in arabischer und hebräischer Schrift —, mit dem Chiffretext der Naibbe-Chiffre als konkurrierendem Chiffre-Modell und mit dem projekteigenen Pseudowort-Generator als Kontrolle. Der Test ist <strong>notwendig, nicht hinreichend</strong>: Eine Zipf-Kurve schließt einfache Zufallsgeneratoren aus, identifiziert aber keine Sprache.',
+      'Natürliche Sprachen folgen dem Zipf\'schen Gesetz: Die Häufigkeit eines Wortes fällt etwa umgekehrt proportional zu seinem Rang, im doppelt-logarithmischen Diagramm also nahezu auf einer Geraden. Verglichen wird das Voynich-Korpus mit gleich großen Referenzkorpora: Hebräisch (WLC, Mischna, Mischne Tora), Aramäisch (Targum Onkelos), Arabisch in arabischer und hebräischer Schrift —, mit dem Chiffretext der Naibbe-Chiffre als konkurrierendem Chiffre-Modell und mit dem projekteigenen Pseudowort-Generator als Kontrolle. Der Test ist <strong>notwendig, nicht hinreichend</strong>: Eine Zipf-Kurve schließt einfache Zufallsgeneratoren aus, identifiziert aber keine Sprache.',
     headline: {
       voynich:    'Voynich α (gesamt)',
       references: 'Referenzkorpora α',
@@ -79,7 +79,7 @@ export const ZIPF_CONTENT = {
   en: {
     title: 'Rank-frequency (Zipf)',
     intro:
-      'Natural languages follow Zipf\'s law: a word\'s frequency falls roughly in inverse proportion to its rank, so on a log-log plot the curve is close to a straight line. The Voynich corpus is compared with equally sized reference corpora — Hebrew (WLC, Mishnah, Mishneh Torah), Aramaic (Targum Onkelos), Arabic in Arabic and in Hebrew script —, with the Naibbe cipher\'s ciphertext as a competing cipher model, and with the project\'s own pseudo-word generator as a control. The test is <strong>necessary, not sufficient</strong>: a Zipf curve rules out simple random generators, but it does not identify a language.',
+      'Natural languages follow Zipf\'s law: a word\'s frequency falls roughly in inverse proportion to its rank, so on a log-log plot the curve is close to a straight line. The Voynich corpus is compared with equally sized reference corpora: Hebrew (WLC, Mishnah, Mishneh Torah), Aramaic (Targum Onkelos), Arabic in Arabic and in Hebrew script —, with the Naibbe cipher\'s ciphertext as a competing cipher model, and with the project\'s own pseudo-word generator as a control. The test is <strong>necessary, not sufficient</strong>: a Zipf curve rules out simple random generators, but it does not identify a language.',
     headline: {
       voynich:    'Voynich α (all)',
       references: 'Reference corpora α',

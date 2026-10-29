@@ -293,7 +293,7 @@
     <nav class="fr-map" aria-label={C.map.label}>
       {#each clusters as c (c.id)}
         <div class="fr-map-seg fr-map-seg--{c.hue}" style:flex-grow={c.pages.length}>
-          <button class="fr-map-head" title="{pick(c.label, getLocale())} — {C.map.hint}" onclick={() => jumpToCluster(c.id)}>
+          <button class="fr-map-head" title="{pick(c.label, getLocale())} · {C.map.hint}" onclick={() => jumpToCluster(c.id)}>
             {#if c.glyph}<span class="fr-map-glyph" aria-hidden="true">{c.glyph}</span>{/if}
             <span class="fr-map-name">{pick(c.label, getLocale())}</span>
           </button>

@@ -61,7 +61,7 @@
     "textFreeZones": [],
     "layoutType": "irregular",
     "rules": {
-      "R16": "P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant} — Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4)."
+      "R16": "P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant}: Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4)."
     },
     "plantMorphology": {
       "radix": "Ockerbraun-beige, faserig-strahlend; an der Seitenbasis sichtbar; kein homogener Farbblock.",

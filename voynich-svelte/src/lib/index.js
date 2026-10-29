@@ -43,7 +43,7 @@ if (import.meta.env?.DEV) {
 		if (Math.abs(liveTotal - citedTotal) / citedTotal > 0.1) {
 			console.warn(
 				`[RULES] R66: zitierte Korpusgröße (${citedTotal} Vorkommen) driftet von der ` +
-				`live berechneten Zahl (${liveTotal}) um mehr als 10 % ab — Text ggf. veraltet.`
+				`live berechneten Zahl (${liveTotal}) um mehr als 10 % ab. Text ggf. veraltet.`
 			);
 		}
 	}
@@ -64,7 +64,7 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 		if (missingFromComputed.length) {
 			console.warn(
 				`[RULES] ${rule.id}: notes zitiert ${missingFromComputed.join(', ')}, ` +
-				`Token-Index/iconographic.rules findet diese Folio(s) (noch) nicht — ` +
+				`Token-Index/iconographic.rules findet diese Folio(s) (noch) nicht: ` +
 				`Folio-JSON fehlt oder Tokens matchen nicht.`
 			);
 		}
@@ -189,8 +189,8 @@ export const STATS = {
       en: 'The translator now has its own page (/translator) with a folio sidebar, folio filter and “expand all”',
     },
     {
-      de: 'Startseite: kompakter Übersetzer-Einstieg — Eingabe, Beispiel oder Folio öffnet direkt den Übersetzer',
-      en: 'Homepage: compact translator launcher — input, example or folio opens the translator directly',
+      de: 'Startseite: kompakter Übersetzer-Einstieg. Eingabe, Beispiel oder Folio öffnet direkt den Übersetzer',
+      en: 'Homepage: compact translator launcher. Input, example or folio opens the translator directly',
     },
     {
       de: 'Behoben: „Im Übersetzer öffnen“ auf Folio-Seiten lud das Folio nicht',
@@ -244,8 +244,8 @@ export function pageKicker(locale) {
 /** @param {'en'|'de'} locale @param {string} title @returns {string} */
 export function pageTitle(locale, title) {
   return locale === 'de'
-    ? `${title} — Voynich Entzifferungssystem ${version}`
-    : `${title} — Voynich Manuscript Decipherment System ${version}`;
+    ? `${title} · Voynich Entzifferungssystem ${version}`
+    : `${title} · Voynich Manuscript Decipherment System ${version}`;
 }
 
 /** @param {'en'|'de'} locale @returns {string} */

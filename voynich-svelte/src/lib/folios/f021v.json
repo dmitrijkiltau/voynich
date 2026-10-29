@@ -52,7 +52,7 @@
     ],
     "petersenRef": null,
     "pharmacology": "Adstringierend, leicht diuretisch; in der mittelalterlichen Heilkunde bei Lebererkrankungen und Gelbsucht eingesetzt; Blüten antiskorbutil; Samen und Wurzel schwach toxisch",
-    "signals": "P.8: cho·l·kchochaiin= — Kolophon-Abschluss mit 3 Token und =-Marker (kürzester Kolophon-Paragraph im Corpus); P.6: chotshol (4/4 Transkriptoren), zweiter Corpusbeleg nach f49v P.4; P.4: daiin·daiin — Urteilsdoppelung (R19, 4/4 Transkriptoren); P.7: s·sheaiin-{plant} — s-Einschub vor {plant}-Marker (R51, 3/4 Transkriptoren); P.2: qokchy zweifach belegt; P.3: keeees (4/4 Transkriptoren), nur auf f21v belegt; {plant}-Marker in P.5, P.6, P.7 (Triebspitzen-Zone); Bifolio bC4 vollständig",
+    "signals": "P.8: cho·l·kchochaiin=: Kolophon-Abschluss mit 3 Token und =-Marker (kürzester Kolophon-Paragraph im Corpus); P.6: chotshol (4/4 Transkriptoren), zweiter Corpusbeleg nach f49v P.4; P.4: daiin·daiin: Urteilsdoppelung (R19, 4/4 Transkriptoren); P.7: s·sheaiin-{plant}: s-Einschub vor {plant}-Marker (R51, 3/4 Transkriptoren); P.2: qokchy zweifach belegt; P.3: keeees (4/4 Transkriptoren), nur auf f21v belegt; {plant}-Marker in P.5, P.6, P.7 (Triebspitzen-Zone); Bifolio bC4 vollständig",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -64,7 +64,7 @@
     ],
     "layoutType": "irregular",
     "rules": {
-      "R51": "P.7: otchy.s.sheaiin-{plant} — s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls)."
+      "R51": "P.7: otchy.s.sheaiin-{plant}: s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls)."
     },
     "plantMorphology": {
       "radix": "Rund-knollig, kompakt; hellbraun, ohne Farbmarkierung; am unteren Seitenrand platziert; vollständig textfrei.",

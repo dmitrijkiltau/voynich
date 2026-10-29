@@ -80,8 +80,8 @@ export const REFS = [
       },
     ],
     note: {
-      de: 'Erster Beleg von ykchor (er heilt die Pupille — 4. Verb im y+k+[Terminus]-Paradigma) und von ycheor= als positivem Schluss-Kolophon. f11v (Borago-Typ) ist das positivste Prognosefolio in Quire B. odl (9 Belege/4 Folios) ist noch nicht als eigener Lexikoneintrag formalisiert. schold an f11v P.6 ist ein 2/4-Segmentierungs-Gleichstand (H/F: schold; C/U: s + chold) — beide Lesarten derzeit gleich gut bezeugt.',
-      en: 'First attestation of ykchor (he heals the pupil — 4th verb in the y+k+[terminus] paradigm) and of ycheor= as a positive closing colophon. f11v (Borago type) is the most positive prognostic folio in Quire B. odl (9 attestations/4 folios) is not yet formalized as its own lexicon entry. schold at f11v P.6 is a 2/4 segmentation tie (H/F: schold; C/U: s + chold) — both readings currently equally well attested.',
+      de: 'Erster Beleg von ykchor (er heilt die Pupille; 4. Verb im y+k+[Terminus]-Paradigma) und von ycheor= als positivem Schluss-Kolophon. f11v (Borago-Typ) ist das positivste Prognosefolio in Quire B. odl (9 Belege/4 Folios) ist noch nicht als eigener Lexikoneintrag formalisiert. schold an f11v P.6 ist ein 2/4-Segmentierungs-Gleichstand (H/F: schold; C/U: s + chold). Beide Lesarten sind gleich gut bezeugt.',
+      en: 'First attestation of ykchor (he heals the pupil; 4th verb in the y+k+[terminus] paradigm) and of ycheor= as a positive closing colophon. f11v (Borago type) is the most positive prognostic folio in Quire B. odl (9 attestations/4 folios) is not yet formalized as its own lexicon entry. schold at f11v P.6 is a 2/4 segmentation tie (H/F: schold; C/U: s + chold). Both readings are equally well attested.',
     },
     confidenceStars: 3,
     insert: 'odl chaiin ykchor dair ycheor',
@@ -96,7 +96,7 @@ export const REFS = [
       {
         eva: 'ykaiin',
         heb: 'יְ+כְּ+עַיִן',
-        de: { de: '„er heilt das Auge“ — 5. y+k+Terminus-Verb', en: '“he heals the eye” — 5th y+k+terminus verb' },
+        de: { de: '„er heilt das Auge“: 5. y+k+Terminus-Verb', en: '“he heals the eye”: 5th y+k+terminus verb' },
       },
       {
         eva: 'dol · dair · dam',
@@ -130,8 +130,8 @@ export const REFS = [
       },
     ],
     note: {
-      de: 'soloiin (f15v P.11) = „Arznei für das Auge“ — therapeutisch präzisestes Kompositum im Gesamtkorpus. ykshol (f15r P.12) = erster negativer y+k+Terminus — Paradigma mit 6 Gliedern + Kandidat ykair. Bifolio bB2 (f10r/f10v/f15r/f15v) schließt konsistentes ophthalmologisches Programm ab. qotchor unterliegt einer laufenden OP-A-Prüfung zur Präfix-Klassifikation; Übersetzung bis zur Entscheidung unverändert gültig.',
-      en: 'soloiin (f15v P.11) = “medicine for the eye” — the most therapeutically precise compound in the entire corpus. ykshol (f15r P.12) = first negative y+k+terminus — paradigm with 6 members + candidate ykair. Bifolio bB2 (f10r/f10v/f15r/f15v) closes a consistent ophthalmological program. qotchor is subject to an ongoing OP-A review of its prefix classification; the translation remains valid unchanged until that decision.',
+      de: 'soloiin (f15v P.11) = „Arznei für das Auge“, das therapeutisch präziseste Kompositum im Korpus. ykshol (f15r P.12) = erster negativer y+k+Terminus; das Paradigma hat damit 6 Glieder plus Kandidat ykair. Bifolio bB2 (f10r/f10v/f15r/f15v) schließt ein konsistentes ophthalmologisches Programm ab. qotchor unterliegt einer laufenden OP-A-Prüfung zur Präfix-Klassifikation; die Übersetzung gilt bis zur Entscheidung.',
+      en: 'soloiin (f15v P.11) = “medicine for the eye”, the most therapeutically precise compound in the corpus. ykshol (f15r P.12) = first negative y+k+terminus; the paradigm now has 6 members plus candidate ykair. Bifolio bB2 (f10r/f10v/f15r/f15v) closes a consistent ophthalmological program. qotchor is subject to an ongoing OP-A review of its prefix classification; the translation stands until that decision.',
     },
     confidenceStars: 5,
     insert: 'soloiin sor cthor chor',
@@ -155,8 +155,8 @@ export const REFS = [
       },
     ],
     note: {
-      de: 'tchor (תְּ+חֹר) — fem. Pupillen-Heilungsverb, zwei Belege in bB1 bestätigt ★★★★. chkar·chkar (f16v P.6) — erste Doppel-Untersuchungsformel im Corpus. Bifolio bB1 (f9r/f9v/f16r/f16v) vollständig — Quire B abgeschlossen; erster rein positiver Quire-Abschluss im analysierten Corpus. sokar und oaorar sind bislang ausschließlich auf f16v selbst belegt (Kandidatenstatus ★★, weitere Attestierung ausstehend).',
-      en: 'tchor (תְּ+חֹר) — fem. pupil-healing verb, two attestations confirmed in bB1 ★★★★. chkar·chkar (f16v P.6) — first double examination formula in the corpus. Bifolio bB1 (f9r/f9v/f16r/f16v) complete — Quire B closed; first purely positive quire conclusion in the analyzed corpus. sokar and oaorar are so far attested exclusively on f16v itself (candidate status ★★, further attestation pending).',
+      de: 'tchor (תְּ+חֹר): fem. Pupillen-Heilungsverb, zwei Belege in bB1 bestätigt ★★★★. chkar·chkar (f16v P.6): erste Doppel-Untersuchungsformel im Corpus. Mit Bifolio bB1 (f9r/f9v/f16r/f16v) ist Quire B abgeschlossen, als erster rein positiver Quire-Abschluss im analysierten Corpus. sokar und oaorar sind bislang nur auf f16v belegt (Kandidatenstatus ★★, weitere Attestierung ausstehend).',
+      en: 'tchor (תְּ+חֹר): fem. pupil-healing verb, two attestations confirmed in bB1 ★★★★. chkar·chkar (f16v P.6): first double examination formula in the corpus. Bifolio bB1 (f9r/f9v/f16r/f16v) completes Quire B, the first purely positive quire ending in the analyzed corpus. sokar and oaorar are so far attested only on f16v (candidate status ★★, further attestation pending).',
     },
     confidenceStars: 3,
     insert: 'saiin ytaiin sokar oaorar',
@@ -180,8 +180,8 @@ export const REFS = [
       },
     ],
     note: {
-      de: 'f18r: Centaurea montana — stärkstes Schlusskolophon in Quire C; dar·dar (R36-Erstbeleg), doldaiin (Krankheits-Urteil, Corpus-Erstbeleg). f18v: Dracunculus vulgaris — erste zoomorphe Begleitfigur im botanischen Corpus; ykam/ytor Auferstehungsverben; qokchy·qokchy R37-Erstbeleg. R39 (dom=) trägt noch Kandidatenstatus (R43-Frist offen). yko (5 Belege/2 Folios) ist noch nicht als eigener Lexikoneintrag formalisiert.',
-      en: 'f18r: Centaurea montana — strongest closing colophon in Quire C; dar·dar (R36 first attestation), doldaiin (judgment of illness, corpus first attestation). f18v: Dracunculus vulgaris — first zoomorphic companion figure in the botanical corpus; ykam/ytor resurrection verbs; qokchy·qokchy R37 first attestation. R39 (dom=) still carries candidate status (R43 deadline open). yko (5 attestations/2 folios) is not yet formalized as its own lexicon entry.',
+      de: 'f18r: Centaurea montana, stärkstes Schlusskolophon in Quire C; dar·dar (R36-Erstbeleg), doldaiin (Krankheits-Urteil, Corpus-Erstbeleg). f18v: Dracunculus vulgaris, erste zoomorphe Begleitfigur im botanischen Corpus; ykam/ytor Auferstehungsverben; qokchy·qokchy R37-Erstbeleg. R39 (dom=) trägt noch Kandidatenstatus (R43-Frist offen). yko (5 Belege/2 Folios) ist noch nicht als eigener Lexikoneintrag formalisiert.',
+      en: 'f18r: Centaurea montana, strongest closing colophon in Quire C; dar·dar (R36 first attestation), doldaiin (judgment of illness, corpus first attestation). f18v: Dracunculus vulgaris, first zoomorphic companion figure in the botanical corpus; ykam/ytor resurrection verbs; qokchy·qokchy R37 first attestation. R39 (dom=) still carries candidate status (R43 deadline open). yko (5 attestations/2 folios) is not yet formalized as its own lexicon entry.',
     },
     confidenceStars: 3,
     insert: 'or shaiin cthor okal dar doldaiin ykam ytor dom',
@@ -196,8 +196,8 @@ export const REFS = [
     heb: 'שַׂר עַל דִּין דִּי',
     de: { de: '„Arzt über — das Urteil dessen“', en: '“physician over — the judgment of that one”' },
     note: {
-      de: 'Drei unabhängig bestätigte Wörter + aramäischer Genitiv-Suffix in natürlicher Wortfolge. sar und al sind an dieser Stelle mehrheitskonsentiert; daiindy wird an f57r P.9 nur von einer von drei Transkriptor-Schichten (F) so gelesen (H/C: unsicheres Zeichen an derselben Position) — an f100r (4/4) und f105r (3/3) liegt für das Wort selbst Mehrheitskonsens vor.',
-      en: 'Three independently confirmed words + Aramaic genitive suffix in natural word order. sar and al are majority-consented here; at f57r P.9 daiindy is read that way by only one of three transcriber layers (F) (H/C: uncertain character at the same position) — for the word itself there is majority consensus at f100r (4/4) and f105r (3/3).',
+      de: 'Drei unabhängig bestätigte Wörter + aramäischer Genitiv-Suffix in natürlicher Wortfolge. sar und al sind an dieser Stelle mehrheitskonsentiert; daiindy wird an f57r P.9 nur von einer von drei Transkriptor-Schichten (F) so gelesen (H/C: unsicheres Zeichen an derselben Position). An f100r (4/4) und f105r (3/3) hat das Wort selbst Mehrheitskonsens.',
+      en: 'Three independently confirmed words + Aramaic genitive suffix in natural word order. sar and al are majority-consented here; at f57r P.9 daiindy is read that way by only one of three transcriber layers (F) (H/C: uncertain character at the same position). At f100r (4/4) and f105r (3/3) the word itself has majority consensus.',
     },
     confidenceStars: 4,
     insert: 'sar al daiindy',
@@ -217,7 +217,7 @@ export const REFS = [
       {
         eva: 'okal= · okaly=',
         heb: 'עַ+כָּל / עַ+כָּל+יְ',
-        de: { de: '„auf allem“ neben „auf allem (det.)“ — R52a-Minimalpaar: Determinans-y optional (f72r2 S1)', en: '“on everything” beside “on everything (det.)” — R52a minimal pair: determinative-y optional (f72r2 S1)' },
+        de: { de: '„auf allem“ neben „auf allem (det.)“: R52a-Minimalpaar: Determinans-y optional (f72r2 S1)', en: '“on everything” beside “on everything (det.)”: R52a minimal pair: determinative-y optional (f72r2 S1)' },
       },
     ],
     note: {
@@ -253,8 +253,8 @@ export const REFS = [
     heb: 'שְׁאוֹל · כְּכְּהִי · לְכְּדֵי · שֶׁכְּהִי · דִּין',
     de: { de: '„Das Urteil: [der,] der Blässe zeigt — um [sie] zu behandeln — wie Blässe — Scheol.“', en: '“The judgment: [the one] who shows pallor — in order to treat [it] — like pallor — Sheol.”' },
     note: {
-      de: 'Vollständiges hippokratisches Prognose-Schema in fünf Wörtern. sheckhy (124 Belege/19 Folios) ist trotz breiter Attestierung noch nicht formal ins Lexikon aufgenommen — vorrangiger Formalisierungskandidat.',
-      en: 'Complete Hippocratic prognosis schema in five words. sheckhy (124 attestations/19 folios) is, despite broad attestation, not yet formally included in the lexicon — priority formalization candidate.',
+      de: 'Vollständiges hippokratisches Prognose-Schema in fünf Wörtern. sheckhy (124 Belege/19 Folios) ist trotz breiter Attestierung noch nicht im Lexikon und daher vorrangiger Formalisierungskandidat.',
+      en: 'Complete Hippocratic prognosis schema in five words. sheckhy (124 attestations/19 folios) is broadly attested but not yet in the lexicon, making it a priority candidate for formalization.',
     },
     confidenceStars: 4,
     insert: 'daiin sheckhy lchedy chckhy shol',

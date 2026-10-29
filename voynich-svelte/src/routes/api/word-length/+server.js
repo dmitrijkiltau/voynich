@@ -53,7 +53,7 @@ export function GET({ url }) {
 				name: 'OP1-Toolkit',
 				downloadUrl: `${url.origin}/downloads/word-length-validation.zip`,
 				scripts: ['op1_length_test.py', 'fetch_all.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_italian.py', 'fetch_latin.py', 'fetch_extra.py', 'reference_texts.py', 'stolfi.py'],
-				note: 'Reproduzierbare Analyse (op1_length_test.py); Referenzkorpora nicht enthalten — Download per Skript (fetch_*.py), siehe Toolkit-README.',
+				note: 'Reproduzierbare Analyse (op1_length_test.py); Referenzkorpora nicht enthalten, Download per Skript (fetch_*.py), siehe Toolkit-README.',
 			},
 		},
 		{

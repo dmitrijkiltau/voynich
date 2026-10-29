@@ -51,7 +51,7 @@
         <div class="anchor-grid">
           {#each ANCHOR_FOLIOS as anchor (anchor.folio)}
             <div class="anchor-card">
-              <InfoCard tone="blue" title="{anchor.folio} — {anchor.subtitle}">
+              <InfoCard tone="blue" title="{anchor.folio}: {anchor.subtitle}">
                 <p>{anchor.desc}</p>
                 {#if anchor.eva}
                   <div class="layer-eva-heb">

@@ -132,8 +132,8 @@ export const VERB_PARADIGM = [
   { eva: 'ykchy',    heb: 'יְ+כְּ+הִי',     de: 'er wird Blässe zeigen',                                                   folio: 'f11v P2', confidenceStars: 4, negative: false, candidate: false },
   { eva: 'ykaiin',   heb: 'יְ+כְּ+עַיִן',    de: 'er heilt das Auge',                                                       folio: 'f14r P8', confidenceStars: 4, negative: false, candidate: false },
   { eva: 'ykshol',   heb: 'יְ+כְּ+שׁוֹל',    de: 'er wird zu Scheol gehen (negativ)',                                       folio: 'f15r P12',confidenceStars: 4, negative: true,  candidate: false },
-  { eva: 'ykair',    heb: 'יְ+כְּ+אִיר',    de: 'er heilt leuchtend (★★ provisorisch — R43: f16r nur 1×)',                folio: 'f16r P1.3', confidenceStars: 2, negative: false, candidate: true },
-  { eva: 'tshaiin',  heb: 'תּ+שׁ+עַיִן',    de: 'du wirst das Auge [behandeln/waschen] — Direktbefehl (★★★ Kand.)',       folio: 'f21r P9',   confidenceStars: 3, negative: false, candidate: true },
+  { eva: 'ykair',    heb: 'יְ+כְּ+אִיר',    de: 'er heilt leuchtend (★★ provisorisch; R43: f16r nur 1×)',                folio: 'f16r P1.3', confidenceStars: 2, negative: false, candidate: true },
+  { eva: 'tshaiin',  heb: 'תּ+שׁ+עַיִן',    de: 'du wirst das Auge [behandeln/waschen]: Direktbefehl (★★★ Kand.)',       folio: 'f21r P9',   confidenceStars: 3, negative: false, candidate: true },
   { eva: 'ykeechy',  heb: 'יְ+כְּ+אֵ+כְּ+הֵי', de: 'er heilt wie Blässe-Licht (8. y+k-Verb; ★★★ Kand. R43-Frist: 5 Folios)', folio: 'f26r P9',   confidenceStars: 3, negative: false, candidate: true },
 ];
 

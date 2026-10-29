@@ -351,7 +351,7 @@ for (const mod of Object.values(_folioModules)) {
 		const parts = [];
 		for (const [w, s] of _r9Tally) {
 			const anchor = s.opener + s.colo;
-			if (anchor >= 3) parts.push(`${w} — ${anchor}× Anker (${s.opener} Öffner, ${s.colo} Kolophon), ${s.total}× gesamt`);
+			if (anchor >= 3) parts.push(`${w}: ${anchor}× Anker (${s.opener} Öffner, ${s.colo} Kolophon), ${s.total}× gesamt`);
 		}
 		if (parts.length) {
 			(AUTO_RULE_EVIDENCE['R9'] ??= {})[folio] = parts.join('; ');
@@ -376,7 +376,7 @@ for (const mod of Object.values(_folioModules)) {
 			const examples = [..._qoExamples].slice(0, 4).join(', ');
 			(AUTO_RULE_EVIDENCE['R1'] ??= {})[folio] = `${_qoCount} von ${_tokenTotal} Token qo-initial (z. B. ${examples})`;
 		} else if (lang === 'A' && _qoCount === 0) {
-			(AUTO_RULE_EVIDENCE['R1'] ??= {})[folio] = `0 qo-Token in ${_tokenTotal} Token (Spr. A) — Negativbeleg`;
+			(AUTO_RULE_EVIDENCE['R1'] ??= {})[folio] = `0 qo-Token in ${_tokenTotal} Token (Spr. A): Negativbeleg`;
 		}
 	}
 
@@ -593,13 +593,13 @@ export const R8_AUGE_TOKENS = new Set(
 		if (odyN / p.words.length < 0.5) continue;
 		const hasExcl = p.words.some(w => _r10Excl.has(w));
 		const s = _r10ByFolio.get(p.folio) ?? { labels: [], viol: false };
-		s.labels.push(`${p.para}: ${odyN}/${p.words.length} -ody${hasExcl ? ' — VERLETZUNG: enthält chedy/shedy' : ''}`);
+		s.labels.push(`${p.para}: ${odyN}/${p.words.length} -ody${hasExcl ? ', VERLETZUNG: enthält chedy/shedy' : ''}`);
 		s.viol ||= hasExcl;
 		_r10ByFolio.set(p.folio, s);
 	}
 	for (const [folio, { labels, viol }] of _r10ByFolio) {
 		(AUTO_RULE_EVIDENCE['R10'] ??= {})[folio] =
-			labels.join('; ') + (viol ? '' : ' — 0× chedy/shedy (Exklusion hält)');
+			labels.join('; ') + (viol ? '' : '; 0× chedy/shedy (Exklusion hält)');
 	}
 }
 

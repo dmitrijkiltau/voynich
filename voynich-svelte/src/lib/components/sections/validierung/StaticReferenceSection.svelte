@@ -42,7 +42,7 @@
 		<summary class="lbl-xs ref-sources-title disclosure">{reproduction.sourcesTitle} ({sources.length})</summary>
 		<ul class="ref-sources">
 			{#each sources as s (s.name)}
-				<li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> — {s.license}</li>
+				<li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> · {s.license}</li>
 			{/each}
 		</ul>
 	</details>

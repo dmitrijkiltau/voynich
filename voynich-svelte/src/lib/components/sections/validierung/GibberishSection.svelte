@@ -225,7 +225,7 @@
 				},
 				{
 					value: `${(protocolStats.deltaH_grammatik >= 0 ? '+' : '')}${protocolStats.deltaH_grammatik} bit`,
-					label: `${C.summary.entropy} — ${protocolStats.entropyAligned ? C.summary.entropyAligned : C.summary.entropyDrift}`,
+					label: `${C.summary.entropy}: ${protocolStats.entropyAligned ? C.summary.entropyAligned : C.summary.entropyDrift}`,
 					valueClass: protocolStats.entropyAligned ? 'sc-ok' : 'sc-warn',
 				},
 			]} />
@@ -533,7 +533,7 @@
 												<span class="wd-label">{C.wordDetail.root}</span>
 												<span class="td-eva">{r.root}</span>
 												<span class="wd-label">{C.wordDetail.consonants}</span>
-												<span>{r.rootCons != null ? `${r.rootCons} — ${r.rootCons <= 3 ? C.wordDetail.r40Cap : C.wordDetail.r40Pass}` : '—'}</span>
+												<span>{r.rootCons != null ? `${r.rootCons}: ${r.rootCons <= 3 ? C.wordDetail.r40Cap : C.wordDetail.r40Pass}` : '—'}</span>
 												<span class="wd-label">{C.wordDetail.r41}</span>
 												<span>{r.r41.valid ? C.wordDetail.r41Valid : C.wordDetail.r41Invalid(r41Reason(r.r41))}</span>
 												<span class="wd-label">{C.wordDetail.d1}</span>

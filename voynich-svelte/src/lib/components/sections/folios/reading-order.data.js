@@ -69,8 +69,8 @@ export const READING_ORDERS = [
     label: { de: 'Heutige Bindung', en: 'Current binding' },
     short: { de: 'Bindung', en: 'Binding' },
     summary: {
-      de: 'Der Codex, wie er heute gebunden ist: ineinandergelegte Lagen mit späterer Foliierung. Verlorene Blätter (f12, f59–64, f74, f91–92, f97–98, f109–110) fehlen einfach, ihre Nachbarseiten liegen heute einander gegenüber. Die Lagenzählung wurde erst eingetragen, als die Bifolios bereits vermischt waren (in den Lagen 5 und 6 wechseln sich Currier-A- und -B-Bifolios ab, jedes in sich einheitlich) — sie belegt die ursprüngliche Ordnung daher nicht.',
-      en: 'The codex as bound today: nested quires, foliated by a later hand. Lost leaves (f12, f59–64, f74, f91–92, f97–98, f109–110) are simply absent, so their neighbours now face each other. The quire numbers were added only after the bifolios had already been mixed (Currier A and B bifolios alternate inside Quires 5 and 6, each one uniform in itself) — they do not prove the original order.',
+      de: 'Der Codex, wie er heute gebunden ist: ineinandergelegte Lagen mit späterer Foliierung. Verlorene Blätter (f12, f59–64, f74, f91–92, f97–98, f109–110) fehlen einfach, ihre Nachbarseiten liegen heute einander gegenüber. Die Lagenzählung wurde erst eingetragen, als die Bifolios bereits vermischt waren (in den Lagen 5 und 6 wechseln sich Currier-A- und -B-Bifolios ab, jedes in sich einheitlich). Sie belegt die ursprüngliche Ordnung daher nicht.',
+      en: 'The codex as bound today: nested quires, foliated by a later hand. Lost leaves (f12, f59–64, f74, f91–92, f97–98, f109–110) are simply absent, so their neighbours now face each other. The quire numbers were added only after the bifolios had already been mixed (Currier A and B bifolios alternate inside Quires 5 and 6, each one uniform in itself). They do not prove the original order.',
     },
     sources: ['zandbergen'],
   },
@@ -138,8 +138,8 @@ export const READING_EVIDENCE = [
   {
     pages: ['f78v', 'f81r'], kind: 'gutter', source: 'layfieldDavis2026',
     text: {
-      de: 'Wasserläufe kreuzen den Falz zwischen den konjugierten Hälften — der Bogen lag offen, als gezeichnet wurde.',
-      en: 'Streams cross the gutter between the conjoint halves — the sheet lay open when it was drawn.',
+      de: 'Wasserläufe kreuzen den Falz zwischen den konjugierten Hälften. Der Bogen lag beim Zeichnen offen.',
+      en: 'Streams cross the gutter between the conjoint halves. The sheet lay open when it was drawn.',
     },
   },
   {
@@ -173,8 +173,8 @@ export const READING_EVIDENCE = [
   {
     pages: ['f84v', 'f78r'], kind: 'motif', source: 'pelling2006',
     text: {
-      de: 'Übereinstimmende Fruchtmotive — gilt als Hinweis, dass beide Seiten ursprünglich einander gegenüberlagen.',
-      en: 'Matching fruit motifs — taken as a sign that both pages originally faced each other.',
+      de: 'Übereinstimmende Fruchtmotive deuten darauf, dass beide Seiten ursprünglich einander gegenüberlagen.',
+      en: 'Matching fruit motifs suggest that both pages originally faced each other.',
     },
   },
   {
@@ -208,22 +208,22 @@ export const READING_EVIDENCE = [
   {
     pages: ['f2v', 'f3r'], kind: 'offset', source: 'pelling2006',
     text: {
-      de: 'Schwache Tinten-/Farb-Abklatsche — vereinbar mit der heutigen Bindung.',
-      en: 'Faint ink/paint contact transfers — consistent with the current binding.',
+      de: 'Schwache Tinten-/Farb-Abklatsche, vereinbar mit der heutigen Bindung.',
+      en: 'Faint ink/paint contact transfers, consistent with the current binding.',
     },
   },
   {
     leaves: ['f57', 'f66'], kind: 'scribe', source: 'layfieldDavis2026',
     text: {
-      de: 'Eines von nur zwei Bifolios mit mehr als einem Schreiber (Davis 2020) — alle übrigen wurden jeweils von einer Hand beschrieben.',
-      en: 'One of only two bifolios with more than one scribe (Davis 2020) — all others were each written by a single hand.',
+      de: 'Eines von nur zwei Bifolios mit mehr als einem Schreiber (Davis 2020). Alle übrigen schrieb jeweils eine Hand.',
+      en: 'One of only two bifolios with more than one scribe (Davis 2020). All others were written by a single hand.',
     },
   },
   {
     leaves: ['f85', 'f86'], kind: 'scribe', source: 'layfieldDavis2026',
     text: {
-      de: 'Eines von nur zwei Bifolios mit mehr als einem Schreiber (Davis 2020) — alle übrigen wurden jeweils von einer Hand beschrieben.',
-      en: 'One of only two bifolios with more than one scribe (Davis 2020) — all others were each written by a single hand.',
+      de: 'Eines von nur zwei Bifolios mit mehr als einem Schreiber (Davis 2020). Alle übrigen schrieb jeweils eine Hand.',
+      en: 'One of only two bifolios with more than one scribe (Davis 2020). All others were written by a single hand.',
     },
   },
   {

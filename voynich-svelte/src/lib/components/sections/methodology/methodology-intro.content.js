@@ -7,7 +7,7 @@ export const METHODOLOGY_INTRO = {
     },
     {
       title: 'Zirkuläre Validierung',
-      desc: 'Interne Kohärenz beweist keine externe Gültigkeit. Gegenmaßnahme: Der GibberishTest konfrontiert das Framework laufend mit synthetischem Lärm — reproduzierbar, mit festgelegten Abbruchschwellen.',
+      desc: 'Interne Kohärenz beweist keine externe Gültigkeit. Gegenmaßnahme: Der GibberishTest konfrontiert das Framework laufend mit synthetischem Lärm, reproduzierbar, mit festgelegten Abbruchschwellen.',
     },
     {
       title: 'Ad-hoc-Anpassungen',

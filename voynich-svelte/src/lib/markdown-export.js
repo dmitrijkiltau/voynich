@@ -112,7 +112,7 @@ export function generateMarkdown(locale = 'de') {
     [L.analyzedFolios, STATS.foliosAll],
     [L.confirmedWords, `${STATS.lexicon} (★★★ oder höher)`],
     [L.backtestRow, `Typ I (genuine Vorhersagen): ${_numI} (${_pctI}%) · Typ II (interne Kohärenz): ${_numII} (${_pctII}%) · 0 Falsch-Positive`],
-    [L.langAAnchor, `${STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio — 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
+    [L.langAAnchor, `${STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio: 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
     [L.grammarRulesRow, `${RULES.length} (${STATS.validatedRules} validiert + ${RULES.length - STATS.validatedRules} Kandidaten)`],
   ]));
   line();
@@ -133,7 +133,7 @@ export function generateMarkdown(locale = 'de') {
   h(3, MC.anchorFolios.title);
   line();
   for (const anchor of ANCHOR_FOLIOS) {
-    line(`**${anchor.folio} — ${anchor.subtitle}:** ${anchor.desc}`);
+    line(`**${anchor.folio} · ${anchor.subtitle}:** ${anchor.desc}`);
     if (anchor.eva) line(`\`${anchor.eva}\` = ${anchor.heb} ${anchor.gloss}`);
     line();
   }

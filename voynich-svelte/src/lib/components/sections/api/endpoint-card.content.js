@@ -18,7 +18,7 @@ export function endpointCardContent(locale) {
 		tryButton: 'Run live',
 		tryRunning: 'Running…',
 		tryHint: 'Please fill in all required fields (*).',
-		tryError: 'Request failed — network error.',
+		tryError: 'Request failed: network error.',
 	};
 	const de = {
 		paramsHeading: 'Query-Parameter',
@@ -35,7 +35,7 @@ export function endpointCardContent(locale) {
 		tryButton: 'Live ausführen',
 		tryRunning: 'Wird ausgeführt…',
 		tryHint: 'Bitte alle Pflichtfelder (*) ausfüllen.',
-		tryError: 'Anfrage fehlgeschlagen — Netzwerkfehler.',
+		tryError: 'Anfrage fehlgeschlagen: Netzwerkfehler.',
 	};
 	return locale === 'de' ? de : en;
 }

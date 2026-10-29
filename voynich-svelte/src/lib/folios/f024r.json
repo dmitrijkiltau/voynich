@@ -45,7 +45,7 @@
     "alternatives": [],
     "petersenRef": "Silene vulgaris (Plant 44)",
     "pharmacology": "Hämostase (Blutungsstillung); Augenheilmittel (Titellemma T.20: Heilung der Pupille)",
-    "signals": "sam.chorly= T.20 (R53-Beleg 3: T-Klassen-Titel aus sham+kor+li; C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort); sar P.11, P.13 (je 3/3 Konsens); dal·dam·dal P.16 (3/3 Konsens; Sandwich-Rahmung des dam-Terms; R54-Kandidat ex v8.1); sshey P.17 (3/3 Konsens; Doppel-Shin-Lexem); otacphy P.19 (2/3 C+F; H liest otaiphy — beide Formen korpusneu)",
+    "signals": "sam.chorly= T.20 (R53-Beleg 3: T-Klassen-Titel aus sham+kor+li; C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort); sar P.11, P.13 (je 3/3 Konsens); dal·dam·dal P.16 (3/3 Konsens; Sandwich-Rahmung des dam-Terms; R54-Kandidat ex v8.1); sshey P.17 (3/3 Konsens; Doppel-Shin-Lexem); otacphy P.19 (2/3 C+F; H liest otaiphy; beide Formen korpusneu)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -55,7 +55,7 @@
     "textFreeZones": [],
     "layoutType": "vertical",
     "rules": {
-      "R53": "T.20 sam.chorly= — T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt)."
+      "R53": "T.20 sam.chorly=: T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt)."
     },
     "plantMorphology": {
       "radix": "Mehrere fadenförmige, feinsträngige Haarwurzeln ohne Verzweigungen; ungefärbt (beige-weiß); ohne Textbedeckung.",

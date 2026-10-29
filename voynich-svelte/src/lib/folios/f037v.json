@@ -45,7 +45,7 @@
     "botanicalId": null,
     "petersenRef": null,
     "pharmacology": "Ohne gesicherte botanische Identifikation und ohne Petersen-Zuordnung ist auf diesem Folio keine belastbare pharmakologische Zuschreibung möglich; textintern findet sich keine Bestätigung.",
-    "signals": "Rechtsseitiger Textstrang aus zahlreichen kurzen Loci (P.1–P.16, P.19, P.19a, P.19b, P.20–P.23; keine P.17/P.18), überwiegend mit medialem/terminalem {plant}-Marker auf absteigenden Bildhöhen; drei Kolophon-`=` in P.7, P.13, P.23; zwei `-`-Enden ohne {plant} in P.9 und P.22. Neuer Lexikon-Kandidat sholy (shol + -y). Ausschließlich auf f37v belegte Formen (qotoldy, chopdain, qokchon, dytory, ykchon, sotoiiin, cphorods, sokchor, ykeeols, oyteey, oshctho) bleiben ohne Lexikoneintrag; choror (auch f42r, f56v, f101v2, f106r), chetchy (auch f29v, f43r, f67r1, f87r, f88r), chocthey (auch f6v, f30v, f88v, f100v, f114v) und cheoky (breit gestreut) sind mehrfach belegt, aber morphologisch nicht eindeutig segmentierbar — kein Eintrag; todain (auch f95r1) und yokor (auch f89v2) nur zwei Folios und opak. ychockaey ist H-exklusive Minderheitslesart (Konsens ychockhey) und Hapax.",
+    "signals": "Rechtsseitiger Textstrang aus zahlreichen kurzen Loci (P.1–P.16, P.19, P.19a, P.19b, P.20–P.23; keine P.17/P.18), überwiegend mit medialem/terminalem {plant}-Marker auf absteigenden Bildhöhen; drei Kolophon-`=` in P.7, P.13, P.23; zwei `-`-Enden ohne {plant} in P.9 und P.22. Neuer Lexikon-Kandidat sholy (shol + -y). Ausschließlich auf f37v belegte Formen (qotoldy, chopdain, qokchon, dytory, ykchon, sotoiiin, cphorods, sokchor, ykeeols, oyteey, oshctho) bleiben ohne Lexikoneintrag; choror (auch f42r, f56v, f101v2, f106r), chetchy (auch f29v, f43r, f67r1, f87r, f88r), chocthey (auch f6v, f30v, f88v, f100v, f114v) und cheoky (breit gestreut) sind mehrfach belegt, aber morphologisch nicht eindeutig segmentierbar; kein Eintrag; todain (auch f95r1) und yokor (auch f89v2) nur zwei Folios und opak. ychockaey ist H-exklusive Minderheitslesart (Konsens ychockhey) und Hapax.",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -65,7 +65,7 @@
     },
     "layoutStructure": "23 Loci laufen als rechtsseitiger Strang neben der Pflanze; der {plant}-Marker tritt in P.1–P.6, P.8, P.10–P.12, P.14–P.16, P.19, P.19a, P.19b, P.20, P.21 medial/terminal auf absteigenden Bildhöhen auf; P.7, P.13 und P.23 schließen mit Kolophon-`=`, P.9 und P.22 mit einfachem `-` ohne {plant}. Die Wurzelzone unten bleibt textfrei.",
     "rules": {
-      "R16": "Typ 2 (Vertikal): Die {plant}-Marker liegen auf verschiedenen Bildhöhen — in P.1–P.6, P.8, P.10–P.12, P.14–P.16, P.19, P.19a, P.19b, P.20, P.21 medial bzw. terminal entlang der rechten Illustrationsseite, jeweils abwärts gestaffelt; der rechtsseitige Textstrang gliedert die Illustration vom oberen dreiteiligen Blütenstand über den Stielbereich bis zur textfreien Wurzelzone unten."
+      "R16": "Typ 2 (Vertikal): Die {plant}-Marker liegen auf verschiedenen Bildhöhen: in P.1–P.6, P.8, P.10–P.12, P.14–P.16, P.19, P.19a, P.19b, P.20, P.21 medial bzw. terminal entlang der rechten Illustrationsseite, jeweils abwärts gestaffelt; der rechtsseitige Textstrang gliedert die Illustration vom oberen dreiteiligen Blütenstand über den Stielbereich bis zur textfreien Wurzelzone unten."
     },
     "hasRedStructure": true,
     "textFreeZones": [

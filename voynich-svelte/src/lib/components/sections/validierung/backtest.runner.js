@@ -128,8 +128,8 @@ export function runCheck(check) {
 	const message = pass
 		? `${found}× ${reqLabel} in ${folio}${modeStr}`
 		: req === 'count'
-		  ? `${found}× in ${folio} — unter Schwelle ${min}${modeStr}`
-		  : `0× ${reqLabel} in ${folio}${modeStr} — nicht belegt`;
+		  ? `${found}× in ${folio}, unter Schwelle ${min}${modeStr}`
+		  : `0× ${reqLabel} in ${folio}${modeStr}, nicht belegt`;
 
 	return { pass, found, message };
 }
@@ -197,8 +197,8 @@ export function deriveBacktestStats(tested, manualStats) {
 	const numII = `${passII} / ${typeIIWithAuto.length}`;
 
 	const statRows = /** @type {StatRow[]} */ ([
-		{ label: 'Typ I — Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren)', pct: pctI,  num: numI,  color: 'var(--gold)'  },
-		{ label: 'Typ II — Interne Kohärenz (post-hoc-Entdeckungen)',            pct: pctII, num: numII, color: 'var(--green)' },
+		{ label: 'Typ I: Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren)', pct: pctI,  num: numI,  color: 'var(--gold)'  },
+		{ label: 'Typ II: Interne Kohärenz (post-hoc-Entdeckungen)',            pct: pctII, num: numII, color: 'var(--green)' },
 		...manualStats,
 		{ label: 'Fehlschläge (Typ II)', pct: 0, num: String(failII), color: 'var(--gold)' },
 		{ label: 'Falsch-positiv (gesamt)', pct: 0, num: '0', color: 'var(--gold)' },

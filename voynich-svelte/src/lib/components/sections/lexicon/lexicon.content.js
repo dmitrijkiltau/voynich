@@ -74,7 +74,7 @@ export const LEXICON_CONTENT = {
     },
     candidateBadge:     'Kand.',
     opACandidateBadge:  'OP-A',
-    opACandidateTitle:  'Randartefakt-Kandidat — siehe OP-A (Positions-Konfinierung), Status offen',
+    opACandidateTitle:  'Randartefakt-Kandidat: siehe OP-A (Positions-Konfinierung), Status offen',
     uncertainTitle:     'Semantik unsicher',
   },
   en: {
@@ -147,7 +147,7 @@ export const LEXICON_CONTENT = {
     },
     candidateBadge:     'Cand.',
     opACandidateBadge:  'OP-A',
-    opACandidateTitle:  'Margin-artifact candidate — see OP-A (position confinement), status open',
+    opACandidateTitle:  'Margin-artifact candidate: see OP-A (position confinement), status open',
     uncertainTitle:     'Semantics uncertain',
   },
 };

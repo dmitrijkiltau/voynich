@@ -37,7 +37,7 @@
 						<button
 							type="button"
 							class="pg-cell pg-cell--{cell.status}"
-							aria-label="{cell.eva} ({cell.heb}): {legend[cell.status]} — {cell.summary}"
+							aria-label="{cell.eva} ({cell.heb}): {legend[cell.status]}, {cell.summary}"
 							onclick={() => onSelect(group.id, i)}
 						>
 							<span aria-hidden="true">{GLYPH[cell.status]}</span>

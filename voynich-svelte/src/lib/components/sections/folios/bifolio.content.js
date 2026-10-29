@@ -41,7 +41,7 @@ export const BIFOLIO_CONTENT = {
     },
     quire: {
       lost:        'verloren',
-      unknown:     'Abfolge der Singulionen in dieser Lage unbekannt — heutige Reihenfolge.',
+      unknown:     'Abfolge der Singulionen in dieser Lage unbekannt; heutige Reihenfolge.',
       singulion:   'Jeder Bogen ist ein eigenständiges Heft.',
     },
     evidence: {
@@ -102,7 +102,7 @@ export const BIFOLIO_CONTENT = {
     },
     quire: {
       lost:        'lost',
-      unknown:     'Order of the singulions in this quire unknown — current order shown.',
+      unknown:     'Order of the singulions in this quire unknown; current order shown.',
       singulion:   'Each sheet is a booklet of its own.',
     },
     evidence: {

@@ -63,7 +63,7 @@
     "layoutType": null,
     "rules": {
       "R14": "Braun-ockerfarbene Faserwurzeln im unteren Foliobereich vollständig textfrei (Ebene 1).",
-      "R16": "Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe — Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen.",
+      "R16": "Paragraphen P.7, P.8 und P.9 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe: Typ-1-Horizontal-Dreisegment (Diagnose · {plant} · Therapie). 4/4 Transkriptoren-Konsens in allen drei Paragraphen.",
       "R33": "qokey P.4 (4/4 Transkriptoren: C/F/H/U) und qotchey P.10 (4/4 Transkriptoren) belegen qo--Präfix in Sprache A, Quire D."
     },
     "plantMorphology": {

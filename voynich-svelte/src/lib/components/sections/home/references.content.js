@@ -6,12 +6,12 @@
 export const REFERENCES_CONTENT = {
   de: {
     title: 'Verankerte Referenz-Sequenzen',
-    intro: 'Die am besten verifizierten Sequenzen des Korpus — als Orientierungshilfe beim Übersetzen.',
+    intro: 'Die am besten verifizierten Sequenzen des Korpus, als Orientierung beim Übersetzen.',
     insertButton: 'In Übersetzer laden',
   },
   en: {
     title: 'Anchored reference sequences',
-    intro: 'The best-verified sequences in the corpus — as an orientation aid when translating.',
+    intro: 'The best-verified sequences in the corpus, as a guide for translating.',
     insertButton: 'Load into translator',
   },
 };
