@@ -627,5 +627,5 @@ export function op5VerdictCollapsed(exclusivityRate, topGapMedianCollapsed) {
  * @returns {boolean}
  */
 export function op5CollapsedCitable(readableSampleSize) {
-	return readableSampleSize >= 1000;
+	return readableSampleSize >= THRESHOLDS.cutExclusivity.minSampleSize;
 }

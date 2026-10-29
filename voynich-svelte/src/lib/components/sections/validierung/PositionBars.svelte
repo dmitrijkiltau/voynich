@@ -8,26 +8,39 @@
 	 * inside the segment; every segment names its value on hover, and the table
 	 * beside the chart keeps all values readable.
 	 *
+	 * `shares` may also be counts (segments are sized relative to the row
+	 * total) with `format` naming them, and `tones` swaps the position ramp for
+	 * verdict colours when the segments are buckets of a check.
+	 *
 	 * @type {{
 	 *   rows: PositionRow[],
 	 *   positions: string[],
 	 *   metaLabel?: string,
+	 *   tones?: ('pass'|'warn'|'fail')[],
+	 *   format?: (value: number) => string,
+	 *   mono?: boolean,
 	 *   ariaLabel: string,
 	 * }}
 	 */
-	let { rows, positions, metaLabel = '', ariaLabel } = $props();
+	let { rows, positions, metaLabel = '', tones, format, mono = true, ariaLabel } = $props();
 
-	/** Smallest share (in %) that fits its label inside the segment. */
+	/** Smallest share (in % of the row) that fits its label inside the segment. */
 	const LABEL_MIN = 20;
 
 	/** @param {number} v */
-	const fmt = (v) => `${Math.round(v)} %`;
+	const fmt = (v) => (format ? format(v) : `${Math.round(v)} %`);
+
+	/** @param {number[]} shares */
+	const rowTotal = (shares) => shares.reduce((sum, v) => sum + v, 0) || 1;
+
+	/** @param {number} i */
+	const segClass = (i) => `pb-seg--${tones?.[i] ?? i + 1}`;
 </script>
 
 <figure class="pb" aria-label={ariaLabel}>
 	<ul class="pb-legend">
 		{#each positions as label, i (i)}
-			<li><span class="pb-swatch pb-seg--{i + 1}" aria-hidden="true"></span>{label}</li>
+			<li><span class="pb-swatch {segClass(i)}" aria-hidden="true"></span>{label}</li>
 		{/each}
 	</ul>
 
@@ -38,21 +51,22 @@
 			<span class="pb-head pb-head--meta" aria-hidden="true">{metaLabel}</span>
 		{/if}
 		{#each rows as row (row.label)}
+			{@const total = rowTotal(row.shares)}
 			<div class="pb-row" role="listitem">
 				<span class="pb-label">
-					<code>{row.label}</code>
+					{#if mono}<code>{row.label}</code>{:else}{row.label}{/if}
 					{#if row.badge}<span class="pb-badge">{row.badge}</span>{/if}
 				</span>
 				<span class="pb-bar">
 					{#each row.shares as share, i (i)}
 						{#if share > 0}
 							<span
-								class="pb-seg pb-seg--{i + 1}"
+								class="pb-seg {segClass(i)}"
 								style:flex-grow={share}
 								title="{positions[i]}: {fmt(share)}"
 								role="img"
 								aria-label="{positions[i]}: {fmt(share)}"
-							>{#if share >= LABEL_MIN}{fmt(share)}{/if}</span>
+							>{#if (share / total) * 100 >= LABEL_MIN}{fmt(share)}{/if}</span>
 						{/if}
 					{/each}
 				</span>
@@ -117,6 +131,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: .4rem;
+		font-size: var(--text-xs);
+		color: var(--ink-l);
 
 		& code {
 			font-family: var(--font-mono);
@@ -153,6 +169,11 @@
 	.pb-seg--1 { background: var(--chart-pos-1); color: var(--ink); }
 	.pb-seg--2 { background: var(--chart-pos-2); color: var(--parch-l); }
 	.pb-seg--3 { background: var(--chart-pos-3); color: var(--parch-l); }
+
+	/* Verdict tones, as on the threshold scales (ThresholdScale, light tone). */
+	.pb-seg--pass { background: color-mix(in srgb, var(--green) 75%, var(--parch)); color: var(--parch-l); }
+	.pb-seg--warn { background: color-mix(in srgb, var(--gold) 75%, var(--parch)); color: var(--ink); }
+	.pb-seg--fail { background: color-mix(in srgb, var(--red) 75%, var(--parch)); color: var(--parch-l); }
 
 	.pb-meta {
 		font-family: var(--font-mono);

@@ -6,31 +6,35 @@
 
 /**
  * @typedef {{
- *   voynich: number, wlc: number, mishnah: number, control: number,
- *   ttrVoynich: number, ttrWlc: number, ttrMishnah: number,
- *   extendedAlpha: [number, number], extendedTtr: [number, number],
- *   naibbe: number, ttrNaibbe: number,
+ *   voynich: number, r2Voynich: number, refAlpha: [number, number], naibbe: number, control: number,
+ *   ttrVoynich: number, refTtr: [number, number], ttrNaibbe: number,
+ *   hapaxVoynich: number, refHapax: [number, number], hapaxNaibbe: number,
+ *   alphaA: number, alphaBMatched: number, hapaxA: number, hapaxBMatched: number,
  * }} Findings
  */
 
 /** @param {number} x @param {string} locale @param {number} [digits] */
 const num = (x, locale, digits = 2) => x.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
+/** @param {[number, number]} r @param {string} locale @param {number} [digits] */
+const range = (r, locale, digits = 2) => `${num(r[0], locale, digits)}–${num(r[1], locale, digits)}`;
+
 export const ZIPF_CONTENT = {
   de: {
     title: 'Rang-Häufigkeit (Zipf)',
     intro:
-      'Natürliche Sprachen folgen dem Zipf\'schen Gesetz: Die Häufigkeit eines Wortes fällt etwa umgekehrt proportional zu seinem Rang, im doppelt-logarithmischen Diagramm also nahezu auf einer Geraden mit Steigung ≈ −1. Verglichen wird das Voynich-Korpus mit gleich großen Referenzkorpora — Hebräisch (WLC, Mischna, Mischne Tora), Aramäisch (Targum Onkelos), Arabisch in arabischer und hebräischer Schrift — sowie mit dem projekteigenen Pseudowort-Generator und dem Chiffretext der Naibbe-Chiffre als Kontrollen. Der Test ist <strong>notwendig, nicht hinreichend</strong>: Eine Zipf-Kurve schließt einfache Zufallsgeneratoren aus, identifiziert aber keine Sprache.',
+      'Natürliche Sprachen folgen dem Zipf\'schen Gesetz: Die Häufigkeit eines Wortes fällt etwa umgekehrt proportional zu seinem Rang, im doppelt-logarithmischen Diagramm also nahezu auf einer Geraden. Verglichen wird das Voynich-Korpus mit gleich großen Referenzkorpora — Hebräisch (WLC, Mischna, Mischne Tora), Aramäisch (Targum Onkelos), Arabisch in arabischer und hebräischer Schrift —, mit dem Chiffretext der Naibbe-Chiffre als konkurrierendem Chiffre-Modell und mit dem projekteigenen Pseudowort-Generator als Kontrolle. Der Test ist <strong>notwendig, nicht hinreichend</strong>: Eine Zipf-Kurve schließt einfache Zufallsgeneratoren aus, identifiziert aber keine Sprache.',
     headline: {
-      voynich: 'Voynich α (gesamt)',
-      wlc:     'WLC Hebräisch α',
-      mishnah: 'Mischna α',
-      control: 'Generator-Kontrolle α',
+      voynich:    'Voynich α (gesamt)',
+      references: 'Referenzkorpora α',
+      naibbe:     'Naibbe-Chiffre α',
+      control:    'Generator-Kontrolle α',
     },
     series: {
       voynich:  'Voynich (gesamt)',
       voynichA: 'Voynich Currier A',
       voynichB: 'Voynich Currier B',
+      voynichBMatched: 'Voynich Currier B, auf A-Größe',
       wlc:      'WLC Hebräisch',
       mishnah:  'Mischna',
       mishnehTorah: 'Mischne Tora',
@@ -38,7 +42,7 @@ export const ZIPF_CONTENT = {
       arabic:   'Arabisch (Ibn al-Baiṭār)',
       judeoArabic: 'Judäo-Arabisch (Maimonides)',
       control:  'Generator-Kontrolle',
-      naibbe:   'Naibbe-Chiffre',
+      naibbe:   'Naibbe-Chiffre (Chiffre-Modell)',
     },
     chart: {
       title:      'Rang-Häufigkeits-Kurven',
@@ -55,14 +59,16 @@ export const ZIPF_CONTENT = {
       columns: ['Korpus', 'Tokens', 'Typen', 'Type/Token', 'Hapax-Anteil', 'α', 'R²'],
     },
     findings: (/** @type {Findings} */ v) =>
-      `Das Voynich-Korpus folgt dem Zipf'schen Gesetz nahezu lehrbuchhaft (α = ${num(v.voynich, 'de')}). ` +
-      `Die Generator-Kontrolle mit gleicher Tokenzahl erreicht nur α = ${num(v.control, 'de')}: Ein gedächtnisloser Wortgenerator erzeugt zu viele verschiedene Formen und zu wenige Wiederholungen — dieser Generatortyp ist als Erklärung ausgeschlossen. ` +
-      `Gegenüber hebräischem Text in Originalorthografie (WLC α = ${num(v.wlc, 'de')}, Mischna α = ${num(v.mishnah, 'de')}) ist Voynichese jedoch repetitiver: steilere Kurve, niedrigeres Type-Token-Verhältnis (${num(v.ttrVoynich, 'de', 3)} gegenüber ${num(v.ttrWlc, 'de', 3)} bzw. ${num(v.ttrMishnah, 'de', 3)}). ` +
-      'Das passt zu der engeren Wortstruktur aus OP1 und ist kein Widerspruch zur Hypothese, aber auch keine Bestätigung — angehängte Proklitika vervielfachen im Hebräischen die Zahl der Worttypen. ' +
-      `Die erweiterten semitischen Referenzen (Mischne Tora, Targum Onkelos, Arabisch in beiden Schriften) bestätigen den Abstand: α = ${num(v.extendedAlpha[0], 'de')}–${num(v.extendedAlpha[1], 'de')}, Type-Token-Verhältnis ${num(v.extendedTtr[0], 'de', 3)}–${num(v.extendedTtr[1], 'de', 3)}. ` +
-      `Der Naibbe-Chiffretext ist dagegen noch repetitiver als das Manuskript (Type-Token-Verhältnis ${num(v.ttrNaibbe, 'de', 3)}, α = ${num(v.naibbe, 'de')}): Verbose Chiffrierung erzeugt diese Art von Wiederholung ohne Weiteres.`,
+      `Das Voynich-Korpus folgt einer Zipf-artigen Verteilung (α = ${num(v.voynich, 'de')}, R² = ${num(v.r2Voynich, 'de', 3)}). ` +
+      `Gleich gemessen liegen die sechs Referenzkorpora bei α = ${range(v.refAlpha, 'de')}, der Naibbe-Chiffretext bei α = ${num(v.naibbe, 'de')}` +
+      (v.voynich > Math.max(v.refAlpha[1], v.naibbe) ? ': Voynich ist steiler als jeder Vergleichstext. ' : '. ') +
+      `Die Generator-Kontrolle mit gleicher Tokenzahl erreicht nur α = ${num(v.control, 'de')}: Ein gedächtnisloser Wortgenerator erzeugt zu viele verschiedene Formen und zu wenige Wiederholungen. ` +
+      `Gegenüber den Referenzen ist Voynichese repetitiver (Type-Token-Verhältnis ${num(v.ttrVoynich, 'de', 3)} gegenüber ${range(v.refTtr, 'de', 3)}) und hat zugleich einen Hapax-Anteil von ${num(v.hapaxVoynich, 'de', 3)} (Referenzen ${range(v.refHapax, 'de', 3)}). ` +
+      `Der Naibbe-Chiffretext erzeugt die Wiederholung (Type-Token-Verhältnis ${num(v.ttrNaibbe, 'de', 3)}), aber zu wenige Einmalwörter (Hapax-Anteil ${num(v.hapaxNaibbe, 'de', 3)}). ` +
+      'Kein bisher geprüftes Modell erreicht steile Kurve und hohen Hapax-Anteil zugleich (siehe <a href="/de/validierung?check=model-comparison">Modellvergleich</a>, OP16). ' +
+      `Currier A und B sind unterschiedlich groß; weil α, Typenzahl und Hapax-Anteil stark von der Korpusgröße abhängen, steht B zusätzlich als Stichprobe in A-Größe in der Tabelle (α ${num(v.alphaA, 'de')} gegenüber ${num(v.alphaBMatched, 'de')}, Hapax-Anteil ${num(v.hapaxA, 'de', 3)} gegenüber ${num(v.hapaxBMatched, 'de', 3)}). Die ungleich großen Kurven A und B sind untereinander und mit den Referenzen nicht direkt vergleichbar.`,
     methodNote:
-      'Methode: Jedes Konsens-Token zählt (keine Deduplizierung). Referenzkorpora: konsonantische Wörter wie geschrieben (Proklitika angehängt, ohne Niqqud), je rund 38.000 Tokens als gleich große Blöcke aus der Mitte jedes Buchs bzw. Traktats. α = negative Steigung der Kleinste-Quadrate-Geraden von ln(Häufigkeit) auf ln(Rang) über die Ränge 1–1000, nur Typen mit mindestens zwei Vorkommen. Arabisch ohne Harakat, Judäo-Arabisch ohne den diakritischen Geresch, Naibbe-Chiffretext als EVA-Tokens (34.764, vollständig). Kontrolle: so viele unabhängige Pseudowörter des Markov-Generators (Seed 1) wie das Korpus Tokens hat. Voynich- und Kontrollkurven werden live aus den aktuellen Transkriptionsdaten berechnet.',
+      'Methode: Jedes Konsens-Token zählt (keine Deduplizierung). Referenzkorpora: konsonantische Wörter wie geschrieben (Proklitika angehängt, ohne Niqqud), je rund 38.000 Tokens als gleich große Blöcke aus der Mitte jedes Buchs bzw. Traktats. α = negative Steigung der Kleinste-Quadrate-Geraden von ln(Häufigkeit) auf ln(Rang) über die Ränge 1–1000, nur Typen mit mindestens zwei Vorkommen. Arabisch ohne Harakat, Judäo-Arabisch ohne den diakritischen Geresch, Naibbe-Chiffretext als EVA-Tokens (34.764, vollständig). Kontrolle: so viele unabhängige Pseudowörter des Markov-Generators (Seed 1) wie das Korpus Tokens hat. Currier B auf A-Größe: Zufallsstichprobe der B-Tokens ohne Zurücklegen (Seed 1) mit so vielen Tokens wie A. Voynich- und Kontrollkurven werden live aus den aktuellen Transkriptionsdaten berechnet.',
     reproduction: {
       title:         'Reproduktion & Quellen',
       downloadLabel: 'Toolkit herunterladen (.zip)',
@@ -73,17 +79,18 @@ export const ZIPF_CONTENT = {
   en: {
     title: 'Rank-frequency (Zipf)',
     intro:
-      'Natural languages follow Zipf\'s law: a word\'s frequency falls roughly in inverse proportion to its rank, so on a log-log plot the curve is close to a straight line with slope ≈ −1. The Voynich corpus is compared with equally sized reference corpora — Hebrew (WLC, Mishnah, Mishneh Torah), Aramaic (Targum Onkelos), Arabic in Arabic and in Hebrew script — and with the project\'s own pseudo-word generator and the Naibbe cipher\'s ciphertext as controls. The test is <strong>necessary, not sufficient</strong>: a Zipf curve rules out simple random generators, but it does not identify a language.',
+      'Natural languages follow Zipf\'s law: a word\'s frequency falls roughly in inverse proportion to its rank, so on a log-log plot the curve is close to a straight line. The Voynich corpus is compared with equally sized reference corpora — Hebrew (WLC, Mishnah, Mishneh Torah), Aramaic (Targum Onkelos), Arabic in Arabic and in Hebrew script —, with the Naibbe cipher\'s ciphertext as a competing cipher model, and with the project\'s own pseudo-word generator as a control. The test is <strong>necessary, not sufficient</strong>: a Zipf curve rules out simple random generators, but it does not identify a language.',
     headline: {
-      voynich: 'Voynich α (all)',
-      wlc:     'WLC Hebrew α',
-      mishnah: 'Mishnah α',
-      control: 'Generator control α',
+      voynich:    'Voynich α (all)',
+      references: 'Reference corpora α',
+      naibbe:     'Naibbe cipher α',
+      control:    'Generator control α',
     },
     series: {
       voynich:  'Voynich (all)',
       voynichA: 'Voynich Currier A',
       voynichB: 'Voynich Currier B',
+      voynichBMatched: 'Voynich Currier B, at A\'s size',
       wlc:      'WLC Hebrew',
       mishnah:  'Mishnah',
       mishnehTorah: 'Mishneh Torah',
@@ -91,7 +98,7 @@ export const ZIPF_CONTENT = {
       arabic:   'Arabic (Ibn al-Bayṭār)',
       judeoArabic: 'Judeo-Arabic (Maimonides)',
       control:  'Generator control',
-      naibbe:   'Naibbe cipher',
+      naibbe:   'Naibbe cipher (cipher model)',
     },
     chart: {
       title:      'Rank-frequency curves',
@@ -108,14 +115,16 @@ export const ZIPF_CONTENT = {
       columns: ['Corpus', 'Tokens', 'Types', 'Type/token', 'Hapax share', 'α', 'R²'],
     },
     findings: (/** @type {Findings} */ v) =>
-      `The Voynich corpus follows Zipf's law almost by the textbook (α = ${num(v.voynich, 'en')}). ` +
-      `The generator control with the same token count only reaches α = ${num(v.control, 'en')}: a memoryless word generator produces too many distinct forms and too few repetitions, so this type of generator is ruled out as an explanation. ` +
-      `Compared with Hebrew text in its original orthography (WLC α = ${num(v.wlc, 'en')}, Mishnah α = ${num(v.mishnah, 'en')}), however, Voynichese is more repetitive: a steeper curve and a lower type-token ratio (${num(v.ttrVoynich, 'en', 3)} vs ${num(v.ttrWlc, 'en', 3)} and ${num(v.ttrMishnah, 'en', 3)}). ` +
-      'This fits the narrower word structure documented in OP1; it neither contradicts nor confirms the hypothesis — attached proclitics multiply the number of word types in Hebrew. ' +
-      `The extended Semitic references (Mishneh Torah, Targum Onkelos, Arabic in both scripts) confirm the gap: α = ${num(v.extendedAlpha[0], 'en')}–${num(v.extendedAlpha[1], 'en')}, type-token ratio ${num(v.extendedTtr[0], 'en', 3)}–${num(v.extendedTtr[1], 'en', 3)}. ` +
-      `The Naibbe ciphertext, by contrast, is even more repetitive than the manuscript (type-token ratio ${num(v.ttrNaibbe, 'en', 3)}, α = ${num(v.naibbe, 'en')}): verbose encipherment readily produces this kind of repetition.`,
+      `The Voynich corpus follows a Zipf-like distribution (α = ${num(v.voynich, 'en')}, R² = ${num(v.r2Voynich, 'en', 3)}). ` +
+      `Measured the same way, the six reference corpora lie at α = ${range(v.refAlpha, 'en')}, the Naibbe ciphertext at α = ${num(v.naibbe, 'en')}` +
+      (v.voynich > Math.max(v.refAlpha[1], v.naibbe) ? ': Voynich is steeper than every comparison text. ' : '. ') +
+      `The generator control with the same token count only reaches α = ${num(v.control, 'en')}: a memoryless word generator produces too many distinct forms and too few repetitions. ` +
+      `Compared with the references, Voynichese is more repetitive (type-token ratio ${num(v.ttrVoynich, 'en', 3)} vs ${range(v.refTtr, 'en', 3)}) and at the same time has a hapax share of ${num(v.hapaxVoynich, 'en', 3)} (references ${range(v.refHapax, 'en', 3)}). ` +
+      `The Naibbe ciphertext produces the repetition (type-token ratio ${num(v.ttrNaibbe, 'en', 3)}) but too few one-off words (hapax share ${num(v.hapaxNaibbe, 'en', 3)}). ` +
+      'No model tested so far reaches the steep curve and the high hapax share together (see the <a href="/validation?check=model-comparison">model comparison</a>, OP16). ' +
+      `Currier A and B differ in size; because α, type count and hapax share depend strongly on corpus size, B is also listed as a sample of A's size (α ${num(v.alphaA, 'en')} vs ${num(v.alphaBMatched, 'en')}, hapax share ${num(v.hapaxA, 'en', 3)} vs ${num(v.hapaxBMatched, 'en', 3)}). The unequally sized A and B curves are not directly comparable with each other or with the references.`,
     methodNote:
-      'Method: every consensus token counts (no deduplication). Reference corpora: consonantal words as written (proclitics attached, niqqud removed), about 38,000 tokens each, taken as equal blocks from the middle of every book or tractate. α = negative slope of the least-squares line of ln(frequency) on ln(rank) over ranks 1–1000, types with at least two occurrences only. Arabic without harakat, Judeo-Arabic without the diacritic geresh, Naibbe ciphertext as EVA tokens (34,764, complete). Control: as many independent pseudo-words from the Markov generator (seed 1) as the corpus has tokens. Voynich and control curves are computed live from the current transcription data.',
+      'Method: every consensus token counts (no deduplication). Reference corpora: consonantal words as written (proclitics attached, niqqud removed), about 38,000 tokens each, taken as equal blocks from the middle of every book or tractate. α = negative slope of the least-squares line of ln(frequency) on ln(rank) over ranks 1–1000, types with at least two occurrences only. Arabic without harakat, Judeo-Arabic without the diacritic geresh, Naibbe ciphertext as EVA tokens (34,764, complete). Control: as many independent pseudo-words from the Markov generator (seed 1) as the corpus has tokens. Currier B at A\'s size: random sample of B\'s tokens without replacement (seed 1), as many tokens as A. Voynich and control curves are computed live from the current transcription data.',
     reproduction: {
       title:         'Reproduction & sources',
       downloadLabel: 'Download toolkit (.zip)',

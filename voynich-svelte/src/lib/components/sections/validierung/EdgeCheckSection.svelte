@@ -4,6 +4,7 @@
 	import Chip from '$lib/components/Chip.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
+	import RunControls from './RunControls.svelte';
 	import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './edge-check.utils.js';
 	import { EDGE_CHECK_CONTENT as C } from './edge-check.content.js';
 
@@ -24,6 +25,13 @@
 	let threshold = $state(0.6);
 	let minCount = $state(5);
 	let protectMinCount = $state(50);
+
+	/** @type {import('./validation.data.js').RunField[]} */
+	const FIELDS = [
+		{ id: 'edge-threshold', label: C.controls.thresholdLabel, min: 0.1, max: 0.95, step: 0.05, get: () => threshold, set: (v) => { threshold = v; } },
+		{ id: 'edge-mincount', label: C.controls.minCountLabel, min: 1, step: 1, get: () => minCount, set: (v) => { minCount = v; } },
+		{ id: 'edge-protect', label: C.controls.protectMinCountLabel, min: 1, step: 5, get: () => protectMinCount, set: (v) => { protectMinCount = v; } },
+	];
 
 	const lexiconEvas = LEXICON.map(e => e.eva);
 	const rows = $derived(runEdgeCheck(lexiconEvas, stats, { threshold, minCount, protectMinCount }));
@@ -51,14 +59,7 @@
 	<p>{@html C.intro}</p>
 	<p class="edge-note">{C.note}</p>
 
-	<div class="edge-controls">
-		<label class="lbl-xs ctrl-label" for="edge-threshold">{C.controls.thresholdLabel}</label>
-		<input id="edge-threshold" class="wc-input" type="number" min="0.1" max="0.95" step="0.05" bind:value={threshold} />
-		<label class="lbl-xs ctrl-label" for="edge-mincount">{C.controls.minCountLabel}</label>
-		<input id="edge-mincount" class="wc-input" type="number" min="1" step="1" bind:value={minCount} />
-		<label class="lbl-xs ctrl-label" for="edge-protect">{C.controls.protectMinCountLabel}</label>
-		<input id="edge-protect" class="wc-input" type="number" min="1" step="5" bind:value={protectMinCount} />
-	</div>
+	<RunControls fields={FIELDS} />
 
 	<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="edge" />
 
@@ -165,14 +166,6 @@
 		font-style: italic;
 		color: var(--ink-l);
 		margin-bottom: .8rem;
-	}
-
-	.edge-controls {
-		display: flex;
-		align-items: center;
-		gap: .7rem;
-		margin-bottom: 1.2rem;
-		flex-wrap: wrap;
 	}
 
 	.edge-empty {

@@ -9,7 +9,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     intro: 'Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen, die das System nicht erklärt. Eingeführt in v7.5.',
     auditNote: {
       title: 'Methodischer Vorbehalt',
-      textHtml: 'Das Entzifferungssystem ist eine <strong>starke Lesehypothese</strong>, keine bewiesene Entzifferung. Die folgenden Probleme widersprechen der Hypothese nicht zwingend, müssen aber sichtbar bleiben. Interne Kohärenz beweist keine externe Gültigkeit.',
+      textHtml: 'Das hebräische Lesemodell ist <strong>eines von mehreren Modellen</strong> und in seiner jetzigen Form nicht gestützt: Seine Lesungen unterscheiden das Manuskript bisher nicht von sinnfreien Kontrolltexten (OP15). Die folgenden Probleme bleiben sichtbar, auch wenn sie gegen das Modell sprechen. Interne Kohärenz beweist keine externe Gültigkeit.',
     },
     workingHypothesisLabel: 'Arbeitshypothese:',
     matrix: {
@@ -42,6 +42,7 @@ export const OPEN_PROBLEMS_CONTENT = {
       geschlossen: 'geschlossen',
       'teilweise offen': 'teilweise offen',
       'geprüft/entlastet': 'geprüft / entlastet',
+      'geprüft/belastet': 'geprüft / belastet',
     },
     op1LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung?check=word-length">Wortlängen-Validierung</a>.',
     op2LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung?check=slot-grammar">Slot-Grammatik-Audit</a>.',
@@ -67,7 +68,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     intro: 'Honest documentation of the statistical anomalies and methodological limits that the system does not explain. Introduced in v7.5.',
     auditNote: {
       title: 'Methodological caveat',
-      textHtml: 'The decipherment system is a <strong>strong reading hypothesis</strong>, not a proven decipherment. The following problems do not necessarily contradict the hypothesis, but they must remain visible. Internal coherence does not prove external validity.',
+      textHtml: 'The Hebrew reading model is <strong>one of several models</strong> and is unsupported in its current form: so far its readings do not tell the manuscript apart from meaningless control texts (OP15). The following problems remain visible even where they count against the model. Internal coherence does not prove external validity.',
     },
     workingHypothesisLabel: 'Working hypothesis:',
     matrix: {
@@ -100,6 +101,7 @@ export const OPEN_PROBLEMS_CONTENT = {
       geschlossen: 'closed',
       'teilweise offen': 'partly open',
       'geprüft/entlastet': 'checked / cleared',
+      'geprüft/belastet': 'checked / counts against',
     },
     op1LinkHtml: 'Key figures, tables and method: <a href="/validation?check=word-length">Word-length validation</a>.',
     op2LinkHtml: 'Key figures, tables and method: <a href="/validation?check=slot-grammar">Slot-grammar audit</a>.',

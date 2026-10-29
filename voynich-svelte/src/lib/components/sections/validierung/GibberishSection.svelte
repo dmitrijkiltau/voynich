@@ -1,7 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, analyzeWord, computeRunStats, runProtocol, createRng } from '../home/gibberish.utils.js';
+	import { generateHapax, analyzeWord, computeRunStats, runProtocol, runControlProtocols, createRng } from '../home/gibberish.utils.js';
+	import { WORD_INDEX } from '../lexicon/lexicon.meta.js';
+	import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { gibberishContent } from './gibberish.content.js';
 	import Section from '$lib/components/Section.svelte';
@@ -10,8 +12,10 @@
 	import Button from '$lib/components/Button.svelte';
 	import ThresholdScale from './ThresholdScale.svelte';
 	import StripChart from './StripChart.svelte';
+	import RunControls from './RunControls.svelte';
+	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
-	import { THRESHOLDS, zoneLevel } from './validation.data.js';
+	import { THRESHOLDS, zoneLabels, zoneLevel } from './validation.data.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
@@ -20,6 +24,7 @@
 	const rateLevel = (rate) => zoneLevel(THRESHOLDS.gibberish, rate);
 
 	const C = $derived(gibberishContent(getLocale()));
+	const scaleLabels = $derived(zoneLabels(THRESHOLDS.gibberish, C.thresholds, { locale: getLocale() }));
 
 	const H_MANUSCRIPT_REF = 3.6;
 	const H2_MANUSCRIPT_REF = 2.122;
@@ -32,6 +37,11 @@
 	let wordCount    = $state(50);
 	let seed         = $state(Date.now());
 	let seedLocked   = $state(false);
+
+	/** @type {import('./validation.data.js').RunField[]} */
+	const runFields = $derived([
+		{ id: 'wc-input', label: C.controls.wordsLabel, min: 10, max: 200, step: 10, get: () => wordCount, set: (v) => { wordCount = v; } },
+	]);
 	let results      = $state(/** @type {ReturnType<typeof analyzeWord>[]} */ ([]));
 	let tested       = $state(false);
 	/** @type {{ run: number, total: number, fpRate: number, passed: number, lexhits: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, graphH2: number, wordH: number, graphH_raw: number }[]} */
@@ -39,7 +49,9 @@
 	let protocolDone = $state(false);
 	let protocolDate = $state('');
 	let baseline     = $state(/** @type {null|{ mean: string, sd: string, min: number, max: number, meanGraphH: number, meanGraphH_raw: number, meanWordH: number, date: string }} */ (null));
-	let genValidation = $state(/** @type {null|{ lengthDelta: number, entropyDelta: number, genMeanLength: number, corpusMeanLength: number, genEntropy: number, corpusEntropy: number }} */ (null));
+	let genValidation = $state(/** @type {null|{ lengthDelta: number, entropyDelta: number, genMeanLength: number, lexiconMeanLength: number, genEntropy: number, lexiconEntropy: number }} */ (null));
+	/** Voynich-like controls, same seed and word count as the generator protocol. */
+	let controls = $state(/** @type {null|ReturnType<typeof runControlProtocols>} */ (null));
 	let expandedRow  = $state(-1);
 
 	function runTest() {
@@ -58,6 +70,7 @@
 		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 		protocolDone = true;
 		genValidation = result.genValidation;
+		controls = runControlProtocols(LEXICON, WORD_INDEX, NAIBBE_SAMPLE, wordCount, 10, effectiveSeed);
 
 		try {
 			const stored = sessionStorage.getItem('gibberish_baseline');
@@ -114,10 +127,19 @@
 		};
 	})() : null);
 
+	/** Generator and Voynich-like controls side by side; the check's verdict follows the highest rate. */
+	const controlRows = $derived(protocolStats && controls ? [
+		{ id: /** @type {const} */ ('generator'), mean: Number(protocolStats.mean), sd: Number(protocolStats.sd), min: protocolStats.min, max: protocolStats.max, lexiconShare: controls.generatorLexiconShare },
+		{ id: /** @type {const} */ ('markov'), ...controls.markov },
+		{ id: /** @type {const} */ ('naibbe'), ...controls.naibbe },
+	].map((row) => ({ ...row, level: rateLevel(row.mean) })) : []);
+
+	const worstRow = $derived(controlRows.reduce((worst, row) => (!worst || row.mean > worst.mean ? row : worst), /** @type {(typeof controlRows)[number] | undefined} */ (undefined)));
+
 	$effect(() => {
-		if (!protocolStats) return;
-		const level = protocolStats.failProtocol ? 'fail' : protocolStats.warnProtocol ? 'warn' : 'pass';
-		onStatus?.({ level, label: tt(`val.status.${level}`), value: Number(protocolStats.mean), display: `${protocolStats.mean} %` });
+		if (!worstRow) return;
+		const rate = worstRow.mean.toFixed(1);
+		onStatus?.({ level: worstRow.level, label: tt(`val.status.${worstRow.level}`), value: worstRow.mean, display: `${rate} %` });
 	});
 
 	/** @param {ReturnType<typeof analyzeWord>} r */
@@ -176,42 +198,25 @@
 			scale={THRESHOLDS.gibberish}
 			value={protocolStats ? Number(protocolStats.mean) : null}
 			valueLabel={protocolStats ? C.protocol.chart.mean(protocolStats.mean) : ''}
-			labels={{ pass: C.thresholds.target, warn: C.thresholds.warn, fail: C.thresholds.abort }}
+			labels={scaleLabels}
 		/>
 		<p class="gib-hist">{C.thresholds.historical}</p>
 	</div>
 
 	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
-	<div class="gib-controls">
-		<label class="lbl-xs ctrl-label" for="wc-input">{C.controls.wordsLabel}</label>
-		<input
-			id="wc-input"
-			class="wc-input"
-			type="number"
-			min="10" max="200" step="10"
-			bind:value={wordCount}
-		/>
-		<label class="lbl-xs ctrl-label" for="seed-input">{C.controls.seedLabel}</label>
-		<div class="seed-group">
-			<input
-				id="seed-input"
-				class="wc-input seed-input"
-				type="number"
-				bind:value={seed}
-				disabled={!seedLocked}
-			/>
-			<Button variant="outline" size="xs" onclick={() => seedLocked = !seedLocked}
-				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
-				{seedLocked ? '🔒' : '🔮'}
-			</Button>
-		</div>
+	<RunControls
+		fields={runFields}
+		bind:seed
+		bind:seedLocked
+		seedLabels={{ label: C.controls.seedLabel, locked: C.controls.seedLock, auto: C.controls.seedAuto }}
+	>
 		<Button variant="filled" tone="danger" onclick={runTest}>
 			{tested ? C.controls.singleRepeat : C.controls.single}
 		</Button>
 		<Button variant="outline" tone="danger" onclick={runAndStoreProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
 		</Button>
-	</div>
+	</RunControls>
 
 	{#if protocolDone && protocolStats}
 		<div class="gib-summary">
@@ -242,6 +247,33 @@
 					{C.summary.noteOk}
 				{/if}
 			</p>
+		</div>
+	{/if}
+
+	{#if controlRows.length}
+		<div class="gib-compare">
+			<h3>{C.controlCompare.title}</h3>
+			<p class="gib-note">{C.controlCompare.intro}</p>
+			<div class="table-wrap">
+				<table class="dt ref-table">
+					<thead>
+						<tr>{#each C.controlCompare.columns as col (col)}<th>{col}</th>{/each}</tr>
+					</thead>
+					<tbody>
+						{#each controlRows as row (row.id)}
+							<tr class:gib-compare-worst={row === worstRow}>
+								<td>{C.controlCompare.rows[row.id]}</td>
+								<td class="ref-td-n"><strong>{row.mean.toFixed(1)} %</strong></td>
+								<td class="ref-td-n">± {row.sd.toFixed(1)} %</td>
+								<td class="ref-td-n">{row.min}–{row.max} %</td>
+								<td class="ref-td-n">{row.lexiconShare.toFixed(1)} %</td>
+								<td class="ref-td-n"><span class="gib-level gib-level--{row.level}">{tt(`val.status.${row.level}`)}</span></td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+			<p class="ref-note">{C.controlCompare.note}</p>
 		</div>
 	{/if}
 
@@ -382,10 +414,7 @@
 				</table>
 			</div>
 
-			<div class="proto-verdict"
-				class:verdict-fail={protocolStats.failProtocol}
-				class:verdict-warn={protocolStats.warnProtocol}
-			>
+			<ProtocolVerdict level={protocolStats.failProtocol ? 'fail' : protocolStats.warnProtocol ? 'warn' : 'pass'}>
 				{#if protocolStats.failProtocol}
 					{C.protocol.verdicts.fail(protocolStats.mean)}
 				{:else if protocolStats.warnProtocol}
@@ -393,17 +422,14 @@
 				{:else}
 					{C.protocol.verdicts.ok(protocolStats.mean)}
 				{/if}
-			</div>
-			<div class="proto-verdict"
-				class:verdict-entropy-ok={protocolStats.entropyAligned}
-				class:verdict-entropy-warn={!protocolStats.entropyAligned}
-			>
+			</ProtocolVerdict>
+			<ProtocolVerdict level={protocolStats.entropyAligned ? 'pass' : 'warn'}>
 				{#if protocolStats.entropyAligned}
 					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, STATS.rules, protocolStats.meanGraphH2, H2_MANUSCRIPT_REF)}
 				{:else}
 					{C.protocol.verdictsEntropy.warn(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias)}
 				{/if}
-			</div>
+			</ProtocolVerdict>
 
 			{#if baseline}
 				<div class="baseline-section">
@@ -422,14 +448,14 @@
 
 			{#if genValidation}
 				<div class="genval-section">
-					<span class="lbl-xs">{C.corpusValidation.title}</span>
+					<span class="lbl-xs">{C.lexiconValidation.title}</span>
 					<table class="dt genval-table">
 						<tbody>
-							<tr><td>{C.corpusValidation.length}</td><td class="ds-val">{genValidation.genMeanLength} (Corpus: {genValidation.corpusMeanLength}, Δ{genValidation.lengthDelta >= 0 ? '+' : ''}{genValidation.lengthDelta})</td></tr>
-							<tr><td>{C.corpusValidation.entropy}</td><td class="ds-val">{genValidation.genEntropy} bit (Corpus: {genValidation.corpusEntropy} bit, Δ{genValidation.entropyDelta >= 0 ? '+' : ''}{genValidation.entropyDelta} bit)</td></tr>
+							<tr><td>{C.lexiconValidation.length}</td><td class="ds-val">{genValidation.genMeanLength} ({C.lexiconValidation.reference}: {genValidation.lexiconMeanLength}, Δ{genValidation.lengthDelta >= 0 ? '+' : ''}{genValidation.lengthDelta})</td></tr>
+							<tr><td>{C.lexiconValidation.entropy}</td><td class="ds-val">{genValidation.genEntropy} bit ({C.lexiconValidation.reference}: {genValidation.lexiconEntropy} bit, Δ{genValidation.entropyDelta >= 0 ? '+' : ''}{genValidation.entropyDelta} bit)</td></tr>
 						</tbody>
 					</table>
-					<span class="lbl-3xs genval-note">{C.corpusValidation.note}</span>
+					<span class="lbl-3xs genval-note">{C.lexiconValidation.note}</span>
 				</div>
 			{/if}
 		</div>
@@ -582,12 +608,22 @@
 		font-style: italic;
 	}
 
-	.gib-controls {
-		display: flex;
-		align-items: center;
-		gap: .7rem;
-		margin-bottom: 1.4rem;
-		flex-wrap: wrap;
+	.gib-compare {
+		margin-top: 1.5rem;
+	}
+
+	.gib-compare-worst td {
+		background: color-mix(in srgb, var(--gold) 6%, transparent);
+	}
+
+	.gib-level {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
+		font-weight: 700;
+
+		&.gib-level--pass { color: color-mix(in srgb, var(--green) 70%, var(--ink)); }
+		&.gib-level--warn { color: color-mix(in srgb, var(--gold) 80%, var(--ink)); }
+		&.gib-level--fail { color: var(--red); }
 	}
 
 	.gib-summary {
@@ -688,16 +724,6 @@
 
 	.ds-abstand { color: var(--ink-f); }
 	.ds-abstand.ds-pos { color: var(--red); font-weight: 600; }
-
-	.proto-verdict.verdict-entropy-ok {
-		background: color-mix(in srgb, var(--green) 5%, transparent);
-		color: var(--green);
-	}
-
-	.proto-verdict.verdict-entropy-warn {
-		background: color-mix(in srgb, var(--gold) 6%, transparent);
-		color: var(--gold);
-	}
 
 	.stats-grid {
 		display: flex;
@@ -842,10 +868,6 @@
 			gap: 1rem .8rem;
 		}
 
-		.gib-controls {
-			align-items: stretch;
-		}
-
 		.proto-table th:nth-child(8),
 		.proto-table td:nth-child(8),
 		.proto-table th:nth-child(9),
@@ -859,7 +881,6 @@
 	}
 
 	@media print {
-		:global(#gibberish) .gib-controls,
 		:global(#gibberish) .single-section,
 		:global(#gibberish) .baseline-section,
 		:global(#gibberish) .genval-section,
@@ -884,15 +905,6 @@
 			flex: none;
 			width: 100%;
 			border-right: none;
-		}
-
-		.proto-verdict {
-			background: none !important;
-			border-top: 1px solid var(--parch-dk);
-			border-left: 3px solid currentColor;
-			padding-left: .6rem;
-			margin-top: .6rem;
-			font-size: var(--text-xs);
 		}
 
 		.proto-row.zone-fail td { background: none; }

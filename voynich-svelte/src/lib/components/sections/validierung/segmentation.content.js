@@ -26,6 +26,11 @@ export const SEGMENTATION_CONTENT = {
     /** @param {number} rate */
     fail: rate => `Nur ${rate}% Übereinstimmung — die Statistik stützt die Grammatiktabelle in ihrer aktuellen Form nicht.`,
   },
+  stackChart: {
+    buckets: ['Bestätigt', 'Neu', 'Statistisch unauffällig'],
+    metaLabel: 'Gesamt',
+    aria: 'Affix-Kandidaten je Position: bestätigt, neu, statistisch unauffällig',
+  },
   groups: {
     confirmed: 'Bestätigte Kandidaten (Statistik + Grammatiktabelle)',
     novel: 'Neue Kandidaten (statistisch auffällig, noch nicht in der Grammatiktabelle)',

@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-Voynich Manuscript research application built with:
+Voynich Manuscript research application. The project compares competing models of how the text came about (verbose ciphers with different plaintext languages, a Hebrew reading model, meaningless generators) with the same statistics and against control texts. It is not committed to any single hypothesis: the lexicon, grammar, translator and character mapping document the Hebrew reading model, which is one candidate among several and has not passed the control tests so far.
+
+Built with:
 
 * SvelteKit 2
 * Svelte 5 (Runes Mode)
@@ -279,14 +281,14 @@ Homepage sections (rendered in order by `src/routes/+page.svelte`), each with it
   @voynich-svelte/src/lib/components/sections/home/explore-more.content.js        → EXPLORE_MORE_CONTENT
 ```
 
-* `hero.content.js` — the headline hypothesis + CTAs.
-* `stats-bar.content.js` — flagship KPIs (lexicon, rules, backtest, false positives), each linked to its section.
+* `hero.content.js` — the project framing (competing models tested against controls) + CTAs.
+* `stats-bar.content.js` — research-state KPIs (models compared, controlled tests, the unexplained hapax share, lexicon entries of the Hebrew reading model), each linked to its section.
 * `manuscript-overview.content.js` — codicological background facts about the manuscript itself, not the decipherment.
 * `history.content.js` — the manuscript's provenance/history timeline.
-* `assumptions.content.js` — the methodological premises the decipherment system builds on.
+* `assumptions.content.js` — the methodological principles every model is tested by (competing models, controls first, pre-registration, image analysis independent of the text).
 * `references.content.js` / `references.data.js` — the bibliography.
 * `translator.content.js` / `translator.data.js` — the interactive EVA→Hebrew translator tool and its quick-fill examples.
-* `methodical-care.content.js` — epistemic-honesty framing (strong hypothesis, not proven decipherment) + link to open problems.
+* `methodical-care.content.js` — epistemic-honesty framing (no model proven; the Hebrew readings have not passed the control tests) + link to open problems.
 * `explore-more.content.js` — closing link tiles into the rest of the site.
 
 `summary.content.js` (`SUMMARY_CONTENT`) is **not** rendered on the homepage — it supplies the intro/stats text for the Markdown export (`markdown-export.js`) and the `/decipherment-system` document only.
@@ -424,6 +426,27 @@ Update:
 ```js
   REFS
 ```
+
+---
+
+## Model Comparison Updates
+
+Files:
+
+```text
+  @voynich-svelte/src/lib/components/sections/validierung/model-comparison.data.js
+  @voynich-svelte/src/lib/components/sections/validierung/model-comparison.content.js
+```
+
+Update:
+
+```js
+  MODELS
+  READING_TESTS
+  TEST_REGISTER
+```
+
+Every new model is measured with the same six statistics as the manuscript (H1, H2, positional binding, Zipf α, hapax share, mean word length). Every new reading is compared against the control texts (Markov-2, Naibbe ciphertext). Add labels and test prose to the content file in both locales.
 
 ---
 

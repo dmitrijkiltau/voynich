@@ -453,13 +453,15 @@ export function computeConditionalEntropy(words) {
 	return { H: +H.toFixed(3), bigramCount: bigramTotal };
 }
 
-// ── Corpus statistics for generator validation ───────────────────────────────
+// ── Lexicon statistics for generator validation ──────────────────────────────
 
 /**
+ * Statistics over the lexicon's word types (each entry once) — not over the
+ * token corpus, whose mean length and entropy differ.
  * @param {{ eva: string }[]} lexicon
  * @returns {{ meanLength: number, graphEntropy: number, conditionalEntropy: number, wordCount: number }}
  */
-export function computeCorpusStats(lexicon) {
+export function computeLexiconStats(lexicon) {
 	const words = lexicon.map(e => e.eva);
 	const lengths = words.map(w => w.length);
 	const meanLength = lengths.reduce((a, b) => a + b, 0) / lengths.length;
@@ -469,23 +471,125 @@ export function computeCorpusStats(lexicon) {
 }
 
 /**
- * Compare generated words against corpus statistics.
+ * Compare generated words against the lexicon's word-type statistics.
  * @param {string[]} generatedWords
  * @param {{ eva: string }[]} lexicon
- * @returns {{ lengthDelta: number, entropyDelta: number, genMeanLength: number, corpusMeanLength: number, genEntropy: number, corpusEntropy: number }}
+ * @returns {{ lengthDelta: number, entropyDelta: number, genMeanLength: number, lexiconMeanLength: number, genEntropy: number, lexiconEntropy: number }}
  */
 export function validateGenerator(generatedWords, lexicon) {
-	const corpusStats = computeCorpusStats(lexicon);
+	const lexiconStats = computeLexiconStats(lexicon);
 	const genLengths = generatedWords.map(w => w.length);
 	const genMeanLength = genLengths.reduce((a, b) => a + b, 0) / genLengths.length;
 	const { H: genEntropy } = computeGraphemeEntropy(generatedWords);
 	return {
-		lengthDelta: +(genMeanLength - corpusStats.meanLength).toFixed(2),
-		entropyDelta: +(genEntropy - corpusStats.graphEntropy).toFixed(3),
+		lengthDelta: +(genMeanLength - lexiconStats.meanLength).toFixed(2),
+		entropyDelta: +(genEntropy - lexiconStats.graphEntropy).toFixed(3),
 		genMeanLength: +genMeanLength.toFixed(2),
-		corpusMeanLength: +corpusStats.meanLength.toFixed(2),
+		lexiconMeanLength: +lexiconStats.meanLength.toFixed(2),
 		genEntropy: +genEntropy.toFixed(3),
-		corpusEntropy: +corpusStats.graphEntropy.toFixed(3),
+		lexiconEntropy: +lexiconStats.graphEntropy.toFixed(3),
+	};
+}
+
+// ── Voynich-like false-positive controls ─────────────────────────────────────
+
+/**
+ * Order-2 Markov chain over glyph units (tokenize()), trained on every corpus
+ * token: meaningless words with the manuscript's local glyph statistics.
+ * @param {Record<string, { count: number }>} wordIndex - word → corpus count
+ * @returns {Map<string, [string, number][]>} state "a\u0000b" → weighted next units ('$' = word end)
+ */
+export function trainMarkov2(wordIndex) {
+	/** @type {Map<string, Map<string, number>>} */
+	const counts = new Map();
+	for (const [word, { count }] of Object.entries(wordIndex)) {
+		const seq = ['^', '^', ...tokenize(word), '$'];
+		for (let i = 2; i < seq.length; i++) {
+			const key = `${seq[i - 2]}\u0000${seq[i - 1]}`;
+			let next = counts.get(key);
+			if (!next) counts.set(key, (next = new Map()));
+			next.set(seq[i], (next.get(seq[i]) ?? 0) + count);
+		}
+	}
+	return new Map([...counts].map(([key, next]) => [key, [...next]]));
+}
+
+/**
+ * @param {Map<string, [string, number][]>} model - from trainMarkov2()
+ * @param {() => number} [rng]
+ */
+export function generateMarkov2Word(model, rng = Math.random) {
+	let a = '^', b = '^', word = '';
+	for (let n = 0; n < 16; n++) {
+		const next = weightedChoice(/** @type {[string, number][]} */ (model.get(`${a}\u0000${b}`)), rng);
+		if (next === '$') break;
+		word += next;
+		a = b;
+		b = next;
+	}
+	return word;
+}
+
+/**
+ * Mean, SD (population), min and max of per-run false-positive rates.
+ * @param {number[]} rates
+ */
+function rateSummary(rates) {
+	const mean = rates.reduce((a, b) => a + b, 0) / rates.length;
+	const sd   = Math.sqrt(rates.map(r => (r - mean) ** 2).reduce((a, b) => a + b, 0) / rates.length);
+	return { mean, sd, min: Math.min(...rates), max: Math.max(...rates) };
+}
+
+/**
+ * The false-positive protocol on words from any source: as in runProtocol,
+ * lexicon entries are redrawn (GPA-1), the rest go through analyzeWord.
+ * lexiconShare reports how many first draws were lexicon entries — the part
+ * of a source's words the redraw hides.
+ * @param {() => string} draw
+ * @param {{ eva: string }[]} lexicon
+ * @param {number} wordCount
+ * @param {number} runCount
+ * @returns {{ mean: number, sd: number, min: number, max: number, rates: number[], lexiconShare: number }}
+ */
+export function runSourceProtocol(draw, lexicon, wordCount, runCount) {
+	const evaSet = new Set(lexicon.map(e => e.eva));
+	let lexiconFirst = 0;
+	const rates = Array.from({ length: runCount }, () => {
+		const words = Array.from({ length: wordCount }, () => {
+			let word = draw(), i = 1;
+			if (evaSet.has(word)) lexiconFirst++;
+			while (i < 30 && (!word || evaSet.has(word))) { word = draw(); i++; }
+			return analyzeWord(word, lexicon);
+		});
+		return computeRunStats(words).fpRate;
+	});
+	return { ...rateSummary(rates), rates, lexiconShare: lexiconFirst / (wordCount * runCount) * 100 };
+}
+
+/**
+ * Voynich-like controls next to the generator: order-2 Markov text trained on
+ * the corpus, and Naibbe ciphertext of a Latin plaintext. Each control draws
+ * from its own RNG stream derived from the protocol seed.
+ * @param {{ eva: string }[]} lexicon
+ * @param {Record<string, { count: number }>} wordIndex - corpus word counts (Markov training)
+ * @param {string[]} naibbeTokens
+ * @param {number} wordCount
+ * @param {number} runCount
+ * @param {number} seed
+ */
+export function runControlProtocols(lexicon, wordIndex, naibbeTokens, wordCount, runCount, seed) {
+	const markov = trainMarkov2(wordIndex);
+	const rngMarkov = createRng(seed + 1);
+	const rngNaibbe = createRng(seed + 2);
+	const rngGenerator = createRng(seed + 3);
+	const evaSet = new Set(lexicon.map(e => e.eva));
+	const draws = wordCount * runCount;
+	let generatorHits = 0;
+	for (let i = 0; i < draws; i++) if (evaSet.has(generateWord(rngGenerator))) generatorHits++;
+	return {
+		markov: runSourceProtocol(() => generateMarkov2Word(markov, rngMarkov), lexicon, wordCount, runCount),
+		naibbe: runSourceProtocol(() => naibbeTokens[Math.floor(rngNaibbe() * naibbeTokens.length)], lexicon, wordCount, runCount),
+		generatorLexiconShare: generatorHits / draws * 100,
 	};
 }
 
@@ -512,11 +616,7 @@ export function runProtocol(lexicon, wordCount = 50, runCount = 10, seed = null)
 		const { H: graphH_raw } = computeGraphemeEntropy(rawUnfiltered);
 		return { run: i + 1, total, fpRate, passed, lexhits, capped, invalid, d1count, d2count, graphH, graphH2, wordH, graphH_raw, words: rawWords };
 	});
-	const rates = allRuns.map(r => r.fpRate);
-	const mean  = rates.reduce((a, b) => a + b, 0) / rates.length;
-	const sd    = Math.sqrt(rates.map(r => (r - mean) ** 2).reduce((a, b) => a + b, 0) / rates.length);
-	const min   = Math.min(...rates);
-	const max   = Math.max(...rates);
+	const { mean, sd, min, max } = rateSummary(allRuns.map(r => r.fpRate));
 	const meanGraphH     = +(allRuns.reduce((a, r) => a + r.graphH, 0) / allRuns.length).toFixed(3);
 	const meanGraphH2    = +(allRuns.reduce((a, r) => a + r.graphH2, 0) / allRuns.length).toFixed(3);
 	const meanGraphH_raw = +(allRuns.reduce((a, r) => a + r.graphH_raw, 0) / allRuns.length).toFixed(3);

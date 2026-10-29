@@ -1,0 +1,279 @@
+{
+ "cipher_tokens_measured": 34000,
+ "decision_rule": "Per metric d = |model - Voynich|. Hebrew CLOSER if max(d_Heb) < min(d_Lat) over the 10 seeds, FARTHER if min(d_Heb) > max(d_Lat), else TIE. Primary pair: hebrew_mishnah vs latin_pliny. Hebrew clearly WORSE: farther on >=4 of 6 metrics and closer on <=1. Clearly BETTER: closer on >=4 and farther on <=1. Otherwise EQUIVALENT (statistics do not identify the plaintext language). Robustness pair hebrew_mishneh_torah vs italian_dante: reported; a verdict counts as robust only if both pairs agree.",
+ "hebrew_freq_rank": [
+  [
+   "ו",
+   0.1096
+  ],
+  [
+   "י",
+   0.1029
+  ],
+  [
+   "מ",
+   0.0897
+  ],
+  [
+   "א",
+   0.0749
+  ],
+  [
+   "ה",
+   0.0735
+  ],
+  [
+   "ל",
+   0.07
+  ],
+  [
+   "ר",
+   0.0697
+  ],
+  [
+   "נ",
+   0.0575
+  ],
+  [
+   "ש",
+   0.057
+  ],
+  [
+   "ב",
+   0.0523
+  ],
+  [
+   "ת",
+   0.0446
+  ],
+  [
+   "ע",
+   0.0395
+  ],
+  [
+   "כ",
+   0.0301
+  ],
+  [
+   "ד",
+   0.023
+  ],
+  [
+   "ח",
+   0.0229
+  ],
+  [
+   "פ",
+   0.018
+  ],
+  [
+   "ק",
+   0.0161
+  ],
+  [
+   "צ",
+   0.0111
+  ],
+  [
+   "ז",
+   0.0109
+  ],
+  [
+   "ס",
+   0.0094
+  ],
+  [
+   "ט",
+   0.0094
+  ],
+  [
+   "ג",
+   0.0079
+  ]
+ ],
+ "hebrew_to_latin_slot": {
+  "א": "u",
+  "ב": "m",
+  "ג": "y",
+  "ד": "p",
+  "ה": "t",
+  "ו": "i",
+  "ז": "f",
+  "ח": "q",
+  "ט": "h",
+  "י": "e",
+  "כ": "d",
+  "ל": "r",
+  "מ": "a",
+  "נ": "n",
+  "ס": "x",
+  "ע": "l",
+  "פ": "b",
+  "צ": "g",
+  "ק": "v",
+  "ר": "s",
+  "ש": "o",
+  "ת": "c"
+ },
+ "implementation": "Naibbe v1 (naibbe.py): 52-card deck per line, RESPACING 17, unigram-collision retry",
+ "latin_freq_rank": [
+  [
+   "i",
+   0.1169
+  ],
+  [
+   "e",
+   0.1099
+  ],
+  [
+   "a",
+   0.0997
+  ],
+  [
+   "u",
+   0.0787
+  ],
+  [
+   "t",
+   0.0755
+  ],
+  [
+   "r",
+   0.071
+  ],
+  [
+   "s",
+   0.07
+  ],
+  [
+   "n",
+   0.0642
+  ],
+  [
+   "o",
+   0.0536
+  ],
+  [
+   "m",
+   0.0492
+  ],
+  [
+   "c",
+   0.0428
+  ],
+  [
+   "l",
+   0.0344
+  ],
+  [
+   "d",
+   0.0273
+  ],
+  [
+   "p",
+   0.0246
+  ],
+  [
+   "q",
+   0.0162
+  ],
+  [
+   "b",
+   0.0151
+  ],
+  [
+   "v",
+   0.0119
+  ],
+  [
+   "g",
+   0.0118
+  ],
+  [
+   "f",
+   0.0116
+  ],
+  [
+   "x",
+   0.0079
+  ],
+  [
+   "h",
+   0.0065
+  ],
+  [
+   "y",
+   0.0012
+  ],
+  [
+   "z",
+   0.0001
+  ]
+ ],
+ "latin_slot_unused": [
+  "z"
+ ],
+ "line_length_letters": 50,
+ "metrics": [
+  "H1",
+  "H2",
+  "posMI",
+  "zipf_alpha",
+  "hapax_share",
+  "mean_len"
+ ],
+ "metrics_sha256": "294dd1ff7b9ffd24d7a04488dab1f69f0daa9a93a61841724ea9cdfff3c4927a",
+ "mishnah_tractates_in_order": [
+  "Berakhot",
+  "Peah",
+  "Demai",
+  "Kilayim",
+  "Sheviit",
+  "Terumot",
+  "Maasrot",
+  "Maaser_Sheni",
+  "Challah",
+  "Orlah",
+  "Bikkurim",
+  "Shabbat",
+  "Eruvin",
+  "Pesachim",
+  "Shekalim",
+  "Yoma",
+  "Sukkah"
+ ],
+ "mishneh_torah_books_used": [
+  "Foundations_of_the_Torah",
+  "Human_Dispositions"
+ ],
+ "n_letters_per_plaintext": 52641,
+ "naibbe_core_sha256": "aa12a1cf5bf536d4838b4dd53b4961fb28da0c35bd1e2d16a4236d685ca3f61b",
+ "plaintexts": {
+  "hebrew_mishnah": {
+   "sha256": "30f099e232cc2d7fb605977a042f6dc55590dc0b16d0185c0fb5d47e8f7867f1"
+  },
+  "hebrew_mishneh_torah": {
+   "sha256": "e33c8ab5c38de2df85162e8d847e3e05a4bb224ec0e666ea3acb381fd832cb99"
+  },
+  "italian_dante": {
+   "sha256": "fb78162b755d2f3a611fdbe9b71f0ed9008b238845f3c639360fa4473f5a0b4a"
+  },
+  "latin_pliny": {
+   "sha256": "c90697d4148841ff266cdae8dedb0094cd62a8f9d9ded399bf0a6ad120ff7e4c"
+  }
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "tables_sha256": "4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec",
+ "voynich_reference": "consensus tokens (/api/lexicon/frequencies, 39,144), 10 random subsamples of 34,000 (seeds 0-9), mean per metric"
+}

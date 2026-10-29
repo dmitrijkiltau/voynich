@@ -16,10 +16,11 @@ Measurement levels
 
 Reference: WLC (openscriptures/morphhb, OSIS-XML), Hebrew and Aramaic
 sections separated via the morph attribute (H.../A...), same source and
-same `<w>`-parsing approach as op1_length_test.py. "Vocalized" = consonants
-+ all combining marks in the WLC file (niqqud AND cantillation, following
-the existing NIQQUD range \\u0591-\\u05C7 used throughout this toolkit).
-"Unvocalized" = consonants only.
+same `<w>`-parsing approach as op1_length_test.py. Three WLC variants:
+"vocalized" (the headline value) = consonants + true vowel points only
+(niqqud, NIQQUD_ONLY), cantillation excluded; "full" = consonants + all
+combining marks \\u0591-\\u05C7 (niqqud AND cantillation, the NIQQUD range of
+op1_length_test.py), reported separately; "unvocalized" = consonants only.
 
 Extended corpora (Mishneh Torah, Targum Onkelos vocalized and unvocalized,
 Arabic in Arabic and Hebrew script, medieval Latin, Hawaiian, Naibbe

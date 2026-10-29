@@ -7,6 +7,10 @@ For a given EVA token, generates all plausible readings via prefix/suffix
 stripping + lexicon lookup, scores them, and reports the dominant candidate
 together with ambiguity metrics (TopGap, candidateCount).
 
+Not canonical: the app's CUT (voynich-svelte cut.utils.js, /api/cut) is. This
+script is a more permissive, independent checker; compare the two with
+cut_parity.py.
+
 Phase 1 requires only the project lexicon (loaded via lexicon_source.py from
 /api/lexicon?raw=true). Phase 2 (generative CUT) additionally requires a grapheme
 table EVA → Hebrew.

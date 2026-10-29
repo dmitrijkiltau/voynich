@@ -79,4 +79,28 @@ export const OPEN_PROBLEMS = [
     hypothesis: 'Satelliten-Test widerlegt die Selbstzitat-Hypothese: seltene Beinahe-Zwillinge sind nicht an ihren Hub gebunden (Adjazenz-Bindung seltener Tokens 1,1 % vs. häufiger 5,9 %; nur 3 % der seltenen Mehrfach-Tokens ≥ 50 %-gebunden gegen 1 % Shuffle-Baseline, 0 % vollständig gebunden — keine Satellitenpopulation). Die Nachbar-Ähnlichkeit ist morphologische Adjazenz (Proklitika-Ketten wie `shol`→`dshol`, `chor`→`ychor`, `chy`→`kchy`, sowie Wurzelecho), kein generatives Selbstzitat-Artefakt. Einschränkung nach Abgleich mit OP-A: Für die initial-konfinierten Proklitikon-Formen (`ychor`, `dshol`, `qotchor`, `tchor`, `dshor` u. a.) gilt dies NICHT — die Positions-Konfinierung (siehe OP-A) weist sie als Randallograph-Kandidaten für merge/umwidmen aus, nicht als lexikalisch frei kombinierende Morpheme, und damit als OP-A-Fall statt als Substratbeleg. Für nicht-konfinierte Wurzelecho-/Adjazenzpaare bleibt die Aussage bestehen: sprachtypisch, stützt das Substrat eher als es zu widerlegen. Realer Rest (nur 26 % der Paare lösen sich in zwei distinkte Lesarten auf, darunter Ein-Galgen-Tausch-Paare wie `kshy`/`kchy`, `chor`/`cthor`) verschiebt sich zu OP5 (Exklusivität) als Kontrollmetrik.',
     status: 'geprüft/entlastet',
   },
+  {
+    id: 'OP15',
+    title: 'Lesungen nicht von Kontrollen unterscheidbar',
+    severity: 'hoch',
+    problem: 'Dieselbe Lesepipeline (Lexikon, CUT-Zerlegung, Wort-für-Wort-Glossen) liest sinnfreien Markov-2-Text aus Voynich-Glyphen und lateinischen Naibbe-Chiffretext fast genauso gut wie das Manuskript: sichere CUT-Lesungen 43,6 % bzw. 43,3 % gegenüber 45,2 %, Lexikontreffer 57,7 % bzw. 50,7 % gegenüber 59,0 %, mit überlappenden Konfidenzintervallen. Im Blindtest (30 Passagen, drei Bewertende, vorab festgelegte Regel) wirken die übersetzten Voynich-Passagen nicht zusammenhängender als übersetzter Markov-Text (Mittel 2,20 gegenüber 2,30; p = 0,68). Die Pipeline misst damit Ähnlichkeit zur Voynich-Wortoberfläche, nicht Bedeutung. Details: siehe Modellvergleich.',
+    hypothesis: 'Wort- und Satzlesungen gelten nicht als Beleg für das hebräische Lesemodell, solange sie die Kontrollen nicht klar übertreffen. Folio-Audits bleiben pausiert. Ein künftiger Test sollte mit festem, eingefrorenem Schlüssel zurückgehaltene Folios und Kontrolltexte dekodieren und die Ausgaben mit einem Sprachmodell der Zielsprache bewerten, statt mit wenigen menschlichen Bewertenden.',
+    status: 'geprüft/belastet',
+  },
+  {
+    id: 'OP16',
+    title: 'Hapax-Anteil und Zipf α von keinem Modell erklärt',
+    severity: 'hoch',
+    problem: 'Das Manuskript hat einen Hapax-Anteil von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Verbose Chiffren treffen H1, H2 und Positionsbindung mit jeder geprüften Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36–0,46 und α 0,90–0,95. Hebräisch über die Projekt-Zuordnung bleibt bei α 0,80–0,86, der Pseudowort-Generator trifft den Hapax-Anteil, liegt aber bei α 0,41. Kein Modell erreicht beide Werte zugleich. Details: siehe Modellvergleich.',
+    hypothesis: 'Vor weiteren Modellen ist zu prüfen, ob der hohe Hapax-Anteil echt ist: Messung nach Transkription, nur mit sicheren Lesungen und getrennt nach Currier A und B. Danach vorregistrierter Vergleich weiterer Mechanismen, die Einmalwörter erzeugen (Selbstzitat mit Mutation, Tabellen-und-Schablonen-Verfahren, freie Schreibvarianten), mit denselben sechs Kennzahlen.',
+    status: 'offen',
+  },
+  {
+    id: 'OP17',
+    title: 'Zeichenzuordnung erklärt Entropie und Positionsbindung nicht',
+    severity: 'hoch',
+    problem: 'Hebräischer und aramäischer Text, mit der projekteigenen Zuordnung ins EVA übertragen, erreicht H2 2,87–3,46 bit (Manuskript 2,12) und eine Positionsbindung von 0,19–0,41 (Manuskript 0,70), über 22 Varianten der offenen Tabellenentscheidungen. Die Zuordnung ist zudem unvollständig und nicht umkehrbar: ז und צ sowie mehrere Vokalzeichen fehlen, eine strikte Tabellenkodierung trifft nur 47 von 434 Lexikoneinträgen, und die Lesungen haben keine hebräische Buchstabenverteilung (ב, ג, ז, צ kommen im Lexikon nie vor). Rückwärts gelesen erben die Lesungen die Voynich-Struktur (H2 2,25 gegenüber 3,06–3,22 bei echtem Hebräisch mit gleich kleinem Wortschatz). Details: siehe Modellvergleich.',
+    hypothesis: 'Eine verbose Chiffre mit hebräischem Klartext erreicht die Voynich-Werte genauso gut wie mit lateinischem, die Entropie schließt eine hebräische Vorlage also nicht aus. Die bestehende Zuordnung erklärt sie aber nicht. Ein hebräisches Modell müsste ein vollständiges, umkehrbares Kodierungsverfahren angeben und als eigenen Test einfrieren.',
+    status: 'geprüft/belastet',
+  },
 ];

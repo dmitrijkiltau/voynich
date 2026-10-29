@@ -8,6 +8,7 @@ export const EXPLORE_MORE_CONTENT = {
   de: {
     title: 'Weiterführende Bereiche',
     tiles: [
+      { label: 'Modellvergleich', href: linkFor('de', '/validierung?check=model-comparison') },
       { label: 'Lexikon', href: linkFor('de', '/lexikon') },
       { label: 'Grammatikregeln', href: linkFor('de', '/grammatik') },
       { label: 'Folio-Register', href: linkFor('de', '/folios') },
@@ -19,6 +20,7 @@ export const EXPLORE_MORE_CONTENT = {
   en: {
     title: 'Explore further',
     tiles: [
+      { label: 'Model comparison', href: linkFor('en', '/validation?check=model-comparison') },
       { label: 'Lexicon', href: linkFor('en', '/lexicon') },
       { label: 'Grammar rules', href: linkFor('en', '/grammar') },
       { label: 'Folio register', href: linkFor('en', '/folios') },

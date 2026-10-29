@@ -1,71 +1,82 @@
 import { linkFor } from '$lib/i18n/link.js';
+import { MODELS, TEST_REGISTER } from '$lib/components/sections/validierung/model-comparison.data.js';
+
+const MODEL_COUNT = String(MODELS.length - 1);
+const TEST_COUNT = String(TEST_REGISTER.length);
+const PREREGISTERED = TEST_REGISTER.filter((t) => t.preregistered).length;
+const HAPAX = /** @type {number} */ (MODELS[0].values.hapax);
+
+/**
+ * @typedef {typeof import('$lib').STATS} Stats
+ * @typedef {Object} Kpi
+ * @property {string} href
+ * @property {string | ((s: Stats) => string)} value
+ * @property {string} label
+ * @property {string | ((s: Stats) => string)} meta
+ * @property {(s: Stats) => string} [metaTitle] - tooltip on the meta line
+ */
 
 /**
  * Bilingual stats-bar content for the homepage. Resolve via
  * {@link statsBarContent}.
+ * @type {Record<'de'|'en', { title: string, kpis: Kpi[] }>}
  */
 export const STATS_BAR_CONTENT = {
   de: {
-    title: 'Das Entzifferungssystem in Zahlen',
+    title: 'Der Forschungsstand in Zahlen',
     kpis: [
       {
+        href: linkFor('de', '/validierung?check=model-comparison'),
+        value: MODEL_COUNT,
+        label: 'Modellvarianten',
+        meta: 'gemessen mit denselben sechs Kennzahlen wie das Manuskript',
+      },
+      {
+        href: linkFor('de', '/validierung?check=model-comparison'),
+        value: TEST_COUNT,
+        label: 'Kontrollierte Tests',
+        meta: `${PREREGISTERED} davon vorregistriert`,
+      },
+      {
+        href: linkFor('de', '/validierung?check=model-comparison'),
+        value: HAPAX.toLocaleString('de', { minimumFractionDigits: 3 }),
+        label: 'Hapax-Anteil des Manuskripts',
+        meta: 'von keinem Modell zusammen mit Zipf α erreicht',
+      },
+      {
         href: linkFor('de', '/lexikon'),
-        value: (/** @type {{ lexicon: number }} */ s) => String(s.lexicon),
-        label: 'Bestätigte Lexeme',
-        meta: '★★★ oder höher · Multi-Folio-attestiert',
-      },
-      {
-        href: linkFor('de', '/grammatik'),
-        value: (/** @type {{ validatedRules: number }} */ s) => String(s.validatedRules),
-        label: 'Grammatikregeln',
-        meta: (/** @type {{ validatedRules: number, rules: number }} */ s) =>
-          `${s.validatedRules} validiert · + ${s.rules - s.validatedRules} Kandidaten`,
-      },
-      {
-        href: linkFor('de', '/validierung?check=backwards-test'),
-        value: (/** @type {{ backtest: string }} */ s) => s.backtest,
-        label: 'Rückwärtstest Typ I',
-        meta: '10 / 10 · Genuine Prä-Analyse-Vorhersagen',
-      },
-      {
-        href: linkFor('de', '/validierung?check=backwards-test'),
-        value: '0',
-        label: 'Falsch-Positive',
-        meta: (/** @type {{ backtestTotal: string }} */ s) => `${s.backtestTotal} kontrollierte Rückwärtstests`,
-        metaTitle: (/** @type {{ gibberishRate: string }} */ s) =>
-          `Wert aus dem Rückwärtstest-Protokoll (Typ I + II), nicht aus dem GibberishTest — dieser ist eine separate Metrik mit eigenem Testwert (${s.gibberishRate}).`,
+        value: (s) => String(s.lexicon),
+        label: 'Lexikoneinträge',
+        meta: 'hebräisches Lesemodell · gegen Kontrollen nicht bestätigt',
       },
     ],
   },
   en: {
-    title: 'The decipherment system in numbers',
+    title: 'The state of research in numbers',
     kpis: [
       {
+        href: linkFor('en', '/validation?check=model-comparison'),
+        value: MODEL_COUNT,
+        label: 'Model variants',
+        meta: 'measured with the same six statistics as the manuscript',
+      },
+      {
+        href: linkFor('en', '/validation?check=model-comparison'),
+        value: TEST_COUNT,
+        label: 'Controlled tests',
+        meta: `${PREREGISTERED} of them pre-registered`,
+      },
+      {
+        href: linkFor('en', '/validation?check=model-comparison'),
+        value: HAPAX.toLocaleString('en', { minimumFractionDigits: 3 }),
+        label: 'Hapax share of the manuscript',
+        meta: 'not reached by any model together with Zipf α',
+      },
+      {
         href: linkFor('en', '/lexicon'),
-        value: (/** @type {{ lexicon: number }} */ s) => String(s.lexicon),
-        label: 'Confirmed lexemes',
-        meta: '★★★ or higher · attested across multiple folios',
-      },
-      {
-        href: linkFor('en', '/grammar'),
-        value: (/** @type {{ validatedRules: number }} */ s) => String(s.validatedRules),
-        label: 'Grammar rules',
-        meta: (/** @type {{ validatedRules: number, rules: number }} */ s) =>
-          `${s.validatedRules} validated · + ${s.rules - s.validatedRules} candidates`,
-      },
-      {
-        href: linkFor('en', '/validation?check=backwards-test'),
-        value: (/** @type {{ backtest: string }} */ s) => s.backtest,
-        label: 'Backward test type I',
-        meta: '10 / 10 · genuine pre-analysis predictions',
-      },
-      {
-        href: linkFor('en', '/validation?check=backwards-test'),
-        value: '0',
-        label: 'False positives',
-        meta: (/** @type {{ backtestTotal: string }} */ s) => `${s.backtestTotal} controlled backward tests`,
-        metaTitle: (/** @type {{ gibberishRate: string }} */ s) =>
-          `Value from the backward-test protocol (type I + II), not from the GibberishTest — that is a separate metric with its own test value (${s.gibberishRate}).`,
+        value: (s) => String(s.lexicon),
+        label: 'Lexicon entries',
+        meta: 'Hebrew reading model · not confirmed against controls',
       },
     ],
   },

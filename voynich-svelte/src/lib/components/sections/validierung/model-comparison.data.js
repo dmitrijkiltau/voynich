@@ -1,0 +1,113 @@
+// Model comparison: every candidate model for how the Voynich text came about,
+// measured with the same six statistics as the manuscript. Static results of
+// the controlled tests of 28.10.2026 (verbose cipher with several plaintexts,
+// Hebrew through the project mapping, word- and sentence-level reading tests);
+// not derivable from the folio data, hence stored as data constants. Labels
+// and prose live in model-comparison.content.js.
+
+/**
+ * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
+ * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reference'} TestId
+ *
+ * @typedef {Object} ModelRow
+ * @property {string} id
+ * @property {ModelFamily} family
+ * @property {TestId} test - the test the values come from
+ * @property {Record<MetricId, number | null>} values - null = not measured
+ *
+ * @typedef {'cutConfident'|'lexiconHit'|'coherence'|'realText'} ReadingMetricId
+ * @typedef {'voynich'|'markov'|'naibbe'|'generator'|'shuffle'|'random'} ReadingTextId
+ *
+ * @typedef {Object} RegisteredTest
+ * @property {Exclude<TestId, 'reference'>} id
+ * @property {string} date - ISO date of the run
+ * @property {boolean} preregistered - decision rule fixed before the run
+ * @property {string} [hash] - SHA-256 of the frozen design (first 8 hex digits)
+ * @property {'against'|'undecided'} verdict - for the Hebrew reading model
+ */
+
+/** Metric order and display precision. @type {Array<{ id: MetricId, digits: number }>} */
+export const METRICS = [
+	{ id: 'h1', digits: 3 },
+	{ id: 'h2', digits: 3 },
+	{ id: 'posMI', digits: 3 },
+	{ id: 'alpha', digits: 3 },
+	{ id: 'hapax', digits: 3 },
+	{ id: 'meanLen', digits: 2 },
+];
+
+/**
+ * Model rows, manuscript first. The Voynich reference is the mean of ten
+ * random 34,000-token samples of the consensus corpus; cipher rows are means
+ * over ten seeds of the first 34,000 cipher tokens.
+ * @type {ModelRow[]}
+ */
+export const MODELS = [
+	{ id: 'voynich', family: 'manuscript', test: 'naibbe-hebrew', values: { h1: 3.863, h2: 2.116, posMI: 0.696, alpha: 1.011, hapax: 0.669, meanLen: 4.997 } },
+
+	{ id: 'cipher-latin-pliny', family: 'cipher', test: 'naibbe-hebrew', values: { h1: 3.867, h2: 2.007, posMI: 0.689, alpha: 0.913, hapax: 0.413, meanLen: 5.239 } },
+	{ id: 'cipher-hebrew-mishnah', family: 'cipher', test: 'naibbe-hebrew', values: { h1: 3.866, h2: 2.030, posMI: 0.684, alpha: 0.943, hapax: 0.464, meanLen: 5.274 } },
+	{ id: 'cipher-hebrew-mishneh-torah', family: 'cipher', test: 'naibbe-hebrew', values: { h1: 3.864, h2: 2.018, posMI: 0.688, alpha: 0.930, hapax: 0.456, meanLen: 5.261 } },
+	{ id: 'cipher-italian-dante', family: 'cipher', test: 'naibbe-hebrew', values: { h1: 3.864, h2: 2.018, posMI: 0.678, alpha: 0.897, hapax: 0.361, meanLen: 5.223 } },
+	{ id: 'cipher-hebrew-genesis', family: 'cipher', test: 'naibbe-genesis', values: { h1: 3.866, h2: 2.010, posMI: 0.699, alpha: 0.936, hapax: 0.451, meanLen: 5.272 } },
+	{ id: 'cipher-latin-genesis', family: 'cipher', test: 'naibbe-genesis', values: { h1: 3.865, h2: 2.001, posMI: 0.696, alpha: 0.918, hapax: 0.409, meanLen: 5.242 } },
+	{ id: 'cipher-german-genesis', family: 'cipher', test: 'naibbe-genesis', values: { h1: 3.839, h2: 1.977, posMI: 0.683, alpha: 0.947, hapax: 0.430, meanLen: 5.405 } },
+
+	{ id: 'mapping-table-wlc', family: 'mapping', test: 'encoding', values: { h1: 3.829, h2: 3.162, posMI: 0.260, alpha: 0.802, hapax: 0.654, meanLen: 6.38 } },
+	{ id: 'mapping-lexicon-wlc', family: 'mapping', test: 'encoding', values: { h1: 3.984, h2: 3.231, posMI: 0.262, alpha: 0.817, hapax: 0.634, meanLen: 4.75 } },
+	{ id: 'mapping-lexicon-onkelos', family: 'mapping', test: 'encoding', values: { h1: 4.010, h2: 3.152, posMI: 0.263, alpha: 0.852, hapax: 0.554, meanLen: 4.93 } },
+	{ id: 'mapping-lexicon-mishneh-torah', family: 'mapping', test: 'encoding', values: { h1: 3.847, h2: 3.049, posMI: 0.372, alpha: 0.859, hapax: 0.569, meanLen: 4.32 } },
+
+	{ id: 'plaintext-wlc-unvocalized', family: 'plaintext', test: 'encoding', values: { h1: 4.232, h2: 3.896, posMI: 0.265, alpha: 0.816, hapax: 0.621, meanLen: 3.92 } },
+	{ id: 'plaintext-wlc-niqqud', family: 'plaintext', test: 'encoding', values: { h1: 4.833, h2: 3.338, posMI: 0.376, alpha: 0.802, hapax: 0.698, meanLen: 7.31 } },
+
+	{ id: 'control-generator', family: 'control', test: 'reference', values: { h1: 3.811, h2: 2.451, posMI: null, alpha: 0.405, hapax: 0.691, meanLen: 6.51 } },
+];
+
+/** Family order in the table. @type {ModelFamily[]} */
+export const FAMILIES = ['manuscript', 'cipher', 'mapping', 'plaintext', 'control'];
+
+/** Text order in the reading-test table. @type {ReadingTextId[]} */
+export const READING_TEXTS = ['voynich', 'markov', 'naibbe', 'generator', 'shuffle', 'random'];
+
+/**
+ * The same reading pipeline (lexicon lookup, CUT decomposition, word-by-word
+ * glosses) applied to the manuscript and to texts without a Hebrew message.
+ * Percentages of tokens (cutConfident, lexiconHit, realText) or mean rating
+ * 1–5 (coherence); null = not part of that test.
+ * @type {Array<{ id: ReadingMetricId, test: TestId, unit: '%' | '', digits: number, values: Record<ReadingTextId, number | null> }>}
+ */
+export const READING_TESTS = [
+	{ id: 'cutConfident', test: 'method-step1', unit: '%', digits: 1, values: { voynich: 45.2, markov: 43.6, naibbe: 43.3, generator: 15.7, shuffle: 13.1, random: 7.0 } },
+	{ id: 'lexiconHit', test: 'method-step1', unit: '%', digits: 1, values: { voynich: 59.0, markov: 57.7, naibbe: 50.7, generator: 4.2, shuffle: 12.3, random: 5.0 } },
+	{ id: 'coherence', test: 'blind-coherence', unit: '', digits: 2, values: { voynich: 2.20, markov: 2.30, naibbe: 1.97, generator: null, shuffle: null, random: null } },
+	{ id: 'realText', test: 'blind-coherence', unit: '%', digits: 0, values: { voynich: 23, markov: 10, naibbe: 7, generator: null, shuffle: null, random: null } },
+];
+
+/** Controlled tests behind the comparison, in the order they were run. @type {RegisteredTest[]} */
+export const TEST_REGISTER = [
+	{ id: 'encoding', date: '2026-10-28', preregistered: false, verdict: 'against' },
+	{ id: 'method-step1', date: '2026-10-28', preregistered: false, verdict: 'against' },
+	{ id: 'blind-coherence', date: '2026-10-28', preregistered: true, verdict: 'against' },
+	{ id: 'naibbe-hebrew', date: '2026-10-28', preregistered: true, hash: 'a2a07257', verdict: 'undecided' },
+	{ id: 'naibbe-genesis', date: '2026-10-28', preregistered: true, hash: 'e4d92f8f', verdict: 'undecided' },
+];
+
+/**
+ * Non-manuscript model closest to the manuscript on one metric.
+ * @param {MetricId} metric
+ * @returns {ModelRow | undefined}
+ */
+export function closestModel(metric) {
+	const target = MODELS[0].values[metric];
+	if (target == null) return undefined;
+	/** @type {ModelRow | undefined} */
+	let best;
+	for (const m of MODELS.slice(1)) {
+		const v = m.values[metric];
+		if (v == null) continue;
+		if (!best || Math.abs(v - target) < Math.abs(/** @type {number} */ (best.values[metric]) - target)) best = m;
+	}
+	return best;
+}

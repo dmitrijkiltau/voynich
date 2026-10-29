@@ -1,0 +1,301 @@
+{
+ "V_voynich": {
+  "CUT coverage (>=1 reading)": [
+   70.3,
+   68.4,
+   72.4
+  ],
+  "CUT confident (TopGap>20)": [
+   45.2,
+   43.0,
+   47.5
+  ],
+  "CUT top reading on lexicon root": [
+   70.3,
+   68.4,
+   72.4
+  ],
+  "lexicon direct hit": [
+   48.2,
+   46.1,
+   50.5
+  ],
+  "APP lexicon lookup": [
+   59.0,
+   57.0,
+   61.3
+  ],
+  "APP R40 pass (non-lexicon)": [
+   0.2,
+   0.1,
+   0.5
+  ],
+  "APP lookup or R40 pass": [
+   59.2,
+   57.2,
+   61.6
+  ],
+  "APP R41 valid": [
+   79.8,
+   78.1,
+   81.5
+  ],
+  "CUT exclusivity (of readable)": 70.7,
+  "CUT classes": {
+   "ECHT": 412,
+   "KONNEKTIV_FALLBACK": 69,
+   "EINDEUTIG": 837,
+   "OHNE_LESART": 593,
+   "GLOSSENGLEICH": 89
+  }
+ },
+ "N_naibbe": {
+  "CUT coverage (>=1 reading)": [
+   63.6,
+   61.5,
+   65.6
+  ],
+  "CUT confident (TopGap>20)": [
+   43.3,
+   41.1,
+   45.4
+  ],
+  "CUT top reading on lexicon root": [
+   63.4,
+   61.3,
+   65.3
+  ],
+  "lexicon direct hit": [
+   39.0,
+   37.0,
+   41.2
+  ],
+  "APP lexicon lookup": [
+   50.7,
+   48.5,
+   52.9
+  ],
+  "APP R40 pass (non-lexicon)": [
+   0.1,
+   0.0,
+   0.1
+  ],
+  "APP lookup or R40 pass": [
+   50.8,
+   48.6,
+   52.9
+  ],
+  "APP R41 valid": [
+   81.8,
+   80.1,
+   83.4
+  ],
+  "CUT exclusivity (of readable)": 75.9,
+  "CUT classes": {
+   "EINDEUTIG": 791,
+   "GLOSSENGLEICH": 98,
+   "ECHT": 307,
+   "OHNE_LESART": 727,
+   "KONNEKTIV_FALLBACK": 77
+  }
+ },
+ "G_generator": {
+  "CUT coverage (>=1 reading)": [
+   19.2,
+   17.5,
+   20.9
+  ],
+  "CUT confident (TopGap>20)": [
+   15.7,
+   14.2,
+   17.2
+  ],
+  "CUT top reading on lexicon root": [
+   19.1,
+   17.4,
+   20.8
+  ],
+  "lexicon direct hit": [
+   0.1,
+   0.0,
+   0.1
+  ],
+  "APP lexicon lookup": [
+   4.2,
+   3.5,
+   5.1
+  ],
+  "APP R40 pass (non-lexicon)": [
+   0.8,
+   0.5,
+   1.3
+  ],
+  "APP lookup or R40 pass": [
+   5.1,
+   4.2,
+   6.0
+  ],
+  "APP R41 valid": [
+   38.1,
+   36.0,
+   40.2
+  ],
+  "CUT exclusivity (of readable)": 71.9,
+  "CUT classes": {
+   "OHNE_LESART": 1616,
+   "EINDEUTIG": 261,
+   "ECHT": 108,
+   "GLOSSENGLEICH": 11,
+   "KONNEKTIV_FALLBACK": 4
+  }
+ },
+ "S_glyphshuffle": {
+  "CUT coverage (>=1 reading)": [
+   17.1,
+   15.4,
+   18.7
+  ],
+  "CUT confident (TopGap>20)": [
+   13.1,
+   11.7,
+   14.7
+  ],
+  "CUT top reading on lexicon root": [
+   17.1,
+   15.4,
+   18.7
+  ],
+  "lexicon direct hit": [
+   10.7,
+   9.3,
+   12.2
+  ],
+  "APP lexicon lookup": [
+   12.3,
+   10.9,
+   13.9
+  ],
+  "APP R40 pass (non-lexicon)": [
+   0.6,
+   0.2,
+   0.9
+  ],
+  "APP lookup or R40 pass": [
+   12.9,
+   11.4,
+   14.5
+  ],
+  "APP R41 valid": [
+   59.8,
+   57.7,
+   61.9
+  ],
+  "CUT exclusivity (of readable)": 77.1,
+  "CUT classes": {
+   "OHNE_LESART": 1659,
+   "ECHT": 78,
+   "EINDEUTIG": 243,
+   "GLOSSENGLEICH": 19,
+   "KONNEKTIV_FALLBACK": 1
+  }
+ },
+ "M_markov2": {
+  "CUT coverage (>=1 reading)": [
+   67.2,
+   65.0,
+   69.0
+  ],
+  "CUT confident (TopGap>20)": [
+   43.6,
+   41.5,
+   45.8
+  ],
+  "CUT top reading on lexicon root": [
+   67.1,
+   65.0,
+   69.0
+  ],
+  "lexicon direct hit": [
+   48.9,
+   46.7,
+   51.0
+  ],
+  "APP lexicon lookup": [
+   57.7,
+   55.5,
+   59.7
+  ],
+  "APP R40 pass (non-lexicon)": [
+   1.2,
+   0.8,
+   1.8
+  ],
+  "APP lookup or R40 pass": [
+   59.0,
+   56.8,
+   61.0
+  ],
+  "APP R41 valid": [
+   80.2,
+   78.3,
+   81.8
+  ],
+  "CUT exclusivity (of readable)": 71.3,
+  "CUT classes": {
+   "EINDEUTIG": 807,
+   "ECHT": 386,
+   "OHNE_LESART": 657,
+   "KONNEKTIV_FALLBACK": 46,
+   "GLOSSENGLEICH": 104
+  }
+ },
+ "U_unigram": {
+  "CUT coverage (>=1 reading)": [
+   8.3,
+   7.1,
+   9.6
+  ],
+  "CUT confident (TopGap>20)": [
+   7.0,
+   5.9,
+   8.2
+  ],
+  "CUT top reading on lexicon root": [
+   8.3,
+   7.1,
+   9.6
+  ],
+  "lexicon direct hit": [
+   3.0,
+   2.3,
+   3.8
+  ],
+  "APP lexicon lookup": [
+   5.0,
+   4.1,
+   6.0
+  ],
+  "APP R40 pass (non-lexicon)": [
+   1.2,
+   0.8,
+   1.8
+  ],
+  "APP lookup or R40 pass": [
+   6.2,
+   5.2,
+   7.3
+  ],
+  "APP R41 valid": [
+   53.7,
+   51.4,
+   55.7
+  ],
+  "CUT exclusivity (of readable)": 84.9,
+  "CUT classes": {
+   "OHNE_LESART": 1834,
+   "EINDEUTIG": 132,
+   "ECHT": 25,
+   "GLOSSENGLEICH": 9
+  }
+ }
+}

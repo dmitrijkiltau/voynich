@@ -5,21 +5,21 @@ import { linkFor } from '$lib/i18n/link.js';
  */
 export const HERO_CONTENT = {
   de: {
-    title: 'Ein formales Framework zur Analyse des Voynich-Manuskripts',
-    introHtml: 'Das Voynich-Manuskript ist bis heute nicht entziffert. Dieses Projekt testet eine konkrete Hypothese: Mischna-Hebräisch mit jüdisch-aramäischen Lehnpartikeln, geschrieben in einem konsonantischen Alphabet mit Niqqud-Vokalzeichen.',
+    title: 'Das Voynich-Manuskript: Modelle im Vergleich',
+    introHtml: 'Das Voynich-Manuskript ist bis heute nicht entziffert. Dieses Projekt misst konkurrierende Erklärungen — verbose Chiffren mit verschiedenen Klartextsprachen, eine hebräische Lesung, sinnfreie Generatoren — mit denselben Kennzahlen wie das Manuskript und prüft jede Lesung gegen Kontrolltexte ohne Botschaft.',
     cmdPlaceholder: 'Folio (z. B. f4v), Lexem (z. B. aiin), Grammatikregel (z. B. R42)',
     ctas: [
-      { href: linkFor('de', '/validierung'), label: '→ Validierung ansehen', primary: true },
-      { href: linkFor('de', '/lexikon'), label: '→ Lexikon durchsuchen', primary: false },
+      { href: linkFor('de', '/validierung?check=model-comparison'), label: '→ Modellvergleich ansehen', primary: true },
+      { href: linkFor('de', '/validierung'), label: '→ Alle Prüfungen', primary: false },
     ],
   },
   en: {
-    title: 'A formal framework for analyzing the Voynich Manuscript',
-    introHtml: 'The Voynich Manuscript is still undeciphered. This project tests one concrete hypothesis: Mishnaic Hebrew with Judeo-Aramaic loan particles, written in a consonant alphabet with Niqqud vowel markings.',
+    title: 'The Voynich Manuscript: models compared',
+    introHtml: 'The Voynich Manuscript is still undeciphered. This project measures competing explanations — verbose ciphers with different plaintext languages, a Hebrew reading, meaningless generators — with the same statistics as the manuscript, and tests every reading against control texts that carry no message.',
     cmdPlaceholder: 'Folio (e.g. f4v), lexeme (e.g. aiin), grammar rule (e.g. R42)',
     ctas: [
-      { href: linkFor('en', '/validation'), label: '→ View validation', primary: true },
-      { href: linkFor('en', '/lexicon'), label: '→ Browse lexicon', primary: false },
+      { href: linkFor('en', '/validation?check=model-comparison'), label: '→ View model comparison', primary: true },
+      { href: linkFor('en', '/validation'), label: '→ All checks', primary: false },
     ],
   },
 };

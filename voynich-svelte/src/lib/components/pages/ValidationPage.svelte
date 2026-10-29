@@ -8,6 +8,7 @@
 	import ToolDossier from '$lib/components/ToolDossier.svelte';
 	import ToolPager from '$lib/components/ToolPager.svelte';
 	import ValidationBoard from '$lib/components/sections/validierung/ValidationBoard.svelte';
+	import ModelComparisonSection from '$lib/components/sections/validierung/ModelComparisonSection.svelte';
 	import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
 	import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
 	import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
@@ -24,6 +25,7 @@
 	import { op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
 	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 	import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
+	import { MODELS } from '$lib/components/sections/validierung/model-comparison.data.js';
 	import { WORD_LENGTH_CONTENT } from '$lib/components/sections/validierung/word-length.content.js';
 	import { SLOT_GRAMMAR_CONTENT } from '$lib/components/sections/validierung/slot-grammar.content.js';
 	import { ENTROPY_CONTENT } from '$lib/components/sections/validierung/entropy.content.js';
@@ -57,12 +59,15 @@
 	 */
 	function initialStatuses() {
 		const cut = op5Verdict(RELEASE_SNAPSHOT.cut.topGapMedian, RELEASE_SNAPSHOT.cut.sampleSize);
-		const gibberishRate = RELEASE_SNAPSHOT.gibberish.meanRate;
+		// The check's verdict follows the highest rate of generator and controls.
+		const gibberishRate = Math.max(RELEASE_SNAPSHOT.gibberish.meanRate, ...Object.values(RELEASE_SNAPSHOT.gibberish.controls));
 		const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
 		const edge = Number(STATS.edgeMergeCandidates);
 		const open = OPEN_PROBLEMS.filter((p) => p.status === 'offen').length;
+		const models = MODELS.length - 1;
 
 		return {
+			'model-comparison': { level: 'neutral', label: `${models}`, value: models, display: `${models}`, source: 'reference' },
 			'backwards-test': {
 				...verdict(backtestLevel(STATS.backtestPctI, STATS.backtestPctII)),
 				value: STATS.backtestPctI, display: `${STATS.backtestPctI} %`, source: 'data',
@@ -215,7 +220,8 @@
 			{/snippet}
 
 			<div class="val-sheet">
-				{#if activeId === 'backwards-test'}<BacktestSection onStatus={statusHandler('backwards-test')} />
+				{#if activeId === 'model-comparison'}<ModelComparisonSection />
+				{:else if activeId === 'backwards-test'}<BacktestSection onStatus={statusHandler('backwards-test')} />
 				{:else if activeId === 'cut'}<CutSection onStatus={statusHandler('cut')} />
 				{:else if activeId === 'gibberish'}<GibberishSection onStatus={statusHandler('gibberish')} />
 				{:else if activeId === 'segmentation'}<SegmentationSection onStatus={statusHandler('segmentation')} />

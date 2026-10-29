@@ -29,11 +29,36 @@ for (const mod of Object.values(_folioModules)) {
 	}
 }
 
+/** Seed of the size-matched Currier-B sample — fixed, so the series is stable across requests. */
+const MATCH_SEED = 1;
+
+/**
+ * Random token sample without replacement (partial Fisher–Yates).
+ * @param {string[]} words
+ * @param {number} n
+ * @param {number} seed
+ */
+function sampleTokens(words, n, seed) {
+	const pool = [...words];
+	const rng = createRng(seed);
+	for (let i = 0; i < n; i++) {
+		const j = i + Math.floor(rng() * (pool.length - i));
+		[pool[i], pool[j]] = [pool[j], pool[i]];
+	}
+	return pool.slice(0, n);
+}
+
+const WORDS_A = TOKENS.filter((t) => t.lang === 'A').map((t) => t.word);
+const WORDS_B = TOKENS.filter((t) => t.lang === 'B').map((t) => t.word);
+
 // The corpus is static per build, so the Voynich series are computed once.
+// α, type count and hapax share depend strongly on corpus size, so Currier B
+// (about twice as large as A) is also given as a sample of A's size.
 const VOYNICH = {
 	voynich: zipfStats(TOKENS.map((t) => t.word), TOP_WORDS),
-	voynichA: zipfStats(TOKENS.filter((t) => t.lang === 'A').map((t) => t.word), TOP_WORDS),
-	voynichB: zipfStats(TOKENS.filter((t) => t.lang === 'B').map((t) => t.word), TOP_WORDS),
+	voynichA: zipfStats(WORDS_A, TOP_WORDS),
+	voynichB: zipfStats(WORDS_B, TOP_WORDS),
+	voynichBMatched: zipfStats(sampleTokens(WORDS_B, Math.min(WORDS_A.length, WORDS_B.length), MATCH_SEED)),
 };
 
 /** @type {Map<number, ReturnType<typeof zipfStats>>} */
@@ -67,7 +92,7 @@ export function GET({ url }) {
 	return json({
 		version,
 		params: { seed },
-		meta: { fitMaxRank: FIT_MAX_RANK },
+		meta: { fitMaxRank: FIT_MAX_RANK, matchSeed: MATCH_SEED },
 		series: { ...VOYNICH, control: controlSeries(seed) },
 		reference: ZIPF_REFERENCE,
 		sources: SOURCES,

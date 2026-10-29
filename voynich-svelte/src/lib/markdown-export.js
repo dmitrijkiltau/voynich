@@ -400,9 +400,9 @@ export function generateMarkdown(locale = 'de') {
 
     h(3, L.genValidation);
     line();
-    s.push(tbl([L.colMetric, L.colGenerated, L.colCorpus, L.colDelta], [
-      [L.meanWordLength, r.genValidation.genMeanLength.toFixed(2), r.genValidation.corpusMeanLength.toFixed(2), `${r.genValidation.lengthDelta >= 0 ? '+' : ''}${r.genValidation.lengthDelta.toFixed(2)}`],
-      [L.hGrapheme, `${r.genValidation.genEntropy.toFixed(3)} bit`, `${r.genValidation.corpusEntropy.toFixed(3)} bit`, `${r.genValidation.entropyDelta >= 0 ? '+' : ''}${r.genValidation.entropyDelta.toFixed(3)} bit`],
+    s.push(tbl([L.colMetric, L.colGenerated, L.colLexicon, L.colDelta], [
+      [L.meanWordLength, r.genValidation.genMeanLength.toFixed(2), r.genValidation.lexiconMeanLength.toFixed(2), `${r.genValidation.lengthDelta >= 0 ? '+' : ''}${r.genValidation.lengthDelta.toFixed(2)}`],
+      [L.hGrapheme, `${r.genValidation.genEntropy.toFixed(3)} bit`, `${r.genValidation.lexiconEntropy.toFixed(3)} bit`, `${r.genValidation.entropyDelta >= 0 ? '+' : ''}${r.genValidation.entropyDelta.toFixed(3)} bit`],
     ]));
     line();
     line(L.genNote);

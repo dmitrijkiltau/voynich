@@ -6,6 +6,9 @@
 	import Button from '$lib/components/Button.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
+	import RunControls from './RunControls.svelte';
+	import ProtocolVerdict from './ProtocolVerdict.svelte';
+	import PositionBars from './PositionBars.svelte';
 	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
 	import {
 		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
@@ -44,6 +47,19 @@
 	let training = $state(false);
 	let mergeCount = $state(0);
 	let expandedCluster = $state(-1);
+
+	/** @type {import('./validation.data.js').RunField[]} */
+	const TRAINING_FIELDS = [
+		{ id: 'seg-merges', label: C.controls.mergesLabel, min: 10, max: 2000, step: 10, get: () => numMerges, set: (v) => { numMerges = v; } },
+		{ id: 'seg-branching', label: C.controls.branchingLabel, min: 1, step: 1, get: () => minBranchingFactor, set: (v) => { minBranchingFactor = v; } },
+		{ id: 'seg-support', label: C.controls.supportLabel, min: 1, step: 5, get: () => minSupport, set: (v) => { minSupport = v; } },
+	];
+
+	/** @type {import('./validation.data.js').RunField[]} */
+	const STEM_FIELDS = [
+		{ id: 'seg-similarity', label: C.stems.controls.similarityLabel, min: 0.05, max: 1, step: 0.05, get: () => minSimilarity, set: (v) => { minSimilarity = v; } },
+		{ id: 'seg-stem-support', label: C.stems.controls.stemSupportLabel, min: 1, step: 5, get: () => minStemSupport, set: (v) => { minStemSupport = v; } },
+	];
 
 	let candidates = $state(/** @type {ReturnType<typeof buildAffixCandidates> | null} */ (null));
 
@@ -89,6 +105,15 @@
 	// for the same expensive-run/cheap-derive split).
 	const comparison = $derived(candidates ? compareToGrammar(candidates, { minBranchingFactor, minSupport }) : null);
 	const matchPct = $derived(comparison ? Math.round(comparison.matchRate * 100) : 0);
+	/** Confirmed / novel / unconfirmed per position, for the stacked bar. */
+	const bucketRows = $derived(comparison ? [
+		{ label: C.positionGroups.prefix, list: [comparison.confirmedPrefixes, comparison.novelPrefixes, comparison.unconfirmedPrefixes] },
+		{ label: C.positionGroups.suffix, list: [comparison.confirmedSuffixes, comparison.novelSuffixes, comparison.unconfirmedSuffixes] },
+	].map(({ label, list }) => {
+		const shares = list.map((l) => l.length);
+		return { label, shares, meta: String(shares.reduce((sum, n) => sum + n, 0)) };
+	}) : []);
+
 	const verdict = $derived.by(() => {
 		const level = zoneLevel(THRESHOLDS.segmentation, matchPct);
 		return level === 'pass' ? 'ok' : level;
@@ -160,17 +185,11 @@
 	<p>{@html C.intro}</p>
 	<p class="seg-note">{C.note}</p>
 
-	<div class="seg-controls">
-		<label class="lbl-xs ctrl-label" for="seg-merges">{C.controls.mergesLabel}</label>
-		<input id="seg-merges" class="wc-input" type="number" min="10" max="2000" step="10" bind:value={numMerges} />
-		<label class="lbl-xs ctrl-label" for="seg-branching">{C.controls.branchingLabel}</label>
-		<input id="seg-branching" class="wc-input" type="number" min="1" step="1" bind:value={minBranchingFactor} />
-		<label class="lbl-xs ctrl-label" for="seg-support">{C.controls.supportLabel}</label>
-		<input id="seg-support" class="wc-input" type="number" min="1" step="5" bind:value={minSupport} />
-			<Button variant="outline" tone="danger" onclick={runTraining}>
+	<RunControls fields={TRAINING_FIELDS}>
+		<Button variant="outline" tone="danger" onclick={runTraining}>
 			{training ? C.controls.training : C.controls.train}
 		</Button>
-	</div>
+	</RunControls>
 
 	{#if comparison}
 		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="seg" />
@@ -183,15 +202,21 @@
 					{ value: `${matchPct}%`, label: C.stats.matchRate },
 				]} />
 
-			<div class="seg-verdict"
-				class:verdict-ok={verdict === 'ok'}
-				class:verdict-warn={verdict === 'warn'}
-				class:verdict-fail={verdict === 'fail'}
-			>
+			<ProtocolVerdict level={verdict} detached>
 				{#if verdict === 'ok'}{C.verdicts.ok(matchPct)}
 				{:else if verdict === 'warn'}{C.verdicts.warn(matchPct)}
 				{:else}{C.verdicts.fail(matchPct)}{/if}
-			</div>
+			</ProtocolVerdict>
+
+			<PositionBars
+				rows={bucketRows}
+				positions={C.stackChart.buckets}
+				tones={['pass', 'warn', 'fail']}
+				format={String}
+				mono={false}
+				metaLabel={C.stackChart.metaLabel}
+				ariaLabel={C.stackChart.aria}
+			/>
 
 			{#each groups as group (group.key)}
 				<div class="seg-group">
@@ -279,18 +304,14 @@
 		</TabPanel>
 
 		<TabPanel id="stems" active={activeTab} idPrefix="seg">
-			<div class="seg-controls">
-				<label class="lbl-xs ctrl-label" for="seg-similarity">{C.stems.controls.similarityLabel}</label>
-				<input id="seg-similarity" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={minSimilarity} />
-				<label class="lbl-xs ctrl-label" for="seg-stem-support">{C.stems.controls.stemSupportLabel}</label>
-				<input id="seg-stem-support" class="wc-input" type="number" min="1" step="5" bind:value={minStemSupport} />
+			<RunControls fields={STEM_FIELDS}>
 				<label class="lbl-xs ctrl-label" for="seg-exclude-suffix-dominant">{C.stems.controls.excludeSuffixDominantLabel}</label>
 				<input id="seg-exclude-suffix-dominant" type="checkbox" bind:checked={excludeSuffixDominant} />
 				{#if excludeSuffixDominant}
 					<label class="lbl-xs ctrl-label" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
 					<input id="seg-suffix-dominance" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={suffixDominanceThreshold} />
 				{/if}
-			</div>
+			</RunControls>
 
 			<p class="seg-note">{C.stems.intro}</p>
 
@@ -376,36 +397,8 @@
 		margin-bottom: .8rem;
 	}
 
-	.seg-controls {
-		display: flex;
-		align-items: center;
-		gap: .7rem;
-		margin-bottom: 1rem;
-		flex-wrap: wrap;
-	}
-
 	:global(.stat-grid:not(:last-child)) {
 		margin-bottom: 1rem;
-	}
-
-	.seg-verdict {
-		padding: .65rem .9rem;
-		font-size: var(--text-xs);
-		line-height: 1.5;
-		border: 1px solid var(--parch-dk);
-		margin-bottom: 1.5rem;
-		background: color-mix(in srgb, var(--green) 5%, transparent);
-		color: var(--green);
-	}
-
-	.seg-verdict.verdict-warn {
-		background: color-mix(in srgb, var(--gold) 6%, transparent);
-		color: var(--gold);
-	}
-
-	.seg-verdict.verdict-fail {
-		background: color-mix(in srgb, var(--red) 6%, transparent);
-		color: var(--red);
 	}
 
 	.seg-group {

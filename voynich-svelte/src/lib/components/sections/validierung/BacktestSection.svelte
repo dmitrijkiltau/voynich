@@ -78,7 +78,7 @@
 				<div class="stat-row">
 					<span class="stat-label">{s.label}</span>
 					<div class="stat-bar-wrap">
-						<div class="stat-bar" style="width:{s.pct}%; background:{s.color}"></div>
+						<div class="stat-bar" style:width="{s.pct}%" style:background={s.color}></div>
 					</div>
 					<span class="stat-num">{s.num}</span>
 				</div>

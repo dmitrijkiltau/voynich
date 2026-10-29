@@ -1,0 +1,274 @@
+/**
+ * Bilingual chrome for the model comparison (ModelComparisonSection). The
+ * numbers live in model-comparison.data.js. Resolve via
+ * {@link modelComparisonContent}.
+ */
+export const MODEL_COMPARISON_CONTENT = {
+  de: {
+    title: 'Modellvergleich',
+    intro:
+      'Wie ist der Voynich-Text entstanden? Hier stehen mehrere Erklärungsmodelle nebeneinander, gemessen mit denselben sechs Kennzahlen wie das Manuskript: eine verbos-homophone Chiffre (Naibbe) mit lateinischem, italienischem, hebräischem und deutschem Klartext, hebräischer Text über die projekteigene Zeichenzuordnung, Klartext ohne Chiffre und ein sinnfreier Generator. Das hebräische Lesemodell, auf dem Lexikon, Grammatik und Übersetzer beruhen, ist eines dieser Modelle. Ein Modell überzeugt erst, wenn es das Manuskript besser nachbildet als die Kontrollen.',
+    headline: {
+      models: 'Modellvarianten im Vergleich',
+      tests: 'kontrollierte Tests',
+      hapax: (/** @type {string} */ v, /** @type {string} */ range) => ({ value: v, label: `Hapax-Anteil Manuskript · Chiffre-Modelle ${range}` }),
+      alpha: (/** @type {string} */ v, /** @type {string} */ range) => ({ value: v, label: `Zipf α Manuskript · Chiffre-Modelle ${range}` }),
+    },
+    findingsTitle: 'Befunde',
+    findings: [
+      '<strong>H1, H2 und Positionsbindung verraten die Klartextsprache nicht.</strong> Durch dieselbe verbose Chiffre geschickt, landen lateinischer, italienischer, hebräischer und deutscher Text gleichermaßen nahe am Manuskript.',
+      '<strong>Die projekteigene Zuordnung erzeugt keine Voynich-Statistik.</strong> Hebräischer Text, damit ins EVA übertragen, bleibt bei H2 3,05–3,23 bit (Manuskript 2,12) und erreicht nur ein Drittel bis die Hälfte der Positionsbindung.',
+      '<strong>Kein Modell erklärt Hapax-Anteil und Zipf α zugleich.</strong> Die Chiffre-Modelle erzeugen zu wenige Einmalwörter und eine zu flache Kurve; der Generator trifft den Hapax-Anteil, verfehlt α aber weit.',
+      '<strong>Die Lesungen unterscheiden das Manuskript nicht von Kontrollen.</strong> Sinnfreier Markov-Text und lateinischer Chiffretext werden so oft „gelesen“ wie das Manuskript, und die übersetzten Passagen wirken nicht zusammenhängender.',
+    ],
+    statsTitle: 'Sechs Kennzahlen je Modell',
+    statsCaption: 'Werte je Modell; fett: das Modell, das dem Manuskript bei dieser Kennzahl am nächsten kommt.',
+    modelColumn: 'Modell',
+    metrics: {
+      h1: 'H1',
+      h2: 'H2',
+      posMI: 'Position',
+      alpha: 'Zipf α',
+      hapax: 'Hapax',
+      meanLen: 'Ø Länge',
+    },
+    metricTitles: {
+      h1: 'Unigramm-Entropie in bit',
+      h2: 'Konditionalentropie (wortintern) in bit',
+      posMI: 'Positionsbindung I(Glyphe; Position) in bit',
+      alpha: 'Zipf-Exponent über die Ränge 1–1000',
+      hapax: 'Anteil der Worttypen, die genau einmal vorkommen',
+      meanLen: 'mittlere Wortlänge in Zeichen',
+    },
+    families: {
+      manuscript: 'Manuskript',
+      cipher: 'Verbose Chiffre (Naibbe v1)',
+      mapping: 'Hebräisch über die Projekt-Zuordnung',
+      plaintext: 'Klartext ohne Chiffre (hebräische Buchstaben)',
+      control: 'Sinnfreie Kontrolle',
+    },
+    models: {
+      'voynich': 'Voynich (Konsenskorpus)',
+      'cipher-latin-pliny': 'Latein — Plinius, Naturalis historia',
+      'cipher-hebrew-mishnah': 'Hebräisch — Mischna',
+      'cipher-hebrew-mishneh-torah': 'Hebräisch — Mischne Tora',
+      'cipher-italian-dante': 'Italienisch — Dante, Commedia',
+      'cipher-hebrew-genesis': 'Hebräisch — Genesis (WLC)',
+      'cipher-latin-genesis': 'Latein — Genesis (Vulgata)',
+      'cipher-german-genesis': 'Deutsch — Genesis (Elberfelder 1871)',
+      'mapping-table-wlc': 'WLC vokalisiert — Zuordnungstabelle',
+      'mapping-lexicon-wlc': 'WLC vokalisiert — wie im Lexikon',
+      'mapping-lexicon-onkelos': 'Targum Onkelos vokalisiert — wie im Lexikon',
+      'mapping-lexicon-mishneh-torah': 'Mischne Tora unvokalisiert — wie im Lexikon',
+      'plaintext-wlc-unvocalized': 'WLC unvokalisiert',
+      'plaintext-wlc-niqqud': 'WLC vokalisiert (Niqqud)',
+      'control-generator': 'Pseudowort-Generator',
+    },
+    statsNote:
+      'Die Chiffre-Modelle treffen H1, H2 und Positionsbindung unabhängig von der Klartextsprache; zwischen den Sprachen liegen bei Hapax-Anteil und Zipf α nur 0,05–0,10, zum Manuskript 0,2–0,3. Hebräisch über die Projekt-Zuordnung bleibt bei allen 22 geprüften Varianten der offenen Tabellenentscheidungen mindestens 0,75 bit über der Manuskript-H2. Klartext ohne Chiffre ist in hebräischen Buchstaben gemessen; H1 ist dort wegen des größeren Alphabets nicht direkt vergleichbar. Der Generator ist ohne Positionsbindung gemessen.',
+    readingTitle: 'Lesetests gegen Kontrollen',
+    readingIntro:
+      'Dieselbe Lesepipeline — Lexikon, CUT-Zerlegung, Wort-für-Wort-Glossen — auf das Manuskript und auf Texte ohne hebräische Botschaft angewendet. Ein Lesemodell trägt erst, wenn es das Manuskript klar besser liest als die Kontrollen.',
+    readingColumn: 'Kennzahl',
+    readingTexts: {
+      voynich: 'Voynich',
+      markov: 'Markov-2',
+      naibbe: 'Naibbe (Latein)',
+      generator: 'Generator',
+      shuffle: 'Glyphen gemischt',
+      random: 'Zufall',
+    },
+    readingTextTitles: {
+      voynich: 'Zufallsstichprobe aus dem Konsenskorpus',
+      markov: 'Glyphenkette 2. Ordnung, am Manuskript trainiert, ohne Botschaft',
+      naibbe: 'Naibbe-Chiffretext eines lateinischen Plinius-Textes',
+      generator: 'Pseudowort-Generator des Projekts',
+      shuffle: 'Voynich-Wörter mit vertauschten Glyphen',
+      random: 'Glyphen nach Voynich-Häufigkeit, ohne Reihenfolge',
+    },
+    readingMetrics: {
+      cutConfident: 'Sichere CUT-Lesung (TopGap > 20)',
+      lexiconHit: 'Lexikontreffer',
+      coherence: 'Zusammenhang der Übersetzung (1–5)',
+      realText: 'Als „echter Text“ eingeschätzt',
+    },
+    readingNote:
+      'Wortebene: je 2.000 Tokens, 95 %-Konfidenzintervalle per Bootstrap überlappen zwischen Voynich, Markov-2 und Naibbe. Satzebene: 30 Passagen zu je 12 Wörtern, gemischt und ohne Herkunftsangabe von drei Personen bewertet; vorab festgelegte Regel (einseitiger Permutationstest, Voynich muss beide Kontrollen mit p < 0,05 übertreffen). Ergebnis: Voynich gegen Markov-2 p = 0,68, gegen Naibbe p = 0,24.',
+    registerTitle: 'Testregister',
+    registerIntro: 'Jeder Test mit Frage, Entscheidungsregel und Ergebnis. Bei vorregistrierten Tests standen Design, Klartexte und Regel vor der Messung fest und sind über einen Hash eingefroren.',
+    registerColumns: ['Test', 'Frage', 'Ergebnis', 'Für das hebräische Lesemodell'],
+    preregistered: 'vorregistriert',
+    hashLabel: 'Design-Hash',
+    verdicts: {
+      against: 'spricht dagegen',
+      undecided: 'unterscheidet nicht',
+    },
+    tests: {
+      'encoding': {
+        title: 'Kodierungstest',
+        question: 'Erzeugt hebräischer oder aramäischer Text, über die projekteigene Zuordnung ins EVA übertragen, die Voynich-Statistik?',
+        result: 'Nein. H2 2,87–3,46 bit statt 2,12; Positionsbindung 0,19–0,41 statt 0,70; Zipf α bleibt auf hebräischem Niveau.',
+      },
+      'method-step1': {
+        title: 'Methodentest Wortebene',
+        question: 'Liest die Pipeline das Manuskript besser als Texte ohne hebräische Botschaft?',
+        result: 'Nein. Markov-2 und Naibbe-Chiffretext erhalten fast so viele sichere Lesungen und Lexikontreffer wie das Manuskript.',
+      },
+      'blind-coherence': {
+        title: 'Blindtest Satzebene',
+        question: 'Ergeben die übersetzten Voynich-Passagen zusammenhängenderen Text als übersetzte Kontrollen?',
+        result: 'Nein. Mittlerer Zusammenhang Voynich 2,20, Markov-2 2,30, Naibbe 1,97; nach vorab festgelegter Regel nicht unterscheidbar.',
+      },
+      'naibbe-hebrew': {
+        title: 'Verbose Chiffre: Hebräisch gegen Latein',
+        question: 'Bildet hebräischer Klartext, durch dieselbe Chiffre geschickt, das Manuskript besser nach als lateinischer?',
+        result: 'Gleichwertig. Hebräisch ist bei drei von sechs Kennzahlen näher, bei einer ferner; die Gegenprobe (Mischne Tora gegen Dante) bestätigt das.',
+      },
+      'naibbe-genesis': {
+        title: 'Verbose Chiffre: Genesis in drei Sprachen',
+        question: 'Ist der kleine hebräische Vorsprung bei Zipf α und Hapax-Anteil hebräisch-spezifisch?',
+        result: 'Nein bzw. unklar. Bei gleichem Inhalt zeigt Deutsch den Vorsprung bei Zipf α noch stärker; beim Hapax-Anteil liegt es zwischen Latein und Hebräisch.',
+      },
+    },
+    methodNote:
+      'Methode: Alle sechs Kennzahlen nach denselben Definitionen wie die Entropie- und Zipf-Prüfungen — H1/H2 wortintern, Positionsbindung als Transinformation zwischen Glyphe und Wortposition, Zipf α als Steigung über die Ränge 1–1000 (nur Typen mit mindestens zwei Vorkommen). Chiffre-Modelle: Greshkos Naibbe-Chiffre, Version 1, mit Originaltabellen; hebräische Buchstaben übernehmen die Tabellenfelder des lateinischen Buchstabens mit demselben Häufigkeitsrang (keine freien Parameter). Je Klartext 52.641 Buchstaben, 10 Seeds, gemessen an den ersten 34.000 Chiffre-Tokens; Voynich-Referenz: 10 Zufallsstichproben zu 34.000 Tokens aus dem Konsenskorpus (39.144 Tokens). Die Entropie-Prüfung misst dagegen den H-Layer mit sicheren Lesungen (rund 37.900 Tokens); beide Grundlagen unterscheiden sich in H2 nur um rund 0,005 bit.',
+  },
+  en: {
+    title: 'Model comparison',
+    intro:
+      'How did the Voynich text come about? Several explanatory models stand side by side here, measured with the same six statistics as the manuscript: a verbose homophonic cipher (Naibbe) with Latin, Italian, Hebrew and German plaintext, Hebrew text through the project’s own character mapping, plaintext without a cipher, and a meaningless generator. The Hebrew reading model behind the lexicon, grammar and translator is one of these models. A model only convinces once it reproduces the manuscript better than the controls.',
+    headline: {
+      models: 'Model variants compared',
+      tests: 'controlled tests',
+      hapax: (/** @type {string} */ v, /** @type {string} */ range) => ({ value: v, label: `Hapax share, manuscript · cipher models ${range}` }),
+      alpha: (/** @type {string} */ v, /** @type {string} */ range) => ({ value: v, label: `Zipf α, manuscript · cipher models ${range}` }),
+    },
+    findingsTitle: 'Findings',
+    findings: [
+      '<strong>H1, H2 and positional binding do not reveal the plaintext language.</strong> Sent through the same verbose cipher, Latin, Italian, Hebrew and German text all land equally close to the manuscript.',
+      '<strong>The project’s own mapping does not produce Voynich statistics.</strong> Hebrew text encoded into EVA with it stays at H2 3.05–3.23 bit (manuscript 2.12) and reaches only a third to half of the positional binding.',
+      '<strong>No model explains the hapax share and Zipf α together.</strong> The cipher models produce too few one-off words and too flat a curve; the generator matches the hapax share but misses α by far.',
+      '<strong>The readings do not tell the manuscript apart from controls.</strong> Meaningless Markov text and Latin ciphertext are “read” as often as the manuscript, and the translated passages do not read as more coherent.',
+    ],
+    statsTitle: 'Six statistics per model',
+    statsCaption: 'Values per model; bold: the model closest to the manuscript on that statistic.',
+    modelColumn: 'Model',
+    metrics: {
+      h1: 'H1',
+      h2: 'H2',
+      posMI: 'Position',
+      alpha: 'Zipf α',
+      hapax: 'Hapax',
+      meanLen: 'Mean len.',
+    },
+    metricTitles: {
+      h1: 'Unigram entropy in bits',
+      h2: 'Conditional entropy (word-internal) in bits',
+      posMI: 'Positional binding I(glyph; position) in bits',
+      alpha: 'Zipf exponent over ranks 1–1000',
+      hapax: 'Share of word types that occur exactly once',
+      meanLen: 'Mean word length in characters',
+    },
+    families: {
+      manuscript: 'Manuscript',
+      cipher: 'Verbose cipher (Naibbe v1)',
+      mapping: 'Hebrew through the project mapping',
+      plaintext: 'Plaintext without a cipher (Hebrew letters)',
+      control: 'Meaningless control',
+    },
+    models: {
+      'voynich': 'Voynich (consensus corpus)',
+      'cipher-latin-pliny': 'Latin — Pliny, Naturalis historia',
+      'cipher-hebrew-mishnah': 'Hebrew — Mishnah',
+      'cipher-hebrew-mishneh-torah': 'Hebrew — Mishneh Torah',
+      'cipher-italian-dante': 'Italian — Dante, Commedia',
+      'cipher-hebrew-genesis': 'Hebrew — Genesis (WLC)',
+      'cipher-latin-genesis': 'Latin — Genesis (Vulgate)',
+      'cipher-german-genesis': 'German — Genesis (Elberfelder 1871)',
+      'mapping-table-wlc': 'WLC vocalized — mapping table',
+      'mapping-lexicon-wlc': 'WLC vocalized — as in the lexicon',
+      'mapping-lexicon-onkelos': 'Targum Onkelos vocalized — as in the lexicon',
+      'mapping-lexicon-mishneh-torah': 'Mishneh Torah unvocalized — as in the lexicon',
+      'plaintext-wlc-unvocalized': 'WLC unvocalized',
+      'plaintext-wlc-niqqud': 'WLC vocalized (niqqud)',
+      'control-generator': 'Pseudo-word generator',
+    },
+    statsNote:
+      'The cipher models match H1, H2 and positional binding regardless of the plaintext language; between languages, hapax share and Zipf α differ by only 0.05–0.10, from the manuscript by 0.2–0.3. Hebrew through the project mapping stays at least 0.75 bit above the manuscript’s H2 in all 22 variants of the open table choices tested. Plaintext without a cipher is measured in Hebrew letters; its H1 is not directly comparable because of the larger alphabet. The generator was measured without positional binding.',
+    readingTitle: 'Reading tests against controls',
+    readingIntro:
+      'The same reading pipeline — lexicon, CUT decomposition, word-by-word glosses — applied to the manuscript and to texts without a Hebrew message. A reading model only carries weight once it reads the manuscript clearly better than the controls.',
+    readingColumn: 'Measure',
+    readingTexts: {
+      voynich: 'Voynich',
+      markov: 'Markov-2',
+      naibbe: 'Naibbe (Latin)',
+      generator: 'Generator',
+      shuffle: 'Glyphs shuffled',
+      random: 'Random',
+    },
+    readingTextTitles: {
+      voynich: 'Random sample from the consensus corpus',
+      markov: 'Order-2 glyph chain trained on the manuscript, no message',
+      naibbe: 'Naibbe ciphertext of a Latin Pliny text',
+      generator: 'The project’s pseudo-word generator',
+      shuffle: 'Voynich words with their glyphs shuffled',
+      random: 'Glyphs at Voynich frequencies, no order',
+    },
+    readingMetrics: {
+      cutConfident: 'Confident CUT reading (TopGap > 20)',
+      lexiconHit: 'Lexicon hit',
+      coherence: 'Coherence of the translation (1–5)',
+      realText: 'Judged “real text”',
+    },
+    readingNote:
+      'Word level: 2,000 tokens each; the 95 % bootstrap confidence intervals of Voynich, Markov-2 and Naibbe overlap. Sentence level: 30 passages of 12 words, shuffled and unlabeled, rated by three people; rule fixed in advance (one-sided permutation test, Voynich must beat both controls at p < 0.05). Result: Voynich vs. Markov-2 p = 0.68, vs. Naibbe p = 0.24.',
+    registerTitle: 'Test register',
+    registerIntro: 'Each test with its question, decision rule and result. For pre-registered tests, design, plaintexts and rule were fixed before measuring and frozen by a hash.',
+    registerColumns: ['Test', 'Question', 'Result', 'For the Hebrew reading model'],
+    preregistered: 'pre-registered',
+    hashLabel: 'Design hash',
+    verdicts: {
+      against: 'counts against',
+      undecided: 'does not discriminate',
+    },
+    tests: {
+      'encoding': {
+        title: 'Encoding test',
+        question: 'Does Hebrew or Aramaic text, encoded into EVA with the project’s own mapping, produce Voynich statistics?',
+        result: 'No. H2 2.87–3.46 bit instead of 2.12; positional binding 0.19–0.41 instead of 0.70; Zipf α stays at the Hebrew level.',
+      },
+      'method-step1': {
+        title: 'Method test, word level',
+        question: 'Does the pipeline read the manuscript better than texts without a Hebrew message?',
+        result: 'No. Markov-2 and Naibbe ciphertext get almost as many confident readings and lexicon hits as the manuscript.',
+      },
+      'blind-coherence': {
+        title: 'Blind test, sentence level',
+        question: 'Do the translated Voynich passages read as more coherent than translated controls?',
+        result: 'No. Mean coherence Voynich 2.20, Markov-2 2.30, Naibbe 1.97; not distinguishable under the rule fixed in advance.',
+      },
+      'naibbe-hebrew': {
+        title: 'Verbose cipher: Hebrew vs. Latin',
+        question: 'Does Hebrew plaintext, sent through the same cipher, reproduce the manuscript better than Latin?',
+        result: 'Equivalent. Hebrew is closer on three of six statistics and further on one; the cross-check (Mishneh Torah vs. Dante) agrees.',
+      },
+      'naibbe-genesis': {
+        title: 'Verbose cipher: Genesis in three languages',
+        question: 'Is the small Hebrew lead on Zipf α and hapax share specific to Hebrew?',
+        result: 'No, or unclear. With the same content, German shows the lead on Zipf α even more strongly; on hapax share it lies between Latin and Hebrew.',
+      },
+    },
+    methodNote:
+      'Method: all six statistics use the same definitions as the entropy and Zipf checks — H1/H2 word-internal, positional binding as mutual information between glyph and word position, Zipf α as the slope over ranks 1–1000 (types with at least two occurrences only). Cipher models: Greshko’s Naibbe cipher, version 1, with the original tables; Hebrew letters take over the table fields of the Latin letter with the same frequency rank (no free parameters). 52,641 letters per plaintext, 10 seeds, measured on the first 34,000 cipher tokens; Voynich reference: 10 random samples of 34,000 tokens from the consensus corpus (39,144 tokens). The entropy check instead measures the H-layer with certain readings only (about 37,900 tokens); the two bases differ in H2 by only about 0.005 bit.',
+  },
+};
+
+/**
+ * Resolve the model-comparison content for the active locale.
+ * @param {'en'|'de'} [locale]
+ * @returns {typeof MODEL_COMPARISON_CONTENT.en}
+ */
+export function modelComparisonContent(locale = 'de') {
+  return MODEL_COMPARISON_CONTENT[locale] ?? MODEL_COMPARISON_CONTENT.de;
+}

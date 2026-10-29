@@ -99,11 +99,11 @@ export const API_CATEGORIES = [
 					{ name: 'perToken', in: 'query', type: 'boolean', default: true, desc: { en: 'If false, the perToken arrays (phase 1/2) and the perParagraph array (phase 2b) are omitted (response becomes much smaller).', de: 'Wenn false, werden die perToken-Arrays (Phase 1/2) und das perParagraph-Array (Phase 2b) ausgelassen (Antwort wird deutlich kleiner).' } },
 				],
 				responseExample: {
-					meta: { seed: 42, sampleSize: 300, distinctTypeCount: 87, date: '2026-07-04' },
+					meta: { seed: 42, sampleSize: 300, distinctTypeCount: 231, date: '2026-10-28' },
 					phase1: {
-						topGapMedian: 7.0, top1Quote: 12, ambiguityIndex: 3.5,
+						topGapMedian: 22, top1Quote: 50, ambiguityIndex: 0.9,
 						hotspotRules: [{ id: 'R19', count: 45 }, { id: 'R2', count: 32 }, { id: 'R43', count: 28 }, { id: 'R41', count: 15 }, { id: 'R40', count: 10 }],
-						verdict: 'fail',
+						verdict: 'ok',
 						perToken: [{ token: 'qokoldm', candidateCount: 3, topGap: 25, winner: { prefix: 'qo-', root: 'koldm', suffix: '', score: 40, entry: { eva: 'koldm', heb: 'כֹּל+דָּם', de: 'alles Blut', confidenceStars: 4, rulesApplied: ['R2', 'R43'] } }, candidates: [{ prefix: 'qo-', root: 'koldm', suffix: '', score: 40, entry: null }, { prefix: '', root: 'qokoldm', suffix: '', score: -25, entry: null }] }],
 					},
 					phase2: {
@@ -130,8 +130,8 @@ export const API_CATEGORIES = [
 				path: '/api/entropy',
 				short: { en: 'OP3 entropy audit (saved results)', de: 'OP3-Entropie-Audit (gespeicherte Ergebnisse)' },
 				descHtml: {
-					en: 'Returns the <strong>saved results of the OP3 entropy audit</strong>: the conditional entropy H2 (and H1) of the Voynich manuscript (H layer, word-internal) compared with the WLC reference (Hebrew + Aramaic, each fully vocalized / only Niqqud / unvocalized), plus a generator control value from <code>/api/gibberish/protocol</code> (Ø 3 seeds). The values come from the reproducible entropy toolkit (<code>op3_entropy_test.py</code>) — <strong>static measurements, not computed live</strong>. Key finding: with H2 = 2.122 bit the manuscript lies about 1.22 bit below the vocalized WLC; vowel marking alone therefore does not sufficiently explain the low entropy. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
-					de: 'Liefert die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong>: die Konditionalentropie H2 (und H1) des Voynich-Manuskripts (H-Layer, wortintern) im Vergleich zur WLC-Referenz (Hebräisch + Aramäisch, je voll vokalisiert / nur Niqqud / unvokalisiert) sowie einen Generator-Kontrollwert aus <code>/api/gibberish/protocol</code> (Ø 3 Seeds). Die Werte stammen aus dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Das Manuskript liegt mit H2 = 2,122 bit rund 1,22 bit unter dem vokalisierten WLC; Vokalmarkierung allein erklärt die niedrige Entropie also nicht hinreichend. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+					en: 'Returns the <strong>saved results of the OP3 entropy audit</strong>: the conditional entropy H2 (and H1) of the Voynich manuscript (H layer, word-internal) compared with the WLC reference (Hebrew + Aramaic, each fully vocalized / only Niqqud / unvocalized), plus a generator control value from <code>/api/gibberish/protocol</code> (Ø 3 seeds) and the Naibbe cipher as a competing cipher model. Each row in <code>stats</code> also gives <code>alphabet</code>, the number of distinct characters — H1 and H2 are only comparable together with it. The values come from the reproducible entropy toolkit (<code>op3_entropy_test.py</code>) — <strong>static measurements, not computed live</strong>. Key finding: with H2 = 2.122 bit the manuscript lies about 1.22 bit below the vocalized WLC; vowel marking alone therefore does not sufficiently explain the low entropy. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
+					de: 'Liefert die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong>: die Konditionalentropie H2 (und H1) des Voynich-Manuskripts (H-Layer, wortintern) im Vergleich zur WLC-Referenz (Hebräisch + Aramäisch, je voll vokalisiert / nur Niqqud / unvokalisiert) sowie einen Generator-Kontrollwert aus <code>/api/gibberish/protocol</code> (Ø 3 Seeds) und die Naibbe-Chiffre als konkurrierendes Chiffre-Modell. Jede Zeile in <code>stats</code> nennt zusätzlich <code>alphabet</code>, die Zahl verschiedener Zeichen — H1 und H2 sind nur zusammen damit vergleichbar. Die Werte stammen aus dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>) — <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Das Manuskript liegt mit H2 = 2,122 bit rund 1,22 bit unter dem vokalisierten WLC; Vokalmarkierung allein erklärt die niedrige Entropie also nicht hinreichend. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
 				},
 				responseExample: {
 					version: '9.9.6',
@@ -170,8 +170,8 @@ export const API_CATEGORIES = [
 				path: '/api/zipf',
 				short: { en: 'Zipf rank-frequency curves', de: 'Zipf-Rang-Häufigkeitskurven' },
 				descHtml: {
-					en: 'Returns rank-frequency (Zipf) statistics: <code>series</code> holds the <strong>live</strong> Voynich curves (<code>voynich</code>, <code>voynichA</code>, <code>voynichB</code> by Currier language, every consensus token counted) and a <code>control</code> of as many pseudo-words from the project\'s Markov generator as the corpus has tokens; <code>reference</code> holds the <strong>static</strong> size-matched Hebrew reference curves (<code>wlc</code>, <code>mishnah</code>) from the Zipf toolkit. Each series has <code>tokens</code>, <code>types</code>, <code>hapax</code>, <code>alpha</code> (negated least-squares slope of ln f on ln rank over ranks 1–1000, types with f ≥ 2), <code>r2</code> and <code>curve</code> ([rank, relative frequency] at log-spaced ranks); Voynich series also list their 25 most frequent words in <code>top</code>.',
-					de: 'Liefert Rang-Häufigkeits-Statistiken (Zipf): <code>series</code> enthält die <strong>live</strong> berechneten Voynich-Kurven (<code>voynich</code>, <code>voynichA</code>, <code>voynichB</code> nach Currier-Sprache, jedes Konsens-Token zählt) und eine <code>control</code> aus so vielen Pseudowörtern des projekteigenen Markov-Generators, wie das Korpus Tokens hat; <code>reference</code> enthält die <strong>statischen</strong>, größenabgeglichenen hebräischen Referenzkurven (<code>wlc</code>, <code>mishnah</code>) aus dem Zipf-Toolkit. Jede Serie hat <code>tokens</code>, <code>types</code>, <code>hapax</code>, <code>alpha</code> (negierte Kleinste-Quadrate-Steigung von ln f auf ln Rang über die Ränge 1–1000, Typen mit f ≥ 2), <code>r2</code> und <code>curve</code> ([Rang, relative Häufigkeit] an logarithmisch verteilten Rängen); Voynich-Serien nennen zusätzlich ihre 25 häufigsten Wörter in <code>top</code>.',
+					en: 'Returns rank-frequency (Zipf) statistics: <code>series</code> holds the <strong>live</strong> Voynich curves (<code>voynich</code>, <code>voynichA</code>, <code>voynichB</code> by Currier language, every consensus token counted; <code>voynichBMatched</code> = a random sample of B\'s tokens of A\'s size, seed <code>meta.matchSeed</code>, because α, types and hapax depend strongly on corpus size) and a <code>control</code> of as many pseudo-words from the project\'s Markov generator as the corpus has tokens; <code>reference</code> holds the <strong>static</strong> size-matched reference curves from the Zipf toolkit (Hebrew, Aramaic, Arabic in two scripts, and the Naibbe ciphertext as a competing cipher model). Each series has <code>tokens</code>, <code>types</code>, <code>hapax</code>, <code>alpha</code> (negated least-squares slope of ln f on ln rank over ranks 1–1000, types with f ≥ 2), <code>r2</code> and <code>curve</code> ([rank, relative frequency] at log-spaced ranks); Voynich series also list their 25 most frequent words in <code>top</code>.',
+					de: 'Liefert Rang-Häufigkeits-Statistiken (Zipf): <code>series</code> enthält die <strong>live</strong> berechneten Voynich-Kurven (<code>voynich</code>, <code>voynichA</code>, <code>voynichB</code> nach Currier-Sprache, jedes Konsens-Token zählt; <code>voynichBMatched</code> = Zufallsstichprobe der B-Tokens in A-Größe, Seed <code>meta.matchSeed</code>, weil α, Typen und Hapax stark von der Korpusgröße abhängen) und eine <code>control</code> aus so vielen Pseudowörtern des projekteigenen Markov-Generators, wie das Korpus Tokens hat; <code>reference</code> enthält die <strong>statischen</strong>, größenabgeglichenen Referenzkurven aus dem Zipf-Toolkit (Hebräisch, Aramäisch, Arabisch in zwei Schriften und den Naibbe-Chiffretext als konkurrierendes Chiffre-Modell). Jede Serie hat <code>tokens</code>, <code>types</code>, <code>hapax</code>, <code>alpha</code> (negierte Kleinste-Quadrate-Steigung von ln f auf ln Rang über die Ränge 1–1000, Typen mit f ≥ 2), <code>r2</code> und <code>curve</code> ([Rang, relative Häufigkeit] an logarithmisch verteilten Rängen); Voynich-Serien nennen zusätzlich ihre 25 häufigsten Wörter in <code>top</code>.',
 				},
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', default: 1, desc: { en: 'Seed of the generator control.', de: 'Seed der Generator-Kontrolle.' } },
@@ -330,8 +330,8 @@ export const API_CATEGORIES = [
 				path: '/api/gibberish/protocol',
 				short: { en: 'Multi-run gibberish protocol', de: 'Mehrläufiges Gibberish-Protokoll' },
 				descHtml: {
-					en: 'Runs the multi-run <strong>gibberish test (GPA-1)</strong> — a control test that checks how easily randomly generated pseudo-words would pass as valid lexicon entries: in <code>runCount</code> runs it generates <code>wordCount</code> pseudo-words each via a Markov chain, checks them against the lexicon (false-positive rate) and computes entropy metrics for validation — H1 (unigram entropy, <code>graphH</code>/<code>graphH_raw</code>) and H2 (conditional entropy, <code>graphH2</code>; OP3 benchmark against the manuscript reference 2.122 bit). The result is deterministic for <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
-					de: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus — einen Kontrolltest, der prüft, wie leicht zufällig erzeugte Pseudo-Wörter fälschlich als gültige Lexikoneinträge durchgehen würden: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit). Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+					en: 'Runs the multi-run <strong>gibberish test (GPA-1)</strong> — a control test that checks how easily randomly generated pseudo-words would pass as valid lexicon entries: in <code>runCount</code> runs it generates <code>wordCount</code> pseudo-words each via a Markov chain, checks them against the lexicon (false-positive rate) and computes entropy metrics for validation — H1 (unigram entropy, <code>graphH</code>/<code>graphH_raw</code>) and H2 (conditional entropy, <code>graphH2</code>; OP3 benchmark against the manuscript reference 2.122 bit). <code>controls</code> runs the same check on two Voynich-like texts without a message — <code>markov</code> (order-2 glyph chain trained on all corpus tokens) and <code>naibbe</code> (Naibbe ciphertext of a Latin plaintext) — and reports their <code>fpRate</code> plus <code>lexiconShare</code> (share of first draws that were lexicon entries before the GPA-1 redraw; <code>generatorLexiconShare</code> for the generator). <code>genValidation</code> compares the generator with the lexicon\'s word types (<code>lexicon*</code>), not with the token corpus. The result is deterministic for <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
+					de: 'Führt den mehrläufigen <strong>Gibberish-Test (GPA-1)</strong> aus — einen Kontrolltest, der prüft, wie leicht zufällig erzeugte Pseudo-Wörter fälschlich als gültige Lexikoneinträge durchgehen würden: Generiert in <code>runCount</code> Durchläufen je <code>wordCount</code> Pseudo-Wörter via Markov-Kette, prüft sie gegen das Lexikon (False-Positive-Rate) und berechnet Entropie-Kennzahlen zur Validierung — H1 (Unigramm-Entropie, <code>graphH</code>/<code>graphH_raw</code>) und H2 (Konditionalentropie, <code>graphH2</code>; OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit). <code>controls</code> führt dieselbe Prüfung auf zwei Voynich-ähnlichen Texten ohne Botschaft aus — <code>markov</code> (Glyphenkette 2. Ordnung, auf alle Korpus-Tokens trainiert) und <code>naibbe</code> (Naibbe-Chiffretext eines lateinischen Klartexts) — und meldet deren <code>fpRate</code> sowie <code>lexiconShare</code> (Anteil der Erstziehungen, die vor dem GPA-1-Neuziehen Lexikoneinträge waren; <code>generatorLexiconShare</code> für den Generator). <code>genValidation</code> vergleicht den Generator mit den Worttypen des Lexikons (<code>lexicon*</code>), nicht mit dem Token-Korpus. Ergebnis ist deterministisch für <code>seed</code> + <code>wordCount</code> + <code>runCount</code>.',
 				},
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', placeholder: { en: 'e.g. 42', de: 'z. B. 42' }, desc: { en: 'PRNG seed. Same seed + same parameters = identical result. Default: Date.now()', de: 'PRNG-Seed. Gleicher Seed + gleiche Parameter = identisches Ergebnis. Standard: Date.now()' } },
@@ -342,12 +342,17 @@ export const API_CATEGORIES = [
 				responseExample: {
 					meta: { seed: 42, wordCount: 50, runCount: 10 },
 					protocol: {
-						mean: 8.6, sd: 3.2, min: 4.0, max: 14.0,
+						mean: 11.8, sd: 3.7, min: 6, max: 18,
 						meanGraphH: 3.55, meanGraphH2: 2.54, meanGraphH_raw: 3.82, meanWordH: 8.12,
 						genValidation: {
 							lengthDelta: -0.2, entropyDelta: 0.05,
-							genMeanLength: 5.2, corpusMeanLength: 5.4,
-							genEntropy: 3.65, corpusEntropy: 3.60,
+							genMeanLength: 5.2, lexiconMeanLength: 5.4,
+							genEntropy: 3.65, lexiconEntropy: 3.60,
+						},
+						controls: {
+							markov: { fpRate: 7.8, sd: 4.8, min: 0, max: 16, lexiconShare: 43.2, rates: [6, 10] },
+							naibbe: { fpRate: 1.4, sd: 0.9, min: 0, max: 2, lexiconShare: 40.2, rates: [2, 0] },
+							generatorLexiconShare: 1.2,
 						},
 						runs: [
 							{ run: 1, fpRate: 8.0, total: 50, lexhits: 4, passed: 0, capped: 2, invalid: 1, d1count: 3, d2count: 1, graphH: 3.55, graphH2: 2.57, wordH: 8.10 },
@@ -413,16 +418,17 @@ export const API_CATEGORIES = [
 				id: 'api-gibberish-stats',
 				method: 'GET',
 				path: '/api/gibberish/stats',
-				short: { en: 'Corpus statistics', de: 'Korpus-Statistiken' },
+				short: { en: 'Lexicon statistics', de: 'Lexikon-Statistiken' },
 				descHtml: {
-					en: 'Returns corpus statistics: mean word length, grapheme entropy (H1, <code>graphEntropy</code>), conditional entropy (H2, <code>conditionalEntropy</code> — OP3 benchmark against the manuscript reference 2.122 bit, see <code>/api/entropy</code>) and total number of lexicon entries. No parameters required.',
-					de: 'Gibt Korpus-Statistiken zurück: mittlere Wortlänge, Graphem-Entropie (H1, <code>graphEntropy</code>), Konditionalentropie (H2, <code>conditionalEntropy</code> — OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit, siehe <code>/api/entropy</code>) und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
+					en: 'Returns statistics over the lexicon\'s word types (each entry once, <code>basis: "lexicon"</code>) — not over the token corpus, whose values differ: mean word length, grapheme entropy (H1, <code>graphEntropy</code>), conditional entropy (H2, <code>conditionalEntropy</code> — OP3 benchmark against the manuscript reference 2.122 bit, see <code>/api/entropy</code>) and total number of lexicon entries. No parameters required.',
+					de: 'Gibt Statistiken über die Worttypen des Lexikons zurück (jeder Eintrag einmal, <code>basis: "lexicon"</code>) — nicht über das Token-Korpus, dessen Werte abweichen: mittlere Wortlänge, Graphem-Entropie (H1, <code>graphEntropy</code>), Konditionalentropie (H2, <code>conditionalEntropy</code> — OP3-Benchmark gegen die Manuskript-Referenz 2,122 bit, siehe <code>/api/entropy</code>) und Gesamtzahl der Lexikoneinträge. Keine Parameter erforderlich.',
 				},
 				responseExample: {
+					basis: 'lexicon',
 					stats: { meanLength: 5.4, graphEntropy: 3.6, conditionalEntropy: 2.81, wordCount: 486 },
 				},
 				examples: [
-					{ label: { en: 'Fetch corpus statistics', de: 'Korpus-Statistiken abrufen' }, code: 'curl http://localhost:5173/api/gibberish/stats' },
+					{ label: { en: 'Fetch lexicon statistics', de: 'Lexikon-Statistiken abrufen' }, code: 'curl http://localhost:5173/api/gibberish/stats' },
 				],
 			},
 			{
@@ -620,10 +626,10 @@ export const API_CATEGORIES = [
 				id: 'api-mapping',
 				method: 'GET',
 				path: '/api/mapping',
-				short: { en: 'EVA→Hebrew character mapping', de: 'EVA→Hebräisch-Zeichenmapping' },
+				short: { en: 'EVA→Hebrew character mapping (reading model)', de: 'EVA→Hebräisch-Zeichenmapping (Lesemodell)' },
 				descHtml: {
-					en: 'Returns the underlying EVA→Hebrew character table — the basis for transliteration and translation throughout the application — as well as the list of known prefixes.',
-					de: 'Gibt die zugrundeliegende EVA→Hebräisch-Zeichentabelle zurück — die Basis für Transliteration und Übersetzung in der gesamten Anwendung — sowie die Liste bekannter Präfixe.',
+					en: 'Returns the EVA→Hebrew character table of the Hebrew reading model — the basis for transliteration and translation in the lexicon and translator — as well as the list of known prefixes. <code>status</code> marks the table as <strong>neither complete nor reversible</strong>: it lists the Hebrew letters and vowel signs without an entry (derived from the table itself), and the lexicon follows further rules not in the table.',
+					de: 'Gibt die EVA→Hebräisch-Zeichentabelle des hebräischen Lesemodells zurück — die Basis für Transliteration und Übersetzung in Lexikon und Übersetzer — sowie die Liste bekannter Präfixe. <code>status</code> kennzeichnet die Tabelle als <strong>weder vollständig noch umkehrbar</strong>: Es nennt die hebräischen Buchstaben und Vokalzeichen ohne Eintrag (aus der Tabelle selbst abgeleitet), und das Lexikon folgt weiteren Regeln, die nicht in der Tabelle stehen.',
 				},
 				params: [
 					{ name: 'group', in: 'query', type: 'string', placeholder: { en: 'cons', de: 'cons' }, desc: { en: 'Filter by group: cons, vowel, digraph, compound.', de: 'Filter nach Gruppe: cons, vowel, digraph, compound.' } },

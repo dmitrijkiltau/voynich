@@ -19,6 +19,15 @@
  *   live: the check ran in this session · data: derived from the current data files
  *   snapshot: RELEASE_SNAPSHOT (seeded protocol, not yet run) · reference: static audit tables
  *
+ * @typedef {Object} RunField - numeric parameter input of a check (RunControls.svelte)
+ * @property {string} id - input id, unique on the page
+ * @property {string} label
+ * @property {() => number} get
+ * @property {(value: number) => void} set
+ * @property {number} [min]
+ * @property {number} [max]
+ * @property {number} [step]
+ *
  * @typedef {{ upTo: number, level: 'pass'|'warn'|'fail', inclusive?: boolean }} ThresholdZone
  *
  * @typedef {Object} ThresholdScale
@@ -45,9 +54,10 @@ export const THRESHOLDS = {
 			{ upTo: CUT_TARGET, inclusive: true, level: 'warn' },
 			{ upTo: Infinity, level: 'pass' },
 		],
+		target: CUT_TARGET,
 		minSampleSize: 300,
 	},
-	/** CUT test (OP5), after collapsing equivalent readings: exclusivity rate — critical < 60 %, target ≥ 80 %. */
+	/** CUT test (OP5), after collapsing equivalent readings: exclusivity rate — critical < 60 %, target ≥ 80 %, citable from N ≥ 1000 analyzable tokens. */
 	cutExclusivity: {
 		/** @type {[number, number]} */
 		domain: [0, 100],
@@ -58,6 +68,7 @@ export const THRESHOLDS = {
 			{ upTo: 80, level: 'warn' },
 			{ upTo: Infinity, level: 'pass' },
 		],
+		minSampleSize: 1000,
 	},
 	gibberish: {
 		/** @type {[number, number]} */
@@ -108,6 +119,38 @@ export function zoneLevel(scale, value) {
 }
 
 /**
+ * Legend text per zone, derived from the numeric zones so the labels can never
+ * drift from the verdict logic: "≤ 15", "15–20", "> 20". `names` gives each
+ * level's word, `notes` an optional addendum for conditions outside the scale
+ * (minimum sample size). A level covering several zones lists every range.
+ * @param {ThresholdScale} scale
+ * @param {Partial<Record<'pass'|'warn'|'fail', string>>} names
+ * @param {{ locale?: string, notes?: Partial<Record<'pass'|'warn'|'fail', string>> }} [options]
+ * @returns {Partial<Record<'pass'|'warn'|'fail', string>>}
+ */
+export function zoneLabels(scale, names, { locale = 'de', notes = {} } = {}) {
+	const unit = scale.unit ? ` ${scale.unit}` : '';
+	/** @param {number} v */
+	const num = (v) => v.toLocaleString(locale);
+
+	/** @type {Partial<Record<'pass'|'warn'|'fail', string[]>>} */
+	const ranges = {};
+	scale.zones.forEach((zone, i) => {
+		const prev = scale.zones[i - 1];
+		const range = !prev ? `${zone.inclusive ? '≤' : '<'} ${num(zone.upTo)}`
+			: zone.upTo === Infinity ? `${prev.inclusive ? '>' : '≥'} ${num(prev.upTo)}`
+			: `${num(prev.upTo)}–${num(zone.upTo)}`;
+		(ranges[zone.level] ??= []).push(`${range}${unit}`);
+	});
+
+	return Object.fromEntries(Object.entries(ranges).flatMap(([level, list]) => {
+		const key = /** @type {'pass'|'warn'|'fail'} */ (level);
+		if (!names[key]) return [];
+		return [[key, [names[key], list.join(' / '), notes[key]].filter(Boolean).join(' ')]];
+	}));
+}
+
+/**
  * Backtest verdict: Type I (frozen predictions) is the load-bearing claim, so
  * any regression there fails; Type II documents accepted historical
  * non-matches, so a partial rate only warns.
@@ -132,19 +175,23 @@ export function zipfLevel(alpha, r2) {
 /**
  * Release snapshot of the seeded client-side protocols — shown on the overview
  * (and cited in STATS) until a check is run live in the current session.
+ * Re-measure after every lexicon or grammar change: /api/cut?sampleSize=300&seed=42
+ * (phase1.topGapMedian) and /api/gibberish/protocol?seed=42 (protocol.mean, controls).
  */
 export const RELEASE_SNAPSHOT = {
 	seed: 42,
-	cut: { topGapMedian: 7, sampleSize: 300 },
-	gibberish: { meanRate: 8.6 },
+	cut: { topGapMedian: 22, sampleSize: 300 },
+	// Generator rate plus the Voynich-like controls (same seed, 50 words × 10 runs).
+	gibberish: { meanRate: 11.8, controls: { markov: 7.8, naibbe: 1.4 } },
 };
 
 /**
  * Overview board groups, in display order. The flattened order is also the
  * prev/next order of the check views (and of the nav entries in nav.data.js).
- * @type {Array<{ id: 'prediction'|'ambiguity'|'morphology'|'fingerprint'|'problems', checks: string[] }>}
+ * @type {Array<{ id: 'models'|'prediction'|'ambiguity'|'morphology'|'fingerprint'|'problems', checks: string[] }>}
  */
 export const CHECK_GROUPS = [
+	{ id: 'models', checks: ['model-comparison'] },
 	{ id: 'prediction', checks: ['backwards-test'] },
 	{ id: 'ambiguity', checks: ['cut', 'gibberish'] },
 	{ id: 'morphology', checks: ['segmentation', 'edge-check', 'slot-grammar', 'word-length'] },
@@ -173,7 +220,8 @@ export function parseFigure(figure) {
 
 /**
  * Chart colour per corpus, the same in every validation chart (tokens in
- * _tokens.css, validated together). The control corpus is the neutral ink.
+ * _tokens.css, validated together). The control corpus is the neutral ink;
+ * the cipher model (Naibbe) is a competing explanation, not a control.
  * @type {Record<string, string>}
  */
 export const CORPUS_COLORS = {
@@ -183,5 +231,6 @@ export const CORPUS_COLORS = {
 	medieval: 'var(--chart-medieval)',
 	targum: 'var(--chart-targum)',
 	arabic: 'var(--chart-arabic)',
+	cipher: 'var(--chart-cipher)',
 	control: 'var(--chart-control)',
 };

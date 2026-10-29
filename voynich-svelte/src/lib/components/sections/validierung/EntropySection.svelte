@@ -37,8 +37,9 @@
 			</thead>
 			<tbody>
 				{#each ENTROPY_STATS as r (r.label)}
-					<tr class:ent-ref={r.highlight === 'ref'} class:ent-control={r.highlight === 'control'} class:ent-voynich={r.highlight === 'voynich'}>
+					<tr class:ent-ref={r.highlight === 'ref'} class:ent-control={r.highlight === 'control'} class:ent-cipher={r.highlight === 'cipher'} class:ent-voynich={r.highlight === 'voynich'}>
 						<td>{r.label}</td>
+						<td class="ref-td-n">{r.alphabet}</td>
 						<td class="ref-td-n">{r.h1}</td>
 						<td class="ref-td-n"><strong>{r.h2}</strong></td>
 					</tr>
@@ -53,4 +54,5 @@
 	.ent-ref td      { background: color-mix(in srgb, var(--green) 5%, transparent); }
 	.ent-control td  { background: color-mix(in srgb, var(--ink-f) 5%, transparent); }
 	.ent-voynich td  { background: color-mix(in srgb, var(--gold) 6%, transparent); }
+	.ent-cipher td   { background: color-mix(in srgb, var(--chart-cipher) 7%, transparent); }
 </style>

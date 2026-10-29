@@ -1,11 +1,12 @@
 import { json } from '@sveltejs/kit';
 import { LEXICON } from '$lib';
-import { computeCorpusStats } from '$lib/components/sections/home/gibberish.utils.js';
+import { computeLexiconStats } from '$lib/components/sections/home/gibberish.utils.js';
 import { version } from '../../../../../package.json';
 
+/** Statistics over the lexicon's word types (one per entry), not over the token corpus. */
 export function GET() {
-	const stats = computeCorpusStats(LEXICON);
-	return json({ version, stats }, {
+	const stats = computeLexiconStats(LEXICON);
+	return json({ version, basis: 'lexicon', stats }, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }

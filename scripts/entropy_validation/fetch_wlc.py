@@ -17,7 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scripts.entropy_validation.common import fetch, throttled_batch  # noqa: E402
+from common import fetch, throttled_batch  # noqa: E402
 
 BASE = "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/{book}.xml"
 

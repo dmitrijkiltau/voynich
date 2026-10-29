@@ -1,55 +1,55 @@
 /**
- * Bilingual core-assumptions content for the homepage. Resolve via
+ * Bilingual methodological-principles content for the homepage. Resolve via
  * {@link assumptionsContent}.
  */
 export const ASSUMPTIONS_CONTENT = {
   de: {
-    title: 'Grundannahmen des Entzifferungssystems',
-    description: 'Die methodischen Leitplanken, auf denen das gesamte Entzifferungssystem aufbaut — von der Grundhypothese bis zur botanischen Prüfmethode.',
+    title: 'Methodische Grundsätze',
+    description: 'Die Regeln, nach denen jedes Modell geprüft wird — unabhängig davon, welche Erklärung es vertritt.',
     cards: [
       {
-        title: 'Grundhypothese',
+        title: 'Konkurrierende Modelle',
         textHtml:
-          'Ausgangspunkt ist ein konsonantisches Alphabet mit Niqqud-artigen Vokalmarkierungen, das Mischna-Hebräisch mit aramäischen Lehnpartikeln kodiert. Jedes EVA-Transkriptionszeichen ist positionell determiniert einem hebräischen Äquivalent zugeordnet.',
+          'Keine Erklärung ist gesetzt. Chiffre-, Sprach- und Zufallsmodelle werden mit denselben Kennzahlen gemessen wie das Manuskript: Entropie, Positionsbindung der Glyphen, Zipf-Kurve, Anteil der Einmalwörter, Wortlänge. Das hebräische Lesemodell, auf dem Lexikon, Grammatik und Übersetzer beruhen, ist eines davon.',
       },
       {
-        title: 'Textgattung',
+        title: 'Kontrollen zuerst',
         textHtml:
-          'Vorherrschend ist das Schema eines hippokratisch-mittelalterlichen Medizintraktats: Diagnose → Symptombeschreibung → Therapieindikation → Prognose — belegt vor allem in den botanisch-pharmazeutischen Abschnitten. Zwei Bereiche folgen einem eigenen Muster: Der astronomische Abschnitt (u. a. Folio f58r) liest sich als Register aus Pharmakopöe und Fixsternkatalog, nicht als Diagnoseschema. Das Eröffnungsfolio f1r steht als deklarativer, sui-generis-artiger Text außerhalb beider Muster.',
+          'Eine Lesung zählt erst als Beleg, wenn sie das Manuskript besser liest als Texte ohne Botschaft: Markov-Text aus Voynich-Glyphen, Chiffretext eines lateinischen Klartexts, Wörter mit gemischten Glyphen. Was die Kontrollen genauso gut „lesen“, sagt nichts über die Bedeutung des Manuskripts.',
       },
       {
-        title: 'Methodik: Rückwärtstest',
+        title: 'Vorregistrierung',
         textHtml:
-          'Jede Mapping-Hypothese wird über einen Rückwärtstest geprüft: Ein bekanntes hebräisches oder aramäisches Wort wird nach dem vorgeschlagenen Mapping in die EVA-Transkription übertragen und im Korpus gesucht. Als bestätigt gilt ein Treffer nur bei tatsächlichem Vorkommen, semantisch plausibler Position und passenden Nachbarwörtern. Eine fünfstufige Konfidenzskala (1 = spekulativ bis 5 = gesichert) bewertet die Belastbarkeit jedes Lexikoneintrags.',
+          'Bei vorregistrierten Tests stehen Design, Texte und Entscheidungsregel fest, bevor gemessen wird, und sind über einen Hash eingefroren. Ergebnisse werden auch dann veröffentlicht, wenn sie gegen ein Modell sprechen — auch gegen das hebräische.',
       },
       {
-        title: 'Zeichenmapping & botanische Analyse',
+        title: 'Bildanalyse unabhängig vom Text',
         textHtml:
           'Botanische Analysen folgen einer festen Reihenfolge: zuerst unabhängige Bildbeobachtung entlang aller morphologischen Merkmale, danach eigene botanische Kandidaten. Ein Abgleich mit der bekannten Petersen-Referenzliste erfolgt ausschließlich am Ende, zu Vergleichszwecken — niemals als Ausgangshypothese.',
       },
     ],
   },
   en: {
-    title: 'Core assumptions of the decipherment system',
-    description: 'The methodological guardrails underlying the entire decipherment system — from the core hypothesis to the botanical verification method.',
+    title: 'Methodological principles',
+    description: 'The rules every model is tested by — whichever explanation it stands for.',
     cards: [
       {
-        title: 'Underlying hypothesis',
+        title: 'Competing models',
         textHtml:
-          'The starting point is a consonant alphabet with Niqqud-like vowel markings that encodes Mishnaic Hebrew with Aramaic loan particles. Every EVA transcription sign is assigned a Hebrew equivalent, determined by position.',
+          'No explanation is taken as given. Cipher, language and random models are measured with the same statistics as the manuscript: entropy, positional binding of the glyphs, Zipf curve, share of one-off words, word length. The Hebrew reading model behind the lexicon, grammar and translator is one of them.',
       },
       {
-        title: 'Text genre',
+        title: 'Controls first',
         textHtml:
-          'The dominant schema is that of a Hippocratic-medieval medical treatise: diagnosis → symptom description → therapy indication → prognosis — attested mainly in the botanical-pharmaceutical sections. Two areas follow their own pattern: the astronomical section (incl. folio f58r) reads as a register of pharmacopoeia and fixed-star catalogue, not a diagnostic schema. The opening folio f1r stands as a declarative, sui-generis-style text outside both patterns.',
+          'A reading only counts as evidence once it reads the manuscript better than texts without a message: Markov text built from Voynich glyphs, ciphertext of a Latin plaintext, words with shuffled glyphs. What the controls \u201Cread\u201D just as well says nothing about the meaning of the manuscript.',
       },
       {
-        title: 'Method: backward test',
+        title: 'Pre-registration',
         textHtml:
-          'Every mapping hypothesis is checked via a backward test: a known Hebrew or Aramaic word is transcribed into EVA per the proposed mapping and searched in the corpus. A hit counts as confirmed only with actual occurrence, a semantically plausible position, and matching neighbor words. A five-level confidence scale (1 = speculative to 5 = secure) rates the robustness of every lexicon entry.',
+          'For pre-registered tests, design, texts and decision rule are fixed before measuring and frozen by a hash. Results are published even when they count against a model — including the Hebrew one.',
       },
       {
-        title: 'Sign mapping & botanical analysis',
+        title: 'Image analysis independent of the text',
         textHtml:
           'Botanical analyses follow a fixed order: first independent image observation along all morphological features, then one\u2019s own botanical candidates. A comparison with the known Petersen reference list happens only at the end, for comparison purposes — never as a starting hypothesis.',
       },

@@ -53,6 +53,15 @@ Regelbelege eines einzelnen Folios kommen aus der API (`GET /api/folio/:slug`), 
   Lexikon oder korrekt verworfen), `DIVERGENCE` (echte Lücke). Sollzustand `DIVERGENCE: 0`; nach jeder
   Änderung an einem der beiden Inventare laufen lassen. `--n N` (Default 80), `--cut PATH` / `VOYNICH_CUT`,
   `--delay`.
+- **cut_parity.py** — vergleicht die komplette Phase 1 von `cut.py` Token für Token mit `/api/cut` auf
+  derselben Stichprobe: Abdeckung, Exklusivität nach Kollaps, Top-Kandidat und Kandidatenzahl je Token.
+  `--sample N` / `--seed S` (Default 1000 / 42) oder `--cut-response` (gespeicherte Antwort). Stand
+  28.10.2026: Abdeckung App 61,5 % gegen `cut.py` 71,0 %, Exklusivität 83 % gegen 69,9 %, gleicher
+  Top-Kandidat und gleiche Kandidatenzahl bei 596 von 1000 Tokens. Ursachen, alle in `cut.py` großzügiger:
+  kurze Wurzeln, die selbst Lexikoneintrag sind (`s`, `d`); dokumentierte Mehrfach-Präfixketten inklusive
+  R66-Bankschritt (`qo-k-`, `cth-t-`); Präfixe aus den `PREF_*`-Abschnitten. CUT-Zahlen der App und von
+  `cut.py` sind deshalb nicht austauschbar. **Maßgeblich ist der CUT der App** (`cut.utils.js`, `/api/cut`);
+  `cut.py` ist ein unabhängiger, großzügigerer Prüfer, seine Zahlen werden nicht als CUT-Ergebnis zitiert.
 
 ### OP-B
 

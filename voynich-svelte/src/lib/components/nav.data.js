@@ -31,6 +31,7 @@ const NAV_TREE_RAW = [
 	{
 		labelKey: 'nav.validation', href: '/validation', children: [
 			// One view per check (?check=…), in CHECK_GROUPS order (validation.data.js).
+			{ labelKey: 'nav.validation-model-comparison', href: '/validation?check=model-comparison' },
 			{ labelKey: 'nav.validation-backwards-test', href: '/validation?check=backwards-test' },
 			{ labelKey: 'nav.validation-cut', href: '/validation?check=cut' },
 			{ labelKey: 'nav.validation-gibberish', href: '/validation?check=gibberish' },

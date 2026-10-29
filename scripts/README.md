@@ -4,6 +4,8 @@ Helper scripts for the `voynich-svelte/` project are located in the `scripts/` d
 
 The Python audit toolkit lives in `audit_tools/` (see its own `README.md`).
 
+The controlled tests behind the validation page's model comparison (encoding test, word-level method test, blind coherence test, Naibbe cipher tests with frozen designs) are archived in `hypothesis_tests/` (see its own `README.md`).
+
 ## Audit import
 
 `import-audit.js` converts the code-block output of an audit session (format described in `README_AUDIT.md`) directly into data-file changes. It auto-detects the section of each block and handles all sections in one pass.

@@ -5,12 +5,20 @@ export const CUT_CONTENT = {
     phase2: 'Phase 2',
     phase2b: 'Phase 2b',
   },
+  controlCoverage: {
+    heading: 'Kontroll-Abdeckung',
+    intro:   'Dieselben Kennzahlen auf Voynich-ähnlichen Texten ohne Botschaft, gleich große Stichprobe: sinnfreier Markov-Text 2. Ordnung, auf alle Korpus-Tokens trainiert, und Naibbe-Chiffretext eines lateinischen Plinius-Textes. Eine Kennzahl zählt erst als Beleg für das Lesemodell, wenn das Manuskript beide Kontrollen klar übertrifft.',
+    columns: ['Kennzahl', 'Voynich', 'Markov-2', 'Naibbe (Latein)'],
+    note:    'Eigener Zufallsstrom aus demselben Seed; die Voynich-Stichprobe bleibt unverändert. Im Methodentest vom 28.10.2026 (2.000 Tokens je Text) lagen sichere Lesungen bei 45,2 % (Voynich), 43,6 % (Markov-2) und 43,3 % (Naibbe), siehe Modellvergleich.',
+  },
   intro: 'Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. <strong>Phase 1</strong> bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), <strong>Phase 2</strong> erzeugt Lesarten generativ aus den formalisierten Regeln.',
   phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R1 (qo- = Vav-Verbundpräfix; nur Lesart-Komponente, Sprachverteilung nicht erzwungen), R2 (o-Position), R3/R4 (Imperfekt-Präfixe y-/t-), R8 (-aiin-Suffix diagnostisch für עַיִן, außer daiin/chaiin), R28 (y+t kombiniertes Imperfekt), R40 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie), R45 (d-Relativpräfix nur vor Konsonant), R50 (ee/oo-Vokalklärung), R59 (bare qo = Konnektiv-Partikel), R61 (ol-Präfix „über/auf“), R65 (Glyphen-Positionsklassen q/e), R66 (c-Bank-Ligatur cth/ckh/cph/cfh) und D1/D2 (phonotaktische Warnflags, ohne Konfidenzeffekt) — ${coverage} der Grammatikregeln. R17 und R30 wurden geprüft, aber bewusst nicht aufgenommen — beide brauchen Kontext (Zeilenposition/Sprachregister bzw. Kompositum-Segmentierung), den der per-Token-Generator nicht hat. Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung der als per-Token-tauglich klassifizierten Regeln nötig.`,
+  // Zone names only — the ranges come from THRESHOLDS (validation.data.js zoneLabels).
   thresholds: {
-    fail:   'Kritisch ≤ 15',
-    warn:   'Warnzone 15–20',
-    target: 'Zielkorridor > 20 (N ≥ 300)',
+    fail: 'Kritisch',
+    warn: 'Warnzone',
+    pass: 'Zielkorridor',
+    passNote: (/** @type {number} */ n) => `(N ≥ ${n})`,
   },
   controls: {
     sampleLabel:   'Stichprobengröße',
@@ -49,9 +57,10 @@ export const CUT_CONTENT = {
   collapsed: {
     heading: 'Lesarten-Kollaps (nach Morphemketten-Identität) — OP5-Referenzkennzahl',
     thresholds: {
-      fail:   'Kritisch < 60 %',
-      warn:   'Warnzone 60–80 %',
-      target: 'Zielkorridor ≥ 80 % bei TopGap > 20 (N ≥ 1000)',
+      fail: 'Kritisch',
+      warn: 'Warnzone',
+      pass: 'Zielkorridor',
+      passNote: (/** @type {number} */ topGap, /** @type {number} */ n) => `bei TopGap > ${topGap} (N ≥ ${n})`,
     },
     statLabels: {
       coverage:         'Abdeckung (≥ 1 Lesart)',
@@ -75,12 +84,11 @@ export const CUT_CONTENT = {
     // wenn N (noch) unter der OP5-Mindestgröße liegt — dann ist die Zahl gut, aber
     // noch nicht zitierfähig. Beide Aussagen dürfen nicht in einem Verdict vermischt
     // werden (siehe OP5-Audit 2026-08-01, Reproduzierbarkeits-Korrektur). Als
-    // {prefix, minN, suffix}-Teile statt fertigem String, damit die Zahlen im
+    // {prefix, mid, suffix}-Teile statt fertigem String, damit die Zahlen im
     // Template als eigene Mono-Spans gerendert werden können.
     notCitable: {
       prefix: 'Noch nicht zitierfähig: N=',
       mid: ' analysierbar liegt unter der OP5-Mindestgröße von ',
-      minN: '1000',
       suffix: '.',
     },
   },

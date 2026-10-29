@@ -1,8 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS, toStars } from '$lib';
-	import { TOKEN_INDEX, PARAGRAPH_POOL } from '../lexicon/lexicon.meta.js';
-	import { createRng } from '../home/gibberish.utils.js';
+	import { TOKEN_INDEX, PARAGRAPH_POOL, WORD_INDEX } from '../lexicon/lexicon.meta.js';
+	import { createRng, trainMarkov2, generateMarkov2Word } from '../home/gibberish.utils.js';
+	import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
 	import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from './cut.utils.js';
 	import { runGenerativeCutProtocol, computeRuleCoverage } from './cut-generative.utils.js';
 	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
@@ -16,7 +17,9 @@
 	import CutPhaseCard from './CutPhaseCard.svelte';
 	import HotspotChart from './HotspotChart.svelte';
 	import ThresholdScale from './ThresholdScale.svelte';
-	import { THRESHOLDS } from './validation.data.js';
+	import RunControls from './RunControls.svelte';
+	import ProtocolVerdict from './ProtocolVerdict.svelte';
+	import { THRESHOLDS, zoneLabels } from './validation.data.js';
 	import { CUT_CONTENT as C } from './cut.content.js';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 
@@ -34,6 +37,18 @@
 	let seed         = $state(Date.now());
 	let seedLocked   = $state(false);
 
+	/** @type {import('./validation.data.js').RunField[]} */
+	const RUN_FIELDS = [
+		{ id: 'cut-sample-input', label: C.controls.sampleLabel, min: 50, max: 1000, step: 50, get: () => sampleSize, set: (v) => { sampleSize = v; } },
+	];
+
+	const SCALE_LABELS = zoneLabels(THRESHOLDS.cut, C.thresholds, {
+		notes: { pass: C.thresholds.passNote(THRESHOLDS.cut.minSampleSize) },
+	});
+	const COLLAPSED_SCALE_LABELS = zoneLabels(THRESHOLDS.cutExclusivity, C.collapsed.thresholds, {
+		notes: { pass: C.collapsed.thresholds.passNote(THRESHOLDS.cut.target, THRESHOLDS.cutExclusivity.minSampleSize) },
+	});
+
 	let protocolResult = $state(/** @type {ReturnType<typeof scoreSampledTokens> | null} */ (null));
 	let generativeResult = $state(/** @type {ReturnType<typeof runGenerativeCutProtocol> | null} */ (null));
 	let sequentialResult = $state(/** @type {ReturnType<typeof runSequentialCutProtocol> | null} */ (null));
@@ -46,6 +61,12 @@
 
 	const coverage = computeRuleCoverage(RULES);
 
+	/** Order-2 glyph chain over the corpus — meaningless Voynich-like control text. */
+	const MARKOV = trainMarkov2(WORD_INDEX);
+
+	/** Phase 1 on Voynich-like texts without a message, same sample size. */
+	let controlResults = $state(/** @type {null | { markov: ReturnType<typeof scoreSampledTokens>, naibbe: ReturnType<typeof scoreSampledTokens> }} */ (null));
+
 	function runProtocol() {
 		const effectiveSeed = seedLocked ? seed : Date.now();
 		if (!seedLocked) seed = effectiveSeed;
@@ -54,6 +75,12 @@
 		const sampled = seededSample(pool, sampleSize, rng);
 
 		protocolResult = scoreSampledTokens(sampled, LEXICON);
+		// Own RNG stream, so the Voynich sample and Phase 2b stay identical for a given seed.
+		const controlRng = createRng(effectiveSeed + 1);
+		controlResults = {
+			markov: scoreSampledTokens(Array.from({ length: sampled.length }, () => generateMarkov2Word(MARKOV, controlRng)), LEXICON),
+			naibbe: scoreSampledTokens(seededSample(NAIBBE_SAMPLE, sampled.length, controlRng), LEXICON),
+		};
 		generativeResult = runGenerativeCutProtocol(sampled, RULES);
 		sequentialResult = runSequentialCutProtocol(PARAGRAPH_POOL, sampleSize, rng);
 		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -138,38 +165,22 @@
 			scale={THRESHOLDS.cut}
 			value={protocolResult?.topGapMedian}
 			valueLabel={protocolResult ? `${C.protocol.statLabels.topGapMedian} ${protocolResult.topGapMedian}` : ''}
-			labels={{ fail: C.thresholds.fail, warn: C.thresholds.warn, pass: C.thresholds.target }}
+			labels={SCALE_LABELS}
 		/>
 	</div>
 
 	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
-	<div class="cut-controls">
-		<label class="lbl-xs ctrl-label" for="cut-sample-input">{C.controls.sampleLabel}</label>
-		<input
-			id="cut-sample-input"
-			class="wc-input"
-			type="number"
-			min="50" max="1000" step="50"
-			bind:value={sampleSize}
-		/>
-		<label class="lbl-xs ctrl-label" for="cut-seed-input">{C.controls.seedLabel}</label>
-		<div class="seed-group">
-			<input
-				id="cut-seed-input"
-				class="wc-input seed-input"
-				type="number"
-				bind:value={seed}
-				disabled={!seedLocked}
-			/>
-			<Button variant="outline" size="xs" onclick={() => seedLocked = !seedLocked}
-				title={seedLocked ? C.controls.seedLock : C.controls.seedAuto}>
-				{seedLocked ? '🔒' : '🔮'}
-			</Button>
-		</div>
+	<RunControls
+		fields={RUN_FIELDS}
+		seedId="cut-seed-input"
+		bind:seed
+		bind:seedLocked
+		seedLabels={{ label: C.controls.seedLabel, locked: C.controls.seedLock, auto: C.controls.seedAuto }}
+	>
 		<Button variant="outline" tone="danger" onclick={runProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
 		</Button>
-	</div>
+	</RunControls>
 
 	<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="cut" />
 
@@ -202,10 +213,7 @@
 					<HotspotChart label={C.protocol.hotspotLabel} rules={protocolResult.hotspotRules} total={protocolResult.sampleSize} />
 				</div>
 
-				<div class="proto-verdict"
-					class:verdict-fail={verdict === 'fail'}
-					class:verdict-warn={verdict === 'warn'}
-				>
+				<ProtocolVerdict level={verdict}>
 					{#if verdict === 'fail'}
 						{C.protocol.verdicts.fail(protocolResult.topGapMedian)}
 					{:else if verdict === 'warn'}
@@ -213,7 +221,7 @@
 					{:else}
 						{C.protocol.verdicts.ok(protocolResult.topGapMedian, protocolResult.sampleSize)}
 					{/if}
-				</div>
+				</ProtocolVerdict>
 
 				<p class="raw-caveat">{C.protocol.rawCaveat}</p>
 
@@ -224,7 +232,7 @@
 						scale={THRESHOLDS.cutExclusivity}
 						value={protocolResult.exclusivityRate}
 						valueLabel={`${C.collapsed.statLabels.exclusivityRate} ${protocolResult.exclusivityRate} %`}
-						labels={{ fail: C.collapsed.thresholds.fail, warn: C.collapsed.thresholds.warn, pass: C.collapsed.thresholds.target }}
+						labels={COLLAPSED_SCALE_LABELS}
 					/>
 				</div>
 
@@ -253,22 +261,43 @@
 					</p>
 				</div>
 
-				<div class="proto-verdict"
-					class:verdict-fail={verdictCollapsed === 'fail'}
-					class:verdict-warn={verdictCollapsed === 'warn'}
-				>
-					{#if verdictCollapsed === 'fail'}
-						{C.collapsed.verdicts.fail(protocolResult.exclusivityRate)}
-					{:else if verdictCollapsed === 'warn'}
-						{C.collapsed.verdicts.warn(protocolResult.exclusivityRate, protocolResult.topGapMedianCollapsed)}
-					{:else}
-						{C.collapsed.verdicts.ok(protocolResult.exclusivityRate, protocolResult.topGapMedianCollapsed)}
-					{/if}
-				</div>
+				{#if verdictCollapsed}
+					<ProtocolVerdict level={verdictCollapsed}>
+						{#if verdictCollapsed === 'fail'}
+							{C.collapsed.verdicts.fail(protocolResult.exclusivityRate)}
+						{:else if verdictCollapsed === 'warn'}
+							{C.collapsed.verdicts.warn(protocolResult.exclusivityRate, protocolResult.topGapMedianCollapsed)}
+						{:else}
+							{C.collapsed.verdicts.ok(protocolResult.exclusivityRate, protocolResult.topGapMedianCollapsed)}
+						{/if}
+					</ProtocolVerdict>
+				{/if}
 
 				{#if !collapsedCitable}
 					<div class="citability-note">
-						{C.collapsed.notCitable.prefix}<span class="mono-num">{protocolResult.readableSampleSize}</span>{C.collapsed.notCitable.mid}<span class="mono-num">{C.collapsed.notCitable.minN}</span>{C.collapsed.notCitable.suffix}
+						{C.collapsed.notCitable.prefix}<span class="mono-num">{protocolResult.readableSampleSize}</span>{C.collapsed.notCitable.mid}<span class="mono-num">{THRESHOLDS.cutExclusivity.minSampleSize}</span>{C.collapsed.notCitable.suffix}
+					</div>
+				{/if}
+
+				{#if controlResults}
+					{@const texts = [protocolResult, controlResults.markov, controlResults.naibbe]}
+					<div class="control-section">
+						<div class="collapsed-heading">{C.controlCoverage.heading}</div>
+						<p class="raw-caveat">{C.controlCoverage.intro}</p>
+						<div class="table-wrap">
+							<table class="dt ref-table">
+								<thead>
+									<tr>{#each C.controlCoverage.columns as col (col)}<th>{col}</th>{/each}</tr>
+								</thead>
+								<tbody>
+									<tr><td>{C.collapsed.statLabels.coverage}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.coverage} %</td>{/each}</tr>
+									<tr><td>{C.protocol.statLabels.top1Quote}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.top1Quote} %</td>{/each}</tr>
+									<tr><td>{C.protocol.statLabels.topGapMedian}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.topGapMedian}</td>{/each}</tr>
+									<tr><td>{C.collapsed.statLabels.exclusivityRate}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.exclusivityRate} %</td>{/each}</tr>
+								</tbody>
+							</table>
+						</div>
+						<p class="raw-caveat">{C.controlCoverage.note}</p>
 					</div>
 				{/if}
 
@@ -529,16 +558,6 @@
 		margin-bottom: 1.2rem;
 	}
 
-	/* ── Controls ───────────────────────────────────────── */
-
-	.cut-controls {
-		display: flex;
-		align-items: center;
-		gap: .7rem;
-		margin-bottom: .8rem;
-		flex-wrap: wrap;
-	}
-
 	/* ── Protocol section ───────────────────────────────── */
 
 	.protocol-body {
@@ -580,6 +599,13 @@
 
 	.collapsed-body {
 		border-top: 1px solid var(--parch-dk);
+	}
+
+	.control-section {
+		border-top: 1px solid var(--parch-dk);
+		margin-top: .9rem;
+
+		& .table-wrap { padding: .5rem .9rem 0; }
 	}
 
 	.class-breakdown {
@@ -695,7 +721,6 @@
 	/* ── Print ──────────────────────────────────────────── */
 
 	@media print {
-		:global(#cut) .cut-controls,
 		:global(#cut) .baseline-section,
 		:global(#cut) .table-hint,
 		:global(#cut) .detail-row { display: none !important; }

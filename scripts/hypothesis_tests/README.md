@@ -1,0 +1,62 @@
+# Hypothesis tests — controlled tests of 28.10.2026
+
+Scripts, frozen designs and reports of the tests behind the validation page's
+**model comparison** (`model-comparison.data.js`, `TEST_REGISTER`). Each folder
+is the test package as it was run; the German reports (`*_befunde.md`,
+`*ergebnis*.md`, `DESIGN*.md`, `ERGEBNIS*.md`) are the original write-ups.
+
+| Folder | `TEST_REGISTER` id | Question | Result |
+|---|---|---|---|
+| `encoding_test/` | `encoding` | Does Hebrew/Aramaic text, encoded into EVA with the project mapping, produce Voynich statistics? | No — H2 2.87–3.46 bit vs. 2.12 |
+| `method_test_step1/` | `method-step1` | Does the reading pipeline read the manuscript better than texts without a Hebrew message? | No — Markov-2 and Naibbe ≈ Voynich |
+| `blind_coherence_test/` | `blind-coherence` | Do translated Voynich passages read as more coherent than translated controls? | No — pre-registered rule: closed |
+| `naibbe_cipher_test/` (`frozen/`) | `naibbe-hebrew` | Does Hebrew plaintext in the same verbose cipher reproduce the manuscript better than Latin? | Equivalent |
+| `naibbe_cipher_test/` (`frozen2/`) | `naibbe-genesis` | Is the small Hebrew lead on Zipf α and hapax share specific to Hebrew? | No / unclear |
+
+`validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks
+that led to these tests.
+
+## Toolkit modules
+
+The tests reuse `h1_h2()` (entropy toolkit) and `zipf_stats()` (Zipf toolkit).
+`entkit/entropy_validation` and `zipfkit/zipf_validation` are symlinks to the
+toolkits in `scripts/`, laid out the way `naibbe_cipher_test/metrics.py` and
+the encoding test (`ENC_BASE`) expect them.
+
+Test 2 ran with rebuilt copies of both functions (`naibbe_cipher_test/rekonstruiert/`),
+because the originals were not available in that session. Checked against the
+originals on 28.10.2026:
+
+- `h1_h2()` — identical output (H1, H2, character and word counts) on all test sets.
+- `zipf_stats()` — the rebuilt version fits ranks 1–1000 including types that occur
+  once; the original stops at the first type with frequency 1. Both give the same α
+  as long as at least 1,000 types occur twice or more. Every stored run of Test 1 and
+  Test 2 has at least 2,960 such types (Voynich samples about 2,400), so all published
+  values hold. Do not reuse the rebuilt `zipf_stats()` on small corpora.
+
+## Integrity
+
+`naibbe_cipher_test/frozen*/design.json` pins the SHA-256 of every plaintext, of
+`metrics.py` and of `naibbe_core.py`; `design.sha256` pins the design itself.
+`run_test.py` / `run_test2.py` refuse to run if any of them changed. Verify the
+designs themselves with:
+
+```bash
+cd naibbe_cipher_test/frozen && sha256sum -c design.sha256 && cd ../frozen2 && sha256sum -c design.sha256
+```
+
+All design, plaintext, `metrics.py` and `naibbe_core.py` hashes were re-checked
+after archiving here (28.10.2026): all match.
+
+## Inputs not included
+
+- Greshko's Naibbe repository (`naibbe_repo_dl/`: `naibbe_tables.csv`, Pliny and
+  Dante sources) — https://github.com/greshko/naibbe-cipher. The frozen
+  plaintexts are included, so only `naibbe_tables.csv` is needed to re-run the
+  cipher (its hash is in `design.json` as `tables_sha256`).
+- `wfreq.json` = `GET /api/lexicon/frequencies?type=words&limit=100000`,
+  `lexraw.json` = `GET /api/lexicon?raw=true`, `lex.json` = `GET /api/lexicon`.
+- Reference corpora (`corpora/`) — fetched with the toolkits' `fetch_*.py`.
+- The blind test's rating files (`bewertungen_rater1..3.csv`).
+
+See `NOTICES.md` for the sources and licenses of the included plaintexts.

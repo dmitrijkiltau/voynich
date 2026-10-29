@@ -1,5 +1,6 @@
 /* ── SHARED PROTOCOL UI ───────────────────────────────── */
-/* Used by CutSection, GibberishSection, EdgeCheckSection, SegmentationSection */
+/* Used by CutSection, GibberishSection, EdgeCheckSection, SegmentationSection.
+   Run controls and verdict banners: RunControls.svelte, ProtocolVerdict.svelte. */
 
 /* ── SHARED STATIC-REFERENCE-TABLE UI ────────────────────── */
 /* Used by StaticReferenceSection.svelte (WordLength, SlotGrammar, Entropy) */
@@ -96,21 +97,6 @@
 	}
 }
 
-.seed-group {
-	display: flex;
-	align-items: center;
-	gap: .3rem;
-}
-
-.seed-input {
-	width: 6rem;
-
-	&:disabled {
-		opacity: .6;
-		cursor: not-allowed;
-	}
-}
-
 /* Protocol scaffold */
 .protocol-section {
 	margin-bottom: 2rem;
@@ -167,26 +153,6 @@
 /* Stats */
 .stat-main {
 	flex: 0 1 220px;
-}
-
-/* Verdict banners */
-.proto-verdict {
-	padding: .65rem .9rem;
-	font-size: var(--text-xs);
-	line-height: 1.5;
-	border-top: 1px solid var(--parch-dk);
-	background: color-mix(in srgb, var(--green) 5%, transparent);
-	color: var(--green);
-
-	&.verdict-fail {
-		background: color-mix(in srgb, var(--red) 6%, transparent);
-		color: var(--red);
-	}
-
-	&.verdict-warn {
-		background: color-mix(in srgb, var(--gold) 6%, transparent);
-		color: var(--gold);
-	}
 }
 
 /* Baseline comparison */

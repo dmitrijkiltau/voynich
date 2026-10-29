@@ -1,0 +1,77 @@
+{
+ "Q1_rule": "Is the Hebrew advantage on zipf_alpha and hapax_share (Test 1, B4) Hebrew-specific? Step 0: B4 replicates on parallel text only if min(Heb) > max(Lat) on that metric; otherwise report NOT REPLICATED for it. Per metric: German HEBREW-LIKE if German and Latin seed ranges are disjoint and |mean_G-mean_H| < |mean_G-mean_L|; LATIN-LIKE if German and Hebrew ranges are disjoint and |mean_G-mean_L| < |mean_G-mean_H|; else UNCLEAR. Conclusion: HEBREW-LIKE on both metrics -> advantage NOT Hebrew-specific; LATIN-LIKE on both -> CONSISTENT WITH Hebrew-specific (one comparison language only); otherwise UNCLEAR.",
+ "Q2_rule": "Test 1 six-metric rule applied to pairs (hebrew vs latin), (german vs latin), (german vs hebrew) on the parallel texts.",
+ "builds_on_design_sha256": "a2a07257e2cc97becda9fcb93092067118900f320d62f77aac2359f5e74bfe6c",
+ "cipher_tokens_measured": 34000,
+ "descriptive": "Plaintext letter-bigram conditional entropy H(c_i|c_{i-1}) over the continuous letter stream, for all 7 plaintexts of Tests 1+2, reported next to mean hapax_share and zipf_alpha (descriptive only, no decision).",
+ "hebrew_mapping_note": "mapping from Test 1 (Mishnah ranks) reused unchanged, not refitted to Genesis",
+ "hebrew_to_latin_slot": {
+  "א": "u",
+  "ב": "m",
+  "ג": "y",
+  "ד": "p",
+  "ה": "t",
+  "ו": "i",
+  "ז": "f",
+  "ח": "q",
+  "ט": "h",
+  "י": "e",
+  "כ": "d",
+  "ל": "r",
+  "מ": "a",
+  "נ": "n",
+  "ס": "x",
+  "ע": "l",
+  "פ": "b",
+  "צ": "g",
+  "ק": "v",
+  "ר": "s",
+  "ש": "o",
+  "ת": "c"
+ },
+ "implementation": "Naibbe v1 (naibbe.py): 52-card deck per line, RESPACING 17, unigram-collision retry",
+ "latin_script_cleaning": "Greshko clean_line(): diacritics removed (ä->a, ö->o, ü->u), ß->ss, W->UU, J->I, K->C; same as Pliny/Dante in Test 1",
+ "line_length_letters": 50,
+ "metrics": [
+  "H1",
+  "H2",
+  "posMI",
+  "zipf_alpha",
+  "hapax_share",
+  "mean_len"
+ ],
+ "metrics_sha256": "294dd1ff7b9ffd24d7a04488dab1f69f0daa9a93a61841724ea9cdfff3c4927a",
+ "n_letters_per_plaintext": 52641,
+ "naibbe_core_sha256": "aa12a1cf5bf536d4838b4dd53b4961fb28da0c35bd1e2d16a4236d685ca3f61b",
+ "plaintexts": {
+  "german_genesis_elberfelder1871": {
+   "sha256": "9f460f542145426db54d937502af5a8dbe469bdcb5a22832fe64ba36abec10ff"
+  },
+  "hebrew_genesis_wlc": {
+   "sha256": "e20fe53bd6855aedc311b737e5ea383dc8bbf5dd99192e1a49adc575b2663992"
+  },
+  "latin_genesis_vulgate": {
+   "sha256": "abdab9965eff30b6a667300ad939c70fd084677760890aec567ba3fc2c4815e5"
+  }
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "sources": {
+  "german_genesis_elberfelder1871": "Elberfelder 1871, Genesis (scrollmapper/bible_databases, GerElb1871.txt, public domain)",
+  "hebrew_genesis_wlc": "Westminster Leningrad Codex, Gen.xml (openscriptures/morphhb), consonants only",
+  "latin_genesis_vulgate": "Vulgata Clementina, Genesis (scrollmapper/bible_databases, VulgClementine.txt)"
+ },
+ "tables_sha256": "4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec",
+ "test": "Test 2 - German, parallel text (Genesis from 1:1)",
+ "voynich_reference": "consensus tokens (/api/lexicon/frequencies, 39,144), 10 random subsamples of 34,000 (seeds 0-9), mean per metric"
+}

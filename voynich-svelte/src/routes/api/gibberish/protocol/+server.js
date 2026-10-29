@@ -1,6 +1,8 @@
 import { json } from '@sveltejs/kit';
 import { LEXICON } from '$lib';
-import { runProtocol, analyzeWord } from '$lib/components/sections/home/gibberish.utils.js';
+import { runProtocol, runControlProtocols, analyzeWord } from '$lib/components/sections/home/gibberish.utils.js';
+import { WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { NAIBBE_SAMPLE } from '$lib/components/sections/validierung/naibbe-sample.data.js';
 import { version } from '../../../../../package.json';
 
 const MIN_WORDS = 10;
@@ -18,7 +20,10 @@ function buildResponse(seed, wordCount, runCount, perWord) {
 	let result = cache.get(cacheKey);
 
 	if (!result) {
-		result = runProtocol(LEXICON, wordCount, runCount, seed);
+		result = {
+			...runProtocol(LEXICON, wordCount, runCount, seed),
+			controls: runControlProtocols(LEXICON, WORD_INDEX, NAIBBE_SAMPLE, wordCount, runCount, seed),
+		};
 		cache.set(cacheKey, result);
 		if (cache.size > CACHE_MAX) {
 			const first = /** @type {string} */ (cache.keys().next().value);
@@ -26,7 +31,9 @@ function buildResponse(seed, wordCount, runCount, perWord) {
 		}
 	}
 
-	const { runs, mean, sd, min, max, meanGraphH, meanGraphH2, meanGraphH_raw, meanWordH, genValidation } = result;
+	const { runs, mean, sd, min, max, meanGraphH, meanGraphH2, meanGraphH_raw, meanWordH, genValidation, controls } = result;
+	/** @param {{ mean: number, sd: number, min: number, max: number, rates: number[], lexiconShare: number }} c */
+	const control = (c) => ({ fpRate: +c.mean.toFixed(1), sd: +c.sd.toFixed(1), min: c.min, max: c.max, lexiconShare: +c.lexiconShare.toFixed(1), rates: c.rates });
 
 	return {
 		version,
@@ -41,6 +48,11 @@ function buildResponse(seed, wordCount, runCount, perWord) {
 			meanGraphH_raw,
 			meanWordH,
 			genValidation,
+			controls: {
+				markov: control(controls.markov),
+				naibbe: control(controls.naibbe),
+				generatorLexiconShare: +controls.generatorLexiconShare.toFixed(1),
+			},
 			runs: runs.map((/** @type {{ run: number, fpRate: number, total: number, lexhits: number, passed: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, graphH2: number, wordH: number, graphH_raw: number, words: string[] }} */ r) => ({
 				run: r.run,
 				fpRate: r.fpRate,
