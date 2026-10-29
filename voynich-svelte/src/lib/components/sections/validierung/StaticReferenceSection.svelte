@@ -39,7 +39,7 @@
 	<p class="ref-note">{reproduction.downloadNote}</p>
 
 	<details class="ref-sources-wrap">
-		<summary class="lbl-xs ref-sources-title">{reproduction.sourcesTitle} ({sources.length})</summary>
+		<summary class="lbl-xs ref-sources-title disclosure">{reproduction.sourcesTitle} ({sources.length})</summary>
 		<ul class="ref-sources">
 			{#each sources as s (s.name)}
 				<li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> — {s.license}</li>

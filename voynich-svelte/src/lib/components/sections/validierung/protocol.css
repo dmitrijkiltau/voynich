@@ -61,16 +61,16 @@
 	}
 }
 
-.ref-sources-title {
+/* Summary of a collapsible block (<details><summary class="disclosure">): the
+   global details reset hides the native marker, so draw a chevron instead. */
+.disclosure {
 	display: flex;
 	align-items: center;
 	gap: .45rem;
-	margin-top: 1.2rem;
-	color: var(--ink-f);
 
-	/* The global details reset hides the native marker. */
 	&::before {
 		content: '';
+		flex-shrink: 0;
 		width: .35rem;
 		height: .35rem;
 		border-right: 1.5px solid currentColor;
@@ -82,6 +82,11 @@
 	&:hover { color: var(--ink); }
 
 	[open] > &::before { transform: rotate(45deg); }
+}
+
+.ref-sources-title {
+	margin-top: 1.2rem;
+	color: var(--ink-f);
 }
 
 .ref-sources {
@@ -170,32 +175,6 @@
 /* Stats */
 .stat-main {
 	flex: 0 1 220px;
-}
-
-/* Baseline comparison */
-.baseline-section {
-	padding: .55rem .9rem;
-	border-top: 1px solid var(--parch-dk);
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: .4rem .8rem;
-	font-size: var(--text-xs);
-	background: color-mix(in srgb, var(--blue) 4%, transparent);
-}
-
-.baseline-date {
-	color: var(--ink-f);
-	font-size: var(--text-xs);
-}
-
-.baseline-table {
-	flex: 1 1 100%;
-	font-size: var(--text-xs);
-
-	& td:first-child {
-		color: var(--ink-l);
-	}
 }
 
 .ds-val {

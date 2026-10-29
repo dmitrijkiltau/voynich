@@ -189,6 +189,7 @@
 		font-size: var(--text-2xs);
 		font-weight: 700;
 		letter-spacing: .04em;
+		white-space: nowrap;
 		color: var(--vb-accent);
 	}
 

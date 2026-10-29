@@ -57,7 +57,6 @@
 	/** Timestamp of the last protocol run; formatted per locale on render. */
 	let protocolTime    = $state(0);
 	const protocolDate  = $derived(protocolTime ? fmtDate(protocolTime, getLocale()) : '');
-	let baseline = $state(/** @type {null|{ topGapMedian: number, top1Quote: number, ambiguityIndex: number, sampleSize: number, time: number, coverage: number, exclusivityRate: number, topGapMedianCollapsed: number }} */ (null));
 	let expandedRow = $state(-1);
 	let expandedGenRow = $state(-1);
 	let expandedSeqRow = $state(-1);
@@ -88,26 +87,6 @@
 		sequentialResult = runSequentialCutProtocol(PARAGRAPH_POOL, sampleSize, rng);
 		protocolTime = Date.now();
 		protocolDone = true;
-
-		try {
-			const stored = sessionStorage.getItem('cut_baseline');
-			// Entries from before the switch to timestamps carry a preformatted date instead.
-			if (stored) baseline = JSON.parse(stored);
-			if (typeof baseline?.time !== 'number') baseline = null;
-		} catch (_e) { baseline = null; }
-
-		try {
-			sessionStorage.setItem('cut_baseline', JSON.stringify({
-				topGapMedian: protocolResult.topGapMedian,
-				top1Quote: protocolResult.top1Quote,
-				ambiguityIndex: protocolResult.ambiguityIndex,
-				sampleSize: protocolResult.sampleSize,
-				time: protocolTime,
-				coverage: protocolResult.coverage,
-				exclusivityRate: protocolResult.exclusivityRate,
-				topGapMedianCollapsed: protocolResult.topGapMedianCollapsed,
-			}));
-		} catch (_e) { /* sessionStorage may be unavailable */ }
 	}
 
 	onMount(() => runProtocol());
@@ -201,7 +180,7 @@
 					<div class="stats-grid">
 						<StatCard
 							class="stat-main"
-							tone={verdictTone(verdict)}
+							tone="light"
 							size="lg"
 							value={protocolResult.topGapMedian}
 							label={C.protocol.statLabels.topGapMedian}
@@ -218,15 +197,6 @@
 					<HotspotChart label={C.protocol.hotspotLabel} rules={protocolResult.hotspotRules} total={protocolResult.sampleSize} />
 				</div>
 
-				<ProtocolVerdict level={verdict}>
-					{#if verdict === 'fail'}
-						{C.protocol.verdicts.fail(protocolResult.topGapMedian)}
-					{:else if verdict === 'warn'}
-						{C.protocol.verdicts.warn(protocolResult.topGapMedian)}
-					{:else}
-						{C.protocol.verdicts.ok(protocolResult.topGapMedian, protocolResult.sampleSize)}
-					{/if}
-				</ProtocolVerdict>
 
 				<p class="raw-caveat">{C.protocol.rawCaveat}</p>
 
@@ -290,91 +260,76 @@
 					</div>
 				{/if}
 
-				{#if baseline}
-					<div class="baseline-section">
-						<span class="lbl-xs">{C.baseline.label}</span>
-						<span class="baseline-date">{C.baseline.prevRun} ({fmtDate(baseline.time, getLocale())})</span>
-						<table class="dt baseline-table">
+
+				<details class="cut-details">
+					<summary class="lbl-xs disclosure">{C.detail.tokenTable(protocolResult.sampleSize)}</summary>
+					<div class="results-wrap table-wrap">
+						<p class="table-hint">{C.tableHint}</p>
+						<table class="dt gib-table cut-table cut-table--phase1">
+							<thead>
+								<tr>
+									<th>{C.resultsColumns.num}</th>
+									<th>{C.resultsColumns.token}</th>
+									<th>{C.resultsColumns.candidates}</th>
+									<th>{C.resultsColumns.topGap}</th>
+									<th>{C.resultsColumns.best}</th>
+									<th>{C.resultsColumns.score}</th>
+									<th>{C.resultsColumns.stars}</th>
+									<th>{C.resultsColumns.topRule}</th>
+								</tr>
+							</thead>
 							<tbody>
-								<tr><td>{C.protocol.statLabels.topGapMedian}</td><td class="ds-val">{baseline.topGapMedian}</td></tr>
-								<tr><td>{C.protocol.statLabels.top1Quote}</td><td class="ds-val">{baseline.top1Quote} %</td></tr>
-								<tr><td>{C.protocol.statLabels.ambiguityIndex}</td><td class="ds-val">{baseline.ambiguityIndex}</td></tr>
-								{#if baseline.coverage !== undefined}
-									<tr><td>{C.collapsed.statLabels.coverage}</td><td class="ds-val">{baseline.coverage} %</td></tr>
-									<tr><td>{C.collapsed.statLabels.exclusivityRate}</td><td class="ds-val">{baseline.exclusivityRate} %</td></tr>
-									<tr><td>{C.collapsed.statLabels.topGapMedian}</td><td class="ds-val">{baseline.topGapMedianCollapsed}</td></tr>
-								{/if}
+								{#each protocolResult.perToken as r, i (i)}
+									{@const winner = r.candidates[0]}
+									<tr
+										class="row-clickable"
+										onclick={() => toggleRow(i)}
+										onkeydown={(event) => onRowKeydown(event, true, () => toggleRow(i))}
+										role="button"
+										tabindex="0"
+										aria-expanded={expandedRow === i}
+									>
+										<td class="td-n">{i + 1}</td>
+										<td class="td-eva">{r.token}</td>
+										<td class="td-n">{r.metrics.candidateCount}</td>
+										<td class="td-n">{r.metrics.topGap}</td>
+										<td class="td-eva">{winner ? formatCandidate(winner) : '—'}</td>
+										<td class="td-n">{winner ? winner.score : '—'}</td>
+										<td class="td-stars">{winner?.entry ? toStars(winner.entry.confidenceStars) : '—'}</td>
+										<td class="td-rule">{winner?.connective ? 'R41' : winner?.entry?.rulesApplied?.[0] ?? '—'}</td>
+									</tr>
+									{#if expandedRow === i}
+										<tr class="detail-row">
+											<td colspan="8">
+												<div class="word-detail">
+													<strong>{C.detail.heading}</strong>
+													{#each r.candidates.slice(0, 10) as c, ci (ci)}
+														<div class="candidate-row">
+															<span class="cand-rank">#{ci + 1}</span>
+															<span class="cand-lex">{c.connective ? 'R41' : c.entry ? '★' : ' '}</span>
+															<span class="td-eva">{formatCandidate(c)}</span>
+															<span class="cand-score">{c.score}</span>
+															{#if c.connective}
+																<span class="cand-gloss">{c.heb} ({c.de})</span>
+															{:else if c.entry}
+																<span class="cand-gloss">{c.entry.heb} ({c.entry.de})</span>
+																{#if c.viaAlias}
+																	<span class="cand-alias">[Alias: {c.root} → {c.viaAlias}]</span>
+																{/if}
+															{:else}
+																<span class="cand-gloss cand-nolex">{C.detail.noLexicon}</span>
+															{/if}
+														</div>
+													{/each}
+												</div>
+											</td>
+										</tr>
+									{/if}
+								{/each}
 							</tbody>
 						</table>
 					</div>
-				{/if}
-
-				<div class="results-wrap table-wrap">
-					<p class="table-hint">{C.tableHint}</p>
-					<table class="dt gib-table cut-table cut-table--phase1">
-						<thead>
-							<tr>
-								<th>{C.resultsColumns.num}</th>
-								<th>{C.resultsColumns.token}</th>
-								<th>{C.resultsColumns.candidates}</th>
-								<th>{C.resultsColumns.topGap}</th>
-								<th>{C.resultsColumns.best}</th>
-								<th>{C.resultsColumns.score}</th>
-								<th>{C.resultsColumns.stars}</th>
-								<th>{C.resultsColumns.topRule}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{#each protocolResult.perToken as r, i (i)}
-								{@const winner = r.candidates[0]}
-								<tr
-									class="row-clickable"
-									onclick={() => toggleRow(i)}
-									onkeydown={(event) => onRowKeydown(event, true, () => toggleRow(i))}
-									role="button"
-									tabindex="0"
-									aria-expanded={expandedRow === i}
-								>
-									<td class="td-n">{i + 1}</td>
-									<td class="td-eva">{r.token}</td>
-									<td class="td-n">{r.metrics.candidateCount}</td>
-									<td class="td-n">{r.metrics.topGap}</td>
-									<td class="td-eva">{winner ? formatCandidate(winner) : '—'}</td>
-									<td class="td-n">{winner ? winner.score : '—'}</td>
-									<td class="td-stars">{winner?.entry ? toStars(winner.entry.confidenceStars) : '—'}</td>
-									<td class="td-rule">{winner?.connective ? 'R41' : winner?.entry?.rulesApplied?.[0] ?? '—'}</td>
-								</tr>
-								{#if expandedRow === i}
-									<tr class="detail-row">
-										<td colspan="8">
-											<div class="word-detail">
-												<strong>{C.detail.heading}</strong>
-												{#each r.candidates.slice(0, 10) as c, ci (ci)}
-													<div class="candidate-row">
-														<span class="cand-rank">#{ci + 1}</span>
-														<span class="cand-lex">{c.connective ? 'R41' : c.entry ? '★' : ' '}</span>
-														<span class="td-eva">{formatCandidate(c)}</span>
-														<span class="cand-score">{c.score}</span>
-														{#if c.connective}
-															<span class="cand-gloss">{c.heb} ({c.de})</span>
-														{:else if c.entry}
-															<span class="cand-gloss">{c.entry.heb} ({c.entry.de})</span>
-															{#if c.viaAlias}
-																<span class="cand-alias">[Alias: {c.root} → {c.viaAlias}]</span>
-															{/if}
-														{:else}
-															<span class="cand-gloss cand-nolex">{C.detail.noLexicon}</span>
-														{/if}
-													</div>
-												{/each}
-											</div>
-										</td>
-									</tr>
-								{/if}
-							{/each}
-						</tbody>
-					</table>
-				</div>
+				</details>
 			{/if}
 		</CutPhaseCard>
 	{/if}
@@ -622,6 +577,12 @@
 
 	/* ── Results table ──────────────────────────────────── */
 
+	.cut-details > summary {
+		padding: .55rem .9rem;
+		border-top: 1px solid var(--parch-dk);
+		color: var(--ink-l);
+	}
+
 	.results-wrap {
 		max-height: 560px;
 		overflow-y: auto;
@@ -708,7 +669,6 @@
 	/* ── Print ──────────────────────────────────────────── */
 
 	@media print {
-		:global(#cut) .baseline-section,
 		:global(#cut) .table-hint,
 		:global(#cut) .detail-row { display: none !important; }
 	}

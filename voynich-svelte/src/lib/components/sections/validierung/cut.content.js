@@ -16,7 +16,7 @@ export const CUT_CONTENT = {
   thresholds: {
     fail: 'Kritisch',
     warn: 'Warnzone',
-    pass: 'Zielkorridor',
+    pass: 'Ziel',
     passNote: (/** @type {number} */ n) => `(N ≥ ${n})`,
   },
   controls: {
@@ -38,11 +38,6 @@ export const CUT_CONTENT = {
       distinctTypes: 'davon distinkte Typen',
     },
     hotspotLabel: 'Hotspot-Regeln (gewinnende Kandidaten, ohne Auto-Regeln)',
-    verdicts: {
-      fail: (/** @type {number} */ m) => `⚠ TopGap-Median ${m} — kritisch (≤ 15): Das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.`,
-      warn: (/** @type {number} */ m) => `⚠ TopGap-Median ${m} — Warnzone (15–20): Tendenz zur Eindeutigkeit, aber noch kein klarer Zielkorridor.`,
-      ok:   (/** @type {number} */ m, /** @type {number} */ n) => `TopGap-Median ${m} > 20 (N=${n} ≥ 300) — internes Phase-1-Kriterium erfüllt. Belastbar erst, wenn das Manuskript die Kontrolltexte klar übertrifft; OP5 gilt zudem erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.`,
-    },
     // Diese Rohmetrik vermischt Abdeckung (Tokens ohne Lesart) und Buchungsredundanz
     // (mehrfache Ableitungen derselben Morphemkette) mit echter Mehrdeutigkeit —
     // siehe OP5-Audit 2026-08-01. Referenzkennzahl für OP5 ist die kollabierte
@@ -58,7 +53,7 @@ export const CUT_CONTENT = {
     thresholds: {
       fail: 'Kritisch',
       warn: 'Warnzone',
-      pass: 'Zielkorridor',
+      pass: 'Ziel',
       passNote: (/** @type {number} */ topGap, /** @type {number} */ n) => `bei TopGap > ${topGap} (N ≥ ${n})`,
     },
     statLabels: {
@@ -76,10 +71,10 @@ export const CUT_CONTENT = {
     },
     verdicts: {
       fail: (/** @type {number} */ r) => `⚠ Exklusivitätsquote ${r} % — kritisch (< 60 %): auch nach Kollaps konkurrieren zu viele Lesarten.`,
-      warn: (/** @type {number} */ r, /** @type {number} */ m) => `⚠ Exklusivitätsquote ${r} % / TopGap-Median ${m} — noch unter dem OP5-Zielkorridor (≥ 80 % bei > 20).`,
+      warn: (/** @type {number} */ r, /** @type {number} */ m) => `⚠ Exklusivitätsquote ${r} % / TopGap-Median ${m} — Warnzone (Ziel: ≥ 80 % bei TopGap-Median > 20).`,
       ok:   (/** @type {number} */ r, /** @type {number} */ m) => `Exklusivitätsquote ${r} % ≥ 80 bei TopGap-Median ${m} > 20 — internes OP5-Kriterium erfüllt. Als Beleg für das Lesemodell zählt der Wert erst, wenn das Manuskript die Kontrolltexte klar übertrifft (Zeile unten).`,
     },
-    // Separat von fail/warn/ok oben: die Rate kann den Zielkorridor treffen, auch
+    // Separat von fail/warn/ok oben: die Rate kann das Ziel treffen, auch
     // wenn N (noch) unter der OP5-Mindestgröße liegt — dann ist die Zahl gut, aber
     // noch nicht zitierfähig. Beide Aussagen dürfen nicht in einem Verdict vermischt
     // werden (siehe OP5-Audit 2026-08-01, Reproduzierbarkeits-Korrektur). Als
@@ -90,10 +85,6 @@ export const CUT_CONTENT = {
       mid: ' analysierbar liegt unter der OP5-Mindestgröße von ',
       suffix: '.',
     },
-  },
-  baseline: {
-    label:   'Vergleich',
-    prevRun: 'Vorheriger Lauf',
   },
   resultsColumns: {
     num:       '#',
@@ -108,6 +99,7 @@ export const CUT_CONTENT = {
   detail: {
     heading: 'Rangliste der Kandidaten',
     noLexicon: '— (kein Lexikoneintrag)',
+    tokenTable: (/** @type {number} */ n) => `Token-Tabelle (${n} Tokens)`,
   },
   tableHint: 'Zeile mit Enter oder Leertaste aufklappen.',
   phase2: {

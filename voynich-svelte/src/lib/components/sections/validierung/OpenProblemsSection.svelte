@@ -95,7 +95,7 @@
 							<p class="problem-body">{p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
 							{#if hypothesis.length > HYPOTHESIS_COLLAPSE_CHARS}
 								<details class="problem-hyp">
-									<summary class="hyp-label">{C.workingHypothesisLabel}</summary>
+									<summary class="hyp-label disclosure">{C.workingHypothesisLabel}</summary>
 									{hypothesis}
 								</details>
 							{:else}
@@ -271,30 +271,6 @@
 		margin-top: .3rem;
 	}
 
-	/* The global details reset hides the native marker — draw the card header's chevron instead. */
-	details.problem-hyp summary {
-		display: inline-flex;
-		align-items: center;
-		gap: .45rem;
-
-		&::before {
-			content: '';
-			width: .35rem;
-			height: .35rem;
-			border-right: 1.5px solid currentColor;
-			border-bottom: 1.5px solid currentColor;
-			transform: rotate(-45deg);
-			transition: transform var(--t-norm) ease;
-		}
-
-		&:hover { color: var(--ink); }
-	}
-
-	details.problem-hyp[open] summary {
-		display: flex;
-
-		&::before { transform: rotate(45deg); }
-	}
 
 	.hyp-label {
 		font-family: var(--font-smallcaps);

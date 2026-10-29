@@ -51,7 +51,6 @@
 	/** Timestamp of the last protocol run; formatted per locale on render. */
 	let protocolTime = $state(0);
 	const protocolDate = $derived(protocolTime ? fmtDate(protocolTime, getLocale()) : '');
-	let baseline     = $state(/** @type {null|{ mean: string, sd: string, min: number, max: number, meanGraphH: number, meanGraphH_raw: number, meanWordH: number, time: number }} */ (null));
 	let genValidation = $state(/** @type {null|{ lengthDelta: number, entropyDelta: number, genMeanLength: number, lexiconMeanLength: number, genEntropy: number, lexiconEntropy: number }} */ (null));
 	/** Voynich-like controls, same seed and word count as the generator protocol. */
 	let controls = $state(/** @type {null|ReturnType<typeof runControlProtocols>} */ (null));
@@ -74,22 +73,6 @@
 		protocolDone = true;
 		genValidation = result.genValidation;
 		controls = runControlProtocols(LEXICON, WORD_INDEX, NAIBBE_SAMPLE, wordCount, 10, effectiveSeed);
-
-		try {
-			const stored = sessionStorage.getItem('gibberish_baseline');
-			// Entries from before the switch to timestamps carry a preformatted date instead.
-			if (stored) baseline = JSON.parse(stored);
-			if (typeof baseline?.time !== 'number') baseline = null;
-		} catch (_e) { baseline = null; }
-
-		try {
-			sessionStorage.setItem('gibberish_baseline', JSON.stringify({
-				mean: result.mean.toFixed(1), sd: result.sd.toFixed(1),
-				min: result.min, max: result.max,
-				meanGraphH: result.meanGraphH, meanGraphH_raw: result.meanGraphH_raw,
-				meanWordH: result.meanWordH, time: protocolTime,
-			}));
-		} catch (_e) { /* sessionStorage may be unavailable */ }
 	}
 
 	const stats = $derived(tested ? computeRunStats(results) : null);
@@ -205,7 +188,6 @@
 			valueLabel={protocolStats ? C.protocol.chart.mean(protocolStats.mean) : ''}
 			labels={scaleLabels}
 		/>
-		<p class="gib-hist">{C.thresholds.historical}</p>
 	</div>
 
 	<!-- ── Controls ──────────────────────────────────────────────────────────── -->
@@ -337,26 +319,37 @@
 					</tbody>
 				</table>
 
+			</div>
+
+			<ProtocolVerdict level={protocolStats.failProtocol ? 'fail' : protocolStats.warnProtocol ? 'warn' : 'pass'}>
+				{#if protocolStats.failProtocol}
+					{C.protocol.verdicts.fail(protocolStats.mean)}
+				{:else if protocolStats.warnProtocol}
+					{C.protocol.verdicts.warn(protocolStats.mean)}
+				{:else}
+					{C.protocol.verdicts.ok(protocolStats.mean)}
+				{/if}
+			</ProtocolVerdict>
+			<ProtocolVerdict level={protocolStats.entropyAligned ? 'pass' : 'warn'}>
+				{#if protocolStats.entropyAligned}
+					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, STATS.rules, protocolStats.meanGraphH2, H2_MANUSCRIPT_REF)}
+				{:else}
+					{C.protocol.verdictsEntropy.warn(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias)}
+				{/if}
+			</ProtocolVerdict>
+
+
+			<details class="gib-details">
+				<summary class="lbl-xs disclosure">{C.protocol.descStats}</summary>
 				<table class="dt desc-stats">
-					<thead>
-						<tr><th colspan="2">{C.protocol.descStats}</th></tr>
-					</thead>
 					<tbody>
 						<tr>
 							<td>{C.protocol.descRows.mean}</td>
-							<td class="ds-val">{protocolStats.mean} %
-								{#if baseline}
-									<span class="ds-delta" class:ds-delta-pos={+protocolStats.mean > +baseline.mean}>{+protocolStats.mean - +baseline.mean >= 0 ? '+' : ''}{(+protocolStats.mean - +baseline.mean).toFixed(1)} PP</span>
-								{/if}
-							</td>
+							<td class="ds-val">{protocolStats.mean} %</td>
 						</tr>
 						<tr><td>{C.protocol.descRows.sd}</td><td class="ds-val">± {protocolStats.sd} %</td></tr>
-						<tr><td>{C.protocol.descRows.min}</td><td class="ds-val">{protocolStats.min} %
-							{#if baseline}<span class="ds-delta" class:ds-delta-pos={protocolStats.min > baseline.min}>{protocolStats.min - baseline.min >= 0 ? '+' : ''}{protocolStats.min - baseline.min} PP</span>{/if}
-						</td></tr>
-						<tr><td>{C.protocol.descRows.max}</td><td class="ds-val">{protocolStats.max} %
-							{#if baseline}<span class="ds-delta" class:ds-delta-pos={protocolStats.max > baseline.max}>{protocolStats.max - baseline.max >= 0 ? '+' : ''}{protocolStats.max - baseline.max} PP</span>{/if}
-						</td></tr>
+						<tr><td>{C.protocol.descRows.min}</td><td class="ds-val">{protocolStats.min} %</td></tr>
+						<tr><td>{C.protocol.descRows.max}</td><td class="ds-val">{protocolStats.max} %</td></tr>
 						<tr class:ds-crit={protocolStats.overAbbruch > 0}>
 							<td>{C.protocol.descRows.overAbort}</td>
 							<td class="ds-val">{protocolStats.overAbbruch} / 10</td>
@@ -416,52 +409,19 @@
 						</tr>
 					</tbody>
 				</table>
-			</div>
-
-			<ProtocolVerdict level={protocolStats.failProtocol ? 'fail' : protocolStats.warnProtocol ? 'warn' : 'pass'}>
-				{#if protocolStats.failProtocol}
-					{C.protocol.verdicts.fail(protocolStats.mean)}
-				{:else if protocolStats.warnProtocol}
-					{C.protocol.verdicts.warn(protocolStats.mean)}
-				{:else}
-					{C.protocol.verdicts.ok(protocolStats.mean)}
+				{#if genValidation}
+					<div class="genval-section">
+						<span class="lbl-xs">{C.lexiconValidation.title}</span>
+						<table class="dt genval-table">
+							<tbody>
+								<tr><td>{C.lexiconValidation.length}</td><td class="ds-val">{genValidation.genMeanLength} ({C.lexiconValidation.reference}: {genValidation.lexiconMeanLength}, Δ{genValidation.lengthDelta >= 0 ? '+' : ''}{genValidation.lengthDelta})</td></tr>
+								<tr><td>{C.lexiconValidation.entropy}</td><td class="ds-val">{genValidation.genEntropy} bit ({C.lexiconValidation.reference}: {genValidation.lexiconEntropy} bit, Δ{genValidation.entropyDelta >= 0 ? '+' : ''}{genValidation.entropyDelta} bit)</td></tr>
+							</tbody>
+						</table>
+						<span class="lbl-3xs genval-note">{C.lexiconValidation.note}</span>
+					</div>
 				{/if}
-			</ProtocolVerdict>
-			<ProtocolVerdict level={protocolStats.entropyAligned ? 'pass' : 'warn'}>
-				{#if protocolStats.entropyAligned}
-					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, STATS.rules, protocolStats.meanGraphH2, H2_MANUSCRIPT_REF)}
-				{:else}
-					{C.protocol.verdictsEntropy.warn(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias)}
-				{/if}
-			</ProtocolVerdict>
-
-			{#if baseline}
-				<div class="baseline-section">
-					<span class="lbl-xs">{C.baseline.label}</span>
-					<span class="baseline-date">{C.baseline.prevRun} ({fmtDate(baseline.time, getLocale())})</span>
-					<table class="dt baseline-table">
-						<tbody>
-							<tr><td>{C.protocol.descRows.mean}</td><td class="ds-val">{baseline.mean} %</td></tr>
-							<tr><td>{C.protocol.descRows.sd}</td><td class="ds-val">± {baseline.sd} %</td></tr>
-							<tr><td>{C.protocol.descRows.min}</td><td class="ds-val">{baseline.min} %</td></tr>
-							<tr><td>{C.protocol.descRows.max}</td><td class="ds-val">{baseline.max} %</td></tr>
-						</tbody>
-					</table>
-				</div>
-			{/if}
-
-			{#if genValidation}
-				<div class="genval-section">
-					<span class="lbl-xs">{C.lexiconValidation.title}</span>
-					<table class="dt genval-table">
-						<tbody>
-							<tr><td>{C.lexiconValidation.length}</td><td class="ds-val">{genValidation.genMeanLength} ({C.lexiconValidation.reference}: {genValidation.lexiconMeanLength}, Δ{genValidation.lengthDelta >= 0 ? '+' : ''}{genValidation.lengthDelta})</td></tr>
-							<tr><td>{C.lexiconValidation.entropy}</td><td class="ds-val">{genValidation.genEntropy} bit ({C.lexiconValidation.reference}: {genValidation.lexiconEntropy} bit, Δ{genValidation.entropyDelta >= 0 ? '+' : ''}{genValidation.entropyDelta} bit)</td></tr>
-						</tbody>
-					</table>
-					<span class="lbl-3xs genval-note">{C.lexiconValidation.note}</span>
-				</div>
-			{/if}
+			</details>
 		</div>
 	{/if}
 
@@ -600,11 +560,6 @@
 		margin-bottom: 1.2rem;
 	}
 
-	.gib-hist {
-		margin: .35rem 0 0;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-	}
 
 	.gib-note {
 		font-size: var(--text-xs);
@@ -652,9 +607,19 @@
 	}
 
 	.proto-table {
-		flex: 1 1 380px;
+		flex: 1 1 100%;
 		font-size: var(--text-xs);
-		border-right: 1px solid var(--parch-dk);
+	}
+
+	.gib-details {
+		border-top: 1px solid var(--parch-dk);
+
+		& > summary {
+			padding: .55rem .9rem;
+			color: var(--ink-l);
+		}
+
+		& .desc-stats { width: 100%; }
 	}
 
 	.td-run {
@@ -693,21 +658,8 @@
 	}
 
 	.desc-stats {
-		flex: 1 1 300px;
 		font-size: var(--text-xs);
-		align-self: stretch;
 		border-collapse: collapse;
-
-		& thead th {
-			font-family: var(--font-smallcaps);
-			font-size: var(--text-xs);
-			letter-spacing: .1em;
-			text-transform: uppercase;
-			color: var(--ink-f);
-			background: var(--parch-d);
-			text-align: left;
-			padding: .4rem .7rem;
-		}
 
 		& tbody tr:nth-child(even):not(.ds-sep) {
 			background: color-mix(in srgb, var(--ink-f) 3%, transparent);
@@ -798,17 +750,6 @@
 	.ms-pass    { color: var(--gold); font-weight: 600; }
 	.ms-lex     { color: var(--red); font-size: var(--text-xs); font-style: italic; }
 
-	.ds-delta {
-		display: inline-block;
-		margin-left: .35rem;
-		font-size: var(--text-xs);
-		font-weight: 600;
-		color: var(--green);
-
-		&.ds-delta-pos {
-			color: var(--red);
-		}
-	}
 
 	.ds-sep td {
 		padding: 0;
@@ -886,7 +827,6 @@
 
 	@media print {
 		:global(#gibberish) .single-section,
-		:global(#gibberish) .baseline-section,
 		:global(#gibberish) .genval-section,
 		:global(#gibberish) .detail-row,
 		:global(#gibberish) .gib-summary,

@@ -90,6 +90,8 @@
       background: var(--parch-100);
       border-color: var(--border);
       box-shadow: var(--shadow-sm);
+      /* Plain figures stay neutral; colour is reserved for verdict tones. */
+      & .stat-card-value { color: var(--ink); }
     }
 
     &.stat-card--gold  {

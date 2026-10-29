@@ -346,6 +346,7 @@
 		font-size: var(--text-2xs);
 		font-weight: 700;
 		letter-spacing: .04em;
+		white-space: nowrap;
 
 		&.val-legend-badge--pass { color: color-mix(in srgb, var(--green) 55%, var(--dark-text)); }
 		&.val-legend-badge--warn { color: color-mix(in srgb, var(--gold) 75%, var(--dark-text)); }
