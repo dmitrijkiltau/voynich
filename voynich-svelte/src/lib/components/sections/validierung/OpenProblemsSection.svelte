@@ -1,5 +1,5 @@
 <script>
-	import { OPEN_PROBLEMS } from './open-problems.data.js';
+	import { OPEN_PROBLEMS, localizedProblem } from './open-problems.data.js';
 	import { STATS } from '$lib/index.js';
 	import Section from '$lib/components/Section.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
@@ -21,7 +21,11 @@
 		onStatus?.({ level: 'neutral', label: `${open}`, value: open, display: `${open}` });
 	});
 
-	const C = $derived(openProblemsContent(getLocale()));
+	const locale = $derived(getLocale());
+	const C = $derived(openProblemsContent(locale));
+
+	/** Working hypotheses longer than this start collapsed. */
+	const HYPOTHESIS_COLLAPSE_CHARS = 1000;
 	/** @type {Record<string, string>} */
 	const severityLabels = $derived(C.severity);
 	/** @type {Record<string, string>} */
@@ -75,7 +79,9 @@
 		</p>
 
 		<div class="problem-list">
-			{#each visibleProblems as p (p.id)}
+			{#each visibleProblems as problem (problem.id)}
+				{@const p = localizedProblem(problem, locale)}
+				{@const hypothesis = p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
 				<div class="problem-card" class:moratorium={p.status === 'moratorium'} class:is-closed={!openState[p.id]}>
 					<button class="problem-header" onclick={() => toggle(p.id)} aria-expanded={openState[p.id]}>
 						<span class="problem-id">{p.id}</span>
@@ -87,15 +93,15 @@
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
 							<p class="problem-body">{p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
-							{#if ['OP3', 'OP5', 'OP14', 'OP-A', 'OP-B'].includes(p.id)}
+							{#if hypothesis.length > HYPOTHESIS_COLLAPSE_CHARS}
 								<details class="problem-hyp">
 									<summary class="hyp-label">{C.workingHypothesisLabel}</summary>
-									{p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
+									{hypothesis}
 								</details>
 							{:else}
 								<div class="problem-hyp">
 									<span class="hyp-label">{C.workingHypothesisLabel}</span>
-									{p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
+									{hypothesis}
 								</div>
 							{/if}
 							{#if p.id === 'OP4'}
@@ -265,12 +271,29 @@
 		margin-top: .3rem;
 	}
 
+	/* The global details reset hides the native marker — draw the card header's chevron instead. */
 	details.problem-hyp summary {
-		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		gap: .45rem;
+
+		&::before {
+			content: '';
+			width: .35rem;
+			height: .35rem;
+			border-right: 1.5px solid currentColor;
+			border-bottom: 1.5px solid currentColor;
+			transform: rotate(-45deg);
+			transition: transform var(--t-norm) ease;
+		}
+
+		&:hover { color: var(--ink); }
 	}
 
-	details.problem-hyp summary::marker {
-		color: var(--ink-l);
+	details.problem-hyp[open] summary {
+		display: flex;
+
+		&::before { transform: rotate(45deg); }
 	}
 
 	.hyp-label {

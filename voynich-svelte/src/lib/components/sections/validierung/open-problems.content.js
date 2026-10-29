@@ -1,7 +1,7 @@
 /**
  * Bilingual chrome for the OpenProblemsSection. The problem entries
- * themselves (open-problems.data.js) keep German research prose by design —
- * see AGENTS.md. Resolve per-locale via {@link openProblemsContent}.
+ * themselves live in open-problems.data.js (German source text plus an `en`
+ * translation). Resolve per-locale via {@link openProblemsContent}.
  */
 export const OPEN_PROBLEMS_CONTENT = {
   de: {

@@ -5,6 +5,7 @@
 	import { WORD_INDEX } from '../lexicon/lexicon.meta.js';
 	import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { fmtDate } from '$lib/i18n/messages.js';
 	import { gibberishContent } from './gibberish.content.js';
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
@@ -47,8 +48,10 @@
 	/** @type {{ run: number, total: number, fpRate: number, passed: number, lexhits: number, capped: number, invalid: number, d1count: number, d2count: number, graphH: number, graphH2: number, wordH: number, graphH_raw: number }[]} */
 	let runs         = $state([]);
 	let protocolDone = $state(false);
-	let protocolDate = $state('');
-	let baseline     = $state(/** @type {null|{ mean: string, sd: string, min: number, max: number, meanGraphH: number, meanGraphH_raw: number, meanWordH: number, date: string }} */ (null));
+	/** Timestamp of the last protocol run; formatted per locale on render. */
+	let protocolTime = $state(0);
+	const protocolDate = $derived(protocolTime ? fmtDate(protocolTime, getLocale()) : '');
+	let baseline     = $state(/** @type {null|{ mean: string, sd: string, min: number, max: number, meanGraphH: number, meanGraphH_raw: number, meanWordH: number, time: number }} */ (null));
 	let genValidation = $state(/** @type {null|{ lengthDelta: number, entropyDelta: number, genMeanLength: number, lexiconMeanLength: number, genEntropy: number, lexiconEntropy: number }} */ (null));
 	/** Voynich-like controls, same seed and word count as the generator protocol. */
 	let controls = $state(/** @type {null|ReturnType<typeof runControlProtocols>} */ (null));
@@ -67,14 +70,16 @@
 		if (!seedLocked) seed = effectiveSeed;
 		const result = runProtocol(LEXICON, wordCount, 10, effectiveSeed);
 		runs = result.runs;
-		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+		protocolTime = Date.now();
 		protocolDone = true;
 		genValidation = result.genValidation;
 		controls = runControlProtocols(LEXICON, WORD_INDEX, NAIBBE_SAMPLE, wordCount, 10, effectiveSeed);
 
 		try {
 			const stored = sessionStorage.getItem('gibberish_baseline');
+			// Entries from before the switch to timestamps carry a preformatted date instead.
 			if (stored) baseline = JSON.parse(stored);
+			if (typeof baseline?.time !== 'number') baseline = null;
 		} catch (_e) { baseline = null; }
 
 		try {
@@ -82,7 +87,7 @@
 				mean: result.mean.toFixed(1), sd: result.sd.toFixed(1),
 				min: result.min, max: result.max,
 				meanGraphH: result.meanGraphH, meanGraphH_raw: result.meanGraphH_raw,
-				meanWordH: result.meanWordH, date: protocolDate,
+				meanWordH: result.meanWordH, time: protocolTime,
 			}));
 		} catch (_e) { /* sessionStorage may be unavailable */ }
 	}
@@ -363,8 +368,8 @@
 							<td>{C.protocol.descRows.distance}</td>
 							<td class="ds-val ds-abstand" class:ds-pos={protocolStats.abstand.startsWith('+')}>{protocolStats.abstand} PP</td>
 						</tr>
-						<tr><td>∅ D1 / Lauf</td><td class="ds-val">{(+protocolStats.meanD1).toFixed(1)}</td></tr>
-						<tr><td>∅ D2 / Lauf</td><td class="ds-val">{(+protocolStats.meanD2).toFixed(1)}</td></tr>
+						<tr><td>{C.protocol.descRows.meanD1}</td><td class="ds-val">{(+protocolStats.meanD1).toFixed(1)}</td></tr>
+						<tr><td>{C.protocol.descRows.meanD2}</td><td class="ds-val">{(+protocolStats.meanD2).toFixed(1)}</td></tr>
 						<tr class="ds-sep"><td colspan="2"></td></tr>
 						<tr><td>{C.protocol.descRows.wordH}</td><td class="ds-val">{(+protocolStats.meanWordH).toFixed(2)} bit</td></tr>
 						<tr>
@@ -434,7 +439,7 @@
 			{#if baseline}
 				<div class="baseline-section">
 					<span class="lbl-xs">{C.baseline.label}</span>
-					<span class="baseline-date">{C.baseline.prevRun} ({baseline.date})</span>
+					<span class="baseline-date">{C.baseline.prevRun} ({fmtDate(baseline.time, getLocale())})</span>
 					<table class="dt baseline-table">
 						<tbody>
 							<tr><td>{C.protocol.descRows.mean}</td><td class="ds-val">{baseline.mean} %</td></tr>
@@ -731,10 +736,10 @@
 		gap: 1rem;
 		margin-bottom: 1.4rem;
 		align-items: stretch;
-	}
 
-	:global(.stat-grid) {
-		flex: 1 1 320px;
+		& :global(.stat-grid) {
+			flex: 1 1 320px;
+		}
 	}
 
 	.results-wrap {

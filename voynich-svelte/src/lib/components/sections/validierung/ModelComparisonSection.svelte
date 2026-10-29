@@ -2,6 +2,7 @@
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { fmtDate } from '$lib/i18n/messages.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
 	import {
 		FAMILIES, METRICS, MODELS, READING_TESTS, READING_TEXTS, TEST_REGISTER, closestModel,
@@ -123,7 +124,7 @@
 						<th scope="row">
 							{T.title}
 							<span class="mc-meta">
-								{new Date(test.date).toLocaleDateString(locale)}{#if test.preregistered} · {C.preregistered}{/if}
+								{fmtDate(test.date, locale)}{#if test.preregistered} · {C.preregistered}{/if}
 								{#if test.hash}<br /><span title={C.hashLabel}>{C.hashLabel} <code>{test.hash}…</code></span>{/if}
 							</span>
 						</th>

@@ -21,7 +21,8 @@
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import { THRESHOLDS, zoneLabels } from './validation.data.js';
 	import { CUT_CONTENT as C } from './cut.content.js';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+	import { fmtDate } from '$lib/i18n/messages.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
@@ -53,8 +54,10 @@
 	let generativeResult = $state(/** @type {ReturnType<typeof runGenerativeCutProtocol> | null} */ (null));
 	let sequentialResult = $state(/** @type {ReturnType<typeof runSequentialCutProtocol> | null} */ (null));
 	let protocolDone    = $state(false);
-	let protocolDate    = $state('');
-	let baseline = $state(/** @type {null|{ topGapMedian: number, top1Quote: number, ambiguityIndex: number, sampleSize: number, date: string, coverage: number, exclusivityRate: number, topGapMedianCollapsed: number }} */ (null));
+	/** Timestamp of the last protocol run; formatted per locale on render. */
+	let protocolTime    = $state(0);
+	const protocolDate  = $derived(protocolTime ? fmtDate(protocolTime, getLocale()) : '');
+	let baseline = $state(/** @type {null|{ topGapMedian: number, top1Quote: number, ambiguityIndex: number, sampleSize: number, time: number, coverage: number, exclusivityRate: number, topGapMedianCollapsed: number }} */ (null));
 	let expandedRow = $state(-1);
 	let expandedGenRow = $state(-1);
 	let expandedSeqRow = $state(-1);
@@ -83,12 +86,14 @@
 		};
 		generativeResult = runGenerativeCutProtocol(sampled, RULES);
 		sequentialResult = runSequentialCutProtocol(PARAGRAPH_POOL, sampleSize, rng);
-		protocolDate = new Date().toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+		protocolTime = Date.now();
 		protocolDone = true;
 
 		try {
 			const stored = sessionStorage.getItem('cut_baseline');
+			// Entries from before the switch to timestamps carry a preformatted date instead.
 			if (stored) baseline = JSON.parse(stored);
+			if (typeof baseline?.time !== 'number') baseline = null;
 		} catch (_e) { baseline = null; }
 
 		try {
@@ -97,7 +102,7 @@
 				top1Quote: protocolResult.top1Quote,
 				ambiguityIndex: protocolResult.ambiguityIndex,
 				sampleSize: protocolResult.sampleSize,
-				date: protocolDate,
+				time: protocolTime,
 				coverage: protocolResult.coverage,
 				exclusivityRate: protocolResult.exclusivityRate,
 				topGapMedianCollapsed: protocolResult.topGapMedianCollapsed,
@@ -304,7 +309,7 @@
 				{#if baseline}
 					<div class="baseline-section">
 						<span class="lbl-xs">{C.baseline.label}</span>
-						<span class="baseline-date">{C.baseline.prevRun} ({baseline.date})</span>
+						<span class="baseline-date">{C.baseline.prevRun} ({fmtDate(baseline.time, getLocale())})</span>
 						<table class="dt baseline-table">
 							<tbody>
 								<tr><td>{C.protocol.statLabels.topGapMedian}</td><td class="ds-val">{baseline.topGapMedian}</td></tr>

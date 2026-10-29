@@ -8,7 +8,8 @@ import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
-import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
+import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
+import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
 import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _derivedStats, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
 
@@ -26,6 +27,10 @@ function limitFolios(s, max = 3) {
  * @param {'en'|'de'} [locale]
  */
 export function buildDocumentData(locale = 'de') {
+  /** @type {Record<string, string>} */
+  const severityLabels = openProblemsContent(locale).severityShort;
+  /** @type {Record<string, string>} */
+  const statusLabels = openProblemsContent(locale).status;
   const lexicalEntries = _allLexEntries.map(e => ({
     eva: e.eva,
     heb: e.heb,
@@ -109,8 +114,10 @@ export function buildDocumentData(locale = 'de') {
     starFolios: STAR_FOLIOS,
     confidenceScale: CONFIDENCE_SCALE,
     anchorFolios: ANCHOR_FOLIOS,
-    openProblems: OPEN_PROBLEMS.map(p => ({
+    openProblems: OPEN_PROBLEMS.map(op => localizedProblem(op, locale)).map(p => ({
       ...p,
+      severity: severityLabels[p.severity] ?? p.severity,
+      status: statusLabels[p.status] ?? p.status,
       problem: p.problem
         .replaceAll('{{RULE_COUNT}}', String(STATS.rules))
         .replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)),

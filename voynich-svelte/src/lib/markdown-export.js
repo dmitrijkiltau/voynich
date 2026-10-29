@@ -8,7 +8,8 @@ import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
-import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
+import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
+import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
 import { TOKEN_INDEX, NEIGHBOR_INDEX, PARAGRAPH_POOL } from './components/sections/lexicon/lexicon.meta.js';
 import { createRng } from './components/sections/home/gibberish.utils.js';
@@ -584,10 +585,14 @@ export function generateMarkdown(locale = 'de') {
   line();
   line(L.openProblemsIntro);
   line();
-  for (const p of OPEN_PROBLEMS) {
+  /** @type {Record<string, string>} */
+  const severityLabels = openProblemsContent(locale).severityShort;
+  /** @type {Record<string, string>} */
+  const statusLabels = openProblemsContent(locale).status;
+  for (const p of OPEN_PROBLEMS.map(op => localizedProblem(op, locale))) {
     h(3, L.problemTitle(p.id, p.title));
     line();
-    line(`**${L.colSeverity}:** ${p.severity} · **${L.colStatus}:** ${p.status}`);
+    line(`**${L.colSeverity}:** ${severityLabels[p.severity] ?? p.severity} · **${L.colStatus}:** ${statusLabels[p.status] ?? p.status}`);
     line();
     line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();
@@ -799,10 +804,14 @@ export function generateValidationMarkdown(locale = 'de') {
   line();
   line(L.openProblemsIntroShort);
   line();
-  for (const p of OPEN_PROBLEMS) {
+  /** @type {Record<string, string>} */
+  const severityLabels = openProblemsContent(locale).severityShort;
+  /** @type {Record<string, string>} */
+  const statusLabels = openProblemsContent(locale).status;
+  for (const p of OPEN_PROBLEMS.map(op => localizedProblem(op, locale))) {
     h(3, L.problemTitle(p.id, p.title));
     line();
-    line(`**${L.colSeverity}:** ${p.severity} · **${L.colStatus}:** ${p.status}`);
+    line(`**${L.colSeverity}:** ${severityLabels[p.severity] ?? p.severity} · **${L.colStatus}:** ${statusLabels[p.status] ?? p.status}`);
     line();
     line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
     line();

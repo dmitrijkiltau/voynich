@@ -720,6 +720,16 @@ export function fmtNumber(n, locale, digits = 1) {
 }
 
 /**
+ * Format a date as day, month name and year in the locale's convention.
+ * @param {Date | number | string} date - Date, timestamp or ISO date string
+ * @param {'en'|'de'} locale
+ * @returns {string}
+ */
+export function fmtDate(date, locale) {
+	return new Date(date).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+
+/**
  * Localized month-year label for STATS.date.
  * @param {'en'|'de'} locale
  * @returns {string}
