@@ -11,11 +11,12 @@ import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodolo
 import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
-import { TOKEN_INDEX, NEIGHBOR_INDEX, PARAGRAPH_POOL } from './components/sections/lexicon/lexicon.meta.js';
-import { createRng } from './components/sections/home/gibberish.utils.js';
-import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict } from './components/sections/validierung/cut.utils.js';
-import { runGenerativeCutProtocol, computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
-import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
+import { NEIGHBOR_INDEX } from './components/sections/lexicon/lexicon.meta.js';
+import { op5Verdict } from './components/sections/validierung/cut.utils.js';
+import { computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
+import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
+import { RELEASE_RUN } from './components/sections/validierung/validation.data.js';
+import { releaseCut } from './components/sections/validierung/protocol.cache.js';
 import { summaryContent } from './components/sections/home/summary.content.js';
 import { methodologyContent } from './components/sections/methodology/methodology.content.js';
 import { referencesContent } from './components/sections/home/references.content.js';
@@ -24,15 +25,9 @@ import { docChrome } from './components/sections/decipherment/doc.chrome.js';
 import { pick } from './i18n/messages.js';
 import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _derivedStats, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
 
-const CUT_SEED = 42;
-const CUT_SAMPLE_SIZE = 300;
-// Single rng instance carried across both draws, matching CutSection.svelte's runProtocol()
-// so the documented Phase 1/2/2b figures come from the same reproducible Seed-42 run.
-const _cutRng = createRng(CUT_SEED);
-const _cutSample = seededSample(buildSamplePool(TOKEN_INDEX), CUT_SAMPLE_SIZE, _cutRng);
-const _cut = scoreSampledTokens(_cutSample, LEXICON);
-const _cutGenerative = runGenerativeCutProtocol(_cutSample, RULES);
-const _cutSequential = runSequentialCutProtocol(PARAGRAPH_POOL, CUT_SAMPLE_SIZE, _cutRng);
+// The same seeded CUT run as the validation overview and the check's first run.
+const CUT_SEED = RELEASE_RUN.seed;
+const { phase1: _cut, generative: _cutGenerative, sequential: _cutSequential } = releaseCut(LEXICON);
 
 /** @param {string} html */
 function stripHtml(html) {

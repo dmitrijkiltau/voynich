@@ -17,7 +17,8 @@ import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/c
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
 import { getDefaultSegmentationResult } from './components/sections/validierung/segmentation.cache.js';
 import { formatSegmentationMatch } from './components/sections/validierung/segmentation.utils.js';
-import { RELEASE_SNAPSHOT as _SNAP } from './components/sections/validierung/validation.data.js';
+import { RELEASE_RUN } from './components/sections/validierung/validation.data.js';
+import { releaseCut, releaseGibberish } from './components/sections/validierung/protocol.cache.js';
 import { compareRuleIds } from './eva-utils.js';
 
 // Computed once, eagerly, at module load — same live BPE/Trie segmentation comparison
@@ -154,13 +155,16 @@ const { numI: _btNumI, numII: _btNumII, pctI: _btPctI, pctII: _btPctII } =
   deriveBacktestStats(TESTED, BACKTEST_STATS);
 const _compact     = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
+// Same seeded runs as the validation overview and each check's first run.
+const _gibberishMean = releaseGibberish(LEXICON).protocol.mean.toFixed(1);
+const _cutPhase1 = releaseCut(LEXICON).phase1;
 const _gibberishRate = {
-  de: `${String(_SNAP.gibberish.meanRate).replace('.', ',')} % (Seed ${_SNAP.seed})`,
-  en: `${_SNAP.gibberish.meanRate}% (seed ${_SNAP.seed})`,
+  de: `${_gibberishMean.replace('.', ',')} % (Seed ${RELEASE_RUN.seed})`,
+  en: `${_gibberishMean}% (seed ${RELEASE_RUN.seed})`,
 };
 const _cutTopGapMedian = {
-  de: `${_SNAP.cut.topGapMedian} (Seed ${_SNAP.seed}, N=${_SNAP.cut.sampleSize})`,
-  en: `${_SNAP.cut.topGapMedian} (seed ${_SNAP.seed}, N=${_SNAP.cut.sampleSize})`,
+  de: `${_cutPhase1.topGapMedian} (Seed ${RELEASE_RUN.seed}, N=${_cutPhase1.sampleSize})`,
+  en: `${_cutPhase1.topGapMedian} (seed ${RELEASE_RUN.seed}, N=${_cutPhase1.sampleSize})`,
 };
 
 /** @type {Array<{ de: string, en: string }>} */

@@ -589,7 +589,7 @@ export const MESSAGES = {
 	'val.metric.open-problems': { en: 'Problems still open', de: 'Noch offene Probleme' },
 	'val.source.live': { en: 'Live · this session', de: 'Live · diese Sitzung' },
 	'val.source.data': { en: 'Current data', de: 'Aktueller Datenstand' },
-	'val.source.snapshot': { en: 'Release snapshot · seed {seed}', de: 'Release-Snapshot · Seed {seed}' },
+	'val.source.seeded': { en: 'Seed {seed} · current data', de: 'Seed {seed} · aktueller Datenstand' },
 	'val.source.reference': { en: 'Reference audit', de: 'Referenz-Audit' },
 	'val.source.pending': { en: 'Not run yet', de: 'Noch nicht ausgeführt' },
 

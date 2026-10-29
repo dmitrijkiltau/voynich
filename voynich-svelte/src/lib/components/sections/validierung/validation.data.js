@@ -1,7 +1,7 @@
 /**
  * Shared verdict data for the validation page: numeric pass/warn/fail
  * thresholds (single source for the checks' own verdicts and the overview's
- * threshold scales), the release snapshot of the seeded client-side protocols,
+ * threshold scales), the seed of the client-side protocols,
  * and the grouping of checks on the overview board.
  */
 
@@ -15,9 +15,9 @@
  * @property {string} [display] - headline metric formatted for the overview
  * @property {StatusSource} [source] - where the overview's value comes from
  *
- * @typedef {'live'|'data'|'snapshot'|'reference'} StatusSource
+ * @typedef {'live'|'data'|'seeded'|'reference'} StatusSource
  *   live: the check ran in this session · data: derived from the current data files
- *   snapshot: RELEASE_SNAPSHOT (seeded protocol, not yet run) · reference: static audit tables
+ *   seeded: protocol run at RELEASE_RUN (same as the check's first run) · reference: static audit tables
  *
  * @typedef {Object} RunField - numeric parameter input of a check (RunControls.svelte)
  * @property {string} id - input id, unique on the page
@@ -173,16 +173,15 @@ export function zipfLevel(alpha, r2) {
 }
 
 /**
- * Release snapshot of the seeded client-side protocols — shown on the overview
- * (and cited in STATS) until a check is run live in the current session.
- * Re-measure after every lexicon or grammar change: /api/cut?sampleSize=300&seed=42
- * (phase1.topGapMedian) and /api/gibberish/protocol?seed=42 (protocol.mean, controls).
+ * Seed and default parameters of the client-side protocols (CUT, Gibberish).
+ * The overview, each check's first run, STATS and the Markdown export all use
+ * the same run at these settings (protocol.cache.js), so they always agree.
  */
-export const RELEASE_SNAPSHOT = {
+export const RELEASE_RUN = {
 	seed: 42,
-	cut: { topGapMedian: 22, sampleSize: 300 },
-	// Generator rate plus the Voynich-like controls (same seed, 50 words × 10 runs).
-	gibberish: { meanRate: 11.8, controls: { markov: 7.8, naibbe: 1.4 } },
+	cutSampleSize: 300,
+	gibberishWords: 50,
+	gibberishRuns: 10,
 };
 
 /**

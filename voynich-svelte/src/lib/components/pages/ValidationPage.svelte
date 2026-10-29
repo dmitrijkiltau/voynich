@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { STATS, getStats, pageTitle } from '$lib';
+	import { LEXICON, STATS, getStats, pageTitle } from '$lib';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 	import ToolShell from '$lib/components/ToolShell.svelte';
 	import ToolDossier from '$lib/components/ToolDossier.svelte';
@@ -20,9 +20,10 @@
 	import ZipfSection from '$lib/components/sections/validierung/ZipfSection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import {
-		CHECK_GROUPS, CHECK_SCALES, RELEASE_SNAPSHOT, THRESHOLDS, backtestLevel, zipfLevel, zoneLevel,
+		CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, THRESHOLDS, backtestLevel, zipfLevel, zoneLevel,
 	} from '$lib/components/sections/validierung/validation.data.js';
 	import { op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
+	import { releaseCut, releaseGibberish, gibberishHeadlineRate } from '$lib/components/sections/validierung/protocol.cache.js';
 	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 	import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 	import { MODELS } from '$lib/components/sections/validierung/model-comparison.data.js';
@@ -53,14 +54,15 @@
 
 	/**
 	 * Overview values before a check has run in this session: verdicts derived
-	 * from the current data files where that is cheap, the release snapshot for
-	 * the seeded client-side protocols, the lead figure for reference audits.
+	 * from the current data files, the seeded protocol run that each check also
+	 * shows when opened, the lead figure for reference audits.
 	 * @returns {Record<string, ValidationStatus>}
 	 */
 	function initialStatuses() {
-		const cut = op5Verdict(RELEASE_SNAPSHOT.cut.topGapMedian, RELEASE_SNAPSHOT.cut.sampleSize);
+		const cutRun = releaseCut(LEXICON).phase1;
+		const cut = op5Verdict(cutRun.topGapMedian, cutRun.sampleSize);
 		// The check's verdict follows the highest rate of generator and controls.
-		const gibberishRate = Math.max(RELEASE_SNAPSHOT.gibberish.meanRate, ...Object.values(RELEASE_SNAPSHOT.gibberish.controls));
+		const gibberishRate = gibberishHeadlineRate(releaseGibberish(LEXICON));
 		const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
 		const edge = Number(STATS.edgeMergeCandidates);
 		const open = OPEN_PROBLEMS.filter((p) => p.status === 'offen').length;
@@ -74,11 +76,11 @@
 			},
 			'cut': {
 				...verdict(cut === 'ok' ? 'pass' : cut),
-				value: RELEASE_SNAPSHOT.cut.topGapMedian, display: String(RELEASE_SNAPSHOT.cut.topGapMedian), source: 'snapshot',
+				value: cutRun.topGapMedian, display: String(cutRun.topGapMedian), source: 'seeded',
 			},
 			'gibberish': {
 				...verdict(zoneLevel(THRESHOLDS.gibberish, gibberishRate)),
-				value: gibberishRate, display: `${gibberishRate} %`, source: 'snapshot',
+				value: gibberishRate, display: `${gibberishRate.toFixed(1)} %`, source: 'seeded',
 			},
 			'segmentation': {
 				...verdict(zoneLevel(THRESHOLDS.segmentation, segPct)),
@@ -123,7 +125,7 @@
 				href: checkHref(id),
 				status: item.status,
 				caption: REFERENCE[id]?.headline.label ?? tt(`val.metric.${id}`),
-				source: tt(`val.source.${item.status.source ?? 'pending'}`, { seed: RELEASE_SNAPSHOT.seed }),
+				source: tt(`val.source.${item.status.source ?? 'pending'}`, { seed: RELEASE_RUN.seed }),
 				scale: CHECK_SCALES[id],
 			}];
 		}),

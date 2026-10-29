@@ -1,9 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, analyzeWord, computeRunStats, runProtocol, runControlProtocols, createRng } from '../home/gibberish.utils.js';
-	import { WORD_INDEX } from '../lexicon/lexicon.meta.js';
-	import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
+	import { generateHapax, analyzeWord, computeRunStats, createRng } from '../home/gibberish.utils.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { fmtDate } from '$lib/i18n/messages.js';
 	import { gibberishContent } from './gibberish.content.js';
@@ -16,7 +14,8 @@
 	import RunControls from './RunControls.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
-	import { THRESHOLDS, zoneLabels, zoneLevel } from './validation.data.js';
+	import { RELEASE_RUN, THRESHOLDS, zoneLabels, zoneLevel } from './validation.data.js';
+	import { releaseGibberish, runGibberishProtocol } from './protocol.cache.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
@@ -35,9 +34,10 @@
 
 	// ── Svelte state ─────────────────────────────────────────────────────────
 
-	let wordCount    = $state(50);
-	let seed         = $state(Date.now());
-	let seedLocked   = $state(false);
+	// Opens on the release run, so the figures match the overview; unlock the seed to explore.
+	let wordCount    = $state(RELEASE_RUN.gibberishWords);
+	let seed         = $state(RELEASE_RUN.seed);
+	let seedLocked   = $state(true);
 
 	/** @type {import('./validation.data.js').RunField[]} */
 	const runFields = $derived([
@@ -53,7 +53,7 @@
 	const protocolDate = $derived(protocolTime ? fmtDate(protocolTime, getLocale()) : '');
 	let genValidation = $state(/** @type {null|{ lengthDelta: number, entropyDelta: number, genMeanLength: number, lexiconMeanLength: number, genEntropy: number, lexiconEntropy: number }} */ (null));
 	/** Voynich-like controls, same seed and word count as the generator protocol. */
-	let controls = $state(/** @type {null|ReturnType<typeof runControlProtocols>} */ (null));
+	let controls = $state(/** @type {null|ReturnType<typeof runGibberishProtocol>['controls']} */ (null));
 	let expandedRow  = $state(-1);
 
 	function runTest() {
@@ -67,12 +67,15 @@
 	function runAndStoreProtocol() {
 		const effectiveSeed = seedLocked ? seed : Date.now();
 		if (!seedLocked) seed = effectiveSeed;
-		const result = runProtocol(LEXICON, wordCount, 10, effectiveSeed);
+		const run = effectiveSeed === RELEASE_RUN.seed && wordCount === RELEASE_RUN.gibberishWords
+			? releaseGibberish(LEXICON)
+			: runGibberishProtocol(LEXICON, wordCount, RELEASE_RUN.gibberishRuns, effectiveSeed);
+		const result = run.protocol;
 		runs = result.runs;
 		protocolTime = Date.now();
 		protocolDone = true;
 		genValidation = result.genValidation;
-		controls = runControlProtocols(LEXICON, WORD_INDEX, NAIBBE_SAMPLE, wordCount, 10, effectiveSeed);
+		controls = run.controls;
 	}
 
 	const stats = $derived(tested ? computeRunStats(results) : null);

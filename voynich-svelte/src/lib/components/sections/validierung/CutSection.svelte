@@ -1,12 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS, toStars } from '$lib';
-	import { TOKEN_INDEX, PARAGRAPH_POOL, WORD_INDEX } from '../lexicon/lexicon.meta.js';
-	import { createRng, trainMarkov2, generateMarkov2Word } from '../home/gibberish.utils.js';
-	import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
-	import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from './cut.utils.js';
-	import { runGenerativeCutProtocol, computeRuleCoverage } from './cut-generative.utils.js';
-	import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
+	import { op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from './cut.utils.js';
+	import { computeRuleCoverage } from './cut-generative.utils.js';
+	import { SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
@@ -19,7 +16,10 @@
 	import ThresholdScale from './ThresholdScale.svelte';
 	import RunControls from './RunControls.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
-	import { THRESHOLDS, zoneLabels } from './validation.data.js';
+	import { RELEASE_RUN, THRESHOLDS, zoneLabels } from './validation.data.js';
+	import { releaseCut, runCutProtocol } from './protocol.cache.js';
+
+	/** @typedef {ReturnType<typeof runCutProtocol>} CutRun */
 	import { CUT_CONTENT as C } from './cut.content.js';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { fmtDate } from '$lib/i18n/messages.js';
@@ -34,9 +34,10 @@
 	];
 	let activeTab = $state('phase1');
 
-	let sampleSize   = $state(300);
-	let seed         = $state(Date.now());
-	let seedLocked   = $state(false);
+	// Opens on the release run, so the figures match the overview; unlock the seed to explore.
+	let sampleSize   = $state(RELEASE_RUN.cutSampleSize);
+	let seed         = $state(RELEASE_RUN.seed);
+	let seedLocked   = $state(true);
 
 	/** @type {import('./validation.data.js').RunField[]} */
 	const RUN_FIELDS = [
@@ -50,9 +51,9 @@
 		notes: { pass: C.collapsed.thresholds.passNote(THRESHOLDS.cut.target, THRESHOLDS.cutExclusivity.minSampleSize) },
 	});
 
-	let protocolResult = $state(/** @type {ReturnType<typeof scoreSampledTokens> | null} */ (null));
-	let generativeResult = $state(/** @type {ReturnType<typeof runGenerativeCutProtocol> | null} */ (null));
-	let sequentialResult = $state(/** @type {ReturnType<typeof runSequentialCutProtocol> | null} */ (null));
+	let protocolResult = $state(/** @type {CutRun['phase1'] | null} */ (null));
+	let generativeResult = $state(/** @type {CutRun['generative'] | null} */ (null));
+	let sequentialResult = $state(/** @type {CutRun['sequential'] | null} */ (null));
 	let protocolDone    = $state(false);
 	/** Timestamp of the last protocol run; formatted per locale on render. */
 	let protocolTime    = $state(0);
@@ -63,28 +64,19 @@
 
 	const coverage = computeRuleCoverage(RULES);
 
-	/** Order-2 glyph chain over the corpus — meaningless Voynich-like control text. */
-	const MARKOV = trainMarkov2(WORD_INDEX);
-
 	/** Phase 1 on Voynich-like texts without a message, same sample size. */
-	let controlResults = $state(/** @type {null | { markov: ReturnType<typeof scoreSampledTokens>, naibbe: ReturnType<typeof scoreSampledTokens> }} */ (null));
+	let controlResults = $state(/** @type {CutRun['controls'] | null} */ (null));
 
 	function runProtocol() {
 		const effectiveSeed = seedLocked ? seed : Date.now();
 		if (!seedLocked) seed = effectiveSeed;
-		const rng = createRng(effectiveSeed);
-		const pool = buildSamplePool(TOKEN_INDEX);
-		const sampled = seededSample(pool, sampleSize, rng);
-
-		protocolResult = scoreSampledTokens(sampled, LEXICON);
-		// Own RNG stream, so the Voynich sample and Phase 2b stay identical for a given seed.
-		const controlRng = createRng(effectiveSeed + 1);
-		controlResults = {
-			markov: scoreSampledTokens(Array.from({ length: sampled.length }, () => generateMarkov2Word(MARKOV, controlRng)), LEXICON),
-			naibbe: scoreSampledTokens(seededSample(NAIBBE_SAMPLE, sampled.length, controlRng), LEXICON),
-		};
-		generativeResult = runGenerativeCutProtocol(sampled, RULES);
-		sequentialResult = runSequentialCutProtocol(PARAGRAPH_POOL, sampleSize, rng);
+		const run = effectiveSeed === RELEASE_RUN.seed && sampleSize === RELEASE_RUN.cutSampleSize
+			? releaseCut(LEXICON)
+			: runCutProtocol(LEXICON, effectiveSeed, sampleSize);
+		protocolResult = run.phase1;
+		controlResults = run.controls;
+		generativeResult = run.generative;
+		sequentialResult = run.sequential;
 		protocolTime = Date.now();
 		protocolDone = true;
 	}

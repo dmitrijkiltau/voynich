@@ -1,12 +1,12 @@
 import { LEXICON } from './index.js';
 import { STEM_WORDS, LEXICON_DERIVED } from './index.js';
-import { runProtocol } from './components/sections/home/gibberish.utils.js';
+import { releaseGibberish } from './components/sections/validierung/protocol.cache.js';
 import { LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 
-export const GIBBERISH_SEED = 42;
-export const _gibberish = runProtocol(LEXICON, 50, 10, GIBBERISH_SEED);
+// The same seeded run as the validation overview and the check's first run.
+export const _gibberish = releaseGibberish(LEXICON).protocol;
 
 /** @type {Record<string, string[]>} */
 export const _ALIAS_REVERSE = {};
