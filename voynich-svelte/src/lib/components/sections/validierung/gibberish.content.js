@@ -64,7 +64,7 @@ export const GIBBERISH_CONTENT = {
         ok:   (/** @type {string} */ mean) => `✓ Mittlere ★★★+-Rate ${mean} % — Zielkorridor ≤ 10 % erreicht. R40 v2 ist ausreichend gehärtet.`,
       },
       verdictsEntropy: {
-        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) liegt die Restabweichung im Toleranzband (±0.2 bit). Die Grammatikregeln R1–R${ruleCount} erklären die statistische Kompression vollständig (H1). Die Konditionalentropie (H2) liegt synthetisch bei ${h2.toFixed(2)} bit gegen ${h2Ref.toFixed(3)} bit Manuskript-Referenz — OP3 ist teilweise offen (v9.5.6).`,
+        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) liegt die Restabweichung im Toleranzband (±0.2 bit): Die Generatorwörter treffen die Zeichenhäufigkeiten des Manuskripts (H1). Das sagt wenig über die Regeln R1–R${ruleCount}, denn H1 hängt nur an den Einzelzeichen. Die Konditionalentropie (H2) liegt synthetisch bei ${h2.toFixed(2)} bit gegen ${h2Ref.toFixed(3)} bit Manuskript-Referenz — die Regeln reproduzieren die sequentielle Kompression nicht (OP3, OP17 offen).`,
         warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH Grammatik = ${dg} bit — nach Abzug des GPA-1-Bias (${dh >= 0 ? '+' : ''}${dh} bit) verbleibt eine signifikante Abweichung. Zusätzliche, bisher unmodellierte Restriktionen wahrscheinlich (OP3 offen).`,
       },
     },
@@ -224,7 +224,7 @@ export const GIBBERISH_CONTENT = {
         ok:   (/** @type {string} */ mean) => `✓ Mean ★★★+ rate ${mean} % — target corridor ≤ 10 % reached. R40 v2 is sufficiently hardened.`,
       },
       verdictsEntropy: {
-        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH grammar = ${dg} bit — after deducting the GPA-1 bias (${dh >= 0 ? '+' : ''}${dh} bit) the residual deviation lies within the tolerance band (±0.2 bit). The grammar rules R1–R${ruleCount} fully explain the statistical compression (H1). The conditional entropy (H2) is ${h2.toFixed(2)} bit synthetically versus ${h2Ref.toFixed(3)} bit manuscript reference — OP3 remains partially open (v9.5.6).`,
+        ok:   (/** @type {number} */ dg, /** @type {number} */ dh, /** @type {number} */ ruleCount, /** @type {number} */ h2, /** @type {number} */ h2Ref) => `ΔH grammar = ${dg} bit — after deducting the GPA-1 bias (${dh >= 0 ? '+' : ''}${dh} bit) the residual deviation lies within the tolerance band (±0.2 bit): the generated words match the manuscript's character frequencies (H1). That says little about the rules R1–R${ruleCount}, because H1 depends on single characters only. The conditional entropy (H2) is ${h2.toFixed(2)} bit synthetically versus ${h2Ref.toFixed(3)} bit manuscript reference — the rules do not reproduce the sequential compression (OP3, OP17 open).`,
         warn: (/** @type {number} */ dg, /** @type {number} */ dh) => `ΔH grammar = ${dg} bit — after deducting the GPA-1 bias (${dh >= 0 ? '+' : ''}${dh} bit) a significant deviation remains. Additional, as-yet-unmodeled restrictions are likely (OP3 open).`,
       },
     },

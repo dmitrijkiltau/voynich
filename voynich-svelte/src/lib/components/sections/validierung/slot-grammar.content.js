@@ -6,7 +6,7 @@ export const SLOT_GRAMMAR_CONTENT = {
     restr: 'Restriktivität',
   },
   intro:
-    'OP2 fragt, ob bestimmte EVA-Glyphen statistisch an feste Wortpositionen gebunden sind (Tiltman/Stolfi-Slot-Grammatik) und ob das durch die dokumentierte Präfix-/Suffix-Morphologie (R41) hinreichend erklärt wird. Auf Glyphebene sind 49 % der Positionsentropie aus der Glyph-Identität vorhersagbar; auf Wortebene liegt die Bindung 2,4- bis 2,5-fach über zwei unabhängigen hebräischen Referenzen — Mischna-Hebräisch (die Zielsprache der Grundhypothese) und Biblisches Hebräisch (WLC). Nach lexikalisch konditioniertem Strip der bestätigten Affixe bleibt auf Wortebene nur rund 13 % der Bindung erklärt. Auf Wurzelebene ist der Befund nicht entschieden: die beiden Maße widersprechen sich. Details siehe <a href="/validierung?check=open-problems">Offene Probleme</a>.',
+    'OP2 fragt, ob bestimmte EVA-Glyphen statistisch an feste Wortpositionen gebunden sind (Tiltman/Stolfi-Slot-Grammatik) und ob das durch die dokumentierte Präfix-/Suffix-Morphologie (R41) hinreichend erklärt wird. Auf Glyphebene sind 49 % der Positionsentropie aus der Glyph-Identität vorhersagbar; auf Wortebene liegt die Bindung 2,4- bis 2,5-fach über zwei unabhängigen hebräischen Referenzen — Mischna-Hebräisch (die Sprache, die das hebräische Lesemodell annimmt) und Biblisches Hebräisch (WLC). Nach lexikalisch konditioniertem Strip der bestätigten Affixe bleibt auf Wortebene nur rund 13 % der Bindung erklärt. Auf Wurzelebene ist der Befund nicht entschieden: die beiden Maße widersprechen sich. Details siehe <a href="/validierung?check=open-problems">Offene Probleme</a>.',
   headline: [
     { value: '0,713 bit', label: 'I(Glyph;Position), Glyphebene' },
     { value: '2,4–2,5×', label: 'Faktor Voynich/Referenz, Wortebene' },
@@ -31,7 +31,7 @@ export const SLOT_GRAMMAR_CONTENT = {
   miStrata: {
     title: 'Wortebene — MI längen-stratifiziert',
     columns: ['Länge', 'Voyn. voll', 'Voyn. Wz.', 'Misch. voll', 'Misch. Wz.', 'WLC voll', 'WLC Wz.'],
-    note: 'I(Glyph;Position) in bit, konditionierter Strip (ein Präfix/Suffix wird nur abgetrennt, wenn der Rest eigenständig als Korpustyp belegt ist — dieselbe Bedingung auf allen drei Seiten). Faktor Voynich/Mischna: Vollwort 2,43× · Wurzel 1,86×. Faktor Voynich/WLC: Vollwort 2,51× · Wurzel 2,33×. Mischna-Hebräisch verhält sich auf Wortebene praktisch wie Biblisches Hebräisch (0,323 gegen 0,312 bit) — die Erwartung, die eigentliche Zielsprache zeige eine höhere Eigenbindung und der Abstand schrumpfe, bestätigt sich nicht.',
+    note: 'I(Glyph;Position) in bit, konditionierter Strip (ein Präfix/Suffix wird nur abgetrennt, wenn der Rest eigenständig als Korpustyp belegt ist — dieselbe Bedingung auf allen drei Seiten). Faktor Voynich/Mischna: Vollwort 2,43× · Wurzel 1,86×. Faktor Voynich/WLC: Vollwort 2,51× · Wurzel 2,33×. Mischna-Hebräisch verhält sich auf Wortebene praktisch wie Biblisches Hebräisch (0,323 gegen 0,312 bit) — die Erwartung, das vom Lesemodell angenommene Mischna-Hebräisch zeige eine höhere Eigenbindung und der Abstand schrumpfe, bestätigt sich nicht.',
   },
   restrictiveness: {
     title: 'Formales Slot-Modell — Restriktivität',

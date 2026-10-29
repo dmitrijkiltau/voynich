@@ -50,18 +50,6 @@ export const OPEN_PROBLEMS_CONTENT = {
     op4CtaTitle: 'Aufruf zur Blindvalidierung',
     op4CtaHtml:
       '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das Entzifferungssystem-Dokument ist als Markdown-Export zugänglich.</p>',
-    scheolBoxTitle: 'Scheol-Verteilungsstatistik (v7.5 formalisiert)',
-    scheolColumns: {
-      position: 'Strukturposition',
-      sheol:    'sheol/shol-Vorkommen',
-      other:    'Andere Lexeme',
-    },
-    scheolNote: 'Diese Verteilung ist nicht die eines zufällig platzierten Begriffs. Sie folgt präzise R6 (Zeilenabschluss sheol = Tod-Prognose) und R17 (shol apokor. medial / sheol Vollform final).',
-    scheolRows: [
-      ['Zeilenende / Kolophon-Final', '<strong>&gt;85 % aller Belege</strong>', 'or, dom, kaiim'],
-      ['Zeilenmitte (medial)', '&lt;15 % — immer in Kompositum', '—'],
-      ['Zeilenanfang', '<strong>0 %</strong>', '—'],
-    ],
   },
   en: {
     title: 'Open problems and unresolved contradictions',
@@ -109,18 +97,6 @@ export const OPEN_PROBLEMS_CONTENT = {
     op4CtaTitle: 'Call for blind validation',
     op4CtaHtml:
       '<p>For Hebraists and Aramaists who wish to carry out an independent check: the complete character mapping and the 10 frozen type-I anchors are ready.<p>The decipherment-system document is available as a Markdown export.</p>',
-    scheolBoxTitle: 'Sheol distribution statistics (formalized in v7.5)',
-    scheolColumns: {
-      position: 'Structural position',
-      sheol:    'sheol/shol occurrences',
-      other:    'Other lexemes',
-    },
-    scheolNote: 'This distribution is not that of a randomly placed term. It follows precisely R6 (line-end sheol = death prognosis) and R17 (shol apocop. medial / sheol full form final).',
-    scheolRows: [
-      ['Line end / colophon-final', '<strong>&gt;85 % of all attestations</strong>', 'or, dom, kaiim'],
-      ['Line middle (medial)', '&lt;15 % — always in compound', '—'],
-      ['Line beginning', '<strong>0 %</strong>', '—'],
-    ],
   },
 };
 

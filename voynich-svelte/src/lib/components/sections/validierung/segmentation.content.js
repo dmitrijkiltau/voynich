@@ -19,10 +19,10 @@ export const SEGMENTATION_CONTENT = {
     matchRate: 'Übereinstimmung',
   },
   verdicts: {
-    /** @param {number} rate */
-    ok: rate => `${rate}% der von Hand erschlossenen Präfixe/Suffixe zeigen unabhängig einen auffälligen Verzweigungsgrad im Korpus — die Statistik stützt die Grammatiktabelle.`,
-    /** @param {number} rate */
-    warn: rate => `${rate}% der von Hand erschlossenen Präfixe/Suffixe zeigen einen auffälligen Verzweigungsgrad — teilweise Bestätigung, weitere Prüfung sinnvoll.`,
+    /** @param {number} rate @param {number} novel */
+    ok: (rate, novel) => `${rate}% der von Hand erschlossenen Präfixe/Suffixe zeigen unabhängig einen auffälligen Verzweigungsgrad im Korpus. Die Schwelle ist allerdings wenig trennscharf: Sie lässt zusätzlich ${novel} weitere Formen passieren. Die Grammatiktabelle ist mit der Statistik verträglich, die Statistik wählt aber nicht gezielt diese Affixe aus.`,
+    /** @param {number} rate @param {number} novel */
+    warn: (rate, novel) => `${rate}% der von Hand erschlossenen Präfixe/Suffixe zeigen einen auffälligen Verzweigungsgrad, bei ${novel} weiteren Formen über derselben Schwelle — teilweise verträglich, weitere Prüfung sinnvoll.`,
     /** @param {number} rate */
     fail: rate => `Nur ${rate}% Übereinstimmung — die Statistik stützt die Grammatiktabelle in ihrer aktuellen Form nicht.`,
   },

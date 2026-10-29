@@ -8,7 +8,7 @@ export const WORD_LENGTH_CONTENT = {
     affix: 'Affigierung',
   },
   intro:
-    'OP1 behauptete eine rigide, zu schmale Wortlängenverteilung für freie semitische Morphologie. Skaleninvariant gegen echte semitische Referenzen gemessen (Mischna, Westminster Leningrad Codex) trifft das nicht zu: das Voynich-Korpus ist gleich weit oder weiter gestreut als die Referenzen, nicht enger. Der Befund entlastet OP1 — Details siehe <a href="/validierung?check=open-problems">Offene Probleme</a>.',
+    'OP1 behauptete eine rigide, zu schmale Wortlängenverteilung für freie semitische Morphologie. Skaleninvariant gegen echte semitische Referenzen gemessen (Mischna, Westminster Leningrad Codex) trifft das nicht zu: das Voynich-Korpus ist gleich weit oder weiter gestreut als die Referenzen, nicht enger. Für eine semitische Sprache spricht das nicht: Die Naibbe-Chiffre mit lateinischem Klartext liegt knapp darunter (CV 0,310). Die Wortlänge trennt die Modelle nicht — Details siehe <a href="/validierung?check=open-problems">Offene Probleme</a>.',
   corpusNote:
     '226 lokale Stolfi-Transkriptionen (224 Folios), H-/C-/F-Layer, gegen 62 Traktate der Kern-Mischna (Sefaria-Export), WLC (hebräisch/aramäisch getrennt), italienische (Dante, Boccaccio) und lateinische Kontrolltexte (Vergil, Caesar). Erweitert um mittelalterliches Hebräisch (Mischne Tora, 88 Bücher), Aramäisch (Targum Onkelos, 5 Bücher), Arabisch in arabischer (Ibn al-Baiṭār) und hebräischer Schrift (judäo-arabischer „Führer der Unschlüssigen“), mittellateinische Kontrolltexte (Macer Floridus, Gesta Romanorum), Hawaiisch (Bibel 1868) und den Chiffretext der Naibbe-Chiffre.',
   headline: [

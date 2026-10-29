@@ -118,26 +118,6 @@
 				</div>
 			{/each}
 		</div>
-
-		<InfoCard tone="blue" title={C.scheolBoxTitle} class="scheol-stat">
-			<div class="table-wrap">
-				<table class="dt">
-					<thead>
-						<tr>
-							<th>{C.scheolColumns.position}</th>
-							<th>{C.scheolColumns.sheol}</th>
-							<th>{C.scheolColumns.other}</th>
-						</tr>
-					</thead>
-					<tbody>
-						{#each C.scheolRows as row, ri (ri)}
-							<tr>{#each row as cell (ri + '-' + cell)}<td>{@html cell}</td>{/each}</tr>
-						{/each}
-					</tbody>
-				</table>
-				<p class="scheol-note">{C.scheolNote}</p>
-			</div>
-		</InfoCard>
 	</div>
 </Section>
 
@@ -168,12 +148,6 @@
 
 		&:hover,
 		&:focus-visible { color: var(--ink); }
-	}
-
-	.scheol-note {
-		margin: .6rem 0 0;
-		font-size: var(--text-xs);
-		color: var(--ink-f);
 	}
 
 	.problem-list {
@@ -329,6 +303,4 @@
 			margin-bottom: .4rem;
 		}
 	}
-
-	:global(.scheol-stat) p { margin-top: .6rem; }
 </style>

@@ -195,16 +195,17 @@
 		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="seg" />
 
 		<TabPanel id="affixes" active={activeTab} idPrefix="seg">
+			{@const novelCount = comparison.novelPrefixes.length + comparison.novelSuffixes.length}
 			<StatGrid tone="light" items={[
 					{ value: mergeCount, label: C.stats.merges },
 					{ value: comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length, label: C.stats.confirmed },
-					{ value: comparison.novelPrefixes.length + comparison.novelSuffixes.length, label: C.stats.novel },
+					{ value: novelCount, label: C.stats.novel },
 					{ value: `${matchPct}%`, label: C.stats.matchRate },
 				]} />
 
 			<ProtocolVerdict level={verdict} detached>
-				{#if verdict === 'ok'}{C.verdicts.ok(matchPct)}
-				{:else if verdict === 'warn'}{C.verdicts.warn(matchPct)}
+				{#if verdict === 'ok'}{C.verdicts.ok(matchPct, novelCount)}
+				{:else if verdict === 'warn'}{C.verdicts.warn(matchPct, novelCount)}
 				{:else}{C.verdicts.fail(matchPct)}{/if}
 			</ProtocolVerdict>
 

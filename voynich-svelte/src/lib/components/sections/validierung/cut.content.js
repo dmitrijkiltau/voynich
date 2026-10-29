@@ -11,7 +11,7 @@ export const CUT_CONTENT = {
     columns: ['Kennzahl', 'Voynich', 'Markov-2', 'Naibbe (Latein)'],
     note:    'Eigener Zufallsstrom aus demselben Seed; die Voynich-Stichprobe bleibt unverändert. Im Methodentest vom 28.10.2026 (2.000 Tokens je Text) lagen sichere Lesungen bei 45,2 % (Voynich), 43,6 % (Markov-2) und 43,3 % (Naibbe), siehe Modellvergleich.',
   },
-  intro: 'Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. <strong>Phase 1</strong> bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), <strong>Phase 2</strong> erzeugt Lesarten generativ aus den formalisierten Regeln.',
+  intro: 'Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. <strong>Phase 1</strong> bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), <strong>Phase 2</strong> erzeugt Lesarten generativ aus den formalisierten Regeln. Die Kennzahlen messen die innere Eindeutigkeit des Regelwerks, nicht ob der Text Hebräisch ist: Sinnfreie Kontrolltexte erreichen bisher dieselben Werte wie das Manuskript (siehe Kontroll-Abdeckung).',
   phaseNoteHtml: (/** @type {string} */ coverage) => `<strong>Phase 2 — Regelabdeckung:</strong> Generative Lesarten nutzen ausschließlich die formalisierten Regeln R1 (qo- = Vav-Verbundpräfix; nur Lesart-Komponente, Sprachverteilung nicht erzwungen), R2 (o-Position), R3/R4 (Imperfekt-Präfixe y-/t-), R8 (-aiin-Suffix diagnostisch für עַיִן, außer daiin/chaiin), R28 (y+t kombiniertes Imperfekt), R40 (Kurzwurzel-Deckel), R41 (Präfix-Hierarchie), R45 (d-Relativpräfix nur vor Konsonant), R50 (ee/oo-Vokalklärung), R59 (bare qo = Konnektiv-Partikel), R61 (ol-Präfix „über/auf“), R65 (Glyphen-Positionsklassen q/e), R66 (c-Bank-Ligatur cth/ckh/cph/cfh) und D1/D2 (phonotaktische Warnflags, ohne Konfidenzeffekt) — ${coverage} der Grammatikregeln. R17 und R30 wurden geprüft, aber bewusst nicht aufgenommen — beide brauchen Kontext (Zeilenposition/Sprachregister bzw. Kompositum-Segmentierung), den der per-Token-Generator nicht hat. Die Ergebnisse schließen OP5 daher noch nicht ab — dafür ist vollständige Regelabdeckung der als per-Token-tauglich klassifizierten Regeln nötig.`,
   // Zone names only — the ranges come from THRESHOLDS (validation.data.js zoneLabels).
   thresholds: {
@@ -42,7 +42,7 @@ export const CUT_CONTENT = {
     verdicts: {
       fail: (/** @type {number} */ m) => `⚠ TopGap-Median ${m} — kritisch (≤ 15): Das Regelwerk erzwingt für die Stichprobe überwiegend keine eindeutige Lesart.`,
       warn: (/** @type {number} */ m) => `⚠ TopGap-Median ${m} — Warnzone (15–20): Tendenz zur Eindeutigkeit, aber noch kein klarer Zielkorridor.`,
-      ok:   (/** @type {number} */ m, /** @type {number} */ n) => `✓ Phase-1-Zielkorridor erreicht (TopGap-Median ${m} > 20, N=${n} ≥ 300) — erfüllt das Phase-1-Kriterium. OP5 gilt erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.`,
+      ok:   (/** @type {number} */ m, /** @type {number} */ n) => `TopGap-Median ${m} > 20 (N=${n} ≥ 300) — internes Phase-1-Kriterium erfüllt. Belastbar erst, wenn das Manuskript die Kontrolltexte klar übertrifft; OP5 gilt zudem erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.`,
     },
     // Diese Rohmetrik vermischt Abdeckung (Tokens ohne Lesart) und Buchungsredundanz
     // (mehrfache Ableitungen derselben Morphemkette) mit echter Mehrdeutigkeit —
@@ -78,7 +78,7 @@ export const CUT_CONTENT = {
     verdicts: {
       fail: (/** @type {number} */ r) => `⚠ Exklusivitätsquote ${r} % — kritisch (< 60 %): auch nach Kollaps konkurrieren zu viele Lesarten.`,
       warn: (/** @type {number} */ r, /** @type {number} */ m) => `⚠ Exklusivitätsquote ${r} % / TopGap-Median ${m} — noch unter dem OP5-Zielkorridor (≥ 80 % bei > 20).`,
-      ok:   (/** @type {number} */ r, /** @type {number} */ m) => `✓ Zielkorridor erreicht (Exklusivitätsquote ${r} % ≥ 80, TopGap-Median ${m} > 20).`,
+      ok:   (/** @type {number} */ r, /** @type {number} */ m) => `Exklusivitätsquote ${r} % ≥ 80 bei TopGap-Median ${m} > 20 — internes OP5-Kriterium erfüllt. Als Beleg für das Lesemodell zählt der Wert erst, wenn das Manuskript die Kontrolltexte unten klar übertrifft.`,
     },
     // Separat von fail/warn/ok oben: die Rate kann den Zielkorridor treffen, auch
     // wenn N (noch) unter der OP5-Mindestgröße liegt — dann ist die Zahl gut, aber
