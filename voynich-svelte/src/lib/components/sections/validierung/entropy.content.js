@@ -6,7 +6,7 @@ export const ENTROPY_CONTENT = {
     { value: '2,122 bit', label: 'Voynich H-Layer H2' },
     { value: '3,338 bit', label: 'WLC Hebr. vokalisiert (Niqqud) H2' },
     { value: '3,896 bit', label: 'WLC Hebr. unvokalisiert H2' },
-    { value: '2,001 / 2,030 bit', label: 'Naibbe-Chiffre H2, lat. / hebr. Klartext' },
+    { value: '2,00–2,03 bit', label: 'Naibbe-Chiffre H2, lat. und hebr. Klartext' },
   ],
   chart: {
     axis: 'Entropie (bit)',

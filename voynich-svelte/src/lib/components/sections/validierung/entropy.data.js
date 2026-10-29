@@ -29,8 +29,8 @@ export const ENTROPY_STATS = [
   { label: 'Kontrolle Mittellatein — Macer Floridus (Vers)', alphabet: '26', h1: '4,066', h2: '3,150', highlight: 'control', corpus: 'control' },
   { label: 'Kontrolle Mittellatein — Gesta Romanorum (Prosa)', alphabet: '26', h1: '4,020', h2: '3,160', highlight: 'control', corpus: 'control' },
   { label: 'Kontrolle Hawaiisch — Bibel 1868', alphabet: '21', h1: '3,355', h2: '2,573', highlight: 'control', corpus: 'control' },
-  { label: 'Chiffre-Modell Naibbe — lateinischer Klartext (Plinius), EVA', alphabet: '20', h1: '3,868', h2: '2,001', highlight: 'cipher', corpus: 'cipher' },
-  { label: 'Chiffre-Modell Naibbe — hebräischer Klartext (Mischna), EVA, Ø 10 Seeds', alphabet: '–', h1: '3,866', h2: '2,030', highlight: 'cipher', corpus: 'cipher' },
+  { label: 'Naibbe-Chiffretext (Greshko 2025) — lateinischer Klartext (Plinius), EVA', alphabet: '20', h1: '3,868', h2: '2,001', highlight: 'cipher', corpus: 'cipher' },
+  { label: 'Chiffre-Modell Naibbe — hebräischer Klartext (Mischna), eigene Kodierung, EVA, Ø 10 Seeds', alphabet: '–', h1: '3,866', h2: '2,030', highlight: 'cipher', corpus: 'cipher' },
 ];
 
 export const SOURCES = [

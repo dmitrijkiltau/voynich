@@ -143,14 +143,14 @@ export const GIBBERISH_CONTENT = {
     },
     controlCompare: {
       title:   'Voynich-ähnliche Kontrollen',
-      intro:   'Der Generator erzeugt Wörter, die dem Manuskript wenig ähneln: länger als Voynich-Wörter und kaum je eine echte Voynich-Wortform. Dieselbe Prüfung läuft deshalb auch auf Voynich-ähnlichen Texten ohne Botschaft — sinnfreiem Markov-Text 2. Ordnung, auf alle Korpus-Tokens trainiert, und Naibbe-Chiffretext eines lateinischen Plinius-Textes. Wie beim Generator werden Lexikonwörter neu gezogen (GPA-1), Seed und Wortzahl sind dieselben; der Gesamtstatus folgt der höchsten Rate. Die Spalte „Lexikonwörter“ zeigt, wie viele der zuerst gezogenen Wörter Lexikoneinträge waren — der Teil, den das Neuziehen ausblendet.',
-      columns: ['Kontrolltext', 'FP-Rate ∅', 'σ', 'Min–Max', 'Lexikonwörter', 'Status'],
+      intro:   'Der Generator erzeugt Wörter, die dem Manuskript wenig ähneln: länger als Voynich-Wörter und kaum je eine echte Voynich-Wortform. Dieselbe Prüfung läuft deshalb auch auf Voynich-ähnlichen Texten ohne Botschaft — sinnfreiem Markov-Text 2. Ordnung, auf alle Korpus-Tokens trainiert, und Naibbe-Chiffretext eines lateinischen Plinius-Textes. Wie beim Generator werden Lexikonwörter neu gezogen (GPA-1), Seed und Wortzahl sind dieselben; der Gesamtstatus folgt der höchsten Rate.',
+      columns: ['Kontrolltext', 'FP-Rate ∅', 'σ', 'Min–Max', 'Status'],
       rows: {
         generator: 'Pseudowort-Generator',
         markov:    'Markov-2 aus Voynich-Glyphen',
         naibbe:    'Naibbe-Chiffretext (Latein)',
       },
-      note:    'Die FP-Rate zählt nur Wörter außerhalb des Lexikons: Unbekannte Wörter der Voynich-ähnlichen Kontrollen weist das Regelwerk mindestens so oft zurück wie Generator-Wörter. Ein großer Teil der Kontrollwörter sind aber Lexikoneinträge, die der Übersetzer liest, obwohl der Text keine Botschaft trägt. Sie fallen nicht unter das Kriterium dieser Prüfung und sind in OP15 und im Modellvergleich erfasst. Markov-2: Glyphenkette 2. Ordnung über dieselben Glyphen-Einheiten wie die Grammatikprüfung (z. B. ch, sh, aiin, Bank-Ligaturen), gewichtet mit der Häufigkeit jedes Worts im Korpus. Naibbe: Zufallsstichprobe von 2.000 Tokens aus Greshkos Chiffretext (Plinius, Naturalis historia).',
+      noteHtml: 'Die FP-Rate zählt nur Wörter außerhalb des Lexikons: Unbekannte Wörter der Voynich-ähnlichen Kontrollen weist das Regelwerk mindestens so oft zurück wie Generator-Wörter. Ein großer Teil der Kontrollwörter sind aber Lexikoneinträge, die der Übersetzer liest, obwohl der Text keine Botschaft trägt. Sie fallen nicht unter das Kriterium dieser Prüfung; wie oft Kontrolltexte Lexikontreffer und sichere Lesungen erzielen, zeigt der <a href="/validierung?check=model-comparison">Modellvergleich</a> (OP15). Markov-2: Glyphenkette 2. Ordnung über dieselben Glyphen-Einheiten wie die Grammatikprüfung (z. B. ch, sh, aiin, Bank-Ligaturen), gewichtet mit der Häufigkeit jedes Worts im Korpus. Naibbe: Zufallsstichprobe von 2.000 Tokens aus Greshkos Chiffretext (Plinius, Naturalis historia).',
     },
     wordDetail: {
       heading:      'Detailanalyse',
@@ -305,14 +305,14 @@ export const GIBBERISH_CONTENT = {
     },
     controlCompare: {
       title:   'Voynich-like controls',
-      intro:   'The generator produces words that look little like the manuscript: longer than Voynich words and hardly ever a real Voynich word form. The same check therefore also runs on Voynich-like texts without a message — meaningless order-2 Markov text trained on all corpus tokens, and Naibbe ciphertext of a Latin Pliny text. As with the generator, lexicon words are redrawn (GPA-1), seed and word count are the same; the overall status follows the highest rate. The \u201Clexicon words\u201D column shows how many of the first-drawn words were lexicon entries — the part the redraw hides.',
-      columns: ['Control text', 'Mean FP rate', 'σ', 'Min–max', 'Lexicon words', 'Status'],
+      intro:   'The generator produces words that look little like the manuscript: longer than Voynich words and hardly ever a real Voynich word form. The same check therefore also runs on Voynich-like texts without a message — meaningless order-2 Markov text trained on all corpus tokens, and Naibbe ciphertext of a Latin Pliny text. As with the generator, lexicon words are redrawn (GPA-1), seed and word count are the same; the overall status follows the highest rate.',
+      columns: ['Control text', 'Mean FP rate', 'σ', 'Min–max', 'Status'],
       rows: {
         generator: 'Pseudo-word generator',
         markov:    'Markov-2 from Voynich glyphs',
         naibbe:    'Naibbe ciphertext (Latin)',
       },
-      note:    'The FP rate only counts words outside the lexicon: the rule set rejects unknown words of the Voynich-like controls at least as often as generator words. A large share of the control words, however, are lexicon entries that the translator reads although the text carries no message. They fall outside this check\'s criterion and are tracked in OP15 and the model comparison. Markov-2: order-2 glyph chain over the same glyph units as the grammar check (e.g. ch, sh, aiin, bench ligatures), weighted by each word\'s corpus frequency. Naibbe: random sample of 2,000 tokens from Greshko\'s ciphertext (Pliny, Naturalis historia).',
+      noteHtml: 'The FP rate only counts words outside the lexicon: the rule set rejects unknown words of the Voynich-like controls at least as often as generator words. A large share of the control words, however, are lexicon entries that the translator reads although the text carries no message. They fall outside this check\'s criterion; how often control texts get lexicon hits and confident readings is shown in the <a href="/validation?check=model-comparison">model comparison</a> (OP15). Markov-2: order-2 glyph chain over the same glyph units as the grammar check (e.g. ch, sh, aiin, bench ligatures), weighted by each word\'s corpus frequency. Naibbe: random sample of 2,000 tokens from Greshko\'s ciphertext (Pliny, Naturalis historia).',
     },
     wordDetail: {
       heading:      'Detail analysis',

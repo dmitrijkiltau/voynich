@@ -134,7 +134,7 @@
 
 	/** Generator and Voynich-like controls side by side; the check's verdict follows the highest rate. */
 	const controlRows = $derived(protocolStats && controls ? [
-		{ id: /** @type {const} */ ('generator'), mean: Number(protocolStats.mean), sd: Number(protocolStats.sd), min: protocolStats.min, max: protocolStats.max, lexiconShare: controls.generatorLexiconShare },
+		{ id: /** @type {const} */ ('generator'), mean: Number(protocolStats.mean), sd: Number(protocolStats.sd), min: protocolStats.min, max: protocolStats.max },
 		{ id: /** @type {const} */ ('markov'), ...controls.markov },
 		{ id: /** @type {const} */ ('naibbe'), ...controls.naibbe },
 	].map((row) => ({ ...row, level: rateLevel(row.mean) })) : []);
@@ -271,14 +271,13 @@
 								<td class="ref-td-n"><strong>{row.mean.toFixed(1)} %</strong></td>
 								<td class="ref-td-n">± {row.sd.toFixed(1)} %</td>
 								<td class="ref-td-n">{row.min}–{row.max} %</td>
-								<td class="ref-td-n">{row.lexiconShare.toFixed(1)} %</td>
 								<td class="ref-td-n"><span class="gib-level gib-level--{row.level}">{tt(`val.status.${row.level}`)}</span></td>
 							</tr>
 						{/each}
 					</tbody>
 				</table>
 			</div>
-			<p class="ref-note">{C.controlCompare.note}</p>
+			<p class="ref-note">{@html C.controlCompare.noteHtml}</p>
 		</div>
 	{/if}
 

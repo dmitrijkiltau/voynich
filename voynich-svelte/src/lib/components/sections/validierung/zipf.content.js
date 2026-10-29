@@ -27,7 +27,7 @@ export const ZIPF_CONTENT = {
     headline: {
       voynich:    'Voynich α (gesamt)',
       references: 'Referenzkorpora α',
-      naibbe:     'Naibbe-Chiffre α',
+      naibbe:     'Naibbe-Chiffretext α',
       control:    'Generator-Kontrolle α',
     },
     series: {
@@ -42,7 +42,7 @@ export const ZIPF_CONTENT = {
       arabic:   'Arabisch (Ibn al-Baiṭār)',
       judeoArabic: 'Judäo-Arabisch (Maimonides)',
       control:  'Generator-Kontrolle',
-      naibbe:   'Naibbe-Chiffre (Chiffre-Modell)',
+      naibbe:   'Naibbe-Chiffretext (Greshko 2025)',
     },
     chart: {
       title:      'Rang-Häufigkeits-Kurven',
@@ -83,7 +83,7 @@ export const ZIPF_CONTENT = {
     headline: {
       voynich:    'Voynich α (all)',
       references: 'Reference corpora α',
-      naibbe:     'Naibbe cipher α',
+      naibbe:     'Naibbe ciphertext α',
       control:    'Generator control α',
     },
     series: {
@@ -98,7 +98,7 @@ export const ZIPF_CONTENT = {
       arabic:   'Arabic (Ibn al-Bayṭār)',
       judeoArabic: 'Judeo-Arabic (Maimonides)',
       control:  'Generator control',
-      naibbe:   'Naibbe cipher (cipher model)',
+      naibbe:   'Naibbe ciphertext (Greshko 2025)',
     },
     chart: {
       title:      'Rank-frequency curves',

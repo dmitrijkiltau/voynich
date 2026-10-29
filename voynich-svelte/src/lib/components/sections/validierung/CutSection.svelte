@@ -285,24 +285,8 @@
 				{/if}
 
 				{#if controlResults}
-					{@const texts = [protocolResult, controlResults.markov, controlResults.naibbe]}
 					<div class="control-section">
-						<div class="collapsed-heading">{C.controlCoverage.heading}</div>
-						<p class="raw-caveat">{C.controlCoverage.intro}</p>
-						<div class="table-wrap">
-							<table class="dt ref-table">
-								<thead>
-									<tr>{#each C.controlCoverage.columns as col (col)}<th>{col}</th>{/each}</tr>
-								</thead>
-								<tbody>
-									<tr><td>{C.collapsed.statLabels.coverage}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.coverage} %</td>{/each}</tr>
-									<tr><td>{C.protocol.statLabels.top1Quote}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.top1Quote} %</td>{/each}</tr>
-									<tr><td>{C.protocol.statLabels.topGapMedian}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.topGapMedian}</td>{/each}</tr>
-									<tr><td>{C.collapsed.statLabels.exclusivityRate}</td>{#each texts as r, i (i)}<td class="ref-td-n">{r.exclusivityRate} %</td>{/each}</tr>
-								</tbody>
-							</table>
-						</div>
-						<p class="raw-caveat">{C.controlCoverage.note}</p>
+						<p class="raw-caveat">{@html C.controlCoverage.lineHtml(protocolResult.exclusivityRate, controlResults.markov.exclusivityRate, controlResults.naibbe.exclusivityRate)}</p>
 					</div>
 				{/if}
 
@@ -609,8 +593,6 @@
 	.control-section {
 		border-top: 1px solid var(--parch-dk);
 		margin-top: .9rem;
-
-		& .table-wrap { padding: .5rem .9rem 0; }
 	}
 
 	.class-breakdown {
