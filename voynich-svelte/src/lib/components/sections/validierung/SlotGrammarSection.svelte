@@ -3,7 +3,7 @@
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import { SLOT_GRAMMAR_CONTENT as C } from './slot-grammar.content.js';
-	import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCES } from './slot-grammar.data.js';
+	import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCE_KEYS } from './slot-grammar.data.js';
 	import PositionBars from './PositionBars.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
@@ -43,7 +43,7 @@
 	methodNote={C.methodNote}
 	downloadHref="/downloads/slot-validation.zip"
 	reproduction={C.reproduction}
-	sources={SOURCES}
+	sourceKeys={SOURCE_KEYS}
 >
 	<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="sg" />
 

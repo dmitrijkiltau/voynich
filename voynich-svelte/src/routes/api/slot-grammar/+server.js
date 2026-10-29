@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCES } from '$lib/components/sections/validierung/slot-grammar.data.js';
+import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCE_KEYS } from '$lib/components/sections/validierung/slot-grammar.data.js';
+import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
 import { SLOT_GRAMMAR_CONTENT } from '$lib/components/sections/validierung/slot-grammar.content.js';
 import { version } from '../../../../package.json';
 
@@ -33,7 +34,7 @@ export function GET({ url }) {
 				rows: RESTRICTIVENESS,
 				note: SLOT_GRAMMAR_CONTENT.restrictiveness.note,
 			},
-			sources: SOURCES,
+			sources: corpusSources(SOURCE_KEYS, 'de'),
 			toolkit: {
 				name: 'Slot-Toolkit',
 				downloadUrl: `${url.origin}/downloads/slot-validation.zip`,

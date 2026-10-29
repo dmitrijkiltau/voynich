@@ -46,12 +46,5 @@ export const ZIPF_REFERENCE = {
   },
 };
 
-export const SOURCES = [
-  { name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' },
-  { name: 'Mishnah, Vilna edition 1913 (Sefaria)', license: 'Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Maimonides, Mishneh Torah (Wikisource, via the Sefaria export)', license: 'CC BY-SA', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Targum Onkelos, Yemenite Taj vocalization (Wikisource, via the Sefaria export)', license: 'CC BY-SA', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Maimonides, Guide for the Perplexed, Judeo-Arabic original, Munk edition, Paris 1856 (Sefaria)', license: 'Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Ibn al-Bayṭār, al-Jāmiʿ li-mufradāt al-adwiya wa-l-aghdhiya (OpenITI)', license: 'CC BY-NC-SA 4.0', href: 'https://github.com/OpenITI/0650AH' },
-  { name: 'Naibbe cipher, ciphertext of Pliny, Naturalis historia (Greshko 2025, Cryptologia)', license: 'MIT (modified, citation required)', href: 'https://github.com/greshko/naibbe-cipher' },
-];
+/** Reference corpora of this check (corpora.data.js). @type {import('./corpora.data.js').CorpusKey[]} */
+export const SOURCE_KEYS = ['wlc', 'mishnah', 'mishnehTorah', 'onkelos', 'guide', 'ibnBaytar', 'naibbe'];

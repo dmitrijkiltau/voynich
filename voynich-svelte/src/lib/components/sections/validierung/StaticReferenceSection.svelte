@@ -1,6 +1,8 @@
 <script>
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { corpusSources } from './corpora.data.js';
 
 	/**
 	 * @typedef {Object} Props
@@ -11,11 +13,13 @@
 	 * @property {string} methodNote
 	 * @property {string} downloadHref
 	 * @property {{title: string, downloadLabel: string, downloadNote: string, sourcesTitle: string}} reproduction
-	 * @property {Array<{name: string, href: string, license: string}>} sources
+	 * @property {import('./corpora.data.js').CorpusKey[]} sourceKeys - reference corpora (corpora.data.js)
 	 * @property {import('svelte').Snippet} [children] - the per-metric table blocks (differ per section)
 	 */
 	/** @type {Props} */
-	let { id, title, intro, headline, methodNote, downloadHref, reproduction, sources, children } = $props();
+	let { id, title, intro, headline, methodNote, downloadHref, reproduction, sourceKeys, children } = $props();
+
+	const sources = $derived(corpusSources(sourceKeys, getLocale()));
 </script>
 
 <Section {id}>
@@ -34,10 +38,12 @@
 	</a>
 	<p class="ref-note">{reproduction.downloadNote}</p>
 
-	<span class="lbl-xs ref-sources-title">{reproduction.sourcesTitle}</span>
-	<ul class="ref-sources">
-		{#each sources as s (s.name)}
-			<li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> — {s.license}</li>
-		{/each}
-	</ul>
+	<details class="ref-sources-wrap">
+		<summary class="lbl-xs ref-sources-title">{reproduction.sourcesTitle} ({sources.length})</summary>
+		<ul class="ref-sources">
+			{#each sources as s (s.name)}
+				<li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a> — {s.license}</li>
+			{/each}
+		</ul>
+	</details>
 </Section>

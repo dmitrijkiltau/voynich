@@ -5,8 +5,9 @@ import {
 	LENGTH_HISTOGRAM,
 	BINOMIAL_FIT,
 	AFFIX_DEPTH,
-	SOURCES,
+	SOURCE_KEYS,
 } from '$lib/components/sections/validierung/word-length.data.js';
+import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
 import { WORD_LENGTH_CONTENT } from '$lib/components/sections/validierung/word-length.content.js';
 import { version } from '../../../../package.json';
 
@@ -47,7 +48,7 @@ export function GET({ url }) {
 				note: WORD_LENGTH_CONTENT.affixDepth.note,
 			},
 			remaining: WORD_LENGTH_CONTENT.remaining.items,
-			sources: SOURCES,
+			sources: corpusSources(SOURCE_KEYS, 'de'),
 			toolkit: {
 				name: 'OP1-Toolkit',
 				downloadUrl: `${url.origin}/downloads/word-length-validation.zip`,

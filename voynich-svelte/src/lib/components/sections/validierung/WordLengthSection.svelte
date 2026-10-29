@@ -12,7 +12,7 @@
 		LENGTH_HISTOGRAM,
 		BINOMIAL_FIT,
 		AFFIX_DEPTH,
-		SOURCES,
+		SOURCE_KEYS,
 	} from './word-length.data.js';
 
 	const TABS = [
@@ -50,7 +50,7 @@
 	methodNote={C.methodNote}
 	downloadHref="/downloads/word-length-validation.zip"
 	reproduction={C.reproduction}
-	sources={SOURCES}
+	sourceKeys={SOURCE_KEYS}
 >
 	<p class="wl-corpus-note">{C.corpusNote}</p>
 

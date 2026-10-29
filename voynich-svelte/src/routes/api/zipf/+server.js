@@ -2,7 +2,8 @@ import { json } from '@sveltejs/kit';
 import { FOLIO_LANG } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { createRng, generateWord } from '$lib/components/sections/home/gibberish.utils.js';
 import { FIT_MAX_RANK, zipfStats } from '$lib/components/sections/validierung/zipf.utils.js';
-import { ZIPF_REFERENCE, SOURCES } from '$lib/components/sections/validierung/zipf.data.js';
+import { ZIPF_REFERENCE, SOURCE_KEYS } from '$lib/components/sections/validierung/zipf.data.js';
+import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
 import { version } from '../../../../package.json';
 
@@ -95,7 +96,7 @@ export function GET({ url }) {
 		meta: { fitMaxRank: FIT_MAX_RANK, matchSeed: MATCH_SEED },
 		series: { ...VOYNICH, control: controlSeries(seed) },
 		reference: ZIPF_REFERENCE,
-		sources: SOURCES,
+		sources: corpusSources(SOURCE_KEYS, 'en'),
 		toolkit: { downloadUrl: `${url.origin}/downloads/zipf-validation.zip`, scripts: ['zipf_reference.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_extra.py', 'reference_texts.py'] },
 	}, {
 		headers: { 'Access-Control-Allow-Origin': '*' },

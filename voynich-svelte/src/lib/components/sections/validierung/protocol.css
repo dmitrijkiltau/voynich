@@ -62,9 +62,26 @@
 }
 
 .ref-sources-title {
-	display: block;
+	display: flex;
+	align-items: center;
+	gap: .45rem;
 	margin-top: 1.2rem;
 	color: var(--ink-f);
+
+	/* The global details reset hides the native marker. */
+	&::before {
+		content: '';
+		width: .35rem;
+		height: .35rem;
+		border-right: 1.5px solid currentColor;
+		border-bottom: 1.5px solid currentColor;
+		transform: rotate(-45deg);
+		transition: transform var(--t-norm) ease;
+	}
+
+	&:hover { color: var(--ink); }
+
+	[open] > &::before { transform: rotate(45deg); }
 }
 
 .ref-sources {

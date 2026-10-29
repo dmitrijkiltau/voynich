@@ -90,17 +90,5 @@ export const AFFIX_DEPTH = {
   ],
 };
 
-export const SOURCES = [
-  { name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' },
-  { name: 'Mischna, Ausgabe Vilna 1913 (Sefaria)', license: 'Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Vergil, Aeneis / Caesar, De bello Gallico (Perseus Digital Library)', license: 'CC BY-SA 4.0', href: 'https://github.com/PerseusDL/canonical-latinLit' },
-  { name: 'Dante, Divina Commedia (Wikisource)', license: 'CC BY-SA 4.0', href: 'https://it.wikisource.org/wiki/Divina_Commedia' },
-  { name: 'Boccaccio, Decameron, Ausgabe Vittore Branca (Biblioteca-italiana, Sapienza Roma)', license: 'Public Domain', href: 'https://github.com/pasta41/decameron' },
-  { name: 'Maimonides, Mischne Tora (Wikisource, über Sefaria-Export)', license: 'CC BY-SA', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Targum Onkelos, vokalisiert nach dem jemenitischen Taj (Wikisource, über Sefaria-Export)', license: 'CC BY-SA', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Maimonides, Führer der Unschlüssigen, judäo-arabisches Original, Ausgabe Munk, Paris 1856 (Sefaria-Export)', license: 'Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
-  { name: 'Ibn al-Baiṭār, al-Ǧāmiʿ li-mufradāt al-adwiya wa-l-aġḏiya (OpenITI)', license: 'CC BY-NC-SA 4.0', href: 'https://github.com/OpenITI/0650AH' },
-  { name: 'Macer Floridus, De viribus herbarum / Gesta Romanorum, Ausgabe Oesterley 1872 (lateinische Wikisource)', license: 'CC BY-SA 4.0', href: 'https://la.wikisource.org/wiki/De_viribus_herbarum' },
-  { name: 'Baibala Hemolele, Hawaiische Bibel 1868 (eBible.org)', license: 'Public Domain', href: 'https://ebible.org/find/details.php?id=haw1868' },
-  { name: 'Naibbe-Chiffre, Chiffretext von Plinius, Naturalis historia (Greshko 2025, Cryptologia)', license: 'MIT (modifiziert, Zitierpflicht)', href: 'https://github.com/greshko/naibbe-cipher' },
-];
+/** Reference corpora of this check (corpora.data.js). @type {import('./corpora.data.js').CorpusKey[]} */
+export const SOURCE_KEYS = ['wlc', 'mishnah', 'vergilCaesar', 'dante', 'boccaccio', 'mishnehTorah', 'onkelos', 'guide', 'ibnBaytar', 'macerGesta', 'hawaiian', 'naibbe'];

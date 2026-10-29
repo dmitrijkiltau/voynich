@@ -41,7 +41,5 @@ export const RESTRICTIVENESS = [
   { label: 'Mischna Wurzeln (kond.)', n: '121 832', cov: '100,0', restr: '73,5', ratio: '1,36', highlight: 'ref' },
 ];
 
-export const SOURCES = [
-  { name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' },
-  { name: 'Mischna, Vilna-Ausgabe 1913 (Sefaria-Export)', license: 'Text: Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
-];
+/** Reference corpora of this check (corpora.data.js). @type {import('./corpora.data.js').CorpusKey[]} */
+export const SOURCE_KEYS = ['wlc', 'mishnah'];

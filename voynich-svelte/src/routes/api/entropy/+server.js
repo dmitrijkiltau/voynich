@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { ENTROPY_STATS, SOURCES } from '$lib/components/sections/validierung/entropy.data.js';
+import { ENTROPY_STATS, SOURCE_KEYS } from '$lib/components/sections/validierung/entropy.data.js';
+import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
 import { ENTROPY_CONTENT } from '$lib/components/sections/validierung/entropy.content.js';
 import { version } from '../../../../package.json';
 
@@ -19,7 +20,7 @@ export function GET({ url }) {
 			headline: ENTROPY_CONTENT.headline,
 			stats: ENTROPY_STATS,
 			note: ENTROPY_CONTENT.stats.note,
-			sources: SOURCES,
+			sources: corpusSources(SOURCE_KEYS, 'de'),
 			toolkit: {
 				name: 'Entropie-Toolkit',
 				downloadUrl: `${url.origin}/downloads/entropy-validation.zip`,

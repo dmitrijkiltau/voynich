@@ -1,7 +1,7 @@
 <script>
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import { ENTROPY_CONTENT as C } from './entropy.content.js';
-	import { ENTROPY_STATS, SOURCES } from './entropy.data.js';
+	import { ENTROPY_STATS, SOURCE_KEYS } from './entropy.data.js';
 	import DotPlot from './DotPlot.svelte';
 	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
 
@@ -26,7 +26,7 @@
 	methodNote={C.methodNote}
 	downloadHref="/downloads/entropy-validation.zip"
 	reproduction={C.reproduction}
-	sources={SOURCES}
+	sourceKeys={SOURCE_KEYS}
 >
 	<h3>{C.stats.title}</h3>
 	<DotPlot rows={ROWS} entities={CORPORA} measures={MEASURES} connect step={0.5} axisLabel={C.chart.axis} ariaLabel={C.chart.aria} />

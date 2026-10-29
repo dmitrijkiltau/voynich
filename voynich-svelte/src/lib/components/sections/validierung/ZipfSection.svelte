@@ -4,7 +4,7 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { zipfContent } from './zipf.content.js';
-	import { ZIPF_REFERENCE, SOURCES } from './zipf.data.js';
+	import { ZIPF_REFERENCE, SOURCE_KEYS } from './zipf.data.js';
 	import { CORPUS_COLORS, zipfLevel } from './validation.data.js';
 
 	/** @typedef {import('./zipf.utils.js').ZipfStats} ZipfStats */
@@ -122,7 +122,7 @@
 	methodNote={C.methodNote}
 	downloadHref="/downloads/zipf-validation.zip"
 	reproduction={C.reproduction}
-	sources={SOURCES}
+	sourceKeys={SOURCE_KEYS}
 >
 	<h3>{C.chart.title}</h3>
 
