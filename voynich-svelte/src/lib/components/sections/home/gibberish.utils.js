@@ -101,6 +101,11 @@ export function createRng(seed) {
 	};
 }
 
+/** Fresh random seed for an unlocked run — short enough to read and retype. */
+export function freshSeed() {
+	return Math.floor(Math.random() * 1e6);
+}
+
 /** @param {[string,number][]} opts @param {() => number} [rng] */
 export function weightedChoice(opts, rng = Math.random) {
 	let sum = 0;

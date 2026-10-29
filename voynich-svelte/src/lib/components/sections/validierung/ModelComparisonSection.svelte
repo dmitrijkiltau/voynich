@@ -166,6 +166,12 @@
 		border-bottom: 1px solid var(--parch-dk);
 	}
 
+	/* .dt drops the cell border on a group's last row; the row header follows. */
+	.ref-table tr:last-child > th[scope='row'],
+	.mc-register tr:last-child > th[scope='row'] {
+		border-bottom: none;
+	}
+
 	.mc-family-row th {
 		padding-top: .8rem;
 		background: var(--parch-d);

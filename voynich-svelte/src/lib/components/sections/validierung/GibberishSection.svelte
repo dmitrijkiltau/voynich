@@ -1,7 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, analyzeWord, computeRunStats, createRng } from '../home/gibberish.utils.js';
+	import { generateHapax, analyzeWord, computeRunStats, createRng, freshSeed } from '../home/gibberish.utils.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { fmtDate } from '$lib/i18n/messages.js';
 	import { gibberishContent } from './gibberish.content.js';
@@ -57,7 +57,8 @@
 	let expandedRow  = $state(-1);
 
 	function runTest() {
-		const rng = seedLocked ? createRng(seed) : Math.random;
+		if (!seedLocked) seed = freshSeed();
+		const rng = createRng(seed);
 		results = Array.from({ length: wordCount }, () => _analyze(_hapax(rng)));
 		tested  = true;
 	}
@@ -65,7 +66,7 @@
 	onMount(() => runAndStoreProtocol());
 
 	function runAndStoreProtocol() {
-		const effectiveSeed = seedLocked ? seed : Date.now();
+		const effectiveSeed = seedLocked ? seed : freshSeed();
 		if (!seedLocked) seed = effectiveSeed;
 		const run = effectiveSeed === RELEASE_RUN.seed && wordCount === RELEASE_RUN.gibberishWords
 			? releaseGibberish(LEXICON)
@@ -198,7 +199,7 @@
 		fields={runFields}
 		bind:seed
 		bind:seedLocked
-		seedLabels={{ label: C.controls.seedLabel, locked: C.controls.seedLock, auto: C.controls.seedAuto }}
+		seedLabels={{ label: C.controls.seedLabel, lock: C.controls.seedToggle, locked: C.controls.seedLock, auto: C.controls.seedAuto }}
 	>
 		<Button variant="filled" tone="danger" onclick={runTest}>
 			{tested ? C.controls.singleRepeat : C.controls.single}

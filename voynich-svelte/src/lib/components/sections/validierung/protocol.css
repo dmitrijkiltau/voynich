@@ -99,14 +99,10 @@
 }
 
 /* Controls */
-.ctrl-label {
-	letter-spacing: .15em;
-}
-
 .wc-input {
 	width: 5rem;
 	font-family: var(--font-mono);
-	font-size: var(--text-sm);
+	font-size: var(--text-mono);
 	color: var(--ink);
 	background: var(--glass-lg);
 	border: 1px solid var(--border);
@@ -116,6 +112,11 @@
 	&:focus {
 		border-color: var(--gold);
 		background: var(--glass-xl);
+	}
+
+	&:disabled {
+		opacity: .5;
+		cursor: not-allowed;
 	}
 }
 

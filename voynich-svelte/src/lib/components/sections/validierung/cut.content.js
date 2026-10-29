@@ -22,8 +22,9 @@ export const CUT_CONTENT = {
   controls: {
     sampleLabel:   'Stichprobengröße',
     seedLabel:     'Seed',
-    seedAuto:      '🔮 Zufall',
-    seedLock:      '🔒 Fix',
+    seedToggle:    'Seed fixieren',
+    seedAuto:      'Neuer Seed bei jedem Lauf',
+    seedLock:      'Fester Seed: Läufe reproduzierbar',
     protocol:      'CUT-Protokoll',
     protocolRepeat: 'CUT-Protokoll ↺',
   },

@@ -72,8 +72,9 @@ export const GIBBERISH_CONTENT = {
     controls: {
       wordsLabel:     'Wörter/Lauf',
       seedLabel:      'Seed',
-      seedAuto:       '🔮 Zufall',
-      seedLock:       '🔒 Fix',
+      seedToggle:     'Seed fixieren',
+      seedAuto:       'Neuer Seed bei jedem Lauf',
+      seedLock:       'Fester Seed: Läufe reproduzierbar',
       single:         'Einzeltest',
       singleRepeat:   'Einzeltest ↺',
       protocol:       '10-Lauf-Protokoll',
@@ -226,8 +227,9 @@ export const GIBBERISH_CONTENT = {
     controls: {
       wordsLabel:     'Words/run',
       seedLabel:      'Seed',
-      seedAuto:       '🔮 Random',
-      seedLock:       '🔒 Fixed',
+      seedToggle:     'Fix seed',
+      seedAuto:       'New seed on every run',
+      seedLock:       'Fixed seed: runs are reproducible',
       single:         'Single test',
       singleRepeat:   'Single test ↺',
       protocol:       '10-run protocol',

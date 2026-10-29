@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { LEXICON, STATS, toStars } from '$lib';
+	import { freshSeed } from '../home/gibberish.utils.js';
 	import { op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from './cut.utils.js';
 	import { computeRuleCoverage } from './cut-generative.utils.js';
 	import { SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
@@ -68,7 +69,7 @@
 	let controlResults = $state(/** @type {CutRun['controls'] | null} */ (null));
 
 	function runProtocol() {
-		const effectiveSeed = seedLocked ? seed : Date.now();
+		const effectiveSeed = seedLocked ? seed : freshSeed();
 		if (!seedLocked) seed = effectiveSeed;
 		const run = effectiveSeed === RELEASE_RUN.seed && sampleSize === RELEASE_RUN.cutSampleSize
 			? releaseCut(LEXICON)
@@ -151,9 +152,9 @@
 		seedId="cut-seed-input"
 		bind:seed
 		bind:seedLocked
-		seedLabels={{ label: C.controls.seedLabel, locked: C.controls.seedLock, auto: C.controls.seedAuto }}
+		seedLabels={{ label: C.controls.seedLabel, lock: C.controls.seedToggle, locked: C.controls.seedLock, auto: C.controls.seedAuto }}
 	>
-		<Button variant="outline" tone="danger" onclick={runProtocol}>
+		<Button variant="filled" tone="danger" onclick={runProtocol}>
 			{protocolDone ? C.controls.protocolRepeat : C.controls.protocol}
 		</Button>
 	</RunControls>

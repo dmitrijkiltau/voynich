@@ -46,6 +46,8 @@
 	let suffixDominanceThreshold = $state(0.8);
 	let training = $state(false);
 	let mergeCount = $state(0);
+	/** Merge setting of the current candidates — retraining with the same value changes nothing. */
+	let trainedMerges = $state(0);
 	let expandedCluster = $state(-1);
 
 	/** @type {import('./validation.data.js').RunField[]} */
@@ -88,6 +90,7 @@
 		if (cached && cached.numMerges === numMerges) {
 			mergeCount = cached.mergeCount;
 			candidates = cached.candidates;
+			trainedMerges = numMerges;
 			training = false;
 			return;
 		}
@@ -95,6 +98,7 @@
 		const { merges, segmented } = trainBPE(wordCounts, numMerges);
 		mergeCount = merges.length;
 		candidates = buildAffixCandidates(segmented, wordCounts);
+		trainedMerges = numMerges;
 		saveCache({ numMerges, mergeCount, candidates });
 		training = false;
 	}
@@ -186,7 +190,7 @@
 	<p class="seg-note">{C.note}</p>
 
 	<RunControls fields={TRAINING_FIELDS}>
-		<Button variant="outline" tone="danger" onclick={runTraining}>
+		<Button variant="outline" tone="danger" onclick={runTraining} disabled={training || numMerges === trainedMerges}>
 			{training ? C.controls.training : C.controls.train}
 		</Button>
 	</RunControls>
@@ -306,12 +310,13 @@
 
 		<TabPanel id="stems" active={activeTab} idPrefix="seg">
 			<RunControls fields={STEM_FIELDS}>
-				<label class="lbl-xs ctrl-label" for="seg-exclude-suffix-dominant">{C.stems.controls.excludeSuffixDominantLabel}</label>
-				<input id="seg-exclude-suffix-dominant" type="checkbox" bind:checked={excludeSuffixDominant} />
-				{#if excludeSuffixDominant}
-					<label class="lbl-xs ctrl-label" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
-					<input id="seg-suffix-dominance" class="wc-input" type="number" min="0.05" max="1" step="0.05" bind:value={suffixDominanceThreshold} />
-				{/if}
+				<label class="lbl-xs seg-check">
+					<input type="checkbox" bind:checked={excludeSuffixDominant} />
+					{C.stems.controls.excludeSuffixDominantLabel}
+				</label>
+				<label class="lbl-xs" for="seg-suffix-dominance">{C.stems.controls.suffixDominanceLabel}</label>
+				<input id="seg-suffix-dominance" class="wc-input" type="number" min="0.05" max="1" step="0.05"
+					bind:value={suffixDominanceThreshold} disabled={!excludeSuffixDominant} />
 			</RunControls>
 
 			<p class="seg-note">{C.stems.intro}</p>
@@ -400,6 +405,15 @@
 
 	:global(.stat-grid:not(:last-child)) {
 		margin-bottom: 1rem;
+	}
+
+	.seg-check {
+		display: inline-flex;
+		align-items: center;
+		gap: .4rem;
+		cursor: pointer;
+
+		& input { accent-color: var(--red); }
 	}
 
 	.seg-group {

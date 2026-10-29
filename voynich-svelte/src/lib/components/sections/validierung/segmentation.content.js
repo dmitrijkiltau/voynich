@@ -56,8 +56,8 @@ export const SEGMENTATION_CONTENT = {
     controls: {
       similarityLabel: 'Min. Ähnlichkeit',
       stemSupportLabel: 'Min. Stamm-Belege',
-      excludeSuffixDominantLabel: 'Suffix-dominante Einheiten ausschließen',
-      suffixDominanceLabel: 'Suffix-Dominanz-Schwelle',
+      excludeSuffixDominantLabel: 'Suffix-Kandidaten ausschließen',
+      suffixDominanceLabel: 'ab Suffixanteil',
     },
     stats: {
       clusters: 'Gefundene Familien',
