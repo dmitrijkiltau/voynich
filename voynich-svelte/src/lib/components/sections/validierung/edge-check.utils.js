@@ -111,10 +111,15 @@ function findStem(eva, stats, lexiconEvas, minCount) {
 }
 
 /**
+ * Reason behind a verdict, as data — the wording lives in edge-check.content.js.
+ * @typedef {{ kind: 'merge', prefix: string, stem: string, stemRatio: number } | { kind: 'protected' }} EdgeDetail
+ */
+
+/**
  * @typedef {{
  *   eva: string, total: number, initial: number, final: number,
  *   initialRatio: number, finalRatio: number, tags: ('INITIAL'|'FINAL')[],
- *   verdict: 'MERGE/UMWIDMEN' | 'REVIEW (geschuetzt)' | 'Kandidat', detail: string,
+ *   verdict: 'MERGE/UMWIDMEN' | 'REVIEW (geschuetzt)' | 'Kandidat', detail: EdgeDetail | null,
  * }} EdgeRow
  */
 
@@ -139,20 +144,20 @@ function classify(eva, s, stats, lexiconEvas, { threshold, minCount, protectMinC
 
 	/** @type {EdgeRow['verdict']} */
 	let verdict = 'Kandidat';
-	let detail = '';
+	/** @type {EdgeDetail | null} */
+	let detail = null;
 
 	if (tags.includes('INITIAL')) {
 		const best = findStem(eva, stats, lexiconEvas, minCount);
 		if (best && best.stemRatio <= threshold) {
 			verdict = 'MERGE/UMWIDMEN';
-			detail = `Präfix '${best.prefix}-' auf randneutralem Stamm '${best.stem}' ` +
-				`(Stamm-Rand=${Math.round(best.stemRatio * 100)}%) — Randallograph-Verdacht, keine Streichung`;
+			detail = { kind: 'merge', prefix: best.prefix, stem: best.stem, stemRatio: best.stemRatio };
 		}
 	}
 
 	if (verdict === 'Kandidat' && s.total >= protectMinCount) {
 		verdict = 'REVIEW (geschuetzt)';
-		detail = `hochfrequentes Content-Lemma (n=${s.total}) — kein Streichungsurteil`;
+		detail = { kind: 'protected' };
 	}
 
 	return { eva, total: s.total, initial: s.initial, final: s.final, initialRatio, finalRatio, tags, verdict, detail };

@@ -21,18 +21,20 @@
 	import { releaseCut, runCutProtocol } from './protocol.cache.js';
 
 	/** @typedef {ReturnType<typeof runCutProtocol>} CutRun */
-	import { CUT_CONTENT as C } from './cut.content.js';
+	import { cutContent } from './cut.content.js';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { fmtDate } from '$lib/i18n/messages.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
-	const TABS = [
+	const C = $derived(cutContent(getLocale()));
+
+	const TABS = $derived([
 		{ id: 'phase1', label: C.tabs.phase1 },
 		{ id: 'phase2', label: C.tabs.phase2 },
 		{ id: 'phase2b', label: C.tabs.phase2b },
-	];
+	]);
 	let activeTab = $state('phase1');
 
 	// Opens on the release run, so the figures match the overview; unlock the seed to explore.
@@ -41,16 +43,18 @@
 	let seedLocked   = $state(true);
 
 	/** @type {import('./validation.data.js').RunField[]} */
-	const RUN_FIELDS = [
+	const RUN_FIELDS = $derived([
 		{ id: 'cut-sample-input', label: C.controls.sampleLabel, min: 50, max: 1000, step: 50, get: () => sampleSize, set: (v) => { sampleSize = v; } },
-	];
+	]);
 
-	const SCALE_LABELS = zoneLabels(THRESHOLDS.cut, C.thresholds, {
+	const SCALE_LABELS = $derived(zoneLabels(THRESHOLDS.cut, C.thresholds, {
+		locale: getLocale(),
 		notes: { pass: C.thresholds.passNote(THRESHOLDS.cut.minSampleSize) },
-	});
-	const COLLAPSED_SCALE_LABELS = zoneLabels(THRESHOLDS.cutExclusivity, C.collapsed.thresholds, {
+	}));
+	const COLLAPSED_SCALE_LABELS = $derived(zoneLabels(THRESHOLDS.cutExclusivity, C.collapsed.thresholds, {
+		locale: getLocale(),
 		notes: { pass: C.collapsed.thresholds.passNote(THRESHOLDS.cut.target, THRESHOLDS.cutExclusivity.minSampleSize) },
-	});
+	}));
 
 	let protocolResult = $state(/** @type {CutRun['phase1'] | null} */ (null));
 	let generativeResult = $state(/** @type {CutRun['generative'] | null} */ (null));

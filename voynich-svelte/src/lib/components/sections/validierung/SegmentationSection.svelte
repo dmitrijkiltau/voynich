@@ -15,18 +15,20 @@
 		salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 		dominantBoundaryTags,
 	} from './segmentation.utils.js';
-	import { SEGMENTATION_CONTENT as C } from './segmentation.content.js';
+	import { segmentationContent } from './segmentation.content.js';
   import { SvelteSet } from 'svelte/reactivity';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { THRESHOLDS, zoneLevel } from './validation.data.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
-	const TABS = [
+	const C = $derived(segmentationContent(getLocale()));
+
+	const TABS = $derived([
 		{ id: 'affixes', label: C.tabs.affixes },
 		{ id: 'stems', label: C.stems.title },
-	];
+	]);
 	let activeTab = $state('affixes');
 
 	// No dedicated corpus scan — TOKEN_INDEX (lexicon.meta.js) is already computed
@@ -51,17 +53,17 @@
 	let expandedCluster = $state(-1);
 
 	/** @type {import('./validation.data.js').RunField[]} */
-	const TRAINING_FIELDS = [
+	const TRAINING_FIELDS = $derived([
 		{ id: 'seg-merges', label: C.controls.mergesLabel, min: 10, max: 2000, step: 10, get: () => numMerges, set: (v) => { numMerges = v; } },
 		{ id: 'seg-branching', label: C.controls.branchingLabel, min: 1, step: 1, get: () => minBranchingFactor, set: (v) => { minBranchingFactor = v; } },
 		{ id: 'seg-support', label: C.controls.supportLabel, min: 1, step: 5, get: () => minSupport, set: (v) => { minSupport = v; } },
-	];
+	]);
 
 	/** @type {import('./validation.data.js').RunField[]} */
-	const STEM_FIELDS = [
+	const STEM_FIELDS = $derived([
 		{ id: 'seg-similarity', label: C.stems.controls.similarityLabel, min: 0.05, max: 1, step: 0.05, get: () => minSimilarity, set: (v) => { minSimilarity = v; } },
 		{ id: 'seg-stem-support', label: C.stems.controls.stemSupportLabel, min: 1, step: 5, get: () => minStemSupport, set: (v) => { minStemSupport = v; } },
-	];
+	]);
 
 	let candidates = $state(/** @type {ReturnType<typeof buildAffixCandidates> | null} */ (null));
 

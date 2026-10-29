@@ -6,15 +6,18 @@
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import RunControls from './RunControls.svelte';
 	import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './edge-check.utils.js';
-	import { EDGE_CHECK_CONTENT as C } from './edge-check.content.js';
+	import { edgeCheckContent } from './edge-check.content.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
-	const TABS = [
+	const C = $derived(edgeCheckContent(getLocale()));
+
+	const TABS = $derived([
 		{ id: 'initial', label: C.groups.initial },
 		{ id: 'final', label: C.groups.final },
-	];
+	]);
 	let activeTab = $state('initial');
 
 	// Expensive corpus scan — independent of the threshold controls below, so it
@@ -27,11 +30,11 @@
 	let protectMinCount = $state(50);
 
 	/** @type {import('./validation.data.js').RunField[]} */
-	const FIELDS = [
+	const FIELDS = $derived([
 		{ id: 'edge-threshold', label: C.controls.thresholdLabel, min: 0.1, max: 0.95, step: 0.05, get: () => threshold, set: (v) => { threshold = v; } },
 		{ id: 'edge-mincount', label: C.controls.minCountLabel, min: 1, step: 1, get: () => minCount, set: (v) => { minCount = v; } },
 		{ id: 'edge-protect', label: C.controls.protectMinCountLabel, min: 1, step: 5, get: () => protectMinCount, set: (v) => { protectMinCount = v; } },
-	];
+	]);
 
 	const lexiconEvas = LEXICON.map(e => e.eva);
 	const rows = $derived(runEdgeCheck(lexiconEvas, stats, { threshold, minCount, protectMinCount }));
@@ -52,6 +55,14 @@
 
 	/** @param {number} ratio */
 	const pct = ratio => `${Math.round(ratio * 100)}%`;
+
+	/** @param {import('./edge-check.utils.js').EdgeRow} r */
+	function detailText(r) {
+		if (!r.detail) return '';
+		return r.detail.kind === 'merge'
+			? C.details.merge(r.detail.prefix, r.detail.stem, Math.round(r.detail.stemRatio * 100))
+			: C.details.protected(r.total);
+	}
 </script>
 
 <Section id="edge-check">
@@ -104,7 +115,7 @@
 									<td class="td-n">{r.final} ({pct(r.finalRatio)})</td>
 									<td class="td-n">{pct(r.initialRatio)}</td>
 									<td><Chip variant={verdictVariant(r.verdict)}>{C.verdicts[r.verdict]}</Chip></td>
-									<td class="td-detail">{r.detail}</td>
+									<td class="td-detail">{detailText(r)}</td>
 								</tr>
 							{/each}
 						</tbody>
