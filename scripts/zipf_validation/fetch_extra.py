@@ -15,6 +15,8 @@ reference_texts.py expects.
                   + Gesta Romanorum (prose, c. 1300-1350, Oesterley 1872),
                   Latin Wikisource
   hawaiian        Baibala Hemolele (Hawaiian Bible, 1868), eBible.org
+  greek           Dioscorides, De materia medica (Greek herbal, 1st c.),
+                  Wellmann edition, First1KGreek TEI
   naibbe          Naibbe cipher ciphertext of Pliny, Naturalis historia
                   (Greshko 2025), github.com/greshko/naibbe-cipher
 
@@ -23,7 +25,7 @@ between the 15th-century manuscript and the ancient WLC/Mishnah references;
 Arabic in Arabic and in Hebrew script separates language from script
 effects; medieval Latin, Hawaiian (naturally low conditional entropy) and the
 Naibbe cipher (a non-Semitic mechanism producing Voynich-like text) are
-controls.
+controls; Greek adds a non-Semitic herbal in a third alphabet.
 
 Usage
   python3 fetch_extra.py --out reference_corpora --delay 0.3
@@ -49,6 +51,8 @@ OPENITI_BAYTAR = ("https://raw.githubusercontent.com/OpenITI/0650AH/master/data/
 WIKISOURCE_API = "https://la.wikisource.org/w/api.php"
 GESTA_PREFIX = "Gesta Romanorum (Oesterley)/"
 EBIBLE_HAWAIIAN = "https://ebible.org/Scriptures/haw1868_vpl.zip"
+DIOSCORIDES_TEI = ("https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/"
+                   "master/data/tlg0656/tlg001/tlg0656.tlg001.1st1K-grc1.xml")
 NAIBBE_TEXT = ("https://raw.githubusercontent.com/greshko/naibbe-cipher/"
                "main/encrypted/nathist_output_ciphertext.txt")
 
@@ -155,6 +159,14 @@ def fetch_hawaiian(out, _delay):
             fh.write(zf.read("haw1868_vpl.txt"))
 
 
+def fetch_greek(out, _delay):
+    folder = os.path.join(out, "greek")
+    os.makedirs(folder, exist_ok=True)
+    print("greek: Dioscorides, De materia medica (First1KGreek) ...")
+    with open(os.path.join(folder, "dioscorides_materia_medica.xml"), "wb") as fh:
+        fh.write(fetch(DIOSCORIDES_TEI, timeout=90))
+
+
 def fetch_naibbe(out, _delay):
     folder = os.path.join(out, "naibbe")
     os.makedirs(folder, exist_ok=True)
@@ -163,7 +175,7 @@ def fetch_naibbe(out, _delay):
         fh.write(fetch(NAIBBE_TEXT, timeout=60))
 
 
-SOURCES = ["mishneh_torah", "onkelos", "judeo_arabic", "arabic", "latin_medieval", "hawaiian", "naibbe"]
+SOURCES = ["mishneh_torah", "onkelos", "judeo_arabic", "arabic", "latin_medieval", "hawaiian", "greek", "naibbe"]
 SEFARIA = {"mishneh_torah", "onkelos", "judeo_arabic"}
 
 
@@ -180,7 +192,7 @@ def main():
     if sefaria:
         fetch_sefaria(sefaria, args.out, args.delay)
     steps = {"arabic": fetch_arabic, "latin_medieval": fetch_latin_medieval,
-             "hawaiian": fetch_hawaiian, "naibbe": fetch_naibbe}
+             "hawaiian": fetch_hawaiian, "greek": fetch_greek, "naibbe": fetch_naibbe}
     for name in args.only:
         if name in steps:
             try:

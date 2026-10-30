@@ -1,17 +1,17 @@
-import { STATS, MAPPING, PREFIXES, RULES } from './index.js';
+import { STATS, getStats, resolveOpenProblem, MAPPING, PREFIXES, RULES } from './index.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
-import { TESTED } from './components/sections/validierung/backtest.data.js';
-import { runChecks } from './components/sections/validierung/backtest.runner.js';
+import { TESTED, STATS as BACKTEST_STATS, localizedTest } from './components/sections/validierung/backtest.data.js';
+import { runChecks, deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 import { CLASSES } from './components/sections/methodology/word-classes.data.js';
 import { comparisonRows } from './components/sections/grammar/language-comparison.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
-import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
+import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
-import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _derivedStats, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
+import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
 
 /** @param {string} s @param {number} [max] */
 function limitFolios(s, max = 3) {
@@ -58,7 +58,7 @@ export function buildDocumentData(locale = 'de') {
 
   return {
     version: STATS.version,
-    date: STATS.date,
+    date: getStats(locale).date,
     foliosAll: STATS.foliosAll,
     lexiconCount: STATS.lexicon,
     mapping: MAPPING,
@@ -75,14 +75,14 @@ export function buildDocumentData(locale = 'de') {
       stars: r.confidenceStars,
       corpus: r.corpus || null,
     })),
-    backtestStats: _derivedStats.map(st => ({ label: st.label, num: st.num })),
+    backtestStats: deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => ({ label: st.label, num: st.num })),
     backtestTotal: STATS.backtestTotal,
     numI: _numI, pctI: _pctI,
     numII: _numII, pctII: _pctII,
-    tested: TESTED.map(t => ({
+    tested: TESTED.map(t => localizedTest(t, locale)).map(t => ({
       pred: t.pred,
       heb: t.heb,
-      result: (t.result ?? runChecks(t.checks).slice(0, 3).map(r =>
+      result: (t.result ?? runChecks(t.checks, locale).slice(0, 3).map(r =>
         `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`
       ).join('; ')),
       context: t.context,
@@ -114,17 +114,10 @@ export function buildDocumentData(locale = 'de') {
     starFolios: STAR_FOLIOS,
     confidenceScale: CONFIDENCE_SCALE,
     anchorFolios: ANCHOR_FOLIOS,
-    openProblems: OPEN_PROBLEMS.map(op => localizedProblem(op, locale)).map(p => ({
+    openProblems: OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale)).map(p => ({
       ...p,
       severity: severityLabels[p.severity] ?? p.severity,
       status: statusLabels[p.status] ?? p.status,
-      problem: p.problem
-        .replaceAll('{{RULE_COUNT}}', String(STATS.rules))
-        .replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)),
-      hypothesis: p.hypothesis
-        .replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian)
-        .replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage)
-        .replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates),
     })),
   };
 }

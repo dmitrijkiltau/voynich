@@ -14,7 +14,7 @@ for (const [alias, canonical] of Object.entries(LEXICON_ALIASES)) {
   (_ALIAS_REVERSE[canonical] ??= []).push(alias);
 }
 
-export const { numI: _numI, numII: _numII, pctI: _pctI, pctII: _pctII, totalFp: _totalFp, statRows: _derivedStats } =
+export const { numI: _numI, numII: _numII, pctI: _pctI, pctII: _pctII, totalFp: _totalFp } =
   deriveBacktestStats(TESTED, BACKTEST_STATS);
 
 /** @param {any} e */

@@ -729,13 +729,17 @@ export function fmtDate(date, locale) {
 	return new Date(date).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
 }
 
+/** Build date (YYYY-MM-DD), set in vite.config.js; falls back to today outside a Vite build. */
+// Plain member access: Vite's define only replaces the exact expression.
+const BUILD_DATE = (import.meta.env && import.meta.env.VITE_BUILD_DATE) || new Date().toISOString().slice(0, 10);
+
 /**
- * Localized month-year label for STATS.date.
+ * Localized month-year label of the build, for STATS.date.
  * @param {'en'|'de'} locale
  * @returns {string}
  */
 export function dateLabel(locale) {
-	return locale === 'de' ? 'August 2026' : 'August 2026';
+	return new Date(`${BUILD_DATE}T12:00:00Z`).toLocaleDateString(locale === 'de' ? 'de-DE' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
 /**

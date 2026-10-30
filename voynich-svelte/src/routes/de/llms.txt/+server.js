@@ -1,5 +1,6 @@
-import { getStats, STATS, RULES, LEXICON, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
+import { getStats, resolveOpenProblem, STATS, RULES, LEXICON, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
 import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
+import { openProblemsContent } from '$lib/components/sections/validierung/open-problems.content.js';
 import { refsForLocale } from '$lib/components/sections/home/references.data.js';
 import { linkFor } from '$lib/i18n/link.js';
 
@@ -77,10 +78,12 @@ export function GET({ url }) {
 
 	const folioLinks = FOLIO_PAGES.flatMap(p => p.pages.map(id => `[${id}](${origin}${link('/folio/')}${id})`)).join(', ');
 	const refs = refsForLocale(locale);
+	/** @type {Record<string, string>} */
+	const severity = openProblemsContent(locale).severityShort;
 
 	const body = [
 		pick(M.title),
-		pick(M.version)(STATS.version, STATS.date),
+		pick(M.version)(S.version, S.date),
 		'',
 		...pick(M.hypothesis),
 		'',
@@ -97,7 +100,7 @@ export function GET({ url }) {
 		`- [${pick(M.apiMd)}](${origin}${link('/api.md')})`,
 		'',
 		pick(M.stats),
-		`- ${pick(M.versionStat)(STATS.version, STATS.date)}`,
+		`- ${pick(M.versionStat)(S.version, S.date)}`,
 		`- ${pick(M.lexiconStat)()}`,
 		`- ${pick(M.grammarStat)()}`,
 		`- ${pick(M.backtestStat)(S)}`,
@@ -114,7 +117,7 @@ export function GET({ url }) {
 		`- [${pick(M.languageA)}](${origin}${link('/grammar')}#language-a-b)`,
 		'',
 		pick(M.openProblems),
-		...OPEN_PROBLEMS.map(p => `- ${p.title} (${p.severity}): ${p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}`),
+		...OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale)).map(p => `- ${p.title} (${severity[p.severity] ?? p.severity}): ${p.problem}`),
 		'',
 		pick(M.references),
 		...refs.slice(0, 30).map(r => `- ${r.title} (${r.folio}): ${r.note}`),

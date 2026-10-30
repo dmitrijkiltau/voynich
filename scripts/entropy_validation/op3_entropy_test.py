@@ -23,7 +23,7 @@ combining marks \\u0591-\\u05C7 (niqqud AND cantillation, the NIQQUD range of
 op1_length_test.py), reported separately; "unvocalized" = consonants only.
 
 Extended corpora (Mishneh Torah, Targum Onkelos vocalized and unvocalized,
-Arabic in Arabic and Hebrew script, medieval Latin, Hawaiian, Naibbe
+Arabic in Arabic and Hebrew script, medieval Latin, Hawaiian, Greek, Naibbe
 ciphertext) are loaded via reference_texts.py from --extra (see
 fetch_extra.py); missing sources are skipped.
 
@@ -235,6 +235,8 @@ def main():
          'Control medieval Latin - Gesta Romanorum (prose)'),
         (rt.hawaiian_parts(os.path.join(x, 'hawaiian', 'haw1868_vpl.txt')),
          'Control Hawaiian - Baibala Hemolele (1868)'),
+        (rt.greek_parts(os.path.join(x, 'greek', 'dioscorides_materia_medica.xml')),
+         'Control Greek - Dioscorides, De materia medica (unaccented)'),
         (rt.naibbe_parts(os.path.join(x, 'naibbe', 'nathist_ciphertext.txt')),
          'Control Naibbe cipher - Pliny ciphertext (EVA)'),
     ]

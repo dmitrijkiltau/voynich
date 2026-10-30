@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
 """Rank-frequency (Zipf) reference curves for the validation page.
 
-Computes size-matched rank-frequency statistics for Hebrew reference corpora,
+Computes size-matched rank-frequency statistics for the reference corpora,
 so they can be compared with the live Voynich curve (/api/zipf):
 
   - WLC Hebrew (Westminster Leningrad Codex, OSIS XML from openscriptures/morphhb)
   - Mishnah (Sefaria export, merged Hebrew text)
+  - extended corpora (fetch_extra.py): Mishneh Torah, Targum Onkelos, Arabic
+    in Arabic and Hebrew script, Gesta Romanorum, Hawaiian, Greek, Naibbe
+  - Italian and Latin controls (fetch_italian.py, fetch_latin.py): Dante,
+    Boccaccio, Caesar, Vergil
 
-Tokens are consonantal orthographic words as written (proclitics attached),
-niqqud and cantillation stripped - the same cleaning as op1_length_test.py and
-op3_entropy_test.py. Each corpus is sampled to SAMPLE_SIZE tokens as equal
-contiguous blocks from the middle of every book/tractate, because type counts
-and the rank-frequency tail depend strongly on corpus size.
+Hebrew-script tokens are consonantal orthographic words as written (proclitics
+attached), niqqud and cantillation stripped; every corpus uses the same
+cleaning as op1_length_test.py and op3_entropy_test.py. Each corpus is sampled
+to SAMPLE_SIZE tokens as equal contiguous blocks from the middle of every
+book/tractate, because type counts and the rank-frequency tail depend strongly
+on corpus size. Corpora smaller than SAMPLE_SIZE are left out (Macer
+Floridus, 13,967 tokens), except the Naibbe ciphertext (34,764 tokens, used
+in full as the only cipher control).
 
 The statistics MUST stay identical to the site's runtime implementation
 (/api/zipf), which computes the Voynich and control curves live:
@@ -22,6 +29,9 @@ The statistics MUST stay identical to the site's runtime implementation
 Usage
   python3 fetch_wlc.py --out reference_corpora/wlc --delay 0.3
   python3 fetch_mishnah.py --out reference_corpora/mishnah --delay 0.4
+  python3 fetch_italian.py --out reference_corpora/italian
+  python3 fetch_latin.py --out reference_corpora/latin --delay 0.3
+  python3 fetch_extra.py --out reference_corpora --delay 0.3
   python3 zipf_reference.py --wlc reference_corpora/wlc --mishnah reference_corpora/mishnah --json zipf.json
 """
 import argparse
@@ -150,6 +160,13 @@ def main():
         ('onkelos', rt.sefaria_parts, os.path.join(x, 'onkelos')),
         ('arabic', rt.arabic_parts, os.path.join(x, 'arabic')),
         ('judeoArabic', lambda p: rt.sefaria_parts(p, judeo_arabic=True), os.path.join(x, 'judeo_arabic')),
+        ('dante', lambda p: rt.italian_parts(p, 'verse'), os.path.join(x, 'italian', 'dante_commedia.txt')),
+        ('boccaccio', lambda p: rt.italian_parts(p, 'prose'), os.path.join(x, 'italian', 'boccaccio_decameron.txt')),
+        ('caesar', lambda p: rt.latin_tei_parts([p]), os.path.join(x, 'latin', 'caesar_bellum_gallicum.xml')),
+        ('vergil', lambda p: rt.latin_tei_parts([p]), os.path.join(x, 'latin', 'vergil_aeneis.xml')),
+        ('gesta', lambda p: rt.latin_script_parts([p]), os.path.join(x, 'latin_medieval', 'gesta_romanorum.txt')),
+        ('hawaiian', rt.hawaiian_parts, os.path.join(x, 'hawaiian', 'haw1868_vpl.txt')),
+        ('greek', rt.greek_parts, os.path.join(x, 'greek', 'dioscorides_materia_medica.xml')),
         ('naibbe', rt.naibbe_parts, os.path.join(x, 'naibbe', 'nathist_ciphertext.txt')),
     )
     out = {'sampleSize': SAMPLE_SIZE, 'fitMaxRank': FIT_MAX_RANK, 'series': {}}

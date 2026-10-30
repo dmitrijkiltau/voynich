@@ -176,6 +176,7 @@ python3 fetch_extra.py --only onkelos naibbe     # einzelne Quellen
 | `arabic/` | Ibn al-Baiṭār, al-Ǧāmiʿ (13. Jh., Pharmakologie) | arabische Sprache in arabischer Schrift |
 | `latin_medieval/` | Macer Floridus (Kräuterbuch in Versen, 11. Jh.), Gesta Romanorum (Prosa, 14. Jh.) | mittellateinische Kontrolle |
 | `hawaiian/` | Baibala Hemolele (1868) | natürlichsprachige Kontrolle mit sehr niedriger Konditionalentropie |
+| `greek/` | Dioskurides, De materia medica (1. Jh., Kräuterbuch), Ausgabe Wellmann | nicht-semitische Kontrolle in einem dritten Alphabet |
 | `naibbe/` | Naibbe-Chiffretext von Plinius, Naturalis historia | Chiffre-Kontrolle in EVA |
 
 Judäo-Arabisch gegen Arabisch trennt Schrift von Sprache, Judäo-Arabisch gegen

@@ -1,5 +1,5 @@
 <script>
-	import { STATS, TESTED } from './backtest.data.js';
+	import { STATS, TESTED, localizedTest } from './backtest.data.js';
 	import { tick } from 'svelte';
 	import { deriveBacktestStats, deriveCheckCorpus, predictionStatus } from './backtest.runner.js';
 	import { backtestLevel } from './validation.data.js';
@@ -9,24 +9,29 @@
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import PredictionGrid from './PredictionGrid.svelte';
-	import { BACKTEST_CONTENT as C } from './backtest.content.js';
+	import { backtestContent } from './backtest.content.js';
   import { folioSlug } from '$lib/eva-utils';
-	import { link, tt } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
 
-	const TABS = [
+	const locale = $derived(getLocale());
+	const C = $derived(backtestContent(locale));
+
+	const TABS = $derived([
 		{ id: 'typeI', label: C.tabs.typeI },
 		{ id: 'typeII', label: C.tabs.typeII },
-	];
+	]);
 	let activeTab = $state('typeI');
 
+	// Display fields and check messages follow the locale; pass/fail does not.
+	const localized = $derived(TESTED.map((t) => localizedTest(t, locale)));
 	const { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, statRows: derivedStats } =
-		deriveBacktestStats(TESTED, STATS);
+		$derived(deriveBacktestStats(localized, STATS, locale));
 
-	const typeI  = typeIWithAuto.map(({ t }) => t);
-	const typeII = typeIIWithAuto.map(({ t }) => t);
+	const typeI  = $derived(typeIWithAuto.map(({ t }) => t));
+	const typeII = $derived(typeIIWithAuto.map(({ t }) => t));
 
 	/** @param {import('./backtest.runner.js').TestedWithAuto[]} list */
 	const gridCells = (list) => list.map(({ t, auto }) => ({
@@ -38,10 +43,10 @@
 			: C.grid.summarySnapshot(t.result ?? ''),
 	}));
 
-	const GRID_GROUPS = [
+	const GRID_GROUPS = $derived([
 		{ id: 'typeI', title: C.tabs.typeI, meta: `${numI} · ${pctI} %`, items: gridCells(typeIWithAuto) },
 		{ id: 'typeII', title: C.tabs.typeII, meta: `${numII} · ${pctII} %`, items: gridCells(typeIIWithAuto) },
-	];
+	]);
 
 	/** Table row picked in the grid, as `<tab>-<index>`. */
 	let selectedRow = $state('');
@@ -54,7 +59,7 @@
 		document.getElementById(`bt-row-${selectedRow}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 	}
 
-	// See backtestLevel and BACKTEST_CONTENT.typeII.noteHtml for why a partial
+	// See backtestLevel and BACKTEST_CONTENT[locale].typeII.noteHtml for why a partial
 	// Type II rate only warns.
 	$effect(() => {
 		const level = backtestLevel(pctI, pctII);

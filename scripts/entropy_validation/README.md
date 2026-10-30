@@ -142,6 +142,7 @@ python3 fetch_extra.py --only onkelos naibbe     # single sources
 | `arabic/` | Ibn al-Bayṭār, al-Jāmiʿ (13th c., pharmacology) | Arabic language in Arabic script |
 | `latin_medieval/` | Macer Floridus (verse herbal, 11th c.), Gesta Romanorum (prose, 14th c.) | medieval Latin control |
 | `hawaiian/` | Baibala Hemolele (1868) | natural-language control with very low conditional entropy |
+| `greek/` | Dioscorides, De materia medica (1st c., herbal), Wellmann edition | non-Semitic control in a third alphabet |
 | `naibbe/` | Naibbe ciphertext of Pliny, Naturalis historia | cipher control in EVA |
 
 Judeo-Arabic against Arabic separates script from language; Judeo-Arabic

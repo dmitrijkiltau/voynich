@@ -1,9 +1,9 @@
 // Audit OP1 (v9.9.4) — Wortlängenverteilung gegen Mischna, WLC und
 // italienische/lateinische Kontrolle; erweitert um Mischne Tora, Targum Onkelos,
-// Arabisch (arabische und hebräische Schrift), Mittellatein, Hawaiisch und die
-// Naibbe-Chiffre. Statische Messergebnisse einer externen Analyse
+// Arabisch (arabische und hebräische Schrift), Mittellatein, Hawaiisch,
+// Griechisch (Dioskurides) und die Naibbe-Chiffre. Statische Messergebnisse einer externen Analyse
 // (op1_length_test.py, lokale Stolfi-Transkription + Sefaria-/WLC-/Wikisource-/
-// Perseus-/OpenITI-/eBible-Referenzkorpora); nicht aus LEXICON/STATS
+// Perseus-/OpenITI-/eBible-/First1KGreek-Referenzkorpora); nicht aus LEXICON/STATS
 // ableitbar, daher als Datenkonstanten hinterlegt. Quellcode und Rohdaten:
 // siehe Download-Link in WordLengthSection.svelte.
 
@@ -30,6 +30,7 @@ export const DIST_STATS = [
   { label: 'Kontrolle Mittellatein: Macer Floridus, De viribus herbarum (Vers, 11. Jh.)', n: '13.967', mean: '5,85', sd: '2,23', cv: '0,382', qcd: '0,273', skew: '+0,283', kurt: '−0,047', h: '3,155', highlight: 'control', corpus: 'control' },
   { label: 'Kontrolle Mittellatein: Gesta Romanorum (Prosa, 14. Jh.)', n: '115.224', mean: '5,40', sd: '2,62', cv: '0,485', qcd: '0,400', skew: '+0,546', kurt: '−0,239', h: '3,314', highlight: 'control', corpus: 'control' },
   { label: 'Kontrolle Hawaiisch: Baibala Hemolele (1868)', n: '1.049.264', mean: '3,10', sd: '2,06', cv: '0,665', qcd: '0,333', skew: '+1,485', kurt: '+2,982', h: '2,742', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Griechisch: Dioskurides, De materia medica (1. Jh.)', n: '94.262', mean: '5,43', sd: '3,01', cv: '0,555', qcd: '0,400', skew: '+0,688', kurt: '−0,179', h: '3,440', highlight: 'control', corpus: 'control' },
   { label: 'Kontrolle Naibbe-Chiffre: Plinius-Chiffretext, EVA-Glyphen', n: '34.764', mean: '5,23', sd: '1,62', cv: '0,310', qcd: '0,200', skew: '+0,051', kurt: '+0,136', h: '2,722', highlight: 'control', corpus: 'control' },
 ];
 
@@ -52,6 +53,7 @@ export const WINDOW_CONCENTRATION = [
   { label: 'Kontrolle Mittellatein: Macer Floridus', best3: '5–7: 50,91 %', best5: '3–7: 71,80 %', highlight: 'control' },
   { label: 'Kontrolle Mittellatein: Gesta Romanorum', best3: '2–4: 40,52 %', best5: '2–6: 65,79 %', highlight: 'control' },
   { label: 'Kontrolle Hawaiisch: Baibala Hemolele', best3: '1–3: 67,49 %', best5: '1–5: 87,09 %', highlight: 'control' },
+  { label: 'Kontrolle Griechisch: Dioskurides', best3: '2–4: 42,38 %', best5: '2–6: 63,48 %', highlight: 'control' },
   { label: 'Kontrolle Naibbe-Chiffre: EVA-Glyphen', best3: '4–6: 65,63 %', best5: '3–7: 86,98 %', highlight: 'control' },
 ];
 
@@ -91,4 +93,4 @@ export const AFFIX_DEPTH = {
 };
 
 /** Reference corpora of this check (corpora.data.js). @type {import('./corpora.data.js').CorpusKey[]} */
-export const SOURCE_KEYS = ['wlc', 'mishnah', 'vergilCaesar', 'dante', 'boccaccio', 'mishnehTorah', 'onkelos', 'guide', 'ibnBaytar', 'macerGesta', 'hawaiian', 'naibbe'];
+export const SOURCE_KEYS = ['wlc', 'mishnah', 'vergilCaesar', 'dante', 'boccaccio', 'mishnehTorah', 'onkelos', 'guide', 'ibnBaytar', 'macerGesta', 'hawaiian', 'dioscorides', 'naibbe'];

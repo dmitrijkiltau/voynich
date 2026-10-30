@@ -20,12 +20,17 @@ Cleaning conventions
                   removed; harakat, tatweel and dagger alif stripped
                   (consonantal orthography, proclitics attached as written).
   Latin script    lower-cased letter runs; digits and punctuation dropped.
+                  Italian keeps the elision apostrophe word-internal.
+  Greek           First1KGreek TEI: apparatus notes, headings and deleted
+                  text removed; accents, breathings and iota subscript
+                  stripped, lower-cased, final sigma kept.
   Naibbe          EVA-like ciphertext, plain a-z tokens (same unit as the
                   Voynich EVA side).
 """
 import glob
 import os
 import re
+import unicodedata
 
 HEB_LETTER = 'א-ת'
 HEB_POINTS = '֑-ׇ'
@@ -129,6 +134,73 @@ def hawaiian_parts(path):
         book = line[:3]
         books.setdefault(book, []).extend(LATIN_WORD.findall(VPL_REF.sub('', line).lower()))
     return [w for w in books.values() if w]
+
+
+def latin_tei_parts(paths):
+    """Perseus TEI files (Vergil, Caesar), one part per file: body text only,
+    tags removed, lower-cased A-Z runs (same cleaning as op1_length_test.py)."""
+    parts = []
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding='utf-8').read()
+        body = s[s.find('<body'):] or s
+        words = re.findall(r'[a-z]+', re.sub(r'<[^>]+>', ' ', body).lower())
+        if words:
+            parts.append(words)
+    return parts
+
+
+DANTE_HEADER = re.compile(r'^(INFERNO|PURGATORIO|PARADISO|Canto [IVXLC]+)\s*$', re.M)
+DANTE_STAGE = re.compile(r'\[[^\]]*\]')
+DANTE_LINENUM = re.compile(r'\s+\d{1,3}\s*$', re.M)
+ITALIAN_WORD = re.compile(r"[a-zàèéìòù]+(?:['’][a-zàèéìòù]+)*")
+
+
+def italian_parts(path, kind='verse'):
+    """Dante (verse: headers, stage directions and line numbers removed) or the
+    cleaned Decameron running text (prose), a single part. The elision
+    apostrophe is word-internal (l'altra = one word, apostrophe dropped), as in
+    op1_length_test.py."""
+    if not os.path.exists(path):
+        return []
+    s = open(path, encoding='utf-8').read()
+    if kind == 'verse':
+        s = DANTE_LINENUM.sub(' ', DANTE_HEADER.sub(' ', DANTE_STAGE.sub(' ', s)))
+    words = [re.sub("['’]", '', w) for w in ITALIAN_WORD.findall(s.lower())]
+    return [words] if words else []
+
+
+# innermost element first, so a note nested in a note is removed completely
+GREEK_DROP = re.compile(r'<(note|head|del)\b[^>]*>(?:(?!<\1\b).)*?</\1>', re.S)
+GREEK_BOOK = re.compile(r'<div type="textpart" subtype="book"')
+GREEK_WORD = re.compile(r'[α-ω]+')
+
+
+def _greek_fold(s):
+    """Accents, breathings, diaeresis and iota subscript removed, lower-cased;
+    final sigma stays its own letter (as the Hebrew final forms)."""
+    s = unicodedata.normalize('NFD', s)
+    return ''.join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+def greek_parts(path):
+    """Dioscorides, De materia medica (First1KGreek TEI), one part per book:
+    apparatus notes, headings and editorially deleted text removed, editorial
+    additions kept; Greek letter runs after _greek_fold (the elision mark and
+    digits are word boundaries)."""
+    if not os.path.exists(path):
+        return []
+    s = open(path, encoding='utf-8').read()
+    s = s[s.find('<body'):]
+    while GREEK_DROP.search(s):
+        s = GREEK_DROP.sub(' ', s)
+    parts = []
+    for book in GREEK_BOOK.split(s)[1:]:
+        words = GREEK_WORD.findall(_greek_fold(re.sub(r'<[^>]+>', ' ', book)))
+        if words:
+            parts.append(words)
+    return parts
 
 
 EVA_TOKEN = re.compile(r'^[a-z]+$')

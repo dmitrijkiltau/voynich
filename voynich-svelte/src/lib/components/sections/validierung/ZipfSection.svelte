@@ -8,7 +8,7 @@
 	import { CORPUS_COLORS, zipfLevel } from './validation.data.js';
 
 	/** @typedef {import('./zipf.utils.js').ZipfStats} ZipfStats */
-	/** @typedef {'voynich' | 'voynichA' | 'voynichB' | 'voynichBMatched' | 'wlc' | 'mishnah' | 'mishnehTorah' | 'onkelos' | 'arabic' | 'judeoArabic' | 'control' | 'naibbe'} SeriesKey */
+	/** @typedef {'voynich' | 'voynichA' | 'voynichB' | 'voynichBMatched' | 'wlc' | 'mishnah' | 'mishnehTorah' | 'onkelos' | 'arabic' | 'judeoArabic' | 'dante' | 'boccaccio' | 'caesar' | 'vergil' | 'gesta' | 'hawaiian' | 'greek' | 'control' | 'naibbe'} SeriesKey */
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();
@@ -32,18 +32,30 @@
 		{ key: 'onkelos', color: CORPUS_COLORS.targum, dash: '' },
 		{ key: 'arabic', color: CORPUS_COLORS.arabic, dash: '' },
 		{ key: 'judeoArabic', color: CORPUS_COLORS.arabic, dash: '6 3' },
+		{ key: 'dante', color: CORPUS_COLORS.control, dash: '' },
+		{ key: 'boccaccio', color: CORPUS_COLORS.control, dash: '10 3' },
+		{ key: 'caesar', color: CORPUS_COLORS.control, dash: '6 2 2 2' },
+		{ key: 'vergil', color: CORPUS_COLORS.control, dash: '2 2' },
+		{ key: 'gesta', color: CORPUS_COLORS.control, dash: '12 3 2 3 2 3' },
+		{ key: 'hawaiian', color: CORPUS_COLORS.control, dash: '1 2' },
+		{ key: 'greek', color: CORPUS_COLORS.control, dash: '8 4' },
 		{ key: 'control', color: CORPUS_COLORS.control, dash: '4 4' },
 		{ key: 'naibbe', color: CORPUS_COLORS.cipher, dash: '1 3' },
 	];
 
-	/** Static reference corpora (natural-language texts), styled as references in the table. */
+	/** Static Semitic reference corpora, styled as references in the table. */
 	const REFERENCE_KEYS = new Set(['wlc', 'mishnah', 'mishnehTorah', 'onkelos', 'arabic', 'judeoArabic']);
 
-	/** All natural-language references, for the ranges in headline and findings. */
-	const REFERENCES = [...REFERENCE_KEYS].map((key) => ZIPF_REFERENCE[/** @type {keyof typeof ZIPF_REFERENCE} */ (key)]);
+	/** Static non-Semitic natural-language controls, styled as controls in the table. */
+	const CONTROL_KEYS = new Set(['dante', 'boccaccio', 'caesar', 'vergil', 'gesta', 'hawaiian', 'greek']);
 
-	/** @param {(s: ZipfStats) => number} f @returns {[number, number]} */
-	const refRange = (f) => [Math.min(...REFERENCES.map(f)), Math.max(...REFERENCES.map(f))];
+	/** @param {Set<string>} keys */
+	const statsOf = (keys) => [...keys].map((key) => ZIPF_REFERENCE[/** @type {keyof typeof ZIPF_REFERENCE} */ (key)]);
+	const REFERENCES = statsOf(REFERENCE_KEYS);
+	const CONTROLS = statsOf(CONTROL_KEYS);
+
+	/** @param {(s: ZipfStats) => number} f @param {ZipfStats[]} [group] @returns {[number, number]} */
+	const refRange = (f, group = REFERENCES) => [Math.min(...group.map(f)), Math.max(...group.map(f))];
 	/** @param {ZipfStats} s */
 	const ttr = (s) => s.types / s.tokens;
 	/** @param {ZipfStats} s */
@@ -162,6 +174,7 @@
 			voynich: live.voynich.alpha,
 			r2Voynich: live.voynich.r2,
 			refAlpha: refRange((s) => s.alpha),
+			ctrlAlpha: refRange((s) => s.alpha, CONTROLS),
 			naibbe: ZIPF_REFERENCE.naibbe.alpha,
 			control: live.control.alpha,
 			ttrVoynich: ttr(live.voynich),
@@ -169,6 +182,9 @@
 			ttrNaibbe: ttr(ZIPF_REFERENCE.naibbe),
 			hapaxVoynich: hapaxShare(live.voynich),
 			refHapax: refRange(hapaxShare),
+			ctrlHapax: refRange(hapaxShare, CONTROLS),
+			alphaDante: ZIPF_REFERENCE.dante.alpha,
+			hapaxDante: hapaxShare(ZIPF_REFERENCE.dante),
 			hapaxNaibbe: hapaxShare(ZIPF_REFERENCE.naibbe),
 			alphaA: live.voynichA.alpha,
 			alphaBMatched: live.voynichBMatched.alpha,
@@ -186,7 +202,7 @@
 			<tbody>
 				{#each SERIES as s (s.key)}
 					{@const st = stats[s.key]}
-					<tr class:zf-voynich={s.key.startsWith('voynich')} class:zf-ref={REFERENCE_KEYS.has(s.key)} class:zf-control={s.key === 'control'} class:zf-cipher={s.key === 'naibbe'}>
+					<tr class:zf-voynich={s.key.startsWith('voynich')} class:zf-ref={REFERENCE_KEYS.has(s.key)} class:zf-control={s.key === 'control' || CONTROL_KEYS.has(s.key)} class:zf-cipher={s.key === 'naibbe'}>
 						<td><span class="zf-swatch" style:background={s.color}></span>{C.series[s.key]}</td>
 						{#if st}
 							<td class="ref-td-n">{fmt(st.tokens)}</td>

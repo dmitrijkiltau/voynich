@@ -1,8 +1,9 @@
 # Zipf Toolkit — rank-frequency reference curves, reproducible
 
-Computes the static Hebrew reference curves of the validation page's Zipf
-section: rank-frequency statistics of the Westminster Leningrad Codex (WLC)
-and the Mishnah, size-matched to the Voynich corpus. The Voynich curves
+Computes the static reference curves of the validation page's Zipf
+section: rank-frequency statistics of the Hebrew, Aramaic and Arabic
+references and of the non-Semitic controls (Italian, Latin, Hawaiian, Greek,
+Naibbe ciphertext), size-matched to the Voynich corpus. The Voynich curves
 (all, Currier A, Currier B) and the generator control are computed live by
 the site (`/api/zipf`) from the current transcription data.
 
@@ -12,6 +13,9 @@ the site (`/api/zipf`) from the current transcription data.
 # 1. Download the reference corpora (throttled, with progress display)
 python3 fetch_wlc.py --out reference_corpora/wlc --delay 0.3
 python3 fetch_mishnah.py --out reference_corpora/mishnah --delay 0.4
+python3 fetch_italian.py --out reference_corpora/italian
+python3 fetch_latin.py --out reference_corpora/latin --delay 0.3
+python3 fetch_extra.py --out reference_corpora --delay 0.3
 
 # 2. Compute the reference statistics
 python3 zipf_reference.py --wlc reference_corpora/wlc --mishnah reference_corpora/mishnah --json zipf.json
@@ -27,9 +31,14 @@ existing `reference_corpora/` folders instead of downloading again.
   (ו, ה, ב, כ, ל, מ, ש) attached; niqqud and cantillation stripped. WLC: Hebrew
   sections only (morph attribute `H…`). Mishnah: cleaned as in the OP1 toolkit
   (HTML tags, headers, Bible references and abbreviations removed).
+  Controls: Latin-script texts as lower-cased letter runs (Italian keeps the
+  elision apostrophe word-internal), Greek without accents, breathings and
+  iota subscript, Naibbe ciphertext as EVA tokens.
 - **Size matching:** about 38,000 tokens per corpus, taken as equal contiguous
-  blocks from the middle of every book/tractate (shorter books contribute in full). Type counts, hapax share and
-  the tail of the curve depend strongly on corpus size; the Voynich consensus
+  blocks from the middle of every book/tractate (shorter books contribute in full).
+  Corpora below the sample size are left out (Macer Floridus, 13,967 tokens),
+  except the Naibbe ciphertext, which is used in full (34,764 tokens).
+  Type counts, hapax share and the tail of the curve depend strongly on corpus size; the Voynich consensus
   corpus has ~39,000 tokens.
 - **Zipf exponent α:** least-squares fit of ln(frequency) on ln(rank) over
   ranks 1–1000, restricted to types occurring at least twice (the hapax
@@ -72,6 +81,7 @@ python3 fetch_extra.py --only onkelos naibbe     # single sources
 | `arabic/` | Ibn al-Bayṭār, al-Jāmiʿ (13th c., pharmacology) | Arabic language in Arabic script |
 | `latin_medieval/` | Macer Floridus (verse herbal, 11th c.), Gesta Romanorum (prose, 14th c.) | medieval Latin control |
 | `hawaiian/` | Baibala Hemolele (1868) | natural-language control with very low conditional entropy |
+| `greek/` | Dioscorides, De materia medica (1st c., herbal), Wellmann edition | non-Semitic control in a third alphabet |
 | `naibbe/` | Naibbe ciphertext of Pliny, Naturalis historia | cipher control in EVA |
 
 Judeo-Arabic against Arabic separates script from language; Judeo-Arabic

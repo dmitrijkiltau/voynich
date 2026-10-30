@@ -1,21 +1,21 @@
-import { STATS, MAPPING, PREFIXES, RULES, LEXICON, RETIRED_RULES } from './index.js';
+import { STATS, getStats, resolveOpenProblem, MAPPING, PREFIXES, RULES, LEXICON, RETIRED_RULES } from './index.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
-import { TESTED } from './components/sections/validierung/backtest.data.js';
-import { runChecks, deriveCheckCorpus } from './components/sections/validierung/backtest.runner.js';
+import { TESTED, STATS as BACKTEST_STATS, localizedTest } from './components/sections/validierung/backtest.data.js';
+import { runChecks, deriveCheckCorpus, deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 import { CLASSES } from './components/sections/methodology/word-classes.data.js';
 import { CONCLUSION, comparisonRows } from './components/sections/grammar/language-comparison.data.js';
 import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
-import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
+import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
 import { NEIGHBOR_INDEX } from './components/sections/lexicon/lexicon.meta.js';
 import { op5Verdict } from './components/sections/validierung/cut.utils.js';
 import { computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
-import { RELEASE_RUN } from './components/sections/validierung/validation.data.js';
+import { RELEASE_RUN, THRESHOLDS } from './components/sections/validierung/validation.data.js';
 import { releaseCut } from './components/sections/validierung/protocol.cache.js';
 import { summaryContent } from './components/sections/home/summary.content.js';
 import { methodologyContent } from './components/sections/methodology/methodology.content.js';
@@ -23,7 +23,7 @@ import { referencesContent } from './components/sections/home/references.content
 import { wordClassesContent } from './components/sections/methodology/word-classes.content.js';
 import { docChrome } from './components/sections/decipherment/doc.chrome.js';
 import { pick } from './i18n/messages.js';
-import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _derivedStats, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
+import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
 
 // The same seeded CUT run as the validation overview and the check's first run.
 const CUT_SEED = RELEASE_RUN.seed;
@@ -78,7 +78,7 @@ export function generateMarkdown(locale = 'de') {
 
   // ── Title ──────────────────────────────────────────────────────
   h(1, L.title);
-  line(`**${L.subtitle(STATS.version, STATS.date)}**`);
+  line(`**${L.subtitle(STATS.version, getStats(locale).date)}**`);
   line();
   line(L.languages(STATS.foliosAll));
   line();
@@ -111,7 +111,7 @@ export function generateMarkdown(locale = 'de') {
     [L.textType, L.textTypeValue],
     [L.analyzedFolios, STATS.foliosAll],
     [L.confirmedWords, `${STATS.lexicon} (★★★ oder höher)`],
-    [L.backtestRow, `Typ I (genuine Vorhersagen): ${_numI} (${_pctI}%) · Typ II (interne Kohärenz): ${_numII} (${_pctII}%) · 0 Falsch-Positive`],
+    [L.backtestRow, L.backtestRowValue(_numI, _pctI, _numII, _pctII)],
     [L.langAAnchor, `${STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio: 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
     [L.grammarRulesRow, `${RULES.length} (${STATS.validatedRules} validiert + ${RULES.length - STATS.validatedRules} Kandidaten)`],
   ]));
@@ -298,16 +298,16 @@ export function generateMarkdown(locale = 'de') {
   line();
   line(L.backtestIntro(STATS.backtestTotal));
   line();
-  s.push(tbl([L.colCategory, L.colResult], _derivedStats.map(st => [st.label, st.num])));
+  s.push(tbl([L.colCategory, L.colResult], deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => [st.label, st.num])));
   line();
   line(`**${L.typeI(_numI, _pctI)}**`);
   line();
-  for (const t of TESTED.filter(t => t.type === 'I')) {
+  for (const t of TESTED.filter(t => t.type === 'I').map(t => localizedTest(t, locale))) {
     h(3, L.backtestEntryI(t.pred));
     line();
     line(`- **${L.predictionEva}:** ${t.pred}`);
     line(`- **${L.hebrewCol}:** ${t.heb}`);
-    const resultI = t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
+    const resultI = t.result ?? runChecks(t.checks, locale).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
     const snapshotI = t.result ? L.snapshot : '';
     line(`- **${L.finding}:** ${resultI}${snapshotI}`);
     line(`- **${L.colContext}:** ${t.context}`);
@@ -318,12 +318,12 @@ export function generateMarkdown(locale = 'de') {
   }
   line(`**${L.typeII(_numII, _pctII)}**`);
   line();
-  for (const t of TESTED.filter(t => t.type === 'II')) {
+  for (const t of TESTED.filter(t => t.type === 'II').map(t => localizedTest(t, locale))) {
     h(3, L.backtestEntryII(t.pred));
     line();
     line(`- **${L.predictionEva}:** ${t.pred}`);
     line(`- **${L.hebrewCol}:** ${t.heb}`);
-    line(`- **${L.finding}:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
+    line(`- **${L.finding}:** ${t.result ?? runChecks(t.checks, locale).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
     line(`- **${L.colContext}:** ${t.context}`);
     line(`- **${L.colClass}:** ${L.typeIIClass}`);
     const corpusII = t.corpus ?? deriveCheckCorpus(t.checks);
@@ -526,6 +526,19 @@ export function generateMarkdown(locale = 'de') {
   ]));
   line();
 
+  h(3, L.phase1CollapsedTitle);
+  line();
+  s.push(tbl([L.colMetric, L.colValue], [
+    [L.colCoverage, `${_cut.coverage} %`],
+    [L.colExclusivity, `${_cut.exclusivityRate} %`],
+    [L.colTopGapCollapsed, String(_cut.topGapMedianCollapsed)],
+    [L.colTop1Collapsed, `${_cut.top1QuoteCollapsed} %`],
+    [L.colReadable, String(_cut.readableSampleSize)],
+  ]));
+  line();
+  line(L.cutSampleNote(CUT_SEED, _cut.sampleSize, THRESHOLDS.cutExclusivity.minSampleSize));
+  line();
+
   if (_cut.hotspotRules.length) {
     h(3, L.hotspotRules);
     line();
@@ -584,14 +597,14 @@ export function generateMarkdown(locale = 'de') {
   const severityLabels = openProblemsContent(locale).severityShort;
   /** @type {Record<string, string>} */
   const statusLabels = openProblemsContent(locale).status;
-  for (const p of OPEN_PROBLEMS.map(op => localizedProblem(op, locale))) {
+  for (const p of OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale))) {
     h(3, L.problemTitle(p.id, p.title));
     line();
     line(`**${L.colSeverity}:** ${severityLabels[p.severity] ?? p.severity} · **${L.colStatus}:** ${statusLabels[p.status] ?? p.status}`);
     line();
-    line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
+    line(p.problem);
     line();
-    line(`_${L.colWorkingHyp}: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
+    line(`_${L.colWorkingHyp}: ${p.hypothesis}_`);
     line();
   }
   // ── XV. Scheol-Verteilungsstatistik ────────────────────────────
@@ -609,7 +622,7 @@ export function generateMarkdown(locale = 'de') {
   // ── Footer ─────────────────────────────────────────────────────
   line('---');
   line();
-  line(`${L.title} · Version ${STATS.version} · ${STATS.date}`);
+  line(`${L.title} · Version ${STATS.version} · ${getStats(locale).date}`);
   line(L.footerStats(STATS.lexicon, STATS.rules, STATS.backtestFraction));
   line();
   line(`_${L.docNote}_`);
@@ -629,7 +642,7 @@ export function generateValidationMarkdown(locale = 'de') {
   const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
 
   h(1, L.validationTitle);
-  line(`**${L.subtitle(STATS.version, STATS.date)}**`);
+  line(`**${L.subtitle(STATS.version, getStats(locale).date)}**`);
   line();
   line('---');
   line();
@@ -639,16 +652,16 @@ export function generateValidationMarkdown(locale = 'de') {
   line();
   line(L.backtestDescription(STATS.backtestTotal));
   line();
-  s.push(tbl([L.colCategory, L.colResult], _derivedStats.map(st => [st.label, st.num])));
+  s.push(tbl([L.colCategory, L.colResult], deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => [st.label, st.num])));
   line();
   line(`**${L.typeI(_numI, _pctI)}**`);
   line();
-  for (const t of TESTED.filter(t => t.type === 'I')) {
+  for (const t of TESTED.filter(t => t.type === 'I').map(t => localizedTest(t, locale))) {
     h(3, L.backtestEntryI(t.pred));
     line();
     line(`- **${L.predictionEva}:** ${t.pred}`);
     line(`- **${L.hebrewCol}:** ${t.heb}`);
-    const resultI = t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
+    const resultI = t.result ?? runChecks(t.checks, locale).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ');
     const snapshotI = t.result ? L.snapshot : '';
     line(`- **${L.finding}:** ${resultI}${snapshotI}`);
     line(`- **${L.colContext}:** ${t.context}`);
@@ -659,12 +672,12 @@ export function generateValidationMarkdown(locale = 'de') {
   }
   line(`**${L.typeII(_numII, _pctII)}**`);
   line();
-  for (const t of TESTED.filter(t => t.type === 'II')) {
+  for (const t of TESTED.filter(t => t.type === 'II').map(t => localizedTest(t, locale))) {
     h(3, L.backtestEntryII(t.pred));
     line();
     line(`- **${L.predictionEva}:** ${t.pred}`);
     line(`- **${L.hebrewCol}:** ${t.heb}`);
-    line(`- **${L.finding}:** ${t.result ?? runChecks(t.checks).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
+    line(`- **${L.finding}:** ${t.result ?? runChecks(t.checks, locale).map(r => `${r.pass === true ? '✓' : r.pass === false ? '✗' : '…'} ${r.message}`).join('; ')}`);
     line(`- **${L.colContext}:** ${t.context}`);
     line(`- **${L.colClass}:** ${L.typeIIClass}`);
     const corpusII = t.corpus ?? deriveCheckCorpus(t.checks);
@@ -745,6 +758,19 @@ export function generateValidationMarkdown(locale = 'de') {
   ]));
   line();
 
+  h(3, L.phase1CollapsedTitle);
+  line();
+  s.push(tbl([L.colMetric, L.colValue], [
+    [L.colCoverage, `${_cut.coverage} %`],
+    [L.colExclusivity, `${_cut.exclusivityRate} %`],
+    [L.colTopGapCollapsed, String(_cut.topGapMedianCollapsed)],
+    [L.colTop1Collapsed, `${_cut.top1QuoteCollapsed} %`],
+    [L.colReadable, String(_cut.readableSampleSize)],
+  ]));
+  line();
+  line(L.cutSampleNote(CUT_SEED, _cut.sampleSize, THRESHOLDS.cutExclusivity.minSampleSize));
+  line();
+
   if (_cut.hotspotRules.length) {
     h(3, L.hotspotRules);
     line();
@@ -803,21 +829,21 @@ export function generateValidationMarkdown(locale = 'de') {
   const severityLabels = openProblemsContent(locale).severityShort;
   /** @type {Record<string, string>} */
   const statusLabels = openProblemsContent(locale).status;
-  for (const p of OPEN_PROBLEMS.map(op => localizedProblem(op, locale))) {
+  for (const p of OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale))) {
     h(3, L.problemTitle(p.id, p.title));
     line();
     line(`**${L.colSeverity}:** ${severityLabels[p.severity] ?? p.severity} · **${L.colStatus}:** ${statusLabels[p.status] ?? p.status}`);
     line();
-    line(p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon)));
+    line(p.problem);
     line();
-    line(`_${L.colWorkingHyp}: ${p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}_`);
+    line(`_${L.colWorkingHyp}: ${p.hypothesis}_`);
     line();
   }
 
   // ── Footer ─────────────────────────────────────────────────────
   line('---');
   line();
-  line(L.validationFooter(STATS.version, STATS.date));
+  line(L.validationFooter(STATS.version, getStats(locale).date));
   line();
 
   return s.join('\n');

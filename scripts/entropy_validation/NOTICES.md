@@ -72,6 +72,17 @@ Redistribution obligation: attribution + share-alike.
 
 No license obligation.
 
+### Dioscorides, De materia medica
+
+> Text: Pedanii Dioscuridis Anazarbei de materia medica libri quinque, edition
+> Max Wellmann, Berlin 1906–1914 (public domain); digitized by the Open Greek
+> and Latin project, First1KGreek (https://github.com/OpenGreekAndLatin/First1KGreek,
+> file tlg0656.tlg001.1st1K-grc1.xml), licensed under Creative Commons
+> Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Redistribution obligation: attribution + share-alike.
+
 ### Naibbe cipher ciphertext
 
 > Greshko, Michael A. (2025). The Naibbe cipher: a substitution cipher that

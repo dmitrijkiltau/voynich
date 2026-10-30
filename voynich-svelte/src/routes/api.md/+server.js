@@ -1,4 +1,4 @@
-import { STATS } from '$lib';
+import { STATS, getStats } from '$lib';
 import { resolveApiData } from '$lib/components/sections/api/api.data.js';
 import { t } from '$lib/i18n/messages.js';
 
@@ -32,7 +32,7 @@ export function GET({ url }) {
   const L = (/** @type {string} */ s = '') => lines.push(s);
 
   L(`# ${t(locale, 'md.api.title')}`);
-  L(`> Version ${STATS.version} (${STATS.date})`);
+  L(`> Version ${STATS.version} (${getStats(locale).date})`);
   L();
   L(t(locale, 'md.api.intro'));
   L();
@@ -102,7 +102,7 @@ export function GET({ url }) {
 
   L('---');
   L();
-  L(t(locale, 'md.api.generated', { date: STATS.date, version: STATS.version }));
+  L(t(locale, 'md.api.generated', { date: getStats(locale).date, version: STATS.version }));
 
   return new Response(lines.join('\n'), {
     headers: {

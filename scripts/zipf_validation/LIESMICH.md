@@ -1,8 +1,10 @@
 # Zipf-Toolkit — Rang-Häufigkeits-Referenzkurven, reproduzierbar
 
-Berechnet die statischen hebräischen Referenzkurven des Zipf-Abschnitts der
-Validierungsseite: Rang-Häufigkeits-Statistik des Westminster Leningrad Codex
-(WLC) und der Mischna, auf die Größe des Voynich-Korpus abgestimmt. Die
+Berechnet die statischen Referenzkurven des Zipf-Abschnitts der
+Validierungsseite: Rang-Häufigkeits-Statistik der hebräischen, aramäischen und
+arabischen Referenzen und der nicht-semitischen Kontrollen (Italienisch,
+Latein, Hawaiisch, Griechisch, Naibbe-Chiffretext), auf die Größe des
+Voynich-Korpus abgestimmt. Die
 Voynich-Kurven (gesamt, Currier A, Currier B) und die Generator-Kontrolle
 berechnet die Website live (`/api/zipf`) aus den aktuellen Transkriptionsdaten.
 
@@ -12,6 +14,9 @@ berechnet die Website live (`/api/zipf`) aus den aktuellen Transkriptionsdaten.
 # 1. Referenzkorpora laden (gedrosselt, mit Fortschrittsanzeige)
 python3 fetch_wlc.py --out reference_corpora/wlc --delay 0.3
 python3 fetch_mishnah.py --out reference_corpora/mishnah --delay 0.4
+python3 fetch_italian.py --out reference_corpora/italian
+python3 fetch_latin.py --out reference_corpora/latin --delay 0.3
+python3 fetch_extra.py --out reference_corpora --delay 0.3
 
 # 2. Referenzstatistik berechnen
 python3 zipf_reference.py --wlc reference_corpora/wlc --mishnah reference_corpora/mishnah --json zipf.json
@@ -27,10 +32,14 @@ dessen vorhandene `reference_corpora/`-Ordner zeigen lassen.
   (ו, ה, ב, כ, ל, מ, ש) angehängt; Niqqud und Kantillation entfernt. WLC: nur
   hebräische Abschnitte (morph-Attribut `H…`). Mischna: bereinigt wie im
   OP1-Toolkit (HTML-Tags, Kopfzeilen, Bibelverweise und Abkürzungen entfernt).
+  Kontrollen: lateinschriftliche Texte als Kleinbuchstabenfolgen (im
+  Italienischen bleibt der Elisionsapostroph wortintern), Griechisch ohne
+  Akzente, Hauchzeichen und Iota subscriptum, Naibbe-Chiffretext als EVA-Tokens.
 - **Größenabgleich:** rund 38.000 Tokens je Korpus, als gleich große
   zusammenhängende Blöcke aus der Mitte jedes Buchs/Traktats (kürzere Bücher
-  gehen vollständig ein). Typenzahl,
-  Hapax-Anteil und das Kurvenende hängen stark von der Korpusgröße ab; das
+  gehen vollständig ein). Korpora unter der Stichprobengröße fehlen (Macer
+  Floridus, 13.967 Tokens), außer dem Naibbe-Chiffretext, der vollständig
+  eingeht (34.764 Tokens). Typenzahl, Hapax-Anteil und das Kurvenende hängen stark von der Korpusgröße ab; das
   Voynich-Konsenskorpus hat rund 39.000 Tokens.
 - **Zipf-Exponent α:** Kleinste-Quadrate-Anpassung von ln(Häufigkeit) auf
   ln(Rang) über die Ränge 1–1000, beschränkt auf Typen mit mindestens zwei
@@ -75,6 +84,7 @@ python3 fetch_extra.py --only onkelos naibbe     # einzelne Quellen
 | `arabic/` | Ibn al-Baiṭār, al-Ǧāmiʿ (13. Jh., Pharmakologie) | arabische Sprache in arabischer Schrift |
 | `latin_medieval/` | Macer Floridus (Kräuterbuch in Versen, 11. Jh.), Gesta Romanorum (Prosa, 14. Jh.) | mittellateinische Kontrolle |
 | `hawaiian/` | Baibala Hemolele (1868) | natürlichsprachige Kontrolle mit sehr niedriger Konditionalentropie |
+| `greek/` | Dioskurides, De materia medica (1. Jh., Kräuterbuch), Ausgabe Wellmann | nicht-semitische Kontrolle in einem dritten Alphabet |
 | `naibbe/` | Naibbe-Chiffretext von Plinius, Naturalis historia | Chiffre-Kontrolle in EVA |
 
 Judäo-Arabisch gegen Arabisch trennt Schrift von Sprache, Judäo-Arabisch gegen

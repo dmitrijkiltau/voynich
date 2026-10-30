@@ -71,6 +71,11 @@ export const CORPORA = {
     license: 'Public Domain',
     href: 'https://ebible.org/find/details.php?id=haw1868',
   },
+  dioscorides: {
+    name: { de: 'Dioskurides, De materia medica, Ausgabe Wellmann 1906–1914 (First1KGreek)', en: 'Dioscorides, De materia medica, Wellmann edition 1906–1914 (First1KGreek)' },
+    license: 'CC BY-SA 4.0',
+    href: 'https://github.com/OpenGreekAndLatin/First1KGreek',
+  },
   naibbe: {
     name: { de: 'Naibbe-Chiffre, Chiffretext von Plinius, Naturalis historia (Greshko 2025, Cryptologia)', en: 'Naibbe cipher, ciphertext of Pliny, Naturalis historia (Greshko 2025, Cryptologia)' },
     license: { de: 'MIT (modifiziert, Zitierpflicht)', en: 'MIT (modified, citation required)' },

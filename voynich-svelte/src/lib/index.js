@@ -8,11 +8,11 @@ import { COMPARISON, CONCLUSION } from './components/sections/grammar/language-c
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
-import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
+import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios,
          R8_AUGE_TOKENS, countBankClusterOccurrences } from './components/sections/lexicon/lexicon.meta.js';
-import { computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
+import { computeRuleCoverage, computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
 import { getDefaultSegmentationResult } from './components/sections/validierung/segmentation.cache.js';
@@ -20,6 +20,7 @@ import { formatSegmentationMatch } from './components/sections/validierung/segme
 import { RELEASE_RUN } from './components/sections/validierung/validation.data.js';
 import { releaseCut, releaseGibberish } from './components/sections/validierung/protocol.cache.js';
 import { compareRuleIds } from './eva-utils.js';
+import { dateLabel } from './i18n/messages.js';
 
 // Computed once, eagerly, at module load — same live BPE/Trie segmentation comparison
 // /api/segmentation exposes, so R65.notes' {{SEG_MATCH}} placeholder (below) can never
@@ -185,23 +186,39 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Übersetzer hat jetzt eine eigene Seite (/de/uebersetzer) mit Folio-Seitenleiste, Folio-Filter und „Alle aufklappen“',
-      en: 'The translator now has its own page (/translator) with a folio sidebar, folio filter and “expand all”',
+      de: 'Zipf-Vergleich: Italienisch (Dante, Boccaccio), Latein (Caesar, Vergil, Gesta Romanorum), Hawaiisch und Griechisch als Kontrolltexte',
+      en: 'Zipf comparison: Italian (Dante, Boccaccio), Latin (Caesar, Virgil, Gesta Romanorum), Hawaiian and Greek added as control texts',
     },
     {
-      de: 'Startseite: kompakter Übersetzer-Einstieg. Eingabe, Beispiel oder Folio öffnet direkt den Übersetzer',
-      en: 'Homepage: compact translator launcher. Input, example or folio opens the translator directly',
+      de: 'Wortlänge und Entropie: Griechisch (Dioskurides, De materia medica) als zusätzliche Kontrolle',
+      en: 'Word length and entropy: Greek (Dioscorides, De materia medica) added as a control',
     },
     {
-      de: 'Behoben: „Im Übersetzer öffnen“ auf Folio-Seiten lud das Folio nicht',
-      en: 'Fixed: “Open in translator” on folio pages did not load the folio',
+      de: 'Toolkits für Wortlänge, Entropie und Zipf enthalten die neuen Kontrollkorpora',
+      en: 'The word-length, entropy and Zipf toolkits include the new control corpora',
     },
     {
-      de: 'Behoben: Folio-Auswahl bot Folios ohne Transkription an (f91–f98, f101v1)',
-      en: 'Fixed: folio picker offered folios without a transcription (f91–f98, f101v1)',
+      de: 'Rückwärtstest auf der englischen Seite und im englischen Export vollständig übersetzt',
+      en: 'Backwards test fully translated on the English page and in the English export',
+    },
+    {
+      de: 'Validierungsexport: CUT zeigt Rohwerte und die OP5-Kennzahl nach Lesarten-Kollaps nebeneinander',
+      en: 'Validation export: CUT shows raw values and the OP5 figure after reading collapse side by side',
+    },
+    {
+      de: 'Offene Probleme OP4, OP5, OP14, OP15 und OP16 präziser formuliert',
+      en: 'Open problems OP4, OP5, OP14, OP15 and OP16 worded more precisely',
+    },
+    {
+      de: 'Behoben: unersetzter Platzhalter in OP5 im Validierungsexport',
+      en: 'Fixed: unreplaced placeholder in OP5 in the validation export',
+    },
+    {
+      de: 'Behoben: Standdatum zeigte einen festen Monat statt des Build-Datums',
+      en: 'Fixed: the “as of” date showed a fixed month instead of the build date',
     },
   ],
-  date: 'August 2026',
+  date: dateLabel('de'),
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
   rules: RULES.length,
   validatedRules: RULES.filter(r => !r.candidate).length,
@@ -216,6 +233,11 @@ export const STATS = {
   // the system-wide total, distinct from Phase 2's own in-section badge (cut.content.js
   // phase2.coverageLabel), which intentionally stays scoped to its own 15 rules.
   cutRuleCoverage: computeTotalRuleCoverage(SEQUENTIAL_FORMALIZED_RULES, RULES),
+  // Phase 2 alone (per-token rules), as OP5 states it.
+  cutPhase2Coverage: (() => {
+    const { rulesFormalized, rulesTotal } = computeRuleCoverage(RULES);
+    return `${rulesFormalized.length}/${rulesTotal}`;
+  })(),
   edgeMergeCandidates: (() => {
     const stats = buildEdgeStats();
     const rows = runEdgeCheck(LEXICON.map((/** @type {any} */ e) => e.eva), stats);
@@ -261,9 +283,29 @@ export function getStats(locale) {
   if (locale === 'de') return STATS;
   return {
     ...STATS,
-    date: 'August 2026',
+    date: dateLabel('en'),
     backtestFraction: `Type I: ${_compact(_btNumI)} (${_pct(_btPctI)}) · Type II: ${_compact(_btNumII)} (${_pct(_btPctII)})`,
     gibberishRate: _gibberishRate.en,
     cutTopGapMedian: _cutTopGapMedian.en,
   };
+}
+
+/**
+ * Open problem in the requested locale with its live placeholders filled in;
+ * the one place that resolves them, for the page, the exports and llms.txt.
+ * @param {import('./components/sections/validierung/open-problems.data.js').OpenProblem} problem
+ * @param {'en'|'de'} locale
+ */
+export function resolveOpenProblem(problem, locale) {
+  const s = getStats(locale);
+  /** @param {string} text */
+  const fill = (text) => text
+    .replaceAll('{{RULE_COUNT}}', String(s.rules))
+    .replaceAll('{{LEXIKON_COUNT}}', String(s.lexicon))
+    .replaceAll('{{CUT_TOPGAP_MEDIAN}}', s.cutTopGapMedian)
+    .replaceAll('{{CUT_RULE_COVERAGE}}', s.cutRuleCoverage)
+    .replaceAll('{{CUT_PHASE2_COVERAGE}}', s.cutPhase2Coverage)
+    .replaceAll('{{EDGE_MERGE_CANDIDATES}}', s.edgeMergeCandidates);
+  const p = localizedProblem(problem, locale);
+  return { ...p, problem: fill(p.problem), hypothesis: fill(p.hypothesis) };
 }

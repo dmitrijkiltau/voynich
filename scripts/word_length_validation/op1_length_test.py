@@ -17,8 +17,8 @@ Reference: WLC (openscriptures/morphhb, OSIS-XML), Hebrew and Aramaic
 sections separated via the morph attribute (H.../A...). Optional control
 reference: any Latin TEI file (non-Semitic, shows that the metrics are
 discriminative at all). Extended corpora (Mishneh Torah, Targum Onkelos,
-Arabic in Arabic and Hebrew script, medieval Latin, Hawaiian, Naibbe
-ciphertext) via fetch_extra.py / reference_texts.py, folder --extra.
+Arabic in Arabic and Hebrew script, medieval Latin, Hawaiian, Greek,
+Naibbe ciphertext) via fetch_extra.py / reference_texts.py, folder --extra.
 
 Usage
   python3 op1_length_test.py --wlc DIR [--latin FILE ...] [--json OUT]
@@ -323,6 +323,8 @@ def main():
              'Control medieval Latin - Gesta Romanorum (prose, 14th c.)'),
             (rt.hawaiian_parts(os.path.join(x, 'hawaiian', 'haw1868_vpl.txt')),
              'Control Hawaiian - Baibala Hemolele (1868)'),
+            (rt.greek_parts(os.path.join(x, 'greek', 'dioscorides_materia_medica.xml')),
+             'Control Greek - Dioscorides, De materia medica (1st c.)'),
             (rt.naibbe_parts(os.path.join(x, 'naibbe', 'nathist_ciphertext.txt')),
              'Control Naibbe cipher - Pliny ciphertext, EVA glyphs'),
         ]

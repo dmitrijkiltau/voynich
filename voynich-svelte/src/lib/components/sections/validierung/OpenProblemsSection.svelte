@@ -1,6 +1,6 @@
 <script>
-	import { OPEN_PROBLEMS, localizedProblem } from './open-problems.data.js';
-	import { STATS } from '$lib/index.js';
+	import { OPEN_PROBLEMS } from './open-problems.data.js';
+	import { resolveOpenProblem } from '$lib/index.js';
 	import Section from '$lib/components/Section.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
 	import ProblemMatrix from './ProblemMatrix.svelte';
@@ -80,8 +80,8 @@
 
 		<div class="problem-list">
 			{#each visibleProblems as problem (problem.id)}
-				{@const p = localizedProblem(problem, locale)}
-				{@const hypothesis = p.hypothesis.replaceAll('{{CUT_TOPGAP_MEDIAN}}', STATS.cutTopGapMedian).replaceAll('{{CUT_RULE_COVERAGE}}', STATS.cutRuleCoverage).replaceAll('{{EDGE_MERGE_CANDIDATES}}', STATS.edgeMergeCandidates)}
+				{@const p = resolveOpenProblem(problem, locale)}
+				{@const hypothesis = p.hypothesis}
 				<div class="problem-card" class:moratorium={p.status === 'moratorium'} class:is-closed={!openState[p.id]}>
 					<button class="problem-header" onclick={() => toggle(p.id)} aria-expanded={openState[p.id]}>
 						<span class="problem-id">{p.id}</span>
@@ -92,7 +92,7 @@
 					</button>
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
-							<p class="problem-body">{p.problem.replaceAll('{{RULE_COUNT}}', String(STATS.rules)).replaceAll('{{LEXIKON_COUNT}}', String(STATS.lexicon))}</p>
+							<p class="problem-body">{p.problem}</p>
 							{#if hypothesis.length > HYPOTHESIS_COLLAPSE_CHARS}
 								<details class="problem-hyp">
 									<summary class="hyp-label disclosure">{C.workingHypothesisLabel}</summary>

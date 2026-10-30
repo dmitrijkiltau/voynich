@@ -1,8 +1,8 @@
 // Audit OP3 (v9.9.5) — Konditionalentropie H2 gegen selbst geladenen WLC-
 // Referenztext (25 Bücher, OSIS-XML, entropy_validation-Toolkit), statt
 // gegen zitierte Zahlen; erweitert um Mischne Tora, Targum Onkelos, Arabisch
-// (arabische und hebräische Schrift), Mittellatein, Hawaiisch und die
-// Naibbe-Chiffre als konkurrierendes Chiffre-Modell (fetch_extra.py /
+// (arabische und hebräische Schrift), Mittellatein, Hawaiisch, Griechisch
+// (Dioskurides, ohne Akzente) und die Naibbe-Chiffre als konkurrierendes Chiffre-Modell (fetch_extra.py /
 // reference_texts.py). Die Zeile „Naibbe — hebräischer Klartext" stammt aus dem
 // vorregistrierten Chiffre-Test vom 28.10.2026 (Mittel über 10 Seeds, siehe
 // model-comparison.data.js).
@@ -29,9 +29,10 @@ export const ENTROPY_STATS = [
   { label: 'Kontrolle Mittellatein: Macer Floridus (Vers)', alphabet: '26', h1: '4,066', h2: '3,150', highlight: 'control', corpus: 'control' },
   { label: 'Kontrolle Mittellatein: Gesta Romanorum (Prosa)', alphabet: '26', h1: '4,020', h2: '3,160', highlight: 'control', corpus: 'control' },
   { label: 'Kontrolle Hawaiisch: Bibel 1868', alphabet: '21', h1: '3,355', h2: '2,573', highlight: 'control', corpus: 'control' },
+  { label: 'Kontrolle Griechisch: Dioskurides, De materia medica (ohne Akzente)', alphabet: '25', h1: '4,173', h2: '3,266', highlight: 'control', corpus: 'control' },
   { label: 'Naibbe-Chiffretext (Greshko 2025): lateinischer Klartext (Plinius), EVA', alphabet: '20', h1: '3,868', h2: '2,001', highlight: 'cipher', corpus: 'cipher' },
   { label: 'Chiffre-Modell Naibbe: hebräischer Klartext (Mischna), eigene Kodierung, EVA, Ø 10 Seeds', alphabet: '–', h1: '3,866', h2: '2,030', highlight: 'cipher', corpus: 'cipher' },
 ];
 
 /** Reference corpora of this check (corpora.data.js). @type {import('./corpora.data.js').CorpusKey[]} */
-export const SOURCE_KEYS = ['wlc', 'mishnehTorah', 'onkelos', 'guide', 'ibnBaytar', 'macerGesta', 'hawaiian', 'naibbe'];
+export const SOURCE_KEYS = ['wlc', 'mishnehTorah', 'onkelos', 'guide', 'ibnBaytar', 'macerGesta', 'hawaiian', 'dioscorides', 'naibbe'];

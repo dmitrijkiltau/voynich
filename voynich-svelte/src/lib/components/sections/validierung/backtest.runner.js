@@ -75,17 +75,49 @@ function wordMatches(tok, target, mode) {
 	}
 }
 
+/** Wording of the check messages and stat rows per locale. */
+const LABELS = {
+	de: {
+		lineEnd: 'Zeilenende', lineStart: 'Zeilenanfang', colophon: 'Kolophon', plant: 'Pflanzenmarker',
+		terminal: 'Paragraphenende', consecutive: 'Dopplung', exists: 'Beleg',
+		paragraph: (/** @type {string | undefined} */ p) => `Paragr. ${p}`,
+		count: (/** @type {number} */ min) => `≥${min}× Beleg`,
+		noJson: 'kein JSON',
+		belowThreshold: (/** @type {number} */ min) => `unter Schwelle ${min}`,
+		notAttested: 'nicht belegt',
+		typeI: 'Typ I: Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren)',
+		typeII: 'Typ II: Interne Kohärenz (post-hoc-Entdeckungen)',
+		failsII: 'Fehlschläge (Typ II)',
+		falsePositives: 'Falsch-positiv (gesamt)',
+	},
+	en: {
+		lineEnd: 'line end', lineStart: 'line start', colophon: 'colophon', plant: 'plant marker',
+		terminal: 'paragraph end', consecutive: 'doubling', exists: 'attestation',
+		paragraph: (/** @type {string | undefined} */ p) => `para. ${p}`,
+		count: (/** @type {number} */ min) => `≥${min}× attestation`,
+		noJson: 'no JSON',
+		belowThreshold: (/** @type {number} */ min) => `below threshold ${min}`,
+		notAttested: 'not attested',
+		typeI: 'Type I: genuine predictions (pre-analysis anchors, frozen)',
+		typeII: 'Type II: internal coherence (post-hoc discoveries)',
+		failsII: 'Failures (Type II)',
+		falsePositives: 'False positives (total)',
+	},
+};
+
 /**
  * Run a single BacktestCheck against the eager-loaded folio JSONs.
  * Returns `pass: null` when the folio JSON is not yet available.
  * @param {BacktestCheck} check
+ * @param {'en'|'de'} [locale]
  * @returns {CheckResult}
  */
-export function runCheck(check) {
+export function runCheck(check, locale = 'de') {
 	const { folio, word, require: req, match: mode = 'exact', min = 1, para: targetPara } = check;
+	const L = LABELS[locale] ?? LABELS.de;
 	const slug = folioSlug(folio);
 	const mod = _folioModules[`../../../folios/${slug}.json`];
-	if (!mod) return { pass: null, found: 0, message: `${folio}: kein JSON` };
+	if (!mod) return { pass: null, found: 0, message: `${folio}: ${L.noJson}` };
 
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const paragraphs = /** @type {Record<string, Record<string, string>>} */ (
@@ -114,22 +146,16 @@ export function runCheck(check) {
 	const pass = req === 'count' ? found >= min : found > 0;
 
 	const reqLabel =
-		req === 'lineEnd'    ? 'Zeilenende'
-	  : req === 'lineStart'  ? 'Zeilenanfang'
-	  : req === 'colophon'   ? 'Kolophon'
-	  : req === 'plant'      ? 'Pflanzenmarker'
-	  : req === 'terminal'   ? 'Paragraphenende'
-	  : req === 'consecutive'? 'Dopplung'
-	  : req === 'paragraph'  ? `Paragr. ${targetPara}`
-	  : req === 'count'      ? `≥${min}× Beleg`
-	  : 'Beleg';
+		req === 'paragraph' ? L.paragraph(targetPara)
+	  : req === 'count'     ? L.count(min)
+	  : L[req];
 
 	const modeStr = mode !== 'exact' ? ` (${mode})` : '';
 	const message = pass
 		? `${found}× ${reqLabel} in ${folio}${modeStr}`
 		: req === 'count'
-		  ? `${found}× in ${folio}, unter Schwelle ${min}${modeStr}`
-		  : `0× ${reqLabel} in ${folio}${modeStr}, nicht belegt`;
+		  ? `${found}× in ${folio}, ${L.belowThreshold(min)}${modeStr}`
+		  : `0× ${reqLabel} in ${folio}${modeStr}, ${L.notAttested}`;
 
 	return { pass, found, message };
 }
@@ -137,11 +163,12 @@ export function runCheck(check) {
 /**
  * Run all checks for a TESTED entry.
  * @param {BacktestCheck[] | undefined} checks
+ * @param {'en'|'de'} [locale]
  * @returns {CheckResult[]}
  */
-export function runChecks(checks) {
+export function runChecks(checks, locale = 'de') {
 	if (!checks?.length) return [];
-	return checks.map(runCheck);
+	return checks.map((c) => runCheck(c, locale));
 }
 
 /**
@@ -160,7 +187,7 @@ export function predictionStatus(t, auto) {
 
 /**
  * @typedef {{ t: any, auto: CheckResult[] }} TestedWithAuto
- * @typedef {{ label: string, pct: number, num: string, color: string }} StatRow
+ * @typedef {{ label: string, en?: string, pct: number, num: string, color: string }} StatRow
  */
 
 /**
@@ -170,6 +197,7 @@ export function predictionStatus(t, auto) {
  *
  * @param {any[]} tested
  * @param {StatRow[]} manualStats  — rows to splice between Typ II and Falsch-positiv
+ * @param {'en'|'de'} [locale]
  * @returns {{
  *   typeIWithAuto:  TestedWithAuto[],
  *   typeIIWithAuto: TestedWithAuto[],
@@ -179,12 +207,13 @@ export function predictionStatus(t, auto) {
  *   statRows: StatRow[],
  * }}
  */
-export function deriveBacktestStats(tested, manualStats) {
+export function deriveBacktestStats(tested, manualStats, locale = 'de') {
+	const L = LABELS[locale] ?? LABELS.de;
 	/** @param {any} t @param {CheckResult[]} auto */
 	const passes = (t, auto) => predictionStatus(t, auto) === 'pass';
 
-	const typeIWithAuto  = tested.filter(t => t.type === 'I') .map(t => ({ t, auto: runChecks(t.checks) }));
-	const typeIIWithAuto = tested.filter(t => t.type === 'II').map(t => ({ t, auto: runChecks(t.checks) }));
+	const typeIWithAuto  = tested.filter(t => t.type === 'I') .map(t => ({ t, auto: runChecks(t.checks, locale) }));
+	const typeIIWithAuto = tested.filter(t => t.type === 'II').map(t => ({ t, auto: runChecks(t.checks, locale) }));
 
 	const passI   = typeIWithAuto .filter(({ t, auto }) => passes(t, auto)).length;
 	const passII  = typeIIWithAuto.filter(({ t, auto }) => passes(t, auto)).length;
@@ -197,11 +226,11 @@ export function deriveBacktestStats(tested, manualStats) {
 	const numII = `${passII} / ${typeIIWithAuto.length}`;
 
 	const statRows = /** @type {StatRow[]} */ ([
-		{ label: 'Typ I: Genuine Vorhersagen (Prä-Analyse-Anker, eingefroren)', pct: pctI,  num: numI,  color: 'var(--gold)'  },
-		{ label: 'Typ II: Interne Kohärenz (post-hoc-Entdeckungen)',            pct: pctII, num: numII, color: 'var(--green)' },
-		...manualStats,
-		{ label: 'Fehlschläge (Typ II)', pct: 0, num: String(failII), color: 'var(--gold)' },
-		{ label: 'Falsch-positiv (gesamt)', pct: 0, num: '0', color: 'var(--gold)' },
+		{ label: L.typeI,  pct: pctI,  num: numI,  color: 'var(--gold)'  },
+		{ label: L.typeII, pct: pctII, num: numII, color: 'var(--green)' },
+		...manualStats.map(({ en, ...row }) => (locale === 'en' && en ? { ...row, label: en } : row)),
+		{ label: L.failsII, pct: 0, num: String(failII), color: 'var(--gold)' },
+		{ label: L.falsePositives, pct: 0, num: '0', color: 'var(--gold)' },
 	]);
 
 	return { typeIWithAuto, typeIIWithAuto, numI, numII, pctI, pctII, totalFp: failI + failII, statRows };

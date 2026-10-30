@@ -6,6 +6,17 @@ The Python audit toolkit lives in `audit_tools/` (see its own `README.md`).
 
 The controlled tests behind the validation page's model comparison (encoding test, word-level method test, blind coherence test, Naibbe cipher tests with frozen designs) are archived in `hypothesis_tests/` (see its own `README.md`).
 
+## System export
+
+`export-system.js` writes the formal decipherment system document to the repository root as `voynich-entzifferungssystem-<version>.md` (version from `voynich-svelte/package.json`). It is the same Markdown the site serves at `/de/voynich-entzifferungssystem.md`, so audits compare against the current release. Run it after every version bump.
+
+```bash
+  node scripts/export-system.js          # dry-run: prints file name, size, stale exports
+  node scripts/export-system.js --write  # write the export, remove exports of other versions
+```
+
+The generator (`markdown-export.js`) uses Vite features (`$lib`, `import.meta.glob`), so the script loads it through Vite's module loader in-process; no server is started and no port is opened. Exports of older versions are removed from the root and stay in the git history.
+
 ## Audit import
 
 `import-audit.js` converts the code-block output of an audit session (format described in `README_AUDIT.md`) directly into data-file changes. It auto-detects the section of each block and handles all sections in one pass.
