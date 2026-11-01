@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """OP-B-Falsifikationstest: klassifiziert adjazente 1-Edit-Content-Nachbarn
-gegen die eigene Lexikon-Morphologie (STEM/PREF/SYNTAX + relatedTo + Aliase)."""
-import sys, collections
-sys.path.insert(0, "/mnt/project")
+gegen die eigene Lexikon-Morphologie (STEM/PREF/SYNTAX + relatedTo + Aliase).
+Korpus: voynich_layers_*.tsv (stolfi.py); Lexikon: siehe lexicon_source.py."""
+import os, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stolfi
 import lexicon_source
 
-# ---------- Lexikon laden (VOYNICH_LEXICON, siehe lexicon_source.py) ----------
+# ---------- Lexikon laden (VOYNICH_LEXICON / voynich_lexicon.json / API, siehe lexicon_source.py) ----------
 _lexicon = lexicon_source.load()
 alias = _lexicon['aliases']
 entries = {}   # eva -> dict(de, heb, morph, rel_eva, rel_type)
@@ -72,8 +73,7 @@ def lev1(a,b):
 lines=[]
 for path in stolfi.corpus_files():
     ck=None;cur=[]
-    for fol,loc,tr,text in stolfi.iter_locus_lines(path):
-        if tr!="H":continue
+    for fol,loc,tr,text in stolfi.base_lines(path):
         toks=[t for t in stolfi.tokenize(text) if stolfi.is_certain(t)]
         if not toks:continue
         if (fol,loc)!=ck:

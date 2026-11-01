@@ -245,7 +245,7 @@ f9v.P.2	dchor:4/4 qoaiin:4/4 chkaiin:4/4 cthor:4/4 chol:4/4 chor:4/4 cphol:4/4 d
 f9v.P.3	ykey:4/4 chor:4/4 ykaiin:4/4 daiin:4/4 cthy:4/4 otaiin:4/4 oky:4/4-{plant} oeees:4/4 daiin:4/4-
 f9v.P.4	ytey:4/4 tchy:4/4 kaiin:3/4 cthor:4/4 otol:4/4 oty:4/4 toldy:4/4={plant}
 f9v.P.5	pchor:4/4 ypcheey:3/4 qotor:4/4 ypchy:4/4 olcfholy:3/4 te:2/4!-{plant} ar:4/4-{plant} chty:4/4 daiiin:4/4-{plant}
-f9v.P.6	odol:4/4 choy:4/4 ksheody:4/4 chody:4/4-{plant} dain?:3/4-{plant} otchy:4/4-{plant} cthodyko:3/4--{plant}
+f9v.P.6	odol:4/4 choy:4/4 ksheody:4/4 chody:4/4-{plant} dain?:1/4!-{plant} otchy:4/4-{plant} cthod:1/4! yko:0/4!-{plant}
 f9v.P.7	qochol:3/4 chol:4/4 ctchy:2/4! daiin:4/4-{plant} otal:4/4-{plant} dor:4/4-{plant} daim:4/4-{plant}
 f9v.P.8	soiin:4/4 daiin:4/4 qokcho:4/4 rokyd:4/4-{plant} daly:4/4-{plant}
 f9v.P.9	daiin:4/4 chy:4/4 tor:4/4 chyty:4/4 dary:4/4-{plant} ytoldy:4/4-{plant}
@@ -504,7 +504,7 @@ f21r.P.12	ykeey:2/3 chor:3/3 sheey:3/3 ysheol:3/3 chor:3/3 chol:3/3 daiin:3/3 ch
 f21v.P.1	toldshy:4/4 chofchy:4/4 qofshey:4/4 shckhol:3/4 odaiin:4/4 shey:4/4 ckholy:4/4-
 f21v.P.2	oeeesoy:4/4 qokchy:4/4 chody:4/4 qotchy:3/4 qokchy:4/4 choty:4/4 tchol:4/4 daiin:4/4-
 f21v.P.3	qotol:4/4 keeees:4/4 chotchy:4/4 tcho:4/4 choty:4/4 chor:4/4 qotol:4/4 daiin:4/4 dal:4/4-
-f21v.P.4	sho:4/4 chodaiin:4/4 choty:4/4 chol:4/4 daiin:4/4 daiin:4/4 chtychtol:3/4-
+f21v.P.4	sho:4/4 chodaiin:4/4 choty:4/4 chol:4/4 daiin:4/4 daiin:4/4 chty:1/4! chtol:1/4!-
 f21v.P.5	osho:2/4! deey:4/4 ctho:4/4 l:4/4 sho:4/4 cthy:4/4 daiin:4/4 dait:4/4 oky:4/4-{plant}
 f21v.P.6	sho:4/4 tsho:4/4 chotshol:4/4 chol:4/4 todaiin:4/4 daiin:4/4-{plant}
 f21v.P.7	ykcho:4/4 lchol:4/4 chol:4/4 chaiin:4/4 otchy:4/4 s:4/4 sheaiin:4/4-{plant}
@@ -905,7 +905,7 @@ f37v.P.19	sokchor:2/2 qokoiiin:2/2 ykeeols:2/2-{plant}
 f37v.P.19a	oyteey:2/2 daiin:2/2 daiin:2/2 ody:2/2-{plant}
 f37v.P.19b	daiin:3/3 qkaiin:2/3 qotal:3/3 daiin:3/3-{plant}
 f37v.P.20	ychockhey?:2/3 daiin:3/3 daiin:3/3 s:3/3-{plant}
-f37v.P.21	oshctho:2/3 do:2/3 daiin:3/3 cthol:2/3 s:2/3-{plant}
+f37v.P.21	oshctho:2/3 do:2/3 daiin:3/3 cthols?:1/3!-{plant}
 f37v.P.22	qotol:3/3 ytoiin:3/3 chocthey:3/3-
 f37v.P.23	yto:3/3 chol:3/3 daiin:3/3=
 f38r.P.1	tolor:3/3 chockhy:3/3-{plant} oky:3/3 choiin:3/3 okshol:3/3 oly:3/3 oky:3/3-
@@ -1428,7 +1428,7 @@ f57r.P.9	odair:3/3 sheeo:3/3 ckhy:3/3 sar:3/3 al:3/3 daiidy?:1/3!-{plant} dcheck
 f57r.P.10	qoctchey:1/3! kedy:3/3 shedaiin:3/3-{plant} s:1/3! cheos:1/3! ykeos:3/3 qcthhy?:1/3! tcfhy:3/3-
 f57r.P.11	dshedy:2/3 ctechy:1/3! cphedom:1/3!={plant}
 f57v.R1.1	v:3/3 sa:3/3 l:3/3 y:3/3 soeos?:1/3! v:3/3 s:3/3 ar:2/3 okees:3/3 o:3/3 d:3/3 socfchees:1/3! l:3/3 g:0/3! sos:2/3 okey:3/3 defo:3/3 f:2/3 o:3/3 rkedam:3/3 sh:3/3 ofol:3/3 sar:2/3 ddal:3/3 yty:3/3 s:3/3 y:3/3 daiis:1/3! oteo:1/3! dsh:1/3! dy:1/3! dkals:1/3! ety:1/3! fchcho:1/3! a:3/3 r:3/3 ofaiin:1/3! dal:3/3 karody:3/3 ar?:2/3 okchy:1/3! daram:3/3 qokar:3/3 okal:3/3 okal:3/3 d?:3/3 o:3/3 l:3/3 shkeal:3/3 dydas?:1/3! o:3/3 k:2/3 sher:3/3 saiin:3/3
-f57v.R2.1	oldrvxkkf?:1/3!--------- tr?:3/3-- y?:2/3-- oldrvxkmf?:3/3--------- tr?:3/3-- yc?:3/3- oldrvxkmp?:2/3--------- tr?:3/3-- yc?:3/3- oldrvxkmp?:2/3--------- tr?:3/3-- ycrn?:1/3!-
+f57v.R2.1	o:0/3!- l:0/3!- d:0/3!- r:0/3!- v:0/3!- x:0/3!- k:0/3!- m:0/3!- f:0/3!- t:0/3!- r:0/3!- y:2/3- o:0/3!- l:0/3!- d:0/3!- r:0/3!- v:0/3!- x:0/3!- k:0/3!- m:0/3!- f:0/3!- t:0/3!- r:0/3!- y:2/3- c?:0/3!- o:0/3!- l:0/3!- d:0/3!- r:0/3!- v:0/3!- x:0/3!- k:0/3!- m:0/3!- p:0/3!- t:0/3!- r:0/3!- y:2/3- c?:0/3!- o:0/3!- l:0/3!- d:0/3!- r:0/3!- v:0/3!- x:0/3!- k:0/3!- m:0/3!- p:0/3!- t:0/3!- r:0/3!- y:2/3- c?:0/3!- c?:0/3!- r?:0/3!- n?:0/3!-
 f57v.R3.1	daiin:3/3 otey:3/3 ofchey:3/3 shes:3/3 o:3/3 d:3/3 okchod:3/3 l:3/3 o:3/3 lkeeol?:2/3 dkedar:3/3 o:3/3 f:2/3 aros:3/3 r:2/3 y:3/3 chedaiin:3/3 k:3/3 chety:2/3 x:3/3 docodal:2/3 vo:3/3 tchor:3/3 sh:2/3 tedar:2/3 dal:3/3 daiin:3/3 aiin:3/3 otal:2/3 daro:3/3 v:3/3=
 f57v.R4.1	o:3/3 v:3/3 l:3/3 r:3/3 m:3/3 aiin:3/3 d:3/3 c?:3/3 f?:3/3 s:3/3 y:3/3 l:3/3 k:3/3 x:3/3 l:3/3 r:3/3 ar:3/3 o:3/3 r:3/3 t?:3/3 l:3/3 s?:3/3 d?:3/3 y:3/3 d:3/3 ar:3/3 teodar:3/3 otadal:2/3 otchody:2/3 xx?:0/3! r:3/3 l:3/3=
 f57v.T.1	dairol:2/3=
@@ -2304,7 +2304,7 @@ f75r.P.3	qokain:4/4 chal:3/4- orchey?:2/4! qey:4/4 kain?:2/4! sheeky:4/4 ltain?:
 f75r.P.4	dackhy:3/4 lkamo:3/4- ykeey:3/4 lshey:3/4 kal:3/4 dy:3/4 shey:3/4 or:2/4! shey:3/4 qokeedy:3/4-
 f75r.P.5	shey:4/4 kar:4/4 chey:3/4- ckhey:4/4 r:3/4 ain:3/4 ol:4/4 ol:4/4 sheedy:3/4 qokeey:3/4 qoky:4/4-
 f75r.P.6	pchey?:4/4 keeor:2/4! olky:4/4- dar?:4/4 okey:4/4 qokain:4/4 chcthy:4/4 qokeedy:4/4 qoky:4/4-
-f75r.P.7	pchedy?:3/4 qokshdy?:3/4- ytain?:3/4 chedy:4/4 qokar:4/4 chy:4/4 lol:4/4 chedy:4/4 qoky:4/4-
+f75r.P.7	pchedy?:3/4 qokshdy:3/4- ytain?:3/4 chedy:4/4 qokar:4/4 chy:4/4 lol:4/4 chedy:4/4 qoky:4/4-
 f75r.P.8	sor?:2/4! chey:3/4 qotardy:2/4!- dsheckhy?:2/4! qokain:4/4 chckhy:4/4 lshedy:3/4 okeedy:4/4-
 f75r.P.9	qokchdy:4/4 chcthy:3/4 lo:4/4- qokedy?:3/4 qokan:3/4 checkhy:1/4! qokar:2/4! olchedy?:2/4! sal:2/4!-
 f75r.P.10	dshor:3/4 qotar:3/4 chdy:3/4- shey?:3/4 qokain:3/4 chckhy:2/4! dy:2/4! otey:2/4! tedy:3/4 lchedy?:2/4!-

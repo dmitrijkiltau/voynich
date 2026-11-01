@@ -1,67 +1,103 @@
 # Voynich-Audit-Tools
 
 Python-Skripte für korpusweite Aussagen im Audit (siehe `README_AUDIT.md`): Vorkommen, Erstbeleg, Positionen,
-Randanteile, Einzeltoken-CUT sowie Bild-Crops für die Ikonografie. Folio-Metadaten, Konsenslesung und
-Regelbelege eines einzelnen Folios kommen aus der API (`GET /api/folio/:slug`), nicht aus diesen Skripten.
+Randanteile, Einzeltoken-CUT sowie Bild-Crops für die Ikonografie. Folio-Metadaten und Konsenslesung stehen in
+den Sammeldateien (`voynich_folio_meta.json`, `voynich_konsens.tsv`); die API (`GET /api/folio/:slug`) ist dafür
+Fallback und die einzige Quelle für Regelbelege eines Folios, Lexikon, Backtests und Kennzahlen. Diese Skripte
+liefern nur korpusweite Zählungen.
 
 ## Voraussetzungen
 
-- **Korpus:** Stolfi-Interlinear-Dateien `fXXX[r|v].txt`, standardmäßig in `/mnt/project/`
-  (überschreibbar via `VOYNICH_CORPUS`).
+- **Korpus (lokal, ohne API):** die Sammeldateien `voynich_layers_*.tsv` (Rohzeilen je Transkriptor, Format
+  `folio.locus;siglen<TAB>rohe EVA-Zeile`; alle passenden Dateien werden zusammengeführt). Suchreihenfolge in
+  `stolfi.py`: `VOYNICH_DATA` bzw. `VOYNICH_CORPUS` (Ordner oder einzelne `.tsv`) → Ordner der Skripte → aktuelles
+  Verzeichnis → `/mnt/project`, `/mnt/user-data/uploads`. Ohne Treffer bricht `stolfi.py` mit einem Fehler ab
+  (kein stiller leerer Korpus). Die früheren Stolfi-TXT-Dateien `fXXX[r|v].txt` gibt es nicht mehr.
+- `voynich_konsens.tsv` (Konsens-Export) wird nur von `stolfi.load_konsens()` und `selftest_local.py` gelesen.
 - **Lexikon** (nur `cut.py`, `lexicon_audit.py`, `lexicon_edge_check.py`, `op_b_test.py`,
-  `inventory_consistency.py`): wird über `lexicon_source.py` von
-  `https://voynich.kiltau.com/api/lexicon?raw=true` geladen. Alternativ per `--lexicon URL|PFAD` oder
-  `VOYNICH_LEXICON` eine andere URL oder eine gespeicherte JSON-Antwort dieses Endpunkts (offline).
+  `inventory_consistency.py`, `cut_parity.py`): steckt nicht in den Sammeldateien. `lexicon_source.py` nimmt der
+  Reihe nach `VOYNICH_LEXICON` (URL oder Pfad), eine Datei `voynich_lexicon.json` (im `VOYNICH_DATA`-Ordner, neben
+  den Skripten oder im aktuellen Verzeichnis) und zuletzt `https://voynich.kiltau.com/api/lexicon?raw=true`.
+  Offline-Snapshot einmal erzeugen: `python3 lexicon_source.py --save`. Der Snapshot ist an die App-Version
+  gebunden (`cut.py` gibt sie beim Start aus) und muss bei neuer Version erneuert werden. **`cut.py` und
+  `cut_parity.py` brauchen die angereicherte Fassung** (Sterne, `candidate`, alle Regeln; der CUT der App rechnet
+  damit): sie suchen `voynich_lexicon_full.json` (`python3 lexicon_source.py --save --full`), danach
+  `voynich_lexicon.json`, danach die API ohne `raw=true`, und brechen bei einem Roh-Snapshot mit einer
+  Fehlermeldung ab.
 - `stolfi.py` und `lexicon_source.py` müssen im selben Verzeichnis wie die Skripte liegen.
+- Python-Bibliotheken: nur Standardbibliothek; `folio_crop.py` braucht Pillow.
+
+### Lokal oder API?
+
+| Skript | Quelle |
+|---|---|
+| `corpus_grep.py`, `extract_tokens.py`, `neighbor_selfsim.py`, `op_b_satellite.py`, `selftest_local.py` | lokal (Layers) |
+| `lexicon_audit.py`, `lexicon_edge_check.py`, `op_b_test.py` | lokal (Layers) + Lexikon (Snapshot oder API) |
+| `cut.py` | angereichertes Lexikon (Snapshot oder API); `--sample` zusätzlich `voynich_konsens.tsv` |
+| `cut_parity.py` | angereichertes Lexikon + App-CUT (`/api/cut`); offline nur mit `--cut-response cut.json` und Lexikon-Snapshot |
+| `inventory_consistency.py` | Lexikon + `/api/gibberish/analyze` je Wort; kein Offline-Pfad |
+| `folio_crop.py` | lokale Bilder |
 
 ## Skripte
 
 ### Korpus
 
 - **corpus_grep.py** `<token...>` — Standalone-Vorkommen im Gesamtkorpus inkl. Erstbeleg.
-  `--summary` (Zählung pro Folio), `--transcriptor H`.
+  `--summary` (Zählung pro Folio), `--transcriptor H`, `--consensus` (Transkriptor-Übereinstimmung je Locus).
 - **extract_tokens.py** `<folio>` — Tokens eines Folios (Default H-Layer). `--all-layers`, `--positions`
   (Positionsanalysen, z. B. R60), `--unit phrase` (Positionen pro Stolfi-Phrase inkl. Grenztyp `-`/`=`
-  statt pro Locus-Zeile), `--tsv`.
+  statt pro Locus-Zeile), `--tsv`. Die Rosette (`fRos`) hat keine H-Zeilen: `--transcriptor` oder
+  `--all-layers` verwenden. Korpusweite H-Auswertungen (`neighbor_selfsim`, `lexicon_edge_check`, `op_b_*`,
+  `inventory_consistency`) lesen über `stolfi.base_lines()`: H, bei Folios ganz ohne H-Layer
+  (`fRos`, `f116v`) pro Locus die beste vorhandene Lage (Rangfolge `_SIGLEN_PREFERRED`, bei `fRos` also U vor V).
+- **selftest_local.py** — Lauf gegen die Originaldateien: Layers laden (Formatwarnungen), Folio- und
+  Transkriptor-Inventar, Grep-Stichprobe, Konsens-Export parsen und gegen `paragraph_consensus()` abgleichen.
+  Exit-Code 1 bei harten Fehlern (kein Korpus, Formatwarnungen, unparsbare Konsens-Tokens). Nach jedem neuen
+  Export der Sammeldateien laufen lassen.
 
 ### Lexikon
 
 - **lexicon_audit.py** — prüft alle `eva`-Werte des Lexikons gegen den Korpus: Vorkommen, H-Layer-Zahl,
   Erstbeleg, PHANTOM-Flag. `--only-phantoms`, `--min-stars 4`, `--tsv`.
-- **lexicon_edge_check.py** — Randartefakt-Check (OP-A): Anteil der Belege jedes Lexikoneintrags an einer
-  Randposition (zeileninitial oder -final). Einträge über `--threshold` (Default 0.6) mit mindestens
-  `--min-count` Belegen (Default 5) sind OP-A-Kandidaten. `--unit phrase` misst pro Stolfi-Phrase statt pro
-  Locus-Zeile (Default `line`; Fortsetzungszeilen eines Locus zählen als eine logische Zeile). `--all`, `--tsv`.
+- **lexicon_edge_check.py** — Randartefakt-Check (OP-A), spiegelt die App (`edge-check.utils.js`): schließt die
+  Label-/Marginalienregister L und M sowie Einzeltoken-Zeilen aus (A1), wertet `initial` und `final` getrennt
+  gegen `--threshold` (Default 0.6) aus (A2), sucht für INITIAL-lastige Formen einen randneutralen Lexikonstamm
+  (A3, Verdict `MERGE/UMWIDMEN`; ab `--protect-min-count` Belegen ohne Merge `REVIEW (geschuetzt)`, sonst
+  `Kandidat`) und weist die Konfinierung (`initial_ratio`) aus (B). Mindestens `--min-count` Belege (Default 5).
+  Default `--source konsens` zählt auf `voynich_konsens.tsv` wie die App (Gesamtzahl, initial, final je Wort
+  deckungsgleich); `--source h-layer` zählt auf dem Rohlayer und kennt zusätzlich `--unit phrase` (pro
+  Stolfi-Phrase statt pro Locus-Zeile). `--tsv`.
 
 ### OP5 / CUT
 
-- **cut.py** `<token...>` — Candidate Uniqueness Test: erzeugt alle plausiblen Lesarten eines Tokens per
-  Präfix-/Suffix-Stripping und Lexikon-Abgleich, bewertet sie nach fester Scoring-Tabelle und misst die
-  Exklusivität der besten Ableitung.
-  - `--sample N` (N H-Layer-Tokens), `--seed S` (Default 42 — nur mit festem Seed reproduzierbar und
-    zitierfähig), `--seeds K` (Stabilitätslauf über K Seeds), `--report`, `--json`.
-  - `--collapse` fasst Ableitungen mit identischer Morphemkette zu einer Lesart zusammen
-    (`l-`+`chedy` = `lchedy`). Für jede OP5-Aussage einschalten. `--allomorphs` ergänzt deklarierte
-    `relatedTo`-Allomorphie mit Glossenüberlappung (Ermessensschritt, daher separat).
-  - Der Report weist Abdeckung (Anteil Tokens mit ≥ 1 Lesart) und Exklusivität getrennt aus; Tokens ohne
-    Lesart gehen nicht in den TopGap-Median ein. Restambiguität wird aufgeschlüsselt in eindeutig /
-    glossengleich / Konnektiv-Fallback / echt konkurrierend; `--dump-ambiguous` listet letztere einzeln.
-  - Beispiel: `python3 cut.py --sample 1000 --seed 42 --collapse --report`
+- **cut.py** `<token...>` — Candidate Uniqueness Test, Python-Port des App-CUT (`cut.utils.js`, `/api/cut`):
+  gleiche Präfix-/Suffixlisten, Scoring-Gewichte, R41-Konnektiv, Lesarten-Kollaps und Kennzahlen. Dieselben
+  Tokens liefern dieselben Kandidaten und dieselben Zahlen; `cut_parity.py` prüft das. Erzeugt alle plausiblen
+  Lesarten eines Tokens per Präfix-/Suffix-Stripping und Lexikon-Abgleich, bewertet sie und misst die Exklusivität
+  der besten Ableitung. Braucht das angereicherte Lexikon (siehe Voraussetzungen).
+  - `--sample N` zieht N Tokens aus `voynich_konsens.tsv` (mehrheitlich gelesene Vorkommen, je Locus-Zeile einmal,
+    mit demselben Zufallsgenerator und Ziehverfahren wie die App); `--seed S` (Default 42, nur mit festem Seed
+    reproduzierbar und zitierfähig); `--seeds K` (Stabilitätslauf über K Seeds). Der Konsens-Export enthält die
+    Label-Loci (`L`) nicht, die der Pool der App enthält, deshalb ist die Stichprobe nicht die der App.
+    **`--app-sample SRC`** (URL oder gespeicherte Antwort von `/api/cut`) analysiert genau die Tokens der App.
+  - `--report` weist dieselben Felder wie `/api/cut` `phase1` aus: roh über alle Tokens und nach Lesarten-Kollaps
+    nur über lesbare Tokens, Abdeckung (Anteil Tokens mit ≥ 1 Lesart) und Exklusivität getrennt, Klassen
+    (eindeutig / glossengleich / Konnektiv-Fallback / echt konkurrierend / ohne Lesart), Hotspot-Regeln.
+    `--dump-ambiguous` listet die echt konkurrierenden Lesarten einzeln; `--collapse` zeigt je Token die
+    kollabierten Lesarten (`l-`+`chedy` = `lchedy`); `--json`.
+  - Beispiel: `python3 cut.py --app-sample 'https://voynich.kiltau.com/api/cut?sampleSize=1000&seed=42' --report`
 - **inventory_consistency.py** — gleicht das eigenständige R41-Präfixinventar von `cut.py` gegen die App
   (`/api/gibberish/analyze`) ab. Die getrennte Pflege ist Absicht (eine geteilte Datei machte den Abgleich
   zirkulär). Geprüft wird, ob `cut.py` die Lesart der App enumeriert: `AGREE`, `BENIGN` (App-Wurzel nicht im
   Lexikon oder korrekt verworfen), `DIVERGENCE` (echte Lücke). Sollzustand `DIVERGENCE: 0`; nach jeder
-  Änderung an einem der beiden Inventare laufen lassen. `--n N` (Default 80), `--cut PATH` / `VOYNICH_CUT`,
-  `--delay`.
-- **cut_parity.py** — vergleicht die komplette Phase 1 von `cut.py` Token für Token mit `/api/cut` auf
-  derselben Stichprobe: Abdeckung, Exklusivität nach Kollaps, Top-Kandidat und Kandidatenzahl je Token.
-  `--sample N` / `--seed S` (Default 1000 / 42) oder `--cut-response` (gespeicherte Antwort). Stand
-  28.10.2026: Abdeckung App 61,5 % gegen `cut.py` 71,0 %, Exklusivität 83 % gegen 69,9 %, gleicher
-  Top-Kandidat und gleiche Kandidatenzahl bei 596 von 1000 Tokens. Ursachen, alle in `cut.py` großzügiger:
-  kurze Wurzeln, die selbst Lexikoneintrag sind (`s`, `d`); dokumentierte Mehrfach-Präfixketten inklusive
-  R66-Bankschritt (`qo-k-`, `cth-t-`); Präfixe aus den `PREF_*`-Abschnitten. CUT-Zahlen der App und von
-  `cut.py` sind deshalb nicht austauschbar. **Maßgeblich ist der CUT der App** (`cut.utils.js`, `/api/cut`);
-  `cut.py` ist ein unabhängiger, großzügigerer Prüfer, seine Zahlen werden nicht als CUT-Ergebnis zitiert.
+  Änderung an einem der beiden Inventare laufen lassen. Braucht die API. `--n N` (Default 80, häufigste Types
+  aus den Layers), `--cut PATH` / `VOYNICH_CUT`, `--delay`.
+- **cut_parity.py** — Regressionsprüfung: lässt `cut.py` auf den Tokens einer `/api/cut`-Antwort laufen und
+  vergleicht je Token die vollständige Kandidatenliste (Präfix, Wurzel, Suffix, Score) und die Kennzahlen von
+  `phase1`. Exit-Code 1 bei jeder Abweichung. Nach jeder Änderung an `cut.utils.js`, den Präfix-/Suffixlisten in
+  `grammar.data.js` oder der Lexikon-Anreicherung (`src/lib/index.js`) mit einem Lexikon derselben App-Version
+  laufen lassen und `cut.py` nachziehen. `--sample N` / `--seed S` (Default 1000 / 42) oder `--cut-response`
+  (gespeicherte Antwort, dann ohne API).
 
 ### OP-B
 
@@ -69,8 +105,8 @@ Regelbelege eines einzelnen Folios kommen aus der API (`GET /api/folio/:slug`), 
   exakter Wiederholung und 1-Edit) inkl. Loci.
 - **op_b_test.py** — klassifiziert die 1-Edit-Nachbarpaare gegen die Lexikon-Morphologie
   (STEM/PREF/SYNTAX, `relatedTo`, Aliase) in distinkt / derived / variant / unlexikalisiert.
-- **op_b_satellite.py** — sammelt dieselben 1-Edit-Paare (H-Layer, nur sichere Tokens) für
-  Ad-hoc-Auswertungen.
+- **op_b_satellite.py** — Satellitenanalyse: seltene Tokens (≤ 3 Belege) als 1-Edit-Nachbarn häufigerer Tokens,
+  mit Shuffle-Baseline (H-Layer, nur sichere Tokens).
 
 ### Ikonografie
 
@@ -78,18 +114,25 @@ Regelbelege eines einzelnen Folios kommen aus der API (`GET /api/folio/:slug`), 
   Merkmalsachse (RADIX/CAULIS/FOLIA/FLOS_FRUCTUS) einzeln geprüft werden kann; trifft selbst keine botanische
   Aussage. Ablauf: `--grid` (Übersicht mit Koordinatengitter 0.0–1.0), dann `--box x0 y0 x1 y1` (fraktional),
   `--px x y w h` (Pixel) oder `--preset` (`--list-presets`). `--scale`/`--maxdim`, `--sharpen`/`--contrast`.
-  Ausgabe nach `/tmp/crop_<folio>_<region>.jpg` oder `--out PATH`.
+  Ausgabe nach `/tmp/crop_<folio>_<region>.jpg` oder `--out PATH`. Bildsuche: `$VOYNICH_IMAGES`, `/mnt/project`,
+  aktuelles Verzeichnis, Skriptordner, `/mnt/user-data/uploads` sowie Anhänge mit Hash-Präfix
+  (`/mnt/user-data/attachments/*/<hash>-f075r.jpg`). Findet das Skript kein Bild, bricht es mit
+  „[Fehler] Bild nicht gefunden“ ab; dann den Pfad direkt übergeben.
 
 ### Bibliotheken
 
-- **lexicon_source.py** — lädt das Lexikon (Einträge wie gepflegt, inkl. `section` und `aliases`) aus der
-  API oder einer gespeicherten JSON-Antwort; gemeinsame Option `--lexicon` für alle Lexikon-Skripte.
-- **stolfi.py** — Parser, Tokenizer, Korpus-Index. `split_phrases(text)` / `folio_phrases(folio, …)` liefern
+- **lexicon_source.py** — lädt das Lexikon (Einträge wie gepflegt, inkl. `section` und `aliases`) aus
+  `VOYNICH_LEXICON`, dem Snapshot `voynich_lexicon.json` oder der API; gemeinsame Option `--lexicon` für alle
+  Lexikon-Skripte; `--save` erzeugt den Snapshot.
+- **stolfi.py** — Datenschicht (liest `voynich_layers_*.tsv`), Tokenizer, Korpus-Index. `corpus_files()` /
+  `folio_file()` liefern undurchsichtige Pfade `<layers.tsv>#<folio>`, die nur an `iter_locus_lines()` /
+  `folio_id_of()` weitergereicht werden. `split_phrases(text)` / `folio_phrases(folio, …)` liefern
   Tokens pro Stolfi-Phrase samt Grenztyp (`-`, `=`, `None`). `paragraph_consensus(variants)` /
   `folio_locus_texts(folio)` bilden den Mehrheitskonsens über alle Layer (inkl. Mehrheitsentscheid bei `!`
-  zwischen Trennung und Verschmelzung) — dieselbe Logik wie `paragraphs` in `/api/folio/:slug`
-  (`deriveParagraphInfo()` in `voynich-svelte/src/lib/eva-utils.js`); Änderungen an einer Seite müssen in
-  der anderen nachgezogen werden.
+  zwischen Trennung und Verschmelzung), angelehnt an `deriveParagraphInfo()` in
+  `voynich-svelte/src/lib/eva-utils.js`. `load_konsens()` liest `voynich_konsens.tsv`
+  (`word[?][:agreed/total][!][-|=][{marker}]`). Zitierfähige Konsenswerte stammen aus App bzw.
+  `voynich_konsens.tsv`, nicht aus `paragraph_consensus()` (siehe Bekannte Grenzen).
 
 ## Konventionen
 
@@ -97,10 +140,19 @@ Regelbelege eines einzelnen Folios kommen aus der API (`GET /api/folio/:slug`), 
   `! { } * & ,` werden entfernt. `{…}`-Kommentare (`{plant}`, `{figure}`, `{star}`, `{label …}` usw.) wirken
   als Worttrenner — außer `{.}` und `{&Buchstabe}`-Ligaturcodes (`{&T}`), die zum Wort gehören.
 - Standalone-Matching, keine Substring-Treffer; Zeilenanfang und -ende werden erfasst.
-- Folio-Angaben flexibel: `f4v`, `f04v`, `4v`, `f72r2`.
-- Erstbeleg nach Manuskript-Reihenfolge.
-- Die Format-Variante „Text auf Folgezeile“ wird automatisch erkannt.
+- Folio-Angaben flexibel (Groß-/Kleinschreibung und Nullpolsterung egal): `f4v`, `f04v`, `4v`, `f72r2`, `fRos`.
+  Es gelten die IDs der Layers; ein Folio mit Panels ist nur über die Panel-ID auflösbar (`f72r1`, nicht
+  `f72r`), die frühere Kombidatei `f85v_f86r` gibt es nicht mehr. Unbekannte IDs liefern einen Fehler mit
+  ähnlichen IDs.
+- Erstbeleg nach Manuskript-Reihenfolge; nicht-numerische IDs (`fRos`) stehen am Ende.
+- Layers haben genau eine Zeile je Locus und Siglen; Duplikate mit gleichem Text werden verworfen, mit
+  abweichendem Text mit Warnung angehängt.
 
 ## Bekannte Grenzen
 
 - `lexicon_audit.py` prüft nur `eva`-Werte, keine Morph-Zerlegungen.
+- `paragraph_consensus()` und `deriveParagraphInfo()` liefern auf den Layers-Dateien identische Tokens (0 Abweichungen
+  bei 5 362 Loci). Gemeinsame Regel: `*`/`@` im Wort werden entfernt und markieren das Token als unsicher, Läufe
+  mit anderen Nicht-Buchstaben (`%%%%`, `?`) fallen weg, ein `-`/`=` mitten im Wort trennt. Ein älterer
+  `voynich_konsens.tsv`-Export weicht noch an Loci mit `-` im Wort ab (z. B. f21v.P.4), bis er neu aus der App
+  erzeugt wird.

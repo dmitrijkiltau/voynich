@@ -9,10 +9,11 @@ Dient als Input fuer den OP-B-Falsifikationstest: Werden diese Paare vom Lexikon
 als (a) distinkte hebraeische Kollokationen oder (b) dasselbe Morphem mit
 Schreib-Wobble gelesen? Ueberwiegt (b), ist es ein Selbstzitat-Artefakt.
 
-Nutzt stolfi.py (Projekt-Tokenizer, line-initial-sicher).
+Nutzt stolfi.py (Projekt-Tokenizer, line-initial-sicher); Daten: voynich_layers_*.tsv
+(siehe stolfi.py, VOYNICH_DATA).
 """
-import sys, argparse, collections
-sys.path.insert(0, "/mnt/project")
+import os, sys, argparse, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stolfi
 
 def lev_le1(a, b):
@@ -34,8 +35,7 @@ def gather_lines(transcriptor="H", certain_only=True):
     lines = []
     for path in stolfi.corpus_files():
         cur_key = None; cur = []
-        for fol, locus, tr, text in stolfi.iter_locus_lines(path):
-            if tr != transcriptor: continue
+        for fol, locus, tr, text in stolfi.base_lines(path, transcriptor):
             toks = [t for t in stolfi.tokenize(text)
                     if (stolfi.is_certain(t) if certain_only else True)]
             if not toks: continue

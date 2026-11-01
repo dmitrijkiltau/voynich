@@ -3,7 +3,8 @@
 """
 lexicon_audit.py - phantom & first-attestation audit for all lexicon entries.
 
-Loads all lexicon entries (lexicon_source.py, /api/lexicon?raw=true) and verifies
+Loads all lexicon entries (lexicon_source.py, /api/lexicon?raw=true; stars only with the
+enriched snapshot, see --min-stars) and verifies
 each entry via standalone corpus grep:
   - total occurrence count + H-layer count
   - first-attestation folio (manuscript order)
@@ -49,8 +50,12 @@ def main():
                      help="machine-readable TSV output")
     a = ap.parse_args()
 
-    entries = [(e, s) for e, s in parse_lexicon(a.lexicon)
-               if (s or 0) >= a.min_stars]
+    rows = parse_lexicon(a.lexicon)
+    if a.min_stars and not any(s for _, s in rows):
+        raise SystemExit(f"--min-stars: die Lexikonquelle {a.lexicon} enthaelt keine confidenceStars "
+                         f"(raw=true liefert sie nicht). Angereicherten Snapshot verwenden: "
+                         f"python3 lexicon_source.py --save --full  und  --lexicon voynich_lexicon_full.json")
+    entries = [(e, s) for e, s in rows if (s or 0) >= a.min_stars]
     files = stolfi.corpus_files()
 
     # index the corpus once instead of grepping N times

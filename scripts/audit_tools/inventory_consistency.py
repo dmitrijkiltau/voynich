@@ -112,11 +112,10 @@ def corpus_sample(n):
         return []
     tf = Counter()
     for path in stolfi.corpus_files():
-        for _, _, tr, text in stolfi.iter_locus_lines(path):
-            if tr == "H":
-                for t in stolfi.tokenize(text):
-                    if stolfi.is_certain(t):
-                        tf[t] += 1
+        for _, _, _, text in stolfi.base_lines(path):
+            for t in stolfi.tokenize(text):
+                if stolfi.is_certain(t):
+                    tf[t] += 1
     return [t for t, _ in tf.most_common(n)]
 
 

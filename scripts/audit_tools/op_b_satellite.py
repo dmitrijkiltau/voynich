@@ -1,5 +1,8 @@
-import sys, collections
-sys.path.insert(0,"/mnt/project")
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""OP-B-Satellitenanalyse (seltene Tokens als 1-Edit-Nachbarn). Korpus: voynich_layers_*.tsv (stolfi.py)."""
+import os, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stolfi
 def lev1(a,b):
     if a==b:return False
@@ -19,8 +22,7 @@ def lev1(a,b):
 lines=[]
 for path in stolfi.corpus_files():
     ck=None;cur=[]
-    for fol,loc,tr,text in stolfi.iter_locus_lines(path):
-        if tr!="H":continue
+    for fol,loc,tr,text in stolfi.base_lines(path):
         toks=[t for t in stolfi.tokenize(text) if stolfi.is_certain(t)]
         if not toks:continue
         if (fol,loc)!=ck:

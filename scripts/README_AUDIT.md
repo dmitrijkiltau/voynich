@@ -360,8 +360,8 @@ werden übersprungen.
 
 ## F. Open Problems
 
-Kennzahlen: OP5 → `/api/cut`; Einzeltoken-CUT mit Lesarten-Kollaps → `cut.py` (Kandidatenmengen nicht direkt
-mit der API vergleichbar) · OP3 → `/api/entropy` · OP1 → `/api/word-length`.
+Kennzahlen: OP5 → `/api/cut`; Einzeltoken-CUT → `cut.py` (Port des App-CUT, gleiche Kandidaten wie die API, mit
+`--app-sample` auch gleiche Stichprobe) · OP3 → `/api/entropy` · OP1 → `/api/word-length`.
 
 Status-Update (`TARGET` = OP-Nummer; Felder `status`, `problem`, `hypothesis`, nur geänderte):
 

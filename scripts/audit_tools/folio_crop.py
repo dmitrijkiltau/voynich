@@ -22,16 +22,24 @@ Regionen wahlweise als:
 
 Bildauflösung: das Skript nimmt einen Pfad ODER eine Folio-ID und versucht,
 die JPG im Projektverzeichnis aufzulösen (uneinheitliche Nullpolsterung wird
-abgedeckt: f33r.jpg, f017v.jpg, ...).
+abgedeckt: f33r.jpg, f017v.jpg, ...). Zusätzlich werden Dateien mit
+Hash-Präfix gefunden, wie sie beim Anhängen entstehen (<hash>-f075r.jpg).
+Suchpfade: $VOYNICH_IMAGES, /mnt/project, ., Skriptordner, /mnt/user-data/uploads,
+/mnt/user-data/attachments/*/ . Schlägt die Auflösung fehl, bricht das Skript mit
+"[Fehler] Bild nicht gefunden" ab (kein stiller Ersatz) — dann den Pfad direkt übergeben.
 """
 import argparse
+import glob
 import os
 import re
 import sys
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-PROJECT_DIRS = ["/mnt/project", ".", "/mnt/user-data/uploads"]
+_HERE = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIRS = [d for d in [os.environ.get("VOYNICH_IMAGES"), "/mnt/project", ".", _HERE,
+                            "/mnt/user-data/uploads"] if d]
+ATTACH_GLOB = "/mnt/user-data/attachments/*"
 
 # Fraktionale Presets (x0, y0, x1, y1) in 0..1. Grobe Bänder nach typischer
 # Merkmalslage im Herbal-Layout; via --pad erweiterbar, wenn ein Merkmal an
@@ -75,7 +83,16 @@ def resolve_image(arg: str) -> str:
             p = c if os.path.isabs(c) else os.path.join(d, c)
             if os.path.isfile(p):
                 return p
-    sys.exit(f"[Fehler] Bild nicht gefunden fuer '{arg}'. Getestet: {candidates}")
+    # Anhänge mit Hash-Präfix: /mnt/user-data/attachments/<id>/<hash>-f075r.jpg
+    for d in sorted(glob.glob(ATTACH_GLOB)) + PROJECT_DIRS:
+        for c in candidates:
+            if os.path.isabs(c):
+                continue
+            hits = sorted(glob.glob(os.path.join(d, f"*-{c}")))
+            if hits:
+                return hits[0]
+    sys.exit(f"[Fehler] Bild nicht gefunden fuer '{arg}'. Getestet: {candidates} "
+             f"(auch mit Hash-Praefix in {ATTACH_GLOB}). Pfad direkt uebergeben oder $VOYNICH_IMAGES setzen.")
 
 
 def draw_grid(im: Image.Image, step: float = 0.1) -> Image.Image:

@@ -285,13 +285,13 @@ export function seededSample(pool, n, rng = Math.random) {
 }
 
 // ---------------------------------------------------------------------------
-// Lesarten-Kollaps (OP5-Audit 2026-08-01, port of scripts/audit_tools/cut.py
-// collapse_readings/classify). Two derivations that resolve to the same
+// Lesarten-Kollaps (OP5-Audit 2026-08-01). Two derivations that resolve to the same
 // morpheme chain are a bookkeeping duplicate, not a competing reading — e.g.
 // `l-` + `chedy` (morph "k- + dy") collapses onto `lchedy` (morph "l- + k- +
 // dy"), and `op-chey` re-merges with `o-p-chey` instead of scoring as two
-// candidates. Stage 1 only (mechanical, morph-field driven) — cut.py's stage 2
-// (declared allomorphy) is a judgment call and intentionally not ported here.
+// candidates. Mechanical, morph-field driven; declared allomorphy (relatedTo) is a
+// judgment call and not part of the CUT. scripts/audit_tools/cut.py is a port of this
+// file (checked by cut_parity.py): change both together.
 // ---------------------------------------------------------------------------
 
 const PREFIX_ATOMS = new Set(['op', 'of', 'qo', 'd', 'o', 'l', 'k', 'y', 't', 'p']);

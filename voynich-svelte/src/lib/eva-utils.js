@@ -258,12 +258,12 @@ function parseEvaLineRuns(line) {
 			}
 			i++;
 
-		} else if (ch === '-') {
-			addPostMarker('lineEnd');
-			i++;
-
-		} else if (ch === '=') {
-			addPostMarker('colophon');
+		} else if (ch === '-' || ch === '=') {
+			// A line/paragraph end is a certain word break: "cthod-yko" is two words, and
+			// "ab!-cd" must not merge across the break.
+			addPostMarker(ch === '-' ? 'lineEnd' : 'colophon');
+			if (buf) flush([...post]);
+			pendingBoundary = 'hard';
 			i++;
 
 		} else {
