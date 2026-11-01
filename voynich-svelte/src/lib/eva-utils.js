@@ -211,6 +211,14 @@ function parseEvaLineRuns(line) {
 		pendingRunUncertain = false;
 	}
 
+	// '-' / '=' follow the word they close. After a '!' boundary (e.g. "sholdy!-", "okchee!g!!-{plant}")
+	// that word is already flushed and buf is empty, so the marker goes straight to the last run.
+	/** @param {EvaMarker} marker */
+	function addPostMarker(marker) {
+		if (buf || !runs.length) post.push(marker);
+		else if (!runs[runs.length - 1].postMarkers.includes(marker)) runs[runs.length - 1].postMarkers.push(marker);
+	}
+
 	let i = 0;
 	while (i < line.length) {
 		const ch = line[i];
@@ -251,11 +259,11 @@ function parseEvaLineRuns(line) {
 			i++;
 
 		} else if (ch === '-') {
-			post.push('lineEnd');
+			addPostMarker('lineEnd');
 			i++;
 
 		} else if (ch === '=') {
-			post.push('colophon');
+			addPostMarker('colophon');
 			i++;
 
 		} else {
@@ -454,7 +462,11 @@ export function deriveParagraphInfo(id, variants) {
 		}
 
 		// Post-markers come from the highest-priority winner's run (structural, not voted)
-		const refSiglen = PREF.find(s => winners.has(s)) ?? [...winners][0];
+		// A merged token can end up with no common winner (0 agreement); then the last round's
+		// own siglen still tell where the line ends.
+		const lastEnds = rounds[j].endIdx;
+		const refSiglen = PREF.find(s => winners.has(s)) ?? [...winners][0]
+			?? PREF.find(s => lastEnds.has(s)) ?? [...lastEnds.keys()][0];
 		const refIdx = refSiglen != null ? rounds[j].endIdx.get(refSiglen) : undefined;
 		const postMarkers = /** @type {EvaMarker[]} */
 			(refSiglen != null && refIdx != null ? (bySiglen[refSiglen].runs[refIdx]?.postMarkers ?? []) : []);

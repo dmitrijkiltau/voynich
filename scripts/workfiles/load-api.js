@@ -1,0 +1,70 @@
+/**
+ * Loads every folio through the app's own API handler (routes/api/folio/[slug]/+server.js),
+ * in-process via Vite's module loader: no HTTP server, no port. The exports therefore
+ * carry exactly the consensus the API (and README_AUDIT.md section 3) defines; no second
+ * consensus algorithm lives here.
+ */
+
+import { readdirSync } from 'fs';
+import { resolve } from 'path';
+import { pathToFileURL } from 'url';
+
+/**
+ * @typedef {{ q: string | null, quire: string | null }} QuireRef
+ * @typedef {{ id: string, q: string | null, quireLabel: string | null, data: any }} ApiFolio
+ */
+
+/**
+ * @param {string} appDir  absolute path of voynich-svelte/
+ * @returns {Promise<{ version: string, folios: ApiFolio[], unregistered: string[] }>}
+ */
+export async function loadApiFolios(appDir) {
+  // SvelteKit resolves svelte.config.js and src/ from the working directory.
+  process.chdir(appDir);
+  const { createServer } = await import(pathToFileURL(resolve(appDir, 'node_modules/vite/dist/node/index.js')).href);
+  const vite = await createServer({
+    root: appDir,
+    configFile: resolve(appDir, 'vite.config.js'),
+    logLevel: 'error',
+    appType: 'custom',
+    server: { middlewareMode: true, hmr: false, watch: null },
+  });
+
+  try {
+    const { FOLIO_PAGES, LACUNA } = await vite.ssrLoadModule('/src/lib/index.js');
+    const { GET } = await vite.ssrLoadModule('/src/routes/api/folio/[slug]/+server.js');
+    const { pick } = await vite.ssrLoadModule('/src/lib/i18n/messages.js');
+    const { folioSlug } = await vite.ssrLoadModule('/src/lib/eva-utils.js');
+
+    /** @type {Map<string, { q: string, label: string }>} */
+    const registered = new Map();
+    for (const quire of FOLIO_PAGES) {
+      for (const id of quire.pages) registered.set(id, { q: quire.q, label: pick(quire.label, 'de') });
+    }
+    for (const id of LACUNA) if (!registered.has(id)) registered.set(id, { q: null, label: '' });
+
+    // Folio JSONs that no quire lists (e.g. pages added but not yet registered).
+    const jsonIds = readdirSync(resolve(appDir, 'src/lib/folios'))
+      .filter(f => f.endsWith('.json'))
+      .map(f => f.slice(0, -'.json'.length));
+    // JSON names are zero-padded (f085v2), quire ids are not (f85v2): compare via folioSlug.
+    const known = new Set([...registered.keys()].map(id => folioSlug(id).toLowerCase()));
+    const unregistered = jsonIds.filter(id => !known.has(id.toLowerCase())).sort();
+
+    /** @type {ApiFolio[]} */
+    const folios = [];
+    let version = '';
+    const ids = [...registered.keys(), ...unregistered];
+    for (const id of ids) {
+      const res = GET({ params: { slug: id } });
+      if (res.status !== 200) throw new Error(`API lookup failed for ${id}: HTTP ${res.status}`);
+      const data = await res.json();
+      version = data.version;
+      const reg = registered.get(id);
+      folios.push({ id, q: reg?.q ?? null, quireLabel: reg?.label || null, data });
+    }
+    return { version, folios, unregistered };
+  } finally {
+    await vite.close();
+  }
+}

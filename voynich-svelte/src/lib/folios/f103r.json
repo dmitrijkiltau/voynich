@@ -59,6 +59,7 @@
     { "para": "P.48", "points": 8, "color": "core-beige-dot" },
     { "para": "P.52", "points": 8, "color": "core-beige-dot", "loop": true }
   ],
+  "scanUrl": "https://collections.library.yale.edu/iiif/2/1006254/full/full/0/default.jpg",
   "transcriptions": {
     "source": "https://voynich.nu/q20/f103r_tr.txt",
     "date": "1998-12-19",

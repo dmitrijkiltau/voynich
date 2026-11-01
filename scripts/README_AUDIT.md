@@ -10,18 +10,29 @@ stehen in der Entzifferungssystem-Datei.
 
 | Material | Wofür |
 |---|---|
-| **API** (`https://voynich.kiltau.com/api/…`) | erste Anlaufstelle: aktueller Stand von Folios, Lexikon, Regeln, Backtest und Kennzahlen |
-| **Folio-Bilder** (`scanUrl` aus der API) + `folio_crop.py` | Ikonografie (Section B) |
-| **Transkriptionen** (`fXXX[r|v].txt`) + **Python-Skripte** (`audit_tools/`) | korpusweite Aussagen |
+| **Korpus-Sammeldateien** (`voynich_konsens.tsv`, `voynich_layers_*.tsv`, `voynich_folio_meta.json`) | **Primärquelle** für Folio-Lesungen: Konsens, Transkriptor-Layer, Kodikologie, `scanUrl` |
+| **Folio-Bilder**: Projektbild `fXXX.jpg`, falls im Chat geliefert (es kommen nur die neuesten 100); sonst `scanUrl` per Abruf. Detailausschnitte: IIIF-Region der `scanUrl` oder `folio_crop.py` | Ikonografie (Section B) |
+| **API** (`https://voynich.kiltau.com/api/…`) | **Fallback** für Folio-Daten, wenn eine Sammeldatei fehlt oder unvollständig ist; einzige Quelle für Lexikon, Regeln, Backtest, Kennzahlen und die Regelbelege der Folios |
+| **Python-Skripte** | korpusweite Aussagen |
 | **Entzifferungssystem-Datei** | Überblick über Mapping, Lexikon, Regeln und deren Begründung |
 
-Jede API-Antwort trägt `version` — nur mit dem aktuellen Stand abgleichen.
+Jede API-Antwort trägt `version`, Dateikopf und `voynich_folio_meta.json` der Sammeldateien tragen API-Version und
+Exportdatum — beides nur mit dem aktuellen Stand abgleichen.
+
+**Sammeldateien (Primärquelle):** Sie enthalten denselben Konsens wie die API (kein zweiter Algorithmus).
+Syntax der Konsensdatei: `wort[?][:agreed/total][!][-|=|{plant}]` (`?` unsicher, `!` nicht zitierfähig). Belege aus
+den Sammeldateien werden mit `Quelle: Konsensdatei, Exportdatum` gekennzeichnet, Belege aus dem Fallback mit
+`Quelle: API, Version`. Zum Fallback auf die API kommt es nur, wenn eine Sammeldatei oder ein Folio darin fehlt
+oder unvollständig ist (z. B. ein Folio ohne Konsens). Lokale Einzeltranskriptionen (`fXXX[r|v].txt`) und
+Skripte sind keine Belegquelle für Folio-Lesungen. Die Kommentarblöcke der Original-TXT stehen weder in den
+Sammeldateien noch in der API.
 
 ---
 
 ## 2. Was bereits feststeht — nicht im Audit ermitteln
 
-`GET /api/folio/:slug` liefert bereits:
+Die Sammeldateien enthalten diese Folio-Daten bereits (Fallback: `GET /api/folio/:slug`; die Feldnamen unten
+sind die der API). Die Regelbelege (`iconographic.rules`) gibt es nur über die API.
 
 | Feld | Inhalt | Audit |
 |---|---|---|
@@ -44,14 +55,16 @@ Jede API-Antwort trägt `version` — nur mit dem aktuellen Stand abgleichen.
 
 ## 3. Belege
 
-**Folio-Ebene → API.** Lesung, Reihenfolge und Grenzmarker eines Folios kommen aus `paragraphs`. Marker je
-Token (`postMarkers`): `lineEnd` = `-` (Phrasenende), `colophon` = `=` (Paragraphenende), `plant` = `{plant}`.
+**Folio-Ebene → Sammeldateien.** Lesung, Reihenfolge und Grenzmarker eines Folios kommen aus
+`voynich_konsens.tsv`, die einzelnen Transkriptor-Layer aus `voynich_layers_*.tsv`. Fallback ist die API
+(`paragraphs`, `postMarkers`). Marker je Token: `-` = `lineEnd` (Phrasenende), `=` = `colophon`
+(Paragraphenende), `{plant}` = `plant`.
 
-**Konsensschwelle:** Zitierfähig ist ein Token an einem Locus nur bei `citable: true` — eine strikte Mehrheit
-der dort verfügbaren Layer liest es (`agreedCount` von `totalCount` des Paragraphen: n=3 → 2/3, n=4 → 3/4,
-n=5 → 3/5; welche Layer, steht in `signers`). Gleichstand (z. B. 2/4) ist Niedrigkonsens und nicht zitierfähig.
-Belege werden als `agreedCount/totalCount` angegeben; als `uncertain` markierte Tokens werden als unsicher
-gekennzeichnet.
+**Konsensschwelle:** Zitierfähig ist ein Token an einem Locus nur ohne `!` in der Konsensdatei (API:
+`citable: true`) — eine strikte Mehrheit der dort verfügbaren Layer liest es (`agreed/total` des Paragraphen:
+n=3 → 2/3, n=4 → 3/4, n=5 → 3/5; welche Layer, zeigt der Abgleich mit `voynich_layers_*.tsv`, in der API
+`signers`). Gleichstand (z. B. 2/4) ist Niedrigkonsens und nicht zitierfähig. Belege werden als
+`agreed/total` angegeben; mit `?` markierte (API: `uncertain`) Tokens werden als unsicher gekennzeichnet.
 
 **Korpusweit → Skripte.** Vorkommen im Gesamtkorpus, Erstbeleg, Häufigkeit und Randpositionen stammen aus
 `corpus_grep.py`, `extract_tokens.py` oder `lexicon_edge_check.py`, der Einzeltoken-CUT aus `cut.py`. Der
@@ -68,7 +81,7 @@ gekennzeichnet.
 
 | Endpunkt | Zweck | Section |
 |---|---|---|
-| `GET /api/folio/:slug` | Folio-Stand: Metadaten, Transkription, Konsens, Regelbelege, `scanUrl` | B, E |
+| `GET /api/folio/:slug` | Metadaten, Transkription, Konsens, Regelbelege, `scanUrl`; Fallback für die Folio-Daten der Sammeldateien, einzige Quelle der Regelbelege | B, E |
 | `GET /api/lexicon/:eva` | Bestandsprüfung vor jedem neuen Eintrag; enthält `segmentation`, `citingRules`, `alias`, `backtest`, `neighbors` | C, D2, E |
 | `GET /api/lexicon/search?q=…` | verwandte/kollidierende Formen für `relatedTo` und `≠`-Hinweise | C |
 | `GET /api/rules` · `/api/rules/:id` | Existenz, Definition und `corpus` einer Regel | B, D |
@@ -112,9 +125,13 @@ Freitexte immer im Dokumentationsstil formulieren, nie als Arbeitsstand oder Zwi
 
 ### Ablauf: Beobachtung vor Interpretation
 
-1. Folio-Stand über `GET /api/folio/:slug` laden (siehe Abschnitt 2 — nicht neu ermitteln).
+1. Folio-Stand aus den Sammeldateien laden, Regelbelege und Fallback über `GET /api/folio/:slug` (siehe
+   Abschnitt 2 — nicht neu ermitteln).
 2. `ICONOGRAPHIC_PLANT_MORPHOLOGY` rein deskriptiv am Bild ausfüllen; jede Achse (`RADIX`, `CAULIS`, `FOLIA`,
-   `FLOS_FRUCTUS`) einzeln im Detail prüfen (`folio_crop.py`), nicht aus der Übersicht schließen.
+   `FLOS_FRUCTUS`) einzeln im Detail prüfen, nicht aus der Übersicht schließen. Ausschnitte in voller
+   Auflösung: IIIF-Region-Parameter der `scanUrl` (das erste `full` ersetzen, z. B. `…/pct:25,25,50,50/full/0/default.jpg`)
+   oder `folio_crop.py`. Ist die Detailprüfung nicht möglich, wird das im Audit vermerkt, aber nur, wenn
+   **weder** ein Projektbild **noch** der `scanUrl`-Abruf funktioniert.
 3. Text-Bild-Zonen beobachten → `ICONOGRAPHIC_LAYOUT_TYPE`, `ICONOGRAPHIC_TEXT_FREE_ZONES`.
 4. Erst danach `ANALYSIS_BOTANICAL_ID` und `ANALYSIS_ALTERNATIVES` aus der Beschreibung ableiten.
 
