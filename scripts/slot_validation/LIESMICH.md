@@ -17,8 +17,8 @@ aus OP1/OP3 — sie braucht das komplette `openscriptures/morphhb`-Repo als
 eine einzige ZIP-Datei, deshalb liegt diesem Toolkit ein eigenes
 `fetch_wlc_zip.py` bei statt des Pro-Buch-XML-Fetchers.
 
-Ebenfalls beigelegt: `stolfi.py` und `cut.py`, kopiert aus
-`scripts/audit_tools/` (projekteigener Code, siehe „Requirements“ für die
+Ebenfalls beigelegt: `stolfi.py`, kopiert aus `scripts/audit_tools/`, und
+`morphology.py` (projekteigener Code, siehe „Requirements“ für die
 Lizenzfrage) — für dieses Toolkit muss nichts manuell kopiert werden.
 
 ## Ablauf
@@ -112,18 +112,18 @@ Projektcode liegt bei:
 
 - **`mapping.json`** — eingefrorener Schnappschuss von `/api/mapping`
   (v9.9.7) des Projekts, für Longest-Match-First-Glyphsegmentierung.
-- **`stolfi.py`** — projekteigene Korpusbibliothek (Stolfi-Interlinear-
-  Parser), kopiert aus `scripts/audit_tools/stolfi.py`. Liest das
-  Transkriptionskorpus aus `VOYNICH_CORPUS` (Umgebungsvariable) oder
-  standardmäßig aus dem eigenen Verzeichnis; siehe „Transkriptionskorpus“
-  unten.
-- **`cut.py`** — projekteigenes R41-Präfix-/Suffix-Inventar und
-  Ketten-Strip-Logik (`_CHAIN_STRIP`, `R41_INVENTORY`, `_KNOWN_SUFFIXES`,
-  …), kopiert aus `scripts/audit_tools/cut.py`. Wird dynamisch geladen von
-  `op2_strip.py`, `op2_fix.py`, `op2_model.py` (Pfad relativ zur eigenen
-  Datei aufgelöst) und `op2_ch.py` (Pfad relativ zum **aktuellen
-  Arbeitsverzeichnis** aufgelöst — `op2_ch.py` deshalb aus diesem Ordner
-  heraus starten).
+- **`stolfi.py`** — projekteigene Korpusbibliothek (Tokenizer, Loci-Parser),
+  kopiert aus `scripts/audit_tools/stolfi.py`. Liest die Sammeldateien
+  `voynich_layers_*.tsv` des Projekts; siehe „Transkriptionskorpus“ unten.
+- **`morphology.py`** — das Präfix-/Suffix-Strip-Inventar der OP2-Analyse
+  (`R41_INVENTORY`, `_CHAIN_STRIP`, `_KNOWN_SUFFIXES`, der R66-c-Bank-Schritt
+  `_cxh_step`, …), importiert von `op2_strip.py`, `op2_fix.py` und
+  `op2_ch.py`. Es ist **nicht** der CUT: der CUT liegt in
+  `scripts/audit_tools/cut.py` (Port des `cut.utils.js` der App) und nutzt
+  andere Präfix-/Suffixlisten. Das Inventar steckte früher in einer älteren
+  `cut.py` (bevor diese zum Port des App-CUT wurde) und bleibt unverändert,
+  weil die veröffentlichten OP2-Zahlen damit gemessen wurden; ein Wechsel auf
+  die Listen der App ändert die abgeschälten Wurzeln und damit die Zahlen.
 - **`common.py`** / **`fetch_mishnah.py`** — Drosselungs-Hilfsfunktionen
   und Sefaria-Fetcher, unverändert aus dem OP1-Wortlängen-Toolkit kopiert.
 - **`fetch_wlc_zip.py`** — lädt `morphhb.zip`, das komplette
@@ -145,18 +145,23 @@ werden (nicht beigelegt — siehe „Ablauf“ oben und „Referenzkorpora“ un
   `fetch_mishnah.py` neu laden statt sich darauf zu verlassen, da sich der
   Sefaria-Export ändern kann.
 
-Zwei Umgebungsvariablen steuern die Voynich-Korpusseite (gelesen von
-`stolfi.py`, gleiche Konvention wie in den OP1/OP3-Toolkits):
-
-- `VOYNICH_TOOLS` — wo `stolfi.py` liegt, falls nicht in diesem Verzeichnis.
-- `VOYNICH_CORPUS` — wo die Transkriptionsdateien (`f*.txt`) liegen, falls
-  nicht neben `stolfi.py`.
-
 ## Transkriptionskorpus
 
-Wie bei den OP1/OP3-Toolkits liegen die Voynich-Transkriptionsdateien
-(`f*.txt`) diesem Toolkit nicht bei — Bezug über https://www.voynich.nu/
-oder https://www.ic.unicamp.br/~stolfi/voynich/.
+`stolfi.py` liest die Sammeldateien `voynich_layers_*.tsv` des Projekts (eine
+Zeile je Transkriptor und Locus, `<Folio>.<Locus>;<Siglen><TAB><rohe
+EVA-Zeile>`; alle passenden Dateien werden zusammengeführt). Sie liegen nicht
+bei: Sie entstehen aus den Folio-Daten des Projekts mit
+`node scripts/export-workfiles.js --write` im Repository (Ausgabe in
+`workfiles/`). Suchreihenfolge von `stolfi.py`, erster Treffer gewinnt:
+
+1. Umgebungsvariable `VOYNICH_DATA` oder `VOYNICH_CORPUS` (Ordner mit den
+   Dateien oder eine einzelne `.tsv`),
+2. der Ordner von `stolfi.py`,
+3. das aktuelle Arbeitsverzeichnis,
+4. `/mnt/project`, `/mnt/user-data/uploads`.
+
+Ohne Treffer bricht `stolfi.py` mit einem Fehler ab (kein stiller leerer
+Korpus). Beispiel: `VOYNICH_DATA=../../workfiles python3 op2_slots.py`.
 
 ## Referenzkorpora
 
@@ -170,7 +175,7 @@ Mischna-Text Public Domain (Sefaria-Digitalisierung, keine Nutzungs-
 einschränkung). Vollständiger Attributionstext in `NOTICES.md`. Der eigens
 für dieses Toolkit geschriebene Code (die `op2_*.py`-/`fetch_*.py`-Dateien)
 steht unter MIT-Lizenz, siehe `LICENSE` — das deckt **nicht** `stolfi.py`/
-`cut.py` (projekteigener Code, aus `audit_tools/` kopiert), `common.py`/
+`morphology.py` (projekteigener Code, `stolfi.py` aus `audit_tools/` kopiert), `common.py`/
 `fetch_mishnah.py` (aus dem OP1-Toolkit kopiert, unter dessen eigener
 MIT-Lizenz) oder die Referenzkorpora selbst ab.
 
@@ -181,7 +186,7 @@ Standardbibliothek.
 
 Das in der App angebotene ZIP (`/downloads/slot-validation.zip`, verlinkt
 im OP2-Abschnitt unter `/validierung`) enthält genau die Skripte und Docs
-dieses Verzeichnisses — `mapping.json`, `stolfi.py`, `cut.py`, `common.py`,
+dieses Verzeichnisses — `mapping.json`, `stolfi.py`, `morphology.py`, `common.py`,
 die `fetch_*.py`- und `op2_*.py`-Skripte, `README.md`, `LIESMICH.md`,
 `LICENSE`, `NOTICES.md` —, aber **nicht** die eingefrorenen
 `op2_*.json`-Ergebnisdateien oder `mishnah_index.json`, da das die Ausgabe
@@ -193,7 +198,7 @@ dieser Sitzung ist, nicht Teil eines frisch lauffähigen Toolkits.
 mapping.json           eingefrorener Schnappschuss von /api/mapping (v9.9.7) — Glyphinventar + Longest-Match-Reihenfolge
 mishnah_index.json     eingefrorenes Ergebnis des gefilterten Sefaria-books.json-Index (Titel -> GCS-URL) — nur informativ, s.o. (nicht im Download-ZIP)
 stolfi.py               Voynich-Korpuszugriff (Tokenizer, Loci-Parser) — Projektcode, aus audit_tools/
-cut.py                  R41-Präfix-/Suffix-Inventar + Ketten-Strip-Logik — Projektcode, aus audit_tools/
+morphology.py           R41-Präfix-/Suffix-Strip-Inventar der OP2-Analyse (eingefroren, nicht der CUT) — Projektcode
 common.py               gemeinsame Download-/Fortschritts-/Drosselungswerkzeuge — aus dem OP1-Toolkit
 fetch_wlc_zip.py        lädt morphhb.zip (komplettes WLC-Repo als ZIP)
 fetch_mishnah.py        lädt die 62 Kern-Traktate der Mischna (Hebräisch/merged) — aus dem OP1-Toolkit
@@ -214,10 +219,13 @@ op2_step1.json … op2_step4.json, op2_fix.json, op2_ch.json, op2_mishnah.json
 
 ## Bekannte Vorbehalte
 
-- `op2_ch.py` lädt `cut.py` über einen Pfad relativ zum **aktuellen
-  Arbeitsverzeichnis**, anders als die übrigen Skripte, die den Pfad
-  relativ zur eigenen Dateiposition auflösen — deshalb aus
-  `scripts/slot_validation/` heraus starten.
+- Die eingefrorenen `op2_*.json`-Ergebnisse und die Zahlen in der App wurden
+  auf den älteren Transkriptionsdateien (vor v9.13.0) gemessen. Ein neuer
+  Lauf auf den aktuellen Sammeldateien liefert leicht andere Werte: Schritt 1
+  hat 33.074 statt 32.646 Token und I(Glyph;Position) = 0,7153 statt
+  0,7128 bit; Schritt 2 liefert 0,7153 / 0,4541 / 0,3495 bit (Voll / Wurzel /
+  Placebo) statt 0,7128 / 0,4537 / 0,3489. Die WLC-/Mischna-Schritte wurden
+  nicht neu gerechnet.
 - Die Zahlen von `op2_strip.py` und `op2_hebrew.py` sind nachweislich
   verzerrt (siehe Docstring von `op2_fix.py`): Der ursprüngliche
   Voynich-Strip war unkonditioniert, während die WLC-Segmentierung

@@ -22,7 +22,7 @@ python3 fetch_wlc.py --out reference_corpora/wlc --delay 0.3
 python3 op3_entropy_test.py --wlc reference_corpora/wlc --json results.json
 
 # ...corpus elsewhere:
-VOYNICH_CORPUS=/path/to/transcription/corpus python3 op3_entropy_test.py --wlc reference_corpora/wlc
+VOYNICH_DATA=/path/to/workfiles python3 op3_entropy_test.py --wlc reference_corpora/wlc
 
 # ...skip the live generator comparison (fully offline run, manuscript vs. WLC only):
 python3 op3_entropy_test.py --wlc reference_corpora/wlc --no-generator
@@ -33,8 +33,9 @@ Two environment variables control the Voynich corpus side, both optional
 
 - `VOYNICH_TOOLS` — where `stolfi.py` lives. Default: the same directory as
   `op3_entropy_test.py`.
-- `VOYNICH_CORPUS` — where the transcription files (`f*.txt`) are. Default:
-  the same directory as `stolfi.py`.
+- `VOYNICH_DATA` (or `VOYNICH_CORPUS`) — where the transcription files
+  (`voynich_layers_*.tsv`, or a single `.tsv`) are. Default: the directory of
+  `stolfi.py`, then the current directory.
 
 ## What is measured
 
@@ -96,10 +97,12 @@ Python standard library (`urllib`).
 
 ## Transcription corpus
 
-As with the OP1 toolkit, the Voynich transcription files (`f*.txt`) are not
-bundled — obtain them from https://www.voynich.nu/ or
-https://www.ic.unicamp.br/~stolfi/voynich/ (see that toolkit's README for
-details on the interlinear format and its licensing status).
+As with the OP1 toolkit, the Voynich transcription files are not bundled.
+`stolfi.py` reads the project's collective files `voynich_layers_*.tsv`,
+generated from the project's folio data with
+`node scripts/export-workfiles.js --write` (output in `workfiles/` of the
+repository). See the OP1 toolkit's README for the transcription tradition and
+its licensing status.
 
 ## Files
 

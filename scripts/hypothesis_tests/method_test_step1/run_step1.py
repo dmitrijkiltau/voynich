@@ -1,6 +1,6 @@
 """Step 1 - does the reading pipeline 'read' texts that carry no Hebrew?
 
-Layer A  CUT Phase 1 (project copy of cut.py, collapsed readings) - local
+Layer A  CUT Phase 1 (cut_core.py = the app's CUT as a library, collapsed readings) - local
 Layer B  /api/translate (live app): direct lexicon hit, else grammar verdict R40
 Bootstrap 95 % CIs over tokens (1000 resamples).
 """
@@ -11,24 +11,22 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import cut_core as C
 
 texts = json.load(open(H + '/texts.json'))
-lx = json.load(open(H + '/lexraw.json'))
+lx = json.load(open(H + '/lexfull.json'))
 seen, ents = set(), []
 for e in lx['data']:
     if e['eva'] not in seen: seen.add(e['eva']); ents.append(e)
-index, dyn = C.load_lexicon({'entries': ents})
+index = C.load_lexicon({'entries': ents})
 aliases = lx['aliases']
-prefixes = sorted(set(C._BASE_PREFIXES) | dyn, key=len, reverse=True)
-suffixes = sorted(C._KNOWN_SUFFIXES, key=len, reverse=True)
 
 # ------------------------------------------------------------ layer A (CUT)
 def cut_token(t):
-    c = C.generate_candidates(t, index, prefixes, suffixes, aliases)
+    c = C.generate_candidates(t, index, aliases)
     cc = C.collapse_readings(c, index, aliases)
     m = C.compute_metrics(cc)
     cls = C.classify(cc)
     top = cc[0] if cc else None
     return dict(readable=bool(cc), cls=cls, topgap=m['topGap'],
-                lexroot=bool(top and top.get('lexiconEntry')),          # top reading built on a lexicon root
+                lexroot=bool(top and top['entry']),          # top reading built on a lexicon root
                 connective=bool(top and top.get('connective')),
                 confident=bool(cc) and m['topGap'] > 20,
                 direct=(t in index) or (aliases.get(t) in index))

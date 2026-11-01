@@ -26,29 +26,26 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import op2_slots as S
 import op2_hebrew2 as H
-import importlib.util
 
-spec = importlib.util.spec_from_file_location("cut", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cut.py"))
-cut = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(cut)
+import morphology as M
 
 MIN_ROOT = 2
 MIN_ATTEST = 1
 CLASSES = ["INI", "MED", "FIN"]
-SUFFIXES = sorted(set(cut._KNOWN_SUFFIXES) | set(cut.R41_RELATIVE_SUFFIXES),
+SUFFIXES = sorted(set(M._KNOWN_SUFFIXES) | set(M.R41_RELATIVE_SUFFIXES),
                   key=len, reverse=True)
 
 
 def conditioned_strip(token, types):
     """Strip prefixes/suffix only when the remainder is an attested type."""
     rest, max_slot, n = token, -1, 0
-    while n < cut._CHAIN_CAP:
+    while n < M._CHAIN_CAP:
         hit = None
-        for p in cut._CHAIN_STRIP:
+        for p in M._CHAIN_STRIP:
             if not rest.startswith(p):
                 continue
-            if p in cut.R41_INVENTORY:
-                slot = cut.R41_INVENTORY[p][1]
+            if p in M.R41_INVENTORY:
+                slot = M.R41_INVENTORY[p][1]
                 if slot <= max_slot:
                     continue
                 if p == 'd' and rest is not token and False:
@@ -123,7 +120,7 @@ def main():
             fulls.append(s)
             roots.append(rs)
 
-    STRIP = set(cut._CHAIN_STRIP)
+    STRIP = set(M._CHAIN_STRIP)
     ini = Counter(r[0] for r in roots if len(r) >= 3)
     tot = sum(ini.values())
     share = sum(v for g, v in ini.items() if g in STRIP) / tot * 100

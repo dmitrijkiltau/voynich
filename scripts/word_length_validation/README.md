@@ -10,11 +10,11 @@ Hebrew/Aramaic (WLC), Italian (verse + prose), Latin (verse + prose).
 # 1. Download reference corpora (throttled, with progress display)
 python3 fetch_all.py
 
-# 2. Analyse against the Voynich corpus (transcription files next to stolfi.py)
+# 2. Analyse against the Voynich corpus (voynich_layers_*.tsv next to stolfi.py)
 python3 op1_length_test.py --json results.json
 
 # ...or with the corpus elsewhere:
-VOYNICH_CORPUS=/path/to/transcription/corpus python3 op1_length_test.py --json results.json
+VOYNICH_DATA=/path/to/workfiles python3 op1_length_test.py --json results.json
 ```
 
 `op1_length_test.py` expects by default exactly the folder structure that
@@ -26,21 +26,27 @@ Two environment variables control the Voynich corpus side, both optional:
 
 - `VOYNICH_TOOLS` — where `stolfi.py` lives. Default: the same directory as
   `op1_length_test.py`. Only needed if `stolfi.py` is elsewhere.
-- `VOYNICH_CORPUS` — where the transcription files (`f*.txt`) are. Default:
-  the same directory as `stolfi.py`. Only needed if the corpus is elsewhere.
+- `VOYNICH_DATA` (or `VOYNICH_CORPUS`) — where the transcription files
+  (`voynich_layers_*.tsv`, or a single `.tsv`) are. Default: the directory of
+  `stolfi.py`, then the current directory. Only needed if the corpus is
+  elsewhere.
 
 If `op1_length_test.py`, `stolfi.py`, and the transcription corpus are all in
 the same folder, neither variable is needed.
 
 ## Transcription corpus
 
-The actual transcription files (`f*.txt`) are not bundled with this toolkit —
-you obtain them yourself:
+The transcription files are not bundled with this toolkit. `stolfi.py` reads
+the project's collective files `voynich_layers_*.tsv` (all transcriber layers,
+one line per transcriber and locus), which the project generates from its folio
+data with `node scripts/export-workfiles.js --write` (output in `workfiles/` of
+the repository). Where the transcription tradition they belong to is
+documented:
 
 - https://www.voynich.nu/ (René Zandbergen, currently maintained version)
 - https://www.ic.unicamp.br/~stolfi/voynich/ (Jorge Stolfi's original archive)
 
-Format: `<fXv.P.1;H> text...` per line (locus tag + transcriptor code), see
+Format: `<fXv.P.1;H><TAB>text` per line (locus tag + transcriber code), see
 the docstring of `stolfi.py`. For context: the "Interlinear Archive" (Currier,
 D'Imperio, Friedman, retyped by Reeds/Guillogly/Guy, merged by Landini, Grove,
 Takahashi, Stolfi, maintained by Zandbergen since) has no formal license —

@@ -46,4 +46,4 @@ Fixed before any rating:
 python3 analyse.py ../bewertungen_rater1.csv ../bewertungen_rater2.csv ../bewertungen_rater3.csv
 ```
 
-`build_blind.py` regenerates the set (seed 4711). It needs the step 1 folder (`cut_core.py`, `lexraw.json`), `wfreq.json` and the Naibbe ciphertext.
+`build_blind.py` regenerates the set (seed 4711). It needs the step 1 folder (`cut_core.py`, `lexfull.json`), `wfreq.json` and the Naibbe ciphertext.

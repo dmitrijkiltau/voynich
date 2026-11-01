@@ -27,6 +27,6 @@ fetch_*.py, op1_length_test.py). Sie gilt NICHT für:
   - die Referenzkorpora, die die fetch_*.py-Skripte zur Laufzeit von
     Drittquellen laden — deren Lizenzen stehen in README.md unter "Lizenzen"
     und in NOTICES.md.
-  - den Voynich-Transkriptionskorpus selbst (die f*.txt-Dateien, die stolfi.py
+  - den Voynich-Transkriptionskorpus selbst (die voynich_layers_*.tsv-Dateien, die stolfi.py
     liest) — der liegt diesem Toolkit nicht bei und hat keine formale Lizenz;
     siehe README.md, Abschnitt "Transkriptionskorpus".

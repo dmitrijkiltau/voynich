@@ -32,7 +32,7 @@ export const ENTROPY_CONTENT = {
   reproduction: {
     title: 'Reproduktion & Quellen',
     downloadLabel: 'Toolkit herunterladen (.zip)',
-    downloadNote: 'Enthält Download- und Analyseskripte (op3_entropy_test.py, fetch_wlc.py, fetch_extra.py, reference_texts.py, stolfi.py), README und Lizenzhinweise. Kein Python-Paket außer der Standardbibliothek nötig; die Referenzkorpora selbst sind nicht enthalten (Download per Skript, siehe README).',
+    downloadNote: 'Enthält Download- und Analyseskripte (op3_entropy_test.py, fetch_wlc.py, fetch_extra.py, reference_texts.py, stolfi.py), README und Lizenzhinweise. Kein Python-Paket außer der Standardbibliothek nötig; die Referenzkorpora (Download per Skript) und die Voynich-Transkription (voynich_layers_*.tsv) sind nicht enthalten, siehe README.',
     sourcesTitle: 'Referenzkorpora',
   },
 };

@@ -45,7 +45,7 @@
 | Test | Frage | Ergebnis |
 |---|---|---|
 | Kodierungstest | Erzeugt Hebräisch über das Projekt-Mapping Voynich-Statistik? | Nein (H2 2,87–3,46 statt 2,12) |
-| Schritt 1, Wortebene | Liest die Pipeline Voynich besser als Kontrollen? | Nein (Markov und Naibbe ≈ Voynich) |
+| Schritt 1, Wortebene | Liest die Pipeline Voynich besser als Kontrollen? | Nein (Markov ≈ Voynich, Naibbe knapp darunter) |
 | Blindtest, Satzebene | Ergeben die Lesungen zusammenhängenden Text? | Nein (Voynich ≈ Markov) |
 
 Die bisherigen Lesungen tragen auf keiner der getesteten Ebenen ein Signal, das sinnfreie Voynich-Imitationen nicht auch erzeugen. Damit ist das Lexikon in seiner jetzigen Form **kein Beleg** für die Lesehypothese.
@@ -62,4 +62,5 @@ Die bisherigen Lesungen tragen auf keiner der getesteten Ebenen ein Signal, das 
 
 - **Teststärke:** 3 Bewerter und 10 Passagen je Gruppe erkennen nur große Effekte, etwa ≥ 1 Standardabweichung. Ein kleiner Effekt ist nicht ausgeschlossen. Die beobachtete Richtung (Markov ≥ Voynich) spricht aber nicht für einen verdeckten Voynich-Vorteil.
 - **Bewerter:** Ob sie das Projekt kannten, ist hier nicht dokumentiert.
+- **CUT-Glossen:** 159 der 360 Wörter hatten keinen App-Treffer und wurden über die CUT-Lesung geglosst. Dafür diente die damalige, großzügigere `cut.py`-Kopie (Stand 10.10.2026). Mit dem CUT der App, dem `cut.py` seit 01.11.2026 entspricht, fällt bei 36 dieser 159 Wörter die Glosse anders aus (Voynich 15 von 57, Markov-2 12 von 47, Naibbe 9 von 55). Alle Gruppen sind ähnlich betroffen; die Bewertungen wurden nicht wiederholt.
 - **Formatabweichung:** Bewerter 1 lieferte ein abweichendes CSV-Format. Inhalt und alle 30 IDs waren vollständig und wurden unverändert übernommen.

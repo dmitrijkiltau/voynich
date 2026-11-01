@@ -72,7 +72,7 @@ export const WORD_LENGTH_CONTENT = {
   reproduction: {
     title: 'Reproduktion & Quellen',
     downloadLabel: 'Toolkit herunterladen (.zip)',
-    downloadNote: 'Enthält die Download- und Analyseskripte (op1_length_test.py, stolfi.py, fetch_*.py, fetch_extra.py, reference_texts.py), README und Lizenzhinweise. Kein Python-Paket außer der Standardbibliothek nötig; die Referenzkorpora selbst sind nicht enthalten (Download per Skript, siehe README).',
+    downloadNote: 'Enthält die Download- und Analyseskripte (op1_length_test.py, stolfi.py, fetch_*.py, fetch_extra.py, reference_texts.py), README und Lizenzhinweise. Kein Python-Paket außer der Standardbibliothek nötig; die Referenzkorpora (Download per Skript) und die Voynich-Transkription (voynich_layers_*.tsv) sind nicht enthalten, siehe README.',
     sourcesTitle: 'Referenzkorpora',
   },
 };

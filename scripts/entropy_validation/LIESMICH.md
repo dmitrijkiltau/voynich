@@ -34,8 +34,9 @@ Zwei Umgebungsvariablen steuern die Voynich-Korpusseite, beide optional
 
 - `VOYNICH_TOOLS` — wo `stolfi.py` liegt. Default: dasselbe Verzeichnis wie
   `op3_entropy_test.py`.
-- `VOYNICH_CORPUS` — wo die Transkriptionsdateien (`f*.txt`) liegen. Default:
-  dasselbe Verzeichnis wie `stolfi.py`.
+- `VOYNICH_DATA` (oder `VOYNICH_CORPUS`) — wo die Transkriptionsdateien
+  (`voynich_layers_*.tsv` oder eine einzelne `.tsv`) liegen. Default: das
+  Verzeichnis von `stolfi.py`, danach das aktuelle Verzeichnis.
 
 ## Was gemessen wird
 
@@ -101,10 +102,12 @@ Python-Standardbibliothek (`urllib`).
 
 ## Transkriptionskorpus
 
-Wie beim OP1-Toolkit liegen die Voynich-Transkriptionsdateien (`f*.txt`)
-diesem Paket nicht bei — Bezug über https://www.voynich.nu/ oder
-https://www.ic.unicamp.br/~stolfi/voynich/ (Details zu Format und
-Lizenzstatus im README jenes Toolkits).
+Wie beim OP1-Toolkit liegen die Voynich-Transkriptionsdateien diesem Paket
+nicht bei. `stolfi.py` liest die Sammeldateien `voynich_layers_*.tsv` des
+Projekts, die mit `node scripts/export-workfiles.js --write` aus den
+Folio-Daten des Projekts erzeugt werden (Ausgabe in `workfiles/` des
+Repositorys). Zur Transkriptionstradition und ihrem Lizenzstatus siehe das
+README des OP1-Toolkits.
 
 ## Dateien
 

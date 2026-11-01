@@ -43,7 +43,7 @@ export const SLOT_GRAMMAR_CONTENT = {
   reproduction: {
     title: 'Reproduktion & Quellen',
     downloadLabel: 'Toolkit herunterladen (.zip)',
-    downloadNote: 'Enthält alle Analyseskripte (op2_slots.py, op2_strip.py, op2_hebrew.py/op2_hebrew2.py, op2_fix.py, op2_mishnah.py, op2_model.py, op2_ch.py), Fetch-Skripte für beide Referenzkorpora, projekteigenen Korpuszugriff (stolfi.py, cut.py), README und Lizenzhinweise. Kein Python-Paket außer der Standardbibliothek nötig; die Referenzkorpora selbst sind nicht enthalten (Download per Skript, siehe README).',
+    downloadNote: 'Enthält alle Analyseskripte (op2_slots.py, op2_strip.py, op2_hebrew.py/op2_hebrew2.py, op2_fix.py, op2_mishnah.py, op2_model.py, op2_ch.py), Fetch-Skripte für beide Referenzkorpora, projekteigenen Korpuszugriff (stolfi.py) und das Strip-Inventar der Analyse (morphology.py), README und Lizenzhinweise. Kein Python-Paket außer der Standardbibliothek nötig; die Referenzkorpora (Download per Skript) und die Voynich-Transkription (voynich_layers_*.tsv) sind nicht enthalten, siehe README.',
     sourcesTitle: 'Referenzkorpora',
   },
 };

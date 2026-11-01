@@ -1,19 +1,19 @@
 {
  "V_voynich": {
   "CUT coverage (>=1 reading)": [
-   70.3,
-   68.4,
-   72.4
+   61.1,
+   59.2,
+   63.3
   ],
   "CUT confident (TopGap>20)": [
-   45.2,
-   43.0,
-   47.5
+   53.4,
+   51.3,
+   55.7
   ],
   "CUT top reading on lexicon root": [
-   70.3,
-   68.4,
-   72.4
+   59.9,
+   58.0,
+   62.1
   ],
   "lexicon direct hit": [
    48.2,
@@ -40,30 +40,30 @@
    78.1,
    81.5
   ],
-  "CUT exclusivity (of readable)": 70.7,
+  "CUT exclusivity (of readable)": 83.1,
   "CUT classes": {
-   "ECHT": 412,
-   "KONNEKTIV_FALLBACK": 69,
-   "EINDEUTIG": 837,
-   "OHNE_LESART": 593,
-   "GLOSSENGLEICH": 89
+   "ECHT": 207,
+   "EINDEUTIG": 952,
+   "KONNEKTIV_FALLBACK": 36,
+   "OHNE_LESART": 777,
+   "GLOSSENGLEICH": 28
   }
  },
  "N_naibbe": {
   "CUT coverage (>=1 reading)": [
-   63.6,
-   61.5,
-   65.6
+   54.1,
+   51.9,
+   56.4
   ],
   "CUT confident (TopGap>20)": [
-   43.3,
-   41.1,
-   45.4
+   47.8,
+   45.8,
+   49.9
   ],
   "CUT top reading on lexicon root": [
-   63.4,
-   61.3,
-   65.3
+   52.2,
+   50.0,
+   54.4
   ],
   "lexicon direct hit": [
    39.0,
@@ -90,30 +90,30 @@
    80.1,
    83.4
   ],
-  "CUT exclusivity (of readable)": 75.9,
+  "CUT exclusivity (of readable)": 83.5,
   "CUT classes": {
-   "EINDEUTIG": 791,
-   "GLOSSENGLEICH": 98,
-   "ECHT": 307,
-   "OHNE_LESART": 727,
-   "KONNEKTIV_FALLBACK": 77
+   "EINDEUTIG": 845,
+   "ECHT": 179,
+   "OHNE_LESART": 917,
+   "GLOSSENGLEICH": 20,
+   "KONNEKTIV_FALLBACK": 39
   }
  },
  "G_generator": {
   "CUT coverage (>=1 reading)": [
-   19.2,
-   17.5,
-   20.9
+   8.8,
+   7.5,
+   10.1
   ],
   "CUT confident (TopGap>20)": [
-   15.7,
-   14.2,
-   17.2
+   8.0,
+   6.8,
+   9.2
   ],
   "CUT top reading on lexicon root": [
-   19.1,
-   17.4,
-   20.8
+   8.7,
+   7.4,
+   10.0
   ],
   "lexicon direct hit": [
    0.1,
@@ -140,30 +140,30 @@
    36.0,
    40.2
   ],
-  "CUT exclusivity (of readable)": 71.9,
+  "CUT exclusivity (of readable)": 84.0,
   "CUT classes": {
-   "OHNE_LESART": 1616,
-   "EINDEUTIG": 261,
-   "ECHT": 108,
-   "GLOSSENGLEICH": 11,
-   "KONNEKTIV_FALLBACK": 4
+   "OHNE_LESART": 1825,
+   "ECHT": 28,
+   "EINDEUTIG": 140,
+   "KONNEKTIV_FALLBACK": 4,
+   "GLOSSENGLEICH": 3
   }
  },
  "S_glyphshuffle": {
   "CUT coverage (>=1 reading)": [
-   17.1,
-   15.4,
-   18.7
+   11.4,
+   10.1,
+   12.9
   ],
   "CUT confident (TopGap>20)": [
-   13.1,
-   11.7,
-   14.7
+   9.6,
+   8.3,
+   10.9
   ],
   "CUT top reading on lexicon root": [
-   17.1,
-   15.4,
-   18.7
+   11.4,
+   10.1,
+   12.9
   ],
   "lexicon direct hit": [
    10.7,
@@ -190,30 +190,30 @@
    57.7,
    61.9
   ],
-  "CUT exclusivity (of readable)": 77.1,
+  "CUT exclusivity (of readable)": 80.3,
   "CUT classes": {
-   "OHNE_LESART": 1659,
-   "ECHT": 78,
-   "EINDEUTIG": 243,
-   "GLOSSENGLEICH": 19,
+   "OHNE_LESART": 1771,
+   "ECHT": 45,
+   "EINDEUTIG": 181,
+   "GLOSSENGLEICH": 2,
    "KONNEKTIV_FALLBACK": 1
   }
  },
  "M_markov2": {
   "CUT coverage (>=1 reading)": [
-   67.2,
-   65.0,
-   69.0
+   58.9,
+   56.8,
+   60.9
   ],
   "CUT confident (TopGap>20)": [
-   43.6,
-   41.5,
-   45.8
+   52.5,
+   50.4,
+   54.5
   ],
   "CUT top reading on lexicon root": [
-   67.1,
-   65.0,
-   69.0
+   57.9,
+   55.8,
+   59.9
   ],
   "lexicon direct hit": [
    48.9,
@@ -240,30 +240,30 @@
    78.3,
    81.8
   ],
-  "CUT exclusivity (of readable)": 71.3,
+  "CUT exclusivity (of readable)": 83.5,
   "CUT classes": {
-   "EINDEUTIG": 807,
-   "ECHT": 386,
-   "OHNE_LESART": 657,
-   "KONNEKTIV_FALLBACK": 46,
-   "GLOSSENGLEICH": 104
+   "EINDEUTIG": 931,
+   "OHNE_LESART": 823,
+   "ECHT": 194,
+   "KONNEKTIV_FALLBACK": 28,
+   "GLOSSENGLEICH": 24
   }
  },
  "U_unigram": {
   "CUT coverage (>=1 reading)": [
-   8.3,
-   7.1,
-   9.6
+   4.0,
+   3.1,
+   4.9
   ],
   "CUT confident (TopGap>20)": [
-   7.0,
-   5.9,
-   8.2
+   3.6,
+   2.9,
+   4.5
   ],
   "CUT top reading on lexicon root": [
-   8.3,
-   7.1,
-   9.6
+   3.9,
+   3.1,
+   4.9
   ],
   "lexicon direct hit": [
    3.0,
@@ -290,12 +290,11 @@
    51.4,
    55.7
   ],
-  "CUT exclusivity (of readable)": 84.9,
+  "CUT exclusivity (of readable)": 86.1,
   "CUT classes": {
-   "OHNE_LESART": 1834,
-   "EINDEUTIG": 132,
-   "ECHT": 25,
-   "GLOSSENGLEICH": 9
+   "OHNE_LESART": 1921,
+   "EINDEUTIG": 68,
+   "ECHT": 11
   }
  }
 }

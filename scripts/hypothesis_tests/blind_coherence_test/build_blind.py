@@ -3,7 +3,7 @@
 Every passage = 12 consecutive tokens (Markov: 12 independently generated words,
 as in step 1). All passages are glossed by the SAME procedure:
   1. app lookup (/api/translate) -> lexicon gloss (de)
-  2. else CUT Phase 1 top reading (project cut.py): prefix gloss(es) + root gloss
+  2. else CUT Phase 1 top reading (cut_core.py, the app's CUT): prefix gloss(es) + root gloss
   3. else "[–]"
 """
 import json, os, random, re, sys, time, urllib.parse, urllib.request
@@ -114,12 +114,11 @@ while len(M) < N_PER:
     M.append(w); M_src.append('Markov-2 (glyph level, trained on corpus tokens)')
 
 # ---------------------------------------------------------------- glossing
-lx = json.load(open(S + '/step1/lexraw.json'))
+lx = json.load(open(S + '/step1/lexfull.json'))
 seen, ents = set(), []
 for e in lx['data']:
     if e['eva'] not in seen: seen.add(e['eva']); ents.append(e)
-index, dyn = C.load_lexicon({'entries': ents}); aliases = lx['aliases']
-P = sorted(set(C._BASE_PREFIXES) | dyn, key=len, reverse=True); X = sorted(C._KNOWN_SUFFIXES, key=len, reverse=True)
+index = C.load_lexicon({'entries': ents}); aliases = lx['aliases']
 
 def app_lookup(words):
     d = get(API + '/api/translate?text=' + urllib.parse.quote(' '.join(words)))
@@ -127,15 +126,16 @@ def app_lookup(words):
     return [(w['lookup'] or {}).get('de') for w in ws]
 
 def cut_gloss(t):
-    cc = C.collapse_readings(C.generate_candidates(t, index, P, X, aliases), index, aliases)
+    cc = C.collapse_readings(C.generate_candidates(t, index, aliases), index, aliases)
     if not cc: return None
     c = cc[0]
     parts = []
     for p in (c['prefix'].split('-') if c['prefix'] else []):
         if p in C.R41_PREFIX_GLOSS: parts.append(C.R41_PREFIX_GLOSS[p][1])
+    de = C._cand_fields(c)[1]
     if c.get('connective'):
-        return c['de']
-    if c['de']: parts.append(c['de'])
+        return de
+    if de: parts.append(de)
     return ' + '.join(parts) if parts else None
 
 def gloss(words):

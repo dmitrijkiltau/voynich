@@ -79,7 +79,7 @@ export const READING_TEXTS = ['voynich', 'markov', 'naibbe', 'generator', 'shuff
  * @type {Array<{ id: ReadingMetricId, test: TestId, unit: '%' | '', digits: number, values: Record<ReadingTextId, number | null> }>}
  */
 export const READING_TESTS = [
-	{ id: 'cutConfident', test: 'method-step1', unit: '%', digits: 1, values: { voynich: 45.2, markov: 43.6, naibbe: 43.3, generator: 15.7, shuffle: 13.1, random: 7.0 } },
+	{ id: 'cutConfident', test: 'method-step1', unit: '%', digits: 1, values: { voynich: 53.4, markov: 52.5, naibbe: 47.8, generator: 8.0, shuffle: 9.6, random: 3.6 } },
 	{ id: 'lexiconHit', test: 'method-step1', unit: '%', digits: 1, values: { voynich: 59.0, markov: 57.7, naibbe: 50.7, generator: 4.2, shuffle: 12.3, random: 5.0 } },
 	{ id: 'coherence', test: 'blind-coherence', unit: '', digits: 2, values: { voynich: 2.20, markov: 2.30, naibbe: 1.97, generator: null, shuffle: null, random: null } },
 	{ id: 'realText', test: 'blind-coherence', unit: '%', digits: 0, values: { voynich: 23, markov: 10, naibbe: 7, generator: null, shuffle: null, random: null } },

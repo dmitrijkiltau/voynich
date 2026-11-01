@@ -5,8 +5,8 @@ op2_strip.py - OP2 step 2: does the documented morphology explain the slot gramm
 
 Procedure per token (glyph units, mapping v9.9.7):
   1. maximal slot-valid prefix chain (R41 shells + transparent y-/t-/p- +
-     R66 c-bank clusters), taken from cut.py's own inventory
-  2. one longest known suffix (cut.py _KNOWN_SUFFIXES + R41_RELATIVE_SUFFIXES)
+     R66 c-bank clusters), taken from morphology.py
+  2. one longest known suffix (morphology.py _KNOWN_SUFFIXES + R41_RELATIVE_SUFFIXES)
   3. residue = root; must keep >= MIN_ROOT_GLYPHS glyphs
 
 Then I(Glyph;Position) is recomputed on the roots and compared with:
@@ -20,17 +20,14 @@ their per-glyph KL in full tokens vs in roots.
 """
 import json, math, random, sys, os
 from collections import Counter, defaultdict
-import importlib.util
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import op2_slots as S
 
-spec = importlib.util.spec_from_file_location("cut", os.path.join(os.path.dirname(os.path.abspath(__file__)), "cut.py"))
-cut = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(cut)
+import morphology as M
 
 MIN_ROOT_GLYPHS = 2
-SUFFIXES = sorted(set(cut._KNOWN_SUFFIXES) | set(cut.R41_RELATIVE_SUFFIXES), key=len, reverse=True)
+SUFFIXES = sorted(set(M._KNOWN_SUFFIXES) | set(M.R41_RELATIVE_SUFFIXES), key=len, reverse=True)
 CLASSES = ["INI", "MED", "FIN"]
 
 
@@ -39,11 +36,11 @@ def strip_prefix(token):
     rest, chain, max_slot = token, [], -1
     while True:
         hit = None
-        for p in cut._CHAIN_STRIP:
+        for p in M._CHAIN_STRIP:
             if not rest.startswith(p):
                 continue
-            if p in cut.R41_INVENTORY:
-                slot = cut.R41_INVENTORY[p][1]
+            if p in M.R41_INVENTORY:
+                slot = M.R41_INVENTORY[p][1]
                 if slot <= max_slot:
                     continue
                 if p == 'd' and any(c not in ('op', 'of') for c in chain):
@@ -57,20 +54,20 @@ def strip_prefix(token):
             hit, new_rest, hit_slot = p, cand, new_max
             break
         if hit is None:
-            cx = cut._cxh_step(rest, max_slot)
+            cx = M._cxh_step(rest, max_slot)
             if cx:
                 label, cand, slot = cx
                 seg = S.segment(cand)
                 if seg is not None and len(seg) >= MIN_ROOT_GLYPHS:
                     chain.append(label)
                     rest, max_slot = cand, slot
-                    if len(chain) >= cut._CHAIN_CAP:
+                    if len(chain) >= M._CHAIN_CAP:
                         break
                     continue
             break
         chain.append(hit)
         rest, max_slot = new_rest, hit_slot
-        if len(chain) >= cut._CHAIN_CAP:
+        if len(chain) >= M._CHAIN_CAP:
             break
     return chain, rest
 

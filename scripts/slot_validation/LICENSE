@@ -25,14 +25,14 @@ SOFTWARE.
 Diese Lizenz gilt für den Code in diesem Verzeichnis, der eigens für dieses
 Toolkit geschrieben wurde (die `op2_*.py`-Skripte sowie `fetch_wlc_zip.py`).
 Sie gilt NICHT für:
-  - `stolfi.py` und `cut.py` — projekteigener Code aus `scripts/audit_tools/`,
-    siehe README.md unter "Requirements".
+  - `stolfi.py` und `morphology.py` — projekteigener Code (`stolfi.py` aus
+    `scripts/audit_tools/`), siehe README.md unter "Requirements".
   - `common.py` und `fetch_mishnah.py` — unverändert aus dem OP1-Toolkit
     (`scripts/word_length_validation/`) übernommen, unter dessen eigener
     MIT-Lizenz.
   - die Referenzkorpora (`morphhb.zip`, `mishnah/*.txt`), die von
     Drittquellen geladen werden — deren Lizenzen stehen in README.md unter
     "Reference corpora" und in NOTICES.md.
-  - den Voynich-Transkriptionskorpus selbst (die f*.txt-Dateien, die
-    stolfi.py liest) — der liegt diesem Toolkit nicht bei und hat keine
+  - den Voynich-Transkriptionskorpus selbst (die voynich_layers_*.tsv-
+    Dateien, die stolfi.py liest) — der liegt diesem Toolkit nicht bei und hat keine
     formale Lizenz; siehe README.md, Abschnitt "Transcription corpus".

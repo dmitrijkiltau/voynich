@@ -5,7 +5,7 @@ op2_ch.py - OP2 follow-up: is root-initial ch- a morpheme, a phonotactic
 constraint, or an artefact of my own stripping asymmetry?
 
 CONFOUND FIRST. In step 2 ch/sh were never stripped (they are not in
-cut.py's _CHAIN_STRIP), while o/d/l/k/t/y/q always are. So a root-initial
+morphology.py's _CHAIN_STRIP), while o/d/l/k/t/y/q always are. So a root-initial
 ch is preserved by construction, whereas a root-initial o is systematically
 removed. "ch is 82% root-initial" is therefore partly guaranteed by the
 method and cannot on its own carry the residual-anomaly claim.
@@ -25,6 +25,7 @@ import re, sys, os, json
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import op2_slots as S
+import morphology as M
 from op2_strip import strip_prefix, strip_suffix, MIN_ROOT_GLYPHS
 
 ALPHA = re.compile(r"^[a-z]+$")
@@ -60,12 +61,9 @@ def main():
     print("## Test 0 — Confound der eigenen Methode")
     segs = [(t, S.segment(t)) for t in set(toks)]
     strippable = set()
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("cut", "cut.py")
-    cut = importlib.util.module_from_spec(spec); spec.loader.exec_module(cut)
-    print("  strippbare Glyphen (_CHAIN_STRIP):", " ".join(sorted(cut._CHAIN_STRIP)))
+    print("  strippbare Glyphen (_CHAIN_STRIP):", " ".join(sorted(M._CHAIN_STRIP)))
     print("  NICHT strippbar, aber im Glyphinventar: ",
-          " ".join(sorted(set(S.GLYPH_ORDER) - set(cut._CHAIN_STRIP))))
+          " ".join(sorted(set(S.GLYPH_ORDER) - set(M._CHAIN_STRIP))))
     # how often is a root-initial glyph one that COULD have been stripped?
     root_ini = Counter()
     for t in toks:
@@ -75,7 +73,7 @@ def main():
         if r and len(r) >= 3:
             root_ini[r[0]] += 1
     tot = sum(root_ini.values())
-    strip_share = sum(v for g, v in root_ini.items() if g in cut._CHAIN_STRIP) / tot
+    strip_share = sum(v for g, v in root_ini.items() if g in M._CHAIN_STRIP) / tot
     print(f"  Wurzelinitiale Glyphen gesamt: {tot}")
     print(f"  davon prinzipiell strippbar: {strip_share*100:.1f}%  "
           f"(ch+sh allein: {(root_ini['ch']+root_ini['sh'])/tot*100:.1f}%)")

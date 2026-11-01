@@ -8,7 +8,7 @@ is the test package as it was run; the German reports (`*_befunde.md`,
 | Folder | `TEST_REGISTER` id | Question | Result |
 |---|---|---|---|
 | `encoding_test/` | `encoding` | Does Hebrew/Aramaic text, encoded into EVA with the project mapping, produce Voynich statistics? | No — H2 2.87–3.46 bit vs. 2.12 |
-| `method_test_step1/` | `method-step1` | Does the reading pipeline read the manuscript better than texts without a Hebrew message? | No — Markov-2 and Naibbe ≈ Voynich |
+| `method_test_step1/` | `method-step1` | Does the reading pipeline read the manuscript better than texts without a Hebrew message? | No — Markov-2 ≈ Voynich, Naibbe close behind |
 | `blind_coherence_test/` | `blind-coherence` | Do translated Voynich passages read as more coherent than translated controls? | No — pre-registered rule: closed |
 | `naibbe_cipher_test/` (`frozen/`) | `naibbe-hebrew` | Does Hebrew plaintext in the same verbose cipher reproduce the manuscript better than Latin? | Equivalent |
 | `naibbe_cipher_test/` (`frozen2/`) | `naibbe-genesis` | Is the small Hebrew lead on Zipf α and hapax share specific to Hebrew? | No / unclear |

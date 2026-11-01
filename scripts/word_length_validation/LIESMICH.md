@@ -11,11 +11,11 @@ biblisches Hebräisch/Aramäisch (WLC), Italienisch (Vers + Prosa), Latein
 # 1. Referenzkorpora laden (gedrosselt, mit Fortschrittsanzeige)
 python3 fetch_all.py
 
-# 2. Analyse gegen das Voynich-Korpus (Transkriptionsdateien liegen neben stolfi.py)
+# 2. Analyse gegen das Voynich-Korpus (voynich_layers_*.tsv liegen neben stolfi.py)
 python3 op1_length_test.py --json ergebnisse.json
 
 # ...oder mit Korpus an anderer Stelle:
-VOYNICH_CORPUS=/pfad/zum/transkriptionskorpus python3 op1_length_test.py --json ergebnisse.json
+VOYNICH_DATA=/pfad/zu/workfiles python3 op1_length_test.py --json ergebnisse.json
 ```
 
 `op1_length_test.py` erwartet standardmäßig genau die Ordnerstruktur, die
@@ -27,22 +27,27 @@ Zwei Umgebungsvariablen steuern die Voynich-Korpusseite, beide optional:
 
 - `VOYNICH_TOOLS` — wo `stolfi.py` liegt. Default: dasselbe Verzeichnis wie
   `op1_length_test.py`. Nur nötig, wenn `stolfi.py` woanders liegt.
-- `VOYNICH_CORPUS` — wo die Transkriptionsdateien (`f*.txt`) liegen. Default:
-  dasselbe Verzeichnis wie `stolfi.py`. Nur nötig, wenn der Korpus woanders
-  liegt.
+- `VOYNICH_DATA` (oder `VOYNICH_CORPUS`) — wo die Transkriptionsdateien
+  (`voynich_layers_*.tsv` oder eine einzelne `.tsv`) liegen. Default: das
+  Verzeichnis von `stolfi.py`, danach das aktuelle Verzeichnis. Nur nötig,
+  wenn der Korpus woanders liegt.
 
 Liegen `op1_length_test.py`, `stolfi.py` und der Transkriptionskorpus alle im
 selben Ordner, ist keine der beiden Variablen nötig.
 
 ## Transkriptionskorpus
 
-Die eigentlichen Transkriptionsdateien (`f*.txt`) liegen diesem Toolkit nicht
-bei — die besorgt sich jede:r selbst:
+Die Transkriptionsdateien liegen diesem Toolkit nicht bei. `stolfi.py` liest
+die Sammeldateien `voynich_layers_*.tsv` des Projekts (alle Transkriptor-Lagen,
+eine Zeile je Transkriptor und Locus), die das Projekt mit
+`node scripts/export-workfiles.js --write` aus seinen Folio-Daten erzeugt
+(Ausgabe in `workfiles/` des Repositorys). Wo die zugehörige
+Transkriptionstradition dokumentiert ist:
 
 - https://www.voynich.nu/ (René Zandbergen, aktuell gepflegte Version)
 - https://www.ic.unicamp.br/~stolfi/voynich/ (Jorge Stolfis Originalarchiv)
 
-Format: `<fXv.P.1;H> text...` pro Zeile (Locus-Tag + Transkriptor-Code),
+Format: `<fXv.P.1;H><TAB>text` pro Zeile (Locus-Tag + Transkriptor-Code),
 siehe Docstring von `stolfi.py`. Zur Einordnung: das "Interlinear Archive"
 (Currier, D'Imperio, Friedman, retippt von Reeds/Guillogly/Guy,
 zusammengeführt von Landini, Grove, Takahashi, Stolfi, seither gepflegt von

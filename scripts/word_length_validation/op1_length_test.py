@@ -28,8 +28,8 @@ downloads nothing; the reference data must be provided separately.
 
 Corpus side: H/C/F layers from stolfi.py, which lives right next to this
 script (or wherever VOYNICH_TOOLS points). stolfi.py itself looks for the
-transcription files in VOYNICH_CORPUS or, if unset, in its own directory -
-see README, section "Transcription corpus".
+collective files voynich_layers_*.tsv in VOYNICH_DATA / VOYNICH_CORPUS or, if
+unset, in its own directory - see README, section "Transcription corpus".
 No API numbers - all corpus values come from the local transcriptions.
 """
 import argparse

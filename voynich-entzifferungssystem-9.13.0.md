@@ -1,5 +1,5 @@
 # Voynich-Manuskript: Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.13.0 · Oktober 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.13.0 · November 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -364,12 +364,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3r P.20 (H/C 2/3, Erstbeleg), f7v P.7 (H/C/F 3/4), f8r P3.17 (H/C 2/2), f9r, f10r, f15v, f16r, f17v, f20v, f26r, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f39r, f39v, f40r, f41v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f69r, f69v, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72v1, f72v3, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f3r P.20 (H/C 2/3, Erstbeleg), f7v P.7 (H/C/F 3/4), f8r P3.17 (H/C 2/2), f9r, f10r, f15v, f16r, f17v, f20v, f26r, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f39r, f39v, f40r, f41v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f69r, f69v, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72v1, f72v3, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
-- **Linke Nachbarn (Top 8):** or (×58), s (×38), ar (×25), r (×13), ol (×13), dar (×10), sar (×8), ches (×6)
-- **Rechte Nachbarn (Top 8):** ol (×11), al (×10), okal (×9), okaiin (×9), otar (×8), otaiin (×6), okain (×6), chey (×6)
+- **Linke Nachbarn (Top 8):** or (×55), s (×38), ar (×25), r (×13), ol (×13), dar (×10), sar (×8), ches (×6)
+- **Rechte Nachbarn (Top 8):** al (×10), ol (×10), okal (×9), okaiin (×9), otar (×8), otaiin (×6), okain (×6), chey (×6)
 
 ### Lexikoneintrag: al
 
@@ -380,12 +380,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Basispräposition / Variante: ol
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f31v, f33v, f34r, f39r, f41r, f42v, f48r, f48v, f51r, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r3, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f76r, f76v, f77r, f78v, f80v, f81r, f83v, f84v, f85r1, f85v2, fRos, f86v4, f86v5, f86v6, f87v, f89v2, f90r2, f95v1, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f31v, f33v, f34r, f39r, f41r, f42v, f48r, f48v, f51r, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r3, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f76r, f76v, f77r, f78v, f80v, f81r, f83v, f84v, f85r1, fRos, f86v4, f86v5, f86v6, f87v, f89v2, f90r2, f95v1, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** ar (×29), or (×10), aiin (×10), al (×10), s (×10), dar (×7), dair (×7), r (×6)
-- **Rechte Nachbarn (Top 8):** al (×10), ar (×8), chedy (×6), s (×6), aiin (×4), ol (×4), dy (×3), dal (×3)
+- **Linke Nachbarn (Top 8):** ar (×27), or (×10), aiin (×10), al (×9), s (×9), dar (×7), dair (×7), r (×6)
+- **Rechte Nachbarn (Top 8):** al (×9), ar (×8), chedy (×6), s (×6), aiin (×4), ol (×4), dy (×3), dal (×3)
 
 ### Lexikoneintrag: ar
 
@@ -396,12 +396,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Zeilenabschluss häufig / Kurzform: or
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f8v P.6 (H/C/F/U 4/4), f9v, f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f44v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f88r, f90r2, f90v1, f94v, f95v1, f95v2, f96r, f96v, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f8v P.6 (H/C/F/U 4/4), f9v, f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f44v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f88r, f90r2, f90v1, f94v, f95v1, f95v2, f96r, f96v, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** okar (×14), or (×13), ar (×13), otar (×12), ol (×12), s (×10), r (×9), dar (×9)
-- **Rechte Nachbarn (Top 8):** al (×29), aiin (×25), ar (×13), or (×11), am (×8), ol (×8), aiiin (×6), ain (×6)
+- **Linke Nachbarn (Top 8):** okar (×14), ar (×13), or (×12), otar (×11), s (×9), dar (×9), r (×8), al (×8)
+- **Rechte Nachbarn (Top 8):** al (×27), aiin (×25), ar (×13), or (×10), am (×8), ol (×6), aiiin (×6), ain (×6)
 
 ### Lexikoneintrag: chaiin
 
@@ -492,7 +492,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f43r, f43v, f46r, f46v, f47r, f47v, f48v, f50v, f55r, f56r, f58r, f66r, f68r3, f69r, f69v, f70r2, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f43r, f43v, f46r, f46v, f47r, f47v, f48v, f50v, f55r, f56r, f58r, f66r, f68r3, f69r, f69v, f70r2, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, fRos, f86v3, f86v4, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -669,7 +669,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42r, f42v, f44r, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85r1, f85v2, fRos, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f95r2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v1, f103r, f104v, f105v, f106v, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v
+- **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42r, f42v, f44r, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85r1, fRos, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f95r2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v1, f103r, f104v, f105v, f106v, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -717,7 +717,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Vokalvariante: chey
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.19, P4.22, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9v, f10r, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f78r, f78v, f79r, f81v, f85r1, f85r2, f85v2, fRos, f86v3, f86v6, f88r, f89r2, f90v2, f94r, f95r1, f95v1, f99v, f101r1, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r
+- **Folio-Referenz:** f1r (P3.19, P4.22, Erstbeleg), f1v P.6 (H/C/F 3/3), f2r (P.3, P.11, P.12), f2v, f4r, f4v, f5r, f6r, f6v, f8r, f9v, f10r, f11r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17r, f18v, f20r, f20v, f21r, f23r, f23v, f25r, f26v, f27r, f27v, f28r, f28v, f29r, f29v, f30v, f31r, f32v, f33v, f34v, f35r, f36r, f36v, f37r, f38r, f38v, f42r, f42v, f43v, f45v, f46r, f47r, f47v, f49r, f49v, f51v, f52v, f54v, f56r, f58r, f67r1, f67r2, f67v1, f68v2, f69r, f69v, f70r1, f70v2, f71r, f72r2, f73v, f75r, f76r, f77r, f78r, f78v, f79r, f81v, f85r1, f85r2, fRos, f86v3, f86v6, f88r, f89r2, f90v2, f94r, f95r1, f95v1, f99v, f101r1, f105r, f106r, f106v, f111v, f113r, f114v, f115r, f116r
 - **Aliase:** ky
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
@@ -734,12 +734,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Kurzform: dy
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.8 (H/C/F 3/3), f13r, f13v, f17v, f20v, f32v, f35v, f38v, f39r, f42v, f44r, f45v, f49v, f50v, f53v, f56v, f57v, f66r, f69r, f69v, f70r2, f72r2, f76r, f78v, f85v2, fRos, f96r, f102r2
+- **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.8 (H/C/F 3/3), f13r, f13v, f17v, f20v, f32v, f35v, f38v, f39r, f42v, f44r, f45v, f49v, f50v, f53v, f56v, f57v, f66r, f69r, f69v, f70r2, f72r2, f76r, f78v, fRos, f96r, f102r2
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** daiin (×3), o (×2), aiin (×2), otedar (×2), oldain (×1), ro (×1), chokaiin (×1), okain (×1)
-- **Rechte Nachbarn (Top 8):** s (×2), dy (×2), dal (×1), oldy (×1), ytaiin (×1), shar (×1), chekeesshy (×1), socfchees (×1)
+- **Linke Nachbarn (Top 8):** l (×4), daiin (×3), o (×2), aiin (×2), oldain (×1), ro (×1), chokaiin (×1), okain (×1)
+- **Rechte Nachbarn (Top 8):** r (×5), s (×2), dal (×1), oldy (×1), ytaiin (×1), shar (×1), chekeesshy (×1), socfchees (×1)
 
 ### Lexikoneintrag: daiin
 
@@ -750,7 +750,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch / Mischna-Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1r (P1.4–P4.25, ×6, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.1, P.10, P.13), f2v, f3r, f3v, f4r, f4v, f5r, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f31r, f31v, f32r, f32v, f33r, f33v, f34r, f34v, f35r, f35v, f36r, f36v, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v, f41r, f41v, f42r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f46v, f47r, f47v, f48r, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53v, f54r, f54v, f55r, f55v, f56r, f56v, f57r, f57v, f58r, f58v, f65v, f66r, f66v, f67r1, f67r2, f67v1, f67v2, f68r1, f68r3, f68v1, f68v2, f68v3, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f72r3, f72v2, f72v3, f73r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r (P1.4–P4.25, ×6, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.1, P.10, P.13), f2v, f3r, f3v, f4r, f4v, f5r, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f31r, f31v, f32r, f32v, f33r, f33v, f34r, f34v, f35r, f35v, f36r, f36v, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v, f41r, f41v, f42r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f46v, f47r, f47v, f48r, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53v, f54r, f54v, f55r, f55v, f56r, f56v, f57r, f57v, f58r, f58v, f65v, f66r, f66v, f67r1, f67r2, f67v1, f67v2, f68r1, f68r3, f68v1, f68v2, f68v3, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f72r3, f72v2, f72v3, f73r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -798,12 +798,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v2, f93v, f94r, f94v, f95r1, f95v1, f95v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r
+- **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v2, f93v, f94r, f94v, f95r1, f95v1, f95v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×8), qokal (×7), dar (×5), dal (×5), qokain (×5), dy (×4), chedy (×4), olky (×4)
-- **Rechte Nachbarn (Top 8):** aiin (×10), ol (×10), ar (×9), chedy (×8), shey (×7), al (×7), shedy (×6), chey (×5)
+- **Rechte Nachbarn (Top 8):** aiin (×10), ar (×9), ol (×9), chedy (×8), shey (×7), al (×7), shedy (×6), chey (×5)
 
 ### Lexikoneintrag: darom
 
@@ -878,7 +878,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Jüdisch-Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2r P.4 (H/C 2/3, Erstbeleg), f5r (P.1, P.6), f6v (P.11, P.17), f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f94v, f95r1, f95v2, f96r, f99r, f99v, f100v, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v, f115r
+- **Folio-Referenz:** f2r P.4 (H/C 2/3, Erstbeleg), f5r (P.1, P.6), f6v (P.11, P.17), f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f94v, f95r1, f95v2, f96r, f99r, f99v, f100v, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v, f115r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -974,12 +974,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Suffix-Morphem / vgl.: dy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f4v P.12 (H/C/F/U 4/4, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f33r, f34r, f34v, f37v, f39v, f40r, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f69v, f70r2, f70v2, f72v2, f79r, f85v2, fRos, f86v5, f86v6, f89r2, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r
+- **Folio-Referenz:** f4v P.12 (H/C/F/U 4/4, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f33r, f34r, f34v, f37v, f39v, f40r, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f69v, f70r2, f70v2, f72v2, f79r, fRos, f86v5, f86v6, f89r2, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** aiin (×4), al (×3), daiin (×2), dal (×2), olkaiin (×2), opokchor (×2), shol (×2), char (×1)
-- **Rechte Nachbarn (Top 8):** shy (×2), rair (×2), osain (×2), qotar (×2), otody (×1), chekeedy (×1), kam (×1), s (×1)
+- **Linke Nachbarn (Top 8):** al (×3), aiin (×3), daiin (×2), dal (×2), shol (×2), char (×1), doiir (×1), shor (×1)
+- **Rechte Nachbarn (Top 8):** shy (×2), qotar (×2), otody (×1), chekeedy (×1), kam (×1), s (×1), dy (×1), qotedy (×1)
 
 ### Lexikoneintrag: oky
 
@@ -1006,12 +1006,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Variante: al
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.11 (H/C/N 3/5, Erstbeleg), f1v P.1 (H/C/F 3/3), f3r (P.9, P.19), f4r, f4v, f6r, f7v, f13v, f15v, f17v, f18r, f20r, f21r, f22r, f23r, f23v, f24r, f25v, f26r, f30r, f30v, f32r, f32v, f34r, f34v, f35v, f37r, f39r, f39v, f40r, f40v, f41v, f42v, f43v, f44r, f44v, f45v, f47r, f48v, f50v, f54r, f55r, f55v, f58r, f58v, f66r, f67r1, f67v2, f68v1, f68v3, f69r, f70r1, f70r2, f70v2, f72r2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f94v, f95r1, f95r2, f95v1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r P3.11 (H/C/N 3/5, Erstbeleg), f1v P.1 (H/C/F 3/3), f3r (P.9, P.19), f4r, f4v, f6r, f7v, f13v, f15v, f17v, f18r, f20r, f21r, f22r, f23r, f23v, f24r, f25v, f26r, f30r, f30v, f32r, f32v, f34r, f34v, f35v, f37r, f39r, f39v, f40r, f40v, f41v, f42v, f43v, f44r, f44v, f45v, f47r, f48v, f50v, f54r, f55r, f55v, f58r, f58v, f66r, f67r1, f67v2, f68v1, f68v3, f69r, f70r1, f70r2, f70v2, f72r2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f94v, f95r1, f95r2, f95v1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
-- **Linke Nachbarn (Top 8):** ol (×14), r (×13), qokain (×13), or (×11), aiin (×11), dar (×10), qokaiin (×9), daiin (×9)
-- **Rechte Nachbarn (Top 8):** chedy (×24), shedy (×22), ol (×14), s (×13), daiin (×13), aiin (×13), ar (×12), cheey (×11)
+- **Linke Nachbarn (Top 8):** ol (×14), qokain (×13), r (×12), or (×11), aiin (×10), dar (×9), qokaiin (×9), daiin (×9)
+- **Rechte Nachbarn (Top 8):** chedy (×24), shedy (×22), ol (×14), daiin (×13), aiin (×13), s (×12), cheey (×11), sheey (×10)
 
 ### Lexikoneintrag: olom
 
@@ -1038,12 +1038,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Hebräisch
 - **Anker-Status:** Anker-Typ I
-- **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/C/F 3/3), f3r (P.9, P.15), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f45r, f46v, f48v, f50r, f50v, f51r, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f68v3, f70r2, f71v, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f83r, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f89r2, f89v1, f89v2, f90v1, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r
+- **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/C/F 3/3), f3r (P.9, P.15), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f45r, f46v, f48v, f50r, f50v, f51r, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f68v3, f70r2, f71v, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f83r, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f89r2, f89v1, f89v2, f90v1, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
-- **Linke Nachbarn (Top 8):** ar (×11), daiin (×9), s (×9), r (×7), chol (×5), aiin (×5), dal (×5), or (×5)
-- **Rechte Nachbarn (Top 8):** aiin (×58), ar (×13), ol (×11), al (×10), shedy (×10), cheey (×8), aiiin (×8), chey (×7)
+- **Linke Nachbarn (Top 8):** ar (×10), daiin (×9), s (×9), chol (×5), aiin (×5), dal (×5), or (×5), r (×5)
+- **Rechte Nachbarn (Top 8):** aiin (×55), ar (×12), ol (×11), al (×10), shedy (×10), cheey (×8), aiiin (×8), chey (×7)
 
 ### Lexikoneintrag: ot
 
@@ -1054,12 +1054,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Schwesterform: oty
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg), f43v P.7 (H/C/U 3/4), f67r1 (R.1, R.2), f69r, f76r, f80v, f85v2, fRos, f105r, f113v
+- **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg), f43v P.7 (H/C/U 3/4), f67r1 (R.1, R.2), f69r, f76r, f80v, fRos, f105r, f113v
 - **Zugehörige Regeln:** R2, R40, R43
-- **Konfidenz-Bewertung:** 5
+- **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchol (×1), otam (×1), choikhedy (×1), cheteey (×1), ol (×1), olain (×1), olky (×1), chal (×1)
-- **Rechte Nachbarn (Top 8):** edy (×2), dy (×1), ytaiin (×1), chteokeeiin (×1), dol (×1), otal (×1), shedy (×1), olkchy (×1)
+- **Rechte Nachbarn (Top 8):** dy (×1), ytaiin (×1), chteokeeiin (×1), dol (×1), otal (×1), shedy (×1), olkchy (×1), kar (×1)
 
 ### Lexikoneintrag: otan
 
@@ -1166,11 +1166,11 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** uncertain
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P1.3 (H/F 2/3, Erstbeleg), f8v (P.7, P.15), f39r P.6 (H/C/F/U 4/4), f58r, f75r, f79r, f81r, f82r, f84v, f85v2, fRos, f105r, f105v, f106v
+- **Folio-Referenz:** f8r P1.3 (H/F 2/3, Erstbeleg), f8v (P.7, P.15), f39r P.6 (H/C/F/U 4/4), f58r, f75r, f79r, f81r, f82r, f84v, fRos, f105r, f105v, f106v
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** chor (×2), sheey (×2), dy (×2), shy (×1), chotain (×1), shdalo (×1), ote (×1), dalkeeey (×1)
+- **Linke Nachbarn (Top 8):** chor (×2), sheey (×2), shy (×1), chotain (×1), shdalo (×1), ote (×1), dalkeeey (×1), chety (×1)
 - **Rechte Nachbarn (Top 8):** chodaiin (×1), y (×1), shey (×1), lor (×1)
 
 ### Lexikoneintrag: s
@@ -1182,12 +1182,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2, P.8), f2v P.5 (H/C/U 3/4), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f9r, f11r, f11v, f13r, f14r, f15r, f15v, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f29v, f31r, f31v, f32v, f33r, f34v, f35r, f35v, f36r, f36v, f37v, f38v, f41v, f42r, f42v, f45v, f46r, f49v, f51r, f51v, f52r, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f75v, f76r, f76v, f77r, f78r, f78v, f80r, f84v, f85v2, fRos, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v2, f104r, f104v, f105v, f112r, f113r, f114r, f116r
+- **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2, P.8), f2v P.5 (H/C/U 3/4), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f9r, f11r, f11v, f13r, f14r, f15r, f15v, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f29v, f31r, f31v, f32v, f33r, f34v, f35r, f35v, f36r, f36v, f37v, f38v, f41v, f42r, f42v, f45v, f46r, f49v, f51r, f51v, f52r, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f75v, f76r, f76v, f77r, f78r, f78v, f80r, f84v, fRos, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v2, f104r, f104v, f105v, f112r, f113r, f114r, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
-- **Linke Nachbarn (Top 8):** ol (×13), daiin (×7), dal (×6), al (×6), cthy (×5), chy (×4), chol (×3), cho (×3)
-- **Rechte Nachbarn (Top 8):** aiin (×38), ar (×10), al (×10), or (×9), y (×7), chol (×6), ain (×5), cheol (×4)
+- **Linke Nachbarn (Top 8):** ol (×12), daiin (×7), dal (×6), al (×6), cthy (×5), chy (×4), chol (×3), cho (×3)
+- **Rechte Nachbarn (Top 8):** aiin (×38), ar (×9), or (×9), al (×9), y (×7), chol (×6), ain (×5), cheol (×4)
 
 ### Lexikoneintrag: sair
 
@@ -1198,12 +1198,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** pharmakologisch
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.5 (C/F/N/X/U 5/6, Erstbeleg), f8r P3.19 (H/C/F 3/3), f26v (P.1, P.7), f31v, f34r, f66r, f68v1, f76v, f85r1, f85v2, fRos, f86v5, f86v6, f89v1, f89v2, f104v, f106v, f107r, f108v, f111v, f114r
+- **Folio-Referenz:** f1r P1.5 (C/F/N/X/U 5/6, Erstbeleg), f8r P3.19 (H/C/F 3/3), f26v (P.1, P.7), f31v, f34r, f66r, f68v1, f76v, f85r1, fRos, f86v5, f86v6, f89v1, f89v2, f104v, f106v, f107r, f108v, f111v, f114r
 - **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chey (×2), pcheety (×1), chy (×1), okchey (×1), okey (×1), olalaiin (×1), qokeedy (×1), saltedy (×1)
-- **Rechte Nachbarn (Top 8):** shedy (×2), ol (×2), ogam (×2), y (×1), cheain (×1), chees (×1), okees (×1), chekar (×1)
+- **Rechte Nachbarn (Top 8):** shedy (×2), ol (×2), y (×1), cheain (×1), chees (×1), okees (×1), chekar (×1), chkain (×1)
 
 ### Lexikoneintrag: sam
 
@@ -1406,12 +1406,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Kurzform: sheol
 - **Sprachschicht:** Jüdisch-Aramäisch (Sprache A)
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P1.1, P2.7, P3.18, Erstbeleg), f1v (P.5–P.9, ×4), f2r (P.8, P.10), f2v, f3r, f3v, f4r, f5v, f6r, f7r, f7v, f8r, f8v, f9r, f9v, f11v, f13r, f13v, f15v, f17r, f17v, f20r, f20v, f21r, f22r, f22v, f23v, f24v, f25v, f27r, f27v, f28r, f33v, f35r, f35v, f37r, f39r, f40v, f42r, f42v, f43r, f44r, f44v, f46r, f47r, f47v, f48r, f49r, f49v, f51r, f53v, f56r, f56v, f58r, f58v, f66r, f68v3, f69r, f70r2, f70v1, f72r1, f72v2, f72v3, f76r, f77r, f78v, f79r, f80v, f81r, f81v, f82v, f83r, f83v, f84r, f85v2, fRos, f86v3, f86v6, f87r, f89r2, f89v1, f90v1, f93r, f93v, f95r2, f99v, f100r, f101r1, f101v2, f102r1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f113r, f114r
+- **Folio-Referenz:** f1r (P1.1, P2.7, P3.18, Erstbeleg), f1v (P.5–P.9, ×4), f2r (P.8, P.10), f2v, f3r, f3v, f4r, f5v, f6r, f7r, f7v, f8r, f8v, f9r, f9v, f11v, f13r, f13v, f15v, f17r, f17v, f20r, f20v, f21r, f22r, f22v, f23v, f24v, f25v, f27r, f27v, f28r, f33v, f35r, f35v, f37r, f39r, f40v, f42r, f42v, f43r, f44r, f44v, f46r, f47r, f47v, f48r, f49r, f49v, f51r, f53v, f56r, f56v, f58r, f58v, f66r, f68v3, f69r, f70r2, f70v1, f72r1, f72v2, f72v3, f76r, f77r, f78v, f79r, f80v, f81r, f81v, f82v, f83r, f83v, f84r, fRos, f86v3, f86v6, f87r, f89r2, f89v1, f90v1, f93r, f93v, f95r2, f99v, f100r, f101r1, f101v2, f102r1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f113r, f114r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×8), sho (×5), shor (×5), shol (×5), daiin (×5), dar (×4), kchol (×3), okol (×2)
-- **Rechte Nachbarn (Top 8):** daiin (×11), shol (×5), dy (×5), kol (×4), chol (×4), okal (×3), cthy (×3), qokol (×3)
+- **Rechte Nachbarn (Top 8):** daiin (×11), shol (×5), dy (×5), kol (×4), chol (×4), cthy (×3), qokol (×3), sain (×3)
 
 ### Lexikoneintrag: shor
 
@@ -1770,7 +1770,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f31v, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f75r, f82v, f83v, f85r1, f85r2, f85v2, fRos, f86v3, f86v6, f87v, f88v, f89r2, f89v2, f90r1, f93v, f100v, f101v2, f102v1, f103r, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v
+- **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f31v, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f75r, f82v, f83v, f85r1, f85r2, fRos, f86v3, f86v6, f87v, f88v, f89r2, f89v2, f90r1, f93v, f100v, f101v2, f102v1, f103r, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -2298,7 +2298,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26r (P.2, P.7, Erstbeleg), f26v (P.2, P.3, P.6), f31r (P.4, P.7, P.14), f31v, f32r, f33v, f34r, f34v, f39r, f39v, f40r, f40v, f41r, f41v, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f55v, f57r, f65v, f66r, f66v, f68r3, f68v3, f70r2, f70v2, f72r3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f89r1, f94r, f94v, f95r1, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f26r (P.2, P.7, Erstbeleg), f26v (P.2, P.3, P.6), f31r (P.4, P.7, P.14), f31v, f32r, f33v, f34r, f34v, f39r, f39v, f40r, f40v, f41r, f41v, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f55v, f57r, f65v, f66r, f66v, f68r3, f68v3, f70r2, f70v2, f72r3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f89r1, f94r, f94v, f95r1, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Aliase:** kedy
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
@@ -2677,8 +2677,8 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** chy (×1), ar (×1), char (×1), o (×1), otchedy (×1), qooldy (×1), daiin (×1), shedy (×1)
-- **Rechte Nachbarn (Top 8):** daiin (×1), daiiin (×1), os (×1), qotol (×1), saiin (×1), chol (×1), ykees (×1), lchedy (×1)
+- **Linke Nachbarn (Top 8):** daiin (×2), chy (×1), ar (×1), char (×1), o (×1), otchedy (×1), qooldy (×1), shedy (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×1), daiiin (×1), os (×1), chtol (×1), qotol (×1), saiin (×1), chol (×1), ykees (×1)
 
 ### Lexikoneintrag: chykar
 
@@ -3034,8 +3034,8 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** A (A-dominant)
-- **Linke Nachbarn (Top 8):** chey (×1), shaiin (×1), ky (×1)
-- **Rechte Nachbarn (Top 8):** soocth (×1), ram (×1), dar (×1), ykar (×1)
+- **Linke Nachbarn (Top 8):** chey (×1), otchy (×1), shaiin (×1), ky (×1)
+- **Rechte Nachbarn (Top 8):** soocth (×1), ram (×1), yko (×1), dar (×1), ykar (×1)
 
 ### Lexikoneintrag: cthodoaly
 
@@ -3085,8 +3085,8 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** chol (×8), daiin (×8), chor (×3), far (×1), cham (×1), shol (×1), qotaiin (×1), ytcho (×1)
-- **Rechte Nachbarn (Top 8):** daiin (×6), chol (×4), otol (×2), shor (×2), dy (×2), s (×2), shol (×1), chody (×1)
+- **Linke Nachbarn (Top 8):** chol (×8), daiin (×7), chor (×3), far (×1), cham (×1), shol (×1), qotaiin (×1), ytcho (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×6), chol (×4), otol (×2), shor (×2), dy (×2), shol (×1), chody (×1), daimm (×1)
 
 ### Lexikoneintrag: cthom
 
@@ -3762,12 +3762,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Vollform: ar
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f58r P.25 (H/F 2/2), f67v2 (C.4b, R.7), f68v3, f69v, f70r2, f85v2, fRos, f86v5, f93r, f94r, f112r, f112v, f114r
+- **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f58r P.25 (H/F 2/2), f67v2 (C.4b, R.7), f68v3, f69v, f70r2, fRos, f86v5, f93r, f94r, f112r, f112v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** otodr (×2), oaiin (×1), ofalaiin (×1), chedal (×1), s (×1), otalaiin (×1), saiin (×1), aim (×1)
-- **Rechte Nachbarn (Top 8):** ar (×3), al (×2), aiin (×2), olsy (×1), cheekey (×1), ykaly (×1), ykeol (×1), alys (×1)
+- **Linke Nachbarn (Top 8):** oaiin (×1), ofalaiin (×1), chedal (×1), s (×1), otalaiin (×1), saiin (×1), aim (×1), dar (×1)
+- **Rechte Nachbarn (Top 8):** al (×2), ar (×2), aiin (×2), olsy (×1), cheekey (×1), ykaly (×1), ykeol (×1), alys (×1)
 
 ### Lexikoneintrag: ochey
 
@@ -3881,12 +3881,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f81r, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f89v1, f89v2, f95v1, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f81r, fRos, f86v3, f86v4, f86v5, f86v6, f89v1, f89v2, f95v1, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
-- **Linke Nachbarn (Top 8):** ar (×4), s (×3), chol (×2), okaiin (×2), shey (×2), odsheedy (×2), otar (×2), yky (×2)
-- **Rechte Nachbarn (Top 8):** okal (×4), shey (×4), or (×3), ytaiin (×2), okchdy (×2), olkaiin (×2), okedal (×2), alo (×2)
+- **Linke Nachbarn (Top 8):** chol (×2), okaiin (×2), shey (×2), s (×2), aiin (×2), al (×2), ar (×2), cheas (×1)
+- **Rechte Nachbarn (Top 8):** shey (×4), okal (×3), ytaiin (×2), or (×2), chodain (×1), chol (×1), kchey (×1), odaiin (×1)
 
 ### Lexikoneintrag: odain
 
@@ -3915,12 +3915,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Erweiterung: odaldy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f4r P.10 (H/C/F 3/3, Erstbeleg), f23r P.10 (H/C/F 3/3), f39r P.9 (H/C/F/U 4/4), f45v, f48r, f67r2, f77v, f85v2, fRos, f87v, f89v1, f105r, f105v, f106v, f113v
+- **Folio-Referenz:** f4r P.10 (H/C/F 3/3, Erstbeleg), f23r P.10 (H/C/F 3/3), f39r P.9 (H/C/F/U 4/4), f45v, f48r, f67r2, f77v, fRos, f87v, f89v1, f105r, f105v, f106v, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** oteedaiin (×2), yteain (×1), shol (×1), ykcheor (×1), dol (×1), oear (×1), qotol (×1), qok (×1)
-- **Rechte Nachbarn (Top 8):** chal (×2), chy (×2), shor (×1), qokaiin (×1), sho (×1), qotar (×1), lseeey (×1), shoky (×1)
+- **Linke Nachbarn (Top 8):** yteain (×1), shol (×1), ykcheor (×1), dol (×1), oear (×1), qotol (×1), qok (×1), ykeey (×1)
+- **Rechte Nachbarn (Top 8):** chal (×2), shor (×1), qokaiin (×1), sho (×1), qotar (×1), lseeey (×1), shoky (×1), oiir (×1)
 
 ### Lexikoneintrag: odaldy
 
@@ -4068,13 +4068,13 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.4 (C/D/F/U 4/6, Erstbeleg), f4r P.4 (H/D/F 3/4), f6r P.7 (H/F 2/3), f15r, f15v, f16v, f17r, f17v, f21r, f23r, f23v, f24v, f29v, f31r, f33r, f33v, f34r, f36r, f36v, f37r, f38r, f39v, f40r, f40v, f44v, f45r, f46v, f47r, f50v, f52v, f54v, f55r, f55v, f56r, f58r, f66r, f66v, f68r1, f69r, f70r2, f71v, f72r1, f72r2, f72r3, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82v, f83v, f84r, f84v, f85r1, f85v2, fRos, f86v5, f86v6, f88r, f88v, f89r1, f89v1, f89v2, f90r2, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v
+- **Folio-Referenz:** f1r P1.4 (C/D/F/U 4/6, Erstbeleg), f4r P.4 (H/D/F 3/4), f6r P.7 (H/F 2/3), f15r, f15v, f16v, f17r, f17v, f21r, f23r, f23v, f24v, f29v, f31r, f33r, f33v, f34r, f36r, f36v, f37r, f38r, f39v, f40r, f40v, f44v, f45r, f46v, f47r, f50v, f52v, f54v, f55r, f55v, f56r, f58r, f66r, f66v, f68r1, f69r, f70r2, f71v, f72r1, f72r2, f72r3, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82v, f83v, f84r, f84v, f85r1, fRos, f86v5, f86v6, f88r, f88v, f89r1, f89v1, f89v2, f90r2, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v
 - **Aliase:** okain
 - **Zugehörige Regeln:** R2, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** aiin (×9), daiin (×8), okaiin (×6), ol (×6), chey (×5), qokain (×4), ain (×3), okal (×3)
-- **Rechte Nachbarn (Top 8):** otaiin (×7), chckhy (×7), okaiin (×6), shedy (×5), daiin (×4), chedy (×4), ol (×4), cthy (×3)
+- **Rechte Nachbarn (Top 8):** otaiin (×7), chckhy (×7), okaiin (×6), shedy (×5), chedy (×4), ol (×4), cthy (×3), chol (×3)
 
 ### Lexikoneintrag: okaiir
 
@@ -4103,12 +4103,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39v, f40r, f40v, f41v, f46r, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, f85v2, fRos, f86v4, f86v5, f86v6, f89v1, f90r2, f94r, f94v, f95r2, f95v2, f99v, f101r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r
+- **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39v, f40r, f40v, f41v, f46r, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, fRos, f86v4, f86v5, f86v6, f89v1, f90r2, f94r, f94v, f95r2, f95v2, f99v, f101r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** aiin (×9), qokaiin (×5), odaiin (×4), shol (×3), al (×3), qokain (×3), okaiin (×3), daiin (×2)
-- **Rechte Nachbarn (Top 8):** chedy (×8), ol (×4), dar (×3), okair (×3), chol (×3), dy (×3), chey (×3), ar (×3)
+- **Linke Nachbarn (Top 8):** aiin (×9), qokaiin (×5), odaiin (×3), qokain (×3), okaiin (×3), shol (×2), daiin (×2), shody (×2)
+- **Rechte Nachbarn (Top 8):** chedy (×8), dar (×3), okair (×3), chol (×3), dy (×3), chey (×3), ar (×3), dal (×3)
 
 ### Lexikoneintrag: okam
 
@@ -4137,12 +4137,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** k-Infix-Lesart (parallel okaiin)
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f8r P3.18 (H/C/F 3/3, Erstbeleg), f17v P.10 (H/F 2/3), f23r P.7 (H/C/F 3/3), f33v, f39v, f40r, f40v, f43v, f48v, f50r, f50v, f55r, f55v, f56r, f58r, f58v, f66r, f67r2, f67v2, f69r, f69v, f70r2, f72r2, f72r3, f75r, f75v, f76r, f76v, f78r, f78v, f79v, f80r, f80v, f81r, f82r, f82v, f84v, f85r1, f85v2, fRos, f86v5, f86v6, f89r2, f89v1, f89v2, f90r1, f94r, f95r1, f95r2, f95v2, f99r, f100v, f102v2, f104r, f105r, f106v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115v, f116r
+- **Folio-Referenz:** f8r P3.18 (H/C/F 3/3, Erstbeleg), f17v P.10 (H/F 2/3), f23r P.7 (H/C/F 3/3), f33v, f39v, f40r, f40v, f43v, f48v, f50r, f50v, f55r, f55v, f56r, f58r, f58v, f66r, f67r2, f67v2, f69r, f69v, f70r2, f72r2, f72r3, f75r, f75v, f76r, f76v, f78r, f78v, f79v, f80r, f80v, f81r, f82r, f82v, f84v, f85r1, fRos, f86v5, f86v6, f89r2, f89v1, f89v2, f90r1, f94r, f95r1, f95r2, f95v2, f99r, f100v, f102v2, f104r, f105r, f106v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** qokar (×6), aiin (×5), daiin (×5), chedy (×4), qokedy (×3), shedy (×3), otain (×3), ar (×2)
-- **Rechte Nachbarn (Top 8):** ar (×14), chdy (×5), ol (×5), okedy (×4), otar (×3), shedy (×3), or (×3), al (×3)
+- **Linke Nachbarn (Top 8):** qokar (×6), daiin (×5), chedy (×4), aiin (×4), qokedy (×3), shedy (×3), otain (×3), ar (×2)
+- **Rechte Nachbarn (Top 8):** ar (×14), chdy (×5), ol (×5), okedy (×4), otar (×3), shedy (×3), al (×3), okol (×2)
 
 ### Lexikoneintrag: okchain
 
@@ -4273,7 +4273,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f14r, f14v, f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v3, f70r1, f76r, f79v, f85r1, f85v2, fRos, f94v, f102v1, f111r, f113v, f115r
+- **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f14r, f14v, f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v3, f70r1, f76r, f79v, f85r1, fRos, f94v, f102v1, f111r, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
@@ -4391,12 +4391,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f6v P.4 (H/C/D/F/U 5/5, Erstbeleg), f39v P.4 (H/C/F/U 4/4), f69r (R.10, R.11), f69v, f70v2, f71r, f85v2, fRos, f101v2, f102r2, f102v1, f102v2, f112r, f114r
+- **Folio-Referenz:** f6v P.4 (H/C/D/F/U 5/5, Erstbeleg), f39v P.4 (H/C/F/U 4/4), f69r (R.10, R.11), f69v, f70v2, f71r, fRos, f101v2, f102r2, f102v1, f102v2, f112r, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** okedar (×2), dey (×1), aiin (×1), al (×1), chey (×1), olkeeody (×1), chekal (×1), olor (×1)
-- **Rechte Nachbarn (Top 8):** okair (×2), ytody (×1), chodal (×1), otedy (×1), cheody (×1), dal (×1), okchedy (×1), eeedy (×1)
+- **Linke Nachbarn (Top 8):** dey (×1), aiin (×1), al (×1), chey (×1), olkeeody (×1), chekal (×1), olor (×1), cthy (×1)
+- **Rechte Nachbarn (Top 8):** ytody (×1), chodal (×1), otedy (×1), cheody (×1), dal (×1), okchedy (×1), eeedy (×1), chody (×1)
 
 ### Lexikoneintrag: okoiin
 
@@ -4442,12 +4442,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Variante: okeor
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f76v, f85v2, fRos, f89r1, f89v2, f93r, f99r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f115v
+- **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f76v, fRos, f89r1, f89v2, f93r, f99r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** aiin (×2), daiin (×2), cheol (×2), okod (×2), okchor (×1), dam (×1), cthy (×1), oir (×1)
-- **Rechte Nachbarn (Top 8):** chey (×2), or (×2), air (×2), okeo (×2), olytol (×1), oty (×1), choor (×1), shy (×1)
+- **Linke Nachbarn (Top 8):** aiin (×2), daiin (×2), cheol (×2), okchor (×1), dam (×1), cthy (×1), oir (×1), oly (×1)
+- **Rechte Nachbarn (Top 8):** chey (×2), or (×2), air (×2), olytol (×1), oty (×1), choor (×1), shy (×1), chor (×1)
 
 ### Lexikoneintrag: okorory
 
@@ -4680,12 +4680,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Parallelform: otorchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, f85v2, fRos, f86v4, f86v5, f86v6, f88v, f89v1, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, fRos, f86v4, f86v5, f86v6, f88v, f89v1, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** aiin (×8), otar (×4), qokain (×4), okar (×3), otaiin (×3), ar (×3), cheol (×3), chedy (×3)
-- **Rechte Nachbarn (Top 8):** ar (×12), chedy (×6), ol (×6), otar (×4), aiin (×4), dar (×3), am (×3), otam (×3)
+- **Linke Nachbarn (Top 8):** aiin (×8), qokain (×4), okar (×3), otar (×3), otaiin (×3), ar (×3), cheol (×3), chedy (×3)
+- **Rechte Nachbarn (Top 8):** ar (×11), chedy (×6), ol (×6), aiin (×4), otar (×3), dar (×3), am (×3), otam (×3)
 
 ### Lexikoneintrag: otoaiin
 
@@ -4714,12 +4714,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** alt. Lesart ot+ol (Zeichen über/betreffend) nicht ausgeschlossen, aber nachrangig
 - **Sprachschicht:** Mischna-Hebräisch / Aramäisch
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44v, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75r, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85r1, f85v2, fRos, f86v5, f86v6, f87v, f88v, f89r2, f89v2, f90v1, f93r, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v
+- **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44v, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75r, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85r1, fRos, f86v5, f86v6, f87v, f88v, f89r2, f89v2, f90v1, f93r, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
-- **Linke Nachbarn (Top 8):** cthor (×2), cthol (×2), chckhy (×2), shedy (×2), ol (×2), okche (×2), chockhy (×2), okaor (×1)
-- **Rechte Nachbarn (Top 8):** chol (×7), daiin (×6), chedy (×5), oty (×4), choky (×2), al (×2), teol (×2), ary (×2)
+- **Linke Nachbarn (Top 8):** cthor (×2), cthol (×2), chckhy (×2), shedy (×2), ol (×2), chockhy (×2), okaor (×1), shees (×1)
+- **Rechte Nachbarn (Top 8):** chol (×7), daiin (×6), chedy (×5), oty (×4), choky (×2), al (×2), teol (×2), sheey (×2)
 
 ### Lexikoneintrag: otoldy
 
@@ -4781,11 +4781,11 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f33v P.6 (H/C/F/U 4/4), f39r P.4 (H/C/F/U 4/4), f40r, f46v, f48r, f50r, f50v, f70v1, f72r3, f72v3, f75r, f76r, f77r, f79r, f84r, f85v2, fRos, f86v6, f88v, f89v1, f94r, f95v2, f99r, f99v, f101r1, f102r1, f102r2, f103v, f106r, f106v, f107v, f108v, f111v, f112r, f112v, f113v, f114v
+- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f33v P.6 (H/C/F/U 4/4), f39r P.4 (H/C/F/U 4/4), f40r, f46v, f48r, f50r, f50v, f70v1, f72r3, f72v3, f75r, f76r, f77r, f79r, f84r, fRos, f86v6, f88v, f89v1, f94r, f95v2, f99r, f99v, f101r1, f102r1, f102r2, f103v, f106r, f106v, f107v, f108v, f111v, f112r, f112v, f113v, f114v
 - **Zugehörige Regeln:** R2, R8, R41, R43, R61
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** ol (×5), chedy (×2), aiin (×2), olkoai (×2), qor (×1), dar (×1), chdy (×1), ykeeody (×1)
+- **Linke Nachbarn (Top 8):** ol (×5), chedy (×2), aiin (×2), qor (×1), dar (×1), chdy (×1), ykeeody (×1), dair (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×2), or (×2), cheody (×2), chol (×2), opydm (×1), okar (×1), qotedy (×1), opaldy (×1)
 
 ### Lexikoneintrag: olchdaiin
@@ -5767,12 +5767,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** astronomisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f75v, f77r, f78v, f79v, f85v2, fRos, f86v3, f107r, f112r, f112v, f115v, f116r
+- **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f75v, f77r, f78v, f79v, fRos, f86v3, f107r, f112r, f112v, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** shey (×3), ar (×2), cheey (×2), qokol (×1), qokshe (×1), daiin (×1), lchar (×1), olchedy (×1)
-- **Rechte Nachbarn (Top 8):** aiin (×4), cheey (×2), chey (×2), oiin (×2), olaiin (×1), cfhar (×1), chain (×1), chol (×1)
+- **Linke Nachbarn (Top 8):** shey (×3), cheey (×2), qokol (×1), qokshe (×1), daiin (×1), lchar (×1), olchedy (×1), da (×1)
+- **Rechte Nachbarn (Top 8):** aiin (×3), cheey (×2), chey (×2), oiin (×2), olaiin (×1), cfhar (×1), chain (×1), chol (×1)
 
 ### Lexikoneintrag: qoschodam
 
@@ -6090,12 +6090,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P4.22 (H/C/F/N/U 5/5, Erstbeleg), f2r P.8 (H/C/F 3/3), f4v P.3 (H/C/F/U 4/4), f8v, f9r, f13r, f18r, f23r, f29v, f36r, f37r, f42r, f44v, f85v2, fRos, f104v, f106r, f107r, f107v, f111v
+- **Folio-Referenz:** f1r P4.22 (H/C/F/N/U 5/5, Erstbeleg), f2r P.8 (H/C/F 3/3), f4v P.3 (H/C/F/U 4/4), f8v, f9r, f13r, f18r, f23r, f29v, f36r, f37r, f42r, f44v, fRos, f104v, f106r, f107r, f107v, f111v
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** chaiin (×3), oked (×2), cpho (×1), kydain (×1), shor (×1), dchor (×1), oshor (×1), or (×1)
-- **Rechte Nachbarn (Top 8):** cthy (×2), or (×2), shokcheey (×1), qoy (×1), daiin (×1), dolar (×1), otar (×1), oeees (×1)
+- **Linke Nachbarn (Top 8):** chaiin (×3), cpho (×1), kydain (×1), shor (×1), dchor (×1), oshor (×1), or (×1), olchar (×1)
+- **Rechte Nachbarn (Top 8):** cthy (×2), shokcheey (×1), qoy (×1), daiin (×1), dolar (×1), otar (×1), oeees (×1), cthor (×1)
 
 ### Lexikoneintrag: shar
 
@@ -6107,12 +6107,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Variante: shear
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r P1.2 (H/C/N 3/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f4v P.12 (H/C/F/U 4/4), f9r, f32v, f45r, f52r, f55r, f58r, f58v, f77v, f79r, f80r, f80v, f82v, f85v2, fRos, f86v4, f86v5, f89r1, f95v2, f103r, f103v, f104r, f106v, f107r, f111r, f111v, f113r, f116r
+- **Folio-Referenz:** f1r P1.2 (H/C/N 3/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f4v P.12 (H/C/F/U 4/4), f9r, f32v, f45r, f52r, f55r, f58r, f58v, f77v, f79r, f80r, f80v, f82v, fRos, f86v4, f86v5, f89r1, f95v2, f103r, f103v, f104r, f106v, f107r, f111r, f111v, f113r, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** shar (×2), okar (×2), qoar (×2), chtaiin (×1), keey (×1), cfhodoral (×1), told (×1), d (×1)
-- **Rechte Nachbarn (Top 8):** shar (×2), okaiin (×2), are (×1), shkaiin (×1), char (×1), sy (×1), ytshy (×1), yky (×1)
+- **Linke Nachbarn (Top 8):** shar (×2), qoar (×2), chtaiin (×1), keey (×1), cfhodoral (×1), told (×1), d (×1), okaiin (×1)
+- **Rechte Nachbarn (Top 8):** shar (×2), are (×1), shkaiin (×1), char (×1), sy (×1), ytshy (×1), yky (×1), qofy (×1)
 
 ### Lexikoneintrag: shcthy
 
@@ -6311,7 +6311,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f26r (P.5, P.8, Erstbeleg), f26v (P.1, P.6), f31r P.8 (H/C/F 3/3), f33r, f34r, f34v, f39r, f39v, f41r, f43r, f43v, f46r, f46v, f48v, f58r, f65v, f66r, f70r2, f72v1, f72v3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, f85v2, fRos, f86v3, f86v4, f86v5, f86v6, f88v, f95v1, f95v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
+- **Folio-Referenz:** f26r (P.5, P.8, Erstbeleg), f26v (P.1, P.6), f31r P.8 (H/C/F 3/3), f33r, f34r, f34v, f39r, f39v, f41r, f43r, f43v, f46r, f46v, f48v, f58r, f65v, f66r, f70r2, f72v1, f72v3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f88v, f95v1, f95v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
@@ -7519,12 +7519,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg), f34r P.2 (H/C/F 3/3), f36v P.2 (H/C/F 3/3), f48v, f58r, f70r1, f70r2, f81r, f85r1, f85v2, fRos, f86v3, f86v5, f86v6, f94v, f106v, f107r, f107v, f114v, f115r, f115v
+- **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg), f34r P.2 (H/C/F 3/3), f36v P.2 (H/C/F 3/3), f48v, f58r, f70r1, f70r2, f81r, f85r1, fRos, f86v3, f86v5, f86v6, f94v, f106v, f107r, f107v, f114v, f115r, f115v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** otar (×2), cheolky (×2), ytor (×1), qotor (×1), ok (×1), ytal (×1), dcholy (×1), okchody (×1)
-- **Rechte Nachbarn (Top 8):** chedy (×2), ytory (×2), qokeol (×2), aiin (×2), ytchor (×1), sheody (×1), ochor (×1), olchokal (×1)
+- **Linke Nachbarn (Top 8):** otar (×2), ytor (×1), qotor (×1), ok (×1), ytal (×1), dcholy (×1), okchody (×1), ytory (×1)
+- **Rechte Nachbarn (Top 8):** chedy (×2), ytory (×2), aiin (×2), ytchor (×1), sheody (×1), ochor (×1), olchokal (×1), sheear (×1)
 
 ### Lexikoneintrag: ytchar
 
@@ -8112,11 +8112,11 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f34r P.14 (H/C/F 3/3), f41r P.3 (H/C/F/G 4/4), f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, f85v2, fRos, f89r1, f106v
+- **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f34r P.14 (H/C/F 3/3), f41r P.3 (H/C/F/G 4/4), f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, fRos, f89r1, f106v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** cheky (×2), chedy (×2), opeol (×2), rokyd (×1), aiiin (×1), dalteoshy (×1), qokchain (×1), dy (×1)
+- **Linke Nachbarn (Top 8):** cheky (×2), chedy (×2), rokyd (×1), aiiin (×1), dalteoshy (×1), qokchain (×1), dy (×1), alol (×1)
 - **Rechte Nachbarn (Top 8):** cheody (×1), sheet (×1), otchol (×1), okeeor (×1), cheom (×1), ar (×1), dalychs (×1), daiin (×1)
 
 ### Lexikoneintrag: doiir
@@ -8315,12 +8315,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f43v, f72r3, f72v2, f76r, f80r, f85r1, f85r2, f85v2, fRos, f86v4, f86v5, f86v6, f88v, f99r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107v, f111r, f112v, f113v
+- **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f43v, f72r3, f72v2, f76r, f80r, f85r1, f85r2, fRos, f86v4, f86v5, f86v6, f88v, f99r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107v, f111r, f112v, f113v
 - **Zugehörige Regeln:** R2, R8, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (B-dominant)
-- **Linke Nachbarn (Top 8):** dol (×2), o (×2), ytchas (×1), oeor (×1), cheos (×1), qoear (×1), sar (×1), kar (×1)
-- **Rechte Nachbarn (Top 8):** chor (×2), okeady (×2), chkar (×1), tchar (×1), okeo (×1), cheam (×1), odain (×1), am (×1)
+- **Linke Nachbarn (Top 8):** dol (×2), ytchas (×1), oeor (×1), cheos (×1), qoear (×1), sar (×1), kar (×1), qokaiin (×1)
+- **Rechte Nachbarn (Top 8):** chor (×2), chkar (×1), tchar (×1), okeo (×1), cheam (×1), odain (×1), am (×1), octheol (×1)
 
 ### Lexikoneintrag: orair
 
@@ -8349,12 +8349,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Vollform: qokoral
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f36r P.2 (H/C/F 3/3, Erstbeleg), f77r X.6 (H/V/U 3/3), f82v P.29 (H/C/F/V 4/4), f85v2, fRos, f88r, f96v, f105r, f105v
+- **Folio-Referenz:** f36r P.2 (H/C/F 3/3, Erstbeleg), f77r X.6 (H/V/U 3/3), f82v P.29 (H/C/F/V 4/4), fRos, f88r, f96v, f105r, f105v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** aiir (×2), s (×1), shty (×1), ctheor (×1), lteody (×1), oteedy (×1), al (×1), oto (×1)
-- **Rechte Nachbarn (Top 8):** r (×2), shor (×1), chor (×1), kechdy (×1), odam (×1)
+- **Linke Nachbarn (Top 8):** s (×1), shty (×1), ctheor (×1), lteody (×1), oteedy (×1), al (×1), oto (×1), aiir (×1)
+- **Rechte Nachbarn (Top 8):** shor (×1), chor (×1), kechdy (×1), odam (×1), r (×1)
 
 ### Lexikoneintrag: orchaiin
 
@@ -8689,12 +8689,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f2v P.3 (H/C/F/U 4/4, Erstbeleg), f5r P.3 (H/C/F 3/3), f6v P.1 (H/C/D/F/U 5/5), f7r, f9v, f10r, f13v, f14v, f15v, f17r, f18v, f19r, f19v, f20r, f20v, f21v, f22r, f22v, f23r, f27v, f32v, f44r, f44v, f56r, f58r, f68v1, f69v, f70v2, f71v, f72r3, f76r, f76v, f84r, f85r1, f85v2, fRos, f94v, f103r, f104r, f105v, f107r
+- **Folio-Referenz:** f2v P.3 (H/C/F/U 4/4, Erstbeleg), f5r P.3 (H/C/F 3/3), f6v P.1 (H/C/D/F/U 5/5), f7r, f9v, f10r, f13v, f14v, f15v, f17r, f18v, f19r, f19v, f20r, f20v, f21v, f22r, f22v, f23r, f27v, f32v, f44r, f44v, f56r, f58r, f68v1, f69v, f70v2, f71v, f72r3, f76r, f76v, f84r, f85r1, fRos, f94v, f103r, f104r, f105v, f107r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** cthy (×2), ol (×2), otar (×2), qotedy (×2), char (×1), kchey (×1), dain (×1), qotor (×1)
-- **Rechte Nachbarn (Top 8):** daiin (×3), tchy (×3), otoraiin (×2), chor (×1), qotchody (×1), cheody (×1), cthodyko (×1), kchod (×1)
+- **Linke Nachbarn (Top 8):** cthy (×2), ol (×2), otar (×2), char (×1), kchey (×1), dain (×1), qotor (×1), chtoiin (×1)
+- **Rechte Nachbarn (Top 8):** daiin (×3), tchy (×3), chor (×1), qotchody (×1), cheody (×1), cthod (×1), kchod (×1), octhos (×1)
 
 ### Lexikoneintrag: oteol
 
@@ -9385,7 +9385,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** Alternativlesung: aiin
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f3v P.14 (H/C/F/U 4/4), f5v, f7r, f7v, f8r, f8v, f9v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v4, f87v, f88v, f89r1, f89v1, f89v2, f93r, f95v2, f101v2, f102r1, f107v, f108r, f108v, f111r, f111v, f112v, f114r
+- **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f3v P.14 (H/C/F/U 4/4), f5v, f7r, f7v, f8r, f8v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v4, f87v, f88v, f89r1, f89v1, f89v2, f93r, f95v2, f101v2, f102r1, f107v, f108r, f108v, f111r, f111v, f112v, f114r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
@@ -9487,12 +9487,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Linguistischer Kontext:** medizinisch
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
-- **Folio-Referenz:** f42r P1.5 (H/C/F 3/3, Erstbeleg), f75r P.1 (H/C/F 3/4), f78r P.24 (H/C/F/V 4/4), f85v2, fRos, f95r2, f104r, f105r
+- **Folio-Referenz:** f42r P1.5 (H/C/F 3/3, Erstbeleg), f75r P.1 (H/C/F 3/4), f78r P.24 (H/C/F/V 4/4), fRos, f95r2, f104r, f105r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB (A-dominant)
-- **Linke Nachbarn (Top 8):** okchdy (×2), chy (×1), kchedy (×1), shey (×1), qopchdy (×1), cheokeey (×1), cheol (×1)
-- **Rechte Nachbarn (Top 8):** drain (×2), okeey (×1), or (×1), opair (×1)
+- **Linke Nachbarn (Top 8):** chy (×1), kchedy (×1), shey (×1), qopchdy (×1), cheokeey (×1), cheol (×1), okchdy (×1)
+- **Rechte Nachbarn (Top 8):** okeey (×1), or (×1), opair (×1), drain (×1)
 
 ### Lexikoneintrag: keey
 
@@ -9890,7 +9890,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** qo- = וְ (Vav conjunctive), nur Sprache B in Quires A+B
 - **Formale Syntax und Bedingung:** ^qo- (Verbundpräfix) im Regelfall ausschließlich in Spr. B; Spr. A Quire A: im Regelfall absent (f1r 0/260 Tokens); f2r Frühbefund → s. §E + R33; Gilt mit vollem Geltungsbereich nur für Quires A+B; s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)
-- **Empirische Evidenz:** f1r: 0 qo-Token in 214 Token (Spr. A): Negativbeleg · f26r: 11 von 89 Token qo-initial (z. B. qoy, qokedy, qokeedy, qoteedar) · f26v: 10 von 90 Token qo-initial (z. B. qodary, qopy, qokedy, qoteedy) · f31r: 18 von 102 Token qo-initial (z. B. qofchedy, qokeefcy, qokees, qokeey) · f31v: 4 von 108 Token qo-initial (z. B. qotol, qokedy, qop, qoear) · f33r: 7 von 71 Token qo-initial (z. B. qofockhdy, qokar, qokaldy, qotar) · f33v: 1 von 109 Token qo-initial (z. B. qokar) · f34r: 13 von 144 Token qo-initial (z. B. qotedy, qotol, qoteedy, qokedy) · f34v: 10 von 116 Token qo-initial (z. B. qopchdy, qokchy, qokedar, qoldar) · f39r: 14 von 155 Token qo-initial (z. B. qokedy, qolain, qokalchdy, qokeedar) · f39v: 8 von 144 Token qo-initial (z. B. qoty, qokaiin, qokedy, qoy) · f40r: 8 von 97 Token qo-initial (z. B. qoky, qokar, qokal, qokol) · f40v: 16 von 101 Token qo-initial (z. B. qokaiin, qoeedaiin, qokol, qokedy) · f41r: 19 von 100 Token qo-initial (z. B. qotcheedy, qokeed, qokedy, qok) · f41v: 8 von 68 Token qo-initial (z. B. qofcheepy, qotal, qokeody, qokeedy) · f43r: 16 von 155 Token qo-initial (z. B. qotydy, qotaly, qotody, qotar) · f43v: 11 von 149 Token qo-initial (z. B. qot, qocthedy, qokar, qokchedy) · f46r: 14 von 163 Token qo-initial (z. B. qotedy, qoteol, qoor, qokol) · f46v: 8 von 110 Token qo-initial (z. B. qokedy, qokar, qoty, qotedy) · f48r: 8 von 90 Token qo-initial (z. B. qotedy, qoteo, qotar, qokdy) · f48v · f50r · f50v · f55r · f55v · f57r · f57v · f66r · f66v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: 0 qo-Token in 214 Token (Spr. A): Negativbeleg · f26r: 11 von 89 Token qo-initial (z. B. qoy, qokedy, qokeedy, qoteedar) · f26v: 10 von 90 Token qo-initial (z. B. qodary, qopy, qokedy, qoteedy) · f31r: 18 von 102 Token qo-initial (z. B. qofchedy, qokeefcy, qokees, qokeey) · f31v: 4 von 108 Token qo-initial (z. B. qotol, qokedy, qop, qoear) · f33r: 7 von 71 Token qo-initial (z. B. qofockhdy, qokar, qokaldy, qotar) · f33v: 1 von 109 Token qo-initial (z. B. qokar) · f34r: 13 von 144 Token qo-initial (z. B. qotedy, qotol, qoteedy, qokedy) · f34v: 10 von 116 Token qo-initial (z. B. qopchdy, qokchy, qokedar, qoldar) · f39r: 14 von 155 Token qo-initial (z. B. qokedy, qolain, qokalchdy, qokeedar) · f39v: 8 von 144 Token qo-initial (z. B. qoty, qokaiin, qokedy, qoy) · f40r: 8 von 97 Token qo-initial (z. B. qoky, qokar, qokal, qokol) · f40v: 16 von 101 Token qo-initial (z. B. qokaiin, qoeedaiin, qokol, qokedy) · f41r: 19 von 100 Token qo-initial (z. B. qotcheedy, qokeed, qokedy, qok) · f41v: 8 von 68 Token qo-initial (z. B. qofcheepy, qotal, qokeody, qokeedy) · f43r: 16 von 155 Token qo-initial (z. B. qotydy, qotaly, qotody, qotar) · f43v: 11 von 149 Token qo-initial (z. B. qot, qocthedy, qokar, qokchedy) · f46r: 14 von 163 Token qo-initial (z. B. qotedy, qoteol, qoor, qokol) · f46v: 8 von 110 Token qo-initial (z. B. qokedy, qokar, qoty, qotedy) · f48r: 8 von 90 Token qo-initial (z. B. qotedy, qoteo, qotar, qokdy) · f48v · f50r · f50v · f55r · f55v · f57r · f57v · f66r · f66v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -9900,7 +9900,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** **o-Positionsdetermination**
 - **Formale Syntax und Bedingung:** ^o → עַ (Ayin, konsonantisch), ausnahmslos; [wortintern]o → ֹ (Ḥolam, Vokalmarker), ausnahmslos; Kein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant _oder_ Vokalmarker)
-- **Empirische Evidenz:** f1r: ^o: 30 Token (z. B. or, ooiin, oteey); o wortintern: 87 Token (z. B. shol, shory, kor) · f1v: ^o: 11 Token (z. B. ol, oltchey, or); o wortintern: 55 Token (z. B. dcho, lkody, okodar) · f2r: ^o: 5 Token (z. B. otchal, otochor, olsheey); o wortintern: 39 Token (z. B. ypchol, ckholsy, dorchory) · f2v: ^o: 4 Token (z. B. otaiin, odain, otchy); o wortintern: 37 Token (z. B. kooiin, cheo, pchor) · f3r: ^o: 22 Token (z. B. ochor, otal, otchol); o wortintern: 78 Token (z. B. tsheos, qopal, chol) · f3v: ^o: 15 Token (z. B. oly, okchor, okor); o wortintern: 41 Token (z. B. koaiin, cphor, qotoy) · f4r: ^o: 4 Token (z. B. ol, otchol, okaiin); o wortintern: 32 Token (z. B. kodalchy, sheol, qotey) · f4v: ^o: 10 Token (z. B. ol, o, otoiin); o wortintern: 55 Token (z. B. pchooiin, ksheo, kchoy) · f5r: ^o: 11 Token (z. B. oaiin, oar, olsy); o wortintern: 30 Token (z. B. kshody, fchoy, chkoy) · f5v: ^o: 6 Token (z. B. otaiin, otchor, otol); o wortintern: 31 Token (z. B. kocheor, chor, pshod) · f6r: ^o: 14 Token (z. B. otcham, os, okoiin); o wortintern: 39 Token (z. B. foar, shol, cholor) · f6v: ^o: 19 Token (z. B. otchy, oees, odaiin); o wortintern: 57 Token (z. B. koary, qoar, shor) · f7r: ^o: 9 Token (z. B. otchy, oeeees, odaiin); o wortintern: 37 Token (z. B. fchodaiin, shopchey, qko) · f7v: ^o: 8 Token (z. B. otshol, ol, oeear); o wortintern: 41 Token (z. B. polyshy, tchody, qopchy) · f8r: ^o: 11 Token (z. B. otshal, okche, okchey); o wortintern: 68 Token (z. B. pshol, chor, chopy) · f8v: ^o: 14 Token (z. B. otol, opcheaiin, opydaiin); o wortintern: 53 Token (z. B. cthod, soocth, sol) · f9r: ^o: 17 Token (z. B. orchey, odaiin, oykeey); o wortintern: 39 Token (z. B. tydlo, choly, cthor) · f9v: ^o: 14 Token (z. B. oporody, opy, oty); o wortintern: 39 Token (z. B. fochor, oporody, shor) · f10r: ^o: 14 Token (z. B. octhody, os, otytchol); o wortintern: 45 Token (z. B. pchocthy, shor, octhody) · f10v: ^o: 2 Token (z. B. otydy, olty); o wortintern: 27 Token (z. B. sheo, qoty, cthor) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r · f116v
+- **Empirische Evidenz:** f1r: ^o: 30 Token (z. B. or, ooiin, oteey); o wortintern: 87 Token (z. B. shol, shory, kor) · f1v: ^o: 11 Token (z. B. ol, oltchey, or); o wortintern: 55 Token (z. B. dcho, lkody, okodar) · f2r: ^o: 5 Token (z. B. otchal, otochor, olsheey); o wortintern: 39 Token (z. B. ypchol, ckholsy, dorchory) · f2v: ^o: 4 Token (z. B. otaiin, odain, otchy); o wortintern: 37 Token (z. B. kooiin, cheo, pchor) · f3r: ^o: 22 Token (z. B. ochor, otal, otchol); o wortintern: 78 Token (z. B. tsheos, qopal, chol) · f3v: ^o: 15 Token (z. B. oly, okchor, okor); o wortintern: 41 Token (z. B. koaiin, cphor, qotoy) · f4r: ^o: 4 Token (z. B. ol, otchol, okaiin); o wortintern: 32 Token (z. B. kodalchy, sheol, qotey) · f4v: ^o: 10 Token (z. B. ol, o, otoiin); o wortintern: 55 Token (z. B. pchooiin, ksheo, kchoy) · f5r: ^o: 11 Token (z. B. oaiin, oar, olsy); o wortintern: 30 Token (z. B. kshody, fchoy, chkoy) · f5v: ^o: 6 Token (z. B. otaiin, otchor, otol); o wortintern: 31 Token (z. B. kocheor, chor, pshod) · f6r: ^o: 14 Token (z. B. otcham, os, okoiin); o wortintern: 39 Token (z. B. foar, shol, cholor) · f6v: ^o: 19 Token (z. B. otchy, oees, odaiin); o wortintern: 57 Token (z. B. koary, qoar, shor) · f7r: ^o: 9 Token (z. B. otchy, oeeees, odaiin); o wortintern: 37 Token (z. B. fchodaiin, shopchey, qko) · f7v: ^o: 8 Token (z. B. otshol, ol, oeear); o wortintern: 41 Token (z. B. polyshy, tchody, qopchy) · f8r: ^o: 11 Token (z. B. otshal, okche, okchey); o wortintern: 68 Token (z. B. pshol, chor, chopy) · f8v: ^o: 14 Token (z. B. otol, opcheaiin, opydaiin); o wortintern: 53 Token (z. B. cthod, soocth, sol) · f9r: ^o: 17 Token (z. B. orchey, odaiin, oykeey); o wortintern: 39 Token (z. B. tydlo, choly, cthor) · f9v: ^o: 14 Token (z. B. oporody, opy, oty); o wortintern: 40 Token (z. B. fochor, oporody, shor) · f10r: ^o: 14 Token (z. B. octhody, os, otytchol); o wortintern: 45 Token (z. B. pchocthy, shor, octhody) · f10v: ^o: 2 Token (z. B. otydy, olty); o wortintern: 27 Token (z. B. sheo, qoty, cthor) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r · f116v
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -9930,7 +9930,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** Zeilenabschluss-Prognose: sheol/shol = Tod; or = Heilung
 - **Formale Syntax und Bedingung:** Gilt für Sprache B (vgl. R17); Zeilenende: sheol/shol → Todesprognose; Zeilenende: or → Heilungsprognose
-- **Empirische Evidenz:** f39v: Heilungsprognose zeilenfinal: or P.9 · f40r: Heilungsprognose zeilenfinal: or P.9 · f46r: Todesprognose zeilenfinal: sheol P.10= · f50v: Heilungsprognose zeilenfinal: or P.4 · f55v: Heilungsprognose zeilenfinal: or P.9 · f75r: Heilungsprognose zeilenfinal: or P.3, or P.21 · f75v: Heilungsprognose zeilenfinal: or P1.10 · f78r: Heilungsprognose zeilenfinal: or P.4, or P.9, or P.34 · f83v: Todesprognose zeilenfinal: sheol P2.30 · fRos: Heilungsprognose zeilenfinal: or D1.1 · f85v2: Heilungsprognose zeilenfinal: or D1.1 · f86v3: Todesprognose zeilenfinal: shol Q.12 · f95r1: Heilungsprognose zeilenfinal: or P.9 · f103r: Todesprognose zeilenfinal: shol P.23= · f103v: Heilungsprognose zeilenfinal: or P.19= · f107r: Todesprognose zeilenfinal: shol P.29= · f111v: Heilungsprognose zeilenfinal: or P.44=, or P.50
+- **Empirische Evidenz:** f39v: Heilungsprognose zeilenfinal: or P.9 · f40r: Heilungsprognose zeilenfinal: or P.9 · f46r: Todesprognose zeilenfinal: sheol P.10= · f50v: Heilungsprognose zeilenfinal: or P.4 · f55v: Heilungsprognose zeilenfinal: or P.9 · f75r: Heilungsprognose zeilenfinal: or P.3, or P.21 · f78r: Heilungsprognose zeilenfinal: or P.4, or P.9, or P.34 · f83v: Todesprognose zeilenfinal: sheol P2.30 · fRos: Heilungsprognose zeilenfinal: or D1.1 · f86v3: Todesprognose zeilenfinal: shol Q.12 · f95r1: Heilungsprognose zeilenfinal: or P.9 · f103r: Todesprognose zeilenfinal: shol P.23= · f103v: Heilungsprognose zeilenfinal: or P.19= · f107r: Todesprognose zeilenfinal: shol P.29= · f111v: Heilungsprognose zeilenfinal: or P.44=, or P.50
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** B
 
@@ -9950,7 +9950,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** -aiin als Suffix = עַיִן (Auge) diagnostisch
 - **Formale Syntax und Bedingung:** Suffix -aiin → עַיִן (Auge), diagnostische Funktion; kontrahierte Oberflächenform -oiin (o+aiin) eingeschlossen; Abgrenzung: daiin (דִּין, Urteil) und chaiin (חַיִּין, Leben) sind keine עַיִן-Formen
-- **Empirische Evidenz:** f1r: -aiin=עַיִן: 8× (z. B. cthaiin, kaiin, oiin, okaiin) · f1v: -aiin=עַיִן: 1× (z. B. otoaiin) · f2r: -aiin=עַיִן: 5× (z. B. qotaiin, shaiin, saiin) · f2v: -aiin=עַיִן: 2× (z. B. cheaiin, otaiin) · f3r: -aiin=עַיִן: 1× (z. B. ychtaiin) · f3v: -aiin=עַיִן: 2× (z. B. koaiin, ykoaiin) · f4r: -aiin=עַיִן: 6× (z. B. choraiin, cphaiin, koraiin, okaiin) · f4v: -aiin=עַיִן: 2× (z. B. shaiin, otaiin) · f5r: -aiin=עַיִן: 4× (z. B. oaiin, qoaiin, qokaiin) · f5v: -aiin=עַיִן: 3× (z. B. chotaiin, taiin, otaiin) · f6r: -aiin=עַיִן: 7× (z. B. cthaiin, okaiin, okoiin, taiin) · f7r: -aiin=עַיִן: 1× (z. B. otaiin) · f8r: -aiin=עַיִן: 3× (z. B. cphaiin, kaiin, taiin) · f8v: -aiin=עַיִן: 7× (z. B. cthaiin, kaiin, lokaiin, shaiin) · f9r: -aiin=עַיִן: 8× (z. B. koraiin, okoiin, shaiin, toiin) · f9v: -aiin=עַיִן: 6× (z. B. kaiin, qoaiin, qokaiin, ykaiin) · f10r: -aiin=עַיִן: 2× (z. B. cthaiin, taiin) · f10v: -aiin=עַיִן: 4× (z. B. choraiin, paiin, shoiin) · f13r: -aiin=עַיִן: 2× (z. B. oiin, shaiin) · f13v: -aiin=עַיִן: 2× (z. B. oaiin, ytaiin) · f14r · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f28r · f28v · f29r · f29v · f30v · f31r · f31v · f32v · f33r · f33v · f34r · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f42r · f42v · f43r · f43v · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49v · f50r · f50v · f51r · f51v · f52v · f54r · f54v · f55r · f55v · f56r · f56v · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v2 · f68r1 · f69r · f70r2 · f70v1 · f70v2 · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r2 · f90v1 · f90v2 · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f99r · f99v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: -aiin=עַיִן: 8× (z. B. cthaiin, kaiin, oiin, okaiin) · f1v: -aiin=עַיִן: 1× (z. B. otoaiin) · f2r: -aiin=עַיִן: 5× (z. B. qotaiin, shaiin, saiin) · f2v: -aiin=עַיִן: 2× (z. B. cheaiin, otaiin) · f3r: -aiin=עַיִן: 1× (z. B. ychtaiin) · f3v: -aiin=עַיִן: 2× (z. B. koaiin, ykoaiin) · f4r: -aiin=עַיִן: 6× (z. B. choraiin, cphaiin, koraiin, okaiin) · f4v: -aiin=עַיִן: 2× (z. B. shaiin, otaiin) · f5r: -aiin=עַיִן: 4× (z. B. oaiin, qoaiin, qokaiin) · f5v: -aiin=עַיִן: 3× (z. B. chotaiin, taiin, otaiin) · f6r: -aiin=עַיִן: 7× (z. B. cthaiin, okaiin, okoiin, taiin) · f7r: -aiin=עַיִן: 1× (z. B. otaiin) · f8r: -aiin=עַיִן: 3× (z. B. cphaiin, kaiin, taiin) · f8v: -aiin=עַיִן: 7× (z. B. cthaiin, kaiin, lokaiin, shaiin) · f9r: -aiin=עַיִן: 8× (z. B. koraiin, okoiin, shaiin, toiin) · f9v: -aiin=עַיִן: 6× (z. B. kaiin, qoaiin, qokaiin, ykaiin) · f10r: -aiin=עַיִן: 2× (z. B. cthaiin, taiin) · f10v: -aiin=עַיִן: 4× (z. B. choraiin, paiin, shoiin) · f13r: -aiin=עַיִן: 2× (z. B. oiin, shaiin) · f13v: -aiin=עַיִן: 2× (z. B. oaiin, ytaiin) · f14r · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f28r · f28v · f29r · f29v · f30v · f31r · f31v · f32v · f33r · f33v · f34r · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f42r · f42v · f43r · f43v · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49v · f50r · f50v · f51r · f51v · f52v · f54r · f54v · f55r · f55v · f56r · f56v · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v2 · f68r1 · f69r · f70r2 · f70v1 · f70v2 · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r2 · f90v1 · f90v2 · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f99r · f99v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -9960,7 +9960,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** Refrain-Wörter: Anker-Position (≥3× pro Folio)
 - **Formale Syntax und Bedingung:** ≥3× pro Folio in definierter Anker-Position (Absatzeröffner oder Kolophon-final); Wortlänge ≥2, ohne Glyphen-Schlüsselspalten (z. B. f49v); vgl. R7 (daiin-Öffner als Spezialfall) und die -dam-Suffixfamilie (eigener Zeilenabschluss-Refrain, s. Suffixtabelle)
-- **Empirische Evidenz:** f37v: daiin: 3× Anker (1 Öffner, 2 Kolophon), 17× gesamt · f54v: daiin: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f58v: daiin: 3× Anker (3 Öffner, 0 Kolophon), 6× gesamt · f66r: daiin: 3× Anker (2 Öffner, 1 Kolophon), 10× gesamt · f69r: ar: 3× Anker (1 Öffner, 2 Kolophon), 8× gesamt · f69v: okeod: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f70r2: daiin: 3× Anker (3 Öffner, 0 Kolophon), 5× gesamt · f75r: dain: 3× Anker (3 Öffner, 0 Kolophon), 7× gesamt; qokain: 3× Anker (3 Öffner, 0 Kolophon), 22× gesamt; dshedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f75v: dal: 3× Anker (3 Öffner, 0 Kolophon), 9× gesamt; sal: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f76r: dain: 3× Anker (3 Öffner, 0 Kolophon), 10× gesamt; saiin: 4× Anker (4 Öffner, 0 Kolophon), 5× gesamt · f76v: sol: 4× Anker (4 Öffner, 0 Kolophon), 4× gesamt; saiin: 4× Anker (4 Öffner, 0 Kolophon), 8× gesamt · f77r: qoteedy: 4× Anker (4 Öffner, 0 Kolophon), 9× gesamt; qokaiin: 3× Anker (3 Öffner, 0 Kolophon), 13× gesamt; qokeedy: 4× Anker (4 Öffner, 0 Kolophon), 21× gesamt; daiin: 5× Anker (5 Öffner, 0 Kolophon), 6× gesamt · f78r: qokeedy: 3× Anker (3 Öffner, 0 Kolophon), 6× gesamt; dshedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt; sol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f78v: qol: 3× Anker (3 Öffner, 0 Kolophon), 14× gesamt · f79r: sol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f80r: lol: 4× Anker (4 Öffner, 0 Kolophon), 4× gesamt · f80v: pol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f82r: qokaiin: 3× Anker (2 Öffner, 1 Kolophon), 10× gesamt · f83r: tchedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt; sol: 6× Anker (6 Öffner, 0 Kolophon), 8× gesamt; saiin: 3× Anker (3 Öffner, 0 Kolophon), 7× gesamt; sor: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f83v: qol: 4× Anker (4 Öffner, 0 Kolophon), 9× gesamt · f84r · f84v · fRos · f85v2 · f86v6 · f90v1 · f101r1 · f102v2 · f103r · f103v · f104r · f105v · f107v · f108v · f111r · f112r · f112v · f113v · f116r
+- **Empirische Evidenz:** f37v: daiin: 3× Anker (1 Öffner, 2 Kolophon), 17× gesamt · f54v: daiin: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f58v: daiin: 3× Anker (3 Öffner, 0 Kolophon), 6× gesamt · f66r: daiin: 3× Anker (2 Öffner, 1 Kolophon), 10× gesamt · f69r: ar: 3× Anker (1 Öffner, 2 Kolophon), 8× gesamt · f69v: okeod: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f70r2: daiin: 3× Anker (3 Öffner, 0 Kolophon), 5× gesamt · f75r: dain: 3× Anker (3 Öffner, 0 Kolophon), 7× gesamt; qokain: 3× Anker (3 Öffner, 0 Kolophon), 22× gesamt; dshedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f75v: dal: 3× Anker (3 Öffner, 0 Kolophon), 9× gesamt; sal: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f76r: dain: 3× Anker (3 Öffner, 0 Kolophon), 10× gesamt; saiin: 4× Anker (4 Öffner, 0 Kolophon), 5× gesamt · f76v: sol: 4× Anker (4 Öffner, 0 Kolophon), 4× gesamt; saiin: 4× Anker (4 Öffner, 0 Kolophon), 8× gesamt · f77r: qoteedy: 4× Anker (4 Öffner, 0 Kolophon), 9× gesamt; qokaiin: 3× Anker (3 Öffner, 0 Kolophon), 13× gesamt; qokeedy: 4× Anker (4 Öffner, 0 Kolophon), 21× gesamt; daiin: 5× Anker (5 Öffner, 0 Kolophon), 6× gesamt · f78r: qokeedy: 3× Anker (3 Öffner, 0 Kolophon), 6× gesamt; dshedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt; sol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f78v: qol: 3× Anker (3 Öffner, 0 Kolophon), 14× gesamt · f79r: sol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f80r: lol: 4× Anker (4 Öffner, 0 Kolophon), 4× gesamt · f80v: pol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f82r: qokaiin: 3× Anker (2 Öffner, 1 Kolophon), 10× gesamt · f83r: tchedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt; sol: 6× Anker (6 Öffner, 0 Kolophon), 8× gesamt; saiin: 3× Anker (3 Öffner, 0 Kolophon), 7× gesamt; sor: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f83v: qol: 4× Anker (4 Öffner, 0 Kolophon), 9× gesamt · f84r · f84v · fRos · f86v6 · f90v1 · f101r1 · f102v2 · f103r · f103v · f104r · f105v · f107v · f108v · f111r · f112r · f112v · f113v · f116r
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -9980,7 +9980,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** Paragraphen-Ende mit = = Abschlussformel
 - **Formale Syntax und Bedingung:** Token X= in Finalposition → Kolophon-Abschluss
-- **Empirische Evidenz:** f1r: P1.5: cfhaiin= (5/6); T1.6: ydaraishy= (5/6); P2.9: shody= (4/6); T2.10: teody= (3/6); P3.20: ckhey= (4/6); T3.21: daiiin= (6/6); P4.27: chotey= (2/6); T4.28: dchaiin= (6/6) · f1v: P.4: chokody= (3/3); P.10: chodar= (3/3) · f2r: P.7: dan= (3/3); P.13: chcthy= (3/3); L.1: ytoain= (1/1) · f2v: P.4: chodaiin= (4/4); P.8: dolody= (2/4) · f3r: P.10: cthom= (2/3); P.14: qokeey= (3/3); P.17: sam= (3/3); P.20: am= (3/3) · f3v: P.6: chom= (2/4); P.14: yteam= (3/4) · f4r: P.4: cthy= (2/4); P.13: cthey= (3/3) · f4v: P.6: cphody= (4/4); P.14: chtody= (3/4) · f5r: P.4: chocthy= (2/3); P.7: shody= (3/3) · f5v: P.6: dairodg= (2/4) · f6r: P.14: kaiim= (2/3) · f6v: P.5: dom= (1/4); P.21: octham= (4/4) · f7r: P.5: otaiin= (2/3); P.10: chckhy= (3/3) · f7v: P.5: tcheey= (3/4); P.9: daiin= (2/4) · f8r: P1.7: dain= (2/3); T1.8: daiin= (1/3); P2.12: chotol= (3/3); T2.13: okokchodm= (2/3); P3.20: chal= (3/3); T3.21: saim= (2/3) · f8v: P.11: sorain= (4/4); P.17: daiin= (4/4) · f9r: P.5: dy= (3/3); P.9: daiin= (2/3); T.10: chkar= (1/3) · f9v: P.4: toldy= (3/4); P.12: chor= (4/4) · f10r: P.5: cthy= (3/3); P.12: qotor= (2/3) · f10v: P.3: dy= (4/4); P.7: chckhan= (4/4) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: P1.5: cfhaiin= (5/6); T1.6: ydaraishy= (5/6); P2.9: shody= (4/6); T2.10: teody= (3/6); P3.20: ckhey= (4/6); T3.21: daiiin= (6/6); P4.27: chotey= (2/6); T4.28: dchaiin= (6/6); L.1: d= (1/1); L.3: r= (1/1); Y.25: g= (1/1) · f1v: P.4: chokody= (3/3); P.10: chodar= (3/3) · f2r: P.7: dan= (3/3); P.13: chcthy= (3/3); L.1: ytoain= (1/1) · f2v: P.4: chodaiin= (4/4); P.8: dolody= (2/4) · f3r: P.10: cthom= (2/3); P.14: qokeey= (3/3); P.17: sam= (3/3); P.20: am= (3/3) · f3v: P.6: chom= (2/4); P.14: yteam= (3/4) · f4r: P.4: cthy= (2/4); P.13: cthey= (3/3) · f4v: P.6: cphody= (4/4); P.14: chtody= (3/4) · f5r: P.4: chocthy= (2/3); P.7: shody= (3/3) · f5v: P.6: dairodg= (2/4) · f6r: P.14: kaiim= (2/3) · f6v: P.5: dom= (1/4); P.21: octham= (4/4) · f7r: P.5: otaiin= (2/3); P.10: chckhy= (3/3) · f7v: P.5: tcheey= (3/4); P.9: daiin= (2/4) · f8r: P1.7: dain= (2/3); T1.8: daiin= (1/3); P2.12: chotol= (3/3); T2.13: okokchodm= (2/3); P3.20: chal= (3/3); T3.21: saim= (2/3) · f8v: P.11: sorain= (4/4); P.17: daiin= (4/4) · f9r: P.5: dy= (3/3); P.9: daiin= (2/3); T.10: chkar= (1/3) · f9v: P.4: toldy= (3/4); P.12: chor= (4/4) · f10r: P.5: cthy= (3/3); P.12: qotor= (2/3) · f10v: P.3: dy= (4/4); P.7: chckhan= (4/4) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r · f116v
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -10010,7 +10010,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** **Paradigma-Wiederholungsreihen** (×2–×5)
 - **Formale Syntax und Bedingung:** **Typ A:** X · X (direkt nebeneinander); **Typ B:** X · [ZT] · X (mit Zwischentext); **Typ B-Dreistufig:** Verb → Nomen → Direktional mit Zwischentext; **Typ C:** Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol); _**Typ D** (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)_
-- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (Typ A); P2.7: cfhoaiin·cfhoaiin (Typ A); P3.15: chol·chol (Typ A); P3.15: chol·kor·chol (Typ B); P4.23: dar·shear·kaiin·dar (Typ B); P4.24: daiin·far·cthol·daiin (Typ B); P4.26: keey·keey (Typ A) · f1v: P.3: ckhy·ckho·ckhy (Typ B); P.7: dol·cthey·ykol·dol (Typ B); P.7: ykol·dol·dolo·ykol (Typ B); P.8: chol·ky·chol (Typ B); P.8: chol·cthol·chody·chol (Typ B); P.9: dar·shol·dchor·otcho·dar (Typ B) · f2r: P.5: dan·ytchaiin·dan (Typ B); P.10: saiin·saiin (Typ A) · f2v: P.5: daiin·daiin (Typ A); P.6: chol·chor·chol (Typ B) · f3r: P.4: cham·cham (Typ A); P.20: chol·odaiin·chol (Typ B) · f4r: P.8: shol·shol (Typ A); P.12: chaiin·chaiin (Typ A) · f4v: P.3: sho·sho (Typ A) · f5v: P.3: daiin·daiin (Typ A); P.3: daiin·otchor·daiin (Typ B) · f6r: P.2: chor·chor (Typ A); P.7: s·chol·okaiin·s (Typ B) · f6v: P.2: chor·chckhy·qoekchar·cheas·odaiin·kchey·chor (Typ B); P.3: ckhy·chol·oochockhy·chekchoy·ckhy (Typ B); P.16: cthar·cthar (Typ A) · f7r: P.8: choty·qokchy·shol·keey·choty (Typ B) · f7v: P.2: cthy·daiin·qoky·chcphhy·daiin·cthol·cthy (Typ B); P.2: daiin·qoky·chcphhy·daiin (Typ B); P.7: odaiin·odaiin (Typ A); P.7: dol·dol (Typ A); P.7: aiin·aiin (Typ A) · f8r: P1.4: chor·chor (Typ A); P3.19: shol·kaiin·shol (Typ B); P3.19: kaiin·shol·kaiin (Typ B) · f8v: P.5: chol·chol (Typ A); P.5: dar·otchar·etaiin·cthol·dar (Typ B); P.8: chol·chol (Typ A); P.15: chor·cheain·char·cheeky·chor (Typ B); P.15: chor·ry·y·chor (Typ B); P.15: ry·y·chor·ry (Typ B) · f9r: P.9: chodykchy·chodykchy (Typ A) · f9v: P.1: daiin·qopchypcho·qofol·shol·cfhol·daiin (Typ B); P.2: dy·oty·qokaiin·dy (Typ B); P.3: daiin·cthy·otaiin·oky·oeees·daiin (Typ B) · f10r: P.3: dy·dy (Typ A); P.8: chol·cholor·chol (Typ B) · f10v: P.1: daiin·sheo·pcheey·qoty·daiin (Typ B); P.5: daiin·qotchy·qotor·chol·daiin (Typ B) · f11r: P.2: daiin·ytchy·ytchoky·kchol·daiin (Typ B); P.5: shor·shor (Typ A); P.5: daiin·cthy·dy·chodl·daiin (Typ B) · f11v: P.3: dy·dy (Typ A) · f13r · f13v · f14r · f14v · f15r · f15v · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f29r · f29v · f30r · f30v · f31r · f31v · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48v · f49r · f49v · f50r · f50v · f51r · f52r · f52v · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f72r1 · f72r2 · f72r3 · f72v2 · f72v3 · f73r · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v2 · f96r · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (Typ A); P2.7: cfhoaiin·cfhoaiin (Typ A); P3.15: chol·chol (Typ A); P3.15: chol·kor·chol (Typ B); P4.23: dar·shear·kaiin·dar (Typ B); P4.24: daiin·far·cthol·daiin (Typ B); P4.26: keey·keey (Typ A) · f1v: P.3: ckhy·ckho·ckhy (Typ B); P.7: dol·cthey·ykol·dol (Typ B); P.7: ykol·dol·dolo·ykol (Typ B); P.8: chol·ky·chol (Typ B); P.8: chol·cthol·chody·chol (Typ B); P.9: dar·shol·dchor·otcho·dar (Typ B) · f2r: P.5: dan·ytchaiin·dan (Typ B); P.10: saiin·saiin (Typ A) · f2v: P.5: daiin·daiin (Typ A); P.6: chol·chor·chol (Typ B) · f3r: P.4: cham·cham (Typ A); P.20: chol·odaiin·chol (Typ B) · f4r: P.8: shol·shol (Typ A); P.12: chaiin·chaiin (Typ A) · f4v: P.3: sho·sho (Typ A) · f5v: P.3: daiin·daiin (Typ A); P.3: daiin·otchor·daiin (Typ B) · f6r: P.2: chor·chor (Typ A); P.7: s·chol·okaiin·s (Typ B) · f6v: P.2: chor·chckhy·qoekchar·cheas·odaiin·kchey·chor (Typ B); P.3: ckhy·chol·oochockhy·chekchoy·ckhy (Typ B); P.16: cthar·cthar (Typ A) · f7r: P.8: choty·qokchy·shol·keey·choty (Typ B) · f7v: P.2: cthy·daiin·qoky·chcphhy·daiin·cthol·cthy (Typ B); P.2: daiin·qoky·chcphhy·daiin (Typ B); P.7: odaiin·odaiin (Typ A); P.7: dol·dol (Typ A); P.7: aiin·aiin (Typ A) · f8r: P1.4: chor·chor (Typ A); P3.19: shol·kaiin·shol (Typ B); P3.19: kaiin·shol·kaiin (Typ B) · f8v: P.5: chol·chol (Typ A); P.5: dar·otchar·etaiin·cthol·dar (Typ B); P.8: chol·chol (Typ A); P.15: chor·cheain·char·cheeky·chor (Typ B); P.15: chor·ry·y·chor (Typ B); P.15: ry·y·chor·ry (Typ B) · f9r: P.9: chodykchy·chodykchy (Typ A) · f9v: P.1: daiin·qopchypcho·qofol·shol·cfhol·daiin (Typ B); P.2: dy·oty·qokaiin·dy (Typ B); P.3: daiin·cthy·otaiin·oky·oeees·daiin (Typ B) · f10r: P.3: dy·dy (Typ A); P.8: chol·cholor·chol (Typ B) · f10v: P.1: daiin·sheo·pcheey·qoty·daiin (Typ B); P.5: daiin·qotchy·qotor·chol·daiin (Typ B) · f11r: P.2: daiin·ytchy·ytchoky·kchol·daiin (Typ B); P.5: shor·shor (Typ A); P.5: daiin·cthy·dy·chodl·daiin (Typ B) · f11v: P.3: dy·dy (Typ A) · f13r · f13v · f14r · f14v · f15r · f15v · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f29r · f29v · f30r · f30v · f31r · f31v · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48v · f49r · f49v · f50r · f50v · f51r · f52r · f52v · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f72r1 · f72r2 · f72r3 · f72v2 · f72v3 · f73r · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v2 · f96r · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 5
 - **Korpus:** AB
 
@@ -10030,7 +10030,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** shol (apokor.) medial vs. sheol (Vollform) am Zeilenende
 - **Formale Syntax und Bedingung:** Spr. A: shol → Medialposition; Spr. B: sheol → Zeilenende-Finalposition; R17 gilt uneingeschränkt für Quires I–II
-- **Empirische Evidenz:** f1r: shol medial 3× · f1v: shol medial 4× · f2r: shol medial 2× · f2v: shol medial 1× · f3r: shol medial 1×, sheol medial 1× · f3v: shol medial 1× · f4r: shol medial 3×, sheol medial 1× · f5v: shol medial 1× · f6r: shol medial 2× · f7r: shol medial 2× · f7v: shol medial 1× · f8r: shol medial 5× · f8v: shol medial 5× · f9r: shol medial 1× · f9v: shol medial 1× · f11v: shol medial 2× · f13r: shol medial 2× · f13v: shol medial 1× · f15v: shol medial 2× · f17r: shol medial 1× · f17v · f20r · f20v · f21r · f22r · f22v · f23v · f24v · f25v · f27r · f27v · f28r · f33v · f35r · f35v · f37r · f39r · f40v · f42r · f42v · f43r · f44r · f44v · f46r · f47r · f47v · f48r · f49r · f49v · f51r · f53v · f56r · f56v · f58r · f58v · f66r · f68v3 · f69r · f70r2 · f70v1 · f72r1 · f72r3 · f72v2 · f72v3 · f76r · f77r · f78v · f79r · f80v · f81r · f81v · f82v · f83r · f83v · f84r · fRos · f85v2 · f86v3 · f86v6 · f87r · f87v · f89r2 · f89v1 · f90v1 · f93r · f93v · f95r2 · f99r · f99v · f100r · f101r1 · f101v2 · f102r1 · f103r · f103v · f104v · f105r · f106r · f106v · f107r · f107v · f108r · f108v · f112r · f113r · f114r · Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
+- **Empirische Evidenz:** f1r: shol medial 3× · f1v: shol medial 4× · f2r: shol medial 2× · f2v: shol medial 1× · f3r: shol medial 1×, sheol medial 1× · f3v: shol medial 1× · f4r: shol medial 3×, sheol medial 1× · f5v: shol medial 1× · f6r: shol medial 2× · f7r: shol medial 2× · f7v: shol medial 1× · f8r: shol medial 5× · f8v: shol medial 5× · f9r: shol medial 1× · f9v: shol medial 1× · f11v: shol medial 2× · f13r: shol medial 2× · f13v: shol medial 1× · f15v: shol medial 2× · f17r: shol medial 1× · f17v · f20r · f20v · f21r · f22r · f22v · f23v · f24v · f25v · f27r · f27v · f28r · f33v · f35r · f35v · f37r · f39r · f40v · f42r · f42v · f43r · f44r · f44v · f46r · f47r · f47v · f48r · f49r · f49v · f51r · f53v · f56r · f56v · f58r · f58v · f66r · f68v3 · f69r · f70r2 · f70v1 · f72r1 · f72r3 · f72v2 · f72v3 · f76r · f77r · f78v · f79r · f80v · f81r · f81v · f82v · f83r · f83v · f84r · fRos · f86v3 · f86v6 · f87r · f87v · f89r2 · f89v1 · f90v1 · f93r · f93v · f95r2 · f99r · f99v · f100r · f101r1 · f101v2 · f102r1 · f103r · f103v · f104v · f105r · f106r · f106v · f107r · f107v · f108r · f108v · f112r · f113r · f114r · Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -10050,7 +10050,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** **Intensivierungsrhetorik**
 - **Formale Syntax und Bedingung:** ×2 = Emphase; ×3 = absolutes Urteil; ×4 + קַיָאם = rechtskräftiges Urteil; _**Typ E (★★★ Kand.): ABAB-Verflechtung**: A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer Positivterme; Distinkt von Typ A (AA) und Typ B (AXA)_
-- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (×2); P2.7: cfhoaiin·cfhoaiin (×2); P3.15: chol·chol (×2); P4.26: keey·keey (×2) · f2r: P.10: saiin·saiin (×2) · f2v: P.5: daiin·daiin (×2) · f3r: P.4: cham·cham (×2) · f4r: P.8: shol·shol (×2); P.12: chaiin·chaiin (×2) · f4v: P.3: sho·sho (×2) · f5v: P.3: daiin·daiin (×2) · f6r: P.2: chor·chor (×2) · f6v: P.16: cthar·cthar (×2) · f7v: P.7: odaiin·odaiin (×2); P.7: dol·dol (×2); P.7: aiin·aiin (×2) · f8r: P1.4: chor·chor (×2); P3.19: shol·kaiin·shol·kaiin (ABAB) · f8v: P.5: chol·chol (×2); P.8: chol·chol·chol (×3) · f9r: P.9: chodykchy·chodykchy (×2) · f10r: P.3: dy·dy (×2) · f11r: P.5: shor·shor (×2) · f11v: P.3: dy·dy (×2) · f14r: P.10: dy·dy (×2); P.13: kchy·kchy (×2) · f14v: P.6: dy·dy·dy (×3); P.7: dy·dy (×2) · f15v: P.5: chor·chor (×2); P.7: chy·chy (×2); P.7: tor·tor (×2); P.9: chol·chol (×2) · f16v: P.9: okaiin·okaiin (×2) · f17r · f17v · f18r · f18v · f19v · f20r · f21v · f23r · f24v · f25r · f25v · f26r · f26v · f27v · f28r · f29r · f29v · f30r · f31r · f32v · f33r · f33v · f34r · f35v · f37v · f38r · f38v · f39r · f40r · f41r · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f49r · f50r · f50v · f51r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f68r1 · f68r2 · f68v1 · f68v2 · f68v3 · f69v · f70r1 · f70r2 · f70v2 · f72r1 · f72r3 · f72v2 · f72v3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87v · f88r · f89r1 · f89r2 · f89v1 · f89v2 · f90v1 · f93v · f95r1 · f95r2 · f99r · f99v · f100r · f101r1 · f102r1 · f102r2 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: P1.2: cthar·cthar (×2); P2.7: cfhoaiin·cfhoaiin (×2); P3.15: chol·chol (×2); P4.26: keey·keey (×2) · f2r: P.10: saiin·saiin (×2) · f2v: P.5: daiin·daiin (×2) · f3r: P.4: cham·cham (×2) · f4r: P.8: shol·shol (×2); P.12: chaiin·chaiin (×2) · f4v: P.3: sho·sho (×2) · f5v: P.3: daiin·daiin (×2) · f6r: P.2: chor·chor (×2) · f6v: P.16: cthar·cthar (×2) · f7v: P.7: odaiin·odaiin (×2); P.7: dol·dol (×2); P.7: aiin·aiin (×2) · f8r: P1.4: chor·chor (×2); P3.19: shol·kaiin·shol·kaiin (ABAB) · f8v: P.5: chol·chol (×2); P.8: chol·chol·chol (×3) · f9r: P.9: chodykchy·chodykchy (×2) · f10r: P.3: dy·dy (×2) · f11r: P.5: shor·shor (×2) · f11v: P.3: dy·dy (×2) · f14r: P.10: dy·dy (×2); P.13: kchy·kchy (×2) · f14v: P.6: dy·dy·dy (×3); P.7: dy·dy (×2) · f15v: P.5: chor·chor (×2); P.7: chy·chy (×2); P.7: tor·tor (×2); P.9: chol·chol (×2) · f16v: P.9: okaiin·okaiin (×2) · f17r · f17v · f18r · f18v · f19v · f20r · f21v · f23r · f24v · f25r · f25v · f26r · f26v · f27v · f28r · f29r · f29v · f30r · f31r · f32v · f33r · f33v · f34r · f35v · f37v · f38r · f38v · f39r · f40r · f41r · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f49r · f50r · f50v · f51r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f68r1 · f68r2 · f68v1 · f68v2 · f68v3 · f69v · f70r1 · f70r2 · f70v2 · f72r1 · f72r3 · f72v2 · f72v3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87v · f88r · f89r1 · f89r2 · f89v1 · f89v2 · f90v1 · f93v · f95r1 · f95r2 · f99r · f99v · f100r · f101r1 · f102r1 · f102r2 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** AB
 
@@ -10200,7 +10200,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** R19-Intensivierungsschema für qo--Präfix-Wortgruppen ab Quire C
 - **Formale Syntax und Bedingung:** qoky·qoky, qokchy·qokchy, … → Dopplung verstärkt kausale Verbindung oder diagnostischen Befund; Gilt ab Quire C
-- **Empirische Evidenz:** f2r: P.10: qoky (3/3) · f3v: P.13: qokchy (3/4) · f7r: P.8: qokchy (2/3) · f7v: P.3: qokchy (4/4); P.2: qoky (4/4) · f9r: P.8: qokchy (3/3) · f10r: P.5: qokchy (3/3) · f11v: P.4: qoky (4/4) · f13r: P.8: qokchy (3/3); P.7: qoky (3/3) · f13v: P.3: qokchy (3/3); P.5: qoky (3/3) · f14r: P.2: qokchy (3/3) · f15v: P.4: qoky (4/4) · f16r: P2.7: qoky (3/3) · f16v: P.10: qokchy (3/3) · f17r: P.7: qokchy (4/4) · f18r: P.12: qokchy (3/3) · f18v: P.2: qokchy.qokchy: direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky: zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus. · f19r: P.1: qoky (3/3); P.5: qoky (3/3) · f19v: P.2: qokchy (4/4) · f21v: P.2: qokchy (4/4) · f22r: P.5: qokchy (3/3); P.11: qokchy (3/3); P.8: qoky (3/3) · f22v · f24r · f25v · f26v · f27v · f29r · f31r · f32r · f33r · f34r · f34v · f36v · f37r · f39v · f40r · f40v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f48r · f49r · f49v · f50r · f51r · f52r · f53r · f55v · f58r · f58v · f66r · f68r3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · fRos · f85v2 · f86v3 · f86v5 · f86v6 · f88v · f89r1 · f90r1 · f90v1 · f90v2 · f94r · f94v · f95r1 · f99r · f99v · f101r1 · f102v2 · f103r · f103v · f104v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f2r: P.10: qoky (3/3) · f3v: P.13: qokchy (3/4) · f7r: P.8: qokchy (2/3) · f7v: P.3: qokchy (4/4); P.2: qoky (4/4) · f9r: P.8: qokchy (3/3) · f10r: P.5: qokchy (3/3) · f11v: P.4: qoky (4/4) · f13r: P.8: qokchy (3/3); P.7: qoky (3/3) · f13v: P.3: qokchy (3/3); P.5: qoky (3/3) · f14r: P.2: qokchy (3/3) · f15v: P.4: qoky (4/4) · f16r: P2.7: qoky (3/3) · f16v: P.10: qokchy (3/3) · f17r: P.7: qokchy (4/4) · f18r: P.12: qokchy (3/3) · f18v: P.2: qokchy.qokchy: direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky: zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus. · f19r: P.1: qoky (3/3); P.5: qoky (3/3) · f19v: P.2: qokchy (4/4) · f21v: P.2: qokchy (4/4) · f22r: P.5: qokchy (3/3); P.11: qokchy (3/3); P.8: qoky (3/3) · f22v · f24r · f25v · f26v · f27v · f29r · f31r · f32r · f33r · f34r · f34v · f36v · f37r · f39v · f40r · f40v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f48r · f49r · f49v · f50r · f51r · f52r · f53r · f55v · f58r · f58v · f66r · f68r3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · fRos · f86v3 · f86v5 · f86v6 · f88v · f89r1 · f90r1 · f90v1 · f90v2 · f94r · f94v · f95r1 · f99r · f99v · f101r1 · f102v2 · f103r · f103v · f104v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 4
 - **Korpus:** A
 
@@ -10230,7 +10230,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** **Kurzwurzel-Konfidenzdeckel v2**
 - **Formale Syntax und Bedingung:** Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★; Ausnahmen (mind. 2 müssen erfüllt sein):; (a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel); (b) Rückwärtstest-Anker (vollständige Liste als Beleg-Tokens dieser Regel geführt, s. u.); (c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext; **HARD CAP ★★** bei < 2 erfüllten Bedingungen; **Klausel (d), GibberishTest-Protokoll (GPA-1):** Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als _versehentlich echte Corpus-Tokens_ und werden vor Testauswertung verworfen; Ersatz-Token werden generiert, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (daiin, chor, or, shol u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.
-- **Empirische Evidenz:** f1r: P1.4: daiin (6/6); P2.9: daiin (6/6); P3.12: daiin (5/5); P3.15: daiin (5/5); P4.24: daiin (5/5); P4.25: daiin (5/5); P4.25: dal (5/5); P4.26: dal (5/5); P1.3: or (5/5); P1.4: or (4/6) · f1v: P.4: dam (3/3); P.8: daiin (4/4); P.3: dal (3/3); P.10: dal (3/3); P.2: or (3/3) · f2r: P.1: daiin (3/3); P.10: daiin (3/3); P.13: daiin (3/3); P.11: dal (3/3); P.3: chaiin (3/3) · f2v: P.2: daiin (5/5); P.3: daiin (4/4); P.5: daiin (4/4); P.6: daiin (4/4); P.7: daiin (5/5) · f3r: P.2: dam (3/3); P.6: dam (3/3); P.11: sheol (3/3); P.3: daiin (3/3); P.16: daiin (3/3); P.17: dal (3/3); P.9: or (2/3); P.15: or (3/3) · f3v: P.10: daiin (5/5); P.6: or (3/4) · f4r: P.1: sheol (3/3); P.3: daiin (3/3); P.4: daiin (4/4); P.7: daiin (4/4); P.9: daiin (3/3); P.13: daiin (3/3); P.2: chaiin (3/3); P.3: chaiin (3/3); P.12: chaiin (3/3) · f4v: P.3: daiin (4/4); P.4: daiin (4/4); P.9: daiin (4/4); P.11: daiin (4/4); P.3: chaiin (4/4) · f5r: P.3: daiin (3/3); P.5: daiin (3/3) · f5v: P.1: daiin (4/4); P.3: daiin (4/4); P.4: daiin (4/4); P.5: daiin (4/4); P.5: dal (4/4) · f6r: P.2: daiin (3/3); P.6: daiin (3/3); P.7: daiin (2/3); P.6: or (3/3); P.12: or (3/3); P.14: kaiim (3/3) · f6v: P.5: dam (4/4); P.1: sar (3/5); P.7: daiin (4/4); P.20: daiin (4/4); P.9: dal (4/4); P.13: or (5/5); P.15: or (4/4); P.2: chaiin (4/4) · f7r: P.4: daiin (3/3); P.10: daiin (3/3) · f7v: P.1: daiin (4/4); P.2: daiin (4/4); P.8: daiin (4/4); P.9: daiin (4/4) · f8r: P1.4: dam (3/3); T1.8: daiin (2/3); P2.9: daiin (3/3); P2.10: daiin (3/3); P2.11: daiin (3/3); P3.18: daiin (3/3); P3.20: or (3/3); P3.17: chaiin (2/2); P3.18: chaiin (3/3) · f8v: P.2: sar (4/4); P.4: daiin (4/4); P.6: daiin (4/4); P.12: daiin (4/4); P.17: daiin (4/4); P.12: dal (4/4); P.15: or (4/4); P.3: chaiin (4/4); P.9: chaiin (4/4) · f9r: P.5: daiin (3/3); P.9: daiin (3/3); P.8: dal (3/3); P.2: or (3/3); P.7: or (3/3); P.2: chaiin (2/3) · f9v: P.1: daiin (4/4); P.3: daiin (4/4); P.7: daiin (4/4); P.8: daiin (4/4); P.9: daiin (4/4) · f10r: P.2: daiin (3/3); P.3: daiin (3/3); P.7: daiin (3/3); P.8: daiin (3/3); P.12: daiin (3/3); P.3: or (3/3); P.4: or (3/3); P.4: chaiin (3/3) · f10v: P.1: daiin (4/4); P.2: daiin (4/4); P.4: daiin (4/4); P.5: daiin (4/4); P.7: daiin (4/4) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r2 · f72r3 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: P1.4: daiin (6/6); P2.9: daiin (6/6); P3.12: daiin (5/5); P3.15: daiin (5/5); P4.24: daiin (5/5); P4.25: daiin (5/5); P4.25: dal (5/5); P4.26: dal (5/5); P1.3: or (5/5); P1.4: or (4/6) · f1v: P.4: dam (3/3); P.8: daiin (4/4); P.3: dal (3/3); P.10: dal (3/3); P.2: or (3/3) · f2r: P.1: daiin (3/3); P.10: daiin (3/3); P.13: daiin (3/3); P.11: dal (3/3); P.3: chaiin (3/3) · f2v: P.2: daiin (5/5); P.3: daiin (4/4); P.5: daiin (4/4); P.6: daiin (4/4); P.7: daiin (5/5) · f3r: P.2: dam (3/3); P.6: dam (3/3); P.11: sheol (3/3); P.3: daiin (3/3); P.16: daiin (3/3); P.17: dal (3/3); P.9: or (2/3); P.15: or (3/3) · f3v: P.10: daiin (5/5); P.6: or (3/4) · f4r: P.1: sheol (3/3); P.3: daiin (3/3); P.4: daiin (4/4); P.7: daiin (4/4); P.9: daiin (3/3); P.13: daiin (3/3); P.2: chaiin (3/3); P.3: chaiin (3/3); P.12: chaiin (3/3) · f4v: P.3: daiin (4/4); P.4: daiin (4/4); P.9: daiin (4/4); P.11: daiin (4/4); P.3: chaiin (4/4) · f5r: P.3: daiin (3/3); P.5: daiin (3/3) · f5v: P.1: daiin (4/4); P.3: daiin (4/4); P.4: daiin (4/4); P.5: daiin (4/4); P.5: dal (4/4) · f6r: P.2: daiin (3/3); P.6: daiin (3/3); P.7: daiin (2/3); P.6: or (3/3); P.12: or (3/3); P.14: kaiim (3/3) · f6v: P.5: dam (4/4); P.1: sar (3/5); P.7: daiin (4/4); P.20: daiin (4/4); P.9: dal (4/4); P.13: or (5/5); P.15: or (4/4); P.2: chaiin (4/4) · f7r: P.4: daiin (3/3); P.10: daiin (3/3) · f7v: P.1: daiin (4/4); P.2: daiin (4/4); P.8: daiin (4/4); P.9: daiin (4/4) · f8r: P1.4: dam (3/3); T1.8: daiin (2/3); P2.9: daiin (3/3); P2.10: daiin (3/3); P2.11: daiin (3/3); P3.18: daiin (3/3); P3.20: or (3/3); P3.17: chaiin (2/2); P3.18: chaiin (3/3) · f8v: P.2: sar (4/4); P.4: daiin (4/4); P.6: daiin (4/4); P.12: daiin (4/4); P.17: daiin (4/4); P.12: dal (4/4); P.15: or (4/4); P.3: chaiin (4/4); P.9: chaiin (4/4) · f9r: P.5: daiin (3/3); P.9: daiin (3/3); P.8: dal (3/3); P.2: or (3/3); P.7: or (3/3); P.2: chaiin (2/3) · f9v: P.1: daiin (4/4); P.3: daiin (4/4); P.7: daiin (4/4); P.8: daiin (4/4); P.9: daiin (4/4) · f10r: P.2: daiin (3/3); P.3: daiin (3/3); P.7: daiin (3/3); P.8: daiin (3/3); P.12: daiin (3/3); P.3: or (3/3); P.4: or (3/3); P.4: chaiin (3/3) · f10v: P.1: daiin (4/4); P.2: daiin (4/4); P.4: daiin (4/4); P.5: daiin (4/4); P.7: daiin (4/4) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r2 · f72r3 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -10240,7 +10240,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Status:** Validiert
 - **Name / Fokus:** **Präfix-Hierarchie-Protokoll**
 - **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):; [op-/of- Komp. (R48)] → [d- Relativ (R45)] → [Konj.: o-/qo-] → [Präp.: l-] → [Komparativ: k-] → [Basis]; **Inventar (abschließend):** Nur diese fünf Klassen bilden R41-Schalen. p-, y-, t-, sh-/she- sind Präfixe anderer Systeme (y-/t- = Verbalpräfixe R3/R4; sh-/she- = nominalisierende Schale; p- = Pe-Nominalkonstrukt, zusätzlich OP-A-Randallograph-Kandidat) und zählen NICHT als R41-Schale; **Korrektur v9.9.3:** l- und k- sind GETRENNTE, aufeinanderfolgende Slots (Präp. vor Komparativ), nicht eine Präp.-Klasse (Korpus l- vor k- 127:2, qo- vor k- 310:0, k/t komplementär, 0 Belege gestapelt). op-/of- ist äußerster Koordinaten-Wrapper (nichts davor belegt: dop-/lop-/oop-/kop- = 0), nicht die innerste Schale. qok-/qod- als Eigenpräfixe gestrichen (lösen als qo-k-/qo-d- auf); **Ungültig:**; (a) Slot-Reihenfolge verletzt (z. B. Präp. vor Konj.: l-o-); (b) eine Slot-Klasse mehrfach besetzt (Doppel-Konj.: o-o-/qo-o-/o-qo-); (c) d- nicht in äußerster der inneren Schalen (= R45 b), darf nur vom Kompositum-Wrapper umschlossen werden; Maximale Schalentiefe = Zahl der besetzten Slots (≤ 5); real erreichbar sind Konj. → Präp. → Komparativ (→ Komp. außen), da R45 die Folge d- + Vokalindikator ausschließt und dq- 0 Korpusbelege hat. Die hebräischen Klassen-Pendants ohne EVA-Realisierung (Konj. v-, Präp. b-/m-, Artikel ha-) entfallen aus der Slot-Definition.
-- **Empirische Evidenz:** f1r: 1× korrekt geschichtete Präfixkette (okchoy (o-k-)); VERLETZUNG: P1.3: cthoary (c-o-, Grund a); P3.11: cphodales (c-o-, Grund a); P3.13: cphodaiils (c-o-, Grund a); P3.19: cthols (c-o-, Grund a); P3.19: dlocta (d-l-o-, Grund a) · f1v: 2× korrekt geschichtete Präfixkette (lkody (l-k-), dksheey (d-k-)); VERLETZUNG: P.5: cphoal (c-o-, Grund a) · f2r: 1× korrekt geschichtete Präfixkette (dlssho (d-l-)); VERLETZUNG: P.1: ckholsy (c-ol-, Grund a) · f3r: 2× korrekt geschichtete Präfixkette (qokody (qo-k-), oporar (op-o-)) · f4r: VERLETZUNG: P.8: cpholdy (c-ol-, Grund a); P.9: ckhochy (c-o-, Grund a) · f4v: 1× korrekt geschichtete Präfixkette (dlod (d-l-)); VERLETZUNG: P.9: qooko (qo-o-, Grund b) · f5r: VERLETZUNG: P.7: qotoeey (qo-o-, Grund b) · f6r: VERLETZUNG: P.10: odshe (o-d-, Grund c) · f6v: 2× korrekt geschichtete Präfixkette (qokchod (qo-k-), octham (o-c-)); VERLETZUNG: P.3: oochockhy (o-o-, Grund b); P.17: cthodam (c-o-, Grund a) · f7r: VERLETZUNG: P.6: qotoees (qo-o-, Grund b) · f7v: 2× korrekt geschichtete Präfixkette (oksholshol (o-k-), okshodeeen (o-k-)) · f8r: 2× korrekt geschichtete Präfixkette (okche (o-k-), oksheo (o-k-)); VERLETZUNG: P1.1: cfhodar (c-o-, Grund a) · f9r: VERLETZUNG: P.6: cfhodoral (c-o-, Grund a) · f9v: 1× korrekt geschichtete Präfixkette (oporody (op-o-)); VERLETZUNG: P.5: olcfholy (ol-c-o-, Grund a); P.6: cthodyko (c-o-, Grund a) · f10r: 1× korrekt geschichtete Präfixkette (octhody (o-c-)); VERLETZUNG: P.2: cthoor (c-o-, Grund a); P.6: qoctholy (qo-c-o-, Grund b); P.10: oqotar (o-qo-, Grund b) · f10v: 1× korrekt geschichtete Präfixkette (qokchyky (qo-k-)) · f11v: 1× korrekt geschichtete Präfixkette (qokchd (qo-k-)); VERLETZUNG: P.1: poldchody (ol-d-, Grund c) · f13r: 1× korrekt geschichtete Präfixkette (okchal (o-k-)) · f13v: 1× korrekt geschichtete Präfixkette (qokchory (qo-k-)) · f14r: VERLETZUNG: P.5: qotolo (qo-o-, Grund b) · f14v · f15r · f16v · f17r · f17v · f18r · f19r · f19v · f20r · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f26r · f26v · f27v · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f43r · f43v · f44r · f44v · f45r · f46r · f46v · f47r · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f85v2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
+- **Empirische Evidenz:** f1r: 1× korrekt geschichtete Präfixkette (okchoy (o-k-)); VERLETZUNG: P1.3: cthoary (c-o-, Grund a); P3.11: cphodales (c-o-, Grund a); P3.13: cphodaiils (c-o-, Grund a); P3.19: cthols (c-o-, Grund a); P3.19: dlocta (d-l-o-, Grund a) · f1v: 2× korrekt geschichtete Präfixkette (lkody (l-k-), dksheey (d-k-)); VERLETZUNG: P.5: cphoal (c-o-, Grund a) · f2r: 1× korrekt geschichtete Präfixkette (dlssho (d-l-)); VERLETZUNG: P.1: ckholsy (c-ol-, Grund a) · f3r: 2× korrekt geschichtete Präfixkette (qokody (qo-k-), oporar (op-o-)) · f4r: VERLETZUNG: P.8: cpholdy (c-ol-, Grund a); P.9: ckhochy (c-o-, Grund a) · f4v: 1× korrekt geschichtete Präfixkette (dlod (d-l-)); VERLETZUNG: P.9: qooko (qo-o-, Grund b) · f5r: VERLETZUNG: P.7: qotoeey (qo-o-, Grund b) · f6r: VERLETZUNG: P.10: odshe (o-d-, Grund c) · f6v: 2× korrekt geschichtete Präfixkette (qokchod (qo-k-), octham (o-c-)); VERLETZUNG: P.3: oochockhy (o-o-, Grund b); P.17: cthodam (c-o-, Grund a) · f7r: VERLETZUNG: P.6: qotoees (qo-o-, Grund b) · f7v: 2× korrekt geschichtete Präfixkette (oksholshol (o-k-), okshodeeen (o-k-)) · f8r: 2× korrekt geschichtete Präfixkette (okche (o-k-), oksheo (o-k-)); VERLETZUNG: P1.1: cfhodar (c-o-, Grund a) · f9r: VERLETZUNG: P.6: cfhodoral (c-o-, Grund a) · f9v: 1× korrekt geschichtete Präfixkette (oporody (op-o-)); VERLETZUNG: P.5: olcfholy (ol-c-o-, Grund a) · f10r: 1× korrekt geschichtete Präfixkette (octhody (o-c-)); VERLETZUNG: P.2: cthoor (c-o-, Grund a); P.6: qoctholy (qo-c-o-, Grund b); P.10: oqotar (o-qo-, Grund b) · f10v: 1× korrekt geschichtete Präfixkette (qokchyky (qo-k-)) · f11v: 1× korrekt geschichtete Präfixkette (qokchd (qo-k-)); VERLETZUNG: P.1: poldchody (ol-d-, Grund c) · f13r: 1× korrekt geschichtete Präfixkette (okchal (o-k-)) · f13v: 1× korrekt geschichtete Präfixkette (qokchory (qo-k-)) · f14r: VERLETZUNG: P.5: qotolo (qo-o-, Grund b) · f14v · f15r · f16v · f17r · f17v · f18r · f19r · f19v · f20r · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f26r · f26v · f27v · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f43r · f43v · f44r · f44v · f45r · f46r · f46v · f47r · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
 - **Konfidenz-Bewertung:** 3
 - **Korpus:** AB
 
@@ -11906,17 +11906,17 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 
 Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln, **Phase 2b** prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen.
 
-**Seed:** 42 (reproduzierbar) · **Stichprobe:** 300 Tokens (231 distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex. Phase 1 und 2 nutzen dieselbe Stichprobe, Phase 2b sampelt echte Absatzsequenzen bis zum gleichen Token-Budget.
+**Seed:** 42 (reproduzierbar) · **Stichprobe:** 300 Tokens (235 distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex. Phase 1 und 2 nutzen dieselbe Stichprobe, Phase 2b sampelt echte Absatzsequenzen bis zum gleichen Token-Budget.
 
 ### Phase 1: Lexikon-CUT: Aggregatmetriken
 
 | Kennzahl | Wert |
 | --- | --- |
-| TopGap-Median | 22 |
-| Top-1-Quote (TopGap > 20) | 50 % |
+| TopGap-Median | 17.5 |
+| Top-1-Quote (TopGap > 20) | 48 % |
 | Ambiguitätsindex (∅ Kandidaten) | 0.9 |
 | N analysiert | 300 |
-| davon distinkte Typen | 231 |
+| davon distinkte Typen | 235 |
 
 
 ### Phase 1 nach Lesarten-Kollaps: OP5-Referenzkennzahl
@@ -11924,9 +11924,9 @@ Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante 
 | Kennzahl | Wert |
 | --- | --- |
 | Abdeckung (≥ 1 Lesart) | 63 % |
-| Exklusivitätsquote | 80 % |
+| Exklusivitätsquote | 81 % |
 | TopGap-Median (kollabiert) | 46 |
-| Top-1-Quote (kollabiert) | 88 % |
+| Top-1-Quote (kollabiert) | 87 % |
 | N analysierbar | 189 |
 
 
@@ -11936,15 +11936,15 @@ Rohwerte und kollabierte Werte stammen aus demselben Lauf (Seed 42, N=300). Die 
 
 | Regel | Häufigkeit |
 | --- | --- |
-| R40 | 69 |
-| R42 | 13 |
-| R4 | 2 |
+| R40 | 65 |
+| R42 | 17 |
+| R4 | 3 |
 | R50 | 2 |
 
 
 ### Phase 1: Befund
 
-✓ **Phase-1-Zielkorridor erreicht:** TopGap-Median 22 (> 20, N=300 ≥ 300). OP5 gilt erst mit Phase-2-Ergebnissen (generativer CUT) als geschlossen.
+⚠ **Warnzone:** TopGap-Median 17.5 (15–20). Tendenz zur Eindeutigkeit, aber noch nicht im Zielkorridor.
 
 ### Phase 2: Generativer CUT
 
@@ -11952,10 +11952,10 @@ Rohwerte und kollabierte Werte stammen aus demselben Lauf (Seed 42, N=300). Die 
 
 | Kennzahl | Wert |
 | --- | --- |
-| Ablehnungsquote (R41/R65) | 1 % |
-| davon R41 | 2 |
-| davon R65 | 1 |
-| ∅ Branch-Count | 0.94 |
+| Ablehnungsquote (R41/R65) | 0.3 % |
+| davon R41 | 1 |
+| davon R65 | 0 |
+| ∅ Branch-Count | 0.91 |
 | Tokens mit Verzweigung | 195 |
 | Gekappt (Suchraum > Limit) | 0 |
 
@@ -11966,9 +11966,9 @@ Rohwerte und kollabierte Werte stammen aus demselben Lauf (Seed 42, N=300). Die 
 
 | Kennzahl | Wert |
 | --- | --- |
-| Absätze analysiert | 48 |
-| Tokens analysiert | 302 |
-| R19-Treffer | 6 |
+| Absätze analysiert | 37 |
+| Tokens analysiert | 303 |
+| R19-Treffer | 5 |
 
 
 ## XIV. Offene Probleme und ungelöste Widersprüche
@@ -12059,7 +12059,7 @@ _Arbeitshypothese: Satelliten-Test widerlegt die Selbstzitat-Hypothese: seltene 
 
 **Schwere:** hoch · **Status:** geprüft / belastet
 
-Dieselbe Lesepipeline (Lexikon, CUT-Zerlegung, Wort-für-Wort-Glossen) liest sinnfreien Markov-2-Text aus Voynich-Glyphen und lateinischen Naibbe-Chiffretext fast genauso gut wie das Manuskript: sichere CUT-Lesungen 43,6 % bzw. 43,3 % gegenüber 45,2 %, Lexikontreffer 57,7 % bzw. 50,7 % gegenüber 59,0 %, mit überlappenden Konfidenzintervallen. Im Blindtest (30 Passagen, drei Bewertende, vorab festgelegte Regel) wirken die übersetzten Voynich-Passagen nicht zusammenhängender als übersetzter Markov-Text (Mittel 2,20 gegenüber 2,30; p = 0,68). Die Pipeline misst damit Ähnlichkeit zur Voynich-Wortoberfläche, nicht Bedeutung. Details: siehe Modellvergleich.
+Dieselbe Lesepipeline (Lexikon, CUT-Zerlegung, Wort-für-Wort-Glossen) liest sinnfreien Markov-2-Text aus Voynich-Glyphen und lateinischen Naibbe-Chiffretext fast genauso gut wie das Manuskript: sichere CUT-Lesungen 52,5 % bzw. 47,8 % gegenüber 53,4 %, Lexikontreffer 57,7 % bzw. 50,7 % gegenüber 59,0 %. Bei Markov-2 überlappen die Konfidenzintervalle, Naibbe erreicht 86 bis 90 % des Manuskriptwerts. Im Blindtest (30 Passagen, drei Bewertende, vorab festgelegte Regel) wirken die übersetzten Voynich-Passagen nicht zusammenhängender als übersetzter Markov-Text (Mittel 2,20 gegenüber 2,30; p = 0,68). Die Pipeline misst damit Ähnlichkeit zur Voynich-Wortoberfläche, nicht Bedeutung. Details: siehe Modellvergleich.
 
 _Arbeitshypothese: Wort- und Satzlesungen gelten nicht als Beleg für das hebräische Lesemodell, solange sie die Kontrollen nicht klar übertreffen. Ein künftiger Test sollte mit festem, eingefrorenem Schlüssel zurückgehaltene Folios und Kontrolltexte dekodieren und die Ausgaben mit einem Sprachmodell der Zielsprache bewerten, statt mit wenigen menschlichen Bewertenden._
 
@@ -12092,7 +12092,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript: Formales Entzifferungssystem · Version 9.13.0 · Oktober 2026
+Voynich-Manuskript: Formales Entzifferungssystem · Version 9.13.0 · November 2026
 Lexikon: 419 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 34/37 (92%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
