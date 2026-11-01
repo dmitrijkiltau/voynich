@@ -95,7 +95,7 @@ export const API_CATEGORIES = [
 				},
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', placeholder: { en: 'e.g. 42', de: 'z. B. 42' }, desc: { en: 'Seed for the Mulberry32 PRNG. Same seed + same sampleSize = identical result (cacheable). Default: Date.now()', de: 'Seed für den Mulberry32-PRNG. Gleicher Seed + gleiche sampleSize = identisches Ergebnis (cachebar). Standard: Date.now()' } },
-					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 1000, desc: { en: 'Number of tokens to draw (weighted sample from the corpus for phase 1/2; token budget for the paragraph sample in phase 2b). Allowed range: 50–1000.', de: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus für Phase 1/2; Token-Budget für die Absatzstichprobe in Phase 2b). Erlaubter Bereich: 50–1000.' } },
+					{ name: 'sampleSize', in: 'query', type: 'number', default: 300, min: 50, max: 2000, desc: { en: 'Number of tokens to draw (weighted sample from the corpus for phase 1/2; token budget for the paragraph sample in phase 2b). Allowed range: 50–2000.', de: 'Anzahl der zu ziehenden Tokens (gewichtete Stichprobe aus dem Korpus für Phase 1/2; Token-Budget für die Absatzstichprobe in Phase 2b). Erlaubter Bereich: 50–2000.' } },
 					{ name: 'perToken', in: 'query', type: 'boolean', default: true, desc: { en: 'If false, the perToken arrays (phase 1/2) and the perParagraph array (phase 2b) are omitted (response becomes much smaller).', de: 'Wenn false, werden die perToken-Arrays (Phase 1/2) und das perParagraph-Array (Phase 2b) ausgelassen (Antwort wird deutlich kleiner).' } },
 				],
 				responseExample: {
@@ -121,7 +121,7 @@ export const API_CATEGORIES = [
 					{ label: { en: 'Standard (random seed, 300 tokens, incl. perToken)', de: 'Standard (Zufalls-Seed, 300 Tokens, inkl. perToken)' }, code: 'curl http://localhost:5173/api/cut' },
 					{ label: { en: 'Deterministic (seed 42, 500 tokens)', de: 'Deterministisch (Seed 42, 500 Tokens)' }, code: "curl 'http://localhost:5173/api/cut?seed=42&sampleSize=500'" },
 					{ label: { en: 'Aggregates only (without perToken/perParagraph arrays)', de: 'Nur Aggregate (ohne perToken/perParagraph-Arrays)' }, code: "curl 'http://localhost:5173/api/cut?seed=42&perToken=false'" },
-					{ label: { en: 'Invalid parameter', de: 'Fehlerhafter Parameter' }, code: 'curl http://localhost:5173/api/cut?sampleSize=10\n# → 400 { "error": "sampleSize must be between 50 and 1000" }' },
+					{ label: { en: 'Invalid parameter', de: 'Fehlerhafter Parameter' }, code: 'curl http://localhost:5173/api/cut?sampleSize=10\n# → 400 { "error": "sampleSize must be between 50 and 2000" }' },
 				],
 			},
 			{

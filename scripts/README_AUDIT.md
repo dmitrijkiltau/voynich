@@ -89,9 +89,10 @@ gekennzeichnet.
 | `GET /api/backtest` | bestehende Einträge (Doppelungen vermeiden) | E |
 | `GET /api/segmentation` | korpusstatistische Gegenprobe für Affix-Kandidaten (Aggregat, kein Token-Beleg) | C, D2 |
 | `GET /api/cut` | OP5-Kennzahlen (Seed fest 42, zitierfähig) | F |
-| `GET /api/entropy` | OP3-H2-Kennzahlen (gespeicherte Messwerte) | F |
+| `GET /api/entropy` | gespeicherte H2-Messwerte (Voynich H-Layer, WLC); die einheitengematchten OP3-Zahlen im OP3-Text stammen aus `entropy_validation/op3_entropy_test.py`, nicht aus diesem Endpunkt | F |
 | `GET /api/word-length` | OP1-Kennzahlen (gespeicherte Messwerte) | F |
-| `GET /api/gibberish/stats` · `/protocol` | app-interne OP3-Kontrollwerte, kein Ersatz für `/api/entropy` | F |
+| `GET /api/zipf` | Zipf-Kennzahlen (α, Typen, Hapax) des Manuskripts und der Kontrolltexte | F |
+| `GET /api/gibberish/stats` · `/protocol?seed=42` | app-interne OP3-Kontrollwerte, kein Ersatz für `/api/entropy` | F |
 
 Nicht Teil des Audit-Standards: `/api/lexicon` (Volldump), `/api/lexicon/frequencies`, `/api/folios`,
 `/api/translate`, `/api/gibberish/run`, `/api/gibberish/analyze`.
@@ -361,7 +362,8 @@ werden übersprungen.
 ## F. Open Problems
 
 Kennzahlen: OP5 → `/api/cut`; Einzeltoken-CUT → `cut.py` (Port des App-CUT, gleiche Kandidaten wie die API, mit
-`--app-sample` auch gleiche Stichprobe) · OP3 → `/api/entropy` · OP1 → `/api/word-length`.
+`--app-sample` auch gleiche Stichprobe) · OP3 → `entropy_validation/op3_entropy_test.py` (Quelle der Zahlen im OP3-Text; `/api/entropy` nur als Gegenprobe) · OP1 → `/api/word-length` ·
+OP16 → `hapax_by_transcriptor.py` (sobald im Projekt) · Kontrollwerte → `GET /api/zipf`.
 
 Status-Update (`TARGET` = OP-Nummer; Felder `status`, `problem`, `hypothesis`, nur geänderte):
 

@@ -44,7 +44,7 @@
 
 	/** @type {import('./validation.data.js').RunField[]} */
 	const RUN_FIELDS = $derived([
-		{ id: 'cut-sample-input', label: C.controls.sampleLabel, min: 50, max: 1000, step: 50, get: () => sampleSize, set: (v) => { sampleSize = v; } },
+		{ id: 'cut-sample-input', label: C.controls.sampleLabel, min: 50, max: 2000, step: 50, get: () => sampleSize, set: (v) => { sampleSize = v; } },
 	]);
 
 	const SCALE_LABELS = $derived(zoneLabels(THRESHOLDS.cut, C.thresholds, {

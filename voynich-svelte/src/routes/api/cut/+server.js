@@ -9,7 +9,7 @@ import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from '$lib/comp
 import { version } from '../../../../package.json';
 
 const MIN_SAMPLE = 50;
-const MAX_SAMPLE = 1000;
+const MAX_SAMPLE = 2000;
 const DEFAULT_SAMPLE = 300;
 const DEFAULT_SEED = 42;
 const CACHE_MAX = 50;
