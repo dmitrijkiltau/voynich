@@ -15,7 +15,7 @@ liefern nur korpusweite Zählungen.
   (kein stiller leerer Korpus). Die früheren Stolfi-TXT-Dateien `fXXX[r|v].txt` gibt es nicht mehr.
 - `voynich_konsens.tsv` (Konsens-Export) wird nur von `stolfi.load_konsens()` und `selftest_local.py` gelesen.
 - **Lexikon** (nur `cut.py`, `lexicon_audit.py`, `lexicon_edge_check.py`, `op_b_test.py`,
-  `inventory_consistency.py`, `cut_parity.py`): steckt nicht in den Sammeldateien. `lexicon_source.py` nimmt der
+  `cut_parity.py`): steckt nicht in den Sammeldateien. `lexicon_source.py` nimmt der
   Reihe nach `VOYNICH_LEXICON` (URL oder Pfad), eine Datei `voynich_lexicon.json` (im `VOYNICH_DATA`-Ordner, neben
   den Skripten oder im aktuellen Verzeichnis) und zuletzt `https://voynich.kiltau.com/api/lexicon?raw=true`.
   Offline-Snapshot einmal erzeugen: `python3 lexicon_source.py --save`. Der Snapshot ist an die App-Version
@@ -35,7 +35,6 @@ liefern nur korpusweite Zählungen.
 | `lexicon_audit.py`, `lexicon_edge_check.py`, `op_b_test.py` | lokal (Layers) + Lexikon (Snapshot oder API) |
 | `cut.py` | angereichertes Lexikon (Snapshot oder API); `--sample` zusätzlich `voynich_konsens.tsv` |
 | `cut_parity.py` | angereichertes Lexikon + App-CUT (`/api/cut`); offline nur mit `--cut-response cut.json` und Lexikon-Snapshot |
-| `inventory_consistency.py` | Lexikon + `/api/gibberish/analyze` je Wort; kein Offline-Pfad |
 | `folio_crop.py` | lokale Bilder |
 
 ## Skripte
@@ -47,8 +46,8 @@ liefern nur korpusweite Zählungen.
 - **extract_tokens.py** `<folio>` — Tokens eines Folios (Default H-Layer). `--all-layers`, `--positions`
   (Positionsanalysen, z. B. R60), `--unit phrase` (Positionen pro Stolfi-Phrase inkl. Grenztyp `-`/`=`
   statt pro Locus-Zeile), `--tsv`. Die Rosette (`fRos`) hat keine H-Zeilen: `--transcriptor` oder
-  `--all-layers` verwenden. Korpusweite H-Auswertungen (`neighbor_selfsim`, `lexicon_edge_check`, `op_b_*`,
-  `inventory_consistency`) lesen über `stolfi.base_lines()`: H, bei Folios ganz ohne H-Layer
+  `--all-layers` verwenden. Korpusweite H-Auswertungen (`neighbor_selfsim`, `lexicon_edge_check`, `op_b_*`)
+  lesen über `stolfi.base_lines()`: H, bei Folios ganz ohne H-Layer
   (`fRos`, `f116v`) pro Locus die beste vorhandene Lage (Rangfolge `_SIGLEN_PREFERRED`, bei `fRos` also U vor V).
 - **selftest_local.py** — Lauf gegen die Originaldateien: Layers laden (Formatwarnungen), Folio- und
   Transkriptor-Inventar, Grep-Stichprobe, Konsens-Export parsen und gegen `paragraph_consensus()` abgleichen.
@@ -86,12 +85,6 @@ liefern nur korpusweite Zählungen.
     `--dump-ambiguous` listet die echt konkurrierenden Lesarten einzeln; `--collapse` zeigt je Token die
     kollabierten Lesarten (`l-`+`chedy` = `lchedy`); `--json`.
   - Beispiel: `python3 cut.py --app-sample 'https://voynich.kiltau.com/api/cut?sampleSize=1000&seed=42' --report`
-- **inventory_consistency.py** — gleicht das eigenständige R41-Präfixinventar von `cut.py` gegen die App
-  (`/api/gibberish/analyze`) ab. Die getrennte Pflege ist Absicht (eine geteilte Datei machte den Abgleich
-  zirkulär). Geprüft wird, ob `cut.py` die Lesart der App enumeriert: `AGREE`, `BENIGN` (App-Wurzel nicht im
-  Lexikon oder korrekt verworfen), `DIVERGENCE` (echte Lücke). Sollzustand `DIVERGENCE: 0`; nach jeder
-  Änderung an einem der beiden Inventare laufen lassen. Braucht die API. `--n N` (Default 80, häufigste Types
-  aus den Layers), `--cut PATH` / `VOYNICH_CUT`, `--delay`.
 - **cut_parity.py** — Regressionsprüfung: lässt `cut.py` auf den Tokens einer `/api/cut`-Antwort laufen und
   vergleicht je Token die vollständige Kandidatenliste (Präfix, Wurzel, Suffix, Score) und die Kennzahlen von
   `phase1`. Exit-Code 1 bei jeder Abweichung. Nach jeder Änderung an `cut.utils.js`, den Präfix-/Suffixlisten in
@@ -153,6 +146,4 @@ liefern nur korpusweite Zählungen.
 - `lexicon_audit.py` prüft nur `eva`-Werte, keine Morph-Zerlegungen.
 - `paragraph_consensus()` und `deriveParagraphInfo()` liefern auf den Layers-Dateien identische Tokens (0 Abweichungen
   bei 5 362 Loci). Gemeinsame Regel: `*`/`@` im Wort werden entfernt und markieren das Token als unsicher, Läufe
-  mit anderen Nicht-Buchstaben (`%%%%`, `?`) fallen weg, ein `-`/`=` mitten im Wort trennt. Ein älterer
-  `voynich_konsens.tsv`-Export weicht noch an Loci mit `-` im Wort ab (z. B. f21v.P.4), bis er neu aus der App
-  erzeugt wird.
+  mit anderen Nicht-Buchstaben (`%%%%`, `?`) fallen weg, ein `-`/`=` mitten im Wort trennt.
