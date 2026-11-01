@@ -40,7 +40,7 @@ if (unknown.length || !only.length) {
   process.exit(1);
 }
 
-const { version, folios, unregistered } = await loadApiFolios(APP);
+const { version, folios, unregistered, duplicates } = await loadApiFolios(APP);
 const meta = { version, date: new Date().toISOString().slice(0, 10) };
 
 /** @type {Map<string, string>} */
@@ -69,6 +69,7 @@ for (const id of konsens.noConsensus) {
   warnings.push(`${id}: no paragraphs consensus in the API (${n} transcription loci)`);
 }
 for (const id of unregistered) warnings.push(`${id}: JSON exists but is in no quire (layers go to the last-resort file)`);
+for (const d of duplicates) warnings.push(`${d}: unregistered duplicate, skipped`);
 
 if (only.includes('konsens')) files.set(KONSENS_FILE, konsens.content);
 if (only.includes('meta'))    files.set(META_FILE, buildFolioMeta(folios, meta));

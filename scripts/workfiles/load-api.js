@@ -16,7 +16,7 @@ import { pathToFileURL } from 'url';
 
 /**
  * @param {string} appDir  absolute path of voynich-svelte/
- * @returns {Promise<{ version: string, folios: ApiFolio[], unregistered: string[] }>}
+ * @returns {Promise<{ version: string, folios: ApiFolio[], unregistered: string[], duplicates: string[] }>}
  */
 export async function loadApiFolios(appDir) {
   // SvelteKit resolves svelte.config.js and src/ from the working directory.
@@ -63,7 +63,24 @@ export async function loadApiFolios(appDir) {
       const reg = registered.get(id);
       folios.push({ id, q: reg?.q ?? null, quireLabel: reg?.label || null, data });
     }
-    return { version, folios, unregistered };
+
+    // An unregistered JSON that repeats a registered folio's transcription (f085v2 = fRos) would
+    // count every token twice in corpus-wide statistics: keep the registered one only.
+    /** @type {Map<string, string>} */
+    const seen = new Map();
+    for (const f of folios) {
+      const paras = f.data.transcription?.paragraphs;
+      if (f.q !== null && paras) seen.set(JSON.stringify(paras), f.id);
+    }
+    /** @type {string[]} */
+    const duplicates = [];
+    const kept = folios.filter(f => {
+      const paras = f.data.transcription?.paragraphs;
+      const of = f.q === null && paras ? seen.get(JSON.stringify(paras)) : undefined;
+      if (of) duplicates.push(`${f.id} (= ${of})`);
+      return !of;
+    });
+    return { version, folios: kept, unregistered: unregistered.filter(id => !duplicates.some(d => d.startsWith(`${id} `))), duplicates };
   } finally {
     await vite.close();
   }
