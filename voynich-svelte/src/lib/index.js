@@ -186,36 +186,32 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Zipf-Vergleich: Italienisch (Dante, Boccaccio), Latein (Caesar, Vergil, Gesta Romanorum), Hawaiisch und Griechisch als Kontrolltexte',
-      en: 'Zipf comparison: Italian (Dante, Boccaccio), Latin (Caesar, Virgil, Gesta Romanorum), Hawaiian and Greek added as control texts',
+      de: 'CUT-API und CUT-Werkzeug: Stichprobengröße bis 2000 Tokens (vorher 1000)',
+      en: 'CUT API and tool: sample size up to 2000 tokens (previously 1000)',
     },
     {
-      de: 'Wortlänge und Entropie: Griechisch (Dioskurides, De materia medica) als zusätzliche Kontrolle',
-      en: 'Word length and entropy: Greek (Dioscorides, De materia medica) added as a control',
+      de: 'Lesarten-Kollaps im CUT neu gemessen: Kennzahlen im Modellvergleich und in OP5 aktualisiert (sichere CUT-Lesungen: Manuskript 53,4 %, Markov-2 52,5 %, Naibbe 47,8 %)',
+      en: 'Reading collapse in the CUT re-measured: figures in the model comparison and OP5 updated (confident CUT readings: manuscript 53.4%, Markov-2 52.5%, Naibbe 47.8%)',
     },
     {
-      de: 'Toolkits für Wortlänge, Entropie und Zipf enthalten die neuen Kontrollkorpora',
-      en: 'The word-length, entropy and Zipf toolkits include the new control corpora',
+      de: 'OP4 (Hapax-Anteil): Problem und Hypothese überarbeitet; Transkriptionsrauschen erklärt höchstens rund 0,05',
+      en: 'OP4 (hapax share): problem and hypothesis revised; transcription noise accounts for at most about 0.05',
     },
     {
-      de: 'Rückwärtstest auf der englischen Seite und im englischen Export vollständig übersetzt',
-      en: 'Backwards test fully translated on the English page and in the English export',
+      de: 'EVA-Parser: Zeilen- und Absatzende gelten immer als Wortgrenze ("cthod-yko" sind zwei Wörter)',
+      en: 'EVA parser: line and paragraph ends always count as a word break ("cthod-yko" is two words)',
     },
     {
-      de: 'Validierungsexport: CUT zeigt Rohwerte und die OP5-Kennzahl nach Lesarten-Kollaps nebeneinander',
-      en: 'Validation export: CUT shows raw values and the OP5 figure after reading collapse side by side',
+      de: 'Konsens: Zeilen mit zusammengeführten Tokens ohne gemeinsame Mehrheit behalten ihr Zeilenende',
+      en: 'Consensus: merged tokens without a common majority keep their line end',
     },
     {
-      de: 'Offene Probleme OP4, OP5, OP14, OP15 und OP16 präziser formuliert',
-      en: 'Open problems OP4, OP5, OP14, OP15 and OP16 worded more precisely',
+      de: 'Neue Arbeitsdateien (workfiles/): Konsens, Folio-Metadaten und alle Transkriptor-Layer als kompakte TSV/JSON-Dateien',
+      en: 'New workfiles (workfiles/): consensus, folio metadata and all transcriber layers as compact TSV/JSON files',
     },
     {
-      de: 'Behoben: unersetzter Platzhalter in OP5 im Validierungsexport',
-      en: 'Fixed: unreplaced placeholder in OP5 in the validation export',
-    },
-    {
-      de: 'Behoben: Standdatum zeigte einen festen Monat statt des Build-Datums',
-      en: 'Fixed: the “as of” date showed a fixed month instead of the build date',
+      de: 'Download-ZIPs der Entropie-, Slot- und Wortlängen-Validierung aktualisiert; Slot-Validierung nutzt morphology.py statt cut.py',
+      en: 'Download ZIPs of the entropy, slot and word-length validations updated; the slot validation uses morphology.py instead of cut.py',
     },
   ],
   date: dateLabel('de'),

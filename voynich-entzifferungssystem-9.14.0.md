@@ -1,5 +1,5 @@
 # Voynich-Manuskript: Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.13.0 · November 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.14.0 · November 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -30,16 +30,15 @@ Dieses Dokument fasst das hebräische Lesemodell zusammen, eines von mehreren Mo
 
 Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer; die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats (Diagnose → Symptombeschreibung → Therapieindikation → Prognose). Stand: Die Lesungen unterscheiden das Manuskript bisher nicht von sinnfreien Kontrolltexten, und die Zeichenzuordnung erzeugt aus hebräischem Text keine Voynich-Statistik. Das Modell gilt daher in seiner jetzigen Form als nicht gestützt.
 
-**Korrekturen in v9.13.0:**
+**Korrekturen in v9.14.0:**
 
-- Zipf-Vergleich: Italienisch (Dante, Boccaccio), Latein (Caesar, Vergil, Gesta Romanorum), Hawaiisch und Griechisch als Kontrolltexte
-- Wortlänge und Entropie: Griechisch (Dioskurides, De materia medica) als zusätzliche Kontrolle
-- Toolkits für Wortlänge, Entropie und Zipf enthalten die neuen Kontrollkorpora
-- Rückwärtstest auf der englischen Seite und im englischen Export vollständig übersetzt
-- Validierungsexport: CUT zeigt Rohwerte und die OP5-Kennzahl nach Lesarten-Kollaps nebeneinander
-- Offene Probleme OP4, OP5, OP14, OP15 und OP16 präziser formuliert
-- Behoben: unersetzter Platzhalter in OP5 im Validierungsexport
-- Behoben: Standdatum zeigte einen festen Monat statt des Build-Datums
+- CUT-API und CUT-Werkzeug: Stichprobengröße bis 2000 Tokens (vorher 1000)
+- Lesarten-Kollaps im CUT neu gemessen: Kennzahlen im Modellvergleich und in OP5 aktualisiert (sichere CUT-Lesungen: Manuskript 53,4 %, Markov-2 52,5 %, Naibbe 47,8 %)
+- OP4 (Hapax-Anteil): Problem und Hypothese überarbeitet; Transkriptionsrauschen erklärt höchstens rund 0,05
+- EVA-Parser: Zeilen- und Absatzende gelten immer als Wortgrenze ("cthod-yko" sind zwei Wörter)
+- Konsens: Zeilen mit zusammengeführten Tokens ohne gemeinsame Mehrheit behalten ihr Zeilenende
+- Neue Arbeitsdateien (workfiles/): Konsens, Folio-Metadaten und alle Transkriptor-Layer als kompakte TSV/JSON-Dateien
+- Download-ZIPs der Entropie-, Slot- und Wortlängen-Validierung aktualisiert; Slot-Validierung nutzt morphology.py statt cut.py
 
 ### Kernbefunde
 
@@ -12011,7 +12010,7 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Entzifferungssystem ist ei
 
 **Schwere:** hoch · **Status:** teilweise offen
 
-Die Exklusivitätsmessung ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig. Nach Lesarten-Kollaps (N=1000, Seed 42) liegt der TopGap-Median über analysierbaren Tokens bei 31, die Exklusivitätsquote bei 73 % und damit unter der Abschlussschwelle von 80 %. Die Regelabdeckung von Phase 2 (15/60 Regeln) umfasst alle per-Token-tauglichen Regeln. Unabhängig davon offen ist die Abdeckungsquote des Lesartengenerators (69 %).
+Die Exklusivitätsmessung ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig. Nach Lesarten-Kollaps (N=1000, Seed 42) liegt der TopGap-Median über analysierbaren Tokens bei 46 und die Exklusivitätsquote bei 82 % und damit über der Abschlussschwelle von 80 %. Analysierbar sind 597 von 1000 Tokens, die Abschlussbedingung verlangt mindestens 1000; /api/cut begrenzt sampleSize auf 1000. Die Regelabdeckung von Phase 2 (15/60 Regeln) umfasst alle per-Token-tauglichen Regeln. Unabhängig davon offen ist die Abdeckungsquote des Lesartengenerators (60 %).
 
 _Arbeitshypothese: Die verbleibende Mehrdeutigkeit ist keine breite Streuung, sondern eine einzige Klasse: Präfix gegen Wurzelkonsonant (72 % der echten Fälle), konzentriert auf wenige hochfrequente Funktionsstämme (ol/al, ar/or, aiin, ky, ot). Diese Klasse ist am isolierten Token prinzipiell nicht auflösbar; sie erfordert einen kontextuellen CUT (Phase 3) auf geordneten Absatzsequenzen analog Phase 2b. Dreiteilige Abschlussbedingung: (a) Exklusivitätsquote über analysierbaren Tokens mindestens 80 % bei TopGap-Median über 20, gemessen nach Morphemketten-Kollaps und mit festem Seed, N mindestens 1000; (b) vollständige Regelabdeckung Phase 2 für die als per-Token-tauglich klassifizierten Regeln; (c) Abdeckungsquote separat ausgewiesen, nicht in die Exklusivitätskennzahl verrechnet. Von 60 Regeln sind 15 per-Token-tauglich (token-morphologisch, nicht Diskurs/Register/Struktur/Meta) und alle 15 im Generator formalisiert (R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2); (b) ist damit erfüllt. R17 (shol medial vs. sheol zeilenfinal) und R30 (sho- + Nomen) sind nicht per-Token-formalisierbar: R17 hängt von Zeilenposition und Sprache-A/B-Kontext ab, den der isolierte-Token-Generator architektonisch nicht hat; dieselbe Art Lücke, die R44 aus Phase 2b heraushält; R30s einziger im Lexikon getaggter Beleg (shodaiin = shod + daiin) ist ein Kompositum zweier eigenständiger Lexikonwörter statt einer Präfix+Wurzel-Struktur, und ein mechanisches sho-Strippen würde zudem die weit häufigeren shol/sheol-Wörter falsch zerlegen. R44, R46, R52a bleiben ungeprüfte Grenzfälle. Die Abdeckungslücke von 31 % ist ein Lexikon- und Generatorproblem und wird nicht als Mehrdeutigkeit gewertet._
 
@@ -12067,9 +12066,9 @@ _Arbeitshypothese: Wort- und Satzlesungen gelten nicht als Beleg für das hebrä
 
 **Schwere:** hoch · **Status:** offen
 
-Das Manuskript hat einen Hapax-Anteil von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Verbose Chiffren treffen H1, H2 und Positionsbindung mit jeder geprüften Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36–0,46 und α 0,90–0,95. Hebräisch über die Projekt-Zuordnung bleibt bei α 0,80–0,86, der Pseudowort-Generator trifft den Hapax-Anteil, liegt aber bei α 0,41. Kein Modell erreicht beide Werte zugleich. Unverschlüsselte natürliche Sprache kommt beiden Werten nahe: In der Zipf-Validierung erreicht Dantes Commedia α 0,995 und einen Hapax-Anteil von 0,624 (38.000 Tokens). Details: siehe Modellvergleich und Zipf-Validierung.
+Das Manuskript hat einen Hapax-Anteil (Typen mit genau einem Vorkommen) von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Der Hapax-Anteil ist keine Eigenheit einer Transkription: Mit sicheren Lesungen liegt er je Transkriptor-Layer bei 0,65 bis 0,67 (H 0,668, F 0,651, C 0,656, U 0,674), im Konsens bei 0,639. Um Einmalwörter bereinigt, die kein zweiter Layer bestätigt, liegt der H-Wert zwischen 0,617 (äußerste Untergrenze) und 0,628 (Modellschätzung). Sprache A liegt bei fester Tokenzahl 0,015 bis 0,03 über Sprache B; die Differenz ist statistisch nicht gesichert. Verbose Chiffren treffen H1, H2 und Positionsbindung mit jeder geprüften Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36–0,46 und α 0,90–0,95. Hebräisch über die Projekt-Zuordnung bleibt bei α 0,80–0,86, der Pseudowort-Generator trifft den Hapax-Anteil, liegt aber bei α 0,41. Kein Modell erreicht beide Werte zugleich. Unverschlüsselte natürliche Sprache kommt beiden Werten nahe, in der Zipf-Validierung erreicht Dantes Commedia α 0,995 und einen Hapax-Anteil von 0,624 (38.000 Tokens). Details siehe Modellvergleich und Zipf-Validierung.
 
-_Arbeitshypothese: Vor weiteren Modellen ist zu prüfen, ob der hohe Hapax-Anteil echt ist: Messung nach Transkription, nur mit sicheren Lesungen und getrennt nach Currier A und B. Danach vorregistrierter Vergleich weiterer Mechanismen, die Einmalwörter erzeugen (Selbstzitat mit Mutation, Tabellen-und-Schablonen-Verfahren, freie Schreibvarianten), mit denselben sechs Kennzahlen._
+_Arbeitshypothese: Der hohe Hapax-Anteil ist echt; Transkriptionsrauschen erklärt höchstens rund 0,05. Offen ist der Vergleich bei gleicher Tokenzahl und zusammenhängenden Textblöcken mit den Kontrolltexten der Zipf-Validierung sowie ein vorregistrierter Vergleich weiterer Mechanismen, die Einmalwörter erzeugen (Selbstzitat mit Mutation, Tabellen-und-Schablonen-Verfahren, freie Schreibvarianten), mit denselben sechs Kennzahlen._
 
 ### OP17: Zeichenzuordnung erklärt Entropie und Positionsbindung nicht
 
@@ -12092,7 +12091,7 @@ Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (e
 
 ---
 
-Voynich-Manuskript: Formales Entzifferungssystem · Version 9.13.0 · November 2026
+Voynich-Manuskript: Formales Entzifferungssystem · Version 9.14.0 · November 2026
 Lexikon: 419 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 34/37 (92%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
