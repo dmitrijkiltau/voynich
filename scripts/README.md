@@ -17,6 +17,16 @@ The controlled tests behind the validation page's model comparison (encoding tes
 
 The generator (`markdown-export.js`) uses Vite features (`$lib`, `import.meta.glob`), so the script loads it through Vite's module loader in-process; no server is started and no port is opened. Exports of older versions are removed from the root and stay in the git history.
 
+## Model freeze
+
+`freeze-model.js` writes the Hebrew reading model as a snapshot to `workfiles/voynich_model_snapshot_<version>.json`: lexicon (with derived stars, candidate, hapax and reading-status flags), grammar rules, character mapping, prefix and suffix tables and the backwards-test predictions, with a SHA-256 checksum over the content. Any test of readings against held-out folios or control texts (OP15, OP17) must cite that checksum; a changed model is a new snapshot, not a re-run.
+
+```bash
+  node scripts/freeze-model.js            # dry-run: counts and checksum
+  node scripts/freeze-model.js --write    # write the snapshot
+  node scripts/freeze-model.js --verify   # exit 1 when the current model differs from the written snapshot
+```
+
 ## Audit import
 
 `import-audit.js` converts the code-block output of an audit session (format described in `README_AUDIT.md`) directly into data-file changes. It auto-detects the section of each block and handles all sections in one pass.

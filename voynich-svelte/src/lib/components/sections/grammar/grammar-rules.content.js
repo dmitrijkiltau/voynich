@@ -9,7 +9,7 @@ export const GRAMMAR_RULES_CONTENT = {
     introHtml: (/** @type {number} */ total, /** @type {number} */ validated, /** @type {number} */ fiveStars) => {
       const candidates = total - validated;
       const ratio = candidates > 0 ? (validated / candidates).toFixed(2).replace('.', ',') : '—';
-      return `${total} Regeln gesamt: <strong>${validated} validiert</strong> (≥ 2 unabhängige Belege) + <strong>${candidates} Kandidaten</strong>${fiveStars ? ` · ${fiveStars} Regeln ★★★★★` : ''} · Verhältnis ${ratio}:1 (Ziel ≥ 1,5:1).`;
+      return `${total} Regeln gesamt: <strong>${validated} belegt</strong> (≥ 2 unabhängige Korpusbelege; das belegt die Verteilung, nicht die Deutung) + <strong>${candidates} Kandidaten</strong>${fiveStars ? ` · ${fiveStars} Regeln ★★★★★` : ''} · Verhältnis ${ratio}:1 (Ziel ≥ 1,5:1).`;
     },
     columns: {
       id:         '#',
@@ -25,7 +25,7 @@ export const GRAMMAR_RULES_CONTENT = {
     introHtml: (/** @type {number} */ total, /** @type {number} */ validated, /** @type {number} */ fiveStars) => {
       const candidates = total - validated;
       const ratio = candidates > 0 ? (validated / candidates).toFixed(2) : '—';
-      return `${total} rules in total: <strong>${validated} validated</strong> (≥ 2 independent attestations) + <strong>${candidates} candidates</strong>${fiveStars ? ` · ${fiveStars} rules ★★★★★` : ''} · ratio ${ratio}:1 (target ≥ 1.5:1).`;
+      return `${total} rules in total: <strong>${validated} attested</strong> (≥ 2 independent corpus attestations; this attests the distribution, not the interpretation) + <strong>${candidates} candidates</strong>${fiveStars ? ` · ${fiveStars} rules ★★★★★` : ''} · ratio ${ratio}:1 (target ≥ 1.5:1).`;
     },
     columns: {
       id:         '#',

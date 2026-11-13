@@ -10,7 +10,8 @@ stehen in der Entzifferungssystem-Datei.
 
 | Material | Wofür |
 |---|---|
-| **Korpus-Sammeldateien** (`voynich_konsens.tsv`, `voynich_layers_*.tsv`, `voynich_folio_meta.json`) | **Primärquelle** für Folio-Lesungen: Konsens, Transkriptor-Layer, Kodikologie, `scanUrl` |
+| **Korpus-Sammeldateien** (`voynich_konsens.tsv`, `voynich_layers_*.tsv`, `voynich_folio_meta.json`, im Repository unter `workfiles/`) | **Primärquelle** für Folio-Lesungen: Konsens, Transkriptor-Layer, Kodikologie, `scanUrl` |
+| **Modell-Snapshot** (`workfiles/voynich_model_snapshot_<version>.json`, aus `node scripts/freeze-model.js --write`) | eingefrorener Stand von Lexikon, Regeln, Mapping und Rückwärtstest mit Prüfsumme; jeder Test von Lesungen gegen zurückgehaltene Folios oder Kontrolltexte zitiert diese Prüfsumme |
 | **Folio-Bilder**: Projektbild `fXXX.jpg`, falls im Chat geliefert (es kommen nur die neuesten 100); sonst `scanUrl` per Abruf. Detailausschnitte: IIIF-Region der `scanUrl` oder `folio_crop.py` | Ikonografie (Section B) |
 | **API** (`https://voynich.kiltau.com/api/…`) | **Fallback** für Folio-Daten, wenn eine Sammeldatei fehlt oder unvollständig ist; einzige Quelle für Lexikon, Regeln, Backtest, Kennzahlen und die Regelbelege der Folios |
 | **Python-Skripte** | korpusweite Aussagen |
@@ -26,6 +27,26 @@ den Sammeldateien werden mit `Quelle: Konsensdatei, Exportdatum` gekennzeichnet,
 oder unvollständig ist (z. B. ein Folio ohne Konsens). Lokale Einzeltranskriptionen (`fXXX[r|v].txt`) und
 Skripte sind keine Belegquelle für Folio-Lesungen. Die Kommentarblöcke der Original-TXT stehen weder in den
 Sammeldateien noch in der API.
+
+---
+
+## 1a. Geltungsbereich der Audits (seit v9.15.0)
+
+Das hebräische Lesemodell besteht die Kontrolltests bisher nicht (OP15, OP17). Bis zur Entscheidung über das
+Modell (vollständiges, umkehrbares Kodierverfahren vorregistrieren und einmal testen, oder archivieren) gilt:
+
+- **Folio-Audits (Section B) nur im beschreibenden Teil:** `ICONOGRAPHIC_*` (Pflanzenmorphologie, Layout,
+  Textfreiheit), `ANALYSIS_BOTANICAL_ID`, `ANALYSIS_ALTERNATIVES`, `ANALYSIS_PETERSEN`, `ANALYSIS_SIGNALS`,
+  `ANALYSIS_STARS`, `REGISTER_TYPE`. Diese Felder sind modellunabhängig.
+- **Ausgesetzt:** `ANALYSIS_CONTENT` und `ANALYSIS_PHARMACOLOGY` (setzen eine Lesung voraus), neue
+  Lexikoneinträge (Section C), neue Rückwärtstests (Section E) und alle Deutungen, die eine hebräische Glosse
+  als Beleg verwenden. Bestehende Einträge bleiben stehen; Korrekturen (UPDATE/DELETE) sind zulässig.
+- **Weiter zulässig:** Grammatikregeln und Affixe (Section D, D2) als Verteilungsbefunde ohne Deutung, offene
+  Probleme (Section F), korpusweite Zählungen.
+- **Zwei Achsen:** Sterne messen die Belegdichte eines Tokens, nie die Richtigkeit einer Lesung. Der
+  Lesungsstatus ist für alle Einträge „ungetestet“; Einträge mit genau einem Korpusbeleg (Hapax) sind
+  Einzelbelege ohne Zählung und erhalten keine neue Glosse. Jede Kennzahl wird neben ihren Kontrollen
+  (Markov-2, Naibbe) ausgewiesen; trennt sie nicht um mindestens 5 Prozentpunkte, heißt sie „Beschreibung, kein Beleg“.
 
 ---
 
@@ -363,7 +384,7 @@ werden übersprungen.
 
 Kennzahlen: OP5 → `/api/cut`; Einzeltoken-CUT → `cut.py` (Port des App-CUT, gleiche Kandidaten wie die API, mit
 `--app-sample` auch gleiche Stichprobe) · OP3 → `entropy_validation/op3_entropy_test.py` (Quelle der Zahlen im OP3-Text; `/api/entropy` nur als Gegenprobe) · OP1 → `/api/word-length` ·
-OP16 → `hapax_by_transcriptor.py` (sobald im Projekt) · Kontrollwerte → `GET /api/zipf`.
+OP16 → `audit_tools/hapax_by_transcriptor.py` (je Layer, A/B getrennt, feste Tokenzahl) · Kontrollwerte → `GET /api/zipf`.
 
 Status-Update (`TARGET` = OP-Nummer; Felder `status`, `problem`, `hypothesis`, nur geänderte):
 

@@ -31,7 +31,7 @@ liefern nur korpusweite Zählungen.
 
 | Skript | Quelle |
 |---|---|
-| `corpus_grep.py`, `extract_tokens.py`, `neighbor_selfsim.py`, `op_b_satellite.py`, `selftest_local.py` | lokal (Layers) |
+| `corpus_grep.py`, `extract_tokens.py`, `neighbor_selfsim.py`, `op_b_satellite.py`, `selftest_local.py`, `hapax_by_transcriptor.py` | lokal (Layers, Konsens, Folio-Metadaten) |
 | `lexicon_audit.py`, `lexicon_edge_check.py`, `op_b_test.py` | lokal (Layers) + Lexikon (Snapshot oder API) |
 | `cut.py` | angereichertes Lexikon (Snapshot oder API); `--sample` zusätzlich `voynich_konsens.tsv` |
 | `cut_parity.py` | angereichertes Lexikon + App-CUT (`/api/cut`); offline nur mit `--cut-response cut.json` und Lexikon-Snapshot |
@@ -66,6 +66,15 @@ liefern nur korpusweite Zählungen.
   Default `--source konsens` zählt auf `voynich_konsens.tsv` wie die App (Gesamtzahl, initial, final je Wort
   deckungsgleich); `--source h-layer` zählt auf dem Rohlayer und kennt zusätzlich `--unit phrase` (pro
   Stolfi-Phrase statt pro Locus-Zeile). `--tsv`.
+
+### OP16
+
+- **hapax_by_transcriptor.py** — OP16 Schritt 1, modellunabhängig: Hapax-Anteil (Typen mit genau einem
+  Vorkommen) je Transkriptor-Layer und für den Konsens, nur sichere Tokens (ohne `*`/`?`), nur P-Loci
+  (`--all-loci` nimmt Labels und Marginalien dazu), Sprache A und B getrennt (`voynich_folio_meta.json`).
+  Neben dem Wert bei voller Größe steht der Wert bei fester Tokenzahl (`--fixed 10000`, `--samples 20`,
+  `--seed 42`: Mittel und Standardabweichung über Zufallsstichproben ohne Zurücklegen), weil der
+  Hapax-Anteil mit kleinerer Stichprobe steigt. `--min-tokens`, `--tsv`.
 
 ### OP5 / CUT
 

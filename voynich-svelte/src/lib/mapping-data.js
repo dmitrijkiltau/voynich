@@ -1,12 +1,15 @@
 import { LEXICON } from './index.js';
 import { STEM_WORDS, LEXICON_DERIVED } from './index.js';
+import { WORD_INDEX } from './components/sections/lexicon/lexicon.meta.js';
 import { releaseGibberish } from './components/sections/validierung/protocol.cache.js';
 import { LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 
 // The same seeded run as the validation overview and the check's first run.
-export const _gibberish = releaseGibberish(LEXICON).protocol;
+const _gibberishRun = releaseGibberish(LEXICON);
+export const _gibberish = _gibberishRun.protocol;
+export const _gibberishControls = _gibberishRun.controls;
 
 /** @type {Record<string, string[]>} */
 export const _ALIAS_REVERSE = {};
@@ -36,3 +39,25 @@ export const _allLexEntries = /** @type {any[]} */([
   ...STEM_WORDS.map(e => ({ ...e, _kind: 'Stammwort' })),
   ...LEXICON_DERIVED.map(e => ({ ...e, _kind: 'Ableitung' })),
 ]);
+
+/**
+ * Line-position profile of a word over every corpus occurrence (majority
+ * reading): counts and percentages at line start, line end (of which
+ * paragraph end) and in the middle. Shared by the Sheol statistics of the
+ * document page and the Markdown export.
+ * @param {string} word
+ */
+export function _positionProfile(word) {
+  const w = WORD_INDEX[word];
+  const count = w?.count ?? 0;
+  // WORD_INDEX.lineStart/lineEnd are the first/last token of a locus block; the manuscript's
+  // physical line breaks are the phrase boundaries ('-' = phrase end, '=' = paragraph end).
+  const lineStart = w?.phraseStart ?? 0;
+  const paragraphEnd = w?.paragraphEnd ?? 0;
+  const lineEnd = (w?.phraseEnd ?? 0) + paragraphEnd;
+  // A one-token line counts as both line start and line end, so medial is a floor.
+  const medial = Math.max(0, count - lineStart - lineEnd);
+  /** @param {number} n */
+  const pct = (n) => (count ? `${n} (${Math.round(n / count * 100)} %)` : '0');
+  return { count, lineStart, lineEnd, paragraphEnd, medial, pct };
+}

@@ -14,7 +14,7 @@
 	import RunControls from './RunControls.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
-	import { RELEASE_RUN, THRESHOLDS, zoneLabels, zoneLevel } from './validation.data.js';
+	import { RELEASE_RUN, THRESHOLDS, zoneLabels, zoneLevel, gibberishProtocolLevel } from './validation.data.js';
 	import { releaseGibberish, runGibberishProtocol } from './protocol.cache.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
@@ -94,8 +94,10 @@
 		const inZielkorr   = levels.filter(l => l === 'pass').length;
 		const abstandRaw   = mean - THRESHOLDS.gibberish.abort;
 		const abstand      = (abstandRaw >= 0 ? '+' : '') + abstandRaw.toFixed(1);
-		const failProtocol = rateLevel(mean) === 'fail';
-		const warnProtocol = rateLevel(mean) === 'warn';
+		// The abort threshold applies per run (validation.data.js gibberishProtocolLevel).
+		const protocolLevel = gibberishProtocolLevel(mean, rates);
+		const failProtocol = protocolLevel === 'fail';
+		const warnProtocol = protocolLevel === 'warn';
 		const meanGraphH     = runs.reduce((a, r) => a + (r.graphH ?? 0), 0) / runs.length;
 		const meanGraphH2    = runs.reduce((a, r) => a + (r.graphH2 ?? 0), 0) / runs.length;
 		const meanGraphH_raw = runs.reduce((a, r) => a + (r.graphH_raw ?? 0), 0) / runs.length;
@@ -121,10 +123,10 @@
 
 	/** Generator and Voynich-like controls side by side; the check's verdict follows the highest rate. */
 	const controlRows = $derived(protocolStats && controls ? [
-		{ id: /** @type {const} */ ('generator'), mean: Number(protocolStats.mean), sd: Number(protocolStats.sd), min: protocolStats.min, max: protocolStats.max },
+		{ id: /** @type {const} */ ('generator'), mean: Number(protocolStats.mean), sd: Number(protocolStats.sd), min: protocolStats.min, max: protocolStats.max, rates: runs.map(r => r.fpRate) },
 		{ id: /** @type {const} */ ('markov'), ...controls.markov },
 		{ id: /** @type {const} */ ('naibbe'), ...controls.naibbe },
-	].map((row) => ({ ...row, level: rateLevel(row.mean) })) : []);
+	].map((row) => ({ ...row, level: gibberishProtocolLevel(row.mean, row.rates) })) : []);
 
 	const worstRow = $derived(controlRows.reduce((worst, row) => (!worst || row.mean > worst.mean ? row : worst), /** @type {(typeof controlRows)[number] | undefined} */ (undefined)));
 

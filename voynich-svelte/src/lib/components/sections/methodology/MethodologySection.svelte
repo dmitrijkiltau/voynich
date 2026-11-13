@@ -21,6 +21,7 @@
 
       <div class="confidence">
         <h3>{C.confidence.title}</h3>
+        <p class="confidence-note">{C.confidence.note}</p>
         <div class="table-wrap">
           <table class="dt">
             <thead>
@@ -87,6 +88,11 @@
 
       & .backward-test { grid-area: backward; }
       & .confidence { grid-area: confidence; }
+      & .confidence-note {
+        color: var(--ink-l);
+        font-size: var(--text-xs);
+        margin-bottom: .75rem;
+      }
       & .anchor-folios { grid-area: anchors; }
 
       @container (max-width: 480px) {

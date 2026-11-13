@@ -19,7 +19,13 @@ export const RULES = [
     focus: 'y-initiale Wörter = Imperfekt 3. Sg. Mask.',
     syntax: '<code>^y</code> → Yiqtol 3. Sg. Mask.',
     tokens: ['ykal', 'ykaiin', 'yshey', 'ycho', 'yto', 'ycheey', 'ydain'],
-    confidenceStars: 5,
+    // Downgraded (v9.15.0, OP-A): y- as first glyph is a line-edge phenomenon (38.7 % line-initial,
+    // 2.6× the baseline; position-1 step 0.141 → 0.030 → 0.038), see OP-A. The reading as a
+    // verbal prefix stays a candidate until y-forms remain over-represented line-medially
+    // after the OP-A normalisation.
+    candidate: true,
+    confidenceStars: 2,
+    notes: 'Herabgestuft (v9.15.0, OP-A): y- ist als Erstglyph eine Zeilenrand-Erscheinung (38,7 % zeileninitial, Faktor 2,6 über der Baseline von 14,8 %; Positions-1-Stufe 0,141 → 0,030 → 0,038). Die Lesung als Imperfekt-Präfix gilt erst wieder als belegt, wenn y-Formen nach der OP-A-Normalisierung auch zeilenmedial überzufällig stehen.',
   },
   {
     id: 'R4',
@@ -27,7 +33,10 @@ export const RULES = [
     focus: 't-initiale Wörter = Imperfekt 3. Sg. Fem. / 2. Sg.',
     syntax: '<code>^t</code> → Yiqtol 3. Sg. Fem. / 2. Sg.',
     tokens: ['taiin', 'tchey', 'tchor', 'teor', 'toiin', 'told', 'toror', 'tshaiin', 'tsheoarom', 'tsho', 'tshoiin', 'tshol', 'tshy', 'tchy'],
-    confidenceStars: 4,
+    // Downgraded (v9.15.0, OP-A): t- is 41.7 % line-initial (2.8× baseline), see R3.
+    candidate: true,
+    confidenceStars: 2,
+    notes: 'Herabgestuft (v9.15.0, OP-A): t- steht zu 41,7 % zeileninitial (Faktor 2,8 über der Baseline von 14,8 %) und ist damit Randallograph-Kandidat wie p- und y-. Die Lesung als Imperfekt-Präfix gilt erst wieder als belegt, wenn t-Formen nach der OP-A-Normalisierung auch zeilenmedial überzufällig stehen.',
   },
   {
     id: 'R6',

@@ -1,5 +1,5 @@
 # Voynich-Manuskript: Formales Entzifferungssystem
-**EVA → Hebräisch-Aramäisch · Version 9.14.0 · November 2026**
+**EVA → Hebräisch-Aramäisch · Version 9.15.0 · November 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -30,27 +30,29 @@ Dieses Dokument fasst das hebräische Lesemodell zusammen, eines von mehreren Mo
 
 Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer; die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats (Diagnose → Symptombeschreibung → Therapieindikation → Prognose). Stand: Die Lesungen unterscheiden das Manuskript bisher nicht von sinnfreien Kontrolltexten, und die Zeichenzuordnung erzeugt aus hebräischem Text keine Voynich-Statistik. Das Modell gilt daher in seiner jetzigen Form als nicht gestützt.
 
-**Korrekturen in v9.14.0:**
+**Korrekturen in v9.15.0:**
 
-- CUT-API und CUT-Werkzeug: Stichprobengröße bis 2000 Tokens (vorher 1000)
-- Lesarten-Kollaps im CUT neu gemessen: Kennzahlen im Modellvergleich und in OP5 aktualisiert (sichere CUT-Lesungen: Manuskript 53,4 %, Markov-2 52,5 %, Naibbe 47,8 %)
-- OP4 (Hapax-Anteil): Problem und Hypothese überarbeitet; Transkriptionsrauschen erklärt höchstens rund 0,05
-- EVA-Parser: Zeilen- und Absatzende gelten immer als Wortgrenze ("cthod-yko" sind zwei Wörter)
-- Konsens: Zeilen mit zusammengeführten Tokens ohne gemeinsame Mehrheit behalten ihr Zeilenende
-- Neue Arbeitsdateien (workfiles/): Konsens, Folio-Metadaten und alle Transkriptor-Layer als kompakte TSV/JSON-Dateien
-- Download-ZIPs der Entropie-, Slot- und Wortlängen-Validierung aktualisiert; Slot-Validierung nutzt morphology.py statt cut.py
+- Rückwärtstest: Nullrate ergänzt (zufällige Unigramm- und Markov-2-Strings gleicher Länge, Seed 42); Trefferquoten gelten nur als Beleg, wenn sie die Nullrate um mindestens 5 Prozentpunkte übertreffen
+- Jede Kennzahl neben ihren Kontrollen: CUT-Exklusivität und Gibberish-FP-Rate auf Markov-2 und Naibbe im Systemdokument, Urteil „Beschreibung, kein Beleg“, wenn das Manuskript nicht trennt
+- Zwei Achsen im Lexikon: Sterne messen die Belegdichte des Tokens, der Lesungsstatus der hebräischen Glosse wird getrennt geführt (alle Einträge: ungetestet); Einzelbelege (Hapax) als eigene Klasse markiert
+- Gibberish-Test: Abbruchschwelle gilt je Lauf; mehr als 20 % der Läufe über 15 % lassen das Protokoll durchfallen (Seed 42: 3 von 10)
+- OP-A zurückgeführt: R3 und R4 (y-/t- als Imperfekt-Präfixe) auf Kandidaten ★★ herabgestuft, Präfixe y-, t-, p- in der Grammatiktabelle auf ★★
+- CUT-Release-Lauf mit N=2000 (Seed 42): Systemdokument und OP5 zitieren dieselbe Stichprobe, mindestens 1000 analysierbare Tokens
+- Systemdokument: Kernbefunde, Mapping-Einleitung, Lexikonüberschrift, Entropie-Befund, Scheol-Statistik (live gezählt) und Einleitung der offenen Probleme an den Stand der Kontrolltests angepasst; Regelstatus „belegt“ statt „validiert“
+- Neue Skripte: freeze-model.js (Snapshot von Lexikon, Regeln, Mapping, Rückwärtstest mit Prüfsumme) und hapax_by_transcriptor.py (OP16 Schritt 1)
 
 ### Kernbefunde
 
 | Eigenschaft | Wert |
 | --- | --- |
-| Identifizierte Sprache | Mischna-Hebräisch / Jüdisch-Aramäisch |
+| Modellsprache (Hypothese, nicht gestützt) | Mischna-Hebräisch / Jüdisch-Aramäisch |
 | Texttyp | Medizinischer Traktat / Astronomisch-astrologisches Register: Pharmakopöe + Fixsternkatalog (f58r); f1r: deklarativer Haskama-Typ (sui generis) |
 | Analysierte Folios | f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v |
-| Bestätigte Wörter | 419 (★★★ oder höher) |
-| Rückwärtstest | Typ I: 10 / 10 (100%) · Typ II: 34 / 37 (92%) · 0 Falsch-Positive |
+| Lexikoneinträge | 419 mit R43 (≥ 2 Folios) von 549 gelisteten · 120 Einzelbelege · Lesungsstatus aller Einträge: ungetestet |
+| Rückwärtstest | Typ I: 10 / 10 (100%) · Typ II: 34 / 37 (92%) · Nullrate zufälliger Markov-2-Strings gleicher Länge: 85.6 % (Typ I) |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f38v, f42r/v, f44r–f45v, f47r/v, f49r/v, f51r–f54v, f56r/v, f58r/v, f87r–f90v2, f93r/v, f96r/v, f99r–f102v2: 10/10 Sprache-A-Ankerwörter je Folio: 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
-| Grammatikregeln | 60 (48 validiert + 12 Kandidaten) |
+| Grammatikregeln | 60 (46 belegt (≥ 2 Belege) + 14 Kandidaten) |
+| Kontrolltests | Lesungen von Markov-2- und Naibbe-Kontrolltext nicht unterscheidbar (OP15) · Zeichenzuordnung erzeugt aus hebräischem Text keine Voynich-Statistik (OP17) |
 
 
 ## II. Methodik
@@ -86,7 +88,7 @@ Jede Mapping-Hypothese wird durch Rückwärtstests validiert: Ein bekanntes hebr
 
 ## III. Zeichenmapping EVA → Hebräisch
 
-Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeichen ist eindeutig einem hebräischen Äquivalent zugeordnet.
+Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet des Lesemodells. Die Zuordnung ist nicht eindeutig: ch, s, t, y und o haben je zwei hebräische Werte, c und k stehen beide für Kaf, ז und צ sowie mehrere Vokalzeichen fehlen. Eine strikte Tabellenkodierung ist deshalb nicht umkehrbar und erzeugt aus hebräischem Text keine Voynich-Statistik (OP17).
 
 ### Zeichenmapping: a
 
@@ -350,9 +352,9 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet. Jedes EVA-Zeic
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch), ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker), ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert: alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Bestätigtes Lexikon (419 Einträge)
+## IV. Lexikon des Lesemodells (549 Einträge)
 
-Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
+Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-Kandidaten. Die Sterne messen die Belegdichte des Tokens im Korpus (Folios mit Mehrheitskonsens), nicht die Richtigkeit der Lesung. Der Lesungsstatus wird getrennt geführt und ist für alle Einträge „ungetestet“: Keine Glosse hat bisher einen Kontrolltest bestanden (OP15). Einträge mit genau einem Korpusbeleg sind als Einzelbeleg markiert und zählen in keiner Kennzahl.
 
 ### Lexikoneintrag: aiin
 
@@ -366,6 +368,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.20 (H/C 2/3, Erstbeleg), f7v P.7 (H/C/F 3/4), f8r P3.17 (H/C 2/2), f9r, f10r, f15v, f16r, f17v, f20v, f26r, f29r, f31r, f31v, f33r, f33v, f34r, f34v, f35r, f39r, f39v, f40r, f41v, f43r, f43v, f46r, f46v, f47r, f48r, f48v, f52v, f54r, f54v, f55r, f55v, f56v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f69r, f69v, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72v1, f72v3, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f83r, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v1, f94r, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f101r1, f101v2, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** or (×55), s (×38), ar (×25), r (×13), ol (×13), dar (×10), sar (×8), ches (×6)
 - **Rechte Nachbarn (Top 8):** al (×10), ol (×10), okal (×9), okaiin (×9), otar (×8), otaiin (×6), okain (×6), chey (×6)
@@ -382,6 +385,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f6r P.6 (H/C/F 3/3), f8r P1.2 (H/C/F 3/3), f23v, f31v, f33v, f34r, f39r, f41r, f42v, f48r, f48v, f51r, f54r, f55r, f55v, f57r, f58r, f58v, f66r, f67r1, f68r3, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r2, f72r3, f72v1, f72v2, f76r, f76v, f77r, f78v, f80v, f81r, f83v, f84v, f85r1, fRos, f86v4, f86v5, f86v6, f87v, f89v2, f90r2, f95v1, f99r, f100r, f101r1, f102v2, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** ar (×27), or (×10), aiin (×10), al (×9), s (×9), dar (×7), dair (×7), r (×6)
 - **Rechte Nachbarn (Top 8):** al (×9), ar (×8), chedy (×6), s (×6), aiin (×4), ol (×4), dy (×3), dal (×3)
@@ -398,6 +402,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f8v P.6 (H/C/F/U 4/4), f9v, f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f44v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f88r, f90r2, f90v1, f94v, f95v1, f95v2, f96r, f96v, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** okar (×14), ar (×13), or (×12), otar (×11), s (×9), dar (×9), r (×8), al (×8)
 - **Rechte Nachbarn (Top 8):** al (×27), aiin (×25), ar (×13), or (×10), am (×8), ol (×6), aiiin (×6), ain (×6)
@@ -414,6 +419,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.2, P.3, P.12), f4v P.3 (H/C/F/U 4/4), f6v, f8r, f8v, f9r, f10r, f11r, f15r, f19v, f21v, f25r, f27r, f29v, f32v, f35r, f36r, f42r, f42v, f44v, f45r, f47r, f47v, f49v, f55v, f58r, f86v5, f95r1, f107r, f111r, f112v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R18, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×4), chy (×3), ydy (×1), shtchy (×1), soiin (×1), chaiin (×1), sho (×1), chor (×1)
 - **Rechte Nachbarn (Top 8):** shaiin (×3), chcthy (×2), chy (×2), s (×1), qotaiin (×1), chaiin (×1), el (×1), daiin (×1)
@@ -422,7 +428,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chalal
 - **Hebräische Entsprechung:** חָלָל
-- **Typ:** Stammwort
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Bedeutung:** Sterbender
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -430,6 +436,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f103r P.42 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R40
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** cheolshy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -446,6 +453,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r (P.2, P.4, P.5, Erstbeleg), f8r P3.18 (H/C/F 3/3), f27r P.7 (H/C/F/U 4/4), f33v, f42r, f45r, f46v, f54r, f54v, f58r, f69r, f70r2, f77r, f79v, f104r, f112r, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotcham (×1), chal (×1), cham (×1), s (×1), rcheal (×1), chals (×1), otam (×1), shotaiin (×1)
 - **Rechte Nachbarn (Top 8):** cham (×1), cho (×1), cthol (×1), shan (×1), kedy (×1), kcheor (×1), chody (×1), qokal (×1)
@@ -462,6 +470,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f5r P.4 (H/C/F 3/3), f19r, f21r, f25r, f28v, f30r, f35r, f111v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** an (×1), otchor (×1), sheody (×1), dor (×1), otaiin (×1), s (×1), okain (×1), soin (×1)
 - **Rechte Nachbarn (Top 8):** saiin (×1), s (×1), dar (×1), chaiin (×1), chain (×1), qotchaiin (×1), daiin (×1), okal (×1)
@@ -478,6 +487,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v (P.1, P.2, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f6v (P.1, P.11), f8r, f8v, f10r, f17v, f20v, f23r, f24r, f27r, f34r, f34v, f35r, f35v, f38v, f42r, f42v, f45r, f47v, f55r, f58r, f67v2, f69v, f71r, f71v, f72r1, f75r, f76v, f82r, f82v, f94v, f100r, f103v, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f116r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** qokal (×3), qokain (×3), chear (×2), ol (×2), aiin (×2), oltchey (×1), yteeay (×1), shar (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×4), ar (×4), or (×2), cheky (×2), otal (×2), otar (×2), aiiny (×2), cfhar (×1)
@@ -494,6 +504,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f15r P.6 (H/C/F/U 4/4), f33v, f34r, f34v, f39r, f39v, f40r, f40v, f43r, f43v, f46r, f46v, f47r, f47v, f48v, f50v, f55r, f56r, f58r, f66r, f68r3, f69r, f69v, f70r2, f72v3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78v, f80v, f81v, f82r, f82v, f83r, f84v, fRos, f86v3, f86v4, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f108r, f111r, f111v, f112r, f112v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** okar (×5), chdy (×4), daiin (×4), dar (×4), ol (×4), dal (×3), qokal (×3), shedy (×3)
 - **Rechte Nachbarn (Top 8):** chdy (×4), dair (×3), qokar (×3), qokain (×3), lchedy (×3), kain (×2), okedy (×2), chy (×2)
@@ -510,6 +521,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v (P.3, P.5, Erstbeleg), f8r P2.10 (H/C/F 3/3), f20r (P.1, P.6, P.13), f24r, f30r, f31r, f35r, f39r, f43r, f49r, f49v, f50v, f52r, f54r, f67r1, f67v1, f68r1, f70r2, f70v1, f71v, f72v2, f72v3, f75r, f75v, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v3, f86v5, f88r, f89r2, f89v1, f90r2, f90v1, f90v2, f94v, f99r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R43, R50
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ol (×11), or (×8), daiin (×5), qol (×5), aiin (×4), r (×3), s (×3), okeeor (×3)
 - **Rechte Nachbarn (Top 8):** daiin (×7), qol (×5), dal (×4), raiin (×4), qokeey (×4), okeey (×3), qokaiin (×3), chey (×3)
@@ -526,6 +538,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f2v P.8 (H/F/U 3/4), f3r P.16 (H/C/F 3/3), f7v, f20v, f24r, f24v, f30v, f31r, f33v, f34v, f35v, f39r, f44v, f45r, f45v, f46r, f49r, f49v, f51v, f52v, f54v, f58r, f58v, f66r, f67r1, f68r3, f68v3, f70r2, f72r1, f72r2, f72v2, f76r, f76v, f77r, f77v, f79r, f80r, f80v, f81r, f81v, f82r, f83r, f83v, f84r, f85r1, f86v6, f87r, f88r, f89r2, f89v1, f89v2, f90v1, f90v2, f93r, f96r, f99v, f100r, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ol (×8), s (×4), or (×4), qokal (×4), qokol (×4), aiin (×4), daiin (×3), chol (×3)
 - **Rechte Nachbarn (Top 8):** chol (×6), dy (×4), daiin (×4), dar (×3), dal (×3), otar (×3), ol (×3), kaiin (×3)
@@ -543,6 +556,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** key
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×15), ol (×9), dain (×9), or (×7), qokain (×7), okain (×7), chol (×6), aiin (×6)
 - **Rechte Nachbarn (Top 8):** daiin (×9), qokeedy (×8), qol (×8), qokeey (×7), qokaiin (×7), qokain (×7), kain (×6), keey (×5)
@@ -559,6 +573,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg), f5r P.4 (H/C/F 3/3), f6r P.4 (H/F 2/3), f10r, f19v, f20v, f22r, f22v, f29r, f32v, f35v, f43v, f86v4, f86v6, f104v, f113r, f114r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), otchol (×1), cheor (×1), sheor (×1), cthol (×1), shokaiin (×1), chotaiin (×1), cthy (×1)
 - **Rechte Nachbarn (Top 8):** oschy (×1), otcham (×1), qotchy (×1), s (×1), chol (×1), doiin (×1), qokchy (×1), qoos (×1)
@@ -575,6 +590,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r P.10 (H/C/F 3/3, Erstbeleg), f18v P.7 (H/C/F/U 4/4), f51v P.7 (H/C/F 3/3), f53r, f68r1, f85r1, f86v5, f89v2, f100v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotchor (×1), dor (×1), r (×1), orol (×1), cheokorchey (×1), or (×1), ykal (×1), sheety (×1)
 - **Rechte Nachbarn (Top 8):** shoty (×1), qokol (×1), ycthol (×1), qoty (×1), lkchedy (×1), aiin (×1), s (×1), qokeol (×1)
@@ -591,6 +607,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.10 (H/C/F 3/3, Erstbeleg), f8r P1.3 (H/C/F 3/3), f9r P.7 (H/C/F 3/3), f34r, f68r2, f89v1, f90v1, f90v2, f96r, f104v, f106r, f106v, f114r, f115r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** pol (×1), chyky (×1), s (×1), air (×1), dal (×1), pcheor (×1), oteey (×1), cpheor (×1)
 - **Rechte Nachbarn (Top 8):** shy (×1), aiin (×1), shkol (×1), tam (×1), okaiin (×1), oleees (×1), chom (×1), chochs (×1)
@@ -607,6 +624,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f14r P.2 (H/C/F 3/3), f42v P.7 (H/C/F/G 4/4), f68r3
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×1), soiiin (×1), daiir (×1)
 - **Rechte Nachbarn (Top 8):** choty (×1), qokchy (×1), sheo (×1), o (×1)
@@ -623,6 +641,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (Erstbeleg), f1v (P.6, P.8, P.9), f2r (P.5, P.7, P.9), f2v, f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f14r, f14v, f15r, f15v, f16v, f17r, f17v, f18r, f19r, f19v, f20r, f20v, f21r, f21v, f22v, f23r, f23v, f24r, f24v, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f31v, f32r, f32v, f35r, f35v, f36r, f36v, f37r, f37v, f38v, f39r, f39v, f41v, f42r, f42v, f44r, f44v, f45r, f45v, f46r, f47r, f47v, f48r, f49r, f49v, f51v, f52v, f53r, f53v, f54r, f54v, f55r, f56r, f56v, f58r, f58v, f67r1, f67r2, f67v2, f68r2, f68r3, f68v1, f68v2, f69v, f70r1, f70r2, f70v2, f72r1, f76r, f76v, f77r, f79r, f79v, f81r, f82v, f84r, f85r1, f85r2, f86v3, f86v5, f86v6, f88r, f89r1, f89v1, f90r1, f90r2, f90v1, f93r, f93v, f94r, f95r1, f95r2, f96r, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×23), chor (×9), otol (×7), daiin (×7), cheol (×6), s (×6), or (×6), dor (×5)
 - **Rechte Nachbarn (Top 8):** daiin (×34), chol (×23), dy (×9), cthol (×8), shol (×8), ol (×8), chor (×7), chy (×6)
@@ -639,6 +658,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f28v P2.9 (H/C/U 3/4), f29r P.3 (H/C/F/U 4/4), f35r, f35v, f42v, f56r, f58v, f69v, f70r1, f71r, f76r, f96r, f99r, f101v2
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×2), tydlo (×1), s (×1), dchor (×1), r (×1), chkaly (×1), etsees (×1), daiin (×1)
 - **Rechte Nachbarn (Top 8):** cthor (×1), dar (×1), cthy (×1), sarar (×1), kor (×1), dal (×1), ykeeal (×1), yky (×1)
@@ -655,6 +675,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r (P.7, P.15, Erstbeleg), f3v (P.3, P.6, P.11), f4r P.2 (H/C/F 3/3), f17r, f17v, f18r, f44r, f45v, f54r, f89r1, f89v2
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** dal (×2), qodaiin (×1), olchsy (×1), seees (×1), chodaly (×1), chodaiin (×1), choraiin (×1), ydar (×1)
 - **Rechte Nachbarn (Top 8):** shom (×1), otchom (×1), cheeykam (×1), opydy (×1), okolor (×1), s (×1), dam (×1), chckhchy (×1)
@@ -671,6 +692,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P2.8, P3.15, P3.20, Erstbeleg), f2r (P.3, P.12), f2v (P.1–P.8, ×5), f3r, f3v, f4r, f4v, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f13r, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f24v, f25r, f25v, f27r, f27v, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f33v, f34r, f35v, f37v, f38r, f38v, f39r, f39v, f42r, f42v, f44r, f45v, f47r, f47v, f49r, f49v, f52r, f52v, f54r, f54v, f56r, f56v, f58r, f58v, f66v, f68r2, f68v3, f69r, f76r, f85r1, fRos, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f95r2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v1, f103r, f104v, f105v, f106v, f107v, f108v, f112r, f113r, f113v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×7), daiin (×7), chor (×6), or (×4), dal (×3), qotchor (×3), ol (×3), dar (×3)
 - **Rechte Nachbarn (Top 8):** daiin (×12), chol (×9), chor (×6), chy (×5), cthy (×4), cheor (×4), or (×4), cheky (×4)
@@ -687,6 +709,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.9 (H/C/F 3/3, Erstbeleg), f8v P.3 (H/F/U 3/4), f20v P.11 (C/F/U 3/4), f21r, f22v, f30r, f30v, f36v, f37r, f47v, f73v, f99r, f100v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** otaiin (×1), sy (×1), cphol (×1), tol (×1), qokchol (×1), chodaiin (×1), cheoldain (×1), kchor (×1)
 - **Rechte Nachbarn (Top 8):** chear (×1), chey (×1), keor (×1), daiin (×1), dainy (×1), ytaly (×1)
@@ -703,6 +726,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg), f16v P.4 (H/C/F 3/3), f20r P.2 (H/C/F 3/3), f42v, f56r, f70r2, f70v2
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** shotokody (×1), cphod (×1), cthey (×1), chotody (×1), schol (×1), sho (×1), oteody (×1)
 - **Rechte Nachbarn (Top 8):** dal (×1), odaiir (×1), oky (×1), qotchy (×1), d (×1), chedy (×1)
@@ -720,6 +744,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** ky
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×6), daiin (×6), chor (×5), chy (×5), ol (×4), qoty (×3), chey (×2), dal (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×9), kchy (×6), chy (×5), cthy (×4), taiin (×4), s (×4), chaiin (×3), chor (×2)
@@ -736,6 +761,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P3.13, P4.22, L.1, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.8 (H/C/F 3/3), f13r, f13v, f17v, f20v, f32v, f35v, f38v, f39r, f42v, f44r, f45v, f49v, f50v, f53v, f56v, f57v, f66r, f69r, f69v, f70r2, f72r2, f76r, f78v, fRos, f96r, f102r2
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** l (×4), daiin (×3), o (×2), aiin (×2), oldain (×1), ro (×1), chokaiin (×1), okain (×1)
 - **Rechte Nachbarn (Top 8):** r (×5), s (×2), dal (×1), oldy (×1), ytaiin (×1), shar (×1), chekeesshy (×1), socfchees (×1)
@@ -752,6 +778,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P1.4–P4.25, ×6, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r (P.1, P.10, P.13), f2v, f3r, f3v, f4r, f4v, f5r, f5v, f6r, f6v, f7r, f7v, f8r, f8v, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f15v, f16r, f16v, f17v, f18r, f18v, f19r, f19v, f20r, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f31r, f31v, f32r, f32v, f33r, f33v, f34r, f34v, f35r, f35v, f36r, f36v, f37r, f37v, f38r, f38v, f39r, f39v, f40r, f40v, f41r, f41v, f42r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f46v, f47r, f47v, f48r, f49r, f49v, f50r, f50v, f51r, f51v, f52r, f52v, f53v, f54r, f54v, f55r, f55v, f56r, f56v, f57r, f57v, f58r, f58v, f65v, f66r, f66v, f67r1, f67r2, f67v1, f67v2, f68r1, f68r3, f68v1, f68v2, f68v3, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f72r3, f72v2, f72v3, f73r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r2, f90v1, f90v2, f93r, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×34), daiin (×21), ol (×13), chor (×12), shol (×11), dy (×11), qoky (×10), chedy (×10)
 - **Rechte Nachbarn (Top 8):** daiin (×21), chey (×15), dal (×14), cthy (×11), chedy (×10), chckhy (×9), dy (×9), or (×9)
@@ -768,6 +795,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f1v (P.3, P.10), f2r P.11 (H/C/F 3/3), f3r, f5v, f6v, f8v, f9r, f13v, f16v, f18r, f19r, f21v, f23r, f23v, f24r, f26r, f27r, f30v, f31r, f32r, f33v, f34r, f35r, f35v, f36v, f39r, f39v, f40r, f42r, f43r, f45r, f46r, f48r, f49v, f51r, f53r, f54r, f54v, f55r, f56r, f56v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f95v1, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f103r, f103v, f104r, f104v, f105r, f105v, f106v, f107r, f107v, f108r, f108v, f111r, f112r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×14), qokedy (×6), qokal (×5), chey (×5), chedy (×4), cheey (×4), shedy (×4), qokain (×4)
 - **Rechte Nachbarn (Top 8):** shedy (×10), daiin (×9), dy (×7), s (×6), dar (×5), chedy (×5), or (×5), chor (×3)
@@ -784,6 +812,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.4 (H/C/F 3/3, Erstbeleg), f3r (P.2, P.6), f6v P.5 (H/C/F/U 4/4), f8r, f11v, f14v, f22v, f23r, f23v, f24r, f27r, f32r, f33v, f34r, f40r, f41r, f41v, f42v, f43r, f44r, f46r, f46v, f47r, f48r, f49v, f51r, f52r, f52v, f53v, f54r, f55r, f58r, f58v, f65r, f67r1, f67v2, f68v2, f70r1, f70r2, f77r, f78r, f78v, f79r, f82r, f84r, f84v, f85r1, f86v4, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f99r, f99v, f102v1, f104r, f104v, f105r, f108v, f111r, f112r, f114r, f114v, f115r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×8), chol (×5), ol (×4), dair (×2), otal (×2), oky (×2), oty (×2), taiin (×2)
 - **Rechte Nachbarn (Top 8):** sochey (×1), qotcham (×1), okor (×1), ykchy (×1), okchol (×1), ytcho (×1), chor (×1), dal (×1)
@@ -800,6 +829,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.5, P.9), f3v P.2 (H/C/D/F/U 5/5), f6r, f8r, f8v, f10r, f11v, f13r, f14r, f15v, f17r, f17v, f18r, f18v, f19r, f20r, f20v, f22r, f23r, f23v, f24v, f25v, f26r, f26v, f27r, f28r, f28v, f29v, f30r, f31r, f31v, f33r, f33v, f34r, f36r, f37r, f39r, f39v, f40r, f41v, f42r, f43r, f43v, f44r, f45r, f45v, f46r, f47v, f49v, f50r, f50v, f51v, f52r, f53r, f54r, f54v, f55r, f58v, f66r, f66v, f67r1, f67r2, f68r2, f68r3, f68v1, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r1, f72r2, f73r, f75r, f75v, f76r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87r, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90v2, f93v, f94r, f94v, f95r1, f95v1, f95v2, f99r, f99v, f101r1, f101v2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×8), qokal (×7), dar (×5), dal (×5), qokain (×5), dy (×4), chedy (×4), olky (×4)
 - **Rechte Nachbarn (Top 8):** aiin (×10), ar (×9), ol (×9), chedy (×8), shey (×7), al (×7), shedy (×6), chey (×5)
@@ -816,6 +846,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19v P.2 (H/C/F/U 4/4, Erstbeleg), f75r P.33 (H/C/F 3/4), f115r P.8 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ykchy (×1), ltedy (×1), opchedy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -832,6 +863,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v (P.4, P.7, P.9, Erstbeleg), f3v P.2 (H/C/D/F/U 5/5), f6v P.7 (H/C/F/U 4/4), f7v, f8r, f8v, f13r, f14r, f14v, f15r, f17v, f20r, f22r, f23r, f23v, f24r, f25v, f28r, f29v, f32r, f36v, f42r, f45r, f45v, f48r, f49v, f53r, f54r, f66r, f66v, f67r1, f68r3, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v4, f88r, f89r2, f89v2, f93r, f95r2, f96r, f99v, f101r1, f102r1, f102r2, f102v2, f105v, f106r, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×5), daiin (×4), ol (×3), qokal (×3), dy (×2), qokchy (×2), dal (×2), qotol (×2)
 - **Rechte Nachbarn (Top 8):** shedy (×4), ol (×4), dar (×3), or (×3), sheey (×3), daiin (×2), dair (×2), shol (×2)
@@ -848,6 +880,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.5 (H/F/U 3/4, Erstbeleg), f15r P.13 (H/C/F 3/4), f18v P.10 (H/C/F/U 4/4), f19v, f22r, f36v, f54r, f90r2
 - **Zugehörige Regeln:** R2, R39, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** dol (×1), dor (×1), ykol (×1), qokchs (×1), ckhy (×1), ckhor (×1), qckheol (×1), okaiin (×1)
 - **Rechte Nachbarn (Top 8):** ol (×1)
@@ -864,6 +897,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2v (P.5, P.6), f6v P.19 (H/C/F/U 4/4), f7v, f9r, f9v, f11r, f11v, f13r, f15r, f16r, f17r, f17v, f18v, f19r, f22v, f23v, f27r, f30r, f32v, f33v, f37v, f41r, f43r, f47r, f47v, f49r, f51r, f52r, f54r, f66r, f75r, f76v, f78r, f79r, f89v1, f89v2, f94r, f101r1, f102r1, f102r2, f105r, f113r, f115r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×2), dy (×2), ol (×2), okeol (×2), kchy (×1), shey (×1), chy (×1), ty (×1)
 - **Rechte Nachbarn (Top 8):** chol (×5), aiin (×3), shey (×3), cheey (×2), daiin (×2), sheey (×2), otchol (×2), shol (×2)
@@ -880,6 +914,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.4 (H/C 2/3, Erstbeleg), f5r (P.1, P.6), f6v (P.11, P.17), f7v, f8r, f9r, f9v, f10r, f10v, f11r, f11v, f13r, f13v, f14r, f14v, f15r, f16r, f16v, f17v, f18r, f18v, f19r, f20v, f21r, f22r, f22v, f23r, f23v, f24r, f24v, f26r, f27r, f28r, f28v, f29r, f29v, f30r, f30v, f33v, f34v, f35r, f36r, f36v, f37r, f37v, f39r, f39v, f40v, f41r, f42v, f43r, f43v, f44r, f44v, f45r, f45v, f46r, f47v, f48v, f49r, f49v, f50r, f51v, f52r, f52v, f54v, f55r, f56r, f57r, f58r, f58v, f65v, f66r, f67r2, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71v, f72r3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v5, f86v6, f88v, f89r1, f89r2, f89v1, f89v2, f93r, f94r, f94v, f95r1, f95v2, f96r, f99r, f99v, f100v, f101v2, f102r1, f102v1, f102v2, f103r, f103v, f106v, f107r, f107v, f111v, f112r, f113v, f115r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** dy (×12), chol (×9), daiin (×9), dal (×7), shol (×5), cheol (×4), cthy (×4), qokedy (×4)
 - **Rechte Nachbarn (Top 8):** dy (×12), daiin (×11), dar (×4), chckhy (×3), shey (×3), chol (×3), dain (×3), qokal (×3)
@@ -896,6 +931,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f65v P.1 (H/C 2/2, Erstbeleg), f101v2 P.1 (H/F/U 3/3), f102r1 P.8 (H/F/U 3/3), f107r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qopy (×1), shee (×1), sheo (×1), sheey (×1)
 - **Rechte Nachbarn (Top 8):** chpdy (×1), soiin (×1), cfhey (×1), rolchy (×1)
@@ -904,7 +940,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** kaiim
 - **Hebräische Entsprechung:** קַיָּם
-- **Typ:** Stammwort
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Bedeutung:** gültig / beständig
 - **Linguistischer Kontext:** Schlussformel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -912,6 +948,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.14 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R11, R21, R40
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** y (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -928,6 +965,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f31v P.10 (H/C/F 3/3), f39r P.13 (H/C/F/U 4/4), f39v, f40r, f43r, f45r, f46r, f48r, f50r, f50v, f55v, f58r, f58v, f73r, f75r, f78r, f79v, f81v, f85r1, f86v5, f86v6, f94r, f95r2, f103r, f104r, f105r, f105v, f106v, f107r, f108v, f111r, f112v, f113r, f113v, f114r, f115v
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chor (×3), shey (×3), chol (×3), al (×2), y (×2), ol (×2), chl (×2), ofchy (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×3), or (×2), ar (×2), am (×2), okain (×2), shedy (×2), cthy (×1), oeeeos (×1)
@@ -944,6 +982,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.15 (H/C/F/N/U 5/5, Erstbeleg), f1v P.8 (H/C/D/F 4/4), f2r P.9 (H/C/F 3/3), f8r, f8v, f14r, f14v, f15r, f16r, f21r, f28r, f37r, f43v, f45r, f45v, f47v, f49v, f51r, f52v, f54r, f54v, f56v, f58v, f72r1, f75r, f84v, f87r, f88r, f99r, f101r1, f101v2, f105v, f115v
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×4), chol (×2), shy (×2), shey (×1), dlssho (×1), ckcheey (×1), ochkchar (×1), daiin (×1)
 - **Rechte Nachbarn (Top 8):** chey (×2), chol (×1), kechy (×1), sheey (×1), toldy (×1), char (×1), shy (×1), ydain (×1)
@@ -960,6 +999,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r T1.8 (H/C 2/3, Erstbeleg), f9r P.9 (H/F 2/3)
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** daiioam (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), cthy (×1), fchody (×1)
@@ -976,6 +1016,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4v P.12 (H/C/F/U 4/4, Erstbeleg), f10r P.4 (H/C/F 3/3), f16r P1.2 (H/C/F 3/3), f33r, f34r, f34v, f37v, f39v, f40r, f43r, f43v, f47v, f48r, f53r, f55v, f65v, f69r, f69v, f70r2, f70v2, f72v2, f79r, fRos, f86v5, f86v6, f89r2, f93r, f95r1, f95r2, f95v1, f95v2, f101v2, f102r2, f106v, f108r, f112r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** al (×3), aiin (×3), daiin (×2), dal (×2), shol (×2), char (×1), doiir (×1), shor (×1)
 - **Rechte Nachbarn (Top 8):** shy (×2), qotar (×2), otody (×1), chekeedy (×1), kam (×1), s (×1), dy (×1), qotedy (×1)
@@ -992,6 +1033,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.25 (H/C/F/N/U 5/5, Erstbeleg), f3r P.8 (H/C/F 3/3), f8v P.13 (H/C/F/U 4/4), f9v, f10r, f11v, f14v, f19v, f21r, f21v, f22r, f22v, f24r, f29r, f31v, f33v, f34r, f36v, f37r, f38r, f38v, f39r, f40r, f40v, f42v, f43v, f44r, f45r, f45v, f50r, f50v, f52r, f53v, f54r, f54v, f55v, f56v, f58v, f66r, f68r1, f68r2, f68r3, f68v3, f69r, f70v2, f71r, f72v3, f73r, f73v, f76r, f78r, f79v, f80r, f81r, f81v, f82v, f86v5, f86v6, f87v, f88r, f89r2, f93v, f94r, f94v, f95r1, f99r, f102r2, f102v2, f103r, f103v, f105r, f106r, f106v, f107v, f113v, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×3), ar (×3), chol (×2), otaiin (×2), okol (×2), ol (×2), aiiin (×2), qotol (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×3), chol (×3), chor (×2), dam (×2), ytaiin (×2), damo (×1), chokain (×1), oeees (×1)
@@ -1008,6 +1050,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.11 (H/C/N 3/5, Erstbeleg), f1v P.1 (H/C/F 3/3), f3r (P.9, P.19), f4r, f4v, f6r, f7v, f13v, f15v, f17v, f18r, f20r, f21r, f22r, f23r, f23v, f24r, f25v, f26r, f30r, f30v, f32r, f32v, f34r, f34v, f35v, f37r, f39r, f39v, f40r, f40v, f41v, f42v, f43v, f44r, f44v, f45v, f47r, f48v, f50v, f54r, f55r, f55v, f58r, f58v, f66r, f67r1, f67v2, f68v1, f68v3, f69r, f70r1, f70r2, f70v2, f72r2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f94v, f95r1, f95r2, f95v1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ol (×14), qokain (×13), r (×12), or (×11), aiin (×10), dar (×9), qokaiin (×9), daiin (×9)
 - **Rechte Nachbarn (Top 8):** chedy (×24), shedy (×22), ol (×14), daiin (×13), aiin (×13), s (×12), cheey (×11), sheey (×10)
@@ -1024,6 +1067,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f24v P.7 (H/C/F/U 4/4, Erstbeleg), f80r P.41 (H/C/F/V 4/4)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dar (×1), lkain (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -1040,6 +1084,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P1.3, P1.4, Erstbeleg), f1v P.2 (H/C/F 3/3), f3r (P.9, P.15), f3v, f6r, f6v, f8r, f8v, f9r, f10r, f15v, f17r, f17v, f18r, f18v, f19r, f19v, f20v, f22r, f22v, f23v, f24r, f24v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35r, f38v, f39r, f39v, f40r, f40v, f41v, f43v, f45r, f46v, f48v, f50r, f50v, f51r, f53v, f54r, f54v, f55r, f55v, f58r, f58v, f67r2, f67v1, f67v2, f68r1, f68v1, f68v3, f70r2, f71v, f72v3, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f83r, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f87v, f88r, f89r2, f89v1, f89v2, f90v1, f93v, f94r, f94v, f95r1, f95r2, f95v1, f95v2, f96r, f99r, f99v, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ar (×10), daiin (×9), s (×9), chol (×5), aiin (×5), dal (×5), or (×5), r (×5)
 - **Rechte Nachbarn (Top 8):** aiin (×55), ar (×12), ol (×11), al (×10), shedy (×10), cheey (×8), aiiin (×8), chey (×7)
@@ -1056,6 +1101,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg), f43v P.7 (H/C/U 3/4), f67r1 (R.1, R.2), f69r, f76r, f80v, fRos, f105r, f113v
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchol (×1), otam (×1), choikhedy (×1), cheteey (×1), ol (×1), olain (×1), olky (×1), chal (×1)
 - **Rechte Nachbarn (Top 8):** dy (×1), ytaiin (×1), chteokeeiin (×1), dol (×1), otal (×1), shedy (×1), olkchy (×1), kar (×1)
@@ -1072,6 +1118,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.3 (H/C/F 3/3, Erstbeleg), f103v P.24 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qoaiin (×1), rkar (×1), olan (×1), y (×1)
 - **Rechte Nachbarn (Top 8):** otain (×2), chy (×1), okdy (×1)
@@ -1088,6 +1135,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.5 (H/C/F 3/4, Erstbeleg), f9v (P.2, P.4, P.10), f13v P.6 (H/C/F 3/3), f14v, f15v, f16v, f19v, f20v, f21r, f22r, f22v, f23r, f27r, f29r, f32r, f36v, f37r, f37v, f43r, f45r, f45v, f46v, f50v, f51r, f52r, f52v, f53r, f53v, f56r, f58r, f66v, f67v1, f68v3, f69v, f70r1, f70v2, f71v, f72v2, f72v3, f73v, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82v, f84r, f86v3, f86v4, f86v5, f93v, f94v, f95r1, f95r2, f95v1, f96r, f99v, f103r, f103v, f106r, f106v, f107r, f107v, f111r, f112r, f112v, f113r, f114r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** dar (×5), otol (×4), qokal (×3), dy (×2), cthor (×2), oiin (×2), chedy (×2), qokar (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×3), dy (×3), shor (×2), chy (×2), shey (×2), qoty (×2), dam (×2), dar (×2)
@@ -1104,6 +1152,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26r P.7 (H/F 2/3, Erstbeleg), f42r P2.7 (H/C/F 3/3), f42v P.1 (C/F 2/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** qokedy (×1), chy (×1), ctho (×1)
@@ -1120,6 +1169,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.10 (H/C/F 3/3, Erstbeleg), f22r P.1 (H/C/F 3/3), f77r (P.1, P.30), f79r, f79v, f80v, f82v, f84r, f86v4, f86v6, f103v, f107v, f108v, f113v, f114v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** schody (×1), sho (×1), pchedy (×1), shedain (×1)
 - **Rechte Nachbarn (Top 8):** chodar (×1), olshy (×1), darair (×1), shedy (×1), shar (×1), olkeeey (×1), ol (×1), or (×1)
@@ -1128,7 +1178,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qodom
 - **Hebräische Entsprechung:** קֶדֶם
-- **Typ:** Stammwort
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Bedeutung:** Osten / Vorzeit / Vergangenheit
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -1136,6 +1186,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f24v P.11 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** cheor (×1)
 - **Rechte Nachbarn (Top 8):** okodaiin (×1)
@@ -1152,6 +1203,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.3 (H/F 2/3, Erstbeleg), f75r P.25 (H/C/F/V 4/4), f80r P.38 (H/F/V 3/4), f82r, f84r, f104v, f106r, f107v, f108r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthod (×1), lchedy (×1), qokaicheey (×1), qokeedy (×1), otedy (×1), qotchdy (×1), leeo (×1), pchey (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -1168,6 +1220,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P1.3 (H/F 2/3, Erstbeleg), f8v (P.7, P.15), f39r P.6 (H/C/F/U 4/4), f58r, f75r, f79r, f81r, f82r, f84v, fRos, f105r, f105v, f106v
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×2), sheey (×2), shy (×1), chotain (×1), shdalo (×1), ote (×1), dalkeeey (×1), chety (×1)
 - **Rechte Nachbarn (Top 8):** chodaiin (×1), y (×1), shey (×1), lor (×1)
@@ -1184,6 +1237,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P2.7, P3.11, Erstbeleg), f2r (P.2, P.8), f2v P.5 (H/C/U 3/4), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f9r, f11r, f11v, f13r, f14r, f15r, f15v, f16v, f17v, f18v, f19r, f19v, f20v, f21r, f21v, f22r, f22v, f23r, f23v, f24r, f25r, f25v, f26r, f27r, f29v, f31r, f31v, f32v, f33r, f34v, f35r, f35v, f36r, f36v, f37v, f38v, f41v, f42r, f42v, f45v, f46r, f49v, f51r, f51v, f52r, f54r, f54v, f55v, f57r, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f68v1, f68v2, f68v3, f69r, f70r1, f70r2, f70v1, f70v2, f71r, f75v, f76r, f76v, f77r, f78r, f78v, f80r, f84v, fRos, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f89v2, f90r1, f90r2, f90v1, f90v2, f93r, f93v, f94v, f95v1, f95v2, f96r, f96v, f99r, f99v, f100r, f100v, f101r1, f101v2, f102v2, f104r, f104v, f105v, f112r, f113r, f114r, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ol (×12), daiin (×7), dal (×6), al (×6), cthy (×5), chy (×4), chol (×3), cho (×3)
 - **Rechte Nachbarn (Top 8):** aiin (×38), ar (×9), or (×9), al (×9), y (×7), chol (×6), ain (×5), cheol (×4)
@@ -1200,6 +1254,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.5 (C/F/N/X/U 5/6, Erstbeleg), f8r P3.19 (H/C/F 3/3), f26v (P.1, P.7), f31v, f34r, f66r, f68v1, f76v, f85r1, fRos, f86v5, f86v6, f89v1, f89v2, f104v, f106v, f107r, f108v, f111v, f114r
 - **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chey (×2), pcheety (×1), chy (×1), okchey (×1), okey (×1), olalaiin (×1), qokeedy (×1), saltedy (×1)
 - **Rechte Nachbarn (Top 8):** shedy (×2), ol (×2), y (×1), cheain (×1), chees (×1), okees (×1), chekar (×1), chkain (×1)
@@ -1216,6 +1271,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.17 (H/C/F 3/3, Erstbeleg), f24r T.20 (H/C/F 3/3), f67v1 X.6 (U/V 2/3), f68v1, f70r1, f86v4, f88r, f90v2, f102v1, f103r, f111v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dal (×1), ockheo (×1), oteodain (×1), cheeetchol (×1), yteody (×1), lal (×1), tchy (×1), oky (×1)
 - **Rechte Nachbarn (Top 8):** chorly (×1)
@@ -1232,6 +1288,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.1 (H/F/U 3/5, Erstbeleg), f8v P.2 (H/C/F/U 4/4), f17v P.17 (H/F 2/3), f24r, f26r, f33v, f42v, f54r, f57r, f57v, f58r, f67r1, f68v2, f68v3, f69r, f69v, f75r, f76r, f76v, f77r, f80v, f81r, f81v, f82v, f83r, f83v, f85r1, f86v3, f86v4, f86v6, f88r, f89v1, f89v2, f93v, f96v, f99r, f100r, f101r1, f102v1, f102v2, f103r, f103v, f104r, f104v, f106r, f106v, f107r, f112r, f113r, f113v, f116r
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chedy (×6), okeey (×3), koary (×1), shcthal (×1), qoain (×1), chcth (×1), qokchdy (×1), chkchy (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×8), al (×6), ain (×5), ol (×3), chor (×2), air (×2), shedy (×2), cheor (×2)
@@ -1240,7 +1297,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** shalom
 - **Hebräische Entsprechung:** שָׁלוֹם
-- **Typ:** Stammwort
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Bedeutung:** Friede / günstige Konstellation
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -1248,6 +1305,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f58r P.4 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** aiin (×1)
 - **Rechte Nachbarn (Top 8):** shaly (×1)
@@ -1264,6 +1322,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.9 (H/F 2/3, Erstbeleg), f66r R.29 (H/C 2/3), f77r (P.6, P.32), f79r, f88r, f101r1, f101v2, f108v, f111r, f112v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dar (×1), aiin (×1), sain (×1), okaiin (×1), okol (×1), sol (×1), ol (×1), or (×1)
 - **Rechte Nachbarn (Top 8):** skaiiodar (×1), lshedy (×1), qoteedy (×1), qotaiin (×1), qoteshy (×1), ol (×1), sheol (×1), daiin (×1)
@@ -1280,6 +1339,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f6r P.5 (H/C/F 3/3), f31r P.1 (H/C 2/3), f47v, f67r1, f68v3, f76v, f80r, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotor (×1), okoiin (×1), qofchedy (×1), dsholy (×1), am (×1), sheody (×1), scheer (×1), ol (×1)
 - **Rechte Nachbarn (Top 8):** otol (×1), ytaly (×1), aiin (×1), chor (×1), dalaiin (×1), daiin (×1), al (×1), okaiin (×1)
@@ -1296,6 +1356,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r (P.9, P.11, Erstbeleg), f4r P.1 (H/C/F 3/3), f4v P.5 (H/C/F/U 4/4), f7r, f8r, f15r, f21r, f26r, f26v, f29r, f30v, f31r, f33v, f42v, f44r, f47v, f51v, f53v, f54r, f57r, f58r, f58v, f66v, f67v1, f68v3, f69r, f69v, f75v, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f83r, f84r, f86v3, f86v4, f86v6, f89r1, f89r2, f89v1, f89v2, f90v2, f96v, f99r, f100r, f101r1, f101v2, f102r1, f102r2, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f114v, f115r, f115v, f116r, f116v
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ol (×10), or (×4), qokain (×4), qol (×4), chor (×3), dar (×3), dol (×3), lor (×3)
 - **Rechte Nachbarn (Top 8):** qokain (×6), qokaiin (×4), qokey (×3), daiin (×3), or (×3), qokal (×3), qol (×3), qokeey (×3)
@@ -1312,6 +1373,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f4v (P.2, P.10), f6r P.8 (H/C 2/3), f10v, f26r, f31v, f42v, f43v, f49v, f51v, f58v, f66v, f68v1, f70r2, f70v1, f71v, f85r2, f87r, f88v, f89r1, f90r2, f93r, f96r, f102r1, f102r2, f102v1, f104r, f105r, f105v, f106r, f106v, f108v, f111r, f111v, f113r, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chokain (×1), shkchor (×1), otaiin (×1), pchar (×1), daiin (×1), dar (×1), opal (×1), chok (×1)
 - **Rechte Nachbarn (Top 8):** pcheey (×2), s (×2), pshol (×1), cheory (×1), okeody (×1), ckhaiin (×1), ypchseds (×1), otar (×1)
@@ -1328,6 +1390,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v P.6 (H/C/F/U 4/4, Erstbeleg), f40v P.15 (H/C/F 3/3), f66r R.10 (H/C/F 3/3), f66v, f100r, f103r, f105v, f106r, f111r, f114r, f115r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kchor (×1), ockhy (×1), r (×1), okeodof (×1), otor (×1), pcheol (×1), laiin (×1), al (×1)
 - **Rechte Nachbarn (Top 8):** sheodaiin (×1), faimy (×1), shokaiir (×1), ychoopy (×1), qocpheeckhy (×1), oshey (×1), okeeody (×1), shedy (×1)
@@ -1344,6 +1407,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.4 (H/F 2/3, Erstbeleg), f34r P.2 (H/C/F 3/3), f43v P.8 (H/C/F/U 4/4), f48r, f53v, f54v, f57r, f65v, f66r, f66v, f67r2, f68v3, f72v3, f86v3, f86v4, f86v5, f88v, f89r1, f89v2, f90v1, f90v2, f95v1, f100r, f101v2, f102r2, f102v1, f104r, f104v, f106r, f106v, f107r, f108r, f112r, f112v, f113r, f114r, f114v, f115v
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×5), chol (×2), otain (×1), ytar (×1), tsheody (×1), cheop (×1), okeal (×1), yteey (×1)
 - **Rechte Nachbarn (Top 8):** qokedy (×2), chan (×1), olam (×1), ykar (×1), she (×1), sheetchy (×1), qoctheol (×1), shocfhey (×1)
@@ -1360,6 +1424,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f4r P.1 (H/C/F 3/3), f17v P.13 (H/C/F 3/3), f21r, f28v, f31r, f46r, f46v, f52v, f58r, f58v, f66r, f68r2, f70r2, f72r3, f73v, f75r, f75v, f76r, f76v, f77v, f78v, f79r, f79v, f80r, f80v, f82r, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f87v, f88r, f88v, f89r1, f89r2, f89v2, f90r1, f90v1, f90v2, f93v, f96r, f99r, f101r1, f102r1, f102v1, f103r, f103v, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f113r, f113v, f114v, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×4), qokain (×4), qotol (×2), ytol (×2), ol (×2), shedy (×2), sol (×2), teol (×2)
 - **Rechte Nachbarn (Top 8):** shey (×3), ol (×3), daiin (×3), qokedy (×2), or (×2), qokor (×2), oteey (×2), chdy (×2)
@@ -1376,6 +1441,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2r P.13 (H/C/F 3/3), f2v (P.2, P.4), f3r, f3v, f4v, f5r, f7v, f8r, f8v, f10v, f13v, f15r, f15v, f16r, f17v, f20r, f20v, f21r, f21v, f22v, f23v, f24v, f25r, f27r, f27v, f28r, f28v, f29r, f29v, f30r, f30v, f32r, f32v, f35r, f35v, f37r, f37v, f38r, f38v, f42r, f42v, f44v, f45v, f47r, f47v, f49r, f49v, f54r, f55r, f56r, f56v, f58v, f68v1, f68v3, f69r, f70r2, f72r1, f72v3, f86v4, f87r, f90r1, f95v1, f100r, f101r1, f102v1, f102v2, f103v, f104v, f105v, f106r, f107v, f108r, f111v, f114v, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chodaiin (×3), sho (×2), qokaiin (×2), dain (×2), chol (×2), daiin (×2), chor (×2), ksheody (×2)
 - **Rechte Nachbarn (Top 8):** shol (×5), chol (×4), cthy (×4), ykeey (×3), or (×3), kchol (×3), sho (×2), otor (×2)
@@ -1392,6 +1458,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f24v P.1 (H/C/F/U 4/4), f27r P.1 (H/C/F/U 4/4), f28r, f34r, f86v5, f104v, f105r, f114v, f115r
 - **Zugehörige Regeln:** R2, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ykaiin (×1), opom (×1), shy (×1), pchodar (×1), okedody (×1), otal (×1), oteeol (×1), chedaiiin (×1)
 - **Rechte Nachbarn (Top 8):** cthoary (×1), chcphy (×1), chary (×1), chocphy (×1), ololdy (×1), qokchy (×1), chedy (×1), daiin (×1)
@@ -1408,6 +1475,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P1.1, P2.7, P3.18, Erstbeleg), f1v (P.5–P.9, ×4), f2r (P.8, P.10), f2v, f3r, f3v, f4r, f5v, f6r, f7r, f7v, f8r, f8v, f9r, f9v, f11v, f13r, f13v, f15v, f17r, f17v, f20r, f20v, f21r, f22r, f22v, f23v, f24v, f25v, f27r, f27v, f28r, f33v, f35r, f35v, f37r, f39r, f40v, f42r, f42v, f43r, f44r, f44v, f46r, f47r, f47v, f48r, f49r, f49v, f51r, f53v, f56r, f56v, f58r, f58v, f66r, f68v3, f69r, f70r2, f70v1, f72r1, f72v2, f72v3, f76r, f77r, f78v, f79r, f80v, f81r, f81v, f82v, f83r, f83v, f84r, fRos, f86v3, f86v6, f87r, f89r2, f89v1, f90v1, f93r, f93v, f95r2, f99v, f100r, f101r1, f101v2, f102r1, f103r, f103v, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f113r, f114r
 - **Zugehörige Regeln:** R2, R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×8), sho (×5), shor (×5), shol (×5), daiin (×5), dar (×4), kchol (×3), okol (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×11), shol (×5), dy (×5), kol (×4), chol (×4), cthy (×3), qokol (×3), sain (×3)
@@ -1424,6 +1492,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f2r (P.2, P.7), f3r P.15 (H/C/F 3/3), f4r, f4v, f6r, f6v, f7r, f8r, f8v, f9r, f9v, f10r, f11r, f13v, f14r, f15r, f16r, f17r, f18r, f23v, f28r, f28v, f29r, f29v, f30r, f30v, f32v, f34v, f35r, f36r, f37r, f39v, f42r, f44v, f45r, f45v, f46r, f49r, f50v, f52r, f52v, f56v, f58v, f66r, f77r, f81r, f84v, f85r1, f86v3, f86v5, f86v6, f88v, f93r, f94r, f95v2, f99r, f100r, f101r1, f104v, f106r, f106v, f108r, f113r, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×3), shor (×3), oty (×2), chear (×2), cthol (×2), s (×1), tsheoarom (×1), odal (×1)
 - **Rechte Nachbarn (Top 8):** shol (×5), daiin (×5), cthy (×4), shor (×3), sheor (×3), ol (×3), okol (×2), chor (×2)
@@ -1440,6 +1509,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f82v P.29 (H/C/F/V 4/4), f85r1 P.33 (H/F 2/2), f112r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dair (×1), opchedy (×1), shty (×1), qokar (×1), lky (×1)
 - **Rechte Nachbarn (Top 8):** shty (×1), oral (×1), otarar (×1)
@@ -1456,6 +1526,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P1.6 (H/C/F 3/3, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f15r P.4 (H/C/F/U 4/4), f23v, f30v, f37v, f42r, f49v, f52v, f54r, f67r1, f68r3, f69r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f84r, f84v, f86v5, f87r, f89v1, f90v1, f93r, f93v, f95v2, f99r, f99v, f100v, f102r1, f102r2, f102v1, f104v, f106v, f111v, f115r
 - **Zugehörige Regeln:** R2, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** qokeey (×2), chedy (×2), qokey (×2), cheeody (×1), soocth (×1), chl (×1), daiin (×1), chopdain (×1)
 - **Rechte Nachbarn (Top 8):** shedy (×6), chedy (×5), shey (×4), chey (×4), shol (×2), daiin (×2), sheedy (×2), ol (×2)
@@ -1472,6 +1543,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.3 (C/F/U 3/5, Erstbeleg), f8v P.3 (H/C/F/U 4/4), f9r P.6 (H/C/F 3/3), f14r, f16v, f17v, f22r, f25r, f29v, f30r, f36r, f38r, f42v, f45v, f47r, f47v, f66r, f66v, f76v, f80r, f83r, f89r2, f90v1, f96v, f101v2, f102r1, f102v2, f105v, f112r
 - **Zugehörige Regeln:** R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), daraiin (×1), odar (×1), dchol (×1), cheal (×1), shar (×1), koiin (×1), chl (×1)
 - **Rechte Nachbarn (Top 8):** saiin (×2), shol (×1), chol (×1), chory (×1), shydal (×1), shoty (×1), chor (×1), schor (×1)
@@ -1488,6 +1560,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f58r (P.2, P.10, P.27), f58v (P1.13, P1.16), f70r2, f75v, f77r, f79r, f79v, f80v, f83r, f83v, f84v, f86v5, f86v6, f104v
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chey (×4), cho (×1), char (×1), sheeetchy (×1), chcthy (×1), olaly (×1), shshy (×1), she (×1)
 - **Rechte Nachbarn (Top 8):** dain (×2), sho (×1), ytal (×1), ar (×1), al (×1), ckshy (×1), dar (×1), dam (×1)
@@ -1504,6 +1577,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f34r P.8 (H/C/F 3/3, Erstbeleg), f54v P.14 (H/C/F 3/3), f69r R.5 (H/U/V 3/3), f86v3, f94v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chodar (×1), cthey (×1), okey (×1), okshy (×1), sdal (×1), qokeey (×1)
 - **Rechte Nachbarn (Top 8):** aldam (×1), dy (×1)
@@ -1520,6 +1594,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f15r P.8 (H/C/F/U 4/4, Erstbeleg), f20v P.3 (H/C/F/U 4/4), f21r P.4 (C/F 2/3), f24r, f34r, f44v, f48v, f51r, f52r, f54v, f58v, f67v2, f68v3, f70r2, f71v, f75v, f76v, f77r, f78r, f80v, f83r, f84r, f86v4, f86v5, f88v, f90r1, f90v2, f96r, f99r, f104r, f107v, f108v, f113r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shocthy (×1), chy (×1), qocthey (×1), qotchy (×1), yol (×1), ar (×1), shol (×1), shor (×1)
 - **Rechte Nachbarn (Top 8):** chol (×3), kaiin (×2), chedy (×2), cheol (×2), or (×2), sheor (×2), chey (×2), shy (×1)
@@ -1536,6 +1611,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f15v P.7 (H/C/F/U 4/4), f36r P.2 (H/C/F 3/3), f40r, f47r, f48v, f54r, f69r, f80r, f80v, f84r, f86v5, f89v1, f90r1, f93r, f95r2, f96r, f102r2, f105v
 - **Zugehörige Regeln:** R2, R19, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chy (×2), dy (×2), tor (×1), keey (×1), shol (×1), ytcheody (×1), ty (×1), shey (×1)
 - **Rechte Nachbarn (Top 8):** or (×2), chey (×2), sheor (×2), chyty (×1), tor (×1), ols (×1), shody (×1), ockhol (×1)
@@ -1552,6 +1628,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.4 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R42
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** otcham (×1)
 - **Rechte Nachbarn (Top 8):** chy (×1), yteeody (×1)
@@ -1568,6 +1645,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.5 (H/C/F 3/3, Erstbeleg), f46r P.9 (H/C/F/G 4/4), f72v1 S1.16 (H/V 2/2), f73v, f86v5
 - **Zugehörige Regeln:** R42, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shees (×1), kees (×1), chory (×1), aiin (×1)
 - **Rechte Nachbarn (Top 8):** cthaiin (×1), fchdy (×1), ylaly (×1), otaiin (×1)
@@ -1585,6 +1663,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f35v P.5 (H/C/F 3/3, Erstbeleg), f84v P.29 (H/C/F/V 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chocthy (×1), otal (×1)
 - **Rechte Nachbarn (Top 8):** aly (×1)
@@ -1602,6 +1681,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.2 (H/C/F 3/3, Erstbeleg), f6v P.2 (H/C/F/U 4/4), f7r P.10 (H/C/F 3/3), f11v, f13r, f14r, f14v, f16v, f17r, f18r, f19r, f26r, f32v, f33v, f34r, f34v, f39r, f39v, f40v, f41r, f43r, f43v, f46r, f46v, f48v, f50r, f50v, f51r, f55r, f55v, f66r, f66v, f68v3, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f84r, f84v, f86v4, f86v5, f88v, f89r2, f94v, f95r1, f95r2, f95v2, f102r2, f102v2, f103r, f103v, f104r, f106r, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** qokain (×10), daiin (×9), okaiin (×7), chedy (×4), chor (×3), dy (×3), dain (×3), qokar (×3)
 - **Rechte Nachbarn (Top 8):** daiin (×6), saiin (×3), qokal (×3), okaiin (×3), otain (×2), or (×2), shy (×2), dy (×2)
@@ -1610,7 +1690,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chcthaiin
 - **Hebräische Entsprechung:** חְכְּתַּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ch- + cthaiin
 - **Bedeutung:** wie die vollständige Augen-Heilung
 - **Linguistischer Kontext:** medizinisch / Vollform: cthaiin
@@ -1619,6 +1699,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f35v P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** chkcheean (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -1636,6 +1717,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f33r (P.3, P.5, Erstbeleg), f34r P.13 (H/C/F 3/3), f34v P.3 (H/C/F/U 4/4), f41v, f46v, f83r, f85r1, f86v3, f86v6, f105v, f106v, f108r, f112v, f114v, f115v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** chckhy (×2), chdaiin (×2), shedy (×1), otal (×1), shor (×1), ckhdy (×1), lol (×1), dal (×1)
 - **Rechte Nachbarn (Top 8):** chechdaiin (×1), shekal (×1), ked (×1), olchdy (×1), ykeo (×1), olar (×1), aiin (×1), chor (×1)
@@ -1653,6 +1735,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.5 (H/C/F/U 4/4, Erstbeleg), f30v P.8 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), oyshy (×1)
 - **Rechte Nachbarn (Top 8):** otchol (×1), cphoaiin (×1)
@@ -1670,6 +1753,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.2 (H/C/F 3/3, Erstbeleg), f9r T.10 (H/F 2/3), f16v P.6 (H/C/F 3/3), f27v, f75r, f95r2, f105v, f106r, f111v, f115r, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokain (×2), dorchory (×1), oraiin (×1), sor (×1), oty (×1), dchy (×1), chokor (×1), qokol (×1)
 - **Rechte Nachbarn (Top 8):** s (×1), oty (×1), chol (×1), otchy (×1), chy (×1), otar (×1), ol (×1), otaiin (×1)
@@ -1687,6 +1771,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f2v P.3 (H/C/F 3/4), f4v P.5 (H/C/F/U 4/4), f93r, f106v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** odaiin (×1), chody (×1), qotchoiin (×1), qokshey (×1), otodar (×1), qokeey (×1), qoeedy (×1), qokeedy (×1)
 - **Rechte Nachbarn (Top 8):** chdy (×1), chcthy (×1), ykched (×1), otalchdy (×1), otedain (×1)
@@ -1704,6 +1789,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.5 (H/C/F/U 4/4, Erstbeleg), f22r P.8 (H/C/F 3/3), f24r P.10 (H/C/F 3/3), f25r, f37v, f56v, f86v4, f107r, f113r
 - **Zugehörige Regeln:** R2, R8, R41, R42, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), chol (×1), qoky (×1), am (×1), okal (×1), shedaiin (×1), taiin (×1), chody (×1)
 - **Rechte Nachbarn (Top 8):** chocthy (×1), dy (×1), oraiin (×1), aram (×1)
@@ -1721,6 +1807,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f9r P.7 (H/C/F 3/3), f10v P.7 (H/C/U 3/4), f11v, f47v, f69r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chety (×1), qotol (×1), qokol (×1), chololor (×1), key (×1), dar (×1)
 - **Rechte Nachbarn (Top 8):** dchy (×2), sal (×1), chodar (×1), chol (×1)
@@ -1738,6 +1825,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.5 (H/F/U 3/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f31r P.9 (H/C/F 3/3), f37r, f54r, f57r, f66r, f67r1, f68r3, f68v2, f70r2, f70v2, f86v3, f99v, f106r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** keeo (×1), qotchol (×1), char (×1), kol (×1), shol (×1), cheeky (×1), otar (×1), chol (×1)
 - **Rechte Nachbarn (Top 8):** chokchy (×1), om (×1), qokaiin (×1), sheeo (×1), cthody (×1), air (×1), dal (×1), chky (×1)
@@ -1746,7 +1834,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dainod
 - **Hebräische Entsprechung:** דַּאִיןעֹד
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** d- + aiin + od
 - **Bedeutung:** er behandelt das Auge weiter
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -1755,6 +1843,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16r T1.4 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** ychealod (×1)
@@ -1772,6 +1861,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v (P.4, P.5, Erstbeleg), f2v P.1 (H/C/D/F/U 5/5), f3r P.19 (H/C/F 3/3), f7v, f10r, f11r, f14v, f17r, f18r, f18v, f19v, f23v, f25r, f27r, f28v, f31v, f35r, f36r, f38v, f39r, f41r, f44v, f45v, f46v, f47r, f47v, f50r, f55r, f58r, f58v, f66r, f67r1, f67v1, f68v1, f69r, f69v, f70r2, f70v2, f75r, f82v, f83v, f85r1, f85r2, fRos, f86v3, f86v6, f87v, f88v, f89r2, f89v2, f90r1, f93v, f100v, f101v2, f102v1, f103r, f103v, f105r, f105v, f106r, f106v, f108r, f108v, f111r, f112r, f113r, f113v, f114r, f114v, f115r, f115v
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×3), dal (×3), chdy (×3), dol (×2), dair (×2), cheey (×2), qokeeey (×2), cphy (×2)
 - **Rechte Nachbarn (Top 8):** al (×7), am (×4), or (×3), chey (×3), dam (×2), chody (×2), cthey (×2), dair (×2)
@@ -1780,7 +1870,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dairam
 - **Hebräische Entsprechung:** דְּאִיראָם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** d- + ir + am
 - **Bedeutung:** von dem Leuchtenden aller
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -1789,6 +1879,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f50v P.7 (C/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** key (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -1806,6 +1897,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16v P.6 (H/C/F 3/3, Erstbeleg), f49v P.21 (H/C/F 3/5)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×1), cho (×1), okeey (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -1814,7 +1906,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dait
 - **Hebräische Entsprechung:** דַּעִת
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** d- + ʿet
 - **Bedeutung:** von/aus der Zeit / im Moment
 - **Linguistischer Kontext:** temporal
@@ -1823,6 +1915,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f21v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** oky (×1)
@@ -1840,6 +1933,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.1 (H/C/F/U 4/4, Erstbeleg), f24v P.15 (C/F/U 3/4), f70r1 Y.5 (H/V/U 3/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** otchdal (×1), kchod (×1)
 - **Rechte Nachbarn (Top 8):** dchy (×1), ochdy (×1), daim (×1)
@@ -1857,6 +1951,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.19 (H/C/F/N/U 5/5, Erstbeleg), f23r P.3 (H/C/F 3/3), f28r P.2 (H/C/F 3/3)
 - **Zugehörige Regeln:** R41, R43, R45
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** cho (×1), dy (×1)
 - **Rechte Nachbarn (Top 8):** shcthaiin (×1), ykor (×1), otol (×1), chakod (×1)
@@ -1874,6 +1969,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14v P.9 (H/C/F/U 4/4, Erstbeleg), f25r P.4 (H/C/F 3/3), f44r P.9 (H/C/F 3/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** ctholdg (×1), ol (×1)
 - **Rechte Nachbarn (Top 8):** shocthy (×1), qoky (×1)
@@ -1882,7 +1978,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dchm
 - **Hebräische Entsprechung:** דְּחָם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** d- + cham
 - **Bedeutung:** von der Entzündung
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -1891,6 +1987,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13r P.1 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dypchy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -1908,6 +2005,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v P.5 (H/F/U 3/4, Erstbeleg), f49r P.15 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chody (×1)
 - **Rechte Nachbarn (Top 8):** qotchy (×1), daiin (×1)
@@ -1925,6 +2023,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f4r P.2 (H/C/F 3/3), f6v P.20 (H/C/F/U 4/4), f8v, f9v, f13r, f20r, f21r, f22r, f25v, f29r, f29v, f30r, f32r, f35v, f37r, f37v, f44v, f49r, f68r1, f69v, f78v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×1), oteey (×1), y (×1), qotoeey (×1), doiin (×1), cthoiin (×1), cthor (×1), chokchaiin (×1)
 - **Rechte Nachbarn (Top 8):** chol (×2), otcho (×1), choldar (×1), chodey (×1), qoaiin (×1), shaiin (×1), choiin (×1), y (×1)
@@ -1933,7 +2032,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dchorol
 - **Hebräische Entsprechung:** דְּכְּאוֹרעֹלְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** d- + k- + or + ol
 - **Bedeutung:** von der Pupille hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -1942,6 +2041,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f30r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** sho (×1)
@@ -1959,6 +2059,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f6v P.4 (H/C/D/F/U 5/5), f8r P1.2 (H/C/F 3/3), f9r, f10r, f11v, f13r, f13v, f14v, f15r, f18v, f20r, f27r, f27v, f35v, f36r, f44r, f47v, f53v, f68r2, f69v, f72v2, f77v, f79r, f90r1
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dchol (×2), chyky (×2), shy (×2), dady (×1), do (×1), chol (×1), saiin (×1), dain (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×2), daiin (×2), qoky (×2), dey (×1), dain (×1), qokar (×1), qokchol (×1), koky (×1)
@@ -1976,6 +2077,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f42r P2.12 (C/F 2/3, Erstbeleg), f107v P.2 (H/T/F 3/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** choeky (×1), daiin (×1)
 - **Rechte Nachbarn (Top 8):** dain (×1), ol (×1)
@@ -1993,6 +2095,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19v P.8 (H/C/F/U 4/4, Erstbeleg), f102r1 P.11 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** oky (×1)
 - **Rechte Nachbarn (Top 8):** chordam (×1)
@@ -2001,7 +2104,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** deaiin
 - **Hebräische Entsprechung:** דְּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** d- + aiin
 - **Bedeutung:** vom Auge
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2011,6 +2114,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** doiin, doaiin
 - **Zugehörige Regeln:** R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** yteol (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -2028,6 +2132,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f41v P.2 (H/C/F/G/U 5/5, Erstbeleg), f43r P.9 (H/C/F/U 4/4), f43v P.13 (H/C/F/G/U 5/5), f48v, f57r, f65v, f75r, f76r, f76v, f77r, f78r, f78v, f80r, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, f86v3, f95r2, f105v, f106r, f108v, f115r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** pcheodchy (×1), qoteedy (×1), qopchdy (×1), otchdy (×1)
 - **Rechte Nachbarn (Top 8):** qokedy (×3), tedy (×2), qokal (×2), qoteey (×2), tchey (×1), qotedy (×1), fchedy (×1), ctechy (×1)
@@ -2045,6 +2150,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.10 (H/F/U 3/4, Erstbeleg), f22r P.7 (H/C/F 3/3), f100r P1.2 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chear (×1), shol (×1)
 - **Rechte Nachbarn (Top 8):** ain (×1), ska (×1), cthey (×1)
@@ -2062,6 +2168,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10v P.3 (H/C/F/U 4/4, Erstbeleg), f27v (P.3, P.6), f28r P.8 (H/C/F 3/3), f32v, f47r, f49r, f93r, f96r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** dchokchy (×1), shol (×1), chckhy (×1), oteeo (×1)
 - **Rechte Nachbarn (Top 8):** ytey (×1), dchir (×1), kchrrr (×1), otaiin (×1), dain (×1), cphy (×1), dchor (×1), dal (×1)
@@ -2079,6 +2186,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.4 (H/F/U 3/4, Erstbeleg), f68r3 R.7 (H/U/V 3/3), f76v P.26 (H/C/F/V 4/4), f103r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokchy (×1)
 - **Rechte Nachbarn (Top 8):** shol (×2), keedy (×1), dsy (×1), qokaiin (×1)
@@ -2087,7 +2195,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dsholdy
 - **Hebräische Entsprechung:** דְּשׁוֹלדִּי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** d- + shol + -dy
 - **Bedeutung:** von Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2096,6 +2204,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** shol (×1)
 - **Rechte Nachbarn (Top 8):** otchol (×1)
@@ -2113,6 +2222,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.2 (H/C/F/U 4/4, Erstbeleg), f25v P.5 (H/C/F 3/3), f28r P.7 (H/C/F 3/3), f32r, f37v, f44r, f44v, f45v, f58r, f75r, f86v6, f88v
 - **Zugehörige Regeln:** R2, R41, R43, R45
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchyd (×1), chokeey (×1), otoldy (×1), schor (×1), dytory (×1)
 - **Rechte Nachbarn (Top 8):** ychy (×1), dshey (×1), dol (×1), ytsho (×1), dytory (×1), daiin (×1), ytchol (×1), cthees (×1)
@@ -2130,6 +2240,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14v P.7 (H/C/F/U 4/4, Erstbeleg), f16v P.9 (H/C/F 3/3), f18v P.10 (H/F/U 3/4), f19r, f27v, f45v, f47v, f70r2
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** okchy (×1), zepchy (×1), yka (×1), dchy (×1), kchol (×1), chdshy (×1)
 - **Rechte Nachbarn (Top 8):** dardy (×1), okaiin (×1), opchordy (×1), dair (×1), chor (×1), kchy (×1), oty (×1), daiin (×1)
@@ -2138,7 +2249,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** doky
 - **Hebräische Entsprechung:** דּוֹכִּי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** do- + ky
 - **Bedeutung:** sein denn / weil
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2147,6 +2258,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.9 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** ytol (×1)
 - **Rechte Nachbarn (Top 8):** dy (×1)
@@ -2164,6 +2276,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26r P.5 (H/C/F 3/3, Erstbeleg), f84r P.2 (H/C/V 3/4), f94v P.3 (H/F 2/2)
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** shedy (×1), eedy (×1), shes (×1), ol (×1), dy (×1), or (×1)
 - **Rechte Nachbarn (Top 8):** qokeey (×2), eedy (×1), schy (×1), sheol (×1), oky (×1)
@@ -2181,6 +2294,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f24r P.4 (H/C/F 3/3, Erstbeleg), f31v P.8 (H/F 2/3), f102v2 L1.2 (H/U 2/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthar (×1), ychek (×1)
 - **Rechte Nachbarn (Top 8):** chees (×1), cheor (×1)
@@ -2189,7 +2303,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chakod
 - **Hebräische Entsprechung:** כְּעַכֹּד
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + akod
 - **Bedeutung:** wie zusammen / versammelt
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2198,6 +2312,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f28r P.2 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dchar (×1)
 - **Rechte Nachbarn (Top 8):** dly (×1)
@@ -2215,6 +2330,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.13 (H/C/F 3/3, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f4v P.9 (H/C/F/U 4/4), f10r, f14v, f16v, f18r, f19v, f20v, f21r, f24v, f34v, f36v, f42v, f43v, f44v, f45r, f46r, f46v, f49r, f49v, f70r2, f70v1, f75r, f76r, f77r, f78v, f79r, f80r, f80v, f81r, f82v, f83v, f84r, f86v3, f89v2, f94v, f95r1, f95v1, f103r, f103v, f104r, f106v, f107v, f111r, f111v, f112r, f112v, f113v, f115v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×5), qokain (×4), qokal (×3), qokaiin (×3), chaiin (×2), qokar (×2), shedy (×2), okain (×2)
 - **Rechte Nachbarn (Top 8):** qokain (×4), daiin (×2), ctho (×2), lo (×2), chckhy (×2), qoky (×2), shoky (×1), ykykaiin (×1)
@@ -2232,6 +2348,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.7 (H/C/D/F/U 5/5, Erstbeleg), f19v T.13 (H/C/F/U 4/4), f42v P.10 (H/C/F 3/3), f113v
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chr (×1), otchol (×1), olor (×1), daiin (×1)
 - **Rechte Nachbarn (Top 8):** cthol (×1), cthey (×1), okchey (×1)
@@ -2249,6 +2366,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.3 (H/C/F/U 4/4, Erstbeleg), f42v P.11 (H/C/F 3/3), f55r P.7 (C/F 2/3), f58r, f58v, f69v, f72v3, f82r, f82v, f83v, f89r2, f103r, f108v, f111r, f111v, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokeedy (×2), ol (×2), qody (×1), kchol (×1), tchedar (×1), ykeol (×1), chal (×1), cheekey (×1)
 - **Rechte Nachbarn (Top 8):** shedy (×2), sy (×1), oteold (×1), kedy (×1), cheody (×1), somy (×1), qokey (×1), otal (×1)
@@ -2266,6 +2384,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f6v P.1 (H/C/D/F/U 5/5), f8v, f17r, f23v, f28v, f30r, f35r, f35v, f46r, f53v, f58r, f68v1, f69v, f70r1, f76r, f79r, f83v, f86v3, f86v6, f88r, f89v1, f89v2, f101r1, f104r, f106r, f107r, f108v, f111v, f112v, f113r, f114v, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokain (×3), s (×2), dar (×2), or (×2), al (×2), okaiin (×2), y (×1), r (×1)
 - **Rechte Nachbarn (Top 8):** ar (×4), or (×3), char (×2), shor (×2), aiin (×2), ol (×2), cthaiin (×1), een (×1)
@@ -2283,6 +2402,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f31v P.6 (H/C/F 3/3, Erstbeleg), f43v P.14 (H/C/F/G/U 5/5), f58v P1.12 (H/U 2/2), f70r2, f72r1, f76v, f77v, f103r, f104r, f104v, f105v, f108r, f108v, f112r, f112v, f113r, f114r, f114v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** okeedy (×2), qokaiin (×2), qop (×1), qokey (×1), ar (×1), oteey (×1), lsheedy (×1), qokain (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×4), oteedy (×2), eeecfhy (×1), olkey (×1), dy (×1), oar (×1), fchedy (×1), okeeey (×1)
@@ -2301,6 +2421,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** kedy
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** ol (×24), qol (×22), chedy (×16), qokal (×12), qokain (×12), qokedy (×11), daiin (×10), qokaiin (×10)
 - **Rechte Nachbarn (Top 8):** qokain (×20), qokeey (×19), chedy (×16), qokedy (×14), qol (×14), qokaiin (×12), daiin (×10), qokar (×10)
@@ -2318,6 +2439,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f33r P.7 (H/C/F 3/3, Erstbeleg), f71v R3.1 (H/C 2/2)
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** aiin (×1), okal (×1)
 - **Rechte Nachbarn (Top 8):** okain (×1), okaiin (×1)
@@ -2335,6 +2457,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17v P.22 (H/C/F 3/3, Erstbeleg), f26v P.3 (H/C/F/U 4/4), f77r P.21 (H/F/V 3/4), f87v, f88v, f93v, f104r, f107r, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** keeor (×1), dar (×1), saiin (×1), ol (×1), otol (×1), sheol (×1), char (×1), cheeo (×1)
 - **Rechte Nachbarn (Top 8):** qokeedy (×2), ctheey (×1), ofchdy (×1), qok (×1), cheody (×1), dair (×1), sor (×1), qokaiin (×1)
@@ -2343,7 +2466,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** cheesees
 - **Hebräische Entsprechung:** כְּאֵשׂאֵשׁ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + e- + s- + e- + sh
 - **Bedeutung:** Dreifach-Licht-Zeichen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2352,6 +2475,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f25r P.3 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qotshy (×1)
 - **Rechte Nachbarn (Top 8):** sheear (×1)
@@ -2360,7 +2484,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** cheeykam
 - **Hebräische Entsprechung:** חֵיי+כְּ+עַם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** cheey + k- + am
 - **Bedeutung:** wie das Leben des Volkes
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2369,6 +2493,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.3 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** chom (×1)
 - **Rechte Nachbarn (Top 8):** okai (×1)
@@ -2386,6 +2511,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/C/F 3/3), f3v P.6 (H/C/F/U 4/4), f4v, f5r, f7v, f8v, f14r, f15v, f17v, f21r, f24r, f24v, f28v, f29r, f30r, f31v, f39v, f47v, f49v, f51r, f52v, f54v, f58r, f66r, f67r1, f68r1, f68r2, f68r3, f71v, f72r1, f72v3, f76r, f76v, f78v, f79r, f82r, f83v, f84r, f86v6, f87r, f87v, f88r, f88v, f89r2, f89v1, f89v2, f90v1, f94r, f96v, f100v, f101r1, f101v2, f102r2, f102v1, f102v2, f104r, f104v, f106r, f107v, f113v, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chor (×4), s (×3), chody (×3), ol (×2), sho (×2), okeey (×2), qokol (×2), ar (×2)
 - **Rechte Nachbarn (Top 8):** chey (×5), ol (×4), aiin (×3), chol (×2), os (×2), shey (×2), al (×2), sheedy (×2)
@@ -2403,6 +2529,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v P.3 (H/C/F/U 4/4, Erstbeleg), f17v (P.7, P.23), f30r P.2 (H/C/F 3/3), f33r, f39r, f50v, f82r, f93v, f99r, f100r, f111r, f111v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dykchy (×1), sor (×1), chey (×1), cheedy (×1), qokaiin (×1), otar (×1), octheol (×1), ctha (×1)
 - **Rechte Nachbarn (Top 8):** kshy (×1), poiis (×1), okeor (×1), ksho (×1), far (×1), fchedy (×1), ldy (×1), cthody (×1)
@@ -2420,6 +2547,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7r P.9 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f35r P.10 (H/C 2/3), f47v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** shckhy (×1), s (×1), cheky (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×2), kchod (×1), cthy (×1)
@@ -2437,6 +2565,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f2v P.4 (H/C/F/U 4/4), f3v P.11 (H/C/F/U 4/4), f5v, f8r, f10r, f10v, f15r, f17v, f20r, f20v, f21v, f28r, f30r, f35v, f40v, f42r, f49v, f51v, f58v, f73v, f76r, f86v5, f89r1, f90r1, f93r, f96r, f101r1, f101v2, f102v1, f104r, f104v, f105v, f107r, f113r, f114r, f114v, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), dor (×1), cheor (×1), tchor (×1), chols (×1), ry (×1), dy (×1), qot (×1)
 - **Rechte Nachbarn (Top 8):** sho (×3), cthy (×2), s (×2), chom (×1), ytoiiin (×1), shokchy (×1), chl (×1), okeol (×1)
@@ -2454,6 +2583,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg), f89v1 P1.4 (H/F 2/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** osh (×1), qoy (×1)
 - **Rechte Nachbarn (Top 8):** ytchy (×1), choky (×1)
@@ -2471,6 +2601,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.6 (H/C/F/U 4/4, Erstbeleg), f47v P.8 (H/C/F 3/3), f56r P.5 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** kor (×1), cheotar (×1), cho (×1)
 - **Rechte Nachbarn (Top 8):** chom (×1), sal (×1), daiin (×1)
@@ -2488,6 +2619,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v (P.2, P.8, P.10, Erstbeleg), f2v P.3 (H/C/F/U 4/4), f5r P.1 (H/C/F 3/3), f8r, f9v, f11r, f14r, f15v, f16v, f21v, f33v, f34r, f38v, f39v, f42r, f43r, f43v, f44r, f46r, f47v, f48v, f49r, f50r, f50v, f51r, f54v, f55r, f56r, f58r, f66r, f66v, f68v2, f68v3, f70r1, f86v3, f86v4, f86v5, f86v6, f88r, f88v, f89v1, f89v2, f90r1, f90v2, f93r, f93v, f95v1, f95v2, f99r, f99v, f102r2, f104r, f104v, f106r, f106v, f107r, f107v, f111r, f112r, f113r, f113v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×4), aiin (×3), dal (×2), dair (×2), okal (×2), qotchy (×2), dar (×2), cheol (×2)
 - **Rechte Nachbarn (Top 8):** cheor (×3), daiin (×3), chol (×2), qokal (×2), cthdy (×2), chedy (×2), qokedy (×2), chey (×2)
@@ -2496,7 +2628,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chokeos
 - **Hebräische Entsprechung:** כֹּכֵּאוֹס
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + okeos
 - **Bedeutung:** wie ein Kelch
 - **Linguistischer Kontext:** botanisch
@@ -2505,6 +2637,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.7 (H/C/F/U 4/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qoteeey (×1)
 - **Rechte Nachbarn (Top 8):** chees (×1)
@@ -2522,6 +2655,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14v P.8 (H/C/F/U 4/4, Erstbeleg), f72r1 R2.1 (H/U 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** shetey (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), okalal (×1)
@@ -2530,7 +2664,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** cholam
 - **Hebräische Entsprechung:** כֹּעוֹלָם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + olom
 - **Bedeutung:** wie die Welt / wie Ewigkeit
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2539,6 +2673,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f69r C.3 (H/U/V 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** ytey (×1)
 - **Rechte Nachbarn (Top 8):** —
 
@@ -2555,6 +2690,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.4 (H/C/F/U 4/4, Erstbeleg), f79r P.8 (H/C/F/V 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sho (×1), ckhey (×1), qokal (×1)
 - **Rechte Nachbarn (Top 8):** cheor (×1), cheol (×1)
@@ -2572,6 +2708,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P1.7 (H/C/F 3/3, Erstbeleg), f14r P.6 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** kchoan (×1), okor (×1)
 - **Rechte Nachbarn (Top 8):** dain (×1), ockhy (×1)
@@ -2590,6 +2727,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** chorain
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** s (×1), qokol (×1), tchols (×1), ydaiin (×1)
 - **Rechte Nachbarn (Top 8):** chom (×1), chekaiphy (×1), cheey (×1)
@@ -2607,6 +2745,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f58r P.22 (H/F 2/2, Erstbeleg), f72r1 R1.1 (H/U 2/2), f88v P2.9 (H/F 2/3), f111v, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** osal (×1), otam (×1), soteol (×1), laiin (×1), olkchedy (×1)
 - **Rechte Nachbarn (Top 8):** chal (×1), sal (×1)
@@ -2624,6 +2763,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7r P.7 (H/C/F 3/3, Erstbeleg), f21v P.3 (H/C/F/U 4/4), f25r P.2 (H/C/F 3/3), f28r, f35v, f49r, f49v, f108v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×1), keeees (×1), chrky (×1), shkol (×1), shor (×1), otol (×1), cho (×1), sho (×1)
 - **Rechte Nachbarn (Top 8):** tcho (×1), shair (×1), cthodol (×1), tchodar (×1), cthol (×1), dchol (×1), choshy (×1), chcthy (×1)
@@ -2641,6 +2781,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.27 (H/C/F/N/X/U 6/6, Erstbeleg), f7r P.8 (H/C/F 3/3), f8r P2.11 (H/C/F 3/3), f11r, f13v, f14v, f15v, f16r, f21v, f28r, f29r, f35r, f35v, f42r, f43v, f49v, f56r, f58r, f66r, f68v3, f72r3, f73v, f79r, f86v6, f99v, f106v, f107v, f111v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chok (×1), deeeese (×1), keey (×1), chot (×1), ykychy (×1), cphol (×1), oykshy (×1), qotchey (×1)
 - **Rechte Nachbarn (Top 8):** dain (×2), kaiin (×2), chotey (×1), qokchy (×1), otariin (×1), dy (×1), okchy (×1), tchol (×1)
@@ -2649,7 +2790,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chseeor
 - **Hebräische Entsprechung:** כְּשֵׁאוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + shee + or
 - **Bedeutung:** wie die Gabe des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2658,6 +2799,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f30r P.6 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dor (×1)
 - **Rechte Nachbarn (Top 8):** dy (×1)
@@ -2675,6 +2817,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.6 (H/C/F/U 4/4, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f10r P.2 (H/C/F 3/3), f28v, f34r, f36r, f66r, f80r, f80v, f103r, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), chy (×1), ar (×1), char (×1), o (×1), otchedy (×1), qooldy (×1), shedy (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), daiiin (×1), os (×1), chtol (×1), qotol (×1), saiin (×1), chol (×1), ykees (×1)
@@ -2692,6 +2835,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f29v P.10 (H/C/F/U 4/4, Erstbeleg), f69v C.1 (H/U/V 3/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chyd (×1), ar (×1)
 - **Rechte Nachbarn (Top 8):** okair (×1)
@@ -2709,6 +2853,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.2 (H/C/F 3/4, Erstbeleg), f18r P.2 (H/C/F 3/3), f68r2 P.5 (H/F/R/U 4/4)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** shor (×1), qokchol (×1), ykeody (×1)
 - **Rechte Nachbarn (Top 8):** otaiin (×1), okchal (×1)
@@ -2726,6 +2871,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.17 (H/C/D/F/U 5/5, Erstbeleg), f51r P.15 (H/C/F 3/3), f72r2 R1.1 (H/U 2/2), f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chaiir (×1), cheor (×1), qooeel (×1), al (×1)
 - **Rechte Nachbarn (Top 8):** cthodam (×1), s (×1), chekaiin (×1), rain (×1)
@@ -2734,7 +2880,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ckhear
 - **Hebräische Entsprechung:** כְּכְּאֵר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + k- + or
 - **Bedeutung:** wie das Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2743,6 +2889,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f25v P.4 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** ckhol (×1)
@@ -2760,6 +2907,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg), f8r P3.15 (H/C/F 3/3), f18r P.8 (H/C/F 3/3), f25v, f35r, f39v, f51r, f51v, f52v, f53v, f54r, f58r, f89r1, f93r, f93v, f99r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), chody (×2), sha (×1), dchey (×1), qokchor (×1), ckhear (×1), shetchy (×1), okaiin (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×3), ykoaiin (×1), chol (×1), olody (×1), cheey (×1), ol (×1), ykeol (×1), shain (×1)
@@ -2777,6 +2925,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2r P.7 (H/C/F 3/3), f3v (P.5, P.11), f6v, f8r, f9v, f10r, f10v, f17v, f22r, f24r, f32r, f34v, f35r, f35v, f37r, f39r, f44v, f48r, f51r, f52v, f55r, f57r, f58r, f58v, f75v, f87v, f89v1, f90r1, f93v, f99r, f102v2, f105v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×3), dao (×1), ckho (×1), shor (×1), eear (×1), shockho (×1), qoair (×1), chekchoy (×1)
 - **Rechte Nachbarn (Top 8):** dal (×2), ckho (×1), shy (×1), daiiny (×1), tchor (×1), chol (×1), okol (×1), chor (×1)
@@ -2794,6 +2943,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4r P.10 (H/C/F 3/3, Erstbeleg), f8r P3.18 (H/C 2/3), f37v P.14 (H/C/F 3/3), f44v, f52v, f104r
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shyshol (×1), okar (×1), todain (×1), cthy (×1), tshy (×1), chcphol (×1), cheodl (×1)
 - **Rechte Nachbarn (Top 8):** chaiin (×1), cphorods (×1), ykchor (×1), cthal (×1), otcheor (×1), daiin (×1)
@@ -2811,6 +2961,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22r P.7 (H/C/F 3/3, Erstbeleg), f82r P2.19 (H/C/F/V 4/4)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchy (×1), qokedy (×1)
 - **Rechte Nachbarn (Top 8):** shedy (×1)
@@ -2828,6 +2979,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f11v P.1 (H/C/F/U 4/4), f36v P.1 (H/C/F 3/3), f78v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthaiin (×1), shol (×1), otaiin (×1), lchey (×1)
 - **Rechte Nachbarn (Top 8):** cfhaiin (×1), dan (×1), daiin (×1), ol (×1)
@@ -2836,7 +2988,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** cphary
 - **Hebräische Entsprechung:** כְּפַּריְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + par + -y
 - **Bedeutung:** wie sein Sühnopfer / wie seine Expiation
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2845,6 +2997,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f27r P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** shy (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1)
@@ -2853,7 +3006,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** cphoaiin
 - **Hebräische Entsprechung:** כְּפְּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + pho + aiin
 - **Bedeutung:** wie der Atemweg des Auges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2862,6 +3015,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f30v P.8 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** cheotol (×1)
 - **Rechte Nachbarn (Top 8):** cphey (×1)
@@ -2879,6 +3033,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.1 (H/C/F/U 4/5, Erstbeleg), f17r P.5 (H/C/F/U 4/4), f32v P.7 (H/F/U 3/4), f36r, f45v, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** koaiin (×1), shor (×1), ksho (×1), soiin (×1), aiin (×1), rchees (×1)
 - **Rechte Nachbarn (Top 8):** qotoy (×1), cphaldy (×1), she (×1), shaiin (×1), qokey (×1), orair (×1)
@@ -2896,6 +3051,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P2.7 (H/C/F/N/U 5/5, Erstbeleg), f18v P.8 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×1), sh (×1)
 - **Rechte Nachbarn (Top 8):** oydar (×1), daror (×1)
@@ -2913,6 +3069,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f2r P.4 (H/C/F 3/3), f9r P.3 (H/C/F 3/3), f11r, f20v, f36r, f42v, f47r, f47v, f56r, f65v, f68r3, f86v6, f93v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kodaiin (×1), dy (×1), toiin (×1), shfydaiin (×1), opydy (×1), lsheody (×1), podaiir (×1), chtchy (×1)
 - **Rechte Nachbarn (Top 8):** dair (×2), cphodaiils (×1), dals (×1), qotod (×1), shey (×1), qokeey (×1), qoypchol (×1), dan (×1)
@@ -2930,6 +3087,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.5 (H/C/F/N/X/U 6/6, Erstbeleg), f6r (P.5, P.6), f8v P.8 (H/C/F/U 4/4), f10r, f15r, f18r, f20v, f32v, f35r, f42r, f44v, f47r
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×2), chear (×1), ytaly (×1), okom (×1), chor (×1), chy (×1), shor (×1), char (×1)
 - **Rechte Nachbarn (Top 8):** cphar (×1), odam (×1), ydaiin (×1), dain (×1), qoctholy (×1), shan (×1), cthol (×1), daiin (×1)
@@ -2947,6 +3105,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f18r P.13 (H/C/F 3/3), f24r, f44v, f83r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dain (×2), yty (×1), cthor (×1), ycthar (×1), char (×1), cphaiin (×1)
 - **Rechte Nachbarn (Top 8):** dar (×1), chky (×1), okal (×1), okol (×1), kal (×1), saiin (×1)
@@ -2964,6 +3123,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P1.2, P1.4, P4.23, Erstbeleg), f6v P.16 (H/C/D/F/U 5/5), f8v (P.4, P.7), f15r, f17r, f19r, f24r, f38r, f42v, f48r, f56v, f76r, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthar (×2), shey (×2), are (×1), roloty (×1), ochy (×1), chean (×1), daiin (×1), otchol (×1)
 - **Rechte Nachbarn (Top 8):** cthar (×2), dan (×1), daiin (×1), cthy (×1), shealy (×1), chotain (×1), ytol (×1), okaiin (×1)
@@ -2972,7 +3132,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ctheen
 - **Hebräische Entsprechung:** כְּתֵּן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + ten
 - **Bedeutung:** wie Gewähren / Geben
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2981,6 +3141,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22r P.6 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** chokshchy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -2998,6 +3159,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22r P.9 (H/C/F 3/3, Erstbeleg), f52v P.4 (H/C/F/G 4/4), f96r P.6 (H/F/U 3/3), f96v, f102v2
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** cthy (×1), tchor (×1), cheol (×1), okeeol (×1)
 - **Rechte Nachbarn (Top 8):** oraiino (×1), ctheol (×1), sor (×1), oral (×1), okey (×1)
@@ -3015,6 +3177,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.13 (H/C/F/N/U 5/5, Erstbeleg), f1v P.7 (H/C/D/F 4/4), f2r (P.3, P.10), f4r, f4v, f5r, f8r, f8v, f9r, f11v, f17r, f20r, f26r, f27r, f33v, f35r, f41r, f42v, f43v, f45r, f47r, f48v, f54v, f67r1, f70v2, f83v, f87r, f87v, f89r2, f89v1, f89v2, f90v1, f93v, f96r, f96v, f100r, f101r1, f101v2, f102r2, f102v2, f104v, f106v, f108r, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×3), dair (×2), cphodaiils (×1), dol (×1), qotaiin (×1), ckhoy (×1), ctho (×1), char (×1)
 - **Rechte Nachbarn (Top 8):** chey (×2), qoky (×2), she (×1), ykol (×1), y (×1), keol (×1), choaiin (×1), shol (×1)
@@ -3032,6 +3195,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.1 (H/F/U 3/4, Erstbeleg), f9r P.3 (H/C/F 3/3), f29v P.6 (H/C/F/U 4/4), f45v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chey (×1), otchy (×1), shaiin (×1), ky (×1)
 - **Rechte Nachbarn (Top 8):** soocth (×1), ram (×1), yko (×1), dar (×1), ykar (×1)
@@ -3040,7 +3204,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** cthodoaly
 - **Hebräische Entsprechung:** כְּ+תְּ+עוֹד+עַל+יְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + t- + ody + al + -y
 - **Bedeutung:** wie noch weiter darüber
 - **Linguistischer Kontext:** Intensivform: chodaly
@@ -3049,6 +3213,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.9 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** okeol (×1)
 - **Rechte Nachbarn (Top 8):** chor (×1)
@@ -3066,6 +3231,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f15v P.10 (H/C/F/U 4/4, Erstbeleg), f22r P.10 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), daiin (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×1), dchor (×1)
@@ -3083,6 +3249,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.6, P.8), f3r (P.1, P.5), f4r, f4v, f6v, f7r, f7v, f8v, f17v, f18r, f19v, f22r, f23v, f24r, f28r, f28v, f30v, f32r, f32v, f35r, f36r, f36v, f37r, f37v, f42r, f44v, f49v, f53v, f54v, f56r, f70r2, f82r, f88r, f89v1, f93r, f93v, f101v2, f102r2, f113v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×8), daiin (×7), chor (×3), far (×1), cham (×1), shol (×1), qotaiin (×1), ytcho (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×6), chol (×4), otol (×2), shor (×2), dy (×2), shol (×1), chody (×1), daimm (×1)
@@ -3101,6 +3268,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** chetom
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×2), chol (×1), daiin (×1), shol (×1), otam (×1), sham (×1), ykeey (×1), chody (×1)
 - **Rechte Nachbarn (Top 8):** otal (×1), chor (×1), s (×1), dy (×1), oky (×1)
@@ -3118,6 +3286,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.12 (H/C/F 3/3, Erstbeleg), f5v (P.2, P.4), f6r P.2 (H/C/F 3/3), f6v, f8v, f9r, f9v, f10r, f10v, f11v, f13v, f14v, f15v, f16v, f17v, f18r, f19r, f19v, f21r, f22r, f25r, f25v, f28v, f29r, f36r, f36v, f37r, f37v, f42r, f52v, f56r, f80v, f82v, f89v1, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×8), chor (×3), chol (×2), okaiin (×2), dain (×1), cthy (×1), ches (×1), choly (×1)
 - **Rechte Nachbarn (Top 8):** chol (×4), otol (×2), shy (×2), oty (×2), daiin (×2), dain (×2), chey (×2), yor (×1)
@@ -3126,7 +3295,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** cthorchy
 - **Hebräische Entsprechung:** כְּתְּאוֹרכְּהִי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + t- + or + k- + chy
 - **Bedeutung:** vollständige Heilung der Blässe
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3135,6 +3304,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f30r P.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** chain (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -3152,6 +3322,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P3.14, P3.17, P4.26, Erstbeleg), f1v (P.3, P.6), f2r (P.2, P.6), f3r, f3v, f4r, f4v, f5r, f6r, f6v, f7v, f8r, f9r, f9v, f10r, f10v, f11r, f14v, f15r, f15v, f16r, f16v, f17r, f17v, f18r, f20v, f21r, f21v, f22r, f22v, f24r, f29r, f29v, f32r, f33v, f35r, f35v, f36r, f42r, f42v, f44v, f45r, f45v, f46r, f46v, f47v, f49v, f51v, f52v, f53v, f56r, f68v2, f69r, f70r2, f84v, f86v5, f87v, f89v2, f93r, f96r, f96v, f101v2, f102v1, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×11), chol (×5), chy (×4), shor (×4), chor (×4), sho (×4), okaiin (×3), shol (×3)
 - **Rechte Nachbarn (Top 8):** daiin (×7), s (×5), dy (×4), otchy (×2), chor (×2), dain (×2), chol (×2), or (×2)
@@ -3170,6 +3341,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** keaiin, choaiin
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** ol (×9), chol (×4), cheol (×3), o (×2), shol (×2), chey (×2), tol (×2), choty (×2)
 - **Rechte Nachbarn (Top 8):** chey (×4), dain (×2), chdy (×2), otaiin (×2), shey (×2), ol (×2), dar (×1), shoaiin (×1)
@@ -3187,6 +3359,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18r T.14 (H/C/F 3/3, Erstbeleg), f29r P.3 (H/C/F/U 4/4), f42r P3.22 (H/C/F 3/4)
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** ychekchy (×1), qoty (×1)
 - **Rechte Nachbarn (Top 8):** shear (×1), chos (×1)
@@ -3195,7 +3368,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** kcham
 - **Hebräische Entsprechung:** כְּ+חַם
-- **Typ:** Ableitung (R43 Kandidat)
+- **Typ:** Ableitung (R43 Kandidat) · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + cham
 - **Bedeutung:** wie Wärme / Entzündung
 - **Linguistischer Kontext:** Variante: kchom
@@ -3204,6 +3377,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R40, R41
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** tchor (×1)
 - **Rechte Nachbarn (Top 8):** s (×1)
@@ -3221,6 +3395,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.10 (H/C/F/U 4/4, Erstbeleg), f33v P.2 (H/C/F/U 4/4), f34v (P.9, P.10), f39r, f39v, f41r, f43v, f50r, f50v, f78r, f84v, f86v3, f86v6, f95v1, f103r, f112v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ychear (×1), keedy (×1), tedy (×1), shedy (×1), qoty (×1), ychdy (×1), yteedy (×1), okaldy (×1)
 - **Rechte Nachbarn (Top 8):** dam (×1), chedy (×1), okeedy (×1), dydy (×1), olky (×1), qokedy (×1), dchedy (×1), okar (×1)
@@ -3238,6 +3413,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.2 (H/C/F/U 4/4, Erstbeleg), f7r P.2 (H/C/F 3/3), f8v P.10 (H/C/F/U 4/4), f13v, f27r, f27v, f35r, f41r, f42v, f45r, f51r, f56r, f75v, f80v, f82v, f87r, f101v2, f105v, f108v, f113v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** odaiin (×1), dchey (×1), oeesody (×1), chy (×1), taiin (×1), parchdy (×1), y (×1), pchor (×1)
 - **Rechte Nachbarn (Top 8):** chor (×1), otchy (×1), pchy (×1), kchor (×1), chey (×1), kchy (×1), koldy (×1), yteedy (×1)
@@ -3255,6 +3431,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.7 (H/C/F/U 4/4, Erstbeleg), f9v P.10 (H/C/F/U 4/4), f10v P.3 (H/C/F/U 4/4), f11r, f13r, f17v, f19v, f20v, f22r, f42v, f45r, f45v, f56r, f56v, f78r, f86v5, f93r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sho (×3), oty (×1), ytey (×1), ytchoky (×1), tshy (×1), shol (×1), qokchy (×1), qokeey (×1)
 - **Rechte Nachbarn (Top 8):** shol (×3), chol (×2), daiin (×2), dar (×1), olty (×1), dpchy (×1), choltaiin (×1), sor (×1)
@@ -3272,6 +3449,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.8 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R31, R40, R41
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** sho (×1), ykchy (×1)
 - **Rechte Nachbarn (Top 8):** chor (×1)
@@ -3289,6 +3467,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.5 (H/C/F/U 4/4, Erstbeleg), f7v P.6 (H/C/F/U 4/4), f8v P.13 (H/C/F/U 4/4), f13v, f14r, f17v, f18r, f19r, f19v, f25v, f27v, f29v, f30v, f35v, f47r, f49v, f87v, f88r, f93r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kchey (×1), olchy (×1), ychy (×1), shy (×1), ychoy (×1), orcho (×1), opchory (×1), qotcho (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×2), chol (×2), shy (×1), sheod (×1), otchar (×1), dal (×1), fchol (×1), dair (×1)
@@ -3297,7 +3476,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** kchorl
 - **Hebräische Entsprechung:** כְּחֹרלְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + chor + -l
 - **Bedeutung:** wie die Pupille hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3306,6 +3485,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.3 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qoky (×1)
 - **Rechte Nachbarn (Top 8):** otchy (×1)
@@ -3323,6 +3503,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P3.16, P4.25, Erstbeleg), f2v P.2 (H/C/D/F/U 5/5), f5r P.7 (H/C/F 3/3), f8r, f11r, f11v, f13r, f14r, f15r, f16r, f16v, f18v, f19v, f22r, f22v, f25r, f27v, f31r, f34r, f36v, f42v, f49r, f53v, f66v, f103r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chy (×6), kshy (×1), chol (×1), kcho (×1), cheo (×1), chsey (×1), dy (×1), ykchy (×1)
 - **Rechte Nachbarn (Top 8):** qotchol (×2), dor (×1), dal (×1), sho (×1), shody (×1), scheaiin (×1), dy (×1), tchy (×1)
@@ -3340,6 +3521,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f27r P.9 (H/C/F/U 4/4, Erstbeleg), f86v4 P.3 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dchey (×1), ol (×1)
 - **Rechte Nachbarn (Top 8):** sho (×1), lcheody (×1)
@@ -3357,6 +3539,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f2v P.6 (H/C/F/U 4/4), f24v P.10 (H/C/F/U 4/4), f27r, f32v, f36v, f56r, f68v2, f78r, f80r, f87v, f90r1, f93r, f108r, f108v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthey (×1), chol (×1), choy (×1), shy (×1), sho (×1), qoky (×1), tol (×1), otchey (×1)
 - **Rechte Nachbarn (Top 8):** dain (×2), daiin (×2), saiin (×1), chy (×1), chol (×1), chor (×1), okchor (×1), dolaiin (×1)
@@ -3374,6 +3557,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg), f67v2 C.4b (H/V 2/3)
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** cphor (×1), ofyl (×1)
@@ -3391,6 +3575,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r P.9 (H/C/F 3/3, Erstbeleg), f16r P1.3 (H/C/F 3/3), f37r P.8 (H/C/F/U 4/4), f89v2
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** o (×2), qotchy (×1), qoy (×1), aiin (×1)
 - **Rechte Nachbarn (Top 8):** sy (×1), choky (×1), chorody (×1), oteeo (×1), chtodaiin (×1)
@@ -3408,6 +3593,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4r P.9 (H/C/F 3/3, Erstbeleg), f9r P.8 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** tchy (×1), cthey (×1)
 - **Rechte Nachbarn (Top 8):** okain (×1)
@@ -3416,7 +3602,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** koshet
 - **Hebräische Entsprechung:** כֹּשֵׁתְּ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + she + -t
 - **Bedeutung:** Scheol-Vollständigkeit
 - **Linguistischer Kontext:** Schlussformel
@@ -3425,6 +3611,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16v P.3 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** kchy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -3442,6 +3629,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f11v P.6 (H/C/F/U 4/4, Erstbeleg), f14v P.4 (H/C/F/U 4/4), f24v P.12 (H/C/F/U 4/4), f30r, f32v, f49r, f56v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** ycheor (×1), ytychy (×1), chkeey (×1), olkchy (×1)
 - **Rechte Nachbarn (Top 8):** dor (×1), ykshy (×1), foar (×1), keeor (×1), cphor (×1), qodain (×1), shy (×1)
@@ -3459,6 +3647,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.1 (H/F 2/3, Erstbeleg), f37v P.1 (H/F 2/3), f70r2 P.9a (H/F/U/V 4/4)
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** sheey (×1), chol (×1)
 - **Rechte Nachbarn (Top 8):** fchoy (×1), qocthy (×1), tsheody (×1), tol (×1)
@@ -3476,6 +3665,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f23v P.10 (H/C/F/U 4/4, Erstbeleg), f28v P1.1 (H/C/F/U 4/4), f95v1 P.9 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chy (×1), cho (×1), ol (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1), qooiiin (×1), choiin (×1), kshed (×1)
@@ -3493,6 +3683,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.16 (H/C/F/N/U 5/5, Erstbeleg), f7v (P.3, P.4), f11r P.2 (H/C/F 3/3), f27v, f39v, f86v6, f103r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shodan (×1), chkeey (×1), sho (×1), y (×1), okcho (×1), shdy (×1), otol (×1), oteey (×1)
 - **Rechte Nachbarn (Top 8):** kchy (×1), ky (×1), shol (×1), daiin (×1), or (×1), qok (×1), chdaly (×1)
@@ -3501,7 +3692,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ksor
 - **Hebräische Entsprechung:** כֵּשָׁר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** k- + shar
 - **Bedeutung:** denn/wie passend/gesund
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3510,6 +3701,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f27r P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** shey (×1)
@@ -3518,7 +3710,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** lokaiin
 - **Hebräische Entsprechung:** לְ+עֹק+עַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** l- + ok + aiin
 - **Bedeutung:** zur Augen-Last hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3527,6 +3719,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.14 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** okol (×1)
 - **Rechte Nachbarn (Top 8):** shol (×1)
@@ -3544,6 +3737,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.8 (H/C/F/U 4/4, Erstbeleg), f11r P.7 (H/C/F 3/3), f23r P.2 (H/C/F 3/3), f42r, f45v, f52r, f68r2, f69r, f70r1, f89v1, f99r, f101r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** qotchy (×1), dam (×1), cthy (×1), dy (×1), qoty (×1), otchordy (×1), otchoky (×1), cy (×1)
 - **Rechte Nachbarn (Top 8):** ksh (×1), cthy (×1), daing (×1), shol (×1), chom (×1), s (×1), tchody (×1), do (×1)
@@ -3561,6 +3755,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f45r P.7 (H/C/F 3/3, Erstbeleg), f76r R.15 (H/C/F/V 4/4), f111v P.47 (H/T/F/G 4/4)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shckhy (×1), chckhey (×1)
 - **Rechte Nachbarn (Top 8):** qor (×1), okar (×1)
@@ -3578,6 +3773,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f39v P.13 (H/C/F/U 4/4, Erstbeleg), f41r P.8 (H/C 2/3), f75v (P1.4, P3.25), f76v, f78v, f85r1, f88v, f103v, f106r, f108r, f111r, f111v, f115r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** okedy (×1), qokey (×1), chety (×1), qolkchy (×1), qolkey (×1), lcheol (×1), okeody (×1), qoteo (×1)
 - **Rechte Nachbarn (Top 8):** okaiin (×1), qokedy (×1), shedy (×1), soiin (×1), scheer (×1), dchdy (×1), lkor (×1), qokeor (×1)
@@ -3595,6 +3791,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f39r P.8 (H/C/F/U 4/4, Erstbeleg), f58v P1.7 (H/U 2/2), f66r R.29 (H/C/F 3/3), f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79v, f80v, f81r, f82r, f82v, f83r, f95r1, f103r, f103v, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f115v, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chedy (×8), qokeedy (×6), okedy (×3), qokeey (×3), chey (×3), dal (×3), lchedy (×3), qokedy (×3)
 - **Rechte Nachbarn (Top 8):** chedy (×6), shedy (×4), qokeedy (×4), qokey (×3), chckhy (×3), lchedy (×3), qokaiin (×3), qokedy (×3)
@@ -3612,6 +3809,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f31v P.8 (H/C/F 3/3, Erstbeleg), f34r P.9 (C/F 2/3), f50v P.11 (H/C/F 3/3), f66r, f75r, f76r, f76v, f77r, f77v, f78v, f79r, f79v, f80r, f81r, f82r, f82v, f84v, f85r1, f88v, f103r, f103v, f104v, f106r, f106v, f108v, f111r, f111v, f113r, f115v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chey (×3), qokeedy (×3), qokedy (×2), oteey (×2), olchey (×2), qokeey (×2), ked (×1), or (×1)
 - **Rechte Nachbarn (Top 8):** qokaly (×2), qokeey (×2), okam (×1), todaly (×1), kar (×1), lkeedy (×1), lo (×1), loly (×1)
@@ -3629,6 +3827,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f44v P.13 (H/C/F 3/3, Erstbeleg), f55r P.11 (H/C/F 3/3), f77v P.20 (H/C/F/V 4/4), f80r, f82r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cheol (×1), qokedy (×1), lkchey (×1)
 - **Rechte Nachbarn (Top 8):** shor (×1), chey (×1), oiin (×1), otlol (×1), cheey (×1), aiin (×1)
@@ -3646,6 +3845,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f41v P.7 (H/C/F/U 4/4, Erstbeleg), f80v P.41 (H/C/F/V 4/4), f84r X.9 (H/V/U 3/3), f105v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** olkeeo (×1), shckhy (×1), ckheol (×1), sheedo (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×1), otol (×1), fchedypaiin (×1), dair (×1)
@@ -3663,6 +3863,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f34r P.14 (H/C/F 3/3), f40v P.16 (H/C/F 3/3), f75r, f76r, f78v, f80r, f80v, f82r, f83v, f84r, f86v6, f89v2, f93r, f96r, f103r, f103v, f107r, f107v, f108v, f111r, f111v, f112v, f113v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R20, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** checthy (×2), qokeey (×2), cheo (×2), ykeo (×1), kedy (×1), ol (×1), shedy (×1), kaiin (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×5), ar (×3), sheey (×3), cheo (×3), ol (×2), chedy (×2), char (×1), ochey (×1)
@@ -3671,7 +3872,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** lshaiir
 - **Hebräische Entsprechung:** לְשׂעַיִןאִיר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** l- + s- + aiin + ir
 - **Bedeutung:** für Augenlicht-Glanz
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3680,6 +3881,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** orair (×1)
@@ -3697,6 +3899,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.3 (H/C/F/U 4/4, Erstbeleg), f35r P.13 (H/C/F 3/3), f108v T.52 (H/T/F/U 4/4)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), qokchaiin (×1), chedy (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1), lodaly (×1), otedy (×1)
@@ -3705,7 +3908,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** etaiin
 - **Hebräische Entsprechung:** אֵ+תְּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** e- + taiin
 - **Bedeutung:** Licht der Augenheilung ≈
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3714,6 +3917,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** —
 - **Zugehörige Regeln:** R8, R41
 - **Konfidenz-Bewertung:** 1
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** otchar (×1)
 - **Rechte Nachbarn (Top 8):** cthol (×1)
 
@@ -3730,6 +3934,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f13v P.4 (H/F 2/3), f18v P.2 (H/C/F/U 4/4), f26r, f29v, f35r, f35v, f38v, f49v, f51r, f54r, f54v, f55v, f67r2, f72r1, f102v1, f107r, f107v, f111r, f111v, f112v, f113r, f114v
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ol (×2), chkoy (×1), okos (×1), or (×1), ykchoaiin (×1), shocho (×1), epaiin (×1), qokeochy (×1)
 - **Rechte Nachbarn (Top 8):** cheky (×2), ol (×2), oar (×1), okshy (×1), shy (×1), shcthy (×1), chaiin (×1), tchor (×1)
@@ -3738,7 +3943,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** oaorar
 - **Hebräische Entsprechung:** עַאַאוֹראָר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + o- + or + or
 - **Bedeutung:** auf das Licht der Heilung
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3747,6 +3952,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16v P.13 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** sokar (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -3764,6 +3970,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.1 (H/C/F 3/3, Erstbeleg), f58r P.25 (H/F 2/2), f67v2 (C.4b, R.7), f68v3, f69v, f70r2, fRos, f86v5, f93r, f94r, f112r, f112v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** oaiin (×1), ofalaiin (×1), chedal (×1), s (×1), otalaiin (×1), saiin (×1), aim (×1), dar (×1)
 - **Rechte Nachbarn (Top 8):** al (×2), ar (×2), aiin (×2), olsy (×1), cheekey (×1), ykaly (×1), ykeol (×1), alys (×1)
@@ -3781,6 +3988,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f34r P.14 (H/C/F 3/3), f56v P.3 (H/C/F 3/3), f68v3, f108v, f111r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** lor (×1), shseor (×1), shey (×1), qokear (×1)
 - **Rechte Nachbarn (Top 8):** okey (×1), oly (×1), chol (×1), chekchy (×1), eodal (×1), qokeey (×1), reeey (×1)
@@ -3798,6 +4006,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.3 (H/F 2/3, Erstbeleg), f3v P.10 (H/F/U 3/5), f35r P.15 (H/C/F 3/3), f36v, f49v, f112r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ytar (×1), shedy (×1)
 - **Rechte Nachbarn (Top 8):** qocheor (×1), daiin (×1), s (×1), chety (×1), sheeod (×1), okchd (×1)
@@ -3806,7 +4015,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** octhor
 - **Hebräische Entsprechung:** עַכְּתֹּר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + k- + t- + or
 - **Bedeutung:** auf vollständige Heilung
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3815,6 +4024,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f80r P.1 (H/C/F/V 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** qopolkain (×1)
 - **Rechte Nachbarn (Top 8):** okchdy (×1)
@@ -3832,6 +4042,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13v P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** otchy (×1)
 - **Rechte Nachbarn (Top 8):** okaiir (×1)
@@ -3849,6 +4060,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f29r P.5 (C/F/U 3/4), f29v P.11 (H/C/F/U 4/4), f43v, f72v1, f86v5, f86v6, f104r, f106v, f112r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qoschodam (×1), shos (×1), chteor (×1), shedy (×1), qoteey (×1), qokaiin (×1), al (×1), aiin (×1)
 - **Rechte Nachbarn (Top 8):** otedy (×2), dar (×1), dy (×1), oltchey (×1), qotor (×1), dair (×1), sotey (×1)
@@ -3857,7 +4069,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** odaiim
 - **Hebräische Entsprechung:** עַדִּינִים
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + daiin + -im
 - **Bedeutung:** auf den kollektiven Urteilen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3866,6 +4078,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f24v P.16 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** otchol (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -3883,6 +4096,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f3r P.20 (H/C/F 3/3), f7r P.4 (H/C/F 3/3), f7v, f9r, f15r, f17v, f21v, f22r, f22v, f24r, f24v, f29v, f38r, f44v, f50v, f51r, f53v, f54v, f55r, f57r, f58r, f58v, f67r2, f68r2, f81r, fRos, f86v3, f86v4, f86v5, f86v6, f89v1, f89v2, f95v1, f101v2, f104r, f104v, f105r, f105v, f106v, f107v, f108r, f111r, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chol (×2), okaiin (×2), shey (×2), s (×2), aiin (×2), al (×2), ar (×2), cheas (×1)
 - **Rechte Nachbarn (Top 8):** shey (×4), okal (×3), ytaiin (×2), or (×2), chodain (×1), chol (×1), kchey (×1), odaiin (×1)
@@ -3900,6 +4114,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.1 (C/D/F/U 4/5, Erstbeleg), f24r P.2 (H/F 2/3), f43r (P.9, P.14), f43v, f57r, f85r2, f102r2, f102v1, f104v, f106r, f107v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otaiin (×1), char (×1), cheey (×1), choteey (×1), oraiin (×1), ckhey (×1), qokain (×1), qodain (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×2), chor (×1), okaiikhal (×1), chckheey (×1), cheop (×1), yteey (×1), an (×1), sheo (×1)
@@ -3917,6 +4132,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4r P.10 (H/C/F 3/3, Erstbeleg), f23r P.10 (H/C/F 3/3), f39r P.9 (H/C/F/U 4/4), f45v, f48r, f67r2, f77v, fRos, f87v, f89v1, f105r, f105v, f106v, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** yteain (×1), shol (×1), ykcheor (×1), dol (×1), oear (×1), qotol (×1), qok (×1), ykeey (×1)
 - **Rechte Nachbarn (Top 8):** chal (×2), shor (×1), qokaiin (×1), sho (×1), qotar (×1), lseeey (×1), shoky (×1), oiir (×1)
@@ -3925,7 +4141,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** odaldy
 - **Hebräische Entsprechung:** עַדַּלדִּי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + dal + -dy
 - **Bedeutung:** über die Schwäche dessen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3934,6 +4150,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17v P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** opydaiin (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -3951,6 +4168,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9v P.6 (H/C/F/U 4/4, Erstbeleg), f93r P.28 (H/C/F/U/V 5/5)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** ychor (×1)
 - **Rechte Nachbarn (Top 8):** choy (×1), chodaiin (×1)
@@ -3959,7 +4177,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** oeeen
 - **Hebräische Entsprechung:** עַאֵין
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + een
 - **Bedeutung:** auf das Fehlen / Nichts
 - **Linguistischer Kontext:** Emphase
@@ -3968,6 +4186,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r P.12 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chey (×1)
@@ -3985,6 +4204,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9v P.3 (H/C/F/U 4/4, Erstbeleg), f13r P.3 (H/C/F 3/3), f16r P2.6 (H/C/F 3/3), f24r, f67v1, f72v1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** oky (×1), shaiin (×1), dyky (×1), ockhoees (×1), odar (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), ykor (×1), deeeod (×1), ol (×1), otechy (×1), aral (×1)
@@ -3993,7 +4213,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** oekor
 - **Hebräische Entsprechung:** עַאֵקֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + e- + qor
 - **Bedeutung:** auf die Kälte / das Uprooting
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4002,6 +4222,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17v P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** or (×1)
@@ -4019,6 +4240,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P2.9 (H/C/F 3/3, Erstbeleg), f44r P.8 (H/C/F/G 4/4), f57v R3.1 (H/V/U 3/3), f107r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** pchey (×1), qopchy (×1), otey (×1), shcphhy (×1), orar (×1)
 - **Rechte Nachbarn (Top 8):** dsheey (×1), roiry (×1), shes (×1), shtor (×1), qoteedy (×1)
@@ -4036,6 +4258,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.14 (H/C/F/N/U 5/5, Erstbeleg), f13r P.6 (H/C/F 3/3), f15v P.8 (H/C/F/U 4/4), f22r, f23v, f38v, f67r1, f67r2, f75v, f79v, f81v, f101r1, f101v2, f102r2, f107r, f114r
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ol (×5), qor (×2), okeoly (×2), dain (×1), okchor (×1), otor (×1), olols (×1), sho (×1)
 - **Rechte Nachbarn (Top 8):** cheey (×3), oty (×2), aiioly (×2), chol (×1), chckhy (×1), shol (×1), sho (×1), ol (×1)
@@ -4053,6 +4276,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** ychol (×1), ar (×1), or (×1)
 - **Rechte Nachbarn (Top 8):** okor (×1), am (×1)
@@ -4071,6 +4295,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** okain
 - **Zugehörige Regeln:** R2, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** aiin (×9), daiin (×8), okaiin (×6), ol (×6), chey (×5), qokain (×4), ain (×3), okal (×3)
 - **Rechte Nachbarn (Top 8):** otaiin (×7), chckhy (×7), okaiin (×6), shedy (×5), chedy (×4), ol (×4), cthy (×3), chol (×3)
@@ -4088,6 +4313,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.19 (H/C/F/N/U 5/5, Erstbeleg), f9r P.6 (H/C/F 3/3), f23r P.4 (H/C/F 3/3), f58v, f105r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shcthaiin (×1), cthoaiin (×1), qokoldy (×1), dory (×1), octhos (×1), ypchedy (×1)
 - **Rechte Nachbarn (Top 8):** chey (×1), cfhodoral (×1), ykaiil (×1), chodaiin (×1), okeos (×1), opcheedy (×1)
@@ -4105,6 +4331,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f3v P.4 (H/C/F/U 4/4), f8r P3.20 (H/C/F 3/3), f13v, f16r, f17v, f18r, f23v, f25r, f31v, f33r, f34v, f39v, f40r, f40v, f41v, f46r, f47r, f48v, f50r, f50v, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f67r2, f67v1, f69r, f70r1, f70r2, f70v2, f71v, f72r2, f72v2, f73v, f75r, f75v, f76r, f76v, f77v, f78r, f78v, f80r, f80v, f81r, f81v, f82r, f82v, f84r, f84v, f85r1, fRos, f86v4, f86v5, f86v6, f89v1, f90r2, f94r, f94v, f95r2, f95v2, f99v, f101r1, f104r, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113v, f114v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** aiin (×9), qokaiin (×5), odaiin (×3), qokain (×3), okaiin (×3), shol (×2), daiin (×2), shody (×2)
 - **Rechte Nachbarn (Top 8):** chedy (×8), dar (×3), okair (×3), chol (×3), dy (×3), chey (×3), ar (×3), dal (×3)
@@ -4122,6 +4349,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f28r P.6 (H/C/F 3/3, Erstbeleg), f31v P.8 (H/C/F 3/3), f34v (P.8, P.10), f39r, f40r, f40v, f43v, f48r, f51r, f57r, f58v, f72r2, f86v6, f90r1, f103r, f104r, f104v, f108r, f108v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** okedy (×2), ar (×2), qokol (×1), lchey (×1), chdar (×1), fchedy (×1), ytodaiin (×1), qokar (×1)
 - **Rechte Nachbarn (Top 8):** chcfhey (×1), chckhey (×1), shear (×1), qokar (×1), chety (×1), chedy (×1)
@@ -4139,6 +4367,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P3.18 (H/C/F 3/3, Erstbeleg), f17v P.10 (H/F 2/3), f23r P.7 (H/C/F 3/3), f33v, f39v, f40r, f40v, f43v, f48v, f50r, f50v, f55r, f55v, f56r, f58r, f58v, f66r, f67r2, f67v2, f69r, f69v, f70r2, f72r2, f72r3, f75r, f75v, f76r, f76v, f78r, f78v, f79v, f80r, f80v, f81r, f82r, f82v, f84v, f85r1, fRos, f86v5, f86v6, f89r2, f89v1, f89v2, f90r1, f94r, f95r1, f95r2, f95v2, f99r, f100v, f102v2, f104r, f105r, f106v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** qokar (×6), daiin (×5), chedy (×4), aiin (×4), qokedy (×3), shedy (×3), otain (×3), ar (×2)
 - **Rechte Nachbarn (Top 8):** ar (×14), chdy (×5), ol (×5), okedy (×4), otar (×3), shedy (×3), al (×3), okol (×2)
@@ -4147,7 +4376,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** okchain
 - **Hebräische Entsprechung:** עַכְּחַיִּין
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + k- + chaiin
 - **Bedeutung:** hin zu Leben / auf Leben hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4156,6 +4385,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.13 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chkoldy (×1)
@@ -4173,6 +4403,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19v P.9 (H/C/F/U 4/4, Erstbeleg), f32v P.6 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** y (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1)
@@ -4190,6 +4421,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f45r P.6 (H/C/F 3/3, Erstbeleg), f45v P.5 (H/C/F/G 4/4), f52r P.5 (H/C/F 3/4), f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchar (×1), choiin (×1), okchal (×1), cheey (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), dar (×1), shor (×1), aiin (×1)
@@ -4207,6 +4439,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P4.25, P4.26, Erstbeleg), f6v P.8 (H/C/D/F/U 5/5), f7r P.8 (H/C/F 3/3), f8r, f13r, f23v, f28r, f31v, f39v, f42v, f44r, f50v, f78v, f79r, f83v, f86v3, f93v, f99v, f105r, f107r, f107v, f108r, f112r, f112v, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), cthy (×1), chor (×1), s (×1), keody (×1), lkedy (×1), schor (×1), oky (×1)
 - **Rechte Nachbarn (Top 8):** okedy (×2), dain (×2), kokaiin (×1), keey (×1), qokom (×1), deeeese (×1), do (×1), daiin (×1)
@@ -4224,6 +4457,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f57v R3.1 (H/V/U 3/3, Erstbeleg), f90r1 P.4 (H/F/L 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** d (×1), chockhy (×1)
 - **Rechte Nachbarn (Top 8):** l (×1), qofchol (×1)
@@ -4241,6 +4475,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.2 (H/C/F 3/3, Erstbeleg), f44r P.11 (H/C/F 3/3), f70r1 (C.2, C.3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** ytaiin (×1), qockhy (×1), chy (×1)
 - **Rechte Nachbarn (Top 8):** toeoky (×1), oteos (×1), ytar (×1)
@@ -4258,6 +4493,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.2 (H/D/F/U 4/5, Erstbeleg), f7v P.8 (H/C/F/U 4/4), f13r (P.6, P.7), f14v, f18v, f19v, f20r, f32r, f36v, f37r, f44v, f53v, f68r2, f69r, f86v3, f111v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotchol (×1), tey (×1), okchy (×1), oldy (×1), daiin (×1), dar (×1), choees (×1), okor (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×4), okor (×1), oiin (×1), doaiin (×1), dchy (×1), chky (×1), qotchy (×1), qotol (×1)
@@ -4275,6 +4511,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f13r P.6 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f14r, f14v, f16r, f20v, f22r, f23r, f33v, f34v, f35v, f36r, f44r, f45v, f56r, f57r, f66r, f67r2, f68v3, f70r1, f76r, f79v, f85r1, fRos, f94v, f102v1, f111r, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dy (×2), cthor (×1), qotchol (×1), ykol (×1), otchy (×1), sheal (×1), choty (×1), dykaiin (×1)
 - **Rechte Nachbarn (Top 8):** qokchshy (×2), taiin (×1), okchor (×1), okald (×1), dy (×1), dshy (×1), qoy (×1), cthy (×1)
@@ -4292,6 +4529,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17v P.4 (H/F 2/3, Erstbeleg), f33r P.7 (H/C/F 3/3), f72v3 R2.1 (H/U 2/2), f84v, f86v3, f86v5, f90v1, f90v2, f99r, f99v, f102v2, f103r, f104v, f105r, f106v, f107r, f111v, f112r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chedy (×2), olcheol (×1), ar (×1), oiin (×1), okay (×1), soiin (×1), qodaiin (×1), qokar (×1)
 - **Rechte Nachbarn (Top 8):** oekchdy (×1), cheey (×1), okeedaly (×1), sol (×1), sheokaiin (×1), kchy (×1), cheo (×1), s (×1)
@@ -4309,6 +4547,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.14 (H/C/F 3/3, Erstbeleg), f17v P.20 (H/C/F 3/3), f31v (P.2, P.11), f35v, f38v, f39v, f41v, f46r, f48v, f53v, f55r, f58v, f67r1, f67v2, f68r1, f68v1, f68v2, f68v3, f69r, f69v, f70r1, f70r2, f71v, f72r1, f72r2, f72v1, f72v2, f72v3, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f81r, f81v, f82v, f84r, f89r2, f89v2, f93v, f99r, f101r1, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** qokeey (×8), ykeey (×5), chedy (×5), qokeedy (×5), aiin (×5), daiin (×4), okeey (×4), okeeody (×3)
 - **Rechte Nachbarn (Top 8):** qokeey (×9), daiin (×7), okeey (×4), qokeedy (×4), dar (×3), sar (×3), cheor (×2), qokol (×2)
@@ -4326,6 +4565,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f71v R1.1 (H/C 2/2, Erstbeleg), f72r1 R1.1 (H/U 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** oteochor (×1), oteedy (×1)
 - **Rechte Nachbarn (Top 8):** oteey (×1), cheol (×1)
 
@@ -4342,6 +4582,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.17 (H/C/F 3/3, Erstbeleg), f17v P.23 (H/C/F 3/3), f88r P1.3 (H/F 2/3), f111r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** soeom (×1), char (×1), otam (×1), qokos (×1), ar (×1)
 - **Rechte Nachbarn (Top 8):** yteody (×1), cheeor (×1), qokain (×1)
@@ -4359,6 +4600,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f15v P.3 (H/C/F/U 4/4, Erstbeleg), f17v (P.10, P.23), f18r P.4 (H/C/F 3/3), f40v, f51r, f58v, f67r1, f67r2, f72r1, f89v1, f99r, f99v, f100v, f101r1, f102v2, f103v, f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokor (×1), oytor (×1), chkeey (×1), cthor (×1), qokaiin (×1), cheeal (×1), qotain (×1), okaldy (×1)
 - **Rechte Nachbarn (Top 8):** sheey (×2), aiin (×2), okaiin (×1), okar (×1), char (×1), ykchol (×1), qokar (×1), qockhey (×1)
@@ -4376,6 +4618,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f31v P.3 (H/F 2/2), f34v P.7 (H/F/U 3/4), f38v, f41v, f42v, f46v, f48r, f57v, f58r, f58v, f65v, f67r2, f68r2, f68r3, f68v2, f69r, f69v, f70v1, f70v2, f72v3, f73v, f75r, f76r, f78v, f79r, f79v, f82r, f84v, f87v, f89r2, f101r1, f102r2, f102v2, f103r, f103v, f108r, f108v, f111r, f112r, f112v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** qokeey (×3), okedy (×2), qokedy (×2), daiin (×2), chol (×2), qokeol (×2), dar (×2), shey (×2)
 - **Rechte Nachbarn (Top 8):** dy (×3), okeeol (×2), okeey (×2), chedy (×2), qokaiin (×1), keody (×1), sair (×1), keey (×1)
@@ -4393,6 +4636,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.4 (H/C/D/F/U 5/5, Erstbeleg), f39v P.4 (H/C/F/U 4/4), f69r (R.10, R.11), f69v, f70v2, f71r, fRos, f101v2, f102r2, f102v1, f102v2, f112r, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dey (×1), aiin (×1), al (×1), chey (×1), olkeeody (×1), chekal (×1), olor (×1), cthy (×1)
 - **Rechte Nachbarn (Top 8):** ytody (×1), chodal (×1), otedy (×1), cheody (×1), dal (×1), okchedy (×1), eeedy (×1), chody (×1)
@@ -4410,6 +4654,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.5 (H/C/F 3/3, Erstbeleg), f9r P.2 (H/C/F 3/3), f20v P.11 (H/C/F/U 4/4), f89r2, f90r2
 - **Zugehörige Regeln:** R2, R8, R41, R42, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** tar (×1), toeoky (×1), cheor (×1), qokor (×1), chody (×1)
 - **Rechte Nachbarn (Top 8):** shees (×1), dy (×1), chey (×1), okeoy (×1), daiin (×1), choty (×1)
@@ -4427,6 +4672,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.24 (H/C/F/N/U 5/5, Erstbeleg), f1v (P.8, P.9), f2r P.12 (H/C/F 3/3), f6v, f8v, f14r, f17v, f23r, f23v, f24r, f24v, f36r, f40r, f42r, f42v, f45v, f51r, f54r, f55r, f58v, f67r2, f68r2, f68r3, f68v3, f70r2, f71v, f72v3, f77v, f78v, f79r, f82v, f83v, f84v, f86v4, f86v5, f88r, f88v, f89r2, f89v1, f89v2, f95r1, f96r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f105v, f106r, f107v, f108r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ar (×3), shor (×2), okar (×2), shoky (×2), qokeol (×2), shoaiin (×1), ckhy (×1), choldar (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×3), chol (×3), shol (×2), okaiin (×2), oky (×2), sheeor (×2), cheol (×2), chedy (×2)
@@ -4444,6 +4690,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg), f6v P.5 (H/C/F/U 4/4), f9r P.3 (H/C/F 3/3), f14r, f15r, f17r, f31v, f32r, f34r, f38r, f42v, f51v, f54r, f58v, f67v2, f76v, fRos, f89r1, f89v2, f93r, f99r, f99v, f100v, f101r1, f101v2, f102r2, f104r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** aiin (×2), daiin (×2), cheol (×2), okchor (×1), dam (×1), cthy (×1), oir (×1), oly (×1)
 - **Rechte Nachbarn (Top 8):** chey (×2), or (×2), air (×2), olytol (×1), oty (×1), choor (×1), shy (×1), chor (×1)
@@ -4452,7 +4699,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** okorory
 - **Hebräische Entsprechung:** עַכְּאוֹראוֹרִי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + k- + or + or + -y
 - **Bedeutung:** auf das Licht / mein Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4461,6 +4708,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13r P.10 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** kchy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -4478,6 +4726,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f27v P.4 (H/C/F/U 4/4), f28r P.5 (H/C/F 3/3), f93v
 - **Zugehörige Regeln:** R2, R40, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** o (×1), cheodar (×1)
 - **Rechte Nachbarn (Top 8):** kshoy (×1), dodo (×1), otor (×1), chody (×1)
@@ -4495,6 +4744,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13v P.4 (H/C/F 3/3, Erstbeleg), f14v P.5 (H/C/F/U 4/4), f15r P.10 (H/F/U 3/4), f17r, f18v, f75v, f86v3, f95v1, f106v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** oaiin (×1), chckhey (×1), choky (×1), shy (×1), qoty (×1), far (×1), qokaiin (×1)
 - **Rechte Nachbarn (Top 8):** qocky (×1), daiin (×1), saiiin (×1), qodar (×1), qokchy (×1), tam (×1), okain (×1), tshor (×1)
@@ -4503,7 +4753,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** okytaiin
 - **Hebräische Entsprechung:** עַכְּתָּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + k- + t- + aiin
 - **Bedeutung:** auf die Weise, dass er das Auge heilt
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4512,6 +4762,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16v P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chkchy (×1)
@@ -4529,6 +4780,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19v P.1 (H/C/F/U 4/4, Erstbeleg), f20r P.5 (H/C/F 3/3), f44r P.8 (H/C/F/G 4/4), f48r, f50r, f57r, f58v, f68r2, f70v1, f73v, f76r, f80r, f83v, f86v5, f86v6, f99r, f103v, f104r, f105r, f105v, f107v, f108r, f111v, f113r, f113v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chpcheos (×1), cpy (×1), opchey (×1), pshy (×1), ypchdy (×1), qopeeedar (×1), doctho (×1), tolair (×1)
 - **Rechte Nachbarn (Top 8):** dy (×2), py (×1), opchey (×1), shosaiin (×1), qopchy (×1), ckhy (×1), dair (×1), poaly (×1)
@@ -4546,6 +4798,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.18 (H/C/F 3/3, Erstbeleg), f22r P.10 (H/C/F 3/3), f23v P.1 (H/C/F/U 4/4), f28r, f30r, f107v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dy (×2), qopol (×1), chocphy (×1), okal (×1)
 - **Rechte Nachbarn (Top 8):** qoty (×1), oldam (×1), otol (×1), daiin (×1), ol (×1), okal (×1)
@@ -4563,6 +4816,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f49r P.1 (H/C/F/G 4/4), f86v6 P.20 (H/F 2/2), f100v, f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×1), pchor (×1), ocphey (×1), qokeedy (×1)
 - **Rechte Nachbarn (Top 8):** dypchy (×1), shor (×1), olkshed (×1), aror (×1)
@@ -4580,6 +4834,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg), f16r (P1.1, P2.5, P2.10), f20v P.1 (H/C/F/U 4/4), f22r, f39v, f93v, f102v2, f103r, f103v, f106r, f106v, f111v, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** torshor (×1), sykaiin (×1), shocthy (×1), dalydal (×1), pofochey (×1), daiin (×1), otor (×1), opor (×1)
 - **Rechte Nachbarn (Top 8):** shol (×1), dor (×1), ty (×1), fchol (×1), qopy (×1), s (×1), otchdal (×1), lkeedy (×1)
@@ -4588,7 +4843,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** opsheolaiin
 - **Hebräische Entsprechung:** עַפֶּשְׁאוֹלעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + p- + sheol + aiin
 - **Bedeutung:** am Nadir-Punkt des Sternauges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4597,6 +4852,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f58r P.26 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R2, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** ofadain (×1)
 - **Rechte Nachbarn (Top 8):** opydaiin (×1)
@@ -4614,6 +4870,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.1 (H/C/F/U 4/4, Erstbeleg), f17v P.1 (H/C/F 3/3), f58r P.26 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** opcheaiin (×1), fchy (×1), opsheolaiin (×1)
 - **Rechte Nachbarn (Top 8):** saiin (×1), odaldy (×1), podaiir (×1)
@@ -4631,6 +4888,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f33v P.11 (H/C/F/U 4/4, Erstbeleg), f68r2 P.2 (H/F/R/U 4/4), f79v P.17 (H/F/V 3/4), f85r1, f88r, f104v, f108v, f112r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** keey (×1), cheor (×1), otain (×1), dar (×1), shdar (×1), otair (×1), okeedaiin (×1), taim (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -4648,6 +4906,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f72v3 S1.3 (V/U 2/3), f80r P.27 (H/C/F/V 4/4), f86v6
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthor (×1), chal (×1), otar (×1), sar (×1), qokar (×1)
 - **Rechte Nachbarn (Top 8):** s (×1), qey (×1), qokeey (×1), dy (×1), qotar (×1)
@@ -4656,7 +4915,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** oscheor
 - **Hebräische Entsprechung:** עַשֶׁאוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** o- + she- + or
 - **Bedeutung:** auf dem, was Licht ist
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4665,6 +4924,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19r P.3 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** shy (×1)
@@ -4682,6 +4942,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f10r P.11 (H/C/F 3/3), f31v P.6 (H/C/F 3/3), f33r, f34v, f36v, f39v, f45r, f46v, f48v, f50v, f55r, f55v, f58r, f66v, f67r1, f69r, f70r1, f70r2, f70v2, f71v, f73r, f75r, f75v, f76r, f76v, f78r, f78v, f79r, f79v, f80r, f81r, f81v, f84r, f85r1, f85r2, fRos, f86v4, f86v5, f86v6, f88v, f89v1, f94r, f94v, f95r2, f95v1, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** aiin (×8), qokain (×4), okar (×3), otar (×3), otaiin (×3), ar (×3), cheol (×3), chedy (×3)
 - **Rechte Nachbarn (Top 8):** ar (×11), chedy (×6), ol (×6), aiin (×4), otar (×3), dar (×3), am (×3), otam (×3)
@@ -4699,6 +4960,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.5 (H/C/F 3/3, Erstbeleg), f70v2 R3.1 (H/U 2/3)
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** tody (×1), ar (×1)
 - **Rechte Nachbarn (Top 8):** shoshy (×1), oteeody (×1)
@@ -4716,6 +4978,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f5r P.2 (H/C/F 3/3), f5v (P.4, P.6), f8v, f9v, f10r, f11r, f13v, f16r, f20r, f20v, f21r, f23v, f24v, f28r, f28v, f29v, f32r, f42r, f42v, f44v, f49r, f49v, f53r, f54r, f55r, f55v, f58v, f68r1, f68v1, f68v3, f69r, f70r1, f70r2, f71r, f72v2, f75r, f75v, f76v, f77r, f77v, f79v, f80r, f80v, f84v, f85r1, fRos, f86v5, f86v6, f87v, f88v, f89r2, f89v2, f90v1, f93r, f99v, f101r1, f102r2, f102v2, f104r, f105r, f106r, f106v, f107v, f108r, f112v, f113v, f114r, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** cthor (×2), cthol (×2), chckhy (×2), shedy (×2), ol (×2), chockhy (×2), okaor (×1), shees (×1)
 - **Rechte Nachbarn (Top 8):** chol (×7), daiin (×6), chedy (×5), oty (×4), choky (×2), al (×2), teol (×2), sheey (×2)
@@ -4733,6 +4996,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22r P.11 (H/C/F 3/3, Erstbeleg), f28r P.7 (H/F 2/3), f44v P.1 (H/C/F 3/3), f48v, f53v, f79r, f82v, f89r1, f89r2, f99r, f99v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** oky (×1), shocthy (×1), qotshol (×1), otchdy (×1), ycthodaiin (×1), chyteey (×1)
 - **Rechte Nachbarn (Top 8):** yty (×1), dshor (×1), ytam (×1), lchey (×1)
@@ -4741,7 +5005,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** otorchy
 - **Hebräische Entsprechung:** אוֹת+אוֹר+חַי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ot + or + chy
 - **Bedeutung:** Zeichen des Lichts des Lebens
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4750,6 +5014,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** keoky (×1)
 - **Rechte Nachbarn (Top 8):** satar (×1)
@@ -4758,7 +5023,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** okoldm
 - **Hebräische Entsprechung:** עַלכֹּלדָּם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ol- + kol + dam
 - **Bedeutung:** über alles Blut
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4767,6 +5032,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 1
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** tedy (×1)
 - **Rechte Nachbarn (Top 8):** —
 
@@ -4783,6 +5049,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f33v P.6 (H/C/F/U 4/4), f39r P.4 (H/C/F/U 4/4), f40r, f46v, f48r, f50r, f50v, f70v1, f72r3, f72v3, f75r, f76r, f77r, f79r, f84r, fRos, f86v6, f88v, f89v1, f94r, f95v2, f99r, f99v, f101r1, f102r1, f102r2, f103v, f106r, f106v, f107v, f108v, f111v, f112r, f112v, f113v, f114v
 - **Zugehörige Regeln:** R2, R8, R41, R43, R61
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** ol (×5), chedy (×2), aiin (×2), qor (×1), dar (×1), chdy (×1), ykeeody (×1), dair (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×2), or (×2), cheody (×2), chol (×2), opydm (×1), okar (×1), qotedy (×1), opaldy (×1)
@@ -4800,6 +5067,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f34v (P.7, P.8, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** cheky (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×1), or (×1)
@@ -4817,6 +5085,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f40r P.10 (H/C/F 3/3, Erstbeleg), f79v P.11 (H/C/F/V 4/4), f83v P2.15 (H/C/V 3/4), f90v1, f96v, f99v, f104v, f106r, f107r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** saiin (×1), cheedy (×1), s (×1), sy (×1), yteor (×1), lsair (×1), okaiin (×1), ltal (×1)
 - **Rechte Nachbarn (Top 8):** chdy (×1), lchedy (×1), qokal (×1), cthey (×1), she (×1), dteodoiin (×1), qokeol (×1), qokeechy (×1)
@@ -4834,6 +5103,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f39r P.2 (H/C/F/U 4/4, Erstbeleg), f40v P.14 (C/F 2/3), f41v P.4 (H/C/F/U 4/4), f49r, f56r, f75r, f75v, f77r, f77v, f79r, f80r, f80v, f81v, f84r, f84v, f101r1, f102r2, f103v, f106v, f108v, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** saiin (×1), ycheos (×1), olol (×1), dain (×1), kain (×1), qokol (×1), qeedeey (×1), qolshy (×1)
 - **Rechte Nachbarn (Top 8):** lchey (×2), cheky (×1), kchedy (×1), daiin (×1), chey (×1), chokchol (×1), qokeedy (×1), qokain (×1)
@@ -4851,6 +5121,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22r P.10 (H/C/F 3/3, Erstbeleg), f34r P.7 (H/C/F 3/3), f34v P.2 (H/C/F/U 4/4), f54r, f89r1, f102r2
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** opchol (×1), sar (×1), aiin (×1), air (×1), olaiin (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -4868,6 +5139,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f23v P.9 (H/C/F/U 4/4, Erstbeleg), f33r P.2 (C/F 2/3), f34v (P.4, P.8), f85r2, f87v, f88r
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dar (×1), otor (×1), chdaiin (×1), or (×1), orar (×1), ochepchody (×1)
 - **Rechte Nachbarn (Top 8):** ar (×1), qotar (×1), qoldar (×1), chdar (×1), ain (×1)
@@ -4876,7 +5148,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** oldckhy
 - **Hebräische Entsprechung:** עַלדְּכְּהִי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ol- + d- + k- + chy
 - **Bedeutung:** über die Blässe davon
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4885,6 +5157,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dody (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -4902,6 +5175,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f23v P.6 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** otshor (×1), dain (×1)
 - **Rechte Nachbarn (Top 8):** sheeo (×1)
@@ -4919,6 +5193,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f31r P.11 (H/C/F 3/3, Erstbeleg), f76r R.29 (H/C/F/V 4/4), f81r P.11 (H/C/F 3/4), f99v
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chey (×1)
 - **Rechte Nachbarn (Top 8):** qokchy (×1), qokal (×1), olkedy (×1), olkeol (×1)
@@ -4936,6 +5211,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f31r P.13 (H/C/F 3/3, Erstbeleg), f77v P.23 (H/C/F 3/4)
 - **Zugehörige Regeln:** R2, R41, R43, R61
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** qoked (×1)
 - **Rechte Nachbarn (Top 8):** qoekedy (×1), olchdy (×1)
@@ -4944,7 +5220,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** olshly
 - **Hebräische Entsprechung:** עַלשׁלְיְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ol- + sh- + l- + -y
 - **Bedeutung:** auf Scheol hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4953,6 +5229,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.14 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qotchy (×1)
 - **Rechte Nachbarn (Top 8):** shol (×1)
@@ -4961,7 +5238,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** olteedam
 - **Hebräische Entsprechung:** עַלתֵּדָּם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ol- + tee + dam
 - **Bedeutung:** über das Blut der Zeit
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4970,6 +5247,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f31v P.7 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** ches (×1)
@@ -4978,7 +5256,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** olytol
 - **Hebräische Entsprechung:** עַל+יְ+תֹּלֹל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ol- + ytol
 - **Bedeutung:** über dem er geschwächt wird
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4987,6 +5265,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.2 (H/C/D/F/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41, R61
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** okor (×1)
 - **Rechte Nachbarn (Top 8):** dol (×1)
@@ -4995,7 +5274,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** fochof
 - **Hebräische Entsprechung:** פֹכֹפְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** p- + k- + p
 - **Bedeutung:** Mund/Kehle-alles / Kehlenbereich
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5004,6 +5283,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f27v P.1 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chof (×1)
@@ -5012,7 +5292,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** fshody
 - **Hebräische Entsprechung:** פְּשׁוֹדִּי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** p- + sho + -dy
 - **Bedeutung:** von Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5021,6 +5301,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** daram (×1)
@@ -5038,6 +5319,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10v P.1 (H/C/F/U 4/4, Erstbeleg), f35r P.9 (H/C/F 3/3), f39v P.12 (H/C/F/U 4/4), f80r, f86v6, f105r, f107v
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** okeeey (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), chear (×1), alaiin (×1), sheol (×1), otar (×1), dar (×1), ar (×1), okaiin (×1)
@@ -5055,6 +5337,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f40v P.9 (H/C/F 3/3, Erstbeleg), f43r P.7 (H/C/F/G/U 5/5), f50r P.3 (H/C/F/G/U 5/5), f58r, f81v, f82v, f103r, f106v, f107r, f115v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** pchody (×1), dytydy (×1), kchdy (×1), qotyshey (×1), chdy (×1), shedy (×1), chedy (×1), opchedy (×1)
 - **Rechte Nachbarn (Top 8):** kor (×1), kedy (×1), chkaiin (×1), dshaly (×1), rol (×1), tshdy (×1), kolchedy (×1), pal (×1)
@@ -5072,6 +5355,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f83r P.8 (H/C/F/V 4/4, Erstbeleg), f103r P.1 (H/F/U 3/4), f105v P.5 (H/T/F 3/3), f108v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** otedy (×1), shdy (×1), oteey (×1), qopchdy (×1), qokeedar (×1)
@@ -5089,6 +5373,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.11 (H/C/F 3/3, Erstbeleg), f52v P.7 (H/C/F 3/3), f77v P.24 (H/C/F/V 4/4), f80v, f82v, f100r, f101r1, f106r, f113v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dsheedy (×1), kedy (×1), tchdy (×1), otey (×1)
 - **Rechte Nachbarn (Top 8):** shol (×1), sholoiin (×1), lfol (×1), kain (×1), dar (×1), shedy (×1), sheod (×1), cheol (×1)
@@ -5106,6 +5391,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P2.9 (H/C/F 3/3, Erstbeleg), f40r P.1 (H/C/F 3/3), f75r (P.6, P.23), f78r, f79r, f79v, f85r1, f86v6, f105r, f107v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** pcheey (×1), kedy (×1), shar (×1), shey (×1), orol (×1), rol (×1), ky (×1)
 - **Rechte Nachbarn (Top 8):** ofchey (×1), keodar (×1), keeor (×1), kshey (×1), tchdoltdy (×1), otshey (×1), ksheol (×1), qokeey (×1)
@@ -5123,6 +5409,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f28r P.1 (H/C/F 3/3, Erstbeleg), f115r P.29 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ror (×1)
 - **Rechte Nachbarn (Top 8):** shod (×1), olchedyo (×1)
@@ -5140,6 +5427,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.1 (H/F/U 3/5, Erstbeleg), f9v P.5 (H/C/F/U 4/4), f19r P.1 (H/C/F 3/3), f21r, f45r, f49r, f52v, f79r, f83r, f86v5, f103v, f105v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shedy (×2), cheo (×1), kolsho (×1), shor (×1), qokchedy (×1)
 - **Rechte Nachbarn (Top 8):** otaiin (×1), ypcheey (×1), qodchy (×1), oeeockhy (×1), kchey (×1), opchor (×1), chcphol (×1), or (×1)
@@ -5148,7 +5436,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** pchraiin
 - **Hebräische Entsprechung:** פְּרְעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** p- + r- + aiin
 - **Bedeutung:** für/bei das Licht des Auges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5157,6 +5445,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16v P.1 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** otchor (×1)
@@ -5165,7 +5454,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** pochaiin
 - **Hebräische Entsprechung:** פֹּכְּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** p- + k- + aiin
 - **Bedeutung:** beim/am Auge
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5174,6 +5463,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19v P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** cthor (×1)
@@ -5191,6 +5481,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f29r P.1 (H/F/U 3/4, Erstbeleg), f107v P.37 (H/T/F 3/3), f113v P.13 (H/F/G 3/3)
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** she (×1), okal (×1), otar (×1)
@@ -5208,6 +5499,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg), f8r P1.1 (H/C/F 3/3), f80v P.27 (H/C/F/V 4/4), f84r, f89r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sheo (×1)
 - **Rechte Nachbarn (Top 8):** dydyd (×1), chor (×1), kain (×1), pchcfhdy (×1), sheo (×1)
@@ -5225,6 +5517,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r (P.3, P.5, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f17v P.19 (H/C/F 3/3), f23r, f31r, f42v, f45r, f55v, f58v, f76r, f86v6, f88v, f89r2, f89v2, f102v1, f104r, f105v, f108r, f112r, f113r, f114r, f115r
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chey (×2), daiin (×2), shody (×1), dchor (×1), olol (×1), okeedy (×1), qokeey (×1), qokeody (×1)
 - **Rechte Nachbarn (Top 8):** or (×2), otan (×1), cholols (×1), chkaiin (×1), cthor (×1), ykchy (×1), yches (×1), qokeey (×1)
@@ -5233,7 +5526,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qocheor
 - **Hebräische Entsprechung:** וְכְּאוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + cheor
 - **Bedeutung:** und wie Licht ≈
 - **Linguistischer Kontext:** Kurzform: qokcheor
@@ -5242,6 +5535,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.3 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** ochor (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1)
@@ -5250,7 +5544,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qochodaiin
 - **Hebräische Entsprechung:** וְ+כֹּ+דִּין
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + chodaiin
 - **Bedeutung:** und wie das Urteil
 - **Linguistischer Kontext:** Eröffnungsterm / Vollform: chodaiin
@@ -5259,6 +5553,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P2.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** shotokody (×1)
@@ -5276,6 +5571,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.13 (H/C/F 3/3, Erstbeleg), f24r P.6 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** otal (×1)
 - **Rechte Nachbarn (Top 8):** qodaiin (×1), qoky (×1)
@@ -5293,6 +5589,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.7 (H/C/F 3/3, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f6r (P.7, P.13), f28r, f45r, f50v, f51r, f51v, f52v, f54v, f85r1, f85r2, f86v3, f86v5, f89r1, f90v1, f95r2, f95v1, f101v2, f104r, f104v, f105v, f106v, f107r, f107v, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), chol (×2), cheey (×2), otchol (×1), qocthol (×1), qokchol (×1), cthy (×1), qekaiin (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×2), ckhey (×2), chckhy (×2), chom (×1), o (×1), cho (×1), otcholchy (×1), olcheky (×1)
@@ -5310,6 +5607,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.3 (H/C/F/U 4/4, Erstbeleg), f17r P.5 (H/C/F/U 4/4), f40v P.15 (H/C/F 3/3), f42r, f43v, f51r, f79r, f82v, f83r, f86v4, f86v6, f89r2, f105r, f106v, f108r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthey (×1), qokchey (×1), sheo (×1), dal (×1), qochey (×1), cheey (×1), odsheo (×1), shedy (×1)
 - **Rechte Nachbarn (Top 8):** cheal (×1), or (×1), cthochy (×1), chckhy (×1), qoetam (×1), qokal (×1), shar (×1), kesd (×1)
@@ -5327,6 +5625,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.2 (H/C/F/U 4/4, Erstbeleg), f105v P.9 (H/T/F 3/3), f113v P.42 (H/F/G 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** lcheey (×1), keeody (×1)
 - **Rechte Nachbarn (Top 8):** or (×1), ydaiin (×1), aiin (×1)
@@ -5344,6 +5643,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.2 (H/C/F 3/3, Erstbeleg), f9v P.2 (H/C/F/U 4/4), f15r (P.3, P.9), f15v, f23r, f23v, f25v, f29r, f32v, f37r, f39r, f39v, f40v, f45r, f46r, f50r, f54v, f55r, f55v, f58r, f58v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f89v1, f94r, f94v, f95r1, f95v1, f99v, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R8, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** shedy (×18), chedy (×12), shey (×9), chey (×7), qokeedy (×5), qokaiin (×4), sheedy (×4), qokeey (×4)
 - **Rechte Nachbarn (Top 8):** chedy (×10), ol (×9), shedy (×8), chol (×5), okain (×5), okal (×5), chey (×5), ar (×5)
@@ -5361,6 +5661,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P3.17 (H/C 2/2, Erstbeleg), f33r (P.2, P.5), f33v P.4 (C/F/U 3/4), f34r, f34v, f39v, f40r, f40v, f42r, f43v, f46r, f46v, f48v, f50r, f54v, f55r, f57v, f58r, f58v, f66r, f75r, f75v, f76r, f77r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f85r1, f85r2, f86v5, f86v6, f89r1, f89v1, f94v, f95r1, f95r2, f95v1, f102v1, f103r, f104r, f104v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chedy (×10), shedy (×7), qokeedy (×7), shey (×4), chey (×3), chdy (×3), qokaly (×2), qokeey (×2)
 - **Rechte Nachbarn (Top 8):** shedy (×12), okar (×6), ar (×5), ol (×5), chedy (×4), chckhy (×3), checkhy (×3), al (×3)
@@ -5369,7 +5670,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qokay
 - **Hebräische Entsprechung:** וְכְּחַי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + k- + chey
 - **Bedeutung:** und wie lebendig
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5378,6 +5679,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qotchy (×1)
 - **Rechte Nachbarn (Top 8):** qokchy (×1)
@@ -5395,6 +5697,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f35r P.13 (H/C/F 3/3, Erstbeleg), f35v P.9 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chaiin (×1)
 - **Rechte Nachbarn (Top 8):** lshy (×1), cho (×1)
@@ -5412,6 +5715,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f34r (P.7, P.14, Erstbeleg), f34v P.6 (H/F/U 3/4), f40v P.14 (H/C/F 3/3), f46r, f50r, f50v, f55r, f66v, f68r3, f75r, f75v, f76r, f78r, f79r, f80v, f81v, f82r, f83r, f85r1, f86v3, f86v6, f94v, f95r2, f104r, f105v, f106v, f107r, f112r, f112v, f113v, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** qokchdy (×2), qokedy (×2), opchedy (×2), daiin (×2), otedy (×1), ykedy (×1), kechdy (×1), shear (×1)
 - **Rechte Nachbarn (Top 8):** qokal (×3), qokedy (×2), dy (×2), qokaiin (×2), qokchdy (×2), opchedy (×2), qokol (×2), otar (×2)
@@ -5429,6 +5733,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f67v1 Y.7 (H/U/V 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** cho (×1), shey (×1)
 - **Rechte Nachbarn (Top 8):** chekeg (×1), daiiin (×1)
@@ -5446,6 +5751,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.13 (H/F 2/3, Erstbeleg), f20r P.9 (H/C/F 3/3), f21r P.3 (H/C/F 3/3), f23v, f40v, f56v, f66r, f79v, f82v, f84v, f86v3, f101r1, f104v, f107r, f107v, f108r, f113r, f114r, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokchey (×2), shedy (×2), qokody (×1), qotchey (×1), chy (×1), okchafdy (×1), qoteedy (×1), shes (×1)
 - **Rechte Nachbarn (Top 8):** qokchey (×2), cheody (×1), qocphy (×1), chey (×1), dol (×1), qody (×1), ctheey (×1), qokaiir (×1)
@@ -5463,6 +5769,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7r P.4 (H/C/F 3/3, Erstbeleg), f9v P.8 (H/C/F/U 4/4), f19r P.7 (H/F 2/3), f25v, f56v, f57r, f90r1, f93r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×1), qokaiin (×1), chokchy (×1), qocthy (×1), shodaiin (×1), chody (×1), lkshey (×1)
 - **Rechte Nachbarn (Top 8):** r (×2), cho (×1), rokyd (×1), ky (×1), shol (×1), tcheey (×1), daiin (×1), shko (×1)
@@ -5480,6 +5787,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10r P.7 (H/C/F 3/3, Erstbeleg), f14r P.5 (H/C/F 3/3), f18r (P.2, P.3, P.10), f22r, f22v, f23r, f28r, f28v, f38r, f93v, f99v, f104r, f106v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokeey (×2), dchy (×1), otshol (×1), chey (×1), shor (×1), kor (×1), chor (×1), ychor (×1)
 - **Rechte Nachbarn (Top 8):** dar (×2), ykchaiin (×1), chykchy (×1), dy (×1), ol (×1), daiin (×1), chory (×1), ytom (×1)
@@ -5497,6 +5805,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg), f11v P.4 (H/C/F/U 4/4), f15r P.2 (H/C/F/U 4/4), f16r, f18r, f32r, f44r, f90r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** okadaiin (×1), otchor (×1), chocfhor (×1), olchey (×1)
 - **Rechte Nachbarn (Top 8):** chor (×2), qoschodam (×1), chololor (×1), oly (×1), dl (×1), ckhol (×1), okchy (×1), chockhy (×1)
@@ -5514,6 +5823,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.13 (H/C/F 3/4, Erstbeleg), f7r P.8 (H/F 2/3), f7v P.3 (H/C/F/U 4/4), f9r, f10r, f13r, f13v, f14r, f16v, f17r, f18r, f18v, f19v, f21v, f22r, f22v, f24r, f29r, f31r, f32r, f33r, f34v, f37r, f39v, f44r, f44v, f45r, f45v, f49r, f49v, f51r, f53r, f55v, f68r3, f77v, f78r, f79r, f83r, f84r, f86v5, f86v6, f89r1, f90v2, f103r, f104v, f106r, f106v, f107r, f112r, f113r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R37, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** qotchy (×4), daiin (×2), shkaiin (×1), choty (×1), qotcho (×1), shochy (×1), chok (×1), ksheo (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×3), dar (×2), dol (×2), okal (×2), yty (×1), shol (×1), dykchy (×1), cthey (×1)
@@ -5531,6 +5841,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f57r P.8 (H/C 2/3, Erstbeleg), f111v P.2 (H/T/F 3/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** dal (×1), qopchedy (×1), chy (×1)
 - **Rechte Nachbarn (Top 8):** chy (×2), dal (×1)
@@ -5548,6 +5859,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f23r P.9 (H/C/F 3/3), f113r P.35 (H/T/G 3/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchy (×1), dshe (×1), aiin (×1)
 - **Rechte Nachbarn (Top 8):** chy (×1), y (×1), okchedy (×1)
@@ -5565,6 +5877,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r (P.13, P.14, Erstbeleg), f17v P.8 (H/C/F 3/3), f23r P.4 (H/C/F 3/3), f31r, f34r, f34v, f38v, f41r, f42v, f43v, f52v, f54v, f56r, f58v, f66r, f67v1, f68r3, f68v2, f69r, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v5, f86v6, f88r, f88v, f89r1, f89r2, f90r1, f90v2, f94v, f95v1, f95v2, f99r, f99v, f100r, f100v, f101v2, f102r2, f102v1, f102v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** chedy (×19), shedy (×13), qokeey (×12), okeey (×9), qokeedy (×9), shey (×7), chey (×7), daiin (×5)
 - **Rechte Nachbarn (Top 8):** qokeey (×12), daiin (×10), qokedy (×9), qokeedy (×9), okeey (×8), chey (×4), okain (×4), qotedy (×4)
@@ -5582,6 +5895,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r (P.5, P.16, Erstbeleg), f10v (P.6, P.7), f13v P.2 (H/C/F 3/3), f16r, f17r, f18v, f22r, f22v, f23r, f23v, f28r, f40r, f40v, f41v, f43r, f45r, f46r, f50v, f51r, f51v, f53v, f66r, f66v, f68r3, f68v3, f69r, f76v, f77r, f78r, f79r, f79v, f80v, f81r, f82v, f83r, f83v, f84r, f86v6, f88r, f89r2, f89v1, f90r1, f93r, f94r, f95r2, f99r, f99v, f101v2, f102r1, f102r2, f104r, f104v, f106v, f107v, f108r, f114v, f115r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** shol (×3), shody (×3), shedy (×3), sheey (×3), chey (×2), okeey (×2), qokchdy (×2), chedy (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×8), chedy (×7), shedy (×5), chey (×4), chol (×4), cheol (×4), dy (×3), qokaiin (×2)
@@ -5599,6 +5913,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.14 (H/C/D/F 4/5, Erstbeleg), f15v P.3 (H/C/F/U 4/4), f23v P.8 (H/C/F/U 4/4), f37r, f38r, f54r, f58r, f77r, f78r, f80r, f81r, f84r, f84v, f85r1, f88r, f89v2, f90r2, f93r, f99v, f105r, f105v, f106r, f106v, f107r, f115r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×3), sheol (×2), dain (×1), kor (×1), sal (×1), cheoldy (×1), otedy (×1), oty (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×2), chor (×2), shedy (×2), chol (×1), okeor (×1), y (×1), okal (×1), okaiin (×1)
@@ -5607,7 +5922,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qokoral
 - **Hebräische Entsprechung:** וְכְּאֹרעַלְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + k- + or + ol
 - **Bedeutung:** und wie Licht-auf
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5616,6 +5931,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f25v P.6 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qotchy (×1)
 - **Rechte Nachbarn (Top 8):** cho (×1)
@@ -5633,6 +5949,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19r P.4 (H/C/F 3/3, Erstbeleg), f89v2 P2.10 (H/F/U 3/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** daikeody (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), sheody (×1)
@@ -5641,7 +5958,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qokshol
 - **Hebräische Entsprechung:** וְ+כְּ+שׁוֹל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + k- + shol
 - **Bedeutung:** und wie Scheol/Tod
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5650,6 +5967,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** daiim (×1)
@@ -5667,6 +5985,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.3 (H/C/F/U 4/4, Erstbeleg), f23r P.8 (H/C/F 3/3), f52r P.7 (H/C/F/G 4/4), f66r, f95v1, f103r, f103v, f106v, f107v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chkchy (×1), qokeody (×1), tshdol (×1), dair (×1), olshey (×1), qokshdy (×1), okchey (×1)
 - **Rechte Nachbarn (Top 8):** qocthy (×1), qokam (×1), char (×1), qockhom (×1), qopaiin (×1), dchdy (×1), qokeedy (×1), qotal (×1)
@@ -5684,6 +6003,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.10 (H/C/F 3/3, Erstbeleg), f7v P.2 (H/C/F/U 4/4), f11v P.4 (H/C/F/U 4/4), f13r, f13v, f15v, f16r, f18v, f19r, f22r, f22v, f24r, f25v, f27v, f34r, f36v, f40r, f40v, f43v, f44r, f45r, f50r, f51r, f52r, f58r, f58v, f66r, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v3, f86v5, f86v6, f88v, f90r1, f90v1, f94r, f94v, f95r1, f99r, f99v, f101r1, f102v2, f103r, f103v, f104v, f106r, f107r, f107v, f111r, f111v, f112r, f112v, f113r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R37, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** shedy (×9), qokeedy (×4), qokedy (×4), okedy (×4), chey (×4), daiin (×3), qokeey (×3), chedy (×3)
 - **Rechte Nachbarn (Top 8):** daiin (×10), chedy (×7), saiin (×5), shedy (×3), chol (×2), chey (×2), qotchy (×2), dar (×2)
@@ -5701,6 +6021,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.5 (H/C/F/U 4/4, Erstbeleg), f38v P.7 (H/C/F 3/3), f55v P.8 (H/C/F 3/3), f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83v, f84r, f84v, f89r2, f89v2, f101v2, f103r, f103v, f104v, f106v, f107r, f107v, f108v, f111v, f112r, f113v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chedy (×14), shedy (×10), chey (×8), cheey (×5), sheedy (×4), qol (×4), oteey (×3), qokeedy (×3)
 - **Rechte Nachbarn (Top 8):** chedy (×22), shedy (×10), sheedy (×6), chey (×5), cheey (×5), qol (×4), ol (×4), cheedy (×4)
@@ -5709,7 +6030,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qoldar
 - **Hebräische Entsprechung:** וְעַלדְּאַר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + ol- + d- + ar
 - **Bedeutung:** und über den Leuchtenden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5718,6 +6039,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f34v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** oldar (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×1)
@@ -5726,7 +6048,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qopchaiin
 - **Hebräische Entsprechung:** וְפְּכְּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + p- + k- + aiin
 - **Bedeutung:** und Atemweg des Auges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5735,6 +6057,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17v P.17 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dol (×1)
 - **Rechte Nachbarn (Top 8):** cthor (×1)
@@ -5752,6 +6075,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v P.1 (H/C/F/U 4/4, Erstbeleg), f13r (P.1, P.5), f44r P.8 (H/C/F/G 4/4), f53v, f86v3, f86v5, f86v6, f106r, f106v, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** tchody (×1), dy (×1), dpchy (×1), opchey (×1), daiin (×1), qoedy (×1), shody (×1), chpchy (×1)
 - **Rechte Nachbarn (Top 8):** otshol (×1), shol (×1), otchol (×1), ofchey (×1), raiin (×1), ocfhdy (×1), qoky (×1), qotolchy (×1)
@@ -5769,6 +6093,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.4 (H/C/F/U 4/4, Erstbeleg), f24r P.14 (H/C/F 3/3), f29r P.9 (H/C/F/U 4/4), f30r, f36r, f45r, f58r, f66r, f75r, f75v, f77r, f78v, f79v, fRos, f86v3, f107r, f112r, f112v, f115v, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shey (×3), cheey (×2), qokol (×1), qokshe (×1), daiin (×1), lchar (×1), olchedy (×1), da (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×3), cheey (×2), chey (×2), oiin (×2), olaiin (×1), cfhar (×1), chain (×1), chol (×1)
@@ -5777,7 +6102,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** qoschodam
 - **Hebräische Entsprechung:** וְשׁכֹּדָּם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** qo- + schol + dam
 - **Bedeutung:** und Universalheilmittel des Blutes
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5786,6 +6111,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qokchor (×1)
 - **Rechte Nachbarn (Top 8):** octhy (×1)
@@ -5803,6 +6129,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.3 (H/C/F 3/3, Erstbeleg), f4r (P.3, P.7), f21r P.10 (H/C/F 3/3), f24r, f25r, f32v, f35r, f36r, f51v, f58v, f77r, f78r, f79r, f80r, f80v, f82r, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f95r1, f95v1, f95v2, f104r, f104v, f105v, f106v, f107r, f107v, f108r, f108v, f111v, f112v, f113r, f113v, f114r, f114v, f115r
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chedy (×6), cheedy (×3), daiin (×2), shedy (×2), otedy (×2), olkeedy (×2), oteedy (×2), qokeey (×2)
 - **Rechte Nachbarn (Top 8):** qokaiin (×2), shcthy (×2), cheol (×2), chor (×2), chdy (×2), opchedy (×2), otar (×2), cthey (×1)
@@ -5820,6 +6147,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f37v P.19b (H/C/F 3/3, Erstbeleg), f41v P.1 (H/C/F/U 4/4), f50r P.7 (H/C/F/G/U 5/5), f51v, f58v, f66r, f66v, f70r2, f76r, f76v, f77r, f77v, f78r, f79r, f80r, f80v, f81r, f82r, f82v, f83r, f83v, f85r1, f86v5, f86v6, f103r, f103v, f104r, f107r, f108r, f108v, f111v, f112r, f113r, f114v, f115r, f116r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chedy (×4), qokeedy (×2), dy (×2), okedy (×2), qkaiin (×1), shdchdy (×1), todalain (×1), qokchy (×1)
 - **Rechte Nachbarn (Top 8):** shedy (×8), chedy (×5), dar (×3), dy (×3), chol (×2), chey (×2), daiin (×1), kaiin (×1)
@@ -5837,6 +6165,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.2 (H/C/D/F 4/5, Erstbeleg), f5v P.3 (H/C/F/U 4/4), f9r P.8 (H/F 2/3), f29v, f32v, f49r, f49v, f114r, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×1), chaiin (×1), qokeey (×1), otchedain (×1), lpchedy (×1)
 - **Rechte Nachbarn (Top 8):** loeees (×1), ytor (×1), qokchy (×1), kchor (×1), r (×1), chodr (×1), cheol (×1), soefchocphy (×1)
@@ -5854,6 +6183,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.2 (C/D/U 3/5, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r P.5 (H/C/F 3/3), f13r, f18v, f20r, f21r, f32r, f45r, f49r, f53r, f93v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** kchy (×2), daiidy (×1), qokchy (×1), daiin (×1), cheey (×1), sheaiin (×1), qotaiin (×1), dshodar (×1)
 - **Rechte Nachbarn (Top 8):** okchor (×1), chy (×1), chol (×1), okchy (×1), daiir (×1), qotoeey (×1), oteos (×1), ty (×1)
@@ -5871,6 +6201,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10r P.8 (H/C/F 3/3, Erstbeleg), f11v P.5 (H/F/U 3/4), f14r P.10 (H/C/F 3/3), f15r, f19r, f30r, f30v, f36v, f37r, f37v, f56r, f90r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** qoteey (×1), qokchy (×1), sheor (×1)
 - **Rechte Nachbarn (Top 8):** chor (×3), dy (×2), chod (×1), chaiin (×1), cheor (×1), chy (×1), yky (×1), chkol (×1)
@@ -5888,6 +6219,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4r P.5 (H/C/D/F 4/4, Erstbeleg), f7r P.3 (H/C/F 3/3), f7v P.5 (H/C/F/U 4/4), f10r, f10v, f11r, f14r, f14v, f15r, f16v, f18v, f19r, f19v, f20r, f20v, f21v, f22v, f24r, f25r, f25v, f29r, f29v, f30r, f32r, f32v, f35r, f35v, f36r, f37r, f41r, f42v, f44r, f49v, f51r, f52r, f54v, f56r, f77v, f80r, f89v1, f93r, f94v, f102r2, f103r, f104v, f115r, f115v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), aiin (×2), qoky (×2), qokeey (×2), pydaiin (×1), ytcheey (×1), dchodaiin (×1), chocthy (×1)
 - **Rechte Nachbarn (Top 8):** qokchy (×4), daiin (×3), qotor (×2), chody (×2), dy (×1), chald (×1), cheey (×1), chol (×1)
@@ -5905,6 +6237,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26r P.8 (H/C/F 3/3, Erstbeleg), f113v P.13 (H/F/G 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** qokeedy (×1), qotor (×1)
 - **Rechte Nachbarn (Top 8):** s (×1), raral (×1)
@@ -5922,6 +6255,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4v P.11 (H/C/F/U 4/4, Erstbeleg), f9r P.7 (H/C/F 3/3), f19v (P.3, P.4, P.10), f20r, f21r, f21v, f28v, f31v, f32r, f34r, f36r, f37v, f45v, f47v, f48r, f51v, f66r, f77r, f77v, f79v, f80r, f80v, f82v, f84r, f86v6, f89r1, f99r, f104v, f105v, f107v, f113v, f114r, f115v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), shedy (×2), okalchdy (×2), shtaiin (×1), ytor (×1), chcthy (×1), okchor (×1), chor (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×3), shy (×2), sheol (×2), dol (×2), sheedy (×2), oky (×2), chyky (×1), ytol (×1)
@@ -5939,6 +6273,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f8r P1.4 (H/C/F 3/3), f9v P.5 (H/C/F/U 4/4), f10r, f10v, f15r, f18v, f36v, f37r, f37v, f42r, f49r, f50r, f85r2, f105v, f106r, f113r, f113v, f115r
 - **Zugehörige Regeln:** R2, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotchy (×2), ypcheey (×1), qoty (×1), otaiin (×1), shaiin (×1), chy (×1), okal (×1), chedy (×1)
 - **Rechte Nachbarn (Top 8):** chor (×2), shees (×1), ypchy (×1), otchy (×1), cthyd (×1), chol (×1), shor (×1), ytar (×1)
@@ -5956,6 +6291,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19r P.1 (H/C/F 3/3, Erstbeleg), f25r P.3 (H/C/F 3/3), f44r P.7 (H/F/G 3/4), f44v, f79r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qodchy (×1), qotchy (×1), shol (×1), tsho (×1), cholchey (×1)
 - **Rechte Nachbarn (Top 8):** dy (×1), cheesees (×1), oyty (×1), cthol (×1), qol (×1)
@@ -5973,6 +6309,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.2 (H/C/D/F/U 5/5, Erstbeleg), f3r P.18 (H/C/F 3/3), f4r P.11 (H/C/D/F 4/4), f4v, f10r, f10v, f11r, f11v, f14r, f14v, f16v, f20v, f28r, f28v, f29r, f38v, f39v, f44v, f46v, f47v, f52r, f53r, f58v, f66r, f73v, f75r, f76r, f77r, f77v, f79r, f79v, f80r, f80v, f81v, f82r, f82v, f83r, f83v, f84r, f86v3, f86v4, f86v5, f87r, f95r1, f103r, f103v, f104r, f104v, f106r, f112v, f113r, f114r, f115r, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** shey (×3), qoty (×3), oteedy (×3), otchedy (×3), dar (×2), oty (×2), shody (×2), qokey (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×3), chy (×3), qoty (×3), dy (×2), shedy (×2), qokar (×2), qokal (×2), chor (×1)
@@ -5990,6 +6327,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r T3.21 (H/C/F 3/3, Erstbeleg), f14r P.11 (H/C/F 3/3), f56r (P.8, P.14)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** dchokchy (×1)
 - **Rechte Nachbarn (Top 8):** saim (×1), dy (×1), choy (×1), chotol (×1)
@@ -6007,6 +6345,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22r P.4 (H/C/F 3/3, Erstbeleg), f32r P.4 (H/C/F 3/3), f42v P.10 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** sy (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), dshor (×1), okchey (×1)
@@ -6024,6 +6363,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f30r P.4 (H/C/F 3/3, Erstbeleg), f80v P.36 (H/C/V 3/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qopchar (×1)
 - **Rechte Nachbarn (Top 8):** chan (×1), sheey (×1), okain (×1)
@@ -6032,7 +6372,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** sokar
 - **Hebräische Entsprechung:** שׂאוֹכְּאָר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** s- + o- + k- + ar
 - **Bedeutung:** Heilungs-Arzt des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6041,6 +6381,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16v P.13 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** oaorar (×1)
@@ -6058,6 +6399,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.6 (H/C/F 3/3, Erstbeleg), f9r P.5 (H/C/F 3/3), f10r P.4 (H/C/F 3/3), f15v, f16v, f17v, f19v, f22v, f28v, f30r, f37r, f39v, f50r, f67r1, f67r2, f75v, f76r, f76v, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f83r, f84v, f87r, f93r, f96r, f100v, f102r1, f102r2, f102v2, f104r, f112r, f113r, f114v, f115r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** dkol (×1), chor (×1), kchol (×1), otdy (×1), ydey (×1), okees (×1), qokaly (×1), olchdy (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×5), shy (×3), chey (×3), ol (×3), shey (×2), ar (×2), shedy (×2), ytoldy (×1)
@@ -6075,6 +6417,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r P.8 (H/C/F 3/3, Erstbeleg), f25r P.1 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** fcholdy (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1), daiin (×1)
@@ -6092,6 +6435,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.22 (H/C/F/N/U 5/5, Erstbeleg), f2r P.8 (H/C/F 3/3), f4v P.3 (H/C/F/U 4/4), f8v, f9r, f13r, f18r, f23r, f29v, f36r, f37r, f42r, f44v, fRos, f104v, f106r, f107r, f107v, f111v
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chaiin (×3), cpho (×1), kydain (×1), shor (×1), dchor (×1), oshor (×1), or (×1), olchar (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×2), shokcheey (×1), qoy (×1), daiin (×1), dolar (×1), otar (×1), oeees (×1), cthor (×1)
@@ -6109,6 +6453,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.2 (H/C/N 3/5, Erstbeleg), f3v P.13 (H/C/F/U 4/4), f4v P.12 (H/C/F/U 4/4), f9r, f32v, f45r, f52r, f55r, f58r, f58v, f77v, f79r, f80r, f80v, f82v, fRos, f86v4, f86v5, f89r1, f95v2, f103r, f103v, f104r, f106v, f107r, f111r, f111v, f113r, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** shar (×2), qoar (×2), chtaiin (×1), keey (×1), cfhodoral (×1), told (×1), d (×1), okaiin (×1)
 - **Rechte Nachbarn (Top 8):** shar (×2), are (×1), shkaiin (×1), char (×1), sy (×1), ytshy (×1), yky (×1), qofy (×1)
@@ -6126,6 +6471,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10v P.6 (H/C/F/U 4/4, Erstbeleg), f11v P.2 (H/C/F/U 4/4), f16r P2.12 (H/C/F 3/3), f26r, f44v, f66r, f76r, f77v, f80r, f80v, f83r, f84r, f93r, f95v1, f103r, f106v, f111v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokaiin (×3), qotaiin (×2), qotain (×2), chor (×1), chckhy (×1), dychokchy (×1), oaiin (×1), okchor (×1)
 - **Rechte Nachbarn (Top 8):** qoty (×1), daiin (×1), shtshy (×1), cthedy (×1), otol (×1), qotal (×1), lkeol (×1), chedy (×1)
@@ -6143,6 +6489,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26v P.1 (H/C/F/U 4/4, Erstbeleg), f27v P.7 (H/C/F/U 4/4), f29v P.7 (H/C/F/U 4/4), f33v, f34v, f39v, f40r, f43r, f46r, f48v, f55r, f66r, f66v, f67r1, f68v2, f69r, f76r, f78r, f83r, f85r1, f86v3, f86v5, f86v6, f94r, f95r1, f95r2, f103r, f103v, f104r, f106r, f106v, f113r, f115v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** okal (×2), dal (×2), qokeey (×2), qokaiin (×2), qokeedy (×2), qopy (×1), shoykcho (×1), dy (×1)
 - **Rechte Nachbarn (Top 8):** olkedy (×2), dchd (×1), cho (×1), dal (×1), qopchdy (×1), kshy (×1), otolol (×1), chky (×1)
@@ -6160,6 +6507,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f39v P.4 (H/C/F/U 4/4, Erstbeleg), f44v P.4 (H/C/F/G 4/4), f46r (P.5, P.9), f65v, f66r, f76r, f80v, f83r, f103r, f106v, f108r, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** aiin (×1), shorody (×1), chdy (×1), karal (×1), cheot (×1), ky (×1), cheos (×1), okedy (×1)
 - **Rechte Nachbarn (Top 8):** sho (×1), qotsheod (×1), yty (×1), y (×1), qoky (×1), dol (×1), qotedy (×1), ololchey (×1)
@@ -6177,6 +6525,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P2.9 (H/C/N/U 4/6, Erstbeleg), f20v P.6 (H/C/F 3/4), f29r P.5 (H/C/F/U 4/4), f32r, f50r, f87r, f89v1, f95v2
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×1), shol (×1), cheockhy (×1), dy (×1), ockhody (×1), or (×1), fcheey (×1)
 - **Rechte Nachbarn (Top 8):** cfhol (×1), fshodchy (×1), cheos (×1), octhy (×1), chckhol (×1), alol (×1), otchy (×1), cheol (×1)
@@ -6194,6 +6543,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.3 (H/C/F 3/3, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f6v P.12 (H/C/F/U 4/4), f8r, f9r, f10r, f11v, f13r, f14r, f15r, f18v, f19r, f20v, f21r, f22v, f23r, f24v, f25v, f26r, f27r, f27v, f29r, f29v, f30r, f32v, f34r, f35v, f37v, f39v, f40r, f42r, f43r, f44r, f45v, f46r, f47v, f49r, f52v, f56r, f56v, f66r, f68v2, f69r, f70r2, f75r, f76r, f79r, f79v, f80r, f80v, f81r, f82r, f83r, f84r, f86v5, f87r, f88r, f88v, f89v2, f90v2, f94v, f101r1, f106v, f107r, f108r, f111v, f116r
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** sor (×3), cthor (×2), chckhy (×2), qotol (×2), chol (×2), daiin (×2), aiin (×2), ody (×2)
 - **Rechte Nachbarn (Top 8):** daiin (×5), cho (×2), dchy (×2), tar (×2), qokal (×2), kol (×2), dksheey (×1), daiiin (×1)
@@ -6211,6 +6561,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.4 (H/F/U 3/5, Erstbeleg), f20v P.2 (H/C/F/U 4/4), f25v P.1 (H/C/F 3/3), f30v, f57v, f70v2
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ytchoy (×1), qofchor (×1), ctho (×1), cheol (×1), ctoiin (×1), g (×1), oteeody (×1)
 - **Rechte Nachbarn (Top 8):** y (×1), ykaiin (×1), odan (×1), okey (×1), todaiin (×1)
@@ -6228,6 +6579,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f24r P.17 (H/C/F 3/3, Erstbeleg), f67r2 P.2 (H/F/G/V 4/5), f75r P.23 (H/C/V 3/4), f76v, f103r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokal (×1)
 - **Rechte Nachbarn (Top 8):** otam (×1), syshees (×1), kcheol (×1), qol (×1), lshedy (×1), qokedy (×1)
@@ -6236,7 +6588,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** scheey
 - **Hebräische Entsprechung:** שֶׁ+חֵיי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** she- + cheey
 - **Bedeutung:** des Lebens / welches Leben
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6245,6 +6597,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f35r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** tcheey (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1)
@@ -6262,6 +6615,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.2 (H/F/U 3/4, Erstbeleg), f21r P.2 (H/C/F 3/3), f21v P.7 (H/C/F/U 4/4), f30v, f32v, f37v, f47r, f111v
 - **Zugehörige Regeln:** R8, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), oky (×1), s (×1), shor (×1), she (×1), sholy (×1), oly (×1), or (×1)
 - **Rechte Nachbarn (Top 8):** shor (×1), qotchol (×1), otshchor (×1), dotody (×1), shol (×1), tair (×1), okaiin (×1)
@@ -6279,6 +6633,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.14 (H/C/F/U 4/4, Erstbeleg), f83v P2.26 (H/F/V 3/4)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dain (×1), ol (×1)
 - **Rechte Nachbarn (Top 8):** yteam (×1)
@@ -6296,6 +6651,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.23 (H/C/F/N/U 5/5, Erstbeleg), f8v P.12 (H/C/F 3/4), f29r P.3 (H/F/U 3/4), f46r, f58v, f72r3, f76r, f77r, f79r, f88r, f106r, f108v, f111r, f111v, f113v, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dar (×2), or (×2), qotchoiin (×1), dal (×1), kchaiin (×1), pchedar (×1), ldy (×1), okam (×1)
 - **Rechte Nachbarn (Top 8):** kaiin (×1), qoty (×1), cheeotaiin (×1), cthor (×1), qokchdy (×1), opdar (×1), sher (×1), oiin (×1)
@@ -6313,6 +6669,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26r (P.5, P.8, Erstbeleg), f26v (P.1, P.6), f31r P.8 (H/C/F 3/3), f33r, f34r, f34v, f39r, f39v, f41r, f43r, f43v, f46r, f46v, f48v, f58r, f65v, f66r, f70r2, f72v1, f72v3, f73v, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f88v, f95v1, f95v2, f103r, f103v, f104r, f104v, f105r, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** ol (×22), qokal (×13), qokar (×12), shedy (×10), dal (×10), or (×10), qol (×10), qokain (×10)
 - **Rechte Nachbarn (Top 8):** qokedy (×21), qokaiin (×18), qokeedy (×16), qokeey (×13), qokain (×11), shedy (×10), qol (×10), qokal (×10)
@@ -6330,6 +6687,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.4 (H/C/F 3/3, Erstbeleg), f17v P.21 (H/C 2/3), f32r P.2 (H/C/F 3/3), f37r, f42r, f49r, f66r, f75v, f76v, f77v, f78r, f78v, f79v, f80r, f80v, f81r, f84r, f87r, f88r, f88v, f89v1, f90r1, f90v1, f96r, f100r, f101r1, f103r, f103v, f104r, f106r, f107v, f108v, f111r, f112r, f113r, f113v
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** shor (×3), s (×2), tol (×2), sain (×2), daiin (×2), tor (×2), oal (×1), okchor (×1)
 - **Rechte Nachbarn (Top 8):** ol (×4), chey (×2), chocthy (×1), sholor (×1), ckhy (×1), dar (×1), shaiin (×1), otol (×1)
@@ -6347,6 +6705,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P3.15, P4.22, P4.23, Erstbeleg), f2v P.5 (H/C/U 3/4), f3r (P.11, P.13), f4v, f7r, f7v, f8r, f8v, f11r, f13r, f14r, f15r, f16r, f21r, f21v, f27r, f29v, f30r, f32r, f37v, f38v, f39r, f42v, f44v, f45r, f46r, f47r, f48v, f51r, f52r, f53v, f57r, f58v, f66r, f66v, f67r1, f67v1, f68r1, f68v1, f68v2, f69r, f70r2, f70v2, f71r, f72v2, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f78v, f79r, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v5, f86v6, f87v, f89r2, f90v1, f90v2, f93r, f94v, f99v, f100r, f101r1, f101v2, f102r1, f102r2, f102v1, f102v2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108v, f111r, f111v, f112v, f113r, f113v, f115r, f116r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** ol (×9), daiin (×9), dar (×7), qokain (×6), shedy (×5), odaiin (×4), sol (×4), qokaiin (×4)
 - **Rechte Nachbarn (Top 8):** qokain (×17), qokaiin (×9), qokey (×8), daiin (×7), qokeey (×7), qokeedy (×5), ol (×4), qokar (×4)
@@ -6364,6 +6723,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P2.8, P2.9, P4.26, Erstbeleg), f1v P.9 (H/C/F 3/3), f4v (P.11, P.13), f5r, f7r, f16r, f20r, f21r, f22v, f25r, f26v, f29v, f33r, f39v, f40v, f43r, f48v, f53v, f66r, f77r, f85r1, f86v5, f87r, f87v, f89r2, f90v1, f93r, f95r2, f95v2, f99v, f101r1, f103r, f104r, f105r, f106v, f112v, f113v, f114v, f115r
 - **Zugehörige Regeln:** R2, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×5), aiin (×2), yshey (×1), cfhol (×1), deeo (×1), dar (×1), kcheor (×1), tshy (×1)
 - **Rechte Nachbarn (Top 8):** qokol (×3), okal (×2), qoty (×2), okchoy (×1), koshey (×1), shtaiin (×1), s (×1), qoaiin (×1)
@@ -6381,6 +6741,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.4 (H/F/U 3/4, Erstbeleg), f6r P.14 (H/C/F 3/3), f8r P1.5 (H/C/F 3/3), f10r, f29v, f33r, f35r, f40r, f42v, f48v, f51r, f58r, f58v, f76v, f80v, f81r, f86v3, f86v6, f89r1, f95v1, f95v2, f104r, f105v, f106r, f107r, f107v, f108r, f112r, f113r, f114r, f115v
 - **Zugehörige Regeln:** R4, R8, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chy (×4), al (×2), otal (×2), cheey (×2), okchy (×1), ysho (×1), qotchy (×1), qotchey (×1)
 - **Rechte Nachbarn (Top 8):** ol (×3), y (×2), okaiin (×2), dam (×2), qokaiin (×2), shy (×1), s (×1), chekey (×1)
@@ -6398,6 +6759,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v P.5 (H/C/F/U 4/4, Erstbeleg), f35r P.5 (H/C/F 3/3), f35v P.6 (H/C/F 3/3), f56v, f77v, f86v3
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cheey (×1), sho (×1), shol (×1), qokcho (×1), sykeeeochy (×1)
 - **Rechte Nachbarn (Top 8):** scheey (×1), chkcheean (×1), kol (×1), qokeey (×1), otodaiin (×1)
@@ -6415,6 +6777,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.17 (H/C/F/N/U 5/5, Erstbeleg), f11v P.4 (H/C/F/U 4/4), f19v P.7 (H/C/F/U 4/4), f20r, f27r, f32r, f36v, f41v, f42v, f46r, f56v, f80r, f80v, f86v3, f86v5, f101r1, f103r, f104v, f113r
 - **Zugehörige Regeln:** R4, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chy (×2), ycho (×1), ctho (×1), toy (×1), cheey (×1), dy (×1), sho (×1), fcho (×1)
 - **Rechte Nachbarn (Top 8):** chokain (×1), tu (×1), qo (×1), dain (×1), chol (×1), dy (×1), chedy (×1), chckhey (×1)
@@ -6432,6 +6795,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.6 (H/C/F/U 4/4, Erstbeleg), f7v P.1 (H/C/F/U 4/4), f11r P.1 (H/F 2/3), f51v, f52r, f90v2, f95v1, f95v2
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shey (×2), okchol (×1), shy (×1)
 - **Rechte Nachbarn (Top 8):** shocthol (×1), qopchy (×1), shoyty (×1), cthy (×1), qotam (×1), okeeom (×1), qokaiin (×1), podar (×1)
@@ -6449,6 +6813,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.7 (H/C/F 3/3, Erstbeleg), f11r P.5 (H/C/F 3/3), f17v P.5 (H/C/F 3/3), f21r, f21v, f27r, f45r, f47r, f49v, f56r, f58v, f86v3, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×2), chytchy (×1), dolcheey (×1), choty (×1), chy (×1), otchm (×1), chokchy (×1), chotchey (×1)
 - **Rechte Nachbarn (Top 8):** chol (×2), ytor (×1), shor (×1), dar (×1), chcthy (×1), daiin (×1), dy (×1), cthy (×1)
@@ -6466,6 +6831,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v (P.7, P.11, P.12, Erstbeleg), f6r P.10 (H/C/F 3/3), f13r P.6 (H/C/F 3/3), f16r, f18r, f22v, f35r, f35v, f36v, f52v, f57v, f93r, f94v, f95r1, f102v2, f112v
 - **Zugehörige Regeln:** R2, R4, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ckhy (×1), ytchy (×1), shy (×1), shosaiin (×1), oaiin (×1), vo (×1), ocheodaiin (×1), chorchor (×1)
 - **Rechte Nachbarn (Top 8):** otcham (×1), chodaiin (×1), kcham (×1), ctheod (×1), dor (×1), chor (×1), shor (×1), otaiin (×1)
@@ -6483,6 +6849,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4r P.9 (H/C/F 3/3, Erstbeleg), f8v P.14 (H/C/F/U 4/4), f9v P.4 (H/C/F/U 4/4), f11v, f14r, f19r, f20r, f22v, f28v, f30r, f32r, f36r, f40v, f44v, f47v, f50v, f53r, f58r, f70v2, f76v, f115v
 - **Zugehörige Regeln:** R4, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchy (×3), y (×2), ckhochy (×1), cthey (×1), ytey (×1), kchy (×1), chey (×1), dy (×1)
 - **Rechte Nachbarn (Top 8):** koraiin (×1), ckham (×1), kaiin (×1), dar (×1), ky (×1), qotchy (×1), chol (×1), qoky (×1)
@@ -6500,6 +6867,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f44v P.12 (H/C/F 3/3, Erstbeleg), f48r P.5 (H/C/F/G 4/4), f58r P.7 (H/F 2/2), f79r, f80r, f81v, f84r, f88r, f93v, f96r, f101r1, f101v2, f105r, f107v, f112v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otol (×2), ychey (×1), yteey (×1), shol (×1), sheey (×1), olo (×1), sal (×1), sol (×1)
 - **Rechte Nachbarn (Top 8):** sheol (×2), chaiin (×1), okeody (×1), ytalody (×1), oteedy (×1), ory (×1), dchdy (×1), tedy (×1)
@@ -6517,6 +6885,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r P.12 (H/F 2/3, Erstbeleg), f32v P.2 (H/C/F/U 4/4), f42v P.13 (H/C/F 3/3), f103v
 - **Zugehörige Regeln:** R2, R4, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chey (×2), dain (×1), tar (×1)
 - **Rechte Nachbarn (Top 8):** chey (×1), shey (×1), otam (×1)
@@ -6534,6 +6903,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.3 (H/C/F 3/3, Erstbeleg), f102v1 P1.7 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R4, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** cphy (×1), ol (×1)
@@ -6542,7 +6912,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** told
 - **Hebräische Entsprechung:** תּוֹלֵד
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** t- + yld
 - **Bedeutung:** es erzeugt / bringt hervor
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6551,6 +6921,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.1 (H/C/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R4, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** shar (×1)
@@ -6568,6 +6939,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16r P2.10 (H/C/F 3/3, Erstbeleg), f86v6 P.38 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R4, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kal (×1)
 - **Rechte Nachbarn (Top 8):** dalydal (×1), olaiin (×1)
@@ -6576,7 +6948,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** tshaiin
 - **Hebräische Entsprechung:** תּשׁעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** t- + sh + aiin
 - **Bedeutung:** du wirst das Auge [behandeln]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6585,6 +6957,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f21r P.9 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R4, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** sho (×1)
 - **Rechte Nachbarn (Top 8):** chkaiin (×1)
@@ -6593,7 +6966,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** tshdar
 - **Hebräische Entsprechung:** תְּשׁדָּאַר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** t- + sh- + d- + ar
 - **Bedeutung:** Jahreszeit-Zeichen
 - **Linguistischer Kontext:** Variante: torshor
@@ -6602,6 +6975,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f33r P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** shdor (×1)
@@ -6610,7 +6984,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** tsheoarom
 - **Hebräische Entsprechung:** תְּשְׁאוֹרוֹם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** t- + she- + or + om
 - **Bedeutung:** du wirst von Scheol aufsteigen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6619,6 +6993,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.15 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R4, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** shor (×1)
@@ -6636,6 +7011,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.6 (H/C/F/U 4/4, Erstbeleg), f21v P.6 (H/C/F/U 4/4), f28v P2.7 (H/C/F/U 4/4), f44v, f113v
 - **Zugehörige Regeln:** R2, R4, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sho (×1), chol (×1), pchedy (×1)
 - **Rechte Nachbarn (Top 8):** qof (×1), chotshol (×1), daiin (×1), qotshy (×1), lteam (×1)
@@ -6644,7 +7020,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** tshoiin
 - **Hebräische Entsprechung:** תְּשׁוֹעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** t- + sho + aiin
 - **Bedeutung:** [sie] wendet das Auge von Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6653,6 +7029,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f28v P1.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R4, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** cheor (×1)
@@ -6661,7 +7038,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** tshokeody
 - **Hebräische Entsprechung:** תְּשׁכֵּהִי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** t- + sho + k- + chy
 - **Bedeutung:** Tav-Scheol-Blässe
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6670,6 +7047,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f31r P.6 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** qokedy (×1)
@@ -6687,6 +7065,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f11r P.1 (H/C/F 3/3, Erstbeleg), f20v P.5 (H/C/F/U 4/4), f23r P.6 (H/C/F 3/3), f23v, f50r, f99r
 - **Zugehörige Regeln:** R2, R4, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cpheey (×1)
 - **Rechte Nachbarn (Top 8):** schoal (×1), folchol (×1), ykor (×1), shor (×1), kar (×1), dal (×1)
@@ -6704,6 +7083,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.5 (H/F 2/3, Erstbeleg), f13r P.5 (H/C/F 3/3), f14v P.2 (H/C/F/U 4/4), f44v
 - **Zugehörige Regeln:** R4, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** shy (×1), dchy (×1), qokchy (×1), lshechy (×1)
 - **Rechte Nachbarn (Top 8):** shody (×1), kchol (×1), oky (×1), cphaiin (×1), qokeedy (×1)
@@ -6712,7 +7092,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ychair
 - **Hebräische Entsprechung:** יְחַאִיר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + char + ir
 - **Bedeutung:** er wird durch Wärme leuchten
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6721,6 +7101,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18r P.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** cthol (×1)
@@ -6738,6 +7119,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.25 (H/C/F/N 4/5, Erstbeleg), f17v P.2 (H/C/F 3/3), f40r P.7 (H/C/F 3/3), f53v, f77v, f84v, f86v5, f87v, f96v, f102v2, f105v, f106v, f107v, f108v, f111r, f111v, f112v, f113v, f114v, f115r
 - **Zugehörige Regeln:** R3, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** oky (×1), qokeey (×1), qotar (×1)
 - **Rechte Nachbarn (Top 8):** okay (×1), keeor (×1), kchy (×1), qolshedy (×1), okeedy (×1), tydaiin (×1), keeo (×1), ky (×1)
@@ -6755,6 +7137,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.5 (H/C/F/U 4/4, Erstbeleg), f18r T.14 (H/C/F 3/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** cthy (×1), kchaiin (×1)
@@ -6772,6 +7155,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17v P.9 (H/C/F 3/3, Erstbeleg), f24r P.18 (C/F 2/3), f24v P.7 (H/C/F/U 4/4), f80v, f95r2, f102r1, f102v1, f104v, f106r, f108r, f112v, f113v, f114v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kaiin (×1)
 - **Rechte Nachbarn (Top 8):** shol (×1), chol (×1), daid (×1), kain (×1), okal (×1), sholdy (×1), cheol (×1), cheody (×1)
@@ -6789,6 +7173,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7r P.4 (H/C/F 3/3, Erstbeleg), f8r P3.16 (H/C/F 3/3), f37r P.10 (H/F/U 3/4), f40r, f44v, f69r, f69v, f75r, f75v, f86v3, f86v5, f88r, f93r, f102v1, f108r, f115r, f115v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), chdy (×1), raiin (×1), choky (×1), daly (×1), qoeeody (×1)
 - **Rechte Nachbarn (Top 8):** chey (×2), kchos (×1), kchokchy (×1), kol (×1), karar (×1), teol (×1), otaiin (×1), qotain (×1)
@@ -6806,6 +7191,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17r P.12 (H/C/F 3/4, Erstbeleg), f30r P.2 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chotom (×1), chey (×1)
@@ -6814,7 +7200,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ychoees
 - **Hebräische Entsprechung:** יְכֹּעֵשׁ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + kol + esh
 - **Bedeutung:** er löscht das Feuer / heilt das Fieber
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6823,6 +7209,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.5 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** ykchy (×1)
@@ -6840,6 +7227,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.8 (H/C/F 3/3, Erstbeleg), f6v P.7 (H/C/F/U 4/4), f14r P.6 (H/C/F 3/3), f17v, f18v, f24v, f54v, f93v, f99v, f106r, f107r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ychos (×1)
 - **Rechte Nachbarn (Top 8):** chol (×2), ckhor (×1), daiin (×1), oir (×1), dor (×1), okal (×1), chs (×1), olkeeoldy (×1)
@@ -6848,7 +7236,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ychom
 - **Hebräische Entsprechung:** יְחוֹם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + chom
 - **Bedeutung:** er wird genesen / er wird warm
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6857,6 +7245,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f29r P.9 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** cheod (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -6874,6 +7263,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.8 (H/C/D/F/U 5/5, Erstbeleg), f9v P.11 (H/C/F/U 4/4), f17v P.15 (H/C/F 3/3), f19v, f22v, f23r, f24r, f44r, f45v, f86v5, f90r2, f93r, f99r, f102v2, f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chor (×2), cthy (×2), chshoty (×1), oky (×1), qokchol (×1), s (×1), ykchey (×1), ar (×1)
@@ -6882,7 +7272,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ychtaiin
 - **Hebräische Entsprechung:** יְכְּתָּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + k- + t- + aiin
 - **Bedeutung:** er heilt das Auge vollständig
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6891,6 +7281,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chor (×1)
@@ -6908,6 +7299,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.6 (H/C/F 3/3, Erstbeleg), f14r P.3 (H/C/F 3/3), f17v P.20 (H/F 2/3), f18r, f22r, f24v, f29v, f35v, f46v, f53v, f54v, f66r, f67r2, f72v1, f80r, f89r2, f102v1, f104v, f105v, f113v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ol (×2), cthaiin (×1), sho (×1), daiin (×1), chy (×1), aldaiin (×1), qkoy (×1), ytolaiin (×1)
 - **Rechte Nachbarn (Top 8):** olchy (×1), cheor (×1), cho (×1), okeey (×1), chckhy (×1), cphom (×1), qockhey (×1), shody (×1)
@@ -6925,6 +7317,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.11 (H/C/F/N/U 5/5, Erstbeleg), f14v P.1 (H/C/F 3/4), f16r P2.8 (H/C/F 3/3), f33v, f75r
 - **Zugehörige Regeln:** R3, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kol (×1), shotchy (×1), daiin (×1), lo (×1)
 - **Rechte Nachbarn (Top 8):** cphesaiin (×1), yky (×1), cthey (×1), shey (×1)
@@ -6933,7 +7326,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ydals
 - **Hebräische Entsprechung:** יְדַּלְשׁ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + dal + sh
 - **Bedeutung:** er wird Schwäche läutern
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6942,6 +7335,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f24v P.2 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** ckhor (×1)
@@ -6959,6 +7353,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f39v P.9 (H/C/U 3/4, Erstbeleg), f67r2 C.5c (U/V 2/3)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** cheor (×1)
 - **Rechte Nachbarn (Top 8):** shody (×1)
@@ -6967,7 +7362,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ydl
 - **Hebräische Entsprechung:** יִדַּל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + dal
 - **Bedeutung:** er wird schwach werden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6976,6 +7371,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** ykcho (×1)
 - **Rechte Nachbarn (Top 8):** dar (×1)
@@ -6984,7 +7380,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** yees
 - **Hebräische Entsprechung:** יְאֵשׁ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + esh
 - **Bedeutung:** er löscht das Feuer / Fieber
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6993,6 +7389,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R41, R49
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** ykchol (×1)
@@ -7001,7 +7398,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** yfodain
 - **Hebräische Entsprechung:** יְפָּדָהיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + padah + aiin
 - **Bedeutung:** er wird das Auge erlösen / befreien
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7010,6 +7407,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14v P.1 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** pdychoiin (×1)
 - **Rechte Nachbarn (Top 8):** otyshy (×1)
@@ -7027,6 +7425,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.3 (H/C/F/N/U 5/5, Erstbeleg), f9v P.3 (H/C/F/U 4/4), f14r P.8 (H/C/F 3/3), f20v, f22v, f23r, f29v, f31v, f36r, f37r, f39r, f40r, f43v, f45r, f55v, f58v, f81v, f84v, f86v3, f86v5, f86v6, f87v, f94r, f95r1, f105r, f105v, f106v, f107r, f107v, f113v, f115r
 - **Zugehörige Regeln:** R3, R8, R19, R41, R42, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** otaiin (×3), or (×2), daiin (×2), chor (×1), cheor (×1), sos (×1), ykor (×1), cthor (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×3), s (×2), dar (×2), otal (×2), or (×2), shod (×1), cheol (×1), qotchy (×1)
@@ -7044,6 +7443,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16r P1.3 (H/C/F 3/3, Erstbeleg), f52r P.5 (H/C/F/G 4/4), f55r P.2 (H/C/F 3/3), f55v, f58v, f105r, f112r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), choky (×1), tol (×1), chody (×1), teol (×1), qokeey (×1)
 - **Rechte Nachbarn (Top 8):** ytchdam (×1), y (×1), cheky (×1), shey (×1), paiir (×1), olkchey (×1), xar (×1)
@@ -7061,6 +7461,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.8 (H/C/F/U 4/4, Erstbeleg), f33r P.3 (H/C/F 3/3), f43r P.3 (H/C/F/U 4/4), f72v3
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ytor (×1), chekeedy (×1), aiin (×1), daiin (×1), ypchedy (×1)
 - **Rechte Nachbarn (Top 8):** s (×1)
@@ -7078,6 +7479,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.6 (H/C/F/U 4/4, Erstbeleg), f33v P.5 (H/C/F/U 4/4), f34r P.15 (C/F 2/3), f34v, f39r, f39v, f43v, f46r, f46v, f50v, f54v, f55r, f55v, f58r, f58v, f67r2, f69r, f69v, f76r, f84r, f86v5, f88r, f95r1, f104r, f106r, f108v, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** ar (×3), chol (×2), qokaiin (×2), dy (×1), loees (×1), y (×1), chdy (×1), sheody (×1)
 - **Rechte Nachbarn (Top 8):** ol (×2), or (×2), al (×2), cheky (×1), aiin (×1), chdy (×1), olkedaiin (×1), chef (×1)
@@ -7086,7 +7488,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ykchaiin
 - **Hebräische Entsprechung:** יְכְּחַיִּין
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + k- + chaiin
 - **Bedeutung:** er wird wie Leben werden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7095,6 +7497,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10r P.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qokchol (×1)
 - **Rechte Nachbarn (Top 8):** yty (×1)
@@ -7112,6 +7515,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.5 (H/C/F/U 4/4, Erstbeleg), f45v P.8 (H/F/G 3/4), f113r P.43 (H/F/G 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dor (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), odal (×1), sheeod (×1)
@@ -7129,6 +7533,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f40r P.2 (H/C/F 3/3, Erstbeleg), f44r P.4 (H/C/F 3/3), f67r2 P.2 (H/F/G/U/V 5/5), f88v, f107r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dar (×1), ychor (×1), qeykeey (×1), ykchey (×1), cpheody (×1), oteey (×1)
 - **Rechte Nachbarn (Top 8):** kaiin (×1), ykchy (×1), ykchey (×1), qokeochy (×1), dam (×1), paichy (×1)
@@ -7146,6 +7551,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18r (P.1, P.4, Erstbeleg), f19v P.12 (H/C/F/U 4/4), f50v P.8 (H/C/F/G 4/4), f51r, f89v1
 - **Zugehörige Regeln:** R2, R41, R43, R49
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** yoar (×1), okeor (×1), yees (×1), qokedy (×1), qokaiin (×1)
 - **Rechte Nachbarn (Top 8):** dar (×1), okain (×1), oty (×1), kar (×1), dor (×1), qockhy (×1)
@@ -7154,7 +7560,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ykcholy
 - **Hebräische Entsprechung:** יְכְּכֹּלְיְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + k- + kol + -y
 - **Bedeutung:** er heilt alles
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7163,6 +7569,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f28v P1.2 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** qoty (×1)
@@ -7180,6 +7587,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f11r P.6 (H/C/F 3/3, Erstbeleg), f19r (P.10, P.12), f56v P.8 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chaiin (×1), chol (×1), cphaiin (×1)
 - **Rechte Nachbarn (Top 8):** dair (×1), chordy (×1), chor (×1), otchy (×1), chokchy (×1)
@@ -7197,6 +7605,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.8 (H/C/F/U 4/4, Erstbeleg), f11v P.2 (H/C/F/U 4/4), f13r (P.2, P.3), f14v, f16v, f17r, f18v, f19v, f20v, f23r, f29r, f42v, f44r, f45v, f50v, f70r1, f86v6, f93v, f101r1
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dam (×1), shy (×1), ytshy (×1), dytchy (×1), chydy (×1), schar (×1), ychoees (×1), qokchos (×1)
 - **Rechte Nachbarn (Top 8):** kchom (×1), dain (×1), qotey (×1), kchy (×1), ky (×1), dy (×1), chckhy (×1), qol (×1)
@@ -7214,6 +7623,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26r P.9 (H/C/F 3/3, Erstbeleg), f68r2 P.2 (H/F/R/U 4/4), f75v P3.26 (H/C/F/U/V 5/5)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** dy (×1), dchy (×1)
 - **Rechte Nachbarn (Top 8):** okeedy (×1), dchyky (×1), qokeedy (×1)
@@ -7231,6 +7641,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26r P.3 (H/F 2/3, Erstbeleg), f31r P.7 (H/C/F 3/3), f39v P.11 (H/C/F/U 4/4), f41r, f43v, f48r, f75v, f78r, f79v, f81r, f81v, f82v, f84r, f84v, f85r1, f89r1, f94v, f103r, f104v, f108r, f112v, f114r, f115v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), oloy (×1), qokedy (×1), chl (×1), ykeod (×1), dshey (×1), otaiin (×1), chcpheor (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×2), qokeedy (×2), olchedy (×1), chckhy (×1), chekeedy (×1), chees (×1), chet (×1), dar (×1)
@@ -7249,6 +7660,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** ycheor
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** cheoees (×1), chees (×1), qekor (×1), qokcheol (×1), otechy (×1)
 - **Rechte Nachbarn (Top 8):** ytaiin (×1), chol (×1), shy (×1), otol (×1), secheeol (×1), dar (×1), dor (×1)
@@ -7266,6 +7678,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.1 (H/C/D/F/U 5/5, Erstbeleg), f67r2 P.1 (H/F/G/U/V 5/5)
 - **Zugehörige Regeln:** R2, R8, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** ckhol (×1), ypair (×1)
 - **Rechte Nachbarn (Top 8):** s (×1), ydoly (×1)
@@ -7283,6 +7696,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.4 (H/C/F/U 4/4, Erstbeleg), f37r P.2 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** otol (×1)
 - **Rechte Nachbarn (Top 8):** shol (×1), cthor (×1), cheor (×1)
@@ -7300,6 +7714,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.7 (H/C/D/F 4/4, Erstbeleg), f13v P.8 (H/C/F 3/3), f18v P.10 (H/C/F 3/4), f35v, f44r, f51v, f66r, f89v1, f99r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthey (×1), dolo (×1), dain (×1), dair (×1), qoto (×1), qockhy (×1), shdy (×1), shol (×1)
 - **Rechte Nachbarn (Top 8):** dol (×1), dolchody (×1), okchy (×1), dom (×1), cheol (×1), choky (×1), otaiin (×1), or (×1)
@@ -7308,7 +7723,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** yoar
 - **Hebräische Entsprechung:** יְאַאָר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + o- + or
 - **Bedeutung:** er wird zum Licht hin [heilen]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7317,6 +7732,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18r P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** darodsf (×1)
 - **Rechte Nachbarn (Top 8):** ykchol (×1)
@@ -7325,7 +7741,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** yodaiin
 - **Hebräische Entsprechung:** יוֹדִּין
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + o- + daiin
 - **Bedeutung:** er weiß das Urteil
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7334,6 +7750,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.13 (H/C/D/F/U 5/5, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** cthy (×1)
@@ -7351,6 +7768,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14v P.1 (H/C/F/U 4/4, Erstbeleg), f86v5 P.25 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dy (×1), pchor (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1), aiin (×1)
@@ -7359,7 +7777,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** yshdal
 - **Hebräische Entsprechung:** יְשַׁדַּל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + sh- + dal
 - **Bedeutung:** er wird schwächen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7368,6 +7786,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f103r P.1 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** shedy (×1)
 - **Rechte Nachbarn (Top 8):** dal (×1)
@@ -7385,6 +7804,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f21r P.12 (H/C/F 3/3, Erstbeleg), f113r P.47 (F/G 2/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sheey (×1)
 - **Rechte Nachbarn (Top 8):** chor (×1), keechey (×1)
@@ -7402,6 +7822,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.8 (H/C/F 3/3, Erstbeleg), f75r P.21 (H/F/V 3/4), f104v P.26 (H/F 2/2), f106r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** or (×1)
 - **Rechte Nachbarn (Top 8):** chor (×1), ol (×1), cheey (×1), aiin (×1)
@@ -7419,6 +7840,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.14 (H/F 2/3, Erstbeleg), f29v P.4 (H/C/F/U 4/4), f38r P.6 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** taiin (×1), otshy (×1), sho (×1), qokeeol (×1)
@@ -7436,6 +7858,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f42r P2.9 (H/F 2/2, Erstbeleg), f90r1 P.2 (H/F/L 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chees (×1), tor (×1)
@@ -7453,6 +7876,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.3 (H/C/F 3/3, Erstbeleg), f9r P.2 (H/C/F 3/3), f13v P.8 (H/C/F 3/3), f16r, f19v, f22r, f22v, f36r, f37r, f43v, f44v, f45r, f54v, f55v, f78v, f83r, f86v3, f86v5, f86v6, f104v, f105v, f106r, f107r, f113r, f114r
 - **Zugehörige Regeln:** R8, R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** odaiin (×2), oky (×2), ytaiin (×2), otaiin (×2), ykeor (×1), chol (×1), d (×1), saiin (×1)
 - **Rechte Nachbarn (Top 8):** otar (×2), ytaiin (×2), dar (×1), okchody (×1), ol (×1), qotaiin (×1), dy (×1), qotchol (×1)
@@ -7470,6 +7894,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13v P.9 (H/C/F 3/3, Erstbeleg), f22v P.10 (H/C/F/U 4/4), f34v P.3 (H/C/F/U 4/4), f51v, f54v, f58r, f58v, f65v, f69r, f72v1, f76r, f77v, f86v5, f86v6
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthor (×1), chor (×1), or (×1), qodal (×1), alchy (×1), tal (×1), alar (×1), alkeain (×1)
 - **Rechte Nachbarn (Top 8):** y (×1), chol (×1), shor (×1), cheodar (×1), dal (×1), ytar (×1), aiin (×1), chor (×1)
@@ -7478,7 +7903,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** ytalar
 - **Hebräische Entsprechung:** יְתַּאֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + tal + or
 - **Bedeutung:** er wird [Licht] geben / erleuchten
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7487,6 +7912,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f58r P.5 (H/F 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** arary (×1)
 - **Rechte Nachbarn (Top 8):** cham (×1)
@@ -7504,6 +7930,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f33v P.2 (H/C/F/U 4/4, Erstbeleg), f43r P.5 (H/C/F/G/U 5/5), f48v (P.9, P.11), f51v, f54v, f58r, f86v3, f86v5, f105r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otain (×2), chdy (×1), otoldy (×1), ykal (×1), saiin (×1), qodal (×1), dam (×1), cho (×1)
 - **Rechte Nachbarn (Top 8):** otam (×1), otedy (×1), or (×1), okal (×1), choty (×1), dam (×1)
@@ -7521,6 +7948,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19v P.12 (H/C/F/U 4/4, Erstbeleg), f34r P.2 (H/C/F 3/3), f36v P.2 (H/C/F 3/3), f48v, f58r, f70r1, f70r2, f81r, f85r1, fRos, f86v3, f86v5, f86v6, f94v, f106v, f107r, f107v, f114v, f115r, f115v
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otar (×2), ytor (×1), qotor (×1), ok (×1), ytal (×1), dcholy (×1), okchody (×1), ytory (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×2), ytory (×2), aiin (×2), ytchor (×1), sheody (×1), ochor (×1), olchokal (×1), sheear (×1)
@@ -7538,12 +7966,13 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** —
 - **Zugehörige Regeln:** R41
 - **Konfidenz-Bewertung:** 1
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 
 ### Lexikoneintrag: ytcheear
 
 - **Wort (EVA-Transkription):** ytcheear
 - **Hebräische Entsprechung:** יְ+תְּ+כְּ+אֵ+אָר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + t- + k- + e + ar
 - **Bedeutung:** er wird sein wie Heilung durch Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7552,6 +7981,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.9 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R28, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** okeol (×1)
@@ -7569,6 +7999,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f25r P.4 (H/C/F 3/3), f52v P.2 (H/C/F 3/3), f54r, f65v, f67v1, f69r, f86v3, f86v5, f116r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), shocthy (×1), y (×1), qo (×1), ykar (×1), ykeeshy (×1), cth (×1)
 - **Rechte Nachbarn (Top 8):** pshod (×1), cthor (×1), chol (×1), dam (×1), shckhh (×1), keeochy (×1), cheotam (×1), yteey (×1)
@@ -7586,6 +8017,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8r P2.11 (H/C/F 3/3, Erstbeleg), f45r P.6 (H/C/F 3/3), f51v P.3 (H/C/F 3/3), f58r, f68r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** do (×1), daiin (×1), qod (×1), dal (×1)
 - **Rechte Nachbarn (Top 8):** chot (×1), tcholol (×1), dchol (×1), s (×1)
@@ -7603,6 +8035,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.3 (H/C/F 3/4, Erstbeleg), f28r P.9 (H/C/F 3/3), f44r P.6 (H/C/F/G 4/4), f86v3, f93v, f100v
 - **Zugehörige Regeln:** R2, R28, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otchyky (×1), dshor (×1), kchedy (×1), oly (×1)
 - **Rechte Nachbarn (Top 8):** otam (×1), deey (×1), shy (×1), qoty (×1), sar (×1)
@@ -7620,6 +8053,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f15v (P.5, P.8, Erstbeleg), f16v P.2 (H/C/F 3/3), f19r P.13 (H/F 2/3), f19v, f29v, f36r, f37v, f45v, f54r, f56r, f84r
 - **Zugehörige Regeln:** R2, R28, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), osocthor (×1), ytar (×1), shol (×1), cthold (×1), yokor (×1), tsholol (×1), oky (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×1), chor (×1), y (×1), ytaiin (×1), opchory (×1), dary (×1), cthol (×1), saiin (×1)
@@ -7637,6 +8071,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.12 (H/C/F/U 4/4, Erstbeleg), f8v P.6 (H/C/F/U 4/4), f11r P.2 (H/C/F 3/3), f13r, f16v, f20r, f27r, f35v, f36v, f45v, f68v2, f86v5, f102r2, f105r
 - **Zugehörige Regeln:** R28, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chodair (×1), cthan (×1), daiin (×1), qodchy (×1), chol (×1), qoteeody (×1), ykshy (×1), orchor (×1)
 - **Rechte Nachbarn (Top 8):** tchor (×1), chey (×1), ytchoky (×1), otchor (×1), chyty (×1), dan (×1), qotshey (×1), chy (×1)
@@ -7645,7 +8080,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** yteam
 - **Hebräische Entsprechung:** יְ+תְּ+אָם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** y- + t- + eam
 - **Bedeutung:** er wird das Volk behandeln
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7654,6 +8089,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.14 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R28, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** sheam (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -7671,6 +8107,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f33r P.6 (H/C/F 3/3, Erstbeleg), f40v P.16 (H/C/F 3/3), f43v P.11 (H/C/F/G/U 5/5), f48r, f52v, f55v, f65v, f69r, f76v, f79r, f79v, f86v3, f86v5, f86v6, f89v1, f90v1, f103v, f105r, f106r, f114r
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shedy (×2), ar (×2), aiin (×2), r (×1), orair (×1), oeeed (×1), ochs (×1), opcheey (×1)
 - **Rechte Nachbarn (Top 8):** shody (×1), qokaim (×1), cheody (×1), teol (×1), cthor (×1), okeedy (×1), sheody (×1), chdy (×1)
@@ -7688,6 +8125,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f21r P.11 (H/C/F 3/3, Erstbeleg), f28r P.9 (H/C/F 3/3), f85r1 P.28 (H/F 2/2), f101r1, f101v2, f108r
 - **Zugehörige Regeln:** R2, R28, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shey (×1), deey (×1), kchedar (×1), shor (×1), dair (×1), oteey (×1)
 - **Rechte Nachbarn (Top 8):** shody (×1), deaiin (×1), okchdy (×1), sheockhey (×1), chor (×1), ykeedy (×1)
@@ -7705,6 +8143,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.4 (H/C/F 3/3, Erstbeleg), f15r P.13 (H/C/F/U 4/4), f18r P.6 (H/C/F 3/3), f18v, f19v, f36v, f43r, f52v, f56v, f58r, f90v1, f96r, f102r1
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dor (×1), cthar (×1), dair (×1), qokchy (×1), qotol (×1), olky (×1), shor (×1), chteeor (×1)
 - **Rechte Nachbarn (Top 8):** sheol (×2), dayty (×1), dor (×1), chcthy (×1), doky (×1), daiin (×1), kchy (×1), otary (×1)
@@ -7723,6 +8162,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** yteor
 - **Zugehörige Regeln:** R2, R28, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotcho (×1), tchol (×1), shcthey (×1), ddy (×1), oty (×1), chkol (×1), dchytchy (×1), otcheor (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×2), qotol (×1), dain (×1), ykam (×1), ytar (×1), cheol (×1), s (×1), chdar (×1)
@@ -7740,6 +8180,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f32r P.4 (H/C/F 3/3, Erstbeleg), f44r P.11 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R28, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** dshor (×1)
 - **Rechte Nachbarn (Top 8):** dain (×1), qockhy (×1)
@@ -7757,6 +8198,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.13 (H/C/F/U 4/4, Erstbeleg), f4r P.4 (H/C/D/F 4/4), f10r (P.3, P.7), f14v, f22r, f35v, f43r, f44r, f46r, f52r, f57v, f68v3, f69r, f72v3, f79v, f86v6, f89r1, f90v1, f94r, f95v1, f108r
 - **Zugehörige Regeln:** R19, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dar (×2), qokchy (×1), chy (×1), or (×1), ykchaiin (×1), shokshor (×1), otoldy (×1), kchor (×1)
 - **Rechte Nachbarn (Top 8):** dy (×3), daiin (×2), cthal (×1), darody (×1), dol (×1), yty (×1), oty (×1), oky (×1)
@@ -7774,6 +8216,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.13 (H/C/F/U 4/4, Erstbeleg), f47r P.4 (H/C/F 3/4), f70v2 R3.1 (H/C/U 3/3), f111v, f112r, f112v, f113r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** tchey (×1), oky (×1), cthey (×1), todaiin (×1), otcham (×1), ytaiin (×1), okaiin (×1), chckhy (×1)
 - **Rechte Nachbarn (Top 8):** otalal (×2), sheo (×1), keoky (×1), chol (×1), chocthy (×1), okain (×1), chckhal (×1), otain (×1)
@@ -7782,7 +8225,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chokcheey
 - **Hebräische Entsprechung:** חֹקחֵיי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** chok + cheey
 - **Bedeutung:** Lebensvorschrift
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7791,6 +8234,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f30v P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** sol (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1)
@@ -7808,6 +8252,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4v P.7 (C/F/U 3/4, Erstbeleg), f7v P.9 (H/C/F 3/4), f8v P.9 (H/C/F/U 4/4), f14v, f16v, f18r, f30v, f32v, f42r, f49v, f56r, f56v, f68r3, f108r, f113r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), daiir (×1), orchl (×1), cthy (×1), ky (×1), sotchaiin (×1), daiin (×1), qotchy (×1)
 - **Rechte Nachbarn (Top 8):** cphydy (×1), dor (×1), chol (×1), dy (×1), qokchocthor (×1), chckhol (×1), sho (×1), daiin (×1)
@@ -7816,7 +8261,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chokeeo
 - **Hebräische Entsprechung:** חֹקְאֵאוֹ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** chok + e- + o
 - **Bedeutung:** Vorschrift von jenem (unsicher)
 - **Linguistischer Kontext:** Parallelform: chokeor
@@ -7825,6 +8270,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f35v P.18 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qokeeen (×1)
 - **Rechte Nachbarn (Top 8):** r (×1)
@@ -7833,7 +8279,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chokeor
 - **Hebräische Entsprechung:** חֹקאֵאוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** chok + e- + or
 - **Bedeutung:** Vorschrift des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7842,6 +8288,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f30v P.3 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** dal (×1)
@@ -7859,6 +8306,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.6 (H/C/F 3/3, Erstbeleg), f6r P.3 (H/C/F 3/3), f14v P.6 (H/C/F/U 4/4), f15v, f16r, f20r, f28r, f35r, f44r, f44v, f46r, f49v, f50v, f56r, f56v, f58r, f58v, f65v, f68r3, f69v, f70r1, f70r2, f88v, f89v1, f90r1, f94r, f99r, f102r2, f102v1, f106r, f114v, f115v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×3), otol (×2), daiin (×2), saiin (×2), kshor (×1), qoty (×1), doiin (×1), koiin (×1)
 - **Rechte Nachbarn (Top 8):** chol (×4), qotchdy (×2), os (×1), cthy (×1), shol (×1), ykair (×1), okshy (×1), dchy (×1)
@@ -7867,7 +8315,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** daiidal
 - **Hebräische Entsprechung:** דִּינדַּל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** daiin + dal
 - **Bedeutung:** Urteil der Schwäche
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7876,6 +8324,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f23r P.6 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dchey (×1)
 - **Rechte Nachbarn (Top 8):** dam (×1)
@@ -7893,6 +8342,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.2 (H/C/F/U 4/5, Erstbeleg), f114r P1.20 (H/F 2/3)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chy (×1), al (×1), chepchy (×1), checkhy (×1), dalchdy (×1)
 - **Rechte Nachbarn (Top 8):** qotchol (×1), dcheckhey (×1), shol (×1), olchedy (×1)
@@ -7910,6 +8360,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r T3.21 (H/C/F/N/X/U 6/6, Erstbeleg), f2v P.5 (H/C/F/U 4/4), f9v P.5 (H/C/F/U 4/4), f27r, f28v, f37v, f38v, f67v1, f77r, f83r, f113v, f114r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×2), otol (×1), shy (×1), chty (×1), qotshey (×1), sho (×1), daiin (×1), oky (×1)
 - **Rechte Nachbarn (Top 8):** chedy (×2), chckhoy (×1), chees (×1), daiin (×1), dain (×1), okar (×1), ol (×1), c (×1)
@@ -7927,6 +8378,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.10 (H/C/D/F/U 5/5, Erstbeleg), f52v P.13 (H/C/F 3/3), f87r P.13 (H/F 2/2), f99v, f105v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokshol (×1), ckheeey (×1), okeeo (×1), aii (×1), ykeeo (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1), sheey (×1)
@@ -7944,6 +8396,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f100r L1.5 (H/K/V/U 4/5, Erstbeleg), f105r (T1.9a, P2.18)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** char (×1), ore (×1), oteol (×1)
 - **Rechte Nachbarn (Top 8):** ytam (×1), saiin (×1)
@@ -7952,7 +8405,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** daiinol
 - **Hebräische Entsprechung:** דִּינעַל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** daiin + ol
 - **Bedeutung:** Urteil über [etwas]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7961,6 +8414,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19r P.12 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -7969,7 +8423,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** daiity
 - **Hebräische Entsprechung:** דִּינתּ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** daiin + -t + y
 - **Bedeutung:** Urteils-tav / juristische Abschlussform
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7978,6 +8432,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f25v P.3 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dshey (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -7986,7 +8441,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dala
 - **Hebräische Entsprechung:** דַּלָּ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** dal + -a
 - **Bedeutung:** Schwäche
 - **Linguistischer Kontext:** Femininum: dal
@@ -7995,6 +8450,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r P.5 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dar (×1)
 - **Rechte Nachbarn (Top 8):** qotolo (×1)
@@ -8012,6 +8468,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16r P2.7 (H/C/F 3/3, Erstbeleg), f58r P.4 (H/F 2/2)
 - **Zugehörige Regeln:** R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×1), shaly (×1)
 - **Rechte Nachbarn (Top 8):** dyky (×1), oteom (×1), kolky (×1)
@@ -8029,6 +8486,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f45r P.11 (H/C/F/G 4/4, Erstbeleg), f89r1 P1.2 (H/F/L/U 4/4)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** laldan (×1), qokeody (×1)
 - **Rechte Nachbarn (Top 8):** chodaiin (×1)
@@ -8037,7 +8495,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** daldalol
 - **Hebräische Entsprechung:** דַּלדַּלעוֹל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** dal + dal + ol
 - **Bedeutung:** doppelte Schwäche des Joches
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8046,6 +8504,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v T.16 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R53
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** saiinchy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -8063,6 +8522,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13r P.9 (H/C/F 3/3, Erstbeleg), f38v P.7 (H/C/F 3/3), f45r P.10 (H/C/F 3/3), f58r, f58v, f66v, f68v2, f75r, f75v, f79v, f81v, f82r, f85r1, f89v1, f112v, f114r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ol (×2), okchal (×1), dais (×1), kair (×1), olkeal (×1), ckhey (×1), dcheeky (×1), sheetey (×1)
 - **Rechte Nachbarn (Top 8):** dalor (×1), otalar (×1), qokair (×1), qotal (×1), chedy (×1), qokeedy (×1), shody (×1), okeor (×1)
@@ -8080,6 +8540,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.11 (H/C/F 3/3, Erstbeleg), f39v P.11 (H/C/F/U 4/4), f40v P.11 (H/C/F 3/3), f45r, f58r, f85r1, f86v6
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chy (×1), chckhy (×1), chedy (×1), daldy (×1), oleeam (×1), otalal (×1), raiin (×1), qckhy (×1)
 - **Rechte Nachbarn (Top 8):** shan (×1), dy (×1), aithy (×1), cheol (×1), chy (×1), orar (×1), aiin (×1), olaiin (×1)
@@ -8088,7 +8549,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dalory
 - **Hebräische Entsprechung:** דַּלאוֹריְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** dal + or + -y
 - **Bedeutung:** Schwäche zum Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8097,6 +8558,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f23r P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** ykyka (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -8114,6 +8576,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9v P.8 (H/C/F/U 4/4, Erstbeleg), f34r P.14 (H/C/F 3/3), f41r P.3 (H/C/F/G 4/4), f43r, f44v, f46r, f48v, f58r, f58v, f66r, f67v2, f68v3, f70v1, f73v, f75r, f76r, f77v, f80r, f80v, f81r, fRos, f89r1, f106v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cheky (×2), chedy (×2), rokyd (×1), aiiin (×1), dalteoshy (×1), qokchain (×1), dy (×1), alol (×1)
 - **Rechte Nachbarn (Top 8):** cheody (×1), sheet (×1), otchol (×1), okeeor (×1), cheom (×1), ar (×1), dalychs (×1), daiin (×1)
@@ -8131,6 +8594,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10r P.4 (H/C/F 3/3, Erstbeleg), f17v P.10 (H/F 2/3), f24v P.14 (H/F/U 3/4), f32r, f69v, f102v1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chtchor (×1), okol (×1), qotol (×1), okeey (×1), qopdal (×1), cheol (×1)
 - **Rechte Nachbarn (Top 8):** ody (×1), am (×1), cheekdam (×1), ol (×1), yteeo (×1), ofaiin (×1), shekcheor (×1)
@@ -8148,6 +8612,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.3 (H/C/F/U 4/4, Erstbeleg), f66r R.19 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shaiin (×1), dairal (×1)
 - **Rechte Nachbarn (Top 8):** shy (×1)
@@ -8156,7 +8621,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** doldaiin
 - **Hebräische Entsprechung:** דּוֹלדִּין
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** dol + daiin
 - **Bedeutung:** Krankheits-Urteil
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8165,6 +8630,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18r P.7 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** doldy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -8182,6 +8648,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18r P.7 (H/C/F 3/3, Erstbeleg), f83v P1.4 (H/F/V 3/4)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sholdy (×1), oteeody (×1)
 - **Rechte Nachbarn (Top 8):** doldaiin (×1), qotedy (×1)
@@ -8199,6 +8666,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f68r2 S.11 (H/V/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** dshor (×1)
 - **Rechte Nachbarn (Top 8):** aiin (×1)
 
@@ -8206,7 +8674,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chololy
 - **Hebräische Entsprechung:** כֹּלעַליְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** kol + ol + -y
 - **Bedeutung:** alles über ihm / vollständig darüber
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8215,6 +8683,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qokol (×1)
 - **Rechte Nachbarn (Top 8):** s (×1)
@@ -8232,6 +8701,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6r P.1 (H/C/F 3/3, Erstbeleg), f10r P.8 (H/C/F 3/3), f107r P.28 (H/T/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** shol (×1), chol (×1), ory (×1), chl (×1)
 - **Rechte Nachbarn (Top 8):** cphol (×1), chol (×1), oty (×1), sheees (×1)
@@ -8249,6 +8719,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.1 (H/C/F/U 4/4, Erstbeleg), f49v P.18 (C/F/U 3/4), f100v T.2 (H/K/V 3/3), f115r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** pshod (×1), cheol (×1), qokeedy (×1)
 - **Rechte Nachbarn (Top 8):** chodaiin (×1), cho (×1)
@@ -8266,6 +8737,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f21v P.6 (H/C/F/U 4/4, Erstbeleg), f49v P.4 (H/C/F/U 4/4)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** tsho (×1), sho (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1), dam (×1)
@@ -8283,6 +8755,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f35r P.12 (H/C/F 3/3, Erstbeleg), f54r P.10 (H/C 2/3), f67v1 Y.17 (H/U/V 3/3), f75r, f84v, f93v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ol (×2), kchey (×1), chy (×1), otey (×1), chey (×1), okcheey (×1)
 - **Rechte Nachbarn (Top 8):** chetchaiin (×1), tchodaiin (×1)
@@ -8300,6 +8773,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f40r P.4 (H/C/F 3/3, Erstbeleg), f68r1 S.14 (H/V/U 3/3), f75r P.44 (H/C/F/V 4/4), f88r, f99r, f99v, f105v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** oky (×1), otedy (×1), s (×1), okoly (×1), qokeol (×1), dol (×1)
 - **Rechte Nachbarn (Top 8):** ol (×1), otar (×1), qokoly (×1), qkholdy (×1), qokedy (×1)
@@ -8317,6 +8791,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r T.10 (H/C/F 3/3, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f26v P.4 (H/C/F/U 4/4), f31v, f40r, f40v, f43v, f72r3, f72v2, f76r, f80r, f85r1, f85r2, fRos, f86v4, f86v5, f86v6, f88v, f99r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107v, f111r, f112v, f113v
 - **Zugehörige Regeln:** R2, R8, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** dol (×2), ytchas (×1), oeor (×1), cheos (×1), qoear (×1), sar (×1), kar (×1), qokaiin (×1)
 - **Rechte Nachbarn (Top 8):** chor (×2), chkar (×1), tchar (×1), okeo (×1), cheam (×1), odain (×1), am (×1), octheol (×1)
@@ -8334,6 +8809,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f34v P.5 (H/C/F/U 4/4, Erstbeleg), f43v P.11 (C/F/G 3/5), f84r P.23 (H/F/V 3/4), f105v, f115r, f115v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B (B-dominant)
 - **Linke Nachbarn (Top 8):** lshaiir (×1), ysheey (×1), shckhy (×1), opair (×1), cheol (×1), cphor (×1)
 - **Rechte Nachbarn (Top 8):** shedy (×1), yteey (×1), oro (×1), karaim (×1), ot (×1), kol (×1)
@@ -8351,6 +8827,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f36r P.2 (H/C/F 3/3, Erstbeleg), f77r X.6 (H/V/U 3/3), f82v P.29 (H/C/F/V 4/4), fRos, f88r, f96v, f105r, f105v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** s (×1), shty (×1), ctheor (×1), lteody (×1), oteedy (×1), al (×1), oto (×1), aiir (×1)
 - **Rechte Nachbarn (Top 8):** shor (×1), chor (×1), kechdy (×1), odam (×1), r (×1)
@@ -8359,7 +8836,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** orchaiin
 - **Hebräische Entsprechung:** אֹרכְּעַיִין
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** or + k- + aiin
 - **Bedeutung:** Licht-wie-Auge
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8368,6 +8845,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f25v P.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** shckhy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -8385,6 +8863,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f45v P.11 (C/F 2/3, Erstbeleg), f88r P2.6 (H/F/L 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** cphol (×1)
 - **Rechte Nachbarn (Top 8):** ytchy (×1), pcheoly (×1)
@@ -8402,6 +8881,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f15v P.2 (H/C/F/U 4/4, Erstbeleg), f24v P.5 (H/C/F/U 4/4), f84r P.23 (H/F/V 3/4), f99r
 - **Zugehörige Regeln:** R2, R43, R55
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** or (×2), tchar (×1), orair (×1)
 - **Rechte Nachbarn (Top 8):** r (×1), ol (×1)
@@ -8419,6 +8899,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26v P.8 (H/C/F/U 4/4, Erstbeleg), f40r P.11 (H/C/F 3/3), f58v P1.10 (H/U 2/2), f72r3, f75v, f79r, f79v, f80r, f82r, f89v1, f101r1, f101v2, f112r, f116r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokes (×1), ykaiin (×1), okaldy (×1), otal (×1), shol (×1), ol (×1), saiin (×1), teol (×1)
 - **Rechte Nachbarn (Top 8):** dal (×1), cholor (×1), qokedy (×1), ctol (×1), okeey (×1), ctheey (×1)
@@ -8436,6 +8917,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.1 (H/C/D/F/U 5/5, Erstbeleg), f4v P.10 (H/C/F/U 4/4), f5v P.2 (H/C/F/U 4/4), f6r, f7r, f8v, f9r, f9v, f15r, f17v, f19v, f20r, f21r, f22r, f22v, f28r, f33r, f36v, f38r, f42r, f48r, f50r, f50v, f51v, f58r, f58v, f66v, f69r, f70v1, f70v2, f71v, f72r1, f72r2, f72r3, f76v, f78v, f79r, f79v, f80r, f80v, f82v, f83r, f83v, f85r1, f85r2, f86v3, f86v5, f86v6, f89v2, f94v, f95r2, f101r1, f103r, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f112r, f112v, f113v, f114r, f114v
 - **Zugehörige Regeln:** R2, R8, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** okaiin (×7), aiin (×6), daiin (×4), otaiin (×4), shedy (×3), qokaiin (×3), chol (×2), or (×2)
 - **Rechte Nachbarn (Top 8):** otal (×7), otain (×5), otaiin (×4), al (×4), shedy (×4), ykaiin (×3), otar (×3), ol (×3)
@@ -8453,6 +8935,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f24v P.2 (H/C/F/U 4/4, Erstbeleg), f25r T.7 (H/C/F 3/3), f113v P.2 (H/F 2/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** otol (×1), dair (×1), aildy (×1), ycheey (×1)
 - **Rechte Nachbarn (Top 8):** otchos (×1), otosy (×1), ar (×1), otaiin (×1)
@@ -8470,6 +8953,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5r P.4 (H/C/F 3/3, Erstbeleg), f16v P.10 (H/C/F 3/3), f34v P.7 (H/F/U 3/4), f40v, f43r, f58v, f72r1, f75r, f75v, f76r, f76v, f78v, f79r, f79v, f80r, f81r, f81v, f82r, f82v, f86v3, f86v5, f95r2, f95v2, f104r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f113r, f113v, f114r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** otaiin (×5), qokain (×3), shedy (×3), otain (×3), oteey (×3), aiin (×3), chckhy (×2), daiin (×2)
 - **Rechte Nachbarn (Top 8):** ar (×6), shedy (×5), okar (×3), otain (×3), otal (×3), chey (×3), chckhy (×2), ytam (×2)
@@ -8487,6 +8971,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.6 (H/F 2/3, Erstbeleg), f9v P.7 (H/C/F/U 4/4), f13v P.9 (H/C/F 3/3), f24r, f26r, f27r, f33r, f33v, f37r, f39r, f39v, f41r, f44r, f44v, f48r, f48v, f50r, f51r, f55r, f57v, f58r, f58v, f66v, f69r, f70r2, f70v1, f70v2, f71r, f71v, f72r2, f73r, f75v, f76r, f78r, f79r, f80r, f80v, f82v, f83r, f83v, f84v, f85r1, f86v5, f86v6, f89v1, f89v2, f93v, f95r2, f95v1, f99v, f100r, f101v2, f103r, f103v, f104r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115v, f116r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** otaiin (×7), daiin (×6), qokaiin (×4), qokedy (×3), otain (×3), qotar (×3), qokal (×3), qokain (×3)
 - **Rechte Nachbarn (Top 8):** chedy (×6), ol (×4), dain (×3), qokal (×3), al (×3), shedy (×3), or (×3), dam (×2)
@@ -8495,7 +8980,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** otalef
 - **Hebräische Entsprechung:** אוֹתאָלֶף
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ot + alef
 - **Bedeutung:** Zeichen des Aleph / Zeichen des Ochsen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8505,6 +8990,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** otalif
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** as (×1)
 
@@ -8521,6 +9007,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f6v P.11 (H/C/D/F/U 5/5, Erstbeleg), f19v P.10 (H/C/F/U 4/4), f22v P.3 (H/C/F/U 4/4), f24r, f33r, f33v, f34v, f43r, f43v, f48v, f51r, f52v, f55v, f58v, f66r, f71v, f72r1, f72r2, f75r, f80v, f85r1, f86v3, f86v5, f88r, f95r2, f103r, f103v, f104v, f105r, f106v, f107r, f107v, f108r, f108v, f111r, f112v, f113r, f114v
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×4), otam (×3), otar (×3), aiin (×2), otal (×2), qokaiin (×2), char (×1), cthor (×1)
 - **Rechte Nachbarn (Top 8):** otam (×3), cthom (×1), sham (×1), cham (×1), ot (×1), oteodar (×1), chotam (×1), olaiin (×1)
@@ -8538,6 +9025,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.1 (H/C/F 3/3, Erstbeleg), f3v P.5 (H/C/D/F/U 5/5), f56r P.1 (H/C/F/U 4/4), f68r3
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×1), ychear (×1), daiir (×1)
 - **Rechte Nachbarn (Top 8):** ypchaiin (×1), chor (×1), chchsty (×1)
@@ -8555,6 +9043,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.7 (H/C/D/F/U 5/5, Erstbeleg), f6r (P.1, P.4), f70v2 R3.1 (H/U 2/3), f89r1, f113v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** tchor (×1), chopchol (×1), chocthy (×1), otalal (×1), ykchdy (×1), lcheol (×1), shody (×1)
 - **Rechte Nachbarn (Top 8):** chor (×1), yaiir (×1), chokain (×1), ol (×1)
@@ -8572,6 +9061,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v (P.5, P.13, Erstbeleg), f45r P.6 (H/C/F 3/3), f79r P.11 (H/C/F/V 4/4), f89v1, f113v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dar (×1), kchor (×1), dshdy (×1), chody (×1)
 - **Rechte Nachbarn (Top 8):** etaiin (×1), oky (×1), okchar (×1), shek (×1), or (×1)
@@ -8589,6 +9079,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18v P.1 (H/C/F/U 4/4, Erstbeleg), f72r1 S2.3 (H/K/V 3/3), f93v P.1 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** ytshy (×1), opchy (×1)
 - **Rechte Nachbarn (Top 8):** dchal (×1), or (×1)
@@ -8606,6 +9097,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1v P.9 (H/C/F 3/3, Erstbeleg), f14r P.7 (H/C/F 3/3), f15r P.13 (H/C/F/U 4/4), f32r, f47r, f53r, f70r1, f96r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** dchor (×1), shy (×1), tchey (×1), qokchod (×1), oty (×1), tesaiin (×1)
 - **Rechte Nachbarn (Top 8):** dar (×3), dain (×1), kchy (×1), r (×1), keey (×1), tchy (×1), qot (×1), lkaiin (×1)
@@ -8623,6 +9115,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.9 (H/C/F 3/3, Erstbeleg), f14r P.9 (H/C/F 3/3), f48v P.2 (H/F/U 3/4), f57v, f68r3, f71v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sheoldam (×1), chody (×1), tedy (×1), otadal (×1)
 - **Rechte Nachbarn (Top 8):** ol (×1), qotchy (×1), ytchdy (×1), xx (×1), chokchy (×1)
@@ -8640,6 +9133,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P2.8 (H/C/F/N/U 5/5, Erstbeleg), f3r P.7 (H/C/F 3/3), f4r P.3 (H/C/F 3/3), f5v, f7r, f9r, f13r, f13v, f15v, f17r, f19v, f23r, f23v, f24v, f28r, f32r, f32v, f37r, f42r, f44r, f44v, f47v, f52r, f56v, f68v3, f85r1, f88r, f89r2, f90r1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** dor (×2), daiin (×2), okchoy (×1), cheotol (×1), chol (×1), dsholdy (×1), qopchy (×1), chodal (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×3), chol (×2), chal (×2), ol (×2), chocthy (×1), qodaiin (×1), dain (×1), ot (×1)
@@ -8648,7 +9142,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** otchom
 - **Hebräische Entsprechung:** אוֹת+חֹם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ot + chom
 - **Bedeutung:** Zeichen der Wärme
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8657,6 +9151,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.15 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** chom (×1)
 - **Rechte Nachbarn (Top 8):** oporar (×1)
@@ -8674,6 +9169,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.6 (H/C/F/U 4/4, Erstbeleg), f3r P.19 (H/C/F 3/3), f5v P.3 (H/C/F/U 4/4), f7r, f11v, f13r, f15r, f15v, f16v, f23v, f28r, f35r, f56r, f72r1, f99r, f104r
 - **Zugehörige Regeln:** R2, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), chkoldy (×1), ytchy (×1), pchraiin (×1), oldal (×1), otchor (×1), qotchy (×1), kchol (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×2), chan (×1), ol (×1), choaiin (×1), dy (×1), qokchor (×1), chor (×1), chpchol (×1)
@@ -8691,6 +9187,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2v P.3 (H/C/F/U 4/4, Erstbeleg), f5r P.3 (H/C/F 3/3), f6v P.1 (H/C/D/F/U 5/5), f7r, f9v, f10r, f13v, f14v, f15v, f17r, f18v, f19r, f19v, f20r, f20v, f21v, f22r, f22v, f23r, f27v, f32v, f44r, f44v, f56r, f58r, f68v1, f69v, f70v2, f71v, f72r3, f76r, f76v, f84r, f85r1, fRos, f94v, f103r, f104r, f105v, f107r
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** cthy (×2), ol (×2), otar (×2), char (×1), kchey (×1), dain (×1), qotor (×1), chtoiin (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×3), tchy (×3), chor (×1), qotchody (×1), cheody (×1), cthod (×1), kchod (×1), octhos (×1)
@@ -8708,6 +9205,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f3r P.16 (H/C/F 3/3), f17v P.15 (H/C/F 3/3), f31v, f34r, f38v, f39r, f41v, f43r, f43v, f47v, f48r, f68v1, f68v3, f69v, f70r2, f72r3, f76v, f81r, f84v, f88v, f90v1, f93r, f99v, f100r, f101r1, f102r1, f102v1, f103r, f104r, f105r, f106v, f111r, f112v, f113r, f113v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), qokain (×2), otairin (×1), otor (×1), kor (×1), shotol (×1), old (×1), yteody (×1)
 - **Rechte Nachbarn (Top 8):** okan (×1), chol (×1), ain (×1), chekey (×1), okeey (×1), cholkal (×1), qokal (×1), ytedy (×1)
@@ -8716,7 +9214,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** otly
 - **Hebräische Entsprechung:** אוֹתלֵ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ot + -l
 - **Bedeutung:** Zeichen zu/für
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8725,6 +9223,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16r P1.2 (H/C 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** ychykchy (×1)
 - **Rechte Nachbarn (Top 8):** kol (×1)
@@ -8742,6 +9241,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f69r C.9 (H/U/V 3/3, Erstbeleg), f72r2 S1.16 (H/K 2/3)
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** —
 
@@ -8758,6 +9258,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4v P.8 (H/C/F/U 4/4, Erstbeleg), f10r P.10 (H/C/F 3/3), f16v P.12 (H/C/F 3/3), f17v, f20v, f21r, f23v, f25r, f28r, f33r, f39v, f40r, f45v, f50v, f65v, f67r1, f68r1, f70v1, f71v, f72r1, f85r1, f86v4, f88r, f89v1, f93r, f94v, f99v, f104v, f105v, f106v, f107r, f113v, f116r
 - **Zugehörige Regeln:** R2, R29, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sho (×2), oqotar (×1), yky (×1), cheo (×1), folchol (×1), fchokshy (×1), oksho (×1), qokaldy (×1)
 - **Rechte Nachbarn (Top 8):** chy (×2), cthory (×1), cfhy (×1), chody (×1), oteol (×1), cheeor (×1), shol (×1), sheol (×1)
@@ -8766,7 +9267,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** otosy
 - **Hebräische Entsprechung:** אֹתאֹשׂיְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ot + o- + s + -y
 - **Bedeutung:** Zeichen-Scheol-gleich-er
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8775,6 +9276,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f25r T.7 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** otaiir (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -8792,6 +9294,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v P.1 (H/C/F/U 4/4, Erstbeleg), f18r P.2 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** qopchy (×1)
 - **Rechte Nachbarn (Top 8):** dy (×1), qokchol (×1)
@@ -8800,7 +9303,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** otshor
 - **Hebräische Entsprechung:** אוֹתשׁאוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ot + shor
 - **Bedeutung:** das Zeichen des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8809,6 +9312,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f23v P.6 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** olsar (×1)
@@ -8817,7 +9321,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** otytchy
 - **Hebräische Entsprechung:** אוֹתיְתְּכְּהִי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** ot + y- + t- + k- + chy
 - **Bedeutung:** das Zeichen er-wird-Blässe-zeigen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8826,6 +9330,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f19r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** daiin (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1)
@@ -8843,6 +9348,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10r P.1 (H/C/F 3/3, Erstbeleg), f17v P.1 (H/C/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chorchy (×1)
 - **Rechte Nachbarn (Top 8):** chopchal (×1), chor (×1)
@@ -8860,6 +9366,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.10 (H/C/F/U 4/4, Erstbeleg), f27r P.7 (H/F/U 3/4), f103r P.1 (H/F/U 3/4)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kchey (×1), kcheol (×1), ytechy (×1)
 - **Rechte Nachbarn (Top 8):** cpharom (×1), schey (×1), otey (×1)
@@ -8868,7 +9375,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** pocheody
 - **Hebräische Entsprechung:** פְּחֹדִּי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** pcho + -dy
 - **Bedeutung:** des Atemwegs
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8877,6 +9384,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16r P1.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** qopchey (×1)
@@ -8894,6 +9402,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r (P.6, P.10, P.12, Erstbeleg), f8v P.1 (H/C/F/U 4/4), f9r P.9 (H/C/F 3/3), f15r, f16r, f16v, f21r, f22v, f26r, f26v, f31r, f31v, f33r, f34r, f37v, f39r, f39v, f40r, f40v, f42v, f43r, f47v, f51v, f52v, f55r, f56v, f57v, f58r, f58v, f66r, f72v1, f75r, f75v, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f85r1, f86v3, f86v6, f87r, f87v, f88r, f88v, f89r1, f89r2, f89v1, f90r2, f90v2, f94r, f99v, f103r, f103v, f104r, f105r, f105v, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f114r, f115r, f115v
 - **Zugehörige Regeln:** R8, R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** qoky (×5), chckhy (×3), sy (×2), oteey (×2), qokeedy (×2), qokaiin (×2), cheol (×2), cho (×2)
 - **Rechte Nachbarn (Top 8):** shedy (×4), or (×4), ol (×4), chey (×4), shey (×4), chedy (×3), chcphy (×2), ar (×2)
@@ -8902,7 +9411,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** saraiir
 - **Hebräische Entsprechung:** שַׂראִיר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** sar + ir
 - **Bedeutung:** Arzt des Leuchtenden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8911,6 +9420,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f26v P.2 (H/C/F 3/4, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** B
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chekedy (×1)
@@ -8928,6 +9438,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f42v P.14 (H/C/F 3/3, Erstbeleg), f86v6 P.10 (H/F 2/2), f106v P.16 (H/T/C/F 4/4)
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** choly (×1)
 - **Rechte Nachbarn (Top 8):** ar (×1), ykaiin (×1), okeor (×1)
@@ -8945,6 +9456,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.1 (H/C/F 3/3, Erstbeleg), f26v P.2 (C/F/U 3/4), f47v (P.1, P.5), f68v2, f71r, f89v2, f90r1, f99v
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sary (×2), odaiin (×1), otedy (×1), sal (×1), sy (×1), chokeey (×1), otosey (×1), oteotey (×1)
 - **Rechte Nachbarn (Top 8):** sary (×2), shor (×1), etedy (×1), okoral (×1), yteos (×1), okar (×1)
@@ -8962,6 +9474,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f7v P.6 (H/F/U 3/4, Erstbeleg), f48r P.1 (H/C 2/3), f66r R.7 (H/F 2/3), f70r2, f113r
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** sheod (×1), dal (×1), okaiin (×1), sheedal (×1), sheody (×1)
 - **Rechte Nachbarn (Top 8):** shodaiin (×1), sheokeol (×1), choar (×1), qoteoar (×1)
@@ -8970,7 +9483,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** sheoldam
 - **Hebräische Entsprechung:** שְׁאוֹלדָּם
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** sheol + dam
 - **Bedeutung:** tödlicher Blutverlust
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8979,6 +9492,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r P.9 (H/F 2/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** or (×1)
 - **Rechte Nachbarn (Top 8):** otchody (×1)
@@ -8996,6 +9510,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f41v P.3 (H/F/U 3/4, Erstbeleg), f58v P1.7 (H/U 2/2)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokol (×1), qokalor (×1)
 - **Rechte Nachbarn (Top 8):** oteor (×1)
@@ -9013,6 +9528,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f58v P2.22 (H/U 2/2, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** pchshy (×1), okeedy (×1)
 - **Rechte Nachbarn (Top 8):** shopolchedy (×1), cheor (×1)
@@ -9030,6 +9546,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.24 (H/C/F/N 4/5, Erstbeleg), f36v P.1 (H/C/F 3/3), f70r2 P.4 (H/F/U/V 4/4), f113r
 - **Zugehörige Regeln:** R2, R8, R30, R40, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** kaiin (×1), qoforom (×1), okeey (×1), olkeedy (×1)
 - **Rechte Nachbarn (Top 8):** okol (×1), tchey (×1), ckhhey (×1), cheeody (×1)
@@ -9047,6 +9564,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.8 (H/F 2/3, Erstbeleg), f102r2 P.2 (H/F/U 3/3), f104v P.28 (H/F 2/2)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** s (×1), olaiin (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×1), qokol (×1), lsair (×1)
@@ -9055,7 +9573,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** shockho
 - **Hebräische Entsprechung:** שׁוֹ+כְּ+הוֹ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** sho + k- + ho
 - **Bedeutung:** Scheol wie er / wie das Scheol davon
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9064,6 +9582,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3v P.11 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** sho (×1)
 - **Rechte Nachbarn (Top 8):** ckhy (×1)
@@ -9081,6 +9600,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f15r P.8 (H/F/U 3/4, Erstbeleg), f16r P2.5 (H/F 2/3), f20v P.7 (H/C/F/U 4/4), f25r, f28r, f29r, f54v, f68v2, f99v, f102r1, f107v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ykch (×1), dchckhy (×1), shockhy (×1), chokshy (×1), cheol (×1), psheody (×1), dy (×1), okol (×1)
 - **Rechte Nachbarn (Top 8):** tol (×1), opchy (×1), sho (×1), ytchey (×1), otoldy (×1), shor (×1), qodaiin (×1), ykeody (×1)
@@ -9098,6 +9618,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f10v (P.4, P.6, Erstbeleg), f14r P.1 (H/C/F 3/3), f20r P.12 (H/C/F 3/3), f28v, f85r1
 - **Zugehörige Regeln:** R2, R8, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qotchytor (×1), chopol (×1), chkaiin (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×2), chor (×1), cheody (×1), qotchey (×1), qokar (×1)
@@ -9115,6 +9636,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f58r P.35 (H/F 2/2, Erstbeleg), f108r P.21 (H/T/F 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** skaiin (×1), oteodaiin (×1), dalar (×1), shedy (×1)
 - **Rechte Nachbarn (Top 8):** chockhy (×1), otey (×1), dy (×1), keedy (×1)
@@ -9132,6 +9654,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f4v P.6 (H/C/F/U 4/4, Erstbeleg), f8r P1.3 (H/C/F 3/3), f29r P.7 (H/C/F/U 4/4), f54r, f58v, f68r1, f113r, f115v
 - **Zugehörige Regeln:** R2, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** ytchoy (×1), chodaiin (×1), chol (×1), ockhol (×1), tol (×1), otchdy (×1), opchepy (×1)
 - **Rechte Nachbarn (Top 8):** cphody (×1), chor (×1), qokaiin (×1), kol (×1), opaiin (×1), chteey (×1), shckhey (×1)
@@ -9140,7 +9663,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** sholo
 - **Hebräische Entsprechung:** שְׁאוֹלוֹ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** sho + -lo
 - **Bedeutung:** Scheol für ihn
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9149,6 +9672,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f16v P.8 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** chor (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -9166,6 +9690,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f20r P.5 (H/F 2/3, Erstbeleg), f30v P.1 (H/C/F 3/3), f35r P.7 (H/C/F 3/3), f106r, f113r
 - **Zugehörige Regeln:** R2, R8, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** opchey (×1), cthscthain (×1), qokeey (×1), otar (×1)
 - **Rechte Nachbarn (Top 8):** r (×1), chocthey (×1), tchor (×1), qokaiin (×1), chckhy (×1)
@@ -9183,6 +9708,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f29v P.4 (H/C/F/U 4/4, Erstbeleg), f42r P2.13 (H/C/F 3/3), f68v2 P.1 (H/F/U 3/3)
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** cthshot (×1), shol (×1), shdy (×1)
 - **Rechte Nachbarn (Top 8):** sho (×1), shol (×1), ytchy (×1)
@@ -9191,7 +9717,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** shotoly
 - **Hebräische Entsprechung:** שׁוֹ+תֹּל+יְ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** sho + tol + -y
 - **Bedeutung:** der Scheol (dem Tod) verfallen / daran hängend
 - **Linguistischer Kontext:** Neusegmentierung infolge tol-Wurzelentscheidung; deutlichere Bedeutungsverschiebung als bei otol/qotol, entsprechend vorläufig
@@ -9200,6 +9726,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.13 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** chkoldy (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -9217,6 +9744,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f14r (P.9, P.10, Erstbeleg), f15r P.12 (H/C/F/U 4/4), f22v P.4 (H/C/F/U 4/4), f29v, f30v, f58r, f72v1
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** sy (×1), chod (×1), shor (×1), otchaiin (×1), shan (×1), dain (×1), otaly (×1), oto (×1)
 - **Rechte Nachbarn (Top 8):** dy (×1), chody (×1), qoky (×1), chshy (×1), chkol (×1), s (×1), otey (×1)
@@ -9225,7 +9753,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** sotchaiin
 - **Hebräische Entsprechung:** שׁאוֹתכְּעַיִן
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** sho + ot + k- + aiin
 - **Bedeutung:** das Zeichen dem Auge gleich
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9234,6 +9762,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f18r P.11 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2, R8, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** chokchy (×1)
@@ -9242,7 +9771,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** sholol
 - **Hebräische Entsprechung:** שׁוֹלעַל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** shol + ol
 - **Bedeutung:** Scheol über [etwas]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9251,6 +9780,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f23v P.4 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dair (×1)
 - **Rechte Nachbarn (Top 8):** oldal (×1)
@@ -9259,7 +9789,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** sholor
 - **Hebräische Entsprechung:** שׁוֹלאֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** shol + or
 - **Bedeutung:** Scheol-Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9268,6 +9798,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f17v P.21 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** sheor (×1)
 - **Rechte Nachbarn (Top 8):** or (×1)
@@ -9285,6 +9816,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f37v P.12 (H/C 2/3, Erstbeleg), f42r P3.16 (H/C/F/G 4/4), f58r P.1 (H/F 2/2), f58v
 - **Zugehörige Regeln:** R2, R43
 - **Konfidenz-Bewertung:** 3
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×1), olchy (×1), chofchol (×1), qotaiin (×1)
 - **Rechte Nachbarn (Top 8):** sheaiin (×1), otaly (×1), qotaiin (×1)
@@ -9293,7 +9825,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** aiior
 - **Hebräische Entsprechung:** עַיִאוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** aiin + y + or
 - **Bedeutung:** Auge des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9302,6 +9834,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** —
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 1
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Linke Nachbarn (Top 8):** ol (×1)
 - **Rechte Nachbarn (Top 8):** oloro (×1)
 
@@ -9318,6 +9851,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f25r P.3 (H/C/F 3/3, Erstbeleg), f25v P.6 (H/C/F 3/3), f27r P.2 (C/F/U 3/4), f28v, f29v, f30r, f42r, f45r, f49v, f53r, f80v, f103r, f106v, f107r, f107v, f114r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×2), dy (×2), s (×1), cho (×1), chan (×1), tochon (×1), qor (×1), chotar (×1)
 - **Rechte Nachbarn (Top 8):** shol (×2), qokain (×2), daiin (×1), dein (×1), deeaiir (×1), cthor (×1), shan (×1), cthorchy (×1)
@@ -9336,6 +9870,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Aliase:** kal
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chor (×2), odal (×2), otchol (×2), qokain (×2), qokaiin (×2), qokeey (×2), okal (×1), cheeotaiin (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×2), chedy (×2), cham (×1), dy (×1), otchm (×1), chaiin (×1), ykal (×1), qopaiim (×1)
@@ -9353,6 +9888,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f8v P.4 (H/C/F/U 4/4, Erstbeleg), f27r P.1 (H/C/F/U 4/4), f42r P2.9 (H/F 2/2), f58r, f83r, f103v
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** daiin (×1), shod (×1), ety (×1), otaiin (×1), chedy (×1), oraiin (×1)
 - **Rechte Nachbarn (Top 8):** oteory (×1)
@@ -9361,7 +9897,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** chodl
 - **Hebräische Entsprechung:** חֹדֵל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** chodl (Part. von חדל)
 - **Bedeutung:** der Aufhörende / der Sterbende
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9370,6 +9906,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f11r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** dy (×1)
 - **Rechte Nachbarn (Top 8):** daiin (×1)
@@ -9387,6 +9924,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r (P2.8–P4.23, ×6, Erstbeleg), f2r P.9 (H/C/F 3/3), f3v P.14 (H/C/F/U 4/4), f5v, f7r, f7v, f8r, f8v, f10r, f10v, f11r, f11v, f13v, f14r, f15r, f17v, f22r, f23r, f23v, f27r, f28v, f29v, f30v, f32r, f32v, f33v, f35r, f35v, f36r, f37r, f37v, f38r, f38v, f39v, f40r, f42r, f42v, f45r, f45v, f47r, f47v, f48r, f48v, f49v, f53r, f55r, f56v, f67r1, f67r2, f68v1, f75r, f75v, f76r, f78r, f78v, f79v, f80r, f80v, f81r, f81v, f82r, f82v, f83r, f83v, f84r, f84v, f86v4, f87v, f88v, f89r1, f89v1, f89v2, f93r, f95v2, f101v2, f102r1, f107v, f108r, f108v, f111r, f111v, f112v, f114r
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB
 - **Linke Nachbarn (Top 8):** daiin (×8), chol (×5), ol (×4), cheo (×4), chey (×3), dy (×3), otal (×3), qokal (×3)
 - **Rechte Nachbarn (Top 8):** chey (×9), daiin (×6), chedy (×6), al (×4), ol (×4), ar (×3), chckhy (×3), chol (×3)
@@ -9404,6 +9942,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f3r (P.7, P.8, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** shom (×1), oky (×1), okeey (×1)
 - **Rechte Nachbarn (Top 8):** —
@@ -9421,6 +9960,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P1.2 (H/C/N/U 4/5, Erstbeleg), f2r (P.5, P.7, P.11), f11v P.1 (H/C/F/U 4/4), f16v, f27r, f32r, f35v, f36r, f42v, f49v, f86v4, f89r1, f95r1
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chol (×2), cthar (×1), okain (×1), ytchaiin (×1), shan (×1), cphar (×1), ytchy (×1), cthy (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×1), ytchaiin (×1), olsaiin (×1), y (×1), dain (×1), ol (×1)
@@ -9429,7 +9969,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** darchor
 - **Hebräische Entsprechung:** דַּרְכּוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** dar + chor
 - **Bedeutung:** sein Krankheitsverlauf
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9438,6 +9978,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f5v P.3 (H/C/F/U 4/4, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** qo (×1)
 - **Rechte Nachbarn (Top 8):** do (×1)
@@ -9455,6 +9996,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9v P.9 (H/C/F/U 4/4, Erstbeleg), f18r P.8 (H/C/F 3/3), f29v P.2 (H/C/F/U 4/4), f32r, f43v, f45r, f48v, f55v, f66r, f67v1, f68r1, f69r, f70r1, f75v, f77r, f77v, f88r, f111r, f114r, f114v, f115v
 - **Zugehörige Regeln:** R19, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** qokal (×2), chyty (×1), okaldy (×1), ytchor (×1), dytchor (×1), ody (×1), kol (×1), dal (×1)
 - **Rechte Nachbarn (Top 8):** ytoldy (×1), taros (×1), okees (×1), dar (×1), otor (×1), dalo (×1), qotal (×1), dary (×1)
@@ -9463,7 +10005,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** dydyd
 - **Hebräische Entsprechung:** דִּידִּידִּי
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** dy + dy + dy
 - **Bedeutung:** dreifacher Relativpartikel
 - **Linguistischer Kontext:** Emphase
@@ -9472,6 +10014,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.17 (H/F/N/U 4/5, Erstbeleg)
 - **Zugehörige Regeln:** R25
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** pshol (×1)
 - **Rechte Nachbarn (Top 8):** cthy (×1)
@@ -9489,6 +10032,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f42r P1.5 (H/C/F 3/3, Erstbeleg), f75r P.1 (H/C/F 3/4), f78r P.24 (H/C/F/V 4/4), fRos, f95r2, f104r, f105r
 - **Zugehörige Regeln:** R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** chy (×1), kchedy (×1), shey (×1), qopchdy (×1), cheokeey (×1), cheol (×1), okchdy (×1)
 - **Rechte Nachbarn (Top 8):** okeey (×1), or (×1), opair (×1), drain (×1)
@@ -9506,6 +10050,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P4.26 (H/C/F/N/U 5/5, Erstbeleg), f4v P.12 (H/C/F/U 4/4), f5r P.7 (H/C/F 3/3), f7r, f21r, f27r, f30r, f31r, f33v, f38v, f47r, f55v, f56r, f58r, f58v, f67r1, f67v1, f68v1, f71v, f75v, f76r, f79r, f80r, f89r2, f90v1, f99r, f100r, f101v2, f102v2, f103r, f103v, f105r, f106v, f107v, f108r, f111r, f112r, f113v, f115r, f115v
 - **Zugehörige Regeln:** R19, R40, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (B-dominant)
 - **Linke Nachbarn (Top 8):** chey (×5), ol (×4), shol (×2), al (×2), dchey (×2), chol (×2), okeey (×2), ar (×2)
 - **Rechte Nachbarn (Top 8):** qokeey (×3), qokain (×3), dal (×2), daiin (×2), keey (×1), shar (×1), cheo (×1), choty (×1)
@@ -9514,7 +10059,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** pysaiinor
 - **Hebräische Entsprechung:** פִּישׂעַיִןאוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** pi + s- + aiin + or
 - **Bedeutung:** Mund gleich dem Auge des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9523,6 +10068,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f22v P.1 (H/F/U 3/4, Erstbeleg)
 - **Zugehörige Regeln:** R2, R41
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** ofchar (×1)
@@ -9540,6 +10086,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f2r P.5 (H/C/F 3/3, Erstbeleg), f3r P.18 (H/C/F 3/3), f4v P.13 (H/C/F/U 4/4), f5r, f7v, f32r, f49v, f53v, f68v3, f85r2, f90v2, f93r, f93v, f104v, f106r, f107v, f113r, f114r
 - **Zugehörige Regeln:** R2, R30, R43
 - **Konfidenz-Bewertung:** 5
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** al (×1), pcheoldom (×1), chokody (×1), daiin (×1), sheodaiin (×1), shol (×1), todaiin (×1), sheor (×1)
 - **Rechte Nachbarn (Top 8):** chol (×1), qopchor (×1), qoty (×1), oksholshol (×1), chtol (×1), qotchar (×1), qotea (×1), chetshedy (×1)
@@ -9557,6 +10104,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f1r P3.12 (H/C/F/N/U 5/5, Erstbeleg), f86v3 P4.6 (H/U 2/2), f89v1 P1.7 (H/L 2/3), f108v
 - **Zugehörige Regeln:** R2, R30, R40, R41, R43
 - **Konfidenz-Bewertung:** 4
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** AB (A-dominant)
 - **Linke Nachbarn (Top 8):** okan (×1), aiin (×1), ol (×1), ctheos (×1)
 - **Rechte Nachbarn (Top 8):** sckhey (×1), shor (×1), qokar (×1), qokeeam (×1), cheal (×1)
@@ -9565,7 +10113,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** shorodo
 - **Hebräische Entsprechung:** שׁוֹרעוֹדוֹ
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** shor + odo
 - **Bedeutung:** das Zeichen besteht fort
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9574,6 +10122,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13r P.5 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** shy (×1)
@@ -9582,7 +10131,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** shydal
 - **Hebräische Entsprechung:** שֵׁידַּל
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** shy + dal
 - **Bedeutung:** die Gabe der Schwäche
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9591,6 +10140,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f9r P.6 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** —
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** sy (×1)
 - **Rechte Nachbarn (Top 8):** chdy (×1)
@@ -9599,7 +10149,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **Wort (EVA-Transkription):** torshor
 - **Hebräische Entsprechung:** תֹּרשׁוֹר
-- **Typ:** Ableitung
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
 - **Morphologie:** tor + shor
 - **Bedeutung:** Jahreszeit-Zeichen / saisonaler Eintrag
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9608,6 +10158,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 - **Folio-Referenz:** f13r P.1 (H/C/F 3/3, Erstbeleg)
 - **Zugehörige Regeln:** R2
 - **Konfidenz-Bewertung:** 2
+- **Lesungsstatus:** ungetestet (keine Kontrolle bestanden, OP15)
 - **Korpus:** A
 - **Linke Nachbarn (Top 8):** —
 - **Rechte Nachbarn (Top 8):** opchy (×1)
@@ -9692,28 +10243,28 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 - **EVA-Präfix:** p-
 - **Hebräisch:** פְּ
-- **Funktion:** Pe-Präfix (Nominalkonstrukt), zusätzlich OP-A-Randallograph-Kandidat
+- **Funktion:** Pe-Präfix (Nominalkonstrukt), OP-A-Randallograph-Kandidat: 71,0 % zeileninitial
 - **Beispiel (EVA):** pchedal
 - **Beispiel (Hebräisch):** פְּכֶּדַּל
-- **Konfidenz-Bewertung:** 3
+- **Konfidenz-Bewertung:** 2
 
 ### Grammatik-Präfix: y-
 
 - **EVA-Präfix:** y-
 - **Hebräisch:** יְ
-- **Funktion:** Imperfekt 3. Pers. Sg. Mask.
+- **Funktion:** Imperfekt 3. Pers. Sg. Mask. (R3, Kandidat), OP-A-Randallograph-Kandidat: 38,7 % zeileninitial
 - **Beispiel (EVA):** yshdal
 - **Beispiel (Hebräisch):** יְשַׁדַּל
-- **Konfidenz-Bewertung:** 4
+- **Konfidenz-Bewertung:** 2
 
 ### Grammatik-Präfix: t-
 
 - **EVA-Präfix:** t-
 - **Hebräisch:** תָּ
-- **Funktion:** Imperfekt 3. Pers. Sg. Fem. / 2. Pers.
+- **Funktion:** Imperfekt 3. Pers. Sg. Fem. / 2. Pers. (R4, Kandidat), OP-A-Randallograph-Kandidat: 41,7 % zeileninitial
 - **Beispiel (EVA):** taiir
 - **Beispiel (Hebräisch):** תָּאִיר
-- **Konfidenz-Bewertung:** 4
+- **Konfidenz-Bewertung:** 2
 
 ### Grammatik-Präfix: sh-/she-
 
@@ -9881,12 +10432,12 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 ## VI. Grammatikregeln
 
-60 Regeln gesamt: **48 validiert** (≥ 2 unabhängige Belege) + **12 Kandidaten** · 7 Regeln ★★★★★ · Verhältnis 4,00:1 (Ziel ≥ 1,5:1)
+60 Regeln gesamt: **46 belegt** (≥ 2 unabhängige Korpusbelege; das belegt die Verteilung, nicht die Deutung) + **14 Kandidaten** · 6 Regeln ★★★★★ · Verhältnis 3,29:1 (Ziel ≥ 1,5:1)
 
 ### Regel R1
 
 - **Regel-ID:** R1
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** qo- = וְ (Vav conjunctive), nur Sprache B in Quires A+B
 - **Formale Syntax und Bedingung:** ^qo- (Verbundpräfix) im Regelfall ausschließlich in Spr. B; Spr. A Quire A: im Regelfall absent (f1r 0/260 Tokens); f2r Frühbefund → s. §E + R33; Gilt mit vollem Geltungsbereich nur für Quires A+B; s. R33 (emergierend), R47 (vollständig), R59 (isoliertes qo-Einzeltoken auch in Spr. A)
 - **Empirische Evidenz:** f1r: 0 qo-Token in 214 Token (Spr. A): Negativbeleg · f26r: 11 von 89 Token qo-initial (z. B. qoy, qokedy, qokeedy, qoteedar) · f26v: 10 von 90 Token qo-initial (z. B. qodary, qopy, qokedy, qoteedy) · f31r: 18 von 102 Token qo-initial (z. B. qofchedy, qokeefcy, qokees, qokeey) · f31v: 4 von 108 Token qo-initial (z. B. qotol, qokedy, qop, qoear) · f33r: 7 von 71 Token qo-initial (z. B. qofockhdy, qokar, qokaldy, qotar) · f33v: 1 von 109 Token qo-initial (z. B. qokar) · f34r: 13 von 144 Token qo-initial (z. B. qotedy, qotol, qoteedy, qokedy) · f34v: 10 von 116 Token qo-initial (z. B. qopchdy, qokchy, qokedar, qoldar) · f39r: 14 von 155 Token qo-initial (z. B. qokedy, qolain, qokalchdy, qokeedar) · f39v: 8 von 144 Token qo-initial (z. B. qoty, qokaiin, qokedy, qoy) · f40r: 8 von 97 Token qo-initial (z. B. qoky, qokar, qokal, qokol) · f40v: 16 von 101 Token qo-initial (z. B. qokaiin, qoeedaiin, qokol, qokedy) · f41r: 19 von 100 Token qo-initial (z. B. qotcheedy, qokeed, qokedy, qok) · f41v: 8 von 68 Token qo-initial (z. B. qofcheepy, qotal, qokeody, qokeedy) · f43r: 16 von 155 Token qo-initial (z. B. qotydy, qotaly, qotody, qotar) · f43v: 11 von 149 Token qo-initial (z. B. qot, qocthedy, qokar, qokchedy) · f46r: 14 von 163 Token qo-initial (z. B. qotedy, qoteol, qoor, qokol) · f46v: 8 von 110 Token qo-initial (z. B. qokedy, qokar, qoty, qotedy) · f48r: 8 von 90 Token qo-initial (z. B. qotedy, qoteo, qotar, qokdy) · f48v · f50r · f50v · f55r · f55v · f57r · f57v · f66r · f66v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
@@ -9896,7 +10447,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R2
 
 - **Regel-ID:** R2
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **o-Positionsdetermination**
 - **Formale Syntax und Bedingung:** ^o → עַ (Ayin, konsonantisch), ausnahmslos; [wortintern]o → ֹ (Ḥolam, Vokalmarker), ausnahmslos; Kein Ermessensspielraum (vgl. Mater lectionis: positionell Konsonant _oder_ Vokalmarker)
 - **Empirische Evidenz:** f1r: ^o: 30 Token (z. B. or, ooiin, oteey); o wortintern: 87 Token (z. B. shol, shory, kor) · f1v: ^o: 11 Token (z. B. ol, oltchey, or); o wortintern: 55 Token (z. B. dcho, lkody, okodar) · f2r: ^o: 5 Token (z. B. otchal, otochor, olsheey); o wortintern: 39 Token (z. B. ypchol, ckholsy, dorchory) · f2v: ^o: 4 Token (z. B. otaiin, odain, otchy); o wortintern: 37 Token (z. B. kooiin, cheo, pchor) · f3r: ^o: 22 Token (z. B. ochor, otal, otchol); o wortintern: 78 Token (z. B. tsheos, qopal, chol) · f3v: ^o: 15 Token (z. B. oly, okchor, okor); o wortintern: 41 Token (z. B. koaiin, cphor, qotoy) · f4r: ^o: 4 Token (z. B. ol, otchol, okaiin); o wortintern: 32 Token (z. B. kodalchy, sheol, qotey) · f4v: ^o: 10 Token (z. B. ol, o, otoiin); o wortintern: 55 Token (z. B. pchooiin, ksheo, kchoy) · f5r: ^o: 11 Token (z. B. oaiin, oar, olsy); o wortintern: 30 Token (z. B. kshody, fchoy, chkoy) · f5v: ^o: 6 Token (z. B. otaiin, otchor, otol); o wortintern: 31 Token (z. B. kocheor, chor, pshod) · f6r: ^o: 14 Token (z. B. otcham, os, okoiin); o wortintern: 39 Token (z. B. foar, shol, cholor) · f6v: ^o: 19 Token (z. B. otchy, oees, odaiin); o wortintern: 57 Token (z. B. koary, qoar, shor) · f7r: ^o: 9 Token (z. B. otchy, oeeees, odaiin); o wortintern: 37 Token (z. B. fchodaiin, shopchey, qko) · f7v: ^o: 8 Token (z. B. otshol, ol, oeear); o wortintern: 41 Token (z. B. polyshy, tchody, qopchy) · f8r: ^o: 11 Token (z. B. otshal, okche, okchey); o wortintern: 68 Token (z. B. pshol, chor, chopy) · f8v: ^o: 14 Token (z. B. otol, opcheaiin, opydaiin); o wortintern: 53 Token (z. B. cthod, soocth, sol) · f9r: ^o: 17 Token (z. B. orchey, odaiin, oykeey); o wortintern: 39 Token (z. B. tydlo, choly, cthor) · f9v: ^o: 14 Token (z. B. oporody, opy, oty); o wortintern: 40 Token (z. B. fochor, oporody, shor) · f10r: ^o: 14 Token (z. B. octhody, os, otytchol); o wortintern: 45 Token (z. B. pchocthy, shor, octhody) · f10v: ^o: 2 Token (z. B. otydy, olty); o wortintern: 27 Token (z. B. sheo, qoty, cthor) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r · f116v
@@ -9906,27 +10457,27 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R3
 
 - **Regel-ID:** R3
-- **Status:** Validiert
+- **Status:** Kandidat
 - **Name / Fokus:** y-initiale Wörter = Imperfekt 3. Sg. Mask.
 - **Formale Syntax und Bedingung:** ^y → Yiqtol 3. Sg. Mask.
-- **Empirische Evidenz:** f1r: P1.1: ykal (5/5); P1.3: ykaiin (5/5); P2.8: yshey (4/5); P3.17: ycho (5/5); P3.18: yto (5/5); P4.25: ycheey (4/5); P3.11: ydain (5/5) · f9v: P.3: ykaiin (4/4) · f14r: P.8: ykaiin (3/3) · f14v: P.1: ydain (3/4) · f16r: P2.8: ydain (3/3) · f17v: P.2: ycheey (3/3) · f19v: P.6a: ycho (4/4) · f20v: P.2: ykaiin (4/4) · f22r: P.13: ykal (2/3) · f22v: P.2: ykaiin (4/4) · f23r: P.3: ykaiin (2/3) · f23v: P.3: ycho (4/4) · f29v: P.7: ykaiin (4/4) · f31v: P.8: ykaiin (2/3) · f33v: P.1: ydain (4/4) · f36r: P.6: ykaiin (2/3) · f37r: P.9: ykaiin (4/4) · f37v: P.23: yto (3/3) · f39r: P.11: ykal (4/4); P.5: ykaiin (4/4) · f40r: P.11: ykaiin (3/3); P.7: ycheey (3/3) · f43v · f45r · f45v · f48v · f53v · f55v · f56r · f58r · f58v · f67r2 · f69v · f75r · f75v · f76r · f77v · f78v · f80r · f81v · f84v · f86v3 · f86v5 · f86v6 · f87v · f94r · f95r1 · f96v · f102v2 · f103v · f105r · f105v · f106v · f107r · f107v · f108v · f111r · f111v · f112v · f113v · f114r · f114v · f115r
-- **Konfidenz-Bewertung:** 5
+- **Empirische Evidenz:** f1r: P1.1: ykal (5/5); P1.3: ykaiin (5/5); P2.8: yshey (4/5); P3.17: ycho (5/5); P3.18: yto (5/5); P4.25: ycheey (4/5); P3.11: ydain (5/5) · f9v: P.3: ykaiin (4/4) · f14r: P.8: ykaiin (3/3) · f14v: P.1: ydain (3/4) · f16r: P2.8: ydain (3/3) · f17v: P.2: ycheey (3/3) · f19v: P.6a: ycho (4/4) · f20v: P.2: ykaiin (4/4) · f22r: P.13: ykal (2/3) · f22v: P.2: ykaiin (4/4) · f23r: P.3: ykaiin (2/3) · f23v: P.3: ycho (4/4) · f29v: P.7: ykaiin (4/4) · f31v: P.8: ykaiin (2/3) · f33v: P.1: ydain (4/4) · f36r: P.6: ykaiin (2/3) · f37r: P.9: ykaiin (4/4) · f37v: P.23: yto (3/3) · f39r: P.11: ykal (4/4); P.5: ykaiin (4/4) · f40r: P.11: ykaiin (3/3); P.7: ycheey (3/3) · f43v · f45r · f45v · f48v · f53v · f55v · f56r · f58r · f58v · f67r2 · f69v · f75r · f75v · f76r · f77v · f78v · f80r · f81v · f84v · f86v3 · f86v5 · f86v6 · f87v · f94r · f95r1 · f96v · f102v2 · f103v · f105r · f105v · f106v · f107r · f107v · f108v · f111r · f111v · f112v · f113v · f114r · f114v · f115r · Herabgestuft (v9.15.0, OP-A): y- ist als Erstglyph eine Zeilenrand-Erscheinung (38,7 % zeileninitial, Faktor 2,6 über der Baseline von 14,8 %; Positions-1-Stufe 0,141 → 0,030 → 0,038). Die Lesung als Imperfekt-Präfix gilt erst wieder als belegt, wenn y-Formen nach der OP-A-Normalisierung auch zeilenmedial überzufällig stehen.
+- **Konfidenz-Bewertung:** 2
 - **Korpus:** AB
 
 ### Regel R4
 
 - **Regel-ID:** R4
-- **Status:** Validiert
+- **Status:** Kandidat
 - **Name / Fokus:** t-initiale Wörter = Imperfekt 3. Sg. Fem. / 2. Sg.
 - **Formale Syntax und Bedingung:** ^t → Yiqtol 3. Sg. Fem. / 2. Sg.
-- **Empirische Evidenz:** f1r: P3.17: tchey (5/5) · f3r: P.15: tsheoarom (3/3) · f3v: P.7: tchor (5/5); P.11: tchor (4/4); P.12: tchor (4/4) · f4r: P.9: tchy (3/3) · f5r: P.5: tshy (2/3) · f5v: P.4: taiin (3/4) · f6r: P.14: taiin (3/3); P.10: tchor (3/3) · f8r: P1.5: taiin (3/3) · f8v: P.14: tchy (4/4) · f9r: P.3: toiin (3/3) · f9v: P.4: tchy (4/4) · f10r: P.6: taiin (3/3) · f11r: P.1: tshol (3/3) · f11v: P.4: tchey (4/4); P.3: tchy (4/4) · f13r: P.6: tchor (3/3); P.5: tshy (3/3) · f14r: P.12: teor (2/3); P.12: tchy (3/3) · f14v: P.2: tshy (4/4) · f16r: P2.5: tchor (3/3); P2.10: toror (3/3) · f17r: P.6: tsho (4/4) · f18r: P.5: tchor (3/3) · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22v · f23r · f23v · f27r · f28v · f29v · f30r · f32r · f32v · f33r · f35r · f35v · f36r · f36v · f40r · f40v · f41v · f42v · f44v · f46r · f47v · f48v · f50r · f50v · f51r · f52v · f53r · f56v · f57v · f58r · f58v · f70v2 · f76v · f80r · f80v · f81r · f86v3 · f86v5 · f86v6 · f89r1 · f93r · f94v · f95r1 · f95v1 · f95v2 · f99r · f101r1 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105v · f106r · f107r · f107v · f108r · f112r · f112v · f113r · f113v · f114r · f115v
-- **Konfidenz-Bewertung:** 4
+- **Empirische Evidenz:** f1r: P3.17: tchey (5/5) · f3r: P.15: tsheoarom (3/3) · f3v: P.7: tchor (5/5); P.11: tchor (4/4); P.12: tchor (4/4) · f4r: P.9: tchy (3/3) · f5r: P.5: tshy (2/3) · f5v: P.4: taiin (3/4) · f6r: P.14: taiin (3/3); P.10: tchor (3/3) · f8r: P1.5: taiin (3/3) · f8v: P.14: tchy (4/4) · f9r: P.3: toiin (3/3) · f9v: P.4: tchy (4/4) · f10r: P.6: taiin (3/3) · f11r: P.1: tshol (3/3) · f11v: P.4: tchey (4/4); P.3: tchy (4/4) · f13r: P.6: tchor (3/3); P.5: tshy (3/3) · f14r: P.12: teor (2/3); P.12: tchy (3/3) · f14v: P.2: tshy (4/4) · f16r: P2.5: tchor (3/3); P2.10: toror (3/3) · f17r: P.6: tsho (4/4) · f18r: P.5: tchor (3/3) · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22v · f23r · f23v · f27r · f28v · f29v · f30r · f32r · f32v · f33r · f35r · f35v · f36r · f36v · f40r · f40v · f41v · f42v · f44v · f46r · f47v · f48v · f50r · f50v · f51r · f52v · f53r · f56v · f57v · f58r · f58v · f70v2 · f76v · f80r · f80v · f81r · f86v3 · f86v5 · f86v6 · f89r1 · f93r · f94v · f95r1 · f95v1 · f95v2 · f99r · f101r1 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105v · f106r · f107r · f107v · f108r · f112r · f112v · f113r · f113v · f114r · f115v · Herabgestuft (v9.15.0, OP-A): t- steht zu 41,7 % zeileninitial (Faktor 2,8 über der Baseline von 14,8 %) und ist damit Randallograph-Kandidat wie p- und y-. Die Lesung als Imperfekt-Präfix gilt erst wieder als belegt, wenn t-Formen nach der OP-A-Normalisierung auch zeilenmedial überzufällig stehen.
+- **Konfidenz-Bewertung:** 2
 - **Korpus:** AB
 
 ### Regel R6
 
 - **Regel-ID:** R6
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Zeilenabschluss-Prognose: sheol/shol = Tod; or = Heilung
 - **Formale Syntax und Bedingung:** Gilt für Sprache B (vgl. R17); Zeilenende: sheol/shol → Todesprognose; Zeilenende: or → Heilungsprognose
 - **Empirische Evidenz:** f39v: Heilungsprognose zeilenfinal: or P.9 · f40r: Heilungsprognose zeilenfinal: or P.9 · f46r: Todesprognose zeilenfinal: sheol P.10= · f50v: Heilungsprognose zeilenfinal: or P.4 · f55v: Heilungsprognose zeilenfinal: or P.9 · f75r: Heilungsprognose zeilenfinal: or P.3, or P.21 · f78r: Heilungsprognose zeilenfinal: or P.4, or P.9, or P.34 · f83v: Todesprognose zeilenfinal: sheol P2.30 · fRos: Heilungsprognose zeilenfinal: or D1.1 · f86v3: Todesprognose zeilenfinal: shol Q.12 · f95r1: Heilungsprognose zeilenfinal: or P.9 · f103r: Todesprognose zeilenfinal: shol P.23= · f103v: Heilungsprognose zeilenfinal: or P.19= · f107r: Todesprognose zeilenfinal: shol P.29= · f111v: Heilungsprognose zeilenfinal: or P.44=, or P.50
@@ -9936,7 +10487,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R7
 
 - **Regel-ID:** R7
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** daiin am Zeilenanfang = Paragraphen-Öffner
 - **Formale Syntax und Bedingung:** ^daiin in Zeilenposition 1 → Paragrapheneröffnungspartikel
 - **Empirische Evidenz:** f1r: 2× daiin am Zeilenanfang (P2.9, P3.15) · f2v: 1× daiin am Zeilenanfang (P.7) · f4r: 2× daiin am Zeilenanfang (P.9, P.13) · f6r: 2× daiin am Zeilenanfang (P.2, P.7) · f8r: 1× daiin am Zeilenanfang (P2.10) · f8v: 1× daiin am Zeilenanfang (P.6) · f9r: 1× daiin am Zeilenanfang (P.5) · f9v: 1× daiin am Zeilenanfang (P.9) · f15r: 1× daiin am Zeilenanfang (P.7) · f15v: 1× daiin am Zeilenanfang (P.12) · f16r: 1× daiin am Zeilenanfang (P2.7) · f16v: 2× daiin am Zeilenanfang (P.8, P.12) · f19r: 1× daiin am Zeilenanfang (P.10) · f19v: 1× daiin am Zeilenanfang (P.9) · f22v: 1× daiin am Zeilenanfang (P.2) · f26r: 1× daiin am Zeilenanfang (P.8) · f28v: 1× daiin am Zeilenanfang (T1.6) · f29v: 1× daiin am Zeilenanfang (P.11) · f31r: 1× daiin am Zeilenanfang (P.5) · f32v: 1× daiin am Zeilenanfang (P.2) · f34v · f35v · f36r · f36v · f37v · f38v · f39r · f39v · f41v · f46r · f47v · f48r · f50v · f51r · f51v · f52r · f52v · f54r · f54v · f55r · f55v · f57v · f58v · f65v · f66r · f67r2 · f67v2 · f69r · f70r2 · f72v3 · f76v · f77r · f77v · f78r · f79r · f82r · f82v · f83r · f83v · f85r1 · f85r2 · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f88v · f89r2 · f89v2 · f90r2 · f90v1 · f94r · f94v · f95r1 · f95r2 · f95v2 · f96r · f99r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f103r · f103v · f104r · f104v · f105v · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112v · f113r · f113v · f114r · f115r · f116r
@@ -9946,7 +10497,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R8
 
 - **Regel-ID:** R8
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** -aiin als Suffix = עַיִן (Auge) diagnostisch
 - **Formale Syntax und Bedingung:** Suffix -aiin → עַיִן (Auge), diagnostische Funktion; kontrahierte Oberflächenform -oiin (o+aiin) eingeschlossen; Abgrenzung: daiin (דִּין, Urteil) und chaiin (חַיִּין, Leben) sind keine עַיִן-Formen
 - **Empirische Evidenz:** f1r: -aiin=עַיִן: 8× (z. B. cthaiin, kaiin, oiin, okaiin) · f1v: -aiin=עַיִן: 1× (z. B. otoaiin) · f2r: -aiin=עַיִן: 5× (z. B. qotaiin, shaiin, saiin) · f2v: -aiin=עַיִן: 2× (z. B. cheaiin, otaiin) · f3r: -aiin=עַיִן: 1× (z. B. ychtaiin) · f3v: -aiin=עַיִן: 2× (z. B. koaiin, ykoaiin) · f4r: -aiin=עַיִן: 6× (z. B. choraiin, cphaiin, koraiin, okaiin) · f4v: -aiin=עַיִן: 2× (z. B. shaiin, otaiin) · f5r: -aiin=עַיִן: 4× (z. B. oaiin, qoaiin, qokaiin) · f5v: -aiin=עַיִן: 3× (z. B. chotaiin, taiin, otaiin) · f6r: -aiin=עַיִן: 7× (z. B. cthaiin, okaiin, okoiin, taiin) · f7r: -aiin=עַיִן: 1× (z. B. otaiin) · f8r: -aiin=עַיִן: 3× (z. B. cphaiin, kaiin, taiin) · f8v: -aiin=עַיִן: 7× (z. B. cthaiin, kaiin, lokaiin, shaiin) · f9r: -aiin=עַיִן: 8× (z. B. koraiin, okoiin, shaiin, toiin) · f9v: -aiin=עַיִן: 6× (z. B. kaiin, qoaiin, qokaiin, ykaiin) · f10r: -aiin=עַיִן: 2× (z. B. cthaiin, taiin) · f10v: -aiin=עַיִן: 4× (z. B. choraiin, paiin, shoiin) · f13r: -aiin=עַיִן: 2× (z. B. oiin, shaiin) · f13v: -aiin=עַיִן: 2× (z. B. oaiin, ytaiin) · f14r · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f28r · f28v · f29r · f29v · f30v · f31r · f31v · f32v · f33r · f33v · f34r · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f42r · f42v · f43r · f43v · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49v · f50r · f50v · f51r · f51v · f52v · f54r · f54v · f55r · f55v · f56r · f56v · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v2 · f68r1 · f69r · f70r2 · f70v1 · f70v2 · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r2 · f90v1 · f90v2 · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f99r · f99v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
@@ -9956,7 +10507,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R9
 
 - **Regel-ID:** R9
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Refrain-Wörter: Anker-Position (≥3× pro Folio)
 - **Formale Syntax und Bedingung:** ≥3× pro Folio in definierter Anker-Position (Absatzeröffner oder Kolophon-final); Wortlänge ≥2, ohne Glyphen-Schlüsselspalten (z. B. f49v); vgl. R7 (daiin-Öffner als Spezialfall) und die -dam-Suffixfamilie (eigener Zeilenabschluss-Refrain, s. Suffixtabelle)
 - **Empirische Evidenz:** f37v: daiin: 3× Anker (1 Öffner, 2 Kolophon), 17× gesamt · f54v: daiin: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f58v: daiin: 3× Anker (3 Öffner, 0 Kolophon), 6× gesamt · f66r: daiin: 3× Anker (2 Öffner, 1 Kolophon), 10× gesamt · f69r: ar: 3× Anker (1 Öffner, 2 Kolophon), 8× gesamt · f69v: okeod: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f70r2: daiin: 3× Anker (3 Öffner, 0 Kolophon), 5× gesamt · f75r: dain: 3× Anker (3 Öffner, 0 Kolophon), 7× gesamt; qokain: 3× Anker (3 Öffner, 0 Kolophon), 22× gesamt; dshedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f75v: dal: 3× Anker (3 Öffner, 0 Kolophon), 9× gesamt; sal: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f76r: dain: 3× Anker (3 Öffner, 0 Kolophon), 10× gesamt; saiin: 4× Anker (4 Öffner, 0 Kolophon), 5× gesamt · f76v: sol: 4× Anker (4 Öffner, 0 Kolophon), 4× gesamt; saiin: 4× Anker (4 Öffner, 0 Kolophon), 8× gesamt · f77r: qoteedy: 4× Anker (4 Öffner, 0 Kolophon), 9× gesamt; qokaiin: 3× Anker (3 Öffner, 0 Kolophon), 13× gesamt; qokeedy: 4× Anker (4 Öffner, 0 Kolophon), 21× gesamt; daiin: 5× Anker (5 Öffner, 0 Kolophon), 6× gesamt · f78r: qokeedy: 3× Anker (3 Öffner, 0 Kolophon), 6× gesamt; dshedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt; sol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f78v: qol: 3× Anker (3 Öffner, 0 Kolophon), 14× gesamt · f79r: sol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f80r: lol: 4× Anker (4 Öffner, 0 Kolophon), 4× gesamt · f80v: pol: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f82r: qokaiin: 3× Anker (2 Öffner, 1 Kolophon), 10× gesamt · f83r: tchedy: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt; sol: 6× Anker (6 Öffner, 0 Kolophon), 8× gesamt; saiin: 3× Anker (3 Öffner, 0 Kolophon), 7× gesamt; sor: 3× Anker (3 Öffner, 0 Kolophon), 3× gesamt · f83v: qol: 4× Anker (4 Öffner, 0 Kolophon), 9× gesamt · f84r · f84v · fRos · f86v6 · f90v1 · f101r1 · f102v2 · f103r · f103v · f104r · f105v · f107v · f108v · f111r · f112r · f112v · f113v · f116r
@@ -9966,7 +10517,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R10
 
 - **Regel-ID:** R10
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** -ody-Paragraphen = eigenständiges Listenregister
 - **Formale Syntax und Bedingung:** Listenparagraph: ≥3 Wörter, davon ≥50 % -ody-final, nie mit chedy/shedy kombiniert; Abgrenzung: einzelne -ody-Wörter in Fließtext-Paragraphen fallen NICHT unter die Regel (dort ist Koexistenz mit chedy/shedy belegt)
 - **Empirische Evidenz:** f57r: P.3: 6/8 -ody; P.4: 6/9 -ody; 0× chedy/shedy (Exklusion hält) · f66r: R.5: 4/8 -ody; 0× chedy/shedy (Exklusion hält)
@@ -9976,7 +10527,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R11
 
 - **Regel-ID:** R11
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Paragraphen-Ende mit = = Abschlussformel
 - **Formale Syntax und Bedingung:** Token X= in Finalposition → Kolophon-Abschluss
 - **Empirische Evidenz:** f1r: P1.5: cfhaiin= (5/6); T1.6: ydaraishy= (5/6); P2.9: shody= (4/6); T2.10: teody= (3/6); P3.20: ckhey= (4/6); T3.21: daiiin= (6/6); P4.27: chotey= (2/6); T4.28: dchaiin= (6/6); L.1: d= (1/1); L.3: r= (1/1); Y.25: g= (1/1) · f1v: P.4: chokody= (3/3); P.10: chodar= (3/3) · f2r: P.7: dan= (3/3); P.13: chcthy= (3/3); L.1: ytoain= (1/1) · f2v: P.4: chodaiin= (4/4); P.8: dolody= (2/4) · f3r: P.10: cthom= (2/3); P.14: qokeey= (3/3); P.17: sam= (3/3); P.20: am= (3/3) · f3v: P.6: chom= (2/4); P.14: yteam= (3/4) · f4r: P.4: cthy= (2/4); P.13: cthey= (3/3) · f4v: P.6: cphody= (4/4); P.14: chtody= (3/4) · f5r: P.4: chocthy= (2/3); P.7: shody= (3/3) · f5v: P.6: dairodg= (2/4) · f6r: P.14: kaiim= (2/3) · f6v: P.5: dom= (1/4); P.21: octham= (4/4) · f7r: P.5: otaiin= (2/3); P.10: chckhy= (3/3) · f7v: P.5: tcheey= (3/4); P.9: daiin= (2/4) · f8r: P1.7: dain= (2/3); T1.8: daiin= (1/3); P2.12: chotol= (3/3); T2.13: okokchodm= (2/3); P3.20: chal= (3/3); T3.21: saim= (2/3) · f8v: P.11: sorain= (4/4); P.17: daiin= (4/4) · f9r: P.5: dy= (3/3); P.9: daiin= (2/3); T.10: chkar= (1/3) · f9v: P.4: toldy= (3/4); P.12: chor= (4/4) · f10r: P.5: cthy= (3/3); P.12: qotor= (2/3) · f10v: P.3: dy= (4/4); P.7: chckhan= (4/4) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r · f116v
@@ -9986,7 +10537,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R13
 
 - **Regel-ID:** R13
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Paragraphen ohne Randstern = positives Prognose-Vokabular
 - **Formale Syntax und Bedingung:** Kein Randstern → positive Terme (or, lor·aiin)
 - **Empirische Evidenz:** f103r P.3,17,20; f103v: 5/5 or-Paragraphen sternlos
@@ -9996,7 +10547,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R14
 
 - **Regel-ID:** R14
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **{plant}-Marker: Strukturelle und pharmakologische Doppelfunktion**
 - **Formale Syntax und Bedingung:** **Ebene 1 (horizontal):** Text links von {plant} = Diagnose/Indikation; rechts = Therapie/Prognose; **Ebene 2 (vertikal):** Vertikale Position von {plant} ≡ Pflanzenteil der Illustration:; ↑ FLOS/FRUCTUS · CAULIS · FOLIUM · RADIX ↓; _Korollar: Kein {plant}-Marker oder Text über gesamter Pflanze = Ganzpflanzen-Präparat (TOTUS)_; **Farbcode (dreistufig ★★★★★):**; Ebene 1: Alle Wurzeln (homogene Terracotta/Dunkelrot-Fläche) = kein Text (13 Belege); Ebene 2: Homogene Fläche an beliebigem Pflanzenteil = kein Text (3 Nicht-Wurzel-Belege); Ebene 3: Grün = prescribiert (Text vorhanden); _Drei-Kategorien: Fläche (stumm) ≠ Linie/Strich (illustrativ) ≠ FLOS-dotted/Textur (prescribiert)_
 - **Empirische Evidenz:** f2r: RADIX textfrei · f2v: Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt. · f3r: RADIX textfrei · f3v: RADIX textfrei · f4r: FOLIA textfrei · f5r: FOLIA textfrei · f5v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · f6r: RADIX textfrei · f6v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei · f7r: RADIX textfrei · f7v: RADIX textfrei · f8r: RADIX textfrei; FOLIA textfrei · f8v: RADIX textfrei · f9r: RADIX textfrei; FOLIA textfrei · f9v: RADIX textfrei · f10r: Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus. · f10v: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f11r: RADIX textfrei; CAULIS textfrei; FOLIA textfrei; FLOS textfrei · f11v: RADIX textfrei; FOLIA textfrei · f13r: RADIX textfrei; FOLIA textfrei · f13v · f15r · f15v · f20r · f21v · f24v · f25r · f27r · f27v · f31v · f34r · f34v · f36r · f36v · f37r · f37v · f38r · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v
@@ -10006,7 +10557,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R15
 
 - **Regel-ID:** R15
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Paradigma-Wiederholungsreihen** (×2–×5)
 - **Formale Syntax und Bedingung:** **Typ A:** X · X (direkt nebeneinander); **Typ B:** X · [ZT] · X (mit Zwischentext); **Typ B-Dreistufig:** Verb → Nomen → Direktional mit Zwischentext; **Typ C:** Drei phonologisch verwandte Stämme in direkter Folge (semantisches Spannungsfeld: Licht-Zeichen → Pupille → Scheol); _**Typ D** (Kand., 1 Beleg): Drei semantisch synonyme Heilungsterme in Kolophon-Finalposition (ex R52, v8.1)_
 - **Empirische Evidenz:** f1r: P1.2: cthar·cthar (Typ A); P2.7: cfhoaiin·cfhoaiin (Typ A); P3.15: chol·chol (Typ A); P3.15: chol·kor·chol (Typ B); P4.23: dar·shear·kaiin·dar (Typ B); P4.24: daiin·far·cthol·daiin (Typ B); P4.26: keey·keey (Typ A) · f1v: P.3: ckhy·ckho·ckhy (Typ B); P.7: dol·cthey·ykol·dol (Typ B); P.7: ykol·dol·dolo·ykol (Typ B); P.8: chol·ky·chol (Typ B); P.8: chol·cthol·chody·chol (Typ B); P.9: dar·shol·dchor·otcho·dar (Typ B) · f2r: P.5: dan·ytchaiin·dan (Typ B); P.10: saiin·saiin (Typ A) · f2v: P.5: daiin·daiin (Typ A); P.6: chol·chor·chol (Typ B) · f3r: P.4: cham·cham (Typ A); P.20: chol·odaiin·chol (Typ B) · f4r: P.8: shol·shol (Typ A); P.12: chaiin·chaiin (Typ A) · f4v: P.3: sho·sho (Typ A) · f5v: P.3: daiin·daiin (Typ A); P.3: daiin·otchor·daiin (Typ B) · f6r: P.2: chor·chor (Typ A); P.7: s·chol·okaiin·s (Typ B) · f6v: P.2: chor·chckhy·qoekchar·cheas·odaiin·kchey·chor (Typ B); P.3: ckhy·chol·oochockhy·chekchoy·ckhy (Typ B); P.16: cthar·cthar (Typ A) · f7r: P.8: choty·qokchy·shol·keey·choty (Typ B) · f7v: P.2: cthy·daiin·qoky·chcphhy·daiin·cthol·cthy (Typ B); P.2: daiin·qoky·chcphhy·daiin (Typ B); P.7: odaiin·odaiin (Typ A); P.7: dol·dol (Typ A); P.7: aiin·aiin (Typ A) · f8r: P1.4: chor·chor (Typ A); P3.19: shol·kaiin·shol (Typ B); P3.19: kaiin·shol·kaiin (Typ B) · f8v: P.5: chol·chol (Typ A); P.5: dar·otchar·etaiin·cthol·dar (Typ B); P.8: chol·chol (Typ A); P.15: chor·cheain·char·cheeky·chor (Typ B); P.15: chor·ry·y·chor (Typ B); P.15: ry·y·chor·ry (Typ B) · f9r: P.9: chodykchy·chodykchy (Typ A) · f9v: P.1: daiin·qopchypcho·qofol·shol·cfhol·daiin (Typ B); P.2: dy·oty·qokaiin·dy (Typ B); P.3: daiin·cthy·otaiin·oky·oeees·daiin (Typ B) · f10r: P.3: dy·dy (Typ A); P.8: chol·cholor·chol (Typ B) · f10v: P.1: daiin·sheo·pcheey·qoty·daiin (Typ B); P.5: daiin·qotchy·qotor·chol·daiin (Typ B) · f11r: P.2: daiin·ytchy·ytchoky·kchol·daiin (Typ B); P.5: shor·shor (Typ A); P.5: daiin·cthy·dy·chodl·daiin (Typ B) · f11v: P.3: dy·dy (Typ A) · f13r · f13v · f14r · f14v · f15r · f15v · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f29r · f29v · f30r · f30v · f31r · f31v · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48v · f49r · f49v · f50r · f50v · f51r · f52r · f52v · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f72r1 · f72r2 · f72r3 · f72v2 · f72v3 · f73r · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v2 · f96r · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
@@ -10016,7 +10567,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R16
 
 - **Regel-ID:** R16
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Mehrfach-{plant}: Zwei Ebenen**
 - **Formale Syntax und Bedingung:** **Typ 1 (Horizontal-Dreisegment):** Alle {plant}-Marker auf gleicher Höhe: [Diagnose] {plant} [Brücke] {plant} [Prognose], ein Pflanzenteil; **Typ 2 (Vertikal-Zweiteilverschreibung):** {plant}-Marker auf verschiedenen Höhen → jeder Marker kennzeichnet anderen Pflanzenteil; Abgrenzung: Typ 1 = gleiche Bildzeile; Typ 2 = ≥1 Bildzone Abstand
 - **Empirische Evidenz:** f2r: Typ 1 (horizontales Mehrsegment): drei Blütenstiele gliedern P.2–P.6 in drei bis vier Textsegmente. · f4r: Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1). · f6r:  · f6v:  · f7r: Einzelner Stängel teilt jede Zeile in zwei Hälften (Typ 1). · f7v:  · f8r: Typ 1 (bilateral-Stengel): {plant}-Marker auf jeder Textzeile, wo der Caulis das Schriftfeld unterbricht; alle Zeilen P1.1–P3.20 betroffen (3/3 H/C/F). · f9r:  · f9v:  · f13r: Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang): Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens. · f13v: Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen). · f14r: {plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral): Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig. · f14v: P.8 enthält zwei {plant}-Marker auf gleicher Zeilenhöhe: chokshor.daiin-{plant}okshody.daiin-{plant}dol.dair.dam-: Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); H/C/F/U 4/4 einig; strukturelle Entsprechung zu den zwei separaten Frondenstängeln der Darstellung. · f15r: Paragraphen P.1–P.12 und P.11a tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1: Horizontal-Zweisegment); die paarweisen Marker korrespondieren mit der bilateralen Illustration (linke Knospe / rechte Knospe). · f16r: Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone: Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3. · f17r: P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens. · f18r: P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant}: zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F). · f19r: Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS). · f20v: P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant}: Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4). · f22r: Sieben {plant}-Marker (H-Layer) in P.4, P.5, P.7, P.8, P.10, P.11, P.12 auf annähernd gleicher Vertikalhöhe der Spiralinfloreszenz gliedern den Textblock horizontal (Typ 1, Horizontal-Mehrsegment); alle drei Transkriptoren (H/C/F) stimmen überein. · f22v · f23r · f27r · f27v · f31r · f32r · f32v · f33v · f34r · f35r · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40v · f41r · f42r · f42v
@@ -10026,7 +10577,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R17
 
 - **Regel-ID:** R17
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** shol (apokor.) medial vs. sheol (Vollform) am Zeilenende
 - **Formale Syntax und Bedingung:** Spr. A: shol → Medialposition; Spr. B: sheol → Zeilenende-Finalposition; R17 gilt uneingeschränkt für Quires I–II
 - **Empirische Evidenz:** f1r: shol medial 3× · f1v: shol medial 4× · f2r: shol medial 2× · f2v: shol medial 1× · f3r: shol medial 1×, sheol medial 1× · f3v: shol medial 1× · f4r: shol medial 3×, sheol medial 1× · f5v: shol medial 1× · f6r: shol medial 2× · f7r: shol medial 2× · f7v: shol medial 1× · f8r: shol medial 5× · f8v: shol medial 5× · f9r: shol medial 1× · f9v: shol medial 1× · f11v: shol medial 2× · f13r: shol medial 2× · f13v: shol medial 1× · f15v: shol medial 2× · f17r: shol medial 1× · f17v · f20r · f20v · f21r · f22r · f22v · f23v · f24v · f25v · f27r · f27v · f28r · f33v · f35r · f35v · f37r · f39r · f40v · f42r · f42v · f43r · f44r · f44v · f46r · f47r · f47v · f48r · f49r · f49v · f51r · f53v · f56r · f56v · f58r · f58v · f66r · f68v3 · f69r · f70r2 · f70v1 · f72r1 · f72r3 · f72v2 · f72v3 · f76r · f77r · f78v · f79r · f80v · f81r · f81v · f82v · f83r · f83v · f84r · fRos · f86v3 · f86v6 · f87r · f87v · f89r2 · f89v1 · f90v1 · f93r · f93v · f95r2 · f99r · f99v · f100r · f101r1 · f101v2 · f102r1 · f103r · f103v · f104v · f105r · f106r · f106v · f107r · f107v · f108r · f108v · f112r · f113r · f114r · Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
@@ -10036,7 +10587,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R18
 
 - **Regel-ID:** R18
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Diagnosepaar shol · chaiin = abwägende Prognose
 - **Formale Syntax und Bedingung:** shol ∧ chaiin → abwägende Prognose; nie einzeln in abwägenden Kontexten
 - **Empirische Evidenz:** f8v:  · f4r P.2, f4v P.3, f6v P.2, f8v P3
@@ -10046,7 +10597,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R19
 
 - **Regel-ID:** R19
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Intensivierungsrhetorik**
 - **Formale Syntax und Bedingung:** ×2 = Emphase; ×3 = absolutes Urteil; ×4 + קַיָאם = rechtskräftiges Urteil; _**Typ E (★★★ Kand.): ABAB-Verflechtung**: A·B·A·B = doppelt-verflochtene Intensivierung zweier komplementärer Positivterme; Distinkt von Typ A (AA) und Typ B (AXA)_
 - **Empirische Evidenz:** f1r: P1.2: cthar·cthar (×2); P2.7: cfhoaiin·cfhoaiin (×2); P3.15: chol·chol (×2); P4.26: keey·keey (×2) · f2r: P.10: saiin·saiin (×2) · f2v: P.5: daiin·daiin (×2) · f3r: P.4: cham·cham (×2) · f4r: P.8: shol·shol (×2); P.12: chaiin·chaiin (×2) · f4v: P.3: sho·sho (×2) · f5v: P.3: daiin·daiin (×2) · f6r: P.2: chor·chor (×2) · f6v: P.16: cthar·cthar (×2) · f7v: P.7: odaiin·odaiin (×2); P.7: dol·dol (×2); P.7: aiin·aiin (×2) · f8r: P1.4: chor·chor (×2); P3.19: shol·kaiin·shol·kaiin (ABAB) · f8v: P.5: chol·chol (×2); P.8: chol·chol·chol (×3) · f9r: P.9: chodykchy·chodykchy (×2) · f10r: P.3: dy·dy (×2) · f11r: P.5: shor·shor (×2) · f11v: P.3: dy·dy (×2) · f14r: P.10: dy·dy (×2); P.13: kchy·kchy (×2) · f14v: P.6: dy·dy·dy (×3); P.7: dy·dy (×2) · f15v: P.5: chor·chor (×2); P.7: chy·chy (×2); P.7: tor·tor (×2); P.9: chol·chol (×2) · f16v: P.9: okaiin·okaiin (×2) · f17r · f17v · f18r · f18v · f19v · f20r · f21v · f23r · f24v · f25r · f25v · f26r · f26v · f27v · f28r · f29r · f29v · f30r · f31r · f32v · f33r · f33v · f34r · f35v · f37v · f38r · f38v · f39r · f40r · f41r · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f49r · f50r · f50v · f51r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f68r1 · f68r2 · f68v1 · f68v2 · f68v3 · f69v · f70r1 · f70r2 · f70v2 · f72r1 · f72r3 · f72v2 · f72v3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87v · f88r · f89r1 · f89r2 · f89v1 · f89v2 · f90v1 · f93v · f95r1 · f95r2 · f99r · f99v · f100r · f101r1 · f102r1 · f102r2 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
@@ -10056,7 +10607,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R20
 
 - **Regel-ID:** R20
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Direktionales Antonymenpaar lor ↔ lshol
 - **Formale Syntax und Bedingung:** lor = לְאוֹר (zu Licht/Heilung); lshol = לְשׁוֹל (zu Scheol/Tod); Identische l-Morphologie
 - **Empirische Evidenz:** f6v: P.11: lor (5/5) · f34r: P.14: lor (3/3) · f40v: P.16: lor (3/3) · f75r: P.21: lor (4/4); P.24: lor (4/4) · f76r: R.18: lor (4/4) · f78v: P.19: lor (4/4) · f80r: P.13: lor (4/4); P.34: lor (4/4) · f80v: P.13: lor (3/4) · f82r: P2.24: lor (4/4) · f83v: P2.22: lor (4/4) · f84r: P.17: lor (4/4) · f86v6: P.28: lor (2/2) · f89v2: P1.4: lor (3/4) · f93r: P.8: lor (4/5) · f96r: P.6: lor (3/3) · f103r: P.21: lor (2/2) · f103v: P.10: lor (2/2) · f107r: P.2: lor (3/3); P.10: lor (3/3) · f107v: P.40: lor (3/3) · f108v: P.14: lor (3/3) · f111r · f111v · f112v · f113v · f115r · f115v · f116r
@@ -10066,7 +10617,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R21
 
 - **Regel-ID:** R21
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Schlussformeln mit =-Marker: Inventar
 - **Formale Syntax und Bedingung:** Inventar: kaiim=, dom=, daiin=, chckhan=; _Erweitert: qor·chain·cthorchy= (Dreiterm-Positiv: Licht–Auge-des-Lebens–vollständige-Heilung-der-Blässe); shol·chokcheey·daiin·kchydy= (Vierterm Scheol-Leben-Urteil-Blässe)_
 - **Empirische Evidenz:** f6r: P.14: kaiim (3/3) · f6v:  · f8v:  · f10v: P.7: chckhan (4/4) · f14r: Doppelkolophon: P.7 chckhy= (Blässe-Hitze-Diagnoseformel) und P.13 ykeody= (Heil-Urteil-Formel); beide H/C/F 3/3 vollständig einig. P.13 einziger Paragraph mit kolophon-terminalem {plant}-Marker nach dem =-Zeichen. · f14v: Finaler Kolophon-Abschluss P.9: dchckhy= (Intensiv-Diagnosekolophon von tiefer Blässe); H/C/F/U 4/4 einig; einziger =-Marker auf dem Folio. · f33v: P.6 okar.chdy={plant}: interner Abschnittskolophon (= unmittelbar vor terminalem {plant}-Marker; H/C/F/U 4/4 einig auf =-Position). P.11 tar.al.keey.oram=: finaler Abschlusskolophon ohne nachfolgendes {plant} (C/H/U 3/4 einig; F bündelt Tokens).
@@ -10076,7 +10627,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R22
 
 - **Regel-ID:** R22
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Folio-übergreifendes Fallverlaufs-Narrativ
 - **Formale Syntax und Bedingung:** Prognose-Eskalation ↔ botanische Ikonographie; Quire A: Heilkräuter → Mandragora → Mohn → Aronstab
 - **Empirische Evidenz:** Quire A: Heilkräuter → Mandragora → Mohn → Aronstab
@@ -10086,7 +10637,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R23
 
 - **Regel-ID:** R23
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Kurztitel-Format (Siman)
 - **Formale Syntax und Bedingung:** Format: 2 Wörter + =-Marker → fasst Paragraphenbefund zusammen
 - **Empirische Evidenz:** f8r: Drei vollständige Titel-Simanim: T1.8 ocho.daiin= (H+F 2/3; C: dai!n=), T2.13 okokchodm= (H+F 2/3; C: okokchodg=), T3.21 schol.sair= (H 1/3; C+F: schol.saim=). Corpus-Erstbelege für ocho (f8r T1.8) und okokchodm (f8r T2.13). · f28v: T1.6 daiin·chkaiin= entspricht dem Kurztitel-Format (zwei Wörter + =-Marker, rechtsbündig zwischen Block P1 und Block P2); vierfacher Transkriptoren-Konsens H/C/F/U.
@@ -10116,7 +10667,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R28
 
 - **Regel-ID:** R28
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** y+t+[Terminus]: intensivierte/aspektuell verstärkte Imperfektform
 - **Formale Syntax und Bedingung:** y- (3. Sg. Mask.) + t- (3. Sg. Fem./temporal) kombiniert → aspektuell verstärkte Form; Gilt stammübergreifend: Licht-, Heilungs- _und_ Scheol-Stämme (kein Stammgruppen-Constraint); Gilt sprachübergreifend: alle sechs Diagnose-Tokens sind in Spr. A _und_ Spr. B attestiert (ex corpus A, v9.9)
 - **Empirische Evidenz:** f3v: P.12: ytchy (4/4) · f5v: P.3: ytor (4/4) · f8v: P.6: ytchy (4/4) · f9r: P.7: ytor (3/3) · f10v: P.4: ytor (4/4) · f11r: P.2: ytchy (3/3) · f13r: P.4: ytchy (3/3) · f15v: P.5: ytchor (4/4); P.8: ytchor (4/4) · f16v: P.2: ytchor (3/3); P.5: ytchy (3/3) · f18v: P.8: ytor (4/4) · f19r: P.13: ytchor (2/3) · f19v: P.12: ytchor (4/4); P.12: ytor (4/4) · f20r: P.11: ytchy (3/3) · f21r: P.11: yteol (3/3) · f22v: P.3: ytchol (3/4) · f27r: P.8: ytchy (4/4) · f28r: P.9: ytchol (3/3); P.9: yteol (3/3) · f29v: P.2: ytchor (3/4) · f30v: ytor in P.5 (H/C/F 3/3) als Kompositum y+t+or; Anwendung auf kurzen or-Stamm ohne Vokalpräfix. · f32r: P.4 ytsho = y- + t- + sho (Scheol-Stamm); H/C/F 3/3 einig; Corpus-Erstbeleg; Position unmittelbar vor {plant}-Marker in Diagnoseposition (schor.dshor.ytsho.dain-{plant}). · f35v · f36r · f36v · f37v · f39r · f44r · f45r · f45v · f52v · f54r · f56r · f58r · f67r2 · f68v2 · f84r · f85r1 · f86v3 · f86v5 · f90r1 · f93v · f100v · f101r1 · f101v2 · f102r2 · f105r · f108r · f28r P.9: ytchol·deey·yteol·deaiin=: zwei y+t-Verben im selben Kolophon-Paragraphen, durch deey gebrückt (nicht direkt aufeinanderfolgend); H/C/F 3/3
@@ -10136,7 +10687,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R30
 
 - **Regel-ID:** R30
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** sho- + Nomen = Scheol-Lokalisierung / Todesform des Nomens
 - **Formale Syntax und Bedingung:** Präfix sho- + Nomen → Todesform des Nomens (Scheol-Lokalisierung)
 - **Empirische Evidenz:** f1r: P3.12: shodain (5/5); P4.24: shoaiin (4/5); P4.22: shokcheey (5/5) · f22v: shotoly P.13 (4/4 H/C/F/U): sho-Präfix als Scheol-Lokalisierung (Scheol-Last hin); konform mit R30: sho-Präfix bildet Todesform des Nomens ol (Joch/Last). · f36v: P.1: shoaiin (3/3) · f70r2: P.4: shoaiin (4/4) · f86v3: P4.6: shodain (2/2) · f89v1: P1.7: shodain (2/3) · f108v: P.42: shodain (2/3) · f113r: P.4: shoaiin (4/4)
@@ -10156,7 +10707,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R33
 
 - **Regel-ID:** R33
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** qo--Präfix in Sprache-A-Texten ab Quire C: Übergangszone
 - **Formale Syntax und Bedingung:** Quire A (f1r): qo- absent, 0/260 Token ★★★★★; Quire A (f2r): Frühemergenz, 4 qo-Token, 3/3 Transkriptoren-Konsens → s. §E; Quire C: emergierend (~5–10 %, folio-intern ansteigend); Quire H: vollständig integriert → s. R47; Übergeordnete Erklärung des Gradienten: R62 (Registerkorrelation): Die Quire-Progression spiegelt eine zunehmende Konnektiv-/Funktionswortdichte, keine Dialektgrenze.
 - **Empirische Evidenz:** f6v:  · f17r: 9 qo-Formen im Spr.-A-Text (Quire C, emergierend): qodam P.3; qodar+qodcthy P.2; qody P.5; qofcho+qokcheor P.6; qokchy P.7; qokol+qor P.4. · f17v: 7 qo-Formen im Spr.-A-Text (Quire C, emergierend): qoain+qopchaiin P.17; qokcheo+qokoiir P.11; qokeee P.22; qokeey P.8; qoaiin P.19. · f25v: Sechs qo-Präfix-Formen attestiert: qopchey und qofchor (P.1; H/C/F 3/3), qokaiin und qokcho (P.4; H/C/F 3/3), qochol (P.5; H/C/F 3/3), qokcho und qotchy (P.6; H/C/F 3/3), konform mit Quire-D-Kontinuität. · f27r: qokey P.4 (4/4 Transkriptoren: C/F/H/U) und qotchey P.10 (4/4 Transkriptoren) belegen qo--Präfix in Sprache A, Quire D. · f27v: qoky P.5 (3/4 Transkriptoren: F/H/U; C unlesbar) belegt qo--Präfix in Sprache A, Quire D. · f6v: 7 qo-Formen (qoar, qoekchar, qoair, qokom, qokche*, qokam, qokor), höchste Quire-A-Dichte; f6r (Bifolio-Vorderseite) zählt separat.
@@ -10176,7 +10727,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R35
 
 - **Regel-ID:** R35
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Dopplung chol·chol = Vollheilungs-Emphase vor Todesformel
 - **Formale Syntax und Bedingung:** chol·chol = כֹּל·כֹּל (alles-alles) vor nachfolgender Todesformel; Erweitert R19-Intensivierungsschema auf Nominalstämme
 - **Empirische Evidenz:** f17v: P.13 zeigt chol·chol·cthol·chkor·sheol: Dopplung chol·chol vor nachfolgender Todesformel sheol; 3/3 Transkriptoren-Konsens (H+C+F). · f29v: P.2: chol·chol in unmittelbarer Folge (H/C/F/U 4/4); P.3: chol·chol als Paragraphenbeginn (H/C/F/U 4/4). Zwei aufeinanderfolgende Paragraphen zeigen direkte chol-Dopplung ohne Brückentext (Typ A). · f29v P.2 + f29v P.3: Foliobeleg-Cluster; Parallele zu chol·chol·chol auf f8v (R19)
@@ -10186,7 +10737,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R36
 
 - **Regel-ID:** R36
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** Dopplung dar·dar = Bilateral-/Intensiv-Dopplung **(register-übergreifend)**
 - **Formale Syntax und Bedingung:** dar = דַּר (leuchtend/Licht-davon); Typ A: direkt (dar.dar); Typ B: mit Zwischentext (dar…dar); Gilt für ophthalmologischen und kosmologischen Kontext
 - **Empirische Evidenz:** f18r: P.6: dar.dar: direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A. · f26v: dar·dar Typ B in P.6 (dar an Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18r P.6 (Typ A); Kontext: ophthalmologische Schlusssequenz. · f18r P.6: dar.dar (Typ A, Erstbeleg); f69r R.17: dair.dar= (Typ A, Terminal, kosmologisch); f69r R.22: dary.dar (Typ A, direktional)
@@ -10196,7 +10747,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R37
 
 - **Regel-ID:** R37
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** R19-Intensivierungsschema für qo--Präfix-Wortgruppen ab Quire C
 - **Formale Syntax und Bedingung:** qoky·qoky, qokchy·qokchy, … → Dopplung verstärkt kausale Verbindung oder diagnostischen Befund; Gilt ab Quire C
 - **Empirische Evidenz:** f2r: P.10: qoky (3/3) · f3v: P.13: qokchy (3/4) · f7r: P.8: qokchy (2/3) · f7v: P.3: qokchy (4/4); P.2: qoky (4/4) · f9r: P.8: qokchy (3/3) · f10r: P.5: qokchy (3/3) · f11v: P.4: qoky (4/4) · f13r: P.8: qokchy (3/3); P.7: qoky (3/3) · f13v: P.3: qokchy (3/3); P.5: qoky (3/3) · f14r: P.2: qokchy (3/3) · f15v: P.4: qoky (4/4) · f16r: P2.7: qoky (3/3) · f16v: P.10: qokchy (3/3) · f17r: P.7: qokchy (4/4) · f18r: P.12: qokchy (3/3) · f18v: P.2: qokchy.qokchy: direkte qo-Präfix-Dopplung; 4/4 Transkriptoren-Konsens (H/C/F/U); P.3: qoky.qoky: zweites Doppelungs-Lemma, 4/4 Transkriptoren-Konsens; Erstbeleg des R37-Schemas im Corpus. · f19r: P.1: qoky (3/3); P.5: qoky (3/3) · f19v: P.2: qokchy (4/4) · f21v: P.2: qokchy (4/4) · f22r: P.5: qokchy (3/3); P.11: qokchy (3/3); P.8: qoky (3/3) · f22v · f24r · f25v · f26v · f27v · f29r · f31r · f32r · f33r · f34r · f34v · f36v · f37r · f39v · f40r · f40v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f48r · f49r · f49v · f50r · f51r · f52r · f53r · f55v · f58r · f58v · f66r · f68r3 · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · fRos · f86v3 · f86v5 · f86v6 · f88v · f89r1 · f90r1 · f90v1 · f90v2 · f94r · f94v · f95r1 · f99r · f99v · f101r1 · f102v2 · f103r · f103v · f104v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f114v · f115r · f115v · f116r
@@ -10226,7 +10777,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R40
 
 - **Regel-ID:** R40
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Kurzwurzel-Konfidenzdeckel v2**
 - **Formale Syntax und Bedingung:** Basiswurzel ≤ 3 Konsonanten nach Präfix-/Suffix-Abzug → max. ★★; Ausnahmen (mind. 2 müssen erfüllt sein):; (a) Funktionswort ≤ 3 EVA-Zeichen gesamt (Konj./Präp./Artikel/Partikel); (b) Rückwärtstest-Anker (vollständige Liste als Beleg-Tokens dieser Regel geführt, s. u.); (c) Korpusfrequenz ≥ 15× in ≥ 3 Folios mit sem. konsistentem Kontext; **HARD CAP ★★** bei < 2 erfüllten Bedingungen; **Klausel (d), GibberishTest-Protokoll (GPA-1):** Generierte Pseudowörter mit ≥ 1 Stolfi-Corpus-Treffer (beliebiges Folio) gelten als _versehentlich echte Corpus-Tokens_ und werden vor Testauswertung verworfen; Ersatz-Token werden generiert, bis genuines Hapax (0 Corpus-Belege) vorliegt. Hintergrund: Voynich-like Bigramm-Sampling reproduziert mit ~12–15 % Wahrscheinlichkeit Hochfrequenz-Tokens (daiin, chor, or, shol u. a.); deren korrekte ★★★+-Bewertung ist kein Framework-Fehlalarm, sondern ein Sampler-Artefakt.
 - **Empirische Evidenz:** f1r: P1.4: daiin (6/6); P2.9: daiin (6/6); P3.12: daiin (5/5); P3.15: daiin (5/5); P4.24: daiin (5/5); P4.25: daiin (5/5); P4.25: dal (5/5); P4.26: dal (5/5); P1.3: or (5/5); P1.4: or (4/6) · f1v: P.4: dam (3/3); P.8: daiin (4/4); P.3: dal (3/3); P.10: dal (3/3); P.2: or (3/3) · f2r: P.1: daiin (3/3); P.10: daiin (3/3); P.13: daiin (3/3); P.11: dal (3/3); P.3: chaiin (3/3) · f2v: P.2: daiin (5/5); P.3: daiin (4/4); P.5: daiin (4/4); P.6: daiin (4/4); P.7: daiin (5/5) · f3r: P.2: dam (3/3); P.6: dam (3/3); P.11: sheol (3/3); P.3: daiin (3/3); P.16: daiin (3/3); P.17: dal (3/3); P.9: or (2/3); P.15: or (3/3) · f3v: P.10: daiin (5/5); P.6: or (3/4) · f4r: P.1: sheol (3/3); P.3: daiin (3/3); P.4: daiin (4/4); P.7: daiin (4/4); P.9: daiin (3/3); P.13: daiin (3/3); P.2: chaiin (3/3); P.3: chaiin (3/3); P.12: chaiin (3/3) · f4v: P.3: daiin (4/4); P.4: daiin (4/4); P.9: daiin (4/4); P.11: daiin (4/4); P.3: chaiin (4/4) · f5r: P.3: daiin (3/3); P.5: daiin (3/3) · f5v: P.1: daiin (4/4); P.3: daiin (4/4); P.4: daiin (4/4); P.5: daiin (4/4); P.5: dal (4/4) · f6r: P.2: daiin (3/3); P.6: daiin (3/3); P.7: daiin (2/3); P.6: or (3/3); P.12: or (3/3); P.14: kaiim (3/3) · f6v: P.5: dam (4/4); P.1: sar (3/5); P.7: daiin (4/4); P.20: daiin (4/4); P.9: dal (4/4); P.13: or (5/5); P.15: or (4/4); P.2: chaiin (4/4) · f7r: P.4: daiin (3/3); P.10: daiin (3/3) · f7v: P.1: daiin (4/4); P.2: daiin (4/4); P.8: daiin (4/4); P.9: daiin (4/4) · f8r: P1.4: dam (3/3); T1.8: daiin (2/3); P2.9: daiin (3/3); P2.10: daiin (3/3); P2.11: daiin (3/3); P3.18: daiin (3/3); P3.20: or (3/3); P3.17: chaiin (2/2); P3.18: chaiin (3/3) · f8v: P.2: sar (4/4); P.4: daiin (4/4); P.6: daiin (4/4); P.12: daiin (4/4); P.17: daiin (4/4); P.12: dal (4/4); P.15: or (4/4); P.3: chaiin (4/4); P.9: chaiin (4/4) · f9r: P.5: daiin (3/3); P.9: daiin (3/3); P.8: dal (3/3); P.2: or (3/3); P.7: or (3/3); P.2: chaiin (2/3) · f9v: P.1: daiin (4/4); P.3: daiin (4/4); P.7: daiin (4/4); P.8: daiin (4/4); P.9: daiin (4/4) · f10r: P.2: daiin (3/3); P.3: daiin (3/3); P.7: daiin (3/3); P.8: daiin (3/3); P.12: daiin (3/3); P.3: or (3/3); P.4: or (3/3); P.4: chaiin (3/3) · f10v: P.1: daiin (4/4); P.2: daiin (4/4); P.4: daiin (4/4); P.5: daiin (4/4); P.7: daiin (4/4) · f11r · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f44r · f44v · f45r · f45v · f46r · f46v · f47r · f47v · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f56v · f57r · f57v · f58r · f58v · f65r · f65v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v1 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f71v · f72r2 · f72r3 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f95v2 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
@@ -10236,7 +10787,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R41
 
 - **Regel-ID:** R41
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Präfix-Hierarchie-Protokoll**
 - **Formale Syntax und Bedingung:** Valide Reihenfolge (strict order):; [op-/of- Komp. (R48)] → [d- Relativ (R45)] → [Konj.: o-/qo-] → [Präp.: l-] → [Komparativ: k-] → [Basis]; **Inventar (abschließend):** Nur diese fünf Klassen bilden R41-Schalen. p-, y-, t-, sh-/she- sind Präfixe anderer Systeme (y-/t- = Verbalpräfixe R3/R4; sh-/she- = nominalisierende Schale; p- = Pe-Nominalkonstrukt, zusätzlich OP-A-Randallograph-Kandidat) und zählen NICHT als R41-Schale; **Korrektur v9.9.3:** l- und k- sind GETRENNTE, aufeinanderfolgende Slots (Präp. vor Komparativ), nicht eine Präp.-Klasse (Korpus l- vor k- 127:2, qo- vor k- 310:0, k/t komplementär, 0 Belege gestapelt). op-/of- ist äußerster Koordinaten-Wrapper (nichts davor belegt: dop-/lop-/oop-/kop- = 0), nicht die innerste Schale. qok-/qod- als Eigenpräfixe gestrichen (lösen als qo-k-/qo-d- auf); **Ungültig:**; (a) Slot-Reihenfolge verletzt (z. B. Präp. vor Konj.: l-o-); (b) eine Slot-Klasse mehrfach besetzt (Doppel-Konj.: o-o-/qo-o-/o-qo-); (c) d- nicht in äußerster der inneren Schalen (= R45 b), darf nur vom Kompositum-Wrapper umschlossen werden; Maximale Schalentiefe = Zahl der besetzten Slots (≤ 5); real erreichbar sind Konj. → Präp. → Komparativ (→ Komp. außen), da R45 die Folge d- + Vokalindikator ausschließt und dq- 0 Korpusbelege hat. Die hebräischen Klassen-Pendants ohne EVA-Realisierung (Konj. v-, Präp. b-/m-, Artikel ha-) entfallen aus der Slot-Definition.
 - **Empirische Evidenz:** f1r: 1× korrekt geschichtete Präfixkette (okchoy (o-k-)); VERLETZUNG: P1.3: cthoary (c-o-, Grund a); P3.11: cphodales (c-o-, Grund a); P3.13: cphodaiils (c-o-, Grund a); P3.19: cthols (c-o-, Grund a); P3.19: dlocta (d-l-o-, Grund a) · f1v: 2× korrekt geschichtete Präfixkette (lkody (l-k-), dksheey (d-k-)); VERLETZUNG: P.5: cphoal (c-o-, Grund a) · f2r: 1× korrekt geschichtete Präfixkette (dlssho (d-l-)); VERLETZUNG: P.1: ckholsy (c-ol-, Grund a) · f3r: 2× korrekt geschichtete Präfixkette (qokody (qo-k-), oporar (op-o-)) · f4r: VERLETZUNG: P.8: cpholdy (c-ol-, Grund a); P.9: ckhochy (c-o-, Grund a) · f4v: 1× korrekt geschichtete Präfixkette (dlod (d-l-)); VERLETZUNG: P.9: qooko (qo-o-, Grund b) · f5r: VERLETZUNG: P.7: qotoeey (qo-o-, Grund b) · f6r: VERLETZUNG: P.10: odshe (o-d-, Grund c) · f6v: 2× korrekt geschichtete Präfixkette (qokchod (qo-k-), octham (o-c-)); VERLETZUNG: P.3: oochockhy (o-o-, Grund b); P.17: cthodam (c-o-, Grund a) · f7r: VERLETZUNG: P.6: qotoees (qo-o-, Grund b) · f7v: 2× korrekt geschichtete Präfixkette (oksholshol (o-k-), okshodeeen (o-k-)) · f8r: 2× korrekt geschichtete Präfixkette (okche (o-k-), oksheo (o-k-)); VERLETZUNG: P1.1: cfhodar (c-o-, Grund a) · f9r: VERLETZUNG: P.6: cfhodoral (c-o-, Grund a) · f9v: 1× korrekt geschichtete Präfixkette (oporody (op-o-)); VERLETZUNG: P.5: olcfholy (ol-c-o-, Grund a) · f10r: 1× korrekt geschichtete Präfixkette (octhody (o-c-)); VERLETZUNG: P.2: cthoor (c-o-, Grund a); P.6: qoctholy (qo-c-o-, Grund b); P.10: oqotar (o-qo-, Grund b) · f10v: 1× korrekt geschichtete Präfixkette (qokchyky (qo-k-)) · f11v: 1× korrekt geschichtete Präfixkette (qokchd (qo-k-)); VERLETZUNG: P.1: poldchody (ol-d-, Grund c) · f13r: 1× korrekt geschichtete Präfixkette (okchal (o-k-)) · f13v: 1× korrekt geschichtete Präfixkette (qokchory (qo-k-)) · f14r: VERLETZUNG: P.5: qotolo (qo-o-, Grund b) · f14v · f15r · f16v · f17r · f17v · f18r · f19r · f19v · f20r · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f26r · f26v · f27v · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f33r · f33v · f34r · f34v · f35r · f35v · f36r · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f43r · f43v · f44r · f44v · f45r · f46r · f46v · f47r · f48r · f48v · f49r · f49v · f50r · f50v · f51r · f51v · f52r · f52v · f53r · f53v · f54r · f54v · f55r · f55v · f56r · f57r · f57v · f58r · f58v · f66r · f66v · f67r1 · f67r2 · f67v1 · f67v2 · f68r1 · f68r2 · f68r3 · f68v2 · f68v3 · f69r · f69v · f70r1 · f70r2 · f70v1 · f70v2 · f71r · f72r1 · f72r2 · f72r3 · f72v1 · f72v2 · f72v3 · f73r · f73v · f75r · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · fRos · f86v3 · f86v4 · f86v5 · f86v6 · f87r · f87v · f88r · f88v · f89r1 · f89r2 · f89v1 · f89v2 · f90r1 · f90r2 · f90v1 · f90v2 · f93r · f93v · f94r · f94v · f95r1 · f95r2 · f95v1 · f96r · f96v · f99r · f99v · f100r · f100v · f101r1 · f101v2 · f102r1 · f102r2 · f102v1 · f102v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r
@@ -10246,7 +10797,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R42
 
 - **Regel-ID:** R42
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Kongruenzpflicht für ★★★★+**
 - **Formale Syntax und Bedingung:** Kondition für ★★★★+:; (a) Genus + Numerus kompatibel; (b) ≥ 1 unabhängiger Parallelbeleg im Corpus; ★★★ ohne Kongruenztest: vorläufig → Scheitern bei Nachanalyse → **Herabstufung auf ★★**
 - **Empirische Evidenz:** ykchaiin Mask.Sg. + aiin Sg.mask. ✓ f9r; ykchy Mask.Sg. + chy Sg. ✓ f11v; ykchor Mask.Sg. + chor Sg. ✓ f11r; ykshol Mask.Sg. + shol Sg. ✓ f15r; 4/4 Kongruenztests bestanden; ykam/ytor f18v: Parallelbeleg noch ausstehend
@@ -10256,7 +10807,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R43
 
 - **Regel-ID:** R43
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Multi-Folio-Validierungspflicht**
 - **Formale Syntax und Bedingung:** ★★★+: ≥ 2 verschiedene Folios mit sem. kompatiblem Kontext; Ausnahme: ★★★ Kand. bei ≥ 8 Einzelfolio-Belegen (Bestätigung innerhalb der nächsten 5 analysierten Folios; andernfalls → ★★)
 - **Empirische Evidenz:** ykam f18v (4×) → ★★★ Kand. bis Quire-H-Bestätigung; ytor f18v (3×) + f58r P.30 → ★★★★; ykair f16r (1×) → ★★ provisorisch (unter Minimum 8×); kchom f1r (2×) → ★★★ Kand. (Flag bleibt)
@@ -10266,7 +10817,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R44
 
 - **Regel-ID:** R44
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Konsekutive Kurzwurzel-Sequenzsperre**
 - **Formale Syntax und Bedingung:** 2 aufeinanderfolgende Tokens mit Basis ≤ 3 Konsonanten → Sequenz max. ★★; Ausnahmen (beide müssen erfüllt sein):; (a) mind. 1 Token = Rückwärtstest-Anker (R40-Ausnahme b); (b) R42-Kongruenzstandard erfüllt; Nicht anwendbar auf Funktionswort-Hauptwort-Paare
 - **Empirische Evidenz:** ykchaiin + daiin: daiin Rückwärtstest-Anker (b ✓) + R42-Kongruenz ✓ → R44 greift nicht; ky + chor: Funktionswort-Ausnahme → R44 greift nicht; Neues Verb + neues Objekt (je ★★★ Kand.): kein Anker, kein Parallelbeleg → Sequenz ★★; shol + neues Adj. (Einzelbeleg): shol Anker ✓, R42-Kongruenz fehlt → ★★
@@ -10286,7 +10837,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R45
 
 - **Regel-ID:** R45
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Aramäisches d-Relativpräfix** als morphologische Klasse
 - **Formale Syntax und Bedingung:** ^d + Konsonant (kein Vokalträger) → דְּ/דִּי (de-/di-, Relativpräfix „von/dessen/welches“); (a) Kein D1-Flag; (b) Äußerste morphologische Schale in R41-Hierarchie; **Abgrenzung:** d- + Vokalindikator = Basiskonsonant (z. B. dal)
 - **Empirische Evidenz:** f2r: P.6: dchol (3/3) · f5v: P.2: dchol (4/4) · f8r: P1.4: dchol (3/3) · f11r: P.4: dchol (3/3) · f13r: P.2: dchol (3/3) · f16v: P.4: dchol (3/3) · f19v: P.7: dchol (4/4) · f22r: dsheor P.7 (3/3 H/C/F): d-Relativpräfix als äußerste morphologische Schale (von dem, was Licht ist); regelkonforme Präfix-Hierarchie nach R41. · f22v: P.2: dshor (4/4) · f25v: P.5: dshor (3/3) · f27r: P.2: dchol (4/4) · f28r: P.7: dshor (3/3) · f32r: P.4: dshor (3/3); P.19: dchol (3/3) · f32v: P.5: dchol (4/4) · f35v: P.8: dchol (3/3) · f37r: P.6: dchol (4/4) · f37v: P.4: dshor (3/3) · f44r: P.6: dshor (4/4) · f44v: P.9: dshor (3/3) · f45v: P.7: dshy (3/3); P.10: dshor (3/3); P.11: dcholdy (3/3) · f49r · f49v · f51v · f58r · f68r2 · f68v3 · f75r · f79r · f81r · f86v5 · f86v6 · f87r · f88v · f115r · f58r: dshodal (P.2), dshor (P.4), dchairam (P.5), dtor (P.34), dtshol (P.38), dchol (P.40): 6 klare Instanzen; alle durch דְּ-Relativpräfix vollständig aufgelöst; 6 D1-Fehlklassifikationen zurückgezogen
@@ -10296,7 +10847,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R46
 
 - **Regel-ID:** R46
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Wurzelketten-Ausnahme für R44**
 - **Formale Syntax und Bedingung:** ≥ 3 aufeinanderfolgende Tokens morphologisch als Ableitungen einer einzigen validierten Basiswurzel → R44 greift nicht; Nachweis: explizite Dokumentation aller Ableitungsformen; ein nicht-ableitbares Token bricht die Kette; GibberishTest-neutral (Pseudowörter bilden keine systematischen Wurzelketten)
 - **Empirische Evidenz:** f58r P.5: char.ar.al.char.arary.ytalar: 6 Tokens, alle Derivate der validierten Basiswurzel א-ו-ר (Licht); R44 greift nicht; semantisch: astronomische Licht-Litanei über Sternglanz
@@ -10306,7 +10857,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R47
 
 - **Regel-ID:** R47
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **qo-Präfix-Vollintegration ab Quire H** (Erweiterung von R33)
 - **Formale Syntax und Bedingung:** Quire-Progressionsskala:; Quires A+B: niedrigste Dichte (Ø 2,8 % im Label-Register; vgl. R62); Quire C: emergierend (R33); Quire T: vollständig; Quire H: vollständig (~8 %); Die Progression ist Teil des in R62 quantifizierten korpusweiten Registergradienten (Kosmologie < Herbal < Pharma < Balneologie), nicht auf Quire H beschränkt.
 - **Empirische Evidenz:** f58r (Quire H, Spr. A): 28+ qo--Formen in ~350 Token (Stichprobe: qor, qokaiin, qocphody, qokalam, qotyshey, qokaldy, qotaily u. a.); Vergleich: f17r/v Quire C (R33): 13 Belege/250 Token; f57r Quire T (Spr. B): ~8 %; f1r Quire A: 0/260 Token
@@ -10316,7 +10867,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R48
 
 - **Regel-ID:** R48
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Randstern-System Quire H**: astronomisches Register
 - **Formale Syntax und Bedingung:** 6-Zacken (kein Kern) → Block 1: generisches Sternen-Register; 7-Zacken (kleiner Kern) → Block 2: Planetenreihe; 8-Zacken (größerer Kern) → Block 3: op-Koordinatenformat; Prinzip register-übergreifend identisch: Randstern = struktureller Gliederungsmarker
 - **Empirische Evidenz:** f58r: Stern 1 (6-Zacken) über P.1 → Block P.1–P.15 (~150 Token); Stern 2 (7-Zacken) über P.16 → Block P.16–P.25 (~100 Token); Stern 3 (8-Zacken) über P.26 → Block P.26–P.40 (~155 Token); Kolophone (=) an P.15 und P.25 als Blockabschluss
@@ -10336,7 +10887,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R50
 
 - **Regel-ID:** R50
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Galiläische Guttural-Abschwächung**: Sprache-B-Vokalklärung
 - **Formale Syntax und Bedingung:** (a) ee → Tsere-Vokal (ֵ) ausschließlich, nicht als ה+ה (Doppellaryngal); (b) oo → Vav-Holam (וֹ) ausschließlich, nicht als ו+ו; (c) D2-Warnungen durch Interpretation B automatisch suspendiert bei validierten Spr.-B-Formen; **Ausnahme:** ch+[Vokal]+ol (ח-ע-ל) = genuine Benachbarung, nicht von R50 erfasst; _v7.2: ot-Kompositum-Dreikette (otol+otaiir+otchos) = strukturelle Intensivierung durch Dreifach-ot_
 - **Empirische Evidenz:** f24v: P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens): strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50. · f26r: P.5: qokeedy (3/3); P.8: qokeedy (3/3) · f26v: P.5: qoteedy (4/4) · f31r: P.10: qokeedy (3/3) · f31v: P.1: sheedy (3/3) · f33r: P.4: cheedy (3/3) · f34r: P.5: qoteedy (3/3) · f39v: P.7: sheedy (4/4); P.10: sheedy (4/4) · f40v: P.17: qokeedy (3/3) · f41r: P.9: qokeedy (4/4); P.10: qokeedy (4/4) · f41v: P.3: qokeedy (4/4) · f43r: P.12: qokeedy (3/4) · f46r: P.6: sheedy (3/4) · f46v: P.7: qokeedy (5/5); P.6: sheedy (5/5) · f50r: P.3: sheedy (4/5) · f57r: P.7: qokeedy (3/3); P.7: sheedy (3/3); P.8: sheedy (2/3) · f66r: R.29: cheedy (3/3); R.2: qokeedy (2/3); R.31: sheedy (3/3) · f72r1: R2.1: cheedy (2/2) · f73v: R1.1: qoteedy (2/2) · f75r: P.4: qokeedy (3/4); P.6: qokeedy (4/4); P.11: qokeedy (4/4); P.25: qokeedy (4/4); P.28: qokeedy (4/4); P.29: qokeedy (4/4); P.36: qokeedy (4/4); P.38: qokeedy (4/4); P.39: qokeedy (4/4); P.41: qokeedy (4/4); P.42: qokeedy (3/4); P.5: sheedy (3/4); P.16: sheedy (4/4); P.18: sheedy (4/4); P.28: sheedy (3/4); P.42: qoteedy (4/4) · f75v · f76r · f76v · f77r · f77v · f78r · f78v · f79r · f79v · f80r · f80v · f81r · f81v · f82r · f82v · f83r · f83v · f84r · f84v · f85r1 · f85r2 · f86v3 · f86v5 · f86v6 · f88v · f94r · f95r1 · f101v2 · f103r · f103v · f104r · f104v · f105r · f105v · f106r · f106v · f107r · f107v · f108r · f108v · f111r · f111v · f112r · f112v · f113r · f113v · f114r · f114v · f115r · f115v · f116r · Quire M (f77r): D2-Warnungen 42→3 (93 % Reduktion); häufigste Tokens: qokeedy, qoteedy, cheedy, sheedy, qokeey, cheey, sheeol; Residualfälle: cheeol (P.21), cheol (P.24, P.38). Zodiak-Register (Quire K, 4 Folios, v6.9): 30+ ee-Tokens in f71r/f71v/f72r1/f72r2, kein D2-Gegenbeispiel. v7.2: ot-Kompositum-Dreikette f24v P.2 (otol+otaiir+otchos)
@@ -10346,7 +10897,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R51
 
 - **Regel-ID:** R51
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Illustrationszwickel-Einschübe**: Platzmangel-Querverweise
 - **Formale Syntax und Bedingung:** Bedingungen für Zwickel-Einschub:; (a) 1–3 Zeichen zwischen/nach {plant}-Markern (kein vollständiger Satz); (b) Zeichenqualität verschlechtert (!!!-Notation); (c) mehrere Fragmentparagraphen in Folge; Interpretation: nachträgliche Kreuzreferenz-Einschübe des Schreibers
 - **Empirische Evidenz:** f21v: P.7: otchy.s.sheaiin-{plant}: s-Einschub zwischen Textsequenz und {plant}-Marker; 3/4 Transkriptoren-Konsens (H/C/F/U; F-Layer zeigt s ebenfalls). · f20v P.7 (s vor {plant}), P.8 (d.s vor {plant}), P.9 (d.s!!!!!! vor {plant}): qualitative Eskalation; f22v P.4 (saiin als Vollwort zwischen 2×{plant}, strukturell stärkstes Beispiel: שׂ+עַיִן = "gleich dem Auge") + P.10 (s vor {plant})
@@ -10356,7 +10907,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R52a
 
 - **Regel-ID:** R52a
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Determinans-y im Zodiak-Sternlabel-Register**
 - **Formale Syntax und Bedingung:** Suffixe -y, -dy, -ody (~47 % der Labels) → aramäischer Status Emphaticus (Suffixartikel); Optional: nackter Kernstamm existiert parallel (okal= neben okaly=); Zusatz-Varianten: -ary, -aly; Alle resultierenden Kernstämme morphologisch intakt nach Suffix-Abzug
 - **Empirische Evidenz:** f70v1: 7/15 Sternlabels (47 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S2.1: dy=, S2.5: otaly=, S2.8: okolshy=). · f70v2: 11/29 Sternlabels (38 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S2.1: oty=, S2.2: ody=, S2.4: okaly=). · f71r: 7/15 Sternlabels (47 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.3: oteoaldy=, S1.5: okeoaly=, S1.6: otaleky=). · f71v: 6/15 Sternlabels (40 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.2: chfaly=, S1.4: otchody=, S1.5: olcphy=). · f72r1: 8/15 Sternlabels (53 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.1: oshodody=, S1.2: dainy=, S1.3: ary=). · f72r2: 13/29 Sternlabels (45 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S0.1: ofchdady=, S0.2: oklairdy=, S0.4: okairy=). · f72r3: 8/30 Sternlabels (27 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.3: olalsy=, S1.8: aloly=, S1.11: ofsholdy=). · f72v1: 19/30 Sternlabels (63 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.1: oeeoty=, S1.2: octhy=, S1.3: oteoly=). · f72v2: 15/30 Sternlabels (50 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.1: oeedey=, S1.5: ocsesy=, S1.6: okeory=). · f72v3: 18/30 Sternlabels (60 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S1.3: orchey=, S1.5: okey=, S1.6: otcheody=). · f73r: 18/30 Sternlabels (60 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S0.1: otoly=, S0.2: chockhy=, S0.3: okedy=). · f73v: 17/30 Sternlabels (57 %) tragen Determinans-Suffix -y/-dy/-ody (z. B. S0.2: oteody=, S0.3: oteody=, S0.4: cheody=). · Minimalpaar-Kontrolle: okal= (3×: S1.3, S1.5, S1.12) vs. okaly= (2×: S1.4, S1.12) in f72r2: Suffix als optionaler Determinant belegt; keine R40-Konflikte nach Suffix-Abzug
@@ -10366,7 +10917,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R53
 
 - **Regel-ID:** R53
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Pflanzen-Titel-Duplikation** (T-Klassen-Titelposition am Folioende)
 - **Formale Syntax und Bedingung:** **Subtyp A:** R35-Duplikation: [Duplikation+Direktional=]; **Subtyp B:** Emphase-Direktional: [ee-Emphase+Direktional=]; **Subtyp C:** Deskriptiv/Identifikatorisch: [Zeichen-Kompositum+Direktional=]; Strikt T-Klassen-Titelposition (Unterschied zu R35: allgemeine Vollheilungs-Emphase)
 - **Empirische Evidenz:** f22v: daldalol= T.16 (4/4 H/C/F/U): dal·dal+ol: Subtyp A (doppelte Reduplikation des Schwäche-Terms mit nachfolgendem ol); Titellemma am Seitenrand. · f23v: P.12: eeeoly (4/4) · f24r: T.20 sam.chorly=: T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt). · f25r: T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig). · **Beleg 1** f22v T.16: daldalol= (dal·dal+ol): Subtyp A; **Beleg 2** f23v P.12: eeeoly= ({plant}-Titel): Subtyp B; **Beleg 3** f24r T.20: sam.chorly=: T-Klassen-Formel sham + kor + li; **Beleg 4** f25r T.7: dair.otaiir.otosy=: Subtyp C; 4 Folios, 3 Subtypen
@@ -10386,7 +10937,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R56
 
 - **Regel-ID:** R56
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **sho.sho-Emphase**: direkte Wortwiederholung ohne Genitivbrücke
 - **Formale Syntax und Bedingung:** sho.sho ohne Brückenpartikel: lexem-spezifische Unterregel von R15 Typ A (X·X); Unterschied zu R24 (shol·dy·…·shol): keine Genitivbrücke; Unterschied zu R30 (sho- als Präfix in Komposita): Token-Ebene
 - **Empirische Evidenz:** f24v: P.14 sho.sho (4/4 Konsens, Positionen 3 und 4): direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg. · f27v: sho·sho P.7 (4/4 Transkriptoren: C/F/H/U schreiben übereinstimmend sho.sho als zwei eigenständige Token an Positionen 1 und 2): direkte Wortwiederholung ohne Brückenpartikel.
@@ -10396,7 +10947,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R58
 
 - **Regel-ID:** R58
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **3×daiin-Konzentration** in einer Zeile
 - **Formale Syntax und Bedingung:** 3× daiin-Tokens in einer einzigen Paragraph-Zeile → maximale Urteils-Konzentration; Unterschied zu R19 (allg. Intensivierungsrhetorik): R58 zählt Zeilendichte; Unterschied zu R9 (3–5× pro Folio): R9 zählt folio-weite Häufigkeit
 - **Empirische Evidenz:** f5v: P.3: 3× daiin · f25v: P.2: 3× daiin · f32v: P.9: 3× daiin · f38v: P.3: 3× daiin · f39r: P.14: 3× daiin · f46r: P.3: 3× daiin · f53v: P.4: 3× daiin · f89r2: P1.3: 4× daiin; P3.9: 3× daiin · f101r1: P.8: 5× daiin · f101v2: P.4: 3× daiin; P.6: 3× daiin · f32v P.9: otchol.daiin.daiin.ctho.daiin.qotaiin (H/C/F/U konsistent)
@@ -10406,7 +10957,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R59
 
 - **Regel-ID:** R59
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **qo als isolierter Konnektiv-Token**
 - **Formale Syntax und Bedingung:** qo als Einzelwort-Token (gefolgt von Punkt-Separator) = bare וְ (Vav conjunctivum als Partikel); Abgrenzung von R1: R1 = Verbundpräfix (qo+Stamm); R59 = alleinstehendes Wort; In Spr. A (Quire A): max. 1× pro Folio belegbar
 - **Empirische Evidenz:** f1v: P.7: qo (4/4) · f5v: P.3: qo (4/4) · f19v: P.7: qo (4/4) · f28r: qo in P.1 als möglicher Solitär: Transkriptor C liest `chy.qo!l.dy` (qo durch Punkt-Separator eindeutig abgetrennt); H liest `chy!qo.l!dy` (unsichere linke Grenze), F liest `chy!qo!l!dy` (alle Grenzen unsicher). Präsenz von qo im Token-Segment durch alle drei Transkriptoren gestützt; eindeutige Solitär-Lesart nur bei C. · f45r: P.3: qo (3/3) · f49r: P.2: qo (3/3) · f65v: P.6: qo (3/3) · f76r: R.16: qo (4/4); R.23: qo (4/4); R.36: qo (3/4) · f76v: P.7: qo (4/4); P.40: qo (4/4) · f80v: P.20: qo (4/4) · f83v: P2.11: qo (4/4); P2.30: qo (4/4) · f87v: P.6: qo (3/3) · f89r2: P3.11: qo (4/4) · f108r: P.6: qo (3/3) · f111v: P.21: qo (4/4) · f112r: P.12: qo (3/4) · f112v: P.4: qo (3/3) · f115r: P.14: qo (2/2) · f116r: P.3: qo (2/2); P.7: qo (2/2); Q.42: qo (2/2)
@@ -10416,7 +10967,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R60
 
 - **Regel-ID:** R60
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **Pharmakologische Pflanzenteil-Annotation**
 - **Formale Syntax und Bedingung:** **Layout-Typen:**; **irregular** (Apex-Text: gesamter Text über Pflanze = FLOS/FRUCTUS/Triebspitzen als Einheit); **horizontal-bilateral** (Bilateral-Blüte: Indikation links + Therapie rechts auf Blüten-Höhe); **vertical** (Vertikale Zonentrennung: oben = FLOS/FRUCTUS, unten = FOLIUM/CAULIS); **horizontal-multi** (Interweaved: jede Textzeile neben anderem Pflanzenteil); _Kein {plant}-Marker = Ganzpflanzen-Präparat (TOTUS)_; **Kor. 1 ★★★:** Gilt für Spr. A + B (register-unabhängig); **Kor. 2 ★★★:** Mandrake-Menschenkopf = ikonographisches Toxizitäts-Signal; **Kor. 3 ★★★★★:** FOLIUM-Zone systematisch textfrei (25/25 Folios, 0 Gegenbelege); **Kor. 4 ★★★★★:** Drei-Kategorien-Farbcode: Fläche (stumm) / Linie (illustrativ) / Textur (prescribiert)
 - **Empirische Evidenz:** f1v: Farbsystem Ebene 1 inaktiv · f2r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f2v: Farbsystem Ebene 1 inaktiv; Layout Typ vertical · f3r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f3v: Farbsystem Ebene 1 aktiv; RADIX textfrei · f4r: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-bilateral; FOLIA textfrei (Korollar 3) · f4v: Farbsystem Ebene 1 inaktiv · f5r: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; FOLIA textfrei (Korollar 3) · f5v: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f6r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f6v: Farbsystem Ebene 1 inaktiv; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3) · f7r: Farbsystem Ebene 1 aktiv; RADIX textfrei · f7v: Farbsystem Ebene 1 aktiv; RADIX textfrei · f8r: Farbsystem Ebene 1 inaktiv; Layout Typ horizontal-multi; RADIX textfrei; FOLIA textfrei (Korollar 3) · f8v: Farbsystem Ebene 1 aktiv; Layout Typ horizontal-multi; RADIX textfrei · f9r: Farbsystem Ebene 1 aktiv; RADIX textfrei; FOLIA textfrei (Korollar 3) · f9v: Farbsystem Ebene 1 inaktiv; RADIX textfrei · f10r: Farbsystem Ebene 1 aktiv; Layout Typ irregular · f10v: Farbsystem Ebene 1 inaktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11r: Farbsystem Ebene 1 aktiv; Layout Typ irregular; RADIX textfrei; CAULIS textfrei; FOLIA textfrei (Korollar 3); FLOS textfrei · f11v · f13r · f13v · f14r · f14v · f15r · f15v · f16r · f16v · f17r · f17v · f18r · f18v · f19r · f19v · f20r · f20v · f21r · f21v · f22r · f22v · f23r · f23v · f24r · f24v · f25r · f25v · f26r · f26v · f27r · f27v · f28r · f28v · f29r · f29v · f30r · f30v · f31r · f31v · f32r · f32v · f33r · f33v · f34r · f34v · f36r · f36v · f37r · f37v · f38r · f38v · f39r · f39v · f40r · f40v · f41r · f41v · f42r · f42v · f43r · f43v · f1v–f10v: 100 % konsistent (Ebene 1); pol (Frucht-Term) an Frucht-Position f22r P.1 ★★★★★; f19r: gesamter Text auf Blüten-Höhe, saiin+chor semantisch kohärent mit Kornblumen-Pharmakologie (Augenwasser, Konjunktivitis); rote Wurzeln ohne Text: f14r, f15r, f22r, f28r, f30v, f13r, f2r, f7r, f031r, f7v, f8v (15 Belege); f010r: rote Oval-Strukturen (Nicht-Wurzel!) ohne Text; f9r: rote Punkt-Ähre MIT Text = FLOS-therapeutisches Rot ≠ homogenes Terracotta; 21/21 analysierten Folios zeigen selektive Pflanzenteil-Annotation
@@ -10436,7 +10987,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R62
 
 - **Regel-ID:** R62
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** qo--Präfixdichte als Register-/Konnektivitätsmarker (keine Dialektgrenze)
 - **Formale Syntax und Bedingung:** qo- ist ein produktives, separierbares Präfix (וְ), dessen Belegdichte mit der Textsorte/dem Konnektiv-Register eines Folios korreliert, nicht mit der Currier-Sprachklasse A/B.; Positionsverteilung im Token-Strom nahezu zufällig (Ø rel. Position 0,534, n=5086), also kein Layout-/Strukturmarker.; 92,4 % aller qo--Token (91,7 % bei Stämmen ≥3 Zeichen) haben einen unabhängig belegten Stamm ohne qo-, also keine Fusionsform.; 45,4 % der qo--Tokenmasse entfallen auf nur 12 wiederkehrende Stämme (keedy, keey, kain, kedy, kaiin, kal, kar, l, ky, kol, key, tedy): Verteilungsmuster einer grammatikalisierten Partikel.; R1/R33/R47/R59 beschreiben Spezialfälle desselben Effekts.
 - **Empirische Evidenz:** Korpusweite Auszählung (H-Layer, n=37.094 Token, 220 Folio-Einheiten, Stolfi-Tokenisierung): Ø qo--Dichte Kosmologie (f65–f73) 2,8 %; Herbal A (f1–f33) 8,8 %; Herbal B (f34–f58) 9,4 %; Rezept/Pharma (f87–f102) 11,1 %; Pharma-Gefäße (f99–f116) 15,0 %; Balneologie (f75–f86) 21,1 %; Pearson-r(qo--Dichte, Funktionssuffix-Dichte -edy/-eedy/-ey/-eey) = 0,527; häufigste Vorgänger-Token vor qo-: shedy (191), chedy (179), qokeedy (122), shey (104), qokeey (82)
@@ -10446,7 +10997,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R63
 
 - **Regel-ID:** R63
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** qo--Präfigierung als gerichteter Balneologisch-Verstärker
 - **Formale Syntax und Bedingung:** Anlagerung von qo- an einen Stamm verschiebt dessen Registerverteilung systematisch zusätzlich Richtung Balneologisch (f75–f86), unabhängig von der bereits vorhandenen Registerneigung des bare-Stamms.; Bei Kosmologisch, Herbal A und Herbal B sinkt der Bias durch qo--Präfigierung dagegen.; Ergänzt R62 (allgemeine Registerkorrelation) um eine gerichtete Komponente speziell der Präfigierung.; Kontrolltest (R64) bestätigt: Effekt ist qo--spezifisch, nicht bei o-/l- in vergleichbarer Stärke reproduzierbar, t- kombiniert sich mit diesen Stämmen gar nicht.
 - **Empirische Evidenz:** 12/12 geprüfte Hochfrequenz-Stämme zeigen Balneologisch-Bias-Zunahme durch qo-, keiner zeigt Abnahme (p≈0,0002 bei Zufallsverteilung); Ø Bias Balneologisch: bare 1,10 → qo+Stamm 2,16; stärkste Einzelfälle: l (0,86→3,29), kedy (1,92→2,64), kal (1,35→2,65); gegenläufig: Ø Bias Herbal B bare 1,36 → qo+Stamm 0,55; Kosmologisch 0,54 → 0,11
@@ -10456,7 +11007,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R64
 
 - **Regel-ID:** R64
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** qo--Balneologisch-Effekt ist präfixspezifisch (Kontrolltest gg. o-/l-/t-)
 - **Formale Syntax und Bedingung:** Der in R63 belegte Balneologisch-Verstärkungseffekt bei qo--Präfigierung zeigt sich bei o- nur schwach/uneinheitlich und bei l- gar nicht: kein generisches Präfigierungs-Artefakt, sondern an qo- als spezifisches Morphem gebunden.; t- kombiniert sich mit keinem der 12 Stämme (konsistent mit R4: t- = verbale Flexion, inkompatibel mit nominalen/partikelartigen Stämmen).
 - **Empirische Evidenz:** Kontrolltest an denselben 12 Stämmen (H-Layer, Stolfi-Tokenisierung): qo- 12/12 mit Bias-Zunahme, Ø Δ=+1,06; o- 8/12 Zunahme, 4/12 Abnahme, Ø Δ=+0,10; l- 5/11 Zunahme, 6/11 Abnahme, Ø Δ=−0,14 (kein Trend); t- 0/12 auswertbare Kombinationen; Beispiel Stamm l: bare 0,86 → qo+l 3,29 (Δ+2,43) vs. o+l 2,17 (Δ+1,31)
@@ -10476,7 +11027,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 ### Regel R66
 
 - **Regel-ID:** R66
-- **Status:** Validiert
+- **Status:** Belegt (≥ 2 Belege)
 - **Name / Fokus:** **c-Bank-Ligatur**: cth/ckh/cph/cfh als basisinitiale Einheit
 - **Formale Syntax und Bedingung:** Cluster c + Galgenkonsonant (t/k/p/f) + h bildet EINE Zeicheneinheit (Zeichenmapping, Gruppe compound; mechanisch als ein Token, keine Dreier-Zerlegung; Lesung: c = כְּ (Komparativ-Präfix, R41-Slot Komparativ), Galgenkonsonant = erster Wurzelkonsonant, h ohne Lautwert (Bestandteil der Bank); Positionsbedingung -- der Cluster steht basisinitial, d. h. wortinitial oder unmittelbar nach vollständiger Präfixkette; Korpus H-Layer 2 049 von 2 111 Vorkommen (97,1 %); Abgrenzung -- c + t/k/p/f OHNE nachfolgendes h ist kein Bank-Cluster und wird nach Einzelzeichen zerlegt (ca. 60 Vorkommen); Morphologie-Notation im Lexikon einheitlich k- + X- + Rest.
 - **Empirische Evidenz:** Paläografische Basis -- f68r2.S.0 Sternlabel, dieselbe Glyphe bei vier Transkriptoren als cth (H), !tey (R), c!hy + {gallows lands on 2nd 'ch'} (Grove), s!hy + {gallows lands on 'sh'} (Stolfi); die Bank-Notation stammt von den Transkriptoren selbst. 62 wurzelinterne Restfälle (2,9 %) sind überwiegend Varianten ohne Vokalindikator (qcthy/qckhy/qcthey gegen qocthy/qockhy) sowie Doppelcluster (ckhcfhhy, cthachcthy, cpheckhy) -- kein eigenes Muster, keine Gegenevidenz zur Positionsbedingung.
@@ -10494,7 +11045,7 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 
 ## VII. Rückwärtstest-Statistik
 
-47 hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.
+47 hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Gesucht wurde nur im Manuskript. Ob die Treffer über dem Zufall liegen, zeigt die Nullrate unten.
 
 | Kategorie | Ergebnis |
 | --- | --- |
@@ -10504,6 +11055,19 @@ Alle Einträge ab ★★★: Stammwörter, Ableitungen und R43-Kandidaten.
 | Fehlschläge (Typ II) | 3 |
 | Falsch-positiv (gesamt) | 0 |
 
+
+### Nullrate: Zufallsstrings gleicher Länge
+
+Für jede Vorhersage wurden 200 zufällige Strings gleicher Glyphenlänge erzeugt (Seed 42) und im Korpus gesucht: Unigramm-Strings aus der Zeichenhäufigkeit des Korpus und Markov-2-Strings (Glyphenkette 2. Ordnung, dieselbe Kontrolle wie im CUT- und Gibberish-Test). Der Anteil, der als Korpustyp existiert, ist die Nullrate. Die Vorhersagen zählen als Beleg nur, wenn ihre Trefferquote (Existenz im Korpus) beide Nullraten um mindestens 5 Prozentpunkte übertrifft.
+
+| Klasse | Vorhersagen im Korpus | Nullrate Unigramm | Nullrate Markov-2 | Urteil |
+| --- | --- | --- | --- | --- |
+| Typ I (eingefroren) | 90 % | 20.1 % | 85.6 % | Beschreibung, kein Beleg |
+| Typ II (post hoc) | 48.6 % | 2.5 % | 39.4 % | trennt von den Kontrollen |
+| Alle | 57.4 % | 6.2 % | 49.2 % | trennt von den Kontrollen |
+
+
+**Beschreibung, kein Beleg:** Die Vorhersagen kommen zu 90 % im Korpus vor, zufällige Strings gleicher Länge zu 85.6 %. Die Trefferquote trennt nicht vom Zufall; sie beschreibt, dass das Mapping kurze, häufige Formen erzeugt.
 
 **Typ I: Genuine Vorhersagen (10 / 10 · 100%)**
 
@@ -10933,7 +11497,7 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 
 **Seed:** 42 (reproduzierbar: jeder Lauf erzeugt dieselben Pseudowörter)
 
-**Parameter:** 10 Läufe × 50 Wörter/Lauf · GPA-1 Hapax-Filter aktiv · Abbruchschwelle > 15 % · Warnzone 11–15 % · Zielkorridor ≤ 10 %
+**Parameter:** 10 Läufe × 50 Wörter/Lauf · GPA-1 Hapax-Filter aktiv · Abbruchschwelle > 15 % je Lauf (Protokoll nicht bestanden ab mehr als 20 % der Läufe darüber oder im Mittel) · Warnzone 11–15 % · Zielkorridor ≤ 10 %
 
 ### Protokoll: Einzelläufe
 
@@ -10992,10 +11556,21 @@ Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher 
 
 _Hinweis: Die Generator-Validierung misst die statistische Ähnlichkeit zwischen generierten Pseudowörtern und den Worttypen des Lexikons (jeder Eintrag einmal, nicht das Token-Korpus). Kein Testkriterium, nur Generator-Diagnose._
 
+### Voynich-ähnliche Kontrollen (gleicher Seed, gleiche Wortzahl)
+
+| Text | FP-Rate ∅ | σ | Min–Max | Lexikonanteil der Erstziehung |
+| --- | --- | --- | --- | --- |
+| Pseudowort-Generator | 11.8 % | ±3.7 % | 6–18 % | 1.2 % |
+| Markov-2 aus Voynich-Glyphen | 8.8 % | ±4.9 % | 0–18 % | 45.0 % |
+| Naibbe-Chiffretext (Latein) | 1.4 % | ±0.9 % | 0–2 % | 40.2 % |
+
+
+_Die FP-Rate zählt nur Wörter außerhalb des Lexikons. Der Lexikonanteil zeigt, wie viele Erstziehungen der Kontrolltexte bereits Lexikoneinträge waren, also Wörter, die der Übersetzer liest, obwohl der Text keine Botschaft trägt. Weist das Regelwerk Kontrollwörter nicht seltener zurück als Generatorwörter, misst der Test die Form der Pseudowörter, nicht die Grammatik des Manuskripts._
+
 ### Befund
 
-⚠ **Protokoll BESTANDEN MIT WARNUNG:** Mittlere FP-Rate 11.8 % in der Warnzone (11–15 %). Wird beobachtet, keine Sofortmaßnahme nötig.
-✓ **Entropie-Validierung BESTANDEN:** ΔH Grammatik = -0.011 bit, innerhalb des Toleranzbands ±0.2 bit. Die Grammatikregeln erklären die statistische Kompression.
+⚠ **Protokoll NICHT BESTANDEN:** 3 von 10 Läufen über der Abbruchschwelle von 15 % (Mittel 11.8 %). Die Schwelle gilt je Lauf; mehr als 20 % der Läufe darüber lassen das Protokoll durchfallen.
+✓ **Entropie-Benchmark (H1) im Toleranzband:** ΔH Grammatik = -0.011 bit (±0.2 bit). Das zeigt nur, dass die Generatorwörter die Zeichenhäufigkeiten des Manuskripts treffen. Die sequentielle Kompression (H2) reproduzieren die Regeln nicht; die Grammatikregeln erklären die statistische Kompression nicht (OP3, OP17).
 
 ## IX. Verankerte Referenz-Sequenzen
 
@@ -11905,45 +12480,59 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 
 Candidate Uniqueness Test: Misst, ob das Regelwerk pro EVA-Token eine dominante Lesart erzwingt oder mehrere gleichwertige zulässt. **Phase 1** bewertet Kandidaten gegen das Lexikon (großer TopGap = eindeutig), **Phase 2** erzeugt Lesarten generativ aus den formalisierten Regeln, **Phase 2b** prüft zusätzlich R19 (Intensivierungsrhetorik) auf echten Absatzsequenzen.
 
-**Seed:** 42 (reproduzierbar) · **Stichprobe:** 300 Tokens (235 distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex. Phase 1 und 2 nutzen dieselbe Stichprobe, Phase 2b sampelt echte Absatzsequenzen bis zum gleichen Token-Budget.
+**Seed:** 42 (reproduzierbar) · **Stichprobe:** 2000 Tokens (969 distinkte Typen) aus dem majoritätsbestätigten Korpus-Tokenindex. Phase 1 und 2 nutzen dieselbe Stichprobe, Phase 2b sampelt echte Absatzsequenzen bis zum gleichen Token-Budget.
 
 ### Phase 1: Lexikon-CUT: Aggregatmetriken
 
 | Kennzahl | Wert |
 | --- | --- |
-| TopGap-Median | 17.5 |
-| Top-1-Quote (TopGap > 20) | 48 % |
-| Ambiguitätsindex (∅ Kandidaten) | 0.9 |
-| N analysiert | 300 |
-| davon distinkte Typen | 235 |
+| TopGap-Median | 15 |
+| Top-1-Quote (TopGap > 20) | 44 % |
+| Ambiguitätsindex (∅ Kandidaten) | 0.8 |
+| N analysiert | 2000 |
+| davon distinkte Typen | 969 |
 
 
 ### Phase 1 nach Lesarten-Kollaps: OP5-Referenzkennzahl
 
 | Kennzahl | Wert |
 | --- | --- |
-| Abdeckung (≥ 1 Lesart) | 63 % |
-| Exklusivitätsquote | 81 % |
+| Abdeckung (≥ 1 Lesart) | 59 % |
+| Exklusivitätsquote | 82 % |
 | TopGap-Median (kollabiert) | 46 |
 | Top-1-Quote (kollabiert) | 87 % |
-| N analysierbar | 189 |
+| N analysierbar | 1170 |
 
 
-Rohwerte und kollabierte Werte stammen aus demselben Lauf (Seed 42, N=300). Die Kennzahlen in OP5 (N=1000) sind eine eigene, größere Stichprobe und weichen deshalb ab. Zitierfähig ist die Exklusivitätsquote erst ab 1000 analysierbaren Tokens.
+Rohwerte und kollabierte Werte stammen aus demselben Lauf (Seed 42, N=2000); OP5 zitiert dieselbe Stichprobe. Zitierfähig ist die Exklusivitätsquote erst ab 1000 analysierbaren Tokens.
+
+### Kontrollen im selben Lauf
+
+Dieselbe Phase 1 auf gleich großen Stichproben sinnfreier Kontrolltexte (eigener Zufallsstrom aus demselben Seed). Die Exklusivität misst die innere Eindeutigkeit des Regelwerks; als Beleg für das Lesemodell zählt sie nur, wenn das Manuskript jede Kontrolle um mindestens 5 Prozentpunkte übertrifft.
+
+| Text | Abdeckung | Exklusivität | TopGap-Median (kollabiert) | N analysierbar |
+| --- | --- | --- | --- | --- |
+| Manuskript | 59 % | 82 % | 46 | 1170 |
+| Markov-2 aus Voynich-Glyphen | 57 % | 81 % | 46 | 1137 |
+| Naibbe-Chiffretext (Latein) | 54 % | 83 % | 48 | 1083 |
+
+
+**Beschreibung, kein Beleg:** Exklusivitätsquote Manuskript 82 %, beste Kontrolle 83 %. Der Abstand liegt unter 5 Prozentpunkten; die Kennzahl beschreibt das Regelwerk, nicht den Text (OP15).
 
 ### Hotspot-Regeln (gewinnende Kandidaten, ohne Auto-Regeln)
 
 | Regel | Häufigkeit |
 | --- | --- |
-| R40 | 65 |
-| R42 | 17 |
-| R4 | 3 |
-| R50 | 2 |
+| R40 | 363 |
+| R42 | 122 |
+| R4 | 31 |
+| R50 | 11 |
+| R18 | 5 |
 
 
 ### Phase 1: Befund
 
-⚠ **Warnzone:** TopGap-Median 17.5 (15–20). Tendenz zur Eindeutigkeit, aber noch nicht im Zielkorridor.
+⚠ **Kritisch:** TopGap-Median 15 (≤ 15). Das Regelwerk erzwingt für die Stichprobe meist keine eindeutige Lesart.
 
 ### Phase 2: Generativer CUT
 
@@ -11951,11 +12540,11 @@ Rohwerte und kollabierte Werte stammen aus demselben Lauf (Seed 42, N=300). Die 
 
 | Kennzahl | Wert |
 | --- | --- |
-| Ablehnungsquote (R41/R65) | 0.3 % |
-| davon R41 | 1 |
-| davon R65 | 0 |
-| ∅ Branch-Count | 0.91 |
-| Tokens mit Verzweigung | 195 |
+| Ablehnungsquote (R41/R65) | 1.1 % |
+| davon R41 | 14 |
+| davon R65 | 7 |
+| ∅ Branch-Count | 0.88 |
+| Tokens mit Verzweigung | 1262 |
 | Gekappt (Suchraum > Limit) | 0 |
 
 
@@ -11965,14 +12554,14 @@ Rohwerte und kollabierte Werte stammen aus demselben Lauf (Seed 42, N=300). Die 
 
 | Kennzahl | Wert |
 | --- | --- |
-| Absätze analysiert | 37 |
-| Tokens analysiert | 303 |
-| R19-Treffer | 5 |
+| Absätze analysiert | 280 |
+| Tokens analysiert | 2001 |
+| R19-Treffer | 24 |
 
 
 ## XIV. Offene Probleme und ungelöste Widersprüche
 
-Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Entzifferungssystem ist eine **starke Lesehypothese**, keine bewiesene Entzifferung.
+Dokumentation der statistischen Anomalien und methodischen Grenzen (eingeführt v7.5). Das Entzifferungssystem ist eine **Lesehypothese, die die Kontrolltests bisher nicht besteht** (OP15, OP17), keine Entzifferung. Die Nummerierung hat Lücken: OP6 bis OP11 waren Arbeitsaufträge (Übersetzungen, Positionskarten, Fristen) und wurden bis v9.4.2 geschlossen; OP-A und OP-B stammen aus dem Lexikon-Audit und tragen deshalb Buchstaben.
 
 ### OP1: Wortlängenverteilung
 
@@ -12010,7 +12599,7 @@ _Arbeitshypothese: Bis zur Blindvalidierung gilt: Das Entzifferungssystem ist ei
 
 **Schwere:** hoch · **Status:** teilweise offen
 
-Die Exklusivitätsmessung ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig. Nach Lesarten-Kollaps (N=1000, Seed 42) liegt der TopGap-Median über analysierbaren Tokens bei 46 und die Exklusivitätsquote bei 82 % und damit über der Abschlussschwelle von 80 %. Analysierbar sind 597 von 1000 Tokens, die Abschlussbedingung verlangt mindestens 1000; /api/cut begrenzt sampleSize auf 1000. Die Regelabdeckung von Phase 2 (15/60 Regeln) umfasst alle per-Token-tauglichen Regeln. Unabhängig davon offen ist die Abdeckungsquote des Lesartengenerators (60 %).
+Die Exklusivitätsmessung ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig. Nach Lesarten-Kollaps (Release-Lauf, N=2000, Seed 42, dieselbe Stichprobe wie im Systemdokument) liegt der TopGap-Median über analysierbaren Tokens bei 46 und die Exklusivitätsquote bei 82 % (1170 analysierbare Tokens, Abschlussbedingung mindestens 1000, Schwelle 80 %). Dieselbe Kennzahl auf gleich großen Kontrollstichproben: Markov-2 81 %, Naibbe 83 %. Solange das Manuskript die Kontrollen nicht um mindestens 5 Prozentpunkte übertrifft, ist die Exklusivität eine Beschreibung des Regelwerks, kein Beleg für das Lesemodell (OP15). Die Regelabdeckung von Phase 2 (15/60 Regeln) umfasst alle per-Token-tauglichen Regeln. Unabhängig davon offen ist die Abdeckungsquote des Lesartengenerators (60 %).
 
 _Arbeitshypothese: Die verbleibende Mehrdeutigkeit ist keine breite Streuung, sondern eine einzige Klasse: Präfix gegen Wurzelkonsonant (72 % der echten Fälle), konzentriert auf wenige hochfrequente Funktionsstämme (ol/al, ar/or, aiin, ky, ot). Diese Klasse ist am isolierten Token prinzipiell nicht auflösbar; sie erfordert einen kontextuellen CUT (Phase 3) auf geordneten Absatzsequenzen analog Phase 2b. Dreiteilige Abschlussbedingung: (a) Exklusivitätsquote über analysierbaren Tokens mindestens 80 % bei TopGap-Median über 20, gemessen nach Morphemketten-Kollaps und mit festem Seed, N mindestens 1000; (b) vollständige Regelabdeckung Phase 2 für die als per-Token-tauglich klassifizierten Regeln; (c) Abdeckungsquote separat ausgewiesen, nicht in die Exklusivitätskennzahl verrechnet. Von 60 Regeln sind 15 per-Token-tauglich (token-morphologisch, nicht Diskurs/Register/Struktur/Meta) und alle 15 im Generator formalisiert (R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2); (b) ist damit erfüllt. R17 (shol medial vs. sheol zeilenfinal) und R30 (sho- + Nomen) sind nicht per-Token-formalisierbar: R17 hängt von Zeilenposition und Sprache-A/B-Kontext ab, den der isolierte-Token-Generator architektonisch nicht hat; dieselbe Art Lücke, die R44 aus Phase 2b heraushält; R30s einziger im Lexikon getaggter Beleg (shodaiin = shod + daiin) ist ein Kompositum zweier eigenständiger Lexikonwörter statt einer Präfix+Wurzel-Struktur, und ein mechanisches sho-Strippen würde zudem die weit häufigeren shol/sheol-Wörter falsch zerlegen. R44, R46, R52a bleiben ungeprüfte Grenzfälle. Die Abdeckungslücke von 31 % ist ein Lexikon- und Generatorproblem und wird nicht als Mehrdeutigkeit gewertet._
 
@@ -12044,7 +12633,7 @@ _Arbeitshypothese: Umgesetzt (v9.9.3): GRAMMAR_PREFIXES (grammar.data.js) ist di
 
 Bestimmte Glyphen zeigen eine starke Bindung an die Zeilenposition statt an lexikalischen Gehalt: 70,5 % aller `-m`-Token stehen zeilenfinal, 71,0 % aller `p-`-Token zeileninitial. `y-` als Erstglyph ist eine reine Positions-1-Stufe (Pos. 1 = 0,141 → Pos. 2 = 0,030 → Mitte = 0,038). Der lexikonbezogene Randartefakt-Check bestätigt das Muster auf Wortebene: bei mehreren Präfixformen ist der bloße Stamm randneutral, während dieselbe Form mit vorangestelltem Präfix randextrem und fast ausschließlich zeileninitial ist: `chor` 8 % Rand vs. `ychor` 100 %, `qotchor` 86 %, `pchor` 67 %, `tchor` 61 %, `ochor` 67 %; `shol` 10 % vs. `dshol` 80 %, `pshol` 86 %, `tshol` 83 %; `shor` 20 % vs. `dshor` 67 %; `cheol` 9 % vs. `ycheol` 93 %, `pcheol` 67 %; `chol`/`or` 14 % vs. `ychol` 92 %. Spiegelbildlich beim Final-`m`-Allograph: `ram`/`sam`/`oram` 100 % final, `dam` 66 % final (59 von 89 Belegen), bei `dam` als hochfrequentem Content-Lemma ohne Streichungsurteil. Zusätzlicher quantitativer Nachweis aus dem R41-Regel-Audit (v9.9.2): Der Zeileninitial-Anteil je Initialglyph trennt Randallographen und echte Präfixe sauber: p 71,0 % (Faktor 4,8), t 41,7 % (2,8), y 38,7 % (2,6), f 31,0 % (2,1) gegen o 15,1 % (1,0) und l 6,7 % (0,5) bei einer Baseline von 14,8 % (H-Layer, 37.097 Tokens, 5.489 Zeilen). Über alle p-/f-initialen R41-Verletzungstypen mit Korpusbeleg stehen 116 von 135 Vorkommen zeileninitial (85,9 %; Label-/Marginalien-Loci ausgeschlossen), und 58 von 104 p-initialen Typen haben ein korpusbelegtes p-loses Gegenstück, meist um Größenordnungen häufiger (pokeey/okeey 168x, pokain/okain 139x, pokar/okar 127x, potol/otol 87x). Die OP-A-Normalisierung ist damit nicht nur lexikonrelevant, sondern zwingende Vorstufe jeder Präfixsegmentierung.
 
-_Arbeitshypothese: Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag. Entscheidendes Abschlusskriterium ist die Positions-Konfinierung (Anteil der Vorkommen einer Form, die zeileninitial stehen): `ychor` 16/16, `qotchor` 12/14, nahezu ausschließlich zeileninitial. Ein echtes, frei kombinierendes Proklitikon müsste regelmäßig auch zeilenmedial auftreten; die Konfinierung ist die Signatur eines Randallographen. Remediationspolitik: eine randextreme Präfixform mit randneutralem Stamm wird nicht gestrichen, sondern mit ihrem Stamm zusammengeführt/umgewidmet (merge/umwidmen). Eine Streichung kommt nur infrage, wenn kein Stammbezug besteht und die Belegzahl gering bleibt; hochfrequente Content-Lemmata (z. B. `dam` n=89) erhalten nie ein Streichungsurteil. Das Label-/Marginalienregister (`L.`/`M.`-Loci) sowie Einzeltoken-Zeilen sind aus dem Check ausgeschlossen, da sie trivial randständig sind und für sich kein Allographen-Signal tragen. Live-Nachweis: siehe Randartefakt-Check-Sektion, aktuell 18 Merge/Umwidmen-Kandidaten auf Basis der aktuellen Lexikon-/Korpusdaten. Die betroffenen Lexikoneinträge sind im Lexikon selbst als OP-A-Kandidat markiert (nicht-destruktiv: bestehende Übersetzungen bleiben, bis OP-A entschieden ist)._
+_Arbeitshypothese: Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über der Linguistik, kein eigenständiges lexikalisches Signal. Als Normalisierungsschritt vor der morphologischen Lesung modellieren; kein Token aus Randposition erhält allein deswegen einen Lexikoneintrag. Entscheidendes Abschlusskriterium ist die Positions-Konfinierung (Anteil der Vorkommen einer Form, die zeileninitial stehen): `ychor` 16/16, `qotchor` 12/14, nahezu ausschließlich zeileninitial. Ein echtes, frei kombinierendes Proklitikon müsste regelmäßig auch zeilenmedial auftreten; die Konfinierung ist die Signatur eines Randallographen. Remediationspolitik: eine randextreme Präfixform mit randneutralem Stamm wird nicht gestrichen, sondern mit ihrem Stamm zusammengeführt/umgewidmet (merge/umwidmen). Eine Streichung kommt nur infrage, wenn kein Stammbezug besteht und die Belegzahl gering bleibt; hochfrequente Content-Lemmata (z. B. `dam` n=89) erhalten nie ein Streichungsurteil. Das Label-/Marginalienregister (`L.`/`M.`-Loci) sowie Einzeltoken-Zeilen sind aus dem Check ausgeschlossen, da sie trivial randständig sind und für sich kein Allographen-Signal tragen. Live-Nachweis: siehe Randartefakt-Check-Sektion, aktuell 18 Merge/Umwidmen-Kandidaten auf Basis der aktuellen Lexikon-/Korpusdaten. Die betroffenen Lexikoneinträge sind im Lexikon selbst als OP-A-Kandidat markiert (nicht-destruktiv: bestehende Übersetzungen bleiben, bis OP-A entschieden ist). Rückfluss in die Regeln (v9.15.0): R3 und R4 (y-/t- als Imperfekt-Präfixe) sind auf Kandidatenstatus ★★ herabgestuft, die Präfixe y-, t- und p- in der Grammatiktabelle auf ★★; die Lesung als Verbalpräfix gilt erst wieder als belegt, wenn die Formen nach der Normalisierung auch zeilenmedial überzufällig stehen. Offen bleibt die Normalisierung selbst als Vorstufe der Segmentierung (CUT, Randartefakt-Check)._
 
 ### OP-B: Nachbar-Selbstähnlichkeit (1-Edit-Content-Nachbarn)
 
@@ -12066,7 +12655,7 @@ _Arbeitshypothese: Wort- und Satzlesungen gelten nicht als Beleg für das hebrä
 
 **Schwere:** hoch · **Status:** offen
 
-Das Manuskript hat einen Hapax-Anteil (Typen mit genau einem Vorkommen) von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Der Hapax-Anteil ist keine Eigenheit einer Transkription: Mit sicheren Lesungen liegt er je Transkriptor-Layer bei 0,65 bis 0,67 (H 0,668, F 0,651, C 0,656, U 0,674), im Konsens bei 0,639. Um Einmalwörter bereinigt, die kein zweiter Layer bestätigt, liegt der H-Wert zwischen 0,617 (äußerste Untergrenze) und 0,628 (Modellschätzung). Sprache A liegt bei fester Tokenzahl 0,015 bis 0,03 über Sprache B; die Differenz ist statistisch nicht gesichert. Verbose Chiffren treffen H1, H2 und Positionsbindung mit jeder geprüften Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36–0,46 und α 0,90–0,95. Hebräisch über die Projekt-Zuordnung bleibt bei α 0,80–0,86, der Pseudowort-Generator trifft den Hapax-Anteil, liegt aber bei α 0,41. Kein Modell erreicht beide Werte zugleich. Unverschlüsselte natürliche Sprache kommt beiden Werten nahe, in der Zipf-Validierung erreicht Dantes Commedia α 0,995 und einen Hapax-Anteil von 0,624 (38.000 Tokens). Details siehe Modellvergleich und Zipf-Validierung.
+Das Manuskript hat einen Hapax-Anteil (Typen mit genau einem Vorkommen) von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Der Hapax-Anteil ist keine Eigenheit einer Transkription (OP16 Schritt 1, Zählung je Layer auf den Arbeitsdateien, nur sichere Tokens, P-Loci): je Transkriptor-Layer 0,67 bis 0,69 (H 0,676, F 0,666, C 0,684; U 0,712 bei nur 7.200 Tokens), im Konsens 0,634 (mit Labels 0,639). Bei fester Tokenzahl von 10.000 (20 Zufallsstichproben, Seed 42) liegen H, F und C bei 0,688 bis 0,693, der Konsens bei 0,656. Sprache A liegt bei 10.000 Tokens 0,015 bis 0,018 über Sprache B (H 0,698 gegen 0,683, F 0,693 gegen 0,675) bei Stichproben-Standardabweichungen von 0,002 bis 0,007. Um Einmalwörter bereinigt, die kein zweiter Layer bestätigt, liegt der H-Wert zwischen 0,617 (äußerste Untergrenze) und 0,628 (Modellschätzung). Verbose Chiffren treffen H1, H2 und Positionsbindung mit jeder geprüften Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36–0,46 und α 0,90–0,95. Hebräisch über die Projekt-Zuordnung bleibt bei α 0,80–0,86, der Pseudowort-Generator trifft den Hapax-Anteil, liegt aber bei α 0,41. Kein Modell erreicht beide Werte zugleich. Unverschlüsselte natürliche Sprache kommt beiden Werten nahe, in der Zipf-Validierung erreicht Dantes Commedia α 0,995 und einen Hapax-Anteil von 0,624 (38.000 Tokens). Details siehe Modellvergleich und Zipf-Validierung.
 
 _Arbeitshypothese: Der hohe Hapax-Anteil ist echt; Transkriptionsrauschen erklärt höchstens rund 0,05. Offen ist der Vergleich bei gleicher Tokenzahl und zusammenhängenden Textblöcken mit den Kontrolltexten der Zipf-Validierung sowie ein vorregistrierter Vergleich weiterer Mechanismen, die Einmalwörter erzeugen (Selbstzitat mit Mutation, Tabellen-und-Schablonen-Verfahren, freie Schreibvarianten), mit denselben sechs Kennzahlen._
 
@@ -12080,18 +12669,20 @@ _Arbeitshypothese: Eine verbose Chiffre mit hebräischem Klartext erreicht die V
 
 ## XV. Scheol-Verteilungsstatistik
 
-Formalisierte Verteilungsanalyse von sheol/shol über strukturelle Positionen (eingeführt v7.5):
+Verteilung von sheol und shol über die Zeilenpositionen, live aus dem Konsenskorpus gezählt (jedes Vorkommen in Mehrheitslesung). Die Verteilung ist eine Beschreibung; R6 (Zeilenabschluss-Prognose) bleibt eine Deutung mit Lesungsstatus „ungetestet“.
 
-| Strukturposition | sheol/shol-Vorkommen | Andere Lexeme |
+| Strukturposition | sheol | shol |
 | --- | --- | --- |
-| Zeilenende / Kolophon-Final | >85 % aller Belege | or, dom, kaiim |
-| Zeilenmitte (medial) | <15 %, immer in Kompositum | — |
-| Zeilenanfang | 0 % | — |
+| Vorkommen gesamt | 116 | 197 |
+| Zeilenende (alle Vorkommen) | 7 (6 %) | 9 (5 %) |
+| davon Absatzende (Kolophon) | 4 (3 %) | 4 (2 %) |
+| Zeilenanfang | 8 (7 %) | 25 (13 %) |
+| Zeilenmitte (medial) | 101 (87 %) | 163 (83 %) |
 
 
 ---
 
-Voynich-Manuskript: Formales Entzifferungssystem · Version 9.14.0 · November 2026
+Voynich-Manuskript: Formales Entzifferungssystem · Version 9.15.0 · November 2026
 Lexikon: 419 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 34/37 (92%)
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._

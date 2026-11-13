@@ -72,9 +72,12 @@ export const GRAMMAR_PREFIXES = [
   // op-/of--Wrapper verwechseln: dort ist dasselbe p/f Teil einer positionsunauffälligen
   // Einheit (11,4 % zeileninitial). OP-A bleibt offen: keine automatische Vorab-Normalisierung,
   // p- wird weiterhin mechanisch gestrippt (für R40-Wurzellänge etc.), nur nicht als R41-Schale gezählt.
-  { eva: 'p-', surfaceForms: ['p'], heb: 'פְּ', de: 'Pe-Präfix', fn: 'Pe-Präfix (Nominalkonstrukt), zusätzlich OP-A-Randallograph-Kandidat', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 3, class: 'nominal', mechanical: true, documented: true },
-  { eva: 'y-', surfaceForms: ['y'], heb: 'יְ', de: 'Imperfekt 3.Sg.m.', fn: 'Imperfekt 3. Pers. Sg. Mask.', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
-  { eva: 't-', surfaceForms: ['t'], heb: 'תָּ', de: 'Imperfekt 3.Sg.f./2.Sg.', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers.', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 4, class: 'verb', mechanical: true, documented: true },
+  // p-, y-, t-: OP-A edge-allograph candidates (71.0 % / 38.7 % / 41.7 % line-initial against a
+  // 14.8 % baseline). Stars lowered to 2 in v9.15.0 together with R3/R4; the morphological
+  // reading stays listed, the OP-A normalisation before segmentation is still open.
+  { eva: 'p-', surfaceForms: ['p'], heb: 'פְּ', de: 'Pe-Präfix', fn: 'Pe-Präfix (Nominalkonstrukt), OP-A-Randallograph-Kandidat: 71,0 % zeileninitial', ex_eva: 'pchedal', ex_heb: 'פְּכֶּדַּל', confidenceStars: 2, class: 'nominal', mechanical: true, documented: true },
+  { eva: 'y-', surfaceForms: ['y'], heb: 'יְ', de: 'Imperfekt 3.Sg.m.', fn: 'Imperfekt 3. Pers. Sg. Mask. (R3, Kandidat), OP-A-Randallograph-Kandidat: 38,7 % zeileninitial', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 2, class: 'verb', mechanical: true, documented: true },
+  { eva: 't-', surfaceForms: ['t'], heb: 'תָּ', de: 'Imperfekt 3.Sg.f./2.Sg.', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers. (R4, Kandidat), OP-A-Randallograph-Kandidat: 41,7 % zeileninitial', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 2, class: 'verb', mechanical: true, documented: true },
   // sh-/she- is long-productive in the lexicon derivation system (PREF_SH/PREF_SHE —
   // README_AUDIT §C) and independently confirmed by the segmentation check (high
   // branching factor), but mechanical:false: 0 R41-Auslösungen historisch, kept

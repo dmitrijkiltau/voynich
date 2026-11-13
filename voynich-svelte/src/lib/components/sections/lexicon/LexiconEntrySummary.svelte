@@ -68,7 +68,9 @@
 		{#if record.corpus}<span class="lx-tag lx-tag--{record.corpus}">{record.corpus}</span>{/if}
 		<span class="lx-tag">{C.pane.kind[record.kind]}</span>
 		{#if record.status === 'candidate'}<span class="lx-tag lx-tag--candidate">{C.facets.statuses.candidate}</span>{/if}
+		{#if e.hapax}<span class="lx-tag lx-tag--candidate" title={C.pane.hapaxTitle}>{C.pane.hapax}</span>{/if}
 		<span class="lx-entry-stars" class:lx-entry-stars--5={record.stars >= 5} title="{record.stars}/5">{toStars(record.stars)}</span>
+		<span class="lx-tag lx-tag--untested" title={C.pane.readingStatusTitle}>{C.pane.readingStatus.untested}</span>
 	</div>
 	<svelte:element this={heading} class="lx-entry-eva">{record.eva}</svelte:element>
 	{#if e.heb}<p class="lx-entry-heb" dir="rtl" lang="he">{e.heb}</p>{/if}
@@ -193,6 +195,7 @@
 		&.lx-tag--B  { border-color: color-mix(in srgb, var(--green) 70%, var(--dark-text-mid)); color: color-mix(in srgb, var(--green) 40%, var(--dark-text)); }
 		&.lx-tag--AB { border-color: color-mix(in srgb, var(--gold) 70%, var(--dark-border)); color: color-mix(in srgb, var(--gold) 65%, var(--dark-text)); }
 		&.lx-tag--candidate { border-style: dashed; }
+		&.lx-tag--untested { border-color: color-mix(in srgb, var(--gold) 60%, var(--dark-border)); }
 		&.lx-tag--register { border-color: color-mix(in srgb, var(--red) 60%, var(--dark-border)); }
 	}
 

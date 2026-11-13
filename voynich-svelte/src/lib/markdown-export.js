@@ -15,19 +15,20 @@ import { NEIGHBOR_INDEX } from './components/sections/lexicon/lexicon.meta.js';
 import { op5Verdict } from './components/sections/validierung/cut.utils.js';
 import { computeRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
-import { RELEASE_RUN, THRESHOLDS } from './components/sections/validierung/validation.data.js';
-import { releaseCut } from './components/sections/validierung/protocol.cache.js';
+import { RELEASE_RUN, THRESHOLDS, controlVerdict, gibberishProtocolLevel } from './components/sections/validierung/validation.data.js';
+import { releaseCut, releaseBacktestNull } from './components/sections/validierung/protocol.cache.js';
 import { summaryContent } from './components/sections/home/summary.content.js';
 import { methodologyContent } from './components/sections/methodology/methodology.content.js';
 import { referencesContent } from './components/sections/home/references.content.js';
 import { wordClassesContent } from './components/sections/methodology/word-classes.content.js';
 import { docChrome } from './components/sections/decipherment/doc.chrome.js';
 import { pick } from './i18n/messages.js';
-import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
+import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _ragContext, _allLexEntries, _positionProfile } from './mapping-data.js';
 
 // The same seeded CUT run as the validation overview and the check's first run.
 const CUT_SEED = RELEASE_RUN.seed;
-const { phase1: _cut, generative: _cutGenerative, sequential: _cutSequential } = releaseCut(LEXICON);
+const { phase1: _cut, controls: _cutControls, generative: _cutGenerative, sequential: _cutSequential } = releaseCut(LEXICON);
+const _backtestNull = releaseBacktestNull();
 
 /** @param {string} html */
 function stripHtml(html) {
@@ -48,6 +49,103 @@ function tbl(headers, rows) {
     `| ${headers.map(() => '---').join(' | ')} |`,
     ...rows.map((/** @type {any[]} */ r) => `| ${r.map(esc).join(' | ')} |`),
   ].join('\n') + '\n';
+}
+
+/**
+ * Null-rate block of the backwards test: predictions against random strings of
+ * equal length, with the control verdict.
+ * @param {import('./components/sections/decipherment/doc.chrome.js').DocChrome} L
+ */
+function nullRateBlock(L) {
+  const n = _backtestNull;
+  const classes = /** @type {const} */ ([['typeI', L.nullClassI], ['typeII', L.nullClassII], ['all', L.nullClassAll]]);
+  const verdictLabel = (/** @type {'evidence'|'descriptive'} */ v) => (v === 'evidence' ? L.verdictEvidence : L.verdictDescriptive);
+  const best = Math.max(n.typeI.unigram, n.typeI.markov);
+  const verdict = n.typeI.verdict === 'evidence' ? L.nullVerdictEvidence(n.typeI.observed, best) : L.nullVerdictDescriptive(n.typeI.observed, best);
+  return [
+    `### ${L.nullTitle}`,
+    '',
+    L.nullIntro(n.draws, n.seed, THRESHOLDS.controlMargin),
+    '',
+    tbl([L.colNullClass, L.colNullObserved, L.colNullUnigram, L.colNullMarkov, L.colNullVerdict],
+      classes.map(([key, label]) => [label, `${n[key].observed} %`, `${n[key].unigram} %`, `${n[key].markov} %`, verdictLabel(n[key].verdict)])),
+    '',
+    verdict,
+    '',
+  ];
+}
+
+/**
+ * Gibberish controls: the same protocol on Markov-2 and Naibbe text, next to the generator.
+ * @param {import('./components/sections/decipherment/doc.chrome.js').DocChrome} L
+ */
+function gibberishControlsBlock(L) {
+  const g = _gibberish;
+  const c = _gibberishControls;
+  const row = (/** @type {string} */ label, /** @type {{ mean: number, sd: number, min: number, max: number }} */ r, /** @type {string} */ share) =>
+    [label, `${r.mean.toFixed(1)} %`, `±${r.sd.toFixed(1)} %`, `${r.min}–${r.max} %`, share];
+  return [
+    `### ${L.gibberishControlsTitle}`,
+    '',
+    tbl([L.colControlText, L.colFpMean, L.colFpSd, L.colFpRange, L.colLexiconShare], [
+      row(L.controlRows.generator, g, `${c.generatorLexiconShare.toFixed(1)} %`),
+      row(L.controlRows.markov, c.markov, `${c.markov.lexiconShare.toFixed(1)} %`),
+      row(L.controlRows.naibbe, c.naibbe, `${c.naibbe.lexiconShare.toFixed(1)} %`),
+    ]),
+    '',
+    `_${L.gibberishControlsNote}_`,
+    '',
+  ];
+}
+
+/**
+ * CUT controls: phase 1 after reading collapse on Markov-2 and Naibbe samples of
+ * the same size, with the control verdict on the exclusivity rate.
+ * @param {import('./components/sections/decipherment/doc.chrome.js').DocChrome} L
+ */
+function cutControlsBlock(L) {
+  const rows = /** @type {const} */ ([['voynich', _cut], ['markov', _cutControls.markov], ['naibbe', _cutControls.naibbe]]);
+  const best = Math.max(_cutControls.markov.exclusivityRate, _cutControls.naibbe.exclusivityRate);
+  const verdict = controlVerdict(_cut.exclusivityRate, [best]) === 'evidence'
+    ? L.cutControlVerdictEvidence(_cut.exclusivityRate, best)
+    : L.cutControlVerdictDescriptive(_cut.exclusivityRate, best);
+  return [
+    `### ${L.cutControlsTitle}`,
+    '',
+    L.cutControlsIntro,
+    '',
+    tbl([L.colControlText, L.colCoverageShort, L.colExclusivityShort, L.colTopGapCollapsed, L.colReadableShort],
+      rows.map(([id, r]) => [L.controlRows[id], `${r.coverage} %`, `${r.exclusivityRate} %`, String(r.topGapMedianCollapsed), String(r.readableSampleSize)])),
+    '',
+    verdict,
+    '',
+  ];
+}
+
+/**
+ * Gibberish protocol verdict line, with the per-run abort threshold in force.
+ * @param {import('./components/sections/decipherment/doc.chrome.js').DocChrome} L
+ */
+function gibberishVerdictLine(L) {
+  const r = _gibberish;
+  const rates = r.runs.map(run => run.fpRate);
+  const over = rates.filter(x => x > THRESHOLDS.gibberish.abort).length;
+  const level = gibberishProtocolLevel(r.mean, rates);
+  const mean = r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1);
+  if (level === 'fail') return r.mean > THRESHOLDS.gibberish.abort ? L.verdictFail(mean) : L.verdictRunsFail(mean, over, rates.length);
+  return level === 'warn' ? L.verdictWarn(mean) : L.verdictOk(mean);
+}
+
+/** Sheol statistics counted live from the corpus (sheol and shol side by side). */
+function sheolRows(/** @type {import('./components/sections/decipherment/doc.chrome.js').DocChrome} */ L) {
+  const a = _positionProfile('sheol'), b = _positionProfile('shol');
+  return [
+    [L.rowTotal, String(a.count), String(b.count)],
+    [L.rowLineEnd, a.pct(a.lineEnd), b.pct(b.lineEnd)],
+    [L.rowParagraphEnd, a.pct(a.paragraphEnd), b.pct(b.paragraphEnd)],
+    [L.rowLineStart, a.pct(a.lineStart), b.pct(b.lineStart)],
+    [L.rowLineMid, a.pct(a.medial), b.pct(b.medial)],
+  ];
 }
 
 const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
@@ -110,10 +208,11 @@ export function generateMarkdown(locale = 'de') {
     [L.identifiedLanguage, L.mishnaHebrew],
     [L.textType, L.textTypeValue],
     [L.analyzedFolios, STATS.foliosAll],
-    [L.confirmedWords, `${STATS.lexicon} (★★★ oder höher)`],
-    [L.backtestRow, L.backtestRowValue(_numI, _pctI, _numII, _pctII)],
+    [L.confirmedWords, L.confirmedWordsValue(STATS.lexicon, STATS.lexiconAll, STATS.lexiconHapax)],
+    [L.backtestRow, L.backtestRowValue(_numI, _pctI, _numII, _pctII, _backtestNull.typeI.markov)],
     [L.langAAnchor, `${STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio: 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
-    [L.grammarRulesRow, `${RULES.length} (${STATS.validatedRules} validiert + ${RULES.length - STATS.validatedRules} Kandidaten)`],
+    [L.grammarRulesRow, `${RULES.length} (${L.grammarRulesRowValue(STATS.validatedRules, RULES.length - STATS.validatedRules)})`],
+    [L.controlRow, L.controlRowValue],
   ]));
   line();
 
@@ -165,13 +264,13 @@ export function generateMarkdown(locale = 'de') {
   line();
 
   // ── IV. Lexikon ────────────────────────────────────────────────
-  h(2, `IV. ${L.lexiconTitle(STATS.lexicon)}`);
+  h(2, `IV. ${L.lexiconTitle(STATS.lexiconAll)}`);
   line();
   line(L.lexiconIntro);
   line();
 
   for (const e of _allLexEntries) {
-    const typLabel = e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43 Kandidat)' : '');
+    const typLabel = e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43 Kandidat)' : '') + (e.hapax ? ` · ${L.hapaxKind}` : '');
     h(3, L.lexiconEntryTitle(e.eva));
     line();
     line(`- **${L.wordEva}:** ${e.eva}`);
@@ -186,6 +285,7 @@ export function generateMarkdown(locale = 'de') {
     if (_ALIAS_REVERSE[e.eva]?.length) line(`- **${L.aliasesCol}:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
     line(`- **${L.relatedRules}:** ${getLexiconRules(e).join(', ') || '—'}`);
     line(`- **${L.confidenceCol}:** ${e.confidenceStars}`);
+    line(`- **${L.readingStatus}:** ${L.readingStatusUntested}`);
     if (e.corpusType) line(`- **${L.corpusCol}:** ${e.corpusType}${e.corpusNote ? ` (${e.corpusNote})` : ''}`);
     const nn = NEIGHBOR_INDEX[e.eva];
     if (nn) {
@@ -300,6 +400,7 @@ export function generateMarkdown(locale = 'de') {
   line();
   s.push(tbl([L.colCategory, L.colResult], deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => [st.label, st.num])));
   line();
+  for (const l of nullRateBlock(L)) line(l);
   line(`**${L.typeI(_numI, _pctI)}**`);
   line();
   for (const t of TESTED.filter(t => t.type === 'I').map(t => localizedTest(t, locale))) {
@@ -348,8 +449,6 @@ export function generateMarkdown(locale = 'de') {
     const inZielkorr = r.runs.filter(r => r.fpRate <= 10).length;
     const abstandRaw = r.mean - 15;
     const abstand = (abstandRaw >= 0 ? '+' : '') + abstandRaw.toFixed(1);
-    const failProtocol = r.mean > 15;
-    const warnProtocol = !failProtocol && r.mean > 10;
     const deltaH_total = +(r.meanGraphH - 3.6).toFixed(3);
     const deltaH_bias = +(r.meanGraphH_raw - 3.6).toFixed(3);
     const deltaH_grammatik = +(deltaH_total - deltaH_bias).toFixed(3);
@@ -404,15 +503,11 @@ export function generateMarkdown(locale = 'de') {
     line(L.genNote);
     line();
 
+    for (const l of gibberishControlsBlock(L)) line(l);
+
     h(3, L.verdict);
     line();
-    if (failProtocol) {
-      line(L.verdictFail(r.mean.toFixed(1)));
-    } else if (warnProtocol) {
-      line(L.verdictWarn(r.mean.toFixed(1)));
-    } else {
-      line(L.verdictOk(r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)));
-    }
+    line(gibberishVerdictLine(L));
     if (entropyAligned) {
       line(L.entropyOk(String(deltaH_grammatik)));
     } else {
@@ -538,6 +633,7 @@ export function generateMarkdown(locale = 'de') {
   line();
   line(L.cutSampleNote(CUT_SEED, _cut.sampleSize, THRESHOLDS.cutExclusivity.minSampleSize));
   line();
+  for (const l of cutControlsBlock(L)) line(l);
 
   if (_cut.hotspotRules.length) {
     h(3, L.hotspotRules);
@@ -612,11 +708,7 @@ export function generateMarkdown(locale = 'de') {
   line();
   line(L.scheolIntro);
   line();
-  s.push(tbl([L.colStructPos, L.colSheol, L.colOtherLex], [
-    [L.rowLineEnd, L.rowLineEndShare, 'or, dom, kaiim'],
-    [L.rowLineMid, L.rowLineMidShare, '—'],
-    [L.rowLineStart, '0 %', '—'],
-  ]));
+  s.push(tbl([L.colStructPos, L.colSheol, L.colShol], sheolRows(L)));
   line();
 
   // ── Footer ─────────────────────────────────────────────────────
@@ -654,6 +746,7 @@ export function generateValidationMarkdown(locale = 'de') {
   line();
   s.push(tbl([L.colCategory, L.colResult], deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => [st.label, st.num])));
   line();
+  for (const l of nullRateBlock(L)) line(l);
   line(`**${L.typeI(_numI, _pctI)}**`);
   line();
   for (const t of TESTED.filter(t => t.type === 'I').map(t => localizedTest(t, locale))) {
@@ -702,8 +795,6 @@ export function generateValidationMarkdown(locale = 'de') {
     const inZielkorr = r.runs.filter(r => r.fpRate <= 10).length;
     const abstandRaw = r.mean - 15;
     const abstand = (abstandRaw >= 0 ? '+' : '') + abstandRaw.toFixed(1);
-    const failProtocol = r.mean > 15;
-    const warnProtocol = !failProtocol && r.mean > 10;
 
     h(3, L.protocolTitle);
     line();
@@ -727,15 +818,11 @@ export function generateValidationMarkdown(locale = 'de') {
     ]));
     line();
 
+    for (const l of gibberishControlsBlock(L)) line(l);
+
     h(3, L.verdict);
     line();
-    if (failProtocol) {
-      line(L.verdictFail(r.mean.toFixed(1)));
-    } else if (warnProtocol) {
-      line(L.verdictWarn(r.mean.toFixed(1)));
-    } else {
-      line(L.verdictOk(r.mean.toFixed(1) === '-0.0' ? '0.0' : r.mean.toFixed(1)));
-    }
+    line(gibberishVerdictLine(L));
   }
   line();
 
@@ -770,6 +857,7 @@ export function generateValidationMarkdown(locale = 'de') {
   line();
   line(L.cutSampleNote(CUT_SEED, _cut.sampleSize, THRESHOLDS.cutExclusivity.minSampleSize));
   line();
+  for (const l of cutControlsBlock(L)) line(l);
 
   if (_cut.hotspotRules.length) {
     h(3, L.hotspotRules);

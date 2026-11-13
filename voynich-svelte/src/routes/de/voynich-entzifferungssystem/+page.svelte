@@ -46,7 +46,7 @@
       <li><a href="#abstract">{SC.title}</a></li>
       <li><a href="#methodology">{MC.title}</a></li>
       <li><a href="#mapping">{L.mappingTitle}</a></li>
-      <li><a href="#lexicon">{L.lexiconTitle(data.lexiconCount)}</a></li>
+      <li><a href="#lexicon">{L.lexiconTitle(data.lexiconAll)}</a></li>
       <li><a href="#grammar">{L.grammarTitle}</a></li>
       <li><a href="#rules">{L.sections.rules}</a></li>
       <li><a href="#backtest">{L.backtestTitle}</a></li>
@@ -72,9 +72,10 @@
         <tr><td>{L.identifiedLanguage}</td><td>{L.mishnaHebrew}</td></tr>
         <tr><td>{L.textType}</td><td>{L.textTypeValue}</td></tr>
         <tr><td>{L.analyzedFolios}</td><td>{data.foliosAll}</td></tr>
-        <tr><td>{L.confirmedWords}</td><td>{data.lexiconCount} (★★★ oder höher)</td></tr>
-        <tr><td>{L.backtestRow}</td><td>{L.backtestRowValue(data.numI, data.pctI, data.numII, data.pctII)}</td></tr>
+        <tr><td>{L.confirmedWords}</td><td>{L.confirmedWordsValue(data.lexiconCount, data.lexiconAll, data.lexiconHapax)}</td></tr>
+        <tr><td>{L.backtestRow}</td><td>{L.backtestRowValue(data.numI, data.pctI, data.numII, data.pctII, data.backtestNull.typeI.markov)}</td></tr>
         <tr><td>{L.grammarRulesRow}</td><td>{L.grammarRulesRowValue(data.rules.filter(r => r.corpus).length, data.rules.length - data.rules.filter(r => r.corpus).length)}</td></tr>
+        <tr><td>{L.controlRow}</td><td>{L.controlRowValue}</td></tr>
       </tbody>
     </table>
   </section>
@@ -134,11 +135,11 @@
 
   <!-- ── IV. Lexikon ── -->
   <section id="lexicon" class="section sec-lexicon">
-    <h2>{L.lexiconTitle(data.lexiconCount)}</h2>
+    <h2>{L.lexiconTitle(data.lexiconAll)}</h2>
     <p>{L.lexiconIntro}</p>
 
     <table class="grid lexicon-grid">
-      <thead><tr><th>EVA</th><th>{L.colHebrew}</th><th>{L.meaningCol}</th><th>{L.colType}</th><th>{L.colFolio}</th><th>{L.colStars}</th></tr></thead>
+      <thead><tr><th>EVA</th><th>{L.colHebrew}</th><th>{L.meaningCol}</th><th>{L.colType}</th><th>{L.colFolio}</th><th>{L.colStars}</th><th>{L.readingStatus}</th></tr></thead>
       <tbody>
         {#each data.lexicalEntries as e ('lexical-' + e.eva)}
           <tr>
@@ -148,6 +149,7 @@
             <td>{e.kind}</td>
             <td class="folio">{e.folio}</td>
             <td class="stars">{e.stars}</td>
+            <td>{L.readingStatusUntested}</td>
           </tr>
         {/each}
       </tbody>
@@ -247,6 +249,18 @@
 
     <p>{@html L.backtestClaim}</p>
 
+    <h3>{L.nullTitle}</h3>
+    <p>{L.nullIntro(data.backtestNull.draws, data.backtestNull.seed, data.controlMargin)}</p>
+    <table class="grid">
+      <thead><tr><th>{L.colNullClass}</th><th>{L.colNullObserved}</th><th>{L.colNullUnigram}</th><th>{L.colNullMarkov}</th><th>{L.colNullVerdict}</th></tr></thead>
+      <tbody>
+        {#each [['typeI', L.nullClassI], ['typeII', L.nullClassII], ['all', L.nullClassAll]] as [key, label] ('null-' + key)}
+          {@const n = data.backtestNull[/** @type {'typeI'|'typeII'|'all'} */ (key)]}
+          <tr><td>{label}</td><td>{n.observed} %</td><td>{n.unigram} %</td><td>{n.markov} %</td><td>{n.verdict === 'evidence' ? L.verdictEvidence : L.verdictDescriptive}</td></tr>
+        {/each}
+      </tbody>
+    </table>
+
     <h3>{L.typeI(data.numI, data.pctI)}</h3>
     {#each data.tested.filter(t => t.type === 'I') as t ('tested-I-' + t.pred)}
       <p><strong>{t.pred}</strong> → {t.heb}: {t.result}</p>
@@ -303,9 +317,22 @@
       </tbody>
     </table>
 
-    {#if data.gibberish.mean > 15}
+    <h3>{L.gibberishControlsTitle}</h3>
+    <table class="grid">
+      <thead><tr><th>{L.colControlText}</th><th>{L.colFpMean}</th><th>{L.colFpSd}</th><th>{L.colFpRange}</th><th>{L.colLexiconShare}</th></tr></thead>
+      <tbody>
+        <tr><td>{L.controlRows.generator}</td><td>{data.gibberish.mean.toFixed(1)} %</td><td>±{data.gibberish.sd.toFixed(1)} %</td><td>{data.gibberish.min}–{data.gibberish.max} %</td><td>{data.gibberish.controls.generatorLexiconShare.toFixed(1)} %</td></tr>
+        <tr><td>{L.controlRows.markov}</td><td>{data.gibberish.controls.markov.mean.toFixed(1)} %</td><td>±{data.gibberish.controls.markov.sd.toFixed(1)} %</td><td>{data.gibberish.controls.markov.min}–{data.gibberish.controls.markov.max} %</td><td>{data.gibberish.controls.markov.lexiconShare.toFixed(1)} %</td></tr>
+        <tr><td>{L.controlRows.naibbe}</td><td>{data.gibberish.controls.naibbe.mean.toFixed(1)} %</td><td>±{data.gibberish.controls.naibbe.sd.toFixed(1)} %</td><td>{data.gibberish.controls.naibbe.min}–{data.gibberish.controls.naibbe.max} %</td><td>{data.gibberish.controls.naibbe.lexiconShare.toFixed(1)} %</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><em>{L.gibberishControlsNote}</em></p>
+
+    {#if data.gibberish.protocolLevel === 'fail' && data.gibberish.mean > 15}
       <p class="warn">{@html L.verdictFailHtml(data.gibberish.mean.toFixed(1))}</p>
-    {:else if data.gibberish.mean > 10}
+    {:else if data.gibberish.protocolLevel === 'fail'}
+      <p class="warn">{@html L.verdictRunsFailHtml(data.gibberish.mean.toFixed(1), data.gibberish.overAbbruch, data.gibberish.runs.length)}</p>
+    {:else if data.gibberish.protocolLevel === 'warn'}
       <p class="warn">{@html L.verdictWarnHtml(data.gibberish.mean.toFixed(1))}</p>
     {:else}
       <p class="pass">{@html L.verdictOkHtml(data.gibberish.mean.toFixed(1) === '-0.0' ? '0.0' : data.gibberish.mean.toFixed(1))}</p>
@@ -413,12 +440,13 @@
     {/each}
 
     <h3>{L.scheolTitle}</h3>
+    <p>{L.scheolIntro}</p>
     <table class="grid">
-      <thead><tr><th>{L.colStructPos}</th><th>{L.colSheol}</th><th>{L.colOtherLex}</th></tr></thead>
+      <thead><tr><th>{L.colStructPos}</th><th>{L.colSheol}</th><th>{L.colShol}</th></tr></thead>
       <tbody>
-        <tr><td>{L.rowLineEnd}</td><td>{L.rowLineEndShare}</td><td>or, dom, kaiim</td></tr>
-        <tr><td>{L.rowLineMid}</td><td>{L.rowLineMidShare}</td><td>—</td></tr>
-        <tr><td>{L.rowLineStart}</td><td>0 %</td><td>—</td></tr>
+        {#each data.sheolRows as row ('sheol-' + row[0])}
+          <tr><td>{row[0]}</td><td>{row[1]}</td><td>{row[2]}</td></tr>
+        {/each}
       </tbody>
     </table>
   </section>

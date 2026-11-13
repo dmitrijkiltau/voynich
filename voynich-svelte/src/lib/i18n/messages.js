@@ -290,7 +290,7 @@ export const MESSAGES = {
 	'rulePage.citations': { en: 'citations', de: 'Belege' },
 	'rulePage.citationsLabel': { en: 'Citations', de: 'Belege' },
 	'rulePage.r43Title': { en: 'Multiple attestation (≥ 2 folios)', de: 'Mehrfachbeleg (≥ 2 Folios)' },
-	'rulePage.validated': { en: 'Validated', de: 'Validiert' },
+	'rulePage.validated': { en: 'Attested (≥ 2 attestations)', de: 'Belegt (≥ 2 Belege)' },
 	'rulePage.candidate': { en: 'Candidate', de: 'Kandidat' },
 	'rulePage.tokens': { en: 'Diagnostic tokens', de: 'Diagnostische Tokens' },
 	'rulePage.membershipOnly': { en: 'occurrence only', de: 'nur Vorkommen' },

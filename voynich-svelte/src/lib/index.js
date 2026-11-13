@@ -9,7 +9,7 @@ import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
 import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
-import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, buildFolioRangeStr,
+import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, WORD_INDEX, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios,
          R8_AUGE_TOKENS, countBankClusterOccurrences } from './components/sections/lexicon/lexicon.meta.js';
 import { computeRuleCoverage, computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
@@ -18,7 +18,7 @@ import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components
 import { getDefaultSegmentationResult } from './components/sections/validierung/segmentation.cache.js';
 import { formatSegmentationMatch } from './components/sections/validierung/segmentation.utils.js';
 import { RELEASE_RUN } from './components/sections/validierung/validation.data.js';
-import { releaseCut, releaseGibberish } from './components/sections/validierung/protocol.cache.js';
+import { releaseCut, releaseGibberish, releaseBacktestNull } from './components/sections/validierung/protocol.cache.js';
 import { compareRuleIds } from './eva-utils.js';
 import { dateLabel } from './i18n/messages.js';
 
@@ -107,6 +107,11 @@ for (const rule of _RAW_RULES) {
 // - evidence        → always computed string
 // - confidenceStars → max(manual, confFloor) — computed can only raise, never lower
 // - candidate       → always computed, based on R43 membership in rulesApplied (candidate = !R43)
+// - readingStatus   → status of the Hebrew gloss, separate from the stars: the stars measure
+//                   how densely the token is attested in the corpus, not whether the reading is
+//                   right. 'untested' for every entry until a gloss passes a control test (OP15).
+// - hapax           → the token occurs exactly once in the corpus: an unverifiable single reading,
+//                   listed as its own class and counted in no figure.
 // - rulesApplied    → auto-appended (never removed): R2 when eva contains 'o', R8 when in
 //                   R8_AUGE_TOKENS (-iin suffix + עין in heb, see lexicon.meta.js), R19 when
 //                   consecutive in corpus, R41 when morph contains a prefix morpheme (/\b[a-z]+-\s*\+/),
@@ -132,6 +137,8 @@ export const LEXICON = _RAW_LEXICON.map((/** @type {any} */ entry) => {
 		evidence: meta.computedEvidence,
 		confidenceStars: Math.max(entry.confidenceStars ?? 0, meta.confFloor),
 		candidate: !rules.has('R43'),
+		readingStatus: /** @type {'untested'} */ ('untested'),
+		hapax: (WORD_INDEX[entry.eva]?.count ?? 0) === 1,
 		corpusType: meta.corpusType,
 		corpusNote: Math.max(entry.confidenceStars ?? 0, meta.confFloor) >= 3 ? meta.corpusNote : null,
 		rulesApplied: [...rules].sort(compareRuleIds),
@@ -158,7 +165,9 @@ const _compact     = (/** @type {string} */ n) => n.replace(/ /g, '');
 const _pct         = (/** @type {number} */ p) => `${Math.round(p)}%`;
 // Same seeded runs as the validation overview and each check's first run.
 const _gibberishMean = releaseGibberish(LEXICON).protocol.mean.toFixed(1);
-const _cutPhase1 = releaseCut(LEXICON).phase1;
+const _cutRun = releaseCut(LEXICON);
+const _cutPhase1 = _cutRun.phase1;
+const _backtestNull = releaseBacktestNull();
 const _gibberishRate = {
   de: `${_gibberishMean.replace('.', ',')} % (Seed ${RELEASE_RUN.seed})`,
   en: `${_gibberishMean}% (seed ${RELEASE_RUN.seed})`,
@@ -186,36 +195,42 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'CUT-API und CUT-Werkzeug: Stichprobengröße bis 2000 Tokens (vorher 1000)',
-      en: 'CUT API and tool: sample size up to 2000 tokens (previously 1000)',
+      de: 'Rückwärtstest: Nullrate ergänzt (zufällige Unigramm- und Markov-2-Strings gleicher Länge, Seed 42); Trefferquoten gelten nur als Beleg, wenn sie die Nullrate um mindestens 5 Prozentpunkte übertreffen',
+      en: 'Backwards test: null rate added (random unigram and Markov-2 strings of equal length, seed 42); hit rates count as evidence only when they exceed the null rate by at least 5 percentage points',
     },
     {
-      de: 'Lesarten-Kollaps im CUT neu gemessen: Kennzahlen im Modellvergleich und in OP5 aktualisiert (sichere CUT-Lesungen: Manuskript 53,4 %, Markov-2 52,5 %, Naibbe 47,8 %)',
-      en: 'Reading collapse in the CUT re-measured: figures in the model comparison and OP5 updated (confident CUT readings: manuscript 53.4%, Markov-2 52.5%, Naibbe 47.8%)',
+      de: 'Jede Kennzahl neben ihren Kontrollen: CUT-Exklusivität und Gibberish-FP-Rate auf Markov-2 und Naibbe im Systemdokument, Urteil „Beschreibung, kein Beleg“, wenn das Manuskript nicht trennt',
+      en: 'Every figure next to its controls: CUT exclusivity and gibberish FP rate on Markov-2 and Naibbe in the system document, verdict "description, not evidence" when the manuscript does not separate',
     },
     {
-      de: 'OP4 (Hapax-Anteil): Problem und Hypothese überarbeitet; Transkriptionsrauschen erklärt höchstens rund 0,05',
-      en: 'OP4 (hapax share): problem and hypothesis revised; transcription noise accounts for at most about 0.05',
+      de: 'Zwei Achsen im Lexikon: Sterne messen die Belegdichte des Tokens, der Lesungsstatus der hebräischen Glosse wird getrennt geführt (alle Einträge: ungetestet); Einzelbelege (Hapax) als eigene Klasse markiert',
+      en: 'Two axes in the lexicon: stars measure how densely the token is attested, the status of the Hebrew gloss is kept separately (all entries: untested); single attestations (hapax) marked as their own class',
     },
     {
-      de: 'EVA-Parser: Zeilen- und Absatzende gelten immer als Wortgrenze ("cthod-yko" sind zwei Wörter)',
-      en: 'EVA parser: line and paragraph ends always count as a word break ("cthod-yko" is two words)',
+      de: 'Gibberish-Test: Abbruchschwelle gilt je Lauf; mehr als 20 % der Läufe über 15 % lassen das Protokoll durchfallen (Seed 42: 3 von 10)',
+      en: 'Gibberish test: the abort threshold applies per run; more than 20% of runs above 15% fail the protocol (seed 42: 3 of 10)',
     },
     {
-      de: 'Konsens: Zeilen mit zusammengeführten Tokens ohne gemeinsame Mehrheit behalten ihr Zeilenende',
-      en: 'Consensus: merged tokens without a common majority keep their line end',
+      de: 'OP-A zurückgeführt: R3 und R4 (y-/t- als Imperfekt-Präfixe) auf Kandidaten ★★ herabgestuft, Präfixe y-, t-, p- in der Grammatiktabelle auf ★★',
+      en: 'OP-A fed back: R3 and R4 (y-/t- as imperfect prefixes) downgraded to candidates ★★, prefixes y-, t-, p- in the grammar table to ★★',
     },
     {
-      de: 'Neue Arbeitsdateien (workfiles/): Konsens, Folio-Metadaten und alle Transkriptor-Layer als kompakte TSV/JSON-Dateien',
-      en: 'New workfiles (workfiles/): consensus, folio metadata and all transcriber layers as compact TSV/JSON files',
+      de: 'CUT-Release-Lauf mit N=2000 (Seed 42): Systemdokument und OP5 zitieren dieselbe Stichprobe, mindestens 1000 analysierbare Tokens',
+      en: 'CUT release run with N=2000 (seed 42): system document and OP5 cite the same sample, at least 1000 analyzable tokens',
     },
     {
-      de: 'Download-ZIPs der Entropie-, Slot- und Wortlängen-Validierung aktualisiert; Slot-Validierung nutzt morphology.py statt cut.py',
-      en: 'Download ZIPs of the entropy, slot and word-length validations updated; the slot validation uses morphology.py instead of cut.py',
+      de: 'Systemdokument: Kernbefunde, Mapping-Einleitung, Lexikonüberschrift, Entropie-Befund, Scheol-Statistik (live gezählt) und Einleitung der offenen Probleme an den Stand der Kontrolltests angepasst; Regelstatus „belegt“ statt „validiert“',
+      en: 'System document: key findings, mapping intro, lexicon heading, entropy finding, Sheol statistics (counted live) and the open-problems intro aligned with the control tests; rule status "attested" instead of "validated"',
+    },
+    {
+      de: 'Neue Skripte: freeze-model.js (Snapshot von Lexikon, Regeln, Mapping, Rückwärtstest mit Prüfsumme) und hapax_by_transcriptor.py (OP16 Schritt 1)',
+      en: 'New scripts: freeze-model.js (snapshot of lexicon, rules, mapping, backwards test with checksum) and hapax_by_transcriptor.py (OP16 step 1)',
     },
   ],
   date: dateLabel('de'),
   lexicon: LEXICON.filter((/** @type {any} */ e) => !e.candidate).length,
+  lexiconAll: LEXICON.length,
+  lexiconHapax: LEXICON.filter((/** @type {any} */ e) => e.hapax).length,
   rules: RULES.length,
   validatedRules: RULES.filter(r => !r.candidate).length,
   backtest: '100%',
@@ -223,6 +238,16 @@ export const STATS = {
   backtestTotal: String(TESTED.length),
   backtestPctI: _btPctI,
   backtestPctII: _btPctII,
+  // Null rate of the backwards test (release seed): random strings of the predictions'
+  // lengths that exist as corpus types, see backtest-null.utils.js.
+  backtestNull: _backtestNull,
+  // Control texts of the release CUT run (exclusivity after reading collapse).
+  cutExclusivity: _cutPhase1.exclusivityRate,
+  cutExclusivityMarkov: _cutRun.controls.markov.exclusivityRate,
+  cutExclusivityNaibbe: _cutRun.controls.naibbe.exclusivityRate,
+  cutReadable: _cutPhase1.readableSampleSize,
+  cutSampleSize: _cutPhase1.sampleSize,
+  cutTopGapMedianCollapsed: _cutPhase1.topGapMedianCollapsed,
   gibberishRate: _gibberishRate.de,
   cutTopGapMedian: _cutTopGapMedian.de,
   // Union of Phase 2 (per-token) and Phase 2b (sequence-based, R19) formalized rules —
@@ -301,7 +326,15 @@ export function resolveOpenProblem(problem, locale) {
     .replaceAll('{{CUT_TOPGAP_MEDIAN}}', s.cutTopGapMedian)
     .replaceAll('{{CUT_RULE_COVERAGE}}', s.cutRuleCoverage)
     .replaceAll('{{CUT_PHASE2_COVERAGE}}', s.cutPhase2Coverage)
-    .replaceAll('{{EDGE_MERGE_CANDIDATES}}', s.edgeMergeCandidates);
+    .replaceAll('{{EDGE_MERGE_CANDIDATES}}', s.edgeMergeCandidates)
+    .replaceAll('{{CUT_SAMPLE}}', String(s.cutSampleSize))
+    .replaceAll('{{CUT_READABLE}}', String(s.cutReadable))
+    .replaceAll('{{CUT_EXCLUSIVITY}}', String(s.cutExclusivity))
+    .replaceAll('{{CUT_EXCLUSIVITY_MARKOV}}', String(s.cutExclusivityMarkov))
+    .replaceAll('{{CUT_EXCLUSIVITY_NAIBBE}}', String(s.cutExclusivityNaibbe))
+    .replaceAll('{{CUT_TOPGAP_COLLAPSED}}', String(s.cutTopGapMedianCollapsed))
+    .replaceAll('{{BACKTEST_NULL_MARKOV}}', String(s.backtestNull.typeI.markov))
+    .replaceAll('{{BACKTEST_NULL_UNIGRAM}}', String(s.backtestNull.typeI.unigram));
   const p = localizedProblem(problem, locale);
   return { ...p, problem: fill(p.problem), hypothesis: fill(p.hypothesis) };
 }

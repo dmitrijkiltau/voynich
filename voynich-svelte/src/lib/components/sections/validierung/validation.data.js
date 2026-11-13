@@ -81,7 +81,15 @@ export const THRESHOLDS = {
 			{ upTo: Infinity, level: 'fail' },
 		],
 		abort: GIBBERISH_ABORT,
+		/** The abort threshold applies per run: the protocol fails once more than this share of runs exceeds it. */
+		maxAbortRunShare: 0.2,
 	},
+	/**
+	 * Control margin: a manuscript figure counts as evidence for a model only when
+	 * it exceeds every control text by at least this many points of the same unit;
+	 * otherwise it describes the pipeline, not the text (OP15).
+	 */
+	controlMargin: 5,
 	segmentation: {
 		/** @type {[number, number]} */
 		domain: [0, 100],
@@ -151,6 +159,36 @@ export function zoneLabels(scale, names, { locale = 'de', notes = {} } = {}) {
 }
 
 /**
+ * Gibberish protocol verdict: the mean false-positive rate's zone, with the
+ * per-run abort threshold made effective: more than `maxAbortRunShare` of the
+ * runs over the abort threshold fails the protocol even when the mean does not.
+ * @param {number} mean
+ * @param {number[]} rates - per-run false-positive rates
+ * @returns {'pass'|'warn'|'fail'}
+ */
+export function gibberishProtocolLevel(mean, rates) {
+	const { abort, maxAbortRunShare } = THRESHOLDS.gibberish;
+	const over = rates.filter((r) => r > abort).length;
+	if (rates.length && over / rates.length > maxAbortRunShare) return 'fail';
+	return zoneLevel(THRESHOLDS.gibberish, mean);
+}
+
+/**
+ * Whether a manuscript figure separates from its controls (see
+ * THRESHOLDS.controlMargin). 'descriptive' means the figure is reported as a
+ * description of the pipeline, not as evidence for the reading model.
+ * @param {number} value - manuscript figure
+ * @param {number[]} controls - the same figure on the control texts
+ * @param {number} [margin]
+ * @returns {'evidence'|'descriptive'}
+ */
+export function controlVerdict(value, controls, margin = THRESHOLDS.controlMargin) {
+	const finite = controls.filter((c) => Number.isFinite(c));
+	if (!finite.length) return 'descriptive';
+	return value - Math.max(...finite) >= margin ? 'evidence' : 'descriptive';
+}
+
+/**
  * Backtest verdict: Type I (frozen predictions) is the load-bearing claim, so
  * any regression there fails; Type II documents accepted historical
  * non-matches, so a partial rate only warns.
@@ -179,7 +217,12 @@ export function zipfLevel(alpha, r2) {
  */
 export const RELEASE_RUN = {
 	seed: 42,
-	cutSampleSize: 300,
+	// 2000 tokens: the largest sample /api/cut allows, so the release run itself
+	// reaches the 1000 analyzable tokens OP5 needs and the document and OP5 cite
+	// one and the same sample.
+	cutSampleSize: 2000,
+	/** Random strings per backtest prediction for the null rate (backtest-null.utils.js). */
+	backtestNullDraws: 200,
 	gibberishWords: 50,
 	gibberishRuns: 10,
 };

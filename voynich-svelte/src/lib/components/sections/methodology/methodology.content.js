@@ -15,6 +15,7 @@ export const METHODOLOGY_CONTENT = {
       confidenceStars: 'Sterne',
       label: 'Bedeutung',
       criteria: 'Kriterien',
+      note: 'Die Sterne messen die Belegdichte eines Tokens im Korpus (Folios mit Mehrheitskonsens, Rückwärtstest, Kreuzregister). Sie sagen nichts über die Richtigkeit der hebräischen Lesung. Deren Status wird getrennt geführt und ist derzeit für alle Einträge „ungetestet“: Keine Glosse hat einen Kontrolltest bestanden (OP15). Für Grammatikregeln gilt dasselbe: „belegt“ heißt mindestens zwei unabhängige Korpusbelege, nicht eine bestätigte Deutung.',
     },
     anchorFolios: {
       title: 'Anker-Folios',
@@ -31,6 +32,7 @@ export const METHODOLOGY_CONTENT = {
       confidenceStars: 'Stars',
       label: 'Meaning',
       criteria: 'Criteria',
+      note: 'The stars measure how densely a token is attested in the corpus (folios with majority consensus, backwards test, cross-register). They say nothing about whether the Hebrew reading is right. That status is kept separately and is currently "untested" for every entry: no gloss has passed a control test (OP15). The same holds for grammar rules: "attested" means at least two independent corpus attestations, not a confirmed interpretation.',
     },
     anchorFolios: {
       title: 'Anchor folios',

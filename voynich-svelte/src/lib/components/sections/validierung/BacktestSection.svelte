@@ -2,7 +2,9 @@
 	import { STATS, TESTED, localizedTest } from './backtest.data.js';
 	import { tick } from 'svelte';
 	import { deriveBacktestStats, deriveCheckCorpus, predictionStatus } from './backtest.runner.js';
-	import { backtestLevel } from './validation.data.js';
+	import { backtestLevel, THRESHOLDS } from './validation.data.js';
+	import { releaseBacktestNull } from './protocol.cache.js';
+	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import Section from '$lib/components/Section.svelte';
 	import StatCard from '$lib/components/StatCard.svelte';
 	import Eva from '$lib/components/Eva.svelte';
@@ -51,6 +53,12 @@
 	/** Table row picked in the grid, as `<tab>-<index>`. */
 	let selectedRow = $state('');
 
+	// Null rate at the release seed: random strings of the predictions' lengths that exist
+	// as corpus types (backtest-null.utils.js). Same figure as the Markdown export.
+	const nullRate = releaseBacktestNull();
+	const NULL_CLASSES = /** @type {const} */ (['typeI', 'typeII', 'all']);
+	const nullBest = Math.max(nullRate.typeI.unigram, nullRate.typeI.markov);
+
 	/** @param {string} tab @param {number} index */
 	async function selectPrediction(tab, index) {
 		activeTab = tab;
@@ -89,6 +97,45 @@
 				</div>
 			{/each}
 		</div>
+
+		<h3>{C.nullRate.title}</h3>
+		<p class="type-note">{@html C.nullRate.introHtml(nullRate.draws, nullRate.seed, THRESHOLDS.controlMargin)}</p>
+		<div class="table-wrap null-rate">
+			<table class="dt">
+				<thead>
+					<tr>
+						<th>{C.nullRate.columns.cls}</th>
+						<th>{C.nullRate.columns.observed}</th>
+						<th>{C.nullRate.columns.unigram}</th>
+						<th>{C.nullRate.columns.markov}</th>
+						<th>{C.nullRate.columns.verdict}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each NULL_CLASSES as key (key)}
+						{@const n = nullRate[key]}
+						<tr>
+							<td>{C.nullRate.classes[key]}</td>
+							<td class="num">{n.observed} %</td>
+							<td class="num">{n.unigram} %</td>
+							<td class="num">{n.markov} %</td>
+							<td><span class="null-verdict null-verdict--{n.verdict}">{C.nullRate.verdicts[n.verdict]}</span></td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<ProtocolVerdict level={nullRate.typeI.verdict === 'evidence' ? 'pass' : 'warn'} detached>
+			{@html C.nullRate.verdictHtml[nullRate.typeI.verdict](nullRate.typeI.observed, nullBest)}
+		</ProtocolVerdict>
+		<details class="null-detail">
+			<summary>{C.nullRate.perPrediction}</summary>
+			<ul class="null-list">
+				{#each nullRate.rows as r (r.pred)}
+					<li><Eva>{r.pred}</Eva> <span class="null-meta">{r.type} · {r.length} · {r.unigram} % / {r.markov} %</span></li>
+				{/each}
+			</ul>
+		</details>
 
 		<h3 class="grid-title">{C.grid.title}</h3>
 		<PredictionGrid groups={GRID_GROUPS} legend={C.grid.legend} onSelect={selectPrediction} />
@@ -242,6 +289,45 @@
 
 	:global(.no-fp) {
 		margin-top: 1rem;
+	}
+
+	.null-rate {
+		margin: .8rem 0;
+
+		& .num {
+			font-family: var(--font-mono);
+			font-size: var(--text-sm);
+			text-align: right;
+		}
+	}
+
+	.null-verdict {
+		font-size: var(--text-xs);
+		color: var(--gold);
+
+		&.null-verdict--evidence { color: var(--green); }
+	}
+
+	.null-detail {
+		margin: .8rem 0 1.2rem;
+		font-size: var(--text-xs);
+
+		& summary { cursor: pointer; color: var(--ink-l); }
+	}
+
+	.null-list {
+		columns: 3;
+		list-style: none;
+		padding: 0;
+		margin: .5rem 0 0;
+
+		@media (max-width: 768px) { columns: 1; }
+
+		& .null-meta {
+			color: var(--ink-l);
+			font-family: var(--font-mono);
+			font-size: var(--text-mono);
+		}
 	}
 
 	.type-badge {

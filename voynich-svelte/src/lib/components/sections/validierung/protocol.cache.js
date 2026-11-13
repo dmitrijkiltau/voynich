@@ -14,6 +14,8 @@ import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
 import { buildSamplePool, seededSample, scoreSampledTokens } from './cut.utils.js';
 import { runGenerativeCutProtocol } from './cut-generative.utils.js';
 import { runSequentialCutProtocol } from './cut-sequential.utils.js';
+import { runBacktestNull } from './backtest-null.utils.js';
+import { TESTED } from './backtest.data.js';
 import { RELEASE_RUN } from './validation.data.js';
 
 /** @typedef {{ eva: string }[]} Lexicon */
@@ -91,6 +93,23 @@ export function releaseGibberish(lexicon) {
 		_gibberish.set(lexicon, run);
 	}
 	return run;
+}
+
+/** @type {ReturnType<typeof runBacktestNull> | null} */
+let _backtestNull = null;
+
+/**
+ * Null rate of the backwards test at the release seed: random Voynich-like
+ * strings of the predictions' lengths, checked for existence in the corpus.
+ * Independent of the lexicon, so memoized once.
+ */
+export function releaseBacktestNull() {
+	return (_backtestNull ??= runBacktestNull(
+		TESTED.map((t) => ({ pred: t.pred, type: t.type })),
+		WORD_INDEX,
+		RELEASE_RUN.seed,
+		RELEASE_RUN.backtestNullDraws,
+	));
 }
 
 /**

@@ -11,7 +11,10 @@ import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodolo
 import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
-import { _gibberish, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries } from './mapping-data.js';
+import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries, _positionProfile } from './mapping-data.js';
+import { releaseBacktestNull } from './components/sections/validierung/protocol.cache.js';
+import { THRESHOLDS, gibberishProtocolLevel } from './components/sections/validierung/validation.data.js';
+import { docChrome } from './components/sections/decipherment/doc.chrome.js';
 
 /** @param {string} s @param {number} [max] */
 function limitFolios(s, max = 3) {
@@ -31,11 +34,13 @@ export function buildDocumentData(locale = 'de') {
   const severityLabels = openProblemsContent(locale).severityShort;
   /** @type {Record<string, string>} */
   const statusLabels = openProblemsContent(locale).status;
+  const L = docChrome(locale);
   const lexicalEntries = _allLexEntries.map(e => ({
     eva: e.eva,
     heb: e.heb,
     de: _ragDe(e),
-    kind: e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43)' : ''),
+    kind: e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43)' : '') + (e.hapax ? ` · ${L.hapaxKind}` : ''),
+    readingStatus: e.readingStatus,
     folio: limitFolios(e.evidence || e.anchorFolio || ''),
     context: _ragContext(e),
     layer: e.layer || 'Nicht zugewiesen / Unbekannt',
@@ -55,12 +60,26 @@ export function buildDocumentData(locale = 'de') {
   const deltaH_total = +(g.meanGraphH - 3.6).toFixed(3);
   const deltaH_bias = +(g.meanGraphH_raw - 3.6).toFixed(3);
   const deltaH_grammatik = +(deltaH_total - deltaH_bias).toFixed(3);
+  const rates = g.runs.map(r => r.fpRate);
+  const protocolLevel = gibberishProtocolLevel(g.mean, rates);
+  const sheol = _positionProfile('sheol'), shol = _positionProfile('shol');
 
   return {
     version: STATS.version,
     date: getStats(locale).date,
     foliosAll: STATS.foliosAll,
     lexiconCount: STATS.lexicon,
+    lexiconAll: STATS.lexiconAll,
+    lexiconHapax: STATS.lexiconHapax,
+    backtestNull: releaseBacktestNull(),
+    controlMargin: THRESHOLDS.controlMargin,
+    sheolRows: [
+      [L.rowTotal, String(sheol.count), String(shol.count)],
+      [L.rowLineEnd, sheol.pct(sheol.lineEnd), shol.pct(shol.lineEnd)],
+      [L.rowParagraphEnd, sheol.pct(sheol.paragraphEnd), shol.pct(shol.paragraphEnd)],
+      [L.rowLineStart, sheol.pct(sheol.lineStart), shol.pct(shol.lineStart)],
+      [L.rowLineMid, sheol.pct(sheol.medial), shol.pct(shol.medial)],
+    ],
     mapping: MAPPING,
     prefixes: PREFIXES,
     lexicalEntries,
@@ -99,6 +118,12 @@ export function buildDocumentData(locale = 'de') {
       genValidation: g.genValidation,
       overAbbruch, inWarnzone, inZielkorr, abstandRaw,
       deltaH_total, deltaH_bias, deltaH_grammatik,
+      protocolLevel,
+      controls: {
+        generatorLexiconShare: _gibberishControls.generatorLexiconShare,
+        markov: { mean: _gibberishControls.markov.mean, sd: _gibberishControls.markov.sd, min: _gibberishControls.markov.min, max: _gibberishControls.markov.max, lexiconShare: _gibberishControls.markov.lexiconShare },
+        naibbe: { mean: _gibberishControls.naibbe.mean, sd: _gibberishControls.naibbe.sd, min: _gibberishControls.naibbe.min, max: _gibberishControls.naibbe.max, lexiconShare: _gibberishControls.naibbe.lexiconShare },
+      },
     },
     refs: refsForLocale(locale).map(ref => ({
       id: ref.id, folio: ref.folio, title: ref.title,
