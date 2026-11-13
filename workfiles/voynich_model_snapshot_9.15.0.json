@@ -1,7 +1,7 @@
 {
  "version": "9.15.0",
  "frozen": "2026-11-13",
- "sha256": "db82f8c48fe2beb970bc377316556823e4a70cb7b8bc4f1ac290b92fd60b84bd",
+ "sha256": "904570812b903d2cffd7bde8f1794c818207ae67b68829c20e2cc8f6feeb45af",
  "note": "Frozen Hebrew reading model. Any test of readings against held-out folios or control texts must cite this checksum; a changed model is a new snapshot, not a re-run.",
  "counts": {
   "lexicon": 549,
@@ -10360,12 +10360,12 @@
     ]
    },
    {
-    "confidenceStars": 4,
+    "confidenceStars": 2,
     "corpus": "B",
     "focus": "Zeilenabschluss-Prognose: <span class=\"eva\">sheol/shol</span> = Tod; <span class=\"eva\">or</span> = Heilung",
     "id": "R6",
-    "notes": null,
-    "status": "validiert",
+    "notes": "Herabgestuft (v9.15.0): Die Annahme „über 85 % der sheol/shol-Belege am Zeilenende“ hält der Zählung nicht stand (H-Layer, P-Loci, Phrasenende vor - oder =): sheol 4,0 % von 101, shol 4,0 % von 173, or 6,3 % von 332, gegen 14,1 % aller Tokens. Die drei Formen stehen seltener am Zeilenende als der Durchschnitt; zeilenfinal ist dam (70,3 % von 91). Die Prognose-Deutung hat damit keine Positionsgrundlage und gilt als Kandidat.",
+    "status": "kandidat",
     "syntax": "Gilt für Sprache B (vgl. R17); Zeilenende: <span class=\"eva\">sheol</span>/<span class=\"eva\">shol</span> → Todesprognose; Zeilenende: or → Heilungsprognose",
     "tokens": null
    },
@@ -10463,12 +10463,12 @@
     "tokens": null
    },
    {
-    "confidenceStars": 4,
+    "confidenceStars": 2,
     "corpus": "AB",
     "focus": "<span class=\"eva\">shol</span> (apokor.) medial vs. <span class=\"eva\">sheol</span> (Vollform) am Zeilenende",
     "id": "R17",
-    "notes": "Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)",
-    "status": "validiert",
+    "notes": "Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung). Herabgestuft (v9.15.0): Korpusweit steht sheol zu 4,0 % (von 101) am Phrasenende, shol zu 4,0 % (von 173) und 13,9 % am Phrasenanfang; die Medialposition von shol (82 %) gilt ebenso für sheol (93 %), ein Positionsunterschied zwischen Voll- und Kurzform besteht nicht.",
+    "status": "kandidat",
     "syntax": "Spr. A: <span class=\"eva\">shol</span> → Medialposition; Spr. B: <span class=\"eva\">sheol</span> → Zeilenende-Finalposition; R17 gilt uneingeschränkt für Quires I–II",
     "tokens": null
    },

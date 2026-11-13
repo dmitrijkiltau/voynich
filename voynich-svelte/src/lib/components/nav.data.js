@@ -41,6 +41,7 @@ const NAV_TREE_RAW = [
 			{ labelKey: 'nav.validation-word-length', href: '/validation?check=word-length' },
 			{ labelKey: 'nav.validation-entropy', href: '/validation?check=entropy' },
 			{ labelKey: 'nav.validation-zipf', href: '/validation?check=zipf' },
+			{ labelKey: 'nav.validation-hapax', href: '/validation?check=hapax' },
 			{ labelKey: 'nav.validation-open-problems', href: '/validation?check=open-problems' },
 		],
 	},

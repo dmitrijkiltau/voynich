@@ -37,9 +37,11 @@ Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Le
 - Zwei Achsen im Lexikon: Sterne messen die Belegdichte des Tokens, der Lesungsstatus der hebräischen Glosse wird getrennt geführt (alle Einträge: ungetestet); Einzelbelege (Hapax) als eigene Klasse markiert
 - Gibberish-Test: Abbruchschwelle gilt je Lauf; mehr als 20 % der Läufe über 15 % lassen das Protokoll durchfallen (Seed 42: 3 von 10)
 - OP-A zurückgeführt: R3 und R4 (y-/t- als Imperfekt-Präfixe) auf Kandidaten ★★ herabgestuft, Präfixe y-, t-, p- in der Grammatiktabelle auf ★★
+- R6 und R17 (sheol/shol am Zeilenende) auf Kandidaten ★★ herabgestuft: Korpuszählung ergibt 4 % am Phrasenende (alle Tokens 14 %), nicht über 85 %
 - CUT-Release-Lauf mit N=2000 (Seed 42): Systemdokument und OP5 zitieren dieselbe Stichprobe, mindestens 1000 analysierbare Tokens
 - Systemdokument: Kernbefunde, Mapping-Einleitung, Lexikonüberschrift, Entropie-Befund, Scheol-Statistik (live gezählt) und Einleitung der offenen Probleme an den Stand der Kontrolltests angepasst; Regelstatus „belegt“ statt „validiert“
-- Neue Skripte: freeze-model.js (Snapshot von Lexikon, Regeln, Mapping, Rückwärtstest mit Prüfsumme) und hapax_by_transcriptor.py (OP16 Schritt 1)
+- Neuer Check „Hapax“ in der Validierung (OP16): Hapax-Anteil in Labels und am Absatzanfang gegen Positions-Shuffle, Abstand zu häufigen Typen gegen Markov-2-Kontrolle, Galerie der Namenskandidaten und Tabelle aller Hapaxe in der Voynich-Schrift; dazu der Endpunkt /api/hapax
+- Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen
 
 ### Kernbefunde
 
@@ -51,7 +53,7 @@ Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Le
 | Lexikoneinträge | 419 mit R43 (≥ 2 Folios) von 549 gelisteten · 120 Einzelbelege · Lesungsstatus aller Einträge: ungetestet |
 | Rückwärtstest | Typ I: 10 / 10 (100%) · Typ II: 34 / 37 (92%) · Nullrate zufälliger Markov-2-Strings gleicher Länge: 85.6 % (Typ I) |
 | Sprache A Anker | f1r–f11v, f13r–f25v, f27r–f30v, f32r/v, f35r–f38v, f42r/v, f44r–f45v, f47r/v, f49r/v, f51r–f54v, f56r/v, f58r/v, f87r–f90v2, f93r/v, f96r/v, f99r–f102v2: 10/10 Sprache-A-Ankerwörter je Folio: 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4) |
-| Grammatikregeln | 60 (46 belegt (≥ 2 Belege) + 14 Kandidaten) |
+| Grammatikregeln | 60 (44 belegt (≥ 2 Belege) + 16 Kandidaten) |
 | Kontrolltests | Lesungen von Markov-2- und Naibbe-Kontrolltext nicht unterscheidbar (OP15) · Zeichenzuordnung erzeugt aus hebräischem Text keine Voynich-Statistik (OP17) |
 
 
@@ -428,7 +430,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chalal
 - **Hebräische Entsprechung:** חָלָל
-- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Bedeutung:** Sterbender
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -940,7 +942,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** kaiim
 - **Hebräische Entsprechung:** קַיָּם
-- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Bedeutung:** gültig / beständig
 - **Linguistischer Kontext:** Schlussformel
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -1178,7 +1180,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qodom
 - **Hebräische Entsprechung:** קֶדֶם
-- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Bedeutung:** Osten / Vorzeit / Vergangenheit
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -1297,7 +1299,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** shalom
 - **Hebräische Entsprechung:** שָׁלוֹם
-- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Stammwort · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Bedeutung:** Friede / günstige Konstellation
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
@@ -1690,7 +1692,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chcthaiin
 - **Hebräische Entsprechung:** חְכְּתַּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ch- + cthaiin
 - **Bedeutung:** wie die vollständige Augen-Heilung
 - **Linguistischer Kontext:** medizinisch / Vollform: cthaiin
@@ -1834,7 +1836,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dainod
 - **Hebräische Entsprechung:** דַּאִיןעֹד
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** d- + aiin + od
 - **Bedeutung:** er behandelt das Auge weiter
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -1870,7 +1872,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dairam
 - **Hebräische Entsprechung:** דְּאִיראָם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** d- + ir + am
 - **Bedeutung:** von dem Leuchtenden aller
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -1906,7 +1908,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dait
 - **Hebräische Entsprechung:** דַּעִת
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** d- + ʿet
 - **Bedeutung:** von/aus der Zeit / im Moment
 - **Linguistischer Kontext:** temporal
@@ -1978,7 +1980,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dchm
 - **Hebräische Entsprechung:** דְּחָם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** d- + cham
 - **Bedeutung:** von der Entzündung
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2032,7 +2034,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dchorol
 - **Hebräische Entsprechung:** דְּכְּאוֹרעֹלְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** d- + k- + or + ol
 - **Bedeutung:** von der Pupille hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2104,7 +2106,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** deaiin
 - **Hebräische Entsprechung:** דְּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** d- + aiin
 - **Bedeutung:** vom Auge
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2195,7 +2197,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dsholdy
 - **Hebräische Entsprechung:** דְּשׁוֹלדִּי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** d- + shol + -dy
 - **Bedeutung:** von Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2249,7 +2251,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** doky
 - **Hebräische Entsprechung:** דּוֹכִּי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** do- + ky
 - **Bedeutung:** sein denn / weil
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2303,7 +2305,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chakod
 - **Hebräische Entsprechung:** כְּעַכֹּד
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + akod
 - **Bedeutung:** wie zusammen / versammelt
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2466,7 +2468,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** cheesees
 - **Hebräische Entsprechung:** כְּאֵשׂאֵשׁ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + e- + s- + e- + sh
 - **Bedeutung:** Dreifach-Licht-Zeichen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2484,7 +2486,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** cheeykam
 - **Hebräische Entsprechung:** חֵיי+כְּ+עַם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** cheey + k- + am
 - **Bedeutung:** wie das Leben des Volkes
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2628,7 +2630,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chokeos
 - **Hebräische Entsprechung:** כֹּכֵּאוֹס
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + okeos
 - **Bedeutung:** wie ein Kelch
 - **Linguistischer Kontext:** botanisch
@@ -2664,7 +2666,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** cholam
 - **Hebräische Entsprechung:** כֹּעוֹלָם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + olom
 - **Bedeutung:** wie die Welt / wie Ewigkeit
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2790,7 +2792,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chseeor
 - **Hebräische Entsprechung:** כְּשֵׁאוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + shee + or
 - **Bedeutung:** wie die Gabe des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2880,7 +2882,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ckhear
 - **Hebräische Entsprechung:** כְּכְּאֵר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + k- + or
 - **Bedeutung:** wie das Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -2988,7 +2990,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** cphary
 - **Hebräische Entsprechung:** כְּפַּריְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + par + -y
 - **Bedeutung:** wie sein Sühnopfer / wie seine Expiation
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3006,7 +3008,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** cphoaiin
 - **Hebräische Entsprechung:** כְּפְּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + pho + aiin
 - **Bedeutung:** wie der Atemweg des Auges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3132,7 +3134,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ctheen
 - **Hebräische Entsprechung:** כְּתֵּן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + ten
 - **Bedeutung:** wie Gewähren / Geben
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3204,7 +3206,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** cthodoaly
 - **Hebräische Entsprechung:** כְּ+תְּ+עוֹד+עַל+יְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + t- + ody + al + -y
 - **Bedeutung:** wie noch weiter darüber
 - **Linguistischer Kontext:** Intensivform: chodaly
@@ -3295,7 +3297,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** cthorchy
 - **Hebräische Entsprechung:** כְּתְּאוֹרכְּהִי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + t- + or + k- + chy
 - **Bedeutung:** vollständige Heilung der Blässe
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3368,7 +3370,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** kcham
 - **Hebräische Entsprechung:** כְּ+חַם
-- **Typ:** Ableitung (R43 Kandidat) · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung (R43 Kandidat) · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + cham
 - **Bedeutung:** wie Wärme / Entzündung
 - **Linguistischer Kontext:** Variante: kchom
@@ -3476,7 +3478,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** kchorl
 - **Hebräische Entsprechung:** כְּחֹרלְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + chor + -l
 - **Bedeutung:** wie die Pupille hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3602,7 +3604,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** koshet
 - **Hebräische Entsprechung:** כֹּשֵׁתְּ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + she + -t
 - **Bedeutung:** Scheol-Vollständigkeit
 - **Linguistischer Kontext:** Schlussformel
@@ -3692,7 +3694,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ksor
 - **Hebräische Entsprechung:** כֵּשָׁר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** k- + shar
 - **Bedeutung:** denn/wie passend/gesund
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3710,7 +3712,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** lokaiin
 - **Hebräische Entsprechung:** לְ+עֹק+עַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** l- + ok + aiin
 - **Bedeutung:** zur Augen-Last hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3872,7 +3874,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** lshaiir
 - **Hebräische Entsprechung:** לְשׂעַיִןאִיר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** l- + s- + aiin + ir
 - **Bedeutung:** für Augenlicht-Glanz
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3908,7 +3910,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** etaiin
 - **Hebräische Entsprechung:** אֵ+תְּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** e- + taiin
 - **Bedeutung:** Licht der Augenheilung ≈
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -3943,7 +3945,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** oaorar
 - **Hebräische Entsprechung:** עַאַאוֹראָר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + o- + or + or
 - **Bedeutung:** auf das Licht der Heilung
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4015,7 +4017,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** octhor
 - **Hebräische Entsprechung:** עַכְּתֹּר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + k- + t- + or
 - **Bedeutung:** auf vollständige Heilung
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4069,7 +4071,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** odaiim
 - **Hebräische Entsprechung:** עַדִּינִים
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + daiin + -im
 - **Bedeutung:** auf den kollektiven Urteilen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4141,7 +4143,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** odaldy
 - **Hebräische Entsprechung:** עַדַּלדִּי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + dal + -dy
 - **Bedeutung:** über die Schwäche dessen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4177,7 +4179,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** oeeen
 - **Hebräische Entsprechung:** עַאֵין
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + een
 - **Bedeutung:** auf das Fehlen / Nichts
 - **Linguistischer Kontext:** Emphase
@@ -4213,7 +4215,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** oekor
 - **Hebräische Entsprechung:** עַאֵקֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + e- + qor
 - **Bedeutung:** auf die Kälte / das Uprooting
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4376,7 +4378,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** okchain
 - **Hebräische Entsprechung:** עַכְּחַיִּין
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + k- + chaiin
 - **Bedeutung:** hin zu Leben / auf Leben hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4699,7 +4701,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** okorory
 - **Hebräische Entsprechung:** עַכְּאוֹראוֹרִי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + k- + or + or + -y
 - **Bedeutung:** auf das Licht / mein Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4753,7 +4755,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** okytaiin
 - **Hebräische Entsprechung:** עַכְּתָּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + k- + t- + aiin
 - **Bedeutung:** auf die Weise, dass er das Auge heilt
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4843,7 +4845,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** opsheolaiin
 - **Hebräische Entsprechung:** עַפֶּשְׁאוֹלעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + p- + sheol + aiin
 - **Bedeutung:** am Nadir-Punkt des Sternauges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -4915,7 +4917,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** oscheor
 - **Hebräische Entsprechung:** עַשֶׁאוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** o- + she- + or
 - **Bedeutung:** auf dem, was Licht ist
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5005,7 +5007,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** otorchy
 - **Hebräische Entsprechung:** אוֹת+אוֹר+חַי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ot + or + chy
 - **Bedeutung:** Zeichen des Lichts des Lebens
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5023,7 +5025,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** okoldm
 - **Hebräische Entsprechung:** עַלכֹּלדָּם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ol- + kol + dam
 - **Bedeutung:** über alles Blut
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5148,7 +5150,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** oldckhy
 - **Hebräische Entsprechung:** עַלדְּכְּהִי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ol- + d- + k- + chy
 - **Bedeutung:** über die Blässe davon
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5220,7 +5222,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** olshly
 - **Hebräische Entsprechung:** עַלשׁלְיְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ol- + sh- + l- + -y
 - **Bedeutung:** auf Scheol hin
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5238,7 +5240,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** olteedam
 - **Hebräische Entsprechung:** עַלתֵּדָּם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ol- + tee + dam
 - **Bedeutung:** über das Blut der Zeit
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5256,7 +5258,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** olytol
 - **Hebräische Entsprechung:** עַל+יְ+תֹּלֹל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ol- + ytol
 - **Bedeutung:** über dem er geschwächt wird
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5274,7 +5276,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** fochof
 - **Hebräische Entsprechung:** פֹכֹפְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** p- + k- + p
 - **Bedeutung:** Mund/Kehle-alles / Kehlenbereich
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5292,7 +5294,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** fshody
 - **Hebräische Entsprechung:** פְּשׁוֹדִּי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** p- + sho + -dy
 - **Bedeutung:** von Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5436,7 +5438,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** pchraiin
 - **Hebräische Entsprechung:** פְּרְעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** p- + r- + aiin
 - **Bedeutung:** für/bei das Licht des Auges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5454,7 +5456,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** pochaiin
 - **Hebräische Entsprechung:** פֹּכְּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** p- + k- + aiin
 - **Bedeutung:** beim/am Auge
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5526,7 +5528,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qocheor
 - **Hebräische Entsprechung:** וְכְּאוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + cheor
 - **Bedeutung:** und wie Licht ≈
 - **Linguistischer Kontext:** Kurzform: qokcheor
@@ -5544,7 +5546,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qochodaiin
 - **Hebräische Entsprechung:** וְ+כֹּ+דִּין
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + chodaiin
 - **Bedeutung:** und wie das Urteil
 - **Linguistischer Kontext:** Eröffnungsterm / Vollform: chodaiin
@@ -5670,7 +5672,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qokay
 - **Hebräische Entsprechung:** וְכְּחַי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + k- + chey
 - **Bedeutung:** und wie lebendig
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5922,7 +5924,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qokoral
 - **Hebräische Entsprechung:** וְכְּאֹרעַלְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + k- + or + ol
 - **Bedeutung:** und wie Licht-auf
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -5958,7 +5960,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qokshol
 - **Hebräische Entsprechung:** וְ+כְּ+שׁוֹל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + k- + shol
 - **Bedeutung:** und wie Scheol/Tod
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6030,7 +6032,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qoldar
 - **Hebräische Entsprechung:** וְעַלדְּאַר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + ol- + d- + ar
 - **Bedeutung:** und über den Leuchtenden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6048,7 +6050,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qopchaiin
 - **Hebräische Entsprechung:** וְפְּכְּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + p- + k- + aiin
 - **Bedeutung:** und Atemweg des Auges
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6102,7 +6104,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** qoschodam
 - **Hebräische Entsprechung:** וְשׁכֹּדָּם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** qo- + schol + dam
 - **Bedeutung:** und Universalheilmittel des Blutes
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6372,7 +6374,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** sokar
 - **Hebräische Entsprechung:** שׂאוֹכְּאָר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** s- + o- + k- + ar
 - **Bedeutung:** Heilungs-Arzt des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6588,7 +6590,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** scheey
 - **Hebräische Entsprechung:** שֶׁ+חֵיי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** she- + cheey
 - **Bedeutung:** des Lebens / welches Leben
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6912,7 +6914,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** told
 - **Hebräische Entsprechung:** תּוֹלֵד
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** t- + yld
 - **Bedeutung:** es erzeugt / bringt hervor
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6948,7 +6950,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** tshaiin
 - **Hebräische Entsprechung:** תּשׁעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** t- + sh + aiin
 - **Bedeutung:** du wirst das Auge [behandeln]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -6966,7 +6968,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** tshdar
 - **Hebräische Entsprechung:** תְּשׁדָּאַר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** t- + sh- + d- + ar
 - **Bedeutung:** Jahreszeit-Zeichen
 - **Linguistischer Kontext:** Variante: torshor
@@ -6984,7 +6986,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** tsheoarom
 - **Hebräische Entsprechung:** תְּשְׁאוֹרוֹם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** t- + she- + or + om
 - **Bedeutung:** du wirst von Scheol aufsteigen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7020,7 +7022,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** tshoiin
 - **Hebräische Entsprechung:** תְּשׁוֹעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** t- + sho + aiin
 - **Bedeutung:** [sie] wendet das Auge von Scheol
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7038,7 +7040,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** tshokeody
 - **Hebräische Entsprechung:** תְּשׁכֵּהִי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** t- + sho + k- + chy
 - **Bedeutung:** Tav-Scheol-Blässe
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7092,7 +7094,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ychair
 - **Hebräische Entsprechung:** יְחַאִיר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + char + ir
 - **Bedeutung:** er wird durch Wärme leuchten
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7200,7 +7202,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ychoees
 - **Hebräische Entsprechung:** יְכֹּעֵשׁ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + kol + esh
 - **Bedeutung:** er löscht das Feuer / heilt das Fieber
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7236,7 +7238,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ychom
 - **Hebräische Entsprechung:** יְחוֹם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + chom
 - **Bedeutung:** er wird genesen / er wird warm
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7272,7 +7274,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ychtaiin
 - **Hebräische Entsprechung:** יְכְּתָּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + k- + t- + aiin
 - **Bedeutung:** er heilt das Auge vollständig
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7326,7 +7328,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ydals
 - **Hebräische Entsprechung:** יְדַּלְשׁ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + dal + sh
 - **Bedeutung:** er wird Schwäche läutern
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7362,7 +7364,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ydl
 - **Hebräische Entsprechung:** יִדַּל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + dal
 - **Bedeutung:** er wird schwach werden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7380,7 +7382,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** yees
 - **Hebräische Entsprechung:** יְאֵשׁ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + esh
 - **Bedeutung:** er löscht das Feuer / Fieber
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7398,7 +7400,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** yfodain
 - **Hebräische Entsprechung:** יְפָּדָהיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + padah + aiin
 - **Bedeutung:** er wird das Auge erlösen / befreien
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7488,7 +7490,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ykchaiin
 - **Hebräische Entsprechung:** יְכְּחַיִּין
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + k- + chaiin
 - **Bedeutung:** er wird wie Leben werden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7560,7 +7562,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ykcholy
 - **Hebräische Entsprechung:** יְכְּכֹּלְיְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + k- + kol + -y
 - **Bedeutung:** er heilt alles
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7723,7 +7725,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** yoar
 - **Hebräische Entsprechung:** יְאַאָר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + o- + or
 - **Bedeutung:** er wird zum Licht hin [heilen]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7741,7 +7743,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** yodaiin
 - **Hebräische Entsprechung:** יוֹדִּין
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + o- + daiin
 - **Bedeutung:** er weiß das Urteil
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7777,7 +7779,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** yshdal
 - **Hebräische Entsprechung:** יְשַׁדַּל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + sh- + dal
 - **Bedeutung:** er wird schwächen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7903,7 +7905,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ytalar
 - **Hebräische Entsprechung:** יְתַּאֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + tal + or
 - **Bedeutung:** er wird [Licht] geben / erleuchten
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -7972,7 +7974,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** ytcheear
 - **Hebräische Entsprechung:** יְ+תְּ+כְּ+אֵ+אָר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + t- + k- + e + ar
 - **Bedeutung:** er wird sein wie Heilung durch Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8080,7 +8082,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** yteam
 - **Hebräische Entsprechung:** יְ+תְּ+אָם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** y- + t- + eam
 - **Bedeutung:** er wird das Volk behandeln
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8225,7 +8227,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chokcheey
 - **Hebräische Entsprechung:** חֹקחֵיי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** chok + cheey
 - **Bedeutung:** Lebensvorschrift
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8261,7 +8263,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chokeeo
 - **Hebräische Entsprechung:** חֹקְאֵאוֹ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** chok + e- + o
 - **Bedeutung:** Vorschrift von jenem (unsicher)
 - **Linguistischer Kontext:** Parallelform: chokeor
@@ -8279,7 +8281,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chokeor
 - **Hebräische Entsprechung:** חֹקאֵאוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** chok + e- + or
 - **Bedeutung:** Vorschrift des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8315,7 +8317,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** daiidal
 - **Hebräische Entsprechung:** דִּינדַּל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** daiin + dal
 - **Bedeutung:** Urteil der Schwäche
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8405,7 +8407,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** daiinol
 - **Hebräische Entsprechung:** דִּינעַל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** daiin + ol
 - **Bedeutung:** Urteil über [etwas]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8423,7 +8425,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** daiity
 - **Hebräische Entsprechung:** דִּינתּ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** daiin + -t + y
 - **Bedeutung:** Urteils-tav / juristische Abschlussform
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8441,7 +8443,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dala
 - **Hebräische Entsprechung:** דַּלָּ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** dal + -a
 - **Bedeutung:** Schwäche
 - **Linguistischer Kontext:** Femininum: dal
@@ -8495,7 +8497,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** daldalol
 - **Hebräische Entsprechung:** דַּלדַּלעוֹל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** dal + dal + ol
 - **Bedeutung:** doppelte Schwäche des Joches
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8549,7 +8551,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dalory
 - **Hebräische Entsprechung:** דַּלאוֹריְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** dal + or + -y
 - **Bedeutung:** Schwäche zum Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8621,7 +8623,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** doldaiin
 - **Hebräische Entsprechung:** דּוֹלדִּין
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** dol + daiin
 - **Bedeutung:** Krankheits-Urteil
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8674,7 +8676,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chololy
 - **Hebräische Entsprechung:** כֹּלעַליְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** kol + ol + -y
 - **Bedeutung:** alles über ihm / vollständig darüber
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8836,7 +8838,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** orchaiin
 - **Hebräische Entsprechung:** אֹרכְּעַיִין
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** or + k- + aiin
 - **Bedeutung:** Licht-wie-Auge
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -8980,7 +8982,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** otalef
 - **Hebräische Entsprechung:** אוֹתאָלֶף
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ot + alef
 - **Bedeutung:** Zeichen des Aleph / Zeichen des Ochsen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9142,7 +9144,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** otchom
 - **Hebräische Entsprechung:** אוֹת+חֹם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ot + chom
 - **Bedeutung:** Zeichen der Wärme
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9214,7 +9216,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** otly
 - **Hebräische Entsprechung:** אוֹתלֵ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ot + -l
 - **Bedeutung:** Zeichen zu/für
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9267,7 +9269,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** otosy
 - **Hebräische Entsprechung:** אֹתאֹשׂיְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ot + o- + s + -y
 - **Bedeutung:** Zeichen-Scheol-gleich-er
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9303,7 +9305,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** otshor
 - **Hebräische Entsprechung:** אוֹתשׁאוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ot + shor
 - **Bedeutung:** das Zeichen des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9321,7 +9323,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** otytchy
 - **Hebräische Entsprechung:** אוֹתיְתְּכְּהִי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** ot + y- + t- + k- + chy
 - **Bedeutung:** das Zeichen er-wird-Blässe-zeigen
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9375,7 +9377,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** pocheody
 - **Hebräische Entsprechung:** פְּחֹדִּי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** pcho + -dy
 - **Bedeutung:** des Atemwegs
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9411,7 +9413,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** saraiir
 - **Hebräische Entsprechung:** שַׂראִיר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** sar + ir
 - **Bedeutung:** Arzt des Leuchtenden
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9483,7 +9485,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** sheoldam
 - **Hebräische Entsprechung:** שְׁאוֹלדָּם
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** sheol + dam
 - **Bedeutung:** tödlicher Blutverlust
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9573,7 +9575,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** shockho
 - **Hebräische Entsprechung:** שׁוֹ+כְּ+הוֹ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** sho + k- + ho
 - **Bedeutung:** Scheol wie er / wie das Scheol davon
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9663,7 +9665,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** sholo
 - **Hebräische Entsprechung:** שְׁאוֹלוֹ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** sho + -lo
 - **Bedeutung:** Scheol für ihn
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9717,7 +9719,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** shotoly
 - **Hebräische Entsprechung:** שׁוֹ+תֹּל+יְ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** sho + tol + -y
 - **Bedeutung:** der Scheol (dem Tod) verfallen / daran hängend
 - **Linguistischer Kontext:** Neusegmentierung infolge tol-Wurzelentscheidung; deutlichere Bedeutungsverschiebung als bei otol/qotol, entsprechend vorläufig
@@ -9753,7 +9755,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** sotchaiin
 - **Hebräische Entsprechung:** שׁאוֹתכְּעַיִן
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** sho + ot + k- + aiin
 - **Bedeutung:** das Zeichen dem Auge gleich
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9771,7 +9773,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** sholol
 - **Hebräische Entsprechung:** שׁוֹלעַל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** shol + ol
 - **Bedeutung:** Scheol über [etwas]
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9789,7 +9791,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** sholor
 - **Hebräische Entsprechung:** שׁוֹלאֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** shol + or
 - **Bedeutung:** Scheol-Licht
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9825,7 +9827,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** aiior
 - **Hebräische Entsprechung:** עַיִאוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** aiin + y + or
 - **Bedeutung:** Auge des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9897,7 +9899,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** chodl
 - **Hebräische Entsprechung:** חֹדֵל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** chodl (Part. von חדל)
 - **Bedeutung:** der Aufhörende / der Sterbende
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -9969,7 +9971,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** darchor
 - **Hebräische Entsprechung:** דַּרְכּוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** dar + chor
 - **Bedeutung:** sein Krankheitsverlauf
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -10005,7 +10007,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** dydyd
 - **Hebräische Entsprechung:** דִּידִּידִּי
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** dy + dy + dy
 - **Bedeutung:** dreifacher Relativpartikel
 - **Linguistischer Kontext:** Emphase
@@ -10059,7 +10061,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** pysaiinor
 - **Hebräische Entsprechung:** פִּישׂעַיִןאוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** pi + s- + aiin + or
 - **Bedeutung:** Mund gleich dem Auge des Lichts
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -10113,7 +10115,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** shorodo
 - **Hebräische Entsprechung:** שׁוֹרעוֹדוֹ
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** shor + odo
 - **Bedeutung:** das Zeichen besteht fort
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -10131,7 +10133,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** shydal
 - **Hebräische Entsprechung:** שֵׁידַּל
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** shy + dal
 - **Bedeutung:** die Gabe der Schwäche
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -10149,7 +10151,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 - **Wort (EVA-Transkription):** torshor
 - **Hebräische Entsprechung:** תֹּרשׁוֹר
-- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, Namenskandidat, ohne Zählung)
+- **Typ:** Ableitung · Einzelbeleg (1 Korpusvorkommen, ohne Zählung)
 - **Morphologie:** tor + shor
 - **Bedeutung:** Jahreszeit-Zeichen / saisonaler Eintrag
 - **Linguistischer Kontext:** Keine zusätzlichen Kontextinformationen
@@ -10432,7 +10434,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 
 ## VI. Grammatikregeln
 
-60 Regeln gesamt: **46 belegt** (≥ 2 unabhängige Korpusbelege; das belegt die Verteilung, nicht die Deutung) + **14 Kandidaten** · 6 Regeln ★★★★★ · Verhältnis 3,29:1 (Ziel ≥ 1,5:1)
+60 Regeln gesamt: **44 belegt** (≥ 2 unabhängige Korpusbelege; das belegt die Verteilung, nicht die Deutung) + **16 Kandidaten** · 6 Regeln ★★★★★ · Verhältnis 2,75:1 (Ziel ≥ 1,5:1)
 
 ### Regel R1
 
@@ -10477,11 +10479,11 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 ### Regel R6
 
 - **Regel-ID:** R6
-- **Status:** Belegt (≥ 2 Belege)
+- **Status:** Kandidat
 - **Name / Fokus:** Zeilenabschluss-Prognose: sheol/shol = Tod; or = Heilung
 - **Formale Syntax und Bedingung:** Gilt für Sprache B (vgl. R17); Zeilenende: sheol/shol → Todesprognose; Zeilenende: or → Heilungsprognose
-- **Empirische Evidenz:** f39v: Heilungsprognose zeilenfinal: or P.9 · f40r: Heilungsprognose zeilenfinal: or P.9 · f46r: Todesprognose zeilenfinal: sheol P.10= · f50v: Heilungsprognose zeilenfinal: or P.4 · f55v: Heilungsprognose zeilenfinal: or P.9 · f75r: Heilungsprognose zeilenfinal: or P.3, or P.21 · f78r: Heilungsprognose zeilenfinal: or P.4, or P.9, or P.34 · f83v: Todesprognose zeilenfinal: sheol P2.30 · fRos: Heilungsprognose zeilenfinal: or D1.1 · f86v3: Todesprognose zeilenfinal: shol Q.12 · f95r1: Heilungsprognose zeilenfinal: or P.9 · f103r: Todesprognose zeilenfinal: shol P.23= · f103v: Heilungsprognose zeilenfinal: or P.19= · f107r: Todesprognose zeilenfinal: shol P.29= · f111v: Heilungsprognose zeilenfinal: or P.44=, or P.50
-- **Konfidenz-Bewertung:** 4
+- **Empirische Evidenz:** f39v: Heilungsprognose zeilenfinal: or P.9 · f40r: Heilungsprognose zeilenfinal: or P.9 · f46r: Todesprognose zeilenfinal: sheol P.10= · f50v: Heilungsprognose zeilenfinal: or P.4 · f55v: Heilungsprognose zeilenfinal: or P.9 · f75r: Heilungsprognose zeilenfinal: or P.3, or P.21 · f78r: Heilungsprognose zeilenfinal: or P.4, or P.9, or P.34 · f83v: Todesprognose zeilenfinal: sheol P2.30 · fRos: Heilungsprognose zeilenfinal: or D1.1 · f86v3: Todesprognose zeilenfinal: shol Q.12 · f95r1: Heilungsprognose zeilenfinal: or P.9 · f103r: Todesprognose zeilenfinal: shol P.23= · f103v: Heilungsprognose zeilenfinal: or P.19= · f107r: Todesprognose zeilenfinal: shol P.29= · f111v: Heilungsprognose zeilenfinal: or P.44=, or P.50 · Herabgestuft (v9.15.0): Die Annahme „über 85 % der sheol/shol-Belege am Zeilenende“ hält der Zählung nicht stand (H-Layer, P-Loci, Phrasenende vor - oder =): sheol 4,0 % von 101, shol 4,0 % von 173, or 6,3 % von 332, gegen 14,1 % aller Tokens. Die drei Formen stehen seltener am Zeilenende als der Durchschnitt; zeilenfinal ist dam (70,3 % von 91). Die Prognose-Deutung hat damit keine Positionsgrundlage und gilt als Kandidat.
+- **Konfidenz-Bewertung:** 2
 - **Korpus:** B
 
 ### Regel R7
@@ -10577,11 +10579,11 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 ### Regel R17
 
 - **Regel-ID:** R17
-- **Status:** Belegt (≥ 2 Belege)
+- **Status:** Kandidat
 - **Name / Fokus:** shol (apokor.) medial vs. sheol (Vollform) am Zeilenende
 - **Formale Syntax und Bedingung:** Spr. A: shol → Medialposition; Spr. B: sheol → Zeilenende-Finalposition; R17 gilt uneingeschränkt für Quires I–II
-- **Empirische Evidenz:** f1r: shol medial 3× · f1v: shol medial 4× · f2r: shol medial 2× · f2v: shol medial 1× · f3r: shol medial 1×, sheol medial 1× · f3v: shol medial 1× · f4r: shol medial 3×, sheol medial 1× · f5v: shol medial 1× · f6r: shol medial 2× · f7r: shol medial 2× · f7v: shol medial 1× · f8r: shol medial 5× · f8v: shol medial 5× · f9r: shol medial 1× · f9v: shol medial 1× · f11v: shol medial 2× · f13r: shol medial 2× · f13v: shol medial 1× · f15v: shol medial 2× · f17r: shol medial 1× · f17v · f20r · f20v · f21r · f22r · f22v · f23v · f24v · f25v · f27r · f27v · f28r · f33v · f35r · f35v · f37r · f39r · f40v · f42r · f42v · f43r · f44r · f44v · f46r · f47r · f47v · f48r · f49r · f49v · f51r · f53v · f56r · f56v · f58r · f58v · f66r · f68v3 · f69r · f70r2 · f70v1 · f72r1 · f72r3 · f72v2 · f72v3 · f76r · f77r · f78v · f79r · f80v · f81r · f81v · f82v · f83r · f83v · f84r · fRos · f86v3 · f86v6 · f87r · f87v · f89r2 · f89v1 · f90v1 · f93r · f93v · f95r2 · f99r · f99v · f100r · f101r1 · f101v2 · f102r1 · f103r · f103v · f104v · f105r · f106r · f106v · f107r · f107v · f108r · f108v · f112r · f113r · f114r · Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)
-- **Konfidenz-Bewertung:** 4
+- **Empirische Evidenz:** f1r: shol medial 3× · f1v: shol medial 4× · f2r: shol medial 2× · f2v: shol medial 1× · f3r: shol medial 1×, sheol medial 1× · f3v: shol medial 1× · f4r: shol medial 3×, sheol medial 1× · f5v: shol medial 1× · f6r: shol medial 2× · f7r: shol medial 2× · f7v: shol medial 1× · f8r: shol medial 5× · f8v: shol medial 5× · f9r: shol medial 1× · f9v: shol medial 1× · f11v: shol medial 2× · f13r: shol medial 2× · f13v: shol medial 1× · f15v: shol medial 2× · f17r: shol medial 1× · f17v · f20r · f20v · f21r · f22r · f22v · f23v · f24v · f25v · f27r · f27v · f28r · f33v · f35r · f35v · f37r · f39r · f40v · f42r · f42v · f43r · f44r · f44v · f46r · f47r · f47v · f48r · f49r · f49v · f51r · f53v · f56r · f56v · f58r · f58v · f66r · f68v3 · f69r · f70r2 · f70v1 · f72r1 · f72r3 · f72v2 · f72v3 · f76r · f77r · f78v · f79r · f80v · f81r · f81v · f82v · f83r · f83v · f84r · fRos · f86v3 · f86v6 · f87r · f87v · f89r2 · f89v1 · f90v1 · f93r · f93v · f95r2 · f99r · f99v · f100r · f101r1 · f101v2 · f102r1 · f103r · f103v · f104v · f105r · f106r · f106v · f107r · f107v · f108r · f108v · f112r · f113r · f114r · Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung). Herabgestuft (v9.15.0): Korpusweit steht sheol zu 4,0 % (von 101) am Phrasenende, shol zu 4,0 % (von 173) und 13,9 % am Phrasenanfang; die Medialposition von shol (82 %) gilt ebenso für sheol (93 %), ein Positionsunterschied zwischen Voll- und Kurzform besteht nicht.
+- **Konfidenz-Bewertung:** 2
 - **Korpus:** AB
 
 ### Regel R18
@@ -12657,13 +12659,13 @@ _Arbeitshypothese: Wort- und Satzlesungen gelten nicht als Beleg für das hebrä
 
 Das Manuskript hat einen Hapax-Anteil (Typen mit genau einem Vorkommen) von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Der Hapax-Anteil ist keine Eigenheit einer Transkription (OP16 Schritt 1, Zählung je Layer auf den Arbeitsdateien, nur sichere Tokens, P-Loci): je Transkriptor-Layer 0,67 bis 0,69 (H 0,676, F 0,666, C 0,684; U 0,712 bei nur 7.200 Tokens), im Konsens 0,634 (mit Labels 0,639). Bei fester Tokenzahl von 10.000 (20 Zufallsstichproben, Seed 42) liegen H, F und C bei 0,688 bis 0,693, der Konsens bei 0,656. Sprache A liegt bei 10.000 Tokens 0,015 bis 0,018 über Sprache B (H 0,698 gegen 0,683, F 0,693 gegen 0,675) bei Stichproben-Standardabweichungen von 0,002 bis 0,007. Um Einmalwörter bereinigt, die kein zweiter Layer bestätigt, liegt der H-Wert zwischen 0,617 (äußerste Untergrenze) und 0,628 (Modellschätzung). Verbose Chiffren treffen H1, H2 und Positionsbindung mit jeder geprüften Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36–0,46 und α 0,90–0,95. Hebräisch über die Projekt-Zuordnung bleibt bei α 0,80–0,86, der Pseudowort-Generator trifft den Hapax-Anteil, liegt aber bei α 0,41. Kein Modell erreicht beide Werte zugleich. Unverschlüsselte natürliche Sprache kommt beiden Werten nahe, in der Zipf-Validierung erreicht Dantes Commedia α 0,995 und einen Hapax-Anteil von 0,624 (38.000 Tokens). Details siehe Modellvergleich und Zipf-Validierung.
 
-_Arbeitshypothese: Der hohe Hapax-Anteil ist echt; Transkriptionsrauschen erklärt höchstens rund 0,05. Offen ist der Vergleich bei gleicher Tokenzahl und zusammenhängenden Textblöcken mit den Kontrolltexten der Zipf-Validierung sowie ein vorregistrierter Vergleich weiterer Mechanismen, die Einmalwörter erzeugen (Selbstzitat mit Mutation, Tabellen-und-Schablonen-Verfahren, freie Schreibvarianten), mit denselben sechs Kennzahlen._
+_Arbeitshypothese: Der hohe Hapax-Anteil ist echt; Transkriptionsrauschen erklärt höchstens rund 0,05. Namenstest (Hapax-Check der Validierung, Mehrheitskonsens, sichere Tokens, 35.510 Tokens): Hapaxe machen in Labels 29,1 % der Tokens aus (320 Tokens) und am ersten Token eines Absatzes 40,4 % (713 Tokens), gegen 10,7 % im übrigen Fließtext; der Positions-Shuffle derselben Tokens liegt bei höchstens 15,9 % bzw. 14,0 %. Ohne Wörter mit Galgenanfang bleibt der Überschuss am Absatzanfang bestehen (21,4 % gegen 10,3 % im übrigen Fließtext, obere Grenze 14,6 %), die großen Initialen erklären ihn also nicht. Hapax-Typen haben dagegen keinen größeren Abstand zu häufigen Typen, als der Markov-2-Kontrolltext erwarten lässt (Editierabstand 1,82 gegen 1,33 bei gleich langen Nicht-Hapaxen; Kontrolle 2,23 gegen 1,64). Das passt zu Namen in Labels und an Absatzanfängen bei Varianten im übrigen Text. Offen ist der Vergleich bei gleicher Tokenzahl und zusammenhängenden Textblöcken mit den Kontrolltexten der Zipf-Validierung sowie ein vorregistrierter Vergleich weiterer Mechanismen, die Einmalwörter erzeugen (Selbstzitat mit Mutation, Tabellen-und-Schablonen-Verfahren, freie Schreibvarianten), mit denselben sechs Kennzahlen._
 
 ### OP17: Zeichenzuordnung erklärt Entropie und Positionsbindung nicht
 
 **Schwere:** hoch · **Status:** geprüft / belastet
 
-Hebräischer und aramäischer Text, mit der projekteigenen Zuordnung ins EVA übertragen, erreicht H2 2,87–3,46 bit (Manuskript 2,12) und eine Positionsbindung von 0,19–0,41 (Manuskript 0,70), über 22 Varianten der offenen Tabellenentscheidungen. Die Zuordnung ist zudem unvollständig und nicht umkehrbar: ז und צ sowie mehrere Vokalzeichen fehlen, eine strikte Tabellenkodierung trifft nur 47 von 434 Lexikoneinträgen, und die Lesungen haben keine hebräische Buchstabenverteilung (ב, ג, ז, צ kommen im Lexikon nie vor). Rückwärts gelesen erben die Lesungen die Voynich-Struktur (H2 2,25 gegenüber 3,06–3,22 bei echtem Hebräisch mit gleich kleinem Wortschatz). Details: siehe Modellvergleich.
+Hebräischer und aramäischer Text, mit der projekteigenen Zuordnung ins EVA übertragen, erreicht H2 2,87–3,46 bit (Manuskript 2,12) und eine Positionsbindung von 0,19–0,41 (Manuskript 0,70), über 22 Varianten der offenen Tabellenentscheidungen. Die Zuordnung ist zudem unvollständig und nicht umkehrbar: ז und צ sowie mehrere Vokalzeichen fehlen, eine strikte Tabellenkodierung trifft nur 47 von 434 Lexikoneinträgen (Stand des Tests vom 28.10.2026; das Lexikon listet heute 549), und die Lesungen haben keine hebräische Buchstabenverteilung (ב, ג, ז, צ kommen im Lexikon nie vor). Rückwärts gelesen erben die Lesungen die Voynich-Struktur (H2 2,25 gegenüber 3,06–3,22 bei echtem Hebräisch mit gleich kleinem Wortschatz). Details: siehe Modellvergleich.
 
 _Arbeitshypothese: Eine verbose Chiffre mit hebräischem Klartext erreicht die Voynich-Werte genauso gut wie mit lateinischem, die Entropie schließt eine hebräische Vorlage also nicht aus. Die bestehende Zuordnung erklärt sie aber nicht. Ein hebräisches Modell müsste ein vollständiges, umkehrbares Kodierungsverfahren angeben und als eigenen Test einfrieren._
 

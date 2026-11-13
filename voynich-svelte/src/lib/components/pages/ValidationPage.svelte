@@ -18,6 +18,7 @@
 	import SlotGrammarSection from '$lib/components/sections/validierung/SlotGrammarSection.svelte';
 	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
 	import ZipfSection from '$lib/components/sections/validierung/ZipfSection.svelte';
+	import HapaxSection from '$lib/components/sections/validierung/HapaxSection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import {
 		CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, THRESHOLDS, backtestLevel, zipfLevel, zoneLevel,
@@ -67,6 +68,7 @@
 		const edge = Number(STATS.edgeMergeCandidates);
 		const open = OPEN_PROBLEMS.filter((p) => p.status === 'offen').length;
 		const models = MODELS.length - 1;
+		const hapaxShare = /** @type {number} */ (MODELS[0].values.hapax);
 
 		return {
 			'model-comparison': { level: 'neutral', label: `${models}`, value: models, display: `${models}`, source: 'reference' },
@@ -90,6 +92,10 @@
 			...Object.fromEntries(Object.entries(REFERENCE).map(([id, r]) => [
 				id, /** @type {ValidationStatus} */ ({ level: 'neutral', label: r.op, display: r.headline.value, source: 'reference' }),
 			])),
+			'hapax': {
+				level: 'neutral', label: 'OP16', value: hapaxShare,
+				display: hapaxShare.toLocaleString(getLocale(), { minimumFractionDigits: 3 }), source: 'reference',
+			},
 			'open-problems': { level: 'neutral', label: `${open}`, value: open, display: `${open}`, source: 'data' },
 		};
 	}
@@ -232,6 +238,7 @@
 				{:else if activeId === 'word-length'}<WordLengthSection />
 				{:else if activeId === 'entropy'}<EntropySection />
 				{:else if activeId === 'zipf'}<ZipfSection onStatus={statusHandler('zipf')} />
+				{:else if activeId === 'hapax'}<HapaxSection />
 				{:else if activeId === 'open-problems'}<OpenProblemsSection onStatus={statusHandler('open-problems')} />
 				{/if}
 			</div>

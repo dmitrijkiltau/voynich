@@ -113,6 +113,7 @@ gekennzeichnet.
 | `GET /api/entropy` | gespeicherte H2-Messwerte (Voynich H-Layer, WLC); die einheitengematchten OP3-Zahlen im OP3-Text stammen aus `entropy_validation/op3_entropy_test.py`, nicht aus diesem Endpunkt | F |
 | `GET /api/word-length` | OP1-Kennzahlen (gespeicherte Messwerte) | F |
 | `GET /api/zipf` | Zipf-Kennzahlen (α, Typen, Hapax) des Manuskripts und der Kontrolltexte | F |
+| `GET /api/hapax` | Hapax-Check (OP16): Hapax-Anteil in Labels und am Absatzanfang gegen Positions-Shuffle, Abstand zu häufigen Typen gegen Markov-2-Kontrolle; `?list=true` liefert die Hapax-Vorkommen als Tabelle | F |
 | `GET /api/gibberish/stats` · `/protocol?seed=42` | app-interne OP3-Kontrollwerte, kein Ersatz für `/api/entropy` | F |
 
 Nicht Teil des Audit-Standards: `/api/lexicon` (Volldump), `/api/lexicon/frequencies`, `/api/folios`,
@@ -384,7 +385,7 @@ werden übersprungen.
 
 Kennzahlen: OP5 → `/api/cut`; Einzeltoken-CUT → `cut.py` (Port des App-CUT, gleiche Kandidaten wie die API, mit
 `--app-sample` auch gleiche Stichprobe) · OP3 → `entropy_validation/op3_entropy_test.py` (Quelle der Zahlen im OP3-Text; `/api/entropy` nur als Gegenprobe) · OP1 → `/api/word-length` ·
-OP16 → `audit_tools/hapax_by_transcriptor.py` (je Layer, A/B getrennt, feste Tokenzahl) · Kontrollwerte → `GET /api/zipf`.
+OP16 → `audit_tools/hapax_by_transcriptor.py` (je Layer, A/B getrennt, feste Tokenzahl) und `GET /api/hapax` bzw. `audit_tools/hapax_name_test.py` (Namenstest, gleiche Zahlen) · Kontrollwerte → `GET /api/zipf`.
 
 Status-Update (`TARGET` = OP-Nummer; Felder `status`, `problem`, `hypothesis`, nur geänderte):
 

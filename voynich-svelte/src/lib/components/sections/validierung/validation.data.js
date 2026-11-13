@@ -237,7 +237,7 @@ export const CHECK_GROUPS = [
 	{ id: 'prediction', checks: ['backwards-test'] },
 	{ id: 'ambiguity', checks: ['cut', 'gibberish'] },
 	{ id: 'morphology', checks: ['segmentation', 'edge-check', 'slot-grammar', 'word-length'] },
-	{ id: 'fingerprint', checks: ['entropy', 'zipf'] },
+	{ id: 'fingerprint', checks: ['entropy', 'zipf', 'hapax'] },
 	{ id: 'problems', checks: ['open-problems'] },
 ];
 

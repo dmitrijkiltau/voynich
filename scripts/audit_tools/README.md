@@ -75,6 +75,15 @@ liefern nur korpusweite Zählungen.
   Neben dem Wert bei voller Größe steht der Wert bei fester Tokenzahl (`--fixed 10000`, `--samples 20`,
   `--seed 42`: Mittel und Standardabweichung über Zufallsstichproben ohne Zurücklegen), weil der
   Hapax-Anteil mit kleinerer Stichprobe steigt. `--min-tokens`, `--tsv`.
+- **hapax_name_test.py** — OP16-Erweiterung, modellunabhängig: Sind Hapaxe Namenskandidaten? Python-Port des
+  Hapax-Checks der App (`hapax.utils.js`, `/api/hapax`, Validierungs-Check „Hapax“): gleiche Basislesung
+  (Mehrheitskonsens aus den Layers, `paragraph_consensus`; Absatzenden aus `voynich_konsens.tsv`, nur sichere
+  Tokens), gleicher Seed-RNG, gleiche Reihenfolgen und Stichproben, deshalb identische Zahlen. Prüft (1) Hapax-Anteil
+  in Label-Loci gegen Fließtext, (2) am Absatzanfang, auch ohne Wörter mit Galgenanfang, (3) Edit-Abstand zum nächsten
+  häufigen Typ (`--frequent`, Default 10) gegen gleich lange Nicht-Hapaxe, Kontrollen: Positions-Shuffle derselben
+  Tokens (`--shuffles`, Band 2,5–97,5 %) für 1 und 2, Markov-2-Text gleicher Größe für 3. `--sample`, `--seed`, `--json`.
+  `--compare datei.json` rechnet mit den Parametern einer gespeicherten `/api/hapax`-Antwort und meldet jede
+  Abweichung (Exit-Code 1). Nach jeder Änderung an `hapax.utils.js` ausführen und beide Dateien gemeinsam ändern.
 
 ### OP5 / CUT
 

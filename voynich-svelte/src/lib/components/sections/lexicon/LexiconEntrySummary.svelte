@@ -6,6 +6,7 @@
 	import { linkRuleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
 	import { lexiconContent } from './lexicon.content.js';
 	import { splitEvidence, RECORD_BY_EVA, RULE_BY_ID } from './lexicon-browser.utils.js';
+	import { hapaxClassOf } from '../validierung/hapax.utils.js';
 
 	/**
 	 * Dark-surface summary of one lexicon entry: identity, gloss, actions, rules
@@ -38,6 +39,14 @@
 	const e = $derived(record.entry);
 	const relatedInLexicon = $derived(!!(e.relatedTo && RECORD_BY_EVA.has(e.relatedTo.eva)));
 	const evidence = $derived(showEvidence ? splitEvidence(e.evidence) : []);
+	/** Single-occurrence entries: name candidate, variant candidate, or plain single attestation. */
+	const hapaxTag = $derived.by(() => {
+		if (!e.hapax) return null;
+		const cls = hapaxClassOf(e.eva);
+		if (cls === 'name') return { label: C.pane.hapaxName, title: C.pane.hapaxNameTitle };
+		if (cls === 'variant') return { label: C.pane.hapaxVariant, title: C.pane.hapaxVariantTitle };
+		return { label: C.pane.hapax, title: C.pane.hapaxTitle };
+	});
 
 	/** @param {string} id */
 	const ruleHref = (id) => (RULE_BY_ID.has(id) ? link('/grammar/' + id) : null);
@@ -68,7 +77,7 @@
 		{#if record.corpus}<span class="lx-tag lx-tag--{record.corpus}">{record.corpus}</span>{/if}
 		<span class="lx-tag">{C.pane.kind[record.kind]}</span>
 		{#if record.status === 'candidate'}<span class="lx-tag lx-tag--candidate">{C.facets.statuses.candidate}</span>{/if}
-		{#if e.hapax}<span class="lx-tag lx-tag--candidate" title={C.pane.hapaxTitle}>{C.pane.hapax}</span>{/if}
+		{#if hapaxTag}<span class="lx-tag lx-tag--candidate" title={hapaxTag.title}>{hapaxTag.label}</span>{/if}
 		<span class="lx-entry-stars" class:lx-entry-stars--5={record.stars >= 5} title="{record.stars}/5">{toStars(record.stars)}</span>
 		<span class="lx-tag lx-tag--untested" title={C.pane.readingStatusTitle}>{C.pane.readingStatus.untested}</span>
 	</div>

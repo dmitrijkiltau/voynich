@@ -215,6 +215,10 @@ export const STATS = {
       en: 'OP-A fed back: R3 and R4 (y-/t- as imperfect prefixes) downgraded to candidates ★★, prefixes y-, t-, p- in the grammar table to ★★',
     },
     {
+      de: 'R6 und R17 (sheol/shol am Zeilenende) auf Kandidaten ★★ herabgestuft: Korpuszählung ergibt 4 % am Phrasenende (alle Tokens 14 %), nicht über 85 %',
+      en: 'R6 and R17 (sheol/shol at line end) downgraded to candidates ★★: corpus count gives 4% at phrase end (all tokens 14%), not over 85%',
+    },
+    {
       de: 'CUT-Release-Lauf mit N=2000 (Seed 42): Systemdokument und OP5 zitieren dieselbe Stichprobe, mindestens 1000 analysierbare Tokens',
       en: 'CUT release run with N=2000 (seed 42): system document and OP5 cite the same sample, at least 1000 analyzable tokens',
     },
@@ -223,8 +227,12 @@ export const STATS = {
       en: 'System document: key findings, mapping intro, lexicon heading, entropy finding, Sheol statistics (counted live) and the open-problems intro aligned with the control tests; rule status "attested" instead of "validated"',
     },
     {
-      de: 'Neue Skripte: freeze-model.js (Snapshot von Lexikon, Regeln, Mapping, Rückwärtstest mit Prüfsumme) und hapax_by_transcriptor.py (OP16 Schritt 1)',
-      en: 'New scripts: freeze-model.js (snapshot of lexicon, rules, mapping, backwards test with checksum) and hapax_by_transcriptor.py (OP16 step 1)',
+      de: 'Neuer Check „Hapax“ in der Validierung (OP16): Hapax-Anteil in Labels und am Absatzanfang gegen Positions-Shuffle, Abstand zu häufigen Typen gegen Markov-2-Kontrolle, Galerie der Namenskandidaten und Tabelle aller Hapaxe in der Voynich-Schrift; dazu der Endpunkt /api/hapax',
+      en: 'New "Hapax" check in the validation (OP16): hapax share in labels and at paragraph starts against a position shuffle, distance to frequent types against a Markov-2 control, gallery of name candidates and table of all hapaxes in the Voynich script; plus the /api/hapax endpoint',
+    },
+    {
+      de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',
+      en: 'Model snapshot with checksum (lexicon, rules, mapping, backwards test) and hapax share per transcriber layer (OP16 step 1) in the workfiles and audit tools',
     },
   ],
   date: dateLabel('de'),
@@ -323,6 +331,7 @@ export function resolveOpenProblem(problem, locale) {
   const fill = (text) => text
     .replaceAll('{{RULE_COUNT}}', String(s.rules))
     .replaceAll('{{LEXIKON_COUNT}}', String(s.lexicon))
+    .replaceAll('{{LEXIKON_ALL}}', String(s.lexiconAll))
     .replaceAll('{{CUT_TOPGAP_MEDIAN}}', s.cutTopGapMedian)
     .replaceAll('{{CUT_RULE_COVERAGE}}', s.cutRuleCoverage)
     .replaceAll('{{CUT_PHASE2_COVERAGE}}', s.cutPhase2Coverage)

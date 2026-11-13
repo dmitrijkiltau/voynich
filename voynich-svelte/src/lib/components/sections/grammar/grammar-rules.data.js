@@ -43,7 +43,10 @@ export const RULES = [
     corpus: 'B',
     focus: 'Zeilenabschluss-Prognose: <span class="eva">sheol/shol</span> = Tod; <span class="eva">or</span> = Heilung',
     syntax: 'Gilt für Sprache B (vgl. R17); Zeilenende: <span class="eva">sheol</span>/<span class="eva">shol</span> → Todesprognose; Zeilenende: or → Heilungsprognose',
-    confidenceStars: 4,
+    // Downgraded (v9.15.0): the line-end premise is not borne out by the corpus count.
+    candidate: true,
+    confidenceStars: 2,
+    notes: 'Herabgestuft (v9.15.0): Die Annahme „über 85 % der sheol/shol-Belege am Zeilenende“ hält der Zählung nicht stand (H-Layer, P-Loci, Phrasenende vor - oder =): sheol 4,0 % von 101, shol 4,0 % von 173, or 6,3 % von 332, gegen 14,1 % aller Tokens. Die drei Formen stehen seltener am Zeilenende als der Durchschnitt; zeilenfinal ist dam (70,3 % von 91). Die Prognose-Deutung hat damit keine Positionsgrundlage und gilt als Kandidat.',
   },
   {
     id: 'R7',
@@ -115,8 +118,9 @@ export const RULES = [
     corpus: 'AB',
     focus: '<span class="eva">shol</span> (apokor.) medial vs. <span class="eva">sheol</span> (Vollform) am Zeilenende',
     syntax: 'Spr. A: <span class="eva">shol</span> → Medialposition; Spr. B: <span class="eva">sheol</span> → Zeilenende-Finalposition; R17 gilt uneingeschränkt für Quires I–II',
-    notes: 'Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung)',
-    confidenceStars: 4,
+    notes: 'Zodiak-Register bestätigt ★★★★: f72r1 R1 shol (2× medial) / f72r1 R2 sheol (direkt vor gap = 5. Register-Bestätigung). Herabgestuft (v9.15.0): Korpusweit steht sheol zu 4,0 % (von 101) am Phrasenende, shol zu 4,0 % (von 173) und 13,9 % am Phrasenanfang; die Medialposition von shol (82 %) gilt ebenso für sheol (93 %), ein Positionsunterschied zwischen Voll- und Kurzform besteht nicht.',
+    candidate: true,
+    confidenceStars: 2,
   },
   {
     id: 'R18',

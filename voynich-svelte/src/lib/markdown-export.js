@@ -18,6 +18,8 @@ import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/c
 import { RELEASE_RUN, THRESHOLDS, controlVerdict, gibberishProtocolLevel } from './components/sections/validierung/validation.data.js';
 import { releaseCut, releaseBacktestNull } from './components/sections/validierung/protocol.cache.js';
 import { summaryContent } from './components/sections/home/summary.content.js';
+import { analyzeHapax, hapaxPositionRows, hapaxFormRows, hapaxVerdictParts } from './components/sections/validierung/hapax.utils.js';
+import { hapaxContent } from './components/sections/validierung/hapax.content.js';
 import { methodologyContent } from './components/sections/methodology/methodology.content.js';
 import { referencesContent } from './components/sections/home/references.content.js';
 import { wordClassesContent } from './components/sections/methodology/word-classes.content.js';
@@ -145,6 +147,54 @@ function sheolRows(/** @type {import('./components/sections/decipherment/doc.chr
     [L.rowParagraphEnd, a.pct(a.paragraphEnd), b.pct(b.paragraphEnd)],
     [L.rowLineStart, a.pct(a.lineStart), b.pct(b.lineStart)],
     [L.rowLineMid, a.pct(a.medial), b.pct(b.medial)],
+  ];
+}
+
+/**
+ * Hapax check block of the validation protocols: position shares against the
+ * shuffle control, distance to frequent types against the Markov-2 control, finding.
+ * @param {'en'|'de'} locale
+ * @param {string} heading
+ */
+function hapaxBlock(locale, heading) {
+  const HC = hapaxContent(locale);
+  const r = analyzeHapax();
+  /** @param {number} x @param {number} [d] */
+  const nf = (x, d = 1) => x.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+  /** @param {number} x */
+  const pct = (x) => `${nf(x * 100)} %`;
+  const { verdict, startsNote } = hapaxVerdictParts(r);
+  return [
+    heading,
+    '',
+    HC.intro,
+    '',
+    HC.note(r.params.seed, r.params.shuffles),
+    '',
+    `### ${HC.position.title}`,
+    '',
+    tbl(HC.position.columns, hapaxPositionRows(r).map(row => [
+      HC.position.rows[row.key], row.n, pct(row.share), pct(row.control),
+      row.lo == null ? `≤ ${pct(row.hi)}` : `${nf(row.lo * 100)}–${nf(row.hi * 100)} %`,
+      HC.position.verdicts[row.verdict],
+    ])),
+    `_${HC.position.note}_`,
+    '',
+    `### ${HC.form.title}`,
+    '',
+    HC.form.intro(r.params.frequent, r.params.cap),
+    '',
+    tbl(HC.form.columns, hapaxFormRows(r).map(row => [
+      HC.form.rows[row.key], nf(row.hapax, 2), nf(row.other, 2), nf(row.hapax - row.other, 2), row.n,
+    ])),
+    `_${HC.form.note}_`,
+    '',
+    `### ${HC.verdict.title}`,
+    '',
+    `${HC.verdict[verdict]}${startsNote ? ` ${HC.verdict[startsNote]}` : ''}`,
+    '',
+    HC.classes,
+    '',
   ];
 }
 
@@ -908,8 +958,11 @@ export function generateValidationMarkdown(locale = 'de') {
   ]));
   line();
 
-  // ── IV. Offene Probleme ───────────────────────────────────────
-  h(2, `IV. ${L.openProblemsTitle}`);
+  // ── IV. Hapax-Check ───────────────────────────────────────────
+  for (const l of hapaxBlock(locale, `## IV. ${hapaxContent(locale).title}`)) line(l);
+
+  // ── V. Offene Probleme ────────────────────────────────────────
+  h(2, `V. ${L.openProblemsTitle}`);
   line();
   line(L.openProblemsIntroShort);
   line();
