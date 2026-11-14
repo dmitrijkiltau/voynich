@@ -144,21 +144,23 @@ export function nearestDistance(word, frequent, cap = HAPAX_PARAMS.cap) {
 }
 
 /**
- * Nearest frequent type itself (for the table): same search, returns the type too.
+ * Nearest frequent type itself (for the table and the lexicon pane): same search,
+ * returns the type too. `unique` is true when no other frequent type is as close,
+ * so the neighbour is determined by form alone.
  * @param {string} word
  * @param {string[]} frequent
  * @param {number} [cap]
- * @returns {{ eva: string | null, distance: number }}
+ * @returns {{ eva: string | null, distance: number, unique: boolean }}
  */
 export function nearestFrequent(word, frequent, cap = HAPAX_PARAMS.cap) {
-	let best = cap, found = /** @type {string | null} */ (null);
+	let best = cap, found = /** @type {string | null} */ (null), ties = 0;
 	for (const f of frequent) {
 		if (f === word) continue;
-		const d = levenshteinCapped(word, f, best);
-		if (d < best) { best = d; found = f; }
-		if (best === 1) break;
+		const d = levenshteinCapped(word, f, best + 1);
+		if (d < best) { best = d; found = f; ties = 1; }
+		else if (d === best && best < cap) ties++;
 	}
-	return { eva: found, distance: best };
+	return { eva: found, distance: best, unique: ties === 1 };
 }
 
 /** Counts per word. @param {string[]} words */
@@ -447,7 +449,7 @@ export function hapaxClassOf(word) {
 
 /** @type {string[] | null} */
 let _frequentList = null;
-/** @type {Map<string, { eva: string | null, distance: number }>} */
+/** @type {Map<string, { eva: string | null, distance: number, unique: boolean }>} */
 const _nearestCache = new Map();
 
 /**

@@ -6,7 +6,7 @@
 	import { linkRuleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
 	import { lexiconContent } from './lexicon.content.js';
 	import { splitEvidence, RECORD_BY_EVA, RULE_BY_ID } from './lexicon-browser.utils.js';
-	import { hapaxClassOf } from '../validierung/hapax.utils.js';
+	import { hapaxClassOf, nearestOfHapax } from '../validierung/hapax.utils.js';
 
 	/**
 	 * Dark-surface summary of one lexicon entry: identity, gloss, actions, rules
@@ -46,6 +46,13 @@
 		if (cls === 'name') return { label: C.pane.hapaxName, title: C.pane.hapaxNameTitle };
 		if (cls === 'variant') return { label: C.pane.hapaxVariant, title: C.pane.hapaxVariantTitle };
 		return { label: C.pane.hapax, title: C.pane.hapaxTitle };
+	});
+
+	/** Variant candidates: the frequent type that form alone makes the neighbour (unique, edit distance 1 to 2). */
+	const hapaxNeighbour = $derived.by(() => {
+		if (!e.hapax || hapaxClassOf(e.eva) !== 'variant') return null;
+		const near = nearestOfHapax(e.eva);
+		return near.eva && near.unique && near.distance <= 2 ? near : null;
 	});
 
 	/** @param {string} id */
@@ -130,7 +137,7 @@
 	</div>
 {/if}
 
-{#if e.relatedTo || record.layer || record.flags.length || record.aliases.length}
+{#if e.relatedTo || hapaxNeighbour || record.layer || record.flags.length || record.aliases.length}
 	<dl class="lx-facts">
 		{#if e.relatedTo}
 			<dt>{C.pane.related}</dt>
@@ -143,6 +150,17 @@
 				{:else}
 					<span class="lx-mono">{e.relatedTo.eva}</span>
 				{/if}
+			</dd>
+		{/if}
+		{#if hapaxNeighbour?.eva}
+			<dt title={C.pane.hapaxNeighbourTitle}>{C.pane.hapaxNeighbour}</dt>
+			<dd>
+				{#if RECORD_BY_EVA.has(hapaxNeighbour.eva)}
+					<a class="lx-link-eva" href={link('/lexicon/' + encodeURIComponent(hapaxNeighbour.eva))}>{hapaxNeighbour.eva}</a>
+				{:else}
+					<span class="lx-mono">{hapaxNeighbour.eva}</span>
+				{/if}
+				({C.pane.hapaxDistance(hapaxNeighbour.distance)})
 			</dd>
 		{/if}
 		{#if record.layer}

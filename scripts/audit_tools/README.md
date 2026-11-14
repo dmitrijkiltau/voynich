@@ -84,6 +84,9 @@ liefern nur korpusweite Zählungen.
   Tokens (`--shuffles`, Band 2,5–97,5 %) für 1 und 2, Markov-2-Text gleicher Größe für 3. `--sample`, `--seed`, `--json`.
   `--compare datei.json` rechnet mit den Parametern einer gespeicherten `/api/hapax`-Antwort und meldet jede
   Abweichung (Exit-Code 1). Nach jeder Änderung an `hapax.utils.js` ausführen und beide Dateien gemeinsam ändern.
+  `--neighbours [--lexicon snapshot.json]` prüft, ob Einzelbelege Varianten ihres nächsten häufigen Typs sein können
+  (Anteil bis Editierabstand 2, Nachbar eindeutig, gleich lange Nicht-Hapaxe, Markov-2) und trennt die Lexikon-Hapaxe im
+  Fließtext ab; die Regel hinter der Zeile „Nächster häufiger Typ“ im Lexikoneintrag. Nicht Teil von `--compare`.
 
 ### OP5 / CUT
 

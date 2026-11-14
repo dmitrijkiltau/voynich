@@ -25,8 +25,15 @@ Predictions:
 Controls: position shuffle of the same tokens (1 and 2; band 2.5 %-97.5 %) and an
 order-2 glyph Markov text with sorted option order (3).
 
+Neighbour check (--neighbours): is a hapax a variant of its nearest frequent type? Reports, per hapax class,
+the share within edit distance 2 of a frequent type and the share whose neighbour is unique (no second frequent
+type as close), length-matched against non-hapax types and against Markov-2 text; with --lexicon FILE
+(lexicon snapshot) the lexicon hapaxes in running text are split off. This is the rule behind the lexicon
+pane's "nearest frequent type" row. Not part of /api/hapax, so --compare does not cover it.
+
 Usage:
   python3 hapax_name_test.py
+  python3 hapax_name_test.py --neighbours [--lexicon ../../workfiles/voynich_lexicon.json]
   python3 hapax_name_test.py --shuffles 500 --sample 1000 --seed 42
   python3 hapax_name_test.py --json                      # same keys as /api/hapax
   python3 hapax_name_test.py --compare hapax.json        # saved /api/hapax response; exit 1 on any difference
@@ -278,6 +285,69 @@ def analyze(p):
     }
 
 
+def neighbour(word, frequent, cap=3):
+    """(distance capped at cap, unique): nearest frequent type and whether no other is as close."""
+    best, ties = cap, 0
+    for f in frequent:
+        if f == word:
+            continue
+        d = lev(word, f, best + 1)
+        if d < best:
+            best, ties = d, 1
+        elif d == best and best < cap:
+            ties += 1
+    return best, ties == 1
+
+
+def neighbour_shares(words, frequent_min, lexicon=None, classes=None):
+    """Within-2 share of hapaxes, of same-length non-hapaxes (length-weighted like the hapaxes), and the unique-neighbour share."""
+    counts = Counter(words)
+    frequent = sorted(w for w, n in counts.items() if n >= frequent_min)
+    near = {w: neighbour(w, frequent) for w, n in counts.items() if n < frequent_min}
+    hapax = [w for w, n in counts.items() if n == 1]
+    others = defaultdict(list)
+    for w, n in counts.items():
+        if 1 < n < frequent_min:
+            others[min(len(w), 9)].append(w)
+    within = lambda ws: sum(1 for w in ws if near[w][0] <= 2) / len(ws)
+    weighted = 0.0
+    for L, k in Counter(min(len(w), 9) for w in hapax).items():
+        if others[L]:
+            weighted += k * within(others[L])
+    out = {"n": len(hapax), "within2": within(hapax), "sameLengthWithin2": weighted / len(hapax),
+           "unique2": sum(1 for w in hapax if near[w][0] <= 2 and near[w][1]) / len(hapax)}
+    if classes is not None:
+        for name, pick in classes.items():
+            ws = [w for w in hapax if pick(w)]
+            if ws:
+                out[name] = {"n": len(ws), "within2": within(ws), "unique2": sum(1 for w in ws if near[w][0] <= 2 and near[w][1]) / len(ws)}
+    return out
+
+
+def report_neighbours(p, lexicon_path):
+    corpus = load_corpus()
+    words = [w for w, _, _ in corpus]
+    counts = Counter(words)
+    cls = {w: ("name" if r == "label" or s else "variant" if r == "text" else "other") for w, r, s in corpus if counts[w] == 1}
+    classes = {"name": lambda w: cls[w] == "name", "variant": lambda w: cls[w] == "variant"}
+    if lexicon_path:
+        import lexicon_source
+        lex = {e["eva"] for e in lexicon_source.load(lexicon_path)["entries"]}
+        classes["variant, lexicon"] = lambda w: cls[w] == "variant" and w in lex
+        classes["variant, not in lexicon"] = lambda w: cls[w] == "variant" and w not in lex
+    rows = [("manuscript", neighbour_shares(words, p["frequent"], classes=classes))]
+    for k in range(3):
+        rows.append((f"Markov-2 (seed {p['seed'] + 2 + k})", neighbour_shares(markov_text(words, len(words), create_rng(p["seed"] + 2 + k)), p["frequent"])))
+    print(f"Nearest frequent type (count >= {p['frequent']}); share of hapax types within edit distance 2, unique neighbour at distance <= 2")
+    print(f"{'':28}{'hapaxes':>9}{'within 2':>10}{'same-len non-hapax':>20}{'unique <= 2':>13}")
+    for name, r in rows:
+        print(f"{name:28}{r['n']:>9}{r['within2']:>10.3f}{r['sameLengthWithin2']:>20.3f}{r['unique2']:>13.3f}")
+    for name in classes:
+        r = rows[0][1].get(name)
+        if r:
+            print(f"  {name:26}{r['n']:>9}{r['within2']:>10.3f}{'':>20}{r['unique2']:>13.3f}")
+
+
 def flatten(d, prefix=""):
     out = {}
     for k, v in d.items():
@@ -335,12 +405,17 @@ def main():
     ap.add_argument("--frequent", type=int, default=10, help="min count of a 'frequent' type")
     ap.add_argument("--sample", type=int, default=600, help="hapax types sampled for the distance test")
     ap.add_argument("--cap", type=int, default=4)
+    ap.add_argument("--neighbours", action="store_true", help="variant check: nearest frequent type, see the module docstring")
+    ap.add_argument("--lexicon", metavar="FILE", help="lexicon snapshot for --neighbours")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--compare", metavar="FILE", help="saved /api/hapax response; runs with its parameters")
     args = ap.parse_args()
 
     params = {"seed": args.seed, "shuffles": args.shuffles, "frequent": args.frequent, "sample": args.sample,
               "cap": args.cap, "minGap": 0.3, "minGapOverControl": 0.15}
+    if args.neighbours:
+        report_neighbours(params, args.lexicon)
+        return
     app = None
     if args.compare:
         with open(args.compare, encoding="utf-8") as fh:

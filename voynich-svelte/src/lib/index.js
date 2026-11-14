@@ -231,6 +231,10 @@ export const STATS = {
       en: 'New "Hapax" check in the validation (OP16): hapax share in labels and at paragraph starts against a position shuffle, distance to frequent types against a Markov-2 control, gallery of name candidates and table of all hapaxes in the Voynich script; plus the /api/hapax endpoint',
     },
     {
+      de: 'Lexikon-Einzelbelege im Fließtext: nächster häufiger Typ im Eintrag, wenn die Form ihn eindeutig bestimmt (Editierabstand 1 bis 2); Prüfung gegen Markov-2-Kontrolle',
+      en: 'Lexicon single attestations in running text: nearest frequent type shown in the entry when form determines it uniquely (edit distance 1 to 2); checked against the Markov-2 control',
+    },
+    {
       de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',
       en: 'Model snapshot with checksum (lexicon, rules, mapping, backwards test) and hapax share per transcriber layer (OP16 step 1) in the workfiles and audit tools',
     },
