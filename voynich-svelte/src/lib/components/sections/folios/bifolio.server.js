@@ -79,7 +79,7 @@ export function bifolioPageMeta(bifolio) {
           slug: page.slug,
           leaf,
           side,
-          label: data?.analysis?.contentLabel ?? null,
+          label: data?.analysis?.botanicalId ?? null,
           subject: data?.subject ?? null,
           languageClass: data?.languageClass ?? null,
           writerHand: data?.writerHand ?? null,

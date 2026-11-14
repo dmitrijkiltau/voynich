@@ -100,7 +100,7 @@
   });
 
   /* ── Info bar ────────────────────────── */
-  const plantName = $derived(folioData?.analysis?.contentLabel ?? '');
+  const plantName = $derived(folioData?.analysis?.botanicalId ?? '');
   const confidenceStars = $derived(folioData?.analysis?.confidenceStars ?? null);
   const strokeCount = $derived(drawingStore.loaded ? drawingStore.strokes.length : 0);
 

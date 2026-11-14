@@ -38,7 +38,6 @@
   const bifolioHref = $derived(data?.bifolio?.id ? link(`/bifolio/${data.bifolio.id}?page=${page?.id}`) : '');
 
   // Identification — only analyzed folios carry it.
-  const plantName = $derived(data?.analysis?.contentLabel ?? '');
   const botanicalId = $derived(data?.analysis?.botanicalId ?? '');
   const stars = $derived(data?.analysis?.confidenceStars ?? 0);
 
@@ -148,9 +147,8 @@
         {/if}
       </div>
 
-      {#if plantName || botanicalId}
+      {#if botanicalId}
         <div class="fp-ident">
-          {#if plantName}<span class="fp-plant">{plantName}</span>{/if}
           {#if botanicalId}<span class="fp-taxon">{botanicalId}</span>{/if}
           {#if stars}
             <span class="fp-stars" title="{stars}/{STAR_COUNT}">
@@ -307,18 +305,12 @@
     border-left: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
   }
 
-  .fp-plant {
-    font-family: var(--font-serif);
-    font-size: var(--text-sm);
-    color: var(--dark-text);
-    line-height: 1.3;
-  }
-
   .fp-taxon {
     font-family: var(--font-serif);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     font-style: italic;
-    color: var(--dark-text-dim);
+    color: var(--dark-text);
+    line-height: 1.3;
   }
 
   .fp-stars {

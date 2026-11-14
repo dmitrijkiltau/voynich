@@ -54,7 +54,7 @@ export const ST_LABEL = /** @type {Record<string,string>} */ ({
  * One folio as the register shows it: status plus the few facts the register
  * filters and searches by (Currier language, identified plant/content).
  * @param {string} pageId
- * @returns {{ id: string, label: string, st: string, lang: 'A' | 'B' | null, name: string, taxon: string }}
+ * @returns {{ id: string, label: string, st: string, lang: 'A' | 'B' | null, taxon: string }}
  */
 function registerPage(pageId) {
   const data = LACUNA.has(pageId) ? null : getFolioData(pageId);
@@ -64,8 +64,7 @@ function registerPage(pageId) {
     label: pageId.slice(1),
     st:    st(pageId),
     lang:  lang === 'A' || lang === 'B' ? lang : null,
-    name:  data?.analysis?.contentLabel ?? '',
-    taxon: data?.analysis?.botanicalId ?? '',
+      taxon: data?.analysis?.botanicalId ?? '',
   };
 }
 

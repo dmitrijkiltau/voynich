@@ -104,7 +104,6 @@
     if (langFilter !== 'all' && p.lang !== langFilter) return false;
     if (!query) return true;
     return p.id.toLowerCase().includes(query)
-      || p.name.toLowerCase().includes(query)
       || p.taxon.toLowerCase().includes(query);
   }
 
@@ -206,7 +205,7 @@
   const chipTitle = (p) => [
     p.id,
     p.st === 'lacuna' ? C.chipTitleLacuna : (tt('status.' + p.st) || C.statCards[p.st]),
-    p.name,
+    p.taxon,
   ].filter(Boolean).join(' · ');
 </script>
 
@@ -376,8 +375,8 @@
                               </span>
                             {/if}
                             <span class="fr-chip-label">{p.label}</span>
-                            {#if size === 'l' && p.name}
-                              <span class="fr-chip-name">{p.name}</span>
+                            {#if size === 'l' && p.taxon}
+                              <span class="fr-chip-name">{p.taxon}</span>
                             {/if}
                           </button>
                         {/each}

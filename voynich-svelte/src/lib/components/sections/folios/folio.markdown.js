@@ -68,13 +68,11 @@ export function generateFolioMarkdown(folioId, data) {
     lines.push('');
     lines.push('## Analyse');
     lines.push('');
-    if (analysis.contentLabel) lines.push(`- **Inhalt:** ${analysis.contentLabel}`);
     if (analysis.botanicalId) lines.push(`- **Botanische ID:** *${analysis.botanicalId}*`);
     if (analysis.alternatives?.length) {
       lines.push(`- **Alternativen:** ${analysis.alternatives.map((/** @type {any} */ a) => `*${a.taxon}*`).join(', ')}`);
     }
     if (analysis.petersenRef) lines.push(`- **Petersen:** ${analysis.petersenRef}`);
-    if (analysis.pharmacology) lines.push(`- **Pharmakologie:** ${analysis.pharmacology}`);
     if (analysis.signals) { lines.push(''); lines.push(`**Signale:** ${analysis.signals}`); }
     if (analysis.confidenceStars) lines.push(`**Konfidenz:** ${analysis.confidenceStars}`);
   }

@@ -45,6 +45,7 @@ Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Le
 - Automatische Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse (20 Läufe): R15, R19 und R52a trennen, R6 und R9 liegen unter der Kontrolle, die übrigen neun Muster sind Beschreibung, kein Beleg; Anzeige auf der Regelseite und im Systemdokument
 - OP-A-Normalisierung als opt-in Vorstufe der Segmentierung (/api/segmentation?normalize=true): 54 Randallograph-Formen, 1,89 % der Tokens, gegen 0 bis 2 Formen in Markov-2-Text; Übereinstimmung der Segmentierung mit der Grammatiktabelle 100 auf 95,7 %, ohne Trennung vom Kontrolltext
 - Lexikontexte an die Zeilenende-Zählung angepasst: „Zeilenabschluss häufig“ (ar) und „Scheol-Block“ (sheeol, chotchy) entfernt, Positionsanteile als Hinweis; R6-Marker im Übersetzer als Kandidat gekennzeichnet
+- Folio-Felder „Inhalt“ und „Pharmakologie“ (setzen eine Lesung voraus) in der App ausgeblendet: Register, Vorschau, Bildbetrachter, Bifolio-Ansicht und Folio-Markdown zeigen die botanische Bestimmung statt des Inhaltslabels
 - Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen
 
 ### Kernbefunde

@@ -120,11 +120,6 @@
         <dt>{C.fields.petersen}</dt>
         <dd>{analysis.petersenRef}</dd>
       {/if}
-
-      {#if analysis?.pharmacology}
-        <dt>{C.fields.pharmacology}</dt>
-        <dd>{analysis.pharmacology}</dd>
-      {/if}
     </dl>
   </section>
 

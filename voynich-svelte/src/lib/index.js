@@ -249,6 +249,10 @@ export const STATS = {
       en: 'Lexicon contexts aligned with the line-end count: "frequent line end" (ar) and "Sheol block" (sheeol, chotchy) removed, position shares given as a note; R6 flag in the translator marked as a candidate',
     },
     {
+      de: 'Folio-Felder „Inhalt“ und „Pharmakologie“ (setzen eine Lesung voraus) in der App ausgeblendet: Register, Vorschau, Bildbetrachter, Bifolio-Ansicht und Folio-Markdown zeigen die botanische Bestimmung statt des Inhaltslabels',
+      en: 'Folio fields "content" and "pharmacology" (which presuppose a reading) hidden in the app: register, preview, image viewer, bifolio view and folio Markdown show the botanical identification instead of the content label',
+    },
+    {
       de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',
       en: 'Model snapshot with checksum (lexicon, rules, mapping, backwards test) and hapax share per transcriber layer (OP16 step 1) in the workfiles and audit tools',
     },
