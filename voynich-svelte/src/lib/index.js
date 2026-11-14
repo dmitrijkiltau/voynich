@@ -245,6 +245,10 @@ export const STATS = {
       en: 'OP-A normalisation as an opt-in step before segmentation (/api/segmentation?normalize=true): 54 edge-allograph forms, 1.89% of tokens, against 0 to 2 forms in Markov-2 text; segmentation match with the grammar table 100 to 95.7%, no separation from the control text',
     },
     {
+      de: 'Lexikontexte an die Zeilenende-Zählung angepasst: „Zeilenabschluss häufig“ (ar) und „Scheol-Block“ (sheeol, chotchy) entfernt, Positionsanteile als Hinweis; R6-Marker im Übersetzer als Kandidat gekennzeichnet',
+      en: 'Lexicon contexts aligned with the line-end count: "frequent line end" (ar) and "Sheol block" (sheeol, chotchy) removed, position shares given as a note; R6 flag in the translator marked as a candidate',
+    },
+    {
       de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',
       en: 'Model snapshot with checksum (lexicon, rules, mapping, backwards test) and hapax share per transcriber layer (OP16 step 1) in the workfiles and audit tools',
     },

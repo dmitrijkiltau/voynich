@@ -44,6 +44,7 @@ Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Le
 - Lexikon-Einzelbelege im Fließtext: nächster häufiger Typ im Eintrag, wenn die Form ihn eindeutig bestimmt (Editierabstand 1 bis 2); Prüfung gegen Markov-2-Kontrolle
 - Automatische Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse (20 Läufe): R15, R19 und R52a trennen, R6 und R9 liegen unter der Kontrolle, die übrigen neun Muster sind Beschreibung, kein Beleg; Anzeige auf der Regelseite und im Systemdokument
 - OP-A-Normalisierung als opt-in Vorstufe der Segmentierung (/api/segmentation?normalize=true): 54 Randallograph-Formen, 1,89 % der Tokens, gegen 0 bis 2 Formen in Markov-2-Text; Übereinstimmung der Segmentierung mit der Grammatiktabelle 100 auf 95,7 %, ohne Trennung vom Kontrolltext
+- Lexikontexte an die Zeilenende-Zählung angepasst: „Zeilenabschluss häufig“ (ar) und „Scheol-Block“ (sheeol, chotchy) entfernt, Positionsanteile als Hinweis; R6-Marker im Übersetzer als Kandidat gekennzeichnet
 - Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen
 
 ### Kernbefunde
@@ -401,7 +402,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** אוֹר
 - **Typ:** Stammwort
 - **Bedeutung:** Licht (Kurzform)
-- **Linguistischer Kontext:** Zeilenabschluss häufig / Kurzform: or
+- **Linguistischer Kontext:** Steht seltener am Zeilenende (7,9 %) als der Korpusdurchschnitt (13,7 %) / Kurzform: or
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f1r P1.1 (H/C/F/N/U 5/5, Erstbeleg), f4v P.3 (H/C/F/U 4/4), f8v P.6 (H/C/F/U 4/4), f9v, f18v, f20v, f23r, f23v, f26v, f31r, f31v, f32v, f33r, f33v, f34r, f34v, f35v, f39r, f39v, f40r, f40v, f42v, f43r, f43v, f44v, f46v, f48r, f48v, f50r, f54v, f55r, f55v, f57v, f58r, f58v, f66r, f66v, f67r1, f67r2, f67v2, f68v2, f69r, f69v, f70r1, f70r2, f70v1, f70v2, f71r, f71v, f72r1, f72r3, f73r, f73v, f75r, f76r, f76v, f77r, f77v, f78r, f79r, f79v, f80v, f81r, f83r, f83v, f84r, f85r2, fRos, f86v3, f86v4, f86v5, f86v6, f88r, f90r2, f90v1, f94v, f95v1, f95v2, f96r, f96v, f100v, f102v2, f103r, f103v, f104r, f104v, f105r, f105v, f106r, f106v, f107r, f107v, f108r, f108v, f111r, f111v, f112r, f112v, f113r, f113v, f114r, f114v, f115r, f115v, f116r
@@ -1321,7 +1322,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 - **Hebräische Entsprechung:** שְׁאוֹל
 - **Typ:** Stammwort
 - **Bedeutung:** Unterwelt / Scheol (vokal. Variante)
-- **Linguistischer Kontext:** Scheol-Block / Vokalvariante: sheol
+- **Linguistischer Kontext:** Vokalvariante: sheol
 - **Sprachschicht:** Mischna-Hebräisch
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f6r P.9 (H/F 2/3, Erstbeleg), f66r R.29 (H/C 2/3), f77r (P.6, P.32), f79r, f88r, f101r1, f101v2, f108v, f111r, f112v
@@ -2762,7 +2763,7 @@ Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-K
 - **Typ:** Ableitung
 - **Morphologie:** k- + otchy
 - **Bedeutung:** wie das Zeichen der Blässe
-- **Linguistischer Kontext:** Scheol-Block / CAULIS-Position dominant / Schwesterform: otchy
+- **Linguistischer Kontext:** CAULIS-Position dominant; Zeilenende 15 % (n=13), Korpusdurchschnitt 14 % / Schwesterform: otchy
 - **Sprachschicht:** Nicht zugewiesen / Unbekannt
 - **Anker-Status:** Kein Anker
 - **Folio-Referenz:** f7r P.7 (H/C/F 3/3, Erstbeleg), f21v P.3 (H/C/F/U 4/4), f25r P.2 (H/C/F 3/3), f28r, f35v, f49r, f49v, f108v
@@ -11443,7 +11444,7 @@ Für jede Vorhersage wurden 200 zufällige Strings gleicher Glyphenlänge erzeug
 - **Vorhersage (EVA):** chotchy
 - **Hebräisch:** כְּאוֹתכְּהִי
 - **Befund:** ✓ 1× Paragr. P.7 in f7r; ✓ 1× Beleg in f21v; ✓ 1× Beleg in f25r
-- **Kontext:** Scheol-Block-Abschluss; Blässe-Termin bei Kältepflanze semantisch kohärent
+- **Kontext:** Blässe-Termin bei Kältepflanze semantisch kohärent; die frühere Deutung als Scheol-Block-Abschluss hat keine Positionsgrundlage (Zeilenende 15 % bei 14 % Durchschnitt)
 - **Klasse:** Typ II: Interne Kohärenz
 - **Korpus:** A
 
@@ -11900,7 +11901,7 @@ Taxonomie der neun Wortklassen mit statistischen Exklusionsmustern.
 
 - **Folio:** f7r
 - **Pflanze / Inhalt:** Seerose
-- **Signale und Befunde:** chotchy Erstbeleg P.7 (3/3 Transkriptoren, Rückwärtstest Typ II bestätigt: Scheol-Block-Abschluss); qotchy attestiert P.3 (3/3 Transkriptoren); Folio-Erstbeleg liegt auf f4r, nicht f7r; P.7 Vollständigkeits-Cluster cthol·chol·otchol (kol-Sippe) neben Scheol-Cluster shody·shol·chotchy; dain in P.7 als Ableitung von דין (Richter) kein Scheol-/Vollständigkeitsterminus; dshoy P.7 Hapax legomenon ohne Lexikoneintrag (R43 nicht erfüllt, ausschließlich auf diesem Folio belegt); sheey 2× im FLOS-Block (P.1, P.3, je 3/3 Konsens); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10 (je 3/3 Konsens, {plant}-Marker nach dem Kolophon); R60 Beleg 12 dokumentiert (orange-rote Sternblumen-Rhizomwurzel ohne Text, ★★★★★).
+- **Signale und Befunde:** chotchy Erstbeleg P.7 (3/3 Transkriptoren, Rückwärtstest Typ II: Vorkommen bestätigt; die Deutung als Scheol-Block-Abschluss hat keine Positionsgrundlage, Zeilenende 15 % bei 14 % Durchschnitt); qotchy attestiert P.3 (3/3 Transkriptoren); Folio-Erstbeleg liegt auf f4r, nicht f7r; P.7 Vollständigkeits-Cluster cthol·chol·otchol (kol-Sippe) neben Scheol-Cluster shody·shol·chotchy; dain in P.7 als Ableitung von דין (Richter) kein Scheol-/Vollständigkeitsterminus; dshoy P.7 Hapax legomenon ohne Lexikoneintrag (R43 nicht erfüllt, ausschließlich auf diesem Folio belegt); sheey 2× im FLOS-Block (P.1, P.3, je 3/3 Konsens); otaiin= Zwischenkolophon P.5; chor·daiin·chckhy= Schlusskolophon P.10 (je 3/3 Konsens, {plant}-Marker nach dem Kolophon); R60 Beleg 12 dokumentiert (orange-rote Sternblumen-Rhizomwurzel ohne Text, ★★★★★).
 - **Konfidenz-Bewertung:** 4
 
 ### Sprache-A-Folio: f7v
