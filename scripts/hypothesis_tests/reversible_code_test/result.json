@@ -1,0 +1,260 @@
+{
+ "design_sha256": "7241277783520d9df039dd9f0194bb7869e5e493e0772057412a2df45f615828",
+ "voynich": {
+  "H1": 3.8634,
+  "H2": 2.116,
+  "posMI": 0.69577,
+  "zipf_alpha": 1.0114,
+  "hapax_share": 0.66858,
+  "mean_len": 4.9965
+ },
+ "code_runs": [
+  {
+   "tokens": 34000,
+   "H1": 3.818,
+   "H2": 2.86,
+   "posMI": 0.3143,
+   "zipf_alpha": 0.855,
+   "hapax_share": 0.6051,
+   "mean_len": 8.197,
+   "types": 8551
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.858,
+   "posMI": 0.314,
+   "zipf_alpha": 0.858,
+   "hapax_share": 0.6056,
+   "mean_len": 8.192,
+   "types": 8443
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.86,
+   "posMI": 0.3149,
+   "zipf_alpha": 0.859,
+   "hapax_share": 0.6063,
+   "mean_len": 8.192,
+   "types": 8510
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.859,
+   "posMI": 0.3142,
+   "zipf_alpha": 0.857,
+   "hapax_share": 0.6052,
+   "mean_len": 8.19,
+   "types": 8490
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.859,
+   "posMI": 0.3139,
+   "zipf_alpha": 0.853,
+   "hapax_share": 0.6056,
+   "mean_len": 8.207,
+   "types": 8548
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.859,
+   "posMI": 0.3141,
+   "zipf_alpha": 0.853,
+   "hapax_share": 0.6056,
+   "mean_len": 8.198,
+   "types": 8527
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.86,
+   "posMI": 0.3144,
+   "zipf_alpha": 0.86,
+   "hapax_share": 0.605,
+   "mean_len": 8.19,
+   "types": 8496
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.859,
+   "posMI": 0.3138,
+   "zipf_alpha": 0.852,
+   "hapax_share": 0.6042,
+   "mean_len": 8.204,
+   "types": 8533
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.859,
+   "posMI": 0.3138,
+   "zipf_alpha": 0.852,
+   "hapax_share": 0.6005,
+   "mean_len": 8.196,
+   "types": 8460
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.817,
+   "H2": 2.86,
+   "posMI": 0.314,
+   "zipf_alpha": 0.854,
+   "hapax_share": 0.6028,
+   "mean_len": 8.199,
+   "types": 8492
+  }
+ ],
+ "markov2_runs": [
+  {
+   "tokens": 34000,
+   "H1": 3.862,
+   "H2": 2.106,
+   "posMI": 0.7026,
+   "zipf_alpha": 1.05,
+   "hapax_share": 0.7218,
+   "mean_len": 4.992,
+   "types": 7588
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.863,
+   "H2": 2.107,
+   "posMI": 0.7069,
+   "zipf_alpha": 1.06,
+   "hapax_share": 0.7159,
+   "mean_len": 4.991,
+   "types": 7530
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.861,
+   "H2": 2.106,
+   "posMI": 0.7092,
+   "zipf_alpha": 1.058,
+   "hapax_share": 0.7174,
+   "mean_len": 4.988,
+   "types": 7462
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.86,
+   "H2": 2.102,
+   "posMI": 0.7073,
+   "zipf_alpha": 1.048,
+   "hapax_share": 0.7153,
+   "mean_len": 5.003,
+   "types": 7499
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.864,
+   "H2": 2.113,
+   "posMI": 0.7089,
+   "zipf_alpha": 1.058,
+   "hapax_share": 0.7197,
+   "mean_len": 4.996,
+   "types": 7557
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.863,
+   "H2": 2.113,
+   "posMI": 0.7061,
+   "zipf_alpha": 1.055,
+   "hapax_share": 0.7186,
+   "mean_len": 4.979,
+   "types": 7556
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.862,
+   "H2": 2.109,
+   "posMI": 0.7048,
+   "zipf_alpha": 1.06,
+   "hapax_share": 0.7248,
+   "mean_len": 5.014,
+   "types": 7626
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.859,
+   "H2": 2.105,
+   "posMI": 0.7133,
+   "zipf_alpha": 1.066,
+   "hapax_share": 0.7142,
+   "mean_len": 4.999,
+   "types": 7491
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.861,
+   "H2": 2.107,
+   "posMI": 0.7126,
+   "zipf_alpha": 1.066,
+   "hapax_share": 0.7215,
+   "mean_len": 4.989,
+   "types": 7534
+  },
+  {
+   "tokens": 34000,
+   "H1": 3.862,
+   "H2": 2.099,
+   "posMI": 0.7049,
+   "zipf_alpha": 1.062,
+   "hapax_share": 0.7133,
+   "mean_len": 4.996,
+   "types": 7482
+  }
+ ],
+ "verdict_vs_naibbe": {
+  "verdict": "WORSE",
+  "per_metric": {
+   "H1": "FARTHER",
+   "H2": "FARTHER",
+   "posMI": "FARTHER",
+   "zipf_alpha": "FARTHER",
+   "hapax_share": "CLOSER",
+   "mean_len": "FARTHER"
+  }
+ },
+ "verdict_vs_markov2": {
+  "verdict": "WORSE",
+  "per_metric": {
+   "H1": "FARTHER",
+   "H2": "FARTHER",
+   "posMI": "FARTHER",
+   "zipf_alpha": "FARTHER",
+   "hapax_share": "FARTHER",
+   "mean_len": "FARTHER"
+  }
+ },
+ "descriptive_parse_share": {
+  "voynich": {
+   "types": 7753,
+   "parse_types": 0.38475428866245326,
+   "attested_types": 0.001547787953050432,
+   "parse_tokens": 0.4662906747063104,
+   "attested_tokens": 0.011019856533943237
+  },
+  "markov2_seed0": {
+   "types": 7588,
+   "parse_types": 0.363995782814971,
+   "attested_types": 0.0015814443858724301,
+   "parse_tokens": 0.4643529411764706,
+   "attested_tokens": 0.011970588235294118
+  },
+  "hebrew_pool_encoded": {
+   "types": 9389,
+   "parse_types": 1.0,
+   "attested_types": 1.0,
+   "parse_tokens": 1.0,
+   "attested_tokens": 1.0
+  }
+ }
+}

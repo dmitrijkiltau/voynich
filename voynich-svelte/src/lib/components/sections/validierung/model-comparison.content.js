@@ -17,7 +17,7 @@ export const MODEL_COMPARISON_CONTENT = {
     findingsTitle: 'Befunde',
     findings: [
       '<strong>H1, H2 und Positionsbindung verraten die Klartextsprache nicht.</strong> Durch dieselbe verbose Chiffre geschickt, landen lateinischer, italienischer, hebräischer und deutscher Text gleichermaßen nahe am Manuskript.',
-      '<strong>Die projekteigene Zuordnung erzeugt keine Voynich-Statistik.</strong> Hebräischer Text, damit ins EVA übertragen, bleibt bei H2 3,05–3,23 bit (Manuskript 2,12) und erreicht nur ein Drittel bis die Hälfte der Positionsbindung.',
+      '<strong>Die projekteigene Zuordnung erzeugt keine Voynich-Statistik.</strong> Hebräischer Text, damit ins EVA übertragen, bleibt bei H2 3,05–3,23 bit (Manuskript 2,12) und erreicht nur ein Drittel bis die Hälfte der Positionsbindung. Auch ein vollständiger, umkehrbarer Kode bringt es nicht näher: H2 2,86 bit, Positionsbindung 0,31.',
       '<strong>Kein Modell erklärt Hapax-Anteil und Zipf α zugleich.</strong> Die Chiffre-Modelle erzeugen zu wenige Einmalwörter und eine zu flache Kurve; der Generator trifft den Hapax-Anteil, verfehlt α aber weit.',
       '<strong>Die Lesungen unterscheiden das Manuskript nicht von Kontrollen.</strong> Sinnfreier Markov-Text und lateinischer Chiffretext werden so oft „gelesen“ wie das Manuskript, und die übersetzten Passagen wirken nicht zusammenhängender.',
     ],
@@ -60,6 +60,7 @@ export const MODEL_COMPARISON_CONTENT = {
       'mapping-lexicon-wlc': 'WLC vokalisiert: wie im Lexikon',
       'mapping-lexicon-onkelos': 'Targum Onkelos vokalisiert: wie im Lexikon',
       'mapping-lexicon-mishneh-torah': 'Mischne Tora unvokalisiert: wie im Lexikon',
+      'mapping-reversible-code': 'WLC vokalisiert: vollständiger, umkehrbarer Kode',
       'plaintext-wlc-unvocalized': 'WLC unvokalisiert',
       'plaintext-wlc-niqqud': 'WLC vokalisiert (Niqqud)',
       'control-generator': 'Pseudowort-Generator',
@@ -129,6 +130,11 @@ export const MODEL_COMPARISON_CONTENT = {
         question: 'Ist der kleine hebräische Vorsprung bei Zipf α und Hapax-Anteil hebräisch-spezifisch?',
         result: 'Nein bzw. unklar. Bei gleichem Inhalt zeigt Deutsch den Vorsprung bei Zipf α noch stärker; beim Hapax-Anteil liegt es zwischen Latein und Hebräisch.',
       },
+      'reversible-code': {
+        title: 'Vollständiger, umkehrbarer Kode',
+        question: 'Bildet hebräischer Text, mit einem vollständigen, eindeutig umkehrbaren Kodierverfahren ins EVA übertragen, das Manuskript besser nach als die Naibbe-Chiffre?',
+        result: 'Nein, einmal getestet. Schlechter bei fünf von sechs Kennzahlen: H2 2,86 bit, Positionsbindung 0,31, Ø Länge 8,2, Zipf α 0,86; nur der Hapax-Anteil (0,61) liegt näher. Gegen Markov-2 bei allen sechs ferner.',
+      },
     },
     methodNote:
       'Methode: Alle sechs Kennzahlen nach denselben Definitionen wie die Entropie- und Zipf-Prüfungen: H1/H2 wortintern, Positionsbindung als Transinformation zwischen Glyphe und Wortposition, Zipf α als Steigung über die Ränge 1–1000 (nur Typen mit mindestens zwei Vorkommen). Chiffre-Modelle: Greshkos Naibbe-Chiffre, Version 1, mit Originaltabellen; hebräische Buchstaben übernehmen die Tabellenfelder des lateinischen Buchstabens mit demselben Häufigkeitsrang (keine freien Parameter). Je Klartext 52.641 Buchstaben, 10 Seeds, gemessen an den ersten 34.000 Chiffre-Tokens; Voynich-Referenz: 10 Zufallsstichproben zu 34.000 Tokens aus dem Konsenskorpus (39.144 Tokens). Die Referenzprüfungen messen auf eigener Grundlage, weil Hapax-Anteil und Zipf α von der Textgröße abhängen und jede Prüfung gleich große Texte vergleicht: Die Entropie-Prüfung misst den H-Layer mit sicheren Lesungen (rund 37.900 Tokens; H2 2,122 statt 2,116 bit), die Zipf-Prüfung das ganze Konsenskorpus (39.144 Tokens; der Hapax-Anteil liegt dort rund 0,005 niedriger). Als lateinischen Naibbe-Text verwenden Entropie-, Zipf- und Wortlängen-Prüfung Greshkos veröffentlichten Plinius-Chiffretext (eine Kodierung, 34.764 Tokens) statt des Mittels aus zehn eigenen Kodierungen; die Werte weichen um weniger als 0,01 ab (H2 2,001 statt 2,007 bit, Zipf α 0,922 statt 0,913, Hapax-Anteil 0,409 statt 0,413).',
@@ -146,7 +152,7 @@ export const MODEL_COMPARISON_CONTENT = {
     findingsTitle: 'Findings',
     findings: [
       '<strong>H1, H2 and positional binding do not reveal the plaintext language.</strong> Sent through the same verbose cipher, Latin, Italian, Hebrew and German text all land equally close to the manuscript.',
-      '<strong>The project’s own mapping does not produce Voynich statistics.</strong> Hebrew text encoded into EVA with it stays at H2 3.05–3.23 bit (manuscript 2.12) and reaches only a third to half of the positional binding.',
+      '<strong>The project’s own mapping does not produce Voynich statistics.</strong> Hebrew text encoded into EVA with it stays at H2 3.05–3.23 bit (manuscript 2.12) and reaches only a third to half of the positional binding. Even a complete, reversible code does not get closer: H2 2.86 bit, positional binding 0.31.',
       '<strong>No model explains the hapax share and Zipf α together.</strong> The cipher models produce too few one-off words and too flat a curve; the generator matches the hapax share but misses α by far.',
       '<strong>The readings do not tell the manuscript apart from controls.</strong> Meaningless Markov text and Latin ciphertext are “read” as often as the manuscript, and the translated passages do not read as more coherent.',
     ],
@@ -189,6 +195,7 @@ export const MODEL_COMPARISON_CONTENT = {
       'mapping-lexicon-wlc': 'WLC vocalized: as in the lexicon',
       'mapping-lexicon-onkelos': 'Targum Onkelos vocalized: as in the lexicon',
       'mapping-lexicon-mishneh-torah': 'Mishneh Torah unvocalized: as in the lexicon',
+      'mapping-reversible-code': 'WLC vocalized: complete, reversible code',
       'plaintext-wlc-unvocalized': 'WLC unvocalized',
       'plaintext-wlc-niqqud': 'WLC vocalized (niqqud)',
       'control-generator': 'Pseudo-word generator',
@@ -257,6 +264,11 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Verbose cipher: Genesis in three languages',
         question: 'Is the small Hebrew lead on Zipf α and hapax share specific to Hebrew?',
         result: 'No, or unclear. With the same content, German shows the lead on Zipf α even more strongly; on hapax share it lies between Latin and Hebrew.',
+      },
+      'reversible-code': {
+        title: 'Complete, reversible code',
+        question: 'Does Hebrew text, encoded into EVA with a complete, uniquely reversible procedure, reproduce the manuscript better than the Naibbe cipher?',
+        result: 'No, tested once. Worse on five of six statistics: H2 2.86 bit, positional binding 0.31, mean length 8.2, Zipf α 0.86; only the hapax share (0.61) is closer. Further than Markov-2 on all six.',
       },
     },
     methodNote:

@@ -1,0 +1,98 @@
+{
+ "codebook": {
+  "file": "codebook.json",
+  "hebcode_py_sha256": "ea0d0f1e7162c4519f45051b6926099ef70f32059046d4e3de653a255c704200",
+  "sha256": "0e90201602aa561f85859162756fb44b6f6b86ae29f60aa8d11de4f521a95b0e"
+ },
+ "decision_rule": "Per metric d = |value - Voynich| over the 10 seeds. Code CLOSER than the control if max(d_code) < min(d_control), FARTHER if min(d_code) > max(d_control), else TIE. Primary control: Naibbe (Latin plaintext). Code WORSE: FARTHER on >= 4 of 6 and CLOSER on <= 1. BETTER: CLOSER on >= 4 and FARTHER on <= 1. Otherwise EQUIVALENT. The Markov-2 control is evaluated with the same rule and reported, not decisive.",
+ "descriptive_only": "Share of Voynich types/tokens that parse as valid code words (parse count 1), and of those, the share whose decoded form occurs in the plaintext pool; same measurement on the Markov-2 words.",
+ "invariants_note": "Zipf alpha and hapax share are invariants of any word-by-word injective code: they are fixed by the plaintext, not by the codebook.",
+ "markov2_control": {
+  "glyphs": [
+   "aiin",
+   "cth",
+   "ckh",
+   "cph",
+   "cfh",
+   "ch",
+   "sh",
+   "ee",
+   "ii",
+   "oo",
+   "ai"
+  ],
+  "konsens_sha256": "c27f5c06fbe374aefafbb2528bace05706db26dd2d5cfeb2921c7ef4909bade2",
+  "max_glyphs_per_word": 15,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training": "workfiles/voynich_konsens.tsv, all tokens after removing ?, :a/t, !, -, =, {plant}; glyph-level order-2 chain with start and end markers",
+  "words_per_seed": 34000
+ },
+ "metrics": [
+  "H1",
+  "H2",
+  "posMI",
+  "zipf_alpha",
+  "hapax_share",
+  "mean_len"
+ ],
+ "metrics_py_sha256": "294dd1ff7b9ffd24d7a04488dab1f69f0daa9a93a61841724ea9cdfff3c4927a",
+ "naibbe_control": "naibbe_cipher_test/results.json[\"runs\"][\"latin_pliny\"] (10 seeds, stored), reused unchanged",
+ "one_shot": "run_test.py writes result.json once and refuses to run again if result.json exists.",
+ "plaintext": {
+  "book_xml_sha256": {
+   "Exod": "04868367cdacb6ccdc61488e923e20f918172042e6437842a0621f63ac5b847f",
+   "Gen": "0526e5c9a5fb4d907847645f954ed3d1268fa69decbd872056cedd2668d86449",
+   "Lev": "e21e70265c9ef500182f8ccb4f4e1186e5a79e1169d24cef23cc479baf07b191"
+  },
+  "books": [
+   "Gen",
+   "Exod",
+   "Lev"
+  ],
+  "file": "plaintext_words.txt",
+  "pool_rule": "first 40,000 <w> elements of Gen, Exod, Lev in reading order that contain at least one Hebrew letter",
+  "pool_words": 40000,
+  "sha256": "4bc43f73ede2faa47612e3c394ba24e586c963183f7bb5de249f2ef2967a0758",
+  "source": "Westminster Leningrad Codex (openscriptures/morphhb), pointed text, cantillation stripped"
+ },
+ "results_json_sha256": "41add0c4630621e860f069223e8e5decb3a61662561f81988433b90cf60f5391",
+ "reversibility": {
+  "ambiguous": 0,
+  "method": "Sardinas-Patterson on all letter-unit strings (proves unique decodability for every EVA string) + round trip on the full pool",
+  "normal_form_merges": 230,
+  "normal_form_types": 9389,
+  "pointed_types": 9619,
+  "pool_words_checked": 40000,
+  "wrong": 0
+ },
+ "sampling": {
+  "rule": "for each seed, random.Random(seed).sample(pool, 34000) of the encoded pool words, same scheme as the Voynich reference",
+  "sample_words": 34000,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "unit": "word"
+ },
+ "test": "Reversible Hebrew->EVA code, one pre-registered run",
+ "voynich_reference": "naibbe_cipher_test/results.json[\"voynich\"] (mean of 10 subsamples of 34,000 of the 39,144 consensus tokens), reused unchanged"
+}

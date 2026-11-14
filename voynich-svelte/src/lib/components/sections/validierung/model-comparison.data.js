@@ -1,14 +1,15 @@
 // Model comparison: every candidate model for how the Voynich text came about,
 // measured with the same six statistics as the manuscript. Static results of
 // the controlled tests of 28.10.2026 (verbose cipher with several plaintexts,
-// Hebrew through the project mapping, word- and sentence-level reading tests);
+// Hebrew through the project mapping, word- and sentence-level reading tests)
+// and of 14.11.2026 (complete, reversible Hebrew code);
 // not derivable from the folio data, hence stored as data constants. Labels
 // and prose live in model-comparison.content.js.
 
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -58,6 +59,7 @@ export const MODELS = [
 	{ id: 'mapping-lexicon-wlc', family: 'mapping', test: 'encoding', values: { h1: 3.984, h2: 3.231, posMI: 0.262, alpha: 0.817, hapax: 0.634, meanLen: 4.75 } },
 	{ id: 'mapping-lexicon-onkelos', family: 'mapping', test: 'encoding', values: { h1: 4.010, h2: 3.152, posMI: 0.263, alpha: 0.852, hapax: 0.554, meanLen: 4.93 } },
 	{ id: 'mapping-lexicon-mishneh-torah', family: 'mapping', test: 'encoding', values: { h1: 3.847, h2: 3.049, posMI: 0.372, alpha: 0.859, hapax: 0.569, meanLen: 4.32 } },
+	{ id: 'mapping-reversible-code', family: 'mapping', test: 'reversible-code', values: { h1: 3.817, h2: 2.859, posMI: 0.314, alpha: 0.855, hapax: 0.605, meanLen: 8.20 } },
 
 	{ id: 'plaintext-wlc-unvocalized', family: 'plaintext', test: 'encoding', values: { h1: 4.232, h2: 3.896, posMI: 0.265, alpha: 0.816, hapax: 0.621, meanLen: 3.92 } },
 	{ id: 'plaintext-wlc-niqqud', family: 'plaintext', test: 'encoding', values: { h1: 4.833, h2: 3.338, posMI: 0.376, alpha: 0.802, hapax: 0.698, meanLen: 7.31 } },
@@ -92,6 +94,7 @@ export const TEST_REGISTER = [
 	{ id: 'blind-coherence', date: '2026-10-28', preregistered: true, verdict: 'against' },
 	{ id: 'naibbe-hebrew', date: '2026-10-28', preregistered: true, hash: 'a2a07257', verdict: 'undecided' },
 	{ id: 'naibbe-genesis', date: '2026-10-28', preregistered: true, hash: 'e4d92f8f', verdict: 'undecided' },
+	{ id: 'reversible-code', date: '2026-11-14', preregistered: true, hash: '72412777', verdict: 'against' },
 ];
 
 /**

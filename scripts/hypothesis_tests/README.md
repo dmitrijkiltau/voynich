@@ -12,6 +12,7 @@ is the test package as it was run; the German reports (`*_befunde.md`,
 | `blind_coherence_test/` | `blind-coherence` | Do translated Voynich passages read as more coherent than translated controls? | No — pre-registered rule: closed |
 | `naibbe_cipher_test/` (`frozen/`) | `naibbe-hebrew` | Does Hebrew plaintext in the same verbose cipher reproduce the manuscript better than Latin? | Equivalent |
 | `naibbe_cipher_test/` (`frozen2/`) | `naibbe-genesis` | Is the small Hebrew lead on Zipf α and hapax share specific to Hebrew? | No / unclear |
+| `reversible_code_test/` | `reversible-code` | Does a complete, uniquely decodable Hebrew→EVA code reproduce Voynich statistics better than the Naibbe control? | No — worse on 5 of 6 (H2 2.86 bit, positional binding 0.31, mean length 8.2) |
 
 `validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks
 that led to these tests.
