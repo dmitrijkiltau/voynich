@@ -1,0 +1,332 @@
+{
+ "calibration": {
+  "calibrated_if": "gap <= 0.03",
+  "result": {
+   "M1": {
+    "calibrated": true,
+    "gap": 0.0045,
+    "grid": [
+     [
+      0.0,
+      0.7107
+     ],
+     [
+      0.05,
+      0.6918
+     ],
+     [
+      0.1,
+      0.6706
+     ],
+     [
+      0.15,
+      0.6515
+     ],
+     [
+      0.2,
+      0.6371
+     ],
+     [
+      0.25,
+      0.6162
+     ],
+     [
+      0.3,
+      0.6004
+     ],
+     [
+      0.35,
+      0.5891
+     ],
+     [
+      0.4,
+      0.5755
+     ],
+     [
+      0.45,
+      0.5669
+     ],
+     [
+      0.5,
+      0.5541
+     ],
+     [
+      0.55,
+      0.5405
+     ],
+     [
+      0.6,
+      0.5325
+     ],
+     [
+      0.65,
+      0.5242
+     ],
+     [
+      0.7,
+      0.5176
+     ],
+     [
+      0.75,
+      0.5127
+     ],
+     [
+      0.8,
+      0.5031
+     ],
+     [
+      0.85,
+      0.4957
+     ],
+     [
+      0.9,
+      0.4848
+     ]
+    ],
+    "hapax_at_theta": 0.6918,
+    "on_grid_edge": false,
+    "theta": 0.05
+   },
+   "M2": {
+    "calibrated": true,
+    "gap": 0.0039,
+    "grid": [
+     [
+      10,
+      0.1966
+     ],
+     [
+      20,
+      0.4023
+     ],
+     [
+      30,
+      0.4672
+     ],
+     [
+      50,
+      0.5228
+     ],
+     [
+      75,
+      0.5677
+     ],
+     [
+      100,
+      0.5981
+     ],
+     [
+      150,
+      0.6364
+     ],
+     [
+      200,
+      0.6611
+     ],
+     [
+      300,
+      0.6913
+     ],
+     [
+      500,
+      0.7126
+     ],
+     [
+      1000,
+      0.7439
+     ],
+     [
+      100000,
+      0.7564
+     ]
+    ],
+    "hapax_at_theta": 0.6913,
+    "on_grid_edge": false,
+    "theta": 300
+   },
+   "M3": {
+    "calibrated": true,
+    "gap": 0.0028,
+    "grid": [
+     [
+      0.0,
+      0.1638
+     ],
+     [
+      0.05,
+      0.3929
+     ],
+     [
+      0.1,
+      0.4933
+     ],
+     [
+      0.15,
+      0.5557
+     ],
+     [
+      0.2,
+      0.5929
+     ],
+     [
+      0.25,
+      0.619
+     ],
+     [
+      0.3,
+      0.6393
+     ],
+     [
+      0.35,
+      0.6549
+     ],
+     [
+      0.4,
+      0.6695
+     ],
+     [
+      0.45,
+      0.6808
+     ],
+     [
+      0.5,
+      0.6902
+     ],
+     [
+      0.55,
+      0.6999
+     ],
+     [
+      0.6,
+      0.7075
+     ],
+     [
+      0.65,
+      0.7145
+     ],
+     [
+      0.7,
+      0.7217
+     ],
+     [
+      0.75,
+      0.7274
+     ],
+     [
+      0.8,
+      0.7297
+     ],
+     [
+      0.85,
+      0.7348
+     ],
+     [
+      0.9,
+      0.7428
+     ],
+     [
+      0.95,
+      0.7471
+     ]
+    ],
+    "hapax_at_theta": 0.6902,
+    "on_grid_edge": false,
+    "theta": 0.5
+   }
+  },
+  "seeds": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109
+  ],
+  "selection": "grid point with the smallest |mean hapax share - target|, ties to the lower index",
+  "target": "hapax share of Language A at its own size (11380 tokens)",
+  "target_value": 0.6874
+ },
+ "constants": {
+  "M3_vocab_rule": "number of Language A types with at least 2 occurrences",
+  "M3_vocab_size": 1006,
+  "MAX_UNITS": 15,
+  "MU": 0.25,
+  "ZIPF_S": 1.0
+ },
+ "decision_rules": {
+  "A_relative": "per metric d = |value - reference B| over the 10 seeds; mechanism CLOSER than a control if max(d_mech) < min(d_control), FARTHER if min(d_mech) > max(d_control), else TIE; worse = FARTHER on >= 4 of 6 and CLOSER on <= 1; better = CLOSER on >= 4 and FARTHER on <= 1; else equivalent. Evaluated against Naibbe-Latin and against Markov-2.",
+  "B_absolute": "a metric passes if the largest seed distance of the mechanism is at most the largest seed distance of Naibbe-Latin on that metric; PASS if >= 5 of 6",
+  "multiple_mechanisms": "three mechanisms are reported side by side; no best-of-three claim is made without naming the other two",
+  "out_of_sample": "hapax share and Zipf alpha at size 23966 are predictions: only hapax share at the size of A was calibrated",
+  "register_verdict": "'against' only if some mechanism is BETTER than Naibbe-Latin under rule A and PASSES rule B (a text-free mechanism then reproduces the statistics); otherwise 'undecided'. Uncalibrated mechanisms (gap > 0.03) are measured at their best grid point and flagged."
+ },
+ "designed_after": "reversible_code_test and reversible_code_test_2 (both verdict worse than Naibbe); pre-registered but not independent of them",
+ "hashes": {
+  "mech_py": "48aa9b85f7de22c04b6f08ff2b512a6c08cf57807a3f7e2273a78a76ffd13ca4",
+  "metrics_py": "294dd1ff7b9ffd24d7a04488dab1f69f0daa9a93a61841724ea9cdfff3c4927a",
+  "naibbe_core_py": "aa12a1cf5bf536d4838b4dd53b4961fb28da0c35bd1e2d16a4236d685ca3f61b",
+  "naibbe_tables_csv": "4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec",
+  "pliny_plaintext": "c90697d4148841ff266cdae8dedb0094cd62a8f9d9ded399bf0a6ad120ff7e4c"
+ },
+ "measurement": {
+  "controls": {
+   "markov2": "the shape source, no mechanism, trained on Language A",
+   "naibbe_latin": "Naibbe v1, frozen Pliny plaintext of test 1, seeds 0-9, first 23966 cipher tokens (regenerated; tables hash pinned)"
+  },
+  "metrics": [
+   "H1",
+   "H2",
+   "posMI",
+   "zipf_alpha",
+   "hapax_share",
+   "mean_len"
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "tokens_per_run": 23966
+ },
+ "one_shot": "run_test.py writes result.json once and refuses to run again if result.json exists.",
+ "reference_A": {
+  "H1": 3.827,
+  "H2": 2.121,
+  "hapax_share": 0.6874,
+  "mean_len": 4.836,
+  "posMI": 0.6798,
+  "types": 3218,
+  "zipf_alpha": 0.956
+ },
+ "reference_B": {
+  "H1": 3.864,
+  "H2": 1.95,
+  "hapax_share": 0.6645,
+  "mean_len": 5.071,
+  "posMI": 0.7583,
+  "types": 4885,
+  "zipf_alpha": 1.056
+ },
+ "shape_source": "glyph-level order-2 Markov chain trained on all Language A tokens (same chain as the Markov-2 control)",
+ "split": {
+  "A_tokens": 11380,
+  "B_tokens": 23966,
+  "folio_meta_sha256": "5e4874f678b6ef87f32b026a773452038a71d04b3acb4d18a95c83f067ab7bc6",
+  "konsens_sha256": "c27f5c06fbe374aefafbb2528bace05706db26dd2d5cfeb2921c7ef4909bade2",
+  "rule": "languageClass of the folio in workfiles/voynich_folio_meta.json ('A' = calibration, 'B' = measurement; folios without class are excluded)",
+  "tokens_A_sha256": "ff3dfb1433507fcd645bda9ac25160c1122e505f71cd6f98ab497fb35683bf07",
+  "tokens_B_sha256": "1e78696b8865207ec08f875a41d9f8025e14089ca4f7a687d0426dc6be29f44d"
+ },
+ "test": "Plaintext-free mechanisms for one-off words, calibrated on Language A, measured on Language B, one pre-registered run"
+}

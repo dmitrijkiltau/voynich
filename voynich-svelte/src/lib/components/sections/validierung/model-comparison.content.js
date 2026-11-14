@@ -141,6 +141,11 @@ export const MODEL_COMPARISON_CONTENT = {
         question: 'Bildet derselbe Kode, ergänzt um die dokumentierten Präfixe und das Suffix -aiin des Modells (der Affix gewinnt gegen den Buchstaben am Wortrand), das Manuskript besser nach? Nach Test 1 entworfen.',
         result: 'Nein, einmal getestet. Schlechter als Naibbe bei fünf von sechs Kennzahlen, absolute Schranke bei einer von sechs erfüllt. H2 2,95 bit, Positionsbindung 0,30, Ø Länge 8,0; die Affixe ändern kaum etwas, H2 wird sogar höher.',
       },
+      'mechanism-test': {
+        title: 'Mechanismen ohne Klartext',
+        question: 'Sagen Selbstzitat mit Mutation, Tabelle und Schablone oder freie Schreibvarianten, auf Sprache A kalibriert, Hapax-Anteil und Zipf α auf Sprache B besser vorher als Naibbe und die Markov-2-Kette? Nach den Kodetests entworfen.',
+        result: 'Unentschieden. Alle drei gleichwertig mit Naibbe, die absolute Schranke erfüllt keiner. Zipf α und Hapax-Anteil liegen näher an Sprache B (Selbstzitat: α 1,04–1,06 gegen 1,06, Hapax 0,68 gegen 0,66; Naibbe 0,90 und 0,46), aber die auf A trainierte Markov-2-Kette trifft sie ebenso. Die Mechanismen bringen nichts über die Wortform-Quelle hinaus; H2 und Positionsbindung verfehlen alle. Werte auf B-Größe (23.966 Tokens), daher nicht in der Modelltabelle.',
+      },
     },
     methodNote:
       'Methode: Alle sechs Kennzahlen nach denselben Definitionen wie die Entropie- und Zipf-Prüfungen: H1/H2 wortintern, Positionsbindung als Transinformation zwischen Glyphe und Wortposition, Zipf α als Steigung über die Ränge 1–1000 (nur Typen mit mindestens zwei Vorkommen). Chiffre-Modelle: Greshkos Naibbe-Chiffre, Version 1, mit Originaltabellen; hebräische Buchstaben übernehmen die Tabellenfelder des lateinischen Buchstabens mit demselben Häufigkeitsrang (keine freien Parameter). Je Klartext 52.641 Buchstaben, 10 Seeds, gemessen an den ersten 34.000 Chiffre-Tokens; Voynich-Referenz: 10 Zufallsstichproben zu 34.000 Tokens aus dem Konsenskorpus (39.144 Tokens). Die Referenzprüfungen messen auf eigener Grundlage, weil Hapax-Anteil und Zipf α von der Textgröße abhängen und jede Prüfung gleich große Texte vergleicht: Die Entropie-Prüfung misst den H-Layer mit sicheren Lesungen (rund 37.900 Tokens; H2 2,122 statt 2,116 bit), die Zipf-Prüfung das ganze Konsenskorpus (39.144 Tokens; der Hapax-Anteil liegt dort rund 0,005 niedriger). Als lateinischen Naibbe-Text verwenden Entropie-, Zipf- und Wortlängen-Prüfung Greshkos veröffentlichten Plinius-Chiffretext (eine Kodierung, 34.764 Tokens) statt des Mittels aus zehn eigenen Kodierungen; die Werte weichen um weniger als 0,01 ab (H2 2,001 statt 2,007 bit, Zipf α 0,922 statt 0,913, Hapax-Anteil 0,409 statt 0,413).',
@@ -281,6 +286,11 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Reversible code with prefixes and suffix',
         question: 'Does the same code, extended by the model’s documented prefixes and the suffix -aiin (the affix wins over the letter at the word edge), reproduce the manuscript better? Designed after test 1.',
         result: 'No, tested once. Worse than Naibbe on five of six statistics, the absolute bound met on one of six. H2 2.95 bit, positional binding 0.30, mean length 8.0; the affixes change little, H2 even rises.',
+      },
+      'mechanism-test': {
+        title: 'Mechanisms without plaintext',
+        question: 'Do self-citation with mutation, table and template, or free spelling variants, calibrated on Language A, predict hapax share and Zipf α on Language B better than Naibbe and the Markov-2 chain? Designed after the code tests.',
+        result: 'Undecided. All three equivalent to Naibbe, none meets the absolute bound. Zipf α and hapax share lie closer to Language B (self-citation: α 1.04–1.06 vs 1.06, hapax 0.68 vs 0.66; Naibbe 0.90 and 0.46), but the Markov-2 chain trained on A hits them just as well. The mechanisms add nothing beyond the word-shape source; all miss H2 and positional binding. Values at B size (23,966 tokens), hence not in the model table.',
       },
     },
     methodNote:

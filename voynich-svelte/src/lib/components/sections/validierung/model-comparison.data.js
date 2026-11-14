@@ -9,7 +9,7 @@
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -97,6 +97,7 @@ export const TEST_REGISTER = [
 	{ id: 'naibbe-genesis', date: '2026-10-28', preregistered: true, hash: 'e4d92f8f', verdict: 'undecided' },
 	{ id: 'reversible-code', date: '2026-11-14', preregistered: true, hash: '72412777', verdict: 'against' },
 	{ id: 'reversible-code-2', date: '2026-11-14', preregistered: true, hash: 'c9ac93ad', verdict: 'against' },
+	{ id: 'mechanism-test', date: '2026-11-14', preregistered: true, hash: '396fc47d', verdict: 'undecided' },
 ];
 
 /**

@@ -14,6 +14,7 @@ is the test package as it was run; the German reports (`*_befunde.md`,
 | `naibbe_cipher_test/` (`frozen2/`) | `naibbe-genesis` | Is the small Hebrew lead on Zipf α and hapax share specific to Hebrew? | No / unclear |
 | `reversible_code_test/` | `reversible-code` | Does a complete, uniquely decodable Hebrew→EVA code reproduce Voynich statistics better than the Naibbe control? | No — worse on 5 of 6 (H2 2.86 bit, positional binding 0.31, mean length 8.2) |
 | `reversible_code_test_2/` | `reversible-code-2` | Does the same code with the model's documented prefixes and suffix (affix wins over letters at the word edge) reproduce Voynich statistics better than Naibbe? Designed after test 1. | No — worse on 5 of 6, absolute bound met on 1 of 6 (H2 2.95 bit, positional binding 0.30) |
+| `mechanism_test/` | `mechanism-test` | Can a plaintext-free mechanism (copy-mutate, template, spelling variants), calibrated on Language A, predict hapax share and Zipf α on Language B better than Naibbe and Markov-2? | Undecided — all three equivalent to Naibbe; the A-trained Markov-2 chain hits α and hapax equally well |
 
 `validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks
 that led to these tests.
