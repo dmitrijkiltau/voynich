@@ -27,6 +27,14 @@ The generator (`markdown-export.js`) uses Vite features (`$lib`, `import.meta.gl
   node scripts/freeze-model.js --verify   # exit 1 when the current model differs from the written snapshot
 ```
 
+## Normalisation control
+
+`normalization-control.js` measures the OP-A normalisation (`edge-normalize.utils.js`, opt-in `normalize=true` on `/api/segmentation`) against Markov-2 control text with the same line structure: rewritten forms and tokens, and the segmentation check's match rate before and after. Same in-process Vite loader as above; no server.
+
+```bash
+  node scripts/normalization-control.js [--seeds 10] [--seed 42] [--json]
+```
+
 ## Audit import
 
 `import-audit.js` converts the code-block output of an audit session (format described in `README_AUDIT.md`) directly into data-file changes. It auto-detects the section of each block and handles all sections in one pass.

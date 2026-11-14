@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import {
 	compareToGrammar, salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 } from '$lib/components/sections/validierung/segmentation.utils.js';
-import { wordCounts, boundaryTags, getSegmentationCandidates } from '$lib/components/sections/validierung/segmentation.cache.js';
+import { wordCounts, boundaryTags, getSegmentationCandidates, getNormalizedWordCounts } from '$lib/components/sections/validierung/segmentation.cache.js';
 import { version } from '../../../../package.json';
 
 const MIN_MERGES = 10;
@@ -17,7 +17,7 @@ function sortByBranching(a, b) {
 
 /**
  * @param {URL} url
- * @returns {{ numMerges: number, minBranchingFactor: number, minSupport: number, minSimilarity: number, minStemSupport: number, excludeSuffixDominant: boolean, suffixDominance: number, detail: boolean } | Response}
+ * @returns {{ numMerges: number, minBranchingFactor: number, minSupport: number, minSimilarity: number, minStemSupport: number, excludeSuffixDominant: boolean, suffixDominance: number, normalize: boolean, detail: boolean } | Response}
  */
 function parseParams(url) {
 	const numMergesParam = url.searchParams.get('numMerges');
@@ -40,9 +40,11 @@ function parseParams(url) {
 	// excludes suffix-dominant units (e.g. dy, ol, ey) from stem clustering by default.
 	const excludeSuffixDominant = url.searchParams.get('excludeSuffixDominant') !== 'false';
 	const suffixDominance = Math.min(1, Math.max(0, parseFloat(url.searchParams.get('suffixDominance') ?? '0.8') || 0.8));
+	// OP-A: merge edge-allograph forms into their stems before any counting.
+	const normalize = url.searchParams.get('normalize') === 'true';
 	const detail = url.searchParams.get('detail') === 'true';
 
-	return { numMerges, minBranchingFactor, minSupport, minSimilarity, minStemSupport, excludeSuffixDominant, suffixDominance, detail };
+	return { numMerges, minBranchingFactor, minSupport, minSimilarity, minStemSupport, excludeSuffixDominant, suffixDominance, normalize, detail };
 }
 
 export function GET({ url }) {
@@ -50,15 +52,17 @@ export function GET({ url }) {
 	if (parsed instanceof Response) return parsed;
 	const {
 		numMerges, minBranchingFactor, minSupport, minSimilarity, minStemSupport,
-		excludeSuffixDominant, suffixDominance, detail,
+		excludeSuffixDominant, suffixDominance, normalize, detail,
 	} = parsed;
+	const normalized = normalize ? getNormalizedWordCounts() : null;
+	const counts = normalized?.counts ?? wordCounts;
 
-	const candidates = getSegmentationCandidates(numMerges);
+	const candidates = getSegmentationCandidates(numMerges, normalize);
 	const cmp = compareToGrammar(candidates, { minBranchingFactor, minSupport });
 	const forms = salientForms(candidates, { minBranchingFactor, minSupport });
-	const rawProfiles = buildStemProfiles(wordCounts, forms.prefixForms, forms.suffixForms, 2, boundaryTags);
+	const rawProfiles = buildStemProfiles(counts, forms.prefixForms, forms.suffixForms, 2, boundaryTags);
 	const { stemProfiles, suffixCandidates } = excludeSuffixDominant
-		? filterSuffixDominantStems(rawProfiles, wordCounts, { threshold: suffixDominance })
+		? filterSuffixDominantStems(rawProfiles, counts, { threshold: suffixDominance })
 		: { stemProfiles: rawProfiles, suffixCandidates: /** @type {string[]} */ ([]) };
 	const clusters = clusterStems(stemProfiles, { minSimilarity, minStemSupport });
 
@@ -66,8 +70,9 @@ export function GET({ url }) {
 		version,
 		meta: {
 			numMerges, minBranchingFactor, minSupport, minSimilarity, minStemSupport,
-			excludeSuffixDominant, suffixDominance,
-			wordCount: wordCounts.size,
+			excludeSuffixDominant, suffixDominance, normalize,
+			normalizedForms: normalized?.forms,
+			wordCount: counts.size,
 			suffixCandidateCount: suffixCandidates.length,
 			suffixCandidates: detail ? suffixCandidates.sort() : undefined,
 		},

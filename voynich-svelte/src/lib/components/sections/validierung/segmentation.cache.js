@@ -10,6 +10,8 @@ import {
 	wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, dominantBoundaryTags,
 	compareToGrammar, salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 } from './segmentation.utils.js';
+import { edgeStatsFromLines, corpusLines } from './edge-check.utils.js';
+import { buildEdgeNormalization, applyNormalization } from './edge-normalize.utils.js';
 
 const CACHE_MAX = 50;
 
@@ -18,21 +20,41 @@ export const wordCounts = wordCountsFromTokenIndex(TOKEN_INDEX);
 // marker) — folded into stem context alongside prefix/suffix.
 export const boundaryTags = dominantBoundaryTags(TOKEN_INDEX);
 
-/** @type {Map<number, ReturnType<typeof buildAffixCandidates>>} */
+/** @type {{ counts: Map<string, number>, forms: number } | null} */
+let _normalized = null;
+
+/**
+ * Word counts after the OP-A normalisation (edge-allograph forms merged into their
+ * stems, see edge-normalize.utils.js) and the number of rewritten forms. Computed on
+ * first use: it needs one corpus scan for the line positions.
+ */
+export function getNormalizedWordCounts() {
+	if (!_normalized) {
+		const normalization = buildEdgeNormalization(edgeStatsFromLines(corpusLines()));
+		_normalized = { counts: applyNormalization(wordCounts, normalization), forms: normalization.size };
+	}
+	return _normalized;
+}
+
+/** @type {Map<string, ReturnType<typeof buildAffixCandidates>>} */
 const trainingCache = new Map();
 
 /**
- * Cached BPE training + affix-candidate extraction, keyed by numMerges.
+ * Cached BPE training + affix-candidate extraction, keyed by numMerges and
+ * whether the OP-A normalisation ran first.
  * @param {number} numMerges
+ * @param {boolean} [normalize]
  */
-export function getSegmentationCandidates(numMerges) {
-	let candidates = trainingCache.get(numMerges);
+export function getSegmentationCandidates(numMerges, normalize = false) {
+	const key = `${numMerges}${normalize ? 'n' : ''}`;
+	let candidates = trainingCache.get(key);
 	if (!candidates) {
-		const { segmented } = trainBPE(wordCounts, numMerges);
-		candidates = buildAffixCandidates(segmented, wordCounts);
-		trainingCache.set(numMerges, candidates);
+		const counts = normalize ? getNormalizedWordCounts().counts : wordCounts;
+		const { segmented } = trainBPE(counts, numMerges);
+		candidates = buildAffixCandidates(segmented, counts);
+		trainingCache.set(key, candidates);
 		if (trainingCache.size > CACHE_MAX) {
-			const first = /** @type {number} */ (trainingCache.keys().next().value);
+			const first = /** @type {string} */ (trainingCache.keys().next().value);
 			trainingCache.delete(first);
 		}
 	}

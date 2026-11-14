@@ -241,6 +241,10 @@ export const STATS = {
       en: 'Automatic rule evidence against Markov-2 control text per Currier class (20 runs): R15, R19 and R52a separate, R6 and R9 fall below the control, the other nine patterns are description, not evidence; shown on the rule page and in the system document',
     },
     {
+      de: 'OP-A-Normalisierung als opt-in Vorstufe der Segmentierung (/api/segmentation?normalize=true): 54 Randallograph-Formen, 1,89 % der Tokens, gegen 0 bis 2 Formen in Markov-2-Text; Übereinstimmung der Segmentierung mit der Grammatiktabelle 100 auf 95,7 %, ohne Trennung vom Kontrolltext',
+      en: 'OP-A normalisation as an opt-in step before segmentation (/api/segmentation?normalize=true): 54 edge-allograph forms, 1.89% of tokens, against 0 to 2 forms in Markov-2 text; segmentation match with the grammar table 100 to 95.7%, no separation from the control text',
+    },
+    {
       de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',
       en: 'Model snapshot with checksum (lexicon, rules, mapping, backwards test) and hapax share per transcriber layer (OP16 step 1) in the workfiles and audit tools',
     },

@@ -40,14 +40,13 @@ const _folioModules = /** @type {Record<string, any>} */ (
  */
 
 /**
- * Scans the full bundled corpus once and returns per-word edge-position stats.
- * Expensive (iterates every folio/paragraph/token) — call once and cache/memoize
- * at the call site, not on every threshold change.
- * @returns {Map<string, EdgeStats>}
+ * Physical lines of the bundled corpus as word lists (certain tokens only), in
+ * corpus order. Label/marginalia loci (A1) and single-token lines are left out.
+ * @returns {string[][]}
  */
-export function buildEdgeStats() {
-	/** @type {Map<string, EdgeStats>} */
-	const stats = new Map();
+export function corpusLines() {
+	/** @type {string[][]} */
+	const lines = [];
 
 	for (const mod of Object.values(_folioModules)) {
 		const data = /** @type {any} */ (mod.default ?? mod);
@@ -57,7 +56,6 @@ export function buildEdgeStats() {
 
 		for (const [para, variants] of Object.entries(paragraphs)) {
 			if (LABEL_REGISTERS.includes(para[0])) continue; // Label-/Marginalienregister (A1)
-
 			const { tokens } = deriveParagraphInfo(para, variants);
 
 			// Split into physical lines (mirrors Stolfi locus lines): a line ends at a
@@ -71,20 +69,44 @@ export function buildEdgeStats() {
 				const line = tokens.slice(lineStart, i + 1).filter(t => !t.uncertain);
 				lineStart = i + 1;
 				if (line.length < 2) continue; // Einzeltoken-Zeile: kein Positionssignal (A1)
-
-				const last = line.length - 1;
-				line.forEach((tok, pos) => {
-					const s = stats.get(tok.word) ?? { total: 0, initial: 0, final: 0 };
-					s.total++;
-					if (pos === 0) s.initial++;
-					else if (pos === last) s.final++;
-					stats.set(tok.word, s);
-				});
+				lines.push(line.map(t => t.word));
 			}
 		}
 	}
 
+	return lines;
+}
+
+/**
+ * Per-word edge-position stats of any set of lines (the corpus, or a control text
+ * with the same line structure).
+ * @param {string[][]} lines
+ * @returns {Map<string, EdgeStats>}
+ */
+export function edgeStatsFromLines(lines) {
+	/** @type {Map<string, EdgeStats>} */
+	const stats = new Map();
+	for (const line of lines) {
+		const last = line.length - 1;
+		line.forEach((word, pos) => {
+			const s = stats.get(word) ?? { total: 0, initial: 0, final: 0 };
+			s.total++;
+			if (pos === 0) s.initial++;
+			else if (pos === last) s.final++;
+			stats.set(word, s);
+		});
+	}
 	return stats;
+}
+
+/**
+ * Scans the full bundled corpus once and returns per-word edge-position stats.
+ * Expensive (iterates every folio/paragraph/token) — call once and cache/memoize
+ * at the call site, not on every threshold change.
+ * @returns {Map<string, EdgeStats>}
+ */
+export function buildEdgeStats() {
+	return edgeStatsFromLines(corpusLines());
 }
 
 /**
@@ -92,11 +114,11 @@ export function buildEdgeStats() {
  * attested lexicon stem with the lowest (most rand-neutral) edge ratio.
  * @param {string} eva
  * @param {Map<string, EdgeStats>} stats
- * @param {Set<string>} lexiconEvas
+ * @param {{ has: (eva: string) => boolean }} lexiconEvas  known stems (lexicon set, or the stats map for a corpus-wide search)
  * @param {number} minCount
  * @returns {{ prefix: string, stem: string, stemRatio: number } | null}
  */
-function findStem(eva, stats, lexiconEvas, minCount) {
+export function findStem(eva, stats, lexiconEvas, minCount) {
 	/** @type {{ prefix: string, stem: string, stemRatio: number } | null} */
 	let best = null;
 	for (let plen = 1; plen <= Math.min(MAX_PREFIX_LEN, eva.length - MIN_STEM_LEN); plen++) {
