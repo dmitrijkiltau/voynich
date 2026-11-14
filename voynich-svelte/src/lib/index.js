@@ -13,6 +13,7 @@ import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios,
          R8_AUGE_TOKENS, countBankClusterOccurrences } from './components/sections/lexicon/lexicon.meta.js';
 import { computeRuleCoverage, computeTotalRuleCoverage } from './components/sections/validierung/cut-generative.utils.js';
+import { RULE_CONTROLS, controlVerdict } from './components/sections/validierung/rule-controls.data.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/cut-sequential.utils.js';
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
 import { getDefaultSegmentationResult } from './components/sections/validierung/segmentation.cache.js';
@@ -86,6 +87,7 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 		notesFolioCount,
 		folioEvidence,
 		evidence,
+		control: RULE_CONTROLS[rule.id] ? { stats: RULE_CONTROLS[rule.id], verdict: controlVerdict(RULE_CONTROLS[rule.id]) } : null,
 	};
 });
 
@@ -233,6 +235,10 @@ export const STATS = {
     {
       de: 'Lexikon-Einzelbelege im Fließtext: nächster häufiger Typ im Eintrag, wenn die Form ihn eindeutig bestimmt (Editierabstand 1 bis 2); Prüfung gegen Markov-2-Kontrolle',
       en: 'Lexicon single attestations in running text: nearest frequent type shown in the entry when form determines it uniquely (edit distance 1 to 2); checked against the Markov-2 control',
+    },
+    {
+      de: 'Automatische Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse (20 Läufe): R15, R19 und R52a trennen, R6 und R9 liegen unter der Kontrolle, die übrigen neun Muster sind Beschreibung, kein Beleg; Anzeige auf der Regelseite und im Systemdokument',
+      en: 'Automatic rule evidence against Markov-2 control text per Currier class (20 runs): R15, R19 and R52a separate, R6 and R9 fall below the control, the other nine patterns are description, not evidence; shown on the rule page and in the system document',
     },
     {
       de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',

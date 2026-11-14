@@ -1,6 +1,7 @@
 <script>
 	import { toStars } from '$lib';
-	import { link, tt } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { RULE_CONTROL_RUN } from '$lib/components/sections/validierung/rule-controls.data.js';
 	import { linkRuleRefs } from './grammar.meta.js';
 	import { RECORD_BY_EVA, RULE_BY_ID } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
 
@@ -9,7 +10,7 @@
 	 * identity, focus, key figures, diagnostic tokens and related rules.
 	 *
 	 * @type {{
-	 *   rule: { id: string, corpus: string | null, focus: string, confidenceStars: number, status: string, r43: boolean, folioCount: number, tokens: string[] },
+	 *   rule: { id: string, corpus: string | null, focus: string, confidenceStars: number, status: string, r43: boolean, folioCount: number, tokens: string[], control?: { stats: import('$lib/components/sections/validierung/rule-controls.data.js').ControlStat[], verdict: 'evidence' | 'against' | 'description' } | null },
 	 *   evidenceRowCount: number,
 	 *   citingCount: number,
 	 *   related: { id: string, focus: string, mentions: boolean, mentionedBy: boolean, tokens: string[] }[],
@@ -19,6 +20,15 @@
 
 	/** @param {string} id */
 	const ruleHref = (id) => (RULE_BY_ID.has(id) ? link('/grammar/' + id) : null);
+
+	/** @param {number} share */
+	const pct = (share) => (share * 100).toLocaleString(getLocale(), { maximumFractionDigits: 1 });
+
+	/** Tooltip of the control tag: one sentence per statistic of the rule. */
+	const controlTitle = $derived((rule.control?.stats ?? []).map((s) => tt('rulePage.control.title', {
+		unit: tt('rulePage.control.unit.' + s.unit), ms: pct(s.manuscript), ctrl: pct(s.control),
+		lo: pct(s.lo), hi: pct(s.hi), n: RULE_CONTROL_RUN.seeds, pp: RULE_CONTROL_RUN.minPoints,
+	})).join(' '));
 
 	/** @param {(typeof related)[number]} r */
 	const relationText = (r) => [
@@ -34,6 +44,9 @@
 		<span class="rs-tag" class:rs-tag--candidate={rule.status === 'kandidat'}>
 			{tt(rule.status === 'kandidat' ? 'rulePage.candidate' : 'rulePage.validated')}
 		</span>
+		{#if rule.control}
+			<span class="rs-tag rs-tag--control-{rule.control.verdict}" title={controlTitle}>{tt('rulePage.control.' + rule.control.verdict)}</span>
+		{/if}
 		<span class="rs-stars" class:rs-stars--5={rule.confidenceStars >= 5} title={tt('lexPage.confidence')}>{toStars(rule.confidenceStars)}</span>
 	</div>
 	<h1 class="rs-id">{rule.id}</h1>
@@ -124,6 +137,9 @@
 		&.rs-tag--B  { border-color: color-mix(in srgb, var(--green) 70%, var(--dark-text-mid)); color: color-mix(in srgb, var(--green) 40%, var(--dark-text)); }
 		&.rs-tag--AB { border-color: color-mix(in srgb, var(--gold) 70%, var(--dark-border)); color: color-mix(in srgb, var(--gold) 65%, var(--dark-text)); }
 		&.rs-tag--candidate { border-style: dashed; }
+		&.rs-tag--control-evidence { border-color: color-mix(in srgb, var(--green) 70%, var(--dark-text-mid)); color: color-mix(in srgb, var(--green) 40%, var(--dark-text)); }
+		&.rs-tag--control-against { border-color: color-mix(in srgb, var(--red) 70%, var(--dark-text-mid)); color: color-mix(in srgb, var(--red) 40%, var(--dark-text)); }
+		&.rs-tag--control-description { border-style: dashed; }
 	}
 
 	.rs-stars {

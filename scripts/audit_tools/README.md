@@ -88,6 +88,16 @@ liefern nur korpusweite Zählungen.
   (Anteil bis Editierabstand 2, Nachbar eindeutig, gleich lange Nicht-Hapaxe, Markov-2) und trennt die Lexikon-Hapaxe im
   Fließtext ab; die Regel hinter der Zeile „Nächster häufiger Typ“ im Lexikoneintrag. Nicht Teil von `--compare`.
 
+- **rule_controls.py** — Kontrolllauf für die automatischen Regelbelege der App (`AUTO_DERIVED_RULES`, `lexicon.meta.js`):
+  zählt die textabgeleiteten Auslöser (R1, R2, R6, R7, R9, R10, R11, R15, R17, R19, R24, R34, R52a, R58) auf dem
+  Mehrheitskonsens und auf Order-2-Glyph-Markov-Text mit derselben Struktur (je Locus gleiche Tokenzahl und Endmarker,
+  Modell je Currier-Klasse; `--seeds`, Default 20). Ausgewiesen wird der Folio-Anteil mit dem Muster (R52a: Anteil der
+  Sternlabels auf -y). Trennt: mindestens 5 Prozentpunkte über dem Kontrollmittel und über allen Läufen; darunter in
+  gleicher Weise: „spricht dagegen“; sonst „Beschreibung, kein Beleg“. `--json` liefert die Werte für
+  `rule-controls.data.js`. Nicht abgedeckt: R8 (hebräische Glossen), R41 (Präfixketten-Prüfer), R43 (aus der
+  Folio-Zahl), R14, R38, R60 (aus Bildannotationen). Die Folio-Mengen stimmen mit `AUTO_RULE_EVIDENCE` bis auf
+  Folios überein, die der Konsens-Export nicht enthält (je 1 bis 2 Folios bei R2, R9, R11, R17, R34).
+
 ### OP5 / CUT
 
 - **cut.py** `<token...>` — Candidate Uniqueness Test, Python-Port des App-CUT (`cut.utils.js`, `/api/cut`):

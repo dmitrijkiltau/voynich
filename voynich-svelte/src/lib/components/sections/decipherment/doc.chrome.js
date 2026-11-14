@@ -240,6 +240,10 @@ const DOC_CHROME_DE = {
   typeIIClass: 'Typ II: Interne Kohärenz',
   grammarRuleCount: 'Regeln',
   ruleStatusValidated: 'Belegt (≥ 2 Belege)',
+  ruleControl: 'Kontrolltext',
+  ruleControlText: (/** @type {{ stats: { unit: string, manuscript: number, control: number, lo: number, hi: number }[], verdict: 'evidence' | 'against' | 'description' }} */ c) =>
+    c.stats.map((s) => `Anteil ${s.unit === 'star-labels' ? 'der Sternlabels' : s.unit === 'folios-A' ? 'der Folios in Sprache A' : s.unit === 'folios-B' ? 'der Folios in Sprache B' : 'der Folios'} mit dem Muster: Manuskript ${(s.manuscript * 100).toFixed(1).replace('.', ',')} %, Markov-2-Kontrolle ${(s.control * 100).toFixed(1).replace('.', ',')} % (Spanne ${(s.lo * 100).toFixed(1).replace('.', ',')} bis ${(s.hi * 100).toFixed(1).replace('.', ',')} %)`).join('; ')
+    + `. ${{ evidence: 'Trennt von der Kontrolle.', against: 'Spricht dagegen: das Muster ist im Manuskript seltener als in der Kontrolle.', description: 'Beschreibung, kein Beleg.' }[c.verdict]}`,
   ruleStatusCandidate: 'Kandidat',
   empiricalEvidence: 'Empirische Evidenz',
   prefixSystemNote: '**Präfix-System**',
@@ -566,6 +570,10 @@ const DOC_CHROME_EN = {
   typeIIClass: 'Type II: internal coherence',
   grammarRuleCount: 'Rules',
   ruleStatusValidated: 'Attested (≥ 2 attestations)',
+  ruleControl: 'Control text',
+  ruleControlText: (/** @type {{ stats: { unit: string, manuscript: number, control: number, lo: number, hi: number }[], verdict: 'evidence' | 'against' | 'description' }} */ c) =>
+    c.stats.map((s) => `Share ${s.unit === 'star-labels' ? 'of star labels' : s.unit === 'folios-A' ? 'of language A folios' : s.unit === 'folios-B' ? 'of language B folios' : 'of folios'} with the pattern: manuscript ${(s.manuscript * 100).toFixed(1)}%, Markov-2 control ${(s.control * 100).toFixed(1)}% (range ${(s.lo * 100).toFixed(1)} to ${(s.hi * 100).toFixed(1)}%)`).join('; ')
+    + `. ${{ evidence: 'Separates from the control.', against: 'Against: the pattern is rarer in the manuscript than in the control.', description: 'Description, not evidence.' }[c.verdict]}`,
   ruleStatusCandidate: 'Candidate',
   empiricalEvidence: 'Empirical evidence',
   prefixSystemNote: '**Prefix system**',

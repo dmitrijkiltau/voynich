@@ -408,6 +408,7 @@ export function generateMarkdown(locale = 'de') {
     line();
     line(`- **${L.ruleId}:** ${r.id}`);
     line(`- **${L.statusCol}:** ${r.status === 'kandidat' ? L.ruleStatusCandidate : L.ruleStatusValidated}`);
+    if (r.control) line(`- **${L.ruleControl}:** ${L.ruleControlText(r.control)}`);
     line(`- **${L.nameFocus}:** ${stripHtml(r.focus)}`);
     line(`- **${L.formalSyntax}:** ${stripHtml(r.syntax)}`);
     {
