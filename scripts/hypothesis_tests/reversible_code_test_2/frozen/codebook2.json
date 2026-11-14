@@ -1,0 +1,1746 @@
+{
+ "displaced_variants": {
+  "C:ד:I:b": "ie",
+  "C:ד:S:b": "io",
+  "C:ח:I:b": "ea",
+  "C:ח:I:v": "ei",
+  "C:ח:S:b": "eo",
+  "C:ח:S:v": "ia",
+  "C:י:I:b": "aio",
+  "C:י:S:b": "aii",
+  "C:כ:I:b": "aaa",
+  "C:כ:S:b": "aae",
+  "C:ל:I:b": "aai",
+  "C:ל:S:b": "aao",
+  "C:פ+D:I:b": "aea",
+  "C:פ+D:S:b": "aee",
+  "C:ק:I:v": "aei",
+  "C:ק:S:v": "aeo",
+  "C:ת:I:b": "aia",
+  "C:ת:S:b": "aie"
+ },
+ "dropped_affixes": [
+  "S:dy",
+  "P:o",
+  "S:t",
+  "S:dam",
+  "S:dal"
+ ],
+ "tokens": {
+  "C:א:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:א:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:א:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:א:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:א:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:א:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:א:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:א:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "x"
+  },
+  "C:ב:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ב:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ב:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ב:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ב:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ב:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ב:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ב:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "b"
+  },
+  "C:ג:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ג:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ג:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ג:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ג:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ג:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ג:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ג:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "g"
+  },
+  "C:ד:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "d"
+  },
+  "C:ד:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "d"
+  },
+  "C:ד:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ie"
+  },
+  "C:ד:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "d"
+  },
+  "C:ד:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "d"
+  },
+  "C:ד:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "d"
+  },
+  "C:ד:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "io"
+  },
+  "C:ד:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "d"
+  },
+  "C:ה:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ה:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ה:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ה:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ה:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ה:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ה:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ה:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "h"
+  },
+  "C:ו+D:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו+D:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו+D:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו+D:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו+D:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו+D:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו+D:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו+D:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sl"
+  },
+  "C:ו:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ו:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ו:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ו:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ו:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ו:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ו:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ו:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "z"
+  },
+  "C:ז:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ז:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ז:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ז:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ז:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ז:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ז:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ז:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ss"
+  },
+  "C:ח:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ch"
+  },
+  "C:ח:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ch"
+  },
+  "C:ח:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ea"
+  },
+  "C:ח:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ei"
+  },
+  "C:ח:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "ch"
+  },
+  "C:ח:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ch"
+  },
+  "C:ח:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "eo"
+  },
+  "C:ח:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "ia"
+  },
+  "C:ט:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:ט:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:ט:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:ט:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:ט:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:ט:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:ט:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:ט:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sd"
+  },
+  "C:י:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "y"
+  },
+  "C:י:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "y"
+  },
+  "C:י:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aio"
+  },
+  "C:י:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "y"
+  },
+  "C:י:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "y"
+  },
+  "C:י:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "y"
+  },
+  "C:י:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aii"
+  },
+  "C:י:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "y"
+  },
+  "C:כ+D:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ+D:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ+D:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ+D:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ+D:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ+D:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ+D:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ+D:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sy"
+  },
+  "C:כ:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "k"
+  },
+  "C:כ:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "k"
+  },
+  "C:כ:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aaa"
+  },
+  "C:כ:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "k"
+  },
+  "C:כ:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "k"
+  },
+  "C:כ:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "k"
+  },
+  "C:כ:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aae"
+  },
+  "C:כ:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "k"
+  },
+  "C:ל:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "l"
+  },
+  "C:ל:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "l"
+  },
+  "C:ל:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aai"
+  },
+  "C:ל:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "l"
+  },
+  "C:ל:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "l"
+  },
+  "C:ל:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "l"
+  },
+  "C:ל:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aao"
+  },
+  "C:ל:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "l"
+  },
+  "C:מ:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:מ:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:מ:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:מ:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:מ:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:מ:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:מ:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:מ:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "m"
+  },
+  "C:נ:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:נ:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:נ:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:נ:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:נ:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:נ:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:נ:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:נ:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "n"
+  },
+  "C:ס:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ס:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ס:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ס:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ס:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ס:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ס:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ס:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sz"
+  },
+  "C:ע:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:ע:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:ע:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:ע:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:ע:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:ע:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:ע:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:ע:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sx"
+  },
+  "C:פ+D:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "p"
+  },
+  "C:פ+D:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "p"
+  },
+  "C:פ+D:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aea"
+  },
+  "C:פ+D:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "p"
+  },
+  "C:פ+D:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "p"
+  },
+  "C:פ+D:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "p"
+  },
+  "C:פ+D:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aee"
+  },
+  "C:פ+D:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "p"
+  },
+  "C:פ:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:פ:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:פ:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:פ:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:פ:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:פ:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:פ:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:פ:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "f"
+  },
+  "C:צ:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:צ:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:צ:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:צ:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:צ:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:צ:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:צ:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:צ:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sr"
+  },
+  "C:ק:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "q"
+  },
+  "C:ק:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "q"
+  },
+  "C:ק:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "q"
+  },
+  "C:ק:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "aei"
+  },
+  "C:ק:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "q"
+  },
+  "C:ק:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "q"
+  },
+  "C:ק:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "q"
+  },
+  "C:ק:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "aeo"
+  },
+  "C:ר:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ר:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ר:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ר:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ר:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ר:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ר:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ר:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "r"
+  },
+  "C:ש:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ש:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ש:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ש:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ש:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ש:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ש:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ש:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "sh"
+  },
+  "C:ת:F:b": {
+   "class": [
+    "F",
+    "b"
+   ],
+   "kind": "C",
+   "string": "t"
+  },
+  "C:ת:F:v": {
+   "class": [
+    "F",
+    "v"
+   ],
+   "kind": "C",
+   "string": "t"
+  },
+  "C:ת:I:b": {
+   "class": [
+    "I",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aia"
+  },
+  "C:ת:I:v": {
+   "class": [
+    "I",
+    "v"
+   ],
+   "kind": "C",
+   "string": "t"
+  },
+  "C:ת:M:b": {
+   "class": [
+    "M",
+    "b"
+   ],
+   "kind": "C",
+   "string": "t"
+  },
+  "C:ת:M:v": {
+   "class": [
+    "M",
+    "v"
+   ],
+   "kind": "C",
+   "string": "t"
+  },
+  "C:ת:S:b": {
+   "class": [
+    "S",
+    "b"
+   ],
+   "kind": "C",
+   "string": "aie"
+  },
+  "C:ת:S:v": {
+   "class": [
+    "S",
+    "v"
+   ],
+   "kind": "C",
+   "string": "t"
+  },
+  "P:c": {
+   "class": null,
+   "kind": "P",
+   "string": "c"
+  },
+  "P:d": {
+   "class": null,
+   "kind": "P",
+   "string": "d"
+  },
+  "P:k": {
+   "class": null,
+   "kind": "P",
+   "string": "k"
+  },
+  "P:l": {
+   "class": null,
+   "kind": "P",
+   "string": "l"
+  },
+  "P:of": {
+   "class": null,
+   "kind": "P",
+   "string": "of"
+  },
+  "P:ol": {
+   "class": null,
+   "kind": "P",
+   "string": "ol"
+  },
+  "P:op": {
+   "class": null,
+   "kind": "P",
+   "string": "op"
+  },
+  "P:p": {
+   "class": null,
+   "kind": "P",
+   "string": "p"
+  },
+  "P:qo": {
+   "class": null,
+   "kind": "P",
+   "string": "qo"
+  },
+  "P:t": {
+   "class": null,
+   "kind": "P",
+   "string": "t"
+  },
+  "P:y": {
+   "class": null,
+   "kind": "P",
+   "string": "y"
+  },
+  "S:aiin": {
+   "class": null,
+   "kind": "S",
+   "string": "aiin"
+  },
+  "V:hataf_patach": {
+   "class": null,
+   "kind": "V",
+   "string": "ae"
+  },
+  "V:hataf_qamats": {
+   "class": null,
+   "kind": "V",
+   "string": "oo"
+  },
+  "V:hataf_segol": {
+   "class": null,
+   "kind": "V",
+   "string": "ai"
+  },
+  "V:hiriq": {
+   "class": null,
+   "kind": "V",
+   "string": "i"
+  },
+  "V:holam": {
+   "class": null,
+   "kind": "V",
+   "string": "o"
+  },
+  "V:patach": {
+   "class": null,
+   "kind": "V",
+   "string": "a"
+  },
+  "V:qamats": {
+   "class": null,
+   "kind": "V",
+   "string": "aa"
+  },
+  "V:qubbuts": {
+   "class": null,
+   "kind": "V",
+   "string": "oa"
+  },
+  "V:segol": {
+   "class": null,
+   "kind": "V",
+   "string": "e"
+  },
+  "V:shva": {
+   "class": null,
+   "kind": "V",
+   "string": "ao"
+  },
+  "V:tsere": {
+   "class": null,
+   "kind": "V",
+   "string": "ee"
+  }
+ }
+}

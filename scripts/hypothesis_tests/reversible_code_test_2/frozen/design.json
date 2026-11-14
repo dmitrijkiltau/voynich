@@ -1,0 +1,83 @@
+{
+ "base_codebook_sha256": "0e90201602aa561f85859162756fb44b6f6b86ae29f60aa8d11de4f521a95b0e",
+ "codebook": {
+  "file": "codebook2.json",
+  "hebcode2_py_sha256": "65eb883acba22c554b1f1fda94a65195623de3e34c2a13674f6b7ca7e7c3b62a",
+  "hebcode_py_sha256": "ea0d0f1e7162c4519f45051b6926099ef70f32059046d4e3de653a255c704200",
+  "sha256": "a6fa0f103899c65f2edc918048689cf2a92a869f05ec802e1366fc852d32ac05"
+ },
+ "decision_rule": {
+  "A_relative": "as in test 1: per metric closer/farther/tied against the Naibbe-Latin seeds; worse = farther on >= 4 and closer on <= 1; better = closer on >= 4 and farther on <= 1; else equivalent. Markov-2 evaluated and reported, not decisive.",
+  "B_absolute": "added after test 1: a metric passes if the largest seed distance |value - Voynich| of the code is at most the largest seed distance of the Naibbe-Latin runs on that metric. Verdict PASS if >= 5 of 6 metrics pass, else FAIL.",
+  "both_reported": "A and B are both reported; the register verdict follows A (worse -> against, equivalent -> undecided, better -> for), B is added to the text."
+ },
+ "designed_after": {
+  "design_sha256": "7241277783520d9df039dd9f0194bb7869e5e493e0772057412a2df45f615828",
+  "note": "designed after the result of test 1 was known; pre-registered but not independent of it",
+  "test": "reversible_code_test"
+ },
+ "konsens_sha256": "c27f5c06fbe374aefafbb2528bace05706db26dd2d5cfeb2921c7ef4909bade2",
+ "metrics": [
+  "H1",
+  "H2",
+  "posMI",
+  "zipf_alpha",
+  "hapax_share",
+  "mean_len"
+ ],
+ "metrics_py_sha256": "294dd1ff7b9ffd24d7a04488dab1f69f0daa9a93a61841724ea9cdfff3c4927a",
+ "one_shot": "run_test.py writes result.json once and refuses to run again if result.json exists.",
+ "plaintext": {
+  "file": "plaintext_words.txt",
+  "rule": "identical to test 1 (first 40,000 WLC words of Gen, Exod, Lev)",
+  "sha256": "4bc43f73ede2faa47612e3c394ba24e586c963183f7bb5de249f2ef2967a0758"
+ },
+ "results_json_sha256": "41add0c4630621e860f069223e8e5decb3a61662561f81988433b90cf60f5391",
+ "reversibility": {
+  "admitted_affixes": [
+   "P:op",
+   "P:of",
+   "P:d",
+   "P:qo",
+   "P:l",
+   "P:ol",
+   "P:k",
+   "P:c",
+   "P:p",
+   "P:y",
+   "P:t",
+   "S:aiin"
+  ],
+  "ambiguous": 0,
+  "displaced_variants": 18,
+  "dropped_affixes": [
+   "S:dy",
+   "P:o",
+   "S:t",
+   "S:dam",
+   "S:dal"
+  ],
+  "method": "exact ambiguity test of the token grammar (product automaton: no EVA string has two accepting parses) + round trip on the full pool",
+  "pool_words_checked": 40000,
+  "wrong": 0
+ },
+ "run_test1_py_sha256": "59429151ce33579356b0f1b8d90bada995e7f192986686c0736ed4355ef9ca3c",
+ "run_test_py_note": "run_test.py of test 1 is imported for the Markov-2 generator, token parser and verdict function; its hash is pinned",
+ "sampling": {
+  "rule": "identical to test 1",
+  "sample_words": 34000,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "test": "Reversible Hebrew->EVA code, position-aware (affix) version, one pre-registered run"
+}
