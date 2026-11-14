@@ -398,7 +398,7 @@ export const MESSAGES = {
 		en: 'Glyph groups cfh, ckh, cph, cth, ch and sh use longest match; all other letters count separately. This is a counting convention, not a decipherment. Source: consensus reading of all transcriptions in the folio data.',
 		de: 'Die Glyphengruppen cfh, ckh, cph, cth, ch und sh werden per längster Übereinstimmung gezählt, alle anderen Buchstaben einzeln. Das ist eine Zählkonvention, keine Entzifferung. Quelle: Konsenslesung aller Transkriptionen der Folio-Daten.',
 	},
-	'pos.note.font': {
+	'font.credit': {
 		en: 'Glyph font: EVA Hand 1, © Gabriel Landini 1998.',
 		de: 'Glyphen-Schrift: EVA Hand 1, © Gabriel Landini 1998.',
 	},

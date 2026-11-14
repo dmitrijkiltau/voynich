@@ -276,7 +276,7 @@
 			<div class="gp-notes">
 				<p>{tt(`pos.note.position.${shown.unit}`, { bins: DEFAULT_BINS })}</p>
 				{#if shown.unit === 'glyphs'}<p>{tt('pos.note.groups')}</p>{/if}
-				<p>{tt('pos.note.font')}</p>
+				<p>{tt('font.credit')}</p>
 			</div>
 		{/if}
 	</div>

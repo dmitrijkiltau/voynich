@@ -15,7 +15,7 @@
 	import { CORPUS_COLORS } from './validation.data.js';
 	import { analyzeHapax, hapaxRows, nearestOfHapax, hapaxPositionRows, hapaxFormRows, hapaxVerdictParts } from './hapax.utils.js';
 	import { hapaxContent } from './hapax.content.js';
-	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 	import { folioSlug } from '$lib/eva-utils.js';
 
 	const locale = $derived(getLocale());
@@ -271,6 +271,8 @@
 			{/if}
 		</TabPanel>
 	{/if}
+
+	<p class="hx-note">{tt('font.credit')}</p>
 </Section>
 
 <style>
