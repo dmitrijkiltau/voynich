@@ -7,6 +7,7 @@
   import { referencesContent } from '$lib/components/sections/home/references.content.js';
   import { wordClassesContent } from '$lib/components/sections/methodology/word-classes.content.js';
   import { docChrome } from '$lib/components/sections/decipherment/doc.chrome.js';
+  import { partAContent } from '$lib/components/sections/decipherment/part-a.content.js';
 
   let { data } = $props();
 
@@ -16,6 +17,7 @@
   const RC = $derived(referencesContent(getLocale()));
   const WC = $derived(wordClassesContent(getLocale()));
   const GC = $derived(gibberishContent(getLocale()));
+  const PA = $derived(partAContent(getLocale()));
 
   $effect(() => {
     if ($page.url.hash === '#print') {
@@ -43,6 +45,8 @@
   <nav class="toc hidden-print">
     <h2>{L.toc}</h2>
     <ol>
+      <li><a href="#part-a">{PA.partA}</a></li>
+      <li><a href="#part-b">{PA.partB}</a></li>
       <li><a href="#abstract">{SC.title}</a></li>
       <li><a href="#methodology">{MC.title}</a></li>
       <li><a href="#mapping">{L.mappingTitle}</a></li>
@@ -58,6 +62,17 @@
       <li><a href="#open-problems">{L.openProblemsTitle}</a></li>
     </ol>
   </nav>
+
+  <!-- ── Teil A: modellunabhängige Befunde ── -->
+  <section id="part-a" class="section part-a">
+    {@html data.partAHtml}
+  </section>
+
+  <!-- ── Teil B: hebräisches Lesemodell ── -->
+  <section id="part-b" class="section part-b">
+    <h2>{PA.partB}</h2>
+    <p>{PA.partBIntro}</p>
+  </section>
 
   <!-- ── I. Zusammenfassung ── -->
   <section id="abstract" class="section sec-summary">
@@ -574,6 +589,33 @@
   }
   .doc-footer p { margin: .2rem 0; }
   .note { color: var(--ink-l); }
+
+  /* ── Part A: rendered from Markdown, so its elements are not scoped ── */
+  .part-a :global(table) {
+    border-collapse: collapse;
+    width: 100%;
+    margin: .8rem 0;
+    font-size: var(--text-xs);
+    font-family: var(--font-serif);
+  }
+  .part-a :global(th) {
+    background: var(--parch-d);
+    color: var(--ink-l);
+    font-family: var(--font-smallcaps);
+    font-size: var(--text-xs);
+    letter-spacing: .07em;
+    padding: .4em .7em;
+    border: 1px solid var(--parch-dk);
+    text-align: left;
+  }
+  .part-a :global(td) {
+    padding: .35em .7em;
+    border: 1px solid var(--parch-dk);
+    vertical-align: top;
+  }
+  .part-a :global(tr:nth-child(even) td) {
+    background: var(--tint-xs);
+  }
 
   /* ── Print ── */
   @media print {

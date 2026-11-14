@@ -253,6 +253,10 @@ export const STATS = {
       en: 'Folio fields "content" and "pharmacology" (which presuppose a reading) hidden in the app: register, preview, image viewer, bifolio view and folio Markdown show the botanical identification instead of the content label',
     },
     {
+      de: 'Systemdokument zweigeteilt: Teil A (modellunabhängig: Modellvergleich, Entropie, Positionsbindung, Randglyphen, Hapax-Check, Bildbeschreibungen) vor Teil B (hebräisches Lesemodell mit Status); Seite und Markdown-Export aus derselben Quelle',
+      en: 'System document split in two: Part A (model-independent: model comparison, entropy, positional binding, edge glyphs, hapax check, image descriptions) before Part B (Hebrew reading model with status); page and Markdown export from the same source',
+    },
+    {
       de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',
       en: 'Model snapshot with checksum (lexicon, rules, mapping, backwards test) and hapax share per transcriber layer (OP16 step 1) in the workfiles and audit tools',
     },

@@ -7,22 +7,183 @@ Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93
 
 ## Inhaltsangabe
 
-- I. Zusammenfassung
-- II. Methodik
-- III. Zeichenmapping
-- IV. Lexikon
-- V. Grammatik
-- VI. Grammatikregeln
-- VII. Rückwärtstest
-- VIII. Gibberish-Test
-- IX. Referenzen
-- X. Wortklassen
-- XI. Sprache A
-- XII. Randsterne
-- XIII. CUT-Test
-- XIV. Offene Probleme
+- Teil A: Modellunabhängige Befunde
+  - A1. Modellvergleich: sechs Kennzahlen
+  - A2. Entropie
+  - A3. Positionsbindung der Glyphen
+  - A4. Randglyphen (OP-A)
+  - A5. Hapax-Check (OP16)
+  - A6. Bildbeschreibungen
+- Teil B: Das hebräische Lesemodell
+  - I. Zusammenfassung
+  - II. Methodik
+  - III. Zeichenmapping
+  - IV. Lexikon
+  - V. Grammatik
+  - VI. Grammatikregeln
+  - VII. Rückwärtstest
+  - VIII. Gibberish-Test
+  - IX. Referenzen
+  - X. Wortklassen
+  - XI. Sprache A
+  - XII. Randsterne
+  - XIII. CUT-Test
+  - XIV. Offene Probleme
 
 ---
+
+# Teil A: Modellunabhängige Befunde
+
+Die Befunde in Teil A hängen nicht vom hebräischen Lesemodell ab. Sie beschreiben Korpus und Text und stellen jede Kennzahl neben ihre Kontrolle (Markov-2-Text, Naibbe-Chiffretext, Positions-Shuffle). Jedes Modell wird an ihnen gemessen, auch das in Teil B.
+
+## A1. Modellvergleich: sechs Kennzahlen
+
+Jedes Modell, wie es das Manuskript erzeugt haben könnte, wird mit denselben sechs Kennzahlen gemessen: Unigramm- und Konditionalentropie (H1, H2), Positionsbindung der Glyphen, Zipf-Exponent α, Hapax-Anteil und mittlere Wortlänge. Die Zeile „Manuskript“ ist der Mittelwert von zehn Stichproben des Konsenskorpus mit je 34.000 Tokens; die Chiffre-Zeilen sind Mittel über zehn Seeds.
+
+| Modell | H1 | H2 | Position | Zipf α | Hapax | Ø Länge |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Manuskript** |  |  |  |  |  |  |
+| Voynich (Konsenskorpus) | 3,863 | 2,116 | 0,696 | 1,011 | 0,669 | 5,00 |
+| **Verbose Chiffre (Naibbe v1)** |  |  |  |  |  |  |
+| Latein: Plinius, Naturalis historia | 3,867 | 2,007 | 0,689 | 0,913 | 0,413 | 5,24 |
+| Hebräisch: Mischna | 3,866 | 2,030 | 0,684 | 0,943 | 0,464 | 5,27 |
+| Hebräisch: Mischne Tora | 3,864 | 2,018 | 0,688 | 0,930 | 0,456 | 5,26 |
+| Italienisch: Dante, Commedia | 3,864 | 2,018 | 0,678 | 0,897 | 0,361 | 5,22 |
+| Hebräisch: Genesis (WLC) | 3,866 | 2,010 | 0,699 | 0,936 | 0,451 | 5,27 |
+| Latein: Genesis (Vulgata) | 3,865 | 2,001 | 0,696 | 0,918 | 0,409 | 5,24 |
+| Deutsch: Genesis (Elberfelder 1871) | 3,839 | 1,977 | 0,683 | 0,947 | 0,430 | 5,41 |
+| **Hebräisch über die Projekt-Zuordnung** |  |  |  |  |  |  |
+| WLC vokalisiert: Zuordnungstabelle | 3,829 | 3,162 | 0,260 | 0,802 | 0,654 | 6,38 |
+| WLC vokalisiert: wie im Lexikon | 3,984 | 3,231 | 0,262 | 0,817 | 0,634 | 4,75 |
+| Targum Onkelos vokalisiert: wie im Lexikon | 4,010 | 3,152 | 0,263 | 0,852 | 0,554 | 4,93 |
+| Mischne Tora unvokalisiert: wie im Lexikon | 3,847 | 3,049 | 0,372 | 0,859 | 0,569 | 4,32 |
+| **Klartext ohne Chiffre (hebräische Buchstaben)** |  |  |  |  |  |  |
+| WLC unvokalisiert | 4,232 | 3,896 | 0,265 | 0,816 | 0,621 | 3,92 |
+| WLC vokalisiert (Niqqud) | 4,833 | 3,338 | 0,376 | 0,802 | 0,698 | 7,31 |
+| **Sinnfreie Kontrolle** |  |  |  |  |  |  |
+| Pseudowort-Generator | 3,811 | 2,451 | – | 0,405 | 0,691 | 6,51 |
+
+Befund: Die Chiffre-Modelle treffen H1, H2 und Positionsbindung unabhängig von der Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36 bis 0,46 und α von 0,90 bis 0,95. Hebräisch über die Projekt-Zuordnung bleibt bei H2 über 3 bit. Der Pseudowort-Generator trifft den Hapax-Anteil, aber nicht α. Kein Modell erreicht alle sechs Werte zugleich.
+
+## A2. Entropie
+
+Wortinterne Entropie des Manuskripts (H-Layer) neben Referenztexten, Kontrollen und dem Naibbe-Chiffretext, jeweils in bit.
+
+| Text | Alphabet | H1 | H2 |
+| --- | --- | --- | --- |
+| Voynich H-Layer: EVA (wortintern) | 22 | 3,860 | 2,122 |
+| WLC Hebräisch: vokalisiert (Niqqud, ohne Kantillation) | 46 | 4,833 | 3,338 |
+| WLC Hebräisch: unvokalisiert | 27 | 4,232 | 3,896 |
+| WLC Aramäisch: vokalisiert (Niqqud) | 42 | 4,757 | 3,150 |
+| WLC Aramäisch: unvokalisiert | 26 | 4,242 | 3,647 |
+| Mischne Tora: unvokalisiert | 27 | 4,273 | 3,896 |
+| Targum Onkelos: vokalisiert (Niqqud, jemenitischer Taj) | 42 | 4,649 | 3,165 |
+| Targum Onkelos: unvokalisiert | 27 | 4,187 | 3,779 |
+| Judäo-Arabisch: Führer der Unschlüssigen (hebr. Schrift) | 27 | 4,195 | 3,783 |
+| Arabisch: Ibn al-Baiṭār, al-Ǧāmiʿ (unvokalisiert) | 36 | 4,507 | 3,839 |
+| Generator /api/gibberish/protocol (Ø 3 Seeds) | 18 | 3,811 | 2,451 |
+| Kontrolle Mittellatein: Macer Floridus (Vers) | 26 | 4,066 | 3,150 |
+| Kontrolle Mittellatein: Gesta Romanorum (Prosa) | 26 | 4,020 | 3,160 |
+| Kontrolle Hawaiisch: Bibel 1868 | 21 | 3,355 | 2,573 |
+| Kontrolle Griechisch: Dioskurides, De materia medica (ohne Akzente) | 25 | 4,173 | 3,266 |
+| Naibbe-Chiffretext (Greshko 2025): lateinischer Klartext (Plinius), EVA | 20 | 3,868 | 2,001 |
+| Chiffre-Modell Naibbe: hebräischer Klartext (Mischna), eigene Kodierung, EVA, Ø 10 Seeds | – | 3,866 | 2,030 |
+
+## A3. Positionsbindung der Glyphen
+
+Glyphen mit der stärksten Bindung an die Wortposition (Anteil initial, medial, final in Prozent; KL-Divergenz vom Positions-Marginal des Korpus, H-Layer, Wörter mit mindestens drei Glyphen). Die Bindung ist eine Eigenschaft des Textes. Naibbe-Chiffretext erreicht sie ebenfalls (Position 0,68 bis 0,70 bit gegen 0,70 im Manuskript, siehe A1), sie trennt also Modelle nicht.
+
+| Glyphe | Vorkommen | initial % | medial % | final % | KL (bit) |
+| --- | --- | --- | --- | --- | --- |
+| q | 5025 | 99,4 | 0,6 | 0,0 | 2,074 |
+| aiin | 1859 | 0,1 | 0,8 | 99,1 | 2,044 |
+| n | 1922 | 0,0 | 1,5 | 98,5 | 2,006 |
+| m | 848 | 0,2 | 4,2 | 95,5 | 1,804 |
+| y | 14184 | 10,4 | 2,6 | 87,0 | 1,451 |
+| r | 5338 | 4,8 | 18,5 | 76,7 | 0,949 |
+| sh | 3631 | 69,6 | 30,2 | 0,2 | 0,852 |
+| e | 8893 | 0,5 | 99,1 | 0,3 | 0,806 |
+| ii | 376 | 0,8 | 98,9 | 0,3 | 0,797 |
+| ee | 4056 | 1,1 | 98,7 | 0,2 | 0,786 |
+
+## A4. Randglyphen (OP-A)
+
+Manche Wortformen stehen fast nur am Zeilenanfang, obwohl ihr Stamm überall vorkommt (ychor 16 von 16, aber chor randneutral). Die Normalisierung fasst Formen mit mehr als 60 % Zeileninitialanteil, die einem kurzen Präfix plus belegtem randneutralem Stamm entsprechen, mit dem Stamm zusammen, ohne Lexikon. Im Korpus (4.919 Zeilen, 34.261 Tokens) betrifft das 54 Formen und 1,89 % der Tokens.
+
+| Präfix | Formen |
+| --- | --- |
+| y- | 16 |
+| d- | 12 |
+| s- | 6 |
+| t- | 6 |
+| p- | 5 |
+| o- | 2 |
+| dsh- | 1 |
+| pch- | 1 |
+
+Kontrolle: In Markov-2-Text mit derselben Zeilenstruktur (10 Läufe) sind es 0 bis 2 Formen und höchstens 0,04 % der Tokens. Die Kontrolle hat keine Positionsabhängigkeit; sie zeigt nur, dass die Konfinierung kein Artefakt der Glyphenstatistik ist. Die Übereinstimmung der Segmentierung mit der Grammatiktabelle ändert sich durch die Normalisierung von 100 auf 95,7 % und trennt auch vorher nicht vom Kontrolltext (Markov-2: 95,7 bis 100 %). Nicht normalisiert sind das Final-m, für das ein Zielwort fehlt, sowie CUT und Randartefakt-Check.
+
+## A5. Hapax-Check (OP16)
+
+Hapaxe sind Typen mit genau einem Vorkommen im Korpus (OP16). Der Check prüft, ob sie Namen sein könnten. Namen stünden dort, wo Namen zu erwarten sind (Labels, Absatzanfang), und wären keine Varianten häufiger Wörter. Gelesen wird der Mehrheitskonsens mit sicheren Tokens; das Ergebnis hängt nicht vom hebräischen Lesemodell ab.
+
+Jede Aussage steht neben ihrer Kontrolle. Der Positions-Shuffle verteilt dieselben Tokens zufällig auf dieselben Positionen (200 Durchläufe, Seed 42); ein Markov-2-Text gleicher Größe ist die Kontrolle für die Form.
+
+### Position: Hapax-Anteil der Tokens
+
+| Position | Tokens | Hapax-Anteil | Kontrolle | Kontrollband | Urteil |
+| --- | --- | --- | --- | --- | --- |
+| Labels | 320 | 29,1 % | 11,8 % | 8,4–15,9 % | über der Kontrolle |
+| Absatzanfang | 713 | 40,4 % | 11,7 % | 9,5–14,0 % | über der Kontrolle |
+| Absatzanfang ohne Galgenanfang | 187 | 21,4 % | 10,3 % | ≤ 14,6 % | über der Kontrolle |
+| Fließtext sonst | 30051 | 10,7 % | 11,6 % | 11,5–11,7 % | Referenz |
+
+_Absatzanfang ist das erste Token eines Absatzes im Fließtext. Die Zeile ohne Galgenanfang schließt Wörter aus, die mit k, t, p, f oder einer Bank-Ligatur beginnen, weil die großen Initialen ungleich transkribiert werden; ihre Kontrolle ist der Hapax-Anteil des übrigen Fließtexts ohne Galgenanfang (obere Grenze des 95-%-Intervalls)._
+
+### Form: Abstand zum nächsten häufigen Typ
+
+Editierabstand zum nächsten Typ mit mindestens 10 Vorkommen, gedeckelt bei 4. Jeder Hapax steht neben einem gleich langen Typ mit 2 bis 9 Vorkommen.
+
+| Text | Hapax-Typen (∅ Abstand) | Gleich lange Nicht-Hapaxe (∅ Abstand) | Differenz | Stichprobe |
+| --- | --- | --- | --- | --- |
+| Manuskript | 1,82 | 1,33 | 0,49 | 598 |
+| Markov-2-Kontrolle | 2,23 | 1,64 | 0,60 | 583 |
+
+_Hapaxe, die sich stärker von häufigen Wörtern unterscheiden als Nicht-Hapaxe, wären nicht einfach Varianten davon. Das zählt nur, wenn der Abstand deutlich über dem der Kontrolle liegt._
+
+### Befund
+
+Hapaxe häufen sich in Labels oder am Absatzanfang über dem Kontrollband, ihre Form unterscheidet sich aber nicht über die Kontrolle hinaus von der häufiger Wörter. Das passt zu Namen an diesen Stellen und zu Varianten im übrigen Text. Es beweist keine Namen. Der Überschuss am Absatzanfang bleibt ohne Wörter mit Galgenanfang bestehen; die großen Initialen erklären ihn nicht.
+
+Namenskandidat: Hapax in einem Label oder am Absatzanfang. Variantenkandidat: Hapax im übrigen Fließtext. Hapaxe anderer Register (Sterne, Ringe, Randtext) werden nicht eingestuft.
+
+## A6. Bildbeschreibungen
+
+Beschreibende Befunde der Bildanalyse an 86 Folios mit Bildabgleich. Sie sind unabhängig vom Text und von jeder Lesung.
+
+| Merkmal | Folios |
+| --- | --- |
+| Layouttyp: ohne Angabe | 34 |
+| Layouttyp: irregular | 22 |
+| Layouttyp: vertical | 16 |
+| Layouttyp: horizontal-multi | 8 |
+| Layouttyp: horizontal-bilateral | 6 |
+| Rotes Farbsystem aktiv | 50 |
+| Rotes Farbsystem inaktiv | 31 |
+| Folios mit {plant}-Marker | 73 |
+| Textfreie Pflanzenzone: RADIX | 38 |
+| Textfreie Pflanzenzone: FOLIA | 24 |
+| Textfreie Pflanzenzone: CAULIS | 10 |
+| Textfreie Pflanzenzone: FLOS | 4 |
+| Textfreie Pflanzenzone: FLOS/FRUCTUS | 3 |
+| Folios mit Pflanzenmorphologie | 83 |
+
+
+---
+
+# Teil B: Das hebräische Lesemodell
+
+Teil B dokumentiert das hebräische Lesemodell: Zeichenzuordnung, Lexikon, Grammatik, Rückwärtstest. Status: Die Lesungen haben die Kontrolltests bisher nicht bestanden. Teil B beschreibt das Modell und belegt es nicht.
 
 ## I. Aktueller Stand
 
@@ -46,6 +207,7 @@ Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Le
 - OP-A-Normalisierung als opt-in Vorstufe der Segmentierung (/api/segmentation?normalize=true): 54 Randallograph-Formen, 1,89 % der Tokens, gegen 0 bis 2 Formen in Markov-2-Text; Übereinstimmung der Segmentierung mit der Grammatiktabelle 100 auf 95,7 %, ohne Trennung vom Kontrolltext
 - Lexikontexte an die Zeilenende-Zählung angepasst: „Zeilenabschluss häufig“ (ar) und „Scheol-Block“ (sheeol, chotchy) entfernt, Positionsanteile als Hinweis; R6-Marker im Übersetzer als Kandidat gekennzeichnet
 - Folio-Felder „Inhalt“ und „Pharmakologie“ (setzen eine Lesung voraus) in der App ausgeblendet: Register, Vorschau, Bildbetrachter, Bifolio-Ansicht und Folio-Markdown zeigen die botanische Bestimmung statt des Inhaltslabels
+- Systemdokument zweigeteilt: Teil A (modellunabhängig: Modellvergleich, Entropie, Positionsbindung, Randglyphen, Hapax-Check, Bildbeschreibungen) vor Teil B (hebräisches Lesemodell mit Status); Seite und Markdown-Export aus derselben Quelle
 - Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen
 
 ### Kernbefunde

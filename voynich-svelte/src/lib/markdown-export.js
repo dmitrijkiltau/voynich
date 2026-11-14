@@ -24,6 +24,8 @@ import { methodologyContent } from './components/sections/methodology/methodolog
 import { referencesContent } from './components/sections/home/references.content.js';
 import { wordClassesContent } from './components/sections/methodology/word-classes.content.js';
 import { docChrome } from './components/sections/decipherment/doc.chrome.js';
+import { partALines, partBLines } from './components/sections/decipherment/part-a.js';
+import { partAContent } from './components/sections/decipherment/part-a.content.js';
 import { pick } from './i18n/messages.js';
 import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _ragContext, _allLexEntries, _positionProfile } from './mapping-data.js';
 
@@ -207,6 +209,15 @@ const _SECTIONS = [
 ];
 
 /**
+ * Part A of the system document (model-independent findings) as Markdown.
+ * The document page renders this same text.
+ * @param {'en'|'de'} [locale]
+ */
+export function generatePartAMarkdown(locale = 'de') {
+  return partALines(locale, { tbl, hapaxBlock }).join('\n');
+}
+
+/**
  * Generate the full decipherment-system document as Markdown.
  * @param {'en'|'de'} [locale]
  */
@@ -234,12 +245,25 @@ export function generateMarkdown(locale = 'de') {
   line();
 
   // ── TOC ────────────────────────────────────────────────────────
+  const PA = partAContent(locale);
   h(2, L.toc);
   line();
-  for (const item of TOC) line(`- ${item}`);
+  line(`- ${PA.partA}`);
+  for (const [i, id] of Object.keys(PA.sections).entries()) line(`  - A${i + 1}. ${PA.sections[/** @type {keyof typeof PA.sections} */ (id)]}`);
+  line(`- ${PA.partB}`);
+  for (const item of TOC) line(`  - ${item}`);
   line();
   line('---');
   line();
+
+  // ── Teil A: modellunabhängige Befunde ──────────────────────────
+  for (const l of partALines(locale, { tbl, hapaxBlock })) line(l);
+  line();
+  line('---');
+  line();
+
+  // ── Teil B: hebräisches Lesemodell ─────────────────────────────
+  for (const l of partBLines(locale)) line(l);
 
   // ── I. Zusammenfassung ─────────────────────────────────────────
   h(2, `I. ${SC.title}`);
