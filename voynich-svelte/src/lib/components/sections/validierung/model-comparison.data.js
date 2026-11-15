@@ -9,7 +9,7 @@
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -99,6 +99,7 @@ export const TEST_REGISTER = [
 	{ id: 'reversible-code-2', date: '2026-11-14', preregistered: true, hash: 'c9ac93ad', verdict: 'against' },
 	{ id: 'mechanism-test', date: '2026-11-14', preregistered: true, hash: '396fc47d', verdict: 'undecided' },
 	{ id: 'equal-size', date: '2026-11-15', preregistered: true, hash: '5c6f3afb', verdict: 'undecided' },
+	{ id: 'language-split', date: '2026-11-15', preregistered: true, hash: '9337bb3a', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */
