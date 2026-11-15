@@ -1,5 +1,5 @@
 <script>
-	import { OPEN_PROBLEMS } from './open-problems.data.js';
+	import { MANUSCRIPT_PROBLEMS, ARCHIVED_PROBLEMS } from './open-problems.data.js';
 	import { resolveOpenProblem } from '$lib/index.js';
 	import Section from '$lib/components/Section.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
@@ -8,21 +8,29 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { openProblemsContent } from './open-problems.content.js';
 
-	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
-	let { onStatus } = $props();
+	/**
+	 * `scope` picks the list: findings about the manuscript (validation page) or
+	 * the problems of the archived Hebrew reading model (archive page).
+	 * @type {{ scope?: 'manuscript'|'archive', onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }}
+	 */
+	let { scope = 'manuscript', onStatus } = $props();
 
-	/** @type {Record<string, boolean>} */
+	const archived = $derived(scope === 'archive');
+	const items = $derived(archived ? ARCHIVED_PROBLEMS : MANUSCRIPT_PROBLEMS);
+
+	/** The archive starts collapsed, the validation page opens every unresolved entry. @type {Record<string, boolean>} */
 	let openState = $state(
-		Object.fromEntries(OPEN_PROBLEMS.map(p => [p.id, p.status !== 'gelöst']))
+		Object.fromEntries([...MANUSCRIPT_PROBLEMS, ...ARCHIVED_PROBLEMS].map(p => [p.id, p.scope !== 'hebrew-model' && p.status !== 'gelöst']))
 	);
 
 	$effect(() => {
-		const open = OPEN_PROBLEMS.filter(p => p.status === 'offen').length;
+		const open = items.filter(p => p.status === 'offen').length;
 		onStatus?.({ level: 'neutral', label: `${open}`, value: open, display: `${open}` });
 	});
 
 	const locale = $derived(getLocale());
 	const C = $derived(openProblemsContent(locale));
+	const chrome = $derived(archived ? C.archived : C);
 
 	/** Working hypotheses longer than this start collapsed. */
 	const HYPOTHESIS_COLLAPSE_CHARS = 1000;
@@ -36,15 +44,15 @@
 	/** @type {string | null} */
 	let statusFilter = $state(null);
 
-	const visibleProblems = $derived(OPEN_PROBLEMS.filter((p) =>
+	const visibleProblems = $derived(items.filter((p) =>
 		(severityFilter == null || p.severity === severityFilter) && (statusFilter == null || p.status === statusFilter)));
 
 	/** Matrix axes: only values that occur, in the order of their labels. */
 	const severityAxis = $derived(Object.entries(/** @type {Record<string, string>} */ (C.severityShort))
-		.filter(([key]) => OPEN_PROBLEMS.some((p) => p.severity === key))
+		.filter(([key]) => items.some((p) => p.severity === key))
 		.map(([key, label]) => ({ key, label })));
 	const statusAxis = $derived(Object.entries(statusLabels)
-		.filter(([key]) => OPEN_PROBLEMS.some((p) => p.status === key))
+		.filter(([key]) => items.some((p) => p.status === key))
 		.map(([key, label]) => ({ key, label })));
 
 	/** @param {string} id */
@@ -54,16 +62,18 @@
 </script>
 
 <Section id="open-problems">
-	<h2>{C.title}</h2>
-	<p>{C.intro}</p>
+	<h2>{chrome.title}</h2>
+	<p>{chrome.intro}</p>
 
 	<div class="open-problems">
-		<InfoCard tone="red" title={C.auditNote.title} class="audit-note">
-			<p>{@html C.auditNote.textHtml}</p>
-		</InfoCard>
+		{#if archived}
+			<InfoCard tone="red" title={C.archived.auditNote.title} class="audit-note">
+				<p>{@html C.archived.auditNote.textHtml}</p>
+			</InfoCard>
+		{/if}
 
 		<ProblemMatrix
-			items={OPEN_PROBLEMS}
+			items={items}
 			severities={severityAxis}
 			statuses={statusAxis}
 			bind:severity={severityFilter}
@@ -72,7 +82,7 @@
 		/>
 
 		<p class="filter-state" aria-live="polite">
-			{C.matrix.showing(visibleProblems.length, OPEN_PROBLEMS.length)}
+			{C.matrix.showing(visibleProblems.length, items.length)}
 			{#if severityFilter != null || statusFilter != null}
 				<button type="button" class="filter-reset" onclick={() => { severityFilter = null; statusFilter = null; }}>{C.matrix.showAll}</button>
 			{/if}

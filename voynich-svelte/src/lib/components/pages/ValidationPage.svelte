@@ -26,7 +26,7 @@
 	import { op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
 	import { releaseCut, releaseGibberish, gibberishHeadlineRate } from '$lib/components/sections/validierung/protocol.cache.js';
 	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
-	import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
+	import { MANUSCRIPT_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 	import { MODELS } from '$lib/components/sections/validierung/model-comparison.data.js';
 	import { WORD_LENGTH_CONTENT } from '$lib/components/sections/validierung/word-length.content.js';
 	import { SLOT_GRAMMAR_CONTENT } from '$lib/components/sections/validierung/slot-grammar.content.js';
@@ -65,7 +65,7 @@
 		const gibberishRate = gibberishHeadlineRate(releaseGibberish(LEXICON));
 		const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
 		const edge = Number(STATS.edgeMergeCandidates);
-		const open = OPEN_PROBLEMS.filter((p) => p.status === 'offen').length;
+		const open = MANUSCRIPT_PROBLEMS.filter((p) => p.status === 'offen').length;
 		const models = MODELS.length - 1;
 		const hapaxShare = /** @type {number} */ (MODELS[0].values.hapax);
 

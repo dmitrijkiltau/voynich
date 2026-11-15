@@ -2,7 +2,7 @@
   import { getLocale } from '$lib/i18n/locale.svelte.js';
   import Section from '$lib/components/Section.svelte';
   import InfoCard from '$lib/components/InfoCard.svelte';
-  import { OPEN_PROBLEMS, localizedProblem } from '$lib/components/sections/validierung/open-problems.data.js';
+  import { MANUSCRIPT_PROBLEMS, localizedProblem } from '$lib/components/sections/validierung/open-problems.data.js';
   import { openProblemsContent } from '$lib/components/sections/validierung/open-problems.content.js';
   import { openProblemsTeaserContent } from './open-problems-teaser.content.js';
 
@@ -14,7 +14,7 @@
   const labels = $derived(openProblemsContent(locale));
 
   /** Most severe problems that are still open, in data-file order. */
-  const problems = OPEN_PROBLEMS
+  const problems = MANUSCRIPT_PROBLEMS
     .filter((p) => p.severity === 'hoch' && p.status === 'offen')
     .slice(0, TEASER_COUNT);
 </script>

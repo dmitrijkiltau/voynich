@@ -4,6 +4,7 @@
 	import PageShell from '$lib/components/PageShell.svelte';
 	import Section from '$lib/components/Section.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
+	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import { archiveContent } from '$lib/components/sections/archive/archive.content.js';
 
 	const C = $derived(archiveContent(getLocale()));
@@ -38,6 +39,8 @@
 		<p>{C.why}</p>
 		<p><a href={C.whyLink}>{C.whyLinkLabel}</a></p>
 	</Section>
+
+	<OpenProblemsSection scope="archive" />
 </PageShell>
 
 <style>

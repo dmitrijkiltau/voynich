@@ -8,7 +8,7 @@ import { COMPARISON, CONCLUSION } from './components/sections/grammar/language-c
 import { FOLIOS } from './components/sections/folios/language-a.meta.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';
 import { deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
-import { OPEN_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
+import { MANUSCRIPT_PROBLEMS, localizedProblem } from './components/sections/validierung/open-problems.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, FOLIO_LANG, FOLIO_IDS, WORD_INDEX, buildFolioRangeStr,
          citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios,
          R8_AUGE_TOKENS, countBankClusterOccurrences } from './components/sections/lexicon/lexicon.meta.js';
@@ -278,7 +278,7 @@ export const STATS = {
   foliosAnalyzed: _folioTotals.totalDone + _folioTotals.totalConfirmed,
   foliosTotal: _folioTotals.totalAnalyzable,
   folioCoverage: Math.round(_folioTotals.pctAnalyzed),
-  openProblemsCount: OPEN_PROBLEMS.length,
+  openProblemsCount: MANUSCRIPT_PROBLEMS.length,
 };
 
 /** @param {'en'|'de'} [_locale] @returns {string} */

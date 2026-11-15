@@ -5,11 +5,15 @@
  */
 export const OPEN_PROBLEMS_CONTENT = {
   de: {
-    title: 'Offene Probleme und ungelöste Widersprüche',
-    intro: 'Ehrliche Dokumentation der statistischen Anomalien und methodischen Grenzen, die das System nicht erklärt. Eingeführt in v7.5.',
-    auditNote: {
-      title: 'Methodischer Vorbehalt',
-      textHtml: 'Das hebräische Lesemodell ist <strong>eines von mehreren Modellen</strong> und in seiner jetzigen Form nicht gestützt: Seine Lesungen unterscheiden das Manuskript bisher nicht von sinnfreien Kontrolltexten (OP15). Die folgenden Probleme bleiben sichtbar, auch wenn sie gegen das Modell sprechen. Interne Kohärenz beweist keine externe Gültigkeit.',
+    title: 'Offene Probleme',
+    intro: 'Befunde am Manuskript, die bisher kein getestetes Modell erklärt.',
+    archived: {
+      title: 'Probleme des archivierten Modells',
+      intro: 'Offene und abgeschlossene Probleme des hebräischen Lesemodells. Sie bleiben als Dokumentation erhalten und werden nicht weiterbearbeitet.',
+      auditNote: {
+        title: 'Methodischer Vorbehalt',
+        textHtml: 'Das hebräische Lesemodell ist <strong>eines von mehreren Modellen</strong> und in seiner jetzigen Form nicht gestützt: Seine Lesungen unterscheiden das Manuskript bisher nicht von sinnfreien Kontrolltexten (OP15). Die Probleme bleiben sichtbar, auch wenn sie gegen das Modell sprechen. Interne Kohärenz beweist keine externe Gültigkeit.',
+      },
     },
     workingHypothesisLabel: 'Arbeitshypothese:',
     matrix: {
@@ -52,11 +56,15 @@ export const OPEN_PROBLEMS_CONTENT = {
       '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das Entzifferungssystem-Dokument ist als Markdown-Export zugänglich.</p>',
   },
   en: {
-    title: 'Open problems and unresolved contradictions',
-    intro: 'Honest documentation of the statistical anomalies and methodological limits that the system does not explain. Introduced in v7.5.',
-    auditNote: {
-      title: 'Methodological caveat',
-      textHtml: 'The Hebrew reading model is <strong>one of several models</strong> and is unsupported in its current form: so far its readings do not tell the manuscript apart from meaningless control texts (OP15). The following problems remain visible even where they count against the model. Internal coherence does not prove external validity.',
+    title: 'Open problems',
+    intro: 'Findings about the manuscript that no tested model explains so far.',
+    archived: {
+      title: 'Problems of the archived model',
+      intro: 'Open and closed problems of the Hebrew reading model. They remain as documentation and are no longer worked on.',
+      auditNote: {
+        title: 'Methodological caveat',
+        textHtml: 'The Hebrew reading model is <strong>one of several models</strong> and is unsupported in its current form: so far its readings do not tell the manuscript apart from meaningless control texts (OP15). The problems remain visible even where they count against the model. Internal coherence does not prove external validity.',
+      },
     },
     workingHypothesisLabel: 'Working hypothesis:',
     matrix: {
