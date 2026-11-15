@@ -82,3 +82,7 @@ Differences are first group minus second group; p is two-sided against the folio
 **Prediction check.** Right: herbal H2 not distinguishable; `B_subject` both metrics p ≤ 0.05 with share ≥ 0.5; `A_subject` H2 p > 0.05; overall reading. Missed: herbal positional binding p was 0.0477, just below the predicted range of 0.05 to 0.2.
 
 **Reading.** The H2 difference between Languages A and B follows the subject: herbal pages of both classes are close to each other, and biological pages of B are far from B's herbal pages. Positional binding follows the subject partly: about half of the difference remains inside herbal, at the edge of significance. Whether that rest belongs to the class or to the scribe cannot be decided here: inside herbal, A is hand 1 and B is hand 2 and 5.
+
+## 9. The hand confound cannot be tested with this data
+
+The only contrasts with class and subject fixed and the hand varied are small: Language A herbal, hand 1 against hand 4 (593 tokens), and Language B herbal, hand 2 against hand 5 (555 tokens). A null-only check (`hand_power_check.py`, N = 500, 600 permutations, no observed hand difference computed) gives a 95th percentile of |difference| of 0.217 bit (A) and 0.119 bit (B) for H2, and 0.109 and 0.080 for positional binding. The residual inside herbal is 0.034 bit and 0.040. A hand test would therefore not resolve it, and none was registered. Telling language class from scribe needs pages of one class written by different hands in the same subject with several thousand tokens each, which the folio metadata does not contain.
