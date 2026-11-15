@@ -1,4 +1,4 @@
-# Voynich consensus export · API 9.14.0 · 2026-11-01
+# Voynich consensus export · API 9.16.0 · 2026-11-15
 # locus<TAB>tokens; token = word[?][:agreed/total][!][-|=|{plant}]
 # ? uncertain · :a/t transcriber layers reading the word · ! not citable (no strict majority) · - line end · = paragraph end
 f1r.P1.1	fachys:3/5 ykal:5/5 ar:5/5 ataiin:3/5 shol:5/5 shory:5/5 cthres?:2/5! y:4/5 kor:4/5 sholdy?:4/5-

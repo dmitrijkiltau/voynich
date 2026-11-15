@@ -17,10 +17,10 @@ separable.
 3. **Observation before interpretation.** Interpretation goes in its own labelled section, never into a coded
    field.
 4. **Image and text stay independent.** Image coding is blind to the text: no EVA, no transcription, no
-   `analysis` or `iconographic` fields of any folio JSON file, no botanical identifications. Text measures are
-   computed by script without the image coding. Existing `analysis` and `iconographic` fields were written with
-   the text and the Hebrew model in view; they are not independent evidence and are not used as coding input or
-   test variables.
+   botanical identification, none of the archived-model files of section 1. Text measures are computed by
+   script without the image coding. Earlier folio descriptions and identifications (including the Petersen
+   reference) were made with the text and the Hebrew model in view; they are not independent evidence and are
+   never coding input or test variables.
 5. **Closed vocabularies.** Use only listed values. Undecidable from the image: `unclear`, never a guess. Omit a
    variable only if its module does not apply. No placeholders (`.`, `?`, `n/a`, empty values).
 6. **Controls and null bounds.** Every number is reported next to its controls (label shuffle over folios,
@@ -42,17 +42,43 @@ separable.
 
 ## 1. Materials
 
+**Project knowledge** (for code: `/mnt/project`)
+
 | File | Content | Use |
 |---|---|---|
 | `voynich_konsens.tsv` | one line per locus, consensus tokens `word[?][:agreed/total][!][-\|=\|{plant}]`: `?` uncertain, `!` not citable, `-` line end, `=` paragraph end, `{plant}` plant marker. The header gives data version and export date | text measures, folio order |
 | `voynich_layers_*.tsv` | raw EVA lines of all transcriber layers, `folio.locus;siglen<TAB>line` | transcription noise |
 | `voynich_folio_meta.json` | per folio: `languageClass`, `writerHand`, `subject`, `quire`, `bifolio`, `colors`, `scanUrl` | strata, confounds; read only |
-| `fXXX.jpg` | page images (not all folios) | image coding |
-| `scanUrl` | Yale IIIF image; crop by replacing the first `full` with a region, e.g. `pct:25,25,50,50` | image coding, if the network is reachable |
-| `folio_crop.py` | crops of local images (needs Pillow) | image coding |
-| `corpus_grep.py`, `extract_tokens.py`, `hapax_by_transcriptor.py`, `neighbor_selfsim.py`, `selftest_local.py` | corpus counts; need `stolfi.py` and the layer files alongside | text measures |
+| `reference_corpora.tar.gz` | natural-language reference texts (Hebrew, Aramaic, Arabic, Italian, Latin, Greek, Hawaiian) and a Naibbe ciphertext | tracks C and D |
+| `voynich_lexicon.json`, `voynich_model_snapshot_*.json`, `voynich_petersenref.html`, part B of `voynich-entzifferungssystem-*.md` | **archived Hebrew reading model and plant identifications** | never evidence; not opened in track A; elsewhere only to check a claim someone cites |
 
-Quote counts as `Source: consensus file, export date`. Code only folios whose image was actually viewed.
+Part A of `voynich-entzifferungssystem-*.md` (model-independent) describes the state of the project and the open
+problems and may be read in tracks B to E.
+
+**Attached to the conversation** (for code: `/mnt/user-data/uploads`)
+
+| File | Content | Use |
+|---|---|---|
+| `fXXX.jpg` | page images of the folios to code | track A. Fallback: `scanUrl` (Yale IIIF; crop by replacing the first `full` with a region, e.g. `pct:25,25,50,50`) |
+| audit tools (`corpus_grep.py`, `extract_tokens.py`, `folio_crop.py`, `stolfi.py`, ... with their `README.md`) | corpus counts and image crops | tracks A and B |
+| `validation_scripts.tar.gz` | test packages (`hypothesis_tests/<name>/`) and the entropy, Zipf, slot and word-length toolkits | tracks C and D |
+
+If a needed file is not there, say so and stop that step; do not substitute another source. If a tool fails,
+report the failure; do not continue as if it had worked. Quote counts as `Source: consensus file, export date`.
+Code only folios whose image was actually viewed.
+
+**Setup for tracks C and D.** The test packages expect this layout:
+
+```bash
+mkdir -p work/scripts work/workfiles
+tar xzf /mnt/user-data/uploads/validation_scripts.tar.gz -C work/scripts
+cp /mnt/project/voynich_konsens.tsv /mnt/project/voynich_layers_*.tsv /mnt/project/voynich_folio_meta.json work/workfiles/
+tar xzf /mnt/project/reference_corpora.tar.gz -C work    # must yield work/reference_corpora/
+```
+
+Existing packages are finished: each is locked by its `result.json` and pinned by hash to the data export it ran
+on. Read them as worked examples (`hypothesis_tests/language_split_test/`, `equal_size_test/`); do not rerun or
+edit them.
 
 ---
 
@@ -62,8 +88,8 @@ Quote counts as `Source: consensus file, export date`. Code only folios whose im
 |---|---|---|
 | **A** Image coding | What is drawn, in closed vocabulary? | coder batch files (3) |
 | **B** Text measurement | What does the text do, by script? | numbers with controls (4) |
-| **C** Coupling test | Does the text vary with what is drawn, beyond subject, class, hand, quire? | design, scripts, result (5) |
-| **D** Model test | Does a model reproduce the manuscript better than the controls? | design and scripts (6) |
+| **C** Coupling test | Does the text vary with what is drawn, beyond subject, class, hand, quire? | test package (5) |
+| **D** Model test | Does a model reproduce the manuscript better than the controls? | test package (6) |
 | **E** Problem report | Which open problem changes status? | OP update block (7) |
 
 C needs A frozen and the B script frozen; A and B run in separate sessions or in strict sequence.
@@ -74,7 +100,9 @@ C needs A frozen and the B script frozen; A and B run in separate sessions or in
 
 ### 3.1 Procedure
 
-1. Work from the image only; state `blind: confirmed` in every sheet. Do not try to read the script on the page.
+1. Work from the attached image only; state `blind: confirmed` in every sheet. Do not try to read the script on
+   the page. If archived-model material or an identification of the folio came into view, write
+   `blind: broken` and say what was seen.
 2. Code in the order of 3.5. Its first 5 folios are the pilot.
 3. Two independent runs per folio (`C1`, `C2`) that never see each other's sheets. AI runs are independent only
    in separate conversations; state model and run. A human coder on at least 20 % of the folios is recommended.
@@ -207,7 +235,7 @@ f95r1 f8r f35r f49r f24r f95v1 f23v
 
 Prerequisites: adjudicated batches frozen and hashed, kappa table, measure chosen (4.3).
 
-### 5.1 Design file `<name>_DESIGN.md`
+### 5.1 Design file `DESIGN.md`
 
 ```text
 # <Title>: frozen test design
@@ -232,9 +260,10 @@ Disclosure: smoke runs and any values seen before the run
    smoothing; the Markov-2 control text carrying the real labels is a second null.
 3. **Power first:** report the null's 95 % bound for the available groups. If it is not clearly below the
    effect that would matter, do not register; report that as the finding (as for the hand contrast in rule 7).
-4. **Freeze and run once:** `<name>_freeze.py` writes `<name>_design.json` and its SHA-256 and pins hashes of
-   code, consensus file and coder batches; `<name>_run_test.py` verifies them first and refuses to run if
-   `<name>_result.json` exists.
+4. **Freeze and run once:** a new package `hypothesis_tests/<name>/` built like the existing ones: `freeze.py`
+   writes `frozen/design.json` and `frozen/design.sha256` and pins the hashes of code, consensus file, coder
+   batches and corpora; `run_test.py` verifies them first (`--verify-only`) and refuses to run if `result.json`
+   exists.
 5. **Sizes:** at least 10 folios per value of the primary variable after merging rare values; merging rules are
    written before the text measure is joined.
 6. **Multiplicity:** one primary variable and one measure.
@@ -243,11 +272,12 @@ Disclosure: smoke runs and any values seen before the run
 
 ## 6. Track D: model tests
 
-Requires natural-language reference texts and cipher tables uploaded by the maintainer; otherwise deliver the
-design (5.1) only. Fixed comparison: six statistics (H1, H2, positional binding, Zipf alpha, hapax share, mean
-word length), controls Markov-2 and Naibbe ciphertext, equal token count and window type for all texts, shorter
-texts left out and listed. The Zipf fit uses ranks 1 to 1000 over types with frequency of at least 2. Verdict for
-the Hebrew reading model: `against` or `undecided`.
+A package as in 5.2.4, with the design of 5.1. Fixed comparison: six statistics (H1, H2, positional binding,
+Zipf alpha, hapax share, mean word length; `hypothesis_tests/naibbe_cipher_test/metrics.py`), controls Markov-2
+and Naibbe ciphertext (tables in `hypothesis_tests/mechanism_test/inputs/`), equal token count and window type
+for all texts, shorter texts left out and listed. The Zipf fit uses ranks 1 to 1000 over types with frequency of
+at least 2; do not use a re-implemented fit on small corpora. Verdict for the Hebrew reading model: `against` or
+`undecided`.
 
 ---
 
@@ -275,10 +305,10 @@ version; a result belonging to an existing problem does not create a new one. Al
 |---|---|
 | A | `<coder>_batch<nn>.yaml` (`C1_`, `C2_`, `ADJ_`, up to 10 sheets each as YAML documents), vocabulary change log if any |
 | B | script, its output, SHA-256 of both |
-| C, D | `<name>_DESIGN.md`, `<name>_freeze.py`, `<name>_run_test.py`, `<name>_design.json`, `<name>_design.sha256`, later `<name>_result.json` |
+| C, D | `<name>.tar.gz` with the package folder: `DESIGN.md`, `freeze.py`, `run_test.py`, `frozen/`, and `result.json` after the run |
 | E | the OP block |
 
-Every audit ends with a report:
+Every audit ends with a report as a Markdown file `<track>_<short-title>_report.md`:
 
 ```markdown
 # Audit report: <short title>
