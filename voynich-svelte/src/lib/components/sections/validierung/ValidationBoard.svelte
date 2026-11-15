@@ -10,6 +10,7 @@
 	 * @property {import('./validation.data.js').ValidationStatus} status
 	 * @property {string} caption - what the headline value measures
 	 * @property {string} source - where the value comes from (live run, snapshot, …)
+	 * @property {boolean} [archived] - the check tests the archived Hebrew reading model
 	 * @property {import('./validation.data.js').ThresholdScale} [scale]
 	 *
 	 * @typedef {{ id: string, label: string, items: BoardItem[] }} BoardGroup
@@ -46,12 +47,16 @@
 							{#if compact}
 								<span class="vb-dot" aria-hidden="true"></span>
 								<span class="vb-name">{item.label}</span>
+								{#if item.archived}
+									<span class="vb-tag" title={tt('val.archived.tag')}>{tt('val.archived.short')}</span>
+								{/if}
 								<span class="vb-row-value">{item.status.display ?? item.status.label}</span>
 							{:else}
 								<span class="vb-head">
 									<span class="vb-name">{item.label}</span>
 									<span class="vb-badge">{item.status.label}</span>
 								</span>
+								{#if item.archived}<span class="vb-tag">{tt('val.archived.tag')}</span>{/if}
 								<span class="vb-value">{item.status.display ?? '—'}</span>
 								<span class="vb-caption">{item.caption}</span>
 								<span class="vb-foot">
@@ -180,6 +185,24 @@
 			color: var(--dark-text-dim);
 			white-space: nowrap;
 			text-overflow: ellipsis;
+		}
+	}
+
+	/* Marks the checks that test the archived Hebrew reading model. */
+	.vb-tag {
+		flex-shrink: 0;
+		font-family: var(--font-smallcaps);
+		font-size: var(--text-2xs);
+		letter-spacing: .08em;
+		text-transform: uppercase;
+		color: var(--dark-text-mid);
+
+		.vb--compact & {
+			padding: .05rem .4rem;
+			border: 1px solid var(--dark-border);
+			border-radius: var(--radius-full);
+			color: var(--dark-text-dim);
+			white-space: nowrap;
 		}
 	}
 

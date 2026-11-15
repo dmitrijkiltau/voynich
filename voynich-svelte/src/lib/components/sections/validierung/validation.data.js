@@ -241,6 +241,12 @@ export const CHECK_GROUPS = [
 	{ id: 'problems', checks: ['open-problems'] },
 ];
 
+/**
+ * Checks that test the archived Hebrew reading model (their results stay visible,
+ * framed as tests of that model). The remaining checks are model-independent.
+ */
+export const ARCHIVED_CHECKS = ['backwards-test', 'cut', 'gibberish', 'segmentation', 'edge-check'];
+
 /** Scale shown on the overview tile, for checks with a numeric criterion. @type {Record<string, ThresholdScale>} */
 export const CHECK_SCALES = {
 	cut: THRESHOLDS.cut,

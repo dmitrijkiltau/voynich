@@ -1,5 +1,5 @@
-# Voynich Manuscript Research Framework
-**Version 9.15.0 · November 2026**
+# Systemdokument
+**Version 9.16.0 · November 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -14,7 +14,7 @@ Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93
   - A4. Randglyphen (OP-A)
   - A5. Hapax-Check (OP16)
   - A6. Bildbeschreibungen
-- Teil B: Das hebräische Lesemodell
+- Teil B: Archiviertes hebräisches Lesemodell, Status: nicht gestützt
   - I. Zusammenfassung
   - II. Methodik
   - III. Zeichenmapping
@@ -183,7 +183,7 @@ Beschreibende Befunde der Bildanalyse an 86 Folios mit Bildabgleich. Sie sind un
 
 ---
 
-# Teil B: Das hebräische Lesemodell
+# Teil B: Archiviertes hebräisches Lesemodell, Status: nicht gestützt
 
 Teil B dokumentiert das hebräische Lesemodell: Zeichenzuordnung, Lexikon, Grammatik, Rückwärtstest. Status: Die Lesungen haben die Kontrolltests bisher nicht bestanden. Teil B beschreibt das Modell und belegt es nicht.
 
@@ -193,24 +193,17 @@ Dieses Dokument fasst das hebräische Lesemodell zusammen, eines von mehreren Mo
 
 Das Modell: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst, verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer; die Texte folgen dem Schema eines hippokratisch-mittelalterlichen Medizintraktats (Diagnose → Symptombeschreibung → Therapieindikation → Prognose). Stand: Die Lesungen unterscheiden das Manuskript bisher nicht von sinnfreien Kontrolltexten, und die Zeichenzuordnung erzeugt aus hebräischem Text keine Voynich-Statistik. Das Modell gilt daher in seiner jetzigen Form als nicht gestützt.
 
-**Korrekturen in v9.15.0:**
+**Korrekturen in v9.16.0:**
 
-- Rückwärtstest: Nullrate ergänzt (zufällige Unigramm- und Markov-2-Strings gleicher Länge, Seed 42); Trefferquoten gelten nur als Beleg, wenn sie die Nullrate um mindestens 5 Prozentpunkte übertreffen
-- Jede Kennzahl neben ihren Kontrollen: CUT-Exklusivität und Gibberish-FP-Rate auf Markov-2 und Naibbe im Systemdokument, Urteil „Beschreibung, kein Beleg“, wenn das Manuskript nicht trennt
-- Zwei Achsen im Lexikon: Sterne messen die Belegdichte des Tokens, der Lesungsstatus der hebräischen Glosse wird getrennt geführt (alle Einträge: ungetestet); Einzelbelege (Hapax) als eigene Klasse markiert
-- Gibberish-Test: Abbruchschwelle gilt je Lauf; mehr als 20 % der Läufe über 15 % lassen das Protokoll durchfallen (Seed 42: 3 von 10)
-- OP-A zurückgeführt: R3 und R4 (y-/t- als Imperfekt-Präfixe) auf Kandidaten ★★ herabgestuft, Präfixe y-, t-, p- in der Grammatiktabelle auf ★★
-- R6 und R17 (sheol/shol am Zeilenende) auf Kandidaten ★★ herabgestuft: Korpuszählung ergibt 4 % am Phrasenende (alle Tokens 14 %), nicht über 85 %
-- CUT-Release-Lauf mit N=2000 (Seed 42): Systemdokument und OP5 zitieren dieselbe Stichprobe, mindestens 1000 analysierbare Tokens
-- Systemdokument: Kernbefunde, Mapping-Einleitung, Lexikonüberschrift, Entropie-Befund, Scheol-Statistik (live gezählt) und Einleitung der offenen Probleme an den Stand der Kontrolltests angepasst; Regelstatus „belegt“ statt „validiert“
-- Neuer Check „Hapax“ in der Validierung (OP16): Hapax-Anteil in Labels und am Absatzanfang gegen Positions-Shuffle, Abstand zu häufigen Typen gegen Markov-2-Kontrolle, Galerie der Namenskandidaten und Tabelle aller Hapaxe in der Voynich-Schrift; dazu der Endpunkt /api/hapax
-- Lexikon-Einzelbelege im Fließtext: nächster häufiger Typ im Eintrag, wenn die Form ihn eindeutig bestimmt (Editierabstand 1 bis 2); Prüfung gegen Markov-2-Kontrolle
-- Automatische Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse (20 Läufe): R15, R19 und R52a trennen, R6 und R9 liegen unter der Kontrolle, die übrigen neun Muster sind Beschreibung, kein Beleg; Anzeige auf der Regelseite und im Systemdokument
-- OP-A-Normalisierung als opt-in Vorstufe der Segmentierung (/api/segmentation?normalize=true): 54 Randallograph-Formen, 1,89 % der Tokens, gegen 0 bis 2 Formen in Markov-2-Text; Übereinstimmung der Segmentierung mit der Grammatiktabelle 100 auf 95,7 %, ohne Trennung vom Kontrolltext
-- Lexikontexte an die Zeilenende-Zählung angepasst: „Zeilenabschluss häufig“ (ar) und „Scheol-Block“ (sheeol, chotchy) entfernt, Positionsanteile als Hinweis; R6-Marker im Übersetzer als Kandidat gekennzeichnet
-- Folio-Felder „Inhalt“ und „Pharmakologie“ (setzen eine Lesung voraus) in der App ausgeblendet: Register, Vorschau, Bildbetrachter, Bifolio-Ansicht und Folio-Markdown zeigen die botanische Bestimmung statt des Inhaltslabels
-- Systemdokument zweigeteilt: Teil A (modellunabhängig: Modellvergleich, Entropie, Positionsbindung, Randglyphen, Hapax-Check, Bildbeschreibungen) vor Teil B (hebräisches Lesemodell mit Status); Seite und Markdown-Export aus derselben Quelle
-- Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen
+- Systemdokument zweigeteilt: Teil A modellunabhängig, Teil B archiviertes hebräisches Lesemodell (Status: nicht gestützt); Seite und Markdown aus derselben Quelle
+- Validierung: Tests des archivierten Modells in Übersicht und Seitenleiste markiert, Untertitel und Fußzeile angepasst
+- llms.txt: Projektrahmen, Abschnitt „Archiviertes Modell“, neue Statistik; Folio-Links repariert
+- Neuer Check „Hapax“ (OP16) mit Kontrollen und Endpunkt /api/hapax
+- Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse auf Regelseite und im Systemdokument
+- OP-A-Normalisierung als optionale Vorstufe der Segmentierung (/api/segmentation?normalize=true)
+- Lexikon: nächster häufiger Typ bei Einzelbelegen, Kontexte an die Zeilenende-Zählung angepasst
+- Folio-Felder „Inhalt“ und „Pharmakologie“ ausgeblendet, stattdessen botanische Bestimmung
+- Modell-Snapshot mit Prüfsumme und Hapax-Anteil je Transkriptor-Layer in Arbeitsdateien und Audit-Werkzeugen
 
 ### Kernbefunde
 
@@ -523,7 +516,7 @@ Positionell determiniertes Konsonanten- und Vokalmarker-Alphabet des Lesemodells
 
 **R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch), ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker), ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert: alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.
 
-## IV. Lexikon des Lesemodells (549 Einträge)
+## IV. Lexikon des archivierten Modells (549 Einträge)
 
 Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-Kandidaten. Die Sterne messen die Belegdichte des Tokens im Korpus (Folios mit Mehrheitskonsens), nicht die Richtigkeit der Lesung. Der Lesungsstatus wird getrennt geführt und ist für alle Einträge „ungetestet“: Keine Glosse hat bisher einen Kontrolltest bestanden (OP15). Einträge mit genau einem Korpusbeleg sind als Einzelbeleg markiert und zählen in keiner Kennzahl.
 
@@ -12867,7 +12860,7 @@ Verteilung von sheol und shol über die Zeilenpositionen, live aus dem Konsensko
 
 ---
 
-Voynich Manuscript Research Framework · Version 9.15.0 · November 2026
-Lexikon: 419 Einträge · Grammatikregeln: 60 · Rückwärtstest: Typ I: 10/10 (100%) · Typ II: 34/37 (92%)
+Systemdokument · Version 9.16.0 · November 2026
+Archiviertes Modell: Lexikon 419 Einträge · Grammatikregeln 60 · Rückwärtstest Typ I: 10/10 (100%) · Typ II: 34/37 (92%)
 
-_Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein._
+_Dieses Dokument ist ein Forschungshilfsmittel. Teil A beschreibt Korpus und Text unabhängig von jedem Modell. Teil B dokumentiert ein archiviertes Modell, dessen Lesungen die Kontrolltests nicht bestanden haben; sie sind kein Beleg._

@@ -475,8 +475,8 @@ export const MESSAGES = {
 	},
 	'page.validation.kicker': { en: 'Empirical validation', de: 'Empirische Validierung' },
 	'page.validation.subtitle': {
-		en: 'Model comparison · Backtest · CUT test · Edge check · Gibberish test · Word length · Entropy · Zipf · Open problems',
-		de: 'Modellvergleich · Rückwärtstest · CUT-Test · Edge-Check · Gibberish-Test · Wortlänge · Entropie · Zipf · Offene Probleme',
+		en: 'Model comparison · Word length · Slot grammar · Entropy · Zipf · Hapax · Open problems · Tests of the archived model: backwards test, CUT, gibberish, segmentation, edge check',
+		de: 'Modellvergleich · Wortlänge · Slot-Grammatik · Entropie · Zipf · Hapax · Offene Probleme · Tests des archivierten Modells: Rückwärtstest, CUT, Gibberish, Segmentierung, Edge-Check',
 	},
 	'page.folios.title': { en: 'Folio register', de: 'Folio-Register' },
 	'page.folios.desc': {
@@ -553,8 +553,8 @@ export const MESSAGES = {
 	'val.status.fail': { en: 'Critical', de: 'Kritisch' },
 	'val.status.pending': { en: '…', de: '…' },
 	'val.overview.intro': {
-		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The checks after it test the Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” there means internal consistency, not that a reading beats the controls. That question is answered by the model comparison.',
-		de: 'Der Modellvergleich stellt konkurrierende Erklärungen des Manuskripts nebeneinander, gemessen mit denselben Kennzahlen. Die Prüfungen danach testen das hebräische Lesemodell gegen das Manuskript, Kontrollkorpora und die eigene Grammatik; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar. „Ziel erreicht“ zeigt dort innere Stimmigkeit, nicht, dass eine Lesung die Kontrollen schlägt. Diese Frage beantwortet der Modellvergleich.',
+		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The checks marked “archived model” test the archived Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” there means internal consistency, not that a reading beats the controls. That question is answered by the model comparison.',
+		de: 'Der Modellvergleich stellt konkurrierende Erklärungen des Manuskripts nebeneinander, gemessen mit denselben Kennzahlen. Die als „archiviertes Modell“ markierten Prüfungen testen das archivierte hebräische Lesemodell gegen das Manuskript, Kontrollkorpora und die eigene Grammatik; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar. „Ziel erreicht“ zeigt dort innere Stimmigkeit, nicht, dass eine Lesung die Kontrollen schlägt. Diese Frage beantwortet der Modellvergleich.',
 	},
 	'val.overview.checksLabel': { en: 'checks', de: 'Prüfungen' },
 	'val.overview.legendTitle': { en: 'Status legend', de: 'Status-Legende' },
@@ -574,7 +574,12 @@ export const MESSAGES = {
 		en: 'Reference data or a candidate count, no pass/fail criterion.',
 		de: 'Referenzdaten oder Kandidatenzahl, kein Bestehen-Kriterium.',
 	},
-	'val.overview.subtitle': { en: '{count} falsification checks', de: '{count} Falsifikationsprüfungen' },
+	'val.overview.subtitle': {
+		en: '{count} checks, {archived} of them tests of the archived model',
+		de: '{count} Prüfungen, davon {archived} Tests des archivierten Modells',
+	},
+	'val.archived.tag': { en: 'Test of the archived model', de: 'Test des archivierten Modells' },
+	'val.archived.short': { en: 'archived model', de: 'archiviertes Modell' },
 	'val.pager.position': { en: 'Check {n} of {total}', de: 'Prüfung {n} von {total}' },
 	'val.board.label': { en: 'Validation checks', de: 'Validierungsprüfungen' },
 	'val.group.models': { en: 'Model comparison', de: 'Modellvergleich' },
@@ -658,14 +663,14 @@ export const MESSAGES = {
 	'cookie.ariaIcon': { en: 'Cookie settings', de: 'Cookie-Einstellungen' },
 
 	// ── Decipherment-system document ─────────────────────────────
-	'doc.title': { en: 'Research framework document v{v}', de: 'Research-Framework-Dokument v{v}' },
-	'doc.heading': { en: 'Voynich Manuscript Research Framework', de: 'Voynich Manuscript Research Framework' },
+	'doc.title': { en: 'System document v{v}', de: 'Systemdokument v{v}' },
+	'doc.heading': { en: 'System document', de: 'Systemdokument' },
 	'doc.meta.eva': { en: 'Version {v} · {date}', de: 'Version {v} · {date}' },
 	'doc.meta.folios': { en: 'Languages A & B · Folios {folios}', de: 'Sprachen A & B · Folios {folios}' },
 	'doc.toc': { en: 'Table of contents', de: 'Inhaltsangabe' },
 	'doc.sec.abstract': { en: 'Summary', de: 'Zusammenfassung' },
 	'doc.sec.mapping': { en: 'Character mapping EVA → Hebrew', de: 'Zeichenmapping EVA → Hebräisch' },
-	'doc.sec.lexicon': { en: 'Confirmed lexicon ({n} entries)', de: 'Bestätigtes Lexikon ({n} Einträge)' },
+	'doc.sec.lexicon': { en: 'Lexicon of the archived model ({n} entries)', de: 'Lexikon des archivierten Modells ({n} Einträge)' },
 	'doc.sec.grammar': { en: 'Grammar: prefixes, suffixes & schemata', de: 'Grammatik: Präfixe, Suffixe & Schemata' },
 	'doc.sec.rules': { en: 'Grammar rules', de: 'Grammatikregeln' },
 	'doc.sec.backtest': { en: 'Backtest statistics', de: 'Rückwärtstest-Statistik' },
@@ -677,8 +682,8 @@ export const MESSAGES = {
 	'doc.sec.openProblems': { en: 'Open problems and unresolved contradictions', de: 'Offene Probleme und ungelöste Widersprüche' },
 	'doc.keyFindings': { en: 'Key findings', de: 'Kernbefunde' },
 	'doc.footer.note': {
-		en: 'This document is a research aid. All translations are hypotheses and are open to falsification.',
-		de: 'Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.',
+		en: 'This document is a research aid. Part A describes corpus and text independent of any model. Part B documents an archived model whose readings did not pass the control tests; they are not evidence.',
+		de: 'Dieses Dokument ist ein Forschungshilfsmittel. Teil A beschreibt Korpus und Text unabhängig von jedem Modell. Teil B dokumentiert ein archiviertes Modell, dessen Lesungen die Kontrolltests nicht bestanden haben; sie sind kein Beleg.',
 	},
 };
 

@@ -198,68 +198,40 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Rückwärtstest: Nullrate ergänzt (zufällige Unigramm- und Markov-2-Strings gleicher Länge, Seed 42); Trefferquoten gelten nur als Beleg, wenn sie die Nullrate um mindestens 5 Prozentpunkte übertreffen',
-      en: 'Backwards test: null rate added (random unigram and Markov-2 strings of equal length, seed 42); hit rates count as evidence only when they exceed the null rate by at least 5 percentage points',
+      de: 'Systemdokument zweigeteilt: Teil A modellunabhängig, Teil B archiviertes hebräisches Lesemodell (Status: nicht gestützt); Seite und Markdown aus derselben Quelle',
+      en: 'System document split in two: Part A model-independent, Part B archived Hebrew reading model (status: not supported); page and Markdown from the same source',
     },
     {
-      de: 'Jede Kennzahl neben ihren Kontrollen: CUT-Exklusivität und Gibberish-FP-Rate auf Markov-2 und Naibbe im Systemdokument, Urteil „Beschreibung, kein Beleg“, wenn das Manuskript nicht trennt',
-      en: 'Every figure next to its controls: CUT exclusivity and gibberish FP rate on Markov-2 and Naibbe in the system document, verdict "description, not evidence" when the manuscript does not separate',
+      de: 'Validierung: Tests des archivierten Modells in Übersicht und Seitenleiste markiert, Untertitel und Fußzeile angepasst',
+      en: 'Validation: tests of the archived model marked in the overview and sidebar, subtitle and footer updated',
     },
     {
-      de: 'Zwei Achsen im Lexikon: Sterne messen die Belegdichte des Tokens, der Lesungsstatus der hebräischen Glosse wird getrennt geführt (alle Einträge: ungetestet); Einzelbelege (Hapax) als eigene Klasse markiert',
-      en: 'Two axes in the lexicon: stars measure how densely the token is attested, the status of the Hebrew gloss is kept separately (all entries: untested); single attestations (hapax) marked as their own class',
+      de: 'llms.txt: Projektrahmen, Abschnitt „Archiviertes Modell“, neue Statistik; Folio-Links repariert',
+      en: 'llms.txt: project framing, “Archived model” section, new statistics; folio links fixed',
     },
     {
-      de: 'Gibberish-Test: Abbruchschwelle gilt je Lauf; mehr als 20 % der Läufe über 15 % lassen das Protokoll durchfallen (Seed 42: 3 von 10)',
-      en: 'Gibberish test: the abort threshold applies per run; more than 20% of runs above 15% fail the protocol (seed 42: 3 of 10)',
+      de: 'Neuer Check „Hapax“ (OP16) mit Kontrollen und Endpunkt /api/hapax',
+      en: 'New “Hapax” check (OP16) with controls and the /api/hapax endpoint',
     },
     {
-      de: 'OP-A zurückgeführt: R3 und R4 (y-/t- als Imperfekt-Präfixe) auf Kandidaten ★★ herabgestuft, Präfixe y-, t-, p- in der Grammatiktabelle auf ★★',
-      en: 'OP-A fed back: R3 and R4 (y-/t- as imperfect prefixes) downgraded to candidates ★★, prefixes y-, t-, p- in the grammar table to ★★',
+      de: 'Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse auf Regelseite und im Systemdokument',
+      en: 'Rule evidence against Markov-2 control text per Currier class on the rule page and in the system document',
     },
     {
-      de: 'R6 und R17 (sheol/shol am Zeilenende) auf Kandidaten ★★ herabgestuft: Korpuszählung ergibt 4 % am Phrasenende (alle Tokens 14 %), nicht über 85 %',
-      en: 'R6 and R17 (sheol/shol at line end) downgraded to candidates ★★: corpus count gives 4% at phrase end (all tokens 14%), not over 85%',
+      de: 'OP-A-Normalisierung als optionale Vorstufe der Segmentierung (/api/segmentation?normalize=true)',
+      en: 'OP-A normalisation as an optional step before segmentation (/api/segmentation?normalize=true)',
     },
     {
-      de: 'CUT-Release-Lauf mit N=2000 (Seed 42): Systemdokument und OP5 zitieren dieselbe Stichprobe, mindestens 1000 analysierbare Tokens',
-      en: 'CUT release run with N=2000 (seed 42): system document and OP5 cite the same sample, at least 1000 analyzable tokens',
+      de: 'Lexikon: nächster häufiger Typ bei Einzelbelegen, Kontexte an die Zeilenende-Zählung angepasst',
+      en: 'Lexicon: nearest frequent type for single attestations, contexts aligned with the line-end count',
     },
     {
-      de: 'Systemdokument: Kernbefunde, Mapping-Einleitung, Lexikonüberschrift, Entropie-Befund, Scheol-Statistik (live gezählt) und Einleitung der offenen Probleme an den Stand der Kontrolltests angepasst; Regelstatus „belegt“ statt „validiert“',
-      en: 'System document: key findings, mapping intro, lexicon heading, entropy finding, Sheol statistics (counted live) and the open-problems intro aligned with the control tests; rule status "attested" instead of "validated"',
+      de: 'Folio-Felder „Inhalt“ und „Pharmakologie“ ausgeblendet, stattdessen botanische Bestimmung',
+      en: 'Folio fields “content” and “pharmacology” hidden, botanical identification shown instead',
     },
     {
-      de: 'Neuer Check „Hapax“ in der Validierung (OP16): Hapax-Anteil in Labels und am Absatzanfang gegen Positions-Shuffle, Abstand zu häufigen Typen gegen Markov-2-Kontrolle, Galerie der Namenskandidaten und Tabelle aller Hapaxe in der Voynich-Schrift; dazu der Endpunkt /api/hapax',
-      en: 'New "Hapax" check in the validation (OP16): hapax share in labels and at paragraph starts against a position shuffle, distance to frequent types against a Markov-2 control, gallery of name candidates and table of all hapaxes in the Voynich script; plus the /api/hapax endpoint',
-    },
-    {
-      de: 'Lexikon-Einzelbelege im Fließtext: nächster häufiger Typ im Eintrag, wenn die Form ihn eindeutig bestimmt (Editierabstand 1 bis 2); Prüfung gegen Markov-2-Kontrolle',
-      en: 'Lexicon single attestations in running text: nearest frequent type shown in the entry when form determines it uniquely (edit distance 1 to 2); checked against the Markov-2 control',
-    },
-    {
-      de: 'Automatische Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse (20 Läufe): R15, R19 und R52a trennen, R6 und R9 liegen unter der Kontrolle, die übrigen neun Muster sind Beschreibung, kein Beleg; Anzeige auf der Regelseite und im Systemdokument',
-      en: 'Automatic rule evidence against Markov-2 control text per Currier class (20 runs): R15, R19 and R52a separate, R6 and R9 fall below the control, the other nine patterns are description, not evidence; shown on the rule page and in the system document',
-    },
-    {
-      de: 'OP-A-Normalisierung als opt-in Vorstufe der Segmentierung (/api/segmentation?normalize=true): 54 Randallograph-Formen, 1,89 % der Tokens, gegen 0 bis 2 Formen in Markov-2-Text; Übereinstimmung der Segmentierung mit der Grammatiktabelle 100 auf 95,7 %, ohne Trennung vom Kontrolltext',
-      en: 'OP-A normalisation as an opt-in step before segmentation (/api/segmentation?normalize=true): 54 edge-allograph forms, 1.89% of tokens, against 0 to 2 forms in Markov-2 text; segmentation match with the grammar table 100 to 95.7%, no separation from the control text',
-    },
-    {
-      de: 'Lexikontexte an die Zeilenende-Zählung angepasst: „Zeilenabschluss häufig“ (ar) und „Scheol-Block“ (sheeol, chotchy) entfernt, Positionsanteile als Hinweis; R6-Marker im Übersetzer als Kandidat gekennzeichnet',
-      en: 'Lexicon contexts aligned with the line-end count: "frequent line end" (ar) and "Sheol block" (sheeol, chotchy) removed, position shares given as a note; R6 flag in the translator marked as a candidate',
-    },
-    {
-      de: 'Folio-Felder „Inhalt“ und „Pharmakologie“ (setzen eine Lesung voraus) in der App ausgeblendet: Register, Vorschau, Bildbetrachter, Bifolio-Ansicht und Folio-Markdown zeigen die botanische Bestimmung statt des Inhaltslabels',
-      en: 'Folio fields "content" and "pharmacology" (which presuppose a reading) hidden in the app: register, preview, image viewer, bifolio view and folio Markdown show the botanical identification instead of the content label',
-    },
-    {
-      de: 'Systemdokument zweigeteilt: Teil A (modellunabhängig: Modellvergleich, Entropie, Positionsbindung, Randglyphen, Hapax-Check, Bildbeschreibungen) vor Teil B (hebräisches Lesemodell mit Status); Seite und Markdown-Export aus derselben Quelle',
-      en: 'System document split in two: Part A (model-independent: model comparison, entropy, positional binding, edge glyphs, hapax check, image descriptions) before Part B (Hebrew reading model with status); page and Markdown export from the same source',
-    },
-    {
-      de: 'Modell-Snapshot mit Prüfsumme (Lexikon, Regeln, Mapping, Rückwärtstest) und Hapax-Anteil je Transkriptor-Layer (OP16 Schritt 1) in den Arbeitsdateien und Audit-Werkzeugen',
-      en: 'Model snapshot with checksum (lexicon, rules, mapping, backwards test) and hapax share per transcriber layer (OP16 step 1) in the workfiles and audit tools',
+      de: 'Modell-Snapshot mit Prüfsumme und Hapax-Anteil je Transkriptor-Layer in Arbeitsdateien und Audit-Werkzeugen',
+      en: 'Model snapshot with checksum and hapax share per transcriber layer in workfiles and audit tools',
     },
   ],
   date: dateLabel('de'),

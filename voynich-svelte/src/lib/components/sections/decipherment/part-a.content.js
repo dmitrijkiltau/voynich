@@ -7,7 +7,7 @@ export const PART_A_CONTENT = {
   de: {
     partA: 'Teil A: Modellunabhängige Befunde',
     partAIntro: 'Die Befunde in Teil A hängen nicht vom hebräischen Lesemodell ab. Sie beschreiben Korpus und Text und stellen jede Kennzahl neben ihre Kontrolle (Markov-2-Text, Naibbe-Chiffretext, Positions-Shuffle). Jedes Modell wird an ihnen gemessen, auch das in Teil B.',
-    partB: 'Teil B: Das hebräische Lesemodell',
+    partB: 'Teil B: Archiviertes hebräisches Lesemodell, Status: nicht gestützt',
     partBIntro: 'Teil B dokumentiert das hebräische Lesemodell: Zeichenzuordnung, Lexikon, Grammatik, Rückwärtstest. Status: Die Lesungen haben die Kontrolltests bisher nicht bestanden. Teil B beschreibt das Modell und belegt es nicht.',
     sections: {
       comparison: 'Modellvergleich: sechs Kennzahlen',
@@ -52,7 +52,7 @@ export const PART_A_CONTENT = {
   en: {
     partA: 'Part A: Model-independent findings',
     partAIntro: 'The findings in Part A do not depend on the Hebrew reading model. They describe corpus and text and put every figure next to its control (Markov-2 text, Naibbe ciphertext, position shuffle). Every model is measured against them, including the one in Part B.',
-    partB: 'Part B: The Hebrew reading model',
+    partB: 'Part B: Archived Hebrew reading model, status: not supported',
     partBIntro: 'Part B documents the Hebrew reading model: character mapping, lexicon, grammar, backwards test. Status: the readings have not passed the control tests so far. Part B describes the model and does not prove it.',
     sections: {
       comparison: 'Model comparison: six statistics',

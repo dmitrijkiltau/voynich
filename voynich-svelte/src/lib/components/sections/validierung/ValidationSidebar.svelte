@@ -4,7 +4,7 @@
 	/** @typedef {{ level: 'pass'|'warn'|'fail'|'neutral'|'pending', label: string }} ValidationStatus */
 
 	/** @type {{
-	 *   items: Array<{ id: string, label: string, status: ValidationStatus }>,
+	 *   items: Array<{ id: string, label: string, archived?: boolean, status: ValidationStatus }>,
 	 *   activeSection: string,
 	 *   filterText: string,
 	 *   onSelect: (id: string) => void,
@@ -37,6 +37,9 @@
 				type="button"
 			>
 				<span class="val-label">{item.label}</span>
+				{#if item.archived}
+					<span class="val-tag" title={tt('val.archived.tag')}>{tt('val.archived.short')}</span>
+				{/if}
 				<span class="val-badge val-badge--{item.status.level}">{item.status.label}</span>
 			</button>
 		{:else}
@@ -173,6 +176,18 @@
 
 		&.active .val-label {
 			color: var(--ink);
+		}
+
+		& .val-tag {
+			flex-shrink: 0;
+			padding: .05rem .4rem;
+			border: 1px solid var(--parch-dk);
+			border-radius: var(--radius-full);
+			font-family: var(--font-smallcaps);
+			font-size: var(--text-2xs);
+			letter-spacing: .06em;
+			color: var(--ink-f);
+			white-space: nowrap;
 		}
 
 		& .val-badge {

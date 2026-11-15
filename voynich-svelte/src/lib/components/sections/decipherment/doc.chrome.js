@@ -8,11 +8,11 @@
  */
 
 const DOC_CHROME_DE = {
-  title: 'Voynich Manuscript Research Framework',
+  title: 'Systemdokument',
   subtitle: (/** @type {string} */ v, /** @type {string} */ d) => `Version ${v} · ${d}`,
   languages: (/** @type {string | number} */ n) => `Sprachen A & B · Folios ${n}`,
-  footerStats: (/** @type {string | number} */ lex, /** @type {string | number} */ rules, /** @type {string | number} */ bt) => `Lexikon: ${lex} Einträge · Grammatikregeln: ${rules} · Rückwärtstest: ${bt}`,
-  docNote: 'Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.',
+  footerStats: (/** @type {string | number} */ lex, /** @type {string | number} */ rules, /** @type {string | number} */ bt) => `Archiviertes Modell: Lexikon ${lex} Einträge · Grammatikregeln ${rules} · Rückwärtstest ${bt}`,
+  docNote: 'Dieses Dokument ist ein Forschungshilfsmittel. Teil A beschreibt Korpus und Text unabhängig von jedem Modell. Teil B dokumentiert ein archiviertes Modell, dessen Lesungen die Kontrolltests nicht bestanden haben; sie sind kein Beleg.',
   toc: 'Inhaltsangabe',
   sections: {
     abstract: 'Zusammenfassung',
@@ -53,7 +53,7 @@ const DOC_CHROME_DE = {
   colMeaning: 'Bedeutung',
   morphologicalPrefixes: 'Morphologische Präfixe',
   r2ext: '**R2-ext (v7.5):** Das EVA-Zeichen `o` ist positionell vollständig determiniert: (1) `o-` am Wortanfang = ע (Ayin, konsonantisch), ausnahmslos; (2) `o` im Wortinneren = Ḥolam (Vokalmarker), ausnahmslos. **Negativtest:** 0 Gegenbeispiele in 140+ validierten Lexikoneinträgen. **f1r Nulltest (positiver Strukturbeleg):** 260 Token analysiert: alle initialen `o` = Ayin, alle internen `o` = Ḥolam, 0 Ausnahmen.',
-  lexiconTitle: (/** @type {string | number} */ n) => `Lexikon des Lesemodells (${n} Einträge)`,
+  lexiconTitle: (/** @type {string | number} */ n) => `Lexikon des archivierten Modells (${n} Einträge)`,
   lexiconIntro: 'Alle Einträge des hebräischen Lesemodells: Stammwörter, Ableitungen und R43-Kandidaten. Die Sterne messen die Belegdichte des Tokens im Korpus (Folios mit Mehrheitskonsens), nicht die Richtigkeit der Lesung. Der Lesungsstatus wird getrennt geführt und ist für alle Einträge „ungetestet“: Keine Glosse hat bisher einen Kontrolltest bestanden (OP15). Einträge mit genau einem Korpusbeleg sind als Einzelbeleg markiert und zählen in keiner Kennzahl.',
   readingStatus: 'Lesungsstatus',
   readingStatusUntested: 'ungetestet (keine Kontrolle bestanden, OP15)',
@@ -182,7 +182,8 @@ const DOC_CHROME_DE = {
   rowLineStart: 'Zeilenanfang',
   rowTotal: 'Vorkommen gesamt',
   validationTitle: 'Voynich-Manuskript: Validierungsprotokolle',
-  validationFooter: (/** @type {string} */ v, /** @type {string} */ d) => `Voynich-Manuskript: Validierungsprotokolle · Version ${v} · ${d}`,
+  validationSubtitle: (/** @type {string} */ v, /** @type {string} */ d) => `Version ${v} · ${d} · Tests des archivierten hebräischen Lesemodells (Rückwärtstest, Gibberish-Test, CUT-Test), Hapax-Check, Offene Probleme`,
+  validationFooter: (/** @type {string} */ v, /** @type {string} */ d) => `Voynich-Manuskript: Validierungsprotokolle · Version ${v} · ${d} · Die Tests des archivierten Modells beschreiben es und stützen es nicht: Seine Lesungen haben die Kontrolltests nicht bestanden.`,
   backtestDescription: (/** @type {string | number} */ total) => `${total} hebräische/aramäische Wörter wurden nach dem Mapping in EVA kodiert und im Korpus gesucht. **Typ I** sind echte Vorhersagen (vor jeder Folioanalyse eingefroren), **Typ II** post-hoc-Entdeckungen, die interne Konsistenz belegen. Kein einziger Treffer steht in einem semantisch inkohärenten Kontext.`,
   colStars: '★',
   colVerdict: 'Befund',
@@ -337,11 +338,11 @@ const DOC_CHROME_DE = {
 
 /** @type {DocChrome} */
 const DOC_CHROME_EN = {
-  title: 'Voynich Manuscript Research Framework',
+  title: 'System document',
   subtitle: (/** @type {string} */ v, /** @type {string} */ d) => `Version ${v} · ${d}`,
   languages: (/** @type {string | number} */ n) => `Languages A & B · Folios ${n}`,
-  footerStats: (/** @type {string | number} */ lex, /** @type {string | number} */ rules, /** @type {string | number} */ bt) => `Lexicon: ${lex} entries · Grammar rules: ${rules} · Backwards test: ${bt}`,
-  docNote: 'This document is a research aid. All translations are hypotheses and are open to falsification.',
+  footerStats: (/** @type {string | number} */ lex, /** @type {string | number} */ rules, /** @type {string | number} */ bt) => `Archived model: lexicon ${lex} entries · grammar rules ${rules} · backwards test ${bt}`,
+  docNote: 'This document is a research aid. Part A describes corpus and text independent of any model. Part B documents an archived model whose readings did not pass the control tests; they are not evidence.',
   toc: 'Contents',
   sections: {
     abstract: 'Summary',
@@ -382,7 +383,7 @@ const DOC_CHROME_EN = {
   colMeaning: 'Meaning',
   morphologicalPrefixes: 'Morphological prefixes',
   r2ext: '**R2-ext (v7.5):** The EVA character `o` is positionally fully determined: (1) `o-` at word start = ע (ayin, consonantal), without exception; (2) `o` word-internally = ḥolam (vowel marker), without exception. **Negative test:** 0 counterexamples in 140+ validated lexicon entries. **f1r null test (positive structural evidence):** 260 tokens analyzed: all initial `o` = ayin, all internal `o` = ḥolam, 0 exceptions.',
-  lexiconTitle: (/** @type {string | number} */ n) => `Lexicon of the reading model (${n} entries)`,
+  lexiconTitle: (/** @type {string | number} */ n) => `Lexicon of the archived model (${n} entries)`,
   lexiconIntro: 'All entries of the Hebrew reading model: base words, derivations and R43 candidates. The stars measure how densely the token is attested in the corpus (folios with majority consensus), not whether the reading is right. The reading status is kept separately and is "untested" for every entry: no gloss has passed a control test so far (OP15). Entries with exactly one corpus attestation are marked as single attestations and count in no figure.',
   readingStatus: 'Reading status',
   readingStatusUntested: 'untested (no control passed, OP15)',
@@ -511,7 +512,8 @@ const DOC_CHROME_EN = {
   rowLineStart: 'Line start',
   rowTotal: 'Occurrences total',
   validationTitle: 'Voynich Manuscript: Validation protocols',
-  validationFooter: (/** @type {string} */ v, /** @type {string} */ d) => `Voynich Manuscript: Validation protocols · Version ${v} · ${d}`,
+  validationSubtitle: (/** @type {string} */ v, /** @type {string} */ d) => `Version ${v} · ${d} · Tests of the archived Hebrew reading model (backwards test, gibberish test, CUT test), hapax check, open problems`,
+  validationFooter: (/** @type {string} */ v, /** @type {string} */ d) => `Voynich Manuscript: Validation protocols · Version ${v} · ${d} · The tests of the archived model describe it and do not support it: its readings did not pass the control tests.`,
   backtestDescription: (/** @type {string | number} */ total) => `${total} Hebrew/Aramaic words were encoded in EVA according to the mapping and searched in the corpus. **Type I** are genuine predictions (frozen before any folio analysis), **Type II** post-hoc discoveries attesting internal consistency. Not a single hit stands in a semantically incoherent context.`,
   colStars: '★',
   colVerdict: 'Finding',

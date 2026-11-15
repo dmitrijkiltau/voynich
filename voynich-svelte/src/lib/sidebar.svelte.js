@@ -10,7 +10,7 @@ export const sidebar = $state({
 	active: '',
 	/** @type {string} */
 	filter: '',
-	/** @type {Array<{ id: string, label: string, status: { level: 'pass'|'warn'|'fail'|'neutral'|'pending', label: string } }>} */
+	/** @type {Array<{ id: string, label: string, archived?: boolean, status: { level: 'pass'|'warn'|'fail'|'neutral'|'pending', label: string } }>} */
 	items: [],
 	/** @type {import('./components/sections/api/api.data.js').ApiCategory[]} */
 	categories: [],

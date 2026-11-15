@@ -790,7 +790,7 @@ export function generateMarkdown(locale = 'de') {
   line('---');
   line();
   line(`${L.title} · Version ${STATS.version} · ${getStats(locale).date}`);
-  line(L.footerStats(STATS.lexicon, STATS.rules, STATS.backtestFraction));
+  line(L.footerStats(STATS.lexicon, STATS.rules, getStats(locale).backtestFraction));
   line();
   line(`_${L.docNote}_`);
 
@@ -809,7 +809,7 @@ export function generateValidationMarkdown(locale = 'de') {
   const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
 
   h(1, L.validationTitle);
-  line(`**${L.subtitle(STATS.version, getStats(locale).date)}**`);
+  line(`**${L.validationSubtitle(STATS.version, getStats(locale).date)}**`);
   line();
   line('---');
   line();

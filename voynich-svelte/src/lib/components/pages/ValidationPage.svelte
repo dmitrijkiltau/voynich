@@ -21,7 +21,7 @@
 	import HapaxSection from '$lib/components/sections/validierung/HapaxSection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import {
-		CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, THRESHOLDS, backtestLevel, zipfLevel, zoneLevel,
+		ARCHIVED_CHECKS, CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, THRESHOLDS, backtestLevel, zipfLevel, zoneLevel,
 	} from '$lib/components/sections/validierung/validation.data.js';
 	import { op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
 	import { releaseCut, releaseGibberish, gibberishHeadlineRate } from '$lib/components/sections/validierung/protocol.cache.js';
@@ -113,7 +113,11 @@
 	/** @type {ValidationStatus} */
 	const PENDING = $derived({ level: 'pending', label: tt('val.status.pending') });
 
-	const items = $derived(navItems.map((item) => ({ ...item, status: statuses[item.id] ?? PENDING })));
+	const items = $derived(navItems.map((item) => ({
+		...item,
+		archived: ARCHIVED_CHECKS.includes(item.id),
+		status: statuses[item.id] ?? PENDING,
+	})));
 
 	/** @param {string} id */
 	const checkHref = (id) => link(`/validation?check=${id}`);
@@ -129,6 +133,7 @@
 				label: item.label,
 				href: checkHref(id),
 				status: item.status,
+				archived: item.archived,
 				caption: REFERENCE[id]?.headline.label ?? tt(`val.metric.${id}`),
 				source: tt(`val.source.${item.status.source ?? 'pending'}`, { seed: RELEASE_RUN.seed }),
 				scale: CHECK_SCALES[id],
@@ -210,7 +215,7 @@
 
 <ToolShell
 	title={tt('page.validation.title')}
-	subtitle={activeItem?.label ?? tt('val.overview.subtitle', { count: navItems.length })}
+	subtitle={activeItem?.label ?? tt('val.overview.subtitle', { count: navItems.length, archived: ARCHIVED_CHECKS.length })}
 	actions={activeItem ? pager : undefined}
 >
 	{#if activeItem}
