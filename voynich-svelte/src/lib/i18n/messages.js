@@ -15,6 +15,7 @@ export const MESSAGES = {
 	'nav.grammar': { en: 'Grammar', de: 'Grammatik' },
 	'nav.methodology': { en: 'Methodology', de: 'Methodik' },
 	'nav.validation': { en: 'Validation', de: 'Validierung' },
+	'nav.archive': { en: 'Archive', de: 'Archiv' },
 
 	'nav.grammar-grammar': { en: 'Grammar', de: 'Grammatik' },
 	'nav.grammar-rules': { en: 'Grammar rules', de: 'Grammatikregeln' },
@@ -444,19 +445,26 @@ export const MESSAGES = {
 	'lang.switchTo': { en: 'Switch to {lang}', de: 'Zu {lang} wechseln' },
 
 	// ── Section page chrome ──────────────────────────────────────
+	'page.archive.title': { en: 'Archive: Hebrew reading model', de: 'Archiv: Hebräisches Lesemodell' },
+	'page.archive.desc': {
+		en: 'The archived Hebrew reading model: translator, lexicon and grammar remain as documentation. The readings did not pass the control tests.',
+		de: 'Das archivierte hebräische Lesemodell: Übersetzer, Lexikon und Grammatik bleiben als Dokumentation erhalten. Die Lesungen haben die Kontrolltests nicht bestanden.',
+	},
+	'page.archive.subtitle': { en: 'Documentation, not a decipherment', de: 'Dokumentation, keine Entzifferung' },
+	'page.archive.footer': { en: 'Archived Hebrew reading model', de: 'Archiviertes hebräisches Lesemodell' },
 	'page.lexicon.title': { en: 'Lexicon', de: 'Lexikon' },
 	'page.lexicon.desc': {
-		en: 'Lexicon of the Hebrew reading model for the Voynich manuscript: Hebrew-Aramaic entries, EVA transcription, confidence levels and morphological analysis. The readings have not yet passed the control tests.',
-		de: 'Lexikon des hebräischen Lesemodells für das Voynich-Manuskript: hebräisch-aramäische Einträge, EVA-Transkription, Konfidenzstufen und morphologische Analyse. Die Lesungen haben die Kontrolltests bisher nicht bestanden.',
+		en: 'Lexicon of the Hebrew reading model for the Voynich manuscript: Hebrew-Aramaic entries, EVA transcription, confidence levels and morphological analysis. The model is archived; the readings did not pass the control tests.',
+		de: 'Lexikon des hebräischen Lesemodells für das Voynich-Manuskript: hebräisch-aramäische Einträge, EVA-Transkription, Konfidenzstufen und morphologische Analyse. Das Modell ist archiviert; die Lesungen haben die Kontrolltests nicht bestanden.',
 	},
 	'page.translator.title': { en: 'Translator', de: 'Übersetzer' },
 	'page.translator.desc': {
-		en: 'Interactive EVA → Hebrew-Aramaic translator of the Hebrew reading model: lexicon lookup, prefix analysis, grammar flags and word-by-word gloss for any folio. Work in progress, not validated against controls.',
-		de: 'Interaktiver EVA → Hebräisch-Aramäisch-Übersetzer des hebräischen Lesemodells: Lexikonabgleich, Präfixanalyse, Grammatik-Flags und Wort-für-Wort-Glosse für jedes Folio. Arbeitsstand, nicht gegen Kontrollen validiert.',
+		en: 'Interactive EVA → Hebrew-Aramaic translator of the Hebrew reading model: lexicon lookup, prefix analysis, grammar flags and word-by-word gloss for any folio. Archived, not validated against controls.',
+		de: 'Interaktiver EVA → Hebräisch-Aramäisch-Übersetzer des hebräischen Lesemodells: Lexikonabgleich, Präfixanalyse, Grammatik-Flags und Wort-für-Wort-Glosse für jedes Folio. Archiviert, nicht gegen Kontrollen validiert.',
 	},
 	'page.translator.subtitle': {
-		en: 'Hebrew reading model · {lexicon} lexicon entries · not validated',
-		de: 'Hebräisches Lesemodell · {lexicon} Lexikoneinträge · nicht validiert',
+		en: 'Archived Hebrew reading model · {lexicon} lexicon entries · not validated',
+		de: 'Archiviertes hebräisches Lesemodell · {lexicon} Lexikoneinträge · nicht validiert',
 	},
 	'page.grammar.title': { en: 'Grammar', de: 'Grammatik' },
 	'page.grammar.desc': {
@@ -465,8 +473,8 @@ export const MESSAGES = {
 	},
 	'page.methodology.title': { en: 'Methodology & character mapping', de: 'Methodik & Zeichenmapping' },
 	'page.methodology.desc': {
-		en: 'Methodology and character mapping of the Hebrew reading model: EVA → Hebrew-Aramaic. Confidence scale, anchor folios, word classes, margin stars and the full EVA character mapping.',
-		de: 'Methodik und Zeichenmapping des hebräischen Lesemodells: EVA → Hebräisch-Aramäisch. Konfidenzskala, Anker-Folios, Wortklassen, Randsterne und vollständiges EVA-Zeichenmapping.',
+		en: 'Methodology and character mapping of the archived Hebrew reading model: EVA → Hebrew-Aramaic. Confidence scale, anchor folios, word classes, margin stars and the full EVA character mapping.',
+		de: 'Methodik und Zeichenmapping des archivierten hebräischen Lesemodells: EVA → Hebräisch-Aramäisch. Konfidenzskala, Anker-Folios, Wortklassen, Randsterne und vollständiges EVA-Zeichenmapping.',
 	},
 	'page.validation.title': { en: 'Validation', de: 'Validierung' },
 	'page.validation.desc': {
@@ -490,16 +498,16 @@ export const MESSAGES = {
 		de: '{confirmed} erstanalysierte Folios · {partial} transkribiert · {none} ausstehend',
 	},
 	'page.lexicon.subtitle': {
-		en: 'Hebrew reading model · {count} entries · not validated',
-		de: 'Hebräisches Lesemodell · {count} Einträge · nicht validiert',
+		en: 'Archived Hebrew reading model · {count} entries · not validated',
+		de: 'Archiviertes hebräisches Lesemodell · {count} Einträge · nicht validiert',
 	},
 	'page.grammar.subtitle': {
-		en: 'Hebrew reading model · {rules} rules ({validated} internally checked)',
-		de: 'Hebräisches Lesemodell · {rules} Regeln ({validated} intern geprüft)',
+		en: 'Archived Hebrew reading model · {rules} rules ({validated} internally checked)',
+		de: 'Archiviertes hebräisches Lesemodell · {rules} Regeln ({validated} intern geprüft)',
 	},
 	'page.methodology.subtitle': {
-		en: 'Hebrew reading model: EVA → Hebrew-Aramaic, foundations & formal mapping',
-		de: 'Hebräisches Lesemodell: EVA → Hebräisch-Aramäisch, Grundlagen & formales Mapping',
+		en: 'Archived Hebrew reading model: EVA → Hebrew-Aramaic, foundations & formal mapping',
+		de: 'Archiviertes hebräisches Lesemodell: EVA → Hebräisch-Aramäisch, Grundlagen & formales Mapping',
 	},
 	'page.methodology.footer': {
 		en: 'Lexicon: {lexicon} entries · {rules} grammar rules · Backtest match: {backtest}',
@@ -514,8 +522,8 @@ export const MESSAGES = {
 		de: 'Das Voynich-Manuskript: konkurrierende Modelle, gegen Kontrollen geprüft',
 	},
 	'page.home.desc': {
-		en: 'Research platform for the Voynich manuscript: cipher, language and gibberish models measured with the same statistics as the manuscript, pre-registered tests, and a Hebrew reading model documented as one candidate among several.',
-		de: 'Forschungsplattform zum Voynich-Manuskript: Chiffre-, Sprach- und Zufallsmodelle, gemessen mit denselben Kennzahlen wie das Manuskript, vorregistrierte Tests und ein hebräisches Lesemodell als einer von mehreren Kandidaten.',
+		en: 'Research platform for the Voynich manuscript: cipher, language and gibberish models measured with the same statistics as the manuscript, pre-registered tests, and an archived Hebrew reading model.',
+		de: 'Forschungsplattform zum Voynich-Manuskript: Chiffre-, Sprach- und Zufallsmodelle, gemessen mit denselben Kennzahlen wie das Manuskript, vorregistrierte Tests und ein archiviertes hebräisches Lesemodell.',
 	},
 
 	// ── API page ─────────────────────────────────────────────────

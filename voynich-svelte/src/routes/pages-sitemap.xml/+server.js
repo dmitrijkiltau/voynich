@@ -16,6 +16,7 @@ export function GET({ url }) {
 		{ en: '/grammar', de: '/de/grammatik', changefreq: 'weekly', priority: '0.8' },
 		{ en: '/methodology', de: '/de/methodik', changefreq: 'weekly', priority: '0.8' },
 		{ en: '/validation', de: '/de/validierung', changefreq: 'weekly', priority: '0.8' },
+		{ en: '/archive', de: '/de/archiv', changefreq: 'monthly', priority: '0.5' },
 		{ en: '/decipherment-system', de: '/de/voynich-entzifferungssystem', changefreq: 'daily', priority: '0.8' },
 		{ en: '/decipherment-system.md', de: '/de/voynich-entzifferungssystem.md', changefreq: 'daily', priority: '0.7' },
 		{ en: '/validation.md', de: '/de/validierung.md', changefreq: 'weekly', priority: '0.7' },

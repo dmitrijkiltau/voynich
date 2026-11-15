@@ -16,6 +16,7 @@ const SLUGS = {
 	validation: { en: 'validation', de: 'validierung' },
 	system: { en: 'decipherment-system', de: 'voynich-entzifferungssystem' },
 	translator: { en: 'translator', de: 'uebersetzer' },
+	archive: { en: 'archive', de: 'archiv' },
 };
 
 /** @type {Record<string, { en: string, de: string }>} */

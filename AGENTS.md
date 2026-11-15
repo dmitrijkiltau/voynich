@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-Voynich Manuscript research application. The project compares competing models of how the text came about (verbose ciphers with different plaintext languages, a Hebrew reading model, meaningless generators) with the same statistics and against control texts. It is not committed to any single hypothesis: the lexicon, grammar, translator and character mapping document the Hebrew reading model, which is one candidate among several and has not passed the control tests so far.
+Voynich Manuscript research application. The project compares competing models of how the text came about (verbose ciphers with different plaintext languages, a Hebrew reading model, meaningless generators) with the same statistics and against control texts. It is not committed to any single hypothesis: the lexicon, grammar, translator and character mapping document the Hebrew reading model, which is one candidate among several and has not passed the control tests.
+
+**The Hebrew reading model is archived (decision of 2026-11-14).** Translator, methodology and character mapping, lexicon and grammar stay as documentation, reachable from `/archive` (`/de/archiv`), no longer in the header navigation and no longer on the homepage (the translator section is removed from it); they are not developed further and are never presented as evidence. The update workflows for lexicon, grammar, translator, backtest and folio readings below apply only when the user explicitly asks to touch the archived model. New work goes into the validation, the model comparison and tests of other models (`scripts/hypothesis_tests/`).
 
 Built with:
 
@@ -156,7 +158,7 @@ Preferred:
 
 ```svelte
   <StatsBarSection />
-  <ReferencesSection />
+  <MethodicalCareSection />
 ```
 
 Avoid:
@@ -275,8 +277,8 @@ Homepage sections (rendered in order by `src/routes/+page.svelte`), each with it
   @voynich-svelte/src/lib/components/sections/home/manuscript-overview.content.js → MANUSCRIPT_OVERVIEW_CONTENT
   @voynich-svelte/src/lib/components/sections/home/history.content.js             → HISTORY_CONTENT
   @voynich-svelte/src/lib/components/sections/home/assumptions.content.js         → ASSUMPTIONS_CONTENT
-  @voynich-svelte/src/lib/components/sections/home/references.content.js         → chrome; data in references.data.js → REFS
-  @voynich-svelte/src/lib/components/sections/home/translator.content.js         → chrome; examples in translator.data.js → EXAMPLES
+  @voynich-svelte/src/lib/components/sections/home/references.content.js         → chrome; data in references.data.js → REFS (not rendered on the homepage since the archiving; feeds the Markdown export and llms.txt)
+  @voynich-svelte/src/lib/components/sections/home/translator.content.js         → chrome; examples in translator.data.js → EXAMPLES (not rendered on the homepage since the archiving; used by /translator)
   @voynich-svelte/src/lib/components/sections/home/methodical-care.content.js     → METHODICAL_CARE_CONTENT
   @voynich-svelte/src/lib/components/sections/home/explore-more.content.js        → EXPLORE_MORE_CONTENT
 ```

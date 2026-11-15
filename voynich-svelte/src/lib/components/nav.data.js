@@ -2,7 +2,10 @@ import { t } from '$lib/i18n/messages.js';
 import { linkFor } from '$lib/i18n/link.js';
 
 /**
- * @typedef {{ labelKey: string, href: string, match?: string, children?: NavItem[] }} NavItem
+ * @typedef {{ labelKey: string, href: string, match?: string, archived?: boolean, children?: NavItem[] }} NavItem
+ * `archived` entries (the archived Hebrew reading model) stay in the tree, so the in-page
+ * section navigation keeps working, but are left out of the header navigation: the archive
+ * page links to them.
  */
 
 /** @type {NavItem[]} */
@@ -11,17 +14,17 @@ const NAV_TREE_RAW = [
 	{
 		labelKey: 'nav.folios', href: '/folios', match: '/folio',
 	},
-	{ labelKey: 'nav.translator', href: '/translator' },
-	{ labelKey: 'nav.lexicon', href: '/lexicon' },
+	{ labelKey: 'nav.translator', href: '/translator', archived: true },
+	{ labelKey: 'nav.lexicon', href: '/lexicon', archived: true },
 	{
-		labelKey: 'nav.grammar', href: '/grammar', children: [
+		labelKey: 'nav.grammar', href: '/grammar', archived: true, children: [
 			{ labelKey: 'nav.grammar-grammar', href: '/grammar#grammar' },
 			{ labelKey: 'nav.grammar-rules', href: '/grammar#grammar-rules' },
 			{ labelKey: 'nav.grammar-languages', href: '/grammar#language-a-b' },
 		],
 	},
 	{
-		labelKey: 'nav.methodology', href: '/methodology', children: [
+		labelKey: 'nav.methodology', href: '/methodology', archived: true, children: [
 			{ labelKey: 'nav.methodology-intro', href: '/methodology#methodology' },
 			{ labelKey: 'nav.methodology-mapping', href: '/methodology#mapping' },
 			{ labelKey: 'nav.methodology-word-classes', href: '/methodology#word-classes' },
@@ -45,6 +48,7 @@ const NAV_TREE_RAW = [
 			{ labelKey: 'nav.validation-open-problems', href: '/validation?check=open-problems' },
 		],
 	},
+	{ labelKey: 'nav.archive', href: '/archive' },
 ];
 
 /**
@@ -53,7 +57,7 @@ const NAV_TREE_RAW = [
  * @returns {Array<{ label: string, href: string, match?: string, children?: Array<{ label: string, href: string }> }>}
  */
 export function getNavTree(locale) {
-	return NAV_TREE_RAW.map((item) => ({
+	return NAV_TREE_RAW.filter((item) => !item.archived).map((item) => ({
 		label: t(locale, item.labelKey),
 		href: linkFor(locale, item.href),
 		match: item.match ? linkFor(locale, item.match) : undefined,

@@ -7,22 +7,8 @@
 	import ManuscriptOverviewSection from '$lib/components/sections/home/ManuscriptOverviewSection.svelte';
 	import HistorySection from '$lib/components/sections/home/HistorySection.svelte';
 	import AssumptionsSection from '$lib/components/sections/home/AssumptionsSection.svelte';
-	import TranslatorLauncherSection from '$lib/components/sections/home/TranslatorLauncherSection.svelte';
-	import ReferencesSection from '$lib/components/sections/home/ReferencesSection.svelte';
 	import MethodicalCareSection from '$lib/components/sections/home/MethodicalCareSection.svelte';
 	import ExploreMoreSection from '$lib/components/sections/home/ExploreMoreSection.svelte';
-	import { evaBar } from '$lib/eva-bar.svelte.js';
-
-	$effect(() => {
-		const el = document.querySelector('#translator-tool .eva-input');
-		if (!el) return;
-		const obs = new IntersectionObserver(
-			([entry]) => { evaBar.hidden = entry.isIntersecting; },
-			{ threshold: 0.05 }
-		);
-		obs.observe(el);
-		return () => obs.disconnect();
-	});
 </script>
 
 <svelte:head>
@@ -41,8 +27,6 @@
 	<ManuscriptOverviewSection />
 	<HistorySection />
 	<AssumptionsSection />
-	<ReferencesSection onInsert={evaBar.insert} />
-	<TranslatorLauncherSection bind:input={evaBar.text} />
 	<MethodicalCareSection />
 	<ExploreMoreSection />
 </PageShell>
