@@ -16,6 +16,9 @@ export const MESSAGES = {
 	'nav.methodology': { en: 'Methodology', de: 'Methodik' },
 	'nav.validation': { en: 'Validation', de: 'Validierung' },
 	'nav.archive': { en: 'Archive', de: 'Archiv' },
+	'nav.archive-overview': { en: 'Overview', de: 'Übersicht' },
+	'nav.archive-validation': { en: 'Validations', de: 'Validierungen' },
+	'nav.archive-bar': { en: 'Archive sections', de: 'Archivbereiche' },
 
 	'nav.grammar-grammar': { en: 'Grammar', de: 'Grammatik' },
 	'nav.grammar-rules': { en: 'Grammar rules', de: 'Grammatikregeln' },
@@ -444,6 +447,11 @@ export const MESSAGES = {
 	},
 	'page.archive.subtitle': { en: 'Documentation, not a decipherment', de: 'Dokumentation, keine Entzifferung' },
 	'page.archive.footer': { en: 'Archived Hebrew reading model', de: 'Archiviertes hebräisches Lesemodell' },
+	'page.archive-validation.title': { en: 'Archive: Validations', de: 'Archiv: Validierungen' },
+	'page.archive-validation.desc': {
+		en: 'Tests of the archived Hebrew reading model: backwards test, CUT test, gibberish test, segmentation and edge check. The model did not pass the control tests.',
+		de: 'Tests des archivierten hebräischen Lesemodells: Rückwärtstest, CUT-Test, Gibberish-Test, Segmentierung und Edge-Check. Das Modell hat die Kontrolltests nicht bestanden.',
+	},
 	'page.lexicon.title': { en: 'Lexicon', de: 'Lexikon' },
 	'page.lexicon.desc': {
 		en: 'Lexicon of the Hebrew reading model for the Voynich manuscript: Hebrew-Aramaic entries, EVA transcription, confidence levels and morphological analysis. The model is archived; the readings did not pass the control tests.',
@@ -470,13 +478,13 @@ export const MESSAGES = {
 	},
 	'page.validation.title': { en: 'Validation', de: 'Validierung' },
 	'page.validation.desc': {
-		en: 'Model comparison and falsification protocols for the Voynich manuscript: competing models measured like the manuscript, reading tests against controls, backtest, CUT test, edge check, gibberish test, word length, entropy, Zipf and open problems.',
-		de: 'Modellvergleich und Falsifikationsprotokolle zum Voynich-Manuskript: konkurrierende Modelle, gemessen wie das Manuskript, Lesetests gegen Kontrollen, Rückwärtstest, CUT-Test, Edge-Check, Gibberish-Test, Wortlänge, Entropie, Zipf und offene Probleme.',
+		en: 'Model comparison and falsification protocols for the Voynich manuscript: competing models measured like the manuscript, reading tests against controls, word length, slot grammar, entropy, Zipf, hapax and open problems.',
+		de: 'Modellvergleich und Falsifikationsprotokolle zum Voynich-Manuskript: konkurrierende Modelle, gemessen wie das Manuskript, Lesetests gegen Kontrollen, Wortlänge, Slot-Grammatik, Entropie, Zipf, Hapax und offene Probleme.',
 	},
 	'page.validation.kicker': { en: 'Empirical validation', de: 'Empirische Validierung' },
 	'page.validation.subtitle': {
-		en: 'Model comparison · Word length · Slot grammar · Entropy · Zipf · Hapax · Open problems · Tests of the archived model: backwards test, CUT, gibberish, segmentation, edge check',
-		de: 'Modellvergleich · Wortlänge · Slot-Grammatik · Entropie · Zipf · Hapax · Offene Probleme · Tests des archivierten Modells: Rückwärtstest, CUT, Gibberish, Segmentierung, Edge-Check',
+		en: 'Model comparison · Word length · Slot grammar · Entropy · Zipf · Hapax · Open problems',
+		de: 'Modellvergleich · Wortlänge · Slot-Grammatik · Entropie · Zipf · Hapax · Offene Probleme',
 	},
 	'page.folios.title': { en: 'Folio register', de: 'Folio-Register' },
 	'page.folios.desc': {
@@ -553,9 +561,15 @@ export const MESSAGES = {
 	'val.status.fail': { en: 'Critical', de: 'Kritisch' },
 	'val.status.pending': { en: '…', de: '…' },
 	'val.overview.intro': {
-		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The checks marked “archived model” test the archived Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” there means internal consistency, not that a reading beats the controls. That question is answered by the model comparison.',
-		de: 'Der Modellvergleich stellt konkurrierende Erklärungen des Manuskripts nebeneinander, gemessen mit denselben Kennzahlen. Die als „archiviertes Modell“ markierten Prüfungen testen das archivierte hebräische Lesemodell gegen das Manuskript, Kontrollkorpora und die eigene Grammatik; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar. „Ziel erreicht“ zeigt dort innere Stimmigkeit, nicht, dass eine Lesung die Kontrollen schlägt. Diese Frage beantwortet der Modellvergleich.',
+		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The other checks describe the text itself and are independent of any single model; the protocols run client-side and are reproducible with a fixed seed.',
+		de: 'Der Modellvergleich stellt konkurrierende Erklärungen des Manuskripts nebeneinander, gemessen mit denselben Kennzahlen. Die übrigen Prüfungen beschreiben den Text selbst und sind von keinem einzelnen Modell abhängig; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar.',
 	},
+	'val.overview.intro.archive': {
+		en: 'These checks test the archived Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” means internal consistency, not that a reading beats the controls. That question is answered by the model comparison.',
+		de: 'Diese Prüfungen testen das archivierte hebräische Lesemodell gegen das Manuskript, Kontrollkorpora und die eigene Grammatik; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar. „Ziel erreicht“ zeigt innere Stimmigkeit, nicht, dass eine Lesung die Kontrollen schlägt. Diese Frage beantwortet der Modellvergleich.',
+	},
+	'val.overview.toArchive': { en: '→ Tests of the archived model', de: '→ Tests des archivierten Modells' },
+	'val.overview.toManuscript': { en: '→ Model-independent validation', de: '→ Modellunabhängige Validierung' },
 	'val.overview.checksLabel': { en: 'checks', de: 'Prüfungen' },
 	'val.overview.legendTitle': { en: 'Status legend', de: 'Status-Legende' },
 	'val.overview.legend.pass': {
@@ -574,10 +588,8 @@ export const MESSAGES = {
 		en: 'Reference data or a candidate count, no pass/fail criterion.',
 		de: 'Referenzdaten oder Kandidatenzahl, kein Bestehen-Kriterium.',
 	},
-	'val.overview.subtitle': {
-		en: '{count} checks, {archived} of them tests of the archived model',
-		de: '{count} Prüfungen, davon {archived} Tests des archivierten Modells',
-	},
+	'val.overview.subtitle': { en: '{count} checks', de: '{count} Prüfungen' },
+	'val.overview.subtitle.archive': { en: '{count} tests of the archived model', de: '{count} Tests des archivierten Modells' },
 	'val.archived.tag': { en: 'Test of the archived model', de: 'Test des archivierten Modells' },
 	'val.archived.short': { en: 'archived model', de: 'archiviertes Modell' },
 	'val.pager.position': { en: 'Check {n} of {total}', de: 'Prüfung {n} von {total}' },

@@ -1,5 +1,6 @@
 <script>
   import PageFooter from '$lib/components/PageFooter.svelte';
+  import ArchiveNav from '$lib/components/ArchiveNav.svelte';
   import ArchiveNotice from '$lib/components/ArchiveNotice.svelte';
 
   /**
@@ -24,7 +25,9 @@
 </script>
 
 <div class="tool-shell" style:--tool-bar-h="{barHeight}px">
-  <header class="tool-bar" bind:offsetHeight={barHeight}>
+  <div class="tool-sticky" bind:offsetHeight={barHeight}>
+    <ArchiveNav dark sticky={false} />
+    <header class="tool-bar">
     <div class="tool-bar-title">
       <h1>{title}</h1>
       {#if subtitle}<span class="tool-bar-subtitle">{subtitle}</span>{/if}
@@ -34,7 +37,8 @@
         {@render actions()}
       </div>
     {/if}
-  </header>
+    </header>
+  </div>
 
   <main class="tool-main">
     <ArchiveNotice dark />
@@ -51,10 +55,14 @@
     scrollbar-color: color-mix(in srgb, var(--dark-text) 22%, transparent) transparent;
   }
 
-  .tool-bar {
+  /* Archive bar (archived pages only) and title bar stick together; --tool-bar-h covers both. */
+  .tool-sticky {
     position: sticky;
     top: var(--nav-h);
     z-index: var(--z-sidebar);
+  }
+
+  .tool-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

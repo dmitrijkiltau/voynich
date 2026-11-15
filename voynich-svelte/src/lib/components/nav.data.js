@@ -34,18 +34,23 @@ const NAV_TREE_RAW = [
 	{
 		labelKey: 'nav.validation', href: '/validation', children: [
 			// One view per check (?check=…), in CHECK_GROUPS order (validation.data.js).
+			// The tests of the archived model live under /archive/validation.
 			{ labelKey: 'nav.validation-model-comparison', href: '/validation?check=model-comparison' },
-			{ labelKey: 'nav.validation-backwards-test', href: '/validation?check=backwards-test' },
-			{ labelKey: 'nav.validation-cut', href: '/validation?check=cut' },
-			{ labelKey: 'nav.validation-gibberish', href: '/validation?check=gibberish' },
-			{ labelKey: 'nav.validation-segmentation', href: '/validation?check=segmentation' },
-			{ labelKey: 'nav.validation-edge-check', href: '/validation?check=edge-check' },
 			{ labelKey: 'nav.validation-slot-grammar', href: '/validation?check=slot-grammar' },
 			{ labelKey: 'nav.validation-word-length', href: '/validation?check=word-length' },
 			{ labelKey: 'nav.validation-entropy', href: '/validation?check=entropy' },
 			{ labelKey: 'nav.validation-zipf', href: '/validation?check=zipf' },
 			{ labelKey: 'nav.validation-hapax', href: '/validation?check=hapax' },
 			{ labelKey: 'nav.validation-open-problems', href: '/validation?check=open-problems' },
+		],
+	},
+	{
+		labelKey: 'nav.archive-validation', href: '/archive/validation', archived: true, children: [
+			{ labelKey: 'nav.validation-backwards-test', href: '/archive/validation?check=backwards-test' },
+			{ labelKey: 'nav.validation-cut', href: '/archive/validation?check=cut' },
+			{ labelKey: 'nav.validation-gibberish', href: '/archive/validation?check=gibberish' },
+			{ labelKey: 'nav.validation-segmentation', href: '/archive/validation?check=segmentation' },
+			{ labelKey: 'nav.validation-edge-check', href: '/archive/validation?check=edge-check' },
 		],
 	},
 	{ labelKey: 'nav.archive', href: '/archive' },
@@ -79,6 +84,25 @@ export function getSectionNavItems(locale, canonicalHref) {
 	return (entry?.children ?? [])
 		.map((child) => ({ id: child.href.split(/#|\?check=/)[1], label: t(locale, child.labelKey) }))
 		.filter((item) => item.id);
+}
+
+/**
+ * Entries of the archive's sub navigation bar: the hub, then every archived page
+ * in tree order. `match` is the canonical prefix that keeps an entry active on its
+ * sub pages (lexeme and rule pages).
+ * @param {'en'|'de'} locale
+ * @returns {Array<{ label: string, href: string, match: string }>}
+ */
+export function getArchiveNav(locale) {
+	const entries = [
+		{ labelKey: 'nav.archive-overview', href: '/archive' },
+		...NAV_TREE_RAW.filter((item) => item.archived),
+	];
+	return entries.map((item) => ({
+		label: t(locale, item.labelKey),
+		href: linkFor(locale, item.href),
+		match: item.href,
+	}));
 }
 
 /** Canonical hrefs of the archived Hebrew reading model: every `archived` entry plus the archive hub. */

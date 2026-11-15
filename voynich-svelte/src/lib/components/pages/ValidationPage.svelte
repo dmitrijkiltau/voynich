@@ -36,7 +36,17 @@
 
 	/** @typedef {import('$lib/components/sections/validierung/validation.data.js').ValidationStatus} ValidationStatus */
 
-	const navItems = $derived(getSectionNavItems(getLocale(), '/validation'));
+	/**
+	 * `manuscript`: the model-independent checks (/validation). `archive`: the tests
+	 * of the archived Hebrew reading model (/archive/validation).
+	 * @type {{ scope?: 'manuscript'|'archive' }}
+	 */
+	let { scope = 'manuscript' } = $props();
+
+	const archive = $derived(scope === 'archive');
+	const base = $derived(archive ? '/archive/validation' : '/validation');
+
+	const navItems = $derived(getSectionNavItems(getLocale(), base));
 
 	/**
 	 * Reference audits without a runtime verdict: their lead figure and the open
@@ -55,49 +65,64 @@
 	/**
 	 * Overview values before a check has run in this session: verdicts derived
 	 * from the current data files, the seeded protocol run that each check also
-	 * shows when opened, the lead figure for reference audits.
-	 * @returns {Record<string, ValidationStatus>}
+	 * shows when opened, the lead figure for reference audits. Built lazily, so a
+	 * page only computes the checks it lists (the protocol runs are the costly ones).
+	 * @type {Record<string, () => ValidationStatus>}
 	 */
-	function initialStatuses() {
-		const cutRun = releaseCut(LEXICON).phase1;
-		const cut = op5Verdict(cutRun.topGapMedian, cutRun.sampleSize);
-		// The check's verdict follows the highest rate of generator and controls.
-		const gibberishRate = gibberishHeadlineRate(releaseGibberish(LEXICON));
-		const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
-		const edge = Number(STATS.edgeMergeCandidates);
-		const open = MANUSCRIPT_PROBLEMS.filter((p) => p.status === 'offen').length;
-		const models = MODELS.length - 1;
-		const hapaxShare = /** @type {number} */ (MODELS[0].values.hapax);
-
-		return {
-			'model-comparison': { level: 'neutral', label: `${models}`, value: models, display: `${models}`, source: 'reference' },
-			'backwards-test': {
-				...verdict(backtestLevel(STATS.backtestPctI, STATS.backtestPctII)),
-				value: STATS.backtestPctI, display: `${STATS.backtestPctI} %`, source: 'data',
-			},
-			'cut': {
+	const STATUS_BUILDERS = {
+		'model-comparison': () => {
+			const models = MODELS.length - 1;
+			return { level: 'neutral', label: `${models}`, value: models, display: `${models}`, source: 'reference' };
+		},
+		'backwards-test': () => ({
+			...verdict(backtestLevel(STATS.backtestPctI, STATS.backtestPctII)),
+			value: STATS.backtestPctI, display: `${STATS.backtestPctI} %`, source: 'data',
+		}),
+		'cut': () => {
+			const cutRun = releaseCut(LEXICON).phase1;
+			const cut = op5Verdict(cutRun.topGapMedian, cutRun.sampleSize);
+			return {
 				...verdict(cut === 'ok' ? 'pass' : cut),
 				value: cutRun.topGapMedian, display: String(cutRun.topGapMedian), source: 'seeded',
-			},
-			'gibberish': {
+			};
+		},
+		'gibberish': () => {
+			// The check's verdict follows the highest rate of generator and controls.
+			const gibberishRate = gibberishHeadlineRate(releaseGibberish(LEXICON));
+			return {
 				...verdict(zoneLevel(THRESHOLDS.gibberish, gibberishRate)),
 				value: gibberishRate, display: `${gibberishRate.toFixed(1)} %`, source: 'seeded',
-			},
-			'segmentation': {
+			};
+		},
+		'segmentation': () => {
+			const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
+			return {
 				...verdict(zoneLevel(THRESHOLDS.segmentation, segPct)),
 				value: segPct, display: `${segPct} %`, source: 'data',
-			},
-			'edge-check': { level: 'neutral', label: `${edge}`, value: edge, display: `${edge}`, source: 'data' },
-			...Object.fromEntries(Object.entries(REFERENCE).map(([id, r]) => [
-				id, /** @type {ValidationStatus} */ ({ level: 'neutral', label: r.op, display: r.headline.value, source: 'reference' }),
-			])),
-			'hapax': {
+			};
+		},
+		'edge-check': () => {
+			const edge = Number(STATS.edgeMergeCandidates);
+			return { level: 'neutral', label: `${edge}`, value: edge, display: `${edge}`, source: 'data' };
+		},
+		...Object.fromEntries(Object.entries(REFERENCE).map(([id, r]) => [
+			id, () => /** @type {ValidationStatus} */ ({ level: 'neutral', label: r.op, display: r.headline.value, source: 'reference' }),
+		])),
+		'hapax': () => {
+			const hapaxShare = /** @type {number} */ (MODELS[0].values.hapax);
+			return {
 				level: 'neutral', label: 'OP16', value: hapaxShare,
 				display: hapaxShare.toLocaleString(getLocale(), { minimumFractionDigits: 3 }), source: 'reference',
-			},
-			'open-problems': { level: 'neutral', label: `${open}`, value: open, display: `${open}`, source: 'data' },
-		};
-	}
+			};
+		},
+		'open-problems': () => {
+			const open = MANUSCRIPT_PROBLEMS.filter((p) => p.status === 'offen').length;
+			return { level: 'neutral', label: `${open}`, value: open, display: `${open}`, source: 'data' };
+		},
+	};
+
+	/** @returns {Record<string, ValidationStatus>} */
+	const initialStatuses = () => Object.fromEntries(navItems.map((item) => [item.id, STATUS_BUILDERS[item.id]?.()]).filter(([, status]) => status));
 
 	/** Results of checks run (or fetched) in this session — override the initial values. @type {Record<string, ValidationStatus>} */
 	let computed = $state({});
@@ -115,12 +140,11 @@
 
 	const items = $derived(navItems.map((item) => ({
 		...item,
-		archived: ARCHIVED_CHECKS.includes(item.id),
 		status: statuses[item.id] ?? PENDING,
 	})));
 
 	/** @param {string} id */
-	const checkHref = (id) => link(`/validation?check=${id}`);
+	const checkHref = (id) => link(`${base}?check=${id}`);
 
 	const boardGroups = $derived(CHECK_GROUPS.map((group) => ({
 		id: group.id,
@@ -133,13 +157,12 @@
 				label: item.label,
 				href: checkHref(id),
 				status: item.status,
-				archived: item.archived,
 				caption: REFERENCE[id]?.headline.label ?? tt(`val.metric.${id}`),
 				source: tt(`val.source.${item.status.source ?? 'pending'}`, { seed: RELEASE_RUN.seed }),
 				scale: CHECK_SCALES[id],
 			}];
 		}),
-	})));
+	})).filter((group) => group.items.length));
 
 	const VERDICT_LEVELS = /** @type {const} */ (['pass', 'warn', 'fail']);
 	const LEGEND_LEVELS = /** @type {const} */ ([...VERDICT_LEVELS, 'neutral']);
@@ -161,11 +184,21 @@
 	});
 	const activeIndex = $derived(navItems.findIndex((item) => item.id === activeId));
 	const activeItem = $derived(navItems[activeIndex]);
+	const pageName = $derived(tt(archive ? 'page.archive-validation.title' : 'page.validation.title'));
 	const prevItem = $derived(navItems[activeIndex - 1]);
 	const nextItem = $derived(activeIndex >= 0 ? navItems[activeIndex + 1] : undefined);
 
 	onMount(() => {
 		mounted = true;
+
+		// A legacy `#id` anchor of an archived check belongs to the archive page now.
+		const legacy = page.url.hash.slice(1);
+		if (!archive && !page.url.searchParams.has('check') && ARCHIVED_CHECKS.includes(legacy)) {
+			goto(link(`/archive/validation?check=${legacy}`), { replaceState: true });
+			return;
+		}
+
+		if (archive) return;
 
 		// Zipf's verdict needs the corpus curve from the API; fetch it once so the
 		// board has a value without opening the check.
@@ -183,7 +216,7 @@
 	// The header's burger menu renders the check list on mobile.
 	$effect(() => {
 		sidebar.page = 'validation';
-		sidebar.onSelect = (id) => goto(id ? checkHref(id) : link('/validation'));
+		sidebar.onSelect = (id) => goto(id ? checkHref(id) : link(base));
 		return () => { sidebar.page = null; };
 	});
 
@@ -198,13 +231,13 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle(getLocale(), activeItem ? `${activeItem.label} · ${tt('page.validation.title')}` : tt('page.validation.title'))}</title>
-	<meta name="description" content={tt('page.validation.desc')} />
+	<title>{pageTitle(getLocale(), activeItem ? `${activeItem.label} · ${pageName}` : pageName)}</title>
+	<meta name="description" content={tt(archive ? 'page.archive-validation.desc' : 'page.validation.desc')} />
 </svelte:head>
 
 {#snippet pager()}
 	<ToolPager
-		backHref={link('/validation')}
+		backHref={link(base)}
 		backLabel={tt('val.sidebar.overview')}
 		prev={prevItem ? { href: checkHref(prevItem.id), label: prevItem.label } : null}
 		next={nextItem ? { href: checkHref(nextItem.id), label: nextItem.label } : null}
@@ -214,8 +247,8 @@
 {/snippet}
 
 <ToolShell
-	title={tt('page.validation.title')}
-	subtitle={activeItem?.label ?? tt('val.overview.subtitle', { count: navItems.length, archived: ARCHIVED_CHECKS.length })}
+	title={pageName}
+	subtitle={activeItem?.label ?? tt(archive ? 'val.overview.subtitle.archive' : 'val.overview.subtitle', { count: navItems.length })}
 	actions={activeItem ? pager : undefined}
 >
 	{#if activeItem}
@@ -244,7 +277,10 @@
 		</ToolDossier>
 	{:else}
 		<div class="val-overview">
-			<p class="val-intro">{tt('val.overview.intro')}</p>
+			<p class="val-intro">{tt(archive ? 'val.overview.intro.archive' : 'val.overview.intro')}</p>
+			<p class="val-intro">
+				<a href={link(archive ? '/validation' : '/archive/validation')}>{tt(archive ? 'val.overview.toManuscript' : 'val.overview.toArchive')}</a>
+			</p>
 
 			<div class="val-summary">
 				{#each VERDICT_LEVELS as level (level)}

@@ -343,6 +343,9 @@
   }
 
   .btn--active-filled:hover:not(:disabled) {
+    /* Restate the fill: the ghost variant's hover background would otherwise win. */
+    background: var(--btn-tone, var(--red));
+    border-color: var(--btn-tone, var(--red));
     filter: brightness(0.92);
     color: var(--parch-50);
   }

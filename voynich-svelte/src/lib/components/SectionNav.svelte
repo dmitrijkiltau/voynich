@@ -2,12 +2,14 @@
   /** @type {{
    *   navItems?: Array<{id: string, label: string}>,
    *   activeSection?: string,
-   *   onNavigate?: (id: string) => void
+   *   onNavigate?: (id: string) => void,
+   *   stackOffset?: number
    * }} */
   let {
     navItems = [],
     activeSection = $bindable(''),
     onNavigate = (/** @type {string} */ _id) => {},
+    stackOffset = 0,
   } = $props();
 
   import Button from '$lib/components/Button.svelte';
@@ -19,7 +21,7 @@
   function getStickyOffset() {
     const sectionNavH = navEl?.offsetHeight ?? 0;
     const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 52;
-    return navH + sectionNavH;
+    return navH + stackOffset + sectionNavH;
   }
 
   $effect(() => {
@@ -86,7 +88,7 @@
 <style>
   .section-nav {
     position: sticky;
-    top: var(--nav-h, 52px);
+    top: calc(var(--nav-h, 52px) + var(--archive-nav-h, 0px));
     z-index: var(--z-sticky);
     background: var(--parch);
     background-image:

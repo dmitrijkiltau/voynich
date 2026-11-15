@@ -27,8 +27,12 @@ const M = {
 		de: (/** @type {number} */ n) => `Folioregister: ${n} erfasste Folios, ${STATS.foliosAnalyzed} analysiert (${STATS.folioCoverage}%)`,
 	},
 	validationLine: {
-		en: 'Model comparison, hapax, Zipf, entropy, slot grammar, word length, open problems; tests of the archived model: backwards test, CUT test, gibberish test, segmentation, edge check',
-		de: 'Modellvergleich, Hapax, Zipf, Entropie, Slot-Grammatik, Wortlänge, Offene Probleme; Tests des archivierten Modells: Rückwärtstest, CUT-Test, Gibberish-Test, Segmentierung, Edge-Check',
+		en: 'Model comparison, hapax, Zipf, entropy, slot grammar, word length, open problems',
+		de: 'Modellvergleich, Hapax, Zipf, Entropie, Slot-Grammatik, Wortlänge, Offene Probleme',
+	},
+	archiveValidationLine: {
+		en: 'Validations of the archived model: backwards test, CUT test, gibberish test, segmentation, edge check',
+		de: 'Validierungen des archivierten Modells: Rückwärtstest, CUT-Test, Gibberish-Test, Segmentierung, Edge-Check',
 	},
 	systemLine: { en: 'System document (HTML): model-independent findings, then the archived Hebrew reading model', de: 'Systemdokument (HTML): modellunabhängige Befunde, danach das archivierte hebräische Lesemodell' },
 	systemMdLine: { en: 'System document as Markdown (text/plain)', de: 'Systemdokument als Markdown (text/plain)' },
@@ -129,6 +133,7 @@ export function GET({ url }) {
 		`- [${pick(M.grammarLine)()}](${origin}${link('/grammar')})`,
 		`- [${pick(M.methodologyLine)}](${origin}${link('/methodology')})`,
 		`- [${pick(M.translatorLine)}](${origin}${link('/translator')})`,
+		`- [${pick(M.archiveValidationLine)}](${origin}${link('/archive/validation')})`,
 		'',
 		pick(M.stats),
 		`- ${pick(M.versionStat)(S.version, S.date)}`,

@@ -2,6 +2,7 @@
   import SectionNav from '$lib/components/SectionNav.svelte';
   import PageHeader from '$lib/components/PageHeader.svelte';
   import PageFooter from '$lib/components/PageFooter.svelte';
+  import ArchiveNav from '$lib/components/ArchiveNav.svelte';
   import ArchiveNotice from '$lib/components/ArchiveNotice.svelte';
 
   /** @type {{
@@ -33,10 +34,14 @@
     footerDisclaimer = '',
     children,
   } = $props();
+
+  let archiveNavHeight = $state(0);
 </script>
 
-<div class="app-shell no-sidebar">
+<div class="app-shell no-sidebar" style:--archive-nav-h="{archiveNavHeight}px">
   <main class="main-content">
+    <ArchiveNav bind:height={archiveNavHeight} />
+
     {#if hero}
       {@render hero()}
     {:else}
@@ -49,7 +54,7 @@
       </PageHeader>
     {/if}
 
-    <SectionNav bind:activeSection {navItems} {onNavigate} />
+    <SectionNav bind:activeSection {navItems} {onNavigate} stackOffset={archiveNavHeight} />
 
     <ArchiveNotice />
 

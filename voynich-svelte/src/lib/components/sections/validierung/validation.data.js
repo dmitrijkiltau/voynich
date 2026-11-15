@@ -242,8 +242,8 @@ export const CHECK_GROUPS = [
 ];
 
 /**
- * Checks that test the archived Hebrew reading model (their results stay visible,
- * framed as tests of that model). The remaining checks are model-independent.
+ * Checks that test the archived Hebrew reading model. They live on their own page
+ * (/archive/validation), away from the model-independent checks of /validation.
  */
 export const ARCHIVED_CHECKS = ['backwards-test', 'cut', 'gibberish', 'segmentation', 'edge-check'];
 
