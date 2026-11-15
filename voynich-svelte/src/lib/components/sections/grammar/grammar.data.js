@@ -79,7 +79,7 @@ export const GRAMMAR_PREFIXES = [
   { eva: 'y-', surfaceForms: ['y'], heb: 'יְ', de: 'Imperfekt 3.Sg.m.', fn: 'Imperfekt 3. Pers. Sg. Mask. (R3, Kandidat), OP-A-Randallograph-Kandidat: 38,7 % zeileninitial', ex_eva: 'yshdal', ex_heb: 'יְשַׁדַּל', confidenceStars: 2, class: 'verb', mechanical: true, documented: true },
   { eva: 't-', surfaceForms: ['t'], heb: 'תָּ', de: 'Imperfekt 3.Sg.f./2.Sg.', fn: 'Imperfekt 3. Pers. Sg. Fem. / 2. Pers. (R4, Kandidat), OP-A-Randallograph-Kandidat: 41,7 % zeileninitial', ex_eva: 'taiir', ex_heb: 'תָּאִיר', confidenceStars: 2, class: 'verb', mechanical: true, documented: true },
   // sh-/she- is long-productive in the lexicon derivation system (PREF_SH/PREF_SHE —
-  // README_AUDIT §C) and independently confirmed by the segmentation check (high
+  // AUDIT_ARCHIVE §C) and independently confirmed by the segmentation check (high
   // branching factor), but mechanical:false: 0 R41-Auslösungen historisch, kept
   // documentation-only until there's a concrete stripping test case.
   { eva: 'sh-/she-', surfaceForms: ['sh', 'she'], heb: 'שֶׁ', de: 'der/die/was', fn: 'Mischnische Relativpartikel „der/die/was“ — nominalisierende Schale; Basis der PREF_SH/PREF_SHE-Ableitungssektionen; Segmentierung: sh Verzweigungsgrad 97, Support 479; she 74 / 448', ex_eva: 'dsheor', ex_heb: 'דְּשֶׁאוֹר', confidenceStars: 3, class: 'nominalisierer', mechanical: false, documented: true },

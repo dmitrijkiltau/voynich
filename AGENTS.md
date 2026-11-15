@@ -289,6 +289,12 @@ Scripts that need them read from `reference_corpora/` (e.g. `scripts/hypothesis_
 
 ---
 
+# Audits
+
+Folio analysis, image coding, new tests and open-problem reports follow `scripts/AUDIT.md`. That file is written for a flat chat project (all files in one folder, no paths): the auditor gets `AUDIT.md` plus the workfiles (`voynich_konsens.tsv`, `voynich_layers_*.tsv`, `voynich_folio_meta.json`), the audit scripts and page images, and returns files. Repository locations: workfiles in `workfiles/`, audit scripts in `scripts/audit_tools/`, test packages in `scripts/hypothesis_tests/`, the old schema for the archived Hebrew reading model in `scripts/AUDIT_ARCHIVE.md` (only when the user explicitly asks to touch that model). Returned coder batches (`C1_batch01.yaml`, ...) are stored in `audit_data/image_coding/` at the repository root (create it on first use); never put them in `workfiles/`, which `scripts/export-workfiles.js` regenerates and cleans.
+
+---
+
 # Update Workflows
 
 ## Homepage Intro Updates

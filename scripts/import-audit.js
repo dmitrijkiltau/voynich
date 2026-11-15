@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Imports audit analysis output (README_AUDIT.md format) into project data files.
+ * Imports audit analysis output (AUDIT_ARCHIVE.md format) into project data files.
  *
  * Handles:
  *   Folio blocks   (Section B) → voynich-svelte/src/lib/folios/*.json
@@ -1810,7 +1810,7 @@ if (!hasWork) {
 }
 
 if (FORMAT_WARNINGS) {
-  console.warn(`\n⚠ ${FORMAT_WARNINGS} Format-Warnung(en) — Audit-Blöcke prüfen (siehe README_AUDIT.md).`);
+  console.warn(`\n⚠ ${FORMAT_WARNINGS} Format-Warnung(en) — Audit-Blöcke prüfen (siehe AUDIT_ARCHIVE.md).`);
   process.exitCode = 1;
 }
 if (DRY) console.log('\n=== DRY RUN — pass --write to apply ===');

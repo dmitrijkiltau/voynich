@@ -37,7 +37,7 @@ The generator (`markdown-export.js`) uses Vite features (`$lib`, `import.meta.gl
 
 ## Audit import
 
-`import-audit.js` converts the code-block output of an audit session (format described in `README_AUDIT.md`) directly into data-file changes. It auto-detects the section of each block and handles all sections in one pass.
+`import-audit.js` converts the code-block output of an audit session (format described in `AUDIT_ARCHIVE.md`; new audits follow `AUDIT.md`) directly into data-file changes. It auto-detects the section of each block and handles all sections in one pass.
 
 ```bash
   node scripts/import-audit.js audit.txt          # dry-run

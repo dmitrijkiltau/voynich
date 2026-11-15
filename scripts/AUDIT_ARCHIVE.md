@@ -1,3 +1,9 @@
+> **Archiv (Stand 2026-11-15).** Dieses Schema gehört zum archivierten hebräischen Lesemodell (Entscheidung vom
+> 2026-11-14): Lexikon, Grammatik, Rückwärtstests und Folio-Deutungen. Es gilt nur, wenn ausdrücklich verlangt
+> wird, das archivierte Modell anzufassen. Alle neuen Audits folgen `AUDIT.md`. Der Import (`import-audit.js`)
+> versteht die hier beschriebenen Blöcke weiterhin. Teile dieses Dokuments (Moratorium in 1a, Feldlisten,
+> Beispiele) spiegeln den Stand vor der Archivierung.
+
 # Audit-Schema
 
 Dieses Dokument legt fest, **was** ein Audit ermittelt, **womit** es geprüft wird und **in welchem Format** das

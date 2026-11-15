@@ -1,6 +1,6 @@
 # Voynich-Audit-Tools
 
-Python-Skripte für korpusweite Aussagen im Audit (siehe `README_AUDIT.md`): Vorkommen, Erstbeleg, Positionen,
+Python-Skripte für korpusweite Aussagen im Audit (siehe `AUDIT.md`; Altschema in `AUDIT_ARCHIVE.md`): Vorkommen, Erstbeleg, Positionen,
 Randanteile, Einzeltoken-CUT sowie Bild-Crops für die Ikonografie. Folio-Metadaten und Konsenslesung stehen in
 den Sammeldateien (`voynich_folio_meta.json`, `voynich_konsens.tsv`); die API (`GET /api/folio/:slug`) ist dafür
 Fallback und die einzige Quelle für Regelbelege eines Folios, Lexikon, Backtests und Kennzahlen. Diese Skripte

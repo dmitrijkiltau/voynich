@@ -1,7 +1,7 @@
 /**
  * Loads every folio through the app's own API handler (routes/api/folio/[slug]/+server.js),
  * in-process via Vite's module loader: no HTTP server, no port. The exports therefore
- * carry exactly the consensus the API (and README_AUDIT.md section 3) defines; no second
+ * carry exactly the consensus the API (and AUDIT_ARCHIVE.md section 3) defines; no second
  * consensus algorithm lives here.
  */
 
