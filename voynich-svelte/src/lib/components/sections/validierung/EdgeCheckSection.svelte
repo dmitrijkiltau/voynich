@@ -1,12 +1,13 @@
 <script>
-	import { LEXICON } from '$lib';
 	import Section from '$lib/components/Section.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import RunControls from './RunControls.svelte';
-	import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './edge-check.utils.js';
+	import { corpusLines, edgeStatsFromLines, runEdgeCheck, edgeCandidateSummary, shuffledEdgeStats, edgeCounts } from './edge-check.utils.js';
 	import { edgeCheckContent } from './edge-check.content.js';
+	import { createRng } from '../home/gibberish.utils.js';
+	import { RELEASE_RUN } from './validation.data.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
@@ -23,7 +24,14 @@
 	// Expensive corpus scan — independent of the threshold controls below, so it
 	// runs once per mount instead of on every keystroke (see runEdgeCheck below,
 	// which is cheap and reactive).
-	const stats = buildEdgeStats();
+	const lines = corpusLines();
+	const stats = edgeStatsFromLines(lines);
+
+	// Control: the same scan on line-position shuffles of the corpus (cheap to
+	// re-count per threshold change, the shuffles themselves run once).
+	const CONTROL_RUNS = 10;
+	const CONTROL_KEYS = /** @type {const} */ (['initial', 'final', 'merge']);
+	const shuffled = shuffledEdgeStats(lines, CONTROL_RUNS, createRng(RELEASE_RUN.seed));
 
 	let threshold = $state(0.6);
 	let minCount = $state(5);
@@ -36,15 +44,36 @@
 		{ id: 'edge-protect', label: C.controls.protectMinCountLabel, min: 1, step: 5, get: () => protectMinCount, set: (v) => { protectMinCount = v; } },
 	]);
 
-	const lexiconEvas = LEXICON.map(e => e.eva);
-	const rows = $derived(runEdgeCheck(lexiconEvas, stats, { threshold, minCount, protectMinCount }));
+	// Corpus-wide: every attested word form is a candidate, no lexicon involved.
+	const forms = [...stats.keys()];
+	const rows = $derived(runEdgeCheck(forms, stats, { threshold, minCount, protectMinCount }));
 	const initialRows = $derived(rows.filter(r => r.tags.includes('INITIAL')));
 	const finalRows = $derived(rows.filter(r => r.tags.includes('FINAL')));
+
+	const controlCounts = $derived.by(() => {
+		const opts = { threshold, minCount, protectMinCount };
+		const manuscript = edgeCounts(stats, opts);
+		const runs = shuffled.map((s) => edgeCounts(s, opts));
+		/** @param {'initial'|'final'|'merge'} key */
+		const spread = (key) => {
+			const values = runs.map((r) => r[key]);
+			return { mean: values.reduce((a, b) => a + b, 0) / values.length, min: Math.min(...values), max: Math.max(...values) };
+		};
+		const shuffledSpread = { initial: spread('initial'), final: spread('final'), merge: spread('merge') };
+		const above = manuscript.initial > shuffledSpread.initial.max && manuscript.final > shuffledSpread.final.max;
+		return { manuscript, shuffled: shuffledSpread, above };
+	});
 
 	$effect(() => {
 		const count = edgeCandidateSummary(rows).mergeCandidateCount;
 		onStatus?.({ level: 'neutral', label: `${count}`, value: count, display: `${count}` });
 	});
+
+	// The candidate list grows well beyond a lexicon, so each tab shows the top
+	// rows and expands on demand (same pattern as the segmentation check).
+	const ROW_LIMIT = 15;
+	/** @type {Record<string, boolean>} */
+	let expandedTabs = $state({ initial: false, final: false });
 
 	/** @param {import('./edge-check.utils.js').EdgeRow['verdict']} verdict */
 	function verdictVariant(verdict) {
@@ -72,6 +101,37 @@
 
 	<RunControls fields={FIELDS} />
 
+	<h3>{C.control.title}</h3>
+	<p class="edge-note">{C.control.intro(CONTROL_RUNS)}</p>
+	<div class="table-wrap">
+		<table class="dt edge-control">
+			<thead>
+				<tr>
+					<th>{C.control.columns.source}</th>
+					<th>{C.control.columns.initial}</th>
+					<th>{C.control.columns.final}</th>
+					<th>{C.control.columns.merge}</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>{C.control.rows.manuscript}</td>
+					<td class="td-n">{controlCounts.manuscript.initial}</td>
+					<td class="td-n">{controlCounts.manuscript.final}</td>
+					<td class="td-n">{controlCounts.manuscript.merge}</td>
+				</tr>
+				<tr>
+					<td>{C.control.rows.shuffled}</td>
+					{#each CONTROL_KEYS as key (key)}
+						{@const sp = controlCounts.shuffled[key]}
+						<td class="td-n">{Math.round(sp.mean)} ({sp.min}–{sp.max})</td>
+					{/each}
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<p class="edge-note">{controlCounts.above ? C.control.verdictAbove : C.control.verdictWithin}</p>
+
 	<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="edge" />
 
 	{#each [{ id: 'initial', list: initialRows }, { id: 'final', list: finalRows }] as group (group.id)}
@@ -95,7 +155,7 @@
 							</tr>
 						</thead>
 						<tbody>
-							{#each group.list as r (r.eva)}
+							{#each group.list.slice(0, expandedTabs[group.id] ? undefined : ROW_LIMIT) as r (r.eva)}
 								<tr>
 									<td class="td-eva">{r.eva}</td>
 									<td class="td-n">{r.total}</td>
@@ -121,6 +181,11 @@
 						</tbody>
 					</table>
 				</div>
+					{#if group.list.length > ROW_LIMIT}
+						<button class="expand-btn" onclick={() => { expandedTabs[group.id] = !expandedTabs[group.id]; }}>
+							{expandedTabs[group.id] ? C.less : C.more(group.list.length - ROW_LIMIT)}
+						</button>
+					{/if}
 			{/if}
 		</TabPanel>
 	{/each}
@@ -183,6 +248,24 @@
 		font-size: var(--text-xs);
 		color: var(--ink-f);
 		font-style: italic;
+	}
+
+	.expand-btn {
+		display: block;
+		margin-top: .5rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-mono);
+		color: var(--ink-f);
+		background: transparent;
+		border: 1px dashed var(--border);
+		padding: .15rem .4rem;
+		cursor: pointer;
+
+		&:hover, &:focus-visible {
+			color: var(--gold);
+			border-color: var(--gold);
+			outline: none;
+		}
 	}
 
 	.results-wrap {

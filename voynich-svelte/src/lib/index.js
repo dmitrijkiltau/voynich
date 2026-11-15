@@ -198,6 +198,10 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
+      de: 'Validierung: Edge-Check und Segmentierung modellunabhängig auf dem ganzen Korpus (mit Kontrollen: gemischte Zeilenpositionen, Markov-2 und Naibbe); Abgleich mit der Affix-Tabelle bleibt im Archiv',
+      en: 'Validation: edge check and segmentation model-independent on the whole corpus (with controls: shuffled line positions, Markov-2 and Naibbe); the comparison with the affix table stays in the archive',
+    },
+    {
       de: 'Systemdokument zweigeteilt: Teil A modellunabhängig, Teil B archiviertes hebräisches Lesemodell (Status: nicht gestützt); Seite und Markdown aus derselben Quelle',
       en: 'System document split in two: Part A model-independent, Part B archived Hebrew reading model (status: not supported); page and Markdown from the same source',
     },
@@ -268,7 +272,7 @@ export const STATS = {
   })(),
   edgeMergeCandidates: (() => {
     const stats = buildEdgeStats();
-    const rows = runEdgeCheck(LEXICON.map((/** @type {any} */ e) => e.eva), stats);
+    const rows = runEdgeCheck([...stats.keys()], stats);
     return String(edgeCandidateSummary(rows).mergeCandidateCount);
   })(),
   foliosA: buildFolioRangeStr(_aFolios),

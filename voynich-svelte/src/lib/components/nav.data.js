@@ -36,6 +36,8 @@ const NAV_TREE_RAW = [
 			// One view per check (?check=…), in CHECK_GROUPS order (validation.data.js).
 			// The tests of the archived model live under /archive/validation.
 			{ labelKey: 'nav.validation-model-comparison', href: '/validation?check=model-comparison' },
+			{ labelKey: 'nav.validation-segmentation', href: '/validation?check=segmentation' },
+			{ labelKey: 'nav.validation-edge-check', href: '/validation?check=edge-check' },
 			{ labelKey: 'nav.validation-slot-grammar', href: '/validation?check=slot-grammar' },
 			{ labelKey: 'nav.validation-word-length', href: '/validation?check=word-length' },
 			{ labelKey: 'nav.validation-entropy', href: '/validation?check=entropy' },
@@ -49,8 +51,7 @@ const NAV_TREE_RAW = [
 			{ labelKey: 'nav.validation-backwards-test', href: '/archive/validation?check=backwards-test' },
 			{ labelKey: 'nav.validation-cut', href: '/archive/validation?check=cut' },
 			{ labelKey: 'nav.validation-gibberish', href: '/archive/validation?check=gibberish' },
-			{ labelKey: 'nav.validation-segmentation', href: '/archive/validation?check=segmentation' },
-			{ labelKey: 'nav.validation-edge-check', href: '/archive/validation?check=edge-check' },
+			{ labelKey: 'nav.validation-segmentation-grammar', href: '/archive/validation?check=segmentation-grammar' },
 		],
 	},
 	{ labelKey: 'nav.archive', href: '/archive' },

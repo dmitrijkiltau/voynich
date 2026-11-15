@@ -16,18 +16,29 @@
 		dominantBoundaryTags,
 	} from './segmentation.utils.js';
 	import { segmentationContent } from './segmentation.content.js';
+	import { getControlCandidates, corpusTokenCount } from './segmentation.cache.js';
   import { SvelteSet } from 'svelte/reactivity';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { THRESHOLDS, zoneLevel } from './validation.data.js';
 
-	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
-	let { onStatus } = $props();
+	/**
+	 * Default: the model-independent segmentation (/validation): salient affix
+	 * candidates, stem families and controls. With `grammar`, the archived model's
+	 * comparison of those candidates with its hand-made affix table (/archive/validation).
+	 * @type {{ grammar?: boolean, onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }}
+	 */
+	let { grammar = false, onStatus } = $props();
 
 	const C = $derived(segmentationContent(getLocale()));
+	/** Copy of the model-independent variant; the archive variant uses the top level. */
+	const P = $derived(C.plain);
+	const title = $derived(grammar ? C.title : P.title);
+	const intro = $derived(grammar ? C.intro : P.intro);
 
-	const TABS = $derived([
+	const TABS = $derived(grammar ? [{ id: 'affixes', label: C.tabs.affixes }] : [
 		{ id: 'affixes', label: C.tabs.affixes },
 		{ id: 'stems', label: C.stems.title },
+		{ id: 'controls', label: P.tabs.controls },
 	]);
 	let activeTab = $state('affixes');
 
@@ -109,7 +120,10 @@
 
 	// Cheap re-filtering on threshold change — no retraining (see CutSection.svelte
 	// for the same expensive-run/cheap-derive split).
-	const comparison = $derived(candidates ? compareToGrammar(candidates, { minBranchingFactor, minSupport }) : null);
+	const comparison = $derived(grammar && candidates ? compareToGrammar(candidates, { minBranchingFactor, minSupport }) : null);
+	const salient = $derived(candidates ? candidates.filter((c) => c.branchingFactor >= minBranchingFactor && c.support >= minSupport) : []);
+	const salientPrefixes = $derived(salient.filter((c) => c.position === 'prefix'));
+	const salientSuffixes = $derived(salient.filter((c) => c.position === 'suffix'));
 	const matchPct = $derived(comparison ? Math.round(comparison.matchRate * 100) : 0);
 	/** Confirmed / novel / unconfirmed per position, for the stacked bar. */
 	const bucketRows = $derived(comparison ? [
@@ -126,9 +140,35 @@
 	});
 
 	$effect(() => {
-		if (!comparison) return;
-		const level = verdict === 'ok' ? 'pass' : verdict;
-		onStatus?.({ level, label: tt(`val.status.${level}`), value: matchPct, display: `${matchPct} %` });
+		if (grammar) {
+			if (!comparison) return;
+			const level = verdict === 'ok' ? 'pass' : verdict;
+			onStatus?.({ level, label: tt(`val.status.${level}`), value: matchPct, display: `${matchPct} %` });
+		} else if (candidates) {
+			const count = salient.length;
+			onStatus?.({ level: 'neutral', label: `${count}`, value: count, display: `${count}` });
+		}
+	});
+
+	// Controls: the same pipeline on equally sized samples of Markov text and Naibbe
+	// ciphertext. Computed only when the tab is opened; the branching factor follows
+	// the slider, the support threshold is scaled to the sample size.
+	const controlRows = $derived.by(() => {
+		if (grammar || activeTab !== 'controls' || !trainedMerges) return [];
+		return getControlCandidates(trainedMerges).map((control) => {
+			const support = Math.max(2, Math.round(minSupport * control.size / corpusTokenCount));
+			const forms = control.candidates.filter((c) => c.branchingFactor >= minBranchingFactor && c.support >= support);
+			return {
+				id: control.id, size: control.size, support,
+				prefixes: forms.filter((c) => c.position === 'prefix').length,
+				suffixes: forms.filter((c) => c.position === 'suffix').length,
+			};
+		});
+	});
+	const controlAbove = $derived.by(() => {
+		const manuscript = controlRows.find((r) => r.id === 'voynich');
+		const others = controlRows.filter((r) => r.id !== 'voynich');
+		return !!manuscript && others.every((r) => manuscript.prefixes + manuscript.suffixes > r.prefixes + r.suffixes);
 	});
 
 	const AFFIX_ROW_LIMIT = 15;
@@ -143,7 +183,11 @@
 	// subgroup is capped (AFFIX_ROW_LIMIT) with an explicit expand toggle rather
 	// than rendering everything at once.
 	/** @type {{key: string, label: string, variant: 'green'|'gold', prefixes: import('./segmentation.utils.js').AffixCandidate[], suffixes: import('./segmentation.utils.js').AffixCandidate[]}[]} */
-	const groups = $derived(comparison ? [
+	const groups = $derived(!grammar ? [
+		{ key: 'salient', label: P.groups.salient, variant: 'gold',
+			prefixes: [...salientPrefixes].sort(sortByBranching),
+			suffixes: [...salientSuffixes].sort(sortByBranching) },
+	] : comparison ? [
 		{ key: 'confirmed', label: C.groups.confirmed, variant: 'green',
 			prefixes: [...comparison.confirmedPrefixes].sort(sortByBranching),
 			suffixes: [...comparison.confirmedSuffixes].sort(sortByBranching) },
@@ -186,9 +230,9 @@
 	}
 </script>
 
-<Section id="segmentation">
-	<h2>{C.title}</h2>
-	<p>{@html C.intro}</p>
+<Section id={grammar ? 'segmentation-grammar' : 'segmentation'}>
+	<h2>{title}</h2>
+	<p>{@html intro}</p>
 	<p class="seg-note">{C.note}</p>
 
 	<RunControls fields={TRAINING_FIELDS}>
@@ -197,33 +241,43 @@
 		</Button>
 	</RunControls>
 
-	{#if comparison}
-		<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={C.title} idPrefix="seg" />
+	{#if candidates}
+		{#if !grammar}
+			<Tabs tabs={TABS} bind:active={activeTab} ariaLabel={title} idPrefix="seg" />
+		{/if}
 
 		<TabPanel id="affixes" active={activeTab} idPrefix="seg">
-			{@const novelCount = comparison.novelPrefixes.length + comparison.novelSuffixes.length}
-			<StatGrid tone="light" items={[
-					{ value: mergeCount, label: C.stats.merges },
-					{ value: comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length, label: C.stats.confirmed },
-					{ value: novelCount, label: C.stats.novel },
-					{ value: `${matchPct}%`, label: C.stats.matchRate },
-				]} />
+			{#if comparison}
+				{@const novelCount = comparison.novelPrefixes.length + comparison.novelSuffixes.length}
+				<StatGrid tone="light" items={[
+						{ value: mergeCount, label: C.stats.merges },
+						{ value: comparison.confirmedPrefixes.length + comparison.confirmedSuffixes.length, label: C.stats.confirmed },
+						{ value: novelCount, label: C.stats.novel },
+						{ value: `${matchPct}%`, label: C.stats.matchRate },
+					]} />
 
-			<ProtocolVerdict level={verdict} detached>
-				{#if verdict === 'ok'}{C.verdicts.ok(matchPct, novelCount)}
-				{:else if verdict === 'warn'}{C.verdicts.warn(matchPct, novelCount)}
-				{:else}{C.verdicts.fail(matchPct)}{/if}
-			</ProtocolVerdict>
+				<ProtocolVerdict level={verdict} detached>
+					{#if verdict === 'ok'}{C.verdicts.ok(matchPct, novelCount)}
+					{:else if verdict === 'warn'}{C.verdicts.warn(matchPct, novelCount)}
+					{:else}{C.verdicts.fail(matchPct)}{/if}
+				</ProtocolVerdict>
 
-			<PositionBars
-				rows={bucketRows}
-				positions={C.stackChart.buckets}
-				tones={['pass', 'warn', 'fail']}
-				format={String}
-				mono={false}
-				metaLabel={C.stackChart.metaLabel}
-				ariaLabel={C.stackChart.aria}
-			/>
+				<PositionBars
+					rows={bucketRows}
+					positions={C.stackChart.buckets}
+					tones={['pass', 'warn', 'fail']}
+					format={String}
+					mono={false}
+					metaLabel={C.stackChart.metaLabel}
+					ariaLabel={C.stackChart.aria}
+				/>
+			{:else}
+				<StatGrid columns={3} tone="light" items={[
+						{ value: mergeCount, label: P.stats.merges },
+						{ value: salientPrefixes.length, label: P.stats.prefixes },
+						{ value: salientSuffixes.length, label: P.stats.suffixes },
+					]} />
+			{/if}
 
 			{#each groups as group (group.key)}
 				<div class="seg-group">
@@ -277,6 +331,7 @@
 				</div>
 			{/each}
 
+			{#if comparison}
 			<div class="seg-group">
 				<h3>{C.groups.unconfirmed}</h3>
 				{#if !comparison.unconfirmedPrefixes.length && !comparison.unconfirmedSuffixes.length}
@@ -308,8 +363,10 @@
 					</div>
 				{/if}
 			</div>
+			{/if}
 		</TabPanel>
 
+		{#if !grammar}
 		<TabPanel id="stems" active={activeTab} idPrefix="seg">
 			<RunControls fields={STEM_FIELDS}>
 				<label class="lbl-xs seg-check">
@@ -393,7 +450,38 @@
 			{/if}
 		</TabPanel>
 
+		<TabPanel id="controls" active={activeTab} idPrefix="seg">
+			<h3>{P.compare.title}</h3>
+			{#if controlRows.length}
+				<p class="seg-note">{P.compare.intro(controlRows[0].size, controlRows[1].support)}</p>
+				<div class="table-wrap">
+					<table class="dt seg-table">
+						<thead>
+							<tr>
+								<th>{P.compare.columns.source}</th>
+								<th>{P.compare.columns.size}</th>
+								<th>{P.compare.columns.prefixes}</th>
+								<th>{P.compare.columns.suffixes}</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each controlRows as row (row.id)}
+								<tr>
+									<td>{P.compare.rows[row.id]}</td>
+									<td class="td-n">{row.size}</td>
+									<td class="td-n">{row.prefixes}</td>
+									<td class="td-n">{row.suffixes}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				<p class="seg-note">{controlAbove ? P.compare.verdictAbove : P.compare.verdictWithin}</p>
+			{/if}
+		</TabPanel>
+
 		<p class="seg-footnote">{C.methodologyFootnote}</p>
+		{/if}
 	{/if}
 </Section>
 

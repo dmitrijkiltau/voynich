@@ -1,28 +1,28 @@
 /**
- * Randartefakt-Check (OP-A) — Live-Reimplementierung der Positions-Konfinierungs-
- * Analyse aus scripts/audit_tools/lexicon_edge_check.py (Korrekturen A1-A3 + B).
+ * Edge-artifact check (OP-A): live reimplementation of the positional-confinement
+ * analysis from scripts/audit_tools/lexicon_edge_check.py (corrections A1-A3 + B).
  *
- * Scannt alle gebündelten Folio-Transkriptionen (import.meta.glob, wie
- * backtest.runner.js/lexicon.meta.js) und misst pro Lexikon-Wortform, welcher Anteil
- * ihrer Vorkommen an einer Zeilen-Randposition (initial/final) statt in der
- * Zeilenmitte liegt.
+ * Scans all bundled folio transcriptions (import.meta.glob, like
+ * backtest.runner.js/lexicon.meta.js) and measures, per word form, which share of
+ * its occurrences sits at a line edge (initial/final) instead of mid-line. The
+ * check is corpus-wide: it needs no lexicon, every attested form is a candidate.
  *
- * Abweichung vom Python-Skript: hier werden deriveParagraphInfo()s
- * Mehrheits-Konsens-Tokens über alle Transkriptoren verwendet (dieselbe Quelle wie
- * backtest.runner.js für lineStart/lineEnd-Checks), nicht nur der H-Layer. Die
- * Zahlen können deshalb geringfügig von den im Python-Audit zitierten
- * Prozentwerten abweichen — das ist beabsichtigt, nicht ein Bug.
+ * Difference from the Python script: deriveParagraphInfo()'s majority-consensus
+ * tokens across all transcribers are used (the same source as backtest.runner.js
+ * for lineStart/lineEnd checks), not only the H layer. The numbers can therefore
+ * deviate slightly from the percentages cited in the Python audit. That is
+ * intended, not a bug.
  *
- * A1: Label-/Marginalienregister (Locus-Präfix L/M) und Einzeltoken-Zeilen werden
- *     ausgeschlossen, bevor Positionen gezählt werden (trivial randständig).
- * A2: initial%/final% werden getrennt berechnet und getrennt gegen die Schwelle
- *     geprüft (INITIAL-lastig vs. FINAL-lastig), statt sie in einem Rand% zu mischen.
- * A3: Für INITIAL-lastige Formen wird nach einem randneutralen Stamm im Lexikon
- *     gesucht (Präfixlängen 1-3). Existiert er, lautet das Urteil MERGE/UMWIDMEN
- *     statt Streichung. Hochfrequente Formen (n >= protectMinCount) erhalten nie
- *     ein Streichungsurteil.
- * B:  Konfinierung (Anteil zeileninitialer Vorkommen) wird als eigene Spalte
- *     ausgewiesen.
+ * A1: label/marginalia registers (locus prefix L/M) and single-token lines are
+ *     excluded before positions are counted (trivially at the edge).
+ * A2: initial%/final% are computed and tested against the threshold separately
+ *     (INITIAL-heavy vs. FINAL-heavy) instead of being mixed into one edge%.
+ * A3: For INITIAL-heavy forms an edge-neutral stem is searched among the attested
+ *     forms (prefix lengths 1-3). If one exists, the verdict is MERGE/UMWIDMEN
+ *     (edge variant of the stem). Frequent forms (n >= protectMinCount) without such
+ *     a stem get REVIEW (geschuetzt), shown as "frequent form". The verdict keys are
+ *     historical; the wording lives in edge-check.content.js.
+ * B:  Confinement (share of line-initial occurrences) is reported as its own column.
  */
 
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
@@ -111,19 +111,19 @@ export function buildEdgeStats() {
 
 /**
  * A3: try <prefix>+<stem> splits (prefix length 1..MAX_PREFIX_LEN), return the
- * attested lexicon stem with the lowest (most rand-neutral) edge ratio.
+ * attested stem with the lowest (most edge-neutral) edge ratio.
  * @param {string} eva
  * @param {Map<string, EdgeStats>} stats
- * @param {{ has: (eva: string) => boolean }} lexiconEvas  known stems (lexicon set, or the stats map for a corpus-wide search)
+ * @param {{ has: (eva: string) => boolean }} knownForms  admissible stems (a set of forms, or the stats map for a corpus-wide search)
  * @param {number} minCount
  * @returns {{ prefix: string, stem: string, stemRatio: number } | null}
  */
-export function findStem(eva, stats, lexiconEvas, minCount) {
+export function findStem(eva, stats, knownForms, minCount) {
 	/** @type {{ prefix: string, stem: string, stemRatio: number } | null} */
 	let best = null;
 	for (let plen = 1; plen <= Math.min(MAX_PREFIX_LEN, eva.length - MIN_STEM_LEN); plen++) {
 		const stem = eva.slice(plen);
-		if (stem.length < MIN_STEM_LEN || !lexiconEvas.has(stem)) continue;
+		if (stem.length < MIN_STEM_LEN || !knownForms.has(stem)) continue;
 		const stemStats = stats.get(stem);
 		if (!stemStats || stemStats.total < minCount) continue;
 		const stemRatio = (stemStats.initial + stemStats.final) / stemStats.total;
@@ -150,11 +150,11 @@ export function findStem(eva, stats, lexiconEvas, minCount) {
  * @param {string} eva
  * @param {EdgeStats} s
  * @param {Map<string, EdgeStats>} stats
- * @param {Set<string>} lexiconEvas
+ * @param {Set<string>} knownForms
  * @param {{ threshold: number, minCount: number, protectMinCount: number }} opts
  * @returns {EdgeRow | null}
  */
-function classify(eva, s, stats, lexiconEvas, { threshold, minCount, protectMinCount }) {
+function classify(eva, s, stats, knownForms, { threshold, minCount, protectMinCount }) {
 	const initialRatio = s.initial / s.total;
 	const finalRatio = s.final / s.total;
 
@@ -170,7 +170,7 @@ function classify(eva, s, stats, lexiconEvas, { threshold, minCount, protectMinC
 	let detail = null;
 
 	if (tags.includes('INITIAL')) {
-		const best = findStem(eva, stats, lexiconEvas, minCount);
+		const best = findStem(eva, stats, knownForms, minCount);
 		if (best && best.stemRatio <= threshold) {
 			verdict = 'MERGE/UMWIDMEN';
 			detail = { kind: 'merge', prefix: best.prefix, stem: best.stem, stemRatio: best.stemRatio };
@@ -186,21 +186,21 @@ function classify(eva, s, stats, lexiconEvas, { threshold, minCount, protectMinC
 }
 
 /**
- * @param {string[]} lexiconEvas
+ * @param {string[]} forms  word forms to check (e.g. all corpus forms, `[...stats.keys()]`)
  * @param {Map<string, EdgeStats>} stats  precomputed via buildEdgeStats()
  * @param {{ threshold?: number, minCount?: number, protectMinCount?: number }} [opts]
  * @returns {EdgeRow[]}
  */
-export function runEdgeCheck(lexiconEvas, stats, opts = {}) {
+export function runEdgeCheck(forms, stats, opts = {}) {
 	const { threshold = 0.6, minCount = 5, protectMinCount = 50 } = opts;
-	const lexiconSet = new Set(lexiconEvas);
+	const formSet = new Set(forms);
 
 	/** @type {EdgeRow[]} */
 	const rows = [];
-	for (const eva of lexiconEvas) {
+	for (const eva of forms) {
 		const s = stats.get(eva);
 		if (!s || s.total < minCount) continue;
-		const row = classify(eva, s, stats, lexiconSet, { threshold, minCount, protectMinCount });
+		const row = classify(eva, s, stats, formSet, { threshold, minCount, protectMinCount });
 		if (row) rows.push(row);
 	}
 
@@ -215,5 +215,44 @@ export function edgeCandidateSummary(rows) {
 	return {
 		candidateCount: rows.length,
 		mergeCandidateCount: rows.filter(r => r.verdict === 'MERGE/UMWIDMEN').length,
+	};
+}
+
+/**
+ * Control for the edge check: the corpus's own words, line lengths and word
+ * frequencies, redistributed at random over the line positions. Whatever edge
+ * confinement survives the shuffle is chance (small counts, frequent forms), not
+ * a positional binding of the text.
+ * @param {string[][]} lines
+ * @param {number} runs
+ * @param {() => number} rng
+ * @returns {Map<string, EdgeStats>[]} one stats map per shuffle
+ */
+export function shuffledEdgeStats(lines, runs, rng) {
+	const words = lines.flat();
+	return Array.from({ length: runs }, () => {
+		for (let i = words.length - 1; i > 0; i--) {
+			const j = Math.floor(rng() * (i + 1));
+			[words[i], words[j]] = [words[j], words[i]];
+		}
+		let at = 0;
+		return edgeStatsFromLines(lines.map((line) => words.slice(at, (at += line.length))));
+	});
+}
+
+/**
+ * Candidate counts of one stats map: INITIAL-heavy forms, FINAL-heavy forms and
+ * forms that are an edge variant of an edge-neutral stem. Corpus-wide, every
+ * attested form is a candidate.
+ * @param {Map<string, EdgeStats>} stats
+ * @param {{ threshold?: number, minCount?: number, protectMinCount?: number }} [opts]
+ * @returns {{ initial: number, final: number, merge: number }}
+ */
+export function edgeCounts(stats, opts) {
+	const rows = runEdgeCheck([...stats.keys()], stats, opts);
+	return {
+		initial: rows.filter((r) => r.tags.includes('INITIAL')).length,
+		final: rows.filter((r) => r.tags.includes('FINAL')).length,
+		merge: edgeCandidateSummary(rows).mergeCandidateCount,
 	};
 }

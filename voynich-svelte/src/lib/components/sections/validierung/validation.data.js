@@ -236,7 +236,7 @@ export const CHECK_GROUPS = [
 	{ id: 'models', checks: ['model-comparison'] },
 	{ id: 'prediction', checks: ['backwards-test'] },
 	{ id: 'ambiguity', checks: ['cut', 'gibberish'] },
-	{ id: 'morphology', checks: ['segmentation', 'edge-check', 'slot-grammar', 'word-length'] },
+	{ id: 'morphology', checks: ['segmentation', 'segmentation-grammar', 'edge-check', 'slot-grammar', 'word-length'] },
 	{ id: 'fingerprint', checks: ['entropy', 'zipf', 'hapax'] },
 	{ id: 'problems', checks: ['open-problems'] },
 ];
@@ -245,13 +245,13 @@ export const CHECK_GROUPS = [
  * Checks that test the archived Hebrew reading model. They live on their own page
  * (/archive/validation), away from the model-independent checks of /validation.
  */
-export const ARCHIVED_CHECKS = ['backwards-test', 'cut', 'gibberish', 'segmentation', 'edge-check'];
+export const ARCHIVED_CHECKS = ['backwards-test', 'cut', 'gibberish', 'segmentation-grammar'];
 
 /** Scale shown on the overview tile, for checks with a numeric criterion. @type {Record<string, ThresholdScale>} */
 export const CHECK_SCALES = {
 	cut: THRESHOLDS.cut,
 	gibberish: THRESHOLDS.gibberish,
-	segmentation: THRESHOLDS.segmentation,
+	'segmentation-grammar': THRESHOLDS.segmentation,
 	zipf: THRESHOLDS.zipf,
 };
 

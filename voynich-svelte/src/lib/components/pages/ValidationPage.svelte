@@ -95,6 +95,10 @@
 			};
 		},
 		'segmentation': () => {
+			const count = getDefaultSegmentationResult().salientCount;
+			return { level: 'neutral', label: `${count}`, value: count, display: `${count}`, source: 'data' };
+		},
+		'segmentation-grammar': () => {
 			const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
 			return {
 				...verdict(zoneLevel(THRESHOLDS.segmentation, segPct)),
@@ -265,6 +269,7 @@
 				{:else if activeId === 'cut'}<CutSection onStatus={statusHandler('cut')} />
 				{:else if activeId === 'gibberish'}<GibberishSection onStatus={statusHandler('gibberish')} />
 				{:else if activeId === 'segmentation'}<SegmentationSection onStatus={statusHandler('segmentation')} />
+				{:else if activeId === 'segmentation-grammar'}<SegmentationSection grammar onStatus={statusHandler('segmentation-grammar')} />
 				{:else if activeId === 'edge-check'}<EdgeCheckSection onStatus={statusHandler('edge-check')} />
 				{:else if activeId === 'slot-grammar'}<SlotGrammarSection />
 				{:else if activeId === 'word-length'}<WordLengthSection />

@@ -5,7 +5,7 @@
  */
 export const GIBBERISH_CONTENT = {
   de: {
-    title: 'Gibberish-Test',
+    title: 'Gibberish-Test des Regelsystems',
     intro: 'Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Ziel: ≤ 10 % strukturelle Falsch-Positive · Release-Stand: <strong>11,8 %</strong> (Seed 42, reproduzierbar). Dieselbe Prüfung läuft zusätzlich auf Voynich-ähnlichen Kontrolltexten, siehe unten.',
     entropyNoteHtml: 'Zur Entropie-Messung siehe <a href="/validierung?check=entropy">OP3-Audit</a>.',
     // Zone names only — the ranges come from THRESHOLDS (validation.data.js zoneLabels).
@@ -161,7 +161,7 @@ export const GIBBERISH_CONTENT = {
     tableHint: 'Zeile mit Enter oder Leertaste aufklappen.',
   },
   en: {
-    title: 'Gibberish test',
+    title: 'Gibberish test of the rule system',
     intro: 'Falsification tool: randomly generated pseudowords with Voynich-like character statistics are checked against the grammar rules. If too many of them passed, the rule system would be arbitrary. Target: ≤ 10 % structural false positives · release value: <strong>11.8 %</strong> (seed 42, reproducible). The same check also runs on Voynich-like control texts, see below.',
     entropyNoteHtml: 'For the entropy measurement see the <a href="/validation?check=entropy">OP3 audit</a>.',
     thresholds: {
