@@ -1,5 +1,6 @@
 <script>
   import PageFooter from '$lib/components/PageFooter.svelte';
+  import ArchiveNotice from '$lib/components/ArchiveNotice.svelte';
 
   /**
    * Full-viewport shell for app-like pages (translator, folio register): a
@@ -36,6 +37,7 @@
   </header>
 
   <main class="tool-main">
+    <ArchiveNotice dark />
     {@render children?.()}
   </main>
 

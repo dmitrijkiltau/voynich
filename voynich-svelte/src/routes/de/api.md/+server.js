@@ -62,6 +62,10 @@ export function GET({ url }) {
     L();
     L(`${cat.desc}`);
     L();
+    if (cat.archived) {
+      L(`> ${cat.archived}`);
+      L();
+    }
 
     for (const ep of cat.endpoints) {
       L(`### \`${ep.method}\` ${ep.path}`);

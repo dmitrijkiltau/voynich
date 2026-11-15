@@ -22,6 +22,14 @@ export const ARCHIVE_CONTENT = {
     why: `${AGAINST} von ${TOTAL} kontrollierten Tests sprechen gegen das Modell, ${OPEN} lassen es offen. Zwei vollständige, umkehrbare Kodierverfahren aus den eigenen Tabellen des Modells schneiden schlechter ab als die Naibbe-Chiffre. Auf Wort- und Satzebene werden Markov-Text und Chiffretext fast so oft „gelesen“ wie das Manuskript.`,
     whyLink: linkFor('de', '/validierung?check=model-comparison'),
     whyLinkLabel: '→ Modellvergleich und Testregister',
+    notice: {
+      title: 'Archiviertes Modell',
+      text: 'Diese Seite dokumentiert das hebräische Lesemodell. Es hat die Kontrolltests nicht bestanden und wird nicht weiterentwickelt. Sie ist kein Beleg für eine Entzifferung.',
+      hubHref: linkFor('de', '/archive'),
+      hubLabel: 'Zum Archiv',
+      comparisonHref: linkFor('de', '/validierung?check=model-comparison'),
+      comparisonLabel: 'Modellvergleich',
+    },
   },
   en: {
     lead: 'The Hebrew reading model is archived. Its readings do not tell the manuscript apart from meaningless control texts, and even a complete, reversible encoding procedure does not reproduce the manuscript’s statistics. The components (translator, methodology, lexicon, grammar) remain as documentation, are no longer developed and are no evidence of a decipherment.',
@@ -35,6 +43,14 @@ export const ARCHIVE_CONTENT = {
     why: `${AGAINST} of ${TOTAL} controlled tests count against the model, ${OPEN} leave it open. Two complete, reversible encoding procedures built from the model’s own tables do worse than the Naibbe cipher. At word and sentence level, Markov text and ciphertext are “read” almost as often as the manuscript.`,
     whyLink: linkFor('en', '/validation?check=model-comparison'),
     whyLinkLabel: '→ Model comparison and test register',
+    notice: {
+      title: 'Archived model',
+      text: 'This page documents the Hebrew reading model. It did not pass the control tests and is no longer developed. It is no evidence of a decipherment.',
+      hubHref: linkFor('en', '/archive'),
+      hubLabel: 'Go to the archive',
+      comparisonHref: linkFor('en', '/validation?check=model-comparison'),
+      comparisonLabel: 'Model comparison',
+    },
   },
 };
 

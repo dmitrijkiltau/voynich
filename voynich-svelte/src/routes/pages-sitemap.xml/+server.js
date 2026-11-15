@@ -1,6 +1,7 @@
 /**
  * Page sitemap — bilingual (EN root, DE under /de/), each pair marked with
- * hreflang alternates and a canonical link.
+ * hreflang alternates and a canonical link. Archived pages (Hebrew reading model) are
+ * left out: they carry noindex and stay crawlable (see SeoLinks.svelte).
  * @type {import('./$types').RequestHandler}
  */
 export function GET({ url }) {
@@ -11,12 +12,7 @@ export function GET({ url }) {
 	const pagePairs = [
 		{ en: '/', de: '/de', changefreq: 'daily', priority: '1.0' },
 		{ en: '/folios', de: '/de/folios', changefreq: 'daily', priority: '0.9' },
-		{ en: '/translator', de: '/de/uebersetzer', changefreq: 'weekly', priority: '0.9' },
-		{ en: '/lexicon', de: '/de/lexikon', changefreq: 'weekly', priority: '0.9' },
-		{ en: '/grammar', de: '/de/grammatik', changefreq: 'weekly', priority: '0.8' },
-		{ en: '/methodology', de: '/de/methodik', changefreq: 'weekly', priority: '0.8' },
 		{ en: '/validation', de: '/de/validierung', changefreq: 'weekly', priority: '0.8' },
-		{ en: '/archive', de: '/de/archiv', changefreq: 'monthly', priority: '0.5' },
 		{ en: '/decipherment-system', de: '/de/voynich-entzifferungssystem', changefreq: 'daily', priority: '0.8' },
 		{ en: '/decipherment-system.md', de: '/de/voynich-entzifferungssystem.md', changefreq: 'daily', priority: '0.7' },
 		{ en: '/validation.md', de: '/de/validierung.md', changefreq: 'weekly', priority: '0.7' },

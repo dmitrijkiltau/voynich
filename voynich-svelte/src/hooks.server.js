@@ -57,11 +57,6 @@ export async function handle({ event, resolve }) {
 	const cookieHeader = event.request.headers.get('cookie') ?? '';
 	const cookie = parseCookie(cookieHeader, LOCALE_COOKIE);
 
-	// Renamed sitemap endpoint keeps the old URL working.
-	if (path === '/lexikon-sitemap.xml') {
-		return new Response(null, { status: 301, headers: { location: '/lexicon-sitemap.xml' } });
-	}
-
 	// 1) Old German root slugs → permanent redirect to the /de/ tree.
 	for (const [from, to] of OLD_ROOT_REDIRECTS) {
 		if (path === from) {

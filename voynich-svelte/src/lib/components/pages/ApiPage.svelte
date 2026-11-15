@@ -7,6 +7,7 @@
 	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
 	import EndpointCard from '$lib/components/sections/api/EndpointCard.svelte';
 	import DataTable from '$lib/components/DataTable.svelte';
+	import InfoCard from '$lib/components/InfoCard.svelte';
 	import { resolveApiData } from '$lib/components/sections/api/api.data.js';
 	import { sidebar } from '$lib/sidebar.svelte.js';
 	import { restoreScrollFromHash, scrollToSection, watchSectionScroll } from '$lib/section-scrollspy.svelte.js';
@@ -77,6 +78,9 @@
 		{#each filteredCategories as cat (cat.id)}
 			<Section id={cat.id} class="cat-section" wide>
 				<h2 class="cat-heading">{cat.label}</h2>
+				{#if cat.archived}
+					<InfoCard tone="red" size="sm" class="cat-archived"><p>{cat.archived}</p></InfoCard>
+				{/if}
 				{#each cat.endpoints as ep (ep.id)}
 					<EndpointCard endpoint={ep} badgeVariant={cat.color} badgeLabel={cat.badge} />
 				{/each}
@@ -130,6 +134,10 @@
 		margin: 0 0 1.4rem;
 		padding-bottom: .5rem;
 		border-bottom: 1px solid var(--parch-dk);
+	}
+
+	:global(.cat-section .cat-archived) {
+		margin-bottom: 1.4rem;
 	}
 
 	:global(.cat-section .endpoint + .endpoint) {

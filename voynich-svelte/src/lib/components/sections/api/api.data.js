@@ -6,6 +6,9 @@
  *
  * @typedef {{ en: string, de: string }} L10n
  *
+ * Categories serving the archived Hebrew reading model carry `archived`: one sentence shown
+ * under the category heading and in the Markdown export.
+ *
  * @typedef {{
  *   name: string,
  *   in: 'path' | 'query',
@@ -37,6 +40,7 @@
  *   desc: L10n,
  *   color: 'red' | 'blue' | 'green' | 'gold' | 'default',
  *   badge: L10n,
+ *   archived?: L10n,
  *   endpoints: ApiEndpointSource[],
  * }} ApiCategorySource
  *
@@ -71,6 +75,7 @@
  *   desc: string,
  *   color: 'red' | 'blue' | 'green' | 'gold' | 'default',
  *   badge: string,
+ *   archived?: string,
  *   endpoints: ApiEndpoint[],
  * }} ApiCategory
  */
@@ -519,6 +524,10 @@ export const API_CATEGORIES = [
 		desc: { en: 'Access to the Voynich lexicon with filter and search functions', de: 'Zugriff auf das Voynich-Lexikon mit Filter- und Suchfunktionen' },
 		color: 'blue',
 		badge: { en: 'Lexicon', de: 'Lexikon' },
+		archived: {
+			en: 'Archived: these endpoints serve the lexicon of the Hebrew reading model, which did not pass the control tests and is no longer developed.',
+			de: 'Archiviert: Diese Endpunkte liefern das Lexikon des hebräischen Lesemodells, das die Kontrolltests nicht bestanden hat und nicht weiterentwickelt wird.',
+		},
 		endpoints: [
 			{
 				id: 'api-lexicon',
@@ -661,6 +670,10 @@ export const API_CATEGORIES = [
 		desc: { en: 'EVA→Hebrew mapping and grammar rules', de: 'EVA→Hebräisch-Mapping und Grammatikregeln' },
 		color: 'green',
 		badge: { en: 'Grammar', de: 'Grammatik' },
+		archived: {
+			en: 'Archived: these endpoints serve the character mapping and grammar rules of the Hebrew reading model, which did not pass the control tests and is no longer developed.',
+			de: 'Archiviert: Diese Endpunkte liefern das Zeichenmapping und die Grammatikregeln des hebräischen Lesemodells, das die Kontrolltests nicht bestanden hat und nicht weiterentwickelt wird.',
+		},
 		endpoints: [
 			{
 				id: 'api-mapping',
@@ -759,6 +772,10 @@ export const API_CATEGORIES = [
 		desc: { en: 'Translation and backtest', de: 'Übersetzung und Rückwärtstest' },
 		color: 'default',
 		badge: { en: 'Service', de: 'Dienst' },
+		archived: {
+			en: 'Archived: translate and backtest belong to the Hebrew reading model, which did not pass the control tests and is no longer developed.',
+			de: 'Archiviert: Übersetzung und Rückwärtstest gehören zum hebräischen Lesemodell, das die Kontrolltests nicht bestanden hat und nicht weiterentwickelt wird.',
+		},
 		endpoints: [
 			{
 				id: 'api-translate',
@@ -810,6 +827,7 @@ export function resolveApiData(locale) {
 		label: cat.label[locale],
 		desc: cat.desc[locale],
 		badge: cat.badge[locale],
+		archived: cat.archived?.[locale],
 		endpoints: cat.endpoints.map((ep) => ({
 			...ep,
 			short: ep.short[locale],

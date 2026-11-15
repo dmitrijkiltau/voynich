@@ -1,5 +1,5 @@
 import { t } from '$lib/i18n/messages.js';
-import { linkFor } from '$lib/i18n/link.js';
+import { linkFor, canonicalize } from '$lib/i18n/link.js';
 
 /**
  * @typedef {{ labelKey: string, href: string, match?: string, archived?: boolean, children?: NavItem[] }} NavItem
@@ -79,4 +79,28 @@ export function getSectionNavItems(locale, canonicalHref) {
 	return (entry?.children ?? [])
 		.map((child) => ({ id: child.href.split(/#|\?check=/)[1], label: t(locale, child.labelKey) }))
 		.filter((item) => item.id);
+}
+
+/** Canonical hrefs of the archived Hebrew reading model: every `archived` entry plus the archive hub. */
+const ARCHIVED_HREFS = [...NAV_TREE_RAW.filter((item) => item.archived).map((item) => item.href), '/archive'];
+
+/**
+ * True when the pathname belongs to the archived Hebrew reading model, in either locale:
+ * archive hub, translator, lexicon and lexeme pages, grammar and rule pages, methodology.
+ * Drives the robots noindex meta (SeoLinks) and the archive notice.
+ * @param {string} pathname e.g. "/de/lexikon/koldm"
+ * @returns {boolean}
+ */
+export function isArchivedPath(pathname) {
+	const path = canonicalize(pathname);
+	return ARCHIVED_HREFS.some((href) => path === href || path.startsWith(`${href}/`));
+}
+
+/**
+ * True for the archive hub itself (either locale).
+ * @param {string} pathname
+ * @returns {boolean}
+ */
+export function isArchiveHubPath(pathname) {
+	return canonicalize(pathname) === '/archive';
 }

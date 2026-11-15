@@ -2,6 +2,7 @@
   import SectionNav from '$lib/components/SectionNav.svelte';
   import PageHeader from '$lib/components/PageHeader.svelte';
   import PageFooter from '$lib/components/PageFooter.svelte';
+  import ArchiveNotice from '$lib/components/ArchiveNotice.svelte';
 
   /** @type {{
    *   navItems?: Array<{id:string,label:string}>,
@@ -49,6 +50,8 @@
     {/if}
 
     <SectionNav bind:activeSection {navItems} {onNavigate} />
+
+    <ArchiveNotice />
 
     {@render children?.()}
 
