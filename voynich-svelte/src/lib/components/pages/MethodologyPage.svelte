@@ -1,10 +1,9 @@
 <script>
-	import { getStats, pageKicker, pageTitle } from '$lib';
+	import { pageKicker, pageTitle } from '$lib';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import MethodologySection from '$lib/components/sections/methodology/MethodologySection.svelte';
 	import MappingSection from '$lib/components/sections/methodology/MappingSection.svelte';
-	import { evaBar } from '$lib/eva-bar.svelte.js';
 	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
 	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
 	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
@@ -12,7 +11,6 @@
 	import Section from '$lib/components/Section.svelte';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 
-	const S = $derived(getStats(getLocale()));
 	const navItems = $derived(getSectionNavItems(getLocale(), '/methodology'));
 
 	let activeSection = $state('methodology');
@@ -29,11 +27,6 @@
 	headerKicker={pageKicker(getLocale())}
 	headerTitle={tt('page.methodology.title')}
 	headerSubtitle={tt('page.methodology.subtitle')}
-	footerSubtitle={tt('page.methodology.footer', {
-		lexicon: S.lexicon,
-		rules: S.rules,
-		backtest: S.backtestFraction,
-	})}
 >
 	<Section class="methodik-intro">
 		<p>{C.lead}</p>
@@ -48,7 +41,7 @@
 	</Section>
 
 	<MethodologySection />
-	<MappingSection onInsert={evaBar.insertChar} />
+	<MappingSection />
 	<WordClassesSection />
 	<MarginStarsSection />
 </PageShell>

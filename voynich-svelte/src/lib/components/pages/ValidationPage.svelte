@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { LEXICON, STATS, getStats, pageTitle } from '$lib';
+	import { LEXICON, STATS, pageTitle } from '$lib';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 	import ToolShell from '$lib/components/ToolShell.svelte';
 	import ToolDossier from '$lib/components/ToolDossier.svelte';
@@ -36,7 +36,6 @@
 
 	/** @typedef {import('$lib/components/sections/validierung/validation.data.js').ValidationStatus} ValidationStatus */
 
-	const S = $derived(getStats(getLocale()));
 	const navItems = $derived(getSectionNavItems(getLocale(), '/validation'));
 
 	/**
@@ -213,11 +212,6 @@
 	title={tt('page.validation.title')}
 	subtitle={activeItem?.label ?? tt('val.overview.subtitle', { count: navItems.length })}
 	actions={activeItem ? pager : undefined}
-	footerSubtitle={tt('page.validation.footer', {
-		backtest: S.backtestFraction,
-		lexicon: S.lexicon,
-		rules: S.rules,
-	})}
 >
 	{#if activeItem}
 		<ToolDossier>

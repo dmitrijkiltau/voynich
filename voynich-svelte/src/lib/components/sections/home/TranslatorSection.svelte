@@ -36,7 +36,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	const TOKEN_RULE_MAP = buildTokenRuleMap();
 
 	/**
-	 * Fallback for lone EVA graphemes (e.g. inserted from the mapping grid):
+	 * Fallback for lone EVA graphemes (e.g. a single typed character):
 	 * shows the character mapping instead of [x?]. Deliberately not part of
 	 * lookupWord — readability stats and the API must keep lexicon semantics.
 	 * @param {string} w

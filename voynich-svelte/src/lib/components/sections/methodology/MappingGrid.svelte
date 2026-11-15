@@ -1,5 +1,5 @@
 <script>
-	let { MAPPING, onInsert = undefined } = $props();
+	let { MAPPING } = $props();
 
 	let copiedEva = $state('');
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -42,11 +42,7 @@
 			<div class="mgrid">
 				{#each entries as m (m.eva)}
 					<div class="mcell">
-						{#if onInsert}
-							<button class="e" title={`In Eingabe einfügen: ${m.eva}`} onclick={() => onInsert(m.eva)}>{m.eva}</button>
-						{:else}
-							<span class="e">{m.eva}</span>
-						{/if}
+						<span class="e">{m.eva}</span>
 						<span class="arr">→</span>
 						<button
 							class="h"
@@ -106,15 +102,6 @@
 			border: 1px solid transparent;
 			padding: .05rem .2rem;
 			transition: background var(--t-norm), border-color var(--t-norm);
-		}
-
-		& button.e {
-			cursor: pointer;
-
-			&:hover {
-				background: var(--tint-xs);
-				border-color: var(--border);
-			}
 		}
 
 		& .arr { color: var(--border); font-size: var(--text-xs); }

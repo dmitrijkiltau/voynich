@@ -19,10 +19,10 @@
 	 * `toolbar` is bound by the page to receive the search toolbar snippet, so
 	 * it can render inside the page's ToolShell bar while still driving this
 	 * section's state.
-	 * @type {{ onInsert: (eva: string) => void, toolbar?: import('svelte').Snippet }}
+	 * @type {{ toolbar?: import('svelte').Snippet }}
 	 */
 	// eslint-disable-next-line no-useless-assignment -- the bound value is read by the parent
-	let { onInsert, toolbar = $bindable() } = $props();
+	let { toolbar = $bindable() } = $props();
 	// eslint-disable-next-line no-useless-assignment -- hands the snippet up to the page
 	toolbar = searchToolbar;
 
@@ -364,7 +364,6 @@
 
 				<LexiconEntrySummary
 					record={selected}
-					{onInsert}
 					openHref={link('/lexicon/' + encodeURIComponent(selected.eva))}
 					openLabel={tt('lexDetail.full')}
 					onRelated={(eva) => show(eva)}

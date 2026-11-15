@@ -100,6 +100,11 @@ export const TEST_REGISTER = [
 	{ id: 'mechanism-test', date: '2026-11-14', preregistered: true, hash: '396fc47d', verdict: 'undecided' },
 ];
 
+/** Research-state counts shared by the stats bar and the default page footer. */
+export const MODEL_COUNT = MODELS.length - 1;
+export const TEST_COUNT = TEST_REGISTER.length;
+export const PREREGISTERED_COUNT = TEST_REGISTER.filter((t) => t.preregistered).length;
+
 /**
  * Non-manuscript model closest to the manuscript on one metric.
  * @param {MetricId} metric

@@ -8,8 +8,8 @@
  */
 
 const DOC_CHROME_DE = {
-  title: 'Voynich-Manuskript: Formales Entzifferungssystem',
-  subtitle: (/** @type {string} */ v, /** @type {string} */ d) => `EVA → Hebräisch-Aramäisch · Version ${v} · ${d}`,
+  title: 'Voynich Manuscript Research Framework',
+  subtitle: (/** @type {string} */ v, /** @type {string} */ d) => `Version ${v} · ${d}`,
   languages: (/** @type {string | number} */ n) => `Sprachen A & B · Folios ${n}`,
   footerStats: (/** @type {string | number} */ lex, /** @type {string | number} */ rules, /** @type {string | number} */ bt) => `Lexikon: ${lex} Einträge · Grammatikregeln: ${rules} · Rückwärtstest: ${bt}`,
   docNote: 'Dieses Dokument ist ein Forschungshilfsmittel. Alle Übersetzungen sind Hypothesen und laden zur Falsifikation ein.',
@@ -337,8 +337,8 @@ const DOC_CHROME_DE = {
 
 /** @type {DocChrome} */
 const DOC_CHROME_EN = {
-  title: 'Voynich Manuscript: Formal Decipherment System',
-  subtitle: (/** @type {string} */ v, /** @type {string} */ d) => `EVA → Hebrew-Aramaic · Version ${v} · ${d}`,
+  title: 'Voynich Manuscript Research Framework',
+  subtitle: (/** @type {string} */ v, /** @type {string} */ d) => `Version ${v} · ${d}`,
   languages: (/** @type {string | number} */ n) => `Languages A & B · Folios ${n}`,
   footerStats: (/** @type {string | number} */ lex, /** @type {string | number} */ rules, /** @type {string | number} */ bt) => `Lexicon: ${lex} entries · Grammar rules: ${rules} · Backwards test: ${bt}`,
   docNote: 'This document is a research aid. All translations are hypotheses and are open to falsification.',

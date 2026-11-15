@@ -16,7 +16,6 @@
 	 * @type {{
 	 *   record: import('./lexicon-browser.utils.js').BrowserRecord,
 	 *   heading?: 'h1' | 'h2',
-	 *   onInsert?: (eva: string) => void,
 	 *   openHref?: string,
 	 *   openLabel?: string,
 	 *   onOpen?: () => void,
@@ -27,7 +26,6 @@
 	let {
 		record,
 		heading = 'h2',
-		onInsert,
 		openHref = '',
 		openLabel = '',
 		onOpen,
@@ -57,26 +55,6 @@
 
 	/** @param {string} id */
 	const ruleHref = (id) => (RULE_BY_ID.has(id) ? link('/grammar/' + id) : null);
-
-	const INSERTED_FEEDBACK_MS = 2000;
-	let inserted = $state(false);
-	/** @type {ReturnType<typeof setTimeout> | undefined} */
-	let insertedTimer;
-
-	/** Inserts the word; the "inserted" confirmation fades back after a moment, restarting on every insert. */
-	function insert() {
-		onInsert?.(record.eva);
-		inserted = true;
-		clearTimeout(insertedTimer);
-		insertedTimer = setTimeout(() => { inserted = false; }, INSERTED_FEEDBACK_MS);
-	}
-
-	// A different entry starts without the previous entry's confirmation.
-	$effect(() => {
-		void record.eva;
-		inserted = false;
-		return () => clearTimeout(insertedTimer);
-	});
 </script>
 
 <header class="lx-entry">
@@ -101,14 +79,9 @@
 	{#if e.note}<p class="lx-entry-note">{e.note}</p>{/if}
 </header>
 
-{#if onInsert || openHref}
+{#if openHref}
 	<div class="lx-pane-actions">
-		{#if onInsert}
-			<button class="lx-insert" onclick={insert}>{inserted ? C.pane.inserted : C.pane.insert}</button>
-		{/if}
-		{#if openHref}
-			<a class="lx-open" href={openHref} onclick={onOpen}>{openLabel}</a>
-		{/if}
+		<a class="lx-open" href={openHref} onclick={onOpen}>{openLabel}</a>
 	</div>
 {/if}
 
@@ -291,21 +264,6 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: .5rem 1rem;
-	}
-
-	.lx-insert {
-		padding: 3px 12px;
-		border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-		border-radius: var(--radius-sm);
-		background: color-mix(in srgb, var(--gold) 14%, transparent);
-		color: var(--dark-text);
-		font-family: var(--font-mono);
-		font-size: var(--text-mono);
-		cursor: pointer;
-		transition: background var(--t-fast);
-
-		&:hover { background: color-mix(in srgb, var(--gold) 28%, transparent); }
-		&:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 	}
 
 	.lx-open {

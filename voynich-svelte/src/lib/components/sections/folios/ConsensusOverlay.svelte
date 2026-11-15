@@ -1,14 +1,12 @@
 <script>
   import { deriveParagraphInfo, boundaryFlags } from '$lib/eva-utils.js';
-  import { lexLookup, computeFolioReadability } from '$lib/lexicon-lookup.js';
+  import { lexLookup } from '$lib/lexicon-lookup.js';
   import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
   import LexemPopover from '$lib/components/LexemPopover.svelte';
-  import Button from '$lib/components/Button.svelte';
-  import Chip from '$lib/components/Chip.svelte';
   import Star from '$lib/components/Star.svelte';
   import StarDetail from '$lib/components/StarDetail.svelte';
-  import { tt, link } from '$lib/i18n/locale.svelte.js';
+  import { tt } from '$lib/i18n/locale.svelte.js';
   import { page } from '$app/state';
 
   let { folioData = null, folioId = '', onClose } = $props();
@@ -92,8 +90,6 @@
       return { header };
     });
   });
-
-  const readability = $derived(folioData ? computeFolioReadability(folioData) : null);
 </script>
 
 <Dialog
@@ -104,33 +100,6 @@
   class="consensus-dialog"
   persistSize
 >
-  {#snippet header()}
-    {#if readability}
-      <Popover hover={true}>
-        {#snippet trigger()}
-          <Chip variant="gold">{readability.pct} %</Chip>
-        {/snippet}
-        <span>{tt('overlay.consensus.readability', { known: readability.known, total: readability.total })}</span>
-      </Popover>
-    {/if}
-    <Popover hover={true}>
-      {#snippet trigger()}
-        <Button
-          href={link(`/translator?load=${folioId}`)}
-          variant="ghost" size="icon" shape="square"
-          aria-label={tt('overlay.consensus.openTranslator')}
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-            <polyline points="15 3 21 3 21 9"/>
-            <line x1="10" y1="14" x2="21" y2="3"/>
-          </svg>
-        </Button>
-      {/snippet}
-      <span>{tt('overlay.consensus.openTranslator')}</span>
-    </Popover>
-  {/snippet}
-
   {#if _consensus.length}
     {#snippet starPopover(/** @type {any} */ s)}
       {#if s}

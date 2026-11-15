@@ -5,40 +5,39 @@ import { refsForLocale } from '$lib/components/sections/home/references.data.js'
 import { linkFor } from '$lib/i18n/link.js';
 
 const M = {
-	title: { en: '# Voynich Manuscript: Decipherment Analysis', de: '# Voynich-Manuskript: Entzifferungsanalyse' },
+	title: { en: '# Voynich Manuscript Research Framework', de: '# Voynich Manuscript Research Framework' },
 	version: { en: (/** @type {string} */ v, /** @type {string} */ d) => `> Version ${v} (${d})`, de: (/** @type {string} */ v, /** @type {string} */ d) => `> Version ${v} (${d})` },
-	hypothesis: {
+	framing: {
 		en: [
-			'> Hypothesis: The Voynich Manuscript is written in Mishnaic Hebrew with Aramaic',
-			'> loan particles, encoded through a consonantal alphabet with Niqqud markers as',
-			'> vowel helpers.',
+			'> The Voynich Manuscript is undeciphered. This framework compares competing models of how the text',
+			'> came about with the same statistics and against control texts. The Hebrew reading model is archived.',
 		],
 		de: [
-			'> Hypothese: Das Voynich-Manuskript ist in Mischna-Hebräisch mit aramäischen Lehnpartikeln verfasst,',
-			'> verschlüsselt durch ein konsonantisches Alphabet mit Niqqud-Markierungen als Vokalhelfer.',
+			'> Das Voynich-Manuskript ist nicht entziffert. Dieses Framework vergleicht konkurrierende Modelle zur',
+			'> Entstehung des Textes mit denselben Kennzahlen und gegen Kontrolltexte. Das hebräische Lesemodell ist archiviert.',
 		],
 	},
 	pages: { en: '## Pages', de: '## Seiten' },
-	home: { en: 'Home: hypothesis & KPIs, stats bar, manuscript overview, history, assumptions, references, translator, methodological care, explore further', de: 'Startseite: Hypothese & KPIs, Entzifferungssystem in Zahlen, Manuskriptüberblick, Geschichte, Grundannahmen, Referenzen, Übersetzer, methodische Sorgfalt, weiterführende Bereiche' },
+	home: { en: 'Home: project framing, research state in numbers, manuscript overview, history, assumptions, methodological care, explore further', de: 'Startseite: Projektrahmen, Forschungsstand in Zahlen, Manuskriptüberblick, Geschichte, Grundannahmen, methodische Sorgfalt, weiterführende Bereiche' },
 	foliosLine: {
 		en: (/** @type {number} */ n) => `Folio register: ${n} recorded folios, ${STATS.foliosAnalyzed} analyzed (${STATS.folioCoverage}%)`,
 		de: (/** @type {number} */ n) => `Folioregister: ${n} erfasste Folios, ${STATS.foliosAnalyzed} analysiert (${STATS.folioCoverage}%)`,
 	},
 	lexiconLine: {
-		en: () => `${STATS.lexicon} confirmed words + candidates (overview & filter), stem words, derived words, word/letter frequencies`,
-		de: () => `${STATS.lexicon} bestätigte Wörter + Kandidaten (Übersicht & Filter), Stammwörter, abgeleitete Wörter, Wort-/Buchstabenfrequenzen`,
+		en: () => `Archived Hebrew reading model: ${STATS.lexicon} confirmed words + candidates (overview & filter), stem words, derived words, word/letter frequencies`,
+		de: () => `Archiviertes hebräisches Lesemodell: ${STATS.lexicon} bestätigte Wörter + Kandidaten (Übersicht & Filter), Stammwörter, abgeleitete Wörter, Wort-/Buchstabenfrequenzen`,
 	},
 	grammarLine: {
-		en: () => `${RULES.length} grammar rules (${STATS.validatedRules} validated), prefixes, suffixes, verb paradigm`,
-		de: () => `${RULES.length} Grammatikregeln (${STATS.validatedRules} validiert), Präfixe, Suffixe, Verbparadigma`,
+		en: () => `Archived Hebrew reading model: ${RULES.length} grammar rules (${STATS.validatedRules} validated), prefixes, suffixes, verb paradigm`,
+		de: () => `Archiviertes hebräisches Lesemodell: ${RULES.length} Grammatikregeln (${STATS.validatedRules} validiert), Präfixe, Suffixe, Verbparadigma`,
 	},
 	methodologyLine: { en: 'Character mapping, word classes, margin stars', de: 'Zeichenmapping, Wortklassen, Randsterne' },
 	validationLine: {
 		en: 'Backtest, CUT test, segmentation, edge check, gibberish test, word length, entropy, open problems',
 		de: 'Rückwärtstest, CUT-Test, Segmentierung, Edge-Check, Gibberish-Test, Wortlänge, Entropie, Offene Probleme',
 	},
-	systemLine: { en: 'Complete decipherment-system document (HTML)', de: 'Vollständiges Entzifferungssystem-Dokument (HTML)' },
-	systemMdLine: { en: 'Decipherment system as Markdown (text/plain)', de: 'Entzifferungssystem als Markdown (text/plain)' },
+	systemLine: { en: 'Complete research-framework document (HTML)', de: 'Vollständiges Framework-Dokument (HTML)' },
+	systemMdLine: { en: 'Research-framework document as Markdown (text/plain)', de: 'Framework-Dokument als Markdown (text/plain)' },
 	apiHtml: { en: 'API documentation: REST endpoint reference with request/response examples', de: 'API-Dokumentation: REST-Endpunkt-Referenz mit Request-/Response-Beispielen' },
 	apiMd: { en: 'API documentation as Markdown (text/plain)', de: 'API-Dokumentation als Markdown (text/plain)' },
 	stats: { en: '## Statistics', de: '## Statistik' },
@@ -85,7 +84,7 @@ export function GET({ url }) {
 		pick(M.title),
 		pick(M.version)(S.version, S.date),
 		'',
-		...pick(M.hypothesis),
+		...pick(M.framing),
 		'',
 		pick(M.pages),
 		`- [${pick(M.home)}](${origin}${link('/')})`,

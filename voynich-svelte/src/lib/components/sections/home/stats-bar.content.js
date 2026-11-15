@@ -1,9 +1,9 @@
 import { linkFor } from '$lib/i18n/link.js';
-import { MODELS, TEST_REGISTER } from '$lib/components/sections/validierung/model-comparison.data.js';
+import { MODELS, MODEL_COUNT as MODELS_N, TEST_COUNT as TESTS_N, PREREGISTERED_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
 
-const MODEL_COUNT = String(MODELS.length - 1);
-const TEST_COUNT = String(TEST_REGISTER.length);
-const PREREGISTERED = TEST_REGISTER.filter((t) => t.preregistered).length;
+const MODEL_COUNT = String(MODELS_N);
+const TEST_COUNT = String(TESTS_N);
+const PREREGISTERED = PREREGISTERED_COUNT;
 const HAPAX = /** @type {number} */ (MODELS[0].values.hapax);
 
 /**

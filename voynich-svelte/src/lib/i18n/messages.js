@@ -51,7 +51,7 @@ export const MESSAGES = {
 	'footer.markdown': { en: 'Markdown', de: 'Markdown' },
 	'footer.api': { en: 'API', de: 'API' },
 	'footer.export.title': { en: 'Export or print', de: 'Exportieren oder drucken' },
-	'footer.markdown.title': { en: 'System document as Markdown', de: 'Entzifferungssystem als Markdown' },
+	'footer.markdown.title': { en: 'System document as Markdown', de: 'Systemdokument als Markdown' },
 	'footer.validation.title': { en: 'Validation protocols as Markdown', de: 'Validierungsprotokolle als Markdown' },
 	'footer.api.title': { en: 'API documentation as Markdown', de: 'API-Dokumentation als Markdown' },
 
@@ -60,15 +60,9 @@ export const MESSAGES = {
 	'palette.placeholder': { en: 'Search folios, lexicon, grammar …', de: 'Suche Folia, Lexikon, Grammatik …' },
 	'palette.search': { en: 'Search', de: 'Suche' },
 	'palette.noResults': { en: 'No results.', de: 'Keine Ergebnisse.' },
-	'palette.enterTranslate': { en: 'Press Enter to translate →', de: 'Drücke Enter zur Übersetzung →' },
 	'palette.group.folios': { en: 'Folios', de: 'Folia' },
-	'palette.group.lexicon': { en: 'Lexicon', de: 'Lexikon' },
-	'palette.group.grammar': { en: 'Grammar', de: 'Grammatik' },
-
-	// ── Floating EVA bar ─────────────────────────────────────────
-	'evaBar.translate': { en: 'Translate →', de: 'Übersetzen →' },
-	'evaBar.inputAria': { en: 'EVA input (floating)', de: 'EVA-Eingabe (schwebend)' },
-	'evaBar.clear': { en: 'Clear input', de: 'Eingabe löschen' },
+	'palette.group.lexicon': { en: 'Lexicon (archived)', de: 'Lexikon (archiviert)' },
+	'palette.group.grammar': { en: 'Grammar (archived)', de: 'Grammatik (archiviert)' },
 
 	// ── Common ───────────────────────────────────────────────────
 	'common.close': { en: 'Close', de: 'Schließen' },
@@ -197,8 +191,6 @@ export const MESSAGES = {
 
 	// ── Folio overlays ───────────────────────────────────────────
 	'overlay.consensus.title': { en: 'Consensus transcription', de: 'Konsenstranskription' },
-	'overlay.consensus.readability': { en: 'Readability: {known} of {total} tokens recognized', de: 'Lesbarkeit: {known} von {total} Tokens erkannt' },
-	'overlay.consensus.openTranslator': { en: 'Open in translation tool', de: 'Im Übersetzungstool öffnen' },
 	'overlay.consensus.empty': { en: 'No transcription data available.', de: 'Keine Transkriptionsdaten vorhanden.' },
 
 	// ── Folio detail panel ───────────────────────────────────────
@@ -509,14 +501,6 @@ export const MESSAGES = {
 		en: 'Archived Hebrew reading model: EVA → Hebrew-Aramaic, foundations & formal mapping',
 		de: 'Archiviertes hebräisches Lesemodell: EVA → Hebräisch-Aramäisch, Grundlagen & formales Mapping',
 	},
-	'page.methodology.footer': {
-		en: 'Lexicon: {lexicon} entries · {rules} grammar rules · Backtest match: {backtest}',
-		de: 'Lexikon: {lexicon} Einträge · {rules} Grammatikregeln · {backtest} Rückwärtstest-Übereinstimmung',
-	},
-	'page.validation.footer': {
-		en: 'Backtest: {backtest} · Lexicon: {lexicon} entries · {rules} grammar rules',
-		de: 'Rückwärtstest: {backtest} · Lexikon: {lexicon} Einträge · {rules} Grammatikregeln',
-	},
 	'page.home.title': {
 		en: 'The Voynich manuscript: competing models, tested against controls',
 		de: 'Das Voynich-Manuskript: konkurrierende Modelle, gegen Kontrollen geprüft',
@@ -618,7 +602,7 @@ export const MESSAGES = {
 	'md.api.title': { en: 'Voynich manuscript: JSON API', de: 'Voynich-Manuskript: JSON-API' },
 	'md.api.intro': {
 		en: 'This page documents every JSON endpoint of the Voynich decipherment system API in a format optimized for LLM-based retrieval systems.',
-		de: 'Diese Seite beschreibt alle JSON-Endpunkte der Voynich-Entzifferungssystem-API in einem für LLM-basierte Retrieval-Systeme optimierten Format.',
+		de: 'Diese Seite beschreibt alle JSON-Endpunkte der Voynich-Manuskript-API in einem für LLM-basierte Retrieval-Systeme optimierten Format.',
 	},
 	'md.api.overview': { en: 'Overview', de: 'Übersicht' },
 	'md.api.baseUrl': { en: 'Base URL', de: 'Basis-URL' },
@@ -636,14 +620,14 @@ export const MESSAGES = {
 	'md.api.required.no': { en: 'no', de: 'nein' },
 	'md.api.response.example': { en: 'Response (example)', de: 'Response (Beispiel)' },
 	'md.api.examples': { en: 'Examples', de: 'Beispiele' },
-	'md.api.generated': { en: 'Generated on {date} from Voynich decipherment system v{version}.', de: 'Erzeugt am {date} aus Voynich-Entzifferungssystem v{version}.' },
+	'md.api.generated': { en: 'Generated on {date} from Voynich Manuscript Research Framework v{version}.', de: 'Erzeugt am {date} aus Voynich Manuscript Research Framework v{version}.' },
 
 	// ── Page title suffix / kicker / footer ──────────────────────
-	'brand.system': { en: 'Voynich Decipherment System', de: 'Voynich Entzifferungssystem' },
+	'brand.system': { en: 'Voynich Manuscript Research Framework', de: 'Voynich Manuscript Research Framework' },
 	'brand.manuscript': { en: 'Voynich manuscript', de: 'Voynich-Manuskript' },
-	'brand.pageSuffix': { en: 'Voynich Manuscript Decipherment System', de: 'Voynich Entzifferungssystem' },
-	'brand.kicker': { en: 'Voynich Manuscript · Version {v}', de: 'Voynich-Manuskript · Version {v}' },
-	'footer.titleLine': { en: 'Voynich Manuscript Decipherment System', de: 'Voynich-Manuskript Entzifferungssystem' },
+	'brand.pageSuffix': { en: 'Voynich Manuscript Research Framework', de: 'Voynich Manuscript Research Framework' },
+	'brand.kicker': { en: 'Voynich Manuscript Research Framework · Version {v}', de: 'Voynich Manuscript Research Framework · Version {v}' },
+	'footer.titleLine': { en: 'Voynich Manuscript Research Framework', de: 'Voynich Manuscript Research Framework' },
 	'footer.legal': { en: 'Legal notice & privacy', de: 'Impressum & Datenschutz' },
 
 	// ── Cookie consent ───────────────────────────────────────────
@@ -674,9 +658,9 @@ export const MESSAGES = {
 	'cookie.ariaIcon': { en: 'Cookie settings', de: 'Cookie-Einstellungen' },
 
 	// ── Decipherment-system document ─────────────────────────────
-	'doc.title': { en: 'Decipherment system document v{v}', de: 'Entzifferungssystem-Dokument v{v}' },
-	'doc.heading': { en: 'Voynich Manuscript: Formal Decipherment System', de: 'Voynich-Manuskript: Formales Entzifferungssystem' },
-	'doc.meta.eva': { en: 'EVA → Hebrew-Aramaic · Version {v} · {date}', de: 'EVA → Hebräisch-Aramäisch · Version {v} · {date}' },
+	'doc.title': { en: 'Research framework document v{v}', de: 'Research-Framework-Dokument v{v}' },
+	'doc.heading': { en: 'Voynich Manuscript Research Framework', de: 'Voynich Manuscript Research Framework' },
+	'doc.meta.eva': { en: 'Version {v} · {date}', de: 'Version {v} · {date}' },
 	'doc.meta.folios': { en: 'Languages A & B · Folios {folios}', de: 'Sprachen A & B · Folios {folios}' },
 	'doc.toc': { en: 'Table of contents', de: 'Inhaltsangabe' },
 	'doc.sec.abstract': { en: 'Summary', de: 'Zusammenfassung' },

@@ -1,23 +1,16 @@
 <script>
 	import '../app.css';
-	import { goto } from '$app/navigation';
 	import { browser } from '$app/environment';
 	import { page } from '$app/stores';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
 	import CookieConsent from '$lib/components/CookieConsent.svelte';
-	import FloatingEvaBar from '$lib/components/FloatingEvaBar.svelte';
 	import LandingHeader from '$lib/components/LandingHeader.svelte';
 	import SeoLinks from '$lib/components/SeoLinks.svelte';
-	import { evaBar } from '$lib/eva-bar.svelte.js';
-	import { setLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { setLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import { canonicalize } from '$lib/i18n/link.js';
 
 	let { data, children } = $props();
-
-	function onTranslate() {
-		goto(link('/translator'));
-	}
 
 	let scrollProgress = $state(0);
 	let paletteOpen = $state(false);
@@ -66,8 +59,6 @@
 <ContextPanel />
 
 {@render children()}
-
-<FloatingEvaBar bind:input={evaBar.text} hidden={evaBar.hidden} {onTranslate} />
 
 {#if !isFolioDetail}
 	<CookieConsent />

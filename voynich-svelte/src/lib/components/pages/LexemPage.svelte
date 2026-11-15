@@ -14,7 +14,6 @@
 	import { queryLexicon, RECORD_BY_EVA } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
 	import { lexiconFilter as F } from '$lib/components/sections/lexicon/lexicon-filter.svelte.js';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import { evaBar } from '$lib/eva-bar.svelte.js';
 	import { folioSlug } from '$lib/eva-utils.js';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
@@ -179,7 +178,6 @@
 				<LexiconEntrySummary
 					{record}
 					heading="h1"
-					onInsert={evaBar.insert}
 					openHref={link('/lexicon')}
 					openLabel={tt('lexPage.showInLexicon')}
 					showEvidence={false}

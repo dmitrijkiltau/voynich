@@ -4,12 +4,6 @@
 	import ToolShell from '$lib/components/ToolShell.svelte';
 	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
-
-	// The page has its own input, so the floating EVA bar would only duplicate it.
-	$effect(() => {
-		evaBar.hidden = true;
-		return () => { evaBar.hidden = false; };
-	});
 </script>
 
 <svelte:head>

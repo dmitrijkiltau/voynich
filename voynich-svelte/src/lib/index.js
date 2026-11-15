@@ -18,6 +18,7 @@ import { SEQUENTIAL_FORMALIZED_RULES } from './components/sections/validierung/c
 import { buildEdgeStats, runEdgeCheck, edgeCandidateSummary } from './components/sections/validierung/edge-check.utils.js';
 import { getDefaultSegmentationResult } from './components/sections/validierung/segmentation.cache.js';
 import { formatSegmentationMatch } from './components/sections/validierung/segmentation.utils.js';
+import { MODEL_COUNT, TEST_COUNT, PREREGISTERED_COUNT } from './components/sections/validierung/model-comparison.data.js';
 import { RELEASE_RUN } from './components/sections/validierung/validation.data.js';
 import { releaseCut, releaseGibberish, releaseBacktestNull } from './components/sections/validierung/protocol.cache.js';
 import { compareRuleIds } from './eva-utils.js';
@@ -308,29 +309,22 @@ export const STATS = {
   openProblemsCount: OPEN_PROBLEMS.length,
 };
 
-export const PAGE_FOOTER_SUBTITLE =
-  `Lexikon: ${STATS.lexicon} Einträge · Grammatikregeln: ${STATS.rules} · Rückwärtstest: ${STATS.backtestFraction}`;
-
-/** @param {'en'|'de'} locale @returns {string} */
-export function pageKicker(locale) {
-  return locale === 'de'
-    ? `Voynich-Manuskript · Version ${version}`
-    : `Voynich Manuscript · Version ${version}`;
+/** @param {'en'|'de'} [_locale] @returns {string} */
+export function pageKicker(_locale) {
+  return `Voynich Manuscript Research Framework · Version ${version}`;
 }
 
 /** @param {'en'|'de'} locale @param {string} title @returns {string} */
 export function pageTitle(locale, title) {
-  return locale === 'de'
-    ? `${title} · Voynich Entzifferungssystem ${version}`
-    : `${title} · Voynich Manuscript Decipherment System ${version}`;
+  return `${title} · Voynich Manuscript Research Framework ${version}`;
 }
 
 /** @param {'en'|'de'} locale @returns {string} */
 export function pageFooterSubtitle(locale) {
   const s = getStats(locale);
   return locale === 'de'
-    ? `Lexikon: ${s.lexicon} Einträge · Grammatikregeln: ${s.rules} · Rückwärtstest: ${s.backtestFraction}`
-    : `Lexicon: ${s.lexicon} entries · Grammar rules: ${s.rules} · Backwards test: ${s.backtestFraction}`;
+    ? `${MODEL_COUNT} Modellvarianten · ${TEST_COUNT} kontrollierte Tests (${PREREGISTERED_COUNT} vorregistriert) · ${s.foliosAnalyzed} Folios analysiert`
+    : `${MODEL_COUNT} model variants · ${TEST_COUNT} controlled tests (${PREREGISTERED_COUNT} pre-registered) · ${s.foliosAnalyzed} folios analyzed`;
 }
 
 /** @param {'en'|'de'} locale @returns {typeof STATS & { backtestFraction: string, gibberishRate: string, cutTopGapMedian: string }} */

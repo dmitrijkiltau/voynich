@@ -4,8 +4,6 @@
   import Section from '$lib/components/Section.svelte';
   import MappingGrid from './MappingGrid.svelte';
   import { MAPPING_CONTENT as C } from './mapping.content.js';
-
-  let { onInsert = undefined } = $props();
 </script>
 
 <Section id="mapping">
@@ -17,7 +15,7 @@
         <p style="margin:0;font-size:var(--text-xs)">{@html C.specialRule.text}</p>
       </InfoCard>
     </div>
-    <MappingGrid {MAPPING} {onInsert} />
+    <MappingGrid {MAPPING} />
   </div>
 </Section>
 

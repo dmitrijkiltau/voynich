@@ -7,7 +7,6 @@
 	import FrequencySection from '$lib/components/sections/lexicon/FrequencySection.svelte';
 	import PositionProfileSection from '$lib/components/sections/lexicon/PositionProfileSection.svelte';
 	import { lexiconContent } from '$lib/components/sections/lexicon/lexicon.content.js';
-	import { evaBar } from '$lib/eva-bar.svelte.js';
 
 	const S = $derived(getStats(getLocale()));
 	const C = $derived(lexiconContent(getLocale()));
@@ -44,7 +43,7 @@
 	{actions}
 >
 	{#if view === 'entries'}
-		<LexiconBrowserSection bind:toolbar onInsert={evaBar.insert} />
+		<LexiconBrowserSection bind:toolbar />
 	{:else if view === 'frequencies'}
 		<FrequencySection />
 	{:else}

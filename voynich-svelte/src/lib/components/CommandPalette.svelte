@@ -25,10 +25,6 @@
 		FOLIO_PAGES.flatMap(q => q.pages)
 	);
 
-	const isEva = $derived(
-		/^[a-z\s·,.]+$/.test(query.trim()) && query.trim().length > 0
-	);
-
 	const folioResults = $derived(
 		query.trim()
 			? allFolios
@@ -105,9 +101,6 @@
 			if (flatResults[selectedIdx]) {
 				goto(flatResults[selectedIdx].route);
 				close();
-			} else if (isEva) {
-				goto('/?eva=' + encodeURIComponent(query.trim()));
-				close();
 			}
 		}
 	}
@@ -179,9 +172,6 @@
 	{#if query.trim() && totalResults === 0}
 		<div class="palette-empty">
 			{tt('palette.noResults')}
-			{#if isEva}
-				<span class="eva-hint">{tt('palette.enterTranslate')}</span>
-			{/if}
 		</div>
 	{/if}
 
@@ -344,14 +334,6 @@
 			color: var(--ink-f);
 			font-size: var(--text-xs);
 			text-align: center;
-
-			& .eva-hint {
-				display: block;
-				margin-top: .4rem;
-				font-size: var(--text-xs);
-				font-style: italic;
-				color: var(--gold);
-			}
 		}
 
 		& .palette-results {
