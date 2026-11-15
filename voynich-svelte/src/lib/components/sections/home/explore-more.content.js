@@ -9,20 +9,22 @@ export const EXPLORE_MORE_CONTENT = {
     title: 'Weiterführende Bereiche',
     tiles: [
       { label: 'Modellvergleich', href: linkFor('de', '/validierung?check=model-comparison') },
-      { label: 'Archiv: Hebräisches Lesemodell', href: linkFor('de', '/archiv') },
-      { label: 'Folio-Register', href: linkFor('de', '/folios') },
       { label: 'Offene Probleme', href: linkFor('de', '/validierung?check=open-problems') },
+      { label: 'Folio-Register', href: linkFor('de', '/folios') },
+      { label: 'Systemdokument', href: linkFor('de', '/decipherment-system') },
       { label: 'API-Dokumentation', href: linkFor('de', '/api.md') },
+      { label: 'Archiv: Hebräisches Lesemodell', href: linkFor('de', '/archiv') },
     ],
   },
   en: {
     title: 'Explore further',
     tiles: [
       { label: 'Model comparison', href: linkFor('en', '/validation?check=model-comparison') },
-      { label: 'Archive: Hebrew reading model', href: linkFor('en', '/archive') },
-      { label: 'Folio register', href: linkFor('en', '/folios') },
       { label: 'Open problems', href: linkFor('en', '/validation?check=open-problems') },
+      { label: 'Folio register', href: linkFor('en', '/folios') },
+      { label: 'System document', href: linkFor('en', '/decipherment-system') },
       { label: 'API documentation', href: linkFor('en', '/api.md') },
+      { label: 'Archive: Hebrew reading model', href: linkFor('en', '/archive') },
     ],
   },
 };

@@ -4,6 +4,7 @@
 	import PageShell from '$lib/components/PageShell.svelte';
 	import HeroSection from '$lib/components/sections/home/HeroSection.svelte';
 	import StatsBarSection from '$lib/components/sections/home/StatsBarSection.svelte';
+	import OpenProblemsTeaserSection from '$lib/components/sections/home/OpenProblemsTeaserSection.svelte';
 	import ManuscriptOverviewSection from '$lib/components/sections/home/ManuscriptOverviewSection.svelte';
 	import HistorySection from '$lib/components/sections/home/HistorySection.svelte';
 	import AssumptionsSection from '$lib/components/sections/home/AssumptionsSection.svelte';
@@ -24,6 +25,7 @@
 	{hero}
 >
 	<StatsBarSection />
+	<OpenProblemsTeaserSection />
 	<ManuscriptOverviewSection />
 	<HistorySection />
 	<AssumptionsSection />

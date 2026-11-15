@@ -10,7 +10,7 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Konkurrierende Modelle',
         textHtml:
-          'Keine Erklärung ist gesetzt. Chiffre-, Sprach- und Zufallsmodelle werden mit denselben Kennzahlen gemessen wie das Manuskript: Entropie, Positionsbindung der Glyphen, Zipf-Kurve, Anteil der Einmalwörter, Wortlänge. Das hebräische Lesemodell, auf dem Lexikon, Grammatik und Übersetzer beruhen, ist eines davon.',
+          'Keine Erklärung ist gesetzt. Chiffre-, Sprach- und Zufallsmodelle werden mit denselben Kennzahlen gemessen wie das Manuskript: Entropie, Positionsbindung der Glyphen, Zipf-Kurve, Anteil der Einmalwörter, Wortlänge.',
       },
       {
         title: 'Kontrollen zuerst',
@@ -20,7 +20,7 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Vorregistrierung',
         textHtml:
-          'Bei vorregistrierten Tests stehen Design, Texte und Entscheidungsregel fest, bevor gemessen wird, und sind über einen Hash eingefroren. Ergebnisse werden auch veröffentlicht, wenn sie gegen ein Modell sprechen, das hebräische eingeschlossen.',
+          'Bei vorregistrierten Tests stehen Design, Texte und Entscheidungsregel fest, bevor gemessen wird, und sind über einen Hash eingefroren. Ergebnisse werden auch veröffentlicht, wenn sie gegen ein Modell sprechen.',
       },
       {
         title: 'Bildanalyse unabhängig vom Text',
@@ -36,7 +36,7 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Competing models',
         textHtml:
-          'No explanation is taken as given. Cipher, language and random models are measured with the same statistics as the manuscript: entropy, positional binding of the glyphs, Zipf curve, share of one-off words, word length. The Hebrew reading model behind the lexicon, grammar and translator is one of them.',
+          'No explanation is taken as given. Cipher, language and random models are measured with the same statistics as the manuscript: entropy, positional binding of the glyphs, Zipf curve, share of one-off words, word length.',
       },
       {
         title: 'Controls first',
@@ -46,7 +46,7 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Pre-registration',
         textHtml:
-          'For pre-registered tests, design, texts and decision rule are fixed before measuring and frozen by a hash. Results are published even when they count against a model, the Hebrew one included.',
+          'For pre-registered tests, design, texts and decision rule are fixed before measuring and frozen by a hash. Results are published even when they count against a model.',
       },
       {
         title: 'Image analysis independent of the text',
