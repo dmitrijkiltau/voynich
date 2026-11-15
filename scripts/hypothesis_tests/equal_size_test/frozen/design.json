@@ -1,0 +1,232 @@
+{
+ "controls": {
+  "markov2": "glyph-level order-2 chain trained on the whole manuscript stream (shape source of mechanism_test), seeds 0-9, 30000 tokens per seed, tiled",
+  "naibbe_latin": "Naibbe v1, frozen Pliny plaintext, seeds 0-9, full ciphertext per seed, windows tiled like the manuscript"
+ },
+ "decision_rules": {
+  "R1_range": "per metric: the manuscript value lies inside [min, max] of the natural-text values",
+  "R2_joint": "a natural text MATCHES the manuscript if |hapax difference| <= 0.05 (the transcription-noise bound of OP16) AND |alpha difference| <= 0.10 (the difference between Language A and B inside the manuscript); the number and names of matching texts are reported",
+  "controls": "R1 and R2 are evaluated for every Naibbe and Markov-2 seed (value = median over its tiles) with the same bounds; matching counts reported as min/median/max over seeds",
+  "manuscript_value": "size 30000: the first window; size 10000: median of the tiles",
+  "natural_value": "per text the median over its tiles (texts with fewer than S tokens are left out at that size)",
+  "primary": "size 30000 (close to the 34000 tokens of earlier tests; enough types with frequency >= 2 for the alpha fit). Size 10000 is reported as robustness.",
+  "reading": "R2 >= 1 matching natural text at size 30000: natural language reaches both values together at equal size, so the gap in OP16 is specific to the cipher and generator models tested; R2 = 0: the pair is out of reach for every natural text of the set as well, and OP16 stays as stated.",
+  "register_verdict": "'undecided' in every case (the test compares statistics, not readings)",
+  "sensitivity": "contiguous vs shuffled: per text, the difference of the medians; overlapping Voynich windows: min-max of hapax share and alpha"
+ },
+ "designed_after": "mechanism_test (OP16 left the equal-size comparison with the Zipf-validation control texts open); pre-registered, not independent of it",
+ "hashes": {
+  "common_py": "78f2de779389cb7bfc608c02c105a3d5117da50d68c32a70d311fa82fa450b9f",
+  "mech_py": "48aa9b85f7de22c04b6f08ff2b512a6c08cf57807a3f7e2273a78a76ffd13ca4",
+  "metrics_py": "294dd1ff7b9ffd24d7a04488dab1f69f0daa9a93a61841724ea9cdfff3c4927a",
+  "naibbe_core_py": "aa12a1cf5bf536d4838b4dd53b4961fb28da0c35bd1e2d16a4236d685ca3f61b",
+  "naibbe_tables_csv": "4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec",
+  "pliny_plaintext": "c90697d4148841ff266cdae8dedb0094cd62a8f9d9ded399bf0a6ad120ff7e4c",
+  "reference_texts_py": "e2448b999e46387f4c9b9b50ee1c90284ccbebc58df3212de291db8c203e7e33",
+  "run_test_py": "e6f5362107bf3cf7254a02f5dfcd375c9931bf82a2140e831fbc9d92bd7d74d6",
+  "zipf_reference_py": "644d5eaf2b29720d55295e37e4cb428921e551e0237439797f0b73a2e6404c04"
+ },
+ "metrics": {
+  "alpha": "original zipf_stats(): ranks 1-1000, types with frequency >= 2 only; number of fitted ranks reported",
+  "hapax_share": "types occurring once / types",
+  "manuscript_and_controls": [
+   "H1",
+   "H2",
+   "posMI",
+   "zipf_alpha",
+   "hapax_share",
+   "mean_len"
+  ],
+  "natural_texts": [
+   "hapax_share",
+   "alpha"
+  ],
+  "note": "H1, H2, positional binding and mean length are glyph-based and not comparable across scripts: natural texts get hapax share and alpha only"
+ },
+ "one_shot": "run_test.py writes result.json once and refuses to run again if result.json exists.",
+ "question": "OP16: is the pair (hapax share, alpha) of the manuscript out of reach of natural language when size and sampling are the same for all texts?",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "sizes": {
+  "primary": 30000,
+  "secondary": 10000
+ },
+ "test": "Hapax share and Zipf alpha at equal token count on contiguous windows: manuscript vs natural-language references vs Naibbe and Markov-2",
+ "texts": {
+  "arabic": {
+   "family": "arabic",
+   "parts": 1,
+   "path": "arabic",
+   "tiles": {
+    "10000": 36,
+    "30000": 12
+   },
+   "tokens": 363618,
+   "tree_sha256": "e4dd59c33935ac4106b7f694c0529860c097401de884953845f4d5392ef4b828"
+  },
+  "boccaccio": {
+   "family": "italian",
+   "parts": 1,
+   "path": "italian/boccaccio_decameron.txt",
+   "tiles": {
+    "10000": 25,
+    "30000": 8
+   },
+   "tokens": 258763,
+   "tree_sha256": "8c7ebc9034fef058bcb8d1301923b7604a83e51526cce1785ce03535ff9035ff"
+  },
+  "caesar": {
+   "family": "latin",
+   "parts": 1,
+   "path": "latin/caesar_bellum_gallicum.xml",
+   "tiles": {
+    "10000": 5,
+    "30000": 1
+   },
+   "tokens": 51316,
+   "tree_sha256": "15ec3ef2a36352742ddb75d4f7da23a143899b6b60ee3a7ca3192d4917ca1568"
+  },
+  "dante": {
+   "family": "italian",
+   "parts": 1,
+   "path": "italian/dante_commedia.txt",
+   "tiles": {
+    "10000": 9,
+    "30000": 3
+   },
+   "tokens": 97187,
+   "tree_sha256": "04214c6150619714fd1a8ef07760ab3f93a32a4bfe825e2b5fd7771ef7c7e69e"
+  },
+  "gesta": {
+   "family": "latin",
+   "parts": 1,
+   "path": "latin_medieval/gesta_romanorum.txt",
+   "tiles": {
+    "10000": 11,
+    "30000": 3
+   },
+   "tokens": 115224,
+   "tree_sha256": "765825a4533f08fe0eed9086aa5c4def4470bde517338a8d24db4825e1baeec9"
+  },
+  "greek": {
+   "family": "greek",
+   "parts": 5,
+   "path": "greek/dioscorides_materia_medica.xml",
+   "tiles": {
+    "10000": 9,
+    "30000": 3
+   },
+   "tokens": 94262,
+   "tree_sha256": "e2a2175c5ca1c1a2313c5816bc79c7fa1c9103766fcad193356d0c13ce6746bc"
+  },
+  "hawaiian": {
+   "family": "hawaiian",
+   "parts": 66,
+   "path": "hawaiian/haw1868_vpl.txt",
+   "tiles": {
+    "10000": 104,
+    "30000": 34
+   },
+   "tokens": 1049264,
+   "tree_sha256": "c0f7360a77f9714a490f930f7dff3566e7e40faa5830e249a43ccfbf6163ae1a"
+  },
+  "judeoArabic": {
+   "family": "arabic",
+   "parts": 1,
+   "path": "judeo_arabic",
+   "tiles": {
+    "10000": 14,
+    "30000": 4
+   },
+   "tokens": 141661,
+   "tree_sha256": "12faca61fe1b87289c03bb0550e3b80052055f07dc932a9667893c5fe73f7f3f"
+  },
+  "mishnah": {
+   "family": "hebrew",
+   "parts": 62,
+   "path": "mishnah",
+   "tiles": {
+    "10000": 18,
+    "30000": 6
+   },
+   "tokens": 187056,
+   "tree_sha256": "9b5f094bc3f7ecba4d14e29ead8658ed0136bc4578f41b5f2244d4bdd917a7a5"
+  },
+  "mishnehTorah": {
+   "family": "hebrew",
+   "parts": 88,
+   "path": "mishneh_torah",
+   "tiles": {
+    "10000": 74,
+    "30000": 24
+   },
+   "tokens": 749363,
+   "tree_sha256": "f9aa78a21ff2d008fef91bab291411c901d1ab73eb6959a031367cd722486728"
+  },
+  "onkelos": {
+   "family": "aramaic",
+   "parts": 5,
+   "path": "onkelos",
+   "tiles": {
+    "10000": 8,
+    "30000": 2
+   },
+   "tokens": 80988,
+   "tree_sha256": "3d49169959faf8aa240279c521617379d947aeb88b17205538c46ec8f2f86a25"
+  },
+  "vergil": {
+   "family": "latin",
+   "parts": 1,
+   "path": "latin/vergil_aeneis.xml",
+   "tiles": {
+    "10000": 6,
+    "30000": 2
+   },
+   "tokens": 63797,
+   "tree_sha256": "91a1882ad5c348c86120f5af374d38f2e35a18c044e077323ebb5aaa885dd09b"
+  },
+  "wlc": {
+   "family": "hebrew",
+   "parts": 25,
+   "path": "wlc",
+   "tiles": {
+    "10000": 28,
+    "30000": 9
+   },
+   "tokens": 284635,
+   "tree_sha256": "adf376ca0931f1932d0174ad20bb780762480591122de3ddaa5c53ae9da383eb"
+  }
+ },
+ "voynich": {
+  "konsens_sha256": "c27f5c06fbe374aefafbb2528bace05706db26dd2d5cfeb2921c7ef4909bade2",
+  "source": "consensus tokens (workfiles/voynich_konsens.tsv), all loci of all folios in file order, token regex of mechanism_test/mech.py",
+  "stream_sha256": "990ce49656e89b3a3b41bb46dafb44e33b98f1fab782f6090a81bc56ca38b3f8",
+  "tokens": 38476
+ },
+ "windows": {
+  "middle_blocks": "zipf_validation sampling (equal blocks from the middle of every part), size S, for continuity with the Zipf page",
+  "natural_order": "parts concatenated in sorted file-name order (WLC: alphabetical by book file)",
+  "shuffle": "whole text shuffled with seeds 0-9, first S tokens (random sample without contiguity)",
+  "tiles": "non-overlapping full windows from the start of the (concatenated) text; the last incomplete window is dropped",
+  "voynich_slides": {
+   "10000": {
+    "count": 12,
+    "stride": 2500
+   },
+   "30000": {
+    "count": 5,
+    "stride": 2000
+   }
+  }
+ }
+}

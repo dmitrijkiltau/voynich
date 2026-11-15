@@ -1,2 +1,4 @@
 voynich/
 __pycache__/
+# Downloaded reference corpora (scripts/zipf_validation/fetch_*.py), re-creatable
+reference_corpora/

@@ -2,14 +2,14 @@
 // measured with the same six statistics as the manuscript. Static results of
 // the controlled tests of 28.10.2026 (verbose cipher with several plaintexts,
 // Hebrew through the project mapping, word- and sentence-level reading tests)
-// and of 14.11.2026 (complete, reversible Hebrew codes);
+// and of 14.11.2026 (complete, reversible Hebrew codes) and 15.11.2026 (equal-size comparison with natural texts);
 // not derivable from the folio data, hence stored as data constants. Labels
 // and prose live in model-comparison.content.js.
 
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -98,6 +98,7 @@ export const TEST_REGISTER = [
 	{ id: 'reversible-code', date: '2026-11-14', preregistered: true, hash: '72412777', verdict: 'against' },
 	{ id: 'reversible-code-2', date: '2026-11-14', preregistered: true, hash: 'c9ac93ad', verdict: 'against' },
 	{ id: 'mechanism-test', date: '2026-11-14', preregistered: true, hash: '396fc47d', verdict: 'undecided' },
+	{ id: 'equal-size', date: '2026-11-15', preregistered: true, hash: '5c6f3afb', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */

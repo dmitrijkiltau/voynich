@@ -1,0 +1,1751 @@
+{
+ "sizes": [
+  30000,
+  10000
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "by_size": {
+  "30000": {
+   "voynich": {
+    "tiles": [
+     {
+      "tokens": 30000,
+      "H1": 3.858,
+      "H2": 2.141,
+      "posMI": 0.6938,
+      "zipf_alpha": 1.005,
+      "hapax_share": 0.6765,
+      "mean_len": 4.916,
+      "types": 6511
+     }
+    ],
+    "hapax_share": 0.6765,
+    "alpha": 1.005,
+    "slides": {
+     "count": 5,
+     "hapax_share": {
+      "median": 0.6771,
+      "min": 0.6762,
+      "max": 0.6811
+     },
+     "alpha": {
+      "median": 1.011,
+      "min": 1.005,
+      "max": 1.017
+     }
+    },
+    "shuffled": {
+     "hapax_share": {
+      "median": 0.6779,
+      "min": 0.6724,
+      "max": 0.6795
+     },
+     "alpha": {
+      "median": 1.005,
+      "min": 1.002,
+      "max": 1.01
+     }
+    }
+   },
+   "natural": {
+    "arabic": {
+     "family": "arabic",
+     "tiles": 12,
+     "hapax_share": {
+      "median": 0.6158,
+      "min": 0.6066,
+      "max": 0.6281
+     },
+     "alpha": {
+      "median": 0.8135,
+      "min": 0.79,
+      "max": 0.824
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6386,
+       "min": 0.6328,
+       "max": 0.644
+      },
+      "alpha": {
+       "median": 0.8145,
+       "min": 0.803,
+       "max": 0.826
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 8134,
+      "hapax_share": 0.6263,
+      "alpha": 0.825,
+      "fit_ranks": 1000
+     }
+    },
+    "boccaccio": {
+     "family": "italian",
+     "tiles": 8,
+     "hapax_share": {
+      "median": 0.5875,
+      "min": 0.5647,
+      "max": 0.6026
+     },
+     "alpha": {
+      "median": 1.014,
+      "min": 1.001,
+      "max": 1.034
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.61,
+       "min": 0.5988,
+       "max": 0.6224
+      },
+      "alpha": {
+       "median": 1.0195,
+       "min": 1.012,
+       "max": 1.029
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 4947,
+      "hapax_share": 0.5765,
+      "alpha": 1.005,
+      "fit_ranks": 1000
+     }
+    },
+    "caesar": {
+     "family": "latin",
+     "tiles": 1,
+     "hapax_share": {
+      "median": 0.5867,
+      "min": 0.5867,
+      "max": 0.5867
+     },
+     "alpha": {
+      "median": 0.85,
+      "min": 0.85,
+      "max": 0.85
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6066,
+       "min": 0.6018,
+       "max": 0.6117
+      },
+      "alpha": {
+       "median": 0.839,
+       "min": 0.834,
+       "max": 0.843
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 7849,
+      "hapax_share": 0.5971,
+      "alpha": 0.832,
+      "fit_ranks": 1000
+     }
+    },
+    "dante": {
+     "family": "italian",
+     "tiles": 3,
+     "hapax_share": {
+      "median": 0.6346,
+      "min": 0.6294,
+      "max": 0.6407
+     },
+     "alpha": {
+      "median": 0.993,
+      "min": 0.988,
+      "max": 1.004
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6455,
+       "min": 0.6409,
+       "max": 0.6545
+      },
+      "alpha": {
+       "median": 0.9915,
+       "min": 0.986,
+       "max": 1.004
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 6400,
+      "hapax_share": 0.6338,
+      "alpha": 0.985,
+      "fit_ranks": 1000
+     }
+    },
+    "gesta": {
+     "family": "latin",
+     "tiles": 3,
+     "hapax_share": {
+      "median": 0.5815,
+      "min": 0.5205,
+      "max": 0.5833
+     },
+     "alpha": {
+      "median": 0.854,
+      "min": 0.847,
+      "max": 0.874
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6161,
+       "min": 0.6139,
+       "max": 0.6231
+      },
+      "alpha": {
+       "median": 0.861,
+       "min": 0.856,
+       "max": 0.871
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 6031,
+      "hapax_share": 0.5405,
+      "alpha": 0.867,
+      "fit_ranks": 1000
+     }
+    },
+    "greek": {
+     "family": "greek",
+     "tiles": 3,
+     "hapax_share": {
+      "median": 0.6452,
+      "min": 0.6184,
+      "max": 0.6548
+     },
+     "alpha": {
+      "median": 0.921,
+      "min": 0.883,
+      "max": 0.925
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6603,
+       "min": 0.6544,
+       "max": 0.6689
+      },
+      "alpha": {
+       "median": 0.909,
+       "min": 0.899,
+       "max": 0.916
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 7544,
+      "hapax_share": 0.6487,
+      "alpha": 0.896,
+      "fit_ranks": 1000
+     }
+    },
+    "hawaiian": {
+     "family": "hawaiian",
+     "tiles": 34,
+     "hapax_share": {
+      "median": 0.3876,
+      "min": 0.3281,
+      "max": 0.4941
+     },
+     "alpha": {
+      "median": 1.4025,
+      "min": 1.253,
+      "max": 1.46
+     },
+     "fit_ranks_min": 632,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.4795,
+       "min": 0.4654,
+       "max": 0.4944
+      },
+      "alpha": {
+       "median": 1.3295,
+       "min": 1.318,
+       "max": 1.337
+      }
+     },
+     "middle_blocks": {
+      "tokens": 29905,
+      "types": 1568,
+      "hapax_share": 0.4216,
+      "alpha": 1.316,
+      "fit_ranks": 907
+     }
+    },
+    "judeoArabic": {
+     "family": "arabic",
+     "tiles": 4,
+     "hapax_share": {
+      "median": 0.6281,
+      "min": 0.5955,
+      "max": 0.6424
+     },
+     "alpha": {
+      "median": 0.907,
+      "min": 0.897,
+      "max": 0.936
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6709,
+       "min": 0.6672,
+       "max": 0.6814
+      },
+      "alpha": {
+       "median": 0.9115,
+       "min": 0.902,
+       "max": 0.92
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 7248,
+      "hapax_share": 0.6251,
+      "alpha": 0.901,
+      "fit_ranks": 1000
+     }
+    },
+    "mishnah": {
+     "family": "hebrew",
+     "tiles": 6,
+     "hapax_share": {
+      "median": 0.5382,
+      "min": 0.5261,
+      "max": 0.5697
+     },
+     "alpha": {
+      "median": 0.852,
+      "min": 0.828,
+      "max": 0.878
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6205,
+       "min": 0.6161,
+       "max": 0.6309
+      },
+      "alpha": {
+       "median": 0.858,
+       "min": 0.851,
+       "max": 0.862
+      }
+     },
+     "middle_blocks": {
+      "tokens": 29946,
+      "types": 7261,
+      "hapax_share": 0.5483,
+      "alpha": 0.825,
+      "fit_ranks": 1000
+     }
+    },
+    "mishnehTorah": {
+     "family": "hebrew",
+     "tiles": 24,
+     "hapax_share": {
+      "median": 0.5673,
+      "min": 0.5066,
+      "max": 0.6024
+     },
+     "alpha": {
+      "median": 0.8615,
+      "min": 0.821,
+      "max": 0.902
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6542,
+       "min": 0.6512,
+       "max": 0.6662
+      },
+      "alpha": {
+       "median": 0.856,
+       "min": 0.849,
+       "max": 0.873
+      }
+     },
+     "middle_blocks": {
+      "tokens": 29920,
+      "types": 8259,
+      "hapax_share": 0.5986,
+      "alpha": 0.827,
+      "fit_ranks": 1000
+     }
+    },
+    "onkelos": {
+     "family": "aramaic",
+     "tiles": 2,
+     "hapax_share": {
+      "median": 0.5639,
+      "min": 0.5593,
+      "max": 0.5685
+     },
+     "alpha": {
+      "median": 0.837,
+      "min": 0.835,
+      "max": 0.839
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.5968,
+       "min": 0.5901,
+       "max": 0.6054
+      },
+      "alpha": {
+       "median": 0.824,
+       "min": 0.819,
+       "max": 0.829
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 7375,
+      "hapax_share": 0.5715,
+      "alpha": 0.833,
+      "fit_ranks": 1000
+     }
+    },
+    "vergil": {
+     "family": "latin",
+     "tiles": 2,
+     "hapax_share": {
+      "median": 0.6153,
+      "min": 0.6117,
+      "max": 0.6188
+     },
+     "alpha": {
+      "median": 0.6985,
+      "min": 0.696,
+      "max": 0.701
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6236,
+       "min": 0.6117,
+       "max": 0.6277
+      },
+      "alpha": {
+       "median": 0.6945,
+       "min": 0.685,
+       "max": 0.701
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 10654,
+      "hapax_share": 0.6165,
+      "alpha": 0.685,
+      "fit_ranks": 1000
+     }
+    },
+    "wlc": {
+     "family": "hebrew",
+     "tiles": 9,
+     "hapax_share": {
+      "median": 0.6111,
+      "min": 0.5738,
+      "max": 0.6633
+     },
+     "alpha": {
+      "median": 0.857,
+      "min": 0.795,
+      "max": 0.875
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6718,
+       "min": 0.6668,
+       "max": 0.6829
+      },
+      "alpha": {
+       "median": 0.841,
+       "min": 0.833,
+       "max": 0.853
+      }
+     },
+     "middle_blocks": {
+      "tokens": 30000,
+      "types": 8734,
+      "hapax_share": 0.6353,
+      "alpha": 0.814,
+      "fit_ranks": 1000
+     }
+    }
+   },
+   "controls": {
+    "naibbe_latin": {
+     "seeds": {
+      "0": {
+       "hapax_share": 0.4337,
+       "alpha": 0.903,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.009,
+        "posMI": 0.6907,
+        "zipf_alpha": 0.903,
+        "hapax_share": 0.4337,
+        "mean_len": 5.225
+       },
+       "matching_texts": []
+      },
+      "1": {
+       "hapax_share": 0.43,
+       "alpha": 0.905,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.014,
+        "posMI": 0.6877,
+        "zipf_alpha": 0.905,
+        "hapax_share": 0.43,
+        "mean_len": 5.247
+       },
+       "matching_texts": []
+      },
+      "2": {
+       "hapax_share": 0.435,
+       "alpha": 0.91,
+       "six": {
+        "H1": 3.867,
+        "H2": 2.006,
+        "posMI": 0.6912,
+        "zipf_alpha": 0.91,
+        "hapax_share": 0.435,
+        "mean_len": 5.245
+       },
+       "matching_texts": []
+      },
+      "3": {
+       "hapax_share": 0.4343,
+       "alpha": 0.906,
+       "six": {
+        "H1": 3.865,
+        "H2": 2.006,
+        "posMI": 0.6888,
+        "zipf_alpha": 0.906,
+        "hapax_share": 0.4343,
+        "mean_len": 5.237
+       },
+       "matching_texts": []
+      },
+      "4": {
+       "hapax_share": 0.4341,
+       "alpha": 0.908,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.002,
+        "posMI": 0.6909,
+        "zipf_alpha": 0.908,
+        "hapax_share": 0.4341,
+        "mean_len": 5.246
+       },
+       "matching_texts": []
+      },
+      "5": {
+       "hapax_share": 0.4363,
+       "alpha": 0.914,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.005,
+        "posMI": 0.6909,
+        "zipf_alpha": 0.914,
+        "hapax_share": 0.4363,
+        "mean_len": 5.24
+       },
+       "matching_texts": []
+      },
+      "6": {
+       "hapax_share": 0.4235,
+       "alpha": 0.901,
+       "six": {
+        "H1": 3.868,
+        "H2": 2.013,
+        "posMI": 0.6896,
+        "zipf_alpha": 0.901,
+        "hapax_share": 0.4235,
+        "mean_len": 5.239
+       },
+       "matching_texts": []
+      },
+      "7": {
+       "hapax_share": 0.4286,
+       "alpha": 0.901,
+       "six": {
+        "H1": 3.867,
+        "H2": 2.017,
+        "posMI": 0.6886,
+        "zipf_alpha": 0.901,
+        "hapax_share": 0.4286,
+        "mean_len": 5.228
+       },
+       "matching_texts": []
+      },
+      "8": {
+       "hapax_share": 0.4205,
+       "alpha": 0.905,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.004,
+        "posMI": 0.6852,
+        "zipf_alpha": 0.905,
+        "hapax_share": 0.4205,
+        "mean_len": 5.249
+       },
+       "matching_texts": []
+      },
+      "9": {
+       "hapax_share": 0.4368,
+       "alpha": 0.902,
+       "six": {
+        "H1": 3.868,
+        "H2": 2.009,
+        "posMI": 0.6891,
+        "zipf_alpha": 0.902,
+        "hapax_share": 0.4368,
+        "mean_len": 5.228
+       },
+       "matching_texts": []
+      }
+     },
+     "matching_count": {
+      "min": 0,
+      "median": 0.0,
+      "max": 0
+     },
+     "hapax_share": {
+      "median": 0.4339,
+      "min": 0.4205,
+      "max": 0.4368
+     },
+     "alpha": {
+      "median": 0.905,
+      "min": 0.901,
+      "max": 0.914
+     }
+    },
+    "markov2": {
+     "seeds": {
+      "0": {
+       "hapax_share": 0.7216,
+       "alpha": 1.057,
+       "six": {
+        "H1": 3.862,
+        "H2": 2.108,
+        "posMI": 0.7021,
+        "zipf_alpha": 1.057,
+        "hapax_share": 0.7216,
+        "mean_len": 4.991
+       },
+       "matching_texts": []
+      },
+      "1": {
+       "hapax_share": 0.7178,
+       "alpha": 1.065,
+       "six": {
+        "H1": 3.863,
+        "H2": 2.109,
+        "posMI": 0.7069,
+        "zipf_alpha": 1.065,
+        "hapax_share": 0.7178,
+        "mean_len": 4.993
+       },
+       "matching_texts": []
+      },
+      "2": {
+       "hapax_share": 0.719,
+       "alpha": 1.066,
+       "six": {
+        "H1": 3.862,
+        "H2": 2.106,
+        "posMI": 0.7101,
+        "zipf_alpha": 1.066,
+        "hapax_share": 0.719,
+        "mean_len": 4.987
+       },
+       "matching_texts": []
+      },
+      "3": {
+       "hapax_share": 0.7149,
+       "alpha": 1.047,
+       "six": {
+        "H1": 3.86,
+        "H2": 2.102,
+        "posMI": 0.7066,
+        "zipf_alpha": 1.047,
+        "hapax_share": 0.7149,
+        "mean_len": 5.003
+       },
+       "matching_texts": []
+      },
+      "4": {
+       "hapax_share": 0.7201,
+       "alpha": 1.064,
+       "six": {
+        "H1": 3.864,
+        "H2": 2.112,
+        "posMI": 0.7083,
+        "zipf_alpha": 1.064,
+        "hapax_share": 0.7201,
+        "mean_len": 4.993
+       },
+       "matching_texts": []
+      },
+      "5": {
+       "hapax_share": 0.721,
+       "alpha": 1.06,
+       "six": {
+        "H1": 3.863,
+        "H2": 2.115,
+        "posMI": 0.7048,
+        "zipf_alpha": 1.06,
+        "hapax_share": 0.721,
+        "mean_len": 4.978
+       },
+       "matching_texts": []
+      },
+      "6": {
+       "hapax_share": 0.7204,
+       "alpha": 1.066,
+       "six": {
+        "H1": 3.862,
+        "H2": 2.107,
+        "posMI": 0.7081,
+        "zipf_alpha": 1.066,
+        "hapax_share": 0.7204,
+        "mean_len": 5.009
+       },
+       "matching_texts": []
+      },
+      "7": {
+       "hapax_share": 0.7183,
+       "alpha": 1.07,
+       "six": {
+        "H1": 3.86,
+        "H2": 2.103,
+        "posMI": 0.7142,
+        "zipf_alpha": 1.07,
+        "hapax_share": 0.7183,
+        "mean_len": 5.0
+       },
+       "matching_texts": []
+      },
+      "8": {
+       "hapax_share": 0.7201,
+       "alpha": 1.073,
+       "six": {
+        "H1": 3.861,
+        "H2": 2.108,
+        "posMI": 0.714,
+        "zipf_alpha": 1.073,
+        "hapax_share": 0.7201,
+        "mean_len": 4.992
+       },
+       "matching_texts": []
+      },
+      "9": {
+       "hapax_share": 0.7153,
+       "alpha": 1.065,
+       "six": {
+        "H1": 3.862,
+        "H2": 2.099,
+        "posMI": 0.7054,
+        "zipf_alpha": 1.065,
+        "hapax_share": 0.7153,
+        "mean_len": 4.996
+       },
+       "matching_texts": []
+      }
+     },
+     "matching_count": {
+      "min": 0,
+      "median": 0.0,
+      "max": 0
+     },
+     "hapax_share": {
+      "median": 0.7195,
+      "min": 0.7149,
+      "max": 0.7216
+     },
+     "alpha": {
+      "median": 1.065,
+      "min": 1.047,
+      "max": 1.073
+     }
+    }
+   },
+   "R1_range": {
+    "hapax_share": {
+     "natural_min": 0.3876,
+     "natural_max": 0.6452,
+     "voynich_inside": false
+    },
+    "alpha": {
+     "natural_min": 0.6985,
+     "natural_max": 1.4025,
+     "voynich_inside": true
+    }
+   },
+   "R2_joint": {
+    "matching_texts": [
+     "dante",
+     "greek",
+     "judeoArabic"
+    ],
+    "tolerance": {
+     "hapax_share": 0.05,
+     "alpha": 0.1
+    }
+   }
+  },
+  "10000": {
+   "voynich": {
+    "tiles": [
+     {
+      "tokens": 10000,
+      "H1": 3.84,
+      "H2": 2.123,
+      "posMI": 0.6704,
+      "zipf_alpha": 0.945,
+      "hapax_share": 0.6822,
+      "mean_len": 4.806,
+      "types": 2895
+     },
+     {
+      "tokens": 10000,
+      "H1": 3.833,
+      "H2": 2.081,
+      "posMI": 0.7215,
+      "zipf_alpha": 0.989,
+      "hapax_share": 0.7117,
+      "mean_len": 4.902,
+      "types": 2921
+     },
+     {
+      "tokens": 10000,
+      "H1": 3.853,
+      "H2": 2.093,
+      "posMI": 0.7148,
+      "zipf_alpha": 0.931,
+      "hapax_share": 0.6749,
+      "mean_len": 5.041,
+      "types": 2956
+     }
+    ],
+    "hapax_share": 0.6822,
+    "alpha": 0.945,
+    "slides": {
+     "count": 12,
+     "hapax_share": {
+      "median": 0.683,
+      "min": 0.6723,
+      "max": 0.7117
+     },
+     "alpha": {
+      "median": 0.945,
+      "min": 0.912,
+      "max": 1.037
+     }
+    },
+    "shuffled": {
+     "hapax_share": {
+      "median": 0.6946,
+      "min": 0.6872,
+      "max": 0.7049
+     },
+     "alpha": {
+      "median": 0.937,
+      "min": 0.925,
+      "max": 0.943
+     }
+    }
+   },
+   "natural": {
+    "arabic": {
+     "family": "arabic",
+     "tiles": 36,
+     "hapax_share": {
+      "median": 0.6649,
+      "min": 0.6398,
+      "max": 0.6881
+     },
+     "alpha": {
+      "median": 0.789,
+      "min": 0.755,
+      "max": 0.806
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.7024,
+       "min": 0.6948,
+       "max": 0.7128
+      },
+      "alpha": {
+       "median": 0.78,
+       "min": 0.772,
+       "max": 0.789
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 3808,
+      "hapax_share": 0.677,
+      "alpha": 0.795,
+      "fit_ranks": 1000
+     }
+    },
+    "boccaccio": {
+     "family": "italian",
+     "tiles": 25,
+     "hapax_share": {
+      "median": 0.6286,
+      "min": 0.6058,
+      "max": 0.6566
+     },
+     "alpha": {
+      "median": 0.952,
+      "min": 0.934,
+      "max": 0.972
+     },
+     "fit_ranks_min": 850,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6708,
+       "min": 0.6595,
+       "max": 0.6816
+      },
+      "alpha": {
+       "median": 0.9465,
+       "min": 0.932,
+       "max": 0.956
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 2310,
+      "hapax_share": 0.603,
+      "alpha": 0.954,
+      "fit_ranks": 917
+     }
+    },
+    "caesar": {
+     "family": "latin",
+     "tiles": 5,
+     "hapax_share": {
+      "median": 0.6562,
+      "min": 0.6447,
+      "max": 0.6709
+     },
+     "alpha": {
+      "median": 0.799,
+      "min": 0.779,
+      "max": 0.847
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6804,
+       "min": 0.6728,
+       "max": 0.6897
+      },
+      "alpha": {
+       "median": 0.798,
+       "min": 0.788,
+       "max": 0.812
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 3774,
+      "hapax_share": 0.6645,
+      "alpha": 0.792,
+      "fit_ranks": 1000
+     }
+    },
+    "dante": {
+     "family": "italian",
+     "tiles": 9,
+     "hapax_share": {
+      "median": 0.6874,
+      "min": 0.6725,
+      "max": 0.7029
+     },
+     "alpha": {
+      "median": 0.912,
+      "min": 0.901,
+      "max": 0.931
+     },
+     "fit_ranks_min": 915,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.707,
+       "min": 0.6943,
+       "max": 0.7181
+      },
+      "alpha": {
+       "median": 0.917,
+       "min": 0.901,
+       "max": 0.932
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 3016,
+      "hapax_share": 0.6771,
+      "alpha": 0.912,
+      "fit_ranks": 974
+     }
+    },
+    "gesta": {
+     "family": "latin",
+     "tiles": 11,
+     "hapax_share": {
+      "median": 0.6206,
+      "min": 0.5502,
+      "max": 0.6761
+     },
+     "alpha": {
+      "median": 0.82,
+      "min": 0.794,
+      "max": 0.862
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6864,
+       "min": 0.6706,
+       "max": 0.6939
+      },
+      "alpha": {
+       "median": 0.8235,
+       "min": 0.803,
+       "max": 0.828
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 2916,
+      "hapax_share": 0.584,
+      "alpha": 0.822,
+      "fit_ranks": 1000
+     }
+    },
+    "greek": {
+     "family": "greek",
+     "tiles": 9,
+     "hapax_share": {
+      "median": 0.6948,
+      "min": 0.6679,
+      "max": 0.707
+     },
+     "alpha": {
+      "median": 0.836,
+      "min": 0.792,
+      "max": 0.872
+     },
+     "fit_ranks_min": 961,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.7347,
+       "min": 0.7251,
+       "max": 0.7398
+      },
+      "alpha": {
+       "median": 0.829,
+       "min": 0.817,
+       "max": 0.843
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 3415,
+      "hapax_share": 0.7057,
+      "alpha": 0.823,
+      "fit_ranks": 1000
+     }
+    },
+    "hawaiian": {
+     "family": "hawaiian",
+     "tiles": 104,
+     "hapax_share": {
+      "median": 0.4097,
+      "min": 0.3096,
+      "max": 0.5323
+     },
+     "alpha": {
+      "median": 1.297,
+      "min": 1.129,
+      "max": 1.423
+     },
+     "fit_ranks_min": 312,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.5266,
+       "min": 0.5204,
+       "max": 0.5529
+      },
+      "alpha": {
+       "median": 1.2385,
+       "min": 1.221,
+       "max": 1.269
+      }
+     },
+     "middle_blocks": {
+      "tokens": 9966,
+      "types": 884,
+      "hapax_share": 0.4785,
+      "alpha": 1.259,
+      "fit_ranks": 461
+     }
+    },
+    "judeoArabic": {
+     "family": "arabic",
+     "tiles": 14,
+     "hapax_share": {
+      "median": 0.6701,
+      "min": 0.607,
+      "max": 0.7253
+     },
+     "alpha": {
+      "median": 0.857,
+      "min": 0.821,
+      "max": 0.896
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.7299,
+       "min": 0.7202,
+       "max": 0.7416
+      },
+      "alpha": {
+       "median": 0.836,
+       "min": 0.826,
+       "max": 0.845
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 3331,
+      "hapax_share": 0.6473,
+      "alpha": 0.845,
+      "fit_ranks": 1000
+     }
+    },
+    "mishnah": {
+     "family": "hebrew",
+     "tiles": 18,
+     "hapax_share": {
+      "median": 0.577,
+      "min": 0.5208,
+      "max": 0.6213
+     },
+     "alpha": {
+      "median": 0.8455,
+      "min": 0.81,
+      "max": 0.9
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.7015,
+       "min": 0.692,
+       "max": 0.7119
+      },
+      "alpha": {
+       "median": 0.813,
+       "min": 0.807,
+       "max": 0.824
+      }
+     },
+     "middle_blocks": {
+      "tokens": 9982,
+      "types": 3467,
+      "hapax_share": 0.5994,
+      "alpha": 0.802,
+      "fit_ranks": 1000
+     }
+    },
+    "mishnehTorah": {
+     "family": "hebrew",
+     "tiles": 74,
+     "hapax_share": {
+      "median": 0.5945,
+      "min": 0.5006,
+      "max": 0.6479
+     },
+     "alpha": {
+      "median": 0.866,
+      "min": 0.783,
+      "max": 0.933
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.7272,
+       "min": 0.7211,
+       "max": 0.733
+      },
+      "alpha": {
+       "median": 0.8065,
+       "min": 0.8,
+       "max": 0.813
+      }
+     },
+     "middle_blocks": {
+      "tokens": 9944,
+      "types": 3881,
+      "hapax_share": 0.6485,
+      "alpha": 0.779,
+      "fit_ranks": 1000
+     }
+    },
+    "onkelos": {
+     "family": "aramaic",
+     "tiles": 8,
+     "hapax_share": {
+      "median": 0.5982,
+      "min": 0.5805,
+      "max": 0.6484
+     },
+     "alpha": {
+      "median": 0.842,
+      "min": 0.815,
+      "max": 0.89
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.6724,
+       "min": 0.6692,
+       "max": 0.6856
+      },
+      "alpha": {
+       "median": 0.7875,
+       "min": 0.781,
+       "max": 0.805
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 3242,
+      "hapax_share": 0.6169,
+      "alpha": 0.824,
+      "fit_ranks": 1000
+     }
+    },
+    "vergil": {
+     "family": "latin",
+     "tiles": 6,
+     "hapax_share": {
+      "median": 0.7021,
+      "min": 0.6936,
+      "max": 0.7242
+     },
+     "alpha": {
+      "median": 0.674,
+      "min": 0.655,
+      "max": 0.693
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.7167,
+       "min": 0.7132,
+       "max": 0.7247
+      },
+      "alpha": {
+       "median": 0.6645,
+       "min": 0.657,
+       "max": 0.681
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 5132,
+      "hapax_share": 0.7231,
+      "alpha": 0.67,
+      "fit_ranks": 1000
+     }
+    },
+    "wlc": {
+     "family": "hebrew",
+     "tiles": 28,
+     "hapax_share": {
+      "median": 0.6375,
+      "min": 0.573,
+      "max": 0.7241
+     },
+     "alpha": {
+      "median": 0.8415,
+      "min": 0.744,
+      "max": 0.897
+     },
+     "fit_ranks_min": 1000,
+     "shuffled": {
+      "hapax_share": {
+       "median": 0.7395,
+       "min": 0.728,
+       "max": 0.7441
+      },
+      "alpha": {
+       "median": 0.79,
+       "min": 0.772,
+       "max": 0.795
+      }
+     },
+     "middle_blocks": {
+      "tokens": 10000,
+      "types": 4045,
+      "hapax_share": 0.685,
+      "alpha": 0.782,
+      "fit_ranks": 1000
+     }
+    }
+   },
+   "controls": {
+    "naibbe_latin": {
+     "seeds": {
+      "0": {
+       "hapax_share": 0.5996,
+       "alpha": 0.871,
+       "six": {
+        "H1": 3.863,
+        "H2": 2.005,
+        "posMI": 0.6899,
+        "zipf_alpha": 0.871,
+        "hapax_share": 0.5996,
+        "mean_len": 5.226
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "1": {
+       "hapax_share": 0.5997,
+       "alpha": 0.871,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.012,
+        "posMI": 0.6863,
+        "zipf_alpha": 0.871,
+        "hapax_share": 0.5997,
+        "mean_len": 5.246
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "2": {
+       "hapax_share": 0.6026,
+       "alpha": 0.87,
+       "six": {
+        "H1": 3.867,
+        "H2": 2.008,
+        "posMI": 0.6952,
+        "zipf_alpha": 0.87,
+        "hapax_share": 0.6026,
+        "mean_len": 5.241
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "3": {
+       "hapax_share": 0.5954,
+       "alpha": 0.868,
+       "six": {
+        "H1": 3.865,
+        "H2": 2.006,
+        "posMI": 0.6909,
+        "zipf_alpha": 0.868,
+        "hapax_share": 0.5954,
+        "mean_len": 5.232
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "4": {
+       "hapax_share": 0.5978,
+       "alpha": 0.875,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.004,
+        "posMI": 0.6894,
+        "zipf_alpha": 0.875,
+        "hapax_share": 0.5978,
+        "mean_len": 5.25
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "5": {
+       "hapax_share": 0.5923,
+       "alpha": 0.875,
+       "six": {
+        "H1": 3.866,
+        "H2": 2.0,
+        "posMI": 0.6902,
+        "zipf_alpha": 0.875,
+        "hapax_share": 0.5923,
+        "mean_len": 5.241
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "6": {
+       "hapax_share": 0.5969,
+       "alpha": 0.87,
+       "six": {
+        "H1": 3.868,
+        "H2": 2.017,
+        "posMI": 0.6904,
+        "zipf_alpha": 0.87,
+        "hapax_share": 0.5969,
+        "mean_len": 5.242
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "7": {
+       "hapax_share": 0.595,
+       "alpha": 0.861,
+       "six": {
+        "H1": 3.867,
+        "H2": 2.016,
+        "posMI": 0.6889,
+        "zipf_alpha": 0.861,
+        "hapax_share": 0.595,
+        "mean_len": 5.223
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "8": {
+       "hapax_share": 0.5987,
+       "alpha": 0.869,
+       "six": {
+        "H1": 3.865,
+        "H2": 2.0,
+        "posMI": 0.6847,
+        "zipf_alpha": 0.869,
+        "hapax_share": 0.5987,
+        "mean_len": 5.244
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      },
+      "9": {
+       "hapax_share": 0.5926,
+       "alpha": 0.865,
+       "six": {
+        "H1": 3.868,
+        "H2": 2.012,
+        "posMI": 0.6902,
+        "zipf_alpha": 0.865,
+        "hapax_share": 0.5926,
+        "mean_len": 5.236
+       },
+       "matching_texts": [
+        "boccaccio",
+        "gesta",
+        "mishnah",
+        "mishnehTorah",
+        "onkelos",
+        "wlc"
+       ]
+      }
+     },
+     "matching_count": {
+      "min": 6,
+      "median": 6.0,
+      "max": 6
+     },
+     "hapax_share": {
+      "median": 0.5974,
+      "min": 0.5923,
+      "max": 0.6026
+     },
+     "alpha": {
+      "median": 0.87,
+      "min": 0.861,
+      "max": 0.875
+     }
+    },
+    "markov2": {
+     "seeds": {
+      "0": {
+       "hapax_share": 0.7284,
+       "alpha": 0.966,
+       "six": {
+        "H1": 3.861,
+        "H2": 2.103,
+        "posMI": 0.7049,
+        "zipf_alpha": 0.966,
+        "hapax_share": 0.7284,
+        "mean_len": 5.001
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "1": {
+       "hapax_share": 0.7235,
+       "alpha": 0.966,
+       "six": {
+        "H1": 3.863,
+        "H2": 2.108,
+        "posMI": 0.7108,
+        "zipf_alpha": 0.966,
+        "hapax_share": 0.7235,
+        "mean_len": 4.996
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "2": {
+       "hapax_share": 0.7212,
+       "alpha": 0.968,
+       "six": {
+        "H1": 3.861,
+        "H2": 2.105,
+        "posMI": 0.7103,
+        "zipf_alpha": 0.968,
+        "hapax_share": 0.7212,
+        "mean_len": 4.989
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "3": {
+       "hapax_share": 0.7279,
+       "alpha": 0.962,
+       "six": {
+        "H1": 3.861,
+        "H2": 2.098,
+        "posMI": 0.7089,
+        "zipf_alpha": 0.962,
+        "hapax_share": 0.7279,
+        "mean_len": 5.004
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "4": {
+       "hapax_share": 0.7313,
+       "alpha": 0.962,
+       "six": {
+        "H1": 3.863,
+        "H2": 2.1,
+        "posMI": 0.7063,
+        "zipf_alpha": 0.962,
+        "hapax_share": 0.7313,
+        "mean_len": 4.988
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "5": {
+       "hapax_share": 0.7281,
+       "alpha": 0.97,
+       "six": {
+        "H1": 3.862,
+        "H2": 2.108,
+        "posMI": 0.7074,
+        "zipf_alpha": 0.97,
+        "hapax_share": 0.7281,
+        "mean_len": 4.976
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "6": {
+       "hapax_share": 0.7258,
+       "alpha": 0.963,
+       "six": {
+        "H1": 3.862,
+        "H2": 2.103,
+        "posMI": 0.706,
+        "zipf_alpha": 0.963,
+        "hapax_share": 0.7258,
+        "mean_len": 5.013
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "7": {
+       "hapax_share": 0.727,
+       "alpha": 0.972,
+       "six": {
+        "H1": 3.861,
+        "H2": 2.099,
+        "posMI": 0.7137,
+        "zipf_alpha": 0.972,
+        "hapax_share": 0.727,
+        "mean_len": 4.999
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "8": {
+       "hapax_share": 0.7209,
+       "alpha": 0.971,
+       "six": {
+        "H1": 3.861,
+        "H2": 2.101,
+        "posMI": 0.7141,
+        "zipf_alpha": 0.971,
+        "hapax_share": 0.7209,
+        "mean_len": 5.012
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      },
+      "9": {
+       "hapax_share": 0.7236,
+       "alpha": 0.968,
+       "six": {
+        "H1": 3.86,
+        "H2": 2.096,
+        "posMI": 0.7024,
+        "zipf_alpha": 0.968,
+        "hapax_share": 0.7236,
+        "mean_len": 5.0
+       },
+       "matching_texts": [
+        "dante"
+       ]
+      }
+     },
+     "matching_count": {
+      "min": 1,
+      "median": 1.0,
+      "max": 1
+     },
+     "hapax_share": {
+      "median": 0.7264,
+      "min": 0.7209,
+      "max": 0.7313
+     },
+     "alpha": {
+      "median": 0.967,
+      "min": 0.962,
+      "max": 0.972
+     }
+    }
+   },
+   "R1_range": {
+    "hapax_share": {
+     "natural_min": 0.4097,
+     "natural_max": 0.7021,
+     "voynich_inside": true
+    },
+    "alpha": {
+     "natural_min": 0.674,
+     "natural_max": 1.297,
+     "voynich_inside": true
+    }
+   },
+   "R2_joint": {
+    "matching_texts": [
+     "dante",
+     "judeoArabic"
+    ],
+    "tolerance": {
+     "hapax_share": 0.05,
+     "alpha": 0.1
+    }
+   }
+  }
+ },
+ "register_verdict": "undecided",
+ "design_sha256": "5c6f3afba26cfe52032cb866f78f607f84cc02d5b4a74f970e731f49ecf978f4"
+}

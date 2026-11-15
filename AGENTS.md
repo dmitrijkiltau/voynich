@@ -265,6 +265,30 @@ Do not duplicate Markdown generation logic elsewhere.
 
 ---
 
+# Reference Corpora (git-ignored)
+
+The reference texts of the Zipf validation and the controlled tests (WLC, Mishnah, Sefaria texts, Arabic, Dante, Boccaccio, Latin, Greek, Hawaiian) are not committed. They live in:
+
+```text
+  reference_corpora/   (repository root, listed in .gitignore)
+```
+
+Recreate them from `scripts/zipf_validation/` (stdlib only, throttled; see its README), with the repository root as the working directory of the target paths:
+
+```bash
+cd scripts/zipf_validation
+R=../../reference_corpora
+python3 fetch_wlc.py --out $R/wlc --delay 0.3
+python3 fetch_mishnah.py --out $R/mishnah --delay 0.4
+python3 fetch_italian.py --out $R/italian
+python3 fetch_latin.py --out $R/latin --delay 0.3
+python3 fetch_extra.py --out $R --delay 0.3
+```
+
+Scripts that need them read from `reference_corpora/` (e.g. `scripts/hypothesis_tests/equal_size_test/`, which pins a hash of every corpus). Never commit this folder or copy corpora into the app.
+
+---
+
 # Update Workflows
 
 ## Homepage Intro Updates

@@ -146,6 +146,11 @@ export const MODEL_COMPARISON_CONTENT = {
         question: 'Sagen Selbstzitat mit Mutation, Tabelle und Schablone oder freie Schreibvarianten, auf Sprache A kalibriert, Hapax-Anteil und Zipf α auf Sprache B besser vorher als Naibbe und die Markov-2-Kette? Nach den Kodetests entworfen.',
         result: 'Unentschieden. Alle drei gleichwertig mit Naibbe, die absolute Schranke erfüllt keiner. Zipf α und Hapax-Anteil liegen näher an Sprache B (Selbstzitat: α 1,04–1,06 gegen 1,06, Hapax 0,68 gegen 0,66; Naibbe 0,90 und 0,46), aber die auf A trainierte Markov-2-Kette trifft sie ebenso. Die Mechanismen bringen nichts über die Wortform-Quelle hinaus; H2 und Positionsbindung verfehlen alle. Werte auf B-Größe (23.966 Tokens), daher nicht in der Modelltabelle.',
       },
+      'equal-size': {
+        title: 'Gleiche Größe, gleiche Fenster',
+        question: 'Liegen Hapax-Anteil und Zipf α des Manuskripts außerhalb dessen, was natürliche Sprache, Naibbe und die Markov-2-Kette erreichen, wenn alle Texte gleich viele Tokens und zusammenhängende Fenster haben? Nach dem Mechanismentest entworfen.',
+        result: 'Unentschieden. Bei 30.000 Tokens erreichen Dante, Dioskurides (Griechisch) und Judäo-Arabisch beide Werte zugleich (Dante: Hapax 0,64 und α 0,99 gegen 0,68 und 1,01), der Hapax-Anteil des Manuskripts liegt aber über allen 13 Referenztexten (höchstens 0,65). Naibbe liegt weit darunter (0,43), die Markov-2-Kette darüber (0,72). Zufällig gemischte Fenster erhöhen den Hapax-Anteil natürlicher Texte um 0,01 bis 0,09, beim Manuskript um 0,001. Werte bei 30.000 Tokens, daher nicht in der Modelltabelle.',
+      },
     },
     methodNote:
       'Methode: Alle sechs Kennzahlen nach denselben Definitionen wie die Entropie- und Zipf-Prüfungen: H1/H2 wortintern, Positionsbindung als Transinformation zwischen Glyphe und Wortposition, Zipf α als Steigung über die Ränge 1–1000 (nur Typen mit mindestens zwei Vorkommen). Chiffre-Modelle: Greshkos Naibbe-Chiffre, Version 1, mit Originaltabellen; hebräische Buchstaben übernehmen die Tabellenfelder des lateinischen Buchstabens mit demselben Häufigkeitsrang (keine freien Parameter). Je Klartext 52.641 Buchstaben, 10 Seeds, gemessen an den ersten 34.000 Chiffre-Tokens; Voynich-Referenz: 10 Zufallsstichproben zu 34.000 Tokens aus dem Konsenskorpus (39.144 Tokens). Die Referenzprüfungen messen auf eigener Grundlage, weil Hapax-Anteil und Zipf α von der Textgröße abhängen und jede Prüfung gleich große Texte vergleicht: Die Entropie-Prüfung misst den H-Layer mit sicheren Lesungen (rund 37.900 Tokens; H2 2,122 statt 2,116 bit), die Zipf-Prüfung das ganze Konsenskorpus (39.144 Tokens; der Hapax-Anteil liegt dort rund 0,005 niedriger). Als lateinischen Naibbe-Text verwenden Entropie-, Zipf- und Wortlängen-Prüfung Greshkos veröffentlichten Plinius-Chiffretext (eine Kodierung, 34.764 Tokens) statt des Mittels aus zehn eigenen Kodierungen; die Werte weichen um weniger als 0,01 ab (H2 2,001 statt 2,007 bit, Zipf α 0,922 statt 0,913, Hapax-Anteil 0,409 statt 0,413).',
@@ -291,6 +296,11 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Mechanisms without plaintext',
         question: 'Do self-citation with mutation, table and template, or free spelling variants, calibrated on Language A, predict hapax share and Zipf α on Language B better than Naibbe and the Markov-2 chain? Designed after the code tests.',
         result: 'Undecided. All three equivalent to Naibbe, none meets the absolute bound. Zipf α and hapax share lie closer to Language B (self-citation: α 1.04–1.06 vs 1.06, hapax 0.68 vs 0.66; Naibbe 0.90 and 0.46), but the Markov-2 chain trained on A hits them just as well. The mechanisms add nothing beyond the word-shape source; all miss H2 and positional binding. Values at B size (23,966 tokens), hence not in the model table.',
+      },
+      'equal-size': {
+        title: 'Equal size, equal windows',
+        question: 'Are the manuscript’s hapax share and Zipf α out of reach of natural language, Naibbe and the Markov-2 chain when all texts have the same token count and contiguous windows? Designed after the mechanism test.',
+        result: 'Undecided. At 30,000 tokens Dante, Dioscorides (Greek) and Judeo-Arabic reach both values together (Dante: hapax 0.64 and α 0.99 vs 0.68 and 1.01), but the manuscript’s hapax share is above all 13 reference texts (at most 0.65). Naibbe is far below (0.43), the Markov-2 chain above (0.72). Randomly mixed windows raise the hapax share of natural texts by 0.01 to 0.09, that of the manuscript by 0.001. Values at 30,000 tokens, hence not in the model table.',
       },
     },
     methodNote:

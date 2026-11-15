@@ -198,6 +198,10 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
+      de: 'Validierung: Hapax-Anteil und Zipf α bei gleicher Tokenzahl und zusammenhängenden Fenstern gegen 13 natürliche Referenztexte, Naibbe und Markov-2 (vorregistrierter Test, offener Punkt OP16 aktualisiert)',
+      en: 'Validation: hapax share and Zipf α at equal token count and contiguous windows against 13 natural reference texts, Naibbe and Markov-2 (pre-registered test, open problem OP16 updated)',
+    },
+    {
       de: 'Validierung: Edge-Check und Segmentierung modellunabhängig auf dem ganzen Korpus (mit Kontrollen: gemischte Zeilenpositionen, Markov-2 und Naibbe); Abgleich mit der Affix-Tabelle bleibt im Archiv',
       en: 'Validation: edge check and segmentation model-independent on the whole corpus (with controls: shuffled line positions, Markov-2 and Naibbe); the comparison with the affix table stays in the archive',
     },
