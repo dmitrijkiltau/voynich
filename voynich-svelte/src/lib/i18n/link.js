@@ -17,6 +17,8 @@ const SLUGS = {
 	system: { en: 'decipherment-system', de: 'voynich-entzifferungssystem' },
 	translator: { en: 'translator', de: 'uebersetzer' },
 	archive: { en: 'archive', de: 'archiv' },
+	imprint: { en: 'imprint', de: 'impressum' },
+	privacy: { en: 'privacy', de: 'datenschutz' },
 };
 
 /** @type {Record<string, { en: string, de: string }>} */

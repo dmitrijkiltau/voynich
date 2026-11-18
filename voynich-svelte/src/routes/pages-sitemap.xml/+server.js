@@ -18,6 +18,8 @@ export function GET({ url }) {
 		{ en: '/validation.md', de: '/de/validierung.md', changefreq: 'weekly', priority: '0.7' },
 		{ en: '/api', de: '/de/api', changefreq: 'daily', priority: '0.6' },
 		{ en: '/api.md', de: '/de/api.md', changefreq: 'daily', priority: '0.6' },
+		{ en: '/imprint', de: '/de/impressum', changefreq: 'yearly', priority: '0.2' },
+		{ en: '/privacy', de: '/de/datenschutz', changefreq: 'yearly', priority: '0.2' },
 		{ en: '/llms.txt', de: '/de/llms.txt', changefreq: 'daily', priority: '0.6' },
 	];
 

@@ -3,8 +3,12 @@ export const FOOTER_CONTENT = {
     de: 'Das Voynich-Manuskript ist nicht entziffert. Dieses Framework prüft konkurrierende Modelle gegen Kontrolltexte.',
     en: 'The Voynich Manuscript is undeciphered. This framework tests competing models against control texts.',
   },
-  legalLink: {
-    de: 'Impressum & Datenschutz',
-    en: 'Legal notice & privacy',
+  imprintLink: {
+    de: 'Impressum',
+    en: 'Legal notice',
+  },
+  privacyLink: {
+    de: 'Datenschutz',
+    en: 'Privacy',
   },
 };

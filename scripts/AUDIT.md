@@ -59,7 +59,7 @@ problems and may be read in tracks B to E.
 
 | File | Content | Use |
 |---|---|---|
-| `fXXX.jpg` | page images of the folios to code | track A. Fallback: `scanUrl` (Yale IIIF; crop by replacing the first `full` with a region, e.g. `pct:25,25,50,50`) |
+| `fXXX.jpg`, `.png` or `.webp` | page images of the folios to code. **Track A: attach only the images**, never the per-folio JSON files (they carry the transcription and `colors`, and the model sees them on upload). If the file name lacks the folio id, the id is given in the message | track A. Fallback: `scanUrl` (Yale IIIF; crop by replacing the first `full` with a region, e.g. `pct:25,25,50,50`) |
 | audit tools (`corpus_grep.py`, `extract_tokens.py`, `folio_crop.py`, `stolfi.py`, ... with their `README.md`) | corpus counts and image crops | tracks A and B |
 | `validation_scripts.tar.gz` | test packages (`hypothesis_tests/<name>/`) and the entropy, Zipf, slot and word-length toolkits | tracks C and D |
 
@@ -100,9 +100,10 @@ C needs A frozen and the B script frozen; A and B run in separate sessions or in
 
 ### 3.1 Procedure
 
-1. Work from the attached image only; state `blind: confirmed` in every sheet. Do not try to read the script on
-   the page. If archived-model material or an identification of the folio came into view, write
-   `blind: broken` and say what was seen.
+1. Work from the attached image only (no folio JSON, no transcription, no `colors`; tracks B to E read
+   `voynich_konsens.tsv` and `voynich_folio_meta.json` from the project, track A does not). State
+   `blind: confirmed` in every sheet. Do not try to read the script on the page. If archived-model material or
+   an identification of the folio came into view, write `blind: broken` and say what was seen.
 2. Code in the order of 3.5. Its first 5 folios are the pilot.
 3. Two independent runs per folio (`C1`, `C2`) that never see each other's sheets. AI runs are independent only
    in separate conversations; state model and run. A human coder on at least 20 % of the folios is recommended.
@@ -128,30 +129,34 @@ blind: confirmed
 data_version: <header of voynich_konsens.tsv>
 date: <YYYY-MM-DD>
 codes:
-  root_form: {value: single_branched, confidence: 3}
-  root_color: {value: red_brown, confidence: 2}
-  stem_count: {value: two, confidence: 3}
-  stem_branching: {value: single_fork, confidence: 3}
-  leaf_arrangement: {value: alternate, confidence: 2}
-  leaf_shape: {value: lanceolate, confidence: 3}
-  leaf_margin: {value: smooth, confidence: 2}
-  leaf_count_class: {value: 4_8, confidence: 3}
-  leaf_color: {value: green, confidence: 3}
-  flower_presence: {value: flowers, confidence: 3}
-  flower_count_class: {value: 2_3, confidence: 3}
-  flower_form: {value: head_composite, confidence: 2}
-  flower_color: {value: blue, confidence: 3}
-  plant_height_fraction: {value: over_80, confidence: 3}
-  overpainting: {value: partial, confidence: 2}
-  extras: {value: [none], confidence: 3}
+  root_form: {value: "single_branched", confidence: 3}
+  root_color: {value: "red_brown", confidence: 2}
+  stem_count: {value: "two", confidence: 3}
+  stem_branching: {value: "single_fork", confidence: 3}
+  leaf_arrangement: {value: "alternate", confidence: 2}
+  leaf_shape: {value: "lanceolate", confidence: 3}
+  leaf_margin: {value: "smooth", confidence: 2}
+  leaf_count_class: {value: "4_8", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "2_3", confidence: 3}
+  flower_form: {value: "head_composite", confidence: 2}
+  flower_color: {value: "blue", confidence: 3}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "partial", confidence: 2}
+  extras: {value: ["none"], confidence: 3}
 notes: Root partly overpainted; second branch cut by the page edge.
 ---
 folio: <next folio>
 ...
 ```
 
-The values above only show the syntax; they are not a reading of any folio. Use the folio id exactly as in
-`voynich_folio_meta.json`. `confidence`: 3 = clear, 2 = probable, 1 = marginal. `notes` is optional, English,
+The values above only show the syntax; they are not a reading of any folio. **Every `value` is a double-quoted
+string** (every element inside the `extras` list too): YAML parsers read unquoted `1_3`, `4_8`, `9_20`, `2_3`,
+`50_80` as the integers 13, 48, 920, 23, 5080 and `0`, `1` as integers, which silently corrupts the sheet. Scripts
+(validation, kappa) read values as strings and reject a sheet with an unquoted digit value.
+
+Use the folio id exactly as in `voynich_folio_meta.json`. `confidence`: 3 = clear, 2 = probable, 1 = marginal. `notes` is optional, English,
 a plain description of the image: no identification, no interpretation. Keys outside the template and values
 outside the vocabulary invalidate the sheet.
 
@@ -165,7 +170,7 @@ Describe what is drawn, not what the plant "is". Botanical terms name drawn shap
 | `root_color` | `none_visible` · `unpainted` · `green` · `red_brown` · `blue` · `mixed` · `overpainted_unclear` |
 | `stem_count` | `none_visible` · `one` · `two` · `three_or_more` |
 | `stem_branching` | `not_applicable` · `none` · `single_fork` · `repeated` |
-| `leaf_arrangement` | `basal_rosette` · `alternate` (leaves staggered along the stem) · `opposite` (pairs) · `whorled` (rings of three or more) · `mixed` · `unclear` |
+| `leaf_arrangement` | `basal_rosette` · `alternate` (leaves staggered along the stem, on both sides) · `one_sided` (leaves on one side of each stem only, at staggered heights) · `opposite` (pairs) · `whorled` (rings of three or more) · `mixed` · `unclear` |
 | `leaf_shape` | `linear_narrow` · `lanceolate` · `ovate_elliptic` · `lobed_pinnate` · `palmate` · `heart_shaped` · `rounded` · `other` · `unclear` |
 | `leaf_margin` | `smooth` · `toothed` · `deeply_lobed` · `unclear` |
 | `leaf_count_class` | `1_3` · `4_8` · `9_20` · `over_20` (count the clearly separate drawn leaves) |
@@ -173,7 +178,7 @@ Describe what is drawn, not what the plant "is". Botanical terms name drawn shap
 | `flower_presence` | `none` · `flowers` · `fruit_or_seed_heads` · `both` |
 | `flower_count_class` | `0` · `1` · `2_3` · `4_plus` |
 | `flower_form` | `none` · `radial_open` · `tubular_bell` · `head_composite` (dense head with many small elements) · `spike_cluster` · `umbel` · `irregular` · `unclear` |
-| `flower_color` | `none` · `unpainted` · `blue` · `red` · `yellow` · `white` · `purple` · `green` · `mixed` |
+| `flower_color` | `none` · `unpainted` · `blue` · `red` · `yellow` · `white` · `purple` · `green` · `mixed` (two or more painted colours on the flower head; unpainted petals do not count as a colour) |
 | `plant_height_fraction` | `under_50` · `50_80` · `over_80` (plant height as a fraction of the page height) |
 | `overpainting` | `none` · `partial` · `extensive` (heavy dark paint over the lines, later than the drawing) |
 | `extras` | list of `none` · `label` (word written next to a part) · `creature` · `plant_fragment` · `container` · `other` |

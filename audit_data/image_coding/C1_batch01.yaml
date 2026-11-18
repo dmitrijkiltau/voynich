@@ -1,0 +1,49 @@
+folio: f46r
+coder: C1
+module: herbal
+blind: broken
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-15
+codes:
+  root_form: {value: fibrous_tuft, confidence: 2}
+  root_color: {value: mixed, confidence: 2}
+  stem_count: {value: three_or_more, confidence: 3}
+  stem_branching: {value: single_fork, confidence: 2}
+  leaf_arrangement: {value: alternate, confidence: 1}
+  leaf_shape: {value: other, confidence: 2}
+  leaf_margin: {value: smooth, confidence: 3}
+  leaf_count_class: {value: "9_20", confidence: 2}
+  leaf_color: {value: green, confidence: 3}
+  flower_presence: {value: flowers, confidence: 3}
+  flower_count_class: {value: 4_plus, confidence: 3}
+  flower_form: {value: head_composite, confidence: 2}
+  flower_color: {value: mixed, confidence: 2}
+  plant_height_fraction: {value: "50_80", confidence: 2}
+  overpainting: {value: none, confidence: 2}
+  extras: {value: [none], confidence: 3}
+notes: Three stems stand on one horizontal olive-painted band with a fringed collar; each stem ends in a fork with two flower heads. Leaves sit on short stalks on the right side of every stem only, stacked at regular heights; each leaf is a rounded body with long curved tips. Flower heads have narrow white petals, a yellow dotted disc and green bases. Many long thin roots hang below the band, pale yellow wash. A round hole lies in the band.
+---
+folio: f46v
+coder: C1
+module: herbal
+blind: broken
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-15
+codes:
+  root_form: {value: fibrous_tuft, confidence: 3}
+  root_color: {value: mixed, confidence: 2}
+  stem_count: {value: one, confidence: 2}
+  stem_branching: {value: repeated, confidence: 3}
+  leaf_arrangement: {value: opposite, confidence: 2}
+  leaf_shape: {value: ovate_elliptic, confidence: 2}
+  leaf_margin: {value: toothed, confidence: 3}
+  leaf_count_class: {value: "1_3", confidence: 2}
+  leaf_color: {value: green, confidence: 3}
+  flower_presence: {value: flowers, confidence: 3}
+  flower_count_class: {value: 4_plus, confidence: 3}
+  flower_form: {value: head_composite, confidence: 3}
+  flower_color: {value: mixed, confidence: 2}
+  plant_height_fraction: {value: "50_80", confidence: 2}
+  overpainting: {value: none, confidence: 2}
+  extras: {value: [none], confidence: 3}
+notes: One main stem with repeated forks and ring-shaped loops carries eight flower heads with blue-painted bases, rows of narrow pale petals and yellow dotted discs. Two large toothed leaves with fine feather-like hatching sit on stalks at the lower stem, one left and one right. The roots form a radiating tuft of olive-brown strokes; two red crescents lie beside a pale round node at the stem base.

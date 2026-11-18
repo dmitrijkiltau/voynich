@@ -37,7 +37,10 @@
 	{#if disclaimer}
 		<p class="disclaimer">{@html disclaimer}</p>
 	{/if}
-	<a href="https://kiltau.com/legal-notice" target="_blank" rel="noopener" class="legal-link">{pick(C.legalLink, getLocale())}</a>
+	<nav class="legal-links" aria-label={tt('footer.legal')}>
+		<a href={link('/imprint')} class="legal-link">{pick(C.imprintLink, getLocale())}</a>
+		<a href={link('/privacy')} class="legal-link">{pick(C.privacyLink, getLocale())}</a>
+	</nav>
 </footer>
 
 <style>
@@ -65,6 +68,12 @@
 			font-style: italic;
 			color: var(--ink-l);
 			margin-bottom: .6rem;
+		}
+
+		& .legal-links {
+			display: flex;
+			justify-content: center;
+			gap: 1rem;
 		}
 
 		& .legal-link {

@@ -5,9 +5,13 @@
 </script>
 
 <Section class="page-header">
-  <div class="lbl-xs kicker">{kicker}</div>
+  {#if kicker}
+    <div class="lbl-xs kicker">{kicker}</div>
+  {/if}
   <h1>{title}</h1>
-  <p class="subtitle">{subtitle}</p>
+  {#if subtitle}
+    <p class="subtitle">{subtitle}</p>
+  {/if}
   {@render children?.()}
 </Section>
 

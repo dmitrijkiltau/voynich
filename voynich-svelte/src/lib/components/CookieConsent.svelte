@@ -4,7 +4,7 @@
 	import { cubicOut } from 'svelte/easing';
 	import Button from './Button.svelte';
 	import { FOOTER_CONTENT } from './footer.content.js';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
 	import { pick } from '$lib/i18n/messages.js';
 	import {
 		ACTIVE_CATEGORIES,
@@ -140,8 +140,8 @@
 			{/each}
 		</ul>
 
-		<a class="cc-legal" href="https://kiltau.com/legal-notice" target="_blank" rel="noopener noreferrer">
-			{pick(FOOTER_CONTENT.legalLink, getLocale())}
+		<a class="cc-legal" href={link('/privacy')}>
+			{pick(FOOTER_CONTENT.privacyLink, getLocale())}
 		</a>
 
 		<footer class="cc-actions">
