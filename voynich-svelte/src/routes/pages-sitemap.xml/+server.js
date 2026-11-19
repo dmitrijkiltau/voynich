@@ -1,7 +1,8 @@
 /**
  * Page sitemap — bilingual (EN root, DE under /de/), each pair marked with
  * hreflang alternates and a canonical link. Archived pages (Hebrew reading model) are
- * left out: they carry noindex and stay crawlable (see SeoLinks.svelte).
+ * left out: they carry noindex and stay crawlable (see SeoLinks.svelte). The legal pages
+ * (imprint, privacy) carry noindex too (see LegalPage.svelte) and are left out as well.
  * @type {import('./$types').RequestHandler}
  */
 export function GET({ url }) {
@@ -18,8 +19,6 @@ export function GET({ url }) {
 		{ en: '/validation.md', de: '/de/validierung.md', changefreq: 'weekly', priority: '0.7' },
 		{ en: '/api', de: '/de/api', changefreq: 'daily', priority: '0.6' },
 		{ en: '/api.md', de: '/de/api.md', changefreq: 'daily', priority: '0.6' },
-		{ en: '/imprint', de: '/de/impressum', changefreq: 'yearly', priority: '0.2' },
-		{ en: '/privacy', de: '/de/datenschutz', changefreq: 'yearly', priority: '0.2' },
 		{ en: '/llms.txt', de: '/de/llms.txt', changefreq: 'daily', priority: '0.6' },
 	];
 

@@ -23,6 +23,7 @@
 <svelte:head>
 	<title>{pageTitle(getLocale(), C.title)}</title>
 	<meta name="description" content={C.desc} />
+	<meta name="robots" content="noindex, follow" />
 </svelte:head>
 
 <PageShell
