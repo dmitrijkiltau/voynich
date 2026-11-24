@@ -1,6 +1,6 @@
 # Weg 3: Kopiermechanismen gegen die Wortfolge-Statistik des Manuskripts
 
-Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `a42d16cdc2e7028ba31376d6c37490378f00adf33b9e0dd0654acce58d3ccac9`), eine eingefrorene Messung · Skripte `run_weg3.py`, `posthoc_blocks.py`, `posthoc_edges.py`, Ergebnisse als `*result.json`
+Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `a42d16cdc2e7028ba31376d6c37490378f00adf33b9e0dd0654acce58d3ccac9`), eine eingefrorene Messung · Skripte `run_test.py`, `posthoc_blocks.py`, `posthoc_edges.py`, Ergebnisse als `*result.json`
 
 ## Aufbau
 Strom B (38.476 Token). Kalibrierung: Token 0 bis 14.999. Test (zurückgehalten): Token 15.000 bis 29.999 (N = 15.000). Basis: Token der Testhälfte, gemischt (erhält Lexikon, zerstört Wortfolge).

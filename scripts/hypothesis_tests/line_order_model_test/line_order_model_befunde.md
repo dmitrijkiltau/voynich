@@ -1,6 +1,6 @@
 # Weg 5: Zeilen-Lexikon plus Slot-Übergänge als Erzeugungsmodell
 
-Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `6fd363dbecd45f81294a7ee9eedd6875a6b61d1cd032f7ab9934563166776a88`) · Skript `run_weg5.py`, Ergebnis `result.json`
+Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `6fd363dbecd45f81294a7ee9eedd6875a6b61d1cd032f7ab9934563166776a88`) · Skript `run_test.py`, Ergebnis `result.json`
 Hinweis zum Ablauf: Der erste Lauf brach beim Import ab, bevor ein Wert berechnet war. Der zweite, unveränderte Lauf ist die Messung.
 
 ## Aufbau

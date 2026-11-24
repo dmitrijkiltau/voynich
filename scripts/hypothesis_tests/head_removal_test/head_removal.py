@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-weg1_head_removal.py - Weg 1: do "head tokens" (labels, paragraph openers) explain the
+head_removal.py - Weg 1: do "head tokens" (labels, paragraph openers) explain the
 excess hapax share of the manuscript at equal size?
 
 DESIGN (fixed before the measurement; measured once, seed 42)
@@ -38,8 +38,8 @@ Exploratory (post hoc, not part of the decision): hapax token rate by line posit
 import json, math, os, random, re, sys
 from collections import Counter
 
-sys.path.insert(0, "/mnt/project")
-sys.path.insert(0, "/home/claude/valscripts/zipf_validation")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
 import stolfi              # noqa: E402
 import hapax_name_test as H  # noqa: E402
 import zipf_reference as zr  # noqa: E402
@@ -71,8 +71,8 @@ def quantile(sorted_vals, q):
 
 def stream_A():
     corpus = H.load_corpus()
-    toks = [w for w, _, _ in corpus]
-    head = [r == "label" or s for _, r, s in corpus]
+    toks = [c[0] for c in corpus]
+    head = [c[1] == "label" or c[2] for c in corpus]
     return toks, head
 
 
@@ -188,7 +188,7 @@ def main():
     results["B"] = run("B: Konsens-Export 9.16.0 (nur Absatzanfänge)", tb, hb)
     results["exploratory_line_position_B"] = exploratory(tb, lines)
     print(json.dumps(results, indent=1, ensure_ascii=False))
-    with open("/home/claude/work/weg1_result.json", "w", encoding="utf-8") as fh:
+    with open(P.out_path(os.path.dirname(os.path.abspath(__file__)), "result.json"), "w", encoding="utf-8") as fh:
         json.dump(results, fh, indent=1, ensure_ascii=False)
 
 

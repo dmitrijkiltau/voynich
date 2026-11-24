@@ -1,6 +1,6 @@
 # Weg 4: Abhängigkeit zwischen benachbarten Wörtern auf Slot-Ebene
 
-Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `4904465cb9d4e2add05f5bdc0fee387b36ee970500fd03a0e4dd5f3800510e40`), eine eingefrorene Messung · Skripte `run_weg4.py`, `posthoc_boundary.py`, Ergebnisse `result.json`, `posthoc_boundary_result.json`
+Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `4904465cb9d4e2add05f5bdc0fee387b36ee970500fd03a0e4dd5f3800510e40`), eine eingefrorene Messung · Skripte `run_test.py`, `posthoc_boundary.py`, Ergebnisse `result.json`, `posthoc_boundary_result.json`
 
 ## Aufbau
 Strom B, nur Paare innerhalb einer Zeile (4.397 Zeilen mit mindestens 2 Token, 33.444 Paare). Einheiten: Glyph-Einheiten des Toolkits. Gegenseitige Information I (Plug-in) zwischen erster (f) oder letzter (l) Einheit zweier aufeinanderfolgender Wörter. Nullmodell: Shuffle innerhalb der Zeile, 200 Züge. Teilmenge R: beide Wörter Typen mit höchstens 10 Vorkommen (Formelfilter).

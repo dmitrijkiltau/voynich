@@ -1,6 +1,9 @@
-import json
-R = json.load(open('result.json')); res, diffs = R['results'], R['diffs']
-assert R['design_sha256'] == open('design.sha256').read().split()[0]
+import json, math, os, sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = json.load(open(P.in_path(HERE, 'result.json'))); res, diffs = R['results'], R['diffs']
+assert R['design_sha256'] == open(os.path.join(HERE, 'design.sha256')).read().split()[0]
 def q(v, p):
     v = sorted(v); pos = p * (len(v) - 1); lo = int(pos); hi = min(lo + 1, len(v) - 1); return v[lo] + (v[hi] - v[lo]) * (pos - lo)
 KEYS = ['pq', 'pyq', 'Pq_y', 'log2RR', 'contrib', 'I', 'yq_share']

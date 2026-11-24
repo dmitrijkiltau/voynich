@@ -1,6 +1,6 @@
 # Weg 2: Wortebenen-Invarianten gegen die Wort-Codebuch-Hypothese
 
-Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `e33a2c15423aa9681508146fbe986dbc510459202878fc7d306266bbcc8515a9`), eine Messung · Skript `run_weg2.py`, Ergebnis `result.json`
+Stand 23.11.2026 · Design vorab festgelegt (SHA-256 `e33a2c15423aa9681508146fbe986dbc510459202878fc7d306266bbcc8515a9`), eine Messung · Skript `run_test.py`, Ergebnis `result.json`
 
 ## Frage
 Wenn jedes Manuskriptwort das Codewort genau eines Klartextworts wäre (bijektiv), blieben Wortidentität und Wortfolge des Klartexts erhalten. Das Manuskript müsste dann bei solchen Kennzahlen im Bereich irgendeines natürlichen Textes liegen. Geprüft gegen die 13 Referenztexte des Gleichgroßen-Tests, 30.000 Token.
@@ -52,4 +52,4 @@ Vorhergesagt: M1 über dem natürlichen Maximum (eingetreten), G3 und G4 am unte
 Wortidentität und Wortfolge sprechen nicht für ein bijektives Wort-Codebuch über natürlichem Text. Offen bleibt, ob eine Codierung unterhalb der Wortebene (Silben oder Buchstaben, wie die Naibbe-Familie) oder ein Kopiermechanismus die Wiederholungen erklärt. Dein `mechanism_test` hat Kopier- und Mutationsmodelle schon gegen Hapax-Anteil und α geprüft, aber nicht gegen G1.
 
 ## Korrektur nach Weg 3 (23.11.2026)
-B1 bleibt als Vergleich mit dem Fenster-Shuffle richtig. Seine Deutung als Kopier- oder Echo-Effekt ist durch Weg 3 überholt: Mischen innerhalb der Zeile erzeugt dieselbe Wiederholungsrate (0,0108 gegen 0,0116), und echte Echo- oder Kopiermodelle erzeugen die Paar-Struktur nicht. Die Überschuss-Wiederholung entsteht, weil Wörter innerhalb einer Zeile mehrfach vorkommen. Die Folgerung zu Kopiermechanismen oben gilt nicht mehr (siehe `weg3_befunde.md`).
+B1 bleibt als Vergleich mit dem Fenster-Shuffle richtig. Seine Deutung als Kopier- oder Echo-Effekt ist durch Weg 3 überholt: Mischen innerhalb der Zeile erzeugt dieselbe Wiederholungsrate (0,0108 gegen 0,0116), und echte Echo- oder Kopiermodelle erzeugen die Paar-Struktur nicht. Die Überschuss-Wiederholung entsteht, weil Wörter innerhalb einer Zeile mehrfach vorkommen. Die Folgerung zu Kopiermechanismen oben gilt nicht mehr (siehe `copy_mechanism_befunde.md`).

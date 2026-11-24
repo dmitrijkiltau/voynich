@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Weg 2 runner (see DESIGN.md, sha256 in design.sha256). Run once."""
 import collections, glob, hashlib, json, math, os, random, sys
-sys.path.insert(0, "/mnt/project"); sys.path.insert(0, "/home/claude/valscripts/zipf_validation"); sys.path.insert(0, "/home/claude/work")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
 import zipf_reference as zr, reference_texts as rt
-import weg1_head_removal as W1
+import head_removal as W1
 
-HERE = os.path.dirname(os.path.abspath(__file__)); COR = "/home/claude/refcorp"; N = 30000
+HERE = os.path.dirname(os.path.abspath(__file__)); COR = P.CORPORA; N = 30000
 SOURCES = {
  'wlc': (zr.wlc_books, 'wlc'), 'mishnah': (zr.mishnah_tractates, 'mishnah'), 'mishnehTorah': (rt.sefaria_parts, 'mishneh_torah'),
  'onkelos': (rt.sefaria_parts, 'onkelos'), 'arabic': (rt.arabic_parts, 'arabic'),
@@ -86,7 +87,7 @@ def main():
     out = {'design_sha256': open(os.path.join(HERE, 'design.sha256')).read().split()[0],
            'manuscript': ms, 'naibbe': naibbe, 'natural': nat, 'table': table,
            'control_hapax_alpha': {'manuscript': [ms['hapax'], ms['alpha']]}}
-    json.dump(out, open(os.path.join(HERE, 'result.json'), 'w'), indent=1)
+    json.dump(out, open(P.out_path(HERE, 'result.json'), 'w'), indent=1)
     for k in keys:
         t = table[k]
         print(f"{k:7} ms {t['manuscript']:.4f} nat [{t['natural_min']:.4f}, {t['natural_max']:.4f}] inside={t['inside']} "

@@ -69,13 +69,13 @@ Zwei von drei Teilen der Vorhersage waren falsch.
 
 ## 6. Korrekturen an früheren Befunden
 
-- **`weg4_befunde.md`:** Die Aussage „Slot-Abhängigkeit wird von y → q dominiert (44 %)" ist nur für Sprache B und Hand 2 richtig. In A und Hand 1 liegt der Anteil bei 0,16 bis 0,18, und die Gesamt-Zahl spiegelt den größeren B-Anteil im gemischten Strom. Die Abhängigkeit selbst besteht in allen Teilmengen. Entsprechender Absatz „Korrektur nach Weg 6" wurde dort angehängt.
+- **`slot_dependency_befunde.md`:** Die Aussage „Slot-Abhängigkeit wird von y → q dominiert (44 %)" ist nur für Sprache B und Hand 2 richtig. In A und Hand 1 liegt der Anteil bei 0,16 bis 0,18, und die Gesamt-Zahl spiegelt den größeren B-Anteil im gemischten Strom. Die Abhängigkeit selbst besteht in allen Teilmengen. Entsprechender Absatz „Korrektur nach Weg 6" wurde dort angehängt.
 - Alle anderen Befunde aus Weg 1 bis 3 bleiben unverändert, soweit sie hier geprüft wurden (R1, R2, R3, R5). Das Audit-Schema (`AUDIT.md`) muss nicht geändert werden.
 
 ## 7. Korrektur nach Weg 7 (24.11.2026)
 
-Die Unterschiede zwischen A und B sowie H1 und H2 in I_excess, y → q-Anteil und Grenz-/Innen-Verhältnis (Abschnitt 3, R4 und R6) sind durch den Abschnittsmix der Teilmengen mitbestimmt. Sprache A besteht zu 70 % aus Kräuterseiten und enthält keine Biologie-Seiten, B zu 27 % aus Biologie-Seiten. Beim Vergleich nur der Kräuterseiten (je 3.400 Token) ist der y → q-Anteil in A und B gleich (0,138 gegen 0,148, Differenz −0,010, Intervall −0,091 bis +0,053), und Biologie gegen Kräuter innerhalb von B/Hand 2 unterscheidet sich stärker (0,441 gegen 0,120) als A gegen B. Die Aussage „B und Hand 2 haben höhere Werte" bleibt als Messung am gemischten Material richtig, die Zuschreibung zu Sprache oder Hand ist nicht gedeckt. Details in `weg7_befunde.md`.
+Die Unterschiede zwischen A und B sowie H1 und H2 in I_excess, y → q-Anteil und Grenz-/Innen-Verhältnis (Abschnitt 3, R4 und R6) sind durch den Abschnittsmix der Teilmengen mitbestimmt. Sprache A besteht zu 70 % aus Kräuterseiten und enthält keine Biologie-Seiten, B zu 27 % aus Biologie-Seiten. Beim Vergleich nur der Kräuterseiten (je 3.400 Token) ist der y → q-Anteil in A und B gleich (0,138 gegen 0,148, Differenz −0,010, Intervall −0,091 bis +0,053), und Biologie gegen Kräuter innerhalb von B/Hand 2 unterscheidet sich stärker (0,441 gegen 0,120) als A gegen B. Die Aussage „B und Hand 2 haben höhere Werte" bleibt als Messung am gemischten Material richtig, die Zuschreibung zu Sprache oder Hand ist nicht gedeckt. Details in `section_split_befunde.md`.
 
 ## 8. Dateien
 
-`DESIGN.md`, `design.sha256`, `run_weg6.py`, `result.json`, `analyse6.py`, `weg6_befunde.md`
+`DESIGN.md`, `design.sha256`, `run_test.py`, `result.json`, `analyse6.py`, `replication_a_b_befunde.md`

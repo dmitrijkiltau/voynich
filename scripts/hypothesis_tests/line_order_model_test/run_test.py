@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Weg 5 runner (DESIGN.md). Run once."""
 import collections, json, os, random, sys
-src = open("/home/claude/work/weg3/run_weg3.py").read().replace("\nmain()\n", "\n")
-ns = {"__file__": "/home/claude/work/weg3/run_weg3.py"}; exec(compile(src, "lib3", "exec"), ns)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
+ns = P.load_lib('copy_mechanism_test')
 full, W1 = ns["full"], ns["W1"]
-src4 = open("/home/claude/work/weg4/run_weg4.py").read().replace("\nmain()\n", "\n")
-ns4 = {"__file__": "/home/claude/work/weg4/run_weg4.py"}; exec(compile(src4, "lib4", "exec"), ns4)
+ns4 = P.load_lib('slot_dependency_test')
 gsplit = ns4["gsplit"]
 HERE = os.path.dirname(os.path.abspath(__file__)); SM = 0.5
 tb, _h, lines = W1.stream_B()
@@ -58,7 +58,7 @@ ln_m = res['models']['LN']['table']
 for kind, m in res['models'].items():
     m['verdict'] = 'erklaert' if m['decisive_reproduced'] == 5 else 'teilweise' if m['decisive_reproduced'] >= 3 else 'nicht'
     m['closed_share'] = {k: (ln_m[k]['mean'] - m['table'][k]['mean']) / (ln_m[k]['mean'] - ms[k]) for k in ('G3', 'G4')}
-json.dump(res, open(os.path.join(HERE, 'result.json'), 'w'), indent=1)
+json.dump(res, open(P.out_path(HERE, 'result.json'), 'w'), indent=1)
 print('test lines', len(test_lines), 'calib pairs', NP)
 for k in keys: print(f"{k:7} ms {ms[k]:.4f}  " + '  '.join(f"{n}: {res['models'][n]['table'][k]['mean']:.4f}{'*' if res['models'][n]['table'][k]['reproduced'] else ' '}" for n in res['models']))
 for n, m in res['models'].items(): print(n, m['decisive_reproduced'], m['verdict'], {k: round(v, 2) for k, v in m['closed_share'].items()})

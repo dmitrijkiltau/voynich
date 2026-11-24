@@ -7,7 +7,7 @@ Stand 24.11.2026 · eine Messung · Design eingefroren (`DESIGN.md`, SHA-256 `6a
 - Die Lücke aus Weg 6 (y → q-Anteil A 0,18 gegen B 0,41) **verschwindet, wenn man nur Kräuterseiten vergleicht** (A 0,14 gegen B 0,15, Differenz −0,01, Intervall −0,09 bis +0,05). Sie hängt am Seitenthema, nicht (nachweisbar) an Sprache A/B.
 - Innerhalb von Sprache B und Hand 2 ist der Unterschied zwischen Biologie-Seiten und Kräuterseiten **größer als der Unterschied zwischen A und B**: y → q-Anteil 0,44 gegen 0,12; Anteil `q`-anlautender Wörter 0,25 gegen 0,10; Kopplungsstärke log2(RR) 2,80 gegen 1,24.
 - Beide Ursachen wirken im gemischten Vergleich A gegen B gleichzeitig: weniger `q`-Wörter (Häufigkeit) und schwächere Kopplung nach `y` (R3 „beides"). Beides folgt aber dem Themenmix der Teilmengen: B enthält viele Biologie-Seiten, A fast keine.
-- Die Aussagen von Weg 6 (R4, R6) und die Korrektur in `weg4_befunde.md` („y → q nur in B und Hand 2") sind damit **zu eng gefasst**. Korrektur siehe 6.
+- Die Aussagen von Weg 6 (R4, R6) und die Korrektur in `slot_dependency_befunde.md` („y → q nur in B und Hand 2") sind damit **zu eng gefasst**. Korrektur siehe 6.
 - Nicht ausgeräumt: Innerhalb der Kräuterseiten hat B weiter mehr `y → q`-Paare (0,070 gegen 0,041) und höhere Grenz-Information (0,266 gegen 0,193 bit). Ein Sprachunterschied unterhalb der y→q-Quote bleibt möglich.
 
 ## 2. Ergebnisse (Punktschätzung; Bootstrap 2,5 bis 97,5 %, 200 Züge)
@@ -61,10 +61,10 @@ Die Befunde von Weg 4 und Weg 6 zur Slot-Abhängigkeit `y → q` beschreiben vor
 
 ## 6. Korrekturen an früheren Befunden
 
-- **`weg6_befunde.md`:** Die Lesart „B und Hand 2 haben höhere Werte als A und Hand 1" (Kurzfassung, R4, R6) ist durch den Abschnittsmix mitbestimmt. Bei Kräuterseiten allein verschwindet der Unterschied im y → q-Anteil. Absatz „Korrektur nach Weg 7" wurde angehängt. R4 in Weg 6 bleibt als Messung bestehen, die Ursachenzuschreibung zu Sprache und Hand ist nicht gedeckt.
-- **`weg4_befunde.md`:** Korrektur nach Weg 6 ergänzt um Weg 7: Der hohe y → q-Anteil (44 %) kommt aus den Biologie-Seiten (B, Hand 2: 0,44), bei Kräuterseiten liegt er in beiden Sprachen bei 0,09 bis 0,15.
+- **`replication_a_b_befunde.md`:** Die Lesart „B und Hand 2 haben höhere Werte als A und Hand 1" (Kurzfassung, R4, R6) ist durch den Abschnittsmix mitbestimmt. Bei Kräuterseiten allein verschwindet der Unterschied im y → q-Anteil. Absatz „Korrektur nach Weg 7" wurde angehängt. R4 in Weg 6 bleibt als Messung bestehen, die Ursachenzuschreibung zu Sprache und Hand ist nicht gedeckt.
+- **`slot_dependency_befunde.md`:** Korrektur nach Weg 6 ergänzt um Weg 7: Der hohe y → q-Anteil (44 %) kommt aus den Biologie-Seiten (B, Hand 2: 0,44), bei Kräuterseiten liegt er in beiden Sprachen bei 0,09 bis 0,15.
 - Weg 1 bis 3 und Weg 5 bleiben unverändert. Das Audit-Schema (`AUDIT.md`) muss nicht geändert werden.
 
 ## 7. Dateien
 
-`DESIGN.md`, `design.sha256`, `run_weg7.py`, `result.json`, `analyse7.py`, `weg7_befunde.md`
+`DESIGN.md`, `design.sha256`, `run_test.py`, `result.json`, `analyse7.py`, `section_split_befunde.md`

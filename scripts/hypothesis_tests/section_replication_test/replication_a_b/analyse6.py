@@ -1,5 +1,8 @@
-import json, math
-r = json.load(open('result.json'))['results']
+import json, math, os, sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
+HERE = os.path.dirname(os.path.abspath(__file__))
+r = json.load(open(P.in_path(HERE, 'result.json')))['results']
 keys = ['G1', 'E1', 'G4', 'share4', 'I_excess', 'yq_share', 'ratio', 'enr_para_start', 'enr_line_first', 'enr_line_last', 'enr_middle']
 def q(v, p):
     v = sorted(x for x in v if x is not None); return v[min(len(v) - 1, int(p * len(v)))] if v else None

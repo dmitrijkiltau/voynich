@@ -27,17 +27,30 @@ is the test package as it was run; the German reports (`*_befunde.md`,
 `validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks
 that led to these tests.
 
-## Running the 2026-11-23/24 packages
+## Word-order packages of 2026-11-23/24
 
-The packages `head_removal_test/` to `section_replication_test/` were archived as run (German reports `weg*_befunde.md`, frozen `DESIGN.md` with `design.sha256`, `result.json`). Their scripts have the absolute paths of the original session hard-coded and are **not** runnable here without changes:
+Packages `head_removal_test/`, `word_codebook_test/`, `copy_mechanism_test/`, `slot_dependency_test/`, `line_order_model_test/` and `section_replication_test/` (`replication_a_b/`, `section_split/`). Each holds the frozen `DESIGN.md` with `design.sha256` (the hash of `DESIGN.md`; `head_removal_test/` has none, its design is the docstring of `head_removal.py`), the runner `run_test.py`, `result.json` and the German report `<package>_befunde.md`. The reports and designs call the runs "Weg 1" to "Weg 7" after the order they were made in:
 
-- `/mnt/project`: `stolfi.py`, `voynich_konsens.tsv`, `voynich_folio_meta.json` (workfiles and toolkits of this repository).
-- `/home/claude/valscripts/zipf_validation`: `scripts/zipf_validation/` (`validation_scripts.tar.gz`).
-- `/home/claude/refcorp`: `reference_corpora/` (see `AGENTS.md`).
-- `/home/claude/work/weg1_head_removal.py`: the stream builder in `head_removal_test/`, imported by the word-codebook, copy-mechanism, slot-dependency and replication runs.
-- `/home/claude/work/weg4/run_weg4.py`: in `slot_dependency_test/`, loaded by the line-order and replication runs.
+| Report label | Package | Runner |
+|---|---|---|
+| Weg 1 | `head_removal_test/` | `head_removal.py` (stream builder, imported by all later runs), `explore_edges.py`, `edge_natural.py` |
+| Weg 2 | `word_codebook_test/` | `run_test.py` |
+| Weg 3 | `copy_mechanism_test/` | `run_test.py`, `posthoc_blocks.py`, `posthoc_edges.py` |
+| Weg 4 | `slot_dependency_test/` | `run_test.py` (also loaded as a library), `posthoc_boundary.py` |
+| Weg 5 | `line_order_model_test/` | `run_test.py` |
+| Weg 6 | `section_replication_test/replication_a_b/` | `run_test.py`, `analyse6.py` |
+| Weg 7 | `section_replication_test/section_split/` | `run_test.py`, `analyse7.py` |
 
-Adjust these paths before re-running; every measurement is meant to run once, a repeat only reproduces it. The SHA-256 of each `DESIGN.md` matches its `design.sha256` (checked on import).
+**Reproduce.** Needs `workfiles/` (consensus export and folio metadata) and `reference_corpora/` (see `AGENTS.md`); all paths come from `word_order_paths.py`. Every measurement is meant to run once, so the scripts refuse to overwrite a result file. To reproduce, write elsewhere and compare:
+
+```bash
+cd scripts/hypothesis_tests/slot_dependency_test
+VOYNICH_REPRO_OUT=/tmp/repro python3 -I run_test.py     # writes /tmp/repro/slot_dependency_test/result.json
+```
+
+Check of 2026-11-24: all 12 result files (the seven runs plus the five post-hoc and exploration files) reproduce identically (relative tolerance 1e-9) on the consensus export of API 9.16.0.
+
+**What changed after import.** `imported_files_2026-11-24.sha256` lists SHA-256 hashes of the files as they were received (original names). Afterwards only these were edited: in the 14 scripts the absolute paths of the original session (`/mnt/project`, `/home/claude/...`) became `word_order_paths.py` calls, the result files are written through its lock, `run_weg*.py` became `run_test.py` and `weg1_head_removal.py` became `head_removal.py`; `head_removal.py` reads the first three fields of `hapax_name_test.load_corpus()` (it now returns four). In the reports only file names were changed. `DESIGN.md`, `design.sha256` and every result file are unchanged.
 
 ## Toolkit modules
 

@@ -1,6 +1,6 @@
 # Weg 1: Erklären Kopf-Token (Labels, Absatzanfänge) den Hapax-Überschuss?
 
-Stand 23.11.2026 · Datenbasis: Export 9.16.0 · Skripte: `weg1_head_removal.py`, `explore_edges.py`, `edge_natural.py` (Ergebnisse als `*_result.json`)
+Stand 23.11.2026 · Datenbasis: Export 9.16.0 · Skripte: `head_removal.py`, `explore_edges.py`, `edge_natural.py` (Ergebnisse als `*_result.json`)
 
 ## Eindeutige Befunde
 

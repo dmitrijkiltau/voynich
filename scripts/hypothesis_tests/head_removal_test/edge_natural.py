@@ -3,7 +3,10 @@
 Verse reference texts with real line breaks (Dante, Macer Floridus). Hapax = type with one occurrence in the
 whole text; rate by line position vs. the same tokens position-shuffled (200 shuffles, seed 42).
 Reported as enrichment ratio observed / shuffle mean (sizes differ, so absolute rates are not comparable)."""
-import re, random, json
+import json, os, random, re, sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
+HERE = os.path.dirname(os.path.abspath(__file__))
 from collections import Counter
 W = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 HEAD = re.compile(r"^\s*(\[|canto\b|inferno\b|purgatorio\b|paradiso\b|liber\b)", re.I)
@@ -41,7 +44,7 @@ def analyse(path, shuffles=200):
             **{k: {"observed": round(obs[k], 4), "shuffle_mean": round(sum(acc[k]) / len(acc[k]), 4),
                    "ratio": round(obs[k] / (sum(acc[k]) / len(acc[k])), 3)} for k in obs}}
 
-res = {n: analyse(p) for n, p in {"dante": "/home/claude/refcorp/italian/dante_commedia.txt",
-                                  "macer_floridus": "/home/claude/refcorp/latin_medieval/macer_floridus.txt"}.items()}
+res = {n: analyse(p) for n, p in {"dante": P.CORPORA + "/italian/dante_commedia.txt",
+                                  "macer_floridus": P.CORPORA + "/latin_medieval/macer_floridus.txt"}.items()}
 print(json.dumps(res, indent=1))
-json.dump(res, open("/home/claude/work/edge_natural_result.json", "w"), indent=1)
+json.dump(res, open(P.out_path(HERE, "edge_natural_result.json"), "w"), indent=1)

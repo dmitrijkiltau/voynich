@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Weg 3 runner (DESIGN.md, design.sha256). Run once."""
 import collections, json, math, os, random, sys
-sys.path.insert(0, "/mnt/project"); sys.path.insert(0, "/home/claude/valscripts/zipf_validation"); sys.path.insert(0, "/home/claude/work")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
 import zipf_reference as zr
-import weg1_head_removal as W1
+import head_removal as W1
 HERE = os.path.dirname(os.path.abspath(__file__)); SEEDS = range(20)
 
 def H(c, n): return -sum(v / n * math.log2(v / n) for v in c.values())
@@ -74,7 +75,7 @@ def main():
         decisive = ['near10', 'bigr', 'hcond', 'G3', 'G4']
         n = sum(row[k]['reproduced'] for k in decisive)
         res['models'][kind] = {'param': p, 'table': row, 'decisive_reproduced': n, 'verdict': 'erklaert' if n == 5 else 'teilweise' if n >= 3 else 'nicht'}
-    json.dump(res, open(os.path.join(HERE, 'result.json'), 'w'), indent=1)
+    json.dump(res, open(P.out_path(HERE, 'result.json'), 'w'), indent=1)
     print('target rep1 (calib half)', round(target, 4))
     for k in keys: print(f"{k:7} ms {ms[k]:.4f}  " + '  '.join(f"{m}: {res['models'][m]['table'][k]['mean']:.4f} [{res['models'][m]['table'][k]['min']:.4f},{res['models'][m]['table'][k]['max']:.4f}] {'OK' if res['models'][m]['table'][k]['reproduced'] else '--'}" for m in 'SEL'))
     for m in 'SEL': print(m, 'param', round(res['models'][m]['param'], 4), res['models'][m]['decisive_reproduced'], res['models'][m]['verdict'])

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Weg 7 runner (DESIGN.md). Run once."""
 import collections, json, math, os, random, sys
-sys.path.insert(0, "/mnt/project"); sys.path.insert(0, "/home/claude/valscripts/zipf_validation"); sys.path.insert(0, "/home/claude/work")
-import weg1_head_removal as W1
-src4 = open("/home/claude/work/weg4/run_weg4.py").read().replace("\nmain()\n", "\n")
-ns4 = {"__file__": "/home/claude/work/weg4/run_weg4.py"}; exec(compile(src4, "lib4", "exec"), ns4)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
+import head_removal as W1
+ns4 = P.load_lib('slot_dependency_test')
 gsplit, MI = ns4["gsplit"], ns4["MI"]
 HERE = os.path.dirname(os.path.abspath(__file__)); DRAWS = 200
 
@@ -26,7 +26,7 @@ def metrics(items):
 
 def load():
     tb, _h, lines = W1.stream_B()
-    meta = {f['folio']: f for f in json.load(open('/mnt/project/voynich_folio_meta.json'))['folios']}
+    meta = {f['folio']: f for f in json.load(open(P.FOLIO_META))['folios']}
     per = collections.OrderedDict()
     for t, l in zip(tb, lines): per.setdefault(l[0].split('.')[0], []).append((t, l[0]))
     return per, meta
@@ -75,5 +75,5 @@ if __name__ == '__main__':
             d = [u[k] - w[k] for u in res[x]['boot'] for w in res[y]['boot'] if u[k] is not None and w[k] is not None]
             diffs[c][k] = {'point': pt, 'lo': q(d, 0.025) if d else None, 'hi': q(d, 0.975) if d else None, 'n': len(d)}
     json.dump({'design_sha256': open(os.path.join(HERE, 'design.sha256')).read().split()[0], 'results': res, 'diffs': diffs},
-              open(os.path.join(HERE, 'result.json'), 'w'), indent=1)
+              open(P.out_path(HERE, 'result.json'), 'w'), indent=1)
     print('done')

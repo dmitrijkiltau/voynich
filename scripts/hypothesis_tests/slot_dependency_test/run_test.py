@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Weg 4 runner (DESIGN.md). Run once."""
 import collections, json, math, os, random, sys
-sys.path.insert(0, "/mnt/project"); sys.path.insert(0, "/home/claude/valscripts/zipf_validation"); sys.path.insert(0, "/home/claude/work")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))  # scripts/hypothesis_tests
+import word_order_paths as P
 import zipf_reference as zr, reference_texts as rt
-import weg1_head_removal as W1
-HERE = os.path.dirname(os.path.abspath(__file__)); COR = "/home/claude/refcorp"
+import head_removal as W1
+HERE = os.path.dirname(os.path.abspath(__file__)); COR = P.CORPORA
 GL = sorted(['aiin', 'cth', 'ckh', 'cph', 'cfh', 'ch', 'sh', 'ee', 'ii', 'oo', 'ai'], key=len, reverse=True)
 def gsplit(w):
     out, i = [], 0
@@ -71,7 +72,7 @@ def main():
     res['natural'] = nat
     res['context'] = {k: {'min': min(nat[t][k]['excess'] for t in nat if t != 'naibbe'), 'max': max(nat[t][k]['excess'] for t in nat if t != 'naibbe'),
                           'manuscript': res['manuscript_all'][k]['excess']} for k in PAIRINGS}
-    json.dump(res, open(os.path.join(HERE, 'result.json'), 'w'), indent=1)
+    json.dump(res, open(P.out_path(HERE, 'result.json'), 'w'), indent=1)
     print('lines', len(L), 'tokens', res['tokens_in_lines'])
     for name in ('manuscript_all', 'manuscript_rare'):
         print(name)
