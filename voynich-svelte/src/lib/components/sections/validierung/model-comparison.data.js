@@ -3,14 +3,14 @@
 // the controlled tests of 28.10.2026 (verbose cipher with several plaintexts,
 // Hebrew through the project mapping, word- and sentence-level reading tests)
 // and of 14.11.2026 (complete, reversible Hebrew codes), 15.11.2026 (equal-size comparison with natural texts)
-// and 23./24.11.2026 (head tokens, word codebook, copy mechanisms, word-order structure within the line);
+// and 23./24.11.2026 (head tokens, word codebook, copy mechanisms, word-order structure within the line, valid intervals for the replication);
 // not derivable from the folio data, hence stored as data constants. Labels
 // and prose live in model-comparison.content.js.
 
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -107,6 +107,7 @@ export const TEST_REGISTER = [
 	{ id: 'slot-dependency', date: '2026-11-23', preregistered: true, hash: '4904465c', verdict: 'undecided' },
 	{ id: 'line-order-model', date: '2026-11-23', preregistered: true, hash: '6fd363db', verdict: 'undecided' },
 	{ id: 'section-replication', date: '2026-11-24', preregistered: true, hash: ['c6c56057', '6a93f01a'], verdict: 'undecided' },
+	{ id: 'replication-intervals', date: '2026-11-24', preregistered: true, hash: '42791b0c', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */

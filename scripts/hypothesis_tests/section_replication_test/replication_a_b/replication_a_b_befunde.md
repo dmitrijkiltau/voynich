@@ -76,6 +76,10 @@ Zwei von drei Teilen der Vorhersage waren falsch.
 
 Die Unterschiede zwischen A und B sowie H1 und H2 in I_excess, y → q-Anteil und Grenz-/Innen-Verhältnis (Abschnitt 3, R4 und R6) sind durch den Abschnittsmix der Teilmengen mitbestimmt. Sprache A besteht zu 70 % aus Kräuterseiten und enthält keine Biologie-Seiten, B zu 27 % aus Biologie-Seiten. Beim Vergleich nur der Kräuterseiten (je 3.400 Token) ist der y → q-Anteil in A und B gleich (0,138 gegen 0,148, Differenz −0,010, Intervall −0,091 bis +0,053), und Biologie gegen Kräuter innerhalb von B/Hand 2 unterscheidet sich stärker (0,441 gegen 0,120) als A gegen B. Die Aussage „B und Hand 2 haben höhere Werte" bleibt als Messung am gemischten Material richtig, die Zuschreibung zu Sprache oder Hand ist nicht gedeckt. Details in `section_split_befunde.md`.
 
-## 8. Dateien
+## 8. Korrektur nach der Intervall-Wiederholung (24.11.2026)
+
+Die Ursache des unbrauchbaren Bootstraps (Abschnitt 4, Punkt 1) ist geklärt: Das Ziehen von Folios mit Zurücklegen erzeugt doppelte Folios, die Zeilen-Shuffle, Hapax-Zählung und Bigramm-Entropie verfälschen. Mit einem Delete-d-Jackknife (Folios ohne Zurücklegen weglassen, neues Design `replication_intervals/`) sind die Intervalle brauchbar (43 von 44 Zellen). R1 und R5 gelten in allen vier Teilmengen stark. R2 ist nur in B, R3 nur in B und H2 stark; in den übrigen Teilmengen liegen die Punktwerte im Bereich, die Intervalle reichen darüber hinaus. R4 bleibt nicht repliziert (y → q-Anteil in A und H1 unter 0,20). Die Aussagen „R2 und R3 erfüllt“ aus Abschnitt 3 gelten damit nur nach Punktschätzung. Details: `replication_intervals/replication_intervals_befunde.md`.
+
+## 9. Dateien
 
 `DESIGN.md`, `design.sha256`, `run_test.py`, `result.json`, `analyse6.py`, `replication_a_b_befunde.md`
