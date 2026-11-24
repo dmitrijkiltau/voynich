@@ -1,0 +1,128 @@
+{
+ "A": {
+  "stream": "A: Lesebasis (sichere Token, Labels+Absatzanfänge)",
+  "tokens": 35510,
+  "head_tokens": 1033,
+  "flow_tokens": 34477,
+  "full30": {
+   "hapax": 0.6619205298013245,
+   "alpha": 1.023,
+   "types": 6040,
+   "n": 30000
+  },
+  "flow30": {
+   "hapax": 0.6560718604249438,
+   "alpha": 1.035,
+   "types": 5789,
+   "n": 30000
+  },
+  "full10": {
+   "hapax": 0.6768959435626102,
+   "alpha": 0.95,
+   "types": 2835,
+   "n": 10000
+  },
+  "flow10": {
+   "hapax": 0.6726147123088129,
+   "alpha": 0.962,
+   "types": 2746,
+   "n": 10000
+  },
+  "null_hapax": {
+   "q025": 0.6589585759441025,
+   "median": 0.661459198936347,
+   "q975": 0.6640145864412399
+  },
+  "null_alpha": {
+   "q025": 1.021,
+   "median": 1.023,
+   "q975": 1.025
+  },
+  "rules": {
+   "D1": true,
+   "D2": false,
+   "D3": true,
+   "gap_to_natural_top": 0.016920529801324524,
+   "closed_by_heads": 0.005848669376380733,
+   "closed_by_random_removal": 0.0004613308649775716,
+   "closed_share_of_gap": 0.3456552155904069
+  },
+  "verdict": "partial"
+ },
+ "B": {
+  "stream": "B: Konsens-Export 9.16.0 (nur Absatzanfänge)",
+  "tokens": 38476,
+  "head_tokens": 713,
+  "flow_tokens": 37763,
+  "full30": {
+   "hapax": 0.6765473813546307,
+   "alpha": 1.005,
+   "types": 6511,
+   "n": 30000
+  },
+  "flow30": {
+   "hapax": 0.6764383132152375,
+   "alpha": 1.014,
+   "types": 6379,
+   "n": 30000
+  },
+  "full10": {
+   "hapax": 0.6822107081174439,
+   "alpha": 0.945,
+   "types": 2895,
+   "n": 10000
+  },
+  "flow10": {
+   "hapax": 0.6767425320056899,
+   "alpha": 0.955,
+   "types": 2812,
+   "n": 10000
+  },
+  "null_hapax": {
+   "q025": 0.6773158055640477,
+   "median": 0.679078284755074,
+   "q975": 0.6810843740481267
+  },
+  "null_alpha": {
+   "q025": 1.001,
+   "median": 1.003,
+   "q975": 1.005
+  },
+  "rules": {
+   "D1": true,
+   "D2": false,
+   "D3": true,
+   "gap_to_natural_top": 0.031547381354630644,
+   "closed_by_heads": 0.00010906813939315363,
+   "closed_by_random_removal": -0.002530903400443374,
+   "closed_share_of_gap": 0.0034572802784198185
+  },
+  "verdict": "partial"
+ },
+ "exploratory_line_position_B": {
+  "para_start": {
+   "n": 713,
+   "observed": 0.453015427769986,
+   "shuffle_lo": 0.09817671809256662,
+   "shuffle_hi": 0.14866760168302945
+  },
+  "middle": {
+   "n": 25732,
+   "observed": 0.09948702005285248,
+   "shuffle_lo": 0.12218249650240945,
+   "shuffle_hi": 0.1259132597543914
+  },
+  "line_last": {
+   "n": 3903,
+   "observed": 0.19523443504996157,
+   "shuffle_lo": 0.11555213937996413,
+   "shuffle_hi": 0.13425570074301818
+  },
+  "line_first": {
+   "n": 3194,
+   "observed": 0.16155291170945524,
+   "shuffle_lo": 0.11521603005635567,
+   "shuffle_hi": 0.1358797745773325
+  }
+ }
+}

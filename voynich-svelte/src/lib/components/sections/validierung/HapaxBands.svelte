@@ -9,13 +9,13 @@
 	 * @property {number} control - mean of the control
 	 * @property {number | null} lo - lower end of the control band; null = the band starts at 0
 	 * @property {number} hi - upper end of the control band
-	 * @property {'above' | 'within' | 'reference'} verdict
+	 * @property {'above' | 'below' | 'within' | 'reference'} verdict
 	 */
 
 	/**
 	 * Share chart for the parchment sheet: per row the control band as a shaded
 	 * range with the control mean as a tick, and the observed share as a dot with
-	 * its value as a direct label. A filled red dot lies above the band, a hollow
+	 * its value as a direct label. A filled red dot lies outside the band (above or below), a hollow
 	 * one inside it, a grey one is the reference row. The table beside the chart
 	 * keeps every value readable.
 	 *

@@ -77,7 +77,7 @@ def units(word):
 
 
 def load_corpus():
-    """[(word, register, start)] in canonical order: folios sorted by id, loci in file order.
+    """[(word, register, start, edge)] in canonical order: folios sorted by id, loci in file order.
 
     Words come from the transcriber layers through stolfi.paragraph_consensus() (like the
     app, which derives the consensus from the transcriptions; the consensus export lacks
@@ -99,7 +99,11 @@ def load_corpus():
                        if w and not uncertain and not re.search(r"[*?]", w)]
             opens = register == "text" and (line == 1 or prev_ended)
             for i, w in enumerate(certain):
-                out.append((w, register, opens and i == 0))
+                # line position in running text: first / last / mid; None for one-token lines and other registers
+                edge = None
+                if register == "text" and len(certain) > 1:
+                    edge = "first" if i == 0 else "last" if i == len(certain) - 1 else "mid"
+                out.append((w, register, opens and i == 0, edge))
             if register == "text":
                 toks = konsens.get(f"{folio}.{rest}", [])
                 prev_ended = bool(toks) and toks[-1]["end"] == "="
@@ -197,8 +201,9 @@ def distance_gap(hapax_types, other_types, frequent, size, seed, cap):
 
 
 def register_shares(positions, words, hapax):
-    c = {"label": [0, 0], "text": [0, 0], "start": [0, 0], "other": [0, 0]}
-    for (_w, register, start), w in zip(positions, words):
+    c = {"label": [0, 0], "text": [0, 0], "start": [0, 0], "other": [0, 0], "lineFirst": [0, 0], "lineLast": [0, 0], "lineMid": [0, 0]}
+    edge_group = {"first": c["lineFirst"], "last": c["lineLast"], "mid": c["lineMid"]}
+    for (_w, register, start, edge), w in zip(positions, words):
         hit = 1 if w in hapax else 0
         g = c["label"] if register == "label" else c["start"] if start else c["other"]
         g[0] += 1
@@ -206,13 +211,18 @@ def register_shares(positions, words, hapax):
         if register == "text":
             c["text"][0] += 1
             c["text"][1] += hit
+        if register == "text" and not start and edge:
+            e = edge_group[edge]
+            e[0] += 1
+            e[1] += hit
     share = lambda p: p[1] / p[0] if p[0] else float("nan")
-    return {"label": share(c["label"]), "text": share(c["text"]), "start": share(c["start"]), "otherText": share(c["other"])}
+    return {"label": share(c["label"]), "text": share(c["text"]), "start": share(c["start"]), "otherText": share(c["other"]),
+            "lineFirst": share(c["lineFirst"]), "lineLast": share(c["lineLast"]), "lineMid": share(c["lineMid"])}
 
 
 def analyze(p):
     corpus = load_corpus()
-    words = [w for w, _, _ in corpus]
+    words = [t[0] for t in corpus]
     counts = Counter(words)
     hapax = {w for w, n in counts.items() if n == 1}
     positions = [t for t in corpus if t[1] != "other"]
@@ -232,7 +242,7 @@ def analyze(p):
         v = sorted(s[field] for s in sims)
         return {"lo": v[int(len(v) * 0.025)], "mean": sum(v) / len(v), "hi": v[math.ceil(len(v) * 0.975) - 1]}
 
-    bands = {f: band(f) for f in ("label", "text", "start", "otherText")}
+    bands = {f: band(f) for f in ("label", "text", "start", "otherText", "lineFirst", "lineLast", "lineMid")}
 
     plain = lambda w: not GALLOWS_RE.match(w)
     start_plain = [t for t in positions if t[2] and plain(t[0])]
@@ -270,6 +280,9 @@ def analyze(p):
             "labelTokens": sum(1 for t in positions if t[1] == "label"),
             "textTokens": sum(1 for t in positions if t[1] == "text"),
             "startTokens": sum(1 for t in positions if t[2]),
+            "lineFirstTokens": sum(1 for t in positions if t[1] == "text" and not t[2] and t[3] == "first"),
+            "lineLastTokens": sum(1 for t in positions if t[1] == "text" and not t[2] and t[3] == "last"),
+            "lineMidTokens": sum(1 for t in positions if t[1] == "text" and not t[2] and t[3] == "mid"),
             "startPlainTokens": len(start_plain),
             "types": len(counts),
             "hapaxTypes": len(hapax),
@@ -326,9 +339,9 @@ def neighbour_shares(words, frequent_min, lexicon=None, classes=None):
 
 def report_neighbours(p, lexicon_path):
     corpus = load_corpus()
-    words = [w for w, _, _ in corpus]
+    words = [t[0] for t in corpus]
     counts = Counter(words)
-    cls = {w: ("name" if r == "label" or s else "variant" if r == "text" else "other") for w, r, s in corpus if counts[w] == 1}
+    cls = {w: ("name" if r == "label" or s else "variant" if r == "text" else "other") for w, r, s, _e in corpus if counts[w] == 1}
     classes = {"name": lambda w: cls[w] == "name", "variant": lambda w: cls[w] == "variant"}
     if lexicon_path:
         import lexicon_source
@@ -378,7 +391,8 @@ def report(r):
           f"({t['startPlainTokens']} without gallows-initial word)")
     print("\nPredictions 1 and 2 (share of tokens that are corpus hapaxes; shuffle band 2.5 %-97.5 %)")
     print(f"{'':36}{'observed':>10}{'shuffle mean':>14}{'band':>20}")
-    rows = [("label loci", "label"), ("running text (all)", "text"), ("paragraph-initial token", "start"), ("running text (other)", "otherText")]
+    rows = [("label loci", "label"), ("running text (all)", "text"), ("paragraph-initial token", "start"), ("running text (other)", "otherText"),
+            ("  line start (not paragraph)", "lineFirst"), ("  line end", "lineLast"), ("  line middle", "lineMid")]
     for name, f in rows:
         print(f"{name:36}{o[f]:>10.3f}{b[f]['mean']:>14.3f}   {b[f]['lo']:.3f} - {b[f]['hi']:.3f}")
     pl = r["plain"]

@@ -1,0 +1,474 @@
+{
+ "design_sha256": "e33a2c15423aa9681508146fbe986dbc510459202878fc7d306266bbcc8515a9",
+ "manuscript": {
+  "rep1": 0.011733724457481916,
+  "near10": 0.0848,
+  "bigr": 0.861195373179106,
+  "hcond": 4.219472020260357,
+  "heaps": 0.7443464749971317,
+  "alpha": 1.005,
+  "hapax": 0.6765473813546307,
+  "G1": 0.008250275009166972,
+  "G3": -0.0470049001633388,
+  "G4": -0.16266808910122688,
+  "tokens": 38476
+ },
+ "naibbe": {
+  "rep1": 0.0015000500016667223,
+  "near10": 0.03546666666666667,
+  "bigr": 0.8577285909530318,
+  "hcond": 4.3963504440142955,
+  "heaps": 0.6911380565389758,
+  "alpha": 0.916,
+  "hapax": 0.42658805629516927,
+  "G1": -0.0028067602253408442,
+  "G3": -0.026244208140271397,
+  "G4": -0.08290768900675083,
+  "tokens": 34764
+ },
+ "natural": {
+  "wlc": {
+   "rep1": 0.000933364445481516,
+   "near10": 0.0878,
+   "bigr": 0.7710590353011767,
+   "hcond": 3.233993221682839,
+   "heaps": 0.7780845567859623,
+   "alpha": 0.857,
+   "hapax": 0.6110678098207326,
+   "G1": -0.002306743558118604,
+   "G3": -0.1763758791959733,
+   "G4": -0.6107597907428453,
+   "tokens": 284635,
+   "tiles": 9
+  },
+  "mishnah": {
+   "rep1": 0.0018500616687222907,
+   "near10": 0.15028333333333332,
+   "bigr": 0.6879562652088403,
+   "hcond": 2.9783652503107865,
+   "heaps": 0.8058485028897104,
+   "alpha": 0.852,
+   "hapax": 0.5382056528974762,
+   "G1": -0.00046334877829260976,
+   "G3": -0.27113070435681186,
+   "G4": -0.8957518710391157,
+   "tokens": 187056,
+   "tiles": 6
+  },
+  "mishnehTorah": {
+   "rep1": 0.000933364445481516,
+   "near10": 0.0941,
+   "bigr": 0.7590253008433614,
+   "hcond": 3.294783758716827,
+   "heaps": 0.7867399657787277,
+   "alpha": 0.8614999999999999,
+   "hapax": 0.567263534083112,
+   "G1": -0.0011717057235241175,
+   "G3": -0.1912530417680589,
+   "G4": -0.6232997226440977,
+   "tokens": 749363,
+   "tiles": 24
+  },
+  "onkelos": {
+   "rep1": 0.0015167172239074636,
+   "near10": 0.09523333333333334,
+   "bigr": 0.718257275242508,
+   "hcond": 3.1655699622922873,
+   "heaps": 0.7964520697141579,
+   "alpha": 0.837,
+   "hapax": 0.5638529136597323,
+   "G1": -0.001780059335311177,
+   "G3": -0.21989566318877302,
+   "G4": -0.7481574734186167,
+   "tokens": 80988,
+   "tiles": 2
+  },
+  "arabic": {
+   "rep1": 0.0003333444448148272,
+   "near10": 0.0589,
+   "bigr": 0.7829927664255475,
+   "hcond": 3.1938320420345008,
+   "heaps": 0.782902704073264,
+   "alpha": 0.8135,
+   "hapax": 0.6157327713821645,
+   "G1": -0.0033401113370445682,
+   "G3": -0.15838194606486877,
+   "G4": -0.5121065977793058,
+   "tokens": 363618,
+   "tiles": 12
+  },
+  "judeoArabic": {
+   "rep1": 0.0004666822227407581,
+   "near10": 0.06484999999999999,
+   "bigr": 0.7845094836494549,
+   "hcond": 3.4719114774095825,
+   "heaps": 0.773759731597064,
+   "alpha": 0.907,
+   "hapax": 0.6280850205135993,
+   "G1": -0.002871762392079736,
+   "G3": -0.14876329210973704,
+   "G4": -0.4641598761202492,
+   "tokens": 141661,
+   "tiles": 4
+  },
+  "dante": {
+   "rep1": 0.0004333477782592753,
+   "near10": 0.06136666666666667,
+   "bigr": 0.7621254041801393,
+   "hcond": 4.135769159393881,
+   "heaps": 0.7479096499634159,
+   "alpha": 0.993,
+   "hapax": 0.6345911949685534,
+   "G1": -0.006100203340111338,
+   "G3": -0.08869962332077719,
+   "G4": -0.3412900483374983,
+   "tokens": 97187,
+   "tiles": 3
+  },
+  "boccaccio": {
+   "rep1": 0.00025000833361112036,
+   "near10": 0.0823,
+   "bigr": 0.6901396713223774,
+   "hcond": 4.288982632880974,
+   "heaps": 0.7165876624260751,
+   "alpha": 1.0139999999999998,
+   "hapax": 0.5875302323827689,
+   "G1": -0.007983599453315109,
+   "G3": -0.12482416080536018,
+   "G4": -0.4891829790203701,
+   "tokens": 258763,
+   "tiles": 8
+  },
+  "caesar": {
+   "rep1": 0.0,
+   "near10": 0.03166666666666667,
+   "bigr": 0.8391946398213274,
+   "hcond": 3.5266721188959522,
+   "heaps": 0.7509408978370791,
+   "alpha": 0.85,
+   "hapax": 0.5866720625927425,
+   "G1": -0.0027067568918963964,
+   "G3": -0.10478015933864471,
+   "G4": -0.32094633739151934,
+   "tokens": 51316,
+   "tiles": 1
+  },
+  "vergil": {
+   "rep1": 0.0003666788892963099,
+   "near10": 0.020833333333333332,
+   "bigr": 0.9312977099236641,
+   "hcond": 2.740994448583761,
+   "heaps": 0.7992125332144602,
+   "alpha": 0.6984999999999999,
+   "hapax": 0.6152758044594218,
+   "G1": -0.0014167138904630154,
+   "G3": -0.04969832327744256,
+   "G4": -0.11718699032345814,
+   "tokens": 63797,
+   "tiles": 2
+  },
+  "gesta": {
+   "rep1": 0.00030001000033334443,
+   "near10": 0.0635,
+   "bigr": 0.794559818660622,
+   "hcond": 3.7097063598550797,
+   "heaps": 0.7470718461006851,
+   "alpha": 0.854,
+   "hapax": 0.5815003641660598,
+   "G1": -0.00486016200540018,
+   "G3": -0.12619753991799731,
+   "G4": -0.3773002243024113,
+   "tokens": 115224,
+   "tiles": 3
+  },
+  "hawaiian": {
+   "rep1": 0.004833494449814993,
+   "near10": 0.2316,
+   "bigr": 0.2657421914063802,
+   "hcond": 4.246479275584255,
+   "heaps": 0.5543086955284553,
+   "alpha": 1.4024999999999999,
+   "hapax": 0.387599717560807,
+   "G1": -0.017870595686522883,
+   "G3": -0.16618053935131172,
+   "G4": -1.3269656707153779,
+   "tokens": 1049264,
+   "tiles": 34
+  },
+  "greek": {
+   "rep1": 0.00013333777792593087,
+   "near10": 0.11423333333333334,
+   "bigr": 0.7233574452481749,
+   "hcond": 3.770346806097315,
+   "heaps": 0.7822260748716735,
+   "alpha": 0.921,
+   "hapax": 0.6451739471619147,
+   "G1": -0.014227140904696824,
+   "G3": -0.1156171872395747,
+   "G4": -0.441796567530913,
+   "tokens": 94262,
+   "tiles": 3
+  }
+ },
+ "table": {
+  "rep1": {
+   "manuscript": 0.011733724457481916,
+   "natural_min": 0.0,
+   "natural_max": 0.004833494449814993,
+   "inside": false,
+   "naibbe": 0.0015000500016667223,
+   "naibbe_inside": true,
+   "shuffled_ms": 0.0034834494483149438,
+   "shuffled_inside": true,
+   "sensitivity": [
+    0.01116703890129671,
+    0.011733724457481916
+   ],
+   "discriminating": false,
+   "natural_texts_below": [
+    "arabic",
+    "boccaccio",
+    "caesar",
+    "dante",
+    "gesta",
+    "greek",
+    "hawaiian",
+    "judeoArabic",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "vergil",
+    "wlc"
+   ],
+   "natural_texts_above": []
+  },
+  "near10": {
+   "manuscript": 0.0848,
+   "natural_min": 0.020833333333333332,
+   "natural_max": 0.2316,
+   "inside": true,
+   "naibbe": 0.03546666666666667,
+   "naibbe_inside": true,
+   "shuffled_ms": null,
+   "shuffled_inside": null,
+   "sensitivity": [
+    0.07813333333333333,
+    0.0848
+   ],
+   "discriminating": false,
+   "natural_texts_below": [
+    "arabic",
+    "boccaccio",
+    "caesar",
+    "dante",
+    "gesta",
+    "judeoArabic",
+    "vergil"
+   ],
+   "natural_texts_above": [
+    "greek",
+    "hawaiian",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "wlc"
+   ]
+  },
+  "bigr": {
+   "manuscript": 0.861195373179106,
+   "natural_min": 0.2657421914063802,
+   "natural_max": 0.9312977099236641,
+   "inside": true,
+   "naibbe": 0.8577285909530318,
+   "naibbe_inside": true,
+   "shuffled_ms": 0.9082002733424448,
+   "shuffled_inside": true,
+   "sensitivity": [
+    0.8570952365078836,
+    0.863195439847995
+   ],
+   "discriminating": false,
+   "natural_texts_below": [
+    "arabic",
+    "boccaccio",
+    "caesar",
+    "dante",
+    "gesta",
+    "greek",
+    "hawaiian",
+    "judeoArabic",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "wlc"
+   ],
+   "natural_texts_above": [
+    "vergil"
+   ]
+  },
+  "hcond": {
+   "manuscript": 4.219472020260357,
+   "natural_min": 2.740994448583761,
+   "natural_max": 4.288982632880974,
+   "inside": true,
+   "naibbe": 4.3963504440142955,
+   "naibbe_inside": false,
+   "shuffled_ms": 4.3821401093615835,
+   "shuffled_inside": false,
+   "sensitivity": [
+    4.21618093065984,
+    4.240950638385897
+   ],
+   "discriminating": true,
+   "natural_texts_below": [
+    "arabic",
+    "caesar",
+    "dante",
+    "gesta",
+    "greek",
+    "judeoArabic",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "vergil",
+    "wlc"
+   ],
+   "natural_texts_above": [
+    "boccaccio",
+    "hawaiian"
+   ]
+  },
+  "heaps": {
+   "manuscript": 0.7443464749971317,
+   "natural_min": 0.5543086955284553,
+   "natural_max": 0.8058485028897104,
+   "inside": true,
+   "naibbe": 0.6911380565389758,
+   "naibbe_inside": true,
+   "shuffled_ms": null,
+   "shuffled_inside": null,
+   "sensitivity": [
+    0.7336733738938885,
+    0.7725300332554376
+   ],
+   "discriminating": false,
+   "natural_texts_below": [
+    "boccaccio",
+    "hawaiian"
+   ],
+   "natural_texts_above": [
+    "arabic",
+    "caesar",
+    "dante",
+    "gesta",
+    "greek",
+    "judeoArabic",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "vergil",
+    "wlc"
+   ]
+  },
+  "G1": {
+   "manuscript": 0.008250275009166972,
+   "natural_min": -0.017870595686522883,
+   "natural_max": -0.00046334877829260976,
+   "inside": false,
+   "naibbe": -0.0028067602253408442,
+   "naibbe_inside": true,
+   "shuffled_ms": 0.0,
+   "shuffled_inside": false,
+   "sensitivity": [
+    0.00786692889762992,
+    0.008250275009166972
+   ],
+   "discriminating": true,
+   "natural_texts_below": [
+    "arabic",
+    "boccaccio",
+    "caesar",
+    "dante",
+    "gesta",
+    "greek",
+    "hawaiian",
+    "judeoArabic",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "vergil",
+    "wlc"
+   ],
+   "natural_texts_above": []
+  },
+  "G3": {
+   "manuscript": -0.0470049001633388,
+   "natural_min": -0.27113070435681186,
+   "natural_max": -0.04969832327744256,
+   "inside": false,
+   "naibbe": -0.026244208140271397,
+   "naibbe_inside": false,
+   "shuffled_ms": 0.0,
+   "shuffled_inside": false,
+   "sensitivity": [
+    -0.05002500083336103,
+    -0.04548818293943124
+   ],
+   "discriminating": true,
+   "natural_texts_below": [
+    "arabic",
+    "boccaccio",
+    "caesar",
+    "dante",
+    "gesta",
+    "greek",
+    "hawaiian",
+    "judeoArabic",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "vergil",
+    "wlc"
+   ],
+   "natural_texts_above": []
+  },
+  "G4": {
+   "manuscript": -0.16266808910122688,
+   "natural_min": -1.3269656707153779,
+   "natural_max": -0.11718699032345814,
+   "inside": true,
+   "naibbe": -0.08290768900675083,
+   "naibbe_inside": false,
+   "shuffled_ms": 0.0,
+   "shuffled_inside": false,
+   "sensitivity": [
+    -0.17412417247231193,
+    -0.15769692670170787
+   ],
+   "discriminating": true,
+   "natural_texts_below": [
+    "arabic",
+    "boccaccio",
+    "caesar",
+    "dante",
+    "gesta",
+    "greek",
+    "hawaiian",
+    "judeoArabic",
+    "mishnah",
+    "mishnehTorah",
+    "onkelos",
+    "wlc"
+   ],
+   "natural_texts_above": [
+    "vergil"
+   ]
+  }
+ },
+ "control_hapax_alpha": {
+  "manuscript": [
+   0.6765473813546307,
+   1.005
+  ]
+ }
+}

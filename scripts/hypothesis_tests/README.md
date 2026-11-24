@@ -17,9 +17,27 @@ is the test package as it was run; the German reports (`*_befunde.md`,
 | `mechanism_test/` | `mechanism-test` | Can a plaintext-free mechanism (copy-mutate, template, spelling variants), calibrated on Language A, predict hapax share and Zipf α on Language B better than Naibbe and Markov-2? | Undecided — all three equivalent to Naibbe; the A-trained Markov-2 chain hits α and hapax equally well |
 | `equal_size_test/` | `equal-size` | Is the pair (hapax share, α) of the manuscript out of reach of natural language, Naibbe and Markov-2 when size and window type are the same for all texts? | Undecided: Dante, Greek and Judeo-Arabic match both values at 30,000 tokens; the manuscript's hapax share is above all 13 natural texts (0.68 vs. at most 0.65); Naibbe 0.43, Markov-2 0.72 |
 | `language_split_test/` | `language-split` | Is the H2 and positional-binding difference between Language A and B still there when the subject is the same? | Undecided: inside herbal pages the H2 difference shrinks from 0.17 to 0.03 bit (p 0.35), positional binding from 0.08 to 0.04 (p 0.048); inside Language B the subject effect (herbal vs. biological, H2 0.31 bit) is larger than A vs. B; hand 1 vs. 2/5 stays inseparable from the class |
+| `head_removal_test/` | `head-removal` | Do label and paragraph-start tokens explain the hapax excess over natural texts? Not pre-registered (no frozen design file). | No: removing them closes 0.3 % of the gap to 0.645; hapaxes are enriched at both line edges and rare mid-line, but the mid-line text alone stays above every natural text |
+| `word_codebook_test/` | `word-codebook` | If every manuscript word were the code word of exactly one plaintext word, would word identity and word order fall inside the range of natural texts? | No: immediate repeats are above chance in the manuscript and below chance in all 13 natural texts; sub-word codes (syllables, letters) are not tested. The copy reading of the repeats was superseded by the copy-mechanism test |
+| `copy_mechanism_test/` | `copy-mechanism` | Do echo or local-copy mechanisms, calibrated on the repeat rate, reproduce the word-order statistics? | No (0 of 5 measures): the repeats come from words recurring within a line (line shuffle gives 0.0108 vs. 0.0116); 55 to 62 % of the word-order information survives a line shuffle |
+| `slot_dependency_test/` | `slot-dependency` | Is the remaining dependence between neighbouring words carried by the end of one word and the start of the next? | Yes: last unit to first unit has an excess of 0.18 bit over the line shuffle (also on rare words); the boundary to word-inside ratio (0.144) is in the natural range, Naibbe is at 0.006. The large `y → q` share is section-dependent (see `section_replication_test/`) |
+| `line_order_model_test/` | `line-order-model` | Does a line vocabulary with slot transitions and word-pair weights generate the within-line word order? | No: the best variant closes 36 to 44 % of the gap to the line shuffle, more than half stays unexplained |
+| `section_replication_test/` | `section-replication` | Do the findings hold for Language A and B and for hand 1 and 2, and is the `y → q` share a property of the language? (`replication_a_b/`, then `section_split/`) | Undecided: repeats, line vocabulary, slot dependence and the edge enrichment of hapaxes hold in all four subsets; the `y → q` share follows the section (biology 0.44, herbal 0.14 to 0.15 in both languages), not language or hand |
 
 `validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks
 that led to these tests.
+
+## Running the 2026-11-23/24 packages
+
+The packages `head_removal_test/` to `section_replication_test/` were archived as run (German reports `weg*_befunde.md`, frozen `DESIGN.md` with `design.sha256`, `result.json`). Their scripts have the absolute paths of the original session hard-coded and are **not** runnable here without changes:
+
+- `/mnt/project`: `stolfi.py`, `voynich_konsens.tsv`, `voynich_folio_meta.json` (workfiles and toolkits of this repository).
+- `/home/claude/valscripts/zipf_validation`: `scripts/zipf_validation/` (`validation_scripts.tar.gz`).
+- `/home/claude/refcorp`: `reference_corpora/` (see `AGENTS.md`).
+- `/home/claude/work/weg1_head_removal.py`: the stream builder in `head_removal_test/`, imported by the word-codebook, copy-mechanism, slot-dependency and replication runs.
+- `/home/claude/work/weg4/run_weg4.py`: in `slot_dependency_test/`, loaded by the line-order and replication runs.
+
+Adjust these paths before re-running; every measurement is meant to run once, a repeat only reproduces it. The SHA-256 of each `DESIGN.md` matches its `design.sha256` (checked on import).
 
 ## Toolkit modules
 

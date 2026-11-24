@@ -20,7 +20,7 @@ export const ARCHIVE_CONTENT = {
       { title: 'Validierungen', desc: 'Rückwärtstest, CUT-Test, Gibberish-Test und Affix-Tabelle: die Tests des Modells gegen das Manuskript und Kontrolltexte.', href: linkFor('de', '/archive/validation'), linkLabel: '→ Validierungen öffnen' },
     ],
     whyTitle: 'Warum archiviert',
-    why: `${AGAINST} von ${TOTAL} kontrollierten Tests sprechen gegen das Modell, ${OPEN} lassen es offen. Zwei vollständige, umkehrbare Kodierverfahren aus den eigenen Tabellen des Modells schneiden schlechter ab als die Naibbe-Chiffre. Auf Wort- und Satzebene werden Markov-Text und Chiffretext fast so oft „gelesen“ wie das Manuskript.`,
+    why: `${AGAINST} von ${TOTAL} kontrollierten Tests sprechen gegen das Modell, die übrigen ${OPEN} unterscheiden das Modell nicht von den Kontrollen. Zwei vollständige, umkehrbare Kodierverfahren aus den eigenen Tabellen des Modells schneiden schlechter ab als die Naibbe-Chiffre. Auf Wort- und Satzebene werden Markov-Text und Chiffretext fast so oft „gelesen“ wie das Manuskript.`,
     whyLink: linkFor('de', '/validierung?check=model-comparison'),
     whyLinkLabel: '→ Modellvergleich und Testregister',
     notice: {
@@ -42,7 +42,7 @@ export const ARCHIVE_CONTENT = {
       { title: 'Validations', desc: 'Backwards test, CUT test, gibberish test and affix table: the model’s tests against the manuscript and control texts.', href: linkFor('en', '/archive/validation'), linkLabel: '→ Open validations' },
     ],
     whyTitle: 'Why archived',
-    why: `${AGAINST} of ${TOTAL} controlled tests count against the model, ${OPEN} leave it open. Two complete, reversible encoding procedures built from the model’s own tables do worse than the Naibbe cipher. At word and sentence level, Markov text and ciphertext are “read” almost as often as the manuscript.`,
+    why: `${AGAINST} of ${TOTAL} controlled tests count against the model, the other ${OPEN} do not distinguish the model from the controls. Two complete, reversible encoding procedures built from the model’s own tables do worse than the Naibbe cipher. At word and sentence level, Markov text and ciphertext are “read” almost as often as the manuscript.`,
     whyLink: linkFor('en', '/validation?check=model-comparison'),
     whyLinkLabel: '→ Model comparison and test register',
     notice: {

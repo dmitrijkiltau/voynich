@@ -1,0 +1,42 @@
+{
+ "dante": {
+  "tokens": 96601,
+  "lines": 14232,
+  "hapax_types_share": 0.5862669666836031,
+  "line_first": {
+   "observed": 0.0608,
+   "shuffle_mean": 0.0836,
+   "ratio": 0.728
+  },
+  "middle": {
+   "observed": 0.0601,
+   "shuffle_mean": 0.0837,
+   "ratio": 0.718
+  },
+  "line_last": {
+   "observed": 0.2189,
+   "shuffle_mean": 0.0834,
+   "ratio": 2.624
+  }
+ },
+ "macer_floridus": {
+  "tokens": 13967,
+  "lines": 2269,
+  "hapax_types_share": 0.5660764690787785,
+  "line_first": {
+   "observed": 0.1366,
+   "shuffle_mean": 0.1577,
+   "ratio": 0.866
+  },
+  "middle": {
+   "observed": 0.1573,
+   "shuffle_mean": 0.1578,
+   "ratio": 0.997
+  },
+  "line_last": {
+   "observed": 0.182,
+   "shuffle_mean": 0.1589,
+   "ratio": 1.145
+  }
+ }
+}

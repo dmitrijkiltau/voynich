@@ -13,6 +13,9 @@
  *      because the large initials are transcribed unevenly)
  *   3. hapax types are farther from the nearest frequent type than same-length
  *      non-hapax types, beyond what Markov-2 text of the same size shows
+ * The position table also splits running text by line position (first token of a
+ * line, last token, middle; paragraph starts stay their own row, one-token lines
+ * count for none of the three), against the same shuffle.
  * Controls: a position shuffle of the same tokens (predictions 1 and 2, band
  * 2.5 %–97.5 %) and an order-2 glyph Markov text (prediction 3).
  *
@@ -52,7 +55,8 @@ export const HAPAX_PARAMS = {
 
 /**
  * @typedef {'label' | 'text' | 'other'} HapaxRegister
- * @typedef {{ word: string, register: HapaxRegister, start: boolean, folio: string, locus: string }} HapaxToken
+ * @typedef {'first' | 'last' | 'mid' | null} LineEdge position within a running-text line; null outside running text and in one-token lines
+ * @typedef {{ word: string, register: HapaxRegister, start: boolean, edge: LineEdge, folio: string, locus: string }} HapaxToken
  */
 
 /** @type {HapaxToken[] | null} */
@@ -86,7 +90,8 @@ export function buildHapaxCorpus() {
 			const certain = all.filter((t) => t.word && !t.uncertain && !/[*?]/.test(t.word));
 			const opens = register === 'text' && (line === 1 || prevEndedParagraph);
 			certain.forEach((t, i) => {
-				out.push({ word: t.word, register, start: opens && i === 0, folio: data.folio, locus });
+				const edge = register === 'text' && certain.length > 1 ? (i === 0 ? 'first' : i === certain.length - 1 ? 'last' : 'mid') : null;
+				out.push({ word: t.word, register, start: opens && i === 0, edge, folio: data.folio, locus });
 			});
 			if (register === 'text') prevEndedParagraph = all.at(-1)?.postMarkers.includes('colophon') ?? false;
 		}
@@ -264,15 +269,20 @@ function distanceGap(hapaxTypes, otherTypes, frequent, size, seed) {
  * @param {Set<string>} hapax
  */
 function registerShares(tokens, words, hapax) {
-	const c = { label: [0, 0], text: [0, 0], start: [0, 0], other: [0, 0] };
+	const c = { label: [0, 0], text: [0, 0], start: [0, 0], other: [0, 0], lineFirst: [0, 0], lineLast: [0, 0], lineMid: [0, 0] };
+	const edgeGroup = { first: c.lineFirst, last: c.lineLast, mid: c.lineMid };
 	tokens.forEach((t, i) => {
 		const hit = hapax.has(words[i]) ? 1 : 0;
 		const g = t.register === 'label' ? c.label : t.start ? c.start : c.other;
 		g[0]++; g[1] += hit;
 		if (t.register === 'text') { c.text[0]++; c.text[1] += hit; }
+		if (t.register === 'text' && !t.start && t.edge) { const e = edgeGroup[t.edge]; e[0]++; e[1] += hit; }
 	});
 	const share = (/** @type {number[]} */ [n, h]) => (n ? h / n : NaN);
-	return { label: share(c.label), text: share(c.text), start: share(c.start), otherText: share(c.other) };
+	return {
+		label: share(c.label), text: share(c.text), start: share(c.start), otherText: share(c.other),
+		lineFirst: share(c.lineFirst), lineLast: share(c.lineLast), lineMid: share(c.lineMid),
+	};
 }
 
 /** @type {Map<string, ReturnType<typeof compute>>} */
@@ -318,7 +328,10 @@ function compute(params) {
 		const v = sims.map((s) => s[field]).sort((a, b) => a - b);
 		return { lo: v[Math.floor(v.length * 0.025)], mean: v.reduce((a, b) => a + b, 0) / v.length, hi: v[Math.ceil(v.length * 0.975) - 1] };
 	};
-	const bands = { label: band('label'), text: band('text'), start: band('start'), otherText: band('otherText') };
+	const bands = {
+		label: band('label'), text: band('text'), start: band('start'), otherText: band('otherText'),
+		lineFirst: band('lineFirst'), lineLast: band('lineLast'), lineMid: band('lineMid'),
+	};
 
 	// Paragraph openers without a gallows-initial word, against the non-gallows running text.
 	const plain = (/** @type {HapaxToken} */ t) => !GALLOWS_RE.test(t.word);
@@ -359,6 +372,9 @@ function compute(params) {
 			labelTokens: positions.filter((t) => t.register === 'label').length,
 			textTokens: positions.filter((t) => t.register === 'text').length,
 			startTokens: positions.filter((t) => t.start).length,
+			lineFirstTokens: positions.filter((t) => t.register === 'text' && !t.start && t.edge === 'first').length,
+			lineLastTokens: positions.filter((t) => t.register === 'text' && !t.start && t.edge === 'last').length,
+			lineMidTokens: positions.filter((t) => t.register === 'text' && !t.start && t.edge === 'mid').length,
 			startPlainTokens: startPlain.length,
 			types: counts.size,
 			hapaxTypes: hapax.size,
@@ -394,15 +410,23 @@ export function hapaxRows() {
  * The position table as numbers: observed share, its control (shuffle mean, or the
  * non-gallows baseline) and the control band; `upperOnly` rows have no lower bound.
  * @param {ReturnType<typeof analyzeHapax>} result
- * @returns {{ key: 'label' | 'start' | 'startPlain' | 'other', n: number, share: number, control: number, controlKind: 'shuffle' | 'baseline', lo: number | null, hi: number, verdict: 'above' | 'within' | 'reference' }[]}
+ * @returns {{ key: 'label' | 'start' | 'startPlain' | 'other' | 'lineFirst' | 'lineLast' | 'lineMid', n: number, share: number, control: number, controlKind: 'shuffle' | 'baseline', lo: number | null, hi: number, verdict: 'above' | 'below' | 'within' | 'reference' }[]}
  */
 export function hapaxPositionRows(result) {
 	const { observed: o, bands: b, totals: t, plain: p, holds: h } = result;
+	/** @param {'lineFirst' | 'lineLast' | 'lineMid'} key */
+	const edgeRow = (key) => ({
+		key, n: t[`${key}Tokens`], share: o[key], control: b[key].mean, controlKind: /** @type {const} */ ('shuffle'), lo: b[key].lo, hi: b[key].hi,
+		verdict: /** @type {'above' | 'below' | 'within'} */ (o[key] > b[key].hi ? 'above' : o[key] < b[key].lo ? 'below' : 'within'),
+	});
 	return [
 		{ key: 'label', n: t.labelTokens, share: o.label, control: b.label.mean, controlKind: 'shuffle', lo: b.label.lo, hi: b.label.hi, verdict: h.labels ? 'above' : 'within' },
 		{ key: 'start', n: t.startTokens, share: o.start, control: b.start.mean, controlKind: 'shuffle', lo: b.start.lo, hi: b.start.hi, verdict: h.starts ? 'above' : 'within' },
 		{ key: 'startPlain', n: t.startPlainTokens, share: o.startPlain, control: p.baseline, controlKind: 'baseline', lo: null, hi: p.upper, verdict: h.startsPlain ? 'above' : 'within' },
 		{ key: 'other', n: t.textTokens - t.startTokens, share: o.otherText, control: b.otherText.mean, controlKind: 'shuffle', lo: b.otherText.lo, hi: b.otherText.hi, verdict: 'reference' },
+		edgeRow('lineFirst'),
+		edgeRow('lineLast'),
+		edgeRow('lineMid'),
 	];
 }
 

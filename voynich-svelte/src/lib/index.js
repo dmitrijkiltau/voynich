@@ -198,52 +198,20 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Validierung: Sprache A gegen B bei gleichem Thema (Folio-Permutation, vorregistrierter Test): der H2-Unterschied folgt überwiegend dem Thema, offener Punkt OP16 aktualisiert',
-      en: 'Validation: Language A versus B on the same subject (folio permutation, pre-registered test): the H2 difference mainly follows the subject, open problem OP16 updated',
+      de: 'Validierung: sechs neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
+      en: 'Validation: six new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section): no simple model explains the word order within the line',
     },
     {
-      de: 'Validierung: Hapax-Anteil und Zipf α bei gleicher Tokenzahl und zusammenhängenden Fenstern gegen 13 natürliche Referenztexte, Naibbe und Markov-2 (vorregistrierter Test, offener Punkt OP16 aktualisiert)',
-      en: 'Validation: hapax share and Zipf α at equal token count and contiguous windows against 13 natural reference texts, Naibbe and Markov-2 (pre-registered test, open problem OP16 updated)',
+      de: 'Neuer offener Punkt OP18 (Wortfolge innerhalb der Zeile), OP16 und OP-A um Zeilenrand-Befunde ergänzt',
+      en: 'New open problem OP18 (word order within the line), OP16 and OP-A extended with line-edge findings',
     },
     {
-      de: 'Validierung: Edge-Check und Segmentierung modellunabhängig auf dem ganzen Korpus (mit Kontrollen: gemischte Zeilenpositionen, Markov-2 und Naibbe); Abgleich mit der Affix-Tabelle bleibt im Archiv',
-      en: 'Validation: edge check and segmentation model-independent on the whole corpus (with controls: shuffled line positions, Markov-2 and Naibbe); the comparison with the affix table stays in the archive',
+      de: 'Hapax-Check: Zeilenanfang, Zeilenende und Zeilenmitte gegen den Positions-Shuffle, auch in /api/hapax',
+      en: 'Hapax check: line start, line end and line middle against the position shuffle, also in /api/hapax',
     },
     {
-      de: 'Systemdokument zweigeteilt: Teil A modellunabhängig, Teil B archiviertes hebräisches Lesemodell (Status: nicht gestützt); Seite und Markdown aus derselben Quelle',
-      en: 'System document split in two: Part A model-independent, Part B archived Hebrew reading model (status: not supported); page and Markdown from the same source',
-    },
-    {
-      de: 'Validierung: Tests des archivierten Modells in Übersicht und Seitenleiste markiert, Untertitel und Fußzeile angepasst',
-      en: 'Validation: tests of the archived model marked in the overview and sidebar, subtitle and footer updated',
-    },
-    {
-      de: 'llms.txt: Projektrahmen, Abschnitt „Archiviertes Modell“, neue Statistik; Folio-Links repariert',
-      en: 'llms.txt: project framing, “Archived model” section, new statistics; folio links fixed',
-    },
-    {
-      de: 'Neuer Check „Hapax“ (OP16) mit Kontrollen und Endpunkt /api/hapax',
-      en: 'New “Hapax” check (OP16) with controls and the /api/hapax endpoint',
-    },
-    {
-      de: 'Regelbelege gegen Markov-2-Kontrolltext je Currier-Klasse auf Regelseite und im Systemdokument',
-      en: 'Rule evidence against Markov-2 control text per Currier class on the rule page and in the system document',
-    },
-    {
-      de: 'OP-A-Normalisierung als optionale Vorstufe der Segmentierung (/api/segmentation?normalize=true)',
-      en: 'OP-A normalisation as an optional step before segmentation (/api/segmentation?normalize=true)',
-    },
-    {
-      de: 'Lexikon: nächster häufiger Typ bei Einzelbelegen, Kontexte an die Zeilenende-Zählung angepasst',
-      en: 'Lexicon: nearest frequent type for single attestations, contexts aligned with the line-end count',
-    },
-    {
-      de: 'Folio-Felder „Inhalt“ und „Pharmakologie“ ausgeblendet, stattdessen botanische Bestimmung',
-      en: 'Folio fields “content” and “pharmacology” hidden, botanical identification shown instead',
-    },
-    {
-      de: 'Modell-Snapshot mit Prüfsumme und Hapax-Anteil je Transkriptor-Layer in Arbeitsdateien und Audit-Werkzeugen',
-      en: 'Model snapshot with checksum and hapax share per transcriber layer in workfiles and audit tools',
+      de: 'Testregister: mehrere Design-Hashes je Eintrag möglich',
+      en: 'Test register: several design hashes per entry possible',
     },
   ],
   date: dateLabel('de'),

@@ -292,7 +292,7 @@
 		font-size: var(--text-xs);
 		color: var(--gold);
 
-		&.hx-verdict--above { color: var(--green); }
+		&.hx-verdict--above, &.hx-verdict--below { color: var(--green); }
 		&.hx-verdict--reference { color: var(--ink-f); }
 	}
 

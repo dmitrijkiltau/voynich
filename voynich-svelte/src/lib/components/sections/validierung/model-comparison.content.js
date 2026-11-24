@@ -156,6 +156,36 @@ export const MODEL_COMPARISON_CONTENT = {
         question: 'Bleibt der Unterschied von H2 und Positionsbindung zwischen Sprache A und B bestehen, wenn das Thema gleich ist, oder folgt er dem Thema? Folio-Permutation innerhalb von Themengruppen, nach dem Gleichgrößen- und dem Mechanismentest entworfen.',
         result: 'Unentschieden. Innerhalb der Kräuterseiten (A 95, B 32 Folios) schrumpft der H2-Unterschied von 0,17 auf 0,03 bit (p 0,35, nicht von zufälliger Zuordnung unterscheidbar), die Positionsbindung von 0,08 auf 0,04 (p 0,048). Innerhalb von Sprache B unterscheiden sich Kräuter- und biologische Seiten stärker (H2 0,31 bit) als A und B insgesamt, innerhalb von A trennen Kräuter- und pharmazeutische Seiten H2 nicht. Der H2-Unterschied folgt damit überwiegend dem Thema; Sprachklasse und Hand (1 gegen 2 und 5) sind in den Kräuterseiten nicht trennbar. Werte bei 3.400 Tokens, daher nicht in der Modelltabelle.',
       },
+      'head-removal': {
+        title: 'Kopf-Token und Hapax-Überschuss',
+        question: 'Erklären Labels und Absatzanfänge den Hapax-Überschuss des Manuskripts gegenüber natürlichen Texten? Ohne eingefrorene Designdatei, die Entscheidungsregel stand vorab im Skript.',
+        result: 'Nein. Ohne die 713 Absatzanfänge bleibt der Hapax-Anteil bei 30.000 Tokens praktisch gleich (0,6765 gegen 0,6764; bei zufällig entfernten Tokens 0,679). Von der Lücke zum höchsten natürlichen Text (0,645) schließt das 0,3 %: Der Überschuss liegt im Fließtext, nicht in einem getrennten Namensstrom. Nachträglich, nicht eingefroren: Hapaxe häufen sich an beiden Zeilenrändern und fehlen in der Zeilenmitte; ohne Absatzanfänge und Zeilenränder (20 % der Tokens) sinkt der Anteil auf 0,667, bleibt also über 0,645. Das Zeilenende ist auch in Dantes Commedia angereichert (Reim), der Zeilenanfang dort nicht. Werte bei 30.000 Tokens, daher nicht in der Modelltabelle.',
+      },
+      'word-codebook': {
+        title: 'Wort-Codebuch',
+        question: 'Läge das Manuskript bei Wortidentität und Wortfolge im Bereich natürlicher Texte, wenn jedes Wort das Codewort genau eines Klartextworts wäre (bijektiv)? Gegen 13 Referenztexte bei 30.000 Tokens.',
+        result: 'Nein. Unmittelbare Wiederholungen gleicher Wörter liegen im Manuskript über dem Zufall (+0,0083), in allen 13 natürlichen Texten darunter (−0,0179 bis −0,0005). Die Wirkung der Wortfolge auf die Zahl verschiedener Paare ist schwächer als in allen 13 Texten, aber nur knapp (Abstand 0,0027). Die übrigen Kennzahlen liegen im natürlichen Bereich. Nicht getestet: Kodes unterhalb der Wortebene und nicht-bijektive Kodes. Die ursprüngliche Deutung der Wiederholungen als Kopiereffekt ist durch den Test der Kopiermechanismen überholt.',
+      },
+      'copy-mechanism': {
+        title: 'Kopiermechanismen',
+        question: 'Erzeugen Echo oder lokale Kopie, kalibriert nur auf die Rate unmittelbarer Wiederholungen der ersten Hälfte, die Wortfolge-Statistik der zurückgehaltenen zweiten Hälfte?',
+        result: 'Nein, 0 von 5 entscheidenden Kennzahlen. Beide Mechanismen stellen die Wiederholungsrate her, aber weder die Paar-Struktur noch das Wiederauftreten innerhalb von zehn Positionen. Nachträglich, nicht eingefroren: Mischen innerhalb der Zeile reproduziert die Wiederholungsrate (0,0108 gegen 0,0116). Die Wörter wiederholen sich also nicht direkt hintereinander, sondern kommen innerhalb derselben Zeile mehrfach vor. Nach dem Zeilenmischen bleiben 55 bis 62 % der Wortfolge-Information übrig. Zeilen sind Schreibzeilen, ob natürliche Texte mit Zeilenumbruch dasselbe zeigen, ist nicht geprüft.',
+      },
+      'slot-dependency': {
+        title: 'Abhängigkeit zwischen Nachbarwörtern',
+        question: 'Läuft die Restabhängigkeit zwischen benachbarten Wörtern einer Zeile über das Ende des einen und den Anfang des nächsten Wortes? Gegen den Zeilen-Shuffle, auch auf seltenen Wörtern.',
+        result: 'Ja. Von der letzten Einheit des einen zur ersten des nächsten Wortes liegt die Information 0,18 bit über dem Zeilen-Shuffle, auf seltenen Wörtern 0,13 bit. Im Verhältnis zur Bindung im Wortinneren (0,144) liegt die Wortgrenze im natürlichen Bereich (0,04 bis 0,34), im Naibbe-Chiffretext bei 0,006: Die Wortgrenzen sind real. Der Anteil des Paars y → q (44 %) stammt aus einem Abschnittsmix und ist keine allgemeine Eigenschaft (siehe Test zu Sprache, Hand und Abschnitt). Vergleich mit natürlichen Texten nur grob (Zeichen statt Glyph-Einheiten).',
+      },
+      'line-order-model': {
+        title: 'Zeilen-Lexikon mit Übergängen',
+        question: 'Erzeugen der Wortvorrat jeder Zeile, Übergänge zwischen letzter und erster Einheit und feste Wortpaare zusammen die Reihenfolge innerhalb der Zeile? Fünf Varianten ohne freien Parameter, gemessen auf der zurückgehaltenen Hälfte.',
+        result: 'Nein. Keine Variante trifft mehr als eine von fünf entscheidenden Kennzahlen. Die beste (Übergänge und Wortpaare zusammen) schließt 36 bis 44 % des Abstands zum Zeilen-Shuffle, mehr als die Hälfte bleibt unerklärt. Einfache Gewichts-Modelle genügen damit nicht; ein stärker angepasstes Modell ist nicht getestet.',
+      },
+      'section-replication': {
+        title: 'Sprache, Hand und Abschnitt',
+        question: 'Gelten die Befunde zu Wiederholung, Zeilenlexikon, Wortfolge und Rand-Hapaxen in Sprache A und B und für Hand 1 und 2? Ist der große Anteil von y → q eine Eigenschaft der Sprache? Zwei Läufe, der zweite als Folge des ersten.',
+        result: 'Unentschieden. Wiederholung, Zeilenlexikon, Wortfolge-Information und die Hapax-Anreicherung an den Zeilenrändern gelten in allen vier Teilmengen. Der y → q-Anteil folgt dem Abschnitt: Biologie-Seiten 0,44, Kräuterseiten in Sprache A und B gleich (0,14 und 0,15, Differenz −0,01 mit Intervall −0,09 bis +0,05). Ein kleiner Sprachunterschied bleibt damit möglich, Sprache und Hand sind nicht trennbar. Mehrfachvergleiche ohne Korrektur, Abschnitt nach Folio-Metadaten.',
+      },
     },
     methodNote:
       'Methode: Alle sechs Kennzahlen nach denselben Definitionen wie die Entropie- und Zipf-Prüfungen: H1/H2 wortintern, Positionsbindung als Transinformation zwischen Glyphe und Wortposition, Zipf α als Steigung über die Ränge 1–1000 (nur Typen mit mindestens zwei Vorkommen). Chiffre-Modelle: Greshkos Naibbe-Chiffre, Version 1, mit Originaltabellen; hebräische Buchstaben übernehmen die Tabellenfelder des lateinischen Buchstabens mit demselben Häufigkeitsrang (keine freien Parameter). Je Klartext 52.641 Buchstaben, 10 Seeds, gemessen an den ersten 34.000 Chiffre-Tokens; Voynich-Referenz: 10 Zufallsstichproben zu 34.000 Tokens aus dem Konsenskorpus (39.144 Tokens). Die Referenzprüfungen messen auf eigener Grundlage, weil Hapax-Anteil und Zipf α von der Textgröße abhängen und jede Prüfung gleich große Texte vergleicht: Die Entropie-Prüfung misst den H-Layer mit sicheren Lesungen (rund 37.900 Tokens; H2 2,122 statt 2,116 bit), die Zipf-Prüfung das ganze Konsenskorpus (39.144 Tokens; der Hapax-Anteil liegt dort rund 0,005 niedriger). Als lateinischen Naibbe-Text verwenden Entropie-, Zipf- und Wortlängen-Prüfung Greshkos veröffentlichten Plinius-Chiffretext (eine Kodierung, 34.764 Tokens) statt des Mittels aus zehn eigenen Kodierungen; die Werte weichen um weniger als 0,01 ab (H2 2,001 statt 2,007 bit, Zipf α 0,922 statt 0,913, Hapax-Anteil 0,409 statt 0,413).',
@@ -311,6 +341,36 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Language A versus B on the same subject',
         question: 'Does the difference in H2 and positional binding between Language A and B remain when the subject is the same, or does it follow the subject? Folio permutation within subject groups, designed after the equal-size and mechanism tests.',
         result: 'Undecided. Within the herbal pages (A 95, B 32 folios) the H2 difference shrinks from 0.17 to 0.03 bit (p 0.35, not distinguishable from random assignment), positional binding from 0.08 to 0.04 (p 0.048). Within Language B, herbal and biological pages differ more (H2 0.31 bit) than A and B overall; within A, herbal and pharmaceutical pages do not separate on H2. The H2 difference thus mainly follows the subject; language class and hand (1 versus 2 and 5) cannot be separated in the herbal pages. Values at 3,400 tokens, hence not in the model table.',
+      },
+      'head-removal': {
+        title: 'Head tokens and the hapax excess',
+        question: 'Do labels and paragraph starts explain the manuscript’s hapax excess over natural texts? No frozen design file; the decision rule was fixed in the script beforehand.',
+        result: 'No. Without the 713 paragraph starts the hapax share at 30,000 tokens stays practically the same (0.6765 vs 0.6764; 0.679 with randomly removed tokens). Of the gap to the highest natural text (0.645) this closes 0.3 %: the excess lies in the running text, not in a separate stream of names. Post hoc, not frozen: hapaxes pile up at both line edges and are scarce mid-line; without paragraph starts and line edges (20 % of the tokens) the share falls to 0.667, still above 0.645. The line end is also enriched in Dante’s Commedia (rhyme), the line start is not. Values at 30,000 tokens, hence not in the model table.',
+      },
+      'word-codebook': {
+        title: 'Word codebook',
+        question: 'Would the manuscript lie within the range of natural texts for word identity and word order if every word were the code word of exactly one plaintext word (bijective)? Against 13 reference texts at 30,000 tokens.',
+        result: 'No. Immediate repeats of the same word are above chance in the manuscript (+0.0083) and below chance in all 13 natural texts (−0.0179 to −0.0005). The effect of word order on the number of distinct pairs is weaker than in all 13 texts, but only narrowly (margin 0.0027). The other measures lie within the natural range. Not tested: codes below word level and non-bijective codes. The original reading of the repeats as a copy effect is superseded by the copy-mechanism test.',
+      },
+      'copy-mechanism': {
+        title: 'Copy mechanisms',
+        question: 'Do echo or local copy, calibrated only on the immediate-repeat rate of the first half, produce the word-order statistics of the held-out second half?',
+        result: 'No, 0 of 5 decisive measures. Both mechanisms restore the repeat rate, but neither the pair structure nor the return within ten positions. Post hoc, not frozen: shuffling within the line reproduces the repeat rate (0.0108 vs 0.0116). The words thus do not repeat directly one after another but occur several times within the same line. After the line shuffle 55 to 62 % of the word-order information remains. Lines are scribal lines; whether natural texts with line breaks show the same has not been checked.',
+      },
+      'slot-dependency': {
+        title: 'Dependence between neighbouring words',
+        question: 'Does the remaining dependence between neighbouring words in a line run through the end of one word and the start of the next? Against the line shuffle, also on rare words.',
+        result: 'Yes. From the last unit of one word to the first unit of the next the information is 0.18 bit above the line shuffle, 0.13 bit on rare words. Relative to the binding inside words (0.144) the word boundary lies within the natural range (0.04 to 0.34), in Naibbe ciphertext at 0.006: the word boundaries are real. The share of the pair y → q (44 %) comes from a mix of sections and is not a general property (see the test on language, hand and section). Comparison with natural texts is rough (characters instead of glyph units).',
+      },
+      'line-order-model': {
+        title: 'Line vocabulary with transitions',
+        question: 'Do the vocabulary of each line, transitions between last and first unit and fixed word pairs together generate the word order within the line? Five variants without a free parameter, measured on the held-out half.',
+        result: 'No. No variant hits more than one of five decisive measures. The best (transitions and word pairs together) closes 36 to 44 % of the gap to the line shuffle, more than half stays unexplained. Simple weighting models are therefore not enough; a more strongly fitted model is not tested.',
+      },
+      'section-replication': {
+        title: 'Language, hand and section',
+        question: 'Do the findings on repeats, line vocabulary, word order and edge hapaxes hold in Language A and B and for hand 1 and 2? Is the large share of y → q a property of the language? Two runs, the second as a follow-up of the first.',
+        result: 'Undecided. Repeats, line vocabulary, word-order information and the hapax enrichment at the line edges hold in all four subsets. The y → q share follows the section: biology pages 0.44, herbal pages the same in Language A and B (0.14 and 0.15, difference −0.01 with interval −0.09 to +0.05). A small language difference thus remains possible; language and hand cannot be separated. Multiple comparisons without correction, section from the folio metadata.',
       },
     },
     methodNote:

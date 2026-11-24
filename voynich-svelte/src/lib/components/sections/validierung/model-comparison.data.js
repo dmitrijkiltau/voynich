@@ -2,14 +2,15 @@
 // measured with the same six statistics as the manuscript. Static results of
 // the controlled tests of 28.10.2026 (verbose cipher with several plaintexts,
 // Hebrew through the project mapping, word- and sentence-level reading tests)
-// and of 14.11.2026 (complete, reversible Hebrew codes) and 15.11.2026 (equal-size comparison with natural texts);
+// and of 14.11.2026 (complete, reversible Hebrew codes), 15.11.2026 (equal-size comparison with natural texts)
+// and 23./24.11.2026 (head tokens, word codebook, copy mechanisms, word-order structure within the line);
 // not derivable from the folio data, hence stored as data constants. Labels
 // and prose live in model-comparison.content.js.
 
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -24,7 +25,7 @@
  * @property {Exclude<TestId, 'reference'>} id
  * @property {string} date - ISO date of the run
  * @property {boolean} preregistered - decision rule fixed before the run
- * @property {string} [hash] - SHA-256 of the frozen design (first 8 hex digits)
+ * @property {string | string[]} [hash] - SHA-256 of the frozen design (first 8 hex digits); one per frozen design when a register entry joins several runs
  * @property {'against'|'undecided'} verdict - for the Hebrew reading model
  */
 
@@ -100,6 +101,12 @@ export const TEST_REGISTER = [
 	{ id: 'mechanism-test', date: '2026-11-14', preregistered: true, hash: '396fc47d', verdict: 'undecided' },
 	{ id: 'equal-size', date: '2026-11-15', preregistered: true, hash: '5c6f3afb', verdict: 'undecided' },
 	{ id: 'language-split', date: '2026-11-15', preregistered: true, hash: '9337bb3a', verdict: 'undecided' },
+	{ id: 'head-removal', date: '2026-11-23', preregistered: false, verdict: 'undecided' },
+	{ id: 'word-codebook', date: '2026-11-23', preregistered: true, hash: 'e33a2c15', verdict: 'undecided' },
+	{ id: 'copy-mechanism', date: '2026-11-23', preregistered: true, hash: 'a42d16cd', verdict: 'undecided' },
+	{ id: 'slot-dependency', date: '2026-11-23', preregistered: true, hash: '4904465c', verdict: 'undecided' },
+	{ id: 'line-order-model', date: '2026-11-23', preregistered: true, hash: '6fd363db', verdict: 'undecided' },
+	{ id: 'section-replication', date: '2026-11-24', preregistered: true, hash: ['c6c56057', '6a93f01a'], verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */

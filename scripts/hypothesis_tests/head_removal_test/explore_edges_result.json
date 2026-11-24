@@ -1,0 +1,33 @@
+{
+ "removed": 7810,
+ "remaining": 30666,
+ "full30": {
+  "hapax": 0.6765473813546307,
+  "alpha": 1.005,
+  "types": 6511,
+  "n": 30000
+ },
+ "middle30": {
+  "hapax": 0.6666666666666666,
+  "alpha": 1.05,
+  "types": 5922,
+  "n": 30000
+ },
+ "null_hapax": [
+  0.6714635639926516,
+  0.6768171384850803,
+  0.6816798539257456
+ ],
+ "null_alpha": [
+  0.998,
+  1.004,
+  1.009
+ ],
+ "natural_top_hapax": 0.645,
+ "sanity": {
+  "heads_in_window": 499,
+  "heads_window_singletons": 223,
+  "window_hapax_types": 4405,
+  "window_types": 6511
+ }
+}

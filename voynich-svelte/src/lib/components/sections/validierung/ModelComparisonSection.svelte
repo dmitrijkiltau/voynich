@@ -125,7 +125,7 @@
 							{T.title}
 							<span class="mc-meta">
 								{fmtDate(test.date, locale)}{#if test.preregistered} · {C.preregistered}{/if}
-								{#if test.hash}<br /><span title={C.hashLabel}>{C.hashLabel} <code>{test.hash}…</code></span>{/if}
+								{#if test.hash}<br /><span title={C.hashLabel}>{C.hashLabel} {#each [test.hash].flat() as hash, i (hash)}{#if i > 0} · {/if}<code>{hash}…</code>{/each}</span>{/if}
 							</span>
 						</th>
 						<td>{T.question}</td>
