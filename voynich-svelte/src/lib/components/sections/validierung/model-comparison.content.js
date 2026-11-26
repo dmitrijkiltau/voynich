@@ -169,7 +169,7 @@ export const MODEL_COMPARISON_CONTENT = {
       'copy-mechanism': {
         title: 'Kopiermechanismen',
         question: 'Erzeugen Echo oder lokale Kopie, kalibriert nur auf die Rate unmittelbarer Wiederholungen der ersten Hälfte, die Wortfolge-Statistik der zurückgehaltenen zweiten Hälfte?',
-        result: 'Nein, 0 von 5 entscheidenden Kennzahlen. Beide Mechanismen stellen die Wiederholungsrate her, aber weder die Paar-Struktur noch das Wiederauftreten innerhalb von zehn Positionen. Nachträglich, nicht eingefroren: Mischen innerhalb der Zeile reproduziert die Wiederholungsrate (0,0108 gegen 0,0116). Die Wörter wiederholen sich also nicht direkt hintereinander, sondern kommen innerhalb derselben Zeile mehrfach vor. Nach dem Zeilenmischen bleiben 55 bis 62 % der Wortfolge-Information übrig. Zeilen sind Schreibzeilen, ob natürliche Texte mit Zeilenumbruch dasselbe zeigen, ist nicht geprüft.',
+        result: 'Nein, 0 von 5 entscheidenden Kennzahlen. Beide Mechanismen stellen die Wiederholungsrate her, aber weder die Paar-Struktur noch das Wiederauftreten innerhalb von zehn Positionen. Nachträglich, nicht eingefroren: Mischen innerhalb der Zeile reproduziert die Wiederholungsrate (0,0108 gegen 0,0116). Die Wörter wiederholen sich also nicht direkt hintereinander, sondern kommen innerhalb derselben Zeile mehrfach vor (gemessen am gemischten Strom; zu Sprache A und Hand 1 siehe den Test zu Zeilenanteil und Rest). Nach dem Zeilenmischen bleiben 55 bis 62 % der Wortfolge-Information übrig. Zeilen sind Schreibzeilen, ob natürliche Texte mit Zeilenumbruch dasselbe zeigen, ist nicht geprüft.',
       },
       'slot-dependency': {
         title: 'Abhängigkeit zwischen Nachbarwörtern',
@@ -190,6 +190,11 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Replikation mit Folio-Jackknife',
         question: 'Halten die Befunde zu Wiederholung, Zeilenlexikon, Wortfolge und Rand-Hapaxen in Sprache A und B und für Hand 1 und 2, wenn die Unsicherheit gültig bestimmt wird? Folios werden ohne Zurücklegen weggelassen, weil der Bootstrap mit Zurücklegen doppelte Folios erzeugte und unbrauchbar war.',
         result: 'Unentschieden. Die Punktwerte bleiben, 43 von 44 Zellen haben ein brauchbares Intervall. Die Wiederholung (G1 > 0) und die Hapax-Anreicherung an den Zeilenrändern sind in allen vier Teilmengen mit Intervall belegt, die Wortfolge-Information (G4 < 0) ebenso, in Sprache A bei knapp verfehlter Brauchbarkeitsprüfung. Der Anteil des Zeilen-Shuffles an den Wiederholungen liegt nur in Sprache B sicher im weit gefassten Bereich, in A, Hand 1 und Hand 2 reicht das Intervall darüber hinaus. Der y → q-Anteil von mindestens 0,20 gilt nur in B und Hand 2. Unterschiede zwischen A und B sowie Hand 1 und 2 bestehen in Grenz-Information, y → q-Anteil und Grenz-/Innen-Verhältnis; nach dem Abschnittstest sind sie dem Abschnittsmix zuzuschreiben. Intervalle gelten für die Folios dieser Teilmengen, ohne Korrektur für Mehrfachvergleiche.',
+      },
+      'replication-contrasts': {
+        title: 'Zeilenanteil und Rest',
+        question: 'Sind der Anteil des Zeilenwortvorrats und der verbleibende Rest einzeln belegt, wenn man Differenzen statt Quotienten mit kleinem Nenner misst? Regeln vor der Messung festgelegt, aber nach Sicht der früheren Ergebnisse auf denselben Daten entworfen, also keine unabhängige Bestätigung.',
+        result: 'Unentschieden. Der Zeilenwortvorrat erzeugt in allen vier Teilmengen Wiederholungen, und ein Teil der Wortfolge-Information bleibt überall nach dem Mischen innerhalb der Zeile. Dass der Zeilenwortvorrat auch einen Teil der Wortfolge erklärt, ist in Sprache A bei verfehlter Brauchbarkeitsprüfung nur schwach belegt. Mit exakten Erwartungswerten sind die Intervalle etwa halb so breit wie zuvor. Hinweis: In Sprache A und Hand 1 (stark überlappend) bleibt ein Rest der Wiederholungen jenseits des Zeilenwortvorrats (33 bis 43 % des Überschusses), dessen Intervall 0 knapp ausschließt; in B und Hand 2 ist keiner belegt. Dafür war keine Regel festgelegt, ohne Korrektur für Mehrfachvergleiche.',
       },
     },
     methodNote:
@@ -360,7 +365,7 @@ export const MODEL_COMPARISON_CONTENT = {
       'copy-mechanism': {
         title: 'Copy mechanisms',
         question: 'Do echo or local copy, calibrated only on the immediate-repeat rate of the first half, produce the word-order statistics of the held-out second half?',
-        result: 'No, 0 of 5 decisive measures. Both mechanisms restore the repeat rate, but neither the pair structure nor the return within ten positions. Post hoc, not frozen: shuffling within the line reproduces the repeat rate (0.0108 vs 0.0116). The words thus do not repeat directly one after another but occur several times within the same line. After the line shuffle 55 to 62 % of the word-order information remains. Lines are scribal lines; whether natural texts with line breaks show the same has not been checked.',
+        result: 'No, 0 of 5 decisive measures. Both mechanisms restore the repeat rate, but neither the pair structure nor the return within ten positions. Post hoc, not frozen: shuffling within the line reproduces the repeat rate (0.0108 vs 0.0116). The words thus do not repeat directly one after another but occur several times within the same line (measured on the mixed stream; for Language A and hand 1 see the test on line part and remainder). After the line shuffle 55 to 62 % of the word-order information remains. Lines are scribal lines; whether natural texts with line breaks show the same has not been checked.',
       },
       'slot-dependency': {
         title: 'Dependence between neighbouring words',
@@ -381,6 +386,11 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Replication with folio jackknife',
         question: 'Do the findings on repeats, line vocabulary, word order and edge hapaxes hold in Language A and B and for hand 1 and 2 when the uncertainty is determined validly? Folios are left out without replacement, because the bootstrap with replacement created duplicate folios and was unusable.',
         result: 'Undecided. The point values stay, 43 of 44 cells have a usable interval. The repeats (G1 > 0) and the hapax enrichment at the line edges are backed by an interval in all four subsets, as is the word-order information (G4 < 0), in Language A with a usability check missed narrowly. The share of the repeats produced by the line shuffle lies within the wide range with certainty only in Language B; in A, hand 1 and hand 2 the interval extends beyond it. A y → q share of at least 0.20 holds only in B and hand 2. Differences between A and B and between hand 1 and 2 exist in boundary information, y → q share and the boundary-to-inside ratio; after the section test they are to be attributed to the mix of sections. Intervals hold for the folios of these subsets, with no correction for multiple comparisons.',
+      },
+      'replication-contrasts': {
+        title: 'Line part and remainder',
+        question: 'Are the part produced by the line vocabulary and the remainder each backed when differences are measured instead of ratios with a small denominator? Rules fixed before the measurement, but designed after seeing the earlier results on the same data, so not an independent confirmation.',
+        result: 'Undecided. In all four subsets the line vocabulary produces repeats, and part of the word-order information remains everywhere after shuffling within the line. That the line vocabulary also explains part of the word order is only weakly backed in Language A, where the usability check failed. With exact expectations the intervals are about half as wide as before. A hint: in Language A and hand 1 (strongly overlapping) a remainder of the repeats beyond the line vocabulary stays (33 to 43 % of the excess), with an interval that narrowly excludes 0; in B and hand 2 none is backed. No rule was fixed for this, and there is no correction for multiple comparisons.',
       },
     },
     methodNote:

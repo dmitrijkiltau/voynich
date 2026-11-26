@@ -198,8 +198,8 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Validierung: sieben neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt, Replikation mit gültigen Intervallen): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
-      en: 'Validation: seven new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section, replication with valid intervals): no simple model explains the word order within the line',
+      de: 'Validierung: acht neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt, Replikation mit gültigen Intervallen, Zeilenanteil und Rest): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
+      en: 'Validation: eight new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section, replication with valid intervals, line part and remainder): no simple model explains the word order within the line',
     },
     {
       de: 'Neuer offener Punkt OP18 (Wortfolge innerhalb der Zeile), OP16 und OP-A um Zeilenrand-Befunde ergänzt',

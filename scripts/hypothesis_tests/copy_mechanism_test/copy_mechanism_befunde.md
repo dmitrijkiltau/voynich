@@ -53,3 +53,6 @@ Mechanismen mit je einem Parameter, kalibriert nur auf die Rate unmittelbarer Wi
 
 ## Folgerung
 Die Wortfolge des Manuskripts hat zwei Anteile: ein stark zeilengebundenes Lexikon und eine Restabhängigkeit zwischen benachbarten Wörtern im Zeileninneren. Kopier- und Echomodelle erzeugen keinen von beiden. Als Nächstes würde ich die Restabhängigkeit auf Morphemebene prüfen (letzter Slot des einen gegen erster Slot des nächsten Wortes, gegen die Zeilen-Shuffle-Null).
+
+## Einschränkung nach der Differenzen-Messung (25.11.2026)
+B2 („Die unmittelbaren Wiederholungen entstehen auf Zeilenebene“) stammt aus einem gemischten Strom. Getrennt gemessen (`section_replication_test/replication_contrasts/`, exakte Erwartungswerte, Folio-Jackknife) ist in Sprache B und Hand 2 kein Rest jenseits des Zeilenwortvorrats belegt. In Sprache A und Hand 1 (stark überlappend) bleiben etwa 33 bis 43 % des Überschusses als Rest, dessen Intervall 0 knapp ausschließt (nachträgliches Design, ohne Korrektur für Mehrfachvergleiche). Ein Hinweis, kein Befund; ob Echo oder Kopie dahintersteckt, ist nicht untersucht.
