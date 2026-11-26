@@ -1,0 +1,1006 @@
+{
+ "design_sha256": "1f44b53d2f187b6ed928efe91d6782f4c6e9c1bc9e8cca8dadffc8222a66399b",
+ "runs": 100,
+ "recurrence_target": 0.04728817795551112,
+ "layer_totals": {
+  "para": 0.789707027378879,
+  "first": 0.40325706332881406,
+  "last": 0.20257047231829764
+ },
+ "manuscript_test": {
+  "H1": 3.865,
+  "H2": 2.112,
+  "posMI": 0.699,
+  "zipf_alpha": 0.979,
+  "hapax_share": 0.6863,
+  "mean_len": 5.033,
+  "G1": 0.007536545749864645,
+  "near10": 0.07509068269178712,
+  "G3": -0.03630211153221441,
+  "G4": -0.10887116776193162,
+  "I_excess": 0.174440412821409,
+  "yq_share": 0.42523995199930453,
+  "E1": 0.7447698744769874,
+  "share4": 0.3739625930832431,
+  "enr_para_start": 3.313304721030043,
+  "enr_line_first": 1.3712910986367282,
+  "enr_line_last": 1.441986312271208,
+  "enr_middle": 0.8219044839996109,
+  "I_excess@biological": 0.2657902770450244,
+  "yq_share@biological": 0.48489348965916745,
+  "I_excess@herbal": 0.11826914981531694,
+  "yq_share@herbal": 0.16469172164241747,
+  "para_gallows": 0.8861111111111111,
+  "last_m": 0.1818658280922432,
+  "first_y": 0.1684958037443512
+ },
+ "manuscript_calibration": {
+  "H1": 3.86,
+  "H2": 2.098,
+  "posMI": 0.7047,
+  "zipf_alpha": 0.997,
+  "hapax_share": 0.6825,
+  "mean_len": 4.964,
+  "G1": 0.008103379324135171,
+  "near10": 0.08367908022994251,
+  "G3": -0.043851229754049204,
+  "G4": -0.1393802099760011,
+  "I_excess": 0.1755690324303109,
+  "yq_share": 0.4168113870102622,
+  "E1": 0.837125748502994,
+  "share4": 0.3914342109521511,
+  "enr_para_start": 3.4688346883468837,
+  "enr_line_first": 1.2259194395796849,
+  "enr_line_last": 1.5466752952596667,
+  "enr_middle": 0.8231833321177643,
+  "I_excess@biological": 0.278625505387073,
+  "yq_share@biological": 0.4327348505928632,
+  "I_excess@herbal": 0.12479319186065305,
+  "yq_share@herbal": 0.14699087881178238,
+  "para_gallows": 0.8668555240793201,
+  "last_m": 0.1598997493734336,
+  "first_y": 0.18601823708206686
+ },
+ "models": {
+  "B": {
+   "rho": 0.02606201171875,
+   "table": {
+    "H1": {
+     "manuscript": 3.865,
+     "mean": 3.86017,
+     "lo": 3.855,
+     "hi": 3.865,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.004830000000000112
+    },
+    "H2": {
+     "manuscript": 2.112,
+     "mean": 2.1001,
+     "lo": 2.09,
+     "hi": 2.111,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.011900000000000244
+    },
+    "posMI": {
+     "manuscript": 0.699,
+     "mean": 0.710213,
+     "lo": 0.7031,
+     "hi": 0.7175,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.011213000000000028
+    },
+    "zipf_alpha": {
+     "manuscript": 0.979,
+     "mean": 1.0403399999999998,
+     "lo": 1.027,
+     "hi": 1.057,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.06133999999999984
+    },
+    "hapax_share": {
+     "manuscript": 0.6863,
+     "mean": 0.6858069999999999,
+     "lo": 0.6758,
+     "hi": 0.699,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0004930000000000767
+    },
+    "mean_len": {
+     "manuscript": 5.033,
+     "mean": 4.95822,
+     "lo": 4.93,
+     "hi": 4.989,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.07478000000000051
+    },
+    "G1": {
+     "manuscript": 0.007536545749864645,
+     "mean": 0.008872171088251219,
+     "lo": 0.007168381158635625,
+     "hi": 0.010487276664861938,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.001335625338386574
+    },
+    "near10": {
+     "manuscript": 0.07509068269178712,
+     "mean": 0.07328352552650101,
+     "lo": 0.06940609604244491,
+     "hi": 0.07763521195387364,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.001807157165286108
+    },
+    "G3": {
+     "manuscript": -0.03630211153221441,
+     "mean": -0.015632647536545738,
+     "lo": -0.0186843530048727,
+     "hi": -0.012728749323226873,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.02066946399566867
+    },
+    "G4": {
+     "manuscript": -0.10887116776193162,
+     "mean": -0.050884074768133766,
+     "lo": -0.063267782354675,
+     "hi": -0.04193382226111941,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.057987092993797854
+    },
+    "I_excess": {
+     "manuscript": 0.174440412821409,
+     "mean": 0.17699345935323355,
+     "lo": 0.16751475024651502,
+     "hi": 0.1896695749824321,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.002553046531824532
+    },
+    "yq_share": {
+     "manuscript": 0.42523995199930453,
+     "mean": 0.4043936626053821,
+     "lo": 0.3771873668479282,
+     "hi": 0.4302806709110288,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.020846289393922413
+    },
+    "I_excess@biological": {
+     "manuscript": 0.2657902770450244,
+     "mean": 0.29058113500046207,
+     "lo": 0.25758659723361677,
+     "hi": 0.32029545071749216,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.024790857955437673
+    },
+    "yq_share@biological": {
+     "manuscript": 0.48489348965916745,
+     "mean": 0.41676185788014264,
+     "lo": 0.38920029435709874,
+     "hi": 0.45042691124861023,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.06813163177902481
+    },
+    "I_excess@herbal": {
+     "manuscript": 0.11826914981531694,
+     "mean": 0.14848231370200096,
+     "lo": 0.12768983545059337,
+     "hi": 0.16762670633757032,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.03021316388668402
+    },
+    "yq_share@herbal": {
+     "manuscript": 0.16469172164241747,
+     "mean": 0.1310556361941967,
+     "lo": 0.10292021301047458,
+     "hi": 0.17157574407771395,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.033636085448220776
+    },
+    "E1": {
+     "manuscript": 0.7447698744769874,
+     "mean": 0.7749319206044996,
+     "lo": 0.6323699421965316,
+     "hi": 0.9245033112582781,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.030162046127512165
+    },
+    "share4": {
+     "manuscript": 0.3739625930832431,
+     "mean": 0.4354849392818844,
+     "lo": 0.29643427509266507,
+     "hi": 0.5569203777742882,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.06152234619864133
+    },
+    "enr_para_start": {
+     "manuscript": 3.313304721030043,
+     "mean": 1.1758376208237054,
+     "lo": 0.9523809523809523,
+     "hi": 1.4532243415077204,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 2.1374671002063375
+    },
+    "enr_line_first": {
+     "manuscript": 1.3712910986367282,
+     "mean": 1.1565624055093702,
+     "lo": 1.032863849765258,
+     "hi": 1.2648221343873518,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.21472869312735798
+    },
+    "enr_line_last": {
+     "manuscript": 1.441986312271208,
+     "mean": 0.9998613913309075,
+     "lo": 0.8930557762593357,
+     "hi": 1.096826688364524,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.44212492094030054
+    },
+    "enr_middle": {
+     "manuscript": 0.8219044839996109,
+     "mean": 0.9757651956200739,
+     "lo": 0.9537688442211055,
+     "hi": 0.9976941958198001,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.153860711620463
+    },
+    "para_gallows": {
+     "manuscript": 0.8861111111111111,
+     "mean": 0.21555555555555558,
+     "lo": 0.17222222222222222,
+     "hi": 0.2611111111111111,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.6705555555555555
+    },
+    "last_m": {
+     "manuscript": 0.1818658280922432,
+     "mean": 0.026729559748427674,
+     "lo": 0.018343815513626835,
+     "hi": 0.034067085953878404,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.15513626834381553
+    },
+    "first_y": {
+     "manuscript": 0.1684958037443512,
+     "mean": 0.14426726920593932,
+     "lo": 0.1265332472562944,
+     "hi": 0.16333118140735958,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.024228534538411867
+    }
+   },
+   "primary_reproduced": 0,
+   "primary_error": 0.7370453564736148,
+   "decisive_reproduced": 6,
+   "sufficient": false,
+   "improves_on_E0": true
+  },
+  "E0": {
+   "rho": 0.02374267578125,
+   "table": {
+    "H1": {
+     "manuscript": 3.865,
+     "mean": 3.8495299999999997,
+     "lo": 3.846,
+     "hi": 3.853,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.015470000000000539
+    },
+    "H2": {
+     "manuscript": 2.112,
+     "mean": 2.04344,
+     "lo": 2.033,
+     "hi": 2.057,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.06856000000000018
+    },
+    "posMI": {
+     "manuscript": 0.699,
+     "mean": 0.7417199999999999,
+     "lo": 0.7347,
+     "hi": 0.7499,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.04271999999999998
+    },
+    "zipf_alpha": {
+     "manuscript": 0.979,
+     "mean": 1.0763800000000001,
+     "lo": 1.063,
+     "hi": 1.09,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.09738000000000013
+    },
+    "hapax_share": {
+     "manuscript": 0.6863,
+     "mean": 0.665615,
+     "lo": 0.6537,
+     "hi": 0.6763,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.020685000000000064
+    },
+    "mean_len": {
+     "manuscript": 5.033,
+     "mean": 4.89779,
+     "lo": 4.874,
+     "hi": 4.929,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.13521000000000072
+    },
+    "G1": {
+     "manuscript": 0.007536545749864645,
+     "mean": 0.008315376285868977,
+     "lo": 0.006762317271250677,
+     "hi": 0.009761775852734165,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0007788305360043324
+    },
+    "near10": {
+     "manuscript": 0.07509068269178712,
+     "mean": 0.07828975150235505,
+     "lo": 0.07341237615721942,
+     "hi": 0.08164149206864815,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0031990688105679316
+    },
+    "G3": {
+     "manuscript": -0.03630211153221441,
+     "mean": -0.01793053600433137,
+     "lo": -0.021299404439631853,
+     "hi": -0.014131023280996247,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.01837157552788304
+    },
+    "G4": {
+     "manuscript": -0.10887116776193162,
+     "mean": -0.060675344538546526,
+     "lo": -0.07169897475203868,
+     "hi": -0.04833318975261314,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.048195823223385094
+    },
+    "I_excess": {
+     "manuscript": 0.174440412821409,
+     "mean": 0.1751688989346395,
+     "lo": 0.16447079535318906,
+     "hi": 0.18875845893205218,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.000728486113230481
+    },
+    "yq_share": {
+     "manuscript": 0.42523995199930453,
+     "mean": 0.4098039100360378,
+     "lo": 0.3848733712134859,
+     "hi": 0.44151854599489476,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.015436041963266756
+    },
+    "I_excess@biological": {
+     "manuscript": 0.2657902770450244,
+     "mean": 0.2874755784370967,
+     "lo": 0.258905604242841,
+     "hi": 0.32414669459465334,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.02168530139207231
+    },
+    "yq_share@biological": {
+     "manuscript": 0.48489348965916745,
+     "mean": 0.42807255333581146,
+     "lo": 0.38690455494248566,
+     "hi": 0.47411946894594315,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.056820936323356
+    },
+    "I_excess@herbal": {
+     "manuscript": 0.11826914981531694,
+     "mean": 0.1464620020228044,
+     "lo": 0.1296019341853984,
+     "hi": 0.1634194250858264,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.028192852207487462
+    },
+    "yq_share@herbal": {
+     "manuscript": 0.16469172164241747,
+     "mean": 0.13621858164812614,
+     "lo": 0.09610039681488139,
+     "hi": 0.17725677162097983,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.028473139994291324
+    },
+    "E1": {
+     "manuscript": 0.7447698744769874,
+     "mean": 0.790059417659753,
+     "lo": 0.6499999999999998,
+     "hi": 0.9339622641509435,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.04528954318276557
+    },
+    "share4": {
+     "manuscript": 0.3739625930832431,
+     "mean": 0.3993847602777639,
+     "lo": 0.2832202493061814,
+     "hi": 0.4960907700355559,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.025422167194520784
+    },
+    "enr_para_start": {
+     "manuscript": 3.313304721030043,
+     "mean": 1.1457662465021958,
+     "lo": 0.8108108108108107,
+     "hi": 1.450777202072539,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 2.1675384745278468
+    },
+    "enr_line_first": {
+     "manuscript": 1.3712910986367282,
+     "mean": 1.0984612818380628,
+     "lo": 0.9690193337992079,
+     "hi": 1.2314431735215379,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.27282981679866536
+    },
+    "enr_line_last": {
+     "manuscript": 1.441986312271208,
+     "mean": 0.99533496592855,
+     "lo": 0.85927057475654,
+     "hi": 1.1155859846959324,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.446651346342658
+    },
+    "enr_middle": {
+     "manuscript": 0.8219044839996109,
+     "mean": 0.9844430862261416,
+     "lo": 0.9522970791134594,
+     "hi": 1.0085824208345666,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.16253860222653072
+    },
+    "para_gallows": {
+     "manuscript": 0.8861111111111111,
+     "mean": 0.21644444444444447,
+     "lo": 0.17777777777777778,
+     "hi": 0.25555555555555554,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.6696666666666666
+    },
+    "last_m": {
+     "manuscript": 0.1818658280922432,
+     "mean": 0.01160901467505241,
+     "lo": 0.006813417190775681,
+     "hi": 0.016771488469601678,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.1702568134171908
+    },
+    "first_y": {
+     "manuscript": 0.1684958037443512,
+     "mean": 0.14471917366042608,
+     "lo": 0.12459651387992253,
+     "hi": 0.1672046481601033,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.02377663008392511
+    }
+   },
+   "primary_reproduced": 0,
+   "primary_error": 0.7623895599739252,
+   "decisive_reproduced": 4,
+   "sufficient": false,
+   "improves_on_E0": false
+  },
+  "E1": {
+   "rho": 0.02520751953125,
+   "table": {
+    "H1": {
+     "manuscript": 3.865,
+     "mean": 3.86269,
+     "lo": 3.859,
+     "hi": 3.867,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0023100000000000342
+    },
+    "H2": {
+     "manuscript": 2.112,
+     "mean": 2.11523,
+     "lo": 2.103,
+     "hi": 2.13,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.003229999999999844
+    },
+    "posMI": {
+     "manuscript": 0.699,
+     "mean": 0.720086,
+     "lo": 0.7129,
+     "hi": 0.7268,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.02108600000000005
+    },
+    "zipf_alpha": {
+     "manuscript": 0.979,
+     "mean": 1.04289,
+     "lo": 1.031,
+     "hi": 1.058,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.06389000000000011
+    },
+    "hapax_share": {
+     "manuscript": 0.6863,
+     "mean": 0.6835509999999999,
+     "lo": 0.6732,
+     "hi": 0.6923,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0027490000000001125
+    },
+    "mean_len": {
+     "manuscript": 5.033,
+     "mean": 4.9539100000000005,
+     "lo": 4.925,
+     "hi": 4.985,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.07908999999999988
+    },
+    "G1": {
+     "manuscript": 0.007536545749864645,
+     "mean": 0.008803735787763943,
+     "lo": 0.007227937195452084,
+     "hi": 0.010671358960476447,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.001267190037899298
+    },
+    "near10": {
+     "manuscript": 0.07509068269178712,
+     "mean": 0.07443506036489633,
+     "lo": 0.07092198581560284,
+     "hi": 0.07801418439716312,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0006556223268907868
+    },
+    "G3": {
+     "manuscript": -0.03630211153221441,
+     "mean": -0.016590633459664324,
+     "lo": -0.020573903627503998,
+     "hi": -0.01364916080129952,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.019711478072550085
+    },
+    "G4": {
+     "manuscript": -0.10887116776193162,
+     "mean": -0.05552664503336262,
+     "lo": -0.06767679141205107,
+     "hi": -0.045810316249013106,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.053344522728569
+    },
+    "I_excess": {
+     "manuscript": 0.174440412821409,
+     "mean": 0.1742285906719888,
+     "lo": 0.16452258142957524,
+     "hi": 0.18587048928998945,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0002118221494202266
+    },
+    "yq_share": {
+     "manuscript": 0.42523995199930453,
+     "mean": 0.4134390676651809,
+     "lo": 0.3858209087735952,
+     "hi": 0.4417843368853835,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.01180088433412363
+    },
+    "I_excess@biological": {
+     "manuscript": 0.2657902770450244,
+     "mean": 0.2791119065539276,
+     "lo": 0.249950037678734,
+     "hi": 0.3122433608922976,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.013321629508903199
+    },
+    "yq_share@biological": {
+     "manuscript": 0.48489348965916745,
+     "mean": 0.4226442831889758,
+     "lo": 0.3830776187008974,
+     "hi": 0.4603647053224511,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.062249206470191665
+    },
+    "I_excess@herbal": {
+     "manuscript": 0.11826914981531694,
+     "mean": 0.14200886821181202,
+     "lo": 0.12183303046489474,
+     "hi": 0.15849023816538174,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.02373971839649508
+    },
+    "yq_share@herbal": {
+     "manuscript": 0.16469172164241747,
+     "mean": 0.13860842569637832,
+     "lo": 0.09159829993065907,
+     "hi": 0.1753054127009678,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.026083295946039142
+    },
+    "E1": {
+     "manuscript": 0.7447698744769874,
+     "mean": 0.7646597351206337,
+     "lo": 0.6415313225058002,
+     "hi": 0.8796895213454076,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.019889860643646284
+    },
+    "share4": {
+     "manuscript": 0.3739625930832431,
+     "mean": 0.3661763352366456,
+     "lo": 0.24937710067491228,
+     "hi": 0.4683042054251917,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0077862578465974774
+    },
+    "enr_para_start": {
+     "manuscript": 3.313304721030043,
+     "mean": 2.962055017764482,
+     "lo": 2.630272952853598,
+     "hi": 3.3188531711555167,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.3512497032655606
+    },
+    "enr_line_first": {
+     "manuscript": 1.3712910986367282,
+     "mean": 1.718374580484411,
+     "lo": 1.5672844480257857,
+     "hi": 1.8622195751439345,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.3470834818476829
+    },
+    "enr_line_last": {
+     "manuscript": 1.441986312271208,
+     "mean": 1.2220952378595324,
+     "lo": 1.1118170266836087,
+     "hi": 1.3212838890620129,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.21989107441167555
+    },
+    "enr_middle": {
+     "manuscript": 0.8219044839996109,
+     "mean": 0.8217250005554635,
+     "lo": 0.8008213552361397,
+     "hi": 0.8435061036621974,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.00017948344414742134
+    },
+    "para_gallows": {
+     "manuscript": 0.8861111111111111,
+     "mean": 0.8069444444444445,
+     "lo": 0.7666666666666667,
+     "hi": 0.8444444444444444,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.07916666666666661
+    },
+    "last_m": {
+     "manuscript": 0.1818658280922432,
+     "mean": 0.15856394129979035,
+     "lo": 0.14465408805031446,
+     "hi": 0.17557651991614256,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.023301886792452847
+    },
+    "first_y": {
+     "manuscript": 0.1684958037443512,
+     "mean": 0.1723047127178825,
+     "lo": 0.15300193673337636,
+     "hi": 0.18850871530019367,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.003808908973531311
+    }
+   },
+   "primary_reproduced": 2,
+   "primary_error": 0.22960093574226662,
+   "decisive_reproduced": 7,
+   "sufficient": false,
+   "improves_on_E0": true
+  },
+  "E2": {
+   "rho": 0.02764892578125,
+   "table": {
+    "H1": {
+     "manuscript": 3.865,
+     "mean": 3.8608100000000003,
+     "lo": 3.857,
+     "hi": 3.866,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.004189999999999916
+    },
+    "H2": {
+     "manuscript": 2.112,
+     "mean": 2.0930400000000002,
+     "lo": 2.083,
+     "hi": 2.105,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.018959999999999866
+    },
+    "posMI": {
+     "manuscript": 0.699,
+     "mean": 0.7110890000000001,
+     "lo": 0.7042,
+     "hi": 0.7186,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.012089000000000127
+    },
+    "zipf_alpha": {
+     "manuscript": 0.979,
+     "mean": 1.03715,
+     "lo": 1.021,
+     "hi": 1.054,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.058150000000000035
+    },
+    "hapax_share": {
+     "manuscript": 0.6863,
+     "mean": 0.677292,
+     "lo": 0.6664,
+     "hi": 0.6874,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.009008000000000016
+    },
+    "mean_len": {
+     "manuscript": 5.033,
+     "mean": 4.9730799999999995,
+     "lo": 4.938,
+     "hi": 5.003,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.05992000000000086
+    },
+    "G1": {
+     "manuscript": 0.007536545749864645,
+     "mean": 0.008993773687060098,
+     "lo": 0.007325392528424472,
+     "hi": 0.011229020032485111,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0014572279371954534
+    },
+    "near10": {
+     "manuscript": 0.07509068269178712,
+     "mean": 0.07222294407449516,
+     "lo": 0.06799848411022684,
+     "hi": 0.07725623951058416,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0028677386172919622
+    },
+    "G3": {
+     "manuscript": -0.03630211153221441,
+     "mean": -0.01578846778559826,
+     "lo": -0.019702219815917688,
+     "hi": -0.011559285327558122,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.02051364374661615
+    },
+    "G4": {
+     "manuscript": -0.10887116776193162,
+     "mean": -0.051749579007806495,
+     "lo": -0.06434463378289479,
+     "hi": -0.03828662833284824,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.057121588754125124
+    },
+    "I_excess": {
+     "manuscript": 0.174440412821409,
+     "mean": 0.175124778506107,
+     "lo": 0.1654446258996215,
+     "hi": 0.18490272005553823,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.0006843656846979851
+    },
+    "yq_share": {
+     "manuscript": 0.42523995199930453,
+     "mean": 0.4071004019851231,
+     "lo": 0.3789568777337914,
+     "hi": 0.4406756766155348,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.018139550014181438
+    },
+    "I_excess@biological": {
+     "manuscript": 0.2657902770450244,
+     "mean": 0.28992435235019887,
+     "lo": 0.2603082164823319,
+     "hi": 0.3232402907388428,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.024134075305174474
+    },
+    "yq_share@biological": {
+     "manuscript": 0.48489348965916745,
+     "mean": 0.4145010432029285,
+     "lo": 0.3745714886988654,
+     "hi": 0.45424701037530146,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.07039244645623893
+    },
+    "I_excess@herbal": {
+     "manuscript": 0.11826914981531694,
+     "mean": 0.14231756305981272,
+     "lo": 0.12621422065242668,
+     "hi": 0.16187504845062786,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.024048413244495775
+    },
+    "yq_share@herbal": {
+     "manuscript": 0.16469172164241747,
+     "mean": 0.14186960437772284,
+     "lo": 0.1024652028978578,
+     "hi": 0.17851400199996437,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.02282211726469463
+    },
+    "E1": {
+     "manuscript": 0.7447698744769874,
+     "mean": 0.7567402190269198,
+     "lo": 0.6130653266331658,
+     "hi": 0.9132420091324203,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.011970344549932399
+    },
+    "share4": {
+     "manuscript": 0.3739625930832431,
+     "mean": 0.27516373772290914,
+     "lo": 0.1392461983224728,
+     "hi": 0.41594103138553484,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.09879885536033395
+    },
+    "enr_para_start": {
+     "manuscript": 3.313304721030043,
+     "mean": 2.744101872873113,
+     "lo": 2.3347639484978537,
+     "hi": 3.1718898385565057,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.5692028481569298
+    },
+    "enr_line_first": {
+     "manuscript": 1.3712910986367282,
+     "mean": 1.1595261452726877,
+     "lo": 1.0325431900361592,
+     "hi": 1.2852598091198304,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.21176495336404044
+    },
+    "enr_line_last": {
+     "manuscript": 1.441986312271208,
+     "mean": 1.565193384121944,
+     "lo": 1.4394440767703507,
+     "hi": 1.6723202170963365,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.1232070718507361
+    },
+    "enr_middle": {
+     "manuscript": 0.8219044839996109,
+     "mean": 0.8446070440854441,
+     "lo": 0.826128242290969,
+     "hi": 0.8680961017665035,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.022702560085833157
+    },
+    "para_gallows": {
+     "manuscript": 0.8861111111111111,
+     "mean": 0.8654999999999999,
+     "lo": 0.8361111111111111,
+     "hi": 0.9,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.020611111111111136
+    },
+    "last_m": {
+     "manuscript": 0.1818658280922432,
+     "mean": 0.14332285115303983,
+     "lo": 0.12840670859538783,
+     "hi": 0.1619496855345912,
+     "defined_runs": 100,
+     "reproduced": false,
+     "error": 0.03854297693920336
+    },
+    "first_y": {
+     "manuscript": 0.1684958037443512,
+     "mean": 0.18540348612007748,
+     "lo": 0.1659134925758554,
+     "hi": 0.20593931568754034,
+     "defined_runs": 100,
+     "reproduced": true,
+     "error": 0.01690768237572629
+    }
+   },
+   "primary_reproduced": 1,
+   "primary_error": 0.23171935836438487,
+   "decisive_reproduced": 6,
+   "sufficient": false,
+   "improves_on_E0": true
+  }
+ }
+}
