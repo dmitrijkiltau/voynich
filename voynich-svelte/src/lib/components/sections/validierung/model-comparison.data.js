@@ -5,14 +5,14 @@
 // and of 14.11.2026 (complete, reversible Hebrew codes), 15.11.2026 (equal-size comparison with natural texts)
 // and 23. to 26.11.2026 (head tokens, word codebook, copy mechanisms, word-order structure within the line,
 // valid intervals for the replication, its line part and remainder, and a generator without plaintext
-// with edge mechanisms, and the line measures against handwritten prose);
+// with edge mechanisms, the line measures against handwritten prose, and copy models for the local repetition);
 // not derivable from the folio data, hence stored as data constants. Labels
 // and prose live in model-comparison.content.js.
 
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'section-generator'|'edge-generator'|'scribal-lines'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'section-generator'|'edge-generator'|'scribal-lines'|'local-repetition'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -114,6 +114,7 @@ export const TEST_REGISTER = [
 	{ id: 'section-generator', date: '2026-11-26', preregistered: true, hash: '0e2e3dc6', verdict: 'undecided' },
 	{ id: 'edge-generator', date: '2026-11-26', preregistered: true, hash: '1f44b53d', verdict: 'undecided' },
 	{ id: 'scribal-lines', date: '2026-11-26', preregistered: true, hash: '9c861c7e', verdict: 'undecided' },
+	{ id: 'local-repetition', date: '2026-11-26', preregistered: true, hash: 'c91b5f09', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */

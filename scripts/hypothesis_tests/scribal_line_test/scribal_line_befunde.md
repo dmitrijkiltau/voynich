@@ -69,3 +69,7 @@ Bei `shift` passt das Manuskript zur Häufung ohne Zeilenbezug und liegt weit un
 ## 7. Dateien
 
 `DESIGN.md`, `design.sha256`, `measures.py`, `run_test.py`, `result.json`, `posthoc_divided.py`, `posthoc_divided_result.json`, `posthoc_shift_power.py`, `posthoc_shift_power_result.json`, `scribal_line_befunde.md`
+
+## 8. Einschränkung nach der Kopiermodell-Messung (26.11.2026, nachträglich)
+
+Die Voynich-Proben (9 Fenster zu 11.000 Wörtern) mischen Abschnitte und Sprachen, jede Prosaprobe ist ein Text. Innerhalb homogener Teile des Manuskripts (ein Abschnitt, eine Sprachklasse, 3.500 bis 7.900 Wörter) liegt `line` bei 1,63 bis 2,13 gegen 0,94 bis 1,77 in der Prosa: drei von fünf Teilen im Prosabereich oder an dessen oberem Rand. Das Urteil „line außerhalb“ bleibt als Ergebnis des festgelegten Verfahrens stehen, trägt aber die Aussage „die Häufung liegt weit außerhalb handgeschriebener Prosa“ nicht. `rep` bleibt in allen Teilen weit außerhalb (1,72 bis 2,63 gegen höchstens 0,39). Details: `local_repetition_test/local_repetition_befunde.md`.

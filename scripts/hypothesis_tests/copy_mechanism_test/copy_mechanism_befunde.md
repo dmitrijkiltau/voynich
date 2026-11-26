@@ -59,3 +59,6 @@ B2 („Die unmittelbaren Wiederholungen entstehen auf Zeilenebene“) stammt aus
 
 ## Korrektur nach der Prosa-Kontrolle (26.11.2026)
 „Zeilen-Lexikon-Clustering“ (B2, Folgerung) trägt so nicht. In `scribal_line_test/` bleibt die Wiederholungshäufung fast gleich, wenn die Zeilengrenzen um eine halbe Zeile verschoben werden (1,03); ein an die Zeile gebundener Wortvorrat derselben Stärke ergäbe in einer nachträglichen Probe 1,36, eine Häufung ohne Zeilenbezug 1,00. Das Mischen innerhalb der Zeile erhält die Häufung, weil sie örtlich ist, nicht weil sie an der Zeilengrenze endet. Die Messwerte oben bleiben gültig; „Zeile“ steht darin für die Größenordnung. Gegen eine örtliche Kopie mit längerer Reichweite als den hier getesteten (mittlerer Abstand 3) ist damit nichts gesagt.
+
+## Ergänzung nach der Kopiermodell-Messung (26.11.2026)
+B1 verwarf Kopie auf gemischten Token mit mittlerem Abstand 3. In `local_repetition_test/` (neues Design, Folio-Aufteilung) passt eine geometrische Kopie mit mittlerem Abstand 8 **auf dem Mischen innerhalb des Folios** zum Abstandsprofil der Wiederholungen weitgehend (5 von 7 Kennzahlen). G3 und G4 bleiben unerklärt, near10 trifft dort nur eine zeilengebundene Kopie. B1 gilt für die dort geprüfte Form, nicht für Kopie allgemein.
