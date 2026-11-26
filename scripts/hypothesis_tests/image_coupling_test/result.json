@@ -1,0 +1,43 @@
+{
+ "design_sha256": "71439a34cbfc680a92add257c6268131274b32f329c37bb49fd2ec7e6cf3b4cd",
+ "pages": 105,
+ "results": {
+  "primary": {
+   "null_abs_q95": 0.06441855110620312,
+   "null_mean": -0.00015621072924645283,
+   "null_sd": 0.033076807963986245,
+   "r": -0.04479220418731199,
+   "p": 0.1797820217978202,
+   "pairs": 3043,
+   "synthetic_mean": -0.004357114318935127,
+   "synthetic_lo": -0.0710174442597262,
+   "synthetic_hi": 0.0669693642712159,
+   "link_shown": false
+  },
+  "secondary_colour_shares": {
+   "null_abs_q95": 0.05964812966969791,
+   "null_mean": 8.967812154061411e-05,
+   "null_sd": 0.030520311857124734,
+   "r": -0.03069209186916378,
+   "p": 0.3153684631536846,
+   "pairs": 3043,
+   "synthetic_mean": 0.0017062442886145628,
+   "synthetic_lo": -0.0505764146072142,
+   "synthetic_hi": 0.0587856182545552,
+   "link_shown": false
+  },
+  "secondary_within_gathering": {
+   "null_abs_q95": 0.11601234076213071,
+   "null_mean": 5.279685868482797e-06,
+   "null_sd": 0.059406916727710715,
+   "r": -0.05962133478283196,
+   "p": 0.3174682531746825,
+   "pairs": 323,
+   "synthetic_mean": -0.0031236627307651447,
+   "synthetic_lo": -0.11669570993572144,
+   "synthetic_hi": 0.11826188436011872,
+   "link_shown": false
+  }
+ },
+ "verdict": "no link shown"
+}

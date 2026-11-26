@@ -29,6 +29,7 @@ is the test package as it was run; the German reports (`*_befunde.md`,
 | `edge_generator_test/` | `edge-generator` | Does the hapax pile-up at paragraph and line edges arise from a one-glyph edge layer or from separate word sources per position, added to the generator? Designed after the generator test, same folios. | Undecided: neither hits all four edge measures (layer 2 of 4, separate source 1 of 4, both decisive hits narrow); mean error falls from 0.76 to 0.23 |
 | `scribal_line_test/` | `scribal-lines` | Do handwritten prose texts with real line breaks (22 Middle High German manuscripts, ReM) also show the line-edge hapax enrichment and the within-line repetition? | Undecided: the edge enrichment is inside the prose range; immediate repeats and line clustering are far outside (above all texts); moving the line boundaries hardly changes the clustering (1.03), so it is local, not bound to the line (post-hoc power check) |
 | `local_repetition_test/` | `local-repetition` | Does copying earlier words with a longer reach produce the local clustering over all distances, and the word order? Parameters on half the folios, checked on the other half. | Undecided: most of the excess sits at folio level (folio shuffle 2.1 times chance); a geometric copy (mean distance 8) hits 5 of 7 measures, none the word order. Post hoc: the `line` gap to prose of the scribal-line test partly comes from mixing sections and languages; immediate repeats stay far outside |
+| `image_coupling_test/` | `image-coupling` | Do herbal pages with similarly painted drawings share more vocabulary, beyond language, hand, gathering, distance and length? Image measure by script from the photographs; power checked on synthetic text first. | Undecided, no link shown: r −0.045 (p 0.18) over 3,043 page pairs; a planted link on 10 % of the words is detected in every run, on 5 % in 73 % |
 
 `validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks
 that led to these tests.
@@ -52,6 +53,7 @@ Packages `head_removal_test/`, `word_codebook_test/`, `copy_mechanism_test/`, `s
 | (none, designed 2026-11-26) | `edge_generator_test/` | `run_test.py` with `edges.py` on `section_generator_test/generator.py` (both hashes pinned; the control model must equal the generator result) |
 | (none, designed 2026-11-26) | `scribal_line_test/` | `run_test.py` with `measures.py` and `scripts/zipf_validation/rem_lines.py` (code and corpus hashes pinned; needs `reference_corpora/rem/`), `posthoc_divided.py`, `posthoc_shift_power.py` |
 | (none, designed 2026-11-26) | `local_repetition_test/` | `run_test.py` with `copymodels.py` (hash pinned), `posthoc_baselines.py` |
+| (none, designed 2026-11-26) | `image_coupling_test/` | `image_features.py` (needs Pillow and numpy and the page images), `power.py`, `power_variants.py`, `freeze.py`, `run_test.py [--verify-only]` |
 
 **Reproduce.** Needs `workfiles/` (consensus export and folio metadata) and `reference_corpora/` (see `AGENTS.md`); all paths come from `word_order_paths.py`. Every measurement is meant to run once, so the scripts refuse to overwrite a result file. To reproduce, write elsewhere and compare:
 
@@ -60,7 +62,7 @@ cd scripts/hypothesis_tests/slot_dependency_test
 VOYNICH_REPRO_OUT=/tmp/repro python3 -I run_test.py     # writes /tmp/repro/slot_dependency_test/result.json
 ```
 
-Checks of 2026-11-24 and 2026-11-25: all 12 result files of the seven runs and their post-hoc and exploration files, and the results of `replication_intervals/`, `replication_contrasts/`, `section_generator_test/`, `edge_generator_test/`, `scribal_line_test/` and `local_repetition_test/` (main results), reproduce identically (relative tolerance 1e-9) on the consensus export of API 9.16.0.
+Checks of 2026-11-24 and 2026-11-25: all 12 result files of the seven runs and their post-hoc and exploration files, and the results of `replication_intervals/`, `replication_contrasts/`, `section_generator_test/`, `edge_generator_test/`, `scribal_line_test/`, `local_repetition_test/` and `image_coupling_test/` (main results), reproduce identically (relative tolerance 1e-9) on the consensus export of API 9.16.0.
 
 **What changed after import.** `imported_files_2026-11-24.sha256` lists SHA-256 hashes of the files as they were received (original names). Afterwards only these were edited: in the 14 scripts the absolute paths of the original session (`/mnt/project`, `/home/claude/...`) became `word_order_paths.py` calls, the result files are written through its lock, `run_weg*.py` became `run_test.py` and `weg1_head_removal.py` became `head_removal.py`; `head_removal.py` reads the first three fields of `hapax_name_test.load_corpus()` (it now returns four). In the reports only file names were changed. `DESIGN.md`, `design.sha256` and every result file are unchanged.
 
