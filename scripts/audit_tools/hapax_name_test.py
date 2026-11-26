@@ -24,6 +24,9 @@ Predictions:
      than same-length non-hapax types, beyond what Markov-2 text of the same size shows
 Controls: position shuffle of the same tokens (1 and 2; band 2.5 %-97.5 %) and an
 order-2 glyph Markov text with sorted option order (3).
+Line positions (no prediction, not part of the verdict): the share at the first token, the last token and in the
+middle of running-text lines against the same shuffle (lineFirst, lineLast, lineMid; paragraph starts and
+one-token lines count for none of the three).
 
 Neighbour check (--neighbours): is a hapax a variant of its nearest frequent type? Reports, per hapax class,
 the share within edit distance 2 of a frequent type and the share whose neighbour is unique (no second frequent

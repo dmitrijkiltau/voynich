@@ -203,8 +203,8 @@ export const API_CATEGORIES = [
 				path: '/api/hapax',
 				short: { en: 'Hapax check: are single-occurrence types names?', de: 'Hapax-Check: sind Einmalwörter Namen?' },
 				descHtml: {
-					en: 'Runs the <strong>hapax check</strong> (OP16) live on the majority consensus with certain tokens: the hapax share of tokens in labels and at paragraph starts against a position shuffle of the same tokens, and the edit distance of hapax types to the nearest frequent type against a Markov-2 control. Returns shares, control bands, the distance comparison and a verdict (<code>names</code>, <code>form</code> or <code>none</code>). With <code>list=true</code> it returns the hapax occurrences as a filterable, paged table (register, paragraph start, lexicon, nearest frequent type). Same seed, same numbers; the Python audit tool reproduces them exactly.',
-					de: 'Führt den <strong>Hapax-Check</strong> (OP16) live auf dem Mehrheitskonsens mit sicheren Tokens aus: den Hapax-Anteil der Tokens in Labels und am Absatzanfang gegen einen Positions-Shuffle derselben Tokens sowie den Editierabstand der Hapax-Typen zum nächsten häufigen Typ gegen eine Markov-2-Kontrolle. Liefert Anteile, Kontrollbänder, den Abstandsvergleich und einen Befund (<code>names</code>, <code>form</code> oder <code>none</code>). Mit <code>list=true</code> kommen die Hapax-Vorkommen als filterbare, seitenweise Tabelle (Register, Absatzanfang, Lexikon, nächster häufiger Typ). Gleicher Seed, gleiche Zahlen; das Python-Audit-Werkzeug reproduziert sie exakt.',
+					en: 'Runs the <strong>hapax check</strong> (OP16) live on the majority consensus with certain tokens: the hapax share of tokens in labels and at paragraph starts against a position shuffle of the same tokens, and the edit distance of hapax types to the nearest frequent type against a Markov-2 control. It also reports the share at the start, the end and in the middle of running-text lines against the same shuffle (<code>lineFirst</code>, <code>lineLast</code>, <code>lineMid</code>; paragraph starts and lines with a single token count for none of the three). Returns shares, token counts, control bands, the distance comparison and a verdict (<code>names</code>, <code>form</code> or <code>none</code>); the verdict does not use the line positions. With <code>list=true</code> it returns the hapax occurrences as a filterable, paged table (register, paragraph start, lexicon, nearest frequent type). Same seed, same numbers; the Python audit tool reproduces them exactly.',
+					de: 'Führt den <strong>Hapax-Check</strong> (OP16) live auf dem Mehrheitskonsens mit sicheren Tokens aus: den Hapax-Anteil der Tokens in Labels und am Absatzanfang gegen einen Positions-Shuffle derselben Tokens sowie den Editierabstand der Hapax-Typen zum nächsten häufigen Typ gegen eine Markov-2-Kontrolle. Dazu kommt der Anteil am Anfang, am Ende und in der Mitte der Fließtextzeilen gegen denselben Shuffle (<code>lineFirst</code>, <code>lineLast</code>, <code>lineMid</code>; Absatzanfänge und Zeilen mit nur einem Token zählen für keine der drei). Liefert Anteile, Tokenzahlen, Kontrollbänder, den Abstandsvergleich und einen Befund (<code>names</code>, <code>form</code> oder <code>none</code>); der Befund nutzt die Zeilenpositionen nicht. Mit <code>list=true</code> kommen die Hapax-Vorkommen als filterbare, seitenweise Tabelle (Register, Absatzanfang, Lexikon, nächster häufiger Typ). Gleicher Seed, gleiche Zahlen; das Python-Audit-Werkzeug reproduziert sie exakt.',
 				},
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', default: 42, desc: { en: 'Seed of the shuffle and the sampling.', de: 'Seed von Shuffle und Stichprobe.' } },
@@ -221,11 +221,17 @@ export const API_CATEGORIES = [
 					{ name: 'offset', in: 'query', type: 'number', default: 0, desc: { en: 'First row of the page.', de: 'Erste Zeile der Seite.' } },
 				],
 				responseExample: {
-					version: '9.15.0',
+					version: '9.17.0',
 					params: { seed: 42, shuffles: 200, frequent: 10, sample: 600, cap: 4 },
-					totals: { tokens: 35510, types: 6811, hapaxTypes: 4491, hapaxShare: 0.659, labelTokens: 320, startTokens: 713 },
-					observed: { label: 0.291, text: 0.114, start: 0.404, otherText: 0.107, startPlain: 0.214 },
-					bands: { label: { lo: 0.084, mean: 0.118, hi: 0.159 }, start: { lo: 0.095, mean: 0.117, hi: 0.14 } },
+					totals: { tokens: 35510, types: 6811, hapaxTypes: 4491, hapaxShare: 0.659, labelTokens: 320, startTokens: 713, lineFirstTokens: 3177, lineLastTokens: 3890, lineMidTokens: 22968 },
+					observed: { label: 0.291, text: 0.114, start: 0.404, otherText: 0.107, lineFirst: 0.146, lineLast: 0.168, lineMid: 0.092, startPlain: 0.214 },
+					bands: {
+						label: { lo: 0.084, mean: 0.118, hi: 0.159 },
+						start: { lo: 0.095, mean: 0.117, hi: 0.14 },
+						lineFirst: { lo: 0.106, mean: 0.116, hi: 0.126 },
+						lineLast: { lo: 0.107, mean: 0.116, hi: 0.126 },
+						lineMid: { lo: 0.114, mean: 0.116, hi: 0.119 },
+					},
 					distance: { real: { hapax: 1.82, other: 1.33, n: 598 }, control: { hapax: 2.23, other: 1.64, n: 583, hapaxShare: 0.7 } },
 					holds: { labels: true, starts: true, startsPlain: true, form: false },
 					verdict: 'names',
