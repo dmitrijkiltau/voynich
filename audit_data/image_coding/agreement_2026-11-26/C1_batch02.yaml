@@ -1,0 +1,249 @@
+folio: "f31v"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 3}
+  root_color: {value: "unpainted", confidence: 3}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "unclear", confidence: 2}
+  leaf_shape: {value: "other", confidence: 1}
+  leaf_margin: {value: "smooth", confidence: 1}
+  leaf_count_class: {value: "over_20", confidence: 2}
+  leaf_color: {value: "mixed", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 2}
+  flower_count_class: {value: "2_3", confidence: 2}
+  flower_form: {value: "tubular_bell", confidence: 1}
+  flower_color: {value: "mixed", confidence: 2}
+  plant_height_fraction: {value: "50_80", confidence: 3}
+  overpainting: {value: "partial", confidence: 1}
+  extras: {value: ["none"], confidence: 3}
+notes: "Stacked rows of pointed green shapes with a brown bottom row on the right; a round head of small rings on fine rays and two cup-shaped heads with dark bodies on side stalks."
+---
+folio: "f15r"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "single_branched", confidence: 1}
+  root_color: {value: "red_brown", confidence: 3}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "opposite", confidence: 2}
+  leaf_shape: {value: "lobed_pinnate", confidence: 2}
+  leaf_margin: {value: "toothed", confidence: 1}
+  leaf_count_class: {value: "9_20", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "both", confidence: 2}
+  flower_count_class: {value: "2_3", confidence: 1}
+  flower_form: {value: "radial_open", confidence: 1}
+  flower_color: {value: "mixed", confidence: 2}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "none", confidence: 1}
+  extras: {value: ["other"], confidence: 2}
+notes: "Red cup-shaped base on two flat root arms; chains of tan drop-shaped bodies hang from six leaf tips; one many-pointed open head and one closed flask-shaped body on top."
+---
+folio: "f27v"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "bulb_tuber", confidence: 2}
+  root_color: {value: "red_brown", confidence: 2}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "alternate", confidence: 2}
+  leaf_shape: {value: "ovate_elliptic", confidence: 2}
+  leaf_margin: {value: "toothed", confidence: 3}
+  leaf_count_class: {value: "over_20", confidence: 3}
+  leaf_color: {value: "green", confidence: 2}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "radial_open", confidence: 3}
+  flower_color: {value: "red", confidence: 2}
+  plant_height_fraction: {value: "over_80", confidence: 2}
+  overpainting: {value: "none", confidence: 2}
+  extras: {value: ["none"], confidence: 3}
+notes: "Lobed rounded base with a small central circle and thin tips; five rayed heads with red centres; four small blue curled shapes on the upper stalks."
+---
+folio: "f95r2"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 1}
+  root_color: {value: "mixed", confidence: 1}
+  stem_count: {value: "three_or_more", confidence: 3}
+  stem_branching: {value: "none", confidence: 1}
+  leaf_arrangement: {value: "one_point", confidence: 1}
+  leaf_shape: {value: "lanceolate", confidence: 3}
+  leaf_margin: {value: "smooth", confidence: 3}
+  leaf_count_class: {value: "over_20", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "fruit_or_seed_heads", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "closed_globe_capsule", confidence: 3}
+  flower_color: {value: "green", confidence: 3}
+  plant_height_fraction: {value: "50_80", confidence: 3}
+  overpainting: {value: "none", confidence: 2}
+  extras: {value: ["none"], confidence: 2}
+notes: "Many stems with paired or clustered pointed leaves and flask-shaped bodies rise from a flat oval base, green on top and red-brown below, with thick and thin strands."
+---
+folio: "f29v"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 1}
+  root_color: {value: "yellow_tan", confidence: 1}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "one_point", confidence: 2}
+  leaf_shape: {value: "crescent_recurved", confidence: 3}
+  leaf_margin: {value: "toothed", confidence: 2}
+  leaf_count_class: {value: "1_3", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "both", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "closed_globe_capsule", confidence: 3}
+  flower_color: {value: "mixed", confidence: 2}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "none", confidence: 1}
+  extras: {value: ["none"], confidence: 3}
+notes: "Thick flat comb-like base with many fine hairs; two large curved leaves with pointed teeth; one blue-petalled head on top and five closed green bodies with pointed tips."
+---
+folio: "f53r"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "single_branched", confidence: 2}
+  root_color: {value: "yellow_tan", confidence: 1}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "opposite", confidence: 2}
+  leaf_shape: {value: "lanceolate", confidence: 2}
+  leaf_margin: {value: "toothed", confidence: 3}
+  leaf_count_class: {value: "9_20", confidence: 3}
+  leaf_color: {value: "mixed", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "radial_open", confidence: 2}
+  flower_color: {value: "red", confidence: 2}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "partial", confidence: 1}
+  extras: {value: ["none"], confidence: 3}
+notes: "Jointed angular base with square blocks and a loop; spiny-edged leaves painted brown and green; one large and many small petalled heads with red-striped cups."
+---
+folio: "f19r"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "single_branched", confidence: 3}
+  root_color: {value: "yellow_tan", confidence: 2}
+  stem_count: {value: "one", confidence: 2}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "mixed", confidence: 2}
+  leaf_shape: {value: "lanceolate", confidence: 1}
+  leaf_margin: {value: "toothed", confidence: 2}
+  leaf_count_class: {value: "9_20", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "both", confidence: 2}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "head_composite", confidence: 2}
+  flower_color: {value: "mixed", confidence: 2}
+  plant_height_fraction: {value: "over_80", confidence: 1}
+  overpainting: {value: "partial", confidence: 1}
+  extras: {value: ["none"], confidence: 3}
+notes: "Tan branched root under a cup shape; two large comb-cut leaves low down and small narrow toothed leaves above; one large blue pointed flower and six oval beaded bodies."
+---
+folio: "f36r"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "bulb_tuber", confidence: 2}
+  root_color: {value: "red_brown", confidence: 2}
+  stem_count: {value: "three_or_more", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "alternate", confidence: 1}
+  leaf_shape: {value: "palmate", confidence: 2}
+  leaf_margin: {value: "deeply_lobed", confidence: 3}
+  leaf_count_class: {value: "9_20", confidence: 3}
+  leaf_color: {value: "mixed", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "radial_open", confidence: 3}
+  flower_color: {value: "mixed", confidence: 3}
+  plant_height_fraction: {value: "over_80", confidence: 2}
+  overpainting: {value: "none", confidence: 1}
+  extras: {value: ["none"], confidence: 3}
+notes: "Rounded dome with many brown root arms; several stalks with star-shaped lobed leaves, mostly green and two tan; four small flowers on spotted swollen bases."
+---
+folio: "f28v"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "single_branched", confidence: 2}
+  root_color: {value: "yellow_tan", confidence: 2}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "none", confidence: 3}
+  leaf_arrangement: {value: "opposite", confidence: 3}
+  leaf_shape: {value: "ovate_elliptic", confidence: 1}
+  leaf_margin: {value: "smooth", confidence: 3}
+  leaf_count_class: {value: "1_3", confidence: 2}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 2}
+  flower_count_class: {value: "1", confidence: 2}
+  flower_form: {value: "radial_open", confidence: 2}
+  flower_color: {value: "green", confidence: 2}
+  plant_height_fraction: {value: "50_80", confidence: 3}
+  overpainting: {value: "none", confidence: 1}
+  extras: {value: ["label"], confidence: 2}
+notes: "One stem with a pair of leaves and one large ring of curved pointed blades around a pale centre; a tiny written mark sits inside the ring."
+---
+folio: "f40r"
+coder: "C1"
+module: "herbal"
+blind: "confirmed"
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: "2026-11-26"
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 3}
+  root_color: {value: "red_brown", confidence: 3}
+  stem_count: {value: "two", confidence: 2}
+  stem_branching: {value: "repeated", confidence: 2}
+  leaf_arrangement: {value: "one_sided", confidence: 2}
+  leaf_shape: {value: "palmate", confidence: 2}
+  leaf_margin: {value: "deeply_lobed", confidence: 3}
+  leaf_count_class: {value: "4_8", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "1", confidence: 3}
+  flower_form: {value: "radial_open", confidence: 3}
+  flower_color: {value: "mixed", confidence: 3}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "partial", confidence: 3}
+  extras: {value: ["none"], confidence: 3}
+notes: "Two stalks join in an arch below one blue many-petalled head on a large striped swollen body with a green painted band; eight fan-shaped fingered leaves; many thin reddish strands below."
