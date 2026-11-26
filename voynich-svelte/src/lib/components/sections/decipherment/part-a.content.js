@@ -16,6 +16,7 @@ export const PART_A_CONTENT = {
       edge: 'Randglyphen (OP-A)',
       hapax: 'Hapax-Check (OP16)',
       images: 'Bildbeschreibungen',
+      problems: 'Offene Probleme am Manuskript',
     },
     comparison: {
       intro: 'Jedes Modell, wie es das Manuskript erzeugt haben könnte, wird mit denselben sechs Kennzahlen gemessen: Unigramm- und Konditionalentropie (H1, H2), Positionsbindung der Glyphen, Zipf-Exponent α, Hapax-Anteil und mittlere Wortlänge. Die Zeile „Manuskript“ ist der Mittelwert von zehn Stichproben des Konsenskorpus mit je 34.000 Tokens; die Chiffre-Zeilen sind Mittel über zehn Seeds.',
@@ -61,6 +62,7 @@ export const PART_A_CONTENT = {
       edge: 'Edge glyphs (OP-A)',
       hapax: 'Hapax check (OP16)',
       images: 'Image descriptions',
+      problems: 'Open problems about the manuscript',
     },
     comparison: {
       intro: 'Each model of how the manuscript might have come about is measured with the same six statistics: unigram and conditional entropy (H1, H2), positional binding of glyphs, Zipf exponent α, hapax share and mean word length. The "Manuscript" row is the mean of ten samples of the consensus corpus with 34,000 tokens each; the cipher rows are means over ten seeds.',

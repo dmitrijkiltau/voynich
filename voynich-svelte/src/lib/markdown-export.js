@@ -8,7 +8,7 @@ import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
-import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
+import { MANUSCRIPT_PROBLEMS, ARCHIVED_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
 import { NEIGHBOR_INDEX } from './components/sections/lexicon/lexicon.meta.js';
@@ -200,6 +200,36 @@ function hapaxBlock(locale, heading) {
   ];
 }
 
+/**
+ * Open problems as Markdown entries: heading, severity and status, finding, working hypothesis.
+ * @param {'en'|'de'} locale
+ * @param {import('./components/sections/validierung/open-problems.data.js').OpenProblem[]} problems
+ */
+function problemEntries(locale, problems) {
+  const L = docChrome(locale);
+  /** @type {{ severityShort: Record<string, string>, status: Record<string, string> }} */
+  const { severityShort, status } = openProblemsContent(locale);
+  return problems.map(op => resolveOpenProblem(op, locale)).flatMap(p => [
+    `### ${L.problemTitle(p.id, p.title)}`,
+    '',
+    `**${L.colSeverity}:** ${severityShort[p.severity] ?? p.severity} · **${L.colStatus}:** ${status[p.status] ?? p.status}`,
+    '',
+    p.problem,
+    '',
+    `_${L.colWorkingHyp}: ${p.hypothesis}_`,
+    '',
+  ]);
+}
+
+/**
+ * Open problems about the manuscript (those every model has to explain), with heading and intro.
+ * @param {'en'|'de'} locale
+ * @param {string} heading
+ */
+function manuscriptProblemsBlock(locale, heading) {
+  return [heading, '', openProblemsContent(locale).intro, '', ...problemEntries(locale, MANUSCRIPT_PROBLEMS)];
+}
+
 const _ROM = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 /** @type {Array<keyof import('./components/sections/decipherment/doc.chrome.js').DocChrome['sections']>} */
 const _SECTIONS = [
@@ -214,7 +244,7 @@ const _SECTIONS = [
  * @param {'en'|'de'} [locale]
  */
 export function generatePartAMarkdown(locale = 'de') {
-  return partALines(locale, { tbl, hapaxBlock }).join('\n');
+  return partALines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock }).join('\n');
 }
 
 /**
@@ -257,7 +287,7 @@ export function generateMarkdown(locale = 'de') {
   line();
 
   // ── Teil A: modellunabhängige Befunde ──────────────────────────
-  for (const l of partALines(locale, { tbl, hapaxBlock })) line(l);
+  for (const l of partALines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock })) line(l);
   line();
   line('---');
   line();
@@ -759,25 +789,12 @@ export function generateMarkdown(locale = 'de') {
   ]));
   line();
 
-  // ── XIV. Offene Probleme ──────────────────────────────────────
+  // ── XIV. Probleme des archivierten Modells (manuscript findings: Part A) ──
   h(2, `XIV. ${L.openProblemsTitle}`);
   line();
   line(L.openProblemsIntro);
   line();
-  /** @type {Record<string, string>} */
-  const severityLabels = openProblemsContent(locale).severityShort;
-  /** @type {Record<string, string>} */
-  const statusLabels = openProblemsContent(locale).status;
-  for (const p of OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale))) {
-    h(3, L.problemTitle(p.id, p.title));
-    line();
-    line(`**${L.colSeverity}:** ${severityLabels[p.severity] ?? p.severity} · **${L.colStatus}:** ${statusLabels[p.status] ?? p.status}`);
-    line();
-    line(p.problem);
-    line();
-    line(`_${L.colWorkingHyp}: ${p.hypothesis}_`);
-    line();
-  }
+  for (const l of problemEntries(locale, ARCHIVED_PROBLEMS)) line(l);
   // ── XV. Scheol-Verteilungsstatistik ────────────────────────────
   h(2, `XV. ${L.scheolTitle}`);
   line();
@@ -986,25 +1003,15 @@ export function generateValidationMarkdown(locale = 'de') {
   // ── IV. Hapax-Check ───────────────────────────────────────────
   for (const l of hapaxBlock(locale, `## IV. ${hapaxContent(locale).title}`)) line(l);
 
-  // ── V. Offene Probleme ────────────────────────────────────────
-  h(2, `V. ${L.openProblemsTitle}`);
+  // ── V. Offene Probleme am Manuskript ──────────────────────────
+  for (const l of manuscriptProblemsBlock(locale, `## V. ${partAContent(locale).sections.problems}`)) line(l);
+
+  // ── VI. Probleme des archivierten Modells ─────────────────────
+  h(2, `VI. ${L.openProblemsTitle}`);
   line();
   line(L.openProblemsIntroShort);
   line();
-  /** @type {Record<string, string>} */
-  const severityLabels = openProblemsContent(locale).severityShort;
-  /** @type {Record<string, string>} */
-  const statusLabels = openProblemsContent(locale).status;
-  for (const p of OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale))) {
-    h(3, L.problemTitle(p.id, p.title));
-    line();
-    line(`**${L.colSeverity}:** ${severityLabels[p.severity] ?? p.severity} · **${L.colStatus}:** ${statusLabels[p.status] ?? p.status}`);
-    line();
-    line(p.problem);
-    line();
-    line(`_${L.colWorkingHyp}: ${p.hypothesis}_`);
-    line();
-  }
+  for (const l of problemEntries(locale, ARCHIVED_PROBLEMS)) line(l);
 
   // ── Footer ─────────────────────────────────────────────────────
   line('---');

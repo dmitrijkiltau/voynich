@@ -198,8 +198,8 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Validierung: acht neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt, Replikation mit gültigen Intervallen, Zeilenanteil und Rest): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
-      en: 'Validation: eight new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section, replication with valid intervals, line part and remainder): no simple model explains the word order within the line',
+      de: 'Validierung: neun neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt, Replikation mit gültigen Intervallen, Zeilenanteil und Rest, Generator mit Zeilenwortvorrat und Kopplung): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
+      en: 'Validation: nine new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section, replication with valid intervals, line part and remainder, generator with line vocabulary and coupling): no simple model explains the word order within the line',
     },
     {
       de: 'Neuer offener Punkt OP18 (Wortfolge innerhalb der Zeile), OP16 und OP-A um Zeilenrand-Befunde ergänzt',
@@ -208,6 +208,10 @@ export const STATS = {
     {
       de: 'Hapax-Check: Zeilenanfang, Zeilenende und Zeilenmitte gegen den Positions-Shuffle, auch in /api/hapax',
       en: 'Hapax check: line start, line end and line middle against the position shuffle, also in /api/hapax',
+    },
+    {
+      de: 'Systemdokument, Validierungs-Export und llms.txt trennen die Probleme am Manuskript (Teil A, Abschnitt A7) von denen des archivierten Modells',
+      en: 'System document, validation export and llms.txt separate the problems about the manuscript (Part A, section A7) from those of the archived model',
     },
     {
       de: 'Testregister: mehrere Design-Hashes je Eintrag möglich',

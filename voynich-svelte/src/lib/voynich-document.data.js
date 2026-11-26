@@ -8,7 +8,7 @@ import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a
 import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
 import { refsForLocale } from './components/sections/home/references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
-import { OPEN_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
+import { ARCHIVED_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
 import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
 import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries, _positionProfile } from './mapping-data.js';
@@ -139,7 +139,8 @@ export function buildDocumentData(locale = 'de') {
     starFolios: STAR_FOLIOS,
     confidenceScale: CONFIDENCE_SCALE,
     anchorFolios: ANCHOR_FOLIOS,
-    openProblems: OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale)).map(p => ({
+    // Part B lists the archived model's problems; those about the manuscript are part of Part A (A7).
+    openProblems: ARCHIVED_PROBLEMS.map(op => resolveOpenProblem(op, locale)).map(p => ({
       ...p,
       severity: severityLabels[p.severity] ?? p.severity,
       status: statusLabels[p.status] ?? p.status,

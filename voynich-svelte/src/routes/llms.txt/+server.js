@@ -1,7 +1,7 @@
 import { getStats, resolveOpenProblem, STATS, RULES, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
 import { MODELS, MODEL_COUNT, TEST_COUNT, PREREGISTERED_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
 import { docChrome } from '$lib/components/sections/decipherment/doc.chrome.js';
-import { OPEN_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
+import { MANUSCRIPT_PROBLEMS, ARCHIVED_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from '$lib/components/sections/validierung/open-problems.content.js';
 import { refsForLocale } from '$lib/components/sections/home/references.data.js';
 import { linkFor } from '$lib/i18n/link.js';
@@ -89,7 +89,8 @@ const M = {
 	gibberishStat: { en: (/** @type {any} */ s) => `Gibberish false-positive rate (pseudoword generator): ${s.gibberishRate}`, de: (/** @type {any} */ s) => `Gibberish-Falsch-Positiv-Rate (Pseudowort-Generator): ${s.gibberishRate}` },
 	controlStat: { en: (/** @type {string} */ v) => `Control tests: ${v}`, de: (/** @type {string} */ v) => `Kontrolltests: ${v}` },
 	allFolios: { en: '## All folios', de: '## Alle Folios' },
-	openProblems: { en: '## Open problems', de: '## Offene Probleme' },
+	openProblems: { en: '## Open problems about the manuscript', de: '## Offene Probleme am Manuskript' },
+	archivedProblems: { en: '## Problems of the archived model', de: '## Probleme des archivierten Modells' },
 	references: { en: '## References', de: '## Referenzen' },
 	moreRefs: { en: (/** @type {number} */ n) => `... and ${n} more`, de: (/** @type {number} */ n) => `... und ${n} weitere` },
 };
@@ -110,6 +111,9 @@ export function GET({ url }) {
 	const hapaxShare = Number(MODELS[0].values.hapax).toLocaleString(locale, { minimumFractionDigits: 3 });
 	/** @type {Record<string, string>} */
 	const severity = openProblemsContent(locale).severityShort;
+	/** @param {import('$lib/components/sections/validierung/open-problems.data.js').OpenProblem[]} problems */
+	const problemLines = (problems) => problems.map((op) => resolveOpenProblem(op, locale))
+		.map((p) => `- ${p.title} (${severity[p.severity] ?? p.severity}): ${p.problem}`);
 
 	const body = [
 		pick(M.title),
@@ -154,7 +158,10 @@ export function GET({ url }) {
 		folioLinks,
 		'',
 		pick(M.openProblems),
-		...OPEN_PROBLEMS.map(op => resolveOpenProblem(op, locale)).map(p => `- ${p.title} (${severity[p.severity] ?? p.severity}): ${p.problem}`),
+		...problemLines(MANUSCRIPT_PROBLEMS),
+		'',
+		pick(M.archivedProblems),
+		...problemLines(ARCHIVED_PROBLEMS),
 		'',
 		pick(M.references),
 		...refs.slice(0, 30).map(r => `- ${r.title} (${r.folio}): ${r.note}`),

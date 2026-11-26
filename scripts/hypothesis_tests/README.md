@@ -25,6 +25,7 @@ is the test package as it was run; the German reports (`*_befunde.md`,
 | `section_replication_test/` | `section-replication` | Do the findings hold for Language A and B and for hand 1 and 2, and is the `y → q` share a property of the language? (`replication_a_b/`, then `section_split/`) | Undecided: repeats, line vocabulary, slot dependence and the edge enrichment of hapaxes hold in all four subsets; the `y → q` share follows the section (biology 0.44, herbal 0.14 to 0.15 in both languages), not language or hand |
 | `section_replication_test/replication_intervals/` | `replication-intervals` | Do the replication findings hold when the uncertainty is determined validly (delete-d jackknife over folios, no duplicate folios)? Follow-up of `replication_a_b/`, new design. | Undecided: repeats, word-order information and the line-edge hapax enrichment are backed by intervals in all four subsets; the share of the repeats made by the line shuffle (E1) only in Language B, the y → q share ≥ 0.20 only in B and hand 2 |
 | `section_replication_test/replication_contrasts/` | `replication-contrasts` | Are the line-vocabulary part and the remainder of repeats and word order each backed when differences replace ratios? Designed after seeing the interval results, same data. | Undecided: line vocabulary makes repeats and part of the word order remains in all four subsets; the line part of the word order is weak in Language A. Hint: in A and hand 1 a remainder of the repeats beyond the line vocabulary (33 to 43 %) |
+| `section_generator_test/` | `section-generator` | Does a generator without plaintext (word chain per section, line vocabulary, end-to-start coupling), fitted on half the folios, produce the six statistics and the word-order statistics of the other half, and does the coupling have to differ by section? | Undecided: 6 of 12 measures; repeats and boundary dependence yes, per-section coupling halves the section error (2 of 4 cells), Zipf α, the remaining word order (43 to 47 %) and the edge hapaxes not |
 
 `validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks
 that led to these tests.
@@ -44,6 +45,7 @@ Packages `head_removal_test/`, `word_codebook_test/`, `copy_mechanism_test/`, `s
 | Weg 7 | `section_replication_test/section_split/` | `run_test.py`, `analyse7.py` |
 | (none, designed 2026-11-24) | `section_replication_test/replication_intervals/` | `run_test.py` (loads `replication_a_b/run_test.py` as a library; all frozen point values must match) |
 | (none, designed 2026-11-25) | `section_replication_test/replication_contrasts/` | `run_test.py` with `expect.py` (exact repeat-rate expectations, hash pinned in `DESIGN.md`) |
+| (none, designed 2026-11-26) | `section_generator_test/` | `run_test.py` with `generator.py` (the model, hash pinned in `DESIGN.md`) |
 
 **Reproduce.** Needs `workfiles/` (consensus export and folio metadata) and `reference_corpora/` (see `AGENTS.md`); all paths come from `word_order_paths.py`. Every measurement is meant to run once, so the scripts refuse to overwrite a result file. To reproduce, write elsewhere and compare:
 
@@ -52,7 +54,7 @@ cd scripts/hypothesis_tests/slot_dependency_test
 VOYNICH_REPRO_OUT=/tmp/repro python3 -I run_test.py     # writes /tmp/repro/slot_dependency_test/result.json
 ```
 
-Checks of 2026-11-24 and 2026-11-25: all 12 result files of the seven runs and their post-hoc and exploration files, and the results of `replication_intervals/` and `replication_contrasts/`, reproduce identically (relative tolerance 1e-9) on the consensus export of API 9.16.0.
+Checks of 2026-11-24 and 2026-11-25: all 12 result files of the seven runs and their post-hoc and exploration files, and the results of `replication_intervals/`, `replication_contrasts/` and `section_generator_test/`, reproduce identically (relative tolerance 1e-9) on the consensus export of API 9.16.0.
 
 **What changed after import.** `imported_files_2026-11-24.sha256` lists SHA-256 hashes of the files as they were received (original names). Afterwards only these were edited: in the 14 scripts the absolute paths of the original session (`/mnt/project`, `/home/claude/...`) became `word_order_paths.py` calls, the result files are written through its lock, `run_weg*.py` became `run_test.py` and `weg1_head_removal.py` became `head_removal.py`; `head_removal.py` reads the first three fields of `hapax_name_test.load_corpus()` (it now returns four). In the reports only file names were changed. `DESIGN.md`, `design.sha256` and every result file are unchanged.
 

@@ -3,15 +3,15 @@
 // the controlled tests of 28.10.2026 (verbose cipher with several plaintexts,
 // Hebrew through the project mapping, word- and sentence-level reading tests)
 // and of 14.11.2026 (complete, reversible Hebrew codes), 15.11.2026 (equal-size comparison with natural texts)
-// and 23. to 25.11.2026 (head tokens, word codebook, copy mechanisms, word-order structure within the line,
-// valid intervals for the replication and its line part and remainder);
+// and 23. to 26.11.2026 (head tokens, word codebook, copy mechanisms, word-order structure within the line,
+// valid intervals for the replication, its line part and remainder, and a generator without plaintext);
 // not derivable from the folio data, hence stored as data constants. Labels
 // and prose live in model-comparison.content.js.
 
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'section-generator'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -110,6 +110,7 @@ export const TEST_REGISTER = [
 	{ id: 'section-replication', date: '2026-11-24', preregistered: true, hash: ['c6c56057', '6a93f01a'], verdict: 'undecided' },
 	{ id: 'replication-intervals', date: '2026-11-24', preregistered: true, hash: '42791b0c', verdict: 'undecided' },
 	{ id: 'replication-contrasts', date: '2026-11-25', preregistered: true, hash: '00b1d64d', verdict: 'undecided' },
+	{ id: 'section-generator', date: '2026-11-26', preregistered: true, hash: '0e2e3dc6', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */

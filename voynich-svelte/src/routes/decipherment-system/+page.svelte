@@ -440,7 +440,7 @@
     </table>
   </section>
 
-  <!-- ── XIII. Offene Probleme ── -->
+  <!-- ── XIII. Probleme des archivierten Modells ── -->
   <section id="open-problems" class="section sec-problems">
     <h2>{L.openProblemsTitle}</h2>
     <p>{@html L.openProblemsIntroHtml}</p>

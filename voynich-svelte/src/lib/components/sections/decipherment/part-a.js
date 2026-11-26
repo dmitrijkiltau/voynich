@@ -43,13 +43,17 @@ function imageCounts() {
 }
 
 /**
- * Markdown lines of Part A, from the part heading to the end of the hapax check.
+ * Markdown lines of Part A, from the part heading to the open problems about the manuscript.
  * @param {'en'|'de'} locale
- * @param {{ tbl: (headers: any[], rows: any[][]) => string, hapaxBlock: (locale: 'en'|'de', heading: string) => string[] }} helpers
+ * @param {{
+ *   tbl: (headers: any[], rows: any[][]) => string,
+ *   hapaxBlock: (locale: 'en'|'de', heading: string) => string[],
+ *   manuscriptProblemsBlock: (locale: 'en'|'de', heading: string) => string[],
+ * }} helpers
  *   Markdown helpers of markdown-export.js (kept there; passed in to avoid an import cycle).
  * @returns {string[]}
  */
-export function partALines(locale, { tbl, hapaxBlock }) {
+export function partALines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock }) {
 	const C = partAContent(locale);
 	const MC = modelComparisonContent(locale);
 	const nf = (/** @type {number | null} */ x, /** @type {number} */ d) =>
@@ -129,6 +133,10 @@ export function partALines(locale, { tbl, hapaxBlock }) {
 		...[...img.zones].sort((a, b) => b[1] - a[1]).map(([z, n]) => [`${R.zone}: ${ZONE_LABEL[z] ?? z.toUpperCase()}`, n]),
 		[R.morph, img.morph],
 	]));
+	add();
+
+	// A7 – open problems about the manuscript (those of the archived model: Part B)
+	for (const l of manuscriptProblemsBlock(locale, heading('problems', 7))) add(l);
 	return s;
 }
 
