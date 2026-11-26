@@ -143,3 +143,16 @@ Redistribution obligation: attribution + share-alike.
 > (encrypted/nathist_output_ciphertext.txt), modified MIT license.
 
 Obligation: keep the copyright notice and cite the publication above.
+
+## Reference Corpus of Middle High German (ReM), version 2.1
+
+> Roussel, Adam; Klein, Thomas; Dipper, Stefanie; Wegera, Klaus-Peter; Wich-Reif, Claudia (2024).
+> Referenzkorpus Mittelhochdeutsch (1050–1350), Version 2.1,
+> https://www.linguistics.ruhr-uni-bochum.de/rem/. ISLRN 937-948-254-174-0.
+> Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+> Source: https://zenodo.org/records/13982324
+
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Redistribution obligation: attribution + share-alike. The files are downloaded by `fetch_rem.py` and are
+not committed to this repository.
+

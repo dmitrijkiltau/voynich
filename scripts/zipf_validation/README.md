@@ -90,3 +90,29 @@ against Hebrew separates language from script. In Judeo-Arabic the geresh
 in Hebrew texts a geresh or gershayim marks an abbreviation and the word is
 skipped. See `reference_texts.py` for all cleaning rules and `NOTICES.md` for
 licenses (OpenITI is CC BY-NC-SA 4.0).
+
+## Prose with scribal lines: ReM
+
+The other reference texts do not keep the line breaks of a manuscript. The Reference Corpus of Middle High
+German (ReM, version 2.1, CC BY-SA 4.0, see `NOTICES.md`) does: pages, columns and scribal lines, with
+words divided at line ends marked. It serves as a control for statistics that depend on line position.
+
+```bash
+# from the repository root; 111 MB download, about 1.2 GB extracted
+python3 scripts/zipf_validation/fetch_rem.py --out reference_corpora/rem
+```
+
+`rem_lines.read(path, split="as_written" | "joined")` returns the lines of one file as lists of words;
+`rem_lines.header(path)` its metadata (genre `P` prose, `V` verse, `U` charter; topic; excerpted folios).
+
+Structure as of 2026-11-26 (no word statistics computed yet): 406 texts. Manuscripts of genre `P` with at
+least 15,000 transcribed forms, punctuation included: 25 (about 12,900 to 22,000 words each without it).
+With the medical text `M302` (Bartholomäus, about 11,800 words) the 26 have 57,603 lines and 402,542 words.
+In the 25, about one line in six ends inside a word. Voynich stream B has 38,476 tokens. Points a test design has to settle before measuring:
+
+- Size: every text is smaller than the Voynich stream, and hapax figures depend on size. Compare at equal token counts.
+- Divided words: `as_written` turns fragments into words of their own at both line edges, `joined` removes them. Report both.
+- Several texts are excerpts of a manuscript (header field `extract`); their lines are real, the pages are not all consecutive.
+- Interlinear versions (`M188`, `M188Y`) and texts that alternate with Latin (`M242`, `M244`) may not count as ordinary prose.
+- Large initials are marked only rarely, so the corpus is no control for paragraph starts.
+
