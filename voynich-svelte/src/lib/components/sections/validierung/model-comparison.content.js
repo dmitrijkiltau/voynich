@@ -169,7 +169,7 @@ export const MODEL_COMPARISON_CONTENT = {
       'copy-mechanism': {
         title: 'Kopiermechanismen',
         question: 'Erzeugen Echo oder lokale Kopie, kalibriert nur auf die Rate unmittelbarer Wiederholungen der ersten Hälfte, die Wortfolge-Statistik der zurückgehaltenen zweiten Hälfte?',
-        result: 'Nein, 0 von 5 entscheidenden Kennzahlen. Beide Mechanismen stellen die Wiederholungsrate her, aber weder die Paar-Struktur noch das Wiederauftreten innerhalb von zehn Positionen. Nachträglich, nicht eingefroren: Mischen innerhalb der Zeile reproduziert die Wiederholungsrate (0,0108 gegen 0,0116). Die Wörter wiederholen sich also nicht direkt hintereinander, sondern kommen innerhalb derselben Zeile mehrfach vor (gemessen am gemischten Strom; zu Sprache A und Hand 1 siehe den Test zu Zeilenanteil und Rest). Nach dem Zeilenmischen bleiben 55 bis 62 % der Wortfolge-Information übrig. Zeilen sind Schreibzeilen, ob natürliche Texte mit Zeilenumbruch dasselbe zeigen, ist nicht geprüft.',
+        result: 'Nein, 0 von 5 entscheidenden Kennzahlen. Beide Mechanismen stellen die Wiederholungsrate her, aber weder die Paar-Struktur noch das Wiederauftreten innerhalb von zehn Positionen. Nachträglich, nicht eingefroren: Mischen innerhalb der Zeile reproduziert die Wiederholungsrate (0,0108 gegen 0,0116). Die Wörter wiederholen sich also nicht direkt hintereinander, sondern kommen innerhalb derselben Zeile mehrfach vor (gemessen am gemischten Strom; zu Sprache A und Hand 1 siehe den Test zu Zeilenanteil und Rest). Korrektur: Die Häufung ist nicht erkennbar an die Zeile gebunden, siehe den Vergleich mit handgeschriebener Prosa. Nach dem Zeilenmischen bleiben 55 bis 62 % der Wortfolge-Information übrig. Zeilen sind Schreibzeilen, ob natürliche Texte mit Zeilenumbruch dasselbe zeigen, ist nicht geprüft.',
       },
       'slot-dependency': {
         title: 'Abhängigkeit zwischen Nachbarwörtern',
@@ -205,6 +205,11 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Randmechanismen für den Generator',
         question: 'Entsteht die Hapax-Häufung an Absatz- und Zeilenrändern, wenn der Generator Randwörter anders bildet: durch eine Schicht, die ein Wort aus der Zeilenmitte um eine Glyphe ergänzt oder ändert, oder durch eine eigene Wortquelle je Position? Nach Sicht des Generator-Tests auf denselben Folios entworfen; geschätzt werden Glyphen-Häufigkeiten bzw. Wortketten, nicht die Hapax-Werte.',
         result: 'Unentschieden. Keine Form trifft alle vier Rand-Kennzahlen. Die Glyphen-Schicht trifft den Absatzanfang (knapp) und die Zeilenmitte, überschießt am Zeilenanfang (1,72 gegen 1,37) und reicht am Zeilenende nicht (1,22 gegen 1,44). Die eigene Quelle trifft nur das Zeilenende (knapp). Beide verringern den mittleren Fehler von 0,76 auf 0,23. In dieser einfachen Form passt die Randallograph-Deutung nicht an allen Rändern. Zipf α bleibt zu hoch. Wortketten und Häufigkeiten sind aus dem Manuskript selbst gelernt. Werte bei rund 18.700 Tokens, daher nicht in der Modelltabelle.',
+      },
+      'scribal-lines': {
+        title: 'Zeilenmaße gegen handgeschriebene Prosa',
+        question: 'Haben handgeschriebene Prosatexte mit echten Zeilenumbrüchen die Hapax-Häufung an den Zeilenrändern und die Wiederholung innerhalb der Zeile auch? 22 mittelhochdeutsche Handschriften (Referenzkorpus Mittelhochdeutsch, 11. bis 14. Jahrhundert) bei je 11.000 Wörtern, geteilte Wörter einmal wie geschrieben und einmal zusammengefügt.',
+        result: 'Unentschieden. Die Hapax-Häufung an Zeilenanfang, Zeilenende und Zeilenmitte liegt im Bereich der Prosa (Zeilenende 1,53 gegen Median 1,53 und 1,63); am Zeilenanfang nur knapp, mit Absatzanfängen läge das Manuskript darüber. Weit außerhalb liegen die unmittelbaren Wiederholungen (2,9-fach gegen 0,07 bis 0,39-fach des Zufalls) und die Häufung innerhalb von Zeilen (2,49 gegen höchstens 1,77). Verschobene Zeilengrenzen ändern die Häufung kaum (1,03). Nachträglich geprüft: Ein Wortvorrat je Zeile ergäbe 1,36, eine Häufung ohne Zeilenbezug 1,00. Die Häufung ist also örtlich und nicht erkennbar an die Zeile gebunden. Eine Vergleichssprache, Mehrfachvergleiche ohne Korrektur.',
       },
     },
     methodNote:
@@ -375,7 +380,7 @@ export const MODEL_COMPARISON_CONTENT = {
       'copy-mechanism': {
         title: 'Copy mechanisms',
         question: 'Do echo or local copy, calibrated only on the immediate-repeat rate of the first half, produce the word-order statistics of the held-out second half?',
-        result: 'No, 0 of 5 decisive measures. Both mechanisms restore the repeat rate, but neither the pair structure nor the return within ten positions. Post hoc, not frozen: shuffling within the line reproduces the repeat rate (0.0108 vs 0.0116). The words thus do not repeat directly one after another but occur several times within the same line (measured on the mixed stream; for Language A and hand 1 see the test on line part and remainder). After the line shuffle 55 to 62 % of the word-order information remains. Lines are scribal lines; whether natural texts with line breaks show the same has not been checked.',
+        result: 'No, 0 of 5 decisive measures. Both mechanisms restore the repeat rate, but neither the pair structure nor the return within ten positions. Post hoc, not frozen: shuffling within the line reproduces the repeat rate (0.0108 vs 0.0116). The words thus do not repeat directly one after another but occur several times within the same line (measured on the mixed stream; for Language A and hand 1 see the test on line part and remainder). Correction: the clustering is not recognisably bound to the line, see the comparison with handwritten prose. After the line shuffle 55 to 62 % of the word-order information remains. Lines are scribal lines; whether natural texts with line breaks show the same has not been checked.',
       },
       'slot-dependency': {
         title: 'Dependence between neighbouring words',
@@ -411,6 +416,11 @@ export const MODEL_COMPARISON_CONTENT = {
         title: 'Edge mechanisms for the generator',
         question: 'Does the pile-up of hapaxes at paragraph and line edges arise when the generator forms edge words differently: by a layer that adds or changes one glyph of a mid-line word, or by a separate word source per position? Designed after seeing the generator test, on the same folios; glyph frequencies or word chains are estimated, not the hapax values.',
         result: 'Undecided. Neither form hits all four edge measures. The glyph layer hits the paragraph start (narrowly) and the line middle, overshoots at the line start (1.72 vs 1.37) and falls short at the line end (1.22 vs 1.44). The separate source hits only the line end (narrowly). Both reduce the mean error from 0.76 to 0.23. In this simple form the edge-allograph reading does not fit at all edges. Zipf α stays too high. Word chains and frequencies are learned from the manuscript itself. Values at about 18,700 tokens, hence not in the model table.',
+      },
+      'scribal-lines': {
+        title: 'Line measures against handwritten prose',
+        question: 'Do handwritten prose texts with real line breaks also show the pile-up of hapaxes at line edges and the repetition within the line? 22 Middle High German manuscripts (Reference Corpus of Middle High German, 11th to 14th century) at 11,000 words each, divided words once as written and once rejoined.',
+        result: 'Undecided. The pile-up of hapaxes at line start, line end and mid-line lies within the range of the prose (line end 1.53 vs medians of 1.53 and 1.63); at the line start only narrowly, and with paragraph starts the manuscript would lie above. Far outside are the immediate repeats (2.9 times vs 0.07 to 0.39 times chance) and the clustering within lines (2.49 vs at most 1.77). Moving the line boundaries hardly changes the clustering (1.03). Checked afterwards: a vocabulary per line would give 1.36, clustering without relation to lines 1.00. The clustering is therefore local and not recognisably bound to the line. One comparison language, multiple comparisons without correction.',
       },
     },
     methodNote:

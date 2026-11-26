@@ -198,8 +198,12 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Validierung: zehn neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt, Replikation mit gültigen Intervallen, Zeilenanteil und Rest, Generator mit Zeilenwortvorrat und Kopplung, Randmechanismen): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
-      en: 'Validation: ten new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section, replication with valid intervals, line part and remainder, generator with line vocabulary and coupling, edge mechanisms): no simple model explains the word order within the line',
+      de: 'Validierung: elf neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt, Replikation mit gültigen Intervallen, Zeilenanteil und Rest, Generator mit Zeilenwortvorrat und Kopplung, Randmechanismen, Vergleich mit handgeschriebener Prosa): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
+      en: 'Validation: eleven new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section, replication with valid intervals, line part and remainder, generator with line vocabulary and coupling, edge mechanisms, comparison with handwritten prose): no simple model explains the word order within the line',
+    },
+    {
+      de: 'Korrektur: Die Wiederholungshäufung ist örtlich und nicht erkennbar an die Zeile gebunden; die Hapax-Häufung an den Zeilenrändern kommt auch in handgeschriebener Prosa vor (OP16, OP18, OP-A)',
+      en: 'Correction: the clustering of repeats is local and not recognisably bound to the line; the pile-up of hapaxes at line edges also occurs in handwritten prose (OP16, OP18, OP-A)',
     },
     {
       de: 'Neuer offener Punkt OP18 (Wortfolge innerhalb der Zeile), OP16 und OP-A um Zeilenrand-Befunde ergänzt',

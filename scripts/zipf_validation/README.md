@@ -105,10 +105,10 @@ python3 scripts/zipf_validation/fetch_rem.py --out reference_corpora/rem
 `rem_lines.read(path, split="as_written" | "joined")` returns the lines of one file as lists of words;
 `rem_lines.header(path)` its metadata (genre `P` prose, `V` verse, `U` charter; topic; excerpted folios).
 
-Structure as of 2026-11-26 (no word statistics computed yet): 406 texts. Manuscripts of genre `P` with at
+Structure as of 2026-11-26 (used by `scripts/hypothesis_tests/scribal_line_test/`, which pins a hash of its 26 files): 406 texts. Manuscripts of genre `P` with at
 least 15,000 transcribed forms, punctuation included: 25 (about 12,900 to 22,000 words each without it).
 With the medical text `M302` (Bartholomäus, about 11,800 words) the 26 have 57,603 lines and 402,542 words.
-In the 25, about one line in six ends inside a word. Voynich stream B has 38,476 tokens. Points a test design has to settle before measuring:
+In the 25, about one line in six ends inside a word. Voynich stream B has 38,476 tokens. Points a test design has to settle before measuring (the scribal-line test fixed them for its run):
 
 - Size: every text is smaller than the Voynich stream, and hapax figures depend on size. Compare at equal token counts.
 - Divided words: `as_written` turns fragments into words of their own at both line edges, `joined` removes them. Report both.
