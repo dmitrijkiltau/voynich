@@ -1,0 +1,124 @@
+folio: f29r
+coder: C1
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 2}
+  root_color: {value: "unpainted", confidence: 2}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "none", confidence: 1}
+  leaf_arrangement: {value: "basal_rosette", confidence: 1}
+  leaf_shape: {value: "lanceolate", confidence: 1}
+  leaf_margin: {value: "toothed", confidence: 2}
+  leaf_count_class: {value: "4_8", confidence: 1}
+  leaf_color: {value: "mixed", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 1}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "head_composite", confidence: 1}
+  flower_color: {value: "red", confidence: 3}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "none", confidence: 1}
+  extras: {value: ["none"], confidence: 3}
+notes: Thin nearly straight lines fan out to both sides from the base of the stem. Large recurved blades with curled tips are stacked in two mirrored groups around the middle of the stem, painted green, dark blue and olive, with small hooks on some edges. Six elongated stippled bodies with red round tops stand above, five in a cluster and one higher on the central stalk. Leaf count taken from the curled tips; counting each painted band would give about ten. Faint bluish offset shapes lie on the left of the page.
+---
+folio: f5r
+coder: C1
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "single_branched", confidence: 2}
+  root_color: {value: "unpainted", confidence: 3}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "none", confidence: 3}
+  leaf_arrangement: {value: "opposite", confidence: 2}
+  leaf_shape: {value: "other", confidence: 1}
+  leaf_margin: {value: "smooth", confidence: 3}
+  leaf_count_class: {value: "9_20", confidence: 1}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 2}
+  flower_count_class: {value: "1", confidence: 3}
+  flower_form: {value: "head_composite", confidence: 1}
+  flower_color: {value: "blue", confidence: 1}
+  plant_height_fraction: {value: "50_80", confidence: 3}
+  overpainting: {value: "none", confidence: 3}
+  extras: {value: ["none"], confidence: 3}
+notes: Spreading dotted root branches carry rounded knobs with tail-like continuations. Broad curved blades in two shades of green overlap in mirrored groups and form a rounded mass; the two lowest end in curled tips. One terminal head has a dome with a blue rim and short strokes, with drooping pointed parts partly painted green. Faint bluish offset shapes lie behind the plant.
+---
+folio: f11r
+coder: C1
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "multiple_parallel", confidence: 1}
+  root_color: {value: "red_brown", confidence: 3}
+  stem_count: {value: "three_or_more", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 2}
+  leaf_arrangement: {value: "unclear", confidence: 2}
+  leaf_shape: {value: "rounded", confidence: 2}
+  leaf_margin: {value: "toothed", confidence: 2}
+  leaf_count_class: {value: "over_20", confidence: 3}
+  leaf_color: {value: "green", confidence: 2}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "tubular_bell", confidence: 2}
+  flower_color: {value: "blue", confidence: 3}
+  plant_height_fraction: {value: "50_80", confidence: 2}
+  overpainting: {value: "none", confidence: 3}
+  extras: {value: ["none"], confidence: 2}
+notes: Three thick roots with jagged edges cross each other; each upper end is cut flat and a pale stem rises from it. The stems split into many fine stalks under a dense crown of overlapping scalloped leaves, partly painted green and partly unpainted. Arching stalks between neighbouring stems meet in two heart-shaped leaves. Many small blue flowers with pointed lobes are spread over the crown. A small oval spot in the crown looks like a hole in the support.
+---
+folio: f46v
+coder: C1
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 2}
+  root_color: {value: "red_brown", confidence: 2}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "opposite", confidence: 1}
+  leaf_shape: {value: "lanceolate", confidence: 2}
+  leaf_margin: {value: "toothed", confidence: 3}
+  leaf_count_class: {value: "1_3", confidence: 3}
+  leaf_color: {value: "green", confidence: 2}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "head_composite", confidence: 3}
+  flower_color: {value: "mixed", confidence: 2}
+  plant_height_fraction: {value: "50_80", confidence: 1}
+  overpainting: {value: "none", confidence: 2}
+  extras: {value: ["none"], confidence: 2}
+notes: Many tapering olive-brown root strands spread upward and downward from a central mass with two curved red patches and a small pale circle. Two long toothed leaves sit on stalks leaving the lower stem. The stem divides into curved branches with several short bare stubs and eight heads, each with a blue cup, pointed unpainted parts and a yellowish disc.
+---
+folio: f90r1
+coder: C1
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "single_branched", confidence: 2}
+  root_color: {value: "red_brown", confidence: 1}
+  stem_count: {value: "one", confidence: 2}
+  stem_branching: {value: "repeated", confidence: 1}
+  leaf_arrangement: {value: "whorled", confidence: 1}
+  leaf_shape: {value: "other", confidence: 2}
+  leaf_margin: {value: "deeply_lobed", confidence: 2}
+  leaf_count_class: {value: "1_3", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 1}
+  flower_count_class: {value: "2_3", confidence: 3}
+  flower_form: {value: "head_composite", confidence: 1}
+  flower_color: {value: "blue", confidence: 3}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "none", confidence: 2}
+  extras: {value: ["none"], confidence: 3}
+notes: A central column with short round stubs rises from widely spreading forked roots washed in pale yellow-brown. Several stalks leave the top of the column from nearly one point. Three carry oval green leaves with long wavy projections, and two long curved stalks end in large blue globes, each with a pale stippled cap. Faint bluish offset shapes lie behind the plant.

@@ -107,7 +107,8 @@ C needs A frozen and the B script frozen; A and B run in separate sessions or in
 2. Code in the order of 3.5. Its first 5 folios are the pilot.
 3. Two independent runs per folio (`C1`, `C2`) that never see each other's sheets. AI runs are independent only
    in separate conversations; state model and run. A human coder on at least 20 % of the folios is recommended.
-4. View the whole page, then each plant part in detail; code each variable from its detail view.
+4. View the whole page, then each plant part in detail; code each variable from its detail view. In blind runs set
+   `VOYNICH_BLIND=1`: `folio_crop.py` then requires `--out` with a path inside the coder's own folder.
 5. Pilot: code the 5 folios together with the maintainer and correct the vocabulary. Pilot folios are excluded
    from all tests. Afterwards the vocabulary is frozen; a change needs a change-log entry and recoding of that
    variable on all folios.
@@ -166,22 +167,47 @@ Describe what is drawn, not what the plant "is". Botanical terms name drawn shap
 
 | Variable | Values (definition) |
 |---|---|
-| `root_form` | `none_visible` · `single_simple` (one unbranched root) · `single_branched` (one root with branches) · `multiple_parallel` (several roots side by side) · `bulb_tuber` (rounded swelling) · `fibrous_tuft` (many thin roots) · `figural` (root drawn with a head, limb or face-like outline) · `overpainted_unclear` |
-| `root_color` | `none_visible` · `unpainted` · `green` · `red_brown` · `blue` · `mixed` · `overpainted_unclear` |
-| `stem_count` | `none_visible` · `one` · `two` · `three_or_more` |
-| `stem_branching` | `not_applicable` · `none` · `single_fork` · `repeated` |
-| `leaf_arrangement` | `basal_rosette` · `alternate` (leaves staggered along the stem, on both sides) · `one_sided` (leaves on one side of each stem only, at staggered heights) · `opposite` (pairs) · `whorled` (rings of three or more) · `mixed` · `unclear` |
-| `leaf_shape` | `linear_narrow` · `lanceolate` · `ovate_elliptic` · `lobed_pinnate` · `palmate` · `heart_shaped` · `rounded` · `other` · `unclear` |
+| `root_form` | `none_visible` · `single_simple` (one unbranched root) · `single_branched` (one root with branches) · `multiple_parallel` (several roots side by side) · `bulb_tuber` (rounded swelling) · `fibrous_tuft` (more than eight thin strands) · `figural` (root drawn with a head, limb or face-like outline) · `overpainted_unclear` · `unclear` |
+| `root_color` | `none_visible` · `unpainted` · `green` · `red_brown` (reddish brown) · `yellow_tan` (pale ochre or tan wash) · `blue` · `mixed` · `overpainted_unclear` · `unclear` |
+| `stem_count` | `none_visible` · `one` · `two` · `three_or_more` · `unclear` |
+| `stem_branching` | `not_applicable` · `none` · `single_fork` (one fork into two) · `repeated` (more than one fork, or one split into three or more from one point) · `unclear` |
+| `leaf_arrangement` | `basal_rosette` (leaves rising from root or ground level) · `one_point` (leaves meeting at one point above ground level) · `alternate` (leaves staggered along the stem, on both sides) · `one_sided` (leaves on one side of each stem only, at staggered heights) · `opposite` (pairs) · `whorled` (rings of three or more) · `mixed` · `unclear` |
+| `leaf_shape` | `linear_narrow` · `lanceolate` · `ovate_elliptic` · `lobed_pinnate` · `palmate` · `heart_shaped` · `rounded` · `crescent_recurved` (broad curved blade with a curled tip) · `other` · `unclear` |
 | `leaf_margin` | `smooth` · `toothed` · `deeply_lobed` · `unclear` |
-| `leaf_count_class` | `1_3` · `4_8` · `9_20` · `over_20` (count the clearly separate drawn leaves) |
-| `leaf_color` | `unpainted` · `green` · `blue_green` · `brown_tan` · `red` · `mixed` · `other` |
-| `flower_presence` | `none` · `flowers` · `fruit_or_seed_heads` · `both` |
-| `flower_count_class` | `0` · `1` · `2_3` · `4_plus` |
-| `flower_form` | `none` · `radial_open` · `tubular_bell` · `head_composite` (dense head with many small elements) · `spike_cluster` · `umbel` · `irregular` · `unclear` |
-| `flower_color` | `none` · `unpainted` · `blue` · `red` · `yellow` · `white` · `purple` · `green` · `mixed` (two or more painted colours on the flower head; unpainted petals do not count as a colour) |
-| `plant_height_fraction` | `under_50` · `50_80` · `over_80` (plant height as a fraction of the page height) |
-| `overpainting` | `none` · `partial` · `extensive` (heavy dark paint over the lines, later than the drawing) |
+| `leaf_count_class` | `1_3` · `4_8` · `9_20` · `over_20` · `unclear` |
+| `leaf_color` | `unpainted` · `green` (includes blue-green and teal) · `brown_tan` · `red` · `mixed` · `other` · `unclear` |
+| `flower_presence` | `none` · `flowers` (petals or an open corolla) · `fruit_or_seed_heads` (closed bodies without petals) · `both` · `unclear` |
+| `flower_count_class` | `0` · `1` · `2_3` · `4_plus` · `unclear` |
+| `flower_form` | `none` · `radial_open` · `tubular_bell` · `head_composite` (dense head of many separate small elements) · `closed_globe_capsule` (closed rounded or flask-shaped body without petals) · `spike_cluster` · `umbel` · `irregular` (any other drawn form) · `unclear` |
+| `flower_color` | `none` · `unpainted` · `blue` · `red` · `yellow` · `white` · `purple` · `green` · `mixed` (two or more painted colours on the flower head) · `unclear` |
+| `plant_height_fraction` | `under_50` · `50_80` · `over_80` · `unclear` |
+| `overpainting` | `none` · `partial` · `extensive` · `unclear` |
 | `extras` | list of `none` · `label` (word written next to a part) · `creature` · `plant_fragment` · `container` · `other` |
+
+Rules for all variables:
+
+- Not coded: show-through from the other side, holes in the parchment, drawings of neighbouring pages.
+- Colour variables: unpainted areas never make a part `mixed`; two shades of one hue are one colour. The flower
+  head includes its cup and sepals.
+- `flower_count_class`, `flower_form` and `flower_color` describe flowers and fruit or seed heads alike.
+- `root_form`: when several values fit, take the first that applies in this order: figural, bulb_tuber,
+  fibrous_tuft, multiple_parallel, single_branched, single_simple.
+- `stem_branching` counts forks of stalks that carry leaves or flower heads.
+- `leaf_shape` and `leaf_margin`: when the leaves differ, code what most leaves show.
+- `leaf_count_class`: every separately outlined colour area with its own edge counts as one leaf.
+- `plant_height_fraction`: from the lowest root to the highest part, against the height of the parchment page or,
+  on a fold-out, of the panel.
+- `overpainting`: opaque paint that hides drawn lines. When the paint was added cannot be seen and is not judged.
+
+Change log:
+
+- 2026-11-26, after the pilot of f29r, f5r, f11r, f46v and f90r1 (two AI runs,
+  `audit_data/image_coding/pilot_2026-11-26/`), approved by the maintainer. New values: `yellow_tan`,
+  `one_point`, `crescent_recurved`, `closed_globe_capsule`; `unclear` for every variable except `extras`.
+  Removed: `blue_green` (now part of `green`). New or sharper definitions: `fibrous_tuft`, `red_brown`,
+  `single_fork`, `repeated`, `basal_rosette`, `flowers`, `fruit_or_seed_heads`, `head_composite`, `irregular`,
+  `overpainting`, `plant_height_fraction`, and the rules for all variables. Blind runs set `VOYNICH_BLIND=1`.
+  The pilot folios shaped these rules and cannot test them: check agreement on further folios before the full run.
 
 ### 3.4 Other sections (pilot modules)
 

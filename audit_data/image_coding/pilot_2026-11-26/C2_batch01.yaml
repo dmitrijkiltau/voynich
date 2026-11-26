@@ -1,0 +1,124 @@
+folio: f29r
+coder: C2
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 2}
+  root_color: {value: "unpainted", confidence: 2}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "none", confidence: 2}
+  leaf_arrangement: {value: "unclear", confidence: 2}
+  leaf_shape: {value: "lanceolate", confidence: 1}
+  leaf_margin: {value: "toothed", confidence: 2}
+  leaf_count_class: {value: "9_20", confidence: 1}
+  leaf_color: {value: "mixed", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 2}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "tubular_bell", confidence: 2}
+  flower_color: {value: "red", confidence: 3}
+  plant_height_fraction: {value: "over_80", confidence: 2}
+  overpainting: {value: "none", confidence: 2}
+  extras: {value: ["none"], confidence: 3}
+notes: "Many long thin root lines fan out from the stem base, with traces of pale yellow wash. Curved leaves in two stacks of colour bands (green, olive, dark blue, tan), curled tips, small teeth on the lowest edges; each colour band was counted as one leaf. Five small and one larger stippled vase-shaped heads with red round openings. Faint show-through shapes on the left were not coded."
+---
+folio: f5r
+coder: C2
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "single_branched", confidence: 2}
+  root_color: {value: "unpainted", confidence: 3}
+  stem_count: {value: "one", confidence: 3}
+  stem_branching: {value: "none", confidence: 3}
+  leaf_arrangement: {value: "opposite", confidence: 2}
+  leaf_shape: {value: "ovate_elliptic", confidence: 2}
+  leaf_margin: {value: "smooth", confidence: 3}
+  leaf_count_class: {value: "9_20", confidence: 2}
+  leaf_color: {value: "green", confidence: 2}
+  flower_presence: {value: "flowers", confidence: 2}
+  flower_count_class: {value: "1", confidence: 3}
+  flower_form: {value: "irregular", confidence: 1}
+  flower_color: {value: "blue", confidence: 2}
+  plant_height_fraction: {value: "50_80", confidence: 3}
+  overpainting: {value: "none", confidence: 3}
+  extras: {value: ["none"], confidence: 2}
+notes: "Spreading dotted roots with knob-like swellings. Broad curved leaves in two shades of green meet at one short stretch of the stem; the two lowest end in curls. One terminal head with an unpainted fringed dome under a blue arc, green paint on the cup and drooping narrow bracts. Faint show-through shapes behind the plant were not coded."
+---
+folio: f11r
+coder: C2
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "single_branched", confidence: 2}
+  root_color: {value: "red_brown", confidence: 2}
+  stem_count: {value: "three_or_more", confidence: 3}
+  stem_branching: {value: "repeated", confidence: 2}
+  leaf_arrangement: {value: "unclear", confidence: 2}
+  leaf_shape: {value: "rounded", confidence: 2}
+  leaf_margin: {value: "toothed", confidence: 3}
+  leaf_count_class: {value: "over_20", confidence: 3}
+  leaf_color: {value: "green", confidence: 2}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "tubular_bell", confidence: 2}
+  flower_color: {value: "blue", confidence: 3}
+  plant_height_fraction: {value: "50_80", confidence: 2}
+  overpainting: {value: "none", confidence: 3}
+  extras: {value: ["none"], confidence: 2}
+notes: "Spiny root sections cross at one junction; three upper sections end in flat cut faces from which three stems rise. A dense dome of overlapping scalloped leaves, many unpainted, others in two greens, plus two heart-shaped leaves hanging on arched side branches. Many small blue three-pointed flowers. A small oval gap in the middle of the dome looks like a hole in the sheet. Faint show-through at upper left was not coded."
+---
+folio: f46v
+coder: C2
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "fibrous_tuft", confidence: 3}
+  root_color: {value: "mixed", confidence: 2}
+  stem_count: {value: "one", confidence: 2}
+  stem_branching: {value: "repeated", confidence: 3}
+  leaf_arrangement: {value: "opposite", confidence: 2}
+  leaf_shape: {value: "lanceolate", confidence: 2}
+  leaf_margin: {value: "toothed", confidence: 3}
+  leaf_count_class: {value: "1_3", confidence: 3}
+  leaf_color: {value: "green", confidence: 2}
+  flower_presence: {value: "flowers", confidence: 3}
+  flower_count_class: {value: "4_plus", confidence: 3}
+  flower_form: {value: "head_composite", confidence: 3}
+  flower_color: {value: "mixed", confidence: 3}
+  plant_height_fraction: {value: "50_80", confidence: 1}
+  overpainting: {value: "none", confidence: 2}
+  extras: {value: ["none"], confidence: 2}
+notes: "Many thin olive-brown roots around a pale crown with two red curved patches and a small round spot. Two large blue-green serrated leaves on stalks from the lower stem. Eight heads with blue cups, unpainted pointed petals and yellow centres on looping branches; short bare stubs on the left branch. Plant height is close to the 80 percent limit."
+---
+folio: f90r1
+coder: C2
+module: herbal
+blind: confirmed
+data_version: "Voynich consensus export · API 9.16.0 · 2026-11-15"
+date: 2026-11-26
+codes:
+  root_form: {value: "single_branched", confidence: 2}
+  root_color: {value: "unpainted", confidence: 1}
+  stem_count: {value: "one", confidence: 2}
+  stem_branching: {value: "repeated", confidence: 1}
+  leaf_arrangement: {value: "whorled", confidence: 1}
+  leaf_shape: {value: "lobed_pinnate", confidence: 2}
+  leaf_margin: {value: "deeply_lobed", confidence: 2}
+  leaf_count_class: {value: "1_3", confidence: 3}
+  leaf_color: {value: "green", confidence: 3}
+  flower_presence: {value: "flowers", confidence: 1}
+  flower_count_class: {value: "2_3", confidence: 3}
+  flower_form: {value: "irregular", confidence: 1}
+  flower_color: {value: "blue", confidence: 3}
+  plant_height_fraction: {value: "over_80", confidence: 3}
+  overpainting: {value: "none", confidence: 2}
+  extras: {value: ["none"], confidence: 3}
+notes: "Branching roots with a pale ochre wash spread from a short thick central piece topped by a swelling with three round knobs. One short stem splits into three leaf stalks and two long arching stalks. Three dark green leaves with many long wavy projections. Two large round blue heads, each with an unpainted bristly cap. Faint show-through shapes were not coded."

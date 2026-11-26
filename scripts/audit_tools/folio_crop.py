@@ -146,6 +146,9 @@ def main() -> None:
             print(f"{k:14s} {PRESETS[k]}")
         return
 
+    if os.environ.get("VOYNICH_BLIND") == "1" and not args.out and not args.list_presets:
+        sys.exit("[Fehler] Blindlauf (VOYNICH_BLIND=1): --out mit einem Pfad im eigenen Ordner angeben.")
+
     path = resolve_image(args.image)
     im = Image.open(path)
     w, h = im.size
