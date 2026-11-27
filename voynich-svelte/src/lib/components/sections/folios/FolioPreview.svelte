@@ -11,19 +11,20 @@
   const VIEWPORT_MARGIN = 8;
 
   /**
-   * Native `popover="auto"` anchored next to the clicked folio chip. The chips
-   * are its invokers (`popovertarget={id}`), so clicking another chip is not a
-   * light dismiss — the content just swaps and the popover moves.
+   * Native `popover="auto"` anchored next to a folio chip. The parent decides
+   * when it opens (hover or tap) and calls `show()` after setting `page` and
+   * `anchor`.
    *
    * @type {{
-   *   id: string,
    *   page: { id: string, label: string, st: string } | null,
    *   anchor: HTMLElement | null,
    *   open?: boolean,
    *   onStep?: (dir: -1 | 1) => void,
+   *   onpointerenter?: (e: PointerEvent) => void,
+   *   onpointerleave?: (e: PointerEvent) => void,
    * }}
    */
-  let { id, page, anchor, open = $bindable(false), onStep } = $props();
+  let { page, anchor, open = $bindable(false), onStep, onpointerenter, onpointerleave } = $props();
 
   /** @type {HTMLDivElement | null} */
   let popoverEl = $state(null);
@@ -32,7 +33,13 @@
 
   const data = $derived(page ? getFolioPageData(page.id) : null);
   const slug = $derived(page ? folioSlug(page.id) : '');
-  const imageUrl = $derived(page ? `/folios/images/${folioImageName(page.id)}.webp` : '');
+  // The register thumbnail: already cached by the chip, a fraction of the full scan's weight.
+  const imageUrl = $derived(page ? `/folios/thumbs/${folioImageName(page.id)}.webp` : '');
+  // Reserves the image box, so the popover has its final size when first positioned.
+  const imageSize = $derived.by(() => {
+    const img = anchor?.querySelector('img');
+    return img?.naturalWidth ? { width: img.naturalWidth, height: img.naturalHeight } : {};
+  });
   const statusLabel = $derived(page ? (tt('status.' + page.st) || page.st) : '');
   const href = $derived(link('/folio/' + slug));
   const bifolioHref = $derived(data?.bifolio?.id ? link(`/bifolio/${data.bifolio.id}?page=${page?.id}`) : '');
@@ -98,6 +105,22 @@
     popoverEl.style.top = `${Math.max(VIEWPORT_MARGIN, Math.min(top, vh - ph - VIEWPORT_MARGIN))}px`;
   }
 
+  /** Opens and positions in the same task, so no frame is painted at the viewport origin. */
+  export function show() {
+    if (!popoverEl) return;
+    if (!popoverEl.matches(':popover-open')) popoverEl.showPopover();
+    open = true;
+    position();
+  }
+
+  export function hide() {
+    if (popoverEl?.matches(':popover-open')) popoverEl.hidePopover();
+  }
+
+  export function isHovered() {
+    return popoverEl?.matches(':hover') ?? false;
+  }
+
   /** @param {ToggleEvent} e */
   function onToggle(e) {
     open = e.newState === 'open';
@@ -125,15 +148,19 @@
 
 <div
   bind:this={popoverEl}
-  {id}
   popover="auto"
+  role="group"
   class="folio-preview"
   aria-label={page?.id}
   ontoggle={onToggle}
+  {onpointerenter}
+  {onpointerleave}
 >
   {#if page}
     <div class="fp-image">
-      <img src={imageUrl} alt={page.id} loading="eager" onload={position}>
+      {#key imageUrl}
+        <img src={imageUrl} alt={page.id} {...imageSize} onload={position}>
+      {/key}
     </div>
     <div class="fp-meta">
       <div class="fp-head">

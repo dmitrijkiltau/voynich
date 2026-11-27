@@ -1,7 +1,8 @@
 <script>
   import { tick } from 'svelte';
-  import { SvelteSet } from 'svelte/reactivity';
+  import { MediaQuery, SvelteSet } from 'svelte/reactivity';
   import { page } from '$app/state';
+  import { folioSlug } from '$lib/eva-utils.js';
   import { folioImageName } from './folio.data.js';
   import { SECTION_CLUSTERS, allPages, totals } from './folio-register.data.js';
   import { folioRegisterContent } from './folio-register.content.js';
@@ -80,7 +81,15 @@
   /** @type {HTMLElement | null} */
   let previewAnchor = $state(null);
   let previewOpen = $state(false);
-  const PREVIEW_ID = 'folio-preview';
+  /** @type {ReturnType<typeof FolioPreview> | undefined} */
+  let preview = $state();
+
+  /** Mouse-like pointers preview on hover and open the folio on click; touch previews on tap. */
+  const hoverable = new MediaQuery('(hover: hover) and (pointer: fine)', false);
+  /** Delay before a hovered chip takes over the preview, so passing over chips stays quiet. */
+  const SHOW_DELAY = 150;
+  /** Grace period for moving the pointer from the chip into the preview. */
+  const HIDE_DELAY = 200;
 
   $effect(() => {
     try { sessionStorage.setItem(STORAGE_COLLAPSED, JSON.stringify([...collapsed])); }
@@ -148,8 +157,8 @@
 
   /**
    * Expands the folio's cluster, scrolls its chip into view and opens the
-   * preview on it — by clicking the chip, so the native popover invoker logic
-   * (open, or re-anchor when already open) stays in one place.
+   * preview on it. Such a preview is pinned: the chip moving away from a resting
+   * pointer must not close it.
    * @param {string} id
    * @param {string} clusterId
    * @param {ScrollLogicalPosition} block
@@ -158,10 +167,13 @@
     collapsed.delete(clusterId);
     await tick();
     const chip = document.getElementById(chipDomId(id));
-    if (!chip) return;
+    const target = allPages.find(p => p.id === id);
+    if (!chip || !target) return;
     chip.scrollIntoView({ behavior: 'smooth', block });
     chip.focus({ preventScroll: true });
-    chip.click();
+    cancelTimers();
+    pinned = true;
+    await showPreview(target, chip);
   }
 
   /** @param {-1 | 1} dir */
@@ -187,18 +199,103 @@
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let showTimer;
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let hideTimer;
+  /** @type {string | null} Chip waiting for its show delay. */
+  let pendingId = null;
+  /** @type {string | null} Chip whose preview was open when a pointer went down on a chip. */
+  let openAtPointerDown = null;
+  let pinned = false;
+
+  function cancelShow() {
+    clearTimeout(showTimer);
+    pendingId = null;
+  }
+
+  function cancelHide() {
+    clearTimeout(hideTimer);
+  }
+
+  function cancelTimers() {
+    cancelShow();
+    cancelHide();
+  }
+
+  function scheduleHide() {
+    cancelHide();
+    hideTimer = setTimeout(() => preview?.hide(), HIDE_DELAY);
+  }
+
+  $effect(() => cancelTimers);
+
+  /** @param {RegisterPage} p @param {HTMLElement} anchor */
+  async function showPreview(p, anchor) {
+    previewPage = p;
+    previewAnchor = anchor;
+    await tick();
+    preview?.show();
+  }
+
   /**
-   * Chips are native invokers of the preview popover (toggle action). Clicking
-   * the open chip again closes it; clicking another chip while it is open
-   * cancels the native toggle and just re-anchors it with the new folio.
+   * Bound to pointer movement rather than entry: chips scrolling under a resting
+   * pointer must not take over the preview.
+   * @param {PointerEvent} e
+   * @param {RegisterPage} p
+   */
+  function hoverChip(e, p) {
+    if (!hoverable.current || e.pointerType === 'touch' || p.st === 'lacuna' || !matches(p)) return;
+    cancelHide();
+    pinned = false;
+    if (previewOpen && previewPage?.id === p.id) { cancelShow(); return; }
+    if (pendingId === p.id) return;
+    cancelShow();
+    pendingId = p.id;
+    const anchor = /** @type {HTMLElement} */ (e.currentTarget);
+    showTimer = setTimeout(() => {
+      pendingId = null;
+      showPreview(p, anchor);
+    }, SHOW_DELAY);
+  }
+
+  /** Pointer left a chip or the preview. @param {PointerEvent} e */
+  function leaveHover(e) {
+    if (!hoverable.current || e.pointerType === 'touch') return;
+    cancelShow();
+    if (!pinned) scheduleHide();
+  }
+
+  /** Keyboard focus previews like hover does. @param {FocusEvent} e @param {RegisterPage} p */
+  function focusChip(e, p) {
+    const chip = /** @type {HTMLElement} */ (e.currentTarget);
+    if (!hoverable.current || p.st === 'lacuna' || !chip.matches(':focus-visible')) return;
+    cancelTimers();
+    pinned = false;
+    showPreview(p, chip);
+  }
+
+  function blurChip() {
+    if (hoverable.current && !pinned && !preview?.isHovered()) scheduleHide();
+  }
+
+  /**
+   * With a hovering pointer the chip is a plain link to its folio. Otherwise the
+   * first activation opens the preview and a second one closes it; modified
+   * clicks keep their link behaviour.
    * @param {MouseEvent} e
    * @param {RegisterPage} p
    */
-  function openPreview(e, p) {
-    if (p.st === 'lacuna') return;
-    if (previewOpen && previewPage?.id !== p.id) e.preventDefault();
-    previewPage = p;
-    previewAnchor = /** @type {HTMLElement} */ (e.currentTarget);
+  function clickChip(e, p) {
+    cancelTimers();
+    const wasOpen = e.detail === 0
+      ? previewOpen && previewPage?.id === p.id
+      : openAtPointerDown === p.id;
+    openAtPointerDown = null;
+    if (hoverable.current || p.st === 'lacuna' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (wasOpen) preview?.hide();
+    else showPreview(p, /** @type {HTMLElement} */ (e.currentTarget));
   }
 
   /** @param {RegisterPage} p */
@@ -347,19 +444,24 @@
                         <span class="fr-roman">{pick(q.label, getLocale())}</span>
                         <span class="fr-fraction">{q.transcribed}/{q.analyzable}</span>
                       </div>
-                      <div class="fr-chips">
+                      <div class="fr-chips" data-sveltekit-preload-data="tap">
                         {#each q.pages as p (p.id)}
-                          <button
+                          {@const inactive = p.st === 'lacuna' || !matches(p)}
+                          <a
                             id={chipDomId(p.id)}
                             class="fr-chip fr-chip--{p.st}"
                             class:fr-chip--dimmed={!matches(p)}
                             class:fr-chip--current={previewOpen && previewPage?.id === p.id}
-                            disabled={p.st === 'lacuna' || !matches(p)}
-                            tabindex={p.st === 'lacuna' ? -1 : 0}
-                            title={chipTitle(p)}
-                            popovertarget={p.st === 'lacuna' ? undefined : PREVIEW_ID}
-                            aria-expanded={previewOpen && previewPage?.id === p.id}
-                            onclick={(e) => openPreview(e, p)}
+                            href={inactive ? undefined : link('/folio/' + folioSlug(p.id))}
+                            title={p.st === 'lacuna' ? chipTitle(p) : undefined}
+                            aria-label={p.st === 'lacuna' ? undefined : chipTitle(p)}
+                            aria-expanded={hoverable.current || inactive ? undefined : previewOpen && previewPage?.id === p.id}
+                            onpointerdown={() => { openAtPointerDown = previewOpen ? previewPage?.id ?? null : null; }}
+                            onpointermove={(e) => hoverChip(e, p)}
+                            onpointerleave={leaveHover}
+                            onfocus={(e) => focusChip(e, p)}
+                            onblur={blurChip}
+                            onclick={(e) => clickChip(e, p)}
                           >
                             {#if p.st !== 'lacuna'}
                               <span class="fr-chip-thumb">
@@ -376,7 +478,7 @@
                             {#if size === 'l' && p.taxon}
                               <span class="fr-chip-name">{p.taxon}</span>
                             {/if}
-                          </button>
+                          </a>
                         {/each}
                       </div>
                     </div>
@@ -396,7 +498,16 @@
       </div>
     {/if}
 
-    <FolioPreview id={PREVIEW_ID} page={previewPage} anchor={previewAnchor} bind:open={previewOpen} onStep={step} />
+    <!-- Step buttons only for touch: with hover, the popover would move away from the pointer. -->
+    <FolioPreview
+      bind:this={preview}
+      page={previewPage}
+      anchor={previewAnchor}
+      bind:open={previewOpen}
+      onStep={hoverable.current ? undefined : step}
+      onpointerenter={cancelTimers}
+      onpointerleave={leaveHover}
+    />
   </div>
 </Section>
 
@@ -895,6 +1006,7 @@
     min-width: 0;
     padding: 0;
     color: var(--dark-text-dim);
+    text-decoration: none;
     cursor: pointer;
     transition: transform var(--t-fast), box-shadow var(--t-fast), opacity var(--t-norm);
     border: 1px solid transparent;
@@ -913,16 +1025,16 @@
       transform: translateY(-3px);
     }
 
-    &:hover:not(:disabled) { transform: translateY(-3px); z-index: 1; }
+    &:any-link:hover { transform: translateY(-3px); z-index: 1; }
 
-    &:disabled { cursor: default; }
+    &:not(:any-link) { cursor: default; }
 
 
     &.fr-chip--confirmed {
       background: color-mix(in srgb, var(--gold) 18%, var(--dark-surface));
       border-color: color-mix(in srgb, var(--gold) 45%, transparent);
 
-      &:hover:not(:disabled) { box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 25%, transparent); }
+      &:any-link:hover { box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 25%, transparent); }
     }
 
     &.fr-chip--partial {
@@ -930,7 +1042,7 @@
       border-color: var(--dark-border);
       border-style: dashed;
 
-      &:hover:not(:disabled) { box-shadow: 0 2px 6px color-mix(in srgb, var(--dark-text) 12%, transparent); }
+      &:any-link:hover { box-shadow: 0 2px 6px color-mix(in srgb, var(--dark-text) 12%, transparent); }
     }
 
     &.fr-chip--none {
