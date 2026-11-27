@@ -5,15 +5,15 @@
  */
 export const FOLIO_DETAIL_CONTENT = {
   de: {
+    archiveNote:   'Hebräisches Lesemodell, archiviert: Es hat die Kontrolltests nicht bestanden. Diese Angaben sind kein Beleg.',
     scanLink:      '2014 Scan (Beinecke Digital Library) ↗',
     transcriptionLink: 'Transkription (Voynich.nu) ↗',
     sections: {
       baseData:      'Basisdaten',
       codicology:    'Kodikologie',
       transcribers:  'Transkriptoren',
-      rules:         'Regeln',
       iconographic:  'Ikonographische Analyse',
-      textSignals:   'Textsignale',
+      archive:       'Archiviertes Modell',
     },
     fields: {
       registerType:   'Register-Typ',
@@ -35,22 +35,20 @@ export const FOLIO_DETAIL_CONTENT = {
       illuType:       'Illustrationstyp',
       layout:         'Layout',
       signals:        'Signale',
-      register:       'Register',
-      leitterme:      'Leitterme',
-      imageText:      'Bild-Text',
+      rules:          'Regeln',
       plantMorph:     'Pflanzenmorphologie',
     },
   },
   en: {
+    archiveNote:   'Hebrew reading model, archived: it did not pass the control tests. This content is no evidence.',
     scanLink:      '2014 scan (Beinecke Digital Library) ↗',
     transcriptionLink: 'Transcription (Voynich.nu) ↗',
     sections: {
       baseData:      'Base data',
       codicology:    'Codicology',
       transcribers:  'Transcribers',
-      rules:         'Rules',
       iconographic:  'Iconographic analysis',
-      textSignals:   'Text signals',
+      archive:       'Archived model',
     },
     fields: {
       registerType:   'Register type',
@@ -72,9 +70,7 @@ export const FOLIO_DETAIL_CONTENT = {
       illuType:       'Illustration type',
       layout:         'Layout',
       signals:        'Signals',
-      register:       'Register',
-      leitterme:      'Key terms',
-      imageText:      'Image–text',
+      rules:          'Rules',
       plantMorph:     'Plant morphology',
     },
   },

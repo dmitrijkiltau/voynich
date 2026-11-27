@@ -1,9 +1,9 @@
 import { getFolioData, generateFolioMarkdown, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
-import { mergeAutoRuleEvidence } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { buildFolioArchive } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { error } from '@sveltejs/kit';
 
 /** @type {import('./$types').RequestHandler} */
-export function GET({ params }) {
+export function GET({ params, url }) {
 	const { slug } = params;
 	const canonicalSlug = expandFolioSlug(slug);
 	const data = getFolioData(canonicalSlug);
@@ -11,9 +11,10 @@ export function GET({ params }) {
 	if (!data) error(404, `Folio ${canonicalSlug} nicht gefunden`);
 
 	const folioId = slugToFolioId(canonicalSlug);
-	const iconographic = mergeAutoRuleEvidence(data.iconographic ?? {}, folioId);
+	// The archived model is part of the export only on request (?archive=1).
+	const archive = url.searchParams.get('archive') === '1' ? buildFolioArchive(data, folioId) : null;
 
-	const md = generateFolioMarkdown(folioId, { ...data, iconographic });
+	const md = generateFolioMarkdown(folioId, data, archive);
 
 	return new Response(md, {
 		headers: {

@@ -77,8 +77,6 @@
       }
     ],
     "petersenRef": null,
-    "pharmacology": "Nymphaea-Wurzelstock und Blüten als Kühlmittel, Schmerz- und Schlafdämpfer sowie zur Behandlung von Augenentzündungen eingesetzt (Dioskorides De Materia Medica IV.81; Hildegard von Bingen). Relevanz für ophthalmologisches Register: direkt.",
-    "signals": "shty (Trank), chokeos (Kelch); unterer Textblock (P.5–P.8) liegt links des CAULIS; Interweave-Befund",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -87,9 +85,6 @@
     "hasRedStructure": false,
     "textFreeZones": [],
     "layoutType": "vertical",
-    "rules": {
-      "R14": "Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt."
-    },
     "plantMorphology": {
       "radix": "Langer, gerader Rhizom, bedeckt mit Schuppen bzw. runden Stielnarben; am unteren Bildrand befindet sich ein kleines Rundfußmuster (nach Stolfi).",
       "caulis": "Einzelner, leicht gebogener Stiel, dunkel bemalt; Stumpf eines verlorenen Nebenastes auf halber Höhe (nach Stolfi).",
@@ -101,6 +96,13 @@
       ]
     },
     "layoutStructure": "Acht Paragraphen (P.1–P.8), jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt (Typ 1, horizontales Einfachsegment, kein Vertikal-Split). Der Zwischenkolophon in P.4 (sho.cholo.cheor.chodaiin=) teilt das Folio in zwei Blöcke: P.1–P.4 oben und P.5–P.8 unten. P.8 endet mit ={plant} (Kolophon-Marker ohne Inhaltssplit). Ein T-Klassen-Titel ist nicht vorhanden. FLOS-Zone oben (P.1–P.4), CAULIS/RADIX-Zone unten (P.5–P.8); FOLIUM bleibt textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R14": "Rhizom (Schuppen/Stielnarben, kleines Rundfußmuster nach Stolfi) textfrei, da keine Paragraphenzeile in der Wurzelzone liegt."
+    },
+    "signals": "shty (Trank), chokeos (Kelch); unterer Textblock (P.5–P.8) liegt links des CAULIS; Interweave-Befund",
+    "pharmacology": "Nymphaea-Wurzelstock und Blüten als Kühlmittel, Schmerz- und Schlafdämpfer sowie zur Behandlung von Augenentzündungen eingesetzt (Dioskorides De Materia Medica IV.81; Hildegard von Bingen). Relevanz für ophthalmologisches Register: direkt."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f002v_tr.txt",

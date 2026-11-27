@@ -53,8 +53,6 @@
       }
     ],
     "petersenRef": null,
-    "pharmacology": "Wurzel (Bardanenwurzel) als Diuretikum und Depurativum; entzündungshemmend; eingesetzt bei Hauterkrankungen, Leberbeschwerden und als Blutreinigungsmittel",
-    "signals": "aiicthy= T.16 (Hapax), ykeedar P.7 (Hapax, 3/3), tshokeody P.6 (2/3: H+C; F: tshoteody), sheol 2× P.7+P.15 (3/3), olsheol P.11, olsheor P.13, checkhey P.7, qokeor= P.5, okeol= P.9, okedam= P.15 (H+C; F: okedar=)",
     "confidenceStars": "3"
   },
   "iconographic": {
@@ -63,9 +61,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "irregular",
-    "rules": {
-      "R16": "Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition, konform mit dem Quire-D-Basismuster."
-    },
     "plantMorphology": {
       "radix": "Große, horizontal kriechende Rhizomwurzel, rötlich-braun, mit mehreren fingerartigen Ausläufern nach links und rechts.",
       "caulis": "Aufrechter, unverzweigter grüner Hauptstängel; in der oberen Hälfte mit kurzen Seitenzweigen, die Blütenköpfe tragen.",
@@ -74,6 +69,13 @@
       "coloring": "Stängel und Blätter dunkelgrün; Wurzel rötlich-braun; Blütenköpfe weißlich mit gelblichem Zentrum."
     },
     "layoutStructure": "Textblock im oberen Drittel des Folios (P.1–P.15 sowie T.16 als zentrierter Kolophontitel); Pflanzenillustration nimmt die unteren zwei Drittel ein; RADIX im textfreien unteren Seitenviertel."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Typ 1 (Horizontal-Mehrsegment): Zehn {plant}-Marker durchgehend in Zeilen-Endposition (Format X-{plant}), über zehn verschiedene Paragraphen verteilt; kein Marker in Anfangsposition, konform mit dem Quire-D-Basismuster."
+    },
+    "signals": "aiicthy= T.16 (Hapax), ykeedar P.7 (Hapax, 3/3), tshokeody P.6 (2/3: H+C; F: tshoteody), sheol 2× P.7+P.15 (3/3), olsheol P.11, olsheor P.13, checkhey P.7, qokeor= P.5, okeol= P.9, okedam= P.15 (H+C; F: okedar=)",
+    "pharmacology": "Wurzel (Bardanenwurzel) als Diuretikum und Depurativum; entzündungshemmend; eingesetzt bei Hauterkrankungen, Leberbeschwerden und als Blutreinigungsmittel"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f031r_tr.txt",

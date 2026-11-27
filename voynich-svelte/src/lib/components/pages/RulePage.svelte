@@ -9,7 +9,7 @@
 	import { grammarRulesContent } from '$lib/components/sections/grammar/grammar-rules.content.js';
 	import { parseSyntax, linkRuleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
 	import { RULE_BY_ID } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
-	import { folioSlug } from '$lib/eva-utils.js';
+	import { archivedFolioPath } from '$lib/eva-utils.js';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/**
@@ -66,7 +66,7 @@
 						<EvidenceGrid groups={data.evidenceRows} dark>
 							{#snippet card(group)}
 								<div class="ev-head">
-									<a class="ev-folio" href={link('/folio/' + folioSlug(group.folio))}>{group.folio}</a>
+									<a class="ev-folio" href={link(archivedFolioPath(group.folio))}>{group.folio}</a>
 									{#if group.rows.length > 1}<span class="ev-count">{group.rows.length}×</span>{/if}
 								</div>
 								{#if group.rows.length}

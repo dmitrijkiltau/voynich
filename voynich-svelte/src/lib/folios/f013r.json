@@ -45,8 +45,6 @@
     "botanicalId": "Inula helenium",
     "alternatives": [],
     "petersenRef": null,
-    "pharmacology": "Schleimlösend, Expektorans; Atemwegserkrankungen (Bronchitis, chronischer Husten); antimikrobiell durch Inulin und Alantolacton",
-    "signals": "torshor P.1 (Corpus-Erstbeleg, 3/3 Transkriptoren); pchy-Komposita 4× (opchy, qopchy×2, dpchy): Atemweg-Dichte; shol×2 P.1; {plant}×3 (P.7–P.9); Doppelkolophon: otchor= P.4, okorory= P.10",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -58,9 +56,6 @@
       "folia"
     ],
     "layoutType": "vertical",
-    "rules": {
-      "R16": "Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang): Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens."
-    },
     "plantMorphology": {
       "radix": "Große, rund-ovale Hauptknolle (Terracotta/Orange-Rot) mit lateralen Ausläufern und abstehenden Faserwurzeln; textfrei.",
       "caulis": "Aufrechter, schlanker Hauptstängel (graugrün), aus der Knolle aufsteigend; bilateral-gegenständige Blattstellung entlang des Stängels.",
@@ -74,6 +69,13 @@
       ]
     },
     "layoutStructure": "Text belegt den oberen Foliobereich (P.1–P.10), Pflanzenbild die untere Foliozone (ca. zwei Drittel). Paragraphen P.1–P.6 liegen ohne {plant}-Marker über der Pflanzendarstellung; P.7–P.9 enthalten je einen {plant}-Marker an der Grenzzone zur FOLIA/CAULIS-Region. P.1–P.6 = obere Textzone (FLOS-Ebene); P.7–P.9 mit {plant}-Markern = FOLIA/CAULIS-Übergang; Zwischenkolophon P.4 (otchor=); Schlusskolophon P.10 (okorory=)."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Drei {plant}-Marker (P.7, P.8, P.9) auf annähernd gleicher Vertikalhöhe (FOLIA/CAULIS-Übergang): Typ 1 (Horizontal-Dreisegment); alle drei 3/3 Transkriptoren-Konsens."
+    },
+    "signals": "torshor P.1 (Corpus-Erstbeleg, 3/3 Transkriptoren); pchy-Komposita 4× (opchy, qopchy×2, dpchy): Atemweg-Dichte; shol×2 P.1; {plant}×3 (P.7–P.9); Doppelkolophon: otchor= P.4, okorory= P.10",
+    "pharmacology": "Schleimlösend, Expektorans; Atemwegserkrankungen (Bronchitis, chronischer Husten); antimikrobiell durch Inulin und Alantolacton"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f013r_tr.txt",

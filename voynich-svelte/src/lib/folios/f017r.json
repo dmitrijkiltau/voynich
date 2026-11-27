@@ -48,8 +48,6 @@
       }
     ],
     "petersenRef": null,
-    "pharmacology": "Augenwasser, Wundbehandlung, entzündungshemmend",
-    "signals": "3 =-Kolophone P.3+P.6+P.12 (Corpus-Rekord für ein Folio); chor 2× (P.3+P.5); opchordy P.7; 9 qo-Formen in Spr. A (R33); supramarginale Inschrift (fremde Hand, vermutl. Latein); augenförmige rote Einschlüsse in der RADIX (Stolfi: »two eye-like gaps in the roots«)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -58,10 +56,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "horizontal-multi",
-    "rules": {
-      "R16": "P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.",
-      "R33": "9 qo-Formen im Spr.-A-Text (Quire C, emergierend): qodam P.3; qodar+qodcthy P.2; qody P.5; qofcho+qokcheor P.6; qokchy P.7; qokol+qor P.4."
-    },
     "plantMorphology": {
       "radix": "Dünne, strahlenförmig ausfasernde Wurzeln in rötlichbrauner Farbe; zwei diamantförmige, rot umrandete augenartige Einschlüsse im Wurzelbereich.",
       "caulis": "Einzelner gerader grüner Hauptstamm, der sich im oberen Drittel in drei Blütenstiele verzweigt.",
@@ -70,6 +64,14 @@
       "coloring": "Blätter und Stängel grün; Blütenköpfe dunkelblau bis schwarzviolett mit hellem Außenkranz; Wurzel rötlichbraun."
     },
     "layoutStructure": "Drei Vollzeilenblöcke (P.1–P.3) im oberen Seitenbereich; P.4–P.12 folgen dem Pflanzenkontour, primär in der linken Seitenhälfte, mit {plant}-Markern an Stängel- und Blattniveaus; RADIX vollständig textfrei im unteren Seitenbereich."
+  },
+  "archive": {
+    "rules": {
+      "R16": "P.7 trägt drei {plant}-Marker auf annähernd gleicher Zeilenhöhe (Typ 1, Horizontal-Dreisegment): ksheo.qokchy.choldshy.!zepchy-{plant}ds{&S}!a-{plant}opchordy-{plant}; 4/4 Transkriptoren-Konsens.",
+      "R33": "9 qo-Formen im Spr.-A-Text (Quire C, emergierend): qodam P.3; qodar+qodcthy P.2; qody P.5; qofcho+qokcheor P.6; qokchy P.7; qokol+qor P.4."
+    },
+    "signals": "3 =-Kolophone P.3+P.6+P.12 (Corpus-Rekord für ein Folio); chor 2× (P.3+P.5); opchordy P.7; 9 qo-Formen in Spr. A (R33); supramarginale Inschrift (fremde Hand, vermutl. Latein); augenförmige rote Einschlüsse in der RADIX (Stolfi: »two eye-like gaps in the roots«)",
+    "pharmacology": "Augenwasser, Wundbehandlung, entzündungshemmend"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f017r_tr.txt",

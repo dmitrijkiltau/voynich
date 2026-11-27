@@ -57,7 +57,6 @@
       }
     ],
     "petersenRef": "Thistle",
-    "pharmacology": "Blattgemüse: verdauungsfördernd; mild beruhigend/schlaffördernd (Lactuca-Lesart) bzw. leberwirksam (Cichorium-Lesart)",
     "confidenceStars": 2
   },
   "iconographic": {
@@ -68,9 +67,6 @@
       "caulis"
     ],
     "layoutType": "horizontal-multi",
-    "rules": {
-      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): P.6 trägt zwei {plant}-Marker auf verschiedenen Höhen: ytey-{plant}chkchod- (Zeile 1) und {plant}ypchedpy… (Zeile 2); je ein Marker pro Blatthöhe der Folgezeilen. H/C/F/G einig."
-    },
     "illustrationType": "Eine ganzseitige Einzelpflanze mit aufrechtem Zentralstamm; der Text ist auf mehreren Höhen zwischen die bilateral gestellten Blätter eingeschoben.",
     "plantMorphology": {
       "radix": "Braune, sich nach unten verjüngende Pfahlwurzel, die nahe der Spitze in zwei bis drei feine gegabelte Würzelchen ausläuft.",
@@ -84,6 +80,12 @@
       ]
     },
     "layoutStructure": "Elf Paragraphen (P.1–P.11) laufen die Seite hinab und werden jeweils durch einen {plant}-Marker unterbrochen; der Text steht dadurch auf jeder Höhe neben einem anderen Blattpaar. P.6 trägt zwei {plant}-Marker auf zwei aufeinanderfolgenden Bildzeilen, P.11 schließt paragraphenfinal mit ={plant}."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): P.6 trägt zwei {plant}-Marker auf verschiedenen Höhen: ytey-{plant}chkchod- (Zeile 1) und {plant}ypchedpy… (Zeile 2); je ein Marker pro Blatthöhe der Folgezeilen. H/C/F/G einig."
+    },
+    "pharmacology": "Blattgemüse: verdauungsfördernd; mild beruhigend/schlaffördernd (Lactuca-Lesart) bzw. leberwirksam (Cichorium-Lesart)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f041r_tr.txt",

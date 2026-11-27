@@ -8,7 +8,7 @@
 import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
-import { deriveParagraphInfo, tokenSigners, boundaryFlags, folioSortId } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, tokenSigners, boundaryFlags, folioSortId, compareRuleIds } from '$lib/eva-utils.js';
 import { stripPrefixes, checkR41, classifyR41Prefix, BANK_CLUSTERS } from '../home/gibberish.utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
@@ -701,7 +701,7 @@ export const R8_AUGE_TOKENS = new Set(
 // ── Token-derived rule evidence ──────────────────────────────────────────────
 // ruleId → folioId → noteText, built from each rule's diagnostic `tokens` array ×
 // TOKEN_INDEX (majority-agreed occurrences only, same threshold as getRuleMeta).
-// Third evidence tier after manual iconographic.rules notes and AUTO_RULE_EVIDENCE —
+// Third evidence tier after manual archive.rules notes and AUTO_RULE_EVIDENCE —
 // merged by getRuleEvidenceFromFolios (rule pages) and mergeAutoRuleEvidence (folio
 // page / API / markdown export) so both sides of the folio↔rule relation stay in sync.
 export const TOKEN_RULE_EVIDENCE = /** @type {Record<string, Record<string, string>>} */ ({});
@@ -724,12 +724,12 @@ for (const rule of _RAW_RULES) {
 
 // ── Rule folio index ─────────────────────────────────────────────────────────
 
-/** Maps rule ID → folio IDs that explicitly cite it in iconographic.rules */
+/** Maps rule ID → folio IDs that explicitly cite it in archive.rules */
 export const RULE_FOLIO_INDEX = /** @type {Record<string, string[]>} */ ({});
 for (const mod of Object.values(_folioModules)) {
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const folio = /** @type {string} */ (data.folio);
-	for (const ruleId of Object.keys(data.iconographic?.rules ?? {})) {
+	for (const ruleId of Object.keys(data.archive?.rules ?? {})) {
 		(RULE_FOLIO_INDEX[ruleId] ??= []).push(folio);
 	}
 }
@@ -744,7 +744,7 @@ for (const [ruleId, folioMap] of Object.entries(AUTO_RULE_EVIDENCE)) {
 
 /**
  * Collects per-folio evidence snippets for a rule, sourced from (in priority order):
- * 1. each folio's manually-authored `iconographic.rules[ruleId]` note — folio-authored
+ * 1. each folio's manually-authored `archive.rules[ruleId]` note — folio-authored
  *    replacement for the legacy `notes` field in grammar-rules.data.js;
  * 2. `AUTO_RULE_EVIDENCE[ruleId]`, built from rule-specific structural pattern detection
  *    during the folio traversal above (R11, R15, R19, ...);
@@ -760,7 +760,7 @@ export function getRuleEvidenceFromFolios(ruleId) {
 	const out = [];
 	for (const mod of Object.values(_folioModules)) {
 		const data = /** @type {any} */ (mod.default ?? mod);
-		const note = data.iconographic?.rules?.[ruleId];
+		const note = data.archive?.rules?.[ruleId];
 		if (note === undefined) continue;
 		out.push({ folio: /** @type {string} */ (data.folio), note: note || '' });
 	}
@@ -777,27 +777,30 @@ export function getRuleEvidenceFromFolios(ruleId) {
 }
 
 /**
- * Merges auto-derived rule evidence into a folio's `iconographic.rules` (manual entries
- * always win, then AUTO_RULE_EVIDENCE generators, then TOKEN_RULE_EVIDENCE — same
- * priority as getRuleEvidenceFromFolios). Returns a new object when evidence was added;
- * returns `iconographic` unchanged otherwise — never mutates the input, since callers
- * may hold a reference to a cached, eagerly-imported JSON module shared across requests.
- * @param {any} iconographic
+ * A folio's `archive` object (the fields of the archived Hebrew reading model) with the
+ * auto-derived rule evidence merged into `archive.rules`. Manual entries always win, then
+ * the AUTO_RULE_EVIDENCE generators, then TOKEN_RULE_EVIDENCE (same priority as
+ * getRuleEvidenceFromFolios); rules are returned in rule order. Returns null when the folio
+ * has nothing archived. Never mutates the input, which may be a cached, eagerly imported
+ * JSON module shared across requests.
+ * @param {any} data folio JSON
  * @param {string} folioId short folio id as stored in a folio JSON's own `folio` field, e.g. "f5v"
- * @returns {any}
+ * @returns {Record<string, any> | null}
  */
-export function mergeAutoRuleEvidence(iconographic, folioId) {
-	if (!iconographic) return iconographic;
-	let rules = iconographic.rules;
+export function buildFolioArchive(data, folioId) {
+	/** @type {Record<string, string>} */
+	const rules = { ...data?.archive?.rules };
 	for (const source of [AUTO_RULE_EVIDENCE, TOKEN_RULE_EVIDENCE]) {
 		for (const [ruleId, folios] of Object.entries(source)) {
 			const note = folios[folioId];
-			if (note && !rules?.[ruleId]) {
-				rules = { ...rules, [ruleId]: note };
-			}
+			if (note && !rules[ruleId]) rules[ruleId] = note;
 		}
 	}
-	return rules === iconographic.rules ? iconographic : { ...iconographic, rules };
+	const archive = { ...data?.archive };
+	if (Object.keys(rules).length) {
+		archive.rules = Object.fromEntries(Object.entries(rules).sort(([a], [b]) => compareRuleIds(a, b)));
+	}
+	return Object.keys(archive).length ? archive : null;
 }
 
 /**
@@ -879,7 +882,7 @@ export function citedFoliosFromNotes(notes) {
 
 /**
  * Dev-only drift check: compares the folios cited in `notes` against the
- * mechanically computed `folioIds` (token index + iconographic.rules tags).
+ * mechanically computed `folioIds` (token index + archive.rules tags).
  * Only meaningful for rules with a `tokens` array — for untokenized rules,
  * `folioIds` depends on the audit state of the folio JSONs and may legitimately
  * lag behind hand-curated `notes` (see README above).

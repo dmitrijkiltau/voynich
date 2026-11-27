@@ -44,7 +44,7 @@
     "botanicalId": "Campanula sp.",
     "alternatives": [
       {
-        "taxon": "Gentiana sp. (interne Rückwärtstest-Hypothese, Scheol-Blässe-Formel P.11)"
+        "taxon": "Gentiana sp."
       },
       {
         "taxon": "Rapunculus"
@@ -54,8 +54,6 @@
       }
     ],
     "petersenRef": "Campanula, Rapunculus, Convolvulus orectus? (Plant 62); ELV Grolier Club: Malva?",
-    "pharmacology": "Bitteres Diagnostikum, Blässe-/Todesregister (Schlusskolophon ol.sho.chy=, Rückwärtstest Typ II Gentiana)",
-    "signals": "kcheodaiin Erstbeleg P.1 (4/4 Konsens, Zweitbeleg ausschließlich f113r); shal Erstbeleg P.6 (3/4 H/C/F, 51 Korpusbelege auf zahlreichen Folios; breite R43-Basis); dchcthy Erstbeleg P.6 (Folio-exklusiv, 4/4 Konsens, d-Relativform zu chcthy); otshchor Erstbeleg P.7 (Folio-exklusiv, 4/4 Konsens); cphos Minderheitslesart C in P.7 (Mehrheit H/F/U: cphor); R58 bestätigt P.9 (otchol.daiin.daiin.ctho.daiin.qotaiin, H/C/F/U-Konsens); Paragraphenzählung springt P.7→P.9 (kein P.8 in der Transkription); C-Layer-Totalausfall in P.9 (Platzhalterzeile %%%); P.9a als eingeschobener Zusatzparagraph",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -64,9 +62,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "irregular",
-    "rules": {
-      "R16": "P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe: Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4)."
-    },
     "plantMorphology": {
       "radix": "Zweifarbige Pfahlwurzel: oberer Wurzelansatz orange-terrakottafarben, darunter olivgrün mit feiner vertikaler Faserzeichnung; mehrere dünne Nebenwurzeln zweigen seitlich ab.",
       "caulis": "Schlanker, hellgrüner Stängel, glatt, im oberen Bereich ohne sichtbare Verzweigungsknoten.",
@@ -75,6 +70,14 @@
       "coloring": "Blau (Blüten), Grün (Stängel, Blätter, unterer Wurzelteil), Orange-Terrakotta (oberer Wurzelansatz)."
     },
     "layoutStructure": "Zweiblock-Layout im oberen Seitendrittel (Block 1: P.1–P.6, Block 2: P.7–P.11); rechtsseitiger Spaltenumbruch durch die erste und dritte Blüte, die jeweils in die rechte Textspalte hineinragen; P.6 als kurze Schlusszeile mit terminalem Kolophon-{plant} trennt die beiden Blöcke; Wurzel- und Blattzone im unteren Seitendrittel vollständig textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R16": "P.9 (otaiin-{plant}otchy.d-{plant}shar-), P.9a (cthaiin-{plant}daiin-{plant}) und P.10 (da-{plant}ar-{plant}) tragen je zwei {plant}-Marker auf annähernd gleicher Zeilenhöhe: Typ 1 (Horizontal-Dreisegment); Konsens variiert (P.9: 3/4 F/H/U, P.9a: 4/4, P.10: 2–4/4)."
+    },
+    "signals": "kcheodaiin Erstbeleg P.1 (4/4 Konsens, Zweitbeleg ausschließlich f113r); shal Erstbeleg P.6 (3/4 H/C/F, 51 Korpusbelege auf zahlreichen Folios; breite R43-Basis); dchcthy Erstbeleg P.6 (Folio-exklusiv, 4/4 Konsens, d-Relativform zu chcthy); otshchor Erstbeleg P.7 (Folio-exklusiv, 4/4 Konsens); cphos Minderheitslesart C in P.7 (Mehrheit H/F/U: cphor); R58 bestätigt P.9 (otchol.daiin.daiin.ctho.daiin.qotaiin, H/C/F/U-Konsens); Paragraphenzählung springt P.7→P.9 (kein P.8 in der Transkription); C-Layer-Totalausfall in P.9 (Platzhalterzeile %%%); P.9a als eingeschobener Zusatzparagraph",
+    "pharmacology": "Bitteres Diagnostikum, Blässe-/Todesregister (Schlusskolophon ol.sho.chy=, Rückwärtstest Typ II Gentiana)",
+    "taxonNote": "Gentiana sp. (interne Rückwärtstest-Hypothese, Scheol-Blässe-Formel P.11)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f032v_tr.txt",

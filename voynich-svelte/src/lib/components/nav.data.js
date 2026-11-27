@@ -54,6 +54,7 @@ const NAV_TREE_RAW = [
 			{ labelKey: 'nav.validation-segmentation-grammar', href: '/archive/validation?check=segmentation-grammar' },
 		],
 	},
+	{ labelKey: 'nav.archive-system', href: '/archive/system', archived: true },
 	{ labelKey: 'nav.archive', href: '/archive' },
 ];
 
@@ -111,7 +112,8 @@ const ARCHIVED_HREFS = [...NAV_TREE_RAW.filter((item) => item.archived).map((ite
 
 /**
  * True when the pathname belongs to the archived Hebrew reading model, in either locale:
- * archive hub, translator, lexicon and lexeme pages, grammar and rule pages, methodology.
+ * archive hub, translator, lexicon and lexeme pages, grammar and rule pages, methodology,
+ * validations and system document.
  * Drives the robots noindex meta (SeoLinks) and the archive notice.
  * @param {string} pathname e.g. "/de/lexikon/koldm"
  * @returns {boolean}

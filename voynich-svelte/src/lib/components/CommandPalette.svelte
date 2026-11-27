@@ -1,6 +1,8 @@
 <script>
 	import { FOLIO_PAGES, LEXICON, RULES } from '$lib';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import { isArchivedPath } from '$lib/components/nav.data.js';
 	import { tt, link } from '$lib/i18n/locale.svelte.js';
 
 	/**
@@ -13,6 +15,8 @@
 	let { open = $bindable(false), variant = 'modal', placeholder = undefined } = $props();
 
 	const inline = $derived(variant === 'inline');
+	// Lexicon and rules belong to the archived model: searchable on its pages only.
+	const archived = $derived(isArchivedPath(page.url.pathname));
 	const popId = 'cmdk-results-' + Math.random().toString(36).slice(2);
 
 	let query = $state('');
@@ -34,7 +38,7 @@
 	);
 
 	const lexResults = $derived(
-		query.trim()
+		archived && query.trim()
 			? LEXICON
 				.filter(e => {
 					const q = query.trim().toLowerCase();
@@ -47,7 +51,7 @@
 	);
 
 	const ruleResults = $derived(
-		query.trim()
+		archived && query.trim()
 			? RULES
 				.filter(r => {
 					const q = query.trim().toLowerCase();
@@ -156,7 +160,7 @@
 		<input
 			class="palette-input"
 			type="text"
-			placeholder={placeholder ?? tt('palette.placeholder')}
+			placeholder={placeholder ?? tt(archived ? 'palette.placeholder.archive' : 'palette.placeholder')}
 			onkeydown={onKeydown}
 			oninput={onInput}
 			bind:this={inputEl}

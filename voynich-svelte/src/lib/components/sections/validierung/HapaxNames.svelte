@@ -8,20 +8,18 @@
 
 	/**
 	 * Gallery of the name candidates (hapaxes in labels and at paragraph starts)
-	 * set in the Voynich glyph font; each tile opens its folio. A gold rim marks
-	 * words that are lexicon entries, i.e. carry a single unverifiable Hebrew reading.
+	 * set in the Voynich glyph font; each tile opens its folio.
 	 *
 	 * @type {{
 	 *   rows: NameRow[],
-	 *   lexicon: Set<string>,
 	 *   text: {
 	 *     intro: string, kindLabel: string, kinds: { all: string, label: string, start: string },
 	 *     count: (shown: number, total: number) => string, more: string, empty: string,
-	 *     lexiconNote: string, open: (folio: string) => string,
+	 *     open: (folio: string) => string,
 	 *   },
 	 * }}
 	 */
-	let { rows, lexicon, text } = $props();
+	let { rows, text } = $props();
 
 	const PAGE = 60;
 	const KINDS = /** @type {const} */ (['all', 'label', 'start']);
@@ -48,7 +46,7 @@
 			onclick={() => select(key)}>{text.kinds[key]}</Button>
 	{/each}
 </div>
-<p class="hn-note">{text.count(visible.length, filtered.length)} · {text.lexiconNote}</p>
+<p class="hn-note">{text.count(visible.length, filtered.length)}</p>
 
 {#if !filtered.length}
 	<p class="hn-note">{text.empty}</p>
@@ -56,7 +54,7 @@
 	<ul class="hn-grid">
 		{#each visible as r (r.folio + '/' + r.locus + '/' + r.eva)}
 			<li>
-				<a class="hn-tile" class:hn-tile--lexicon={lexicon.has(r.eva)} href={link('/folio/' + folioSlug(r.folio))} title={text.open(r.folio)}>
+				<a class="hn-tile" href={link('/folio/' + folioSlug(r.folio))} title={text.open(r.folio)}>
 					<VoynichWord eva={r.eva} size="lg" showEva />
 					<span class="hn-where">{r.folio} · {r.locus}</span>
 				</a>
@@ -113,11 +111,6 @@
 			border-color: var(--gold);
 			background: var(--glass-xl);
 			outline: none;
-		}
-
-		&.hn-tile--lexicon {
-			border-color: color-mix(in srgb, var(--gold) 70%, var(--border));
-			box-shadow: inset 3px 0 0 var(--gold);
 		}
 	}
 

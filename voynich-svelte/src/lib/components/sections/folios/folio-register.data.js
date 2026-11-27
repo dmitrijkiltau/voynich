@@ -43,7 +43,6 @@ const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X',
                'XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
 
 export const ST_LABEL = /** @type {Record<string,string>} */ ({
-  done:      'übersetzt',
   confirmed: 'analysiert',
   partial:   'transkribiert',
   none:      'ausstehend',
@@ -70,11 +69,10 @@ function registerPage(pageId) {
 
 export const quires = FOLIO_PAGES.map((q, i) => {
   const pages      = q.pages.map(registerPage);
-  const done       = pages.filter(p => p.st === 'done').length;
   const confirmed  = pages.filter(p => p.st === 'confirmed').length;
   const partial    = pages.filter(p => p.st === 'partial').length;
   const lacuna     = pages.filter(p => p.st === 'lacuna').length;
-  const transcribed = done + confirmed + partial;
+  const transcribed = confirmed + partial;
   const total      = pages.length;
   const analyzable = total - lacuna;
   return {
@@ -82,8 +80,7 @@ export const quires = FOLIO_PAGES.map((q, i) => {
     hue:      SECTION_HUE[q.q]   ?? 'none',
     glyph:    SECTION_GLYPH[q.q] ?? '',
     roman:    ROMAN[i],
-    pages, done, confirmed, partial, transcribed, lacuna, total, analyzable,
-    pctDone:      analyzable ? (done      / analyzable) * 100 : 0,
+    pages, confirmed, partial, transcribed, lacuna, total, analyzable,
     pctConfirmed: analyzable ? (confirmed / analyzable) * 100 : 0,
     pctPartial:   analyzable ? (partial   / analyzable) * 100 : 0,
   };
@@ -91,26 +88,23 @@ export const quires = FOLIO_PAGES.map((q, i) => {
 
 export const totals = (() => {
   const totalPages      = quires.reduce((s, q) => s + q.total,      0);
-  const totalDone       = quires.reduce((s, q) => s + q.done,       0);
   const totalConfirmed  = quires.reduce((s, q) => s + q.confirmed,  0);
   const totalPartial    = quires.reduce((s, q) => s + q.partial,    0);
   const totalTranscribed = quires.reduce((s, q) => s + q.transcribed, 0);
   const totalLacuna     = quires.reduce((s, q) => s + q.lacuna,     0);
   const totalAnalyzable = totalPages - totalLacuna;
-  const totalNone       = totalTranscribed - totalDone - totalConfirmed;
+  const totalNone       = totalTranscribed - totalConfirmed;
   return {
     totalPages,
-    totalDone,
     totalConfirmed,
     totalPartial,
     totalTranscribed,
     totalLacuna,
     totalAnalyzable,
     totalNone,
-    pctDone:      (totalDone      / totalAnalyzable) * 100,
     pctConfirmed: (totalConfirmed / totalAnalyzable) * 100,
     pctPartial:   (totalPartial   / totalAnalyzable) * 100,
-    pctAnalyzed:  ((totalDone + totalConfirmed) / totalAnalyzable) * 100,
+    pctAnalyzed:  (totalConfirmed / totalAnalyzable) * 100,
   };
 })();
 
@@ -121,7 +115,7 @@ export const allPages = quires.flatMap(q => q.pages);
 export const LANGUAGE_TOTALS = Object.fromEntries(
   /** @type {const} */ (['A', 'B']).map(lang => {
     const pages = allPages.filter(p => p.lang === lang);
-    return [lang, { total: pages.length, analyzed: pages.filter(p => p.st === 'done' || p.st === 'confirmed').length }];
+    return [lang, { total: pages.length, analyzed: pages.filter(p => p.st === 'confirmed').length }];
   })
 );
 
@@ -144,7 +138,6 @@ export const SECTION_CLUSTERS = [
     return match ? [match] : [];
   });
   const pages = memberQuires.flatMap(q => q.pages);
-  const done      = pages.filter(p => p.st === 'done').length;
   const confirmed = pages.filter(p => p.st === 'confirmed').length;
   const partial   = pages.filter(p => p.st === 'partial').length;
   const lacuna    = pages.filter(p => p.st === 'lacuna').length;
@@ -153,13 +146,11 @@ export const SECTION_CLUSTERS = [
     ...cluster,
     quires: memberQuires,
     pages,
-    done,
     confirmed,
     partial,
     lacuna,
     analyzable,
-    transcribed: done + confirmed + partial,
-    pctDone:      analyzable ? (done      / analyzable) * 100 : 0,
+    transcribed: confirmed + partial,
     pctConfirmed: analyzable ? (confirmed / analyzable) * 100 : 0,
     pctPartial:   analyzable ? (partial   / analyzable) * 100 : 0,
   };

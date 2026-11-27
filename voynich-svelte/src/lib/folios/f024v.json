@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Physalis-Typ, indet. (Plant 45)",
-    "pharmacology": "Pharmakologische Indikation abhängig von botanischer Bestimmung; token-semantischer Befund deutet auf ophthalmologischen Kontext (otaiir, olom)",
-    "signals": "Quire-Abschlusszeichen \"39\" am unteren Seitenrand (lateinische Ordinalabkürzung für III = Quire C, letztes Folio); ot-Dreikette P.2: otol+otaiir+otchos (4/4 Konsens; R50-Struktur); otaiir P.2 (4/4 Konsens; Corpus-Erstbeleg); otchos P.2 (4/4 Konsens; Corpus-Erstbeleg); olom P.7 (4/4 Konsens; Corpus-Erstbeleg); oro= P.5 (4/4 Konsens; R55-Beleg: or-Palindrom in Kolophon-Position); sho.sho P.14 (4/4 Konsens; R56-Beleg); cheekdam P.14 (2/4 H+F; C+U lesen cheeodam); odaiim= P.16 (4/4 Konsens; Corpus-Einzelbeleg; Quire-C-Schlusskolophon; R57-Kandidat ex v8.1)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -64,11 +62,6 @@
       "folia"
     ],
     "layoutType": "vertical",
-    "rules": {
-      "R50": "P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens): strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50.",
-      "R55": "P.5 oro= (4/4 Konsens): or-Palindrom in unmittelbarer Kolophon-Finalposition; R55-Beleg.",
-      "R56": "P.14 sho.sho (4/4 Konsens, Positionen 3 und 4): direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg."
-    },
     "plantMorphology": {
       "radix": "Büscheliges Wurzelsystem mit mehreren fingerförmigen Einzelwurzeln; orange-terrakottafarben; vollständig textfrei.",
       "caulis": "Aufrechter Hauptstamm mit mehreren Seitenästen; hell-beige bis bräunlich.",
@@ -77,6 +70,15 @@
       "coloring": "Kronblätter tiefblau/violett; Kelch weißlich; kugelige Strukturen mittelgrün; Stämme hell-beige; Wurzeln orange-terrakotta."
     },
     "layoutStructure": "Textblock unilateral-links (P.1–P.16) im oberen linken Seitenbereich; Pflanzenillustration rechtsseitig; FLOS-Zone (Blüten) oben mit begleitendem Textblock P.1–P.7; kugelige Strukturzone (mittlerer CAULIS-Bereich) mit begleitendem Text P.8–P.15; RADIX im textfreien unteren Seitenbereich."
+  },
+  "archive": {
+    "rules": {
+      "R50": "P.2 ot-Dreikette otol+otaiir+otchos (4/4 Konsens): strukturelle Dreifach-ot-Intensivierung; Beleg für die v7.2-Erweiterung von R50.",
+      "R55": "P.5 oro= (4/4 Konsens): or-Palindrom in unmittelbarer Kolophon-Finalposition; R55-Beleg.",
+      "R56": "P.14 sho.sho (4/4 Konsens, Positionen 3 und 4): direkte Wortwiederholung ohne Brückenpartikel; R56-Beleg."
+    },
+    "signals": "Quire-Abschlusszeichen \"39\" am unteren Seitenrand (lateinische Ordinalabkürzung für III = Quire C, letztes Folio); ot-Dreikette P.2: otol+otaiir+otchos (4/4 Konsens; R50-Struktur); otaiir P.2 (4/4 Konsens; Corpus-Erstbeleg); otchos P.2 (4/4 Konsens; Corpus-Erstbeleg); olom P.7 (4/4 Konsens; Corpus-Erstbeleg); oro= P.5 (4/4 Konsens; R55-Beleg: or-Palindrom in Kolophon-Position); sho.sho P.14 (4/4 Konsens; R56-Beleg); cheekdam P.14 (2/4 H+F; C+U lesen cheeodam); odaiim= P.16 (4/4 Konsens; Corpus-Einzelbeleg; Quire-C-Schlusskolophon; R57-Kandidat ex v8.1)",
+    "pharmacology": "Pharmakologische Indikation abhängig von botanischer Bestimmung; token-semantischer Befund deutet auf ophthalmologischen Kontext (otaiir, olom)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f024v_tr.txt",

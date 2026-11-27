@@ -62,7 +62,6 @@
       }
     ],
     "petersenRef": "Antemum Gnaphalium",
-    "pharmacology": "Fieber- und Kopfschmerzmittel, Frauenheilkunde",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -88,6 +87,9 @@
       ]
     },
     "layoutStructure": "Drei durch Leerzeilen getrennte Textblöcke im oberen Seitendrittel (P.1–P.6, P.7–P.9, P.10–P.14), jeder mit kurzer Schlusszeile. Die Pflanze steht geschlossen darunter und wird von keiner Textzeile durchsetzt."
+  },
+  "archive": {
+    "pharmacology": "Fieber- und Kopfschmerzmittel, Frauenheilkunde"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f043r_tr.txt",

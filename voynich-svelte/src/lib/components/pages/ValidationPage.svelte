@@ -51,10 +51,10 @@
 	/**
 	 * Reference audits without a runtime verdict: their lead figure and the open
 	 * problem they address.
-	 * @type {Record<string, { op: string, headline: { value: string, label: string } }>}
+	 * @type {Record<string, { op?: string, headline: { value: string, label: string } }>}
 	 */
 	const REFERENCE = {
-		'word-length': { op: 'OP1', headline: WORD_LENGTH_CONTENT.headline[0] },
+		'word-length': { headline: WORD_LENGTH_CONTENT.headline[0] },
 		'slot-grammar': { op: 'OP2', headline: SLOT_GRAMMAR_CONTENT.headline[0] },
 		'entropy': { op: 'OP3', headline: ENTROPY_CONTENT.headline[0] },
 	};
@@ -110,7 +110,7 @@
 			return { level: 'neutral', label: `${edge}`, value: edge, display: `${edge}`, source: 'data' };
 		},
 		...Object.fromEntries(Object.entries(REFERENCE).map(([id, r]) => [
-			id, () => /** @type {ValidationStatus} */ ({ level: 'neutral', label: r.op, display: r.headline.value, source: 'reference' }),
+			id, () => /** @type {ValidationStatus} */ ({ level: 'neutral', label: r.op ?? tt('val.status.reference'), display: r.headline.value, source: 'reference' }),
 		])),
 		'hapax': () => {
 			const hapaxShare = /** @type {number} */ (MODELS[0].values.hapax);
@@ -283,9 +283,9 @@
 	{:else}
 		<div class="val-overview">
 			<p class="val-intro">{tt(archive ? 'val.overview.intro.archive' : 'val.overview.intro')}</p>
-			<p class="val-intro">
-				<a href={link(archive ? '/validation' : '/archive/validation')}>{tt(archive ? 'val.overview.toManuscript' : 'val.overview.toArchive')}</a>
-			</p>
+			{#if archive}
+				<p class="val-intro"><a href={link('/validation')}>{tt('val.overview.toManuscript')}</a></p>
+			{/if}
 
 			<div class="val-summary">
 				{#each VERDICT_LEVELS as level (level)}

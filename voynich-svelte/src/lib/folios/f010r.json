@@ -82,8 +82,6 @@
       }
     ],
     "petersenRef": "Plant 18 (Petersen)",
-    "pharmacology": "Ophthalmologische Indikation (qotchor \"Pupillen-Zeichen“, Erstbeleg P.8); Atemweg-Indikation (pchodol, Erstbeleg P.1)",
-    "signals": "Prognose-Tetrade chaiin·ckhy·or·aiin (P.4, Rückwärtstest Typ II bestätigt); chor 3× (P.6, P.8, P.9, je 3/3 Konsens); dy·dy-Dopplung P.3 (R19, Emphase); doiir Erstbeleg P.4; ykchaiin Erstbeleg P.7 (Hapax, R43 offen)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -92,9 +90,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "irregular",
-    "rules": {
-      "R14": "Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus."
-    },
     "plantMorphology": {
       "radix": "Zwei kräftig rote, ovale Knollenstrukturen beidseits des Stängelansatzes, ohne erkennbare Faserwurzeln.",
       "caulis": "Einzelner aufrechter, hellbrauner Stängel.",
@@ -103,6 +98,13 @@
       "coloring": "Blau (Blüte), Grün-Ocker-Gradient (Blätter), leuchtend Rot (Wurzelovale)."
     },
     "layoutStructure": "Gesamter Text liegt in den beiden oberen Paragraphenblöcken; die {plant}-Marker innerhalb P.6–P.11 markieren Therapie-Segmente auf gleicher Texthöhe, ohne Bezug zu Blatt- oder Wurzelzone."
+  },
+  "archive": {
+    "rules": {
+      "R14": "Rote Ovalstrukturen sind keine echten Wurzeln (kein Faserwurzelwerk) → Nicht-Wurzel-Rot-Muster, löst Ebene-2-Differenzierung aus."
+    },
+    "signals": "Prognose-Tetrade chaiin·ckhy·or·aiin (P.4, Rückwärtstest Typ II bestätigt); chor 3× (P.6, P.8, P.9, je 3/3 Konsens); dy·dy-Dopplung P.3 (R19, Emphase); doiir Erstbeleg P.4; ykchaiin Erstbeleg P.7 (Hapax, R43 offen)",
+    "pharmacology": "Ophthalmologische Indikation (qotchor \"Pupillen-Zeichen“, Erstbeleg P.8); Atemweg-Indikation (pchodol, Erstbeleg P.1)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010r_tr.txt",

@@ -50,9 +50,9 @@ separable.
 | `voynich_layers_*.tsv` | raw EVA lines of all transcriber layers, `folio.locus;siglen<TAB>line` | transcription noise |
 | `voynich_folio_meta.json` | per folio: `languageClass`, `writerHand`, `subject`, `quire`, `bifolio`, `colors`, `scanUrl` | strata, confounds; read only |
 | `reference_corpora.tar.gz` | natural-language reference texts (Hebrew, Aramaic, Arabic, Italian, Latin, Greek, Hawaiian) and a Naibbe ciphertext | tracks C and D |
-| `voynich_lexicon.json`, `voynich_model_snapshot_*.json`, `voynich_petersenref.html`, part B of `voynich-entzifferungssystem-*.md` | **archived Hebrew reading model and plant identifications** | never evidence; not opened in track A; elsewhere only to check a claim someone cites |
+| `voynich_lexicon.json`, `voynich_model_snapshot_*.json`, `voynich_petersenref.html`, the archive system document (`archive/system.md`), the `archive` object of the folio data | **archived Hebrew reading model and plant identifications** | never evidence; not opened in track A; elsewhere only to check a claim someone cites |
 
-Part A of `voynich-entzifferungssystem-*.md` (model-independent) describes the state of the project and the open
+`voynich-entzifferungssystem-*.md` (model-independent) describes the state of the project and the open
 problems and may be read in tracks B to E.
 
 **Attached to the conversation** (for code: `/mnt/user-data/uploads`)

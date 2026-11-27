@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Petersen Plant 53",
-    "pharmacology": "Augenmittel; adstringierend; Indikation Sehverlust und ophthalmologische Entzündung",
-    "signals": "Bilaterales Layout (Typ B): Text P.1–P.8 durch {plant}-Marker in je ein linkes und ein rechtes Zeilensegment geteilt; P.9 als =-Kolophon ohne {plant}-Marker. pchodar·shod P.1; qo P.1 als Solitär (Transkriptor C: `chy.qo!l.dy`; H und F mit unsicheren Wortgrenzen); otchor doppelt P.2; oschotshl P.8; otaiin P.8; Abschlusskolophon P.9: ytchol·deey·yteol·deaiin= (y+t-Doppelverbsequenz; deaiin im Gesamtkorpus bisher ausschließlich auf diesem Folio). RADIX dunkelrot, textfrei (R60 Ebene 2). Indikation: Sehverlust, Dunkelheits-Register.",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -61,9 +59,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "horizontal-bilateral",
-    "rules": {
-      "R59": "qo in P.1 als möglicher Solitär: Transkriptor C liest `chy.qo!l.dy` (qo durch Punkt-Separator eindeutig abgetrennt); H liest `chy!qo.l!dy` (unsichere linke Grenze), F liest `chy!qo!l!dy` (alle Grenzen unsicher). Präsenz von qo im Token-Segment durch alle drei Transkriptoren gestützt; eindeutige Solitär-Lesart nur bei C."
-    },
     "plantMorphology": {
       "radix": "Dunkelrot bis terrakottafarben; mehrarmig-tentakelförmig verzweigt mit kurzen, gebogenen Ausläufern; vollständig ohne Textbedeckung.",
       "caulis": "Einzelner aufrechter Stängel; beige-tan konturiert; trägt die Blattrosette und zwei übereinanderliegende zylindrische Ähren.",
@@ -72,6 +67,13 @@
       "coloring": "FOLIA dunkelgrün; RADIX homogen dunkelrot/terrakotta; Ähren weißlich-beige mit texturierter Oberfläche; CAULIS beige-tan."
     },
     "layoutStructure": "Neun Paragraphen. P.1–P.8 sind durch je einen {plant}-Marker in ein linkes Segment (nach der Ähren-Linie) und ein rechtes Kurzersegment geteilt. Die Ähre des Hauptstängels bildet die vertikale Trennlinie beider Textspalten auf mittlerer Seitenhöhe. P.9 ist ein einspaltiger Abschlusskolophon ohne {plant}-Marker am unteren Rand des Textblocks."
+  },
+  "archive": {
+    "rules": {
+      "R59": "qo in P.1 als möglicher Solitär: Transkriptor C liest `chy.qo!l.dy` (qo durch Punkt-Separator eindeutig abgetrennt); H liest `chy!qo.l!dy` (unsichere linke Grenze), F liest `chy!qo!l!dy` (alle Grenzen unsicher). Präsenz von qo im Token-Segment durch alle drei Transkriptoren gestützt; eindeutige Solitär-Lesart nur bei C."
+    },
+    "signals": "Bilaterales Layout (Typ B): Text P.1–P.8 durch {plant}-Marker in je ein linkes und ein rechtes Zeilensegment geteilt; P.9 als =-Kolophon ohne {plant}-Marker. pchodar·shod P.1; qo P.1 als Solitär (Transkriptor C: `chy.qo!l.dy`; H und F mit unsicheren Wortgrenzen); otchor doppelt P.2; oschotshl P.8; otaiin P.8; Abschlusskolophon P.9: ytchol·deey·yteol·deaiin= (y+t-Doppelverbsequenz; deaiin im Gesamtkorpus bisher ausschließlich auf diesem Folio). RADIX dunkelrot, textfrei (R60 Ebene 2). Indikation: Sehverlust, Dunkelheits-Register.",
+    "pharmacology": "Augenmittel; adstringierend; Indikation Sehverlust und ophthalmologische Entzündung"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f028r_tr.txt",

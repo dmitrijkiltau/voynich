@@ -44,8 +44,6 @@
     "botanicalId": "Papaver somniferum",
     "alternatives": [],
     "petersenRef": "Sagittaria sagittifolia (Plant 24)",
-    "pharmacology": "Opioid-Analgetikum; Sedativum; der getrocknete Milchsaft des unreifen Fruchtkopfes (Rohopium) galt in mittelalterlicher Pharmakopöe als schmerzstillendes und schlafförderndes Mittel",
-    "signals": "dain + chor dominant; Doppelkolophon P.7 (chckhy=) + P.13 (ykeody=); ykaiin (y+k-Paradigma); RADIX textfrei (orange-beige, geringelte Segmentstruktur)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -54,11 +52,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "vertical",
-    "rules": {
-      "R16": "{plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral): Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.",
-      "R21": "Doppelkolophon: P.7 chckhy= (Blässe-Hitze-Diagnoseformel) und P.13 ykeody= (Heil-Urteil-Formel); beide H/C/F 3/3 vollständig einig. P.13 einziger Paragraph mit kolophon-terminalem {plant}-Marker nach dem =-Zeichen.",
-      "R25": "P.10: dol.dy.dy-{plant}: dy×2 (Emphase-Genitiv; H/C/F 3/3 einig)."
-    },
     "plantMorphology": {
       "radix": "Horizontal ausgebreitete, kreisförmig aufgerollte Wurzelstruktur mit ringförmig alternierenden orange-beigen Segmenten; im unteren Bildbereich platziert; kein Textbezug.",
       "caulis": "Einzelner aufrechter Stängel mit intensiv roter Färbung; verläuft zentral durch die Pflanze und trennt die bilateralen Textblöcke der unteren Zone.",
@@ -67,6 +60,15 @@
       "coloring": "Blätter grün; Stängel dunkelrot; Kapsel grünlich mit rötlichem Stigmakranz und blaugrüner Kapselsphäre; Wurzelsegmente orange-beige alternierend."
     },
     "layoutStructure": "Zweizonen-Layout: Obere Zone (P.1–P.7) als einseitiger Textblock links der Pflanze auf FLOS-/Kapselhöhe; untere Zone (P.8–P.13) als bilateraler Textblock, der den Stängel beidseitig flankiert (FOLIUM-/CAULIS-Höhe). {plant}-Marker in P.1–P.6 am Zeilenende (FLOS-Zone) und in P.8–P.13 an medialer Position (FOLIUM-Zone). P.7 als reiner Kolophon-Paragraph ohne {plant}-Marker; P.13 mit kolophon-terminalem {plant}-Marker nach ykeody=."
+  },
+  "archive": {
+    "rules": {
+      "R16": "{plant}-Marker auf zwei verschiedenen Vertikalhöhen: P.1–P.6 auf FLOS-/Kapselhöhe (obere Textzone) und P.8–P.13 auf FOLIUM-/CAULIS-Höhe (untere Zone, bilateral): Typ 2 (Vertikal-Zweiteilverschreibung); je H/C/F 3/3 einig.",
+      "R21": "Doppelkolophon: P.7 chckhy= (Blässe-Hitze-Diagnoseformel) und P.13 ykeody= (Heil-Urteil-Formel); beide H/C/F 3/3 vollständig einig. P.13 einziger Paragraph mit kolophon-terminalem {plant}-Marker nach dem =-Zeichen.",
+      "R25": "P.10: dol.dy.dy-{plant}: dy×2 (Emphase-Genitiv; H/C/F 3/3 einig)."
+    },
+    "signals": "dain + chor dominant; Doppelkolophon P.7 (chckhy=) + P.13 (ykeody=); ykaiin (y+k-Paradigma); RADIX textfrei (orange-beige, geringelte Segmentstruktur)",
+    "pharmacology": "Opioid-Analgetikum; Sedativum; der getrocknete Milchsaft des unreifen Fruchtkopfes (Rohopium) galt in mittelalterlicher Pharmakopöe als schmerzstillendes und schlafförderndes Mittel"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f014r_tr.txt",

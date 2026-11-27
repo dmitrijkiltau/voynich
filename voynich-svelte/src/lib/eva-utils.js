@@ -15,6 +15,16 @@ export function folioSlug(pageId) {
 	return m ? `${m[1]}${m[2].padStart(3, '0')}${m[3]}` : pageId;
 }
 
+/**
+ * Canonical folio path for links from the pages of the archived model: opens the folio
+ * with its archive toggle on.
+ * @param {string} pageId
+ * @returns {string}
+ */
+export function archivedFolioPath(pageId) {
+	return `/folio/${folioSlug(pageId)}?archive=1`;
+}
+
 // Page IDs without a leaf number, mapped to the first leaf side they cover
 // ("fRos" spans f85v + f86r), so numeric sorting and range grouping place them correctly.
 /** @type {Record<string, string>} */
@@ -643,7 +653,7 @@ export function trUrl(pageId, quire) {
  * @param {any} data
  * @param {string} folioId
  * @param {Set<string>} lacuna
- * @returns {'done'|'confirmed'|'partial'|'none'|'lacuna'}
+ * @returns {'confirmed'|'partial'|'none'|'lacuna'}
  */
 export function deriveStatus(data, folioId, lacuna) {
 	if (!data) return 'none';

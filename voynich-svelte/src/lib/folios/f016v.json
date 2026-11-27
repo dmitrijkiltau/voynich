@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Eryngium alpinum (Pflanze 29)",
-    "pharmacology": "Wurzel harntreibend und schweißtreibend; bei Harnwegsbeschwerden und Erkältungserkrankungen eingesetzt; Ruf als Aphrodisiakum in mittelalterlichen Kräuterbüchern; Wurzelextrakt krampflösend und tonisierend; in der Volksmedizin gegen Atemwegserkrankungen verwendet",
-    "signals": "chkar·chkar (P.6, H/C/F 3/3): direkte Dopplung des Untersuchungsterminus chkar; einzige attestierte Nebeneinanderstellung im Quire-B-Corpus; okaiin×2 (P.9, H/C/F 3/3): zwei konsekutive okaiin-Token; otor (P.12, H/C/F 3/3): Zeichen-des-Lichts-Term in Schlussposition unmittelbar vor dem Abschlusskolophon; sokar·oaorar= (P.13, sokar H/C/F 3/3, oaorar H/F 2/3): Quire-B-Abschlusskolophon mit terminalem Abschlusszeichen (=); letztes Folio von Quire B; Quire-Nummerierung (lateinisch \"2nd\" abgekürzt) am unteren rechten Seitenrand sichtbar",
     "confidenceStars": 5
   },
   "iconographic": {
@@ -61,9 +59,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": null,
-    "rules": {
-      "R29": "otor in P.12 in Schlussposition unmittelbar vor dem Quire-B-Abschlusskolophon sokar·oaorar= (P.13): positive Prognose-Abschluss-Geste; H/C/F 3/3."
-    },
     "plantMorphology": {
       "radix": "Einfach-ovoide, kompakte Rübe in Beige-Hellbraun; sitzt aufrecht am unteren Bildrand; mehrere dünne, blasse Stiele erheben sich direkt aus dem Rübenkopf.",
       "caulis": "Mehrere schlanke, blasse bis weiße Stiele, die unverzweigt aus der Rübe aufsteigen und jeweils in einen Blütenkopf enden; kein ausgeprägter Hauptstamm.",
@@ -72,6 +67,13 @@
       "coloring": "Terminale Blüte blaupurpur; seitliche Blütenköpfe dunkelrot mit weißen Zentren; Stiele blass-weiß; Wurzel beige-hellbraun."
     },
     "layoutStructure": "Textblock linksbündig in zwei Absätzen (je ca. 6 Zeilen nach Stolfi), dem Pflanzenumriss auf der rechten Seite folgend; kein Text in der unteren Pflanzenhälfte (Stielbereich, Wurzelzone); Quire-Nummerierung am unteren rechten Seitenrand."
+  },
+  "archive": {
+    "rules": {
+      "R29": "otor in P.12 in Schlussposition unmittelbar vor dem Quire-B-Abschlusskolophon sokar·oaorar= (P.13): positive Prognose-Abschluss-Geste; H/C/F 3/3."
+    },
+    "signals": "chkar·chkar (P.6, H/C/F 3/3): direkte Dopplung des Untersuchungsterminus chkar; einzige attestierte Nebeneinanderstellung im Quire-B-Corpus; okaiin×2 (P.9, H/C/F 3/3): zwei konsekutive okaiin-Token; otor (P.12, H/C/F 3/3): Zeichen-des-Lichts-Term in Schlussposition unmittelbar vor dem Abschlusskolophon; sokar·oaorar= (P.13, sokar H/C/F 3/3, oaorar H/F 2/3): Quire-B-Abschlusskolophon mit terminalem Abschlusszeichen (=); letztes Folio von Quire B; Quire-Nummerierung (lateinisch \"2nd\" abgekürzt) am unteren rechten Seitenrand sichtbar",
+    "pharmacology": "Wurzel harntreibend und schweißtreibend; bei Harnwegsbeschwerden und Erkältungserkrankungen eingesetzt; Ruf als Aphrodisiakum in mittelalterlichen Kräuterbüchern; Wurzelextrakt krampflösend und tonisierend; in der Volksmedizin gegen Atemwegserkrankungen verwendet"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f016v_tr.txt",

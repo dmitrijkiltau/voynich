@@ -1,6 +1,6 @@
 import { FOLIO_PAGES } from '$lib/index.js';
 import { getFolioData, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
-import { mergeAutoRuleEvidence } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { buildFolioArchive } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { linkFor, localeFromPath } from '$lib/i18n/link.js';
 import { error, redirect } from '@sveltejs/kit';
 
@@ -22,7 +22,8 @@ export function load({ params, url }) {
 	if (!rawData) error(404, `Folio ${canonicalSlug} nicht gefunden`);
 
 	const folioId = slugToFolioId(canonicalSlug);
-	const data = { ...rawData, iconographic: mergeAutoRuleEvidence(rawData.iconographic ?? {}, folioId) };
+	// Shown only behind the archive toggle of the folio page.
+	const data = { ...rawData, archive: buildFolioArchive(rawData, folioId) };
 
 	/** @param {string | undefined} id */
 	const navLink = id => (id ? { href: linkFor(locale, `/folio/${expandFolioSlug(id)}`), label: `Folio ${id}` } : null);

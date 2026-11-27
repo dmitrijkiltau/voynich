@@ -9,7 +9,7 @@
   import { tt } from '$lib/i18n/locale.svelte.js';
   import { page } from '$app/state';
 
-  let { folioData = null, folioId = '', onClose } = $props();
+  let { folioData = null, folioId = '', showArchive = false, onClose } = $props();
 
   // ── Per-line anchors ─────────────────────────────────────────────
   // Each line row carries id="locus-<key>" (e.g. locus-P3.14). A `#locus-…` hash
@@ -112,6 +112,10 @@
       {/if}
     {/snippet}
 
+    {#if showArchive}
+      <p class="co-archive">{tt('overlay.consensus.archive')}</p>
+    {/if}
+
     <div class="consensus-list">
       {#each _consensus as p, pi (p.id)}
         {#if pi > 0 && _groups[pi].header}
@@ -129,8 +133,9 @@
             {#each p.segments as seg, si (si)}
               <div class="consensus-words">
                 {#each seg as { tok }, j (j)}
-                  {#if lexLookup(tok.word)}
-                    {@const entry = lexLookup(tok.word)}
+                  <!-- Lexicon readings belong to the archived model: only behind its toggle. -->
+                  {@const entry = showArchive ? lexLookup(tok.word) : null}
+                  {#if entry}
                     <LexemPopover id="co-{p.id}-{si}-{j}" {entry}>
                       {#snippet trigger()}
                         <button type="button" class="consensus-word" class:consensus-word--hit={p.id === targetLocus && tok.word === targetWord}>
@@ -139,7 +144,7 @@
                       {/snippet}
                     </LexemPopover>
                   {:else}
-                    <span class="consensus-unknown" class:consensus-word--hit={p.id === targetLocus && tok.word === targetWord}>{tok.word}</span>
+                    <span class={showArchive ? 'consensus-unknown' : 'consensus-plain'} class:consensus-word--hit={p.id === targetLocus && tok.word === targetWord}>{tok.word}</span>
                   {/if}
                   {#if tok.postMarkers.includes('plant')}
                     <span class="consensus-plant">{'{plant}'}</span>
@@ -177,6 +182,12 @@
     font-style: italic;
     color: var(--ink-f);
     font-size: var(--text-xs);
+  }
+
+  .co-archive {
+    margin-bottom: .8rem;
+    font-size: var(--text-xs);
+    color: var(--red);
   }
 
   /* ── Consensus transcription ─────────────────────── */
@@ -271,9 +282,14 @@
     letter-spacing: .04em;
   }
 
+  .consensus-plain,
   .consensus-unknown {
     font-family: var(--font-mono);
     font-size: var(--text-mono);
+    color: var(--ink);
+  }
+
+  .consensus-unknown {
     color: var(--ink-f);
   }
 </style>

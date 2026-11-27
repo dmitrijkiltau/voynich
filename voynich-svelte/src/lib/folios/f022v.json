@@ -49,8 +49,6 @@
       }
     ],
     "petersenRef": null,
-    "pharmacology": "Duale Prognosestruktur: Scheol-Termini in P.13–P.14 (shotoly: Scheol-Last hin; olshly: auf Scheol hin) stehen dem Heilungszeichen ykcheor P.5 (er wird sein wie Licht) und dem Direktional okchain P.13 (auf Leben hin) gegenüber. Titellemma T.16 (daldalol=) benennt doppelte Schwäche des Joches. Indikation aus Text-Signalen: Abwägungsformel zwischen Scheol und Heilung, pharmakologischer Kontext ungeklärt.",
-    "signals": "pysaiinor P.1 (3/4 H+F+U, Mund gleich dem Auge des Lichts, ★★); ykcheor P.5 (4/4 H/C/F/U, er wird sein wie Licht, R43 erfüllt über f45v + f113r, ★★★★); R15 P.7: ychor·chor·qokchol·chory (4/4, Dreistufig-Schema Typ B); okchain P.13 (4/4 H/C/F/U, Heilungsdirektional auf Leben hin, ★★, einzelfolio); shotoly P.13 (4/4, Scheol-Last hin, sho-Präfix R30, ★★, einzelfolio); olshly P.14 (3/4 H/C/F, auf Scheol hin, ★★, einzelfolio); daldalol= T.16 (4/4 H/C/F/U, R53 Subtyp A: dal·dal+ol: doppelte Schwäche des Joches); terracottafarbene Dornwurzel vollständig textfrei (R60 Ebene 1, neue Attestierung); P.15 post-Kolophon-{plant}: dory={plant} (R38 Schlussformel-Variante)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -59,11 +57,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": null,
-    "rules": {
-      "R16": "Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration: Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels.",
-      "R30": "shotoly P.13 (4/4 H/C/F/U): sho-Präfix als Scheol-Lokalisierung (Scheol-Last hin); konform mit R30: sho-Präfix bildet Todesform des Nomens ol (Joch/Last).",
-      "R53": "daldalol= T.16 (4/4 H/C/F/U): dal·dal+ol: Subtyp A (doppelte Reduplikation des Schwäche-Terms mit nachfolgendem ol); Titellemma am Seitenrand."
-    },
     "plantMorphology": {
       "radix": "Horizontal ausgedehntes, stachelig-dorniges Rhizom in Terracotta-Rotbraun; Dornen seitlich abstehend; kleine ringförmige Verbindungselemente zwischen den Rhizomgliedern; vollständig ohne Textbedeckung.",
       "caulis": "Aufrechter, weißlich-cremefarbener Hauptstengel mit breiter, zwiebel-artig verdickter Basis (vertikal gerippt, grünlich getönt); Stengel schlank und langgestreckt.",
@@ -71,7 +64,17 @@
       "flosFructus": "Langgestreckter, keulenförmiger Blütenkolben am Apex; Spitze dunkelblau, obere Hälfte ockerfarben-braun, untere Hälfte cremeweiß; Kolbenrand gewellt-gelappt.",
       "coloring": "Blätter dunkelgrün mit weißem Rand; Stengel weißlich-creme; Zwiebelbasis grünlich; Rhizomwurzel terracotta-rotbraun; Blütenkolben dreizonig (Dunkelblau, Ocker, Cremeweiß)."
     },
-    "layoutStructure": "Primärer Textblock linksseitig (P.1–P.15) mit je einem {plant}-Marker pro Paragraph in medialer oder terminaler Position, die verschiedene Blattniveaus der Illustration markieren (R16 Typ 2: vertikale Mehrebenen-Annotation); P.4 mit zwei {plant}-Markern auf gleicher Zeile; P.15 mit post-Kolophon-{plant} (dory={plant}, R38 Schlussformel-Variante); Titellemma T.16 (saiin·chy.daldalol=) im unteren linken Seitenbereich; Pflanzenillustration rechtsseitig-zentral; Rhizomwurzel im unteren Seitenbereich vollständig textfrei."
+    "layoutStructure": "Primärer Textblock linksseitig (P.1–P.15) mit je einem {plant}-Marker pro Paragraph in medialer oder terminaler Position, die verschiedene Blattniveaus der Illustration markieren; P.4 mit zwei {plant}-Markern auf gleicher Zeile; P.15 mit {plant} nach dem Abschlussmarker (dory={plant}); Titelzeile T.16 (saiin·chy.daldalol=) im unteren linken Seitenbereich; Pflanzenillustration rechtsseitig-zentral; Rhizomwurzel im unteren Seitenbereich vollständig textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Fünfzehn {plant}-Marker (H-Layer, P.1–P.15) auf unterschiedlichen Vertikalhöhen der Illustration: Typ 2 (Vertikal-Mehrebenen): jeder Paragraph korrespondiert mit einem eigenen Blattniveau oder Stengelsegment des Hauptstengels.",
+      "R30": "shotoly P.13 (4/4 H/C/F/U): sho-Präfix als Scheol-Lokalisierung (Scheol-Last hin); konform mit R30: sho-Präfix bildet Todesform des Nomens ol (Joch/Last).",
+      "R53": "daldalol= T.16 (4/4 H/C/F/U): dal·dal+ol: Subtyp A (doppelte Reduplikation des Schwäche-Terms mit nachfolgendem ol); Titellemma am Seitenrand."
+    },
+    "signals": "pysaiinor P.1 (3/4 H+F+U, Mund gleich dem Auge des Lichts, ★★); ykcheor P.5 (4/4 H/C/F/U, er wird sein wie Licht, R43 erfüllt über f45v + f113r, ★★★★); R15 P.7: ychor·chor·qokchol·chory (4/4, Dreistufig-Schema Typ B); okchain P.13 (4/4 H/C/F/U, Heilungsdirektional auf Leben hin, ★★, einzelfolio); shotoly P.13 (4/4, Scheol-Last hin, sho-Präfix R30, ★★, einzelfolio); olshly P.14 (3/4 H/C/F, auf Scheol hin, ★★, einzelfolio); daldalol= T.16 (4/4 H/C/F/U, R53 Subtyp A: dal·dal+ol: doppelte Schwäche des Joches); terracottafarbene Dornwurzel vollständig textfrei (R60 Ebene 1, neue Attestierung); P.15 post-Kolophon-{plant}: dory={plant} (R38 Schlussformel-Variante)",
+    "pharmacology": "Duale Prognosestruktur: Scheol-Termini in P.13–P.14 (shotoly: Scheol-Last hin; olshly: auf Scheol hin) stehen dem Heilungszeichen ykcheor P.5 (er wird sein wie Licht) und dem Direktional okchain P.13 (auf Leben hin) gegenüber. Titellemma T.16 (daldalol=) benennt doppelte Schwäche des Joches. Indikation aus Text-Signalen: Abwägungsformel zwischen Scheol und Heilung, pharmakologischer Kontext ungeklärt.",
+    "layout": "R16 Typ 2: vertikale Mehrebenen-Annotation. P.15: post-Kolophon-{plant} (dory={plant}, R38 Schlussformel-Variante). T.16 als Titellemma."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f022v_tr.txt",

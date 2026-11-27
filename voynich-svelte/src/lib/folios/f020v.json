@@ -50,8 +50,6 @@
       }
     ],
     "petersenRef": "Plant 37 (Petersen)",
-    "pharmacology": "Augenpharmakon, balneologisch; Centaurea scabiosa blau blühend, Blütenextrakt für Augenapplikationen",
-    "signals": "cheol P.2 (4/4 Konsens); shol P.3, P.4, P.5 (je 4/4 Konsens); Kolophon P.4: sho·or·aiin·shol·daiin= (5 Tokens, =-Abschluss, 4/4 Konsens); {plant}-Marker P.7 (×2), P.8, P.9, P.10; choraly P.8 (foliointern, alle 4 Transkriptoren einig)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -60,9 +58,6 @@
     "hasRedStructure": false,
     "textFreeZones": [],
     "layoutType": "irregular",
-    "rules": {
-      "R16": "P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant}: Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4)."
-    },
     "plantMorphology": {
       "radix": "Ockerbraun-beige, faserig-strahlend; an der Seitenbasis sichtbar; kein homogener Farbblock.",
       "caulis": "Zwei bis drei aufrechte, schlanke, grüne Stängel ohne deutliche Verzweigung; lanzettliche Grundblätter am unteren Stängelansatz.",
@@ -71,6 +66,13 @@
       "coloring": "Stängel und Blätter grün; Blüten intensiv blau-violett; Involukrum weißlich-grau mit dunklen Brakteenenden; Wurzel ockerbraun-beige."
     },
     "layoutStructure": "Textblock (P.1–P.6) im oberen Seitenbereich ohne Pflanzenüberlagerung; Paragraphen P.7–P.10 mit {plant}-Markern entsprechen dem oberen Stängelbereich der Illustration; Kolophon P.11 (okoiin·chey·cphol·chor·y=) ohne {plant}-Marker; Wurzelzone im unteren Seitenbereich vollständig textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R16": "P.7 trägt zwei {plant}-Marker auf gleicher Zeilenhöhe: s-{plant}·soaiin-{plant}: Typ 1 (Horizontal-Dreisegment: Diagnose·{plant}·Brücke·{plant}·Prognose); alle H/C/F/U einig (4/4)."
+    },
+    "signals": "cheol P.2 (4/4 Konsens); shol P.3, P.4, P.5 (je 4/4 Konsens); Kolophon P.4: sho·or·aiin·shol·daiin= (5 Tokens, =-Abschluss, 4/4 Konsens); {plant}-Marker P.7 (×2), P.8, P.9, P.10; choraly P.8 (foliointern, alle 4 Transkriptoren einig)",
+    "pharmacology": "Augenpharmakon, balneologisch; Centaurea scabiosa blau blühend, Blütenextrakt für Augenapplikationen"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f020v_tr.txt",

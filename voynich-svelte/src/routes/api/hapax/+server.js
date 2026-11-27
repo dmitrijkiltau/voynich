@@ -1,5 +1,4 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib';
 import { analyzeHapax, hapaxRows, nearestOfHapax, HAPAX_PARAMS } from '$lib/components/sections/validierung/hapax.utils.js';
 import { version } from '../../../../package.json';
 
@@ -55,26 +54,22 @@ export function GET({ url }) {
 	}
 	const text = (q.get('q') ?? '').trim().toLowerCase();
 	const startOnly = q.get('start') === 'true';
-	const lexiconOnly = q.get('lexicon') === 'true';
 	const withNearest = q.get('nearest') === 'true';
-	const lexicon = new Set(LEXICON.map((e) => e.eva));
 
 	const matching = hapaxRows().filter((r) =>
 		(!register || r.register === register)
 		&& (!startOnly || r.start)
-		&& (!lexiconOnly || lexicon.has(r.eva))
 		&& (!text || r.eva.includes(text)));
 
 	const rows = matching.slice(/** @type {number} */ (offset), /** @type {number} */ (offset) + /** @type {number} */ (limit)).map((r) => ({
 		...r,
-		inLexicon: lexicon.has(r.eva),
 		class: r.register === 'label' || r.start ? 'name' : r.register === 'text' ? 'variant' : null,
 		...(withNearest ? { nearest: nearestOfHapax(r.eva) } : {}),
 	}));
 
 	return json({
 		version,
-		params: { register, start: startOnly, lexicon: lexiconOnly, q: text, offset, limit },
+		params: { register, start: startOnly, q: text, offset, limit },
 		meta: { total: matching.length, hapaxTypes: result.totals.hapaxTypes },
 		rows,
 	}, { headers: HEADERS });

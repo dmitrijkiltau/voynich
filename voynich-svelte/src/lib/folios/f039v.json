@@ -48,7 +48,6 @@
       }
     ],
     "petersenRef": "Primula?",
-    "signals": "massiv attestierte, aber morphologisch bislang nicht zerlegbare Formen ohne gelisteten Kopf-Stamm: okain (363×), qokain (760×), ain (239× standalone), okedy (399×), shek (38×), chl (80×), yky (55×), ockhy (48×); s. Diskussion in Section C/G; P.7–P.13 mit medialem {plant}-Marker (R16 Typ 2)",
     "confidenceStars": 2
   },
   "iconographic": {
@@ -70,10 +69,14 @@
         "blue"
       ]
     },
-    "layoutStructure": "Ein oberer Textblock (P.1–P.6, sechs Zeilen, P.6 mit Kolophon-Marker) liegt vollständig oberhalb der Pflanze. Sieben weitere Absatzzeilen (P.7–P.13) tragen je einen medialen {plant}-Marker, der jede Zeile in ein linkes und ein rechtes Textsegment am Stängel-/Wurzelansatz teilt (R16 Typ 2, analog f38r, hier jedoch auf Höhe des Wurzelansatzes statt am Blattstängel). P.14 schließt separat mit Kolophon-Marker.",
+    "layoutStructure": "Ein oberer Textblock (P.1–P.6, sechs Zeilen, P.6 mit Abschlussmarker) liegt vollständig oberhalb der Pflanze. Sieben weitere Absatzzeilen (P.7–P.13) tragen je einen medialen {plant}-Marker, der jede Zeile in ein linkes und ein rechtes Textsegment am Stängel-/Wurzelansatz teilt. P.14 schließt separat mit Abschlussmarker."
+  },
+  "archive": {
     "rules": {
       "R16": "Typ 2 (Vertikal): sieben {plant}-Marker (P.7–P.13) stehen jeweils medial in derselben Zeile und teilen diese in ein linkes und ein rechtes Textsegment entlang des Stängel-/Wurzelansatzes, analog zum in f38r belegten Muster, hier jedoch am unteren Stängelansatz statt am durchlaufenden Zentralstängel."
-    }
+    },
+    "signals": "massiv attestierte, aber morphologisch bislang nicht zerlegbare Formen ohne gelisteten Kopf-Stamm: okain (363×), qokain (760×), ain (239× standalone), okedy (399×), shek (38×), chl (80×), yky (55×), ockhy (48×); s. Diskussion in Section C/G; P.7–P.13 mit medialem {plant}-Marker (R16 Typ 2)",
+    "layout": "P.6 und P.14: Kolophon-Marker. Zeilenteilung nach R16 Typ 2, analog f38r, hier jedoch auf Höhe des Wurzelansatzes statt am Blattstängel."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f039v_tr.txt",

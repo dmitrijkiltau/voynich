@@ -44,8 +44,6 @@
     "botanicalId": null,
     "alternatives": [],
     "petersenRef": "Aster luzei, asarum?",
-    "pharmacology": "unsichere Identifikation; bei Asarum-Lesart Brechmittel und auswurffördernd",
-    "signals": "otaiin 3×, daiin 2×; Häufung folio-eigener Formen (tolor, okshol, chokokor, ckholdy, chodys, chka, ychok); Prognose-/Fiebervokabular chey, ysho, daiin, cthar; P.6 mit Kolophon-Marker (daiin=)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -68,10 +66,14 @@
       ]
     },
     "layoutStructure": "Sechs Absatzzeilen (P.1–P.6), jede durch einen {plant}-Marker in ein linkes und ein rechtes Textsegment geteilt; P.1–P.5 schließen mit Zeilenende (-), P.6 mit Kolophon-Marker (=).",
+    "hasRedStructure": false
+  },
+  "archive": {
     "rules": {
       "R16": "Typ 2 (Vertikal): der Zentralstängel steigt durch alle sechs Textzeilen; die {plant}-Marker liegen auf verschiedenen Höhen und teilen jede Zeile in zwei Segmente."
     },
-    "hasRedStructure": false
+    "signals": "otaiin 3×, daiin 2×; Häufung folio-eigener Formen (tolor, okshol, chokokor, ckholdy, chodys, chka, ychok); Prognose-/Fiebervokabular chey, ysho, daiin, cthar; P.6 mit Kolophon-Marker (daiin=)",
+    "pharmacology": "unsichere Identifikation; bei Asarum-Lesart Brechmittel und auswurffördernd"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f038r_tr.txt",

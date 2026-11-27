@@ -1,9 +1,9 @@
 import { linkFor } from '$lib/i18n/link.js';
 
 /**
- * Bilingual "current status" summary used by the decipherment-system document
- * (Markdown export + the /decipherment-system page). Not rendered on the
- * homepage. Keys are German/English pairs; resolve via {@link summaryContent}.
+ * Bilingual "current status" summary of the archived model, used by the archive system
+ * document (Markdown export + the /archive/system page). Keys are German/English pairs;
+ * resolve via {@link summaryContent}.
  */
 export const SUMMARY_CONTENT = {
   de: {

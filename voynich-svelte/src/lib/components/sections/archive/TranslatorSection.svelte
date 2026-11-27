@@ -19,7 +19,7 @@ import { pick } from '$lib/i18n/messages.js';
 import { translatorContent } from './translator.content.js';
 import { EXAMPLES, LOADABLE_FOLIO_GROUPS, getLocalFolioData } from './translator.data.js';
 import { toStars } from '$lib';
-import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from './gibberish.utils.js';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '../home/gibberish.utils.js';
 
 	const C = $derived(translatorContent(getLocale()));
 

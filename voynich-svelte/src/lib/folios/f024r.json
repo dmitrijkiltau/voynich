@@ -44,8 +44,6 @@
     "botanicalId": "Silene vulgaris",
     "alternatives": [],
     "petersenRef": "Silene vulgaris (Plant 44)",
-    "pharmacology": "Hämostase (Blutungsstillung); Augenheilmittel (Titellemma T.20: Heilung der Pupille)",
-    "signals": "sam.chorly= T.20 (R53-Beleg 3: T-Klassen-Titel aus sham+kor+li; C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort); sar P.11, P.13 (je 3/3 Konsens); dal·dam·dal P.16 (3/3 Konsens; Sandwich-Rahmung des dam-Terms; R54-Kandidat ex v8.1); sshey P.17 (3/3 Konsens; Doppel-Shin-Lexem); otacphy P.19 (2/3 C+F; H liest otaiphy; beide Formen korpusneu)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -54,9 +52,6 @@
     "hasRedStructure": false,
     "textFreeZones": [],
     "layoutType": "vertical",
-    "rules": {
-      "R53": "T.20 sam.chorly=: T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt)."
-    },
     "plantMorphology": {
       "radix": "Mehrere fadenförmige, feinsträngige Haarwurzeln ohne Verzweigungen; ungefärbt (beige-weiß); ohne Textbedeckung.",
       "caulis": "Aufrechter, schlanker Hauptstamm mit gegenständigen Blattpaarungen in mehreren Etagen; blass-grün.",
@@ -65,6 +60,13 @@
       "coloring": "Kronblätter weiß; Blütenzentrum gelblich; Stängel und Blätter mittelgrün; Wurzeln ungefärbt (beige-weiß)."
     },
     "layoutStructure": "Textblock unilateral-links (P.1–P.19) in der linken Seitenhälfte; Pflanzenillustration rechtsseitig vom oberen Seitenrand bis in die Seitenmitte; Titellemma T.20 unterhalb des Textblocks am unteren linken Seitenrand."
+  },
+  "archive": {
+    "rules": {
+      "R53": "T.20 sam.chorly=: T-Klassen-Titellemma: Dreifach-Komposit sham+kor+li (C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort ohne expliziten Tokentrennpunkt)."
+    },
+    "signals": "sam.chorly= T.20 (R53-Beleg 3: T-Klassen-Titel aus sham+kor+li; C/F 2/3 Konsens; H liest sam!chorly= als Einzelwort); sar P.11, P.13 (je 3/3 Konsens); dal·dam·dal P.16 (3/3 Konsens; Sandwich-Rahmung des dam-Terms; R54-Kandidat ex v8.1); sshey P.17 (3/3 Konsens; Doppel-Shin-Lexem); otacphy P.19 (2/3 C+F; H liest otaiphy; beide Formen korpusneu)",
+    "pharmacology": "Hämostase (Blutungsstillung); Augenheilmittel (Titellemma T.20: Heilung der Pupille)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f024r_tr.txt",

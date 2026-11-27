@@ -40,7 +40,8 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006162/full/full/0/default.jpg",
-  "iconographic": {
+  "iconographic": {},
+  "archive": {
     "rules": {
       "R28": "P.6: ytchody (3/3); P.9: ytaiin (4/4)"
     }

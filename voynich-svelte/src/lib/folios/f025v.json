@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Chelidonium majus (Plant 47)",
-    "pharmacology": "Ophthalmologische Anwendung (alkaloidhaltiger Pflanzensaft gegen Augenentzündungen und Trübungen); hepatoprotektive und antispasmodische Verwendung in der mittelalterlichen Pharmakopöe; Toxizitätssignal durch zoomorphes Drachen-Motiv im Wurzelbereich (R60 Korollar 2).",
-    "signals": "orchaiin= in P.7 als Kolophon-Abschlussformel (H/C/F 3/3; Corpus-Erstbeleg). dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin in P.2 mit drei daiin-Token in einer Zeile (R58; H/C/F 3/3). daiin·daiin in P.5 (Pos. 8+9; H/C/F 3/3). ckhear in P.4 (H/C/F 3/3); chkear in P.4 (H/C/F 3/3; orthographische Variante). qokoral in P.6 (H/F 2/3; Corpus-Erstbeleg). daiity in P.3 (H/C 2/3). R33 qo-Formen: qopchey und qofchor (P.1), qokaiin und qokcho (P.4), qochol (P.5), qokcho und qotchy (P.6). {plant}-Marker in P.6 (medial nach cho-) und P.7 (unmittelbar vor orchaiin=); Blattspitzen der Rosette treten in die untersten Textzeilen ein. Zoomorphe Figur (Drachen-Motiv) rechts neben der RADIX-Basis (R60 Korollar 2). Bifolio bD1 (Quire D außen), Petersen Plant 47.",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -61,9 +59,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "irregular",
-    "rules": {
-      "R33": "Sechs qo-Präfix-Formen attestiert: qopchey und qofchor (P.1; H/C/F 3/3), qokaiin und qokcho (P.4; H/C/F 3/3), qochol (P.5; H/C/F 3/3), qokcho und qotchy (P.6; H/C/F 3/3), konform mit Quire-D-Kontinuität."
-    },
     "plantMorphology": {
       "radix": "Langgestreckte, konisch-büschelartige Pfahlwurzel mit sichtbaren parallelen Längsstreifen; rötlich-ockerbraun (Reeds: tan); vollständig ohne Textüberlagerung. Nimmt das untere Fünftel der Gesamtillustration ein.",
       "caulis": "Kein eigenständiger aufrechter Stängel sichtbar; die Blätter entspringen einem engen basalen Rosettenkranz ohne erkennbaren Internodienstamm.",
@@ -76,6 +71,13 @@
       ]
     },
     "layoutStructure": "Textblock ausschließlich im oberen Blattquartal (P.1–P.7, sieben Zeilen); Pflanzenillustration nimmt die untere Dreiviertel der Seite ein; Blattspitzen der Rosette treten in die beiden untersten Textzeilen (P.6, P.7) ein und erzeugen die {plant}-Marker; RADIX und zoomorphe Figur vollständig textfrei; kein Text auf Blattoberflächen (Korollar 3 konform). Kolophon-Abschluss P.7: orchaiin=."
+  },
+  "archive": {
+    "rules": {
+      "R33": "Sechs qo-Präfix-Formen attestiert: qopchey und qofchor (P.1; H/C/F 3/3), qokaiin und qokcho (P.4; H/C/F 3/3), qochol (P.5; H/C/F 3/3), qokcho und qotchy (P.6; H/C/F 3/3), konform mit Quire-D-Kontinuität."
+    },
+    "signals": "orchaiin= in P.7 als Kolophon-Abschlussformel (H/C/F 3/3; Corpus-Erstbeleg). dchor.cthor.chor.daiin.s.okeeaiin.daiin.ckhey.daiin in P.2 mit drei daiin-Token in einer Zeile (R58; H/C/F 3/3). daiin·daiin in P.5 (Pos. 8+9; H/C/F 3/3). ckhear in P.4 (H/C/F 3/3); chkear in P.4 (H/C/F 3/3; orthographische Variante). qokoral in P.6 (H/F 2/3; Corpus-Erstbeleg). daiity in P.3 (H/C 2/3). R33 qo-Formen: qopchey und qofchor (P.1), qokaiin und qokcho (P.4), qochol (P.5), qokcho und qotchy (P.6). {plant}-Marker in P.6 (medial nach cho-) und P.7 (unmittelbar vor orchaiin=); Blattspitzen der Rosette treten in die untersten Textzeilen ein. Zoomorphe Figur (Drachen-Motiv) rechts neben der RADIX-Basis (R60 Korollar 2). Bifolio bD1 (Quire D außen), Petersen Plant 47.",
+    "pharmacology": "Ophthalmologische Anwendung (alkaloidhaltiger Pflanzensaft gegen Augenentzündungen und Trübungen); hepatoprotektive und antispasmodische Verwendung in der mittelalterlichen Pharmakopöe; Toxizitätssignal durch zoomorphes Drachen-Motiv im Wurzelbereich (R60 Korollar 2)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f025v_tr.txt",

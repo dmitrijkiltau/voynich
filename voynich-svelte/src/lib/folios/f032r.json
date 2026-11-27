@@ -40,7 +40,7 @@
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006136/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Blaublütige Augenpflanze (Pupillendiagnose und Scheol-Prognose)",
+    "contentLabel": "Blaublütige Augenpflanze",
     "botanicalId": "Anchusa officinalis",
     "alternatives": [
       {
@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Mentha sp. (Plant 61; Mentastrum n. O'Neill, Rosenmüntz, Prunella vulgaris)",
-    "pharmacology": "Ophthalmologikum (Pupillenerkrankung); mittelalterliche Indikation: Trübung und Schaudiagnose der Pupille (schor), Scheol-Terminus (ytsho), Blässe-Diagnosekolophon (qotchy.qokchy.daiin=).",
-    "signals": "schor P.4 (3/3, R43 erfüllt via f22r+f42v); ytsho P.4 (3/3, Corpus-Erstbeleg, R28); choddal P.4 (3/3, Folio-Hapax); dcheodain P.3 (3/3, Folio-Hapax); dshodar P.2 (3/3, Folio-Hapax); shykeody P.1 (3/3, Folio-Hapax); dchoty P.17 (3/3, Folio-Hapax); chokeol P.17 (3/3, Corpus-Erstbeleg); qotchy.qokchy.daiin= P.5 (Blässe-Kolophon); P.19 da!n={plant} (H/C) / da-r={plant} (F): R38-Schlussformel-Variante; Minderheitslesart P.1: fchoiin (H 1/3) vs. fchaiin (C/F 2/3); C-Problemlesung P.13: otd!o!r!ol; qotchol P.2 (H/C 2/3) vs. qotchof (F 1/3)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -61,10 +59,6 @@
     "hasRedStructure": false,
     "textFreeZones": [],
     "layoutType": "horizontal-multi",
-    "rules": {
-      "R16": "P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan, vergleichbar mit f13v.",
-      "R28": "P.4 ytsho = y- + t- + sho (Scheol-Stamm); H/C/F 3/3 einig; Corpus-Erstbeleg; Position unmittelbar vor {plant}-Marker in Diagnoseposition (schor.dshor.ytsho.dain-{plant})."
-    },
     "plantMorphology": {
       "radix": "Vereinfachte horizontale Linien in Grün am unteren Blattrand; mehrere parallele Striche angedeutet; Farbe identisch mit FOLIA-Grün; kein Terracotta/Rot.",
       "caulis": "Aufrechter, mittelstarker Stängel in hellem Ockertan; mehrere wechselständig angeordnete Seitenäste über vier Höhenebenen; Astgabelungen deutlich markiert.",
@@ -77,6 +71,15 @@
       ]
     },
     "layoutStructure": "Zweizoniger Aufbau. Oberer Block (P.1–P.5): bilateraler Text beiderseits des Hauptstängels auf Blüten- und Kronenhöhe; {plant}-Marker in P.1–P.4 jeweils medial (Diagnose links / Therapie rechts). P.5 interner Kolophon (qotchy.qokchy.daiin=) ohne {plant}-Marker. P.6 (fcho.tchey.chedy-) Brückenzeile ohne {plant}. Unterer Block (P.7–P.19): unilateral-links, vertikale Reihe kurzer Paragraphen; jeder Paragraph terminiert mit {plant} am zugehörigen Stängelknoten auf unterschiedlicher Höhe. P.19 Schlusskolophon (da!n={plant} H/C; da-r={plant} F). RADIX vollständig textfrei; FOLIA vollständig textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R16": "P.1–P.4 tragen je einen medialen {plant}-Marker (Typ 1: Horizontal-Zweisegment); P.7–P.18 verteilen terminale {plant}-Marker über die Stängelknoten auf verschiedenen Höhenniveaus (Typ 2: Vertikal-Mehrzone); Folio enthält beide Typen simultan, vergleichbar mit f13v.",
+      "R28": "P.4 ytsho = y- + t- + sho (Scheol-Stamm); H/C/F 3/3 einig; Corpus-Erstbeleg; Position unmittelbar vor {plant}-Marker in Diagnoseposition (schor.dshor.ytsho.dain-{plant})."
+    },
+    "signals": "schor P.4 (3/3, R43 erfüllt via f22r+f42v); ytsho P.4 (3/3, Corpus-Erstbeleg, R28); choddal P.4 (3/3, Folio-Hapax); dcheodain P.3 (3/3, Folio-Hapax); dshodar P.2 (3/3, Folio-Hapax); shykeody P.1 (3/3, Folio-Hapax); dchoty P.17 (3/3, Folio-Hapax); chokeol P.17 (3/3, Corpus-Erstbeleg); qotchy.qokchy.daiin= P.5 (Blässe-Kolophon); P.19 da!n={plant} (H/C) / da-r={plant} (F): R38-Schlussformel-Variante; Minderheitslesart P.1: fchoiin (H 1/3) vs. fchaiin (C/F 2/3); C-Problemlesung P.13: otd!o!r!ol; qotchol P.2 (H/C 2/3) vs. qotchof (F 1/3)",
+    "pharmacology": "Ophthalmologikum (Pupillenerkrankung); mittelalterliche Indikation: Trübung und Schaudiagnose der Pupille (schor), Scheol-Terminus (ytsho), Blässe-Diagnosekolophon (qotchy.qokchy.daiin=).",
+    "contentLabel": "Blaublütige Augenpflanze (Pupillendiagnose und Scheol-Prognose)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f032r_tr.txt",

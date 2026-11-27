@@ -1,6 +1,6 @@
 /**
  * Bilingual gibberish-test chrome used by GibberishSection and the
- * decipherment-system document (page + markdown export). Resolve via
+ * archive system document (page + markdown export). Resolve via
  * {@link gibberishContent}.
  */
 export const GIBBERISH_CONTENT = {

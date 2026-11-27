@@ -1,20 +1,20 @@
-import { STATS, getStats, resolveOpenProblem, MAPPING, PREFIXES, RULES } from './index.js';
-import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './components/sections/grammar/grammar.data.js';
-import { TESTED, STATS as BACKTEST_STATS, localizedTest } from './components/sections/validierung/backtest.data.js';
-import { runChecks, deriveBacktestStats } from './components/sections/validierung/backtest.runner.js';
-import { CLASSES } from './components/sections/methodology/word-classes.data.js';
-import { comparisonRows } from './components/sections/grammar/language-comparison.data.js';
-import { FOLIOS as LANG_A_FOLIOS } from './components/sections/folios/language-a.meta.js';
-import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from './components/sections/methodology/margin-stars.data.js';
-import { refsForLocale } from './components/sections/home/references.data.js';
-import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from './components/sections/methodology/methodology.data.js';
-import { ARCHIVED_PROBLEMS } from './components/sections/validierung/open-problems.data.js';
-import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
-import { getLexiconRules } from './components/sections/lexicon/lexicon.data.js';
-import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries, _positionProfile } from './mapping-data.js';
-import { releaseBacktestNull } from './components/sections/validierung/protocol.cache.js';
-import { THRESHOLDS, gibberishProtocolLevel } from './components/sections/validierung/validation.data.js';
-import { docChrome } from './components/sections/decipherment/doc.chrome.js';
+import { STATS, getStats, resolveOpenProblem, MAPPING, PREFIXES, RULES } from '$lib';
+import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '../grammar/grammar.data.js';
+import { TESTED, STATS as BACKTEST_STATS, localizedTest } from '../validierung/backtest.data.js';
+import { runChecks, deriveBacktestStats } from '../validierung/backtest.runner.js';
+import { CLASSES } from '../methodology/word-classes.data.js';
+import { comparisonRows } from '../grammar/language-comparison.data.js';
+import { FOLIOS as LANG_A_FOLIOS } from '../folios/language-a.meta.js';
+import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from '../methodology/margin-stars.data.js';
+import { refsForLocale } from './references.data.js';
+import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from '../methodology/methodology.data.js';
+import { ARCHIVED_PROBLEMS } from '../validierung/open-problems.data.js';
+import { openProblemsContent } from '../validierung/open-problems.content.js';
+import { getLexiconRules } from '../lexicon/lexicon.data.js';
+import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries, _positionProfile } from '$lib/mapping-data.js';
+import { releaseBacktestNull } from '../validierung/protocol.cache.js';
+import { THRESHOLDS, gibberishProtocolLevel } from '../validierung/validation.data.js';
+import { archiveDocChrome } from './archive-doc.chrome.js';
 
 /** @param {string} s @param {number} [max] */
 function limitFolios(s, max = 3) {
@@ -25,16 +25,15 @@ function limitFolios(s, max = 3) {
 }
 
 /**
- * Shared data preparation for the Voynich document page and markdown export.
- * Returns a normalized data object consumed by both renderers.
+ * Data of the archive system document page (the Hebrew reading model).
  * @param {'en'|'de'} [locale]
  */
-export function buildDocumentData(locale = 'de') {
+export function buildArchiveDocumentData(locale = 'de') {
   /** @type {Record<string, string>} */
   const severityLabels = openProblemsContent(locale).severityShort;
   /** @type {Record<string, string>} */
   const statusLabels = openProblemsContent(locale).status;
-  const L = docChrome(locale);
+  const L = archiveDocChrome(locale);
   const lexicalEntries = _allLexEntries.map(e => ({
     eva: e.eva,
     heb: e.heb,
@@ -139,7 +138,7 @@ export function buildDocumentData(locale = 'de') {
     starFolios: STAR_FOLIOS,
     confidenceScale: CONFIDENCE_SCALE,
     anchorFolios: ANCHOR_FOLIOS,
-    // Part B lists the archived model's problems; those about the manuscript are part of Part A (A7).
+    // The archived model's problems; those about the manuscript are in the system document.
     openProblems: ARCHIVED_PROBLEMS.map(op => resolveOpenProblem(op, locale)).map(p => ({
       ...p,
       severity: severityLabels[p.severity] ?? p.severity,

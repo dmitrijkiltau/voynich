@@ -1,6 +1,6 @@
 /**
  * Bilingual word-class prose used by WordClassesSection and the
- * decipherment-system document (page + markdown export). Resolve via
+ * archive system document (page + markdown export). Resolve via
  * {@link wordClassesContent}.
  */
 export const WORD_CLASSES_CONTENT = {

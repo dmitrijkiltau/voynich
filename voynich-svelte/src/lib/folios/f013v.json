@@ -48,8 +48,6 @@
       }
     ],
     "petersenRef": "Plant 23 (Petersen)",
-    "pharmacology": "Diuretisch, hämostyptisch; Kieselsäure-reich (Bindegewebestärkung, Wundheilung); Harnwegserkrankungen",
-    "signals": "{plant}×11: Quire-B-Rekord (Korrektur von 9×; H/C/F einig); Doppelblock-Layout (P.1–P.5 Apex-Zone / P.6–P.10 CAULIS-Zone); qoky·daiin= Minikolophon P.5; dal={plant} P.10 (Kolophon-terminaler {plant}-Marker)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -61,9 +59,6 @@
       "folia"
     ],
     "layoutType": "vertical",
-    "rules": {
-      "R16": "Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen)."
-    },
     "plantMorphology": {
       "radix": "Diffus-fibroses Wurzelsystem (hellbraun/beige), beide Stängel verbindend; textfrei; kein Terracotta-Rot.",
       "caulis": "Zwei aufrechte Stängel mit gleichmäßiger Quirl-Segmentstruktur an den Knoten; linker Stängel höher mit terminaler Blütenstruktur, rechter kürzer ohne Blüte.",
@@ -76,6 +71,13 @@
       ]
     },
     "layoutStructure": "Doppelblock-Layout: oberer Textblock P.1–P.5 auf Höhe der FLOS-Zone des linken Stängels, einschließlich Minikolophon P.5 (qoky·daiin=); zentrales Pflanzenbild ohne Textzwischenlagen; unterer Textblock P.6–P.10 auf Höhe der CAULIS/RADIX-Zone mit elf {plant}-Markern konzentriert in P.6–P.10. P.10 schließt mit Kolophon dal= und terminalem {plant}-Marker (Strukturparallele zu f2r P.7: chol.dan={plant})."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Gepaarte {plant}-Marker in P.6–P.9 (je 2 pro Paragraph) bilden Typ-1-Dreisegment-Struktur (Diagnose-{plant}-Brücke-{plant}-Prognose); Doppelblock-Verteilung (P.1–P.5 / P.6–P.10) belegt zugleich Typ 2 (Vertikal-Zweiteilverschreibung: unterschiedliche Pflanzenhöhen)."
+    },
+    "signals": "{plant}×11: Quire-B-Rekord (Korrektur von 9×; H/C/F einig); Doppelblock-Layout (P.1–P.5 Apex-Zone / P.6–P.10 CAULIS-Zone); qoky·daiin= Minikolophon P.5; dal={plant} P.10 (Kolophon-terminaler {plant}-Marker)",
+    "pharmacology": "Diuretisch, hämostyptisch; Kieselsäure-reich (Bindegewebestärkung, Wundheilung); Harnwegserkrankungen"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f013v_tr.txt",

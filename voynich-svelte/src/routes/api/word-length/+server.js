@@ -4,7 +4,6 @@ import {
 	WINDOW_CONCENTRATION,
 	LENGTH_HISTOGRAM,
 	BINOMIAL_FIT,
-	AFFIX_DEPTH,
 	SOURCE_KEYS,
 } from '$lib/components/sections/validierung/word-length.data.js';
 import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
@@ -12,11 +11,10 @@ import { WORD_LENGTH_CONTENT } from '$lib/components/sections/validierung/word-l
 import { version } from '../../../../package.json';
 
 /**
- * Gespeicherte Ergebnisse des OP1-Wortlängen-Audits (Wortlängenverteilung).
- * Gemessen mit dem reproduzierbaren OP1-Toolkit (scripts/word_length_validation/
- * op1_length_test.py, lokale Stolfi-Transkription + Sefaria-/WLC-/Wikisource-/
- * Perseus-/OpenITI-/eBible-Referenzkorpora und Naibbe-Chiffretext). Statische Messergebnisse — nicht live berechnet und
- * nicht aus LEXICON/STATS ableitbar.
+ * Saved results of the word-length measurement, produced by the reproducible toolkit
+ * (scripts/word_length_validation/op1_length_test.py, local Stolfi transcription,
+ * Sefaria/WLC/Wikisource/Perseus/OpenITI/eBible reference corpora and Naibbe
+ * ciphertext). Static results, not computed live.
  */
 export function GET({ url }) {
 	return json(
@@ -42,15 +40,10 @@ export function GET({ url }) {
 				rows: BINOMIAL_FIT,
 				note: WORD_LENGTH_CONTENT.binomialFit.note,
 			},
-			affixDepth: {
-				columns: AFFIX_DEPTH.columns,
-				rows: AFFIX_DEPTH.rows,
-				note: WORD_LENGTH_CONTENT.affixDepth.note,
-			},
 			remaining: WORD_LENGTH_CONTENT.remaining.items,
 			sources: corpusSources(SOURCE_KEYS, 'de'),
 			toolkit: {
-				name: 'OP1-Toolkit',
+				name: 'Wortlängen-Toolkit',
 				downloadUrl: `${url.origin}/downloads/word-length-validation.zip`,
 				scripts: ['op1_length_test.py', 'fetch_all.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_italian.py', 'fetch_latin.py', 'fetch_extra.py', 'reference_texts.py', 'stolfi.py'],
 				note: 'Reproduzierbare Analyse (op1_length_test.py); Referenzkorpora nicht enthalten, Download per Skript (fetch_*.py), siehe Toolkit-README.',

@@ -2,7 +2,7 @@
 	import { STATS, pageTitle } from '$lib';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import ToolShell from '$lib/components/ToolShell.svelte';
-	import TranslatorSection from '$lib/components/sections/home/TranslatorSection.svelte';
+	import TranslatorSection from '$lib/components/sections/archive/TranslatorSection.svelte';
 	import { evaBar } from '$lib/eva-bar.svelte.js';
 </script>
 

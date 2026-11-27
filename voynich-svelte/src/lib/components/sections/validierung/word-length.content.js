@@ -1,14 +1,13 @@
 export const WORD_LENGTH_CONTENT = {
-  title: 'Wortlängenverteilung (OP1-Audit)',
+  title: 'Wortlängenverteilung',
   tabs: {
     dist: 'Kennzahlen',
     window: 'Fensterkonzentration',
     hist: 'Histogramm',
     binom: 'Binomialfit',
-    affix: 'Affigierung',
   },
   intro:
-    'OP1 behauptete eine rigide, zu schmale Wortlängenverteilung für freie semitische Morphologie. Skaleninvariant gegen echte semitische Referenzen gemessen (Mischna, Westminster Leningrad Codex) trifft das nicht zu: das Voynich-Korpus ist gleich weit oder weiter gestreut als die Referenzen, nicht enger. Für eine semitische Sprache spricht das nicht: Die Naibbe-Chiffre mit lateinischem Klartext liegt knapp darunter (CV 0,310). Die Wortlänge trennt die Modelle nicht. Details siehe <a href="/validierung?check=open-problems">Offene Probleme</a>.',
+    'Die Wortlängenverteilung des Voynich-Korpus neben natürlichsprachigen Referenzkorpora, Kontrolltexten und einem Chiffretext, skaleninvariant gemessen. Das Manuskript (CV 0,347) liegt im Band der hebräischen und aramäischen Referenzen (0,326–0,363), unter den italienischen und lateinischen Kontrollen; die Naibbe-Chiffre mit lateinischem Klartext liegt knapp darunter (CV 0,310). Die Wortlänge trennt die Modelle nicht. Siehe <a href="/validierung?check=model-comparison">Modellvergleich</a>.',
   corpusNote:
     '226 lokale Stolfi-Transkriptionen (224 Folios), H-/C-/F-Layer, gegen 62 Traktate der Kern-Mischna (Sefaria-Export), WLC (hebräisch/aramäisch getrennt), italienische (Dante, Boccaccio) und lateinische Kontrolltexte (Vergil, Caesar). Erweitert um mittelalterliches Hebräisch (Mischne Tora, 88 Bücher), Aramäisch (Targum Onkelos, 5 Bücher), Arabisch in arabischer (Ibn al-Baiṭār) und hebräischer Schrift (judäo-arabischer „Führer der Unschlüssigen“), mittellateinische Kontrolltexte (Macer Floridus, Gesta Romanorum), Hawaiisch (Bibel 1868), Griechisch (Dioskurides, De materia medica) und den Chiffretext der Naibbe-Chiffre.',
   headline: [
@@ -43,7 +42,7 @@ export const WORD_LENGTH_CONTENT = {
   windowConcentration: {
     title: 'Konzentration bei gleicher Fensterbreite',
     columns: ['Verteilung', 'bestes 3er-Fenster', 'bestes 5er-Fenster'],
-    note: 'Das in OP1 genannte Fenster 4–8 EVA-Glyphen fasst 79,69 % der Tokens, weniger als das beste gleich breite Fenster in jeder semitischen Referenz (hebräisch, aramäisch und arabisch, mindestens 87,96 %).',
+    note: 'Das Fenster 4–8 EVA-Glyphen fasst 79,69 % der Tokens, weniger als das beste gleich breite Fenster in jeder semitischen Referenz (hebräisch, aramäisch und arabisch, mindestens 87,96 %).',
   },
   histogram: {
     title: 'Längenhistogramm (Anteil der Tokens in %)',
@@ -55,20 +54,15 @@ export const WORD_LENGTH_CONTENT = {
     columns: ['Verteilung', 'Fit', 'TVD'],
     note: 'Die oft zitierte Binomialnähe der Voynich-Wortlängen ist kein Unterscheidungsmerkmal: die semitischen Referenzen lassen sich ebenso gut oder besser durch eine Binomialverteilung beschreiben.',
   },
-  affixDepth: {
-    title: 'Affigierungstiefe (Proklitika je Wort)',
-    firstColumn: '',
-    note: 'Voynich-Werte sind eine Obergrenze (maximal gegriffene R41-Kette, Rest muss korpusbelegtes Token sein); für die Mischna liegt keine morphologische Annotation vor.',
-  },
   remaining: {
-    title: 'Verbleibende Restbefunde (nicht Teil von OP1)',
+    title: 'Restbefunde',
     items: [
       'Im Konsonantenskelett sind Voynich-Wörter im Mittel 0,54 Buchstaben (≈13 %) kürzer als mischnische.',
       '3,64 % der Tokens sind einbuchstabig, gegen 0,05 % (Mischna) und 0,00 % (WLC): eine Frage der Wortabtrennung, nicht der Längenverteilung; ohne Klärung der Spatienfrage nicht entscheidbar.',
     ],
   },
   methodNote:
-    'Methode: EVA-Tokens über stolfi.tokenize() (99,73 % der H-Layer-Tokens, Klammerartefakte/Unsicherheitsmarker ausgeschlossen), Umrechnung ins Konsonantenskelett über das projekteigene Mapping und Positionsregel R2. Mischna bereinigt um HTML-Seitenmarker, lateinschriftliche Zeilen, Bibelstellen-Klammerverweise und Geresch/Gerschajim-Abkürzungen. WLC über OSIS-XML je `<w>`-Element, Niqqud/Teamim entfernt, Proklitikazahl aus dem morph-Attribut. Erweiterte Korpora: Sefaria-Texte wie die Mischna bereinigt, Maqaf als Worttrenner, Abkürzungen (Gerschajim, Geresch) ausgeschlossen; im Judäo-Arabischen ist der Geresch dagegen ein diakritisches Zeichen (ד׳ = ḏāl) und wird entfernt, ohne das Wort zu verwerfen. Arabisch ohne Harakat und Tatwil, Proklitika wie geschrieben angehängt. Lateinschriftliche Texte als Buchstabenfolgen. Griechisch ohne Akzente, Hauchzeichen und Iota subscriptum, kritischer Apparat entfernt. Naibbe-Chiffretext als EVA-Tokens.',
+    'Methode: EVA-Tokens über stolfi.tokenize() (99,73 % der H-Layer-Tokens, Klammerartefakte/Unsicherheitsmarker ausgeschlossen), Umrechnung ins Konsonantenskelett über die Zeichenzuordnung des archivierten hebräischen Modells (eines der geprüften Modelle). Mischna bereinigt um HTML-Seitenmarker, lateinschriftliche Zeilen, Bibelstellen-Klammerverweise und Geresch/Gerschajim-Abkürzungen. WLC über OSIS-XML je `<w>`-Element, Niqqud/Teamim entfernt, Proklitikazahl aus dem morph-Attribut. Erweiterte Korpora: Sefaria-Texte wie die Mischna bereinigt, Maqaf als Worttrenner, Abkürzungen (Gerschajim, Geresch) ausgeschlossen; im Judäo-Arabischen ist der Geresch dagegen ein diakritisches Zeichen (ד׳ = ḏāl) und wird entfernt, ohne das Wort zu verwerfen. Arabisch ohne Harakat und Tatwil, Proklitika wie geschrieben angehängt. Lateinschriftliche Texte als Buchstabenfolgen. Griechisch ohne Akzente, Hauchzeichen und Iota subscriptum, kritischer Apparat entfernt. Naibbe-Chiffretext als EVA-Tokens.',
   reproduction: {
     title: 'Reproduktion & Quellen',
     downloadLabel: 'Toolkit herunterladen (.zip)',

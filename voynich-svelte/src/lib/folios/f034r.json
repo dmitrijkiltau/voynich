@@ -52,8 +52,6 @@
       }
     ],
     "petersenRef": "Scabiosa",
-    "pharmacology": "Hauterkrankungen, Krätze, Wundbehandlung; mittelalterlich belegt bei Juckreiz und Hautausschlag.",
-    "signals": "olar (Erstbeleg f34r), olam (Erstbeleg f34r), todaly (Hapax, nur f34r P.9), ysair (Quasi-Hapax, f34r P.8 + 1 Minderheitslesart f106v), dardy= (Kolophon P.9), chcthy= (Kolophon P.16)",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -62,11 +60,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": null,
-    "rules": {
-      "R14": "Wurzel rotbraun ausgeführt und weitgehend textfrei; untere Zonen des Folios ohne Textbeschriftung.",
-      "R16": "Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts).",
-      "R38": "{plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy=, konform mit dem beobachteten Muster in Quire E."
-    },
     "plantMorphology": {
       "radix": "Verzweigte Pfahlwurzel in rotbrauner Ausführung, mehrere seitliche Ausläufer, nach unten verjüngend.",
       "caulis": "Einzelner aufrechter Stängel, grün, im oberen Bereich gegabelt, in kugeligen Blütenköpfen endend.",
@@ -74,6 +67,15 @@
       "flosFructus": "2–3 kugelförmige Blütenköpfe in Blau; keine Einzelblütendetails erkennbar.",
       "coloring": "Blattwerk grün; Wurzel rotbraun; Blüten blau; Stängel grün-grau."
     }
+  },
+  "archive": {
+    "rules": {
+      "R14": "Wurzel rotbraun ausgeführt und weitgehend textfrei; untere Zonen des Folios ohne Textbeschriftung.",
+      "R16": "Text gliedert sich in zwei Kolonnen beidseitig der zentralen Pflanze; {plant}-Marker unterteilen beide Spalten in zahlreiche Segmente (P.1–P.9 links, P.11–P.16 rechts).",
+      "R38": "{plant}-Marker erscheinen durchgehend als Binnentrenner innerhalb der Paragraphen, nicht am Paragraphenanfang; P.9 endet mit dardy= (Kolophon), P.16 mit chcthy=, konform mit dem beobachteten Muster in Quire E."
+    },
+    "signals": "olar (Erstbeleg f34r), olam (Erstbeleg f34r), todaly (Hapax, nur f34r P.9), ysair (Quasi-Hapax, f34r P.8 + 1 Minderheitslesart f106v), dardy= (Kolophon P.9), chcthy= (Kolophon P.16)",
+    "pharmacology": "Hauterkrankungen, Krätze, Wundbehandlung; mittelalterlich belegt bei Juckreiz und Hautausschlag."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f034r_tr.txt",

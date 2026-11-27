@@ -1,8 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { LACUNA } from '$lib';
-import { deriveParagraphInfo, tokenSigners, folioSlug, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
-import { computeFolioReadability } from '$lib/lexicon-lookup.js';
-import { mergeAutoRuleEvidence } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { deriveParagraphInfo, tokenSigners, folioSlug, deriveTotusNote } from '$lib/eva-utils.js';
+import { buildFolioArchive } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { version } from '../../../../../package.json';
 
 const _folioModules = /** @type {Record<string, any>} */ (
@@ -55,7 +54,7 @@ function extractParaInfos(data) {
 		});
 }
 
-export function GET({ params }) {
+export function GET({ params, url }) {
 	const slug = params.slug.toLowerCase();
 
 	if (LACUNA.has(slug)) {
@@ -73,19 +72,14 @@ export function GET({ params }) {
 	const data = /** @type {any} */ (mod.default ?? mod);
 	const paragraphs = extractParaInfos(data);
 
-	// Compile the same derived state as the UI and markdown export: merge in
-	// auto-derived rule evidence (manual entries win) and the TOTUS layout note.
-	let iconographic = mergeAutoRuleEvidence(data.iconographic ?? {}, data.folio);
+	// Compile the same derived state as the UI and markdown export: the TOTUS layout note.
+	let iconographic = data.iconographic ?? null;
 	const totusNote = iconographic ? deriveTotusNote(iconographic.textFreeZones) : null;
 	if (totusNote) {
 		iconographic = { ...iconographic, layoutStructure: [iconographic.layoutStructure, totusNote].filter(Boolean).join(' ') };
 	}
-	if (iconographic?.rules) {
-		iconographic = {
-			...iconographic,
-			rules: Object.fromEntries(Object.entries(iconographic.rules).sort(([a], [b]) => compareRuleIds(a, b))),
-		};
-	}
+	// The archived model is part of the response only on request (?archive=1).
+	const withArchive = url.searchParams.get('archive') === '1';
 
 	return json({
 		version,
@@ -107,10 +101,10 @@ export function GET({ params }) {
 		starSide: data.starSide ?? 'left',
 		stars: data.stars ?? null,
 		analysis: data.analysis ?? null,
-		iconographic: iconographic ?? null,
+		iconographic,
 		transcription: data.transcriptions ?? null,
 		paragraphs,
-		readability: computeFolioReadability(data),
+		...(withArchive ? { archive: buildFolioArchive(data, data.folio) } : {}),
 	}, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});

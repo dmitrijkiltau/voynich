@@ -1,6 +1,5 @@
 <script>
 	import { onMount } from 'svelte';
-	import { LEXICON } from '$lib';
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
@@ -87,25 +86,21 @@
 	const PAGE = 100;
 	let register = $state('all');
 	let startOnly = $state(false);
-	let lexiconOnly = $state(false);
 	let query = $state('');
 	let limit = $state(PAGE);
-
-	const lexiconSet = new Set(LEXICON.map((e) => e.eva));
 
 	const filtered = $derived.by(() => {
 		const q = query.trim().toLowerCase();
 		return rows.filter((r) =>
 			(register === 'all' || r.register === register)
 			&& (!startOnly || r.start)
-			&& (!lexiconOnly || lexiconSet.has(r.eva))
 			&& (!q || r.eva.includes(q)));
 	});
 	const visible = $derived(filtered.slice(0, limit));
 
 	// A filter change starts again at the first page.
 	$effect(() => {
-		void [register, startOnly, lexiconOnly, query];
+		void [register, startOnly, query];
 		limit = PAGE;
 	});
 
@@ -205,7 +200,7 @@
 		</TabPanel>
 
 		<TabPanel id="names" active={activeTab} idPrefix="hapax">
-			<HapaxNames {rows} lexicon={lexiconSet} text={C.names} />
+			<HapaxNames {rows} text={C.names} />
 		</TabPanel>
 
 		<TabPanel id="list" active={activeTab} idPrefix="hapax">
@@ -220,8 +215,6 @@
 					onclick={() => { startOnly = false; }}>{C.list.starts.all}</Button>
 				<Button variant="outline" size="xs" active={startOnly} activeVariant="soft" aria-pressed={startOnly}
 					onclick={() => { startOnly = true; }}>{C.list.starts.start}</Button>
-				<Button variant="outline" size="xs" active={lexiconOnly} activeVariant="soft" aria-pressed={lexiconOnly}
-					onclick={() => { lexiconOnly = !lexiconOnly; }}>{C.list.lexiconOnly}</Button>
 				<input class="wc-input hx-search" type="search" bind:value={query} placeholder={C.list.search} aria-label={C.list.searchLabel} />
 			</div>
 			<p class="hx-note">{C.list.count(visible.length, filtered.length)}</p>
@@ -240,7 +233,6 @@
 								<th>{C.list.columns.position}</th>
 								<th>{C.list.columns.length}</th>
 								<th>{C.list.columns.nearest}</th>
-								<th>{C.list.columns.lexicon}</th>
 								<th>{C.list.columns.cls}</th>
 							</tr>
 						</thead>
@@ -256,7 +248,6 @@
 									<td>{r.start ? C.list.positionNames.start : C.list.positionNames.other}</td>
 									<td class="hx-n">{r.length}</td>
 									<td class="hx-n">{#if near.eva}<VoynichWord eva={near.eva} size="sm" showEva /> ({near.distance}){:else}{C.list.atLeast(near.distance)}{/if}</td>
-									<td>{#if lexiconSet.has(r.eva)}<Chip variant="gold" title={C.list.inLexicon}>✓</Chip>{/if}</td>
 									<td>{#if cls}<Chip variant={cls === 'name' ? 'blue' : 'default'}>{C.list.classNames[cls]}</Chip>{/if}</td>
 								</tr>
 							{/each}

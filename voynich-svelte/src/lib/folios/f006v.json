@@ -78,8 +78,6 @@
       }
     ],
     "petersenRef": "Plant 11 (Petersen). Morphologie (sechs kugelige, stachelig umhüllte Blütenköpfe mit blauem Kern + sechs quirlständige stern-/handförmige Blätter in drei Ebenen + verzweigtes helles Wurzelwerk) → Eryngium (Blaue Distel/Mannstreu). Konf. ★★★★",
-    "pharmacology": "Eryngium-Arten in mittelalterlicher Medizin als Diuretikum, Tonikum und Wundheilmittel dokumentiert; konsistent mit dem Heilungsterminus lor (R20) im Text.",
-    "signals": "sar (P.1, Pos. 2–3: Erstbeleg des Ankerworts sar im Gesamtkorpus, Lexikoneintrag \"Arzt/Meister\", F/H/U bestätigt); lor (P.11, R20: direktionales Antonymenpaar lor↔lshol, \"zu Licht/Heilung\"); octham= (P.21, Schlusskolophon, corpus-Erstbeleg, C/F/H/U 4/4 bestätigt); dom= (P.5, Kolophon-Marker; Transkriptoren uneinig: H/C lesen zusammengezogen doldom, F/U trennen dol.dom)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -92,11 +90,6 @@
       "folia"
     ],
     "layoutType": null,
-    "rules": {
-      "R16": "",
-      "R21": "",
-      "R33": ""
-    },
     "plantMorphology": {
       "radix": "Verzweigtes, helles (sandfarbenes) Wurzelwerk unten zentral; textfrei.",
       "caulis": "Einzelner aufrechter Hauptstängel; dichotom verzweigt zu vier Ästen im oberen Bereich; grün; textfrei.",
@@ -108,7 +101,17 @@
         "blue"
       ]
     },
-    "layoutStructure": "21 Absätze (P.1–P.21), dreigliedrig. Block A (P.1–P.5, oberer linker Textblock): P.1 und P.2 ohne {plant}-Marker, P.1 bildlich durch eine Blüte unterbrochen (R16 Typ 1); P.3 und P.4 mit {plant}-Infix (okol-{plant}rychos, okody-{plant}ytody; in R16-Evidenz als möglicher Sub-Typ 3/Label-Infix bereits erfasst); P.5 schließt mit Kolophon-Marker dom= (Lesart zwischen Transkriptoren uneinheitlich, s. Signale). Block B (P.6–P.17, zwölf Kurzparagraphen mit je einem terminalen {plant}-Marker, dem Pflanzenkontur folgend). Block C (P.18–P.21, unterer Abschlussblock ohne {plant}-Marker; P.21 schließt mit Kolophon octham=, corpus-Erstbeleg). R38: {plant} steht an keiner Stelle am Paragraphenanfang, konform zur Quire-A-Norm."
+    "layoutStructure": "21 Absätze (P.1–P.21), dreigliedrig. Block A (P.1–P.5, oberer linker Textblock): P.1 und P.2 ohne {plant}-Marker, P.1 bildlich durch eine Blüte unterbrochen; P.3 und P.4 mit {plant}-Infix (okol-{plant}rychos, okody-{plant}ytody); P.5 endet mit dom= (Lesart zwischen Transkriptoren uneinheitlich). Block B (P.6–P.17, zwölf Kurzparagraphen mit je einem terminalen {plant}-Marker, dem Pflanzenkontur folgend). Block C (P.18–P.21, unterer Abschlussblock ohne {plant}-Marker; P.21 endet mit octham=). {plant} steht an keiner Stelle am Paragraphenanfang."
+  },
+  "archive": {
+    "rules": {
+      "R16": "",
+      "R21": "",
+      "R33": ""
+    },
+    "signals": "sar (P.1, Pos. 2–3: Erstbeleg des Ankerworts sar im Gesamtkorpus, Lexikoneintrag \"Arzt/Meister\", F/H/U bestätigt); lor (P.11, R20: direktionales Antonymenpaar lor↔lshol, \"zu Licht/Heilung\"); octham= (P.21, Schlusskolophon, corpus-Erstbeleg, C/F/H/U 4/4 bestätigt); dom= (P.5, Kolophon-Marker; Transkriptoren uneinig: H/C lesen zusammengezogen doldom, F/U trennen dol.dom)",
+    "pharmacology": "Eryngium-Arten in mittelalterlicher Medizin als Diuretikum, Tonikum und Wundheilmittel dokumentiert; konsistent mit dem Heilungsterminus lor (R20) im Text.",
+    "layout": "P.1: Blütenunterbrechung nach R16 Typ 1. P.3 und P.4: {plant}-Infix in der R16-Evidenz als möglicher Sub-Typ 3/Label-Infix erfasst. P.5 schließt mit Kolophon-Marker dom= (s. Signale), P.21 mit Kolophon octham=, corpus-Erstbeleg. R38: konform zur Quire-A-Norm."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f006v_tr.txt",

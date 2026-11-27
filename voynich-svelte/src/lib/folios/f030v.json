@@ -50,8 +50,6 @@
       }
     ],
     "petersenRef": "Boragine (Plant 58)",
-    "pharmacology": "Diuretische, hämostyptische und antiphlogistische Anwendung; Verwendung als Stärkungsmittel und bei Rheuma; erhöhte Scheol-Dichte (sho/shosaiin/sheoldy) deutet auf Dosierungshinweise für die Brennwirkung der Brennhaare hin; cphoaiin (P.8) als pharmakologischer Corpus-Erstbeleg; chokcheey (P.11) als Schlusskolophon-Formel (Lebensvorschrift); sos zweifach auf diesem Folio (P.7, P.9).",
-    "signals": "shosaiin in P.1 (H/C/F 3/3). dain in P.5 (H/C/F 3/3; R43 erfüllt). ytor in P.5 (H/C/F 3/3; R28: y+t+or-Analyse, Anwendung auf kurzen or-Stamm). sos in P.7 (H/C/F 3/3) und P.9 (H/C/F 3/3). kcho·tcho·ctho morphologisches Triplett in P.7 (H/F 2/3; C: Spaltung sho!kcho!tcho). cphoaiin in P.8 (H/C/F 3/3; Corpus-Erstbeleg). chokcheey in P.11 (H/C/F 3/3; Corpus-Erstbeleg); P.11 Schlusskolophon: s!ol·chokcheey·daiin·kchydy= (H/F) bzw. shol·chokcheey·daiin·kchydy= (C: shol-Lesung Minderheitslesart). 7 {plant}-Marker (P.4–P.8, P.10, P.11). Bifolio bD3 (f27+f30), Quire D innen.",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -60,9 +58,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "irregular",
-    "rules": {
-      "R28": "ytor in P.5 (H/C/F 3/3) als Kompositum y+t+or; Anwendung auf kurzen or-Stamm ohne Vokalpräfix."
-    },
     "plantMorphology": {
       "radix": "Mehrere horizontal ausgreifende, knollig-wellenförmige Faserwurzeln in orange-brauner Tönung (tan nach Reeds); vollständig im untersten Bildviertel, ohne Textüberlagerung.",
       "caulis": "Einzelner, schlanker, aufrechter Hauptstängel in hellem Gelbgrün; trägt mehrere gegenständige Blattpaare über die gesamte Stängellänge.",
@@ -74,6 +69,13 @@
       ]
     },
     "layoutStructure": "Text in der oberen Seitenhälfte (P.1–P.11, elf Paragraphen); sieben Paragraphen enden mit {plant}-Marker (P.4–P.8, P.10, P.11); P.1–P.3 und P.9 ohne {plant}. P.11 als Schlusskolophon mit Kolophon-Zeichen (=) und terminalem {plant}. Pflanzenillustration dominiert die untere Seitenhälfte; RADIX im untersten Bildviertel vollständig textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R28": "ytor in P.5 (H/C/F 3/3) als Kompositum y+t+or; Anwendung auf kurzen or-Stamm ohne Vokalpräfix."
+    },
+    "signals": "shosaiin in P.1 (H/C/F 3/3). dain in P.5 (H/C/F 3/3; R43 erfüllt). ytor in P.5 (H/C/F 3/3; R28: y+t+or-Analyse, Anwendung auf kurzen or-Stamm). sos in P.7 (H/C/F 3/3) und P.9 (H/C/F 3/3). kcho·tcho·ctho morphologisches Triplett in P.7 (H/F 2/3; C: Spaltung sho!kcho!tcho). cphoaiin in P.8 (H/C/F 3/3; Corpus-Erstbeleg). chokcheey in P.11 (H/C/F 3/3; Corpus-Erstbeleg); P.11 Schlusskolophon: s!ol·chokcheey·daiin·kchydy= (H/F) bzw. shol·chokcheey·daiin·kchydy= (C: shol-Lesung Minderheitslesart). 7 {plant}-Marker (P.4–P.8, P.10, P.11). Bifolio bD3 (f27+f30), Quire D innen.",
+    "pharmacology": "Diuretische, hämostyptische und antiphlogistische Anwendung; Verwendung als Stärkungsmittel und bei Rheuma; erhöhte Scheol-Dichte (sho/shosaiin/sheoldy) deutet auf Dosierungshinweise für die Brennwirkung der Brennhaare hin; cphoaiin (P.8) als pharmakologischer Corpus-Erstbeleg; chokcheey (P.11) als Schlusskolophon-Formel (Lebensvorschrift); sos zweifach auf diesem Folio (P.7, P.9)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f030v_tr.txt",

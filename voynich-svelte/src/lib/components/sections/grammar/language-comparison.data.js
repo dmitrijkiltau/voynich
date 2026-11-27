@@ -201,7 +201,7 @@ export const EVIDENCE = [
 
 /**
  * Comparison rows flattened to plain strings for one locale — shared by the
- * Markdown export and the decipherment-system document.
+ * Markdown export and the archive system document.
  * @param {'en'|'de'} locale
  * @returns {Array<{ id: string, feature: string, verdict: ComparisonVerdict, langA: string, langB: string, note: string }>}
  */

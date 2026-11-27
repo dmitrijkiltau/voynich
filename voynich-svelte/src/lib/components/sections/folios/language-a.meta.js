@@ -9,8 +9,9 @@ export const FOLIOS = Object.entries(_folioModules)
     const d = /** @type {any} */ (m.default ?? m);
     return {
       folio:  d.folio,
-      plant:  d.analysis.contentLabel,
-      signal: d.analysis.signals,
+      // The archive keeps the original label where it carried a reading of the archived model.
+      plant:  d.archive?.contentLabel ?? d.analysis.contentLabel,
+      signal: d.archive?.signals ?? '–',
       confidenceStars:  d.analysis.confidenceStars,
     };
   });

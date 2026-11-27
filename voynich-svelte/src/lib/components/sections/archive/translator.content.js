@@ -1,7 +1,7 @@
 import { linkFor } from '$lib/i18n/link.js';
 
 /**
- * Bilingual translator content (homepage launcher + /translator page). Resolve via
+ * Bilingual translator content (/translator page). Resolve via
  * {@link translatorContent}.
  */
 export const TRANSLATOR_CONTENT = {

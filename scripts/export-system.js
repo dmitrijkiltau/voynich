@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Exports the formal decipherment system document to the repository root as
+ * Exports the system document (model-independent findings) to the repository root as
  * voynich-entzifferungssystem-<version>.md: the same Markdown the site serves
  * at /de/voynich-entzifferungssystem.md (generateMarkdown('de') in
  * markdown-export.js), so audits always compare against the current release.

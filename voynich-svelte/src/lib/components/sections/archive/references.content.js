@@ -1,6 +1,6 @@
 /**
  * Bilingual references chrome used by ReferencesSection and the
- * decipherment-system document (page + markdown export). Resolve via
+ * archive system document (page + markdown export). Resolve via
  * {@link referencesContent}.
  */
 export const REFERENCES_CONTENT = {

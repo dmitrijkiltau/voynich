@@ -80,8 +80,6 @@
       }
     ],
     "petersenRef": null,
-    "pharmacology": "Ophthalmologische Indikation (shoiin = שׁוֹ+עַיִן, Doppelbeleg P.4+P.6, Rückwärtstest Typ II bestätigt)",
-    "signals": "daiin 8× (Rekord, präsenzbasiert P.1×2, P.2×2, P.4, P.5×2, P.7); shoiin×2 (P.4, P.6: Erstbeleg, Doppelbeleg auf demselben Folio); dy= Kolophon P.3; chckhan= Kolophon P.7 (Erstbeleg, Hapax auf diesem Folio, R43 offen)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -102,6 +100,10 @@
       "flosFructus": "Je eine endständige, nickende, tiefblaue Glockenblüte pro Stängel.",
       "coloring": "Blau (Blüten), Grün (Blätter), Beige-Braun (Wurzel)."
     }
+  },
+  "archive": {
+    "signals": "daiin 8× (Rekord, präsenzbasiert P.1×2, P.2×2, P.4, P.5×2, P.7); shoiin×2 (P.4, P.6: Erstbeleg, Doppelbeleg auf demselben Folio); dy= Kolophon P.3; chckhan= Kolophon P.7 (Erstbeleg, Hapax auf diesem Folio, R43 offen)",
+    "pharmacology": "Ophthalmologische Indikation (shoiin = שׁוֹ+עַיִן, Doppelbeleg P.4+P.6, Rückwärtstest Typ II bestätigt)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f010v_tr.txt",

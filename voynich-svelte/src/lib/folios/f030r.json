@@ -48,8 +48,6 @@
       }
     ],
     "petersenRef": "Borago officinalis (Plant 58)",
-    "pharmacology": "Ophthalmologisches Präparat; Anwendung bei Blässe und Augenlichtstörungen (Pupillenheilung); Frucht (FRUCTUS) und Rhizom (CAULIS) als Wirkstoffträger.",
-    "signals": "13 Paragraphen; 12 {plant}-Marker; P.11: cheor·chey·cheor·chey: ABAB-Verflechtung (H/C/F 3/3, R19 Typ E); Kolophon P.7: qor·chain·cthorchy= (Dreiterm positiv, H/C/F 3/3); Kolophon P.13: chodaiin·chtchey·chear·shy·keey= (H/C/F 3/3); chor solitär P.12 zwischen zwei {plant}-Markern (H/C/F 3/3); chain P.7 (H/C/F 3/3); chorain P.3 (H/C/F 3/3, Alias-Form zu choraiin); cthorchy P.7 (H/C/F 3/3); dchorol P.6 (H/C/F 3/3); soin P.4 (H/C/F präsenzbasiert; Positionalversatz durch qop!char-Tokenisierungsdivergenz); opchol P.8 (H/F 2/3; C liest opcholol, Wortgrenzenabweichung); chseeor P.6 (H/C 2/3, positionale Divergenz; F liest chseeordy als Kompositum); Bifolio bD3, Quire D; Indikation: Blässe-Ophthalmologie, Pupillenheilung, Licht-Leben-Formel",
     "confidenceStars": "5"
   },
   "iconographic": {
@@ -66,6 +64,10 @@
       "coloring": "Blätter in deckenden Grüntönen; Beeren dunkelblau bis schwarzblau; Stängel und Rhizom ungefärbt (beige)."
     },
     "layoutStructure": "Textblock in zwei vertikalen Zonen: P.1–P.7 als obere Textzone auf Höhe des Fruchtstands (FRUCTUS/BACCAE-Ebene); P.8–P.13 als untere Textzone auf Blatt- und Stängelebene (FOLIUM/CAULIS-Ebene). In P.12 steht chor solitär zwischen zwei {plant}-Markern (dar-{plant}chor-{plant}); in P.7 und P.13 stehen Kolophon-Abschlüsse (=-Siegel) ohne nachfolgende {plant}-Marker."
+  },
+  "archive": {
+    "signals": "13 Paragraphen; 12 {plant}-Marker; P.11: cheor·chey·cheor·chey: ABAB-Verflechtung (H/C/F 3/3, R19 Typ E); Kolophon P.7: qor·chain·cthorchy= (Dreiterm positiv, H/C/F 3/3); Kolophon P.13: chodaiin·chtchey·chear·shy·keey= (H/C/F 3/3); chor solitär P.12 zwischen zwei {plant}-Markern (H/C/F 3/3); chain P.7 (H/C/F 3/3); chorain P.3 (H/C/F 3/3, Alias-Form zu choraiin); cthorchy P.7 (H/C/F 3/3); dchorol P.6 (H/C/F 3/3); soin P.4 (H/C/F präsenzbasiert; Positionalversatz durch qop!char-Tokenisierungsdivergenz); opchol P.8 (H/F 2/3; C liest opcholol, Wortgrenzenabweichung); chseeor P.6 (H/C 2/3, positionale Divergenz; F liest chseeordy als Kompositum); Bifolio bD3, Quire D; Indikation: Blässe-Ophthalmologie, Pupillenheilung, Licht-Leben-Formel",
+    "pharmacology": "Ophthalmologisches Präparat; Anwendung bei Blässe und Augenlichtstörungen (Pupillenheilung); Frucht (FRUCTUS) und Rhizom (CAULIS) als Wirkstoffträger."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f030r_tr.txt",

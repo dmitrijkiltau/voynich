@@ -8,7 +8,7 @@ import { lexLookup } from '$lib/lexicon-lookup.js';
 import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 import { linkFor } from '$lib/i18n/link.js';
 import { t } from '$lib/i18n/messages.js';
-import { folioSlug } from '$lib/eva-utils.js';
+import { archivedFolioPath } from '$lib/eva-utils.js';
 
 /**
  * Lexicon entry page loader, shared by /lexicon/[lexem] and /de/lexikon/[lexem]
@@ -177,7 +177,7 @@ export function load({ params, locals }) {
 	// anchorFolio reads like "f1r P3.16 (…)"; only the folio id is linkable.
 	const anchorFolioId = String(entry.anchorFolio ?? '').split(/\s/)[0];
 	const anchorFolio = anchorFolioId
-		? { id: anchorFolioId, href: linkFor(locale, '/folio/' + folioSlug(anchorFolioId)) }
+		? { id: anchorFolioId, href: linkFor(locale, archivedFolioPath(anchorFolioId)) }
 		: null;
 
 	const frequency = WORD_INDEX[lexem] ?? null;

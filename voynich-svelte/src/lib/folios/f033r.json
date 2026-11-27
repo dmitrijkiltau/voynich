@@ -57,8 +57,6 @@
       }
     ],
     "petersenRef": "Mandragora? (Petersen, ohne Bindung)",
-    "pharmacology": null,
-    "signals": "Humanoid-anthropomorphe Wurzelform (charakteristisch für Mandragora officinarum); {plant}-Marker in P.6 Pos.8 (nicht am Paragraphenanfang, R38-konform); Kolophon P.7 mit okeeey= (R39); Corpus-Erstbelege auf diesem Folio: tshdar, shdor, shepchdy, yfoldy, qofockhdy, lfchdy, qokaldy, chdal, ytchedy; chdal (60 Belege): Positionsanalyse zeigt Median Pos.6, 40 % mittig, häufig kolophon- und figurenadjazent (chdal·chdam·charam=, chdal·lchedy=, chdal·aiin-{figure}): kein Inhaltswort, formelhafter Gebrauch, kein Lexikoneintrag; chechdaiin (H/C 2/3, P.3) und otardam (H/F 2/3, P.2) als morphologische Zusammenschreibungen zweier Transkriptoren; P.5 ab Pos.5 hohe Transkriptor-Divergenz (Worttrennung olkor vs. ol+kor; F-spezifischer or!aiin-Merger); qakar (H-only, P.5 Pos.12): Hapax, nicht lexikon-fähig.",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -67,9 +65,6 @@
     "hasRedStructure": false,
     "textFreeZones": [],
     "layoutType": null,
-    "rules": {
-      "R39": "P.7 endet mit okeeey=: kanonisches Kolophon-Finale mit =-Marker; dar.chos als Einleitung des Kolophons."
-    },
     "plantMorphology": {
       "radix": "Gabelförmige, zweiästige Wurzel in humanoid-anthropomorpher Gestalt; die zwei Hauptäste bilden stilisierte Gliedmaßen; die Wurzel nimmt die untere Bildhälfte ein; helle Beige/Braun-Tönung, keine Rotfärbung erkennbar.",
       "caulis": "Aufrechter Zentralstiel, von der Wurzelbasis aufsteigend; kurz und gedrungen unterhalb der Blattrosette.",
@@ -82,6 +77,12 @@
       ]
     },
     "layoutStructure": "Paragraphen P.1–P.5 füllen den oberen und seitlichen Textmantel. P.6 endet mit okal-{plant} am rechten Bildrand. P.7 steht als separate Abschlusszeile mit Kolophon-Finale (=)."
+  },
+  "archive": {
+    "rules": {
+      "R39": "P.7 endet mit okeeey=: kanonisches Kolophon-Finale mit =-Marker; dar.chos als Einleitung des Kolophons."
+    },
+    "signals": "Humanoid-anthropomorphe Wurzelform (charakteristisch für Mandragora officinarum); {plant}-Marker in P.6 Pos.8 (nicht am Paragraphenanfang, R38-konform); Kolophon P.7 mit okeeey= (R39); Corpus-Erstbelege auf diesem Folio: tshdar, shdor, shepchdy, yfoldy, qofockhdy, lfchdy, qokaldy, chdal, ytchedy; chdal (60 Belege): Positionsanalyse zeigt Median Pos.6, 40 % mittig, häufig kolophon- und figurenadjazent (chdal·chdam·charam=, chdal·lchedy=, chdal·aiin-{figure}): kein Inhaltswort, formelhafter Gebrauch, kein Lexikoneintrag; chechdaiin (H/C 2/3, P.3) und otardam (H/F 2/3, P.2) als morphologische Zusammenschreibungen zweier Transkriptoren; P.5 ab Pos.5 hohe Transkriptor-Divergenz (Worttrennung olkor vs. ol+kor; F-spezifischer or!aiin-Merger); qakar (H-only, P.5 Pos.12): Hapax, nicht lexikon-fähig."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f033r_tr.txt",

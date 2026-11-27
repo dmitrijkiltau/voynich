@@ -1,6 +1,6 @@
 import { FOLIO_PAGES } from './folio.data.js';
 import { ST_LABEL } from './folio-register.data.js';
-import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote } from '$lib/eva-utils.js';
 import { computeFolioReadability } from '$lib/lexicon-lookup.js';
 import { MORPH_LABELS } from './folio-register.data.js';
 import { pick } from '$lib/i18n/messages.js';
@@ -37,8 +37,41 @@ export function expandFolioSlug(slug) {
   return key ? key.slice(key.lastIndexOf('/') + 1, -'.json'.length) : slug;
 }
 
-/** @param {string} folioId @param {any} data */
-export function generateFolioMarkdown(folioId, data) {
+/**
+ * Fields of the archived model, as their own closing section.
+ * @param {any} data folio JSON
+ * @param {any} archive the folio's archive object (buildFolioArchive)
+ * @returns {string[]}
+ */
+function archiveLines(data, archive) {
+  const lines = ['', '---', '', '## Archiviertes Modell (Hebräisches Lesemodell)', '',
+    '> Nicht gestützt: Das Modell hat die Kontrolltests nicht bestanden. Diese Angaben sind kein Beleg.', ''];
+  const readability = computeFolioReadability(data);
+  if (readability) {
+    lines.push(`- **Lesbarkeit:** ${readability.pct} % (${readability.known}/${readability.total} Tokens)`);
+  }
+  if (archive.contentLabel) lines.push(`- **Bezeichnung:** ${archive.contentLabel}`);
+  if (archive.petersenRef) lines.push(`- **Petersen:** ${archive.petersenRef}`);
+  if (archive.taxonNote) lines.push(`- **Alternative Bestimmung:** ${archive.taxonNote}`);
+  if (archive.signals) lines.push('', `**Signale:** ${archive.signals}`);
+  if (archive.pharmacology) lines.push('', `**Pharmakologie:** ${archive.pharmacology}`);
+  if (archive.rules) {
+    lines.push('', '**Regeln:**');
+    for (const [id, note] of Object.entries(archive.rules)) lines.push(`- **${id}:** ${note}`);
+  }
+  if (archive.layout) lines.push('', `**Layout:** ${archive.layout}`);
+  if (archive.r60) {
+    lines.push('', `**R60:** ${archive.r60.applicable ? 'aktiv' : 'nicht aktiv'}; ${archive.r60.note}`);
+  }
+  return lines;
+}
+
+/**
+ * @param {string} folioId
+ * @param {any} data folio JSON
+ * @param {any} [archive] the folio's archive object; the archived model is left out without it
+ */
+export function generateFolioMarkdown(folioId, data, archive = null) {
   const quire = findQuire(folioId, FOLIO_PAGES);
   const tr = quire ? trUrl(folioId, quire.q) : null;
   const lines = [];
@@ -56,11 +89,6 @@ export function generateFolioMarkdown(folioId, data) {
   if (tr) meta.push(`**Transkription:** [Voynich.nu](${tr})`);
   for (const item of meta) lines.push(`- ${item}`);
 
-  const readability = computeFolioReadability(data);
-  if (readability) {
-    lines.push(`- **Lesbarkeit:** ${readability.pct} % (${readability.known}/${readability.total} Tokens)`);
-  }
-
   const analysis = data?.analysis;
   if (analysis) {
     lines.push('');
@@ -73,25 +101,16 @@ export function generateFolioMarkdown(folioId, data) {
       lines.push(`- **Alternativen:** ${analysis.alternatives.map((/** @type {any} */ a) => `*${a.taxon}*`).join(', ')}`);
     }
     if (analysis.petersenRef) lines.push(`- **Petersen:** ${analysis.petersenRef}`);
-    if (analysis.signals) { lines.push(''); lines.push(`**Signale:** ${analysis.signals}`); }
     if (analysis.confidenceStars) lines.push(`**Konfidenz:** ${analysis.confidenceStars}`);
   }
 
   const ico = data?.iconographic;
-  if (ico) {
+  if (ico && Object.keys(ico).length) {
     lines.push('');
     lines.push('---');
     lines.push('');
-    const ruleIds = ico.rules ? Object.keys(ico.rules).sort(compareRuleIds) : [];
     lines.push('## Ikonographischer & Layout-Abgleich');
     lines.push('');
-    if (ruleIds.length) {
-      lines.push('**Regeln:**');
-      for (const id of ruleIds) {
-        lines.push(`- **${id}:** ${ico.rules[id]}`);
-      }
-      lines.push('');
-    }
 
     if (ico.illustrationType) {
       lines.push(`- **Illustrationstyp:** ${ico.illustrationType}`);
@@ -112,11 +131,6 @@ export function generateFolioMarkdown(folioId, data) {
       lines.push('**Layout-Struktur:**');
       lines.push(layoutText);
       lines.push('');
-    }
-
-    if (ico.r60) {
-      const r60 = ico.r60;
-      lines.push(`**R60:** ${r60.applicable ? 'aktiv' : 'nicht aktiv'}; ${r60.note}`);
     }
   }
 
@@ -142,6 +156,8 @@ export function generateFolioMarkdown(folioId, data) {
       lines.push(`- **${para}:** \`${line}\``);
     }
   }
+
+  if (archive) lines.push(...archiveLines(data, archive));
 
   return lines.join('\n');
 }

@@ -54,7 +54,6 @@
       }
     ],
     "petersenRef": "Fern, Maidenham fern???, Tansy?",
-    "pharmacology": "harntreibend, karminativ, wurmtreibend (Daucus-Samen); allgemein verdauungsfördernd (Umbellifer-Lesart)",
     "confidenceStars": 2
   },
   "iconographic": {
@@ -79,6 +78,9 @@
       ]
     },
     "layoutStructure": "Text in zwei Kolumnen beidseitig des zentralen Stängels; jeder Paragraph gliedert sich in ein linkes Segment, den medialen {plant}-Marker und ein rechtes Segment. Der Textblock liegt unterhalb der Blattmasse auf Höhe des Stängelansatzes und der Wurzelkrone; die rechte Kolumne setzt sich nach unten bis in die obere Wurzelzone neben dem rechten Wurzelkörper fort. Blütenkopf und Blattmasse darüber tragen keine Textzeilen."
+  },
+  "archive": {
+    "pharmacology": "harntreibend, karminativ, wurmtreibend (Daucus-Samen); allgemein verdauungsfördernd (Umbellifer-Lesart)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f041v_tr.txt",

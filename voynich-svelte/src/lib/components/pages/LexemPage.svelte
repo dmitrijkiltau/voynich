@@ -14,7 +14,7 @@
 	import { queryLexicon, RECORD_BY_EVA } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
 	import { lexiconFilter as F } from '$lib/components/sections/lexicon/lexicon-filter.svelte.js';
 	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import { folioSlug } from '$lib/eva-utils.js';
+	import { archivedFolioPath } from '$lib/eva-utils.js';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/**
@@ -126,7 +126,7 @@
 	);
 
 	/** @param {string} folio */
-	const folioHref = (folio) => link('/folio/' + folioSlug(folio));
+	const folioHref = (folio) => link(archivedFolioPath(folio));
 
 	/**
 	 * Folio page with the consensus transcription open, scrolled to the line
@@ -134,7 +134,7 @@
 	 * @param {{ folio: string, locus: string }} row
 	 */
 	const lineHref = (row) =>
-		`${folioHref(row.folio)}?consensus=1&word=${encodeURIComponent(data.entry.eva)}#locus-${encodeURIComponent(row.locus)}`;
+		`${folioHref(row.folio)}&consensus=1&word=${encodeURIComponent(data.entry.eva)}#locus-${encodeURIComponent(row.locus)}`;
 </script>
 
 <svelte:head>

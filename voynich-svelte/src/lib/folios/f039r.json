@@ -49,8 +49,6 @@
       }
     ],
     "petersenRef": "Colchicum (or Crocus)",
-    "pharmacology": "unsichere Identifikation; bei Colchicum-Lesart stark toxisch, historisch gegen Gicht eingesetzt; bei Crocus-Lesart färbend/aromatisch",
-    "signals": "fünf terminale {plant}-Marker (P.10–P.14); P.5 und P.9 als kurze kolophonartige Zwischenzeilen (ykaiin=, shdaiin=); Häufung folio-eigener bzw. nahezu exklusiver Formen (qokaldar, chekl, shockhchy, shdalo, dairom, ykeols, qockhdy, dld, ador, ofchee, cholkal, ykdy, cheepaiin); P.15 und T.16 mit Paragraphenende-Marker (far=, ykdy=)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -73,10 +71,14 @@
         "brown"
       ]
     },
-    "layoutStructure": "Neun Absatzzeilen (P.1–P.9, davon P.5 und P.9 kurze kolophonartige Zwischenzeilen mit Paragraphenende-Marker) füllen die obere Bildhälfte oberhalb der Pflanze; fünf weitere Zeilen (P.10–P.14) tragen je einen zeilenfinalen {plant}-Marker und säumen den rechten Pflanzenrand; P.15 schließt mit Paragraphenende-Marker, T.16 folgt als abgesetzte Titelzeile mit eigenem Paragraphenende-Marker.",
+    "layoutStructure": "Neun Absatzzeilen (P.1–P.9, davon P.5 und P.9 kurze kolophonartige Zwischenzeilen mit Paragraphenende-Marker) füllen die obere Bildhälfte oberhalb der Pflanze; fünf weitere Zeilen (P.10–P.14) tragen je einen zeilenfinalen {plant}-Marker und säumen den rechten Pflanzenrand; P.15 schließt mit Paragraphenende-Marker, T.16 folgt als abgesetzte Titelzeile mit eigenem Paragraphenende-Marker."
+  },
+  "archive": {
     "rules": {
       "R16": "Typ 1 (Horizontal-Mehrsegment, terminal): fünf {plant}-Marker (P.10–P.14) stehen durchgehend in Zeilen-Endposition (Format X-{plant}) auf vergleichbarer Höhe entlang des rechten Pflanzenrands; kein medialer oder vertikal gestaffelter Marker; konform mit dem in f31r belegten Terminal-Muster."
-    }
+    },
+    "signals": "fünf terminale {plant}-Marker (P.10–P.14); P.5 und P.9 als kurze kolophonartige Zwischenzeilen (ykaiin=, shdaiin=); Häufung folio-eigener bzw. nahezu exklusiver Formen (qokaldar, chekl, shockhchy, shdalo, dairom, ykeols, qockhdy, dld, ador, ofchee, cholkal, ykdy, cheepaiin); P.15 und T.16 mit Paragraphenende-Marker (far=, ykdy=)",
+    "pharmacology": "unsichere Identifikation; bei Colchicum-Lesart stark toxisch, historisch gegen Gicht eingesetzt; bei Crocus-Lesart färbend/aromatisch"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f039r_tr.txt",

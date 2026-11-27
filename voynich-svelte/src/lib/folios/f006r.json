@@ -74,8 +74,6 @@
     "contentLabel": "Schlafmohn",
     "botanicalId": "Papaver somniferum",
     "petersenRef": "Plant 10 (Petersen). Morphologie (vier längliche, hängend gebogene Kapseln mit rotem Randsaum + drei tief gefiedert-gelappte Blätter + kleine zwiebelförmige Wurzel) → Papaver somniferum (Schlafmohn/Opium-Mohn). Konf. ★★★★",
-    "pharmacology": "Schlafmohn in mittelalterlicher Medizin als Schmerz- und Schlafmittel dokumentiert; konsistent mit medizinisch-pharmakologischem Register des Manuskripts.",
-    "signals": "shol (P.1, P.12: ein Wort, 2× im Folio, H/C/F übereinstimmend); kaiim= (P.14, Abschlussformel, corpus-exklusiv, H/C 2/3 Transkriptoren-Konsens)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -86,9 +84,6 @@
       "radix"
     ],
     "layoutType": null,
-    "rules": {
-      "R16": ""
-    },
     "plantMorphology": {
       "radix": "Kleiner zwiebelförmiger Wurzelballen, beige/tan, mit acht gewundenen Faserwurzeln; textfrei.",
       "caulis": "Einzelner aufrechter, schlanker Stängel; grün; unverzweigt im unteren Bereich.",
@@ -101,7 +96,15 @@
         "tan"
       ]
     },
-    "layoutStructure": "14 Absätze (P.1–P.14), ein Textblock oben links (die ersten drei Zeilen rechtsbündig). P.1–P.3 enthalten je einen mittigen {plant}-Marker; P.4–P.6 enthalten je zwei {plant}-Marker (Stängel/Kapselkontur kreuzt die Zeile zweimal); P.7–P.14 enden jeweils mit einem terminalen {plant}-Marker. Abschlussformel P.14: kaiim= (R11/R21 bestätigt). R38 (Quire-C-Phänomen {plant} am Paragraphenanfang) ist hier nicht einschlägig: alle Marker stehen mid- oder endposition, konform zur Quire-A-Norm."
+    "layoutStructure": "14 Absätze (P.1–P.14), ein Textblock oben links (die ersten drei Zeilen rechtsbündig). P.1–P.3 enthalten je einen mittigen {plant}-Marker; P.4–P.6 enthalten je zwei {plant}-Marker (Stängel/Kapselkontur kreuzt die Zeile zweimal); P.7–P.14 enden jeweils mit einem terminalen {plant}-Marker. P.14 endet mit kaiim=. Alle Marker stehen mid- oder endposition."
+  },
+  "archive": {
+    "rules": {
+      "R16": ""
+    },
+    "signals": "shol (P.1, P.12: ein Wort, 2× im Folio, H/C/F übereinstimmend); kaiim= (P.14, Abschlussformel, corpus-exklusiv, H/C 2/3 Transkriptoren-Konsens)",
+    "pharmacology": "Schlafmohn in mittelalterlicher Medizin als Schmerz- und Schlafmittel dokumentiert; konsistent mit medizinisch-pharmakologischem Register des Manuskripts.",
+    "layout": "Abschlussformel P.14: kaiim= (R11/R21 bestätigt). R38 (Quire-C-Phänomen {plant} am Paragraphenanfang) ist hier nicht einschlägig, konform zur Quire-A-Norm."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f006r_tr.txt",

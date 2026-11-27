@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Solanum nigrum (Plant 48)",
-    "pharmacology": "Narkotisch-sedierend; topisch entzündungshemmend; in der Überlieferung gegen Pallor, Augenschwäche und Atemwegsbeschwerden eingesetzt.",
-    "signals": "psheoky P.1 (H/C/F); chckhy P.9 (H/C/F); ykeechy P.9 (H/C/F); qoteedar P.8 (H/C/F); eedy×2 P.5 (H/C/F); dar P.7 (H/C/F); sheey P.3 (H/F, C unsicher); dal P.7 (C/F, Teilkonsens); otal= P.10 (H/C/F, Schlusskolophon); 10 Paragraphen mit {plant}-Binnenmarkierung P.1–P.9; ={plant}-Abschluss P.10; Indikation: Pallor, Augenschwäche, Atemwegsbeschwerden",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -69,6 +67,10 @@
       "coloring": "Blätter einheitlich tief grün; Früchte dunkelblau-schwarz; Wurzel terrakotta-rötlich; Stängel und Äste als Linienzeichnung ohne Farbfüllung."
     },
     "layoutStructure": "Textblock (P.1–P.10) im oberen Seitenbereich; {plant}-Marker als Binnentrennzeichen innerhalb der Paragraphen P.1–P.9, nicht am Zeilenanfang; Pflanzendarstellung in der unteren Zweidrittelzone der Seite; RADIX im untersten Seitenquart textfrei."
+  },
+  "archive": {
+    "signals": "psheoky P.1 (H/C/F); chckhy P.9 (H/C/F); ykeechy P.9 (H/C/F); qoteedar P.8 (H/C/F); eedy×2 P.5 (H/C/F); dar P.7 (H/C/F); sheey P.3 (H/F, C unsicher); dal P.7 (C/F, Teilkonsens); otal= P.10 (H/C/F, Schlusskolophon); 10 Paragraphen mit {plant}-Binnenmarkierung P.1–P.9; ={plant}-Abschluss P.10; Indikation: Pallor, Augenschwäche, Atemwegsbeschwerden",
+    "pharmacology": "Narkotisch-sedierend; topisch entzündungshemmend; in der Überlieferung gegen Pallor, Augenschwäche und Atemwegsbeschwerden eingesetzt."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f026r_tr.txt",

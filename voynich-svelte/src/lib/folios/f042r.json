@@ -53,7 +53,6 @@
       }
     ],
     "petersenRef": "Arum sagittarium",
-    "pharmacology": "Möglicher Fieber-/Wärme-Bezug (cham, char, chy mehrfach im Fließtext); Register unsicher, keine eindeutige Diagnose-/Prognose-Formel identifiziert",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -64,9 +63,6 @@
       "folia"
     ],
     "layoutType": "horizontal-multi",
-    "rules": {
-      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): {plant}-Marker auf verschiedenen Höhen, hier zwei separaten Pflanzen desselben Folios zugeordnet: P1 (Z.1–5) begleitet Wurzel/Stängel der großblättrigen Pflanze, P2 (Z.7–14) den Bereich der Stängelkreuzung beider Pflanzen (rote Farbfassung an der Blattbasis der großen Pflanze), P3 (Z.16–22) den unteren Bereich mit dreiteiligem Blatt und Wurzel der kleinen Pflanze. H/C/F/G einig."
-    },
     "illustrationType": "Zwei separate Pflanzen auf einem Folio: eine großblättrige Pflanze mit langem, an der Kreuzungsstelle im Vordergrund liegendem Stängel, und eine kleinere, dreiteilig belaubte Pflanze, deren Stängel an derselben Stelle hinter dem der großen Pflanze verläuft; die Wurzeln beider Pflanzen berühren sich nur minimal im oberen Seitenbereich.",
     "plantMorphology": {
       "radix": "Zwei getrennte Wurzelsysteme, die sich nur an einem Punkt minimal berühren. Die größere Pflanze zeigt eine braun lavierte, verzweigt-faserige Wurzel im oberen Blattbereich. Die kleinere Pflanze zeigt eine unkolorierte (beige/pergamentfarbene), schwächere Wurzel mit wenigen dünnen Würzelchen im unteren Seitenbereich.",
@@ -79,6 +75,12 @@
         "green"
       ]
     }
+  },
+  "archive": {
+    "rules": {
+      "R16": "Typ 2 (Vertikal-Zweiteilverschreibung): {plant}-Marker auf verschiedenen Höhen, hier zwei separaten Pflanzen desselben Folios zugeordnet: P1 (Z.1–5) begleitet Wurzel/Stängel der großblättrigen Pflanze, P2 (Z.7–14) den Bereich der Stängelkreuzung beider Pflanzen (rote Farbfassung an der Blattbasis der großen Pflanze), P3 (Z.16–22) den unteren Bereich mit dreiteiligem Blatt und Wurzel der kleinen Pflanze. H/C/F/G einig."
+    },
+    "pharmacology": "Möglicher Fieber-/Wärme-Bezug (cham, char, chy mehrfach im Fließtext); Register unsicher, keine eindeutige Diagnose-/Prognose-Formel identifiziert"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f042r_tr.txt",

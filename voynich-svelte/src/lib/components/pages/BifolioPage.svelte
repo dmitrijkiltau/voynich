@@ -428,7 +428,6 @@
     border-radius: var(--radius-full);
     border: 1px solid var(--dark-border);
 
-    &.status-dot--done      { background: var(--gold); }
     &.status-dot--confirmed { background: color-mix(in srgb, var(--gold) 55%, transparent); }
     &.status-dot--partial   { border-style: dashed; border-color: var(--gold); }
   }

@@ -51,7 +51,7 @@ export function GET({ url }) {
   L(`- **CORS:** ${locale === 'de' ? 'Alle Endpunkte setzen `Access-Control-Allow-Origin: *`.' : 'All endpoints set `Access-Control-Allow-Origin: *`.'}`);
   L(`- **Content-Type:** \`application/json; charset=utf-8\``);
   L(`- **Fehler/Errors:** ${locale === 'de' ? '`400` bei ungültigen Parametern, `500` bei internen Fehlern. Das Fehlerobjekt enthält ein `error`-Feld.' : '`400` on invalid parameters, `500` on internal errors. The error object contains an `error` field.'}`);
-  L(`- **Caching:** ${locale === 'de' ? 'Deterministische Endpunkte (`/api/cut`, `/api/gibberish/protocol`, `/api/gibberish/run`) cachen Ergebnisse pro `(seed, parameter)`-Kombination in einem In-Memory-Cache (max. 50 Einträge).' : 'Deterministic endpoints (`/api/cut`, `/api/gibberish/protocol`, `/api/gibberish/run`) cache results per `(seed, parameter)` combination in an in-memory cache (max. 50 entries).'}`);
+  L(`- **Caching:** ${locale === 'de' ? 'Endpunkte mit Seed cachen Ergebnisse pro `(seed, parameter)`-Kombination in einem In-Memory-Cache.' : 'Seeded endpoints cache results per `(seed, parameter)` combination in an in-memory cache.'}`);
   L(`- **Determinismus/Determinism:** ${locale === 'de' ? 'Gleicher `seed` + gleiche Parameter = identisches Ergebnis (cachebar).' : 'Same `seed` + same parameters = identical result (cacheable).'}`);
   L();
 
@@ -62,9 +62,13 @@ export function GET({ url }) {
     L();
     L(`${cat.desc}`);
     L();
+    // Archived categories are only listed; the HTML documentation describes them in full.
     if (cat.archived) {
       L(`> ${cat.archived}`);
       L();
+      for (const ep of cat.endpoints) L(`- \`${ep.method} ${ep.path}\`: ${ep.short}`);
+      L();
+      continue;
     }
 
     for (const ep of cat.endpoints) {

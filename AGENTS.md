@@ -4,7 +4,9 @@
 
 Voynich Manuscript research application. The project compares competing models of how the text came about (verbose ciphers with different plaintext languages, a Hebrew reading model, meaningless generators) with the same statistics and against control texts. It is not committed to any single hypothesis: the lexicon, grammar, translator and character mapping document the Hebrew reading model, which is one candidate among several and has not passed the control tests.
 
-**The Hebrew reading model is archived (decision of 2026-11-14).** Translator, methodology and character mapping, lexicon and grammar stay as documentation, reachable from `/archive` (`/de/archiv`), no longer in the header navigation and no longer on the homepage (the translator section is removed from it); they are not developed further and are never presented as evidence. The update workflows for lexicon, grammar, translator, backtest and folio readings below apply only when the user explicitly asks to touch the archived model. New work goes into the validation, the model comparison and tests of other models (`scripts/hypothesis_tests/`).
+**The Hebrew reading model is archived (decision of 2026-11-14).** Translator, methodology and character mapping, lexicon, grammar, its validations and its system document stay as documentation, reachable from `/archive` (`/de/archiv`); they are not developed further and are never presented as evidence. The update workflows for lexicon, grammar, translator, backtest and folio readings below apply only when the user explicitly asks to touch the archived model. New work goes into the validation, the model comparison and tests of other models (`scripts/hypothesis_tests/`).
+
+**Where the archived model may appear outside `/archive` and the archived pages:** the header link "Archive", one link on the homepage (methodical care), as a tested model in the model comparison, test register and corpus tables, and behind the "archive" toggle on folio pages (`?archive=1` on folio pages, folio `.md` and `/api/folio/:slug`; off by default). Nowhere else: not in the system document, `llms.txt`, the validation export, the command palette outside the archived pages, or meta texts.
 
 Built with:
 
@@ -137,7 +139,7 @@ Examples:
   @voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js
   @voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js
   @voynich-svelte/src/lib/components/sections/validierung/backtest.data.js
-  @voynich-svelte/src/lib/components/sections/home/references.data.js
+  @voynich-svelte/src/lib/components/sections/archive/references.data.js
 ```
 
 ---
@@ -244,7 +246,9 @@ The UI should consume existing data structures whenever possible.
 Generated through:
 
 ```text
-  @voynich-svelte/src/lib/markdown-export.js
+  @voynich-svelte/src/lib/markdown-export.js                             → system document and validation protocols (model-independent)
+  @voynich-svelte/src/lib/components/sections/archive/archive-export.js  → the same two documents of the archived model
+  @voynich-svelte/src/lib/markdown-utils.js                              → shared helpers
 ```
 
 Markdown rendering:
@@ -255,13 +259,6 @@ Markdown rendering:
 
 Do not duplicate Markdown generation logic elsewhere.
 
----
-
-```text
-  @voynich-svelte/src/lib/render-markdown.js
-```
-
-Do not duplicate Markdown generation logic elsewhere.
 
 ---
 
@@ -307,23 +304,19 @@ Homepage sections (rendered in order by `src/routes/+page.svelte`), each with it
   @voynich-svelte/src/lib/components/sections/home/manuscript-overview.content.js → MANUSCRIPT_OVERVIEW_CONTENT
   @voynich-svelte/src/lib/components/sections/home/history.content.js             → HISTORY_CONTENT
   @voynich-svelte/src/lib/components/sections/home/assumptions.content.js         → ASSUMPTIONS_CONTENT
-  @voynich-svelte/src/lib/components/sections/home/references.content.js         → chrome; data in references.data.js → REFS (not rendered on the homepage since the archiving; feeds the Markdown export and llms.txt)
-  @voynich-svelte/src/lib/components/sections/home/translator.content.js         → chrome; examples in translator.data.js → EXAMPLES (not rendered on the homepage since the archiving; used by /translator)
   @voynich-svelte/src/lib/components/sections/home/methodical-care.content.js     → METHODICAL_CARE_CONTENT
   @voynich-svelte/src/lib/components/sections/home/explore-more.content.js        → EXPLORE_MORE_CONTENT
 ```
 
 * `hero.content.js` — the project framing (competing models tested against controls) + CTAs.
-* `stats-bar.content.js` — research-state KPIs (models compared, controlled tests, the unexplained hapax share, lexicon entries of the Hebrew reading model), each linked to its section.
+* `stats-bar.content.js` — research-state KPIs (models compared, controlled tests, the unexplained hapax share, folios analyzed), each linked to its section.
 * `manuscript-overview.content.js` — codicological background facts about the manuscript itself, not the decipherment.
 * `history.content.js` — the manuscript's provenance/history timeline.
 * `assumptions.content.js` — the methodological principles every model is tested by (competing models, controls first, pre-registration, image analysis independent of the text).
-* `references.content.js` / `references.data.js` — the bibliography.
-* `translator.content.js` / `translator.data.js` — the interactive EVA→Hebrew translator tool and its quick-fill examples.
-* `methodical-care.content.js` — epistemic-honesty framing (no model proven; the Hebrew readings have not passed the control tests) + link to open problems.
-* `explore-more.content.js` — closing link tiles into the rest of the site.
+* `methodical-care.content.js` — epistemic-honesty framing (no model proven; the Hebrew readings have not passed the control tests) + link to open problems; carries the homepage's only link to the archive.
+* `explore-more.content.js` — closing link tiles into the rest of the site (no archive tile).
 
-`summary.content.js` (`SUMMARY_CONTENT`) is **not** rendered on the homepage — it supplies the intro/stats text for the Markdown export (`markdown-export.js`) and the `/decipherment-system` document only.
+The translator, the reference sequences and the status summary of the archived model live in `components/sections/archive/` (`translator.*`, `TranslatorSection.svelte`, `references.*`, `summary.content.js`).
 
 Do not let these sections duplicate the same numbers or arguments — pick whichever file matches the new content's role.
 
@@ -363,7 +356,11 @@ If it's a new page, register it in:
   @voynich-svelte/src/lib/components/sections/folios/folio.data.js
 ```
 
-Add the folio ID to its quire's `pages` array in `FOLIO_PAGES` (or to `LACUNA` if the page is physically missing from the manuscript — no JSON file in that case). Status (transcribed/analyzed/translated) is derived automatically at runtime from the folio JSON's content — see `folio-register.data.js` — it is never set manually.
+Add the folio ID to its quire's `pages` array in `FOLIO_PAGES` (or to `LACUNA` if the page is physically missing from the manuscript — no JSON file in that case). Status (transcribed/analyzed) is derived automatically at runtime from the folio JSON's content — see `folio-register.data.js` — it is never set manually.
+
+### Archived model fields
+
+Everything that belongs to the archived Hebrew reading model sits in the folio's `archive` object (`rules`, `r60`, `signals`, `pharmacology`, `layout` and the originals of identification fields that carried a reading). `analysis` and `iconographic` stay model-independent. The app shows `archive` only behind the toggle.
 
 ---
 
@@ -372,14 +369,10 @@ Add the folio ID to its quire's `pages` array in `FOLIO_PAGES` (or to `LACUNA` i
 File:
 
 ```text
-  @voynich-svelte/src/lib/components/sections/home/TranslatorSection.svelte
+  @voynich-svelte/src/lib/components/sections/archive/TranslatorSection.svelte
 ```
 
-Update:
-
-```js
-  EXAMPLES
-```
+Update `EXAMPLES` in `components/sections/archive/translator.data.js`.
 
 Additionally verify:
 
@@ -450,7 +443,7 @@ Do not modify frozen Type-I tests.
 File:
 
 ```text
-  @voynich-svelte/src/lib/components/sections/home/references.data.js
+  @voynich-svelte/src/lib/components/sections/archive/references.data.js
 ```
 
 Update:
@@ -495,6 +488,8 @@ Update:
 ```js
   OPEN_PROBLEMS
 ```
+
+`scope: 'manuscript'` entries appear in the system document, the validation page and `llms.txt`; they do not rest on the archived model (a variant that uses its tables is labelled as such, or moves to an archived entry); `scope: 'hebrew-model'` entries appear in the archive only.
 
 ---
 

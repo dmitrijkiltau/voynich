@@ -54,8 +54,6 @@
       }
     ],
     "petersenRef": "Plant 20 (Petersen)",
-    "pharmacology": "Ophthalmologische Therapie; Pupillenheilung (ykchor·dair); Quire-B-Augenheilkunde (Bifolio bB3)",
-    "signals": "tshol (P.1, Erstbeleg, 3/3); socthody (P.2, Erstbeleg, Hapax 3/3); ykchor·dair (P.6, Erstbeleg ykchor, R43 3/3); odl·chaiin (P.6, Erstbeleg odl, 3/3 VOLL); Doppelkolophon daiin= (P.4, 3/3) + dy= (P.7, 3/3)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -80,6 +78,10 @@
       ]
     },
     "layoutStructure": "Zwei Textblöcke im oberen Viertel der Seite: P.1–P.4 linksbündig (ca. 3,5 Zeilen), P.5–P.7 rechtsbündig (ca. 2,4 Zeilen; nach Stolfi). Kein Text im Pflanzenbereich."
+  },
+  "archive": {
+    "signals": "tshol (P.1, Erstbeleg, 3/3); socthody (P.2, Erstbeleg, Hapax 3/3); ykchor·dair (P.6, Erstbeleg ykchor, R43 3/3); odl·chaiin (P.6, Erstbeleg odl, 3/3 VOLL); Doppelkolophon daiin= (P.4, 3/3) + dy= (P.7, 3/3)",
+    "pharmacology": "Ophthalmologische Therapie; Pupillenheilung (ykchor·dair); Quire-B-Augenheilkunde (Bifolio bB3)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f011r_tr.txt",

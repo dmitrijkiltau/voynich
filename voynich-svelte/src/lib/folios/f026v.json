@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Centaurea cyanus (Plant 49)",
-    "pharmacology": "Adstringierend, entzündungshemmend; in der Überlieferung als Augenwasser und bei Augenentzündungen eingesetzt.",
-    "signals": "Sequenz or·cheos·oraiin·okeo·chekaiin= P.4 (H/C/F/U); oraiin P.4 (H/C/F/U); chekaiin= P.4 (H/C/F/U); dar·dar Typ B P.6 (H/C/F/U; Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); qotedy·qotedy Typ A P.5 (H/C/F/U, direkte Dopplung Pos. 5–6); saraiir P.2 (H/C/F, Worttrennungsambiguität s!araiir); cheeol P.3 (H/C/F/U); odaiiin P.7 (H/C/F/U); ory P.8 (H/C/F/U); 9 Paragraphen; dy={plant} Schlusskolophon P.9; Indikation: Augenlicht, Augenentzündung",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -61,10 +59,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": null,
-    "rules": {
-      "R36": "dar·dar Typ B in P.6 (dar an Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18r P.6 (Typ A); Kontext: ophthalmologische Schlusssequenz.",
-      "R37": "qotedy·qotedy Typ A in P.5 (direkte Dopplung an Pos. 5–6); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18v P.2 (qokchy·qokchy)."
-    },
     "plantMorphology": {
       "radix": "Rötlich-terrakottafarbene Wurzel mit breitem, gebündeltem Stammansatz und mehreren schlingenden, fadenförmigen Ausläufern, die sich am unteren Seitenrand einrollen.",
       "caulis": "Aus dem Wurzelansatz fächerförmig aufsteigendes System mehrerer Äste; kein erkennbarer zentraler Hauptstamm; Linienzeichnung ohne Farbfüllung.",
@@ -73,6 +67,14 @@
       "coloring": "Fiederblättchen tief grün; Blütenköpfe zweifarbig (blaue Oberseite, weiße Unterseite); Wurzel terrakotta-rötlich; Stängel als Linienzeichnung ohne Farbfüllung."
     },
     "layoutStructure": "Textblock (P.1–P.9) im oberen Seitenbereich; Pflanzendarstellung mit zwei großen gefiederten Blattverbänden nimmt das untere Dreiviertel der Seite ein; kein {plant}-Marker in P.1–P.8; einziger {plant}-Marker am Kolophonabschluss P.9 (dy={plant}); RADIX im untersten Seitenquart textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R36": "dar·dar Typ B in P.6 (dar an Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18r P.6 (Typ A); Kontext: ophthalmologische Schlusssequenz.",
+      "R37": "qotedy·qotedy Typ A in P.5 (direkte Dopplung an Pos. 5–6); viertranskriptorischer Konsens H/C/F/U; zweiter Beleg nach f18v P.2 (qokchy·qokchy)."
+    },
+    "signals": "Sequenz or·cheos·oraiin·okeo·chekaiin= P.4 (H/C/F/U); oraiin P.4 (H/C/F/U); chekaiin= P.4 (H/C/F/U); dar·dar Typ B P.6 (H/C/F/U; Pos. 4 und 9, Zwischentext: chedy·sches·or·cheeky); qotedy·qotedy Typ A P.5 (H/C/F/U, direkte Dopplung Pos. 5–6); saraiir P.2 (H/C/F, Worttrennungsambiguität s!araiir); cheeol P.3 (H/C/F/U); odaiiin P.7 (H/C/F/U); ory P.8 (H/C/F/U); 9 Paragraphen; dy={plant} Schlusskolophon P.9; Indikation: Augenlicht, Augenentzündung",
+    "pharmacology": "Adstringierend, entzündungshemmend; in der Überlieferung als Augenwasser und bei Augenentzündungen eingesetzt."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f026v_tr.txt",

@@ -51,9 +51,6 @@
       "radix"
     ],
     "layoutType": "horizontal-multi",
-    "rules": {
-      "R16": "Typ 1 (Horizontal-Dreisegment): P.4, P.5 und P.6 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe und gliedern den Paragraphen in drei Textsegmente (Diagnose–Brücke–Prognose-Muster)."
-    },
     "illustrationType": "Eine zentrierte, ganzseitige Einzelpflanze ohne Hintergrundornamentik.",
     "plantMorphology": {
       "radix": "Kurzer Wurzelansatz mit mehreren kräftig ockerbraun kolorierten Hauptsträngen, die fächerartig auslaufen und spitz zulaufen; zusätzlich feine, unkolorierte Härchen, die seitlich von den Hauptsträngen abzweigen. Keine Verdickung, Knolle oder verholzte Struktur.",
@@ -67,6 +64,11 @@
       ]
     },
     "layoutStructure": "Zwei zweispaltige Textblöcke flankieren die Pflanze. Der obere (P.1–P.7) liegt auf Höhe von oberem Stängelabschnitt und Kapsel, endet aber oberhalb der Blätter. Der untere (P.9–P.15, T.15) beginnt unmittelbar am Blattansatz und reicht bis zur Mitte des unteren Stängelabschnitts; die untere Hälfte des unteren Stängelabschnitts sowie die Wurzel selbst bleiben durchgehend textfrei. Die Blattzone trägt in ihrer gesamten Höhe keinen flankierenden Text."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Typ 1 (Horizontal-Dreisegment): P.4, P.5 und P.6 tragen je zwei {plant}-Marker auf gleicher Zeilenhöhe und gliedern den Paragraphen in drei Textsegmente (Diagnose–Brücke–Prognose-Muster)."
+    }
   },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f042v_tr.txt",

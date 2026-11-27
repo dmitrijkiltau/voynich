@@ -18,6 +18,7 @@ export const MESSAGES = {
 	'nav.archive': { en: 'Archive', de: 'Archiv' },
 	'nav.archive-overview': { en: 'Overview', de: 'Übersicht' },
 	'nav.archive-validation': { en: 'Validations', de: 'Validierungen' },
+	'nav.archive-system': { en: 'System document', de: 'Systemdokument' },
 	'nav.archive-bar': { en: 'Archive sections', de: 'Archivbereiche' },
 
 	'nav.grammar-grammar': { en: 'Grammar', de: 'Grammatik' },
@@ -56,12 +57,13 @@ export const MESSAGES = {
 	'footer.api': { en: 'API', de: 'API' },
 	'footer.export.title': { en: 'Export or print', de: 'Exportieren oder drucken' },
 	'footer.markdown.title': { en: 'System document as Markdown', de: 'Systemdokument als Markdown' },
-	'footer.validation.title': { en: 'Validation protocols as Markdown', de: 'Validierungsprotokolle als Markdown' },
+	'footer.markdown.archive.title': { en: 'System document of the archived model as Markdown', de: 'Systemdokument des archivierten Modells als Markdown' },
 	'footer.api.title': { en: 'API documentation as Markdown', de: 'API-Dokumentation als Markdown' },
 
 	// ── Command palette ──────────────────────────────────────────
 	'palette.title': { en: 'Command palette', de: 'Befehlspalette' },
-	'palette.placeholder': { en: 'Search folios, lexicon, grammar …', de: 'Suche Folia, Lexikon, Grammatik …' },
+	'palette.placeholder': { en: 'Search folios …', de: 'Suche Folia …' },
+	'palette.placeholder.archive': { en: 'Search folios, lexicon, grammar …', de: 'Suche Folia, Lexikon, Grammatik …' },
 	'palette.search': { en: 'Search', de: 'Suche' },
 	'palette.noResults': { en: 'No results.', de: 'Keine Ergebnisse.' },
 	'palette.group.folios': { en: 'Folios', de: 'Folia' },
@@ -119,11 +121,13 @@ export const MESSAGES = {
 	// ── Folio page ───────────────────────────────────────────────
 	'folio.consensus': { en: 'Consensus transcription', de: 'Konsenstranskription' },
 	'folio.consensus.aria': { en: 'Show consensus transcription', de: 'Konsenstranskription einblenden' },
+	'folio.archive': { en: 'Archived model', de: 'Archiviertes Modell' },
+	'folio.archive.aria': { en: 'Show content of the archived model', de: 'Inhalte des archivierten Modells einblenden' },
 	'folio.details': { en: 'Folio details', de: 'Folio-Details' },
 	'folio.details.aria': { en: 'Open folio details', de: 'Folio-Details öffnen' },
 	'folio.meta.desc': {
-		en: 'Voynich manuscript folio {id}: transcription, translation and analysis.',
-		de: 'Voynich-Manuskript Folio {id}: Transkription, Übersetzung und Analyse.',
+		en: 'Voynich manuscript folio {id}: transcription and image analysis.',
+		de: 'Voynich-Manuskript Folio {id}: Transkription und Bildanalyse.',
 	},
 	'folio.title': { en: 'Folio {id} · {brand}', de: 'Folio {id} · {brand}' },
 	'folio.preview.open': { en: 'Open folio', de: 'Folio öffnen' },
@@ -195,6 +199,7 @@ export const MESSAGES = {
 
 	// ── Folio overlays ───────────────────────────────────────────
 	'overlay.consensus.title': { en: 'Consensus transcription', de: 'Konsenstranskription' },
+	'overlay.consensus.archive': { en: 'Lexicon readings of the archived model, no evidence.', de: 'Lexikonlesungen des archivierten Modells, kein Beleg.' },
 	'overlay.consensus.empty': { en: 'No transcription data available.', de: 'Keine Transkriptionsdaten vorhanden.' },
 
 	// ── Folio detail panel ───────────────────────────────────────
@@ -206,7 +211,6 @@ export const MESSAGES = {
 	'folioDetail.currier': { en: 'Currier {class}', de: 'Currier {class}' },
 
 	// ── Folio status labels ──────────────────────────────────────
-	'status.done': { en: 'translated', de: 'übersetzt' },
 	'status.confirmed': { en: 'analyzed', de: 'analysiert' },
 	'status.partial': { en: 'transcribed', de: 'transkribiert' },
 	'status.none': { en: 'pending', de: 'ausstehend' },
@@ -515,8 +519,8 @@ export const MESSAGES = {
 		de: 'Das Voynich-Manuskript: konkurrierende Modelle, gegen Kontrollen geprüft',
 	},
 	'page.home.desc': {
-		en: 'Research platform for the Voynich manuscript: cipher, language and gibberish models measured with the same statistics as the manuscript, pre-registered tests, and an archived Hebrew reading model.',
-		de: 'Forschungsplattform zum Voynich-Manuskript: Chiffre-, Sprach- und Zufallsmodelle, gemessen mit denselben Kennzahlen wie das Manuskript, vorregistrierte Tests und ein archiviertes hebräisches Lesemodell.',
+		en: 'Research platform for the Voynich manuscript: cipher, language and gibberish models measured with the same statistics as the manuscript, and pre-registered tests.',
+		de: 'Forschungsplattform zum Voynich-Manuskript: Chiffre-, Sprach- und Zufallsmodelle, gemessen mit denselben Kennzahlen wie das Manuskript, und vorregistrierte Tests.',
 	},
 
 	// ── API page ─────────────────────────────────────────────────
@@ -537,8 +541,8 @@ export const MESSAGES = {
 		de: 'Alle Endpunkte setzen <code>Access-Control-Allow-Origin: *</code>.',
 	},
 	'api.generalTable.caching': {
-		en: 'Deterministic endpoints (<code>/api/cut</code>, <code>/api/gibberish/protocol</code>, <code>/api/gibberish/run</code>) cache results per <code>(seed, parameter)</code> combination in an in-memory cache (max. 50 entries).',
-		de: 'Deterministische Endpunkte (<code>/api/cut</code>, <code>/api/gibberish/protocol</code>, <code>/api/gibberish/run</code>) cachen Ergebnisse pro <code>(seed, parameter)</code>-Kombination in einem In-Memory-Cache (max. 50 Einträge).',
+		en: 'Seeded endpoints cache results per <code>(seed, parameter)</code> combination in an in-memory cache.',
+		de: 'Endpunkte mit Seed cachen Ergebnisse pro <code>(seed, parameter)</code>-Kombination in einem In-Memory-Cache.',
 	},
 	'api.generalTable.contentType': {
 		en: '<code>application/json; charset=utf-8</code>',
@@ -560,6 +564,7 @@ export const MESSAGES = {
 	'val.status.pass': { en: 'Target met', de: 'Ziel erreicht' },
 	'val.status.warn': { en: 'Warning zone', de: 'Warnzone' },
 	'val.status.fail': { en: 'Critical', de: 'Kritisch' },
+	'val.status.reference': { en: 'Reference', de: 'Referenz' },
 	'val.status.pending': { en: '…', de: '…' },
 	'val.overview.intro': {
 		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The other checks describe the text itself and are independent of any single model; the protocols run client-side and are reproducible with a fixed seed.',
@@ -569,7 +574,6 @@ export const MESSAGES = {
 		en: 'These checks test the archived Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” means internal consistency, not that a reading beats the controls. That question is answered by the model comparison.',
 		de: 'Diese Prüfungen testen das archivierte hebräische Lesemodell gegen das Manuskript, Kontrollkorpora und die eigene Grammatik; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar. „Ziel erreicht“ zeigt innere Stimmigkeit, nicht, dass eine Lesung die Kontrollen schlägt. Diese Frage beantwortet der Modellvergleich.',
 	},
-	'val.overview.toArchive': { en: '→ Tests of the archived model', de: '→ Tests des archivierten Modells' },
 	'val.overview.toManuscript': { en: '→ Model-independent validation', de: '→ Modellunabhängige Validierung' },
 	'val.overview.checksLabel': { en: 'checks', de: 'Prüfungen' },
 	'val.overview.legendTitle': { en: 'Status legend', de: 'Status-Legende' },
@@ -620,7 +624,7 @@ export const MESSAGES = {
 	// ── Markdown / API doc chrome ────────────────────────────────
 	'md.api.title': { en: 'Voynich manuscript: JSON API', de: 'Voynich-Manuskript: JSON-API' },
 	'md.api.intro': {
-		en: 'This page documents every JSON endpoint of the Voynich decipherment system API in a format optimized for LLM-based retrieval systems.',
+		en: 'This page documents every JSON endpoint of the Voynich manuscript API in a format optimized for LLM-based retrieval systems.',
 		de: 'Diese Seite beschreibt alle JSON-Endpunkte der Voynich-Manuskript-API in einem für LLM-basierte Retrieval-Systeme optimierten Format.',
 	},
 	'md.api.overview': { en: 'Overview', de: 'Übersicht' },
@@ -675,30 +679,6 @@ export const MESSAGES = {
 		de: 'Weitere Oberflächenpräferenzen. Derzeit werden keine solchen Cookies gesetzt.',
 	},
 	'cookie.ariaIcon': { en: 'Cookie settings', de: 'Cookie-Einstellungen' },
-
-	// ── Decipherment-system document ─────────────────────────────
-	'doc.title': { en: 'System document v{v}', de: 'Systemdokument v{v}' },
-	'doc.heading': { en: 'System document', de: 'Systemdokument' },
-	'doc.meta.eva': { en: 'Version {v} · {date}', de: 'Version {v} · {date}' },
-	'doc.meta.folios': { en: 'Languages A & B · Folios {folios}', de: 'Sprachen A & B · Folios {folios}' },
-	'doc.toc': { en: 'Table of contents', de: 'Inhaltsangabe' },
-	'doc.sec.abstract': { en: 'Summary', de: 'Zusammenfassung' },
-	'doc.sec.mapping': { en: 'Character mapping EVA → Hebrew', de: 'Zeichenmapping EVA → Hebräisch' },
-	'doc.sec.lexicon': { en: 'Lexicon of the archived model ({n} entries)', de: 'Lexikon des archivierten Modells ({n} Einträge)' },
-	'doc.sec.grammar': { en: 'Grammar: prefixes, suffixes & schemata', de: 'Grammatik: Präfixe, Suffixe & Schemata' },
-	'doc.sec.rules': { en: 'Grammar rules', de: 'Grammatikregeln' },
-	'doc.sec.backtest': { en: 'Backtest statistics', de: 'Rückwärtstest-Statistik' },
-	'doc.sec.gibberish': { en: 'Gibberish test', de: 'Gibberish-Test' },
-	'doc.sec.references': { en: 'Anchored reference sequences', de: 'Verankerte Referenz-Sequenzen' },
-	'doc.sec.wordClasses': { en: 'Word-class system', de: 'Wortklassen-System' },
-	'doc.sec.languageA': { en: 'Language A: Quires A–D ({n})', de: 'Sprache A: Quires A–D ({n})' },
-	'doc.sec.marginStars': { en: 'The margin-star system', de: 'Das Randstern-System' },
-	'doc.sec.openProblems': { en: 'Open problems and unresolved contradictions', de: 'Offene Probleme und ungelöste Widersprüche' },
-	'doc.keyFindings': { en: 'Key findings', de: 'Kernbefunde' },
-	'doc.footer.note': {
-		en: 'This document is a research aid. Part A describes corpus and text independent of any model. Part B documents an archived model whose readings did not pass the control tests; they are not evidence.',
-		de: 'Dieses Dokument ist ein Forschungshilfsmittel. Teil A beschreibt Korpus und Text unabhängig von jedem Modell. Teil B dokumentiert ein archiviertes Modell, dessen Lesungen die Kontrolltests nicht bestanden haben; sie sind kein Beleg.',
-	},
 };
 
 /**

@@ -48,8 +48,6 @@
       }
     ],
     "petersenRef": "Calendula officinalis (Plant 32)",
-    "pharmacology": "Ophthalmologisches Mittel (chor/qokchor-Leitterm); entzündungshemmend; Wundbehandlung",
-    "signals": "13 P. + Siman T.14; 2 =-Kolophone P.4+P.13; chor/qokchor 5× (Leitterm); dar·dar R36-Erstbeleg P.6; doldaiin Corpus-Erstbeleg P.7; doppelter {plant}-Marker P.8; Schlusskolophon or·shaiin·cthor·okal·dar= (stark positiv ★★★★★)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -58,10 +56,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "vertical",
-    "rules": {
-      "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant}: zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
-      "R36": "P.6: dar.dar: direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A."
-    },
     "plantMorphology": {
       "radix": "Faserig-strahlende Wurzel in goldbraun-ockerfarbener Pigmentierung, mehrfach gabelig verzweigt.",
       "caulis": "Aufrechter, unverzweigter Stängel, grün pigmentiert; ein kurzer Seitenast mit Knospe.",
@@ -70,6 +64,14 @@
       "coloring": "Blüte tiefblau mit orangerotem Zentrum; Blätter und Stängel grün; Wurzel goldbraun-ockerfarben."
     },
     "layoutStructure": "Text P.1–P.13 und T.14 linksseitig, konzentriert auf Blüten- und Kronenhöhe (ca. obere Hälfte der Seite); Pflanzenillustration rechts-mittig; FOLIA-Unterhälfte und RADIX-Zone im unteren Seitendrittel vollständig textfrei."
+  },
+  "archive": {
+    "rules": {
+      "R16": "P.8: qokchor.ckhol.olody.okal.dy-{plant}dary-{plant}: zwei {plant}-Marker in einem Paragraphen (Typ 1, Horizontal-Dreisegment-Variante); 3/3 Transkriptoren-Konsens (H/C/F).",
+      "R36": "P.6: dar.dar: direkte Dopplung Typ A (dar an Pos. 6 und 7); 3/3 Transkriptoren-Konsens (H/C/F); Erstbeleg des R36-Schemas in Sprache A."
+    },
+    "signals": "13 P. + Siman T.14; 2 =-Kolophone P.4+P.13; chor/qokchor 5× (Leitterm); dar·dar R36-Erstbeleg P.6; doldaiin Corpus-Erstbeleg P.7; doppelter {plant}-Marker P.8; Schlusskolophon or·shaiin·cthor·okal·dar= (stark positiv ★★★★★)",
+    "pharmacology": "Ophthalmologisches Mittel (chor/qokchor-Leitterm); entzündungshemmend; Wundbehandlung"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f018r_tr.txt",

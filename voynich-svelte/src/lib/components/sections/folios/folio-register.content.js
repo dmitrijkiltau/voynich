@@ -17,14 +17,12 @@ export const FOLIO_REGISTER_CONTENT = {
 			progressLabel: 'Erstanalyse abgeschlossen',
 		},
 		statCards: {
-			done:      'übersetzt',
 			confirmed: 'analysiert',
 			partial:   'transkribiert',
 			none:      'ausstehend',
 			lacuna:    'Lacuna',
 		},
 		legend: {
-			done:      'Übersetzt',
 			confirmed: 'Analysiert',
 			partial:   'Transkribiert',
 			none:      'Ausstehend',
@@ -55,14 +53,12 @@ export const FOLIO_REGISTER_CONTENT = {
 			progressLabel: 'First analysis complete',
 		},
 		statCards: {
-			done:      'translated',
 			confirmed: 'analyzed',
 			partial:   'transcribed',
 			none:      'pending',
 			lacuna:    'Lacuna',
 		},
 		legend: {
-			done:      'Translated',
 			confirmed: 'Analyzed',
 			partial:   'Transcribed',
 			none:      'Pending',

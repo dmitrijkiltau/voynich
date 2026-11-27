@@ -49,8 +49,6 @@
       }
     ],
     "petersenRef": "Cannabis sativa (Pflanze 28)",
-    "pharmacology": "Samen, Blätter und Blüten medizinisch genutzt; Blütenextrakt gegen Augen- und Atemwegserkrankungen (Konjunktivitis, Druckanstieg im Auge); Samen entzündungshemmend und als Beruhigungsmittel; Hanfölpräparat analgetisch; Stängelrinde (Bast) in mittelalterlicher Materia medica verzeichnet",
-    "signals": "tchor (P2.5, H/C/F 3/3) in Zeilenerstposition; saiin·ytaiin= (P2.9, H/C/F 3/3): Intra-Paragraph-Kolophon mit Abschlusszeichen (=); qokchor·dl·dy·shey= (P2.13, H/F 2/3): Schlusskolophon des zweiten Absatzes mit Abschlusszeichen (=); opchy (P1.1 H/F 2/3 + P2.5 H/C/F 3/3): Atemweg-Term auf FLOS-Textzone; daiin (P1.1) und chor (P2.9) im selben Blüten-Textbereich",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -59,9 +57,6 @@
     "hasRedStructure": true,
     "textFreeZones": [],
     "layoutType": "vertical",
-    "rules": {
-      "R16": "Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone: Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3."
-    },
     "plantMorphology": {
       "radix": "Klobige, mehrfach gelappte Rübe mit kurzen fingerartigen Ausläufern; beige-braun; nimmt das untere Seitenviertel ein.",
       "caulis": "Aufrechter, unverzweigter Hauptstamm in Beige-Hellbraun, im oberen Drittel in mehrere Blütenstiele aufgeteilt.",
@@ -70,6 +65,13 @@
       "coloring": "Blätter tief grün (opak); Stängel und Wurzel beige bis hellbraun; Blütenstand mit roten Farbmarkierungen und grünen Brakteen."
     },
     "layoutStructure": "Einspaltiger Textblock links/oben in drei Absätzen (P1.1–P1.3, T1.4, P2.5–P2.13); erste zwei Zeilen von P1 rechtsbündig und durch den Blütenstand unterbrochen (Stolfi); übrige Zeilen linksbündig; Pflanzendarstellung nimmt die rechte Seitenhälfte ein."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Zwei {plant}-Marker in P1.1 und P1.2 auf annähernd gleicher Vertikalhöhe innerhalb der Blütenzone: Typ 1 (Horizontal-Dreisegment): Diagnose-Segment · {plant} · Therapie-Segment in beiden oberen Zeilen; H/C/F-Konsens 3/3."
+    },
+    "signals": "tchor (P2.5, H/C/F 3/3) in Zeilenerstposition; saiin·ytaiin= (P2.9, H/C/F 3/3): Intra-Paragraph-Kolophon mit Abschlusszeichen (=); qokchor·dl·dy·shey= (P2.13, H/F 2/3): Schlusskolophon des zweiten Absatzes mit Abschlusszeichen (=); opchy (P1.1 H/F 2/3 + P2.5 H/C/F 3/3): Atemweg-Term auf FLOS-Textzone; daiin (P1.1) und chor (P2.9) im selben Blüten-Textbereich",
+    "pharmacology": "Samen, Blätter und Blüten medizinisch genutzt; Blütenextrakt gegen Augen- und Atemwegserkrankungen (Konjunktivitis, Druckanstieg im Auge); Samen entzündungshemmend und als Beruhigungsmittel; Hanfölpräparat analgetisch; Stängelrinde (Bast) in mittelalterlicher Materia medica verzeichnet"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f016r_tr.txt",

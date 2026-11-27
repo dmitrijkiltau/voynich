@@ -53,7 +53,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     op3LinkHtml: 'Kennzahlen, Tabelle und Methode: <a href="/validierung?check=entropy">Entropie-Audit</a>.',
     op4CtaTitle: 'Aufruf zur Blindvalidierung',
     op4CtaHtml:
-      '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das Entzifferungssystem-Dokument ist als Markdown-Export zugänglich.</p>',
+      '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das <a href="/de/archiv/system">Systemdokument des archivierten Modells</a> ist auch als Markdown-Export zugänglich.</p>',
   },
   en: {
     title: 'Open problems',
@@ -104,7 +104,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     op3LinkHtml: 'Key figures, table and method: <a href="/validation?check=entropy">Entropy audit</a>.',
     op4CtaTitle: 'Call for blind validation',
     op4CtaHtml:
-      '<p>For Hebraists and Aramaists who wish to carry out an independent check: the complete character mapping and the 10 frozen type-I anchors are ready.<p>The decipherment-system document is available as a Markdown export.</p>',
+      '<p>For Hebraists and Aramaists who wish to carry out an independent check: the complete character mapping and the 10 frozen type-I anchors are ready.<p>The <a href="/archive/system">system document of the archived model</a> is also available as a Markdown export.</p>',
   },
 };
 

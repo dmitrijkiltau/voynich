@@ -40,7 +40,7 @@
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006097/full/full/0/default.jpg",
   "analysis": {
-    "contentLabel": "Borago-Typ (Pupillenheilung, positiver Prognosekatalog)",
+    "contentLabel": "Borago-Typ",
     "botanicalId": null,
     "alternatives": [
       {
@@ -54,8 +54,6 @@
       }
     ],
     "petersenRef": null,
-    "pharmacology": "Ophthalmologische Prognose; Pupillenheilung (ycheor); Blutpathologie (dam); positiver Schlusskolophon (schold=); Erstbeleg ksho (wie Scheol) als Kontrastterm",
-    "signals": "ycheor·ksho·schold= (P.6, Schlusskolophon; Erstbeleg ksho, 4/4); cphar (P.1, 4/4, 2. Beleg); ykchy (P.2, 4/4); dam (P.2, 4/4); 6× {plant}-Marker (P.1–P.6)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -75,6 +73,11 @@
       "coloring": "Warm orangebraun (RADIX, RGB ≈ 179/152/125, Ebene 1); grün + orangebraun alternierend (FOLIA); blau (FLOS)."
     },
     "layoutStructure": "FLOS und FOLIA im oberen Seitenquart, textfrei. CAULIS zentral vertikal durch die Seitenmitte. Bilateraler Textblock in der Seitenmitte: linke Spalte (P.1–P.6, erster Halbsatz, vor {plant}), rechte Spalte (P.1–P.6, zweiter Halbsatz, nach {plant}). RADIX im unteren Seitenquart, textfrei."
+  },
+  "archive": {
+    "signals": "ycheor·ksho·schold= (P.6, Schlusskolophon; Erstbeleg ksho, 4/4); cphar (P.1, 4/4, 2. Beleg); ykchy (P.2, 4/4); dam (P.2, 4/4); 6× {plant}-Marker (P.1–P.6)",
+    "pharmacology": "Ophthalmologische Prognose; Pupillenheilung (ycheor); Blutpathologie (dam); positiver Schlusskolophon (schold=); Erstbeleg ksho (wie Scheol) als Kontrastterm",
+    "contentLabel": "Borago-Typ (Pupillenheilung, positiver Prognosekatalog)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f011v_tr.txt",

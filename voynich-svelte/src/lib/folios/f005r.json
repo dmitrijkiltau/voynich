@@ -78,8 +78,6 @@
       }
     ],
     "petersenRef": "Paris quadrifolia (Plant 8)",
-    "pharmacology": "Cyclamen-Knollen als Drastikum und Augenmittel (Trübungsbehandlung), stützt ophthalmologisches Register von Quire A.",
-    "signals": "sho 3×, shody 2× (Schlusskolophon P.7=), shodaiin 1×: Scheol-Signaldichte",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -98,6 +96,10 @@
       "coloring": "Grün (Blätter), Blau (Blütenkern)."
     },
     "layoutStructure": "7 Paragraphen (P.1–P.7) in zwei Textblöcken: oberer Block P.1–P.4 (~3,6 Zeilen, Kolophon P.4= chocthy=) und unterer Block P.5–P.7 (~2,5 Zeilen, Kolophon P.7= shody=)."
+  },
+  "archive": {
+    "signals": "sho 3×, shody 2× (Schlusskolophon P.7=), shodaiin 1×: Scheol-Signaldichte",
+    "pharmacology": "Cyclamen-Knollen als Drastikum und Augenmittel (Trübungsbehandlung), stützt ophthalmologisches Register von Quire A."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f005r_tr.txt",

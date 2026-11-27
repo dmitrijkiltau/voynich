@@ -28,7 +28,10 @@
 			{#each C.cards as card (card.href)}
 				<InfoCard title={card.title} tone="red">
 					<p>{card.desc}</p>
-					<p><a href={card.href}>{card.linkLabel}</a></p>
+					<p>
+						<a href={card.href}>{card.linkLabel}</a>
+						{#if card.mdHref}· <a href={card.mdHref} data-sveltekit-reload>{card.mdLabel}</a>{/if}
+					</p>
 				</InfoCard>
 			{/each}
 		</div>

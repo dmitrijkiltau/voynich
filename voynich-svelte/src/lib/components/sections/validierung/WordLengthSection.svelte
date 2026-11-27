@@ -11,7 +11,6 @@
 		WINDOW_CONCENTRATION,
 		LENGTH_HISTOGRAM,
 		BINOMIAL_FIT,
-		AFFIX_DEPTH,
 		SOURCE_KEYS,
 	} from './word-length.data.js';
 
@@ -20,7 +19,6 @@
 		{ id: 'window', label: C.tabs.window },
 		{ id: 'hist', label: C.tabs.hist },
 		{ id: 'binom', label: C.tabs.binom },
-		{ id: 'affix', label: C.tabs.affix },
 	];
 	let activeTab = $state('dist');
 
@@ -155,29 +153,6 @@
 			</table>
 		</div>
 		<p class="ref-note">{C.binomialFit.note}</p>
-	</TabPanel>
-
-	<TabPanel id="affix" active={activeTab} idPrefix="wl">
-		<h3>{C.affixDepth.title}</h3>
-		<div class="table-wrap">
-			<table class="dt ref-table">
-				<thead>
-					<tr>
-						<th>{C.affixDepth.firstColumn}</th>
-						{#each AFFIX_DEPTH.columns as col (col)}<th>{col}</th>{/each}
-					</tr>
-				</thead>
-				<tbody>
-					{#each AFFIX_DEPTH.rows as r (r.label)}
-						<tr>
-							<td>{r.label}</td>
-							{#each r.values as v, i (i)}<td class="ref-td-n">{v}</td>{/each}
-						</tr>
-					{/each}
-				</tbody>
-			</table>
-		</div>
-		<p class="ref-note">{C.affixDepth.note}</p>
 	</TabPanel>
 
 	<h3>{C.remaining.title}</h3>

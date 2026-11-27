@@ -84,8 +84,6 @@
       }
     ],
     "petersenRef": "Solanum Solatrium / Belladonna (Fuchs p. 398)",
-    "pharmacology": null,
-    "signals": "shol 5×, pol (Beere), otoaiin (Pupille)",
     "confidenceStars": 5
   },
   "iconographic": {
@@ -102,7 +100,11 @@
       "coloring": "Grün und Tan/Beige, in Übereinstimmung mit der Beschreibung von Reeds.",
       "reedsColors": []
     },
-    "layoutStructure": "Das Folio umfasst zehn Paragraphen (P.1–P.10), die jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt werden. Ein T-Klassen-Titel ist nicht vorhanden. Mit Ausnahme von P.4 (chokody=) und P.10 (chodar=) endet kein Paragraph mit einem Kolophon-Abschluss; diese beiden Absatzabschlüsse entsprechen dem R11-Typ. Visuell sind zwei Großblöcke erkennbar: ein oberer Block (P.1–P.4, kleinere Schrift, ca. 4 Zeilen pro Folio) und ein unterer Block (P.5–P.10, ca. 6 Zeilen pro Folio). Da kein {plant}-freier Abschnitt vorliegt, existiert keine RADIX-Textzone; R38 ist hier daher nicht einschlägig."
+    "layoutStructure": "Das Folio umfasst zehn Paragraphen (P.1–P.10), die jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt werden. Ein T-Klassen-Titel ist nicht vorhanden. Mit Ausnahme von P.4 (chokody=) und P.10 (chodar=) endet kein Paragraph mit einem Abschlussmarker '='. Visuell sind zwei Großblöcke erkennbar: ein oberer Block (P.1–P.4, kleinere Schrift, ca. 4 Zeilen pro Folio) und ein unterer Block (P.5–P.10, ca. 6 Zeilen pro Folio). Da kein {plant}-freier Abschnitt vorliegt, existiert keine RADIX-Textzone."
+  },
+  "archive": {
+    "signals": "shol 5×, pol (Beere), otoaiin (Pupille)",
+    "layout": "P.4 (chokody=) und P.10 (chodar=) sind Kolophon-Abschlüsse vom R11-Typ. R38 ist mangels RADIX-Textzone nicht einschlägig."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f001v_tr.txt",

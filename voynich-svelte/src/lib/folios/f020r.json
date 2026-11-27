@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Plant 36 (Petersen)",
-    "pharmacology": "Augenpharmakon (chor-Leitterm P.10, P.13); Schmerzindikation (dol·shol P.7)",
-    "signals": "qotchol P.1 (3/3 Konsens); chor P.10 und P.13 (×2; P.13: chor·chor·cheey·tchey= Schlusskolophon, =-Abschluss, 3/3 Konsens); dol·shol P.7 (3/3 Konsens)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -73,6 +71,10 @@
       "coloring": "Blätter und Stängel grün; Früchte/Hülsen rot mit hellem Zentrum; Knospen blau-violett; Wurzel rötlich-braun."
     },
     "layoutStructure": "Gesamter Textblock (P.1–P.13) im oberen Seitendrittel, unterhalb des Seitenrandes; Pflanzenillustration nimmt mittleres und unteres Seitendrittel ein; keine Textbelegung auf Stängel-, Blatt- oder Wurzelebene."
+  },
+  "archive": {
+    "signals": "qotchol P.1 (3/3 Konsens); chor P.10 und P.13 (×2; P.13: chor·chor·cheey·tchey= Schlusskolophon, =-Abschluss, 3/3 Konsens); dol·shol P.7 (3/3 Konsens)",
+    "pharmacology": "Augenpharmakon (chor-Leitterm P.10, P.13); Schmerzindikation (dol·shol P.7)"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f020r_tr.txt",

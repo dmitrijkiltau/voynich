@@ -72,9 +72,7 @@
   "analysis": {
     "contentLabel": "Lungenkraut",
     "botanicalId": "Pulmonaria officinalis",
-    "petersenRef": "Plant 13 (Petersen); keine Artbestimmung durch Petersen dokumentiert; Artzuordnung im Mapping folgt der Signaturmedizin (gefleckte Blätter).",
-    "pharmacology": "Husten- und Lungenerkrankungen (Signaturmedizin), Wundbehandlung; stützt Scheol-dominante Terminologie im P.6-Block.",
-    "signals": "Folio mit hoher Erstbeleg-Dichte (7 Lexikoneinträge): qopchy und otshol P.1 (je 4/4 Konsens): otshol = Zeichen des Todes; chkeey P.3 (4/4 präsenzbasiert); dchodaiin und tcheey= P.5 (Zwischenkolophon, 3/4 bzw. 4/4); sheod und sheodaiin P.6 (4/4 bzw. 3/4) bilden zusammen mit shodaiin eine dreifache Todesurteil-Häufung auf einer Zeile. Die Einzeltranskriptor-Lesart lshol (1/4, nur F) ist als Minderheitslesart verworfen; Mehrheitslesart oksholshol (C/H) bzw. oksholchol (U). dol.daiin= Schlusskolophon P.9. R60 Beleg 14 dokumentiert (orange-tan fibröse Wurzel ohne Text, ★★★★).",
+    "petersenRef": "Plant 13 (Petersen); keine Artbestimmung durch Petersen dokumentiert.",
     "confidenceStars": 5
   },
   "iconographic": {
@@ -85,9 +83,6 @@
       "radix"
     ],
     "layoutType": null,
-    "rules": {
-      "R16": ""
-    },
     "plantMorphology": {
       "radix": "Orange-tan, am unteren Stängelende in mehrere feine Fasern auslaufend; Stängelbasis vor der Wurzel deutlich abgeknickt; textfrei.",
       "caulis": "Grün, aufrecht, schlank, mit deutlichem Knick an der Basis; oberes Drittel trägt alternierend kleine ovale Blätter.",
@@ -100,6 +95,14 @@
       ]
     },
     "layoutStructure": "9 Paragraphen (P.1–P.9); zwei Textblöcke: oberer Block P.1–P.5 (Rosettenzone, keine {plant}-Unterbrechung; Zwischenkolophon P.5 tcheey=) und unterer Block P.6–P.9 (Knospenzone; P.6 ununterbrochen, P.7–P.9 durch {plant}-Marker unterbrochen; Schlusskolophon P.9 daiin=). Keine Titelzeile. Stolfi: \"last three lines of the second paragraph are interrupted by the plant's flowers\"."
+  },
+  "archive": {
+    "rules": {
+      "R16": ""
+    },
+    "signals": "Folio mit hoher Erstbeleg-Dichte (7 Lexikoneinträge): qopchy und otshol P.1 (je 4/4 Konsens): otshol = Zeichen des Todes; chkeey P.3 (4/4 präsenzbasiert); dchodaiin und tcheey= P.5 (Zwischenkolophon, 3/4 bzw. 4/4); sheod und sheodaiin P.6 (4/4 bzw. 3/4) bilden zusammen mit shodaiin eine dreifache Todesurteil-Häufung auf einer Zeile. Die Einzeltranskriptor-Lesart lshol (1/4, nur F) ist als Minderheitslesart verworfen; Mehrheitslesart oksholshol (C/H) bzw. oksholchol (U). dol.daiin= Schlusskolophon P.9. R60 Beleg 14 dokumentiert (orange-tan fibröse Wurzel ohne Text, ★★★★).",
+    "pharmacology": "Husten- und Lungenerkrankungen (Signaturmedizin), Wundbehandlung; stützt Scheol-dominante Terminologie im P.6-Block.",
+    "petersenRef": "Plant 13 (Petersen); keine Artbestimmung durch Petersen dokumentiert; Artzuordnung im Mapping folgt der Signaturmedizin (gefleckte Blätter)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f007v_tr.txt",

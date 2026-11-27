@@ -1,6 +1,6 @@
 /**
- * Part A of the system document: findings that do not depend on the Hebrew reading
- * model. Shared by the Markdown export and the document page (which renders the same
+ * Findings of the system document: corpus and text, independent of any reading model.
+ * Shared by the Markdown export and the document page (which renders the same
  * Markdown), so the numbers exist once. Data comes from the validation modules; the
  * edge-glyph and image figures are counted live from the corpus.
  */
@@ -11,7 +11,7 @@ import { ENTROPY_STATS } from '../validierung/entropy.data.js';
 import { GLYPH_POSITIONS } from '../validierung/slot-grammar.data.js';
 import { corpusLines, edgeStatsFromLines } from '../validierung/edge-check.utils.js';
 import { buildEdgeNormalization } from '../validierung/edge-normalize.utils.js';
-import { partAContent } from './part-a.content.js';
+import { findingsContent } from './system-findings.content.js';
 
 const _folioModules = /** @type {Record<string, any>} */ (
 	import.meta.glob('../../../folios/*.json', { eager: true })
@@ -43,31 +43,26 @@ function imageCounts() {
 }
 
 /**
- * Markdown lines of Part A, from the part heading to the open problems about the manuscript.
+ * Markdown lines of the findings, from the model comparison to the open problems.
  * @param {'en'|'de'} locale
  * @param {{
  *   tbl: (headers: any[], rows: any[][]) => string,
  *   hapaxBlock: (locale: 'en'|'de', heading: string) => string[],
  *   manuscriptProblemsBlock: (locale: 'en'|'de', heading: string) => string[],
  * }} helpers
- *   Markdown helpers of markdown-export.js (kept there; passed in to avoid an import cycle).
+ *   Markdown helpers of the export modules (passed in to avoid an import cycle).
  * @returns {string[]}
  */
-export function partALines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock }) {
-	const C = partAContent(locale);
+export function findingsLines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock }) {
+	const C = findingsContent(locale);
 	const MC = modelComparisonContent(locale);
 	const nf = (/** @type {number | null} */ x, /** @type {number} */ d) =>
 		x == null ? '–' : x.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 	const s = /** @type {string[]} */ ([]);
 	const add = (/** @type {string} */ t = '') => s.push(t);
-	const heading = (/** @type {string} */ id, /** @type {number} */ i) => `## A${i}. ${C.sections[/** @type {keyof typeof C.sections} */ (id)]}`;
+	const heading = (/** @type {string} */ id, /** @type {number} */ i) => `## ${i}. ${C.sections[/** @type {keyof typeof C.sections} */ (id)]}`;
 
-	add(`# ${C.partA}`);
-	add();
-	add(C.partAIntro);
-	add();
-
-	// A1 – six statistics per model
+	// 1 – six statistics per model
 	add(heading('comparison', 1));
 	add();
 	add(C.comparison.intro);
@@ -81,21 +76,21 @@ export function partALines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock })
 	add(C.comparison.finding);
 	add();
 
-	// A2 – entropy
+	// 2 – entropy
 	add(heading('entropy', 2));
 	add();
 	add(C.entropy.intro);
 	add();
 	add(tbl(C.entropy.columns, ENTROPY_STATS.map((r) => [r.label, r.alphabet, r.h1, r.h2])));
 
-	// A3 – positional binding
+	// 3 – positional binding
 	add(heading('slots', 3));
 	add();
 	add(C.slots.intro);
 	add();
 	add(tbl(C.slots.columns, GLYPH_POSITIONS.map((g) => [g.glyph, g.n, g.ini, g.med, g.fin, g.kl])));
 
-	// A4 – edge glyphs, counted live
+	// 4 – edge glyphs, counted live
 	add(heading('edge', 4));
 	add();
 	const lines = corpusLines();
@@ -115,10 +110,10 @@ export function partALines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock })
 	add(C.edge.control);
 	add();
 
-	// A5 – hapax check
+	// 5 – hapax check
 	for (const l of hapaxBlock(locale, heading('hapax', 5))) add(l);
 
-	// A6 – image descriptions
+	// 6 – image descriptions
 	add(heading('images', 6));
 	add();
 	const img = imageCounts();
@@ -135,13 +130,7 @@ export function partALines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock })
 	]));
 	add();
 
-	// A7 – open problems about the manuscript (those of the archived model: Part B)
+	// 7 – open problems about the manuscript
 	for (const l of manuscriptProblemsBlock(locale, heading('problems', 7))) add(l);
 	return s;
-}
-
-/** Part B heading and status, placed in front of the Hebrew-model sections. @param {'en'|'de'} locale */
-export function partBLines(locale) {
-	const C = partAContent(locale);
-	return [`# ${C.partB}`, '', C.partBIntro, ''];
 }

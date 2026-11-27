@@ -5,23 +5,29 @@
   import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
   import Button from '$lib/components/Button.svelte';
+  import { page } from '$app/state';
+  import { isArchivedPath } from '$lib/components/nav.data.js';
 
   let { subtitle = '', disclaimer = '' } = $props();
 
   const S = $derived(getStats(getLocale()));
   const resolvedSubtitle = $derived(subtitle || pageFooterSubtitle(getLocale()));
 
+  // Archived pages print and export the archive's own document.
+  const archived = $derived(isArchivedPath(page.url.pathname));
+  const documentPath = $derived(archived ? '/archive/system' : '/decipherment-system');
+
   function exportMarkdown() {
-    window.open(link('/decipherment-system.md'), '_blank');
+    window.open(link(`${documentPath}.md`), '_blank');
   }
 </script>
 
 <footer class="page-footer content-width">
 	<div class="footer-actions">
-		<Button variant="outline" size="xs" onclick={() => goto(link('/decipherment-system#print'))} title={tt('footer.export.title')}>
+		<Button variant="outline" size="xs" onclick={() => goto(link(`${documentPath}#print`))} title={tt('footer.export.title')}>
 			{tt('footer.print')}
 		</Button>
-		<Button variant="outline" size="xs" onclick={exportMarkdown} title={tt('footer.markdown.title')}>
+		<Button variant="outline" size="xs" onclick={exportMarkdown} title={tt(archived ? 'footer.markdown.archive.title' : 'footer.markdown.title')}>
 			{tt('footer.markdown')}
 		</Button>
 		<Button variant="outline" size="xs" onclick={() => goto(link('/api'))} title={tt('footer.api.title')}>

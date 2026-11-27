@@ -1,14 +1,15 @@
 > **Archiv (Stand 2026-11-15).** Dieses Schema gehört zum archivierten hebräischen Lesemodell (Entscheidung vom
 > 2026-11-14): Lexikon, Grammatik, Rückwärtstests und Folio-Deutungen. Es gilt nur, wenn ausdrücklich verlangt
 > wird, das archivierte Modell anzufassen. Alle neuen Audits folgen `AUDIT.md`. Der Import (`import-audit.js`)
-> versteht die hier beschriebenen Blöcke weiterhin. Teile dieses Dokuments (Moratorium in 1a, Feldlisten,
+> versteht die hier beschriebenen Blöcke weiterhin und schreibt Regeln, R60, Signale und Pharmakologie in das
+> `archive`-Objekt des Folios. Teile dieses Dokuments (Moratorium in 1a, Feldlisten,
 > Beispiele) spiegeln den Stand vor der Archivierung.
 
 # Audit-Schema
 
 Dieses Dokument legt fest, **was** ein Audit ermittelt, **womit** es geprüft wird und **in welchem Format** das
 Ergebnis ausgegeben wird. Die Codeblöcke sind Beispiele, keine vollständigen Feldlisten. Inhaltliche Regeln
-stehen in der Entzifferungssystem-Datei.
+stehen im Archiv-Systemdokument.
 
 ---
 
@@ -21,7 +22,7 @@ stehen in der Entzifferungssystem-Datei.
 | **Folio-Bilder**: Projektbild `fXXX.jpg`, falls im Chat geliefert (es kommen nur die neuesten 100); sonst `scanUrl` per Abruf. Detailausschnitte: IIIF-Region der `scanUrl` oder `folio_crop.py` | Ikonografie (Section B) |
 | **API** (`https://voynich.kiltau.com/api/…`) | **Fallback** für Folio-Daten, wenn eine Sammeldatei fehlt oder unvollständig ist; einzige Quelle für Lexikon, Regeln, Backtest, Kennzahlen und die Regelbelege der Folios |
 | **Python-Skripte** | korpusweite Aussagen |
-| **Entzifferungssystem-Datei** | Überblick über Mapping, Lexikon, Regeln und deren Begründung |
+| **Archiv-Systemdokument** (`https://voynich.kiltau.com/de/archiv/system.md`) | Überblick über Mapping, Lexikon, Regeln und deren Begründung |
 
 Jede API-Antwort trägt `version`, Dateikopf und `voynich_folio_meta.json` der Sammeldateien tragen API-Version und
 Exportdatum — beides nur mit dem aktuellen Stand abgleichen.
@@ -59,7 +60,7 @@ Modell (vollständiges, umkehrbares Kodierverfahren vorregistrieren und einmal t
 ## 2. Was bereits feststeht — nicht im Audit ermitteln
 
 Die Sammeldateien enthalten diese Folio-Daten bereits (Fallback: `GET /api/folio/:slug`; die Feldnamen unten
-sind die der API). Die Regelbelege (`iconographic.rules`) gibt es nur über die API.
+sind die der API). Die Regelbelege (`archive.rules`) gibt es nur über die API mit `?archive=1`.
 
 | Feld | Inhalt | Audit |
 |---|---|---|
@@ -69,7 +70,7 @@ sind die der API). Die Regelbelege (`iconographic.rules`) gibt es nur über die 
 | `page`, `leaves`, `panels`, `bifolio`, `quire`, `subsets`, `voynichNuLastEdited`, `scanUrl` | Kodikologie und Quellen (`voynichNuLastEdited` = Bearbeitungsstempel der voynich.nu-Quelldatei, nicht des Folios) | übernehmen, nie setzen |
 | `transcription` | alle Transkriptor-Layer (H/C/F/…) je Paragraph | Sichtprüfung |
 | `paragraphs` | Mehrheitskonsens je Paragraph; jedes Token mit `uncertain`, Markern, `signers`, `agreedCount` und `citable` | Lesung des Folios und Zitierfähigkeit |
-| `iconographic.rules` | bestehende und automatisch abgeleitete Regelbelege | nur fehlende, nicht-automatische Regeln ergänzen |
+| `archive.rules` (`?archive=1`) | bestehende und automatisch abgeleitete Regelbelege | nur fehlende, nicht-automatische Regeln ergänzen |
 
 **Automatisch abgeleitet — niemals manuell setzen** (weder in `ICONOGRAPHIC_RULES` noch in `rulesApplied`):
 
@@ -108,7 +109,7 @@ gekennzeichnet.
 
 | Endpunkt | Zweck | Section |
 |---|---|---|
-| `GET /api/folio/:slug` | Metadaten, Transkription, Konsens, Regelbelege, `scanUrl`; Fallback für die Folio-Daten der Sammeldateien, einzige Quelle der Regelbelege | B, E |
+| `GET /api/folio/:slug?archive=1` | Metadaten, Transkription, Konsens, `scanUrl`, unter `archive` Regelbelege, Signale und Pharmakologie; Fallback für die Folio-Daten der Sammeldateien, einzige Quelle der Regelbelege | B, E |
 | `GET /api/lexicon/:eva` | Bestandsprüfung vor jedem neuen Eintrag; enthält `segmentation`, `citingRules`, `alias`, `backtest`, `neighbors` | C, D2, E |
 | `GET /api/lexicon/search?q=…` | verwandte/kollidierende Formen für `relatedTo` und `≠`-Hinweise | C |
 | `GET /api/rules` · `/api/rules/:id` | Existenz, Definition und `corpus` einer Regel | B, D |
@@ -116,7 +117,7 @@ gekennzeichnet.
 | `GET /api/backtest` | bestehende Einträge (Doppelungen vermeiden) | E |
 | `GET /api/segmentation` | korpusstatistische Gegenprobe für Affix-Kandidaten (Aggregat, kein Token-Beleg) | C, D2 |
 | `GET /api/cut` | OP5-Kennzahlen (Seed fest 42, zitierfähig) | F |
-| `GET /api/entropy` | gespeicherte H2-Messwerte (Voynich H-Layer, WLC); die einheitengematchten OP3-Zahlen im OP3-Text stammen aus `entropy_validation/op3_entropy_test.py`, nicht aus diesem Endpunkt | F |
+| `GET /api/entropy` | gespeicherte H2-Messwerte (Voynich H-Layer, WLC); die einheitengematchten OP3-Zahlen (heute im OP17-Text) stammen aus `entropy_validation/op3_entropy_test.py`, nicht aus diesem Endpunkt | F |
 | `GET /api/word-length` | OP1-Kennzahlen (gespeicherte Messwerte) | F |
 | `GET /api/zipf` | Zipf-Kennzahlen (α, Typen, Hapax) des Manuskripts und der Kontrolltexte | F |
 | `GET /api/hapax` | Hapax-Check (OP16): Hapax-Anteil in Labels und am Absatzanfang gegen Positions-Shuffle, Abstand zu häufigen Typen gegen Markov-2-Kontrolle; `?list=true` liefert die Hapax-Vorkommen als Tabelle | F |

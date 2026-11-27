@@ -226,10 +226,13 @@ const PLANT_MORPH_MAP = {
   REEDS_COLORS: 'reedsColors',
 };
 
+// Fields of the archived Hebrew reading model: they live in the folio's `archive` object.
+const ARCHIVE_ANALYSIS_KEYS = new Set(['signals', 'pharmacology']);
+
 const FOLIO_FIELD_ORDER = [
   'folio', 'page', 'leaves', 'panels', 'bifolio', 'quire',
   'registerType', 'languageClass', 'writerHand', 'subsets', 'subject', 'colors', 'voynichNuLastEdited',
-  'scanUrl', 'starSide', 'stars', 'analysis', 'iconographic', 'transcriptions', 'overlays',
+  'scanUrl', 'starSide', 'stars', 'analysis', 'iconographic', 'archive', 'transcriptions', 'overlays',
 ];
 
 const ANALYSIS_KEY_MAP = {
@@ -253,6 +256,7 @@ function parseFolioBlock(block) {
   const entry = {};
   const iconographic = {};
   const analysis = {};
+  const archive = {};
   let collectingKey = null;
   let action = 'upsert';
   const fieldsToDelete = [];
@@ -310,7 +314,8 @@ function parseFolioBlock(block) {
           : /^\d+$/.test(val) ? parseInt(val, 10)
           : (val ? val.length : undefined);
       } else {
-        analysis[anaKey] = val === '.' ? null : (val || undefined);
+        const target = ARCHIVE_ANALYSIS_KEYS.has(anaKey) ? archive : analysis;
+        target[anaKey] = val === '.' ? null : (val || undefined);
       }
       continue;
     }
@@ -324,10 +329,10 @@ function parseFolioBlock(block) {
       if (!icoKey) { console.warn(`⚠ Unknown ICONOGRAPHIC key: ${rawKey}`); continue; }
 
       if (rawKey === 'RULES') {
-        iconographic.rules ??= {};
+        archive.rules ??= {};
         if (val) {
           // Same-line form: comma-separated IDs → membership-only object keys
-          for (const r of val.split(',').map(s => s.trim()).filter(Boolean)) iconographic.rules[r] = '';
+          for (const r of val.split(',').map(s => s.trim()).filter(Boolean)) archive.rules[r] = '';
         } else {
           // Bullet form follows: `- R16: Belegtext`
           collectingKey = 'rules';
@@ -352,7 +357,7 @@ function parseFolioBlock(block) {
         if (pipeIdx !== -1) {
           const applicable = val.slice(0, pipeIdx).trim().toLowerCase() === 'applicable=true';
           const note = val.slice(pipeIdx + 1).trim();
-          iconographic.r60 = { applicable, note };
+          archive.r60 = { applicable, note };
         } else {
           console.warn(`⚠ ICONOGRAPHIC_R60 missing pipe separator: "${val}"`);
         }
@@ -382,9 +387,9 @@ function parseFolioBlock(block) {
         if (colonIdx !== -1) {
           const key = content.slice(0, colonIdx).trim();
           const val = content.slice(colonIdx + 1).trim();
-          iconographic.rules[key] = val;
+          archive.rules[key] = val;
         } else {
-          iconographic.rules[content] = '';
+          archive.rules[content] = '';
         }
       }
       continue;
@@ -396,6 +401,7 @@ function parseFolioBlock(block) {
   if (action === 'delete') return { action, folio: entry.folio ?? null, fieldsToDelete };
   if (Object.keys(analysis).length) entry.analysis = analysis;
   if (Object.keys(iconographic).length) entry.iconographic = iconographic;
+  if (Object.keys(archive).length) entry.archive = archive;
   return { action, ...entry };
 }
 
@@ -429,14 +435,14 @@ function applyFolioEntry(raw) {
   const { folio: _f, action: _a, ...meta } = raw;
   let merged = { ...existing };
   for (const [k, v] of Object.entries(meta)) {
-    if (k === 'iconographic') {
-      let mergedIco = deepMerge(existing.iconographic ?? {}, v);
+    if (k === 'archive') {
+      const mergedArchive = deepMerge(existing.archive ?? {}, v);
       // When rules is set as an object (new schema), remove the legacy r60 block
       if (v.rules && !Array.isArray(v.rules) && typeof v.rules === 'object') {
-        delete mergedIco.r60;
+        delete mergedArchive.r60;
       }
-      merged[k] = mergedIco;
-    } else if (k === 'analysis') merged[k] = deepMerge(existing.analysis ?? {}, v);
+      merged[k] = mergedArchive;
+    } else if (k === 'analysis' || k === 'iconographic') merged[k] = deepMerge(existing[k] ?? {}, v);
     else merged[k] = v;
   }
 

@@ -82,8 +82,6 @@
       }
     ],
     "petersenRef": null,
-    "pharmacology": "*Dipsacus*-Wurzel wird seit der Antike für Entzündungen, Bluterkrankungen und als diaphoretisches Mittel verwendet. Paste aus den Blättern galt als wundheilend (Galenos). Gut vereinbar mit der dominanten Semantik des Textes: dam (Blut), chor (Pupille), chom/cham (Wärme/Entzündung), shol (Tod/Scheol). Das orange-tan Rhizom (Quire-A-Typ C) unterstützt die Identifikation.",
-    "signals": null,
     "confidenceStars": 4
   },
   "iconographic": {
@@ -106,6 +104,9 @@
       ]
     },
     "layoutStructure": "Das Folio umfasst zwei visuelle Textblöcke (nach Stolfi 6,0 bzw. 7,5 Zeilen), die zusammen 14 EVA-Paragraphen (P.1–P.14) ergeben. Block 1 (P.1–P.6, ca. 6 Zeilen) liegt in der oberen Hälfte und entspricht der FLOS-Zone. Block 2 (P.7–P.14, ca. 7,5 Zeilen) folgt unmittelbar darunter und entspricht der CAULIS/FOLIUM-Zone. Der {plant}-Marker erscheint in P.1–P.13 jeweils einmal (13-mal); P.6 endet mit ={plant} (Abschlusskolophon mit Pflanzenmarker), während P.14 mit einem reinen Abschluss = ohne Pflanzenmarker endet, was als Dokument-Ende-Signal gewertet wird."
+  },
+  "archive": {
+    "pharmacology": "*Dipsacus*-Wurzel wird seit der Antike für Entzündungen, Bluterkrankungen und als diaphoretisches Mittel verwendet. Paste aus den Blättern galt als wundheilend (Galenos). Gut vereinbar mit der dominanten Semantik des Textes: dam (Blut), chor (Pupille), chom/cham (Wärme/Entzündung), shol (Tod/Scheol). Das orange-tan Rhizom (Quire-A-Typ C) unterstützt die Identifikation."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f003v_tr.txt",

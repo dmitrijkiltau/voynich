@@ -79,8 +79,6 @@
       }
     ],
     "petersenRef": "Parietaria officinalis (Plant 9)",
-    "pharmacology": "Geum urbanum: gerbstoffreiche Wurzel (Tormentillwurzel) als Adstringens und Wundheilmittel; Potentilla erecta: identische Anwendung sowie Behandlung von Augenentzündungen, stützt ophthalmologisches Quire-A-Register.",
-    "signals": "daiin 5×; shol (P.4) und dal (P.5) als Scheol-Marker; Schlusskolophon P.6 (otol.chol.dairodg=)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -104,6 +102,10 @@
       ]
     },
     "layoutStructure": "6 Paragraphen (P.1–P.6) in einem kompakten Textblock (~5,5 Zeilen), ober- und unterjustiert. P.6 schließt mit Kolophon (otol.chol.dairodg=). CAULIS, FOLIA und RADIX stumm."
+  },
+  "archive": {
+    "signals": "daiin 5×; shol (P.4) und dal (P.5) als Scheol-Marker; Schlusskolophon P.6 (otol.chol.dairodg=)",
+    "pharmacology": "Geum urbanum: gerbstoffreiche Wurzel (Tormentillwurzel) als Adstringens und Wundheilmittel; Potentilla erecta: identische Anwendung sowie Behandlung von Augenentzündungen, stützt ophthalmologisches Quire-A-Register."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f005v_tr.txt",

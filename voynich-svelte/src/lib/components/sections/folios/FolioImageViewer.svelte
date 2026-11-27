@@ -773,7 +773,6 @@
     color: var(--dark-text-dim);
     border: 1px solid var(--dark-border);
 
-    &.status-badge--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border-color: color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
     &.status-badge--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
     &.status-badge--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border-style: dashed; }
     &.status-badge--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); }

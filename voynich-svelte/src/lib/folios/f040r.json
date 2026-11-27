@@ -53,7 +53,6 @@
       }
     ],
     "petersenRef": "Primula?",
-    "pharmacology": "karminativ, verdauungsfördernd, emmenagog, anthelmintisch (Nigella-Samen / \"gith\")",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -79,6 +78,9 @@
       ]
     },
     "layoutStructure": "Text in zwei vertikalen Kolumnen links und rechts des zentralen Pflanzenstängels; jeder Paragraph gliedert sich in ein linkes Segment, den medialen {plant}-Marker und ein rechtes Segment. Der Blütenkopf oben mittig und die breit ausladende Wurzel unten sind textfrei."
+  },
+  "archive": {
+    "pharmacology": "karminativ, verdauungsfördernd, emmenagog, anthelmintisch (Nigella-Samen / \"gith\")"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f040r_tr.txt",

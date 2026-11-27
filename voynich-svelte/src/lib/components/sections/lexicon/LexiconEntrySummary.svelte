@@ -1,7 +1,7 @@
 <script>
 	import { toStars } from '$lib';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-	import { folioSlug } from '$lib/eva-utils.js';
+	import { archivedFolioPath } from '$lib/eva-utils.js';
 	import { brAfterSemicolon } from '$lib/components/RuleDetail.svelte';
 	import { linkRuleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
 	import { lexiconContent } from './lexicon.content.js';
@@ -157,7 +157,7 @@
 		<ul class="lx-evidence">
 			{#each evidence as ev, i (i)}
 				<li class:lx-evidence-detailed={!!ev.detail}>
-					{#if ev.folio}<a href={link('/folio/' + folioSlug(ev.folio))}>{ev.folio}</a>{/if}
+					{#if ev.folio}<a href={link(archivedFolioPath(ev.folio))}>{ev.folio}</a>{/if}
 					{#if ev.detail}<span>{ev.detail}</span>{/if}
 				</li>
 			{/each}

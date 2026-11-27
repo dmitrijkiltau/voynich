@@ -262,7 +262,6 @@
     padding: 1px 6px;
     border: 1px solid;
 
-    &.fp-status--done      { background: color-mix(in srgb, var(--gold) 40%, transparent); border-color: color-mix(in srgb, var(--gold) 70%, transparent); color: var(--dark-text); font-weight: 600; }
     &.fp-status--confirmed { background: color-mix(in srgb, var(--gold) 22%, transparent); border-color: color-mix(in srgb, var(--gold) 50%, transparent); color: var(--dark-text-dim); }
     &.fp-status--partial   { background: color-mix(in srgb, var(--gold) 8%, transparent); border-color: var(--dark-border); border-style: dashed; color: var(--dark-text-dim); }
     &.fp-status--none      { background: color-mix(in srgb, var(--dark-text) 8%, transparent); border-color: var(--dark-border); color: var(--dark-text-dim); }

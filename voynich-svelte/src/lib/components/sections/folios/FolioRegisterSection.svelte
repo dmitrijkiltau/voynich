@@ -29,7 +29,7 @@
   const C = $derived(folioRegisterContent(getLocale()));
   const clusters = SECTION_CLUSTERS;
 
-  const STATUSES = /** @type {const} */ (['done', 'confirmed', 'partial', 'none', 'lacuna']);
+  const STATUSES = /** @type {const} */ (['confirmed', 'partial', 'none', 'lacuna']);
   const LANGS = /** @type {LangFilter[]} */ (['all', 'A', 'B']);
   const SIZES = /** @type {ThumbSize[]} */ (['s', 'm', 'l']);
 
@@ -262,14 +262,13 @@
           <span class="fr-pct-label">{C.hero.progressLabel}</span>
         </div>
         <div class="fr-global-bar" title={C.hero.progressLabel + ': ' + totals.pctAnalyzed.toFixed(1) + ' %'}>
-          <div class="fpgb-done"      style="width:{totals.pctDone}%"     ></div>
           <div class="fpgb-confirmed" style="width:{totals.pctConfirmed}%"></div>
           <div class="fpgb-partial"   style="width:{totals.pctPartial}%"  ></div>
-          <div class="fpgb-tick" style="left:{totals.pctDone + totals.pctConfirmed}%"></div>
+          <div class="fpgb-tick" style="left:{totals.pctConfirmed}%"></div>
         </div>
         <div class="fr-bar-labels">
           <span>0 %</span>
-          <span class="fr-bar-mark" style="left:{totals.pctDone + totals.pctConfirmed}%">{(totals.pctDone + totals.pctConfirmed).toFixed(0)} %</span>
+          <span class="fr-bar-mark" style="left:{totals.pctConfirmed}%">{totals.pctConfirmed.toFixed(0)} %</span>
           <span>100 %</span>
         </div>
       </div>
@@ -332,7 +331,6 @@
               <span class="fr-cluster-range">{c.quires[0]?.q.toUpperCase()}–{c.quires[c.quires.length - 1]?.q.toUpperCase()}</span>
               <span class="fr-cluster-fraction">{c.transcribed}/{c.analyzable}</span>
               <span class="fr-cluster-bar" aria-hidden="true">
-                <span class="fr-cb-done"      style="width:{c.pctDone}%"     ></span>
                 <span class="fr-cb-confirmed" style="width:{c.pctConfirmed}%"></span>
                 <span class="fr-cb-partial"   style="width:{c.pctPartial}%"  ></span>
               </span>
@@ -450,12 +448,6 @@
     display: flex;
     margin-bottom: .3rem;
 
-    & .fpgb-done {
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 70%, var(--dark-text)));
-      transition: width var(--t-slower) ease;
-      flex-shrink: 0;
-    }
 
     & .fpgb-confirmed {
       height: 100%;
@@ -645,7 +637,6 @@
 
     &:disabled { cursor: default; }
 
-    &.fr-map-cell--done      { background: var(--gold); }
     &.fr-map-cell--confirmed { background: color-mix(in srgb, var(--gold) 60%, var(--dark-surface)); }
     &.fr-map-cell--partial   { background: color-mix(in srgb, var(--gold) 22%, var(--dark-surface)); }
     &.fr-map-cell--none      { background: color-mix(in srgb, var(--dark-text) 8%, var(--dark-surface)); }
@@ -734,7 +725,6 @@
     border-radius: var(--radius-full);
     border: 1px solid;
 
-    &.fr-legend-dot--done      { background: color-mix(in srgb, var(--gold) 80%, transparent); border-color: color-mix(in srgb, var(--gold) 70%, white); }
     &.fr-legend-dot--confirmed { background: color-mix(in srgb, var(--gold) 45%, transparent); border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
     &.fr-legend-dot--partial   { background: color-mix(in srgb, var(--gold) 18%, transparent); border-color: var(--dark-border); border-style: dashed; }
     &.fr-legend-dot--none      { background: color-mix(in srgb, var(--dark-text) 10%, transparent); border-color: var(--dark-border); }
@@ -830,11 +820,6 @@
     background: var(--dark-surface);
     border: 1px solid var(--dark-border);
 
-    & .fr-cb-done {
-      height: 100%;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
 
     & .fr-cb-confirmed {
       height: 100%;
@@ -932,12 +917,6 @@
 
     &:disabled { cursor: default; }
 
-    &.fr-chip--done {
-      background: color-mix(in srgb, var(--gold) 32%, var(--dark-surface));
-      border-color: color-mix(in srgb, var(--gold) 70%, transparent);
-
-      &:hover:not(:disabled) { box-shadow: 0 2px 10px color-mix(in srgb, var(--gold) 40%, transparent); }
-    }
 
     &.fr-chip--confirmed {
       background: color-mix(in srgb, var(--gold) 18%, var(--dark-surface));

@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "Mentha / Urtica (Plant 46)",
-    "pharmacology": "Antiphlogistische und diuretische Anwendung; ophthalmologische Indikation (Augenlicht-Terminologie T.7, dair.otaiir.otosy=); Behandlung von Geschwülsten, Entzündungen und Augenbeschwerden gemäß mittelalterlicher Überlieferung (Dioskurides); Pflanzenteil-Annotation der dunkelroten achselständigen Knäuelstrukturen als Markierung medizinisch wirksamer Pflanzenteile.",
-    "signals": "T.7 trägt dair.otaiir.otosy= als T-Klassen-Titelformel (R53 Subtyp C; H/C/F 3/3). daiin·daiin in P.5 (Pos. 4+5; H/C/F 3/3); daiin in P.1 zweifach (Pos. 3+6; H/C/F 3/3) und in P.3 (Pos. 7; H/C/F 3/3). cheesees in P.3 (H/C/F 3/3; Corpus-Erstbeleg). soshy in P.1 (H/C/F 3/3). Bifolio bD1 (f25+f32), Quire D außen.",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -63,9 +61,6 @@
       "radix"
     ],
     "layoutType": "irregular",
-    "rules": {
-      "R53": "T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig)."
-    },
     "plantMorphology": {
       "radix": "Mehrere dunkelrotbraune, sinuös-horizontal ausgreifende Faserwurzeln im untersten Bildviertel; vollständig ohne Textüberlagerung.",
       "caulis": "Einzelner, schlanker, senkrechter Hauptstamm in hellem Gelbgrün; vier Knotenpaare mit je zwei kleinen dunkelroten, bohnenförmigen achselständigen Strukturen.",
@@ -78,6 +73,13 @@
       ]
     },
     "layoutStructure": "Textblock ausschließlich im oberen Blattdrittel: P.1–P.6 als Fließtext, T.7 als separate Titel-/Siman-Zeile oben rechts (T-Klassen-Position). Pflanzenillustration nimmt die untere Seitenhälfte ein; RADIX im untersten Bildviertel vollständig textfrei. Kein {plant}-Marker im gesamten Folio."
+  },
+  "archive": {
+    "rules": {
+      "R53": "T.7 enthält dair.otaiir.otosy= in T-Klassen-Titelposition (Subtyp C: deskriptiv/identifikatorisch; H/C/F 3/3 einig)."
+    },
+    "signals": "T.7 trägt dair.otaiir.otosy= als T-Klassen-Titelformel (R53 Subtyp C; H/C/F 3/3). daiin·daiin in P.5 (Pos. 4+5; H/C/F 3/3); daiin in P.1 zweifach (Pos. 3+6; H/C/F 3/3) und in P.3 (Pos. 7; H/C/F 3/3). cheesees in P.3 (H/C/F 3/3; Corpus-Erstbeleg). soshy in P.1 (H/C/F 3/3). Bifolio bD1 (f25+f32), Quire D außen.",
+    "pharmacology": "Antiphlogistische und diuretische Anwendung; ophthalmologische Indikation (Augenlicht-Terminologie T.7, dair.otaiir.otosy=); Behandlung von Geschwülsten, Entzündungen und Augenbeschwerden gemäß mittelalterlicher Überlieferung (Dioskurides); Pflanzenteil-Annotation der dunkelroten achselständigen Knäuelstrukturen als Markierung medizinisch wirksamer Pflanzenteile."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f025r_tr.txt",

@@ -51,8 +51,6 @@
       }
     ],
     "petersenRef": "uva quercina, oak quercus gall apple? No! grapevine? (Petersen, \"the fabulous grapes of oak\")",
-    "pharmacology": "Unsicher: je nach Identifikation entweder als Gallapfeldroge (adstringierend, in mittelalterlicher Pharmakopöe zur Wundbehandlung) oder als Traubenprodukt (Vitis) einsetzbar; keine textinterne Bestätigung auf diesem Folio.",
-    "signals": "{plant}-Marker in P.1–P.6 und P.8–P.20 durchgehend terminal; P.7 und P.19 ohne {plant}-Marker (reiner Fließtext); P.21 schließt als Kolophonzeile (chor.chor=). Corpus-Erstbelege auf diesem Folio: chckhor, chcthaiin, tchotchor, chkcheean, schokey, chokeeo, qotcheeaiin, roaiin, tcheain, par; qokchaiin (Erstbeleg f35r, dort als Kandidat vorgemerkt) erhält hier dritte Attestierung. chckhor, chcthaiin und chokeeo sind morphologisch klar und mehrfolio-attestiert (R43 erfüllt); tchotchor, schokey, qotcheeaiin, roaiin, tcheain und chkcheean bleiben Einzelfolio-Belege ohne Lexikoneintrag.",
     "confidenceStars": 1
   },
   "iconographic": {
@@ -70,6 +68,10 @@
       ]
     },
     "layoutStructure": "Paragraphen P.1–P.6 und P.8–P.20 umschließen die Illustration einzeilig mit terminalem {plant}; P.7 und P.19 verlaufen als markerlose Zwischenzeilen; P.21 bildet die abschließende Kolophonzeile (chor.chor=)."
+  },
+  "archive": {
+    "signals": "{plant}-Marker in P.1–P.6 und P.8–P.20 durchgehend terminal; P.7 und P.19 ohne {plant}-Marker (reiner Fließtext); P.21 schließt als Kolophonzeile (chor.chor=). Corpus-Erstbelege auf diesem Folio: chckhor, chcthaiin, tchotchor, chkcheean, schokey, chokeeo, qotcheeaiin, roaiin, tcheain, par; qokchaiin (Erstbeleg f35r, dort als Kandidat vorgemerkt) erhält hier dritte Attestierung. chckhor, chcthaiin und chokeeo sind morphologisch klar und mehrfolio-attestiert (R43 erfüllt); tchotchor, schokey, qotcheeaiin, roaiin, tcheain und chkcheean bleiben Einzelfolio-Belege ohne Lexikoneintrag.",
+    "pharmacology": "Unsicher: je nach Identifikation entweder als Gallapfeldroge (adstringierend, in mittelalterlicher Pharmakopöe zur Wundbehandlung) oder als Traubenprodukt (Vitis) einsetzbar; keine textinterne Bestätigung auf diesem Folio."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f035v_tr.txt",

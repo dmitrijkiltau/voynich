@@ -49,8 +49,6 @@
       }
     ],
     "petersenRef": "Centaurea cyanus (Plant 34)",
-    "pharmacology": "Ophthalmologische Indikation: Augenwasser, Konjunktivitis-Therapie",
-    "signals": "13 P. + Schlusskolophon P.13; pchor-Eröffnung (Pupillen-Direktional, Primärindikation); chor/ykchor 6×; ckhy-Kompositionen 8× (stärkste ckhy-Dichte in Quire C); ~9 qo-Formen (~11 %); daiin.cthor.chol.ykchor.chordy (P.10, Strukturparallele f15v P.12)",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -59,9 +57,6 @@
     "hasRedStructure": false,
     "textFreeZones": [],
     "layoutType": "irregular",
-    "rules": {
-      "R16": "Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS)."
-    },
     "plantMorphology": {
       "radix": "Büschelartige, faserförmige Wurzel in beige-brauner Färbung; mehrere auseinanderlaufende Fibrillen ohne homogene Farbfläche.",
       "caulis": "Einzelner, gerader, aufrechter Hauptstiel; beige-braun gefärbt; verbindet Wurzel direkt mit dem Blütenstand.",
@@ -70,6 +65,13 @@
       "coloring": "Blüte tiefblau; Blätter sattgrün mit weißlichen Blattadern; Stiel und Wurzel beige-braun."
     },
     "layoutStructure": "Gesamter Textblock (P.1–P.13) im oberen Seitenbereich auf Höhe der apikalen Blüte und der seitlichen Blütenknospen; Pflanzenillustration nimmt die untere Seitenhälfte ein; kein Text auf Blatt- oder Wurzelniveau."
+  },
+  "archive": {
+    "rules": {
+      "R16": "Je ein terminaler {plant}-Marker in P.5–P.9 und P.11 auf annähernd gleicher Vertikalhöhe (Blüten-/Knospenzone der Illustration) → Typ 1 (Horizontal-Zweisegment); alle sechs Marker verweisen auf dieselbe ikonographische Zone (FLOS/FRUCTUS)."
+    },
+    "signals": "13 P. + Schlusskolophon P.13; pchor-Eröffnung (Pupillen-Direktional, Primärindikation); chor/ykchor 6×; ckhy-Kompositionen 8× (stärkste ckhy-Dichte in Quire C); ~9 qo-Formen (~11 %); daiin.cthor.chol.ykchor.chordy (P.10, Strukturparallele f15v P.12)",
+    "pharmacology": "Ophthalmologische Indikation: Augenwasser, Konjunktivitis-Therapie"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q03/f019r_tr.txt",

@@ -28,8 +28,6 @@
    */
   let { data } = $props();
 
-  const CONSENSUS_STORAGE_KEY = 'consensusOpen';
-
   // Keep in sync with the compact breakpoint in the component styles. On compact
   // screens the details leave the pan layer and follow the viewer in page flow.
   const compact = new MediaQuery('max-width: 768px');
@@ -40,38 +38,69 @@
     data.folioData?.bifolio?.id ? link(`/bifolio/${data.folioData.bifolio.id}?page=${data.folioId}`) : null,
   );
 
-  /* ── Consensus overlay ───────────────── */
+  /* ── Consensus overlay and archive toggle ─ */
 
-  /** @returns {boolean} */
-  function readConsensusOpen() {
-    try { return sessionStorage.getItem(CONSENSUS_STORAGE_KEY) === 'true'; }
+  // Both are session switches with the same behaviour: opening one through its URL
+  // parameter (?consensus=1, ?archive=1) persists the choice, so prev/next folio
+  // navigation keeps it on.
+
+  /** @typedef {{ param: string, storageKey: string }} Toggle */
+
+  /** @type {Toggle} */
+  const CONSENSUS = { param: 'consensus', storageKey: 'consensusOpen' };
+  /** @type {Toggle} the content of the archived Hebrew reading model, off by default */
+  const ARCHIVE = { param: 'archive', storageKey: 'archiveOpen' };
+
+  /** @param {Toggle} toggle @returns {boolean} */
+  function readStored({ storageKey }) {
+    try { return sessionStorage.getItem(storageKey) === 'true'; }
     catch { return false; }
   }
 
-  /** @param {boolean} open */
-  function persistConsensusOpen(open) {
-    try { sessionStorage.setItem(CONSENSUS_STORAGE_KEY, String(open)); }
+  /** @param {Toggle} toggle @param {boolean} open */
+  function persist({ storageKey }, open) {
+    try { sessionStorage.setItem(storageKey, String(open)); }
     catch { /* storage unavailable */ }
   }
 
-  let consensusOpen = $state(readConsensusOpen() || page.url.searchParams.get('consensus') === '1');
+  /** @param {Toggle} toggle */
+  const requested = ({ param }) => page.url.searchParams.get(param) === '1';
 
-  // Opening the consensus transcription via ?consensus=1 persists the choice so
-  // prev/next folio navigation keeps the overlay open. Runs only when the URL
-  // changes, so it can never override a manual in-session toggle.
+  let consensusOpen = $state(readStored(CONSENSUS) || requested(CONSENSUS));
+  let archiveOpen = $state(readStored(ARCHIVE) || requested(ARCHIVE));
+
+  // Runs only when the URL changes, so it can never override a manual in-session toggle.
   $effect(() => {
-    if (page.url.searchParams.get('consensus') === '1') persistConsensusOpen(true);
+    if (requested(CONSENSUS)) {
+      consensusOpen = true;
+      persist(CONSENSUS, true);
+    }
+    if (requested(ARCHIVE)) {
+      archiveOpen = true;
+      persist(ARCHIVE, true);
+    }
   });
+
+  /** Drops the URL parameter of a switched-off toggle. @param {Toggle} toggle */
+  function dropParam({ param }) {
+    if (!page.url.searchParams.has(param)) return;
+    const url = new URL(page.url);
+    url.searchParams.delete(param);
+    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+  }
 
   /** @param {boolean} open */
   function setConsensusOpen(open) {
     consensusOpen = open;
-    persistConsensusOpen(open);
-    if (!open && page.url.searchParams.has('consensus')) {
-      const url = new URL(page.url);
-      url.searchParams.delete('consensus');
-      goto(url, { replaceState: true, noScroll: true, keepFocus: true });
-    }
+    persist(CONSENSUS, open);
+    if (!open) dropParam(CONSENSUS);
+  }
+
+  /** @param {boolean} open */
+  function setArchiveOpen(open) {
+    archiveOpen = open;
+    persist(ARCHIVE, open);
+    if (!open) dropParam(ARCHIVE);
   }
 </script>
 
@@ -81,7 +110,7 @@
 </svelte:head>
 
 {#snippet details()}
-  <FolioDetail folioData={data.folioData} folioId={data.folioId} />
+  <FolioDetail folioData={data.folioData} folioId={data.folioId} showArchive={archiveOpen} />
 {/snippet}
 
 <div class="folio-page">
@@ -104,6 +133,16 @@
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
     </Button>
+    <Button
+      variant="ghost" size="icon" shape="square"
+      active={archiveOpen} activeVariant="soft"
+      onclick={() => setArchiveOpen(!archiveOpen)}
+      title={tt('folio.archive')}
+      aria-label={tt('folio.archive.aria')}
+      aria-pressed={archiveOpen}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+    </Button>
     {#if bifolioHref}
       <Button
         variant="ghost" size="icon" shape="square"
@@ -124,7 +163,7 @@
 </div>
 
 {#if consensusOpen}
-  <ConsensusOverlay folioData={data.folioData} folioId={data.folioId} onClose={() => setConsensusOpen(false)} />
+  <ConsensusOverlay folioData={data.folioData} folioId={data.folioId} showArchive={archiveOpen} onClose={() => setConsensusOpen(false)} />
 {/if}
 <style>
   .folio-page {

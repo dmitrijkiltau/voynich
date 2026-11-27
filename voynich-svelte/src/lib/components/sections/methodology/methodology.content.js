@@ -1,6 +1,6 @@
 /**
  * Bilingual methodology prose used by MethodologySection, the
- * decipherment-system document (page + markdown export). Resolve via
+ * archive system document (page + markdown export). Resolve via
  * {@link methodologyContent}.
  */
 export const METHODOLOGY_CONTENT = {

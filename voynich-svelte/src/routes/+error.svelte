@@ -85,8 +85,7 @@
     <div class="nav-actions">
       <Button href={link('/')}>{tt('error.home')}</Button>
       <Button href={link('/folios')}>{tt('nav.folios')}</Button>
-      <Button href={link('/lexicon')}>{tt('nav.lexicon')}</Button>
-      <Button href={link('/grammar')}>{tt('nav.grammar')}</Button>
+      <Button href={link('/validation')}>{tt('nav.validation')}</Button>
       <Button variant="ghost" onclick={randomFolio}>{tt('error.toFolio')}</Button>
     </div>
 

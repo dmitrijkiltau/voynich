@@ -67,14 +67,14 @@ export const RULES = _RAW_RULES.map((/** @type {any} */ rule) => {
 		if (missingFromComputed.length) {
 			console.warn(
 				`[RULES] ${rule.id}: notes zitiert ${missingFromComputed.join(', ')}, ` +
-				`Token-Index/iconographic.rules findet diese Folio(s) (noch) nicht: ` +
+				`Token-Index/archive.rules findet diese Folio(s) (noch) nicht: ` +
 				`Folio-JSON fehlt oder Tokens matchen nicht.`
 			);
 		}
 	}
 
 	// Folio-sourced notes first (most granular), then leftover `notes` for not-yet-migrated
-	// folios / non-iconographic rules. Empty-string folio notes are membership-only → skipped.
+	// folios / rules without folio notes. Empty-string folio notes are membership-only → skipped.
 	const folioText = folioEvidence.filter(e => e.note).map(e => `${e.folio}: ${e.note}`);
 	const evidence = [...folioText, notes].filter(Boolean).join('; ');
 
@@ -198,28 +198,28 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Validierung: dreizehn neue kontrollierte Tests zur Wortfolge im Testregister (Kopf-Token, Wort-Codebuch, Kopiermechanismen, Abhängigkeit zwischen Nachbarwörtern, Zeilen-Lexikon-Modell, Sprache, Hand und Abschnitt, Replikation mit gültigen Intervallen, Zeilenanteil und Rest, Generator mit Zeilenwortvorrat und Kopplung, Randmechanismen, Vergleich mit handgeschriebener Prosa, Kopiermodelle, erster Test von Bild gegen Text): kein einfaches Modell erklärt die Wortfolge innerhalb der Zeile',
-      en: 'Validation: thirteen new controlled tests on word order in the test register (head tokens, word codebook, copy mechanisms, dependence between neighbouring words, line-vocabulary model, language, hand and section, replication with valid intervals, line part and remainder, generator with line vocabulary and coupling, edge mechanisms, comparison with handwritten prose, copy models, first test of image against text): no simple model explains the word order within the line',
+      de: 'Systemdokument und Validierungs-Export enthalten nur modellunabhängige Befunde; das hebräische Lesemodell hat im Archiv ein eigenes Systemdokument und eigene Validierungsprotokolle',
+      en: 'System document and validation export contain model-independent findings only; the Hebrew reading model has its own system document and validation protocols in the archive',
     },
     {
-      de: 'Korrektur: Die Wiederholungshäufung ist örtlich und nicht erkennbar an die Zeile gebunden; die Hapax-Häufung an den Zeilenrändern kommt auch in handgeschriebener Prosa vor; der Wiederholungsüberschuss sitzt zum größten Teil auf der Ebene der Folios (OP16, OP18, OP-A)',
-      en: 'Correction: the clustering of repeats is local and not recognisably bound to the line; the pile-up of hapaxes at line edges also occurs in handwritten prose; most of the repetition excess sits at the level of the folios (OP16, OP18, OP-A)',
+      de: 'Folioseiten zeigen Inhalte des archivierten Modells (Lexikonlesungen, Regeln, Signale) nur noch mit dem Archiv-Schalter; Folio-Markdown und /api/folio mit ?archive=1',
+      en: 'Folio pages show content of the archived model (lexicon readings, rules, signals) only with the archive toggle; folio Markdown and /api/folio with ?archive=1',
     },
     {
-      de: 'Neuer offener Punkt OP18 (Wortfolge innerhalb der Zeile), OP16 und OP-A um Zeilenrand-Befunde ergänzt',
-      en: 'New open problem OP18 (word order within the line), OP16 and OP-A extended with line-edge findings',
+      de: 'API-Änderung: /api/folio ohne readability, Modellfelder nur noch im Objekt archive; /api/hapax ohne Lexikonfilter und inLexicon; /api/word-length ohne affixDepth',
+      en: 'API change: /api/folio without readability, model fields only in the archive object; /api/hapax without lexicon filter and inLexicon; /api/word-length without affixDepth',
     },
     {
-      de: 'Hapax-Check: Zeilenanfang, Zeilenende und Zeilenmitte gegen den Positions-Shuffle, auch in /api/hapax',
-      en: 'Hapax check: line start, line end and line middle against the position shuffle, also in /api/hapax',
+      de: 'Wortlänge als Korpusvergleich neu gefasst, OP3 führt mit der zuordnungsfreien H2, Hapax-Check ohne Lexikonmarkierung',
+      en: 'Word length rewritten as a corpus comparison, OP3 leads with the mapping-free H2, hapax check without lexicon marking',
     },
     {
-      de: 'Systemdokument, Validierungs-Export und llms.txt trennen die Probleme am Manuskript (Teil A, Abschnitt A7) von denen des archivierten Modells',
-      en: 'System document, validation export and llms.txt separate the problems about the manuscript (Part A, section A7) from those of the archived model',
+      de: 'Suche, llms.txt, API-Dokumentation, Meta-Texte und Startseite verweisen nur noch knapp auf das Archiv',
+      en: 'Search, llms.txt, API documentation, meta texts and homepage refer to the archive only briefly',
     },
     {
-      de: 'Testregister: mehrere Design-Hashes je Eintrag möglich',
-      en: 'Test register: several design hashes per entry possible',
+      de: 'Fehlerbehebung: Folios ohne Bildanalyse gelten auf der Folioseite, im Markdown und in /api/folio nicht mehr als analysiert; der unbenutzte Status „übersetzt“ ist entfernt',
+      en: 'Fix: folios without an image analysis no longer count as analyzed on the folio page, in Markdown and in /api/folio; the unused status “translated” is removed',
     },
   ],
   date: dateLabel('de'),
@@ -263,7 +263,7 @@ export const STATS = {
   foliosB: buildFolioRangeStr(_bFolios),
   foliosAB: buildFolioRangeStr(_abFolios),
   foliosAll: buildFolioRangeStr(FOLIO_IDS),
-  foliosAnalyzed: _folioTotals.totalDone + _folioTotals.totalConfirmed,
+  foliosAnalyzed: _folioTotals.totalConfirmed,
   foliosTotal: _folioTotals.totalAnalyzable,
   folioCoverage: Math.round(_folioTotals.pctAnalyzed),
   openProblemsCount: MANUSCRIPT_PROBLEMS.length,

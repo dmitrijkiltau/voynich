@@ -44,8 +44,6 @@
     "botanicalId": "Paris quadrifolia",
     "alternatives": [],
     "petersenRef": "Paris quadrifolia (Plant 27)",
-    "pharmacology": "Ophthalmologisches Kräuterpräparat; Leitindikation Augenleiden (soloiin P.11, 4/4 Transkriptoren); sor P.10 als Arztbezeichnung (Arzt des Lichts); Schlusskolophon daiin·cthor·chol·chor= als vollständige Heilungsformel (positiver Bifolio-Abschluss bB2).",
-    "signals": "soloiin P.11 (4/4 Transkriptoren); sor P.10: Arzt des Lichts (4/4 Transkriptoren); opchor P.1 (H-Transkriptor, 1/4, Minderheitslesart; C/F/U lesen opchor!dy mit unsicherem Wortrand); Schlusskolophon daiin·cthor·chol·chor= P.12 (4/4 Transkriptoren, kein {plant}-Marker); {plant}-Marker P.1–P.11 je einfach; P.12 ohne {plant}-Marker als Kolophon-Finale",
     "confidenceStars": 4
   },
   "iconographic": {
@@ -70,6 +68,10 @@
       ]
     },
     "layoutStructure": "12 Paragraphen (P.1–P.12); einspaltiger Textblock im oberen linken Foliobereich, seitlich des aufrechten Stängels. P.1–P.11 enden je mit einem {plant}-Marker. P.12 ist das Schlusskolophon (daiin·cthor·chol·chor=) ohne {plant}-Marker. Pflanze füllt den rechten und unteren Foliobereich; FOLIA-Quirl unterhalb des Textblocks; Fruchtregion oberhalb im rechten Seitenrand."
+  },
+  "archive": {
+    "signals": "soloiin P.11 (4/4 Transkriptoren); sor P.10: Arzt des Lichts (4/4 Transkriptoren); opchor P.1 (H-Transkriptor, 1/4, Minderheitslesart; C/F/U lesen opchor!dy mit unsicherem Wortrand); Schlusskolophon daiin·cthor·chol·chor= P.12 (4/4 Transkriptoren, kein {plant}-Marker); {plant}-Marker P.1–P.11 je einfach; P.12 ohne {plant}-Marker als Kolophon-Finale",
+    "pharmacology": "Ophthalmologisches Kräuterpräparat; Leitindikation Augenleiden (soloiin P.11, 4/4 Transkriptoren); sor P.10 als Arztbezeichnung (Arzt des Lichts); Schlusskolophon daiin·cthor·chol·chor= als vollständige Heilungsformel (positiver Bifolio-Abschluss bB2)."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f015v_tr.txt",

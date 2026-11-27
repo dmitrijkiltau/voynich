@@ -52,8 +52,6 @@
       }
     ],
     "petersenRef": "(Cichrium?), Lactuca",
-    "pharmacology": "unsichere Identifikation; bei Cichorium-/Lactuca-Lesart bitterstoffhaltig, verdauungs- und leberwirksam, Lactuca zudem mild sedierend",
-    "signals": "daiin-dominiert (daiin 8×, dain 3×, daiiin 1×); okeey 2×, qokeey 2×, chol 3×, s 3×, d 3×; Häufung folio-eigener bzw. seltener Formen (okchop, shotol, chshol, keo, keor, okeaiin, okom, dais); P.8 als markerlose Schlusszeile mit Kolophon (chokaiin=)",
     "confidenceStars": 3
   },
   "iconographic": {
@@ -67,10 +65,14 @@
       "coloring": "Grünes Laub, tan-brauner Wurzelbereich, bläulicher Ton an den Blütenköpfen."
     },
     "layoutStructure": "Acht Absatzzeilen (P.1–P.8); P.1–P.7 je durch einen {plant}-Marker in ein linkes und ein rechtes Segment geteilt und mit Zeilenende (-) geschlossen; P.8 ohne Marker als Schlusszeile mit Kolophon (=).",
+    "hasRedStructure": false
+  },
+  "archive": {
     "rules": {
       "R16": "Typ 2 (Vertikal): der Zentralstängel steigt durch die Textzeilen; die {plant}-Marker liegen auf verschiedenen Höhen und teilen P.1–P.7 in je zwei Segmente."
     },
-    "hasRedStructure": false
+    "signals": "daiin-dominiert (daiin 8×, dain 3×, daiiin 1×); okeey 2×, qokeey 2×, chol 3×, s 3×, d 3×; Häufung folio-eigener bzw. seltener Formen (okchop, shotol, chshol, keo, keor, okeaiin, okom, dais); P.8 als markerlose Schlusszeile mit Kolophon (chokaiin=)",
+    "pharmacology": "unsichere Identifikation; bei Cichorium-/Lactuca-Lesart bitterstoffhaltig, verdauungs- und leberwirksam, Lactuca zudem mild sedierend"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q05/f038v_tr.txt",

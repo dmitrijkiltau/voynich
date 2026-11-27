@@ -1,4 +1,4 @@
-# Voynich Manuscript — Decipherment Research App
+# Voynich Manuscript Research Framework
 
 SvelteKit 2 (with Svelte 5 in runes mode). The project forces Svelte 5 runes for all code outside node_modules via svelte.config.js:
 
@@ -92,10 +92,10 @@ npm run check:watch
   ├── validierung.md/
   │   └── +server.js            # GET endpoint: validation sections as text/plain Markdown
   ├── voynich-entzifferungssystem/
-  │   ├── +page.server.js       # SSR load: generates full Markdown document, renders to HTML
-  │   └── +page.svelte          # Renders the full decipherment system document via MarkdownPage component
+  │   ├── +page.server.js       # SSR load: renders the system document from its Markdown
+  │   └── +page.svelte          # Renders the system document
   ├── voynich-entzifferungssystem.md/
-  │   └── +server.js            # GET endpoint: returns full decipherment system doc as text/plain Markdown
+  │   └── +server.js            # GET endpoint: returns the system document as text/plain Markdown
   ├── llms.txt/
   │   └── +server.js            # GET endpoint: site overview + stats as text/plain, for LLM crawlers
   ├── sitemap.xml/
@@ -118,8 +118,10 @@ npm run check:watch
 Text/XML endpoints:
 ```bash
   Route	                Method	Content-Type	              Description
-  /voynich-entzifferungssystem.md   GET	    text/plain; charset=utf-8	  Full decipherment system document as Markdown
+  /voynich-entzifferungssystem.md   GET	    text/plain; charset=utf-8	  System document as Markdown
   /validierung.md       GET	    text/plain; charset=utf-8	  Validation sections as Markdown
+  /archive/system.md    GET	    text/plain; charset=utf-8	  System document of the archived model (German: /de/archiv/system.md)
+  /archive/validation.md GET   text/plain; charset=utf-8	  Validations of the archived model (German: /de/archiv/validierung.md)
   /folio/[slug].md	    GET	    text/plain; charset=utf-8	  Single folio as Markdown
   /llms.txt             GET	    text/plain; charset=utf-8	  Site overview + stats for LLM crawlers
   /api.md               GET	    text/plain; charset=utf-8	  Self-documenting JSON-API reference
@@ -128,7 +130,7 @@ Text/XML endpoints:
   /lexikon-sitemap.xml	GET	    application/xml	            Auto-generated sitemap for all lexicon entries
 ```
 
-There is also a JSON REST API under `/api/*` (5 categories, 15 endpoints: CUT-Test, Gibberish-Test, Lexikon, Grammatik, Folios, Übersetzer, Rückwärtstest). All `/api/*` responses are `application/json; charset=utf-8` with `Access-Control-Allow-Origin: *`; deterministic endpoints (`/api/cut`, `/api/gibberish/*`) cache by `(seed, params)`. See `/api.md` for the full, generated reference (params, response shapes, curl examples), sourced from `src/lib/components/sections/api/api.data.js`.
+There is also a JSON REST API under `/api/*`. Model-independent categories: core tests (entropy, Zipf, hapax, word length, slot grammar, segmentation) and folios. Archived categories (Hebrew reading model, listed last): lexicon, grammar, services (translate, backtest) and the reading-model tests (CUT, gibberish). All `/api/*` responses are `application/json; charset=utf-8` with `Access-Control-Allow-Origin: *`; seeded endpoints cache by `(seed, params)`. See `/api.md` and `/api` for the reference, sourced from `src/lib/components/sections/api/api.data.js`.
 
 Page routes otherwise get their data from server-side load() functions (+page.server.js) that import from `$lib/` data modules.
 

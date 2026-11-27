@@ -8,12 +8,14 @@ The controlled tests behind the validation page's model comparison (encoding tes
 
 ## System export
 
-`export-system.js` writes the formal decipherment system document to the repository root as `voynich-entzifferungssystem-<version>.md` (version from `voynich-svelte/package.json`). It is the same Markdown the site serves at `/de/voynich-entzifferungssystem.md`, so audits compare against the current release. Run it after every version bump.
+`export-system.js` writes the system document (model-independent findings) to the repository root as `voynich-entzifferungssystem-<version>.md` (version from `voynich-svelte/package.json`). It is the same Markdown the site serves at `/de/voynich-entzifferungssystem.md`, so audits compare against the current release. Run it after every version bump.
 
 ```bash
   node scripts/export-system.js          # dry-run: prints file name, size, stale exports
   node scripts/export-system.js --write  # write the export, remove exports of other versions
 ```
+
+The archived Hebrew reading model has its own document, served at `/de/archiv/system.md`; it is not exported to the root.
 
 The generator (`markdown-export.js`) uses Vite features (`$lib`, `import.meta.glob`), so the script loads it through Vite's module loader in-process; no server is started and no port is opened. Exports of older versions are removed from the root and stay in the git history.
 
@@ -70,9 +72,9 @@ Paths are relative to `voynich-svelte/src/lib/components/sections/` unless noted
 - `ACTION: DELETE`: the entry is removed; only the key is needed. Rules are deleted via `TARGET: R<n>` without `ENTRIES`. Open problems cannot be deleted.
 
 **Folio blocks:**
-- `ANALYSIS_*` lines update the `analysis` sub-object, `ICONOGRAPHIC_*` lines update `iconographic`, `REGISTER_TYPE` updates the top-level field. Everything is deep-merged into the existing file; transcriptions are never touched.
+- `ANALYSIS_*` lines update the `analysis` sub-object, `ICONOGRAPHIC_*` lines update `iconographic`, `REGISTER_TYPE` updates the top-level field. The fields of the archived model (`ICONOGRAPHIC_RULES`, `ICONOGRAPHIC_R60`, `ANALYSIS_SIGNALS`, `ANALYSIS_PHARMACOLOGY`) go to the `archive` sub-object. Everything is deep-merged into the existing file; transcriptions are never touched.
 - `ANALYSIS_ALTERNATIVES` is a `|`-separated list of taxa with an optional `(note)` suffix; each item becomes `{ taxon }` or `{ taxon, note }`.
-- `ICONOGRAPHIC_RULES:` takes `- R<n>: evidence` bullets that are merged into `iconographic.rules`.
+- `ICONOGRAPHIC_RULES:` takes `- R<n>: evidence` bullets that are merged into `archive.rules`.
 - `ICONOGRAPHIC_LAYOUT_TYPE` accepts `vertical` | `horizontal-bilateral` | `horizontal-multi` | `irregular` (other values are written with a warning).
 - `ACTION: DELETE` with `KEYS: a, b` removes top-level fields (`folio` itself cannot be removed).
 - Only the keys in `FOLIO_FIELD_ORDER` are written, in that order; unknown keys in the existing JSON are dropped with a warning.

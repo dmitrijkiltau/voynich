@@ -3,6 +3,7 @@
   import { groupTranscribers, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
   import ChipsSection from '../../ChipsSection.svelte';
   import RuleButton from '../../RuleButton.svelte';
+  import InfoCard from '../../InfoCard.svelte';
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
   import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
@@ -12,9 +13,10 @@
    * @type {{
    *   folioData: any,
    *   folioId: string,
+   *   showArchive?: boolean,
    * }}
    */
-  let { folioData = null, folioId = '' } = $props();
+  let { folioData = null, folioId = '', showArchive = false } = $props();
 
   const C = $derived(folioDetailContent(getLocale()));
 
@@ -22,7 +24,7 @@
   const transcriptionUrl = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
   const analysis = $derived(folioData?.analysis ?? null);
-  const textSignals = $derived(folioData?.textSignals ?? null);
+  const archive = $derived(folioData?.archive ?? null);
   const layoutText = $derived([ico?.layoutStructure, deriveTotusNote(ico?.textFreeZones)].filter(Boolean).join(' '));
 
   const paragraphs = $derived(folioData?.transcriptions?.paragraphs ?? null);
@@ -158,39 +160,18 @@
     </section>
   {/if}
 
-  {#if folioRules.length}
-    <section class="full-width">
-      <h2 class="lbl-xs section-title">{C.sections.rules}</h2>
-      <ChipsSection>
-        {#each folioRules as rule (rule.id)}
-          <RuleButton id={rule.id} note={ico?.rules?.[rule.id]}>{rule.id}</RuleButton>
-        {/each}
-      </ChipsSection>
-    </section>
-  {/if}
-
-  {#if ico}
+  {#if ico && Object.keys(ico).length}
     <section class="full-width stack">
       <h2 class="lbl-xs section-title">{C.sections.iconographic}</h2>
 
-      {#if ico.illustrationType || layoutText || ico.r60}
+      {#if ico.illustrationType || layoutText}
         <div class="field-grid">
           {#if ico.illustrationType}
             {@render field(C.fields.illuType, ico.illustrationType)}
           {/if}
 
-          {#if layoutText || ico.r60}
-            <div class="stack">
-              {#if layoutText}
-                {@render field(C.fields.layout, layoutText)}
-              {/if}
-              {#if ico.r60}
-                <div class="inline-row">
-                  <span class="r60-label">R60</span>
-                  <span class="mono-text">{tt(ico.r60.applicable ? 'folioDetail.r60.active' : 'folioDetail.r60.inactive')}: {ico.r60.note}</span>
-                </div>
-              {/if}
-            </div>
+          {#if layoutText}
+            {@render field(C.fields.layout, layoutText)}
           {/if}
         </div>
       {/if}
@@ -208,31 +189,42 @@
           </dl>
         </div>
       {/if}
-
-      {#if analysis?.signals}
-        {@render field(C.fields.signals, analysis.signals)}
-      {/if}
     </section>
   {/if}
 
-  {#if textSignals}
+  {#if showArchive && (archive || folioRules.length)}
     <section class="full-width stack">
-      <h2 class="lbl-xs section-title">{C.sections.textSignals}</h2>
-      {#if textSignals.registerEinordnung}
-        {@render field(C.fields.register, textSignals.registerEinordnung)}
-      {/if}
-      {#if textSignals.leitterme?.length}
+      <h2 class="lbl-xs section-title">{C.sections.archive}</h2>
+      <InfoCard tone="red" size="sm" dark><p>{C.archiveNote}</p></InfoCard>
+
+      {#if folioRules.length}
         <div class="field">
-          <span class="field-key">{C.fields.leitterme}</span>
-          <ul class="bullets">
-            {#each textSignals.leitterme as item (item)}
-              <li class="mono-text">{item}</li>
+          <span class="field-key">{C.fields.rules}</span>
+          <ChipsSection>
+            {#each folioRules as rule (rule.id)}
+              <RuleButton id={rule.id} note={archive?.rules?.[rule.id]}>{rule.id}</RuleButton>
             {/each}
-          </ul>
+          </ChipsSection>
         </div>
       {/if}
-      {#if textSignals.bildTextKohärenz}
-        {@render field(C.fields.imageText, textSignals.bildTextKohärenz)}
+
+      {#if archive?.r60}
+        <div class="inline-row">
+          <span class="r60-label">R60</span>
+          <span class="mono-text">{tt(archive.r60.applicable ? 'folioDetail.r60.active' : 'folioDetail.r60.inactive')}: {archive.r60.note}</span>
+        </div>
+      {/if}
+      {#if archive?.signals}
+        {@render field(C.fields.signals, archive.signals)}
+      {/if}
+      {#if archive?.layout}
+        {@render field(C.fields.layout, archive.layout)}
+      {/if}
+      {#if archive?.petersenRef}
+        {@render field(C.fields.petersen, archive.petersenRef)}
+      {/if}
+      {#if archive?.taxonNote}
+        {@render field(C.fields.alternatives, archive.taxonNote)}
       {/if}
     </section>
   {/if}
@@ -422,14 +414,6 @@
       font-size: var(--text-mono);
       font-weight: 700;
       letter-spacing: .04em;
-    }
-
-    & .bullets {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-
-      & li::before { content: '· '; }
     }
   }
 </style>

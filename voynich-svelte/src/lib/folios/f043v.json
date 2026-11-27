@@ -58,7 +58,6 @@
       }
     ],
     "petersenRef": "polygonum?, Bistorta?",
-    "pharmacology": "adstringierend, blutstillend; Rhizom-Dekokt gegen Durchfall und Entzündungen der Mundschleimhaut",
     "confidenceStars": 2
   },
   "iconographic": {
@@ -85,6 +84,9 @@
       ]
     },
     "layoutStructure": "Ein zusammenhängender Textblock von sechzehn Zeilen füllt das obere Seitendrittel über die volle Schriftspiegelbreite. P.1–P.14 laufen ohne Aussparung durch. P.15 und P.16 sind gegenüber dem linken Schriftspiegelrand deutlich eingerückt und tragen einen initialen {plant}-Marker, da der Blütenkopf der linken Pflanze von links in ihre Zeilenhöhe hineinragt. Unterhalb der letzten Zeile beginnt die Illustrationszone, die die untere Seitenhälfte einnimmt."
+  },
+  "archive": {
+    "pharmacology": "adstringierend, blutstillend; Rhizom-Dekokt gegen Durchfall und Entzündungen der Mundschleimhaut"
   },
   "transcriptions": {
     "source": "https://voynich.nu/q06/f043v_tr.txt",

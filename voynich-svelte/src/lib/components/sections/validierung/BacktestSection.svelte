@@ -12,7 +12,7 @@
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import PredictionGrid from './PredictionGrid.svelte';
 	import { backtestContent } from './backtest.content.js';
-  import { folioSlug } from '$lib/eva-utils';
+  import { archivedFolioPath } from '$lib/eva-utils.js';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
@@ -166,7 +166,7 @@
 										<span class="ac-row">
 											{#each auto as r, ri ('result-i-' + r.pass + '-' + ri)}
 												<a
-													href={link('/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]\d*|fRos).*/, '$1')))}
+													href={link(archivedFolioPath(r.message.replace(/.*in (f\d+[rv]\d*|fRos).*/, '$1')))}
 													class="ac-badge"
 													class:ac-pass={r.pass === true}
 													class:ac-fail={r.pass === false}
@@ -210,7 +210,7 @@
 										<span class="ac-row">
 											{#each auto as r, ri ('result-ii-' + r.pass + '-' + ri)}
 												<a
-													href={link('/folio/' + folioSlug(r.message.replace(/.*in (f\d+[rv]\d*|fRos).*/, '$1')))}
+													href={link(archivedFolioPath(r.message.replace(/.*in (f\d+[rv]\d*|fRos).*/, '$1')))}
 													class="ac-badge"
 													class:ac-pass={r.pass === true}
 													class:ac-fail={r.pass === false}
