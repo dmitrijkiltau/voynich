@@ -38,6 +38,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006101/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0401,
+        "blue": 0,
+        "red": 0.0142
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.1686,
+            0.0275
+          ],
+          [
+            0,
+            0.2243,
+            0.0556
+          ],
+          [
+            0,
+            0,
+            0.0048
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0002,
+            0.0001
+          ],
+          [
+            0,
+            0.0001,
+            0.0001
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.07,
+            0.1003
+          ]
+        ]
+      },
+      "imageSha256": "ba280488c1992fb364e870ecf922e98677851e39834a3a555c890f7d63ef7e4f"
+    }
+  },
   "analysis": {
     "contentLabel": "Farn-Typ (Dryopteris-Gruppe)",
     "botanicalId": null,

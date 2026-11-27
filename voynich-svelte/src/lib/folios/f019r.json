@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006110/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.025,
+        "blue": 0.005,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0066,
+            0
+          ],
+          [
+            0.0016,
+            0.031,
+            0.027
+          ],
+          [
+            0.0255,
+            0.1196,
+            0.0892
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.055,
+            0
+          ],
+          [
+            0,
+            0.0054,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "af7edaf513d68a7df8ded07c1a0d9f761a7abc03038e7a4ed60fc86cdf6e4600"
+    }
+  },
   "analysis": {
     "contentLabel": "Kornblume (Augenwasser-Pharmakologie)",
     "botanicalId": "Centaurea cyanus",

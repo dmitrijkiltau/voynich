@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006142/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0177,
+        "blue": 0.0027,
+        "red": 0.0008
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0038,
+            0.0029
+          ],
+          [
+            0,
+            0.1267,
+            0.0789
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0138,
+            0.0183
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0.0046
+          ],
+          [
+            0,
+            0,
+            0.0009
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0001,
+            0.004,
+            0.0002
+          ]
+        ]
+      },
+      "imageSha256": "648806d76e3f85b8efa1b08d2053e614182587668a510731bb707f079d6f5aa2"
+    }
+  },
   "analysis": {
     "contentLabel": "Knollenwurzelpflanze mit traubigen Blütenständen (unsichere Bestimmung)",
     "botanicalId": null,

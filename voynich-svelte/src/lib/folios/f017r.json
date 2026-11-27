@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006106/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0228,
+        "blue": 0.002,
+        "red": 0.0002
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0018,
+            0.0005
+          ],
+          [
+            0,
+            0.0212,
+            0.0391
+          ],
+          [
+            0.0015,
+            0.1092,
+            0.1006
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0106,
+            0.0017
+          ],
+          [
+            0,
+            0.0047,
+            0.0065
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0008,
+            0.0013
+          ]
+        ]
+      },
+      "imageSha256": "638010b0c9500b41db2e81becec2d124060f69a249c382e939f6a4d79cea5f23"
+    }
+  },
   "analysis": {
     "contentLabel": "Skabiosen-Flockenblume",
     "botanicalId": "Centaurea scabiosa",

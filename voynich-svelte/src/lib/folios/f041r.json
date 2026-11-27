@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006154/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0098,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0.0016,
+            0.0074,
+            0.0018
+          ],
+          [
+            0.0252,
+            0.033,
+            0.0035
+          ],
+          [
+            0.0258,
+            0.0149,
+            0.0042
+          ],
+          [
+            0,
+            0.0008,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "45fe486fc37eb6903104f3696d5f24e635e317f77190aa9129a49bfbdaf2e43e"
+    }
+  },
   "analysis": {
     "contentLabel": "Blattgemüse (Salat-/Wegwarten-Typ)",
     "botanicalId": "Lactuca sp.",

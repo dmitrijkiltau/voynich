@@ -41,6 +41,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006134/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0621,
+        "blue": 0,
+        "red": 0.0253
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.2174,
+            0.0444
+          ],
+          [
+            0,
+            0.3458,
+            0.0399
+          ],
+          [
+            0,
+            0.0972,
+            0.0001
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.1675,
+            0.0721,
+            0.0642
+          ]
+        ]
+      },
+      "imageSha256": "64853a19fda245455f2bb001ef445cd07b4edac27bc96381ced2d0b7d1f390c6"
+    }
+  },
   "analysis": {
     "contentLabel": "Klette (Wurzel-Diuretikum)",
     "botanicalId": "Arctium lappa",

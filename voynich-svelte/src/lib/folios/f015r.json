@@ -38,6 +38,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006102/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0486,
+        "blue": 0.0002,
+        "red": 0.0125
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0001,
+            0.0001
+          ],
+          [
+            0,
+            0.0055,
+            0.0066
+          ],
+          [
+            0.1837,
+            0.2256,
+            0.1104
+          ],
+          [
+            0.0521,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0.0004,
+            0.0015,
+            0.0004
+          ],
+          [
+            0,
+            0.0005,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0186,
+            0.1147,
+            0.0164
+          ]
+        ]
+      },
+      "imageSha256": "8f7fb6879ee1c67a276586277953a96c58626245e2d73a8db09641f65d09648c"
+    }
+  },
   "analysis": {
     "contentLabel": "Silberdistel",
     "botanicalId": "Carlina acaulis",

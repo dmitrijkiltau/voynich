@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006146/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0016,
+        "blue": 0,
+        "red": 0.001
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0087,
+            0.0003
+          ],
+          [
+            0,
+            0.0065,
+            0.0019
+          ],
+          [
+            0,
+            0.0013,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0.0036,
+            0.0051
+          ],
+          [
+            0,
+            0.0036,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "d40632f09f9c95280157224fb1dcc751fbef867e997ffc836498b20a5c3f8d7d"
+    }
+  },
   "analysis": {
     "contentLabel": "Baldrian/Holunder-artige Pflanze (unsichere Bestimmung)",
     "botanicalId": null,

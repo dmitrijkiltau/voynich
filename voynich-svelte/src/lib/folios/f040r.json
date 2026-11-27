@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006152/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0668,
+        "blue": 0.0023,
+        "red": 0.0001
+      },
+      "grid": {
+        "green": [
+          [
+            0.0003,
+            0.0003,
+            0
+          ],
+          [
+            0.0091,
+            0.0246,
+            0
+          ],
+          [
+            0.3509,
+            0.3263,
+            0.0367
+          ],
+          [
+            0.0532,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0.0088,
+            0.0187,
+            0
+          ],
+          [
+            0.0001,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0001,
+            0.0011,
+            0.0001
+          ]
+        ]
+      },
+      "imageSha256": "ed126d0c2899d5ee1a5b31b28cf669a53dd66cab166ae6ebe4a2b968b4907e20"
+    }
+  },
   "analysis": {
     "contentLabel": "Jungfer im Grünen / Schwarzkümmel (Verdauung, Menstruation)",
     "botanicalId": "Nigella damascena",

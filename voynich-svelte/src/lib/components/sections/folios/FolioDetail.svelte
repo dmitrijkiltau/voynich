@@ -8,6 +8,7 @@
   import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
   import { pick } from '$lib/i18n/messages.js';
   import { folioDetailContent } from './folio-detail.content.js';
+  import PaintGrid from './PaintGrid.svelte';
 
   /**
    * @type {{
@@ -24,6 +25,8 @@
   const transcriptionUrl = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
   const analysis = $derived(folioData?.analysis ?? null);
+  // Script measurements on the page image, independent of the descriptions in `iconographic`.
+  const paint = $derived(folioData?.imageAnalysis?.paint ?? null);
   // The archived model is loaded only once its toggle is on.
   const archiveUi = lazyModule(() => import('$lib/components/sections/archive/folio-archive.ui.js'), () => showArchive);
   const archive = $derived(archiveUi.current?.buildFolioArchive(folioData, folioId) ?? null);
@@ -161,6 +164,17 @@
           {/each}
         </dd>
       </dl>
+    </section>
+  {/if}
+
+  {#if paint}
+    <section class="full-width stack">
+      <h2 class="lbl-xs section-title">{C.sections.imageAnalysis}</h2>
+      <div class="field">
+        <span class="field-key">{C.paint.title}</span>
+        <PaintGrid {paint} colorLabels={C.paint.colors} />
+      </div>
+      <p class="mono-text">{C.paint.method} {C.paint.limits}</p>
     </section>
   {/if}
 

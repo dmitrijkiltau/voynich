@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006138/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.1096,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0092,
+            0.0455
+          ],
+          [
+            0.0373,
+            0.0154,
+            0.0205
+          ],
+          [
+            0.3058,
+            0.1836,
+            0.286
+          ],
+          [
+            0.1292,
+            0.163,
+            0.1197
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0001,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "086a1e96167af43adcb5d60e47a0bd44234b186c6fe1870d0c9e0fc85c61a4b9"
+    }
+  },
   "analysis": {
     "contentLabel": null,
     "botanicalId": null,

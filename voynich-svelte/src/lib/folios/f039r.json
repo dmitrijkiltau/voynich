@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006150/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.1065,
+        "blue": 0.0034,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0241,
+            0.1063,
+            0.1721
+          ],
+          [
+            0.3322,
+            0.4121,
+            0.2221
+          ],
+          [
+            0.0005,
+            0.0023,
+            0.0055
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0.0411
+          ],
+          [
+            0,
+            0,
+            0.0001
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "86ff5d81cbca59df6bf55c69c3fa26bac2fad6cf2aacf2dfbdd700ff6d85d151"
+    }
+  },
   "analysis": {
     "contentLabel": "Herbstzeitlose (oder Safran)",
     "botanicalId": "Colchicum autumnale",

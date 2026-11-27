@@ -38,6 +38,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006153/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0501,
+        "blue": 0.0026,
+        "red": 0.0244
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0062,
+            0.0115
+          ],
+          [
+            0,
+            0.0025,
+            0.0012
+          ],
+          [
+            0.2052,
+            0.229,
+            0.1012
+          ],
+          [
+            0.0226,
+            0.0211,
+            0.0003
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0106,
+            0.0186
+          ],
+          [
+            0,
+            0.0016,
+            0.0002
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0.0006
+          ],
+          [
+            0,
+            0.0562,
+            0.2125
+          ],
+          [
+            0,
+            0,
+            0.0008
+          ],
+          [
+            0.002,
+            0.0004,
+            0.0202
+          ]
+        ]
+      },
+      "imageSha256": "c4c1daf06675b21a59f61aef0f961050c42b16feed8026127b2e3a2cb94ee3e9"
+    }
+  },
   "analysis": {
     "contentLabel": "Zwiebel, rot und weiß (vegetativ + blühend)",
     "botanicalId": "Allium cepa",

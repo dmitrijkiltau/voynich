@@ -103,6 +103,7 @@ export async function GET({ params, url }) {
 		scanUrl: data.scanUrl ?? null,
 		starSide: data.starSide ?? 'left',
 		stars: data.stars ?? null,
+		imageAnalysis: data.imageAnalysis ?? null,
 		analysis: data.analysis ?? null,
 		iconographic,
 		transcription: data.transcriptions ?? null,

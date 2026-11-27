@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006155/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0882,
+        "blue": 0.0022,
+        "red": 0.0204
+      },
+      "grid": {
+        "green": [
+          [
+            0.0107,
+            0.18,
+            0.0586
+          ],
+          [
+            0.0886,
+            0.2063,
+            0.2825
+          ],
+          [
+            0.0875,
+            0.0456,
+            0.0984
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0143,
+            0.0123
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0099,
+            0.0023
+          ],
+          [
+            0,
+            0.1289,
+            0.1038
+          ]
+        ]
+      },
+      "imageSha256": "6a36641cd456320fc6e833103f7f082b60f84c22b341186bad6432df32d8cf54"
+    }
+  },
   "analysis": {
     "contentLabel": "Doldengewächs mit fein zerteiltem Laub (Wilde-Möhre-Typ)",
     "botanicalId": "Daucus sp.",

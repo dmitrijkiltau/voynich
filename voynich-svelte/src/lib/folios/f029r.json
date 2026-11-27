@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006130/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0466,
+        "blue": 0.0012,
+        "red": 0.0018
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0745,
+            0.0702
+          ],
+          [
+            0.0101,
+            0.2744,
+            0.1295
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0001,
+            0.0026
+          ],
+          [
+            0.0002,
+            0.0112,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0.0067,
+            0
+          ],
+          [
+            0,
+            0.0147,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "457c5c5bae0431d5d99a79c771b013c80678755eb3e3902a239399fe561674c2"
+    }
+  },
   "analysis": {
     "contentLabel": "Krauser Ampfer",
     "botanicalId": "Rumex crispus",

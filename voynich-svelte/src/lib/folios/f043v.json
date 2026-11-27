@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006159/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0223,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0418,
+            0.0647,
+            0.0114
+          ],
+          [
+            0.0259,
+            0.0586,
+            0.0647
+          ],
+          [
+            0.0001,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0002,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "9fea9041c4205f0528150ca137d28737d8836a59026017b965b3d42df3caeba4"
+    }
+  },
   "analysis": {
     "contentLabel": "Natterwurz/Schlangenwurz (adstringierendes Wundkraut); zweite, hakenblättrige Pflanze auf derselben Seite",
     "botanicalId": "Persicaria bistorta",

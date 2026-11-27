@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006127/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0764,
+        "blue": 0.0002,
+        "red": 0.001
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0001,
+            0.2019
+          ],
+          [
+            0.1006,
+            0.2037,
+            0.2055
+          ],
+          [
+            0.0076,
+            0.1011,
+            0.0962
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0015,
+            0.0009
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0.0023,
+            0.0033
+          ],
+          [
+            0,
+            0.0035,
+            0.0025
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "1d7f1450f233297ea9650ee9b20573b3586dde430a4b8b9bb70a936173a8baa4"
+    }
+  },
   "analysis": {
     "contentLabel": "Wiesen-Margerite (Augenentzündung)",
     "botanicalId": "Leucanthemum vulgare",

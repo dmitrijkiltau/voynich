@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006099/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.032,
+        "blue": 0.0024,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0.0748
+          ],
+          [
+            0,
+            0.0695,
+            0.1063
+          ],
+          [
+            0,
+            0.0403,
+            0.0935
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.001,
+            0
+          ],
+          [
+            0,
+            0.0281,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0.0002,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "78287e1c4f96b89929272de9321562ec400d0c5e305ef2623d67e8e3638075ec"
+    }
+  },
   "analysis": {
     "contentLabel": "Schachtelhalm-Typ (Equisetum)",
     "botanicalId": null,

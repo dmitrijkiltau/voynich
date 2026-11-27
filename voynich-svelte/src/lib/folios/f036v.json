@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006145/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0265,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0034,
+            0.0566,
+            0.0129
+          ],
+          [
+            0.0151,
+            0.1204,
+            0.0616
+          ],
+          [
+            0.0033,
+            0.0061,
+            0.0388
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0003,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "38ed3f2f836944585bdbba8ad2c48d07d5f58d1663a8d72ae1ec951b7841677c"
+    }
+  },
   "analysis": {
     "contentLabel": "Breitblättrige Knollenpflanze (unsichere Bestimmung)",
     "botanicalId": null,

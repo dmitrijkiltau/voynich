@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006128/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0593,
+        "blue": 0,
+        "red": 0.0089
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0048,
+            0.4185,
+            0.0999
+          ],
+          [
+            0,
+            0.1696,
+            0.0184
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0.0047,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0903,
+            0.0117
+          ]
+        ]
+      },
+      "imageSha256": "d213da9d6816d1871787a5a2f531b8cac951772300cc52158d32fc2c0c5cf310"
+    }
+  },
   "analysis": {
     "contentLabel": "Großer Wegerich (Augenwasser)",
     "botanicalId": "Plantago major",

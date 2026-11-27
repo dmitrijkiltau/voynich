@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006115/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0243,
+        "blue": 0.0036,
+        "red": 0.0008
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0.0002
+          ],
+          [
+            0,
+            0.1384,
+            0.0592
+          ],
+          [
+            0.0012,
+            0.0699,
+            0.0225
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0.0048
+          ],
+          [
+            0,
+            0.01,
+            0.0267
+          ],
+          [
+            0,
+            0,
+            0.0023
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0.0022
+          ],
+          [
+            0,
+            0.0018,
+            0.0042
+          ],
+          [
+            0,
+            0,
+            0.0008
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "751ffe0958008ea9a0d956d00ffe49676b14baabcb752cf5b289cf9c86ac3998"
+    }
+  },
   "analysis": {
     "contentLabel": "Gemeine Akelei",
     "botanicalId": "Aquilegia vulgaris",

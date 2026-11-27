@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006137/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0081,
+        "blue": 0.0032,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0005,
+            0.0019
+          ],
+          [
+            0,
+            0.0034,
+            0.0219
+          ],
+          [
+            0,
+            0.0212,
+            0.037
+          ],
+          [
+            0,
+            0.0026,
+            0.0093
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0103,
+            0.0112
+          ],
+          [
+            0,
+            0.0143,
+            0.0031
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "6be4c439ed0d4075bda0b1becc5c1b7a2139ce5460ac421de7598503685a5dd7"
+    }
+  },
   "analysis": {
     "contentLabel": "Glockenblume",
     "botanicalId": "Campanula sp.",

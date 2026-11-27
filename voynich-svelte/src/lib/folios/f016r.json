@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006104/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0457,
+        "blue": 0,
+        "red": 0.0023
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0004,
+            0.0031
+          ],
+          [
+            0,
+            0.0868,
+            0.2014
+          ],
+          [
+            0,
+            0.1315,
+            0.1237
+          ],
+          [
+            0,
+            0.0006,
+            0.0002
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0.0037,
+            0.0167
+          ],
+          [
+            0,
+            0.002,
+            0.0058
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "99d7da52f0957a94c2308dc39dff793b39c824e09b8067bbc25e4a9730e42dd4"
+    }
+  },
   "analysis": {
     "contentLabel": "Hanf",
     "botanicalId": "Cannabis sativa",

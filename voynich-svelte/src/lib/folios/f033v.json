@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006139/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0752,
+        "blue": 0.0062,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0005,
+            0.0005
+          ],
+          [
+            0,
+            0.0816,
+            0.0841
+          ],
+          [
+            0,
+            0.3157,
+            0.251
+          ],
+          [
+            0,
+            0.0967,
+            0.0721
+          ]
+        ],
+        "blue": [
+          [
+            0.0017,
+            0.0493,
+            0.022
+          ],
+          [
+            0,
+            0,
+            0.0012
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "6caedb26a578ae1beb2d2768ce20242e9dcca74210a3a1479afa29ea592c1beb"
+    }
+  },
   "analysis": {
     "contentLabel": "Skabiose / Wiesen-Witwenblume",
     "botanicalId": "Scabiosa sp. (cf. Knautia arvensis)",

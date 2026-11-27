@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006108/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0012,
+        "blue": 0.0041,
+        "red": 0.001
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0002,
+            0.0001
+          ],
+          [
+            0,
+            0.0016,
+            0.0014
+          ],
+          [
+            0,
+            0.0049,
+            0.0063
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0214,
+            0.0282
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0.0048,
+            0.006
+          ],
+          [
+            0,
+            0,
+            0.0008
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "c0495ff5a573297080a1a1be767f5fee26c03c859435f223a80ea0de4a923a3a"
+    }
+  },
   "analysis": {
     "contentLabel": "Berg-Flockenblume",
     "botanicalId": "Centaurea montana",

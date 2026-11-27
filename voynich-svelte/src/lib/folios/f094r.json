@@ -38,6 +38,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006240/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0575,
+        "blue": 0.0007,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.1306,
+            0.1441,
+            0.0298
+          ],
+          [
+            0.091,
+            0.1893,
+            0.1048
+          ],
+          [
+            0.0005,
+            0.0002,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0029,
+            0
+          ],
+          [
+            0,
+            0.0051,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "47973e5009542b033fb908c5df36fc85dbbcad7b6826de70e420dd5429eb4d29"
+    }
+  },
   "transcriptions": {
     "source": "https://voynich.nu/q17/f094r_tr.txt",
     "date": "1998-12-10",

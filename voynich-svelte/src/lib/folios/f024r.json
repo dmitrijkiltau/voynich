@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006120/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0048,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0.0001
+          ],
+          [
+            0,
+            0.0254,
+            0.0027
+          ],
+          [
+            0,
+            0.014,
+            0.0155
+          ],
+          [
+            0,
+            0,
+            0.0001
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "ee249af6f4f120803476f701da8ba636f841ac870d49d85aaea9a717cedc7f8f"
+    }
+  },
   "analysis": {
     "contentLabel": "Taubenkropf-Leimkraut",
     "botanicalId": "Silene vulgaris",

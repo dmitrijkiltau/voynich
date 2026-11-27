@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006121/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0678,
+        "blue": 0.0095,
+        "red": 0.0002
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0001,
+            0.0001
+          ],
+          [
+            0,
+            0.1072,
+            0.1385
+          ],
+          [
+            0,
+            0.2463,
+            0.3195
+          ],
+          [
+            0,
+            0.0016,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0276,
+            0.0352
+          ],
+          [
+            0,
+            0.0219,
+            0.0295
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0026,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "0dfacf8838aea3109d2b369bec595aac3378a824fa46d0096a6f9d780ed01988"
+    }
+  },
   "analysis": {
     "contentLabel": "Physalis-Typ / Scabiosa",
     "alternatives": [

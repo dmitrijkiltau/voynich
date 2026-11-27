@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006119/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0666,
+        "blue": 0.0027,
+        "red": 0.0017
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0002,
+            0.0001
+          ],
+          [
+            0,
+            0.1119,
+            0.1792
+          ],
+          [
+            0,
+            0.1806,
+            0.3032
+          ],
+          [
+            0,
+            0.0162,
+            0.0085
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0106,
+            0.0202
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0003,
+            0.0011,
+            0.0007
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.008,
+            0.0121
+          ]
+        ]
+      },
+      "imageSha256": "3d7dbdbb1f3b52f170cd0e6836f1c1ce693c7c6cef59d45aaffd7d336f47d18f"
+    }
+  },
   "analysis": {
     "contentLabel": "Borretsch",
     "botanicalId": "Borago officinalis",

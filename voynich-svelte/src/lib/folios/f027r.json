@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006126/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.1439,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0565,
+            0.0019
+          ],
+          [
+            0.0322,
+            0.709,
+            0.3981
+          ],
+          [
+            0,
+            0.1463,
+            0.2635
+          ],
+          [
+            0,
+            0.0001,
+            0.1188
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0002,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0.0002,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "910edc9de6d13a1cc614abcdcf90413bffda8f9a973423fb3600801332628231"
+    }
+  },
   "analysis": {
     "contentLabel": "Beinwell (Wundbehandlung)",
     "botanicalId": "Symphytum officinale",

@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006149/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0625,
+        "blue": 0.002,
+        "red": 0.0005
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0725,
+            0.1625
+          ],
+          [
+            0,
+            0.0953,
+            0.2765
+          ],
+          [
+            0,
+            0.0251,
+            0.1183
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0.0241
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0.0003
+          ],
+          [
+            0,
+            0.0007,
+            0.0034
+          ],
+          [
+            0,
+            0,
+            0.0017
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "99966ad81c8adc87533a7c27c13c41fea8d8b07d99ccd43d2be4bcd17a47a355"
+    }
+  },
   "analysis": {
     "contentLabel": "Wegwarte (Zichorie) / Lattich",
     "botanicalId": "Cichorium intybus",

@@ -1,5 +1,5 @@
 # Systemdokument
-**Version 9.19.0 · November 2026**
+**Version 9.20.0 · November 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -9,7 +9,7 @@ Die Befunde hängen von keinem Lesemodell ab. Sie beschreiben Korpus und Text un
 
 ## Inhaltsangabe
 
-- Korrekturen in v9.19.0
+- Korrekturen in v9.20.0
 - 1. Modellvergleich: sechs Kennzahlen
 - 2. Entropie
 - 3. Positionsbindung der Glyphen
@@ -20,13 +20,12 @@ Die Befunde hängen von keinem Lesemodell ab. Sie beschreiben Korpus und Text un
 
 ---
 
-## Korrekturen in v9.19.0
+## Korrekturen in v9.20.0
 
-- API-Änderung: /api/segmentation liefert die auffälligen Kandidaten als salient; den Abgleich mit der Affixtabelle des archivierten Modells nur noch mit ?archive=1
-- Randstern-Popover zeigt Deutungen des archivierten Modells nur noch mit dem Archiv-Schalter
-- Folio-Layouttexte beschreiben Absatzende-Marker neutral statt als Kolophon; Deutungen wie Diagnose und Therapie liegen im Archiv
-- f45r und f45v gelten als transkribiert statt analysiert, weil ihre einzige Analyse Regeln des archivierten Modells waren
-- Seiten ohne Bezug zum archivierten Modell laden Lexikon, Regeln und Rückwärtstest nicht mehr
+- Kräuterseiten der Sprachklassen A und B zeigen die gemessenen Farbanteile von Grün, Blau und Rot, gesamt und im Raster
+- API: /api/folio/:slug liefert die Farbmessung als imageAnalysis
+- Folio-Seiten legen Transkription und Voynich-Schrift als Ebenen auf den Scan, mit den Wörtern an ihrer Position und regelbarem Hintergrund; sie ersetzen das Fenster der Konsenstranskription
+- Folioregister: Mit der Maus erscheint die Vorschau beim Überfahren, ein Klick öffnet das Folio
 
 ## 1. Modellvergleich: sechs Kennzahlen
 
@@ -222,6 +221,6 @@ _Arbeitshypothese: Ein Erzeugungsmodell muss beides leisten, die örtliche Häuf
 
 ---
 
-Systemdokument · Version 9.19.0 · November 2026
+Systemdokument · Version 9.20.0 · November 2026
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Es beschreibt Korpus und Text unabhängig von jedem Modell. Kein Modell ist bewiesen._

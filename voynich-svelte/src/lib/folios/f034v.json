@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006141/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0199,
+        "blue": 0,
+        "red": 0.0014
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0282,
+            0.026,
+            0.006
+          ],
+          [
+            0.0573,
+            0.0514,
+            0.0705
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0056,
+            0.0107,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "1f1199ffaab7283c6decf843b99bc354dbca2c2e1d17b3025eb22ee761cd9276"
+    }
+  },
   "analysis": {
     "contentLabel": "Umbellifere (Heilwurz-/Bergfenchel-Typus)",
     "botanicalId": "Seseli libanotis",

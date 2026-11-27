@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006122/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0883,
+        "blue": 0,
+        "red": 0.0018
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0419,
+            0.0091
+          ],
+          [
+            0.001,
+            0.3088,
+            0.2362
+          ],
+          [
+            0.0241,
+            0.2516,
+            0.1064
+          ],
+          [
+            0,
+            0.0215,
+            0.0582
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.007,
+            0
+          ],
+          [
+            0,
+            0.0011,
+            0
+          ],
+          [
+            0,
+            0.0139,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "1327f020833194cca69861bc2610048c28cd5f9d4eb0d51c1df7ea0b6a78e5e8"
+    }
+  },
   "analysis": {
     "contentLabel": "Glaskraut",
     "botanicalId": "Parietaria officinalis",

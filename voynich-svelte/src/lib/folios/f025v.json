@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006123/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0385,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0154,
+            0.0126
+          ],
+          [
+            0,
+            0.0615,
+            0.2077
+          ],
+          [
+            0,
+            0.0389,
+            0.118
+          ],
+          [
+            0,
+            0,
+            0.0079
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "022314aa4d2259172d89e0fbbcb19dc96e0686a96e10611a1a68bd386af7f0ce"
+    }
+  },
   "analysis": {
     "contentLabel": "Schöllkraut",
     "botanicalId": "Chelidonium majus",

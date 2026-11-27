@@ -375,6 +375,16 @@ python3 scripts/folio_layout/place_words.py
 
 The boxes come from The Voynichese Project (Apache 2.0, see `word-boxes/NOTICE.md`) and are fitted onto the scans automatically. They drive the display only. Folios the script lists as `not placed` show their lines in transcription order.
 
+### Image analysis field
+
+`imageAnalysis` (paint measure of the page image, later the coded drawing variables of `scripts/AUDIT.md` track A) is generated, never edited by hand. It is rebuilt from the committed sources, in the repository root:
+
+```bash
+python3 scripts/image_analysis/write_folio_fields.py --write
+```
+
+Without `--write` the script only reports folios that are out of date. Coder batches are published by listing them in `CODING_BATCHES`; the batches of the agreement check wait until the run of a different model on the same pages is done.
+
 ### Archived model fields
 
 Everything that belongs to the archived Hebrew reading model sits in the folio's `archive` object (`rules`, `r60`, `signals`, `pharmacology`, `layout` and the originals of identification fields that carried a reading). `analysis` and `iconographic` stay model-independent. The app shows `archive` only behind the toggle.

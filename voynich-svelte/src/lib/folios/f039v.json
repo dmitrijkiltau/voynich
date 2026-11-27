@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006151/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0856,
+        "blue": 0.0021,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0004,
+            0.0001
+          ],
+          [
+            0.058,
+            0.171,
+            0.1281
+          ],
+          [
+            0.1511,
+            0.2745,
+            0.2433
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0114,
+            0.0066
+          ],
+          [
+            0,
+            0.0013,
+            0.0055
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0001,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "ab50d8a85a3304a7f2720918b73f9a6b2915ae4116e56f64dfad9de7199b3c82"
+    }
+  },
   "analysis": {
     "contentLabel": "Primula (?)",
     "botanicalId": null,

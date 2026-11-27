@@ -3,6 +3,8 @@ import { ST_LABEL } from './folio-register.data.js';
 import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote } from '$lib/eva-utils.js';
 import { MORPH_LABELS } from './folio-register.data.js';
 import { pick } from '$lib/i18n/messages.js';
+import { folioDetailContent } from './folio-detail.content.js';
+import { PAINT_COLORS, formatShare } from './paint.utils.js';
 
 const _folioModules = import.meta.glob('../../../folios/*.json', { eager: true });
 
@@ -73,6 +75,24 @@ export function generateFolioMarkdown(folioId, data, appendix = []) {
     }
     if (analysis.petersenRef) lines.push(`- **Petersen:** ${analysis.petersenRef}`);
     if (analysis.confidenceStars) lines.push(`**Konfidenz:** ${analysis.confidenceStars}`);
+  }
+
+  const paint = /** @type {import('./paint.utils.js').Paint | undefined} */ (data?.imageAnalysis?.paint);
+  if (paint) {
+    const C = folioDetailContent('de');
+    lines.push('');
+    lines.push('---');
+    lines.push('');
+    lines.push(`## ${C.sections.imageAnalysis}`);
+    lines.push('');
+    lines.push(`${C.paint.method} ${C.paint.limits}`);
+    lines.push('');
+    lines.push('| Farbe | Seite | Raster (Zeilen von oben, je links, Mitte, rechts) |');
+    lines.push('|---|---|---|');
+    for (const color of PAINT_COLORS) {
+      const grid = paint.grid[color].map(row => row.map(v => formatShare(v, 'de')).join(', ')).join('; ');
+      lines.push(`| ${C.paint.colors[color]} | ${formatShare(paint.share[color], 'de')} | ${grid} |`);
+    }
   }
 
   const ico = data?.iconographic;

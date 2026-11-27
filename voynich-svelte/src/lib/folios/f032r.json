@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006136/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0177,
+        "blue": 0.001,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0319,
+            0.0023
+          ],
+          [
+            0.0007,
+            0.0389,
+            0.0023
+          ],
+          [
+            0.0192,
+            0.0571,
+            0.0602
+          ],
+          [
+            0,
+            0.0001,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0025,
+            0.0039
+          ],
+          [
+            0.0001,
+            0.0011,
+            0.001
+          ],
+          [
+            0,
+            0.0025,
+            0.0015
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "682fceb2ad18bbd5d22920d586fb13b84fd5c844926881aae7df99371a072bad"
+    }
+  },
   "analysis": {
     "contentLabel": "Blaublütige Augenpflanze",
     "botanicalId": "Anchusa officinalis",

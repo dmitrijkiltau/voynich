@@ -34,24 +34,20 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'API-Änderung: /api/segmentation liefert die auffälligen Kandidaten als salient; den Abgleich mit der Affixtabelle des archivierten Modells nur noch mit ?archive=1',
-      en: 'API change: /api/segmentation returns the salient candidates as salient; the comparison with the affix table of the archived model only with ?archive=1',
+      de: 'Kräuterseiten der Sprachklassen A und B zeigen die gemessenen Farbanteile von Grün, Blau und Rot, gesamt und im Raster',
+      en: 'Herbal pages of language A and B show the measured shares of green, blue and red paint, in total and as a grid',
     },
     {
-      de: 'Randstern-Popover zeigt Deutungen des archivierten Modells nur noch mit dem Archiv-Schalter',
-      en: 'The margin star popover shows interpretations of the archived model only with the archive toggle',
+      de: 'API: /api/folio/:slug liefert die Farbmessung als imageAnalysis',
+      en: 'API: /api/folio/:slug returns the paint measure as imageAnalysis',
     },
     {
-      de: 'Folio-Layouttexte beschreiben Absatzende-Marker neutral statt als Kolophon; Deutungen wie Diagnose und Therapie liegen im Archiv',
-      en: 'Folio layout texts describe paragraph-end markers neutrally instead of as colophons; readings such as diagnosis and therapy sit in the archive',
+      de: 'Folio-Seiten legen Transkription und Voynich-Schrift als Ebenen auf den Scan, mit den Wörtern an ihrer Position und regelbarem Hintergrund; sie ersetzen das Fenster der Konsenstranskription',
+      en: 'Folio pages lay transcription and Voynich font over the scan as layers, with the words in their places and an adjustable background; they replace the consensus transcription window',
     },
     {
-      de: 'f45r und f45v gelten als transkribiert statt analysiert, weil ihre einzige Analyse Regeln des archivierten Modells waren',
-      en: 'f45r and f45v count as transcribed instead of analyzed, because their only analysis was rules of the archived model',
-    },
-    {
-      de: 'Seiten ohne Bezug zum archivierten Modell laden Lexikon, Regeln und Rückwärtstest nicht mehr',
-      en: 'Pages unrelated to the archived model no longer load the lexicon, rules and backtest',
+      de: 'Folioregister: Mit der Maus erscheint die Vorschau beim Überfahren, ein Klick öffnet das Folio',
+      en: 'Folio register: with a mouse the preview appears on hover and a click opens the folio',
     },
   ],
   date: dateLabel('de'),

@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006107/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0076,
+        "blue": 0,
+        "red": 0.0028
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0001,
+            0.0362
+          ],
+          [
+            0,
+            0,
+            0.0491
+          ],
+          [
+            0,
+            0,
+            0.0063
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0.012,
+            0.0102,
+            0.0118
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "81b2710df51bb96b9871cd9674d612da330471897ede81eaad902eafcf303243"
+    }
+  },
   "analysis": {
     "contentLabel": "Schwarze Zaunrübe",
     "botanicalId": "Tamus communis",

@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006116/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0111,
+        "blue": 0.0015,
+        "red": 0.0045
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0001,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0422,
+            0.0913
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0097,
+            0.001
+          ],
+          [
+            0,
+            0.007,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0097,
+            0.0122
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0104,
+            0.0215
+          ]
+        ]
+      },
+      "imageSha256": "76b2f1f09e51b917dd22119901a75a9f6a9c2ca1e909c229f84748f2ebf11adb"
+    }
+  },
   "analysis": {
     "contentLabel": "Papaver / kandelaberförmige Infloreszenz",
     "botanicalId": null,

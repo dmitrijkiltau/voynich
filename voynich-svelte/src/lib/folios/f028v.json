@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006129/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0234,
+        "blue": 0,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0002,
+            0.0277,
+            0.0951
+          ],
+          [
+            0,
+            0.0037,
+            0.1344
+          ],
+          [
+            0,
+            0,
+            0.0194
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "0b523fd4684fadfd9dcfdf259ecc021b686abbca61d4c39ff2f4d969e6c2ed12"
+    }
+  },
   "analysis": {
     "contentLabel": "Odermennig (Augenheilmittel)",
     "botanicalId": "Agrimonia eupatoria",

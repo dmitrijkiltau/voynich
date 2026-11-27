@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006117/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0202,
+        "blue": 0.0009,
+        "red": 0.0028
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0289,
+            0.0336
+          ],
+          [
+            0,
+            0.0537,
+            0.0353
+          ],
+          [
+            0,
+            0.0501,
+            0.0409
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0006,
+            0.0099
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.001,
+            0.0129,
+            0.0197
+          ]
+        ]
+      },
+      "imageSha256": "5e6ea3477a36643ebb537f4bc9023b2d1de997929991d26b2c7a03ee43316c9c"
+    }
+  },
   "analysis": {
     "contentLabel": "Weißer Germer (Veratrum album)",
     "botanicalId": null,

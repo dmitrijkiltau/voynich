@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006111/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0357,
+        "blue": 0.0001,
+        "red": 0.0036
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0.1567
+          ],
+          [
+            0,
+            0,
+            0.1672
+          ],
+          [
+            0,
+            0,
+            0.1047
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0.0007
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0003,
+            0.043
+          ]
+        ]
+      },
+      "imageSha256": "6752771b0cf52a983c3a0bbbbf86c00000ad56c4af7a24a87a2c225580f5f12d"
+    }
+  },
   "analysis": {
     "contentLabel": "Teufelsabbiss (Wundbehandlung / Antiinflammatorisch)",
     "botanicalId": "Succisa pratensis",

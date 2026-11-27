@@ -107,4 +107,4 @@ To reorganize all non-stem entries into properly-named `PREF_` / `SYNTAX_` array
 
 ## Folio data
 
-Folio JSON files live in `voynich-svelte/src/lib/folios/`. Codicological metadata (`page`, `quire`, `bifolio`, `languageClass`, `writerHand`, `subject`, `colors`, …) and the multi-layer `transcriptions` come from the voynich.nu interlinear headers; the audit import only adds `analysis`, `iconographic` and, where needed, `registerType`.
+Folio JSON files live in `voynich-svelte/src/lib/folios/`. Codicological metadata (`page`, `quire`, `bifolio`, `languageClass`, `writerHand`, `subject`, `colors`, …) and the multi-layer `transcriptions` come from the voynich.nu interlinear headers; the audit import only adds `analysis`, `iconographic` and, where needed, `registerType`. The field `imageAnalysis` is written by `image_analysis/write_folio_fields.py` (run with `--write`; without it the script reports folios that are out of date). It takes the paint measure from `hypothesis_tests/image_coupling_test/features.json` and, once listed in the script, coded drawing variables from the batches in `audit_data/image_coding/`.

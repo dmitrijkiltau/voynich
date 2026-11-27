@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006118/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0296,
+        "blue": 0.0024,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0.0001
+          ],
+          [
+            0.0252,
+            0.0582,
+            0.05
+          ],
+          [
+            0.0703,
+            0.066,
+            0.059
+          ],
+          [
+            0.008,
+            0.009,
+            0.0096
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0009,
+            0.0027
+          ],
+          [
+            0.0073,
+            0.0121,
+            0.0052
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "2a4de4d2f01541378fbbda8ca78b99bf1b38ddc76a6415ff705fb8553711576d"
+    }
+  },
   "analysis": {
     "contentLabel": "Wiesen-Storchschnabel",
     "botanicalId": "Geranium pratense",

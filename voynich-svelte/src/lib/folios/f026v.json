@@ -39,6 +39,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006125/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.04,
+        "blue": 0.0039,
+        "red": 0
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0658,
+            0.0284,
+            0.0553
+          ],
+          [
+            0.1552,
+            0.0182,
+            0.1473
+          ],
+          [
+            0.0015,
+            0.0017,
+            0.0067
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0165,
+            0.0303
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0005,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "a7f23454fc483d90316559d7643e971b7650594e969f11b9005648357bf64899"
+    }
+  },
   "analysis": {
     "contentLabel": "Kornblume",
     "botanicalId": "Centaurea cyanus",

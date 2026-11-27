@@ -232,7 +232,7 @@ const ARCHIVE_ANALYSIS_KEYS = new Set(['signals', 'pharmacology']);
 const FOLIO_FIELD_ORDER = [
   'folio', 'page', 'leaves', 'panels', 'bifolio', 'quire',
   'registerType', 'languageClass', 'writerHand', 'subsets', 'subject', 'colors', 'voynichNuLastEdited',
-  'scanUrl', 'starSide', 'stars', 'analysis', 'iconographic', 'archive', 'transcriptions', 'overlays',
+  'scanUrl', 'starSide', 'stars', 'imageAnalysis', 'analysis', 'iconographic', 'archive', 'transcriptions', 'overlays',
 ];
 
 const ANALYSIS_KEY_MAP = {

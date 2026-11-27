@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006144/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0497,
+        "blue": 0.0002,
+        "red": 0.0001
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0.0072,
+            0.0002
+          ],
+          [
+            0.0269,
+            0.1406,
+            0.0909
+          ],
+          [
+            0.0289,
+            0.116,
+            0.0929
+          ],
+          [
+            0.0059,
+            0.0732,
+            0.0135
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0019,
+            0
+          ],
+          [
+            0,
+            0.0005,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0007,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "f598ab8832ebed1e1ba1481821c7a7b0a1860a751b8f8371c4a0b670741833f0"
+    }
+  },
   "analysis": {
     "contentLabel": "Storchschnabel (unsichere Bestimmung)",
     "botanicalId": null,

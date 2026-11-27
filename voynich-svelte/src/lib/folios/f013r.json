@@ -40,6 +40,84 @@
     "editor": "stolfi"
   },
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006098/full/full/0/default.jpg",
+  "imageAnalysis": {
+    "paint": {
+      "share": {
+        "green": 0.0592,
+        "blue": 0.0008,
+        "red": 0.0001
+      },
+      "grid": {
+        "green": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0.0326,
+            0.1052,
+            0.0882
+          ],
+          [
+            0.3018,
+            0.0752,
+            0.1073
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "blue": [
+          [
+            0,
+            0.0027,
+            0
+          ],
+          [
+            0,
+            0.0071,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "red": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0.0004,
+            0
+          ],
+          [
+            0,
+            0.0014,
+            0
+          ]
+        ]
+      },
+      "imageSha256": "3d5a79bf39487ac41d6fd206d59a46498116dbd0ac5f1416554dc90d8d01db63"
+    }
+  },
   "analysis": {
     "contentLabel": "Großer Alant",
     "botanicalId": "Inula helenium",
