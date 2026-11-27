@@ -119,8 +119,6 @@ export const MESSAGES = {
 	'md.navToggle': { en: 'Toggle navigation', de: 'Navigation öffnen/schließen' },
 
 	// ── Folio page ───────────────────────────────────────────────
-	'folio.consensus': { en: 'Consensus transcription', de: 'Konsenstranskription' },
-	'folio.consensus.aria': { en: 'Show consensus transcription', de: 'Konsenstranskription einblenden' },
 	'folio.archive': { en: 'Archived model', de: 'Archiviertes Modell' },
 	'folio.archive.aria': { en: 'Show content of the archived model', de: 'Inhalte des archivierten Modells einblenden' },
 	'folio.details': { en: 'Folio details', de: 'Folio-Details' },
@@ -157,8 +155,6 @@ export const MESSAGES = {
 	'viewer.loading': { en: 'Loading image …', de: 'Lade Bild …' },
 	'viewer.fallback': { en: 'Folio image not available', de: 'Folio-Bild nicht verfügbar' },
 	'viewer.imageAria': { en: 'Folio {id}', de: 'Folio {id}' },
-	'viewer.filter.hide': { en: 'Hide {type} markers', de: 'Markierungen «{type}» ausblenden' },
-	'viewer.filter.show': { en: 'Show {type} markers', de: 'Markierungen «{type}» einblenden' },
 	'viewer.drawings': { en: 'Drawings on this folio', de: 'Zeichnungen auf diesem Folio' },
 	'viewer.zoomOut': { en: 'Zoom out', de: 'Herauszoomen' },
 	'viewer.zoomIn': { en: 'Zoom in', de: 'Hineinzoomen' },
@@ -197,10 +193,26 @@ export const MESSAGES = {
 	'draw.toggle': { en: 'Hide or show drawings', de: 'Zeichnungen ausblenden oder einblenden' },
 	'draw.exit': { en: 'Exit drawing mode', de: 'Zeichenmodus beenden' },
 
-	// ── Folio overlays ───────────────────────────────────────────
-	'overlay.consensus.title': { en: 'Consensus transcription', de: 'Konsenstranskription' },
-	'overlay.consensus.archive': { en: 'Lexicon readings of the archived model, no evidence.', de: 'Lexikonlesungen des archivierten Modells, kein Beleg.' },
-	'overlay.consensus.empty': { en: 'No transcription data available.', de: 'Keine Transkriptionsdaten vorhanden.' },
+	// ── Folio layers ─────────────────────────────────────────────
+	'layer.group': { en: 'Layers', de: 'Ebenen' },
+	'layer.transcription': { en: 'Transcription', de: 'Transkription' },
+	'layer.voynich': { en: 'Voynich font', de: 'Voynich-Schrift' },
+	'layer.morphology': { en: 'Plant morphology', de: 'Pflanzenmorphologie' },
+	'layer.layout': { en: 'Layout', de: 'Layout' },
+	'layer.show': { en: 'Show layer: {layer}', de: 'Ebene einblenden: {layer}' },
+	'layer.hide': { en: 'Hide layer: {layer}', de: 'Ebene ausblenden: {layer}' },
+	'layer.noText': { en: 'No transcription data available.', de: 'Keine Transkriptionsdaten vorhanden.' },
+	'layer.noMarkers': { en: 'No plant markers on this folio.', de: 'Keine Pflanzenmarkierungen auf diesem Folio.' },
+	'layer.credit': {
+		en: 'Word positions: The Voynichese Project (Apache 2.0), fitted to the scans automatically.',
+		de: 'Wortpositionen: The Voynichese Project (Apache 2.0), automatisch auf die Scans eingepasst.',
+	},
+	'layer.noPositions': {
+		en: 'No word positions for this page: lines in transcription order.',
+		de: 'Keine Wortpositionen für diese Seite: Zeilen in Transkriptionsreihenfolge.',
+	},
+	'layer.opacity': { en: 'Background', de: 'Hintergrund' },
+	'layer.archiveNote': { en: 'Lexicon readings of the archived model, no evidence.', de: 'Lexikonlesungen des archivierten Modells, kein Beleg.' },
 
 	// ── Folio detail panel ───────────────────────────────────────
 	'folioDetail.r60.active': { en: 'active', de: 'aktiv' },

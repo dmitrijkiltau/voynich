@@ -4,7 +4,7 @@
  * Uses the ENRICHED lexicon from the index.js barrel so lookups carry the same
  * confidenceStars (confFloor-raised), isAnchor and rulesApplied as the lexicon pages.
  * Cycle-safe: nothing in index.js' import graph imports this module — its only lib
- * consumers (folio.markdown.js, ConsensusOverlay.svelte) are reached from routes only.
+ * consumers (folio.markdown.js, FolioTextLayer.svelte) are reached from routes only.
  */
 import { LEXICON } from './components/sections/archive/model.js';
 import { LEXICON_ALIASES, getLexiconKind } from './components/sections/lexicon/lexicon.data.js';

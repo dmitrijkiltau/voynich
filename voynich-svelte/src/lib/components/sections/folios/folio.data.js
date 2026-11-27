@@ -57,12 +57,16 @@ export const FOLIO_IMAGES = {
   f69v: 'f069v_f070r', f70r1: 'f069v_f070r', f70r2: 'f069v_f070r',
   f70v1: 'f070v_p2', f70v2: 'f070v_p1',
   f71v: 'f071v_f072r', f72r1: 'f071v_f072r', f72r2: 'f071v_f072r', f72r3: 'f071v_f072r',
-  f72v1: 'f072v1_2', f72v2: 'f072v1_2',
+  // Likewise for f72v: the single-panel scan `f072v3` shows f72v1 (October).
+  f72v1: 'f072v3', f72v2: 'f072v1_2', f72v3: 'f072v1_2',
   f85r2: 'f085r2_f086v4_6', f86v4: 'f085r2_f086v4_6', f86v6: 'f085r2_f086v4_6',
   f85v2: 'fRos',
   f86v3: 'f086v5_3', f86v5: 'f086v5_3',
   f88v: 'f088v_f089r', f89r1: 'f088v_f089r', f89r2: 'f088v_f089r',
-  f89v2: 'f089v2_f090r', f90r1: 'f089v2_f090r', f90r2: 'f089v2_f090r',
+  // The scan file names count the panels of f89v the other way round: the page
+  // f89v1 is on the spread next to f90r, f89v2 has the scan `f089v1` to itself.
+  f89v1: 'f089v2_f090r', f90r1: 'f089v2_f090r', f90r2: 'f089v2_f090r',
+  f89v2: 'f089v1',
   f94v: 'f094v_f095r', f95r1: 'f094v_f095r', f95r2: 'f094v_f095r',
   f100v: 'f100v_f101r', f101r1: 'f100v_f101r',
   f102r1: 'f102r1_2_3', f102r2: 'f102r1_2_3',

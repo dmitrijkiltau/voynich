@@ -365,6 +365,16 @@ If it's a new page, register it in:
 
 Add the folio ID to its quire's `pages` array in `FOLIO_PAGES` (or to `LACUNA` if the page is physically missing from the manuscript — no JSON file in that case). Status (transcribed/analyzed) is derived automatically at runtime from the folio JSON's content — see `folio-register.data.js` — it is never set manually.
 
+### Step 4
+
+If transcription lines, a scan or `FOLIO_IMAGES` changed, regenerate the word positions of the viewer's text layers (`components/sections/folios/word-boxes/`, never edited by hand), in the repository root:
+
+```bash
+python3 scripts/folio_layout/place_words.py
+```
+
+The boxes come from The Voynichese Project (Apache 2.0, see `word-boxes/NOTICE.md`) and are fitted onto the scans automatically. They drive the display only. Folios the script lists as `not placed` show their lines in transcription order.
+
 ### Archived model fields
 
 Everything that belongs to the archived Hebrew reading model sits in the folio's `archive` object (`rules`, `r60`, `signals`, `pharmacology`, `layout` and the originals of identification fields that carried a reading). `analysis` and `iconographic` stay model-independent. The app shows `archive` only behind the toggle.

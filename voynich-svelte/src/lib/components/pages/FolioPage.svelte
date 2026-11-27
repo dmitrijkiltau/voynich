@@ -6,9 +6,10 @@
   import { deriveStatus } from '$lib/eva-utils.js';
   import { link, tt } from '$lib/i18n/locale.svelte.js';
   import Button from '$lib/components/Button.svelte';
-  import ConsensusOverlay from '$lib/components/sections/folios/ConsensusOverlay.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
+  import FolioTextLayer from '$lib/components/sections/folios/FolioTextLayer.svelte';
+  import { hasWordBoxes } from '$lib/components/sections/folios/word-boxes.utils.js';
   import { folioImageName } from '$lib/components/sections/folios/folio.data.js';
 
   /**
@@ -38,70 +39,121 @@
     data.folioData?.bifolio?.id ? link(`/bifolio/${data.folioData.bifolio.id}?page=${data.folioId}`) : null,
   );
 
-  /* ── Consensus overlay and archive toggle ─ */
+  /* ── Layers and archive toggle ───────── */
 
-  // Both are session switches with the same behaviour: opening one through its URL
-  // parameter (?consensus=1, ?archive=1) persists the choice, so prev/next folio
-  // navigation keeps it on.
+  // All are session switches with the same behaviour: a choice is persisted, so
+  // prev/next folio navigation keeps it, and opening a page through a switch's URL
+  // parameter (?consensus=1, ?voynich=1, ?archive=1) turns it on.
 
-  /** @typedef {{ param: string, storageKey: string }} Toggle */
+  /** @typedef {'transcription' | 'voynich' | 'morphology' | 'archive'} ToggleId */
+  /** @typedef {{ param?: string, storageKey: string, initial: boolean }} Toggle */
 
-  /** @type {Toggle} */
-  const CONSENSUS = { param: 'consensus', storageKey: 'consensusOpen' };
-  /** @type {Toggle} the content of the archived Hebrew reading model, off by default */
-  const ARCHIVE = { param: 'archive', storageKey: 'archiveOpen' };
+  /** @type {Record<ToggleId, Toggle>} */
+  const TOGGLES = {
+    transcription: { param: 'consensus', storageKey: 'consensusOpen', initial: false },
+    voynich: { param: 'voynich', storageKey: 'voynichLayer', initial: false },
+    morphology: { storageKey: 'morphologyLayer', initial: true },
+    // The content of the archived Hebrew reading model.
+    archive: { param: 'archive', storageKey: 'archiveOpen', initial: false },
+  };
+  const TOGGLE_IDS = /** @type {ToggleId[]} */ (Object.keys(TOGGLES));
 
   /** @param {Toggle} toggle @returns {boolean} */
-  function readStored({ storageKey }) {
-    try { return sessionStorage.getItem(storageKey) === 'true'; }
-    catch { return false; }
+  function readStored({ storageKey, initial }) {
+    try {
+      const stored = sessionStorage.getItem(storageKey);
+      return stored === null ? initial : stored === 'true';
+    } catch { return initial; }
   }
 
-  /** @param {Toggle} toggle @param {boolean} open */
-  function persist({ storageKey }, open) {
-    try { sessionStorage.setItem(storageKey, String(open)); }
+  /** @param {Toggle} toggle @param {boolean} on */
+  function persist({ storageKey }, on) {
+    try { sessionStorage.setItem(storageKey, String(on)); }
     catch { /* storage unavailable */ }
   }
 
   /** @param {Toggle} toggle */
-  const requested = ({ param }) => page.url.searchParams.get(param) === '1';
+  const requested = ({ param }) => !!param && page.url.searchParams.get(param) === '1';
 
-  let consensusOpen = $state(readStored(CONSENSUS) || requested(CONSENSUS));
-  let archiveOpen = $state(readStored(ARCHIVE) || requested(ARCHIVE));
+  let on = $state(
+    /** @type {Record<ToggleId, boolean>} */ (
+      Object.fromEntries(TOGGLE_IDS.map(id => [id, requested(TOGGLES[id]) || readStored(TOGGLES[id])]))
+    )
+  );
 
   // Runs only when the URL changes, so it can never override a manual in-session toggle.
   $effect(() => {
-    if (requested(CONSENSUS)) {
-      consensusOpen = true;
-      persist(CONSENSUS, true);
-    }
-    if (requested(ARCHIVE)) {
-      archiveOpen = true;
-      persist(ARCHIVE, true);
+    for (const id of TOGGLE_IDS) {
+      if (!requested(TOGGLES[id])) continue;
+      on[id] = true;
+      persist(TOGGLES[id], true);
     }
   });
 
   /** Drops the URL parameter of a switched-off toggle. @param {Toggle} toggle */
   function dropParam({ param }) {
-    if (!page.url.searchParams.has(param)) return;
+    if (!param || !page.url.searchParams.has(param)) return;
     const url = new URL(page.url);
     url.searchParams.delete(param);
     goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   }
 
-  /** @param {boolean} open */
-  function setConsensusOpen(open) {
-    consensusOpen = open;
-    persist(CONSENSUS, open);
-    if (!open) dropParam(CONSENSUS);
+  /** @param {ToggleId} id */
+  function flip(id) {
+    on[id] = !on[id];
+    persist(TOGGLES[id], on[id]);
+    if (!on[id]) dropParam(TOGGLES[id]);
   }
 
-  /** @param {boolean} open */
-  function setArchiveOpen(open) {
-    archiveOpen = open;
-    persist(ARCHIVE, open);
-    if (!open) dropParam(ARCHIVE);
+  /* Opacity of the sheet under the text layers, in percent; kept for the session. */
+  const OPACITY_KEY = 'sheetOpacity';
+
+  function readOpacity() {
+    try { return Number(sessionStorage.getItem(OPACITY_KEY) ?? 80); }
+    catch { return 80; }
   }
+
+  let opacity = $state(readOpacity());
+
+  /** @param {number} value */
+  function setOpacity(value) {
+    opacity = value;
+    try { sessionStorage.setItem(OPACITY_KEY, String(value)); }
+    catch { /* storage unavailable */ }
+  }
+
+  const hasText = $derived(Object.keys(data.folioData?.transcriptions?.paragraphs ?? {}).length > 0);
+  const hasMarkers = $derived(
+    (data.folioData?.overlays ?? []).some(/** @param {{ type: string }} o */ o => o.type === 'morphology'),
+  );
+  const showText = $derived(hasText && (on.transcription || on.voynich));
+
+  const layers = $derived(
+    /** @type {const} */ ([
+      ['transcription', hasText, 'layer.noText'],
+      ['voynich', hasText, 'layer.noText'],
+      ['morphology', hasMarkers, 'layer.noMarkers'],
+    ]).map(([id, available, missing]) => {
+      const label = tt(`layer.${id}`);
+      return {
+        id,
+        label,
+        active: on[id],
+        disabled: !available,
+        title: available ? tt(on[id] ? 'layer.hide' : 'layer.show', { layer: label }) : tt(missing),
+      };
+    }),
+  );
+
+  const notes = $derived(
+    showText
+      ? [
+          tt(hasWordBoxes(data.folioId) ? 'layer.credit' : 'layer.noPositions'),
+          ...(on.voynich ? [tt('font.credit')] : []),
+          ...(on.transcription && on.archive ? [tt('layer.archiveNote')] : []),
+        ]
+      : [],
+  );
 </script>
 
 <svelte:head>
@@ -109,8 +161,28 @@
   <meta name="description" content={tt('folio.meta.desc', { id: data.folioId })} />
 </svelte:head>
 
+{#snippet textSheet(/** @type {{ width: number, height: number }} */ imageSize)}
+  <FolioTextLayer
+    folioData={data.folioData}
+    folioId={data.folioId}
+    {imageSize}
+    transcription={on.transcription}
+    voynich={on.voynich}
+    showArchive={on.archive}
+    {opacity}
+  />
+{/snippet}
+
+{#snippet sheetSettings()}
+  <label class="sheet-opacity">
+    <span>{tt('layer.opacity')}</span>
+    <input type="range" min="0" max="100" step="5" value={opacity} oninput={e => setOpacity(e.currentTarget.valueAsNumber)} />
+    <output>{opacity}%</output>
+  </label>
+{/snippet}
+
 {#snippet details()}
-  <FolioDetail folioData={data.folioData} folioId={data.folioId} showArchive={archiveOpen} />
+  <FolioDetail folioData={data.folioData} folioId={data.folioId} showArchive={on.archive} />
 {/snippet}
 
 <div class="folio-page">
@@ -122,24 +194,19 @@
     prev={data.prev}
     next={data.next}
     side={compact.current ? undefined : details}
+    {layers}
+    onToggleLayer={id => flip(/** @type {ToggleId} */ (id))}
+    {notes}
+    settings={showText ? sheetSettings : undefined}
+    sheet={showText ? textSheet : undefined}
   >
     <Button
       variant="ghost" size="icon" shape="square"
-      active={consensusOpen} activeVariant="soft"
-      onclick={() => setConsensusOpen(!consensusOpen)}
-      title={tt('folio.consensus')}
-      aria-label={tt('folio.consensus.aria')}
-      aria-pressed={consensusOpen}
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
-    </Button>
-    <Button
-      variant="ghost" size="icon" shape="square"
-      active={archiveOpen} activeVariant="soft"
-      onclick={() => setArchiveOpen(!archiveOpen)}
+      active={on.archive} activeVariant="soft"
+      onclick={() => flip('archive')}
       title={tt('folio.archive')}
       aria-label={tt('folio.archive.aria')}
-      aria-pressed={archiveOpen}
+      aria-pressed={on.archive}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
     </Button>
@@ -162,9 +229,6 @@
   {/if}
 </div>
 
-{#if consensusOpen}
-  <ConsensusOverlay folioData={data.folioData} folioId={data.folioId} showArchive={archiveOpen} onClose={() => setConsensusOpen(false)} />
-{/if}
 <style>
   .folio-page {
     display: grid;
@@ -176,6 +240,29 @@
     @media (max-width: 768px) {
       grid-template-rows: 70svh auto;
       min-height: 0;
+    }
+  }
+
+  .sheet-opacity {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 2px 6px;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    color: var(--dark-text-dim);
+    background: color-mix(in srgb, var(--dark-bg) 75%, transparent);
+    pointer-events: auto;
+
+    & input {
+      width: 8rem;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    & output {
+      min-width: 4ch;
+      text-align: right;
     }
   }
 

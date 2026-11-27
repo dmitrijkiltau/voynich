@@ -11,11 +11,15 @@
   /**
    * @typedef {{ x: number, y: number }} Point
    * @typedef {{ href: string, label: string }} NavLink
+   * @typedef {{ id: string, label: string, active: boolean, disabled?: boolean, title: string }} Layer
    */
 
   /**
-   * Pan/zoom/rotate viewer for a folio scan with marker overlays, a drawing
-   * layer and prev/next navigation. When `side` is given it is rendered next to
+   * Pan/zoom/rotate viewer for a folio scan with toggleable layers, marker overlays,
+   * a drawing layer and prev/next navigation. `sheet` is rendered on the scan in
+   * image space, given the natural size of the image. `layers` are the switches of
+   * the page; the `morphology` one also rules the markers of that type, other marker
+   * types get a switch of their own. When `side` is given it is rendered next to
    * the scan inside the pan layer (counter-scaled, so its text size stays
    * constant); compact layouts render the details outside the viewer instead.
    *
@@ -26,6 +30,11 @@
    *   status: string,
    *   prev: NavLink | null,
    *   next: NavLink | null,
+   *   layers?: Layer[],
+   *   onToggleLayer?: (id: string) => void,
+   *   notes?: string[],
+   *   settings?: import('svelte').Snippet,
+   *   sheet?: import('svelte').Snippet<[{ width: number, height: number }]>,
    *   children?: import('svelte').Snippet,
    *   side?: import('svelte').Snippet,
    * }}
@@ -37,6 +46,11 @@
     status = '',
     prev = null,
     next = null,
+    layers = [],
+    onToggleLayer,
+    notes = [],
+    settings,
+    sheet,
     children,
     side,
   } = $props();
@@ -48,9 +62,8 @@
   const WHEEL_ZOOM_SPEED = 0.0015;
   const WHEEL_MAX_DELTA = 100;
   const WHEEL_LINE_HEIGHT = 16;
-  const OVERLAY_TYPES = ['morphology', 'layout', 'text', 'signal'];
   /** Pointer-downs on these keep their native behavior instead of starting a pan. */
-  const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role="button"]';
+  const INTERACTIVE = 'a, button, input, select, textarea, label, summary, [role="button"], [popover]';
 
   let canvasEl = $state(/** @type {HTMLElement | null} */ (null));
   let imageEl = $state(/** @type {HTMLImageElement | null} */ (null));
@@ -68,6 +81,7 @@
   /* ── Image loading ───────────────────── */
   let loadedUrl = $state('');
   let failedUrl = $state('');
+  let imageSize = $state({ width: 0, height: 0 });
   const imageLoaded = $derived(!!imageUrl && loadedUrl === imageUrl);
   const imageFailed = $derived(!!imageUrl && failedUrl === imageUrl);
   const isLoading = $derived(!!imageUrl && !imageLoaded && !imageFailed);
@@ -76,11 +90,24 @@
   /** Native fullscreen where supported, otherwise a fixed-position CSS fallback (e.g. iOS Safari). */
   let fullscreen = $state(false);
 
-  /* ── Overlays ────────────────────────── */
-  let activeOverlayTypes = $state([...OVERLAY_TYPES]);
+  /* ── Layers and overlays ─────────────── */
+  /** Marker types switched off here; `morphology` is switched by the page. */
+  let hiddenTypes = $state(/** @type {string[]} */ ([]));
   const overlays = $derived(folioData?.overlays ?? []);
-  const overlayTypes = $derived([...new Set(overlays.map(/** @param {any} o */ o => o.type))]);
-  const visibleOverlays = $derived(overlays.filter(/** @param {any} o */ o => activeOverlayTypes.includes(o.type)));
+  const markerLayers = $derived(
+    /** @type {string[]} */ ([...new Set(overlays.map(/** @param {any} o */ o => o.type))])
+      .filter(type => type !== 'morphology')
+      .map(type => {
+        const label = tt(`layer.${type}`);
+        const active = !hiddenTypes.includes(type);
+        return { id: type, label, active, disabled: false, title: tt(active ? 'layer.hide' : 'layer.show', { layer: label }) };
+      })
+  );
+  const allLayers = $derived([...layers, ...markerLayers]);
+  const morphologyOn = $derived(layers.some(l => l.id === 'morphology' && l.active));
+  const visibleOverlays = $derived(
+    overlays.filter(/** @param {any} o */ o => (o.type === 'morphology' ? morphologyOn : !hiddenTypes.includes(o.type)))
+  );
   const overlayDescriptions = $derived.by(() => {
     const morphology = folioData?.iconographic?.plantMorphology ?? {};
     /** @type {Record<string, string>} */
@@ -307,6 +334,8 @@
 
   /** @param {WheelEvent} e */
   function onWheel(e) {
+    // An open popover scrolls by itself.
+    if (e.target instanceof Element && e.target.closest('[popover]')) return;
     e.preventDefault();
     const delta = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? WHEEL_LINE_HEIGHT : 1);
     const clamped = Math.max(-WHEEL_MAX_DELTA, Math.min(WHEEL_MAX_DELTA, delta));
@@ -320,7 +349,7 @@
 
   /** @param {MouseEvent} e */
   function onDblClick(e) {
-    if (drawMode) return;
+    if (drawMode || (e.target instanceof Element && e.target.closest(INTERACTIVE))) return;
     zoomAround(toLocal(e.clientX, e.clientY), zoom * 2);
   }
 
@@ -341,11 +370,10 @@
     if (!on) drawingHover = null;
   }
 
-  /** @param {string} type */
-  function toggleOverlayType(type) {
-    activeOverlayTypes = activeOverlayTypes.includes(type)
-      ? activeOverlayTypes.filter(t => t !== type)
-      : [...activeOverlayTypes, type];
+  /** @param {string} id */
+  function toggleLayer(id) {
+    if (layers.some(l => l.id === id)) onToggleLayer?.(id);
+    else hiddenTypes = hiddenTypes.includes(id) ? hiddenTypes.filter(t => t !== id) : [...hiddenTypes, id];
   }
 
   async function toggleFullscreen() {
@@ -408,6 +436,7 @@
 
   function onImageLoad() {
     loadedUrl = imageUrl;
+    if (imageEl) imageSize = { width: imageEl.naturalWidth, height: imageEl.naturalHeight };
     failedUrl = '';
     fitToScreen();
     wrapperEl?.focus({ preventScroll: true });
@@ -484,6 +513,11 @@
               {/if}
             </div>
             {#if imageLoaded}
+              {#if sheet}
+                <div class="sheet-layer" inert={drawMode}>
+                  {@render sheet(imageSize)}
+                </div>
+              {/if}
               {#if drawingStore.visible}
                 <DrawingLayer store={drawingStore} {imageEl} hoverPt={drawingHover} />
               {/if}
@@ -517,20 +551,26 @@
       <span class="info-text">{Math.round(zoom * 100)}%</span>
     </div>
 
-    {#if imageLoaded && overlayTypes.length > 1}
-      <div class="overlay-filters">
-        {#each overlayTypes as type (type)}
-          {@const active = activeOverlayTypes.includes(type)}
-          {@const label = tt(active ? 'viewer.filter.hide' : 'viewer.filter.show', { type })}
-          <button
-            type="button"
-            class="filter-btn filter-btn--{type}"
-            class:filter-btn--active={active}
-            aria-pressed={active}
-            title={label}
-            aria-label={label}
-            onclick={() => toggleOverlayType(type)}
-          >{type.slice(0, 3)}</button>
+    {#if imageLoaded && allLayers.length}
+      <div class="layer-panel">
+        <div class="layer-switches" role="group" aria-label={tt('layer.group')}>
+          {#each allLayers as layer (layer.id)}
+            <!-- The tooltip sits on the wrapper: disabled buttons show none of their own. -->
+            <span title={layer.title}>
+              <button
+                type="button"
+                class="layer-btn layer-btn--{layer.id}"
+                class:layer-btn--active={layer.active && !layer.disabled}
+                disabled={layer.disabled}
+                aria-pressed={layer.active && !layer.disabled}
+                onclick={() => toggleLayer(layer.id)}
+              >{layer.label}</button>
+            </span>
+          {/each}
+        </div>
+        {@render settings?.()}
+        {#each notes as note (note)}
+          <p class="layer-note">{note}</p>
         {/each}
       </div>
     {/if}
@@ -624,7 +664,8 @@
   .viewer-stage {
     position: absolute;
     inset: 0;
-    overflow: hidden;
+    /* Not scrollable, so focusing something on the scan cannot shift the view. */
+    overflow: clip;
     cursor: grab;
     /* All touch gestures are handled by the viewer itself (pan, pinch zoom). */
     touch-action: none;
@@ -724,7 +765,7 @@
     z-index: var(--z-loading);
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: .35rem .75rem;
     padding: .5rem .75rem;
@@ -779,16 +820,25 @@
     &.status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); color: var(--dark-text-mid); }
   }
 
-  .overlay-filters {
+  .layer-panel {
     display: flex;
-    gap: 3px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .25rem;
     margin-left: auto;
+  }
+
+  .layer-switches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 3px;
     pointer-events: auto;
   }
 
-  .filter-btn {
-    --filter-color: var(--dark-text);
-    --filter-bg: color-mix(in srgb, var(--dark-bg) 55%, transparent);
+  .layer-btn {
+    --layer-color: var(--dark-text);
+    --layer-bg: color-mix(in srgb, var(--dark-bg) 75%, transparent);
 
     padding: 2px 6px;
     font-family: var(--font-mono);
@@ -796,23 +846,41 @@
     text-transform: uppercase;
     letter-spacing: .06em;
     color: var(--dark-text-mid);
-    background: var(--filter-bg);
+    background: var(--layer-bg);
     border: 1px solid var(--dark-border);
     cursor: pointer;
     transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
 
-    &:hover { background: color-mix(in srgb, var(--dark-text) 10%, transparent); color: var(--dark-text-dim); }
+    &:hover:not(:disabled) { background: color-mix(in srgb, var(--dark-text) 10%, var(--layer-bg)); color: var(--dark-text-dim); }
+    &:disabled { opacity: .5; cursor: default; }
 
-    &.filter-btn--morphology { --filter-color: var(--red); }
-    &.filter-btn--layout     { --filter-color: var(--blue); }
-    &.filter-btn--text       { --filter-color: var(--green); }
-    &.filter-btn--signal     { --filter-color: var(--gold); }
+    &.layer-btn--morphology { --layer-color: var(--red); }
+    &.layer-btn--layout     { --layer-color: var(--blue); }
+    &.layer-btn--text,
+    &.layer-btn--transcription { --layer-color: var(--green); }
+    &.layer-btn--signal,
+    &.layer-btn--voynich    { --layer-color: var(--gold); }
 
-    &.filter-btn--active {
+    &.layer-btn--active {
       color: var(--dark-text);
-      border-color: color-mix(in srgb, var(--filter-color) 60%, white);
-      background: color-mix(in srgb, var(--filter-color) 20%, var(--filter-bg));
+      border-color: color-mix(in srgb, var(--layer-color) 60%, white);
+      background: color-mix(in srgb, var(--layer-color) 30%, var(--layer-bg));
     }
+
+    @media (pointer: coarse) {
+      padding: .5rem .6rem;
+    }
+  }
+
+  .layer-note {
+    margin: 0;
+    padding: 1px 6px;
+    max-width: 40ch;
+    font-family: var(--font-mono);
+    font-size: var(--text-mono);
+    text-align: right;
+    color: var(--dark-text-dim);
+    background: color-mix(in srgb, var(--dark-bg) 75%, transparent);
   }
 
   /* ── Bottom: controls + prev/next ─────── */

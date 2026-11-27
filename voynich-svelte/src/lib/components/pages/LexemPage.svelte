@@ -130,7 +130,7 @@
 
 	/**
 	 * Folio page with the consensus transcription open, scrolled to the line
-	 * (#locus-…) and the word marked in it (see ConsensusOverlay).
+	 * (#locus-…) and the word marked in it (see FolioTextLayer).
 	 * @param {{ folio: string, locus: string }} row
 	 */
 	const lineHref = (row) =>
