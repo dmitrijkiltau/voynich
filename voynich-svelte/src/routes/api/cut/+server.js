@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib';
-import { TOKEN_INDEX, PARAGRAPH_POOL } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { LEXICON } from '$lib/components/sections/archive/model.js';
+import { TOKEN_INDEX, PARAGRAPH_POOL } from '$lib/token-index.js';
 import { RULES } from '$lib/components/sections/grammar/grammar-rules.data.js';
-import { createRng } from '$lib/components/sections/home/gibberish.utils.js';
+import { createRng } from '$lib/components/sections/validierung/random-text.utils.js';
 import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from '$lib/components/sections/validierung/cut.utils.js';
 import { runGenerativeCutProtocol } from '$lib/components/sections/validierung/cut-generative.utils.js';
 import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from '$lib/components/sections/validierung/cut-sequential.utils.js';

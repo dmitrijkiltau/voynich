@@ -1,5 +1,6 @@
 <script>
-	import { FOLIO_PAGES, LEXICON, RULES } from '$lib';
+	import { FOLIO_PAGES } from '$lib';
+	import { lazyModule } from '$lib/lazy.svelte.js';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { isArchivedPath } from '$lib/components/nav.data.js';
@@ -17,6 +18,7 @@
 	const inline = $derived(variant === 'inline');
 	// Lexicon and rules belong to the archived model: searchable on its pages only.
 	const archived = $derived(isArchivedPath(page.url.pathname));
+	const model = lazyModule(() => import('$lib/components/sections/archive/model.js'), () => archived);
 	const popId = 'cmdk-results-' + Math.random().toString(36).slice(2);
 
 	let query = $state('');
@@ -38,8 +40,8 @@
 	);
 
 	const lexResults = $derived(
-		archived && query.trim()
-			? LEXICON
+		model.current && query.trim()
+			? model.current.LEXICON
 				.filter(e => {
 					const q = query.trim().toLowerCase();
 					return e.eva.toLowerCase().includes(q)
@@ -51,8 +53,8 @@
 	);
 
 	const ruleResults = $derived(
-		archived && query.trim()
-			? RULES
+		model.current && query.trim()
+			? model.current.RULES
 				.filter(r => {
 					const q = query.trim().toLowerCase();
 					return r.id.toLowerCase().includes(q)

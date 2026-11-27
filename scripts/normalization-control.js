@@ -2,7 +2,7 @@
 /**
  * Control run for the OP-A normalisation (edge-normalize.utils.js): how many word forms
  * does the normalisation rewrite in the manuscript, and how many in Markov-2 text with the
- * same line structure; and does the segmentation check (segmentation.utils.js) change or
+ * same line structure; and does the segmentation check (segmentation-grammar.js) change or
  * separate from the control, before and after.
  *
  * Control text: for every manuscript line (lines with at least two certain tokens, no label
@@ -44,7 +44,8 @@ try {
   const edge = await vite.ssrLoadModule(V + 'edge-check.utils.js');
   const norm = await vite.ssrLoadModule(V + 'edge-normalize.utils.js');
   const seg = await vite.ssrLoadModule(V + 'segmentation.utils.js');
-  const gib = await vite.ssrLoadModule('/src/lib/components/sections/home/gibberish.utils.js');
+  const random = await vite.ssrLoadModule(V + 'random-text.utils.js');
+  const grammar = await vite.ssrLoadModule('/src/lib/components/sections/archive/segmentation-grammar.js');
 
   const count = (lines) => {
     const m = new Map();
@@ -54,7 +55,7 @@ try {
   const hapaxShare = (m) => [...m.values()].filter((n) => n === 1).length / m.size;
   const segmentation = (m) => {
     const c = seg.buildAffixCandidates(seg.trainBPE(m, 250).segmented, m);
-    const r = seg.compareToGrammar(c, { minBranchingFactor: 5, minSupport: 10 });
+    const r = grammar.compareToGrammar(c, { minBranchingFactor: 5, minSupport: 10 });
     return { matchRate: r.matchRate, novel: r.novelPrefixes.length + r.novelSuffixes.length };
   };
   const measure = (lines) => {
@@ -74,11 +75,11 @@ try {
 
   const lines = edge.corpusLines();
   const manuscript = measure(lines);
-  const model = gib.trainMarkov2(Object.fromEntries([...count(lines)].map(([w, c]) => [w, { count: c }])));
+  const model = random.trainMarkov2(Object.fromEntries([...count(lines)].map(([w, c]) => [w, { count: c }])));
   const controls = [];
   for (let k = 0; k < SEEDS; k++) {
-    const rng = gib.createRng(SEED + 100 * k);
-    controls.push(measure(lines.map((l) => l.map(() => gib.generateMarkov2Word(model, rng) || 'a'))));
+    const rng = random.createRng(SEED + 100 * k);
+    controls.push(measure(lines.map((l) => l.map(() => random.generateMarkov2Word(model, rng) || 'a'))));
   }
 
   const out = { params: { seeds: SEEDS, seed: SEED }, manuscript, controls };

@@ -95,7 +95,7 @@
         "green"
       ]
     },
-    "layoutStructure": "Acht Paragraphen (P.1–P.8), jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt (Typ 1, horizontales Einfachsegment, kein Vertikal-Split). Der Zwischenkolophon in P.4 (sho.cholo.cheor.chodaiin=) teilt das Folio in zwei Blöcke: P.1–P.4 oben und P.5–P.8 unten. P.8 endet mit ={plant} (Kolophon-Marker ohne Inhaltssplit). Ein T-Klassen-Titel ist nicht vorhanden. FLOS-Zone oben (P.1–P.4), CAULIS/RADIX-Zone unten (P.5–P.8); FOLIUM bleibt textfrei."
+    "layoutStructure": "Acht Paragraphen (P.1–P.8), jeweils durch {plant} in eine linke und eine rechte Hälfte geteilt (Typ 1, horizontales Einfachsegment, kein Vertikal-Split). Der Absatzabschluss in P.4 (sho.cholo.cheor.chodaiin=) teilt das Folio in zwei Blöcke: P.1–P.4 oben und P.5–P.8 unten. P.8 endet mit ={plant} (Abschlussmarker ohne Textteilung). Ein T-Klassen-Titel ist nicht vorhanden. FLOS-Zone oben (P.1–P.4), CAULIS/RADIX-Zone unten (P.5–P.8); FOLIUM bleibt textfrei."
   },
   "archive": {
     "rules": {

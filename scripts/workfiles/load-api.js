@@ -56,7 +56,7 @@ export async function loadApiFolios(appDir) {
     let version = '';
     const ids = [...registered.keys(), ...unregistered];
     for (const id of ids) {
-      const res = GET({ params: { slug: id }, url: new URL(`http://localhost/api/folio/${id}`) });
+      const res = await GET({ params: { slug: id }, url: new URL(`http://localhost/api/folio/${id}`) });
       if (res.status !== 200) throw new Error(`API lookup failed for ${id}: HTTP ${res.status}`);
       const data = await res.json();
       version = data.version;

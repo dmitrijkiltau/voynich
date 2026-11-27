@@ -72,7 +72,7 @@
         "blue"
       ]
     },
-    "layoutStructure": "Elf Paragraphen umschließen die Illustration. P.1–P.10 tragen je zwei bis vier interne {plant}-Marker, die Textsegmente an Pflanzenteilgrenzen ausrichten. P.11 ist ein markierloser Abschlusskolophon. P.6 endet mit internem Abschnittskolophon okar.chdy={plant}. Kein {plant}-Marker in Paragraphenanfangsposition."
+    "layoutStructure": "Elf Paragraphen umschließen die Illustration. P.1–P.10 tragen je zwei bis vier interne {plant}-Marker, die Textsegmente an Pflanzenteilgrenzen ausrichten. P.11 ist eine markerlose Schlusszeile. P.6 endet mit einem internen Abschnittsende okar.chdy={plant}. Kein {plant}-Marker in Paragraphenanfangsposition."
   },
   "archive": {
     "rules": {

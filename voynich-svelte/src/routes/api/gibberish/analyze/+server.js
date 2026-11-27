@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib';
-import { analyzeWord } from '$lib/components/sections/home/gibberish.utils.js';
+import { LEXICON } from '$lib/components/sections/archive/model.js';
+import { analyzeWord } from '$lib/components/sections/archive/gibberish.utils.js';
 import { version } from '../../../../../package.json';
 
 export function GET({ url }) {

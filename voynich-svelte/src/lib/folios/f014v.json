@@ -58,7 +58,7 @@
       "flosFructus": "Spiralförmig eingerollte Farnwedel-Fiddelköpfe (Jungwedel/Croziers) auf kurzen Stielen; gräulich-weiß mit einzelnen blauen Punktakzenten; an den Frondenstielenden und auf seitlichen Stielen; kein Blütenorgan vorhanden.",
       "coloring": "Wedel dunkelgrün; Rhizom dunkelrot/terrakotta; Fiddelköpfe gräulich-weiß mit blauen Einzelpunkten."
     },
-    "layoutStructure": "Gesamter Text (P.1–P.9) im oberen Viertel der Seite konzentriert; Pflanzenillustration nimmt die unteren drei Viertel ein. In P.8 zwei {plant}-Marker auf gleicher Zeilenhöhe (Dreisegment-Struktur: Diagnose · Brücke · Prognose); P.9 mit medialem {plant}-Marker vor dchckhy= (Kolophon-Abschluss). Kein Text auf Stängel-, Blatt- oder Rhizomhöhe."
+    "layoutStructure": "Gesamter Text (P.1–P.9) im oberen Viertel der Seite konzentriert; Pflanzenillustration nimmt die unteren drei Viertel ein. In P.8 zwei {plant}-Marker auf gleicher Zeilenhöhe (Dreisegment-Struktur); P.9 mit medialem {plant}-Marker vor dchckhy= (Absatzabschluss). Kein Text auf Stängel-, Blatt- oder Rhizomhöhe."
   },
   "archive": {
     "rules": {
@@ -67,7 +67,8 @@
       "R25": "P.6: dy·dy·dy (×3, absoluter Superlativ der Genitivkette; H/C/F/U 4/4 einig). P.7: dy·dy (×2, Emphase; H/C/F/U 4/4 einig)."
     },
     "signals": "dam (Blut-Triade P.8: dol·dair·dam); dchckhy= (Intensiv-Diagnosekolophon P.9); Dreisegment-Abschluss P.8–P.9; dy×3 P.6 + dy×2 P.7; RADIX textfrei (dunkelrot, breites Rhizom mit fingerartigen Ausläufern)",
-    "pharmacology": "Anthelminthikum (Wurmmittel); das Rhizom von Farnpflanzen der Dryopteris-Gruppe enthält phloroglucinolhaltige Wirkstoffe mit parasitizidem Potenzial und war in mittelalterlichen Pharmakopöen als Mittel gegen Darmparasiten geführt"
+    "pharmacology": "Anthelminthikum (Wurmmittel); das Rhizom von Farnpflanzen der Dryopteris-Gruppe enthält phloroglucinolhaltige Wirkstoffe mit parasitizidem Potenzial und war in mittelalterlichen Pharmakopöen als Mittel gegen Darmparasiten geführt",
+    "layout": "P.8: Diagnose · Brücke · Prognose."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q02/f014v_tr.txt",

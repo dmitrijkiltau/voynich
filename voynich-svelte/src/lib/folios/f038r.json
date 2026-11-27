@@ -65,7 +65,7 @@
         "yellow"
       ]
     },
-    "layoutStructure": "Sechs Absatzzeilen (P.1–P.6), jede durch einen {plant}-Marker in ein linkes und ein rechtes Textsegment geteilt; P.1–P.5 schließen mit Zeilenende (-), P.6 mit Kolophon-Marker (=).",
+    "layoutStructure": "Sechs Absatzzeilen (P.1–P.6), jede durch einen {plant}-Marker in ein linkes und ein rechtes Textsegment geteilt; P.1–P.5 schließen mit Zeilenende (-), P.6 mit Abschlussmarker (=).",
     "hasRedStructure": false
   },
   "archive": {

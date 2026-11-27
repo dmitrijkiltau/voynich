@@ -1,5 +1,6 @@
 <script>
-	import { STATS, RULES } from '$lib';
+	import { RULES } from '$lib/components/sections/archive/model.js';
+	import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
 	import Button from '$lib/components/Button.svelte';
 	import ChipsSection from '$lib/components/ChipsSection.svelte';
 	import RuleCard from './RuleCard.svelte';
@@ -29,7 +30,7 @@
 	<div class="section-inner wide">
 		<h2>{C.title}</h2>
 
-		<p>{@html C.introHtml(RULES.length, STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
+		<p>{@html C.introHtml(RULES.length, MODEL_STATS.validatedRules, RULES.filter(r => r.confidenceStars === 5).length)}</p>
 
 		<div class="rules-filter hidden-print">
 			<ChipsSection label="Korpus">

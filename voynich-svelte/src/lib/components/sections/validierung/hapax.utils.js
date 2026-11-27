@@ -25,8 +25,8 @@
  */
 
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
-import { createRng, tokenize } from '../home/gibberish.utils.js';
-import { FOLIO_IDS } from '../lexicon/lexicon.meta.js';
+import { createRng, tokenize } from '$lib/components/sections/validierung/random-text.utils.js';
+import { FOLIO_IDS } from '$lib/folio-index.js';
 import { RELEASE_RUN } from './validation.data.js';
 
 const _folioModules = /** @type {Record<string, any>} */ (

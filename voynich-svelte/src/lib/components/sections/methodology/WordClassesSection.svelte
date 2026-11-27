@@ -6,7 +6,7 @@
 	import RuleButton from '$lib/components/RuleButton.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { wordClassesContent } from './word-classes.content.js';
-	import { LEXICON } from '$lib';
+	import { LEXICON } from '$lib/components/sections/archive/model.js';
 
 	const C = $derived(wordClassesContent(getLocale()));
 

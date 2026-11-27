@@ -69,7 +69,7 @@
         "tan"
       ]
     },
-    "layoutStructure": "P.1–P.3 bilden drei kopfzeilige Textzeilen oberhalb der Illustration (P.3 mit Kolophon-`=`, ohne {plant}); P.4–P.11 laufen rechts neben der Pflanze, der {plant}-Marker tritt in P.4/P.5/P.6/P.8/P.9/P.10/P.11 auf absteigenden Bildhöhen auf; P.7 schließt mit Kolophon-`=`, P.11 terminal mit `daiin={plant}`.",
+    "layoutStructure": "P.1–P.3 bilden drei kopfzeilige Textzeilen oberhalb der Illustration (P.3 mit Abschlussmarker `=`, ohne {plant}); P.4–P.11 laufen rechts neben der Pflanze, der {plant}-Marker tritt in P.4/P.5/P.6/P.8/P.9/P.10/P.11 auf absteigenden Bildhöhen auf; P.7 schließt mit Abschlussmarker `=`, P.11 terminal mit `daiin={plant}`.",
     "hasRedStructure": true,
     "textFreeZones": [
       "radix"

@@ -1,4 +1,4 @@
-import { LEXICON, RULES } from '$lib/index.js';
+import { LEXICON, RULES } from '$lib/components/sections/archive/model.js';
 import { error } from '@sveltejs/kit';
 import { getLexiconRules } from '$lib/components/sections/lexicon/lexicon.data.js';
 import { buildEvidenceRows, ruleRefs } from '$lib/components/sections/grammar/grammar.meta.js';

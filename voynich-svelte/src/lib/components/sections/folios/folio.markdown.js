@@ -1,7 +1,6 @@
 import { FOLIO_PAGES } from './folio.data.js';
 import { ST_LABEL } from './folio-register.data.js';
 import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote } from '$lib/eva-utils.js';
-import { computeFolioReadability } from '$lib/lexicon-lookup.js';
 import { MORPH_LABELS } from './folio-register.data.js';
 import { pick } from '$lib/i18n/messages.js';
 
@@ -38,40 +37,12 @@ export function expandFolioSlug(slug) {
 }
 
 /**
- * Fields of the archived model, as their own closing section.
- * @param {any} data folio JSON
- * @param {any} archive the folio's archive object (buildFolioArchive)
- * @returns {string[]}
- */
-function archiveLines(data, archive) {
-  const lines = ['', '---', '', '## Archiviertes Modell (Hebräisches Lesemodell)', '',
-    '> Nicht gestützt: Das Modell hat die Kontrolltests nicht bestanden. Diese Angaben sind kein Beleg.', ''];
-  const readability = computeFolioReadability(data);
-  if (readability) {
-    lines.push(`- **Lesbarkeit:** ${readability.pct} % (${readability.known}/${readability.total} Tokens)`);
-  }
-  if (archive.contentLabel) lines.push(`- **Bezeichnung:** ${archive.contentLabel}`);
-  if (archive.petersenRef) lines.push(`- **Petersen:** ${archive.petersenRef}`);
-  if (archive.taxonNote) lines.push(`- **Alternative Bestimmung:** ${archive.taxonNote}`);
-  if (archive.signals) lines.push('', `**Signale:** ${archive.signals}`);
-  if (archive.pharmacology) lines.push('', `**Pharmakologie:** ${archive.pharmacology}`);
-  if (archive.rules) {
-    lines.push('', '**Regeln:**');
-    for (const [id, note] of Object.entries(archive.rules)) lines.push(`- **${id}:** ${note}`);
-  }
-  if (archive.layout) lines.push('', `**Layout:** ${archive.layout}`);
-  if (archive.r60) {
-    lines.push('', `**R60:** ${archive.r60.applicable ? 'aktiv' : 'nicht aktiv'}; ${archive.r60.note}`);
-  }
-  return lines;
-}
-
-/**
  * @param {string} folioId
  * @param {any} data folio JSON
- * @param {any} [archive] the folio's archive object; the archived model is left out without it
+ * @param {string[]} [appendix] closing lines, used for the archived model's section
+ *   (archive/folio-archive.js); the archived model is left out without them
  */
-export function generateFolioMarkdown(folioId, data, archive = null) {
+export function generateFolioMarkdown(folioId, data, appendix = []) {
   const quire = findQuire(folioId, FOLIO_PAGES);
   const tr = quire ? trUrl(folioId, quire.q) : null;
   const lines = [];
@@ -157,7 +128,7 @@ export function generateFolioMarkdown(folioId, data, archive = null) {
     }
   }
 
-  if (archive) lines.push(...archiveLines(data, archive));
+  lines.push(...appendix);
 
   return lines.join('\n');
 }

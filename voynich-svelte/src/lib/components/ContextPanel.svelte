@@ -1,6 +1,5 @@
 <script>
 	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import LexiconDetail from '$lib/components/LexiconDetail.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 </script>
@@ -17,7 +16,10 @@
 
 	<div class="panel-body">
 		{#if contextPanel.type === 'lexicon' && contextPanel.data}
-			<LexiconDetail entry={contextPanel.data} onNavigate={() => contextPanel.close()} />
+			<!-- Opened from archived content only, so the lexicon card is loaded on demand. -->
+			{#await import('$lib/components/LexiconDetail.svelte') then { default: LexiconDetail }}
+				<LexiconDetail entry={contextPanel.data} onNavigate={() => contextPanel.close()} />
+			{/await}
 
 		{:else}
 			<div class="panel-empty">

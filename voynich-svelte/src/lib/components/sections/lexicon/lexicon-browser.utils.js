@@ -1,4 +1,4 @@
-import { STEM_WORDS, LEXICON_DERIVED, RULES } from '$lib';
+import { STEM_WORDS, LEXICON_DERIVED, RULES } from '$lib/components/sections/archive/model.js';
 import { LEXICON_ALIASES, getLexiconRules } from './lexicon.data.js';
 import { GRAMMAR_PREFIXES_DISPLAY, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
 import { compareRuleIds } from '$lib/eva-utils.js';

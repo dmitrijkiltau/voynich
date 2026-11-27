@@ -102,14 +102,15 @@
         "red"
       ]
     },
-    "layoutStructure": "2 Textblöcke, 13 EVA-Paragraphen (P.1–P.13). P.4 endet cthy={plant} (Kolophon-Abschluss Block 1). P.13 endet cthey={plant} (Kolophon-Abschluss Block 2). {plant}-Marker: 13 Belege (je 1× pro Paragraph, teils zeilenmittig). P.2 weist eine Sonderstruktur auf: chaiin-{plant}!s-{plant}choraiin: zwei unmittelbar aufeinanderfolgende {plant}-Marker auf gleicher Zeilenhöhe (Diagnose chaiin – Brücke !s – Prognose choraiin)."
+    "layoutStructure": "2 Textblöcke, 13 EVA-Paragraphen (P.1–P.13). P.4 endet cthy={plant} (Abschluss Block 1). P.13 endet cthey={plant} (Abschluss Block 2). {plant}-Marker: 13 Belege (je 1× pro Paragraph, teils zeilenmittig). P.2 weist eine Sonderstruktur auf: chaiin-{plant}!s-{plant}choraiin: zwei unmittelbar aufeinanderfolgende {plant}-Marker auf gleicher Zeilenhöhe."
   },
   "archive": {
     "rules": {
       "R16": "Stängel-/Ast-Verlauf teilt Textblöcke parallel (Typ 1)."
     },
     "signals": "shol·chaiin (R18, Diagnosepaar, abwägende Prognose; shol 3×, chaiin 4×, R43 erfüllt)",
-    "pharmacology": "Calluna/Erica wird seit der Antike als diuretisches, antiseptisches und Atemwegsmittel verwendet. Mittelalterliche Heilkräuterbücher nennen Heide-Extrakte gegen Harnsteinleiden, Lungenentzündung und Fieber. Semantisch vereinbar mit chor (Pupille/Atemweg-Öffnung), choraiin (Augenheilung), chaiin (Leben) sowie dem Scheol-Gegenpol-Muster."
+    "pharmacology": "Calluna/Erica wird seit der Antike als diuretisches, antiseptisches und Atemwegsmittel verwendet. Mittelalterliche Heilkräuterbücher nennen Heide-Extrakte gegen Harnsteinleiden, Lungenentzündung und Fieber. Semantisch vereinbar mit chor (Pupille/Atemweg-Öffnung), choraiin (Augenheilung), chaiin (Leben) sowie dem Scheol-Gegenpol-Muster.",
+    "layout": "P.2: Diagnose chaiin – Brücke !s – Prognose choraiin."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f004r_tr.txt",

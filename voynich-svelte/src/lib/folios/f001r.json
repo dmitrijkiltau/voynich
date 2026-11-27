@@ -56,7 +56,7 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "illustrationType": "Reiner Prosatext ohne Kräuterbild; Haskama-Typ: vier Absätze (P1–P4) mit rechtsbündigen Titeln (T1–T4) und roten Großinitialen &252/&253 (P2/P3)",
+    "illustrationType": "Reiner Prosatext ohne Kräuterbild: vier Absätze (P1–P4) mit rechtsbündigen Titeln (T1–T4) und roten Großinitialen &252/&253 (P2/P3)",
     "hasPlantMarker": false,
     "hasRedStructure": false,
     "textFreeZones": [],
@@ -65,7 +65,7 @@
   },
   "archive": {
     "signals": "qo-: 0 Belege; 10/10 Sprache-A-Anker; 4 Absätze mit Titeln T1–T4; rote Großinitialen (Funktion offen); Erased Key (Jim Reeds, 1994); ★★★★ auf Strukturbefunden (R2-ext: 260 Token, Ankerverteilung, Absatzstruktur)",
-    "layout": "Jeder Absatz endet mit dem Kolophon-Marker '=' (R11)."
+    "layout": "Jeder Absatz endet mit dem Kolophon-Marker '=' (R11). Texttyp: Haskama."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q01/f001v_tr.txt",

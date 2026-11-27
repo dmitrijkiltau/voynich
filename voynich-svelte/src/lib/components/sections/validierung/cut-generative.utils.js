@@ -72,7 +72,7 @@
  * formalized, searching more would overclaim rule coverage.
  */
 
-import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '../home/gibberish.utils.js';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/archive/gibberish.utils.js';
 import { transliterateToken } from '../methodology/mapping.utils.js';
 import { GRAMMAR_PREFIXES } from '../grammar/grammar.data.js';
 

@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { MAPPING, PREFIXES } from '$lib';
+import { MAPPING, PREFIXES } from '$lib/components/sections/archive/model.js';
 import { version } from '../../../../package.json';
 
 const ALEF_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];

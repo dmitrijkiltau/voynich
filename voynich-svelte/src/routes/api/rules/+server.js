@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { RULES } from '$lib';
+import { RULES } from '$lib/components/sections/archive/model.js';
 import { version } from '../../../../package.json';
 
 /** @param {URL} url */

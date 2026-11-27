@@ -6,7 +6,7 @@
  * Cycle-safe: nothing in index.js' import graph imports this module — its only lib
  * consumers (folio.markdown.js, ConsensusOverlay.svelte) are reached from routes only.
  */
-import { LEXICON } from './index.js';
+import { LEXICON } from './components/sections/archive/model.js';
 import { LEXICON_ALIASES, getLexiconKind } from './components/sections/lexicon/lexicon.data.js';
 import { PREFIXES } from './components/sections/methodology/mapping.data.js';
 import { deriveParagraphInfo } from './eva-utils.js';

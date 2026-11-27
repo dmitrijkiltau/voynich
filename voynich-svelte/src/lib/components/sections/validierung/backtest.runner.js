@@ -21,7 +21,7 @@
  */
 
 import { deriveParagraphInfo, folioSlug } from '$lib/eva-utils.js';
-import { FOLIO_LANG } from '../lexicon/lexicon.meta.js';
+import { FOLIO_LANG } from '$lib/folio-index.js';
 
 /**
  * @typedef {{

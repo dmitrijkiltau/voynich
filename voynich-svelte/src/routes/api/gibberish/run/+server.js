@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib';
-import { createRng, generateHapax, analyzeWord, computeRunStats, computeGraphemeEntropy, computeConditionalEntropy, computeWordEntropy } from '$lib/components/sections/home/gibberish.utils.js';
+import { LEXICON } from '$lib/components/sections/archive/model.js';
+import { createRng, generateHapax } from '$lib/components/sections/validierung/random-text.utils.js';
+import { analyzeWord, computeRunStats, computeGraphemeEntropy, computeConditionalEntropy, computeWordEntropy } from '$lib/components/sections/archive/gibberish.utils.js';
 import { version } from '../../../../../package.json';
 
 const MIN_WORDS = 10;

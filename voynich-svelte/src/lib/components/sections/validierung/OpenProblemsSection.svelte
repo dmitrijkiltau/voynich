@@ -11,9 +11,14 @@
 	/**
 	 * `scope` picks the list: findings about the manuscript (validation page) or
 	 * the problems of the archived Hebrew reading model (archive page).
-	 * @type {{ scope?: 'manuscript'|'archive', onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }}
+	 * The archive passes `resolve` (resolveModelProblem), which fills the model's figures.
+	 * @type {{
+	 *   scope?: 'manuscript'|'archive',
+	 *   resolve?: typeof resolveOpenProblem,
+	 *   onStatus?: (status: import('./validation.data.js').ValidationStatus) => void,
+	 * }}
 	 */
-	let { scope = 'manuscript', onStatus } = $props();
+	let { scope = 'manuscript', resolve = resolveOpenProblem, onStatus } = $props();
 
 	const archived = $derived(scope === 'archive');
 	const items = $derived(archived ? ARCHIVED_PROBLEMS : MANUSCRIPT_PROBLEMS);
@@ -90,7 +95,7 @@
 
 		<div class="problem-list">
 			{#each visibleProblems as problem (problem.id)}
-				{@const p = resolveOpenProblem(problem, locale)}
+				{@const p = resolve(problem, locale)}
 				{@const hypothesis = p.hypothesis}
 				<div class="problem-card" class:moratorium={p.status === 'moratorium'} class:is-closed={!openState[p.id]}>
 					<button class="problem-header" onclick={() => toggle(p.id)} aria-expanded={openState[p.id]}>

@@ -66,7 +66,7 @@
         "tan"
       ]
     },
-    "layoutStructure": "P.1–P.3 bilden den oberen Textblock (P.3 mit Kolophon-`=`); P.4–P.8 laufen mit medialen {plant}-Markern segmentiert um die Illustration (P.8 terminal mit {plant}); P.9 bildet die kurze Schlusszeile mit Kolophon-`=`.",
+    "layoutStructure": "P.1–P.3 bilden den oberen Textblock (P.3 mit Abschlussmarker `=`); P.4–P.8 laufen mit medialen {plant}-Markern segmentiert um die Illustration (P.8 terminal mit {plant}); P.9 bildet die kurze Schlusszeile mit Abschlussmarker `=`.",
     "hasRedStructure": false,
     "textFreeZones": [
       "radix"

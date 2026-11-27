@@ -1,4 +1,5 @@
-import { STATS, getStats, resolveOpenProblem, MAPPING, PREFIXES, RULES } from '$lib';
+import { MAPPING, PREFIXES, RULES } from '$lib/components/sections/archive/model.js';
+import { MODEL_STATS, getModelStats, resolveModelProblem } from '$lib/components/sections/archive/model-stats.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '../grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS, localizedTest } from '../validierung/backtest.data.js';
 import { runChecks, deriveBacktestStats } from '../validierung/backtest.runner.js';
@@ -64,12 +65,12 @@ export function buildArchiveDocumentData(locale = 'de') {
   const sheol = _positionProfile('sheol'), shol = _positionProfile('shol');
 
   return {
-    version: STATS.version,
-    date: getStats(locale).date,
-    foliosAll: STATS.foliosAll,
-    lexiconCount: STATS.lexicon,
-    lexiconAll: STATS.lexiconAll,
-    lexiconHapax: STATS.lexiconHapax,
+    version: MODEL_STATS.version,
+    date: getModelStats(locale).date,
+    foliosAll: MODEL_STATS.foliosAll,
+    lexiconCount: MODEL_STATS.lexicon,
+    lexiconAll: MODEL_STATS.lexiconAll,
+    lexiconHapax: MODEL_STATS.lexiconHapax,
     backtestNull: releaseBacktestNull(),
     controlMargin: THRESHOLDS.controlMargin,
     sheolRows: [
@@ -94,7 +95,7 @@ export function buildArchiveDocumentData(locale = 'de') {
       corpus: r.corpus || null,
     })),
     backtestStats: deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => ({ label: st.label, num: st.num })),
-    backtestTotal: STATS.backtestTotal,
+    backtestTotal: MODEL_STATS.backtestTotal,
     numI: _numI, pctI: _pctI,
     numII: _numII, pctII: _pctII,
     tested: TESTED.map(t => localizedTest(t, locale)).map(t => ({
@@ -139,7 +140,7 @@ export function buildArchiveDocumentData(locale = 'de') {
     confidenceScale: CONFIDENCE_SCALE,
     anchorFolios: ANCHOR_FOLIOS,
     // The archived model's problems; those about the manuscript are in the system document.
-    openProblems: ARCHIVED_PROBLEMS.map(op => resolveOpenProblem(op, locale)).map(p => ({
+    openProblems: ARCHIVED_PROBLEMS.map(op => resolveModelProblem(op, locale)).map(p => ({
       ...p,
       severity: severityLabels[p.severity] ?? p.severity,
       status: statusLabels[p.status] ?? p.status,

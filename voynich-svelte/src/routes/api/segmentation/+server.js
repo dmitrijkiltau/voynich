@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import {
-	compareToGrammar, salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
+	salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 } from '$lib/components/sections/validierung/segmentation.utils.js';
 import { wordCounts, boundaryTags, getSegmentationCandidates, getNormalizedWordCounts } from '$lib/components/sections/validierung/segmentation.cache.js';
 import { version } from '../../../../package.json';
@@ -47,7 +47,7 @@ function parseParams(url) {
 	return { numMerges, minBranchingFactor, minSupport, minSimilarity, minStemSupport, excludeSuffixDominant, suffixDominance, normalize, detail };
 }
 
-export function GET({ url }) {
+export async function GET({ url }) {
 	const parsed = parseParams(url);
 	if (parsed instanceof Response) return parsed;
 	const {
@@ -58,8 +58,28 @@ export function GET({ url }) {
 	const counts = normalized?.counts ?? wordCounts;
 
 	const candidates = getSegmentationCandidates(numMerges, normalize);
-	const cmp = compareToGrammar(candidates, { minBranchingFactor, minSupport });
+	// The comparison with the archived model's affix table is part of the response only
+	// on request (?archive=1).
+	let comparison;
+	if (url.searchParams.get('archive') === '1') {
+		const { compareToGrammar } = await import('$lib/components/sections/archive/segmentation-grammar.js');
+		const cmp = compareToGrammar(candidates, { minBranchingFactor, minSupport });
+		comparison = {
+			matchRate: cmp.matchRate,
+			confirmedPrefixes: [...cmp.confirmedPrefixes].sort(sortByBranching),
+			confirmedSuffixes: [...cmp.confirmedSuffixes].sort(sortByBranching),
+			unconfirmedPrefixes: cmp.unconfirmedPrefixes,
+			unconfirmedSuffixes: cmp.unconfirmedSuffixes,
+			// "novel" can run into the hundreds — counts always included, full
+			// lists only on request (detail=true) to keep the default payload small.
+			novelPrefixCount: cmp.novelPrefixes.length,
+			novelSuffixCount: cmp.novelSuffixes.length,
+			novelPrefixes: detail ? [...cmp.novelPrefixes].sort(sortByBranching) : undefined,
+			novelSuffixes: detail ? [...cmp.novelSuffixes].sort(sortByBranching) : undefined,
+		};
+	}
 	const forms = salientForms(candidates, { minBranchingFactor, minSupport });
+	const salient = candidates.filter((c) => c.branchingFactor >= minBranchingFactor && c.support >= minSupport);
 	const rawProfiles = buildStemProfiles(counts, forms.prefixForms, forms.suffixForms, 2, boundaryTags);
 	const { stemProfiles, suffixCandidates } = excludeSuffixDominant
 		? filterSuffixDominantStems(rawProfiles, counts, { threshold: suffixDominance })
@@ -76,18 +96,12 @@ export function GET({ url }) {
 			suffixCandidateCount: suffixCandidates.length,
 			suffixCandidates: detail ? suffixCandidates.sort() : undefined,
 		},
-		comparison: {
-			matchRate: cmp.matchRate,
-			confirmedPrefixes: [...cmp.confirmedPrefixes].sort(sortByBranching),
-			confirmedSuffixes: [...cmp.confirmedSuffixes].sort(sortByBranching),
-			unconfirmedPrefixes: cmp.unconfirmedPrefixes,
-			unconfirmedSuffixes: cmp.unconfirmedSuffixes,
-			// "novel" can run into the hundreds — counts always included, full
-			// lists only on request (detail=true) to keep the default payload small.
-			novelPrefixCount: cmp.novelPrefixes.length,
-			novelSuffixCount: cmp.novelSuffixes.length,
-			novelPrefixes: detail ? [...cmp.novelPrefixes].sort(sortByBranching) : undefined,
-			novelSuffixes: detail ? [...cmp.novelSuffixes].sort(sortByBranching) : undefined,
+		// Salient affix candidates of the segmentation, independent of any reading model.
+		salient: {
+			prefixCount: forms.prefixForms.length,
+			suffixCount: forms.suffixForms.length,
+			prefixes: detail ? salient.filter((c) => c.position === 'prefix').sort(sortByBranching) : undefined,
+			suffixes: detail ? salient.filter((c) => c.position === 'suffix').sort(sortByBranching) : undefined,
 		},
 		clusters: clusters.map(c => ({
 			stems: c.stems,
@@ -97,6 +111,7 @@ export function GET({ url }) {
 			sharedBoundaryTags: c.sharedBoundaryTags,
 			exampleWords: c.exampleWords,
 		})),
+		...(comparison ? { comparison } : {}),
 	}, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});

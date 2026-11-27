@@ -9,9 +9,9 @@
 	import RunControls from './RunControls.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import PositionBars from './PositionBars.svelte';
-	import { TOKEN_INDEX } from '../lexicon/lexicon.meta.js';
+	import { TOKEN_INDEX } from '$lib/token-index.js';
 	import {
-		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, compareToGrammar,
+		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates,
 		salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 		dominantBoundaryTags,
 	} from './segmentation.utils.js';
@@ -23,11 +23,16 @@
 
 	/**
 	 * Default: the model-independent segmentation (/validation): salient affix
-	 * candidates, stem families and controls. With `grammar`, the archived model's
-	 * comparison of those candidates with its hand-made affix table (/archive/validation).
-	 * @type {{ grammar?: boolean, onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }}
+	 * candidates, stem families and controls. With `compare` (compareToGrammar), the
+	 * archived model's comparison of those candidates with its hand-made affix table
+	 * (/archive/validation).
+	 * @type {{
+	 *   compare?: typeof import('../archive/segmentation-grammar.js').compareToGrammar,
+	 *   onStatus?: (status: import('./validation.data.js').ValidationStatus) => void,
+	 * }}
 	 */
-	let { grammar = false, onStatus } = $props();
+	let { compare, onStatus } = $props();
+	const grammar = $derived(!!compare);
 
 	const C = $derived(segmentationContent(getLocale()));
 	/** Copy of the model-independent variant; the archive variant uses the top level. */
@@ -120,7 +125,7 @@
 
 	// Cheap re-filtering on threshold change — no retraining (see CutSection.svelte
 	// for the same expensive-run/cheap-derive split).
-	const comparison = $derived(grammar && candidates ? compareToGrammar(candidates, { minBranchingFactor, minSupport }) : null);
+	const comparison = $derived(compare && candidates ? compare(candidates, { minBranchingFactor, minSupport }) : null);
 	const salient = $derived(candidates ? candidates.filter((c) => c.branchingFactor >= minBranchingFactor && c.support >= minSupport) : []);
 	const salientPrefixes = $derived(salient.filter((c) => c.position === 'prefix'));
 	const salientSuffixes = $derived(salient.filter((c) => c.position === 'suffix'));

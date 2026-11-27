@@ -1,5 +1,6 @@
 <script>
-	import { RULES, pageKicker, pageTitle } from '$lib';
+	import { pageKicker, pageTitle } from '$lib';
+	import { RULES } from '$lib/components/sections/archive/model.js';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 	import PageShell from '$lib/components/PageShell.svelte';
 	import GrammarRulesSection from '$lib/components/sections/grammar/GrammarRulesSection.svelte';

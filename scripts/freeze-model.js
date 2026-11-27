@@ -47,7 +47,7 @@ const vite = await createServer({
 /** @type {Record<string, any>} */
 let model;
 try {
-  const lib = await vite.ssrLoadModule('/src/lib/index.js');
+  const lib = await vite.ssrLoadModule('/src/lib/components/sections/archive/model.js');
   const grammar = await vite.ssrLoadModule('/src/lib/components/sections/grammar/grammar.data.js');
   const lexiconData = await vite.ssrLoadModule('/src/lib/components/sections/lexicon/lexicon.data.js');
   const backtest = await vite.ssrLoadModule('/src/lib/components/sections/validierung/backtest.data.js');

@@ -2,18 +2,15 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { LEXICON, STATS, pageTitle } from '$lib';
+	import { STATS, pageTitle } from '$lib';
 	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
 	import ToolShell from '$lib/components/ToolShell.svelte';
 	import ToolDossier from '$lib/components/ToolDossier.svelte';
 	import ToolPager from '$lib/components/ToolPager.svelte';
 	import ValidationBoard from '$lib/components/sections/validierung/ValidationBoard.svelte';
 	import ModelComparisonSection from '$lib/components/sections/validierung/ModelComparisonSection.svelte';
-	import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
-	import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
 	import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
 	import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
-	import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
 	import WordLengthSection from '$lib/components/sections/validierung/WordLengthSection.svelte';
 	import SlotGrammarSection from '$lib/components/sections/validierung/SlotGrammarSection.svelte';
 	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
@@ -21,10 +18,8 @@
 	import HapaxSection from '$lib/components/sections/validierung/HapaxSection.svelte';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import {
-		ARCHIVED_CHECKS, CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, THRESHOLDS, backtestLevel, zipfLevel, zoneLevel,
+		ARCHIVED_CHECKS, CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, zipfLevel,
 	} from '$lib/components/sections/validierung/validation.data.js';
-	import { op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
-	import { releaseCut, releaseGibberish, gibberishHeadlineRate } from '$lib/components/sections/validierung/protocol.cache.js';
 	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 	import { MANUSCRIPT_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 	import { MODELS } from '$lib/components/sections/validierung/model-comparison.data.js';
@@ -38,10 +33,15 @@
 
 	/**
 	 * `manuscript`: the model-independent checks (/validation). `archive`: the tests
-	 * of the archived Hebrew reading model (/archive/validation).
-	 * @type {{ scope?: 'manuscript'|'archive' }}
+	 * of the archived Hebrew reading model (/archive/validation), whose overview values
+	 * and views ArchiveValidationPage passes in, so this component does not load the model.
+	 * @type {{
+	 *   scope?: 'manuscript'|'archive',
+	 *   archiveStatuses?: Record<string, () => import('$lib/components/sections/validierung/validation.data.js').ValidationStatus>,
+	 *   archiveCheck?: import('svelte').Snippet<[string, (status: import('$lib/components/sections/validierung/validation.data.js').ValidationStatus) => void]>,
+	 * }}
 	 */
-	let { scope = 'manuscript' } = $props();
+	let { scope = 'manuscript', archiveStatuses = {}, archiveCheck } = $props();
 
 	const archive = $derived(scope === 'archive');
 	const base = $derived(archive ? '/archive/validation' : '/validation');
@@ -59,9 +59,6 @@
 		'entropy': { op: 'OP3', headline: ENTROPY_CONTENT.headline[0] },
 	};
 
-	/** @param {'pass'|'warn'|'fail'} level */
-	const verdict = (level) => ({ level, label: tt(`val.status.${level}`) });
-
 	/**
 	 * Overview values before a check has run in this session: verdicts derived
 	 * from the current data files, the seeded protocol run that each check also
@@ -74,36 +71,9 @@
 			const models = MODELS.length - 1;
 			return { level: 'neutral', label: `${models}`, value: models, display: `${models}`, source: 'reference' };
 		},
-		'backwards-test': () => ({
-			...verdict(backtestLevel(STATS.backtestPctI, STATS.backtestPctII)),
-			value: STATS.backtestPctI, display: `${STATS.backtestPctI} %`, source: 'data',
-		}),
-		'cut': () => {
-			const cutRun = releaseCut(LEXICON).phase1;
-			const cut = op5Verdict(cutRun.topGapMedian, cutRun.sampleSize);
-			return {
-				...verdict(cut === 'ok' ? 'pass' : cut),
-				value: cutRun.topGapMedian, display: String(cutRun.topGapMedian), source: 'seeded',
-			};
-		},
-		'gibberish': () => {
-			// The check's verdict follows the highest rate of generator and controls.
-			const gibberishRate = gibberishHeadlineRate(releaseGibberish(LEXICON));
-			return {
-				...verdict(zoneLevel(THRESHOLDS.gibberish, gibberishRate)),
-				value: gibberishRate, display: `${gibberishRate.toFixed(1)} %`, source: 'seeded',
-			};
-		},
 		'segmentation': () => {
 			const count = getDefaultSegmentationResult().salientCount;
 			return { level: 'neutral', label: `${count}`, value: count, display: `${count}`, source: 'data' };
-		},
-		'segmentation-grammar': () => {
-			const segPct = Math.round(getDefaultSegmentationResult().comparison.matchRate * 100);
-			return {
-				...verdict(zoneLevel(THRESHOLDS.segmentation, segPct)),
-				value: segPct, display: `${segPct} %`, source: 'data',
-			};
 		},
 		'edge-check': () => {
 			const edge = Number(STATS.edgeMergeCandidates);
@@ -126,7 +96,7 @@
 	};
 
 	/** @returns {Record<string, ValidationStatus>} */
-	const initialStatuses = () => Object.fromEntries(navItems.map((item) => [item.id, STATUS_BUILDERS[item.id]?.()]).filter(([, status]) => status));
+	const initialStatuses = () => Object.fromEntries(navItems.map((item) => [item.id, (STATUS_BUILDERS[item.id] ?? archiveStatuses[item.id])?.()]).filter(([, status]) => status));
 
 	/** Results of checks run (or fetched) in this session — override the initial values. @type {Record<string, ValidationStatus>} */
 	let computed = $state({});
@@ -265,11 +235,7 @@
 
 			<div class="val-sheet">
 				{#if activeId === 'model-comparison'}<ModelComparisonSection />
-				{:else if activeId === 'backwards-test'}<BacktestSection onStatus={statusHandler('backwards-test')} />
-				{:else if activeId === 'cut'}<CutSection onStatus={statusHandler('cut')} />
-				{:else if activeId === 'gibberish'}<GibberishSection onStatus={statusHandler('gibberish')} />
 				{:else if activeId === 'segmentation'}<SegmentationSection onStatus={statusHandler('segmentation')} />
-				{:else if activeId === 'segmentation-grammar'}<SegmentationSection grammar onStatus={statusHandler('segmentation-grammar')} />
 				{:else if activeId === 'edge-check'}<EdgeCheckSection onStatus={statusHandler('edge-check')} />
 				{:else if activeId === 'slot-grammar'}<SlotGrammarSection />
 				{:else if activeId === 'word-length'}<WordLengthSection />
@@ -277,6 +243,7 @@
 				{:else if activeId === 'zipf'}<ZipfSection onStatus={statusHandler('zipf')} />
 				{:else if activeId === 'hapax'}<HapaxSection />
 				{:else if activeId === 'open-problems'}<OpenProblemsSection onStatus={statusHandler('open-problems')} />
+				{:else if archiveCheck}{@render archiveCheck(activeId, statusHandler(activeId))}
 				{/if}
 			</div>
 		</ToolDossier>

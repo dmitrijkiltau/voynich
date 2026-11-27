@@ -8,7 +8,7 @@
  */
 
 import { MAPPING } from './mapping.data.js';
-import { tokenize } from '../home/gibberish.utils.js';
+import { tokenize } from '$lib/components/sections/validierung/random-text.utils.js';
 
 const MAPPING_INDEX = new Map(MAPPING.map(m => [m.eva, m.heb]));
 

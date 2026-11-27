@@ -59,7 +59,7 @@
       "flosFructus": "Einzelne ovale Samenkapsel an der Stängelspitze mit geöffneter Stigmastruktur (rötlich-rosa); typische Mohn-Fruchtkopfform mit Blütenrest an der Basis der Kapsel; ein zweiter Seitentrieb mit Knospe ist am rechten Blattansatz sichtbar.",
       "coloring": "Blätter grün; Stängel dunkelrot; Kapsel grünlich mit rötlichem Stigmakranz und blaugrüner Kapselsphäre; Wurzelsegmente orange-beige alternierend."
     },
-    "layoutStructure": "Zweizonen-Layout: Obere Zone (P.1–P.7) als einseitiger Textblock links der Pflanze auf FLOS-/Kapselhöhe; untere Zone (P.8–P.13) als bilateraler Textblock, der den Stängel beidseitig flankiert (FOLIUM-/CAULIS-Höhe). {plant}-Marker in P.1–P.6 am Zeilenende (FLOS-Zone) und in P.8–P.13 an medialer Position (FOLIUM-Zone). P.7 als reiner Kolophon-Paragraph ohne {plant}-Marker; P.13 mit kolophon-terminalem {plant}-Marker nach ykeody=."
+    "layoutStructure": "Zweizonen-Layout: Obere Zone (P.1–P.7) als einseitiger Textblock links der Pflanze auf FLOS-/Kapselhöhe; untere Zone (P.8–P.13) als bilateraler Textblock, der den Stängel beidseitig flankiert (FOLIUM-/CAULIS-Höhe). {plant}-Marker in P.1–P.6 am Zeilenende (FLOS-Zone) und in P.8–P.13 an medialer Position (FOLIUM-Zone). P.7 als eigener Abschlussabsatz ohne {plant}-Marker; P.13 mit {plant}-Marker nach dem Abschluss ykeody=."
   },
   "archive": {
     "rules": {

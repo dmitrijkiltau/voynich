@@ -234,10 +234,17 @@ Primary data sources:
 ```text
   src/lib/folios/
   src/lib/components/sections/
-  src/lib/index.js
+  src/lib/index.js         → site-wide, model-independent data ($lib)
+  src/lib/folio-index.js   → folio ids and Currier language classes
+  src/lib/token-index.js   → token, word and paragraph indexes of the corpus
+  src/lib/components/sections/archive/model.js → lexicon, rules, mapping of the archived model (figures: model-stats.js)
 ```
 
 The UI should consume existing data structures whenever possible.
+
+## Archived model imports
+
+Model-independent pages and components never import the archived model statically (`archive/`, `lexicon/`, `grammar/`, `methodology/`, `lexicon-lookup.js`, `mapping-data.js`, backtest, CUT and rule-control modules). Behind the archive toggle, load it on demand with `lazyModule()` (`src/lib/lazy.svelte.js`) or a dynamic `import()`. `$lib` stays model-independent: do not add lexicon, rule or backtest figures to `STATS`. Seeded randomness, the glyph tokenizer and the control generators are in `validierung/random-text.utils.js`.
 
 ---
 

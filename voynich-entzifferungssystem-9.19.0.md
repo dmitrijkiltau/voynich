@@ -1,5 +1,5 @@
 # Systemdokument
-**Version 9.18.0 · November 2026**
+**Version 9.19.0 · November 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -9,7 +9,7 @@ Die Befunde hängen von keinem Lesemodell ab. Sie beschreiben Korpus und Text un
 
 ## Inhaltsangabe
 
-- Korrekturen in v9.18.0
+- Korrekturen in v9.19.0
 - 1. Modellvergleich: sechs Kennzahlen
 - 2. Entropie
 - 3. Positionsbindung der Glyphen
@@ -20,14 +20,13 @@ Die Befunde hängen von keinem Lesemodell ab. Sie beschreiben Korpus und Text un
 
 ---
 
-## Korrekturen in v9.18.0
+## Korrekturen in v9.19.0
 
-- Systemdokument und Validierungs-Export enthalten nur modellunabhängige Befunde; das hebräische Lesemodell hat im Archiv ein eigenes Systemdokument und eigene Validierungsprotokolle
-- Folioseiten zeigen Inhalte des archivierten Modells (Lexikonlesungen, Regeln, Signale) nur noch mit dem Archiv-Schalter; Folio-Markdown und /api/folio mit ?archive=1
-- API-Änderung: /api/folio ohne readability, Modellfelder nur noch im Objekt archive; /api/hapax ohne Lexikonfilter und inLexicon; /api/word-length ohne affixDepth
-- Wortlänge als Korpusvergleich neu gefasst, OP3 führt mit der zuordnungsfreien H2, Hapax-Check ohne Lexikonmarkierung
-- Suche, llms.txt, API-Dokumentation, Meta-Texte und Startseite verweisen nur noch knapp auf das Archiv
-- Fehlerbehebung: Folios ohne Bildanalyse gelten auf der Folioseite, im Markdown und in /api/folio nicht mehr als analysiert; der unbenutzte Status „übersetzt“ ist entfernt
+- API-Änderung: /api/segmentation liefert die auffälligen Kandidaten als salient; den Abgleich mit der Affixtabelle des archivierten Modells nur noch mit ?archive=1
+- Randstern-Popover zeigt Deutungen des archivierten Modells nur noch mit dem Archiv-Schalter
+- Folio-Layouttexte beschreiben Absatzende-Marker neutral statt als Kolophon; Deutungen wie Diagnose und Therapie liegen im Archiv
+- f45r und f45v gelten als transkribiert statt analysiert, weil ihre einzige Analyse Regeln des archivierten Modells waren
+- Seiten ohne Bezug zum archivierten Modell laden Lexikon, Regeln und Rückwärtstest nicht mehr
 
 ## 1. Modellvergleich: sechs Kennzahlen
 
@@ -157,11 +156,11 @@ Namenskandidat: Hapax in einem Label oder am Absatzanfang. Variantenkandidat: Ha
 
 ## 6. Bildbeschreibungen
 
-Beschreibende Befunde der Bildanalyse an 86 Folios mit Bildabgleich. Sie sind unabhängig vom Text und von jeder Lesung.
+Beschreibende Befunde der Bildanalyse an 84 Folios mit Bildabgleich. Sie sind unabhängig vom Text und von jeder Lesung.
 
 | Merkmal | Folios |
 | --- | --- |
-| Layouttyp: ohne Angabe | 34 |
+| Layouttyp: ohne Angabe | 32 |
 | Layouttyp: irregular | 22 |
 | Layouttyp: vertical | 16 |
 | Layouttyp: horizontal-multi | 8 |
@@ -223,6 +222,6 @@ _Arbeitshypothese: Ein Erzeugungsmodell muss beides leisten, die örtliche Häuf
 
 ---
 
-Systemdokument · Version 9.18.0 · November 2026
+Systemdokument · Version 9.19.0 · November 2026
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Es beschreibt Korpus und Text unabhängig von jedem Modell. Kein Modell ist bewiesen._

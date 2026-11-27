@@ -2,14 +2,18 @@
  * Derives lexicon metadata from folio transcription JSONs and backtest.data.js.
  * Uses Vite's import.meta.glob for eager loading at build/dev time.
  *
- * Exported: getLexiconMeta(eva), TOKEN_INDEX
+ * Exported: getLexiconMeta(eva), rule evidence. The model-independent token indexes
+ * live in $lib/token-index.js.
  */
 
 import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
-import { deriveParagraphInfo, tokenSigners, boundaryFlags, folioSortId, compareRuleIds } from '$lib/eva-utils.js';
-import { stripPrefixes, checkR41, classifyR41Prefix, BANK_CLUSTERS } from '../home/gibberish.utils.js';
+import { folioSortId, compareRuleIds } from '$lib/eva-utils.js';
+import { FOLIO_LANG, extFolioOrder } from '$lib/folio-index.js';
+import { PARSED_FOLIOS, TOKEN_INDEX, PARAGRAPH_POOL } from '$lib/token-index.js';
+import { BANK_CLUSTERS } from '$lib/components/sections/validierung/random-text.utils.js';
+import { stripPrefixes, checkR41, classifyR41Prefix } from '$lib/components/sections/archive/gibberish.utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions).
@@ -29,43 +33,8 @@ const _folioModules = /** @type {Record<string, any>} */ (
 	import.meta.glob('../../../folios/*.json', { eager: true })
 );
 
-/**
- * Boundary flags (see eva-utils.js's boundaryFlags()) are OR-combined across all
- * occurrences of the word within this one locus, since a word can repeat at
- * different positions within a single P.N entry.
- * @type {Record<string, ({folio: string, para: string, majority: string[], agreedCount: number, totalCount: number} & import('$lib/eva-utils.js').BoundaryFlags)[]>}
- */
-export const TOKEN_INDEX = {};
-
-/** Maps folio ID → Currier language class: 'A', 'B', or null (unclassified by Currier). */
-export const FOLIO_LANG = /** @type {Record<string, 'A' | 'B' | null>} */ ({});
-
-/**
- * Per-word tallies over every token occurrence (not deduplicated per locus like
- * TOKEN_INDEX): total count plus how many of those occurrences sit at each
- * structural boundary. Feeds WORD_INDEX.
- * @type {Record<string, { count: number } & Record<keyof import('$lib/eva-utils.js').BoundaryFlags, number>>}
- */
-const _TOKEN_TALLY = {};
-
-const BOUNDARY_FIELDS = /** @type {const} */ ([
-	'lineStart', 'lineEnd', 'lineEndPlant',
-	'phraseStart', 'phraseEnd', 'phraseEndPlant',
-	'paragraphEnd', 'paragraphEndPlant',
-]);
-
 /** Tokens that appear at two or more consecutive positions in at least one paragraph (R19 signal). */
 export const CONSECUTIVE_TOKENS = /** @type {Set<string>} */ (new Set());
-
-/**
- * Ordered per-paragraph word sequences (majority-consensus tokens, same source as
- * TOKEN_INDEX). Unlike TOKEN_INDEX (a flat, order-less bag keyed by word), this keeps
- * paragraph order intact — needed for adjacency-based rules (R19, R44) that a flat
- * token-bag sample can't see. Built during the same folio traversal as TOKEN_INDEX, so
- * no extra corpus scan.
- * @type {{ folio: string, para: string, words: string[] }[]}
- */
-export const PARAGRAPH_POOL = [];
 
 /**
  * Maps each EVA token to its most frequent immediate neighbours in the corpus.
@@ -118,17 +87,8 @@ export function detectIntensification(words) {
 	return entries;
 }
 
-for (const mod of Object.values(_folioModules)) {
-	const data = /** @type {any} */ (mod.default ?? mod);
-	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
-	if (!paragraphs) continue;
-	const folio = /** @type {string} */ (data.folio);
-
-	// languageClass is Currier's classification ("A", "B", "AB"); absent where Currier left it unclassified
-	const langClass = /** @type {string | undefined} */ (data.languageClass);
-	FOLIO_LANG[folio] = langClass === 'A' || langClass === 'AB' ? 'A' // treat AB as A for corpus split
-	                  : langClass === 'B'                        ? 'B'
-	                  :                                            null;
+for (const { data, folio, paragraphs: parsed } of PARSED_FOLIOS) {
+	const paragraphs = /** @type {Record<string, Record<string, string>>} */ (data.transcriptions.paragraphs);
 
 	/** @type {{ para: string, colophonToken: string, agreed: number, total: number }[]} */
 	const _colophonParas = [];
@@ -154,14 +114,7 @@ for (const mod of Object.values(_folioModules)) {
 	/** @type {Map<string, { opener: number, colo: number, total: number }>} R9: word → Anker-Tally */
 	const _r9Tally = new Map();
 
-	for (const [para, variants] of Object.entries(paragraphs)) {
-		const info = deriveParagraphInfo(para, variants);
-		const totalCount = Object.keys(variants).length;
-
-		if (info.tokens.length) {
-			PARAGRAPH_POOL.push({ folio, para, words: info.tokens.map(t => t.word) });
-		}
-
+	for (const { para, info } of parsed) {
 		// ── R1 (qo-Verteilung) + R2 (o-Position) per-folio tallies ──
 		// Char-level o checks are safe: no EVA digraph contains 'o'.
 		for (const tok of info.tokens) {
@@ -187,9 +140,6 @@ for (const mod of Object.values(_folioModules)) {
 				_r9Bump(/** @type {string} */ (info.tokens.at(-1)?.word), 'colo');
 			}
 		}
-
-		// Per-token signers for accurate agreedCount (not limited to eligible set).
-		const signers = tokenSigners(info, variants);
 
 		for (let i = 1; i < info.tokens.length; i++) {
 			if (info.tokens[i].word === info.tokens[i - 1].word) CONSECUTIVE_TOKENS.add(info.tokens[i].word);
@@ -247,32 +197,6 @@ for (const mod of Object.values(_folioModules)) {
 			}
 		}
 
-		const flags = boundaryFlags(info.tokens);
-		for (let i = 0; i < info.tokens.length; i++) {
-			const tally = (_TOKEN_TALLY[info.tokens[i].word] ??= /** @type {any} */ (
-				Object.fromEntries([['count', 0], ...BOUNDARY_FIELDS.map((f) => [f, 0])])
-			));
-			tally.count++;
-			for (const field of BOUNDARY_FIELDS) if (flags[i][field]) tally[field]++;
-		}
-		/** @type {Map<string, import('$lib/eva-utils.js').BoundaryFlags>} */
-		const wordFlags = new Map();
-		for (let i = 0; i < info.tokens.length; i++) {
-			const w = info.tokens[i].word;
-			const f = flags[i];
-			const acc = wordFlags.get(w);
-			wordFlags.set(w, acc ? {
-				lineStart: acc.lineStart || f.lineStart,
-				lineEnd: acc.lineEnd || f.lineEnd,
-				lineEndPlant: acc.lineEndPlant || f.lineEndPlant,
-				phraseStart: acc.phraseStart || f.phraseStart,
-				phraseEnd: acc.phraseEnd || f.phraseEnd,
-				phraseEndPlant: acc.phraseEndPlant || f.phraseEndPlant,
-				paragraphEnd: acc.paragraphEnd || f.paragraphEnd,
-				paragraphEndPlant: acc.paragraphEndPlant || f.paragraphEndPlant,
-			} : f);
-		}
-
 		// ── NEIGHBOR_INDEX: count immediate left/right neighbours ──
 		for (let i = 0; i < info.tokens.length; i++) {
 			const word = info.tokens[i].word;
@@ -284,17 +208,6 @@ for (const mod of Object.values(_folioModules)) {
 				const right = info.tokens[i + 1].word;
 				(NEIGHBOR_INDEX[word] ??= { left: {}, right: {} }).right[right] = (NEIGHBOR_INDEX[word].right[right] ?? 0) + 1;
 			}
-		}
-
-		const seenInPara = new Set();
-		for (const [i, tok] of info.tokens.entries()) {
-			if (seenInPara.has(tok.word)) continue;
-			seenInPara.add(tok.word);
-			const majority = signers[i];
-			(TOKEN_INDEX[tok.word] ??= []).push({
-				folio, para, majority, agreedCount: majority.length, totalCount,
-				.../** @type {import('$lib/eva-utils.js').BoundaryFlags} */ (wordFlags.get(tok.word)),
-			});
 		}
 	}
 
@@ -444,73 +357,6 @@ export const TOTAL_A = _totalA;
 
 /** Total number of Currier-B folio files loaded. */
 export const TOTAL_B = _totalB;
-
-// ── Word frequency index ──────────────────────────────────────────────────────
-// Counts every token occurrence (repeats within one locus included), with per-occurrence
-// boundary counters (lineStart/lineEnd, phraseStart/phraseEnd, paragraphEnd and their
-// *Plant variants; see eva-utils.js's boundaryFlags()) tallied during the folio traversal
-// above; folioCount comes from TOKEN_INDEX. Shared by /api/lexicon/frequencies and the
-// per-entry lexicon API.
-
-/** @type {Record<string, { count: number, folioCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number }>} */
-export const WORD_INDEX = {};
-
-for (const [word, occurrences] of Object.entries(TOKEN_INDEX)) {
-	const tally = _TOKEN_TALLY[word];
-	const entry = /** @type {any} */ ({ count: tally.count, folioCount: new Set(occurrences.map(o => o.folio)).size });
-	for (const field of BOUNDARY_FIELDS) entry[field] = tally[field];
-	WORD_INDEX[word] = entry;
-}
-
-// ── Folio ID list and range formatting ───────────────────────────────────────
-
-/** Extended sort key: handles multi-page suffixes (f67r1, f67r2 …) and places non-numeric IDs last. */
-function _extFolioOrder(/** @type {string} */ id) {
-	const m = folioSortId(id).match(/^f(\d+)([rv])(\d*)$/);
-	if (!m) return 999999;
-	return parseInt(m[1]) * 10000 + (m[2] === 'r' ? 0 : 5000) + parseInt(m[3] || '0');
-}
-
-/** Sorted list of all loaded folio IDs (those with transcription paragraphs). */
-export const FOLIO_IDS = /** @type {string[]} */ (
-	Object.keys(FOLIO_LANG).sort((a, b) => _extFolioOrder(a) - _extFolioOrder(b))
-);
-
-/**
- * Convert a sorted list of folio IDs into a compact range string.
- * Adjacent folio numbers (same or +1) are collapsed into "first–last".
- * A simple r+v pair of the same folio is written as "fNr/v".
- * @param {string[]} ids
- * @returns {string}
- */
-export function buildFolioRangeStr(/** @type {string[]} */ ids) {
-	if (!ids.length) return '';
-	/** @type {string[][]} */
-	const runs = [];
-	let run = [ids[0]];
-	for (let i = 1; i < ids.length; i++) {
-		const prev = ids[i - 1];
-		const curr = ids[i];
-		const pn = parseInt((folioSortId(prev).match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
-		const cn = parseInt((folioSortId(curr).match(/^f(\d+)/) ?? [])[1] ?? 'NaN');
-		if (!isNaN(pn) && !isNaN(cn) && cn <= pn + 1) {
-			run.push(curr);
-		} else {
-			runs.push(run);
-			run = [curr];
-		}
-	}
-	runs.push(run);
-	return runs.map(r => {
-		if (r.length === 1) return r[0];
-		const m0 = r[0].match(/^f(\d+)([rv])(\d*)$/);
-		const mN = r[r.length - 1].match(/^f(\d+)([rv])(\d*)$/);
-		if (r.length === 2 && m0 && mN && m0[1] === mN[1] && m0[2] === 'r' && mN[2] === 'v' && !m0[3] && !mN[3]) {
-			return `f${m0[1]}r/v`;
-		}
-		return `${r[0]}–${r[r.length - 1]}`;
-	}).join(', ');
-}
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -773,7 +619,7 @@ export function getRuleEvidenceFromFolios(ruleId) {
 			}
 		}
 	}
-	return out.sort((a, b) => _extFolioOrder(a.folio) - _extFolioOrder(b.folio));
+	return out.sort((a, b) => extFolioOrder(a.folio) - extFolioOrder(b.folio));
 }
 
 /**
@@ -829,7 +675,7 @@ export function getRuleMeta(rule) {
 		folioSet.add(fid);
 	}
 
-	const folioIds = [...folioSet].sort((a, b) => _extFolioOrder(a) - _extFolioOrder(b));
+	const folioIds = [...folioSet].sort((a, b) => extFolioOrder(a) - extFolioOrder(b));
 	return { r43: folioIds.length >= 2, folioIds, folioCount: folioIds.length };
 }
 

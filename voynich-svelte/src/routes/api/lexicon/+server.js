@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib';
+import { LEXICON } from '$lib/components/sections/archive/model.js';
 import * as LEXICON_DATA from '$lib/components/sections/lexicon/lexicon.data.js';
 import { version } from '../../../../package.json';
 

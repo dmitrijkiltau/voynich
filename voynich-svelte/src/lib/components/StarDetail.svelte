@@ -1,6 +1,6 @@
 <script>
   import Star from '$lib/components/Star.svelte';
-  import { STAR_TYPES } from '$lib/components/sections/methodology/margin-stars.data.js';
+  import { lazyModule } from '$lib/lazy.svelte.js';
   import { toStars } from '$lib';
   import { tt } from '$lib/i18n/locale.svelte.js';
 
@@ -9,8 +9,12 @@
    *
    * @typedef {Object} Props
    * @property {{ para: string, points: number, color: 'red'|'beige'|'hollow'|'dot'|'core-red-dot'|'core-beige-dot'|'core-red'|'core-beige', loop?: boolean }} star
+   * @property {boolean} [showArchive] - adds the archived model's reading of the star type
    */
-  let { star } = $props();
+  let { star, showArchive = false } = $props();
+
+  // Star functions are interpretations of the archived model: loaded behind its toggle.
+  const archiveData = lazyModule(() => import('$lib/components/sections/methodology/margin-stars.data.js'), () => showArchive);
 
   /** @type {Record<string, string>} */
   const STAR_TYPE_MESSAGE = {
@@ -42,7 +46,7 @@
     return 'Randstern';
   }
 
-  const type = $derived(STAR_TYPES.find(t => t.type === typeName(star)) ?? null);
+  const type = $derived(archiveData.current?.STAR_TYPES.find(t => t.type === typeName(star)) ?? null);
 </script>
 
 <div class="star-detail">

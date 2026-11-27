@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { FOLIO_LANG } from '$lib/components/sections/lexicon/lexicon.meta.js';
-import { createRng, generateWord } from '$lib/components/sections/home/gibberish.utils.js';
+import { FOLIO_LANG } from '$lib/folio-index.js';
+import { createRng, generateWord } from '$lib/components/sections/validierung/random-text.utils.js';
 import { FIT_MAX_RANK, zipfStats } from '$lib/components/sections/validierung/zipf.utils.js';
 import { ZIPF_REFERENCE, SOURCE_KEYS } from '$lib/components/sections/validierung/zipf.data.js';
 import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';

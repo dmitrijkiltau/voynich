@@ -12,7 +12,7 @@
  * null rates by the control margin (THRESHOLDS.controlMargin).
  */
 
-import { createRng, tokenize, trainMarkov2, generateMarkov2Word, weightedChoice } from '../home/gibberish.utils.js';
+import { createRng, tokenize, trainMarkov2, generateMarkov2Word, weightedChoice } from '$lib/components/sections/validierung/random-text.utils.js';
 import { controlVerdict } from './validation.data.js';
 
 /** @typedef {{ pred: string, type: string, length: number, exists: boolean, unigram: number, markov: number }} NullRow */

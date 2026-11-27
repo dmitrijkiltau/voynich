@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { FOLIO_LANG } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { FOLIO_LANG } from '$lib/folio-index.js';
 import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, aggregatePositions, tokenizeGlyphs } from '$lib/components/sections/lexicon/position-profile.utils.js';
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
 import { version } from '../../../../../package.json';

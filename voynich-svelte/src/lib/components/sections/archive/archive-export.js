@@ -3,7 +3,8 @@
  * validation protocols. Documentation only, not evidence. The exports about the
  * manuscript live in $lib/markdown-export.js.
  */
-import { STATS, getStats, MAPPING, PREFIXES, RULES, LEXICON, RETIRED_RULES } from '$lib';
+import { MAPPING, PREFIXES, RULES, LEXICON, RETIRED_RULES } from '$lib/components/sections/archive/model.js';
+import { MODEL_STATS, getModelStats, resolveModelProblem } from '$lib/components/sections/archive/model-stats.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '../grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS, localizedTest } from '../validierung/backtest.data.js';
 import { runChecks, deriveCheckCorpus, deriveBacktestStats } from '../validierung/backtest.runner.js';
@@ -159,9 +160,9 @@ export function generateArchiveMarkdown(locale = 'de') {
 
   // ── Title ──────────────────────────────────────────────────────
   h(1, L.title);
-  line(`**${L.subtitle(STATS.version, getStats(locale).date)}**`);
+  line(`**${L.subtitle(MODEL_STATS.version, getModelStats(locale).date)}**`);
   line();
-  line(L.languages(STATS.foliosAll));
+  line(L.languages(MODEL_STATS.foliosAll));
   line();
   line('---');
   line();
@@ -188,11 +189,11 @@ export function generateArchiveMarkdown(locale = 'de') {
   s.push(tbl([L.sumProp, L.sumValue], [
     [L.identifiedLanguage, L.mishnaHebrew],
     [L.textType, L.textTypeValue],
-    [L.analyzedFolios, STATS.foliosAll],
-    [L.confirmedWords, L.confirmedWordsValue(STATS.lexicon, STATS.lexiconAll, STATS.lexiconHapax)],
+    [L.analyzedFolios, MODEL_STATS.foliosAll],
+    [L.confirmedWords, L.confirmedWordsValue(MODEL_STATS.lexicon, MODEL_STATS.lexiconAll, MODEL_STATS.lexiconHapax)],
     [L.backtestRow, L.backtestRowValue(_numI, _pctI, _numII, _pctII, _backtestNull.typeI.markov)],
-    [L.langAAnchor, `${STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio: 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
-    [L.grammarRulesRow, `${RULES.length} (${L.grammarRulesRowValue(STATS.validatedRules, RULES.length - STATS.validatedRules)})`],
+    [L.langAAnchor, `${MODEL_STATS.foliosA}: 10/10 Sprache-A-Ankerwörter je Folio: 100 % (Quires A+B vollständig, Quire C bC1–bC4, Quire D bD1+bD2+bD3+bD4)`],
+    [L.grammarRulesRow, `${RULES.length} (${L.grammarRulesRowValue(MODEL_STATS.validatedRules, RULES.length - MODEL_STATS.validatedRules)})`],
     [L.controlRow, L.controlRowValue],
   ]));
   line();
@@ -245,7 +246,7 @@ export function generateArchiveMarkdown(locale = 'de') {
   line();
 
   // ── IV. Lexikon ────────────────────────────────────────────────
-  h(2, `IV. ${L.lexiconTitle(STATS.lexiconAll)}`);
+  h(2, `IV. ${L.lexiconTitle(MODEL_STATS.lexiconAll)}`);
   line();
   line(L.lexiconIntro);
   line();
@@ -329,10 +330,10 @@ export function generateArchiveMarkdown(locale = 'de') {
   // ── VI. Grammatikregeln ───────────────────────────────────────
   h(2, `VI. ${L.sections.rules}`);
   line();
-  const candidates = RULES.length - STATS.validatedRules;
+  const candidates = RULES.length - MODEL_STATS.validatedRules;
   const fiveStars = RULES.filter(r => r.confidenceStars === 5).length;
-  const ratio = candidates > 0 ? (STATS.validatedRules / candidates).toFixed(2).replace('.', ',') : '—';
-  line(L.rulesIntro(RULES.length, STATS.validatedRules, candidates, fiveStars, ratio));
+  const ratio = candidates > 0 ? (MODEL_STATS.validatedRules / candidates).toFixed(2).replace('.', ',') : '—';
+  line(L.rulesIntro(RULES.length, MODEL_STATS.validatedRules, candidates, fiveStars, ratio));
   line();
   for (const r of RULES) {
     h(3, L.ruleTitle(r.id));
@@ -378,7 +379,7 @@ export function generateArchiveMarkdown(locale = 'de') {
   // ── VII. Rückwärtstest ────────────────────────────────────────
   h(2, `VII. ${L.backtestTitle}`);
   line();
-  line(L.backtestIntro(STATS.backtestTotal));
+  line(L.backtestIntro(MODEL_STATS.backtestTotal));
   line();
   s.push(tbl([L.colCategory, L.colResult], deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => [st.label, st.num])));
   line();
@@ -540,7 +541,7 @@ export function generateArchiveMarkdown(locale = 'de') {
   }
 
   // ── XI. Sprache A ──────────────────────────────────────────────
-  h(2, `XI. ${L.languageATitle(STATS.foliosA)}`);
+  h(2, `XI. ${L.languageATitle(MODEL_STATS.foliosA)}`);
   line();
   line(`**${pick(CONCLUSION.verdict, locale)}** ${pick(CONCLUSION.summary, locale)} ${pick(CONCLUSION.unity, locale)}`);
   line();
@@ -671,7 +672,7 @@ export function generateArchiveMarkdown(locale = 'de') {
   line();
   line(L.openProblemsIntro);
   line();
-  for (const l of problemEntries(locale, ARCHIVED_PROBLEMS)) line(l);
+  for (const l of problemEntries(locale, ARCHIVED_PROBLEMS, resolveModelProblem)) line(l);
   // ── XV. Scheol-Verteilungsstatistik ────────────────────────────
   h(2, `XV. ${L.scheolTitle}`);
   line();
@@ -683,8 +684,8 @@ export function generateArchiveMarkdown(locale = 'de') {
   // ── Footer ─────────────────────────────────────────────────────
   line('---');
   line();
-  line(`${L.title} · Version ${STATS.version} · ${getStats(locale).date}`);
-  line(L.footerStats(STATS.lexicon, STATS.rules, getStats(locale).backtestFraction));
+  line(`${L.title} · Version ${MODEL_STATS.version} · ${getModelStats(locale).date}`);
+  line(L.footerStats(MODEL_STATS.lexicon, MODEL_STATS.rules, getModelStats(locale).backtestFraction));
   line();
   line(`_${L.docNote}_`);
 
@@ -703,7 +704,7 @@ export function generateArchiveValidationMarkdown(locale = 'de') {
   const h = (/** @type {number} */ n, /** @type {string} */ t) => s.push(`${'#'.repeat(n)} ${t}`);
 
   h(1, L.validationTitle);
-  line(`**${L.validationSubtitle(STATS.version, getStats(locale).date)}**`);
+  line(`**${L.validationSubtitle(MODEL_STATS.version, getModelStats(locale).date)}**`);
   line();
   line('---');
   line();
@@ -711,7 +712,7 @@ export function generateArchiveValidationMarkdown(locale = 'de') {
   // ── I. Rückwärtstest ──────────────────────────────────────────
   h(2, `I. ${L.backtestTitle}`);
   line();
-  line(L.backtestDescription(STATS.backtestTotal));
+  line(L.backtestDescription(MODEL_STATS.backtestTotal));
   line();
   s.push(tbl([L.colCategory, L.colResult], deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => [st.label, st.num])));
   line();
@@ -882,12 +883,12 @@ export function generateArchiveValidationMarkdown(locale = 'de') {
   line();
   line(L.openProblemsIntroShort);
   line();
-  for (const l of problemEntries(locale, ARCHIVED_PROBLEMS)) line(l);
+  for (const l of problemEntries(locale, ARCHIVED_PROBLEMS, resolveModelProblem)) line(l);
 
   // ── Footer ─────────────────────────────────────────────────────
   line('---');
   line();
-  line(L.validationFooter(STATS.version, getStats(locale).date));
+  line(L.validationFooter(MODEL_STATS.version, getModelStats(locale).date));
   line();
 
   return s.join('\n');

@@ -115,7 +115,7 @@ gekennzeichnet.
 | `GET /api/rules` · `/api/rules/:id` | Existenz, Definition und `corpus` einer Regel | B, D |
 | `GET /api/mapping` | EVA→Hebräisch inkl. Niqqud | allgemein |
 | `GET /api/backtest` | bestehende Einträge (Doppelungen vermeiden) | E |
-| `GET /api/segmentation` | korpusstatistische Gegenprobe für Affix-Kandidaten (Aggregat, kein Token-Beleg) | C, D2 |
+| `GET /api/segmentation?archive=1` | korpusstatistische Gegenprobe für Affix-Kandidaten (Aggregat, kein Token-Beleg) | C, D2 |
 | `GET /api/cut` | OP5-Kennzahlen (Seed fest 42, zitierfähig) | F |
 | `GET /api/entropy` | gespeicherte H2-Messwerte (Voynich H-Layer, WLC); die einheitengematchten OP3-Zahlen (heute im OP17-Text) stammen aus `entropy_validation/op3_entropy_test.py`, nicht aus diesem Endpunkt | F |
 | `GET /api/word-length` | OP1-Kennzahlen (gespeicherte Messwerte) | F |

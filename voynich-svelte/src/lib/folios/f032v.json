@@ -69,7 +69,7 @@
       "flosFructus": "Drei tiefblaue, trichterförmige Blüten mit je fünf spitzen Kronlappen an kurzen Seitenstielen; mehrere geschlossene Knospen entlang der zentralen Blütenähre.",
       "coloring": "Blau (Blüten), Grün (Stängel, Blätter, unterer Wurzelteil), Orange-Terrakotta (oberer Wurzelansatz)."
     },
-    "layoutStructure": "Zweiblock-Layout im oberen Seitendrittel (Block 1: P.1–P.6, Block 2: P.7–P.11); rechtsseitiger Spaltenumbruch durch die erste und dritte Blüte, die jeweils in die rechte Textspalte hineinragen; P.6 als kurze Schlusszeile mit terminalem Kolophon-{plant} trennt die beiden Blöcke; Wurzel- und Blattzone im unteren Seitendrittel vollständig textfrei."
+    "layoutStructure": "Zweiblock-Layout im oberen Seitendrittel (Block 1: P.1–P.6, Block 2: P.7–P.11); rechtsseitiger Spaltenumbruch durch die erste und dritte Blüte, die jeweils in die rechte Textspalte hineinragen; P.6 als kurze Schlusszeile mit terminalem {plant} nach dem Abschlussmarker trennt die beiden Blöcke; Wurzel- und Blattzone im unteren Seitendrittel vollständig textfrei."
   },
   "archive": {
     "rules": {

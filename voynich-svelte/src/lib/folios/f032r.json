@@ -70,7 +70,7 @@
         "tan"
       ]
     },
-    "layoutStructure": "Zweizoniger Aufbau. Oberer Block (P.1–P.5): bilateraler Text beiderseits des Hauptstängels auf Blüten- und Kronenhöhe; {plant}-Marker in P.1–P.4 jeweils medial (Diagnose links / Therapie rechts). P.5 interner Kolophon (qotchy.qokchy.daiin=) ohne {plant}-Marker. P.6 (fcho.tchey.chedy-) Brückenzeile ohne {plant}. Unterer Block (P.7–P.19): unilateral-links, vertikale Reihe kurzer Paragraphen; jeder Paragraph terminiert mit {plant} am zugehörigen Stängelknoten auf unterschiedlicher Höhe. P.19 Schlusskolophon (da!n={plant} H/C; da-r={plant} F). RADIX vollständig textfrei; FOLIA vollständig textfrei."
+    "layoutStructure": "Zweizoniger Aufbau. Oberer Block (P.1–P.5): bilateraler Text beiderseits des Hauptstängels auf Blüten- und Kronenhöhe; {plant}-Marker in P.1–P.4 jeweils medial. P.5 mit internem Abschluss (qotchy.qokchy.daiin=) ohne {plant}-Marker. P.6 (fcho.tchey.chedy-) Zwischenzeile ohne {plant}. Unterer Block (P.7–P.19): unilateral-links, vertikale Reihe kurzer Paragraphen; jeder Paragraph terminiert mit {plant} am zugehörigen Stängelknoten auf unterschiedlicher Höhe. P.19 Schlusszeile (da!n={plant} H/C; da-r={plant} F). RADIX vollständig textfrei; FOLIA vollständig textfrei."
   },
   "archive": {
     "rules": {
@@ -79,7 +79,8 @@
     },
     "signals": "schor P.4 (3/3, R43 erfüllt via f22r+f42v); ytsho P.4 (3/3, Corpus-Erstbeleg, R28); choddal P.4 (3/3, Folio-Hapax); dcheodain P.3 (3/3, Folio-Hapax); dshodar P.2 (3/3, Folio-Hapax); shykeody P.1 (3/3, Folio-Hapax); dchoty P.17 (3/3, Folio-Hapax); chokeol P.17 (3/3, Corpus-Erstbeleg); qotchy.qokchy.daiin= P.5 (Blässe-Kolophon); P.19 da!n={plant} (H/C) / da-r={plant} (F): R38-Schlussformel-Variante; Minderheitslesart P.1: fchoiin (H 1/3) vs. fchaiin (C/F 2/3); C-Problemlesung P.13: otd!o!r!ol; qotchol P.2 (H/C 2/3) vs. qotchof (F 1/3)",
     "pharmacology": "Ophthalmologikum (Pupillenerkrankung); mittelalterliche Indikation: Trübung und Schaudiagnose der Pupille (schor), Scheol-Terminus (ytsho), Blässe-Diagnosekolophon (qotchy.qokchy.daiin=).",
-    "contentLabel": "Blaublütige Augenpflanze (Pupillendiagnose und Scheol-Prognose)"
+    "contentLabel": "Blaublütige Augenpflanze (Pupillendiagnose und Scheol-Prognose)",
+    "layout": "P.1–P.4: Diagnose links / Therapie rechts. P.6 als Brückenzeile."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f032r_tr.txt",

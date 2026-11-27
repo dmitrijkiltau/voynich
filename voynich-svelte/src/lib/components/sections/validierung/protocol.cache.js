@@ -7,8 +7,9 @@
  * enriched LEXICON itself and needs these figures while it loads.
  */
 
-import { createRng, trainMarkov2, generateMarkov2Word, runProtocol, runControlProtocols } from '../home/gibberish.utils.js';
-import { TOKEN_INDEX, PARAGRAPH_POOL, WORD_INDEX } from '../lexicon/lexicon.meta.js';
+import { createRng, trainMarkov2, generateMarkov2Word } from '$lib/components/sections/validierung/random-text.utils.js';
+import { runProtocol, runControlProtocols } from '$lib/components/sections/archive/gibberish.utils.js';
+import { TOKEN_INDEX, PARAGRAPH_POOL, WORD_INDEX } from '$lib/token-index.js';
 import { RULES } from '../grammar/grammar-rules.data.js';
 import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
 import { buildSamplePool, seededSample, scoreSampledTokens } from './cut.utils.js';

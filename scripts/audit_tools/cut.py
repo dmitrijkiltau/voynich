@@ -121,7 +121,7 @@ def _median(xs):
 def load_lexicon(lexicon):
     """
     Index of a lexicon_source.load() result: {eva: entry}. Needs the enriched lexicon
-    (`candidate`/`confidenceStars` are computed at build time in src/lib/index.js);
+    (`candidate`/`confidenceStars` are computed at build time in src/lib/components/sections/archive/model.js);
     on raw=true data the score would silently differ from the app, so refuse it.
     """
     entries = lexicon['entries']
@@ -466,7 +466,7 @@ def score_sampled_tokens(tokens, index, aliases):
 # ---------------------------------------------------------------------------
 
 def create_rng(seed):
-    """mulberry32, bit-identical to createRng() in gibberish.utils.js."""
+    """mulberry32, bit-identical to createRng() in random-text.utils.js."""
     mask = 0xFFFFFFFF
     s = seed & mask
 

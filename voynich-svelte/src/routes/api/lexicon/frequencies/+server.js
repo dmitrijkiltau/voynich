@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { WORD_INDEX } from '$lib/token-index.js';
 import { deriveParagraphInfo } from '$lib/eva-utils.js';
 import { version } from '../../../../../package.json';
 

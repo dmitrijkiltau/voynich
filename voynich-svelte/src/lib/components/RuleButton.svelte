@@ -1,5 +1,5 @@
 <script>
-  import { RULES } from '$lib';
+  import { RULES } from '$lib/components/sections/archive/model.js';
   import { page } from '$app/stores';
   import Button from './Button.svelte';
   import { link, tt } from '$lib/i18n/locale.svelte.js';

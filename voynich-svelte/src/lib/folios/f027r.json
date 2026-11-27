@@ -66,7 +66,7 @@
       "flosFructus": "Zwei kleine, röhrenförmig-glockenförmige Blütenköpfe an getrennten Stielen an der Stengelspitze; Blütenenden dunkel abgesetzt.",
       "coloring": "Blätter und Stengel grün; Blütenenden dunkel (schwarz-blaugrün); Wurzeln braun-ocker; Sekundärpflanze (untere rechte Ecke) grün ohne Farbsondermarkierung."
     },
-    "layoutStructure": "Textblock P.1–P.6 oberhalb und beidseitig der oberen Pflanzenportion in zwei Spalten; Textblock P.7–P.12a und Titelzeile T.13 unterhalb des Hauptstengels. {plant}-Marker in P.1–P.9 und P.12a gliedern die Paragraphen horizontal (Diagnose · {plant} · Therapie). Wurzelzone textfrei. Sekundärpflanze (untere rechte Ecke) liegt außerhalb des Textbereichs."
+    "layoutStructure": "Textblock P.1–P.6 oberhalb und beidseitig der oberen Pflanzenportion in zwei Spalten; Textblock P.7–P.12a und Titelzeile T.13 unterhalb des Hauptstengels. {plant}-Marker in P.1–P.9 und P.12a gliedern die Paragraphen horizontal. Wurzelzone textfrei. Sekundärpflanze (untere rechte Ecke) liegt außerhalb des Textbereichs."
   },
   "archive": {
     "rules": {
@@ -75,7 +75,8 @@
       "R33": "qokey P.4 (4/4 Transkriptoren: C/F/H/U) und qotchey P.10 (4/4 Transkriptoren) belegen qo--Präfix in Sprache A, Quire D."
     },
     "signals": "ksor·shey-Formel P.1; shod P.1; Scheol-Trias P.2; chol·shy-Parallelismus P.3; qokey P.4 (R33); cphary P.5 (Sühnopfer-Formel); Kolophon P.6= und P.12a=; qotchey P.10 (R33); daiiin P.12 (chees·chos-Kontrast Kälte/Hitze); 12 Paragraphen (P.1–P.12a) + Titelzeile T.13; Indikation: Lungenentzündung, Wundbehandlung, Blutstillstand",
-    "pharmacology": "Wundbehandlung, Blutstillstand, Lungenerkrankung"
+    "pharmacology": "Wundbehandlung, Blutstillstand, Lungenerkrankung",
+    "layout": "Gliederung der Paragraphen: Diagnose · {plant} · Therapie."
   },
   "transcriptions": {
     "source": "https://voynich.nu/q04/f027r_tr.txt",

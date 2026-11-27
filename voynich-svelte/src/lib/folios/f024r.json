@@ -47,7 +47,7 @@
     "confidenceStars": 4
   },
   "iconographic": {
-    "illustrationType": "Rechtsseitig positionierte Einzelpflanze ohne Hintergrundornamentik; Titellemma T.20 am unteren linken Seitenrand unterhalb des Textblocks.",
+    "illustrationType": "Rechtsseitig positionierte Einzelpflanze ohne Hintergrundornamentik; Titelzeile T.20 am unteren linken Seitenrand unterhalb des Textblocks.",
     "hasPlantMarker": true,
     "hasRedStructure": false,
     "textFreeZones": [],
@@ -59,7 +59,7 @@
       "flosFructus": "Zwei große, radiär-sternförmige Blüten am Stängelscheitel mit zahlreichen weißen Kronblättern und gelblichem Blütenzentrum; zwischen den Blüten ein aufgeblähter Kelchbereich in mittelgrüner Färbung.",
       "coloring": "Kronblätter weiß; Blütenzentrum gelblich; Stängel und Blätter mittelgrün; Wurzeln ungefärbt (beige-weiß)."
     },
-    "layoutStructure": "Textblock unilateral-links (P.1–P.19) in der linken Seitenhälfte; Pflanzenillustration rechtsseitig vom oberen Seitenrand bis in die Seitenmitte; Titellemma T.20 unterhalb des Textblocks am unteren linken Seitenrand."
+    "layoutStructure": "Textblock unilateral-links (P.1–P.19) in der linken Seitenhälfte; Pflanzenillustration rechtsseitig vom oberen Seitenrand bis in die Seitenmitte; Titelzeile T.20 unterhalb des Textblocks am unteren linken Seitenrand."
   },
   "archive": {
     "rules": {

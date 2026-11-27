@@ -1,7 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
-	import { LEXICON, STATS, toStars } from '$lib';
-	import { freshSeed } from '../home/gibberish.utils.js';
+	import { STATS, toStars } from '$lib';
+	import { LEXICON } from '$lib/components/sections/archive/model.js';
+	import { freshSeed } from '$lib/components/sections/validierung/random-text.utils.js';
 	import { op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from './cut.utils.js';
 	import { computeRuleCoverage } from './cut-generative.utils.js';
 	import { SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';

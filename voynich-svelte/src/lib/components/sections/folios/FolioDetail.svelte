@@ -1,8 +1,8 @@
 <script>
-  import { FOLIO_PAGES, RULES } from '$lib';
+  import { FOLIO_PAGES } from '$lib';
+  import { lazyModule } from '$lib/lazy.svelte.js';
   import { groupTranscribers, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
   import ChipsSection from '../../ChipsSection.svelte';
-  import RuleButton from '../../RuleButton.svelte';
   import InfoCard from '../../InfoCard.svelte';
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
   import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
@@ -24,7 +24,9 @@
   const transcriptionUrl = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
   const analysis = $derived(folioData?.analysis ?? null);
-  const archive = $derived(folioData?.archive ?? null);
+  // The archived model is loaded only once its toggle is on.
+  const archiveUi = lazyModule(() => import('$lib/components/sections/archive/folio-archive.ui.js'), () => showArchive);
+  const archive = $derived(archiveUi.current?.buildFolioArchive(folioData, folioId) ?? null);
   const layoutText = $derived([ico?.layoutStructure, deriveTotusNote(ico?.textFreeZones)].filter(Boolean).join(' '));
 
   const paragraphs = $derived(folioData?.transcriptions?.paragraphs ?? null);
@@ -61,7 +63,9 @@
   });
 
   const folioRules = $derived(
-    folioId ? RULES.filter(r => r.folioIds?.includes(folioId)).sort((a, b) => compareRuleIds(a.id, b.id)) : []
+    archiveUi.current && folioId
+      ? archiveUi.current.RULES.filter(r => r.folioIds?.includes(folioId)).sort((a, b) => compareRuleIds(a.id, b.id))
+      : []
   );
 
   /** @param {import('$lib/eva-utils.js').TranscriberGroup} group */
@@ -192,7 +196,8 @@
     </section>
   {/if}
 
-  {#if showArchive && (archive || folioRules.length)}
+  {#if archiveUi.current && (archive || folioRules.length)}
+    {@const RuleButton = archiveUi.current.RuleButton}
     <section class="full-width stack">
       <h2 class="lbl-xs section-title">{C.sections.archive}</h2>
       <InfoCard tone="red" size="sm" dark><p>{C.archiveNote}</p></InfoCard>

@@ -1,6 +1,6 @@
-import { LEXICON } from './index.js';
-import { STEM_WORDS, LEXICON_DERIVED } from './index.js';
-import { WORD_INDEX } from './components/sections/lexicon/lexicon.meta.js';
+import { LEXICON } from './components/sections/archive/model.js';
+import { STEM_WORDS, LEXICON_DERIVED } from './components/sections/archive/model.js';
+import { WORD_INDEX } from '$lib/token-index.js';
 import { releaseGibberish } from './components/sections/validierung/protocol.cache.js';
 import { LEXICON_ALIASES } from './components/sections/lexicon/lexicon.data.js';
 import { TESTED, STATS as BACKTEST_STATS } from './components/sections/validierung/backtest.data.js';

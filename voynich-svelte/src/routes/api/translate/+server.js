@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { lookupWord, r6Prognosis } from '$lib/lexicon-lookup.js';
-import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/home/gibberish.utils.js';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/archive/gibberish.utils.js';
 import { version } from '../../../../package.json';
 
 /**

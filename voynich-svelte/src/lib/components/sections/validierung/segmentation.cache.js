@@ -5,13 +5,13 @@
  * expensive step (see segmentation.utils.js).
  */
 
-import { TOKEN_INDEX, WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
-import { createRng, trainMarkov2, generateMarkov2Word } from '../home/gibberish.utils.js';
+import { TOKEN_INDEX, WORD_INDEX } from '$lib/token-index.js';
+import { createRng, trainMarkov2, generateMarkov2Word } from '$lib/components/sections/validierung/random-text.utils.js';
 import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
 import { RELEASE_RUN } from './validation.data.js';
 import {
 	wordCountsFromTokenIndex, trainBPE, buildAffixCandidates, dominantBoundaryTags,
-	compareToGrammar, salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
+	salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
 } from './segmentation.utils.js';
 import { edgeStatsFromLines, corpusLines } from './edge-check.utils.js';
 import { buildEdgeNormalization, applyNormalization } from './edge-normalize.utils.js';
@@ -130,7 +130,7 @@ export const corpusTokenCount = [...wordCounts.values()].reduce((sum, n) => sum 
 // Mirrors /api/segmentation's own query-param defaults — the "default view" used
 // wherever a single, non-parametrized segmentation snapshot is needed (e.g. per
 // lexicon-entry enrichment).
-const DEFAULT_PARAMS = {
+export const DEFAULT_PARAMS = {
 	numMerges: 250,
 	minBranchingFactor: 5,
 	minSupport: 10,
@@ -139,16 +139,15 @@ const DEFAULT_PARAMS = {
 	suffixDominance: 0.8,
 };
 
-/** @type {{ comparison: ReturnType<typeof compareToGrammar>, clusters: ReturnType<typeof clusterStems>, salientCount: number } | null} */
+/** @type {{ clusters: ReturnType<typeof clusterStems>, salientCount: number } | null} */
 let _defaultResult = null;
 
-/** Lazily-computed, memoized default-params segmentation snapshot (comparison + clusters). */
+/** Lazily-computed, memoized default-params segmentation snapshot (clusters + salient forms). */
 export function getDefaultSegmentationResult() {
 	if (_defaultResult) return _defaultResult;
 
 	const { numMerges, minBranchingFactor, minSupport, minSimilarity, minStemSupport, suffixDominance } = DEFAULT_PARAMS;
 	const candidates = getSegmentationCandidates(numMerges);
-	const comparison = compareToGrammar(candidates, { minBranchingFactor, minSupport });
 	const forms = salientForms(candidates, { minBranchingFactor, minSupport });
 	const rawProfiles = buildStemProfiles(wordCounts, forms.prefixForms, forms.suffixForms, 2, boundaryTags);
 	const { stemProfiles } = filterSuffixDominantStems(rawProfiles, wordCounts, { threshold: suffixDominance });
@@ -156,6 +155,6 @@ export function getDefaultSegmentationResult() {
 
 	const salientCount = candidates.filter((c) => c.branchingFactor >= minBranchingFactor && c.support >= minSupport).length;
 
-	_defaultResult = { comparison, clusters, salientCount };
+	_defaultResult = { clusters, salientCount };
 	return _defaultResult;
 }

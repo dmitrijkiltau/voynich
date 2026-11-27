@@ -1,5 +1,6 @@
 <script>
-import { STATS, isConf5 } from '$lib';
+import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
+import { isConf5 } from '$lib';
 import InfoCard from '$lib/components/InfoCard.svelte';
 import Chip from '$lib/components/Chip.svelte';
 import Button from '$lib/components/Button.svelte';
@@ -19,7 +20,7 @@ import { pick } from '$lib/i18n/messages.js';
 import { translatorContent } from './translator.content.js';
 import { EXAMPLES, LOADABLE_FOLIO_GROUPS, getLocalFolioData } from './translator.data.js';
 import { toStars } from '$lib';
-import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '../home/gibberish.utils.js';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/archive/gibberish.utils.js';
 
 	const C = $derived(translatorContent(getLocale()));
 
@@ -317,7 +318,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 		<div class="tr-meta">
 			<p class="tool-intro">{@html C.intro}</p>
 			<InfoCard dark tone="gold" title={C.methodNote.title} class="tr-method-note">
-				<p style="margin:0">{@html C.methodNote.text(STATS.lexicon.toString())}</p>
+				<p style="margin:0">{@html C.methodNote.text(MODEL_STATS.lexicon.toString())}</p>
 			</InfoCard>
 		</div>
 

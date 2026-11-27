@@ -61,7 +61,7 @@
         "green"
       ]
     },
-    "layoutStructure": "23 Loci laufen als rechtsseitiger Strang neben der Pflanze; der {plant}-Marker tritt in P.1–P.6, P.8, P.10–P.12, P.14–P.16, P.19, P.19a, P.19b, P.20, P.21 medial/terminal auf absteigenden Bildhöhen auf; P.7, P.13 und P.23 schließen mit Kolophon-`=`, P.9 und P.22 mit einfachem `-` ohne {plant}. Die Wurzelzone unten bleibt textfrei.",
+    "layoutStructure": "23 Loci laufen als rechtsseitiger Strang neben der Pflanze; der {plant}-Marker tritt in P.1–P.6, P.8, P.10–P.12, P.14–P.16, P.19, P.19a, P.19b, P.20, P.21 medial/terminal auf absteigenden Bildhöhen auf; P.7, P.13 und P.23 schließen mit Abschlussmarker `=`, P.9 und P.22 mit einfachem `-` ohne {plant}. Die Wurzelzone unten bleibt textfrei.",
     "hasRedStructure": true,
     "textFreeZones": [
       "radix"

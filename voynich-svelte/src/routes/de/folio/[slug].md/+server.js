@@ -1,9 +1,8 @@
 import { getFolioData, generateFolioMarkdown, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
-import { buildFolioArchive } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { error } from '@sveltejs/kit';
 
 /** @type {import('./$types').RequestHandler} */
-export function GET({ params, url }) {
+export async function GET({ params, url }) {
 	const { slug } = params;
 	const canonicalSlug = expandFolioSlug(slug);
 	const data = getFolioData(canonicalSlug);
@@ -12,9 +11,13 @@ export function GET({ params, url }) {
 
 	const folioId = slugToFolioId(canonicalSlug);
 	// The archived model is part of the export only on request (?archive=1).
-	const archive = url.searchParams.get('archive') === '1' ? buildFolioArchive(data, folioId) : null;
+	let appendix;
+	if (url.searchParams.get('archive') === '1') {
+		const { folioArchiveLines } = await import('$lib/components/sections/archive/folio-archive.js');
+		appendix = folioArchiveLines(data, folioId);
+	}
 
-	const md = generateFolioMarkdown(folioId, data, archive);
+	const md = generateFolioMarkdown(folioId, data, appendix);
 
 	return new Response(md, {
 		headers: {

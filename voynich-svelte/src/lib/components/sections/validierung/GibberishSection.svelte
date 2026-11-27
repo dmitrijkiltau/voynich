@@ -1,7 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
-	import { LEXICON, STATS } from '$lib';
-	import { generateHapax, analyzeWord, computeRunStats, createRng, freshSeed } from '../home/gibberish.utils.js';
+	import { LEXICON } from '$lib/components/sections/archive/model.js';
+	import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
+	import { generateHapax, createRng, freshSeed } from '$lib/components/sections/validierung/random-text.utils.js';
+	import { analyzeWord, computeRunStats } from '$lib/components/sections/archive/gibberish.utils.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { fmtDate } from '$lib/i18n/messages.js';
 	import { gibberishContent } from './gibberish.content.js';
@@ -274,7 +276,7 @@
 		<div class="protocol-section">
 			<div class="protocol-head protocol-head--wrap">
 				<span class="lbl-xs protocol-title no-print">{C.protocol.title(wordCount, protocolDate)}</span>
-				<span class="lbl-xs protocol-title print-only">{C.protocol.titlePrint(STATS.version, wordCount, protocolDate)}</span>
+				<span class="lbl-xs protocol-title print-only">{C.protocol.titlePrint(MODEL_STATS.version, wordCount, protocolDate)}</span>
 			</div>
 
 			<div class="protocol-body protocol-body--spaced">
@@ -338,7 +340,7 @@
 			</ProtocolVerdict>
 			<ProtocolVerdict level={protocolStats.entropyAligned ? 'pass' : 'warn'}>
 				{#if protocolStats.entropyAligned}
-					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, STATS.rules, protocolStats.meanGraphH2, H2_MANUSCRIPT_REF)}
+					{C.protocol.verdictsEntropy.ok(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias, MODEL_STATS.rules, protocolStats.meanGraphH2, H2_MANUSCRIPT_REF)}
 				{:else}
 					{C.protocol.verdictsEntropy.warn(protocolStats.deltaH_grammatik, protocolStats.deltaH_bias)}
 				{/if}

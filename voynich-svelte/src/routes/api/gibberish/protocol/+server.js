@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib';
-import { runProtocol, runControlProtocols, analyzeWord } from '$lib/components/sections/home/gibberish.utils.js';
-import { WORD_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { LEXICON } from '$lib/components/sections/archive/model.js';
+import { runProtocol, runControlProtocols, analyzeWord } from '$lib/components/sections/archive/gibberish.utils.js';
+import { WORD_INDEX } from '$lib/token-index.js';
 import { NAIBBE_SAMPLE } from '$lib/components/sections/validierung/naibbe-sample.data.js';
 import { version } from '../../../../../package.json';
 

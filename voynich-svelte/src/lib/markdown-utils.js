@@ -30,12 +30,13 @@ export function tbl(headers, rows) {
  * Open problems as Markdown entries: heading, severity and status, finding, working hypothesis.
  * @param {'en'|'de'} locale
  * @param {import('./components/sections/validierung/open-problems.data.js').OpenProblem[]} problems
+ * @param {typeof resolveOpenProblem} [resolve] resolveModelProblem for the archived model's problems
  */
-export function problemEntries(locale, problems) {
+export function problemEntries(locale, problems, resolve = resolveOpenProblem) {
   const L = docChrome(locale);
   /** @type {{ severityShort: Record<string, string>, status: Record<string, string> }} */
   const { severityShort, status } = openProblemsContent(locale);
-  return problems.map(op => resolveOpenProblem(op, locale)).flatMap(p => [
+  return problems.map(op => resolve(op, locale)).flatMap(p => [
     `### ${L.problemTitle(p.id, p.title)}`,
     '',
     `**${L.colSeverity}:** ${severityShort[p.severity] ?? p.severity} · **${L.colStatus}:** ${status[p.status] ?? p.status}`,

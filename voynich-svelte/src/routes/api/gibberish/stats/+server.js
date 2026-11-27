@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib';
-import { computeLexiconStats } from '$lib/components/sections/home/gibberish.utils.js';
+import { LEXICON } from '$lib/components/sections/archive/model.js';
+import { computeLexiconStats } from '$lib/components/sections/archive/gibberish.utils.js';
 import { version } from '../../../../../package.json';
 
 /** Statistics over the lexicon's word types (one per entry), not over the token corpus. */

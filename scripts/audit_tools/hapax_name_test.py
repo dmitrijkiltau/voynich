@@ -54,7 +54,7 @@ MASK = 0xFFFFFFFF
 
 
 def create_rng(seed):
-    """mulberry32, bit-identical to createRng() in gibberish.utils.js (same as cut.py)."""
+    """mulberry32, bit-identical to createRng() in random-text.utils.js (same as cut.py)."""
     s = seed & MASK
 
     def imul(a, b):

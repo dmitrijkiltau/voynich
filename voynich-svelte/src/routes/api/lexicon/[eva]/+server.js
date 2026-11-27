@@ -1,10 +1,12 @@
 import { json } from '@sveltejs/kit';
-import { LEXICON, RULES } from '$lib';
+import { LEXICON, RULES } from '$lib/components/sections/archive/model.js';
 import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
 import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
 import { LEXICON_ALIASES } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { WORD_INDEX, NEIGHBOR_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
+import { WORD_INDEX } from '$lib/token-index.js';
+import { NEIGHBOR_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
 import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
+import { getDefaultGrammarComparison } from '$lib/components/sections/archive/segmentation-grammar.js';
 import { version } from '../../../../../package.json';
 
 /**
@@ -16,7 +18,8 @@ import { version } from '../../../../../package.json';
  * @param {string} eva
  */
 function segmentationInfo(eva) {
-	const { comparison, clusters } = getDefaultSegmentationResult();
+	const { clusters } = getDefaultSegmentationResult();
+	const comparison = getDefaultGrammarComparison();
 
 	/** @param {import('$lib/components/sections/validierung/segmentation.utils.js').AffixCandidate[]} list */
 	const findForm = (list) => list.find(c => c.form === eva) ?? null;

@@ -1,5 +1,5 @@
 <script>
-	import ValidationPage from '$lib/components/pages/ValidationPage.svelte';
+	import ArchiveValidationPage from '$lib/components/pages/ArchiveValidationPage.svelte';
 </script>
 
-<ValidationPage scope="archive" />
+<ArchiveValidationPage />

@@ -64,7 +64,7 @@
       "flosFructus": "Kleine Blütenköpfe am oberen Stängelende, bläulich getönt.",
       "coloring": "Grünes Laub, tan-brauner Wurzelbereich, bläulicher Ton an den Blütenköpfen."
     },
-    "layoutStructure": "Acht Absatzzeilen (P.1–P.8); P.1–P.7 je durch einen {plant}-Marker in ein linkes und ein rechtes Segment geteilt und mit Zeilenende (-) geschlossen; P.8 ohne Marker als Schlusszeile mit Kolophon (=).",
+    "layoutStructure": "Acht Absatzzeilen (P.1–P.8); P.1–P.7 je durch einen {plant}-Marker in ein linkes und ein rechtes Segment geteilt und mit Zeilenende (-) geschlossen; P.8 ohne Marker als Schlusszeile mit Abschlussmarker (=).",
     "hasRedStructure": false
   },
   "archive": {

@@ -12,7 +12,7 @@ exact tokens of an /api/cut response and compares
 
 Anything but a full match is drift: exit code 1 and the first differing tokens.
 Run it after every change to cut.utils.js, grammar.data.js (prefix/suffix lists), the
-lexicon scoring (src/lib/index.js) or cut.py, with a lexicon of the SAME app version.
+lexicon scoring (src/lib/components/sections/archive/model.js) or cut.py, with a lexicon of the SAME app version.
 
 Usage:
   python3 cut_parity.py                       # live API, 1000 tokens, seed 42

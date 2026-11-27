@@ -1,15 +1,17 @@
 <script>
   import { deriveParagraphInfo, boundaryFlags } from '$lib/eva-utils.js';
-  import { lexLookup } from '$lib/lexicon-lookup.js';
+  import { lazyModule } from '$lib/lazy.svelte.js';
   import Dialog from '$lib/components/Dialog.svelte';
   import Popover from '$lib/components/Popover.svelte';
-  import LexemPopover from '$lib/components/LexemPopover.svelte';
   import Star from '$lib/components/Star.svelte';
   import StarDetail from '$lib/components/StarDetail.svelte';
   import { tt } from '$lib/i18n/locale.svelte.js';
   import { page } from '$app/state';
 
   let { folioData = null, folioId = '', showArchive = false, onClose } = $props();
+
+  // The archived model is loaded only once its toggle is on.
+  const archiveUi = lazyModule(() => import('$lib/components/sections/archive/consensus-archive.ui.js'), () => showArchive);
 
   // ── Per-line anchors ─────────────────────────────────────────────
   // Each line row carries id="locus-<key>" (e.g. locus-P3.14). A `#locus-…` hash
@@ -107,7 +109,7 @@
           {#snippet trigger()}
             <Star star={s} />
           {/snippet}
-          <StarDetail star={s} />
+          <StarDetail star={s} {showArchive} />
         </Popover>
       {/if}
     {/snippet}
@@ -134,8 +136,9 @@
               <div class="consensus-words">
                 {#each seg as { tok }, j (j)}
                   <!-- Lexicon readings belong to the archived model: only behind its toggle. -->
-                  {@const entry = showArchive ? lexLookup(tok.word) : null}
-                  {#if entry}
+                  {@const entry = archiveUi.current?.lexLookup(tok.word) ?? null}
+                  {#if archiveUi.current && entry}
+                    {@const LexemPopover = archiveUi.current.LexemPopover}
                     <LexemPopover id="co-{p.id}-{si}-{j}" {entry}>
                       {#snippet trigger()}
                         <button type="button" class="consensus-word" class:consensus-word--hit={p.id === targetLocus && tok.word === targetWord}>

@@ -6,7 +6,7 @@
 	import RunControls from './RunControls.svelte';
 	import { corpusLines, edgeStatsFromLines, runEdgeCheck, edgeCandidateSummary, shuffledEdgeStats, edgeCounts } from './edge-check.utils.js';
 	import { edgeCheckContent } from './edge-check.content.js';
-	import { createRng } from '../home/gibberish.utils.js';
+	import { createRng } from '$lib/components/sections/validierung/random-text.utils.js';
 	import { RELEASE_RUN } from './validation.data.js';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
