@@ -383,7 +383,16 @@ The boxes come from The Voynichese Project (Apache 2.0, see `word-boxes/NOTICE.m
 python3 scripts/image_analysis/write_folio_fields.py --write
 ```
 
-Without `--write` the script only reports folios that are out of date. Coder batches are published by listing them in `CODING_BATCHES`; the batches of the agreement check wait until the run of a different model on the same pages is done.
+Without `--write` the script only reports folios that are out of date.
+
+The paint measure and its page frames (`page_frames.json`) belong to the frozen package `scripts/hypothesis_tests/image_coupling_test/`: a changed rule or frame needs a new design and run of that test.
+
+The viewer's paint layer shows one mask per measured page (`voynich-svelte/static/folios/paint/`, never edited by hand). If a measured page image or the paint measure changed, regenerate the masks (needs Pillow and numpy):
+
+```bash
+python3 scripts/image_analysis/write_paint_masks.py --write
+```
+ Coder batches are published by listing them in `CODING_BATCHES`; the batches of the agreement check wait until the run of a different model on the same pages is done.
 
 ### Archived model fields
 

@@ -199,10 +199,16 @@ export const MESSAGES = {
 	'layer.voynich': { en: 'Voynich font', de: 'Voynich-Schrift' },
 	'layer.morphology': { en: 'Plant morphology', de: 'Pflanzenmorphologie' },
 	'layer.layout': { en: 'Layout', de: 'Layout' },
+	'layer.paint': { en: 'Paint measure', de: 'Farbmessung' },
 	'layer.show': { en: 'Show layer: {layer}', de: 'Ebene einblenden: {layer}' },
 	'layer.hide': { en: 'Hide layer: {layer}', de: 'Ebene ausblenden: {layer}' },
 	'layer.noText': { en: 'No transcription data available.', de: 'Keine Transkriptionsdaten vorhanden.' },
 	'layer.noMarkers': { en: 'No plant markers on this folio.', de: 'Keine Pflanzenmarkierungen auf diesem Folio.' },
+	'layer.noPaint': { en: 'No paint measure for this page.', de: 'Für diese Seite gibt es keine Farbmessung.' },
+	'layer.paintNote': {
+		en: 'Highlighted: image points counted as green, blue or red paint. The frame marks the measured page.',
+		de: 'Hervorgehoben: Bildpunkte, die als grüne, blaue oder rote Farbe zählen. Der Rahmen zeigt die gemessene Seite.',
+	},
 	'layer.credit': {
 		en: 'Word positions: The Voynichese Project (Apache 2.0), fitted to the scans automatically.',
 		de: 'Wortpositionen: The Voynichese Project (Apache 2.0), automatisch auf die Scans eingepasst.',

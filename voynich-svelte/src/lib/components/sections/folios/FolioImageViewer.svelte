@@ -716,6 +716,9 @@
     pointer-events: auto;
   }
 
+  /* Keeps the z-order of the sheets to themselves: drawings and markers stay on top. */
+  .sheet-layer { isolation: isolate; }
+
   .overlays-layer {
     position: absolute;
     top: 0;
@@ -856,6 +859,7 @@
 
     &.layer-btn--morphology { --layer-color: var(--red); }
     &.layer-btn--layout     { --layer-color: var(--blue); }
+    &.layer-btn--paint      { --layer-color: var(--teal); }
     &.layer-btn--text,
     &.layer-btn--transcription { --layer-color: var(--green); }
     &.layer-btn--signal,

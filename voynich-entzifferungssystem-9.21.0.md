@@ -1,5 +1,5 @@
 # Systemdokument
-**Version 9.20.0 · November 2026**
+**Version 9.21.0 · November 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -9,7 +9,7 @@ Die Befunde hängen von keinem Lesemodell ab. Sie beschreiben Korpus und Text un
 
 ## Inhaltsangabe
 
-- Korrekturen in v9.20.0
+- Korrekturen in v9.21.0
 - 1. Modellvergleich: sechs Kennzahlen
 - 2. Entropie
 - 3. Positionsbindung der Glyphen
@@ -20,12 +20,11 @@ Die Befunde hängen von keinem Lesemodell ab. Sie beschreiben Korpus und Text un
 
 ---
 
-## Korrekturen in v9.20.0
+## Korrekturen in v9.21.0
 
-- Kräuterseiten der Sprachklassen A und B zeigen die gemessenen Farbanteile von Grün, Blau und Rot, gesamt und im Raster
-- API: /api/folio/:slug liefert die Farbmessung als imageAnalysis
-- Folio-Seiten legen Transkription und Voynich-Schrift als Ebenen auf den Scan, mit den Wörtern an ihrer Position und regelbarem Hintergrund; sie ersetzen das Fenster der Konsenstranskription
-- Folioregister: Mit der Maus erscheint die Vorschau beim Überfahren, ein Klick öffnet das Folio
+- Neue Farbmessung der Kräuterseiten: sie misst die ganze Pergamentseite gegen deren eigenen Pergamentton und erfasst damit auch blasse Blätter, Blau und Rot weit vollständiger
+- Neue Ebene Farbmessung auf Folio-Seiten: Sie hebt auf dem Scan die Bildpunkte hervor, die als grüne, blaue oder rote Farbe zählen, und rahmt die gemessene Seite
+- Test Bild und Text mit der neuen Farbmessung: weiter kein Zusammenhang nachweisbar (112 Seiten)
 
 ## 1. Modellvergleich: sechs Kennzahlen
 
@@ -221,6 +220,6 @@ _Arbeitshypothese: Ein Erzeugungsmodell muss beides leisten, die örtliche Häuf
 
 ---
 
-Systemdokument · Version 9.20.0 · November 2026
+Systemdokument · Version 9.21.0 · November 2026
 
 _Dieses Dokument ist ein Forschungshilfsmittel. Es beschreibt Korpus und Text unabhängig von jedem Modell. Kein Modell ist bewiesen._

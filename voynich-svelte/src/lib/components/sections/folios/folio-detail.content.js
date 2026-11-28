@@ -42,8 +42,8 @@ export const FOLIO_DETAIL_CONTENT = {
     paint: {
       title:  'Farbanteile',
       colors: { green: 'Grün', blue: 'Blau', red: 'Rot' },
-      method: 'Anteil der Bildpunkte, die nach Farbton, Sättigung und Helligkeit als grüne, blaue oder rote Farbe zählen, gemessen auf dem inneren Ausschnitt der Fotografie (80 % der Breite, 88 % der Höhe). Die 4 × 3 Felder zeigen, wo auf diesem Ausschnitt die Farbe liegt.',
-      limits: 'Das Maß erfasst Farbe und Lage, keine Formen. Braune und ockerfarbene Bemalung zählt nicht. Ein Test mit diesem Maß fand keinen Zusammenhang mit dem Wortschatz der Seiten (r = −0,045, p = 0,18).',
+      method: 'Anteil der Bildpunkte, die als grüne, blaue oder rote Farbe zählen, gemessen auf der Pergamentseite der Fotografie. Farbton und Sättigung werden gegen den Pergamentton derselben Seite bestimmt. Die 4 × 3 Felder zeigen, wo auf der Seite die Farbe liegt.',
+      limits: 'Das Maß erfasst Farbe und Lage, keine Formen. Braune und ockerfarbene Bemalung zählt nicht; sehr blasse Farbe kann fehlen, kräftiges Durchscheinen und dunkle Flecken am Rand können mitzählen. Ein Test mit diesem Maß fand keinen Zusammenhang mit dem Wortschatz der Seiten (r = −0,043, p = 0,16).',
     },
   },
   en: {
@@ -84,8 +84,8 @@ export const FOLIO_DETAIL_CONTENT = {
     paint: {
       title:  'Paint shares',
       colors: { green: 'Green', blue: 'Blue', red: 'Red' },
-      method: 'Share of image points that count as green, blue or red paint by hue, saturation and brightness, measured on the inner part of the photograph (80% of the width, 88% of the height). The 4 × 3 cells show where in that part the paint sits.',
-      limits: 'The measure sees colour and position, not shapes. Brown and ochre paint do not count. A test using this measure showed no link to the vocabulary of the pages (r = −0.045, p = 0.18).',
+      method: 'Share of image points that count as green, blue or red paint, measured on the parchment page in the photograph. Hue and saturation are judged against the parchment tone of the same page. The 4 × 3 cells show where on the page the paint sits.',
+      limits: 'The measure sees colour and position, not shapes. Brown and ochre paint do not count; very pale paint can be missed, strong show-through and dark stains at the edge can count. A test using this measure showed no link to the vocabulary of the pages (r = −0.043, p = 0.16).',
     },
   },
 };

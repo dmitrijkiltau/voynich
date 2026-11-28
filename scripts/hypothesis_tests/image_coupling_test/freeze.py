@@ -5,8 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import data as D
 
-FILES = ['DESIGN.md', 'GATE.md', 'coupling.py', 'data.py', 'run_test.py', 'image_features.py', 'features.json',
-         'power.json', 'power_variants.json', '../head_removal_test/head_removal.py', '../mechanism_test/mech.py',
+FILES = ['DESIGN.md', 'GATE.md', 'coupling.py', 'data.py', 'run_test.py', 'image_features.py', 'page_frames.json',
+         'features.json', 'power.json', '../head_removal_test/head_removal.py', '../mechanism_test/mech.py',
          '../../../workfiles/voynich_konsens.tsv', '../../../workfiles/voynich_folio_meta.json']
 PARAMS = {'permutations': 10000, 'seed': 20261126, 'synthetic_runs': 200, 'alpha': 0.05}
 

@@ -5,8 +5,9 @@
     python3 scripts/image_analysis/write_folio_fields.py --write    # update the folio JSONs
 
 Sources (read only):
-- `paint`: scripts/hypothesis_tests/image_coupling_test/features.json (share of green, blue and red paint per
-  page and in a grid, measured by image_features.py inside the frozen test package).
+- `paint`: scripts/hypothesis_tests/image_coupling_test/features.json (the measured page frame and the share of
+  green, blue and red paint on it, in total and in a grid, measured by image_features.py inside the frozen test
+  package).
 - `coding`: the coder batch files listed in CODING_BATCHES (scripts/AUDIT.md track A), validated with
   scripts/audit_tools/check_sheets.py. Every run is written as coded; nothing is merged or adjudicated.
 
@@ -69,6 +70,7 @@ def paint_fields():
             grid[color] = [[number(v) for v in f['grid'][start + r * cols:start + (r + 1) * cols]]
                            for r in range(rows)]
         out[name] = {
+            'frame': [number(v) for v in f['frame']],
             'share': {color: number(v) for color, v in zip(colors, f['share'])},
             'grid': grid,
             'imageSha256': f['image_sha256'],

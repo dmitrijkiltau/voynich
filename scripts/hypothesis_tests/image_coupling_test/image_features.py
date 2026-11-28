@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Paint features of page images (DESIGN.md section 4). Reads images only, never any transcription.
 
-Writes features.json: per folio the share of pixels classed as green, blue or red paint in a 4 x 3 grid over
-the inner part of the photograph (margins cut off to drop the background and neighbouring leaves).
-Parchment, brown ink, ochre paint and pale bleed-through fall below the thresholds.
+Writes features.json: per folio the share of pixels classed as green, blue or red paint on the parchment page,
+in total and in a 4 x 3 grid. The page frame of every photograph (without background, page edges and strips of
+neighbouring pages) is read from page_frames.json. Colour is judged against the parchment of the same page: the
+channels are divided by the page's median colour, then classed by hue, saturation and value. Brown ink, ochre
+paint and most bleed-through fall outside the rules.
 
     python3 image_features.py --images <folder> --meta <voynich_folio_meta.json> --out features.json
     python3 image_features.py --images <folder> --mask f002r f009v --out masks.png      # visual check
@@ -13,14 +15,19 @@ import argparse, hashlib, json, os, re
 import numpy as np
 from PIL import Image
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+FRAMES = os.path.join(HERE, 'page_frames.json')    # per folio: left, top, right, bottom as shares of the photograph
+
 COLORS = ['green', 'blue', 'red']
 ROWS, COLS = 4, 3
-CROP = (0.10, 0.06, 0.90, 0.94)          # inner part of the photograph: left, top, right, bottom
-WIDTH = 900                              # working width in pixels
-# hue in degrees, minimum saturation, value range
-RULES = {'green': ((70, 185), 0.25, (0.15, 0.85)),
-         'blue': ((190, 265), 0.22, (0.15, 0.90)),
-         'red': ((342, 14), 0.45, (0.15, 0.85))}
+WIDTH = 900                                        # working width of the page frame in pixels
+PARCHMENT = 220                                    # value the page's median colour is scaled to
+# hue in degrees [from, to), minimum saturation, all after scaling to the parchment
+RULES = {'green': ((70, 185), 0.13),
+         'blue': ((185, 260), 0.20),
+         'red': ((340, 24), 0.25)}
+VALUE = (0.12, 0.97)
+MAJORITY = 5                                       # a pixel counts if this many of its 3 x 3 neighbourhood match
 
 
 def image_path(folder, folio):
@@ -31,30 +38,48 @@ def image_path(folder, folio):
     return path if os.path.isfile(path) else None
 
 
-def masks(path):
-    """Boolean mask per colour class over the cropped, resized image, and the image itself."""
+def frames():
+    with open(FRAMES, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def majority(mask):
+    """Removes specks and closes pinholes: true where at least MAJORITY of the 3 x 3 neighbourhood is true."""
+    p = np.pad(mask.astype(np.uint8), 1)
+    h, w = p.shape
+    count = sum(p[1 + i:h - 1 + i, 1 + j:w - 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1))
+    return count >= MAJORITY
+
+
+def masks(path, frame):
+    """Boolean mask per colour class over the framed, resized page, and the page image itself."""
     im = Image.open(path).convert('RGB')
     w, h = im.size
-    im = im.crop((int(CROP[0] * w), int(CROP[1] * h), int(CROP[2] * w), int(CROP[3] * h)))
+    left, top, right, bottom = frame
+    im = im.crop((int(left * w), int(top * h), int(right * w), int(bottom * h)))
     im = im.resize((WIDTH, round(WIDTH * im.height / im.width)), Image.LANCZOS)
-    hsv = np.asarray(im.convert('HSV'), dtype=np.float32)
+    rgb = np.asarray(im, dtype=np.float64)
+    parchment = np.median(rgb.reshape(-1, 3), axis=0)
+    scaled = np.clip(rgb / parchment * PARCHMENT, 0, 255).round().astype(np.uint8)
+    hsv = np.asarray(Image.fromarray(scaled).convert('HSV'), dtype=np.float32)
     hue, sat, val = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
+    painted = (val >= VALUE[0]) & (val <= VALUE[1])
     out = {}
-    for name, ((lo, hi), s_min, (v_lo, v_hi)) in RULES.items():
-        in_hue = (hue >= lo) & (hue <= hi) if lo < hi else (hue >= lo) | (hue <= hi)
-        out[name] = in_hue & (sat >= s_min) & (val >= v_lo) & (val <= v_hi)
+    for name, ((lo, hi), s_min) in RULES.items():
+        in_hue = (hue >= lo) & (hue < hi) if lo < hi else (hue >= lo) | (hue < hi)
+        out[name] = majority(in_hue & (sat >= s_min) & painted)
     return out, im
 
 
-def features(path):
-    m, _im = masks(path)
+def features(path, frame):
+    m, _im = masks(path, frame)
     vec = []
     for c in COLORS:
         mask = m[c]
         ys = np.linspace(0, mask.shape[0], ROWS + 1).astype(int)
         xs = np.linspace(0, mask.shape[1], COLS + 1).astype(int)
         vec += [float(mask[ys[i]:ys[i + 1], xs[j]:xs[j + 1]].mean()) for i in range(ROWS) for j in range(COLS)]
-    return {'grid': vec, 'share': [float(m[c].mean()) for c in COLORS]}
+    return {'frame': frame, 'grid': vec, 'share': [float(m[c].mean()) for c in COLORS]}
 
 
 def main():
@@ -62,12 +87,13 @@ def main():
     ap.add_argument('--images', required=True)
     ap.add_argument('--meta')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--mask', nargs='*', help='folios: write a sheet of image and colour masks instead of features')
+    ap.add_argument('--mask', nargs='*', help='folios: write a sheet of page and colour masks instead of features')
     args = ap.parse_args()
+    framed = frames()
     if args.mask:
         tiles = []
         for f in args.mask:
-            m, im = masks(image_path(args.images, f))
+            m, im = masks(image_path(args.images, f), framed[f])
             paint = np.full((im.height, im.width, 3), 235, dtype=np.uint8)
             for c, rgb in zip(COLORS, ((0, 140, 60), (30, 60, 200), (200, 30, 30))):
                 paint[m[c]] = rgb
@@ -87,11 +113,14 @@ def main():
             continue
         path = image_path(args.images, f['folio'])
         if path:
+            if f['folio'] not in framed:
+                raise SystemExit(f'{f["folio"]}: no page frame')
             with open(path, 'rb') as fh:
                 sha = hashlib.sha256(fh.read()).hexdigest()
-            out[f['folio']] = dict(features(path), image_sha256=sha)
+            out[f['folio']] = dict(features(path, framed[f['folio']]), image_sha256=sha)
     with open(args.out, 'w', encoding='utf-8') as fh:
-        json.dump({'colors': COLORS, 'rows': ROWS, 'cols': COLS, 'crop': CROP, 'rules': RULES, 'folios': out}, fh, indent=1)
+        json.dump({'colors': COLORS, 'rows': ROWS, 'cols': COLS, 'width': WIDTH, 'rules': RULES, 'value': VALUE,
+                   'majority': MAJORITY, 'folios': out}, fh, indent=1)
     print(len(out), 'folios')
 
 

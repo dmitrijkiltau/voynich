@@ -34,20 +34,16 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Kräuterseiten der Sprachklassen A und B zeigen die gemessenen Farbanteile von Grün, Blau und Rot, gesamt und im Raster',
-      en: 'Herbal pages of language A and B show the measured shares of green, blue and red paint, in total and as a grid',
+      de: 'Neue Farbmessung der Kräuterseiten: sie misst die ganze Pergamentseite gegen deren eigenen Pergamentton und erfasst damit auch blasse Blätter, Blau und Rot weit vollständiger',
+      en: 'New paint measure for the herbal pages: it measures the whole parchment page against its own parchment tone and so captures pale leaves, blue and red far more completely',
     },
     {
-      de: 'API: /api/folio/:slug liefert die Farbmessung als imageAnalysis',
-      en: 'API: /api/folio/:slug returns the paint measure as imageAnalysis',
+      de: 'Neue Ebene Farbmessung auf Folio-Seiten: Sie hebt auf dem Scan die Bildpunkte hervor, die als grüne, blaue oder rote Farbe zählen, und rahmt die gemessene Seite',
+      en: 'New paint measure layer on folio pages: it highlights on the scan the image points counted as green, blue or red paint and frames the measured page',
     },
     {
-      de: 'Folio-Seiten legen Transkription und Voynich-Schrift als Ebenen auf den Scan, mit den Wörtern an ihrer Position und regelbarem Hintergrund; sie ersetzen das Fenster der Konsenstranskription',
-      en: 'Folio pages lay transcription and Voynich font over the scan as layers, with the words in their places and an adjustable background; they replace the consensus transcription window',
-    },
-    {
-      de: 'Folioregister: Mit der Maus erscheint die Vorschau beim Überfahren, ein Klick öffnet das Folio',
-      en: 'Folio register: with a mouse the preview appears on hover and a click opens the folio',
+      de: 'Test Bild und Text mit der neuen Farbmessung: weiter kein Zusammenhang nachweisbar (112 Seiten)',
+      en: 'Image and text test with the new paint measure: still no link shown (112 pages)',
     },
   ],
   date: dateLabel('de'),

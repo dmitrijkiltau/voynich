@@ -115,7 +115,7 @@ export const TEST_REGISTER = [
 	{ id: 'edge-generator', date: '2026-11-26', preregistered: true, hash: '1f44b53d', verdict: 'undecided' },
 	{ id: 'scribal-lines', date: '2026-11-26', preregistered: true, hash: '9c861c7e', verdict: 'undecided' },
 	{ id: 'local-repetition', date: '2026-11-26', preregistered: true, hash: 'c91b5f09', verdict: 'undecided' },
-	{ id: 'image-coupling', date: '2026-11-26', preregistered: true, hash: '71439a34', verdict: 'undecided' },
+	{ id: 'image-coupling', date: '2026-11-28', preregistered: true, hash: '41383024', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */

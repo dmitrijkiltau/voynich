@@ -8,6 +8,7 @@
   import Button from '$lib/components/Button.svelte';
   import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
   import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
+  import FolioPaintLayer from '$lib/components/sections/folios/FolioPaintLayer.svelte';
   import FolioTextLayer from '$lib/components/sections/folios/FolioTextLayer.svelte';
   import { hasWordBoxes } from '$lib/components/sections/folios/word-boxes.utils.js';
   import { folioImageName } from '$lib/components/sections/folios/folio.data.js';
@@ -43,9 +44,9 @@
 
   // All are session switches with the same behaviour: a choice is persisted, so
   // prev/next folio navigation keeps it, and opening a page through a switch's URL
-  // parameter (?consensus=1, ?voynich=1, ?archive=1) turns it on.
+  // parameter (?consensus=1, ?voynich=1, ?paint=1, ?archive=1) turns it on.
 
-  /** @typedef {'transcription' | 'voynich' | 'morphology' | 'archive'} ToggleId */
+  /** @typedef {'transcription' | 'voynich' | 'morphology' | 'paint' | 'archive'} ToggleId */
   /** @typedef {{ param?: string, storageKey: string, initial: boolean }} Toggle */
 
   /** @type {Record<ToggleId, Toggle>} */
@@ -53,6 +54,7 @@
     transcription: { param: 'consensus', storageKey: 'consensusOpen', initial: false },
     voynich: { param: 'voynich', storageKey: 'voynichLayer', initial: false },
     morphology: { storageKey: 'morphologyLayer', initial: true },
+    paint: { param: 'paint', storageKey: 'paintLayer', initial: false },
     // The content of the archived Hebrew reading model.
     archive: { param: 'archive', storageKey: 'archiveOpen', initial: false },
   };
@@ -105,7 +107,7 @@
     if (!on[id]) dropParam(TOGGLES[id]);
   }
 
-  /* Opacity of the sheet under the text layers, in percent; kept for the session. */
+  /* Opacity of the sheet under the text and paint layers, in percent; kept for the session. */
   const OPACITY_KEY = 'sheetOpacity';
 
   function readOpacity() {
@@ -127,12 +129,16 @@
     (data.folioData?.overlays ?? []).some(/** @param {{ type: string }} o */ o => o.type === 'morphology'),
   );
   const showText = $derived(hasText && (on.transcription || on.voynich));
+  const hasPaint = $derived(!!data.folioData?.imageAnalysis?.paint);
+  const showPaint = $derived(hasPaint && on.paint);
+  const showSheet = $derived(showText || showPaint);
 
   const layers = $derived(
     /** @type {const} */ ([
       ['transcription', hasText, 'layer.noText'],
       ['voynich', hasText, 'layer.noText'],
       ['morphology', hasMarkers, 'layer.noMarkers'],
+      ['paint', hasPaint, 'layer.noPaint'],
     ]).map(([id, available, missing]) => {
       const label = tt(`layer.${id}`);
       return {
@@ -145,15 +151,16 @@
     }),
   );
 
-  const notes = $derived(
-    showText
+  const notes = $derived([
+    ...(showText
       ? [
           tt(hasWordBoxes(data.folioId) ? 'layer.credit' : 'layer.noPositions'),
           ...(on.voynich ? [tt('font.credit')] : []),
           ...(on.transcription && on.archive ? [tt('layer.archiveNote')] : []),
         ]
-      : [],
-  );
+      : []),
+    ...(showPaint ? [tt('layer.paintNote')] : []),
+  ]);
 </script>
 
 <svelte:head>
@@ -161,16 +168,21 @@
   <meta name="description" content={tt('folio.meta.desc', { id: data.folioId })} />
 </svelte:head>
 
-{#snippet textSheet(/** @type {{ width: number, height: number }} */ imageSize)}
-  <FolioTextLayer
-    folioData={data.folioData}
-    folioId={data.folioId}
-    {imageSize}
-    transcription={on.transcription}
-    voynich={on.voynich}
-    showArchive={on.archive}
-    {opacity}
-  />
+{#snippet scanSheets(/** @type {{ width: number, height: number }} */ imageSize)}
+  {#if showPaint}
+    <FolioPaintLayer folioId={data.folioId} frame={data.folioData.imageAnalysis.paint.frame} {imageSize} {opacity} />
+  {/if}
+  {#if showText}
+    <FolioTextLayer
+      folioData={data.folioData}
+      folioId={data.folioId}
+      {imageSize}
+      transcription={on.transcription}
+      voynich={on.voynich}
+      showArchive={on.archive}
+      {opacity}
+    />
+  {/if}
 {/snippet}
 
 {#snippet sheetSettings()}
@@ -197,8 +209,8 @@
     {layers}
     onToggleLayer={id => flip(/** @type {ToggleId} */ (id))}
     {notes}
-    settings={showText ? sheetSettings : undefined}
-    sheet={showText ? textSheet : undefined}
+    settings={showSheet ? sheetSettings : undefined}
+    sheet={showSheet ? scanSheets : undefined}
   >
     <Button
       variant="ghost" size="icon" shape="square"

@@ -218,8 +218,8 @@ export const MODEL_COMPARISON_CONTENT = {
       },
       'image-coupling': {
         title: 'Bild und Text: Farbmuster und Wortschatz',
-        question: 'Teilen Kräuterseiten mit ähnlich bemalten Zeichnungen mehr Wortschatz als andere Seitenpaare, bei gleicher Sprachklasse und Hand und nach Abzug von Lage, Abstand im Manuskript und Seitenlänge? Das Bildmaß liest nur die Fotos: Anteil grüner, blauer und roter Farbe an zwölf Stellen der Seite. Trennschärfe vorab an synthetischem Text geprüft.',
-        result: 'Unentschieden: kein Zusammenhang nachweisbar. 105 Seiten, 3.043 Paare: Korrelation −0,045 (p 0,18), innerhalb dessen, was synthetischer Text mit denselben Bildern ergibt (−0,071 bis 0,067). Ein eingebauter Zusammenhang auf einem Zehntel der Wörter wäre in allen Probeläufen erkannt worden, auf einem Zwanzigstel in 73 %. Das Maß sieht Farben und ihre Lage, keine Formen; Wörter, die nur eine einzelne Pflanze benennen, kann der Test nicht finden. Kein Beleg, dass Text und Zeichnungen unverbunden sind.',
+        question: 'Teilen Kräuterseiten mit ähnlich bemalten Zeichnungen mehr Wortschatz als andere Seitenpaare, bei gleicher Sprachklasse und Hand und nach Abzug von Lage, Abstand im Manuskript und Seitenlänge? Das Bildmaß liest nur die Fotos: Anteil grüner, blauer und roter Farbe an zwölf Stellen der Pergamentseite, gemessen gegen den Pergamentton derselben Seite. Trennschärfe vorab an synthetischem Text geprüft.',
+        result: 'Unentschieden: kein Zusammenhang nachweisbar. 112 Seiten, 3.580 Paare: Korrelation −0,043 (p 0,16), innerhalb dessen, was synthetischer Text mit denselben Bildern ergibt (−0,062 bis 0,044). Ein eingebauter Zusammenhang auf einem Zehntel der Wörter wäre in allen Probeläufen erkannt worden, auf einem Zwanzigstel in 87 %. Das Maß sieht Farben und ihre Lage, keine Formen; Wörter, die nur eine einzelne Pflanze benennen, kann der Test nicht finden. Kein Beleg, dass Text und Zeichnungen unverbunden sind.',
       },
     },
     methodNote:
@@ -439,8 +439,8 @@ export const MODEL_COMPARISON_CONTENT = {
       },
       'image-coupling': {
         title: 'Image and text: paint patterns and vocabulary',
-        question: 'Do herbal pages with similarly painted drawings share more vocabulary than other page pairs, at the same language class and scribe and after removing gathering, distance in the manuscript and page length? The image measure reads the photographs only: share of green, blue and red paint at twelve places of the page. Sensitivity checked beforehand on synthetic text.',
-        result: 'Undecided: no link shown. 105 pages, 3,043 pairs: correlation −0.045 (p 0.18), within what synthetic text with the same images gives (−0.071 to 0.067). A planted link on a tenth of the words would have been detected in every trial run, on a twentieth in 73 %. The measure sees colours and their placement, not shapes; words that name a single plant only cannot be found by this test. No evidence that text and drawings are unrelated.',
+        question: 'Do herbal pages with similarly painted drawings share more vocabulary than other page pairs, at the same language class and scribe and after removing gathering, distance in the manuscript and page length? The image measure reads the photographs only: share of green, blue and red paint at twelve places of the parchment page, measured against the parchment tone of the same page. Sensitivity checked beforehand on synthetic text.',
+        result: 'Undecided: no link shown. 112 pages, 3,580 pairs: correlation −0.043 (p 0.16), within what synthetic text with the same images gives (−0.062 to 0.044). A planted link on a tenth of the words would have been detected in every trial run, on a twentieth in 87 %. The measure sees colours and their placement, not shapes; words that name a single plant only cannot be found by this test. No evidence that text and drawings are unrelated.',
       },
     },
     methodNote:
