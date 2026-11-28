@@ -1,6 +1,6 @@
 # TODO
 
-Open work, not started (decisions already taken are listed under "Decided"). Status of 2026-11-28 (version 9.21.0).
+Open work, not started (decisions already taken are listed under "Decided"). Status of 2026-11-28 (version 9.22.0).
 
 ## Decided (2026-11-24)
 
@@ -44,7 +44,7 @@ Done 2026-11-24: paths replaced by `word_order_paths.py`, scripts and reports re
 - [ ] Is the head token linked to the illustration? Needs image features of the plants (see `audit_data/image_coding/`).
 - [ ] Separate language class and hand (strong overlap of A and hand 1); needs pages with one factor changed.
 - [ ] Correction for multiple comparisons across the post-hoc findings (none of the seven runs applies one).
-- [x] `page_repetition_test/` registered on the validation page: done 2026-11-28 (register entry `page-repetition`, five figures, both locales). OP18 and the changelog do not mention it yet.
+- [x] `page_repetition_test/` registered on the validation page: done 2026-11-28 (register entry `page-repetition`, five figures, both locales); OP18 and the changelog of 9.22.0 include it.
 
 ## App
 

@@ -34,16 +34,20 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Neue Farbmessung der Kräuterseiten: sie misst die ganze Pergamentseite gegen deren eigenen Pergamentton und erfasst damit auch blasse Blätter, Blau und Rot weit vollständiger',
-      en: 'New paint measure for the herbal pages: it measures the whole parchment page against its own parchment tone and so captures pale leaves, blue and red far more completely',
+      de: 'Neue Ansicht „Kontrollierte Tests“ in der Validierung: jeder Test mit Frage, Grafiken und Ergebnis, erreichbar über Navigation, Modellvergleich und Startseite',
+      en: 'New view “Controlled tests” in the validation: each test with its question, figures and result, reachable from the navigation, the model comparison and the homepage',
     },
     {
-      de: 'Neue Ebene Farbmessung auf Folio-Seiten: Sie hebt auf dem Scan die Bildpunkte hervor, die als grüne, blaue oder rote Farbe zählen, und rahmt die gemessene Seite',
-      en: 'New paint measure layer on folio pages: it highlights on the scan the image points counted as green, blue or red paint and frames the measured page',
+      de: 'Neuer Test zur Wiederholung je Seite: Keiner von 35 fortlaufenden natürlichen Texten erreicht die direkte Wiederholung des Manuskripts; der Seitenwortschatz wird erreicht',
+      en: 'New test on repetition per page: none of 35 continuous natural texts reaches the immediate repeats of the manuscript; the page vocabulary is reached',
     },
     {
-      de: 'Test Bild und Text mit der neuen Farbmessung: weiter kein Zusammenhang nachweisbar (112 Seiten)',
-      en: 'Image and text test with the new paint measure: still no link shown (112 pages)',
+      de: 'Derselbe Test: Die Naibbe-Chiffre in veröffentlichter Form erreicht direkte Wiederholung, Zeilenhäufung und Seitenwortschatz in keinem der fünf Teile',
+      en: 'Same test: the Naibbe cipher as published reaches immediate repeats, line clustering and page vocabulary in none of the five parts',
+    },
+    {
+      de: 'Offenes Problem OP18 (Wortfolge innerhalb der Zeile) um diese Ergebnisse ergänzt',
+      en: 'Open problem OP18 (word order within the line) updated with these results',
     },
   ],
   date: dateLabel('de'),
