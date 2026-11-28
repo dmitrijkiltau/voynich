@@ -1,6 +1,6 @@
 # TODO
 
-Open work, not started (decisions already taken are listed under "Decided"). Status of 2026-11-26 (version 9.17.0).
+Open work, not started (decisions already taken are listed under "Decided"). Status of 2026-11-28 (version 9.21.0).
 
 ## Decided (2026-11-24)
 
@@ -32,8 +32,8 @@ Done 2026-11-24: paths replaced by `word_order_paths.py`, scripts and reports re
 - [x] Image against text, first test: done 2026-11-28 as `image_coupling_test/` (paint pattern of herbal pages against vocabulary; no link shown, detects links from about 5 to 10 % of the words).
 - [x] Coded image variables, pilot and power check (2026-11-26): vocabulary changes approved and applied (AUDIT.md 3.3); `coded_coupling_power/` passes its gate (composite measure detects a 5 % link in every run).
 - [x] Agreement check of the revised vocabulary on ten folios (2026-11-26, `audit_data/image_coding/agreement_2026-11-26/`): passed (91 % of codes, 15 variables at kappa 0.6 or more; `overpainting` 0.44). Same model twice, so agreement overstates reliability.
-- [ ] Before the full coding: one coder of a different model (or a human) on the same ten pages, to see whether agreement holds between unlike readers (about 200,000 tokens).
-- [ ] Full coding (about 4.4 million tokens for the remaining 112 sides as two AI runs) only if that agreement is adequate; then the coupling test of track C with a design frozen before the codes are joined to the text.
+- [x] One coder of a different model on the same ten pages: done 2026-11-28 (Gemini, `audit_data/image_coding/agreement_2026-11-26/GATE_cross_model.md`): not passed (39 % and 41 % of codes agree; 80 % required).
+- [ ] Full coding (about 4.4 million tokens for the remaining 112 sides as two AI runs) only if agreement between unlike readers is adequate, which it has not been shown to be; then the coupling test of track C with a design frozen before the codes are joined to the text.
 - [ ] Image measures of shape (drawing outline without the script) as a second script-based image side; separate drawing from writing on the page.
 - [ ] A test that can see page-specific words (names): for example labels and first words of the paragraphs against repeated plants (pharmaceutical pages show plant parts that may recur in the herbal).
 - [ ] Why do folios (and sections) have a vocabulary of their own? Compare within-folio concentration with natural texts cut into page-sized pieces, with homogeneous samples on both sides.
@@ -44,6 +44,8 @@ Done 2026-11-24: paths replaced by `word_order_paths.py`, scripts and reports re
 - [ ] Is the head token linked to the illustration? Needs image features of the plants (see `audit_data/image_coding/`).
 - [ ] Separate language class and hand (strong overlap of A and hand 1); needs pages with one factor changed.
 - [ ] Correction for multiple comparisons across the post-hoc findings (none of the seven runs applies one).
+
+Design for parts of the three items on sub-word codes, page vocabulary and the `line` comparison (frozen 2026-11-28, not yet measured): `scripts/hypothesis_tests/page_repetition_test/DESIGN.md`.
 
 ## App
 
