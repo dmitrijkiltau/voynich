@@ -45,6 +45,8 @@ export const ENTITY_COLORS = {
 	E2: 'var(--chart-mishnah)',
 	F: 'var(--chart-control)',
 	G: 'var(--chart-medieval)',
+	prose: 'var(--chart-wlc)',
+	chapters: 'var(--chart-medieval)',
 };
 
 /** Series of a model-comparison row, by its family. */

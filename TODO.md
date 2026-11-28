@@ -44,7 +44,7 @@ Done 2026-11-24: paths replaced by `word_order_paths.py`, scripts and reports re
 - [ ] Is the head token linked to the illustration? Needs image features of the plants (see `audit_data/image_coding/`).
 - [ ] Separate language class and hand (strong overlap of A and hand 1); needs pages with one factor changed.
 - [ ] Correction for multiple comparisons across the post-hoc findings (none of the seven runs applies one).
-- [ ] Register `page_repetition_test/` on the validation page (register entry, figures, labels in both locales).
+- [x] `page_repetition_test/` registered on the validation page: done 2026-11-28 (register entry `page-repetition`, five figures, both locales). OP18 and the changelog do not mention it yet.
 
 ## App
 

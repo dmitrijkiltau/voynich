@@ -254,6 +254,34 @@ function imageCoupling() {
   ];
 }
 
+function pageRepetition() {
+  const { parts } = load('page_repetition_test/result.json');
+  const ids = {
+    'herbal/A': 'herbal-a', 'text/B': 'text-b', 'biological/B': 'bio-b', 'unlabelled/B': 'nosection-b', 'herbal/B': 'herbal-b',
+  };
+  const groups = [['prose', ['A']], ['chapters', ['B']], ['cipher', ['C1', 'C2']]];
+  const mark = (entity) => (entity === 'cipher' ? { measure: 'outline' } : {});
+  const median = (values) => {
+    const s = [...values].sort((a, b) => a - b);
+    return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2;
+  };
+  const samples = (part, arms, key) => arms.flatMap((a) => part.arms[a].samples.map((x) => x[key]));
+  const distance = figure('distance', 0.5, 2, ['d1', 'd2', 'd3_5', 'd6_10', 'd11_20'].map((key) => row(key,
+    Object.entries(ids).flatMap(([name, id]) => [
+      ...groups.map(([entity, arms]) => point(entity, median(samples(parts[name], arms, key)), mark(entity))),
+      point('voynich', parts[name].manuscript[key], { name: id }),
+    ]))), { marker: 1 });
+  // the frozen rule compares the manuscript with the highest sample of an arm
+  const highest = (key, step) => figure(key, step, 2, Object.entries(ids).map(([name, id]) => {
+    const { point: value, lo, hi } = parts[name].intervals[key];
+    return row(id, [
+      ...groups.map(([entity, arms]) => point(entity, Math.max(...samples(parts[name], arms, key)), mark(entity))),
+      point('voynich', value, { lo, hi }),
+    ]);
+  }), { marker: 1 });
+  return [distance, highest('rep', 0.5), highest('line', 2), highest('page', 1), highest('near', 0.5)];
+}
+
 const FIGURES = {
   'mechanism-test': mechanismTest(),
   'equal-size': equalSize(),
@@ -271,6 +299,7 @@ const FIGURES = {
   'scribal-lines': scribalLines(),
   'local-repetition': localRepetition(),
   'image-coupling': imageCoupling(),
+  'page-repetition': pageRepetition(),
 };
 
 /** One figure row per line keeps the generated file readable and diffs small. */

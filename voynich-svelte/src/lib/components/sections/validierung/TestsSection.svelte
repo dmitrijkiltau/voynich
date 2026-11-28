@@ -36,7 +36,7 @@
 	])));
 
 	const measures = $derived(Object.fromEntries(Object.entries(C.measures).map(([key, label]) => [
-		key, { label, hollow: key === 'cutConfident' || key === 'g3' },
+		key, { label, hollow: ['cutConfident', 'g3', 'outline'].includes(key) },
 	])));
 
 	/** @param {FigureData} figure */

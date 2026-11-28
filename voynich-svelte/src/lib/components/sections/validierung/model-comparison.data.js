@@ -12,7 +12,7 @@
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'section-generator'|'edge-generator'|'scribal-lines'|'local-repetition'|'image-coupling'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'section-generator'|'edge-generator'|'scribal-lines'|'local-repetition'|'image-coupling'|'page-repetition'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -116,6 +116,7 @@ export const TEST_REGISTER = [
 	{ id: 'scribal-lines', date: '2026-11-26', preregistered: true, hash: '9c861c7e', verdict: 'undecided' },
 	{ id: 'local-repetition', date: '2026-11-26', preregistered: true, hash: 'c91b5f09', verdict: 'undecided' },
 	{ id: 'image-coupling', date: '2026-11-28', preregistered: true, hash: '41383024', verdict: 'undecided' },
+	{ id: 'page-repetition', date: '2026-11-28', preregistered: true, hash: '38b4c092', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */
