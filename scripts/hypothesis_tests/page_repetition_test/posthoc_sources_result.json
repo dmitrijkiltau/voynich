@@ -1,0 +1,1240 @@
+{
+ "as_frozen": {
+  "A": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "B": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 1,
+    "reached": 2,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "open",
+     "biological/B": "reached",
+     "unlabelled/B": "above",
+     "herbal/B": "reached"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "C1": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 3,
+    "reached": 0,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   }
+  },
+  "C2": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 3,
+    "reached": 1,
+    "open": 1,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   }
+  }
+ },
+ "without_three_hebrew_texts": {
+  "A": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 0,
+    "reached": 3,
+    "open": 2,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "open",
+     "biological/B": "reached",
+     "unlabelled/B": "open",
+     "herbal/B": "reached"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 4,
+    "open": 1,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "open",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "B": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 0,
+    "reached": 3,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "open",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "C1": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 3,
+    "reached": 0,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   }
+  },
+  "C2": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 3,
+    "reached": 1,
+    "open": 1,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   }
+  }
+ },
+ "without_dioscorides_gesta_macer": {
+  "A": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "B": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 1,
+    "reached": 2,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "open",
+     "biological/B": "reached",
+     "unlabelled/B": "above",
+     "herbal/B": "reached"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 5,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 5,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 5,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "C1": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 3,
+    "reached": 0,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   }
+  },
+  "C2": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 3,
+    "reached": 0,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   }
+  }
+ },
+ "quantile_95": {
+  "A": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "B": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 4,
+    "reached": 0,
+    "open": 1,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "reached",
+    "above": 0,
+    "reached": 5,
+    "open": 0,
+    "sides": {
+     "herbal/A": "reached",
+     "text/B": "reached",
+     "biological/B": "reached",
+     "unlabelled/B": "reached",
+     "herbal/B": "reached"
+    }
+   }
+  },
+  "C1": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 4,
+    "reached": 0,
+    "open": 1,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   }
+  },
+  "C2": {
+   "rep": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "line": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "page": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "not reached",
+    "above": 5,
+    "reached": 0,
+    "open": 0,
+    "sides": {
+     "herbal/A": "above",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "above"
+    }
+   },
+   "near": {
+    "parts": 5,
+    "below_min_parts": 0,
+    "verdict": "mixed",
+    "above": 3,
+    "reached": 0,
+    "open": 2,
+    "sides": {
+     "herbal/A": "open",
+     "text/B": "above",
+     "biological/B": "above",
+     "unlabelled/B": "above",
+     "herbal/B": "open"
+    }
+   }
+  }
+ },
+ "share_at_least": {
+  "x_rep": {
+   "herbal/A": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "text/B": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "biological/B": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "unlabelled/B": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "herbal/B": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   }
+  },
+  "x_line": {
+   "herbal/A": {
+    "A": 0.2,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "text/B": {
+    "A": 0.37142857142857144,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "biological/B": {
+    "A": 0.08571428571428572,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "unlabelled/B": {
+    "A": 0.42857142857142855,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "herbal/B": {
+    "A": 0.37142857142857144,
+    "B": 0.275,
+    "C1": 0.0,
+    "C2": 0.0
+   }
+  },
+  "x_page": {
+   "herbal/A": {
+    "A": 0.6285714285714286,
+    "B": 0.35,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "text/B": {
+    "A": 0.37142857142857144,
+    "B": 0.45,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "biological/B": {
+    "A": 0.2571428571428571,
+    "B": 0.35,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "unlabelled/B": {
+    "A": 0.34285714285714286,
+    "B": 0.5833333333333334,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "herbal/B": {
+    "A": 0.8,
+    "B": 0.5125,
+    "C1": 0.0,
+    "C2": 0.0
+   }
+  },
+  "x_near": {
+   "herbal/A": {
+    "A": 0.8571428571428571,
+    "B": 0.7833333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "text/B": {
+    "A": 0.9428571428571428,
+    "B": 0.8,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "biological/B": {
+    "A": 0.6,
+    "B": 0.38333333333333336,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "unlabelled/B": {
+    "A": 0.9428571428571428,
+    "B": 0.85,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "herbal/B": {
+    "A": 0.8,
+    "B": 0.5375,
+    "C1": 0.0,
+    "C2": 0.0
+   }
+  },
+  "d1": {
+   "herbal/A": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "text/B": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "biological/B": {
+    "A": 0.0,
+    "B": 0.016666666666666666,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "unlabelled/B": {
+    "A": 0.0,
+    "B": 0.0,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "herbal/B": {
+    "A": 0.0,
+    "B": 0.025,
+    "C1": 0.0,
+    "C2": 0.0
+   }
+  },
+  "d2": {
+   "herbal/A": {
+    "A": 0.17142857142857143,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "text/B": {
+    "A": 0.08571428571428572,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "biological/B": {
+    "A": 0.17142857142857143,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "unlabelled/B": {
+    "A": 0.17142857142857143,
+    "B": 0.3333333333333333,
+    "C1": 0.0,
+    "C2": 0.0
+   },
+   "herbal/B": {
+    "A": 0.17142857142857143,
+    "B": 0.25,
+    "C1": 0.0,
+    "C2": 0.0
+   }
+  }
+ },
+ "chance": {
+  "herbal/A": {
+   "manuscript": 0.006324684482823894,
+   "dioscorides": 0.013170391787345685,
+   "mishnah": 0.0020479982649683377,
+   "gesta": 0.004719363120182386
+  },
+  "text/B": {
+   "manuscript": 0.0036285549621103376,
+   "dioscorides": 0.012717408783119404,
+   "mishnah": 0.002471618058149043,
+   "gesta": 0.004973643856329263
+  },
+  "biological/B": {
+   "manuscript": 0.008928036256954285,
+   "dioscorides": 0.013745440729522048,
+   "mishnah": 0.002396625120879555,
+   "gesta": 0.004877394705790503
+  },
+  "unlabelled/B": {
+   "manuscript": 0.0033214157436363763,
+   "dioscorides": 0.01227025761013684,
+   "mishnah": 0.002644557428818665,
+   "gesta": 0.0050617008383706035
+  },
+  "herbal/B": {
+   "manuscript": 0.004376875971485232,
+   "dioscorides": 0.013940143109824728,
+   "mishnah": 0.0023230221900627113,
+   "gesta": 0.004695539877793858,
+   "macer": 0.0028672214182344415
+  }
+ },
+ "c2_page_median_minus_c1": {
+  "herbal/A": 0.009995551810206171,
+  "text/B": 0.011046273490939562,
+  "biological/B": 0.025699348975245728,
+  "unlabelled/B": 0.004394352210372432,
+  "herbal/B": -0.016497709971710517
+ },
+ "text_b_words_per_quire": {
+  "{'rene': 'N', 'beinecke': 'XIV'}": 1208,
+  "{'rene': 'T', 'beinecke': 'XVIII'}": 5556
+ }
+}

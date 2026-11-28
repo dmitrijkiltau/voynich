@@ -25,7 +25,7 @@ Done 2026-11-24: paths replaced by `word_order_paths.py`, scripts and reports re
 - [ ] Zipf α of the generator is clearly too high (1.04 vs 0.98 on the held-out half); find which component causes it.
 - [ ] Why does per-section coupling overshoot the herbal boundary information and undershoot the biological `y → q` share? Check smoothing weight and the A/B mix of the herbal pages.
 - [ ] Multi-parameter, better-fitted line-order model (trained across lines, more data). The simple lift models close 36 to 44 % of the gap; more than half stays unexplained.
-- [ ] Codes below word level (syllable or letter tokens, Naibbe family) against the immediate-repeat and line-vocabulary measures. The word-codebook test only covers bijective word codes.
+- [ ] Codes below word level (syllable or letter tokens) against the repeat measures. Naibbe as published is done (`page_repetition_test/`, 2026-11-28: it reaches immediate repeats, line clustering and page vocabulary in none of five parts). Open: syllable codes and a cipher variant that keeps its table choice over several words (needs its own design).
 - [x] Natural text with scribal lines: found and fetched 2026-11-26 (ReM 2.1, Middle High German manuscripts, CC BY-SA 4.0; `scripts/zipf_validation/fetch_rem.py`, `rem_lines.py`). 25 prose manuscripts (about 12,900 to 22,000 words each) plus one medical text.
 - [x] Control test on ReM: done 2026-11-26 as `scribal_line_test/`. Line-edge hapax enrichment is inside the prose range; immediate repeats and line clustering are far outside; the clustering is local, not bound to the line (post hoc).
 - [x] What produces the local clustering: done 2026-11-26 as `local_repetition_test/`. Most of the excess is folio-level; a geometric copy (mean distance 8) hits 5 of 7 local measures; no model touches the word order.
@@ -36,16 +36,15 @@ Done 2026-11-24: paths replaced by `word_order_paths.py`, scripts and reports re
 - [ ] Full coding (about 4.4 million tokens for the remaining 112 sides as two AI runs) only if agreement between unlike readers is adequate, which it has not been shown to be; then the coupling test of track C with a design frozen before the codes are joined to the text.
 - [ ] Image measures of shape (drawing outline without the script) as a second script-based image side; separate drawing from writing on the page.
 - [ ] A test that can see page-specific words (names): for example labels and first words of the paragraphs against repeated plants (pharmaceutical pages show plant parts that may recur in the herbal).
-- [ ] Why do folios (and sections) have a vocabulary of their own? Compare within-folio concentration with natural texts cut into page-sized pieces, with homogeneous samples on both sides.
-- [ ] Redo the prose comparison of `line` with homogeneous manuscript samples fixed beforehand (the pre-registered windows mixed sections and languages).
+- [ ] Why do folios (and sections) have a vocabulary of their own? The comparison with natural text at page size is done (`page_repetition_test/`, 2026-11-28: continuous text and chapter-per-page text reach it by the frozen rule). The cause is open.
+- [x] Prose comparison of `line` with homogeneous manuscript parts: done 2026-11-28 as `page_repetition_test/` (reached by the frozen rule, but in two parts only by three formulaic Hebrew texts; immediate repeats stay out of reach of continuous text).
 - [ ] Word-order information (G3, G4): no model of word copies, line vocabulary, coupling or edges reaches more than half. Needs a different kind of mechanism.
 - [ ] Second comparison language for the scribal-line control (Latin or Old Norse manuscripts with line breaks), ideally 15th century and with paragraph starts marked; the line-start result is narrow and depends on how paragraph starts are counted.
 - [ ] `y → q` in the other sections (cosmology, zodiac, stars) and for hands 3 to 5; 54 % of Language B has no section or only "text only" in the folio metadata.
 - [ ] Is the head token linked to the illustration? Needs image features of the plants (see `audit_data/image_coding/`).
 - [ ] Separate language class and hand (strong overlap of A and hand 1); needs pages with one factor changed.
 - [ ] Correction for multiple comparisons across the post-hoc findings (none of the seven runs applies one).
-
-Design for parts of the three items on sub-word codes, page vocabulary and the `line` comparison (frozen 2026-11-28, not yet measured): `scripts/hypothesis_tests/page_repetition_test/DESIGN.md`.
+- [ ] Register `page_repetition_test/` on the validation page (register entry, figures, labels in both locales).
 
 ## App
 
