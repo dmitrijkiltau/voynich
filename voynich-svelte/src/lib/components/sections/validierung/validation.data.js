@@ -233,7 +233,7 @@ export const RELEASE_RUN = {
  * @type {Array<{ id: 'models'|'prediction'|'ambiguity'|'morphology'|'fingerprint'|'problems', checks: string[] }>}
  */
 export const CHECK_GROUPS = [
-	{ id: 'models', checks: ['model-comparison'] },
+	{ id: 'models', checks: ['model-comparison', 'tests'] },
 	{ id: 'prediction', checks: ['backwards-test'] },
 	{ id: 'ambiguity', checks: ['cut', 'gibberish'] },
 	{ id: 'morphology', checks: ['segmentation', 'segmentation-grammar', 'edge-check', 'slot-grammar', 'word-length'] },

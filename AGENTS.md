@@ -509,6 +509,14 @@ Update:
 
 Every new model is measured with the same six statistics as the manuscript (H1, H2, positional binding, Zipf α, hapax share, mean word length). Every new reading is compared against the control texts (Markov-2, Naibbe ciphertext). Add labels and test prose to the content file in both locales.
 
+Every registered test also shows figures on the validation page (`?check=tests`). Add its extraction function to `scripts/export-test-figures.js`, which reads the committed result files, and run in the repository root:
+
+```bash
+node scripts/export-test-figures.js --write
+```
+
+`test-figures.data.js` is generated, never edited by hand. Add row, series and figure labels to `test-figures.content.js` in both locales.
+
 ---
 
 ## Open Problems Updates

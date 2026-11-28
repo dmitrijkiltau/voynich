@@ -9,6 +9,7 @@
 	import ToolPager from '$lib/components/ToolPager.svelte';
 	import ValidationBoard from '$lib/components/sections/validierung/ValidationBoard.svelte';
 	import ModelComparisonSection from '$lib/components/sections/validierung/ModelComparisonSection.svelte';
+	import TestsSection from '$lib/components/sections/validierung/TestsSection.svelte';
 	import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
 	import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
 	import WordLengthSection from '$lib/components/sections/validierung/WordLengthSection.svelte';
@@ -22,7 +23,7 @@
 	} from '$lib/components/sections/validierung/validation.data.js';
 	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 	import { MANUSCRIPT_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
-	import { MODELS } from '$lib/components/sections/validierung/model-comparison.data.js';
+	import { MODELS, TEST_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
 	import { WORD_LENGTH_CONTENT } from '$lib/components/sections/validierung/word-length.content.js';
 	import { SLOT_GRAMMAR_CONTENT } from '$lib/components/sections/validierung/slot-grammar.content.js';
 	import { ENTROPY_CONTENT } from '$lib/components/sections/validierung/entropy.content.js';
@@ -71,6 +72,7 @@
 			const models = MODELS.length - 1;
 			return { level: 'neutral', label: `${models}`, value: models, display: `${models}`, source: 'reference' };
 		},
+		'tests': () => ({ level: 'neutral', label: `${TEST_COUNT}`, value: TEST_COUNT, display: `${TEST_COUNT}`, source: 'reference' }),
 		'segmentation': () => {
 			const count = getDefaultSegmentationResult().salientCount;
 			return { level: 'neutral', label: `${count}`, value: count, display: `${count}`, source: 'data' };
@@ -235,6 +237,7 @@
 
 			<div class="val-sheet">
 				{#if activeId === 'model-comparison'}<ModelComparisonSection />
+				{:else if activeId === 'tests'}<TestsSection />
 				{:else if activeId === 'segmentation'}<SegmentationSection onStatus={statusHandler('segmentation')} />
 				{:else if activeId === 'edge-check'}<EdgeCheckSection onStatus={statusHandler('edge-check')} />
 				{:else if activeId === 'slot-grammar'}<SlotGrammarSection />

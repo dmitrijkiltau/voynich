@@ -36,6 +36,7 @@ const NAV_TREE_RAW = [
 			// One view per check (?check=…), in CHECK_GROUPS order (validation.data.js).
 			// The tests of the archived model live under /archive/validation.
 			{ labelKey: 'nav.validation-model-comparison', href: '/validation?check=model-comparison' },
+			{ labelKey: 'nav.validation-tests', href: '/validation?check=tests' },
 			{ labelKey: 'nav.validation-segmentation', href: '/validation?check=segmentation' },
 			{ labelKey: 'nav.validation-edge-check', href: '/validation?check=edge-check' },
 			{ labelKey: 'nav.validation-slot-grammar', href: '/validation?check=slot-grammar' },

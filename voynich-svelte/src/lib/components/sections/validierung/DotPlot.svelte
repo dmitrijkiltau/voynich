@@ -2,7 +2,7 @@
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
 	/**
-	 * @typedef {{ entity: string, measure?: string, value: number }} DotPoint
+	 * @typedef {{ entity: string, measure?: string, value: number, lo?: number, hi?: number, name?: string }} DotPoint
 	 * @typedef {{ label: string, points: DotPoint[], emphasis?: boolean }} DotRow
 	 * @typedef {{ label: string, color: string }} DotEntity
 	 * @typedef {{ label: string, hollow?: boolean }} DotMeasure
@@ -13,8 +13,9 @@
 	 * a shared value axis, coloured by entity (corpus) and shaped by measure
 	 * (filled / hollow). With `connect`, points of the same entity in a row are
 	 * joined into a dumbbell. Emphasised rows carry their values as direct
-	 * labels; every dot names its value on hover, and the table beside the chart
-	 * keeps all values readable.
+	 * labels; every dot names its value on hover. A point with `lo` and `hi` draws
+	 * that interval behind its dot; `marker` rules a reference value across all
+	 * rows.
 	 *
 	 * @type {{
 	 *   rows: DotRow[],
@@ -26,11 +27,16 @@
 	 *   digits?: number,
 	 *   axisLabel: string,
 	 *   ariaLabel: string,
+	 *   marker?: number,
 	 * }}
 	 */
-	let { rows, entities, measures = {}, connect = false, domain, step, digits = 3, axisLabel, ariaLabel } = $props();
+	let { rows, entities, measures = {}, connect = false, domain, step, digits = 3, axisLabel, ariaLabel, marker } = $props();
 
-	const values = $derived(rows.flatMap((r) => r.points.map((p) => p.value)).filter(Number.isFinite));
+	const values = $derived(rows
+		.flatMap((r) => r.points.flatMap((p) => [p.value, p.lo, p.hi]))
+		.concat(marker)
+		.filter((v) => Number.isFinite(v))
+		.map(Number));
 
 	// Without an explicit domain, pad the data range out to whole steps.
 	const range = $derived(domain ?? /** @type {[number, number]} */ ([
@@ -84,6 +90,20 @@
 					{#each ticks as t (t)}
 						<span class="dp-gridline" style:left="{pos(t)}%" aria-hidden="true"></span>
 					{/each}
+					{#if marker != null}
+						<span class="dp-marker" style:left="{pos(marker)}%" aria-hidden="true"></span>
+					{/if}
+					{#each row.points as p, pi (pi)}
+						{#if p.lo != null && p.hi != null}
+							<span
+								class="dp-range"
+								style:left="{pos(p.lo)}%"
+								style:width="{pos(p.hi) - pos(p.lo)}%"
+								style:background={entities[p.entity]?.color}
+								title="{entities[p.entity]?.label ?? p.entity}: {fmt(p.lo)} … {fmt(p.hi)}"
+							></span>
+						{/if}
+					{/each}
 					{#each segments(row) as seg (seg.entity)}
 						<span
 							class="dp-link"
@@ -95,7 +115,9 @@
 					{/each}
 					{#each row.points as p, pi (pi)}
 						{#if Number.isFinite(p.value)}
-							{@const label = `${entities[p.entity]?.label ?? p.entity}${p.measure ? ` · ${measures[p.measure]?.label ?? p.measure}` : ''}: ${fmt(p.value)}`}
+							{@const series = p.name ?? entities[p.entity]?.label ?? p.entity}
+							{@const interval = p.lo != null && p.hi != null ? ` (${fmt(p.lo)} … ${fmt(p.hi)})` : ''}
+							{@const label = `${series}${p.measure ? ` · ${measures[p.measure]?.label ?? p.measure}` : ''}: ${fmt(p.value)}${interval}`}
 							<span
 								class="dp-dot"
 								class:dp-dot--hollow={p.measure && measures[p.measure]?.hollow}
@@ -229,6 +251,22 @@
 		inset-block: 0;
 		width: 1px;
 		background: var(--parch-d);
+	}
+
+	.dp-marker {
+		position: absolute;
+		inset-block: 0;
+		width: 2px;
+		background: var(--ink-f);
+		transform: translateX(-50%);
+	}
+
+	.dp-range {
+		position: absolute;
+		bottom: .75rem;
+		height: .4rem;
+		border-radius: var(--radius-full);
+		opacity: .35;
 	}
 
 	.dp-link {

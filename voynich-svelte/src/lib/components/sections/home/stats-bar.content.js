@@ -32,7 +32,7 @@ export const STATS_BAR_CONTENT = {
         meta: 'gemessen mit denselben sechs Kennzahlen wie das Manuskript',
       },
       {
-        href: linkFor('de', '/validierung?check=model-comparison'),
+        href: linkFor('de', '/validierung?check=tests'),
         value: TEST_COUNT,
         label: 'Kontrollierte Tests',
         meta: `${PREREGISTERED} davon vorregistriert`,
@@ -61,7 +61,7 @@ export const STATS_BAR_CONTENT = {
         meta: 'measured with the same six statistics as the manuscript',
       },
       {
-        href: linkFor('en', '/validation?check=model-comparison'),
+        href: linkFor('en', '/validation?check=tests'),
         value: TEST_COUNT,
         label: 'Controlled tests',
         meta: `${PREREGISTERED} of them pre-registered`,

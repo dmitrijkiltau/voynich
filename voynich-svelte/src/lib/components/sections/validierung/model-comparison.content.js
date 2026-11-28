@@ -99,6 +99,7 @@ export const MODEL_COMPARISON_CONTENT = {
     registerTitle: 'Testregister',
     registerIntro: 'Jeder Test mit Frage, Entscheidungsregel und Ergebnis. Bei vorregistrierten Tests standen Design, Klartexte und Regel vor der Messung fest und sind über einen Hash eingefroren.',
     registerColumns: ['Test', 'Frage', 'Ergebnis', 'Für das hebräische Lesemodell'],
+    registerLink: (/** @type {number} */ n) => `Alle ${n} Tests mit Grafiken ansehen`,
     preregistered: 'vorregistriert',
     hashLabel: 'Design-Hash',
     verdicts: {
@@ -320,6 +321,7 @@ export const MODEL_COMPARISON_CONTENT = {
     registerTitle: 'Test register',
     registerIntro: 'Each test with its question, decision rule and result. For pre-registered tests, design, plaintexts and rule were fixed before measuring and frozen by a hash.',
     registerColumns: ['Test', 'Question', 'Result', 'For the Hebrew reading model'],
+    registerLink: (/** @type {number} */ n) => `View all ${n} tests with their figures`,
     preregistered: 'pre-registered',
     hashLabel: 'Design hash',
     verdicts: {

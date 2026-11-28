@@ -6,6 +6,15 @@ The Python audit toolkit lives in `audit_tools/` (see its own `README.md`).
 
 The controlled tests behind the validation page's model comparison (encoding test, word-level method test, blind coherence test, Naibbe cipher tests with frozen designs) are archived in `hypothesis_tests/` (see its own `README.md`).
 
+## Test figures
+
+`export-test-figures.js` writes the chart data of the controlled tests (validation page, `?check=tests`) from the result files in `hypothesis_tests/` to `voynich-svelte/src/lib/components/sections/validierung/test-figures.data.js`. Run it after adding a test or changing which values a figure shows.
+
+```bash
+  node scripts/export-test-figures.js          # dry-run: reports whether the file is out of date
+  node scripts/export-test-figures.js --write  # write the file
+```
+
 ## System export
 
 `export-system.js` writes the system document (model-independent findings) to the repository root as `voynich-entzifferungssystem-<version>.md` (version from `voynich-svelte/package.json`). It is the same Markdown the site serves at `/de/voynich-entzifferungssystem.md`, so audits compare against the current release. Run it after every version bump.
