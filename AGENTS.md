@@ -187,7 +187,7 @@ The paint measure and `page_frames.json` belong to the frozen package `image_cou
 
 ## Open problems
 
-A manuscript entry has a short `problem`, `findings` (each with its test ids), `open` questions and optionally `method`. A new result replaces or adds one finding (`scripts/import-audit.js` does this). Archived entries keep `problem` and `hypothesis`.
+An entry has a short `problem`, `findings` (each with its test ids), `open` questions and optionally `method`. A new result replaces or adds one finding (`scripts/import-audit.js` does this).
 
 `scope: 'manuscript'` entries appear in the system document, the validation page and `llms.txt` and do not rest on the archived model (a variant using its tables is labelled as such, or moves to an archived entry). `scope: 'hebrew-model'` entries appear in the archive only.
 

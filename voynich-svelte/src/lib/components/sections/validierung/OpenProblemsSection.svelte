@@ -5,10 +5,10 @@
 	import InfoCard from '$lib/components/InfoCard.svelte';
 	import ProblemMatrix from './ProblemMatrix.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
+	import ProblemFindings from './ProblemFindings.svelte';
 	import { slide } from 'svelte/transition';
 	import { openProblemsContent } from './open-problems.content.js';
-	import { modelComparisonContent } from './model-comparison.content.js';
-	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
 	/**
 	 * `scope` picks the list: findings about the manuscript (validation page) or
@@ -38,11 +38,6 @@
 	const locale = $derived(getLocale());
 	const C = $derived(openProblemsContent(locale));
 	const chrome = $derived(archived ? C.archived : C);
-	/** @type {Record<string, { title: string }>} */
-	const tests = $derived(modelComparisonContent(locale).tests);
-
-	/** Working hypotheses longer than this start collapsed. */
-	const HYPOTHESIS_COLLAPSE_CHARS = 1000;
 	/** @type {Record<string, string>} */
 	const severityLabels = $derived(C.severity);
 	/** @type {Record<string, string>} */
@@ -100,7 +95,6 @@
 		<div class="problem-list">
 			{#each visibleProblems as problem (problem.id)}
 				{@const p = resolve(problem, locale)}
-				{@const hypothesis = p.hypothesis ?? ''}
 				<div class="problem-card" class:moratorium={p.status === 'moratorium'} class:is-closed={!openState[p.id]}>
 					<button class="problem-header" onclick={() => toggle(p.id)} aria-expanded={openState[p.id]}>
 						<span class="problem-id">{p.id}</span>
@@ -112,44 +106,9 @@
 					{#if openState[p.id]}
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
 							<p class="problem-body">{p.problem}</p>
-							{#if p.findings}
-								{#if p.findings.length}
-									<p class="hyp-label">{C.findingsLabel}</p>
-								{/if}
-								<ul class="problem-points">
-									{#each p.findings as finding (finding.text)}
-										<li>
-											{finding.text}
-											{#if finding.tests.length}
-												<span class="finding-tests">
-													{C.testsLabel}
-													{#each finding.tests as id, i (id)}{#if i > 0} · {/if}<a href="{link('/validation?check=tests')}#test-{id}">{tests[id].title}</a>{/each}
-												</span>
-											{/if}
-										</li>
-									{/each}
-								</ul>
-								{#if p.open}
-									<p class="hyp-label">{C.openLabel}</p>
-									<ul class="problem-points">
-										{#each p.open as question (question)}
-											<li>{question}</li>
-										{/each}
-									</ul>
-								{/if}
-								{#if p.method}
-									<MethodDisclosure label={C.methodLabel} text={p.method} />
-								{/if}
-							{:else if hypothesis.length > HYPOTHESIS_COLLAPSE_CHARS}
-								<details class="problem-hyp">
-									<summary class="hyp-label disclosure">{C.workingHypothesisLabel}</summary>
-									{hypothesis}
-								</details>
-							{:else}
-								<div class="problem-hyp">
-									<span class="hyp-label">{C.workingHypothesisLabel}</span>
-									{hypothesis}
-								</div>
+							<ProblemFindings problem={p} />
+							{#if p.method}
+								<MethodDisclosure label={C.methodLabel} text={p.method} />
 							{/if}
 							{#if p.id === 'OP4'}
 								<div class="op4-cta">
@@ -315,40 +274,6 @@
 		& :global(.ref-method) {
 			margin-bottom: 0;
 		}
-
-		& .problem-hyp {
-			font-size: var(--text-xs);
-			color: var(--ink-f);
-			border-left: 2px solid var(--parch-dk);
-			padding-left: .7rem;
-		}
-	}
-
-	details.problem-hyp {
-		margin-top: .3rem;
-	}
-
-
-	.hyp-label {
-		font-family: var(--font-smallcaps);
-		font-size: var(--text-xs);
-		letter-spacing: .08em;
-		color: var(--ink-f);
-		margin-right: .3rem;
-	}
-
-	.problem-points {
-		margin: .3rem 0 .8rem;
-		font-size: var(--text-xs);
-		color: var(--ink);
-		line-height: 1.55;
-
-		& li + li { margin-top: .3rem; }
-	}
-
-	.finding-tests {
-		display: block;
-		color: var(--ink-f);
 	}
 
 	.op1-link {

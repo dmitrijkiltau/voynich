@@ -124,8 +124,7 @@ export function resolveOpenProblem(problem, locale, extra = {}) {
   return {
     ...p,
     problem: fill(p.problem),
-    hypothesis: p.hypothesis && fill(p.hypothesis),
-    findings: p.findings?.map((f) => ({ text: fill(f[locale]), tests: f.tests ?? [] })),
+    findings: p.findings.map((f) => ({ text: fill(f[locale]), tests: f.tests ?? [] })),
     open: p.open?.map((q) => fill(q[locale])),
     method: p.method && fill(p.method[locale]),
   };

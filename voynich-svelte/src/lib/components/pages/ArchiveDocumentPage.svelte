@@ -2,6 +2,7 @@
   import DocumentShell from '$lib/components/DocumentShell.svelte';
   import ArchiveNav from '$lib/components/ArchiveNav.svelte';
   import ArchiveNotice from '$lib/components/ArchiveNotice.svelte';
+  import ProblemFindings from '$lib/components/sections/validierung/ProblemFindings.svelte';
   import { getLocale } from '$lib/i18n/locale.svelte.js';
   import { summaryContent } from '$lib/components/sections/archive/summary.content.js';
   import { methodologyContent } from '$lib/components/sections/methodology/methodology.content.js';
@@ -429,7 +430,7 @@
         <h3>{p.id}: {p.title}</h3>
         <p class="meta"><strong>{L.colSeverity}:</strong> {p.severity} · <strong>{L.colStatus}:</strong> {p.status}</p>
         <p>{p.problem}</p>
-        <p class="hypothesis"><em>{L.colWorkingHyp}: {p.hypothesis}</em></p>
+        <ProblemFindings problem={p} />
       </div>
     {/each}
 
@@ -459,8 +460,9 @@
     padding: .8rem 1rem;
     background: var(--parch-d);
     border-left: 3px solid var(--red);
+
+    & :global(.problem-points) { font-size: inherit; }
   }
-  .hypothesis { font-style: italic; color: var(--ink-f); }
 
   .warn { color: var(--red); }
   .pass { color: var(--green); }

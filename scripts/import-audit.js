@@ -1220,7 +1220,7 @@ function applyBacktestEntries({ entries, updateEntries, deleteEntries = [], chec
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const OPEN_PROBLEM_KEYS = [
-  'id', 'title', 'title_en', 'severity', 'status', 'problem', 'problem_en', 'hypothesis',
+  'id', 'title', 'title_en', 'severity', 'status', 'problem', 'problem_en',
   'finding', 'replaces', 'de', 'en', 'open_de', 'open_en', 'method_de', 'method_en',
 ];
 
@@ -1250,7 +1250,7 @@ function parseOpenProblemBlock(block) {
   return { results, newEntries };
 }
 
-const OPEN_PROBLEM_FIELD_ORDER = ['id', 'scope', 'title', 'severity', 'status', 'problem', 'hypothesis', 'findings', 'open', 'method', 'en'];
+const OPEN_PROBLEM_FIELD_ORDER = ['id', 'scope', 'title', 'severity', 'status', 'problem', 'findings', 'open', 'method', 'en'];
 
 function fmtOpVal(v) {
   return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
@@ -1276,12 +1276,12 @@ function printOpenProblem(entry) {
   return `  ${printOpValue(ordered, '  ')},`.split('\n');
 }
 
-/** A new entry without `hypothesis` gets findings; they are added by a following UPDATE segment. */
-function formatNewOpenProblem({ id, title, severity, status, problem, hypothesis, title_en, problem_en }) {
+/** Findings are added by a following UPDATE segment. */
+function formatNewOpenProblem({ id, title, severity, status, problem, title_en, problem_en }) {
   const en = { ...(title_en && { title: title_en }), ...(problem_en && { problem: problem_en }) };
   const entry = {
     id, title, severity, status, problem,
-    ...(hypothesis ? { hypothesis } : { findings: [] }),
+    findings: [],
     ...(Object.keys(en).length && { en }),
   };
   return printOpenProblem(Object.fromEntries(Object.entries(entry).filter(([, v]) => v !== undefined))).join('\n');
@@ -1303,29 +1303,11 @@ function findOpenProblem(lines, id) {
   return null;
 }
 
-/** Entry with `problem` and `hypothesis`: rewrite every line of a given field. */
-function updateProseEntry(block, id, updates) {
-  const applied = [];
-  let lines = block;
-  for (const values of updates) {
-    for (const [field, value] of Object.entries(values)) {
-      const rx = new RegExp(`^(\\s*${field}:\\s*)'(?:[^'\\\\]|\\\\.)*'`);
-      if (!lines.some(l => rx.test(l))) {
-        console.warn(`⚠ open problem "${id}" has no field "${field}" — skipped`);
-        continue;
-      }
-      lines = lines.map(l => l.replace(rx, (_, prefix) => `${prefix}${fmtOpVal(value)}`));
-      applied.push(field);
-    }
-  }
-  return { lines, applied };
-}
-
 const sameTests = (a, b) => a.length === b.length && a.every(t => b.includes(t));
 const testList = (value) => value.split(',').map(t => t.trim()).filter(Boolean);
 
 /**
- * Entry with findings: replace or add one finding per `finding` line; `open_*`
+ * Replace or add one finding per `finding` line; `open_*`
  * lines replace the whole list of questions. Prose is never appended.
  */
 function updateFindingsEntry(entry, id, updates) {
@@ -1346,7 +1328,6 @@ function updateFindingsEntry(entry, id, updates) {
       entry.en = { ...entry.en, [key]: v[`${key}_en`] };
       applied.push(key);
     }
-    if (v.hypothesis) skip('"hypothesis" does not exist here, use a finding');
     if (v.method_de || v.method_en) {
       if (!v.method_de || !v.method_en) skip('method needs both method_de and method_en');
       else { entry.method = { de: v.method_de, en: v.method_en }; applied.push('method'); }
@@ -1398,14 +1379,8 @@ function updateOpenProblemInSrc(src, id, updates) {
   // The entry is a plain object literal of this repository's data file.
   const entry = new Function(`return (${block.join('\n').replace(/,\s*$/, '')});`)();
 
-  let next, applied;
-  if ('hypothesis' in entry) {
-    ({ lines: next, applied } = updateProseEntry(block, id, updates));
-  } else {
-    applied = updateFindingsEntry(entry, id, updates);
-    next = printOpenProblem(entry);
-  }
-  if (applied.length) lines.splice(start, end - start, ...next);
+  const applied = updateFindingsEntry(entry, id, updates);
+  if (applied.length) lines.splice(start, end - start, ...printOpenProblem(entry));
   return { src: lines.join('\n'), applied };
 }
 

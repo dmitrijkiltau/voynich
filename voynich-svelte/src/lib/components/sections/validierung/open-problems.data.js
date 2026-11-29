@@ -1,19 +1,15 @@
 /**
  * Open problems. German top-level fields are the source text; `en` holds the
- * English translation of `title`, `problem` and `hypothesis` and is kept in
- * step by hand (entries without it fall back to German).
+ * English translation of `title` and `problem` and is kept in step by hand
+ * (entries without it fall back to German).
  *
- * Two shapes. Manuscript entries have a short `problem`, `findings`, `open`
- * questions and an optional `method` (each carrying both locales). Archived
- * entries have `problem` and `hypothesis`. The audit importer
- * (scripts/import-audit.js) replaces or adds one finding at a time; on an
- * archived entry an UPDATE rewrites every matching field line, so it also puts
- * the new German text into `en` until it is translated again.
+ * An entry has a short `problem`, `findings`, `open` questions and an optional
+ * `method` (these three carry both locales). The audit importer
+ * (scripts/import-audit.js) replaces or adds one finding at a time.
  *
  * @typedef {Object} OpenProblemText
  * @property {string} title
  * @property {string} problem
- * @property {string} [hypothesis]
  *
  * @typedef {{ de: string, en: string }} LocalizedText
  *
@@ -25,9 +21,9 @@
  * page). Entries without a scope (new importer entries) count as 'manuscript'.
  *
  * @typedef {'manuscript'|'hebrew-model'} OpenProblemScope
- * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings?: OpenProblemFinding[], open?: LocalizedText[], method?: LocalizedText, en?: OpenProblemText }} OpenProblem
+ * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings: OpenProblemFinding[], open?: LocalizedText[], method?: LocalizedText, en?: OpenProblemText }} OpenProblem
  *
- * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings?: { text: string, tests: string[] }[], open?: string[], method?: string }} ResolvedOpenProblem - one locale
+ * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings: { text: string, tests: string[] }[], open?: string[], method?: string }} ResolvedOpenProblem - one locale
  */
 
 /** @type {OpenProblem[]} */
@@ -37,13 +33,43 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Wortlängenverteilung',
     severity: 'hoch',
-    problem: 'Ursprüngliche These: Die Wortlängenverteilung sei zu schmal für freie semitische Morphologie (rigide Konzentration auf 4–8 EVA-Zeichen). Skaleninvariant gegen echte semitische Referenzen (Mischna, WLC) geprüft: Der Voynich-Variationskoeffizient (0,347) liegt im Bereich der Referenzen (0,326–0,363), nicht enger. Das genannte 4–8-Fenster fasst weniger Tokens (79,69 %) als jedes gleich breite Fenster in den semitischen Referenzen. Affigierungstiefe im Modell (R41-Kette, Obergrenze: maximal gegriffene Kette, der Rest muss ein korpusbelegtes Token sein): im Mittel 0,81 je Wort (sd 0,89, Maximum 5, Verteilung 0 bis 5: 18.010 / 8.840 / 9.542 / 606 / 49 / 2) gegen 0,43 Proklitika je Wort im WLC (sd 0,54, Maximum 4, Verteilung 0 bis 4: 168.457 / 110.388 / 5.732 / 57 / 1). Kennzahlen der Längenverteilung und Methode: siehe Wortlängen-Validierung.',
-    hypothesis: 'Erklärungsansätze (a) Abbreviatursystem und (b) registerbedingt reduzierte Formen entfallen, da keine Enge zu erklären ist. (c) Feste Slot-Grammatik bleibt als Beschreibung der Morphemstruktur bestehen, wird von der Längenverteilung aber weder gestützt noch gefordert. Zwei Restbefunde bleiben offen, sind aber nicht Teil von OP1: Voynich-Wörter sind im Konsonantenskelett ~13 % kürzer als mischnische, und 3,64 % der Tokens sind einbuchstabig (Frage der Wortabtrennung, nicht der Längenverteilung).',
     status: 'geprüft/entlastet',
+    problem: 'Ursprüngliche These: Die Wortlängenverteilung sei zu schmal für freie semitische Morphologie (rigide Konzentration auf 4–8 EVA-Zeichen).',
+    findings: [
+      {
+        de: 'Sie ist nicht enger: Der Voynich-Variationskoeffizient (0,347) liegt skaleninvariant im Bereich der Referenzen Mischna und WLC (0,326–0,363).',
+        en: 'It is not narrower: scale-invariantly, the Voynich coefficient of variation (0.347) lies within the range of the references Mishnah and WLC (0.326–0.363).',
+      },
+      {
+        de: 'Das 4–8-Fenster fasst weniger Tokens (79,69 %) als jedes gleich breite Fenster in den semitischen Referenzen.',
+        en: 'The 4–8 window holds fewer tokens (79.69 %) than any equally wide window in the Semitic references.',
+      },
+      {
+        de: 'Abbreviatursystem und registerbedingt reduzierte Formen entfallen als Erklärungen, da keine Enge zu erklären ist.',
+        en: 'An abbreviation system and register-related reduced forms drop out as explanations, since there is no narrowness to explain.',
+      },
+      {
+        de: 'Eine feste Slot-Grammatik bleibt als Beschreibung der Morphemstruktur bestehen; die Längenverteilung stützt und fordert sie nicht.',
+        en: 'A fixed slot grammar remains a description of the morpheme structure; the length distribution neither supports nor requires it.',
+      },
+    ],
+    open: [
+      {
+        de: 'Nicht Teil dieses Problems: Warum sind Voynich-Wörter im Konsonantenskelett ~13 % kürzer als mischnische?',
+        en: 'Not part of this problem: why are Voynich words ~13 % shorter than Mishnaic ones in the consonantal skeleton?',
+      },
+      {
+        de: 'Nicht Teil dieses Problems: 3,64 % der Tokens sind einbuchstabig, eine Frage der Wortabtrennung.',
+        en: 'Not part of this problem: 3.64 % of the tokens are single letters, a question of word division.',
+      },
+    ],
+    method: {
+      de: 'Affigierungstiefe im Modell (R41-Kette, Obergrenze: maximal gegriffene Kette, der Rest muss ein korpusbelegtes Token sein): im Mittel 0,81 je Wort (sd 0,89, Maximum 5) gegen 0,43 Proklitika je Wort im WLC (sd 0,54, Maximum 4).',
+      en: 'Affix depth in the model (R41 chain, upper bound: the longest chain is taken and the remainder must be a corpus-attested token): 0.81 per word on average (sd 0.89, maximum 5) against 0.43 proclitics per word in the WLC (sd 0.54, maximum 4).',
+    },
     en: {
       title: 'Word-length distribution',
-      problem: 'Original claim: the word-length distribution is too narrow for free Semitic morphology (rigid concentration on 4–8 EVA characters). Tested scale-invariantly against real Semitic references (Mishnah, WLC): the Voynich coefficient of variation (0.347) lies within the range of the references (0.326–0.363), not narrower. The 4–8 window mentioned holds fewer tokens (79.69 %) than any equally wide window in the Semitic references. Affix depth in the model (R41 chain, upper bound: the longest chain is taken and the remainder must be a corpus-attested token): 0.81 per word on average (sd 0.89, maximum 5, distribution 0 to 5: 18,010 / 8,840 / 9,542 / 606 / 49 / 2) against 0.43 proclitics per word in the WLC (sd 0.54, maximum 4, distribution 0 to 4: 168,457 / 110,388 / 5,732 / 57 / 1). Key figures of the length distribution and method: see the word-length validation.',
-      hypothesis: 'Explanations (a) abbreviation system and (b) register-related reduced forms no longer apply, since there is no narrowness to explain. (c) A fixed slot grammar remains as a description of the morpheme structure, but the length distribution neither supports nor requires it. Two residual findings remain open but are not part of OP1: in the consonantal skeleton Voynich words are ~13 % shorter than Mishnaic ones, and 3.64 % of the tokens are single letters (a question of word division, not of the length distribution).',
+      problem: 'Original claim: the word-length distribution is too narrow for free Semitic morphology (rigid concentration on 4–8 EVA characters).',
     },
   },
   {
@@ -124,13 +150,36 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Fehlende Blindprüfung durch einen Hebraisten',
     severity: 'mittel',
-    problem: 'Kein unabhängiger Hebraist hat das System bisher blind geprüft: Keine Fachperson, die das Entzifferungssystem nicht kennt, hat versucht, Voynich-Text damit zu lesen. Das wäre die stärkste Form der externen Validierung. Davon getrennt ist der Kohärenz-Blindtest unter OP15 (30 Passagen, drei projektfremde Bewertende): Er bewertet die Glossen übersetzter Passagen im Vergleich mit Kontrolltexten, nicht die hebräische Lesung selbst.',
-    hypothesis: 'Bis zur Blindvalidierung gilt: Das Entzifferungssystem ist eine Lesehypothese, keine bewiesene Entzifferung; nach OP15 unterscheiden sich seine Lesungen bisher nicht von denen der Kontrolltexte. Interne Kohärenz beweist keine externe Gültigkeit.',
     status: 'ausstehend',
+    problem: 'Kein unabhängiger Hebraist hat das System blind geprüft: Keine Fachperson, die es nicht kennt, hat versucht, Voynich-Text damit zu lesen.',
+    findings: [
+      {
+        de: 'Das wäre die stärkste Form der externen Validierung.',
+        en: 'That would be the strongest form of external validation.',
+      },
+      {
+        tests: ['blind-coherence'],
+        de: 'Davon getrennt ist der Kohärenz-Blindtest (OP15; 30 Passagen, drei projektfremde Bewertende): Er bewertet Glossen übersetzter Passagen gegen Kontrolltexte, nicht die hebräische Lesung selbst.',
+        en: 'The coherence blind test (OP15; 30 passages, three raters from outside the project) is separate: it rates glosses of translated passages against control texts, not the Hebrew reading itself.',
+      },
+      {
+        de: 'Bis zur Blindvalidierung ist das System eine Lesehypothese, keine bewiesene Entzifferung. Seine Lesungen unterscheiden sich nach OP15 bisher nicht von denen der Kontrolltexte.',
+        en: 'Until blind validation, the system is a reading hypothesis, not a proven decipherment. According to OP15, its readings so far do not differ from those of control texts.',
+      },
+      {
+        de: 'Interne Kohärenz beweist keine externe Gültigkeit.',
+        en: 'Internal coherence does not prove external validity.',
+      },
+    ],
+    open: [
+      {
+        de: 'Kann ein Hebraist, der das System nicht kennt, damit Voynich-Text lesen?',
+        en: 'Can a Hebraist who does not know the system read Voynich text with it?',
+      },
+    ],
     en: {
       title: 'No blind test by an independent Hebraist',
-      problem: 'No independent Hebraist has blind-tested the system so far: no specialist unfamiliar with the decipherment system has tried to read Voynich text with it. That would be the strongest form of external validation. Separate from this is the coherence blind test under OP15 (30 passages, three raters from outside the project): it rates the glosses of translated passages against control texts, not the Hebrew reading itself.',
-      hypothesis: 'Until blind validation: the decipherment system is a reading hypothesis, not a proven decipherment; according to OP15, its readings so far do not differ from those of control texts. Internal coherence does not prove external validity.',
+      problem: 'No independent Hebraist has blind-tested the system: no specialist unfamiliar with it has tried to read Voynich text with it.',
     },
   },
   {
@@ -138,13 +187,51 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Fehlende Exklusivitätsmessung des Regelwerks',
     severity: 'hoch',
-    problem: 'Die Exklusivitätsmessung ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig. Nach Lesarten-Kollaps (Release-Lauf, N={{CUT_SAMPLE}}, Seed 42, dieselbe Stichprobe wie im Systemdokument) liegt der TopGap-Median über analysierbaren Tokens bei {{CUT_TOPGAP_COLLAPSED}} und die Exklusivitätsquote bei {{CUT_EXCLUSIVITY}} % ({{CUT_READABLE}} analysierbare Tokens, Abschlussbedingung mindestens 1000, Schwelle 80 %). Dieselbe Kennzahl auf gleich großen Kontrollstichproben: Markov-2 {{CUT_EXCLUSIVITY_MARKOV}} %, Naibbe {{CUT_EXCLUSIVITY_NAIBBE}} %. Solange das Manuskript die Kontrollen nicht um mindestens 5 Prozentpunkte übertrifft, ist die Exklusivität eine Beschreibung des Regelwerks, kein Beleg für das Lesemodell (OP15). Die Regelabdeckung von Phase 2 (15/60 Regeln) umfasst alle per-Token-tauglichen Regeln. Unabhängig davon offen ist die Abdeckungsquote des Lesartengenerators (60 %).',
-    hypothesis: 'Die verbleibende Mehrdeutigkeit ist keine breite Streuung, sondern eine einzige Klasse: Präfix gegen Wurzelkonsonant (72 % der echten Fälle), konzentriert auf wenige hochfrequente Funktionsstämme (ol/al, ar/or, aiin, ky, ot). Diese Klasse ist am isolierten Token prinzipiell nicht auflösbar; sie erfordert einen kontextuellen CUT (Phase 3) auf geordneten Absatzsequenzen analog Phase 2b. Dreiteilige Abschlussbedingung: (a) Exklusivitätsquote über analysierbaren Tokens mindestens 80 % bei TopGap-Median über 20, gemessen nach Morphemketten-Kollaps und mit festem Seed, N mindestens 1000; (b) vollständige Regelabdeckung Phase 2 für die als per-Token-tauglich klassifizierten Regeln; (c) Abdeckungsquote separat ausgewiesen, nicht in die Exklusivitätskennzahl verrechnet. Von 60 Regeln sind 15 per-Token-tauglich (token-morphologisch, nicht Diskurs/Register/Struktur/Meta) und alle 15 im Generator formalisiert (R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2); (b) ist damit erfüllt. R17 (shol medial vs. sheol zeilenfinal) und R30 (sho- + Nomen) sind nicht per-Token-formalisierbar: R17 hängt von Zeilenposition und Sprache-A/B-Kontext ab, den der isolierte-Token-Generator architektonisch nicht hat; dieselbe Art Lücke, die R44 aus Phase 2b heraushält; R30s einziger im Lexikon getaggter Beleg (shodaiin = shod + daiin) ist ein Kompositum zweier eigenständiger Lexikonwörter statt einer Präfix+Wurzel-Struktur, und ein mechanisches sho-Strippen würde zudem die weit häufigeren shol/sheol-Wörter falsch zerlegen. R44, R46, R52a bleiben ungeprüfte Grenzfälle. Die Abdeckungslücke von 31 % ist ein Lexikon- und Generatorproblem und wird nicht als Mehrdeutigkeit gewertet.',
     status: 'teilweise offen',
+    problem: 'Die Exklusivitätsmessung des Regelwerks ist definiert und deterministisch reproduzierbar, aber noch nicht abschlussfähig.',
+    findings: [
+      {
+        de: 'Nach Lesarten-Kollaps liegt die Exklusivitätsquote bei {{CUT_EXCLUSIVITY}} % und der TopGap-Median bei {{CUT_TOPGAP_COLLAPSED}} ({{CUT_READABLE}} analysierbare Tokens).',
+        en: 'After reading collapse, the exclusivity rate is {{CUT_EXCLUSIVITY}} % and the median TopGap {{CUT_TOPGAP_COLLAPSED}} ({{CUT_READABLE}} analyzable tokens).',
+      },
+      {
+        de: 'Gleich große Kontrollstichproben: Markov-2 {{CUT_EXCLUSIVITY_MARKOV}} %, Naibbe {{CUT_EXCLUSIVITY_NAIBBE}} %. Solange das Manuskript sie nicht um mindestens 5 Prozentpunkte übertrifft, beschreibt die Exklusivität das Regelwerk und ist kein Beleg für das Lesemodell (OP15).',
+        en: 'Equally sized control samples: Markov-2 {{CUT_EXCLUSIVITY_MARKOV}} %, Naibbe {{CUT_EXCLUSIVITY_NAIBBE}} %. As long as the manuscript does not exceed them by at least 5 percentage points, exclusivity describes the rule set and is no evidence for the reading model (OP15).',
+      },
+      {
+        de: 'Die verbleibende Mehrdeutigkeit ist keine breite Streuung, sondern eine Klasse: Präfix gegen Wurzelkonsonant (72 % der echten Fälle), konzentriert auf wenige hochfrequente Funktionsstämme. Am isolierten Token ist sie prinzipiell nicht auflösbar.',
+        en: 'The remaining ambiguity is not a broad spread but a single class: prefix vs. root consonant (72 % of the genuine cases), concentrated on a few high-frequency function stems. It cannot in principle be resolved on the isolated token.',
+      },
+      {
+        de: 'Phase 2 formalisiert alle 15 per-Token-tauglichen der 60 Regeln.',
+        en: 'Phase 2 formalizes all 15 of the 60 rules that are suitable per token.',
+      },
+      {
+        de: 'Die Abdeckungslücke von 31 % ist ein Lexikon- und Generatorproblem und zählt nicht als Mehrdeutigkeit.',
+        en: 'The coverage gap of 31 % is a lexicon and generator problem and does not count as ambiguity.',
+      },
+    ],
+    open: [
+      {
+        de: 'Abschluss verlangt eine Exklusivitätsquote von mindestens 80 % bei TopGap-Median über 20 (nach Morphemketten-Kollaps, fester Seed, N mindestens 1000) und eine getrennt ausgewiesene Abdeckungsquote.',
+        en: 'Closing requires an exclusivity rate of at least 80 % with a median TopGap above 20 (after morpheme-chain collapse, fixed seed, N at least 1,000) and a separately reported coverage rate.',
+      },
+      {
+        de: 'Die Restklasse braucht einen kontextuellen CUT (Phase 3) auf geordneten Absatzsequenzen.',
+        en: 'The remaining class needs a contextual CUT (phase 3) on ordered paragraph sequences.',
+      },
+      {
+        de: 'Offen sind die Abdeckungsquote des Lesartengenerators (60 %) und die ungeprüften Grenzfälle R44, R46 und R52a.',
+        en: 'Open are the coverage rate of the interpretation generator (60 %) and the untested borderline cases R44, R46 and R52a.',
+      },
+    ],
+    method: {
+      de: 'Release-Lauf, N={{CUT_SAMPLE}}, Seed 42, dieselbe Stichprobe wie im Systemdokument. Funktionsstämme: ol/al, ar/or, aiin, ky, ot. Per-Token-tauglich heißt token-morphologisch: R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2. R17 hängt von Zeilenposition und Sprache A/B ab. R30 ist nur durch ein Kompositum belegt, und mechanisches sho-Strippen zerlegte shol/sheol falsch.',
+      en: 'Release run, N={{CUT_SAMPLE}}, seed 42, the same sample as in the system document. Function stems: ol/al, ar/or, aiin, ky, ot. Suitable per token means token-morphological: R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2. R17 depends on line position and Language A/B. R30 is attested only by a compound, and mechanical sho- stripping would wrongly split shol/sheol.',
+    },
     en: {
       title: 'Missing exclusivity measurement of the rule set',
-      problem: 'The exclusivity measurement is defined and deterministically reproducible, but cannot yet be finalized. After reading collapse (release run, N={{CUT_SAMPLE}}, seed 42, the same sample as in the system document), the median TopGap across analyzable tokens is {{CUT_TOPGAP_COLLAPSED}} and the exclusivity rate is {{CUT_EXCLUSIVITY}}% ({{CUT_READABLE}} analyzable tokens; the completion condition requires at least 1,000, threshold 80%). The same figure on equally sized control samples: Markov-2 {{CUT_EXCLUSIVITY_MARKOV}}%, Naibbe {{CUT_EXCLUSIVITY_NAIBBE}}%. As long as the manuscript does not exceed the controls by at least 5 percentage points, exclusivity is a description of the rule set, not evidence for the reading model (OP15). The rule coverage for Phase 2 (15/60 rules) includes all rules suitable for per-token analysis. Regardless of this, the coverage rate of the interpretation generator (60%) remains open.',
-      hypothesis: 'The remaining ambiguity is not a broad spread but a single class: prefix vs. root consonant (72 % of the genuine cases), concentrated on a few high-frequency function stems (ol/al, ar/or, aiin, ky, ot). This class cannot in principle be resolved on the isolated token; it requires a contextual CUT (phase 3) on ordered paragraph sequences, analogous to phase 2b. Three-part closing condition: (a) exclusivity rate over analyzable tokens of at least 80 % with a TopGap median above 20, measured after morpheme-chain collapse and with a fixed seed, N at least 1000; (b) full phase-2 rule coverage for the rules classified as per-token capable; (c) coverage rate reported separately, not folded into the exclusivity figure. Of 60 rules, 15 are per-token capable (token-morphological, not discourse/register/structure/meta) and all 15 are formalized in the generator (R1, R2, R3, R4, R8, R28, R40, R41, R45, R50, R59, R61, R65, R66, D1-D2); (b) is therefore met. R17 (shol medial vs. sheol line-final) and R30 (sho- + noun) cannot be formalized per token: R17 depends on line position and language-A/B context, which the isolated-token generator architecturally lacks; the same kind of gap that keeps R44 out of phase 2b; the only lexicon-tagged attestation of R30 (shodaiin = shod + daiin) is a compound of two independent lexicon words rather than a prefix+root structure, and mechanical sho- stripping would also wrongly split the far more frequent shol/sheol words. R44, R46, R52a remain untested borderline cases. The coverage gap of 31 % is a lexicon and generator problem and is not counted as ambiguity.',
+      problem: 'The exclusivity measurement of the rule set is defined and deterministically reproducible, but cannot yet be finalized.',
     },
   },
   {
@@ -152,13 +239,35 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'FOLIUM-Textfreiheit: Regel oder Layout-Artefakt?',
     severity: 'niedrig-mittel',
-    problem: '25/25 Folios zeigen FOLIUM-Textfreiheit (R60 Korollar 3, v8.7: ★★★★★). Die 25-Folio-Schwelle wurde mit f32r, f32v, f33v, f34r, f34v überschritten. Offene Grundsatzfrage bleibt: bewusste pharmakologische Kodierung oder rein layoutbedingtes Phänomen?',
-    hypothesis: 'Theoretische Reflexion: Wenn FOLIUM-Textfreiheit ein Artefakt wäre, müssten Blätter in Apex-Position (oben) Text haben. Aber f2v und f5r (riesige Rundblätter dominant) haben trotz Blatt-Dominanz KEINEN Text. Bei 25 Folios und 0 Gegenbeispielen spricht die Evidenz für semantische Intention. R60 Korollar 3 auf ★★★★★ aufgestuft.',
     status: 'offen',
+    problem: 'Ist die FOLIUM-Textfreiheit (R60 Korollar 3) bewusste pharmakologische Kodierung oder ein layoutbedingtes Phänomen?',
+    findings: [
+      {
+        de: '25 von 25 Folios zeigen sie, ohne Gegenbeispiel.',
+        en: '25 of 25 folios show it, without a counterexample.',
+      },
+      {
+        de: 'Wäre sie ein Artefakt, müssten Blätter in Apex-Position (oben) Text haben. f2v und f5r, von riesigen Rundblättern dominiert, haben trotzdem keinen.',
+        en: 'If it were an artifact, leaves in apex position (top) would have to carry text. f2v and f5r, dominated by huge round leaves, nevertheless have none.',
+      },
+      {
+        de: 'Nach theoretischer Reflexion spricht die Evidenz für semantische Intention; R60 Korollar 3 steht auf ★★★★★.',
+        en: 'By theoretical reflection, the evidence points to semantic intent; R60 corollary 3 stands at ★★★★★.',
+      },
+    ],
+    open: [
+      {
+        de: 'Die Grundsatzfrage bleibt offen: Kodierung oder Layout?',
+        en: 'The basic question remains open: encoding or layout?',
+      },
+    ],
+    method: {
+      de: 'Die 25-Folio-Schwelle wurde mit f32r, f32v, f33v, f34r und f34v überschritten.',
+      en: 'The 25-folio threshold was passed with f32r, f32v, f33v, f34r and f34v.',
+    },
     en: {
       title: 'FOLIUM text-freeness: rule or layout artifact?',
-      problem: '25/25 folios show FOLIUM text-freeness (R60 corollary 3, v8.7: ★★★★★). The 25-folio threshold was passed with f32r, f32v, f33v, f34r, f34v. The basic question remains open: deliberate pharmacological encoding or a purely layout-related phenomenon?',
-      hypothesis: 'Theoretical reflection: if FOLIUM text-freeness were an artifact, leaves in apex position (top) would have to carry text. But f2v and f5r (dominated by huge round leaves) have NO text despite the leaf dominance. With 25 folios and 0 counterexamples, the evidence points to semantic intent. R60 corollary 3 upgraded to ★★★★★.',
+      problem: 'Is FOLIUM text-freeness (R60 corollary 3) deliberate pharmacological encoding or a purely layout-related phenomenon?',
     },
   },
   {
@@ -166,13 +275,33 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Quire-E-Zoomorphie-Hypothese',
     severity: 'mittel',
-    problem: 'Quire E eröffnet mit f33r (Mandragora officinarum, humanoid) als zoomorpher Wurzel-Darstellung. f34v wurde zunächst als zoomorphe Bryonia gedeutet (Bryonia-Paar-Hypothese); der f34r-Audit zeigt jedoch eine fibrös-knollige Wurzel ohne zoomorphe Ausformung und eine Umbellifere (Seseli libanotis). Frage: Bleibt f33r ein isolierter Zoomorphie-Beleg in Quire E, oder setzt sich das Muster in f35r/f35v und weiteren Folios fort?',
-    hypothesis: 'Vollständige Prüfung aller 16 Folio-Seiten von Quire E (bE1–bE4: f33r/v, f34r/v, f35r/v, f36r/v, f37r/v, f38r/v, f39r/v, f40r/v) auf zoomorphe/anthropomorphe Wurzelmorphologie abgeschlossen. Nur f33r (Mandragora officinarum) zeigt eine figürliche Wurzeldarstellung. Alle übrigen 15 Seiten zeigen ausschließlich botanisch-naturalistische Wurzelformen (faserig, knollig, fingerartig verzweigt, radiär, zwiebelförmig) ohne erkennbare Kopf-, Rumpf- oder Gliedmaßenstruktur. Auch dort, wo die Beschreibung „fingerartige Fortsätze“ nennt (f36v, f37r, f37v), handelt es sich bildlich um schlanke Wurzelverzweigungen ohne humanoide Gesamtform. f35r/f35v (bislang offener Prüfpunkt der Arbeitshypothese) sowie f36r/v–f40r/v bestätigen: f33r bleibt ein isolierter Zoomorphie-Beleg innerhalb von Quire E. R60 Korollar 2 (Ikonographische Toxizitäts-Warnung) bleibt auf den Mandragora-Einzelbeleg beschränkt und wird NICHT als Quire-E-weite Erweiterung formalisiert.',
     status: 'geprüft/entlastet',
+    problem: 'Bleibt die humanoide Wurzel auf f33r ein isolierter Zoomorphie-Beleg in Quire E, oder setzt sich das Muster fort?',
+    findings: [
+      {
+        de: 'Nur f33r (Mandragora officinarum) zeigt unter allen 16 Seiten von Quire E eine figürliche Wurzeldarstellung.',
+        en: 'Of all 16 pages of Quire E, only f33r (Mandragora officinarum) shows a figurative root depiction.',
+      },
+      {
+        de: 'Die übrigen 15 Seiten zeigen ausschließlich botanisch-naturalistische Wurzeln ohne Kopf-, Rumpf- oder Gliedmaßenstruktur. „Fingerartige Fortsätze“ (f36v, f37r, f37v) sind bildlich schlanke Wurzelverzweigungen.',
+        en: 'The other 15 pages show only botanical, naturalistic roots without head, torso or limb structure. The “finger-like processes” (f36v, f37r, f37v) are slender root branches in the image.',
+      },
+      {
+        de: 'f34v wurde zunächst als zoomorphe Bryonia gedeutet; der f34r-Audit zeigt eine fibrös-knollige Wurzel ohne zoomorphe Ausformung und eine Umbellifere (Seseli libanotis).',
+        en: 'f34v was first read as a zoomorphic Bryonia; the f34r audit shows a fibrous, tuberous root without zoomorphic shaping and an umbellifer (Seseli libanotis).',
+      },
+      {
+        de: 'R60 Korollar 2 (ikonographische Toxizitäts-Warnung) bleibt auf den Mandragora-Einzelbeleg beschränkt und wird nicht auf Quire E erweitert.',
+        en: 'R60 corollary 2 (iconographic toxicity warning) stays limited to the single mandrake case and is not extended to Quire E.',
+      },
+    ],
+    method: {
+      de: 'Geprüft: bE1–bE4, f33r/v bis f40r/v.',
+      en: 'Reviewed: bE1–bE4, f33r/v to f40r/v.',
+    },
     en: {
       title: 'Quire E zoomorphism hypothesis',
-      problem: 'Quire E opens with f33r (Mandragora officinarum, humanoid) as a zoomorphic root depiction. f34v was first read as a zoomorphic Bryonia (Bryonia pair hypothesis); the f34r audit, however, shows a fibrous, tuberous root without zoomorphic shaping and an umbellifer (Seseli libanotis). Question: does f33r remain an isolated zoomorphic case in Quire E, or does the pattern continue in f35r/f35v and further folios?',
-      hypothesis: 'Full review of all 16 folio pages of Quire E (bE1–bE4: f33r/v, f34r/v, f35r/v, f36r/v, f37r/v, f38r/v, f39r/v, f40r/v) for zoomorphic/anthropomorphic root morphology completed. Only f33r (Mandragora officinarum) shows a figurative root depiction. All other 15 pages show exclusively botanical, naturalistic root forms (fibrous, tuberous, finger-like branching, radial, bulbous) without recognizable head, torso or limb structure. Even where the description mentions “finger-like processes” (f36v, f37r, f37v), the image shows slender root branches without a humanoid overall form. f35r/f35v (previously an open check point of the working hypothesis) and f36r/v–f40r/v confirm: f33r remains an isolated zoomorphic case within Quire E. R60 corollary 2 (iconographic toxicity warning) stays limited to the single mandrake case and is NOT formalized as a Quire-E-wide extension.',
+      problem: 'Does the humanoid root on f33r remain an isolated zoomorphic case in Quire E, or does the pattern continue?',
     },
   },
   {
@@ -180,13 +309,41 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Divergierende Präfix-Inventare zwischen Regelwerk, Grammatiktabelle und Segmentierer',
     severity: 'mittel',
-    problem: 'Drei Stellen definierten unterschiedliche Präfix-Inventare: R41 nannte vier Slotklassen (d-; o-/qo-; l-/k- gemeinsam; op-/of-), die GRAMMAR_PREFIX-Tabelle zehn Einträge (davon einige mechanical:false), und die mechanische Segmentierung eine eigene Neun-Einträge-Liste. Folgen (App-Seite, seit v9.9.3 behoben): k- wurde nie als Präfix gelesen, obwohl R41-Slot und Tabelleneintrag vorhanden (1.145–1.352 wortinitiale k-Belege, transkriptorabhängig); op-/of- wurde nie als Einheit erkannt, sondern zu o- + p- zerlegt bzw. bei f- gar nicht; p-, y-, t- wurden als R41-Schalen mitgezählt, obwohl sie in R41 keinen Slot haben; qok-/qod- waren nur im Segmentierer definiert; zwei unabhängige Prüfpfade innerhalb der App (die automatisch erzeugte Regel-Beleglage vs. der /api/gibberish/analyze-Endpunkt) konnten für dasselbe Wort gegenteilige Urteile liefern (ytoldy, otochor, oqotar). Zusätzlich zeigte ein Korpus-Nachaudit: l- und k- sind strikt sequentielle, keine gemeinsame Slots (l- vor k- 127:2, qo- vor k- 310:0, k-/t- komplementär: 0 gestapelte Belege), und op-/of- ist der äußerste Wrapper, nicht die innerste Schale (Positionsbindung 11,4 % gegen blankes p- 70,9 %), also kein Randallograph.',
-    hypothesis: 'Umgesetzt (v9.9.3): GRAMMAR_PREFIXES (grammar.data.js) ist die alleinige, handgepflegte App-Quelle mit Klassenzuordnung und R41-Hierarchieposition (r41Slot). Mechanische Stripliste, R41-Prüfung (checkR41) und Grammatik-Anzeigetabelle leiten sich vollständig daraus ab, keine Parallelliste mehr. k- und op-/of- sind jetzt mechanisch aktiv (k- guarded: nur bei etabliertem Rest oder folgendem Currier-Galgen, da k-/ch- vor Vokal oft Stamm-Allograph ist: lkeedy 39× vs. leedy 0× vs. lcheedy 9×); qok-/qod- sind als Einträge entfallen und lösen sich als qo-+k-/qo-+d- auf. Die drei ursprünglichen Teilfragen sind empirisch beantwortet: (1) p- bleibt eigenständige OP-A-Frage, klar von op-/of- getrennt; (2) k- ist eigenständig segmentierbar, aber lexikalisch guarded, nicht bedingungslos frei; (3) op-/of- ist korpusweit verteilt (343 Belege / 125 Folios, Schwerpunkt Rezeptteil f103–f116) statt auf Quire H beschränkt. Die beiden App-Prüfpfade aus dem Problemteil (automatisch erzeugte Regel-Beleglage und /api/gibberish/analyze) leiten ihr Präfix-Inventar damit aus derselben Quelle ab.',
     status: 'geprüft/entlastet',
+    problem: 'Regelwerk (R41), Grammatiktabelle und Segmentierer definierten unterschiedliche Präfix-Inventare.',
+    findings: [
+      {
+        de: 'Behoben auf App-Seite: Eine handgepflegte Präfixliste speist Segmentierung, R41-Prüfung und Grammatiktabelle; beide Prüfpfade der App leiten ihr Inventar aus ihr ab.',
+        en: 'Fixed on the app side: one hand-maintained prefix list feeds the segmentation, the R41 check and the grammar table; both check paths of the app derive their inventory from it.',
+      },
+      {
+        de: 'k- ist eigenständig segmentierbar, aber lexikalisch eingeschränkt: nur vor etabliertem Rest oder Currier-Galgen. op-/of- gilt als Einheit; qok-/qod- lösen sich als qo- + k-/d- auf.',
+        en: 'k- is segmentable on its own but lexically guarded: only before an established remainder or a Currier gallows. op-/of- counts as a unit; qok-/qod- resolve as qo- + k-/d-.',
+      },
+      {
+        de: 'p- bleibt eine eigene Frage (OP-A), klar getrennt von op-/of-.',
+        en: 'p- remains a separate question (OP-A), clearly separated from op-/of-.',
+      },
+      {
+        de: 'op-/of- ist korpusweit verteilt (343 Belege auf 125 Folios, Schwerpunkt Rezeptteil f103–f116), nicht auf Quire H beschränkt.',
+        en: 'op-/of- is spread across the corpus (343 attestations on 125 folios, concentrated in the recipe section f103–f116), not limited to Quire H.',
+      },
+      {
+        de: 'l- und k- sind sequentielle, keine gemeinsamen Slots (l- vor k- 127:2, qo- vor k- 310:0; k- und t- nie gestapelt).',
+        en: 'l- and k- are sequential, not shared slots (l- before k- 127:2, qo- before k- 310:0; k- and t- never stacked).',
+      },
+      {
+        de: 'op-/of- ist der äußerste Wrapper und kein Randallograph (Positionsbindung 11,4 % gegen blankes p- 70,9 %).',
+        en: 'op-/of- is the outermost wrapper and no edge allograph (positional binding 11.4 % vs. 70.9 % for bare p-).',
+      },
+    ],
+    method: {
+      de: 'Abweichungen vor der Korrektur: k- wurde nie als Präfix gelesen (1.145–1.352 wortinitiale Belege je Transkriptor), op-/of- zerlegt oder übersehen, p-, y-, t- als R41-Schalen gezählt; für ytoldy, otochor und oqotar urteilten die Prüfpfade gegensätzlich. Beispiel zur k-Einschränkung: lkeedy 39×, leedy 0×, lcheedy 9×.',
+      en: 'Divergences before the fix: k- was never read as a prefix (1,145–1,352 word-initial attestations, depending on the transcriber), op-/of- was split or missed, p-, y-, t- counted as R41 shells; the check paths gave opposite verdicts for ytoldy, otochor and oqotar. Example for the k- guard: lkeedy 39×, leedy 0×, lcheedy 9×.',
+    },
     en: {
       title: 'Diverging prefix inventories between rule set, grammar table and segmenter',
-      problem: 'Three places defined different prefix inventories: R41 named four slot classes (d-; o-/qo-; l-/k- shared; op-/of-), the GRAMMAR_PREFIX table ten entries (some of them mechanical:false), and the mechanical segmentation its own list of nine entries. Consequences (app side, fixed since v9.9.3): k- was never read as a prefix although an R41 slot and a table entry existed (1,145–1,352 word-initial k- attestations, depending on the transcriber); op-/of- was never recognized as a unit but split into o- + p-, or not recognized at all for f-; p-, y-, t- were counted as R41 shells although they have no slot in R41; qok-/qod- were defined only in the segmenter; two independent check paths within the app (the automatically generated rule attestations vs. the /api/gibberish/analyze endpoint) could give opposite verdicts for the same word (ytoldy, otochor, oqotar). In addition, a corpus re-audit showed: l- and k- are strictly sequential, not shared slots (l- before k- 127:2, qo- before k- 310:0, k-/t- complementary: 0 stacked attestations), and op-/of- is the outermost wrapper, not the innermost shell (positional binding 11.4 % vs. bare p- 70.9 %), so not an edge allograph.',
-      hypothesis: 'Implemented (v9.9.3): GRAMMAR_PREFIXES (grammar.data.js) is the single, hand-maintained app source with class assignment and R41 hierarchy position (r41Slot). The mechanical strip list, the R41 check (checkR41) and the grammar display table are derived entirely from it, with no parallel list any more. k- and op-/of- are now mechanically active (k- guarded: only with an established remainder or a following Currier gallows, since k-/ch- before a vowel is often a stem allograph: lkeedy 39× vs. leedy 0× vs. lcheedy 9×); qok-/qod- were dropped as entries and resolve as qo-+k-/qo-+d-. The three original sub-questions are answered empirically: (1) p- remains a separate OP-A question, clearly separated from op-/of-; (2) k- is segmentable on its own but lexically guarded, not unconditionally free; (3) op-/of- is distributed across the corpus (343 attestations / 125 folios, concentrated in the recipe section f103–f116) instead of being limited to Quire H. Both app check paths named in the problem (the automatically generated rule attestations and /api/gibberish/analyze) therefore derive their prefix inventory from the same source.',
+      problem: 'The rule set (R41), the grammar table and the segmenter defined different prefix inventories.',
     },
   },
   {
@@ -243,13 +400,37 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Nachbar-Selbstähnlichkeit (1-Edit-Content-Nachbarn)',
     severity: 'niedrig-mittel',
-    problem: 'Content×Content-1-Edit-Nachbarn liegen mit 1,86 % 3,20× über der Content-Baseline (0,58 %; 597 betroffene Paare, nach Ausschluss der Top-20-Formeltoken), z. B. `kshy/kchy`, `okay/oky`, `choty/chotey`, `chody/schody`, `chor/cthor`, `dol/dolo`. Falsifikationstest (M1): Lexikon-Klassifikation der 597 Paare (a_DISTINCT 17,8 %, a_DERIVED 8,2 %, b_VARIANT 1,3 %, b_UNLEX 72,7 %) plus Satelliten-Test auf Positionsbindung.',
-    hypothesis: 'Satelliten-Test widerlegt die Selbstzitat-Hypothese: seltene Beinahe-Zwillinge sind nicht an ihren Hub gebunden (Adjazenz-Bindung seltener Tokens 1,1 % vs. häufiger 5,9 %; nur 3 % der seltenen Mehrfach-Tokens ≥ 50 %-gebunden gegen 1 % Shuffle-Baseline, 0 % vollständig gebunden, also keine Satellitenpopulation). Die Nachbar-Ähnlichkeit ist morphologische Adjazenz (Proklitika-Ketten wie `shol`→`dshol`, `chor`→`ychor`, `chy`→`kchy`, sowie Wurzelecho), kein generatives Selbstzitat-Artefakt. Einschränkung nach Abgleich mit OP-A: Für die initial-konfinierten Proklitikon-Formen (`ychor`, `dshol`, `qotchor`, `tchor`, `dshor` u. a.) gilt dies NICHT: Die Positions-Konfinierung (siehe OP-A) weist sie als Randallograph-Kandidaten für merge/umwidmen aus, nicht als lexikalisch frei kombinierende Morpheme, und damit als OP-A-Fall statt als Substratbeleg. Für nicht-konfinierte Wurzelecho-/Adjazenzpaare bleibt die Aussage bestehen: sprachtypisch, stützt das Substrat eher als es zu widerlegen. Realer Rest (nur 26 % der Paare lösen sich in zwei distinkte Lesarten auf, darunter Ein-Galgen-Tausch-Paare wie `kshy`/`kchy`, `chor`/`cthor`) verschiebt sich zu OP5 (Exklusivität) als Kontrollmetrik.',
     status: 'geprüft/entlastet',
+    problem: 'Inhaltswörter mit einem Zeichen Unterschied (1-Edit) stehen auffällig oft benachbart: 1,86 %, das 3,20-Fache der Content-Baseline (0,58 %). Zitiert sich ein Generator selbst?',
+    findings: [
+      {
+        de: 'Ein Satelliten-Test widerlegt das Selbstzitat: Seltene Beinahe-Zwillinge sind nicht an ihren Hub gebunden (Adjazenz-Bindung seltener Tokens 1,1 %, häufiger 5,9 %).',
+        en: 'A satellite test refutes self-citation: rare near-twins are not bound to their hub (adjacency binding of rare tokens 1.1 %, of frequent ones 5.9 %).',
+      },
+      {
+        de: 'Nur 3 % der seltenen Mehrfach-Tokens sind zu mindestens 50 % gebunden (Shuffle-Baseline 1 %), keines vollständig.',
+        en: 'Only 3 % of the rare multi-occurrence tokens are at least 50 % bound (shuffle baseline 1 %), none fully.',
+      },
+      {
+        de: 'Die Ähnlichkeit ist morphologische Adjazenz (Proklitika-Ketten wie shol → dshol) und Wurzelecho. Für nicht positionsgebundene Paare ist das sprachtypisch.',
+        en: 'The similarity is morphological adjacency (proclitic chains such as shol → dshol) and root echo. For pairs without positional confinement this is typical of language.',
+      },
+      {
+        de: 'Das gilt nicht für initial gebundene Proklitikon-Formen (etwa ychor, dshol, qotchor): Sie sind Randallograph-Kandidaten (OP-A), keine frei kombinierenden Morpheme.',
+        en: 'This does not hold for initially confined proclitic forms (such as ychor, dshol, qotchor): they are edge-allograph candidates (OP-A), not freely combining morphemes.',
+      },
+      {
+        de: 'Nur 26 % der Paare lösen sich in zwei distinkte Lesarten auf, darunter Ein-Galgen-Tausch wie kshy/kchy. Dieser Rest geht als Kontrollmetrik an OP5.',
+        en: 'Only 26 % of the pairs resolve into two distinct readings, including single-gallows swaps such as kshy/kchy. This remainder passes to OP5 as a control metric.',
+      },
+    ],
+    method: {
+      de: '597 betroffene Content×Content-Paare ohne die 20 häufigsten Formeltokens. Lexikon-Klassifikation: a_DISTINCT 17,8 %, a_DERIVED 8,2 %, b_VARIANT 1,3 %, b_UNLEX 72,7 %. Weitere Paare: okay/oky, choty/chotey, chody/schody, chor/cthor, dol/dolo.',
+      en: '597 affected content×content pairs, excluding the top 20 formula tokens. Lexicon classification: a_DISTINCT 17.8 %, a_DERIVED 8.2 %, b_VARIANT 1.3 %, b_UNLEX 72.7 %. Further pairs: okay/oky, choty/chotey, chody/schody, chor/cthor, dol/dolo.',
+    },
     en: {
       title: 'Neighbor self-similarity (1-edit content neighbors)',
-      problem: 'Content×content 1-edit neighbors, at 1.86 %, lie 3.20× above the content baseline (0.58 %; 597 affected pairs, after excluding the top 20 formula tokens), e.g. `kshy/kchy`, `okay/oky`, `choty/chotey`, `chody/schody`, `chor/cthor`, `dol/dolo`. Falsification test (M1): lexicon classification of the 597 pairs (a_DISTINCT 17.8 %, a_DERIVED 8.2 %, b_VARIANT 1.3 %, b_UNLEX 72.7 %) plus a satellite test for positional binding.',
-      hypothesis: 'The satellite test refutes the self-citation hypothesis: rare near-twins are not bound to their hub (adjacency binding of rare tokens 1.1 % vs. frequent ones 5.9 %; only 3 % of the rare multi-occurrence tokens ≥ 50 % bound vs. a 1 % shuffle baseline, 0 % fully bound, so no satellite population). The neighbor similarity is morphological adjacency (proclitic chains such as `shol`→`dshol`, `chor`→`ychor`, `chy`→`kchy`, and root echo), not a generative self-citation artifact. Restriction after comparison with OP-A: this does NOT hold for the initially confined proclitic forms (`ychor`, `dshol`, `qotchor`, `tchor`, `dshor` etc.): positional confinement (see OP-A) marks them as edge-allograph candidates for merge/reassign, not as lexically freely combining morphemes, and thus as an OP-A case rather than evidence for the substrate. For non-confined root-echo/adjacency pairs the statement stands: typical of language, it supports the substrate rather than refuting it. The real remainder (only 26 % of the pairs resolve into two distinct readings, including single-gallows swap pairs such as `kshy`/`kchy`, `chor`/`cthor`) shifts to OP5 (exclusivity) as a control metric.',
+      problem: 'Content words one edit apart are neighbours conspicuously often: 1.86 %, 3.20 times the content baseline (0.58 %). Is a generator citing itself?',
     },
   },
   {
@@ -257,13 +438,37 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Lesungen nicht von Kontrollen unterscheidbar',
     severity: 'hoch',
-    problem: 'Dieselbe Lesepipeline (Lexikon, CUT-Zerlegung, Wort-für-Wort-Glossen) liest sinnfreien Markov-2-Text aus Voynich-Glyphen und lateinischen Naibbe-Chiffretext fast genauso gut wie das Manuskript: sichere CUT-Lesungen 52,5 % bzw. 47,8 % gegenüber 53,4 %, Lexikontreffer 57,7 % bzw. 50,7 % gegenüber 59,0 %. Bei Markov-2 überlappen die Konfidenzintervalle, Naibbe erreicht 86 bis 90 % des Manuskriptwerts. Im Blindtest (30 Passagen, drei Bewertende, vorab festgelegte Regel) wirken die übersetzten Voynich-Passagen nicht zusammenhängender als übersetzter Markov-Text (Mittel 2,20 gegenüber 2,30; p = 0,68). Die Pipeline misst damit Ähnlichkeit zur Voynich-Wortoberfläche, nicht Bedeutung. Details: siehe Modellvergleich.',
-    hypothesis: 'Wort- und Satzlesungen gelten nicht als Beleg für das hebräische Lesemodell, solange sie die Kontrollen nicht klar übertreffen. Ein künftiger Test sollte mit festem, eingefrorenem Schlüssel zurückgehaltene Folios und Kontrolltexte dekodieren und die Ausgaben mit einem Sprachmodell der Zielsprache bewerten, statt mit wenigen menschlichen Bewertenden.',
     status: 'geprüft/belastet',
+    problem: 'Die Lesepipeline (Lexikon, CUT-Zerlegung, Wort-für-Wort-Glossen) liest sinnfreie Kontrolltexte fast genauso gut wie das Manuskript.',
+    findings: [
+      {
+        tests: ['method-step1'],
+        de: 'Sichere CUT-Lesungen: Manuskript 53,4 %, Markov-2 aus Voynich-Glyphen 52,5 %, lateinischer Naibbe-Chiffretext 47,8 %. Lexikontreffer: 59,0 %, 57,7 % und 50,7 %.',
+        en: 'Confident CUT readings: manuscript 53.4 %, Markov-2 from Voynich glyphs 52.5 %, Latin Naibbe ciphertext 47.8 %. Lexicon hits: 59.0 %, 57.7 % and 50.7 %.',
+      },
+      {
+        de: 'Bei Markov-2 überlappen die Konfidenzintervalle, Naibbe erreicht 86 bis 90 % des Manuskriptwerts.',
+        en: 'For Markov-2 the confidence intervals overlap; Naibbe reaches 86 to 90 % of the manuscript value.',
+      },
+      {
+        tests: ['blind-coherence'],
+        de: 'Blindtest (30 Passagen, drei Bewertende, vorab festgelegte Regel): Übersetzte Voynich-Passagen wirken nicht zusammenhängender als übersetzter Markov-Text (Mittel 2,20 gegenüber 2,30; p = 0,68).',
+        en: 'Blind test (30 passages, three raters, rule fixed in advance): translated Voynich passages do not read as more coherent than translated Markov text (mean 2.20 vs. 2.30; p = 0.68).',
+      },
+      {
+        de: 'Die Pipeline misst Ähnlichkeit zur Voynich-Wortoberfläche, nicht Bedeutung. Wort- und Satzlesungen sind kein Beleg für das hebräische Lesemodell, solange sie die Kontrollen nicht klar übertreffen.',
+        en: 'The pipeline measures similarity to the Voynich word surface, not meaning. Word and sentence readings are no evidence for the Hebrew reading model as long as they do not clearly beat the controls.',
+      },
+    ],
+    open: [
+      {
+        de: 'Ungetestet: zurückgehaltene Folios und Kontrolltexte mit eingefrorenem Schlüssel dekodieren und die Ausgaben mit einem Sprachmodell der Zielsprache bewerten statt mit wenigen Menschen.',
+        en: 'Untested: decoding held-back folios and control texts with a frozen key and rating the outputs with a language model of the target language instead of a few human raters.',
+      },
+    ],
     en: {
       title: 'Readings not distinguishable from controls',
-      problem: 'The same reading pipeline (lexicon, CUT decomposition, word-by-word glosses) reads meaningless Markov-2 text from Voynich glyphs and Latin Naibbe ciphertext almost as well as the manuscript: confident CUT readings 52.5 % and 47.8 % vs. 53.4 %, lexicon hits 57.7 % and 50.7 % vs. 59.0 %. For Markov-2 the confidence intervals overlap, Naibbe reaches 86 to 90 % of the manuscript value. In the blind test (30 passages, three raters, rule fixed in advance), the translated Voynich passages do not read as more coherent than translated Markov text (mean 2.20 vs. 2.30; p = 0.68). The pipeline thus measures similarity to the Voynich word surface, not meaning. Details: see the model comparison.',
-      hypothesis: 'Word and sentence readings do not count as evidence for the Hebrew reading model as long as they do not clearly beat the controls. A future test should decode held-back folios and control texts with a fixed, frozen key and rate the outputs with a language model of the target language instead of a few human raters.',
+      problem: 'The reading pipeline (lexicon, CUT decomposition, word-by-word glosses) reads meaningless control texts almost as well as the manuscript.',
     },
   },
   {
@@ -340,13 +545,55 @@ export const OPEN_PROBLEMS = [
     scope: 'hebrew-model',
     title: 'Zeichenzuordnung erklärt Entropie und Positionsbindung nicht',
     severity: 'hoch',
-    problem: 'Hebräischer und aramäischer Text, mit der projekteigenen Zuordnung ins EVA übertragen, erreicht H2 2,87–3,46 bit (Manuskript 2,12) und eine Positionsbindung von 0,19–0,41 (Manuskript 0,70), über 22 Varianten der offenen Tabellenentscheidungen. Die Zuordnung ist zudem unvollständig und nicht umkehrbar: ז und צ sowie mehrere Vokalzeichen fehlen, eine strikte Tabellenkodierung trifft nur 47 von 434 Lexikoneinträgen (Stand des Tests vom 28.10.2026; das Lexikon listet heute {{LEXIKON_ALL}}), und die Lesungen haben keine hebräische Buchstabenverteilung (ב, ג, ז, צ kommen im Lexikon nie vor). Rückwärts gelesen erben die Lesungen die Voynich-Struktur (H2 2,25 gegenüber 3,06–3,22 bei echtem Hebräisch mit gleich kleinem Wortschatz). Details: siehe Modellvergleich. Messung aus OP3 im Konsonantenskelett des Modells: Die Konditionalentropie zweiter Ordnung wurde einheitengematcht gegen den WLC-Referenztext neu gemessen (Voynich H-Layer, 32.646 Tokens aus 202 Folios; WLC 301.837 hebräische Tokens aus 39 Büchern). Hebräisch dient dabei als natürlichsprachige Referenz, nicht als Annahme über das Manuskript. Leitvergleich ist das Konsonantenskelett, auf beiden Seiten identisch definiert als Zeichenfolge nach Entfernen aller Vokalzeichen, auf der Voynich-Seite nach Anwendung der Mappingtabelle. Voynichese liegt bei 2,276 bit (95-Prozent-Intervall 2,240 bis 2,310), das hebräische Referenzkorpus bei 3,739 bit (3,701 bis 3,766); der Abstand beträgt 1,46 bit bei vergleichbarer mittlerer Wortlänge (3,86 gegenüber 3,92 Konsonanten). Der Abstand ist gegenüber der Wahl der Analyseeinheit stabil und liegt in jeder gematchten Konvention zwischen 1,3 und 1,6 bit. Inventargröße, Typenwiederholung, unmittelbare Wortwiederholung und die Compound-Einheiten der Mappingtabelle erklären zusammen rund 0,2 bit. Die Zurückführung auf die positionelle Vorhersagbarkeit des Slot-Systems wird durch die direkte Messung nicht getragen. Die Kompression ist sequentiell, nicht positional Positionskenntnis senkt die Entropie im Manuskript um 0,32 bit (H1 3,307 auf H_pos 2,983), Kenntnis des Vorgängerzeichens um 1,03 bit; im hebräischen Referenzkorpus betragen dieselben Werte 0,12 und 0,32 bit. Das Entfernen der über die Segmentierung bestätigten Präfixe und Suffixe senkt die Wurzel-H2 auf 2,000 bit und vergrößert den Abstand auf 1,64 bit, statt ihn zu verkleinern die morphologische Affixschicht trägt die Kompression nicht, sie liegt im Wurzelmaterial selbst. Der Befund ist über Sprache-A-Ankerfolios und übrige Folios homogen (2,303 gegenüber 2,227 bit).',
-    hypothesis: 'Eine verbose Chiffre mit hebräischem Klartext erreicht die Voynich-Werte genauso gut wie mit lateinischem, die Entropie schließt eine hebräische Vorlage also nicht aus. Die bestehende Zuordnung erklärt sie aber nicht. Ein vollständiges, umkehrbares Kodierungsverfahren wurde daraufhin vorregistriert und einmal getestet (14.11.2026): H2 2,86 bit, Positionsbindung 0,31, Ø Wortlänge 8,2, Zipf α 0,86; schlechter als die Naibbe-Chiffre bei fünf von sechs Kennzahlen. Ein zweites Verfahren mit den dokumentierten Präfixen und dem Suffix -aiin des Modells (nach dem ersten Ergebnis entworfen, ebenfalls vorregistriert) änderte nichts: H2 2,95 bit, Positionsbindung 0,30, Ø Wortlänge 8,0, schlechter als Naibbe bei fünf von sechs Kennzahlen. Offen bleibt, ob ein nicht wortweises Verfahren das ändert; jedes wäre ein neuer, neu einzufrierender Test.',
     status: 'geprüft/belastet',
+    problem: 'Die Zeichenzuordnung des Modells erklärt Entropie und Positionsbindung des Manuskripts nicht.',
+    findings: [
+      {
+        tests: ['encoding'],
+        de: 'Hebräisch und Aramäisch, damit in EVA übertragen, erreichen H2 2,87–3,46 bit (Manuskript 2,12) und Positionsbindung 0,19–0,41 (0,70), über 22 Tabellenvarianten.',
+        en: 'Hebrew and Aramaic, transferred into EVA with it, reach H2 2.87–3.46 bit (manuscript 2.12) and positional binding 0.19–0.41 (0.70), across 22 table variants.',
+      },
+      {
+        de: 'Die Zuordnung ist unvollständig und nicht umkehrbar: ז, צ und Vokalzeichen fehlen, strikt kodierbar waren 47 von 434 Lexikoneinträgen (28.10.2026; heute {{LEXIKON_ALL}} Einträge). Die Lesungen haben keine hebräische Buchstabenverteilung; ב, ג, ז, צ kommen im Lexikon nie vor.',
+        en: 'It is incomplete and irreversible: ז, צ and vowel signs are missing; only 47 of 434 lexicon entries encoded strictly (2026-10-28; now {{LEXIKON_ALL}} entries). Readings lack a Hebrew letter distribution; ב, ג, ז, צ never occur in the lexicon.',
+      },
+      {
+        de: 'Rückwärts gelesen erben die Lesungen die Voynich-Struktur: H2 2,25 gegen 3,06–3,22 bei echtem Hebräisch mit gleich kleinem Wortschatz.',
+        en: 'Read backwards, the readings inherit the Voynich structure: H2 2.25 vs. 3.06–3.22 for real Hebrew with an equally small vocabulary.',
+      },
+      {
+        tests: ['naibbe-hebrew'],
+        de: 'Eine verbose Chiffre trifft die Voynich-Werte mit hebräischem so gut wie mit lateinischem Klartext: Die Entropie schließt Hebräisch nicht aus, die Zuordnung erklärt sie nicht.',
+        en: 'A verbose cipher fits as well with Hebrew plaintext as with Latin: entropy does not rule out Hebrew, but the mapping does not explain it.',
+      },
+      {
+        tests: ['reversible-code'],
+        de: 'Vollständiger, umkehrbarer Kode (vorregistriert, ein Lauf): H2 2,86 bit, Positionsbindung 0,31, Wortlänge 8,2, Zipf α 0,86; bei fünf von sechs Kennzahlen schlechter als Naibbe.',
+        en: 'Complete, reversible code (pre-registered, one run): H2 2.86 bit, positional binding 0.31, word length 8.2, Zipf α 0.86; worse than Naibbe on five of six statistics.',
+      },
+      {
+        tests: ['reversible-code-2'],
+        de: 'Mit Modellpräfixen und -aiin (nach dem ersten Ergebnis entworfen, vorregistriert): H2 2,95 bit, Positionsbindung 0,30, Wortlänge 8,0; ebenso fünf von sechs.',
+        en: 'With the model’s prefixes and -aiin (designed after the first result, pre-registered): H2 2.95 bit, positional binding 0.30, word length 8.0; again five of six.',
+      },
+      {
+        de: 'Im Konsonantenskelett des Modells beträgt der H2-Abstand zum WLC 1,46 bit (1,3 bis 1,6 je Konvention). Er liegt im Wurzelmaterial und ist sequentiell, nicht positional; das Slot-System trägt ihn nach dieser Messung nicht.',
+        en: 'In the consonantal skeleton, H2 is 1.46 bit below the WLC (1.3–1.6 by convention). The gap is sequential, not positional, and lies in root material; this does not trace it to the slot system.',
+      },
+    ],
+    open: [
+      {
+        de: 'Ändert ein nicht wortweises Verfahren das? Jedes wäre ein neuer, neu einzufrierender Test.',
+        en: 'Would a non-word-wise procedure change this? Each needs a newly frozen test.',
+      },
+    ],
+    method: {
+      de: 'H-Layer 32.646 Tokens aus 202 Folios, WLC 301.837 Tokens aus 39 Büchern, als Referenzsprache, nicht als Annahme. Skelett: Zeichenfolge ohne Vokalzeichen, Voynich nach der Mappingtabelle. H2 2,276 bit (95 %: 2,240–2,310) gegen 3,739 (3,701–3,766), Wortlänge 3,86 gegen 3,92. Inventar, Wiederholungen und Compound-Einheiten erklären rund 0,2 bit. Position senkt die Entropie um 0,32 bit (H1 3,307, H_pos 2,983), das Vorgängerzeichen um 1,03; Hebräisch: 0,12 und 0,32. Ohne Affixe: Wurzel-H2 2,000, Abstand 1,64. Sprache-A-Ankerfolios 2,303, übrige 2,227.',
+      en: 'H layer 32,646 tokens from 202 folios, WLC 301,837 tokens from 39 books, as a reference language, not an assumption. Skeleton: character sequence without vowel signs, Voynich after the mapping table. H2 2.276 bit (95 %: 2.240–2.310) vs. 3.739 (3.701–3.766), word length 3.86 vs. 3.92. Inventory, repetition and compound units explain about 0.2 bit. Position lowers the entropy by 0.32 bit (H1 3.307, H_pos 2.983), the preceding character by 1.03; Hebrew: 0.12 and 0.32. Without affixes: root H2 2.000, gap 1.64. Language A anchor folios 2.303, others 2.227.',
+    },
     en: {
       title: 'Character mapping explains neither entropy nor positional binding',
-      problem: 'Hebrew and Aramaic text, transferred into EVA with the project’s own mapping, reaches H2 2.87–3.46 bit (manuscript 2.12) and a positional binding of 0.19–0.41 (manuscript 0.70), across 22 variants of the open table decisions. The mapping is also incomplete and not reversible: ז and צ as well as several vowel signs are missing, a strict table encoding matches only 47 of 434 lexicon entries (state at the test of 2026-10-28; the lexicon now lists {{LEXIKON_ALL}}), and the readings do not have a Hebrew letter distribution (ב, ג, ז, צ never occur in the lexicon). Read backwards, the readings inherit the Voynich structure (H2 2.25 vs. 3.06–3.22 for real Hebrew with an equally small vocabulary). Details: see the model comparison. Measurement from OP3 in the model’s consonantal skeleton: Second-order conditional entropy was re-measured unit-matched against the WLC reference text (Voynich H-layer, 32,646 tokens from 202 folios; WLC 301,837 Hebrew tokens from 39 books). Hebrew serves as a natural-language reference here, not as an assumption about the manuscript. The main comparison is the consonantal skeleton, defined identically on both sides as the character sequence after removing all vowel signs, on the Voynich side after applying the mapping table. Voynichese lies at 2.276 bit (95 % interval 2.240 to 2.310), the Hebrew reference corpus at 3.739 bit (3.701 to 3.766); the gap is 1.46 bit at comparable mean word length (3.86 vs. 3.92 consonants). The gap is stable against the choice of analysis unit and lies between 1.3 and 1.6 bit in every matched convention. Inventory size, type repetition, immediate word repetition and the compound units of the mapping table together explain about 0.2 bit. The direct measurement does not support tracing the deviation back to the positional predictability of the slot system. The compression is sequential, not positional: knowing the position lowers the entropy in the manuscript by 0.32 bit (H1 3.307 to H_pos 2.983), knowing the preceding character by 1.03 bit; in the Hebrew reference corpus the same values are 0.12 and 0.32 bit. Removing the prefixes and suffixes confirmed by the segmentation lowers the root H2 to 2.000 bit and widens the gap to 1.64 bit instead of narrowing it: the morphological affix layer does not carry the compression, it lies in the root material itself. The finding is homogeneous across language-A anchor folios and the remaining folios (2.303 vs. 2.227 bit).',
-      hypothesis: 'A verbose cipher with Hebrew plaintext reaches the Voynich values just as well as one with Latin, so the entropy does not rule out a Hebrew source text. The existing mapping, however, does not explain it. A complete, reversible encoding procedure was then pre-registered and tested once (2026-11-14): H2 2.86 bit, positional binding 0.31, mean word length 8.2, Zipf α 0.86; worse than the Naibbe cipher on five of six statistics. A second procedure with the model’s documented prefixes and the suffix -aiin (designed after the first result, also pre-registered) changed nothing: H2 2.95 bit, positional binding 0.30, mean word length 8.0, worse than Naibbe on five of six statistics. Whether a non-word-wise procedure would change this is open; each would be a new test to freeze again.',
+      problem: 'The model’s mapping explains neither the manuscript’s entropy nor its positional binding.',
     },
   },
   {
@@ -439,8 +686,8 @@ export const MANUSCRIPT_PROBLEMS = OPEN_PROBLEMS.filter((p) => p.scope !== 'hebr
 export const ARCHIVED_PROBLEMS = OPEN_PROBLEMS.filter((p) => p.scope === 'hebrew-model');
 
 /**
- * Title, problem and hypothesis in the requested locale (findings, open questions
- * and method are resolved by resolveOpenProblem in $lib).
+ * Title and problem in the requested locale (findings, open questions and method
+ * are resolved by resolveOpenProblem in $lib).
  * @param {OpenProblem} p
  * @param {'en'|'de'} locale
  * @returns {OpenProblem}

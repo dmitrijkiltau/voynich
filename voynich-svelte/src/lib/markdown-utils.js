@@ -28,9 +28,8 @@ export function tbl(headers, rows) {
 }
 
 /**
- * Open problems as Markdown entries: heading, severity and status, then either the
- * findings with their tests and the open questions, or finding and working hypothesis.
- * The method of a structured entry stays on the site.
+ * Open problems as Markdown entries: heading, severity and status, the problem, the
+ * findings with their tests and the open questions. The method stays on the site.
  * @param {'en'|'de'} locale
  * @param {import('./components/sections/validierung/open-problems.data.js').OpenProblem[]} problems
  * @param {typeof resolveOpenProblem} [resolve] resolveModelProblem for the archived model's problems
@@ -51,9 +50,7 @@ export function problemEntries(locale, problems, resolve = resolveOpenProblem) {
     '',
     p.problem,
     '',
-    ...(p.findings
-      ? (p.findings.length ? [`**${C.findingsLabel}**`, '', ...p.findings.map(finding), ''] : [])
-      : [`_${L.colWorkingHyp}: ${p.hypothesis}_`, '']),
+    ...(p.findings.length ? [`**${C.findingsLabel}**`, '', ...p.findings.map(finding), ''] : []),
     ...(p.open ? [`**${C.openLabel}**`, '', ...p.open.map((q) => `- ${q}`), ''] : []),
   ]);
 }

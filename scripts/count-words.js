@@ -113,7 +113,6 @@ for (const problem of MANUSCRIPT_PROBLEMS) {
     // The closed method disclosure is outside the budget.
     const parts = [
       text.problem,
-      text.hypothesis,
       ...(problem.findings ?? []).map((f) => f[locale]),
       ...(problem.open ?? []).map((q) => q[locale]),
     ];
