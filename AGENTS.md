@@ -234,7 +234,7 @@ A new result updates its homes. It never appends a paragraph to an existing text
 
 ## Budgets (words per locale)
 
-Register question 20, register result 60, open problem 180 in total, section intro 40, note 40, API description 40, changelog line 20. `node scripts/count-words.js` lists what is over. Budgets warn, they do not fail.
+Register question 20, register result 60, open problem 220 in total, section intro 40, note 40, API description 40, changelog line 20. `node scripts/count-words.js` lists what is over. Budgets warn, they do not fail.
 
 Text a reader needs only to judge a verdict goes into the optional `method` field (a closed disclosure), which has no budget.
 
@@ -577,7 +577,7 @@ Update:
   OPEN_PROBLEMS
 ```
 
-A manuscript entry has a short `problem`, a list of `findings` (each with the ids of its tests), a list of `open` questions and optionally `method`. A new result replaces or adds one finding. Entries not yet converted and all archived entries keep `problem` and `hypothesis`.
+A manuscript entry has a short `problem`, a list of `findings` (each with the ids of its tests), a list of `open` questions and optionally `method`. A new result replaces or adds one finding. Archived entries keep `problem` and `hypothesis`.
 
 `scope: 'manuscript'` entries appear in the system document, the validation page and `llms.txt`; they do not rest on the archived model (a variant that uses its tables is labelled as such, or moves to an archived entry); `scope: 'hebrew-model'` entries appear in the archive only.
 

@@ -28,7 +28,7 @@ const ALL = process.argv.includes('--all');
 const BUDGET = {
   question: 20,
   result: 60,
-  openProblem: 180,
+  openProblem: 220,
   intro: 40,
   note: 40,
   api: 40,

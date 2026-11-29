@@ -55,6 +55,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     op1LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung?check=word-length">Wortlängen-Validierung</a>.',
     op2LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung?check=slot-grammar">Slot-Grammatik-Audit</a>.',
     op3LinkHtml: 'Kennzahlen, Tabelle und Methode: <a href="/validierung?check=entropy">Entropie-Audit</a>.',
+    opALinkHtml: 'Aktuelle Formen und Anteile: <a href="/validierung?check=edge-check">Randartefakt-Prüfung</a>.',
     op16LinkHtml: 'Aktuelle Zahlen: <a href="/validierung?check=hapax">Hapax-Check</a>.',
     op4CtaTitle: 'Aufruf zur Blindvalidierung',
     op4CtaHtml:
@@ -111,6 +112,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     op1LinkHtml: 'Key figures, tables and method: <a href="/validation?check=word-length">Word-length validation</a>.',
     op2LinkHtml: 'Key figures, tables and method: <a href="/validation?check=slot-grammar">Slot-grammar audit</a>.',
     op3LinkHtml: 'Key figures, table and method: <a href="/validation?check=entropy">Entropy audit</a>.',
+    opALinkHtml: 'Current forms and shares: <a href="/validation?check=edge-check">Edge-artifact check</a>.',
     op16LinkHtml: 'Current figures: <a href="/validation?check=hapax">Hapax check</a>.',
     op4CtaTitle: 'Call for blind validation',
     op4CtaHtml:

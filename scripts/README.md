@@ -78,6 +78,7 @@ Paths are relative to `voynich-svelte/src/lib/components/sections/` unless noted
 **Actions:**
 - No `ACTION` (or `NEW`): entries are inserted; duplicates (matched by `eva` / `pred` / `id`) are skipped with a warning.
 - `ACTION: UPDATE`: only the given fields are replaced. The key (`eva` for lexicon and grammar, `pred` for backtest, the rule or OP ID in `TARGET`) identifies the entry and is never modified. For rules, fields the entry doesn't have yet (e.g. `notes`) are inserted in canonical order.
+- Open problems with findings (all manuscript problems) are updated one finding or list at a time, as described in `AUDIT.md`, track E. Archived problems take `problem`, `hypothesis`, `severity` and `status`.
 - `ACTION: DELETE`: the entry is removed; only the key is needed. Rules are deleted via `TARGET: R<n>` without `ENTRIES`. Open problems cannot be deleted.
 
 **Folio blocks:**

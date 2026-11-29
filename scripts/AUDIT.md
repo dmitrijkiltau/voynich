@@ -321,12 +321,27 @@ TARGET: OP16
 ACTION: UPDATE
 ENTRIES:
 - status: offen
-  problem: Plain description of the new result with numbers and the controls.
+- finding: syllable-code
+  de: Ergebnis mit Kontrolle und Grenzen, in ein bis zwei Sätzen.
+  en: Result with its control and limits, in one or two sentences.
+- open_de: Offene Frage?
+  open_en: Open question?
 ```
 
-`problem` or `hypothesis` carries the result in the style of the existing text, German source plus English
-version; a result belonging to an existing problem does not create a new one. Allowed `status`: `offen` ·
-`teilweise offen` · `ausstehend` · `geprüft/entlastet` · `geprüft/belastet`. Omit unchanged fields.
+An open problem holds a short `problem`, a list of findings and the open questions. A result belonging to an
+existing problem does not create a new one. Never add to an existing text: write one finding.
+
+| Line | Effect |
+|---|---|
+| `finding` | ids of the registered tests behind it, comma separated (the maintainer registers a new test first). Replaces the finding that cites exactly these tests, otherwise adds one. Needs `de` and `en` |
+| `replaces` | in the same entry: the ids of the finding to replace when the list of tests changes |
+| `open_de`, `open_en` | one entry per question; together they replace the whole list, so repeat what stays open |
+| `status`, `severity` | allowed `status`: `offen` · `teilweise offen` · `ausstehend` · `geprüft/entlastet` · `geprüft/belastet` |
+| `problem`, `problem_en` | only when the question itself changes |
+| `method_de`, `method_en` | replaces the method text: numbers needed to judge a finding that no report or register entry holds |
+
+Keep a problem within 220 words per language (`problem`, findings and open questions). Full numbers belong in the
+report, not in the problem. Omit unchanged lines.
 
 ---
 

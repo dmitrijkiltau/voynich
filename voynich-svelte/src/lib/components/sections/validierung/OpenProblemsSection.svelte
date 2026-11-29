@@ -112,7 +112,9 @@
 						<div class="problem-body-wrap" transition:slide={{ duration: 180 }}>
 							<p class="problem-body">{p.problem}</p>
 							{#if p.findings}
-								<p class="hyp-label">{C.findingsLabel}</p>
+								{#if p.findings.length}
+									<p class="hyp-label">{C.findingsLabel}</p>
+								{/if}
 								<ul class="problem-points">
 									{#each p.findings as finding (finding.text)}
 										<li>
@@ -165,6 +167,9 @@
 							{/if}
 							{#if p.id === 'OP3'}
 								<p class="op1-link">{@html C.op3LinkHtml}</p>
+							{/if}
+							{#if p.id === 'OP-A'}
+								<p class="op1-link">{@html C.opALinkHtml}</p>
 							{/if}
 							{#if p.id === 'OP16'}
 								<p class="op1-link">{@html C.op16LinkHtml}</p>

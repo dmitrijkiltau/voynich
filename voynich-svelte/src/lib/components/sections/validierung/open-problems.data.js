@@ -3,12 +3,12 @@
  * English translation of `title`, `problem` and `hypothesis` and is kept in
  * step by hand (entries without it fall back to German).
  *
- * Two shapes: a short `problem` with `findings`, `open` questions and an optional
- * `method` (each carrying both locales), or, for entries not yet converted and
- * the archived ones, `problem` and `hypothesis`. The audit importer
- * (scripts/import-audit.js) writes only the second shape; an UPDATE there
- * rewrites every matching field line, so it also puts the new German text into
- * `en` until it is translated again.
+ * Two shapes. Manuscript entries have a short `problem`, `findings`, `open`
+ * questions and an optional `method` (each carrying both locales). Archived
+ * entries have `problem` and `hypothesis`. The audit importer
+ * (scripts/import-audit.js) replaces or adds one finding at a time; on an
+ * archived entry an UPDATE rewrites every matching field line, so it also puts
+ * the new German text into `en` until it is translated again.
  *
  * @typedef {Object} OpenProblemText
  * @property {string} title
@@ -51,13 +51,39 @@ export const OPEN_PROBLEMS = [
     scope: 'manuscript',
     title: 'Buchstaben-Slot-Grammatik',
     severity: 'hoch',
-    problem: 'Bestimmte EVA-Glyphen kommen statistisch nur in bestimmten Wortpositionen vor (Slot-Grammatik nach Tiltman/Stolfi). Die Bindung ist in v9.9.7 erstmals quantifiziert, formal modelliert und gegen zwei hebräische Referenzkorpora kalibriert (Mischna, WLC). Auf Glyphebene sind 49 % der Positionsentropie aus der Glyph-Identität vorhersagbar; auf Wortebene liegt die Bindung beim 2,4- bis 2,5-Fachen beider Referenzen, bestätigt durch ein zweites, unabhängiges Maß (Restriktivität eines formalen Slot-Modells). Die von OP2 geforderte formale Modellierung liegt damit vor; der Befund auf Wortebene ist robust und doppelt abgesichert. Kennzahlen, Tabellen und Methode: siehe Slot-Grammatik-Audit.',
-    hypothesis: 'Die Erwartung, die Slot-Grammatik sei überwiegend ein Affix-Phänomen, ist auf Wortebene widerlegt: wird vorab konditioniert die Affixtabelle des archivierten Lesemodells abgetrennt, sinkt die Bindung nur um rund 13 %. Ebenfalls widerlegt ist die Erwartung, ein anderer semitischer Referenztext zeige eine höhere Eigenbindung und der Abstand schrumpfe. Die Mischna-Messung liegt praktisch auf dem WLC-Wert. Auf WURZELEBENE ist der Befund dagegen NICHT entschieden: Mutual Information und Restriktivität widersprechen sich (1,86-fach gebunden gegen praktisch gleich); bei kurzen Strings trennt das zweite Maß nicht mehr, es widerspricht der MI also nicht, es ist an dieser Stelle blind. Zur Statusfrage von ch-: ch- ist KEIN Randallograph (3,2 % zeileninitial gegen 71,3 % bei p-), sein nacktes Gegenstück existiert seltener als bei den übrigen Schalenpräfixen, was gegen Schalenstatus spricht, und ch- und sh- teilen 57,7 % ihrer Restmengen. Distributionell ist die Frage nicht lösbar, sie braucht Evidenz von außerhalb der Verteilung.',
     status: 'offen',
+    problem: 'Bestimmte EVA-Glyphen kommen fast nur an bestimmten Stellen im Wort vor (Slot-Grammatik nach Tiltman und Stolfi).',
+    findings: [
+      {
+        de: 'Die Bindung auf Wortebene ist 2,4- bis 2,5-mal so stark wie in den hebräischen Referenzen Mischna und WLC. Ein zweites Maß, die Restriktivität eines formalen Slot-Modells, bestätigt das.',
+        en: 'Binding at word level is 2.4 to 2.5 times that of the Hebrew references, Mishnah and WLC. A second measure, the restrictiveness of a formal slot model, confirms it.',
+      },
+      {
+        de: 'Auf Glyphebene sagt die Glyph-Identität 49 % der Positionsentropie voraus.',
+        en: 'At glyph level, glyph identity predicts 49 % of the positional entropy.',
+      },
+      {
+        de: 'Sie ist nicht überwiegend ein Affix-Phänomen: Ohne die Affixe der Tabelle des archivierten Lesemodells sinkt die Bindung nur um rund 13 %.',
+        en: 'It is not mainly an affix effect: stripping the affixes listed by the archived reading model lowers the binding by only about 13 %.',
+      },
+      {
+        de: 'Auf Wurzelebene ist offen, ob sie stärker ist: Die Mutual Information zeigt das 1,86-Fache, die Restriktivität praktisch Gleichstand. Bei kurzen Zeichenketten trennt das zweite Maß nicht mehr.',
+        en: 'At root level the result is undecided: mutual information shows 1.86 times the binding, restrictiveness practically none. For short strings the second measure no longer separates.',
+      },
+      {
+        de: 'ch- ist kein Randallograph (3,2 % zeileninitial, p- 71,3 %). Sein nacktes Gegenstück ist seltener als bei anderen Schalenpräfixen, was gegen Schalenstatus spricht; ch- und sh- teilen 57,7 % ihrer Reste.',
+        en: 'ch- is no edge allograph (3.2 % line-initial, p- 71.3 %). Its bare counterpart is rarer than for other shell prefixes, which argues against shell status; ch- and sh- share 57.7 % of their remainders.',
+      },
+    ],
+    open: [
+      {
+        de: 'Welchen Status hat ch-? Die Verteilung allein entscheidet das nicht.',
+        en: 'What is the status of ch-? Distribution alone cannot settle it.',
+      },
+    ],
     en: {
       title: 'Letter slot grammar',
-      problem: 'Certain EVA glyphs occur statistically only in certain word positions (slot grammar after Tiltman/Stolfi). The binding was first quantified in v9.9.7, formally modeled and calibrated against two Hebrew reference corpora (Mishnah, WLC). At glyph level, 49 % of the positional entropy is predictable from glyph identity; at word level, the binding is 2.4 to 2.5 times that of both references, confirmed by a second, independent measure (restrictiveness of a formal slot model). The formal model OP2 asked for is therefore in place; the word-level finding is robust and confirmed twice. Key figures, tables and method: see the slot-grammar audit.',
-      hypothesis: 'The expectation that the slot grammar is mainly an affix phenomenon is refuted at word level: conditionally stripping the affix table of the archived reading model first lowers the binding by only about 13 %. Also refuted is the expectation that another Semitic reference text shows a higher binding of its own so that the gap shrinks. The Mishnah measurement lies practically on the WLC value. At ROOT LEVEL, however, the finding is NOT decided: mutual information and restrictiveness contradict each other (1.86 times bound vs. practically equal); for short strings the second measure no longer separates, so it does not contradict the MI; it is blind at this point. On the status of ch-: ch- is NOT an edge allograph (3.2 % line-initial vs. 71.3 % for p-), its bare counterpart occurs less often than for the other shell prefixes, which argues against shell status, and ch- and sh- share 57.7 % of their remainders. The question cannot be settled distributionally; it needs evidence from outside the distribution.',
+      problem: 'Certain EVA glyphs occur almost only at certain places in the word (slot grammar after Tiltman and Stolfi).',
     },
   },
   {
@@ -65,13 +91,32 @@ export const OPEN_PROBLEMS = [
     scope: 'manuscript',
     title: 'Entropie-Abweichung',
     severity: 'hoch',
-    problem: 'Die Konditionalentropie zweiter Ordnung des Manuskripts liegt ohne jede Zeichenzuordnung (H-Layer, EVA, wortintern) bei 2,122 bit und damit unter jedem natürlichsprachigen Vergleichstext: WLC Hebräisch 3,896 bit unvokalisiert und 3,338 bit vokalisiert; am nächsten kommt Hawaiisch mit 2,573 bit. Hebräisch ist dabei eine natürlichsprachige Referenz, keine Annahme über das Manuskript. H1 und H2 sind nur zusammen mit der Alphabetgröße vergleichbar. Details siehe Entropie-Audit.',
-    hypothesis: 'Als Erklärungsraum bleiben Mechanismen, die wortinterne Zeichenfolgen einschränken. Der Modellvergleich grenzt diesen Raum ein: Eine verbose Chiffre (Naibbe) kommt mit H2 von 1,98 bis 2,03 bit bei jeder geprüften Klartextsprache (Hebräisch, Latein, Italienisch, Deutsch) nahe an das Manuskript. Die Abweichung ist damit kein Hinweis auf eine bestimmte Klartextsprache; eine Wortform-Quelle mit wortinternen Einschränkungen reproduziert sie, ohne sie zu erklären. Wie viel davon auf die Position im Wort und wie viel auf das Vorgängerzeichen entfällt, ist bisher nur im Konsonantenskelett des archivierten Lesemodells gemessen (siehe Archiv, OP17).',
     status: 'offen',
+    problem: 'Die Konditionalentropie H2 des Manuskripts (EVA, wortintern, ohne Zeichenzuordnung) liegt mit 2,122 bit unter jedem natürlichsprachigen Vergleichstext.',
+    findings: [
+      {
+        de: 'Am nächsten kommt Hawaiisch mit 2,573 bit; hebräisches WLC liegt bei 3,338 bit vokalisiert und 3,896 bit unvokalisiert. H1 und H2 sind nur zusammen mit der Alphabetgröße vergleichbar.',
+        en: 'Hawaiian comes closest at 2.573 bit; the Hebrew WLC is at 3.338 bit vocalized and 3.896 bit unvocalized. H1 and H2 are comparable only together with the alphabet size.',
+      },
+      {
+        tests: ['naibbe-hebrew', 'naibbe-genesis'],
+        de: 'Eine verbose Chiffre (Naibbe) kommt mit 1,98 bis 2,03 bit nahe, bei Hebräisch, Latein, Italienisch und Deutsch. Der Wert weist also auf keine bestimmte Klartextsprache.',
+        en: 'A verbose cipher (Naibbe) comes close at 1.98 to 2.03 bit, with Hebrew, Latin, Italian and German. The value therefore points to no particular plaintext language.',
+      },
+      {
+        de: 'Eine Wortform-Quelle mit wortinternen Einschränkungen reproduziert die Abweichung, ohne sie zu erklären.',
+        en: 'A word-shape source with word-internal constraints reproduces the deviation without explaining it.',
+      },
+    ],
+    open: [
+      {
+        de: 'Wie viel kommt von der Position im Wort, wie viel vom Vorgängerzeichen? Bisher nur im Konsonantenskelett des archivierten Lesemodells gemessen (Archiv, OP17).',
+        en: 'How much is due to the position in the word, how much to the preceding character? So far measured only in the consonantal skeleton of the archived reading model (archive, OP17).',
+      },
+    ],
     en: {
       title: 'Entropy deviation',
-      problem: 'Without any character mapping (H layer, EVA, word-internal), the second-order conditional entropy of the manuscript is 2.122 bit and thus below every natural-language comparison text: WLC Hebrew 3.896 bit unvocalized and 3.338 bit vocalized; Hawaiian comes closest at 2.573 bit. Hebrew serves as a natural-language reference here, not as an assumption about the manuscript. H1 and H2 are comparable only together with the alphabet size. Details: see the entropy audit.',
-      hypothesis: 'What remains as an explanation are mechanisms that constrain word-internal character sequences. The model comparison narrows this space: a verbose cipher (Naibbe) reaches an H2 of 1.98 to 2.03 bit with every plaintext language tested (Hebrew, Latin, Italian, German) and so comes close to the manuscript. The deviation is therefore no pointer to a particular plaintext language; a word-form source with word-internal constraints reproduces it without explaining it. How much of it is due to the position in the word and how much to the preceding character has so far only been measured in the consonantal skeleton of the archived reading model (see the archive, OP17).',
+      problem: 'The conditional entropy H2 of the manuscript (EVA, word-internal, no character mapping) is 2.122 bit, below every natural-language comparison text.',
     },
   },
   {
@@ -149,13 +194,48 @@ export const OPEN_PROBLEMS = [
     scope: 'manuscript',
     title: 'Randglyphen-Affinität (Zeilenposition)',
     severity: 'niedrig-mittel',
-    problem: 'Bestimmte Glyphen zeigen eine starke Bindung an die Zeilenposition statt an den Wortinhalt: 70,5 % aller `-m`-Token stehen zeilenfinal, 71,0 % aller `p-`-Token zeileninitial. `y-` als Erstglyph ist eine reine Positions-1-Stufe (Pos. 1 = 0,141 → Pos. 2 = 0,030 → Mitte = 0,038). Der Randartefakt-Check bestätigt das Muster auf Wortebene: bei mehreren Präfixformen ist der bloße Stamm randneutral, während dieselbe Form mit vorangestelltem Präfix randextrem und fast ausschließlich zeileninitial ist: `chor` 8 % Rand vs. `ychor` 100 %, `qotchor` 86 %, `pchor` 67 %, `tchor` 61 %, `ochor` 67 %; `shol` 10 % vs. `dshol` 80 %, `pshol` 86 %, `tshol` 83 %; `shor` 20 % vs. `dshor` 67 %; `cheol` 9 % vs. `ycheol` 93 %, `pcheol` 67 %; `chol`/`or` 14 % vs. `ychol` 92 %. Spiegelbildlich beim Final-`m`-Allograph: `ram`/`sam`/`oram` 100 % final, `dam` 66 % final (59 von 89 Belegen). Zusätzlicher quantitativer Nachweis: Der Zeileninitial-Anteil je Initialglyph trennt Randallographen und echte Präfixe sauber: p 71,0 % (Faktor 4,8), t 41,7 % (2,8), y 38,7 % (2,6), f 31,0 % (2,1) gegen o 15,1 % (1,0) und l 6,7 % (0,5) bei einer Baseline von 14,8 % (H-Layer, 37.097 Tokens, 5.489 Zeilen). Über alle p-/f-initialen Wortformen, die gegen das Präfix-Stapelmuster verstoßen und im Korpus belegt sind, stehen 116 von 135 Vorkommen zeileninitial (85,9 %; Label-/Marginalien-Loci ausgeschlossen), und 58 von 104 p-initialen Typen haben ein korpusbelegtes p-loses Gegenstück, meist um Größenordnungen häufiger (pokeey/okeey 168x, pokain/okain 139x, pokar/okar 127x, potol/otol 87x). Die Randnormalisierung ist damit zwingende Vorstufe jeder Präfixsegmentierung, gleich welches Modell dahinter steht.',
-    hypothesis: 'Randallographen (Currier-Galgen initial, Final-`m`, `y-`-Prothese) bilden eine orthographische Schicht über dem Text, kein eigenständiges Inhaltssignal. Jedes Modell muss sie als Normalisierungsschritt vor jeder Zerlegung der Wörter behandeln; ein Token erhält allein wegen seiner Randposition keine eigene Deutung. Entscheidendes Kriterium ist die Positions-Konfinierung (Anteil der Vorkommen einer Form, die zeileninitial stehen): `ychor` 16/16, `qotchor` 12/14, nahezu ausschließlich zeileninitial. Ein echter, frei kombinierbarer Wortbaustein müsste regelmäßig auch zeilenmedial auftreten; die Konfinierung ist die Signatur eines Randallographen. Das Label-/Marginalienregister (`L.`/`M.`-Loci) sowie Einzeltoken-Zeilen sind aus dem Check ausgeschlossen, da sie trivial randständig sind und für sich kein Allographen-Signal tragen. Live-Nachweis: siehe Randartefakt-Check-Sektion, aktuell {{EDGE_MERGE_CANDIDATES}} Kandidaten, die mit ihrem Stamm zusammenzuführen wären (nicht-destruktiv: der Check markiert, er löscht nichts). Normalisierung umgesetzt als opt-in Vorstufe der Segmentierung (`normalize=true` an /api/segmentation): Formen mit Zeileninitialanteil über 60 %, die einem kurzen Präfix plus belegtem randneutralem Stamm entsprechen, werden mit dem Stamm zusammengeführt. Sie betrifft 54 Formen und 1,89 % der Tokens (y- 16, d- 12, t- 6, s- 6, p- 5); in Markov-2-Text mit derselben Zeilenstruktur (10 Läufe) sind es 0 bis 2 Formen und höchstens 0,04 % der Tokens. Die Kontrolle hat allerdings keine Positionsabhängigkeit, sie zeigt nur, dass die Konfinierung kein Artefakt der Glyphenstatistik ist. Offen bleibt die Normalisierung im Randartefakt-Check sowie das Final-m, für das keine Zielform festgelegt ist. Auch Hapaxe häufen sich an beiden Zeilenrändern und fehlen in der Zeilenmitte (siehe OP16); ob das mit den Randallographen zusammenhängt, wurde in einer einfachen Form geprüft (26.11.2026, Generator): Eine Schicht, die am Rand eine Glyphe ergänzt oder ersetzt, erzeugt die Hapax-Häufung am Absatzanfang (knapp) und die Verarmung der Zeilenmitte, überschießt am Zeilenanfang und reicht am Zeilenende nicht. Handgeschriebene Prosa zeigt eine Häufung an den Zeilenrändern von ähnlicher Höhe (siehe OP16); die Häufung allein spricht deshalb nicht für Randallographen. Zur Wortfolge innerhalb der Zeile siehe OP18.',
     status: 'offen',
+    problem: 'Manche Glyphen hängen an der Zeilenposition statt am Wort: 70,5 % der Tokens auf -m stehen am Zeilenende, 71,0 % der Tokens mit p- am Zeilenanfang.',
+    findings: [
+      {
+        de: 'Der Anteil am Zeilenanfang trennt Randvarianten von Präfixen: p 71,0 %, t 41,7 %, y 38,7 %, f 31,0 % gegen o 15,1 % und l 6,7 % (Grundwert 14,8 %).',
+        en: 'The line-initial share separates edge variants from prefixes: p 71.0 %, t 41.7 %, y 38.7 %, f 31.0 % against o 15.1 % and l 6.7 % (baseline 14.8 %).',
+      },
+      {
+        de: 'Formen mit Randpräfix stehen oft fast nur am Zeilenanfang, ihr Stamm dagegen randneutral. Derzeit sind {{EDGE_MERGE_CANDIDATES}} Formen Kandidaten für die Zusammenführung; markiert, nichts gelöscht.',
+        en: 'Forms with an edge prefix often sit almost only at line start, while their stem is edge-neutral. Currently {{EDGE_MERGE_CANDIDATES}} forms are candidates for merging; they are flagged, nothing is deleted.',
+      },
+      {
+        de: 'Die optionale Normalisierung ändert 54 Formen (1,89 % der Tokens), in Markov-2-Text mit gleicher Zeilenstruktur 0 bis 2 Formen (höchstens 0,04 %). Die Kontrolle ist positionsunabhängig; sie zeigt nur, dass die Bindung nicht aus der Glyphenstatistik folgt.',
+        en: 'The optional normalization changes 54 forms (1.89 % of tokens), in Markov-2 text with the same line structure 0 to 2 forms (at most 0.04 %). The control has no position dependence; it only shows that the binding does not follow from the glyph statistics.',
+      },
+      {
+        tests: ['edge-generator', 'scribal-lines'],
+        de: 'Die Hapax-Häufung am Rand allein belegt keine Randvarianten: Handschriftliche Prosa hat an Zeilenrändern eine ähnliche. Eine Randglyphen-Schicht im Generator trifft sie nur teilweise.',
+        en: 'The hapax pile-up at edges alone is no evidence for edge variants: handwritten prose shows a similar one at line edges. An edge-glyph layer in a generator hits it only in part.',
+      },
+      {
+        de: 'Arbeitshypothese: Galgen am Anfang, End-m und y- bilden eine Schreibschicht ohne eigenen Inhalt. Jedes Modell muss sie normalisieren, bevor es Wörter zerlegt.',
+        en: 'Working hypothesis: initial gallows, final m and the y- prefix form a spelling layer without content of its own. Every model has to normalize them before splitting words.',
+      },
+    ],
+    open: [
+      {
+        de: 'Die Randprüfung wendet die Normalisierung noch nicht an.',
+        en: 'The edge check does not apply the normalization yet.',
+      },
+      {
+        de: 'Für das End-m ist keine Zielform festgelegt.',
+        en: 'No target form is defined for final -m.',
+      },
+    ],
+    method: {
+      de: 'H-Layer, 37.097 Tokens in 5.489 Zeilen; Labels, Randnotizen und Zeilen mit einem Token zählen nicht, weil sie immer am Rand stehen. y- als erste Glyphe: Anteil 0,141 an Position 1, 0,030 an Position 2, 0,038 in der Mitte. Von den Formen mit p- oder f-, die gegen das Präfix-Stapelmuster verstoßen, stehen 116 von 135 Belegen am Zeilenanfang (85,9 %); 58 von 104 Typen mit p- haben ein belegtes Gegenstück ohne p-, meist viel häufiger. Normalisiert (normalize=true an /api/segmentation) werden Formen mit über 60 % Zeilenanfang, die aus kurzem Präfix und belegtem randneutralem Stamm bestehen: y- 16, d- 12, t- 6, s- 6, p- 5. Die Randprüfung zählt den Mehrheitskonsens, ihre Anteile weichen daher leicht ab.',
+      en: 'H layer, 37,097 tokens in 5,489 lines; labels, margin text and single-token lines are left out, since they are always at an edge. y- as first glyph: share 0.141 at position 1, 0.030 at position 2, 0.038 mid-line. Of the p- or f- forms that break the prefix stacking pattern, 116 of 135 occurrences are line-initial (85.9 %); 58 of 104 p- types have an attested counterpart without p-, usually far more frequent. The normalization (normalize=true on /api/segmentation) takes forms with over 60 % line-initial share that consist of a short prefix and an attested, edge-neutral stem: y- 16, d- 12, t- 6, s- 6, p- 5. The edge check counts the majority consensus, so its shares differ slightly.',
+    },
     en: {
       title: 'Edge-glyph affinity (line position)',
-      problem: 'Certain glyphs are strongly bound to line position rather than to word content: 70.5 % of all `-m` tokens are line-final, 71.0 % of all `p-` tokens line-initial. `y-` as the first glyph is a pure position-1 step (pos. 1 = 0.141 → pos. 2 = 0.030 → middle = 0.038). The edge-artifact check confirms the pattern at word level: for several prefix forms the bare stem is edge-neutral, while the same form with a prefix is edge-extreme and almost exclusively line-initial: `chor` 8 % edge vs. `ychor` 100 %, `qotchor` 86 %, `pchor` 67 %, `tchor` 61 %, `ochor` 67 %; `shol` 10 % vs. `dshol` 80 %, `pshol` 86 %, `tshol` 83 %; `shor` 20 % vs. `dshor` 67 %; `cheol` 9 % vs. `ycheol` 93 %, `pcheol` 67 %; `chol`/`or` 14 % vs. `ychol` 92 %. Mirrored for the final `m` allograph: `ram`/`sam`/`oram` 100 % final, `dam` 66 % final (59 of 89 attestations). Additional quantitative evidence: the line-initial share per initial glyph cleanly separates edge allographs from genuine prefixes: p 71.0 % (factor 4.8), t 41.7 % (2.8), y 38.7 % (2.6), f 31.0 % (2.1) vs. o 15.1 % (1.0) and l 6.7 % (0.5) at a baseline of 14.8 % (H-layer, 37,097 tokens, 5,489 lines). Across all p-/f-initial word forms that violate the prefix stacking pattern and are attested in the corpus, 116 of 135 occurrences are line-initial (85.9 %; label/marginalia loci excluded), and 58 of 104 p-initial types have a corpus-attested counterpart without p-, usually orders of magnitude more frequent (pokeey/okeey 168x, pokain/okain 139x, pokar/okar 127x, potol/otol 87x). Edge normalization is therefore a mandatory first step of any prefix segmentation, whichever model lies behind it.',
-      hypothesis: 'Edge allographs (initial Currier gallows, final `m`, `y-` prothesis) form an orthographic layer above the text, not an independent content signal. Every model has to treat them as a normalization step before words are split into parts; a token gets no interpretation of its own merely because of its edge position. The decisive criterion is positional confinement (the share of a form’s occurrences that are line-initial): `ychor` 16/16, `qotchor` 12/14, almost exclusively line-initial. A genuine, freely combining word element would regularly occur line-medially too; confinement is the signature of an edge allograph. The label/marginalia register (`L.`/`M.` loci) and single-token lines are excluded from the check, since they are trivially at the edge and carry no allograph signal of their own. Live evidence: see the edge-artifact check section, currently {{EDGE_MERGE_CANDIDATES}} candidates to merge with their stem (non-destructive: the check flags, it deletes nothing). The normalisation is implemented as an opt-in step before segmentation (`normalize=true` on /api/segmentation): forms with a line-initial share above 60 % that equal a short prefix plus an attested, edge-neutral stem are merged into the stem. It affects 54 forms and 1.89 % of the tokens (y- 16, d- 12, t- 6, s- 6, p- 5); in Markov-2 text with the same line structure (10 runs) it affects 0 to 2 forms and at most 0.04 % of the tokens. The control has no position dependence, though; it only shows that the confinement is not an artefact of the glyph statistics. Still open: the normalisation in the edge-artifact check, and final -m, for which no target form is defined. Hapaxes also pile up at both line edges and are scarce mid-line (see OP16); whether this is connected to the edge allographs was tested in a simple form (2026-11-26, generator): a layer that adds or replaces one glyph at the edge produces the hapax pile-up at the paragraph start (narrowly) and the depletion of the line middle, overshoots at the line start and falls short at the line end. Handwritten prose shows a pile-up at line edges of similar size (see OP16), so the pile-up alone does not speak for edge allographs. For the word order within the line see OP18.',
+      problem: 'Some glyphs are tied to the line position rather than the word: 70.5 % of -m tokens are line-final, 71.0 % of p- tokens line-initial.',
     },
   },
   {
@@ -274,13 +354,80 @@ export const OPEN_PROBLEMS = [
     scope: 'manuscript',
     title: 'Wortfolge innerhalb der Zeile',
     severity: 'hoch',
-    problem: 'Die Wortfolge des Manuskripts hat zwei messbare Anteile (Test der Kopiermechanismen, zurückgehaltene Hälfte von 15.000 Tokens, Zeilen-Shuffle als Kontrolle). Erstens eine starke örtliche Häufung gleicher Wörter: Unmittelbare Wiederholungen gleicher Wörter liegen über dem Zufall, in allen 13 natürlichen Referenztexten darunter. Das Mischen innerhalb der Zeile erhält die Rate (0,0108 gegen 0,0116 beobachtet, gemischter Strom). Das belegt keine an die Zeile gebundene Häufung (Korrektur vom 26.11.2026): Verschiebt man die Zeilengrenzen um eine halbe Zeile, bleibt die Häufung fast gleich (1,03; nachträglich geprüft ergäbe ein Wortvorrat je Zeile 1,36, eine Häufung ohne Zeilenbezug 1,00). Sie ist örtlich und nicht an die Zeile gebunden. Der größte Teil sitzt auf der Ebene der Folios und Abschnitte (gleiche Wörter im Abstand 1: durch Abschnitts- und Sprachmischung 1,5-fach, innerhalb der Folios zusammen 2,1-fach, beobachtet 3,3-fach des Zufalls; der Überschuss darüber reicht über einige Dutzend Wörter). Weit außerhalb von 22 handgeschriebenen mittelhochdeutschen Prosatexten bleiben die unmittelbaren Wiederholungen, auch in homogenen Teilen (1,7 bis 2,6-fach statt höchstens 0,39-fach); die Häufung innerhalb von Zeilen liegt dort nur teilweise darüber. Vergleich je Seite (28.11.2026, vorregistriert; fünf Teile mit je einem Abschnitt und einer Sprachklasse, Kontrollen im selben Seiten- und Zeilenbild): Die direkte Wiederholung (1,72 bis 2,63-fach) erreicht keiner von 35 fortlaufenden Texten (höchstens 0,77-fach); mit einem Kapitel je Seite ist das Ergebnis gemischt (nur Mischna-Kapitel kommen heran, bis 2,02-fach). Seitenwortschatz, Zeilenhäufung und Nähe im Abstand 2 bis 20 werden nach der Regel erreicht, also von mindestens einer Probe; der Seitenwortschatz trennt das Manuskript damit nicht von natürlichem Text. Bei der Zeilenhäufung hängt das nachträglich geprüft stark an formelhaften hebräischen Texten. Ab Abstand 3 liegt das Manuskript in der Größenordnung fortlaufender Prosa (beschreibend). Zweitens eine Abhängigkeit zwischen Wörtern im Zeileninneren: Nach dem Zeilenmischen bleiben 55 bis 62 % der Wortfolge-Information übrig. Sie läuft über das Ende des einen und den Anfang des nächsten Wortes (Überschuss 0,18 bit über dem Zeilen-Shuffle, auf seltenen Wörtern 0,13 bit). Die Wortgrenzen sind dabei real: Im Verhältnis zur Bindung im Wortinneren liegt die Information über die Grenze bei 0,144 (natürliche Texte 0,04 bis 0,34), im Naibbe-Chiffretext bei 0,006. Der große Anteil des Paars y → q (44 % im gemischten Strom) ist keine allgemeine Eigenschaft: Er liegt auf Biologie-Seiten bei 0,44, auf Kräuterseiten in Sprache A und B bei 0,14 und 0,15. Die Befunde gelten in Sprache A und B und für Hand 1 und 2; Zeilen sind Schreibzeilen. Mit Folio-Jackknife-Intervallen (24.11.2026) sind die Wiederholung, die Wortfolge-Information und die Hapax-Anreicherung an den Zeilenrändern in allen vier Teilmengen belegt; der Anteil des Zeilen-Shuffles an den Wiederholungen liegt nur in Sprache B sicher im erwarteten Bereich (0,5 bis 1,5), in den anderen reicht das Intervall darüber hinaus. Einschränkung (25.11.2026, nachträglich entworfen, dieselben Daten): Mit exakten Erwartungswerten bleibt in Sprache A und Hand 1 (stark überlappend) ein Rest der Wiederholungen jenseits dessen, was das Mischen innerhalb der Zeile erklärt (33 bis 43 % des Überschusses), dessen Intervall 0 knapp ausschließt; in B und Hand 2 ist keiner belegt. Ohne Korrektur für Mehrfachvergleiche, ein Hinweis.',
-    hypothesis: 'Ein Erzeugungsmodell muss beides leisten, die örtliche Häufung und die Übergänge zwischen Wortende und Anfang des Folgeworts, und die Kopplung y → q abschnittsabhängig vorsehen; ein globaler Parameter für Sprache B oder Hand 2 wäre nach diesen Daten falsch gewählt. Ausgeschlossen sind ein bijektives Wort-Codebuch über natürlichem Text (wegen der Wiederholungen), Echo und lokale Kopie (0 von 5 entscheidenden Kennzahlen) und ein einfaches Modell aus Zeilen-Lexikon, Übergängen und Wortpaaren: Die beste Variante schließt 36 bis 44 % des Abstands zum Zeilen-Shuffle, mehr als die Hälfte bleibt unerklärt. Die Naibbe-Chiffre in veröffentlichter Form erzeugt direkte Wiederholung, Zeilenhäufung und Seitenwortschatz in keinem der fünf Teile, auch nicht aus Klartext mit einem Kapitel je Seite (Test vom 28.11.2026); das gilt für dieses Verfahren, nicht für verbose Chiffren allgemein. Offen ist, ob eine andere Kodierung unterhalb der Wortebene (etwa Silben mit mehreren Formen je Silbe oder eine länger festgehaltene Tabellenwahl), ein stärker angepasstes Modell oder eine Schreibregel die Restquelle erklärt, warum Folios eigenen Wortschatz haben und woraus der Nahüberschuss entsteht (eine geometrische Kopie mit mittlerem Abstand 8 trifft 5 von 7 Kennzahlen, ohne die Wortfolge zu erklären; Themenfelder oder eine Schreibregel sind nicht ausgeschlossen; auf den Kräuterseiten geht der Wortschatz nicht erkennbar mit dem Farbmuster der Zeichnung einher, Test vom 26.11.2026, der Zusammenhänge ab etwa einem Zehntel der Wörter erkannt hätte) und ob die schwächere Kopplung in Sprache A ein kleiner Sprachunterschied ist: Bei gleichem Abschnitt ist er nicht nachweisbar, bei 3.400 Tokens je Gruppe aber auch nicht ausgeschlossen. Ein Generator aus Wortketten je Abschnitt, Zeilenwortvorrat und Übergängen (26.11.2026, vorregistriert, aus dem Manuskript selbst gelernt) leistet davon die Wiederholungen und mit einer Kopplung je Abschnitt zum Teil die Wortgrenze (zwei von vier Abschnittszellen); die übrige Wortfolge-Information erreicht er nur zu 43 bis 47 %. Ein fester Silbenkode leistet die direkte Wiederholung nicht (29.11.2026, vorregistriert, 33 Texte, ein Wort je Silbe): In vier von fünf geprüften Teilen bleibt sie außer Reichweite der Silbentexte (höchstens das 1,28-Fache des Zufalls gegen das 1,79- bis 2,63-Fache im Manuskript), im fünften wird sie nur wegen des weiten Intervalls erreicht. Alle Befunde stammen aus einem Strom des Konsenskorpus; nachträgliche Auswertungen sind nicht eingefroren und ohne Korrektur für Mehrfachvergleiche.',
     status: 'offen',
+    problem: 'Die Wortfolge hat zwei messbare Anteile: Gleiche Wörter häufen sich örtlich, und benachbarte Wörter einer Zeile hängen voneinander ab. Kein getestetes Modell erzeugt beides vollständig.',
+    findings: [
+      {
+        tests: ['word-codebook', 'page-repetition'],
+        de: 'Die direkten Wiederholungen erreicht kein fortlaufender natürlicher Text; mit einem Kapitel je Seite ist das Ergebnis gemischt.',
+        en: 'No continuous natural text reaches the immediate repeats; with one chapter per page the result is mixed.',
+      },
+      {
+        tests: ['scribal-lines', 'local-repetition'],
+        de: 'Die Häufung ist örtlich, sitzt meist auf Folio- und Abschnittsebene und ist nicht an die Zeile gebunden (teils nachträglich geprüft).',
+        en: 'The clustering is local, mostly at folio and section level, and not bound to the line (partly checked post hoc).',
+      },
+      {
+        tests: ['page-repetition'],
+        de: 'Natürlicher Text erreicht Seitenwortschatz, Nähe und Zeilenhäufung, diese vor allem durch formelhaftes Hebräisch (nachträglich).',
+        en: 'Natural text reaches page vocabulary, nearness and line clustering, the last mainly through formulaic Hebrew (post hoc).',
+      },
+      {
+        tests: ['copy-mechanism', 'slot-dependency'],
+        de: 'Die Abhängigkeit läuft vom Wortende zum Anfang des nächsten Wortes; 55 bis 62 % der Wortfolge-Information überstehen das Mischen der Zeile.',
+        en: 'The dependence runs from the end of a word to the start of the next; 55 to 62 % of the word-order information survives shuffling the line.',
+      },
+      {
+        tests: ['section-replication', 'replication-intervals'],
+        de: 'Wiederholungen und Wortfolge gelten in Sprache A, B, Hand 1 und 2. Der Anteil von y → q folgt dem Abschnitt.',
+        en: 'Repeats and word order hold in Language A, B, hand 1 and 2. The y → q share follows the section.',
+      },
+      {
+        tests: ['replication-contrasts'],
+        de: 'Hinweis: In Sprache A und Hand 1 bleibt ein knapp belegter Rest der Wiederholungen jenseits des Zeilenwortvorrats (nachträglich entworfen, dieselben Daten).',
+        en: 'Hint: in Language A and hand 1 a narrowly backed remainder of the repeats goes beyond the line vocabulary (designed afterwards, same data).',
+      },
+      {
+        tests: ['word-codebook', 'copy-mechanism'],
+        de: 'Ausgeschlossen: ein eins-zu-eins-Wortkodebuch, Echo und lokale Kopie.',
+        en: 'Ruled out: a one-to-one word codebook, echo and local copy.',
+      },
+      {
+        tests: ['line-order-model', 'section-generator', 'local-repetition'],
+        de: 'Zeilenwortvorrat-Modell, am Manuskript gelernter Generator und geometrische Kopie lassen jeweils viel von der Wortfolge unerklärt.',
+        en: 'A line-vocabulary model, a generator learned from the manuscript and a geometric copy each leave much of the word order unexplained.',
+      },
+      {
+        tests: ['page-repetition', 'syllable-code'],
+        de: 'Naibbe in veröffentlichter Form und ein Silbenkode mit einem Wort je Silbe verfehlen die direkten Wiederholungen (Silben in vier von fünf Teilen). Das gilt nicht für Chiffren allgemein.',
+        en: 'Naibbe as published and a one-word-per-syllable code miss the immediate repeats (syllables in four of five parts). This does not cover ciphers in general.',
+      },
+      {
+        de: 'Arbeitshypothese: Ein Modell braucht beide Anteile und eine Kopplung y → q je Abschnitt, nicht je Sprache oder Hand.',
+        en: 'Working hypothesis: a model needs both parts and a y → q coupling set by section, not by language or hand.',
+      },
+      {
+        de: 'Alle Befunde stammen aus einem Textstrom; nachträgliche Auswertungen sind nicht eingefroren und ohne Korrektur für Mehrfachvergleiche.',
+        en: 'All findings come from one text stream; post-hoc analyses are not frozen and not corrected for multiple comparisons.',
+      },
+    ],
+    open: [
+      {
+        de: 'Was erklärt den Rest der Wortfolge: ein Kode unterhalb der Wortebene mit mehreren Formen oder länger festgehaltener Tabellenwahl, ein besser angepasstes Modell oder eine Schreibregel?',
+        en: 'What explains the rest of the word order: a code below word level with several forms or a longer-held table choice, a better-fitted model, or a scribal rule?',
+      },
+      {
+        de: 'Warum haben Folios eigenen Wortschatz, und woraus entsteht der Nahüberschuss?',
+        en: 'Why do folios have a vocabulary of their own, and what produces the short-range excess?',
+      },
+      {
+        de: 'Ist die schwächere Kopplung in Sprache A ein kleiner Sprachunterschied? Bei 3.400 Tokens je Gruppe nicht ausgeschlossen.',
+        en: 'Is the weaker coupling in Language A a small language difference? Not excluded at 3,400 tokens per group.',
+      },
+    ],
     en: {
       title: 'Word order within the line',
-      problem: 'The manuscript’s word order has two measurable parts (copy-mechanism test, held-out half of 15,000 tokens, line shuffle as control). First, a strong local clustering of identical words: immediate repeats of the same word are above chance, and below chance in all 13 natural reference texts. Shuffling within the line keeps the rate (0.0108 vs 0.0116 observed, mixed stream). That does not show clustering bound to the line (correction of 2026-11-26): when the line boundaries are moved by half a line, the clustering stays almost the same (1.03; checked afterwards, a vocabulary per line would give 1.36, clustering without relation to lines 1.00). It is local and not bound to the line. Most of it sits at the level of folios and sections (identical words at distance 1: 1.5 times chance from mixing sections and languages, 2.1 times altogether within folios, 3.3 times observed; the excess above that extends over a few dozen words). Far outside 22 handwritten Middle High German prose texts remain the immediate repeats, also in homogeneous parts (1.7 to 2.6 times vs at most 0.39 times); the clustering within lines lies above them there only partly. Comparison per page (2026-11-28, pre-registered; five parts, each with one section and one language class, controls in the same page and line layout): none of 35 continuous texts reaches the immediate repeats (1.72 to 2.63 times; at most 0.77 times); with one chapter per page the result is mixed (only Mishnah chapters come close, up to 2.02 times). Page vocabulary, line clustering and nearness at distance 2 to 20 are reached by the rule, that is by at least one sample; the page vocabulary therefore does not separate the manuscript from natural text. Checked afterwards, for line clustering this depends strongly on formulaic Hebrew texts. From distance 3 on the manuscript is of the same order as continuous prose (descriptive). Second, a dependence between words inside the line: after the line shuffle 55 to 62 % of the word-order information remains. It runs through the end of one word and the start of the next (excess 0.18 bit over the line shuffle, 0.13 bit on rare words). The word boundaries are real: relative to the binding inside words the information across the boundary is 0.144 (natural texts 0.04 to 0.34), in Naibbe ciphertext 0.006. The large share of the pair y → q (44 % in the mixed stream) is not a general property: it is 0.44 on biology pages and 0.14 and 0.15 on herbal pages in Language A and B. The findings hold in Language A and B and for hand 1 and 2; lines are scribal lines. With folio jackknife intervals (2026-11-24) the repeats, the word-order information and the hapax enrichment at the line edges are backed in all four subsets; the share of the repeats produced by the line shuffle lies within the expected range (0.5 to 1.5) with certainty only in Language B, in the others the interval extends beyond it. Limitation (2026-11-25, designed afterwards, same data): with exact expectations a remainder of the repeats beyond what shuffling within the line explains stays in Language A and hand 1 (strongly overlapping), 33 to 43 % of the excess, with an interval that narrowly excludes 0; in B and hand 2 none is backed. No correction for multiple comparisons, a hint.',
-      hypothesis: 'A generative model has to do both, the local clustering and the transitions between the end of a word and the start of the next, and has to make the y → q coupling depend on the section; a global parameter for Language B or hand 2 would be the wrong choice on these data. Ruled out are a bijective word codebook over natural text (because of the repeats), echo and local copy (0 of 5 decisive measures) and a simple model of line vocabulary, transitions and word pairs: the best variant closes 36 to 44 % of the gap to the line shuffle, more than half stays unexplained. The Naibbe cipher as published produces immediate repeats, line clustering and page vocabulary in none of the five parts, not even from plaintext with one chapter per page (test of 2026-11-28); this holds for this procedure, not for verbose ciphers in general. Open is whether another code below word level (for example syllables with several forms each, or a table choice kept for longer), a more strongly fitted model or a scribal rule explains the remainder, why folios have a vocabulary of their own and what produces the short-range excess (a geometric copy with a mean distance of 8 hits 5 of 7 measures without explaining the word order; topic fields or a scribal rule are not excluded; on the herbal pages the vocabulary does not recognisably go with the paint pattern of the drawing, test of 2026-11-26 that would have detected links from about a tenth of the words), and whether the weaker coupling in Language A is a small language difference: at the same section it is not detectable, but with 3,400 tokens per group it is not excluded either. A generator of word chains per section, line vocabulary and transitions (2026-11-26, pre-registered, learned from the manuscript itself) delivers the repeats and, with one coupling per section, the word boundary in part (two of four section cells); it reaches only 43 to 47 % of the remaining word-order information. A fixed syllable code does not deliver the immediate repeats (2026-11-29, pre-registered, 33 texts, one word per syllable): in four of five tested parts they stay out of reach of the syllable texts (1.28 times chance at most against 1.79 to 2.63 times in the manuscript), in the fifth they are reached only because the interval is wide. All findings come from one stream of the consensus corpus; post-hoc analyses are not frozen and carry no correction for multiple comparisons.',
+      problem: 'The word order has two measurable parts: identical words cluster locally, and neighbouring words in a line depend on each other. No tested model produces both in full.',
     },
   },
 ];

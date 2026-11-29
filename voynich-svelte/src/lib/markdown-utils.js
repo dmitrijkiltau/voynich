@@ -52,7 +52,7 @@ export function problemEntries(locale, problems, resolve = resolveOpenProblem) {
     p.problem,
     '',
     ...(p.findings
-      ? [`**${C.findingsLabel}**`, '', ...p.findings.map(finding), '']
+      ? (p.findings.length ? [`**${C.findingsLabel}**`, '', ...p.findings.map(finding), ''] : [])
       : [`_${L.colWorkingHyp}: ${p.hypothesis}_`, '']),
     ...(p.open ? [`**${C.openLabel}**`, '', ...p.open.map((q) => `- ${q}`), ''] : []),
   ]);

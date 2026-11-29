@@ -6,6 +6,7 @@
  *   Folio blocks   (Section B) → voynich-svelte/src/lib/folios/*.json
  *   Lexicon blocks (Section C) → voynich-svelte/src/lib/components/sections/lexicon/lexicon.data.js
  *   Rules blocks   (Section D) → voynich-svelte/src/lib/components/sections/grammar/grammar-rules.data.js
+ *   Open problems  (Section F, AUDIT.md track E) → .../validierung/open-problems.data.js
  *
  * Input may be raw code-block text, or a Markdown file whose fenced code blocks
  * are extracted automatically.
@@ -28,6 +29,7 @@ const FOLIOS_DIR    = resolve(__dir, '../voynich-svelte/src/lib/folios');
 const BACKTEST_PATH  = resolve(__dir, '../voynich-svelte/src/lib/components/sections/validierung/backtest.data.js');
 const GRAMMAR_DATA_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/grammar/grammar.data.js');
 const OPEN_PROBLEMS_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/validierung/open-problems.data.js');
+const TEST_REGISTER_PATH = resolve(__dir, '../voynich-svelte/src/lib/components/sections/validierung/model-comparison.data.js');
 
 // ── Generic helpers ───────────────────────────────────────────────────────────
 
@@ -1217,9 +1219,14 @@ function applyBacktestEntries({ entries, updateEntries, deleteEntries = [], chec
 // OPEN PROBLEM (Section F)
 // ═══════════════════════════════════════════════════════════════════════════════
 
+const OPEN_PROBLEM_KEYS = [
+  'id', 'title', 'title_en', 'severity', 'status', 'problem', 'problem_en', 'hypothesis',
+  'finding', 'replaces', 'de', 'en', 'open_de', 'open_en', 'method_de', 'method_en',
+];
+
 const OPEN_PROBLEM_SPEC = {
   label: 'open-problem',
-  fields: { id: 'string', title: 'string', severity: 'string', problem: 'string', hypothesis: 'string', status: 'string' },
+  fields: Object.fromEntries(OPEN_PROBLEM_KEYS.map(k => [k, 'string'])),
 };
 
 function parseOpenProblemBlock(block) {
@@ -1243,71 +1250,163 @@ function parseOpenProblemBlock(block) {
   return { results, newEntries };
 }
 
-const OPEN_PROBLEM_FIELD_ORDER = ['id', 'title', 'severity', 'problem', 'hypothesis', 'status'];
+const OPEN_PROBLEM_FIELD_ORDER = ['id', 'scope', 'title', 'severity', 'status', 'problem', 'hypothesis', 'findings', 'open', 'method', 'en'];
 
 function fmtOpVal(v) {
   return `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 }
 
-function formatNewOpenProblem(entry) {
-  const parts = OPEN_PROBLEM_FIELD_ORDER.filter(k => k in entry)
-    .map(k => `    ${k}: ${fmtOpVal(entry[k])},`);
-  return ['  {', ...parts, '  },'].join('\n');
+/** JavaScript literal in the style of the data file. */
+function printOpValue(value, indent) {
+  if (typeof value !== 'object') return fmtOpVal(value);
+  const inner = `${indent}  `;
+  if (Array.isArray(value)) {
+    if (!value.length) return '[]';
+    if (value.every(v => typeof v === 'string')) return `[${value.map(fmtOpVal).join(', ')}]`;
+    return `[\n${value.map(v => `${inner}${printOpValue(v, inner)},`).join('\n')}\n${indent}]`;
+  }
+  const rows = Object.entries(value).map(([k, v]) => `${inner}${k}: ${printOpValue(v, inner)},`);
+  return `{\n${rows.join('\n')}\n${indent}}`;
 }
 
-function updateOpenProblemInSrc(src, id, fields) {
-  const lines = src.split('\n');
-  const out = [];
-  let inArray = false, collectingObj = false;
-  let objLines = [], objId = null;
-  const applied = [];
+/** One array entry as source lines, keys in canonical order. */
+function printOpenProblem(entry) {
+  const keys = OPEN_PROBLEM_FIELD_ORDER.filter(k => k in entry);
+  const ordered = Object.fromEntries([...keys, ...Object.keys(entry).filter(k => !keys.includes(k))].map(k => [k, entry[k]]));
+  return `  ${printOpValue(ordered, '  ')},`.split('\n');
+}
 
-  const flushObj = () => {
-    if (objId === id) {
-      // Entries with findings only take scalar updates here: writing their text
-      // fields would leave the findings and the English version out of step.
-      const structured = objLines.some(l => /^\s*findings:/.test(l));
-      for (const [field, value] of Object.entries(fields)) {
-        if (structured && ['title', 'problem', 'hypothesis'].includes(field)) {
-          console.warn(`⚠ open problem "${id}" has findings — "${field}" not imported, edit the entry by hand`);
-          continue;
-        }
-        const rx = new RegExp(`(\\s*${field}:\\s*)'[^']*'`);
-        if (!rx.test(objLines.join('\n'))) continue;
-        objLines = objLines.map(l => l.replace(rx, (_, prefix) => {
-          const escVal = String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          return `${prefix}'${escVal}'`;
-        }));
-        applied.push(field);
-      }
-    }
-    out.push(...objLines);
-    objLines = []; objId = null; collectingObj = false;
+/** A new entry without `hypothesis` gets findings; they are added by a following UPDATE segment. */
+function formatNewOpenProblem({ id, title, severity, status, problem, hypothesis, title_en, problem_en }) {
+  const en = { ...(title_en && { title: title_en }), ...(problem_en && { problem: problem_en }) };
+  const entry = {
+    id, title, severity, status, problem,
+    ...(hypothesis ? { hypothesis } : { findings: [] }),
+    ...(Object.keys(en).length && { en }),
   };
+  return printOpenProblem(Object.fromEntries(Object.entries(entry).filter(([, v]) => v !== undefined))).join('\n');
+}
 
-  for (const line of lines) {
-    if (!inArray) {
-      out.push(line);
-      if (/export const OPEN_PROBLEMS\s*=\s*\[/.test(line)) inArray = true;
-      continue;
+/**
+ * Line range of one entry. Entry boundaries sit at two spaces; deeper braces
+ * belong to nested fields.
+ */
+function findOpenProblem(lines, id) {
+  let start = -1;
+  for (let i = lines.findIndex(l => /export const OPEN_PROBLEMS\s*=\s*\[/.test(l)) + 1; i < lines.length; i++) {
+    if (/^ {2}\{\s*$/.test(lines[i])) start = i;
+    else if (start >= 0 && /^ {2}\},\s*$/.test(lines[i])) {
+      if (lines.slice(start, i).some(l => l.startsWith(`    id: ${fmtOpVal(id)},`))) return [start, i + 1];
+      start = -1;
     }
-    if (line.trim() === '];' && !collectingObj) { inArray = false; out.push(line); continue; }
-
-    // Entry boundaries sit at two spaces; deeper braces belong to nested fields.
-    if (!collectingObj && /^ {2}\{\s*$/.test(line)) {
-      collectingObj = true; objLines = [line]; objId = null;
-      continue;
-    }
-    if (collectingObj) {
-      objLines.push(line);
-      const idMatch = line.match(/\bid:\s*'([^']+)'/);
-      if (idMatch) objId = idMatch[1];
-      if (/^ {2}\},\s*$/.test(line)) { flushObj(); }
-      continue;
-    }
-    out.push(line);
   }
-  return { src: out.join('\n'), applied };
+  return null;
+}
+
+/** Entry with `problem` and `hypothesis`: rewrite every line of a given field. */
+function updateProseEntry(block, id, updates) {
+  const applied = [];
+  let lines = block;
+  for (const values of updates) {
+    for (const [field, value] of Object.entries(values)) {
+      const rx = new RegExp(`^(\\s*${field}:\\s*)'(?:[^'\\\\]|\\\\.)*'`);
+      if (!lines.some(l => rx.test(l))) {
+        console.warn(`⚠ open problem "${id}" has no field "${field}" — skipped`);
+        continue;
+      }
+      lines = lines.map(l => l.replace(rx, (_, prefix) => `${prefix}${fmtOpVal(value)}`));
+      applied.push(field);
+    }
+  }
+  return { lines, applied };
+}
+
+const sameTests = (a, b) => a.length === b.length && a.every(t => b.includes(t));
+const testList = (value) => value.split(',').map(t => t.trim()).filter(Boolean);
+
+/**
+ * Entry with findings: replace or add one finding per `finding` line; `open_*`
+ * lines replace the whole list of questions. Prose is never appended.
+ */
+function updateFindingsEntry(entry, id, updates) {
+  const applied = [];
+  const open = [];
+  const registered = new Set([...readFileSync(TEST_REGISTER_PATH, 'utf-8').matchAll(/\{ id: '([\w-]+)', date:/g)].map(m => m[1]));
+  const skip = (reason) => console.warn(`⚠ open problem "${id}": ${reason} — skipped`);
+  let openIncomplete = false;
+
+  for (const v of updates) {
+    for (const key of ['status', 'severity']) {
+      if (v[key]) { entry[key] = v[key]; applied.push(key); }
+    }
+    for (const key of ['title', 'problem']) {
+      if (!v[key] && !v[`${key}_en`]) continue;
+      if (!v[key] || !v[`${key}_en`]) { skip(`"${key}" needs both ${key} and ${key}_en`); continue; }
+      entry[key] = v[key];
+      entry.en = { ...entry.en, [key]: v[`${key}_en`] };
+      applied.push(key);
+    }
+    if (v.hypothesis) skip('"hypothesis" does not exist here, use a finding');
+    if (v.method_de || v.method_en) {
+      if (!v.method_de || !v.method_en) skip('method needs both method_de and method_en');
+      else { entry.method = { de: v.method_de, en: v.method_en }; applied.push('method'); }
+    }
+    if (v.open_de || v.open_en) {
+      if (!v.open_de || !v.open_en) openIncomplete = true;
+      else open.push({ de: v.open_de, en: v.open_en });
+    }
+    if (!v.finding) {
+      if (v.de || v.en || v.replaces) skip('"de", "en" and "replaces" belong to a "finding" line');
+      continue;
+    }
+    const tests = testList(v.finding);
+    const unknown = tests.filter(t => !registered.has(t));
+    if (!tests.length || unknown.length) { skip(`finding cites unregistered test(s) "${unknown.join(', ')}"`); continue; }
+    if (!v.de || !v.en) { skip(`finding "${v.finding}" needs both de and en`); continue; }
+    const next = { tests, de: v.de, en: v.en };
+    const old = v.replaces ? testList(v.replaces) : tests;
+    const findings = entry.findings ?? [];
+    const at = findings.findIndex(f => sameTests(f.tests ?? [], old));
+    if (at >= 0) {
+      findings[at] = next;
+      applied.push(`finding ${tests.join('+')} replaced`);
+    } else if (v.replaces) {
+      skip(`no finding cites exactly "${v.replaces}"`); continue;
+    } else {
+      const overlap = findings.filter(f => f.tests?.some(t => tests.includes(t)));
+      if (overlap.length) {
+        skip(`finding "${v.finding}" shares tests with ${overlap.map(f => `"${f.tests.join(', ')}"`).join(' and ')}; name the one to replace in "replaces"`);
+        continue;
+      }
+      findings.push(next);
+      applied.push(`finding ${tests.join('+')} added`);
+    }
+    entry.findings = findings;
+  }
+
+  if (openIncomplete) skip('every open question needs open_de and open_en');
+  else if (open.length) { entry.open = open; applied.push(`open (${open.length})`); }
+  return applied;
+}
+
+function updateOpenProblemInSrc(src, id, updates) {
+  const lines = src.split('\n');
+  const range = findOpenProblem(lines, id);
+  if (!range) return { src, applied: [] };
+  const [start, end] = range;
+  const block = lines.slice(start, end);
+  // The entry is a plain object literal of this repository's data file.
+  const entry = new Function(`return (${block.join('\n').replace(/,\s*$/, '')});`)();
+
+  let next, applied;
+  if ('hypothesis' in entry) {
+    ({ lines: next, applied } = updateProseEntry(block, id, updates));
+  } else {
+    applied = updateFindingsEntry(entry, id, updates);
+    next = printOpenProblem(entry);
+  }
+  if (applied.length) lines.splice(start, end - start, ...next);
+  return { src: lines.join('\n'), applied };
 }
 
 function applyOpenProblemBlocks({ results, newEntries }) {
@@ -1344,6 +1443,8 @@ function applyOpenProblemBlocks({ results, newEntries }) {
     src = out.join('\n');
   }
 
+  /** target → the value sets of all its update entries, in order */
+  const updates = new Map();
   for (const { target, action, values } of results) {
     if (action === 'delete') {
       warnings.push(`Delete not supported for open problems — skipping "${target}"`);
@@ -1353,10 +1454,13 @@ function applyOpenProblemBlocks({ results, newEntries }) {
       warnings.push(`open problem "${target}" not found — skipping`);
       continue;
     }
+    updates.set(target, [...(updates.get(target) ?? []), values]);
+  }
+  for (const [target, values] of updates) {
     const { src: newSrc, applied } = updateOpenProblemInSrc(src, target, values);
     src = newSrc;
     if (applied.length) updateResults.push({ id: target, fields: applied });
-    else warnings.push(`Could not update "${target}" — no fields matched`);
+    else warnings.push(`Could not update "${target}" — nothing applied`);
   }
   for (const w of warnings) console.warn(`⚠ ${w}`);
   return { src, updateResults, newResults: validNew.map(e => e.id), warnings };
