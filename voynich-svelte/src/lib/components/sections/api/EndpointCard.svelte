@@ -5,7 +5,7 @@
 	import ApiCodeBlock from './ApiCodeBlock.svelte';
 	import DataTable from '$lib/components/DataTable.svelte';
 	import { endpointCardContent } from './endpoint-card.content.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
 
 	const C = $derived(endpointCardContent(getLocale()));
@@ -77,6 +77,24 @@
 
 		<div class="endpoint-main">
 			<p class="endpoint-desc">{@html endpoint.descHtml}</p>
+			{#if endpoint.check}
+				<p class="endpoint-desc"><a href={link(`/validation?check=${endpoint.check}`)}>{C.checkLink}</a></p>
+			{/if}
+
+			{#if endpoint.fields?.length}
+				<h4 class="ep-h">{C.fieldsHeading}</h4>
+				<DataTable class="def-table">
+					<thead><tr><th>{C.fieldsTable.field}</th><th>{C.fieldsTable.desc}</th></tr></thead>
+					<tbody>
+						{#each endpoint.fields as f (f.name)}
+							<tr>
+								<td><code>{f.name}</code></td>
+								<td>{f.desc}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</DataTable>
+			{/if}
 
 			{#if endpoint.responseExample}
 				<h4 class="ep-h">{C.responseHeading}</h4>

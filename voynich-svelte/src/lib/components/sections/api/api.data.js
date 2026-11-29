@@ -6,6 +6,10 @@
  *
  * @typedef {{ en: string, de: string }} L10n
  *
+ * An endpoint has a short description (`descHtml`), the `fields` of its response, a
+ * `check` id when a validation check explains the method, and a `responseExample`
+ * trimmed to one item per array, with prose strings as '…'.
+ *
  * Categories serving the archived Hebrew reading model carry `archived`: one sentence shown
  * under the category heading and in the Markdown export, which lists them only briefly.
  * They come last.
@@ -24,12 +28,16 @@
  *
  * @typedef {{ label: L10n, code: string }} ApiExampleSource
  *
+ * @typedef {{ name: string, desc: L10n }} ApiFieldSource - one response field or group of fields
+ *
  * @typedef {{
  *   id: string,
  *   method: 'GET' | 'POST',
  *   path: string,
  *   short: L10n,
  *   descHtml: L10n,
+ *   check?: string,
+ *   fields?: ApiFieldSource[],
  *   params?: ApiParamSource[],
  *   responseExample?: Record<string, unknown>,
  *   examples?: ApiExampleSource[],
@@ -59,12 +67,16 @@
  *
  * @typedef {{ label: string, code: string }} ApiExample
  *
+ * @typedef {{ name: string, desc: string }} ApiField
+ *
  * @typedef {{
  *   id: string,
  *   method: 'GET' | 'POST',
  *   path: string,
  *   short: string,
  *   descHtml: string,
+ *   check?: string,
+ *   fields?: ApiField[],
  *   params?: ApiParam[],
  *   responseExample?: Record<string, unknown>,
  *   examples?: ApiExample[],
@@ -96,35 +108,23 @@ export const API_CATEGORIES = [
 				path: '/api/entropy',
 				short: { en: 'OP3 entropy audit (saved results)', de: 'OP3-Entropie-Audit (gespeicherte Ergebnisse)' },
 				descHtml: {
-					en: 'Returns the <strong>saved results of the OP3 entropy audit</strong>: the conditional entropy H2 (and H1) of the Voynich manuscript (H layer, word-internal) compared with the WLC reference (Hebrew + Aramaic, each fully vocalized / only Niqqud / unvocalized), plus a generator control value from <code>/api/gibberish/protocol</code> (Ø 3 seeds) and the Naibbe cipher as a competing cipher model. Each row in <code>stats</code> also gives <code>alphabet</code>, the number of distinct characters; H1 and H2 are only comparable together with it. The values come from the reproducible entropy toolkit (<code>op3_entropy_test.py</code>): <strong>static measurements, not computed live</strong>. Key finding: with H2 = 2.122 bit the manuscript lies about 1.22 bit below the vocalized WLC; vowel marking alone therefore does not sufficiently explain the low entropy. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
-					de: 'Liefert die <strong>gespeicherten Ergebnisse des OP3-Entropie-Audits</strong>: die Konditionalentropie H2 (und H1) des Voynich-Manuskripts (H-Layer, wortintern) im Vergleich zur WLC-Referenz (Hebräisch + Aramäisch, je voll vokalisiert / nur Niqqud / unvokalisiert) sowie einen Generator-Kontrollwert aus <code>/api/gibberish/protocol</code> (Ø 3 Seeds) und die Naibbe-Chiffre als konkurrierendes Chiffre-Modell. Jede Zeile in <code>stats</code> nennt zusätzlich <code>alphabet</code>, die Zahl verschiedener Zeichen; H1 und H2 sind nur zusammen damit vergleichbar. Die Werte stammen aus dem reproduzierbaren Entropie-Toolkit (<code>op3_entropy_test.py</code>): <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Das Manuskript liegt mit H2 = 2,122 bit rund 1,22 bit unter dem vokalisierten WLC; Vokalmarkierung allein erklärt die niedrige Entropie also nicht hinreichend. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+					en: 'Saved results of the entropy check: H1 and H2 of the manuscript, reference texts, a generator and the Naibbe cipher. Static values, not computed live.',
+					de: 'Gespeicherte Ergebnisse der Entropieprüfung: H1 und H2 von Manuskript, Referenztexten, Generator und Naibbe-Chiffre. Statische Werte, nicht live berechnet.',
 				},
+				check: 'entropy',
+				fields: [
+					{ name: 'stats[]', desc: { en: 'One row per text. h1 and h2 in bit; compare them only together with alphabet, the number of distinct characters.', de: 'Eine Zeile je Text. h1 und h2 in bit; nur zusammen mit alphabet vergleichbar, der Zahl verschiedener Zeichen.' } },
+					{ name: 'headline, note, method', desc: { en: 'Key figures and texts of the check (German).', de: 'Kennzahlen und Texte der Prüfung.' } },
+					{ name: 'toolkit.downloadUrl', desc: { en: 'ZIP with the analysis scripts.', de: 'ZIP mit den Analyse-Skripten.' } },
+				],
 				responseExample: {
-					version: '9.9.6',
-					title: 'Konditionalentropie H2 (OP3-Audit)',
-					method: 'Methode: Konditionalentropie H(cᵢ|cᵢ₋₁), ausschließlich wortintern …',
-					headline: [
-						{ value: '2,122 bit', label: 'Voynich H-Layer H2' },
-						{ value: '3,338 bit', label: 'WLC Hebr. vokalisiert (Niqqud) H2' },
-						{ value: '3,896 bit', label: 'WLC Hebr. unvokalisiert H2' },
-						{ value: '+0,33 bit', label: 'Generator-Abstand zum Manuskript' },
-					],
-					stats: [
-						{ label: 'Voynich H-Layer: EVA (wortintern)', h1: '3,860', h2: '2,122', highlight: 'voynich' },
-						{ label: 'WLC Hebräisch: vokalisiert (Niqqud, ohne Kantillation)', h1: '4,833', h2: '3,338', highlight: 'ref' },
-						{ label: 'WLC Hebräisch: unvokalisiert', h1: '4,232', h2: '3,896', highlight: 'ref' },
-						{ label: 'WLC Aramäisch: vokalisiert (Niqqud)', h1: '4,757', h2: '3,150', highlight: 'ref' },
-						{ label: 'WLC Aramäisch: unvokalisiert', h1: '4,242', h2: '3,647', highlight: 'ref' },
-						{ label: 'Generator /api/gibberish/protocol (Ø 3 Seeds)', h1: '3,811', h2: '2,451', highlight: 'control' },
-					],
-					note: 'Niqqud-Vokalisierung senkt H2 im Referenzkorpus um 0,56 bit (3,896 → 3,338). …',
+					title: '…',
+					method: '…',
+					headline: [{ value: '2,122 bit', label: 'Voynich H-Layer H2' }],
+					stats: [{ label: 'Voynich H-Layer: EVA (wortintern)', alphabet: '22', h1: '3,860', h2: '2,122', highlight: 'voynich', corpus: 'voynich' }],
+					note: '…',
 					sources: [{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' }],
-					toolkit: {
-						name: 'Entropie-Toolkit',
-						downloadUrl: 'https://voynich.kiltau.com/downloads/entropy-validation.zip',
-						scripts: ['op3_entropy_test.py', 'fetch_wlc.py', 'stolfi.py'],
-						note: 'Reproduzierbare Analyse (op3_entropy_test.py); WLC-Referenzkorpus nicht enthalten, Download per Skript (fetch_wlc.py), siehe Toolkit-README.',
-					},
+					toolkit: { name: 'Entropie-Toolkit', downloadUrl: 'https://voynich.kiltau.com/downloads/entropy-validation.zip', scripts: ['op3_entropy_test.py'], note: '…' },
 				},
 				examples: [
 					{ label: { en: 'Fetch saved OP3 entropy metrics', de: 'Gespeicherte OP3-Entropie-Kennzahlen abrufen' }, code: 'curl http://localhost:5173/api/entropy' },
@@ -136,22 +136,30 @@ export const API_CATEGORIES = [
 				path: '/api/zipf',
 				short: { en: 'Zipf rank-frequency curves', de: 'Zipf-Rang-Häufigkeitskurven' },
 				descHtml: {
-					en: 'Returns rank-frequency (Zipf) statistics: <code>series</code> holds the <strong>live</strong> Voynich curves (<code>voynich</code>, <code>voynichA</code>, <code>voynichB</code> by Currier language, every consensus token counted; <code>voynichBMatched</code> = a random sample of B\'s tokens of A\'s size, seed <code>meta.matchSeed</code>, because α, types and hapax depend strongly on corpus size) and a <code>control</code> of as many pseudo-words from the project\'s Markov generator as the corpus has tokens; <code>reference</code> holds the <strong>static</strong> size-matched reference curves from the Zipf toolkit (Hebrew, Aramaic, Arabic in two scripts, and the Naibbe ciphertext as a competing cipher model). Each series has <code>tokens</code>, <code>types</code>, <code>hapax</code>, <code>alpha</code> (negated least-squares slope of ln f on ln rank over ranks 1–1000, types with f ≥ 2), <code>r2</code> and <code>curve</code> ([rank, relative frequency] at log-spaced ranks); Voynich series also list their 25 most frequent words in <code>top</code>.',
-					de: 'Liefert Rang-Häufigkeits-Statistiken (Zipf): <code>series</code> enthält die <strong>live</strong> berechneten Voynich-Kurven (<code>voynich</code>, <code>voynichA</code>, <code>voynichB</code> nach Currier-Sprache, jedes Konsens-Token zählt; <code>voynichBMatched</code> = Zufallsstichprobe der B-Tokens in A-Größe, Seed <code>meta.matchSeed</code>, weil α, Typen und Hapax stark von der Korpusgröße abhängen) und eine <code>control</code> aus so vielen Pseudowörtern des projekteigenen Markov-Generators, wie das Korpus Tokens hat; <code>reference</code> enthält die <strong>statischen</strong>, größenabgeglichenen Referenzkurven aus dem Zipf-Toolkit (Hebräisch, Aramäisch, Arabisch in zwei Schriften und den Naibbe-Chiffretext als konkurrierendes Chiffre-Modell). Jede Serie hat <code>tokens</code>, <code>types</code>, <code>hapax</code>, <code>alpha</code> (negierte Kleinste-Quadrate-Steigung von ln f auf ln Rang über die Ränge 1–1000, Typen mit f ≥ 2), <code>r2</code> und <code>curve</code> ([Rang, relative Häufigkeit] an logarithmisch verteilten Rängen); Voynich-Serien nennen zusätzlich ihre 25 häufigsten Wörter in <code>top</code>.',
+					en: 'Rank-frequency (Zipf) statistics: live manuscript curves and a generator control, next to saved reference curves of equal size.',
+					de: 'Rang-Häufigkeits-Statistik (Zipf): live berechnete Manuskriptkurven und eine Generator-Kontrolle neben gespeicherten, gleich großen Referenzkurven.',
 				},
+				check: 'zipf',
+				fields: [
+					{ name: 'series', desc: { en: 'Live: voynich, voynichA, voynichB (Currier language, every consensus token), voynichBMatched (random sample of B at A’s size, seed meta.matchSeed) and control (generator pseudo-words, as many as the corpus has tokens).', de: 'Live: voynich, voynichA, voynichB (Currier-Sprache, jedes Konsens-Token), voynichBMatched (Zufallsstichprobe von B in A-Größe, Seed meta.matchSeed) und control (so viele Generator-Pseudowörter, wie das Korpus Tokens hat).' } },
+					{ name: 'reference', desc: { en: 'Saved reference texts and the Naibbe ciphertext.', de: 'Gespeicherte Referenztexte und der Naibbe-Chiffretext.' } },
+					{ name: 'tokens, types, hapax', desc: { en: 'Counts; hapax is the number of types occurring once.', de: 'Anzahlen; hapax zählt die Typen mit genau einem Vorkommen.' } },
+					{ name: 'alpha, r2', desc: { en: 'Negated slope of ln frequency on ln rank over ranks 1–1000 (types seen at least twice), with its R².', de: 'Negierte Steigung von ln Häufigkeit über ln Rang, Ränge 1–1000 (Typen ab zwei Vorkommen), mit R².' } },
+					{ name: 'curve', desc: { en: '[rank, relative frequency] at log-spaced ranks.', de: '[Rang, relative Häufigkeit] an logarithmisch verteilten Rängen.' } },
+					{ name: 'top', desc: { en: 'The 25 most frequent words of voynich, voynichA and voynichB.', de: 'Die 25 häufigsten Wörter von voynich, voynichA und voynichB.' } },
+				],
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', default: 1, desc: { en: 'Seed of the generator control.', de: 'Seed der Generator-Kontrolle.' } },
 				],
 				responseExample: {
-					version: '9.12.0',
 					params: { seed: 1 },
-					meta: { fitMaxRank: 1000 },
+					meta: { fitMaxRank: 1000, matchSeed: 1 },
 					series: {
-						voynich: { tokens: 39144, types: 7870, hapax: 5226, alpha: 1.011, r2: 0.979, curve: [[1, 0.0232], [2, 0.0148]], top: [{ rank: 1, word: 'daiin', count: 908 }] },
-						control: { tokens: 39144, types: 21629, hapax: 14951, alpha: 0.405, r2: 0.972, curve: [[1, 0.0013]] },
+						voynich: { tokens: 38829, types: 7863, hapax: 5303, alpha: 1.0093, r2: 0.9796, curve: [[1, 0.0233]], top: [{ rank: 1, word: 'daiin', count: 906 }] },
 					},
 					reference: { wlc: { tokens: 37786, types: 10204, hapax: 6338, alpha: 0.816, r2: 0.9953, corpusTokens: 284635, parts: 25, curve: [[1, 0.0238]] } },
-					toolkit: { downloadUrl: 'https://voynich.kiltau.com/downloads/zipf-validation.zip', scripts: ['zipf_reference.py', 'fetch_wlc.py', 'fetch_mishnah.py'] },
+					sources: [{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' }],
+					toolkit: { downloadUrl: 'https://voynich.kiltau.com/downloads/zipf-validation.zip', scripts: ['zipf_reference.py'] },
 				},
 				examples: [
 					{ label: { en: 'Curves with the default control', de: 'Kurven mit Standard-Kontrolle' }, code: 'curl http://localhost:5173/api/zipf' },
@@ -164,9 +172,17 @@ export const API_CATEGORIES = [
 				path: '/api/hapax',
 				short: { en: 'Hapax check: are single-occurrence types names?', de: 'Hapax-Check: sind Einmalwörter Namen?' },
 				descHtml: {
-					en: 'Runs the <strong>hapax check</strong> (OP16) live on the majority consensus with certain tokens: the hapax share of tokens in labels and at paragraph starts against a position shuffle of the same tokens, and the edit distance of hapax types to the nearest frequent type against a Markov-2 control. It also reports the share at the start, the end and in the middle of running-text lines against the same shuffle (<code>lineFirst</code>, <code>lineLast</code>, <code>lineMid</code>; paragraph starts and lines with a single token count for none of the three). Returns shares, token counts, control bands, the distance comparison and a verdict (<code>names</code>, <code>form</code> or <code>none</code>); the verdict does not use the line positions. With <code>list=true</code> it returns the hapax occurrences as a filterable, paged table (register, paragraph start, nearest frequent type). Same seed, same numbers; the Python audit tool reproduces them exactly.',
-					de: 'Führt den <strong>Hapax-Check</strong> (OP16) live auf dem Mehrheitskonsens mit sicheren Tokens aus: den Hapax-Anteil der Tokens in Labels und am Absatzanfang gegen einen Positions-Shuffle derselben Tokens sowie den Editierabstand der Hapax-Typen zum nächsten häufigen Typ gegen eine Markov-2-Kontrolle. Dazu kommt der Anteil am Anfang, am Ende und in der Mitte der Fließtextzeilen gegen denselben Shuffle (<code>lineFirst</code>, <code>lineLast</code>, <code>lineMid</code>; Absatzanfänge und Zeilen mit nur einem Token zählen für keine der drei). Liefert Anteile, Tokenzahlen, Kontrollbänder, den Abstandsvergleich und einen Befund (<code>names</code>, <code>form</code> oder <code>none</code>); der Befund nutzt die Zeilenpositionen nicht. Mit <code>list=true</code> kommen die Hapax-Vorkommen als filterbare, seitenweise Tabelle (Register, Absatzanfang, nächster häufiger Typ). Gleicher Seed, gleiche Zahlen; das Python-Audit-Werkzeug reproduziert sie exakt.',
+					en: 'Runs the hapax check (OP16) live: hapax shares by position against a position shuffle, and the distance to frequent words against Markov-2 text. Same seed, same numbers.',
+					de: 'Führt den Hapax-Check (OP16) live aus: Hapax-Anteile nach Position gegen einen Positions-Shuffle und den Abstand zu häufigen Wörtern gegen Markov-2-Text. Gleicher Seed, gleiche Zahlen.',
 				},
+				check: 'hapax',
+				fields: [
+					{ name: 'observed, bands', desc: { en: 'Hapax share of tokens by position, and the control bands of the shuffle.', de: 'Hapax-Anteil der Tokens nach Position und die Kontrollbänder des Shuffles.' } },
+					{ name: 'lineFirst, lineLast, lineMid', desc: { en: 'Start, end and middle of running-text lines; paragraph starts and one-token lines count for none. The verdict ignores them.', de: 'Anfang, Ende und Mitte der Fließtextzeilen; Absatzanfänge und Zeilen mit einem Token zählen für keine. Der Befund nutzt sie nicht.' } },
+					{ name: 'distance', desc: { en: 'Mean edit distance to the nearest frequent type, manuscript and Markov-2 control.', de: 'Mittlerer Editierabstand zum nächsten häufigen Typ, Manuskript und Markov-2-Kontrolle.' } },
+					{ name: 'verdict', desc: { en: 'names, form or none.', de: 'names, form oder none.' } },
+					{ name: 'rows', desc: { en: 'With list=true: paged hapax occurrences with register and paragraph start, with nearest=true also the nearest frequent type.', de: 'Mit list=true: Hapax-Vorkommen seitenweise mit Register und Absatzanfang, mit nearest=true auch dem nächsten häufigen Typ.' } },
+				],
 				params: [
 					{ name: 'seed', in: 'query', type: 'number', default: 42, desc: { en: 'Seed of the shuffle and the sampling.', de: 'Seed von Shuffle und Stichprobe.' } },
 					{ name: 'shuffles', in: 'query', type: 'number', default: 200, desc: { en: 'Position shuffles (20 to 1000).', de: 'Positions-Shuffles (20 bis 1000).' } },
@@ -181,17 +197,10 @@ export const API_CATEGORIES = [
 					{ name: 'offset', in: 'query', type: 'number', default: 0, desc: { en: 'First row of the page.', de: 'Erste Zeile der Seite.' } },
 				],
 				responseExample: {
-					version: '9.17.0',
 					params: { seed: 42, shuffles: 200, frequent: 10, sample: 600, cap: 4 },
-					totals: { tokens: 35510, types: 6811, hapaxTypes: 4491, hapaxShare: 0.659, labelTokens: 320, startTokens: 713, lineFirstTokens: 3177, lineLastTokens: 3890, lineMidTokens: 22968 },
-					observed: { label: 0.291, text: 0.114, start: 0.404, otherText: 0.107, lineFirst: 0.146, lineLast: 0.168, lineMid: 0.092, startPlain: 0.214 },
-					bands: {
-						label: { lo: 0.084, mean: 0.118, hi: 0.159 },
-						start: { lo: 0.095, mean: 0.117, hi: 0.14 },
-						lineFirst: { lo: 0.106, mean: 0.116, hi: 0.126 },
-						lineLast: { lo: 0.107, mean: 0.116, hi: 0.126 },
-						lineMid: { lo: 0.114, mean: 0.116, hi: 0.119 },
-					},
+					totals: { tokens: 35510, types: 6811, hapaxTypes: 4491, hapaxShare: 0.659 },
+					observed: { label: 0.291, start: 0.404, otherText: 0.107, lineFirst: 0.146, lineLast: 0.168, lineMid: 0.092 },
+					bands: { label: { lo: 0.084, mean: 0.118, hi: 0.159 } },
 					distance: { real: { hapax: 1.82, other: 1.33, n: 598 }, control: { hapax: 2.23, other: 1.64, n: 583, hapaxShare: 0.7 } },
 					holds: { labels: true, starts: true, startsPlain: true, form: false },
 					verdict: 'names',
@@ -207,60 +216,29 @@ export const API_CATEGORIES = [
 				path: '/api/word-length',
 				short: { en: 'Word-length distribution (saved results)', de: 'Wortlängenverteilung (gespeicherte Ergebnisse)' },
 				descHtml: {
-					en: 'Returns the <strong>saved results of the word-length measurement</strong>: compares the word-length distribution of the Voynich manuscript (H/C/F layers, in EVA and mapped to Hebrew letters) with Hebrew and Aramaic references (Mishnah, WLC Hebrew/Aramaic) and Italian/Latin control texts, each with metrics (n, mean, sd, CV, QCD, skewness, excess kurtosis, entropy H), window concentration, length histogram, and shifted binomial fit (TVD). Measured with the reproducible toolkit (<code>op1_length_test.py</code>): <strong>static measurements, not computed live</strong>. Key finding: the Voynich coefficient of variation (CV 0.347) lies within the reference range (0.326–0.363), and the 4–8 glyph window covers 79.69% of all tokens. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
-					de: 'Liefert die <strong>gespeicherten Ergebnisse der Wortlängenmessung</strong>: vergleicht die Wortlängenverteilung des Voynich-Manuskripts (H-/C-/F-Layer, in EVA und auf hebräische Buchstaben zugeordnet) mit hebräischen und aramäischen Referenzen (Mischna, WLC Hebräisch/Aramäisch) und italienisch/lateinischen Kontrolltexten, je mit Kennzahlen (n, Mittel, sd, CV, QCD, Schiefe, ExKurt, Entropie H), Fensterkonzentration, Längenhistogramm, und verschobenem Binomialfit (TVD). Gemessen mit dem reproduzierbaren Toolkit (<code>op1_length_test.py</code>): <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Der Voynich-Variationskoeffizient (CV 0,347) liegt im Bereich der Referenzen (0,326–0,363), und das 4–8-Glyphen-Fenster deckt 79,69 % aller Tokens ab. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+					en: 'Saved word-length distributions of the manuscript, Hebrew, Aramaic and Arabic references, control texts and the Naibbe ciphertext. Static values, not computed live.',
+					de: 'Gespeicherte Wortlängenverteilungen von Manuskript, hebräischen, aramäischen und arabischen Referenzen, Kontrolltexten und Naibbe-Chiffretext. Statische Werte, nicht live berechnet.',
 				},
+				check: 'word-length',
+				fields: [
+					{ name: 'distStats', desc: { en: 'Per distribution: n, mean, sd, CV, QCD, skewness, excess kurtosis, entropy H.', de: 'Je Verteilung: n, Mittel, sd, CV, QCD, Schiefe, Exzess-Kurtosis, Entropie H.' } },
+					{ name: 'windowConcentration', desc: { en: 'Best window of three and of five lengths.', de: 'Bestes Fenster aus drei und aus fünf Längen.' } },
+					{ name: 'lengthHistogram', desc: { en: 'Token share per length.', de: 'Token-Anteil je Länge.' } },
+					{ name: 'binomialFit', desc: { en: 'Shifted binomial fit and total variation distance.', de: 'Verschobener Binomialfit und Totalvariationsabstand.' } },
+					{ name: 'toolkit.downloadUrl', desc: { en: 'ZIP with the analysis scripts.', de: 'ZIP mit den Analyse-Skripten.' } },
+				],
 				responseExample: {
-					version: '9.9.6',
-					title: 'Wortlängenverteilung',
-					corpusNote: '226 lokale Stolfi-Transkriptionen (224 Folios), H-/C-/F-Layer, …',
-					method: 'Methode: EVA-Tokens über stolfi.tokenize() …',
-					headline: [
-						{ value: '0,347', label: 'CV Voynich H-Layer (EVA)' },
-						{ value: '0,331', label: 'CV Mischna' },
-						{ value: '0,326 / 0,363', label: 'CV WLC Hebr. / Aram.' },
-						{ value: '79,69 %', label: '4–8-Fenster (Voynich)' },
-					],
-					distStats: {
-						columns: ['Verteilung', 'n', 'Mittel', 'sd', 'CV', 'QCD', 'Schiefe', 'ExKurt', 'H (bit)'],
-						rows: [
-							{ label: 'Voynich H-Layer: EVA-Glyphen', n: '37.049', mean: '5,05', sd: '1,75', cv: '0,347', qcd: '0,200', skew: '+0,088', kurt: '+0,245', h: '2,836', highlight: 'voynich' },
-							{ label: 'WLC Hebräisch: Token, Buchstaben', n: '284.635', mean: '3,92', sd: '1,28', cv: '0,326', qcd: '0,250', skew: '+0,393', kurt: '−0,094', h: '2,345', highlight: 'ref' },
-							{ label: 'Mischna (Sefaria): Token, Buchstaben', n: '187.055', mean: '4,02', sd: '1,33', cv: '0,331', qcd: '0,250', skew: '+0,409', kurt: '−0,080', h: '2,409', highlight: 'ref' },
-						],
-						note: 'Der Variationskoeffizient (CV) des Voynich-Korpus liegt oberhalb des mischnischen …',
-					},
-					windowConcentration: {
-						columns: ['Verteilung', 'bestes 3er-Fenster', 'bestes 5er-Fenster'],
-						rows: [
-							{ label: 'Voynich H-Layer: EVA-Glyphen', best3: '4–6: 63,19 %', best5: '3–7: 84,43 %' },
-							{ label: 'WLC Hebräisch: Token, Buchstaben', best3: '3–5: 74,27 %', best5: '2–6: 97,32 %', highlight: 'ref' },
-						],
-						note: 'Das Fenster 4–8 EVA-Glyphen fasst 79,69 % der Tokens …',
-					},
-					lengthHistogram: {
-						columns: ['Voynich EVA', 'Voynich zugeordnet', 'Mischna', 'WLC Hebr.'],
-						rows: [
-							{ length: '1', values: ['2,11', '3,64', '0,05', '0,00'] },
-							{ length: '5', values: ['25,27', '14,82', '19,98', '19,67'] },
-						],
-					},
-					binomialFit: {
-						columns: ['Verteilung', 'Fit', 'TVD'],
-						rows: [
-							{ label: 'Voynich: EVA-Glyphen', fit: 'Binomial(11; 0,459)', tvd: '0,0509' },
-							{ label: 'Mischna', fit: 'Binomial(8; 0,378) + 1', tvd: '0,0396', highlight: 'ref' },
-						],
-						note: 'Die oft zitierte Binomialnähe …',
-					},
-					remaining: ['Im Konsonantenskelett sind Voynich-Wörter im Mittel 0,54 Buchstaben (≈13 %) kürzer als mischnische.', '3,64 % der Tokens sind einbuchstabig …'],
+					title: '…',
+					corpusNote: '…',
+					method: '…',
+					headline: [{ value: '0,347', label: 'CV Voynich H-Layer (EVA)' }],
+					distStats: { columns: ['Verteilung'], rows: [{ label: 'Voynich H-Layer: EVA-Glyphen', n: '37.049', mean: '5,05', sd: '1,75', cv: '0,347', qcd: '0,200', skew: '+0,088', kurt: '+0,245', h: '2,836', highlight: 'voynich', corpus: 'voynich' }], note: '…' },
+					windowConcentration: { columns: ['Verteilung'], rows: [{ label: 'Voynich H-Layer: EVA-Glyphen', best3: '4–6: 63,19 %', best5: '3–7: 84,43 %' }], note: '…' },
+					lengthHistogram: { columns: ['Voynich EVA'], series: [{ corpus: 'voynich', glyphs: true }], rows: [{ length: '1', values: ['2,11'] }] },
+					binomialFit: { columns: ['Verteilung'], rows: [{ label: 'Voynich: EVA-Glyphen', fit: 'Binomial(11; 0,459)', tvd: '0,0509' }], note: '…' },
+					remaining: ['…'],
 					sources: [{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' }],
-					toolkit: {
-						name: 'Wortlängen-Toolkit',
-						downloadUrl: 'https://voynich.kiltau.com/downloads/word-length-validation.zip',
-						scripts: ['op1_length_test.py', 'fetch_all.py', 'fetch_wlc.py', 'fetch_mishnah.py', 'fetch_italian.py', 'fetch_latin.py', 'stolfi.py'],
-						note: 'Reproduzierbare Analyse (op1_length_test.py); Referenzkorpora nicht enthalten, Download per Skript (fetch_*.py), siehe Toolkit-README.',
-					},
+					toolkit: { name: 'Wortlängen-Toolkit', downloadUrl: 'https://voynich.kiltau.com/downloads/word-length-validation.zip', scripts: ['op1_length_test.py'], note: '…' },
 				},
 				examples: [
 					{ label: { en: 'Fetch saved word-length metrics', de: 'Gespeicherte Wortlängen-Kennzahlen abrufen' }, code: 'curl http://localhost:5173/api/word-length' },
@@ -272,54 +250,25 @@ export const API_CATEGORIES = [
 				path: '/api/slot-grammar',
 				short: { en: 'OP2 slot-grammar audit (saved results)', de: 'OP2-Slot-Grammatik-Audit (gespeicherte Ergebnisse)' },
 				descHtml: {
-					en: 'Returns the <strong>saved results of the OP2 slot-grammar audit</strong>: how strongly EVA glyphs are bound to word positions (INI/MED/FIN), on the glyph level (<code>I(Glyph;Position)</code>) and, length-stratified, on the word/root level, calibrated against two independent Hebrew references, Biblical Hebrew (WLC) and Mishnaic Hebrew (Sefaria). Includes a second, independent measure (restrictiveness of a formal slot-constraint model) for cross-checking. Measured with the reproducible slot toolkit (<code>op2_slots.py</code>, <code>op2_model.py</code>, <code>op2_mishnah.py</code> among others): <strong>static measurements, not computed live</strong>. Key finding: word-level binding is 2.4–2.5× the Hebrew references and robust across both measures; root-level binding is unsettled because mutual information and restrictiveness disagree there. <code>toolkit.downloadUrl</code> in the response points to the ZIP with the analysis scripts. No parameters required.',
-					de: 'Liefert die <strong>gespeicherten Ergebnisse des OP2-Slot-Grammatik-Audits</strong>: wie stark EVA-Glyphen an Wortpositionen gebunden sind (INI/MED/FIN), auf Glyphebene (<code>I(Glyph;Position)</code>) und, längen-stratifiziert, auf Wort-/Wurzelebene, kalibriert gegen zwei unabhängige hebräische Referenzen, Biblisches Hebräisch (WLC) und Mischna-Hebräisch (Sefaria). Enthält zusätzlich ein zweites, unabhängiges Maß (Restriktivität eines formalen Slot-Constraint-Modells) zur Gegenprobe. Gemessen mit dem reproduzierbaren Slot-Toolkit (<code>op2_slots.py</code>, <code>op2_model.py</code>, <code>op2_mishnah.py</code> u. a.): <strong>statische Messergebnisse, nicht live berechnet</strong>. Kernbefund: Die Wortebenen-Bindung liegt beim 2,4- bis 2,5-Fachen der hebräischen Referenzen und ist über beide Maße robust; die Wurzelebene ist offen, weil MI und Restriktivität sich dort widersprechen. <code>toolkit.downloadUrl</code> im Response verweist auf das ZIP mit den Analyse-Skripten. Keine Parameter erforderlich.',
+					en: 'Saved results of the slot-grammar check: how strongly EVA glyphs are bound to word positions, against Hebrew references. Static values, not computed live.',
+					de: 'Gespeicherte Ergebnisse der Slot-Grammatik-Prüfung: wie stark EVA-Glyphen an Wortpositionen gebunden sind, gegen hebräische Referenzen. Statische Werte, nicht live berechnet.',
 				},
+				check: 'slot-grammar',
+				fields: [
+					{ name: 'glyphPositions', desc: { en: 'Per glyph: share initial, medial, final and KL divergence.', de: 'Je Glyphe: Anteil initial, medial, final und KL-Divergenz.' } },
+					{ name: 'miStrata', desc: { en: 'Mutual information of glyph and position by word length, full word and root.', de: 'Transinformation von Glyphe und Position je Wortlänge, Vollwort und Wurzel.' } },
+					{ name: 'restrictiveness', desc: { en: 'Share of random rearrangements that a formal slot model lets pass.', de: 'Anteil zufälliger Umstellungen, die ein formales Slot-Modell zulässt.' } },
+					{ name: 'toolkit.downloadUrl', desc: { en: 'ZIP with the analysis scripts.', de: 'ZIP mit den Analyse-Skripten.' } },
+				],
 				responseExample: {
-					version: '9.10.0',
-					title: 'Slot-Grammatik-Positionsbindung (OP2-Audit)',
-					method: 'Methode: Glyph = Einheit der Zeichentabelle des archivierten Lesemodells (longest-match-first) …',
-					headline: [
-						{ value: '0,713 bit', label: 'I(Glyph;Position), Glyphebene' },
-						{ value: '2,4–2,5×', label: 'Faktor Voynich/Referenz, Wortebene' },
-						{ value: '41,7 %', label: 'Restriktivität Volltoken (Mischna 68,6 %)' },
-						{ value: 'offen', label: 'Wurzelebene: MI und Restriktivität widersprüchlich' },
-					],
-					glyphPositions: {
-						columns: ['Glyph', 'Gruppe', 'N', 'INI %', 'MED %', 'FIN %', 'KL (bit)'],
-						rows: [
-							{ glyph: 'q', group: 'cons', n: 5025, ini: '99,4', med: '0,6', fin: '0,0', kl: '2,074', single: 'INI' },
-							{ glyph: 'aiin', group: 'compound', n: 1859, ini: '0,1', med: '0,8', fin: '99,1', kl: '2,044', single: 'FIN' },
-							{ glyph: 'e', group: 'vowel', n: 8893, ini: '0,5', med: '99,1', fin: '0,3', kl: '0,806', single: 'MED' },
-						],
-						note: 'I(Glyph;Position) = 0,713 bit bei H(Pos) = 1,450 bit …',
-					},
-					miStrata: {
-						columns: ['Länge', 'Voyn. voll', 'Voyn. Wz.', 'Misch. voll', 'Misch. Wz.', 'WLC voll', 'WLC Wz.'],
-						rows: [
-							{ length: '3', voynFull: '0,871', voynRoot: '0,833', mishFull: '0,313', mishRoot: '0,397', wlcFull: '0,326', wlcRoot: '0,318' },
-							{ length: 'gepoolt', voynFull: '0,785', voynRoot: '0,685', mishFull: '0,323', mishRoot: '0,368', wlcFull: '0,312', wlcRoot: '0,294', pooled: true },
-						],
-						note: 'Faktor Voynich/Mischna: Vollwort 2,43× · Wurzel 1,86× …',
-					},
-					restrictiveness: {
-						columns: ['Ebene', 'n', 'Cov %', 'Restr %', 'Cov/Restr'],
-						rows: [
-							{ label: 'Voynich Volltoken', n: '27 493', cov: '98,9', restr: '41,7', ratio: '2,37', highlight: 'voynich' },
-							{ label: 'Mischna Vollwörter', n: '162 094', cov: '100,0', restr: '68,6', ratio: '1,46', highlight: 'ref' },
-						],
-						note: 'Restriktivität = Durchlassquote zufälliger Umstellungen desselben Glyph-Multisets …',
-					},
-					sources: [
-						{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' },
-						{ name: 'Mischna, Vilna-Ausgabe 1913 (Sefaria-Export)', license: 'Text: Public Domain', href: 'https://github.com/Sefaria/Sefaria-Export' },
-					],
-					toolkit: {
-						name: 'Slot-Toolkit',
-						downloadUrl: 'https://voynich.kiltau.com/downloads/slot-validation.zip',
-						scripts: ['op2_slots.py', 'op2_strip.py', 'op2_hebrew.py', 'op2_hebrew2.py', 'op2_fix.py', 'op2_mishnah.py', 'op2_model.py', 'op2_ch.py', 'stolfi.py', 'morphology.py'],
-						note: 'Reproduzierbare Analyse (op2_*.py); WLC- und Mischna-Referenzkorpora nicht enthalten, Download per Skript (fetch_wlc_zip.py, fetch_mishnah.py), siehe Toolkit-README.',
-					},
+					title: '…',
+					method: '…',
+					headline: [{ value: '0,713 bit', label: 'I(Glyph;Position), Glyphebene' }],
+					glyphPositions: { columns: ['Glyph'], rows: [{ glyph: 'q', group: 'cons', n: 5025, ini: '99,4', med: '0,6', fin: '0,0', kl: '2,074', single: 'INI' }], note: '…' },
+					miStrata: { columns: ['Länge'], rows: [{ length: '3', voynFull: '0,871', voynRoot: '0,833', mishFull: '0,313', mishRoot: '0,397', wlcFull: '0,326', wlcRoot: '0,318' }], note: '…' },
+					restrictiveness: { columns: ['Ebene'], rows: [{ label: 'Voynich Volltoken', n: '27 493', cov: '98,9', restr: '41,7', ratio: '2,37', highlight: 'voynich' }], note: '…' },
+					sources: [{ name: 'Westminster Leningrad Codex (WLC)', license: 'Text: Public Domain · Annotation: CC BY 4.0', href: 'https://github.com/openscriptures/morphhb' }],
+					toolkit: { name: 'Slot-Toolkit', downloadUrl: 'https://voynich.kiltau.com/downloads/slot-validation.zip', scripts: ['op2_slots.py'], note: '…' },
 				},
 				examples: [
 					{ label: { en: 'Fetch saved OP2 slot-grammar metrics', de: 'Gespeicherte OP2-Slot-Grammatik-Kennzahlen abrufen' }, code: 'curl http://localhost:5173/api/slot-grammar' },
@@ -331,9 +280,16 @@ export const API_CATEGORIES = [
 				path: '/api/segmentation',
 				short: { en: 'Statistical morpheme segmentation', de: 'Statistische Morphemsegmentierung' },
 				descHtml: {
-					en: 'Learns word building blocks purely from corpus frequency (frequency-weighted byte-pair encoding + trie branching factor), reports the salient prefix/suffix candidates (<code>salient</code>) and clusters the remaining stems by Jaccard similarity (complete linkage) into stem families. Before clustering, suffix-dominant units (e.g. <code>dy</code>, <code>ol</code>, <code>ey</code>: bound suffix share ≥ <code>suffixDominance</code>) are recognized as function-morpheme hubs and excluded (suffix-dominance prefilter, section-C test 1), otherwise they would merge independent stem families into one cluster via the Jaccard chain. In addition to prefix/suffix context, the dominant positional role of each word (phrase/paragraph end, possibly immediately before a <code>{plant}</code> illustration: <code>@phraseEnd</code>, <code>@paragraphEnd</code>, <code>@phraseEndPlant</code>, <code>@lineEndPlant</code>, <code>@paragraphEndPlant</code>) flows into the clustering as a context feature. BPE training is cached server-side per <code>numMerges</code>. With <code>archive=1</code> the response adds <code>comparison</code>, the match of the candidates with the affix table of the archived Hebrew reading model.',
-					de: 'Lernt Wortbausteine rein aus der Korpus-Häufigkeit (frequenzgewichtetes Byte-Pair-Encoding + Trie-Verzweigungsgrad), nennt die auffälligen Präfix-/Suffix-Kandidaten (<code>salient</code>) und clustert die verbleibenden Stämme per Jaccard-Ähnlichkeit (vollständige Verkettung) zu Stammfamilien. Vor dem Clustering werden suffix-dominante Einheiten (z.B. <code>dy</code>, <code>ol</code>, <code>ey</code>: gebundener Suffixanteil ≥ <code>suffixDominance</code>) als Funktions-Morphem-Hub erkannt und ausgeschlossen (Suffix-Dominanz-Vorfilter, Section-C-Test 1), sonst verschmelzen sie über die Jaccard-Kette unabhängige Stammfamilien zu einem Cluster. Zusätzlich zu Präfix-/Suffix-Kontext fließt die dominante Positionsrolle jedes Wortes (Phrasen-/Paragraphenende, ggf. unmittelbar vor einer <code>{plant}</code>-Illustration: <code>@phraseEnd</code>, <code>@paragraphEnd</code>, <code>@phraseEndPlant</code>, <code>@lineEndPlant</code>, <code>@paragraphEndPlant</code>) als Kontextmerkmal ins Clustering ein. Das BPE-Training wird serverseitig pro <code>numMerges</code> zwischengespeichert. Mit <code>archive=1</code> kommt <code>comparison</code> hinzu, der Abgleich der Kandidaten mit der Affixtabelle des archivierten hebräischen Lesemodells.',
+					en: 'Learns word building blocks from corpus frequencies (byte-pair encoding, branching factor), reports salient prefixes and suffixes and groups the remaining stems into families.',
+					de: 'Lernt Wortbausteine aus der Korpus-Häufigkeit (Byte-Pair-Encoding, Verzweigungsgrad), nennt auffällige Präfixe und Suffixe und gruppiert die übrigen Stämme zu Familien.',
 				},
+				check: 'segmentation',
+				fields: [
+					{ name: 'salient', desc: { en: 'Counts of salient prefixes and suffixes; the lists come with detail=true.', de: 'Anzahl auffälliger Präfixe und Suffixe; die Listen kommen mit detail=true.' } },
+					{ name: 'clusters', desc: { en: 'Stem families (Jaccard similarity, complete linkage) with shared affixes and positions such as @phraseEnd. Suffix-dominant stems are left out.', de: 'Stammfamilien (Jaccard-Ähnlichkeit, vollständige Verkettung) mit gemeinsamen Affixen und Positionen wie @phraseEnd. Suffix-dominante Stämme fehlen.' } },
+					{ name: 'meta.normalizedForms', desc: { en: 'With normalize=true: number of merged word forms.', de: 'Mit normalize=true: Zahl der zusammengeführten Wortformen.' } },
+					{ name: 'comparison', desc: { en: 'With archive=1 only: match with the affix table of the archived reading model.', de: 'Nur mit archive=1: Abgleich mit der Affixtabelle des archivierten Lesemodells.' } },
+				],
 				params: [
 					{ name: 'numMerges', in: 'query', type: 'number', default: 250, min: 10, max: 2000, desc: { en: 'Number of BPE merge steps. Range: 10–2000.', de: 'Anzahl der BPE-Merge-Schritte. Bereich: 10–2000.' } },
 					{ name: 'minBranchingFactor', in: 'query', type: 'number', default: 5, desc: { en: 'Minimum branching factor for a prefix/suffix candidate to count as statistically conspicuous.', de: 'Mindest-Verzweigungsgrad, damit ein Präfix-/Suffix-Kandidat als statistisch auffällig gilt.' } },
@@ -349,10 +305,10 @@ export const API_CATEGORIES = [
 				responseExample: {
 					meta: {
 						numMerges: 250, minBranchingFactor: 5, minSupport: 10, minSimilarity: 0.3, minStemSupport: 15,
-						excludeSuffixDominant: true, suffixDominance: 0.8, wordCount: 7492, suffixCandidateCount: 110,
+						excludeSuffixDominant: true, suffixDominance: 0.8, normalize: false, wordCount: 7863, suffixCandidateCount: 116,
 					},
 					salient: { prefixCount: 225, suffixCount: 212 },
-					clusters: [{ stems: ['ch', 'cho', 'ed'], totalSupport: 566, sharedPrefixes: ['qo', 'o'], sharedSuffixes: ['dy'], sharedBoundaryTags: ['@phraseEnd'], exampleWords: ['qokedy', 'ochedy'] }],
+					clusters: [{ stems: ['ol'], totalSupport: 12579, sharedPrefixes: ['ote'], sharedSuffixes: ['y'], sharedBoundaryTags: ['@phraseEnd'], exampleWords: ['shol'] }],
 				},
 				examples: [
 					{ label: { en: 'Standard (250 merges, counters instead of full lists)', de: 'Standard (250 Merges, Zähler statt voller Listen)' }, code: 'curl http://localhost:5173/api/segmentation' },
@@ -392,9 +348,20 @@ export const API_CATEGORIES = [
 				path: '/api/folio/:slug',
 				short: { en: 'Single folio page', de: 'Einzelne Folioseite' },
 				descHtml: {
-					en: 'Returns the compiled snapshot of a folio page, the same one the UI and the Markdown export (<code>/folio/:slug.md</code>) show, not just the raw JSON data: <code>iconographic.layoutStructure</code> contains the automatically derived TOTUS hint when all four plant zones are text-free. Besides the metadata, the response provides two text representations: <code>paragraphs</code> (derived majority-vote consensus with tokens and agreement scores; each token additionally carries <code>signers</code> (the transcriptors whose reading of the paragraph contains it), <code>agreedCount</code> and <code>citable</code>, true for a strict majority of the available transcriptors) and <code>transcription</code> (raw interlinear mirror of voynich.nu, multilayered H/C/F/…). <code>starSide</code> (<code>left</code> as default, or <code>right</code>) gives the side of the margin stars; <code>stars</code> (margin stars per paragraph with <code>points</code> and <code>color</code>) is <code>null</code> except for folios with astronomy/star diagrams. <code>imageAnalysis.paint</code> is a script measurement on the page image (<code>share</code> of green, blue and red paint from 0 to 1, in total and as a <code>grid</code> of 4 rows by 3 columns over the measured page; <code>frame</code> gives that page as left, top, right and bottom shares of the photograph, <code>imageSha256</code> identifies the measured image). It exists for herbal pages of language A and B with a single-page image and is <code>null</code> elsewhere; it sees colour and position, not shapes. The codicological fields <code>page</code>, <code>leaves</code>, <code>panels</code>, <code>bifolio</code>, <code>quire</code>, <code>subsets</code>, <code>subject</code> and <code>colors</code> come from the page headers of the voynich.nu interlinear files (Rene, Stolfi, Beinecke, Reeds); <code>voynichNuLastEdited</code> (<code>date</code>, <code>time</code>, <code>editor</code>) is the last-edit stamp of that voynich.nu source file: metadata about the transcription file, not about the folio; <code>languageClass</code> and <code>writerHand</code> follow Currier and are <code>null</code> where Currier left the page unclassified. 404 if no JSON exists; <code>lacuna: true</code> for physically missing folios. With <code>archive=1</code> the response adds <code>archive</code>, the content of the archived Hebrew reading model for this page (<code>rules</code> including automatically derived rule attestations, <code>signals</code>, <code>pharmacology</code> and further notes; <code>null</code> if there is none). It is not part of the response otherwise and is no evidence.',
-					de: 'Gibt den kompilierten Stand einer Folioseite zurück, denselben, den auch die UI und der Markdown-Export (<code>/folio/:slug.md</code>) anzeigen, nicht nur die Rohdaten aus dem JSON: <code>iconographic.layoutStructure</code> enthält den automatisch abgeleiteten TOTUS-Hinweis, wenn alle vier Pflanzenzonen textfrei sind. Neben den Metadaten liefert die Antwort zwei Textrepräsentationen: <code>paragraphs</code> (abgeleiteter Majority-Vote-Konsens mit Tokens und Agreement-Scores; jedes Token trägt zusätzlich <code>signers</code> (die Transkriptoren, deren Lesung des Absatzes es enthält), <code>agreedCount</code> und <code>citable</code>, true bei strikter Mehrheit der verfügbaren Transkriptoren) und <code>transcription</code> (Roh-Interlinear-Spiegel von voynich.nu, mehrschichtig H/C/F/…). <code>starSide</code> (<code>left</code> als Default, oder <code>right</code>) gibt die Seite der Marginalsterne an; <code>stars</code> (Marginalsterne je Absatz mit <code>points</code> und <code>color</code>) ist <code>null</code>, außer bei Folios mit Astronomie-/Sternen-Diagrammen. <code>imageAnalysis.paint</code> ist eine Skriptmessung am Seitenbild (<code>share</code> der grünen, blauen und roten Farbe von 0 bis 1, gesamt und als <code>grid</code> aus 4 Zeilen mal 3 Spalten über die gemessene Seite; <code>frame</code> gibt diese Seite als linken, oberen, rechten und unteren Anteil der Fotografie an, <code>imageSha256</code> bezeichnet das gemessene Bild). Es gibt sie für Kräuterseiten der Sprachklassen A und B mit Einzelseitenbild, sonst ist das Feld <code>null</code>; sie erfasst Farbe und Lage, keine Formen. Die kodikologischen Felder <code>page</code>, <code>leaves</code>, <code>panels</code>, <code>bifolio</code>, <code>quire</code>, <code>subsets</code>, <code>subject</code> und <code>colors</code> stammen aus den Seitenköpfen der voynich.nu-Interlinear-Dateien (Rene, Stolfi, Beinecke, Reeds); <code>voynichNuLastEdited</code> (<code>date</code>, <code>time</code>, <code>editor</code>) ist der Bearbeitungsstempel dieser voynich.nu-Quelldatei: Metadaten der Transkriptionsdatei, nicht des Folios; <code>languageClass</code> und <code>writerHand</code> folgen Currier und sind <code>null</code>, wo Currier die Seite nicht klassifiziert hat. 404 wenn kein JSON existiert; <code>lacuna: true</code> für physikalisch fehlende Folios. Mit <code>archive=1</code> kommt <code>archive</code> hinzu, der Inhalt des archivierten hebräischen Lesemodells zu dieser Seite (<code>rules</code> samt automatisch abgeleiteten Regelbelegen, <code>signals</code>, <code>pharmacology</code> und weitere Notizen; <code>null</code>, wenn es keinen gibt). Sonst ist er nicht Teil der Antwort. Er ist kein Beleg.',
+					en: 'One folio page with the content of the site and of /folio/:slug.md: metadata, consensus text, raw transcriptions and image data. 404 without data; lacuna: true for missing pages.',
+					de: 'Eine Folioseite mit dem Inhalt der Website und von /folio/:slug.md: Metadaten, Konsenstext, Rohtranskriptionen und Bilddaten. 404 ohne Daten; lacuna: true bei fehlenden Seiten.',
 				},
+				fields: [
+					{ name: 'paragraphs', desc: { en: 'Majority-vote consensus: tokens with agreement score, signers (transcribers whose reading contains the token), agreedCount and citable (strict majority).', de: 'Mehrheitskonsens: Tokens mit Agreement-Score, signers (Transkriptoren, deren Lesung das Token enthält), agreedCount und citable (strikte Mehrheit).' } },
+					{ name: 'transcription', desc: { en: 'Raw interlinear text from voynich.nu, one layer per transcriber (H, C, F and others).', de: 'Roher Interlineartext von voynich.nu, eine Schicht je Transkriptor (H, C, F und weitere).' } },
+					{ name: 'page, leaves, panels, bifolio, quire, subsets, subject, colors', desc: { en: 'Codicology from the page headers of the voynich.nu files (Rene, Stolfi, Beinecke, Reeds).', de: 'Kodikologie aus den Seitenköpfen der voynich.nu-Dateien (Rene, Stolfi, Beinecke, Reeds).' } },
+					{ name: 'voynichNuLastEdited', desc: { en: 'Last edit of that source file (date, time, editor); says nothing about the folio.', de: 'Letzte Bearbeitung dieser Quelldatei (date, time, editor); sagt nichts über das Folio.' } },
+					{ name: 'languageClass, writerHand', desc: { en: 'After Currier; null where unclassified.', de: 'Nach Currier; null ohne Klassifikation.' } },
+					{ name: 'iconographic.layoutStructure', desc: { en: 'Adds an automatic TOTUS hint when all four plant zones are free of text.', de: 'Enthält einen automatischen TOTUS-Hinweis, wenn alle vier Pflanzenzonen textfrei sind.' } },
+					{ name: 'starSide, stars', desc: { en: 'Side of the margin stars (left by default); stars per paragraph with points and color, null without star diagrams.', de: 'Seite der Marginalsterne (Standard left); Sterne je Absatz mit points und color, null ohne Sterndiagramme.' } },
+					{ name: 'imageAnalysis.paint', desc: { en: 'Script measurement of green, blue and red paint: share (0 to 1), grid of 4 rows by 3 columns, frame (measured page within the photograph) and imageSha256. Only herbal pages of language A and B with a single-page image; sees colour and position, not shapes.', de: 'Skriptmessung grüner, blauer und roter Farbe: share (0 bis 1), grid aus 4 Zeilen mal 3 Spalten, frame (gemessene Seite im Foto) und imageSha256. Nur Kräuterseiten der Sprachen A und B mit Einzelseitenbild; erfasst Farbe und Lage, keine Formen.' } },
+					{ name: 'archive', desc: { en: 'With archive=1 only: content of the archived reading model (rules, signals, pharmacology, notes) or null. It is no evidence.', de: 'Nur mit archive=1: Inhalt des archivierten Lesemodells (rules, signals, pharmacology, Notizen) oder null. Er ist kein Beleg.' } },
+				],
 				params: [
 					{ name: 'slug', in: 'path', type: 'string', required: true, placeholder: { en: 'f103r', de: 'f103r' }, desc: { en: 'Folio slug, e.g. f103r.', de: 'Folio-Slug, z.B. f103r.' } },
 					{ name: 'archive', in: 'query', type: 'number', placeholder: { en: '1', de: '1' }, desc: { en: '1 adds the content of the archived reading model.', de: '1 ergänzt den Inhalt des archivierten Lesemodells.' } },
@@ -838,6 +805,7 @@ export function resolveApiData(locale) {
 			...ep,
 			short: ep.short[locale],
 			descHtml: ep.descHtml[locale],
+			fields: ep.fields?.map((f) => ({ ...f, desc: f.desc[locale] })),
 			params: ep.params?.map((p) => ({
 				...p,
 				desc: p.desc[locale],

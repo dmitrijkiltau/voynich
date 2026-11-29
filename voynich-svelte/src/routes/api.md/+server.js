@@ -1,6 +1,7 @@
 import { STATS, getStats } from '$lib';
 import { resolveApiData } from '$lib/components/sections/api/api.data.js';
 import { t } from '$lib/i18n/messages.js';
+import { linkFor } from '$lib/i18n/link.js';
 
 /**
  * @param {string} html
@@ -76,6 +77,20 @@ export function GET({ url }) {
       L();
       L(`${stripHtml(ep.descHtml)}`);
       L();
+
+      if (ep.check) {
+        L(`[${t(locale, 'md.api.check')}](${origin}${linkFor(locale, `/validation?check=${ep.check}`)})`);
+        L();
+      }
+
+      if (ep.fields?.length) {
+        L(`**${t(locale, 'md.api.fields')}:**`);
+        L();
+        L(`| ${t(locale, 'md.api.field')} | ${t(locale, 'md.api.description')} |`);
+        L('|---|---|');
+        for (const f of ep.fields) L(`| \`${f.name}\` | ${f.desc} |`);
+        L();
+      }
 
       if (ep.params?.length) {
         L(`**${t(locale, 'md.api.parameters')}:**`);
