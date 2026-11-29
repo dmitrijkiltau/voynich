@@ -34,20 +34,20 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Neue Ansicht „Kontrollierte Tests“ in der Validierung: jeder Test mit Frage, Grafiken und Ergebnis, erreichbar über Navigation, Modellvergleich und Startseite',
-      en: 'New view “Controlled tests” in the validation: each test with its question, figures and result, reachable from the navigation, the model comparison and the homepage',
+      de: 'Neuer Test Silbenkode: Steht jedes Manuskriptwort für eine Silbe eines natürlichen Textes? Keiner von 33 Texten erreicht alle sechs Werte in auch nur einem von fünf Teilen',
+      en: 'New syllable code test: does each manuscript word stand for one syllable of a natural text? None of 33 texts reaches all six values in even one of five parts',
     },
     {
-      de: 'Neuer Test zur Wiederholung je Seite: Keiner von 35 fortlaufenden natürlichen Texten erreicht die direkte Wiederholung des Manuskripts; der Seitenwortschatz wird erreicht',
-      en: 'New test on repetition per page: none of 35 continuous natural texts reaches the immediate repeats of the manuscript; the page vocabulary is reached',
+      de: 'Derselbe Test: Der Hapax-Anteil bleibt für Silbentexte in allen fünf Teilen außer Reichweite, die direkte Wiederholung in vier',
+      en: 'Same test: for syllable texts the hapax share stays out of reach in all five parts, immediate repetition in four',
     },
     {
-      de: 'Derselbe Test: Die Naibbe-Chiffre in veröffentlichter Form erreicht direkte Wiederholung, Zeilenhäufung und Seitenwortschatz in keinem der fünf Teile',
-      en: 'Same test: the Naibbe cipher as published reaches immediate repeats, line clustering and page vocabulary in none of the five parts',
+      de: 'Kontrollierte Tests: zwei neue Grafiken zum Silbenkode, Hapax-Anteil und direkte Wiederholung',
+      en: 'Controlled tests: two new figures on the syllable code, hapax share and immediate repetition',
     },
     {
-      de: 'Offenes Problem OP18 (Wortfolge innerhalb der Zeile) um diese Ergebnisse ergänzt',
-      en: 'Open problem OP18 (word order within the line) updated with these results',
+      de: 'Offene Probleme OP16 (Hapax-Anteil und Zipf α) und OP18 (Wortfolge innerhalb der Zeile) um diese Ergebnisse ergänzt',
+      en: 'Open problems OP16 (hapax share and Zipf α) and OP18 (word order within the line) updated with these results',
     },
   ],
   date: dateLabel('de'),

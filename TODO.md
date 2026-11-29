@@ -1,6 +1,6 @@
 # TODO
 
-Open work, not started (decisions already taken are listed under "Decided"). Status of 2026-11-28 (version 9.22.0).
+Open work, not started (decisions already taken are listed under "Decided"). Status of 2026-11-29 (version 9.23.0).
 
 ## Decided (2026-11-24)
 
@@ -25,7 +25,7 @@ Done 2026-11-24: paths replaced by `word_order_paths.py`, scripts and reports re
 - [ ] Zipf α of the generator is clearly too high (1.04 vs 0.98 on the held-out half); find which component causes it.
 - [ ] Why does per-section coupling overshoot the herbal boundary information and undershoot the biological `y → q` share? Check smoothing weight and the A/B mix of the herbal pages.
 - [ ] Multi-parameter, better-fitted line-order model (trained across lines, more data). The simple lift models close 36 to 44 % of the gap; more than half stays unexplained.
-- [ ] Codes below word level (syllable or letter tokens) against the repeat measures. Naibbe as published is done (`page_repetition_test/`, 2026-11-28: it reaches immediate repeats, line clustering and page vocabulary in none of five parts). Open: syllable codes and a cipher variant that keeps its table choice over several words (needs its own design).
+- [ ] Codes below word level (syllable or letter tokens) against the repeat measures. Naibbe as published is done (`page_repetition_test/`, 2026-11-28: it reaches immediate repeats, line clustering and page vocabulary in none of five parts). Syllable tokens under a one-to-one code: done 2026-11-29 as `syllable_code_test/` (fails: hapax share out of reach in all five parts, immediate repeats in four). Registered 2026-11-29 as `syllable-code` (two figures, both locales); OP16, OP18 and the changelog of 9.23.0 include it. Open: homophonic or stateful syllable codes and a cipher variant that keeps its table choice over several words (each needs its own design).
 - [x] Natural text with scribal lines: found and fetched 2026-11-26 (ReM 2.1, Middle High German manuscripts, CC BY-SA 4.0; `scripts/zipf_validation/fetch_rem.py`, `rem_lines.py`). 25 prose manuscripts (about 12,900 to 22,000 words each) plus one medical text.
 - [x] Control test on ReM: done 2026-11-26 as `scribal_line_test/`. Line-edge hapax enrichment is inside the prose range; immediate repeats and line clustering are far outside; the clustering is local, not bound to the line (post hoc).
 - [x] What produces the local clustering: done 2026-11-26 as `local_repetition_test/`. Most of the excess is folio-level; a geometric copy (mean distance 8) hits 5 of 7 local measures; no model touches the word order.
