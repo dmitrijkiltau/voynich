@@ -35,7 +35,7 @@ export const HISTORY_CONTENT = {
         years: '1969–heute',
         title: 'Beinecke Library, Yale',
         textHtml:
-          'Übergabe an die Beinecke Rare Book & Manuscript Library der Yale University. Die digitalisierten Seiten zählen seither zu den meistaufgerufenen Beständen der Bibliothek. Entziffert ist der Text bis heute nicht.',
+          'Übergabe an die Beinecke Rare Book & Manuscript Library der Yale University. Die digitalisierten Seiten zählen seither zu den meistaufgerufenen Beständen der Bibliothek.',
       },
     ],
   },
@@ -71,7 +71,7 @@ export const HISTORY_CONTENT = {
         years: '1969–today',
         title: 'Beinecke Library, Yale',
         textHtml:
-          'Transfer to the Beinecke Rare Book & Manuscript Library at Yale University. The digitized pages have since counted among the library\u2019s most-viewed holdings. The text remains undeciphered.',
+          'Transfer to the Beinecke Rare Book & Manuscript Library at Yale University. The digitized pages have since counted among the library\u2019s most-viewed holdings.',
       },
     ],
   },

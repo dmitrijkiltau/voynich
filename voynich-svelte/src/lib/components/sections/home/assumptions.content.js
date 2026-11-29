@@ -10,22 +10,22 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Konkurrierende Modelle',
         textHtml:
-          'Keine Erklärung ist gesetzt. Chiffre-, Sprach- und Zufallsmodelle werden mit denselben Kennzahlen gemessen wie das Manuskript: Entropie, Positionsbindung der Glyphen, Zipf-Kurve, Anteil der Einmalwörter, Wortlänge.',
+          'Keine Erklärung ist gesetzt. Jedes Modell wird mit denselben Kennzahlen gemessen wie das Manuskript.',
       },
       {
         title: 'Kontrollen zuerst',
         textHtml:
-          'Eine Lesung zählt erst als Beleg, wenn sie das Manuskript besser liest als Texte ohne Botschaft: Markov-Text aus Voynich-Glyphen, Chiffretext eines lateinischen Klartexts, Wörter mit gemischten Glyphen. Was die Kontrollen genauso gut „lesen“, sagt nichts über die Bedeutung des Manuskripts.',
+          'Eine Lesung zählt erst, wenn sie das Manuskript besser liest als Texte ohne Botschaft: Markov-Text, lateinischen Chiffretext oder gemischte Glyphen.',
       },
       {
         title: 'Vorregistrierung',
         textHtml:
-          'Bei vorregistrierten Tests stehen Design, Texte und Entscheidungsregel fest, bevor gemessen wird, und sind über einen Hash eingefroren. Ergebnisse werden auch veröffentlicht, wenn sie gegen ein Modell sprechen.',
+          'Bei vorregistrierten Tests sind Design, Texte und Entscheidungsregel vor der Messung per Hash eingefroren. Veröffentlicht wird auch, was gegen ein Modell spricht.',
       },
       {
         title: 'Bildanalyse unabhängig vom Text',
         textHtml:
-          'Botanische Analysen folgen einer festen Reihenfolge: zuerst unabhängige Bildbeobachtung entlang aller morphologischen Merkmale, danach eigene botanische Kandidaten. Die Petersen-Referenzliste wird erst am Ende zum Vergleich herangezogen, nie als Ausgangshypothese.',
+          'Botanische Analysen beginnen mit der Bildbeobachtung, dann folgen eigene Kandidaten. Die Petersen-Liste dient erst am Ende zum Vergleich.',
       },
     ],
   },
@@ -36,22 +36,22 @@ export const ASSUMPTIONS_CONTENT = {
       {
         title: 'Competing models',
         textHtml:
-          'No explanation is taken as given. Cipher, language and random models are measured with the same statistics as the manuscript: entropy, positional binding of the glyphs, Zipf curve, share of one-off words, word length.',
+          'No explanation is taken as given. Every model is measured with the same statistics as the manuscript.',
       },
       {
         title: 'Controls first',
         textHtml:
-          'A reading only counts as evidence once it reads the manuscript better than texts without a message: Markov text built from Voynich glyphs, ciphertext of a Latin plaintext, words with shuffled glyphs. What the controls \u201Cread\u201D just as well says nothing about the meaning of the manuscript.',
+          'A reading counts only if it reads the manuscript better than texts without a message: Markov text, Latin ciphertext or shuffled glyphs.',
       },
       {
         title: 'Pre-registration',
         textHtml:
-          'For pre-registered tests, design, texts and decision rule are fixed before measuring and frozen by a hash. Results are published even when they count against a model.',
+          'In pre-registered tests, design, texts and decision rule are frozen by a hash before measuring. Results that count against a model are published too.',
       },
       {
         title: 'Image analysis independent of the text',
         textHtml:
-          'Botanical analyses follow a fixed order: first independent image observation along all morphological features, then one\u2019s own botanical candidates. The Petersen reference list is consulted only at the end, for comparison, never as a starting hypothesis.',
+          'Botanical analyses start with image observation, then own candidates. The Petersen list is consulted only at the end, for comparison.',
       },
     ],
   },

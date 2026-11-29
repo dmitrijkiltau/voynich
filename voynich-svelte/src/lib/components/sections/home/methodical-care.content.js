@@ -7,7 +7,7 @@ import { linkFor } from '$lib/i18n/link.js';
 export const METHODICAL_CARE_CONTENT = {
   de: {
     title: 'Methodische Sorgfalt',
-    lead: 'Keine der geprüften Erklärungen ist bewiesen. Der bisherige Befund in drei Punkten:',
+    lead: 'Keine der geprüften Erklärungen ist bewiesen.',
     findings: [
       {
         title: 'Erklärt',
@@ -19,7 +19,7 @@ export const METHODICAL_CARE_CONTENT = {
       },
       {
         title: 'Archiviert',
-        textHtml: `Die hebräischen Lesungen bestehen die Kontrollen nicht. Das Modell ist <a href="${linkFor('de', '/archiv')}">archiviert</a> und dokumentiert nur noch einen Arbeitsstand.`,
+        textHtml: `Die hebräischen Lesungen bestehen die Kontrollen nicht; das Modell ist <a href="${linkFor('de', '/archiv')}">archiviert</a>.`,
       },
     ],
     link: linkFor('de', '/validierung?check=open-problems'),
@@ -27,7 +27,7 @@ export const METHODICAL_CARE_CONTENT = {
   },
   en: {
     title: 'Methodological care',
-    lead: 'None of the explanations tested is proven. The findings so far, in three points:',
+    lead: 'None of the explanations tested is proven.',
     findings: [
       {
         title: 'Explained',
@@ -39,7 +39,7 @@ export const METHODICAL_CARE_CONTENT = {
       },
       {
         title: 'Archived',
-        textHtml: `The Hebrew readings fail the controls. The model is <a href="${linkFor('en', '/archive')}">archived</a> and only documents work in progress.`,
+        textHtml: `The Hebrew readings fail the controls; the model is <a href="${linkFor('en', '/archive')}">archived</a>.`,
       },
     ],
     link: linkFor('en', '/validation?check=open-problems'),

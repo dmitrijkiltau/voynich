@@ -1,13 +1,12 @@
 # Plan: shorter, denser text
 
-Status 2026-11-29. Open problems, test register, check pages and model comparison are shortened (the last two uncommitted). Writing rules and budgets are in `AGENTS.md`; `node scripts/count-words.js` lists what is over.
+Status 2026-11-29. Done: the validation page, home page, system document and `llms.txt` (the last three uncommitted). Writing rules and budgets are in `AGENTS.md`; `node scripts/count-words.js` lists what is over.
 
 ## Remaining
 
 | Place | Now (words) | Target | Main problem |
 |---|---:|---:|---|
 | API reference descriptions, EN | 2,800 | 1,200 | Descriptions restate fields, method and findings |
-| System document, DE | 3,035 | 2,700 | Intro and tables around the open problems |
 | `AGENTS.md` | 2,350 | 1,700 | Lists what the code already shows |
 | `scripts/hypothesis_tests/README.md` | 2,440 | 800 | Table repeats the test register |
 | `TODO.md` | 1,320 | 500 | Mostly finished items with their results |
@@ -16,19 +15,19 @@ Status 2026-11-29. Open problems, test register, check pages and model compariso
 
 Each step is one commit and leaves `npm run check` passing.
 
-1. **Repetition across pages.** State the headline findings once (model comparison). Home, system document and `llms.txt` reuse or link them. Check hero, assumptions and methodical care for overlap. The system document intros are over budget.
-2. **API reference.** Per endpoint: one sentence, parameter table, trimmed response example (one item per array, no prose notes). Method text becomes a link to the check. The response examples still show the old long notes.
-3. **Developer docs.**
+1. **API reference.** Per endpoint: one sentence, parameter table, trimmed response example (one item per array, no prose notes). Method text becomes a link to the check. The response examples still show the old long notes.
+2. **Developer docs.**
    - `AGENTS.md`: merge the update workflows into one table (change → file → command); drop the homepage file roles that file names already say.
    - `hypothesis_tests/README.md`: keep folder → register id, run command, integrity. Drop question and result columns.
    - `TODO.md`: open items only, one or two lines each. Move "Decided" entries that still bind to `AGENTS.md`.
    - `voynich-svelte/README.md`: delete the route and endpoint listings (already out of date).
-4. **Release.** Bump version, one-line changelog entries, `node scripts/export-test-figures.js --write`, `node scripts/export-system.js --write`.
+3. **Release.** Bump version, one-line changelog entries, `node scripts/export-test-figures.js --write`, `node scripts/export-system.js --write`.
 
 ## Later
 
 - Archived Hebrew model: its texts, data and documents.
 - Entropy, slot-grammar and word-length contents appear to be German only, so English pages would show German. Confirm in the browser, then add English, written short.
+- The English system document shows German corpus labels in its entropy table, one of them with an API path (`entropy.data.js`).
 - The archived model's Markdown export prints "undefined" for some grammar examples.
 
 ## Out of scope

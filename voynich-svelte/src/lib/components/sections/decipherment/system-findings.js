@@ -47,13 +47,14 @@ function imageCounts() {
  * @param {'en'|'de'} locale
  * @param {{
  *   tbl: (headers: any[], rows: any[][]) => string,
+ *   stripHtml: (html: string) => string,
  *   hapaxBlock: (locale: 'en'|'de', heading: string) => string[],
  *   manuscriptProblemsBlock: (locale: 'en'|'de', heading: string) => string[],
  * }} helpers
  *   Markdown helpers of the export modules (passed in to avoid an import cycle).
  * @returns {string[]}
  */
-export function findingsLines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock }) {
+export function findingsLines(locale, { tbl, stripHtml, hapaxBlock, manuscriptProblemsBlock }) {
 	const C = findingsContent(locale);
 	const MC = modelComparisonContent(locale);
 	const nf = (/** @type {number | null} */ x, /** @type {number} */ d) =>
@@ -73,7 +74,7 @@ export function findingsLines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock
 			/** @type {Record<string, string>} */ (MC.models)[m.id], ...METRICS.map((metric) => nf(m.values[metric.id], metric.digits)),
 		]),
 	])));
-	add(C.comparison.finding);
+	for (const finding of [MC.findings.language, MC.findings.hapax]) add(`- ${stripHtml(finding)}`);
 	add();
 
 	// 2 – entropy
@@ -107,7 +108,6 @@ export function findingsLines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock
 	add(C.edge.intro(normalization.size, `${nf((changed / tokens) * 100, 2)} %`, nf(lines.length, 0), nf(tokens, 0)));
 	add();
 	add(tbl(C.edge.prefixHead, [...byPrefix].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 8).map(([p, n]) => [`${p}-`, n])));
-	add(C.edge.control);
 	add();
 
 	// 5 – hapax check

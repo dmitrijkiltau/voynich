@@ -2,24 +2,15 @@ import { getStats, resolveOpenProblem, STATS, FOLIO_PAGES, FOLIO_SECTIONS } from
 import { MODELS, MODEL_COUNT, TEST_COUNT, PREREGISTERED_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
 import { MANUSCRIPT_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 import { openProblemsContent } from '$lib/components/sections/validierung/open-problems.content.js';
+import { heroContent } from '$lib/components/sections/home/hero.content.js';
 import { linkFor } from '$lib/i18n/link.js';
 import { folioSlug } from '$lib/eva-utils.js';
 
 const M = {
 	title: { en: '# Voynich Manuscript Research Framework', de: '# Voynich Manuscript Research Framework' },
 	version: { en: (/** @type {string} */ v, /** @type {string} */ d) => `> Version ${v} (${d})`, de: (/** @type {string} */ v, /** @type {string} */ d) => `> Version ${v} (${d})` },
-	framing: {
-		en: [
-			'> The Voynich Manuscript is undeciphered. This framework compares competing models of how the text',
-			'> came about with the same statistics and against control texts.',
-		],
-		de: [
-			'> Das Voynich-Manuskript ist nicht entziffert. Dieses Framework vergleicht konkurrierende Modelle zur',
-			'> Entstehung des Textes mit denselben Kennzahlen und gegen Kontrolltexte.',
-		],
-	},
 	pages: { en: '## Pages', de: '## Seiten' },
-	home: { en: 'Home: project framing, research state in numbers, manuscript overview, history, assumptions, methodological care, explore further', de: 'Startseite: Projektrahmen, Forschungsstand in Zahlen, Manuskriptüberblick, Geschichte, Grundannahmen, methodische Sorgfalt, weiterführende Bereiche' },
+	home: { en: 'Home: project framing, manuscript overview and history', de: 'Startseite: Projektrahmen, Manuskriptüberblick und Geschichte' },
 	foliosLine: {
 		en: (/** @type {number} */ n) => `Folio register: ${n} recorded folios, ${STATS.foliosAnalyzed} analyzed (${STATS.folioCoverage}%)`,
 		de: (/** @type {number} */ n) => `Folioregister: ${n} erfasste Folios, ${STATS.foliosAnalyzed} analysiert (${STATS.folioCoverage}%)`,
@@ -39,16 +30,16 @@ const M = {
 	stats: { en: '## Statistics', de: '## Statistik' },
 	versionStat: { en: (/** @type {string} */ v, /** @type {string} */ d) => `Version: ${v} (${d})`, de: (/** @type {string} */ v, /** @type {string} */ d) => `Version: ${v} (${d})` },
 	modelsStat: {
-		en: () => `Model variants: ${MODEL_COUNT}, measured with the same six statistics as the manuscript`,
-		de: () => `Modellvarianten: ${MODEL_COUNT}, gemessen mit denselben sechs Kennzahlen wie das Manuskript`,
+		en: () => `Model variants: ${MODEL_COUNT}`,
+		de: () => `Modellvarianten: ${MODEL_COUNT}`,
 	},
 	testsStat: {
 		en: () => `Controlled tests: ${TEST_COUNT}, ${PREREGISTERED_COUNT} of them pre-registered`,
 		de: () => `Kontrollierte Tests: ${TEST_COUNT}, davon ${PREREGISTERED_COUNT} vorregistriert`,
 	},
 	hapaxStat: {
-		en: (/** @type {string} */ share) => `Hapax share of the manuscript: ${share}, not reached by any model together with Zipf α`,
-		de: (/** @type {string} */ share) => `Hapax-Anteil des Manuskripts: ${share}, von keinem Modell zusammen mit Zipf α erreicht`,
+		en: (/** @type {string} */ share) => `Hapax share of the manuscript: ${share}`,
+		de: (/** @type {string} */ share) => `Hapax-Anteil des Manuskripts: ${share}`,
 	},
 	foliosStat: {
 		en: () => `Analyzed folios: ${STATS.foliosAnalyzed} / ${STATS.foliosTotal} (${STATS.folioCoverage}%)`,
@@ -82,7 +73,7 @@ export function GET({ url }) {
 		pick(M.title),
 		pick(M.version)(S.version, S.date),
 		'',
-		...pick(M.framing),
+		`> ${heroContent(locale).introHtml}`,
 		'',
 		pick(M.pages),
 		`- [${pick(M.home)}](${origin}${link('/')})`,

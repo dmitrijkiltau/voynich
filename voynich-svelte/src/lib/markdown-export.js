@@ -79,7 +79,7 @@ export function generateFindingsMarkdown(locale = 'de') {
     '',
     ...STATS.changelog.map((change) => `- ${pick(change, locale)}`),
     '',
-    ...findingsLines(locale, { tbl, hapaxBlock, manuscriptProblemsBlock }),
+    ...findingsLines(locale, { tbl, stripHtml, hapaxBlock, manuscriptProblemsBlock }),
   ].join('\n');
 }
 
@@ -137,7 +137,7 @@ function modelComparisonBlock(locale, heading) {
     '',
     `### ${C.findingsTitle}`,
     '',
-    ...C.findings.map((finding) => `- ${stripHtml(finding)}`),
+    ...Object.values(C.findings).map((finding) => `- ${stripHtml(finding)}`),
     '',
     `### ${C.statsTitle}`,
     '',

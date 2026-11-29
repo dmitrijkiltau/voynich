@@ -587,8 +587,8 @@ export const MESSAGES = {
 	'val.status.pending': { en: '…', de: '…' },
 	'val.method': { en: 'Method', de: 'Methode' },
 	'val.overview.intro': {
-		en: 'The model comparison places competing explanations of the manuscript side by side, measured with the same statistics. The other checks describe the text itself and are independent of any single model; the protocols run client-side and are reproducible with a fixed seed.',
-		de: 'Der Modellvergleich stellt konkurrierende Erklärungen des Manuskripts nebeneinander, gemessen mit denselben Kennzahlen. Die übrigen Prüfungen beschreiben den Text selbst und sind von keinem einzelnen Modell abhängig; die Protokolle laufen clientseitig und sind mit festem Seed reproduzierbar.',
+		en: 'The model comparison measures competing explanations; the other checks describe the text itself. Protocols run in the browser and are reproducible with a fixed seed.',
+		de: 'Der Modellvergleich misst konkurrierende Erklärungen; die übrigen Prüfungen beschreiben den Text selbst. Die Protokolle laufen im Browser und sind mit festem Seed reproduzierbar.',
 	},
 	'val.overview.intro.archive': {
 		en: 'These checks test the archived Hebrew reading model against the manuscript, control corpora and its own grammar; the protocols run client-side and are reproducible with a fixed seed. “Target met” means internal consistency, not that a reading beats the controls. That question is answered by the model comparison.',

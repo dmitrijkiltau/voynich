@@ -47,7 +47,7 @@
 
 	<h3>{C.findingsTitle}</h3>
 	<ul class="mc-findings">
-		{#each C.findings as finding, i (i)}
+		{#each Object.values(C.findings) as finding (finding)}
 			<li>{@html finding}</li>
 		{/each}
 	</ul>

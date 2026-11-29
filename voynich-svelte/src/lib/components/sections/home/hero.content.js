@@ -6,7 +6,7 @@ import { linkFor } from '$lib/i18n/link.js';
 export const HERO_CONTENT = {
   de: {
     title: 'Das Voynich-Manuskript: Modelle im Vergleich',
-    introHtml: 'Das Voynich-Manuskript ist nicht entziffert. Dieses Projekt misst konkurrierende Erklärungen mit denselben Kennzahlen wie das Manuskript: verbose Chiffren in mehreren Klartextsprachen und sinnfreie Generatoren. Jedes Modell wird gegen Kontrolltexte ohne Botschaft geprüft.',
+    introHtml: 'Das Voynich-Manuskript ist nicht entziffert. Dieses Projekt prüft konkurrierende Erklärungen seines Textes, von verbosen Chiffren in mehreren Sprachen bis zu sinnfreien Generatoren.',
     cmdPlaceholder: 'Folio suchen (z. B. f4v)',
     ctas: [
       { href: linkFor('de', '/validierung?check=model-comparison'), label: '→ Modellvergleich ansehen', primary: true },
@@ -15,7 +15,7 @@ export const HERO_CONTENT = {
   },
   en: {
     title: 'The Voynich Manuscript: models compared',
-    introHtml: 'The Voynich Manuscript is undeciphered. This project measures competing explanations with the same statistics as the manuscript: verbose ciphers in several plaintext languages and meaningless generators. Every model is tested against control texts that carry no message.',
+    introHtml: 'The Voynich Manuscript is undeciphered. This project tests competing explanations of its text, from verbose ciphers in several languages to meaningless generators.',
     cmdPlaceholder: 'Search a folio (e.g. f4v)',
     ctas: [
       { href: linkFor('en', '/validation?check=model-comparison'), label: '→ View model comparison', primary: true },

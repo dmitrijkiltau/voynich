@@ -29,7 +29,7 @@ export const STATS_BAR_CONTENT = {
         href: linkFor('de', '/validierung?check=model-comparison'),
         value: MODEL_COUNT,
         label: 'Modellvarianten',
-        meta: 'gemessen mit denselben sechs Kennzahlen wie das Manuskript',
+        meta: 'gemessen wie das Manuskript',
       },
       {
         href: linkFor('de', '/validierung?check=tests'),
@@ -41,7 +41,7 @@ export const STATS_BAR_CONTENT = {
         href: linkFor('de', '/validierung?check=model-comparison'),
         value: HAPAX.toLocaleString('de', { minimumFractionDigits: 3 }),
         label: 'Hapax-Anteil des Manuskripts',
-        meta: 'von keinem Modell zusammen mit Zipf α erreicht',
+        meta: 'Wörter, die nur einmal vorkommen; bisher unerklärt',
       },
       {
         href: linkFor('de', '/folios'),
@@ -58,7 +58,7 @@ export const STATS_BAR_CONTENT = {
         href: linkFor('en', '/validation?check=model-comparison'),
         value: MODEL_COUNT,
         label: 'Model variants',
-        meta: 'measured with the same six statistics as the manuscript',
+        meta: 'measured like the manuscript',
       },
       {
         href: linkFor('en', '/validation?check=tests'),
@@ -70,7 +70,7 @@ export const STATS_BAR_CONTENT = {
         href: linkFor('en', '/validation?check=model-comparison'),
         value: HAPAX.toLocaleString('en', { minimumFractionDigits: 3 }),
         label: 'Hapax share of the manuscript',
-        meta: 'not reached by any model together with Zipf α',
+        meta: 'words occurring only once, unexplained so far',
       },
       {
         href: linkFor('en', '/folios'),
