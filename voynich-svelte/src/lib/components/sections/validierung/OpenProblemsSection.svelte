@@ -4,6 +4,7 @@
 	import Section from '$lib/components/Section.svelte';
 	import InfoCard from '$lib/components/InfoCard.svelte';
 	import ProblemMatrix from './ProblemMatrix.svelte';
+	import MethodDisclosure from './MethodDisclosure.svelte';
 	import { slide } from 'svelte/transition';
 	import { openProblemsContent } from './open-problems.content.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
@@ -137,10 +138,7 @@
 									</ul>
 								{/if}
 								{#if p.method}
-									<details class="problem-method">
-										<summary class="hyp-label disclosure">{C.methodLabel}</summary>
-										<p>{p.method}</p>
-									</details>
+									<MethodDisclosure label={C.methodLabel} text={p.method} />
 								{/if}
 							{:else if hypothesis.length > HYPOTHESIS_COLLAPSE_CHARS}
 								<details class="problem-hyp">
@@ -314,6 +312,10 @@
 			margin-bottom: .5rem;
 		}
 
+		& :global(.ref-method) {
+			margin-bottom: 0;
+		}
+
 		& .problem-hyp {
 			font-size: var(--text-xs);
 			color: var(--ink-f);
@@ -347,13 +349,6 @@
 	.finding-tests {
 		display: block;
 		color: var(--ink-f);
-	}
-
-	.problem-method {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-
-		& p { margin: .4rem 0 0; }
 	}
 
 	.op1-link {

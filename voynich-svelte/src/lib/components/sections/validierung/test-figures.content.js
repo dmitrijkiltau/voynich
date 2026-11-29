@@ -100,7 +100,7 @@ export const TEST_FIGURES_CONTENT = {
   en: {
     title: 'Controlled tests',
     intro:
-      'Each test with its question, measured values and result. Values of the manuscript are red, comparisons sit next to them on the same axis. The verdict refers to the Hebrew reading model: “counts against” or “undecided”.',
+      'Each test with its question, measured values and result. Values of the manuscript are red, comparisons sit next to them on the same axis. The verdict refers to the Hebrew reading model: “counts against” or “does not discriminate”.',
     overviewTitle: 'All tests in the order they were run',
     methodLabel: 'Method and limits',
     headline: { tests: 'controlled tests', preregistered: 'of them pre-registered', against: 'count against the reading model', undecided: 'undecided' },

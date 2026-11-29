@@ -2,6 +2,7 @@
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
 	import DotPlot from './DotPlot.svelte';
+	import MethodDisclosure from './MethodDisclosure.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { fmtDate } from '$lib/i18n/messages.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
@@ -98,15 +99,10 @@
 			{/each}
 
 			{#if 'method' in T}
-				<details class="ts-method">
-					<summary class="disclosure">{C.methodLabel}</summary>
-					<p>{T.method}</p>
-				</details>
+				<MethodDisclosure label={C.methodLabel} text={T.method} />
 			{/if}
 		</article>
 	{/each}
-
-	<p class="ref-method">{M.methodNote}</p>
 </Section>
 
 <style>
@@ -223,13 +219,8 @@
 		line-height: 1.55;
 	}
 
-	.ts-method {
-		margin-top: .7rem;
-		padding-top: .7rem;
-		border-top: 1px solid var(--parch-dk);
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-
-		& p { margin: .4rem 0 0; }
+	/* The card's own padding closes the disclosure. */
+	.ts-card :global(.ref-method) {
+		margin: .7rem 0 0;
 	}
 </style>

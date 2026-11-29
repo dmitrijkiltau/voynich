@@ -56,16 +56,16 @@ export const SEGMENTATION_CONTENT = {
     more: n => `+${n} mehr`,
     less: 'weniger anzeigen',
     empty: 'Keine Kandidaten über der aktuellen Schwelle.',
-    methodologyFootnote: 'Methodik: frequenzgewichtetes Byte-Pair-Encoding auf Zeichenebene, gefolgt von einem Vorwärts-/Rückwärts-Trie über die gelernten Bausteine (Erfolgstyp-Verzweigungsgrad nach Harris). Die Stammfamilien darunter clustern per Jaccard-Ähnlichkeit über Präfix-/Suffix-Kontextsets, mit vollständiger Verkettung (ein Stamm muss allen bereits im Cluster ähnlich sein, nicht nur einem) statt einfacher Verkettung über Zusammenhangskomponenten. Letzteres hat auf dem echten Korpus einen Großteil aller Stämme über lange Ähnlichkeitsketten in ein einziges, unlesbares Cluster gezogen. Keine separate normalisierte Übergangswahrscheinlichkeits-Matrix, denn das Kontextset trägt dasselbe Nachbarschaftssignal. Ein vollständiges MDL/EM-Kostenmodell (Morfessor-Stil) sowie ein Sprachabgleich per Simulated Annealing sind als Erweiterung denkbar, aber nicht Teil dieser Prüfung.',
+    methodologyFootnote: 'Frequenzgewichtetes Byte-Pair-Encoding auf Zeichenebene, dann der Verzweigungsgrad nach Harris auf einem Vorwärts- und Rückwärts-Trie. Stammfamilien: Jaccard-Ähnlichkeit der Affixkontexte mit vollständiger Verkettung; einfache Verkettung zog die meisten Stämme in ein Cluster. Kein Kostenmodell (MDL, Morfessor), kein Sprachabgleich.',
     plain: {
       title: 'Morphem-Segmentierung: statistische Affix-Kandidaten',
-      intro: 'Lernt rein aus der Vorkommenshäufigkeit im Korpus, an welchen Stellen Wörter am ehesten in Bausteine zerfallen: Zeichen werden iterativ zu den jeweils häufigsten benachbarten Paaren verschmolzen (Byte-Pair-Encoding), anschließend wird an jeder möglichen Wortgrenze gemessen, wie viele unterschiedliche Fortsetzungen im Korpus auftreten (Verzweigungsgrad). Ein hoher Verzweigungsgrad markiert eine wahrscheinliche Morphemgrenze. Die Kontrollen zeigen, wie viele solche Affixe dieselbe Methode auch in Texten ohne Botschaft findet.',
+      intro: 'Wo zerfallen Wörter? Häufige Zeichenpaare werden verschmolzen (Byte-Pair-Encoding); eine Grenze mit vielen verschiedenen Fortsetzungen (Verzweigungsgrad) ist eine wahrscheinliche Morphemgrenze. Die Kontrollen wenden dieselbe Methode auf Texte ohne Botschaft an.',
       tabs: { controls: 'Kontrollen' },
       stats: { merges: 'Gelernte Merges', prefixes: 'Auffällige Präfixe', suffixes: 'Auffällige Suffixe' },
       groups: { salient: 'Statistisch auffällige Kandidaten' },
       compare: {
         title: 'Kontrolle: gleich große Stichproben',
-        intro: (/** @type {number} */ size, /** @type {number} */ support) => `Dieselbe Messung (gleiche Merges, gleicher Verzweigungsgrad) an Stichproben von je ${size} Token: eine Zufallsziehung aus dem Manuskript, Markov-2-Text mit den lokalen Zeichenstatistiken des Manuskripts und Naibbe-Chiffretext eines lateinischen Klartexts. Die Mindestbelege sind auf die Stichprobengröße skaliert (${support}).`,
+        intro: (/** @type {number} */ size, /** @type {number} */ support) => `Gleiche Merges und Schwelle auf Stichproben von je ${size} Token. Die Mindestbelege sind auf die Größe skaliert (${support}).`,
         columns: { source: 'Text', size: 'Token', prefixes: 'Auffällige Präfixe', suffixes: 'Auffällige Suffixe' },
         rows: { voynich: 'Manuskript (Stichprobe)', markov: 'Markov-2-Text', naibbe: 'Naibbe-Chiffretext' },
         verdictAbove: 'Das Manuskript liefert mehr auffällige Affixe als beide Kontrollen: Die Affixstruktur ist kein bloßes Nebenprodukt von Byte-Pair-Encoding und Schwelle.',
@@ -74,7 +74,7 @@ export const SEGMENTATION_CONTENT = {
     },
     stems: {
       title: 'Stammfamilien',
-      intro: 'Zieht die oben gefundenen, statistisch auffälligen Präfixe/Suffixe von jedem Wort ab; was übrig bleibt (der Stamm, z. B. che, cho, kai), wird nach gemeinsamem Kontext gruppiert: Stämme, die dieselben Präfixe vor sich, dieselben Suffixe nach sich und dieselbe Positionsrolle (Phrasen-/Paragraphenende, ggf. vor einem Pflanzenmarker) zulassen, bilden eine Familie.',
+      intro: 'Auffällige Affixe werden von jedem Wort abgezogen. Stämme mit gemeinsamen Präfixen, Suffixen und Positionen (Phrasen- oder Absatzende) bilden eine Familie.',
       controls: {
         similarityLabel: 'Min. Ähnlichkeit',
         stemSupportLabel: 'Min. Stamm-Belege',
@@ -150,16 +150,16 @@ export const SEGMENTATION_CONTENT = {
     more: n => `+${n} more`,
     less: 'show less',
     empty: 'No candidates above the current threshold.',
-    methodologyFootnote: 'Method: frequency-weighted byte-pair encoding at glyph level, followed by a forward/backward trie over the learned units (successor-variety branching factor after Harris). The stem families below are clustered by Jaccard similarity over prefix/suffix context sets, with complete linkage (a stem must be similar to every stem already in the cluster, not just one) instead of single linkage over connected components. On the real corpus the latter pulled most stems through long similarity chains into a single, unreadable cluster. No separate normalized transition-probability matrix, since the context set carries the same neighbourhood signal. A full MDL/EM cost model (Morfessor style) and a language match via simulated annealing are conceivable extensions, but not part of this check.',
+    methodologyFootnote: 'Frequency-weighted byte-pair encoding on glyphs, then the branching factor after Harris on a forward and backward trie. Stem families: Jaccard similarity of affix contexts with complete linkage; single linkage pulled most stems into one cluster. No cost model (MDL, Morfessor), no language matching.',
     plain: {
       title: 'Morpheme segmentation: statistical affix candidates',
-      intro: 'Learns purely from corpus frequencies where words most likely split into building blocks: glyphs are iteratively merged into the most frequent adjacent pairs (byte-pair encoding), then at every possible word boundary it measures how many different continuations occur in the corpus (branching factor). A high branching factor marks a likely morpheme boundary. The controls show how many such affixes the same method also finds in texts without a message.',
+      intro: 'Where do words split? Frequent glyph pairs are merged (byte-pair encoding); a boundary with many different continuations (branching factor) is a likely morpheme boundary. The controls run the same method on texts without a message.',
       tabs: { controls: 'Controls' },
       stats: { merges: 'Learned merges', prefixes: 'Salient prefixes', suffixes: 'Salient suffixes' },
       groups: { salient: 'Statistically salient candidates' },
       compare: {
         title: 'Control: equally sized samples',
-        intro: (/** @type {number} */ size, /** @type {number} */ support) => `The same measurement (same merges, same branching factor) on samples of ${size} tokens each: a random draw from the manuscript, order-2 Markov text with the manuscript's local glyph statistics and Naibbe ciphertext of a Latin plaintext. The minimum occurrences are scaled to the sample size (${support}).`,
+        intro: (/** @type {number} */ size, /** @type {number} */ support) => `Same merges and threshold on samples of ${size} tokens each. Minimum occurrences are scaled to the size (${support}).`,
         columns: { source: 'Text', size: 'Tokens', prefixes: 'Salient prefixes', suffixes: 'Salient suffixes' },
         rows: { voynich: 'Manuscript (sample)', markov: 'Markov-2 text', naibbe: 'Naibbe ciphertext' },
         verdictAbove: 'The manuscript yields more salient affixes than both controls: the affix structure is not a mere by-product of byte-pair encoding and the threshold.',
@@ -168,7 +168,7 @@ export const SEGMENTATION_CONTENT = {
     },
     stems: {
       title: 'Stem families',
-      intro: 'Strips the statistically salient prefixes/suffixes found above from every word; what remains (the stem, e.g. che, cho, kai) is grouped by shared context: stems that take the same prefixes before them, the same suffixes after them and the same positional role (phrase/paragraph end, possibly before a plant marker) form a family.',
+      intro: 'Salient affixes are stripped from every word. Stems sharing prefixes, suffixes and positions (phrase or paragraph end) form a family.',
       controls: {
         similarityLabel: 'Min. similarity',
         stemSupportLabel: 'Min. stem occurrences',

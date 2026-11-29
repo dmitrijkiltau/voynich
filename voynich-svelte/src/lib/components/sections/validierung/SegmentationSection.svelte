@@ -6,6 +6,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
+	import MethodDisclosure from './MethodDisclosure.svelte';
 	import RunControls from './RunControls.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import PositionBars from './PositionBars.svelte';
@@ -485,7 +486,7 @@
 			{/if}
 		</TabPanel>
 
-		<p class="seg-footnote">{C.methodologyFootnote}</p>
+		<MethodDisclosure text={C.methodologyFootnote} />
 		{/if}
 	{/if}
 </Section>
@@ -649,13 +650,5 @@
 			border-color: var(--gold);
 			outline: none;
 		}
-	}
-
-	.seg-footnote {
-		font-size: var(--text-xs);
-		color: var(--ink-f);
-		line-height: 1.5;
-		border-top: 1px solid var(--parch-dk);
-		padding-top: .6rem;
 	}
 </style>

@@ -5,7 +5,7 @@
 export const HAPAX_CONTENT = {
   de: {
     title: 'Hapax-Check',
-    intro: 'Hapaxe sind Typen mit genau einem Vorkommen im Korpus (OP16). Der Check prüft, ob sie Namen sein könnten. Namen stünden dort, wo Namen zu erwarten sind (Labels, Absatzanfang), und wären keine Varianten häufiger Wörter. Gelesen wird der Mehrheitskonsens mit sicheren Tokens.',
+    intro: 'Hapaxe sind Wörter mit genau einem Vorkommen (OP16). Wären sie Namen, stünden sie in Labels und an Absatzanfängen und wären keine Varianten häufiger Wörter. Gelesen wird der Mehrheitskonsens mit sicheren Tokens.',
     note: (/** @type {number} */ seed, /** @type {number} */ shuffles) => `Jede Aussage steht neben ihrer Kontrolle. Der Positions-Shuffle verteilt dieselben Tokens zufällig auf dieselben Positionen (${shuffles} Durchläufe, Seed ${seed}); ein Markov-2-Text gleicher Größe ist die Kontrolle für die Form.`,
     computing: 'Wird berechnet …',
     tabs: { test: 'Test', names: 'Namenskandidaten', list: 'Alle Hapaxe' },
@@ -44,7 +44,8 @@ export const HAPAX_CONTENT = {
       controlShuffle: 'Shuffle',
       controlBaseline: 'Fließtext ohne Galgenanfang',
       verdicts: { above: 'über der Kontrolle', below: 'unter der Kontrolle', within: 'innerhalb der Kontrolle', reference: 'Referenz' },
-      note: 'Absatzanfang ist das erste Token eines Absatzes im Fließtext. Die Zeile ohne Galgenanfang schließt Wörter aus, die mit k, t, p, f oder einer Bank-Ligatur beginnen, weil die großen Initialen ungleich transkribiert werden; ihre Kontrolle ist der Hapax-Anteil des übrigen Fließtexts ohne Galgenanfang (obere Grenze des 95-%-Intervalls). Die letzten drei Zeilen teilen den übrigen Fließtext nach der Position in der Zeile (Absatzanfänge bleiben eigene Zeile, Zeilen mit nur einem Token zählen für keine der drei). Ein Zeilenrand sagt nichts über die Bedeutung: Der Shuffle zeigt nur, dass Hapaxe an den Rändern häufiger und in der Mitte seltener sind, als es die Verteilung der Tokens erwarten lässt. Handgeschriebene mittelhochdeutsche Prosa zeigt eine Häufung ähnlicher Höhe; sie ist an Zeilenrändern nicht manuskriptspezifisch (siehe OP16).',
+      note: 'Ohne Galgenanfang: ohne Wörter auf k, t, p, f oder Bank-Ligatur, weil die großen Initialen ungleich transkribiert sind. Ein Zeilenrand sagt nichts über Bedeutung: Handgeschriebene Prosa häuft Hapaxe dort ähnlich stark (OP16).',
+      method: 'Absatzanfang ist das erste Token eines Absatzes im Fließtext. Die Kontrolle ohne Galgenanfang ist der Hapax-Anteil des übrigen Fließtexts ohne Galgenanfang (obere Grenze des 95-%-Intervalls). Die letzten drei Zeilen teilen den übrigen Fließtext nach der Zeilenposition; Absatzanfänge bleiben eigene Zeile, Zeilen mit nur einem Token zählen nicht. Der Positions-Shuffle zeigt nur, ob Hapaxe an den Rändern häufiger sind, als die Verteilung der Tokens erwarten lässt.',
     },
     form: {
       title: 'Form: Abstand zum nächsten häufigen Typ',
@@ -81,7 +82,7 @@ export const HAPAX_CONTENT = {
   },
   en: {
     title: 'Hapax check',
-    intro: 'Hapaxes are types with exactly one occurrence in the corpus (OP16). The check asks whether they could be names. Names would stand where names are expected (labels, paragraph openers) and would not be variants of frequent words. It reads the majority consensus with certain tokens only.',
+    intro: 'Hapaxes are words occurring exactly once (OP16). If they were names, they would sit in labels and at paragraph starts and not be variants of frequent words. The check reads the majority consensus, certain tokens only.',
     note: (/** @type {number} */ seed, /** @type {number} */ shuffles) => `Every statement stands next to its control. The position shuffle spreads the same tokens randomly over the same positions (${shuffles} runs, seed ${seed}); Markov-2 text of the same size is the control for form.`,
     computing: 'Computing …',
     tabs: { test: 'Test', names: 'Name candidates', list: 'All hapaxes' },
@@ -120,7 +121,8 @@ export const HAPAX_CONTENT = {
       controlShuffle: 'Shuffle',
       controlBaseline: 'Running text without gallows start',
       verdicts: { above: 'above the control', below: 'below the control', within: 'within the control', reference: 'reference' },
-      note: 'Paragraph start is the first token of a paragraph in running text. The row without a gallows start leaves out words beginning with k, t, p, f or a bench ligature, because the large initials are transcribed unevenly; its control is the hapax share of the remaining running text without a gallows start (upper limit of the 95% interval). The last three rows split the remaining running text by position in the line (paragraph starts stay their own row, lines with a single token count for none of the three). A line edge says nothing about meaning: the shuffle only shows that hapaxes are more frequent at the edges and rarer in the middle than the token distribution leads one to expect. Handwritten Middle High German prose shows a pile-up of similar size; at line edges it is not specific to the manuscript (see OP16).',
+      note: 'Without gallows start: no words beginning with k, t, p, f or a bench ligature, because the large initials are transcribed unevenly. A line edge says nothing about meaning: handwritten prose piles up hapaxes there about as much (OP16).',
+      method: 'Paragraph start is the first token of a paragraph in running text. The control without a gallows start is the hapax share of the remaining running text without a gallows start (upper limit of the 95% interval). The last three rows split the remaining running text by line position; paragraph starts stay their own row, single-token lines do not count. The position shuffle only shows whether hapaxes are more frequent at the edges than the token distribution predicts.',
     },
     form: {
       title: 'Form: distance to the nearest frequent type',

@@ -234,9 +234,9 @@ A new result updates its homes. It never appends a paragraph to an existing text
 
 ## Budgets (words per locale)
 
-Register question 20, register result 60, open problem 220 in total, section intro 40, note 40, API description 40, changelog line 20. `node scripts/count-words.js` lists what is over. Budgets warn, they do not fail.
+Register question 20, register result 60, register method 50, open problem 220 in total, section intro 40, note 40, API description 40, changelog line 20. `node scripts/count-words.js` lists what is over. Budgets warn, they do not fail.
 
-Text a reader needs only to judge a verdict goes into the optional `method` field (a closed disclosure), which has no budget.
+The optional `method` field (a closed disclosure) holds only what a reader needs to judge the verdict: design labels, comparison basis, limits. It is not a second report.
 
 ## What survives every shortening
 

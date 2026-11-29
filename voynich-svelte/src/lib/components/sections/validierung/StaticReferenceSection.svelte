@@ -1,6 +1,7 @@
 <script>
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import MethodDisclosure from './MethodDisclosure.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { corpusSources } from './corpora.data.js';
 
@@ -30,7 +31,7 @@
 
 	{@render children?.()}
 
-	<p class="ref-method">{methodNote}</p>
+	<MethodDisclosure text={methodNote} />
 
 	<h3>{reproduction.title}</h3>
 	<a class="ref-download" href={downloadHref} download>

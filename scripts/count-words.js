@@ -28,6 +28,7 @@ const ALL = process.argv.includes('--all');
 const BUDGET = {
   question: 20,
   result: 60,
+  method: 50,
   openProblem: 220,
   intro: 40,
   note: 40,
@@ -101,6 +102,7 @@ for (const locale of /** @type {const} */ (['en', 'de'])) {
   for (const [id, test] of Object.entries(MODEL_COMPARISON_CONTENT[locale].tests)) {
     check(`test register · ${id} · question (${locale})`, 'question', words(test.question));
     check(`test register · ${id} · result (${locale})`, 'result', words(test.result));
+    check(`test register · ${id} · method (${locale})`, 'method', words(test.method));
   }
 }
 

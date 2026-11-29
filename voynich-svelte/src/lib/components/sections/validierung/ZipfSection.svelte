@@ -56,10 +56,6 @@
 
 	/** @param {(s: ZipfStats) => number} f @param {ZipfStats[]} [group] @returns {[number, number]} */
 	const refRange = (f, group = REFERENCES) => [Math.min(...group.map(f)), Math.max(...group.map(f))];
-	/** @param {ZipfStats} s */
-	const ttr = (s) => s.types / s.tokens;
-	/** @param {ZipfStats} s */
-	const hapaxShare = (s) => s.hapax / s.types;
 
 	let live = $state(/** @type {Record<'voynich' | 'voynichA' | 'voynichB' | 'voynichBMatched' | 'control', ZipfStats> | null} */ (null));
 	let loading = $state(true);
@@ -176,20 +172,6 @@
 			refAlpha: refRange((s) => s.alpha),
 			ctrlAlpha: refRange((s) => s.alpha, CONTROLS),
 			naibbe: ZIPF_REFERENCE.naibbe.alpha,
-			control: live.control.alpha,
-			ttrVoynich: ttr(live.voynich),
-			refTtr: refRange(ttr),
-			ttrNaibbe: ttr(ZIPF_REFERENCE.naibbe),
-			hapaxVoynich: hapaxShare(live.voynich),
-			refHapax: refRange(hapaxShare),
-			ctrlHapax: refRange(hapaxShare, CONTROLS),
-			alphaDante: ZIPF_REFERENCE.dante.alpha,
-			hapaxDante: hapaxShare(ZIPF_REFERENCE.dante),
-			hapaxNaibbe: hapaxShare(ZIPF_REFERENCE.naibbe),
-			alphaA: live.voynichA.alpha,
-			alphaBMatched: live.voynichBMatched.alpha,
-			hapaxA: hapaxShare(live.voynichA),
-			hapaxBMatched: hapaxShare(live.voynichBMatched),
 		})}</p>
 	{/if}
 

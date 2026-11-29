@@ -7,6 +7,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import Chip from '$lib/components/Chip.svelte';
 	import VoynichWord from '$lib/components/VoynichWord.svelte';
+	import MethodDisclosure from './MethodDisclosure.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import HapaxBands from './HapaxBands.svelte';
@@ -165,6 +166,7 @@
 				</table>
 			</div>
 			<p class="hx-note">{C.position.note}</p>
+			<MethodDisclosure text={C.position.method} />
 
 			<h3>{C.form.title}</h3>
 			<p>{C.form.intro(result.params.frequent, result.params.cap)}</p>

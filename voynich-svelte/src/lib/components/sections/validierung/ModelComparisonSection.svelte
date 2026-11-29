@@ -1,6 +1,7 @@
 <script>
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
+	import MethodDisclosure from './MethodDisclosure.svelte';
 	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
 	import {
@@ -113,7 +114,7 @@
 	<p>{C.registerIntro}</p>
 	<p><a href={link('/validation?check=tests')}>{C.registerLink(TEST_REGISTER.length)}</a></p>
 
-	<p class="ref-method">{C.methodNote}</p>
+	<MethodDisclosure text={C.methodNote} />
 </Section>
 
 <style>

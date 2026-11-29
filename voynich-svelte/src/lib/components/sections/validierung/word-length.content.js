@@ -7,9 +7,9 @@ export const WORD_LENGTH_CONTENT = {
     binom: 'Binomialfit',
   },
   intro:
-    'Die Wortlängenverteilung des Voynich-Korpus neben natürlichsprachigen Referenzkorpora, Kontrolltexten und einem Chiffretext, skaleninvariant gemessen. Das Manuskript (CV 0,347) liegt im Band der hebräischen und aramäischen Referenzen (0,326–0,363), unter den italienischen und lateinischen Kontrollen; die Naibbe-Chiffre mit lateinischem Klartext liegt knapp darunter (CV 0,310). Die Wortlänge trennt die Modelle nicht. Siehe <a href="/validierung?check=model-comparison">Modellvergleich</a>.',
+    'Skaleninvariant gemessen streuen die Voynich-Wortlängen wie hebräische und aramäische Referenzen; die Naibbe-Chiffre mit lateinischem Klartext liegt knapp darunter. Die Wortlänge trennt die Modelle nicht. <a href="/validierung?check=model-comparison">Modellvergleich</a>',
   corpusNote:
-    '226 lokale Stolfi-Transkriptionen (224 Folios), H-/C-/F-Layer, gegen 62 Traktate der Kern-Mischna (Sefaria-Export), WLC (hebräisch/aramäisch getrennt), italienische (Dante, Boccaccio) und lateinische Kontrolltexte (Vergil, Caesar). Erweitert um mittelalterliches Hebräisch (Mischne Tora, 88 Bücher), Aramäisch (Targum Onkelos, 5 Bücher), Arabisch in arabischer (Ibn al-Baiṭār) und hebräischer Schrift (judäo-arabischer „Führer der Unschlüssigen“), mittellateinische Kontrolltexte (Macer Floridus, Gesta Romanorum), Hawaiisch (Bibel 1868), Griechisch (Dioskurides, De materia medica) und den Chiffretext der Naibbe-Chiffre.',
+    'Voynich: 226 lokale Stolfi-Transkriptionen (224 Folios), H-, C- und F-Layer. Die Referenz- und Kontrollkorpora stehen unten unter den Quellen.',
   headline: [
     { value: '0,347', label: 'CV Voynich H-Layer (EVA)' },
     { value: '0,331', label: 'CV Mischna' },
@@ -37,7 +37,7 @@ export const WORD_LENGTH_CONTENT = {
   distStats: {
     title: 'Kennzahlen (Token-Ebene)',
     columns: ['Verteilung', 'n', 'Mittel', 'sd', 'CV', 'QCD', 'Schiefe', 'ExKurt', 'H (bit)'],
-    note: 'Der Variationskoeffizient (CV) des Voynich-Korpus liegt oberhalb des mischnischen und biblisch-hebräischen, unterhalb des aramäischen und klar unterhalb der italienischen und lateinischen Kontrollwerte; die Kennzahl trennt also erkennbar zwischen Sprachen, ohne das Voynich-Korpus als Ausreißer auszuweisen. Der Quartilsdispersionskoeffizient (QCD) ist bei den kurzen, ganzzahligen Wortlängen zu grob, um zwischen den Verteilungen zu trennen (Voynich EVA 0,200 gegen WLC-Token 0,250, bei identischer absoluter IQR-Breite von 2), und wird deshalb nicht als tragende Kennzahl geführt. Die erweiterten Referenzen bestätigen das Bild: Mischne Tora (0,338) und Targum Onkelos (0,351) liegen im selben Band wie Mischna und WLC (0,326–0,363), in dem auch Voynich liegt (0,347 EVA, 0,356 hebr. Buchstaben). Arabisch streut in arabischer wie in hebräischer Schrift gleich stark (0,387 bzw. 0,388) und damit breiter als jede hebräische oder aramäische Referenz; der Abstand folgt der Sprache, nicht der Schrift. Der griechische Kontrolltext (Dioskurides, 0,555) liegt im Band der italienischen Kontrollen. Die Naibbe-Chiffre (lateinischer Klartext, verbos homophon chiffriert) erreicht mit 0,310 eine ebenso schmale Verteilung: Die Kennzahl trennt natürliche Sprachen voneinander, schließt eine Chiffre aber nicht aus.',
+    note: 'Der CV trennt natürliche Sprachen voneinander, weist Voynich aber nicht als Ausreißer aus: EVA und hebräische Buchstaben liegen im Band von Mischna und WLC. Die Naibbe-Chiffre ist ebenso schmal, der CV schließt also keine Chiffre aus.',
   },
   windowConcentration: {
     title: 'Konzentration bei gleicher Fensterbreite',
@@ -62,11 +62,11 @@ export const WORD_LENGTH_CONTENT = {
     ],
   },
   methodNote:
-    'Methode: EVA-Tokens über stolfi.tokenize() (99,73 % der H-Layer-Tokens, Klammerartefakte/Unsicherheitsmarker ausgeschlossen), Umrechnung ins Konsonantenskelett über die Zeichenzuordnung des archivierten hebräischen Modells (eines der geprüften Modelle). Mischna bereinigt um HTML-Seitenmarker, lateinschriftliche Zeilen, Bibelstellen-Klammerverweise und Geresch/Gerschajim-Abkürzungen. WLC über OSIS-XML je `<w>`-Element, Niqqud/Teamim entfernt, Proklitikazahl aus dem morph-Attribut. Erweiterte Korpora: Sefaria-Texte wie die Mischna bereinigt, Maqaf als Worttrenner, Abkürzungen (Gerschajim, Geresch) ausgeschlossen; im Judäo-Arabischen ist der Geresch dagegen ein diakritisches Zeichen (ד׳ = ḏāl) und wird entfernt, ohne das Wort zu verwerfen. Arabisch ohne Harakat und Tatwil, Proklitika wie geschrieben angehängt. Lateinschriftliche Texte als Buchstabenfolgen. Griechisch ohne Akzente, Hauchzeichen und Iota subscriptum, kritischer Apparat entfernt. Naibbe-Chiffretext als EVA-Tokens.',
+    'Voynich: EVA-Tokens des H-Layers (99,73 %, ohne Klammer- und Unsicherheitsmarker); Konsonantenskelett über die Zeichenzuordnung des archivierten Modells. Referenzen ohne Niqqud, Kantillation, Harakat und Akzente, Abkürzungen ausgeschlossen; im Judäo-Arabischen ist der Geresch ein Diakritikum und wird nur entfernt. Naibbe-Chiffretext als EVA-Tokens. Der Quartilsdispersionskoeffizient ist bei kurzen ganzzahligen Längen zu grob und zählt nicht.',
   reproduction: {
     title: 'Reproduktion & Quellen',
     downloadLabel: 'Toolkit herunterladen (.zip)',
-    downloadNote: 'Enthält die Download- und Analyseskripte (op1_length_test.py, stolfi.py, fetch_*.py, fetch_extra.py, reference_texts.py), README und Lizenzhinweise. Kein Python-Paket außer der Standardbibliothek nötig; die Referenzkorpora (Download per Skript) und die Voynich-Transkription (voynich_layers_*.tsv) sind nicht enthalten, siehe README.',
+    downloadNote: 'Skripte, README und Lizenzhinweise; nur die Python-Standardbibliothek. Referenzkorpora (per Skript) und Voynich-Transkription sind nicht enthalten.',
     sourcesTitle: 'Referenzkorpora',
   },
 };
