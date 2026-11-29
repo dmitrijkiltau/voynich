@@ -15,8 +15,6 @@ import { STAR_TYPES, FOLIOS as STAR_FOLIOS } from '../methodology/margin-stars.d
 import { refsForLocale } from './references.data.js';
 import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from '../methodology/methodology.data.js';
 import { ARCHIVED_PROBLEMS } from '../validierung/open-problems.data.js';
-import { getLexiconRules } from '../lexicon/lexicon.data.js';
-import { NEIGHBOR_INDEX } from '../lexicon/lexicon.meta.js';
 import { op5Verdict } from '../validierung/cut.utils.js';
 import { computeRuleCoverage } from '../validierung/cut-generative.utils.js';
 import { SEQUENTIAL_FORMALIZED_RULES } from '../validierung/cut-sequential.utils.js';
@@ -27,7 +25,7 @@ import { methodologyContent } from '../methodology/methodology.content.js';
 import { referencesContent } from './references.content.js';
 import { wordClassesContent } from '../methodology/word-classes.content.js';
 import { pick } from '$lib/i18n/messages.js';
-import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _ragContext, _allLexEntries, _positionProfile } from '$lib/mapping-data.js';
+import { _gibberish, _gibberishControls, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _allLexEntries, _positionProfile } from '$lib/mapping-data.js';
 import { stripHtml, tbl, problemEntries } from '$lib/markdown-utils.js';
 import { archiveDocChrome } from './archive-doc.chrome.js';
 
@@ -251,33 +249,18 @@ export function generateArchiveMarkdown(locale = 'de') {
   line(L.lexiconIntro);
   line();
 
-  for (const e of _allLexEntries) {
-    const typLabel = e._kind + (e.candidate && e.confidenceStars === 3 ? ' (R43 Kandidat)' : '') + (e.hapax ? ` · ${L.hapaxKind}` : '');
-    h(3, L.lexiconEntryTitle(e.eva));
-    line();
-    line(`- **${L.wordEva}:** ${e.eva}`);
-    line(`- **${L.hebrewEquivalent}:** ${e.heb}`);
-    line(`- **${L.typCol}:** ${typLabel}`);
-    if (e.morph) line(`- **${L.morphology}:** ${e.morph}`);
-    line(`- **${L.meaningCol}:** ${_ragDe(e)}`);
-    line(`- **${L.linguisticContext}:** ${_ragContext(e)}`);
-    line(`- **${L.layerCol}:** ${e.layer || L.notAssigned}`);
-    line(`- **${L.anchorStatus}:** ${e.isAnchor ? L.anchorTypeI : L.noAnchor}`);
-    line(`- **${L.folioRef}:** ${e.evidence || e.anchorFolio || '—'}`);
-    if (_ALIAS_REVERSE[e.eva]?.length) line(`- **${L.aliasesCol}:** ${_ALIAS_REVERSE[e.eva].join(', ')}`);
-    line(`- **${L.relatedRules}:** ${getLexiconRules(e).join(', ') || '—'}`);
-    line(`- **${L.confidenceCol}:** ${e.confidenceStars}`);
-    line(`- **${L.readingStatus}:** ${L.readingStatusUntested}`);
-    if (e.corpusType) line(`- **${L.corpusCol}:** ${e.corpusType}${e.corpusNote ? ` (${e.corpusNote})` : ''}`);
-    const nn = NEIGHBOR_INDEX[e.eva];
-    if (nn) {
-      const leftStr = Object.entries(nn.left).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w, c]) => `${w} (×${c})`).join(', ');
-      const rightStr = Object.entries(nn.right).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([w, c]) => `${w} (×${c})`).join(', ');
-      line(`- **${L.leftNeighbors}:** ${leftStr || '—'}`);
-      line(`- **${L.rightNeighbors}:** ${rightStr || '—'}`);
-    }
-    line();
-  }
+  line(L.lexiconTableNote);
+  line();
+  s.push(tbl(
+    [L.evaCol, L.hebrewCol, L.meaningCol, L.colStars, L.statusCol],
+    _allLexEntries.map(e => [
+      e.eva,
+      e.heb,
+      _ragDe(e),
+      e.confidenceStars,
+      (e.candidate ? L.r43Candidate : L.entryTwoFolios) + (e.hapax ? ` · ${L.hapaxKind}` : ''),
+    ])));
+  line();
 
   // ── V. Grammatik ──────────────────────────────────────────────
   h(2, `V. ${L.grammarTitle}`);
