@@ -16,6 +16,10 @@ export const OPEN_PROBLEMS_CONTENT = {
       },
     },
     workingHypothesisLabel: 'Arbeitshypothese:',
+    findingsLabel: 'Befunde',
+    openLabel: 'Offen',
+    methodLabel: 'Methode',
+    testsLabel: 'Tests:',
     matrix: {
       caption:  'Probleme nach Schwere und Status. Zeile, Spalte oder Zelle anklicken filtert die Liste',
       corner:   'Schwere ↓ · Status →',
@@ -51,6 +55,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     op1LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung?check=word-length">Wortlängen-Validierung</a>.',
     op2LinkHtml: 'Kennzahlen, Tabellen und Methode: <a href="/validierung?check=slot-grammar">Slot-Grammatik-Audit</a>.',
     op3LinkHtml: 'Kennzahlen, Tabelle und Methode: <a href="/validierung?check=entropy">Entropie-Audit</a>.',
+    op16LinkHtml: 'Aktuelle Zahlen: <a href="/validierung?check=hapax">Hapax-Check</a>.',
     op4CtaTitle: 'Aufruf zur Blindvalidierung',
     op4CtaHtml:
       '<p>Für Hebraisten und Aramaisten, die eine unabhängige Prüfung durchführen möchten: Das vollständige Zeichenmapping und die 10 eingefrorenen Typ-I-Anker stehen bereit.<p>Das <a href="/de/archiv/system">Systemdokument des archivierten Modells</a> ist auch als Markdown-Export zugänglich.</p>',
@@ -67,6 +72,10 @@ export const OPEN_PROBLEMS_CONTENT = {
       },
     },
     workingHypothesisLabel: 'Working hypothesis:',
+    findingsLabel: 'Findings',
+    openLabel: 'Open',
+    methodLabel: 'Method',
+    testsLabel: 'Tests:',
     matrix: {
       caption:  'Problems by severity and status. Click a row, column or cell to filter the list',
       corner:   'Severity ↓ · Status →',
@@ -102,6 +111,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     op1LinkHtml: 'Key figures, tables and method: <a href="/validation?check=word-length">Word-length validation</a>.',
     op2LinkHtml: 'Key figures, tables and method: <a href="/validation?check=slot-grammar">Slot-grammar audit</a>.',
     op3LinkHtml: 'Key figures, table and method: <a href="/validation?check=entropy">Entropy audit</a>.',
+    op16LinkHtml: 'Current figures: <a href="/validation?check=hapax">Hapax check</a>.',
     op4CtaTitle: 'Call for blind validation',
     op4CtaHtml:
       '<p>For Hebraists and Aramaists who wish to carry out an independent check: the complete character mapping and the 10 frozen type-I anchors are ready.<p>The <a href="/archive/system">system document of the archived model</a> is also available as a Markdown export.</p>',

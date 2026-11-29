@@ -1,14 +1,23 @@
 /**
- * Open problems. German fields are the source text (written by the audit
- * importer, scripts/import-audit.js); `en` holds the English translation and
- * is kept in step by hand — entries without it fall back to German. An
- * importer UPDATE rewrites every matching field line, so it also puts the new
- * German text into `en` until it is translated again.
+ * Open problems. German top-level fields are the source text; `en` holds the
+ * English translation of `title`, `problem` and `hypothesis` and is kept in
+ * step by hand (entries without it fall back to German).
+ *
+ * Two shapes: a short `problem` with `findings`, `open` questions and an optional
+ * `method` (each carrying both locales), or, for entries not yet converted and
+ * the archived ones, `problem` and `hypothesis`. The audit importer
+ * (scripts/import-audit.js) writes only the second shape; an UPDATE there
+ * rewrites every matching field line, so it also puts the new German text into
+ * `en` until it is translated again.
  *
  * @typedef {Object} OpenProblemText
  * @property {string} title
  * @property {string} problem
- * @property {string} hypothesis
+ * @property {string} [hypothesis]
+ *
+ * @typedef {{ de: string, en: string }} LocalizedText
+ *
+ * @typedef {LocalizedText & { tests?: string[] }} OpenProblemFinding - `tests` are TEST_REGISTER ids
  *
  * `scope` splits the list: 'manuscript' entries are findings about the
  * manuscript that any model has to explain (validation page, homepage teaser);
@@ -16,7 +25,9 @@
  * page). Entries without a scope (new importer entries) count as 'manuscript'.
  *
  * @typedef {'manuscript'|'hebrew-model'} OpenProblemScope
- * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, en?: OpenProblemText }} OpenProblem
+ * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings?: OpenProblemFinding[], open?: LocalizedText[], method?: LocalizedText, en?: OpenProblemText }} OpenProblem
+ *
+ * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings?: { text: string, tests: string[] }[], open?: string[], method?: string }} ResolvedOpenProblem - one locale
  */
 
 /** @type {OpenProblem[]} */
@@ -180,13 +191,68 @@ export const OPEN_PROBLEMS = [
     scope: 'manuscript',
     title: 'Hapax-Anteil und Zipf α von keinem Modell erklärt',
     severity: 'hoch',
-    problem: 'Das Manuskript hat einen Hapax-Anteil (Typen mit genau einem Vorkommen) von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Der Hapax-Anteil ist keine Eigenheit einer Transkription (OP16 Schritt 1, Zählung je Layer auf den Arbeitsdateien, nur sichere Tokens, P-Loci): je Transkriptor-Layer 0,67 bis 0,69 (H 0,676, F 0,666, C 0,684; U 0,712 bei nur 7.200 Tokens), im Konsens 0,634 (mit Labels 0,639). Bei fester Tokenzahl von 10.000 (20 Zufallsstichproben, Seed 42) liegen H, F und C bei 0,688 bis 0,693, der Konsens bei 0,656. Sprache A liegt bei 10.000 Tokens 0,015 bis 0,018 über Sprache B (H 0,698 gegen 0,683, F 0,693 gegen 0,675) bei Stichproben-Standardabweichungen von 0,002 bis 0,007. Um Einmalwörter bereinigt, die kein zweiter Layer bestätigt, liegt der H-Wert zwischen 0,617 (äußerste Untergrenze) und 0,628 (Modellschätzung). Verbose Chiffren treffen H1, H2 und Positionsbindung mit jeder geprüften Klartextsprache, erreichen aber nur einen Hapax-Anteil von 0,36–0,46 und α 0,90–0,95. Hebräisch über die Projekt-Zuordnung bleibt bei α 0,80–0,86, der Pseudowort-Generator trifft den Hapax-Anteil, liegt aber bei α 0,41. Kein Modell erreicht beide Werte zugleich. Unverschlüsselte natürliche Sprache kommt beiden Werten nahe, in der Zipf-Validierung erreicht Dantes Commedia α 0,995 und einen Hapax-Anteil von 0,624 (38.000 Tokens). Details siehe Modellvergleich und Zipf-Validierung.',
-    hypothesis: 'Der hohe Hapax-Anteil ist echt; Transkriptionsrauschen erklärt höchstens rund 0,05. Namenstest (Hapax-Check der Validierung, Mehrheitskonsens, sichere Tokens, 35.510 Tokens): Hapaxe machen in Labels 29,1 % der Tokens aus (320 Tokens) und am ersten Token eines Absatzes 40,4 % (713 Tokens), gegen 10,7 % im übrigen Fließtext; der Positions-Shuffle derselben Tokens liegt bei höchstens 15,9 % bzw. 14,0 %. Ohne Wörter mit Galgenanfang bleibt der Überschuss am Absatzanfang bestehen (21,4 % gegen 10,3 % im übrigen Fließtext, obere Grenze 14,6 %), die großen Initialen erklären ihn also nicht. Hapax-Typen haben dagegen keinen größeren Abstand zu häufigen Typen, als der Markov-2-Kontrolltext erwarten lässt (Editierabstand 1,82 gegen 1,33 bei gleich langen Nicht-Hapaxen; Kontrolle 2,23 gegen 1,64). Das passt zu Namen in Labels und an Absatzanfängen bei Varianten im übrigen Text. Die Einzelbelege im Fließtext liegen zu 82,9 % höchstens zwei Editierschritte von einem häufigen Typ entfernt (Markov-2-Kontrolle 60 bis 61 %), die Namenskandidaten nur zu 64,0 %. Der vorregistrierte Vergleich bei gleicher Tokenzahl und zusammenhängenden Fenstern (15.11.2026, 13 Referenztexte) ist gelaufen: Bei 30.000 Tokens liegen Dante (Hapax 0,635, α 0,993), Dioskurides (0,645; 0,921) und das Judäo-Arabische (0,628; 0,907) zugleich in Reichweite des Manuskripts (0,677; 1,005), Naibbe nicht (0,43; 0,91), die Markov-2-Kette darüber (0,72; 1,06). Der Hapax-Anteil des Manuskripts liegt aber über allen 13 Referenztexten; der Abstand zum höchsten beträgt 0,03 und damit weniger als die Rauschgrenze von 0,05. Zufällig gemischte Fenster erhöhen den Hapax-Anteil natürlicher Texte um 0,01 bis 0,09, beim Manuskript um 0,001: seine zusammenhängenden Fenster sind so durchmischt wie zufällige. Der vorregistrierte Vergleich weiterer Mechanismen (Selbstzitat mit Mutation, Tabellen-und-Schablonen-Verfahren, freie Schreibvarianten; auf Sprache A kalibriert, auf Sprache B gemessen, 14.11.2026) ist gelaufen: alle drei gleichwertig mit Naibbe, keiner erfüllt die absolute Schranke. Zipf α und Hapax-Anteil von Sprache B trifft aber schon die auf A trainierte Markov-2-Kette (α 1,04–1,06 gegen 1,06, Hapax 0,70 gegen 0,66); ein Mechanismus über die Wortform-Quelle hinaus ist daher nicht nötig. Der vorregistrierte Test der Sprachen A und B bei gleichem Thema (15.11.2026, Folio-Permutation, 3.400 Tokens) zeigt: Innerhalb der Kräuterseiten (A 95, B 32 Folios) schrumpft der H2-Unterschied von 0,17 auf 0,03 bit (p 0,35) und die Positionsbindung von 0,08 auf 0,04 (p 0,048). Innerhalb von Sprache B unterscheiden sich Kräuter- und biologische Seiten stärker (H2 0,31 bit) als A und B insgesamt, innerhalb von A Kräuter- und pharmazeutische Seiten in H2 nicht. Der H2-Unterschied folgt damit überwiegend dem Thema. Ob der Rest der Positionsbindung an der Sprachklasse oder an der Hand liegt, ist in den Kräuterseiten nicht trennbar (Hand 1 gegen Hand 2 und 5). Gleiche Klasse und gleiches Thema mit anderer Hand gibt es nur mit rund 600 Tokens; dort liegt die Zufallsgrenze bei 0,12 bis 0,22 bit für H2, weit über dem Rest von 0,03 bit,  Der Kopf-Token-Test (23.11.2026) schließt einen getrennten Namensstrom aus: Ohne die 713 Absatzanfänge bleibt der Hapax-Anteil bei 30.000 Tokens praktisch gleich (0,6764 gegen 0,6765, bei zufälliger Entfernung 0,679); von der Lücke zu 0,645 schließt das 0,3 %. Nachträglich, nicht eingefroren: Hapaxe häufen sich an beiden Zeilenrändern und fehlen in der Zeilenmitte; auch die Zeilenmitte allein (0,667) bleibt über dem höchsten natürlichen Text. Die Randanreicherung gilt in Sprache A und B und für Hand 1 und 2, mit Intervallen belegt (Absatzanfang 2,8- bis 3,6-fach, Zeilenanfang 1,3- bis 1,4-fach, Zeilenende 1,2- bis 1,4-fach gegen den Shuffle). Das Zeilenende ist auch in Dantes Commedia angereichert (Reim), der Zeilenanfang nicht; Ein Vergleich mit 22 handgeschriebenen mittelhochdeutschen Prosatexten (26.11.2026) zeigt: Die Häufung an Zeilenanfang, Zeilenende und Zeilenmitte liegt in deren Bereich und ist damit nicht manuskriptspezifisch; am Zeilenende erreicht die Prosa im Median 1,53 (Wörter wie geschrieben) und 1,63 (zusammengefügt) gegen 1,53 im Manuskript. Am Zeilenanfang gilt das nur knapp, und mit Absatzanfängen läge das Manuskript darüber; den Absatzanfang prüft diese Kontrolle nicht. Ein fester Silbenkode erklärt den Hapax-Anteil bei den geprüften Texten nicht (29.11.2026, vorregistriert, 33 Texte, ein Wort je Silbe): In allen fünf geprüften Teilen des Manuskripts bleiben die Silbentexte darunter (höchste Probe 0,57 bis 0,62 gegen 0,64 bis 0,71), ganze Wörter derselben Texte erreichen den Wert in jedem Teil. Die Wortfolge-Struktur steht unter OP18.ein Handtest löst ihn nicht auf.',
     status: 'offen',
+    problem: 'Das Manuskript hat einen Hapax-Anteil von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Kein Modell des Vergleichs erreicht beide Werte.',
+    findings: [
+      {
+        de: 'Der Hapax-Anteil ist echt: Transkriptionsrauschen erklärt höchstens rund 0,05.',
+        en: 'The hapax share is genuine: transcription noise explains about 0.05 at most.',
+      },
+      {
+        de: 'Verbose Chiffren verfehlen beide Werte, der Pseudowort-Generator trifft nur den Hapax-Anteil.',
+        en: 'Verbose ciphers miss both values; the pseudoword generator matches only the hapax share.',
+      },
+      {
+        tests: ['equal-size'],
+        de: 'Drei von 13 natürlichen Texten kommen beiden nahe, doch der Hapax-Anteil des Manuskripts liegt um 0,03 über allen 13 (Rauschgrenze 0,05).',
+        en: 'Three of 13 natural texts come close on both, but the manuscript’s hapax share tops all 13 by 0.03 (noise bound 0.05).',
+      },
+      {
+        tests: ['mechanism-test'],
+        de: 'Drei Mechanismen ohne Klartext verfehlen die Schranke; eine auf Sprache A trainierte Markov-2-Kette trifft schon beide Werte von Sprache B.',
+        en: 'Three mechanisms without plaintext miss the bound; a Markov-2 chain trained on Language A already hits both values of Language B.',
+      },
+      {
+        de: 'Hapaxe häufen sich in Labels und an Absatzanfängen, in der Form häufigen Wörtern nicht ferner als in Markov-2-Text. Das passt zu Namen, beweist sie nicht.',
+        en: 'Hapaxes cluster in labels and at paragraph starts, in form no farther from frequent words than in Markov-2 text. This fits names without proving them.',
+      },
+      {
+        tests: ['head-removal'],
+        de: 'Weder Absatzanfänge noch Zeilenränder erklären den Überschuss: Ohne die Anfänge schließen sich 0,3 % der Lücke, und die Zeilenmitte bleibt über allen natürlichen Texten (nicht vorregistriert).',
+        en: 'Neither paragraph starts nor line edges explain the excess: removing the starts closes 0.3 % of the gap, and mid-line text stays above every natural text (not pre-registered).',
+      },
+      {
+        tests: ['replication-intervals', 'scribal-lines'],
+        de: 'Die Häufung an Absatz- und Zeilenrändern (nachträglich gefunden, dann mit Intervallen belegt) hat an Zeilenrändern auch handschriftliche Prosa, am Anfang nur knapp. Absatzanfänge sind dort ungeprüft.',
+        en: 'Hapaxes pile up at paragraph and line edges (found post hoc, then backed by intervals). Handwritten prose does so at line edges too, narrowly at line start; paragraph starts untested.',
+      },
+      {
+        tests: ['syllable-code'],
+        de: 'Ein Silbenkode mit einem Wort je Silbe bleibt bei allen 33 Texten in allen fünf Teilen unter dem Hapax-Anteil.',
+        en: 'A syllable code with one word per syllable stays below the hapax share in all five parts, for all 33 texts.',
+      },
+    ],
+    open: [
+      {
+        de: 'Was erzeugt den Überschuss an Einmalwörtern?',
+        en: 'What produces the excess of one-off words?',
+      },
+      {
+        de: 'Sind die gehäuften Hapaxe Namen?',
+        en: 'Are the clustered hapaxes names?',
+      },
+      {
+        de: 'Homophone oder zustandsbehaftete Silbenkodes sind ungeprüft.',
+        en: 'Homophonic or stateful syllable codes are untested.',
+      },
+    ],
+    method: {
+      de: 'Transkriptionsprüfung, sichere Tokens im Absatztext: je Transkriptor-Layer 0,67 bis 0,69 (H 0,676, F 0,666, C 0,684; U 0,712 bei nur 7.200 Tokens), Konsens 0,634 (mit Labels 0,639). Bei 10.000 Tokens (20 Zufallsstichproben, Seed 42) liegen H, F und C bei 0,688 bis 0,693, der Konsens bei 0,656; Sprache A liegt 0,015 bis 0,018 über Sprache B (Stichproben-Standardabweichung 0,002 bis 0,007). Ohne Einmalwörter, die kein zweiter Layer bestätigt, liegt H zwischen 0,617 (äußerste Untergrenze) und 0,628 (Modellschätzung).',
+      en: 'Transcription check, certain tokens in paragraph text: 0.67 to 0.69 per transcriber layer (H 0.676, F 0.666, C 0.684; U 0.712 at only 7,200 tokens), consensus 0.634 (0.639 with labels). At 10,000 tokens (20 random samples, seed 42) H, F and C lie at 0.688 to 0.693, the consensus at 0.656; Language A is 0.015 to 0.018 above Language B (sample standard deviation 0.002 to 0.007). Without one-off words that no second layer confirms, H lies between 0.617 (lower bound) and 0.628 (model estimate).',
+    },
     en: {
       title: 'Hapax share and Zipf α explained by no model',
-      problem: 'The manuscript has a hapax rate (characters occurring exactly once) of 0.669 and a Zipf α of 1.011 (based on a sample of 34,000 tokens). The hapax rate is not specific to a single transcription (OP16 step 1, counted per layer on the workfiles, certain tokens only, P loci): 0.67 to 0.69 per transcriber layer (H 0.676, F 0.666, C 0.684; U 0.712 at only 7,200 tokens), 0.634 in the consensus (0.639 with labels). At a fixed token count of 10,000 (20 random samples, seed 42) H, F and C lie at 0.688 to 0.693, the consensus at 0.656. Language A is 0.015 to 0.018 above Language B at 10,000 tokens (H 0.698 vs. 0.683, F 0.693 vs. 0.675) with sample standard deviations of 0.002 to 0.007. After adjusting for one-time words not confirmed by a second layer, the H-value ranges from 0.617 (lower bound) to 0.628 (model estimate). Verbose ciphers match H1, H2, and positional binding with every tested plaintext language, but achieve only a hapax proportion of 0.36–0.46 and α of 0.90–0.95. Hebrew, when assigned via the project classification, remains at α 0.80–0.86; the pseudoword generator matches the Hapax proportion but has an α of 0.41. No model achieves both values simultaneously. Unencrypted natural language comes close to both values; in the Zipf validation, Dante’s *Commedia* achieves an α of 0.995 and a Hapax rate of 0.624 (38,000 tokens). For details, see Model Comparison and Zipf Validation.',
-      hypothesis: 'The high proportion of hapaxes is genuine; Transcription noise accounts for no more than about 0.05. Name test (hapax check of the validation, majority consensus, certain tokens, 35,510 tokens): hapaxes make up 29.1% of tokens in labels (320 tokens) and 40.4% of the first token of a paragraph (713 tokens), against 10.7% in the other running text; the position shuffle of the same tokens reaches at most 15.9% and 14.0%. Without words that begin with a gallows the excess at paragraph starts remains (21.4% against 10.3% in the other running text, upper limit 14.6%), so the large initials do not explain it. Hapax types, however, are no farther from frequent types than the Markov-2 control predicts (edit distance 1.82 vs 1.33 for same-length non-hapaxes; control 2.23 vs 1.64). This fits names in labels and at paragraph starts with variants in the rest of the text. Of the single attestations in running text, 82.9% lie within two edit steps of a frequent type (Markov-2 control 60 to 61%), against 64.0% of the name candidates. The pre-registered comparison at equal token count and contiguous windows (2026-11-15, 13 reference texts) has run: at 30,000 tokens Dante (hapax 0.635, α 0.993), Dioscorides (0.645; 0.921) and Judeo-Arabic (0.628; 0.907) are within reach of the manuscript (0.677; 1.005) on both values, Naibbe is not (0.43; 0.91), the Markov-2 chain lies above (0.72; 1.06). The manuscript’s hapax share is nevertheless above all 13 reference texts; the gap to the highest is 0.03, less than the noise bound of 0.05. Randomly mixed windows raise the hapax share of natural texts by 0.01 to 0.09, that of the manuscript by 0.001: its contiguous windows are as mixed as random ones. The pre-registered comparison of other mechanisms (self-citation with mutation, table-and-template methods, free spelling variations; calibrated on Language A, measured on Language B, 2026-11-14) has run: all three equivalent to Naibbe, none meets the absolute bound. Zipf α and hapax share of Language B are, however, already hit by the Markov-2 chain trained on A (α 1.04–1.06 vs 1.06, hapax 0.70 vs 0.66), so no mechanism beyond the word-shape source is needed. The pre-registered test of Languages A and B on the same subject (2026-11-15, folio permutation, 3,400 tokens) shows: within the herbal pages (A 95, B 32 folios) the H2 difference shrinks from 0.17 to 0.03 bit (p 0.35) and positional binding from 0.08 to 0.04 (p 0.048). Within Language B, herbal and biological pages differ more (H2 0.31 bit) than A and B overall, within A herbal and pharmaceutical pages do not differ on H2. The H2 difference thus mainly follows the subject. Whether the rest of the positional binding belongs to the language class or to the scribe cannot be separated in the herbal pages (hand 1 versus hands 2 and 5). Same class and subject with a different hand exist only with about 600 tokens; there the chance bound is 0.12 to 0.22 bit for H2, far above the remainder of 0.03 bit,  The head-token test (2026-11-23) rules out a separate stream of names: without the 713 paragraph starts the hapax share at 30,000 tokens stays practically the same (0.6764 vs 0.6765, 0.679 with random removal); of the gap to 0.645 this closes 0.3 %. Post hoc, not frozen: hapaxes pile up at both line edges and are scarce mid-line; the line middle alone (0.667) also stays above the highest natural text. The edge enrichment holds in Language A and B and for hand 1 and 2, backed by intervals (paragraph start 2.8 to 3.6 times, line start 1.3 to 1.4 times, line end 1.2 to 1.4 times against the shuffle). The line end is also enriched in Dante’s Commedia (rhyme), the line start is not; A comparison with 22 handwritten Middle High German prose texts (2026-11-26) shows: the pile-up at line start, line end and mid-line lies within their range and is therefore not specific to the manuscript; at the line end the prose reaches a median of 1.53 (words as written) and 1.63 (rejoined) vs 1.53 in the manuscript. At the line start this holds only narrowly, and with paragraph starts the manuscript would lie above; this control does not test the paragraph start. A fixed syllable code does not explain the hapax share for the tested texts (2026-11-29, pre-registered, 33 texts, one word per syllable): in all five tested parts of the manuscript the syllable texts stay below it (highest sample 0.57 to 0.62 against 0.64 to 0.71), while whole words of the same texts reach it in every part. The word-order structure is under OP18.so a hand test would not resolve it.',
+      problem: 'The manuscript has a hapax share of 0.669 and a Zipf α of 1.011 (34,000-token samples). No model of the comparison reaches both.',
     },
   },
   {
@@ -226,7 +292,8 @@ export const MANUSCRIPT_PROBLEMS = OPEN_PROBLEMS.filter((p) => p.scope !== 'hebr
 export const ARCHIVED_PROBLEMS = OPEN_PROBLEMS.filter((p) => p.scope === 'hebrew-model');
 
 /**
- * Title, problem and hypothesis in the requested locale.
+ * Title, problem and hypothesis in the requested locale (findings, open questions
+ * and method are resolved by resolveOpenProblem in $lib).
  * @param {OpenProblem} p
  * @param {'en'|'de'} locale
  * @returns {OpenProblem}

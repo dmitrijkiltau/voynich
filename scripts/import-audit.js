@@ -1259,20 +1259,27 @@ function updateOpenProblemInSrc(src, id, fields) {
   const lines = src.split('\n');
   const out = [];
   let inArray = false, collectingObj = false;
-  let objLines = [], objId = null, updated = false;
+  let objLines = [], objId = null;
+  const applied = [];
 
   const flushObj = () => {
     if (objId === id) {
+      // Entries with findings only take scalar updates here: writing their text
+      // fields would leave the findings and the English version out of step.
+      const structured = objLines.some(l => /^\s*findings:/.test(l));
       for (const [field, value] of Object.entries(fields)) {
-        const rx = new RegExp(`(\\s*${field}:\\s*)'[^']*'`);
-        if (rx.test(objLines.join('\n'))) {
-          objLines = objLines.map(l => l.replace(rx, (_, prefix) => {
-            const escVal = String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-            return `${prefix}'${escVal}'`;
-          }));
+        if (structured && ['title', 'problem', 'hypothesis'].includes(field)) {
+          console.warn(`⚠ open problem "${id}" has findings — "${field}" not imported, edit the entry by hand`);
+          continue;
         }
+        const rx = new RegExp(`(\\s*${field}:\\s*)'[^']*'`);
+        if (!rx.test(objLines.join('\n'))) continue;
+        objLines = objLines.map(l => l.replace(rx, (_, prefix) => {
+          const escVal = String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          return `${prefix}'${escVal}'`;
+        }));
+        applied.push(field);
       }
-      updated = true;
     }
     out.push(...objLines);
     objLines = []; objId = null; collectingObj = false;
@@ -1284,9 +1291,10 @@ function updateOpenProblemInSrc(src, id, fields) {
       if (/export const OPEN_PROBLEMS\s*=\s*\[/.test(line)) inArray = true;
       continue;
     }
-    if (line.trim() === '];') { inArray = false; out.push(line); continue; }
+    if (line.trim() === '];' && !collectingObj) { inArray = false; out.push(line); continue; }
 
-    if (!collectingObj && /^\s*\{\s*$/.test(line)) {
+    // Entry boundaries sit at two spaces; deeper braces belong to nested fields.
+    if (!collectingObj && /^ {2}\{\s*$/.test(line)) {
       collectingObj = true; objLines = [line]; objId = null;
       continue;
     }
@@ -1294,12 +1302,12 @@ function updateOpenProblemInSrc(src, id, fields) {
       objLines.push(line);
       const idMatch = line.match(/\bid:\s*'([^']+)'/);
       if (idMatch) objId = idMatch[1];
-      if (/^\s*\},\s*$/.test(line)) { flushObj(); }
+      if (/^ {2}\},\s*$/.test(line)) { flushObj(); }
       continue;
     }
     out.push(line);
   }
-  return { src: out.join('\n'), updated };
+  return { src: out.join('\n'), applied };
 }
 
 function applyOpenProblemBlocks({ results, newEntries }) {
@@ -1345,9 +1353,9 @@ function applyOpenProblemBlocks({ results, newEntries }) {
       warnings.push(`open problem "${target}" not found — skipping`);
       continue;
     }
-    const { src: newSrc, updated } = updateOpenProblemInSrc(src, target, values);
+    const { src: newSrc, applied } = updateOpenProblemInSrc(src, target, values);
     src = newSrc;
-    if (updated) updateResults.push({ id: target, fields: Object.keys(values) });
+    if (applied.length) updateResults.push({ id: target, fields: applied });
     else warnings.push(`Could not update "${target}" — no fields matched`);
   }
   for (const w of warnings) console.warn(`⚠ ${w}`);

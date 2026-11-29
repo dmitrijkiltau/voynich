@@ -206,6 +206,50 @@ unless explicitly requested.
 
 ---
 
+# Writing Rules
+
+For app text and documentation, in both locales.
+
+## One home per fact
+
+| Fact | Only home | Elsewhere |
+|---|---|---|
+| Design and method | `DESIGN.md` of the test package | nothing |
+| Full numbers and discussion | report (`*_befunde.md`) | nothing |
+| Verdict, key numbers, limits | `TEST_REGISTER` text and figures | register id or link |
+| What is known and open on a question | open problem | link |
+| What changed in a release | changelog, one line per change | nothing |
+| Work to do | `TODO.md` | nothing |
+
+A new result updates its homes. It never appends a paragraph to an existing text.
+
+## Style
+
+- The first sentence answers the heading or question.
+- One claim per sentence. No history ("first quantified in v9.9.7").
+- A number appears once per view. If a figure or table shows it, the prose does not.
+- Three or more parallel values go into a table or list.
+- No sentence about what a section is going to do.
+- App text: no em-dash, no internal tooling names.
+
+## Budgets (words per locale)
+
+Register question 20, register result 60, open problem 180 in total, section intro 40, note 40, API description 40, changelog line 20. `node scripts/count-words.js` lists what is over. Budgets warn, they do not fail.
+
+Text a reader needs only to judge a verdict goes into the optional `method` field (a closed disclosure), which has no budget.
+
+## What survives every shortening
+
+- Verdict and its direction.
+- The comparison that carries it (control or reference value).
+- Limits and "not tested".
+- Labels: post hoc, not pre-registered, narrow result, power not shown.
+- Placeholders such as `{{EDGE_MERGE_CANDIDATES}}`.
+
+No new numbers or claims, and rounding stays as it is. A number that only German reports hold stays in `method` if the verdict depends on it, otherwise it is dropped.
+
+---
+
 # Architecture
 
 ## Routes
@@ -507,7 +551,7 @@ Update:
   TEST_REGISTER
 ```
 
-Every new model is measured with the same six statistics as the manuscript (H1, H2, positional binding, Zipf α, hapax share, mean word length). Every new reading is compared against the control texts (Markov-2, Naibbe ciphertext). Add labels and test prose to the content file in both locales.
+Every new model is measured with the same six statistics as the manuscript (H1, H2, positional binding, Zipf α, hapax share, mean word length). Every new reading is compared against the control texts (Markov-2, Naibbe ciphertext). Add labels and test prose to the content file in both locales. A test entry has `title`, `question`, `result` and optionally `method` (see Writing Rules).
 
 Every registered test also shows figures on the validation page (`?check=tests`). Add its extraction function to `scripts/export-test-figures.js`, which reads the committed result files, and run in the repository root:
 
@@ -532,6 +576,8 @@ Update:
 ```js
   OPEN_PROBLEMS
 ```
+
+A manuscript entry has a short `problem`, a list of `findings` (each with the ids of its tests), a list of `open` questions and optionally `method`. A new result replaces or adds one finding. Entries not yet converted and all archived entries keep `problem` and `hypothesis`.
 
 `scope: 'manuscript'` entries appear in the system document, the validation page and `llms.txt`; they do not rest on the archived model (a variant that uses its tables is labelled as such, or moves to an archived entry); `scope: 'hebrew-model'` entries appear in the archive only.
 

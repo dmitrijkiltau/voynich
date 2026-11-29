@@ -5,6 +5,7 @@
 import { resolveOpenProblem } from './index.js';
 import { docChrome } from './components/sections/decipherment/doc.chrome.js';
 import { openProblemsContent } from './components/sections/validierung/open-problems.content.js';
+import { modelComparisonContent } from './components/sections/validierung/model-comparison.content.js';
 
 /** @param {string} html */
 export function stripHtml(html) {
@@ -27,15 +28,22 @@ export function tbl(headers, rows) {
 }
 
 /**
- * Open problems as Markdown entries: heading, severity and status, finding, working hypothesis.
+ * Open problems as Markdown entries: heading, severity and status, then either the
+ * findings with their tests and the open questions, or finding and working hypothesis.
+ * The method of a structured entry stays on the site.
  * @param {'en'|'de'} locale
  * @param {import('./components/sections/validierung/open-problems.data.js').OpenProblem[]} problems
  * @param {typeof resolveOpenProblem} [resolve] resolveModelProblem for the archived model's problems
  */
 export function problemEntries(locale, problems, resolve = resolveOpenProblem) {
   const L = docChrome(locale);
+  const C = openProblemsContent(locale);
   /** @type {{ severityShort: Record<string, string>, status: Record<string, string> }} */
-  const { severityShort, status } = openProblemsContent(locale);
+  const { severityShort, status } = C;
+  /** @type {Record<string, { title: string }>} */
+  const tests = modelComparisonContent(locale).tests;
+  /** @param {{ text: string, tests: string[] }} f */
+  const finding = (f) => `- ${f.text}${f.tests.length ? ` (${C.testsLabel} ${f.tests.map((id) => tests[id].title).join('; ')})` : ''}`;
   return problems.map(op => resolve(op, locale)).flatMap(p => [
     `### ${L.problemTitle(p.id, p.title)}`,
     '',
@@ -43,7 +51,9 @@ export function problemEntries(locale, problems, resolve = resolveOpenProblem) {
     '',
     p.problem,
     '',
-    `_${L.colWorkingHyp}: ${p.hypothesis}_`,
-    '',
+    ...(p.findings
+      ? [`**${C.findingsLabel}**`, '', ...p.findings.map(finding), '']
+      : [`_${L.colWorkingHyp}: ${p.hypothesis}_`, '']),
+    ...(p.open ? [`**${C.openLabel}**`, '', ...p.open.map((q) => `- ${q}`), ''] : []),
   ]);
 }

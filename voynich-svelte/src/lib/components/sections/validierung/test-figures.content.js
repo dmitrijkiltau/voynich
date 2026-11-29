@@ -12,6 +12,7 @@ export const TEST_FIGURES_CONTENT = {
     intro:
       'Jeder Test mit Frage, Messwerten und Ergebnis. Messwerte des Manuskripts sind rot, Vergleiche stehen daneben auf derselben Achse. Das Urteil bezieht sich auf das hebräische Lesemodell: „spricht dagegen“ oder „nicht entschieden“.',
     overviewTitle: 'Alle Tests in der Reihenfolge ihrer Durchführung',
+    methodLabel: 'Methode und Einschränkungen',
     headline: { tests: 'kontrollierte Tests', preregistered: 'davon vorregistriert', against: 'sprechen gegen das Lesemodell', undecided: 'nicht entschieden' },
     figureHint: 'Punkte zeigen Messwerte, waagerechte Balken Intervalle oder die Spanne wiederholter Läufe. Der Name eines Punkts erscheint beim Darüberfahren.',
     entities: {
@@ -101,6 +102,7 @@ export const TEST_FIGURES_CONTENT = {
     intro:
       'Each test with its question, measured values and result. Values of the manuscript are red, comparisons sit next to them on the same axis. The verdict refers to the Hebrew reading model: “counts against” or “undecided”.',
     overviewTitle: 'All tests in the order they were run',
+    methodLabel: 'Method and limits',
     headline: { tests: 'controlled tests', preregistered: 'of them pre-registered', against: 'count against the reading model', undecided: 'undecided' },
     figureHint: 'Dots show measured values, horizontal bars intervals or the span of repeated runs. Hover a dot to see its name.',
     entities: {

@@ -78,6 +78,7 @@
 				{#if test.hash} · <span title={M.hashLabel}>{M.hashLabel} {#each [test.hash].flat() as hash, h (hash)}{#if h > 0} · {/if}<code>{hash}…</code>{/each}</span>{/if}
 			</p>
 			<p class="ts-question">{T.question}</p>
+			<p class="ts-result">{T.result}</p>
 
 			{#each testFigures(test.id) as figure (figure.id)}
 				{@const F = C.figures[`${test.id}/${figure.id}`]}
@@ -96,7 +97,12 @@
 				{#if F.note}<p class="ref-note">{F.note}</p>{/if}
 			{/each}
 
-			<p class="ts-result">{T.result}</p>
+			{#if 'method' in T}
+				<details class="ts-method">
+					<summary class="disclosure">{C.methodLabel}</summary>
+					<p>{T.method}</p>
+				</details>
+			{/if}
 		</article>
 	{/each}
 
@@ -201,7 +207,9 @@
 	}
 
 	.ts-question {
+		margin-bottom: .5rem;
 		font-size: var(--text-sm);
+		color: var(--ink-f);
 	}
 
 	.ts-figure-title {
@@ -211,9 +219,17 @@
 
 	.ts-result {
 		margin-bottom: 0;
-		padding-top: .7rem;
-		border-top: 1px solid var(--parch-dk);
 		font-size: var(--text-sm);
 		line-height: 1.55;
+	}
+
+	.ts-method {
+		margin-top: .7rem;
+		padding-top: .7rem;
+		border-top: 1px solid var(--parch-dk);
+		font-size: var(--text-xs);
+		color: var(--ink-f);
+
+		& p { margin: .4rem 0 0; }
 	}
 </style>

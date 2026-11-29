@@ -97,6 +97,7 @@ export function getStats(locale) {
  * @param {import('./components/sections/validierung/open-problems.data.js').OpenProblem} problem
  * @param {'en'|'de'} locale
  * @param {Record<string, string | number>} [extra]
+ * @returns {import('./components/sections/validierung/open-problems.data.js').ResolvedOpenProblem}
  */
 export function resolveOpenProblem(problem, locale, extra = {}) {
   /** @type {Record<string, string | number>} */
@@ -104,5 +105,12 @@ export function resolveOpenProblem(problem, locale, extra = {}) {
   /** @param {string} text */
   const fill = (text) => Object.entries(values).reduce((out, [key, value]) => out.replaceAll(`{{${key}}}`, String(value)), text);
   const p = localizedProblem(problem, locale);
-  return { ...p, problem: fill(p.problem), hypothesis: fill(p.hypothesis) };
+  return {
+    ...p,
+    problem: fill(p.problem),
+    hypothesis: p.hypothesis && fill(p.hypothesis),
+    findings: p.findings?.map((f) => ({ text: fill(f[locale]), tests: f.tests ?? [] })),
+    open: p.open?.map((q) => fill(q[locale])),
+    method: p.method && fill(p.method[locale]),
+  };
 }
