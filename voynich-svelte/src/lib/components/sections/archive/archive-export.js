@@ -290,8 +290,8 @@ export function generateArchiveMarkdown(locale = 'de') {
     line(`- **${L.evaPrefix}:** ${r.eva}`);
     line(`- **${L.hebrewCol}:** ${r.heb}`);
     line(`- **${L.fnCol}:** ${r.fn}`);
-    line(`- **${L.exampleEva}:** ${r.ex_eva}`);
-    line(`- **${L.exampleHeb}:** ${r.ex_heb}`);
+    line(`- **${L.exampleEva}:** ${r.ex_eva || '—'}`);
+    line(`- **${L.exampleHeb}:** ${r.ex_heb || '—'}`);
     line(`- **${L.confidenceCol}:** ${r.confidenceStars}`);
     line();
   }

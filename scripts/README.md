@@ -35,7 +35,7 @@ The generator (`markdown-export.js`) uses Vite features (`$lib`, `import.meta.gl
 ```bash
   node scripts/freeze-model.js            # dry-run: counts and checksum
   node scripts/freeze-model.js --write    # write the snapshot
-  node scripts/freeze-model.js --verify   # exit 1 when the current model differs from the written snapshot
+  node scripts/freeze-model.js --verify   # exit 1 when the current model differs from the newest stored snapshot
 ```
 
 ## Normalisation control

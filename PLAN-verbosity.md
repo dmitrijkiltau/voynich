@@ -6,7 +6,6 @@ Status 2026-11-29, version 9.24.0. English pages are done (uncommitted); the arc
 
 | Item | State |
 |---|---|
-| Archive export | Two "undefined" per locale: prefix `k-` has no example. The page already prints "—" |
 | Archive export size | About 101,500 words (EN): lexicon 68,500, rules 16,000, rest 17,000 |
 | Other archived text | About 4,200 words per locale plus 9,100 outside a locale key (mostly German), 9 archived open problems (2,260 EN), 15 API endpoints (910) |
 
@@ -18,11 +17,8 @@ So the archive gets shorter through presentation and the prose around the data, 
 
 ## Steps
 
-Each step is one commit and leaves `npm run check` passing.
+Each step is one commit and leaves `npm run check` passing. Run `node scripts/freeze-model.js --verify` after every step.
 
-4. **Guard and fix.**
-   - `freeze-model.js --verify` compares with the newest stored snapshot (now it only looks for the current version). Run it after every step.
-   - Export prints "—" for a missing example.
 5. **Export.** Lexicon chapter as one table (EVA, Hebrew, gloss, stars, status) instead of a block per entry. Neighbor lists and other derived details stay on the lexicon pages. Target: export under 40,000 words.
 6. **Archived open problems.** Convert all nine to `problem`, `findings`, `open`, `method` (220 words each at most). Then remove the old `problem`/`hypothesis` shape from the data type, renderers, Markdown export and importer.
 7. **Archived pages and documents.** Intros and notes to budget, method in the closed disclosure:

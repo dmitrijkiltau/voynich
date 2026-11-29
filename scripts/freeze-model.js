@@ -16,10 +16,10 @@
  * Usage:
  *   node scripts/freeze-model.js          # dry-run: prints counts and checksum
  *   node scripts/freeze-model.js --write  # write the snapshot
- *   node scripts/freeze-model.js --verify # compare the current model with the written snapshot
+ *   node scripts/freeze-model.js --verify # compare the current model with the newest stored snapshot
  */
 
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, readdirSync } from 'fs';
 import { createHash } from 'crypto';
 import { resolve, dirname } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -104,16 +104,22 @@ console.log(`${WRITE ? '' : '[dry-run] '}model ${version}: ${Object.entries(snap
 console.log(`sha256 ${sha256}`);
 
 if (VERIFY) {
-  if (!existsSync(target)) { console.error(`No snapshot for ${version} at ${target}`); process.exit(1); }
-  const stored = JSON.parse(readFileSync(target, 'utf8'));
+  // Newest by version number (9.9.0 sorts before 9.15.0), not necessarily the current app version.
+  const newest = readdirSync(OUT)
+    .filter(f => /^voynich_model_snapshot_[\d.]+\.json$/.test(f))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+    .at(-1);
+  if (!newest) { console.error(`No snapshot in ${OUT}`); process.exit(1); }
+  const stored = JSON.parse(readFileSync(resolve(OUT, newest), 'utf8'));
+  const label = `${stored.version} (frozen ${stored.frozen})`;
   if (stored.sha256 !== sha256) {
-    console.error(`Model drifted from snapshot ${stored.frozen}: stored ${stored.sha256}, current ${sha256}`);
+    console.error(`Model drifted from snapshot ${label}: stored ${stored.sha256}, current ${sha256}`);
     process.exit(1);
   }
-  console.log(`Matches snapshot frozen ${stored.frozen}.`);
+  console.log(`Matches snapshot ${label}.`);
 } else if (WRITE) {
   writeFileSync(target, JSON.stringify(snapshot, null, 1) + '\n');
   console.log(`Written ${target}`);
 } else {
-  console.log('Run with --write to freeze, --verify to compare with the written snapshot.');
+  console.log('Run with --write to freeze, --verify to compare with the newest stored snapshot.');
 }
