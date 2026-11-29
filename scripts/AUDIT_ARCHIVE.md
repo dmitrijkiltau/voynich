@@ -394,27 +394,30 @@ Kennzahlen: OP5 → `/api/cut`; Einzeltoken-CUT → `cut.py` (Port des App-CUT, 
 `--app-sample` auch gleiche Stichprobe) · OP3 → `entropy_validation/op3_entropy_test.py` (Quelle der Zahlen im OP3-Text; `/api/entropy` nur als Gegenprobe) · OP1 → `/api/word-length` ·
 OP16 → `audit_tools/hapax_by_transcriptor.py` (je Layer, A/B getrennt, feste Tokenzahl) und `GET /api/hapax` bzw. `audit_tools/hapax_name_test.py` (Namenstest, gleiche Zahlen) · Kontrollwerte → `GET /api/zipf`.
 
-Status-Update (`TARGET` = OP-Nummer; Felder `status`, `problem`, `hypothesis`, nur geänderte):
+Format und Zeilen wie in `AUDIT.md`, Track E: ein kurzes `problem`, einzelne Befunde (`finding` mit `de` und
+`en`) und offene Fragen (`open_de`, `open_en`). `finding` verlangt die Ids registrierter Tests.
+
+Status-Update (`TARGET` = OP-Nummer; nur geänderte Zeilen):
 
 ```yaml
 TARGET: OP3
 ACTION: UPDATE
 ENTRIES:
 - status: teilweise offen
-  problem: Begründung des neuen Status
 ```
 
 Neues Open Problem — nur für einen eigenständigen Problemkomplex, der keinem bestehenden OP zuzuordnen ist
-(Pflichtfelder `id`, `title`, `problem`; optional `severity`, `hypothesis`, `status`):
+(Pflichtfelder `id`, `title`, `problem`; optional `title_en`, `problem_en`, `severity`, `status`):
 
 ```yaml
 TARGET: OPEN_PROBLEMS
 ENTRIES:
-- id: OP14
+- id: OP19
   title: Kurztitel
+  title_en: Short title
   severity: mittel
   problem: Beschreibung
-  hypothesis: Arbeitshypothese
+  problem_en: Description
   status: offen
 ```
 

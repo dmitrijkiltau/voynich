@@ -207,8 +207,8 @@ export const OPEN_PROBLEMS = [
         en: 'Phase 2 formalizes all 15 of the 60 rules that are suitable per token.',
       },
       {
-        de: 'Die Abdeckungslücke von 31 % ist ein Lexikon- und Generatorproblem und zählt nicht als Mehrdeutigkeit.',
-        en: 'The coverage gap of 31 % is a lexicon and generator problem and does not count as ambiguity.',
+        de: 'Der Lesartengenerator deckt {{CUT_COVERAGE}} % der Stichprobe ab. Die Lücke ist ein Lexikon- und Generatorproblem und zählt nicht als Mehrdeutigkeit.',
+        en: 'The interpretation generator covers {{CUT_COVERAGE}} % of the sample. The gap is a lexicon and generator problem and does not count as ambiguity.',
       },
     ],
     open: [
@@ -221,8 +221,8 @@ export const OPEN_PROBLEMS = [
         en: 'The remaining class needs a contextual CUT (phase 3) on ordered paragraph sequences.',
       },
       {
-        de: 'Offen sind die Abdeckungsquote des Lesartengenerators (60 %) und die ungeprüften Grenzfälle R44, R46 und R52a.',
-        en: 'Open are the coverage rate of the interpretation generator (60 %) and the untested borderline cases R44, R46 and R52a.',
+        de: 'Offen sind die Abdeckungslücke und die ungeprüften Grenzfälle R44, R46 und R52a.',
+        en: 'Open are the coverage gap and the untested borderline cases R44, R46 and R52a.',
       },
     ],
     method: {
@@ -602,37 +602,32 @@ export const OPEN_PROBLEMS = [
     title: 'Wortfolge innerhalb der Zeile',
     severity: 'hoch',
     status: 'offen',
-    problem: 'Die Wortfolge hat zwei messbare Anteile: Gleiche Wörter häufen sich örtlich, und benachbarte Wörter einer Zeile hängen voneinander ab. Kein getestetes Modell erzeugt beides vollständig.',
+    problem: 'Gleiche Wörter häufen sich örtlich, und benachbarte Wörter einer Zeile hängen voneinander ab. Kein getestetes Modell erzeugt beides vollständig.',
     findings: [
       {
         tests: ['word-codebook', 'page-repetition'],
-        de: 'Die direkten Wiederholungen erreicht kein fortlaufender natürlicher Text; mit einem Kapitel je Seite ist das Ergebnis gemischt.',
-        en: 'No continuous natural text reaches the immediate repeats; with one chapter per page the result is mixed.',
+        de: 'Natürlicher Text erreicht Seitenwortschatz, Nähe und Zeilenhäufung (diese v. a. durch formelhaftes Hebräisch, nachträglich), fortlaufender Text aber nie die direkten Wiederholungen; ein Kapitel je Seite: gemischt.',
+        en: 'Natural text reaches page vocabulary, nearness and line clustering (last mainly via formulaic Hebrew, post hoc); no continuous text reaches immediate repeats; chapter-per-page: mixed.',
       },
       {
         tests: ['scribal-lines', 'local-repetition'],
-        de: 'Die Häufung ist örtlich, sitzt meist auf Folio- und Abschnittsebene und ist nicht an die Zeile gebunden (teils nachträglich geprüft).',
-        en: 'The clustering is local, mostly at folio and section level, and not bound to the line (partly checked post hoc).',
-      },
-      {
-        tests: ['page-repetition'],
-        de: 'Natürlicher Text erreicht Seitenwortschatz, Nähe und Zeilenhäufung, diese vor allem durch formelhaftes Hebräisch (nachträglich).',
-        en: 'Natural text reaches page vocabulary, nearness and line clustering, the last mainly through formulaic Hebrew (post hoc).',
+        de: 'Die Häufung ist örtlich (Folio, Abschnitt), nicht zeilengebunden (teils nachträglich).',
+        en: 'The clustering is local (folio, section), not line-bound (partly post hoc).',
       },
       {
         tests: ['copy-mechanism', 'slot-dependency'],
-        de: 'Die Abhängigkeit läuft vom Wortende zum Anfang des nächsten Wortes; 55 bis 62 % der Wortfolge-Information überstehen das Mischen der Zeile.',
-        en: 'The dependence runs from the end of a word to the start of the next; 55 to 62 % of the word-order information survives shuffling the line.',
+        de: 'Abhängigkeit läuft vom Wortende zum nächsten Wortanfang; 55 bis 62 % der Wortfolge-Information überstehen Zeilenmischen.',
+        en: 'Dependence runs from word end to next start; 55 to 62 % of word-order information survives line shuffling.',
       },
       {
         tests: ['section-replication', 'replication-intervals'],
-        de: 'Wiederholungen und Wortfolge gelten in Sprache A, B, Hand 1 und 2. Der Anteil von y → q folgt dem Abschnitt.',
-        en: 'Repeats and word order hold in Language A, B, hand 1 and 2. The y → q share follows the section.',
+        de: 'Wiederholungen und Wortfolge gelten in Sprache A, B, Hand 1 und 2; y → q folgt dem Abschnitt.',
+        en: 'Repeats and word order hold in Language A, B, hands 1 and 2; y → q follows the section.',
       },
       {
         tests: ['replication-contrasts'],
-        de: 'Hinweis: In Sprache A und Hand 1 bleibt ein knapp belegter Rest der Wiederholungen jenseits des Zeilenwortvorrats (nachträglich entworfen, dieselben Daten).',
-        en: 'Hint: in Language A and hand 1 a narrowly backed remainder of the repeats goes beyond the line vocabulary (designed afterwards, same data).',
+        de: 'Hinweis: A und Hand 1 behalten einen knapp belegten Wiederholungsrest jenseits des Zeilenwortvorrats (nachträglich entworfen, dieselben Daten).',
+        en: 'Hint: A and hand 1 keep a narrowly backed repeat remainder beyond line vocabulary (designed afterwards, same data).',
       },
       {
         tests: ['word-codebook', 'copy-mechanism'],
@@ -641,40 +636,40 @@ export const OPEN_PROBLEMS = [
       },
       {
         tests: ['line-order-model', 'section-generator', 'local-repetition'],
-        de: 'Zeilenwortvorrat-Modell, am Manuskript gelernter Generator und geometrische Kopie lassen jeweils viel von der Wortfolge unerklärt.',
-        en: 'A line-vocabulary model, a generator learned from the manuscript and a geometric copy each leave much of the word order unexplained.',
+        de: 'Zeilenwortvorrat-Modell, Manuskript-Generator und geometrische Kopie lassen viel Wortfolge unerklärt.',
+        en: 'A line-vocabulary model, manuscript-trained generator and geometric copy leave much word order unexplained.',
       },
       {
         tests: ['page-repetition', 'syllable-code'],
-        de: 'Naibbe in veröffentlichter Form und ein Silbenkode mit einem Wort je Silbe verfehlen die direkten Wiederholungen (Silben in vier von fünf Teilen). Das gilt nicht für Chiffren allgemein.',
-        en: 'Naibbe as published and a one-word-per-syllable code miss the immediate repeats (syllables in four of five parts). This does not cover ciphers in general.',
+        de: 'Veröffentlichtes Naibbe und ein Ein-Wort-je-Silbe-Kode verfehlen direkte Wiederholungen (Silben: vier von fünf Teilen); nicht alle Chiffren.',
+        en: 'Published Naibbe and a one-word-per-syllable code miss immediate repeats (syllables: four of five parts); not all ciphers.',
       },
       {
-        de: 'Arbeitshypothese: Ein Modell braucht beide Anteile und eine Kopplung y → q je Abschnitt, nicht je Sprache oder Hand.',
-        en: 'Working hypothesis: a model needs both parts and a y → q coupling set by section, not by language or hand.',
+        de: 'Arbeitshypothese: Ein Modell braucht beide Anteile und y-→-q-Kopplung je Abschnitt, nicht Sprache oder Hand.',
+        en: 'Working hypothesis: a model needs both parts and section-level y → q coupling, not language or hand.',
       },
       {
-        de: 'Alle Befunde stammen aus einem Textstrom; nachträgliche Auswertungen sind nicht eingefroren und ohne Korrektur für Mehrfachvergleiche.',
-        en: 'All findings come from one text stream; post-hoc analyses are not frozen and not corrected for multiple comparisons.',
+        de: 'Grenzen: ein Textstrom; Nachträgliches nicht eingefroren, ohne Mehrfachvergleichskorrektur.',
+        en: 'Limits: one text stream; post-hoc analyses unfrozen, uncorrected for multiple comparisons.',
       },
     ],
     open: [
       {
-        de: 'Was erklärt den Rest der Wortfolge: ein Kode unterhalb der Wortebene mit mehreren Formen oder länger festgehaltener Tabellenwahl, ein besser angepasstes Modell oder eine Schreibregel?',
-        en: 'What explains the rest of the word order: a code below word level with several forms or a longer-held table choice, a better-fitted model, or a scribal rule?',
+        de: 'Was erklärt die übrige Wortfolge: ein Subwort-Kode (mehrere Formen, länger gehaltene Tabellen), ein besser angepasstes Modell oder eine Schreibregel?',
+        en: 'What explains the remaining word order: a sub-word code (several forms, longer-held tables), a better-fitted model or a scribal rule?',
       },
       {
-        de: 'Warum haben Folios eigenen Wortschatz, und woraus entsteht der Nahüberschuss?',
-        en: 'Why do folios have a vocabulary of their own, and what produces the short-range excess?',
+        de: 'Woraus entstehen Folio-Wortschatz und Nahüberschuss?',
+        en: 'What produces folio vocabulary and the short-range excess?',
       },
       {
-        de: 'Ist die schwächere Kopplung in Sprache A ein kleiner Sprachunterschied? Bei 3.400 Tokens je Gruppe nicht ausgeschlossen.',
-        en: 'Is the weaker coupling in Language A a small language difference? Not excluded at 3,400 tokens per group.',
+        de: 'Ist schwächere Kopplung in A ein kleiner Sprachunterschied? Bei 3.400 Tokens je Gruppe nicht ausgeschlossen.',
+        en: 'Is A’s weaker coupling a small language difference? Not excluded at 3,400 tokens per group.',
       },
     ],
     en: {
       title: 'Word order within the line',
-      problem: 'The word order has two measurable parts: identical words cluster locally, and neighbouring words in a line depend on each other. No tested model produces both in full.',
+      problem: 'Identical words cluster locally; neighbouring words in a line depend on each other. No tested model produces both in full.',
     },
   },
 ];
