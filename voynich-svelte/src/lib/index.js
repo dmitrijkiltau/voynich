@@ -34,20 +34,36 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Neuer Test Silbenkode: Steht jedes Manuskriptwort für eine Silbe eines natürlichen Textes? Keiner von 33 Texten erreicht alle sechs Werte in auch nur einem von fünf Teilen',
-      en: 'New syllable code test: does each manuscript word stand for one syllable of a natural text? None of 33 texts reaches all six values in even one of five parts',
+      de: 'Offene Probleme am Manuskript neu gefasst: kurze Befunde mit Links zu den Tests, offene Fragen, Methode eingeklappt',
+      en: 'Open problems about the manuscript rewritten: short findings linked to their tests, open questions, method collapsed',
     },
     {
-      de: 'Derselbe Test: Der Hapax-Anteil bleibt für Silbentexte in allen fünf Teilen außer Reichweite, die direkte Wiederholung in vier',
-      en: 'Same test: for syllable texts the hapax share stays out of reach in all five parts, immediate repetition in four',
+      de: 'Kontrollierte Tests: kürzere Texte, Ergebnis über den Grafiken, Methode und Einschränkungen eingeklappt',
+      en: 'Controlled tests: shorter texts, result above the figures, method and limits collapsed',
     },
     {
-      de: 'Kontrollierte Tests: zwei neue Grafiken zum Silbenkode, Hapax-Anteil und direkte Wiederholung',
-      en: 'Controlled tests: two new figures on the syllable code, hapax share and immediate repetition',
+      de: 'Prüfungen und Modellvergleich: kurze Einleitungen und Befunde, Methode eingeklappt',
+      en: 'Checks and model comparison: short introductions and findings, method collapsed',
     },
     {
-      de: 'Offene Probleme OP16 (Hapax-Anteil und Zipf α) und OP18 (Wortfolge innerhalb der Zeile) um diese Ergebnisse ergänzt',
-      en: 'Open problems OP16 (hapax share and Zipf α) and OP18 (word order within the line) updated with these results',
+      de: 'Startseite und llms.txt gekürzt, Wiederholungen entfernt',
+      en: 'Home page and llms.txt shortened, repetitions removed',
+    },
+    {
+      de: 'Systemdokument gekürzt: Es übernimmt zwei Befunde des Modellvergleichs und die Kurzform der offenen Probleme',
+      en: 'System document shortened: it quotes two model comparison findings and the short form of open problems',
+    },
+    {
+      de: 'API-Dokumentation: kurze Beschreibungen, Tabellen der Response-Felder, Links zu den Prüfungen, aktualisierte Beispiele',
+      en: 'API reference: short descriptions, response field tables, links to the checks, updated examples',
+    },
+    {
+      de: 'Die deutsche API-Markdown-Fassung listet archivierte Endpunkte jetzt wie die englische nur kurz',
+      en: 'The German API Markdown now lists archived endpoints only briefly, like the English one',
+    },
+    {
+      de: 'In OP16 behoben: ein abgebrochener Satz und eine englische Fassung, die Hapaxe als Zeichen beschrieb',
+      en: 'Fixed in OP16: a broken sentence and an English text that defined hapaxes as characters',
     },
   ],
   date: dateLabel('de'),

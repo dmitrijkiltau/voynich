@@ -1,10 +1,6 @@
 # Plan: shorter, denser text
 
-Status 2026-11-29. Site texts and developer docs are shortened (the developer docs uncommitted). Writing rules and budgets are in `AGENTS.md`; `node scripts/count-words.js` lists what is over.
-
-## Remaining
-
-**Release.** Check the site in the browser in both locales. Then bump the version, add one-line changelog entries and run `node scripts/export-test-figures.js --write` and `node scripts/export-system.js --write`.
+Status 2026-11-29. Released as 9.24.0 (uncommitted). Writing rules and budgets are in `AGENTS.md`; `node scripts/count-words.js` lists what is over.
 
 ## Later
 
