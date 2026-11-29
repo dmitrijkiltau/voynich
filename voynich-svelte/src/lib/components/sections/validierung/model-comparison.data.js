@@ -5,14 +5,15 @@
 // and of 14.11.2026 (complete, reversible Hebrew codes), 15.11.2026 (equal-size comparison with natural texts)
 // and 23. to 26.11.2026 (head tokens, word codebook, copy mechanisms, word-order structure within the line,
 // valid intervals for the replication, its line part and remainder, and a generator without plaintext
-// with edge mechanisms, the line measures against handwritten prose, copy models for the local repetition, and a coupling test of images and text);
-// not derivable from the folio data, hence stored as data constants. Labels
-// and prose live in model-comparison.content.js.
+// with edge mechanisms, the line measures against handwritten prose, copy models for the local repetition,
+// and a coupling test of images and text), and 28. and 29.11.2026 (repetition per page, syllables as
+// manuscript words); not derivable from the folio data, hence stored as data constants. Labels and prose
+// live in model-comparison.content.js.
 
 /**
  * @typedef {'h1'|'h2'|'posMI'|'alpha'|'hapax'|'meanLen'} MetricId
  * @typedef {'manuscript'|'cipher'|'mapping'|'plaintext'|'control'} ModelFamily
- * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'section-generator'|'edge-generator'|'scribal-lines'|'local-repetition'|'image-coupling'|'page-repetition'|'reference'} TestId
+ * @typedef {'encoding'|'method-step1'|'blind-coherence'|'naibbe-hebrew'|'naibbe-genesis'|'reversible-code'|'reversible-code-2'|'mechanism-test'|'equal-size'|'language-split'|'head-removal'|'word-codebook'|'copy-mechanism'|'slot-dependency'|'line-order-model'|'section-replication'|'replication-intervals'|'replication-contrasts'|'section-generator'|'edge-generator'|'scribal-lines'|'local-repetition'|'image-coupling'|'page-repetition'|'syllable-code'|'reference'} TestId
  *
  * @typedef {Object} ModelRow
  * @property {string} id
@@ -117,6 +118,7 @@ export const TEST_REGISTER = [
 	{ id: 'local-repetition', date: '2026-11-26', preregistered: true, hash: 'c91b5f09', verdict: 'undecided' },
 	{ id: 'image-coupling', date: '2026-11-28', preregistered: true, hash: '41383024', verdict: 'undecided' },
 	{ id: 'page-repetition', date: '2026-11-28', preregistered: true, hash: '38b4c092', verdict: 'undecided' },
+	{ id: 'syllable-code', date: '2026-11-29', preregistered: true, hash: 'e861fa52', verdict: 'undecided' },
 ];
 
 /** Research-state counts shared by the stats bar and the default page footer. */

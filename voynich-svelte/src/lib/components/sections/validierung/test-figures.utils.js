@@ -47,6 +47,9 @@ export const ENTITY_COLORS = {
 	G: 'var(--chart-medieval)',
 	prose: 'var(--chart-wlc)',
 	chapters: 'var(--chart-medieval)',
+	syllable: 'var(--chart-medieval)',
+	syllablePos: 'var(--chart-mishnah)',
+	words: 'var(--chart-wlc)',
 };
 
 /** Series of a model-comparison row, by its family. */

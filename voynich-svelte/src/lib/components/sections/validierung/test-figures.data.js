@@ -259,4 +259,20 @@ export const TEST_FIGURES = {
 			{"id":"herbal-b","points":[{"entity":"prose","value":1.69803},{"entity":"chapters","value":1.6559},{"entity":"cipher","value":1.11045,"measure":"outline"},{"entity":"voynich","value":1.14765,"lo":1.06023,"hi":1.23507}]},
 		] },
 	],
+	'syllable-code': [
+		{ ...{"id":"hapax","step":0.1,"digits":3}, rows: [
+			{"id":"herbal-a","points":[{"entity":"syllable","value":0.560121},{"entity":"syllablePos","value":0.572629},{"entity":"words","value":0.780308},{"entity":"voynich","value":0.6886}]},
+			{"id":"text-b","points":[{"entity":"syllable","value":0.56964},{"entity":"syllablePos","value":0.582329},{"entity":"words","value":0.7835},{"entity":"voynich","value":0.678852}]},
+			{"id":"bio-b","points":[{"entity":"syllable","value":0.570608},{"entity":"syllablePos","value":0.586667},{"entity":"words","value":0.785079},{"entity":"voynich","value":0.641102}]},
+			{"id":"nosection-b","points":[{"entity":"syllable","value":0.586792},{"entity":"syllablePos","value":0.60339},{"entity":"words","value":0.795996},{"entity":"voynich","value":0.678751}]},
+			{"id":"herbal-b","points":[{"entity":"syllable","value":0.608362},{"entity":"syllablePos","value":0.622131},{"entity":"words","value":0.811175},{"entity":"voynich","value":0.705615}]},
+		] },
+		{ ...{"id":"rep","step":0.5,"digits":2,"marker":1}, rows: [
+			{"id":"herbal-a","points":[{"entity":"syllable","value":1.20922},{"entity":"syllablePos","value":0.572537},{"entity":"words","value":1.87861},{"entity":"voynich","value":1.98264,"lo":1.49244,"hi":2.47284}]},
+			{"id":"text-b","points":[{"entity":"syllable","value":1.27263},{"entity":"syllablePos","value":0.653511},{"entity":"words","value":1.88358},{"entity":"voynich","value":2.608,"lo":1.9086,"hi":3.30739}]},
+			{"id":"bio-b","points":[{"entity":"syllable","value":1.22258},{"entity":"syllablePos","value":0.702914},{"entity":"words","value":2.02368},{"entity":"voynich","value":1.78896,"lo":1.48894,"hi":2.08898}]},
+			{"id":"nosection-b","points":[{"entity":"syllable","value":1.27912},{"entity":"syllablePos","value":0.838388},{"entity":"words","value":2.1593},{"entity":"voynich","value":2.62636,"lo":1.97348,"hi":3.27924}]},
+			{"id":"herbal-b","points":[{"entity":"syllable","value":1.21192},{"entity":"syllablePos","value":1.21615},{"entity":"words","value":2.73439},{"entity":"voynich","value":1.71934,"lo":1.19806,"hi":2.24061}]},
+		] },
+	],
 };

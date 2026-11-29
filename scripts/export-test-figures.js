@@ -254,11 +254,13 @@ function imageCoupling() {
   ];
 }
 
+/** Row id of each manuscript part used by the page repetition and syllable code tests. */
+const PART_ROWS = {
+  'herbal/A': 'herbal-a', 'text/B': 'text-b', 'biological/B': 'bio-b', 'unlabelled/B': 'nosection-b', 'herbal/B': 'herbal-b',
+};
+
 function pageRepetition() {
   const { parts } = load('page_repetition_test/result.json');
-  const ids = {
-    'herbal/A': 'herbal-a', 'text/B': 'text-b', 'biological/B': 'bio-b', 'unlabelled/B': 'nosection-b', 'herbal/B': 'herbal-b',
-  };
   const groups = [['prose', ['A']], ['chapters', ['B']], ['cipher', ['C1', 'C2']]];
   const mark = (entity) => (entity === 'cipher' ? { measure: 'outline' } : {});
   const median = (values) => {
@@ -267,12 +269,12 @@ function pageRepetition() {
   };
   const samples = (part, arms, key) => arms.flatMap((a) => part.arms[a].samples.map((x) => x[key]));
   const distance = figure('distance', 0.5, 2, ['d1', 'd2', 'd3_5', 'd6_10', 'd11_20'].map((key) => row(key,
-    Object.entries(ids).flatMap(([name, id]) => [
+    Object.entries(PART_ROWS).flatMap(([name, id]) => [
       ...groups.map(([entity, arms]) => point(entity, median(samples(parts[name], arms, key)), mark(entity))),
       point('voynich', parts[name].manuscript[key], { name: id }),
     ]))), { marker: 1 });
   // the frozen rule compares the manuscript with the highest sample of an arm
-  const highest = (key, step) => figure(key, step, 2, Object.entries(ids).map(([name, id]) => {
+  const highest = (key, step) => figure(key, step, 2, Object.entries(PART_ROWS).map(([name, id]) => {
     const { point: value, lo, hi } = parts[name].intervals[key];
     return row(id, [
       ...groups.map(([entity, arms]) => point(entity, Math.max(...samples(parts[name], arms, key)), mark(entity))),
@@ -280,6 +282,23 @@ function pageRepetition() {
     ]);
   }), { marker: 1 });
   return [distance, highest('rep', 0.5), highest('line', 2), highest('page', 1), highest('near', 0.5)];
+}
+
+function syllableCode() {
+  const { parts } = load('syllable_code_test/result.json');
+  const codes = [['syllable', 'S1'], ['syllablePos', 'S2'], ['words', 'W']];
+  // the frozen rule compares the manuscript with the highest sample of any text under a code
+  const highest = (part, code, key) => Math.max(...Object.entries(part.combinations)
+    .filter(([id]) => id.split('/')[1] === code)
+    .map(([, c]) => c.measures[key].max));
+  const plot = (key, step, digits, extra) => figure(key, step, digits, Object.entries(PART_ROWS).map(([name, id]) => {
+    const { point: value, lo, hi } = parts[name].manuscript[key];
+    return row(id, [
+      ...codes.map(([entity, code]) => point(entity, highest(parts[name], code, key))),
+      point('voynich', value, { lo, hi }),
+    ]);
+  }), extra);
+  return [plot('hapax', 0.1, 3), plot('rep', 0.5, 2, { marker: 1 })];
 }
 
 const FIGURES = {
@@ -300,6 +319,7 @@ const FIGURES = {
   'local-repetition': localRepetition(),
   'image-coupling': imageCoupling(),
   'page-repetition': pageRepetition(),
+  'syllable-code': syllableCode(),
 };
 
 /** One figure row per line keeps the generated file readable and diffs small. */

@@ -19,6 +19,7 @@ export const TEST_FIGURES_CONTENT = {
       line: 'Anteil des Zeilenwortvorrats', rest: 'Rest darüber hinaus', synthetic: 'synthetischer Text (95 %)', shuffle: 'gemischt (95 %)',
       E0: 'E0: ohne Randmechanismus', E1: 'E1: Glyphen-Schicht', E2: 'E2: eigene Wortquelle', F: 'F: Folio gemischt', G: 'G: geometrische Kopie',
       prose: 'fortlaufender Text', chapters: 'ein Kapitel je Seite',
+      syllable: 'Silben', syllablePos: 'Silben mit Stellung im Wort', words: 'ganze Wörter',
     },
     measures: { cutConfident: 'sichere Lesungen', lexiconHit: 'Lexikontreffer', g3: 'verschiedene Wortpaare (G3)', g4: 'Information aus dem Vorgängerwort (G4)', outline: 'offener Punkt: Naibbe-Chiffre' },
     rows: {
@@ -89,6 +90,8 @@ export const TEST_FIGURES_CONTENT = {
       'page-repetition/line': { title: 'Häufung gleicher Wörter in Zeilen (höchste Probe)', axis: 'Verhältnis zum Zufall' },
       'page-repetition/page': { title: 'Wortschatz der Seite (höchste Probe)', axis: 'Verhältnis zum Zufall' },
       'page-repetition/near': { title: 'Nähe im Abstand 2 bis 20 (höchste Probe)', axis: 'Verhältnis zum Mischen innerhalb der Seite', note: 'Das Manuskript liegt hier in allen Teilen unter dem Median der fortlaufenden Texte.' },
+      'syllable-code/hapax': { title: 'Hapax-Anteil', axis: 'Anteil einmal vorkommender Typen', note: 'Die Vergleichspunkte sind die höchste Probe jeder Kodierung. Ganze Wörter dienen nur dem Vergleich.' },
+      'syllable-code/rep': { title: 'Direkte Wiederholung', axis: 'Verhältnis zum Zufall', note: 'Der Balken ist das 95-%-Intervall des Manuskripts, die Vergleichspunkte sind die höchste Probe.' },
       'image-coupling/r': { title: 'Zusammenhang zwischen Farbe und Wortschatz', axis: 'Korrelation r' },
       'image-coupling/power': { title: 'Empfindlichkeit: eingebaute Verbindungen', axis: 'in % der Läufe erkannt' },
     }),
@@ -105,6 +108,7 @@ export const TEST_FIGURES_CONTENT = {
       line: 'share of the line vocabulary', rest: 'remainder beyond it', synthetic: 'synthetic text (95 %)', shuffle: 'shuffled (95 %)',
       E0: 'E0: no edge mechanism', E1: 'E1: glyph layer', E2: 'E2: separate word source', F: 'F: folio shuffled', G: 'G: geometric copy',
       prose: 'continuous text', chapters: 'one chapter per page',
+      syllable: 'syllables', syllablePos: 'syllables with word position', words: 'whole words',
     },
     measures: { cutConfident: 'confident readings', lexiconHit: 'lexicon hits', g3: 'distinct word pairs (G3)', g4: 'information from the previous word (G4)', outline: 'open dot: Naibbe cipher' },
     rows: {
@@ -175,6 +179,8 @@ export const TEST_FIGURES_CONTENT = {
       'page-repetition/line': { title: 'Clustering of identical words in lines (highest sample)', axis: 'ratio to chance' },
       'page-repetition/page': { title: 'Vocabulary of the page (highest sample)', axis: 'ratio to chance' },
       'page-repetition/near': { title: 'Nearness at distance 2 to 20 (highest sample)', axis: 'ratio to shuffling within the page', note: 'Here the manuscript lies below the median of the continuous texts in every part.' },
+      'syllable-code/hapax': { title: 'Hapax share', axis: 'share of types occurring once', note: 'The comparison dots are the highest sample of each coding. Whole words serve for comparison only.' },
+      'syllable-code/rep': { title: 'Immediate repetition', axis: 'ratio to chance', note: 'The bar is the 95 % interval of the manuscript, the comparison dots are the highest sample.' },
       'image-coupling/r': { title: 'Link between paint and vocabulary', axis: 'correlation r' },
       'image-coupling/power': { title: 'Sensitivity: planted links', axis: 'detected in % of runs' },
     }),
