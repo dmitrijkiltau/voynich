@@ -11,7 +11,7 @@ const OPEN = TOTAL - AGAINST;
  */
 export const ARCHIVE_CONTENT = {
   de: {
-    lead: 'Das hebräische Lesemodell ist archiviert. Seine Lesungen unterscheiden das Manuskript nicht von sinnfreien Kontrolltexten, und auch ein vollständiges, umkehrbares Kodierverfahren bildet die Statistik des Manuskripts nicht nach. Die Bausteine (Übersetzer, Methodik, Lexikon, Grammatik) bleiben als Dokumentation erhalten, werden nicht weiterentwickelt und sind kein Beleg für eine Entzifferung.',
+    lead: 'Das hebräische Lesemodell ist archiviert. Seine Lesungen unterscheiden das Manuskript nicht von sinnfreien Kontrolltexten; auch ein vollständiges, umkehrbares Kodierverfahren bildet dessen Statistik nicht nach. Die Bausteine bleiben Dokumentation und sind kein Beleg für eine Entzifferung.',
     cards: [
       { title: 'Übersetzer', desc: 'EVA-Text mit dem Lexikon und den Grammatikregeln Wort für Wort ins Hebräisch-Aramäische übertragen.', href: linkFor('de', '/uebersetzer'), linkLabel: '→ Übersetzer öffnen' },
       { title: 'Methodik und Zeichenmapping', desc: 'Konfidenzskala, Anker-Folios, Wortklassen, Randsterne und die vollständige Zuordnung von EVA zu Hebräisch-Aramäisch.', href: linkFor('de', '/methodik'), linkLabel: '→ Methodik öffnen' },
@@ -21,7 +21,7 @@ export const ARCHIVE_CONTENT = {
       { title: 'Systemdokument', desc: 'Das Modell in einem Dokument: Zeichenzuordnung, Lexikon, Grammatik, Rückwärtstest und Probleme des Modells.', href: linkFor('de', '/archive/system'), linkLabel: '→ Systemdokument öffnen', mdHref: linkFor('de', '/archive/system.md'), mdLabel: '→ Als Markdown' },
     ],
     whyTitle: 'Warum archiviert',
-    why: `${AGAINST} von ${TOTAL} kontrollierten Tests sprechen gegen das Modell, die übrigen ${OPEN} unterscheiden das Modell nicht von den Kontrollen. Zwei vollständige, umkehrbare Kodierverfahren aus den eigenen Tabellen des Modells schneiden schlechter ab als die Naibbe-Chiffre. Auf Wort- und Satzebene werden Markov-Text und Chiffretext fast so oft „gelesen“ wie das Manuskript.`,
+    why: `${AGAINST} von ${TOTAL} kontrollierten Tests sprechen gegen das Modell, ${OPEN} unterscheiden es nicht von den Kontrollen. Zwei umkehrbare Kodierverfahren aus seinen Tabellen schneiden schlechter ab als Naibbe. Markov-Text und Chiffretext werden fast so oft „gelesen“.`,
     whyLink: linkFor('de', '/validierung?check=model-comparison'),
     whyLinkLabel: '→ Modellvergleich und Testregister',
     notice: {
@@ -34,7 +34,7 @@ export const ARCHIVE_CONTENT = {
     },
   },
   en: {
-    lead: 'The Hebrew reading model is archived. Its readings do not tell the manuscript apart from meaningless control texts, and even a complete, reversible encoding procedure does not reproduce the manuscript’s statistics. The components (translator, methodology, lexicon, grammar) remain as documentation, are no longer developed and are no evidence of a decipherment.',
+    lead: 'The Hebrew reading model is archived. Its readings do not tell the manuscript from meaningless controls, and a complete, reversible encoding does not reproduce its statistics. Its components remain as documentation and are no evidence of a decipherment.',
     cards: [
       { title: 'Translator', desc: 'Renders EVA text word by word into Hebrew-Aramaic with the lexicon and the grammar rules.', href: linkFor('en', '/translator'), linkLabel: '→ Open translator' },
       { title: 'Methodology and character mapping', desc: 'Confidence scale, anchor folios, word classes, margin stars and the full mapping from EVA to Hebrew-Aramaic.', href: linkFor('en', '/methodology'), linkLabel: '→ Open methodology' },
@@ -44,7 +44,7 @@ export const ARCHIVE_CONTENT = {
       { title: 'System document', desc: 'The model in one document: character mapping, lexicon, grammar, backwards test and the model’s problems.', href: linkFor('en', '/archive/system'), linkLabel: '→ Open system document', mdHref: linkFor('en', '/archive/system.md'), mdLabel: '→ As Markdown' },
     ],
     whyTitle: 'Why archived',
-    why: `${AGAINST} of ${TOTAL} controlled tests count against the model, the other ${OPEN} do not distinguish the model from the controls. Two complete, reversible encoding procedures built from the model’s own tables do worse than the Naibbe cipher. At word and sentence level, Markov text and ciphertext are “read” almost as often as the manuscript.`,
+    why: `${AGAINST} of ${TOTAL} controlled tests count against the model, ${OPEN} do not distinguish it from the controls. Two reversible codes from its own tables do worse than Naibbe. Markov text and ciphertext are “read” almost as often.`,
     whyLink: linkFor('en', '/validation?check=model-comparison'),
     whyLinkLabel: '→ Model comparison and test register',
     notice: {

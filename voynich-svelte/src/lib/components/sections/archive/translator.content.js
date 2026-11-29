@@ -7,10 +7,10 @@ import { linkFor } from '$lib/i18n/link.js';
 export const TRANSLATOR_CONTENT = {
   de: {
     title: 'Übersetzungstool',
-    intro: 'EVA-Text in das Eingabefeld eingeben (Wörter durch Leerzeichen oder · getrennt; neue Zeile = neue Phrase, = markiert ein Absatzende). Das Tool durchsucht das bestätigte <a href="' + linkFor('de', '/lexikon') + '">Lexikon</a>, erkennt Präfixe und zeigt Hebräisch, Wort-für-Wort-Analyse und deutsche Bedeutung an. Unbekannte Wörter werden als solche markiert.',
+    intro: 'EVA-Text eingeben (Wörter durch Leerzeichen oder ·; neue Zeile = neue Phrase, = beendet den Absatz). Das Tool zeigt Hebräisch, Wort-für-Wort-Analyse und Bedeutung aus dem <a href="' + linkFor('de', '/lexikon') + '">Lexikon</a>; Unbekanntes wird markiert.',
     methodNote: {
       title: 'Hinweis zur Methodik',
-      text: (/** @type {string} */ lexicon) => `Das Tool arbeitet auf dem bestätigten <a href="${linkFor('de', '/lexikon')}">Lexikon</a> (${lexicon} Einträge, ★★★ oder höher). Komplexe Komposita und unbekannte Wörter werden als „unbekannt“ markiert. Die Ausgabe ist eine <em>Hypothese</em>, keine fertige Übersetzung. Dieselbe Pipeline „liest“ sinnfreien Markov-Text und lateinischen Chiffretext fast genauso oft wie das Manuskript, siehe <a href="${linkFor('de', '/validierung?check=model-comparison')}">Modellvergleich</a>.`,
+      text: (/** @type {string} */ lexicon) => `Grundlage ist das bestätigte <a href="${linkFor('de', '/lexikon')}">Lexikon</a> (${lexicon} Einträge, ★★★ oder höher). Die Ausgabe ist eine <em>Hypothese</em>: Sinnfreier Markov-Text und Chiffretext werden fast genauso oft „gelesen“ (<a href="${linkFor('de', '/validierung?check=model-comparison')}">Modellvergleich</a>).`,
     },
     inputPlaceholder: "z.B.  daiin · shedy · sar · al · dam\n→ neue Zeile = neue Phrase",
     coverageLabel:    'erkannte Tokens',
@@ -68,10 +68,10 @@ export const TRANSLATOR_CONTENT = {
   },
   en: {
     title: 'Translation tool',
-    intro: 'Enter EVA text into the input field (words separated by spaces or ·; a new line = a new phrase, = marks a paragraph end). The tool searches the confirmed <a href="' + linkFor('en', '/lexicon') + '">lexicon</a>, recognizes prefixes, and shows Hebrew, a word-by-word analysis, and the German meaning. Unknown words are marked as such.',
+    intro: 'Enter EVA text (words separated by spaces or ·; new line = new phrase, = ends a paragraph). The tool shows Hebrew, a word-by-word analysis and the German meaning from the <a href="' + linkFor('en', '/lexicon') + '">lexicon</a>; unknown words are marked.',
     methodNote: {
       title: 'Note on methodology',
-      text: (/** @type {string} */ lexicon) => `The tool works on the confirmed <a href="${linkFor('en', '/lexicon')}">lexicon</a> (${lexicon} entries, ★★★ or higher). Complex compounds and unknown words are marked as \u201Cunknown\u201D. The output is a <em>hypothesis</em>, not a finished translation. The same pipeline \u201Creads\u201D meaningless Markov text and Latin ciphertext almost as often as the manuscript, see the <a href="${linkFor('en', '/validation?check=model-comparison')}">model comparison</a>.`,
+      text: (/** @type {string} */ lexicon) => `Based on the confirmed <a href="${linkFor('en', '/lexicon')}">lexicon</a> (${lexicon} entries, ★★★ or higher). The output is a <em>hypothesis</em>: meaningless Markov text and Latin ciphertext are “read” almost as often (<a href="${linkFor('en', '/validation?check=model-comparison')}">model comparison</a>).`,
     },
     inputPlaceholder: "e.g.  daiin · shedy · sar · al · dam\n→ new line = new phrase",
     coverageLabel:    'recognized tokens',

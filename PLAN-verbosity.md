@@ -19,11 +19,6 @@ So the archive gets shorter through presentation and the prose around the data, 
 
 Each step is one commit and leaves `npm run check` passing. Run `node scripts/freeze-model.js --verify` after every step.
 
-7. **Archived pages and documents.** Intros and notes to budget, method in the closed disclosure:
-   - tests: CUT, gibberish, backtest
-   - translator, archive overview, summary, references
-   - grammar, methodology, language comparison, margin stars, word classes
-   - chapter introductions of the two archived documents
 9. **Counter.** `count-words.js` applies the budgets to the archived files too, except the frozen data.
 
 ### Release

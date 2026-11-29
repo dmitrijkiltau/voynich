@@ -340,6 +340,7 @@
 			title={C.phase2.title}
 			coverageLabel={C.phase2.coverageLabel(coverage.rulesFormalized, coverage.rulesTotal)}
 			noteHtml={C.phaseNoteHtml(`${coverage.rulesFormalized.length}/${coverage.rulesTotal}`)}
+			method={C.phaseMethod}
 		>
 			{#if generativeResult}
 				<div class="protocol-body">
@@ -428,6 +429,7 @@
 			title={C.phase2b.title}
 			coverageLabel={C.phase2b.coverageLabel(SEQUENTIAL_FORMALIZED_RULES, RULES.length)}
 			noteHtml={C.phase2b.noteHtml}
+			method={C.phase2b.method}
 		>
 			{#if sequentialResult}
 				<div class="protocol-body">

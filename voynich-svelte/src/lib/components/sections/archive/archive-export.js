@@ -695,7 +695,7 @@ export function generateArchiveValidationMarkdown(locale = 'de') {
   // ── I. Rückwärtstest ──────────────────────────────────────────
   h(2, `I. ${L.backtestTitle}`);
   line();
-  line(L.backtestDescription(MODEL_STATS.backtestTotal));
+  line(L.backtestIntro(MODEL_STATS.backtestTotal));
   line();
   s.push(tbl([L.colCategory, L.colResult], deriveBacktestStats(TESTED, BACKTEST_STATS, locale).statRows.map(st => [st.label, st.num])));
   line();

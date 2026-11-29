@@ -1,4 +1,5 @@
 <script>
+	import MethodDisclosure from './MethodDisclosure.svelte';
 	import { onMount } from 'svelte';
 	import { LEXICON } from '$lib/components/sections/archive/model.js';
 	import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
@@ -268,6 +269,7 @@
 				</table>
 			</div>
 			<p class="ref-note">{@html C.controlCompare.noteHtml}</p>
+			<MethodDisclosure text={C.controlCompare.method} />
 		</div>
 	{/if}
 

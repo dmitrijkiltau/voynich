@@ -25,7 +25,7 @@
 export const LANGUAGE_COMPARISON_CONTENT = {
   de: {
     title: 'Sprache A vs. B',
-    lead: 'Currier teilte das Manuskript 1976 anhand statistischer Merkmale in zwei „Sprachen“. Im Entzifferungssystem lesen sie sich als Mundarten eines einzigen Textsystems: Wortschatz, Präfixe und Textbau stimmen überein, die Unterschiede liegen in der Vokalfärbung und im Formelinventar.',
+    lead: 'Currier teilte das Manuskript 1976 statistisch in zwei „Sprachen“. Das Entzifferungssystem liest sie als Mundarten eines Textsystems: gleicher Wortschatz, gleiche Präfixe und Textbau, andere Vokalfärbung und Formeln.',
     conclusionLabel: 'Schlussfolgerung',
     sharedTitle: 'Identisch',
     differsTitle: 'Verschieden',
@@ -47,7 +47,7 @@ export const LANGUAGE_COMPARISON_CONTENT = {
   },
   en: {
     title: 'Language A vs B',
-    lead: 'In 1976 Currier split the manuscript into two “languages” based on statistical features. In the decipherment system they read as dialects of a single text system: vocabulary, prefixes and text structure match; the differences lie in vowel coloring and the inventory of formulas.',
+    lead: 'In 1976 Currier split the manuscript into two statistical “languages”. The decipherment system reads them as dialects of one text system: same vocabulary, prefixes and structure, different vowel colouring and formulas.',
     conclusionLabel: 'Conclusion',
     sharedTitle: 'Identical',
     differsTitle: 'Different',

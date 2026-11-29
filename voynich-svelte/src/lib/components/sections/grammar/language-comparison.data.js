@@ -61,8 +61,8 @@ export const COMPARISON = [
       en: 'Density varies with the register: low in zodiac/cosmology, highest in balneology (f75–f86, avg. 21.1 %).',
     },
     note: {
-      de: 'Kein Kernmerkmal von Sprache B, sondern ein Registereffekt (R62): Er ist in Sprache B am stärksten ausgeprägt, weil dort die balneologischen Folios konzentriert sind. Auch in Sprache A folgt der Anstieg der zunehmenden Konnektiv- und Registerdichte, nicht einem Dialektwechsel: 13 Belege in f17r/f17v (~5 %), 8–10 in f18r/f18v (~4–5 %), ~18 in f19r/f19v (~10 %, Quire-H-äquivalent, R33-Erweiterung); qo-Präfix-Dopplung ab f18v (R37); y+t-Verb-Litanei f19v P.12 (R49); Vollintegration in bC4 (f20–f21), konsistent in bC3 (f22–f23) und bC1 (f24). Quire C f17–f24 ist vollständig.',
-      en: 'Not a core feature of Language B but a register effect (R62): it is most pronounced in Language B because that is where the balneological folios are concentrated. In Language A, too, the rise tracks increasing connective and register density rather than a change of dialect: 13 tokens in f17r/f17v (~5 %), 8–10 in f18r/f18v (~4–5 %), ~18 in f19r/f19v (~10 %, on par with quire H, R33 extension); qo- prefix doubling from f18v (R37); y+t verb litany f19v P.12 (R49); fully integrated in bC4 (f20–f21), consistent in bC3 (f22–f23) and bC1 (f24). Quire C f17–f24 is complete.',
+      de: 'Kein Kernmerkmal von Sprache B, sondern ein Registereffekt (R62): am stärksten in B, wo die balneologischen Folios liegen. Auch in Sprache A folgt der Anstieg der Konnektiv- und Registerdichte, keinem Dialektwechsel.',
+      en: 'Not a core feature of Language B but a register effect (R62): strongest in B, where the balneological folios are. In Language A, too, the rise tracks connective and register density, not a change of dialect.',
     },
     rules: ['R1', 'R33', 'R37', 'R49', 'R62', 'R63', 'R64'],
   },

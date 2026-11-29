@@ -1,9 +1,11 @@
 <script>
+	import MethodDisclosure from './MethodDisclosure.svelte';
+
 	/**
-	 * @typedef {{ title: string, titlePrint?: string, coverageLabel?: string, noteHtml?: string, children: import('svelte').Snippet }} Props
+	 * @typedef {{ title: string, titlePrint?: string, coverageLabel?: string, noteHtml?: string, method?: string, children: import('svelte').Snippet }} Props
 	 */
 	/** @type {Props} */
-	let { title, titlePrint = '', coverageLabel = '', noteHtml = '', children } = $props();
+	let { title, titlePrint = '', coverageLabel = '', noteHtml = '', method = '', children } = $props();
 </script>
 
 <div class="protocol-section">
@@ -18,6 +20,7 @@
 		<div class="cut-phase-note">
 			{#if coverageLabel}<div class="coverage-badge">{coverageLabel}</div>{/if}
 			{#if noteHtml}<p>{@html noteHtml}</p>{/if}
+			{#if method}<MethodDisclosure text={method} />{/if}
 		</div>
 	{/if}
 
@@ -40,7 +43,7 @@
 		padding: .9rem;
 		padding-bottom: 0;
 
-		& p {
+		& > p {
 			font-size: var(--text-xs);
 			line-height: 1.6;
 			color: var(--ink-l);

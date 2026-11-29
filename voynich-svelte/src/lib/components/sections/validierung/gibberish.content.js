@@ -6,7 +6,7 @@
 export const GIBBERISH_CONTENT = {
   de: {
     title: 'Gibberish-Test des Regelsystems',
-    intro: 'Falsifikationswerkzeug: Zufällig erzeugte Pseudowörter mit Voynich-ähnlicher Zeichenstatistik werden durch die Grammatikregeln geprüft. Bestünden zu viele davon die Prüfung, wäre das Regelwerk beliebig. Ziel: ≤ 10 % strukturelle Falsch-Positive · Release-Stand: <strong>11,8 %</strong> (Seed 42, reproduzierbar). Dieselbe Prüfung läuft zusätzlich auf Voynich-ähnlichen Kontrolltexten, siehe unten.',
+    intro: 'Bestehen zufällige Voynich-ähnliche Pseudowörter die Grammatikregeln? Wären es zu viele, wäre das Regelwerk beliebig. Ziel: ≤ 10 % strukturelle Falsch-Positive · Release-Stand: <strong>11,8 %</strong> (Seed 42). Kontrolltexte: siehe unten.',
     entropyNoteHtml: 'Zur Entropie-Messung siehe <a href="/validierung?check=entropy">OP3-Audit</a>.',
     // Zone names only — the ranges come from THRESHOLDS (validation.data.js zoneLabels).
     thresholds: {
@@ -136,14 +136,15 @@ export const GIBBERISH_CONTENT = {
     },
     controlCompare: {
       title:   'Voynich-ähnliche Kontrollen',
-      intro:   'Der Generator erzeugt Wörter, die dem Manuskript wenig ähneln: länger als Voynich-Wörter und kaum je eine echte Voynich-Wortform. Dieselbe Prüfung läuft deshalb auch auf Voynich-ähnlichen Texten ohne Botschaft: sinnfreiem Markov-Text 2. Ordnung, auf alle Korpus-Tokens trainiert, und Naibbe-Chiffretext eines lateinischen Plinius-Textes. Wie beim Generator werden Lexikonwörter neu gezogen (GPA-1), Seed und Wortzahl sind dieselben; der Gesamtstatus folgt der höchsten Rate.',
+      intro: 'Generator-Wörter ähneln dem Manuskript wenig. Dieselbe Prüfung läuft deshalb auf Voynich-ähnlichen Texten ohne Botschaft, mit gleichem Seed und gleicher Wortzahl; der Gesamtstatus folgt der höchsten Rate.',
       columns: ['Kontrolltext', 'FP-Rate ∅', 'σ', 'Min–Max', 'Status'],
       rows: {
         generator: 'Pseudowort-Generator',
         markov:    'Markov-2 aus Voynich-Glyphen',
         naibbe:    'Naibbe-Chiffretext (Latein)',
       },
-      noteHtml: 'Die FP-Rate zählt nur Wörter außerhalb des Lexikons: Unbekannte Wörter der Voynich-ähnlichen Kontrollen weist das Regelwerk mindestens so oft zurück wie Generator-Wörter. Ein großer Teil der Kontrollwörter sind aber Lexikoneinträge, die der Übersetzer liest, obwohl der Text keine Botschaft trägt. Sie fallen nicht unter das Kriterium dieser Prüfung; wie oft Kontrolltexte Lexikontreffer und sichere Lesungen erzielen, zeigt der <a href="/validierung?check=model-comparison">Modellvergleich</a> (OP15). Markov-2: Glyphenkette 2. Ordnung über dieselben Glyphen-Einheiten wie die Grammatikprüfung (z. B. ch, sh, aiin, Bank-Ligaturen), gewichtet mit der Häufigkeit jedes Worts im Korpus. Naibbe: Zufallsstichprobe von 2.000 Tokens aus Greshkos Chiffretext (Plinius, Naturalis historia).',
+      noteHtml: 'Die FP-Rate zählt nur Wörter außerhalb des Lexikons: Unbekannte Kontrollwörter werden mindestens so oft zurückgewiesen wie Generator-Wörter. Viele Kontrollwörter sind aber Lexikoneinträge, gelesen ohne jede Botschaft (<a href="/validierung?check=model-comparison">Modellvergleich</a>, OP15).',
+      method: 'Generator-Wörter sind länger als Voynich-Wörter und kaum je echte Wortformen. In allen drei Texten werden Lexikonwörter neu gezogen (GPA-1). Markov-2: Kette 2. Ordnung über die Glyphen-Einheiten der Grammatikprüfung, auf alle Korpus-Tokens trainiert, nach Worthäufigkeit gewichtet. Naibbe: Zufallsstichprobe von 2.000 Tokens aus Greshkos Chiffretext (Plinius, Naturalis historia).',
     },
     wordDetail: {
       heading:      'Detailanalyse',
@@ -162,7 +163,7 @@ export const GIBBERISH_CONTENT = {
   },
   en: {
     title: 'Gibberish test of the rule system',
-    intro: 'Falsification tool: randomly generated pseudowords with Voynich-like character statistics are checked against the grammar rules. If too many of them passed, the rule system would be arbitrary. Target: ≤ 10 % structural false positives · release value: <strong>11.8 %</strong> (seed 42, reproducible). The same check also runs on Voynich-like control texts, see below.',
+    intro: 'Do random Voynich-like pseudowords pass the grammar rules? If too many did, the rule system would be arbitrary. Target: ≤ 10 % structural false positives · release value: <strong>11.8 %</strong> (seed 42). Control texts: see below.',
     entropyNoteHtml: 'For the entropy measurement see the <a href="/validation?check=entropy">OP3 audit</a>.',
     thresholds: {
       fail:       'Critical',
@@ -291,14 +292,15 @@ export const GIBBERISH_CONTENT = {
     },
     controlCompare: {
       title:   'Voynich-like controls',
-      intro:   'The generator produces words that look little like the manuscript: longer than Voynich words and hardly ever a real Voynich word form. The same check therefore also runs on Voynich-like texts without a message: meaningless order-2 Markov text trained on all corpus tokens, and Naibbe ciphertext of a Latin Pliny text. As with the generator, lexicon words are redrawn (GPA-1), seed and word count are the same; the overall status follows the highest rate.',
+      intro: 'Generator words look little like the manuscript. The same check therefore runs on Voynich-like texts without a message, with the same seed and word count; the overall status follows the highest rate.',
       columns: ['Control text', 'Mean FP rate', 'σ', 'Min–max', 'Status'],
       rows: {
         generator: 'Pseudo-word generator',
         markov:    'Markov-2 from Voynich glyphs',
         naibbe:    'Naibbe ciphertext (Latin)',
       },
-      noteHtml: 'The FP rate only counts words outside the lexicon: the rule set rejects unknown words of the Voynich-like controls at least as often as generator words. A large share of the control words, however, are lexicon entries that the translator reads although the text carries no message. They fall outside this check\'s criterion; how often control texts get lexicon hits and confident readings is shown in the <a href="/validation?check=model-comparison">model comparison</a> (OP15). Markov-2: order-2 glyph chain over the same glyph units as the grammar check (e.g. ch, sh, aiin, bench ligatures), weighted by each word\'s corpus frequency. Naibbe: random sample of 2,000 tokens from Greshko\'s ciphertext (Pliny, Naturalis historia).',
+      noteHtml: 'The FP rate counts only words outside the lexicon: unknown control words are rejected at least as often as generator words. Many control words, though, are lexicon entries, read without any message (<a href="/validation?check=model-comparison">model comparison</a>, OP15).',
+      method: 'Generator words are longer than Voynich words and hardly ever real word forms. All three texts redraw lexicon words (GPA-1). Markov-2: order-2 chain over the grammar check\'s glyph units, trained on all corpus tokens, weighted by word frequency. Naibbe: random sample of 2,000 tokens from Greshko\'s ciphertext (Pliny, Naturalis historia).',
     },
     wordDetail: {
       heading:      'Detail analysis',
