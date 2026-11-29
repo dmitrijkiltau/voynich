@@ -1,21 +1,25 @@
 <script>
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
-	import { ENTROPY_CONTENT as C } from './entropy.content.js';
+	import { entropyContent } from './entropy.content.js';
 	import { ENTROPY_STATS, SOURCE_KEYS } from './entropy.data.js';
 	import DotPlot from './DotPlot.svelte';
-	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
+	import { CORPUS_COLORS, formatFigure } from './validation.data.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
-	const CORPORA = Object.fromEntries(Object.entries(C.chart.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }]));
-	const MEASURES = { h1: { label: C.chart.measures.h1, hollow: true }, h2: { label: C.chart.measures.h2 } };
+	const locale = $derived(getLocale());
+	const C = $derived(entropyContent(locale));
 
-	const ROWS = ENTROPY_STATS.map((r) => ({
-		label: r.label,
+	const CORPORA = $derived(Object.fromEntries(Object.entries(C.chart.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }])));
+	const MEASURES = $derived({ h1: { label: C.chart.measures.h1, hollow: true }, h2: { label: C.chart.measures.h2 } });
+
+	const ROWS = $derived(ENTROPY_STATS.map((r) => ({
+		label: r.label[locale],
 		emphasis: r.highlight === 'voynich',
 		points: [
-			{ entity: r.corpus, measure: 'h1', value: parseFigure(r.h1) },
-			{ entity: r.corpus, measure: 'h2', value: parseFigure(r.h2) },
+			{ entity: r.corpus, measure: 'h1', value: r.h1 },
+			{ entity: r.corpus, measure: 'h2', value: r.h2 },
 		],
-	}));
+	})));
 </script>
 
 <StaticReferenceSection
@@ -36,12 +40,12 @@
 				<tr>{#each C.stats.columns as col (col)}<th>{col}</th>{/each}</tr>
 			</thead>
 			<tbody>
-				{#each ENTROPY_STATS as r (r.label)}
+				{#each ENTROPY_STATS as r (r.label.en)}
 					<tr class:ent-ref={r.highlight === 'ref'} class:ent-control={r.highlight === 'control'} class:ent-cipher={r.highlight === 'cipher'} class:ent-voynich={r.highlight === 'voynich'}>
-						<td>{r.label}</td>
-						<td class="ref-td-n">{r.alphabet}</td>
-						<td class="ref-td-n">{r.h1}</td>
-						<td class="ref-td-n"><strong>{r.h2}</strong></td>
+						<td>{r.label[locale]}</td>
+						<td class="ref-td-n">{formatFigure(r.alphabet, locale)}</td>
+						<td class="ref-td-n">{formatFigure(r.h1, locale, 3)}</td>
+						<td class="ref-td-n"><strong>{formatFigure(r.h2, locale, 3)}</strong></td>
 					</tr>
 				{/each}
 			</tbody>

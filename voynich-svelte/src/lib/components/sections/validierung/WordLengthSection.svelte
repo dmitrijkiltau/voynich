@@ -4,8 +4,9 @@
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import LineChart from './LineChart.svelte';
-	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
-	import { WORD_LENGTH_CONTENT as C } from './word-length.content.js';
+	import { CORPUS_COLORS, formatFigure } from './validation.data.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { wordLengthContent } from './word-length.content.js';
 	import {
 		DIST_STATS,
 		WINDOW_CONCENTRATION,
@@ -14,30 +15,39 @@
 		SOURCE_KEYS,
 	} from './word-length.data.js';
 
-	const TABS = [
+	const locale = $derived(getLocale());
+	const C = $derived(wordLengthContent(locale));
+	/** @param {number | null} value @param {number} digits @param {boolean} [signed] */
+	const fmt = (value, digits, signed) => formatFigure(value, locale, digits, signed);
+	/** @param {{ from: number, to: number, share: number }} w */
+	const windowText = (w) => `${w.from}–${w.to}: ${fmt(w.share, 2)} %`;
+	/** @param {{ n: number, p: number, shift: number }} f */
+	const fitText = (f) => `Binomial(${f.n}; ${fmt(f.p, 3)})${f.shift ? ` + ${f.shift}` : ''}`;
+
+	const TABS = $derived([
 		{ id: 'dist', label: C.tabs.dist },
 		{ id: 'window', label: C.tabs.window },
 		{ id: 'hist', label: C.tabs.hist },
 		{ id: 'binom', label: C.tabs.binom },
-	];
+	]);
 	let activeTab = $state('dist');
 
-	const CORPORA = Object.fromEntries(Object.entries(C.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }]));
+	const CORPORA = $derived(Object.fromEntries(Object.entries(C.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }])));
 
-	const CV_ROWS = DIST_STATS.filter((r) => r.chart !== false).map((r) => ({
-		label: r.label,
+	const CV_ROWS = $derived(DIST_STATS.filter((r) => r.chart !== false).map((r) => ({
+		label: r.label[locale],
 		emphasis: r.highlight === 'voynich',
-		points: [{ entity: r.corpus, value: parseFigure(r.cv) }],
-	}));
+		points: [{ entity: r.corpus, value: r.cv }],
+	})));
 
 	// EVA glyph counts are a different unit than letters: same corpus colour, dashed.
-	const HIST_SERIES = LENGTH_HISTOGRAM.columns.map((label, i) => ({
-		key: label,
-		label,
+	const HIST_SERIES = $derived(LENGTH_HISTOGRAM.columns.map((column, i) => ({
+		key: column.en,
+		label: column[locale],
 		color: CORPUS_COLORS[LENGTH_HISTOGRAM.series[i].corpus],
 		dash: LENGTH_HISTOGRAM.series[i].glyphs ? '6 4' : '',
-		values: LENGTH_HISTOGRAM.rows.map((r) => parseFigure(r.values[i])),
-	}));
+		values: LENGTH_HISTOGRAM.rows.map((r) => r.values[i]),
+	})));
 </script>
 
 <StaticReferenceSection
@@ -63,17 +73,17 @@
 					<tr>{#each C.distStats.columns as col (col)}<th>{col}</th>{/each}</tr>
 				</thead>
 				<tbody>
-					{#each DIST_STATS as r (r.label)}
+					{#each DIST_STATS as r (r.label.en)}
 						<tr class:wl-ref={r.highlight === 'ref'} class:wl-control={r.highlight === 'control'} class:wl-voynich={r.highlight === 'voynich'}>
-							<td>{r.label}</td>
-							<td class="ref-td-n">{r.n}</td>
-							<td class="ref-td-n">{r.mean}</td>
-							<td class="ref-td-n">{r.sd}</td>
-							<td class="ref-td-n"><strong>{r.cv}</strong></td>
-							<td class="ref-td-n">{r.qcd}</td>
-							<td class="ref-td-n">{r.skew}</td>
-							<td class="ref-td-n">{r.kurt}</td>
-							<td class="ref-td-n">{r.h}</td>
+							<td>{r.label[locale]}</td>
+							<td class="ref-td-n">{fmt(r.n, 0)}</td>
+							<td class="ref-td-n">{fmt(r.mean, 2)}</td>
+							<td class="ref-td-n">{fmt(r.sd, 2)}</td>
+							<td class="ref-td-n"><strong>{fmt(r.cv, 3)}</strong></td>
+							<td class="ref-td-n">{fmt(r.qcd, 3)}</td>
+							<td class="ref-td-n">{fmt(r.skew, 3, true)}</td>
+							<td class="ref-td-n">{fmt(r.kurt, 3, true)}</td>
+							<td class="ref-td-n">{fmt(r.h, 3)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -90,11 +100,11 @@
 					<tr>{#each C.windowConcentration.columns as col (col)}<th>{col}</th>{/each}</tr>
 				</thead>
 				<tbody>
-					{#each WINDOW_CONCENTRATION as r (r.label)}
+					{#each WINDOW_CONCENTRATION as r (r.label.en)}
 						<tr class:wl-ref={r.highlight === 'ref'} class:wl-control={r.highlight === 'control'}>
-							<td>{r.label}</td>
-							<td class="ref-td-n">{r.best3}</td>
-							<td class="ref-td-n">{r.best5}</td>
+							<td>{r.label[locale]}</td>
+							<td class="ref-td-n">{windowText(r.best3)}</td>
+							<td class="ref-td-n">{windowText(r.best5)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -118,14 +128,14 @@
 				<thead>
 					<tr>
 						<th>{C.histogram.firstColumn}</th>
-						{#each LENGTH_HISTOGRAM.columns as col (col)}<th>{col}</th>{/each}
+						{#each LENGTH_HISTOGRAM.columns as col (col.en)}<th>{col[locale]}</th>{/each}
 					</tr>
 				</thead>
 				<tbody>
 					{#each LENGTH_HISTOGRAM.rows as r (r.length)}
 						<tr>
 							<td>{r.length}</td>
-							{#each r.values as v, i (i)}<td class="ref-td-n">{v}</td>{/each}
+							{#each r.values as v, i (i)}<td class="ref-td-n">{fmt(v, 2)}</td>{/each}
 						</tr>
 					{/each}
 				</tbody>
@@ -142,11 +152,11 @@
 					<tr>{#each C.binomialFit.columns as col (col)}<th>{col}</th>{/each}</tr>
 				</thead>
 				<tbody>
-					{#each BINOMIAL_FIT as r (r.label)}
+					{#each BINOMIAL_FIT as r (r.label.en)}
 						<tr class:wl-ref={r.highlight === 'ref'}>
-							<td>{r.label}</td>
-							<td class="ref-td-n">{r.fit}</td>
-							<td class="ref-td-n">{r.tvd}</td>
+							<td>{r.label[locale]}</td>
+							<td class="ref-td-n">{fitText(r.fit)}</td>
+							<td class="ref-td-n">{fmt(r.tvd, 4)}</td>
 						</tr>
 					{/each}
 				</tbody>

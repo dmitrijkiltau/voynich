@@ -2,37 +2,46 @@
 	import Tabs from '$lib/components/Tabs.svelte';
 	import TabPanel from '$lib/components/TabPanel.svelte';
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
-	import { SLOT_GRAMMAR_CONTENT as C } from './slot-grammar.content.js';
+	import { slotGrammarContent } from './slot-grammar.content.js';
 	import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCE_KEYS } from './slot-grammar.data.js';
 	import PositionBars from './PositionBars.svelte';
 	import DotPlot from './DotPlot.svelte';
-	import { CORPUS_COLORS, parseFigure } from './validation.data.js';
+	import { CORPUS_COLORS, formatFigure } from './validation.data.js';
+	import { getLocale } from '$lib/i18n/locale.svelte.js';
 
-	const TABS = [
+	const locale = $derived(getLocale());
+	const C = $derived(slotGrammarContent(locale));
+	/** @param {number} value @param {number} digits */
+	const fmt = (value, digits) => formatFigure(value, locale, digits);
+
+	const TABS = $derived([
 		{ id: 'glyph', label: C.tabs.glyph },
 		{ id: 'word', label: C.tabs.word },
 		{ id: 'restr', label: C.tabs.restr },
-	];
+	]);
 	let activeTab = $state('glyph');
 
-	const POSITION_ROWS = GLYPH_POSITIONS.map((r) => ({
+	const POSITION_ROWS = $derived(GLYPH_POSITIONS.map((r) => ({
 		label: r.glyph,
-		shares: [r.ini, r.med, r.fin].map(parseFigure),
-		meta: r.kl,
+		shares: [r.ini, r.med, r.fin],
+		meta: fmt(r.kl, 3),
 		badge: r.single,
-	}));
+	})));
 
-	const CORPORA = Object.fromEntries(Object.entries(C.miChart.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }]));
+	const CORPORA = $derived(Object.fromEntries(Object.entries(C.miChart.corpora).map(([key, label]) => [key, { label, color: CORPUS_COLORS[key] }])));
 
-	const MI_ROWS = MI_STRATA.map((r) => ({
-		label: r.pooled ? r.length : `${C.miStrata.columns[0]} ${r.length}`,
+	/** @param {(typeof MI_STRATA)[number]} r */
+	const lengthLabel = (r) => (r.pooled ? C.miStrata.pooled : r.length);
+
+	const MI_ROWS = $derived(MI_STRATA.map((r) => ({
+		label: r.pooled ? lengthLabel(r) : `${C.miStrata.columns[0]} ${r.length}`,
 		emphasis: r.pooled,
 		points: [
-			{ entity: 'voynich', value: parseFigure(r.voynFull) },
-			{ entity: 'mishnah', value: parseFigure(r.mishFull) },
-			{ entity: 'wlc', value: parseFigure(r.wlcFull) },
+			{ entity: 'voynich', value: r.voynFull },
+			{ entity: 'mishnah', value: r.mishFull },
+			{ entity: 'wlc', value: r.wlcFull },
 		],
-	}));
+	})));
 </script>
 
 <StaticReferenceSection
@@ -65,11 +74,11 @@
 						<tr class:sg-single={r.single}>
 							<td><code>{r.glyph}</code>{#if r.single}<span class="sg-single-badge">{r.single}</span>{/if}</td>
 							<td>{r.group}</td>
-							<td class="ref-td-n">{r.n}</td>
-							<td class="ref-td-n">{r.ini}</td>
-							<td class="ref-td-n">{r.med}</td>
-							<td class="ref-td-n">{r.fin}</td>
-							<td class="ref-td-n"><strong>{r.kl}</strong></td>
+							<td class="ref-td-n">{fmt(r.n, 0)}</td>
+							<td class="ref-td-n">{fmt(r.ini, 1)}</td>
+							<td class="ref-td-n">{fmt(r.med, 1)}</td>
+							<td class="ref-td-n">{fmt(r.fin, 1)}</td>
+							<td class="ref-td-n"><strong>{fmt(r.kl, 3)}</strong></td>
 						</tr>
 					{/each}
 				</tbody>
@@ -89,13 +98,13 @@
 				<tbody>
 					{#each MI_STRATA as r (r.length)}
 						<tr class:sg-pooled={r.pooled}>
-							<td>{r.length}</td>
-							<td class="ref-td-n">{r.voynFull}</td>
-							<td class="ref-td-n">{r.voynRoot}</td>
-							<td class="ref-td-n">{r.mishFull}</td>
-							<td class="ref-td-n">{r.mishRoot}</td>
-							<td class="ref-td-n">{r.wlcFull}</td>
-							<td class="ref-td-n">{r.wlcRoot}</td>
+							<td>{lengthLabel(r)}</td>
+							<td class="ref-td-n">{fmt(r.voynFull, 3)}</td>
+							<td class="ref-td-n">{fmt(r.voynRoot, 3)}</td>
+							<td class="ref-td-n">{fmt(r.mishFull, 3)}</td>
+							<td class="ref-td-n">{fmt(r.mishRoot, 3)}</td>
+							<td class="ref-td-n">{fmt(r.wlcFull, 3)}</td>
+							<td class="ref-td-n">{fmt(r.wlcRoot, 3)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -112,13 +121,13 @@
 					<tr>{#each C.restrictiveness.columns as col (col)}<th>{col}</th>{/each}</tr>
 				</thead>
 				<tbody>
-					{#each RESTRICTIVENESS as r (r.label)}
+					{#each RESTRICTIVENESS as r (r.label.en)}
 						<tr class:sg-voynich={r.highlight === 'voynich'} class:sg-ref={r.highlight === 'ref'}>
-							<td>{r.label}</td>
-							<td class="ref-td-n">{r.n}</td>
-							<td class="ref-td-n">{r.cov}</td>
-							<td class="ref-td-n"><strong>{r.restr}</strong></td>
-							<td class="ref-td-n">{r.ratio}</td>
+							<td>{r.label[locale]}</td>
+							<td class="ref-td-n">{fmt(r.n, 0)}</td>
+							<td class="ref-td-n">{fmt(r.cov, 1)}</td>
+							<td class="ref-td-n"><strong>{fmt(r.restr, 1)}</strong></td>
+							<td class="ref-td-n">{fmt(r.ratio, 2)}</td>
 						</tr>
 					{/each}
 				</tbody>

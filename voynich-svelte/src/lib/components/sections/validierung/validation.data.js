@@ -256,14 +256,18 @@ export const CHECK_SCALES = {
 };
 
 /**
- * Number from a German-formatted reference figure as stored in the static
- * audit tables ('2,11', '−0,094', '37.049'); NaN for placeholders like '–'.
- * @param {string} figure
- * @returns {number}
+ * A figure of the static audit tables in the locale's number format, with a true
+ * minus sign; '–' for a value that was not measured.
+ * @param {number | null | undefined} value
+ * @param {'en'|'de'} locale
+ * @param {number} [digits]
+ * @param {boolean} [signed] show a plus sign, too
  */
-export function parseFigure(figure) {
-	const clean = String(figure).replace(/\./g, '').replace(',', '.').replace('−', '-').replace(/[^\d.+-]/g, '');
-	return clean ? Number(clean) : NaN;
+export function formatFigure(value, locale, digits = 0, signed = false) {
+	if (value == null) return '–';
+	return value.toLocaleString(locale, {
+		minimumFractionDigits: digits, maximumFractionDigits: digits, signDisplay: signed ? 'always' : 'auto',
+	}).replace('-', '−');
 }
 
 /**

@@ -12,6 +12,7 @@ import { GLYPH_POSITIONS } from '../validierung/slot-grammar.data.js';
 import { corpusLines, edgeStatsFromLines } from '../validierung/edge-check.utils.js';
 import { buildEdgeNormalization } from '../validierung/edge-normalize.utils.js';
 import { findingsContent } from './system-findings.content.js';
+import { formatFigure } from '../validierung/validation.data.js';
 
 const _folioModules = /** @type {Record<string, any>} */ (
 	import.meta.glob('../../../folios/*.json', { eager: true })
@@ -82,14 +83,14 @@ export function findingsLines(locale, { tbl, stripHtml, hapaxBlock, manuscriptPr
 	add();
 	add(C.entropy.intro);
 	add();
-	add(tbl(C.entropy.columns, ENTROPY_STATS.map((r) => [r.label, r.alphabet, r.h1, r.h2])));
+	add(tbl(C.entropy.columns, ENTROPY_STATS.map((r) => [r.label[locale], formatFigure(r.alphabet, locale), formatFigure(r.h1, locale, 3), formatFigure(r.h2, locale, 3)])));
 
 	// 3 – positional binding
 	add(heading('slots', 3));
 	add();
 	add(C.slots.intro);
 	add();
-	add(tbl(C.slots.columns, GLYPH_POSITIONS.map((g) => [g.glyph, g.n, g.ini, g.med, g.fin, g.kl])));
+	add(tbl(C.slots.columns, GLYPH_POSITIONS.map((g) => [g.glyph, formatFigure(g.n, locale), ...[g.ini, g.med, g.fin].map((x) => formatFigure(x, locale, 1)), formatFigure(g.kl, locale, 3)])));
 
 	// 4 – edge glyphs, counted live
 	add(heading('edge', 4));

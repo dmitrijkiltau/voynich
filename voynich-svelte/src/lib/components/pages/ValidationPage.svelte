@@ -24,9 +24,9 @@
 	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
 	import { MANUSCRIPT_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
 	import { MODELS, TEST_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
-	import { WORD_LENGTH_CONTENT } from '$lib/components/sections/validierung/word-length.content.js';
-	import { SLOT_GRAMMAR_CONTENT } from '$lib/components/sections/validierung/slot-grammar.content.js';
-	import { ENTROPY_CONTENT } from '$lib/components/sections/validierung/entropy.content.js';
+	import { wordLengthContent } from '$lib/components/sections/validierung/word-length.content.js';
+	import { slotGrammarContent } from '$lib/components/sections/validierung/slot-grammar.content.js';
+	import { entropyContent } from '$lib/components/sections/validierung/entropy.content.js';
 	import { getSectionNavItems } from '$lib/components/nav.data.js';
 	import { sidebar } from '$lib/sidebar.svelte.js';
 
@@ -54,11 +54,17 @@
 	 * problem they address.
 	 * @type {Record<string, { op?: string, headline: { value: string, label: string } }>}
 	 */
-	const REFERENCE = {
-		'word-length': { headline: WORD_LENGTH_CONTENT.headline[0] },
-		'slot-grammar': { op: 'OP2', headline: SLOT_GRAMMAR_CONTENT.headline[0] },
-		'entropy': { op: 'OP3', headline: ENTROPY_CONTENT.headline[0] },
-	};
+	const REFERENCE = $derived({
+		'word-length': { headline: wordLengthContent(getLocale()).headline[0] },
+		'slot-grammar': { op: 'OP2', headline: slotGrammarContent(getLocale()).headline[0] },
+		'entropy': { op: 'OP3', headline: entropyContent(getLocale()).headline[0] },
+	});
+
+	/** @param {'word-length'|'slot-grammar'|'entropy'} id @returns {ValidationStatus} */
+	function referenceStatus(id) {
+		const r = REFERENCE[id];
+		return { level: 'neutral', label: ('op' in r ? r.op : undefined) ?? tt('val.status.reference'), display: r.headline.value, source: 'reference' };
+	}
 
 	/**
 	 * Overview values before a check has run in this session: verdicts derived
@@ -81,9 +87,9 @@
 			const edge = Number(STATS.edgeMergeCandidates);
 			return { level: 'neutral', label: `${edge}`, value: edge, display: `${edge}`, source: 'data' };
 		},
-		...Object.fromEntries(Object.entries(REFERENCE).map(([id, r]) => [
-			id, () => /** @type {ValidationStatus} */ ({ level: 'neutral', label: r.op ?? tt('val.status.reference'), display: r.headline.value, source: 'reference' }),
-		])),
+		'word-length': () => referenceStatus('word-length'),
+		'slot-grammar': () => referenceStatus('slot-grammar'),
+		'entropy': () => referenceStatus('entropy'),
 		'hapax': () => {
 			const hapaxShare = /** @type {number} */ (MODELS[0].values.hapax);
 			return {

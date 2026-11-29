@@ -1,49 +1,53 @@
 import { json } from '@sveltejs/kit';
 import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCE_KEYS } from '$lib/components/sections/validierung/slot-grammar.data.js';
 import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
-import { SLOT_GRAMMAR_CONTENT } from '$lib/components/sections/validierung/slot-grammar.content.js';
+import { slotGrammarContent } from '$lib/components/sections/validierung/slot-grammar.content.js';
+import { apiLocale, LOCALE_ERROR } from '$lib/components/sections/api/api-locale.js';
 import { version } from '../../../../package.json';
 
+const HEADERS = { 'Access-Control-Allow-Origin': '*' };
+
 /**
- * Gespeicherte Ergebnisse des OP2-Slot-Grammatik-Audits (Positionsbindung von
- * EVA-Glyphen). Gemessen mit dem reproduzierbaren Slot-Toolkit
- * (scripts/slot_validation/op2_slots.py, op2_model.py, op2_mishnah.py u.a.,
- * lokale Stolfi-Transkription + WLC-/Sefaria-Mischna-Referenzkorpora).
- * Statische Messergebnisse — nicht live berechnet und nicht aus
- * LEXICON/STATS ableitbar.
+ * Saved results of the slot-grammar check (positional binding of EVA glyphs),
+ * measured with the slot toolkit (scripts/slot_validation/op2_slots.py and
+ * others). Static results, not computed live. Figures are numbers; texts follow
+ * `?locale=`.
  */
 export function GET({ url }) {
+	const locale = apiLocale(url);
+	if (!locale) return json(LOCALE_ERROR, { status: 400, headers: HEADERS });
+	const C = slotGrammarContent(locale);
+
 	return json(
 		{
 			version,
-			title: SLOT_GRAMMAR_CONTENT.title,
-			method: SLOT_GRAMMAR_CONTENT.methodNote,
-			headline: SLOT_GRAMMAR_CONTENT.headline,
+			locale,
+			title: C.title,
+			method: C.methodNote,
+			headline: C.headline,
 			glyphPositions: {
-				columns: SLOT_GRAMMAR_CONTENT.glyphPositions.columns,
+				columns: C.glyphPositions.columns,
 				rows: GLYPH_POSITIONS,
-				note: SLOT_GRAMMAR_CONTENT.glyphPositions.note,
+				note: C.glyphPositions.note,
 			},
 			miStrata: {
-				columns: SLOT_GRAMMAR_CONTENT.miStrata.columns,
+				columns: C.miStrata.columns,
 				rows: MI_STRATA,
-				note: SLOT_GRAMMAR_CONTENT.miStrata.note,
+				note: C.miStrata.note,
 			},
 			restrictiveness: {
-				columns: SLOT_GRAMMAR_CONTENT.restrictiveness.columns,
-				rows: RESTRICTIVENESS,
-				note: SLOT_GRAMMAR_CONTENT.restrictiveness.note,
+				columns: C.restrictiveness.columns,
+				rows: RESTRICTIVENESS.map((r) => ({ ...r, label: r.label[locale] })),
+				note: C.restrictiveness.note,
 			},
-			sources: corpusSources(SOURCE_KEYS, 'de'),
+			sources: corpusSources(SOURCE_KEYS, locale),
 			toolkit: {
-				name: 'Slot-Toolkit',
+				name: C.api.toolkitName,
 				downloadUrl: `${url.origin}/downloads/slot-validation.zip`,
 				scripts: ['op2_slots.py', 'op2_strip.py', 'op2_hebrew.py', 'op2_hebrew2.py', 'op2_fix.py', 'op2_mishnah.py', 'op2_model.py', 'op2_ch.py', 'stolfi.py', 'morphology.py'],
-				note: 'Reproduzierbare Analyse (op2_*.py); WLC- und Mischna-Referenzkorpora nicht enthalten, Download per Skript (fetch_wlc_zip.py, fetch_mishnah.py), siehe Toolkit-README.',
+				note: C.api.toolkitNote,
 			},
 		},
-		{
-			headers: { 'Access-Control-Allow-Origin': '*' },
-		},
+		{ headers: HEADERS },
 	);
 }

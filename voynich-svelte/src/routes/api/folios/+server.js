@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { FOLIO_PAGES } from '$lib';
 import { pick } from '$lib/i18n/messages.js';
+import { apiLocale, LOCALE_ERROR } from '$lib/components/sections/api/api-locale.js';
 import { version } from '../../../../package.json';
 
 /** @param {URL} url */
@@ -8,7 +9,13 @@ function parseFilter(url) {
 	return url.searchParams.get('lang') || null;
 }
 
+const HEADERS = { 'Access-Control-Allow-Origin': '*' };
+
+/** Folio pages by quire. `?lang=` filters by Currier language, `?locale=` picks the labels' language. */
 export function GET({ url }) {
+	const locale = apiLocale(url);
+	if (!locale) return json(LOCALE_ERROR, { status: 400, headers: HEADERS });
+
 	const lang = parseFilter(url);
 
 	let data = FOLIO_PAGES;
@@ -25,10 +32,7 @@ export function GET({ url }) {
 		}
 	}
 
-	// Keep the API payload shape stable: `label` stays a plain string (German).
-	const payload = data.map(q => ({ ...q, label: pick(q.label, 'de') }));
+	const payload = data.map(q => ({ ...q, label: pick(q.label, locale) }));
 
-	return json({ version, count: payload.length, data: payload }, {
-		headers: { 'Access-Control-Allow-Origin': '*' },
-	});
+	return json({ version, locale, count: payload.length, data: payload }, { headers: HEADERS });
 }
