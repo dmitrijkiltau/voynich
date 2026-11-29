@@ -7,7 +7,7 @@ Status 2026-11-29, version 9.24.0. English pages are done (uncommitted); the arc
 | Item | State |
 |---|---|
 | Archive export size | About 32,300 words (EN): rules 12,300, lexicon 5,700, rest 14,300 |
-| Other archived text | About 4,200 words per locale plus 9,100 outside a locale key (mostly German), 15 API endpoints (910) |
+| Other archived text | About 4,200 words per locale plus 9,100 outside a locale key (mostly German) |
 
 ## Constraint: the model is frozen
 
@@ -24,7 +24,6 @@ Each step is one commit and leaves `npm run check` passing. Run `node scripts/fr
    - translator, archive overview, summary, references
    - grammar, methodology, language comparison, margin stars, word classes
    - chapter introductions of the two archived documents
-8. **Archived API.** Same form as the other endpoints: short description, field table, check link, example with one item per list.
 9. **Counter.** `count-words.js` applies the budgets to the archived files too, except the frozen data.
 
 ### Release

@@ -31,7 +31,7 @@ const STATUS = {
 	reversible: false,
 	missingLetters: MISSING_LETTERS,
 	missingVowels: MISSING_VOWELS,
-	note: 'Not a complete or reversible mapping. A strict encoding of Hebrew through this table reproduces only a small share of the lexicon entries, because the lexicon follows additional rules (e.g. alef/ayin mostly silent, word-final -in → aiin). Hebrew and Aramaic text encoded with it does not reach the manuscript\'s conditional entropy or positional binding; see the model comparison (/validation?check=model-comparison) and OP17.',
+	note: 'Not complete or reversible: the lexicon follows further rules. Hebrew and Aramaic text encoded with this table reaches neither the manuscript\'s conditional entropy nor its positional binding; see /validation?check=model-comparison and OP17.',
 };
 
 /** @param {URL} url */
