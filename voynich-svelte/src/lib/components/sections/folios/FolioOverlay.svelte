@@ -106,6 +106,11 @@
       }
     }
 
+    /* On narrow viewers the labels would cover the scan: dots only, the label shows on focus. */
+    @container viewer (max-width: 640px) {
+      &:not(:hover, :focus-visible) .overlay-label { display: none; }
+    }
+
     & .overlay-desc {
       margin: 0;
       font-family: var(--font-serif);

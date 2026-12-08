@@ -230,12 +230,12 @@
 </div>
 
 <style>
-  /* Compact (phones, tablets in portrait): viewer on top, leaving room to scroll
-     on to the details below. Wide: the scan fills the screen and the details
-     scroll in their own column beside it. */
+  /* The scan is the page. Compact (phones, tablets in portrait): the viewer takes
+     the screen and a strip of the details peeks below it. Wide: the details scroll
+     in their own column beside the viewer. */
   .folio-page {
     display: grid;
-    grid-template-rows: 70svh auto;
+    grid-template-rows: max(22rem, calc(100svh - var(--nav-h) - 3rem)) auto;
     background: var(--dark-bg);
 
     @media (min-width: 1024px) {
@@ -245,19 +245,19 @@
     }
   }
 
+  /* Sits at the end of the viewer's switch row. */
   .sheet-opacity {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: .5rem;
-    padding: 2px 6px;
+    gap: .4rem;
+    padding: 0 .4rem;
     font-family: var(--font-mono);
     font-size: var(--text-mono);
     color: var(--dark-text-dim);
-    background: color-mix(in srgb, var(--dark-bg) 75%, transparent);
-    pointer-events: auto;
 
     & input {
-      width: 8rem;
+      width: 6rem;
       accent-color: var(--gold);
       cursor: pointer;
     }

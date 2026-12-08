@@ -53,12 +53,12 @@ Every change works at phone (390 px), tablet portrait (820 px) and desktop (1440
 | Rule | How |
 |---|---|
 | No horizontal page scroll | Wide tables and code sit in `.table-wrap` (`render-markdown.js` wraps Markdown tables); chip and switch rows scroll sideways in their own box |
-| Nothing covers content at rest | Overlay chrome sits beside the fitted content, never on it |
+| Nothing covers content | Controls and credits sit in rows beside the content, never floating over it |
 | Reading text never pans | Text lives in normal scroll flow, not inside a pan/zoom canvas |
 | No squeezed columns | Toolbars wrap into full-width rows below their title; grids collapse to one column before cells get narrower than their content |
 | No weird breaks | `overflow-wrap: break-word`, never `anywhere`; headings keep `line-height: 1.25` and `text-wrap: balance` |
 | No truncation | Placeholders, labels and buttons fit at 390 px |
-| Touch | Targets at least `2.75rem` under `(pointer: coarse)`; no keyboard hints (⌘K) and no hover-only information on touch |
+| Touch | Tap areas at least `2.5rem` under `(pointer: coarse)`, the visible chip may be smaller; no keyboard hints (⌘K) and no hover-only information on touch |
 
 ---
 
@@ -190,7 +190,7 @@ Translator, reference sequences and status summary of the archived model live in
 
 ## Folios
 
-The scan is the page. From 1024 px the viewer fills the screen and the details (`FolioDetail.svelte`) scroll in their own column beside it; below, the viewer (70svh) sits above the details. A fitted scan sits between the viewer's top and bottom bars. The prose fields of the folio JSON are German only.
+The scan is the page. From 1024 px the viewer fills the screen and the details (`FolioDetail.svelte`) scroll in their own column beside it; below, the viewer takes the screen and the details follow. The viewer's bars are rows above and below the scan, never on it; on narrow viewers the switches scroll sideways, marker labels collapse to dots and prev/next to arrows, and touch drops the zoom buttons (pinch, double tap). Layer credits are a one-line caption. The prose fields of the folio JSON are German only.
 
 1. Update the existing JSON in `src/lib/folios/`, or create it.
 2. Add a new page to its quire's `pages` in `FOLIO_PAGES`, or to `LACUNA` if physically missing (then no JSON). The status (transcribed, analyzed) is derived at runtime, never set.

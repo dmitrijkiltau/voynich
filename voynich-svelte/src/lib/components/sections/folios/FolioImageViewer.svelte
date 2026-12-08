@@ -19,8 +19,9 @@
    * a drawing layer and prev/next navigation. `sheet` is rendered on the scan in
    * image space, given the natural size of the image. `layers` are the switches of
    * the page; the `morphology` one also rules the markers of that type, other marker
-   * types get a switch of their own. A fitted scan sits between the top and
-   * bottom bars, so no control covers it until the reader zooms in.
+   * types get a switch of their own. The bars are rows above and below the
+   * canvas, never on it: no control covers the scan. `notes` (credits of the
+   * active layers) form a caption under the controls.
    *
    * @type {{
    *   imageUrl: string,
@@ -55,6 +56,8 @@
   const MIN_ZOOM = 0.05;
   const MAX_ZOOM = 10;
   const MAX_FIT_ZOOM = 1.5;
+  /** Room (px) left around a fitted scan, split between both sides. */
+  const FIT_MARGIN = 16;
   const BUTTON_ZOOM_STEP = 1.4;
   const WHEEL_ZOOM_SPEED = 0.0015;
   const WHEEL_MAX_DELTA = 100;
@@ -65,8 +68,6 @@
   let canvasEl = $state(/** @type {HTMLElement | null} */ (null));
   let imageEl = $state(/** @type {HTMLImageElement | null} */ (null));
   let wrapperEl = $state(/** @type {HTMLElement | null} */ (null));
-  let topEl = $state(/** @type {HTMLElement | null} */ (null));
-  let bottomEl = $state(/** @type {HTMLElement | null} */ (null));
 
   /* ── View transform ──────────────────── */
   let zoom = $state(1);
@@ -200,17 +201,10 @@
       // A quarter turn swaps the on-screen footprint of the scan.
       const quarterTurn = rotate % 180 !== 0;
       const [fitW, fitH] = quarterTurn ? [ih, iw] : [iw, ih];
-      // Fit between the bars; on very short canvases let them overlap rather than shrink the scan away.
-      const top = topEl?.offsetHeight ?? 0;
-      const bottom = bottomEl?.offsetHeight ?? 0;
-      const freeH = Math.max(ch - top - bottom, ch * 0.6);
-      const z = Math.max(Math.min(cw / fitW, freeH / fitH, MAX_FIT_ZOOM), MIN_ZOOM);
-      // Screen offset of the free area's center, mapped into the unrotated pan frame.
-      const shift = (Math.min(top, ch - freeH) - Math.max(0, ch - freeH - top)) / 2;
-      const rad = (rotate * Math.PI) / 180;
+      const z = Math.max(Math.min((cw - FIT_MARGIN) / fitW, (ch - FIT_MARGIN) / fitH, MAX_FIT_ZOOM), MIN_ZOOM);
       zoom = z;
-      panX = (cw - iw * z) / 2 + shift * Math.sin(rad);
-      panY = (ch - ih * z) / 2 + shift * Math.cos(rad);
+      panX = (cw - iw * z) / 2;
+      panY = (ch - ih * z) / 2;
       fitted = true;
     });
   }
@@ -463,6 +457,44 @@
   tabindex="-1"
   onkeydown={onKeyDown}
 >
+  <header class="viewer-top">
+    <div class="viewer-info">
+      <span class="info-folio-id">{folioId}</span>
+      {#if status}
+        <span class="status-badge status-badge--{status}">{tt('status.' + status)}</span>
+      {/if}
+      {#if plantName}
+        <span class="info-text info-plant">{plantName}</span>
+      {/if}
+      {#if confidenceStars}
+        <span class="info-text info-stars">{confidenceStars}★</span>
+      {/if}
+      {#if strokeCount}
+        <span class="info-text info-strokes" title={tt('viewer.drawings')}>✎ {strokeCount}</span>
+      {/if}
+      <span class="info-text info-zoom">{Math.round(zoom * 100)}%</span>
+    </div>
+
+    {#if imageLoaded && allLayers.length}
+      <div class="layer-switches" role="group" aria-label={tt('layer.group')}>
+        {#each allLayers as layer (layer.id)}
+          <!-- The tooltip sits on the wrapper: disabled buttons show none of their own. -->
+          <span title={layer.title}>
+            <button
+              type="button"
+              class="layer-btn layer-btn--{layer.id}"
+              class:layer-btn--active={layer.active && !layer.disabled}
+              disabled={layer.disabled}
+              aria-pressed={layer.active && !layer.disabled}
+              onclick={() => toggleLayer(layer.id)}
+            >{layer.label}</button>
+          </span>
+        {/each}
+        {@render settings?.()}
+      </div>
+    {/if}
+  </header>
+
   <div class="viewer-canvas" bind:this={canvasEl}>
     {#if isLoading}
       <div class="viewer-status">
@@ -530,102 +562,62 @@
     </div>
   </div>
 
-  <header class="viewer-top" bind:this={topEl}>
-    <div class="viewer-info">
-      <span class="info-folio-id">{folioId}</span>
-      {#if status}
-        <span class="status-badge status-badge--{status}">{tt('status.' + status)}</span>
-      {/if}
-      {#if plantName}
-        <span class="info-text info-plant">{plantName}</span>
-      {/if}
-      {#if confidenceStars}
-        <span class="info-text info-stars">{confidenceStars}★</span>
-      {/if}
-      {#if strokeCount}
-        <span class="info-text info-strokes" title={tt('viewer.drawings')}>✎ {strokeCount}</span>
-      {/if}
-      <span class="info-text">{Math.round(zoom * 100)}%</span>
-    </div>
-
-    {#if imageLoaded && allLayers.length}
-      <div class="layer-panel">
-        <div class="layer-switches" role="group" aria-label={tt('layer.group')}>
-          {#each allLayers as layer (layer.id)}
-            <!-- The tooltip sits on the wrapper: disabled buttons show none of their own. -->
-            <span title={layer.title}>
-              <button
-                type="button"
-                class="layer-btn layer-btn--{layer.id}"
-                class:layer-btn--active={layer.active && !layer.disabled}
-                disabled={layer.disabled}
-                aria-pressed={layer.active && !layer.disabled}
-                onclick={() => toggleLayer(layer.id)}
-              >{layer.label}</button>
-            </span>
-          {/each}
-        </div>
-        {@render settings?.()}
-        {#each notes as note (note)}
-          <p class="layer-note">{note}</p>
-        {/each}
-      </div>
-    {/if}
-  </header>
-
-  <div class="viewer-bottom" bind:this={bottomEl}>
+  <div class="viewer-bottom">
     {#if imageLoaded && drawMode}
       <DrawingToolbar store={drawingStore} onClose={() => setDrawMode(false)} />
     {/if}
 
-    <div class="viewer-controls">
-      <Button variant="ghost" size="icon" shape="square" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
-      <Button variant="ghost" size="icon" shape="square" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
-      <Button variant="ghost" size="icon" shape="square" onclick={fitToScreen} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
-      <Button
-        variant="ghost" size="icon" shape="square"
-        active={fullscreen} activeVariant="soft"
-        onclick={toggleFullscreen}
-        title={tt('viewer.fullscreen')}
-        aria-label={tt('viewer.fullscreen.aria')}
-        aria-pressed={fullscreen}
-      >
-        {#if fullscreen}
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
-        {:else}
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-        {/if}
-      </Button>
-      <Button variant="ghost" size="icon" shape="square" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>↻</Button>
-      <Button
-        variant="ghost" size="icon" shape="square"
-        active={drawMode} activeVariant="soft"
-        disabled={!imageLoaded}
-        onclick={() => setDrawMode(!drawMode)}
-        title={tt('viewer.drawMode', { state: tt(drawMode ? 'viewer.drawMode.active' : 'viewer.drawMode.inactive') })}
-        aria-label={tt('viewer.drawMode.toggle')}
-        aria-pressed={drawMode}
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-      </Button>
-      {@render children?.()}
+    <div class="viewer-bar">
+      {#if prev}
+        <Button variant="ghost" size="lg" href={prev.href} rel="prev" aria-label={prev.label} class="nav-prev">
+          <span class="nav-arrow" aria-hidden="true">←</span>
+          <span class="nav-label">{prev.label}</span>
+        </Button>
+      {/if}
+
+      <div class="viewer-controls">
+        <Button variant="ghost" size="icon" shape="square" class="ctl-zoom" onclick={zoomOut} title={tt('viewer.zoomOut')} aria-label={tt('viewer.zoomOut')}>−</Button>
+        <Button variant="ghost" size="icon" shape="square" class="ctl-zoom" onclick={zoomIn} title={tt('viewer.zoomIn')} aria-label={tt('viewer.zoomIn')}>+</Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={fitToScreen} title={tt('viewer.reset')} aria-label={tt('viewer.reset.aria')}>↺</Button>
+        <Button
+          variant="ghost" size="icon" shape="square"
+          active={fullscreen} activeVariant="soft"
+          onclick={toggleFullscreen}
+          title={tt('viewer.fullscreen')}
+          aria-label={tt('viewer.fullscreen.aria')}
+          aria-pressed={fullscreen}
+        >
+          {#if fullscreen}
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+          {:else}
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          {/if}
+        </Button>
+        <Button variant="ghost" size="icon" shape="square" onclick={cycleRotation} title={tt('viewer.rotate', { deg: rotate })} aria-label={tt('viewer.rotate.aria')}>↻</Button>
+        <Button
+          variant="ghost" size="icon" shape="square"
+          active={drawMode} activeVariant="soft"
+          disabled={!imageLoaded}
+          onclick={() => setDrawMode(!drawMode)}
+          title={tt('viewer.drawMode', { state: tt(drawMode ? 'viewer.drawMode.active' : 'viewer.drawMode.inactive') })}
+          aria-label={tt('viewer.drawMode.toggle')}
+          aria-pressed={drawMode}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </Button>
+        {@render children?.()}
+      </div>
+
+      {#if next}
+        <Button variant="ghost" size="lg" href={next.href} rel="next" aria-label={next.label} class="nav-next">
+          <span class="nav-label">{next.label}</span>
+          <span class="nav-arrow" aria-hidden="true">→</span>
+        </Button>
+      {/if}
     </div>
 
-    {#if prev || next}
-      <nav class="viewer-nav">
-        {#if prev}
-          <Button variant="ghost" size="lg" href={prev.href} rel="prev" aria-label={prev.label}>
-            <span class="nav-arrow" aria-hidden="true">←</span>
-            <span>{prev.label}</span>
-          </Button>
-        {/if}
-        {#if next}
-          <Button variant="ghost" size="lg" href={next.href} rel="next" aria-label={next.label} class="nav-next">
-            <span>{next.label}</span>
-            <span class="nav-arrow" aria-hidden="true">→</span>
-          </Button>
-        {/if}
-      </nav>
+    {#if notes.length}
+      <p class="viewer-notes">{notes.join(' · ')}</p>
     {/if}
   </div>
 </div>
@@ -654,6 +646,7 @@
   .viewer-canvas {
     position: relative;
     flex: 1;
+    min-height: 0;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -742,24 +735,27 @@
     color: var(--dark-text-mid);
   }
 
-  /* ── Top bar: info + overlay filters ──── */
-  .viewer-top {
-    position: absolute;
-    inset: 0 0 auto;
+  /* ── Bars: rows above and below the canvas, never on the scan ── */
+  .viewer-top,
+  .viewer-bottom {
+    flex-shrink: 0;
     z-index: var(--z-loading);
+    background: var(--dark-bg);
+  }
+
+  .viewer-top {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: .35rem .75rem;
-    padding: .5rem .75rem;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--dark-bg) 60%, transparent) 0%, transparent 100%);
-    pointer-events: none;
+    padding: .4rem .75rem;
+    border-bottom: 1px solid var(--dark-border);
   }
 
   .viewer-info {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: .5rem;
     min-width: 0;
     flex: 1 1 auto;
@@ -768,6 +764,7 @@
   .info-folio-id {
     font-family: var(--font-display);
     font-size: var(--text-lg);
+    line-height: 1.2;
     color: var(--dark-text);
     letter-spacing: .04em;
   }
@@ -804,20 +801,15 @@
     &.status-badge--lacuna    { background: color-mix(in srgb, var(--dark-text) 5%, transparent); color: var(--dark-text-mid); }
   }
 
-  .layer-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: .25rem;
-    margin-left: auto;
-  }
-
   .layer-switches {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
+    align-items: center;
     gap: 3px;
-    pointer-events: auto;
+    min-width: 0;
+
+    @media (pointer: coarse) { padding-block: .5rem; margin-block: -.25rem; }
   }
 
   .layer-btn {
@@ -852,73 +844,65 @@
       background: color-mix(in srgb, var(--layer-color) 30%, var(--layer-bg));
     }
 
+    /* Touch: the chip stays small, its tap area reaches into the row's padding. */
     @media (pointer: coarse) {
-      padding: .5rem .6rem;
+      position: relative;
+      padding: .3rem .5rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -.5rem 0;
+      }
     }
   }
 
-  .layer-note {
-    margin: 0;
-    padding: 1px 6px;
-    max-width: 40ch;
-    font-family: var(--font-mono);
-    font-size: var(--text-mono);
-    text-align: right;
-    color: var(--dark-text-dim);
-    background: color-mix(in srgb, var(--dark-bg) 75%, transparent);
-  }
-
-  /* Narrow viewers: the switches form one row that scrolls sideways instead of
-     wrapping into a block over the scan. */
-  @container viewer (max-width: 640px) {
-    .layer-panel {
-      flex-basis: 100%;
-      align-items: stretch;
-      min-width: 0;
-      margin-left: 0;
-    }
-
-    .layer-switches {
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      overflow-x: auto;
-      scrollbar-width: none;
-
-      & > span { flex-shrink: 0; }
-    }
-
-    .layer-btn { white-space: nowrap; }
-
-    .layer-note {
-      max-width: none;
-      text-align: left;
-    }
-  }
-
-  /* ── Bottom: controls + prev/next ─────── */
   .viewer-bottom {
-    position: absolute;
-    inset: auto 0 0;
-    z-index: var(--z-loading);
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: .5rem;
-    padding: .5rem .75rem;
-    background: linear-gradient(0deg, color-mix(in srgb, var(--dark-bg) 60%, transparent) 0%, transparent 100%);
-    pointer-events: none;
+    align-items: stretch;
+    gap: .35rem;
+    padding: .35rem .75rem .5rem;
+    border-top: 1px solid var(--dark-border);
 
-    & > :global(*) { pointer-events: auto; }
+    & > :global(.draw-toolbar) { align-self: flex-end; }
+  }
+
+  /* Prev · controls · next in one row. */
+  .viewer-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: .5rem;
+
+    & :global(.nav-prev) { grid-column: 1; justify-self: start; }
+    & :global(.nav-next) { grid-column: 3; justify-self: end; }
+
+    & > :global(.btn) {
+      gap: .4rem;
+      padding: .3rem .5rem;
+      color: var(--dark-text-dim);
+
+      &:hover:not(:disabled) {
+        color: white;
+        background: color-mix(in srgb, var(--dark-text) 8%, transparent);
+      }
+
+      @media (pointer: coarse) { padding: .6rem .75rem; }
+    }
   }
 
   .viewer-controls {
+    grid-column: 2;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
     gap: 2px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
 
     & :global(.btn) {
-      background: color-mix(in srgb, var(--dark-bg) 55%, transparent);
+      flex-shrink: 0;
+      background: transparent;
       color: var(--dark-text-dim);
       border-color: color-mix(in srgb, var(--dark-text) 10%, transparent);
 
@@ -940,44 +924,67 @@
       }
     }
 
-    /* Comfortable touch targets */
+    /* Touch: comfortable targets; pinch and double tap replace the zoom buttons. */
     @media (pointer: coarse) {
       & :global(.btn--icon) {
         width: 2.75rem;
         height: 2.75rem;
       }
-    }
-  }
 
-  .viewer-nav {
-    display: flex;
-    align-self: stretch;
-    justify-content: space-between;
-
-    /* Spans the full width: only the links themselves may block the canvas. */
-    pointer-events: none;
-
-    & :global(.btn) {
-      pointer-events: auto;
-      gap: .4rem;
-      padding: .3rem .5rem;
-      color: var(--dark-text-dim);
-
-      &:hover:not(:disabled) {
-        color: white;
-        background: color-mix(in srgb, var(--dark-text) 8%, transparent);
-      }
-    }
-
-    & :global(.nav-next) { margin-left: auto; }
-
-    @media (pointer: coarse) {
-      & :global(.btn) { padding: .6rem .75rem; }
+      & :global(.ctl-zoom) { display: none; }
     }
   }
 
   .nav-arrow {
     font-size: var(--text-xs);
     line-height: 1;
+  }
+
+  /* Credits of the active layers: a caption, not a panel. */
+  .viewer-notes {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    line-height: 1.4;
+    color: var(--dark-text-mid);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Narrow viewers: info and switches each take one row; the switches scroll
+     sideways, the prev/next links shrink to their arrows. */
+  @container viewer (max-width: 640px) {
+    .layer-switches {
+      flex: 1 1 100%;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      & > * { flex-shrink: 0; }
+    }
+
+    .layer-btn {
+      font-size: var(--text-2xs);
+      white-space: nowrap;
+    }
+
+    .info-zoom { display: none; }
+
+    .nav-label { display: none; }
+
+    .viewer-bar {
+      gap: .25rem;
+
+      /* Six controls and both arrows have to fit a 360px phone. */
+      @media (pointer: coarse) {
+        & > :global(.btn) { padding-inline: .5rem; }
+
+        & .viewer-controls :global(.btn--icon) {
+          width: 2.5rem;
+          height: 2.5rem;
+        }
+      }
+    }
   }
 </style>
