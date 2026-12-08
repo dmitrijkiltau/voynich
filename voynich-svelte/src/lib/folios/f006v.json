@@ -134,22 +134,22 @@
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 120,
-      "y": 185
+      "x": 111,
+      "y": 188
     },
     {
       "id": "folia",
       "type": "morphology",
       "label": "FOLIA",
-      "x": 140,
+      "x": 131,
       "y": 115
     },
     {
       "id": "flosFructus",
       "type": "morphology",
       "label": "FLOS/FRUCTUS",
-      "x": 130,
-      "y": 70
+      "x": 134,
+      "y": 69
     }
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006087/full/full/0/default.jpg",

@@ -128,29 +128,29 @@
       "id": "radix",
       "type": "morphology",
       "label": "RADIX",
-      "x": 140,
-      "y": 215
+      "x": 127,
+      "y": 213
     },
     {
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 125,
+      "x": 117,
       "y": 175
     },
     {
       "id": "folia",
       "type": "morphology",
       "label": "FOLIA",
-      "x": 100,
-      "y": 135
+      "x": 105,
+      "y": 155
     },
     {
       "id": "flosFructus",
       "type": "morphology",
       "label": "FLOS/FRUCTUS",
-      "x": 135,
-      "y": 75
+      "x": 117,
+      "y": 70
     }
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006085/full/full/0/default.jpg",
@@ -176,11 +176,11 @@
     ],
     "layoutType": "irregular",
     "plantMorphology": {
-      "radix": "Zwei kartoffelförmige Tuberkel neben dem Stängelansatz; dunkel terracottafarben bemalt; einige kurz-mittellange Faserwurzeln; textfrei.",
+      "radix": "Zwei kartoffelförmige Tuberkel neben dem Stängelansatz; ockerbraun bemalt; einige kurz-mittellange Faserwurzeln; textfrei.",
       "caulis": "Gerade, vertikal; charakteristische Schlaufe (Loop) knapp unterhalb des Apex; Stängelansatz mit kurzem ungefärbtem Scheidenring.",
       "folia": "Vier-lappig, gesägter Rand, mittellange dünne Stiele; naturalistisch gekrümmt; zentrale Blattader vorhanden; grün, teils mit roher dunkler Überbemalung; keine Text-Überdeckung.",
       "flosFructus": "Mehrere mittelkleine Blüten an Astenden, teils aufrecht, teils hängend; Kelch gerundet, hellfarbig (rosenähnlich); Petalen ca. 6, zungenförmig, ausgebreitet; dunkle Überbemalung füllt Blütenkern fast vollständig; Farbe Rot (Reeds).",
-      "coloring": "Grün (Blätter), Rot (Blüten), Terracotta/Dunkelbraun (RADIX).",
+      "coloring": "Grün (Blätter), Rot (Blüten), Ockerbraun (RADIX).",
       "reedsColors": [
         "red"
       ]

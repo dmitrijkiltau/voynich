@@ -127,14 +127,14 @@
       "id": "radix",
       "type": "morphology",
       "label": "RADIX",
-      "x": 115,
+      "x": 106,
       "y": 205
     },
     {
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 115,
+      "x": 105,
       "y": 180
     },
     {
@@ -148,7 +148,7 @@
       "id": "flosFructus",
       "type": "morphology",
       "label": "FLOS/FRUCTUS",
-      "x": 115,
+      "x": 98,
       "y": 15
     }
   ],

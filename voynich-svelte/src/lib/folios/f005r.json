@@ -134,8 +134,8 @@
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 100,
-      "y": 175
+      "x": 92,
+      "y": 180
     },
     {
       "id": "folia",
@@ -148,8 +148,8 @@
       "id": "flosFructus",
       "type": "morphology",
       "label": "FLOS/FRUCTUS",
-      "x": 105,
-      "y": 85
+      "x": 92,
+      "y": 83
     }
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006084/full/full/0/default.jpg",

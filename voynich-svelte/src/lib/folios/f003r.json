@@ -134,15 +134,15 @@
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 130,
+      "x": 119,
       "y": 135
     },
     {
       "id": "folia",
       "type": "morphology",
       "label": "FOLIA",
-      "x": 125,
-      "y": 35
+      "x": 118,
+      "y": 62
     }
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006080/full/full/0/default.jpg",

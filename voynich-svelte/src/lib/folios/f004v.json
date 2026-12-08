@@ -128,29 +128,29 @@
       "id": "radix",
       "type": "morphology",
       "label": "RADIX",
-      "x": 120,
-      "y": 195
+      "x": 111,
+      "y": 190
     },
     {
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 135,
+      "x": 125,
       "y": 155
     },
     {
       "id": "folia",
       "type": "morphology",
       "label": "FOLIA",
-      "x": 120,
-      "y": 120
+      "x": 124,
+      "y": 113
     },
     {
       "id": "flosFructus",
       "type": "morphology",
       "label": "FLOS/FRUCTUS",
-      "x": 145,
-      "y": 25
+      "x": 127,
+      "y": 41
     }
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006083/full/full/0/default.jpg",

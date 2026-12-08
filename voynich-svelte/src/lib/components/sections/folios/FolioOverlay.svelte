@@ -38,6 +38,7 @@
 <style>
   .overlay {
     --marker-color: var(--gold);
+    --dot-size: 1.75em;
 
     position: absolute;
     z-index: var(--z-marker);
@@ -50,7 +51,8 @@
     background: none;
     border: none;
     transform-origin: 0 0;
-    transform: scale(calc(1 / var(--zoom, 1))) translate(-50%, -50%);
+    /* The dot, not the dot plus label, sits on the point. */
+    transform: scale(calc(1 / var(--zoom, 1))) translate(calc(var(--dot-size) / -2), -50%);
     user-select: none;
     pointer-events: auto;
     cursor: pointer;
@@ -63,8 +65,8 @@
     & .overlay-dot {
       display: grid;
       place-content: center;
-      width: 1.75em;
-      height: 1.75em;
+      width: var(--dot-size);
+      height: var(--dot-size);
       flex-shrink: 0;
       color: var(--marker-color);
       background: color-mix(in srgb, var(--marker-color) 20%, var(--parch));

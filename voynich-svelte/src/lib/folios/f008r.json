@@ -126,22 +126,22 @@
       "id": "radix",
       "type": "morphology",
       "label": "RADIX",
-      "x": 50,
-      "y": 82
+      "x": 62,
+      "y": 196
     },
     {
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 50,
-      "y": 55
+      "x": 72,
+      "y": 133
     },
     {
       "id": "folia",
       "type": "morphology",
       "label": "FOLIA",
-      "x": 50,
-      "y": 35
+      "x": 73,
+      "y": 43
     }
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006090/full/full/0/default.jpg",
@@ -167,8 +167,8 @@
     "layoutType": "horizontal-multi",
     "plantMorphology": {
       "radix": "Rhizom-artig, horizontal ausladend, goldbraun konturiert (keine Füllung, kein Dunkelrot); textfrei.",
-      "caulis": "Einzelner, schlanker zentraler Stiel mit markanter weißer Spatha/Kragen-Struktur (ikonographisches Arum-Merkmal); bilateral von P1–P3-Text umgeben.",
-      "folia": "Ein großes, tiefgrünes, dreilappiges Blatt (Handform/Fledermaus-Silhouette, Stolfi: ”bat-plant”) im oberen Foliodrittel; textfrei (über Paragraphebene).",
+      "caulis": "Einzelner, schlanker zentraler Stiel, der unter dem großen Blatt ein kleines, quer liegendes grünes Blatt durchstößt; bilateral von P1–P3-Text umgeben.",
+      "folia": "Ein großes, tiefgrünes, dreilappiges Blatt (Handform/Fledermaus-Silhouette, Stolfi: ”bat-plant”) im oberen Foliodrittel, darunter ein kleines, flaches zweites Blatt; textfrei (über Paragraphebene).",
       "flosFructus": "Nicht dargestellt (präflorales Stadium oder Kolben fehlt).",
       "coloring": "Nur grün.",
       "reedsColors": [

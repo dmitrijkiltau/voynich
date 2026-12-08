@@ -128,29 +128,29 @@
       "id": "radix",
       "type": "morphology",
       "label": "RADIX",
-      "x": 50,
-      "y": 82
+      "x": 77,
+      "y": 205
     },
     {
       "id": "caulis",
       "type": "morphology",
       "label": "CAULIS",
-      "x": 50,
-      "y": 55
+      "x": 74,
+      "y": 182
     },
     {
       "id": "folia",
       "type": "morphology",
       "label": "FOLIA",
-      "x": 50,
-      "y": 35
+      "x": 53,
+      "y": 144
     },
     {
       "id": "flosFructus",
       "type": "morphology",
       "label": "FLOS/FRUCTUS",
-      "x": 50,
-      "y": 15
+      "x": 118,
+      "y": 86
     }
   ],
   "scanUrl": "https://collections.library.yale.edu/iiif/2/1006091/full/full/0/default.jpg",
@@ -173,7 +173,7 @@
       "radix": "Orange/braune, faserig-verzweigte Wurzel an der Basis; vollständig textfrei.",
       "caulis": "Einzelner aufrechter Hauptstängel, dünn, leicht links versetzt; glatte grüne Oberfläche ohne Textur-Annotation.",
       "folia": "3–4 Paare großer, oval-elliptischer, glattrandiger Blätter in alternierend-gegenständiger Anordnung; mittelgrün; Text erscheint in Segmenten zwischen den Blattniveaus.",
-      "flosFructus": "3 terminale Röhrenblüten; bikolores Perigon (rot/orange Kronröhrenspitze, blau-violette Röhrenmitte), geöffnet nach oben.",
+      "flosFructus": "4 terminale Röhrenblüten; bikolores Perigon (rot/orange Kronröhrenspitze, blau-violette Röhrenmitte), geöffnet nach oben.",
       "coloring": "Grün (Stängel/Blätter), Rot+Blau (Blüten), Orange/Braun (Wurzel). Orange-RADIX."
     },
     "layoutStructure": "17 Paragraphen (P.1–P.17) + kein separates Pflanzenlabel. Zwei Textblöcke: oberer Block (P.1–P.11, FLOS/obere CAULIS-Höhe, ~10 Zeilen) + unterer Block (P.12–P.17, untere FOLIA/CAULIS-Basis, ~5 Zeilen). {plant}-Marker in 13 von 17 Paragraphen als Unterbrechungs-Marker. P.11 endet mit sorain={plant} (Einzeltoken), P.17 mit dain·chear·daiin={plant}. Quire-A-Abschlussmarkierung SE-Ecke (^pm9)."
