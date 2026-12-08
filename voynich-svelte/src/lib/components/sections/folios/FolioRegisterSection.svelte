@@ -521,6 +521,7 @@
     color: var(--dark-text);
 
     @media (max-width: 1200px) { padding-inline: 1.8rem; }
+    @media (max-width: 480px) { padding-inline: 1rem; }
   }
 
   /* ── Progress hero ────────────────────────────────── */
@@ -734,7 +735,7 @@
 
   .fr-map-cell {
     flex: 1 1 0;
-    min-width: 2px;
+    min-width: 1px;
     padding: 0;
     border: none;
     border-radius: 1px;

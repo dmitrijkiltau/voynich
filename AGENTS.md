@@ -25,12 +25,40 @@ Repository root: `AGENTS.md`, `CLAUDE.md`, `scripts/`, `voynich-svelte/` (the ap
 - Types with JSDoc `@typedef`; never create `*.ts` or `*.tsx` files.
 - Components: search existing ones first. Reuse → refactor → extend → create; create only if reuse would reduce clarity. No copies with minor edits.
 - Content belongs in data files (`*.data.js`, `*.content.js`), not in components. No parallel data structures.
+- UI is visual first and works on phone, tablet and desktop: see Visual First.
 
 ## SHOULD
 
 - Do not wrap `*Section.svelte` components in extra containers unless the layout requires it.
 - Follow the neighboring files: naming, layout, state management. Consistency beats preference.
 - Prefer targeted modifications over rewrites unless asked.
+
+---
+
+# Visual First
+
+A page shows before it tells. The scan, figure, table or key number comes first; prose explains only what the visual cannot. Archived pages are not reworked.
+
+## Show less, mean more
+
+- Hide what is empty: no rows of "—"; drop a field or a whole group without values.
+- Show each value once. No badge that repeats the number beside it, no label that repeats its heading.
+- Compress long lists: ranges and counts (`P1.1–T4.28 (28 of 53 lines)`), not 28 ids. A full list goes behind a disclosure.
+- Data text in another language than the page is marked with `lang`.
+
+## Three layouts
+
+Every change works at phone (390 px), tablet portrait (820 px) and desktop (1440 px). Breakpoints follow `--bp-sm` 480, `--bp-md` 768 and `--bp-lg` 1024 (media queries cannot read tokens: write the number, keep it equal to the token). Prefer container queries for components that live in different widths.
+
+| Rule | How |
+|---|---|
+| No horizontal page scroll | Wide tables and code sit in `.table-wrap` (`render-markdown.js` wraps Markdown tables); chip and switch rows scroll sideways in their own box |
+| Nothing covers content at rest | Overlay chrome sits beside the fitted content, never on it |
+| Reading text never pans | Text lives in normal scroll flow, not inside a pan/zoom canvas |
+| No squeezed columns | Toolbars wrap into full-width rows below their title; grids collapse to one column before cells get narrower than their content |
+| No weird breaks | `overflow-wrap: break-word`, never `anywhere`; headings keep `line-height: 1.25` and `text-wrap: balance` |
+| No truncation | Placeholders, labels and buttons fit at 390 px |
+| Touch | Targets at least `2.75rem` under `(pointer: coarse)`; no keyboard hints (⌘K) and no hover-only information on touch |
 
 ---
 
@@ -162,6 +190,8 @@ Translator, reference sequences and status summary of the archived model live in
 
 ## Folios
 
+The scan is the page. From 1024 px the viewer fills the screen and the details (`FolioDetail.svelte`) scroll in their own column beside it; below, the viewer (70svh) sits above the details. A fitted scan sits between the viewer's top and bottom bars. The prose fields of the folio JSON are German only.
+
 1. Update the existing JSON in `src/lib/folios/`, or create it.
 2. Add a new page to its quire's `pages` in `FOLIO_PAGES`, or to `LACUNA` if physically missing (then no JSON). The status (transcribed, analyzed) is derived at runtime, never set.
 3. If transcription lines, a scan or `FOLIO_IMAGES` changed, regenerate the word positions of the viewer's text layers (`folios/word-boxes/`, never edited by hand): `python3 scripts/folio_layout/place_words.py`. They drive the display only (from The Voynichese Project, Apache 2.0, see `word-boxes/NOTICE.md`); pages listed as `not placed` show lines in transcription order.
@@ -203,4 +233,4 @@ The single source of truth is the `version` in `voynich-svelte/package.json`, im
 
 Run `npm run check` and `npm run lint` before finishing. No test server and no browser tests: manual testing is done by the user.
 
-Verify: no hardcoded design values, no TypeScript, no unnecessary new components, SvelteKit route conventions, imports consistent with the architecture, data in data files, runes preserved.
+Verify: no hardcoded design values, no TypeScript, no unnecessary new components, SvelteKit route conventions, imports consistent with the architecture, data in data files, runes preserved, the Visual First rules at all three widths.

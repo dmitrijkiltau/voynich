@@ -224,8 +224,8 @@ export const MESSAGES = {
 	// ── Folio detail panel ───────────────────────────────────────
 	'folioDetail.r60.active': { en: 'active', de: 'aktiv' },
 	'folioDetail.r60.inactive': { en: 'not active', de: 'nicht aktiv' },
-	'folioDetail.allParagraphs': { en: 'all paragraphs', de: 'alle Paragraphen' },
-	'folioDetail.of': { en: 'of', de: 'von' },
+	'folioDetail.allLines': { en: 'all {total} lines', de: 'alle {total} Zeilen' },
+	'folioDetail.lines': { en: '{ranges} ({count} of {total} lines)', de: '{ranges} ({count} von {total} Zeilen)' },
 	'folioDetail.deviating': { en: 'diverging: {words}', de: 'abweichend: {words}' },
 	'folioDetail.currier': { en: 'Currier {class}', de: 'Currier {class}' },
 

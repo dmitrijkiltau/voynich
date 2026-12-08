@@ -72,6 +72,7 @@
   --content-max:     860px;
   --site-max:        1200px;
   --context-panel-w: 380px;
+  --folio-panel-w:   clamp(340px, 34vw, 560px); /* folio details beside the viewer */
 
   /* glass / overlay tints on parchment */
   --glass-xs:  color-mix(in srgb, var(--parch) 12%, transparent);

@@ -101,8 +101,10 @@ h2 {
   margin-bottom: 1.2rem;
 }
 
+/* Headings set tight: the body's reading line-height makes wrapped headings fall apart. */
 h1, h2, h3, h4 {
   text-wrap: balance;
+  line-height: 1.25;
 }
 
 .section-heading {

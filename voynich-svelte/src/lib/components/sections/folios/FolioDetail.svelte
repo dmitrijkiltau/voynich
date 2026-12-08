@@ -1,7 +1,7 @@
 <script>
   import { FOLIO_PAGES } from '$lib';
   import { lazyModule } from '$lib/lazy.svelte.js';
-  import { groupTranscribers, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+  import { groupTranscribers, locusRanges, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
   import ChipsSection from '../../ChipsSection.svelte';
   import InfoCard from '../../InfoCard.svelte';
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
@@ -21,10 +21,17 @@
 
   const C = $derived(folioDetailContent(getLocale()));
 
+  // The descriptive prose in the folio JSON (iconography, layout, references) exists in German only.
+  const DATA_LANG = 'de';
+
   const quire = $derived(findQuire(folioId, FOLIO_PAGES));
   const transcriptionUrl = $derived(quire ? trUrl(folioId, quire.q) : null);
   const ico = $derived(folioData?.iconographic ?? null);
   const analysis = $derived(folioData?.analysis ?? null);
+  const hasBaseData = $derived(
+    !!(folioData?.registerType || folioData?.languageClass || folioData?.writerHand
+      || analysis?.botanicalId || analysis?.alternatives?.length || analysis?.petersenRef),
+  );
   // Script measurements on the page image, independent of the descriptions in `iconographic`.
   const paint = $derived(folioData?.imageAnalysis?.paint ?? null);
   // The archived model is loaded only once its toggle is on.
@@ -72,18 +79,16 @@
   );
 
   /** @param {import('$lib/eva-utils.js').TranscriberGroup} group */
-  function transcriberLabel({ siglen, paras, isAll, diverging }) {
-    const label = isAll
-      ? `${paras[0]}–${paras.at(-1)} (${tt('folioDetail.allParagraphs')}), n=${siglen.length}`
-      : `${paras.join('/')} (${paras.length} ${tt('folioDetail.of')} ${paragraphCount})`;
-    return diverging.length ? `${label}: ${tt('folioDetail.deviating', { words: diverging.join(', ') })}` : label;
+  function transcriberCoverage({ paras, isAll }) {
+    if (isAll) return tt('folioDetail.allLines', { total: paragraphCount });
+    return tt('folioDetail.lines', { ranges: locusRanges(paras), count: paras.length, total: paragraphCount });
   }
 </script>
 
-{#snippet field(/** @type {string} */ label, /** @type {string} */ value)}
+{#snippet field(/** @type {string} */ label, /** @type {string} */ value, /** @type {string | undefined} */ lang = undefined)}
   <div class="field">
     <span class="field-key">{label}</span>
-    <span class="field-val">{value}</span>
+    <span class="field-val" {lang}>{value}</span>
   </div>
 {/snippet}
 
@@ -99,38 +104,46 @@
     </div>
   {/if}
 
-  <section>
-    <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
-    <dl class="detail-list">
-      <dt>{C.fields.registerType}</dt>
-      <dd>{folioData?.registerType ? pick(REGISTER_LABEL[folioData.registerType] ?? folioData.registerType, getLocale()) : '—'}</dd>
+  {#if hasBaseData}
+    <section>
+      <h2 class="lbl-xs section-title">{C.sections.baseData}</h2>
+      <dl class="detail-list">
+        {#if folioData.registerType}
+          <dt>{C.fields.registerType}</dt>
+          <dd>{pick(REGISTER_LABEL[folioData.registerType] ?? folioData.registerType, getLocale())}</dd>
+        {/if}
 
-      <dt>{C.fields.languageClass}</dt>
-      <dd>{folioData?.languageClass ? tt('folioDetail.currier', { class: folioData.languageClass }) : '—'}</dd>
+        {#if folioData.languageClass}
+          <dt>{C.fields.languageClass}</dt>
+          <dd>{tt('folioDetail.currier', { class: folioData.languageClass })}</dd>
+        {/if}
 
-      <dt>{C.fields.writerHand}</dt>
-      <dd>{folioData?.writerHand ?? '—'}</dd>
+        {#if folioData.writerHand}
+          <dt>{C.fields.writerHand}</dt>
+          <dd>{folioData.writerHand}</dd>
+        {/if}
 
-      {#if analysis?.botanicalId}
-        <dt>{C.fields.botanicalId}</dt>
-        <dd><em>{analysis.botanicalId}</em></dd>
-      {/if}
+        {#if analysis?.botanicalId}
+          <dt>{C.fields.botanicalId}</dt>
+          <dd><em>{analysis.botanicalId}</em></dd>
+        {/if}
 
-      {#if analysis?.alternatives?.length}
-        <dt>{C.fields.alternatives}</dt>
-        <dd>
-          {#each analysis.alternatives as alt, i (alt.taxon)}
-            {#if i > 0}, {/if}<em>{alt.taxon}</em>
-          {/each}
-        </dd>
-      {/if}
+        {#if analysis?.alternatives?.length}
+          <dt>{C.fields.alternatives}</dt>
+          <dd>
+            {#each analysis.alternatives as alt, i (alt.taxon)}
+              {#if i > 0}, {/if}<em>{alt.taxon}</em>
+            {/each}
+          </dd>
+        {/if}
 
-      {#if analysis?.petersenRef}
-        <dt>{C.fields.petersen}</dt>
-        <dd>{analysis.petersenRef}</dd>
-      {/if}
-    </dl>
-  </section>
+        {#if analysis?.petersenRef}
+          <dt>{C.fields.petersen}</dt>
+          <dd lang={DATA_LANG}>{analysis.petersenRef}</dd>
+        {/if}
+      </dl>
+    </section>
+  {/if}
 
   {#if codicology.length}
     <section>
@@ -153,16 +166,16 @@
   {#if transcribers.length}
     <section class="full-width">
       <h2 class="lbl-xs section-title">{C.sections.transcribers}</h2>
-      <dl class="detail-list">
-        <dt>{C.fields.siglen}</dt>
-        <dd class="transcribers">
-          {#each transcribers as group (group.siglen.join('-'))}
-            <div class="transcriber">
-              <span class="transcriber-siglen">{group.siglen.join(' · ')}</span>
-              <span class="mono-text">{transcriberLabel(group)}</span>
-            </div>
-          {/each}
-        </dd>
+      <dl class="transcribers">
+        {#each transcribers as group (group.siglen.join('-'))}
+          <dt class="transcriber-siglen" title={C.fields.siglen}>{group.siglen.join(' · ')}</dt>
+          <dd class="transcriber-text">
+            <span class="transcriber-coverage">{transcriberCoverage(group)}</span>
+            {#if group.diverging.length}
+              <span class="mono-text">{tt('folioDetail.deviating', { words: group.diverging.join(', ') })}</span>
+            {/if}
+          </dd>
+        {/each}
       </dl>
     </section>
   {/if}
@@ -185,11 +198,11 @@
       {#if ico.illustrationType || layoutText}
         <div class="field-grid">
           {#if ico.illustrationType}
-            {@render field(C.fields.illuType, ico.illustrationType)}
+            {@render field(C.fields.illuType, ico.illustrationType, DATA_LANG)}
           {/if}
 
           {#if layoutText}
-            {@render field(C.fields.layout, layoutText)}
+            {@render field(C.fields.layout, layoutText, DATA_LANG)}
           {/if}
         </div>
       {/if}
@@ -201,7 +214,7 @@
             {#each Object.entries(ico.plantMorphology) as [key, val] (key)}
               <div class="inline-row">
                 <dt class="morph-key">{pick(MORPH_LABELS[key] ?? key.toUpperCase(), getLocale())}</dt>
-                <dd class="mono-text">{val}</dd>
+                <dd class="mono-text" lang={DATA_LANG}>{val}</dd>
               </div>
             {/each}
           </dl>
@@ -289,7 +302,7 @@
       font-size: var(--text-mono);
       color: var(--dark-text-dim);
       line-height: 1.5;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     /* ── Source links ─────────────────────── */
@@ -343,7 +356,7 @@
       & dd {
         margin: 0;
         min-width: 0;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
       }
 
       & em { font-style: italic; }
@@ -358,23 +371,31 @@
     }
 
     & .transcribers {
-      display: flex;
-      flex-direction: column;
-      gap: .1rem;
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: .5rem .75rem;
+      margin: 0;
     }
 
-    & .transcriber {
+    & .transcriber-text {
       display: flex;
-      gap: .45rem;
-      align-items: baseline;
+      flex-direction: column;
+      min-width: 0;
+      margin: 0;
+    }
+
+    & .transcriber-coverage {
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      line-height: 1.5;
+      color: var(--dark-text);
     }
 
     & .transcriber-siglen {
       font-family: var(--font-mono);
       font-size: var(--text-mono);
       font-weight: 600;
-      flex-shrink: 0;
-      min-width: 5ch;
+      line-height: 1.5;
     }
 
     /* ── Stacked key / value fields ───────── */

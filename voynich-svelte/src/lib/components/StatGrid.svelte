@@ -59,6 +59,7 @@
 
     @media (max-width: 480px) {
       grid-template-columns: 1fr !important;
+      gap: .75rem;
     }
   }
 </style>

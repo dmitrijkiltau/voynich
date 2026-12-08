@@ -99,6 +99,9 @@
       vertical-align: top;
     }
 
+    /* Row labels stay readable; on narrow screens the table scrolls instead (.table-wrap). */
+    & :global(td:first-child) { min-width: 9rem; }
+
     & :global(tr:nth-child(even) td) {
       background: var(--tint-xs);
     }

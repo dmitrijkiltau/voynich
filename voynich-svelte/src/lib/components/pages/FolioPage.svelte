@@ -1,7 +1,6 @@
 <script>
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { MediaQuery } from 'svelte/reactivity';
   import { LACUNA, STATS } from '$lib';
   import { deriveStatus } from '$lib/eva-utils.js';
   import { link, tt } from '$lib/i18n/locale.svelte.js';
@@ -29,10 +28,6 @@
    * }}
    */
   let { data } = $props();
-
-  // Keep in sync with the compact breakpoint in the component styles. On compact
-  // screens the details leave the pan layer and follow the viewer in page flow.
-  const compact = new MediaQuery('max-width: 768px');
 
   const status = $derived(deriveStatus(data.folioData, data.folioId, LACUNA));
   const imageUrl = $derived(`/folios/images/${folioImageName(data.folioId)}.webp`);
@@ -193,10 +188,6 @@
   </label>
 {/snippet}
 
-{#snippet details()}
-  <FolioDetail folioData={data.folioData} folioId={data.folioId} showArchive={on.archive} />
-{/snippet}
-
 <div class="folio-page">
   <FolioImageViewer
     {imageUrl}
@@ -205,7 +196,6 @@
     {status}
     prev={data.prev}
     next={data.next}
-    side={compact.current ? undefined : details}
     {layers}
     onToggleLayer={id => flip(/** @type {ToggleId} */ (id))}
     {notes}
@@ -234,24 +224,24 @@
     {/if}
   </FolioImageViewer>
 
-  {#if compact.current}
-    <aside class="folio-details" aria-label={tt('folio.details')}>
-      {@render details()}
-    </aside>
-  {/if}
+  <aside class="folio-details" aria-label={tt('folio.details')}>
+    <FolioDetail folioData={data.folioData} folioId={data.folioId} showArchive={on.archive} />
+  </aside>
 </div>
 
 <style>
+  /* Compact (phones, tablets in portrait): viewer on top, leaving room to scroll
+     on to the details below. Wide: the scan fills the screen and the details
+     scroll in their own column beside it. */
   .folio-page {
     display: grid;
-    grid-template-rows: 1fr;
-    min-height: calc(100dvh - var(--nav-h));
+    grid-template-rows: 70svh auto;
     background: var(--dark-bg);
 
-    /* Compact: viewer on top (leaving room to scroll on to the details), details below. */
-    @media (max-width: 768px) {
-      grid-template-rows: 70svh auto;
-      min-height: 0;
+    @media (min-width: 1024px) {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr) var(--folio-panel-w);
+      height: calc(100dvh - var(--nav-h));
     }
   }
 
@@ -281,5 +271,15 @@
   .folio-details {
     padding: 1.5rem 1rem 3rem;
     border-top: 1px solid var(--dark-border);
+
+    @media (min-width: 1024px) {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 1.25rem 1.5rem 3rem;
+      border-top: none;
+      border-left: 1px solid var(--dark-border);
+      scrollbar-color: var(--dark-border) transparent;
+    }
   }
 </style>

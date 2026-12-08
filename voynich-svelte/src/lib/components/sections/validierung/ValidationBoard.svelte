@@ -54,7 +54,10 @@
 							{:else}
 								<span class="vb-head">
 									<span class="vb-name">{item.label}</span>
-									<span class="vb-badge">{item.status.label}</span>
+									<!-- Checks without a verdict label themselves with their value: show it once. -->
+									{#if item.status.label !== item.status.display}
+										<span class="vb-badge">{item.status.label}</span>
+									{/if}
 								</span>
 								{#if item.archived}<span class="vb-tag">{tt('val.archived.tag')}</span>{/if}
 								<span class="vb-value">{item.status.display ?? '—'}</span>

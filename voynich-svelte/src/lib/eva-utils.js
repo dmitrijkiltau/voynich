@@ -623,6 +623,25 @@ export function groupTranscribers(paragraphs, maxDiverging = 5) {
 		});
 }
 
+/**
+ * Compresses locus ids in page order into runs of consecutive line numbers,
+ * keeping the ids at both ends: ["P1.1", "P1.2", "T1.3", "L.5"] -> "P1.1–T1.3, L.5".
+ * Units that restart their numbering ("P.4", "S.1") start a new run.
+ * @param {string[]} ids
+ * @returns {string}
+ */
+export function locusRanges(ids) {
+	const line = (/** @type {string} */ id) => Number(/\.(\d+)$/.exec(id)?.[1] ?? NaN);
+	/** @type {string[][]} */
+	const runs = [];
+	for (const id of ids) {
+		const run = runs.at(-1);
+		if (run && line(id) === line(run.at(-1) ?? '') + 1) run.push(id);
+		else runs.push([id]);
+	}
+	return runs.map(run => (run.length > 1 ? `${run[0]}–${run.at(-1)}` : run[0])).join(', ');
+}
+
 // ── Folio utilities ─────────────────────────────────────────────────────────
 
 /**

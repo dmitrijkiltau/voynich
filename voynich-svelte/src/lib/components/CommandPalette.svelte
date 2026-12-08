@@ -293,6 +293,9 @@
 			color: var(--ink-f);
 			opacity: .55;
 			letter-spacing: .08em;
+
+			/* Touch devices have no keyboard shortcut; the hint would only crop the placeholder. */
+			@media (pointer: coarse) { display: none; }
 		}
 	}
 

@@ -19,9 +19,8 @@
    * a drawing layer and prev/next navigation. `sheet` is rendered on the scan in
    * image space, given the natural size of the image. `layers` are the switches of
    * the page; the `morphology` one also rules the markers of that type, other marker
-   * types get a switch of their own. When `side` is given it is rendered next to
-   * the scan inside the pan layer (counter-scaled, so its text size stays
-   * constant); compact layouts render the details outside the viewer instead.
+   * types get a switch of their own. A fitted scan sits between the top and
+   * bottom bars, so no control covers it until the reader zooms in.
    *
    * @type {{
    *   imageUrl: string,
@@ -36,7 +35,6 @@
    *   settings?: import('svelte').Snippet,
    *   sheet?: import('svelte').Snippet<[{ width: number, height: number }]>,
    *   children?: import('svelte').Snippet,
-   *   side?: import('svelte').Snippet,
    * }}
    */
   let {
@@ -52,7 +50,6 @@
     settings,
     sheet,
     children,
-    side,
   } = $props();
 
   const MIN_ZOOM = 0.05;
@@ -68,7 +65,8 @@
   let canvasEl = $state(/** @type {HTMLElement | null} */ (null));
   let imageEl = $state(/** @type {HTMLImageElement | null} */ (null));
   let wrapperEl = $state(/** @type {HTMLElement | null} */ (null));
-  let detailEl = $state(/** @type {HTMLElement | null} */ (null));
+  let topEl = $state(/** @type {HTMLElement | null} */ (null));
+  let bottomEl = $state(/** @type {HTMLElement | null} */ (null));
 
   /* ── View transform ──────────────────── */
   let zoom = $state(1);
@@ -202,11 +200,17 @@
       // A quarter turn swaps the on-screen footprint of the scan.
       const quarterTurn = rotate % 180 !== 0;
       const [fitW, fitH] = quarterTurn ? [ih, iw] : [iw, ih];
-      const detailW = detailEl?.offsetWidth ?? 0;
-      const z = Math.min(Math.max((cw - detailW) / fitW, MIN_ZOOM), ch / fitH, MAX_FIT_ZOOM);
+      // Fit between the bars; on very short canvases let them overlap rather than shrink the scan away.
+      const top = topEl?.offsetHeight ?? 0;
+      const bottom = bottomEl?.offsetHeight ?? 0;
+      const freeH = Math.max(ch - top - bottom, ch * 0.6);
+      const z = Math.max(Math.min(cw / fitW, freeH / fitH, MAX_FIT_ZOOM), MIN_ZOOM);
+      // Screen offset of the free area's center, mapped into the unrotated pan frame.
+      const shift = (Math.min(top, ch - freeH) - Math.max(0, ch - freeH - top)) / 2;
+      const rad = (rotate * Math.PI) / 180;
       zoom = z;
-      panX = (cw - iw * z - detailW) / 2;
-      panY = (ch - ih * z) / 2;
+      panX = (cw - iw * z) / 2 + shift * Math.sin(rad);
+      panY = (ch - ih * z) / 2 + shift * Math.cos(rad);
       fitted = true;
     });
   }
@@ -495,23 +499,16 @@
             style:scale={zoom}
             style:--zoom={zoom}
           >
-            <div class="pan-content">
-              <img
-                bind:this={imageEl}
-                src={imageUrl}
-                alt={tt('viewer.imageAria', { id: folioId })}
-                class="folio-image"
-                class:folio-image--loaded={imageLoaded}
-                onload={onImageLoad}
-                onerror={onImageError}
-                draggable="false"
-              />
-              {#if side}
-                <div class="detail-anchor" bind:this={detailEl}>
-                  {@render side()}
-                </div>
-              {/if}
-            </div>
+            <img
+              bind:this={imageEl}
+              src={imageUrl}
+              alt={tt('viewer.imageAria', { id: folioId })}
+              class="folio-image"
+              class:folio-image--loaded={imageLoaded}
+              onload={onImageLoad}
+              onerror={onImageError}
+              draggable="false"
+            />
             {#if imageLoaded}
               {#if sheet}
                 <div class="sheet-layer" inert={drawMode}>
@@ -533,7 +530,7 @@
     </div>
   </div>
 
-  <header class="viewer-top">
+  <header class="viewer-top" bind:this={topEl}>
     <div class="viewer-info">
       <span class="info-folio-id">{folioId}</span>
       {#if status}
@@ -576,7 +573,7 @@
     {/if}
   </header>
 
-  <div class="viewer-bottom">
+  <div class="viewer-bottom" bind:this={bottomEl}>
     {#if imageLoaded && drawMode}
       <DrawingToolbar store={drawingStore} onClose={() => setDrawMode(false)} />
     {/if}
@@ -642,6 +639,7 @@
     height: 100%;
     overflow: hidden;
     background: var(--dark-bg);
+    container: viewer / inline-size;
 
     &:focus { outline: none; }
 
@@ -688,13 +686,6 @@
     transform-origin: 0 0;
   }
 
-  .pan-content {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    width: max-content;
-  }
-
   .folio-image {
     display: block;
     max-width: none;
@@ -704,16 +695,6 @@
     pointer-events: none;
 
     &.folio-image--loaded { opacity: 1; }
-  }
-
-  /* Counter-scaled so the details read at their natural size at any zoom. */
-  .detail-anchor {
-    flex-shrink: 0;
-    width: clamp(320px, 50vw, 800px);
-    padding-left: 1.5rem;
-    transform: scale(calc(1 / var(--zoom)));
-    transform-origin: 0 0;
-    pointer-events: auto;
   }
 
   /* Keeps the z-order of the sheets to themselves: drawings and markers stay on top. */
@@ -885,6 +866,33 @@
     text-align: right;
     color: var(--dark-text-dim);
     background: color-mix(in srgb, var(--dark-bg) 75%, transparent);
+  }
+
+  /* Narrow viewers: the switches form one row that scrolls sideways instead of
+     wrapping into a block over the scan. */
+  @container viewer (max-width: 640px) {
+    .layer-panel {
+      flex-basis: 100%;
+      align-items: stretch;
+      min-width: 0;
+      margin-left: 0;
+    }
+
+    .layer-switches {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      & > span { flex-shrink: 0; }
+    }
+
+    .layer-btn { white-space: nowrap; }
+
+    .layer-note {
+      max-width: none;
+      text-align: left;
+    }
   }
 
   /* ── Bottom: controls + prev/next ─────── */

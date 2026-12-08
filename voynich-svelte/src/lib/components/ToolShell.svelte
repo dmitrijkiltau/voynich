@@ -102,8 +102,10 @@
     color: var(--dark-text-dim);
   }
 
+  /* Beside the title while there is room, otherwise a full-width row below it
+     (never a narrow column squeezed next to the title). */
   .tool-bar-actions {
-    flex: 1;
+    flex: 1 1 24rem;
     justify-content: flex-end;
     min-width: 0;
     display: flex;

@@ -43,6 +43,9 @@ export function renderMarkdown(md) {
 		},
 	});
 
-	const html = String(instance.parse(md));
+	// Wide tables scroll inside their own box instead of widening the page on small screens.
+	const html = String(instance.parse(md))
+		.replaceAll('<table>', '<div class="table-wrap"><table>')
+		.replaceAll('</table>', '</table></div>');
 	return { html, headings };
 }
