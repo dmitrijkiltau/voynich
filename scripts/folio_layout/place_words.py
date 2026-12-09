@@ -57,8 +57,9 @@ Licensed under the Apache License, Version 2.0 (`LICENSE-APACHE-2.0.txt`).
 
 Changes: the word boxes were converted from XML to JSON, fitted onto this
 project's scans (scale, offset, slant and local corrections, reduced to the middle
-band of each box) and grouped by the line ids of the folio transcriptions. Pages on
-which the fit failed are left out.
+band of each box) and grouped by the line ids of the folio transcriptions. Labels and
+margin marks the source does not contain were measured on the scans and added. Pages
+on which the fit failed are left out.
 '''
 
 # Image height used for registration, and the reduction of the first, global search.
@@ -84,6 +85,26 @@ MIN_FIT = 0.1
 LOCAL_PASSES = (0.45, 0.3, 0.15)
 # Tilts (rise per pixel) tried for each paragraph line.
 TILTS = np.linspace(-0.04, 0.04, 9)
+# Lines the source does not contain, measured by hand on the app's image:
+# (left, vertical centre, width, word) in thousandths of the image width and height.
+MANUAL = {
+    'f2r': {'L.1': [[867.0, 388.3, 59.1, 'ytoain']]},
+    # Margin marks: the first glyph of a line that the source leaves out.
+    'f49v': {
+        'L.6': [[299.5, 255.0, 10.9, '*']],
+        'L.11': [[284.5, 375.2, 11.6, '*']],
+        'L.14': [[277.7, 458.0, 8.9, '*']],
+        'L.15': [[279.7, 483.7, 10.2, '*']],
+        'L.18': [[268.8, 550.3, 10.9, '*']],
+        'L.21': [[265.4, 606.3, 10.9, '*']],
+    },
+    'f66r': {
+        'M.9': [[107.0, 234.4, 8.9, '*']],
+        'M.27': [[124.6, 574.3, 10.0, '*']],
+    },
+    # A whole line the source has no words for: one box, shared among its words by length.
+    'f106r': {'P.29': [[139.0, 541.0, 730.0, 'saiinchalchlalakalykalaiinokaiinqokaiinarokaiincharaiiny']]},
+}
 
 
 def source_archive():
@@ -476,6 +497,7 @@ def place(job):
                 round(float(x1 - x0) / width * 1000, 1),
                 words[i][4],
             ])
+    lines.update(MANUAL.get(folio, {}))
     word_height = float(np.median(placed[:, 3] - placed[:, 1])) / 0.56
     ordered = {lid: lines[lid] for lid in paragraphs if lid in lines}
     return folio, {'size': round(word_height / height * 1000, 2), 'lines': ordered}, fit

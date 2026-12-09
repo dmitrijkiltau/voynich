@@ -9,5 +9,6 @@ Licensed under the Apache License, Version 2.0 (`LICENSE-APACHE-2.0.txt`).
 
 Changes: the word boxes were converted from XML to JSON, fitted onto this
 project's scans (scale, offset, slant and local corrections, reduced to the middle
-band of each box) and grouped by the line ids of the folio transcriptions. Pages on
-which the fit failed are left out.
+band of each box) and grouped by the line ids of the folio transcriptions. Labels and
+margin marks the source does not contain were measured on the scans and added. Pages
+on which the fit failed are left out.
