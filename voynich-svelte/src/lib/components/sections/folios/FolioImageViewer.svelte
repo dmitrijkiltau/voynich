@@ -2,7 +2,10 @@
   import FolioOverlay from './FolioOverlay.svelte';
   import DrawingLayer from './DrawingLayer.svelte';
   import DrawingToolbar from './DrawingToolbar.svelte';
+  import ImageFilter from './ImageFilter.svelte';
+  import ImageFilterPanel from './ImageFilterPanel.svelte';
   import { createDrawingStore } from './drawing-store.svelte.js';
+  import { createImageFilter } from './image-filter.svelte.js';
   import Button from '$lib/components/Button.svelte';
   import { goto } from '$app/navigation';
   import { SvelteMap } from 'svelte/reactivity';
@@ -124,6 +127,16 @@
   $effect(() => {
     drawingStore.reload(folioId);
   });
+
+  /* ── Image filter ────────────────────── */
+  const imageFilter = createImageFilter();
+  let filterOpen = $state(false);
+  /** One viewer per page, so a fixed id is enough. */
+  const filterId = 'folio-image-filter';
+  const mirrored = $derived(imageFilter.settings.mirror);
+  /** A mirrored scan no longer matches the layers, so they step aside. */
+  const showLayers = $derived(imageLoaded && !mirrored);
+  const viewNotes = $derived(mirrored ? [...notes, tt('filter.mirror.note')] : notes);
 
   /* ── Info bar ────────────────────────── */
   const plantName = $derived(folioData?.analysis?.botanicalId ?? '');
@@ -363,9 +376,14 @@
 
   /** @param {boolean} on */
   function setDrawMode(on) {
-    drawMode = on;
+    drawMode = on && !mirrored;
     endGestures();
-    if (!on) drawingHover = null;
+    if (!drawMode) drawingHover = null;
+  }
+
+  function toggleMirror() {
+    imageFilter.toggle('mirror');
+    if (imageFilter.settings.mirror) setDrawMode(false);
   }
 
   /** @param {string} id */
@@ -412,6 +430,9 @@
     f: toggleFullscreen,
     d: () => setDrawMode(!drawMode),
     D: () => setDrawMode(!drawMode),
+    e: () => (filterOpen = !filterOpen),
+    i: () => imageFilter.toggle('invert'),
+    m: toggleMirror,
   };
 
   /** @param {KeyboardEvent} e */
@@ -537,11 +558,13 @@
               alt={tt('viewer.imageAria', { id: folioId })}
               class="folio-image"
               class:folio-image--loaded={imageLoaded}
+              class:folio-image--mirrored={mirrored}
+              style:filter={imageFilter.neutral ? undefined : `url(#${filterId})`}
               onload={onImageLoad}
               onerror={onImageError}
               draggable="false"
             />
-            {#if imageLoaded}
+            {#if showLayers}
               {#if sheet}
                 <div class="sheet-layer" inert={drawMode}>
                   {@render sheet(imageSize)}
@@ -562,7 +585,15 @@
     </div>
   </div>
 
+  {#if !imageFilter.neutral}
+    <ImageFilter id={filterId} settings={imageFilter.settings} />
+  {/if}
+
   <div class="viewer-bottom">
+    {#if imageLoaded && filterOpen}
+      <ImageFilterPanel filter={imageFilter} onClose={() => (filterOpen = false)} />
+    {/if}
+
     {#if imageLoaded && drawMode}
       <DrawingToolbar store={drawingStore} onClose={() => setDrawMode(false)} />
     {/if}
@@ -597,13 +628,25 @@
         <Button
           variant="ghost" size="icon" shape="square"
           active={drawMode} activeVariant="soft"
-          disabled={!imageLoaded}
+          disabled={!imageLoaded || mirrored}
           onclick={() => setDrawMode(!drawMode)}
           title={tt('viewer.drawMode', { state: tt(drawMode ? 'viewer.drawMode.active' : 'viewer.drawMode.inactive') })}
           aria-label={tt('viewer.drawMode.toggle')}
           aria-pressed={drawMode}
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </Button>
+        <Button
+          variant="ghost" size="icon" shape="square"
+          active={filterOpen || imageFilter.changed} activeVariant="soft"
+          disabled={!imageLoaded}
+          onclick={() => (filterOpen = !filterOpen)}
+          title={tt('filter.toggle')}
+          aria-label={tt('filter.toggle.aria')}
+          aria-pressed={filterOpen}
+          aria-expanded={filterOpen}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
         </Button>
         {@render children?.()}
       </div>
@@ -616,8 +659,8 @@
       {/if}
     </div>
 
-    {#if notes.length}
-      <p class="viewer-notes">{notes.join(' · ')}</p>
+    {#if viewNotes.length}
+      <p class="viewer-notes">{viewNotes.join(' · ')}</p>
     {/if}
   </div>
 </div>
@@ -688,6 +731,7 @@
     pointer-events: none;
 
     &.folio-image--loaded { opacity: 1; }
+    &.folio-image--mirrored { scale: -1 1; }
   }
 
   /* Keeps the z-order of the sheets to themselves: drawings and markers stay on top. */
