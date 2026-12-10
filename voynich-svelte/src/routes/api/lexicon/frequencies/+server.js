@@ -65,7 +65,8 @@ const PARAGRAPH_COUNT = _paragraphKeys.size;
 /**
  * Filter/sort the precomputed word-frequency index. "lineStart"/"lineEnd" count
  * line-initial/-final occurrences (Locus-Einheit, e.g. "P1.3") — NOT paragraph
- * ("=" delimited) boundaries; see v9.7.9 audit Abschnitt B.
+ * ("=" delimited) boundaries; see v9.7.9 audit Abschnitt B. Boundary counters skip
+ * label, marginalia and single-token loci (A1); those occurrences are in labelCount.
  * @param {number} min
  * @param {number} limit
  * @param {number} maxLength
@@ -74,7 +75,7 @@ const PARAGRAPH_COUNT = _paragraphKeys.size;
  * @param {string} search
  * @param {string} sort
  * @param {string} order
- * @returns {{ item: string, count: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number, folioCount: number }[]}
+ * @returns {{ item: string, count: number, labelCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number, folioCount: number }[]}
  */
 function wordFrequencies(min, limit, maxLength, minLineStart, minLineEnd, search, sort, order) {
 	const results = Object.entries(WORD_INDEX)
@@ -170,7 +171,7 @@ export function GET({ url }) {
 	const order = url.searchParams.get('order') || 'desc';
 
 	const SORTABLE = type === 'words'
-		? ['item', 'count', 'lineStart', 'lineEnd', 'lineEndPlant', 'phraseStart', 'phraseEnd', 'phraseEndPlant', 'paragraphEnd', 'paragraphEndPlant', 'folioCount']
+		? ['item', 'count', 'lineStart', 'lineEnd', 'lineEndPlant', 'phraseStart', 'phraseEnd', 'phraseEndPlant', 'paragraphEnd', 'paragraphEndPlant', 'labelCount', 'folioCount']
 		: ['item', 'total', 'prefix', 'suffix', 'word'];
 
 	if (!SORTABLE.includes(sort)) sort = SORTABLE[1];

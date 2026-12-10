@@ -72,6 +72,7 @@
 	// ── Overview figures ──
 	const overview = $derived([
 		...(data.frequency ? [{ value: data.frequency.count.toLocaleString(), label: tt('lexPage.occurrence') }] : []),
+		...(data.frequency?.labelCount ? [{ value: data.frequency.labelCount.toLocaleString(), label: tt('freq.col.labelCount') }] : []),
 		{ value: entry.folioCount, label: tt(entry.folioCount === 1 ? 'common.folio' : 'common.folios') },
 		...(data.anchorFolio ? [{ value: data.anchorFolio.id, label: tt('lexPage.anchorFolio'), href: data.anchorFolio.href, title: entry.anchorFolio }] : []),
 		{ value: entry.rulesApplied.includes('R43') ? '✓' : '✗', label: 'R43', valueClass: entry.rulesApplied.includes('R43') ? 'val-ok' : 'val-no' },

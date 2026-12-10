@@ -451,7 +451,7 @@ export const API_CATEGORIES = [
 				],
 				responseExample: {
 					data: { eva: 'daiin', heb: 'דִּין', de: '…', layer: 'Jüdisch-Aramäisch / Mischna-Hebräisch', rulesApplied: ['R19'], isAnchor: true, anchorFolio: '…', folioCount: 209, evidence: '…', confidenceStars: 5, candidate: false, readingStatus: 'untested', hapax: false, corpusType: 'AB', corpusNote: null },
-					frequency: { count: 906, folioCount: 209, lineStart: 163, lineEnd: 142, lineEndPlant: 45, phraseStart: 197, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 41, paragraphEndPlant: 10 },
+					frequency: { count: 906, labelCount: 1, folioCount: 209, lineStart: 162, lineEnd: 142, lineEndPlant: 45, phraseStart: 196, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 41, paragraphEndPlant: 10 },
 					segmentation: null,
 					citingRules: ['R40'],
 					backtest: { type: 'I', heb: 'דִּין', context: '…', result: null, checks: [{ pass: true, found: 3, message: '…' }], pass: true },
@@ -499,6 +499,7 @@ export const API_CATEGORIES = [
 					{ name: 'type, params, total', desc: { en: 'Requested list, applied filters and number of rows.', de: 'Angefragte Liste, angewandte Filter und Zeilenzahl.' } },
 					{ name: 'meta', desc: { en: 'Longest word and corpus totals.', de: 'Längstes Wort und Korpussummen.' } },
 					{ name: 'data[].count, folioCount', desc: { en: 'Words: occurrences and folios.', de: 'Wörter: Vorkommen und Folios.' } },
+					{ name: 'data[].labelCount', desc: { en: 'Words: occurrences in labels, marginalia (L, M) and single-word loci. They count at no boundary.', de: 'Wörter: Vorkommen in Labels, Marginalien (L, M) und Einwort-Loci. Sie zählen an keiner Grenze.' } },
 					{ name: 'data[].lineStart, lineEnd', desc: { en: 'Words: at the start or end of a line (locus such as P1.3).', de: 'Wörter: am Anfang oder Ende einer Zeile (Locus wie P1.3).' } },
 					{ name: 'data[].phraseStart, phraseEnd, paragraphEnd', desc: { en: 'Words: at a Stolfi phrase (-) or paragraph (=) boundary.', de: 'Wörter: an einer Stolfi-Phrasen- (-) oder Paragraphengrenze (=).' } },
 					{ name: 'data[].*Plant', desc: { en: 'The same ends directly before a {plant} marker.', de: 'Dieselben Enden unmittelbar vor einer {plant}-Markierung.' } },
@@ -516,14 +517,14 @@ export const API_CATEGORIES = [
 					{ name: 'minSuffix', in: 'query', type: 'number', default: 0, desc: { en: 'Minimum number of word-final occurrences of the letter combination (only type=letters).', de: 'Mindestanzahl wort-finaler Vorkommen der Buchstabenkombination (nur type=letters).' } },
 					{ name: 'minWord', in: 'query', type: 'number', default: 0, desc: { en: 'Minimum number as a standalone word (only type=letters).', de: 'Mindestanzahl als eigenständiges Wort (nur type=letters).' } },
 					{ name: 'search', in: 'query', type: 'string', desc: { en: 'Substring filter.', de: 'Substring-Filter.' } },
-					{ name: 'sort', in: 'query', type: 'string', desc: { en: 'Sort field. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, folioCount, item. type=letters: total, prefix, suffix, word, item.', de: 'Sortierfeld. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, folioCount, item. type=letters: total, prefix, suffix, word, item.' } },
+					{ name: 'sort', in: 'query', type: 'string', desc: { en: 'Sort field. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, labelCount, folioCount, item. type=letters: total, prefix, suffix, word, item.', de: 'Sortierfeld. type=words: count, lineStart, lineEnd, lineEndPlant, phraseStart, phraseEnd, phraseEndPlant, paragraphEnd, paragraphEndPlant, labelCount, folioCount, item. type=letters: total, prefix, suffix, word, item.' } },
 					{ name: 'order', in: 'query', type: 'string', default: 'desc', desc: { en: 'asc or desc.', de: 'asc oder desc.' } },
 				],
 				responseExample: {
 					type: 'words', total: 1,
 					params: { min: 1, limit: 1, maxLength: 14, minLineStart: 0, minLineEnd: 0, search: '', sort: 'count', order: 'desc' },
 					meta: { longestWordLength: 14, maxUsefulNgramLength: 13, lineCount: 5333, paragraphCount: 495, tokenCount: 38829 },
-					data: [{ item: 'daiin', count: 906, folioCount: 209, lineStart: 163, lineEnd: 142, lineEndPlant: 45, phraseStart: 197, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 41, paragraphEndPlant: 10 }],
+					data: [{ item: 'daiin', count: 906, labelCount: 1, folioCount: 209, lineStart: 162, lineEnd: 142, lineEndPlant: 45, phraseStart: 196, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 41, paragraphEndPlant: 10 }],
 				},
 				examples: [
 					{ label: { en: 'Most frequent words', de: 'Häufigste Wörter' }, code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=words&limit=10'" },

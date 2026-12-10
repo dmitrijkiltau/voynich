@@ -25,9 +25,8 @@
  * B:  Confinement (share of line-initial occurrences) is reported as its own column.
  */
 
-import { deriveParagraphInfo } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, LABEL_REGISTERS } from '$lib/eva-utils.js';
 
-const LABEL_REGISTERS = ['L', 'M'];
 const MAX_PREFIX_LEN = 3;
 const MIN_STEM_LEN = 2;
 

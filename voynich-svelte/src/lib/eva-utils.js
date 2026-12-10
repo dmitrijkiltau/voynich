@@ -526,6 +526,21 @@ export function tokenSigners(info, variants) {
  * }} BoundaryFlags
  */
 
+/** Locus prefixes of the label and marginalia registers (edge-check correction A1). */
+export const LABEL_REGISTERS = ['L', 'M'];
+
+/**
+ * Whether a locus carries a positional signal (edge-check correction A1): not a
+ * label/marginalia register and at least two tokens. A single-token locus is
+ * trivially at every edge at once, so its tokens must not feed edge counters.
+ * @param {string} para  locus id, e.g. "P1.3" or "L.2"
+ * @param {number} tokenCount
+ * @returns {boolean}
+ */
+export function hasEdgeSignal(para, tokenCount) {
+	return tokenCount >= 2 && !LABEL_REGISTERS.includes(para[0]);
+}
+
 /**
  * Per-token structural boundary flags for one locus's tokens (parseEvaLineTokens()/
  * deriveParagraphInfo() output). 'line' = the physical manuscript locus (this token

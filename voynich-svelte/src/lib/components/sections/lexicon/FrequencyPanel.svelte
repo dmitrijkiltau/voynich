@@ -22,7 +22,7 @@
 
 	const WORD_SORT_FIELDS = [
 		'count', 'lineStart', 'lineEnd', 'phraseStart', 'phraseEnd', 'paragraphEnd',
-		'phraseEndPlant', 'lineEndPlant', 'paragraphEndPlant', 'folioCount', 'item',
+		'phraseEndPlant', 'lineEndPlant', 'paragraphEndPlant', 'labelCount', 'folioCount', 'item',
 	];
 
 	const NGRAM_SORT_FIELDS = [
@@ -134,6 +134,7 @@
 						{entry.phraseEndPlant > 0 ? ` · ${tt('freq.meta.phraseEndPlant', { n: entry.phraseEndPlant.toLocaleString() })}` : ''}
 						{entry.lineEndPlant > 0 ? ` · ${tt('freq.meta.lineEndPlant', { n: entry.lineEndPlant.toLocaleString() })}` : ''}
 						{entry.paragraphEndPlant > 0 ? ` · ${tt('freq.meta.paragraphEndPlant', { n: entry.paragraphEndPlant.toLocaleString() })}` : ''}
+						{entry.labelCount > 0 ? ` · ${tt('freq.meta.labelCount', { n: entry.labelCount.toLocaleString() })}` : ''}
 					{:else}
 						{entry.prefix > 0 ? `${tt('freq.meta.asPrefix', { n: entry.prefix.toLocaleString() })}` : ''}
 						{entry.suffix > 0 ? `${entry.prefix > 0 ? ' · ' : ''}${tt('freq.meta.asSuffix', { n: entry.suffix.toLocaleString() })}` : ''}

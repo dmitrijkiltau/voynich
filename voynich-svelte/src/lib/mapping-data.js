@@ -55,8 +55,10 @@ export function _positionProfile(word) {
   const lineStart = w?.phraseStart ?? 0;
   const paragraphEnd = w?.paragraphEnd ?? 0;
   const lineEnd = (w?.phraseEnd ?? 0) + paragraphEnd;
-  // A one-token line counts as both line start and line end, so medial is a floor.
-  const medial = Math.max(0, count - lineStart - lineEnd);
+  // Label and single-token loci carry no position (WORD_INDEX.labelCount), so they are
+  // not medial either. A one-token line counts as both line start and line end, so
+  // medial is a floor.
+  const medial = Math.max(0, count - (w?.labelCount ?? 0) - lineStart - lineEnd);
   /** @param {number} n */
   const pct = (n) => (count ? `${n} (${Math.round(n / count * 100)} %)` : '0');
   return { count, lineStart, lineEnd, paragraphEnd, medial, pct };
