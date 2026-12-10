@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { WORD_INDEX } from '$lib/token-index.js';
-import { deriveParagraphInfo } from '$lib/eva-utils.js';
+import { deriveParagraphInfo, isPositionLocus } from '$lib/eva-utils.js';
 import { version } from '../../../../../package.json';
 
 const _folioModules = /** @type {Record<string, any>} */ (
@@ -39,9 +39,13 @@ function sortEntries(entries, sort, order) {
 // per-entry lexicon API so both surface the same counts.
 
 // Corpus-wide base rates (v9.7.9 audit, Abschnitt B) — let enrichment factors like
-// R66's be computed directly from this API without an external corpus scan.
+// R66's be computed directly from this API without an external corpus scan. The
+// position counters only count paragraph loci (isPositionLocus()), so their base is
+// POSITION_LINE_COUNT / POSITION_TOKEN_COUNT, not the corpus totals.
 let LINE_COUNT = 0;
 let TOKEN_COUNT = 0;
+let POSITION_LINE_COUNT = 0;
+let POSITION_TOKEN_COUNT = 0;
 const _paragraphKeys = new Set();
 
 for (const mod of Object.values(_folioModules)) {
@@ -56,6 +60,10 @@ for (const mod of Object.values(_folioModules)) {
 
 		LINE_COUNT++;
 		TOKEN_COUNT += info.tokens.length;
+		if (isPositionLocus(para, info.tokens.length)) {
+			POSITION_LINE_COUNT++;
+			POSITION_TOKEN_COUNT += info.tokens.length;
+		}
 		_paragraphKeys.add(`${folio}#${para.split('.')[0]}`);
 	}
 }
@@ -65,8 +73,8 @@ const PARAGRAPH_COUNT = _paragraphKeys.size;
 /**
  * Filter/sort the precomputed word-frequency index. "lineStart"/"lineEnd" count
  * line-initial/-final occurrences (Locus-Einheit, e.g. "P1.3") — NOT paragraph
- * ("=" delimited) boundaries; see v9.7.9 audit Abschnitt B. Boundary counters skip
- * label, marginalia and single-token loci (A1); those occurrences are in labelCount.
+ * ("=" delimited) boundaries; see v9.7.9 audit Abschnitt B. Boundary counters count
+ * only paragraph loci; occurrences elsewhere are in nonParagraphCount.
  * @param {number} min
  * @param {number} limit
  * @param {number} maxLength
@@ -75,7 +83,7 @@ const PARAGRAPH_COUNT = _paragraphKeys.size;
  * @param {string} search
  * @param {string} sort
  * @param {string} order
- * @returns {{ item: string, count: number, labelCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number, folioCount: number }[]}
+ * @returns {{ item: string, count: number, nonParagraphCount: number, lineStart: number, lineEnd: number, lineEndPlant: number, phraseStart: number, phraseEnd: number, phraseEndPlant: number, paragraphEnd: number, paragraphEndPlant: number, folioCount: number }[]}
  */
 function wordFrequencies(min, limit, maxLength, minLineStart, minLineEnd, search, sort, order) {
 	const results = Object.entries(WORD_INDEX)
@@ -171,7 +179,7 @@ export function GET({ url }) {
 	const order = url.searchParams.get('order') || 'desc';
 
 	const SORTABLE = type === 'words'
-		? ['item', 'count', 'lineStart', 'lineEnd', 'lineEndPlant', 'phraseStart', 'phraseEnd', 'phraseEndPlant', 'paragraphEnd', 'paragraphEndPlant', 'labelCount', 'folioCount']
+		? ['item', 'count', 'lineStart', 'lineEnd', 'lineEndPlant', 'phraseStart', 'phraseEnd', 'phraseEndPlant', 'paragraphEnd', 'paragraphEndPlant', 'nonParagraphCount', 'folioCount']
 		: ['item', 'total', 'prefix', 'suffix', 'word'];
 
 	if (!SORTABLE.includes(sort)) sort = SORTABLE[1];
@@ -188,6 +196,7 @@ export function GET({ url }) {
 		meta: {
 			longestWordLength: LONGEST_WORD_LENGTH, maxUsefulNgramLength: MAX_USEFUL_NGRAM_LENGTH,
 			lineCount: LINE_COUNT, paragraphCount: PARAGRAPH_COUNT, tokenCount: TOKEN_COUNT,
+			positionLineCount: POSITION_LINE_COUNT, positionTokenCount: POSITION_TOKEN_COUNT,
 		},
 		data,
 	}, {

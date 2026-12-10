@@ -530,15 +530,17 @@ export function tokenSigners(info, variants) {
 export const LABEL_REGISTERS = ['L', 'M'];
 
 /**
- * Whether a locus carries a positional signal (edge-check correction A1): not a
- * label/marginalia register and at least two tokens. A single-token locus is
- * trivially at every edge at once, so its tokens must not feed edge counters.
+ * Whether a locus feeds line and paragraph position counters: a running-text
+ * paragraph locus (prefix P, the unit of the test packages) with at least two tokens.
+ * Labels, rings, radial and other loci are left out: their units are short (every
+ * one closes with '=') or their start is a segment start, not a line start. A
+ * single-token locus is trivially at every edge at once.
  * @param {string} para  locus id, e.g. "P1.3" or "L.2"
  * @param {number} tokenCount
  * @returns {boolean}
  */
-export function hasEdgeSignal(para, tokenCount) {
-	return tokenCount >= 2 && !LABEL_REGISTERS.includes(para[0]);
+export function isPositionLocus(para, tokenCount) {
+	return tokenCount >= 2 && para[0] === 'P';
 }
 
 /**
