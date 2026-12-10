@@ -97,6 +97,11 @@ def heb_letters(tok, i_as_yod=True):
 # Corpus side
 # --------------------------------------------------------------------------
 def corpus_tokens(transcriptor='H'):
+    """Certain tokens of one transcriber layer, or of the corpus base when transcriptor is
+    'consensus' (corpus.py, text view; spec scripts/CORPUS.md)."""
+    if transcriptor == 'consensus':
+        import corpus
+        return [w for w in corpus.words('textCertain') if EVA_WORD.match(w)]
     toks = []
     for path in stolfi.corpus_files():
         for _fol, _locus, tr, text in stolfi.iter_locus_lines(path):
@@ -257,7 +262,7 @@ def main():
                      help='TEI-XML as control reference')
     ap.add_argument('--extra', default='reference_corpora',
                      help='base folder of the extended corpora (see fetch_extra.py)')
-    ap.add_argument('--layers', default='H,C,F')
+    ap.add_argument('--layers', default='H,C,F', help="transcriber layers, comma-separated; 'consensus' = corpus base")
     ap.add_argument('--json', help='write results as JSON')
     ap.add_argument('--skip', nargs='*', default=[],
                      help='skip references, e.g. --skip mishnah italian extra')

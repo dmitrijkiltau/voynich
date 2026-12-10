@@ -145,7 +145,7 @@ export const API_CATEGORIES = [
 				},
 				check: 'zipf',
 				fields: [
-					{ name: 'series', desc: { en: 'Live: voynich, voynichA, voynichB (Currier language, every consensus token), voynichBMatched (random sample of B at A’s size, seed meta.matchSeed) and control (generator pseudo-words, as many as the corpus has tokens).', de: 'Live: voynich, voynichA, voynichB (Currier-Sprache, jedes Konsens-Token), voynichBMatched (Zufallsstichprobe von B in A-Größe, Seed meta.matchSeed) und control (so viele Generator-Pseudowörter, wie das Korpus Tokens hat).' } },
+					{ name: 'series', desc: { en: 'Live: voynich, voynichA, voynichB (Currier language, every consensus token of the text), voynichBMatched (random sample of B at A’s size, seed meta.matchSeed) and control (generator pseudo-words, as many as the corpus has tokens).', de: 'Live: voynich, voynichA, voynichB (Currier-Sprache, jedes Konsens-Token des Texts), voynichBMatched (Zufallsstichprobe von B in A-Größe, Seed meta.matchSeed) und control (so viele Generator-Pseudowörter, wie das Korpus Tokens hat).' } },
 					{ name: 'reference', desc: { en: 'Saved reference texts and the Naibbe ciphertext.', de: 'Gespeicherte Referenztexte und der Naibbe-Chiffretext.' } },
 					{ name: 'tokens, types, hapax', desc: { en: 'Counts; hapax is the number of types occurring once.', de: 'Anzahlen; hapax zählt die Typen mit genau einem Vorkommen.' } },
 					{ name: 'alpha, r2', desc: { en: 'Negated slope of ln frequency on ln rank over ranks 1–1000 (types seen at least twice), with its R².', de: 'Negierte Steigung von ln Häufigkeit über ln Rang, Ränge 1–1000 (Typen ab zwei Vorkommen), mit R².' } },
@@ -365,7 +365,7 @@ export const API_CATEGORIES = [
 					de: 'Eine Folioseite mit dem Inhalt der Website und von /folio/:slug.md: Metadaten, Konsenstext, Rohtranskriptionen und Bilddaten. 404 ohne Daten; lacuna: true bei fehlenden Seiten.',
 				},
 				fields: [
-					{ name: 'paragraphs', desc: { en: 'Majority-vote consensus: tokens with agreement score, signers (transcribers whose reading contains the token), agreedCount and citable (strict majority).', de: 'Mehrheitskonsens: Tokens mit Agreement-Score, signers (Transkriptoren, deren Lesung das Token enthält), agreedCount und citable (strikte Mehrheit).' } },
+					{ name: 'paragraphs', desc: { en: 'Majority-vote consensus of every locus in page order, with class (text, label, circle, radial), role (line, title) and paragraph. Tokens carry signers (transcribers whose reading contains the token), agreedCount and citable (strict majority).', de: 'Mehrheitskonsens jedes Locus in Seitenreihenfolge, mit class (text, label, circle, radial), role (line, title) und paragraph. Tokens tragen signers (Transkriptoren, deren Lesung das Token enthält), agreedCount und citable (strikte Mehrheit).' } },
 					{ name: 'transcription', desc: { en: 'Raw interlinear text from voynich.nu, one layer per transcriber (H, C, F and others).', de: 'Roher Interlineartext von voynich.nu, eine Schicht je Transkriptor (H, C, F und weitere).' } },
 					{ name: 'page, leaves, panels, bifolio, quire, subsets, subject, colors', desc: { en: 'Codicology from the page headers of the voynich.nu files (Rene, Stolfi, Beinecke, Reeds).', de: 'Kodikologie aus den Seitenköpfen der voynich.nu-Dateien (Rene, Stolfi, Beinecke, Reeds).' } },
 					{ name: 'voynichNuLastEdited', desc: { en: 'Last edit of that source file (date, time, editor); says nothing about the folio.', de: 'Letzte Bearbeitung dieser Quelldatei (date, time, editor); sagt nichts über das Folio.' } },
@@ -451,7 +451,7 @@ export const API_CATEGORIES = [
 				],
 				responseExample: {
 					data: { eva: 'daiin', heb: 'דִּין', de: '…', layer: 'Jüdisch-Aramäisch / Mischna-Hebräisch', rulesApplied: ['R19'], isAnchor: true, anchorFolio: '…', folioCount: 209, evidence: '…', confidenceStars: 5, candidate: false, readingStatus: 'untested', hapax: false, corpusType: 'AB', corpusNote: null },
-					frequency: { count: 906, nonParagraphCount: 53, folioCount: 209, lineStart: 153, lineEnd: 134, lineEndPlant: 45, phraseStart: 187, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 32, paragraphEndPlant: 10 },
+					frequency: { count: 906, nonParagraphCount: 35, folioCount: 209, lineStart: 157, lineEnd: 136, lineEndPlant: 45, phraseStart: 191, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 35, paragraphEndPlant: 10 },
 					segmentation: null,
 					citingRules: ['R40'],
 					backtest: { type: 'I', heb: 'דִּין', context: '…', result: null, checks: [{ pass: true, found: 3, message: '…' }], pass: true },
@@ -499,8 +499,8 @@ export const API_CATEGORIES = [
 					{ name: 'type, params, total', desc: { en: 'Requested list, applied filters and number of rows.', de: 'Angefragte Liste, angewandte Filter und Zeilenzahl.' } },
 					{ name: 'meta', desc: { en: 'Longest word and corpus totals. positionLineCount and positionTokenCount are the base of the boundary counts.', de: 'Längstes Wort und Korpussummen. positionLineCount und positionTokenCount sind die Basis der Grenzzählungen.' } },
 					{ name: 'data[].count, folioCount', desc: { en: 'Words: occurrences and folios.', de: 'Wörter: Vorkommen und Folios.' } },
-					{ name: 'data[].nonParagraphCount', desc: { en: 'Words: occurrences outside paragraph text (labels, rings, radial and other loci) and in single-word lines. They count at no boundary.', de: 'Wörter: Vorkommen außerhalb des Absatztexts (Labels, Ringe, Radialtext, andere Loci) und in Einwortzeilen. Sie zählen an keiner Grenze.' } },
-					{ name: 'data[].lineStart, lineEnd', desc: { en: 'Words: at the start or end of a paragraph line (locus such as P1.3).', de: 'Wörter: am Anfang oder Ende einer Absatzzeile (Locus wie P1.3).' } },
+					{ name: 'data[].nonParagraphCount', desc: { en: 'Words: occurrences outside paragraph lines (labels, titles, rings, radial text) and in one-word lines. They count at no boundary.', de: 'Wörter: Vorkommen außerhalb der Absatzzeilen (Labels, Titel, Ringe, Radialtext) und in Einwortzeilen. Sie zählen an keiner Grenze.' } },
+					{ name: 'data[].lineStart, lineEnd', desc: { en: 'Words: at the start or end of a text line of at least two words (locus such as P1.3).', de: 'Wörter: am Anfang oder Ende einer Textzeile mit mindestens zwei Wörtern (Locus wie P1.3).' } },
 					{ name: 'data[].phraseStart, phraseEnd, paragraphEnd', desc: { en: 'Words: at a Stolfi phrase (-) or paragraph (=) boundary.', de: 'Wörter: an einer Stolfi-Phrasen- (-) oder Paragraphengrenze (=).' } },
 					{ name: 'data[].*Plant', desc: { en: 'The same ends directly before a {plant} marker.', de: 'Dieselben Enden unmittelbar vor einer {plant}-Markierung.' } },
 					{ name: 'data[].total, prefix, suffix, word', desc: { en: 'Letters: all, word-initial, word-final and standalone occurrences.', de: 'Buchstaben: alle, wortinitiale, wortfinale und eigenständige Vorkommen.' } },
@@ -523,8 +523,8 @@ export const API_CATEGORIES = [
 				responseExample: {
 					type: 'words', total: 1,
 					params: { min: 1, limit: 1, maxLength: 14, minLineStart: 0, minLineEnd: 0, search: '', sort: 'count', order: 'desc' },
-					meta: { longestWordLength: 14, maxUsefulNgramLength: 13, lineCount: 5333, paragraphCount: 495, tokenCount: 38829, positionLineCount: 3903, positionTokenCount: 33538 },
-					data: [{ item: 'daiin', count: 906, nonParagraphCount: 53, folioCount: 209, lineStart: 153, lineEnd: 134, lineEndPlant: 45, phraseStart: 187, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 32, paragraphEndPlant: 10 }],
+					meta: { longestWordLength: 14, maxUsefulNgramLength: 13, lineCount: 5333, paragraphCount: 779, tokenCount: 38829, positionLineCount: 4061, positionTokenCount: 35108 },
+					data: [{ item: 'daiin', count: 906, nonParagraphCount: 35, folioCount: 209, lineStart: 157, lineEnd: 136, lineEndPlant: 45, phraseStart: 191, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 35, paragraphEndPlant: 10 }],
 				},
 				examples: [
 					{ label: { en: 'Most frequent words', de: 'Häufigste Wörter' }, code: "curl 'http://localhost:5173/api/lexicon/frequencies?type=words&limit=10'" },

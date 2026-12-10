@@ -7,14 +7,11 @@
  * its occurrences sits at a line edge (initial/final) instead of mid-line. The
  * check is corpus-wide: it needs no lexicon, every attested form is a candidate.
  *
- * Difference from the Python script: deriveParagraphInfo()'s majority-consensus
- * tokens across all transcribers are used (the same source as backtest.runner.js
- * for lineStart/lineEnd checks), not only the H layer. The numbers can therefore
- * deviate slightly from the percentages cited in the Python audit. That is
- * intended, not a bug.
+ * Base: the text lines of the corpus base (corpus.js, spec scripts/CORPUS.md),
+ * majority consensus of all transcribers, certain tokens only.
  *
- * A1: label/marginalia registers (locus prefix L/M) and single-token lines are
- *     excluded before positions are counted (trivially at the edge).
+ * A1: only text lines are counted (labels, titles, rings and radial text are not
+ *     lines), and segments of one token are dropped (trivially at the edge).
  * A2: initial%/final% are computed and tested against the threshold separately
  *     (INITIAL-heavy vs. FINAL-heavy) instead of being mixed into one edge%.
  * A3: For INITIAL-heavy forms an edge-neutral stem is searched among the attested
@@ -25,54 +22,34 @@
  * B:  Confinement (share of line-initial occurrences) is reported as its own column.
  */
 
-import { deriveParagraphInfo, LABEL_REGISTERS } from '$lib/eva-utils.js';
+import { CORPUS, isCertain } from '$lib/corpus.js';
 
 const MAX_PREFIX_LEN = 3;
 const MIN_STEM_LEN = 2;
-
-const _folioModules = /** @type {Record<string, any>} */ (
-	import.meta.glob('../../../folios/*.json', { eager: true })
-);
 
 /**
  * @typedef {{ total: number, initial: number, final: number }} EdgeStats
  */
 
 /**
- * Physical lines of the bundled corpus as word lists (certain tokens only), in
- * corpus order. Label/marginalia loci (A1) and single-token lines are left out.
+ * Line segments of the corpus text lines as word lists (certain tokens only), in
+ * corpus order: a line is split after every '-' marker (drawing interruptions).
+ * Segments of fewer than two certain tokens are left out (A1).
  * @returns {string[][]}
  */
 export function corpusLines() {
 	/** @type {string[][]} */
 	const lines = [];
-
-	for (const mod of Object.values(_folioModules)) {
-		const data = /** @type {any} */ (mod.default ?? mod);
-		const paragraphs = /** @type {Record<string, Record<string, string>>} */ (
-			data?.transcriptions?.paragraphs ?? {}
-		);
-
-		for (const [para, variants] of Object.entries(paragraphs)) {
-			if (LABEL_REGISTERS.includes(para[0])) continue; // Label-/Marginalienregister (A1)
-			const { tokens } = deriveParagraphInfo(para, variants);
-
-			// Split into physical lines (mirrors Stolfi locus lines): a line ends at a
-			// token flagged 'lineEnd', or at the end of the paragraph's token list.
-			let lineStart = 0;
-			for (let i = 0; i < tokens.length; i++) {
-				const isLineBreak = tokens[i].postMarkers.includes('lineEnd');
-				const isParaEnd = i === tokens.length - 1;
-				if (!isLineBreak && !isParaEnd) continue;
-
-				const line = tokens.slice(lineStart, i + 1).filter(t => !t.uncertain);
-				lineStart = i + 1;
-				if (line.length < 2) continue; // Einzeltoken-Zeile: kein Positionssignal (A1)
-				lines.push(line.map(t => t.word));
-			}
+	for (const l of CORPUS) {
+		if (l.cls !== 'text' || l.role !== 'line') continue;
+		let start = 0;
+		for (let i = 0; i < l.tokens.length; i++) {
+			if (!l.tokens[i].phraseEnd && i !== l.tokens.length - 1) continue;
+			const segment = l.tokens.slice(start, i + 1).filter(isCertain);
+			start = i + 1;
+			if (segment.length >= 2) lines.push(segment.map((t) => t.word));
 		}
 	}
-
 	return lines;
 }
 

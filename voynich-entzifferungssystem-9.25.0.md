@@ -1,5 +1,5 @@
 # Systemdokument
-**Version 9.24.0 · November 2026**
+**Version 9.25.0 · Dezember 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -9,7 +9,7 @@ Befunde zu Korpus und Text, unabhängig von jedem Lesemodell, jeweils neben ihre
 
 ## Inhaltsangabe
 
-- Korrekturen in v9.24.0
+- Korrekturen in v9.25.0
 - 1. Modellvergleich: sechs Kennzahlen
 - 2. Entropie
 - 3. Positionsbindung der Glyphen
@@ -20,16 +20,16 @@ Befunde zu Korpus und Text, unabhängig von jedem Lesemodell, jeweils neben ihre
 
 ---
 
-## Korrekturen in v9.24.0
+## Korrekturen in v9.25.0
 
-- Offene Probleme am Manuskript neu gefasst: kurze Befunde mit Links zu den Tests, offene Fragen, Methode eingeklappt
-- Kontrollierte Tests: kürzere Texte, Ergebnis über den Grafiken, Methode und Einschränkungen eingeklappt
-- Prüfungen und Modellvergleich: kurze Einleitungen und Befunde, Methode eingeklappt
-- Startseite und llms.txt gekürzt, Wiederholungen entfernt
-- Systemdokument gekürzt: Es übernimmt zwei Befunde des Modellvergleichs und die Kurzform der offenen Probleme
-- API-Dokumentation: kurze Beschreibungen, Tabellen der Response-Felder, Links zu den Prüfungen, aktualisierte Beispiele
-- Die deutsche API-Markdown-Fassung listet archivierte Endpunkte jetzt wie die englische nur kurz
-- In OP16 behoben: ein abgebrochener Satz und eine englische Fassung, die Hapaxe als Zeichen beschrieb
+- Korpusbasis: Jeder Locus hat eine Klasse (Text, Label, Ring, Radialtext); alle Statistiken lesen dieselbe Basis
+- Worthäufigkeiten: Positionen zählen nur in Textzeilen, Vorkommen außerhalb stehen in nonParagraphCount
+- Worthäufigkeiten: paragraphCount zählt Absätze des Texts statt Locus-Typen
+- Zipf und Glyphenpositionen lesen nur den Text, ohne Labels, Ringe und Radialtext
+- Hapax-Prüfung: Alle Label-Loci zählen als Labels, nicht nur L-Loci
+- Randglyphen-Prüfung liest nur Textzeilen
+- Folio-API: Konsens jedes Locus in Seitenreihenfolge, mit Klasse, Rolle und Absatz
+- Folio-Ansicht: Bildfilter mit Voreinstellungen
 
 ## 1. Modellvergleich: sechs Kennzahlen
 
@@ -79,7 +79,7 @@ Wortinterne Entropie des Manuskripts (H-Layer) neben Referenztexten, Kontrollen 
 | Targum Onkelos: unvokalisiert | 27 | 4,187 | 3,779 |
 | Judäo-Arabisch: Führer der Unschlüssigen (hebr. Schrift) | 27 | 4,195 | 3,783 |
 | Arabisch: Ibn al-Baiṭār, al-Ǧāmiʿ (unvokalisiert) | 36 | 4,507 | 3,839 |
-| Generator /api/gibberish/protocol (Ø 3 Seeds) | 18 | 3,811 | 2,451 |
+| Pseudowort-Generator (Ø 3 Seeds) | 18 | 3,811 | 2,451 |
 | Kontrolle Mittellatein: Macer Floridus (Vers) | 26 | 4,066 | 3,150 |
 | Kontrolle Mittellatein: Gesta Romanorum (Prosa) | 26 | 4,020 | 3,160 |
 | Kontrolle Hawaiisch: Bibel 1868 | 21 | 3,355 | 2,573 |
@@ -93,31 +93,31 @@ Glyphen mit der stärksten Bindung an die Wortposition (H-Layer, Wörter ab drei
 
 | Glyphe | Vorkommen | initial % | medial % | final % | KL (bit) |
 | --- | --- | --- | --- | --- | --- |
-| q | 5025 | 99,4 | 0,6 | 0,0 | 2,074 |
-| aiin | 1859 | 0,1 | 0,8 | 99,1 | 2,044 |
-| n | 1922 | 0,0 | 1,5 | 98,5 | 2,006 |
+| q | 5.025 | 99,4 | 0,6 | 0,0 | 2,074 |
+| aiin | 1.859 | 0,1 | 0,8 | 99,1 | 2,044 |
+| n | 1.922 | 0,0 | 1,5 | 98,5 | 2,006 |
 | m | 848 | 0,2 | 4,2 | 95,5 | 1,804 |
-| y | 14184 | 10,4 | 2,6 | 87,0 | 1,451 |
-| r | 5338 | 4,8 | 18,5 | 76,7 | 0,949 |
-| sh | 3631 | 69,6 | 30,2 | 0,2 | 0,852 |
-| e | 8893 | 0,5 | 99,1 | 0,3 | 0,806 |
+| y | 14.184 | 10,4 | 2,6 | 87,0 | 1,451 |
+| r | 5.338 | 4,8 | 18,5 | 76,7 | 0,949 |
+| sh | 3.631 | 69,6 | 30,2 | 0,2 | 0,852 |
+| e | 8.893 | 0,5 | 99,1 | 0,3 | 0,806 |
 | ii | 376 | 0,8 | 98,9 | 0,3 | 0,797 |
-| ee | 4056 | 1,1 | 98,7 | 0,2 | 0,786 |
+| ee | 4.056 | 1,1 | 98,7 | 0,2 | 0,786 |
 
 ## 4. Randglyphen (OP-A)
 
-Die optionale Normalisierung führt Formen mit über 60 % Zeilenanfang, die aus kurzem Präfix und randneutralem Stamm bestehen, mit dem Stamm zusammen: 54 Formen, 1,89 % von 34.261 Tokens in 4.919 Zeilen. Kontrolle und Offenes: OP-A in Abschnitt 7.
+Die optionale Normalisierung führt Formen mit über 60 % Zeilenanfang, die aus kurzem Präfix und randneutralem Stamm bestehen, mit dem Stamm zusammen: 53 Formen, 1,98 % von 31.869 Tokens in 4.605 Zeilensegmenten. Kontrolle und Offenes: OP-A in Abschnitt 7.
 
 | Präfix | Formen |
 | --- | --- |
 | y- | 16 |
-| d- | 12 |
+| d- | 11 |
 | s- | 6 |
 | t- | 6 |
 | p- | 5 |
-| o- | 2 |
 | dsh- | 1 |
-| pch- | 1 |
+| o- | 1 |
+| ot- | 1 |
 
 
 ## 5. Hapax-Check (OP16)
@@ -130,13 +130,13 @@ Jede Aussage steht neben ihrer Kontrolle. Der Positions-Shuffle verteilt dieselb
 
 | Position | Tokens | Hapax-Anteil | Kontrolle | Kontrollband | Urteil |
 | --- | --- | --- | --- | --- | --- |
-| Labels | 320 | 29,1 % | 11,8 % | 8,4–15,9 % | über der Kontrolle |
-| Absatzanfang | 713 | 40,4 % | 11,7 % | 9,5–14,0 % | über der Kontrolle |
-| Absatzanfang ohne Galgenanfang | 187 | 21,4 % | 10,3 % | ≤ 14,6 % | über der Kontrolle |
-| Fließtext sonst | 30051 | 10,7 % | 11,6 % | 11,5–11,7 % | Referenz |
-| Zeilenanfang (ohne Absatzanfang) | 3177 | 14,6 % | 11,6 % | 10,6–12,6 % | über der Kontrolle |
-| Zeilenende | 3890 | 16,8 % | 11,6 % | 10,7–12,6 % | über der Kontrolle |
-| Zeilenmitte | 22968 | 9,2 % | 11,6 % | 11,4–11,9 % | unter der Kontrolle |
+| Labels | 1112 | 33,0 % | 12,1 % | 10,3–14,0 % | über der Kontrolle |
+| Absatzanfang | 764 | 39,7 % | 12,0 % | 9,9–14,0 % | über der Kontrolle |
+| Absatzanfang ohne Galgenanfang | 226 | 22,1 % | 10,3 % | ≤ 14,2 % | über der Kontrolle |
+| Fließtext sonst | 31389 | 10,7 % | 12,2 % | 12,1–12,2 % | Referenz |
+| Zeilenanfang (ohne Absatzanfang) | 3283 | 14,5 % | 12,2 % | 11,1–13,3 % | über der Kontrolle |
+| Zeilenende | 4045 | 17,0 % | 12,2 % | 11,4–13,1 % | über der Kontrolle |
+| Zeilenmitte | 24044 | 9,2 % | 12,1 % | 11,9–12,3 % | unter der Kontrolle |
 
 _Ohne Galgenanfang: ohne Wörter auf k, t, p, f oder Bank-Ligatur, weil die großen Initialen ungleich transkribiert sind. Ein Zeilenrand sagt nichts über Bedeutung: Handgeschriebene Prosa häuft Hapaxe dort ähnlich stark (OP16)._
 
@@ -155,7 +155,7 @@ _Hapaxe, die sich stärker von häufigen Wörtern unterscheiden als Nicht-Hapaxe
 
 Hapaxe häufen sich in Labels oder am Absatzanfang über dem Kontrollband, ihre Form unterscheidet sich aber nicht über die Kontrolle hinaus von der häufiger Wörter. Das passt zu Namen an diesen Stellen und zu Varianten im übrigen Text. Es beweist keine Namen. Der Überschuss am Absatzanfang bleibt ohne Wörter mit Galgenanfang bestehen; die großen Initialen erklären ihn nicht.
 
-Namenskandidat: Hapax in einem Label oder am Absatzanfang. Variantenkandidat: Hapax im übrigen Fließtext. Hapaxe anderer Register (Sterne, Ringe, Randtext) werden nicht eingestuft.
+Namenskandidat: Hapax in einem Label oder am Absatzanfang. Variantenkandidat: Hapax im übrigen Fließtext. Hapaxe anderer Register (Titel, Ringe, Radialtext) werden nicht eingestuft.
 
 ## 6. Bildbeschreibungen
 
@@ -226,7 +226,7 @@ Manche Glyphen hängen an der Zeilenposition statt am Wort: 70,5 % der Tokens au
 **Befunde**
 
 - Der Anteil am Zeilenanfang trennt Randvarianten von Präfixen: p 71,0 %, t 41,7 %, y 38,7 %, f 31,0 % gegen o 15,1 % und l 6,7 % (Grundwert 14,8 %).
-- Formen mit Randpräfix stehen oft fast nur am Zeilenanfang, ihr Stamm dagegen randneutral. Derzeit sind 54 Formen Kandidaten für die Zusammenführung; markiert, nichts gelöscht.
+- Formen mit Randpräfix stehen oft fast nur am Zeilenanfang, ihr Stamm dagegen randneutral. Derzeit sind 53 Formen Kandidaten für die Zusammenführung; markiert, nichts gelöscht.
 - Die optionale Normalisierung ändert 54 Formen (1,89 % der Tokens), in Markov-2-Text mit gleicher Zeilenstruktur 0 bis 2 Formen (höchstens 0,04 %). Die Kontrolle ist positionsunabhängig; sie zeigt nur, dass die Bindung nicht aus der Glyphenstatistik folgt.
 - Die Hapax-Häufung am Rand allein belegt keine Randvarianten: Handschriftliche Prosa hat an Zeilenrändern eine ähnliche. Eine Randglyphen-Schicht im Generator trifft sie nur teilweise. (Tests: Randmechanismen für den Generator; Zeilenmaße gegen handgeschriebene Prosa)
 - Arbeitshypothese: Galgen am Anfang, End-m und y- bilden eine Schreibschicht ohne eigenen Inhalt. Jedes Modell muss sie normalisieren, bevor es Wörter zerlegt.
@@ -263,30 +263,29 @@ Das Manuskript hat einen Hapax-Anteil von 0,669 und ein Zipf α von 1,011 (34.00
 
 **Schwere:** hoch · **Status:** offen
 
-Die Wortfolge hat zwei messbare Anteile: Gleiche Wörter häufen sich örtlich, und benachbarte Wörter einer Zeile hängen voneinander ab. Kein getestetes Modell erzeugt beides vollständig.
+Gleiche Wörter häufen sich örtlich, und benachbarte Wörter einer Zeile hängen voneinander ab. Kein getestetes Modell erzeugt beides vollständig.
 
 **Befunde**
 
-- Die direkten Wiederholungen erreicht kein fortlaufender natürlicher Text; mit einem Kapitel je Seite ist das Ergebnis gemischt. (Tests: Wort-Codebuch; Wiederholung je Seite: Prosa, Kapitel und Naibbe)
-- Die Häufung ist örtlich, sitzt meist auf Folio- und Abschnittsebene und ist nicht an die Zeile gebunden (teils nachträglich geprüft). (Tests: Zeilenmaße gegen handgeschriebene Prosa; Kopiermodelle für die örtliche Wiederholung)
-- Natürlicher Text erreicht Seitenwortschatz, Nähe und Zeilenhäufung, diese vor allem durch formelhaftes Hebräisch (nachträglich). (Tests: Wiederholung je Seite: Prosa, Kapitel und Naibbe)
-- Die Abhängigkeit läuft vom Wortende zum Anfang des nächsten Wortes; 55 bis 62 % der Wortfolge-Information überstehen das Mischen der Zeile. (Tests: Kopiermechanismen; Abhängigkeit zwischen Nachbarwörtern)
-- Wiederholungen und Wortfolge gelten in Sprache A, B, Hand 1 und 2. Der Anteil von y → q folgt dem Abschnitt. (Tests: Sprache, Hand und Abschnitt; Replikation mit Folio-Jackknife)
-- Hinweis: In Sprache A und Hand 1 bleibt ein knapp belegter Rest der Wiederholungen jenseits des Zeilenwortvorrats (nachträglich entworfen, dieselben Daten). (Tests: Zeilenanteil und Rest)
+- Natürlicher Text erreicht Seitenwortschatz, Nähe und Zeilenhäufung (diese v. a. durch formelhaftes Hebräisch, nachträglich), fortlaufender Text aber nie die direkten Wiederholungen; ein Kapitel je Seite: gemischt. (Tests: Wort-Codebuch; Wiederholung je Seite: Prosa, Kapitel und Naibbe)
+- Die Häufung ist örtlich (Folio, Abschnitt), nicht zeilengebunden (teils nachträglich). (Tests: Zeilenmaße gegen handgeschriebene Prosa; Kopiermodelle für die örtliche Wiederholung)
+- Abhängigkeit läuft vom Wortende zum nächsten Wortanfang; 55 bis 62 % der Wortfolge-Information überstehen Zeilenmischen. (Tests: Kopiermechanismen; Abhängigkeit zwischen Nachbarwörtern)
+- Wiederholungen und Wortfolge gelten in Sprache A, B, Hand 1 und 2; y → q folgt dem Abschnitt. (Tests: Sprache, Hand und Abschnitt; Replikation mit Folio-Jackknife)
+- Hinweis: A und Hand 1 behalten einen knapp belegten Wiederholungsrest jenseits des Zeilenwortvorrats (nachträglich entworfen, dieselben Daten). (Tests: Zeilenanteil und Rest)
 - Ausgeschlossen: ein eins-zu-eins-Wortkodebuch, Echo und lokale Kopie. (Tests: Wort-Codebuch; Kopiermechanismen)
-- Zeilenwortvorrat-Modell, am Manuskript gelernter Generator und geometrische Kopie lassen jeweils viel von der Wortfolge unerklärt. (Tests: Zeilen-Lexikon mit Übergängen; Generator mit Zeilenwortvorrat und Kopplung; Kopiermodelle für die örtliche Wiederholung)
-- Naibbe in veröffentlichter Form und ein Silbenkode mit einem Wort je Silbe verfehlen die direkten Wiederholungen (Silben in vier von fünf Teilen). Das gilt nicht für Chiffren allgemein. (Tests: Wiederholung je Seite: Prosa, Kapitel und Naibbe; Silbenkode: ein Wort je Silbe)
-- Arbeitshypothese: Ein Modell braucht beide Anteile und eine Kopplung y → q je Abschnitt, nicht je Sprache oder Hand.
-- Alle Befunde stammen aus einem Textstrom; nachträgliche Auswertungen sind nicht eingefroren und ohne Korrektur für Mehrfachvergleiche.
+- Zeilenwortvorrat-Modell, Manuskript-Generator und geometrische Kopie lassen viel Wortfolge unerklärt. (Tests: Zeilen-Lexikon mit Übergängen; Generator mit Zeilenwortvorrat und Kopplung; Kopiermodelle für die örtliche Wiederholung)
+- Veröffentlichtes Naibbe und ein Ein-Wort-je-Silbe-Kode verfehlen direkte Wiederholungen (Silben: vier von fünf Teilen); nicht alle Chiffren. (Tests: Wiederholung je Seite: Prosa, Kapitel und Naibbe; Silbenkode: ein Wort je Silbe)
+- Arbeitshypothese: Ein Modell braucht beide Anteile und y-→-q-Kopplung je Abschnitt, nicht Sprache oder Hand.
+- Grenzen: ein Textstrom; Nachträgliches nicht eingefroren, ohne Mehrfachvergleichskorrektur.
 
 **Offen**
 
-- Was erklärt den Rest der Wortfolge: ein Kode unterhalb der Wortebene mit mehreren Formen oder länger festgehaltener Tabellenwahl, ein besser angepasstes Modell oder eine Schreibregel?
-- Warum haben Folios eigenen Wortschatz, und woraus entsteht der Nahüberschuss?
-- Ist die schwächere Kopplung in Sprache A ein kleiner Sprachunterschied? Bei 3.400 Tokens je Gruppe nicht ausgeschlossen.
+- Was erklärt die übrige Wortfolge: ein Subwort-Kode (mehrere Formen, länger gehaltene Tabellen), ein besser angepasstes Modell oder eine Schreibregel?
+- Woraus entstehen Folio-Wortschatz und Nahüberschuss?
+- Ist schwächere Kopplung in A ein kleiner Sprachunterschied? Bei 3.400 Tokens je Gruppe nicht ausgeschlossen.
 
 ---
 
-Systemdokument · Version 9.24.0 · November 2026
+Systemdokument · Version 9.25.0 · Dezember 2026
 
 _Ein Forschungshilfsmittel. Kein Modell ist bewiesen._

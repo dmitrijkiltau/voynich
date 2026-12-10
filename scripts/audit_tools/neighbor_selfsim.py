@@ -32,6 +32,11 @@ def lev_le1(a, b):
     return 1
 
 def gather_lines(transcriptor="H", certain_only=True):
+    """Token lines of one transcriber layer; transcriptor 'consensus' = text lines of the
+    corpus base (corpus.py, certain tokens)."""
+    if transcriptor == "consensus":
+        import corpus
+        return [(key, [(w, key) for w in ws]) for key, ws in corpus.certain_lines()]
     lines = []
     for path in stolfi.corpus_files():
         cur_key = None; cur = []
@@ -49,7 +54,7 @@ def gather_lines(transcriptor="H", certain_only=True):
 
 def main():
     ap = argparse.ArgumentParser(description="Nachbar-Selbstaehnlichkeit (OP-B).")
-    ap.add_argument("--transcriptor", default="H")
+    ap.add_argument("--transcriptor", default="H", help="transcriber layer, or 'consensus' for the corpus base")
     ap.add_argument("--content-only", action="store_true",
                     help="Top-N-Frequenztoken (Formelproxy) aus Paaren ausschliessen")
     ap.add_argument("--top-n", type=int, default=20)

@@ -21,7 +21,7 @@ The scoring reads confidenceStars, rulesApplied and candidate of the ENRICHED le
 
 Usage:
   python3 cut.py <token...>              # analyze specific tokens
-  python3 cut.py --sample N              # N tokens drawn from the consensus export
+  python3 cut.py --sample N              # N tokens drawn from the corpus base (view all)
   python3 cut.py --app-sample SRC        # exactly the tokens of an /api/cut response (URL or JSON file)
   python3 cut.py --seed S                # deterministic sample (default: 42)
   python3 cut.py --collapse              # show the collapsed readings per token
@@ -33,7 +33,7 @@ Usage:
 
 Environment:
   VOYNICH_LEXICON  lexicon URL or saved JSON response (see lexicon_source.py)
-  VOYNICH_DATA     directory with voynich_konsens.tsv for --sample (see stolfi.py)
+  VOYNICH_DATA     directory with voynich_corpus.tsv for --sample (see corpus.py)
 """
 import re, sys, json, argparse, urllib.request
 from decimal import Decimal, ROUND_HALF_UP
@@ -493,14 +493,15 @@ def seeded_sample(pool, n, rng):
     return arr[:take]
 
 
-def build_sample_pool(konsens):
+def build_sample_pool(loci):
     """
     One pool entry per majority-agreed occurrence (agreed/total > 0.5), counted once per
     locus line and word, grouped by word in order of first appearance, like TOKEN_INDEX.
-    Frequency-weighted: common tokens are drawn more often.
+    Frequency-weighted: common tokens are drawn more often. `loci`: corpus.load('all').
     """
     counts = {}
-    for toks in konsens.values():
+    for loc in loci:
+        toks = loc['tokens']
         seen = set()
         for t in toks:
             w = t['word']
@@ -635,7 +636,7 @@ def main():
     )
     ap.add_argument('tokens', nargs='*', help='EVA tokens to analyze')
     ap.add_argument('--sample', type=int, metavar='N',
-                    help='draw N tokens from the consensus export (voynich_konsens.tsv)')
+                    help='draw N tokens from the corpus base (voynich_corpus.tsv, view all)')
     ap.add_argument('--app-sample', metavar='SRC', dest='app_sample',
                     help='analyze exactly the tokens of an /api/cut response (URL or JSON file); '
                          'the consensus export lacks the label loci, so --sample draws a different sample')
@@ -673,9 +674,8 @@ def main():
 
     pool = None
     if a.sample:
-        import stolfi
-        konsens, _bad = stolfi.load_konsens()
-        pool = build_sample_pool(konsens)
+        import corpus
+        pool = build_sample_pool(corpus.load('all'))
 
     def draw(seed):
         return seeded_sample(pool, a.sample, create_rng(seed))

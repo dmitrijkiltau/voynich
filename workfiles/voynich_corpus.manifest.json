@@ -1,0 +1,38 @@
+{
+  "version": "9.25.0",
+  "date": "2026-12-10",
+  "file": "voynich_corpus.tsv",
+  "sha256": "ad6f3eb31659e751b1973539ccef7034625eb36a711fec2ddad88726e9aeb334",
+  "views": {
+    "all": {
+      "loci": 5333,
+      "tokens": 38829,
+      "sha256": "4607d2eca80dba8b6d39d1b5873b9f93d03a32ecbf902212da704d47912f2b7d"
+    },
+    "text": {
+      "loci": 4104,
+      "tokens": 35219,
+      "sha256": "6b3630570d49d257470484bb71ca71aee829eb08bddebb33ef747248eadbe2d3"
+    },
+    "textCertain": {
+      "loci": 4101,
+      "tokens": 32251,
+      "sha256": "a9d0e0c0efa456446e939977f4cebaf1b9ebe2037ca89827d36dd4c0e62937f2"
+    },
+    "positions": {
+      "loci": 4061,
+      "tokens": 35108,
+      "sha256": "e3e8ef3abd68177c3176cf585878c35289f4941cdfbc79444ac51edb5e087370"
+    },
+    "labels": {
+      "loci": 1042,
+      "tokens": 1262,
+      "sha256": "07997cc3d8ecb27c330fa39eecfcac483c1f396758437bb12f39f4629631346a"
+    },
+    "rings": {
+      "loci": 187,
+      "tokens": 2348,
+      "sha256": "ea35d301d46cb67bcfd98ecdcda2620e55eeb96ac983373f792b8fc68c87926c"
+    }
+  }
+}

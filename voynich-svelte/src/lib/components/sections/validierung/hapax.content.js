@@ -62,7 +62,7 @@ export const HAPAX_CONTENT = {
       startsKept: 'Der Überschuss am Absatzanfang bleibt ohne Wörter mit Galgenanfang bestehen; die großen Initialen erklären ihn nicht.',
       startsLost: 'Der Überschuss am Absatzanfang verschwindet ohne Wörter mit Galgenanfang; er kann von den großen Initialen kommen.',
     },
-    classes: 'Namenskandidat: Hapax in einem Label oder am Absatzanfang. Variantenkandidat: Hapax im übrigen Fließtext. Hapaxe anderer Register (Sterne, Ringe, Randtext) werden nicht eingestuft.',
+    classes: 'Namenskandidat: Hapax in einem Label oder am Absatzanfang. Variantenkandidat: Hapax im übrigen Fließtext. Hapaxe anderer Register (Titel, Ringe, Radialtext) werden nicht eingestuft.',
     list: {
       registerLabel: 'Register',
       registers: { all: 'Alle', label: 'Labels', text: 'Fließtext', other: 'Andere' },
@@ -139,7 +139,7 @@ export const HAPAX_CONTENT = {
       startsKept: 'The excess at paragraph starts remains without words that begin with a gallows; the large initials do not explain it.',
       startsLost: 'The excess at paragraph starts disappears without words that begin with a gallows; it may come from the large initials.',
     },
-    classes: 'Name candidate: hapax in a label or at a paragraph start. Variant candidate: hapax in the rest of the running text. Hapaxes of other registers (stars, rings, margin text) are not classified.',
+    classes: 'Name candidate: hapax in a label or at a paragraph start. Variant candidate: hapax in the rest of the running text. Hapaxes of other registers (titles, rings, radial text) are not classified.',
     list: {
       registerLabel: 'Register',
       registers: { all: 'All', label: 'Labels', text: 'Running text', other: 'Other' },

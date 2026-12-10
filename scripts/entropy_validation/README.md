@@ -104,11 +104,18 @@ generated from the project's folio data with
 repository). See the OP1 toolkit's README for the transcription tradition and
 its licensing status.
 
+**Consensus run.** `--layers consensus` reads the majority consensus of the
+project's corpus base instead of a transcriber layer: `corpus.py` (bundled,
+copied in from `scripts/audit_tools/`) loads the view `text` of
+`voynich_corpus.tsv` and checks it against `voynich_corpus.manifest.json`
+(spec: `scripts/CORPUS.md`). The published figures are the H-layer run.
+
 ## Files
 
 ```
 common.py               shared download/progress/throttling utilities (from OP1 toolkit)
 stolfi.py                Voynich corpus access (tokenizer, locus parser) — project code
+corpus.py                corpus base reader (consensus run) — project code
 fetch_wlc.py             WLC (Hebrew/Aramaic, OSIS-XML) — from OP1 toolkit
 fetch_extra.py           extended reference corpora (see below) — shared with OP1/Zipf toolkits
 reference_texts.py       loaders/cleaning for the extended corpora — shared with OP1/Zipf toolkits

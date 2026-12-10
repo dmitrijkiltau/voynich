@@ -33,7 +33,12 @@ PROBES = ["ch", "sh", "p", "q", "o", "t", "y", "d", "k", "l", "s"]
 
 
 def load():
-    """(token, line_initial) plus type counts."""
+    """(token, line_initial) plus type counts. H layer, paragraph loci; with --consensus the
+    text lines of the corpus base (corpus.py, spec scripts/CORPUS.md)."""
+    if "--consensus" in sys.argv:
+        import corpus
+        return [(t["word"], t["line_start"]) for l in corpus.load("text") if l["role"] == "line"
+                for t in l["tokens"] if corpus.is_certain(t) and ALPHA.match(t["word"])]
     rows = []
     import stolfi
     for path in stolfi.corpus_files():
@@ -149,8 +154,10 @@ def main():
         print(f"  Kontrolle {a}-/{b}-: {len(cm)} gemeinsam "
               f"({len(cm)/min(len(ra), len(rb))*100:.1f}%)")
 
+    # The published result is the H-layer run; a consensus run writes beside it.
     json.dump({"baseline_line_initial": base_li, "testB": resB},
-              open("op2_ch.json", "w"), ensure_ascii=False, indent=1)
+              open("op2_ch_consensus.json" if "--consensus" in sys.argv else "op2_ch.json", "w"),
+              ensure_ascii=False, indent=1)
     print("\n-> op2_ch.json")
 
 

@@ -8,8 +8,8 @@ einer Zeilen-Randposition (zeileninitial: Position 1, oder zeilenfinal:
 letzte Position der Zeile) liegt statt in der Zeilenmitte, und spiegelt dabei
 die Live-Pruefung der App (edge-check.utils.js, EdgeCheckSection):
 
-  A1  Label-/Marginalienregister (Locus-Praefix L, M) und Einzeltoken-Zeilen
-      werden vor dem Zaehlen ausgeschlossen (trivial randstaendig).
+  A1  Nur Textzeilen der Korpusbasis zaehlen (keine Labels, Titel, Ringe,
+      Radialtexte); Einzeltoken-Zeilen werden ausgeschlossen (trivial randstaendig).
   A2  initial% und final% werden getrennt gegen die Schwelle geprueft
       (Tag INITIAL / FINAL), kein gemischter Rand-Anteil.
   A3  Bei INITIAL-lastigen Formen wird ein randneutraler Stamm im Lexikon
@@ -21,11 +21,11 @@ die Live-Pruefung der App (edge-check.utils.js, EdgeCheckSection):
   B   Konfinierung (Anteil zeileninitialer Vorkommen) als eigene Spalte.
 
 Datenquelle (--source):
-  konsens  (Default) voynich_konsens.tsv, also dieselben Mehrheits-Konsens-
-           Tokens wie die App (deriveParagraphInfo). Unsichere Konsens-Tokens
-           ('?') fallen aus der Zeile. Zeile = Locus-Zeile (Zeilenende '-' bzw.
-           Ende des Locus). Mit der App ueber Gesamtzahl, initial und final
-           pro Wort deckungsgleich.
+  corpus   (Default) Korpusbasis (corpus.py, Textzeilen; Spezifikation
+           scripts/CORPUS.md), also dieselben Tokens wie die App. Unsichere
+           Tokens fallen aus der Zeile. Zeile = Zeilensegment (Ende bei '-'
+           bzw. Ende des Locus). Mit der App ueber Gesamtzahl, initial und
+           final pro Wort deckungsgleich.
   h-layer  nur der H-Layer (bzw. bester Layer pro Locus) aus voynich_layers_*.tsv,
            nur sichere Tokens. Nur hier gibt es --unit phrase (Stolfi-Phrasen
            '-'/'=' statt Locus-Zeilen). Weicht bewusst von der App ab.
@@ -49,13 +49,13 @@ Usage:
 
 Environment:
   VOYNICH_LEXICON  Lexikon-URL oder gespeicherte JSON-Antwort (siehe lexicon_source.py)
-  VOYNICH_DATA     Ordner mit voynich_konsens.tsv / voynich_layers_*.tsv (siehe stolfi.py)
+  VOYNICH_DATA     Ordner mit voynich_corpus.tsv / voynich_layers_*.tsv (siehe corpus.py, stolfi.py)
 """
 import argparse
 import stolfi
+import corpus
 import lexicon_source
 
-LABEL_REGISTERS = ("L", "M")
 MAX_PREFIX_LEN = 3
 MIN_STEM_LEN = 2
 
@@ -65,10 +65,9 @@ def parse_lexicon(source):
     return [e['eva'] for e in lexicon_source.load(source)['entries']]
 
 
-def _is_label_register(locus):
-    """A1: locus '<folio>.<register><...>' with register L or M (label/margin)."""
-    part = locus.split(".", 1)[1] if "." in locus else locus
-    return part[:1] in LABEL_REGISTERS
+def _text_lines():
+    """A1: (folio, locus) of every text line of the corpus base (corpus.py)."""
+    return {(l["folio"], l["locus"]) for l in corpus.corpus() if l["cls"] == "text" and l["role"] == "line"}
 
 
 def _count_unit(stats, toks):
@@ -98,29 +97,28 @@ def _units_of_line(text, unit):
     return [stolfi.tokenize(text)]
 
 
-def gather_edge_stats_konsens(path=None):
-    """eva -> {total, initial, final} from the consensus export, as the app counts it.
-
-    A line ends at a token with a '-' end marker or at the end of the locus row;
-    uncertain ('?') consensus tokens are dropped after the line split."""
-    data, _bad = stolfi.load_konsens(path)
+def gather_edge_stats_corpus():
+    """eva -> {total, initial, final} from the text lines of the corpus base, as the app
+    counts it (edge-check.utils.js corpusLines()): a line is split after every '-'
+    marker; uncertain tokens are dropped after the split."""
     stats = {}
-    for locus, toks in data.items():
-        if _is_label_register(locus):
+    for loc in corpus.load("text"):
+        if loc["role"] != "line":
             continue
-        line = []
-        for i, t in enumerate(toks):
-            line.append(t)
-            if t["end"] != "-" and i != len(toks) - 1:
+        seg = []
+        for i, t in enumerate(loc["tokens"]):
+            seg.append(t)
+            if not t["segment_end"] and i != len(loc["tokens"]) - 1:
                 continue
-            _count_unit(stats, [x["word"] for x in line if not x["uncertain"]])
-            line = []
+            _count_unit(stats, [x["word"] for x in seg if corpus.is_certain(x)])
+            seg = []
     return stats
 
 
 def gather_edge_stats_layer(transcriptor="H", unit="line"):
     """eva -> {total, initial, final} from the raw transcriber layer (certain tokens only)."""
     stats = {}
+    text_lines = _text_lines()
     for path in stolfi.corpus_files():
         # Fortsetzungszeilen (gleicher Locus, Text ueber mehrere Zeilen) zu
         # einer logischen Locus-Zeile zusammenfassen; '.'-Join ist neutral.
@@ -133,7 +131,7 @@ def gather_edge_stats_layer(transcriptor="H", unit="line"):
                 order.append(key)
             merged[key].append(text)
         for fol, locus in order:
-            if _is_label_register(f"{fol}.{locus}"):
+            if (fol, locus) not in text_lines:
                 continue
             text = ".".join(merged[(fol, locus)])
             for utoks in _units_of_line(text, unit):
@@ -141,9 +139,9 @@ def gather_edge_stats_layer(transcriptor="H", unit="line"):
     return stats
 
 
-def gather_edge_stats(source="konsens", transcriptor="H", unit="line"):
-    if source == "konsens":
-        return gather_edge_stats_konsens()
+def gather_edge_stats(source="corpus", transcriptor="H", unit="line"):
+    if source == "corpus":
+        return gather_edge_stats_corpus()
     return gather_edge_stats_layer(transcriptor, unit)
 
 
@@ -218,8 +216,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     lexicon_source.add_argument(ap)
-    ap.add_argument("--source", choices=["konsens", "h-layer"], default="konsens",
-                     help="Zaehlbasis: 'konsens' = voynich_konsens.tsv wie die App (Default), "
+    ap.add_argument("--source", choices=["corpus", "h-layer"], default="corpus",
+                     help="Zaehlbasis: 'corpus' = Korpusbasis wie die App (Default), "
                           "'h-layer' = Rohlayer aus voynich_layers_*.tsv")
     ap.add_argument("--transcriptor", default="H", help="nur --source h-layer (default: H)")
     ap.add_argument("--unit", choices=["line", "phrase"], default="line",
@@ -235,7 +233,7 @@ def main():
                           "(geschuetzt) statt Kandidat (default: 50)")
     ap.add_argument("--tsv", action="store_true", help="maschinenlesbare TSV-Ausgabe")
     a = ap.parse_args()
-    if a.source == "konsens" and a.unit != "line":
+    if a.source == "corpus" and a.unit != "line":
         ap.error("--unit phrase gibt es nur mit --source h-layer")
 
     evas = list(dict.fromkeys(parse_lexicon(a.lexicon)))
@@ -250,7 +248,7 @@ def main():
                   f"{r['verdict']}\t{r['detail']}")
         return
 
-    src = "Konsens" if a.source == "konsens" else f"{a.transcriptor}-Layer, Einheit={a.unit}"
+    src = "Korpusbasis" if a.source == "corpus" else f"{a.transcriptor}-Layer, Einheit={a.unit}"
     print(f"# Randartefakt-Check ({src}, min-count={a.min_count}, Schwelle={a.threshold:.0%})")
     if not rows:
         print("Keine Kandidaten über der Schwelle.")

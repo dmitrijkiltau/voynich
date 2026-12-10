@@ -20,7 +20,10 @@ def lev1(a,b):
 
 # alle H-Zeilen als Tokenfolgen
 lines=[]
-for path in stolfi.corpus_files():
+if "--consensus" in sys.argv:  # text lines of the corpus base (corpus.py) instead of the H layer
+    import corpus
+    lines=[ws for _key,ws in corpus.certain_lines()]
+for path in ([] if lines else stolfi.corpus_files()):
     ck=None;cur=[]
     for fol,loc,tr,text in stolfi.base_lines(path):
         toks=[t for t in stolfi.tokenize(text) if stolfi.is_certain(t)]

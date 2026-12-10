@@ -49,7 +49,12 @@ def segment(token):
     return out
 
 def corpus_tokens(transcriptor="H", layer_prefix="P"):
-    """All certain, purely alphabetic tokens of the H layer, paragraph loci."""
+    """All certain, purely alphabetic tokens of the H layer, paragraph loci; with
+    transcriptor 'consensus' (or --consensus on the command line) the text lines of the
+    corpus base (corpus.py, spec scripts/CORPUS.md)."""
+    if transcriptor == "consensus" or "--consensus" in sys.argv:
+        import corpus
+        return [(key[0], w) for key, ws in corpus.certain_lines() for w in ws if ALPHA_RE.match(w)]
     toks = []
     for path in stolfi.corpus_files():
         fol = stolfi.folio_id_of(path)
@@ -80,7 +85,8 @@ def main():
     long_toks = [s for s in seg_ok if len(s) >= 3]
 
     print(f"# OP2 Schritt 1 — Glyph-Positionsverteilung")
-    print(f"Tokens (H-Layer, P-Loci, sicher, rein alphabetisch): {n_tok}")
+    base = "Korpusbasis, Textzeilen" if "--consensus" in sys.argv else "H-Layer, P-Loci"
+    print(f"Tokens ({base}, sicher, rein alphabetisch): {n_tok}")
     print(f"davon glyph-segmentierbar: {n_seg} ({100*n_seg/n_tok:.1f}%)")
     print(f"nicht segmentierbar: {sum(seg_fail.values())} Token / {len(seg_fail)} Typen")
     if seg_fail:
@@ -145,8 +151,10 @@ def main():
                    for g, n, p, d, mean, sd in rows},
         "unsegmentable": dict(seg_fail.most_common()),
     }
-    json.dump(out, open("op2_step1.json", "w"), ensure_ascii=False, indent=1)
-    print("\n-> op2_step1.json")
+    # The published result is the H-layer run; a consensus run writes beside it.
+    target = "op2_step1_consensus.json" if "--consensus" in sys.argv else "op2_step1.json"
+    json.dump(out, open(target, "w"), ensure_ascii=False, indent=1)
+    print(f"\n-> {target}")
 
 if __name__ == "__main__":
     main()

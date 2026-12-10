@@ -4,15 +4,17 @@
 selftest_local.py - Lauf der Skript-Basis gegen die ORIGINAL-Sammeldateien (offline, ohne API).
 
 Prueft: Layers laden (Format, Duplikate), Folio-/Transkriptor-Inventar, Standalone-Grep,
-Konsens-Export parsen und gegen stolfi.paragraph_consensus() abgleichen.
+Korpusbasis (voynich_corpus.tsv) gegen ihr Manifest pruefen (corpus.verify()) und jeden
+Locus gegen stolfi.paragraph_consensus() abgleichen.
 
 Usage:
-  VOYNICH_DATA=<Ordner mit voynich_layers_*.tsv + voynich_konsens.tsv> python3 selftest_local.py
-Exit-Code 1 bei harten Fehlern (kein Korpus, Format-Warnungen, unparsbare Konsens-Tokens).
+  VOYNICH_DATA=<Ordner mit voynich_layers_*.tsv + voynich_corpus.tsv> python3 selftest_local.py
+Exit-Code 1 bei harten Fehlern (kein Korpus, Format-Warnungen, Manifest-Abweichung).
 Die Konsens-Abweichungen sind Messwerte, kein Fehler: sie werden ausgewiesen, nicht bewertet.
 """
 import io, sys, contextlib, collections
 import stolfi
+import corpus
 
 def main():
     hard = 0
@@ -37,12 +39,13 @@ def main():
     print(f"Grep 'qokeedy': {len(hits)} Treffer, Erstbeleg {hits[0][0] if hits else '-'}")
 
     try:
-        kons, bad = stolfi.load_konsens()
-    except FileNotFoundError as e:
-        print("Konsens-Export:", e); sys.exit(1)
-    print(f"Konsens: {len(kons)} Loci | unparsbare Tokens: {len(bad)}" + ("" if not bad else "  <-- HART"))
-    for b in bad[:5]: print("   ", b)
-    hard += bool(bad)
+        errors = corpus.verify()
+    except (FileNotFoundError, ValueError) as e:
+        print("Korpusbasis:", e); sys.exit(1)
+    kons = {f"{l['folio']}.{l['locus']}": l["tokens"] for l in corpus.corpus()}
+    print(f"Korpusbasis: {len(kons)} Loci | Manifest-Abweichungen: {len(errors)}" + ("" if not errors else "  <-- HART"))
+    for e in errors[:5]: print("   ", e)
+    hard += bool(errors)
 
     same = star = content = missing = 0
     ex = []

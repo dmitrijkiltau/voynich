@@ -7,14 +7,12 @@ Python port of the app's hapax check (hapax.utils.js, /api/hapax, validation pag
 "Hapax"): same base reading, same seeded RNG, same canonical orders and sampling,
 so the numbers are identical. Change both together; `--compare` checks it.
 
-Base reading: majority consensus derived from the transcriber layers
-(voynich_layers_*.tsv, paragraph_consensus, as the app derives it from the folio
-transcriptions; voynich_konsens.tsv supplies the paragraph-end markers), certain tokens only (no '?' flag, no '*'/'?' in
-the word). A hapax is a type with exactly one occurrence in the whole corpus
-(every locus register). Registers: P loci = running text, L loci = labels; other
-registers count for the hapax definition, not for the register comparison.
-Paragraph-initial = first token of a P locus that is line 1 or follows a line
-ended with the paragraph marker '='.
+Base reading: the corpus base (corpus.py, view 'all'; spec scripts/CORPUS.md),
+certain tokens only (no '?' flag, no '*'/'?' in the word). A hapax is a type with
+exactly one occurrence in the whole corpus (every locus class). Registers: text
+lines = running text, label loci = labels; titles, rings and radial text count for
+the hapax definition, not for the register comparison. Paragraph-initial = first
+certain token of a text line that opens a paragraph (corpus.py paragraph_start).
 
 Predictions:
   1. hapax tokens are over-represented in label loci
@@ -46,6 +44,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stolfi  # noqa: E402
+import corpus  # noqa: E402
 
 LOCUS_RE = re.compile(r"^([A-Za-z]+)(\d*)\.(\d+)")
 GALLOWS_RE = re.compile(r"^(?:cth|ckh|cph|cfh|[ktpf])")
@@ -79,8 +78,28 @@ def units(word):
     return out
 
 
+def load_base():
+    """[(word, register, start, edge)] in corpus order (corpus.py), as buildHapaxCorpus() in the app."""
+    out = []
+    for loc in corpus.corpus():
+        register = ("text" if loc["cls"] == "text" and loc["role"] == "line"
+                    else "label" if loc["cls"] == "label" else "other")
+        certain = [t["word"] for t in loc["tokens"] if t["word"] and corpus.is_certain(t)]
+        opens = register == "text" and bool(loc["tokens"]) and loc["tokens"][0]["paragraph_start"]
+        for i, w in enumerate(certain):
+            # line position in running text: first / last / mid; None for one-token lines and other registers
+            edge = None
+            if register == "text" and len(certain) > 1:
+                edge = "first" if i == 0 else "last" if i == len(certain) - 1 else "mid"
+            out.append((w, register, opens and i == 0, edge))
+    return out
+
+
 def load_corpus():
-    """[(word, register, start, edge)] in canonical order: folios sorted by id, loci in file order.
+    """Legacy stream of the 9.16.0 base, kept unchanged because the frozen head_removal_test
+    (stream A) reads it; new code uses load_base().
+
+    [(word, register, start, edge)] in canonical order: folios sorted by id, loci in file order.
 
     Words come from the transcriber layers through stolfi.paragraph_consensus() (like the
     app, which derives the consensus from the transcriptions; the consensus export lacks
@@ -224,11 +243,11 @@ def register_shares(positions, words, hapax):
 
 
 def analyze(p):
-    corpus = load_corpus()
-    words = [t[0] for t in corpus]
+    corpus_tokens = load_base()
+    words = [t[0] for t in corpus_tokens]
     counts = Counter(words)
     hapax = {w for w, n in counts.items() if n == 1}
-    positions = [t for t in corpus if t[1] != "other"]
+    positions = [t for t in corpus_tokens if t[1] != "other"]
     pos_words = [t[0] for t in positions]
     observed = register_shares(positions, pos_words, hapax)
 
@@ -278,7 +297,7 @@ def analyze(p):
     return {
         "params": p,
         "totals": {
-            "tokens": len(corpus),
+            "tokens": len(corpus_tokens),
             "registerTokens": len(positions),
             "labelTokens": sum(1 for t in positions if t[1] == "label"),
             "textTokens": sum(1 for t in positions if t[1] == "text"),
@@ -341,10 +360,10 @@ def neighbour_shares(words, frequent_min, lexicon=None, classes=None):
 
 
 def report_neighbours(p, lexicon_path):
-    corpus = load_corpus()
-    words = [t[0] for t in corpus]
+    corpus_tokens = load_base()
+    words = [t[0] for t in corpus_tokens]
     counts = Counter(words)
-    cls = {w: ("name" if r == "label" or s else "variant" if r == "text" else "other") for w, r, s, _e in corpus if counts[w] == 1}
+    cls = {w: ("name" if r == "label" or s else "variant" if r == "text" else "other") for w, r, s, _e in corpus_tokens if counts[w] == 1}
     classes = {"name": lambda w: cls[w] == "name", "variant": lambda w: cls[w] == "variant"}
     if lexicon_path:
         import lexicon_source

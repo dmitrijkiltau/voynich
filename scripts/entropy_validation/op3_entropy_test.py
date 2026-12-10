@@ -101,6 +101,11 @@ EVA_WORD = re.compile(r'^[a-z]+$')
 
 
 def manuscript_words(transcriptor='H'):
+    """Certain words of one transcriber layer, or of the corpus base when transcriptor is
+    'consensus' (corpus.py, text view; spec scripts/CORPUS.md)."""
+    if transcriptor == 'consensus':
+        import corpus
+        return [w for w in corpus.words('textCertain') if EVA_WORD.match(w)]
     words = []
     for path in stolfi.corpus_files():
         for _fol, _locus, tr, text in stolfi.iter_locus_lines(path):
@@ -189,7 +194,7 @@ def main():
     ap.add_argument('--extra', default='reference_corpora',
                      help='base folder of the extended corpora (see fetch_extra.py); '
                           'missing sources are skipped')
-    ap.add_argument('--layers', default='H', help='Voynich transcriptor layers, comma-separated')
+    ap.add_argument('--layers', default='H', help="Voynich transcriptor layers, comma-separated; 'consensus' = corpus base")
     ap.add_argument('--no-generator', action='store_true',
                      help='skip the live /api/gibberish/protocol comparison (offline-only run)')
     ap.add_argument('--generator-seeds', default='42,7,123',

@@ -1,11 +1,11 @@
 /**
  * Hapax check (OP16 extension): are the types that occur exactly once names?
  *
- * Base reading: majority consensus (deriveParagraphInfo, the same source as the
- * edge check and the CUT sample), certain tokens only. A hapax is a type with
- * exactly one occurrence in the whole corpus (every locus register). Registers:
- * `P…` loci are running text, `L…` loci are labels; other registers count for
- * the hapax definition but not for the register comparison.
+ * Base reading: the corpus base (corpus.js, spec scripts/CORPUS.md), certain tokens
+ * only. A hapax is a type with exactly one occurrence in the whole corpus (every
+ * locus class). Registers: text lines are running text, label loci are labels;
+ * titles, rings and radial text count for the hapax definition but not for the
+ * register comparison.
  *
  * Predictions, each against a control (verdict logic: hapax.content.js):
  *   1. hapax tokens are over-represented in label loci
@@ -24,17 +24,11 @@
  * outputs with `hapax_name_test.py --compare <response of /api/hapax>`.
  */
 
-import { deriveParagraphInfo } from '$lib/eva-utils.js';
+import { CORPUS } from '$lib/corpus.js';
 import { createRng, tokenize } from '$lib/components/sections/validierung/random-text.utils.js';
 import { FOLIO_IDS } from '$lib/folio-index.js';
 import { RELEASE_RUN } from './validation.data.js';
 
-const _folioModules = /** @type {Record<string, any>} */ (
-	import.meta.glob('../../../folios/*.json', { eager: true })
-);
-
-/** Locus name: kind letters, optional paragraph number, line number (`P.1`, `P2.7`, `L1.3`, `P.11a`). */
-const LOCUS_RE = /^([A-Za-z]+)(\d*)\.(\d+)/;
 /** Word-initial gallows glyphs (including the bench ligatures). */
 const GALLOWS_RE = /^(?:cth|ckh|cph|cfh|[ktpf])/;
 
@@ -63,38 +57,22 @@ export const HAPAX_PARAMS = {
 let _corpus = null;
 
 /**
- * Every certain consensus token of the corpus in canonical order (folios sorted
- * by id, loci in file order). `start` marks the first token of a paragraph in
- * running text: first line of a paragraph, or the line after one that ended
- * with the paragraph marker.
+ * Every certain consensus token of the corpus in corpus order (corpus.js). `start`
+ * marks the first certain token of a line that opens a paragraph.
  * @returns {HapaxToken[]}
  */
 export function buildHapaxCorpus() {
 	if (_corpus) return _corpus;
-	const folios = Object.values(_folioModules)
-		.map((mod) => /** @type {any} */ (mod.default ?? mod))
-		.filter((data) => data?.transcriptions?.paragraphs && data.folio)
-		.sort((a, b) => (a.folio < b.folio ? -1 : a.folio > b.folio ? 1 : 0));
-
 	/** @type {HapaxToken[]} */
 	const out = [];
-	for (const data of folios) {
-		let prevEndedParagraph = false;
-		for (const [locus, variants] of Object.entries(/** @type {Record<string, Record<string, string>>} */ (data.transcriptions.paragraphs))) {
-			const m = LOCUS_RE.exec(locus);
-			if (!m) continue;
-			const kind = m[1];
-			const line = Number(m[3]);
-			const register = kind === 'P' ? 'text' : kind === 'L' ? 'label' : 'other';
-			const all = deriveParagraphInfo(locus, variants).tokens;
-			const certain = all.filter((t) => t.word && !t.uncertain && !/[*?]/.test(t.word));
-			const opens = register === 'text' && (line === 1 || prevEndedParagraph);
-			certain.forEach((t, i) => {
-				const edge = register === 'text' && certain.length > 1 ? (i === 0 ? 'first' : i === certain.length - 1 ? 'last' : 'mid') : null;
-				out.push({ word: t.word, register, start: opens && i === 0, edge, folio: data.folio, locus });
-			});
-			if (register === 'text') prevEndedParagraph = all.at(-1)?.postMarkers.includes('colophon') ?? false;
-		}
+	for (const l of CORPUS) {
+		const register = l.cls === 'text' && l.role === 'line' ? 'text' : l.cls === 'label' ? 'label' : 'other';
+		const certain = l.tokens.filter((t) => t.word && !t.uncertain && !/[*?]/.test(t.word));
+		const opens = register === 'text' && (l.tokens[0]?.paragraphStart ?? false);
+		certain.forEach((t, i) => {
+			const edge = register === 'text' && certain.length > 1 ? (i === 0 ? 'first' : i === certain.length - 1 ? 'last' : 'mid') : null;
+			out.push({ word: t.word, register, start: opens && i === 0, edge, folio: l.folio, locus: l.locus });
+		});
 	}
 	_corpus = out;
 	return out;

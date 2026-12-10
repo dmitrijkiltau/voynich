@@ -66,7 +66,7 @@ export const ZIPF_CONTENT = {
       'Kein geprüftes Kodierungs- oder Generatormodell erreicht beides zugleich (<a href="/de/validierung?check=model-comparison">Modellvergleich</a>, OP16). ' +
       'Currier B ist größer als A: Vergleichbar ist B in A-Größe.',
     methodNote:
-      'Jedes Konsens-Token zählt. Referenzen: konsonantische Wörter wie geschrieben, je rund 38.000 Tokens aus der Mitte jedes Buchs; Kontrolltexte gleich groß (Macer Floridus ist zu klein und fehlt). Arabisch ohne Harakat, Judäo-Arabisch ohne diakritischen Geresch, Griechisch ohne Akzente. α: Steigung von ln(Häufigkeit) über ln(Rang), Ränge 1–1000, Typen ab zwei Vorkommen. Naibbe vollständig (34.764 EVA-Tokens). Kontrolle: gleich viele Generator-Pseudowörter (Seed 1). B in A-Größe: Zufallsstichprobe ohne Zurücklegen (Seed 1). Voynich- und Kontrollkurven werden live berechnet.',
+      'Jedes Konsens-Token des Texts zählt, ohne Labels, Ringe und Radialtext. Referenzen: konsonantische Wörter wie geschrieben, je rund 38.000 Tokens aus der Mitte jedes Buchs; Kontrolltexte gleich groß (Macer Floridus ist zu klein und fehlt). Arabisch ohne Harakat, Judäo-Arabisch ohne diakritischen Geresch, Griechisch ohne Akzente. α: Steigung von ln(Häufigkeit) über ln(Rang), Ränge 1–1000, Typen ab zwei Vorkommen. Naibbe vollständig (34.764 EVA-Tokens). Kontrolle: gleich viele Generator-Pseudowörter (Seed 1). B in A-Größe: Zufallsstichprobe ohne Zurücklegen (Seed 1). Voynich- und Kontrollkurven werden live berechnet.',
     reproduction: {
       title:         'Reproduktion & Quellen',
       downloadLabel: 'Toolkit herunterladen (.zip)',
@@ -128,7 +128,7 @@ export const ZIPF_CONTENT = {
       'No encoding or generator model tested reaches both together (<a href="/validation?check=model-comparison">model comparison</a>, OP16). ' +
       'Currier B is larger than A: compare B at A’s size.',
     methodNote:
-      'Every consensus token counts. References: consonantal words as written, about 38,000 tokens each from the middle of every book; control texts of equal size (Macer Floridus is too small and left out). Arabic without harakat, Judeo-Arabic without the diacritic geresh, Greek without accents. α: slope of ln(frequency) over ln(rank), ranks 1–1000, types seen at least twice. Naibbe complete (34,764 EVA tokens). Control: as many generator pseudo-words (seed 1). B at A’s size: random sample without replacement (seed 1). Voynich and control curves are computed live.',
+      'Every consensus token of the text counts, without labels, rings and radial text. References: consonantal words as written, about 38,000 tokens each from the middle of every book; control texts of equal size (Macer Floridus is too small and left out). Arabic without harakat, Judeo-Arabic without the diacritic geresh, Greek without accents. α: slope of ln(frequency) over ln(rank), ranks 1–1000, types seen at least twice. Naibbe complete (34,764 EVA tokens). Control: as many generator pseudo-words (seed 1). B at A’s size: random sample without replacement (seed 1). Voynich and control curves are computed live.',
     reproduction: {
       title:         'Reproduction & sources',
       downloadLabel: 'Download toolkit (.zip)',

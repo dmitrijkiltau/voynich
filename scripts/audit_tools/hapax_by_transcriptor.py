@@ -5,15 +5,15 @@ hapax_by_transcriptor.py - OP16 step 1: hapax share per transcriber layer.
 
 Model-independent. For every transcriber layer (H, C, F, U, V, K, ...) the share
 of word types that occur exactly once is counted, using only certain tokens
-(no '*' or '?' in the token) and only paragraph loci (P*) unless --all-loci is
-given. Currier languages A and B are reported separately (folio metadata from
-voynich_folio_meta.json), each at its full size and at a fixed token count,
+(no '*' or '?' in the token) and only the text lines of the corpus base
+(corpus.py) unless --all-loci is given. Currier languages A and B are reported
+separately (folio metadata from voynich_folios.json), each at its full size and at a fixed token count,
 because the hapax share grows with shrinking samples: --fixed N draws N tokens
 without replacement, --samples K times, with --seed, and reports the mean and
 the standard deviation.
 
 Reads the collective files (voynich_layers_*.tsv) through stolfi.py; the
-consensus export (voynich_konsens.tsv) is read for the consensus row.
+consensus row comes from the corpus base (corpus.py, spec scripts/CORPUS.md).
 
 Usage:
   python3 hapax_by_transcriptor.py                     # full size + fixed 10,000 tokens, A/B separate
@@ -26,28 +26,26 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stolfi  # noqa: E402
+import corpus  # noqa: E402
 
 
 def load_language_classes():
-    """folio -> 'A' | 'B' | None from voynich_folio_meta.json (next to the layers)."""
-    for d in (stolfi.CORPUS_DIR if os.path.isdir(stolfi.CORPUS_DIR) else os.path.dirname(stolfi.CORPUS_DIR),
-              stolfi.SCRIPT_DIR, os.getcwd()):
-        p = os.path.join(d, "voynich_folio_meta.json")
-        if os.path.isfile(p):
-            with open(p, encoding="utf-8") as fh:
-                meta = json.load(fh)
-            return {f["folio"]: f.get("languageClass") for f in meta.get("folios", [])}
-    sys.stderr.write("[warn] voynich_folio_meta.json not found: no A/B split\n")
-    return {}
+    """folio -> 'A' | 'B' | ... from the folio metadata of the corpus base."""
+    try:
+        return corpus.language_classes()
+    except FileNotFoundError as exc:
+        sys.stderr.write(f"[warn] folio metadata not found ({exc}): no A/B split\n")
+        return {}
 
 
 def collect(all_loci):
     """(transcriptor, lang) -> list of certain tokens in corpus order."""
     langs = load_language_classes()
+    text_lines = None if all_loci else corpus.text_line_keys()
     tokens = defaultdict(list)
     for path in stolfi.corpus_files():
         for folio, locus, tr, text in stolfi.iter_locus_lines(path):
-            if not all_loci and not locus.startswith("P"):
+            if text_lines is not None and (folio, locus) not in text_lines:
                 continue
             lang = langs.get(folio) or langs.get(stolfi.folio_id_of(path)) or "?"
             for tok in stolfi.tokenize(text):
@@ -57,23 +55,15 @@ def collect(all_loci):
 
 
 def consensus_tokens(all_loci):
-    """Certain, citable consensus tokens from voynich_konsens.tsv, by language."""
-    try:
-        data, _bad = stolfi.load_konsens()
-    except Exception as exc:  # noqa: BLE001
-        sys.stderr.write(f"[warn] consensus export not read: {exc}\n")
-        return {}
+    """Certain, citable consensus tokens of the corpus base (text lines, or every locus), by language."""
     langs = load_language_classes()
     out = defaultdict(list)
-    for locus, toks in data.items():
-        folio, rest = locus.split(".", 1)
-        if not all_loci and not rest.startswith("P"):
+    for loc in corpus.load("all" if all_loci else "text"):
+        if not all_loci and loc["role"] != "line":
             continue
-        lang = langs.get(folio) or "?"
-        for t in toks:
-            if t["uncertain"] or not t["citable"]:
-                continue
-            if stolfi.is_certain(t["word"]):
+        lang = langs.get(loc["folio"]) or "?"
+        for t in loc["tokens"]:
+            if t["citable"] and corpus.is_certain(t):
                 out[("konsens", lang)].append(t["word"])
     return out
 

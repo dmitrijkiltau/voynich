@@ -34,36 +34,36 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Offene Probleme am Manuskript neu gefasst: kurze Befunde mit Links zu den Tests, offene Fragen, Methode eingeklappt',
-      en: 'Open problems about the manuscript rewritten: short findings linked to their tests, open questions, method collapsed',
+      de: 'Korpusbasis: Jeder Locus hat eine Klasse (Text, Label, Ring, Radialtext); alle Statistiken lesen dieselbe Basis',
+      en: 'Corpus base: every locus has a class (text, label, ring, radial text); all statistics read the same base',
     },
     {
-      de: 'Kontrollierte Tests: kürzere Texte, Ergebnis über den Grafiken, Methode und Einschränkungen eingeklappt',
-      en: 'Controlled tests: shorter texts, result above the figures, method and limits collapsed',
+      de: 'Worthäufigkeiten: Positionen zählen nur in Textzeilen, Vorkommen außerhalb stehen in nonParagraphCount',
+      en: 'Word frequencies: positions count only in text lines, occurrences elsewhere go to nonParagraphCount',
     },
     {
-      de: 'Prüfungen und Modellvergleich: kurze Einleitungen und Befunde, Methode eingeklappt',
-      en: 'Checks and model comparison: short introductions and findings, method collapsed',
+      de: 'Worthäufigkeiten: paragraphCount zählt Absätze des Texts statt Locus-Typen',
+      en: 'Word frequencies: paragraphCount counts paragraphs of the text instead of locus types',
     },
     {
-      de: 'Startseite und llms.txt gekürzt, Wiederholungen entfernt',
-      en: 'Home page and llms.txt shortened, repetitions removed',
+      de: 'Zipf und Glyphenpositionen lesen nur den Text, ohne Labels, Ringe und Radialtext',
+      en: 'Zipf and glyph positions read the text only, without labels, rings and radial text',
     },
     {
-      de: 'Systemdokument gekürzt: Es übernimmt zwei Befunde des Modellvergleichs und die Kurzform der offenen Probleme',
-      en: 'System document shortened: it quotes two model comparison findings and the short form of open problems',
+      de: 'Hapax-Prüfung: Alle Label-Loci zählen als Labels, nicht nur L-Loci',
+      en: 'Hapax check: every label locus counts as a label, not only L loci',
     },
     {
-      de: 'API-Dokumentation: kurze Beschreibungen, Tabellen der Response-Felder, Links zu den Prüfungen, aktualisierte Beispiele',
-      en: 'API reference: short descriptions, response field tables, links to the checks, updated examples',
+      de: 'Randglyphen-Prüfung liest nur Textzeilen',
+      en: 'Edge glyph check reads text lines only',
     },
     {
-      de: 'Die deutsche API-Markdown-Fassung listet archivierte Endpunkte jetzt wie die englische nur kurz',
-      en: 'The German API Markdown now lists archived endpoints only briefly, like the English one',
+      de: 'Folio-API: Konsens jedes Locus in Seitenreihenfolge, mit Klasse, Rolle und Absatz',
+      en: 'Folio API: consensus of every locus in page order, with class, role and paragraph',
     },
     {
-      de: 'In OP16 behoben: ein abgebrochener Satz und eine englische Fassung, die Hapaxe als Zeichen beschrieb',
-      en: 'Fixed in OP16: a broken sentence and an English text that defined hapaxes as characters',
+      de: 'Folio-Ansicht: Bildfilter mit Voreinstellungen',
+      en: 'Folio view: image filters with presets',
     },
   ],
   date: dateLabel('de'),

@@ -12,13 +12,21 @@ import { pathToFileURL } from 'url';
 /**
  * @typedef {{ q: string | null, quire: string | null }} QuireRef
  * @typedef {{ id: string, q: string | null, quireLabel: string | null, data: any }} ApiFolio
+ * @typedef {{
+ *   folio: string, locus: string, cls: string, role: string | null, paragraph: string | null,
+ *   totalCount: number,
+ *   tokens: { word: string, uncertain: boolean, agreedCount: number, paragraphStart: boolean, postMarkers: string[] }[],
+ * }} CorpusRecord
  */
 
 /**
+ * Starts Vite in middleware mode for in-process module loading and runs fn with it.
+ * @template T
  * @param {string} appDir  absolute path of voynich-svelte/
- * @returns {Promise<{ version: string, folios: ApiFolio[], unregistered: string[], duplicates: string[] }>}
+ * @param {(vite: any) => Promise<T>} fn
+ * @returns {Promise<T>}
  */
-export async function loadApiFolios(appDir) {
+async function withVite(appDir, fn) {
   // SvelteKit resolves svelte.config.js and src/ from the working directory.
   process.chdir(appDir);
   const { createServer } = await import(pathToFileURL(resolve(appDir, 'node_modules/vite/dist/node/index.js')).href);
@@ -29,12 +37,60 @@ export async function loadApiFolios(appDir) {
     appType: 'custom',
     server: { middlewareMode: true, hmr: false, watch: null },
   });
-
   try {
+    return await fn(vite);
+  } finally {
+    await vite.close();
+  }
+}
+
+/**
+ * The corpus base (src/lib/corpus.js) as plain records: every locus, and every view.
+ * @param {any} vite
+ * @returns {Promise<{ corpus: CorpusRecord[], views: Record<string, CorpusRecord[]> }>}
+ */
+async function corpusRecords(vite) {
+  const { CORPUS, VIEWS, corpusView } = await vite.ssrLoadModule('/src/lib/corpus.js');
+  /** @param {any} l @returns {CorpusRecord} */
+  const record = (l) => ({
+    folio: l.folio, locus: l.locus, cls: l.cls, role: l.role, paragraph: l.paragraph, totalCount: l.totalCount,
+    tokens: l.tokens.map((/** @type {any} */ t) => ({
+      word: t.word, uncertain: t.uncertain, agreedCount: t.agreedCount, paragraphStart: t.paragraphStart,
+      postMarkers: l.info.tokens[l.tokens.indexOf(t)]?.postMarkers ?? [],
+    })),
+  });
+  const corpus = CORPUS.map(record);
+  const views = Object.fromEntries(Object.keys(VIEWS).map((name) => [name, corpusView(name).map((/** @type {any} */ l) => ({
+    ...record(l),
+    // A view may drop tokens (textCertain): markers are looked up on the full record.
+    tokens: l.tokens.map((/** @type {any} */ t) => ({ word: t.word, uncertain: t.uncertain, agreedCount: t.agreedCount, paragraphStart: t.paragraphStart, postMarkers: [] })),
+  }))]));
+  return { corpus, views };
+}
+
+/**
+ * Only the corpus base and the app version, without the folio API.
+ * @param {string} appDir  absolute path of voynich-svelte/
+ * @returns {Promise<{ version: string, corpus: CorpusRecord[], views: Record<string, CorpusRecord[]> }>}
+ */
+export async function loadCorpus(appDir) {
+  return withVite(appDir, async (vite) => {
+    const { STATS } = await vite.ssrLoadModule('/src/lib/index.js');
+    return { version: STATS.version, ...(await corpusRecords(vite)) };
+  });
+}
+
+/**
+ * @param {string} appDir  absolute path of voynich-svelte/
+ * @returns {Promise<{ version: string, folios: ApiFolio[], unregistered: string[], duplicates: string[], corpus: CorpusRecord[], views: Record<string, CorpusRecord[]> }>}
+ */
+export async function loadApiFolios(appDir) {
+  return withVite(appDir, async (vite) => {
     const { FOLIO_PAGES, LACUNA } = await vite.ssrLoadModule('/src/lib/index.js');
     const { GET } = await vite.ssrLoadModule('/src/routes/api/folio/[slug]/+server.js');
     const { pick } = await vite.ssrLoadModule('/src/lib/i18n/messages.js');
     const { folioSlug } = await vite.ssrLoadModule('/src/lib/eva-utils.js');
+    const { corpus, views } = await corpusRecords(vite);
 
     /** @type {Map<string, { q: string, label: string }>} */
     const registered = new Map();
@@ -80,8 +136,6 @@ export async function loadApiFolios(appDir) {
       if (of) duplicates.push(`${f.id} (= ${of})`);
       return !of;
     });
-    return { version, folios: kept, unregistered: unregistered.filter(id => !duplicates.some(d => d.startsWith(`${id} `))), duplicates };
-  } finally {
-    await vite.close();
-  }
+    return { version, folios: kept, unregistered: unregistered.filter(id => !duplicates.some(d => d.startsWith(`${id} `))), duplicates, corpus, views };
+  });
 }

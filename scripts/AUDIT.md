@@ -46,9 +46,9 @@ separable.
 
 | File | Content | Use |
 |---|---|---|
-| `voynich_konsens.tsv` | one line per locus, consensus tokens `word[?][:agreed/total][!][-\|=\|{plant}]`: `?` uncertain, `!` not citable, `-` line end, `=` paragraph end, `{plant}` plant marker. The header gives data version and export date | text measures, folio order |
+| `voynich_corpus.tsv`, `voynich_corpus.manifest.json` | the corpus base (spec `CORPUS.md`): one line per locus with class (`text`, `label`, `circle`, `radial`), role, paragraph and consensus tokens `word[?][:agreed/total][!][-\|=][{plant}]`: `?` uncertain, `!` not citable, `-` segment end, `=` paragraph end, `{plant}` plant marker. The header gives data version and export date. Read it with `corpus.py` (`corpus.load('text')`), never with a parser of your own | text measures, folio order |
 | `voynich_layers_*.tsv` | raw EVA lines of all transcriber layers, `folio.locus;siglen<TAB>line` | transcription noise |
-| `voynich_folio_meta.json` | per folio: `languageClass`, `writerHand`, `subject`, `quire`, `bifolio`, `colors`, `scanUrl` | strata, confounds; read only |
+| `voynich_folios.json` | per folio: `languageClass`, `writerHand`, `subject`, `quire`, `bifolio`, `colors`, `scanUrl` | strata, confounds; read only |
 | `reference_corpora.tar.gz` | natural-language reference texts (Hebrew, Aramaic, Arabic, Italian, Latin, Greek, Hawaiian) and a Naibbe ciphertext | tracks C and D |
 | `voynich_lexicon.json`, `voynich_model_snapshot_*.json`, `voynich_petersenref.html`, the archive system document (`archive/system.md`), the `archive` object of the folio data | **archived Hebrew reading model and plant identifications** | never evidence; not opened in track A; elsewhere only to check a claim someone cites |
 
@@ -64,7 +64,7 @@ problems and may be read in tracks B to E.
 | `validation_scripts.tar.gz` | test packages (`hypothesis_tests/<name>/`) and the entropy, Zipf, slot and word-length toolkits | tracks C and D |
 
 If a needed file is not there, say so and stop that step; do not substitute another source. If a tool fails,
-report the failure; do not continue as if it had worked. Quote counts as `Source: consensus file, export date`.
+report the failure; do not continue as if it had worked. Quote counts as `Source: corpus base, view, export date`.
 Code only folios whose image was actually viewed.
 
 **Setup for tracks C and D.** The test packages expect this layout:
@@ -72,13 +72,15 @@ Code only folios whose image was actually viewed.
 ```bash
 mkdir -p work/scripts work/workfiles
 tar xzf /mnt/user-data/uploads/validation_scripts.tar.gz -C work/scripts
-cp /mnt/project/voynich_konsens.tsv /mnt/project/voynich_layers_*.tsv /mnt/project/voynich_folio_meta.json work/workfiles/
+cp /mnt/project/voynich_corpus.tsv /mnt/project/voynich_corpus.manifest.json /mnt/project/voynich_layers_*.tsv /mnt/project/voynich_folios.json work/workfiles/
+python3 work/scripts/audit_tools/corpus.py --verify    # must print OK
 tar xzf /mnt/project/reference_corpora.tar.gz -C work    # must yield work/reference_corpora/
 ```
 
 Existing packages are finished: each is locked by its `result.json` and pinned by hash to the data export it ran
-on. Read them as worked examples (`hypothesis_tests/language_split_test/`, `equal_size_test/`); do not rerun or
-edit them.
+on (`voynich_konsens.tsv` and `voynich_folio_meta.json` of export 9.16.0, not in the project). Read them as worked
+examples (`hypothesis_tests/language_split_test/`, `equal_size_test/`); do not rerun or edit them. New packages
+pin `voynich_corpus.tsv` and name the view they read.
 
 ---
 
@@ -101,7 +103,7 @@ C needs A frozen and the B script frozen; A and B run in separate sessions or in
 ### 3.1 Procedure
 
 1. Work from the attached image only (no folio JSON, no transcription, no `colors`; tracks B to E read
-   `voynich_konsens.tsv` and `voynich_folio_meta.json` from the project, track A does not). State
+   `voynich_corpus.tsv` and `voynich_folios.json` from the project, track A does not). State
    `blind: confirmed` in every sheet. Do not try to read the script on the page. If archived-model material or
    an identification of the folio came into view, write `blind: broken` and say what was seen.
 2. Code in the order of 3.5. Its first 5 folios are the pilot.
@@ -127,7 +129,7 @@ folio: f2r
 coder: C1
 module: herbal
 blind: confirmed
-data_version: <header of voynich_konsens.tsv>
+data_version: <header of voynich_corpus.tsv>
 date: <YYYY-MM-DD>
 codes:
   root_form: {value: "single_branched", confidence: 3}
@@ -157,7 +159,7 @@ string** (every element inside the `extras` list too): YAML parsers read unquote
 `50_80` as the integers 13, 48, 920, 23, 5080 and `0`, `1` as integers, which silently corrupts the sheet. Scripts
 (validation, kappa) read values as strings and reject a sheet with an unquoted digit value.
 
-Use the folio id exactly as in `voynich_folio_meta.json`. `confidence`: 3 = clear, 2 = probable, 1 = marginal. `notes` is optional, English,
+Use the folio id exactly as in `voynich_folios.json`. `confidence`: 3 = clear, 2 = probable, 1 = marginal. `notes` is optional, English,
 a plain description of the image: no identification, no interpretation. Keys outside the template and values
 outside the vocabulary invalidate the sheet.
 
@@ -226,7 +228,7 @@ Pilot only, and only after the herbal module has passed section 3.1. Same sheet,
 
 ### 3.5 Scope and coding order (module `herbal`)
 
-The 127 folio sides with subject `herbal` and `languageClass` A or B in `voynich_folio_meta.json` (95 in A,
+The 127 folio sides with subject `herbal` and `languageClass` A or B in `voynich_folios.json` (95 in A,
 32 in B), sorted by folio id and shuffled with `random.Random(20261116)`. The first 5 are the pilot. A subset is
 allowed only as an announced subset with its selection rule (random with recorded seed, or all folios of named
 quires).
@@ -251,8 +253,9 @@ f95r1 f8r f35r f49r f24r f95v1 f23v
 
 ## 4. Track B: text measurement
 
-1. Compute by script from `voynich_konsens.tsv` (and the layers where noise matters); no hand counts; no
-   access to the image coding. Return the script, standard library only.
+1. Compute by script from the corpus base through `corpus.py` (and the layers where noise matters); no hand
+   counts; no access to the image coding. Return the script, standard library only. Name the view (`text` by
+   default; `textCertain`, `positions`, `labels`, `rings`, `all`).
 2. State the unit (folio, paragraph, locus; positions per locus line or Stolfi phrase, `extract_tokens.py
    --unit phrase`) and the token count. Use equal-size windows for size-dependent statistics (hapax share, Zipf
    alpha, H2).
@@ -362,7 +365,7 @@ Every audit ends with a report as a Markdown file `<track>_<short-title>_report.
 - Track: A | B | C | D | E
 - Auditor: <name or model and run id>
 - Date: <YYYY-MM-DD>
-- Data version: <header of voynich_konsens.tsv>
+- Data version: <header of voynich_corpus.tsv>, view
 - Blind to text: yes | not applicable
 - Scope: <folios, n, selection rule>
 

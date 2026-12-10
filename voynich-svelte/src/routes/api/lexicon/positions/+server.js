@@ -1,38 +1,25 @@
 import { json } from '@sveltejs/kit';
 import { FOLIO_LANG } from '$lib/folio-index.js';
 import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, aggregatePositions, tokenizeGlyphs } from '$lib/components/sections/lexicon/position-profile.utils.js';
-import { deriveParagraphInfo } from '$lib/eva-utils.js';
+import { corpusView } from '$lib/corpus.js';
 import { version } from '../../../../../package.json';
-
-const _folioModules = /** @type {Record<string, any>} */ (
-	import.meta.glob('../../../../lib/folios/*.json', { eager: true })
-);
 
 /** @typedef {import('$lib/components/sections/lexicon/position-profile.utils.js').PositionSequence} PositionSequence */
 
-// Both scopes are built once at module load from the consensus tokens. Repeated
-// occurrences all count — word types are not deduplicated.
+// Both scopes are built once at module load from the corpus text ('text' view,
+// corpus.js). Repeated occurrences all count — word types are not deduplicated.
 /** @type {Record<'glyphs' | 'words', PositionSequence[]>} */
 const SEQUENCES = { glyphs: [], words: [] };
 
-for (const mod of Object.values(_folioModules)) {
-	const data = /** @type {any} */ (mod.default ?? mod);
-	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
-	if (!paragraphs) continue;
-	const lang = FOLIO_LANG[data.folio] ?? null;
-
-	for (const [para, variants] of Object.entries(paragraphs)) {
-		const tokens = deriveParagraphInfo(para, variants).tokens.filter((t) => t.word);
-
-		for (const tok of tokens) {
-			const glyphs = tokenizeGlyphs(tok.word);
-			SEQUENCES.glyphs.push({ units: glyphs, lang, uncertain: glyphs.map(() => tok.uncertain) });
-		}
-
-		// Running-text lines only (P loci) — labels, radial and circular text have no line flow.
-		if (para.startsWith('P') && tokens.length) {
-			SEQUENCES.words.push({ units: tokens.map((t) => t.word), lang, uncertain: tokens.map((t) => t.uncertain) });
-		}
+for (const l of corpusView('text')) {
+	const lang = FOLIO_LANG[l.folio] ?? null;
+	for (const tok of l.tokens) {
+		const glyphs = tokenizeGlyphs(tok.word);
+		SEQUENCES.glyphs.push({ units: glyphs, lang, uncertain: glyphs.map(() => tok.uncertain) });
+	}
+	// Word sequences follow the line, so titles (separate short units) are left out.
+	if (l.role === 'line') {
+		SEQUENCES.words.push({ units: l.tokens.map((t) => t.word), lang, uncertain: l.tokens.map((t) => t.uncertain) });
 	}
 }
 

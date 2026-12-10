@@ -1,11 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { WORD_INDEX } from '$lib/token-index.js';
-import { deriveParagraphInfo, isPositionLocus } from '$lib/eva-utils.js';
+import { CORPUS, corpusView } from '$lib/corpus.js';
 import { version } from '../../../../../package.json';
-
-const _folioModules = /** @type {Record<string, any>} */ (
-	import.meta.glob('../../../../lib/folios/*.json', { eager: true })
-);
 
 /**
  * @param {string | null} raw
@@ -38,43 +34,23 @@ function sortEntries(entries, sort, order) {
 // Word frequency index (WORD_INDEX) lives in lexicon.meta.js — shared with the
 // per-entry lexicon API so both surface the same counts.
 
-// Corpus-wide base rates (v9.7.9 audit, Abschnitt B) — let enrichment factors like
-// R66's be computed directly from this API without an external corpus scan. The
-// position counters only count paragraph loci (isPositionLocus()), so their base is
-// POSITION_LINE_COUNT / POSITION_TOKEN_COUNT, not the corpus totals.
-let LINE_COUNT = 0;
-let TOKEN_COUNT = 0;
-let POSITION_LINE_COUNT = 0;
-let POSITION_TOKEN_COUNT = 0;
-const _paragraphKeys = new Set();
-
-for (const mod of Object.values(_folioModules)) {
-	const data = /** @type {any} */ (mod.default ?? mod);
-	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
-	if (!paragraphs) continue;
-	const folio = /** @type {string} */ (data.folio);
-
-	for (const [para, variants] of Object.entries(paragraphs)) {
-		const info = deriveParagraphInfo(para, variants);
-		if (!info.tokens.length) continue;
-
-		LINE_COUNT++;
-		TOKEN_COUNT += info.tokens.length;
-		if (isPositionLocus(para, info.tokens.length)) {
-			POSITION_LINE_COUNT++;
-			POSITION_TOKEN_COUNT += info.tokens.length;
-		}
-		_paragraphKeys.add(`${folio}#${para.split('.')[0]}`);
-	}
-}
-
-const PARAGRAPH_COUNT = _paragraphKeys.size;
+// Corpus-wide base rates (v9.7.9 audit, Abschnitt B), from the corpus base (corpus.js),
+// so enrichment factors like R66's can be computed directly from this API. The position
+// counters read the 'positions' view, so their base is POSITION_LINE_COUNT and
+// POSITION_TOKEN_COUNT, not the corpus totals.
+const ALL = corpusView('all');
+const POSITIONS = corpusView('positions');
+const LINE_COUNT = ALL.length;
+const TOKEN_COUNT = ALL.reduce((n, l) => n + l.tokens.length, 0);
+const POSITION_LINE_COUNT = POSITIONS.length;
+const POSITION_TOKEN_COUNT = POSITIONS.reduce((n, l) => n + l.tokens.length, 0);
+const PARAGRAPH_COUNT = CORPUS.reduce((n, l) => n + l.tokens.filter((t) => t.paragraphStart).length, 0);
 
 /**
  * Filter/sort the precomputed word-frequency index. "lineStart"/"lineEnd" count
  * line-initial/-final occurrences (Locus-Einheit, e.g. "P1.3") — NOT paragraph
- * ("=" delimited) boundaries; see v9.7.9 audit Abschnitt B. Boundary counters count
- * only paragraph loci; occurrences elsewhere are in nonParagraphCount.
+ * ("=" delimited) boundaries; see v9.7.9 audit Abschnitt B. Boundary counters read the
+ * 'positions' view; occurrences elsewhere are in nonParagraphCount.
  * @param {number} min
  * @param {number} limit
  * @param {number} maxLength

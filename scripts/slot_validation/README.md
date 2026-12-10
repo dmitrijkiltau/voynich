@@ -16,7 +16,7 @@ reference does **not** reuse OP1/OP3's `fetch_wlc.py` — it needs the full
 `openscriptures/morphhb` repo as a single ZIP, so this toolkit bundles its
 own `fetch_wlc_zip.py` instead of the per-book XML fetcher.
 
-Also bundled: `stolfi.py`, copied in from `scripts/audit_tools/`, and
+Also bundled: `stolfi.py` and `corpus.py`, copied in from `scripts/audit_tools/`, and
 `morphology.py` (project code, see "Requirements" for what that does and
 doesn't cover license-wise) — this toolkit does not need anything copied in
 manually.
@@ -110,6 +110,11 @@ output JSON to the current directory. All project code they need is bundled:
   copied in from `scripts/audit_tools/stolfi.py`. Reads the project's
   collective transcription files `voynich_layers_*.tsv`; see "Transcription
   corpus" below.
+- **`corpus.py`** — reader of the project's corpus base, copied in from
+  `scripts/audit_tools/corpus.py`. `--consensus` (both scripts) reads the
+  text lines of `voynich_corpus.tsv` instead of the H layer and writes
+  `op2_step1_consensus.json` / `op2_ch_consensus.json` beside the published
+  H-layer results (spec: `scripts/CORPUS.md`).
 - **`morphology.py`** — the prefix/suffix strip inventory of the OP2
   analysis (`R41_INVENTORY`, `_CHAIN_STRIP`, `_KNOWN_SUFFIXES`, the R66
   c-bank step `_cxh_step`, …), imported by `op2_strip.py`, `op2_fix.py` and

@@ -4,31 +4,14 @@ import { createRng, generateWord } from '$lib/components/sections/validierung/ra
 import { FIT_MAX_RANK, zipfStats } from '$lib/components/sections/validierung/zipf.utils.js';
 import { ZIPF_REFERENCE, SOURCE_KEYS } from '$lib/components/sections/validierung/zipf.data.js';
 import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
-import { deriveParagraphInfo } from '$lib/eva-utils.js';
+import { corpusView } from '$lib/corpus.js';
 import { version } from '../../../../package.json';
-
-const _folioModules = /** @type {Record<string, any>} */ (
-	import.meta.glob('../../../lib/folios/*.json', { eager: true })
-);
 
 /** Number of most frequent words returned per Voynich series (hover labels). */
 const TOP_WORDS = 25;
 
-/** Every consensus token of the corpus, with the Currier language of its folio. */
-const TOKENS = /** @type {{ word: string, lang: 'A' | 'B' | null }[]} */ ([]);
-
-for (const mod of Object.values(_folioModules)) {
-	const data = /** @type {any} */ (mod.default ?? mod);
-	const paragraphs = /** @type {Record<string, Record<string, string>> | undefined} */ (data?.transcriptions?.paragraphs);
-	if (!paragraphs) continue;
-	const lang = FOLIO_LANG[data.folio] ?? null;
-
-	for (const [para, variants] of Object.entries(paragraphs)) {
-		for (const tok of deriveParagraphInfo(para, variants).tokens) {
-			if (tok.word) TOKENS.push({ word: tok.word, lang });
-		}
-	}
-}
+/** Every consensus token of the corpus text ('text' view, corpus.js), with the Currier language of its folio. */
+const TOKENS = corpusView('text').flatMap((l) => l.tokens.map((t) => ({ word: t.word, lang: FOLIO_LANG[l.folio] ?? null })));
 
 /** Seed of the size-matched Currier-B sample — fixed, so the series is stable across requests. */
 const MATCH_SEED = 1;

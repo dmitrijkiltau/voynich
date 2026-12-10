@@ -28,7 +28,7 @@ export const FINDINGS_CONTENT = {
     },
     edge: {
       intro: (/** @type {number} */ forms, /** @type {string} */ share, /** @type {string} */ lines, /** @type {string} */ tokens) =>
-        `Die optionale Normalisierung führt Formen mit über 60 % Zeilenanfang, die aus kurzem Präfix und randneutralem Stamm bestehen, mit dem Stamm zusammen: ${forms} Formen, ${share} von ${tokens} Tokens in ${lines} Zeilen. Kontrolle und Offenes: OP-A in Abschnitt 7.`,
+        `Die optionale Normalisierung führt Formen mit über 60 % Zeilenanfang, die aus kurzem Präfix und randneutralem Stamm bestehen, mit dem Stamm zusammen: ${forms} Formen, ${share} von ${tokens} Tokens in ${lines} Zeilensegmenten. Kontrolle und Offenes: OP-A in Abschnitt 7.`,
       prefixHead: ['Präfix', 'Formen'],
     },
     images: {
@@ -69,7 +69,7 @@ export const FINDINGS_CONTENT = {
     },
     edge: {
       intro: (/** @type {number} */ forms, /** @type {string} */ share, /** @type {string} */ lines, /** @type {string} */ tokens) =>
-        `The optional normalisation merges forms with a line-initial share above 60 %, made of a short prefix and an edge-neutral stem, into that stem: ${forms} forms, ${share} of ${tokens} tokens in ${lines} lines. Control and open points: OP-A in section 7.`,
+        `The optional normalisation merges forms with a line-initial share above 60 %, made of a short prefix and an edge-neutral stem, into that stem: ${forms} forms, ${share} of ${tokens} tokens in ${lines} line segments. Control and open points: OP-A in section 7.`,
       prefixHead: ['Prefix', 'Forms'],
     },
     images: {

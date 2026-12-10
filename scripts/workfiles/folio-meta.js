@@ -1,9 +1,11 @@
 /**
- * voynich_folio_meta.json: per-folio metadata without the transcription text
+ * voynich_folios.json: per-folio metadata without the transcription text
  * (codicology, language/hand, subject, colors, scan URL, transcription source, lacuna flag).
+ * voynich_folio_meta.json is the same file as exported on 2026-11-15 (API 9.16.0) and
+ * frozen: pre-registered test packages pin its hash.
  */
 
-export const META_FILE = 'voynich_folio_meta.json';
+export const META_FILE = 'voynich_folios.json';
 
 /**
  * @param {import('./load-api.js').ApiFolio[]} folios

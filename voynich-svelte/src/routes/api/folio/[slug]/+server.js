@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { LACUNA } from '$lib';
-import { deriveParagraphInfo, tokenSigners, folioSlug, deriveTotusNote } from '$lib/eva-utils.js';
+import { folioSlug, deriveTotusNote } from '$lib/eva-utils.js';
+import { corpusPage } from '$lib/corpus.js';
 import { version } from '../../../../../package.json';
 
 const _folioModules = /** @type {Record<string, any>} */ (
@@ -11,46 +12,27 @@ const _folioModules = /** @type {Record<string, any>} */ (
 const _folioModulesByKey = new Map(Object.entries(_folioModules).map(([k, mod]) => [k.toLowerCase(), mod]));
 
 /**
- * Consensus paragraphs, each token enriched with its presence-based agreement:
- * `signers` (siglen reading it), `agreedCount` and `citable` (strict majority,
- * agreedCount > totalCount / 2 — ties are not citable).
+ * Consensus loci of the corpus base (scripts/CORPUS.md), every class, in page order.
+ * Each locus carries its class, role and paragraph; each token its presence-based
+ * agreement: `signers` (siglen reading it), `agreedCount` and `citable` (strict
+ * majority, agreedCount > totalCount / 2; ties are not citable).
  * @param {any} data
- * @returns {import('$lib/eva-utils.js').ParagraphInfo[] | null}
  */
 function extractParaInfos(data) {
-	const paras = data?.transcriptions?.paragraphs;
-	if (!paras) return null;
-
-	/** @param {string} k @returns {[string, number, number]} */
-	function parseKey(k) {
-		const dot = k.indexOf('.');
-		const pre  = dot >= 0 ? k.slice(0, dot) : k;
-		const line = dot >= 0 ? parseInt(k.slice(dot + 1), 10) : 0;
-		const m = pre.match(/^([A-Za-z]+)(\d*)$/);
-		return [m?.[1] ?? pre, parseInt(m?.[2] || '0', 10), line];
-	}
-
-	return Object.entries(paras)
-		.filter(([id]) => !/^L/i.test(id))
-		.sort(([a], [b]) => {
-			const [la, na, ia] = parseKey(a);
-			const [lb, nb, ib] = parseKey(b);
-			return la.localeCompare(lb) || na - nb || ia - ib;
-		})
-		.map(([id, raw]) => {
-			const variants = /** @type {Record<string, string>} */ (raw);
-			const info = deriveParagraphInfo(id, variants);
-			const signers = tokenSigners(info, variants);
-			return {
-				...info,
-				tokens: info.tokens.map((tok, i) => ({
-					...tok,
-					signers: signers[i],
-					agreedCount: signers[i].length,
-					citable: signers[i].length > info.totalCount / 2,
-				})),
-			};
-		});
+	const loci = corpusPage(data.folio);
+	if (!loci.length) return null;
+	return loci.map((l) => ({
+		...l.info,
+		class: l.cls,
+		role: l.role,
+		paragraph: l.paragraph,
+		tokens: l.info.tokens.map((tok, i) => ({
+			...tok,
+			signers: l.signers[i],
+			agreedCount: l.signers[i].length,
+			citable: l.signers[i].length > l.totalCount / 2,
+		})),
+	}));
 }
 
 export async function GET({ params, url }) {

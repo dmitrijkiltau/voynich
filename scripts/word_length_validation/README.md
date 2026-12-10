@@ -55,6 +55,12 @@ several independent mirrors since the late 1990s and is used throughout for
 research, but without a CC license or explicit release by a single rights
 holder.
 
+**Consensus run.** `--layers consensus` reads the majority consensus of the
+project's corpus base instead of a transcriber layer: `corpus.py` (bundled,
+copied in from `scripts/audit_tools/`) loads the view `text` of
+`voynich_corpus.tsv` and checks it against `voynich_corpus.manifest.json`
+(spec: `scripts/CORPUS.md`). The published figures are the H-layer run.
+
 ## Loading individual sources
 
 Each `fetch_*.py` also runs independently, if only one reference is needed or

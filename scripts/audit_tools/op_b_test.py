@@ -71,7 +71,10 @@ def lev1(a,b):
     return True
 
 lines=[]
-for path in stolfi.corpus_files():
+if "--consensus" in sys.argv:  # text lines of the corpus base (corpus.py) instead of the H layer
+    import corpus
+    lines=[(key,[(w,key) for w in ws]) for key,ws in corpus.certain_lines()]
+for path in ([] if lines else stolfi.corpus_files()):
     ck=None;cur=[]
     for fol,loc,tr,text in stolfi.base_lines(path):
         toks=[t for t in stolfi.tokenize(text) if stolfi.is_certain(t)]

@@ -6,7 +6,7 @@ export const EDGE_CHECK_CONTENT = {
   de: {
     title: 'Randartefakt-Prüfung: Positions-Konfinierung (OP-A)',
     intro: 'Misst pro Wortform des gesamten Korpus, wie stark ihre Vorkommen an den Zeilenrand (initial/final) gebunden sind. Extreme Randbindung bei randneutralem Stamm deutet auf einen Randallographen statt auf ein eigenständiges Wort.',
-    note: 'Basis: Mehrheits-Konsens-Tokens über alle Transkriptoren.',
+    note: 'Basis: Mehrheits-Konsens-Tokens der Textzeilen über alle Transkriptoren.',
     controls: {
       thresholdLabel: 'Min. Randanteil',
       minCountLabel: 'Min. Belege',
@@ -52,7 +52,7 @@ export const EDGE_CHECK_CONTENT = {
   en: {
     title: 'Edge-artifact check: positional confinement (OP-A)',
     intro: 'Measures for each word form in the whole corpus how strongly its occurrences are bound to the line edge (initial/final). Extreme edge binding on an edge-neutral stem points to an edge allograph rather than an independent word.',
-    note: 'Basis: majority-consensus tokens across all transcribers.',
+    note: 'Basis: majority-consensus tokens of the text lines across all transcribers.',
     controls: {
       thresholdLabel: 'Min. edge share',
       minCountLabel: 'Min. occurrences',

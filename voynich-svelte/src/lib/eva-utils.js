@@ -526,23 +526,6 @@ export function tokenSigners(info, variants) {
  * }} BoundaryFlags
  */
 
-/** Locus prefixes of the label and marginalia registers (edge-check correction A1). */
-export const LABEL_REGISTERS = ['L', 'M'];
-
-/**
- * Whether a locus feeds line and paragraph position counters: a running-text
- * paragraph locus (prefix P, the unit of the test packages) with at least two tokens.
- * Labels, rings, radial and other loci are left out: their units are short (every
- * one closes with '=') or their start is a segment start, not a line start. A
- * single-token locus is trivially at every edge at once.
- * @param {string} para  locus id, e.g. "P1.3" or "L.2"
- * @param {number} tokenCount
- * @returns {boolean}
- */
-export function isPositionLocus(para, tokenCount) {
-	return tokenCount >= 2 && para[0] === 'P';
-}
-
 /**
  * Per-token structural boundary flags for one locus's tokens (parseEvaLineTokens()/
  * deriveParagraphInfo() output). 'line' = the physical manuscript locus (this token
