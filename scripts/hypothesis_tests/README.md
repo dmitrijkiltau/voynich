@@ -31,6 +31,7 @@ Scripts, frozen designs and German reports of the controlled tests. Each folder 
 | `image_coupling_test/` | `image-coupling` | | `image_features.py` with `page_frames.json` (needs Pillow, numpy and the page images), `power.py`, `freeze.py`, `run_test.py [--verify-only]` |
 | `page_repetition_test/` | `page-repetition` | | `run_test.py` with `pages.py`, `synthetic_check.py`, `posthoc_sources.py` |
 | `syllable_code_test/` | `syllable-code` | | `run_test.py` with `syllables.py`, `synthetic_check.py` (synthetic text only, about 30 minutes) |
+| `label_randtest/` | none (corpus property, finding in `OP-A`) | | `lr_*.py`, run from this folder: `lr_run.py --verify-only`, `lr_gate.py`, `lr_run.py`; reads only `frozen/snapshot.json` (API 9.25.1 export), needs numpy |
 | `coded_coupling_power/` | none (power check, result in `GATE.md`) | | `power.py`, `posthoc_error.py` |
 
 `validation_9.12.0_befunde.md` is the review of the entropy and Zipf checks that led to these tests.
