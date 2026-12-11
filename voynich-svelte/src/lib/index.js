@@ -34,36 +34,12 @@ export const STATS = {
   // Separate each change on a new line and keep only the new changes since the last release.
   changelog: [
     {
-      de: 'Korpusbasis: Jeder Locus hat eine Klasse (Text, Label, Ring, Radialtext); alle Statistiken lesen dieselbe Basis',
-      en: 'Corpus base: every locus has a class (text, label, ring, radial text); all statistics read the same base',
+      de: 'Korpusbasis: Ring-, Zentrums- und Speichentexte von 35 Loci zählen nicht mehr als Textzeilen',
+      en: 'Corpus base: ring, centre and spoke texts of 35 loci no longer count as text lines',
     },
     {
-      de: 'Worthäufigkeiten: Positionen zählen nur in Textzeilen, Vorkommen außerhalb stehen in nonParagraphCount',
-      en: 'Word frequencies: positions count only in text lines, occurrences elsewhere go to nonParagraphCount',
-    },
-    {
-      de: 'Worthäufigkeiten: paragraphCount zählt Absätze des Texts statt Locus-Typen',
-      en: 'Word frequencies: paragraphCount counts paragraphs of the text instead of locus types',
-    },
-    {
-      de: 'Zipf und Glyphenpositionen lesen nur den Text, ohne Labels, Ringe und Radialtext',
-      en: 'Zipf and glyph positions read the text only, without labels, rings and radial text',
-    },
-    {
-      de: 'Hapax-Prüfung: Alle Label-Loci zählen als Labels, nicht nur L-Loci',
-      en: 'Hapax check: every label locus counts as a label, not only L loci',
-    },
-    {
-      de: 'Randglyphen-Prüfung liest nur Textzeilen',
-      en: 'Edge glyph check reads text lines only',
-    },
-    {
-      de: 'Folio-API: Konsens jedes Locus in Seitenreihenfolge, mit Klasse, Rolle und Absatz',
-      en: 'Folio API: consensus of every locus in page order, with class, role and paragraph',
-    },
-    {
-      de: 'Folio-Ansicht: Bildfilter mit Voreinstellungen',
-      en: 'Folio view: image filters with presets',
+      de: 'Archiv-Evidenz: R7, R9, R11 und R17 lesen nur Textzeilen, ohne Labels, Titel und Ringtexte',
+      en: 'Archive evidence: R7, R9, R11 and R17 read text lines only, without labels, titles and ring text',
     },
   ],
   date: dateLabel('de'),

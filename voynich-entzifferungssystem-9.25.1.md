@@ -1,5 +1,5 @@
 # Systemdokument
-**Version 9.25.0 · Dezember 2026**
+**Version 9.25.1 · Dezember 2026**
 
 Sprachen A & B · Folios f1r–f11v, f13r–f58v, f65r–f73v, f75r–f90v2, f93r–f96v, f99r–f108v, f111r–f116v
 
@@ -9,7 +9,7 @@ Befunde zu Korpus und Text, unabhängig von jedem Lesemodell, jeweils neben ihre
 
 ## Inhaltsangabe
 
-- Korrekturen in v9.25.0
+- Korrekturen in v9.25.1
 - 1. Modellvergleich: sechs Kennzahlen
 - 2. Entropie
 - 3. Positionsbindung der Glyphen
@@ -20,16 +20,10 @@ Befunde zu Korpus und Text, unabhängig von jedem Lesemodell, jeweils neben ihre
 
 ---
 
-## Korrekturen in v9.25.0
+## Korrekturen in v9.25.1
 
-- Korpusbasis: Jeder Locus hat eine Klasse (Text, Label, Ring, Radialtext); alle Statistiken lesen dieselbe Basis
-- Worthäufigkeiten: Positionen zählen nur in Textzeilen, Vorkommen außerhalb stehen in nonParagraphCount
-- Worthäufigkeiten: paragraphCount zählt Absätze des Texts statt Locus-Typen
-- Zipf und Glyphenpositionen lesen nur den Text, ohne Labels, Ringe und Radialtext
-- Hapax-Prüfung: Alle Label-Loci zählen als Labels, nicht nur L-Loci
-- Randglyphen-Prüfung liest nur Textzeilen
-- Folio-API: Konsens jedes Locus in Seitenreihenfolge, mit Klasse, Rolle und Absatz
-- Folio-Ansicht: Bildfilter mit Voreinstellungen
+- Korpusbasis: Ring-, Zentrums- und Speichentexte von 35 Loci zählen nicht mehr als Textzeilen
+- Archiv-Evidenz: R7, R9, R11 und R17 lesen nur Textzeilen, ohne Labels, Titel und Ringtexte
 
 ## 1. Modellvergleich: sechs Kennzahlen
 
@@ -106,12 +100,12 @@ Glyphen mit der stärksten Bindung an die Wortposition (H-Layer, Wörter ab drei
 
 ## 4. Randglyphen (OP-A)
 
-Die optionale Normalisierung führt Formen mit über 60 % Zeilenanfang, die aus kurzem Präfix und randneutralem Stamm bestehen, mit dem Stamm zusammen: 53 Formen, 1,98 % von 31.869 Tokens in 4.605 Zeilensegmenten. Kontrolle und Offenes: OP-A in Abschnitt 7.
+Die optionale Normalisierung führt Formen mit über 60 % Zeilenanfang, die aus kurzem Präfix und randneutralem Stamm bestehen, mit dem Stamm zusammen: 53 Formen, 2,05 % von 31.540 Tokens in 4.569 Zeilensegmenten. Kontrolle und Offenes: OP-A in Abschnitt 7.
 
 | Präfix | Formen |
 | --- | --- |
-| y- | 16 |
-| d- | 11 |
+| y- | 15 |
+| d- | 12 |
 | s- | 6 |
 | t- | 6 |
 | p- | 5 |
@@ -130,13 +124,13 @@ Jede Aussage steht neben ihrer Kontrolle. Der Positions-Shuffle verteilt dieselb
 
 | Position | Tokens | Hapax-Anteil | Kontrolle | Kontrollband | Urteil |
 | --- | --- | --- | --- | --- | --- |
-| Labels | 1112 | 33,0 % | 12,1 % | 10,3–14,0 % | über der Kontrolle |
-| Absatzanfang | 764 | 39,7 % | 12,0 % | 9,9–14,0 % | über der Kontrolle |
-| Absatzanfang ohne Galgenanfang | 226 | 22,1 % | 10,3 % | ≤ 14,2 % | über der Kontrolle |
-| Fließtext sonst | 31389 | 10,7 % | 12,2 % | 12,1–12,2 % | Referenz |
-| Zeilenanfang (ohne Absatzanfang) | 3283 | 14,5 % | 12,2 % | 11,1–13,3 % | über der Kontrolle |
-| Zeilenende | 4045 | 17,0 % | 12,2 % | 11,4–13,1 % | über der Kontrolle |
-| Zeilenmitte | 24044 | 9,2 % | 12,1 % | 11,9–12,3 % | unter der Kontrolle |
+| Labels | 1117 | 33,0 % | 12,0 % | 9,8–14,0 % | über der Kontrolle |
+| Absatzanfang | 733 | 40,1 % | 12,1 % | 9,7–14,5 % | über der Kontrolle |
+| Absatzanfang ohne Galgenanfang | 198 | 21,2 % | 10,2 % | ≤ 14,4 % | über der Kontrolle |
+| Fließtext sonst | 31090 | 10,7 % | 12,1 % | 12,0–12,2 % | Referenz |
+| Zeilenanfang (ohne Absatzanfang) | 3279 | 14,5 % | 12,1 % | 11,0–13,2 % | über der Kontrolle |
+| Zeilenende | 4011 | 16,9 % | 12,1 % | 11,1–13,0 % | über der Kontrolle |
+| Zeilenmitte | 23783 | 9,1 % | 12,1 % | 11,9–12,3 % | unter der Kontrolle |
 
 _Ohne Galgenanfang: ohne Wörter auf k, t, p, f oder Bank-Ligatur, weil die großen Initialen ungleich transkribiert sind. Ein Zeilenrand sagt nichts über Bedeutung: Handgeschriebene Prosa häuft Hapaxe dort ähnlich stark (OP16)._
 
@@ -286,6 +280,6 @@ Gleiche Wörter häufen sich örtlich, und benachbarte Wörter einer Zeile häng
 
 ---
 
-Systemdokument · Version 9.25.0 · Dezember 2026
+Systemdokument · Version 9.25.1 · Dezember 2026
 
 _Ein Forschungshilfsmittel. Kein Modell ist bewiesen._

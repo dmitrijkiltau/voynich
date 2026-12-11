@@ -523,7 +523,7 @@ export const API_CATEGORIES = [
 				responseExample: {
 					type: 'words', total: 1,
 					params: { min: 1, limit: 1, maxLength: 14, minLineStart: 0, minLineEnd: 0, search: '', sort: 'count', order: 'desc' },
-					meta: { longestWordLength: 14, maxUsefulNgramLength: 13, lineCount: 5333, paragraphCount: 779, tokenCount: 38829, positionLineCount: 4061, positionTokenCount: 35108 },
+					meta: { longestWordLength: 14, maxUsefulNgramLength: 13, lineCount: 5333, paragraphCount: 746, tokenCount: 38829, positionLineCount: 4026, positionTokenCount: 34735 },
 					data: [{ item: 'daiin', count: 906, nonParagraphCount: 35, folioCount: 209, lineStart: 157, lineEnd: 136, lineEndPlant: 45, phraseStart: 191, phraseEnd: 135, phraseEndPlant: 63, paragraphEnd: 35, paragraphEndPlant: 10 }],
 				},
 				examples: [

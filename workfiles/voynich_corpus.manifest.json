@@ -1,8 +1,8 @@
 {
-  "version": "9.25.0",
-  "date": "2026-12-10",
+  "version": "9.25.1",
+  "date": "2026-12-11",
   "file": "voynich_corpus.tsv",
-  "sha256": "ad6f3eb31659e751b1973539ccef7034625eb36a711fec2ddad88726e9aeb334",
+  "sha256": "89977c9a2eeedbc00a12876c19296c7a70bf3ce4d2615535adbef939e09f5754",
   "views": {
     "all": {
       "loci": 5333,
@@ -10,29 +10,29 @@
       "sha256": "4607d2eca80dba8b6d39d1b5873b9f93d03a32ecbf902212da704d47912f2b7d"
     },
     "text": {
-      "loci": 4104,
-      "tokens": 35219,
-      "sha256": "6b3630570d49d257470484bb71ca71aee829eb08bddebb33ef747248eadbe2d3"
+      "loci": 4069,
+      "tokens": 34846,
+      "sha256": "51a668b915044c51eed4ccdfbbcac955bfc7a3e02505a61ab71972a38626b271"
     },
     "textCertain": {
-      "loci": 4101,
-      "tokens": 32251,
-      "sha256": "a9d0e0c0efa456446e939977f4cebaf1b9ebe2037ca89827d36dd4c0e62937f2"
+      "loci": 4066,
+      "tokens": 31921,
+      "sha256": "3f81fd317c626fbbef7e86d431b01af0f212e6f0d4444e68aa1824fc55ecda23"
     },
     "positions": {
-      "loci": 4061,
-      "tokens": 35108,
-      "sha256": "e3e8ef3abd68177c3176cf585878c35289f4941cdfbc79444ac51edb5e087370"
+      "loci": 4026,
+      "tokens": 34735,
+      "sha256": "6dffe8ccc5c11e3a891c6ec73437b3b26be015c7bdd808369a22314adb2e9358"
     },
     "labels": {
-      "loci": 1042,
-      "tokens": 1262,
-      "sha256": "07997cc3d8ecb27c330fa39eecfcac483c1f396758437bb12f39f4629631346a"
+      "loci": 1043,
+      "tokens": 1270,
+      "sha256": "c17b76d6f7022c1a7043427fdb876fe4cb0aaf72c57925368cfc3ea25f98c9c0"
     },
     "rings": {
-      "loci": 187,
-      "tokens": 2348,
-      "sha256": "ea35d301d46cb67bcfd98ecdcda2620e55eeb96ac983373f792b8fc68c87926c"
+      "loci": 221,
+      "tokens": 2713,
+      "sha256": "8d4866b6f3f8c84e18d0f060257aa4da327e5f20bc41f03145c39c57266d3d12"
     }
   }
 }

@@ -13,6 +13,8 @@ import { boundaryFlags } from './eva-utils.js';
  *   folio: string,
  *   paragraphs: {
  *     para: string,
+ *     cls: import('./locus-classes.data.js').LocusClass,
+ *     role: import('./locus-classes.data.js').LocusRole | null,
  *     variants: Record<string, string>,
  *     info: import('./eva-utils.js').ParagraphInfo,
  *     signers: string[][],
@@ -74,7 +76,7 @@ for (const loc of CORPUS) {
 		_parsedByFolio.set(folio, page);
 		PARSED_FOLIOS.push(page);
 	}
-	page.paragraphs.push({ para, variants, info, signers, flags: boundaryFlags(info.tokens) });
+	page.paragraphs.push({ para, cls: loc.cls, role: loc.role, variants, info, signers, flags: boundaryFlags(info.tokens) });
 
 	if (loc.tokens.length) PARAGRAPH_POOL.push({ folio, para, words: loc.tokens.map((t) => t.word) });
 

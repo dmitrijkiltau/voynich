@@ -114,7 +114,11 @@ for (const { data, folio, paragraphs: parsed } of PARSED_FOLIOS) {
 	/** @type {Map<string, { opener: number, colo: number, total: number }>} R9: word → Anker-Tally */
 	const _r9Tally = new Map();
 
-	for (const { para, info } of parsed) {
+	for (const { para, cls, role, info } of parsed) {
+		// Position rules (R7, R9, R11, R17) read running text lines only: labels, titles and ring text
+		// would otherwise count as openers and colophons.
+		const isTextLine = cls === 'text' && role === 'line';
+
 		// ── R1 (qo-Verteilung) + R2 (o-Position) per-folio tallies ──
 		// Char-level o checks are safe: no EVA digraph contains 'o'.
 		for (const tok of info.tokens) {
@@ -127,7 +131,7 @@ for (const { data, folio, paragraphs: parsed } of PARSED_FOLIOS) {
 		// ── R9: Anker-Positions-Tally (Absatzeröffner / Kolophon-final) ──
 		// Wortlänge ≥2 schließt Glyphen-Schlüsselspalten (z. B. f49v) aus;
 		// Einzeltoken-Zeilen zählen einfach (nur als Öffner, kein Doppelzählen).
-		if (info.tokens.length) {
+		if (isTextLine && info.tokens.length) {
 			const _r9Bump = (/** @type {string} */ w, /** @type {'opener'|'colo'|'total'} */ key) => {
 				if (w.length < 2) return;
 				const s = _r9Tally.get(w) ?? { opener: 0, colo: 0, total: 0 };
@@ -146,7 +150,7 @@ for (const { data, folio, paragraphs: parsed } of PARSED_FOLIOS) {
 		}
 
 		// ── Auto-rule collection ──
-		if (info.isColophon) {
+		if (isTextLine && info.isColophon) {
 			const colophonToken = info.tokens.filter(t => t.postMarkers.includes('colophon')).at(-1);
 			if (colophonToken) {
 				_colophonParas.push({ para, colophonToken: colophonToken.word, agreed: info.agreedCount, total: info.totalCount });
@@ -156,7 +160,7 @@ for (const { data, folio, paragraphs: parsed } of PARSED_FOLIOS) {
 		if (daiinCount >= 3) {
 			_daiinTripleParas.push({ para, count: daiinCount });
 		}
-		if (info.tokens.length > 0 && info.tokens[0].word === 'daiin') {
+		if (isTextLine && info.tokens.length > 0 && info.tokens[0].word === 'daiin') {
 			_daiinStarts.push({ para });
 		}
 
@@ -189,7 +193,7 @@ for (const { data, folio, paragraphs: parsed } of PARSED_FOLIOS) {
 			_intensifyEntries.push({ para, ...entry });
 		}
 		// R17 shol/sheol positions
-		for (const t of info.tokens) {
+		for (const t of isTextLine ? info.tokens : []) {
 			if (t.word === 'shol') _sholMedial++;
 			if (t.word === 'sheol') {
 				if (t.postMarkers.includes('lineEnd')) _sheolFinal++;

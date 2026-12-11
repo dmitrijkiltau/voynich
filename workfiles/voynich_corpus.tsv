@@ -1,4 +1,4 @@
-# Voynich corpus base · API 9.25.0 · 2026-12-10 · spec scripts/CORPUS.md
+# Voynich corpus base · API 9.25.1 · 2026-12-11 · spec scripts/CORPUS.md
 # locus<TAB>class<TAB>role<TAB>paragraph<TAB>tokens; token = word[?][:agreed/total][!][-|=][{plant}]
 # class text|label|circle|radial · role line|title|- · paragraph of the first token or - · ? uncertain · ! not citable · - line segment end · = paragraph end
 f1r.P1.1	text	line	f1r#1	fachys:3/5 ykal:5/5 ar:5/5 ataiin:3/5 shol:5/5 shory:5/5 cthres?:2/5! y:4/5 kor:4/5 sholdy?:4/5-
@@ -1775,23 +1775,23 @@ f67v1.X.14	label	-	-	dairkal:2/3=
 f67v1.X.15	label	-	-	okal:3/3 ary:3/3=
 f67v1.X.16	label	-	-	dar:1/3!
 f67v1.X.17	label	-	-	okolaldy?:2/3=
-f67v1.Y.1	text	line	f67v1#1	pchodaiin:2/3 otch:3/3 otch:3/3 oekaody?:1/3!=
-f67v1.Y.2	text	line	f67v1#2	dcheeos:3/3 qokeeeody:2/3 ches:2/3
-f67v1.Y.3	text	line	f67v1#2	ykcho:2/3 cheo:3/3 daiin:3/3 ypcheg:3/3 oty:3/3=
-f67v1.Y.4	text	line	f67v1#3	opcheey:3/3 chso:2/3 cheey:3/3 eeedaly:2/3=
-f67v1.Y.5	text	line	f67v1#4	ykeeey:3/3 qokeey:3/3 chokeear:2/3=
-f67v1.Y.6	text	line	f67v1#5	osheey:3/3 keeody:3/3 cheedals:2/3=
-f67v1.Y.7	text	line	f67v1#6	okor:1/3! shey:3/3 qokcheor:3/3 daiiin:2/3=
-f67v1.Y.8	text	line	f67v1#7	oeees:3/3 otechy:3/3 o:3/3 keey:3/3=
-f67v1.Y.9	text	line	f67v1#8	okeeodaiin:3/3 saidairal?:0/3!= dairal:3/3=
-f67v1.Y.10	text	line	f67v1#10	oksheeoda:1/3! or:3/3 aral:3/3=
-f67v1.Y.11	text	line	f67v1#11	olar:3/3 aroka:1/3!=
-f67v1.Y.12	text	line	f67v1#12	otorkeol:2/3 or:3/3 sheey:2/3 dary:3/3=
-f67v1.Y.13	text	line	f67v1#13	okechey:3/3 cheody:3/3 eoky?:1/3!=
-f67v1.Y.14	text	line	f67v1#14	otechodor:2/3 odcheey?:1/3!=
-f67v1.Y.15	text	line	f67v1#15	chockhdy:1/3! cheockhy:3/3=
-f67v1.Y.16	text	line	f67v1#16	ytchey:2/3 keeochy:2/3 dair:3/3 oekey:1/3!=
-f67v1.Y.17	text	line	f67v1#17	kchcsey?:1/3! chy:3/3 koldy:3/3=
+f67v1.Y.1	circle	-	-	pchodaiin:2/3 otch:3/3 otch:3/3 oekaody?:1/3!=
+f67v1.Y.2	circle	-	-	dcheeos:3/3 qokeeeody:2/3 ches:2/3
+f67v1.Y.3	circle	-	-	ykcho:2/3 cheo:3/3 daiin:3/3 ypcheg:3/3 oty:3/3=
+f67v1.Y.4	circle	-	-	opcheey:3/3 chso:2/3 cheey:3/3 eeedaly:2/3=
+f67v1.Y.5	circle	-	-	ykeeey:3/3 qokeey:3/3 chokeear:2/3=
+f67v1.Y.6	circle	-	-	osheey:3/3 keeody:3/3 cheedals:2/3=
+f67v1.Y.7	circle	-	-	okor:1/3! shey:3/3 qokcheor:3/3 daiiin:2/3=
+f67v1.Y.8	circle	-	-	oeees:3/3 otechy:3/3 o:3/3 keey:3/3=
+f67v1.Y.9	circle	-	-	okeeodaiin:3/3 saidairal?:0/3!= dairal:3/3=
+f67v1.Y.10	circle	-	-	oksheeoda:1/3! or:3/3 aral:3/3=
+f67v1.Y.11	circle	-	-	olar:3/3 aroka:1/3!=
+f67v1.Y.12	circle	-	-	otorkeol:2/3 or:3/3 sheey:2/3 dary:3/3=
+f67v1.Y.13	circle	-	-	okechey:3/3 cheody:3/3 eoky?:1/3!=
+f67v1.Y.14	circle	-	-	otechodor:2/3 odcheey?:1/3!=
+f67v1.Y.15	circle	-	-	chockhdy:1/3! cheockhy:3/3=
+f67v1.Y.16	circle	-	-	ytchey:2/3 keeochy:2/3 dair:3/3 oekey:1/3!=
+f67v1.Y.17	circle	-	-	kchcsey?:1/3! chy:3/3 koldy:3/3=
 f67v2.F.1	label	-	-	otararain:2/3=
 f67v2.F.2	label	-	-	okchos:3/4 am:3/4=
 f67v2.F.3	label	-	-	
@@ -1856,7 +1856,7 @@ f68r2.P.2	text	line	f68r2#1	dchy:4/4 ykeechy:4/4 dchyky:4/4 okeeoda:2/4! rcheoda
 f68r2.P.3	text	line	f68r2#1	tcheos:4/4 otchoky:4/4 okchol:4/4 okol:4/4 sheeor:3/4 chodchy:4/4 qokchdar:4/4-
 f68r2.P.4	text	line	f68r2#1	chor:4/4 chesy:3/4 oraqoeeckhy?:0/4! qockheol:4/4 qokeol:4/4 cheoal:4/4 dcholal?:3/4- dcholal?:3/4-
 f68r2.P.5	text	line	f68r2#1	kcheoey:4/4 cheody:4/4- rain?:2/4! ykeody:3/4 chykchy:4/4=
-f68r2.U.1	text	line	f68r2#2	okeo:3/4 okar:2/4! oko:1/4! okemy:1/4! okaisy?:1/4! qokool:2/4! cheo?:3/4 qool?:3/4=
+f68r2.U.1	label	-	-	okeo:3/4 okar:2/4! oko:1/4! okemy:1/4! okaisy?:1/4! qokool:2/4! cheo?:3/4 qool?:3/4=
 f68r2.S.0	label	-	-	otolchcthy:1/4!= hy:2/4!=
 f68r2.S.1	label	-	-	cheo:4/4 rol:4/4=
 f68r2.S.2	label	-	-	odaiin:3/4=
@@ -1936,21 +1936,21 @@ f68v3.P.0	text	line	f68v3#1	tchedy:3/4 chepchy:3/4 daiidy:2/4! shol:4/4 kcheoly:
 f68v3.P.1	text	line	f68v3#1	sshey:2/4! kcheol:4/4 sheey:4/4 qety:4/4 sheey:4/4 otchol:4/4 chal:3/4 sheey:4/4 daiin:4/4 sheody:4/4 qokol:4/4 aiir:3/4 chor:4/4 cheoty:4/4 oty:4/4-
 f68v3.P.2	text	line	f68v3#1	sho:3/4 chokar:3/4 sar:2/4! chor:4/4 cheky:4/4 daiin:4/4 dar:2/4! aiin:2/4!- ytey:3/4 tol:3/4 cheeetchol:2/4! sam?:1/4!-
 f68v3.P.3	text	line	f68v3#1	dcheey:3/4 qockhchydy?:0/4!= chydy:4/4=
-f68v3.O.1	text	line	f68v3#3	oky:2/3 otol:3/3 ees:2/3 choty:3/3 chedar:2/3 otchdy:2/3 s:1/3! or:0/3! oekaiin:3/3 oteol:3/3 dar:3/3 cheo:3/3 dais:1/3! qoeeokaiin:3/3 otchey:2/3 dal:3/3 cheky:2/3 ykes:2/3 qokeol:1/3! sol?:1/3! oy:1/3! ykeoees:2/3 yty:3/3 dy:3/3 dy:3/3 chody:3/3 otololees?:1/3! oty:3/3 sar:2/3 qoteey:2/3 otey:3/3 chey:3/3 kodar:2/3 dar:3/3 sheody:3/3 shees:2/3 daiin:3/3 oteeoaly:3/3 oteeosol:1/3! ol:3/3 okol:3/3 olsey:1/3! tol:3/3 cheol:2/3 okeey:1/3! choekchchy:1/3! okchy:3/3 qokchshy:3/3 dchol:3/3 chshek:3/3= tol:3/3 chol?:1/3! oteey:2/3 cheekeey?:1/3! okchy:3/3 qokchshy:3/3 dchol:3/3 chshek:3/3=
-f68v3.S.1	text	line	f68v3#5	ycheeo:2/3 ke:1/3! y:3/3 qokal:3/3 okeeg:1/3!=
-f68v3.S.2	text	line	f68v3#6	qokeody:2/3 okeey:3/3 chekeey:2/3 chckhy:2/3 okalody:3/3 chedy:3/3=
-f68v3.S.3	text	line	f68v3#7	shoekeal?:1/3! sheky:3/3 okolchey:3/3 okoldam:1/3!=
-f68v3.S.4	text	line	f68v3#8	okeol:3/3 cheody:2/3 qolkeey:2/3 ocheky:3/3 chody:2/3 otchdy:2/3 oko:2/3 okos:2/3=
-f68v3.S.5	text	line	f68v3#9	r:2/3 al:3/3 chdail:2/3 schekol:3/3 okeody:2/3=
-f68v3.S.6	text	line	f68v3#10	ocheol:3/3 qoeey:3/3 keody:3/3 cheoky:3/3 okchy:3/3 chodo:1/3! ty:2/3 otchm:2/3=
-f68v3.S.7	text	line	f68v3#11	ydaiil:2/3 ol:3/3 chak:2/3 okchyd:3/3=
-f68v3.S.8	text	line	f68v3#12	ochey:2/3 chekchy:3/3 dkeeeg:2/3 cheekey:2/3 te:1/3! olkechey:1/3! kechey:2/3 daiin:1/3!=
-f68v3.I.1	text	line	f68v3#13	okosy:3/3 okchy:3/3 okol:3/3 choekey:2/3 okeoeeey:3/3 ol:3/3 ykoin:2/3 r:0/3! or:2/3 orol:3/3 orol:3/3 olkeeoly:3/3 ykeeol:3/3=
+f68v3.O.1	circle	-	-	oky:2/3 otol:3/3 ees:2/3 choty:3/3 chedar:2/3 otchdy:2/3 s:1/3! or:0/3! oekaiin:3/3 oteol:3/3 dar:3/3 cheo:3/3 dais:1/3! qoeeokaiin:3/3 otchey:2/3 dal:3/3 cheky:2/3 ykes:2/3 qokeol:1/3! sol?:1/3! oy:1/3! ykeoees:2/3 yty:3/3 dy:3/3 dy:3/3 chody:3/3 otololees?:1/3! oty:3/3 sar:2/3 qoteey:2/3 otey:3/3 chey:3/3 kodar:2/3 dar:3/3 sheody:3/3 shees:2/3 daiin:3/3 oteeoaly:3/3 oteeosol:1/3! ol:3/3 okol:3/3 olsey:1/3! tol:3/3 cheol:2/3 okeey:1/3! choekchchy:1/3! okchy:3/3 qokchshy:3/3 dchol:3/3 chshek:3/3= tol:3/3 chol?:1/3! oteey:2/3 cheekeey?:1/3! okchy:3/3 qokchshy:3/3 dchol:3/3 chshek:3/3=
+f68v3.S.1	radial	-	-	ycheeo:2/3 ke:1/3! y:3/3 qokal:3/3 okeeg:1/3!=
+f68v3.S.2	radial	-	-	qokeody:2/3 okeey:3/3 chekeey:2/3 chckhy:2/3 okalody:3/3 chedy:3/3=
+f68v3.S.3	radial	-	-	shoekeal?:1/3! sheky:3/3 okolchey:3/3 okoldam:1/3!=
+f68v3.S.4	radial	-	-	okeol:3/3 cheody:2/3 qolkeey:2/3 ocheky:3/3 chody:2/3 otchdy:2/3 oko:2/3 okos:2/3=
+f68v3.S.5	radial	-	-	r:2/3 al:3/3 chdail:2/3 schekol:3/3 okeody:2/3=
+f68v3.S.6	radial	-	-	ocheol:3/3 qoeey:3/3 keody:3/3 cheoky:3/3 okchy:3/3 chodo:1/3! ty:2/3 otchm:2/3=
+f68v3.S.7	radial	-	-	ydaiil:2/3 ol:3/3 chak:2/3 okchyd:3/3=
+f68v3.S.8	radial	-	-	ochey:2/3 chekchy:3/3 dkeeeg:2/3 cheekey:2/3 te:1/3! olkechey:1/3! kechey:2/3 daiin:1/3!=
+f68v3.I.1	circle	-	-	okosy:3/3 okchy:3/3 okol:3/3 choekey:2/3 okeoeeey:3/3 ol:3/3 ykoin:2/3 r:0/3! or:2/3 orol:3/3 orol:3/3 olkeeoly:3/3 ykeeol:3/3=
 f68v3.L.1	label	-	-	otodol:3/4=
 f68v3.L.2	label	-	-	opchaldg:2/4!=
-f68v3.B.1	text	line	f68v3#14	oar?:2/3 ykeol:3/3 darol:3/3 daly:3/3-
-f68v3.B.2	text	line	f68v3#14	solaiin:2/3 ckhhy:1/3! olekeey:3/3 dy:3/3- olekeey:3/3 dy:3/3-
-f68v3.B.3	text	line	f68v3#14	ykeol:3/3 ctheepchy:3/3 dar:3/3=
+f68v3.B.1	text	line	f68v3#3	oar?:2/3 ykeol:3/3 darol:3/3 daly:3/3-
+f68v3.B.2	text	line	f68v3#3	solaiin:2/3 ckhhy:1/3! olekeey:3/3 dy:3/3- olekeey:3/3 dy:3/3-
+f68v3.B.3	text	line	f68v3#3	ykeol:3/3 ctheepchy:3/3 dar:3/3=
 f69r.P.1	text	line	f69r#1	tcheeos:3/3 shey:3/3 opaiin:3/3 chey:3/3 shey:3/3 qokeey:2/3 shdy:3/3 ol:3/3 ot:3/3 otal:3/3 sar:3/3-
 f69r.P.2	text	line	f69r#1	daiin:3/3 shey:3/3 okaiin:3/3 shkechy:2/3 sheey:3/3 tey:3/3 chy:3/3 cthy:3/3 otol:3/3 cham:3/3-
 f69r.P.3	text	line	f69r#1	sheosaiin?:2/3 ctar?:1/3! choetey:2/3 okal:3/3 chy:3/3 ykar:3/3 ytchey:3/3 cheotam:3/3-
@@ -1993,7 +1993,7 @@ f69r.R.19	radial	-	-	doly:3/3 dal:3/3 dar:3/3 chyky:3/3=
 f69r.R.20	radial	-	-	okchol:2/3 qokol:3/3 dalo:2/3=
 f69r.R.21	radial	-	-	ykechody:2/3 otar:3/3=
 f69r.R.22	radial	-	-	dary?:2/3 dar:3/3 aloly:3/3=
-f69r.S.1	text	line	f69r#2	okoeese?:1/3! key:1/3! oees:2/3 ochs:1/3! yteey:3/3 o:1/3! okcheo?:1/3! dar:2/3 cho:3/3 okchos:2/3 al:3/3 aiin:3/3=
+f69r.S.1	circle	-	-	okoeese?:1/3! key:1/3! oees:2/3 ochs:1/3! yteey:3/3 o:1/3! okcheo?:1/3! dar:2/3 cho:3/3 okchos:2/3 al:3/3 aiin:3/3=
 f69r.W.1	label	-	-	d:3/3-
 f69r.W.2	label	-	-	o:3/3-
 f69r.W.3	label	-	-	l:3/3-
@@ -2043,7 +2043,7 @@ f70r1.Y.6	label	-	-	yteody:3/3 sam:2/3=
 f70r1.Y.7	label	-	-	okchy:3/3 dal:3/3 dy:3/3=
 f70r1.Y.8	label	-	-	yfcheodly:3/3=
 f70r1.Y.9	label	-	-	ytcheos:2/3 aly:3/3=
-f70r1.I.1	text	line	f70r1#1	otechg:1/2! tshey:1/2! ol:2/2 oteey:2/2 ched:2/2 ar:2/2 oteos:2/2 sheor:1/2! al:2/2 al:2/2 otar:2/2 ar:2/2 y:2/2 oteod:2/2 shey:1/2! keody:2/2 oteos:2/2 al:2/2
+f70r1.I.1	circle	-	-	otechg:1/2! tshey:1/2! ol:2/2 oteey:2/2 ched:2/2 ar:2/2 oteos:2/2 sheor:1/2! al:2/2 al:2/2 otar:2/2 ar:2/2 y:2/2 oteod:2/2 shey:1/2! keody:2/2 oteos:2/2 al:2/2
 f70r1.X.1	label	-	-	okeody:3/3=
 f70r1.X.2	label	-	-	otody:3/3=
 f70r1.X.3	label	-	-	ypolol:3/3=
@@ -2054,7 +2054,7 @@ f70r2.C.1	circle	-	-	sal:3/3 air:2/3 am:3/3 shedy?:2/3 chokal:3/3 choikhy:2/3 sh
 f70r2.C.2	circle	-	-	otar:3/3 ar:3/3 chedal:3/3 oar:2/3 al:2/3 aldaiin:3/3 ykeeeedaiir:2/3 sheo:2/3 l:2/3 dar:3/3 chal:3/3 ykees:3/3 aiir:2/3 dl:2/3 cheey:3/3 rkeeo?:2/3 d:3/3 oteeodar:2/3 aiin:3/3 aral:3/3 daiir:3/3 sheedal:2/3 sheodaiin:3/3 choar:3/3 char:1/3! choteoly:2/3 cho:3/3 oteey:2/3 chotey:3/3 csoeky:1/3! chedy:3/3 choteos:2/3 am?:2/3 oteodar:3/3 ockhh:2/3-
 f70r2.C.3	circle	-	-	oches:3/3 air:3/3 chess:1/3! ctheey:3/3 sheeody:3/3 shopchy:2/3 yteody:3/3 ykaldy:3/3 oteeos?:2/3 aiin:2/3 shey:2/3 shee:3/3 foraar?:0/3! aim:3/3 cheoteeodal:3/3 sho:3/3 choetchaldy:1/3! dal:3/3 aiir:3/3 ches:3/3 otes:3/3 ar:3/3 dalol:3/3 chtam:3/3- opaiir:3/3 chokeo:2/3 oteedy:3/3 oteeo?:2/3 okol:2/3 chotal:3/3 otol:3/3 al:3/3 dl:3/3-
 f70r2.C.4	circle	-	-	otoy:2/3 ar:2/3 arodchedy:3/3 cheocpheey:2/3 oteeos:3/3 ees:3/3 cheol:3/3 sheeey:3/3 okeedaly:3/3 cheeoekey:2/3 ykeed?:2/3 oteey:3/3 s:3/3 s:3/3 al?:3/3 air:3/3 oteody:3/3 oteody:3/3 dar:3/3 aiir:3/3 ody:3/3 cheeo:1/3! chey:3/3 chey:3/3 daiin:3/3 air:3/3 air:3/3 chedy:3/3 okodar?:2/3 al:3/3 sho:3/3 chotol:3/3 d:1/3! al?:3/3 dy:2/3-
-f70r2.I.1	text	line	f70r2#1	otchsy:2/2 ol:2/2 shy:2/2 oteo:2/2 sal:2/2 ol:2/2 keey:1/2! oteol:2/2 choky:2/2 otchoshy?:1/2!
+f70r2.I.1	circle	-	-	otchsy:2/2 ol:2/2 shy:2/2 oteo:2/2 sal:2/2 ol:2/2 keey:1/2! oteol:2/2 choky:2/2 otchoshy?:1/2!
 f70r2.P.1	text	line	f70r2#1	otchey:4/4 sheol:4/4 chkey:3/4 shep:4/4 al:4/4 r:3/4 ar:4/4 chly:4/4 sheteal:4/4 aram:4/4-
 f70r2.P.2	text	line	f70r2#1	dair:4/4 cheey:4/4 s:4/4 chdshy?:0/4! dshy:4/4 dam:4/4 al:2/4! al:2/4! ykemy?:2/4!-
 f70r2.P.3	text	line	f70r2#1	ykeeo:4/4 y:4/4 s:4/4 al?:3/4 shey?:3/4 cthy:4/4 shekey:1/4! qokal:4/4 aiir:4/4 oteom:3/4-
@@ -3387,7 +3387,7 @@ fRos.W1.5	label	-	-	dy?:1/1 ry:1/1-
 fRos.W1.6	label	-	-	chshy?:1/1 o?:1/1-
 fRos.W1.7	label	-	-	chor?:1/1 orary:1/1-
 fRos.W1.8	label	-	-	sair?:1/1 ogam:1/1=
-fRos.V1.1	text	line	fRos#1	oto:1/1 tos:1/1 ain:1/1 odar:1/1 otar:1/1 otar:1/1 okaiin:1/1 dar:1/1 ol:1/1 chdar:1/1 otdar:1/1 shchs?:1/1 okos:1/1 ol:1/1 om:1/1 olkeeodaar:1/1 shol:1/1 okal:1/1 orshear:1/1 aii?:1/1 okalol:1/1 otodr:1/1 oar:1/1 ar:1/1 ol:1/1 oqotam:1/1- oteal:1/1 cthedy:1/1 oked?:1/1 shaiin?:1/1 or:1/1 aiin:1/1 okar:1/1 okeedy:1/1=
+fRos.V1.1	circle	-	-	oto:1/1 tos:1/1 ain:1/1 odar:1/1 otar:1/1 otar:1/1 okaiin:1/1 dar:1/1 ol:1/1 chdar:1/1 otdar:1/1 shchs?:1/1 okos:1/1 ol:1/1 om:1/1 olkeeodaar:1/1 shol:1/1 okal:1/1 orshear:1/1 aii?:1/1 okalol:1/1 otodr:1/1 oar:1/1 ar:1/1 ol:1/1 oqotam:1/1- oteal:1/1 cthedy:1/1 oked?:1/1 shaiin?:1/1 or:1/1 aiin:1/1 okar:1/1 okeedy:1/1=
 fRos.U1.1	label	-	-	okchdarar:2/2=
 fRos.U1.21	label	-	-	daldar:2/2=
 fRos.U1.22	label	-	-	saiindy:2/2=
@@ -3397,7 +3397,7 @@ fRos.U1.25	label	-	-	otedar:1/2!=
 fRos.U1.31	label	-	-	orarol:2/2=
 fRos.U1.41	label	-	-	daraldy:2/2=
 fRos.U1.42	label	-	-	daldal:1/1=
-fRos.V2.1	text	line	fRos#2	cthshr:1/1 otedy:1/1 chedaiir:1/1 cheekedy:1/1 ala?:1/1 olka?:1/1 oko:1/1 k?:1/1 okche?:1/1 otol:1/1 ary:1/1- aiir:1/1 oral:1/1 r:1/1 keeai?:1/1 okain:1/1 olkaiin:1/1 ody:1/1 rair:1/1 ol:1/1 r:1/1 ar:1/1 or:1/1 okal:1/1 ol?:1/1 s:1/1 al:1/1 al:1/1 okal:1/1 air:1/1 ol:1/1 ar:1/1 ol:1/1 al:1/1 okan:1/1 okod:1/1 okor:1/1 okeo:1/1 y?:1/1-
+fRos.V2.1	circle	-	-	cthshr:1/1 otedy:1/1 chedaiir:1/1 cheekedy:1/1 ala?:1/1 olka?:1/1 oko:1/1 k?:1/1 okche?:1/1 otol:1/1 ary:1/1- aiir:1/1 oral:1/1 r:1/1 keeai?:1/1 okain:1/1 olkaiin:1/1 ody:1/1 rair:1/1 ol:1/1 r:1/1 ar:1/1 or:1/1 okal:1/1 ol?:1/1 s:1/1 al:1/1 al:1/1 okal:1/1 air:1/1 ol:1/1 ar:1/1 ol:1/1 al:1/1 okan:1/1 okod:1/1 okor:1/1 okeo:1/1 y?:1/1-
 fRos.U2.1	label	-	-	okory:2/2=
 fRos.U2.2	label	-	-	alar:1/2!=
 fRos.U2.3	label	-	-	odairy:1/2!=
@@ -3419,7 +3419,7 @@ fRos.U3.31	label	-	-	ydashgarain:1/1=
 fRos.U3.41	label	-	-	opokchor:2/2 ody:2/2=
 fRos.U3.42	label	-	-	okody:1/1=
 fRos.U3.43	label	-	-	opair:1/1 ofalcfhy:1/1=
-fRos.N1.1	text	line	fRos#2	oran:1/1 otar:1/1 oto:1/1 deedyoty:1/1 daiin:1/1 eor?:1/1 ar?:1/1 oked?:1/1 qotedy:1/1 otchy:1/1 otoraiin:1/1 chekad?:1/1 r:1/1 or:1/1 aiin:1/1 okedal:1/1 olor:1/1 opaiir:1/1 al:1/1 cheolky:1/1 ytar:1/1 qokeol:1/1 tshed:1/1 ores:1/1 oteedaiin:1/1 odal:1/1 chy?:1/1 otchdar:1/1 or:1/1 olkoai?:1/1 olaiin?:1/1=
+fRos.N1.1	circle	-	-	oran:1/1 otar:1/1 oto:1/1 deedyoty:1/1 daiin:1/1 eor?:1/1 ar?:1/1 oked?:1/1 qotedy:1/1 otchy:1/1 otoraiin:1/1 chekad?:1/1 r:1/1 or:1/1 aiin:1/1 okedal:1/1 olor:1/1 opaiir:1/1 al:1/1 cheolky:1/1 ytar:1/1 qokeol:1/1 tshed:1/1 ores:1/1 oteedaiin:1/1 odal:1/1 chy?:1/1 otchdar:1/1 or:1/1 olkoai?:1/1 olaiin?:1/1=
 fRos.M1.1	label	-	-	otedal:2/2=
 fRos.M1.2	label	-	-	opaiiino:2/2=
 fRos.M1.3	label	-	-	tdy?:1/2!=
@@ -3428,7 +3428,7 @@ fRos.M1.5	label	-	-	chkeedy:2/2=
 fRos.M1.6	label	-	-	chpair:2/2 ar?:1/2!=
 fRos.M1.7	label	-	-	odady:2/2=
 fRos.M1.8	label	-	-	okady:1/2!=
-fRos.N2.1	text	line	fRos#3	okar:1/1 or:1/1 o?:1/1 oraiin:1/1 okeady:1/1 okch?:1/1 odsheedy:1/1 odaiin:1/1 okchdy:1/1 okar:1/1 shar:1/1 okaiin:1/1 daiin:1/1 ofair:1/1 oly:1/1 olkais:1/1 od:1/1 al:1/1 olkalo:1/1 olor:1/1 o?:1/1 sha?:1/1 k:1/1 r:1/1 ol:1/1 ar:1/1 oteedaii?:1/1 otar:1/1 ar?:1/1 qor:1/1 aiin:1/1 ol:1/1 qota?:1/1 ol:1/1 o:1/1 r:1/1 or:1/1 ora?:1/1 okeeed?:1/1 okal:1/1 okodain:1/1 okech:1/1 okady:1/1 okedy:1/1 chdar:1/1 o:1/1
+fRos.N2.1	circle	-	-	okar:1/1 or:1/1 o?:1/1 oraiin:1/1 okeady:1/1 okch?:1/1 odsheedy:1/1 odaiin:1/1 okchdy:1/1 okar:1/1 shar:1/1 okaiin:1/1 daiin:1/1 ofair:1/1 oly:1/1 olkais:1/1 od:1/1 al:1/1 olkalo:1/1 olor:1/1 o?:1/1 sha?:1/1 k:1/1 r:1/1 ol:1/1 ar:1/1 oteedaii?:1/1 otar:1/1 ar?:1/1 qor:1/1 aiin:1/1 ol:1/1 qota?:1/1 ol:1/1 o:1/1 r:1/1 or:1/1 ora?:1/1 okeeed?:1/1 okal:1/1 okodain:1/1 okech:1/1 okady:1/1 okedy:1/1 chdar:1/1 o:1/1
 fRos.M2.1	label	-	-	daral:2/2=
 fRos.M2.2	label	-	-	opar:2/2=
 fRos.M2.3	label	-	-	opchar?:1/2!=
@@ -3479,8 +3479,8 @@ fRos.B1.44	label	-	-	ory:1/2!=
 fRos.B1.45	label	-	-	oteey:2/2=
 fRos.B1.46	label	-	-	lcpheeky:1/2!=
 fRos.B1.47	label	-	-	opashcfhedy:1/1- oteeoly:1/1=
-fRos.D1.1	text	line	fRos#3	ar?:1/1 odaiin:1/1 or:1/1-
-fRos.D1.2	text	line	fRos#3	o:1/1 dar:1/1 air:1/1
+fRos.D1.1	text	line	fRos#1	ar?:1/1 odaiin:1/1 or:1/1-
+fRos.D1.2	text	line	fRos#1	o:1/1 dar:1/1 air:1/1
 fRos.C2.1	circle	-	-	okedar:1/1 okody:1/1 okair:1/1 chedy:1/1 opar:1/1 al:1/1 keody:1/1 s:1/1 ar:1/1 al:1/1 keoedy:1/1 otedaiin:1/1 olky:1/1 or:1/1 aiin:1/1 ody:1/1 osain:1/1 x?:1/1 s:1/1 odaiin:1/1 okedal:1/1 ol:1/1 ar:1/1 odaiin:1/1 alo:1/1 salan?:1/1 okeedy:1/1 otchdaiin:1/1 otedy:1/1 okas:1/1 aiin:1/1 yky:1/1 odaiin:1/1 okal:1/1 okalar:1/1=
 fRos.B2.1	label	-	-	otedy:2/2=
 fRos.B2.2	label	-	-	otchdam:1/1=
