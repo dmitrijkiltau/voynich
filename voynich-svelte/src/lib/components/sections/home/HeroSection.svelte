@@ -1,8 +1,8 @@
 <script>
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { getLocale, link } from '$lib/i18n/locale.svelte.js';
   import Button from '$lib/components/Button.svelte';
   import CommandPalette from '$lib/components/CommandPalette.svelte';
-  import { heroContent } from './hero.content.js';
+  import { heroContent, HERO_PAGES } from './hero.content.js';
 
   const C = $derived(heroContent(getLocale()));
 
@@ -23,6 +23,17 @@
       <Button href={cta.href} size="lg" variant={cta.primary ? 'filled' : 'outline'} tone={cta.primary ? 'primary' : 'default'}>{cta.label}</Button>
     {/each}
   </div>
+
+  <ul class="hero-pages" aria-label={C.pagesLabel}>
+    {#each HERO_PAGES as page (page.slug)}
+      <li>
+        <a href={link('/folio/' + page.slug)}>
+          <img src="/folios/thumbs/{page.slug}.webp" alt="" width="150" height="200">
+          <span>{page.label[getLocale()]}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
 
   {@render children?.()}
 </header>
@@ -85,5 +96,46 @@
     justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
+  }
+
+  .hero-pages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+    max-width: 900px;
+    margin: 2.5rem auto 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    & a {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      color: var(--ink-l);
+      text-decoration: none;
+
+      &:hover { color: var(--red); }
+      &:hover img { border-color: var(--gold); box-shadow: var(--shadow-md); }
+    }
+
+    & img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    & span {
+      font-family: var(--font-smallcaps);
+      font-size: var(--text-xs);
+      letter-spacing: .08em;
+    }
   }
 </style>
