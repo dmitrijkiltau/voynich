@@ -22,6 +22,15 @@ export const MODEL_COMPARISON_CONTENT = {
       readings: '<strong>Die Lesungen trennen das Manuskript nicht von Kontrollen.</strong> Sinnfreier Markov-Text und lateinischer Chiffretext werden ähnlich oft „gelesen“, und die übersetzten Passagen wirken nicht zusammenhängender.',
     },
     statsTitle: 'Sechs Kennzahlen je Modell',
+    statsFigureHint: 'Ein Punkt je Modell. Die senkrechte Linie markiert den Wert des Manuskripts.',
+    valuesLabel: 'Alle Werte als Tabelle',
+    familiesShort: {
+      manuscript: 'Manuskript',
+      cipher: 'Verbose Chiffre',
+      mapping: 'Projekt-Zuordnung',
+      plaintext: 'Klartext',
+      control: 'Kontrolle',
+    },
     statsCaption: 'Werte je Modell; fett: das Modell, das dem Manuskript bei dieser Kennzahl am nächsten kommt.',
     modelColumn: 'Modell',
     metrics: {
@@ -273,6 +282,15 @@ export const MODEL_COMPARISON_CONTENT = {
       readings: '<strong>The readings do not separate the manuscript from controls.</strong> Meaningless Markov text and Latin ciphertext are “read” about as often, and the translated passages are no more coherent.',
     },
     statsTitle: 'Six statistics per model',
+    statsFigureHint: 'One dot per model. The vertical line marks the manuscript’s value.',
+    valuesLabel: 'All values as a table',
+    familiesShort: {
+      manuscript: 'Manuscript',
+      cipher: 'Verbose cipher',
+      mapping: 'Project mapping',
+      plaintext: 'Plaintext',
+      control: 'Control',
+    },
     statsCaption: 'Values per model; bold: the model closest to the manuscript on that statistic.',
     modelColumn: 'Model',
     metrics: {

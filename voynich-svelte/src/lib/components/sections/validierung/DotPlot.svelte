@@ -15,7 +15,8 @@
 	 * joined into a dumbbell. Emphasised rows carry their values as direct
 	 * labels; every dot names its value on hover. A point with `lo` and `hi` draws
 	 * that interval behind its dot; `marker` rules a reference value across all
-	 * rows.
+	 * rows. `legend={false}` drops the legend where the row labels already name
+	 * the series.
 	 *
 	 * @type {{
 	 *   rows: DotRow[],
@@ -28,9 +29,10 @@
 	 *   axisLabel: string,
 	 *   ariaLabel: string,
 	 *   marker?: number,
+	 *   legend?: boolean,
 	 * }}
 	 */
-	let { rows, entities, measures = {}, connect = false, domain, step, digits = 3, axisLabel, ariaLabel, marker } = $props();
+	let { rows, entities, measures = {}, connect = false, domain, step, digits = 3, axisLabel, ariaLabel, marker, legend = true } = $props();
 
 	const values = $derived(rows
 		.flatMap((r) => r.points.flatMap((p) => [p.value, p.lo, p.hi]))
@@ -73,14 +75,16 @@
 </script>
 
 <figure class="dp" aria-label={ariaLabel}>
-	<ul class="dp-legend">
-		{#each usedEntities as key (key)}
-			<li><span class="dp-swatch" style:background={entities[key]?.color} aria-hidden="true"></span>{entities[key]?.label ?? key}</li>
-		{/each}
-		{#each usedMeasures as key (key)}
-			<li><span class="dp-shape" class:dp-shape--hollow={measures[key]?.hollow} aria-hidden="true"></span>{measures[key]?.label ?? key}</li>
-		{/each}
-	</ul>
+	{#if legend}
+		<ul class="dp-legend">
+			{#each usedEntities as key (key)}
+				<li><span class="dp-swatch" style:background={entities[key]?.color} aria-hidden="true"></span>{entities[key]?.label ?? key}</li>
+			{/each}
+			{#each usedMeasures as key (key)}
+				<li><span class="dp-shape" class:dp-shape--hollow={measures[key]?.hollow} aria-hidden="true"></span>{measures[key]?.label ?? key}</li>
+			{/each}
+		</ul>
+	{/if}
 
 	<div class="dp-grid" role="list">
 		{#each rows as row, ri (ri)}
@@ -193,7 +197,7 @@
 
 	.dp-grid {
 		display: grid;
-		grid-template-columns: minmax(8rem, 20rem) minmax(12rem, 1fr);
+		grid-template-columns: var(--dp-cols, minmax(8rem, 20rem) minmax(12rem, 1fr));
 		column-gap: 1rem;
 
 		@media (max-width: 640px) {

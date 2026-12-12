@@ -2,7 +2,7 @@
 // their values from model-comparison.data.js, all later ones from the generated
 // test-figures.data.js. Labels live in test-figures.content.js.
 
-import { MODELS, READING_TESTS, READING_TEXTS } from './model-comparison.data.js';
+import { FAMILIES, MODELS, READING_TESTS, READING_TEXTS } from './model-comparison.data.js';
 import { TEST_FIGURES } from './test-figures.data.js';
 
 /**
@@ -66,6 +66,23 @@ function modelFigure(id, step, ids, metric, digits = 3) {
 		};
 	});
 	return { id, step, digits, rows };
+}
+
+/**
+ * One statistic over all models: a row per family, a dot per model, the
+ * manuscript value ruled across all rows.
+ * @param {MetricId} metric @param {number} step @param {number} digits
+ * @returns {FigureData}
+ */
+export function metricFigure(metric, step, digits) {
+	const rows = FAMILIES.flatMap((family) => {
+		const points = MODELS.filter((m) => m.family === family).flatMap((m) => {
+			const value = m.values[metric];
+			return value == null ? [] : [{ entity: FAMILY_ENTITY[family], value, name: m.id }];
+		});
+		return points.length ? [{ id: family, emphasis: family === 'manuscript', points }] : [];
+	});
+	return { id: metric, step, digits, marker: MODELS[0].values[metric] ?? undefined, rows };
 }
 
 /**

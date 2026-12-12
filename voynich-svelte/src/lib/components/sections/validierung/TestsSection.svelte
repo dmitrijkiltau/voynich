@@ -1,16 +1,13 @@
 <script>
 	import Section from '$lib/components/Section.svelte';
 	import StatGrid from '$lib/components/StatGrid.svelte';
-	import DotPlot from './DotPlot.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
+	import TestFigures from './TestFigures.svelte';
 	import { getLocale } from '$lib/i18n/locale.svelte.js';
 	import { fmtDate } from '$lib/i18n/messages.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
 	import { PREREGISTERED_COUNT, TEST_REGISTER } from './model-comparison.data.js';
 	import { testFiguresContent } from './test-figures.content.js';
-	import { ENTITY_COLORS, testFigures } from './test-figures.utils.js';
-
-	/** @typedef {import('./test-figures.utils.js').FigureData} FigureData */
 
 	const locale = $derived(getLocale());
 	const C = $derived(testFiguresContent(locale));
@@ -25,27 +22,6 @@
 		{ value: String(AGAINST_COUNT), label: C.headline.against },
 		{ value: String(TEST_REGISTER.length - AGAINST_COUNT), label: C.headline.undecided },
 	]);
-
-	/** @param {Record<string, string>} map @param {string} key */
-	const lookup = (map, key) => (Object.hasOwn(map, key) ? map[key] : undefined);
-
-	/** @param {string} id */
-	const rowLabel = (id) => lookup(C.rows, id) ?? lookup(M.models, id) ?? lookup(M.readingTexts, id) ?? id;
-
-	const entities = $derived(Object.fromEntries(Object.entries(ENTITY_COLORS).map(([key, color]) => [
-		key, { color, label: lookup(C.entities, key) ?? key },
-	])));
-
-	const measures = $derived(Object.fromEntries(Object.entries(C.measures).map(([key, label]) => [
-		key, { label, hollow: ['cutConfident', 'g3', 'outline'].includes(key) },
-	])));
-
-	/** @param {FigureData} figure */
-	const plotRows = (figure) => figure.rows.map((row) => ({
-		label: rowLabel(row.id),
-		emphasis: row.emphasis,
-		points: row.points.map((p) => ({ ...p, name: p.name && (lookup(C.names, p.name) ?? p.name) })),
-	}));
 </script>
 
 <Section id="tests">
@@ -76,30 +52,18 @@
 			</header>
 			<p class="ts-meta">
 				{fmtDate(test.date, locale)}{#if test.preregistered} · {M.preregistered}{/if}
-				{#if test.hash} · <span title={M.hashLabel}>{M.hashLabel} {#each [test.hash].flat() as hash, h (hash)}{#if h > 0} · {/if}<code>{hash}…</code>{/each}</span>{/if}
 			</p>
 			<p class="ts-question">{T.question}</p>
+
+			<TestFigures test={test.id} />
 			<p class="ts-result">{T.result}</p>
 
-			{#each testFigures(test.id) as figure (figure.id)}
-				{@const F = C.figures[`${test.id}/${figure.id}`]}
-				<h4 class="ts-figure-title">{F.title}</h4>
-				<DotPlot
-					rows={plotRows(figure)}
-					{entities}
-					{measures}
-					domain={figure.domain}
-					step={figure.step}
-					digits={figure.digits}
-					marker={figure.marker}
-					axisLabel={F.axis}
-					ariaLabel="{T.title}: {F.title}"
-				/>
-				{#if F.note}<p class="ref-note">{F.note}</p>{/if}
-			{/each}
-
-			{#if 'method' in T}
-				<MethodDisclosure label={C.methodLabel} text={T.method} />
+			{#if 'method' in T || test.hash}
+				<MethodDisclosure label={C.methodLabel} text={'method' in T ? T.method : ''}>
+					{#if test.hash}
+						<p class="ts-hash">{M.hashLabel} {#each [test.hash].flat() as hash, h (hash)}{#if h > 0} · {/if}<code>{hash}…</code>{/each}</p>
+					{/if}
+				</MethodDisclosure>
 			{/if}
 		</article>
 	{/each}
@@ -208,15 +172,15 @@
 		color: var(--ink-f);
 	}
 
-	.ts-figure-title {
-		margin: 1rem 0 .5rem;
-		font-size: var(--text-sm);
-	}
-
 	.ts-result {
 		margin-bottom: 0;
 		font-size: var(--text-sm);
 		line-height: 1.55;
+	}
+
+	.ts-hash {
+		font-family: var(--font-mono);
+		font-size: var(--text-2xs);
 	}
 
 	/* The card's own padding closes the disclosure. */
