@@ -21,4 +21,4 @@ Operating rules for token-efficient execution across coding, inspection, and too
 - **Structured deliverables:** Return final outputs in strict, parseable structure (diff, JSON schema, file path + exact change summary, or pass/fail checklist) with no prose before or after diffs.
 - **Bounded reasoning:** Keep reasoning concise and focused on decision criteria and edge cases. Do not enumerate speculative alternatives unless explicitly requested.
 
-see `AGENTS.md` for project-specific agent definitions and responsibilities.
+see @AGENTS.md for project-specific agent definitions and responsibilities.

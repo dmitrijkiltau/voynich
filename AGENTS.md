@@ -86,6 +86,7 @@ App text and documentation, both locales.
 - A number appears once per view; if a figure or table shows it, prose does not.
 - Three or more parallel values go into a table or list.
 - App text: no em-dash, no internal tooling names.
+- German only, by design (the UI chrome around it is bilingual): folio JSON prose, register labels, and the archived model's corpus-internal text (lexicon glosses, rule prose, confidence criteria).
 
 Each fact has one home. A new result updates its homes; it never appends a paragraph to existing text.
 
@@ -126,8 +127,6 @@ File: `validierung/open-problems.data.js` (`OPEN_PROBLEMS`).
 - `scope: 'manuscript'` shows in system document, validation page and `llms.txt`, and does not rest on the archived model (a variant using its tables is labelled, or moves to an archived entry). `scope: 'hebrew-model'` shows in the archive only.
 
 ### Folio
-
-The prose fields of folio JSON are German only.
 
 1. Update or create `voynich-svelte/src/lib/folios/fXXX[r|v].json`.
 2. New page: add to its quire's `pages` in `FOLIO_PAGES` (`folios/folio.data.js`), or to `LACUNA` if physically missing (no JSON). Status is derived at runtime, never set.
