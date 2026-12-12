@@ -113,7 +113,13 @@ for (const problem of MANUSCRIPT_PROBLEMS) {
     // The closed method disclosure is outside the budget.
     const parts = [
       text.problem,
-      ...(problem.findings ?? []).map((f) => f[locale]),
+      ...(problem.findings ?? []).flatMap((f) => [
+        f[locale],
+        f.key?.value[locale],
+        f.key?.label[locale],
+        f.bars?.caption[locale],
+        ...(f.bars?.rows ?? []).map((r) => r.label[locale]),
+      ]),
       ...(problem.open ?? []).map((q) => q[locale]),
     ];
     check(`open problem · ${problem.id} (${locale})`, 'openProblem', parts.reduce((sum, t) => sum + words(t), 0));

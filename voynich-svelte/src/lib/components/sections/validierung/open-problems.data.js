@@ -7,13 +7,39 @@
  * `method` (these three carry both locales). The audit importer
  * (scripts/import-audit.js) replaces or adds one finding at a time.
  *
+ * A finding shows its numbers as a figure, not in its text: `key` is one value
+ * with a `label` that continues it as a sentence, `bars` are parallel values.
+ * The text (may be empty) holds what the figure does not say.
+ *
  * @typedef {Object} OpenProblemText
  * @property {string} title
  * @property {string} problem
  *
  * @typedef {{ de: string, en: string }} LocalizedText
  *
- * @typedef {LocalizedText & { tests?: string[] }} OpenProblemFinding - `tests` are TEST_REGISTER ids
+ * @typedef {{ value: LocalizedText, label: LocalizedText }} FindingKey
+ *
+ * `marker` is a reference value ruled across all bars.
+ * @typedef {{
+ *   caption: LocalizedText,
+ *   unit: '%' | 'bit',
+ *   marker?: { value: number, label: LocalizedText },
+ *   rows: { label: LocalizedText, value: number, digits: number }[],
+ * }} FindingBars
+ *
+ * @typedef {LocalizedText & { tests?: string[], key?: FindingKey, bars?: FindingBars }} OpenProblemFinding - `tests` are TEST_REGISTER ids
+ *
+ * @typedef {{
+ *   text: string,
+ *   tests: string[],
+ *   key?: { value: string, label: string },
+ *   bars?: {
+ *     caption: string,
+ *     unit: '%' | 'bit',
+ *     marker?: { value: number, label: string },
+ *     rows: { label: string, value: number, text: string }[],
+ *   },
+ * }} ResolvedFinding - one locale, values formatted
  *
  * `scope` splits the list: 'manuscript' entries are findings about the
  * manuscript that any model has to explain (validation page, homepage teaser);
@@ -23,7 +49,7 @@
  * @typedef {'manuscript'|'hebrew-model'} OpenProblemScope
  * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings: OpenProblemFinding[], open?: LocalizedText[], method?: LocalizedText, en?: OpenProblemText }} OpenProblem
  *
- * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings: { text: string, tests: string[] }[], open?: string[], method?: string }} ResolvedOpenProblem - one locale
+ * @typedef {OpenProblemText & { id: string, scope?: OpenProblemScope, severity: string, status: string, findings: ResolvedFinding[], open?: string[], method?: string }} ResolvedOpenProblem - one locale
  */
 
 /** @type {OpenProblem[]} */
@@ -81,24 +107,79 @@ export const OPEN_PROBLEMS = [
     problem: 'Bestimmte EVA-Glyphen kommen fast nur an bestimmten Stellen im Wort vor (Slot-Grammatik nach Tiltman und Stolfi).',
     findings: [
       {
-        de: 'Die Bindung auf Wortebene ist 2,4- bis 2,5-mal so stark wie in den hebräischen Referenzen Mischna und WLC. Ein zweites Maß, die Restriktivität eines formalen Slot-Modells, bestätigt das.',
-        en: 'Binding at word level is 2.4 to 2.5 times that of the Hebrew references, Mishnah and WLC. A second measure, the restrictiveness of a formal slot model, confirms it.',
+        de: 'Ein zweites Maß, die Restriktivität eines formalen Slot-Modells, bestätigt die stärkere Bindung.',
+        en: 'A second measure, the restrictiveness of a formal slot model, confirms the stronger binding.',
+        key: {
+          value: {
+            de: '2,4–2,5×',
+            en: '2.4–2.5×',
+          },
+          label: {
+            de: 'so stark wie in den hebräischen Referenzen Mischna und WLC ist die Bindung auf Wortebene',
+            en: 'the word-level binding of the Hebrew references, Mishnah and WLC',
+          },
+        },
       },
       {
-        de: 'Auf Glyphebene sagt die Glyph-Identität 49 % der Positionsentropie voraus.',
-        en: 'At glyph level, glyph identity predicts 49 % of the positional entropy.',
+        de: '',
+        en: '',
+        key: {
+          value: {
+            de: '49 %',
+            en: '49 %',
+          },
+          label: {
+            de: 'der Positionsentropie auf Glyphebene sagt die Glyph-Identität voraus',
+            en: 'of the positional entropy at glyph level is predicted by glyph identity',
+          },
+        },
       },
       {
-        de: 'Sie ist nicht überwiegend ein Affix-Phänomen: Ohne die Affixe der Tabelle des archivierten Lesemodells sinkt die Bindung nur um rund 13 %.',
-        en: 'It is not mainly an affix effect: stripping the affixes listed by the archived reading model lowers the binding by only about 13 %.',
+        de: 'Sie ist nicht überwiegend ein Affix-Phänomen.',
+        en: 'It is not mainly an affix effect.',
+        key: {
+          value: {
+            de: '≈ 13 %',
+            en: '≈ 13 %',
+          },
+          label: {
+            de: 'geringere Bindung ohne die Affixe der Tabelle des archivierten Lesemodells',
+            en: 'less binding once the affixes listed by the archived reading model are stripped',
+          },
+        },
       },
       {
         de: 'Auf Wurzelebene ist offen, ob sie stärker ist: Die Mutual Information zeigt das 1,86-Fache, die Restriktivität praktisch Gleichstand. Bei kurzen Zeichenketten trennt das zweite Maß nicht mehr.',
         en: 'At root level the result is undecided: mutual information shows 1.86 times the binding, restrictiveness practically none. For short strings the second measure no longer separates.',
       },
       {
-        de: 'ch- ist kein Randallograph (3,2 % zeileninitial, p- 71,3 %). Sein nacktes Gegenstück ist seltener als bei anderen Schalenpräfixen, was gegen Schalenstatus spricht; ch- und sh- teilen 57,7 % ihrer Reste.',
-        en: 'ch- is no edge allograph (3.2 % line-initial, p- 71.3 %). Its bare counterpart is rarer than for other shell prefixes, which argues against shell status; ch- and sh- share 57.7 % of their remainders.',
+        de: 'ch- ist kein Randallograph. Sein nacktes Gegenstück ist seltener als bei anderen Schalenpräfixen, was gegen Schalenstatus spricht; ch- und sh- teilen 57,7 % ihrer Reste.',
+        en: 'ch- is no edge allograph. Its bare counterpart is rarer than for other shell prefixes, which argues against shell status; ch- and sh- share 57.7 % of their remainders.',
+        bars: {
+          caption: {
+            de: 'Anteil am Zeilenanfang',
+            en: 'Line-initial share',
+          },
+          unit: '%',
+          rows: [
+            {
+              label: {
+                de: 'ch-',
+                en: 'ch-',
+              },
+              value: 3.2,
+              digits: 1,
+            },
+            {
+              label: {
+                de: 'p-',
+                en: 'p-',
+              },
+              value: 71.3,
+              digits: 1,
+            },
+          ],
+        },
       },
     ],
     open: [
@@ -121,13 +202,63 @@ export const OPEN_PROBLEMS = [
     problem: 'Die Konditionalentropie H2 des Manuskripts (EVA, wortintern, ohne Zeichenzuordnung) liegt mit 2,122 bit unter jedem natürlichsprachigen Vergleichstext.',
     findings: [
       {
-        de: 'Am nächsten kommt Hawaiisch mit 2,573 bit; hebräisches WLC liegt bei 3,338 bit vokalisiert und 3,896 bit unvokalisiert. H1 und H2 sind nur zusammen mit der Alphabetgröße vergleichbar.',
-        en: 'Hawaiian comes closest at 2.573 bit; the Hebrew WLC is at 3.338 bit vocalized and 3.896 bit unvocalized. H1 and H2 are comparable only together with the alphabet size.',
+        de: 'Hawaiisch kommt am nächsten. H1 und H2 sind nur zusammen mit der Alphabetgröße vergleichbar.',
+        en: 'Hawaiian comes closest. H1 and H2 are comparable only together with the alphabet size.',
+        bars: {
+          caption: {
+            de: 'H2 der Vergleichstexte',
+            en: 'H2 of the comparison texts',
+          },
+          unit: 'bit',
+          marker: {
+            value: 2.122,
+            label: {
+              de: 'Manuskript',
+              en: 'manuscript',
+            },
+          },
+          rows: [
+            {
+              label: {
+                de: 'Hawaiisch',
+                en: 'Hawaiian',
+              },
+              value: 2.573,
+              digits: 3,
+            },
+            {
+              label: {
+                de: 'Hebräisch (WLC), vokalisiert',
+                en: 'Hebrew (WLC), vocalized',
+              },
+              value: 3.338,
+              digits: 3,
+            },
+            {
+              label: {
+                de: 'Hebräisch (WLC), unvokalisiert',
+                en: 'Hebrew (WLC), unvocalized',
+              },
+              value: 3.896,
+              digits: 3,
+            },
+          ],
+        },
       },
       {
         tests: ['naibbe-hebrew', 'naibbe-genesis'],
-        de: 'Eine verbose Chiffre (Naibbe) kommt mit 1,98 bis 2,03 bit nahe, bei Hebräisch, Latein, Italienisch und Deutsch. Der Wert weist also auf keine bestimmte Klartextsprache.',
-        en: 'A verbose cipher (Naibbe) comes close at 1.98 to 2.03 bit, with Hebrew, Latin, Italian and German. The value therefore points to no particular plaintext language.',
+        de: 'Das liegt nahe am Manuskript: Der Wert weist also auf keine bestimmte Klartextsprache.',
+        en: 'This comes close to the manuscript: the value therefore points to no particular plaintext language.',
+        key: {
+          value: {
+            de: '1,98–2,03 bit',
+            en: '1.98–2.03 bit',
+          },
+          label: {
+            de: 'H2 erreicht eine verbose Chiffre (Naibbe) bei Hebräisch, Latein, Italienisch und Deutsch',
+            en: 'H2 for a verbose cipher (Naibbe) with Hebrew, Latin, Italian and German',
+          },
+        },
       },
       {
         de: 'Eine Wortform-Quelle mit wortinternen Einschränkungen reproduziert die Abweichung, ohne sie zu erklären.',
@@ -355,16 +486,100 @@ export const OPEN_PROBLEMS = [
     problem: 'Manche Glyphen hängen an der Zeilenposition statt am Wort: 70,5 % der Tokens auf -m stehen am Zeilenende, 71,0 % der Tokens mit p- am Zeilenanfang.',
     findings: [
       {
-        de: 'Der Anteil am Zeilenanfang trennt Randvarianten von Präfixen: p 71,0 %, t 41,7 %, y 38,7 %, f 31,0 % gegen o 15,1 % und l 6,7 % (Grundwert 14,8 %).',
-        en: 'The line-initial share separates edge variants from prefixes: p 71.0 %, t 41.7 %, y 38.7 %, f 31.0 % against o 15.1 % and l 6.7 % (baseline 14.8 %).',
+        de: 'Der Anteil am Zeilenanfang trennt Randvarianten von Präfixen.',
+        en: 'The line-initial share separates edge variants from prefixes.',
+        bars: {
+          caption: {
+            de: 'Anteil am Zeilenanfang',
+            en: 'Line-initial share',
+          },
+          unit: '%',
+          marker: {
+            value: 14.8,
+            label: {
+              de: 'Grundwert 14,8 %',
+              en: 'baseline 14.8 %',
+            },
+          },
+          rows: [
+            {
+              label: {
+                de: 'p',
+                en: 'p',
+              },
+              value: 71.0,
+              digits: 1,
+            },
+            {
+              label: {
+                de: 't',
+                en: 't',
+              },
+              value: 41.7,
+              digits: 1,
+            },
+            {
+              label: {
+                de: 'y',
+                en: 'y',
+              },
+              value: 38.7,
+              digits: 1,
+            },
+            {
+              label: {
+                de: 'f',
+                en: 'f',
+              },
+              value: 31.0,
+              digits: 1,
+            },
+            {
+              label: {
+                de: 'o',
+                en: 'o',
+              },
+              value: 15.1,
+              digits: 1,
+            },
+            {
+              label: {
+                de: 'l',
+                en: 'l',
+              },
+              value: 6.7,
+              digits: 1,
+            },
+          ],
+        },
       },
       {
-        de: 'Formen mit Randpräfix stehen oft fast nur am Zeilenanfang, ihr Stamm dagegen randneutral. Derzeit sind {{EDGE_MERGE_CANDIDATES}} Formen Kandidaten für die Zusammenführung; markiert, nichts gelöscht.',
-        en: 'Forms with an edge prefix often sit almost only at line start, while their stem is edge-neutral. Currently {{EDGE_MERGE_CANDIDATES}} forms are candidates for merging; they are flagged, nothing is deleted.',
+        de: 'Formen mit Randpräfix stehen oft fast nur am Zeilenanfang, ihr Stamm dagegen randneutral.',
+        en: 'Forms with an edge prefix often sit almost only at line start, while their stem is edge-neutral.',
+        key: {
+          value: {
+            de: '{{EDGE_MERGE_CANDIDATES}}',
+            en: '{{EDGE_MERGE_CANDIDATES}}',
+          },
+          label: {
+            de: 'Formen sind derzeit Kandidaten für die Zusammenführung; markiert, nichts gelöscht',
+            en: 'forms are currently candidates for merging; they are flagged, nothing is deleted',
+          },
+        },
       },
       {
-        de: 'Die optionale Normalisierung ändert 54 Formen (1,89 % der Tokens), in Markov-2-Text mit gleicher Zeilenstruktur 0 bis 2 Formen (höchstens 0,04 %). Die Kontrolle ist positionsunabhängig; sie zeigt nur, dass die Bindung nicht aus der Glyphenstatistik folgt.',
-        en: 'The optional normalization changes 54 forms (1.89 % of tokens), in Markov-2 text with the same line structure 0 to 2 forms (at most 0.04 %). The control has no position dependence; it only shows that the binding does not follow from the glyph statistics.',
+        de: 'Die Kontrolle ist positionsunabhängig; sie zeigt nur, dass die Bindung nicht aus der Glyphenstatistik folgt.',
+        en: 'The control has no position dependence; it only shows that the binding does not follow from the glyph statistics.',
+        key: {
+          value: {
+            de: '54 · 0–2',
+            en: '54 · 0–2',
+          },
+          label: {
+            de: 'geänderte Formen durch die optionale Normalisierung, Manuskript · Markov-2-Text mit gleicher Zeilenstruktur (1,89 % der Tokens · höchstens 0,04 %)',
+            en: 'forms changed by the optional normalization, manuscript · Markov-2 text with the same line structure (1.89 % of tokens · at most 0.04 %)',
+          },
+        },
       },
       {
         tests: ['edge-generator', 'scribal-lines'],
@@ -480,8 +695,18 @@ export const OPEN_PROBLEMS = [
     problem: 'Das Manuskript hat einen Hapax-Anteil von 0,669 und ein Zipf α von 1,011 (34.000-Token-Stichproben). Kein Modell des Vergleichs erreicht beide Werte.',
     findings: [
       {
-        de: 'Der Hapax-Anteil ist echt: Transkriptionsrauschen erklärt höchstens rund 0,05.',
-        en: 'The hapax share is genuine: transcription noise explains about 0.05 at most.',
+        de: 'Der Hapax-Anteil ist echt.',
+        en: 'The hapax share is genuine.',
+        key: {
+          value: {
+            de: '≈ 0,05',
+            en: '≈ 0.05',
+          },
+          label: {
+            de: 'des Hapax-Anteils erklärt Transkriptionsrauschen höchstens',
+            en: 'of the hapax share at most is explained by transcription noise',
+          },
+        },
       },
       {
         de: 'Verbose Chiffren verfehlen beide Werte, der Pseudowort-Generator trifft nur den Hapax-Anteil.',
@@ -489,8 +714,18 @@ export const OPEN_PROBLEMS = [
       },
       {
         tests: ['equal-size'],
-        de: 'Drei von 13 natürlichen Texten kommen beiden nahe, doch der Hapax-Anteil des Manuskripts liegt um 0,03 über allen 13 (Rauschgrenze 0,05).',
-        en: 'Three of 13 natural texts come close on both, but the manuscript’s hapax share tops all 13 by 0.03 (noise bound 0.05).',
+        de: 'Drei von 13 natürlichen Texten kommen beiden Werten nahe.',
+        en: 'Three of 13 natural texts come close on both values.',
+        key: {
+          value: {
+            de: '+0,03',
+            en: '+0.03',
+          },
+          label: {
+            de: 'Hapax-Anteil des Manuskripts über allen 13 natürlichen Texten (Rauschgrenze 0,05)',
+            en: 'manuscript hapax share above all 13 natural texts (noise bound 0.05)',
+          },
+        },
       },
       {
         tests: ['mechanism-test'],
@@ -503,8 +738,18 @@ export const OPEN_PROBLEMS = [
       },
       {
         tests: ['head-removal'],
-        de: 'Weder Absatzanfänge noch Zeilenränder erklären den Überschuss: Ohne die Anfänge schließen sich 0,3 % der Lücke, und die Zeilenmitte bleibt über allen natürlichen Texten (nicht vorregistriert).',
-        en: 'Neither paragraph starts nor line edges explain the excess: removing the starts closes 0.3 % of the gap, and mid-line text stays above every natural text (not pre-registered).',
+        de: 'Weder Absatzanfänge noch Zeilenränder erklären den Überschuss: Die Zeilenmitte bleibt über allen natürlichen Texten (nicht vorregistriert).',
+        en: 'Neither paragraph starts nor line edges explain the excess: mid-line text stays above every natural text (not pre-registered).',
+        key: {
+          value: {
+            de: '0,3 %',
+            en: '0.3 %',
+          },
+          label: {
+            de: 'der Lücke schließen sich ohne die Absatzanfänge',
+            en: 'of the gap closes when paragraph starts are removed',
+          },
+        },
       },
       {
         tests: ['replication-intervals', 'scribal-lines'],

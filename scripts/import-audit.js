@@ -1258,6 +1258,7 @@ function fmtOpVal(v) {
 
 /** JavaScript literal in the style of the data file. */
 function printOpValue(value, indent) {
+  if (typeof value === 'number') return String(value);
   if (typeof value !== 'object') return fmtOpVal(value);
   const inner = `${indent}  `;
   if (Array.isArray(value)) {

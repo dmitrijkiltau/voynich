@@ -19,6 +19,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     openLabel: 'Offen',
     methodLabel: 'Methode',
     testsLabel: 'Tests:',
+    referenceLabel: 'Referenz',
     matrix: {
       caption:  'Probleme nach Schwere und Status. Zeile, Spalte oder Zelle anklicken filtert die Liste',
       corner:   'Schwere ↓ · Status →',
@@ -75,6 +76,7 @@ export const OPEN_PROBLEMS_CONTENT = {
     openLabel: 'Open',
     methodLabel: 'Method',
     testsLabel: 'Tests:',
+    referenceLabel: 'Reference',
     matrix: {
       caption:  'Problems by severity and status. Click a row, column or cell to filter the list',
       corner:   'Severity ↓ · Status →',

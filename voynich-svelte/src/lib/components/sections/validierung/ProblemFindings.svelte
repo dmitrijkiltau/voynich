@@ -1,4 +1,5 @@
 <script>
+	import FindingBars from './FindingBars.svelte';
 	import { openProblemsContent } from './open-problems.content.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
 	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
@@ -12,13 +13,24 @@
 	const C = $derived(openProblemsContent(getLocale()));
 	/** @type {Record<string, { title: string }>} */
 	const tests = $derived(modelComparisonContent(getLocale()).tests);
+	/** A list with figures is set as ruled rows instead of bullets. */
+	const hasFigures = $derived(problem.findings.some((f) => f.key || f.bars));
 </script>
 
 {#if problem.findings.length}
 	<p class="problem-label">{C.findingsLabel}</p>
-	<ul class="problem-points">
-		{#each problem.findings as finding (finding.text)}
+	<ul class="problem-points" class:problem-points--figures={hasFigures}>
+		{#each problem.findings as finding, f (f)}
 			<li>
+				{#if finding.key}
+					<p class="finding-key">
+						<strong class="finding-value">{finding.key.value}</strong>
+						<span class="finding-label">{finding.key.label}</span>
+					</p>
+				{/if}
+				{#if finding.bars}
+					<FindingBars bars={finding.bars} />
+				{/if}
 				{finding.text}
 				{#if finding.tests.length}
 					<span class="finding-tests">
@@ -55,6 +67,41 @@
 		line-height: 1.55;
 
 		& li + li { margin-top: .3rem; }
+	}
+
+	.problem-points--figures {
+		padding-left: 0;
+
+		/* Opt out of the global prose-list marker (app.css `ul li`). */
+		& > li {
+			list-style: none;
+			padding: .7rem 0;
+			margin: 0;
+			border-top: 1px dotted var(--parch-dk);
+
+			&::before { content: none; }
+		}
+	}
+
+	.finding-key {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: .2rem .8rem;
+		margin: 0 0 .25rem;
+	}
+
+	.finding-value {
+		flex: 0 0 8rem;
+		font-family: var(--font-display);
+		font-size: var(--text-lg);
+		line-height: 1.25;
+		color: var(--red);
+	}
+
+	.finding-label {
+		flex: 1 1 14rem;
+		font-weight: 600;
 	}
 
 	.finding-tests {

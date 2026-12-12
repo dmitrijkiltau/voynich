@@ -41,8 +41,16 @@ export function problemEntries(locale, problems, resolve = resolveOpenProblem) {
   const { severityShort, status } = C;
   /** @type {Record<string, { title: string }>} */
   const tests = modelComparisonContent(locale).tests;
-  /** @param {{ text: string, tests: string[] }} f */
-  const finding = (f) => `- ${f.text}${f.tests.length ? ` (${C.testsLabel} ${f.tests.map((id) => tests[id].title).join('; ')})` : ''}`;
+  /** @param {import('./components/sections/validierung/open-problems.data.js').ResolvedFinding} f */
+  const finding = (f) => {
+    const bars = f.bars && [
+      `${f.bars.caption}: ${f.bars.rows.map((r) => `${r.label} ${r.text}`).join('; ')}`,
+      f.bars.marker && ` (${C.referenceLabel}: ${f.bars.marker.label})`,
+      '.',
+    ].filter(Boolean).join('');
+    const body = [f.key && `${f.key.value} ${f.key.label}.`, bars, f.text].filter(Boolean).join(' ');
+    return `- ${body}${f.tests.length ? ` (${C.testsLabel} ${f.tests.map((id) => tests[id].title).join('; ')})` : ''}`;
+  };
   return problems.map(op => resolve(op, locale)).flatMap(p => [
     `### ${L.problemTitle(p.id, p.title)}`,
     '',

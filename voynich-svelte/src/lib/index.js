@@ -83,6 +83,24 @@ export function getStats(locale) {
 }
 
 /**
+ * Bars of an open-problem finding in one locale, each value formatted as stored.
+ * @param {import('./components/sections/validierung/open-problems.data.js').FindingBars} bars
+ * @param {'en'|'de'} locale
+ */
+function resolveBars({ caption, unit, marker, rows }, locale) {
+  return {
+    caption: caption[locale],
+    unit,
+    marker: marker && { value: marker.value, label: marker.label[locale] },
+    rows: rows.map((r) => ({
+      label: r.label[locale],
+      value: r.value,
+      text: `${r.value.toLocaleString(locale, { minimumFractionDigits: r.digits, maximumFractionDigits: r.digits })} ${unit}`,
+    })),
+  };
+}
+
+/**
  * Open problem in the requested locale with its live placeholders filled in; the one
  * place that resolves them, for the page, the exports and llms.txt. The placeholders of
  * the archived model are passed in by resolveModelProblem (archive/model-stats.js).
@@ -100,7 +118,12 @@ export function resolveOpenProblem(problem, locale, extra = {}) {
   return {
     ...p,
     problem: fill(p.problem),
-    findings: p.findings.map((f) => ({ text: fill(f[locale]), tests: f.tests ?? [] })),
+    findings: p.findings.map((f) => ({
+      text: fill(f[locale]),
+      tests: f.tests ?? [],
+      ...(f.key && { key: { value: fill(f.key.value[locale]), label: fill(f.key.label[locale]) } }),
+      ...(f.bars && { bars: resolveBars(f.bars, locale) }),
+    })),
     open: p.open?.map((q) => fill(q[locale])),
     method: p.method && fill(p.method[locale]),
   };
