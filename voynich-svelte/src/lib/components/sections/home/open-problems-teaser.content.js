@@ -3,8 +3,7 @@ import { linkFor } from '$lib/i18n/link.js';
 /**
  * Bilingual chrome for the open-problems teaser on the homepage. The entries
  * themselves come from open-problems.data.js (the first three high-severity
- * problems that are still open). Severity and status labels are reused from
- * open-problems.content.js. Resolve via {@link openProblemsTeaserContent}.
+ * problems that are still open). Resolve via {@link openProblemsTeaserContent}.
  */
 export const OPEN_PROBLEMS_TEASER_CONTENT = {
   de: {

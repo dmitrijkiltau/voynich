@@ -14,7 +14,7 @@
    * @property {string} [class] - Additional CSS classes
    * @property {import('svelte').Snippet} [children]
    */
-  let { tag = '', title = '', tone = 'default', size = 'md', dark = false, class: className = '', children } = $props();
+  let { tag = '', title = '', tone = 'default', size = 'md', dark = false, class: className = '', children = null } = $props();
 </script>
 
 <div class="info-card info-card--{tone} info-card--{size} {className}" class:info-card--dark={dark}>

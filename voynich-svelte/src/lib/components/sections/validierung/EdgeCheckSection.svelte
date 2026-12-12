@@ -149,7 +149,6 @@
 								<th>{C.columns.profile}</th>
 								<th>{C.columns.initial}</th>
 								<th>{C.columns.final}</th>
-								<th>{C.columns.confine}</th>
 								<th>{C.columns.verdict}</th>
 								<th>{C.columns.detail}</th>
 							</tr>
@@ -173,7 +172,6 @@
 									</td>
 									<td class="td-n">{r.initial} ({pct(r.initialRatio)})</td>
 									<td class="td-n">{r.final} ({pct(r.finalRatio)})</td>
-									<td class="td-n">{pct(r.initialRatio)}</td>
 									<td><Chip variant={verdictVariant(r.verdict)}>{C.verdicts[r.verdict]}</Chip></td>
 									<td class="td-detail">{detailText(r)}</td>
 								</tr>

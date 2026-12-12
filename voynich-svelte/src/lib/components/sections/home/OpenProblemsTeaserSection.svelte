@@ -3,15 +3,12 @@
   import Section from '$lib/components/Section.svelte';
   import InfoCard from '$lib/components/InfoCard.svelte';
   import { MANUSCRIPT_PROBLEMS, localizedProblem } from '$lib/components/sections/validierung/open-problems.data.js';
-  import { openProblemsContent } from '$lib/components/sections/validierung/open-problems.content.js';
   import { openProblemsTeaserContent } from './open-problems-teaser.content.js';
 
   const TEASER_COUNT = 3;
 
   const locale = $derived(getLocale());
   const C = $derived(openProblemsTeaserContent(locale));
-  /** @type {{ severity: Record<string, string>, status: Record<string, string> }} */
-  const labels = $derived(openProblemsContent(locale));
 
   /** Most severe problems that are still open, in data-file order. */
   const problems = MANUSCRIPT_PROBLEMS
@@ -24,9 +21,7 @@
     {#each problems as problem (problem.id)}
       {@const p = localizedProblem(problem, locale)}
       <a class="teaser-link" href={C.link}>
-        <InfoCard tag={p.id} title={p.title} tone="red">
-          <p>{labels.severity[p.severity] ?? p.severity} · {labels.status[p.status] ?? p.status}</p>
-        </InfoCard>
+        <InfoCard tag={p.id} title={p.title} tone="red" />
       </a>
     {/each}
   </div>
