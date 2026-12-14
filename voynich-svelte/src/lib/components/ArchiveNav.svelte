@@ -1,9 +1,9 @@
 <script>
 	import { page } from '$app/state';
-	import Button from '$lib/components/Button.svelte';
-	import { getArchiveNav, isArchivedPath } from '$lib/components/nav.data.js';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import { canonicalize } from '$lib/i18n/link.js';
+	import Button from '#lib/components/Button.svelte';
+	import { getArchiveNav, isArchivedPath } from '#lib/components/nav.data.js';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import { canonicalize } from '#lib/i18n/link.js';
 
 	/**
 	 * Sub navigation bar of the archive: hub, translator, lexicon, grammar,

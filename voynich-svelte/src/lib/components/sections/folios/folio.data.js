@@ -1,4 +1,4 @@
-import { folioSlug } from '$lib/eva-utils.js';
+import { folioSlug } from '#lib/eva-utils.js';
 
 // Folio pages — grouped by quire.
 // `label` is a bilingual { de, en } object; resolve via `pick(label, locale)`.

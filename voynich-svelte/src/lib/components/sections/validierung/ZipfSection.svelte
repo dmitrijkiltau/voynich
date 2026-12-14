@@ -1,7 +1,7 @@
 <script>
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import LineChart from './LineChart.svelte';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { zipfContent } from './zipf.content.js';
 	import { ZIPF_REFERENCE, SOURCE_KEYS } from './zipf.data.js';

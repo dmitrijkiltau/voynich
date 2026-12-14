@@ -1,8 +1,7 @@
-import { json } from '@sveltejs/kit';
-import { ENTROPY_STATS, SOURCE_KEYS } from '$lib/components/sections/validierung/entropy.data.js';
-import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
-import { entropyContent } from '$lib/components/sections/validierung/entropy.content.js';
-import { apiLocale, LOCALE_ERROR } from '$lib/components/sections/api/api-locale.js';
+import { ENTROPY_STATS, SOURCE_KEYS } from '#lib/components/sections/validierung/entropy.data.js';
+import { corpusSources } from '#lib/components/sections/validierung/corpora.data.js';
+import { entropyContent } from '#lib/components/sections/validierung/entropy.content.js';
+import { apiLocale, LOCALE_ERROR } from '#lib/components/sections/api/api-locale.js';
 import { version } from '../../../../package.json';
 
 const HEADERS = { 'Access-Control-Allow-Origin': '*' };
@@ -14,10 +13,10 @@ const HEADERS = { 'Access-Control-Allow-Origin': '*' };
  */
 export function GET({ url }) {
 	const locale = apiLocale(url);
-	if (!locale) return json(LOCALE_ERROR, { status: 400, headers: HEADERS });
+	if (!locale) return Response.json(LOCALE_ERROR, { status: 400, headers: HEADERS });
 	const C = entropyContent(locale);
 
-	return json(
+	return Response.json(
 		{
 			version,
 			locale,

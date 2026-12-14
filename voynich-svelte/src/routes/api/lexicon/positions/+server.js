@@ -1,10 +1,9 @@
-import { json } from '@sveltejs/kit';
-import { FOLIO_LANG } from '$lib/folio-index.js';
-import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, aggregatePositions, tokenizeGlyphs } from '$lib/components/sections/lexicon/position-profile.utils.js';
-import { corpusView } from '$lib/corpus.js';
+import { FOLIO_LANG } from '#lib/folio-index.js';
+import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, aggregatePositions, tokenizeGlyphs } from '#lib/components/sections/lexicon/position-profile.utils.js';
+import { corpusView } from '#lib/corpus.js';
 import { version } from '../../../../../package.json';
 
-/** @typedef {import('$lib/components/sections/lexicon/position-profile.utils.js').PositionSequence} PositionSequence */
+/** @typedef {import('#lib/components/sections/lexicon/position-profile.utils.js').PositionSequence} PositionSequence */
 
 // Both scopes are built once at module load from the corpus text ('text' view,
 // corpus.js). Repeated occurrences all count — word types are not deduplicated.
@@ -44,7 +43,7 @@ function parseIntParam(raw, def, min, max) {
 
 /** @param {string} message */
 function badRequest(message) {
-	return json({ error: message }, { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } });
+	return Response.json({ error: message }, { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } });
 }
 
 export function GET({ url }) {
@@ -77,7 +76,7 @@ export function GET({ url }) {
 		lengthHistogram[s.units.length] = (lengthHistogram[s.units.length] ?? 0) + 1;
 	}
 
-	return json({
+	return Response.json({
 		version,
 		params: { unit, minLength, maxLength, bins, lang, uncertain, ...(limit ? { limit } : {}) },
 		meta: { sequenceCount, unitCount, longestSequence: longest, lengthHistogram },

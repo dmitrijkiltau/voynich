@@ -1,7 +1,7 @@
 /**
  * The folio's content of the archived model as Markdown, requested with ?archive=1.
  */
-import { computeFolioReadability } from '$lib/lexicon-lookup.js';
+import { computeFolioReadability } from '#lib/lexicon-lookup.js';
 import { buildFolioArchive } from '../lexicon/lexicon.meta.js';
 
 /**

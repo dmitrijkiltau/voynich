@@ -1,9 +1,9 @@
 <script>
 	import { tick, untrack } from 'svelte';
-	import { toStars } from '$lib';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { toStars } from '#lib';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
 	import { page } from '$app/state';
-	import Section from '$lib/components/Section.svelte';
+	import Section from '#lib/components/Section.svelte';
 	import LexiconEntrySummary from './LexiconEntrySummary.svelte';
 	import { lexiconContent } from './lexicon.content.js';
 	import { lexiconFilter as F } from './lexicon-filter.svelte.js';

@@ -1,9 +1,9 @@
 <script>
-  import { toStars } from '$lib';
-  import Chip from '$lib/components/Chip.svelte';
-  import RuleButton from '$lib/components/RuleButton.svelte';
-  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-  import { lexiconContent } from '$lib/components/sections/lexicon/lexicon.content.js';
+  import { toStars } from '#lib';
+  import Chip from '#lib/components/Chip.svelte';
+  import RuleButton from '#lib/components/RuleButton.svelte';
+  import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+  import { lexiconContent } from '#lib/components/sections/lexicon/lexicon.content.js';
 
   const TILT_MAX = 8;
 

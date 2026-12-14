@@ -1,10 +1,9 @@
-import { json } from '@sveltejs/kit';
-import { corpusView } from '$lib/corpus.js';
+import { corpusView } from '#lib/corpus.js';
 import {
 	applyReading, lociByFolio, makeReader, markovGenerator, measureWords, presetRules, testWordlist,
-} from '$lib/components/sections/validierung/alphabet-lab.utils.js';
-import { createRng } from '$lib/components/sections/validierung/random-text.utils.js';
-import { RELEASE_RUN } from '$lib/components/sections/validierung/validation.data.js';
+} from '#lib/components/sections/validierung/alphabet-lab.utils.js';
+import { createRng } from '#lib/components/sections/validierung/random-text.utils.js';
+import { RELEASE_RUN } from '#lib/components/sections/validierung/validation.data.js';
 import { version } from '../../../../package.json';
 
 const CORS = { 'Access-Control-Allow-Origin': '*' };
@@ -59,7 +58,7 @@ function integer(value, name, fallback, max) {
 	return n;
 }
 
-/** @param {import('$lib/components/sections/validierung/alphabet-lab.utils.js').ReadingStats} stats */
+/** @param {import('#lib/components/sections/validierung/alphabet-lab.utils.js').ReadingStats} stats */
 const rounded = (stats) => Object.fromEntries(Object.entries(stats).map(([k, v]) => [k, Math.round(v * 1e4) / 1e4]));
 
 /** @param {Record<string, unknown>} input */
@@ -89,7 +88,7 @@ function respond(input) {
 		markovRuns: integer(input.markovRuns, 'markovRuns', 5, LIMITS.markovRuns),
 	};
 
-	return json({
+	return Response.json({
 		version,
 		params: { preset, folio: folio || null, seed, ...(wordlist ? options : {}) },
 		rules,
@@ -110,7 +109,7 @@ async function guarded(run) {
 		return await run();
 	} catch (e) {
 		if (!(e instanceof BadRequest)) throw e;
-		return json({ error: e.message }, { status: 400, headers: CORS });
+		return Response.json({ error: e.message }, { status: 400, headers: CORS });
 	}
 }
 
@@ -131,7 +130,7 @@ export function POST({ request }) {
 			// adapter-node rejects bodies over BODY_SIZE_LIMIT while they are read.
 			const { status, message } = /** @type {{ status?: number, message?: string }} */ (e);
 			if (status !== 413) throw new BadRequest('body must be JSON');
-			return json({ error: `${message} Send fewer words or raise BODY_SIZE_LIMIT.` }, { status, headers: CORS });
+			return Response.json({ error: `${message} Send fewer words or raise BODY_SIZE_LIMIT.` }, { status, headers: CORS });
 		}
 		if (!body || typeof body !== 'object') throw new BadRequest('body must be a JSON object');
 		return respond(body);

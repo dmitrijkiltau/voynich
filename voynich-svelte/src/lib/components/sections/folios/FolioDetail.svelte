@@ -1,12 +1,12 @@
 <script>
-  import { FOLIO_PAGES } from '$lib';
-  import { lazyModule } from '$lib/lazy.svelte.js';
-  import { groupTranscribers, locusRanges, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '$lib/eva-utils.js';
+  import { FOLIO_PAGES } from '#lib';
+  import { lazyModule } from '#lib/lazy.svelte.js';
+  import { groupTranscribers, locusRanges, findQuire, trUrl, deriveTotusNote, compareRuleIds } from '#lib/eva-utils.js';
   import ChipsSection from '../../ChipsSection.svelte';
   import InfoCard from '../../InfoCard.svelte';
   import { REGISTER_LABEL, MORPH_LABELS } from './folio-register.data.js';
-  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-  import { pick } from '$lib/i18n/messages.js';
+  import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+  import { pick } from '#lib/i18n/messages.js';
   import { folioDetailContent } from './folio-detail.content.js';
   import PaintGrid from './PaintGrid.svelte';
 
@@ -35,7 +35,7 @@
   // Script measurements on the page image, independent of the descriptions in `iconographic`.
   const paint = $derived(folioData?.imageAnalysis?.paint ?? null);
   // The archived model is loaded only once its toggle is on.
-  const archiveUi = lazyModule(() => import('$lib/components/sections/archive/folio-archive.ui.js'), () => showArchive);
+  const archiveUi = lazyModule(() => import('#lib/components/sections/archive/folio-archive.ui.js'), () => showArchive);
   const archive = $derived(archiveUi.current?.buildFolioArchive(folioData, folioId) ?? null);
   const layoutText = $derived([ico?.layoutStructure, deriveTotusNote(ico?.textFreeZones)].filter(Boolean).join(' '));
 
@@ -78,7 +78,7 @@
       : []
   );
 
-  /** @param {import('$lib/eva-utils.js').TranscriberGroup} group */
+  /** @param {import('#lib/eva-utils.js').TranscriberGroup} group */
   function transcriberCoverage({ paras, isAll }) {
     if (isAll) return tt('folioDetail.allLines', { total: paragraphCount });
     return tt('folioDetail.lines', { ranges: locusRanges(paras), count: paras.length, total: paragraphCount });

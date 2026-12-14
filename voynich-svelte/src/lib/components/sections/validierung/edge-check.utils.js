@@ -22,7 +22,7 @@
  * B:  Confinement (share of line-initial occurrences) is reported as its own column.
  */
 
-import { CORPUS, isCertain } from '$lib/corpus.js';
+import { CORPUS, isCertain } from '#lib/corpus.js';
 
 const MAX_PREFIX_LEN = 3;
 const MIN_STEM_LEN = 2;

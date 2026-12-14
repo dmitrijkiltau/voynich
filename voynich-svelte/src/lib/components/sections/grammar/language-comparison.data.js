@@ -1,4 +1,4 @@
-import { pick } from '$lib/i18n/messages.js';
+import { pick } from '#lib/i18n/messages.js';
 
 /**
  * Currier language A vs. B — feature comparison, the dialect conclusion it

@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import { lookupWord, r6Prognosis } from '$lib/lexicon-lookup.js';
-import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/archive/gibberish.utils.js';
+import { lookupWord, r6Prognosis } from '#lib/lexicon-lookup.js';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '#lib/components/sections/archive/gibberish.utils.js';
 import { version } from '../../../../package.json';
 
 /**
@@ -34,7 +33,7 @@ function checkWordGrammar(word) {
 export function GET({ url }) {
 	const text = url.searchParams.get('text');
 	if (!text) {
-		return json({ error: 'text parameter is required' }, { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } });
+		return Response.json({ error: 'text parameter is required' }, { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } });
 	}
 
 	const paragraphs = text.split('\n').map(s => s.trim()).filter(Boolean);
@@ -68,7 +67,7 @@ export function GET({ url }) {
 		return { raw: para, words: results, knownCount, totalCount: words.length };
 	});
 
-	return json({
+	return Response.json({
 		version,
 		input: text,
 		paragraphs: paraResults,

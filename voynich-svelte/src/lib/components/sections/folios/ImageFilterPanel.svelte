@@ -1,6 +1,6 @@
 <script>
   import { FILTER_CHANNELS, FILTER_PRESETS, FILTER_SLIDERS } from './image-filter.data.js';
-  import { tt } from '$lib/i18n/locale.svelte.js';
+  import { tt } from '#lib/i18n/locale.svelte.js';
 
   /**
    * Controls of the image filter: presets, channel, invert and mirror, sliders.

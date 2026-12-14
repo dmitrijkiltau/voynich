@@ -1,5 +1,5 @@
 <script>
-	import { link, tt } from '$lib/i18n/locale.svelte.js';
+	import { link, tt } from '#lib/i18n/locale.svelte.js';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { RECORD_BY_EVA } from './lexicon-browser.utils.js';
 

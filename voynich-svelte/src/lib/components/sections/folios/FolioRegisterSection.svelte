@@ -2,14 +2,14 @@
   import { tick } from 'svelte';
   import { MediaQuery, SvelteSet } from 'svelte/reactivity';
   import { page } from '$app/state';
-  import { folioSlug } from '$lib/eva-utils.js';
+  import { folioSlug } from '#lib/eva-utils.js';
   import { folioImageName } from './folio.data.js';
   import { SECTION_CLUSTERS, allPages, totals } from './folio-register.data.js';
   import { folioRegisterContent } from './folio-register.content.js';
-  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-  import { pick } from '$lib/i18n/messages.js';
-  import Section from '$lib/components/Section.svelte';
-  import Button from '$lib/components/Button.svelte';
+  import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+  import { pick } from '#lib/i18n/messages.js';
+  import Section from '#lib/components/Section.svelte';
+  import Button from '#lib/components/Button.svelte';
   import FolioPreview from './FolioPreview.svelte';
 
   /** @typedef {(typeof allPages)[number]} RegisterPage */

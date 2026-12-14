@@ -1,5 +1,5 @@
-import { linkFor } from '$lib/i18n/link.js';
-import { TEST_REGISTER } from '$lib/components/sections/validierung/model-comparison.data.js';
+import { linkFor } from '#lib/i18n/link.js';
+import { TEST_REGISTER } from '#lib/components/sections/validierung/model-comparison.data.js';
 
 const TOTAL = TEST_REGISTER.length;
 const AGAINST = TEST_REGISTER.filter((t) => t.verdict === 'against').length;

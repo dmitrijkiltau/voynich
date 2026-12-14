@@ -1,7 +1,6 @@
-import { json } from '@sveltejs/kit';
-import { LACUNA } from '$lib';
-import { folioSlug, deriveTotusNote } from '$lib/eva-utils.js';
-import { corpusPage } from '$lib/corpus.js';
+import { LACUNA } from '#lib';
+import { folioSlug, deriveTotusNote } from '#lib/eva-utils.js';
+import { corpusPage } from '#lib/corpus.js';
 import { version } from '../../../../../package.json';
 
 const _folioModules = /** @type {Record<string, any>} */ (
@@ -39,7 +38,7 @@ export async function GET({ params, url }) {
 	const slug = params.slug.toLowerCase();
 
 	if (LACUNA.has(slug)) {
-		return json({ version, folio: slug, lacuna: true }, {
+		return Response.json({ version, folio: slug, lacuna: true }, {
 			headers: { 'Access-Control-Allow-Origin': '*' },
 		});
 	}
@@ -47,7 +46,7 @@ export async function GET({ params, url }) {
 	const key = `../../../../lib/folios/${folioSlug(slug)}.json`;
 	const mod = _folioModulesByKey.get(key);
 	if (!mod) {
-		return json({ error: 'not found' }, { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
+		return Response.json({ error: 'not found' }, { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
 	}
 
 	const data = /** @type {any} */ (mod.default ?? mod);
@@ -62,11 +61,11 @@ export async function GET({ params, url }) {
 	// The archived model is part of the response only on request (?archive=1).
 	let archive;
 	if (url.searchParams.get('archive') === '1') {
-		const { buildFolioArchive } = await import('$lib/components/sections/lexicon/lexicon.meta.js');
+		const { buildFolioArchive } = await import('#lib/components/sections/lexicon/lexicon.meta.js');
 		archive = buildFolioArchive(data, data.folio);
 	}
 
-	return json({
+	return Response.json({
 		version,
 		folio: slug,
 		lacuna: false,

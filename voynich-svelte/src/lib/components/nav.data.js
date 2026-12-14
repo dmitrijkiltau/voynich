@@ -1,5 +1,5 @@
-import { t } from '$lib/i18n/messages.js';
-import { linkFor, canonicalize } from '$lib/i18n/link.js';
+import { t } from '#lib/i18n/messages.js';
+import { linkFor, canonicalize } from '#lib/i18n/link.js';
 
 /**
  * @typedef {{ labelKey: string, href: string, match?: string, archived?: boolean, children?: NavItem[] }} NavItem

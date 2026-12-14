@@ -1,4 +1,4 @@
-import { linkFor } from '$lib/i18n/link.js';
+import { linkFor } from '#lib/i18n/link.js';
 import { RULES } from './grammar-rules.data.js';
 
 const RULE_IDS = new Set(RULES.map((/** @type {{ id: string }} */ r) => r.id));

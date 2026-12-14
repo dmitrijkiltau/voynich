@@ -1,6 +1,6 @@
 <script>
 	import DotPlot from './DotPlot.svelte';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
 	import { testFiguresContent } from './test-figures.content.js';
 	import { ENTITY_COLORS, testFigures } from './test-figures.utils.js';

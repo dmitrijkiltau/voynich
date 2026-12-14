@@ -1,9 +1,9 @@
 <script>
-  import { RULES } from '$lib/components/sections/archive/model.js';
+  import { RULES } from '#lib/components/sections/archive/model.js';
   import { page } from '$app/state';
   import Button from './Button.svelte';
-  import { link, tt } from '$lib/i18n/locale.svelte.js';
-  import { canonicalize } from '$lib/i18n/link.js';
+  import { link, tt } from '#lib/i18n/locale.svelte.js';
+  import { canonicalize } from '#lib/i18n/link.js';
   import Popover from './Popover.svelte';
   import RuleDetail from './RuleDetail.svelte';
 

@@ -1,5 +1,5 @@
 import { FOLIO_PAGES } from '../folios/folio.data.js';
-import { folioSlug } from '$lib/eva-utils.js';
+import { folioSlug } from '#lib/eva-utils.js';
 
 /**
  * Example EVA sequences shown as quick-fill buttons in the translator tool.

@@ -1,4 +1,4 @@
-import { linkFor } from '$lib/i18n/link.js';
+import { linkFor } from '#lib/i18n/link.js';
 
 /**
  * Bilingual "current status" summary of the archived model, used by the archive system

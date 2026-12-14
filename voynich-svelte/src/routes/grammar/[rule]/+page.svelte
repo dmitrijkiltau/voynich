@@ -1,5 +1,5 @@
 <script>
-	import RulePage from '$lib/components/pages/RulePage.svelte';
+	import RulePage from '#lib/components/pages/RulePage.svelte';
 
 	let { data } = $props();
 </script>

@@ -1,5 +1,5 @@
 <script>
-	import { toVoynichFont } from '$lib/eva-utils.js';
+	import { toVoynichFont } from '#lib/eva-utils.js';
 
 	/**
 	 * An EVA word set in the Voynich glyph font (EVA Hand 1). The EVA letters stay

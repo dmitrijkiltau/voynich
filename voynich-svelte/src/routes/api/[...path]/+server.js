@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import { API_CATEGORIES } from '$lib/components/sections/api/api.data.js';
-import { suggestApiPath } from '$lib/components/sections/api/api-suggest.js';
+import { API_CATEGORIES } from '#lib/components/sections/api/api.data.js';
+import { suggestApiPath } from '#lib/components/sections/api/api-suggest.js';
 
 /** Documented endpoint paths, the same list the API docs show. */
 const PATTERNS = API_CATEGORIES.flatMap((category) => category.endpoints.map((endpoint) => endpoint.path));
@@ -14,7 +13,7 @@ const PATTERNS = API_CATEGORIES.flatMap((category) => category.endpoints.map((en
  */
 export function fallback({ url }) {
 	const didYouMean = suggestApiPath(url.pathname, PATTERNS);
-	return json(
+	return Response.json(
 		{
 			error: `Unknown API endpoint: ${url.pathname}`,
 			...(didYouMean ? { didYouMean } : {}),

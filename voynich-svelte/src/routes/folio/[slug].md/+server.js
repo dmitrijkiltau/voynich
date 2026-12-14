@@ -1,4 +1,4 @@
-import { getFolioData, generateFolioMarkdown, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
+import { getFolioData, generateFolioMarkdown, slugToFolioId, expandFolioSlug } from '#lib/components/sections/folios/folio.markdown.js';
 import { error } from '@sveltejs/kit';
 
 /** @type {import('./$types').RequestHandler} */
@@ -13,7 +13,7 @@ export async function GET({ params, url }) {
 	// The archived model is part of the export only on request (?archive=1).
 	let appendix;
 	if (url.searchParams.get('archive') === '1') {
-		const { folioArchiveLines } = await import('$lib/components/sections/archive/folio-archive.js');
+		const { folioArchiveLines } = await import('#lib/components/sections/archive/folio-archive.js');
 		appendix = folioArchiveLines(data, folioId);
 	}
 

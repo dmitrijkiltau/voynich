@@ -10,8 +10,6 @@ export default defineConfig({
 				runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
 			},
 			adapter: adapter(),
-			// `$lib` is no longer built in (SvelteKit 3).
-			alias: { $lib: 'src/lib' },
 			csp: {
 				mode: 'auto',
 				directives: {

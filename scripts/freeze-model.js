@@ -7,7 +7,7 @@
  * test against held-out folios or control texts must use (OP15, OP17): a
  * reading pipeline that keeps changing cannot be tested.
  *
- * The data modules rely on Vite features ($lib alias, import.meta.glob over the
+ * The data modules rely on Vite features (#lib subpath import, import.meta.glob over the
  * folio JSONs), so they are loaded through Vite's module loader in-process: no
  * HTTP server is started and no port is opened.
  *

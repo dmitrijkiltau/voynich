@@ -1,7 +1,6 @@
-import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib/components/sections/archive/model.js';
-import { createRng, generateHapax } from '$lib/components/sections/validierung/random-text.utils.js';
-import { analyzeWord, computeRunStats, computeGraphemeEntropy, computeConditionalEntropy, computeWordEntropy } from '$lib/components/sections/archive/gibberish.utils.js';
+import { LEXICON } from '#lib/components/sections/archive/model.js';
+import { createRng, generateHapax } from '#lib/components/sections/validierung/random-text.utils.js';
+import { analyzeWord, computeRunStats, computeGraphemeEntropy, computeConditionalEntropy, computeWordEntropy } from '#lib/components/sections/archive/gibberish.utils.js';
 import { version } from '../../../../../package.json';
 
 const MIN_WORDS = 10;
@@ -63,7 +62,7 @@ function parseParams(url) {
 	if (wordCountParam !== null) {
 		wordCount = parseInt(wordCountParam, 10);
 		if (isNaN(wordCount) || wordCount < MIN_WORDS || wordCount > MAX_WORDS) {
-			return json({ error: `wordCount must be between ${MIN_WORDS} and ${MAX_WORDS}` }, { status: 400 });
+			return Response.json({ error: `wordCount must be between ${MIN_WORDS} and ${MAX_WORDS}` }, { status: 400 });
 		}
 	}
 
@@ -72,7 +71,7 @@ function parseParams(url) {
 	if (seedParam !== null) {
 		seed = parseInt(seedParam, 10);
 		if (isNaN(seed)) {
-			return json({ error: 'seed must be a number' }, { status: 400 });
+			return Response.json({ error: 'seed must be a number' }, { status: 400 });
 		}
 	} else {
 		seed = Date.now();
@@ -88,7 +87,7 @@ export function GET({ url }) {
 
 	const { wordCount, seed, perWord } = parsed;
 	const body = buildResponse(seed, wordCount, perWord);
-	return json(body, {
+	return Response.json(body, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }

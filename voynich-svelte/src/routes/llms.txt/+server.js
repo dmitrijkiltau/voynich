@@ -1,10 +1,10 @@
-import { getStats, resolveOpenProblem, STATS, FOLIO_PAGES, FOLIO_SECTIONS } from '$lib';
-import { MODELS, MODEL_COUNT, TEST_COUNT, PREREGISTERED_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
-import { MANUSCRIPT_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
-import { openProblemsContent } from '$lib/components/sections/validierung/open-problems.content.js';
-import { heroContent } from '$lib/components/sections/home/hero.content.js';
-import { linkFor } from '$lib/i18n/link.js';
-import { folioSlug } from '$lib/eva-utils.js';
+import { getStats, resolveOpenProblem, STATS, FOLIO_PAGES, FOLIO_SECTIONS } from '#lib';
+import { MODELS, MODEL_COUNT, TEST_COUNT, PREREGISTERED_COUNT } from '#lib/components/sections/validierung/model-comparison.data.js';
+import { MANUSCRIPT_PROBLEMS } from '#lib/components/sections/validierung/open-problems.data.js';
+import { openProblemsContent } from '#lib/components/sections/validierung/open-problems.content.js';
+import { heroContent } from '#lib/components/sections/home/hero.content.js';
+import { linkFor } from '#lib/i18n/link.js';
+import { folioSlug } from '#lib/eva-utils.js';
 
 const M = {
 	title: { en: '# Voynich Manuscript Research Framework', de: '# Voynich Manuscript Research Framework' },
@@ -65,7 +65,7 @@ export function GET({ url }) {
 	const hapaxShare = Number(MODELS[0].values.hapax).toLocaleString(locale, { minimumFractionDigits: 3 });
 	/** @type {Record<string, string>} */
 	const severity = openProblemsContent(locale).severityShort;
-	/** @param {import('$lib/components/sections/validierung/open-problems.data.js').OpenProblem[]} problems */
+	/** @param {import('#lib/components/sections/validierung/open-problems.data.js').OpenProblem[]} problems */
 	const problemLines = (problems) => problems.map((op) => resolveOpenProblem(op, locale))
 		.map((p) => `- ${p.title} (${severity[p.severity] ?? p.severity}): ${p.problem}`);
 

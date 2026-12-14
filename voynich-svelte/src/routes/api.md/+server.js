@@ -1,7 +1,7 @@
-import { STATS, getStats } from '$lib';
-import { resolveApiData } from '$lib/components/sections/api/api.data.js';
-import { t } from '$lib/i18n/messages.js';
-import { linkFor } from '$lib/i18n/link.js';
+import { STATS, getStats } from '#lib';
+import { resolveApiData } from '#lib/components/sections/api/api.data.js';
+import { t } from '#lib/i18n/messages.js';
+import { linkFor } from '#lib/i18n/link.js';
 
 /**
  * @param {string} html

@@ -1,12 +1,12 @@
 <script>
-	import { RULES } from '$lib/components/sections/archive/model.js';
-	import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
-	import Button from '$lib/components/Button.svelte';
-	import ChipsSection from '$lib/components/ChipsSection.svelte';
+	import { RULES } from '#lib/components/sections/archive/model.js';
+	import { MODEL_STATS } from '#lib/components/sections/archive/model-stats.js';
+	import Button from '#lib/components/Button.svelte';
+	import ChipsSection from '#lib/components/ChipsSection.svelte';
 	import RuleCard from './RuleCard.svelte';
 	import { grammarRulesContent } from './grammar-rules.content.js';
 	import { CORPUS_CHIPS } from './grammar.meta.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	const C = $derived(grammarRulesContent(getLocale()));
 

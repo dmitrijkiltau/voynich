@@ -1,14 +1,14 @@
 <script>
 	import { MANUSCRIPT_PROBLEMS, ARCHIVED_PROBLEMS } from './open-problems.data.js';
-	import { resolveOpenProblem } from '$lib/index.js';
-	import Section from '$lib/components/Section.svelte';
-	import InfoCard from '$lib/components/InfoCard.svelte';
+	import { resolveOpenProblem } from '#lib/index.js';
+	import Section from '#lib/components/Section.svelte';
+	import InfoCard from '#lib/components/InfoCard.svelte';
 	import ProblemMatrix from './ProblemMatrix.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
 	import ProblemFindings from './ProblemFindings.svelte';
 	import { slide } from 'svelte/transition';
 	import { openProblemsContent } from './open-problems.content.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * `scope` picks the list: findings about the manuscript (validation page) or

@@ -927,7 +927,7 @@ export const ARCHIVED_PROBLEMS = OPEN_PROBLEMS.filter((p) => p.scope === 'hebrew
 
 /**
  * Title and problem in the requested locale (findings, open questions and method
- * are resolved by resolveOpenProblem in $lib).
+ * are resolved by resolveOpenProblem in #lib).
  * @param {OpenProblem} p
  * @param {'en'|'de'} locale
  * @returns {OpenProblem}

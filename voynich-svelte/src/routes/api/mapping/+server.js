@@ -1,5 +1,4 @@
-import { json } from '@sveltejs/kit';
-import { MAPPING, PREFIXES } from '$lib/components/sections/archive/model.js';
+import { MAPPING, PREFIXES } from '#lib/components/sections/archive/model.js';
 import { version } from '../../../../package.json';
 
 const ALEF_BET = [...'אבגדהוזחטיכלמנסעפצקרשת'];
@@ -45,7 +44,7 @@ export function GET({ url }) {
 	if (group) {
 		mapping = MAPPING.filter((/** @type {{ group?: string }} */ m) => m.group === group);
 	}
-	return json({ version, status: STATUS, mapping, prefixes: PREFIXES }, {
+	return Response.json({ version, status: STATUS, mapping, prefixes: PREFIXES }, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }

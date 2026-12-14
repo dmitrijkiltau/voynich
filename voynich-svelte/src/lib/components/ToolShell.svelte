@@ -1,7 +1,7 @@
 <script>
-  import PageFooter from '$lib/components/PageFooter.svelte';
-  import ArchiveNav from '$lib/components/ArchiveNav.svelte';
-  import ArchiveNotice from '$lib/components/ArchiveNotice.svelte';
+  import PageFooter from '#lib/components/PageFooter.svelte';
+  import ArchiveNav from '#lib/components/ArchiveNav.svelte';
+  import ArchiveNotice from '#lib/components/ArchiveNotice.svelte';
 
   /**
    * Full-viewport shell for app-like pages (translator, folio register): a

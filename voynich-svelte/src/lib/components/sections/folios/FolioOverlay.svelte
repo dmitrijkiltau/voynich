@@ -1,5 +1,5 @@
 <script>
-  import Popover from '$lib/components/Popover.svelte';
+  import Popover from '#lib/components/Popover.svelte';
 
   /**
    * Marker on the folio scan. Positioned in image space (rem) inside the

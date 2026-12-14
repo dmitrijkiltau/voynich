@@ -1,5 +1,5 @@
 <script>
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * Closed disclosure for what a reader needs only to judge a result (styled in

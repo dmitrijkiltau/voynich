@@ -5,15 +5,15 @@
 	import { backtestLevel, THRESHOLDS } from './validation.data.js';
 	import { releaseBacktestNull } from './protocol.cache.js';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import StatCard from '$lib/components/StatCard.svelte';
-	import Eva from '$lib/components/Eva.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import StatCard from '#lib/components/StatCard.svelte';
+	import Eva from '#lib/components/Eva.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
 	import PredictionGrid from './PredictionGrid.svelte';
 	import { backtestContent } from './backtest.content.js';
-  import { archivedFolioPath } from '$lib/eva-utils.js';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+  import { archivedFolioPath } from '#lib/eva-utils.js';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();

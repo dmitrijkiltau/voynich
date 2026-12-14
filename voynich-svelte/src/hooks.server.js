@@ -1,5 +1,5 @@
-import { linkFor, isDePath } from '$lib/i18n/link.js';
-import { LOCALE_COOKIE, resolveLocale } from '$lib/i18n/persistence.js';
+import { linkFor, isDePath } from '#lib/i18n/link.js';
+import { LOCALE_COOKIE, resolveLocale } from '#lib/i18n/persistence.js';
 
 /**
  * @param {string} header Raw Cookie header.

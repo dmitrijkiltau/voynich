@@ -1,5 +1,5 @@
-import { linkFor } from '$lib/i18n/link.js';
-import { MODELS, MODEL_COUNT as MODELS_N, TEST_COUNT as TESTS_N, PREREGISTERED_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
+import { linkFor } from '#lib/i18n/link.js';
+import { MODELS, MODEL_COUNT as MODELS_N, TEST_COUNT as TESTS_N, PREREGISTERED_COUNT } from '#lib/components/sections/validierung/model-comparison.data.js';
 
 const MODEL_COUNT = String(MODELS_N);
 const TEST_COUNT = String(TESTS_N);
@@ -7,7 +7,7 @@ const PREREGISTERED = PREREGISTERED_COUNT;
 const HAPAX = /** @type {number} */ (MODELS[0].values.hapax);
 
 /**
- * @typedef {typeof import('$lib').STATS} Stats
+ * @typedef {typeof import('#lib').STATS} Stats
  * @typedef {Object} Kpi
  * @property {string} href
  * @property {string | ((s: Stats) => string)} value

@@ -1,5 +1,5 @@
 <script>
-  import ArchiveDocumentPage from '$lib/components/pages/ArchiveDocumentPage.svelte';
+  import ArchiveDocumentPage from '#lib/components/pages/ArchiveDocumentPage.svelte';
 
   let { data } = $props();
 </script>

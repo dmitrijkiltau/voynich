@@ -1,14 +1,14 @@
 <script>
-	import { isConf5, toStars, starRating } from '$lib';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import Eva from '$lib/components/Eva.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
+	import { isConf5, toStars, starRating } from '#lib';
+	import InfoCard from '#lib/components/InfoCard.svelte';
+	import Eva from '#lib/components/Eva.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
 	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from './grammar.data.js';
 	import { GRAMMAR_DETAIL } from './grammar-detail.data.js';
 	import { GRAMMAR_CONTENT as C } from './grammar.content.js';
 	import { linkifyRules } from './rule-links.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	/** @type {{ id: 'prefix' | 'suffix' | 'schemata', label: string, count: number }[]} */
 	const TABS = [

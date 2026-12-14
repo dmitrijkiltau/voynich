@@ -1,8 +1,8 @@
 <script>
   import { untrack } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
-  import Button from '$lib/components/Button.svelte';
-  import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+  import Button from '#lib/components/Button.svelte';
+  import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
   import BifolioFace from './BifolioFace.svelte';
   import { bifolioContent } from './bifolio.content.js';
   import { pageSides, sidePages } from './bifolio.data.js';

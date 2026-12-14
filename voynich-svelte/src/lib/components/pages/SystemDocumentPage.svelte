@@ -1,7 +1,7 @@
 <script>
-  import DocumentShell from '$lib/components/DocumentShell.svelte';
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import { docChrome } from '$lib/components/sections/decipherment/doc.chrome.js';
+  import DocumentShell from '#lib/components/DocumentShell.svelte';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import { docChrome } from '#lib/components/sections/decipherment/doc.chrome.js';
 
   /**
    * @type {{ data: {

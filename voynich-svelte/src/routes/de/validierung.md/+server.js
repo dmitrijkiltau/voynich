@@ -1,4 +1,4 @@
-import { generateValidationMarkdown } from '$lib/markdown-export.js';
+import { generateValidationMarkdown } from '#lib/markdown-export.js';
 
 export function GET() {
 	const md = generateValidationMarkdown('de');

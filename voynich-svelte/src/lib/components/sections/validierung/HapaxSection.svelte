@@ -1,12 +1,12 @@
 <script>
 	import { onMount } from 'svelte';
-	import Section from '$lib/components/Section.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import VoynichWord from '$lib/components/VoynichWord.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Chip from '#lib/components/Chip.svelte';
+	import VoynichWord from '#lib/components/VoynichWord.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import DotPlot from './DotPlot.svelte';
@@ -15,8 +15,8 @@
 	import { CORPUS_COLORS } from './validation.data.js';
 	import { analyzeHapax, hapaxRows, nearestOfHapax, hapaxPositionRows, hapaxFormRows, hapaxVerdictParts } from './hapax.utils.js';
 	import { hapaxContent } from './hapax.content.js';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-	import { folioSlug } from '$lib/eva-utils.js';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+	import { folioSlug } from '#lib/eva-utils.js';
 
 	const locale = $derived(getLocale());
 	const C = $derived(hapaxContent(locale));

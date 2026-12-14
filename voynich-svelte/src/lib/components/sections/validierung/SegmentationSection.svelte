@@ -1,16 +1,16 @@
 <script>
 	import { onMount } from 'svelte';
-	import Section from '$lib/components/Section.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import Chip from '#lib/components/Chip.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
 	import RunControls from './RunControls.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
 	import PositionBars from './PositionBars.svelte';
-	import { TOKEN_INDEX } from '$lib/token-index.js';
+	import { TOKEN_INDEX } from '#lib/token-index.js';
 	import {
 		wordCountsFromTokenIndex, trainBPE, buildAffixCandidates,
 		salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
@@ -19,7 +19,7 @@
 	import { segmentationContent } from './segmentation.content.js';
 	import { getControlCandidates, corpusTokenCount } from './segmentation.cache.js';
   import { SvelteSet } from 'svelte/reactivity';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
 	import { THRESHOLDS, zoneLevel } from './validation.data.js';
 
 	/**

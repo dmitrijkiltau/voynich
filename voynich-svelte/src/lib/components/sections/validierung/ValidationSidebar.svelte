@@ -1,5 +1,5 @@
 <script>
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 
 	/** @typedef {{ level: 'pass'|'warn'|'fail'|'neutral'|'pending', label: string }} ValidationStatus */
 

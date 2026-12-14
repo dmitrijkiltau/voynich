@@ -1,8 +1,8 @@
-import { STATS, getStats } from '$lib/index.js';
-import { generateFindingsMarkdown } from '$lib/markdown-export.js';
-import { findingsContent } from '$lib/components/sections/decipherment/system-findings.content.js';
-import { renderMarkdown } from '$lib/render-markdown.js';
-import { localeFromPath } from '$lib/i18n/link.js';
+import { STATS, getStats } from '#lib/index.js';
+import { generateFindingsMarkdown } from '#lib/markdown-export.js';
+import { findingsContent } from '#lib/components/sections/decipherment/system-findings.content.js';
+import { renderMarkdown } from '#lib/render-markdown.js';
+import { localeFromPath } from '#lib/i18n/link.js';
 
 /**
  * System document page loader, shared by /decipherment-system and

@@ -1,10 +1,9 @@
-import { json } from '@sveltejs/kit';
-import { FOLIO_LANG } from '$lib/folio-index.js';
-import { createRng, generateWord } from '$lib/components/sections/validierung/random-text.utils.js';
-import { FIT_MAX_RANK, zipfStats } from '$lib/components/sections/validierung/zipf.utils.js';
-import { ZIPF_REFERENCE, SOURCE_KEYS } from '$lib/components/sections/validierung/zipf.data.js';
-import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
-import { corpusView } from '$lib/corpus.js';
+import { FOLIO_LANG } from '#lib/folio-index.js';
+import { createRng, generateWord } from '#lib/components/sections/validierung/random-text.utils.js';
+import { FIT_MAX_RANK, zipfStats } from '#lib/components/sections/validierung/zipf.utils.js';
+import { ZIPF_REFERENCE, SOURCE_KEYS } from '#lib/components/sections/validierung/zipf.data.js';
+import { corpusSources } from '#lib/components/sections/validierung/corpora.data.js';
+import { corpusView } from '#lib/corpus.js';
 import { version } from '../../../../package.json';
 
 /** Number of most frequent words returned per Voynich series (hover labels). */
@@ -68,12 +67,12 @@ function controlSeries(seed) {
 export function GET({ url }) {
 	const seed = parseInt(url.searchParams.get('seed') ?? '1', 10);
 	if (!Number.isFinite(seed)) {
-		return json({ error: 'seed must be an integer.' }, {
+		return Response.json({ error: 'seed must be an integer.' }, {
 			status: 400, headers: { 'Access-Control-Allow-Origin': '*' },
 		});
 	}
 
-	return json({
+	return Response.json({
 		version,
 		params: { seed },
 		meta: { fitMaxRank: FIT_MAX_RANK, matchSeed: MATCH_SEED },

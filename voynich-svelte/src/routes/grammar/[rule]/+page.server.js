@@ -1,1 +1,1 @@
-export { load } from '$lib/server/rule-page.load.js';
+export { load } from '#lib/server/rule-page.load.js';

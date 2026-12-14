@@ -1,10 +1,10 @@
 /**
  * Markdown exports of the archived Hebrew reading model: its system document and its
  * validation protocols. Documentation only, not evidence. The exports about the
- * manuscript live in $lib/markdown-export.js.
+ * manuscript live in #lib/markdown-export.js.
  */
-import { MAPPING, PREFIXES, RULES, LEXICON, RETIRED_RULES } from '$lib/components/sections/archive/model.js';
-import { MODEL_STATS, getModelStats, resolveModelProblem } from '$lib/components/sections/archive/model-stats.js';
+import { MAPPING, PREFIXES, RULES, LEXICON, RETIRED_RULES } from '#lib/components/sections/archive/model.js';
+import { MODEL_STATS, getModelStats, resolveModelProblem } from '#lib/components/sections/archive/model-stats.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '../grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS, localizedTest } from '../validierung/backtest.data.js';
 import { runChecks, deriveCheckCorpus, deriveBacktestStats } from '../validierung/backtest.runner.js';
@@ -24,9 +24,9 @@ import { summaryContent } from './summary.content.js';
 import { methodologyContent } from '../methodology/methodology.content.js';
 import { referencesContent } from './references.content.js';
 import { wordClassesContent } from '../methodology/word-classes.content.js';
-import { pick } from '$lib/i18n/messages.js';
-import { _gibberish, _gibberishControls, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _allLexEntries, _positionProfile } from '$lib/mapping-data.js';
-import { stripHtml, tbl, problemEntries } from '$lib/markdown-utils.js';
+import { pick } from '#lib/i18n/messages.js';
+import { _gibberish, _gibberishControls, _numI, _numII, _pctI, _pctII, _totalFp, _ragDe, _allLexEntries, _positionProfile } from '#lib/mapping-data.js';
+import { stripHtml, tbl, problemEntries } from '#lib/markdown-utils.js';
 import { archiveDocChrome } from './archive-doc.chrome.js';
 
 // The same seeded CUT run as the validation overview and the check's first run.

@@ -1,14 +1,14 @@
 <script>
-	import Section from '$lib/components/Section.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import Chip from '#lib/components/Chip.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
 	import RunControls from './RunControls.svelte';
 	import { corpusLines, edgeStatsFromLines, runEdgeCheck, edgeCandidateSummary, shuffledEdgeStats, edgeCounts } from './edge-check.utils.js';
 	import { edgeCheckContent } from './edge-check.content.js';
-	import { createRng } from '$lib/components/sections/validierung/random-text.utils.js';
+	import { createRng } from '#lib/components/sections/validierung/random-text.utils.js';
 	import { RELEASE_RUN } from './validation.data.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();

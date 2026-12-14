@@ -1,5 +1,5 @@
 <script>
-	import Button from '$lib/components/Button.svelte';
+	import Button from '#lib/components/Button.svelte';
 
 	/**
 	 * Parameter row of a client-side check: numeric inputs, an optional seed

@@ -1,7 +1,7 @@
 <script>
   import Popover from './Popover.svelte';
   import LexiconButton from './LexiconButton.svelte';
-  import { link, tt } from '$lib/i18n/locale.svelte.js';
+  import { link, tt } from '#lib/i18n/locale.svelte.js';
 
   /**
    * @type {{

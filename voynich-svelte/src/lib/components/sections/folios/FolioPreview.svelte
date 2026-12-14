@@ -1,11 +1,11 @@
 <script>
-  import { folioSlug } from '$lib/eva-utils.js';
+  import { folioSlug } from '#lib/eva-utils.js';
   import { folioImageName } from './folio.data.js';
   import { getFolioPageData, REGISTER_LABEL } from './folio-register.data.js';
   import { folioDetailContent } from './folio-detail.content.js';
-  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-  import { pick } from '$lib/i18n/messages.js';
-  import { STAR_COUNT } from '$lib/star-utils.js';
+  import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+  import { pick } from '#lib/i18n/messages.js';
+  import { STAR_COUNT } from '#lib/star-utils.js';
 
   const GAP = 8;
   const VIEWPORT_MARGIN = 8;

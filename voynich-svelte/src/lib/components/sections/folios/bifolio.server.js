@@ -1,4 +1,4 @@
-import { deriveStatus, folioSlug } from '$lib/eva-utils.js';
+import { deriveStatus, folioSlug } from '#lib/eva-utils.js';
 import { sidePages } from './bifolio.data.js';
 import { FOLIO_PAGES, LACUNA } from './folio.data.js';
 import { getFolioData } from './folio.markdown.js';

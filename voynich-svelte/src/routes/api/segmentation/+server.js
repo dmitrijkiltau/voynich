@@ -1,16 +1,15 @@
-import { json } from '@sveltejs/kit';
 import {
 	salientForms, buildStemProfiles, filterSuffixDominantStems, clusterStems,
-} from '$lib/components/sections/validierung/segmentation.utils.js';
-import { wordCounts, boundaryTags, getSegmentationCandidates, getNormalizedWordCounts } from '$lib/components/sections/validierung/segmentation.cache.js';
+} from '#lib/components/sections/validierung/segmentation.utils.js';
+import { wordCounts, boundaryTags, getSegmentationCandidates, getNormalizedWordCounts } from '#lib/components/sections/validierung/segmentation.cache.js';
 import { version } from '../../../../package.json';
 
 const MIN_MERGES = 10;
 const MAX_MERGES = 2000;
 const DEFAULT_MERGES = 250;
 
-/** @param {import('$lib/components/sections/validierung/segmentation.utils.js').AffixCandidate} a
- *  @param {import('$lib/components/sections/validierung/segmentation.utils.js').AffixCandidate} b */
+/** @param {import('#lib/components/sections/validierung/segmentation.utils.js').AffixCandidate} a
+ *  @param {import('#lib/components/sections/validierung/segmentation.utils.js').AffixCandidate} b */
 function sortByBranching(a, b) {
 	return b.branchingFactor - a.branchingFactor || b.support - a.support;
 }
@@ -25,7 +24,7 @@ function parseParams(url) {
 	if (numMergesParam !== null) {
 		numMerges = parseInt(numMergesParam, 10);
 		if (isNaN(numMerges) || numMerges < MIN_MERGES || numMerges > MAX_MERGES) {
-			return json(
+			return Response.json(
 				{ error: `numMerges must be between ${MIN_MERGES} and ${MAX_MERGES}` },
 				{ status: 400 },
 			);
@@ -62,7 +61,7 @@ export async function GET({ url }) {
 	// on request (?archive=1).
 	let comparison;
 	if (url.searchParams.get('archive') === '1') {
-		const { compareToGrammar } = await import('$lib/components/sections/archive/segmentation-grammar.js');
+		const { compareToGrammar } = await import('#lib/components/sections/archive/segmentation-grammar.js');
 		const cmp = compareToGrammar(candidates, { minBranchingFactor, minSupport });
 		comparison = {
 			matchRate: cmp.matchRate,
@@ -86,7 +85,7 @@ export async function GET({ url }) {
 		: { stemProfiles: rawProfiles, suffixCandidates: /** @type {string[]} */ ([]) };
 	const clusters = clusterStems(stemProfiles, { minSimilarity, minStemSupport });
 
-	return json({
+	return Response.json({
 		version,
 		meta: {
 			numMerges, minBranchingFactor, minSupport, minSimilarity, minStemSupport,

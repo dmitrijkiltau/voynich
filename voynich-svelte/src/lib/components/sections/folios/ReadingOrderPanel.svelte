@@ -1,7 +1,7 @@
 <script>
-  import Button from '$lib/components/Button.svelte';
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import { pick } from '$lib/i18n/messages.js';
+  import Button from '#lib/components/Button.svelte';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import { pick } from '#lib/i18n/messages.js';
   import { bifolioContent } from './bifolio.content.js';
   import { READING_DIRECTION, READING_SOURCES } from './reading-order.data.js';
 

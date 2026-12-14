@@ -1,11 +1,11 @@
 <script>
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import LineChart from './LineChart.svelte';
 	import { CORPUS_COLORS, formatFigure } from './validation.data.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 	import { wordLengthContent } from './word-length.content.js';
 	import {
 		DIST_STATS,

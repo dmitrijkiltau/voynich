@@ -1,12 +1,12 @@
 <script>
 	import { CLASSES } from './word-classes.data.js';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import Eva from '$lib/components/Eva.svelte';
-	import RuleButton from '$lib/components/RuleButton.svelte';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import InfoCard from '#lib/components/InfoCard.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import Eva from '#lib/components/Eva.svelte';
+	import RuleButton from '#lib/components/RuleButton.svelte';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 	import { wordClassesContent } from './word-classes.content.js';
-	import { LEXICON } from '$lib/components/sections/archive/model.js';
+	import { LEXICON } from '#lib/components/sections/archive/model.js';
 
 	const C = $derived(wordClassesContent(getLocale()));
 

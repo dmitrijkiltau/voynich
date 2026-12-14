@@ -1,13 +1,13 @@
 <script>
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
 	import StaticReferenceSection from './StaticReferenceSection.svelte';
 	import { slotGrammarContent } from './slot-grammar.content.js';
 	import { GLYPH_POSITIONS, MI_STRATA, RESTRICTIVENESS, SOURCE_KEYS } from './slot-grammar.data.js';
 	import PositionBars from './PositionBars.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import { CORPUS_COLORS, formatFigure } from './validation.data.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	const locale = $derived(getLocale());
 	const C = $derived(slotGrammarContent(locale));

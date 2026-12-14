@@ -1,12 +1,12 @@
 <script>
   import { goto } from '$app/navigation';
-  import { getStats, pageFooterSubtitle } from '$lib';
-  import { FOOTER_CONTENT as C } from '$lib/components/footer.content.js';
-  import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
-  import { pick } from '$lib/i18n/messages.js';
-  import Button from '$lib/components/Button.svelte';
+  import { getStats, pageFooterSubtitle } from '#lib';
+  import { FOOTER_CONTENT as C } from '#lib/components/footer.content.js';
+  import { getLocale, tt, link } from '#lib/i18n/locale.svelte.js';
+  import { pick } from '#lib/i18n/messages.js';
+  import Button from '#lib/components/Button.svelte';
   import { page } from '$app/state';
-  import { isArchivedPath } from '$lib/components/nav.data.js';
+  import { isArchivedPath } from '#lib/components/nav.data.js';
 
   let { subtitle = '', disclaimer = '' } = $props();
 

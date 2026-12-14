@@ -1,13 +1,13 @@
 <script>
-	import { getModelStats } from '$lib/components/sections/archive/model-stats.js';
+	import { getModelStats } from '#lib/components/sections/archive/model-stats.js';
 	import { page } from '$app/state';
-	import { pageTitle } from '$lib';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-	import ToolShell from '$lib/components/ToolShell.svelte';
-	import LexiconBrowserSection from '$lib/components/sections/lexicon/LexiconBrowserSection.svelte';
-	import FrequencySection from '$lib/components/sections/lexicon/FrequencySection.svelte';
-	import PositionProfileSection from '$lib/components/sections/lexicon/PositionProfileSection.svelte';
-	import { lexiconContent } from '$lib/components/sections/lexicon/lexicon.content.js';
+	import { pageTitle } from '#lib';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+	import ToolShell from '#lib/components/ToolShell.svelte';
+	import LexiconBrowserSection from '#lib/components/sections/lexicon/LexiconBrowserSection.svelte';
+	import FrequencySection from '#lib/components/sections/lexicon/FrequencySection.svelte';
+	import PositionProfileSection from '#lib/components/sections/lexicon/PositionProfileSection.svelte';
+	import { lexiconContent } from '#lib/components/sections/lexicon/lexicon.content.js';
 
 	const S = $derived(getModelStats(getLocale()));
 	const C = $derived(lexiconContent(getLocale()));

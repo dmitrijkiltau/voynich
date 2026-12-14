@@ -1,7 +1,7 @@
 <script>
-  import { MAPPING } from '$lib/components/sections/archive/model.js';
-  import InfoCard from '$lib/components/InfoCard.svelte';
-  import Section from '$lib/components/Section.svelte';
+  import { MAPPING } from '#lib/components/sections/archive/model.js';
+  import InfoCard from '#lib/components/InfoCard.svelte';
+  import Section from '#lib/components/Section.svelte';
   import MappingGrid from './MappingGrid.svelte';
   import { MAPPING_CONTENT as C } from './mapping.content.js';
 </script>

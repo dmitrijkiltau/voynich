@@ -1,12 +1,12 @@
 <script>
-	import { pageKicker, pageTitle } from '$lib';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import { resolveModelProblem } from '$lib/components/sections/archive/model-stats.js';
-	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
-	import { archiveContent } from '$lib/components/sections/archive/archive.content.js';
+	import { pageKicker, pageTitle } from '#lib';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import PageShell from '#lib/components/PageShell.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import InfoCard from '#lib/components/InfoCard.svelte';
+	import { resolveModelProblem } from '#lib/components/sections/archive/model-stats.js';
+	import OpenProblemsSection from '#lib/components/sections/validierung/OpenProblemsSection.svelte';
+	import { archiveContent } from '#lib/components/sections/archive/archive.content.js';
 
 	const C = $derived(archiveContent(getLocale()));
 </script>

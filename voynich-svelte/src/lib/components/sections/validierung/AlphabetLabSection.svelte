@@ -1,16 +1,16 @@
 <script>
 	import { onMount } from 'svelte';
-	import Section from '$lib/components/Section.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import VoynichWord from '$lib/components/VoynichWord.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import VoynichWord from '#lib/components/VoynichWord.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import { alphabetLabContent } from './alphabet-lab.content.js';
 	import { applyReading, lociByFolio, makeReader, markovGenerator, measureWords, parseSettings, presetRules } from './alphabet-lab.utils.js';
 	import { createRng } from './random-text.utils.js';
 	import { ENTROPY_STATS } from './entropy.data.js';
 	import { CORPUS_COLORS, RELEASE_RUN } from './validation.data.js';
-	import { corpusView } from '$lib/corpus.js';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+	import { corpusView } from '#lib/corpus.js';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
 
 	const locale = $derived(getLocale());
 	const C = $derived(alphabetLabContent(locale));

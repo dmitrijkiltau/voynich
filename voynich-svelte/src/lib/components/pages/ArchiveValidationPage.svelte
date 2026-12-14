@@ -1,18 +1,18 @@
 <script>
 	import ValidationPage from './ValidationPage.svelte';
-	import BacktestSection from '$lib/components/sections/validierung/BacktestSection.svelte';
-	import CutSection from '$lib/components/sections/validierung/CutSection.svelte';
-	import GibberishSection from '$lib/components/sections/validierung/GibberishSection.svelte';
-	import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
-	import { THRESHOLDS, backtestLevel, zoneLevel } from '$lib/components/sections/validierung/validation.data.js';
-	import { op5Verdict } from '$lib/components/sections/validierung/cut.utils.js';
-	import { releaseCut, releaseGibberish, gibberishHeadlineRate } from '$lib/components/sections/validierung/protocol.cache.js';
-	import { LEXICON } from '$lib/components/sections/archive/model.js';
-	import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
-	import { compareToGrammar, getDefaultGrammarComparison } from '$lib/components/sections/archive/segmentation-grammar.js';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import BacktestSection from '#lib/components/sections/validierung/BacktestSection.svelte';
+	import CutSection from '#lib/components/sections/validierung/CutSection.svelte';
+	import GibberishSection from '#lib/components/sections/validierung/GibberishSection.svelte';
+	import SegmentationSection from '#lib/components/sections/validierung/SegmentationSection.svelte';
+	import { THRESHOLDS, backtestLevel, zoneLevel } from '#lib/components/sections/validierung/validation.data.js';
+	import { op5Verdict } from '#lib/components/sections/validierung/cut.utils.js';
+	import { releaseCut, releaseGibberish, gibberishHeadlineRate } from '#lib/components/sections/validierung/protocol.cache.js';
+	import { LEXICON } from '#lib/components/sections/archive/model.js';
+	import { MODEL_STATS } from '#lib/components/sections/archive/model-stats.js';
+	import { compareToGrammar, getDefaultGrammarComparison } from '#lib/components/sections/archive/segmentation-grammar.js';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 
-	/** @typedef {import('$lib/components/sections/validierung/validation.data.js').ValidationStatus} ValidationStatus */
+	/** @typedef {import('#lib/components/sections/validierung/validation.data.js').ValidationStatus} ValidationStatus */
 
 	/** @param {'pass'|'warn'|'fail'} level */
 	const verdict = (level) => ({ level, label: tt(`val.status.${level}`) });

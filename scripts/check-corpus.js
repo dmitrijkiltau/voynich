@@ -135,7 +135,7 @@ for (const file of walk(SRC, (n) => /\.(js|svelte)$/.test(n))) {
   // Code only: a comment naming a helper is no second base.
   const text = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   for (const { re, what } of APP_PATTERNS) {
-    if (re.test(text)) errors.push(`src/${rel} ${what}: read CORPUS or corpusView() from $lib/corpus.js`);
+    if (re.test(text)) errors.push(`src/${rel} ${what}: read CORPUS or corpusView() from #lib/corpus.js`);
   }
 }
 

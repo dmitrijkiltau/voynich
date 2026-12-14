@@ -2,13 +2,13 @@
 	import '../app.css';
 	import { browser } from '$app/env';
 	import { page } from '$app/state';
-	import CommandPalette from '$lib/components/CommandPalette.svelte';
-	import ContextPanel from '$lib/components/ContextPanel.svelte';
-	import CookieConsent from '$lib/components/CookieConsent.svelte';
-	import LandingHeader from '$lib/components/LandingHeader.svelte';
-	import SeoLinks from '$lib/components/SeoLinks.svelte';
-	import { setLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import { canonicalize } from '$lib/i18n/link.js';
+	import CommandPalette from '#lib/components/CommandPalette.svelte';
+	import ContextPanel from '#lib/components/ContextPanel.svelte';
+	import CookieConsent from '#lib/components/CookieConsent.svelte';
+	import LandingHeader from '#lib/components/LandingHeader.svelte';
+	import SeoLinks from '#lib/components/SeoLinks.svelte';
+	import { setLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import { canonicalize } from '#lib/i18n/link.js';
 
 	let { data, children } = $props();
 

@@ -1,7 +1,7 @@
 <script>
 	import { page } from '$app/state';
-	import { linkFor } from '$lib/i18n/link.js';
-	import { isArchivedPath } from '$lib/components/nav.data.js';
+	import { linkFor } from '#lib/i18n/link.js';
+	import { isArchivedPath } from '#lib/components/nav.data.js';
 
 	const canonical = $derived.by(() => {
 		const u = page.url;

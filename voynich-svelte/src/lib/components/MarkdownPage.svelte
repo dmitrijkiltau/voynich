@@ -1,8 +1,8 @@
 <script>
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { tt } from '$lib/i18n/locale.svelte.js';
-	import Button from '$lib/components/Button.svelte';
+	import { tt } from '#lib/i18n/locale.svelte.js';
+	import Button from '#lib/components/Button.svelte';
 
 	/** @type {{ html: string, headings: Array<{depth: number, text: string, id: string}>, title: string, subtitle?: string, mdUrl: string }} */
 	let { html, headings, title, subtitle = '', mdUrl } = $props();

@@ -1,10 +1,10 @@
 <script>
-	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '$lib/components/sections/grammar/grammar.data.js';
-	import { STEM_WORDS } from '$lib/components/sections/archive/model.js';
+	import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES } from '#lib/components/sections/grammar/grammar.data.js';
+	import { STEM_WORDS } from '#lib/components/sections/archive/model.js';
 	import { morphologyBuilderContent } from './morphology-builder.content.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
-	import Popover from '$lib/components/Popover.svelte';
-	import Section from '$lib/components/Section.svelte';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
+	import Popover from '#lib/components/Popover.svelte';
+	import Section from '#lib/components/Section.svelte';
 
 	// ── Slot state ─────────────────────────────────────────────────────────────
 	let shell1   = $state('d-');

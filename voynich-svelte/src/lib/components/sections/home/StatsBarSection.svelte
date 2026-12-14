@@ -1,8 +1,8 @@
 <script>
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import { STATS } from '$lib';
-  import StatGrid from '$lib/components/StatGrid.svelte';
-  import Section from '$lib/components/Section.svelte';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import { STATS } from '#lib';
+  import StatGrid from '#lib/components/StatGrid.svelte';
+  import Section from '#lib/components/Section.svelte';
   import { statsBarContent } from './stats-bar.content.js';
 
   const C = $derived(statsBarContent(getLocale()));

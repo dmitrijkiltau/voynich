@@ -1,4 +1,4 @@
-import { localeFromPath } from '$lib/i18n/link.js';
+import { localeFromPath } from '#lib/i18n/link.js';
 
 /** @type {import('./$types').LayoutServerLoad} */
 export function load({ url }) {

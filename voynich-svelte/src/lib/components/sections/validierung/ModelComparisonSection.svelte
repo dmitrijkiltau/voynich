@@ -1,11 +1,11 @@
 <script>
-	import Section from '$lib/components/Section.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
 	import TestFigures from './TestFigures.svelte';
 	import { ENTITY_COLORS, metricFigure } from './test-figures.utils.js';
-	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, link } from '#lib/i18n/locale.svelte.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
 	import {
 		FAMILIES, METRICS, MODELS, READING_TESTS, READING_TEXTS, TEST_REGISTER, closestModel,

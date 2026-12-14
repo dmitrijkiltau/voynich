@@ -1,14 +1,13 @@
-import { json } from '@sveltejs/kit';
 import {
 	DIST_STATS,
 	WINDOW_CONCENTRATION,
 	LENGTH_HISTOGRAM,
 	BINOMIAL_FIT,
 	SOURCE_KEYS,
-} from '$lib/components/sections/validierung/word-length.data.js';
-import { corpusSources } from '$lib/components/sections/validierung/corpora.data.js';
-import { wordLengthContent } from '$lib/components/sections/validierung/word-length.content.js';
-import { apiLocale, LOCALE_ERROR } from '$lib/components/sections/api/api-locale.js';
+} from '#lib/components/sections/validierung/word-length.data.js';
+import { corpusSources } from '#lib/components/sections/validierung/corpora.data.js';
+import { wordLengthContent } from '#lib/components/sections/validierung/word-length.content.js';
+import { apiLocale, LOCALE_ERROR } from '#lib/components/sections/api/api-locale.js';
 import { version } from '../../../../package.json';
 
 const HEADERS = { 'Access-Control-Allow-Origin': '*' };
@@ -22,13 +21,13 @@ const HEADERS = { 'Access-Control-Allow-Origin': '*' };
  */
 export function GET({ url }) {
 	const locale = apiLocale(url);
-	if (!locale) return json(LOCALE_ERROR, { status: 400, headers: HEADERS });
+	if (!locale) return Response.json(LOCALE_ERROR, { status: 400, headers: HEADERS });
 	const C = wordLengthContent(locale);
 
 	/** @template {{ label: { de: string, en: string } }} T @param {T[]} rows */
 	const localized = (rows) => rows.map((r) => ({ ...r, label: r.label[locale] }));
 
-	return json(
+	return Response.json(
 		{
 			version,
 			locale,

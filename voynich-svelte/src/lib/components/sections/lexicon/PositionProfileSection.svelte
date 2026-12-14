@@ -1,8 +1,8 @@
 <script>
-	import Section from '$lib/components/Section.svelte';
+	import Section from '#lib/components/Section.svelte';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
-	import { link, tt } from '$lib/i18n/locale.svelte.js';
-	import { toVoynichFont } from '$lib/eva-utils.js';
+	import { link, tt } from '#lib/i18n/locale.svelte.js';
+	import { toVoynichFont } from '#lib/eva-utils.js';
 	import { RECORD_BY_EVA } from './lexicon-browser.utils.js';
 	import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, FREQUENCY_BANDS, frequencyBand } from './position-profile.utils.js';
 

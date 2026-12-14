@@ -3,7 +3,7 @@
  * CUT and gibberish figures. Loading it runs the seeded protocols, which takes seconds;
  * code that only needs the model's data imports model.js.
  */
-import { STATS, getStats, resolveOpenProblem } from '$lib';
+import { STATS, getStats, resolveOpenProblem } from '#lib';
 import { LEXICON, RULES } from './model.js';
 import { TESTED, STATS as BACKTEST_STATS } from '../validierung/backtest.data.js';
 import { deriveBacktestStats } from '../validierung/backtest.runner.js';

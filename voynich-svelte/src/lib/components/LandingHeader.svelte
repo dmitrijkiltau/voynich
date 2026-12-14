@@ -1,12 +1,12 @@
 <script>
 	import { page } from '$app/state';
-	import { getNavTree } from '$lib/components/nav.data.js';
-	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
-	import { sidebar } from '$lib/sidebar.svelte.js';
-	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import ValidationSidebar from '$lib/components/sections/validierung/ValidationSidebar.svelte';
-	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
+	import { getNavTree } from '#lib/components/nav.data.js';
+	import { getLocale, tt, link } from '#lib/i18n/locale.svelte.js';
+	import { sidebar } from '#lib/sidebar.svelte.js';
+	import LanguageSwitcher from '#lib/components/LanguageSwitcher.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import ValidationSidebar from '#lib/components/sections/validierung/ValidationSidebar.svelte';
+	import ApiSidebar from '#lib/components/sections/api/ApiSidebar.svelte';
 
 	let menuOpen = $state(false);
 

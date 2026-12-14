@@ -1,9 +1,9 @@
 <script>
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { getLocale, tt, setLocale } from '$lib/i18n/locale.svelte.js';
-	import { linkFor } from '$lib/i18n/link.js';
-	import { persistLocale } from '$lib/i18n/persistence.js';
+	import { getLocale, tt, setLocale } from '#lib/i18n/locale.svelte.js';
+	import { linkFor } from '#lib/i18n/link.js';
+	import { persistLocale } from '#lib/i18n/persistence.js';
 	import Button from './Button.svelte';
 
 	const other = $derived(getLocale() === 'en' ? 'de' : 'en');

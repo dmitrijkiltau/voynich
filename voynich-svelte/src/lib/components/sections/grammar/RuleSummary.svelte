@@ -1,16 +1,16 @@
 <script>
-	import { toStars } from '$lib';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-	import { RULE_CONTROL_RUN } from '$lib/components/sections/validierung/rule-controls.data.js';
+	import { toStars } from '#lib';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+	import { RULE_CONTROL_RUN } from '#lib/components/sections/validierung/rule-controls.data.js';
 	import { linkRuleRefs } from './grammar.meta.js';
-	import { RECORD_BY_EVA, RULE_BY_ID } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
+	import { RECORD_BY_EVA, RULE_BY_ID } from '#lib/components/sections/lexicon/lexicon-browser.utils.js';
 
 	/**
 	 * Dark-surface summary of one grammar rule for the rule page's sidebar:
 	 * identity, focus, key figures, diagnostic tokens and related rules.
 	 *
 	 * @type {{
-	 *   rule: { id: string, corpus: string | null, focus: string, confidenceStars: number, status: string, r43: boolean, folioCount: number, tokens: string[], control?: { stats: import('$lib/components/sections/validierung/rule-controls.data.js').ControlStat[], verdict: 'evidence' | 'against' | 'description' } | null },
+	 *   rule: { id: string, corpus: string | null, focus: string, confidenceStars: number, status: string, r43: boolean, folioCount: number, tokens: string[], control?: { stats: import('#lib/components/sections/validierung/rule-controls.data.js').ControlStat[], verdict: 'evidence' | 'against' | 'description' } | null },
 	 *   evidenceRowCount: number,
 	 *   citingCount: number,
 	 *   related: { id: string, focus: string, mentions: boolean, mentionedBy: boolean, tokens: string[] }[],

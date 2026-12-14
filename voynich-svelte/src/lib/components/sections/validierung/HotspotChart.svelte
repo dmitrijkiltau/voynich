@@ -1,5 +1,5 @@
 <script>
-	import { link } from '$lib/i18n/locale.svelte.js';
+	import { link } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * Horizontal bars counting grammar rules in a CUT protocol (hotspots of the

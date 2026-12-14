@@ -1,18 +1,18 @@
 <script>
 	import { onMount } from 'svelte';
-	import { STATS, toStars } from '$lib';
-	import { LEXICON } from '$lib/components/sections/archive/model.js';
-	import { freshSeed } from '$lib/components/sections/validierung/random-text.utils.js';
+	import { STATS, toStars } from '#lib';
+	import { LEXICON } from '#lib/components/sections/archive/model.js';
+	import { freshSeed } from '#lib/components/sections/validierung/random-text.utils.js';
 	import { op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from './cut.utils.js';
 	import { computeRuleCoverage } from './cut-generative.utils.js';
 	import { SEQUENTIAL_FORMALIZED_RULES } from './cut-sequential.utils.js';
 	import { RULES } from '../grammar/grammar-rules.data.js';
-	import Section from '$lib/components/Section.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import StatCard from '$lib/components/StatCard.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import Tabs from '$lib/components/Tabs.svelte';
-	import TabPanel from '$lib/components/TabPanel.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
+	import StatCard from '#lib/components/StatCard.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Tabs from '#lib/components/Tabs.svelte';
+	import TabPanel from '#lib/components/TabPanel.svelte';
 	import CutPhaseCard from './CutPhaseCard.svelte';
 	import HotspotChart from './HotspotChart.svelte';
 	import ThresholdScale from './ThresholdScale.svelte';
@@ -23,8 +23,8 @@
 
 	/** @typedef {ReturnType<typeof runCutProtocol>} CutRun */
 	import { cutContent } from './cut.content.js';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import { fmtDate } from '$lib/i18n/messages.js';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import { fmtDate } from '#lib/i18n/messages.js';
 
 	/** @type {{ onStatus?: (status: import('./validation.data.js').ValidationStatus) => void }} */
 	let { onStatus } = $props();

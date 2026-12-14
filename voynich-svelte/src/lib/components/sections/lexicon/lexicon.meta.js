@@ -3,17 +3,17 @@
  * Uses Vite's import.meta.glob for eager loading at build/dev time.
  *
  * Exported: getLexiconMeta(eva), rule evidence. The model-independent token indexes
- * live in $lib/token-index.js.
+ * live in #lib/token-index.js.
  */
 
 import { TESTED } from '../validierung/backtest.data.js';
 import { RULES as _RAW_RULES } from '../grammar/grammar-rules.data.js';
 import { LEXICON as _RAW_LEXICON_DATA } from './lexicon.data.js';
-import { folioSortId, compareRuleIds } from '$lib/eva-utils.js';
-import { FOLIO_LANG, extFolioOrder } from '$lib/folio-index.js';
-import { PARSED_FOLIOS, TOKEN_INDEX, PARAGRAPH_POOL } from '$lib/token-index.js';
-import { BANK_CLUSTERS } from '$lib/components/sections/validierung/random-text.utils.js';
-import { stripPrefixes, checkR41, classifyR41Prefix } from '$lib/components/sections/archive/gibberish.utils.js';
+import { folioSortId, compareRuleIds } from '#lib/eva-utils.js';
+import { FOLIO_LANG, extFolioOrder } from '#lib/folio-index.js';
+import { PARSED_FOLIOS, TOKEN_INDEX, PARAGRAPH_POOL } from '#lib/token-index.js';
+import { BANK_CLUSTERS } from '#lib/components/sections/validierung/random-text.utils.js';
+import { stripPrefixes, checkR41, classifyR41Prefix } from '#lib/components/sections/archive/gibberish.utils.js';
 
 // ── Anchor set ────────────────────────────────────────────────────────────────
 // Typ-I backtest predictions that are simple EVA forms (no compound expressions).
