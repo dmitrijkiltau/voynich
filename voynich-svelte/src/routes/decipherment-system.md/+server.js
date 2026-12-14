@@ -1,4 +1,4 @@
-import { generateMarkdown } from '$lib/markdown-export.js';
+import { generateMarkdown } from '#lib/markdown-export.js';
 
 export function GET() {
 	const md = generateMarkdown('en');

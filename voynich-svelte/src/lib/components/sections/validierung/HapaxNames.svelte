@@ -1,8 +1,8 @@
 <script>
-	import Button from '$lib/components/Button.svelte';
-	import VoynichWord from '$lib/components/VoynichWord.svelte';
-	import { folioSlug } from '$lib/eva-utils.js';
-	import { link } from '$lib/i18n/locale.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import VoynichWord from '#lib/components/VoynichWord.svelte';
+	import { folioSlug } from '#lib/eva-utils.js';
+	import { link } from '#lib/i18n/locale.svelte.js';
 
 	/** @typedef {{ eva: string, folio: string, locus: string, register: string, start: boolean }} NameRow */
 

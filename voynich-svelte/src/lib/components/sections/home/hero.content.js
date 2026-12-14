@@ -1,4 +1,4 @@
-import { linkFor } from '$lib/i18n/link.js';
+import { linkFor } from '#lib/i18n/link.js';
 
 /**
  * One sample page per section type, shown as a scan strip below the hero.

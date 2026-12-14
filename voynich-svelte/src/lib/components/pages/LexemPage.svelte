@@ -1,28 +1,28 @@
 <script>
 	import { onMount } from 'svelte';
-	import { STATS } from '$lib';
-	import ToolShell from '$lib/components/ToolShell.svelte';
-	import ToolPager from '$lib/components/ToolPager.svelte';
-	import ToolPanel from '$lib/components/ToolPanel.svelte';
-	import ToolDossier from '$lib/components/ToolDossier.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
-	import Chip from '$lib/components/Chip.svelte';
-	import LexiconEntrySummary from '$lib/components/sections/lexicon/LexiconEntrySummary.svelte';
-	import MorphologyBuilderSection from '$lib/components/sections/lexicon/MorphologyBuilderSection.svelte';
-	import { morphologyBuilderContent } from '$lib/components/sections/lexicon/morphology-builder.content.js';
-	import { queryLexicon, RECORD_BY_EVA } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
-	import { lexiconFilter as F } from '$lib/components/sections/lexicon/lexicon-filter.svelte.js';
-	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import { archivedFolioPath } from '$lib/eva-utils.js';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { STATS } from '#lib';
+	import ToolShell from '#lib/components/ToolShell.svelte';
+	import ToolPager from '#lib/components/ToolPager.svelte';
+	import ToolPanel from '#lib/components/ToolPanel.svelte';
+	import ToolDossier from '#lib/components/ToolDossier.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
+	import EvidenceGrid from '#lib/components/EvidenceGrid.svelte';
+	import Chip from '#lib/components/Chip.svelte';
+	import LexiconEntrySummary from '#lib/components/sections/lexicon/LexiconEntrySummary.svelte';
+	import MorphologyBuilderSection from '#lib/components/sections/lexicon/MorphologyBuilderSection.svelte';
+	import { morphologyBuilderContent } from '#lib/components/sections/lexicon/morphology-builder.content.js';
+	import { queryLexicon, RECORD_BY_EVA } from '#lib/components/sections/lexicon/lexicon-browser.utils.js';
+	import { lexiconFilter as F } from '#lib/components/sections/lexicon/lexicon-filter.svelte.js';
+	import { contextPanel } from '#lib/context-panel.svelte.js';
+	import { archivedFolioPath } from '#lib/eva-utils.js';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * Lexicon entry page, shared by /lexicon/[lexem] and /de/lexikon/[lexem]: a
 	 * dossier with the entry summary in a sticky sidebar and compact panels for
 	 * concordance, evidence, corpus statistics, neighbours, word family,
 	 * segmentation, backtest and the morphology builder.
-	 * @type {{ data: Awaited<ReturnType<typeof import('$lib/server/lexem-page.load.js').load>> }}
+	 * @type {{ data: Awaited<ReturnType<typeof import('#lib/server/lexem-page.load.js').load>> }}
 	 */
 	let { data } = $props();
 
@@ -48,7 +48,7 @@
 	const browserRows = $derived(mounted ? queryLexicon(F.currentFilters(), F.sort).rows : null);
 	const browserIndex = $derived(browserRows ? browserRows.findIndex((r) => r.eva === data.entry.eva) : -1);
 
-	/** @param {import('$lib/components/sections/lexicon/lexicon-browser.utils.js').BrowserRecord | undefined} r */
+	/** @param {import('#lib/components/sections/lexicon/lexicon-browser.utils.js').BrowserRecord | undefined} r */
 	const recordLink = (r) => (r ? { href: link('/lexicon/' + encodeURIComponent(r.eva)), label: r.eva, title: r.entry.de } : null);
 	/** @param {{ href: string, label: string, subtitle: string } | null} p */
 	const serverLink = (p) => (p ? { href: p.href, label: p.label, title: p.subtitle } : null);

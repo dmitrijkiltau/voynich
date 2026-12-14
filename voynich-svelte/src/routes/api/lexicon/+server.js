@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib/components/sections/archive/model.js';
-import * as LEXICON_DATA from '$lib/components/sections/lexicon/lexicon.data.js';
+import { LEXICON } from '#lib/components/sections/archive/model.js';
+import * as LEXICON_DATA from '#lib/components/sections/lexicon/lexicon.data.js';
 import { version } from '../../../../package.json';
 
 const { LEXICON: RAW_LEXICON, LEXICON_ALIASES } = LEXICON_DATA;
@@ -55,7 +54,7 @@ export function GET({ url }) {
 		data = data.filter(e => (e.confidenceStars ?? 0) >= minStars);
 	}
 
-	return json({ version, count: data.length, data: pickFields(data, fields), aliases: LEXICON_ALIASES }, {
+	return Response.json({ version, count: data.length, data: pickFields(data, fields), aliases: LEXICON_ALIASES }, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }

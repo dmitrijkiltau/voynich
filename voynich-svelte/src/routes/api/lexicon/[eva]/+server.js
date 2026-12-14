@@ -1,12 +1,11 @@
-import { json } from '@sveltejs/kit';
-import { LEXICON, RULES } from '$lib/components/sections/archive/model.js';
-import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
-import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
-import { LEXICON_ALIASES } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { WORD_INDEX } from '$lib/token-index.js';
-import { NEIGHBOR_INDEX } from '$lib/components/sections/lexicon/lexicon.meta.js';
-import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
-import { getDefaultGrammarComparison } from '$lib/components/sections/archive/segmentation-grammar.js';
+import { LEXICON, RULES } from '#lib/components/sections/archive/model.js';
+import { TESTED } from '#lib/components/sections/validierung/backtest.data.js';
+import { runChecks } from '#lib/components/sections/validierung/backtest.runner.js';
+import { LEXICON_ALIASES } from '#lib/components/sections/lexicon/lexicon.data.js';
+import { WORD_INDEX } from '#lib/token-index.js';
+import { NEIGHBOR_INDEX } from '#lib/components/sections/lexicon/lexicon.meta.js';
+import { getDefaultSegmentationResult } from '#lib/components/sections/validierung/segmentation.cache.js';
+import { getDefaultGrammarComparison } from '#lib/components/sections/archive/segmentation-grammar.js';
 import { version } from '../../../../../package.json';
 
 /**
@@ -21,7 +20,7 @@ function segmentationInfo(eva) {
 	const { clusters } = getDefaultSegmentationResult();
 	const comparison = getDefaultGrammarComparison();
 
-	/** @param {import('$lib/components/sections/validierung/segmentation.utils.js').AffixCandidate[]} list */
+	/** @param {import('#lib/components/sections/validierung/segmentation.utils.js').AffixCandidate[]} list */
 	const findForm = (list) => list.find(c => c.form === eva) ?? null;
 
 	const confirmedPrefix = findForm(comparison.confirmedPrefixes);
@@ -74,7 +73,7 @@ export function GET({ params }) {
 	const eva = params.eva.toLowerCase();
 	const entry = LEXICON.find((/** @type {{ eva: string }} */ e) => e.eva === eva);
 	if (!entry) {
-		return json({ error: 'not found' }, { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
+		return Response.json({ error: 'not found' }, { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
 	}
 
 	// Everything else in the compiled state that references this eva: token
@@ -94,7 +93,7 @@ export function GET({ params }) {
 		};
 	})();
 
-	return json({
+	return Response.json({
 		version,
 		data: entry,
 		frequency: WORD_INDEX[eva] ?? null,

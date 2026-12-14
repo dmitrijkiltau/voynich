@@ -1,6 +1,6 @@
 <script>
 	import { goto } from '$app/navigation';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 
 	/** @typedef {{ href: string, label: string, title?: string }} PagerLink */
 

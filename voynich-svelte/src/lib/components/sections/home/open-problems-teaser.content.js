@@ -1,4 +1,4 @@
-import { linkFor } from '$lib/i18n/link.js';
+import { linkFor } from '#lib/i18n/link.js';
 
 /**
  * Bilingual chrome for the open-problems teaser on the homepage. The entries

@@ -1,8 +1,8 @@
 import { FOLIO_PAGES } from './folio.data.js';
 import { ST_LABEL } from './folio-register.data.js';
-import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote } from '$lib/eva-utils.js';
+import { findQuire, trUrl, deriveParagraphInfo, deriveTotusNote } from '#lib/eva-utils.js';
 import { MORPH_LABELS } from './folio-register.data.js';
-import { pick } from '$lib/i18n/messages.js';
+import { pick } from '#lib/i18n/messages.js';
 import { folioDetailContent } from './folio-detail.content.js';
 import { PAINT_COLORS, formatShare } from './paint.utils.js';
 

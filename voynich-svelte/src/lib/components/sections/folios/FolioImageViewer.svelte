@@ -6,10 +6,10 @@
   import ImageFilterPanel from './ImageFilterPanel.svelte';
   import { createDrawingStore } from './drawing-store.svelte.js';
   import { createImageFilter } from './image-filter.svelte.js';
-  import Button from '$lib/components/Button.svelte';
+  import Button from '#lib/components/Button.svelte';
   import { goto } from '$app/navigation';
   import { SvelteMap } from 'svelte/reactivity';
-  import { tt } from '$lib/i18n/locale.svelte.js';
+  import { tt } from '#lib/i18n/locale.svelte.js';
 
   /**
    * @typedef {{ x: number, y: number }} Point

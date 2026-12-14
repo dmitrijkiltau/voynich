@@ -1,1 +1,1 @@
-export { load } from '$lib/server/lexem-page.load.js';
+export { load } from '#lib/server/lexem-page.load.js';

@@ -1,21 +1,21 @@
 <script>
 	import '../app.css';
-	import { browser } from '$app/environment';
-	import { page } from '$app/stores';
-	import CommandPalette from '$lib/components/CommandPalette.svelte';
-	import ContextPanel from '$lib/components/ContextPanel.svelte';
-	import CookieConsent from '$lib/components/CookieConsent.svelte';
-	import LandingHeader from '$lib/components/LandingHeader.svelte';
-	import SeoLinks from '$lib/components/SeoLinks.svelte';
-	import { setLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import { canonicalize } from '$lib/i18n/link.js';
+	import { browser } from '$app/env';
+	import { page } from '$app/state';
+	import CommandPalette from '#lib/components/CommandPalette.svelte';
+	import ContextPanel from '#lib/components/ContextPanel.svelte';
+	import CookieConsent from '#lib/components/CookieConsent.svelte';
+	import LandingHeader from '#lib/components/LandingHeader.svelte';
+	import SeoLinks from '#lib/components/SeoLinks.svelte';
+	import { setLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import { canonicalize } from '#lib/i18n/link.js';
 
 	let { data, children } = $props();
 
 	let scrollProgress = $state(0);
 	let paletteOpen = $state(false);
 
-	const isFolioDetail = $derived(canonicalize($page.url.pathname).startsWith('/folio/'));
+	const isFolioDetail = $derived(canonicalize(page.url.pathname).startsWith('/folio/'));
 
 	$effect(() => {
 		setLocale(data.locale);

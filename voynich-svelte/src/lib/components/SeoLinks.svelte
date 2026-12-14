@@ -1,22 +1,22 @@
 <script>
-	import { page } from '$app/stores';
-	import { linkFor } from '$lib/i18n/link.js';
-	import { isArchivedPath } from '$lib/components/nav.data.js';
+	import { page } from '$app/state';
+	import { linkFor } from '#lib/i18n/link.js';
+	import { isArchivedPath } from '#lib/components/nav.data.js';
 
 	const canonical = $derived.by(() => {
-		const u = $page.url;
+		const u = page.url;
 		return u.origin + u.pathname + u.search;
 	});
 
 	/** @param {'en'|'de'} l */
 	function twin(l) {
-		const u = $page.url;
+		const u = page.url;
 		return u.origin + linkFor(l, u.pathname) + u.search;
 	}
 
 	const en = $derived(twin('en'));
 	const de = $derived(twin('de'));
-	const archived = $derived(isArchivedPath($page.url.pathname));
+	const archived = $derived(isArchivedPath(page.url.pathname));
 </script>
 
 <svelte:head>

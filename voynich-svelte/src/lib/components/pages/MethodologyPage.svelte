@@ -1,15 +1,15 @@
 <script>
-	import { pageKicker, pageTitle } from '$lib';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import MethodologySection from '$lib/components/sections/methodology/MethodologySection.svelte';
-	import MappingSection from '$lib/components/sections/methodology/MappingSection.svelte';
-	import WordClassesSection from '$lib/components/sections/methodology/WordClassesSection.svelte';
-	import MarginStarsSection from '$lib/components/sections/methodology/MarginStarsSection.svelte';
-	import { METHODOLOGY_INTRO as C } from '$lib/components/sections/methodology/methodology-intro.content.js';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import { getSectionNavItems } from '$lib/components/nav.data.js';
+	import { pageKicker, pageTitle } from '#lib';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import PageShell from '#lib/components/PageShell.svelte';
+	import MethodologySection from '#lib/components/sections/methodology/MethodologySection.svelte';
+	import MappingSection from '#lib/components/sections/methodology/MappingSection.svelte';
+	import WordClassesSection from '#lib/components/sections/methodology/WordClassesSection.svelte';
+	import MarginStarsSection from '#lib/components/sections/methodology/MarginStarsSection.svelte';
+	import { METHODOLOGY_INTRO as C } from '#lib/components/sections/methodology/methodology-intro.content.js';
+	import InfoCard from '#lib/components/InfoCard.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import { getSectionNavItems } from '#lib/components/nav.data.js';
 
 	const navItems = $derived(getSectionNavItems(getLocale(), '/methodology'));
 

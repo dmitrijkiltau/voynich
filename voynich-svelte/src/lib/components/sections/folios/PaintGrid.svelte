@@ -1,6 +1,6 @@
 <script>
   import { PAINT_COLORS, formatShare } from './paint.utils.js';
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
 
   /**
    * Paint measure of a page: one table per colour, laid out like the measured grid

@@ -1,5 +1,5 @@
 /**
- * @typedef {import('$lib/components/sections/validierung/backtest.runner.js').BacktestCheck} BacktestCheck
+ * @typedef {import('#lib/components/sections/validierung/backtest.runner.js').BacktestCheck} BacktestCheck
  */
 
 // `en` holds the English display text (pred, heb, result, context) where the

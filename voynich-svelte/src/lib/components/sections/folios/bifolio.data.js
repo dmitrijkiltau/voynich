@@ -1,4 +1,4 @@
-import { folioSlug } from '$lib/eva-utils.js';
+import { folioSlug } from '#lib/eva-utils.js';
 import { FOLIO_PAGES, LACUNA, LOST_BIFOLIOS, folioImageName } from './folio.data.js';
 
 /**

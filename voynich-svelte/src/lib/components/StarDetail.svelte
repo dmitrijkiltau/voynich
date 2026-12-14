@@ -1,8 +1,8 @@
 <script>
-  import Star from '$lib/components/Star.svelte';
-  import { lazyModule } from '$lib/lazy.svelte.js';
-  import { toStars } from '$lib';
-  import { tt } from '$lib/i18n/locale.svelte.js';
+  import Star from '#lib/components/Star.svelte';
+  import { lazyModule } from '#lib/lazy.svelte.js';
+  import { toStars } from '#lib';
+  import { tt } from '#lib/i18n/locale.svelte.js';
 
   /**
    * Detail popover content for a folio margin star.
@@ -14,7 +14,7 @@
   let { star, showArchive = false } = $props();
 
   // Star functions are interpretations of the archived model: loaded behind its toggle.
-  const archiveData = lazyModule(() => import('$lib/components/sections/methodology/margin-stars.data.js'), () => showArchive);
+  const archiveData = lazyModule(() => import('#lib/components/sections/methodology/margin-stars.data.js'), () => showArchive);
 
   /** @type {Record<string, string>} */
   const STAR_TYPE_MESSAGE = {

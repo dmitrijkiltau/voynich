@@ -1,7 +1,7 @@
 <script>
-  import { getLocale } from "$lib/i18n/locale.svelte.js";
+  import { getLocale } from "#lib/i18n/locale.svelte.js";
   import { historyContent } from "./history.content.js";
-  import Section from "$lib/components/Section.svelte";
+  import Section from "#lib/components/Section.svelte";
 
   const C = $derived(historyContent(getLocale()));
 </script>

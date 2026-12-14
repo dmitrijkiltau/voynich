@@ -1,4 +1,4 @@
-import { generateArchiveMarkdown } from '$lib/components/sections/archive/archive-export.js';
+import { generateArchiveMarkdown } from '#lib/components/sections/archive/archive-export.js';
 
 export function GET() {
 	const md = generateArchiveMarkdown('de');

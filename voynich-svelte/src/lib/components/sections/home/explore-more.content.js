@@ -1,4 +1,4 @@
-import { linkFor } from '$lib/i18n/link.js';
+import { linkFor } from '#lib/i18n/link.js';
 
 /**
  * Bilingual "explore further" content for the homepage. Resolve via

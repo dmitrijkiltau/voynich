@@ -1,7 +1,7 @@
 <script>
-  import Button from '$lib/components/Button.svelte';
+  import Button from '#lib/components/Button.svelte';
   import { DRAW_COLORS } from './drawing-store.svelte.js';
-  import { tt } from '$lib/i18n/locale.svelte.js';
+  import { tt } from '#lib/i18n/locale.svelte.js';
 
   /**
    * @type {{

@@ -20,8 +20,8 @@
  *   'contains' — token.word includes check.word
  */
 
-import { deriveParagraphInfo, folioSlug } from '$lib/eva-utils.js';
-import { FOLIO_LANG } from '$lib/folio-index.js';
+import { deriveParagraphInfo, folioSlug } from '#lib/eva-utils.js';
+import { FOLIO_LANG } from '#lib/folio-index.js';
 
 /**
  * @typedef {{

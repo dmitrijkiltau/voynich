@@ -1,15 +1,15 @@
 <script>
   import { untrack } from 'svelte';
-  import { replaceState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { FOLIO_PAGES, STATS } from '$lib';
-  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-  import { pick } from '$lib/i18n/messages.js';
-  import Button from '$lib/components/Button.svelte';
-  import BifolioViewer from '$lib/components/sections/folios/BifolioViewer.svelte';
-  import QuireDiagram from '$lib/components/sections/folios/QuireDiagram.svelte';
-  import ReadingOrderPanel from '$lib/components/sections/folios/ReadingOrderPanel.svelte';
-  import { bifolioContent } from '$lib/components/sections/folios/bifolio.content.js';
+  import { FOLIO_PAGES, STATS } from '#lib';
+  import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+  import { pick } from '#lib/i18n/messages.js';
+  import Button from '#lib/components/Button.svelte';
+  import BifolioViewer from '#lib/components/sections/folios/BifolioViewer.svelte';
+  import QuireDiagram from '#lib/components/sections/folios/QuireDiagram.svelte';
+  import ReadingOrderPanel from '#lib/components/sections/folios/ReadingOrderPanel.svelte';
+  import { bifolioContent } from '#lib/components/sections/folios/bifolio.content.js';
   import {
     bifolioSequence,
     leafSpreads,
@@ -19,16 +19,16 @@
     quireDiagram,
     readingBooks,
     spreadHas,
-  } from '$lib/components/sections/folios/bifolio.data.js';
-  import { folioDetailContent } from '$lib/components/sections/folios/folio-detail.content.js';
-  import { READING_EVIDENCE, READING_ORDERS } from '$lib/components/sections/folios/reading-order.data.js';
+  } from '#lib/components/sections/folios/bifolio.data.js';
+  import { folioDetailContent } from '#lib/components/sections/folios/folio-detail.content.js';
+  import { READING_EVIDENCE, READING_ORDERS } from '#lib/components/sections/folios/reading-order.data.js';
 
   /**
-   * @typedef {import('$lib/components/sections/folios/bifolio.data.js').Bifolio} Bifolio
-   * @typedef {import('$lib/components/sections/folios/bifolio.data.js').BifolioSpread} BifolioSpread
-   * @typedef {import('$lib/components/sections/folios/bifolio.server.js').BifolioPageMeta} BifolioPageMeta
-   * @typedef {import('$lib/components/sections/folios/bifolio.data.js').BifolioView} BifolioView
-   * @typedef {import('$lib/components/sections/folios/reading-order.data.js').EvidenceRow} EvidenceRow
+   * @typedef {import('#lib/components/sections/folios/bifolio.data.js').Bifolio} Bifolio
+   * @typedef {import('#lib/components/sections/folios/bifolio.data.js').BifolioSpread} BifolioSpread
+   * @typedef {import('#lib/components/sections/folios/bifolio.server.js').BifolioPageMeta} BifolioPageMeta
+   * @typedef {import('#lib/components/sections/folios/bifolio.data.js').BifolioView} BifolioView
+   * @typedef {import('#lib/components/sections/folios/reading-order.data.js').EvidenceRow} EvidenceRow
    */
 
   /**
@@ -97,7 +97,7 @@
   const bifolioHref = id => link(`/bifolio/${id}`) + query;
 
   function syncUrl() {
-    replaceState(page.url.pathname + query, page.state);
+    goto(page.url.pathname + query, { shallow: true, replace: true, state: page.state });
   }
 
   /** @param {BifolioView} next */

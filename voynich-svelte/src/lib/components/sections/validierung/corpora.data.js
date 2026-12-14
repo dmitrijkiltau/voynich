@@ -2,7 +2,7 @@
 // Zipf): one entry per corpus, shared by every check that uses it. Each check
 // lists the keys it draws on in its own data file (SOURCE_KEYS).
 
-import { pick } from '$lib/i18n/messages.js';
+import { pick } from '#lib/i18n/messages.js';
 
 /** @typedef {string | { de: string, en: string }} L10n */
 

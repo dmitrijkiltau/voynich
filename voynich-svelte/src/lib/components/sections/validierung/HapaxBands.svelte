@@ -1,5 +1,5 @@
 <script>
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * @typedef {Object} BandRow

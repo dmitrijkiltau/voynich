@@ -1,5 +1,5 @@
 <script>
-	import TranslatorPage from '$lib/components/pages/TranslatorPage.svelte';
+	import TranslatorPage from '#lib/components/pages/TranslatorPage.svelte';
 </script>
 
 <TranslatorPage />

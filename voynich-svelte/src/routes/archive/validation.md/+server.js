@@ -1,4 +1,4 @@
-import { generateArchiveValidationMarkdown } from '$lib/components/sections/archive/archive-export.js';
+import { generateArchiveValidationMarkdown } from '#lib/components/sections/archive/archive-export.js';
 
 export function GET() {
 	const md = generateArchiveValidationMarkdown('en');

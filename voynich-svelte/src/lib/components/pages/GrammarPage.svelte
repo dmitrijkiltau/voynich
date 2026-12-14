@@ -1,12 +1,12 @@
 <script>
-	import { pageKicker, pageTitle } from '$lib';
-	import { RULES } from '$lib/components/sections/archive/model.js';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import GrammarRulesSection from '$lib/components/sections/grammar/GrammarRulesSection.svelte';
-	import GrammarSection from '$lib/components/sections/grammar/GrammarSection.svelte';
-	import LanguageComparisonSection from '$lib/components/sections/grammar/LanguageComparisonSection.svelte';
-	import { getSectionNavItems } from '$lib/components/nav.data.js';
+	import { pageKicker, pageTitle } from '#lib';
+	import { RULES } from '#lib/components/sections/archive/model.js';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import PageShell from '#lib/components/PageShell.svelte';
+	import GrammarRulesSection from '#lib/components/sections/grammar/GrammarRulesSection.svelte';
+	import GrammarSection from '#lib/components/sections/grammar/GrammarSection.svelte';
+	import LanguageComparisonSection from '#lib/components/sections/grammar/LanguageComparisonSection.svelte';
+	import { getSectionNavItems } from '#lib/components/nav.data.js';
 
 	const navItems = $derived(getSectionNavItems(getLocale(), '/grammar'));
 

@@ -1,5 +1,4 @@
-import { json } from '@sveltejs/kit';
-import { analyzeHapax, hapaxRows, nearestOfHapax, HAPAX_PARAMS } from '$lib/components/sections/validierung/hapax.utils.js';
+import { analyzeHapax, hapaxRows, nearestOfHapax, HAPAX_PARAMS } from '#lib/components/sections/validierung/hapax.utils.js';
 import { version } from '../../../../package.json';
 
 const HEADERS = { 'Access-Control-Allow-Origin': '*' };
@@ -36,7 +35,7 @@ export function GET({ url }) {
 	const limit = intParam(q, 'limit', 100, 1, MAX_LIMIT);
 	const offset = intParam(q, 'offset', 0, 0, 1e6);
 	for (const v of [seed, shuffles, sample, frequent, limit, offset]) {
-		if (typeof v === 'object') return json(v, { status: 400, headers: HEADERS });
+		if (typeof v === 'object') return Response.json(v, { status: 400, headers: HEADERS });
 	}
 
 	const result = analyzeHapax({
@@ -45,12 +44,12 @@ export function GET({ url }) {
 	});
 
 	if (q.get('list') !== 'true') {
-		return json({ version, ...result }, { headers: HEADERS });
+		return Response.json({ version, ...result }, { headers: HEADERS });
 	}
 
 	const register = q.get('register');
 	if (register && !['label', 'text', 'other'].includes(register)) {
-		return json({ error: 'register must be label, text or other' }, { status: 400, headers: HEADERS });
+		return Response.json({ error: 'register must be label, text or other' }, { status: 400, headers: HEADERS });
 	}
 	const text = (q.get('q') ?? '').trim().toLowerCase();
 	const startOnly = q.get('start') === 'true';
@@ -67,7 +66,7 @@ export function GET({ url }) {
 		...(withNearest ? { nearest: nearestOfHapax(r.eva) } : {}),
 	}));
 
-	return json({
+	return Response.json({
 		version,
 		params: { register, start: startOnly, q: text, offset, limit },
 		meta: { total: matching.length, hapaxTypes: result.totals.hapaxTypes },

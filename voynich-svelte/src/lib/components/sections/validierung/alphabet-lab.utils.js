@@ -97,11 +97,11 @@ export function parseSettings(data) {
 }
 
 /**
- * @param {import('$lib/corpus.js').CorpusLocus[]} loci
- * @returns {Map<string, import('$lib/corpus.js').CorpusLocus[]>} folio → its loci, in order
+ * @param {import('#lib/corpus.js').CorpusLocus[]} loci
+ * @returns {Map<string, import('#lib/corpus.js').CorpusLocus[]>} folio → its loci, in order
  */
 export function lociByFolio(loci) {
-	/** @type {Map<string, import('$lib/corpus.js').CorpusLocus[]>} */
+	/** @type {Map<string, import('#lib/corpus.js').CorpusLocus[]>} */
 	const pages = new Map();
 	for (const l of loci) {
 		const list = pages.get(l.folio);

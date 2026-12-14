@@ -1,16 +1,16 @@
-import { LEXICON } from '$lib/components/sections/archive/model.js';
+import { LEXICON } from '#lib/components/sections/archive/model.js';
 import { error } from '@sveltejs/kit';
-import { TESTED } from '$lib/components/sections/validierung/backtest.data.js';
-import { runChecks } from '$lib/components/sections/validierung/backtest.runner.js';
-import { LEXICON_ALIASES } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { WORD_INDEX, PARAGRAPH_POOL } from '$lib/token-index.js';
-import { NEIGHBOR_INDEX, getFullEvidenceFolios } from '$lib/components/sections/lexicon/lexicon.meta.js';
-import { lexLookup } from '$lib/lexicon-lookup.js';
-import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
-import { getDefaultGrammarComparison } from '$lib/components/sections/archive/segmentation-grammar.js';
-import { linkFor } from '$lib/i18n/link.js';
-import { t } from '$lib/i18n/messages.js';
-import { archivedFolioPath } from '$lib/eva-utils.js';
+import { TESTED } from '#lib/components/sections/validierung/backtest.data.js';
+import { runChecks } from '#lib/components/sections/validierung/backtest.runner.js';
+import { LEXICON_ALIASES } from '#lib/components/sections/lexicon/lexicon.data.js';
+import { WORD_INDEX, PARAGRAPH_POOL } from '#lib/token-index.js';
+import { NEIGHBOR_INDEX, getFullEvidenceFolios } from '#lib/components/sections/lexicon/lexicon.meta.js';
+import { lexLookup } from '#lib/lexicon-lookup.js';
+import { getDefaultSegmentationResult } from '#lib/components/sections/validierung/segmentation.cache.js';
+import { getDefaultGrammarComparison } from '#lib/components/sections/archive/segmentation-grammar.js';
+import { linkFor } from '#lib/i18n/link.js';
+import { t } from '#lib/i18n/messages.js';
+import { archivedFolioPath } from '#lib/eva-utils.js';
 
 /**
  * Lexicon entry page loader, shared by /lexicon/[lexem] and /de/lexikon/[lexem]
@@ -117,7 +117,7 @@ function segmentationInfo(eva) {
 	const { clusters } = getDefaultSegmentationResult();
 	const comparison = getDefaultGrammarComparison();
 
-	/** @param {import('$lib/components/sections/validierung/segmentation.utils.js').AffixCandidate[]} list */
+	/** @param {import('#lib/components/sections/validierung/segmentation.utils.js').AffixCandidate[]} list */
 	const findForm = (list) => list.find(c => c.form === eva) ?? null;
 
 	const confirmedPrefix = findForm(comparison.confirmedPrefixes);

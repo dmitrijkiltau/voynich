@@ -1,16 +1,16 @@
 <script>
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { LACUNA, STATS } from '$lib';
-  import { deriveStatus } from '$lib/eva-utils.js';
-  import { link, tt } from '$lib/i18n/locale.svelte.js';
-  import Button from '$lib/components/Button.svelte';
-  import FolioDetail from '$lib/components/sections/folios/FolioDetail.svelte';
-  import FolioImageViewer from '$lib/components/sections/folios/FolioImageViewer.svelte';
-  import FolioPaintLayer from '$lib/components/sections/folios/FolioPaintLayer.svelte';
-  import FolioTextLayer from '$lib/components/sections/folios/FolioTextLayer.svelte';
-  import { hasWordBoxes } from '$lib/components/sections/folios/word-boxes.utils.js';
-  import { folioImageName } from '$lib/components/sections/folios/folio.data.js';
+  import { LACUNA, STATS } from '#lib';
+  import { deriveStatus } from '#lib/eva-utils.js';
+  import { link, tt } from '#lib/i18n/locale.svelte.js';
+  import Button from '#lib/components/Button.svelte';
+  import FolioDetail from '#lib/components/sections/folios/FolioDetail.svelte';
+  import FolioImageViewer from '#lib/components/sections/folios/FolioImageViewer.svelte';
+  import FolioPaintLayer from '#lib/components/sections/folios/FolioPaintLayer.svelte';
+  import FolioTextLayer from '#lib/components/sections/folios/FolioTextLayer.svelte';
+  import { hasWordBoxes } from '#lib/components/sections/folios/word-boxes.utils.js';
+  import { folioImageName } from '#lib/components/sections/folios/folio.data.js';
 
   /**
    * @typedef {{ href: string, label: string }} NavLink
@@ -90,9 +90,9 @@
   /** Drops the URL parameter of a switched-off toggle. @param {Toggle} toggle */
   function dropParam({ param }) {
     if (!param || !page.url.searchParams.has(param)) return;
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     url.searchParams.delete(param);
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    goto(url, { replace: true, reset: false });
   }
 
   /** @param {ToggleId} id */

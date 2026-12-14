@@ -1,4 +1,4 @@
-import { pick } from '$lib/i18n/messages.js';
+import { pick } from '#lib/i18n/messages.js';
 
 // Verified reference sequences — single source of truth for both HTML and markdown export.
 // Entries with `sides` use the two-column antonym-grid layout; others use the single-block layout.

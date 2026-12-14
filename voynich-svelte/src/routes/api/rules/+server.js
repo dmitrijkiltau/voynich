@@ -1,5 +1,4 @@
-import { json } from '@sveltejs/kit';
-import { RULES } from '$lib/components/sections/archive/model.js';
+import { RULES } from '#lib/components/sections/archive/model.js';
 import { version } from '../../../../package.json';
 
 /** @param {URL} url */
@@ -13,7 +12,7 @@ export function GET({ url }) {
 	if (status) {
 		data = RULES.filter((/** @type {{ status?: string }} */ r) => r.status === status);
 	}
-	return json({ version, count: data.length, data }, {
+	return Response.json({ version, count: data.length, data }, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }

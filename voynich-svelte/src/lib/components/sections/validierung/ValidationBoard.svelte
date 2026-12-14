@@ -1,5 +1,5 @@
 <script>
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 	import ThresholdScale from './ThresholdScale.svelte';
 
 	/**

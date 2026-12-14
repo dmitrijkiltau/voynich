@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import { WORD_INDEX } from '$lib/token-index.js';
-import { CORPUS, corpusView } from '$lib/corpus.js';
+import { WORD_INDEX } from '#lib/token-index.js';
+import { CORPUS, corpusView } from '#lib/corpus.js';
 import { version } from '../../../../../package.json';
 
 /**
@@ -136,7 +135,7 @@ function ngramFrequencies(min, limit, length, minPrefix, minSuffix, minWord, sea
 export function GET({ url }) {
 	const type = url.searchParams.get('type') || 'words';
 	if (!['words', 'letters'].includes(type)) {
-		return json({ error: `Unknown type "${type}". Use words or letters.` }, {
+		return Response.json({ error: `Unknown type "${type}". Use words or letters.` }, {
 			status: 400, headers: { 'Access-Control-Allow-Origin': '*' },
 		});
 	}
@@ -164,7 +163,7 @@ export function GET({ url }) {
 		? wordFrequencies(min, limit, maxLength, minLineStart, minLineEnd, search, sort, order)
 		: ngramFrequencies(min, limit, length, minPrefix, minSuffix, minWord, search, sort, order);
 
-	return json({
+	return Response.json({
 		version, type, total: data.length,
 		params: type === 'words'
 			? { min, limit, maxLength, minLineStart, minLineEnd, search, sort, order }

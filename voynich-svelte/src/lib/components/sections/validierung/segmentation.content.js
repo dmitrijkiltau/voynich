@@ -1,4 +1,4 @@
-import { linkFor } from '$lib/i18n/link.js';
+import { linkFor } from '#lib/i18n/link.js';
 
 /**
  * Bilingual segmentation chrome used by SegmentationSection. Resolve via

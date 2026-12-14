@@ -1,6 +1,6 @@
 <script>
-  import Button from '$lib/components/Button.svelte';
-  import { tt } from '$lib/i18n/locale.svelte.js';
+  import Button from '#lib/components/Button.svelte';
+  import { tt } from '#lib/i18n/locale.svelte.js';
 
   const VIEWPORT_MARGIN = 8;
 

@@ -1,9 +1,9 @@
 <script>
 	import { tick, untrack } from 'svelte';
-	import { toStars } from '$lib';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { toStars } from '#lib';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
 	import { page } from '$app/state';
-	import Section from '$lib/components/Section.svelte';
+	import Section from '#lib/components/Section.svelte';
 	import LexiconEntrySummary from './LexiconEntrySummary.svelte';
 	import { lexiconContent } from './lexicon.content.js';
 	import { lexiconFilter as F } from './lexicon-filter.svelte.js';
@@ -21,9 +21,7 @@
 	 * section's state.
 	 * @type {{ toolbar?: import('svelte').Snippet }}
 	 */
-	// eslint-disable-next-line no-useless-assignment -- the bound value is read by the parent
 	let { toolbar = $bindable() } = $props();
-	// eslint-disable-next-line no-useless-assignment -- hands the snippet up to the page
 	toolbar = searchToolbar;
 
 	const C = $derived(lexiconContent(getLocale()));

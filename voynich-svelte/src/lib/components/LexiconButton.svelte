@@ -1,6 +1,6 @@
 <script>
   import Button from './Button.svelte';
-  import { link } from '$lib/i18n/locale.svelte.js';
+  import { link } from '#lib/i18n/locale.svelte.js';
 
   /**
    * @type {{

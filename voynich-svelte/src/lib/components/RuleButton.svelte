@@ -1,9 +1,9 @@
 <script>
-  import { RULES } from '$lib/components/sections/archive/model.js';
-  import { page } from '$app/stores';
+  import { RULES } from '#lib/components/sections/archive/model.js';
+  import { page } from '$app/state';
   import Button from './Button.svelte';
-  import { link, tt } from '$lib/i18n/locale.svelte.js';
-  import { canonicalize } from '$lib/i18n/link.js';
+  import { link, tt } from '#lib/i18n/locale.svelte.js';
+  import { canonicalize } from '#lib/i18n/link.js';
   import Popover from './Popover.svelte';
   import RuleDetail from './RuleDetail.svelte';
 
@@ -22,7 +22,7 @@
 
   const rule = $derived(RULES.find(r => r.id === id));
   // Canonical (English, unprefixed) path, so the checks hold on /de/… routes too.
-  const path = $derived(canonicalize($page.url.pathname));
+  const path = $derived(canonicalize(page.url.pathname));
   const isFolioRoute = $derived(path.startsWith('/folio/'));
   const href = $derived(link('/grammar/' + id));
 

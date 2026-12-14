@@ -1,5 +1,5 @@
 <script>
-	import LexiconPage from '$lib/components/pages/LexiconPage.svelte';
+	import LexiconPage from '#lib/components/pages/LexiconPage.svelte';
 </script>
 
 <LexiconPage />

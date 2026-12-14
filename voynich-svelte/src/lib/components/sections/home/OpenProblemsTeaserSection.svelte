@@ -1,8 +1,8 @@
 <script>
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import Section from '$lib/components/Section.svelte';
-  import InfoCard from '$lib/components/InfoCard.svelte';
-  import { MANUSCRIPT_PROBLEMS, localizedProblem } from '$lib/components/sections/validierung/open-problems.data.js';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import Section from '#lib/components/Section.svelte';
+  import InfoCard from '#lib/components/InfoCard.svelte';
+  import { MANUSCRIPT_PROBLEMS, localizedProblem } from '#lib/components/sections/validierung/open-problems.data.js';
   import { openProblemsTeaserContent } from './open-problems-teaser.content.js';
 
   const TEASER_COUNT = 3;

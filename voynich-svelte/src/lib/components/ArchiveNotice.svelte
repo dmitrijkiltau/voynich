@@ -1,9 +1,9 @@
 <script>
-	import { page } from '$app/stores';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import { isArchivedPath, isArchiveHubPath } from '$lib/components/nav.data.js';
-	import { archiveContent } from '$lib/components/sections/archive/archive.content.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { page } from '$app/state';
+	import InfoCard from '#lib/components/InfoCard.svelte';
+	import { isArchivedPath, isArchiveHubPath } from '#lib/components/nav.data.js';
+	import { archiveContent } from '#lib/components/sections/archive/archive.content.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * Short red notice at the top of every archived page (Hebrew reading model).
@@ -14,7 +14,7 @@
 	 */
 	let { dark = false } = $props();
 
-	const show = $derived(isArchivedPath($page.url.pathname) && !isArchiveHubPath($page.url.pathname));
+	const show = $derived(isArchivedPath(page.url.pathname) && !isArchiveHubPath(page.url.pathname));
 	const N = $derived(archiveContent(getLocale()).notice);
 </script>
 

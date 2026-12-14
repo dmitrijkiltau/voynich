@@ -1,33 +1,33 @@
 <script>
-import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
-import { isConf5 } from '$lib';
-import InfoCard from '$lib/components/InfoCard.svelte';
-import Chip from '$lib/components/Chip.svelte';
-import Button from '$lib/components/Button.svelte';
-import Section from '$lib/components/Section.svelte';
-import { deriveParagraphInfo } from '$lib/eva-utils.js';
-import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '$lib/lexicon-lookup.js';
-import { getLexiconKind } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { buildTokenRuleMap } from '$lib/components/sections/grammar/grammar-rules.data.js';
-import { MAPPING } from '$lib/components/sections/methodology/mapping.data.js';
-import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
+import { MODEL_STATS } from '#lib/components/sections/archive/model-stats.js';
+import { isConf5 } from '#lib';
+import InfoCard from '#lib/components/InfoCard.svelte';
+import Chip from '#lib/components/Chip.svelte';
+import Button from '#lib/components/Button.svelte';
+import Section from '#lib/components/Section.svelte';
+import { deriveParagraphInfo } from '#lib/eva-utils.js';
+import { lookupWord, lexLookup, computeFolioReadability, r6Prognosis } from '#lib/lexicon-lookup.js';
+import { getLexiconKind } from '#lib/components/sections/lexicon/lexicon.data.js';
+import { buildTokenRuleMap } from '#lib/components/sections/grammar/grammar-rules.data.js';
+import { MAPPING } from '#lib/components/sections/methodology/mapping.data.js';
+import { buildWordClassMap } from '#lib/components/sections/methodology/word-classes.data.js';
 import { slide } from 'svelte/transition';
 import { untrack } from 'svelte';
 import { page } from '$app/state';
 import { goto } from '$app/navigation';
-import { getLocale } from '$lib/i18n/locale.svelte.js';
-import { pick } from '$lib/i18n/messages.js';
+import { getLocale } from '#lib/i18n/locale.svelte.js';
+import { pick } from '#lib/i18n/messages.js';
 import { translatorContent } from './translator.content.js';
 import { EXAMPLES, LOADABLE_FOLIO_GROUPS, getLocalFolioData } from './translator.data.js';
-import { toStars } from '$lib';
-import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '$lib/components/sections/archive/gibberish.utils.js';
+import { toStars } from '#lib';
+import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEAL_SET } from '#lib/components/sections/archive/gibberish.utils.js';
 
 	const C = $derived(translatorContent(getLocale()));
 
 	let { input = $bindable('') } = $props();
 
 	// ── Lookup helpers ────────────────────────────────────────────────────────
-	// lexLookup and lookupWord are imported from $lib/lexicon-lookup.js
+	// lexLookup and lookupWord are imported from #lib/lexicon-lookup.js
 
 	// Curated semantic word classes (methodology/word-classes.data.js), shared
 	// with the CUT-generative validator's analyzeWord().
@@ -57,7 +57,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 
 	// Rich paragraph infos from the last JSON-loaded folio.
 	// Only valid while `input` matches `_inputFromLoad` (i.e. user has not edited the textarea).
-	/** @type {import('$lib/eva-utils.js').ParagraphInfo[] | null} */
+	/** @type {import('#lib/eva-utils.js').ParagraphInfo[] | null} */
 	let loadedParaInfos = $state(null);
 	let _inputFromLoad  = $state('');
 
@@ -76,7 +76,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			const results = words.map((w, j) => {
 				const lt = loadedInfo?.tokens?.[j];
 				let wordText = w;
-				/** @type {import('$lib/eva-utils.js').EvaMarker[]} */
+				/** @type {import('#lib/eva-utils.js').EvaMarker[]} */
 				const extraMarkers = [];
 				while (wordText.endsWith('-') || wordText.endsWith('=')) {
 					if (wordText.endsWith('-')) {
@@ -231,7 +231,7 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 	 * Skips erased-key L.* rows; includes P, Q, T and any other paragraph types.
 	 * Sorts by section letter, section number, then line number (e.g. P1.3 < P2.1 < Q.9).
 	 * @param {any} data
-	 * @returns {import('$lib/eva-utils.js').ParagraphInfo[] | null}
+	 * @returns {import('#lib/eva-utils.js').ParagraphInfo[] | null}
 	 */
 	function extractParaInfosFromJson(data) {
 		const paras = data?.transcriptions?.paragraphs;
@@ -294,10 +294,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			fetchFolio(pageId);
 			return;
 		}
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.delete('q');
 		url.searchParams.set('load', pageId);
-		goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+		goto(url, { replace: true, reset: false });
 	}
 
 	// React to `?load=<folio>` and `?q=<eva text>` whenever the URL changes

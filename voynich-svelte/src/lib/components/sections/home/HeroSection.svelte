@@ -1,7 +1,7 @@
 <script>
-  import { getLocale, link } from '$lib/i18n/locale.svelte.js';
-  import Button from '$lib/components/Button.svelte';
-  import CommandPalette from '$lib/components/CommandPalette.svelte';
+  import { getLocale, link } from '#lib/i18n/locale.svelte.js';
+  import Button from '#lib/components/Button.svelte';
+  import CommandPalette from '#lib/components/CommandPalette.svelte';
   import { heroContent, HERO_PAGES } from './hero.content.js';
 
   const C = $derived(heroContent(getLocale()));

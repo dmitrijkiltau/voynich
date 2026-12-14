@@ -27,12 +27,12 @@
 </script>
 
 <script>
-  import { toStars } from '$lib';
-  import Chip from '$lib/components/Chip.svelte';
-  import FolioButton from '$lib/components/FolioButton.svelte';
-  import LexiconButton from '$lib/components/LexiconButton.svelte';
-  import Button from '$lib/components/Button.svelte';
-  import { link, tt } from '$lib/i18n/locale.svelte.js';
+  import { toStars } from '#lib';
+  import Chip from '#lib/components/Chip.svelte';
+  import FolioButton from '#lib/components/FolioButton.svelte';
+  import LexiconButton from '#lib/components/LexiconButton.svelte';
+  import Button from '#lib/components/Button.svelte';
+  import { link, tt } from '#lib/i18n/locale.svelte.js';
 
   const CITATION_LIMIT = 4;
 

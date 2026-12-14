@@ -1,7 +1,7 @@
 <script>
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import InfoCard from '$lib/components/InfoCard.svelte';
-  import Section from '$lib/components/Section.svelte';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import InfoCard from '#lib/components/InfoCard.svelte';
+  import Section from '#lib/components/Section.svelte';
   import { assumptionsContent } from './assumptions.content.js';
 
   const C = $derived(assumptionsContent(getLocale()));

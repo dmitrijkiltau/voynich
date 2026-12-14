@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { ARCHIVED_CHECKS } from '$lib/components/sections/validierung/validation.data.js';
-import { linkFor, localeFromPath } from '$lib/i18n/link.js';
+import { ARCHIVED_CHECKS } from '#lib/components/sections/validierung/validation.data.js';
+import { linkFor, localeFromPath } from '#lib/i18n/link.js';
 
 /**
  * Old links to a test of the archived model (`/validation?check=cut`) lead to the

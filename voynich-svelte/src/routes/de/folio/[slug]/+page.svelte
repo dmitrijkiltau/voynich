@@ -1,5 +1,5 @@
 <script>
-  import FolioPage from '$lib/components/pages/FolioPage.svelte';
+  import FolioPage from '#lib/components/pages/FolioPage.svelte';
 
   let { data } = $props();
 </script>

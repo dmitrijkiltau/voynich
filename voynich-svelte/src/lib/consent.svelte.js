@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export const CONSENT_COOKIE = 'voynich_consent';
 export const CONSENT_STORAGE_KEY = 'voynich_consent';

@@ -24,9 +24,9 @@
  * outputs with `hapax_name_test.py --compare <response of /api/hapax>`.
  */
 
-import { CORPUS } from '$lib/corpus.js';
-import { createRng, tokenize } from '$lib/components/sections/validierung/random-text.utils.js';
-import { FOLIO_IDS } from '$lib/folio-index.js';
+import { CORPUS } from '#lib/corpus.js';
+import { createRng, tokenize } from '#lib/components/sections/validierung/random-text.utils.js';
+import { FOLIO_IDS } from '#lib/folio-index.js';
 import { RELEASE_RUN } from './validation.data.js';
 
 /** Word-initial gallows glyphs (including the bench ligatures). */

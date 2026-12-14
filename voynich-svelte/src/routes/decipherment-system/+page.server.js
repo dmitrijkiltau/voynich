@@ -1,1 +1,1 @@
-export { load } from '$lib/server/system-document.load.js';
+export { load } from '#lib/server/system-document.load.js';

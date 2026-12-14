@@ -2,37 +2,37 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { STATS, pageTitle } from '$lib';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-	import ToolShell from '$lib/components/ToolShell.svelte';
-	import ToolDossier from '$lib/components/ToolDossier.svelte';
-	import ToolPager from '$lib/components/ToolPager.svelte';
-	import ValidationBoard from '$lib/components/sections/validierung/ValidationBoard.svelte';
-	import ModelComparisonSection from '$lib/components/sections/validierung/ModelComparisonSection.svelte';
-	import TestsSection from '$lib/components/sections/validierung/TestsSection.svelte';
-	import SegmentationSection from '$lib/components/sections/validierung/SegmentationSection.svelte';
-	import EdgeCheckSection from '$lib/components/sections/validierung/EdgeCheckSection.svelte';
-	import WordLengthSection from '$lib/components/sections/validierung/WordLengthSection.svelte';
-	import SlotGrammarSection from '$lib/components/sections/validierung/SlotGrammarSection.svelte';
-	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
-	import ZipfSection from '$lib/components/sections/validierung/ZipfSection.svelte';
-	import HapaxSection from '$lib/components/sections/validierung/HapaxSection.svelte';
-	import AlphabetLabSection from '$lib/components/sections/validierung/AlphabetLabSection.svelte';
-	import ALPHABET_READINGS from '$lib/components/sections/validierung/alphabet-readings.json';
-	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
+	import { STATS, pageTitle } from '#lib';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+	import ToolShell from '#lib/components/ToolShell.svelte';
+	import ToolDossier from '#lib/components/ToolDossier.svelte';
+	import ToolPager from '#lib/components/ToolPager.svelte';
+	import ValidationBoard from '#lib/components/sections/validierung/ValidationBoard.svelte';
+	import ModelComparisonSection from '#lib/components/sections/validierung/ModelComparisonSection.svelte';
+	import TestsSection from '#lib/components/sections/validierung/TestsSection.svelte';
+	import SegmentationSection from '#lib/components/sections/validierung/SegmentationSection.svelte';
+	import EdgeCheckSection from '#lib/components/sections/validierung/EdgeCheckSection.svelte';
+	import WordLengthSection from '#lib/components/sections/validierung/WordLengthSection.svelte';
+	import SlotGrammarSection from '#lib/components/sections/validierung/SlotGrammarSection.svelte';
+	import EntropySection from '#lib/components/sections/validierung/EntropySection.svelte';
+	import ZipfSection from '#lib/components/sections/validierung/ZipfSection.svelte';
+	import HapaxSection from '#lib/components/sections/validierung/HapaxSection.svelte';
+	import AlphabetLabSection from '#lib/components/sections/validierung/AlphabetLabSection.svelte';
+	import ALPHABET_READINGS from '#lib/components/sections/validierung/alphabet-readings.json';
+	import OpenProblemsSection from '#lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import {
 		ARCHIVED_CHECKS, CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, zipfLevel,
-	} from '$lib/components/sections/validierung/validation.data.js';
-	import { getDefaultSegmentationResult } from '$lib/components/sections/validierung/segmentation.cache.js';
-	import { MANUSCRIPT_PROBLEMS } from '$lib/components/sections/validierung/open-problems.data.js';
-	import { MODELS, TEST_COUNT } from '$lib/components/sections/validierung/model-comparison.data.js';
-	import { wordLengthContent } from '$lib/components/sections/validierung/word-length.content.js';
-	import { slotGrammarContent } from '$lib/components/sections/validierung/slot-grammar.content.js';
-	import { entropyContent } from '$lib/components/sections/validierung/entropy.content.js';
-	import { getSectionNavItems } from '$lib/components/nav.data.js';
-	import { sidebar } from '$lib/sidebar.svelte.js';
+	} from '#lib/components/sections/validierung/validation.data.js';
+	import { getDefaultSegmentationResult } from '#lib/components/sections/validierung/segmentation.cache.js';
+	import { MANUSCRIPT_PROBLEMS } from '#lib/components/sections/validierung/open-problems.data.js';
+	import { MODELS, TEST_COUNT } from '#lib/components/sections/validierung/model-comparison.data.js';
+	import { wordLengthContent } from '#lib/components/sections/validierung/word-length.content.js';
+	import { slotGrammarContent } from '#lib/components/sections/validierung/slot-grammar.content.js';
+	import { entropyContent } from '#lib/components/sections/validierung/entropy.content.js';
+	import { getSectionNavItems } from '#lib/components/nav.data.js';
+	import { sidebar } from '#lib/sidebar.svelte.js';
 
-	/** @typedef {import('$lib/components/sections/validierung/validation.data.js').ValidationStatus} ValidationStatus */
+	/** @typedef {import('#lib/components/sections/validierung/validation.data.js').ValidationStatus} ValidationStatus */
 
 	/**
 	 * `manuscript`: the model-independent checks (/validation). `archive`: the tests
@@ -40,8 +40,8 @@
 	 * and views ArchiveValidationPage passes in, so this component does not load the model.
 	 * @type {{
 	 *   scope?: 'manuscript'|'archive',
-	 *   archiveStatuses?: Record<string, () => import('$lib/components/sections/validierung/validation.data.js').ValidationStatus>,
-	 *   archiveCheck?: import('svelte').Snippet<[string, (status: import('$lib/components/sections/validierung/validation.data.js').ValidationStatus) => void]>,
+	 *   archiveStatuses?: Record<string, () => import('#lib/components/sections/validierung/validation.data.js').ValidationStatus>,
+	 *   archiveCheck?: import('svelte').Snippet<[string, (status: import('#lib/components/sections/validierung/validation.data.js').ValidationStatus) => void]>,
 	 * }}
 	 */
 	let { scope = 'manuscript', archiveStatuses = {}, archiveCheck } = $props();
@@ -182,7 +182,7 @@
 		// A legacy `#id` anchor of an archived check belongs to the archive page now.
 		const legacy = page.url.hash.slice(1);
 		if (!archive && !page.url.searchParams.has('check') && ARCHIVED_CHECKS.includes(legacy)) {
-			goto(link(`/archive/validation?check=${legacy}`), { replaceState: true });
+			goto(link(`/archive/validation?check=${legacy}`), { replace: true });
 			return;
 		}
 

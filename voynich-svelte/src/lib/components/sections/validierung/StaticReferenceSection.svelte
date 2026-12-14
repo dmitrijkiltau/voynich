@@ -1,8 +1,8 @@
 <script>
-	import Section from '$lib/components/Section.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 	import { corpusSources } from './corpora.data.js';
 
 	/**

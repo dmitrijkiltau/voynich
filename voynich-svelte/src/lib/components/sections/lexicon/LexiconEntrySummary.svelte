@@ -1,9 +1,9 @@
 <script>
-	import { toStars } from '$lib';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
-	import { archivedFolioPath } from '$lib/eva-utils.js';
-	import { brAfterSemicolon } from '$lib/components/RuleDetail.svelte';
-	import { linkRuleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
+	import { toStars } from '#lib';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
+	import { archivedFolioPath } from '#lib/eva-utils.js';
+	import { brAfterSemicolon } from '#lib/components/RuleDetail.svelte';
+	import { linkRuleRefs } from '#lib/components/sections/grammar/grammar.meta.js';
 	import { lexiconContent } from './lexicon.content.js';
 	import { splitEvidence, RECORD_BY_EVA, RULE_BY_ID } from './lexicon-browser.utils.js';
 	import { hapaxClassOf, nearestOfHapax } from '../validierung/hapax.utils.js';

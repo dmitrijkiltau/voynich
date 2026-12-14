@@ -1,7 +1,7 @@
 <script>
-	import { contextPanel } from '$lib/context-panel.svelte.js';
-	import Button from '$lib/components/Button.svelte';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { contextPanel } from '#lib/context-panel.svelte.js';
+	import Button from '#lib/components/Button.svelte';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 </script>
 
 <div class="panel-overlay" class:visible={contextPanel.open} onclick={() => contextPanel.close()} aria-hidden="true"></div>
@@ -17,7 +17,7 @@
 	<div class="panel-body">
 		{#if contextPanel.type === 'lexicon' && contextPanel.data}
 			<!-- Opened from archived content only, so the lexicon card is loaded on demand. -->
-			{#await import('$lib/components/LexiconDetail.svelte') then { default: LexiconDetail }}
+			{#await import('#lib/components/LexiconDetail.svelte') then { default: LexiconDetail }}
 				<LexiconDetail entry={contextPanel.data} onNavigate={() => contextPanel.close()} />
 			{/await}
 

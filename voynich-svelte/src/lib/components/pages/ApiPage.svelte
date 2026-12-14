@@ -1,16 +1,16 @@
 <script>
-	import { pageTitle } from '$lib';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
+	import { pageTitle } from '#lib';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
 	import { onMount } from 'svelte';
-	import PageFooter from '$lib/components/PageFooter.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
-	import EndpointCard from '$lib/components/sections/api/EndpointCard.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import { resolveApiData } from '$lib/components/sections/api/api.data.js';
-	import { sidebar } from '$lib/sidebar.svelte.js';
-	import { restoreScrollFromHash, scrollToSection, watchSectionScroll } from '$lib/section-scrollspy.svelte.js';
+	import PageFooter from '#lib/components/PageFooter.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import ApiSidebar from '#lib/components/sections/api/ApiSidebar.svelte';
+	import EndpointCard from '#lib/components/sections/api/EndpointCard.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
+	import InfoCard from '#lib/components/InfoCard.svelte';
+	import { resolveApiData } from '#lib/components/sections/api/api.data.js';
+	import { sidebar } from '#lib/sidebar.svelte.js';
+	import { restoreScrollFromHash, scrollToSection, watchSectionScroll } from '#lib/section-scrollspy.svelte.js';
 
 	const categories = $derived(resolveApiData(getLocale()));
 

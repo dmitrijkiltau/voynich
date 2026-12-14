@@ -2,7 +2,7 @@
 	import FindingBars from './FindingBars.svelte';
 	import { openProblemsContent } from './open-problems.content.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
-	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, link } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * Findings (with links to their tests) and open questions of one open problem.

@@ -1,8 +1,8 @@
 <script>
 	import { STAR_TYPES, FOLIOS } from './margin-stars.data.js';
-	import InfoCard from '$lib/components/InfoCard.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import { toStars } from '$lib';
+	import InfoCard from '#lib/components/InfoCard.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import { toStars } from '#lib';
 	import { MARGIN_STARS_CONTENT as C } from './margin-stars.content.js';
 </script>
 

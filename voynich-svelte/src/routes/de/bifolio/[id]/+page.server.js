@@ -1,5 +1,5 @@
-import { BIFOLIOS, bifolioPageMeta, findBifolio } from '$lib/components/sections/folios/bifolio.server.js';
-import { linkFor, localeFromPath } from '$lib/i18n/link.js';
+import { BIFOLIOS, bifolioPageMeta, findBifolio } from '#lib/components/sections/folios/bifolio.server.js';
+import { linkFor, localeFromPath } from '#lib/i18n/link.js';
 import { error, redirect } from '@sveltejs/kit';
 
 /** @type {import('./$types').PageServerLoad} */

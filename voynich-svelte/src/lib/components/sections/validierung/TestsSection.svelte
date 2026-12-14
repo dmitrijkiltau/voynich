@@ -1,10 +1,10 @@
 <script>
-	import Section from '$lib/components/Section.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
 	import MethodDisclosure from './MethodDisclosure.svelte';
 	import TestFigures from './TestFigures.svelte';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
-	import { fmtDate } from '$lib/i18n/messages.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
+	import { fmtDate } from '#lib/i18n/messages.js';
 	import { modelComparisonContent } from './model-comparison.content.js';
 	import { PREREGISTERED_COUNT, TEST_REGISTER } from './model-comparison.data.js';
 	import { testFiguresContent } from './test-figures.content.js';

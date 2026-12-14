@@ -1,16 +1,16 @@
 <script>
-  import { deriveParagraphInfo, toVoynichFont } from '$lib/eva-utils.js';
-  import { lazyModule } from '$lib/lazy.svelte.js';
+  import { deriveParagraphInfo, toVoynichFont } from '#lib/eva-utils.js';
+  import { lazyModule } from '#lib/lazy.svelte.js';
   import { loadWordBoxes, placeWords, rowHeight } from './word-boxes.utils.js';
-  import Popover from '$lib/components/Popover.svelte';
-  import Star from '$lib/components/Star.svelte';
-  import StarDetail from '$lib/components/StarDetail.svelte';
+  import Popover from '#lib/components/Popover.svelte';
+  import Star from '#lib/components/Star.svelte';
+  import StarDetail from '#lib/components/StarDetail.svelte';
   import { page } from '$app/state';
 
   /**
    * @typedef {{
    *   id: string,
-   *   tokens: import('$lib/eva-utils.js').EvaToken[],
+   *   tokens: import('#lib/eva-utils.js').EvaToken[],
    *   star: any,
    * }} Line
    */
@@ -35,7 +35,7 @@
   let { folioData = null, folioId = '', imageSize, transcription = false, voynich = false, showArchive = false, opacity = 80 } = $props();
 
   // The archived model is loaded only once its toggle is on.
-  const archiveUi = lazyModule(() => import('$lib/components/sections/archive/consensus-archive.ui.js'), () => showArchive);
+  const archiveUi = lazyModule(() => import('#lib/components/sections/archive/consensus-archive.ui.js'), () => showArchive);
 
   let loaded = $state.raw(
     /** @type {{ folioId: string, boxes: import('./word-boxes.utils.js').FolioBoxes | null } | null} */ (null)
@@ -176,7 +176,7 @@
   </Popover>
 {/snippet}
 
-{#snippet plant(/** @type {import('$lib/eva-utils.js').EvaToken} */ tok)}
+{#snippet plant(/** @type {import('#lib/eva-utils.js').EvaToken} */ tok)}
   {#if tok.postMarkers.includes('plant')}
     <span class="tl-plant">{'{plant}'}</span>
   {/if}

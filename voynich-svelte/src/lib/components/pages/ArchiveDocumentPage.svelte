@@ -1,17 +1,17 @@
 <script>
-  import DocumentShell from '$lib/components/DocumentShell.svelte';
-  import ArchiveNav from '$lib/components/ArchiveNav.svelte';
-  import ArchiveNotice from '$lib/components/ArchiveNotice.svelte';
-  import ProblemFindings from '$lib/components/sections/validierung/ProblemFindings.svelte';
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import { summaryContent } from '$lib/components/sections/archive/summary.content.js';
-  import { methodologyContent } from '$lib/components/sections/methodology/methodology.content.js';
-  import { gibberishContent } from '$lib/components/sections/validierung/gibberish.content.js';
-  import { referencesContent } from '$lib/components/sections/archive/references.content.js';
-  import { wordClassesContent } from '$lib/components/sections/methodology/word-classes.content.js';
-  import { archiveDocChrome } from '$lib/components/sections/archive/archive-doc.chrome.js';
+  import DocumentShell from '#lib/components/DocumentShell.svelte';
+  import ArchiveNav from '#lib/components/ArchiveNav.svelte';
+  import ArchiveNotice from '#lib/components/ArchiveNotice.svelte';
+  import ProblemFindings from '#lib/components/sections/validierung/ProblemFindings.svelte';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import { summaryContent } from '#lib/components/sections/archive/summary.content.js';
+  import { methodologyContent } from '#lib/components/sections/methodology/methodology.content.js';
+  import { gibberishContent } from '#lib/components/sections/validierung/gibberish.content.js';
+  import { referencesContent } from '#lib/components/sections/archive/references.content.js';
+  import { wordClassesContent } from '#lib/components/sections/methodology/word-classes.content.js';
+  import { archiveDocChrome } from '#lib/components/sections/archive/archive-doc.chrome.js';
 
-  /** @type {{ data: ReturnType<typeof import('$lib/components/sections/archive/archive-document.data.js').buildArchiveDocumentData> }} */
+  /** @type {{ data: ReturnType<typeof import('#lib/components/sections/archive/archive-document.data.js').buildArchiveDocumentData> }} */
   let { data } = $props();
 
   const L = $derived(archiveDocChrome(getLocale()));

@@ -1,6 +1,6 @@
 <script>
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import Section from '$lib/components/Section.svelte';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import Section from '#lib/components/Section.svelte';
   import { manuscriptOverviewContent } from './manuscript-overview.content.js';
 
   const C = $derived(manuscriptOverviewContent(getLocale()));

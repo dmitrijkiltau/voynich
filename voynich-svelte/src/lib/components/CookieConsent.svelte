@@ -1,11 +1,11 @@
 <script>
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import Button from './Button.svelte';
 	import { FOOTER_CONTENT } from './footer.content.js';
-	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
-	import { pick } from '$lib/i18n/messages.js';
+	import { getLocale, tt, link } from '#lib/i18n/locale.svelte.js';
+	import { pick } from '#lib/i18n/messages.js';
 	import {
 		ACTIVE_CATEGORIES,
 		acceptAll,
@@ -19,7 +19,7 @@
 		rejectAll,
 		saveSelection,
 		toggleConsent,
-	} from '$lib/consent.svelte.js';
+	} from '#lib/consent.svelte.js';
 
 	let categories = $state({ ...getConsent() });
 	let panelEl = $state(/** @type {HTMLElement|null} */ (null));

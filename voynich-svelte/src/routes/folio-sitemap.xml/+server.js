@@ -1,4 +1,4 @@
-import { BIFOLIOS } from '$lib/components/sections/folios/bifolio.server.js';
+import { BIFOLIOS } from '#lib/components/sections/folios/bifolio.server.js';
 
 /**
  * Folio sitemap — one entry per folio and per bifolio (language-neutral

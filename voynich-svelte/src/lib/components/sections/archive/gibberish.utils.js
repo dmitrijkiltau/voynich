@@ -1,8 +1,8 @@
-import { toStars } from '$lib/star-utils.js';
-import { PREFIX_STRIPPING, R41_SLOT, R41_RELATIV_SLOT } from '$lib/components/sections/grammar/grammar.data.js';
-import { buildWordClassMap } from '$lib/components/sections/methodology/word-classes.data.js';
-import { LEXICON as _RAW_LEXICON } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { createRng, generateWord, generateHapax, BANK_CLUSTERS, tokenize, trainMarkov2, generateMarkov2Word } from '$lib/components/sections/validierung/random-text.utils.js';
+import { toStars } from '#lib/star-utils.js';
+import { PREFIX_STRIPPING, R41_SLOT, R41_RELATIV_SLOT } from '#lib/components/sections/grammar/grammar.data.js';
+import { buildWordClassMap } from '#lib/components/sections/methodology/word-classes.data.js';
+import { LEXICON as _RAW_LEXICON } from '#lib/components/sections/lexicon/lexicon.data.js';
+import { createRng, generateWord, generateHapax, BANK_CLUSTERS, tokenize, trainMarkov2, generateMarkov2Word } from '#lib/components/sections/validierung/random-text.utils.js';
 
 const WORD_CLASS_MAP = buildWordClassMap();
 const _LEXICON_EVA_SET = new Set(_RAW_LEXICON.map((/** @type {any} */ e) => e.eva));

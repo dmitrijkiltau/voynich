@@ -1,9 +1,9 @@
-import { LEXICON, RULES } from '$lib/components/sections/archive/model.js';
+import { LEXICON, RULES } from '#lib/components/sections/archive/model.js';
 import { error } from '@sveltejs/kit';
-import { getLexiconRules } from '$lib/components/sections/lexicon/lexicon.data.js';
-import { buildEvidenceRows, ruleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
-import { linkFor } from '$lib/i18n/link.js';
-import { t } from '$lib/i18n/messages.js';
+import { getLexiconRules } from '#lib/components/sections/lexicon/lexicon.data.js';
+import { buildEvidenceRows, ruleRefs } from '#lib/components/sections/grammar/grammar.meta.js';
+import { linkFor } from '#lib/i18n/link.js';
+import { t } from '#lib/i18n/messages.js';
 
 /**
  * Grammar rule page loader, shared by /grammar/[rule] and /de/grammatik/[rule]

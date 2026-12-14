@@ -1,11 +1,11 @@
 <script>
 	import { untrack } from 'svelte';
-	import { STATS } from '$lib';
-	import Button from '$lib/components/Button.svelte';
+	import { STATS } from '#lib';
+	import Button from '#lib/components/Button.svelte';
 	import ApiCodeBlock from './ApiCodeBlock.svelte';
-	import DataTable from '$lib/components/DataTable.svelte';
+	import DataTable from '#lib/components/DataTable.svelte';
 	import { endpointCardContent } from './endpoint-card.content.js';
-	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
+	import { getLocale, link } from '#lib/i18n/locale.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
 
 	const C = $derived(endpointCardContent(getLocale()));

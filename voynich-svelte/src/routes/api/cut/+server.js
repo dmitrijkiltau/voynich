@@ -1,11 +1,10 @@
-import { json } from '@sveltejs/kit';
-import { LEXICON } from '$lib/components/sections/archive/model.js';
-import { TOKEN_INDEX, PARAGRAPH_POOL } from '$lib/token-index.js';
-import { RULES } from '$lib/components/sections/grammar/grammar-rules.data.js';
-import { createRng } from '$lib/components/sections/validierung/random-text.utils.js';
-import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from '$lib/components/sections/validierung/cut.utils.js';
-import { runGenerativeCutProtocol } from '$lib/components/sections/validierung/cut-generative.utils.js';
-import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from '$lib/components/sections/validierung/cut-sequential.utils.js';
+import { LEXICON } from '#lib/components/sections/archive/model.js';
+import { TOKEN_INDEX, PARAGRAPH_POOL } from '#lib/token-index.js';
+import { RULES } from '#lib/components/sections/grammar/grammar-rules.data.js';
+import { createRng } from '#lib/components/sections/validierung/random-text.utils.js';
+import { buildSamplePool, seededSample, scoreSampledTokens, op5Verdict, op5VerdictCollapsed, op5CollapsedCitable } from '#lib/components/sections/validierung/cut.utils.js';
+import { runGenerativeCutProtocol } from '#lib/components/sections/validierung/cut-generative.utils.js';
+import { runSequentialCutProtocol, SEQUENTIAL_FORMALIZED_RULES } from '#lib/components/sections/validierung/cut-sequential.utils.js';
 import { version } from '../../../../package.json';
 
 const MIN_SAMPLE = 50;
@@ -15,9 +14,9 @@ const DEFAULT_SEED = 42;
 const CACHE_MAX = 50;
 
 /** @type {Map<string, {
- *   phase1: import('$lib/components/sections/validierung/cut.utils.js').CutProtocolResult,
- *   phase2: import('$lib/components/sections/validierung/cut-generative.utils.js').GenerativeCutProtocolResult,
- *   phase2b: import('$lib/components/sections/validierung/cut-sequential.utils.js').SequentialCutProtocolResult,
+ *   phase1: import('#lib/components/sections/validierung/cut.utils.js').CutProtocolResult,
+ *   phase2: import('#lib/components/sections/validierung/cut-generative.utils.js').GenerativeCutProtocolResult,
+ *   phase2b: import('#lib/components/sections/validierung/cut-sequential.utils.js').SequentialCutProtocolResult,
  * }>} */
 const cache = new Map();
 
@@ -108,7 +107,7 @@ function parseParams(url) {
 	if (sampleSizeParam !== null) {
 		sampleSize = parseInt(sampleSizeParam, 10);
 		if (isNaN(sampleSize) || sampleSize < MIN_SAMPLE || sampleSize > MAX_SAMPLE) {
-			return json(
+			return Response.json(
 				{ error: `sampleSize must be between ${MIN_SAMPLE} and ${MAX_SAMPLE}` },
 				{ status: 400 },
 			);
@@ -120,7 +119,7 @@ function parseParams(url) {
 	if (seedParam !== null) {
 		seed = parseInt(seedParam, 10);
 		if (isNaN(seed)) {
-			return json({ error: 'seed must be a number' }, { status: 400 });
+			return Response.json({ error: 'seed must be a number' }, { status: 400 });
 		}
 	} else {
 		// Fixed default (OP5-Audit 2026-08-01): a timestamp default made every
@@ -139,7 +138,7 @@ export function GET({ url }) {
 
 	const { sampleSize, seed, perToken } = parsed;
 	const body = buildResponse(seed, sampleSize, perToken);
-	return json(body, {
+	return Response.json(body, {
 		headers: { 'Access-Control-Allow-Origin': '*' },
 	});
 }

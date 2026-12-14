@@ -1,6 +1,6 @@
-import { FOLIO_PAGES } from '$lib/index.js';
-import { getFolioData, slugToFolioId, expandFolioSlug } from '$lib/components/sections/folios/folio.markdown.js';
-import { linkFor, localeFromPath } from '$lib/i18n/link.js';
+import { FOLIO_PAGES } from '#lib/index.js';
+import { getFolioData, slugToFolioId, expandFolioSlug } from '#lib/components/sections/folios/folio.markdown.js';
+import { linkFor, localeFromPath } from '#lib/i18n/link.js';
 import { error, redirect } from '@sveltejs/kit';
 
 const ALL_FOLIOS = FOLIO_PAGES.flatMap(q => q.pages);

@@ -1,5 +1,5 @@
 <script>
-  import BifolioPage from '$lib/components/pages/BifolioPage.svelte';
+  import BifolioPage from '#lib/components/pages/BifolioPage.svelte';
 
   let { data } = $props();
 </script>

@@ -1,10 +1,10 @@
 <script>
-	import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
-	import { pageTitle } from '$lib';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import ToolShell from '$lib/components/ToolShell.svelte';
-	import TranslatorSection from '$lib/components/sections/archive/TranslatorSection.svelte';
-	import { evaBar } from '$lib/eva-bar.svelte.js';
+	import { MODEL_STATS } from '#lib/components/sections/archive/model-stats.js';
+	import { pageTitle } from '#lib';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import ToolShell from '#lib/components/ToolShell.svelte';
+	import TranslatorSection from '#lib/components/sections/archive/TranslatorSection.svelte';
+	import { evaBar } from '#lib/eva-bar.svelte.js';
 </script>
 
 <svelte:head>

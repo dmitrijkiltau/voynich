@@ -5,8 +5,8 @@
  * expensive step (see segmentation.utils.js).
  */
 
-import { TOKEN_INDEX, WORD_INDEX } from '$lib/token-index.js';
-import { createRng, trainMarkov2, generateMarkov2Word } from '$lib/components/sections/validierung/random-text.utils.js';
+import { TOKEN_INDEX, WORD_INDEX } from '#lib/token-index.js';
+import { createRng, trainMarkov2, generateMarkov2Word } from '#lib/components/sections/validierung/random-text.utils.js';
 import { NAIBBE_SAMPLE } from './naibbe-sample.data.js';
 import { RELEASE_RUN } from './validation.data.js';
 import {

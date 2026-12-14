@@ -26,7 +26,7 @@ The controlled tests behind the validation page's model comparison (encoding tes
 
 The archived Hebrew reading model has its own document, served at `/de/archiv/system.md`; it is not exported to the root.
 
-The generator (`markdown-export.js`) uses Vite features (`$lib`, `import.meta.glob`), so the script loads it through Vite's module loader in-process; no server is started and no port is opened. Exports of older versions are removed from the root and stay in the git history.
+The generator (`markdown-export.js`) uses Vite features (`#lib`, `import.meta.glob`), so the script loads it through Vite's module loader in-process; no server is started and no port is opened. Exports of older versions are removed from the root and stay in the git history.
 
 ## Model freeze
 

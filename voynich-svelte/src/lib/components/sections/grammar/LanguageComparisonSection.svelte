@@ -1,9 +1,9 @@
 <script>
-	import Section from '$lib/components/Section.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import RuleButton from '$lib/components/RuleButton.svelte';
-	import { getLocale, link } from '$lib/i18n/locale.svelte.js';
-	import { pick } from '$lib/i18n/messages.js';
+	import Section from '#lib/components/Section.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import RuleButton from '#lib/components/RuleButton.svelte';
+	import { getLocale, link } from '#lib/i18n/locale.svelte.js';
+	import { pick } from '#lib/i18n/messages.js';
 	import { LANGUAGE_TOTALS } from '../folios/folio-register.data.js';
 	import { COMPARISON, CONCLUSION, EVIDENCE } from './language-comparison.data.js';
 	import { languageComparisonContent } from './language-comparison.content.js';

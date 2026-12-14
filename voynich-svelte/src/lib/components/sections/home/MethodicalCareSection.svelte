@@ -1,7 +1,7 @@
 <script>
-  import { getLocale } from '$lib/i18n/locale.svelte.js';
-  import Section from '$lib/components/Section.svelte';
-  import InfoCard from '$lib/components/InfoCard.svelte';
+  import { getLocale } from '#lib/i18n/locale.svelte.js';
+  import Section from '#lib/components/Section.svelte';
+  import InfoCard from '#lib/components/InfoCard.svelte';
   import { methodicalCareContent } from './methodical-care.content.js';
 
   const C = $derived(methodicalCareContent(getLocale()));

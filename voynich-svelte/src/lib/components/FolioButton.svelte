@@ -1,7 +1,7 @@
 <script>
-  import { archivedFolioPath } from '$lib/eva-utils.js';
+  import { archivedFolioPath } from '#lib/eva-utils.js';
   import Button from './Button.svelte';
-  import { link } from '$lib/i18n/locale.svelte.js';
+  import { link } from '#lib/i18n/locale.svelte.js';
 
   /**
    * @type {{

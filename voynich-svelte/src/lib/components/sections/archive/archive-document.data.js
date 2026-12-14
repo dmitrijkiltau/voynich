@@ -1,5 +1,5 @@
-import { MAPPING, PREFIXES, RULES } from '$lib/components/sections/archive/model.js';
-import { MODEL_STATS, getModelStats, resolveModelProblem } from '$lib/components/sections/archive/model-stats.js';
+import { MAPPING, PREFIXES, RULES } from '#lib/components/sections/archive/model.js';
+import { MODEL_STATS, getModelStats, resolveModelProblem } from '#lib/components/sections/archive/model-stats.js';
 import { GRAMMAR_PREFIXES_DISPLAY as GRAMMAR_PREFIXES, GRAMMAR_SUFFIXES, VERB_PARADIGM } from '../grammar/grammar.data.js';
 import { TESTED, STATS as BACKTEST_STATS, localizedTest } from '../validierung/backtest.data.js';
 import { runChecks, deriveBacktestStats } from '../validierung/backtest.runner.js';
@@ -12,7 +12,7 @@ import { CONFIDENCE_SCALE, ANCHOR_FOLIOS } from '../methodology/methodology.data
 import { ARCHIVED_PROBLEMS } from '../validierung/open-problems.data.js';
 import { openProblemsContent } from '../validierung/open-problems.content.js';
 import { getLexiconRules } from '../lexicon/lexicon.data.js';
-import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries, _positionProfile } from '$lib/mapping-data.js';
+import { _gibberish, _gibberishControls, _ALIAS_REVERSE, _numI, _numII, _pctI, _pctII, _ragDe, _ragContext, _allLexEntries, _positionProfile } from '#lib/mapping-data.js';
 import { releaseBacktestNull } from '../validierung/protocol.cache.js';
 import { THRESHOLDS, gibberishProtocolLevel } from '../validierung/validation.data.js';
 import { archiveDocChrome } from './archive-doc.chrome.js';

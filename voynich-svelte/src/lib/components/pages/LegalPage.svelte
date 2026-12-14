@@ -1,10 +1,10 @@
 <script>
-	import { pageTitle } from '$lib';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
-	import { linkFor } from '$lib/i18n/link.js';
-	import PageShell from '$lib/components/PageShell.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import { LEGAL_CONTENT } from '$lib/components/sections/legal/legal.content.js';
+	import { pageTitle } from '#lib';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
+	import { linkFor } from '#lib/i18n/link.js';
+	import PageShell from '#lib/components/PageShell.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import { LEGAL_CONTENT } from '#lib/components/sections/legal/legal.content.js';
 
 	/** @type {{ kind: 'imprint'|'privacy' }} */
 	let { kind } = $props();

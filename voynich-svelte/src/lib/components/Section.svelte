@@ -1,5 +1,5 @@
 <script>
-	import { slugify } from '$lib/render-markdown.js';
+	import { slugify } from '#lib/render-markdown.js';
 
 	/**
 	 * @typedef {Object} Props

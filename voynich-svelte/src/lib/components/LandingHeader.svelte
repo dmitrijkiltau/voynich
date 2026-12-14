@@ -1,12 +1,12 @@
 <script>
-	import { page } from '$app/stores';
-	import { getNavTree } from '$lib/components/nav.data.js';
-	import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
-	import { sidebar } from '$lib/sidebar.svelte.js';
-	import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import ValidationSidebar from '$lib/components/sections/validierung/ValidationSidebar.svelte';
-	import ApiSidebar from '$lib/components/sections/api/ApiSidebar.svelte';
+	import { page } from '$app/state';
+	import { getNavTree } from '#lib/components/nav.data.js';
+	import { getLocale, tt, link } from '#lib/i18n/locale.svelte.js';
+	import { sidebar } from '#lib/sidebar.svelte.js';
+	import LanguageSwitcher from '#lib/components/LanguageSwitcher.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import ValidationSidebar from '#lib/components/sections/validierung/ValidationSidebar.svelte';
+	import ApiSidebar from '#lib/components/sections/api/ApiSidebar.svelte';
 
 	let menuOpen = $state(false);
 
@@ -18,7 +18,7 @@
 	 * @param {{ label: string, href: string, match?: string }} item
 	 */
 	function isActive(item) {
-		const path = $page.url.pathname;
+		const path = page.url.pathname;
 		if (path === item.href || path.startsWith(item.href + '/')) return true;
 		if (item.match && path.startsWith(item.match + '/')) return true;
 		return false;

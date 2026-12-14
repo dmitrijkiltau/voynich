@@ -1,5 +1,5 @@
 import { FOLIO_PAGES, LACUNA } from './folio.data.js';
-import { folioSlug } from '$lib/eva-utils.js';
+import { folioSlug } from '#lib/eva-utils.js';
 
 const _folios = /** @type {Record<string, any>} */ (
   import.meta.glob('../../../folios/*.json', { eager: true })

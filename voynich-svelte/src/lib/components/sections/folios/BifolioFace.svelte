@@ -1,6 +1,6 @@
 <script>
   import { SvelteSet } from 'svelte/reactivity';
-  import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+  import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
   import { bifolioContent } from './bifolio.content.js';
 
   /**

@@ -1,22 +1,22 @@
 <script>
 	import MethodDisclosure from './MethodDisclosure.svelte';
 	import { onMount } from 'svelte';
-	import { LEXICON } from '$lib/components/sections/archive/model.js';
-	import { MODEL_STATS } from '$lib/components/sections/archive/model-stats.js';
-	import { generateHapax, createRng, freshSeed } from '$lib/components/sections/validierung/random-text.utils.js';
-	import { analyzeWord, computeRunStats } from '$lib/components/sections/archive/gibberish.utils.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
-	import { fmtDate } from '$lib/i18n/messages.js';
+	import { LEXICON } from '#lib/components/sections/archive/model.js';
+	import { MODEL_STATS } from '#lib/components/sections/archive/model-stats.js';
+	import { generateHapax, createRng, freshSeed } from '#lib/components/sections/validierung/random-text.utils.js';
+	import { analyzeWord, computeRunStats } from '#lib/components/sections/archive/gibberish.utils.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
+	import { fmtDate } from '#lib/i18n/messages.js';
 	import { gibberishContent } from './gibberish.content.js';
-	import Section from '$lib/components/Section.svelte';
-	import StatGrid from '$lib/components/StatGrid.svelte';
-	import StatCard from '$lib/components/StatCard.svelte';
-	import Button from '$lib/components/Button.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import StatGrid from '#lib/components/StatGrid.svelte';
+	import StatCard from '#lib/components/StatCard.svelte';
+	import Button from '#lib/components/Button.svelte';
 	import ThresholdScale from './ThresholdScale.svelte';
 	import StripChart from './StripChart.svelte';
 	import RunControls from './RunControls.svelte';
 	import ProtocolVerdict from './ProtocolVerdict.svelte';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 	import { RELEASE_RUN, THRESHOLDS, zoneLabels, zoneLevel, gibberishProtocolLevel } from './validation.data.js';
 	import { releaseGibberish, runGibberishProtocol } from './protocol.cache.js';
 

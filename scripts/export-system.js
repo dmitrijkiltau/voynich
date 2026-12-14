@@ -5,7 +5,7 @@
  * at /de/voynich-entzifferungssystem.md (generateMarkdown('de') in
  * markdown-export.js), so audits always compare against the current release.
  *
- * markdown-export.js relies on Vite features ($lib alias, import.meta.glob over
+ * markdown-export.js relies on Vite features (#lib subpath import, import.meta.glob over
  * the folio JSONs, .svelte.js runes), so it is loaded through Vite's module
  * loader in-process: no HTTP server is started and no port is opened.
  *
@@ -30,7 +30,7 @@ const PREFIX  = 'voynich-entzifferungssystem-';
 const version = JSON.parse(readFileSync(resolve(APP, 'package.json'), 'utf8')).version;
 const target  = `${PREFIX}${version}.md`;
 
-// SvelteKit resolves svelte.config.js and src/ from the working directory.
+// SvelteKit resolves src/ from the working directory.
 process.chdir(APP);
 const { createServer } = await import(pathToFileURL(resolve(APP, 'node_modules/vite/dist/node/index.js')).href);
 const vite = await createServer({

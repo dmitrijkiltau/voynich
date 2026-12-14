@@ -1,5 +1,5 @@
-import { linkFor, isDePath } from '$lib/i18n/link.js';
-import { LOCALE_COOKIE, resolveLocale } from '$lib/i18n/persistence.js';
+import { linkFor, isDePath } from '#lib/i18n/link.js';
+import { LOCALE_COOKIE, resolveLocale } from '#lib/i18n/persistence.js';
 
 /**
  * @param {string} header Raw Cookie header.
@@ -50,7 +50,7 @@ function isKnownPage(path) {
 	return KNOWN_PAGE_PREFIXES.some((p) => path === p || path.startsWith(p + '/'));
 }
 
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 export async function handle({ event, resolve }) {
 	const url = event.url;
 	const path = url.pathname;

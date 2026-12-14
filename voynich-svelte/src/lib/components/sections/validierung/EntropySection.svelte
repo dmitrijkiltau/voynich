@@ -4,7 +4,7 @@
 	import { ENTROPY_STATS, SOURCE_KEYS } from './entropy.data.js';
 	import DotPlot from './DotPlot.svelte';
 	import { CORPUS_COLORS, formatFigure } from './validation.data.js';
-	import { getLocale } from '$lib/i18n/locale.svelte.js';
+	import { getLocale } from '#lib/i18n/locale.svelte.js';
 
 	const locale = $derived(getLocale());
 	const C = $derived(entropyContent(locale));

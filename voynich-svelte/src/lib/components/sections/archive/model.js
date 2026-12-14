@@ -2,10 +2,10 @@
  * Data of the archived Hebrew reading model: lexicon, grammar rules and mapping. Its
  * figures are in model-stats.js. Import it from archived pages, archived endpoints
  * and the archive toggle only (there with a dynamic import); everything model-independent
- * comes from $lib.
+ * comes from #lib.
  */
-import { compareRuleIds } from '$lib/eva-utils.js';
-import { WORD_INDEX } from '$lib/token-index.js';
+import { compareRuleIds } from '#lib/eva-utils.js';
+import { WORD_INDEX } from '#lib/token-index.js';
 import { MAPPING, PREFIXES } from '../methodology/mapping.data.js';
 import { LEXICON as _RAW_LEXICON, STEM_WORDS as _RAW_STEM_WORDS } from '../lexicon/lexicon.data.js';
 import { getLexiconMeta, getRuleMeta, CONSECUTIVE_TOKENS, citedFoliosFromNotes, checkRuleEvidenceDrift, getRuleEvidenceFromFolios, R8_AUGE_TOKENS, countBankClusterOccurrences } from '../lexicon/lexicon.meta.js';

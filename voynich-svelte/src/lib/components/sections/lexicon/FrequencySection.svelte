@@ -1,7 +1,7 @@
 <script>
 	import FrequencyPanel from './FrequencyPanel.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import { tt } from '$lib/i18n/locale.svelte.js';
+	import Section from '#lib/components/Section.svelte';
+	import { tt } from '#lib/i18n/locale.svelte.js';
 
 	/** @typedef {'words' | 'letters'} FrequencyType */
 

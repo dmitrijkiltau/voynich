@@ -1,9 +1,9 @@
 <script>
-	import { pageTitle } from '$lib';
-	import { totals } from '$lib/components/sections/folios/folio-register.data.js';
-	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
-	import ToolShell from '$lib/components/ToolShell.svelte';
-	import FolioRegisterSection from '$lib/components/sections/folios/FolioRegisterSection.svelte';
+	import { pageTitle } from '#lib';
+	import { totals } from '#lib/components/sections/folios/folio-register.data.js';
+	import { getLocale, tt } from '#lib/i18n/locale.svelte.js';
+	import ToolShell from '#lib/components/ToolShell.svelte';
+	import FolioRegisterSection from '#lib/components/sections/folios/FolioRegisterSection.svelte';
 
 	/** Filter/view toolbar supplied by the register, rendered in the bar. @type {import('svelte').Snippet | undefined} */
 	let toolbar = $state();

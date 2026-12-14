@@ -1,8 +1,8 @@
 <script>
-	import Chip from '$lib/components/Chip.svelte';
-	import { toStars } from '$lib';
+	import Chip from '#lib/components/Chip.svelte';
+	import { toStars } from '#lib';
 	import { parseSyntax } from './grammar.meta.js';
-	import { link } from '$lib/i18n/locale.svelte.js';
+	import { link } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * @type {{

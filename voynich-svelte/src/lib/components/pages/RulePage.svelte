@@ -1,22 +1,22 @@
 <script>
-	import { STATS, toStars } from '$lib';
-	import ToolShell from '$lib/components/ToolShell.svelte';
-	import ToolPager from '$lib/components/ToolPager.svelte';
-	import ToolPanel from '$lib/components/ToolPanel.svelte';
-	import ToolDossier from '$lib/components/ToolDossier.svelte';
-	import EvidenceGrid from '$lib/components/EvidenceGrid.svelte';
-	import RuleSummary from '$lib/components/sections/grammar/RuleSummary.svelte';
-	import { grammarRulesContent } from '$lib/components/sections/grammar/grammar-rules.content.js';
-	import { parseSyntax, linkRuleRefs } from '$lib/components/sections/grammar/grammar.meta.js';
-	import { RULE_BY_ID } from '$lib/components/sections/lexicon/lexicon-browser.utils.js';
-	import { archivedFolioPath } from '$lib/eva-utils.js';
-	import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
+	import { STATS, toStars } from '#lib';
+	import ToolShell from '#lib/components/ToolShell.svelte';
+	import ToolPager from '#lib/components/ToolPager.svelte';
+	import ToolPanel from '#lib/components/ToolPanel.svelte';
+	import ToolDossier from '#lib/components/ToolDossier.svelte';
+	import EvidenceGrid from '#lib/components/EvidenceGrid.svelte';
+	import RuleSummary from '#lib/components/sections/grammar/RuleSummary.svelte';
+	import { grammarRulesContent } from '#lib/components/sections/grammar/grammar-rules.content.js';
+	import { parseSyntax, linkRuleRefs } from '#lib/components/sections/grammar/grammar.meta.js';
+	import { RULE_BY_ID } from '#lib/components/sections/lexicon/lexicon-browser.utils.js';
+	import { archivedFolioPath } from '#lib/eva-utils.js';
+	import { getLocale, link, tt } from '#lib/i18n/locale.svelte.js';
 
 	/**
 	 * Grammar rule page, shared by /grammar/[rule] and /de/grammatik/[rule]: a
 	 * dossier with the rule summary in a sticky sidebar and compact panels for
 	 * syntax, evidence and the lexicon entries citing the rule.
-	 * @type {{ data: Awaited<ReturnType<typeof import('$lib/server/rule-page.load.js').load>> }}
+	 * @type {{ data: Awaited<ReturnType<typeof import('#lib/server/rule-page.load.js').load>> }}
 	 */
 	let { data } = $props();
 

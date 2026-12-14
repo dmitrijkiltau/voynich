@@ -24,7 +24,7 @@ const TARGET = resolve(__dir, '../voynich-svelte/src/lib/components/sections/lex
 const META   = resolve(__dir, '../voynich-svelte/src/lib/components/sections/lexicon/lexicon.meta.js');
 const DRY    = !process.argv.includes('--write');
 
-// lexicon.meta.js imports Vite-only modules ($lib, import.meta.glob), so read
+// lexicon.meta.js imports Vite-only modules (#lib, import.meta.glob), so read
 // AUTO_DERIVED_RULES textually instead of importing it.
 function loadAutoDerivedRules() {
   const metaSrc = readFileSync(META, 'utf-8');

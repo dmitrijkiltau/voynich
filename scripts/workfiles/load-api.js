@@ -27,7 +27,7 @@ import { pathToFileURL } from 'url';
  * @returns {Promise<T>}
  */
 async function withVite(appDir, fn) {
-  // SvelteKit resolves svelte.config.js and src/ from the working directory.
+  // SvelteKit resolves src/ from the working directory.
   process.chdir(appDir);
   const { createServer } = await import(pathToFileURL(resolve(appDir, 'node_modules/vite/dist/node/index.js')).href);
   const vite = await createServer({

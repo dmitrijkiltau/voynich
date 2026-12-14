@@ -4,7 +4,7 @@ See @CLAUDE.md for operating rules and context on token-efficient execution.
 
 Voynich Manuscript research application. It tests competing models of how the text arose (verbose ciphers over several plaintext languages, a Hebrew reading model, meaningless generators) with the same statistics against control texts. It is committed to no hypothesis.
 
-Stack: SvelteKit 2, Svelte 5 (runes), JavaScript with JSDoc, Vite 8, `@sveltejs/adapter-node`.
+Stack: SvelteKit 3, Svelte 5 (runes), JavaScript with JSDoc, Vite 8, `@sveltejs/adapter-node`.
 
 | Path | Content |
 |---|---|
@@ -28,6 +28,7 @@ Decision of 2026-11-14. The model has not passed the control tests. Its translat
 
 - English code and comments. JSDoc `@typedef` for types; no `*.ts`/`*.tsx`.
 - Runes only (`$state`, `$derived`, `$effect`, `$props`); no legacy patterns unless already nearby.
+- Library imports use `#lib/…` with the file extension (`package.json` `imports`); JSON endpoints return `Response.json()`.
 - Modern, widely available CSS (2026 baseline), especially nesting. Colors, font sizes, spacing, radii and shadows come from the tokens in `voynich-svelte/src/_tokens.css`.
 - Components: reuse → refactor → extend → create (only if reuse would cost clarity). No near-copies.
 - Content lives in data files (`*.data.js`, `*.content.js`), not in components. No parallel data structures.
@@ -43,7 +44,7 @@ Paths relative to `voynich-svelte/src/lib/`. Use these structures; do not duplic
 |---|---|
 | Folio data | `folios/` |
 | Page content and data | `components/sections/` |
-| Site-wide, model-independent data (`$lib`) | `index.js` |
+| Site-wide, model-independent data (`#lib`) | `index.js` |
 | Folio ids, Currier classes | `folio-index.js` |
 | Corpus base: every locus with class, role, paragraph; named views (spec `scripts/CORPUS.md`) | `corpus.js`, rules in `locus-classes.data.js` |
 | Token, word, paragraph indexes | `token-index.js` |
@@ -54,7 +55,7 @@ Paths relative to `voynich-svelte/src/lib/`. Use these structures; do not duplic
 | Seeded randomness, glyph tokenizer, control generators | `validierung/random-text.utils.js` (under `components/sections/`) |
 
 - **One corpus base.** Corpus statistics read a `CORPUS` view (`corpusView('text')`, …); they never scan folio JSONs, filter loci by letter or build paragraphs. What counts as text is changed only in `locus-classes.data.js`. Only single-page display and the archived model read the JSONs (allow list in `scripts/check-corpus.js`).
-- **Archived imports.** Model-independent code never imports the archived model statically (`archive/`, `lexicon/`, `grammar/`, `methodology/`, `lexicon-lookup.js`, `mapping-data.js`, backtest, CUT, rule-control). Behind the toggle use `lazyModule()` (`lazy.svelte.js`) or `import()`. `$lib` stays model-independent: no lexicon, rule or backtest figures in `STATS`.
+- **Archived imports.** Model-independent code never imports the archived model statically (`archive/`, `lexicon/`, `grammar/`, `methodology/`, `lexicon-lookup.js`, `mapping-data.js`, backtest, CUT, rule-control). Behind the toggle use `lazyModule()` (`lazy.svelte.js`) or `import()`. `#lib` stays model-independent: no lexicon, rule or backtest figures in `STATS`.
 
 ## UI: visual first
 

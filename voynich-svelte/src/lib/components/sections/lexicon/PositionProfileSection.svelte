@@ -1,8 +1,8 @@
 <script>
-	import Section from '$lib/components/Section.svelte';
+	import Section from '#lib/components/Section.svelte';
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
-	import { link, tt } from '$lib/i18n/locale.svelte.js';
-	import { toVoynichFont } from '$lib/eva-utils.js';
+	import { link, tt } from '#lib/i18n/locale.svelte.js';
+	import { toVoynichFont } from '#lib/eva-utils.js';
 	import { RECORD_BY_EVA } from './lexicon-browser.utils.js';
 	import { DEFAULT_BINS, DEFAULT_WORD_LIMIT, FREQUENCY_BANDS, frequencyBand } from './position-profile.utils.js';
 
@@ -40,9 +40,7 @@
 	 * section's state.
 	 * @type {{ toolbar?: import('svelte').Snippet }}
 	 */
-	// eslint-disable-next-line no-useless-assignment -- the bound value is read by the parent
 	let { toolbar = $bindable() } = $props();
-	// eslint-disable-next-line no-useless-assignment -- hands the snippet up to the page
 	toolbar = controlsToolbar;
 
 	// Plot geometry in viewBox units; the SVG stretches to its panel width.
