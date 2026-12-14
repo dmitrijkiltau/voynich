@@ -17,6 +17,8 @@
 	import EntropySection from '$lib/components/sections/validierung/EntropySection.svelte';
 	import ZipfSection from '$lib/components/sections/validierung/ZipfSection.svelte';
 	import HapaxSection from '$lib/components/sections/validierung/HapaxSection.svelte';
+	import AlphabetLabSection from '$lib/components/sections/validierung/AlphabetLabSection.svelte';
+	import ALPHABET_READINGS from '$lib/components/sections/validierung/alphabet-readings.json';
 	import OpenProblemsSection from '$lib/components/sections/validierung/OpenProblemsSection.svelte';
 	import {
 		ARCHIVED_CHECKS, CHECK_GROUPS, CHECK_SCALES, RELEASE_RUN, zipfLevel,
@@ -96,6 +98,10 @@
 				level: 'neutral', label: 'OP16', value: hapaxShare,
 				display: hapaxShare.toLocaleString(getLocale(), { minimumFractionDigits: 3 }), source: 'reference',
 			};
+		},
+		'alphabet-lab': () => {
+			const count = Object.keys(ALPHABET_READINGS).length;
+			return { level: 'neutral', label: `${count}`, value: count, display: `${count}`, source: 'data' };
 		},
 		'open-problems': () => {
 			const open = MANUSCRIPT_PROBLEMS.filter((p) => p.status === 'offen').length;
@@ -251,6 +257,7 @@
 				{:else if activeId === 'entropy'}<EntropySection />
 				{:else if activeId === 'zipf'}<ZipfSection onStatus={statusHandler('zipf')} />
 				{:else if activeId === 'hapax'}<HapaxSection />
+				{:else if activeId === 'alphabet-lab'}<AlphabetLabSection />
 				{:else if activeId === 'open-problems'}<OpenProblemsSection onStatus={statusHandler('open-problems')} />
 				{:else if archiveCheck}{@render archiveCheck(activeId, statusHandler(activeId))}
 				{/if}

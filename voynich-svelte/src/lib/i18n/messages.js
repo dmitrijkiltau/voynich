@@ -41,6 +41,7 @@ export const MESSAGES = {
 	'nav.validation-entropy': { en: 'Entropy', de: 'Entropie' },
 	'nav.validation-zipf': { en: 'Zipf', de: 'Zipf' },
 	'nav.validation-hapax': { en: 'Hapax', de: 'Hapax' },
+	'nav.validation-alphabet-lab': { en: 'Alphabet lab', de: 'Alphabet-Labor' },
 	'nav.validation-open-problems': { en: 'Open problems', de: 'Offene Probleme' },
 
 	// ── Header / search ──────────────────────────────────────────
@@ -671,6 +672,7 @@ export const MESSAGES = {
 	'val.metric.edge-check': { en: 'Forms that are edge variants of a stem', de: 'Formen, die Randvarianten eines Stamms sind' },
 	'val.metric.zipf': { en: 'Zipf exponent α of the Voynich corpus', de: 'Zipf-Exponent α des Voynich-Korpus' },
 	'val.metric.hapax': { en: 'Hapax share of types (34,000-token samples)', de: 'Hapax-Anteil der Typen (34.000-Token-Stichproben)' },
+	'val.metric.alphabet-lab': { en: 'Prepared alternative readings of the signs', de: 'Vorbereitete Alternativlesungen der Zeichen' },
 	'val.metric.open-problems': { en: 'Problems still open', de: 'Noch offene Probleme' },
 	'val.source.live': { en: 'Live · this session', de: 'Live · diese Sitzung' },
 	'val.source.data': { en: 'Current data', de: 'Aktueller Datenstand' },

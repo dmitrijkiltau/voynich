@@ -25,7 +25,7 @@ export const ENTROPY_STATS = [
   { label: { de: 'Targum Onkelos: unvokalisiert', en: 'Targum Onkelos: unvocalized' }, alphabet: 27, h1: 4.187, h2: 3.779, highlight: 'ref', corpus: 'targum' },
   { label: { de: 'Judäo-Arabisch: Führer der Unschlüssigen (hebr. Schrift)', en: 'Judeo-Arabic: Guide for the Perplexed (Hebrew script)' }, alphabet: 27, h1: 4.195, h2: 3.783, highlight: 'ref', corpus: 'arabic' },
   { label: { de: 'Arabisch: Ibn al-Baiṭār, al-Ǧāmiʿ (unvokalisiert)', en: 'Arabic: Ibn al-Bayṭār, al-Ǧāmiʿ (unvocalized)' }, alphabet: 36, h1: 4.507, h2: 3.839, highlight: 'ref', corpus: 'arabic' },
-  { label: { de: 'Pseudowort-Generator (Ø 3 Seeds)', en: 'Pseudo-word generator (mean of 3 seeds)' }, alphabet: 18, h1: 3.811, h2: 2.451, highlight: 'control', corpus: 'control' },
+  { label: { de: 'Pseudowort-Generator (Ø 3 Seeds)', en: 'Pseudo-word generator (mean of 3 seeds)' }, alphabet: 18, h1: 3.811, h2: 2.451, highlight: 'control', corpus: 'control', generator: true },
   { label: { de: 'Kontrolle Mittellatein: Macer Floridus (Vers)', en: 'Control, Medieval Latin: Macer Floridus (verse)' }, alphabet: 26, h1: 4.066, h2: 3.150, highlight: 'control', corpus: 'control' },
   { label: { de: 'Kontrolle Mittellatein: Gesta Romanorum (Prosa)', en: 'Control, Medieval Latin: Gesta Romanorum (prose)' }, alphabet: 26, h1: 4.020, h2: 3.160, highlight: 'control', corpus: 'control' },
   { label: { de: 'Kontrolle Hawaiisch: Bibel 1868', en: 'Control, Hawaiian: Bible 1868' }, alphabet: 21, h1: 3.355, h2: 2.573, highlight: 'control', corpus: 'control' },

@@ -154,7 +154,7 @@ export function generateHapax(evaSet, rng = Math.random) {
 // sound of its own.
 export const BANK_CLUSTERS = ['cth', 'ckh', 'cph', 'cfh'];
 
-const MULTI = [...BANK_CLUSTERS, 'aiin', 'sh', 'ch', 'ee', 'ii', 'oo', 'ai'];
+export const MULTI = [...BANK_CLUSTERS, 'aiin', 'sh', 'ch', 'ee', 'ii', 'oo', 'ai'];
 
 /** @param {string} s @returns {string[]} */
 export function tokenize(s) {
