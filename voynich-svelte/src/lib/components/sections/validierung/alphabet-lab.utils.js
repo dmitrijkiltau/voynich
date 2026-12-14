@@ -237,6 +237,17 @@ function frequencies(words) {
 }
 
 /**
+ * Control text: meaningless order-2 Markov words with the manuscript's glyph
+ * sequences, about as many as given.
+ * @param {string[]} words
+ * @returns {(rng: () => number) => string[]}
+ */
+export function markovGenerator(words) {
+	const model = trainMarkov2(Object.fromEntries([...frequencies(words)].map(([w, n]) => [w, { count: n }])));
+	return (rng) => Array.from({ length: words.length }, () => generateMarkov2Word(model, rng)).filter(Boolean);
+}
+
+/**
  * How many read words stand in a word list, against two controls: meaningless
  * Markov-2 words read with the same rules, and the manuscript read with the
  * rule targets shuffled among the sources.
@@ -257,10 +268,10 @@ export function testWordlist(words, rules, entries, { seed, shuffles, markovRuns
 	const manuscript = read(rules);
 	const own = hitRates(manuscript, list);
 
-	const model = trainMarkov2(Object.fromEntries([...freq].map(([w, n]) => [w, { count: n }])));
+	const generate = markovGenerator(words);
 	const reader = makeReader(rules);
 	const markov = Array.from({ length: markovRuns }, () => {
-		const generated = frequencies(Array.from({ length: words.length }, () => generateMarkov2Word(model, rng)).filter(Boolean));
+		const generated = frequencies(generate(rng));
 		return hitRates([...generated].map(([w, n]) => ({ word: reader(w), n })), list);
 	});
 

@@ -182,9 +182,10 @@ export const API_CATEGORIES = [
 				check: 'alphabet-lab',
 				fields: [
 					{ name: 'baseline, reading', desc: { en: 'h1, h2, posMI, alpha, hapax, meanLen and types of the EVA text and of the reading.', de: 'h1, h2, posMI, alpha, hapax, meanLen und types des EVA-Texts und der Lesung.' } },
+					{ name: 'markov', desc: { en: 'The same figures for meaningless Markov-2 words read with the same rules (seed, default 42).', de: 'Dieselben Kennzahlen für bedeutungslose Markov-2-Wörter mit denselben Regeln (seed, Standard 42).' } },
 					{ name: 'changed, merged', desc: { en: 'Changed tokens and most frequent changed words; new words standing for several old ones.', de: 'Geänderte Tokens und häufigste geänderte Wörter; neue Wörter, die für mehrere alte stehen.' } },
 					{ name: 'sample', desc: { en: 'The text or folio word by word, line by line.', de: 'Der Text oder das Folio Wort für Wort, zeilenweise.' } },
-					{ name: 'wordlist.rates', desc: { en: 'POST only: share of words in your list for minimum lengths 1, 3 and 5: manuscript, Markov-2 words, shuffled rules.', de: 'Nur POST: Anteil der Wörter in deiner Liste ab Länge 1, 3 und 5: Manuskript, Markov-2-Wörter, vertauschte Regeln.' } },
+					{ name: 'wordlist.rates', desc: { en: 'POST only, body up to 4 MB and 100,000 words: share of words in your list from length 1, 3 and 5: manuscript, Markov-2 words, shuffled rules.', de: 'Nur POST, bis 4 MB und 100.000 Wörter: Anteil der Wörter in deiner Liste ab Länge 1, 3 und 5: Manuskript, Markov-2-Wörter, vertauschte Regeln.' } },
 					{ name: 'wordlist.mixedScriptTokens', desc: { en: 'Tokens mixing Latin and Cyrillic letters, which never match a list.', de: 'Tokens mit lateinischen und kyrillischen Buchstaben zugleich; sie treffen keine Liste.' } },
 				],
 				params: [
@@ -194,11 +195,12 @@ export const API_CATEGORIES = [
 					{ name: 'text', in: 'query', type: 'string', placeholder: { en: 'chotchy daiin', de: 'chotchy daiin' }, desc: { en: 'Own text for sample, instead of a folio.', de: 'Eigener Text für sample, statt eines Folios.' } },
 				],
 				responseExample: {
-					params: { preset: 'czoqpczy', folio: null },
+					params: { preset: 'czoqpczy', folio: null, seed: 42 },
 					rules: { ch: 'cz', t: 'qp' },
 					tokens: 31921,
 					baseline: { h1: 3.8494, h2: 2.0635, posMI: 0.7358, alpha: 1.036, hapax: 0.6483, meanLen: 4.949, types: 5917 },
 					reading: { h1: 3.9527, h2: 2.0427, posMI: 0.6931, alpha: 1.0361, hapax: 0.6482, meanLen: 5.0964, types: 5916 },
+					markov: { h1: 3.9526, h2: 2.0461, posMI: 0.6893, alpha: 1.0822, hapax: 0.6942, meanLen: 5.0916, types: 6384 },
 					changed: { tokens: 12697, words: [{ source: 'chedy', target: 'czedy', n: 513 }] },
 					merged: { count: 1, groups: [{ target: 'qpol', sources: ['tol', 'qpol'] }] },
 					sample: [[{ eva: 'chotchy', read: 'czoqpczy' }]],

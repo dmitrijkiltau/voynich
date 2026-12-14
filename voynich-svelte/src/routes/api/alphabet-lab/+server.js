@@ -1,8 +1,10 @@
 import { json } from '@sveltejs/kit';
 import { corpusView } from '$lib/corpus.js';
 import {
-	applyReading, lociByFolio, makeReader, measureWords, presetRules, testWordlist,
+	applyReading, lociByFolio, makeReader, markovGenerator, measureWords, presetRules, testWordlist,
 } from '$lib/components/sections/validierung/alphabet-lab.utils.js';
+import { createRng } from '$lib/components/sections/validierung/random-text.utils.js';
+import { RELEASE_RUN } from '$lib/components/sections/validierung/validation.data.js';
 import { version } from '../../../../package.json';
 
 const CORS = { 'Access-Control-Allow-Origin': '*' };
@@ -15,6 +17,9 @@ const WORDS = corpusView('textCertain').flatMap((l) => l.tokens.map((t) => t.wor
 const BASELINE = measureWords(WORDS);
 const PRESETS = presetRules(WORDS);
 const PAGES = lociByFolio(corpusView('text'));
+const generateMarkov = markovGenerator(WORDS);
+// Default seed as in the lab, so both show the same control figures.
+const MARKOV = generateMarkov(createRng(RELEASE_RUN.seed));
 
 class BadRequest extends Error {}
 
@@ -77,19 +82,21 @@ function respond(input) {
 	const result = applyReading(WORDS, rules);
 
 	const wordlist = input.wordlist === undefined ? null : parseWordlist(input.wordlist);
+	const seed = integer(input.seed, 'seed', RELEASE_RUN.seed, Number.MAX_SAFE_INTEGER);
 	const options = {
-		seed: integer(input.seed, 'seed', 1, Number.MAX_SAFE_INTEGER),
+		seed,
 		shuffles: integer(input.shuffles, 'shuffles', 200, LIMITS.shuffles),
 		markovRuns: integer(input.markovRuns, 'markovRuns', 5, LIMITS.markovRuns),
 	};
 
 	return json({
 		version,
-		params: { preset, folio: folio || null, ...(wordlist ? options : {}) },
+		params: { preset, folio: folio || null, seed, ...(wordlist ? options : {}) },
 		rules,
 		tokens: WORDS.length,
 		baseline: rounded(BASELINE),
 		reading: rounded(result.stats),
+		markov: rounded(applyReading(seed === RELEASE_RUN.seed ? MARKOV : generateMarkov(createRng(seed)), rules).stats),
 		changed: { tokens: result.changedTokens, words: result.changed.slice(0, TOP) },
 		merged: { count: result.merged.length, groups: result.merged.slice(0, TOP) },
 		sample: lines.map((line) => line.map((eva) => ({ eva, read: read(eva) }))),
@@ -121,9 +128,10 @@ export function POST({ request }) {
 		try {
 			body = await request.json();
 		} catch (e) {
-			// adapter-node rejects oversized bodies with 413 (BODY_SIZE_LIMIT).
-			if (/** @type {{ status?: number }} */ (e).status === 413) throw e;
-			throw new BadRequest('body must be JSON');
+			// adapter-node rejects bodies over BODY_SIZE_LIMIT while they are read.
+			const { status, message } = /** @type {{ status?: number, message?: string }} */ (e);
+			if (status !== 413) throw new BadRequest('body must be JSON');
+			return json({ error: `${message} Send fewer words or raise BODY_SIZE_LIMIT.` }, { status, headers: CORS });
 		}
 		if (!body || typeof body !== 'object') throw new BadRequest('body must be a JSON object');
 		return respond(body);

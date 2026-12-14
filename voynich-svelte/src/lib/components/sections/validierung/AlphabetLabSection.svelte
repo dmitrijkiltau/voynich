@@ -5,9 +5,10 @@
 	import VoynichWord from '$lib/components/VoynichWord.svelte';
 	import DotPlot from './DotPlot.svelte';
 	import { alphabetLabContent } from './alphabet-lab.content.js';
-	import { applyReading, lociByFolio, makeReader, measureWords, parseSettings, presetRules } from './alphabet-lab.utils.js';
+	import { applyReading, lociByFolio, makeReader, markovGenerator, measureWords, parseSettings, presetRules } from './alphabet-lab.utils.js';
+	import { createRng } from './random-text.utils.js';
 	import { ENTROPY_STATS } from './entropy.data.js';
-	import { CORPUS_COLORS } from './validation.data.js';
+	import { CORPUS_COLORS, RELEASE_RUN } from './validation.data.js';
 	import { corpusView } from '$lib/corpus.js';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
 
@@ -16,6 +17,7 @@
 
 	const words = corpusView('textCertain').flatMap((l) => l.tokens.map((t) => t.word));
 	const baseline = measureWords(words);
+	const markov = markovGenerator(words)(createRng(RELEASE_RUN.seed));
 	const PRESETS = presetRules(words);
 
 	let nextId = 0;
@@ -114,6 +116,7 @@
 	// File and text field double as the request body of /api/alphabet-lab, hence rules as an object.
 	const exportJson = $derived(JSON.stringify({ rules, text, folio, paragraph }, null, '\t'));
 	const result = $derived(applyReading(words, rules));
+	const control = $derived(applyReading(markov, rules).stats);
 	const read = $derived(makeReader(rules));
 
 	/** @param {Record<string, string>} preset */
@@ -256,6 +259,7 @@
 					<th>{C.source}</th>
 					<th>{C.target}</th>
 					<th>{C.columns.delta}</th>
+					<th>{C.columns.markov}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -265,11 +269,13 @@
 						<td class="al-n">{figure(baseline, key)}</td>
 						<td class="al-n">{figure(result.stats, key)}</td>
 						<td class="al-n">{delta(key)}</td>
+						<td class="al-n">{figure(control, key)}</td>
 					</tr>
 				{/each}
 			</tbody>
 		</table>
 	</div>
+	<p class="al-note">{C.markovNote}</p>
 
 	<h3>{C.changedTitle}</h3>
 	{#if result.changed.length}

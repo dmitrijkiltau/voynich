@@ -20,6 +20,8 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=80
 ENV HOST=0.0.0.0
+# Word lists for POST /api/alphabet-lab: 100,000 entries need about 2 MB (default 512K).
+ENV BODY_SIZE_LIMIT=4M
 
 COPY --from=builder /app/build ./build
 COPY --from=builder /app/node_modules ./node_modules
