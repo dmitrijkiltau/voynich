@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import Button from '$lib/components/Button.svelte';
 	import { getArchiveNav, isArchivedPath } from '$lib/components/nav.data.js';
 	import { getLocale, tt } from '$lib/i18n/locale.svelte.js';
@@ -18,9 +18,9 @@
 	 */
 	let { dark = false, sticky = true, height = $bindable(0) } = $props();
 
-	const show = $derived(isArchivedPath($page.url.pathname));
+	const show = $derived(isArchivedPath(page.url.pathname));
 	const items = $derived(getArchiveNav(getLocale()));
-	const current = $derived(canonicalize($page.url.pathname));
+	const current = $derived(canonicalize(page.url.pathname));
 
 	/** @param {{ match: string }} item */
 	const isActive = (item) =>

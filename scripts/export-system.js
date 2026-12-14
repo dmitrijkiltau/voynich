@@ -30,7 +30,7 @@ const PREFIX  = 'voynich-entzifferungssystem-';
 const version = JSON.parse(readFileSync(resolve(APP, 'package.json'), 'utf8')).version;
 const target  = `${PREFIX}${version}.md`;
 
-// SvelteKit resolves svelte.config.js and src/ from the working directory.
+// SvelteKit resolves src/ from the working directory.
 process.chdir(APP);
 const { createServer } = await import(pathToFileURL(resolve(APP, 'node_modules/vite/dist/node/index.js')).href);
 const vite = await createServer({

@@ -1,6 +1,6 @@
 <script>
-	import { pushState, replaceState } from '$app/navigation';
-	import { page } from '$app/stores';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { tt } from '$lib/i18n/locale.svelte.js';
 	import Button from '$lib/components/Button.svelte';
 
@@ -37,7 +37,7 @@
 				);
 				activeId = best.target.id;
 				if (location.hash !== `#${best.target.id}`) {
-					replaceState(`#${best.target.id}`, {});
+					goto(`#${best.target.id}`, { shallow: true, replace: true });
 				}
 			},
 			{ threshold: [0, 0.1, 0.3], rootMargin: '-12% 0px -65% 0px' }
@@ -58,7 +58,7 @@
 	function scrollTo(id) {
 		document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		activeId = id;
-		pushState(`#${id}`, {});
+		goto(`#${id}`, { shallow: true });
 		menuOpen = false;
 	}
 
@@ -69,7 +69,7 @@
 			if (!anchor) return;
 			e.preventDefault();
 			const href = anchor.getAttribute('href') ?? '';
-			pushState(href, {});
+			goto(href, { shallow: true });
 			activeId = href.slice(1);
 			navigator.clipboard?.writeText(location.href).catch(() => {});
 			const orig = anchor.textContent;
@@ -83,7 +83,7 @@
 	// Open print dialog ONLY when URL hash is #print — guards against re-trigger
 	let _printTriggered = $state(false);
 	$effect(() => {
-		const hash = $page.url.hash;
+		const hash = page.url.hash;
 		if (hash !== '#print') {
 			_printTriggered = false;
 			return;

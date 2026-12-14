@@ -21,9 +21,7 @@
 	 * section's state.
 	 * @type {{ toolbar?: import('svelte').Snippet }}
 	 */
-	// eslint-disable-next-line no-useless-assignment -- the bound value is read by the parent
 	let { toolbar = $bindable() } = $props();
-	// eslint-disable-next-line no-useless-assignment -- hands the snippet up to the page
 	toolbar = searchToolbar;
 
 	const C = $derived(lexiconContent(getLocale()));

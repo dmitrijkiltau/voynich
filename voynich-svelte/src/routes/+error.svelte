@@ -1,5 +1,5 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { FOLIO_PAGES, LACUNA, getStats } from '$lib';
   import { getLocale, tt, link } from '$lib/i18n/locale.svelte.js';
@@ -20,7 +20,7 @@
     if (d?.folio) _folioData[/** @type {string} */ (d.folio)] = d;
   }
 
-  const status = $derived($page.status || 404);
+  const status = $derived(page.status || 404);
 
   const errorTitle = $derived(
     status === 404 ? tt('error.notFound.title') :

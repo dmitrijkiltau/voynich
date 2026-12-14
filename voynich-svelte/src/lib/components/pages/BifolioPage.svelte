@@ -1,6 +1,6 @@
 <script>
   import { untrack } from 'svelte';
-  import { replaceState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { FOLIO_PAGES, STATS } from '$lib';
   import { getLocale, link, tt } from '$lib/i18n/locale.svelte.js';
@@ -97,7 +97,7 @@
   const bifolioHref = id => link(`/bifolio/${id}`) + query;
 
   function syncUrl() {
-    replaceState(page.url.pathname + query, page.state);
+    goto(page.url.pathname + query, { shallow: true, replace: true, state: page.state });
   }
 
   /** @param {BifolioView} next */

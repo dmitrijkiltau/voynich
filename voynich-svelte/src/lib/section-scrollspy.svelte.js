@@ -1,4 +1,4 @@
-import { replaceState } from '$app/navigation';
+import { goto } from '$app/navigation';
 import { sidebar } from './sidebar.svelte.js';
 
 /**
@@ -43,7 +43,7 @@ export function watchSectionScroll(getIds, overviewId) {
 			}
 			sidebar.active = current.id === overviewId ? '' : current.id;
 			const hash = current.id === overviewId ? '' : `#${current.id}`;
-			if (window.location.hash !== hash) replaceState(hash || window.location.pathname, {});
+			if (window.location.hash !== hash) goto(hash || window.location.pathname, { shallow: true, replace: true });
 		}
 
 		let ticking = false;
@@ -73,6 +73,6 @@ export function watchSectionScroll(getIds, overviewId) {
  */
 export function scrollToSection(id, overviewId) {
 	sidebar.active = id;
-	replaceState(id ? `#${id}` : window.location.pathname, {});
+	goto(id ? `#${id}` : window.location.pathname, { shallow: true, replace: true });
 	document.getElementById(id || overviewId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

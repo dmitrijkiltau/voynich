@@ -50,7 +50,7 @@ function isKnownPage(path) {
 	return KNOWN_PAGE_PREFIXES.some((p) => path === p || path.startsWith(p + '/'));
 }
 
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 export async function handle({ event, resolve }) {
 	const url = event.url;
 	const path = url.pathname;

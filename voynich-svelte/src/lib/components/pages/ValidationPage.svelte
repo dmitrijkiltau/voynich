@@ -182,7 +182,7 @@
 		// A legacy `#id` anchor of an archived check belongs to the archive page now.
 		const legacy = page.url.hash.slice(1);
 		if (!archive && !page.url.searchParams.has('check') && ARCHIVED_CHECKS.includes(legacy)) {
-			goto(link(`/archive/validation?check=${legacy}`), { replaceState: true });
+			goto(link(`/archive/validation?check=${legacy}`), { replace: true });
 			return;
 		}
 

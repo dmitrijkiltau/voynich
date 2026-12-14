@@ -90,9 +90,9 @@
   /** Drops the URL parameter of a switched-off toggle. @param {Toggle} toggle */
   function dropParam({ param }) {
     if (!param || !page.url.searchParams.has(param)) return;
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     url.searchParams.delete(param);
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    goto(url, { replace: true, reset: false });
   }
 
   /** @param {ToggleId} id */

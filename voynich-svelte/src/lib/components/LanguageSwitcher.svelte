@@ -1,6 +1,6 @@
 <script>
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { getLocale, tt, setLocale } from '$lib/i18n/locale.svelte.js';
 	import { linkFor } from '$lib/i18n/link.js';
 	import { persistLocale } from '$lib/i18n/persistence.js';
@@ -10,7 +10,7 @@
 
 	function switchLang() {
 		const next = other;
-		const u = $page.url;
+		const u = page.url;
 		persistLocale(/** @type {'en'|'de'} */ (next));
 		setLocale(/** @type {'en'|'de'} */ (next));
 		goto(linkFor(/** @type {'en'|'de'} */ (next), u.pathname) + u.search);

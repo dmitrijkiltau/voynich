@@ -294,10 +294,10 @@ import { stripPrefixes, checkR41, checkR65, analyzeRoot, CONSONANT_SET, LARYNGEA
 			fetchFolio(pageId);
 			return;
 		}
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.delete('q');
 		url.searchParams.set('load', pageId);
-		goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+		goto(url, { replace: true, reset: false });
 	}
 
 	// React to `?load=<folio>` and `?q=<eva text>` whenever the URL changes

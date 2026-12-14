@@ -1,5 +1,5 @@
 <script>
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import InfoCard from '$lib/components/InfoCard.svelte';
 	import { isArchivedPath, isArchiveHubPath } from '$lib/components/nav.data.js';
 	import { archiveContent } from '$lib/components/sections/archive/archive.content.js';
@@ -14,7 +14,7 @@
 	 */
 	let { dark = false } = $props();
 
-	const show = $derived(isArchivedPath($page.url.pathname) && !isArchiveHubPath($page.url.pathname));
+	const show = $derived(isArchivedPath(page.url.pathname) && !isArchiveHubPath(page.url.pathname));
 	const N = $derived(archiveContent(getLocale()).notice);
 </script>
 

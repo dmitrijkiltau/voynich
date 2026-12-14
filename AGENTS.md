@@ -4,7 +4,7 @@ See @CLAUDE.md for operating rules and context on token-efficient execution.
 
 Voynich Manuscript research application. It tests competing models of how the text arose (verbose ciphers over several plaintext languages, a Hebrew reading model, meaningless generators) with the same statistics against control texts. It is committed to no hypothesis.
 
-Stack: SvelteKit 2, Svelte 5 (runes), JavaScript with JSDoc, Vite 8, `@sveltejs/adapter-node`.
+Stack: SvelteKit 3, Svelte 5 (runes), JavaScript with JSDoc, Vite 8, `@sveltejs/adapter-node`.
 
 | Path | Content |
 |---|---|

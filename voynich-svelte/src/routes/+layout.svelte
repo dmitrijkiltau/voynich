@@ -1,7 +1,7 @@
 <script>
 	import '../app.css';
-	import { browser } from '$app/environment';
-	import { page } from '$app/stores';
+	import { browser } from '$app/env';
+	import { page } from '$app/state';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
 	import ContextPanel from '$lib/components/ContextPanel.svelte';
 	import CookieConsent from '$lib/components/CookieConsent.svelte';
@@ -15,7 +15,7 @@
 	let scrollProgress = $state(0);
 	let paletteOpen = $state(false);
 
-	const isFolioDetail = $derived(canonicalize($page.url.pathname).startsWith('/folio/'));
+	const isFolioDetail = $derived(canonicalize(page.url.pathname).startsWith('/folio/'));
 
 	$effect(() => {
 		setLocale(data.locale);

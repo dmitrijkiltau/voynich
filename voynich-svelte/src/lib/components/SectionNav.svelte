@@ -13,7 +13,7 @@
   } = $props();
 
   import Button from '$lib/components/Button.svelte';
-  import { pushState } from '$app/navigation';
+  import { goto } from '$app/navigation';
 
   /** @type {HTMLElement|null} */
   let navEl = $state(null);
@@ -61,7 +61,7 @@
       behavior: 'smooth',
     });
 
-    pushState('#' + id, {});
+    goto('#' + id, { shallow: true });
     onNavigate(id);
     activeSection = id;
   }
